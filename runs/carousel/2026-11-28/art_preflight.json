@@ -6,7 +6,7 @@
     9
   ],
   "inputs": {
-    "slides/slide-01.html": "ada3a658739d36660768a855cae7695aa853a0ccfbb99b69c9040db84db9d098",
+    "slides/slide-01.html": "f69bb86f0d03dd9cd922c2f29df876534e5d7ede027909595d69a35895a91a1c",
     "render/slide-01.png": "38e391f87f2874ee564db82f95c4f40b0cd7011df2d012e83285d4088edde169",
     "assets/js/deck/2026-11-28-groundlease-bespoke.js": "e27b785b7576727a55451675a4dd6349e6e60dec02130b6e7f02296e9a567924",
     "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
@@ -19,9 +19,9 @@
     "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
     "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
     "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-    "slides/slide-06.html": "7b6264a1faae9715d0d73f75df1398eee88a9e5ca7dedd50d1e0cc77fb0b114a",
+    "slides/slide-06.html": "1401cf53d942784e7851bf04e8b0a26f1b8b4a4cc2fbb31ed5ad500247ecb3ac",
     "render/slide-06.png": "059a8ee6ed4c06754d2d53e6892f74167acffc2c4f51853ee40d58c6ad365b8c",
-    "slides/slide-09.html": "18d9acb863ea5edd40383c7256b397b8c2bd1f972888618d442302d27833dc85",
+    "slides/slide-09.html": "948d10ee616b0a3f47edf487fb88cf672da012fed858a6ba3fd0e75b9b50c335",
     "render/slide-09.png": "e0a53603cde93a28a501839c88d4b93431026d6ce4bf4bb2aa673e08908f66f2"
   },
   "value_measurements": [
@@ -56,7 +56,7 @@
   "review": {
     "decision": "accept",
     "inputs": {
-      "slides/slide-01.html": "ada3a658739d36660768a855cae7695aa853a0ccfbb99b69c9040db84db9d098",
+      "slides/slide-01.html": "f69bb86f0d03dd9cd922c2f29df876534e5d7ede027909595d69a35895a91a1c",
       "render/slide-01.png": "38e391f87f2874ee564db82f95c4f40b0cd7011df2d012e83285d4088edde169",
       "assets/js/deck/2026-11-28-groundlease-bespoke.js": "e27b785b7576727a55451675a4dd6349e6e60dec02130b6e7f02296e9a567924",
       "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
@@ -69,24 +69,24 @@
       "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
       "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
       "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-      "slides/slide-06.html": "7b6264a1faae9715d0d73f75df1398eee88a9e5ca7dedd50d1e0cc77fb0b114a",
+      "slides/slide-06.html": "1401cf53d942784e7851bf04e8b0a26f1b8b4a4cc2fbb31ed5ad500247ecb3ac",
       "render/slide-06.png": "059a8ee6ed4c06754d2d53e6892f74167acffc2c4f51853ee40d58c6ad365b8c",
-      "slides/slide-09.html": "18d9acb863ea5edd40383c7256b397b8c2bd1f972888618d442302d27833dc85",
+      "slides/slide-09.html": "948d10ee616b0a3f47edf487fb88cf672da012fed858a6ba3fd0e75b9b50c335",
       "render/slide-09.png": "e0a53603cde93a28a501839c88d4b93431026d6ce4bf4bb2aa673e08908f66f2"
     },
     "frames": [
       {
         "slide": 1,
         "role": "cover",
-        "subject": "One empty powered bay seen close and low, a chamfered warm concrete slab with two capped conduit stubs, levelling plates and a lit yellow tape outline, with a field of taped slabs running to three 345 kV towers under a cobalt wonder sky.",
-        "visual_consequence": "Powered ground with nothing built on it; every slab ready and empty, the yellow marking the capacity ready to be rented.",
-        "weakness": "Minor and not created by the repair: the near right clay dust is a flat disc, the edge rod ends in a cap at the corner, faint smearing on the slab front face, midground slabs plain boxes with tape.",
-        "repair": "none required",
+        "subject": "A close, low three-quarter view of one empty compute bay, a warm white chamfered concrete slab with a lit yellow tape outline, two capped conduit stubs and steel levelling plates, with rows of identical empty pads running to a dry grass horizon and lattice towers at the right under a violet sky.",
+        "visual_consequence": "The ground is built and powered but empty, so the reader sees powered land waiting for a tenant before reading the headline.",
+        "weakness": "The concrete texture stretches into vertical smears on the hero slab's chamfer and front face, the clay dust at the right edge is a flat disc, and the far pads carry less finish than the hero. None shows at feed size.",
+        "repair": "Box projected UVs on the slab's chamfer and front face, and a thin feathered dust drift in place of the disc.",
         "encoding_reads": true,
         "dominant_subject_finished": true,
         "feed_legible": true,
         "inputs": {
-          "slides/slide-01.html": "ada3a658739d36660768a855cae7695aa853a0ccfbb99b69c9040db84db9d098",
+          "slides/slide-01.html": "f69bb86f0d03dd9cd922c2f29df876534e5d7ede027909595d69a35895a91a1c",
           "render/slide-01.png": "38e391f87f2874ee564db82f95c4f40b0cd7011df2d012e83285d4088edde169",
           "assets/js/deck/2026-11-28-groundlease-bespoke.js": "e27b785b7576727a55451675a4dd6349e6e60dec02130b6e7f02296e9a567924",
           "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
@@ -104,13 +104,25 @@
       {
         "slide": 6,
         "role": "evidence",
-        "subject": "Three blocks of modelled concrete bays with yellow tape on umber clay, 4 by 10, 2 by 10 and 3 by 10 plus one lone bay, divided by chalk roads with a pickup, beside a substation and tower.",
-        "visual_consequence": "The three phases read as countable areas of bays at 10 MW each rather than bars; block one twice block two, block three slightly larger than block one, the lone bay showing the unit.",
-        "weakness": "none observed; the dek clears block one and the road seam is closed.",
-        "repair": "none required",
-        "encoding_reads": true,
-        "dominant_subject_finished": true,
-        "feed_legible": true,
+        "source": "carousel-slide-critic",
+        "critic": {
+          "slide": 6,
+          "score": 8.0,
+          "points": {
+            "only_this_sentence": 9,
+            "one_idea": 8,
+            "composed": 8,
+            "crafted": 7,
+            "unlike_neighbours": 8,
+            "honest": 9
+          },
+          "fixes": [
+            "Raise the plinths so each bay shows a lit front face about a third as tall as its top is deep, and push the key lower for long violet shadows.",
+            "Pull the fog start back so the far end of each block keeps its yellow, with haze only on the horizon and the tower."
+          ],
+          "verdict": "ship"
+        },
+        "render_sha256": "059a8ee6ed4c06754d2d53e6892f74167acffc2c4f51853ee40d58c6ad365b8c",
         "inputs": {
           "assets/js/deck/2026-11-28-groundlease-bespoke.js": "e27b785b7576727a55451675a4dd6349e6e60dec02130b6e7f02296e9a567924",
           "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
@@ -123,7 +135,7 @@
           "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
           "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
           "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-          "slides/slide-06.html": "7b6264a1faae9715d0d73f75df1398eee88a9e5ca7dedd50d1e0cc77fb0b114a",
+          "slides/slide-06.html": "1401cf53d942784e7851bf04e8b0a26f1b8b4a4cc2fbb31ed5ad500247ecb3ac",
           "render/slide-06.png": "059a8ee6ed4c06754d2d53e6892f74167acffc2c4f51853ee40d58c6ad365b8c"
         }
       },
@@ -131,9 +143,9 @@
         "slide": 9,
         "role": "close",
         "subject": "The first block of 40 warm white concrete bays, seen high and corner-on as four lanes of ten, each with yellow tape and small posts, on graded clay with staked string lines into empty ground and a low sun at the right of the headline.",
-        "visual_consequence": "One bounded, countable block of 40 bays sits finished on a field that is otherwise only staked string lines. The first phase reads as a complete unit with the rest of the ground still waiting, and the block spans about 90 percent of the width.",
-        "weakness": "Two cropped lattice tower stubs stand behind September and the dek's first line, visible only at full size. The block's left cast shadow keeps a serrated comb edge, string shadows render as dashed chains and the clay furrows band evenly. The thumbnail matches the render and the frame reads at feed size.",
-        "repair": "Hide the tower meshes behind the type band or move them off frame, and soften the comb edged shadow by raising shadow map resolution or PCSS samples.",
+        "visual_consequence": "One bounded, countable block of 40 bays sits finished on a field that is otherwise only staked string lines, reading as one countable tray at feed size.",
+        "weakness": "Two cropped lattice tower stubs behind September and the dek's first line, a serrated comb edge on the block's left shadow, dashed string shadows and evenly banded clay. The thumbnail matches the render and stays legible.",
+        "repair": "Hide the tower meshes behind the type band and soften the comb edged shadow with a higher shadow map resolution or more PCSS samples.",
         "encoding_reads": true,
         "dominant_subject_finished": true,
         "feed_legible": true,
@@ -149,7 +161,7 @@
           "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
           "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
           "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-          "slides/slide-09.html": "18d9acb863ea5edd40383c7256b397b8c2bd1f972888618d442302d27833dc85",
+          "slides/slide-09.html": "948d10ee616b0a3f47edf487fb88cf672da012fed858a6ba3fd0e75b9b50c335",
           "render/slide-09.png": "e0a53603cde93a28a501839c88d4b93431026d6ce4bf4bb2aa673e08908f66f2"
         }
       }
@@ -163,7 +175,7 @@
   },
   "frame_inputs": {
     "1": {
-      "slides/slide-01.html": "ada3a658739d36660768a855cae7695aa853a0ccfbb99b69c9040db84db9d098",
+      "slides/slide-01.html": "f69bb86f0d03dd9cd922c2f29df876534e5d7ede027909595d69a35895a91a1c",
       "render/slide-01.png": "38e391f87f2874ee564db82f95c4f40b0cd7011df2d012e83285d4088edde169",
       "assets/js/deck/2026-11-28-groundlease-bespoke.js": "e27b785b7576727a55451675a4dd6349e6e60dec02130b6e7f02296e9a567924",
       "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
@@ -189,7 +201,7 @@
       "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
       "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
       "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-      "slides/slide-06.html": "7b6264a1faae9715d0d73f75df1398eee88a9e5ca7dedd50d1e0cc77fb0b114a",
+      "slides/slide-06.html": "1401cf53d942784e7851bf04e8b0a26f1b8b4a4cc2fbb31ed5ad500247ecb3ac",
       "render/slide-06.png": "059a8ee6ed4c06754d2d53e6892f74167acffc2c4f51853ee40d58c6ad365b8c"
     },
     "9": {
@@ -204,17 +216,17 @@
       "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
       "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
       "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-      "slides/slide-09.html": "18d9acb863ea5edd40383c7256b397b8c2bd1f972888618d442302d27833dc85",
+      "slides/slide-09.html": "948d10ee616b0a3f47edf487fb88cf672da012fed858a6ba3fd0e75b9b50c335",
       "render/slide-09.png": "e0a53603cde93a28a501839c88d4b93431026d6ce4bf4bb2aa673e08908f66f2"
     }
   },
   "needs_review": [],
   "shipped_inputs": {
-    "slides/slide-01.html": "ada3a658739d36660768a855cae7695aa853a0ccfbb99b69c9040db84db9d098",
+    "slides/slide-01.html": "f69bb86f0d03dd9cd922c2f29df876534e5d7ede027909595d69a35895a91a1c",
     "slide-01.png": "38e391f87f2874ee564db82f95c4f40b0cd7011df2d012e83285d4088edde169",
-    "slides/slide-06.html": "7b6264a1faae9715d0d73f75df1398eee88a9e5ca7dedd50d1e0cc77fb0b114a",
+    "slides/slide-06.html": "1401cf53d942784e7851bf04e8b0a26f1b8b4a4cc2fbb31ed5ad500247ecb3ac",
     "slide-06.png": "059a8ee6ed4c06754d2d53e6892f74167acffc2c4f51853ee40d58c6ad365b8c",
-    "slides/slide-09.html": "18d9acb863ea5edd40383c7256b397b8c2bd1f972888618d442302d27833dc85",
+    "slides/slide-09.html": "948d10ee616b0a3f47edf487fb88cf672da012fed858a6ba3fd0e75b9b50c335",
     "slide-09.png": "e0a53603cde93a28a501839c88d4b93431026d6ce4bf4bb2aa673e08908f66f2"
   },
   "encodings": [
