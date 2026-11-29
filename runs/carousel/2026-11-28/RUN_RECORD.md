@@ -158,3 +158,7 @@ Every gate below exited 0 on the final frames:
 | numerals       | PASS   | 35 numeral(s) over 9 frame(s), every one reachable |
 | completion     | PASS   | the deck shipped |
 <!-- gate-status:end -->
+
+## Email
+
+The Gmail draft was built by `gmail_draft.py` with `--ref claude/daily-2026-11-28`, passed `email_check`, and was created with `htmlBody`. **Read back, the connector had stripped every remote `<img>`**, so the first draft carried no slide thumbnails. A second draft carries the nine thumbnails as inline attachments referenced by `cid:`, and its read-back shows all nine. The imageless first draft was deleted. Nothing was sent. Social delivery was not attempted, because the edition did not merge.
