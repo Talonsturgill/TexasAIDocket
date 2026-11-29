@@ -1,0 +1,19 @@
+{"lens": "reader", "round": 2,
+ "criteria": [
+  {"name": "artwork_craft", "weight": 0.22, "score": 7.4, "why": "Bespoke frames that differ. S3, S6, S7 and S8 are strong at feed size and S6's counts hold (40, 20, 31 at 10 MW a bay). S5's speckled wall reads as noise, its bottom third is dead and the tag hangs from the live bus. S2 is a tray in a flat blue void with the true scale chip at 9.9 px. S4's tenant machines are a lilac lump. S9's haze flattens the 40 bay grid."},
+  {"name": "deck_coherence", "weight": 0.12, "score": 7.8, "why": "The spine holds across all nine and yellow consistently marks leased powered capacity. The pad motif changes state S1 to S6 to S9. S2's flat blue void sits outside the lit landscape world."},
+  {"name": "claim_integrity", "weight": 0.20, "score": 8.3, "why": "Every slide numeral traces. Every dollar figure is attributed as Riot's estimate and the tenant is never named. S3's 'A direct 345 kV line feeds the campus' turns c13's transmission interconnection into present tense power flow, and S6's 'One bay, 10 MW' pill puts a drawing unit in the register of the real phase labels."},
+  {"name": "story_and_stakes", "weight": 0.16, "score": 7.3, "why": "What, who, where, when and an action with a deadline are all there. The reader's own stake stays general, S9 never says whether the PUCT draft would bind this site, and Interchange is not explained."},
+  {"name": "sequence_and_momentum", "weight": 0.10, "score": 7.2, "why": "The cover earns a swipe and S5 is the turn. S3 is thin, S7 and S8 could swap, and S9's headline repeats S6."},
+  {"name": "voice", "weight": 0.10, "score": 7.0, "why": "Clean house style. Every body opens on Riot says, with no local texture past the place names. The caption's opener and closing question are the best lines."},
+  {"name": "variety", "weight": 0.10, "score": 7.5, "why": "A fresh structure in a wonder palette. Pads and pylons are familiar. Ledger read only at its head."}
+ ],
+ "weighted_score": 7.56, "hard_fails": [], "ship": false,
+ "ship_note": "Threshold dissent, not a fault. 7.56 is under the round 2 rung of 7.7. No hard fail found.",
+ "one_sentence_fix": "Make the close pay the Texan stake with a headline about the December 14th comment window and a computed, claimed comparison of what 910 MW means on the ERCOT grid.",
+ "artwork_weakest_frames": [
+  {"slide": 5, "problem": "The speckled backwall reads as noise, the bottom third is dead, and the 910 MW tag hangs from the live bus so rent paid while the blade is open does not read.", "fix": "Smooth lit wall, hang the tag from the open blade itself, and run the bus and its shadow into the lower third."},
+  {"slide": 2, "problem": "A tray floating in a flat blue void with the true scale chip at 9.9 px, so the frame shows a county and a pin but no campus.", "fix": "Seat the tray on a lit sweep with a contact shadow and ring the chip in the deck's yellow at true scale."},
+  {"slide": 4, "problem": "The tenant's machines are a translucent lilac lump at 432 px.", "fix": "Model the ghost as frosted rack rows with aisle gaps and a soft cast shadow on the pad."},
+  {"slide": 9, "problem": "Haze washes the 40 bay field into mid tones and the close lacks a bright edge.", "fix": "Lower the sun, pull the haze back, and drop the camera so the field fills the lower half."}
+ ]}

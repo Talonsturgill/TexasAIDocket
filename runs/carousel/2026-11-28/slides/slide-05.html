@@ -1,0 +1,221 @@
+<!doctype html>
+<!-- 2026-11-28, frame 5 of 9. USED OR NOT (c4). Inside an open medium voltage switchgear cabinet: three tin plated busbars
+     on red epoxy standoffs run off both edges of the frame, broken by a disconnect blade raised open
+     on its fibreglass rod. A yellow tag hangs from the open blade's tip, over the air gap, carrying the leased
+     capacity, set from FIG.leased_mw. Below the bus a dusty steel barrier shelf, then the lower compartment in indigo shade.
+     Type bottom left across the quiet lower compartment. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:944px; width:860px">Rent is due on all <span style="white-space:nowrap">910 MW,</span> used or not</h1>
+<p class="dek" data-follow="22" style="left:74px; width:860px; font-size:28px">Riot's release says "Rent is payable on the full 910 MW irrespective of utilization."</p>
+<div class="lab" id="l-tag" style="background:none; box-shadow:none; padding:0; font-size:33px; letter-spacing:0.01em; transform-origin:50% 50%"></div>
+
+<script>window.FIG = {"leased_mw": 910};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-11-28-groundlease-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The clause", counter: "05 / 09", src: "c4", fit: { min: 72, max: 88, maxLines: 2 } });
+  const F = window.FIG;
+
+  /* THE FIGURE. The tag carries the leased capacity, read from FIG, and the headline must say the same number. */
+  const tagText = F.leased_mw + ' MW';
+  const tagEl = document.getElementById('l-tag'); tagEl.textContent = tagText;
+  if (tagEl.textContent !== String(F.leased_mw) + ' MW') throw new Error('tag label ' + tagEl.textContent + ' disagrees with FIG.leased_mw ' + F.leased_mw);
+  if (document.getElementById('hook').textContent.indexOf(String(F.leased_mw) + ' MW') < 0) throw new Error('the headline does not carry FIG.leased_mw');
+
+  const R = CH.stage(TXT, gl, W, { fov: 40, near: 0.02, far: 40, fog: 0, exposure: 1.0 });
+  const RG = CH.rng(CH.SEED + 505);
+  const TAG_ALBEDO = 0xff8c00;   /* pre-compensated for the honey key and the wonder grade, so the PNG samples near #ffcc00 */
+
+  /* THE BAY, in close-up. One run of bus across the mounting pan of a switchgear section, broken by one disconnect blade
+   * thrown wide open. The pan is cobalt enamel with a gradient, so its shade goes indigo and violet, never grey. */
+  const WALLC = 0x3550d8;
+  const room = TXT.interior(R, { w: 3.6, d: 1.6, h: 2.4, floor: 'concrete', wall: WALLC, window: null, ceiling: true, light: 0.6 });
+  room.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === WALLC) m.material.name = 'enamel-paint'; });
+  TXT.studio(R, Object.assign(CH.studioOpts({ w: 3, d: 2 }), { env: 0.95, hemi: 0.4 }));
+  R.scene.remove(R.studio.sweep); R.room = room;
+  R.scene.background = new THREE.Color(0x1d2c86);
+
+  const PAN = -0.7, BZ = -0.46, YB = 1.20;            /* pan face, bus centre plane, bus height (metres) */
+  const BH = 0.10, BT = 0.012;
+  const JAW = -0.12, HINGE = 0.16, BLADE = HINGE - JAW, OPEN = 45 * Math.PI / 180;
+  const XL = -1.6, XR = 1.6;
+  {
+    const c = document.createElement('canvas'); c.width = 2048; c.height = 1448; const g = c.getContext('2d'), RN = CH.rng(CH.SEED + 71);
+    /* smooth lit painted steel: one soft vertical gradient, then a fine per pixel orange peel grain (no blotches, no scuffs) */
+    const gr = g.createLinearGradient(0, 0, 0, 1448); gr.addColorStop(0, '#4a6ae6'); gr.addColorStop(0.55, '#3a54d4'); gr.addColorStop(1, '#3330b0');
+    g.fillStyle = gr; g.fillRect(0, 0, 2048, 1448);
+    const id = g.getImageData(0, 0, 2048, 1448), d = id.data, GA = window.WALL_GRAIN || 6;
+    for (let i = 0; i < d.length; i += 4) { const n = (RN() + RN() + RN() - 1.5) * GA; d[i] += n; d[i + 1] += n; d[i + 2] += n * 0.8; }
+    g.putImageData(id, 0, 0);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.4), new THREE.MeshStandardMaterial({ name: 'enamel-paint-pan', map: t, roughness: 0.5, metalness: 0.1 }));
+    face.position.set(0, 1.2, PAN + 0.001); face.receiveShadow = true; R.scene.add(face);
+  }
+
+  /* tin plate: metal near 1, a warm highlight from the key, the cobalt room in its reflection */
+  const tin = new THREE.MeshPhysicalMaterial({ name: 'tin-plated-bus', color: 0xd4d2d0, metalness: 0.97, roughness: 0.24, clearcoat: 0.3, clearcoatRoughness: 0.25, envMapIntensity: 1.3 });
+  tin.userData.txSurface = 'brushed'; tin.userData.txRelief = 0.6;
+  const tinDead = new THREE.MeshStandardMaterial({ name: 'tin-dead-bus-dust', color: 0xffffff, metalness: 0.85, roughness: 0.6, envMapIntensity: 0.8 });
+  tinDead.userData.txSurface = 'brushed';
+  {
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 256; const g = c.getContext('2d'), RD = CH.rng(CH.SEED + 66);
+    g.fillStyle = '#8e93b0'; g.fillRect(0, 0, 1024, 256);
+    const top = g.createLinearGradient(0, 0, 0, 256); top.addColorStop(0, 'rgba(170,150,135,0.9)'); top.addColorStop(0.25, 'rgba(170,150,135,0.4)'); top.addColorStop(0.6, 'rgba(150,135,130,0.12)'); top.addColorStop(1, 'rgba(80,72,110,0.35)');
+    g.fillStyle = top; g.fillRect(0, 0, 1024, 256);
+    for (let i = 0; i < 300; i++) { const x = RD() * 1024, y = RD() * 256, r = 6 + RD() * 30, gg = g.createRadialGradient(x, y, 0, x, y, r); gg.addColorStop(0, 'rgba(150,130,125,' + (0.15 + RD() * 0.3).toFixed(2) + ')'); gg.addColorStop(1, 'rgba(150,130,125,0)'); g.fillStyle = gg; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+    for (let i = 0; i < 8000; i++) { g.fillStyle = 'rgba(70,64,80,' + (RD() * 0.3).toFixed(2) + ')'; g.fillRect(RD() * 1024, RD() * 256, 2, 2); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; tinDead.map = t;
+  }
+  const tinDull = new THREE.MeshStandardMaterial({ name: 'tin-cast-contact', color: 0xd2ccc0, metalness: 1.0, roughness: 0.3 });
+  const epoxy = new THREE.MeshStandardMaterial({ name: 'epoxy-resin', color: 0xc2401c, metalness: 0.0, roughness: 0.3 });
+  epoxy.userData.txSurface = 'plastic';
+  const glassRod = new THREE.MeshStandardMaterial({ name: 'fibreglass-resin-rod', color: 0xb4b9bd, metalness: 0.0, roughness: 0.38 });
+  glassRod.userData.txSurface = 'plastic';
+  const zinc = new THREE.MeshStandardMaterial({ name: 'galv-steel-bolt', color: 0xc4c8d0, metalness: 0.95, roughness: 0.35 });
+  const enamel = new THREE.MeshStandardMaterial({ name: 'enamel-paint-trim', color: 0x2c44c4, metalness: 0.1, roughness: 0.45 });
+  const spring = new THREE.MeshStandardMaterial({ name: 'stainless-spring', color: 0xd8dde4, metalness: 1.0, roughness: 0.25 });
+  const railMat = new THREE.MeshStandardMaterial({ name: 'steel-rail-scuffed', color: 0xaab2cc, metalness: 0.9, roughness: 0.38 });
+
+  const G = new THREE.Group(); R.scene.add(G);
+  const add = (m, x, y, z, par) => { m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; (par || G).add(m); return m; };
+  const zcyl = (r1, r2, h, seg) => { const g = new THREE.CylinderGeometry(r1, r2, h, seg || 24); g.rotateX(Math.PI / 2); return g; };
+  const hexGeo = zcyl(0.0125, 0.0125, 0.009, 6), washGeo = zcyl(0.016, 0.016, 0.0025, 28);
+  const bolt = (x, y, z) => { add(new THREE.Mesh(washGeo, zinc), x, y, z + 0.00125); const h = add(new THREE.Mesh(hexGeo, zinc), x, y, z + 0.007); h.rotation.z = RG() * 1.0; };
+  const SL = BZ - BT / 2 - PAN, stProf = [[0.0, 0], [0.036, 0], [0.036, 0.014], [0.026, 0.02]];
+  for (let b = 0.03; b < SL - 0.04; b += 0.032) stProf.push([0.025, b], [0.042, b + 0.006], [0.042, b + 0.01], [0.025, b + 0.018]);
+  stProf.push([0.03, SL - 0.012], [0.03, SL], [0.0, SL]);
+  const stGeo = new THREE.LatheGeometry(stProf.map(p => new THREE.Vector2(p[0], p[1])), 40); stGeo.rotateX(Math.PI / 2);
+  const flangeGeo = zcyl(0.048, 0.05, 0.008, 36);
+  const standoff = (x, y) => { add(new THREE.Mesh(stGeo, epoxy), x, y, PAN); add(new THREE.Mesh(flangeGeo, zinc), x, y, PAN + 0.004); };
+
+  /* THE BUS: live run in from the left edge to the jaw, dead run from the hinge out of the right edge, dimmer, dusty */
+  const y = YB;
+  add(TXT.roundedBox(JAW - XL, BH, BT, 0.0056, tin), (XL + JAW) / 2, y, BZ);
+  add(TXT.roundedBox(XR - HINGE, BH, BT, 0.0056, tinDead), (HINGE + XR) / 2, y, BZ);
+  [-0.62].forEach((x) => { standoff(x, y); bolt(x, y, BZ + BT / 2); });
+  [0.66].forEach((x) => { standoff(x, y); bolt(x, y, BZ + BT / 2); });
+  add(TXT.roundedBox(0.15, BH * 0.94, 0.008, 0.003, tinDull), -0.42, y, BZ + BT / 2 + 0.004);
+  add(TXT.roundedBox(0.15, BH * 0.94, 0.008, 0.003, tinDead), 0.44, y, BZ + BT / 2 + 0.004);
+  [-0.46, -0.38, 0.40, 0.48].forEach((x) => [0.026, -0.026].forEach((dy) => bolt(x, y + dy, BZ + BT / 2 + 0.008)));
+  /* the jaw, live: base, two spring fingers standing open to the air, the coil spring on its face */
+  standoff(JAW, y);
+  add(TXT.roundedBox(0.075, 0.06, 0.03, 0.005, tinDull), JAW, y + 0.005, BZ + 0.006);
+  [-0.015, 0.027].forEach((dz) => add(TXT.roundedBox(0.05, 0.075, 0.005, 0.0018, tin), JAW - 0.006, y + 0.055, BZ + dz));
+  const coil = []; for (let i = 0; i <= 120; i++) { const t = i / 120, a2 = t * Math.PI * 12; coil.push([JAW - 0.03 + t * 0.048, y + 0.075 + Math.cos(a2) * 0.007, BZ + 0.036 + Math.sin(a2) * 0.007]); }
+  const cm = TXT.tube(coil, 0.0016, spring, { segments: 240, radial: 6 }); cm.castShadow = true; G.add(cm);
+  bolt(JAW + 0.022, y - 0.012, BZ + 0.021);
+  /* the hinge, dead side */
+  standoff(HINGE, y);
+  add(TXT.roundedBox(0.08, 0.06, 0.03, 0.005, tinDull), HINGE, y + 0.005, BZ + 0.006);
+  [-0.018, 0.03].forEach((dz) => add(TXT.roundedBox(0.045, 0.08, 0.006, 0.002, tinDull), HINGE, y + 0.045, BZ + dz));
+  add(new THREE.Mesh(zcyl(0.008, 0.008, 0.07, 20), zinc), HINGE, y + 0.06, BZ + 0.006);
+  add(new THREE.Mesh(hexGeo, zinc), HINGE, y + 0.06, BZ + 0.042);
+  /* THE BLADE, thrown wide open */
+  const piv = new THREE.Group(); piv.position.set(HINGE, y + 0.06, BZ + 0.006); piv.rotation.z = -OPEN; G.add(piv);
+  [-0.011, 0.023].forEach((dz) => add(TXT.roundedBox(BLADE, 0.036, 0.005, 0.002, tin), -BLADE / 2 + 0.01, 0, dz - 0.006, piv));
+  add(TXT.roundedBox(0.03, 0.032, 0.03, 0.006, tinDull), -BLADE + 0.02, 0, 0, piv);
+  add(new THREE.Mesh(new THREE.TorusGeometry(0.014, 0.004, 10, 28), zinc), -BLADE + 0.005, 0.032, 0.006, piv);
+  add(TXT.roundedBox(0.08, 0.024, 0.012, 0.004, epoxy), 0.04, 0, 0.042, piv);
+  /* the operating rod: grey fibreglass from the crank down to the mechanism, clevis and pin at the crank, ferrule below */
+  const ce = [HINGE + 0.07 * Math.cos(OPEN), y + 0.06 - 0.07 * Math.sin(OPEN), BZ + 0.066], rBot = 0.98;
+  add(new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, ce[1] - rBot, 24), glassRod), ce[0], (ce[1] + rBot) / 2, ce[2]);
+  add(new THREE.Mesh(new THREE.CylinderGeometry(0.0125, 0.0125, 0.04, 24), zinc), ce[0], rBot + 0.02, ce[2]);
+  [-0.012, 0.012].forEach((dz) => add(TXT.roundedBox(0.03, 0.044, 0.004, 0.0015, zinc), ce[0], ce[1], ce[2] + dz));
+  add(new THREE.Mesh(new THREE.CylinderGeometry(0.0125, 0.0125, 0.03, 24), zinc), ce[0], ce[1] - 0.034, ce[2]);
+  add(new THREE.Mesh(zcyl(0.0045, 0.0045, 0.04, 12), zinc), ce[0], ce[1], ce[2]);
+
+  /* THE TAG, the accent and only here: hung from the open blade's tip ring, over the air gap */
+  G.updateMatrixWorld(true);
+  const ringW = piv.localToWorld(new THREE.Vector3(-BLADE + 0.005, 0.032, 0.006));
+  const TW = 0.14, THt = 0.15, TX = ringW.x, tagTop = ringW.y - 0.05, TZ = ringW.z + 0.03;
+  if (!(TX > JAW + 0.03 && TX < HINGE - 0.06)) throw new Error('the tag must hang over the air gap, from the open blade');
+  const cord = new THREE.MeshStandardMaterial({ name: 'cord-nylon', color: 0xf1e6cf, roughness: 0.7 });
+  const loop = []; for (let i = 0; i <= 40; i++) { const a2 = i / 40 * Math.PI * 2; loop.push([ringW.x + Math.cos(a2) * 0.016, ringW.y + Math.sin(a2) * 0.016, ringW.z + 0.008 + 0.004 * Math.sin(a2 * 2)]); }
+  G.add(TXT.tube(loop, 0.0018, cord, { segments: 80, radial: 6 }));
+  G.add(TXT.tube([[ringW.x, ringW.y - 0.016, ringW.z + 0.01], [TX + 0.002, tagTop + 0.02, TZ - 0.012], [TX, tagTop - 0.012, TZ]], 0.0018, cord, { segments: 30, radial: 6 }));
+  const tagGroup = new THREE.Group(); tagGroup.position.set(TX, tagTop, TZ); tagGroup.rotation.set(0.04, 0.10, 0.03); G.add(tagGroup);
+  const tagShape = [[-TW / 2, -THt], [TW / 2, -THt], [TW / 2, -0.03], [TW / 2 - 0.03, 0], [-TW / 2 + 0.03, 0], [-TW / 2, -0.03]];
+  const tagMat = new THREE.MeshStandardMaterial({ name: 'tag-card-accent', color: TAG_ALBEDO, metalness: 0, roughness: 0.75, emissive: 0x000000, emissiveIntensity: 0, envMapIntensity: 0.25 });
+  tagMat.userData.txSurface = 'plastic';
+  const tag = TXT.extrude(tagShape, 0.0025, tagMat, { bevelThickness: 0.0006, bevelSize: 0.0006 });
+  tag.castShadow = true; tag.receiveShadow = true; tagGroup.add(tag);
+  const grom = new THREE.Mesh(new THREE.TorusGeometry(0.008, 0.0028, 10, 24), zinc); grom.position.set(0, -0.016, 0.003); tagGroup.add(grom);
+  if (G.children.filter(o => o === tagGroup).length !== 1) throw new Error('one tag for the one leased figure');
+
+  /* rivet rows on the pan */
+  const domeGeo = new THREE.SphereGeometry(0.007, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2); domeGeo.rotateX(Math.PI / 2);
+  const rivetMat = new THREE.MeshStandardMaterial({ name: 'enamel-paint-rivet', color: 0x4a66e0, metalness: 0.3, roughness: 0.35 });
+  [-0.42, 0.50].forEach((x) => { for (let yy = 1.32; yy < 1.53; yy += 0.05) add(new THREE.Mesh(domeGeo, rivetMat), x, yy, PAN); });
+  for (let x = -0.9; x < 0.95; x += 0.05) add(new THREE.Mesh(domeGeo, rivetMat), x, 1.56, PAN);
+  /* the pan's lap seam behind the rivet row: a raised enamel step, a dark rubber line in it */
+  add(TXT.roundedBox(3.2, 0.03, 0.006, 0.003, enamel), 0, 1.56, PAN + 0.003);
+
+  /* THE SILL and the racking rails, running toward the camera under the type, its front edge past the bottom of the frame */
+  const sillY = 0.94;
+  const dustC = document.createElement('canvas'); dustC.width = 1024; dustC.height = 1024; const dg = dustC.getContext('2d');
+  dg.fillStyle = '#4a3fc0'; dg.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 20000; i++) { dg.fillStyle = 'rgba(' + (RG() < 0.55 ? '236,196,150,' : '40,30,120,') + (0.04 + RG() * 0.12).toFixed(3) + ')'; dg.fillRect(RG() * 1024, RG() * 1024, 1 + RG() * 3, 1 + RG() * 3); }
+  const dr = dg.createLinearGradient(0, 0, 0, 1024); dr.addColorStop(0, 'rgba(210,180,150,0.75)'); dr.addColorStop(0.3, 'rgba(210,180,150,0.3)'); dr.addColorStop(1, 'rgba(210,180,150,0.12)'); dg.fillStyle = dr; dg.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 160; i++) { const x = RG() * 1024, yy = RG() * 1024, r = 10 + RG() * 50, gg = dg.createRadialGradient(x, yy, 0, x, yy, r); gg.addColorStop(0, 'rgba(200,170,140,' + (0.1 + RG() * 0.2).toFixed(2) + ')'); gg.addColorStop(1, 'rgba(200,170,140,0)'); dg.fillStyle = gg; dg.fillRect(x - r, yy - r, 2 * r, 2 * r); }
+  /* scuffed tracks along the rails, and the breaker truck's wheel marks in the dust between them */
+  [(-0.34 - XL) / (XR - XL), (0.40 - XL) / (XR - XL)].forEach((u) => { for (let k = 0; k < 18; k++) { dg.strokeStyle = 'rgba(230,236,255,' + (0.12 + RG() * 0.25).toFixed(2) + ')'; dg.lineWidth = 1 + RG() * 3; const xx = u * 1024 + (RG() - 0.5) * 40; dg.beginPath(); dg.moveTo(xx, 0); dg.lineTo(xx + (RG() - 0.5) * 16, 1024); dg.stroke(); } });
+  [0.43, 0.57].forEach((u) => { dg.strokeStyle = 'rgba(40,30,110,0.35)'; dg.lineWidth = 14; dg.beginPath(); dg.moveTo(u * 1024, 0); dg.lineTo(u * 1024 + 6, 1024); dg.stroke(); });
+  /* grit and boot scuffs over the dust, coarse enough to survive the grazing view of the sill */
+  for (let i = 0; i < 26000; i++) { dg.fillStyle = 'rgba(' + (RG() < 0.5 ? '250,214,170,' : '30,22,100,') + (0.10 + RG() * 0.22).toFixed(3) + ')'; dg.fillRect(RG() * 1024, RG() * 1024, 2 + RG() * 4, 1 + RG() * 2); }
+  for (let i = 0; i < 220; i++) { const x = RG() * 1024, yy = RG() * 1024, L = 20 + RG() * 90, an = (RG() - 0.5) * 0.5; dg.strokeStyle = 'rgba(' + (RG() < 0.5 ? '240,236,255,' : '28,20,96,') + (0.14 + RG() * 0.2).toFixed(2) + ')'; dg.lineWidth = 1.5 + RG() * 3; dg.beginPath(); dg.moveTo(x, yy); dg.lineTo(x + Math.cos(an) * L, yy + Math.sin(an) * L); dg.stroke(); }
+  const dustT = new THREE.CanvasTexture(dustC); dustT.colorSpace = THREE.SRGBColorSpace; dustT.anisotropy = 8;
+  const sillMat = new THREE.MeshStandardMaterial({ name: 'enamel-paint-sill', map: dustT, color: 0xffffff, metalness: 0.2, roughness: 0.62 });
+  const sillD = 1.4 - PAN;
+  add(TXT.roundedBox(XR - XL, 0.016, sillD, 0.005, sillMat), 0, sillY, PAN + sillD / 2);
+  /* the rails: angle steel, scuffed bright along the top, a stop block bolted at the back of each */
+  [-0.34, 0.40].forEach((x) => {
+    add(TXT.roundedBox(0.045, 0.035, sillD - 0.08, 0.006, railMat), x, sillY + 0.025, PAN + 0.04 + (sillD - 0.08) / 2);
+    add(TXT.roundedBox(0.008, 0.07, sillD - 0.08, 0.003, railMat), x + Math.sign(x) * 0.026, sillY + 0.043, PAN + 0.04 + (sillD - 0.08) / 2);
+    add(TXT.roundedBox(0.07, 0.05, 0.05, 0.008, enamel), x, sillY + 0.033, PAN + 0.05);
+    for (let z = PAN + 0.25; z < 1.3; z += 0.35) bolt(x, sillY + 0.043, z - 0.0);
+  });
+
+  /* THE CAMERA: lowered to just above the bus, close, the bus across the frame at mid height and out of both edges */
+  const gapMid = [(JAW + HINGE) / 2, YB, BZ];
+  CH.aim(THREE, R, TXT, [0.06, 1.40, 0.92], gapMid, 540, 860, 33);
+  const spec = CH.rigSpec(W, 3.2, 4096); spec.key = Object.assign({}, spec.key, { color: 0xffeedd, i: spec.key.i * 0.8, radius: 30 });
+  TXT.deckRig(R, spec, { target: [0.05, 1.1, -0.5], distance: 6, shadowFar: 14, normalBias: 0.004, light: { az: 14, el: 32 } });
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.0002; if ('intensity' in l.shadow) l.shadow.intensity = 0.7; } });
+  const cool = new THREE.DirectionalLight(0xaebcff, 0.7); cool.position.set(-3, 1.6, 4); R.scene.add(cool);
+  TXT.weather(R, { grime: 0.25, height: 0.3 });
+
+  /* the tag's printed figure rides the tag: projected centre and lean */
+  const cxy = CH.project(THREE, R, [TX + 0.008, tagTop - THt * 0.56, TZ + 0.005]);
+  const shot = await TXT.snapshot(R, {});
+  const cx = CH.develop(shot, gl);
+  const lr = tagEl.getBoundingClientRect();
+  tagEl.style.left = Math.round(cxy[0] - lr.width / 2) + 'px'; tagEl.style.top = Math.round(cxy[1] - lr.height / 2) + 'px';
+  tagEl.style.transform = 'rotate(' + (-0.03 * 57.3).toFixed(1) + 'deg) scaleX(0.95)';
+
+  CH.seat(cx, { a: 0.62, fade: 180 });
+  CH.seat(cx, { sel: '.dek', a: 0.45, fade: 100 });
+  /* the furniture over the lit pan gets the same soft seat, never a band */
+  CH.seat(cx, { sel: '.kick', a: 0.4, fade: 110 }); CH.seat(cx, { sel: '.count', a: 0.4, fade: 110 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.55, height: 220 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script></body></html>

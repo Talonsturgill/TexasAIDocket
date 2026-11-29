@@ -1,0 +1,17 @@
+{"lens": "reader", "round": 3,
+ "criteria": [
+  {"name": "artwork_craft", "weight": 0.22, "score": 7.5, "why": "Most frames are made for their own line and fill the frame with saturated lit colour (S1, S3, S6, S7, S8, S9). S5's clamp rig on a flat periwinkle wall does not read at feed size and the headline sits on its parts. S2's marker is about 17 px and the patchwork neighbours look procedural. S4 squeezes nine lines of small body text into the top right corner."},
+  {"name": "deck_coherence", "weight": 0.12, "score": 8.0, "why": "The spine holds across all nine and the empty pads recur and change state S1, S6, S9. S5 sits outside it as the one flat indoor wall."},
+  {"name": "claim_integrity", "weight": 0.20, "score": 8.0, "why": "Every numeral checked traces, sources are primary, and the tenant is never named. Two loose spots: the S9 headline states Riot's schedule with no attribution on the frame, and the caption's 'Riot's largest lease' rests on c9 while the rebuilt first comment leaves c9 out."},
+  {"name": "story_and_stakes", "weight": 0.16, "score": 7.5, "why": "What, where, money, the rent clause and an action with a deadline are clear. Nothing says how the draft large load agreement touches this site, and the local stake is never stated."},
+  {"name": "sequence_and_momentum", "weight": 0.10, "score": 7.5, "why": "The cover earns the swipe, S5 is the turn and S8 pays off the money. S2 and S3 could merge. S9 closes on a Riot date with the action in body text."},
+  {"name": "voice", "weight": 0.10, "score": 7.0, "why": "Clean and on register. Riot says opens most bodies and nothing local beyond the name. The caption hook and closing question are the most human lines."},
+  {"name": "variety", "weight": 0.10, "score": 7.5, "why": "A broad mix of worlds and cameras in a wonder tone. The pad field opener is familiar. The 30 day window was not re-audited by this judge."}
+ ],
+ "weighted_score": 7.61, "hard_fails": [], "ship": true,
+ "one_sentence_fix": "Make S9's headline the action a Texan can take and add one claim backed line saying how the draft applies to a 910 MW ERCOT load like Corsicana.",
+ "artwork_weakest_frames": [
+  {"slide": 5, "problem": "An abstract clamp rig holding a 910 MW tag on a flat periwinkle wall that does not read at feed size, with the headline over the hardware.", "fix": "Model the 91 pad outlines from S6 as one relief with the tag on a single live pad and most bays dark but billed, headline in open sky."},
+  {"slide": 2, "problem": "The county slab reads as a procedurally tiled shape, the 17 px marker vanishes at feed size, and the patchwork neighbours add noise.", "fix": "Lower the camera and crop to the county's eastern half so the marker is 60 px or more with a cast shadow, and quiet the neighbours to one material."},
+  {"slide": 4, "problem": "Nine lines of small body text crammed into the top right beside the section, which sits low and left.", "fix": "Pull back so the section takes the lower two thirds centred, with the headline full width across the top and the body cut to two pills."}
+ ]}

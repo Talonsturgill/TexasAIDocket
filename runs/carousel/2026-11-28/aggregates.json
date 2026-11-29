@@ -1,0 +1,97 @@
+{
+ "date": "2026-11-28",
+ "_note": "Every count the deck states, with the claim it was quoted from or the code that computed it.",
+ "aggregates": [
+  {
+   "phrase": "three phases",
+   "slide": "slide-06.html",
+   "kind": "count",
+   "value": 3,
+   "from_claims": [
+    "c3"
+   ],
+   "computed_by": "compute.py figures.json phase_count, the phases listed in the delivery schedule"
+  },
+  {
+   "phrase": "One bay, 10 MW",
+   "slide": "slide-06.html",
+   "kind": "ratio",
+   "value": 10,
+   "from_claims": [
+    "c3"
+   ],
+   "computed_by": "compute.py figures.json bay_mw, the greatest common divisor of the three phases, a drawing rule and not a measurement",
+   "of": 910
+  },
+  {
+   "phrase": "15 year",
+   "slide": "slide-01.html",
+   "kind": "duration",
+   "value": 15,
+   "quoted_from": "c1",
+   "quote": "Riot has signed a 15-year triple-net powered land lease with a leading Frontier AI Lab for the entirety of the Company’s Corsicana campus, covering 910 MW of critical IT capacity on a contiguous 332-acre parcel."
+  },
+  {
+   "phrase": "15 year",
+   "slide": "slide-08.html",
+   "kind": "duration",
+   "value": 15,
+   "quoted_from": "c1",
+   "quote": "Riot has signed a 15-year triple-net powered land lease with a leading Frontier AI Lab for the entirety of the Company’s Corsicana campus, covering 910 MW of critical IT capacity on a contiguous 332-acre parcel."
+  },
+  {
+   "phrase": "60 days",
+   "slide": "slide-06.html",
+   "kind": "duration",
+   "value": 60,
+   "quoted_from": "c3",
+   "quote": "400 MW in September 2027, 200 MW in January 2028 and 310 MW in July 2028, with rent on each phase commencing no later than 60 days after delivery of its powered pads"
+  },
+  {
+   "phrase": "Fifteen years",
+   "slide": "slide-08.html",
+   "kind": "duration",
+   "value": 15,
+   "quoted_from": "c1",
+   "quote": "Riot has signed a 15-year triple-net powered land lease with a leading Frontier AI Lab for the entirety of the Company’s Corsicana campus, covering 910 MW of critical IT capacity on a contiguous 332-acre parcel."
+  },
+  {
+   "phrase": "1,151 MW",
+   "slide": "slide-07.html",
+   "kind": "count",
+   "value": 1151,
+   "quoted_from": "c14",
+   "quote": "Riot has now leased 1,151 MW of critical IT capacity, representing approximately $38 billion of long-term contracted revenue"
+  },
+  {
+   "phrase": "15 years",
+   "slide": "caption.txt",
+   "kind": "duration",
+   "value": 15,
+   "quoted_from": "c1",
+   "quote": "Riot has signed a 15-year triple-net powered land lease with a leading Frontier AI Lab for the entirety of the Company’s Corsicana campus, covering 910 MW of critical IT capacity on a contiguous 332-acre parcel."
+  },
+  {
+   "slide": "first_comment.txt",
+   "kind": "count",
+   "phrase": "two first party accounts",
+   "value": 2,
+   "from_claims": [
+    "c1",
+    "c12"
+   ],
+   "computed_by": "sources_block.py, the cited documents whose publisher is the company itself (the Riot release and the Riot Corsicana page)"
+  },
+  {
+   "slide": "first_comment.txt",
+   "kind": "count",
+   "phrase": "two official records",
+   "value": 2,
+   "from_claims": [
+    "c25",
+    "c27"
+   ],
+   "computed_by": "sources_block.py, the cited documents published by a state agency (the TDLR project record and the PUCT Project 59999 filing)"
+  }
+ ]
+}

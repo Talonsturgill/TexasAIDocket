@@ -1,0 +1,214 @@
+{
+ "weighted_score": 7.34,
+ "judges": [
+  7.14,
+  7.58,
+  7.25
+ ],
+ "spread": 0.44,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.0,
+   "weight": 0.22,
+   "judges": [
+    7.0,
+    6.8,
+    7.2
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.5,
+   "weight": 0.12,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  "claim_integrity": {
+   "score": 7.5,
+   "weight": 0.2,
+   "judges": [
+    7.0,
+    8.5,
+    7.5
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.5,
+   "weight": 0.16,
+   "judges": [
+    7.5,
+    8.0,
+    7.0
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    7.0
+   ]
+  },
+  "voice": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.0,
+    7.0
+   ]
+  },
+  "variety": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    6.5,
+    7.5,
+    7.5
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 1 refused on the threshold, not on a fault, and scored 7.14 against a 8.0 bar. That dissent is carried in the median",
+  "judge 2 refused on the threshold, not on a fault, and scored 7.58 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 7.25 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 1,
+   "score": 7.14,
+   "reason": "judge 1 refused on the threshold, not on a fault, and scored 7.14 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 2,
+   "score": 7.58,
+   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.58 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 3,
+   "score": 7.25,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.25 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "contested": [
+  "claim_integrity"
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Anonymous brown polygon, 12 px chip, seam under the dek.",
+     "fix": "Tilt and pull back to the whole outline among lower neighbours, a magnified callout of the chip, seams clear of the dek."
+    },
+    {
+     "judge": 2,
+     "problem": "Pin a golf ball, chip 12 px, maroon wash with seams under the dek.",
+     "fix": "Tilt off plan toward Corsicana and push in until the chip on a plinth is at least 8 percent of the frame width; set type over the smooth raised county face."
+    },
+    {
+     "judge": 3,
+     "problem": "Pin and outline do not read at 432 px.",
+     "fix": "Whole outline among lower neighbours, pin scaled up."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Dek on a purple blur plate; tenant volume reads as candy; stack under half the frame.",
+     "fix": "Scale the stack, set the dek on bare sweep, crisp rack silhouettes."
+    },
+    {
+     "judge": 2,
+     "problem": "Type on dark blurred plates; ghost reads as ribbon.",
+     "fix": "Swing the stack left so the right half is clean sweep, remove the washes, crisp cabinet rows."
+    },
+    {
+     "judge": 3,
+     "problem": "Ghost machines do not read; a red rectangle on the section; dek on a smudge.",
+     "fix": "Set the compute volume on the pad with contact, delete the red rectangle, seat the dek in open sky."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Matte pastel boxes; the open break does not read without the headline.",
+     "fix": "One bus run with one blade thrown wide open in close up, tin metal, dim dead side, tag at the gap."
+    },
+    {
+     "judge": 2,
+     "problem": "Reads as a toy shelf; plank-like bars; empty purple floor under the type.",
+     "fix": "Lower the camera so tin bus runs off both edges at mid frame, one wide-open blade beside the tag, racking rails and a sill in the floor band."
+    },
+    {
+     "judge": 3,
+     "problem": "Switchgear reads as a toy, outside the sky palette.",
+     "fix": "Tin plated bus with joints and dust, grey gang rod, interior toward violet navy."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Block under a third of the frame; dek on a navy blob.",
+     "fix": "Camera at about 12 m, longer lens, block fills half the frame; dek in open sky, no blob."
+    },
+    {
+     "judge": 2,
+     "problem": "Flat lavender tray, blank bloom, dek on a dark blob plate.",
+     "fix": "Camera at about 12 m with a tighter lens so 40 warm chamfered bays fill half the frame; dek in open sky."
+    },
+    {
+     "judge": 3,
+     "problem": "Dek on a dark cloud reading as a plate; bays pinkish.",
+     "fix": "Dek in the open sky band, drop the cloud wash, warm the block."
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Plain near slab face takes the lower third; field and towers small.",
+     "fix": "Camera lower, horizon to mid frame."
+    },
+    {
+     "judge": 2,
+     "problem": "Dead band of gradient sky between dek and towers.",
+     "fix": "Lower the horizon about 10 percent and bring the towers forward."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 1,
+ "rounds": 1,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 1,
+ "rung": 8.0,
+ "work_order": "no judge found a hard fail, and the median 7.34 is under this round's rung of 8.0. KEEP EDITING: fix the judges' named defects, re-render and re-score. At the round cap the finished deck ships whatever it scored. Start with the frames the judges charge the art for, in this order, slides 2, 4, 5, 9, 1 (`artwork_weakest_frames`), one concrete change each",
+ "craft_floor": "pending, because a deck under its rung is sent back by the work order first"
+}

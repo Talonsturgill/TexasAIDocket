@@ -1,0 +1,151 @@
+<!doctype html>
+<!-- 2026-11-28, frame 3 of 9, 345 KV. BESPOKE. A worm's eye at half a metre in prairie grass at the foot of a 345 kV
+     lattice tower (kit transmission_tower, voltage read from FIG.kv, glass strings, twin bundle), its body rising off the
+     top edge, the line running across the field past a second tower to a small 345 kV substation on the horizon.
+     v2wonder golden hour, the sun just off the right edge. The type sits in the cobalt sky column at left. No accent. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css"></head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:190px; width:470px; text-align:left">A direct 345&nbsp;kV tie to the grid</h1>
+<p class="dek" data-follow="30" style="left:74px; width:430px; font-size:29px">Riot says the Corsicana site has a direct 345 kV transmission interconnection.</p>
+<script>window.FIG = {"kv": 345};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-11-28-groundlease-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "345 kV", counter: "03 / 09", src: "c13", fit: { min: 72, max: 98, maxLines: 4 } });
+  const F = window.FIG;
+  const FOV = 62;
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 6000, fog: 0.0007 });
+
+  /* THE LIGHT: a low golden sun on the deck's bearing, lowered for this frame; the sky's glow sits at the same el */
+  const LIGHT = { az: -48, el: 13 };
+  const world = Object.assign({}, TXT.worlds.v2wonder, { skyEl: LIGHT.el, clouds: 0.2 });
+
+  /* THE CAMERA: 1.4 m above the clay, looking 18 degrees off the sun's bearing so the sun sits behind the hero tower.
+   * f is the view bearing, rt the screen right, `at(d, lat)` a ground point d metres ahead and lat metres to the right. */
+  const CAM = [0, 2.2, 0];
+  const fb = CH.bearing(TXT, 18), f = new THREE.Vector2(fb[0], fb[1]).normalize(), rt = new THREE.Vector2(-f.y, f.x);
+  const at = (d, lat) => [CAM[0] + f.x * d + rt.x * lat, CAM[2] + f.y * d + rt.y * lat];
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+  /* THE LINE, read from FIG.kv: the hero tower, one structure behind the camera so the near spans run overhead, and the
+   * hero's own conductors strung straight down into the dead end gantry of the campus substation in the left midground */
+  const T0 = at(32, 8), SUB = at(108, -22);
+  const dl = new THREE.Vector2(SUB[0] - T0[0], SUB[1] - T0[1]).normalize();
+  /* the hero is the line's dead end before the yard: every span it carries runs to the gantry, none crosses its body */
+  const ry = Math.atan2(dl.x, dl.y);
+  const line = K.make('power_line', { structure: 'transmission_tower', voltage: F.kv, insulator: 'glass', seed: 345,
+    structures: [[T0[0], T0[1], ry]] });
+  const towers = line.children.filter(c => c.userData && c.userData.kv != null);
+  if (towers.length !== 1) throw new Error('the line drew ' + towers.length + ' towers, expected 1');
+  towers.forEach(t => { if (t.userData.kv !== F.kv) throw new Error('a tower was built for ' + t.userData.kv + ' kV, FIG says ' + F.kv); });
+  const hero = towers[0];
+  hero.userData.attach.forEach(a => { if (a.n !== 2) throw new Error('a 345 kV phase should hang a twin bundle, drew ' + a.n); });
+  /* the kit's barbed wire anti climb band at 3.4 m read as stray strands across the body at this camera: collapse the
+   * thin hardware triangles that lie wholly inside that band, on both towers */
+  towers.forEach(t => t.traverse(m => {
+    if (!m.isMesh || !m.geometry || !m.geometry.attributes.position) return;
+    const P = m.geometry.attributes.position, I = m.geometry.index;
+    const band = (k) => { const y = P.getY(k); return y > 3.36 && y < 3.9; };
+    const bolt = (k) => { const x = P.getX(k), z = P.getZ(k); return x > 0.5 && z > 0.5 && Math.abs(x - z) < 0.035; };
+    const plate = (k) => { const x = P.getX(k), y = P.getY(k), z = P.getZ(k); return Math.abs(x) < 0.2 && y > 2.3 && y < 2.9 && z > 2.5; };
+    const small = (a, b, c) => Math.max(V(P.getX(a), P.getY(a), P.getZ(a)).distanceTo(V(P.getX(b), P.getY(b), P.getZ(b))), V(P.getX(b), P.getY(b), P.getZ(b)).distanceTo(V(P.getX(c), P.getY(c), P.getZ(c)))) < 0.25;
+    const tri = (a, b, c) => (band(a) && band(b) && band(c)) || (bolt(a) && bolt(b) && bolt(c) && small(a, b, c) && P.getY(a) > 2.7) || (plate(a) && plate(b) && plate(c));
+    const inBand = null;
+    if (I) { for (let i = 0; i < I.count; i += 3) if (tri(I.getX(i), I.getX(i + 1), I.getX(i + 2))) { I.setX(i + 1, I.getX(i)); I.setX(i + 2, I.getX(i)); } I.needsUpdate = true; }
+    else { for (let i = 0; i < P.count; i += 3) if (tri(i, i + 1, i + 2)) { P.setXYZ(i + 1, P.getX(i), P.getY(i), P.getZ(i)); P.setXYZ(i + 2, P.getX(i), P.getY(i), P.getZ(i)); } P.needsUpdate = true; }
+  }));
+  TXT.add(R, line);
+  TXT.contact(R, hero, { radius: 7, opacity: 0.55 });
+
+  const sub = K.make('substation', { size: 'small', kv: F.kv, leads: false, seed: 11 });
+  sub.position.set(SUB[0], 0, SUB[1]); sub.rotation.y = ry; TXT.add(R, sub);
+  line.updateMatrixWorld(true); sub.updateMatrixWorld(true);
+
+  /* the hero's conductors, each twin bundle strung as a sagging span into its phase on the gantry's incoming side */
+  const cond = K.mat('alu-conductor', { color: 0xb4bcc6, metalness: 0.9, roughness: 0.35 }, true);
+  const span = (A, B, sag, r) => {
+    const pts = []; for (let k = 0; k <= 48; k++) { const t = k / 48; pts.push(A.clone().lerp(B, t).add(V(0, -4 * sag * t * (1 - t), 0))); }
+    const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 96, r, 5, false), cond); m.castShadow = true; R.scene.add(m);
+  };
+  const gp = [-11, 11].map(xb => [-1, 0, 1].map(i => sub.localToWorld(V(xb + i * 4.6, 15.22, -33.95))));
+  const att = hero.userData.attach, byC = [0, 1].map(c => att.filter(a => a.circuit === c).sort((p, q) => p.phase - q.phase));
+  const cen = byC.map(L => L.reduce((s2, a) => s2.add(hero.localToWorld(V(a.x, a.y, a.z))), V(0, 0, 0)).multiplyScalar(1 / L.length));
+  const bayFor0 = cen[0].distanceTo(gp[0][1]) <= cen[0].distanceTo(gp[1][1]) ? 0 : 1;
+  let strung = 0;
+  byC.forEach((L, c) => {
+    const bay = gp[c === 0 ? bayFor0 : 1 - bayFor0];
+    L.forEach((a, k) => {
+      const g = bay[k];
+      bundlePts2(a.n, a.spacing).forEach(([dx, dy]) => { span(hero.localToWorld(V(a.x + dx, a.y + dy, a.z)), g.clone().add(V(0, 0, 0)), 3.2, 0.03); strung++; });
+    });
+  });
+  function bundlePts2(n, sp) { return n === 2 ? [[-sp / 2, 0], [sp / 2, 0]] : [[0, 0]]; }
+  if (strung !== 12) throw new Error('strung ' + strung + ' subconductors into the substation, a double circuit twin bundle is 12');
+
+  /* THE CAMPUS the line ends at: a row of empty powered bays on the clay in front of the substation, each warm white
+   * chamfered slab taped in the accent around its module footprint and along the top edge where Riot's part ends.
+   * Illustrative only, no count is claimed. The tape is unlit and outside the tone curve so it lands on the accent. */
+  const tapeM = new THREE.MeshBasicMaterial({ color: 0xffc600, toneMapped: false }); tapeM.userData.txSurface = false;
+  const bays = K.make('pad_row', { count: 6, perRow: 3, lit: false, tape: false, lod: 'high' });
+  const B = CH.BAY;
+  bays.children.forEach(bay => {
+    const top = bay.userData.top || (B.h + 0.02), t = 0.09, L = B.tapeW, D = B.tapeD;
+    const add = (w, h, d, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), tapeM); m.userData.txBevel = false; m.position.set(x, y, z); bay.add(m); };
+    add(L + t, 0.006, t, 0, top + 0.003, D / 2); add(L + t, 0.006, t, 0, top + 0.003, -D / 2);
+    add(t, 0.006, D, L / 2, top + 0.003, 0); add(t, 0.006, D, -L / 2, top + 0.003, 0);
+    add(B.w - 0.1, 0.07, 0.012, 0, top - 0.04, B.d / 2 + 0.006);
+  });
+  const corner = at(56, -21);   /* K.make centres the block on this point */
+  bays.position.set(corner[0], 0, corner[1]); bays.rotation.y = Math.atan2(-rt.y, rt.x); TXT.add(R, bays);
+  bays.updateMatrixWorld(true);
+  const bb = new THREE.Box3().setFromObject(bays); const padAvoid = [bb.min.x - 1, bb.min.z - 1, bb.max.x + 1, bb.max.z + 1];
+  TXT.contact(R, bays, { opacity: 0.5 });
+
+  /* clay splash on the hero's footings: a stained skirt of blackland clay thrown up round each pier */
+  const splash = K.mat('clay-splash-dirt', { color: 0x5a4033, roughness: 1.0 }, true);
+  const feet = new THREE.Group();
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+    const sk = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.56, 0.22, 24, 1, true), splash); sk.position.set(sx * 4.6, 0.09, sz * 4.6); feet.add(sk);
+    const mound = new THREE.Mesh(new THREE.SphereGeometry(1.3, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), splash); mound.scale.set(1, 0.1, 1); mound.position.set(sx * 4.6, -0.02, sz * 4.6); feet.add(mound);
+  });
+  feet.position.set(T0[0], 0, T0[1]); feet.rotation.y = ry; feet.traverse(m => { if (m.isMesh) m.receiveShadow = true; }); TXT.add(R, feet);
+
+  TXT.sky(R, world);
+  /* UMBER BLACKLAND CLAY, violet in shadow: the sky's reflection damped so the grazing view never reads as water */
+  const gnd = TXT.ground(R, { surface: 'dirt', color: '#5a4033', size: 5000, seed: 28 });
+  (gnd && gnd.traverse ? gnd : { traverse: () => {} }).traverse(m => { if (m.isMesh && m.material) { m.material.envMapIntensity = 0.1; m.material.roughness = 1.0; } });
+  /* clumped bunchgrass with clay between the clumps, eight tuft shapes of varied height, plus clods on the clay */
+  TXT.scatter(R, { kind: 'grass', count: 15000, area: [at(40,0)[0] - 60, at(40,0)[1] - 60, at(40,0)[0] + 60, at(40,0)[1] + 60], avoid: [padAvoid], seed: 31, variants: 8, blades: 16, clumping: 0.85, nearRadius: 10, scale: [0.3, 1.25], colors: ['#b5683a', '#c98a4a', '#9a5a30', '#d9a35a', '#a8733e'] });
+  TXT.scatter(R, { kind: 'grass', count: 9000, area: [at(130,-40)[0] - 120, at(130,-40)[1] - 120, at(130,-40)[0] + 120, at(130,-40)[1] + 120], avoid: [padAvoid], seed: 37, variants: 6, clumping: 0.8, near: false, scale: [0.4, 1.0], colors: ['#b5683a', '#c98a4a', '#8e5a32'] });
+  TXT.scatter(R, { kind: 'stone', count: 500, area: [CAM[0] - 25, CAM[2] - 25, CAM[0] + 25, CAM[2] + 25], seed: 41, scale: [0.03, 0.09], colors: ['#8a6248', '#9a6e50', '#7a5640'] });
+
+  /* aim: the hero tower's footings on the horizon at the right */
+  const look = CH.aim(THREE, R, TXT, CAM, [T0[0], 0, T0[1]], 770, 1060, FOV);
+  TXT.frame(R, { fov: FOV, from: CAM, look });
+
+  const spec = CH.rigSpec(W, 120, 4096);
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts([T0[0], 0, T0[1]], { distance: 160, shadowFar: 420, normalBias: 0.02 }), { light: LIGHT }));
+  TXT.weather(R, { grime: 0.35, height: 0.6 });
+
+  const cx = CH.develop(await TXT.snapshot(R, {}), gl);
+  CH.seat(cx, { a: 0.42, fade: 220 });
+  CH.seat(cx, { sel: '.dek', a: 0.3, fade: 160 });
+  ['.count', '.tx-site', '.src'].forEach(sel => CH.seat(cx, { sel, a: 0.22, fade: 140 }));
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.5, height: 230 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script></body></html>

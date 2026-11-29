@@ -1,0 +1,186 @@
+<!doctype html>
+<!-- 2026-11-28, frame 9 of 9, the close. BESPOKE, LOOK V2 wonder. A spatial scene through txthree.js: a high oblique, 47 m
+up on a 70 degree lens, corner-on over the first block of empty powered bays toward a sun sitting on the horizon. Four lanes of ten bays
+(FIG.bays_p1 / FIG.bays_per_row lanes, asserted), every taped footprint lit in the accent, because the accent means the
+leased capacity. Each bay stands on a chamfered concrete plinth so the block has mass. Beside and beyond the block the later
+ground is bare graded clay with dozer tread, staked only as faint empty string footprints at pad scale, no tape. One 345 kV
+tower stands large on the left edge. No machine stands on any bay,
+no people, no text in the art, no likeness of the real site. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:132px; width:930px; text-align:left">The first 400 MW is due September 2027</h1>
+<p class="dek" data-follow="22" style="left:74px; width:920px; font-size:26px">The utility commission's draft standard agreement for large loads connecting to the ERCOT grid would require water and energy disclosure. Comments go through its Interchange in Project 59999 by December 14th.</p>
+<script>window.FIG = {"bays_p1": 40, "bays_per_row": 10};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-11-28-groundlease-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "What comes next", counter: "09 / 09", src: "c3 c27 c28 c30 c32", fit: { min: 84, max: 98, maxLines: 2 } });
+
+  const F = window.FIG, deg = Math.PI / 180;
+  const LANES = F.bays_p1 / F.bays_per_row;
+  if (!Number.isInteger(LANES)) throw new Error('FIG.bays_p1 ' + F.bays_p1 + ' is not whole rows of ' + F.bays_per_row);
+
+  const FOV = 70;
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.1, far: 6000, fog: 0.00022 });
+
+  /* THE SUN: on the horizon just right of where the lanes vanish, under the open end of the dek's last line */
+  const SUN_AZ = 128, SKY_EL = 0.6, KEY_EL = 7, YAW = 27.88, PITCH = 21.0;
+  TXT.sunDir = () => { const a = SUN_AZ * deg, e = SKY_EL * deg; return new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)).normalize(); };
+
+  const BX0 = 2, BZ0 = -12;
+  const CAM = [-9.67, 47.5, 37.8];   /* solved in work/render-09/tmp/solve.py: corner-on, the horizon in the gap between hook and dek, all 40 bays
+   * between CSS y 666 and 1135 and x 170 to 998. A 14 m camera can't do it: the block is 62 by 70 m, so at any height that
+   * keeps its full width in frame a camera that low sees it as a strip of 6 degrees. Height and a corner view are what fill. */
+  TXT.frame(R, { fov: FOV, from: CAM, look: [CAM[0] + 100 * Math.sin(YAW * deg), CAM[1] - 100 * Math.tan(PITCH * deg), CAM[2] - 100 * Math.cos(YAW * deg)] });
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2wonder, { el: [1, 2], zenith: 0x1a2a98, horizon: 0x3f55d0, haze: 0xf6b47c, sunDisc: 26, glow: 1.0, horizonGlow: 0.95, span: 0.22, clouds: 0.16, envIntensity: 0.38 }));
+  TXT.ground(R, { surface: 'dirt', color: '#5a4033', size: 6000, seed: 11 });
+
+  /* THE GRADED PAD: the whole later ground, scraped flat, a warmer clay than the prairie with dozer tread running to the sun */
+  const PAD = { x0: -700, x1: 400, z0: 60, z1: -900, h: 0.14 };
+  const rr = CH.rng(90281);
+  const treadTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    g.fillStyle = '#7a5040'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9000; i++) { const v = rr(); g.fillStyle = v < 0.5 ? 'rgba(70,40,40,' + (rr() * 0.18).toFixed(3) + ')' : 'rgba(190,130,96,' + (rr() * 0.14).toFixed(3) + ')'; g.fillRect(rr() * w, rr() * h, 2 + rr() * 6, 2 + rr() * 6); }
+    for (let p = 0; p < 7; p++) {
+      const x = (p + 0.3 + rr() * 0.4) * w / 7;
+      [-30, 30].forEach((o) => {
+        g.fillStyle = 'rgba(60,34,38,0.20)'; g.fillRect(x + o - 14, 0, 28, h);
+        g.fillStyle = 'rgba(48,26,34,0.28)'; for (let y = 0; y < h; y += 9) g.fillRect(x + o - 14, y, 28, 3);
+      });
+    }
+  }, [6, 16]);
+  const padMat = K.mat('graded-clay-pad', { color: 0xffffff, map: treadTex, roughness: 0.94 }, true);
+  const pad = TXT.roundedBox(PAD.x1 - PAD.x0, PAD.h, PAD.z0 - PAD.z1, 0.06, padMat);
+  pad.position.set((PAD.x0 + PAD.x1) / 2, PAD.h / 2, (PAD.z0 + PAD.z1) / 2); pad.receiveShadow = true; TXT.add(R, pad);
+
+  /* THE FIRST BLOCK: LANES lanes of FIG.bays_per_row bays, every lane running toward the sun. Each bay stands on a 0.55 m
+   * chamfered plinth of warm white concrete over a chalk apron, so the block has real mass and casts toward the camera. */
+  const B = CH.BAY, LANE_P = B.w + 1.6, ROW_P = B.d + 2.4, PL = 0.55;
+  /* WARM WHITE CONCRETE, near #efe4d2 and desaturated, so the yellow tape is the only saturated note on a bay: fine aggregate,
+   * a soft mottle, and edge wear (chipped light arrises over a faint clay-dust band) on every face of every slab */
+  const ra = CH.rng(5512);
+  const concWarm = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    g.fillStyle = '#efe4d2'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 260; i++) { const x = ra() * w, y = ra() * h, r = 30 + ra() * 90, gr = g.createRadialGradient(x, y, 0, x, y, r);
+      const c = ra() < 0.5 ? '120,104,88' : '255,250,240'; gr.addColorStop(0, 'rgba(' + c + ',' + (ra() * 0.07).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(' + c + ',0)');
+      g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+    for (let i = 0; i < 60000; i++) { const v = ra(); g.fillStyle = v < 0.45 ? 'rgba(96,84,74,' + (0.08 + ra() * 0.22).toFixed(3) + ')' : v < 0.8 ? 'rgba(255,252,246,' + (0.1 + ra() * 0.3).toFixed(3) + ')' : 'rgba(176,150,120,' + (0.1 + ra() * 0.2).toFixed(3) + ')';
+      const s = 1 + ra() * 2.6; g.fillRect(ra() * w, ra() * h, s, s); }
+    const E = 34; [[0, 0, w, E], [0, h - E, w, E], [0, 0, E, h], [w - E, 0, E, h]].forEach((b) => { g.fillStyle = 'rgba(140,104,80,0.16)'; g.fillRect(b[0], b[1], b[2], b[3]); });
+    for (let i = 0; i < 900; i++) { const side = Math.floor(ra() * 4), t = ra() * w, d = ra() * 12, s = 3 + ra() * 10;
+      const x = side < 2 ? t : (side === 2 ? d : w - d - s), y = side < 2 ? (side === 0 ? d : h - d - s) : t;
+      g.fillStyle = ra() < 0.6 ? 'rgba(252,248,240,0.55)' : 'rgba(110,86,70,0.35)'; g.fillRect(x, y, s, s * (0.5 + ra())); }
+  }, [1, 1]);
+  const plinthM = K.mat('conc-plinth-warm', { color: 0xf0ffe4, map: concWarm, roughness: 0.86 }, true);
+  plinthM.userData.txSurface = 'concrete';
+  /* the 0xf0ffe4 multiplier leans the albedo green of neutral on purpose: the violet sky fill and the wonder grade push white
+   * toward magenta, and the measured top then reads cream rather than salmon */
+  const chalkM = K.mat('conc-chalk-apron', { color: 0xf0e2c6, roughness: 0.96 }, true);
+  /* THE ACCENT, pre-compensated: an unlit, untonemapped band (hex read as sRGB by THREE.Color), a touch under #ffcc00 because
+   * the wonder grade lifts this yellow to about (251,217,18); measured on a patch test in work/render-09/gradetest */
+  const tapeA = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffc600), toneMapped: false, fog: false });
+  tapeA.userData.txSurface = false;
+  const TW = 0.56;
+  const block = new THREE.Group(); let drawn = 0;
+  for (let l = 0; l < LANES; l++) for (let k = 0; k < F.bays_per_row; k++) {
+    const cx0 = BX0 + l * LANE_P + B.w / 2, cz0 = BZ0 - k * ROW_P - B.d / 2;
+    const unit = new THREE.Group(); unit.position.set(cx0, PAD.h, cz0);
+    /* the chalk apron buried flush: its top sits 1 cm proud of the clay, no lip to its front edge */
+    const ap = TXT.roundedBox(B.w + 1.6, 0.06, B.d + 1.6, 0.01, chalkM); ap.position.y = -0.02; ap.userData.txBevel = false; unit.add(ap);
+    const pl = TXT.roundedBox(B.w + 0.3, PL, B.d + 0.3, 0.11, plinthM); pl.position.y = PL / 2 + 0.01; pl.castShadow = pl.receiveShadow = true; unit.add(pl);
+    const bay = K.make('compute_bay', { lit: true, tape: true, apron: false, lod: k < 5 ? 'high' : 'low' });
+    bay.traverse((m) => { if (m.isMesh && m.material && m.material.name === 'gl-concrete') m.material = plinthM; });
+    bay.position.y = PL + 0.01; unit.add(bay);
+    const ty = PL + 0.01 + bay.userData.top + 0.008, L = B.tapeW, D = B.tapeD;
+    [[0, D / 2, L + TW, TW], [0, -D / 2, L + TW, TW], [L / 2, 0, TW, D], [-L / 2, 0, TW, D]].forEach((t) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(t[2], 0.008, t[3]), tapeA); m.position.set(t[0], ty, t[1]); m.userData.txBevel = false; m.userData.txSurface = false; unit.add(m); });
+    unit.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    block.add(unit); drawn++;
+  }
+  if (drawn !== F.bays_p1) throw new Error('the first block drew ' + drawn + ' bays, FIG.bays_p1 says ' + F.bays_p1);
+  TXT.add(R, block);
+  block.children.forEach((u) => TXT.contact(R, u));
+
+  /* THE LATER GROUND: faint empty string footprints at pad scale, stepping toward the horizon. Illustrative layout, no count,
+   * no tape. Lanes left of the block from just past the camera, and the block's own lanes carried on beyond its far end. */
+  const strMat = K.mat('nylon-string-line', { color: 0xf596bc, emissive: 0xff6aa8, emissiveIntensity: 0.05, roughness: 0.8 }, true);
+  strMat.userData.txSurface = false;
+  const SH = PAD.h + 0.35, SR = 0.024, bars = [];
+  const stakes = new THREE.Group(); let si = 0;
+  const stakeAt = (x, z) => { const st = K.make('lath_stake', { seed: 300 + si++, flag: 0xff4f9a, tails: 2, mud: 0.2, lean: (rr() - 0.5) * 0.12 }); st.position.set(x, PAD.h, z); stakes.add(st); };
+  /* SPARSE STRING LINES, near and middle distance only: the lane lines either side of the block from its front row, and the
+   * block's own lane lines carried on past its far edge, all ending well short of the horizon. Cross strings and stakes only
+   * close in. No footprint rectangles, so the far ground stays plain graded clay and the block of 40 stands alone. */
+  const TOWER = [172, -450], Z_END = -165, Z_STAKE = -125;
+  const BZ1 = BZ0 - F.bays_per_row * ROW_P, XR = BX0 + LANES * LANE_P - 1.6;
+  const runs = [];
+  for (let l = 1; l <= 3; l++) { runs.push([BX0 - 0.8 - l * LANE_P, BZ0 + 2]); runs.push([XR + 0.8 + (l - 1) * LANE_P, BZ0 + 2]); }
+  for (let l = 0; l <= LANES; l++) runs.push([BX0 - 0.8 + l * LANE_P, BZ1 - 3]);
+  runs.forEach(([x, z0]) => {
+    if (Math.abs(x - TOWER[0]) < 8 || x < -10) return;
+    bars.push(K.bar([x, SH, z0], [x, SH, Z_END], SR, strMat, 5));
+    for (let z = z0; z > Z_STAKE; z -= 5 * ROW_P) stakeAt(x, z);
+  });
+  for (let z = BZ1 - 3 - 5 * ROW_P; z > Z_STAKE; z -= 5 * ROW_P) bars.push(K.bar([BX0 - 0.8 - 3 * LANE_P, SH, z], [XR + 0.8 + 2 * LANE_P, SH, z], SR, strMat, 5));
+  const strings = K.merge(bars, strMat); strings.castShadow = false; strings.receiveShadow = false; TXT.add(R, strings); TXT.add(R, stakes);
+
+  /* THE POWER: a 345 kV tower on the right, below the dek, its line running off behind the site past the sun */
+  const line = K.make('power_line', { structure: 'transmission_tower', voltage: 345, structures: [[TOWER[0], TOWER[1], -2.12], [TOWER[0] + 60, TOWER[1] - 400, -2.12]], seed: 4 });
+  TXT.add(R, line);
+
+  /* the prairie beyond the pad, catching the low sun */
+  TXT.scatter(R, { kind: 'grass', count: 9000, area: [-700, -1800, 700, -910], seed: 9, near: false, scale: [0.9, 1.7], colors: [0xc98a4a, 0xb5683a, 0xd9a060, 0x8e5a52] });
+
+  /* a stronger, lower honey key off the horizon that rakes the bay tops; fill and ambient eased so violet stays in the shade */
+  const spec = CH.rigSpec(W, 120, 4096);
+  spec.key = Object.assign({}, spec.key, { color: 0xffd6a0, i: spec.key.i * 2.0 });
+  spec.fill = Object.assign({}, spec.fill, { i: spec.fill.i * 0.6 }); spec.ambient = Object.assign({}, spec.ambient, { i: spec.ambient.i * 0.6 });
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts([30, 0, -50], { distance: 260, shadowFar: 600, normalBias: 0.045 }), { light: { az: SUN_AZ, el: KEY_EL } }));
+  /* BOUNCE: the honey key off the clay back onto the faces that turn toward the camera, so the plinth sides read warm concrete
+   * in shade rather than lilac. A sky-and-ground hemisphere in the clay's warm hue and a low unshadowed bounce from the camera side. */
+  R.scene.add(new THREE.HemisphereLight(0xe2e0c4, 0xd8b484, 0.8));
+  { const b = new THREE.DirectionalLight(0xffc080, 0.9); b.position.set(CAM[0], 14, CAM[2] + 60); b.target.position.set(30, 0, -45); b.castShadow = false; R.scene.add(b); R.scene.add(b.target); }
+  TXT.weather(R, { grime: 0.16, height: 0.3, mottle: 0.14, skip: [strings] });
+
+  const cx = CH.develop(await TXT.snapshot(R, {}), gl);
+  CH.seat(cx, { sel: '.hook', a: 0.62, fade: 260 });
+  /* THE DEK IN OPEN SKY: no blob. One full-width, edge-free deepening of the sky in the tone's cobalt behind the type, strongest
+   * at the dek's lines and gone before the horizon, so it reads as deeper sky and the sun below stays lit. */
+  { const d = document.querySelector('.dek').getBoundingClientRect(), y0 = 250, y1 = d.bottom + 130;
+    const g = cx.createLinearGradient(0, y0, 0, y1);
+    g.addColorStop(0, 'rgba(24,34,128,0)'); g.addColorStop((d.top - y0) / (y1 - y0), 'rgba(24,34,128,0.5)');
+    g.addColorStop((d.bottom - y0) / (y1 - y0), 'rgba(24,34,128,0.5)'); g.addColorStop(1, 'rgba(24,34,128,0)');
+    cx.fillStyle = g; cx.fillRect(0, y0, 1080, y1 - y0); }
+  /* the low sun sits in the open gap right of the hook's last word, where the cobalt seat veils it; a small honey bloom at its
+   * projected position gives the disc back without touching any line of type */
+  { const v = TXT.sunDir().multiplyScalar(4000).add(R.camera.position.clone()).project(R.camera);
+    const sx = (v.x + 1) / 2 * 1080, sy = (1 - v.y) / 2 * 1350;
+    if (v.z < 1 && sx > 0 && sx < 1080 && sy > 0 && sy < 1350) {
+      const g2 = cx.createRadialGradient(sx, sy, 0, sx, sy, 80);
+      g2.addColorStop(0, 'rgba(255,236,190,0.95)'); g2.addColorStop(0.16, 'rgba(255,214,150,0.8)'); g2.addColorStop(0.4, 'rgba(255,170,110,0.25)'); g2.addColorStop(1, 'rgba(255,150,100,0)');
+      cx.fillStyle = g2; cx.fillRect(sx - 80, sy - 80, 160, 160); } }
+  ['.kick', '.count'].forEach((sel) => CH.seat(cx, { sel, a: 0.45, fade: 140 }));
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.55, height: 230 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

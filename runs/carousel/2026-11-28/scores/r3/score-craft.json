@@ -1,0 +1,17 @@
+{"lens": "craft", "round": 3,
+ "criteria": [
+  {"name": "artwork_craft", "weight": 0.22, "score": 7.3, "why": "Each frame is its own commission and no two share a camera or world. Slides 3, 4, 6 and 7 clear the bar, slide 1 is a good cover and slide 8 now sits its type in a dark sky with no plate. Slide 9's pad grid appears to hover with a detached shadow, thin pink guide lines and banded ground, in a stagger that does not read as ten to a row. Slide 5 reads as a toy mechanism with smudge halos behind the kicker and counter and blurred bars at the edges. Slide 2's neighbour counties carry a blocky mosaic and the 17 px chip is carried only by the ring."},
+  {"name": "deck_coherence", "weight": 0.12, "score": 7.5, "why": "The spine holds, the yellow accent mostly carries one meaning, and the pad motif changes state across 1, 4, 6 and 9. Slide 2's electric blue and slide 4's hot magenta sweep sit outside the palette."},
+  {"name": "claim_integrity", "weight": 0.20, "score": 8.5, "why": "Every slide numeral traces to figures.json and a quoted primary claim, every dollar figure is labelled as Riot's estimate, and the tenant is never named. Nearly everything rests on Riot's own release, which is primary for the lease."},
+  {"name": "story_and_stakes", "weight": 0.16, "score": 7.5, "why": "County, parties, terms and an action with a body, project and deadline are named. The deck never says how the PUCT draft would apply to this campus."},
+  {"name": "sequence_and_momentum", "weight": 0.10, "score": 7.5, "why": "The cover earns the swipe and slide 5 is a real turn. Slides 2 and 3 could merge. The close lands as information rather than resolution."},
+  {"name": "voice", "weight": 0.10, "score": 7.0, "why": "Clean and on register. Riot says opens five of nine bodies and nothing local beyond the name."},
+  {"name": "variety", "weight": 0.10, "score": 7.5, "why": "Bespoke frames in a mixed medium. Not checked line by line against the ledgers. The pad grid from above is familiar."}
+ ],
+ "weighted_score": 7.61, "hard_fails": [], "ship": true,
+ "one_sentence_fix": "Rebuild the close as a hero frame, the 40 bay grid seated with contact shadows in four true rows of ten, guide lines and banded terrain removed, with a low camera.",
+ "artwork_weakest_frames": [
+  {"slide": 9, "problem": "The pad grid floats with a detached shadow, pink guide lines cross the ground, the terrain is banded and the stagger contradicts ten bays per row.", "fix": "Drop the grid onto the ground with contact shadows, remove the guide lines, lay 4 rows of 10 square to the camera, and use the cracked caliche of slide 8."},
+  {"slide": 5, "problem": "A toy mechanism on a flat wall with smudge halos behind the kicker and counter, blurred edge bars and a mono printed tag.", "fix": "Remove the two top washes, crop or sharpen the edge bars so the blade and tag fill half the frame, and set 910 MW as an accent pill."},
+  {"slide": 2, "problem": "A blocky low res mosaic on the neighbour counties and a 17 px chip that disappears at 432 px.", "fix": "Use the Navarro voronoi caliche at lower albedo on the neighbours and add a short accent pin above the true scale ring."}
+ ]}

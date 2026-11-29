@@ -5688,6 +5688,68 @@
     "hex": "#ff8a5a",
     "note": "Watch tone sweep floor under violet and navy."
    }
+  },
+  {
+   "date": "2026-11-28",
+   "carousel_no": 90,
+   "written_from": "deck_coherence's median L* per frame at 432 px off the final renders, layout_check's accent share, by update_ledgers.py.",
+   "register": "BESPOKE, LOOK V2 wonder tone, nine slide artists. One empty powered bay at a low three quarter with capped PVC stubs and yellow tape in a field of taped bays running to a 345 kV line (1), a TXBENCH relief of Navarro County with a concrete parcel chip at true map scale and a lathed pin (2), a 345 kV lattice tower from the grass with its conductors into a substation and a terrace of bays (3), an exploded pad in a studio sweep, clay section and duct bank under a chamfered pad and transformer with a frosted glass volume of rack rows above (4), an open two blade disconnect in a cobalt switchgear bay with a yellow tag on the live bus (5), three blocks of bays on plinths at 10 MW a bay split by chalk haul roads with dated pills (6), a teal gatehouse with a blank sun faded sign and a striped boom (7), fifteen survey stakes with pink pennants across shrink cracked clay (8), the first block of forty bays lit toward a low sun beside a 345 kV tower (9).",
+   "structural_laws": [],
+   "techniques": [
+    "an empty concrete pad close at a low three quarter in a field",
+    "a raked county tray with a ringed parcel at true scale",
+    "a worm's eye transmission tower into a substation",
+    "an exploded cutaway of a pad in a studio sweep",
+    "an open disconnect blade carrying the leased capacity tag",
+    "blocks of pads counted from the air",
+    "a gatehouse with a blank sign",
+    "a line of survey stakes at golden hour",
+    "a lit block of pads from a high corner oblique at low sun"
+   ],
+   "value": {
+    "per_frame_median_L": [
+     45.3,
+     36.2,
+     44.3,
+     36.9,
+     56.8,
+     44.8,
+     39.7,
+     27.5,
+     37.3
+    ],
+    "deck_median_L": 39.7,
+    "max_adjacent_delta": 19.9,
+    "mean_adjacent_delta": 10.45,
+    "note": "Measured by deck_coherence's median_lstar at 432 px off the final renders."
+   },
+   "accent": {
+    "hex": "#ffcc00",
+    "name": "wonder yellow",
+    "frames_above_floor": [
+     1,
+     4,
+     5,
+     6,
+     9
+    ],
+    "share": [
+     0.0077,
+     0.0,
+     0.0,
+     0.0136,
+     0.037,
+     0.0306,
+     0.0,
+     0.0,
+     0.0052
+    ],
+    "note": "The leased capacity the rent is owed on, only."
+   },
+   "ground": {
+    "hex": "#5a4033",
+    "note": "Umber blackland clay under the wonder sky, violet in shadow."
+   }
   }
  ]
 }

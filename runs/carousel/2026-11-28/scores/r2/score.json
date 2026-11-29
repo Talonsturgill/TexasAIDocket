@@ -1,0 +1,200 @@
+{
+ "weighted_score": 7.736,
+ "judges": [
+  7.67,
+  7.8,
+  7.56
+ ],
+ "spread": 0.24,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.4,
+   "weight": 0.22,
+   "judges": [
+    7.4,
+    7.3,
+    7.4
+   ]
+  },
+  "deck_coherence": {
+   "score": 8.0,
+   "weight": 0.12,
+   "judges": [
+    8.0,
+    8.0,
+    7.8
+   ]
+  },
+  "claim_integrity": {
+   "score": 8.3,
+   "weight": 0.2,
+   "judges": [
+    8.0,
+    8.5,
+    8.3
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.8,
+   "weight": 0.16,
+   "judges": [
+    7.8,
+    8.0,
+    7.3
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.6,
+    7.5,
+    7.2
+   ]
+  },
+  "voice": {
+   "score": 7.4,
+   "weight": 0.1,
+   "judges": [
+    7.4,
+    7.5,
+    7.0
+   ]
+  },
+  "variety": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.3,
+    7.5,
+    7.5
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 1 refused on the threshold, not on a fault, and scored 7.67 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 7.56 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 1,
+   "score": 7.67,
+   "reason": "judge 1 refused on the threshold, not on a fault, and scored 7.67 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 3,
+   "score": 7.56,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.56 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Flat cobalt type field over a tray of flat colour sectors with a 10 px chip, reading at feed size as a pin on an orange blob.",
+     "fix": "Lower to about 30 degrees and push in so the tray runs off both edges from y 700 down, with Navarro casting onto its neighbours and an accent pill leader to the chip."
+    },
+    {
+     "judge": 2,
+     "problem": "The 332 acre chip renders at about 9.9 px of 2160, so the subject is invisible. The disc floats in a flat blue room and the relief does not read as Navarro or ERCOT.",
+     "fix": "Drop the camera to a low 30 degree rake close on the parcel corner so the chip reads at true scale against a modeled 345 kV line and substation on the tray, and let the tray run off the bottom and right edges."
+    },
+    {
+     "judge": 3,
+     "problem": "A tray floating in a flat blue void with the true scale chip at 9.9 px, so the frame shows a county and a pin but no campus.",
+     "fix": "Seat the tray on a lit sweep with a contact shadow and ring the chip in the deck's yellow at true scale."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Dead bottom third under the headline and a speckled wall that reads as noise.",
+     "fix": "Drop the camera so the bus and switch base run into the bottom third, and use a smooth lit painted steel wall with one soft gradient."
+    },
+    {
+     "judge": 2,
+     "problem": "Toy-like bus and blade, the wall speckle reads as an artifact, the open blade does not say used or not to a lay reader, dead bottom band.",
+     "fix": "A smooth worn enamel panel lit from camera left, and a lower camera so the bus and the hanging 910 MW tag fill the middle and lower thirds with the tag's shadow carrying the mass down."
+    },
+    {
+     "judge": 3,
+     "problem": "The speckled backwall reads as noise, the bottom third is dead, and the 910 MW tag hangs from the live bus so rent paid while the blade is open does not read.",
+     "fix": "Smooth lit wall, hang the tag from the open blade itself, and run the bus and its shadow into the lower third."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "An isometric pad block floats on a flat violet field with no ground or contact.",
+     "fix": "Seat it on a sweep or caliche ground with a contact shadow and crop so it fills half the frame and runs off the lower left."
+    },
+    {
+     "judge": 2,
+     "problem": "The cutaway slab floats in a flat violet gradient and the ghost compute reads as a lilac blob at feed size.",
+     "fix": "Seat the slab on a sweep floor with a soft contact shadow, enlarge it to bleed off the left edge, and give the ghost compute visible rack edges with a rim light."
+    },
+    {
+     "judge": 3,
+     "problem": "The tenant's machines are a translucent lilac lump at 432 px.",
+     "fix": "Model the ghost as frosted rack rows with aisle gaps and a soft cast shadow on the pad."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The same pad module as frames 1 and 6 at a similar raking angle, so the close reads as a re-render.",
+     "fix": "Go low at one lit bay's edge with the others receding, or light only the 40 first phase bays among the unlit 51 of the full 91."
+    },
+    {
+     "judge": 2,
+     "problem": "Low contrast orange haze with no true dark, and the 40 bays repeat S6 with no single focal.",
+     "fix": "Cut the horizon fog, add a warm key from the right for long violet shadows, and light only the nearest row."
+    },
+    {
+     "judge": 3,
+     "problem": "Haze washes the 40 bay field into mid tones and the close lacks a bright edge.",
+     "fix": "Lower the sun, pull the haze back, and drop the camera so the field fills the lower half."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The type sits on a round dark wash that reads as a plate, and the left edge sun flare is clipped.",
+     "fix": "Swing the camera so the sky darkens behind the type naturally and delete the circular wash."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 2,
+ "rounds": 2,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 2,
+ "rung": 7.7,
+ "craft_floor": "open",
+ "work_order": "CRAFT FLOOR. The median 7.736 clears this round's 7.7 rung and the art median 7.4 is under 8.5, with rounds left. Run ONE craft cycle. Repair slides 2, 5, 4, 9, 8, the frames in `artwork_weakest_frames`, one concrete change each, most named first. Then re-render those frames, run qa.py, print_ban.py and panel_ready.py, and re-score with three fresh judges. That re-score is a round, this module closes the cycle on it, and the deck then ships on the ladder. One cycle, never more"
+}

@@ -1,0 +1,15 @@
+{"lens":"reader","round":1,"criteria":[
+{"name":"artwork_craft","weight":0.22,"score":7.2,"why":"Bespoke bar mostly met. S3 a real showstopper, S6 counts correctly, S8 fifteen pennants, S1 convincing stubs. S2 pin small, S4 ghost volume and red rectangle with a dek smudge, S5 toy-like blue cabinet, S9 dek on a dark cloud."},
+{"name":"deck_coherence","weight":0.12,"score":7.5,"why":"Spine holds; yellow consistently marks pads and power; the bay motif changes state. S2 and S5 sit outside the palette."},
+{"name":"claim_integrity","weight":0.20,"score":7.5,"why":"Every numeral traces. S9 and the caption say every large load in ERCOT where c27 says loads interconnecting within the ERCOT region; S8 headline drops average annual."},
+{"name":"story_and_stakes","weight":0.16,"score":7.0,"why":"What, who, where, the clause and a deadline are there; the action is buried in the S9 dek without how to file."},
+{"name":"sequence_and_momentum","weight":0.10,"score":7.0,"why":"The turn on S5 is real; S2 and S3 overlap; the close splits its weight."},
+{"name":"voice","weight":0.10,"score":7.0,"why":"Clean house rules and a sharp closing question; much release paraphrase."},
+{"name":"variety","weight":0.10,"score":7.5,"why":"Outside the 30 day window; no. 76 on November 13th opened on empty pads with stubs."}],
+"weighted_score":7.25,"hard_fails":[],"ship":false,
+"one_sentence_fix":"Make the close the reader's action, file on the Interchange by December 14th, and scope the rule to loads that are interconnecting.",
+"artwork_weakest_frames":[
+{"slide":4,"problem":"Ghost machines do not read; a red rectangle on the section; dek on a smudge.","fix":"Set the compute volume on the pad with contact, delete the red rectangle, seat the dek in open sky."},
+{"slide":2,"problem":"Pin and outline do not read at 432 px.","fix":"Whole outline among lower neighbours, pin scaled up."},
+{"slide":5,"problem":"Switchgear reads as a toy, outside the sky palette.","fix":"Tin plated bus with joints and dust, grey gang rod, interior toward violet navy."},
+{"slide":9,"problem":"Dek on a dark cloud reading as a plate; bays pinkish.","fix":"Dek in the open sky band, drop the cloud wash, warm the block."}]}

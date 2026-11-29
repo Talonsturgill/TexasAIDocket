@@ -1,0 +1,344 @@
+{
+ "_note": "Every value is extracted from a claim quote by compute.py, or computed here from values so extracted. Dollar values are Riot's own contract estimates.",
+ "leased_mw": {
+  "value": 910,
+  "from": [
+   "c1"
+  ],
+  "basis": "critical IT capacity leased at Corsicana"
+ },
+ "acres": {
+  "value": 332,
+  "from": [
+   "c1"
+  ],
+  "basis": "the contiguous parcel"
+ },
+ "lease_years": {
+  "value": 15,
+  "from": [
+   "c1"
+  ],
+  "basis": "initial term"
+ },
+ "phase1_mw": {
+  "value": 400,
+  "from": [
+   "c3"
+  ],
+  "basis": "phase 1 capacity"
+ },
+ "phase1_month": {
+  "value": "September",
+  "from": [
+   "c3"
+  ],
+  "basis": "phase 1 delivery month"
+ },
+ "phase1_year": {
+  "value": 2027,
+  "from": [
+   "c3"
+  ],
+  "basis": "phase 1 delivery year"
+ },
+ "phase1_share_pct": {
+  "value": 44,
+  "from": [
+   "c3",
+   "c1"
+  ],
+  "basis": "phase 1 over leased_mw, percent, half up"
+ },
+ "phase2_mw": {
+  "value": 200,
+  "from": [
+   "c3"
+  ],
+  "basis": "phase 2 capacity"
+ },
+ "phase2_month": {
+  "value": "January",
+  "from": [
+   "c3"
+  ],
+  "basis": "phase 2 delivery month"
+ },
+ "phase2_year": {
+  "value": 2028,
+  "from": [
+   "c3"
+  ],
+  "basis": "phase 2 delivery year"
+ },
+ "phase2_share_pct": {
+  "value": 22,
+  "from": [
+   "c3",
+   "c1"
+  ],
+  "basis": "phase 2 over leased_mw, percent, half up"
+ },
+ "phase3_mw": {
+  "value": 310,
+  "from": [
+   "c3"
+  ],
+  "basis": "phase 3 capacity"
+ },
+ "phase3_month": {
+  "value": "July",
+  "from": [
+   "c3"
+  ],
+  "basis": "phase 3 delivery month"
+ },
+ "phase3_year": {
+  "value": 2028,
+  "from": [
+   "c3"
+  ],
+  "basis": "phase 3 delivery year"
+ },
+ "phase3_share_pct": {
+  "value": 34,
+  "from": [
+   "c3",
+   "c1"
+  ],
+  "basis": "phase 3 over leased_mw, percent, half up"
+ },
+ "phase_sum": {
+  "value": 910,
+  "from": [
+   "c3"
+  ],
+  "basis": "the three phases added, checked equal to leased_mw"
+ },
+ "phase_count": {
+  "value": 3,
+  "from": [
+   "c3"
+  ],
+  "basis": "phases in the delivery schedule"
+ },
+ "phase1_cum_mw": {
+  "value": 400,
+  "from": [
+   "c3"
+  ],
+  "basis": "capacity delivered after phase 1"
+ },
+ "phase2_cum_mw": {
+  "value": 600,
+  "from": [
+   "c3"
+  ],
+  "basis": "capacity delivered after phase 2"
+ },
+ "rent_start_days": {
+  "value": 60,
+  "from": [
+   "c3"
+  ],
+  "basis": "days after pad delivery by which rent starts"
+ },
+ "months_p1_to_p3": {
+  "value": 10,
+  "from": [
+   "c3"
+  ],
+  "basis": "calendar months from phase 1 month to phase 3 month"
+ },
+ "kv": {
+  "value": 345,
+  "from": [
+   "c13"
+  ],
+  "basis": "transmission interconnection voltage"
+ },
+ "site_gw": {
+  "value": 1,
+  "from": [
+   "c12"
+  ],
+  "basis": "high voltage capacity the site has direct access to"
+ },
+ "mw_per_acre": {
+  "value": 2.7,
+  "from": [
+   "c1"
+  ],
+  "basis": "leased_mw over acres, half up to one decimal"
+ },
+ "contract_bn": {
+  "value": 28,
+  "from": [
+   "c7"
+  ],
+  "basis": "Riot's estimate of total contract value"
+ },
+ "annual_rent_bn": {
+  "value": 1.8,
+  "from": [
+   "c7"
+  ],
+  "basis": "Riot's estimate of average annual rent"
+ },
+ "extended_bn": {
+  "value": 54,
+  "from": [
+   "c17"
+  ],
+  "basis": "contract value if both extensions are exercised"
+ },
+ "extension_years": {
+  "value": 5,
+  "from": [
+   "c17"
+  ],
+  "basis": "length of each extension option"
+ },
+ "capex_per_mw_m": {
+  "value": 6,
+  "from": [
+   "c8"
+  ],
+  "basis": "Riot's capital need per IT MW"
+ },
+ "capex_bn": {
+  "value": 5.5,
+  "from": [
+   "c8"
+  ],
+  "basis": "Riot's capital need overall"
+ },
+ "riot_funds_per_mw_m": {
+  "value": 2,
+  "from": [
+   "c18"
+  ],
+  "basis": "Riot's share per IT MW, site work and electrical"
+ },
+ "reimbursed_per_mw_m": {
+  "value": 4,
+  "from": [
+   "c19"
+  ],
+  "basis": "per IT MW reimbursed to the tenant"
+ },
+ "total_leased_mw": {
+  "value": 1151,
+  "from": [
+   "c14"
+  ],
+  "basis": "Riot's total leased critical IT capacity"
+ },
+ "corsicana_share_pct": {
+  "value": 79,
+  "from": [
+   "c1",
+   "c14"
+  ],
+  "basis": "leased_mw over total_leased_mw, percent, half up"
+ },
+ "amd_mw": {
+  "value": 25,
+  "from": [
+   "c16"
+  ],
+  "basis": "stabilized capacity delivered to AMD"
+ },
+ "built_year": {
+  "value": 2023,
+  "from": [
+   "c21"
+  ],
+  "basis": "construction began"
+ },
+ "operational_year": {
+  "value": 2024,
+  "from": [
+   "c21"
+  ],
+  "basis": "operational by"
+ },
+ "comment_close_day": {
+  "value": 14,
+  "from": [
+   "c30"
+  ],
+  "basis": "PUCT comment deadline, December"
+ },
+ "hearing_request_day": {
+  "value": 14,
+  "from": [
+   "c31"
+  ],
+  "basis": "PUCT hearing request deadline, December"
+ },
+ "delay_threshold_months": {
+  "value": 24,
+  "from": [
+   "c29"
+  ],
+  "basis": "phased energization delay threshold in the draft agreement"
+ },
+ "puc_project": {
+  "value": 59999,
+  "from": [
+   "c32"
+  ],
+  "basis": "PUCT project number"
+ },
+ "bay_mw": {
+  "value": 10,
+  "from": [
+   "c3"
+  ],
+  "basis": "drawing unit, one bay per greatest common divisor of the three phases, a rule and never a count"
+ },
+ "bays_p1": {
+  "value": 40,
+  "from": [
+   "c3"
+  ],
+  "basis": "phase 1 capacity over bay_mw"
+ },
+ "bays_p2": {
+  "value": 20,
+  "from": [
+   "c3"
+  ],
+  "basis": "phase 2 capacity over bay_mw"
+ },
+ "bays_p3": {
+  "value": 31,
+  "from": [
+   "c3"
+  ],
+  "basis": "phase 3 capacity over bay_mw"
+ },
+ "bays_total": {
+  "value": 91,
+  "from": [
+   "c1",
+   "c3"
+  ],
+  "basis": "leased_mw over bay_mw"
+ },
+ "bays_per_row": {
+  "value": 10,
+  "from": [
+   "c3"
+  ],
+  "basis": "drawing rule, ten bays to a row, so one row is 100 MW"
+ },
+ "row_mw": {
+  "value": 100,
+  "from": [
+   "c3"
+  ],
+  "basis": "bays_per_row times bay_mw"
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "weighted_score": 7.542,
+ "judges": [
+  7.45,
+  7.61,
+  7.61
+ ],
+ "spread": 0.16,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.3,
+   "weight": 0.22,
+   "judges": [
+    7.3,
+    7.3,
+    7.5
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.8,
+   "weight": 0.12,
+   "judges": [
+    7.8,
+    7.5,
+    8.0
+   ]
+  },
+  "claim_integrity": {
+   "score": 8.0,
+   "weight": 0.2,
+   "judges": [
+    7.8,
+    8.5,
+    8.0
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.5,
+   "weight": 0.16,
+   "judges": [
+    7.8,
+    7.5,
+    7.5
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.3,
+    7.5,
+    7.5
+   ]
+  },
+  "voice": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.2,
+    7.0,
+    7.0
+   ]
+  },
+  "variety": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    6.5,
+    7.5,
+    7.5
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": true,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "A flat orange octagon tile with a 17 px locator ring that reads as a board game piece, the one frame without physical light or depth.",
+     "fix": "A low oblique over a thick clay relief of Navarro County carved to its outline with raking side light, and a 60 px accent pin at Corsicana casting its own shadow."
+    },
+    {
+     "judge": 2,
+     "problem": "A blocky low res mosaic on the neighbour counties and a 17 px chip that disappears at 432 px.",
+     "fix": "Use the Navarro voronoi caliche at lower albedo on the neighbours and add a short accent pin above the true scale ring."
+    },
+    {
+     "judge": 3,
+     "problem": "The county slab reads as a procedurally tiled shape, the 17 px marker vanishes at feed size, and the patchwork neighbours add noise.",
+     "fix": "Lower the camera and crop to the county's eastern half so the marker is 60 px or more with a cast shadow, and quiet the neighbours to one material."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The switch stands against a flat wall with no floor or room and reads as a toy.",
+     "fix": "Seat it on a real cabinet face with a steel enclosure on a concrete pad under a hard side key, the tag casting on the cabinet."
+    },
+    {
+     "judge": 2,
+     "problem": "A toy mechanism on a flat wall with smudge halos behind the kicker and counter, blurred edge bars and a mono printed tag.",
+     "fix": "Remove the two top washes, crop or sharpen the edge bars so the blade and tag fill half the frame, and set 910 MW as an accent pill."
+    },
+    {
+     "judge": 3,
+     "problem": "An abstract clamp rig holding a 910 MW tag on a flat periwinkle wall that does not read at feed size, with the headline over the hardware.",
+     "fix": "Model the 91 pad outlines from S6 as one relief with the tag on a single live pad and most bays dark but billed, headline in open sky."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The block floats in muddy haze with no anchor and the promised tower is not readable, so the close repeats S6.",
+     "fix": "Bring the 345 kV tower in large at the left edge with its line to the block, cut the fog for hard violet shadows, and lower the camera."
+    },
+    {
+     "judge": 2,
+     "problem": "The pad grid floats with a detached shadow, pink guide lines cross the ground, the terrain is banded and the stagger contradicts ten bays per row.",
+     "fix": "Drop the grid onto the ground with contact shadows, remove the guide lines, lay 4 rows of 10 square to the camera, and use the cracked caliche of slide 8."
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The cover's pads sit in a thin hazy band under a large washed out sky, the subject well under half the frame.",
+     "fix": "Drop to about 1.5 m and push in until the nearest empty pad fills the bottom 55 percent and runs off the left and bottom edges."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 3,
+     "problem": "Nine lines of small body text crammed into the top right beside the section, which sits low and left.",
+     "fix": "Pull back so the section takes the lower two thirds centred, with the headline full width across the top and the body cut to two pills."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 3,
+ "rounds": 3,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 3,
+ "at_cap": true,
+ "rung": null,
+ "shortfall": "at the round cap the finished deck ships at 7.542, 0.458 under the 8.0 top rung. Name that in the email and the run record",
+ "craft_floor": "closed",
+ "craft_cycle": {
+  "frames": [
+   2,
+   5,
+   4,
+   9,
+   8
+  ],
+  "art_before": 7.4,
+  "art_after": 7.3,
+  "opened_round": 2,
+  "closed_round": 3
+ },
+ "craft_note": "the craft cycle moved the art median from 7.4 to 7.3. The repaired frames ship, because this score was measured on them. Name it in the run record"
+}
