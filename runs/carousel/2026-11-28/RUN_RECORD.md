@@ -4,6 +4,8 @@ The run woke at 05:03 UTC on November 29th, 2026, under the routine dated Novemb
 
 **The deck ships at the round cap, 7.542 on the panel, 0.458 under the 8.0 top rung and 0.158 under round 2's 7.7.** No judge found a hard fail in any round. Round 2 cleared its 7.7 rung at 7.736, and the craft floor (art median 7.4, against 8.5) then ordered one craft cycle. **That cycle lowered the art median from 7.4 to 7.3, and the total from 7.736 to 7.542.** The repaired frames ship anyway, because the cap score was measured on them. That is the rule, stated here because it cost the deck its rung.
 
+**NOT MERGED. The pull request could not be opened.** The branch `claude/daily-2026-11-28` is pushed, with every artifact, at 2fae7863 or later. The host's permission classifier refused `create_pull_request` twice: once as a ready pull request ("Unsanctioned Communication") and once as a draft ("Destructive or Unwanted Actions"). The routine says to stop at that point, so no workaround was tried and nothing merged. Social delivery is held for the same reason, because it publishes only a merged edition. **One action clears it:** open a ready pull request from `claude/daily-2026-11-28` to `main` and merge it when CI is green on its head. The next run's social reconciliation can then publish this edition.
+
 ## The record, first
 
 - **Wake.** Git identity and `core.hooksPath .githooks` were set before the first write. Every commit printed the pre-commit ownership check.
