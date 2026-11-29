@@ -1,14 +1,14 @@
 {
   "_spec": {
     "version": 1,
-    "generated": "2026-11-27",
+    "generated": "2026-11-28",
     "note": "One row per source url. ETag and Last-Modified drive the next conditional request, hash short circuits the text comparison, and proven records which claim quotes have been located here, which is what tells a real change apart from a page this check cannot read."
   },
   "sources": {
     "http://news.utsa.edu/2026/09/ut-san-antonio-researcher-builds-self-powered-smart-warning-system-to-catch-local-floods-before-disaster-strikes/": {
       "etag": null,
-      "last_modified": "Thu, 26 Nov 2026 05:08:59 GMT",
-      "hash": "46369eb5aa488c3c63c1b2502162d4d5fa3467587433cf3505349026f136d983",
+      "last_modified": "Sun, 29 Nov 2026 05:09:50 GMT",
+      "hash": "5ef24e3b2cd80789ccec7cc759e356948591344e7c0e566707a64a7c8ee8be1a",
       "proven": [
         "tx-2026-0167-c1",
         "tx-2026-0167-c2",
@@ -28,7 +28,7 @@
     "https://abc7amarillo.com/news/local/worlds-largest-ai-data-center-big-topic-amarillo-city-council-meeting-fermi-america-impact-water-envornment-public-comment-water-supply-ogallala-aquifer": {
       "etag": null,
       "last_modified": null,
-      "hash": "ec90e611d71fbc8de40771dd17b6c92cc6877af8cc9e9b58a86bf24f78b5a6ff",
+      "hash": "43b9c508251bde0240eba863952d12d92628dd3894eafb23f24cdbc6c7cd9a79",
       "proven": [
         "tx-2026-0047-c1",
         "tx-2026-0047-c2",
@@ -39,15 +39,15 @@
     "https://about.fb.com/news/2025/10/metas-new-ai-optimized-data-center-el-paso/": {
       "etag": null,
       "last_modified": null,
-      "hash": "5fb73ada5c3a6b33fc4b28c319707d718bc13c637f99c2d308570f5a463c9d2b",
+      "hash": "c680d68ac1c8480ca78449a84f241b55bba9a48ec9bcfc901d80df42a29f4913",
       "proven": [
         "tx-2026-0193-c18"
       ]
     },
     "https://advancing.utsystem.edu/board-of-regents/meetings/board-meeting-2026-05-20": {
-      "etag": "W/\"1795665706-gzip\"",
-      "last_modified": "Thu, 26 Nov 2026 04:01:46 GMT",
-      "hash": "e9388312bf5fdc9ebb619eeb3de452c073dbb4848ccb2468060c0737dd0c60fd",
+      "etag": "W/\"1795708621-gzip\"",
+      "last_modified": "Thu, 26 Nov 2026 15:57:01 GMT",
+      "hash": "5f11245dc216106cbd92985edb68dc1e92b86957b1e84c20d1f7ee48782a0408",
       "proven": [
         "tx-2026-0040-c5"
       ]
@@ -309,10 +309,16 @@
       "hash": "1e9ed2f3288c7f22343900a28e76c678063d60b237a15d3e5957619051288f19",
       "proven": []
     },
+    "https://assets.comptroller.texas.gov/open-data/jeti/J0055/J0055-tsmcarizona-collegestation-rec.pdf": {
+      "etag": "\"b67cee7282a2bb3fd5586db892b404ef\"",
+      "last_modified": "Tue, 24 Nov 2026 14:59:33 GMT",
+      "hash": "db59b8e51257c32cc25dfce02a912e92ccd7e2435ba5869bfa5e8a008e469390",
+      "proven": []
+    },
     "https://blog.cstx.gov/2026/09/24/live-from-city-hall-thursdays-city-council-meeting-sept-24/": {
       "etag": null,
-      "last_modified": "Thu, 26 Nov 2026 05:09:18 GMT",
-      "hash": "b2863bc5dce684116d21543f84c481436a7d1192757c7a58b2660de3f2cdfa00",
+      "last_modified": "Sun, 29 Nov 2026 05:10:08 GMT",
+      "hash": "9b4a48af99d83347e0304717a71251ade863b68bc0de64fdb9f3c22f918dec45",
       "proven": [
         "tx-2026-0190-c1",
         "tx-2026-0190-c2",
@@ -482,32 +488,32 @@
     },
     "https://communityimpact.com/bastrop-cedar-creek/education/valenta-academy-to-bring-new-way-of-learning-to-bastrop-children/": {
       "etag": null,
-      "last_modified": "Thu, 26 Nov 2026 05:09:23 GMT",
-      "hash": "20b132a8cbca0a80f78dfc3132eab626d242233446add31401fd1f343ffbbacf",
+      "last_modified": "Sun, 29 Nov 2026 05:10:11 GMT",
+      "hash": "8496bff87f15ee7c359c8e5f25dd69bad97ee3c066a10fc822b659a25809c55d",
       "proven": [
         "tx-2026-0200-c30"
       ]
     },
     "https://communityimpact.com/bastrop-cedar-creek/education/valenta-academy-will-not-open-in-bastrop-after-tea-veto/": {
       "etag": null,
-      "last_modified": "Thu, 26 Nov 2026 05:09:23 GMT",
-      "hash": "4734a086b898d22eefb2300e5d1862b2961517106992e96b729ef580b36ae887",
+      "last_modified": "Sun, 29 Nov 2026 05:10:11 GMT",
+      "hash": "2074d05a18a3e4468afc6a64d6c2985db7c22739af7f2c0adb6a63410b2896f0",
       "proven": [
         "tx-2026-0200-c29"
       ]
     },
     "https://communityimpact.com/central-austin/texas-legislature/texas-includes-minimal-data-center-info-in-state-water-plan-citing-limited-data/": {
       "etag": null,
-      "last_modified": "Thu, 26 Nov 2026 05:09:24 GMT",
-      "hash": "510540135d4360dfc2168c878e578083d84e03c8e6a54a924831d274d8928b1f",
+      "last_modified": "Sun, 29 Nov 2026 05:10:11 GMT",
+      "hash": "6fd29553e9b5db28dbda35177d298581c2582556b44dd685fb093186e753db00",
       "proven": [
         "tx-2026-0056-c3"
       ]
     },
     "https://communityimpact.com/denton/government/denton-holds-final-hearing-first-reading-of-proposed-data-center-moratorium/": {
       "etag": null,
-      "last_modified": "Thu, 26 Nov 2026 05:09:24 GMT",
-      "hash": "e48c9dcd8c49cd73e911cdb0f8cbce316a13cb154ce68f0495730d8f01d930ac",
+      "last_modified": "Sun, 29 Nov 2026 05:10:11 GMT",
+      "hash": "001be3beb3cd93c18c4803c4b54075eecff4ef5203359028fa95616d0c93c310",
       "proven": [
         "tx-2026-0087-c3",
         "tx-2026-0087-c4"
@@ -523,8 +529,8 @@
     },
     "https://communityimpact.com/northwest-austin/development/ut-board-of-regents-approves-first-phase-of-the-ut-dell-medical-center/": {
       "etag": null,
-      "last_modified": "Thu, 26 Nov 2026 05:09:24 GMT",
-      "hash": "9e17c725b6b82fb618a9c45e64bce00fe58dbc57c2765038579690d0f46456da",
+      "last_modified": "Sun, 29 Nov 2026 05:10:11 GMT",
+      "hash": "9f48acfa0bd260cabf7ede37d2d40e87034c1a30e4bac9a57461eac313af62d8",
       "proven": [
         "tx-2026-0095-c5"
       ]
@@ -576,6 +582,16 @@
       "hash": "1c24a9f482e6650a4d29dbd5d23226dd07bbea997316ca5cad1eb9579a8ca057",
       "proven": [
         "tx-2026-0071-c8"
+      ]
+    },
+    "https://comptroller.texas.gov/economy/development/prop-tax/jeti/application-details.php?id=J0055": {
+      "etag": null,
+      "last_modified": null,
+      "hash": "0060e3cfbe4cb0f3cf635f128fdc342cbb8d84f9d6e547ecce2596ebd5850937",
+      "proven": [
+        "tx-2026-0261-c1",
+        "tx-2026-0261-c2",
+        "tx-2026-0261-c3"
       ]
     },
     "https://comptroller.texas.gov/economy/development/prop-tax/jeti/current-agreements.php": {
@@ -658,7 +674,7 @@
     "https://denton-tx.legistar.com/LegislationDetail.aspx?ID=8169473&GUID=01691CB0-D683-4CB1-BBE2-9D9452063A32": {
       "etag": null,
       "last_modified": null,
-      "hash": "71997b88d6a083c86afad127311b913fa1a534c68259d950c4c1f0eb2138114d",
+      "hash": "3a87d1fa6836b037767a46ec99a64e57ac44ae7482ed10cdad877f21ace52762",
       "proven": [
         "tx-2026-0087-c1"
       ]
@@ -666,7 +682,7 @@
     "https://denton-tx.legistar.com/MeetingDetail.aspx?ID=1356104&GUID=2C80918D-F58E-4522-A845-6B78CAC3DB44": {
       "etag": null,
       "last_modified": null,
-      "hash": "6bd8732b44a0ffc43a8294ebccccb4382368cfc1ee87763f63056e81cd82cc1f",
+      "hash": "ae1e824c1efc39c123df9cd726888c4e686d91910d7db9d2bae28082f2754287",
       "proven": [
         "tx-2026-0087-c2"
       ]
@@ -722,8 +738,8 @@
     },
     "https://dronexl.co/2026/10/09/zipline-austin-round-rock-drone-delivery-launch/": {
       "etag": null,
-      "last_modified": "Sat, 28 Nov 2026 05:11:11 GMT",
-      "hash": "79b071238e59ed11091197c4ca967999f0f6230a6872a830cac1f43fb646b17b",
+      "last_modified": "Sun, 29 Nov 2026 05:10:18 GMT",
+      "hash": "7e8832633e8c677d26b8757c13c2b03fd1ddbb8da20924fdae8226ea2c1450d0",
       "proven": [
         "tx-2026-0186-c18",
         "tx-2026-0232-c13"
@@ -731,8 +747,8 @@
     },
     "https://dsait.tamu.edu/news/2026/08/31/tamu-ai-chat/": {
       "etag": null,
-      "last_modified": "Thu, 26 Nov 2026 05:09:35 GMT",
-      "hash": "c7ef816b311c036eaf580e54a65aa9247eb4a8f927b2622e42c4d132749c6a3d",
+      "last_modified": "Sun, 29 Nov 2026 05:10:19 GMT",
+      "hash": "c63c607ded3510ffa0fc0a187e14920a3d7e9830382f31924ce1cae3df414312",
       "proven": [
         "tx-2026-0132-c1",
         "tx-2026-0132-c2",
@@ -742,7 +758,7 @@
     "https://elpasotexas.legistar.com/MeetingDetail.aspx?ID=1438138&GUID=311EC2E9-C010-4038-B718-400EE54FD9C2&Options=info|&Search=": {
       "etag": null,
       "last_modified": null,
-      "hash": "9275c0d4b0560e5dba428408a3dce8d68d4b0179831878825a7a03294742f982",
+      "hash": "bebb9d9a6166df6095b1861aed1fac09c366c39a41560b5fdce8a3a843fee040",
       "proven": [
         "tx-2026-0147-c1",
         "tx-2026-0147-c2",
@@ -801,7 +817,7 @@
     "https://finviz.com/news/390988/merlin-demonstrates-autonomous-flight-capabilities-at-texas-department-of-transportation-project-nexus-eipp-kickoff-event": {
       "etag": null,
       "last_modified": null,
-      "hash": "4983f30bdd5b2b92b72ca44e360017a61efa05b7662b3838de896b716f966735",
+      "hash": "531a5add835778687f1f2039f2740e7ead0352edf09abce280dc2ba66699b2e1",
       "proven": [
         "tx-2026-0205-c10",
         "tx-2026-0205-c8",
@@ -890,7 +906,7 @@
     "https://grist.org/energy/chevron-wants-a-school-district-tax-break-for-a-data-center-power-plant/": {
       "etag": null,
       "last_modified": null,
-      "hash": "0f38e30c924ce8debb154613bc91ec4850b1e5e747ac95ed9e734a16ff065c58",
+      "hash": "f3db49db01b1e712bca2f8e247593fd12192ec3ed8043a0e42920b455b4c7d92",
       "proven": [
         "tx-2026-0069-c4",
         "tx-2026-0069-c6"
@@ -908,7 +924,7 @@
     "https://ic2.utexas.edu/news/ic%c2%b2-institute-dell-med-launch-ai-learning-lab-to-examine-ais-impact-on-clinical-reasoning-and-inform-medical-education/": {
       "etag": null,
       "last_modified": null,
-      "hash": "7ba41670f64e450b090044b6e594aa595f9d2c235a50f3ffb453734d29a930c6",
+      "hash": "88a4acfce22e9f15b07e53a501bbfd3bcc0ed932bd0833d0b3c16e8146a509ed",
       "proven": [
         "tx-2026-0257-c1",
         "tx-2026-0257-c2",
@@ -918,8 +934,8 @@
     },
     "https://infohub.austincc.edu/blog/2026/10/09/help-shape-accs-ai-policy-development/": {
       "etag": null,
-      "last_modified": "Thu, 26 Nov 2026 05:09:39 GMT",
-      "hash": "a3f6db6d72ea8fc0d4bf4786e0f4c3c362f2e101f0cf81b490c51f38fb89057a",
+      "last_modified": "Sun, 29 Nov 2026 05:10:24 GMT",
+      "hash": "9f970450ee436cdd9c6fb9b0b9a456b4047bb4b1f734b98b946feb7b9aa31ac9",
       "proven": [
         "tx-2026-0212-c1",
         "tx-2026-0212-c10",
@@ -1167,6 +1183,7 @@
         "tx-2026-0003-c20",
         "tx-2026-0003-c21",
         "tx-2026-0003-c23",
+        "tx-2026-0003-c24",
         "tx-2026-0003-c3",
         "tx-2026-0003-c4",
         "tx-2026-0003-c5"
@@ -1200,7 +1217,7 @@
     "https://ir.aurora.tech/news-events/press-releases/detail/152/aurora-outlines-2030-vision-to-scale-to-30000-driverless-trucks-at-analyst-and-investor-day": {
       "etag": null,
       "last_modified": null,
-      "hash": "20090e5cd3e6b2c0b61d0fe368181eb3bb0037862af29d478fc1ea9cdcc9180e",
+      "hash": "52b8162d51288c56860dd292ef5836c7c1a3173301ca1d319c38faebc97b8773",
       "proven": [
         "tx-2026-0239-c14"
       ]
@@ -1208,7 +1225,7 @@
     "https://kodiak.ai/news/autonomy-readiness-96-driverless-long-haul-launch": {
       "etag": null,
       "last_modified": null,
-      "hash": "8c0267da1d8babc5b42bd8c39a9279cd42a6b1a071db59e4eb9bb21a1cedce39",
+      "hash": "0ab1ba63356162793443661f08a6b7577caee64f4d3f650e20ef93c6144f8379",
       "proven": [
         "tx-2026-0198-c17"
       ]
@@ -1216,7 +1233,7 @@
     "https://kodiak.ai/news/driverless-long-haul-on-track-arm-93": {
       "etag": null,
       "last_modified": null,
-      "hash": "ff049ab0914bac282dcfaf5c2c50e2d04efd394f8772f1a9f204aab4683d2120",
+      "hash": "73018050d7c57edd7da321634039c672437f5b97512a36e642fbb39e779f9351",
       "proven": [
         "tx-2026-0198-c14",
         "tx-2026-0198-c15"
@@ -1225,7 +1242,7 @@
     "https://kodiak.ai/news/ikea-driverless-launch-partner": {
       "etag": null,
       "last_modified": null,
-      "hash": "df17784d5da8214e1196a7a3e53f731cbba3acd23a5f6fed62ff8510362e1f16",
+      "hash": "39d9774aaef86b37dfd20681f3522d8c59c63fdd2ba584628a82fd1b18ea3c18",
       "proven": [
         "tx-2026-0198-c10",
         "tx-2026-0198-c11",
@@ -1236,7 +1253,7 @@
     "https://kodiak.ai/news/kodiak-charger-usa-autonomous-trucking-dallas-laredo": {
       "etag": null,
       "last_modified": null,
-      "hash": "52b88454b4255be0b3fa59c53a0d99edfb51a44a52797851b24f9120bc58228d",
+      "hash": "7877a345b73c3d9bd9d5f350c65208015ccb86c4562e32836c0c896ce9294794",
       "proven": [
         "tx-2026-0209-c1",
         "tx-2026-0209-c2",
@@ -1247,7 +1264,7 @@
     "https://kodiak.ai/news/kodiak-names-dallas-houston-driverless-launch-lane": {
       "etag": null,
       "last_modified": null,
-      "hash": "bdf453982ae2540cf6448e5ebf87f6978a7dad2ae9f62b4b8a9c58c26a488504",
+      "hash": "8238f2e39c8ffa9b36f0b9e5d6e358ab7c4fea148f37d461ca3b249c665db1ba",
       "proven": [
         "tx-2026-0198-c1",
         "tx-2026-0198-c16",
@@ -1264,13 +1281,13 @@
     "https://kvia.com/news/2026/07/29/utep-to-receive-nearly-2-million-to-improve-cybersecurity-and-ai-training-senator-john-cornyn/": {
       "etag": null,
       "last_modified": null,
-      "hash": "4956e976cde0a51327b1db8499d59585ee8f0ff7b476dbd72bdd3697a3408b2f",
+      "hash": "4c3ed038e1fbd366b03eda8b8765423109dee636679ce9254bf586b8d5ff2e8f",
       "proven": []
     },
     "https://kvia.com/news/2026/09/28/city-council-authorizes-ongoing-negotiations-to-protect-ratepayers-from-meta-data-center-energy-facility/": {
       "etag": null,
       "last_modified": null,
-      "hash": "f88b9199de34ad9d179b40a0e88e97b36e6ec112ce01d40003c758ed2e0898e2",
+      "hash": "f388decf4a8179d15e8d93a32f69b93a4e28784dcaab46e39cc15bb5f22be022",
       "proven": [
         "tx-2026-0193-c17"
       ]
@@ -1278,7 +1295,7 @@
     "https://kvia.com/news/business-technology/2026/07/20/el-paso-city-council-approves-data-center-policy-framework/": {
       "etag": null,
       "last_modified": null,
-      "hash": "f0b9707eab24406562bd371046808fab8a114ea65087c33e53071e4054ce59b0",
+      "hash": "c40c7a05cd3a9932ab084935a7228e8220cc0ac03eb8fdcef4fed8f1afab5d56",
       "proven": []
     },
     "https://labs.utsouthwestern.edu/jamieson-lab/publications": {
@@ -1335,8 +1352,8 @@
     },
     "https://med.uth.edu/blog/2026/09/09/deans-dialogue-highlights-progress-plans-for-year-ahead/": {
       "etag": null,
-      "last_modified": "Wed, 25 Nov 2026 22:13:17 GMT",
-      "hash": "d94d3ea1bc01fc25a4e8a7e0fe84824951f33a17874f7e1376f342286c457a15",
+      "last_modified": "Sun, 29 Nov 2026 03:44:14 GMT",
+      "hash": "a8025a874865c0088af70c9b404616cd4e84e3d9b34a7bd9e5b28a60ec615bd2",
       "proven": [
         "tx-2026-0160-c1",
         "tx-2026-0160-c2",
@@ -1345,16 +1362,16 @@
     },
     "https://news.engineering.tamu.edu/news/2026/08/03/texas-am-to-build-first-national-self-driving-laboratory-for-metals-open-to-researchers-nationwide/": {
       "etag": null,
-      "last_modified": "Thu, 26 Nov 2026 05:09:58 GMT",
-      "hash": "922b35c7823cdfd06b0b89b31a22828db03b2ae68b1abab112280b9791dfaf77",
+      "last_modified": "Sun, 29 Nov 2026 05:10:41 GMT",
+      "hash": "116c1f48cea51a294afc5a09e68b3f25563101ea4ab4349f6075b1d548ccae98",
       "proven": [
         "tx-2026-0086-c5"
       ]
     },
     "https://news.engineering.tamu.edu/news/2026/09/04/nsf-backs-texas-am-tool-that-speeds-materials-discovery/": {
       "etag": null,
-      "last_modified": "Thu, 26 Nov 2026 05:09:59 GMT",
-      "hash": "166983aa44c75d7ab3e03d1e1202aed2a2068b96716d1e14c4e95040bb002cb2",
+      "last_modified": "Sun, 29 Nov 2026 05:10:42 GMT",
+      "hash": "7893e9c0d08fd6768224554bd93a59d4ca431db7b364d338cdd29599a3658fa9",
       "proven": [
         "tx-2026-0122-c1",
         "tx-2026-0122-c2",
@@ -1365,8 +1382,8 @@
     },
     "https://news.engineering.tamu.edu/news/2026/10/19/ai-models-can-get-brain-rot-too/": {
       "etag": null,
-      "last_modified": "Thu, 26 Nov 2026 05:09:59 GMT",
-      "hash": "e19df820e4cd2683189b6b2c98092d10b3672de71208eb62f73a567f0a33a4e7",
+      "last_modified": "Sun, 29 Nov 2026 05:10:42 GMT",
+      "hash": "ec4433a3035874019ec4d5e3d82f25861c509204bf185c604d762a6225d3ee3a",
       "proven": [
         "tx-2026-0223-c1",
         "tx-2026-0223-c3",
@@ -1379,8 +1396,8 @@
     },
     "https://news.engineering.tamu.edu/news/2026/10/22/texas-am-researchers-pursue-autonomous-ai-foundry/": {
       "etag": null,
-      "last_modified": "Thu, 26 Nov 2026 05:09:59 GMT",
-      "hash": "aa24ec310fe405bc13e752bf6a954ebe6f962c18519da77cc9f64edeba612299",
+      "last_modified": "Sun, 29 Nov 2026 05:10:42 GMT",
+      "hash": "eb49e5c8144fc208c712bf64eb75aadcd9f5a9ca5fc27c7cf11e018fef3b9506",
       "proven": [
         "tx-2026-0229-c1",
         "tx-2026-0229-c2",
@@ -1410,7 +1427,7 @@
     "https://news.tamus.edu/stories/texas-am-system-home-to-nations-fastest-university-supercomputer/": {
       "etag": null,
       "last_modified": null,
-      "hash": "3ece79d4588640f4d5501c373ef3a892c3f56f31aa5a5e2ec32e6a79d6cfdd35",
+      "hash": "53e1f66854170956a83110dfe9cd1bcbf49149861c76a40d5d7d191c8c9a1cb1",
       "proven": [
         "tx-2026-0119-c4",
         "tx-2026-0119-c5",
@@ -1434,7 +1451,7 @@
     },
     "https://news.txst.edu/research-and-innovation/2026/txst-team-develops-accurate-road-condition-evaluation.html": {
       "etag": "\"43dd50f74bd00ca7467da957bf6d210fdb4d81bb\"",
-      "last_modified": "Fri, 23 Oct 2026 03:33:03 GMT",
+      "last_modified": "Fri, 23 Oct 2026 06:45:40 GMT",
       "hash": "0e99a37a7ba8f014bb38b30649b2115330cfcf0752c08748a7837bfae9b2e7e7",
       "proven": [
         "tx-2026-0131-c1",
@@ -1476,7 +1493,7 @@
     "https://news.utexas.edu/2026/02/19/ut-launches-new-school-of-computing-uniting-computer-and-data-science-statistics-information-disciplines/": {
       "etag": null,
       "last_modified": null,
-      "hash": "3cfadde946ab1242a3ca8810272469f0b5f9fd07df545b68affa8d6a6c147a10",
+      "hash": "369a01a4de424768e844fee88e605ddb3c3b03538c8b450fc0d48624eb5388c7",
       "proven": [
         "tx-2026-0031-c1",
         "tx-2026-0031-c2",
@@ -1527,7 +1544,7 @@
     "https://news.utexas.edu/2026/08/31/fusion-energy-seed-grants-launch-new-interdisciplinary-collaborations-at-ut-austin/": {
       "etag": null,
       "last_modified": null,
-      "hash": "e4352fd9abc6652e43ea87d1adc4b448f83c69a6619ce0ddc3be3df083dc5921",
+      "hash": "48301da24f80bdf431c9bfbd9a8fedec3002a50a66cf3d684ce1da7f22c5687f",
       "proven": [
         "tx-2026-0123-c1",
         "tx-2026-0123-c2",
@@ -1549,7 +1566,7 @@
     "https://news.utexas.edu/2026/10/23/in-brief-research-award-advances-ai-project-exploring-human-movement-as-language/": {
       "etag": null,
       "last_modified": null,
-      "hash": "3820fb294d236e1f6c4f35ab97a740d085ea2c787b6b4fed8282e747b27426e8",
+      "hash": "c7204cd4c5c8addf47326e5b9ac23e12f1572826d27887e355f013d496571c92",
       "proven": [
         "tx-2026-0231-c1",
         "tx-2026-0231-c2",
@@ -1580,8 +1597,8 @@
     },
     "https://news.uthscsa.edu/collaborative-ai-project-seeks-to-improve-care-for-veterans-with-mild-brain-injuries/": {
       "etag": null,
-      "last_modified": "Thu, 26 Nov 2026 05:10:06 GMT",
-      "hash": "9aef264437c1100b4050aabb991ec439bad7a8b135456a1677c377129a2a481e",
+      "last_modified": "Sun, 29 Nov 2026 05:10:49 GMT",
+      "hash": "8a019281d07d187e4851f1a8aacc79459809d973d4294918abab5ea9683d22a9",
       "proven": [
         "tx-2026-0249-c1",
         "tx-2026-0249-c10",
@@ -1600,8 +1617,8 @@
     },
     "https://news.utsa.edu/2026/05/ut-system-investments-of-over-470-million-accelerate-ut-san-antonios-rise-as-a-world-class-research-university/": {
       "etag": null,
-      "last_modified": "Thu, 26 Nov 2026 05:10:07 GMT",
-      "hash": "64bb10da31aab9f07bd010b5dbfcd13b0029675421faea61d0189abc46886621",
+      "last_modified": "Sun, 29 Nov 2026 05:10:49 GMT",
+      "hash": "debf1decc15fe5991efd8febc93f77246bb473af028c3e0964b5ca8241cca361",
       "proven": [
         "tx-2026-0040-c1",
         "tx-2026-0040-c2",
@@ -1611,8 +1628,8 @@
     },
     "https://news.utsa.edu/2026/09/keeping-the-code-safe-how-ut-san-antonio-students-are-learning-to-build-a-safer-ai/": {
       "etag": null,
-      "last_modified": "Thu, 26 Nov 2026 05:10:07 GMT",
-      "hash": "0caa1a824acf8e575e9da0fee0650b11ceca75514eada35cb6fc24a45cdde266",
+      "last_modified": "Sun, 29 Nov 2026 05:10:53 GMT",
+      "hash": "380179cf123159b994674763103a5427d8aee5aa4da6701e4108e991e060ff6f",
       "proven": [
         "tx-2026-0213-c1",
         "tx-2026-0213-c2",
@@ -1624,8 +1641,8 @@
     },
     "https://news.utsa.edu/2026/09/ut-san-antonio-researcher-builds-self-powered-smart-warning-system-to-catch-local-floods-before-disaster-strikes/": {
       "etag": null,
-      "last_modified": "Thu, 26 Nov 2026 05:10:14 GMT",
-      "hash": "85b9c0eb67300aa6ca6738d6c3ed1c3b0ad50babb4fe665346be1a2e121f52af",
+      "last_modified": "Sun, 29 Nov 2026 05:10:57 GMT",
+      "hash": "076d68c6f05726fa3fdba800d96854921972928912212261d3d79f3dde68e5d5",
       "proven": [
         "tx-2026-0141-c1",
         "tx-2026-0141-c10",
@@ -1797,15 +1814,15 @@
     },
     "https://reason.org/testimony/preparing-the-texas-workforce-for-artificial-intelligence/": {
       "etag": null,
-      "last_modified": "Wed, 25 Nov 2026 20:29:09 GMT",
-      "hash": "20657309d317a0db6fd44a40249cecdaf0ab0db20e2ba66802d26fc62aad7054",
+      "last_modified": "Sun, 29 Nov 2026 01:27:34 GMT",
+      "hash": "b38a40debd996a03c26ce2b79d6b737b1a7bfa38943bf6f5605b1840ae6d43cc",
       "proven": [
         "tx-2026-0109-c9"
       ]
     },
     "https://registrar.utexas.edu/calendars/26-27": {
-      "etag": "W/\"1795644634\"",
-      "last_modified": "Wed, 25 Nov 2026 22:10:34 GMT",
+      "etag": "W/\"1795840279\"",
+      "last_modified": "Sat, 28 Nov 2026 04:31:19 GMT",
       "hash": "788d43606377acab7d72d72cf729b1ce25a217b11b1cb96d6f3b62735e61490e",
       "proven": [
         "tx-2026-0117-c5"
@@ -1820,7 +1837,7 @@
     "https://sanangelolive.com/news/county/2026-06-02/tom-green-county-commissioners-reject-data-center-moratorium": {
       "etag": null,
       "last_modified": null,
-      "hash": "9e4e85baf15a63c45c5bafde09b743f42cad90d5d6c5395c70cc346b58ca918d",
+      "hash": "0ac59eb5a1fb164760cdc8fd190d8ecf229c76afd9f1a1aa0081d5a0db4bd295",
       "proven": [
         "tx-2026-0070-c1",
         "tx-2026-0070-c2"
@@ -1882,8 +1899,8 @@
     },
     "https://senate.texas.gov/cmte.php?c=525": {
       "etag": null,
-      "last_modified": "Wed, 25 Nov 2026 12:00:00 GMT",
-      "hash": "fb63ecffce0eb06ffa8e5cc12dbd3b5f3cd7061bc8a49444218a1ba7a9355b44",
+      "last_modified": "Sat, 28 Nov 2026 12:00:00 GMT",
+      "hash": "6ea3477440ce474ceaca42eef23dbd8b47745b5394a80dbb47bf92c2e5ad4c20",
       "proven": [
         "tx-2026-0109-c1",
         "tx-2026-0109-c2",
@@ -1903,8 +1920,8 @@
     },
     "https://senate.texas.gov/cmte.php?c=700": {
       "etag": null,
-      "last_modified": "Wed, 25 Nov 2026 12:00:00 GMT",
-      "hash": "b3a42ab94acf374cab07a043f8307edf4bef32c77a7a5a7ad548064ee3786f1b",
+      "last_modified": "Sat, 28 Nov 2026 12:00:00 GMT",
+      "hash": "80906e8a0f014cbaf34cfa499b5340e7525313e792b6eb3a7baf46c113a9c31c",
       "proven": [
         "tx-2026-0096-c1",
         "tx-2026-0096-c2",
@@ -1914,7 +1931,7 @@
     "https://senate.texas.gov/videoplayer.php?vid=22662&lang=en": {
       "etag": null,
       "last_modified": null,
-      "hash": "312277b9a0f35b356a1fbb33a476d3fc096eec241d080c1781fc9b32a18c1047",
+      "hash": "a0bd2733e1283f0fd2a70ea977b22187643588dba49787fb99d46d258e481e82",
       "proven": [
         "tx-2026-0096-c8"
       ]
@@ -1933,7 +1950,7 @@
     },
     "https://sites.austincc.edu/ai-resource-hub/responsible-use-guidance/": {
       "etag": null,
-      "last_modified": "Thu, 26 Nov 2026 05:10:33 GMT",
+      "last_modified": "Sun, 29 Nov 2026 05:11:06 GMT",
       "hash": "d8daf73cc5a459cb4b0111e55b6c2d2180bcb5d3d7c2e3cd5f0d107de0a3dd30",
       "proven": [
         "tx-2026-0212-c15"
@@ -1960,7 +1977,7 @@
     "https://stories.tamu.edu/news/2026/11/06/researchers-develop-ai-tool-to-improve-crisis-communication/": {
       "etag": null,
       "last_modified": null,
-      "hash": "56c1cb6723e9f48917bee92da172d4b856b746f7f4c0835bd5c1bf66b43865a4",
+      "hash": "12b88aba49e04397a593d73ae381e56f5d87c26e0bbb0c6ce6559d06675a6854",
       "proven": [
         "tx-2026-0243-c1",
         "tx-2026-0243-c2",
@@ -1982,7 +1999,7 @@
     "https://tamus.edu/news/2026/10/07/wt-to-build-beef-cattle-research-facility-with-9-75-million-usda-grant/": {
       "etag": null,
       "last_modified": null,
-      "hash": "8fb0fd90bf7198fbc56278c71e44057c72c3c0fbf4942d52dc2b642900c57301",
+      "hash": "8d46b01418287e1b12d7428fc28a67b2abb2192b2f4a12080e1d0e7f5a520138",
       "proven": [
         "tx-2026-0207-c1",
         "tx-2026-0207-c2",
@@ -2073,8 +2090,8 @@
     },
     "https://teex.org/news/teex-turns-disaster-city-into-a-darpa-triage-challenge-proving-ground-for-the-future-of-lifesaving-technology/": {
       "etag": null,
-      "last_modified": "Thu, 26 Nov 2026 05:10:42 GMT",
-      "hash": "1ab9c25f95443a8ac55332389fe5aa10db4742c6716e607b5d42bff7764cac35",
+      "last_modified": "Sun, 29 Nov 2026 05:11:10 GMT",
+      "hash": "18b144ac8d667bfbc42fbdc1ca218c751b3463a34c8270c5e5783e9e6c79ee39",
       "proven": [
         "tx-2026-0254-c1",
         "tx-2026-0254-c11",
@@ -2109,7 +2126,7 @@
     "https://texaspolitics.utexas.edu/blog/new-ut-texas-politics-project-poll-finds-talarico-leading-paxton-abbott-leading-hinojosa-continued-resistance-to-data-centers-2": {
       "etag": null,
       "last_modified": null,
-      "hash": "1749c76dc5cbb9771837923a7a3bbda6de8c1e11e686d23a08df6eae832e9b5e",
+      "hash": "e911e2d7719d761fd7c4b17e01b6f36f91445051ec815a6c5e59bb6c2929b82a",
       "proven": [
         "tx-2026-0105-c1",
         "tx-2026-0105-c2",
@@ -2129,7 +2146,7 @@
     "https://top500.org/system/180452/": {
       "etag": null,
       "last_modified": null,
-      "hash": "bfdc9548a0d864ae7f876560877c149574a99be034bf6394e6fd0176afda81b2",
+      "hash": "0427383daa3eef475bcaf1d5765ced39fdfa0ff12169685f4fbcd49b023f5633",
       "proven": [
         "tx-2026-0119-c1",
         "tx-2026-0119-c2",
@@ -2139,7 +2156,7 @@
     "https://vision.tamus.edu/": {
       "etag": null,
       "last_modified": null,
-      "hash": "8592744bb0319d7491b97b448707678931681879b836a5e762473959bfcebc5b",
+      "hash": "2e92fffe091bb9825211a364684d227d4d83b57fc5a60e0c6d4672d2172148c2",
       "proven": [
         "tx-2026-0119-c11"
       ]
@@ -2147,7 +2164,7 @@
     "https://vision.tamus.edu/testing/": {
       "etag": null,
       "last_modified": null,
-      "hash": "33f9934b1dcb14e0d9ec05284ed34d3824106e0691445bd48620213ff20936f5",
+      "hash": "e7ce5a06055c3a28a97970864f5fa140ad5a120a8a3889ff866f5e56fb037e5a",
       "proven": [
         "tx-2026-0119-c12"
       ]
@@ -2155,7 +2172,7 @@
     "https://vision.tamus.edu/usecases/": {
       "etag": null,
       "last_modified": null,
-      "hash": "af64a7c4b56c00dc60e3c728512bcbe0e10aedd1ff144191633bee83902c7029",
+      "hash": "277cbcf42357979faafdb678203974b3d295f969dd106888424318a2165bfe3d",
       "proven": [
         "tx-2026-0119-c13"
       ]
@@ -2163,7 +2180,7 @@
     "https://waymo.com/blog/2026/02/dallas-houston-san-antonio-orlando/": {
       "etag": null,
       "last_modified": null,
-      "hash": "ab7ee7c0e20c57ca5c782f5d6a364ecc940b09c302d386cc40223b89e7ec9523",
+      "hash": "0a990e6857b4188d393701c424cd53232f2e103a4d7c2f8884b94bba000aff8d",
       "proven": [
         "tx-2026-0216-c3",
         "tx-2026-0216-c4"
@@ -2172,7 +2189,7 @@
     "https://waymo.com/blog/shorts/sat-sd-tpa/": {
       "etag": null,
       "last_modified": null,
-      "hash": "ecb35b7f247d8bcd57001268c3055e4182e0ca752b2884c6c35737568e3d507e",
+      "hash": "fe793e1f68eca2e9bd8a536cbe090acd0f32a5045cd9c8fd6a2bdc8b25b39ceb",
       "proven": [
         "tx-2026-0216-c1",
         "tx-2026-0216-c2"
@@ -2180,8 +2197,8 @@
     },
     "https://web.risd.org/home/september-2026-board-meeting/": {
       "etag": null,
-      "last_modified": "Thu, 26 Nov 2026 00:45:48 GMT",
-      "hash": "a3dd84f26b7bc91274b3066863ea4dfc2cf82a5aa824db2af1300168cd5f147d",
+      "last_modified": "Sat, 28 Nov 2026 19:09:42 GMT",
+      "hash": "347d65f8a3f30a2cd740fbd23c660bf0521aa77a88de9d999a4c988c5b1a6dda",
       "proven": [
         "tx-2026-0177-c1",
         "tx-2026-0177-c2",
@@ -2559,7 +2576,7 @@
     "https://www.amarillo.gov/fermi-project/": {
       "etag": null,
       "last_modified": null,
-      "hash": "198de04281537dc4c404ae8fb8169bec1e9043d12b80600d79de77d64d015bad",
+      "hash": "a136d24d15e58325f7c22d34adb5a098b089d0840e445d7c29e30dcaa37e711f",
       "proven": [
         "tx-2026-0047-c3",
         "tx-2026-0047-c4"
@@ -2594,24 +2611,24 @@
     },
     "https://www.austincc.edu/about-acc": {
       "etag": null,
-      "last_modified": "Thu, 26 Nov 2026 05:11:07 GMT",
-      "hash": "9b9ec2fc4bddc46be29d7453cac8cdb1398a1c07284022075a67e507182922c9",
+      "last_modified": "Sun, 29 Nov 2026 05:11:26 GMT",
+      "hash": "f643d1e4d96d9e863a3908c24979ff59d390d548762dffc575d9113547cc5705",
       "proven": [
         "tx-2026-0212-c16"
       ]
     },
     "https://www.austintexas.gov/council/2026/20260205-reg": {
-      "etag": "W/\"1795669868-gzip\"",
-      "last_modified": "Thu, 26 Nov 2026 05:11:08 GMT",
-      "hash": "a4ab321f6bb38d3e7822e4308ca612c45d70ee4544866b3361fe1a0096b5226b",
+      "etag": "W/\"1795929087-gzip\"",
+      "last_modified": "Sun, 29 Nov 2026 05:11:27 GMT",
+      "hash": "81d1a81e6ea16e0b5dc8e11ed39470e2538db8a59e9e97a9164242c4c4fe0f31",
       "proven": [
         "tx-2026-0030-c3"
       ]
     },
     "https://www.austintexas.gov/council/2026/20260423-reg": {
-      "etag": "W/\"1795669868-gzip\"",
-      "last_modified": "Thu, 26 Nov 2026 05:11:08 GMT",
-      "hash": "abaa06a4b10d058cda0e5cbf3c695559b6b8cf34f28ff57b1c67510359943741",
+      "etag": "W/\"1795929088-gzip\"",
+      "last_modified": "Sun, 29 Nov 2026 05:11:28 GMT",
+      "hash": "f98a7a9c1ce8a6d0bef603cce29af38055b46315e28972131528ddb9ab190e00",
       "proven": [
         "tx-2026-0030-c1",
         "tx-2026-0030-c2"
@@ -2626,9 +2643,9 @@
       ]
     },
     "https://www.austintexas.gov/council/2026/20260827-reg": {
-      "etag": "W/\"1795669871-gzip\"",
-      "last_modified": "Thu, 26 Nov 2026 05:11:11 GMT",
-      "hash": "0e048cb81db48cf273a2457f5467cbbc1f5472575b59e2ae25e7f606ff0417ed",
+      "etag": "W/\"1795929089-gzip\"",
+      "last_modified": "Sun, 29 Nov 2026 05:11:29 GMT",
+      "hash": "529adb796740b9c95a3bac5f74f5f2184d0b3ad48122b1116ee1e8f584824abb",
       "proven": [
         "tx-2026-0106-c1",
         "tx-2026-0106-c2",
@@ -2646,9 +2663,9 @@
       ]
     },
     "https://www.blancogroundwatertx.gov/2026-04-16-district-meeting": {
-      "etag": "W/\"8ae655154b6d31e351fd003a71dc8b3f\"",
+      "etag": "W/\"3f5f0b215545089f1d36a81565e6e25c\"",
       "last_modified": null,
-      "hash": "8ae655154b6d31e351fd003a71dc8b3faa0a31737bf6a77ff9f48daa7f40ddca",
+      "hash": "3f5f0b215545089f1d36a81565e6e25ceab27d7665a338245f5802c37a406281",
       "proven": [
         "tx-2026-0060-c1",
         "tx-2026-0060-c2"
@@ -2715,9 +2732,9 @@
       ]
     },
     "https://www.darpa.mil/news/2026/triage-finals-winners": {
-      "etag": "\"b94db99542920bb4f376aab14fb61dc8\"",
-      "last_modified": "Thu, 26 Nov 2026 05:04:32 GMT",
-      "hash": "92ce4ec76b6a6b4abfb04924d9fabf5f77d094d6c40e21dc239c41d08b1cd64d",
+      "etag": "\"1bbdcad9541b5e4beda912bb21d66c77\"",
+      "last_modified": "Sun, 29 Nov 2026 05:04:05 GMT",
+      "hash": "73fd3e51b1ee5815dcea30713327e61a10cc931d8866147dac08a0dbc52fff30",
       "proven": [
         "tx-2026-0254-c19",
         "tx-2026-0254-c20",
@@ -2729,9 +2746,9 @@
       ]
     },
     "https://www.darpa.mil/research/challenges/darpa-triage-challenge": {
-      "etag": "\"d4fbe9634904acab739d7f5198704949\"",
-      "last_modified": "Thu, 26 Nov 2026 05:04:17 GMT",
-      "hash": "c4856d8baff7f93fd5ca32c6e57d2f15ac0d240699936ea438951d4a2bfc0969",
+      "etag": "\"fe6a46019265dafcbf66761b273af3e1\"",
+      "last_modified": "Sun, 29 Nov 2026 04:04:08 GMT",
+      "hash": "2a94b6287244d0279bfc308cad357823b8e743813bc1576edece7073d3dfadb2",
       "proven": [
         "tx-2026-0254-c10",
         "tx-2026-0254-c8",
@@ -2786,9 +2803,9 @@
       ]
     },
     "https://www.energy.gov/articles/does-office-critical-minerals-and-energy-innovation-announces-73-million-advance-domestic": {
-      "etag": "W/\"1795663647:dtagent10347260902154543GjRA\"",
-      "last_modified": "Thu, 26 Nov 2026 03:27:26 GMT",
-      "hash": "c587882852830f2f3a23a414ae8fa56e27eb6ebb0247153569553af1bbbe7b1c",
+      "etag": "W/\"1795907133:dtagent10347260902154543GjRA\"",
+      "last_modified": "Sat, 28 Nov 2026 23:05:32 GMT",
+      "hash": "4f022d457874778e0cd7416253c5e9fa6327bbe9001628c8dba0618a3132a397",
       "proven": [
         "tx-2026-0148-c1",
         "tx-2026-0148-c2"
@@ -2827,7 +2844,7 @@
     "https://www.ercot.com/mktrules/issues/NOGRR289": {
       "etag": null,
       "last_modified": null,
-      "hash": "665b3f0ae11ea4a539138a4af4d92556c597124ea4ca011eba5c1db983827c8b",
+      "hash": "644fe30973a040b627c78eef36408739c664102b9202257c557de52c4a93b9a7",
       "proven": [
         "tx-2026-0114-c1",
         "tx-2026-0114-c2"
@@ -2849,7 +2866,7 @@
     "https://www.ercot.com/services/comm/mkt_notices/M-A080326-04": {
       "etag": null,
       "last_modified": null,
-      "hash": "d3a007a801d5d7a8ff1c854e0a143d12568a85892856ae09bbf97b32054fed30",
+      "hash": "ff41497e3485b2705483341f0138626820eb3eeff0cb08b8d1a6a7e5b4473043",
       "proven": [
         "tx-2026-0149-c1",
         "tx-2026-0149-c2"
@@ -2858,7 +2875,7 @@
     "https://www.ercot.com/services/comm/mkt_notices/M-A090226-01": {
       "etag": null,
       "last_modified": null,
-      "hash": "084e8d837c9f33cdd0a663ff44606a47b3a03ec6ebe597f2a57854302270afc8",
+      "hash": "b4652af6df5a5a79604999f8c9e22b5539f1dad8b23d513b96785915972fe479",
       "proven": [
         "tx-2026-0139-c1",
         "tx-2026-0139-c2",
@@ -2869,7 +2886,7 @@
     "https://www.ercot.com/services/comm/mkt_notices/M-A090926-01": {
       "etag": null,
       "last_modified": null,
-      "hash": "48c82c688e3aa873d8faa8f628e93228b0db1daa2fd6b31f0633570c460bad76",
+      "hash": "340b2c66894d9004789060dd985872558bdff5b40f69ccbfb8460c2d4c035d1f",
       "proven": [
         "tx-2026-0143-c1",
         "tx-2026-0143-c2"
@@ -2878,7 +2895,7 @@
     "https://www.ercot.com/services/comm/mkt_notices/M-B091426-01": {
       "etag": null,
       "last_modified": null,
-      "hash": "d46492063690b520853348f95533a3f2d455921e22d74dcdd4cc4738a7d7cb3a",
+      "hash": "c97ec58d681d6bdeda4971c5de41f65ce9230860c0af044b67654da9fb321b87",
       "proven": [
         "tx-2026-0172-c1",
         "tx-2026-0172-c10",
@@ -2895,7 +2912,7 @@
     "https://www.ercot.com/services/comm/mkt_notices/M-B112026-01": {
       "etag": null,
       "last_modified": null,
-      "hash": "7bc3e839f611e50a64442c2203d05f48856e0a73712521d3c517c52451ed505f",
+      "hash": "ec9f03aa0422c177744480145a7dfd4e82dcc764edf7be2211c5a7f3ced3a7d4",
       "proven": [
         "tx-2026-0262-c1",
         "tx-2026-0262-c2",
@@ -2938,7 +2955,7 @@
     "https://www.federalregister.gov/api/v1/documents/2026-14341.json": {
       "etag": null,
       "last_modified": null,
-      "hash": "adea313488330c7c6ee4b33ed210214fedbf62338d4c98fc0687801aeed48228",
+      "hash": "ff2f58e2290f5b2a90ea0b81044dceac1ae3c100ea97759ec31d331afb265984",
       "proven": [
         "tx-2026-0015-c2",
         "tx-2026-0015-c9"
@@ -3007,8 +3024,8 @@
     },
     "https://www.galaxy.com/data-centers": {
       "etag": null,
-      "last_modified": "Wed, 25 Nov 2026 11:51:54 GMT",
-      "hash": "01f4efafcb4184a0625f4b82d7522dc71a4c963bd0442af3f6a509b38a4e5328",
+      "last_modified": "Fri, 27 Nov 2026 15:32:04 GMT",
+      "hash": "3388fcb57cf728f81052737ea0632deb2615c2e5b706f34c85cb583f75e8ca68",
       "proven": [
         "tx-2026-0157-c7"
       ]
@@ -3101,9 +3118,9 @@
       ]
     },
     "https://www.hadrian.co/": {
-      "etag": "\"asnyab3nkt1mnz\"",
+      "etag": "\"lv39rlzaxs1mnz\"",
       "last_modified": null,
-      "hash": "4a19441bdfdddf3a86372f0d72bd3cd3ae8a03d706c3f48ce191ada28d019694",
+      "hash": "55cce4804b05d9484e47545bbf120a69fe02344e57e0c3d8bb2100b7eecd3681",
       "proven": [
         "tx-2026-0225-c12"
       ]
@@ -3121,7 +3138,7 @@
     "https://www.hgacbuy.org/products-and-services/view-contract?contractid=3147": {
       "etag": null,
       "last_modified": null,
-      "hash": "27b76b759626190f6093586af3f0a7c4fbdc6f53e7b53ec6d6d32ac7df85c691",
+      "hash": "b89dbae01757b571e9966054ef8d31541edc13032da3f8c72ace564a63ea828e",
       "proven": [
         "tx-2026-0054-c1",
         "tx-2026-0054-c2"
@@ -3130,7 +3147,7 @@
     "https://www.hgacbuy.org/products-and-services/view-product?productid=44520": {
       "etag": null,
       "last_modified": null,
-      "hash": "47e06c64933ba25320d1a5979acd19d06d473081e1e339afa42672245d0c5858",
+      "hash": "5d2b667c74330ae228ec24df37d848527fa9cd532d127766a2a2bca63d0d7a47",
       "proven": []
     },
     "https://www.house.texas.gov/pdfs/speaker/F-Interim-Charges-3.25.pdf": {
@@ -3154,7 +3171,7 @@
     "https://www.houstonmethodist.org/leading-medicine-blog/articles/2026/jun/houston-methodist-launches-systemwide-ai-platform-to-transform-imaging-emergency-response-care/": {
       "etag": null,
       "last_modified": null,
-      "hash": "51915215186679371a61fe04104dda950fdd128547699c83fe67e6a844868f5a",
+      "hash": "3fb6488d25ed050f15b5c4c8c09485d156df6d3a492e9506daea1ad0b0af88ca",
       "proven": [
         "tx-2026-0101-c1",
         "tx-2026-0101-c2"
@@ -3330,7 +3347,7 @@
     "https://www.mdanderson.org/newsroom/research-newsroom/ai-tool-reveals-what-attracts-immune-cells-to-tumors-and-what-keeps-them-away.h00-159859290.html": {
       "etag": null,
       "last_modified": null,
-      "hash": "6ef9e3d3f185b8020087c4d8a4f7c248f352a0e0b4622635ebcd740d227293c6",
+      "hash": "6111368752abaf07d92c8cf1ad222d5767ac1da20339ab275d1ea95cd63d7747",
       "proven": [
         "tx-2026-0217-c1",
         "tx-2026-0217-c10",
@@ -3400,8 +3417,8 @@
       ]
     },
     "https://www.nsf.gov/cise/updates/nsf-establishes-operations-center-national-artificial": {
-      "etag": "\"1795668512\"",
-      "last_modified": "Thu, 26 Nov 2026 04:48:32 GMT",
+      "etag": "\"1795910684\"",
+      "last_modified": "Sun, 29 Nov 2026 00:04:44 GMT",
       "hash": "dfcf37e707f51ebabea183d29eab764ef1370107db069c5999b10341a4d80754",
       "proven": [
         "tx-2026-0121-c1",
@@ -3412,18 +3429,18 @@
       ]
     },
     "https://www.nsf.gov/news/nsf-announces-first-awards-advance-ai-cybersecurity": {
-      "etag": "\"1795664311\"",
-      "last_modified": "Thu, 26 Nov 2026 03:38:31 GMT",
-      "hash": "99d1bca4b65382297edaaf02ef9ecf016672786d258b280e4f4fc8fa7fc7a87f",
+      "etag": "\"1795897497\"",
+      "last_modified": "Sat, 28 Nov 2026 20:24:57 GMT",
+      "hash": "9370e76dc2c79d01118a6c6701c8f205b214da6dbe74299172f305ff863da101",
       "proven": [
         "tx-2026-0039-c1",
         "tx-2026-0039-c2"
       ]
     },
     "https://www.nsf.gov/news/nsf-stands-2-materials-innovation-platforms-50m-investment": {
-      "etag": "\"1795663504\"",
-      "last_modified": "Thu, 26 Nov 2026 03:25:04 GMT",
-      "hash": "ad4c24e69695e853d4fbafcaffc5058cf34de388e35e0928938530f98c9cc5c0",
+      "etag": "\"1795929109\"",
+      "last_modified": "Sun, 29 Nov 2026 05:11:49 GMT",
+      "hash": "2b8e8141a85ad44102ad1af171fd713938e2958bcb5be6a9997609de65c21739",
       "proven": [
         "tx-2026-0090-c7"
       ]
@@ -3503,8 +3520,8 @@
     },
     "https://www.roundrocktexas.gov/city-departments/administration/drone-delivery-in-round-rock/": {
       "etag": null,
-      "last_modified": "Thu, 26 Nov 2026 05:12:24 GMT",
-      "hash": "62beda4e45e4b9784182165cdfdcf62463ec760c6dc00e8d426a99f5814cef6e",
+      "last_modified": "Sun, 29 Nov 2026 05:11:53 GMT",
+      "hash": "e2eec9f4094097c1fc40e6571d2a87bb4feec3c695d398e8e187cbbafb802ff9",
       "proven": [
         "tx-2026-0232-c1",
         "tx-2026-0232-c2",
@@ -3527,7 +3544,7 @@
     "https://www.sa.gov/Directory/News-Releases/D6-Councilmember-Calls-for-Stronger-Regulations-on-Data-Centers": {
       "etag": null,
       "last_modified": null,
-      "hash": "1bb9e6664698c070733acb8971a97e497f4800dd745881d8d7b54f6b69ae85bb",
+      "hash": "ae60b630e76b6e4a6ee64adb2d9030294e0fa4a5088ec127c85101e4eb195ff7",
       "proven": [
         "tx-2026-0220-c1",
         "tx-2026-0220-c2",
@@ -3538,7 +3555,7 @@
     "https://www.sa.gov/Directory/News-Releases/Mayor%E2%80%99s-Statement-on-Council-Decision-on-Data-Centers": {
       "etag": null,
       "last_modified": null,
-      "hash": "b8174d0f39ea2f19d967af1489113f0d808359153aaf1e484942f12e8f62f87c",
+      "hash": "86be9aa549ddc748dd40adefeb9086b3909fa1e30838865c41f26e692121ea54",
       "proven": [
         "tx-2026-0238-c1",
         "tx-2026-0238-c2",
@@ -3681,10 +3698,20 @@
         "tx-2026-0046-c8"
       ]
     },
+    "https://www.solunacomputing.com/news/q3-2026-results/": {
+      "etag": null,
+      "last_modified": "Sat, 28 Nov 2026 06:04:18 GMT",
+      "hash": "259dd03176582bdbf850dc5017b61cc26aa9fc92064dd970c9a12fd5fffe114e",
+      "proven": [
+        "tx-2026-0233-c13",
+        "tx-2026-0233-c14",
+        "tx-2026-0233-c15"
+      ]
+    },
     "https://www.solunacomputing.com/news/soluna-applied-digital-chronoscale/": {
       "etag": null,
-      "last_modified": "Wed, 25 Nov 2026 05:45:29 GMT",
-      "hash": "b89c74c6d0bf9543d3fa456d08eac6ad825620c0b23046c9baaf80d43dfc4f79",
+      "last_modified": "Sat, 28 Nov 2026 06:00:52 GMT",
+      "hash": "284e215a29a998942260370833f82d569c342b2a8dfd5b8cce02f618ea929b3d",
       "proven": [
         "tx-2026-0233-c1",
         "tx-2026-0233-c2",
@@ -3698,8 +3725,8 @@
     },
     "https://www.solunacomputing.com/news/soluna-secures-conditional-base-load-position-for-project-dorothys-100-mw-in-ercot-batch-zero/": {
       "etag": null,
-      "last_modified": "Thu, 26 Nov 2026 05:12:42 GMT",
-      "hash": "73e2871ecc27d796c9e98b022a55f30025309f060c938131e0be3daacc489c2f",
+      "last_modified": "Sat, 28 Nov 2026 07:40:26 GMT",
+      "hash": "85df1e1eb71d03f3c0543ea886dfa75c5c3225ba3d0a3280198aaceff16bf903",
       "proven": [
         "tx-2026-0233-c10",
         "tx-2026-0233-c11",
@@ -3745,7 +3772,7 @@
     "https://www.tarleton.edu/news/nations-fastest-university-supercomputer-opens-new-doors-for-tarleton-state-research/": {
       "etag": null,
       "last_modified": null,
-      "hash": "8eec098abb7ff88513aef63185aeac4fd4ffdfee94960576d41b131d85f756e6",
+      "hash": "a97c49e54629b296ac99c06f0cd005d66c46bc92134210c185ab8eae78d8f480",
       "proven": [
         "tx-2026-0119-c8"
       ]
@@ -3816,7 +3843,7 @@
     "https://www.tceq.texas.gov/agency/decisions/hearings/notice-and-comment-hearing-vantage-data-centers-tx11-llc-o4791": {
       "etag": null,
       "last_modified": null,
-      "hash": "a2c23c506041df8645d91075e2de3a5d4bdca698e01183d1e6b2bde521ee747b",
+      "hash": "40df382ef19adb127ecaa6ee91a13d796d2e6708445b22ddde5f1f6c6a77d06f",
       "proven": [
         "tx-2026-0058-c1",
         "tx-2026-0058-c2"
@@ -4102,7 +4129,7 @@
     "https://www.tpr.org/economy-and-labor/2026-05-10/waymo-set-to-return-to-san-antonio-after-flood-incidents-paused-service": {
       "etag": null,
       "last_modified": null,
-      "hash": "d850ac7d2f6927e3d7af3deb802757ba644de1264a4b13df59335606e3fbbbc0",
+      "hash": "effd0a3be1567429630e90d07aa45d5707e927c1617a064917b032113ef9f1d8",
       "proven": [
         "tx-2026-0216-c13",
         "tx-2026-0216-c14"
@@ -4111,7 +4138,7 @@
     "https://www.tpr.org/government-politics/2026-10-29/san-antonio-leaders-will-now-have-to-ok-every-new-data-center": {
       "etag": null,
       "last_modified": null,
-      "hash": "64c98349862fe162e8a34abc938e8844e299180c97797f35b1b7201bc2b57c99",
+      "hash": "ebe1c11c113773eaf487f996d76f3ebaba624b62ee8a65ca87e5f4c29f259478",
       "proven": [
         "tx-2026-0238-c4",
         "tx-2026-0238-c5",
@@ -4121,7 +4148,7 @@
     "https://www.tpr.org/news/2026-05-13/waymo-recalls-almost-3-800-robotaxis-after-flooding-incident-in-san-antonio": {
       "etag": null,
       "last_modified": null,
-      "hash": "cbb6d63d1806f7656a2fddac5939e0332073b1b0fa495fc4bcc8b16a67d3c1ee",
+      "hash": "2927d14cb72a7bac5ecec2cbfdda3218a377ec036997d249204466fec48fb296",
       "proven": [
         "tx-2026-0216-c10",
         "tx-2026-0216-c11",
@@ -4152,7 +4179,7 @@
     "https://www.trwd.com/resource/data-center-water-request/": {
       "etag": null,
       "last_modified": null,
-      "hash": "cff22a1b3827af94cc4fa88f0502660bafbbea8a75521bcb26872c3c46e69610",
+      "hash": "ec2de85591557577c83e0bc986c4855a784d120ba119b2d4d8a25124c6a3c52a",
       "proven": [
         "tx-2026-0059-c1",
         "tx-2026-0059-c2",
@@ -4202,7 +4229,7 @@
     "https://www.twdb.texas.gov/board/2026/07/board/index.asp": {
       "etag": null,
       "last_modified": null,
-      "hash": "5db1c4213c992fe1e6932f167b61251cc418bc30c0ac8e1d6be9cdd0034a404b",
+      "hash": "7e976c5421ab20901926fef631ed28758dd4229633f3fc05db8ee488c56ab490",
       "proven": [
         "tx-2026-0056-c1",
         "tx-2026-0056-c2"
@@ -4261,9 +4288,9 @@
       "proven": []
     },
     "https://www.txdot.gov/about/newsroom/statewide/air-taxi-testing-taking-flight-in-texas.html": {
-      "etag": "\"272ab-6612082061790\"",
-      "last_modified": "Wed, 25 Nov 2026 21:28:28 GMT",
-      "hash": "d5b50b95d062cf7ad01ded96546c3e6c5230cc4f4e48df35a5d436b709cbd0d1",
+      "etag": "\"272ac-66159a6fa2c30\"",
+      "last_modified": "Sat, 28 Nov 2026 17:39:01 GMT",
+      "hash": "37e2dcfe2d9de5cef3dfd734debba065347712867fd5b741c078bb48604707d4",
       "proven": [
         "tx-2026-0205-c1",
         "tx-2026-0205-c2",
@@ -4314,7 +4341,7 @@
     "https://www.uta.edu/news/news-releases/2026/11/12/uta-leads-fight-against-screw-worm": {
       "etag": null,
       "last_modified": null,
-      "hash": "f740cae9d286fd8111bc8998e4a7b166bfed1365e7e3e783d5f105bf67a05c54",
+      "hash": "14812e28a5badb087b030b2ca07de48bdca72e58dd08a48dc8fe2ffc87dc5006",
       "proven": [
         "tx-2026-0252-c1",
         "tx-2026-0252-c10",
@@ -4359,17 +4386,35 @@
     "https://www.utmb.edu/news/article/utmb-news/2026/08/13/utmb-moves-health-data-to-cloud-based-system--enhancing-digitally-connected-care-initiatives": {
       "etag": null,
       "last_modified": null,
-      "hash": "1d205b6a84d962ba462a8777f1939398fec154aec489cd3f6f4fd782203cf221",
+      "hash": "430d7b2284005cf5d1a7e08b89e47262885fb5f463ed225d1936b39973c16d8f",
       "proven": [
         "tx-2026-0082-c1",
         "tx-2026-0082-c2",
         "tx-2026-0082-c3"
       ]
     },
+    "https://www.utmb.edu/news/article/utmb-news/2026/11/19/ai-adds-a-new-layer-of-support-to-lung-cancer-screening-at-utmb-health": {
+      "etag": null,
+      "last_modified": null,
+      "hash": "f08480b22a2c7c2e4b7d497f7d0164748a85df3c8637eb675c96b8ec4cc30a4f",
+      "proven": [
+        "tx-2026-0260-c1",
+        "tx-2026-0260-c10",
+        "tx-2026-0260-c11",
+        "tx-2026-0260-c2",
+        "tx-2026-0260-c3",
+        "tx-2026-0260-c4",
+        "tx-2026-0260-c5",
+        "tx-2026-0260-c6",
+        "tx-2026-0260-c7",
+        "tx-2026-0260-c8",
+        "tx-2026-0260-c9"
+      ]
+    },
     "https://www.utmb.edu/utmb/news-article/utmb-news/2026/09/22/utmb-collaborates-with-openevidence-to-integrate-ai-platform-directly-into-clinical-workflows": {
       "etag": null,
       "last_modified": null,
-      "hash": "cb97dd718ab5eed98a52c08371d85ea1ffebb8588d37a71cfea7e7628aa1c01d",
+      "hash": "20a528e9ce172e0b0abc432117e16a45d280879875a8b5c23e68c38f99c31f44",
       "proven": [
         "tx-2026-0208-c1",
         "tx-2026-0208-c2",
@@ -4405,9 +4450,9 @@
       ]
     },
     "https://www.utsystem.edu/board-of-regents/meetings/board-meeting-2026-08-12": {
-      "etag": "W/\"1795665622-gzip\"",
-      "last_modified": "Thu, 26 Nov 2026 04:00:22 GMT",
-      "hash": "586e02a7cfb8f1fadcf6152db6d7c82245d6a91bd4f60f4fa9824ca898c83166",
+      "etag": "W/\"1795706894-gzip\"",
+      "last_modified": "Thu, 26 Nov 2026 15:28:14 GMT",
+      "hash": "ef37d4b10791723c4d57c7296862ba2ad0c1c24cc815a3e41503d4996dbef217",
       "proven": [
         "tx-2026-0094-c9"
       ]
@@ -4419,18 +4464,18 @@
       "proven": []
     },
     "https://www.utsystem.edu/sites/ut-real-health-ai": {
-      "etag": "W/\"1795664223-gzip\"",
-      "last_modified": "Thu, 26 Nov 2026 03:37:03 GMT",
-      "hash": "ff562927b1c8210a576baaf8920b4bdc9359dd4fe3874315be8fe97ff803f997",
+      "etag": "W/\"1795820441-gzip\"",
+      "last_modified": "Fri, 27 Nov 2026 23:00:41 GMT",
+      "hash": "4571a5ee6842d6e0d7a7ef67002ef3f64c9647ad9f6f88de9ebbd39596a5f59c",
       "proven": [
         "tx-2026-0201-c14",
         "tx-2026-0201-c2"
       ]
     },
     "https://www.utsystem.edu/sites/ut-real-health-ai/workgroups/pilot-program-phase-i": {
-      "etag": "W/\"1795664599-gzip\"",
-      "last_modified": "Thu, 26 Nov 2026 03:43:19 GMT",
-      "hash": "4c981c2544e87b1ce358a0c52838d32ea6d3ca74ee88ea55c93286e0ace0a91c",
+      "etag": "W/\"1795705828-gzip\"",
+      "last_modified": "Thu, 26 Nov 2026 15:10:28 GMT",
+      "hash": "8530fd51720d15a578c7e5c3fe985bb30fd501e6c0b83479d6fee274bdbffff0",
       "proven": [
         "tx-2026-0201-c1",
         "tx-2026-0201-c10",
@@ -4450,15 +4495,15 @@
     "https://www.va.gov/south-texas-health-care/locations/audie-l-murphy-memorial-veterans-hospital/": {
       "etag": null,
       "last_modified": null,
-      "hash": "a9a09beef428e309d346bbdaaa16dc36f0ccf3060de84963729a4ecb18aa2c67",
+      "hash": "adb869d6b19221591a88045232e317e841b8aec7f34bf9d7a2101d9acfd42545",
       "proven": [
         "tx-2026-0249-c14"
       ]
     },
     "https://www.volvogroup.com/en/news-and-media/news/2026/oct/volvo-and-waabi-kick-off-customer-operations-in-texas--starting-with-warp-tm-.html": {
-      "etag": "\"269ff-6612319c57794-gzip\"",
-      "last_modified": "Thu, 26 Nov 2026 00:34:04 GMT",
-      "hash": "4e40e76c725c45decffa434e21bcf05ceaf3ea1836c7a70d1253f6bbd1e6e5e5",
+      "etag": "\"269ff-6615f587dcf41-gzip\"",
+      "last_modified": "Sun, 29 Nov 2026 00:26:34 GMT",
+      "hash": "374cc07cb8fc1c5e3f9c90e6f177594242b4cc911f628aa5984672297f243117",
       "proven": [
         "tx-2026-0206-c1",
         "tx-2026-0206-c2",
