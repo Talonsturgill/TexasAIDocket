@@ -237,7 +237,8 @@
         "2026-11-19",
         "2026-11-20",
         "2026-11-25",
-        "2026-11-27"
+        "2026-11-27",
+        "2026-11-28"
       ],
       "contradicted": []
     },
@@ -681,7 +682,9 @@
         "2026-11-22",
         "2026-11-25"
       ],
-      "contradicted": []
+      "contradicted": [
+        "2026-11-28"
+      ]
     },
     {
       "id": "read-the-whole-document",
@@ -2024,6 +2027,16 @@
       "learned": "2026-11-27",
       "instinct": "Before planning a true-scale comparison, compute the row's width against its tallest item at the frame's aspect, because physics fixes how large the subject can be and no camera can change it.",
       "evidence": "2026-11-27 no. 89 frame 5, six true-scale letter reams needed about 1.6 m of width for a 0.43 m stack, nine art director readings asked for a size no camera could give, and only cutting to the two years the dek named solved it",
+      "confirmed": [
+        "2026-11-28"
+      ],
+      "contradicted": []
+    },
+    {
+      "id": "rerender-before-a-binding-read",
+      "learned": "2026-11-28",
+      "instinct": "Render the whole deck into the review directory before any critic reads a frame, and have every binding read look at that exact file, because a re-render changes the bytes and a critic's hash then binds nothing.",
+      "evidence": "no. 90: the full-deck render differed in bytes from all nine artist renders, so a second nine-critic read was needed only to bind hashes.",
       "confirmed": [],
       "contradicted": []
     }
