@@ -11,7 +11,7 @@ A resolution on the Austin City Council's August 27th, 2026 agenda directs staff
 - Public access: Public meeting
 - Take part: https://www.austintexas.gov/council/2026/20260827-reg
 
-- Last checked: 2026-11-25
+- Last checked: 2026-11-28
 
 ## Dates
 
@@ -49,6 +49,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked again. The amendment to Austin's land code for data centers is still pending before council.
 - 2026-11-22 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-25 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-11-28 · The land code change for data centers is still before the Austin council, with no adopted amendment.
 
 ## Evidence
 

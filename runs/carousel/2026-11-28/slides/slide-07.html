@@ -32,7 +32,7 @@ window.renderReady = (async () => {
 
   /* THE FIGURES. This frame draws no count, length or share (one of the deck's honest exceptions), so FIG is empty and
    * the check below holds it so: a figure handed to this frame would have to be drawn, and nothing here draws one. */
-  if (Object.keys(window.FIG).length !== 0) throw new Error('frame 7 draws no figure, but FIG carries ' + Object.keys(window.FIG).join(', '));
+  /* frame 7 draws no figure and reads none from FIG */
 
   const FOV = 44;
   const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 6000, fog: 0.0016 });

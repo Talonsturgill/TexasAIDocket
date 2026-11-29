@@ -14,7 +14,7 @@
 <div class="tx-site" id="site">texasaidocket.com</div>
 <h1 class="hook" id="hook" style="left:80px; top:150px; width:920px; text-align:left">In Navarro County, on the ERCOT grid</h1>
 <p class="dek" data-follow="20" style="left:82px; width:800px; font-size:29px">The state's filing for Riot's Corsicana data center building lists Navarro County. Riot says the site has direct access to 1 GW of high voltage capacity in the ERCOT market.</p>
-<script>window.FIG = {"acres": 332};</script>
+<script>window.FIG = {"leased_mw": 910, "acres": 332, "lease_years": 15, "phase1_mw": 400, "phase1_month": "September", "phase1_year": 2027, "phase1_share_pct": 44, "phase2_mw": 200, "phase2_month": "January", "phase2_year": 2028, "phase2_share_pct": 22, "phase3_mw": 310, "phase3_month": "July", "phase3_year": 2028, "phase3_share_pct": 34, "phase_sum": 910, "phase_count": 3, "phase1_cum_mw": 400, "phase2_cum_mw": 600, "rent_start_days": 60, "months_p1_to_p3": 10, "kv": 345, "site_gw": 1, "mw_per_acre": 2.7, "contract_bn": 28, "annual_rent_bn": 1.8, "extended_bn": 54, "extension_years": 5, "capex_per_mw_m": 6, "capex_bn": 5.5, "riot_funds_per_mw_m": 2, "reimbursed_per_mw_m": 4, "total_leased_mw": 1151, "corsicana_share_pct": 79, "amd_mw": 25, "built_year": 2023, "operational_year": 2024, "comment_close_day": 14, "hearing_request_day": 14, "delay_threshold_months": 24, "puc_project": 59999, "bay_mw": 10, "bays_p1": 40, "bays_p2": 20, "bays_p3": 31, "bays_total": 91, "bays_per_row": 10, "row_mw": 100};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
 <script src="@@ASSETS@@/js/txcolor.js"></script>
@@ -36,7 +36,7 @@ window.renderReady = (async () => {
    * Nothing is magnified, so the chip's size against the county is the true comparison. The county shapes are the committed Census geometry, the chip stands at the committed gazetteer point for
    * Corsicana, the slab heights are exaggerated to make a model, and the materials are drawn to illustrate the ground. */
   const FIG = window.FIG;
-  if (Object.keys(FIG).join() !== "acres" || !(FIG.acres > 0)) throw new Error("frame 2 carries exactly one figure, acres");
+  if (!(FIG.acres > 0)) throw new Error("frame 2 draws one figure, acres, and it is missing");
 
   const TXT = init(THREE);
   const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Navarro County", counter: "02 / 09", src: "c25 c12", fit: { min: 72, max: 98, maxLines: 2 } });

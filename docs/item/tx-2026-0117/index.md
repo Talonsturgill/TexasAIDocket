@@ -11,7 +11,7 @@ The Office of the Executive Vice President and Provost requires a Course Artific
 - Public access: Closed
 - Take part: https://provost.utexas.edu/the-office/academic-affairs/your-syllabus-at-ut-austin/
 
-- Last checked: 2026-11-25
+- Last checked: 2026-11-28
 
 ## Dates
 
@@ -48,6 +48,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-22 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-25 · The provost's page now frames the two new required syllabus statements as covering the 2026 to 2027 academic year rather than the fall alone. Every course syllabus must still carry a Course AI Policy that says whether generative AI is permitted, partially permitted or prohibited.
+- 2026-11-28 · Checked and unchanged. The decision still stands as decided.
 
 ## Evidence
 

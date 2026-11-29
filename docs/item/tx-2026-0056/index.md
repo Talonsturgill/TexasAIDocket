@@ -9,7 +9,7 @@ The Texas Water Development Board took up a petition for rulemaking on July 23rd
 - Public access: Public meeting
 - Take part: https://www.twdb.texas.gov/board/2026/07/board/index.asp
 
-- Last checked: 2026-11-25
+- Last checked: 2026-11-28
 
 ## Dates
 
@@ -54,6 +54,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-18 · The water board's denial of a separate data center demand category still stands in the coverage the record cites, along with the plan it adopted.
 - 2026-11-21 · The water board's denial of a separate data center demand category still stands in its own July meeting record.
 - 2026-11-25 · The water board's order still records the petition for a separate data center demand category as denied, alongside the adopted state water plan.
+- 2026-11-28 · The water board's July meeting record still carries the adopted state water plan, and the plan's thin treatment of data centers is unchanged.
 
 ## Evidence
 
