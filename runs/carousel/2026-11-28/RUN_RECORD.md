@@ -1,6 +1,6 @@
 # Run record, November 28th, 2026 (carousel no. 90)
 
-The run woke at 05:03 UTC on November 29th, 2026, under the routine dated November 28th. Most of its time went to three art rounds: two critic rounds, a binding read of the final frames, and one craft cycle after the round 2 panel.
+The run woke at 05:03 UTC on November 29th, 2026, under the routine dated November 28th. Most of its time went to the art: two critic rounds, a binding read of the final frames, and one craft cycle after the round 2 panel.
 
 **The deck ships at the round cap, 7.542 on the panel, 0.458 under the 8.0 top rung and 0.158 under round 2's 7.7.** No judge found a hard fail in any round. Round 2 cleared its 7.7 rung at 7.736, and the craft floor (art median 7.4, against 8.5) then ordered one craft cycle. **That cycle lowered the art median from 7.4 to 7.3, and the total from 7.736 to 7.542.** The repaired frames ship anyway, because the cap score was measured on them. That is the rule, stated here because it cost the deck its rung.
 
@@ -98,6 +98,17 @@ Every gate below exited 0 on the final frames:
 
 `prompt_audit.py` measured 1,928 tool calls and flags 66 as having waited on a permission decision. The longest was 30.9 seconds, and almost all were Agent and SendMessage calls. The no-stall hook was armed at 05:03:59 UTC, judged the session unattended at start from the host's own `CLAUDE_CODE_SESSION_ATTENDED=0`, and refused nothing. Nothing stalled the run. **This reading is interim.** Phase 19 takes the one that counts.
 
+## Time
+
+`studio_clock.py --report`, in minutes from wake: record 18.03, audition 30.2, art 51.01, review 91.82, panel 185.15, package 226.88. Most of the time between review and panel went to the binding critic read, the frame 2 honesty fix, the round 2 panel, the craft cycle and frame 9's three art director readings.
+
+## At ship, what the site and shipped_check caught
+
+- **`shipped_check` refused the FIG lines** on eight slides. `fig_inject` then broke frames 2, 4 and 7, whose guards read the whole FIG object, which is the queued `slide-guards-read-whole-fig-object` defect again. The guards were narrowed to the figures each frame reads. The re-render was byte-identical on every frame, and the art director re-read frames 1 and 9, whose sources moved, and accepted both.
+- **`shipped_check` refused the topics angle's "three"**, a count word over no computed count. It now says "the delivery phases counted as bays".
+- **`house_style_check` refused four sentences over 30 words** on the article page. Two were the claims' own paraphrase lines (c1, c3) in the verification list, and two were the article's joins (c10 with c14, c28 with c29). All four were split and the site rebuilt.
+- `SITE=docs node tests/article_edition.mjs` passed 1,425 reader checks. It had to be run from a scratch copy beside a link to the global Playwright, because the repository has no `node_modules`.
+
 ## Retro
 
 **The weekly machine pass was not due.** The last pass was November 27th and 196 items are queued.
@@ -119,3 +130,29 @@ Every gate below exited 0 on the final frames:
 **Sources.** Logged in SOURCES_FIELD_LOG.md: a Soluna release url redirected, and a Lockheed Martin page returned 403. Neither was used or routed around.
 
 **Grid Watch.** The page shows its November 1st advisory. Presentation only.
+
+**The score row reads STALE and is left that way.** At ship the deck was re-rendered after `fig_inject`, and every frame came out pixel-identical to the renders the round 3 panel scored (mean and max absolute difference 0, and frame 9's hash equal to the art director's bound hash). The check compares file times, and no timestamp was moved to clear it. `run_complete.py` exits 0.
+
+## Gate status
+
+<!-- gate-status:begin -->
+| gate | status | detail |
+|---|---|---|
+| claims         | PASS   | 32 verified claim(s) |
+| render         | PASS   | 9 slide(s) |
+| qa             | WARN   | 0 fail(s), 3 warn(s) |
+| aggregates     | PASS   | 9 declaration(s), 9 numeric phrase(s) in the render, all re-derived |
+| assembly       | PASS   | 9 slide(s), 8.52 MB, vector |
+| score          | STALE  | score.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
+| labels         | PASS   | 42 claim id(s) checked, every label beside one traces to the shape its claim proves |
+| quantifiers    | PASS   | 82 published string(s) read from one list, every universal names its set |
+| verbatim       | WARN   | no dossier declares a `verbatim:` block, so no on-frame string was held to a quote |
+| dossiers       | PASS   | 28,127 chars planned |
+| caption        | PASS   | 148 words |
+| craft floor    | PASS   | 9 frame(s), median 1940, floor 349 |
+| plan vs render | WARN   | 0 of 39 acceptance item(s) checkable |
+| texan          | PASS   | places Corsicana, Navarro County / body yes / deadline yes / next step yes |
+| absences       | WARN   | 3 of 7 scoped to a named document, 4 unscoped |
+| numerals       | PASS   | 35 numeral(s) over 9 frame(s), every one reachable |
+| completion     | PASS   | the deck shipped |
+<!-- gate-status:end -->
