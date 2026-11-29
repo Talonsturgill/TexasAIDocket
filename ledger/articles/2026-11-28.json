@@ -1,0 +1,126 @@
+{
+ "_spec": {
+  "version": 1,
+  "purpose": "A standalone web edition of the archived visual story.",
+  "law": "Facts resolve to the original verified claim record. A layout rebuild does not reverify reporting.",
+  "written_by": "daily"
+ },
+ "section": "Data centers",
+ "dek": {
+  "text": "Riot Platforms leased its whole Corsicana campus to an AI lab it does not name. The lab rents powered ground, and the rent runs whether or not the capacity is used.",
+  "claims": [
+   "c1",
+   "c2",
+   "c4"
+  ]
+ },
+ "introduction": [
+  {
+   "text": "[Riot Platforms says it signed a 15 year triple net powered land lease for the whole of its Corsicana campus](c1), covering [910 MW of critical IT capacity on a contiguous 332 acre parcel](c1). [Riot names the tenant only as a leading frontier AI lab](c2). [Its chief executive calls it the largest lease in the company's history](c9).",
+   "claims": [
+    "c1",
+    "c2",
+    "c9"
+   ]
+  },
+  {
+   "text": "[Riot dated the announcement November 4th](c11), in its third quarter results. [The state's accessibility filing for Riot's Corsicana data center building lists its county as Navarro](c25).",
+   "claims": [
+    "c11",
+    "c25"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "heading": "What the tenant is renting",
+   "paragraphs": [
+    {
+     "text": "A powered land lease is not a lease of a finished building. [Riot says it delivers the land, the power infrastructure and the powered pads, and keeps owning and maintaining the high and medium voltage equipment that serves them](c6). [The tenant will buy, install, own and run the modular computing on those pads and bear substantially all operating costs, power included](c5).",
+     "claims": [
+      "c6",
+      "c5"
+     ]
+    },
+    {
+     "text": "[Riot says the site is in the ERCOT market with direct access to 1 GW of high voltage capacity](c12) and [a direct 345 kV transmission interconnection](c13).",
+     "claims": [
+      "c12",
+      "c13"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "The clause that sets the rent",
+   "paragraphs": [
+    {
+     "text": "[Riot's release says \"Rent is payable on the full 910 MW irrespective of utilization.\"](c4) The rent is set on capacity delivered, not on the power the tenant ends up drawing.",
+     "claims": [
+      "c4"
+     ]
+    },
+    {
+     "text": "[Riot says the capacity arrives in three phases, 400 MW in September 2027, 200 MW in January 2028 and 310 MW in July 2028, with rent on each phase starting no later than 60 days after its pads are delivered](c3).",
+     "claims": [
+      "c3"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Riot's own numbers",
+   "paragraphs": [
+    {
+     "text": "Every dollar figure here is Riot's estimate, not money paid. [Riot puts the lease at about $28 billion of total contract value and about $1.8 billion of average annual rent](c7). [It puts its capital requirement at $6 million per IT MW, or $5.5 billion overall](c8).",
+     "claims": [
+      "c7",
+      "c8"
+     ]
+    },
+    {
+     "text": "[Riot says the same AI lab signed a lease at its Rockdale site earlier this year](c10), and [that it has now leased 1,151 MW of critical IT capacity in all](c14).",
+     "claims": [
+      "c10",
+      "c14"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What a reader can still weigh in on",
+   "paragraphs": [
+    {
+     "text": "The lease itself went through no public hearing named in any Riot document read. The rules for loads like it are still open. [The Public Utility Commission of Texas proposes one standard agreement that every large load connecting in the ERCOT region would sign](c27). [Its draft would require a large load to disclose its water and energy use](c28), and [it would reallocate transmission capacity if phased energization runs past a 24 month delay threshold](c29).",
+     "claims": [
+      "c27",
+      "c28",
+      "c29"
+     ]
+    },
+    {
+     "text": "[Comments are due December 14th](c30), filed through the commission's Interchange in [Project 59999](c32). [A request for a public hearing must arrive by the same day](c31). The record does not show who the tenant is, how much of the leased capacity it expects to run, or what Corsicana runs today.",
+     "claims": [
+      "c30",
+      "c32",
+      "c31"
+     ]
+    }
+   ]
+  }
+ ],
+ "related": [
+  {
+   "id": "tx-2026-0266",
+   "label": "Riot's Corsicana lease in the record"
+  },
+  {
+   "id": "tx-2026-0267",
+   "label": "The commission's draft standard large load agreement"
+  },
+  {
+   "id": "tx-2026-0233",
+   "label": "Soluna and Applied Digital's planned AI data center in Briscoe County"
+  }
+ ]
+}
