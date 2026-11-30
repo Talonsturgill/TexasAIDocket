@@ -68,12 +68,32 @@ Do not revive older backlog editions as part of a daily run. Re-firing an alread
 edition means reconcile its social status, not render or publish another copy.
 
 Use REST `POST /api/upload_document` for the released LinkedIn PDF with its document title and post copy.
-Use REST `POST /api/upload_photos` for the same ordered final slides on Instagram, Facebook and TikTok where
-the connected account supports that format. Convert WebP to supported JPEG/PNG if needed,
+Use REST `POST /api/upload_photos` for the same ordered final slides on TikTok, where the connected
+account supports that format.
+
+THE DECK REEL (owner, November 30th, 2026). Instagram, Facebook and YouTube receive the deck as a
+short vertical video, not as photos. Thirty days of analytics read that day: image decks reached 0
+to 10 people each on Instagram and Facebook, while Reels from the same accounts reached about 1,200.
+After the release gates pass, render it from the exact released slides, in order:
+
+```
+python3 scripts/deck_reel.py --out <edition-scratch>/deck_reel.mp4 --music assets/reel/texas_signal_bed.m4a <slide-01> <slide-02> ...
+```
+
+It shows every slide whole over a blurred copy of itself on a 1080x1920 frame, adds a slow push and
+cross-fades, lays the brand's project-original music bed under it, and stays under 60 seconds. It
+changes no artwork and adds no words. Probe the file and look at one frame from each slide before
+upload. Publish it with REST `POST /api/upload` as `media_type` `video`: Instagram as a Reel,
+Facebook as a Reel on the bound Page (the helper sets `facebook_media_type=REELS` for a deck), and
+YouTube as a Short with a plain, searchable title of about 60 characters, no colon, and the caption
+as `youtube_description`. LinkedIn keeps the PDF and TikTok keeps the photo carousel. If the Reel
+fails to render, post the photo carousel to Instagram and Facebook as before and report the Reel
+as blocked. Every public caption except the YouTube title ends with one link-free follow line on
+its own, such as "Follow for a new Texas AI story every day." It obeys the copy rules and adds no
+claim. Convert WebP to supported JPEG/PNG if needed,
 checking identical dimensions, full content and legibility; do not change the released artwork.
-YouTube does not accept an image carousel through this flow: mark it NOT_APPLICABLE, not
-published. Do not invent a slideshow video merely to populate a platform. Never omit slides
-silently to fit a platform cap; report the unsupported format instead. Pass the LinkedIn document caption as `description`; any site CTA belongs only in
+YouTube does not accept an image carousel through this flow, so YouTube gets only the deck Reel.
+Never omit slides silently to fit a platform cap; report the unsupported format instead. Pass the LinkedIn document caption as `description`; any site CTA belongs only in
 its optional `first_comment`. Do not invoke a separate comment-writing tool.
 
 Use concise social copy. **No URLs in any public post text on any platform**, including
@@ -184,10 +204,9 @@ Probe each encoded segment's actual duration, keep it below the platform's curre
 inspect its boundary frames. If the current API limit is lower, use that lower limit. Submit
 segments in order and verify each before continuing. Facebook's full-length feed post must use
 VIDEO, not REELS, so a long film is not silently truncated. Never put the full long film into a
-single Story slot. For carousels, use the released slide sequence adapted into legible 9:16
-Story frames without clipping text. Reuse existing visual gates for changed frames, not a new
-editorial approval loop. If safe adaptation is unavailable, finish the supported feed posts and
-report Stories as blocked rather than inventing a successful placement.
+single Story slot. The deck posts no Story frames (owner, November 30th, 2026): the nine-slide Story sets reached
+almost no one on either account and used up Facebook's 25 posts a day. Record the deck's Story
+placements as NOT_APPLICABLE. The deck Reel goes to the feed only.
 
 For each Instagram Story set `media_type=STORIES`; for each Facebook Story set
 `facebook_media_type=STORIES` and the verified `facebook_page_id`. Each request contains one
