@@ -46,6 +46,7 @@ OPTIONS = {
         'is_ai_generated', 'is_aigc', 'containsSyntheticMedia',
         'selfDeclaredMadeForKids', 'brand_content_toggle', 'brand_organic_toggle',
         'disable_comment', 'disable_duet', 'disable_stitch',
+        'made_with_ai',
     },
     'photos': {
         'description', 'first_comment', 'media_type', 'facebook_media_type',
@@ -53,6 +54,7 @@ OPTIONS = {
         'linkedin_description', 'post_mode', 'privacy_level', 'tiktok_description',
         'auto_add_music', 'is_ai_generated', 'brand_content_toggle',
         'brand_organic_toggle', 'disable_comment',
+        'x_thread_image_layout', 'made_with_ai',
     },
     'document': {'description', 'first_comment', 'target_linkedin_page_id', 'visibility'},
 }
@@ -101,6 +103,99 @@ def require(condition, message):
         raise ValueError(message)
 
 
+# X (Twitter), owner's request 2026-11-30. One post per call like every other platform.
+# Free (non-Premium) X: 280 weighted characters, up to 4 images per post, video up to 140 s.
+# Upload-Post strips URLs from X copy and first comments unless a paid add-on is on, so the
+# X copy carries no link and no first comment is sent (a link-only comment would post empty).
+X_MAX_WEIGHT = 280
+X_MAX_VIDEO_SECONDS = 140
+X_MAX_VIDEO_BYTES = 512 * 1024 * 1024
+X_MAX_IMAGE_BYTES = 5 * 1024 * 1024
+X_OPTIONS = {'x_thread_image_layout', 'made_with_ai'}
+# The owner's standing rules for anything published under their name.
+X_BANNED_CHARACTERS = {'—': 'em dash', '–': 'en dash', ';': 'semicolon', ':': 'colon'}
+X_NOT_THIS_THAT = re.compile(
+    r"\b(?:it|this|that)(?:['’]s| is)\s+not\b[^.!?\n]*?[,;]\s*(?:it|this|that)(?:['’]s| is)\b", re.I)
+X_ANY_URL = re.compile(
+    r'(?:[a-z][a-z0-9+.-]*://|\bwww\.|(?<![\w@-])(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+'
+    r'(?:[a-z]{2,63}|xn--[a-z0-9-]+)(?![\w-]))', re.I)
+
+
+def x_weight(text):
+    """X's weighted length: Latin and common punctuation count 1, everything else 2."""
+    import unicodedata
+    total = 0
+    for char in unicodedata.normalize('NFC', text):
+        code = ord(char)
+        light = (code <= 4351 or 8192 <= code <= 8205 or 8208 <= code <= 8223
+                 or 8242 <= code <= 8247)
+        total += 1 if light else 2
+    return total
+
+
+def x_copy_problems(text):
+    problems = []
+    if not isinstance(text, str) or not text.strip():
+        return ['X post needs text']
+    if x_weight(text) > X_MAX_WEIGHT:
+        problems.append('X post is over 280 weighted characters')
+    if X_ANY_URL.search(text):
+        problems.append('X post must carry no link or domain')
+    for char, name in X_BANNED_CHARACTERS.items():
+        if char in text:
+            problems.append('X post contains a ' + name)
+    if re.search(r'\bpattern', text, re.I):
+        problems.append('X post uses the word pattern')
+    if X_NOT_THIS_THAT.search(text):
+        problems.append('X post uses the "it is not X, it is Y" construction')
+    if len(re.findall(r'(?<!\w)#\w+', text)) > 1:
+        problems.append('X post carries more than one hashtag')
+    return problems
+
+
+def x_video_seconds(path):
+    result = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                             '-of', 'default=noprint_wrappers=1:nokey=1', str(path)],
+                            capture_output=True, text=True, timeout=60, check=False)
+    try:
+        return float(result.stdout.strip())
+    except ValueError:
+        raise ValueError('X video duration could not be probed') from None
+
+
+def x_contract(platform, placement, kind, media, title, options):
+    """Validate an X post in place; refuse X-only options anywhere else."""
+    if platform != 'x':
+        require(not (options.keys() & X_OPTIONS), 'X options on another platform')
+        return
+    require(placement == 'feed', 'X has no Story placement')
+    require(kind in {'photos', 'video'}, 'X takes photos or one video, not a document')
+    problems = x_copy_problems(title)
+    require(not problems, '; '.join(problems))
+    # No reply is sent: a link-only reply is emptied by the provider, and a plain reply adds nothing.
+    options.pop('first_comment', None)
+    if kind == 'photos':
+        for item in media:
+            require(Path(item['path']).suffix.lower() in {'.jpg', '.jpeg', '.png', '.webp'},
+                    'X images must be JPEG, PNG or WebP')
+            require(Path(item['path']).stat().st_size <= X_MAX_IMAGE_BYTES, 'X image over 5 MB')
+        layout = options.get('x_thread_image_layout')
+        if len(media) > 4:
+            require(isinstance(layout, str), 'more than 4 X images needs x_thread_image_layout')
+        if layout is not None:
+            require(isinstance(layout, str) and re.fullmatch(r'[0-4](?:,[0-4])*', layout),
+                    'x_thread_image_layout must be comma-separated counts of 0 to 4')
+            counts = [int(n) for n in layout.split(',')]
+            require(sum(counts) == len(media), 'x_thread_image_layout must add up to the image count')
+            require(counts[0] >= 1, 'the first X post must carry an image')
+    else:
+        require('x_thread_image_layout' not in options, 'x_thread_image_layout is for photos')
+        path = Path(media[0]['path'])
+        require(path.stat().st_size <= X_MAX_VIDEO_BYTES, 'X video over 512 MB')
+        require(x_video_seconds(path) <= X_MAX_VIDEO_SECONDS,
+                'X video over 140 s, the free-account limit')
+
+
 def build(manifest):
     """Validate a single bound destination and return path, fields, media, identity."""
     require(isinstance(manifest, dict), 'manifest must be an object')
@@ -113,7 +208,7 @@ def build(manifest):
     require(manifest['user'] == user, 'profile does not match repository')
     require(isinstance(manifest['edition_id'], str) and manifest['edition_id'].strip(), 'edition ID required')
     platform, placement, kind = (manifest[k] for k in ('platform', 'placement', 'media_type'))
-    require(platform in {'facebook', 'linkedin', 'instagram', 'tiktok', 'youtube'}, 'unsupported platform')
+    require(platform in {'facebook', 'linkedin', 'instagram', 'tiktok', 'youtube', 'x'}, 'unsupported platform')
     require(placement in {'feed', 'story'}, 'unsupported placement')
     require(type(manifest['segment_index']) is int and manifest['segment_index'] >= 0, 'invalid segment index')
     require(placement == 'story' or manifest['segment_index'] == 0, 'feed segment index must be zero')
@@ -147,6 +242,8 @@ def build(manifest):
             options[key] = url_free_copy(value)
     if placement == 'story' or str(options.get('disable_comment', '')).lower() in {'true', '1'}:
         options.pop('first_comment', None)
+
+    x_contract(platform, placement, kind, media, manifest['title'], options)
 
     def fixed(key, value):
         require(key not in options or options[key] == value, 'conflicting placement/account option: ' + key)
@@ -305,7 +402,8 @@ def compact_receipt(info):
                 elif key == 'post_url' and isinstance(item, str):
                     url = urlsplit(item)
                     host = (url.hostname or '').lower()
-                    allowed = ('facebook.com', 'instagram.com', 'linkedin.com', 'tiktok.com', 'youtube.com', 'youtu.be')
+                    allowed = ('facebook.com', 'instagram.com', 'linkedin.com', 'tiktok.com', 'youtube.com', 'youtu.be',
+                               'x.com', 'twitter.com')
                     if (url.scheme == 'https' and not url.username and not url.password and
                             any(host == domain or host.endswith('.' + domain) for domain in allowed)
                             and redact(item) == item):

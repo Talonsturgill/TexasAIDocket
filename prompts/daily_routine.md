@@ -17,7 +17,7 @@ Do not add a GitHub Actions publisher or change the routine's schedule.
 - Facebook Page: `113073681274871`.
 - LinkedIn organization: `78748279`; Instagram handle: `texasaidocket`.
 - Brand website CTA: https://texasaidocket.com/
-- Authorized brand destinations: Facebook, LinkedIn, YouTube, Instagram and TikTok, limited
+- Authorized brand destinations: Facebook, LinkedIn, YouTube, Instagram, TikTok and X, limited
   to the accounts already connected to this profile. Do not connect new accounts during a run.
 
 At wake, before production, run `python3 scripts/upload_post_rest.py read users` in the actual
@@ -120,6 +120,60 @@ for those production and duplicate checks. Use the same receipt directory on eve
 Exit 0 is a dry-run/read success. Every real upload exits 3, including an accepted request:
 this means reconciliation is required, not a failed command or permission to retry. Read its
 receipt and poll the original request. Exit 2 is a blocker; preserve any existing receipt.
+
+### X (Twitter) — OWNER UPDATE, NOVEMBER 30TH, 2026
+
+The owner connected this profile's X account in Upload-Post (@TexasAIDocket) and asked that every daily
+post also go to X, written for X. X is one more authorized destination, one logical delivery
+(`platform` `x`, `placement` `feed`, `segment_index` 0) through the same helper, the same durable
+claim, history reconciliation and receipts as every other platform. Verify in `read users` that
+the bound profile shows X connected and not needing reauthorization; if it does not, mark X
+BLOCKED with the reason and carry on.
+
+**Order and isolation.** Publish X LAST, after every other feed placement and Story of this
+edition has been submitted. An X problem of any kind (copy refused by the helper, a provider
+error, a rate or plan cap, a pending or unknown result) never delays, skips or retries another
+platform, and never fails the edition. Report it on its own line as X FAILED, BLOCKED or UNKNOWN
+with the exact helper or provider message, in the Gmail draft and the final report like any other
+destination.
+
+**Copy written for X, not a cut-down caption.** Write a fresh X post from this edition's facts
+in this channel's own voice. The helper refuses anything that breaks these rules, so rewrite
+and re-run the dry run rather than forcing it:
+- At most 280 weighted characters (emoji and non-Latin characters count double). Aim for 180
+  to 260.
+- The first line is the hook and must stand alone in the feed. Lead with the most concrete
+  fact of the edition (who, where, the number), in plain words. No question as a hook, no
+  "thread" or "1/" markers, no "breaking", no emoji strings.
+- One or two short lines after the hook carry the one detail a reader would repeat. A final
+  short line may name the brand.
+- No link, URL, bare domain or "link in bio" style pointer. Upload-Post strips URLs from X posts
+  and replies on this plan, and the brand site lives in the X profile.
+- Zero or one hashtag, and only if it is a real, specific tag people follow. Never a tag stack.
+- The owner's rules for anything published under their name: no em dash or en dash, no
+  semicolon, no colon (write a time as "8 a.m.", never "8:00"), never the word "pattern", and never the "it's not X, it's Y" construction.
+- Every fact must already be in the released edition. Same sourcing bar as the caption.
+- Send no `first_comment` on X. The helper drops it, because a link-only reply posts empty and
+  a plain reply adds nothing.
+- Pass the X post as the manifest `title`. Set `made_with_ai` to `true` only where the other
+  platforms already disclose AI-generated media for this edition.
+
+**Media.** Use the same released, legibility-checked 4:5 feed images already prepared for
+Instagram (JPEG or PNG, each under 5 MB), in the released order, all of them. X shows at most 4
+images per post, so the helper posts the deck as a short thread with
+`x_thread_image_layout`. For a 9-slide deck use `1,4,4`: the cover slide alone on the first post,
+where a single tall image fills the feed and its headline is not cropped by a grid, then the
+remaining slides 4 and 4 in replies. For other counts keep the cover alone first and group the
+rest by up to 4 (for example `1,4,3` for 8 slides). Never drop slides to fit X. The whole X post
+fits in one post, so it stays on the first post with the cover; the replies carry slides only.
+
+Manifest example (shape only): `"platform": "x", "placement": "feed", "segment_index": 0,
+"media_type": "photos", "media": [all slides in order], "title": "<X post>",
+"options": {"x_thread_image_layout": "1,4,4"}`.
+
+**Evidence.** Poll the original request like any other platform and record the X post ID and
+its `x.com` permalink when the provider returns them. Upload-Post's per-profile X cap on this
+plan is 10 posts in a rolling 24 hours; a cap refusal is X BLOCKED, never a retry loop.
 
 ### Stories
 
