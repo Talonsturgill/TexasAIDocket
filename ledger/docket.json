@@ -2741,7 +2741,7 @@
      "fetched": "2026-09-02"
     }
    ],
-   "last_verified": "2026-11-25",
+   "last_verified": "2026-11-30",
    "confidence": "high",
    "notes_for_editor": "Included because it is actionable and time limited, which is the highest value class of item for readers. The Texas relevance is real but INDIRECT and the item should say so plainly: this is a national rulemaking, not a Texas proceeding. The regulations_dot_gov_info comment_url came back null from the API, so the Federal Register document page is given as the participation URL instead of a direct regulations.gov deep link.",
    "history": [
@@ -2913,6 +2913,11 @@
     {
      "date": "2026-11-25",
      "note": "The federal notice on modernizing reactor licensing and siting still reads as published, and its comment window stays closed while the commission works toward a final rule."
+    },
+    {
+     "date": "2026-11-30",
+     "note": "Checked and unchanged. The federal notice still reads as published, and its comment window stays closed while the commission works toward a final rule.",
+     "checked": true
     }
    ]
   },
@@ -20200,7 +20205,7 @@
     }
    ],
    "id": "tx-2026-0096",
-   "last_verified": "2026-11-25",
+   "last_verified": "2026-11-30",
    "history": [
     {
      "date": "2026-08-26",
@@ -20374,6 +20379,11 @@
     },
     {
      "date": "2026-11-25",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
+     "checked": true
+    },
+    {
+     "date": "2026-11-30",
      "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
@@ -51643,7 +51653,7 @@
     }
    ],
    "id": "tx-2026-0233",
-   "last_verified": "2026-11-25",
+   "last_verified": "2026-11-30",
    "history": [
     {
      "date": "2026-10-29",
@@ -51696,6 +51706,11 @@
     {
      "date": "2026-11-29",
      "note": "Soluna's release on the Applied Digital partnership now sends readers to its news index instead of the text. The joint venture terms quoted here are unconfirmed as of this check. The index still lists the October 21st announcement under the same title, beside a November 16th release headlined as the start of construction work at Dorothy 3."
+    },
+    {
+     "date": "2026-11-30",
+     "note": "Checked. Soluna's release page still sends readers to its news index, and every quoted term was confirmed in the same published post through Soluna's own site feed. Still pending.",
+     "checked": true
     }
    ]
   },

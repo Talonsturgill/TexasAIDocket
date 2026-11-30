@@ -90,6 +90,7 @@ Every gate below exited 0 on the final frames: `qa.py` (0 fails), `print_ban`, `
 ## At ship, what the site caught
 
 - **`house_style_check` refused a 32 word sentence** in tx-2026-0233's dated note, which this run wrote. It was split at its clause in `ledger/docket.json` and the site rebuilt.
+- **CI's `docket_staleness` found three live items ROTTEN on its November 30th clock**: tx-2026-0015, tx-2026-0096 and tx-2026-0233, each last verified November 25th. The first two were re-fetched and every quote was present. tx-2026-0233's release page still redirects, and every quoted term was found in the same published post through Soluna's own WordPress posts feed. All three were stamped November 30th and the site rebuilt.
 - **The pass's `upgrades.json` revert fields still read "pending".** That file is append only, and the pre-commit hook refused filling in the commit after the fact. `MACHINE_QUEUE.md` carries the commit, 101ec606.
 
 ## Retro
