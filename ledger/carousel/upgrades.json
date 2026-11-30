@@ -4347,4 +4347,80 @@
   }
  ]
 }
+,
+"2026-11-29 weekly": {
+ "date": "2026-11-29",
+ "run": "2026-11-29",
+ "actor": "upgrade",
+ "digest": "out/2026-11-29/week_digest.md, 5 shipped runs, 2026-11-24 to 2026-11-29",
+ "upgrades": [
+  {
+   "what": "The kit gains machined metal in assets/js/kit/industry.js (installMachined). K.machinedFinish(face_mill | fly_cut | ground, { metal, tile, pxPerMetre }) returns mipmapped, trilinear, anisotropy 16 maps at no. 90 frame 5's proven frequencies. Given the frame's pixels per metre, every mark is coarsened until its finest period spans two published pixels. Ground scratches run at every angle. machined_plate is a pocketed tooling plate in one block, with real walls and userData.pockets.",
+   "why": "Round 3's top ranked artwork defect was no. 90's frame 8, 'streak banded metal and no depth in the voids', fix 'real anisotropic metal' under a low raking key. Digest theme 'render artifact (banding, aliasing, facets, stripes)' was named in 4 runs of 5 and 8 rounds, all three of no. 90's among them. Queue procedural-metal-texture-aliases-to-moire: frame 5's hand-painted copper rang with moire for all three judges in round 2.",
+   "files": [
+    "assets/js/kit/industry.js",
+    "scripts/carousel/kit_machined_check.mjs",
+    "knowledge/carousel/ARSENAL.md"
+   ],
+   "verification": "node scripts/carousel/kit_machined_check.mjs exits 0. It sweeps 3 finishes, 4 metals, 5 scales and 3 tiles, plus plates of 1 to 8 pockets. node scripts/carousel/kit_machined_check.mjs --self-test exits 0, and it replays frame 8's one texel floor scratch, the floor removed, frame 5's 46 swirls, scratches in one direction, mipmaps off, the chassis's anisotropy 8 and lost wall material. Each one goes red. Proof: examples/kit/build.py page() rendered through .claude/skills/carousel-engine/render.py into out/2026-11-29/tmp/kit/machined/render, read at full size four times. The readings fixed a centre seam, a base reading as a second plate, horizontal scratch streaks and copper at metalness 1 going black. examples/kit/sizes.py: 150 of 150. arsenal.py --check ok.",
+   "revert": "pending (the showrunner commits under the upgrade stamp). To revert: remove installMachined and its one call in install() in assets/js/kit/industry.js, delete scripts/carousel/kit_machined_check.mjs, rerun scripts/carousel/arsenal.py.",
+   "how_i_would_know_this_was_wrong": "A deck calls machined_plate or K.machinedFinish and a judge still names rings, streaks or banding on it, or calls the pockets flat. Or a copper frame using it reads near black (the stated limit). Or layout_check's detail floor fails a frame because the coarsened finish is too quiet."
+  },
+  {
+   "what": "art_preflight keeps needs_review true. --settle recomputes it from the record's own bindings and changes no review and no decision. For runs after 2026-11-29, check() fails a needs_review that disagrees with them.",
+   "why": "Queue stale-needs-review-misleads-scorers (no. 90). Rounds 2 and 3 carried needs_review [1, 9] beside an accepted review bound to all three frames. Two scorers reported frames 1 and 9 as possibly unreviewed, and the round 3 prompt had to say the review binds.",
+   "files": [
+    "scripts/carousel/art_preflight.py",
+    "knowledge/carousel/BESPOKE.md"
+   ],
+   "verification": "python3 scripts/carousel/art_preflight.py --self-test exits 0. Its new cases: no. 90's shape (critic hand-backs for 4 and 9, a hand-merged director entry for 1, accept, stale list [1]) fails on a run dated 2026-11-30. --settle clears it and the record then passes. A run dated 2026-11-29 is not failed. Settling a record whose frame 1 entry is unbound leaves [1] and the check stays red. With the check neutered, the no. 90 case went red (a mutant in out/2026-11-29/tmp/ap_mut.py). python3 scripts/carousel/art_preflight.py --run runs/carousel/2026-11-29 and --date 2026-11-29 both exit 0, so shipped history is untouched.",
+   "revert": "pending. To revert: remove NEEDS_SINCE, unbound_frames, settle, the check() block, the --settle flag and the self-test block in art_preflight.py, and the BESPOKE.md sentence.",
+   "how_i_would_know_this_was_wrong": "A run is refused at panel_ready for needs_review and --settle leaves a frame listed that a reviewer did read. That would mean a review entry's inputs are bound some other way than frame_inputs, and the comparison is too strict."
+  },
+  {
+   "what": "scripts/carousel/accent_spine.py, called by panel_ready for bespoke runs after 2026-11-29. It requires accent.json to carry one meaning, never alternatives joined by 'or', and every brief to carry that meaning word for word.",
+   "why": "Queue accent-meaning-drifts-across-bespoke-frames at repeat 2 (nos. 81, 85, 90), one of the two items that made this pass due. No. 90 declared 'a figure measured or printed for Horizon itself, or the route of the work it is named for'. Every judge in rounds 2 and 3 charged lime with exactly those two meanings. accent.json had been written every run since November 14th and nothing read it.",
+   "files": [
+    "scripts/carousel/accent_spine.py",
+    "scripts/carousel/panel_ready.py",
+    "knowledge/carousel/BESPOKE.md"
+   ],
+   "verification": "python3 scripts/carousel/accent_spine.py --self-test exits 0. Of the 14 shipped accent.json files, only 2026-11-29 is refused. A brief carrying another meaning is refused, a run dated on or before 2026-11-29 is never failed, and panel_ready.check_accent_spine refuses no. 90's declaration through panel_ready's own function and is grouped in run(). python3 scripts/carousel/panel_ready.py --self-test exits 0.",
+   "revert": "pending. To revert: delete scripts/carousel/accent_spine.py, remove check_accent_spine and its group line in panel_ready.py, and the BESPOKE.md sentence.",
+   "how_i_would_know_this_was_wrong": "A meaning that really is one thing needs the word 'or' ('two or more counties') and the run is forced to reword it. Or the brief rule costs a round because a brief paraphrased the meaning, which no. 89's briefs did ('and nothing else' for ', only'). Or the decks still drift on a single meaning, which this check never claimed to see."
+  }
+ ],
+ "proposals_out_of_lane": [
+  {
+   "what": "A ruling on art-preflight-blocks-panel-on-repair. No. 90's four readings are the floor an exact-pixel binding allows",
+   "owner": "human (prompts/daily_routine.md Phase 15, or the owner's rule)",
+   "why": "UPGRADE_BACKLOG 2026-11-29 item 1. Queue repeat 2, nos. 88, 89, 90."
+  },
+  {
+   "what": "The slide critic checks every accent-hued surface against the brief's meaning",
+   "owner": "human (.claude/agents/carousel-slide-critic.md)",
+   "why": "UPGRADE_BACKLOG 2026-11-29 item 2. Nos. 81 and 85 drifted under a single meaning."
+  },
+  {
+   "what": "Run accent_spine.py at Phase 10.5, when accent.json and the briefs are written",
+   "owner": "human (prompts/daily_routine.md)",
+   "why": "UPGRADE_BACKLOG 2026-11-29 item 3. panel_ready comes after nine artists have drawn."
+  },
+  {
+   "what": "Wire kit_machined_check.mjs and kit_paper_check.mjs into guards.yml",
+   "owner": "human (.github/workflows/guards.yml)",
+   "why": "UPGRADE_BACKLOG 2026-11-29 item 4. Neither runs in CI."
+  },
+  {
+   "what": "carousel_studio.md tells the showrunner to --settle after accepting",
+   "owner": "human (prompts/carousel_studio.md)",
+   "why": "UPGRADE_BACKLOG 2026-11-29 item 5."
+  },
+  {
+   "what": "Two GATE_LESSONS entries, 'a field written once and read forever' and 'a spine artifact nothing read'",
+   "owner": "human (knowledge/shared/GATE_LESSONS.md)",
+   "why": "UPGRADE_BACKLOG 2026-11-29 item 6."
+  }
+ ]
+}
 }

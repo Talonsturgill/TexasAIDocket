@@ -37,6 +37,35 @@ CRITIC_SOURCE = "carousel-slide-critic"
 # The six points the critic hands back (.claude/agents/carousel-slide-critic.md, "Hand back").
 CRITIC_POINTS = ("only_this_sentence", "one_idea", "composed", "crafted", "unlike_neighbours", "honest")
 
+# THE RECORD SAYS WHAT IS BOUND (weekly machine pass 2026-11-29, queue stale-needs-review-misleads-scorers, no. 90).
+# `needs_review` was written once, by --write, and never again. The showrunner then merged the art director's
+# fresh entries by hand and set `accept`, so no. 90 shipped rounds 2 and 3 with `needs_review: [1, 9]` beside an
+# accepted review bound to all three frames, and two scorers reported frames 1 and 9 as possibly unreviewed. The
+# round 3 prompt had to tell the judges to ignore the field. For runs dated after NEEDS_SINCE, check() fails a
+# record whose `needs_review` differs from what its own bindings leave unread, and `--settle` recomputes the list
+# from those bindings. Settling changes no review and no decision: a frame without a bound entry stays listed, and
+# the bindings themselves are still checked against the current source and pixels by studio_problems.
+NEEDS_SINCE = "2026-11-29"
+
+
+def unbound_frames(record: dict) -> list[int]:
+    """Selected frames with no review entry bound to the inputs --write recorded for that frame."""
+    per_frame = record.get("frame_inputs") or {}
+    bound = {f.get("slide") for f in record.get("review", {}).get("frames", [])
+             if isinstance(f, dict) and type(f.get("slide")) is int
+             and f.get("inputs") is not None and f.get("inputs") == per_frame.get(str(f["slide"]))}
+    return [n for n in record["selected"] if n not in bound]
+
+
+def settle(base: Path) -> list[int]:
+    path = base / "art_preflight.json"
+    record = json.loads(path.read_text())
+    if record.get("version", 1) < 2 or "frame_inputs" not in record:
+        raise ValueError("only a version 2 record written by --write carries per-frame bindings to settle")
+    record["needs_review"] = unbound_frames(record)
+    path.write_text(json.dumps(record, indent=2) + "\n")
+    return record["needs_review"]
+
 
 def bespoke_config() -> dict:
     return json.loads((ROOT / "config/carousel/bespoke.json").read_text())
@@ -207,6 +236,12 @@ def check(base: Path, assets: Path = ROOT / "assets", archived: bool = False) ->
         out.extend(review_problems(record.get("review", {}), selected, record["inputs"], base.name))
         if record.get("version", 1) >= 2:
             out.extend(studio_problems(record, base))
+            if (re.fullmatch(r"\d{4}-\d{2}-\d{2}", base.name) and base.name > NEEDS_SINCE
+                    and "needs_review" in record and "frame_inputs" in record
+                    and record["needs_review"] != unbound_frames(record)):
+                out.append(f"needs_review says {record['needs_review']} but the bound reviews leave "
+                           f"{unbound_frames(record)} unread; run art_preflight.py --settle so the record "
+                           "says what is bound")
             if not archived and json.loads((base / "art_plan.json").read_text()) != record.get("plan"):
                 out.append("the art plan changed after the audition; rebuild and review the proof")
         elif re.fullmatch(r"\d{4}-\d{2}-\d{2}", base.name) and base.name > STUDIO_SINCE:
@@ -508,6 +543,44 @@ def self_test() -> int:
         rec["review"] = accepted["review"] | {"inputs": rec["inputs"]}
         (closed / "art_preflight.json").write_text(json.dumps(rec))
         test("a critic-shaped review copied into a closed run fails the check", bool(check(closed, assets_c)))
+    # THE STALE needs_review (2026-11-29): no. 90's record, a hand-merged director entry accepted beside the
+    # list --write left, must fail from the next run; --settle must fix the list and never hide an unbound frame.
+    with tempfile.TemporaryDirectory() as directory:
+        def needs_run(name):
+            base = Path(directory) / name
+            assets = base / "assets"
+            (assets / "js/deck").mkdir(parents=True)
+            (assets / "js/deck/test.js").write_text("spine")
+            (base / "slides").mkdir(); (base / "render").mkdir()
+            for n in (1, 4, 9):
+                (base / "slides" / f"slide-{n:02}.html").write_text(
+                    f'<script src="@@ASSETS@@/js/deck/test.js"></script><h1>frame {n}</h1>')
+                (base / "render" / f"slide-{n:02}.png").write_bytes(f"pixels {n}".encode())
+            plan = {"hardest_frame": 4, "visual_argument": "a", "build_risk": "b", "distinct_from_recent": "c"}
+            (base / "art_plan.json").write_text(json.dumps(plan))
+            record = {"version": 1, "selected": [1, 4, 9], "inputs": inputs(base, [1, 4, 9], assets),
+                      "review": {"decision": "revise", "frames": []}}
+            bind_review(base, record, plan, {}, {n: r for n, r in handbacks(base).items() if n != 1})
+            # the showrunner merges the art director's fresh frame 1 by hand and accepts, as no. 90 did
+            record["review"]["frames"].insert(0, {
+                "slide": 1, "role": "cover", "subject": "s", "visual_consequence": "v", "weakness": "w",
+                "repair": "r", "encoding_reads": True, "dominant_subject_finished": True, "feed_legible": True,
+                "inputs": record["frame_inputs"]["1"]})
+            record["review"]["decision"] = "accept"
+            (base / "art_preflight.json").write_text(json.dumps(record))
+            return base, assets, record
+        base, assets, rec = needs_run("2026-11-30")
+        problems = check(base, assets)
+        test("no. 90's stale needs_review beside an accepted, fully bound review fails from the next run",
+             rec["needs_review"] == [1] and any("needs_review" in p for p in problems))
+        test("--settle clears it and the record then passes", settle(base) == [] and not check(base, assets))
+        old_run, assets_o, _ = needs_run(NEEDS_SINCE)
+        test("a run dated on or before NEEDS_SINCE is not failed for the field",
+             not any("needs_review" in p for p in check(old_run, assets_o)))
+        rec = json.loads((base / "art_preflight.json").read_text())
+        rec["review"]["frames"][0]["inputs"] = {"slides/slide-01.html": "0" * 64}
+        (base / "art_preflight.json").write_text(json.dumps(rec))
+        test("settling can't hide a frame whose entry is not bound", settle(base) == [1] and bool(check(base, assets)))
     # WIRED, NOT DECORATIVE (2026-10-30): the audition's detail read exists only if build calls it
     # before writing the proof, and a refactor that drops the call would leave layout_check's own
     # self-test green. Read the source of build, not the docstring.
@@ -531,6 +604,8 @@ def main() -> int:
     parser.add_argument("--middle", type=int, help="legacy selection; new runs read art_plan.json")
     parser.add_argument("--critics", type=Path, help="with --write on a bespoke run: the slide critics' "
                         "hand-backs, each with the render_sha256 of the PNG it read")
+    parser.add_argument("--settle", action="store_true", help="recompute needs_review from the record's own "
+                        "bindings after a hand-merged review; changes no review and no decision")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
     if args.self_test:
@@ -542,6 +617,14 @@ def main() -> int:
         try:
             archive(base, args.archive, ROOT / "assets")
             print(f"Art review bound to the images delivered in {args.archive}")
+            return 0
+        except (OSError, ValueError, KeyError) as e:
+            print(f"art preflight: {e}", file=sys.stderr)
+            return 1
+    if args.settle:
+        try:
+            left = settle(base)
+            print(f"art preflight: needs_review is {left}, from the record's own bindings")
             return 0
         except (OSError, ValueError, KeyError) as e:
             print(f"art preflight: {e}", file=sys.stderr)

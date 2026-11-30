@@ -1628,6 +1628,8 @@ export function install(K, THREE, TXT) {
   // AFTER the wrapper too: node_rack keeps its origin under the rack body when a tray is pulled.
   installHall(K, THREE, TXT, { ctex, std, hole, rubber, tbox, cbox, cyl });
   installHot(K, THREE, TXT, { ctex, speckle });
+  // AFTER the wrapper too: machined_plate publishes its pockets in its own coordinates.
+  installMachined(K, THREE, TXT);
 }
 
 /* The site scale models live below, sharing the helpers above through `H`. */
@@ -3548,6 +3550,178 @@ function installHot(K, THREE, TXT, H) {
       G.userData.midY = lift;
       G.userData.keepOrigin = true;
       return G;
+    },
+  });
+}
+
+/* ---- MACHINED METAL: named finishes and the pocketed plate, lifted 2026-11-29 from carousel no. 90 ---------- */
+/* WHY THIS EXISTS (weekly machine pass 2026-11-29, queue procedural-metal-texture-aliases-to-moire, digest theme
+ * 'render artifact (banding, aliasing, facets, stripes)' in 4 runs of 5 and 8 rounds). No. 90's frame 5 painted its
+ * own copper map: 46 overlapping spot-face swirls and 520 scratches. All three judges in round 2 read concentric
+ * moire rings across the plate. Frame 8's pocket floors carried 7000 one texel horizontal scratches and banded into
+ * stripes. The round 3 craft judge ranked frame 8 first: 'streak banded metal and no depth in the voids', fix 'real
+ * anisotropic metal' under 'a low raking key so each near wall casts'. The run cured frame 5 by hand. These are the
+ * frequencies of that cure, so an artist calls a finish instead of painting one.
+ *
+ *   K.machinedFinish(finish, { metal, tile, pxPerMetre })   ->  { map, roughnessMap, finish }
+ *     finish  'face_mill' | 'fly_cut' | 'ground'
+ *     metal   'copper' | 'steel' | 'aluminium' | 'blued'
+ *     tile    metres of surface one repeat covers (map it with K.uvBox(geo, tile))
+ *     pxPerMetre  published pixels (of the 1080 wide frame) per metre at the subject. When given, every mark is
+ *             coarsened until its period spans at least NYQUIST published pixels. Read finish.periodPx back.
+ *
+ * WHERE EVERY QUANTITY COMES FROM.
+ *  - The periods are no. 90 frame 5's cure, on a 1024 texel tile: the fly cut bands every 8 texels with a 4 texel
+ *    stroke (a third of the swirl frequency that rang), the face mill every 22 texels with an 11 texel stroke under
+ *    a 3 texel blur. Those cleared the rings for every judge in round 3 and held layout_check's detail at 0.59,
+ *    where a face mill alone fell to 0.17.
+ *  - NYQUIST = 2. The sampling theorem: a period under two samples aliases into a false lower frequency, which is
+ *    what a ring is. Counted in PUBLISHED pixels, which are two render pixels, so the render's own pass has margin.
+ *  - The ground finish has no period, only random scratches, so its scratch WIDTH takes the same floor: frame 8's
+ *    one texel scratches were the banding.
+ *  - One family of arcs per finish. Two overlapping arc families of near periods beat against each other into a
+ *    moire whatever the sampling, which is what 46 overlapping swirls did. The face mill under the fly cut is the
+ *    one pair no. 90 proved, at a period ratio of 22 to 8, blurred, and it stays the only overlay.
+ *  - KNOWN LIMIT, read at full size in the proof (out/2026-11-29/tmp/kit/machined): copper reflects what is around it,
+ *    and under a navy world its land goes near black while its cut walls stay copper. Steel and blued read in any
+ *    LOOK V2 world. A copper frame builds a warm environment the way no. 90 frame 5 did (a butter dome and softbox).
+ *  - Every map is a power of two square, mipmapped with trilinear minification and anisotropy 16 (three.js clamps
+ *    it to the context's maximum). scripts/carousel/kit_machined_check.mjs checks all of it.
+ */
+function installMachined(K, THREE, TXT) {
+  const N = 1024, NYQUIST = 2;
+  const PERIOD = { fly_cut: 8, face_mill: 22 };           // texels on N, no. 90 frame 5
+  const STROKE = { fly_cut: 4, face_mill: 11 };
+  const METAL = {   // albedo, the light and dark of the marks, metalness, roughness
+    copper:    { base: '#b8734a', lite: [255, 210, 174], dark: [116, 50, 30], metalness: 0.8, roughness: 0.32 },   // at 1 it went near black in a navy world
+    steel:     { base: '#b9c0c6', lite: [255, 255, 255], dark: [70, 78, 86], metalness: 0.9, roughness: 0.32 },
+    aluminium: { base: '#c8ccd0', lite: [255, 255, 255], dark: [96, 102, 110], metalness: 0.9, roughness: 0.36 },
+    blued:     { base: '#1d5aa8', lite: [120, 190, 230], dark: [8, 24, 70], metalness: 0.45, roughness: 0.42 },
+  };
+  const FINISHES = ['face_mill', 'fly_cut', 'ground'];
+  const rgba = (c, a) => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
+  const CACHE = new Map();
+
+  /* The finest period each finish draws, in texels: the fly cut's ring spacing, the face mill's, and twice a ground
+   * scratch's width (a line is half a light and dark cycle). The scale every mark takes is 1 at no. 90's cure and
+   * more when the subject is small in the frame, until that period spans NYQUIST published pixels. */
+  const FINEST = { fly_cut: PERIOD.fly_cut, face_mill: PERIOD.face_mill, ground: 2 };
+  function coarsen(finish, o) {
+    const texelPx = o.pxPerMetre > 0 ? (o.tile / N) * o.pxPerMetre : null;   // published px per texel
+    const k = texelPx ? Math.max(1, NYQUIST / (FINEST[finish] * texelPx)) : 1;
+    return { k, texelPx };
+  }
+  function arcs(g, family, k, lite, dark, passes) {
+    const p = PERIOD[family] * k, stroke = STROKE[family] * k;
+    const R0 = family === 'fly_cut' ? 900 : 1400, rings = Math.ceil((family === 'fly_cut' ? 480 : 286) / p);
+    for (let i = 0; i < passes; i++) {
+      const cy = -R0 + (family === 'fly_cut' ? 60 + i * 380 : 120 + i * 270);
+      const cx = N * (family === 'fly_cut' ? 0.3 + 0.25 * i : 0.35 + 0.18 * (i % 2));
+      for (let j = 0; j < rings; j++) {
+        g.strokeStyle = j % 2 ? lite : dark; g.lineWidth = stroke;
+        g.beginPath(); g.arc(cx, cy, R0 + j * p, 0.15, Math.PI - 0.15); g.stroke();
+      }
+    }
+  }
+  /* Scratches at every angle, never one direction: the first proof of this finish drew them all horizontal, and
+   * under a grazing camera the parallel scratches merged into the same streaks frame 8 shipped. */
+  function scratches(g, k, rng, lite, dark) {
+    const w = FINEST.ground / 2 * k;                  // one texel at the cure, coarsened with the rest
+    for (let i = 0; i < 2600; i++) {
+      const x = rng() * N, y = rng() * N, L = 20 + rng() * 100, a = rng() * Math.PI;
+      g.save(); g.translate(x, y); g.rotate(a);
+      g.fillStyle = rng() < 0.5 ? lite : dark; g.fillRect(-L / 2, -w / 2, L, w);
+      g.restore();
+    }
+  }
+  function paint(g, finish, m, k, grey, rng) {
+    const lite = (a) => grey ? 'rgba(90,90,90,' + a + ')' : rgba(m.lite, a);
+    const dark = (a) => grey ? 'rgba(255,255,255,' + a + ')' : rgba(m.dark, a);   // a bright mark is a smoother one
+    g.fillStyle = grey ? 'rgb(200,200,200)' : m.base; g.fillRect(0, 0, N, N);
+    if (finish === 'ground') { scratches(g, k, rng, lite(0.08), dark(0.08)); return; }
+    if (g.filter !== undefined) g.filter = 'blur(' + 3 * k + 'px)';
+    arcs(g, 'face_mill', k, lite(0.14), dark(0.14), 4);
+    if (g.filter !== undefined) g.filter = 'none';
+    if (finish === 'fly_cut') arcs(g, 'fly_cut', k, lite(0.2), dark(0.2), 3);
+  }
+  function tex(finish, m, k, grey) {
+    const c = document.createElement('canvas'); c.width = c.height = N;
+    paint(c.getContext('2d'), finish, m, k, grey, K.rng(N + FINISHES.indexOf(finish)));
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter;
+    t.anisotropy = 16;
+    t.colorSpace = grey ? THREE.NoColorSpace : THREE.SRGBColorSpace;
+    t.userData.metres = null;
+    return t;
+  }
+  K.machinedFinish = K.machinedFinish || function (finish, opts) {
+    const o = Object.assign({ metal: 'steel', tile: 1, pxPerMetre: null }, opts || {});
+    if (!FINISHES.includes(finish)) throw new Error('machinedFinish: no finish "' + finish + '" (' + FINISHES.join(', ') + ')');
+    const m = METAL[o.metal];
+    if (!m) throw new Error('machinedFinish: no metal "' + o.metal + '" (' + Object.keys(METAL).join(', ') + ')');
+    const { k, texelPx } = coarsen(finish, o);
+    const key = finish + '|' + o.metal + '|' + k.toFixed(3);
+    if (!CACHE.has(key)) CACHE.set(key, { map: tex(finish, m, k, false), roughnessMap: tex(finish, m, k, true) });
+    const pair = CACHE.get(key);
+    const info = { name: finish, metal: o.metal, tile: o.tile, coarsen: k, periodTexels: FINEST[finish] * k,
+                   periodPx: texelPx ? FINEST[finish] * k * texelPx : null, metalness: m.metalness, roughness: m.roughness };
+    for (const t of [pair.map, pair.roughnessMap]) t.userData.finish = info;
+    return { map: pair.map, roughnessMap: pair.roughnessMap, finish: info };
+  };
+
+  /* THE POCKETED PLATE. An illustrative tooling plate, 400 x 300 x 30 mm by default, with `pockets` square ended
+   * pockets cut in a row through a top layer `pocketDepth` deep, their walls real geometry so a low key casts each
+   * near wall into its pocket (no. 90 frame 8, 'no depth in the voids'). The land takes `finish`, the floors take
+   * `floor`, both through K.machinedFinish, the walls a brighter cut metal. Corners take an end mill radius of half
+   * the wall. userData.pockets lists each pocket's centre, size and floor height in the plate's own coordinates, so
+   * a slide seats parts in a pocket without measuring; userData.finish carries the land's finish record.
+   *   w, d, h metres, pockets 1 to 8, pocketDepth metres, wall metres, finish, floor, metal, pxPerMetre */
+  K.define('machined_plate', {
+    size: [0.4, 0.03, 0.3],
+    options: { w: 0.4, d: 0.3, h: 0.03, pockets: 4, pocketDepth: 0.012, wall: 0.018, finish: 'fly_cut', floor: 'ground', metal: 'steel', pxPerMetre: null },
+    note: 'Illustrative pocketed tooling plate with machined finishes that hold at feed size. Drawn to illustrate.',
+    make(o) {
+      const n = Math.max(1, Math.min(8, Math.round(o.pockets)));
+      const W = o.w, D = o.d, H = o.h, PD = Math.min(o.pocketDepth, H * 0.8), t = o.wall;
+      const pw = (W - (n + 1) * t) / n, pd = D - 2 * t, cr = t / 2;
+      if (!(pw > 2 * cr && pd > 2 * cr)) throw new Error('machined_plate: ' + n + ' pockets do not fit ' + W + ' m with a ' + t + ' m wall');
+      const land = K.machinedFinish(o.finish, { metal: o.metal, tile: W, pxPerMetre: o.pxPerMetre });
+      const flo = K.machinedFinish(o.floor, { metal: o.metal, tile: W, pxPerMetre: o.pxPerMetre });
+      const M = METAL[o.metal];
+      const landMat = K.mat('machined-land-' + o.metal + '-' + o.finish, { color: 0xffffff, map: land.map, roughnessMap: land.roughnessMap,
+        metalness: M.metalness, roughness: M.roughness, anisotropy: 0.5, clearcoat: 0.15, clearcoatRoughness: 0.3 }, true);
+      const floorMat = K.mat('machined-floor-' + o.metal + '-' + o.floor, { color: 0xffffff, map: flo.map, roughnessMap: flo.roughnessMap,
+        metalness: M.metalness, roughness: M.roughness * 0.9, anisotropy: 0.3 }, true);
+      const wallMat = K.mat('machined-wall-' + o.metal, { color: new THREE.Color(M.base).offsetHSL(0, 0, 0.08), metalness: M.metalness, roughness: M.roughness * 0.85 }, true);
+      const rr = (s, x, y, w, h, r) => { s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r);
+        s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); };
+      // K.uvBox maps x / W, which runs -0.5 to 0.5 on a centred plate and wraps at its centre line, where the arcs
+      // break (the first proof showed the seam). Shifted half a tile, one repeat spans the plate edge to edge.
+      const shiftUv = (geo) => { const uv = geo.attributes.uv; if (uv) { for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) + 0.5, uv.getY(i) + 0.5); uv.needsUpdate = true; } return geo; };
+      const g = new THREE.Group(), pockets = [];
+      const bev = Math.min(0.0012, PD * 0.1);
+      // the bevel grows the outline by `bev`, so the outline is drawn `bev` inside the footprint and the cut layer
+      // stands flush on the base (the first proof showed a lip)
+      const outer = new THREE.Shape(); rr(outer, -W / 2 + bev, -D / 2 + bev, W - 2 * bev, D - 2 * bev, Math.min(W, D) * 0.03);
+      for (let i = 0; i < n; i++) {
+        const x = -W / 2 + t + pw / 2 + i * (pw + t);
+        const p = new THREE.Path(); rr(p, x - pw / 2, -pd / 2, pw, pd, cr); outer.holes.push(p);
+        pockets.push({ x, z: 0, w: pw, d: pd, floorY: H - PD });
+      }
+      // ONE BLOCK, full height, the pockets cut through it and floored at floorY (floor planes hide the wall below them). A cut layer on a separate base read
+      // as two stacked plates in the proof, whatever their materials.
+      const geo = new THREE.ExtrudeGeometry(outer, { depth: H - 2 * bev, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 3, curveSegments: 16 });
+      geo.rotateX(-Math.PI / 2); geo.translate(0, bev, 0);
+      K.uvBox(geo, W); shiftUv(geo);
+      const top = new THREE.Mesh(geo, [landMat, wallMat]); top.userData.txBevel = false; g.add(top);
+      for (const p of pockets) {
+        const fg = new THREE.PlaneGeometry(p.w, p.d); fg.rotateX(-Math.PI / 2); fg.translate(p.x, p.floorY + 0.0002, p.z); K.uvBox(fg, W); shiftUv(fg);
+        const f = new THREE.Mesh(fg, floorMat); f.userData.txBevel = false; g.add(f);
+      }
+      g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+      g.userData.pockets = pockets; g.userData.top = H; g.userData.finish = land.finish; g.userData.keepOrigin = true;
+      return g;
     },
   });
 }

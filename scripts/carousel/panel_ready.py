@@ -1168,6 +1168,14 @@ def check_briefs_current(base: Path) -> list[str]:
     return problems
 
 
+def check_accent_spine(base: Path) -> list[str]:
+    """THE ACCENT HAS ONE MEANING ON A BESPOKE DECK (weekly pass 2026-11-29, queue accent-meaning-drifts-
+    across-bespoke-frames, nos. 81, 85, 90). scripts/carousel/accent_spine.py carries the account. Runs dated
+    after its SINCE with a briefs directory only."""
+    import accent_spine
+    return accent_spine.check(base)
+
+
 def check_art_preflight(base: Path, assets: Path | None = None) -> list[str]:
     """New decks reach scoring only while their three-frame review is current."""
     import art_preflight
@@ -1203,6 +1211,7 @@ def run(date: str, out_root: Path | None = None, articles: Path | None = None,
         ("every frame was rendered after its last edit", current),
         ("the three-frame art review matches the current compositions", check_art_preflight(base, assets)),
         ("every bespoke brief carries the copy its frame sets now", check_briefs_current(base)),
+        ("a bespoke deck's accent carries one meaning, in every brief", check_accent_spine(base)),
         ("machine QA measured the frames that are here now", qa_problems),
         (f"every line clears the rubric's {floor} contrast floor", contrast),
         ("every dossier describes the frame the run made", check_plan_matches(base)),
