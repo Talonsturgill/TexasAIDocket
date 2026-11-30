@@ -7234,3 +7234,86 @@ the model lift and the gate filled the time, and nothing in the digest pointed a
    edition reports that open comment window, the same case as the FAA and Tunney Act addresses already listed.
    Without it the run had to cut the address from frame 9's dek, from c40's quote and from the record's comment
    instructions, so a reader of the site is told to write in and is not told where.
+
+## 2026-11-29, the twenty-seventh weekly machine pass (run 2026-11-29, carousel no. 90). One kit lift, two gates, six proposals
+
+Due early: `art-preflight-blocks-panel-on-repair` and `accent-meaning-drifts-across-bespoke-frames` both reached
+repeat 2 today. Digest `out/2026-11-29/week_digest.md`, five shipped runs, 2026-11-24 to 2026-11-29. The two
+themes named in all five runs and fifteen rounds are "primitive or low-poly model where a kit model belongs" and
+"type sitting on or fighting the art". "Render artifact (banding, aliasing, facets, stripes)" was named in four
+runs and eight rounds, including all three rounds of no. 90.
+
+### Shipped in lane
+
+1. **The kit's machined metal** (`assets/js/kit/industry.js`, `installMachined`): `K.machinedFinish` (face mill,
+   fly cut, ground, in copper, steel, aluminium or blued steel) and the `machined_plate` model. Round 3's top ranked
+   artwork defect was no. 90's frame 8, "streak banded metal and no depth in the voids". Frame 5's own map rang
+   with moire for all three judges in round 2 (queue `procedural-metal-texture-aliases-to-moire`). The frequencies
+   are frame 5's field-tested cure. They hold a two pixel sampling floor when a frame passes its pixels per metre.
+   Checked by `scripts/carousel/kit_machined_check.mjs`. The proof is `out/2026-11-29/tmp/kit/machined/render`, read
+   at full size four times. Those readings fixed a texture seam at the plate's centre line, a base that read as a
+   second plate, and ground scratches that streaked under a grazing camera until they ran at every angle. Its
+   honest limit is copper, which goes near black in a navy world. A copper frame builds a warm environment.
+2. **`art_preflight` keeps `needs_review` true** (queue `stale-needs-review-misleads-scorers`). `--settle`
+   recomputes the field, and from runs after 2026-11-29 the check fails a list that disagrees with the bindings.
+3. **`accent_spine.py`**, wired into `panel_ready` (queue `accent-meaning-drifts-across-bespoke-frames`, repeat
+   2). It enforces one accent meaning with no "or", copied word for word into every brief. It catches no. 90 and
+   none of the twelve other shipped declarations. Nos. 81 and 85 drifted under a single meaning, which is
+   proposal 2.
+
+### 1. PROPOSAL, for the owner: a ruling on `art-preflight-blocks-panel-on-repair`, now at repeat 2 (nos. 88, 89, 90)
+
+Counted on no. 90: frames 1 and 9 were repaired in both panel rounds, and the art director read the cover four
+more times. That is one reading per repaired frame per round, which is the minimum a binding to exact pixels
+allows. **No change in this lane can lower it without letting a changed frame keep a review it no longer
+matches**, which is the loosening the 2026-11-26 escalation refused. The cost can fall only one of two ways, and
+both are the owner's choice: (a) on a bespoke run, a panel-repaired frame is re-scored by a `carousel-slide-critic`, and
+that hand-back binds it through `--critics`, which the code already accepts for any frame. The art director then
+reads only a frame the critic won't ship. This needs no code. It needs a line in Phase 15 of
+`prompts/daily_routine.md` (human), and it does not reduce the count of readings. It moves them to the agent the
+bespoke route already trusts, and whether that is cheaper was not measured this pass. (b) The
+owner rules that a type seat or furniture change keeps the review. This pass does not recommend (b).
+
+### 2. PROPOSAL, for a maintainer: the slide critic checks the accent against its meaning (`.claude/agents/carousel-slide-critic.md`, under `.claude/`)
+
+Add to its hand-back a check that every surface in the accent's hue family is an instance of the brief's accent
+meaning. Name any surface that is not as a fix. Nos. 81 and 85 declared one meaning and drifted on incidental
+objects (teal stethoscopes, apricot limestone flags). `accent_spine.py` can't see that.
+
+### 3. PROPOSAL, for a maintainer: run the spine check at Phase 10.5 (`prompts/daily_routine.md`, human)
+
+At Phase 10.5, item 3 of BESPOKE MODE, add `python3 scripts/carousel/accent_spine.py --run out/<date>` after the
+showrunner writes `accent.json` and the briefs. `panel_ready` already refuses the round, but that comes after
+nine artists have drawn the second meaning.
+
+### 4. PROPOSAL, for a maintainer: wire the kit checks into CI (`.github/workflows/guards.yml`, human)
+
+`node scripts/carousel/kit_machined_check.mjs` and `node scripts/carousel/kit_paper_check.mjs` (from 2026-11-27),
+each with and without `--self-test`. Neither appears in `guards.yml` today. Each is a model check that runs in
+seconds in node with no browser.
+
+### 5. PROPOSAL, for a maintainer: `prompts/carousel_studio.md` "Review changed evidence once" (human)
+
+After "Set the overall decision to `accept` after all three are approved", add "then run `art_preflight.py
+--settle` so `needs_review` says what is bound".
+
+### 6. PROPOSAL, for a maintainer: two GATE_LESSONS entries (`knowledge/shared/GATE_LESSONS.md`, human)
+
+"A field written once and read forever." `needs_review` was right when `--write` wrote it and wrong after the hand
+merge. Two scorers believed it. Check instead: a status field in an artifact is recomputed from the thing it
+summarises, or a check compares the two. "A spine artifact nothing read." `accent.json` was written for fifteen
+runs and no script opened it. The defect it could have caught was in its own text. Check instead: when a run
+writes an artifact, name the gate that reads it.
+
+### Deferred in lane
+
+- `absence-encoded-as-empty-containers-reads-unfinished` (no. 90, repeat 0) and
+  `audition-asks-impossible-true-scale-geometry` (no. 89, repeat 0). One deck each is not yet a recurrence.
+- "type sitting on or fighting the art" (5 runs, 15 rounds). The evidence spans type seats, washes and plates
+  across a dozen different frames with different fixes. No single model or gate answers it this week, and the
+  typeSeat helper is `txlook.js`, which is human.
+
+### Carried
+
+Every other open repeat offender is carried with the reason it already gave. No frontier scan this pass: the
+kit lift and its four proof readings filled the time.

@@ -40,7 +40,12 @@ a page."* The chassis answered "flow together" and lost "custom". This page rest
   `TXDECK.finish` last on every canvas)
 - the type faces (Fraunces for the hook, Manrope for the dek, JetBrains Mono for furniture), the
   counter, the site line and the claim ids, at their furniture sizes
-- the accent's one meaning
+- the accent's one meaning, written to `out/<date>/accent.json` as `meaning` and copied WORD FOR WORD into
+  every brief. One meaning: never two joined by "or" (no. 90 declared "a figure measured or printed for
+  Horizon itself, or the route of the work it is named for", the artists drew both, and every judge in
+  rounds 2 and 3 charged lime with two meanings). Check it when you write it with
+  `python3 scripts/carousel/accent_spine.py --run out/<date>`. `panel_ready` refuses a round on it for
+  runs after 2026-11-29 (weekly pass of that date)
 - the story's order and the visual argument's through line, written in `storyboard.md`
 - any models the chassis builds for the story, which a slide may use or leave
 
@@ -149,7 +154,11 @@ soft spot. 6 is competent and could have run on another story. 4 is a template.
   needs its re-scoring critic's hand-back for the new render, appended to the same file. A source
   edit that leaves the render byte-identical keeps the verdict. A frame shipped under the bar after its
   rebuild round doesn't bind, so it falls to `carousel-art-director` as before. `needs_review` in
-  `art_preflight.json` names what is still unbound.
+  `art_preflight.json` names what is still unbound. After merging an art director's fresh entries by
+  hand, run `python3 scripts/carousel/art_preflight.py --date <date> --settle`, which recomputes the list
+  from the record's own bindings and changes no review. From runs after 2026-11-29 the check fails a list
+  that disagrees with them (no. 90 shipped `[1, 9]` beside a review bound to all three, and two scorers
+  read it as frames left unreviewed).
 
 ## What the worked example measured (2026-11-14)
 

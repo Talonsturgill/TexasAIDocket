@@ -9,7 +9,7 @@ The Governor's office ordered every Texas state agency to pause funding for Floc
 - Public access: Public meeting
 - Take part: https://www.txdmv.gov/about-us/MVCPA
 
-- Last checked: 2026-11-26
+- Last checked: 2026-11-29
 
 ## Dates
 
@@ -50,6 +50,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-20 · The Governor's order pausing state funding for Flock plate reader cameras stands as issued.
 - 2026-11-24 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-26 · Checked and unchanged. The decision still stands as decided.
+- 2026-11-29 · The governor's pause on state funding for Flock cameras still stands, with no published end date.
 
 ## Evidence
 

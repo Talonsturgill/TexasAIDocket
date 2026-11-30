@@ -11,7 +11,7 @@ Houston Methodist researchers published a study in the Journal of Imaging on Jun
 - Public access: Write to the decider
 - Take part: https://pmc.ncbi.nlm.nih.gov/articles/PMC13412611/
 
-- Last checked: 2026-11-26
+- Last checked: 2026-11-29
 
 ## Dates
 
@@ -34,6 +34,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-20 · Houston Methodist's account of camera AI in its cardiothoracic operating rooms still reads as published.
 - 2026-11-24 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-26 · Checked and unchanged. The decision still stands as decided.
+- 2026-11-29 · Houston Methodist still ties its operating room camera AI to the added cases the record quotes.
 
 ## Evidence
 

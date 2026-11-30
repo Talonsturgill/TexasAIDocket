@@ -1,0 +1,72 @@
+{
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.0,
+   "why": "Strong 2, 5, 6, 7, 8; frame 1 weir stacked like two images with conifer-like trees, frame 3 thin tower with no visible ice, frame 4 type on a teal blurred plate and cropped hall, frame 9 small focal; QA dead lower zones on 2 and 7."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.5,
+   "why": "Spine holds; lime stretched on frame 3's plan line and frame 8's facility award slug."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 6.5,
+   "why": "Every numeral traces. Cover 'Built to trace' goes past c12's quote; slide 5 sets 132 beside the GPU-only 140 rather than the TOP500 Rpeak 167.14; '180 once CPUs are added in early 2027' joins c10 and c5; frame 8's equal pockets invite reading $201M as a quarter of a total."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 6.5,
+   "why": "Who, what, where named; Williamson never in copy; nothing a Texan can act on, said honestly."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Hook, payoff on 2, turn on 4; 3 and 9 both restate plans; 7 could merge with 5."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Clean and on register; $201,000,000.00 with cents reads as a database field."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 5.5,
+   "why": "Shares every entity with no. 73 of November 10th and opens the caption on 'Frontera retired.'; the storyboard's 'no deck has carried it' overstates; a new event keeps it short of a hard fail."
+  }
+ ],
+ "weighted_score": 6.73,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Re-cut the cover from c12's actual words, attributed, and measure 132 against the TOP500's 167.14 Rpeak rather than the GPU-only 140.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 3,
+   "problem": "thin wireframe tower in a washed pale sky, no visible rime, stiff worker",
+   "fix": "darker winter sky at top, visible rime and icicles on the strings against it"
+  },
+  {
+   "slide": 1,
+   "problem": "straight weir lip cuts the frame in two, conifers replace juniper and live oak",
+   "fix": "slab running diagonally from a low three quarter angle, kit ashe_juniper and live_oak"
+  },
+  {
+   "slide": 4,
+   "problem": "type on a dark teal blurred plate, flat mustard prairie, hall cropped",
+   "fix": "pull back so all 20 cells sit in frame, type on a darker sky gradient"
+  },
+  {
+   "slide": 9,
+   "problem": "busy mosaic, small focal",
+   "fix": "crop tighter on Williamson and the Hill Country"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "_spec": {
+  "version": 1,
+  "purpose": "A standalone web edition of the archived visual story.",
+  "law": "Facts resolve to the original verified claim record. A layout rebuild does not reverify reporting.",
+  "written_by": "daily"
+ },
+ "section": "Research computing",
+ "dek": {
+  "text": "UT Austin's Horizon supercomputer opened to early users in a new Round Rock data center. The release names its uses and leaves out its first projects, its users and its building's owner.",
+  "claims": ["c1", "c6", "c24", "c26"]
+ },
+ "introduction": [
+  {
+   "text": "[UT Austin announced on November 17th that Horizon, the new supercomputer at the Texas Advanced Computing Center, has opened to early users](c1). [Its first phase gives them access to {{number:c2}} GPUs](c2). [The university says it is powered by a new {{number:c6}} megawatt data center with advanced liquid cooling in Round Rock](c6).",
+   "claims": ["c1", "c2", "c6"]
+  },
+  {
+   "text": "[NSF's Katie Antypas called it the agency's biggest investment in computing infrastructure](c18). [TACC's director Dan Stanzione described a balanced system for both AI and simulation](c19).",
+   "claims": ["c18", "c19"]
+  }
+ ],
+ "sections": [
+  {
+   "heading": "What it is for, in Texas terms",
+   "paragraphs": [
+    {
+     "text": "[Fernanda Leite, UT Austin's vice president for research, named tracing how a flash flood will move through a Hill Country watershed as work Horizon is built for](c12). [She also named stress testing the power grid before the next winter storm](c13) and [analyzing massive amounts of biological data](c14). These are aims named in a release. None is a published result.",
+     "claims": ["c12", "c13", "c14"]
+    },
+    {
+     "text": "[The release also lists medicine, earthquake science and quantum materials](c15), along with [lattice quantum chromodynamics, biophysics and astronomy](c16).",
+     "claims": ["c15", "c16"]
+    }
+   ]
+  },
+  {
+   "heading": "What was measured and what is projected",
+   "paragraphs": [
+    {
+     "text": "[UT Austin reports that Horizon delivered {{number:c4}} petaflops on the High-Performance Linpack benchmark](c4). [The university says that ranks it No. {{number:c3}} on the November 2026 TOP500 list](c3). [The TOP500 row lists it as a Dell PowerEdge system with NVIDIA Grace processors and GB200 superchips at the Texas Advanced Computing Center](c30).",
+     "claims": ["c4", "c3", "c30"]
+    },
+    {
+     "text": "[The release lists {{number:c10}} GPU peak petaflops and projects {{number:c10:1}} once GPU and CPU capacity are combined](c10). [CPUs are to be added in early {{number:c5}}](c5). [Horizon was designed to deliver {{number:c8}} times Frontera's performance for simulation](c8), which is the university's design target rather than a measured result. [TACC retired Frontera in October 2026 after more than seven years of service](c21), and [the Vista system served as the prototype for Horizon](c22).",
+     "claims": ["c10", "c5", "c8", "c21", "c22"]
+    },
+    {
+     "text": "[With Horizon added, TACC holds nearly {{number:c7}} GPUs](c7).",
+     "claims": ["c7"]
+    }
+   ]
+  },
+  {
+   "heading": "What the record leaves out",
+   "paragraphs": [
+    {
+     "text": "[NSF obligated {{money:c29}} to the facility's construction award in fiscal year 2026](c29). [That award goes to the University of Texas at Austin, and TACC leads the facility project](c28).",
+     "claims": ["c29", "c28"]
+    },
+    {
+     "text": "[The release gives no count of early users and names no first projects](c24). [It doesn't explain how researchers apply for time](c25). [It doesn't say who owns, operates or pays for the Round Rock data center](c26). [The NSF award says Horizon will be hosted at a commercial hyperscale data center through a partnership, and names neither the company nor Round Rock](c27). A reader who wants to know which Texas questions Horizon takes up first, and on whose building, has no published answer from either document yet.",
+     "claims": ["c24", "c25", "c26", "c27"]
+    }
+   ]
+  }
+ ],
+ "related": [
+  {"id": "tx-2026-0256", "label": "Horizon opening to its first researchers, in the record"},
+  {"id": "tx-2026-0250", "label": "Horizon's TOP500 entry and its Round Rock data center"},
+  {"id": "tx-2026-0245", "label": "TACC's retirement of Frontera"}
+ ]
+}

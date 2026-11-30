@@ -1,0 +1,220 @@
+{
+ "weighted_score": 6.98,
+ "judges": [
+  6.73,
+  7.232,
+  6.98
+ ],
+ "spread": 0.502,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.0,
+   "weight": 0.22,
+   "judges": [
+    7.0,
+    6.8,
+    7.0
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.5,
+   "weight": 0.12,
+   "judges": [
+    7.5,
+    7.3,
+    7.5
+   ]
+  },
+  "claim_integrity": {
+   "score": 7.5,
+   "weight": 0.2,
+   "judges": [
+    6.5,
+    8.0,
+    7.5
+   ]
+  },
+  "story_and_stakes": {
+   "score": 6.5,
+   "weight": 0.16,
+   "judges": [
+    6.5,
+    7.0,
+    6.5
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.2,
+    7.0
+   ]
+  },
+  "voice": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.2,
+    7.0
+   ]
+  },
+  "variety": {
+   "score": 6.0,
+   "weight": 0.1,
+   "judges": [
+    5.5,
+    7.0,
+    6.0
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 1 refused on the threshold, not on a fault, and scored 6.73 against a 8.0 bar. That dissent is carried in the median",
+  "judge 2 refused on the threshold, not on a fault, and scored 7.232 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 6.98 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 1,
+   "score": 6.73,
+   "reason": "judge 1 refused on the threshold, not on a fault, and scored 6.73 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 2,
+   "score": 7.232,
+   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.232 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 3,
+   "score": 6.98,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 6.98 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "contested": [
+  "claim_integrity",
+  "variety"
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 4,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "type on a dark teal blurred plate, flat mustard prairie, hall cropped",
+     "fix": "pull back so all 20 cells sit in frame, type on a darker sky gradient"
+    },
+    {
+     "judge": 2,
+     "problem": "hovering annex, dead lower prairie, hook on a teal plate, small flat sign, 3 kit air handlers muddle the count",
+     "fix": "camera to the gate so the blank sign fills the lower right third under a raking key, delete the 3 non-cell rooftop units, seat the hook in darker sky"
+    },
+    {
+     "judge": 3,
+     "problem": "mustard grass lower half, sign reads unfinished",
+     "fix": "lower horizon, push in, sign forward and large"
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "straight weir lip cuts the frame in two, conifers replace juniper and live oak",
+     "fix": "slab running diagonally from a low three quarter angle, kit ashe_juniper and live_oak"
+    },
+    {
+     "judge": 2,
+     "problem": "primitive water, flat lip strip, ellipse foam, dome outflows, blob rocks, teal halo behind the dek",
+     "fix": "waterline camera, wet chamfered slab, culvert falls, ledged limestone, chop"
+    },
+    {
+     "judge": 3,
+     "problem": "streaked spillway, floating discs, low poly limestone, small gauge",
+     "fix": "camera to the waterline and closer, modeled sheet over a chamfered curb, delete the disc scatter"
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "thin wireframe tower in a washed pale sky, no visible rime, stiff worker",
+     "fix": "darker winter sky at top, visible rime and icicles on the strings against it"
+    },
+    {
+     "judge": 2,
+     "problem": "summer sky, no ice at feed size, floating marker",
+     "fix": "thick rime sleeves, paler cold sky, low side sun with long shadow stripes"
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "flat cobalt field with streaks, ring pattern floors, empty pockets carry no cue",
+     "fix": "face mill swirl on heat blued steel with a temper band, a blank incised tag in each empty pocket"
+    },
+    {
+     "judge": 3,
+     "problem": "blue on blue, ring banding, empty pockets unexplained",
+     "fix": "heat blued steel on a lighter sweep, face mill finish, a blank label recess under each empty pocket"
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "reads as a bar chart, no channel wall depth, second plate and stray screws",
+     "fix": "30 degree oblique under a low key, crop off right and bottom, delete the second plate"
+    },
+    {
+     "judge": 3,
+     "problem": "no outline or thickness, glitter in the dry channel",
+     "fix": "whole plate with a bevelled edge and contact shadow, clean milled floor"
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "busy mosaic, small focal",
+     "fix": "crop tighter on Williamson and the Hill Country"
+    },
+    {
+     "judge": 3,
+     "problem": "small focal in a field of tiles, ragged far edge under the dek",
+     "fix": "crop in on central Texas"
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 1,
+ "rounds": 1,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rung": 8.0,
+ "work_order": "no judge found a hard fail, and the median 6.98 is under this round's rung of 8.0. KEEP EDITING: fix the judges' named defects, re-render and re-score. At the round cap the finished deck ships whatever it scored. Start with the frames the judges charge the art for, in this order, slides 4, 1, 3, 8, 5, 9 (`artwork_weakest_frames`), one concrete change each",
+ "craft_floor": "pending, because a deck under its rung is sent back by the work order first"
+}

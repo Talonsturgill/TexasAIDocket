@@ -19,12 +19,12 @@
   "recent_lists_note": "These three lists are the exclusions handed to the caption room and they were hand-kept. On 2026-08-20 the fourth panel found structures_recent reading [\"ledger\", \"pivot\", \"question and answer\"] when the last three shipped structures were [\"ledger\", \"two columns\", \"question and answer\"], so it dropped a structure that IS off the table and held one that is not. Wrong in both directions from one hand edit. They are now recomputed from entries and are ordered OLDEST FIRST, matching the entries list, and scripts/carousel/caption_check.py should derive them rather than read them. That is an upgrade-lane change and it is written into this run's proposals."
  },
  "opening_moves_recent": [
-  "the who",
   "the place",
   "the two things",
   "the quiet decision",
   "the object",
-  "the number that is wrong"
+  "the number that is wrong",
+  "the plain question"
  ],
  "entries": [
   {
@@ -1643,15 +1643,34 @@
    ],
    "critic_note": "B won because its question names the state and the subject and the body answers it in the comptroller's own words before setting his fiscal note beside his release. A's opening named no subject and made the reader do date arithmetic. The edit attributed the local figures to the note, stated that nothing is adopted, used the computed comment close date and split the Eckhardt sentence.",
    "move_note": "The question is the legal one in the rule, answered by the comptroller and then by his own fiscal note."
+  },
+  {
+   "date": "2026-11-29",
+   "carousel_no": 90,
+   "opening_move": "the before and after",
+   "structure": "Ledger",
+   "closing_move": "name what is still not public, and how big that is",
+   "first_line": "Frontera retired. Horizon, UT Austin's new supercomputer, opened to early users.",
+   "words": 149,
+   "commas": 8,
+   "commas_per_100w": 5.37,
+   "chars": 895,
+   "hashtags": [
+    "#RoundRock",
+    "#TACC",
+    "#NSF"
+   ],
+   "critic_note": "Neither candidate shipped as written. B ran 1,003 characters and turned the NSF award's future tense plan into a present fact placed in Round Rock. A was the base, and one rewrite split the GPU and building sentences, named the Linpack benchmark, scoped the money to the facility's construction award, replaced four 'No' fragments with absences scoped to the release and to the award, cut the line narrating the deck, took B's close and dropped a county tag no claim carries.",
+   "move_note": "Frontera's retirement and Horizon's opening are the before and after, and the ledger ends on who owns the building the release leaves unnamed."
   }
  ],
  "structures_recent": [
-  "Zoom out",
   "Ladder",
-  "Pivot"
+  "Pivot",
+  "Question and answer"
  ],
  "closing_moves_recent": [
-  "name what is still not public, and how big that is"
+  "name what happens next and when"
  ],
  "_derived_note": "opening_moves_recent, structures_recent and closing_moves_recent are DERIVED by out/<date>/update_ledgers.py every run, by ledger_check.windows() and ledger_check's own slice of the entries before the newest date. They were hand-maintained until 2026-09-10 and had drifted, which mis-briefed the caption room on that run: the list said Ledger was excluded when it was not, and never mentioned Two columns or the close no. 19 actually shipped."
 }

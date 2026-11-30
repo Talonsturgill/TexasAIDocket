@@ -2761,3 +2761,14 @@ answered**, though its headline as quoted in c1 differs from its url slug, so th
 Register poll found nothing Texas specific.** The PUCT, CourtListener and Tribune polls were not run. The boundary
 re-measure first requested three cited pages (www.newschannel6now.com, www.fox34.com, www.utep.edu) before it
 consulted the crawl boundary; no response was used, the script was corrected, and nothing else was routed around.
+
+## 2026-11-29 (carousel no. 90)
+
+**Soluna's release url for tx-2026-0233 now redirects to its news index**, so the item's quotes could not be
+confirmed and it carries a dated note rather than a stamp. **tx-2026-0027's source is a scanned PDF with no text
+layer**, so neither `fetch_doc.py` nor `pdftotext` can confirm a quote on it. Nine other PDF sources answered
+`fetch_doc.py` and every quote was found by `pdftotext`, one of them (tx-2026-0129) broken across a page footer.
+**The NSF award API answered** for award 2323116 with year by year obligations, and **the TOP500 November 2026 list
+answered** with Horizon at row 24, printing Rmax 132.00 and Rpeak 167.14 with power not listed. **UT Austin's
+November 17th release answered.** The Fort Worth Report piece on Tarrant County's abatement guidelines sits behind
+the crawl boundary (`fetch_doc.py` exit 3) and was not routed around.

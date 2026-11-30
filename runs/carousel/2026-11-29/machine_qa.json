@@ -1,0 +1,130 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "outside safe zone: 'UT Austin's research chief lists flood t' at 72,128 940x222 (margin 80px)"
+      ],
+      "bands": [
+        0.3992,
+        0.8235,
+        0.9853
+      ],
+      "band_ratio": 1.3184
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 72% of this slide's own average craft density (top 100% / mid 95% / bottom 61% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "console error: slide-02 tiles 4000 blocks 40 path tiles 293",
+        "console error: TXBENCH: RELIEF {\"height_range\":122.70251366790473,\"materials\":13,\"cast_fraction\":0.35217592592592595,\"area\":1,\"render_ms\":26666.300000000745}"
+      ],
+      "bands": [
+        0.9958,
+        0.9496,
+        0.6066
+      ],
+      "band_ratio": 0.7225
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.4034,
+        0.6261,
+        0.7408
+      ],
+      "band_ratio": 1.241
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "outside safe zone: '20 megawatts, and no owner in the releas' at 80,132 940x164 (margin 80px)"
+      ],
+      "bands": [
+        0.4244,
+        0.9181,
+        0.9522
+      ],
+      "band_ratio": 1.2312
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "console error: slide-05 pins 60 ends px 733.0,797.2,960.0"
+      ],
+      "bands": [
+        0.3487,
+        0.645,
+        0.7335
+      ],
+      "band_ratio": 1.2583
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.2626,
+        0.5441,
+        0.7904
+      ],
+      "band_ratio": 1.4527
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 73% of this slide's own average craft density (top 70% / mid 78% / bottom 47% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.7038,
+        0.7752,
+        0.4669
+      ],
+      "band_ratio": 0.7291
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.4223,
+        0.6408,
+        0.7739
+      ],
+      "band_ratio": 1.2489
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.2542,
+        0.7542,
+        0.8842
+      ],
+      "band_ratio": 1.3764
+    }
+  ],
+  "fails": 0,
+  "warns": 15,
+  "verdict": "WARN"
+}

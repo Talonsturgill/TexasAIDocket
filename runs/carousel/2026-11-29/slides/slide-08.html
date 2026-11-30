@@ -1,0 +1,202 @@
+<!doctype html>
+<!-- 2026-11-29, frame 8 of 9, WHAT'S PUBLIC (c29 c24 c25). BESPOKE, LOOK V2 win. A txthree studio frame from a raked three
+     quarter camera: a heat blued tool steel fixture plate on a deep teal sweep with four equal machined pockets. One pocket
+     holds exactly FIG.slugs turned brass slugs, one per million dollars of the FY 2026 obligation, the corner slug in lime
+     enamel. Three pockets are cut bright and empty, fly cut marks on their floors and their walls casting into them. Socket
+     head cap screws hold the plate at its corners. No logo, no text, no likeness. The type sits low over the teal sweep. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:128px; width:920px; text-align:left">The award shows the money. The release counts no users.</h1>
+<p class="dek" data-follow="20" style="left:82px; width:918px; font-size:28px">NSF obligated $201 million to the facility's construction award in fiscal year 2026. The release gives no count of early users, names no first projects and doesn't say how researchers apply.</p>
+<div class="lab plain" id="lab-slug">Each slug, a million dollars</div>
+<script>window.FIG = {"gpus_phase1": 4000, "tacc_gpus": 5500, "top500_rank": 24, "top500_year": 2026, "hpl_pf": 132, "rpeak_pf": 167.14, "cores": 144000, "hpl_share_pct": 79, "gpu_peak_pf": 140, "combined_pf": 180, "cpu_year": 2027, "dc_mw": 20, "frontera_x": 10, "eff_x": 6, "read_tbps": 12, "nsf_fy2026": 201000000, "nsf_fy2026_m": 201, "frontera_retired_year": 2026, "gpu_per_mw": 200, "frontera_years_floor": 7, "list_size": 500, "tile_block": 100, "tile_blocks": 40, "slugs": 201, "glass_forms": 10};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-11-29-horizon-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  /* HONEST. The one count the art draws is the number of slugs in the full pocket, read from window.FIG.slugs, which must
+   * equal FIG.nsf_fy2026 in millions (one slug per $1,000,000). Checked below against the instances actually drawn. The
+   * plate, its pockets and screws are drawn to illustrate and stand for no figure. */
+  const FIG = window.FIG, SLUGS = FIG.slugs;
+  if (!Number.isInteger(SLUGS) || SLUGS < 1) throw new Error("FIG.slugs must be a positive integer");
+  if (SLUGS !== Math.round(FIG.nsf_fy2026 / 1e6) || SLUGS !== FIG.nsf_fy2026_m) throw new Error("FIG.slugs " + SLUGS + " is not FIG.nsf_fy2026 in millions");
+
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "What's public", counter: "08 / 09", src: "c29 c24 c25", fit: { min: 62, max: 80, maxLines: 2 } });
+
+  /* THE TYPE SITS HIGH, on the plate's back land, so all four pockets stand below it with plate between them */
+  const hook = document.getElementById("hook"), dek = document.querySelector(".dek");
+  const typeBottom = dek.getBoundingClientRect().bottom;
+
+  const R = CH.stage(TXT, gl, W, { fov: 30, fog: 0, near: 0.01, far: 60 });
+  TXT.studio(R, Object.assign(CH.studioOpts({ w: 3, d: 3 }), { floor: 0x12707a, h: 2.2, radius: 0.6 }));
+
+  const rng = CH.rng(CH.SEED + 808);
+  /* ---- dimensions in metres ---- */
+  const PS = 0.78, LAND = 0.11, BACK = 0.52, PR = 0.012, POCK = 0.2, PRAD = 0.008, WEB = 0.03, TOPT = 0.026, BASET = 0.016;
+  const OFF = POCK / 2 + WEB / 2;                    /* pocket centre offset from the plate centre */
+  const Y0 = 0.0, YF = Y0 + BASET, YT = YF + TOPT;    /* floor of the pockets and the plate's top face */
+  const pockets = [[-OFF, OFF], [OFF, OFF], [-OFF, -OFF], [OFF, -OFF]];   /* [x, z]; +z is toward the camera */
+  const FULL = 0;                                     /* the near left pocket holds the money */
+
+  /* ---- materials ---- */
+  /* surface grinding: fine straight scratches across the blued face, with the wheel's soft banding */
+  /* HEAT BLUED STEEL. One texture spans the whole plate (its UVs are the shape's metres): one even bluing, a narrow temper band
+   * (straw, bronze, purple) at the very left edge where it took the most heat, a soft mottle and fine grinding scratches.
+   * Low metalness and a damped environment keep the land one colour as seen, so the four pockets read apart at thumb size. */
+  const PZ1_ = OFF + POCK / 2 + LAND, PD_ = PZ1_ + OFF + POCK / 2 + BACK;
+  const plateTex = CH.canvasTex(THREE, 2048, 2048, (g, w, h) => {
+    const r0 = CH.rng(CH.SEED + 81);
+    /* canvas bottom is the front land. The far land reflects the teal sky at a low angle, so the bluing there is laid a
+     * little bluer and the near land a little tealer, which keeps the plate one colour as seen */
+    g.fillStyle = "#1d5aa8"; g.fillRect(0, 0, w, h);                 /* one even bluing across the land */
+    /* the temper band, narrow, hugging the left edge */
+    const tb = g.createLinearGradient(0, 0, w * 0.075, 0);
+    tb.addColorStop(0, "rgba(214,170,92,0.9)"); tb.addColorStop(0.4, "rgba(214,170,92,0.85)"); tb.addColorStop(0.6, "rgba(176,108,58,0.75)"); tb.addColorStop(0.8, "rgba(112,62,120,0.5)"); tb.addColorStop(1, "rgba(40,70,150,0)");
+    g.fillStyle = tb; g.fillRect(0, 0, w * 0.075, h);
+    /* soft mottle of the bluing */
+    for (let k = 0; k < 60; k++) { const x = r0() * w, y = r0() * h, rad = 60 + r0() * 220, m = g.createRadialGradient(x, y, 0, x, y, rad);
+      m.addColorStop(0, r0() < 0.5 ? "rgba(10,30,80,0.06)" : "rgba(60,140,170,0.05)"); m.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = m; g.fillRect(x - rad, y - rad, 2 * rad, 2 * rad); }
+    /* surface grinding: fine straight scratches */
+    for (let k = 0; k < 9000; k++) { const y = r0() * h, x = r0() * w, Ls = 20 + r0() * 200;
+      g.fillStyle = r0() < 0.5 ? "rgba(255,255,255,0.05)" : "rgba(5,15,50,0.06)"; g.fillRect(x, y, Ls, 1); }
+  });
+  plateTex.repeat.set(1 / PS, 1 / PD_); plateTex.offset.set(0.5, PZ1_ / PD_);
+  const blued = K.mat("heat-blued-tool-steel", { color: 0xffffff, map: plateTex, metalness: 0.2, roughness: 0.45, envMapIntensity: 0.45, anisotropy: 0.5, anisotropyRotation: 0, clearcoat: 0.1, clearcoatRoughness: 0.4 }, true);
+  /* fine surface grinding on the cut floors: hair scratches only, nothing low frequency to band at feed size */
+  const cutTex = (seed) => CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    const r0 = CH.rng(seed);
+    g.fillStyle = "#d8d8d8"; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 7000; k++) { const y = r0() * h, x = r0() * w, Ls = 30 + r0() * 240;
+      g.fillStyle = r0() < 0.5 ? "rgba(255,255,255,0.10)" : "rgba(30,30,30,0.10)"; g.fillRect(x, y, Ls, 1); }
+  });
+  const cutMat = (seed) => { const t = cutTex(seed);
+    /* deep cerulean cut steel, a step under the blued land, finely ground */
+    return K.mat("cut-steel-floor-" + seed, { color: 0x2f70c8, map: t, roughnessMap: t, metalness: 0.55, roughness: 0.42, clearcoat: 0.2, clearcoatRoughness: 0.3 }, true); };
+  const wallMat = K.mat("cut-steel-wall", { color: 0x2a5aa0, metalness: 0.6, roughness: 0.34 }, true);
+  const brass = K.mat("turned-brass", { color: 0xf2c25a, metalness: 1, roughness: 0.3, envMapIntensity: 1.6 }, true);
+  const lime = CH.limeMat(K).clone(); lime.emissiveIntensity = 0.0; lime.color.setHex(0x6cb01e);   /* the chassis lime, its glow eased so the low key does not wash it pale */
+  const oxide = K.mat("black-oxide-screw", { color: 0x1d3a6e, metalness: 0.7, roughness: 0.4 }, true);
+
+  /* ---- the plate: a solid base and a pocketed top, both with real rounded edges ---- */
+  const plate = new THREE.Group();
+  const rr = (s, x, y, w, h, r) => { s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r);
+    s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); };
+  const PZ0 = -OFF - POCK / 2 - BACK, PZ1 = OFF + POCK / 2 + LAND, PD = PZ1 - PZ0;   /* the plate runs from its back edge to a wide front land */
+  const outer = new THREE.Shape(); rr(outer, -PS / 2, -PZ1, PS, PD, PR);
+  pockets.forEach(([x, z]) => { const h = new THREE.Path(); rr(h, x - POCK / 2, -z - POCK / 2, POCK, POCK, PRAD); outer.holes.push(h); });
+  const BEV = 0.0016;
+  const topGeo = new THREE.ExtrudeGeometry(outer, { depth: TOPT - 2 * BEV, bevelEnabled: true, bevelThickness: BEV, bevelSize: BEV, bevelSegments: 4, curveSegments: 18 });
+  topGeo.rotateX(-Math.PI / 2); topGeo.translate(0, YF + BEV, 0);
+  const top = new THREE.Mesh(topGeo, [blued, wallMat]);          /* caps blued, the cut walls bright */
+  top.userData.txBevel = false; plate.add(top);
+  const base = TXT.roundedBox(PS, BASET, PD, 0.004, blued); base.position.set(0, Y0 + BASET / 2, (PZ0 + PZ1) / 2); plate.add(base);
+  /* the bright cut floors, fly cut marks running in arcs */
+  pockets.forEach(([x, z], i) => {
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(POCK, POCK), cutMat(80 + i));
+    f.rotation.x = -Math.PI / 2; f.position.set(x, YF + 0.0004, z); f.userData.txBevel = false; plate.add(f);
+  });
+  /* socket head cap screws in counterbores at the four corners */
+  const SC = OFF + POCK / 2 + 0.04;
+  [[-1, OFF + POCK / 2 + 0.06]].forEach(([sx, zz]) => {   /* two cap screws on the front land, clear of the furniture */
+    const bore = new THREE.Mesh(new THREE.CylinderGeometry(0.0085, 0.0085, 0.001, 40), K.mat("counterbore-dark", { color: 0x0f3a5a, metalness: 0.6, roughness: 0.5 }, true));
+    bore.position.set(sx * SC, YT + 0.0001, zz); plate.add(bore);
+    const head = new THREE.Mesh(new THREE.CylinderGeometry(0.0068, 0.0068, 0.0045, 40), oxide);
+    head.position.set(sx * SC, YT - 0.0015, zz); plate.add(head);
+    const hex = new THREE.Mesh(new THREE.CylinderGeometry(0.0032, 0.0032, 0.0012, 6), K.mat("hex-socket", { color: 0x0b2240, metalness: 0.4, roughness: 0.6 }, true));
+    hex.position.set(sx * SC, YT + 0.0006, zz); hex.rotation.y = rng(); hex.userData.txBevel = false; plate.add(hex);
+  });
+  plate.rotation.y = 0.0;
+  TXT.add(R, plate);
+  TXT.contact(R, plate);
+
+  /* ---- the slugs: turned on a lathe, chamfered both ends, a centre drill mark on top ---- */
+  const SR = 0.0058, SH = 0.022, CH_ = 0.0012;
+  const prof = [[0, 0], [SR - CH_, 0], [SR, CH_], [SR, SH - CH_], [SR - CH_, SH], [0.0016, SH], [0.0009, SH - 0.0006], [0, SH - 0.0009]]
+    .map(([a, b]) => new THREE.Vector2(a, b));
+  const slugGeo = new THREE.LatheGeometry(prof, 44);
+  const PITCH = 0.0122, COLS = 15, SHIFT = 0.003;
+  const rows = Math.ceil(SLUGS / COLS);
+  if (COLS * PITCH > POCK - 0.004 || rows * PITCH > POCK - 0.004) throw new Error("the slugs don't fit the pocket");
+  const [px, pz] = pockets[FULL];
+  const x0 = px - POCK / 2 + (POCK - COLS * PITCH) / 2 + PITCH / 2 + SHIFT, zFront = pz + POCK / 2 - (POCK - COLS * PITCH) / 2 - PITCH / 2;
+  const brassMesh = new THREE.InstancedMesh(slugGeo, brass, SLUGS - 1);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1);
+  let drawn = 0, bi = 0, limeAt = null; const pads = [];
+  for (let k = 0; k < SLUGS; k++) {
+    const r = Math.floor(k / COLS), c = k % COLS;          /* row 0 is nearest the camera; the short row sits at the back wall */
+    v.set(x0 + c * PITCH + (rng() - 0.5) * 0.0007, YF, zFront - r * PITCH + (rng() - 0.5) * 0.0007);
+    pads.push(v.clone());
+    if (k === 0) { limeAt = v.clone(); drawn++; continue; }   /* the front left corner slug is the lime one, lifted out below */
+    e.set((rng() - 0.5) * 0.02, rng() * 6.28, (rng() - 0.5) * 0.02); q.setFromEuler(e);
+    m4.compose(v, q, one); brassMesh.setMatrixAt(bi++, m4); drawn++;
+  }
+  brassMesh.instanceMatrix.needsUpdate = true;
+  TXT.add(R, brassMesh);
+  /* the lime corner slug is lifted out of its seat and stood on the front land just in front of it, its empty seat showing */
+  const limePos = new THREE.Vector3(limeAt.x + 0.004, YT, pz + POCK / 2 + 0.03);
+  const limeSlug = new THREE.Mesh(slugGeo, lime); limeSlug.position.copy(limePos); limeSlug.scale.set(1.15, 1.35, 1.15); TXT.add(R, limeSlug);
+  /* the lime slug's empty seat: a dark ring of occlusion on the floor where it stood */
+  { const seatMat = new THREE.MeshBasicMaterial({ color: 0x04122e, transparent: true, opacity: 0.85, depthWrite: false }); seatMat.userData.txSurface = false;
+    const ring = new THREE.Mesh(new THREE.RingGeometry(SR * 0.92, SR * 1.25, 48), seatMat); ring.rotation.x = -Math.PI / 2; ring.position.set(limeAt.x, YF + 0.0008, limeAt.z); ring.userData.txBevel = false; R.scene.add(ring);
+    const discMat = seatMat.clone(); discMat.opacity = 0.35; const disc = new THREE.Mesh(new THREE.CircleGeometry(SR * 0.92, 48), discMat); disc.rotation.x = -Math.PI / 2; disc.position.set(limeAt.x, YF + 0.0007, limeAt.z); disc.userData.txBevel = false; R.scene.add(disc); }
+  /* soft contact pads: a dark ring of occlusion where each slug meets its floor */
+  { const padTex = CH.canvasTex(THREE, 128, 128, (g, w, h) => { const gr = g.createRadialGradient(64, 64, 20, 64, 64, 64);
+      gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.55, "rgba(255,255,255,0.75)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    padTex.colorSpace = THREE.NoColorSpace;
+    const padMat = new THREE.MeshBasicMaterial({ color: 0x06183a, alphaMap: padTex, transparent: true, opacity: 0.75, depthWrite: false }); padMat.userData.txSurface = false;
+    const padGeo = new THREE.PlaneGeometry(SR * 3.0, SR * 3.0); padGeo.rotateX(-Math.PI / 2);
+    const all = pads.slice(1).concat([new THREE.Vector3(limePos.x, YT, limePos.z)]);
+    const padMesh = new THREE.InstancedMesh(padGeo, padMat, all.length);
+    all.forEach((p, i) => { m4.makeTranslation(p.x, p.y + 0.0006, p.z); padMesh.setMatrixAt(i, m4); });
+    padMesh.castShadow = false; padMesh.receiveShadow = false; padMesh.userData.txBevel = false; R.scene.add(padMesh);
+    if (pads.length !== SLUGS) throw new Error("contact pads " + pads.length + " differ from FIG.slugs"); }
+  if (drawn !== SLUGS || bi + 1 !== SLUGS) throw new Error("slugs drawn " + drawn + " (" + (bi + 1) + " meshes) differ from FIG.slugs " + SLUGS);
+  console.log("slide-08 slugs drawn " + drawn + " in " + rows + " rows of " + COLS);
+
+  /* ---- camera and key ---- */
+  CH.KEY_SCALE = 2.1; R.scene.environmentIntensity = 0.4;
+  const FOV = 26, DIR = new THREE.Vector3(-0.02, 0.95, 0.92).normalize(), FAR_Y = typeBottom + 48, NEAR_Y = 1105;
+  const farRim = [0, YT, -OFF - POCK / 2], nearRim = [0, YT, OFF + POCK / 2];
+  let dLo = 0.5, dHi = 3.0, from = null;
+  for (let it = 0; it < 30; it++) {
+    const d = (dLo + dHi) / 2; from = [DIR.x * d, DIR.y * d, DIR.z * d];
+    CH.aim(THREE, R, TXT, from, farRim, 540, FAR_Y, FOV);
+    const span = CH.project(THREE, R, nearRim)[1] - FAR_Y;
+    if (span > NEAR_Y - FAR_Y) dLo = d; else dHi = d;
+  }
+  TXT.deckRig(R, CH.rigSpec(W, 1.4, 4096), Object.assign(CH.rigOpts([0, 0.02, 0], { distance: 4, shadowFar: 10, normalBias: 0.002 }), { light: { az: 30, el: 19 } }));
+  CH.unacne(R, 0.004);
+
+  const cx = CH.develop(await TXT.snapshot(R, {}), gl);
+  /* the label sits on the plate's border just in front of the full pocket, pointing at the lime corner */
+  const lp = CH.project(THREE, R, [limePos.x + SR * 1.4, YT + SH * 0.8, limePos.z]);
+  const lab = document.getElementById("lab-slug"), lb0 = lab.getBoundingClientRect();
+  lab.style.left = Math.round(lp[0] + 22) + "px"; lab.style.top = Math.round(lp[1] - lb0.height / 2) + "px";
+  const lb = lab.getBoundingClientRect();
+  if (lb.right > 1000 || lb.bottom > 1190) throw new Error("the label leaves the safe area " + JSON.stringify(lb));
+
+  CH.seat(cx, { a: 0.1, fade: 150 });
+  CH.seat(cx, { sel: ".kick, .count", a: 0.32, fade: 90 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.2, height: 160 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

@@ -11,7 +11,7 @@ UT Southwestern Medical Center reported on October 20th, 2026 a study published 
 - Public access: Write to the decider
 - Take part: https://www.utsouthwestern.edu/newsroom/articles/year-2026/oct-ai-enabled-triage-tools-human-biases.html
 
-- Last checked: 2026-11-26
+- Last checked: 2026-11-29
 
 ## Dates
 
@@ -34,6 +34,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-20 · UT Southwestern's finding that AI triage models moved some emergency patients still reads as published.
 - 2026-11-24 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-26 · Checked and unchanged. The decision still stands as decided.
+- 2026-11-29 · The UT Southwestern finding on AI triage models moving some patients down the line still reads as published.
 
 ## Evidence
 

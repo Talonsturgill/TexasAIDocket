@@ -11,7 +11,7 @@ Emails obtained by The Texas Tribune and ProPublica show Texas Education Agency 
 - Public access: Public meeting
 - Take part: https://fdisd.com/page/board-meetings
 
-- Last checked: 2026-11-25
+- Last checked: 2026-11-29
 
 ## Dates
 
@@ -39,6 +39,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-22 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-25 · Checked and unchanged. The decision still stands as decided.
+- 2026-11-29 · The account of state education staff helping Alpha School's platform into district pilots still reads as reported.
 
 ## Evidence
 

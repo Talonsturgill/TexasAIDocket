@@ -9,7 +9,7 @@ On November 18th Railroad Commissioner Wayne Christian urged Texas oil and gas p
 - Public access: Write to the decider
 - Take part: https://www.rrc.texas.gov/news/rrc-commissioner-christian-sounds-alarm-on-ai-fueled-cyber-threats-to-texas-energy-infrastructure/
 
-- Last checked: 2026-11-26
+- Last checked: 2026-11-29
 
 ## Dates
 
@@ -20,6 +20,7 @@ On November 18th Railroad Commissioner Wayne Christian urged Texas oil and gas p
 One dated line per check, oldest first. A line that says nothing changed means somebody looked and it had not.
 
 - 2026-11-26 · Admitted from the commission's November 18th release. It is a statement by one commissioner and carries no rule.
+- 2026-11-29 · Commissioner Christian's warning to operators on networks and AI driven attacks still reads as issued.
 
 ## Evidence
 

@@ -12,7 +12,7 @@ Texas Tech's Institute for Materials, Manufacturing and Sustainment and Fort Wor
 - Public access: Write to the decider
 - Take part: https://www.ttu.edu/now/posts/2026/11/texas-tech-spearheads-us-army-aircraft-resilience.php
 
-- Last checked: 2026-11-26
+- Last checked: 2026-11-29
 
 ## Dates
 
@@ -23,6 +23,7 @@ Texas Tech's Institute for Materials, Manufacturing and Sustainment and Fort Wor
 One dated line per check, oldest first. A line that says nothing changed means somebody looked and it had not.
 
 - 2026-11-26 · Admitted from Texas Tech's November 20th account. The results it reports were measured in testing, and the page names no fleet in service.
+- 2026-11-29 · Texas Tech and the Fort Worth contractor's maintenance tool for the Army still reads as delivered.
 
 ## Evidence
 

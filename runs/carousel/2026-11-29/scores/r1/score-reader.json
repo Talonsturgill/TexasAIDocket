@@ -1,0 +1,77 @@
+{
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.0,
+   "why": "Nine different pictures; 2, 3, 6, 7 strong; cover spillway streaks and discs, frame 8 blue on blue with ring banding, frame 5 a copper bar chart, frame 4 mustard field and an unfinished looking sign, frame 3 no visible winter."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.5,
+   "why": "Spine and motifs hold; dual accent meaning; frame 5's orange outside the family."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.5,
+   "why": "Every numeral traces; cover 'Built to trace' goes past c12; frame 9 'who goes first is still unknown' widens an absence scoped to the release; lime slug under an accent defined for Horizon marks the facility award."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 6.5,
+   "why": "A Texan learns what opened, where and the stated uses, but nothing to do next; the owner question is raised and not developed."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Cover hook pays on 2, a real turn on 4, then three spec frames and a sag."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Texan references and honest hedges; $201,000,000.00 with cents and disclaimer tags in body copy."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 6.0,
+   "why": "Slug per million repeats no. 89's sheet per million and no. 77's wafer; county relief again; follow up on no. 73's machine."
+  }
+ ],
+ "weighted_score": 6.98,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Merge 5 and 6 and spend the slot on the local stake, and recast the cover to a line c12 supports.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 8,
+   "problem": "blue on blue, ring banding, empty pockets unexplained",
+   "fix": "heat blued steel on a lighter sweep, face mill finish, a blank label recess under each empty pocket"
+  },
+  {
+   "slide": 1,
+   "problem": "streaked spillway, floating discs, low poly limestone, small gauge",
+   "fix": "camera to the waterline and closer, modeled sheet over a chamfered curb, delete the disc scatter"
+  },
+  {
+   "slide": 5,
+   "problem": "no outline or thickness, glitter in the dry channel",
+   "fix": "whole plate with a bevelled edge and contact shadow, clean milled floor"
+  },
+  {
+   "slide": 4,
+   "problem": "mustard grass lower half, sign reads unfinished",
+   "fix": "lower horizon, push in, sign forward and large"
+  },
+  {
+   "slide": 9,
+   "problem": "small focal in a field of tiles, ragged far edge under the dek",
+   "fix": "crop in on central Texas"
+  }
+ ]
+}

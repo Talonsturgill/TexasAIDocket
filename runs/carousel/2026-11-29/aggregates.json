@@ -1,0 +1,223 @@
+{
+ "date": "2026-11-29",
+ "_note": "Every count the deck states, with the claim it was quoted from or the code that computed it.",
+ "aggregates": [
+  {
+   "phrase": "4,000 GPUs",
+   "slide": "slide-02.html",
+   "kind": "count",
+   "value": 4000,
+   "quoted_from": "c2",
+   "quote": "first access to its 4,000 graphic processing unit (GPU) system"
+  },
+  {
+   "phrase": "4,000 GPUs",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 4000,
+   "quoted_from": "c2",
+   "quote": "first access to its 4,000 graphic processing unit (GPU) system"
+  },
+  {
+   "phrase": "nearly 5,500 GPUs",
+   "slide": "slide-02.html",
+   "kind": "count",
+   "value": 5500,
+   "quoted_from": "c7",
+   "quote": "With the addition of Horizon, TACC has amassed nearly 5,500 GPUs"
+  },
+  {
+   "phrase": "one tile, one GPU",
+   "slide": "slide-02.html",
+   "kind": "ratio",
+   "value": 1,
+   "from_claims": [
+    "c2"
+   ],
+   "computed_by": "compute.py figures.json gpus_phase1, one tile per GPU, a drawing rule, tiles grouped in tile_blocks of tile_block",
+   "of": 4000
+  },
+  {
+   "phrase": "20 megawatt",
+   "slide": "slide-04.html",
+   "kind": "count",
+   "value": 20,
+   "quoted_from": "c6",
+   "quote": "Powered by a new 20 megawatt data center with advanced liquid cooling in Round Rock, Texas."
+  },
+  {
+   "phrase": "20 megawatt",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 20,
+   "quoted_from": "c6",
+   "quote": "Powered by a new 20 megawatt data center with advanced liquid cooling in Round Rock, Texas."
+  },
+  {
+   "phrase": "one rooftop cell per megawatt",
+   "slide": "slide-04.html",
+   "kind": "ratio",
+   "value": 1,
+   "from_claims": [
+    "c6"
+   ],
+   "computed_by": "compute.py figures.json dc_mw, one cell per megawatt, a drawing rule",
+   "of": 20
+  },
+  {
+   "phrase": "132 petaflops",
+   "slide": "slide-05.html",
+   "kind": "count",
+   "value": 132,
+   "quoted_from": "c4",
+   "quote": "delivering 132 petaflops on the High-Performance Linpack (HPL) benchmark"
+  },
+  {
+   "phrase": "132 petaflops",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 132,
+   "quoted_from": "c4",
+   "quote": "delivering 132 petaflops on the High-Performance Linpack (HPL) benchmark"
+  },
+  {
+   "phrase": "140 GPU peak petaflops",
+   "slide": "slide-05.html",
+   "kind": "count",
+   "value": 140,
+   "quoted_from": "c10",
+   "quote": "140 GPU peak petaFLOPS (180 petaflops projected for combined GPU/CPU)"
+  },
+  {
+   "phrase": "180",
+   "slide": "slide-05.html",
+   "kind": "count",
+   "value": 180,
+   "quoted_from": "c10",
+   "quote": "140 GPU peak petaFLOPS (180 petaflops projected for combined GPU/CPU)"
+  },
+  {
+   "phrase": "No. 24",
+   "slide": "slide-06.html",
+   "kind": "rank",
+   "value": 24,
+   "quoted_from": "c3",
+   "quote": "Horizon ranks No. 24 on the November 2026 TOP500 list"
+  },
+  {
+   "phrase": "No. 24",
+   "slide": "caption.txt",
+   "kind": "rank",
+   "value": 24,
+   "quoted_from": "c3",
+   "quote": "Horizon ranks No. 24 on the November 2026 TOP500 list"
+  },
+  {
+   "phrase": "of 500",
+   "slide": "slide-06.html",
+   "kind": "count",
+   "value": 500,
+   "from_claims": [
+    "c3"
+   ],
+   "computed_by": "compute.py figures.json list_size, read from the list's own name TOP500"
+  },
+  {
+   "phrase": "10 times Frontera",
+   "slide": "slide-07.html",
+   "kind": "ratio",
+   "value": 10,
+   "quoted_from": "c8",
+   "quote": "Horizon was designed to deliver 10 times Frontera\u2019s performance for simulation."
+  },
+  {
+   "phrase": "$201 million",
+   "slide": "slide-08.html",
+   "kind": "count",
+   "value": 201,
+   "from_claims": [
+    "c29"
+   ],
+   "computed_by": "compute.py figures.json nsf_fy2026_m, nsf_fy2026 divided by 1,000,000, a whole number with no rounding needed"
+  },
+  {
+   "phrase": "$201 million",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 201,
+   "from_claims": [
+    "c29"
+   ],
+   "computed_by": "compute.py figures.json nsf_fy2026_m, nsf_fy2026 divided by 1,000,000, a whole number with no rounding needed"
+  },
+  {
+   "phrase": "early 2027",
+   "slide": "slide-09.html",
+   "kind": "date",
+   "value": 2027,
+   "quoted_from": "c5",
+   "quote": "Phase Two: CPUs to be added in early 2027"
+  },
+  {
+   "phrase": "10 times",
+   "slide": "slide-07.html",
+   "kind": "ratio",
+   "value": 10,
+   "quoted_from": "c8",
+   "quote": "Horizon was designed to deliver 10 times Frontera\u2019s performance for simulation."
+  },
+  {
+   "phrase": "24 of 500",
+   "slide": "slide-06.html",
+   "kind": "ratio",
+   "value": 24,
+   "of": 500,
+   "from_claims": [
+    "c3"
+   ],
+   "computed_by": "compute.py figures.json top500_rank over list_size, both read from c3's quote, the rank and the list's own name TOP500"
+  },
+  {
+   "phrase": "seven years",
+   "slide": "slide-07.html",
+   "kind": "duration",
+   "value": 7,
+   "quoted_from": "c21",
+   "quote": "TACC retired Frontera in October 2026 after more than seven years of service to the open science community."
+  },
+  {
+   "phrase": "180 with CPUs",
+   "slide": "slide-05.html",
+   "kind": "count",
+   "value": 180,
+   "quoted_from": "c10",
+   "quote": "140 GPU peak petaFLOPS (180 petaflops projected for combined GPU/CPU)"
+  },
+  {
+   "phrase": "5,500 GPUs",
+   "slide": "slide-02.html",
+   "kind": "count",
+   "value": 5500.0,
+   "quoted_from": "c7",
+   "quote": "With the addition of Horizon, TACC has amassed nearly 5,500 GPUs"
+  },
+  {
+   "phrase": "20 megawatts",
+   "slide": "slide-04.html",
+   "kind": "count",
+   "value": 20.0,
+   "quoted_from": "c6",
+   "quote": "Powered by a new 20 megawatt data center with advanced liquid cooling in Round Rock, Texas."
+  },
+  {
+   "phrase": "167.14",
+   "slide": "slide-05.html",
+   "kind": "count",
+   "value": 167.14,
+   "from_claims": [
+    "c30"
+   ],
+   "computed_by": "compute.py figures.json rpeak_pf, read from c30 fields_as_printed rpeak_pflops"
+  }
+ ]
+}

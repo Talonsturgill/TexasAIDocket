@@ -1,0 +1,180 @@
+{
+ "_note": "Every value is extracted from a claim quote or a TOP500 field printed in c30 by compute.py, or computed here from values so extracted.",
+ "gpus_phase1": {
+  "value": 4000,
+  "from": [
+   "c2"
+  ],
+  "basis": "GPUs in Horizon's first phase"
+ },
+ "tacc_gpus": {
+  "value": 5500,
+  "from": [
+   "c7"
+  ],
+  "basis": "TACC GPUs in total with Horizon, given as nearly"
+ },
+ "top500_rank": {
+  "value": 24,
+  "from": [
+   "c3"
+  ],
+  "basis": "rank on the November 2026 TOP500"
+ },
+ "top500_year": {
+  "value": 2026,
+  "from": [
+   "c3"
+  ],
+  "basis": "TOP500 list year"
+ },
+ "hpl_pf": {
+  "value": 132,
+  "from": [
+   "c4"
+  ],
+  "basis": "HPL petaflops"
+ },
+ "rpeak_pf": {
+  "value": 167.14,
+  "from": [
+   "c30"
+  ],
+  "basis": "TOP500 Rpeak petaflops as printed"
+ },
+ "cores": {
+  "value": 144000,
+  "from": [
+   "c30"
+  ],
+  "basis": "TOP500 cores as printed"
+ },
+ "hpl_share_pct": {
+  "value": 79,
+  "from": [
+   "c4",
+   "c30"
+  ],
+  "basis": "HPL over Rpeak, percent, half up"
+ },
+ "gpu_peak_pf": {
+  "value": 140,
+  "from": [
+   "c10"
+  ],
+  "basis": "GPU peak petaflops"
+ },
+ "combined_pf": {
+  "value": 180,
+  "from": [
+   "c10"
+  ],
+  "basis": "projected petaflops with CPUs added"
+ },
+ "cpu_year": {
+  "value": 2027,
+  "from": [
+   "c5"
+  ],
+  "basis": "year CPUs are added, early"
+ },
+ "dc_mw": {
+  "value": 20,
+  "from": [
+   "c6"
+  ],
+  "basis": "data center megawatts"
+ },
+ "frontera_x": {
+  "value": 10,
+  "from": [
+   "c8"
+  ],
+  "basis": "design claim, times Frontera's simulation performance"
+ },
+ "eff_x": {
+  "value": 6,
+  "from": [
+   "c9"
+  ],
+  "basis": "up to times more energy efficient, no baseline"
+ },
+ "read_tbps": {
+  "value": 12,
+  "from": [
+   "c11"
+  ],
+  "basis": "read bandwidth floor, TB/s"
+ },
+ "nsf_fy2026": {
+  "value": 201000000,
+  "from": [
+   "c29"
+  ],
+  "basis": "NSF FY 2026 obligation to the construction award, dollars"
+ },
+ "nsf_fy2026_m": {
+  "value": 201,
+  "from": [
+   "c29"
+  ],
+  "basis": "the same in millions, half up"
+ },
+ "frontera_retired_year": {
+  "value": 2026,
+  "from": [
+   "c21"
+  ],
+  "basis": "Frontera retirement year"
+ },
+ "gpu_per_mw": {
+  "value": 200,
+  "from": [
+   "c2",
+   "c6"
+  ],
+  "basis": "first phase GPUs per megawatt of the building, illustrative drawing ratio"
+ },
+ "frontera_years_floor": {
+  "value": 7,
+  "from": [
+   "c21"
+  ],
+  "basis": "more than N years, the word in the quote mapped to its numeral, a floor"
+ },
+ "list_size": {
+  "value": 500,
+  "from": [
+   "c3"
+  ],
+  "basis": "entries on the TOP500, read from the list's own name"
+ },
+ "tile_block": {
+  "value": 100,
+  "from": [
+   "c2"
+  ],
+  "basis": "drawing rule, GPUs grouped into one deeper grouted block of the watershed, a rule and never a count"
+ },
+ "tile_blocks": {
+  "value": 40,
+  "from": [
+   "c2"
+  ],
+  "basis": "gpus_phase1 over tile_block, whole blocks"
+ },
+ "slugs": {
+  "value": 201,
+  "from": [
+   "c29"
+  ],
+  "basis": "one slug per $1,000,000 of the FY 2026 obligation, drawing rule"
+ },
+ "glass_forms": {
+  "value": 10,
+  "from": [
+   "c8"
+  ],
+  "basis": "empty glass forms beside the one Frontera block, the design multiple"
+ }
+}

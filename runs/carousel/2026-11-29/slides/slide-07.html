@@ -1,0 +1,256 @@
+<!doctype html>
+<!-- BESPOKE, 2026-11-29, frame 7 of 9, THE GOAL. A lit interior through txthree.js at bench height: a long oak lab bench
+     against a deep teal wall, raked by light through a tall window behind the viewer, whose mullions throw a window shaped
+     patch across the wall and the bench. On the bench stands one frosted, weathered steel cube for the retired Frontera,
+     then a gap of light, then a row of exactly FIG.glass_forms empty glass boxes cut to the same size: the design target,
+     drawn in the deck's material for a claim. No numeral, no text, no logo in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:872px; width:900px; text-align:left">10 times Frontera, as a design target</h1>
+<p class="dek" data-follow="22" style="left:82px; width:900px; font-size:29px; text-align:left">UT Austin says Horizon was designed to deliver 10 times Frontera's performance for simulation. That is the university's design target, not a measured result. Frontera retired in October after more than seven years. Vista served as the prototype.</p>
+
+<script>window.FIG = {"gpus_phase1": 4000, "tacc_gpus": 5500, "top500_rank": 24, "top500_year": 2026, "hpl_pf": 132, "rpeak_pf": 167.14, "cores": 144000, "hpl_share_pct": 79, "gpu_peak_pf": 140, "combined_pf": 180, "cpu_year": 2027, "dc_mw": 20, "frontera_x": 10, "eff_x": 6, "read_tbps": 12, "nsf_fy2026": 201000000, "nsf_fy2026_m": 201, "frontera_retired_year": 2026, "gpu_per_mw": 200, "frontera_years_floor": 7, "list_size": 500, "tile_block": 100, "tile_blocks": 40, "slugs": 201, "glass_forms": 10};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-11-29-horizon-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The goal", counter: "07 / 09", src: "c8 c21 c22", fit: { min: 70, max: 84, maxLines: 2 } });
+
+  /* ---- HONEST: the counts, read from FIG and checked ---- */
+  const FIG = window.FIG;
+  const N_GLASS = FIG.glass_forms;
+  if (!(Number.isInteger(N_GLASS) && N_GLASS > 0)) throw new Error('FIG.glass_forms is not a count: ' + N_GLASS);
+  if (FIG.frontera_x !== N_GLASS) throw new Error('ten times Frontera must be drawn as frontera_x forms of the one: ' + FIG.frontera_x + ' vs ' + N_GLASS);
+
+  const R = CH.stage(TXT, gl, W, { fov: 30, near: 0.05, far: 120, fog: 0 });
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+  const phys = (key, p, cls) => { const m = K.mat(key, p, true); if (cls) m.userData.txSurface = cls; return m; };
+  const rnd = CH.rng(CH.SEED + 7);
+
+  /* ---- THE ROOM: a deep teal lab wall, a concrete floor tinted toward navy ---- */
+  TXT.sky(R, W);
+  const RW = 24, RD = 20, RH = 4.2, WALLZ = -RD / 2 + 0.1;
+  TXT.interior(R, { w: RW, d: RD, h: RH, floor: 'concrete', wall: 0x16707c, trim: 0x0d3f48, window: null, ceiling: false, light: 0.6 });
+  R.scene.traverse((m) => { if (m.isMesh && m.userData && m.userData.txGround && m.material && m.material.color) m.material.color.multiply(new THREE.Color(0x6fa6b8)); });
+
+  /* ---- THE LIGHT, named first so the caustics below agree with it: low late sun from the front left ---- */
+  const LIGHT = { az: -58, el: 19 };
+  const LA = LIGHT.az * Math.PI / 180, LE = LIGHT.el * Math.PI / 180;
+  const LDIR = V(Math.sin(LA) * Math.cos(LE), Math.sin(LE), Math.cos(LA) * Math.cos(LE));   /* toward the sun */
+  const HTRV = V(-LDIR.x, 0, -LDIR.z).normalize();                                           /* where shadows run */
+
+  /* ---- THE BENCH: a long oak butcher block on chamfered oak legs and an apron rail ---- */
+  const BL = 7.75, BD = 0.86, BX = -0.625, BZ = WALLZ + BD / 2 + 0.03, DESK_H = 0.88, TOPT = 0.06, TOP = DESK_H + TOPT;
+  const grain = (seed, base) => CH.canvasTex(THREE, 2048, 128, (c, w, h) => {
+    const r2 = CH.rng(seed); c.fillStyle = base; c.fillRect(0, 0, w, h);
+    for (let k = 0; k < 70; k++) { const y0 = r2() * h, amp = 2 + r2() * 7, fq = 0.002 + r2() * 0.006, ph = r2() * 6.28, dark = r2() < 0.7;
+      c.strokeStyle = dark ? 'rgba(92,52,20,' + (0.05 + r2() * 0.14) + ')' : 'rgba(255,226,170,' + (0.06 + r2() * 0.12) + ')'; c.lineWidth = 0.6 + r2() * 1.8; c.beginPath();
+      for (let x = 0; x <= w; x += 16) { const y = y0 + Math.sin(x * fq + ph) * amp + Math.sin(x * fq * 3.1 + ph) * amp * 0.3; x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }
+    for (let k = 0; k < 120; k++) { c.fillStyle = 'rgba(255,230,180,0.18)'; c.fillRect(r2() * w, r2() * h, 6 + r2() * 18, 1 + r2() * 2); }   /* medullary ray flecks */
+  }, [Math.round(BL / 1.1), 1]);
+  const oakOf = (key, seed, base) => phys(key, { color: 0xffffff, map: grain(seed, base), roughness: 0.46, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.35 }, 'wood');
+  const block = new THREE.Group();
+  const NSTRIP = 12, sw = BD / NSTRIP, OAKS = ['#c98a4b', '#bf7f41', '#d29452', '#c4843f'];
+  for (let i = 0; i < NSTRIP; i++) {
+    const s2 = TXT.roundedBox(BL, TOPT, sw - 0.0015, i === NSTRIP - 1 || i === 0 ? 0.014 : 0.004, oakOf('oak-butcher-block-wood-' + i, CH.SEED + 300 + i, OAKS[i % 4]));
+    s2.position.set(BX, DESK_H + TOPT / 2, BZ - BD / 2 + sw / 2 + i * sw); s2.userData.txBevel = false; block.add(s2);
+  }
+  /* the apron rail under the front edge, set back, and the legs, all oiled oak */
+  const legOak = oakOf('oak-bench-leg-wood', CH.SEED + 401, '#a96b33');
+  { const ap = TXT.roundedBox(BL - 0.3, 0.1, 0.035, 0.008, legOak); ap.position.set(BX, DESK_H - 0.05, BZ + BD / 2 - 0.06); block.add(ap); }
+  [BX - BL / 2 + 0.16, BX + BL / 2 - 0.16].forEach((x) => { for (const sz of [-1, 1]) { const leg = TXT.roundedBox(0.075, DESK_H, 0.075, 0.012, legOak); leg.position.set(x, DESK_H / 2, BZ + sz * (BD / 2 - 0.08)); block.add(leg); } });
+  TXT.add(R, shadowAll(block)); TXT.contact(R, block, { opacity: 0.8 });
+
+  /* ---- THE CUBES: one frosted steel cube, a gap of light, then N_GLASS empty glass boxes of the same size ---- */
+  const S = 0.30, GAP = 0.16, BIG = 0.45, CZ = BZ + 0.05;
+  const XS = -2.0;                                    /* the steel cube's centre */
+  const glassX = (i) => XS + S + BIG + i * (S + GAP);
+
+  /* Frontera: a vertically brushed, weathered steel cube with soft rounded edges and a few pits, no mark on it. It takes its
+     own small environment, a teal room with the warm window, so it reflects the room's colour rather than the oak. */
+  const brushRough = CH.canvasTex(THREE, 512, 512, (c, w, h) => {
+    const r2 = CH.rng(CH.SEED + 91); c.fillStyle = 'rgb(160,160,160)'; c.fillRect(0, 0, w, h);
+    for (let k = 0; k < 2600; k++) { const x = r2() * w, v = 135 + r2() * 50; c.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',0.35)'; c.fillRect(x, 0, 0.6 + r2() * 1.4, h); }
+    for (let k = 0; k < 220; k++) { const x = r2() * w, y = r2() * h, rr = 0.5 + r2() * 1.3; c.fillStyle = 'rgb(215,215,215)'; c.beginPath(); c.arc(x, y, rr, 0, 6.283); c.fill(); }
+  });
+  const pitMap = CH.canvasTex(THREE, 512, 512, (c, w, h) => {
+    const r2 = CH.rng(CH.SEED + 91); c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h);
+    for (let k = 0; k < 2600; k++) { r2(); r2(); r2(); }
+    for (let k = 0; k < 220; k++) { const x = r2() * w, y = r2() * h, rr = 0.5 + r2() * 1.3; const g = c.createRadialGradient(x, y, 0, x, y, rr * 1.8); g.addColorStop(0, 'rgba(70,80,88,0.5)'); g.addColorStop(0.6, 'rgba(120,100,80,0.15)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(x - rr * 2, y - rr * 2, rr * 4, rr * 4); }
+  });
+  const steelEnv = (() => {
+    const env = new THREE.Scene();
+    env.add(new THREE.Mesh(new THREE.SphereGeometry(20, 48, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
+      vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: 'varying vec3 vP; void main(){ float y = vP.y; vec3 top = vec3(0.42,0.56,0.60), mid = vec3(0.08,0.30,0.34), low = vec3(0.02,0.07,0.10); vec3 c = y > 0.0 ? mix(mid, top, smoothstep(0.0, 0.9, y)) : mix(mid, low, smoothstep(0.0, -0.5, y)); gl_FragColor = vec4(c, 1.0); }' })));
+    const win = new THREE.Mesh(new THREE.PlaneGeometry(6, 5), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xfff0c0).multiplyScalar(3.2), side: THREE.DoubleSide }));
+    win.position.copy(LDIR.clone().multiplyScalar(12)); win.lookAt(0, 0, 0); env.add(win);
+    for (let k = 0; k < 5; k++) { const a = -0.6 + k * 0.7, st = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 14), new THREE.MeshBasicMaterial({ color: new THREE.Color(k % 2 ? 0x041418 : 0xe8f4f6).multiplyScalar(k % 2 ? 1 : 2.2), side: THREE.DoubleSide }));
+      st.position.set(Math.sin(a) * 11, 1, Math.cos(a) * 11); st.lookAt(0, 1, 0); env.add(st); }
+    const flo = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshBasicMaterial({ color: 0x8a5a2e, side: THREE.DoubleSide })); flo.rotation.x = -Math.PI / 2; flo.position.y = -1.2; env.add(flo);
+    const pm = new THREE.PMREMGenerator(R.renderer); const t = pm.fromScene(env, 0.03).texture; pm.dispose(); return t; })();
+  /* gunmetal with a rust bloom at the edges and corners, painted per face so every face carries it at its own rim */
+  const rustMap = CH.canvasTex(THREE, 512, 512, (c, w, h) => {
+    const r2 = CH.rng(CH.SEED + 93); c.fillStyle = '#76818b'; c.fillRect(0, 0, w, h);
+    for (let k = 0; k < 260; k++) { const x = r2() * w, y = r2() * h, rr = 10 + r2() * 50; const g = c.createRadialGradient(x, y, 0, x, y, rr); const d = r2() < 0.5;
+      g.addColorStop(0, d ? 'rgba(40,46,54,0.18)' : 'rgba(120,132,140,0.12)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+    const edge = (x, y, rr, a) => { const g = c.createRadialGradient(x, y, 0, x, y, rr); g.addColorStop(0, 'rgba(196,98,40,' + Math.min(1, a * 1.5) + ')'); g.addColorStop(0.5, 'rgba(150,72,34,' + a * 0.8 + ')'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(x - rr, y - rr, rr * 2, rr * 2); };
+    for (let k = 0; k < 160; k++) { const t = r2() * w, side = Math.floor(r2() * 4), off = r2() * 14, rr = 8 + r2() * 26, a = 0.25 + r2() * 0.35;
+      const [x, y] = side === 0 ? [t, off] : side === 1 ? [t, h - off] : side === 2 ? [off, t] : [w - off, t]; edge(x, y, rr, a); }
+    [[0, 0], [w, 0], [0, h], [w, h]].forEach(([x, y]) => { edge(x, y, 90, 0.75); edge(x, y, 40, 0.6); });
+  });
+  const steelMat = phys('frontera-weathered-gunmetal-steel', { color: 0xffffff, map: rustMap, roughnessMap: brushRough, metalness: 0.7, roughness: 1.0, envMap: steelEnv, envMapIntensity: 0.85 }, null);
+  steelMat.userData.txSurface = false;    /* its own wear, so the surface pass does not lay a second one */
+  const steel = TXT.roundedBox(S, S, S, 0.022, steelMat, { segments: 6 });
+  steel.position.set(XS, TOP + S / 2, CZ); steel.rotation.y = 0.035;
+  TXT.add(R, shadowAll(new THREE.Group().add(steel)));
+  TXT.contact(R, steel, { y: TOP, opacity: 0.45 });
+  /* a soft navy contact that hugs the base: dense right at the edge, gone within a few centimetres */
+  const hugTex = (inner, outer, a) => CH.canvasTex(THREE, 256, 256, (c, w, h) => { c.clearRect(0, 0, w, h); c.filter = 'blur(' + outer + 'px)'; c.fillStyle = 'rgba(15,77,74,' + a + ')'; c.fillRect(inner, inner, w - 2 * inner, h - 2 * inner); });
+  { const m = new THREE.Mesh(new THREE.PlaneGeometry(S * 1.32, S * 1.32), new THREE.MeshBasicMaterial({ map: hugTex(34, 9, 0.95), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+    m.rotation.x = -Math.PI / 2; m.rotation.z = 0.035; m.position.set(XS, TOP + 0.0012, CZ); m.renderOrder = 1; m.userData.noDepth = true; R.scene.add(m); }
+
+  /* the empty glass: six thin panes and twelve edge strips, so each box reads hollow and its edges carry the light */
+  const paneMat = CH.glassMat(K); paneMat.userData.txSurface = 'glass';
+  const edgeMat = phys('glass-edge-green', { color: 0xc8fff0, metalness: 0, roughness: 0.05, transmission: 0.55, thickness: 0.04, ior: 1.5, clearcoat: 1, transparent: true, opacity: 0.8, attenuationColor: new THREE.Color(0x4fd6b0), attenuationDistance: 0.05 }, 'glass');
+  const litEdge = phys('glass-edge-sunlit', { color: 0xf0fff6, emissive: 0xfff0c4, emissiveIntensity: 0.55, metalness: 0, roughness: 0.04, transmission: 0.4, thickness: 0.04, ior: 1.5, clearcoat: 1, transparent: true, opacity: 0.92 }, 'glass');
+  const shadowOf = (op) => new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, alphaHash: true, transparent: true, opacity: op });
+  const paneShadow = shadowOf(0.16), edgeShadow = shadowOf(0.6);
+  const T = 0.007, E = 0.012;
+  const glassBox = () => {
+    const g = new THREE.Group();
+    const add = (mesh, sh) => { mesh.castShadow = true; mesh.receiveShadow = false; mesh.customDepthMaterial = sh; mesh.userData.txBevel = false; g.add(mesh); return mesh; };
+    [[0, 0, S / 2 - T / 2, S, S, T], [0, 0, -S / 2 + T / 2, S, S, T], [S / 2 - T / 2, 0, 0, T, S, S], [-S / 2 + T / 2, 0, 0, T, S, S], [0, S / 2 - T / 2, 0, S, T, S], [0, -S / 2 + T / 2, 0, S, T, S]]
+      .forEach(([x, y, z, w, h, d]) => { const p = TXT.roundedBox(w, h, d, 0.0025, paneMat); p.position.set(x, y, z); add(p, paneShadow); });
+    const o = S / 2 - E / 2;
+    for (const a of [-1, 1]) for (const b of [-1, 1]) {
+      const sunX = Math.sign(LDIR.x), sunZ = Math.sign(LDIR.z);
+      const ex = TXT.roundedBox(S, E, E, 0.005, a > 0 && b === sunZ ? litEdge : edgeMat); ex.position.set(0, a * o, b * o); add(ex, edgeShadow);
+      const ey = TXT.roundedBox(E, S, E, 0.005, a === sunX && b === sunZ ? litEdge : edgeMat); ey.position.set(a * o, 0, b * o); add(ey, edgeShadow);
+      const ez = TXT.roundedBox(E, E, S, 0.005, a === sunX && b > 0 ? litEdge : edgeMat); ez.position.set(a * o, b * o, 0); add(ez, edgeShadow);
+    }
+    g.userData.glassForm = true;
+    return g;
+  };
+  /* a thin contact line where each box's bottom panes meet the oak */
+  const lineTex = CH.canvasTex(THREE, 256, 256, (c, w, h) => { c.clearRect(0, 0, w, h); c.filter = 'blur(2px)'; c.strokeStyle = 'rgba(12,58,60,0.85)'; c.lineWidth = 6; const i = w * 0.055; c.strokeRect(i, i, w - 2 * i, h - 2 * i); });
+  const glass = [];
+  for (let i = 0; i < N_GLASS; i++) {
+    const b = glassBox(); b.position.set(glassX(i), TOP + S / 2 + 0.0005, CZ); b.rotation.y = (rnd() - 0.5) * 0.03;
+    TXT.add(R, b); glass.push(b);
+    { const m = new THREE.Mesh(new THREE.PlaneGeometry(S * 1.12, S * 1.12), new THREE.MeshBasicMaterial({ map: lineTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+      m.rotation.x = -Math.PI / 2; m.rotation.z = b.rotation.y; m.position.set(b.position.x, TOP + 0.0012, CZ); m.renderOrder = 1; m.userData.noDepth = true; R.scene.add(m); }
+  }
+  /* the caustic: light bent through two panes lands as a bright rimmed square inside each glass box's long soft shadow */
+  { const ctex = CH.canvasTex(THREE, 256, 256, (c, w, h) => { c.clearRect(0, 0, w, h);
+      const g = c.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w * 0.55); g.addColorStop(0, 'rgba(255,250,220,0.35)'); g.addColorStop(1, 'rgba(255,250,220,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+      c.strokeStyle = 'rgba(255,252,230,0.95)'; c.lineWidth = 7; c.filter = 'blur(3px)'; c.strokeRect(w * 0.16, h * 0.16, w * 0.68, h * 0.68); });
+    const L = S / Math.tan(LE), yaw = Math.atan2(HTRV.x, HTRV.z);
+    const tealTex = CH.canvasTex(THREE, 128, 256, (c, w, h) => { c.clearRect(0, 0, w, h); c.filter = 'blur(10px)'; const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(255,255,255,0.15)'); g.addColorStop(0.3, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(14, 10, w - 28, h - 20); });
+    glass.forEach((b) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(S * 1.05, Math.min(L, 0.9)), new THREE.MeshBasicMaterial({ map: ctex, color: 0xfff2c8, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false }));
+      m.rotation.order = 'YXZ'; m.rotation.set(-Math.PI / 2, yaw, 0); const c0 = b.position.clone().addScaledVector(HTRV, S * 0.5 + Math.min(L, 0.9) * 0.45); m.position.set(c0.x, TOP + 0.0015, c0.z); m.renderOrder = 2; m.userData.noDepth = true; R.scene.add(m);
+      /* the teal of light passed through green edged glass, laid soft over the whole length of the shadow */
+      const t = new THREE.Mesh(new THREE.PlaneGeometry(S * 1.1, L * 1.05), new THREE.MeshBasicMaterial({ map: tealTex, color: 0x2fc0a0, transparent: true, opacity: 0.32, depthWrite: false }));
+      t.rotation.order = 'YXZ'; t.rotation.set(-Math.PI / 2, yaw, 0); const c1 = b.position.clone().addScaledVector(HTRV, S * 0.35 + L * 0.5); t.position.set(c1.x, TOP + 0.0011, c1.z); t.renderOrder = 1; t.userData.noDepth = true; R.scene.add(t); }); }
+  /* the count the picture carries, counted off the scene itself */
+  let counted = 0; R.scene.traverse((o) => { if (o.userData && o.userData.glassForm) counted++; });
+  if (counted !== FIG.glass_forms) throw new Error('glass forms drawn ' + counted + ' but FIG.glass_forms is ' + FIG.glass_forms);
+  let steelCount = 0; R.scene.traverse((o) => { if (o.isMesh && o.material === steelMat) steelCount++; });
+  if (steelCount !== 1) throw new Error('exactly one steel cube stands for Frontera, found ' + steelCount);
+  if (glassX(N_GLASS - 1) + S / 2 > BX + BL / 2 - 0.05 || XS - S / 2 < BX - BL / 2 + 0.05) throw new Error('the row runs off the bench');
+
+  /* ---- THE CAMERA: low at the bench top, three quarter, the steel cube large at left, the glass marching back ---- */
+  const SC = [XS, TOP + S / 2, CZ], FOV = 44, TH = 36 * Math.PI / 180, EYE = TOP + 0.75;
+  const fwd = V(Math.cos(TH), 0, -Math.sin(TH));
+  const corners = [];
+  [XS, ...glass.map((g) => g.position.x)].forEach((x) => { for (const dx of [-S / 2, S / 2]) for (const dy of [0, S]) for (const dz of [-S / 2, S / 2]) corners.push([x + dx, TOP + dy, CZ + dz]); });
+  const benchEnd = [BX + BL / 2, TOP, BZ + BD / 2];
+  let FROM = null, LOOK = null;
+  for (let d = 1.2; d < 8; d += 0.05) {
+    const fr = [SC[0] - fwd.x * d, EYE, SC[2] - fwd.z * d];
+    const lk = CH.aim(THREE, R, TXT, fr, SC, 215, 600, FOV);
+    TXT.frame(R, { fov: FOV, from: fr, look: lk });
+    const ok = corners.every((c) => { const q = CH.project(THREE, R, c); return q[0] > 40 && q[0] < 1010 && q[1] > 170 && q[1] < 860; }) && CH.project(THREE, R, benchEnd)[0] < 1050;
+    if (ok) { FROM = fr; LOOK = lk; break; }
+  }
+  if (!FROM) throw new Error('no camera distance fits the steel cube and every glass form');
+  TXT.frame(R, { fov: FOV, from: FROM, look: LOOK });
+
+  /* ---- THE KEY: late light from the front left, through a tall window behind the viewer ---- */
+  CH.KEY_SCALE = 1.5;
+  const target = [BX, TOP, CZ];
+  TXT.deckRig(R, CH.rigSpec(W, 8, 4096), Object.assign(CH.rigOpts(target, { distance: 16, shadowFar: 34, normalBias: 0.004 }), { light: LIGHT }));
+  CH.unacne(R, 0.004);
+  /* the window: an opaque wall across the key, out of shot, with a three light window cut in it. The opening is traced
+     backwards from the patch it should throw: its sill lands on the bench's front edge, so the apron stays in the room's
+     shade, and its head lands high on the teal wall. Two mullions and two transoms cross the patch. */
+  {
+    const dir = LDIR.clone();
+    const C = V(...target).addScaledVector(dir, 7.5);
+    const occ = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide, colorWrite: false, depthWrite: false }));
+    occ.position.copy(C); occ.lookAt(V(...target)); occ.updateMatrixWorld(true);
+    const onPlane = (P) => { const v = V(...P); const t = C.clone().sub(v).dot(dir); return occ.worldToLocal(v.addScaledVector(dir, t)); };
+    const xL = XS - 0.55, xR = glassX(N_GLASS - 1) - 0.4;
+    const bl = onPlane([xL, TOP + 0.004, BZ + BD / 2]), br = onPlane([xR, TOP + 0.004, BZ + BD / 2]);
+    /* the head: the wall the same light reaches, shifted along the light's own run, kept low so the patch stays a source */
+    const run = (WALLZ - (BZ + BD / 2)) / HTRV.z * HTRV.x;
+    const tl = onPlane([xL + run, 2.25, WALLZ + 0.01]), tr = onPlane([xR + run, 2.25, WALLZ + 0.01]);
+    const lerp2 = (p, q, t) => p.clone().lerp(q, t);
+    const quad = (u, v) => lerp2(lerp2(bl, br, u), lerp2(tl, tr, u), v);
+    const ow = 16, sh = new THREE.Shape();
+    sh.moveTo(-ow / 2, -ow / 2); sh.lineTo(ow / 2, -ow / 2); sh.lineTo(ow / 2, ow / 2); sh.lineTo(-ow / 2, ow / 2); sh.closePath();
+    const cols = 4, rows = 2, mu = 0.03, mv = 0.04;
+    for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) {
+      const u0 = c / cols + (c ? mu / 2 : 0), u1 = (c + 1) / cols - (c < cols - 1 ? mu / 2 : 0), v0 = r / rows + (r ? mv / 2 : 0), v1 = (r + 1) / rows - (r < rows - 1 ? mv / 2 : 0);
+      const pts = [quad(u0, v0), quad(u1, v0), quad(u1, v1), quad(u0, v1)];
+      const hp = new THREE.Path(); hp.moveTo(pts[0].x, pts[0].y); pts.slice(1).forEach((q) => hp.lineTo(q.x, q.y)); hp.closePath(); sh.holes.push(hp);
+    }
+    /* the lower lights of the same window fall on the floor in front of the bench, bottom right, clear of the type */
+    { const floorAt = (sx, sy) => { R.camera.updateMatrixWorld(true); const v = new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize();
+        const t = -R.camera.position.y / v.y; return R.camera.position.clone().addScaledVector(v, t).toArray(); };
+      const fq = [floorAt(700, 880), floorAt(1150, 860), floorAt(1150, 1330), floorAt(930, 1330)].map((P) => onPlane(P));
+      const fquad = (u, v) => fq[0].clone().lerp(fq[1], u).lerp(fq[3].clone().lerp(fq[2], u), v);
+      for (let c = 0; c < 2; c++) for (let r = 0; r < 2; r++) {
+        const u0 = c / 2 + (c ? 0.03 : 0), u1 = (c + 1) / 2 - (c ? 0 : 0.03), v0 = r / 2 + (r ? 0.03 : 0), v1 = (r + 1) / 2 - (r ? 0 : 0.03);
+        const pts = [fquad(u0, v0), fquad(u1, v0), fquad(u1, v1), fquad(u0, v1)];
+        const hp = new THREE.Path(); hp.moveTo(pts[0].x, pts[0].y); pts.slice(1).forEach((q) => hp.lineTo(q.x, q.y)); hp.closePath(); sh.holes.push(hp); } }
+    occ.geometry = new THREE.ShapeGeometry(sh);
+    occ.castShadow = true; occ.receiveShadow = false; occ.userData.txBevel = false; occ.userData.noDepth = true;
+    occ.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide });
+    R.scene.add(occ);
+    R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { const s = 9; l.shadow.camera.left = -s; l.shadow.camera.right = s; l.shadow.camera.top = s; l.shadow.camera.bottom = -s; l.shadow.camera.near = 0.5; l.shadow.camera.far = 40; l.shadow.camera.updateProjectionMatrix(); } });
+  }
+  /* the room's own light: a teal sky bounce from the window side and a warm bounce off the oak, never black */
+  { const hemi = new THREE.HemisphereLight(0x9fe6ff, 0x8a5a2e, 0.55); R.scene.add(hemi);
+    if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = 0.75; }
+
+  window.__s07 = { steel: CH.project(THREE, R, [XS, TOP + S / 2, CZ]), first: CH.project(THREE, R, [glassX(0), TOP + S / 2, CZ]), last: CH.project(THREE, R, [glassX(N_GLASS - 1), TOP + S / 2, CZ]),
+    benchR: CH.project(THREE, R, benchEnd) };
+  console.log('S07 ' + JSON.stringify(window.__s07) + ' from ' + JSON.stringify(FROM));
+
+  const cx = CH.develop(await TXT.snapshot(R, {}), gl);
+  CH.seat(cx, { a: 0.42, fade: 170 });
+  TXLOOK.footWash(cx, { tone: 'win', a: 0.4, height: 200 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

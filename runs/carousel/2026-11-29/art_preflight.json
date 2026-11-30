@@ -1,0 +1,241 @@
+{
+  "version": 2,
+  "selected": [
+    1,
+    2,
+    9
+  ],
+  "inputs": {
+    "slides/slide-01.html": "cf2c6d7434356d689d66b4e688c60e10ff1325a98671917639f5dd8ae3dd5b60",
+    "render/slide-01.png": "bb409bdea96d208cc7f4dffe51f9b78f803c9f2bdd5848086c48eee9ca170d36",
+    "assets/js/deck/2026-11-29-horizon-bespoke.js": "d1b8873b80720f8f72e0dd1cd8d69fcbaad109eb16eef6391532cefdc021600f",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-02.html": "f238a16d33632f9511256aa6a8693d5f0346e5c21c79f342a70191a63a08388c",
+    "render/slide-02.png": "bf40e6f252aea40a9755480be2abff48f66c4ab0933d81b51554dc256358a77c",
+    "assets/js/txbench.js": "6aee9f0f657aa8723a635683cb6482a2a0ad31aabcd5a633e3cb3a4d34f1f638",
+    "slides/slide-09.html": "1ad26fa3ca5c4e605d105c3e8f9ba0fb95893a4f114d9d8a0a63f550bd9152ed",
+    "render/slide-09.png": "58ff7d2cc99ff56ed65370cf547e50573152c2271c83417f5aa134fafa7b4b25"
+  },
+  "value_measurements": [
+    {
+      "frame": "slide-01.png",
+      "median_L": 45.2,
+      "mid": 0.735,
+      "dark": 0.001,
+      "grey_mid": 0.112,
+      "vivid": 0.36,
+      "median_C": 26.9
+    },
+    {
+      "frame": "slide-02.png",
+      "median_L": 52.3,
+      "mid": 0.581,
+      "dark": 0.001,
+      "grey_mid": 0.031,
+      "vivid": 0.59,
+      "median_C": 37.3
+    },
+    {
+      "frame": "slide-09.png",
+      "median_L": 55.1,
+      "mid": 0.689,
+      "dark": 0.0,
+      "grey_mid": 0.032,
+      "vivid": 0.494,
+      "median_C": 29.7
+    }
+  ],
+  "review": {
+    "decision": "accept",
+    "inputs": {
+      "slides/slide-01.html": "cf2c6d7434356d689d66b4e688c60e10ff1325a98671917639f5dd8ae3dd5b60",
+      "render/slide-01.png": "bb409bdea96d208cc7f4dffe51f9b78f803c9f2bdd5848086c48eee9ca170d36",
+      "assets/js/deck/2026-11-29-horizon-bespoke.js": "d1b8873b80720f8f72e0dd1cd8d69fcbaad109eb16eef6391532cefdc021600f",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-02.html": "f238a16d33632f9511256aa6a8693d5f0346e5c21c79f342a70191a63a08388c",
+      "render/slide-02.png": "bf40e6f252aea40a9755480be2abff48f66c4ab0933d81b51554dc256358a77c",
+      "assets/js/txbench.js": "6aee9f0f657aa8723a635683cb6482a2a0ad31aabcd5a633e3cb3a4d34f1f638",
+      "slides/slide-09.html": "1ad26fa3ca5c4e605d105c3e8f9ba0fb95893a4f114d9d8a0a63f550bd9152ed",
+      "render/slide-09.png": "58ff7d2cc99ff56ed65370cf547e50573152c2271c83417f5aa134fafa7b4b25"
+    },
+    "frames": [
+      {
+        "slide": 1,
+        "role": "cover",
+        "subject": "A Hill Country creek running full between eroded grass banks under live oaks and junipers, with the horizon now lower in the frame. A white and blue depth gauge post stands in the current with a foam wake at its foot, and a lime flood-path ribbon loops around it. Below is a low water crossing with a lit concrete curb at its lip and a streaked sheet of water falling down its face. Two translucent culvert jets arc out and throw elongated spray streaks into broken foam patches over a clear blue pool. Limestone ledges stand at left and right, with a small block in the foreground.",
+        "visual_consequence": "Without the headline a reader sees a creek over its banks pouring across a road crossing, with a gauge measuring the water. That reads as a flash flood at a low water crossing, and it still reads in the 432 px strip under the three-line hook.",
+        "weakness": "Native tiles r3c1 and r3c2 show the puffball spray is now thin elongated translucent flecks. The foam is broken into irregular patches with pool water visible between them. The curb lip has thickness. Remaining weaknesses, minor and not readable at feed size: (1) in tile r3c1 a small dark green hump shows in the pool between foam patches at the left jet's base, which looks like stray terrain poking through the water; (2) the falling sheet is still uniform vertical streaking across its full width; (3) the dek runs to five lines and its last line sits just above the far hills. The hook, dek, counter and source line are clean and contrasted.",
+        "repair": "none required",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "slides/slide-01.html": "cf2c6d7434356d689d66b4e688c60e10ff1325a98671917639f5dd8ae3dd5b60",
+          "render/slide-01.png": "bb409bdea96d208cc7f4dffe51f9b78f803c9f2bdd5848086c48eee9ca170d36",
+          "assets/js/deck/2026-11-29-horizon-bespoke.js": "d1b8873b80720f8f72e0dd1cd8d69fcbaad109eb16eef6391532cefdc021600f",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+        }
+      },
+      {
+        "slide": 2,
+        "role": "evidence",
+        "subject": "A plan-view material relief of a tiled limestone watershed. It is cut into tiles grouped in deeper-grouted blocks of 10 by 10, with stair-stepped blue glass creeks and a raised lime tile path running from the top ridge down to an outlet at the bottom edge. One outlined tile carries the 'One tile, one GPU' pill, and the deep blue water field seats the type at lower left.",
+        "visual_consequence": "Without the headline a reader sees one surface counted out in identical units, one lit path of those units crossing it from ridge to outlet, and one unit singled out as the measure. The deeper-grouted blocks keep the count readable at 432 px.",
+        "weakness": "Unchanged input. The prior finding stands: soft glazes sit behind the kicker and counter, kept for the contrast floor, and a lighter veil lies over the centre wedge. Neither hides the subject.",
+        "repair": "none required",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-11-29-horizon-bespoke.js": "d1b8873b80720f8f72e0dd1cd8d69fcbaad109eb16eef6391532cefdc021600f",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-02.html": "f238a16d33632f9511256aa6a8693d5f0346e5c21c79f342a70191a63a08388c",
+          "render/slide-02.png": "bf40e6f252aea40a9755480be2abff48f66c4ab0933d81b51554dc256358a77c",
+          "assets/js/txbench.js": "6aee9f0f657aa8723a635683cb6482a2a0ad31aabcd5a633e3cb3a4d34f1f638"
+        }
+      },
+      {
+        "slide": 9,
+        "role": "close",
+        "subject": "A close crop of central Texas county tiles in sandstone and ochre limestone with worn bevelled edges and blue grout gaps, the Gulf as glass tiles along the top. Williamson County is raised as a copper slab with a polished top that shows a warm highlight through a thin, nearly clear glass sheet, and it casts a clear shadow to its lower right. Translucent glass bead threads leave the slab's edge, one running west to a carved creek basin of blue water with a lime ring, and one rising north to a white lattice transmission tower. The 'Early 2027' pill sits beside the slab.",
+        "visual_consequence": "Without the headline a reader sees one copper county lifted out of a field of stone counties, with tentative glass threads running from it to the water and to the grid. That reads as a place connected to work still in plan, not yet built. Williamson now reads as metal at 432 px.",
+        "weakness": "The prior finding is fixed. In tile r2c2 the copper top reads through the clear sheet, with a warm-to-steel gradient across it. Remaining weaknesses, minor: (1) the 'Early 2027' pill slightly overlaps the slab's back edge; (2) the bottom quarter is plain teal-darkened tiles that carry no information but do seat the footer; (3) the tower is a wireframe pylon, which reads as the grid.",
+        "repair": "none required",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-11-29-horizon-bespoke.js": "d1b8873b80720f8f72e0dd1cd8d69fcbaad109eb16eef6391532cefdc021600f",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-09.html": "1ad26fa3ca5c4e605d105c3e8f9ba0fb95893a4f114d9d8a0a63f550bd9152ed",
+          "render/slide-09.png": "58ff7d2cc99ff56ed65370cf547e50573152c2271c83417f5aa134fafa7b4b25"
+        }
+      }
+    ]
+  },
+  "plan": {
+    "hardest_frame": 2,
+    "visual_argument": "Horizon drawn from what it is for back to what it is. The deck opens on a Hill Country creek over a low water crossing and the iced line, walks up the road to an unbranded Round Rock building whose sign is blank, then carries the machine's measured figures in physical counts and lengths, a tiled watershed of 4,000 GPUs, a copper cold plate with channels at 132, 140 and 180, a stack of 500 plates with the 24th pulled, ten empty glass forms for the design claim, and a steel plate where the money fills one pocket and three answers are missing, before closing on Williamson County raised among the real counties.",
+    "build_risk": "Frame 2 must make 4,000 tiles read as a counted carrier at full size and a lit flood path at 432 px without turning into a texture, through 40 deeper grouted blocks.",
+    "distinct_from_recent": "Nov 10 drew machined node trays in towers and a machine hall. Nov 27 drew racks, paper reams and a Register page. Nov 26 drew a turboshaft and a hangar. Nov 25 drew glass lungs and folders. Nov 24 drew drone aerials over roofs. None drew a creek crossing, an iced tower, a tiled watershed, a cold plate, a plate stack, glass forms or a county relief."
+  },
+  "frame_inputs": {
+    "1": {
+      "slides/slide-01.html": "cf2c6d7434356d689d66b4e688c60e10ff1325a98671917639f5dd8ae3dd5b60",
+      "render/slide-01.png": "bb409bdea96d208cc7f4dffe51f9b78f803c9f2bdd5848086c48eee9ca170d36",
+      "assets/js/deck/2026-11-29-horizon-bespoke.js": "d1b8873b80720f8f72e0dd1cd8d69fcbaad109eb16eef6391532cefdc021600f",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+    },
+    "2": {
+      "assets/js/deck/2026-11-29-horizon-bespoke.js": "d1b8873b80720f8f72e0dd1cd8d69fcbaad109eb16eef6391532cefdc021600f",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-02.html": "f238a16d33632f9511256aa6a8693d5f0346e5c21c79f342a70191a63a08388c",
+      "render/slide-02.png": "bf40e6f252aea40a9755480be2abff48f66c4ab0933d81b51554dc256358a77c",
+      "assets/js/txbench.js": "6aee9f0f657aa8723a635683cb6482a2a0ad31aabcd5a633e3cb3a4d34f1f638"
+    },
+    "9": {
+      "assets/js/deck/2026-11-29-horizon-bespoke.js": "d1b8873b80720f8f72e0dd1cd8d69fcbaad109eb16eef6391532cefdc021600f",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-09.html": "1ad26fa3ca5c4e605d105c3e8f9ba0fb95893a4f114d9d8a0a63f550bd9152ed",
+      "render/slide-09.png": "58ff7d2cc99ff56ed65370cf547e50573152c2271c83417f5aa134fafa7b4b25"
+    }
+  },
+  "needs_review": [
+    1,
+    9
+  ],
+  "shipped_inputs": {
+    "slides/slide-01.html": "cf2c6d7434356d689d66b4e688c60e10ff1325a98671917639f5dd8ae3dd5b60",
+    "slide-01.png": "bb409bdea96d208cc7f4dffe51f9b78f803c9f2bdd5848086c48eee9ca170d36",
+    "slides/slide-02.html": "f238a16d33632f9511256aa6a8693d5f0346e5c21c79f342a70191a63a08388c",
+    "slide-02.png": "bf40e6f252aea40a9755480be2abff48f66c4ab0933d81b51554dc256358a77c",
+    "slides/slide-09.html": "1ad26fa3ca5c4e605d105c3e8f9ba0fb95893a4f114d9d8a0a63f550bd9152ed",
+    "slide-09.png": "58ff7d2cc99ff56ed65370cf547e50573152c2271c83417f5aa134fafa7b4b25"
+  },
+  "encodings": [
+    {
+      "to": "slide-01.png",
+      "to_sha256": "bb409bdea96d208cc7f4dffe51f9b78f803c9f2bdd5848086c48eee9ca170d36",
+      "from_sha256": "bb409bdea96d208cc7f4dffe51f9b78f803c9f2bdd5848086c48eee9ca170d36",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-02.png",
+      "to_sha256": "bf40e6f252aea40a9755480be2abff48f66c4ab0933d81b51554dc256358a77c",
+      "from_sha256": "bf40e6f252aea40a9755480be2abff48f66c4ab0933d81b51554dc256358a77c",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-09.png",
+      "to_sha256": "58ff7d2cc99ff56ed65370cf547e50573152c2271c83417f5aa134fafa7b4b25",
+      "from_sha256": "58ff7d2cc99ff56ed65370cf547e50573152c2271c83417f5aa134fafa7b4b25",
+      "psnr_db": 999.0
+    }
+  ]
+}

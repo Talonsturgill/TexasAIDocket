@@ -1,0 +1,224 @@
+{
+ "date": "2026-11-29",
+ "carousel_no": 90,
+ "document_title": "Horizon opened to early users. The release names no owner and no first projects",
+ "_note": "Caption carried verbatim from caption.txt. Slide strings polished by the copywriter from storyboard.md and held to the claim quotes in claims.json. Every numeral is in claims.json or figures.json. Drawn to illustrate appears only on S4. No. 24 and 10 times Frontera are the university's own statements.",
+ "caption": "Frontera retired. Horizon, UT Austin's new supercomputer, opened to early users.\n\nUT Austin says Horizon is powered by a new 20 megawatt liquid cooled data center in Round Rock. Phase one is 4,000 GPUs.\n\nIt delivered 132 petaflops on the Linpack benchmark. The university says it ranks No. 24 on the November TOP500.\n\nFernanda Leite, UT Austin's research chief, named tracing a flash flood through a Hill Country watershed and stress testing the grid before the next winter storm. Plans, not results.\n\nNSF obligated $201 million to the facility's construction award in fiscal year 2026.\n\nThe release gives no count of early users, names no first projects and doesn't say how researchers apply. The NSF award says a commercial hyperscale data center will host the system, naming neither the company nor Round Rock.\n\nWho owns the Round Rock building, and who pays to run it?\n\n#RoundRock #TACC #NSF\n",
+ "slides": {
+  "S1": {
+   "n": 1,
+   "file": "slide-01.html",
+   "kicker": "Opened to early users",
+   "headline": "UT Austin's research chief lists flood tracing among its new supercomputer's work",
+   "claims": [
+    "c1",
+    "c12"
+   ],
+   "cite": "c1 c12",
+   "body": "UT Austin announced on November 17th that Horizon, its new supercomputer, opened to early users. Vice president for research Fernanda Leite named tracing how a flash flood will move through a Hill Country watershed among the work it is for.",
+   "labels": [],
+   "strings": [
+    "texasaidocket.com",
+    "UT Austin's research chief lists flood tracing among its new supercomputer's work",
+    "UT Austin announced on November 17th that Horizon, its new supercomputer, opened to early users. Vice president for research Fernanda Leite named tracing how a flash flood will move through a Hill Country watershed among the work it is for.",
+    "Opened to early users",
+    "01 / 09",
+    "c1 c12"
+   ]
+  },
+  "S2": {
+   "n": 2,
+   "file": "slide-02.html",
+   "kicker": "Phase one",
+   "headline": "4,000 GPUs, one tile each",
+   "claims": [
+    "c2",
+    "c7"
+   ],
+   "cite": "c2 c7",
+   "body": "Early users get first access to Horizon's first phase of 4,000 GPUs. With Horizon added, the Texas Advanced Computing Center holds nearly 5,500 GPUs.",
+   "labels": [
+    "One tile, one GPU"
+   ],
+   "strings": [
+    "texasaidocket.com",
+    "4,000 GPUs, one tile each",
+    "Early users get first access to Horizon's first phase of 4,000 GPUs. With Horizon added, the Texas Advanced Computing Center holds nearly 5,500 GPUs.",
+    "Phase one",
+    "02 / 09",
+    "c2 c7",
+    "One tile, one GPU"
+   ]
+  },
+  "S3": {
+   "n": 3,
+   "file": "slide-03.html",
+   "kicker": "The second job",
+   "headline": "Stress testing the grid before the next winter storm",
+   "claims": [
+    "c13",
+    "c14"
+   ],
+   "cite": "c13 c14",
+   "body": "Leite also named stress testing the power grid before the next winter storm. She listed analyzing massive amounts of biological data too. Both are plans, not results.",
+   "labels": [],
+   "strings": [
+    "texasaidocket.com",
+    "Stress testing the grid before the next winter storm",
+    "Leite also named stress testing the power grid before the next winter storm. She listed analyzing massive amounts of biological data too. Both are plans, not results.",
+    "The second job",
+    "03 / 09",
+    "c13 c14"
+   ]
+  },
+  "S4": {
+   "n": 4,
+   "file": "slide-04.html",
+   "kicker": "Round Rock",
+   "headline": "20 megawatts, and no owner in the release",
+   "claims": [
+    "c6",
+    "c26",
+    "c27"
+   ],
+   "cite": "c6 c26 c27",
+   "body": "Horizon runs on a new 20 megawatt liquid cooled data center in Round Rock. The release names no owner or operator. NSF's award says a commercial hyperscale data center will host it, naming neither the company nor Round Rock. Drawn to illustrate, one rooftop cell per megawatt.",
+   "labels": [],
+   "strings": [
+    "texasaidocket.com",
+    "20 megawatts, and no owner in the release",
+    "Horizon runs on a new 20 megawatt liquid cooled data center in Round Rock. The release names no owner or operator. NSF's award says a commercial hyperscale data center will host it, naming neither the company nor Round Rock. Drawn to illustrate, one rooftop cell per megawatt.",
+    "Round Rock",
+    "04 / 09",
+    "c6 c26 c27"
+   ]
+  },
+  "S5": {
+   "n": 5,
+   "file": "slide-05.html",
+   "kicker": "Measured",
+   "headline": "132 petaflops measured, 180 projected",
+   "claims": [
+    "c4",
+    "c10",
+    "c5",
+    "c30"
+   ],
+   "cite": "c4 c10 c5 c30",
+   "body": "UT Austin reports Horizon delivered 132 petaflops on the High-Performance Linpack benchmark. The release lists 140 GPU peak petaflops and projects 180 with CPUs added in early 2027. The TOP500 list prints its theoretical peak as 167.14.",
+   "labels": [
+    "132 measured",
+    "140 GPU peak",
+    "180 projected"
+   ],
+   "strings": [
+    "texasaidocket.com",
+    "132 petaflops measured, 180 projected",
+    "UT Austin reports Horizon delivered 132 petaflops on the High-Performance Linpack benchmark. The release lists 140 GPU peak petaflops and projects 180 with CPUs added in early 2027. The TOP500 list prints its theoretical peak as 167.14.",
+    "Measured",
+    "05 / 09",
+    "c4 c10 c5 c30",
+    "132 measured",
+    "140 GPU peak",
+    "180 projected"
+   ]
+  },
+  "S6": {
+   "n": 6,
+   "file": "slide-06.html",
+   "kicker": "TOP500",
+   "headline": "No. 24 of 500",
+   "claims": [
+    "c3",
+    "c30"
+   ],
+   "cite": "c3 c30",
+   "body": "UT Austin says Horizon ranks No. 24 on the November 2026 TOP500 list. The list shows a Dell system with NVIDIA GB200 superchips at the Texas Advanced Computing Center.",
+   "labels": [
+    "No. 24"
+   ],
+   "strings": [
+    "texasaidocket.com",
+    "No. 24 of 500",
+    "UT Austin says Horizon ranks No. 24 on the November 2026 TOP500 list. The list shows a Dell system with NVIDIA GB200 superchips at the Texas Advanced Computing Center.",
+    "TOP500",
+    "06 / 09",
+    "c3 c30",
+    "No. 24"
+   ]
+  },
+  "S7": {
+   "n": 7,
+   "file": "slide-07.html",
+   "kicker": "The goal",
+   "headline": "10 times Frontera, as a design target",
+   "claims": [
+    "c8",
+    "c21",
+    "c22"
+   ],
+   "cite": "c8 c21 c22",
+   "body": "UT Austin says Horizon was designed to deliver 10 times Frontera's performance for simulation. That is the university's design target, not a measured result. Frontera retired in October after more than seven years. Vista served as the prototype.",
+   "labels": [],
+   "strings": [
+    "texasaidocket.com",
+    "10 times Frontera, as a design target",
+    "UT Austin says Horizon was designed to deliver 10 times Frontera's performance for simulation. That is the university's design target, not a measured result. Frontera retired in October after more than seven years. Vista served as the prototype.",
+    "The goal",
+    "07 / 09",
+    "c8 c21 c22"
+   ]
+  },
+  "S8": {
+   "n": 8,
+   "file": "slide-08.html",
+   "kicker": "What's public",
+   "headline": "The award shows the money. The release counts no users.",
+   "claims": [
+    "c29",
+    "c24",
+    "c25"
+   ],
+   "cite": "c29 c24 c25",
+   "body": "NSF obligated $201 million to the facility's construction award in fiscal year 2026. The release gives no count of early users, names no first projects and doesn't say how researchers apply.",
+   "labels": [
+    "Each slug, a million dollars"
+   ],
+   "strings": [
+    "texasaidocket.com",
+    "The award shows the money. The release counts no users.",
+    "NSF obligated $201 million to the facility's construction award in fiscal year 2026. The release gives no count of early users, names no first projects and doesn't say how researchers apply.",
+    "What's public",
+    "08 / 09",
+    "c29 c24 c25",
+    "Each slug, a million dollars"
+   ]
+  },
+  "S9": {
+   "n": 9,
+   "file": "slide-09.html",
+   "kicker": "Who goes first",
+   "headline": "Next, CPUs. The flood work is still a plan.",
+   "claims": [
+    "c5",
+    "c12",
+    "c13",
+    "c24"
+   ],
+   "cite": "c5 c12 c13 c24",
+   "body": "CPUs are to be added in early 2027. The release names no first projects and gives no count of early users, so it doesn't say who goes first. The threads are illustrative.",
+   "labels": [
+    "Early 2027"
+   ],
+   "strings": [
+    "texasaidocket.com",
+    "Next, CPUs. The flood work is still a plan.",
+    "CPUs are to be added in early 2027. The release names no first projects and gives no count of early users, so it doesn't say who goes first. The threads are illustrative.",
+    "Who goes first",
+    "09 / 09",
+    "c5 c12 c13 c24",
+    "Early 2027"
+   ]
+  }
+ }
+}

@@ -1,0 +1,436 @@
+<!doctype html>
+<!-- BESPOKE, 2026-11-29, frame 1 of 9, the cover, THE CREEK. A spatial scene through txthree.js: a Hill Country low
+     water crossing in flood on a clear morning after rain. The creek overtops the concrete slab and breaks white over its
+     downstream lip, a blank enamel depth gauge stands in the boil, stepped limestone banks carry Ashe juniper and live oak,
+     and one thin lime route, the route of the work Horizon is named for, rides the water from the gauge up over the slab
+     and away up the valley into the hills. Drawn to illustrate: no real crossing, no numerals, no text in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:128px; width:940px; text-align:left">UT Austin's research chief lists flood tracing among its new supercomputer's work</h1>
+<p class="dek" data-follow="20" style="left:74px; width:820px">UT Austin announced on November 17th that Horizon, its new supercomputer, opened to early users. Vice president for research Fernanda Leite named tracing how a flash flood will move through a Hill Country watershed among the work it is for.</p>
+<script>window.FIG = {"gpus_phase1": 4000, "tacc_gpus": 5500, "top500_rank": 24, "top500_year": 2026, "hpl_pf": 132, "rpeak_pf": 167.14, "cores": 144000, "hpl_share_pct": 79, "gpu_peak_pf": 140, "combined_pf": 180, "cpu_year": 2027, "dc_mw": 20, "frontera_x": 10, "eff_x": 6, "read_tbps": 12, "nsf_fy2026": 201000000, "nsf_fy2026_m": 201, "frontera_retired_year": 2026, "gpu_per_mw": 200, "frontera_years_floor": 7, "list_size": 500, "tile_block": 100, "tile_blocks": 40, "slugs": 201, "glass_forms": 10};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-11-29-horizon-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Opened to early users", counter: "01 / 09", src: "c1 c12", fit: { min: 60, max: 76, maxLines: 3 } });
+
+  /* this frame draws no figure: the brief's FIG is empty and the art carries none */
+  /* this frame draws no count, length or share: nothing below reads window.FIG, and the art carries no numeral */
+  const FIG_DRAWN = []; if (FIG_DRAWN.some(k => !(k in window.FIG))) throw new Error('the frame draws a figure FIG does not carry');
+
+  /* the type lives in the sky, top left; its foot must stay above the hills */
+  const typeFoot = (() => { const h = document.getElementById('hook'), d = document.querySelector('.dek'), hb = h.getBoundingClientRect(), db = d.getBoundingClientRect();
+    if (hb.right > 1016 || db.right > 1016 || hb.left < 64) throw new Error('the type leaves the safe margin');
+    if (db.bottom > 700) throw new Error('the dek runs to ' + Math.round(db.bottom) + ' px, into the hills');
+    return db.bottom; })();
+
+  const R = CH.stage(TXT, gl, W, { fov: 36, near: 0.05, far: 4000, fog: 0.0011 });
+  const rng = CH.rng(1129);
+
+  /* ---- THE CREEK'S LEVELS (metres, y up). The creek runs toward +z, toward the camera. ------------------------- */
+  const BED = 0.25;                  /* the downstream bed, bare limestone */
+  const SLAB_Y = 0.15;               /* where the crossing's base sits */
+  const SLAB_TOP = SLAB_Y + 1.5 + 0.35, CURB_TOP = SLAB_TOP + 0.25;
+  const UP = CURB_TOP + 0.045;       /* the flood just over the curb: a thin sheet over the slab, a white crest on the curb */
+  const DN = 0.78;                   /* the tail water below the crossing */
+  const ZL = 2.3, RUN = 0.42, DROP = UP - DN;   /* the nappe: off the lip, falling to the pool */
+  const wy = (z) => z > -6 ? UP : UP + (-z - 6) * 0.006;          /* the water surface climbs gently upstream */
+  const cxz = (z) => z > -8 ? 0 : 7.5 * Math.sin((-z - 8) / 34) * Math.min(1, (-z - 8) / 30);   /* the meander upstream */
+  const hwz = (z) => z > 4 ? 7.0 + Math.min(2.5, (z - 4) * 0.12) : z > -8 ? 7.0 : Math.max(3.6, 7.0 - (-z - 8) * 0.03);
+
+  /* the ground: a bare channel, then stepped Glen Rose ledges rising to the hills, the road band cut down to the slab */
+  const nA = (x, z) => Math.sin(x * 0.37 + z * 0.21) * 0.5 + Math.sin(x * 1.13 - z * 0.71) * 0.25 + Math.sin(x * 2.9 + z * 3.3) * 0.1;
+  const smooth = (a, b, t) => { const k = Math.max(0, Math.min(1, (t - a) / (b - a))); return k * k * (3 - 2 * k); };
+  const baseZ = (z) => { const up = wy(z) - 1.25, k = smooth(-7, -1, z); return up * (1 - k) + BED * k; };
+  const STEP = 1.15;
+  const hgt = (x, z) => {
+    const s = Math.abs(x - cxz(z)) - hwz(z), b = baseZ(z);
+    if (s < 0) return b + 0.05 * nA(x * 2, z * 2) + 0.12 * smooth(-1.2, 0, s);
+    const riser = 2.6 * smooth(0, 3.4, s) + 0.06 * nA(x * 3.1 + 7, z * 2.3) * smooth(0.3, 1.2, s) * (1 - smooth(2.6, 3.4, s));
+    const raw = 8 * smooth(1.6, 46, s);
+    const t = raw / STEP, k = Math.floor(t), f = t - k;
+    let y = b + riser + (k + smooth(0.62, 0.95, f)) * STEP + 0.12 * nA(x * 0.6, z * 0.6) * smooth(1.5, 3, s);
+    /* the road approach: cut down to the slab and climbing gently away from it */
+    const rb = 1 - smooth(3.0, 5.5, Math.abs(z));
+    if (rb > 0 && s < 30) { const ry = SLAB_TOP - 0.04 + Math.max(0, s - 2.5) * 0.11; y = y * (1 - rb) + Math.min(y, ry) * rb; }
+    return y;
+  };
+  /* the valley head closes upstream: the channel itself rises out of the water there */
+  const hgtV = (x, z) => { let y = hgt(x, z); if (z < -150) y += (-z - 150) * 0.1 * (1 - smooth(-1, 6, Math.abs(x - cxz(z)) - hwz(z))); return y; };
+
+  /* ---- MATERIALS ------------------------------------------------------------------------------------------------ */
+  const grainTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    g.fillStyle = '#d9d2c4'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9000; i++) { const x = rng() * w, y = rng() * h, s = 1 + rng() * 5, k = rng();
+      g.fillStyle = k < 0.5 ? 'rgba(150,132,104,' + (0.15 + rng() * 0.25) + ')' : 'rgba(255,250,236,' + (0.12 + rng() * 0.2) + ')';
+      g.beginPath(); g.ellipse(x, y, s, s * (0.4 + rng() * 0.6), rng() * 3, 0, 6.3); g.fill(); }
+    for (let i = 0; i < 260; i++) { const x = rng() * w, y = rng() * h, s = 30 + rng() * 120;
+      const gr = g.createRadialGradient(x, y, 0, x, y, s); gr.addColorStop(0, 'rgba(120,108,90,' + (0.06 + rng() * 0.1) + ')'); gr.addColorStop(1, 'rgba(120,108,90,0)'); g.fillStyle = gr; g.fillRect(x - s, y - s, 2 * s, 2 * s); }
+  }, [1, 1]);
+  const groundM = new THREE.MeshStandardMaterial({ color: 0xffffff, map: grainTex, vertexColors: true, roughness: 0.9, metalness: 0 });
+  groundM.name = 'limestone-ledges'; groundM.userData.txSurface = 'concrete';
+
+  /* ---- THE GROUND: a near mesh fine enough for ledges, a far mesh for the valley -------------------------------- */
+  const cStone = new THREE.Color(0xf0dcb4), cStone2 = new THREE.Color(0xd9b98c), cWet = new THREE.Color(0x9c7e5a);
+  const cGrass = new THREE.Color(0x7fa03a), cGrass2 = new THREE.Color(0xa7b04a), cDry = new THREE.Color(0xd8b866), cDuff = new THREE.Color(0x4f6a2e);
+  const groundMesh = (x0, x1, z0, z1, nx, nz) => {
+    const geo = new THREE.PlaneGeometry(x1 - x0, z1 - z0, nx, nz); geo.rotateX(-Math.PI / 2); geo.translate((x0 + x1) / 2, 0, (z0 + z1) / 2);
+    const P = geo.attributes.position, uv = geo.attributes.uv;
+    for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i); P.setY(i, hgtV(x, z)); uv.setXY(i, x / 3.2, z / 3.2); }
+    geo.computeVertexNormals();
+    const Nn = geo.attributes.normal, C = new Float32Array(P.count * 3), t = new THREE.Color();
+    for (let i = 0; i < P.count; i++) {
+      const x = P.getX(i), y = P.getY(i), z = P.getZ(i), slope = 1 - Nn.getY(i), s = Math.abs(x - cxz(z)) - hwz(z);
+      const n = 0.5 + 0.5 * nA(x * 0.9 + 3, z * 0.9);
+      if (s < 0.4) { t.copy(cStone2).lerp(cWet, 0.55 + 0.3 * n); }                       /* the wet channel */
+      else if (slope > 0.35) { const bed = (y + 0.08 * nA(x * 0.7, z * 0.9)) / 0.46, bf = bed - Math.floor(bed), bi = Math.floor(bed), tooth = (Math.sin(x * 91.7 + z * 57.3 + y * 33.1) * 43758.5) % 1;
+        t.copy(cStone).lerp(cStone2, 0.25 + 0.35 * ((bi * 0.618) % 1)); t.lerp(new THREE.Color(0x7a6040), 0.45 * smooth(0.78, 0.95, bf)); t.multiplyScalar(0.94 + 0.12 * Math.abs(tooth)); }   /* a ledge riser, bedded stone */
+      else if (slope > 0.16) { t.copy(new THREE.Color(0x9a7442)).lerp(cDuff, n * 0.5); }   /* soil at the lip of a tread */
+      else { t.copy(cGrass).lerp(cGrass2, n); if (nA(x * 0.23, z * 0.31) > 0.45) t.lerp(cDry, 0.55); if (nA(x * 0.5 + 9, z * 0.5) < -0.55) t.lerp(cDuff, 0.6);
+        t.lerp(cStone, smooth(0.15, 0.35, slope) * 0.8); }
+      const rb = 1 - smooth(2.6, 3.4, Math.abs(z)); if (rb > 0 && s > 0.6 && s < 30) t.lerp(new THREE.Color(0xc9bfae), rb);   /* the road */
+      C[i * 3] = t.r; C[i * 3 + 1] = t.g; C[i * 3 + 2] = t.b;
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(C, 3));
+    const m = new THREE.Mesh(geo, groundM); m.receiveShadow = true; m.castShadow = true; m.userData.txBevel = false; m.userData.txGround = true; return m;
+  };
+  TXT.add(R, groundMesh(-46, 46, -44, 30, 460, 370));
+  TXT.add(R, groundMesh(-160, 160, -230, -44, 320, 186));
+
+  /* ---- THE CROSSING: the chassis slab, longer so it seats in the banks, its culverts carrying the creek ---------- */
+  const crossing = K.make('low_water_crossing', { culverts: 3, length: 16, width: 4.5 });
+  crossing.position.set(0, SLAB_Y, 0); TXT.add(R, crossing);
+  crossing.traverse(o => { if (o.isMesh && o.material) { const m = o.material.clone(); m.name = 'wet-concrete'; m.color = new THREE.Color(0xb39a76); m.map = grainTex; m.roughness = 0.5; m.userData.txSurface = 'concrete'; o.material = m; } });
+  /* the dark wet throat of each culvert, so the openings read through the curtain */
+  { const n = 3, L = 16, cw = 1.2, wall = (L - n * cw) / (n + 1), tt = CH.canvasTex(THREE, 64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#031c26'); gr.addColorStop(0.55, '#0a3a4a'); gr.addColorStop(1, '#1a6a78'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }),
+      dm = new THREE.MeshBasicMaterial({ map: tt }); dm.name = 'culvert-throat'; dm.userData.txSurface = false;
+    for (let i = 0; i < n; i++) { const x = -L / 2 + wall + i * (wall + cw) + cw / 2;
+      for (const zz of [1.2, -0.6]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(cw + 0.02, 1.5), dm); p.position.set(x, SLAB_Y + 0.2 + 0.75, zz); p.userData.txBevel = false; TXT.add(R, p); } } }
+
+  /* THE FACE OF THE CROSSING as concrete that has been in creeks for years: wet darkening under the overtopping sheet,
+   * drip staining, a silt line and a green algae band at the tail water, spalled edges and a lit chamfer on the curb. */
+  { const PX = 256, Y0 = SLAB_Y + 0.2, Hm = CURB_TOP - Y0, cw = 1.2, Wc = Math.round(16 * PX), Hc = Math.round(Hm * PX), yp = (yw) => (CURB_TOP - yw) * PX, xp = (xw) => (xw + 8) * PX, r = CH.rng(77);
+    const dt = CH.canvasTex(THREE, Wc, Hc, (g, w, h) => {
+      g.clearRect(0, 0, w, h);
+      const wg = g.createLinearGradient(0, 0, 0, h); wg.addColorStop(0, 'rgba(8,58,72,0.72)'); wg.addColorStop(0.35, 'rgba(8,62,74,0.58)'); wg.addColorStop(0.75, 'rgba(10,66,70,0.5)'); wg.addColorStop(1, 'rgba(30,40,30,0.4)'); g.fillStyle = wg; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 420; i++) { const x = r() * w, l = 20 + Math.pow(r(), 3) * h * 0.8, dark = r() < 0.75; g.strokeStyle = dark ? 'rgba(40,32,22,' + (0.03 + r() * 0.08) + ')' : 'rgba(236,226,206,' + (0.03 + r() * 0.06) + ')';
+        g.lineWidth = 2 + r() * 10; g.beginPath(); g.moveTo(x, yp(SLAB_TOP) + r() * 10); g.lineTo(x + (r() - 0.5) * 6, yp(SLAB_TOP) + l); g.stroke(); }
+      /* the silt line, then the algae band at the tail water */
+      g.fillStyle = 'rgba(122,94,58,0.45)'; for (let x = 0; x < w; x += 6) { const y = yp(DN + 0.3) + Math.sin(x * 0.05) * 3 + (r() - 0.5) * 4; g.fillRect(x, y, 6, 5 + r() * 4); }
+      for (let x = 0; x < w; x += 4) { const top = yp(DN + 0.14) + (r() - 0.5) * 10 + Math.sin(x * 0.02) * 6; const gr = g.createLinearGradient(0, top, 0, h); gr.addColorStop(0, 'rgba(70,96,36,0)'); gr.addColorStop(0.12, 'rgba(66,92,34,0.7)'); gr.addColorStop(1, 'rgba(40,62,30,0.75)'); g.fillStyle = gr; g.fillRect(x, top, 4, h - top); }
+      /* the curb: a lit chamfer and the shadowed joint below it */
+      g.fillStyle = 'rgba(255,244,216,0.85)'; g.fillRect(0, yp(CURB_TOP - 0.012), w, 6);
+      g.fillStyle = 'rgba(255,244,216,0.35)'; g.fillRect(0, yp(CURB_TOP - 0.012) + 6, w, 4);
+      g.fillStyle = 'rgba(22,20,14,0.55)'; g.fillRect(0, yp(SLAB_TOP) - 2, w, 4);
+      g.fillStyle = 'rgba(22,20,14,0.35)'; g.fillRect(0, yp(SLAB_Y + 1.5) - 3, w, 6);
+      /* spalls along the curb and at the pier corners: a dark broken pit with a pale fresh rim */
+      const spall = (cx, cy, rad) => { const n = 7 + Math.floor(r() * 4), pts = []; for (let k = 0; k < n; k++) { const a = k / n * 6.283, rr = rad * (0.5 + r() * 0.6); pts.push([cx + Math.cos(a) * rr * 1.6, cy + Math.sin(a) * rr]); }
+        g.fillStyle = 'rgba(214,198,170,0.7)'; g.beginPath(); pts.forEach((p, k) => k ? g.lineTo(p[0] + 2, p[1] + 2) : g.moveTo(p[0] + 2, p[1] + 2)); g.closePath(); g.fill();
+        g.fillStyle = 'rgba(52,42,30,0.7)'; g.beginPath(); pts.forEach((p, k) => k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill(); };
+      for (const jx of [-4.3, 0, 4.3]) for (const sd of [-1, 1]) for (let i = 0; i < 4; i++) spall(xp(jx + sd * (cw / 2 + 0.05)), yp(SLAB_Y + 0.4 + r() * 1.0), 5 + r() * 10);
+      /* the culvert openings stay clear */
+      for (const jx of [-4.3, 0, 4.3]) g.clearRect(xp(jx - cw / 2) + 2, yp(SLAB_Y + 1.5) + 2, cw * PX - 4, h);
+    });
+    const dm = new THREE.MeshStandardMaterial({ map: dt, transparent: true, depthWrite: false, roughness: 0.55, polygonOffset: true, polygonOffsetFactor: -2 }); dm.name = 'concrete-stain-decal'; dm.userData.txSurface = false;
+    const d = new THREE.Mesh(new THREE.PlaneGeometry(16, Hm), dm); d.position.set(0, Y0 + Hm / 2, 2.262); d.userData.txBevel = false; TXT.add(R, d);
+    /* the curb's chamfer, a real 45 degree bevel strip catching the sun */
+    const chm = new THREE.MeshStandardMaterial({ color: 0xe8d8b8, map: grainTex, roughness: 0.55 }); chm.name = 'concrete-chamfer';
+    const ch = new THREE.Mesh(new THREE.BoxGeometry(15.9, 0.05, 0.05), chm); ch.rotation.x = Math.PI / 4; ch.position.set(0, CURB_TOP - 0.018, 2.248); ch.userData.txBevel = false; TXT.add(R, ch); }
+
+  /* ---- THE WATER ------------------------------------------------------------------------------------------------- */
+  const rippleTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) { const x = rng() * w, y = rng() * h, l = 20 + rng() * 120, a = rng() < 0.5 ? 'rgba(255,255,255,' : 'rgba(0,0,0,';
+      g.strokeStyle = a + (0.05 + rng() * 0.12) + ')'; g.lineWidth = 2 + rng() * 6; g.beginPath(); g.moveTo(x - 8, y); g.quadraticCurveTo(x, y + l * 0.5, x + 6, y + l); g.stroke(); }
+  }, [1, 1]);
+  const waterM = new THREE.MeshPhysicalMaterial({ color: 0x1690c0, roughness: 0.07, metalness: 0, bumpMap: rippleTex, bumpScale: 1.4, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 0.62 });
+  waterM.name = 'creek-water'; waterM.userData.txSurface = false;
+  const waterSheet = (z0, z1, x0, x1, yAt, nz) => {
+    const geo = new THREE.PlaneGeometry(x1 - x0, z1 - z0, 160, nz); geo.rotateX(-Math.PI / 2); geo.translate((x0 + x1) / 2, 0, (z0 + z1) / 2);
+    const P = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < P.count; i++) { P.setY(i, yAt(P.getZ(i))); uv.setXY(i, P.getX(i) / 9, P.getZ(i) / 14); }
+    geo.computeVertexNormals(); const m = new THREE.Mesh(geo, waterM); m.receiveShadow = true; m.userData.txBevel = false; return m; };
+  { const up = waterSheet(-200, ZL + 0.02, -60, 60, (z) => wy(z) - (z > ZL - 0.4 ? (z - (ZL - 0.4)) * 0.05 : 0), 260);
+    const P = up.geometry.attributes.position, C = new Float32Array(P.count * 3), cMid = new THREE.Color(0x0a92d6), cBank = new THREE.Color(0x4f7d3a), cStoneR = new THREE.Color(0xb59a6a), cGlint = new THREE.Color(0x9fe6f6), t = new THREE.Color();
+    for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i), sEdge = hwz(z) - Math.abs(x - cxz(z));
+      t.copy(cMid);
+      t.lerp(cBank, 0.75 * (1 - smooth(0.4, 4.5, sEdge)));                        /* the green banks mirrored near each edge */
+      t.lerp(cStoneR, 0.35 * (1 - smooth(0, 1.4, sEdge)));                        /* the stone riser right at the waterline */
+      const cur = Math.sin(x * 1.7 + z * 0.35) * Math.sin(x * 0.6 - z * 0.9); t.lerp(cGlint, Math.max(0, cur) * 0.25 * smooth(-60, -2, z));
+      C[i * 3] = t.r; C[i * 3 + 1] = t.g; C[i * 3 + 2] = t.b; }
+    up.geometry.setAttribute('color', new THREE.BufferAttribute(C, 3));
+    const um = waterM.clone(); um.name = 'creek-water-pool'; um.color = new THREE.Color(0xffffff); um.vertexColors = true; um.roughness = 0.34; um.envMapIntensity = 0.08; um.clearcoat = 0.15; um.userData.txSurface = false; up.material = um; TXT.add(R, up);
+    /* flow streaks: the current lining up and converging as it accelerates to the lip */
+    const st = CH.canvasTex(THREE, 1024, 2048, (g, w, h) => { g.clearRect(0, 0, w, h); g.filter = 'blur(1.5px)'; const r = CH.rng(515);
+      for (let i = 0; i < 900; i++) { const x0 = r() * w, y0 = r() * h, l = 60 + r() * 380, k = y0 / h, a = (0.05 + 0.3 * k * k);
+        const xc = w / 2 + (x0 - w / 2) * (1 - 0.06 * k); g.strokeStyle = 'rgba(225,250,255,' + a.toFixed(3) + ')'; g.lineWidth = 1 + r() * 2.5 * (0.4 + k);
+        g.beginPath(); g.moveTo(xc, y0); g.bezierCurveTo(xc + (r() - 0.5) * 10, y0 + l * 0.3, xc + (r() - 0.5) * 10, y0 + l * 0.7, xc - (xc - w / 2) * 0.03, y0 + l); g.stroke(); } });
+    const sm = new THREE.MeshStandardMaterial({ map: st, transparent: true, depthWrite: false, roughness: 0.4 }); sm.name = 'water-flow-streaks'; sm.userData.txSurface = false;
+    const sp = new THREE.Mesh(new THREE.PlaneGeometry(14.4, 26), sm); sp.rotation.x = -Math.PI / 2; sp.position.set(0, UP + 0.004, ZL - 13); sp.renderOrder = 1; TXT.add(R, sp); }
+  { const geo = new THREE.PlaneGeometry(60, 40, 300, 240); geo.rotateX(-Math.PI / 2); geo.translate(0, 0, ZL + 0.6 + 20);
+    const P = geo.attributes.position, uv = geo.attributes.uv, C = new Float32Array(P.count * 3), deep = new THREE.Color(0x0e6f9a), lit = new THREE.Color(0x3fc4e8), t = new THREE.Color();
+    for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i), d = Math.max(0, z - ZL - RUN);
+      const a = 0.016 * Math.exp(-d / 6) + 0.004;
+      const ch = Math.sin(x * 2.3 + z * 1.1) * 0.5 + Math.sin(x * 4.7 - z * 2.9) * 0.3 + Math.sin(x * 9.1 + z * 6.3) * 0.2 + Math.sin(z * 3.7 - x * 0.6) * 0.4;
+      P.setY(i, DN + a * ch); uv.setXY(i, x / 9, z / 14);
+      t.copy(deep).lerp(lit, 0.22 + 0.4 * Math.exp(-d / 5)); C[i * 3] = t.r; C[i * 3 + 1] = t.g; C[i * 3 + 2] = t.b; }
+    geo.setAttribute('color', new THREE.BufferAttribute(C, 3)); geo.computeVertexNormals();
+    const tm = waterM.clone(); tm.name = 'creek-water-tail'; tm.color = new THREE.Color(0xffffff); tm.vertexColors = true; tm.roughness = 0.12; tm.envMapIntensity = 0.55; tm.userData.txSurface = false;
+    const m = new THREE.Mesh(geo, tm); m.receiveShadow = true; m.userData.txBevel = false; TXT.add(R, m); }
+
+  /* the nappe: a sheet off the lip, falling on a parabola to the pool, glassy at the top and aerated white at the foot */
+  const foamTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 1600; i++) { const x = rng() * w, y = rng() * h, l = 10 + rng() * 60; g.strokeStyle = 'rgba(150,200,215,' + (0.1 + rng() * 0.25) + ')'; g.lineWidth = 1 + rng() * 3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (rng() - 0.5) * 6, y + l); g.stroke(); }
+  }, [6, 1]);
+  const nappeM = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: foamTex, vertexColors: true, roughness: 0.32, metalness: 0, transparent: true, opacity: 1, clearcoat: 0.6, depthWrite: false, side: THREE.DoubleSide });
+  nappeM.name = 'whitewater'; nappeM.userData.txSurface = false;
+  const NX = 220, NT = 30, X0 = -7.2, X1 = 7.2;
+  const nappeAt = (x, t) => { const ruff = 0.05 * Math.sin(x * 3.1 + t * 7) + 0.03 * Math.sin(x * 9.7 - t * 13);
+    return [x, UP - 0.02 - DROP * t * t + ruff * t, ZL + RUN * t + ruff * 0.6 * t]; };
+  { const P = [], C = [], U = [], I = [], cTop = new THREE.Color(CH.COMAL_LIT), cFoam = new THREE.Color(0xffffff), tc = new THREE.Color();
+    for (let j = 0; j <= NT; j++) for (let i = 0; i <= NX; i++) { const t = j / NT, x = X0 + (X1 - X0) * i / NX, p = nappeAt(x, t); P.push(...p);
+      const wk = smooth(0.62, 0.95, t + 0.08 * Math.sin(x * 2.3) + 0.05 * Math.sin(x * 7.1)), lip = 0.6 * (1 - smooth(0.0, 0.05, t));
+      tc.copy(cTop).lerp(cFoam, Math.max(wk, lip)); const foot = smooth(0.72, 1.0, t + 0.05 * Math.sin(x * 3.7)); tc.copy(cTop).lerp(cFoam, Math.max(lip * 0.9, foot, 0.5 + 0.3 * Math.sin(x * 13.1 + t * 5) ** 2)); const st = Math.pow(Math.abs(Math.sin(x * 13.1 + t * 2)), 6); tc.copy(cTop).lerp(cFoam, Math.max(lip * 0.9, foot, st * 0.8)); C.push(tc.r, tc.g, tc.b, Math.max((0.22 + 0.45 * st - 0.1 * t) * (0.25 + 0.75 * smooth(0.04, 0.3, t)), 0.98 * Math.max(lip * 0.5, foot))); U.push(i / NX, t); }
+    for (let j = 0; j < NT; j++) for (let i = 0; i < NX; i++) { const a = j * (NX + 1) + i, b = a + 1, c = a + NX + 1, d = c + 1; I.push(a, c, b, b, c, d); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(C, 4));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); geo.setIndex(I); geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, nappeM); m.userData.txBevel = false; TXT.add(R, m); }
+
+  /* THE CURB FACE: real thickness at the lip, a lit concrete band over a darker wet band, so the overflow breaks at an edge */
+  { const litM = new THREE.MeshStandardMaterial({ color: 0xf0ddb6, map: grainTex, roughness: 0.5 }); litM.name = 'concrete-curb-lit';
+    const wetM = new THREE.MeshStandardMaterial({ color: 0x5e5644, map: grainTex, roughness: 0.3 }); wetM.name = 'concrete-curb-wet';
+    const a = TXT.roundedBox(15.9, 0.15, 0.07, 0.02, litM); a.position.set(0, CURB_TOP - 0.075, 2.255); TXT.add(R, a);
+    const b = new THREE.Mesh(new THREE.BoxGeometry(15.9, 0.22, 0.05), wetM); b.position.set(0, CURB_TOP - 0.15 - 0.11, 2.25); TXT.add(R, b); }
+  /* the curl over the curb: a thick rolled tongue of water across the whole lip, bright, with a hard specular edge */
+  { const cm = new THREE.MeshPhysicalMaterial({ color: 0xe8fbff, emissive: 0xbff2ff, emissiveIntensity: 0.12, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.02, transparent: true, opacity: 0.72 }); cm.name = 'water-curl'; cm.userData.txSurface = false;
+    const curl = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, X1 - X0, 32, 1, true, 0, Math.PI * 1.05), cm); curl.rotation.set(-0.25, 0, Math.PI / 2, 'YXZ');
+    curl.position.set(0, UP - 0.035, ZL + 0.02); curl.userData.txBevel = false; TXT.add(R, curl);
+    const hm = new THREE.MeshBasicMaterial({ color: 0xffffff }); hm.name = 'water-curl-highlight'; hm.userData.txSurface = false;
+    const hl = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, X1 - X0, 6), hm); hl.rotation.z = Math.PI / 2; hl.position.set(0, UP + 0.012, ZL + 0.06); hl.userData.txBevel = false; TXT.add(R, hl);
+    const NX2 = 120, NT2 = 16, P2 = [], I2 = [], C2 = [];
+    for (let j = 0; j <= NT2; j++) for (let i = 0; i <= NX2; i++) { const t = j / NT2, x = X0 + (X1 - X0) * i / NX2; P2.push(x, UP - 0.02 - DROP * t * t, ZL + 0.1 + RUN * t * 1.25); C2.push(0.85, 0.98, 1, (0.4 - 0.3 * t) * Math.pow(Math.abs(Math.sin(x * 9.3 + t * 4)), 5)); }
+    for (let j = 0; j < NT2; j++) for (let i = 0; i < NX2; i++) { const a = j * (NX2 + 1) + i, b = a + 1, c = a + NX2 + 1, d = c + 1; I2.push(a, c, b, b, c, d); }
+    const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', new THREE.Float32BufferAttribute(P2, 3)); g2.setAttribute('color', new THREE.Float32BufferAttribute(C2, 4)); g2.setIndex(I2); g2.computeVertexNormals();
+    const sm2 = new THREE.MeshPhysicalMaterial({ color: 0xffffff, vertexColors: true, transparent: true, depthWrite: false, roughness: 0.1, clearcoat: 1, side: THREE.DoubleSide }); sm2.name = 'whitewater-skin'; sm2.userData.txSurface = false;
+    const m2 = new THREE.Mesh(g2, sm2); m2.userData.txBevel = false; TXT.add(R, m2); }
+  /* the boil: churned white at the plunge line, thickest round the gauge post, thinning into streaks downstream */
+  const GX = 2.5, GZ = -3.6, GW = wy(GZ), GB = GW - 1.15;   /* the gauge stands in the pool above the crossing; GW is the moving surface there */
+  /* THE CULVERT FALLS: each box culvert jets the creek out of its mouth in a crowned sheet that arcs down to the pool,
+   * glassy teal where it leaves the mouth and aerated white where it lands. */
+  const JETS = [-4.3, 0, 4.3], JY0 = SLAB_Y + 1.12, JZ0 = 2.26, JRUN = 1.95, JZ1 = JZ0 + JRUN;
+  const jetAt = (cx, u, t) => { const w = 0.5 * (1 + 0.45 * t), wob = 0.02 * Math.sin(u * 9 + t * 11 + cx);
+    return [cx + u * w, JY0 - (JY0 - DN) * t * t + 0.06 * (1 - u * u) + wob * t, JZ0 + JRUN * t + wob]; };
+  { const JM = nappeM.clone(); JM.name = 'whitewater-jet'; JM.userData.txSurface = false;
+    for (const jx of JETS) { const NU = 40, NTT = 30, P = [], C = [], U = [], I = [], cT = new THREE.Color(CH.COMAL_LIT), cW = new THREE.Color(0xffffff), tc = new THREE.Color();
+      for (let j = 0; j <= NTT; j++) for (let i = 0; i <= NU; i++) { const t = j / NTT, u = i / NU * 2 - 1, p = jetAt(jx, u, t); P.push(...p);
+        const k = smooth(0.7, 1.0, t + 0.08 * Math.sin(u * 7 + jx)), st = Math.pow(Math.abs(Math.sin(u * 17 + jx + t * 3)), 8); tc.copy(cT).lerp(cW, Math.max(k, st * 0.85, 0.15 * Math.abs(u))); C.push(tc.r, tc.g, tc.b, Math.max(0.42 + 0.4 * st, 0.95 * k) * (1 - 0.35 * u * u)); U.push(i / NU, t); }
+      for (let j = 0; j < NTT; j++) for (let i = 0; i < NU; i++) { const a = j * (NU + 1) + i, b = a + 1, c = a + NU + 1, d = c + 1; I.push(a, c, b, b, c, d); }
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(C, 4)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); geo.setIndex(I); geo.computeVertexNormals();
+      const m = new THREE.Mesh(geo, JM); m.userData.txBevel = false; TXT.add(R, m); } }
+  /* the splash plume where each jet meets the pool: a thrown cone of white water and droplets */
+  { const pg = new THREE.SphereGeometry(1, 10, 6); { const P = pg.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), k = 1 + 0.3 * Math.sin(x * 4.7 + z * 3.1) * Math.cos(y * 5.3 + x * 1.9); P.setXYZ(i, x * k, y * k, z * k); } pg.computeVertexNormals(); } const pmM = new THREE.MeshStandardMaterial({ color: 0xf6fdff, roughness: 0.55, transparent: true, opacity: 0.4, depthWrite: false }); pmM.name = 'whitewater-plume'; pmM.userData.txSurface = false;
+    const items = [], r = CH.rng(4242);
+    for (const jx of JETS) { for (let i = 0; i < 420; i++) { const a = r() * 6.283, rr = Math.pow(r(), 0.7) * 0.75, hgt = (0.55 * (1 - rr / 0.8) + 0.06) * Math.pow(r(), 0.9), sc = 0.01 + r() * 0.022 * (1 - hgt);
+        items.push([jx + Math.cos(a) * rr * 1.1, DN + hgt, JZ1 - 0.1 + Math.sin(a) * rr * 0.7, sc]); }
+      for (let i = 0; i < 60; i++) { const a = r() * 6.283, rr = 0.3 + r() * 0.9; items.push([jx + Math.cos(a) * rr, DN + 0.2 + r() * 0.7, JZ1 + Math.sin(a) * rr * 0.6, 0.008 + r() * 0.015]); } }
+    const im = new THREE.InstancedMesh(pg, pmM, items.length), M4 = new THREE.Matrix4(); items.forEach((it, i) => { M4.compose(new THREE.Vector3(it[0], it[1], it[2]), new THREE.Quaternion(), new THREE.Vector3(it[3] * 0.7, it[3] * 0.7, it[3] * (5 + 4 * ((i * 0.618) % 1)))); M4.multiply(new THREE.Matrix4().makeRotationX(0.55 + 0.4 * ((i * 0.37) % 1))); im.setMatrixAt(i, M4); });
+    im.userData.txBevel = false; TXT.add(R, im); }
+  const boilM = new THREE.MeshStandardMaterial({ color: 0xf8fdff, roughness: 0.75, metalness: 0 }); boilM.name = 'whitewater-boil'; boilM.userData.txSurface = false;
+  { const geo = new THREE.SphereGeometry(1, 16, 12); { const P = geo.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), k = 1 + 0.22 * Math.sin(x * 5.1 + z * 3.7) * Math.cos(y * 4.3 + x * 2.2) + 0.1 * Math.sin(z * 11 + y * 9); P.setXYZ(i, x * k, y * k, z * k); } geo.computeVertexNormals(); }
+    const items = [];
+    for (let i = 0; i < 3200; i++) { const jx = JETS[Math.floor(rng() * 3)], x = jx + (rng() - 0.5) * 2.0 * (0.6 + rng()), z = JZ1 - 0.25 + Math.pow(rng(), 2.6) * 0.75, s = 0.03 + Math.pow(rng(), 2) * 0.14 * (1 - (z - JZ1) / 1.9);
+      items.push([x, DN + s * 0.18, z, s]); }
+    const keep = (x, z) => (Math.sin(x * 1.3 + 0.7) + 0.6 * Math.sin(x * 3.1 + z * 2.3) + 0.35 * Math.sin(x * 7.7 - z * 5.1)) > -0.1;
+    for (let i = 0; i < 2400; i++) { const x = X0 + rng() * (X1 - X0), z = ZL + RUN - 0.08 + Math.pow(rng(), 2) * 0.9, sc = 0.025 + Math.pow(rng(), 2) * 0.1 * (1 - (z - ZL - RUN) / 1.0); if (keep(x, z)) items.push([x, DN + sc * 0.2, z, sc]); }
+    for (let i = 0; i < 90; i++) { const x = X0 + rng() * (X1 - X0), t = rng() * 0.08, p = nappeAt(x, t), sc = 0.012 + rng() * 0.03; items.push([x, p[1] + 0.02, p[2] + 0.03, sc]); }
+    for (let i = 0; i < 160; i++) { const a = Math.PI + (rng() - 0.5) * 2.6, r = 0.16 + rng() * 0.1, s = 0.02 + rng() * 0.05; items.push([GX + Math.sin(a) * r, GW + 0.02 + s * 0.3, GZ + Math.cos(a) * r * 0.9, s]); }
+    for (let i = 0; i < 0; i++) { const a = rng() * 6.283, r = 0.1 + rng() * 0.45, s = 0.06 + rng() * 0.16; items.push([GX + Math.cos(a) * r, DN + s * 0.3, GZ + Math.sin(a) * r * 0.8, s]); }
+    for (let i = 0; i < 70; i++) { const d = rng() * 2.4, side = rng() < 0.5 ? -1 : 1, s = 0.04 + rng() * 0.1 * (1 - d / 2.6); items.push([GX + side * (0.12 + d * 0.32) + (rng() - 0.5) * 0.1, GW + s * 0.2, GZ + 0.2 + d, s]); }
+    const im = new THREE.InstancedMesh(geo, boilM, items.length), M4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+    items.forEach((it, i) => { e.set((rng() - 0.5) * 0.3, rng() * 3, (rng() - 0.5) * 0.3); q.setFromEuler(e); M4.compose(new THREE.Vector3(it[0], it[1], it[2]), q, new THREE.Vector3(it[3] * 1.25, it[3] * 0.62, it[3] * (0.9 + 0.4 * ((i * 0.618) % 1)))); im.setMatrixAt(i, M4); });
+    im.castShadow = false; im.receiveShadow = true; im.userData.txBevel = false; TXT.add(R, im); }
+  /* a soft aerated pad under each fall so the blobs read as one churn */
+  { const bt = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.75)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 900; i++) { const x = rng() * w, y = rng() * h, d = Math.hypot(x - w / 2, y - h / 2) / (w / 2); g.fillStyle = 'rgba(0,0,0,' + (0.25 + 0.6 * d) + ')'; g.beginPath(); g.ellipse(x, y, 1.5 + rng() * 5 * (0.4 + d), 1 + rng() * 3 * (0.4 + d), rng() * 3, 0, 6.3); g.fill(); } g.globalCompositeOperation = 'source-over'; });
+    const bm = new THREE.MeshStandardMaterial({ map: bt, transparent: true, depthWrite: false, roughness: 0.7 }); bm.name = 'foam-band'; bm.userData.txSurface = false;
+    for (const jx of JETS) { const p = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.8), bm); p.rotation.x = -Math.PI / 2; p.position.set(jx, DN + 0.035, JZ1 + 0.5); TXT.add(R, p); } }
+  /* a few irregular foam patches drifting on the tail water, noise edged, never discs */
+  { const pt = CH.canvasTex(THREE, 512, 512, (g, w, h) => { g.clearRect(0, 0, w, h); const r = CH.rng(808), im = g.createImageData(w, h), d = im.data;
+      const nz = (x, y) => Math.sin(x * 0.031 + 1.3) * Math.sin(y * 0.027 + 0.4) + 0.5 * Math.sin(x * 0.083 - y * 0.061) + 0.25 * Math.sin(x * 0.19 + y * 0.23) + 0.12 * Math.sin(x * 0.47 - y * 0.41);
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const dx = (x - w / 2) / (w / 2), dy = (y - h / 2) / (h / 2), rr = Math.hypot(dx, dy), v = nz(x, y) + 0.9 - rr * 1.6, a = Math.max(0, Math.min(1, v * 2.2)) * (0.6 + 0.4 * (0.5 + 0.5 * Math.sin(x * 0.11 + y * 0.07) * Math.sin(y * 0.13 - x * 0.05)));
+        const i = (y * w + x) * 4; d[i] = 245; d[i + 1] = 252; d[i + 2] = 255; d[i + 3] = Math.round(a * 200); }
+      g.putImageData(im, 0, 0); });
+    const pm = new THREE.MeshStandardMaterial({ map: pt, transparent: true, depthWrite: false, roughness: 0.7 }); pm.name = 'foam-patch'; pm.userData.txSurface = false; window.__foamPatchM = pm;
+    for (const [x, z, sx, sz, rot] of [[0.8, 6.4, 2.6, 1.4, 0.3], [5.4, 6.9, 2.0, 1.1, -0.4]]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(sx, sz), pm); p.rotation.set(-Math.PI / 2, 0, rot); p.position.set(x, DN + 0.03, z); TXT.add(R, p); } }
+  /* foam streaks on the tail water, laid as an alpha sheet just over the pool */
+  { const st = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { g.clearRect(0, 0, w, h); g.filter = 'blur(3px)';
+      for (let i = 0; i < 2200; i++) { const x = rng() * w, y0 = Math.pow(rng(), 1.8) * h, l = 40 + rng() * 260, a = 0.08 + 0.4 * Math.pow(1 - y0 / h, 1.5);
+        g.strokeStyle = 'rgba(255,255,255,' + a.toFixed(3) + ')'; g.lineWidth = 1.5 + rng() * 4 * (1 - y0 / h); g.beginPath(); g.moveTo(x, y0); g.bezierCurveTo(x + (rng() - 0.5) * 8, y0 + l * 0.3, x + (rng() - 0.5) * 8, y0 + l * 0.7, x + (rng() - 0.5) * 12, y0 + l); g.stroke(); } });
+    const fm = new THREE.MeshStandardMaterial({ map: st, transparent: true, depthWrite: false, roughness: 0.8 }); fm.name = 'foam-streaks'; fm.userData.txSurface = false;
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(16, 14), fm); p.rotation.x = -Math.PI / 2; p.position.set(0, DN + 0.012, ZL + RUN + 7); TXT.add(R, p); }
+
+  /* ---- WET LIMESTONE in the current: broken, stepped Glen Rose ledge rock, each a stack of displaced slabs with fractured
+   * tops, a wet darker lower third, a foam collar on its upstream face and a teal contact shadow where it meets the water. */
+  const ROCKS = [[-0.9, 9.3, 2.3, 0.35, 31], [1.35, 10.1, 0.62, 1.4, 32], [4.7, 8.5, 1.05, 2.3, 33]];
+  { const rockM = new THREE.MeshStandardMaterial({ color: 0xffffff, map: grainTex, vertexColors: true, roughness: 0.62 }); rockM.name = 'limestone-ledge-rock'; rockM.userData.txSurface = 'concrete';
+    const hsh = (x, y, z) => Math.sin(x * 12.9898 + y * 78.233 + z * 37.719) * 43758.5453 % 1;
+    const nz = (x, z, s) => Math.sin(x * 2.1 * s + z * 1.3 * s) * 0.5 + Math.sin(x * 5.3 * s - z * 4.1 * s + 1.7) * 0.3 + Math.sin(x * 11.7 * s + z * 9.9 * s) * 0.2;
+    const cWetR = new THREE.Color(0x6e5638), cDryR = new THREE.Color(0xe8cc9a), cDry2 = new THREE.Color(0xc9a472), cCrev = new THREE.Color(0x8a6d48), tc = new THREE.Color();
+    const shade = new THREE.CanvasTexture((() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 10, 64, 64, 64);
+      gr.addColorStop(0, 'rgba(6,58,78,0.7)'); gr.addColorStop(0.6, 'rgba(10,70,92,0.35)'); gr.addColorStop(1, 'rgba(10,70,92,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return c; })());
+    const shM = new THREE.MeshBasicMaterial({ map: shade, transparent: true, depthWrite: false }); shM.name = 'rock-contact'; shM.userData.txSurface = false;
+    for (const [rx, rz, size, ry, seed] of ROCKS) {
+      const r = CH.rng(seed), g = new THREE.Group(); let yb = DN - 0.38; const nL = size > 1.5 ? 4 : 3;
+      for (let li = 0; li < nL; li++) {
+        const Wl = size * (1 - 0.17 * li) * (0.9 + r() * 0.2), Dl = size * 0.62 * (1 - 0.15 * li) * (0.9 + r() * 0.2), th = (0.2 + r() * 0.12) * Math.min(1.25, 0.6 + size * 0.3);
+        const ox = (r() - 0.5) * size * 0.22, oz = (r() - 0.5) * size * 0.16, sd = seed * 7 + li * 3;
+        const geo = new THREE.BoxGeometry(1, 1, 1, 30, 4, 22), P = geo.attributes.position;
+        for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i);
+          const ang = Math.atan2(z, x), rad = 1 + 0.16 * Math.sin(ang * 3 + sd) + 0.08 * Math.sin(ang * 7 + sd * 2) + 0.04 * Math.sin(ang * 17 + sd);
+          const corner = 1 - 0.3 * Math.pow(Math.abs(x * z) * 4, 1.2);
+          let X = x * Wl * rad * corner, Z = z * Dl * rad * corner;
+          const top = y > 0.49, bot = y < -0.49;
+          let Y = (y + 0.5) * th;
+          if (top) { Y += 0.035 * nz(X + sd, Z, 1.6) + (nz(X * 0.7 + sd, Z * 0.7, 1) > 0.55 ? -0.06 : 0) + 0.012 * nz(X, Z + sd, 6); }
+          const sideJ = 0.025 * nz(X * 3 + sd, Y * 9 + Z * 3, 1.5); if (!top && !bot) { X += sideJ * Math.cos(ang); Z += sideJ * Math.sin(ang); Y += 0.015 * nz(X * 4, Z * 4 + sd, 1); }
+          P.setXYZ(i, X, Y, Z); }
+        geo.computeVertexNormals();
+        const N = geo.attributes.normal, C = new Float32Array(P.count * 3);
+        for (let i = 0; i < P.count; i++) { const wy0 = yb + P.getY(i), up = N.getY(i), n = 0.5 + 0.5 * nz(P.getX(i) + sd, P.getZ(i), 3);
+          tc.copy(cDryR).lerp(cDry2, n * 0.8); if (up < 0.5) tc.lerp(cCrev, 0.25 + 0.35 * (1 - n));
+          const wet = 1 - smooth(DN + 0.06, DN + 0.26 + 0.05 * n, wy0); tc.lerp(cWetR, wet * 0.85);
+          C[i * 3] = tc.r; C[i * 3 + 1] = tc.g; C[i * 3 + 2] = tc.b; }
+        geo.setAttribute('color', new THREE.BufferAttribute(C, 3));
+        const m = new THREE.Mesh(geo, rockM); m.position.set(ox, yb, oz); m.rotation.y = (r() - 0.5) * 0.5; m.castShadow = m.receiveShadow = true; m.userData.txBevel = false; g.add(m);
+        yb += th * 0.88;
+      }
+      g.position.set(rx, 0, rz); g.rotation.y = ry; TXT.add(R, g);
+      const sh = new THREE.Mesh(new THREE.PlaneGeometry(size * 2.9, size * 2.1), shM); sh.rotation.x = -Math.PI / 2; sh.rotation.z = ry; sh.position.set(rx + 0.15, DN + 0.045, rz + 0.1); sh.renderOrder = 1; TXT.add(R, sh);
+    }
+    /* the foam collar: the current piles white on each rock's upstream face and peels off its flanks */
+    { const bg = new THREE.SphereGeometry(1, 12, 8), items = [];
+      for (const [x, z, w] of ROCKS) { const n = Math.round(80 + w * 90); for (let i = 0; i < n; i++) { const a = Math.PI + (rng() - 0.5) * 3.0, rr = w * (0.98 + rng() * 0.22), sc = 0.02 + rng() * 0.06 * Math.min(1.4, w);
+          items.push([x + Math.sin(a) * rr * 1.0, DN + sc * 0.25, z + Math.cos(a) * rr * 0.64, sc]); }
+        /* no trailing disc chains: the flank foam is a noisy patch laid on the water below */ }
+      for (const [x, z, w] of ROCKS) { const p = new THREE.Mesh(new THREE.PlaneGeometry(w * 2.4, w * 1.1), window.__foamPatchM); p.rotation.x = -Math.PI / 2; p.position.set(x, DN + 0.03, z - w * 0.5); TXT.add(R, p); } } }
+
+  /* ---- THE GAUGE: the chassis post, taller and standing in the boil below the crossing --------------------------- */
+  const gauge = K.make('depth_gauge', { height: 3.0, bands: 15 });
+  gauge.position.set(GX, GB, GZ); gauge.rotation.y = -0.2; gauge.scale.set(1.7, 1, 1.7); TXT.add(R, gauge);
+  /* the board's tick bands built as navy enamel bars on its face, bold enough to read at feed size, no numerals */
+  { let board = null; gauge.traverse(o => { if (o.isMesh && o.material && o.material.name === 'hz-gauge') board = o; });
+    if (!board) throw new Error('the gauge board was not found');
+    const wm = board.material.clone(); wm.map = null; wm.color = new THREE.Color(0xf7f5ef); wm.name = 'gauge-enamel'; wm.userData.txSurface = 'paint'; board.material = wm;
+    const nm = new THREE.MeshStandardMaterial({ color: 0x1d3b8e, roughness: 0.3 }); nm.name = 'gauge-enamel-navy'; nm.userData.txSurface = 'paint';
+    const H = 3.0, nb = 15, y0 = 0.4;
+    for (let i = 1; i < nb; i++) { const w = i % 2 ? 0.075 : 0.15, bar = new THREE.Mesh(new THREE.BoxGeometry(w, 0.035, 0.006), nm); bar.userData.txBevel = false;
+      bar.position.set(-0.075 + w / 2, y0 + i * H / nb, 0.064); gauge.add(bar); }
+    const spine = new THREE.Mesh(new THREE.BoxGeometry(0.012, H, 0.006), nm); spine.position.set(-0.069, y0 + H / 2, 0.064); spine.userData.txBevel = false; gauge.add(spine); }
+  /* the waterline where the moving surface meets the gauge: a wet dark band and a white bow wave curling round its upstream face */
+  { const wl = new THREE.MeshStandardMaterial({ color: 0x3a4a3a, roughness: 0.3 }); wl.name = 'gauge-wet-line'; wl.userData.txSurface = false;
+    const band = new THREE.Mesh(new THREE.BoxGeometry(0.15 + 0.012, 0.11, 0.03), wl); band.position.set(0, GW - GB + 0.035, 0.05); band.userData.txBevel = false; gauge.add(band);
+    const bwM = new THREE.MeshStandardMaterial({ color: 0xf6fcff, roughness: 0.6 }); bwM.name = 'whitewater-bow'; bwM.userData.txSurface = false;
+    const bow = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.035, 10, 32, Math.PI * 1.15), bwM); bow.rotation.set(-Math.PI / 2, 0, Math.PI * 0.92 - 0.2); bow.scale.set(1, 1, 0.55);
+    bow.position.set(GX, GW + 0.02, GZ - 0.02); bow.userData.txBevel = false; TXT.add(R, bow); }
+  { const wkM = new THREE.MeshBasicMaterial({ color: 0xeefcff, transparent: true, opacity: 0.75, depthWrite: false }); wkM.name = 'foam-wake'; wkM.userData.txSurface = false;
+    for (const sd of [-1, 1]) for (let k = 0; k < 3; k++) { const pts = []; for (let i = 0; i <= 20; i++) { const d = i / 20 * (3.2 - k * 0.6); pts.push(new THREE.Vector3(GX + sd * (0.14 + d * (0.33 + k * 0.05)) + 0.03 * Math.sin(d * 5 + k), wy(GZ + 0.1 + d) + 0.012, GZ + 0.1 + d)); }
+      const tm = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.018 - k * 0.004, 5, false), wkM); tm.userData.txBevel = false; TXT.add(R, tm); } }
+  /* a galvanized cap and two U bolts so the board is fixed to the post, not floating on it */
+  { const gm = new THREE.MeshStandardMaterial({ color: CH.GALV, metalness: 0.9, roughness: 0.35 }); gm.name = 'galv-steel';
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.05, 0.05, 20), gm); cap.position.set(0, 0.25 + 3.5 + 0.02, 0); gauge.add(cap);
+    [0.9, 2.9].forEach(y => { const b = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.009, 8, 20, Math.PI), gm); b.position.set(0, y, -0.02); b.rotation.set(Math.PI / 2, 0, 0); gauge.add(b); }); }
+
+  /* ---- CAMERA first, so no tree is planted where it would rise behind the type ------------------------------------ */
+  const camFrom = new THREE.Vector3(1.9, 3.7, 20.5);
+  TXT.frame(R, { fov: 36, from: [camFrom.x, camFrom.y, camFrom.z], look: [1.0, 4.9, -20] });
+  const clearOfType = (x, y, z, h, sp) => { const q = CH.project(THREE, R, [x, y + h, z]), q2 = CH.project(THREE, R, [x + sp / 2, y + h, z]);
+    return !(q[1] < typeFoot + 40 && q[0] - Math.abs(q2[0] - q[0]) < 860); };
+  /* ---- TREES on the ledges: live oak mottes and Ashe juniper, the kit's own models, seated on the ground ----------- */
+  const seat = (t, x, z, ry) => { t.position.set(x, hgtV(x, z) - 0.08, z); t.rotation.y = ry || 0; TXT.add(R, t); return t; };
+  let nTrees = 0;
+  for (const [x, z, h, sp, sd, ry] of [[17, -16, 9, 16, 7, 1.9], [26, -48, 10, 18, 13, 0.2], [-30, -78, 9, 15, 11, 2.6]]) {
+    if (!clearOfType(x, hgtV(x, z), z, h, sp)) continue; seat(K.make('live_oak', { height: h, spread: sp, seed: sd }), x, z, ry); nTrees++; }
+  { let n = 0, tries = 0; while (n < 44 && tries < 6000) { tries++;
+      const z = -10 - rng() * 170, x = cxz(z) + (rng() < 0.5 ? -1 : 1) * (hwz(z) + 4 + rng() * 40), s = Math.abs(x - cxz(z)) - hwz(z);
+      if (s < 4 || Math.abs(x) > 150) continue; const h = 4 + rng() * 3;
+      if (!clearOfType(x, hgtV(x, z), z, h, h * 0.8)) continue;
+      seat(K.make('ashe_juniper', { height: h, spread: h * 0.8, seed: 40 + n }), x, z, rng() * 6); n++; nTrees++; } }
+  { let n = 0, tries = 0; while (n < 10 && tries < 3000) { tries++;
+      const z = -60 - rng() * 150, x = cxz(z) + (rng() < 0.5 ? -1 : 1) * (hwz(z) + 8 + rng() * 60); if (Math.abs(x) > 150) continue; const h = 8 + rng() * 3, sp = 14 + rng() * 6;
+      if (!clearOfType(x, hgtV(x, z), z, h, sp)) continue;
+      seat(K.make('live_oak', { height: h, spread: sp, seed: 90 + n }), x, z, rng() * 6); n++; nTrees++; } }
+  if (nTrees < 12) throw new Error('only ' + nTrees + ' trees stand on the banks');
+
+  /* the far Hill Country beyond the valley head */
+  const hills = K.make('hill_country_terrain', { size: 1400, relief: 70, trees: 1, season: 'spring', ground: 0x7fa03a, budget: 260000, seed: 4 });
+  hills.position.set(0, 4, -900); TXT.add(R, hills);
+
+  /* ---- THE ROUTE: exactly one lime line riding the water, from the foam at the gauge's foot, up the face of the falling
+   * sheet in one clean curve, over the lip, and upstream into the bend between the hills. A faint glow lies on the water
+   * under it, the line's own reflection, as a child of the one route. --------------------------------------------- */
+  const XR = 0.25, routePts = [];
+  const XR2 = 1.25;
+  routePts.push([XR2, UP + 0.01, ZL - 0.35], [XR2 + 0.15, UP + 0.01, ZL - 1.2], [GX - 0.55, wy(GZ + 1.2) + 0.01, GZ + 1.2], [GX - 0.6, wy(GZ) + 0.01, GZ], [GX - 0.9, wy(GZ - 1.5) + 0.01, GZ - 1.5]);
+  for (let z = GZ - 3; z > -150; z -= (z > -20 ? 1.2 : 3)) { const off = 1.4 * Math.sin(z * 0.05) - 0.6, k = smooth(-2, -45, z); routePts.push([(GX - 1.2) * (1 - k) + (cxz(z) + off) * k, wy(z) + 0.012, z]); }
+  for (let z = -153; z > -215; z -= 3) { const x = cxz(z) - 0.6; routePts.push([x, hgtV(x, z) + 0.12, z]); }
+  const curve = new THREE.CatmullRomCurve3(routePts.map(p => new THREE.Vector3(...p)), false, 'centripetal');
+  const routeM = CH.limeMat(K).clone(); routeM.name = 'hz-lime-route'; routeM.emissiveIntensity = 1.2; routeM.userData.txSurface = false;
+  const route = (() => { const NS = 2400, RAD = 12, P = [], I = [], frames = curve.computeFrenetFrames(NS, false), H = [], HI = [];
+    for (let i = 0; i <= NS; i++) { const p = curve.getPointAt(i / NS), d = p.distanceTo(camFrom), r = Math.max(0.04, 0.0023 * d), n = frames.normals[i], b = frames.binormals[i];
+      for (let j = 0; j < RAD; j++) { const a = j / RAD * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); P.push(p.x + r * (c * n.x + s * b.x), p.y + r * (c * n.y + s * b.y) + r * 0.15, p.z + r * (c * n.z + s * b.z)); }
+      /* the glow ribbon, flat on the water, only where the line lies on a level surface */
+      const t = curve.getTangentAt(i / NS), side = new THREE.Vector3(-t.z, 0, t.x).normalize(), onW = Math.abs(t.y) < 0.08 ? 1 : 0, hw = r * 3.2;
+      H.push(p.x - side.x * hw, p.y - r * 0.6, p.z - side.z * hw, p.x + side.x * hw, p.y - r * 0.6, p.z + side.z * hw); HI.push(onW); }
+    for (let i = 0; i < NS; i++) for (let j = 0; j < RAD; j++) { const a = i * RAD + j, b2 = i * RAD + (j + 1) % RAD; I.push(a, a + RAD, b2, b2, a + RAD, b2 + RAD); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setIndex(I); geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, routeM); m.userData.txBevel = false; m.userData.limeRoute = true; m.castShadow = false;
+    const gi = []; for (let i = 0; i < NS; i++) if (HI[i] && HI[i + 1]) { const a = i * 2; gi.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+    const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(H, 3)); gg.setIndex(gi);
+    const gm = new THREE.MeshBasicMaterial({ color: 0xa3e635, transparent: true, opacity: 0.34, depthWrite: false, blending: THREE.AdditiveBlending }); gm.name = 'route-glow'; gm.userData.txSurface = false;
+    const glow = new THREE.Mesh(gg, gm); glow.userData.txBevel = false; glow.renderOrder = 2; m.add(glow);
+    return m; })();
+  TXT.add(R, route);
+  { let n = 0; R.scene.traverse(o => { if (o.userData && o.userData.limeRoute) n++; }); if (n !== 1) throw new Error('frame 1 must draw exactly one lime route, it draws ' + n); }
+
+  /* ---- CAMERA, SKY, LIGHT --------------------------------------------------------------------------------------- */
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2win, { clouds: 0.14, zenith: 0x003cc4, horizon: 0x2ab0f4, haze: 0x6fd0ff }));
+  const spec = CH.rigSpec(W, 46, 4096); spec.key = Object.assign({}, spec.key, { radius: 1.2 });
+  TXT.deckRig(R, spec, CH.rigOpts([0, 1, -4], { distance: 90, shadowFar: 220, normalBias: 0.01 }));
+  CH.unacne(R, 0.01);
+  { const skip = [route]; R.scene.traverse(o => { if (o.isMesh && o.material && !Array.isArray(o.material) && /water|foam|whitewater|glow|throat|contact/.test(o.material.name || '')) skip.push(o); });
+    TXT.weather(R, { grime: 0.15, height: 0.5, mottle: 0.12, skip }); }
+
+  const cx = CH.develop(await TXT.snapshot(R, {}), gl);
+
+  /* the crossing and its break own the lower frame */
+  { const rc = CH.rectOf(THREE, R, crossing, 0); const w = Math.min(1080, rc[0] + rc[2]) - Math.max(0, rc[0]); if (w < 700) throw new Error('the crossing spans only ' + Math.round(w) + ' px'); }
+
+  CH.seat(cx, { a: 0.4, fade: 260, box: { x: 60, y: 100, w: 1010, h: Math.round(typeFoot - 100 + 90) } });
+  CH.seat(cx, { sel: '.count', a: 0.5, fade: 90 });
+  ['.src', '.tx-site'].forEach(sel => CH.seat(cx, { sel, a: 0.52, fade: 90 }));
+  TXLOOK.footWash(cx, { a: 0.54, height: 220 });
+  CH.seat(cx, { sel: '.kick', a: 0.5, fade: 90 });   /* contrast floor 4.5, panel_ready */
+  CH.seat(cx, { sel: '.dek', a: 0.3, fade: 50 });   /* tight seat under the dek, contrast floor 4.5 */
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

@@ -11,7 +11,7 @@ Texas Tech University said on November 13th, 2026 that its Whitacre College of E
 - Public access: Write to the decider
 - Take part: https://www.ttu.edu/now/posts/2026/11/texas-tech-receives-19-million-grant-to-further-semiconductor-innovation.php
 
-- Last checked: 2026-11-26
+- Last checked: 2026-11-29
 
 ## Dates
 
@@ -26,6 +26,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-20 · The chip fund's award to Texas Tech still stands as announced.
 - 2026-11-24 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-26 · Checked and unchanged. The decision still stands as decided.
+- 2026-11-29 · The chip fund award to Texas Tech for the Lubbock computing cluster still stands as announced.
 
 ## Evidence
 

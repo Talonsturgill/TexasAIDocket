@@ -287,7 +287,8 @@
         "2026-10-08",
         "2026-10-30",
         "2026-11-13",
-        "2026-11-24"
+        "2026-11-24",
+        "2026-11-29"
       ],
       "contradicted": []
     },
@@ -679,7 +680,8 @@
         "2026-11-16",
         "2026-11-20",
         "2026-11-22",
-        "2026-11-25"
+        "2026-11-25",
+        "2026-11-29"
       ],
       "contradicted": []
     },
@@ -2024,6 +2026,22 @@
       "learned": "2026-11-27",
       "instinct": "Before planning a true-scale comparison, compute the row's width against its tallest item at the frame's aspect, because physics fixes how large the subject can be and no camera can change it.",
       "evidence": "2026-11-27 no. 89 frame 5, six true-scale letter reams needed about 1.6 m of width for a 0.43 m stack, nine art director readings asked for a size no camera could give, and only cutting to the two years the dek named solved it",
+      "confirmed": [],
+      "contradicted": []
+    },
+    {
+      "id": "mipmap-every-painted-map",
+      "learned": "2026-11-29",
+      "instinct": "Generate mipmaps and anisotropic filtering for every canvas map a slide paints, and check the surface at full size, because a fine procedural finish without them aliases into moire that every judge reads as a defect.",
+      "evidence": "No. 90 frame 5, a copper map of 46 swirls and 520 scratches read as concentric moire rings to all three judges in round 2; the same finish mipmapped at a third of the frequency read as machining.",
+      "confirmed": [],
+      "contradicted": []
+    },
+    {
+      "id": "measure-detail-on-the-gates-rect",
+      "learned": "2026-11-29",
+      "instinct": "Measure an artist's detail fix with layout_check on the deck render, never with a hand-picked rect, because a private measurement can pass while the gate's own rect fails.",
+      "evidence": "No. 90 frame 5, the artist measured 0.32 detail on a rect of its own choosing in round 3, and layout_check read 0.17 on the dossier rect, costing another repair.",
       "confirmed": [],
       "contradicted": []
     }

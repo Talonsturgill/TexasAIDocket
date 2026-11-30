@@ -11,7 +11,7 @@ Plano's City Council carried a citywide AI purchase on the consent agenda of its
 - Public access: Write to the decider
 - Take part: https://webapi.legistar.com/v1/plano/matters/1967
 
-- Last checked: 2026-11-26
+- Last checked: 2026-11-29
 
 ## Dates
 
@@ -32,6 +32,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-20 · Plano's approval to buy ChatGPT Enterprise still reads as the council passed it.
 - 2026-11-24 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-26 · Checked and unchanged. The decision still stands as decided.
+- 2026-11-29 · Plano's purchase authority for ChatGPT Enterprise and the Darwin AI platform still stands as approved.
 
 ## Evidence
 
