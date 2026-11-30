@@ -42,6 +42,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-17 · The developer's filing on what the Batch Zero list did to its Texas projects is still on file as quoted.
 - 2026-11-20 · The developer's account to shareholders of where it sits on the Batch Zero list still reads the same.
 - 2026-11-25 · Checked and unchanged. The decision still stands as decided.
+- 2026-11-28 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · The developer's account to shareholders of what the Batch Zero list did to its Texas projects still reads as filed.
 
 ## Evidence

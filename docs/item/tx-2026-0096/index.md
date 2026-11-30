@@ -56,6 +56,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked again. The Senate committee's interim work on data center cooling water is still awaiting its written recommendations.
 - 2026-11-22 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-25 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-11-28 · The Senate committee's page and its meeting list still show the hearing as the record describes it.
 - 2026-11-30 · Checked and unchanged. Still pending, with no dated movement.
 
 ## Evidence

@@ -23,6 +23,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 
 - 2026-11-20 · Admitted from East Texas A&M's November 16th announcement. The detection was tested on recorded flights, and an in flight test is the next step.
 - 2026-11-25 · Checked and unchanged. The decision still stands as decided.
+- 2026-11-28 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · The East Texas A&M test of AI that flags a spoofed drone still reads as published.
 
 ## Evidence

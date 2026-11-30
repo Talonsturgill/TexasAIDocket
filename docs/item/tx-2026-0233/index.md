@@ -30,6 +30,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked again. The Briscoe Wind Farm data center still depends on the county abatement, with no grant recorded.
 - 2026-11-22 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-25 · Moved. Soluna's November 16th results say the Briscoe County Commissioners Court approved the Phase 1 abatement on November 9th, so the earlier lines saying no grant was recorded were behind. Construction began in October and closing is expected by the end of 2026.
+- 2026-11-28 · Soluna's October 21st release no longer loads at its address, so the deal terms the record quotes from it are unconfirmed for now. Its November 16th results release still names the planned AI data center at Dorothy 3 and the Applied Digital agreement.
 - 2026-11-29 · Soluna's release on the Applied Digital partnership now sends readers to its news index instead of the text. The joint venture terms quoted here are unconfirmed as of this check. The index still lists the October 21st announcement under the same title, beside a November 16th release headlined as the start of construction work at Dorothy 3.
 - 2026-11-30 · Checked. Soluna's release page still sends readers to its news index, and every quoted term was confirmed in the same published post through Soluna's own site feed. Still pending.
 

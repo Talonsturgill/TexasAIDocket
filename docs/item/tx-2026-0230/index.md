@@ -32,6 +32,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-22 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-25 · Checked and unchanged. The decision still stands as decided.
+- 2026-11-28 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · Tesla's capacity table still lists the Cybercab in production in Texas and the Texas Optimus line as still to come.
 
 ## Evidence

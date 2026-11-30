@@ -54,6 +54,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-22 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-25 · Checked and unchanged. The decision still stands as decided.
+- 2026-11-28 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · UTMB still describes its health record as running in Microsoft's cloud, for the reasons the record quotes.
 
 ## Evidence

@@ -1,0 +1,239 @@
+<!doctype html>
+<!-- BESPOKE, 2026-11-28, frame 1 of 9, the cover. CORSICANA. A spatial scene through txthree.js, outdoors on umber
+blackland clay in the v2wonder golden afternoon. One empty powered bay close at a low three quarter: warm chamfered concrete,
+its 40 ft footprint outlined in lit yellow tape, capped conduit stubs, levelling plates, a survey lath at its corner and clay
+dust drifted on its edge. Behind it the rest of the campus, every bay taped and every bay empty, runs out over copper prairie
+to a 345 kV line on the horizon. The bay count is read from FIG.bays_total and asserted. Drawn to illustrate: no real site,
+no building, no machine on any bay. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:150px; width:900px; text-align:left">An AI lab leases Riot's whole Corsicana campus</h1>
+<p class="dek" data-follow="28" style="left:74px; width:800px; font-size:30px">Riot Platforms says the 15 year powered land lease covers 910 MW of critical IT capacity, with a frontier AI lab it does not name. The empty bays are drawn to illustrate.</p>
+<script>window.FIG = {"leased_mw": 910, "acres": 332, "lease_years": 15, "phase1_mw": 400, "phase1_month": "September", "phase1_year": 2027, "phase1_share_pct": 44, "phase2_mw": 200, "phase2_month": "January", "phase2_year": 2028, "phase2_share_pct": 22, "phase3_mw": 310, "phase3_month": "July", "phase3_year": 2028, "phase3_share_pct": 34, "phase_sum": 910, "phase_count": 3, "phase1_cum_mw": 400, "phase2_cum_mw": 600, "rent_start_days": 60, "months_p1_to_p3": 10, "kv": 345, "site_gw": 1, "mw_per_acre": 2.7, "contract_bn": 28, "annual_rent_bn": 1.8, "extended_bn": 54, "extension_years": 5, "capex_per_mw_m": 6, "capex_bn": 5.5, "riot_funds_per_mw_m": 2, "reimbursed_per_mw_m": 4, "total_leased_mw": 1151, "corsicana_share_pct": 79, "amd_mw": 25, "built_year": 2023, "operational_year": 2024, "comment_close_day": 14, "hearing_request_day": 14, "delay_threshold_months": 24, "puc_project": 59999, "bay_mw": 10, "bays_p1": 40, "bays_p2": 20, "bays_p3": 31, "bays_total": 91, "bays_per_row": 10, "row_mw": 100};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-11-28-groundlease-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Corsicana", counter: "01 / 09", src: "c1 c2", fit: { min: 78, max: 100, maxLines: 3 } });
+  const R = CH.stage(TXT, gl, W, { fov: 32, near: 0.05, far: 5000, fog: 0.0011 });
+  const F = window.FIG, B = CH.BAY;
+  const TAPE_HERO = 0xffd800, TAPE_FIELD = 0xffde00;   /* pre-compensated albedo, measured against the developed PNG */
+
+  /* THE SITE'S OWN FRAME. The whole campus is one group: the hero bay at its origin, the other bays on the same grid. The
+   * camera stands at the hero's stub end, eye 1.1 m, looking VIEW_A off the grid's +z, and the group is turned so that view
+   * runs 55 degrees right of the sun: the low honey sun stands ahead and to the left, the slab tops catch it raking and every
+   * bay throws a long violet shadow toward the lower right. */
+  const GAPX = 7.0, GAPZ = 9.0, PX = B.w + GAPX, PZ = B.d + GAPZ;
+  const CAM = [B.w / 2 + 4.6, 1.35, -6.4], AT = [B.w / 2 - 0.9, 0.4, 0.2];
+  const VIEW_A = Math.atan2(AT[0] - CAM[0], AT[2] - CAM[2]);
+  const vw = CH.bearing(TXT, 55);
+  const site = new THREE.Group();
+  site.rotation.y = Math.atan2(vw[0], vw[1]) - VIEW_A;
+
+  /* THE FIGURE. FIG.bays_total bays in all: the field holds bays_total minus one in rows of FIG.bays_per_row, and the hero is
+   * the one bay of the next row, nearest the camera. Both counts are read back from what was built. */
+  const field = K.make('pad_row', { count: F.bays_total - 1, perRow: F.bays_per_row, lit: true, lod: 'low', gapX: GAPX, gapZ: GAPZ });
+  const hero = K.make('compute_bay', { lit: true, tape: true, apron: true, lod: 'high' });
+  const drawn = field.userData.count + 1;
+  if (drawn !== F.bays_total) throw new Error('drew ' + drawn + ' bays, FIG.bays_total says ' + F.bays_total);
+  let tapedBays = 0; [field, hero].forEach(g => g.traverse(o => { if (o.isMesh && o.material && o.material.name === 'gl-tape' && o.geometry.parameters && o.geometry.parameters.width > 10) tapedBays++; }));
+  if (tapedBays !== 2 * F.bays_total) throw new Error('taped outlines ' + tapedBays / 2 + ' differ from FIG.bays_total ' + F.bays_total);
+  if (field.userData.rows !== Math.ceil((F.bays_total - 1) / F.bays_per_row)) throw new Error('field rows differ from FIG');
+
+  /* pad_row steps its rows back along -z; turned half round, its rows run AWAY from the camera along +z. The hero takes the
+   * next row's slot in column HC, so it sits on the same grid one row nearer. */
+  const HC = 2;
+  field.rotation.y = Math.PI;
+  /* K.make centres every footprint, so the turned field is placed by its centre: column k at x = (k - HC) pitches, row r at z = (r + 1) pitches */
+  field.position.set(((F.bays_per_row - 1) / 2 - HC) * PX, 0, PZ * (1 + (field.userData.rows - 1) / 2));
+  site.add(field); site.add(hero);
+
+  /* THE ACCENT, per frame. The chassis tape is emissive and lands lemon cream after the grade, so this frame lays its own
+   * paint: an albedo taken down and toward orange so that, lit and graded, it develops at #ffcc00, no emissive, and no fog
+   * on the field's tape so the far outlines stay saturated. 0.20 m on the hero, wider in the field so it holds at 432 px. */
+  const tapeHero = new THREE.MeshStandardMaterial({ color: TAPE_HERO, roughness: 0.55, metalness: 0 });
+  const tapeField = new THREE.MeshStandardMaterial({ color: TAPE_FIELD, roughness: 0.55, metalness: 0, fog: false });
+  [tapeHero, tapeField].forEach(m => { m.name = 'tape-paint-accent'; m.userData.txSurface = false; m.toneMapped = false; m.polygonOffset = true; m.polygonOffsetFactor = -2; });
+  const retape = (g, k, mat) => g.traverse(o => { if (!o.isMesh || !o.material || o.material.name !== 'gl-tape') return; const p = o.geometry.parameters;
+    if (p.width > p.depth) o.scale.z = k; else o.scale.x = k; o.material = mat; o.position.y += 0.002; o.userData.txBevel = false; });
+  retape(hero, 4, tapeHero); retape(field, 8, tapeField);
+  /* THE CONCRETE, warmed and taken a step down from paper white so the low sun models it instead of blowing it out */
+  const warmMat = new Set();
+  site.traverse(o => { if (!o.isMesh) return; const m = o.material, n = m && m.name;
+    if (n === 'gl-concrete' && !warmMat.has(m)) { m.color.set(0xf7dcae); m.roughness = 0.9; m.userData.txSurface = 'concrete'; warmMat.add(m); }
+    if (n === 'gl-chalk' && !warmMat.has(m)) { m.color.set(0xe2c296); m.roughness = 0.98; m.userData.txSurface = 'concrete'; warmMat.add(m); }
+  });
+  /* THE FIELD'S APRONS taken in to a thin 0.3 m chalk lip, so clay shows right up to every slab */
+  field.traverse(o => { if (o.isMesh && o.material && o.material.name === 'gl-chalk') { o.scale.x = (B.w + 0.6) / (B.w + 2); o.scale.z = (B.d + 0.6) / (B.d + 2); } });
+
+  /* THE HERO'S BROOM FINISH. Seen from a few metres the chassis grain went blocky, so the hero takes its own fine broomed
+   * map: a honey white base, tight parallel broom striations and a fine speckle of aggregate, the same canvas as its bump.
+   * The surface pass is held off this one material so it adds no coarse noise over the broom. */
+  const broom = CH.canvasTex(THREE, 2048, 512, (g, w, h) => {
+    g.fillStyle = '#f4dcb0'; g.fillRect(0, 0, w, h);
+    const r4 = CH.rng(2811);
+    for (let k = 0; k < 3400; k++) { const x = r4() * w, len = 30 + r4() * 140, a = (r4() * 0.08).toFixed(3);
+      g.strokeStyle = (r4() < 0.5 ? 'rgba(150,112,72,' : 'rgba(255,248,232,') + a + ')'; g.lineWidth = 0.6 + r4() * 1.2;
+      g.beginPath(); g.moveTo(x, r4() * h); g.lineTo(x + (r4() - 0.5) * 6, r4() * h + len); g.stroke(); }
+    for (let k = 0; k < 26000; k++) { g.fillStyle = 'rgba(' + (r4() < 0.6 ? '120,90,60,' : '255,250,240,') + (r4() * 0.12).toFixed(3) + ')'; g.fillRect(r4() * w, r4() * h, 1.2, 1.2); }
+  }, [3, 2]);
+  broom.anisotropy = 16;
+  /* the broom's own relief: tight parallel ridges and furrows, which drive the bump and break the roughness so the
+   * low sun picks the striations out along the whole slab */
+  const broomBump = CH.canvasTex(THREE, 2048, 512, (g, w, h) => {
+    g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
+    const r5 = CH.rng(5521);
+    for (let x = 0; x < w; x += 2 + r5() * 3) { const v = Math.round(104 + r5() * 52); g.strokeStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; g.lineWidth = 1 + r5() * 1.8;
+      g.beginPath(); g.moveTo(x, 0); let xx = x; for (let y = 0; y <= h; y += 32) { xx += (r5() - 0.5) * 1.6; g.lineTo(xx, y); } g.stroke(); }
+    for (let k = 0; k < 9000; k++) { const v = r5() < 0.5 ? 30 : 220; g.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',0.5)'; g.fillRect(r5() * w, r5() * h, 2, 2); }
+  }, [3, 2]);
+  broomBump.colorSpace = THREE.NoColorSpace; broomBump.anisotropy = 16;
+  const heroConc = new THREE.MeshStandardMaterial({ color: 0xffe9c4, map: broom, bumpMap: broomBump, bumpScale: 1.1, roughnessMap: broomBump, roughness: 1.0, metalness: 0 });
+  heroConc.name = 'conc-pad-broom'; heroConc.userData.txSurface = false;
+  hero.traverse(o => { if (o.isMesh && o.material && o.material.name === 'gl-concrete') o.material = heroConc; });
+  /* the field's slabs share the broomed honey white, without the bump, so the far rows stop reading lilac and blocky */
+  const fieldConc = new THREE.MeshStandardMaterial({ color: 0xffe0b0, map: broom, roughness: 0.9, metalness: 0 }); fieldConc.name = 'conc-pad-field'; fieldConc.userData.txSurface = false;
+  field.traverse(o => { if (o.isMesh && o.material && o.material.name === 'gl-concrete') o.material = fieldConc; });
+  /* THE NEAR CHAMFER caught by the sun: a 12 mm arris along the slab's near top edge in warm white */
+  const arrisMat = new THREE.MeshStandardMaterial({ color: 0xfff1d6, roughness: 0.5, emissive: 0x6a4a22, emissiveIntensity: 0.35 }); arrisMat.name = 'conc-arris'; arrisMat.userData.txSurface = false;
+  const ARL = B.w - 0.08;   /* stops where the slab's 40 mm corner radius begins, and is closed with a rounded end */
+  const arris = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, ARL, 12), arrisMat);
+  arris.rotation.z = Math.PI / 2; arris.position.set(0, hero.userData.top - 0.012, -B.d / 2 + 0.012); arris.userData.txBevel = false; hero.add(arris);
+  [-1, 1].forEach(e => { const end = new THREE.Mesh(new THREE.SphereGeometry(0.012, 12, 8), arrisMat); end.position.set(e * ARL / 2, hero.userData.top - 0.012, -B.d / 2 + 0.012); end.userData.txBevel = false; hero.add(end); });
+  /* TWO SAW-CUT CONTROL JOINTS across the slab at its thirds, 8 mm kerfs with a dark shadowed floor */
+  const kerfMat = new THREE.MeshStandardMaterial({ color: 0x3a2a22, roughness: 1, polygonOffset: true, polygonOffsetFactor: -3 }); kerfMat.name = 'conc-sawcut'; kerfMat.userData.txSurface = false;
+  [-B.w / 6, B.w / 6].forEach(x => { const k = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.003, B.d - 0.06), kerfMat); k.position.set(x, hero.userData.top + 0.0012, 0); k.userData.txBevel = false; k.receiveShadow = true; hero.add(k); });
+  /* the copper pigtail read as a stray broken ring at feed size, so this frame leaves it off */
+  hero.traverse(o => { if (o.isMesh && o.material && o.material.name === 'gl-cu') o.visible = false; });
+
+  /* the hero is seen from a few metres, so its concrete takes a finer grain than the field's */
+  hero.traverse(o => { if (o.isMesh && o.material && o.material.name === 'gl-concrete' && o.material.map) { o.material.map.repeat.set(9, 4); o.material.map.anisotropy = 16; o.material.map.needsUpdate = true; } });
+
+  /* THE HERO'S DETAIL where the eye lands: clay dust drifted against the slab's windward edge, clods on the apron, a pine
+   * survey lath with cream flagging at the near corner, and a dust film creeping onto the slab. */
+  const clayMat = K.mat('blackland-clay-drift', { color: 0x7a5440, roughness: 0.97 }, false); clayMat.userData.txSurface = 'dirt';
+  const rr = CH.rng(1128);
+  for (let i = 0; i < 22; i++) {
+    const t = rr(), side = 1;   /* the drift lies on the windward far edge, out of the near shade */
+    const m = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), clayMat);
+    m.scale.set(0.25 + rr() * 0.6, 0.03 + rr() * 0.06, 0.1 + rr() * 0.14);
+    m.position.set((t - 0.5) * (B.w + 1.2), 0.04, side * (B.d / 2 + 0.06 + rr() * 0.12));
+    m.rotation.y = (rr() - 0.5) * 0.25; m.castShadow = m.receiveShadow = true; m.userData.txBevel = false; hero.add(m);
+  }
+  /* THE STUBS, real PVC hardware in place of the chassis cylinders: grey schedule 40 conduit with a belled coupling collar,
+   * a domed cap, a slight lean, and blackland clay splashed up the base where it leaves the slab */
+  hero.traverse(o => { if (o.isMesh && o.material && (o.material.name === 'gl-pvc' || o.material.name === 'gl-cap')) o.visible = false; });
+  const pvcMat = new THREE.MeshPhysicalMaterial({ color: 0xa7aaa3, roughness: 0.55, clearcoat: 0.08, clearcoatRoughness: 0.6 }); pvcMat.name = 'pvc-conduit'; pvcMat.userData.txSurface = 'plastic';
+  const capMat = new THREE.MeshPhysicalMaterial({ color: 0x3a3f4a, roughness: 0.5, clearcoat: 0.2 }); capMat.name = 'pvc-cap'; capMat.userData.txSurface = 'plastic';
+  const splashMat = new THREE.MeshStandardMaterial({ color: 0x6e4a36, roughness: 1, transparent: true, opacity: 0.85,
+    alphaMap: CH.canvasTex(THREE, 64, 128, (g, w, h) => { const gr = g.createLinearGradient(0, h, 0, 0); gr.addColorStop(0, '#fff'); gr.addColorStop(0.5, '#999'); gr.addColorStop(1, '#000'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      const r3 = CH.rng(9); for (let k = 0; k < 160; k++) { g.fillStyle = 'rgba(255,255,255,' + (r3() * 0.8).toFixed(2) + ')'; g.beginPath(); g.arc(r3() * w, h * (0.3 + r3() * 0.7), 1 + r3() * 3, 0, 7); g.fill(); } }) });
+  splashMat.name = 'clay-splash'; splashMat.userData.txSurface = false;
+  const topY = hero.userData.top;
+  const makeStub = () => {
+    const st = new THREE.Group();
+    const pipe = TXT.lathe([[0, 0], [0.05, 0], [0.05, 0.40], [0.062, 0.405], [0.062, 0.50], [0.05, 0.505], [0.05, 0.62], [0.0, 0.62]], pvcMat, { segments: 40 });
+    const cap = TXT.lathe([[0, 0], [0.064, 0], [0.066, 0.03], [0.06, 0.055], [0.035, 0.07], [0, 0.074]], capMat, { segments: 40 }); cap.position.y = 0.60;
+    const spl = new THREE.Mesh(new THREE.CylinderGeometry(0.053, 0.056, 0.16, 32, 1, true), splashMat); spl.position.y = 0.08;
+    const mound = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 8, 0, Math.PI * 2, 0, Math.PI / 2), clayMat); mound.scale.set(0.13, 0.028, 0.11);
+    [pipe, cap, spl, mound].forEach(m => { if (m) { m.traverse(q => { if (q.isMesh) { q.castShadow = true; q.receiveShadow = true; } }); st.add(m); } });
+    return st;
+  };
+  [-0.35, 0.35].forEach((dz, j) => { const st = makeStub(); st.position.set(B.w / 2 - 0.6, topY, dz); st.rotation.z = j ? 0.025 : -0.018; st.rotation.x = j ? -0.02 : 0.015; hero.add(st); });
+  /* the odd field bay carries its capped stubs too, catching the sun out across the rows */
+  /* THE MIDGROUND BAYS finished like the hero: steel levelling plates at the footprint corners on the nearer rows */
+  const plateMat = K.mat('gl-plate', { color: CH.STEEL, metalness: 0.75, roughness: 0.42 }, true);
+  field.children.forEach((b, i) => { if (i >= 40) return;
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(c => { const pl = TXT.roundedBox(0.4, 0.02, 0.4, 0.004, plateMat); pl.position.set(c[0] * (B.tapeW / 2 - 0.35), topY + 0.01, c[1] * (B.tapeD / 2 - 0.35)); pl.castShadow = pl.receiveShadow = true; b.add(pl); }); });
+  [0, 1, 3, 4, 6, 7, 9, 11, 12, 14, 15, 17, 18, 20, 22, 25, 27, 29, 33, 36, 41, 48, 55].forEach((i, j) => { const b = field.children[i]; if (!b) return;
+    [-0.35, 0.35].forEach(dz => { const st = makeStub(); st.position.set(B.w / 2 - 0.6, topY, dz); st.rotation.z = (j % 3 - 1) * 0.02; b.add(st); }); });
+  /* umber clay dust blown onto the slab's near edge: low feathered drifts on the top, thickest at the arris */
+  for (let i = 0; i < 30; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 6, 0, Math.PI * 2, 0, Math.PI / 2), clayMat);
+    m.scale.set(0.12 + rr() * 0.4, 0.006 + rr() * 0.012, 0.04 + rr() * 0.1); m.position.set((rr() - 0.5) * (B.w - 0.4), hero.userData.top, -B.d / 2 + 0.06 + rr() * 0.22);
+    m.rotation.y = (rr() - 0.5) * 0.3; m.receiveShadow = true; m.userData.txBevel = false; hero.add(m); }
+  const film = new THREE.Mesh(new THREE.PlaneGeometry(B.w, 0.7), new THREE.MeshStandardMaterial({ color: 0x8a5e44, roughness: 1, transparent: true, opacity: 0.8,
+    alphaMap: CH.canvasTex(THREE, 256, 64, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#000'); gr.addColorStop(1, '#fff'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      const r2 = CH.rng(5); g.globalCompositeOperation = 'multiply'; for (let k = 0; k < 900; k++) { g.fillStyle = 'rgba(0,0,0,' + (r2() * 0.5).toFixed(2) + ')'; g.fillRect(r2() * w, r2() * h, 3, 2); } }), depthWrite: false }));
+  film.material.userData.txSurface = false; film.rotation.x = -Math.PI / 2; film.position.set(0, B.h + 0.026, -B.d / 2 + 0.35); hero.add(film);
+  const lath = K.make('lath_stake', { flag: 0xf3e6cf, tails: 2, mud: 0.08, lean: 0.05, seed: 11 });
+  lath.position.set(-B.w / 2 - 0.7, 0, -B.d / 2 - 0.7); lath.rotation.y = 0.6; site.add(lath);
+  const lath2 = K.make('lath_stake', { flag: 0xf3e6cf, tails: 1, mud: 0.06, lean: -0.04, seed: 12 });
+  lath2.position.set(B.w / 2 + 0.5, 0, B.d / 2 + 0.7);   /* on the far side of the stub end, standing up against the field */ lath2.rotation.y = -0.4; site.add(lath2);
+
+  TXT.add(R, site);
+  site.updateMatrixWorld(true);
+  TXT.contact(R, hero, { opacity: 0.9 });
+  field.children.forEach(b => TXT.contact(R, b, { opacity: 0.85 }));   /* a dark contact line under every bay */
+  TXT.contact(R, lath); TXT.contact(R, lath2);
+
+  const L2W = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(site.matrixWorld);
+
+  /* THE CAMERA, about 2 m up, low enough to sit on the slab's level and high enough that the nine rows behind stay rows */
+  const camL = L2W(CAM[0], CAM[1], CAM[2]);
+  const tgt = L2W(AT[0], AT[1], AT[2]);
+  const LOOK = CH.aim(THREE, R, TXT, [camL.x, camL.y, camL.z], [tgt.x, tgt.y, tgt.z], 330, 1080, 32);
+  TXT.frame(R, { fov: 32, from: [camL.x, camL.y, camL.z], look: LOOK });
+
+  /* THE 345 kV LINE, galvanized lattice, three towers placed through the camera so they stand at the right of the frame,
+   * clear of the type, and step away toward the horizon; the conductors follow them */
+  {
+    R.camera.updateMatrixWorld(true);
+    const C = R.camera.position;
+    const spot = (sx, dist) => { const r = new THREE.Vector3(sx / CH.W * 2 - 1, 1 - 760 / CH.H * 2, 0.5).unproject(R.camera).sub(C); const h = Math.hypot(r.x, r.z); return [C.x + r.x / h * dist, C.z + r.z / h * dist]; };
+    const pts = [spot(1135, 380), spot(1005, 560), spot(935, 820), spot(895, 1150)];
+    const st = pts.map((p, i) => { const q = pts[Math.min(i + 1, pts.length - 1)], o = pts[Math.max(i - 1, 0)]; return [p[0], p[1], Math.atan2(q[0] - o[0], q[1] - o[1])]; });
+    const line = K.make('power_line', { structure: 'transmission_tower', voltage: 345, structures: st });
+    TXT.add(R, line); window.__line = line;
+  }
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2wonder, { clouds: 0.24, zenith: 0x1636b0, horizon: 0x6f9cff, fogDensity: 0.0011 }));
+  TXT.ground(R, { surface: 'dirt', color: 0x5a4033, size: 5000, tile: 2.2, seed: 1128 });
+
+  /* COPPER PRAIRIE: tall grass around the campus and in the strips between the rows, never on a bay */
+  const toW = (x, z) => { const v = L2W(x, 0, z); return [v.x, v.z]; };
+  const boxW = (x0, z0, x1, z1) => { const q = [toW(x0, z0), toW(x1, z0), toW(x0, z1), toW(x1, z1)]; return [Math.min(...q.map(p => p[0])), Math.min(...q.map(p => p[1])), Math.max(...q.map(p => p[0])), Math.max(...q.map(p => p[1]))]; };
+  const avoid = [];
+  const fieldX0 = -HC * PX - B.w / 2 - 1.5, fieldX1 = fieldX0 + F.bays_per_row * PX - GAPX + 3;
+  for (let c = 0; c < F.bays_per_row; c++) for (let r = 0; r <= field.userData.rows; r++) {
+    const cxL = (c - HC) * PX, czL = r * PZ;
+    avoid.push(boxW(cxL - B.w / 2 - 1.3, czL - B.d / 2 - 1.3, cxL + B.w / 2 + 1.3, czL + B.d / 2 + 1.3));
+  }
+  avoid.push(boxW(-B.w / 2 - 2, -B.d / 2 - 2.6, B.w / 2 + 2, B.d / 2 + 2));
+  TXT.scatter(R, { kind: 'grass', count: 9000, area: boxW(-140, -30, 260, 260), avoid: avoid.concat([boxW(-30, -30, 30, -8)]), seed: 9, scale: [0.5, 1.1], colors: [0xb5683a, 0xc98a4a, 0x9a5530, 0xd99a58] });
+  TXT.scatter(R, { kind: 'rock', count: 1400, area: boxW(-14, -9, 14, 6), avoid: [boxW(-B.w / 2 - 1, -B.d / 2 - 1, B.w / 2 + 1, B.d / 2 + 1)], seed: 31, scale: [0.02, 0.07], colors: [0x6e4a38, 0x8a5e44, 0x5a3e30] });
+
+  /* THE KEY: the declared bearing, lowered to a long golden afternoon */
+  const spec = CH.rigSpec(W, 70, 4096); spec.key = Object.assign({}, spec.key, { radius: 1.2, color: 0xffcf8a, i: spec.key.i * 2.6 });
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts([tgt.x, 0, tgt.z], { distance: 120, shadowFar: 300, normalBias: 0.01 }), { light: { az: -48, el: 15 } }));
+  CH.unacne(R, 0.01);
+  R.scene.environmentIntensity = 0.42;   /* the honey key leads; the sky's lavender only fills the shade */
+  TXT.weather(R, { grime: 0.42, height: 0.22, mottle: 0.2, skip: [window.__line] });   /* a darker clay splash up the base of every slab */
+  /* HONEY BOUNCE off the sunlit clay, so the channels between rows stay umber rather than going to black; it has no
+   * direction and casts nothing, so the one sun stays the only light with a bearing */
+  R.scene.add(new THREE.HemisphereLight(0xffcf96, 0x7a5236, 0.32));
+
+  const cx = CH.develop(await TXT.snapshot(R, {}), gl);
+  CH.seat(cx, { a: 0.62, fade: 260 });
+  ['.count', '.tx-site', '.src'].forEach(sel => CH.seat(cx, { sel, a: 0.25, fade: 160 }));
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.6, height: 240 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

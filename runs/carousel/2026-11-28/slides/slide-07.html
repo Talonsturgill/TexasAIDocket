@@ -1,0 +1,255 @@
+<!doctype html>
+<!-- BESPOKE, 2026-11-28, frame 7 of 9, NO NAME. A spatial scene through txthree.js at golden hour on blackland clay.
+The campus checkpoint: a steel clad gatehouse with lit glazing, its striped boom down across a caliche drive, and on its
+roof the sign box where a tenant's name would go, a cream panel blank but for four bare standoff bolts. The chain link
+perimeter runs away across copper grass. No logo, no word, no likeness of the real site, nothing for the tenant built. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:76px; top:146px; width:620px; text-align:left; line-height:1.1">Riot names the tenant only as a frontier AI lab</h1>
+<p class="dek" data-follow="30" style="left:78px; width:410px; font-size:27px">The same lab signed a lease at Riot's Rockdale site earlier this year. Counting that lease and an AMD contract, Riot says it has leased 1,151 MW of critical IT capacity.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-11-28-groundlease-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "No name", counter: "07 / 09", src: "c2 c10 c14 c15", fit: { min: 64, max: 86, maxLines: 3 } });
+
+  /* THE FIGURES. This frame draws no count, length or share (one of the deck's honest exceptions), so FIG is empty and
+   * the check below holds it so: a figure handed to this frame would have to be drawn, and nothing here draws one. */
+  /* frame 7 draws no figure and reads none from FIG */
+
+  const FOV = 44;
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 6000, fog: 0.0016 });
+
+  /* THE SITE'S BEARINGS. d runs up the drive into the campus, s is the site's right. The drive points 112 degrees right of
+   * the sun, so the sun stands low behind the camera's left and rakes the gatehouse front. at(u, v, y) is u metres up the
+   * drive from the boom's island and v metres right of the drive's centreline; uv() is its inverse. */
+  const d = CH.bearing(TXT, 112), s = [-d[1], d[0]];
+  const at = (u, v, y) => [d[0] * u + s[0] * v, y || 0, d[1] * u + s[1] * v];
+  const uv = (x, z) => [x * d[0] + z * d[1], x * s[0] + z * s[1]];
+  const yawIn = Math.atan2(-d[0], -d[1]);          /* a model whose front (+z) faces down the drive, toward arrivals */
+  const DRIVE_HW = 3.2;
+
+  /* ---- materials, named for what they are so the surface pass picks the right tooth ---- */
+  const signPaint = new THREE.MeshPhysicalMaterial({ name: 'sign-paint-cream', color: 0xecd4a2, roughness: 0.55, clearcoat: 0.2, clearcoatRoughness: 0.45 });
+  const alu = new THREE.MeshStandardMaterial({ name: 'brushed-aluminium-frame', color: 0xc9cdd2, metalness: 0.9, roughness: 0.32 });
+  const bronze = new THREE.MeshStandardMaterial({ name: 'bronze-anodized-post', color: 0x5b4636, metalness: 0.7, roughness: 0.38 });
+  const stainless = new THREE.MeshStandardMaterial({ name: 'stainless-standoff', color: 0xe6e9ee, metalness: 1.0, roughness: 0.18 });
+  const bore = new THREE.MeshStandardMaterial({ name: 'standoff-bore', color: 0x3a3442, roughness: 0.5 });
+  const orange = new THREE.MeshStandardMaterial({ name: 'safety-orange-paint', color: 0xe0612c, roughness: 0.5, metalness: 0.05 });
+
+  /* ---- THE CHECKPOINT: the kit's gatehouse, boom down, reader dark, mirrored so it stands on the drive's right and its
+   * boom crosses the drive to the left. Its safety yellow is repainted safety orange, because this frame carries no accent
+   * and the deck's yellow means the leased capacity alone. ---- */
+  const gate = K.make('checkpoint_gate', { boom: 0, reader: 'dark', lit: true, beacon: true, arm: 6.2 });
+  const ckY = new THREE.Color(0xd3a11e).getHex();
+  let repainted = 0;
+  gate.traverse(m => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === ckY) { m.material = orange; repainted++; } });
+  if (!repainted) throw new Error('checkpoint_gate carried no safety yellow to repaint');
+  /* the steel clad base and condenser in a teal enamel rather than the kit's grey, so the booth holds colour in the shade */
+  const teal = new THREE.MeshStandardMaterial({ name: 'enamel-steel-teal', color: 0x2f7d96, roughness: 0.42, metalness: 0.25 });
+  const ckG = new THREE.Color(0x8f969c).getHex();
+  gate.traverse(m => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === ckG) m.material = teal; });
+  /* THE LIT ROOM behind the glazing, given depth: a ceiling strip, warm light falling off down the walls, and the dark
+   * band of a counter under the sill, so the glass reads as a lit room and not as a cream board. The wall pack is dimmed
+   * so the sign box stays the brightest thing on the booth. */
+  const roomTex = CH.canvasTex(THREE, 64, 256, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h);
+    gr.addColorStop(0, '#fff2d6'); gr.addColorStop(0.07, '#fff2d6'); gr.addColorStop(0.09, '#ffc778'); gr.addColorStop(0.5, '#e88a44'); gr.addColorStop(0.64, '#b85a2e');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#ffd59a'; g.fillRect(0, h * 0.64, w, h * 0.02);
+    g.fillStyle = '#4a2a24'; g.fillRect(0, h * 0.66, w, h * 0.2);
+    g.fillStyle = '#6b3a2a'; g.fillRect(0, h * 0.86, w, h * 0.14);
+  });
+  const room = new THREE.MeshStandardMaterial({ name: 'lit-room-interior', color: 0x000000, emissive: 0xffffff, emissiveMap: roomTex, emissiveIntensity: 0.95, roughness: 1 });
+  room.userData.txSurface = false;
+  let rooms = 0;
+  gate.traverse(m => { if (!m.isMesh || !m.material || !m.material.emissive) return;
+    const e = m.material.emissive.getHex();
+    if (e === new THREE.Color(0xffd9a8).getHex()) { m.visible = false; rooms++; }
+    else if (e === new THREE.Color(0xf2f6ff).getHex() && m.material.emissiveIntensity > 5) { m.material = m.material.clone(); m.material.emissiveIntensity = 1.6; } });
+  if (rooms !== 1) throw new Error('expected one lit room in the gatehouse, found ' + rooms);
+  const gb = new THREE.Box3().setFromObject(gate);
+  /* the card reader pedestal would stand between the camera and the glazing, so it is left off: its base plate, post and
+   * head sit at kit (1.15, 1.5) before K.make centred the model, and nothing else stands there */
+  { const shift = gb.min.x + 1.45, RX = 1.15 + shift, RZ = 1.5; let off = 0;
+    gate.children.slice().forEach(c => { if (Math.abs(c.position.x - RX) < 0.3 && Math.abs(c.position.z - RZ) < 0.3) { c.visible = false; off++; } });
+    if (off < 3) throw new Error('reader pedestal not found, ' + off + ' parts'); }
+  /* the near bollard is set back 1.3 m along the island, so it stands clear of the footer and the site line sits on the
+   * slab; its post, cap and two bands all sit at kit (1.15, 2.75) before centring */
+  { const shift = gb.min.x + 1.45, BX = 1.15 + shift; let moved = 0;
+    gate.children.forEach(c => { if (Math.abs(c.position.x - BX) < 0.2 && Math.abs(c.position.z - 2.75) < 0.2) { c.position.z -= 1.3; moved++; } });
+    if (moved < 4) throw new Error('near bollard not found, ' + moved + ' parts'); }
+  const islandX = gb.min.x + 1.45, laneX = gb.min.x + 2.9, boothX = islandX - 0.2;   /* kit local, after K.make centred it */
+
+  /* ---- THE SIGN BOX on the gatehouse roof: where the tenant's name would go. A 2.5 x 0.9 m cream panel in a brushed
+   * aluminium frame on two bronze stanchions, blank, with four bare standoffs and nothing on them. ---- */
+  const ROOF = 0.18 + 0.95 + 1.2 + 0.21;                              /* island + steel base + glazing + roof and drip edge */
+  const PW = 2.5, PH = 0.92, PT = 0.1, PB = ROOF + 0.26, PZ = 1.7 / 2 + 0.12;
+  const sign = new THREE.Group();
+  {
+    for (const x of [-0.85, 0.85]) {
+      const st = TXT.roundedBox(0.09, PB - ROOF + 0.3, 0.09, 0.015, bronze); st.position.set(x, ROOF + (PB - ROOF + 0.3) / 2, PZ - 0.1); sign.add(st);
+      const ft = TXT.roundedBox(0.22, 0.02, 0.22, 0.004, bronze); ft.position.set(x, ROOF + 0.01, PZ - 0.1); sign.add(ft);
+    }
+    const fr = TXT.roundedBox(PW + 0.08, PH + 0.08, PT, 0.025, alu); fr.position.set(0, PB + PH / 2, PZ); sign.add(fr);
+    const face = TXT.roundedBox(PW, PH, PT + 0.02, 0.015, signPaint); face.position.set(0, PB + PH / 2, PZ + 0.004); sign.add(face);
+    const cap = TXT.roundedBox(PW + 0.2, 0.05, 0.22, 0.015, bronze); cap.position.set(0, PB + PH + 0.065, PZ - 0.02); sign.add(cap);
+    for (const sx of [-0.72, 0.72]) for (const sy of [-0.2, 0.2]) {
+      const b = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.07, 28), stainless); b.rotation.x = Math.PI / 2; b.position.set(sx, PB + PH / 2 + sy, PZ + PT / 2 + 0.045); sign.add(b);
+      const h = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.004, 16), bore); h.rotation.x = Math.PI / 2; h.position.set(sx, PB + PH / 2 + sy, PZ + PT / 2 + 0.082); sign.add(h);
+    }
+  }
+  /* THE GHOST: the panel face as a painted sheet, sun faded and dusted over years of weather, with one cleaner, unfaded
+   * rectangle around the four standoffs where a plaque would hang. No letterform, no mark, only the paler patch. */
+  {
+    const gTex = CH.canvasTex(THREE, 1000, 368, (g, w, h) => {
+      const r = CH.rng(907);
+      g.fillStyle = '#e6c58f'; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 140; i++) { const x = r() * w, y = r() * h, rr = 20 + r() * 90, gr = g.createRadialGradient(x, y, 0, x, y, rr);
+        gr.addColorStop(0, 'rgba(' + (r() < 0.5 ? '196,150,96,' : '240,214,170,') + (0.05 + r() * 0.08).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
+      const dg = g.createLinearGradient(0, h * 0.55, 0, h); dg.addColorStop(0, 'rgba(170,112,70,0)'); dg.addColorStop(1, 'rgba(170,112,70,0.22)'); g.fillStyle = dg; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 60; i++) { const x = r() * w; g.fillStyle = 'rgba(160,104,64,0.07)'; g.fillRect(x, h * (0.6 + r() * 0.4), 1.5, h * 0.4); }
+      /* the plaque's footprint, 1.72 x 0.6 m about the panel centre: held clean of sun and dust, edged by a faint dirt line */
+      const pw = w * 1.72 / 2.5, ph = h * 0.6 / 0.92, px = (w - pw) / 2, py = (h - ph) / 2;
+      g.fillStyle = '#ffe9b8'; g.fillRect(px, py, pw, ph);
+      g.strokeStyle = 'rgba(150,100,62,0.45)'; g.lineWidth = 3; g.strokeRect(px - 1.5, py - 1.5, pw + 3, ph + 3);
+      const sg = g.createLinearGradient(0, py + ph, 0, py + ph + 40); sg.addColorStop(0, 'rgba(150,98,60,0.22)'); sg.addColorStop(1, 'rgba(150,98,60,0)'); g.fillStyle = sg; g.fillRect(px, py + ph + 2, pw, 40);
+    });
+    const sheet = new THREE.Mesh(new THREE.PlaneGeometry(PW - 0.02, PH - 0.02), new THREE.MeshPhysicalMaterial({ name: 'sign-paint-faded', color: 0xffffff, map: gTex, roughness: 0.6, clearcoat: 0.15, clearcoatRoughness: 0.5 }));
+    sheet.position.set(0, PB + PH / 2, PZ + PT / 2 + 0.016); sheet.userData.txBevel = false; sheet.castShadow = false; sheet.receiveShadow = true; sign.add(sheet);
+  }
+  /* turned 7 degrees toward the low sun on its roof stanchions (negative turns the face toward the sun under the mirrored
+   * parent), so the honey key falls on it and it stays the brightest surface in the frame while still facing the camera */
+  sign.rotation.y = -0.12;
+  sign.position.x = boothX; gate.add(sign);
+
+  /* THE EMPTY ROOM behind the glazing, built: a dark plum back wall, a laminate counter round two sides, a guard's tall
+   * stool with its backrest above the sill, a ceiling with a lit panel, and a warm lamp. Nobody in it. */
+  {
+    const IN = new THREE.Group(), y0 = 1.13, y1 = 2.33, hw = 0.95, hd = 0.8;
+    const wall = new THREE.MeshStandardMaterial({ name: 'painted-wall-plum', color: 0x4a2f52, roughness: 0.85 });
+    const lam = new THREE.MeshStandardMaterial({ name: 'laminate-wood-counter', color: 0xa8653a, roughness: 0.5 });
+    const ceil = new THREE.MeshStandardMaterial({ name: 'ceiling-tile', color: 0xe8d6bc, roughness: 0.9 });
+    const fab = new THREE.MeshStandardMaterial({ name: 'stool-fabric', color: 0x2c3358, roughness: 0.85 });
+    const chrome = new THREE.MeshStandardMaterial({ name: 'chrome-stool-post', color: 0xd8dce2, metalness: 1, roughness: 0.2 });
+    const lampM = new THREE.MeshStandardMaterial({ name: 'ceiling-panel-lit', color: 0x111111, emissive: 0xffe2b0, emissiveIntensity: 2.2 }); lampM.userData.txSurface = false;
+    const bw = TXT.roundedBox(0.04, y1 - y0, 2 * hd, 0.01, wall); bw.position.set(-hw + 0.03, (y0 + y1) / 2, 0); IN.add(bw);
+    const cl = TXT.roundedBox(2 * hw, 0.04, 2 * hd, 0.01, ceil); cl.position.set(0, y1 - 0.03, 0); IN.add(cl);
+    const lp = TXT.roundedBox(0.9, 0.02, 0.36, 0.006, lampM); lp.position.set(0, y1 - 0.06, 0); IN.add(lp);
+    const c1 = TXT.roundedBox(0.5, 0.05, 2 * hd - 0.1, 0.012, lam); c1.position.set(-hw + 0.3, y0 + 0.12, 0); IN.add(c1);
+    const c2 = TXT.roundedBox(2 * hw - 0.6, 0.05, 0.36, 0.012, lam); c2.position.set(0.3, y0 + 0.1, hd - 0.2); IN.add(c2);
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.5, 16), chrome); post.position.set(0.15, y0 + 0.05, -0.15); IN.add(post);
+    const seat = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.07, 28), fab); seat.position.set(0.15, y0 + 0.08, -0.15); IN.add(seat);
+    const brod = TXT.roundedBox(0.04, 0.3, 0.04, 0.01, chrome); brod.position.set(0.15, y0 + 0.25, -0.33); IN.add(brod);
+    const back = TXT.roundedBox(0.38, 0.24, 0.06, 0.03, fab); back.position.set(0.15, y0 + 0.42, -0.34); IN.add(back);
+    IN.traverse(m => { if (m.isMesh) { m.castShadow = false; m.receiveShadow = true; } });
+    const pl = new THREE.PointLight(0xffc27a, 2.4, 3.5, 2); pl.position.set(0, y1 - 0.25, 0); IN.add(pl);
+    IN.position.x = boothX; gate.add(IN);
+  }
+
+  const GATE_V = DRIVE_HW + laneX;                                     /* the island's lane edge on the drive's right edge */
+  gate.scale.x = -1;                                                   /* local +x now runs to the site's left */
+  gate.rotation.y = yawIn;
+  const gp = at(0, GATE_V);
+  gate.position.set(gp[0], 0, gp[2]);
+  TXT.add(R, gate); TXT.contact(R, gate, { opacity: 0.85 });
+  const ISLAND_R = DRIVE_HW + 2.9, BOOM_U = 2.1;
+
+  /* ---- THE DRIVE: compacted caliche with two worn wheel tracks and loose gravel at its feathered edges ---- */
+  {
+    const DW = 2 * DRIVE_HW + 1.0, DL = 260, TILE = 24;
+    const tex = CH.canvasTex(THREE, 512, 1024, (g, w, h) => {
+      const r = CH.rng(515);
+      g.clearRect(0, 0, w, h);
+      g.fillStyle = '#e9b97f'; g.fillRect(w * 0.06, 0, w * 0.88, h);
+      for (let i = 0; i < 26000; i++) { const x = w * (0.04 + r() * 0.92); g.fillStyle = 'rgba(' + (r() < 0.55 ? '160,98,58,' : '255,236,200,') + (r() * 0.22).toFixed(3) + ')'; g.fillRect(x, r() * h, 1 + r() * 2.5, 1 + r() * 2.5); }
+      for (const c of [0.33, 0.67]) { const gr = g.createLinearGradient(w * (c - 0.07), 0, w * (c + 0.07), 0); gr.addColorStop(0, 'rgba(186,112,64,0)'); gr.addColorStop(0.5, 'rgba(186,112,64,0.34)'); gr.addColorStop(1, 'rgba(186,112,64,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
+      /* the shoulders: a smooth wandering edge rather than per row noise, which stair-stepped at a grazing view */
+      for (const side of [0, 1]) for (let y = 0; y < h; y++) {
+        const t = y / h * Math.PI * 2, e = w * (0.05 + 0.018 * Math.sin(t * 3 + side * 2) + 0.012 * Math.sin(t * 7 + 1 + side) + 0.006 * Math.sin(t * 17 + side * 4));
+        g.clearRect(side ? w - e : 0, y, e, 1);
+        const gr = g.createLinearGradient(side ? w - e - 18 : e + 18, 0, side ? w - e : e, 0); gr.addColorStop(0, 'rgba(122,78,52,0)'); gr.addColorStop(1, 'rgba(122,78,52,0.45)');
+        g.fillStyle = gr; g.fillRect(side ? w - e - 18 : e, y, 18, 1);
+      }
+    }, [1, DL / TILE]);
+    const drive = new THREE.Mesh(new THREE.PlaneGeometry(DW, DL), new THREE.MeshStandardMaterial({ name: 'caliche-drive', map: tex, roughness: 0.94, transparent: true, alphaTest: 0.4, depthWrite: true }));
+    drive.material.userData.txSurface = 'concrete';
+    drive.rotation.order = 'YXZ'; drive.rotation.y = Math.atan2(d[0], d[1]); drive.rotation.x = -Math.PI / 2;
+    const dp = at(DL / 2 - 40, 0); drive.position.set(dp[0], 0.012, dp[2]);
+    drive.receiveShadow = true; R.scene.add(drive);
+  }
+
+  /* ---- THE PERIMETER: 2.1 m chain link on the gate line just behind the boom, running off left and right ---- */
+  const FENCE_U = BOOM_U + 0.7;
+  const fenceRun = (v0, dir, n) => {
+    for (let i = 0; i < n; i++) {
+      const L = 12, f = K.make('chain_link_fence', { length: L, height: 2.1 });
+      const c = at(FENCE_U, v0 + dir * (i * L + L / 2));
+      f.position.set(c[0], 0, c[2]); f.rotation.y = Math.atan2(s[0], s[1]) - Math.PI / 2;
+      TXT.add(R, f);
+    }
+  };
+  fenceRun(-DRIVE_HW - 0.5, -1, 30);
+  fenceRun(ISLAND_R + 0.3, 1, 30);
+
+  /* ---- the field: umber blackland clay, copper grass off the drive ---- */
+  TXT.ground(R, { surface: 'dirt', color: 0x5a4033, size: 3000, tile: 3, seed: 1128 });
+  const box = (u0, v0, u1, v1) => { const q = [at(u0, v0), at(u1, v0), at(u0, v1), at(u1, v1)]; return [Math.min(...q.map(p => p[0])), Math.min(...q.map(p => p[2])), Math.max(...q.map(p => p[0])), Math.max(...q.map(p => p[2]))]; };
+  /* the scatter's avoid boxes are world aligned and the drive is not, so instances on the drive, the island or behind the
+   * camera are dropped here by their site coordinates */
+  const cull = (obj, bad) => {
+    const m4 = new THREE.Matrix4(), p = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), zero = new THREE.Matrix4().makeScale(0, 0, 0);
+    obj.traverse(im => { if (!im.isInstancedMesh) return;
+      for (let i = 0; i < im.count; i++) { im.getMatrixAt(i, m4); m4.decompose(p, q, sc); const [u, v] = uv(p.x, p.z); if (bad(u, v)) im.setMatrixAt(i, zero); }
+      im.instanceMatrix.needsUpdate = true; });
+    return obj;
+  };
+  const offDrive = (u, v) => (Math.abs(v) < DRIVE_HW + 0.5) || (v > DRIVE_HW - 0.2 && v < ISLAND_R + 0.4 && u > -3.6 && u < 3.6) || (u < -6);
+  const COPPER = [0xb5683a, 0xc98a4a, 0x9a5a30, 0xd59a58, 0x8e5232];
+  cull(TXT.scatter(R, { kind: 'grass', count: 5200, area: box(-6, -40, FENCE_U - 0.3, 30), seed: 11, scale: [0.45, 0.95], colors: COPPER }), offDrive);
+  cull(TXT.scatter(R, { kind: 'grass', count: 6000, area: box(FENCE_U + 0.3, -220, 260, 220), seed: 13, scale: [0.6, 1.2], colors: COPPER }), offDrive);
+  cull(TXT.scatter(R, { kind: 'rock', count: 1400, area: box(-12, -6, 12, 6), seed: 14, scale: [0.004, 0.02], colors: [0xc89a6c, 0xe7c896, 0xa9764e] }), (u, v) => Math.abs(v) > DRIVE_HW);
+
+  /* ---- THE CAMERA: 1.5 m up on the drive's left wheel track, 8 m short of the boom, the gatehouse and its sign box at
+   * the right, the boom running out of the frame to the left, the perimeter running away behind it ---- */
+  const FROM = at(-7.0, -1.2, 1.45);
+  gate.updateMatrixWorld(true);
+  const SC = new THREE.Vector3(); new THREE.Box3().setFromObject(sign).getCenter(SC);
+  const LOOK = CH.aim(THREE, R, TXT, FROM, [SC.x, SC.y, SC.z], 778, 640, FOV);
+  TXT.frame(R, { fov: FOV, from: FROM, look: LOOK });
+
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2wonder, { clouds: 0.2 }));
+
+  /* THE KEY: the deck's own bearing, lowered to 13 degrees, so the sky's glow and the cast shadows agree */
+  const spec = CH.rigSpec(W, 12, 8192); spec.key = Object.assign({}, spec.key, { radius: 2.0 });
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts(at(-1.5, 1.5), { distance: 50, shadowFar: 140, normalBias: 0.01 }), { light: { az: -48, el: 13 } }));
+  CH.unacne(R, 0.01);
+  TXT.weather(R, { grime: 0.22, height: 0.5, mottle: 0.16 });
+
+  const cx = CH.develop(await TXT.snapshot(R, {}), gl);
+  CH.seat(cx, { a: 0.5, fade: 260 });
+  ['.src', '.tx-site', '.count'].forEach(sel => CH.seat(cx, { sel, a: 0.3, fade: 140 }));
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.5, height: 240 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

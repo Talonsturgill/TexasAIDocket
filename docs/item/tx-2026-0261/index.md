@@ -23,6 +23,7 @@ TSMC Arizona Corporation has applied for a tax limit under the Jobs, Energy, Tec
 One dated line per check, oldest first. A line that says nothing changed means somebody looked and it had not.
 
 - 2026-11-25 · Admitted from the Comptroller's J0055 application page and recommendation packet. No school board vote and no signed agreement are on record.
+- 2026-11-28 · The comptroller still lists the application and its recommendation document reads as the record quotes it.
 - 2026-11-29 · TSMC's JETI application for the Brazos County chip plant still awaits a final agreement.
 
 ## Evidence

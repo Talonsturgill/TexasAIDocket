@@ -39,6 +39,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked again. San Antonio's two data center zoning proposals stand where the October hearing and vote left them, with no newer action posted.
 - 2026-11-22 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-25 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-11-28 · San Antonio's two data center zoning proposals have no newer posted action.
 - 2026-11-29 · San Antonio's two data center zoning proposals still read as the record describes them.
 
 ## Evidence

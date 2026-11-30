@@ -56,6 +56,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-25 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-26 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-27 · The state technology agency's AI sandbox is still a duty in law with no program launched that its own pages show.
+- 2026-11-28 · The AI sandbox DIR has to run is still written into law with no program announced under it.
 - 2026-11-29 · The sandbox remains a duty in law, and the technology agency still describes it without a launch date.
 
 ## Evidence

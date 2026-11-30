@@ -1,0 +1,252 @@
+{
+  "version": 2,
+  "selected": [
+    1,
+    6,
+    9
+  ],
+  "inputs": {
+    "slides/slide-01.html": "f69bb86f0d03dd9cd922c2f29df876534e5d7ede027909595d69a35895a91a1c",
+    "render/slide-01.png": "38e391f87f2874ee564db82f95c4f40b0cd7011df2d012e83285d4088edde169",
+    "assets/js/deck/2026-11-28-groundlease-bespoke.js": "e27b785b7576727a55451675a4dd6349e6e60dec02130b6e7f02296e9a567924",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-06.html": "1401cf53d942784e7851bf04e8b0a26f1b8b4a4cc2fbb31ed5ad500247ecb3ac",
+    "render/slide-06.png": "059a8ee6ed4c06754d2d53e6892f74167acffc2c4f51853ee40d58c6ad365b8c",
+    "slides/slide-09.html": "948d10ee616b0a3f47edf487fb88cf672da012fed858a6ba3fd0e75b9b50c335",
+    "render/slide-09.png": "e0a53603cde93a28a501839c88d4b93431026d6ce4bf4bb2aa673e08908f66f2"
+  },
+  "value_measurements": [
+    {
+      "frame": "slide-01.png",
+      "median_L": 44.4,
+      "mid": 0.665,
+      "dark": 0.023,
+      "grey_mid": 0.029,
+      "vivid": 0.617,
+      "median_C": 35.3
+    },
+    {
+      "frame": "slide-06.png",
+      "median_L": 43.8,
+      "mid": 0.576,
+      "dark": 0.004,
+      "grey_mid": 0.046,
+      "vivid": 0.363,
+      "median_C": 27.4
+    },
+    {
+      "frame": "slide-09.png",
+      "median_L": 36.5,
+      "mid": 0.517,
+      "dark": 0.023,
+      "grey_mid": 0.047,
+      "vivid": 0.502,
+      "median_C": 30.1
+    }
+  ],
+  "review": {
+    "decision": "accept",
+    "inputs": {
+      "slides/slide-01.html": "f69bb86f0d03dd9cd922c2f29df876534e5d7ede027909595d69a35895a91a1c",
+      "render/slide-01.png": "38e391f87f2874ee564db82f95c4f40b0cd7011df2d012e83285d4088edde169",
+      "assets/js/deck/2026-11-28-groundlease-bespoke.js": "e27b785b7576727a55451675a4dd6349e6e60dec02130b6e7f02296e9a567924",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-06.html": "1401cf53d942784e7851bf04e8b0a26f1b8b4a4cc2fbb31ed5ad500247ecb3ac",
+      "render/slide-06.png": "059a8ee6ed4c06754d2d53e6892f74167acffc2c4f51853ee40d58c6ad365b8c",
+      "slides/slide-09.html": "948d10ee616b0a3f47edf487fb88cf672da012fed858a6ba3fd0e75b9b50c335",
+      "render/slide-09.png": "e0a53603cde93a28a501839c88d4b93431026d6ce4bf4bb2aa673e08908f66f2"
+    },
+    "frames": [
+      {
+        "slide": 1,
+        "role": "cover",
+        "subject": "A close, low three-quarter view of one empty compute bay, a warm white chamfered concrete slab with a lit yellow tape outline, two capped conduit stubs and steel levelling plates, with rows of identical empty pads running to a dry grass horizon and lattice towers at the right under a violet sky.",
+        "visual_consequence": "The ground is built and powered but empty, so the reader sees powered land waiting for a tenant before reading the headline.",
+        "weakness": "The concrete texture stretches into vertical smears on the hero slab's chamfer and front face, the clay dust at the right edge is a flat disc, and the far pads carry less finish than the hero. None shows at feed size.",
+        "repair": "Box projected UVs on the slab's chamfer and front face, and a thin feathered dust drift in place of the disc.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "slides/slide-01.html": "f69bb86f0d03dd9cd922c2f29df876534e5d7ede027909595d69a35895a91a1c",
+          "render/slide-01.png": "38e391f87f2874ee564db82f95c4f40b0cd7011df2d012e83285d4088edde169",
+          "assets/js/deck/2026-11-28-groundlease-bespoke.js": "e27b785b7576727a55451675a4dd6349e6e60dec02130b6e7f02296e9a567924",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+        }
+      },
+      {
+        "slide": 6,
+        "role": "evidence",
+        "source": "carousel-slide-critic",
+        "critic": {
+          "slide": 6,
+          "score": 8.0,
+          "points": {
+            "only_this_sentence": 9,
+            "one_idea": 8,
+            "composed": 8,
+            "crafted": 7,
+            "unlike_neighbours": 8,
+            "honest": 9
+          },
+          "fixes": [
+            "Raise the plinths so each bay shows a lit front face about a third as tall as its top is deep, and push the key lower for long violet shadows.",
+            "Pull the fog start back so the far end of each block keeps its yellow, with haze only on the horizon and the tower."
+          ],
+          "verdict": "ship"
+        },
+        "render_sha256": "059a8ee6ed4c06754d2d53e6892f74167acffc2c4f51853ee40d58c6ad365b8c",
+        "inputs": {
+          "assets/js/deck/2026-11-28-groundlease-bespoke.js": "e27b785b7576727a55451675a4dd6349e6e60dec02130b6e7f02296e9a567924",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-06.html": "1401cf53d942784e7851bf04e8b0a26f1b8b4a4cc2fbb31ed5ad500247ecb3ac",
+          "render/slide-06.png": "059a8ee6ed4c06754d2d53e6892f74167acffc2c4f51853ee40d58c6ad365b8c"
+        }
+      },
+      {
+        "slide": 9,
+        "role": "close",
+        "subject": "The first block of 40 warm white concrete bays, seen high and corner-on as four lanes of ten, each with yellow tape and small posts, on graded clay with staked string lines into empty ground and a low sun at the right of the headline.",
+        "visual_consequence": "One bounded, countable block of 40 bays sits finished on a field that is otherwise only staked string lines, reading as one countable tray at feed size.",
+        "weakness": "Two cropped lattice tower stubs behind September and the dek's first line, a serrated comb edge on the block's left shadow, dashed string shadows and evenly banded clay. The thumbnail matches the render and stays legible.",
+        "repair": "Hide the tower meshes behind the type band and soften the comb edged shadow with a higher shadow map resolution or more PCSS samples.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-11-28-groundlease-bespoke.js": "e27b785b7576727a55451675a4dd6349e6e60dec02130b6e7f02296e9a567924",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-09.html": "948d10ee616b0a3f47edf487fb88cf672da012fed858a6ba3fd0e75b9b50c335",
+          "render/slide-09.png": "e0a53603cde93a28a501839c88d4b93431026d6ce4bf4bb2aa673e08908f66f2"
+        }
+      }
+    ]
+  },
+  "plan": {
+    "hardest_frame": 6,
+    "visual_argument": "The rent is owed on powered ground, so every frame draws the empty bay in a new state, and the schedule is counted as bays at 10 MW each rather than drawn as bars.",
+    "build_risk": "Frame 6 has to hold 91 identical bays in three blocks, countable by rows at 432 px under an orthographic raking camera with a strip of sky, without reading as a bar chart.",
+    "distinct_from_recent": "November 27th drew paper reams and Register pages in rooms, November 26th an engine and hangar, November 25th glass lungs and folders. This deck is outdoors on bare clay with concrete pads, a tower, switchgear and stakes, and no paper or people."
+  },
+  "frame_inputs": {
+    "1": {
+      "slides/slide-01.html": "f69bb86f0d03dd9cd922c2f29df876534e5d7ede027909595d69a35895a91a1c",
+      "render/slide-01.png": "38e391f87f2874ee564db82f95c4f40b0cd7011df2d012e83285d4088edde169",
+      "assets/js/deck/2026-11-28-groundlease-bespoke.js": "e27b785b7576727a55451675a4dd6349e6e60dec02130b6e7f02296e9a567924",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+    },
+    "6": {
+      "assets/js/deck/2026-11-28-groundlease-bespoke.js": "e27b785b7576727a55451675a4dd6349e6e60dec02130b6e7f02296e9a567924",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-06.html": "1401cf53d942784e7851bf04e8b0a26f1b8b4a4cc2fbb31ed5ad500247ecb3ac",
+      "render/slide-06.png": "059a8ee6ed4c06754d2d53e6892f74167acffc2c4f51853ee40d58c6ad365b8c"
+    },
+    "9": {
+      "assets/js/deck/2026-11-28-groundlease-bespoke.js": "e27b785b7576727a55451675a4dd6349e6e60dec02130b6e7f02296e9a567924",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-09.html": "948d10ee616b0a3f47edf487fb88cf672da012fed858a6ba3fd0e75b9b50c335",
+      "render/slide-09.png": "e0a53603cde93a28a501839c88d4b93431026d6ce4bf4bb2aa673e08908f66f2"
+    }
+  },
+  "needs_review": [],
+  "shipped_inputs": {
+    "slides/slide-01.html": "f69bb86f0d03dd9cd922c2f29df876534e5d7ede027909595d69a35895a91a1c",
+    "slide-01.png": "38e391f87f2874ee564db82f95c4f40b0cd7011df2d012e83285d4088edde169",
+    "slides/slide-06.html": "1401cf53d942784e7851bf04e8b0a26f1b8b4a4cc2fbb31ed5ad500247ecb3ac",
+    "slide-06.png": "059a8ee6ed4c06754d2d53e6892f74167acffc2c4f51853ee40d58c6ad365b8c",
+    "slides/slide-09.html": "948d10ee616b0a3f47edf487fb88cf672da012fed858a6ba3fd0e75b9b50c335",
+    "slide-09.png": "e0a53603cde93a28a501839c88d4b93431026d6ce4bf4bb2aa673e08908f66f2"
+  },
+  "encodings": [
+    {
+      "to": "slide-01.png",
+      "to_sha256": "38e391f87f2874ee564db82f95c4f40b0cd7011df2d012e83285d4088edde169",
+      "from_sha256": "38e391f87f2874ee564db82f95c4f40b0cd7011df2d012e83285d4088edde169",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-06.png",
+      "to_sha256": "059a8ee6ed4c06754d2d53e6892f74167acffc2c4f51853ee40d58c6ad365b8c",
+      "from_sha256": "059a8ee6ed4c06754d2d53e6892f74167acffc2c4f51853ee40d58c6ad365b8c",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-09.png",
+      "to_sha256": "e0a53603cde93a28a501839c88d4b93431026d6ce4bf4bb2aa673e08908f66f2",
+      "from_sha256": "e0a53603cde93a28a501839c88d4b93431026d6ce4bf4bb2aa673e08908f66f2",
+      "psnr_db": 999.0
+    }
+  ]
+}

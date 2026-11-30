@@ -34,6 +34,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked again. The utility commission's suit against the Attorney General over the survey's county and water area answers is still pending.
 - 2026-11-22 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-25 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-11-28 · The utility commission's suit against the Attorney General over data center survey locations is still pending.
 - 2026-11-29 · The commission's suit against the Attorney General over the data center survey answers still shows no ruling.
 
 ## Evidence

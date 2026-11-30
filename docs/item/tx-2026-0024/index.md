@@ -90,6 +90,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-25 · The November 19th open meeting has passed and dropped off the feed. The next one it lists is Thursday, December 3rd, in the commissioners' hearing room and open to the public.
 - 2026-11-26 · Checked and unchanged. Still open, with no dated movement.
 - 2026-11-27 · The utility commission's open meeting feed still lists meetings well into next year, and the calendar reads as before.
+- 2026-11-28 · The commission's live meeting feed still lists its open meetings well into next year.
 - 2026-11-29 · The commission's meeting feed still publishes dates well into next year, and it still reads as a live calendar.
 
 ## Evidence

@@ -22,6 +22,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Admitted from UT Arlington's November 12th announcement. The trap is still in development, and its lead researcher expects a prototype next spring.
 - 2026-11-22 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-25 · Checked and unchanged. The decision still stands as decided.
+- 2026-11-28 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · The UT Arlington screwworm trap project still reads as funded, with no trap built yet.
 
 ## Evidence

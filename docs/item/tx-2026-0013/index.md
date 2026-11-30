@@ -52,6 +52,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-22 · The comptroller's list of current JETI agreements still opens with the Summit Next Gen jet fuel project in Galena Park ISD and still carries no data center.
 - 2026-11-25 · Checked and unchanged. The decision still stands as decided.
+- 2026-11-28 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · The comptroller's list of current JETI agreements still names no data center project.
 
 ## Evidence

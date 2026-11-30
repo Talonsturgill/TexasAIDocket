@@ -1,0 +1,303 @@
+<!doctype html>
+<!-- BESPOKE, 2026-11-28, frame 4 of 9, WHO BRINGS WHAT. One powered pad pulled apart vertically on a cobalt and peach studio
+     sweep, orthographic at a raked three quarter: a cut block of umber blackland clay with a red duct bank in section at the
+     bottom, the chamfered concrete pad with Riot's green padmount transformer at its near end in the middle, its top edge
+     ringed by the one yellow line, and above an air gap an empty frosted glass volume where the tenant's machines will go.
+     Below the yellow line is what Riot brings, above it is what the tenant brings. Type in the quiet upper right. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:612px; top:160px; width:392px">Riot brings power, the tenant brings machines</h1>
+<p class="dek" data-follow="28" style="left:614px; width:392px; font-size:24px; line-height:1.38">Riot delivers the land, the power infrastructure and the powered pads, and keeps owning and maintaining the high and medium voltage equipment. The tenant buys, installs, owns and runs the computing and bears substantially all operating costs, power included.</p>
+
+<script>window.FIG = {"leased_mw": 910, "acres": 332, "lease_years": 15, "phase1_mw": 400, "phase1_month": "September", "phase1_year": 2027, "phase1_share_pct": 44, "phase2_mw": 200, "phase2_month": "January", "phase2_year": 2028, "phase2_share_pct": 22, "phase3_mw": 310, "phase3_month": "July", "phase3_year": 2028, "phase3_share_pct": 34, "phase_sum": 910, "phase_count": 3, "phase1_cum_mw": 400, "phase2_cum_mw": 600, "rent_start_days": 60, "months_p1_to_p3": 10, "kv": 345, "site_gw": 1, "mw_per_acre": 2.7, "contract_bn": 28, "annual_rent_bn": 1.8, "extended_bn": 54, "extension_years": 5, "capex_per_mw_m": 6, "capex_bn": 5.5, "riot_funds_per_mw_m": 2, "reimbursed_per_mw_m": 4, "total_leased_mw": 1151, "corsicana_share_pct": 79, "amd_mw": 25, "built_year": 2023, "operational_year": 2024, "comment_close_day": 14, "hearing_request_day": 14, "delay_threshold_months": 24, "puc_project": 59999, "bay_mw": 10, "bays_p1": 40, "bays_p2": 20, "bays_p3": 31, "bays_total": 91, "bays_per_row": 10, "row_mw": 100};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-11-28-groundlease-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Who brings what", counter: "04 / 09", src: "c6 c5", fit: { min: 64, max: 84, maxLines: 3 } });
+  const RG = CH.rng(CH.SEED + 404);
+
+  /* THE FIGURES. FIG is empty on this frame (one of the deck's honest exceptions): nothing drawn here is a count, a length
+   * or a share. The check holds it so, and the layers are the copy's own split, two parties, so two parts of the stack. */
+  const F = window.FIG;
+  /* frame 4 draws no figure and reads none from FIG */
+
+  const R = CH.stage(TXT, gl, W, { near: 0.1, far: 400, fog: 0, exposure: 0.95 });
+  /* the sweep itself in the tone's deep violet and cobalt, so the light type reads on the studio and needs no wash */
+  TXT.studio(R, { tone: CH.TONE, w: 220, d: 70, h: 90, radius: 5, env: 0.9, hemi: 0.5, softbox: 5.0, floor: '#5b3fc4', wall: '#2236a6', top: '#1a2f9a' });
+  /* the floor is a lighter warm violet than the cobalt wall, so the stack visibly stands on a floor with a horizon behind it */
+  R.studio.sweep.position.z = 31;   /* floor runs well past the camera side, the cobalt wall rises 9 m behind the stack */
+
+  const phys = (name, p) => { const m = new THREE.MeshPhysicalMaterial(p); m.name = name; return m; };
+  const std = (name, p) => { const m = new THREE.MeshStandardMaterial(p); m.name = name; return m; };
+  const rb = (w, h, d, r, m) => TXT.roundedBox(w, h, d, r, m);
+  const put = (parent, mesh, x, y, z, cast) => { mesh.position.set(x, y, z); mesh.castShadow = cast !== false; mesh.receiveShadow = true; parent.add(mesh); return mesh; };
+  const tex = (wpx, hpx, paint, srgb) => { const c = document.createElement('canvas'); c.width = wpx; c.height = hpx; paint(c.getContext('2d'), wpx, hpx);
+    const t = new THREE.CanvasTexture(c); if (srgb !== false) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t; };
+
+  /* ---- THE STACK, metres, y up ------------------------------------------------------------------------------ */
+  const CL = { w: 14.0, h: 2.8, d: 6.4 };            /* the cut block of blackland clay */
+  const GAP1 = 1.25, GAP2 = 1.35;                       /* the two air gaps of the explode */
+  const PAD = { w: 13.0, h: 0.8, d: 5.2 };           /* the powered pad */
+  const PAD_Y0 = CL.h + GAP1, PAD_TOP = PAD_Y0 + PAD.h;
+  const MOD = { w: 8.4, h: 2.4, d: 3.4 };             /* the tenant's volume over the pad's footprint, drawn to illustrate */
+  const XFMR_X = 4.2, GHOST_X = -2.1, XS = 1.5;   /* the transformer is drawn half again its true size so its hardware reads */
+  const stack = new THREE.Group();
+
+  /* ---- LAYER 1: THE CLAY ---------------------------------------------------------------------------------- */
+  const PPM = 120;
+  const clayFace = (wm, hm, seed) => {
+    const r = CH.rng(seed), wpx = Math.round(wm * PPM), hpx = Math.round(hm * PPM);
+    const cracks = [];
+    for (let k = 0; k < Math.round(wm * 1.1); k++) {
+      let x = r() * wpx, y = 0; const pts = [[x, y]]; const len = (0.35 + r() * 0.55) * hpx;
+      while (y < len) { y += 6 + r() * 10; x += (r() - 0.5) * 9; pts.push([x, y]); }
+      cracks.push({ pts, w: 1.5 + r() * 3.2 });
+    }
+    const paintStrata = (g, bump) => {
+      /* topsoil, dark and rooty, then the umber vertisol, then the paler marl with caliche nodules */
+      const grd = g.createLinearGradient(0, 0, 0, hpx);
+      if (bump) { grd.addColorStop(0, '#808080'); grd.addColorStop(1, '#808080'); }
+      else { grd.addColorStop(0, '#4c3226'); grd.addColorStop(0.16, '#57392b'); grd.addColorStop(0.2, '#64432f'); grd.addColorStop(0.62, '#6b4a33');
+             grd.addColorStop(0.7, '#86613f'); grd.addColorStop(1, '#9a7449'); }
+      g.fillStyle = grd; g.fillRect(0, 0, wpx, hpx);
+      const rr = CH.rng(seed + 9);
+      for (let i = 0; i < wpx * hpx / 22; i++) { const v = rr(); g.fillStyle = bump ? (v < 0.5 ? 'rgba(40,40,40,0.25)' : 'rgba(220,220,220,0.25)')
+        : (v < 0.5 ? 'rgba(40,24,16,' + (rr() * 0.22).toFixed(3) + ')' : 'rgba(190,150,110,' + (rr() * 0.14).toFixed(3) + ')');
+        const s = 1 + rr() * 3.5; g.fillRect(rr() * wpx, rr() * hpx, s, s); }
+      /* trowel scrapes along the cut, slightly wavy */
+      for (let i = 0; i < 70; i++) { const y = rr() * hpx; g.strokeStyle = bump ? 'rgba(170,170,170,0.35)' : 'rgba(150,110,80,0.12)'; g.lineWidth = 1 + rr() * 2;
+        g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= wpx; x += 40) g.lineTo(x, y + Math.sin(x * 0.01 + i) * 3); g.stroke(); }
+      /* caliche nodules in the marl */
+      for (let i = 0; i < wm * 26; i++) { const x = rr() * wpx, y = hpx * (0.62 + rr() * 0.36), rad = 2 + rr() * 7;
+        g.fillStyle = bump ? '#e8e8e8' : 'rgba(228,206,170,0.85)'; g.beginPath(); g.ellipse(x, y, rad * 1.3, rad, rr() * 3, 0, 7); g.fill(); }
+      /* roots in the topsoil */
+      for (let i = 0; i < wm * 9; i++) { let x = rr() * wpx, y = 0; g.strokeStyle = bump ? 'rgba(200,200,200,0.5)' : 'rgba(170,128,88,0.55)'; g.lineWidth = 1 + rr() * 1.5;
+        g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 8; k++) { x += (rr() - 0.5) * 14; y += 4 + rr() * 9; g.lineTo(x, y); } g.stroke(); }
+      /* shrink cracks, the blackland's signature */
+      cracks.forEach(c => { g.strokeStyle = bump ? '#101010' : '#2d1c22'; g.lineWidth = c.w; g.lineJoin = 'round'; g.lineCap = 'round';
+        g.beginPath(); c.pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke();
+        if (!bump) { g.strokeStyle = 'rgba(150,108,78,0.5)'; g.lineWidth = 1; g.beginPath(); c.pts.forEach((p, i) => i ? g.lineTo(p[0] + c.w * 0.7, p[1]) : g.moveTo(p[0] + c.w * 0.7, p[1])); g.stroke(); } });
+    };
+    const map = tex(wpx, hpx, (g) => paintStrata(g, false));
+    const bump = tex(wpx, hpx, (g) => paintStrata(g, true), false);
+    const m = std('blackland-clay-cut-face', { map, bumpMap: bump, bumpScale: 3.0, roughness: 0.94, metalness: 0 });
+    m.userData.txSurface = 'dirt';
+    return m;
+  };
+  const clayBody = std('blackland-clay-dirt', { color: 0x5a4033, roughness: 0.95 });
+  const clay = new THREE.Group();
+  put(clay, rb(CL.w, CL.h, CL.d, 0.07, clayBody), 0, CL.h / 2, 0);
+  /* the two cut faces the camera sees, the front (+z) and the near end (+x), each a measured plate of strata and cracks */
+  const front = new THREE.Mesh(new THREE.PlaneGeometry(CL.w - 0.14, CL.h - 0.14), clayFace(CL.w - 0.14, CL.h - 0.14, 11));
+  front.userData.txBevel = false; put(clay, front, 0, CL.h / 2, CL.d / 2 + 0.004, false);
+  const endF = new THREE.Mesh(new THREE.PlaneGeometry(CL.d - 0.14, CL.h - 0.14), clayFace(CL.d - 0.14, CL.h - 0.14, 23));
+  endF.rotation.y = Math.PI / 2; endF.userData.txBevel = false; put(clay, endF, CL.w / 2 + 0.004, CL.h / 2, 0, false);
+  /* the top: dark topsoil with crack polygons and dry prairie grass */
+  const topMap = tex(1440, 512, (g, w, h) => {
+    g.fillStyle = '#4e3427'; g.fillRect(0, 0, w, h);
+    const rr = CH.rng(77);
+    for (let i = 0; i < 26000; i++) { g.fillStyle = rr() < 0.5 ? 'rgba(30,18,14,0.2)' : 'rgba(150,110,80,0.12)'; g.fillRect(rr() * w, rr() * h, 2, 2); }
+    g.strokeStyle = 'rgba(36,22,26,0.75)'; g.lineWidth = 2.2;
+    for (let i = 0; i < 90; i++) { let x = rr() * w, y = rr() * h; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 6; k++) { x += (rr() - 0.5) * 60; y += (rr() - 0.5) * 60; g.lineTo(x, y); } g.stroke(); }
+  });
+  const topM = std('blackland-clay-topsoil', { map: topMap, roughness: 0.97 }); topM.userData.txSurface = 'dirt';
+  const topP = new THREE.Mesh(new THREE.PlaneGeometry(CL.w - 0.14, CL.d - 0.14), topM); topP.rotation.x = -Math.PI / 2; topP.userData.txBevel = false;
+  put(clay, topP, 0, CL.h + 0.004, 0, false);
+  /* grass: crossed blades in tufts, dry gold and rust, thickest at the edges where the cut left the sod */
+  {
+    const blade = new THREE.BufferGeometry();
+    const bp = [], n = 5;
+    for (let b = 0; b < n; b++) { const a = b / n * Math.PI, lx = Math.cos(a) * 0.05, lz = Math.sin(a) * 0.05, tip = 0.22 + (b % 3) * 0.07, lean = (b - 2) * 0.03;
+      bp.push(-lx, 0, -lz, lx, 0, lz, lean, tip, lean * 0.5); }
+    blade.setAttribute('position', new THREE.Float32BufferAttribute(bp, 3)); blade.computeVertexNormals();
+    const gm = std('prairie-grass-blade', { color: 0xffffff, roughness: 0.8, side: THREE.DoubleSide }); gm.userData.txSurface = false;
+    const N = 520, im = new THREE.InstancedMesh(blade, gm, N), dm = new THREE.Object3D(), cols = [0xb89a52, 0x9c8a46, 0xc7a862, 0x7f7a3e, 0xa2703e];
+    for (let i = 0; i < N; i++) {
+      let x, z; const edge = RG() < 0.55;
+      if (edge) { const side = Math.floor(RG() * 4); x = side < 2 ? (RG() - 0.5) * (CL.w - 0.3) : (side === 2 ? 1 : -1) * (CL.w / 2 - 0.15 - RG() * 0.5);
+        z = side < 2 ? (side ? 1 : -1) * (CL.d / 2 - 0.15 - RG() * 0.5) : (RG() - 0.5) * (CL.d - 0.3); }
+      else { x = (RG() - 0.5) * (CL.w - 0.4); z = (RG() - 0.5) * (CL.d - 0.4); }
+      if (Math.abs(x - XFMR_X) < 1.0 && Math.abs(z) < 0.8) continue;
+      const s = 0.45 + RG() * 0.5;
+      dm.position.set(x, CL.h, z); dm.rotation.set(0, RG() * 6.28, 0); dm.scale.set(s, s * (0.8 + RG() * 0.6), s); dm.updateMatrix();
+      im.setMatrixAt(i, dm.matrix); im.setColorAt(i, new THREE.Color(cols[Math.floor(RG() * cols.length)]));
+    }
+    im.castShadow = true; im.receiveShadow = true; clay.add(im);
+  }
+  /* THE DUCT BANK in section on the front cut: red dyed concrete encasing two rows of three PVC conduits, cables in each */
+  {
+    const DB = { w: 1.7, h: 1.05, x: XFMR_X - 0.2, y: 1.15 };
+    const red = std('conc-duct-bank-red', { color: 0xc23a2a, roughness: 0.82 }); red.userData.txSurface = 'concrete';
+    const DBOUT = 0.0;   /* the envelope is cut flush with the section, packed soil round it */
+    const packed = std('packed-backfill-soil', { color: 0x4a3226, roughness: 0.97 }); packed.userData.txSurface = 'dirt';
+    put(clay, rb(DB.w + 0.36, DB.h + 0.32, 0.4, 0.04, packed), DB.x, DB.y, CL.d / 2 - 0.19);
+    put(clay, rb(DB.w, DB.h, 0.4, 0.03, red), DB.x, DB.y, CL.d / 2 - 0.185);
+    const pvc = std('pvc-conduit-grey', { color: 0xd9dde2, roughness: 0.5 }); pvc.userData.txSurface = 'plastic';
+    const bore = std('conduit-bore', { color: 0x2a2140, roughness: 0.9 }); bore.userData.txSurface = false;
+    const ins = std('cable-xlpe-jacket', { color: 0x232634, roughness: 0.55 }); ins.userData.txSurface = 'rubber';
+    const cu = std('cu-conductor', { color: 0xd88048, metalness: 0.95, roughness: 0.3 });
+    for (let row = 0; row < 2; row++) for (let col = 0; col < 3; col++) {
+      const x = DB.x + (col - 1) * 0.5, y = DB.y + (row - 0.5) * 0.48, z = CL.d / 2 + DBOUT + 0.03;   /* in front of the envelope's face, so the conduit ends show in the cut */
+      const ring = new THREE.Mesh(new THREE.RingGeometry(0.1, 0.128, 40), pvc); ring.userData.txBevel = false; put(clay, ring, x, y, z, false);
+      const disc = new THREE.Mesh(new THREE.CircleGeometry(0.12, 32), bore); disc.userData.txBevel = false; put(clay, disc, x, y, z - 0.002, false);
+      for (let k = 0; k < 3; k++) { const a = k / 3 * 6.283 + 0.5, cxp = x + Math.cos(a) * 0.05, cyp = y + Math.sin(a) * 0.05;
+        const c1 = new THREE.Mesh(new THREE.CircleGeometry(0.04, 18), ins); c1.userData.txBevel = false; put(clay, c1, cxp, cyp, z + 0.001, false);
+        const c2 = new THREE.Mesh(new THREE.CircleGeometry(0.017, 12), cu); c2.userData.txBevel = false; put(clay, c2, cxp, cyp, z + 0.002, false); }
+    }
+    /* the risers that leave it, capped above the clay where the pad's own conduits will meet them */
+    const cap = std('pvc-cap-blue', { color: 0x2d4fb4, roughness: 0.55 }); cap.userData.txSurface = 'plastic';
+    [-0.5, 0, 0.5].forEach((dz, i) => {
+      put(clay, new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.5, 24), pvc), XFMR_X + 2.4, CL.h + 0.25, dz);
+      put(clay, new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.07, 24), cap), XFMR_X + 2.4, CL.h + 0.53, dz);
+    });
+  }
+  stack.add(clay);
+
+  /* ---- LAYER 2: THE POWERED PAD AND RIOT'S EQUIPMENT ------------------------------------------------------ */
+  const pad = new THREE.Group();
+  const concTex = CH.concreteTex(THREE, 41); concTex.repeat.set(6, 2);
+  const conc = std('conc-pad-broom', { color: 0xd6bc9c, map: concTex, roughness: 0.86 }); conc.userData.txSurface = 'concrete';
+  const slab = put(pad, rb(PAD.w, PAD.h, PAD.d, 0.13, conc), 0, PAD_Y0 + PAD.h / 2, 0);
+  /* clay splash and staining up the pad's lower sides, the ground it was poured on still on it */
+  const splash = tex(1024, 64, (g, w, h) => {
+    const rr = CH.rng(5); const grd = g.createLinearGradient(0, 0, 0, h); grd.addColorStop(0, 'rgba(90,64,51,0)'); grd.addColorStop(1, 'rgba(90,64,51,0.55)');
+    g.fillStyle = grd; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2200; i++) { const y = h * Math.pow(rr(), 0.45); g.fillStyle = 'rgba(80,54,42,' + (rr() * 0.5).toFixed(2) + ')'; g.beginPath(); g.arc(rr() * w, y, 0.6 + rr() * 2.2, 0, 7); g.fill(); }
+  });
+  const splM = std('clay-splash-stain', { map: splash, transparent: true, roughness: 0.95, depthWrite: false }); splM.userData.txSurface = false;
+  [[PAD.w - 0.12, 0, PAD.d / 2 + 0.003, 0], [PAD.d - 0.12, PAD.w / 2 + 0.003, 0, Math.PI / 2]].forEach(([len, x, z, ry]) => {
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(len, PAD.h * 0.8), splM); p.rotation.y = ry; p.userData.txBevel = false;
+    put(pad, p, x, PAD_Y0 + PAD.h * 0.42, z, false); });
+  /* THE ONE YELLOW LINE: the pad's top edge, where Riot's part ends and the leased capacity begins */
+  /* a per frame accent: unlit and outside the tone curve, so the developed PNG samples the deck's #ffcc00 rather than the
+   * lemon the emissive chassis tape drifts to under this key and grade */
+  const tape = new THREE.MeshBasicMaterial({ color: 0xffcc00, toneMapped: false }); tape.name = 'tape-accent-yellow'; tape.userData.txSurface = false;
+  const T = 0.55, inset = 0.14, ty = PAD_TOP + 0.016;
+  const yl = new THREE.Group(); yl.name = 'yellow-line';
+  [[0, PAD.d / 2 - inset, PAD.w - 2 * inset + T, T], [0, -PAD.d / 2 + inset, PAD.w - 2 * inset + T, T]].forEach(([x, z, w, d]) => put(yl, rb(w, 0.03, d, 0.01, tape), x, ty, z, false));
+  [[PAD.w / 2 - inset, 0], [-PAD.w / 2 + inset, 0]].forEach(([x, z]) => put(yl, rb(T, 0.03, PAD.d - 2 * inset - T, 0.01, tape), x, ty, z, false));
+  pad.add(yl);
+  /* the tenant's end of the pad, ready and bare: four steel levelling plates where a module's corners land, capped stubs */
+  const galv = std('galv-steel-plate', { color: 0xb8c0c8, metalness: 0.8, roughness: 0.4 });
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => put(pad, rb(0.5, 0.03, 0.5, 0.006, galv), GHOST_X + sx * (MOD.w / 2 - 0.4), PAD_TOP + 0.015, sz * (MOD.d / 2 - 0.3)));
+  {
+    const pvc = std('pvc-conduit-stub', { color: 0xd9dde2, roughness: 0.5 }); pvc.userData.txSurface = 'plastic';
+    const cap = std('pvc-cap-blue', { color: 0x2d4fb4, roughness: 0.55 }); cap.userData.txSurface = 'plastic';
+    [-1.0, -0.6, -0.2].forEach((dz) => {
+      put(pad, new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.55, 22), pvc), GHOST_X + MOD.w / 2 - 0.5, PAD_TOP + 0.275, dz);
+      put(pad, new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.06, 22), cap), GHOST_X + MOD.w / 2 - 0.5, PAD_TOP + 0.58, dz);
+    });
+    const cuM = std('cu-ground-pigtail', { color: 0xc8703c, metalness: 0.9, roughness: 0.35 });
+    const pig = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.014, 8, 28, Math.PI * 1.5), cuM); pig.rotation.x = -Math.PI / 2;
+    put(pad, pig, GHOST_X + MOD.w / 2 - 0.4, PAD_TOP + 0.02, PAD.d / 2 - 1.1);
+  }
+  /* Riot's medium voltage equipment: the kit's padmount transformer in utility green on the pad's near end */
+  const xf = K.make('padmount_transformer', { seed: 2, xcolor: 0x2f7d4f });
+  xf.traverse((m) => { if (m.isMesh && m.material && /pmt-decal-(warn|unit|decal)/i.test(m.material.name || '')) {
+    const k = /warn/i.test(m.material.name) ? 0xe8742a : 0xeee8da; m.material = std('pmt-decal-blank', { color: k, roughness: 0.6 }); } });
+  xf.scale.setScalar(XS); xf.position.set(XFMR_X, PAD_TOP, 0.1);
+  pad.add(xf);
+  stack.add(pad);
+
+  /* ---- LAYER 3: THE TENANT'S PART, NOT YET THERE ----------------------------------------------------------- */
+  /* frosted glass with six faint rack rows inside it: the place and shape of the tenant's machines, with no machine built */
+  const GHOST_Y0 = PAD_TOP + GAP2;
+  const ghost = new THREE.Group();
+  const glass = phys('frosted-glass-ghost', { color: 0xffffff, transmission: 0.92, roughness: 0.32, thickness: 0.8, ior: 1.35,
+    attenuationColor: 0xb8c4ff, attenuationDistance: 10, specularIntensity: 0.45, clearcoat: 0.25, clearcoatRoughness: 0.55, metalness: 0 });
+  /* roughness held at 0.32 and above, specular halved: the softbox spreads over the frost instead of clipping to white */
+  glass.userData.txSurface = 'glass';
+  const gbox = rb(MOD.w, MOD.h, MOD.d, 0.3, glass);
+  put(ghost, gbox, GHOST_X, GHOST_Y0 + MOD.h / 2, 0, true);
+  /* two rows of cabinet silhouettes facing a lit aisle: the shape of what the tenant will bring, no detail, no machine built */
+  const cabM = std('ghost-cabinet-frost', { color: 0x9fb0f2, emissive: 0x4a5ad0, emissiveIntensity: 0.08, roughness: 0.62 }   /* opaque on purpose: the glass's transmission pass draws only opaque things, so a transparent cabinet vanishes behind the frost */); cabM.userData.txSurface = false;
+  const aisleM = new THREE.MeshBasicMaterial({ color: 0x5a3fb0 }); aisleM.name = 'ghost-aisle-light'; aisleM.userData.txSurface = false;
+  const CAB = { w: 0.6, gap: 0.09, d: 0.92, h: MOD.h - 0.55 }, AISLE = MOD.d - 0.4 - 2 * CAB.d;   /* a wide aisle so the two rows read apart at feed size */
+  const NCAB = Math.floor((MOD.w - 1.0 + CAB.gap) / (CAB.w + CAB.gap)), runL = NCAB * (CAB.w + CAB.gap) - CAB.gap;
+  let cabs = 0;
+  [-1, 1].forEach(side => { for (let i = 0; i < NCAB; i++) {
+    const c = rb(CAB.w, CAB.h, CAB.d, 0.02, cabM); c.userData.txBevel = false;
+    put(ghost, c, GHOST_X - runL / 2 + CAB.w / 2 + i * (CAB.w + CAB.gap), GHOST_Y0 + 0.12 + CAB.h / 2, side * (AISLE / 2 + CAB.d / 2), false); cabs++; } });
+  const aisle = new THREE.Mesh(new THREE.PlaneGeometry(runL, AISLE * 0.8), aisleM); aisle.rotation.x = -Math.PI / 2; aisle.userData.txBevel = false;
+  put(ghost, aisle, GHOST_X, GHOST_Y0 + 0.13, 0, false);
+  const aisleGlow = new THREE.PointLight(0xffd6a0, 1.4, 5, 2); aisleGlow.position.set(GHOST_X, GHOST_Y0 + 0.9, 0); ghost.add(aisleGlow);
+  if (cabs !== 2 * NCAB) throw new Error('ghost drew ' + cabs + ' cabinets, planned two rows of ' + NCAB);
+  stack.add(ghost);
+
+  TXT.add(R, stack);
+  /* seated: a tight dark core at the clay's foot and a wide soft falloff, so the block sits on the sweep rather than floating */
+  TXT.contact(R, clay, { layers: [{ spread: 0.03, opacity: 0.9 }, { spread: 0.16, opacity: 0.5 }, { spread: 0.5, opacity: 0.28 }] });
+
+  /* ---- CAMERA: orthographic, a 27 degree rake from the front right, so the near end with the transformer sits low right
+   * and the empty volume rises to the upper left, leaving the upper right quiet for the type --------------------------- */
+  const look = [0, 4.6, 0], CAZ = 58 * Math.PI / 180, CEL = 36 * Math.PI / 180, D = 80;
+  R.camera = new THREE.OrthographicCamera(-10, 10, 12.5, -12.5, 1, 300);
+  TXT.frame(R, { from: [look[0] + D * Math.sin(CAZ) * Math.cos(CEL), look[1] + D * Math.sin(CEL), look[2] + D * Math.cos(CAZ) * Math.cos(CEL)], look });
+  const cam = R.camera; cam.updateMatrixWorld(true);
+  /* fit: the stack fills the frame from the bottom left, clear of the footer wash, zoomed out only as far as it takes to keep
+   * the empty volume off the headline and the dek */
+  const TGT = { x0: 44, x1: 1036, y0: 150, y1: 1196 };   /* the clay sits low, into the quiet the footer's light wash leaves */
+  const inv = cam.matrixWorldInverse;
+  const camPts = (obj) => { const b3 = new THREE.Box3().setFromObject(obj), out = [];
+    [b3.min.x, b3.max.x].forEach(x => [b3.min.y, b3.max.y].forEach(y => [b3.min.z, b3.max.z].forEach(z => { const v = new THREE.Vector3(x, y, z).applyMatrix4(inv); out.push([v.x, v.y]); })));
+    return out; };
+  const sp = camPts(stack), keep = [gbox, slab, xf, clay.children[0]].map(camPts), gp = keep[0];
+  const mnx = Math.min(...sp.map(p => p[0])), mxx = Math.max(...sp.map(p => p[0])), mny = Math.min(...sp.map(p => p[1])), mxy = Math.max(...sp.map(p => p[1]));
+  const hull = (P) => { P = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], up = []; P.forEach(p => { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); });
+    P.slice().reverse().forEach(p => { while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); });
+    return lo.slice(0, -1).concat(up.slice(0, -1)); };
+  const inHull = (H, q) => H.every((a, i) => { const b = H[(i + 1) % H.length]; return (b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0]) >= 0; });
+  const typeRects = ['#hook', '.dek'].map(q => document.querySelector(q).getBoundingClientRect());
+  let s = 0.6 * Math.max((mxx - mnx) / (TGT.x1 - TGT.x0), (mxy - mny) / (TGT.y1 - TGT.y0));
+  const gxMin = Math.min(...gp.map(q => q[0]));
+  /* the glass volume's left end is held 44 px in from the edge, so only the clay's far end may run off the left */
+  const sxMax = Math.max(...sp.map(q => q[0])), RX = 720;
+  /* the stack's right extreme is held at RX, so the right of the frame stays clean sweep for the type */
+  const place = () => { cam.left = sxMax - RX * s; cam.right = cam.left + CH.W * s; cam.top = mny + TGT.y1 * s; cam.bottom = cam.top - CH.H * s; };
+  const toPx = (p) => [(p[0] - cam.left) / s, (cam.top - p[1]) / s];
+  const clash = () => { const Hs = keep.map(P => hull(P.map(toPx))); return typeRects.some(r => { for (let i = 0; i <= 12; i++) for (let j = 0; j <= 12; j++) {
+    if (Hs.some(H => inHull(H, [r.left - 22 + (r.width + 44) * i / 12, r.top - 22 + (r.height + 44) * j / 12]))) return true; } return false; }); };
+  const fits = () => { const st = sp.map(toPx), g = gp.map(toPx); return Math.min(...st.map(q => q[1])) >= 140 && Math.min(...g.map(q => q[0])) >= 16; };
+  for (let it = 0; it < 90; it++) { place(); if (!clash() && fits()) break; s *= 1.015; }
+  /* SCALE AND SEAT: 1.25x past the fit, the stack's right extreme held at 680 px and its lowest corner at 1285 px, so the
+   * clay runs off the left edge and down into the footer while the right column stays clean for the type */
+  s = s / 1.25;
+  cam.left = sxMax - 680 * s; cam.right = cam.left + CH.W * s; cam.top = mny + 1285 * s; cam.bottom = cam.top - CH.H * s;
+  if (clash()) throw new Error('a layer of the stack still crosses the type after the fit');
+  cam.updateProjectionMatrix();
+
+  /* ---- LIGHT: the deck's key from the front left, raised so each layer drops its shadow on the one below ------------- */
+  const spec = CH.rigSpec(W, 22, 4096);
+  spec.key = Object.assign({}, spec.key, { i: (spec.key.i || 4) * 0.92, radius: 6 });
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts([0, 3.5, 0], { distance: 60, shadowFar: 140, normalBias: 0.02 }), { light: { az: -42, el: 50 } }));
+  /* a cool rim from behind and left, no shadow, so the frosted cabinets and the glass edges catch a cyan line */
+  { const rim = new THREE.DirectionalLight(0xa8dcff, 2.4); rim.position.set(-30, 26, -40); rim.castShadow = false; R.scene.add(rim); }
+  TXT.weather(R, { grime: 0.25, height: 0.9 });
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  /* no seat washes: the type stands on the violet sweep itself */
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 220 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

@@ -41,6 +41,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked again. Kodiak's Interstate 45 lane between Dallas and Houston is still the one it named first.
 - 2026-11-22 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-25 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-11-28 · Kodiak still names the Dallas to Houston lane as its first driverless route and has not said the driver is out.
 - 2026-11-29 · Kodiak's Dallas to Houston lane still awaits the driverless launch the company described.
 
 ## Evidence

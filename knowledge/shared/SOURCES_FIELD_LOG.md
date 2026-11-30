@@ -2762,6 +2762,16 @@ Register poll found nothing Texas specific.** The PUCT, CourtListener and Tribun
 re-measure first requested three cited pages (www.newschannel6now.com, www.fox34.com, www.utep.edu) before it
 consulted the crawl boundary; no response was used, the script was corrected, and nothing else was routed around.
 
+## 2026-11-28 (carousel no. 91, built as no. 90 and shipped late on 2026-11-30)
+
+**Riot Platforms' news release and its Corsicana location page answered** and carry every lease term the deck
+prints. **The TDLR Architectural Barriers print page for project TABS2026020144 answered** with the Corsicana
+building and Navarro County, which is the official record behind the county. **The PUCT Interchange PDF for
+Project 59999 (59999_4_1699922.PDF) answered** with the request for comments and the December 14th date. **A
+Soluna release url redirected** away from the release it was found under, so a scout lead from it was not used.
+**A Lockheed Martin page returned 403** to the fetch and was not used. Neither was routed around. **The Federal
+Register poll found nothing Texas specific.** The CourtListener and Tribune polls were not run.
+
 ## 2026-11-29 (carousel no. 90)
 
 **Soluna's release url for tx-2026-0233 now redirects to its news index**, so the item's quotes could not be

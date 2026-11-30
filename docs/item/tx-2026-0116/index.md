@@ -52,6 +52,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked again. The Dallas briefing on the Flock plate reader program still stands as set, with no new committee action.
 - 2026-11-22 · Checked and unchanged. Still open, with no dated movement.
 - 2026-11-25 · Checked and unchanged. Still open, with no dated movement.
+- 2026-11-28 · The Dallas committee briefing on the police plate reader program still stands as the last dated step.
 - 2026-11-29 · Dallas's committee briefing on the Flock program still reads as scheduled, with no council action after it.
 
 ## Evidence

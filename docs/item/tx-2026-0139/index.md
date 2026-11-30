@@ -51,6 +51,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked again. ERCOT's curtailment approach for large loads under Senate Bill 6 is still a draft after the workshop.
 - 2026-11-22 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-25 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-11-28 · ERCOT's workshop on curtailing a large load under Senate Bill 6 has not turned into a posted procedure.
 - 2026-11-29 · The grid operator's work on curtailing a large load under Senate Bill 6 still has no adopted procedure.
 
 ## Evidence

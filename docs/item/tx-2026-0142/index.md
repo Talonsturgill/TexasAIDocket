@@ -44,6 +44,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-18 · The State Board of Education's posted item for the required money course still carries the adopted text that names AI tools.
 - 2026-11-20 · The State Board of Education's final adoption of the required money course still stands on its own page.
 - 2026-11-25 · Checked and unchanged. The decision still stands as decided.
+- 2026-11-28 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · The board's high school money course still names AI tools in the adopted text the record quotes.
 
 ## Evidence

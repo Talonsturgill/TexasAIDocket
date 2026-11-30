@@ -1,0 +1,18 @@
+{"lens": "integrity", "round": 2,
+ "criteria": [
+  {"name": "artwork_craft", "weight": 0.22, "score": 7.4, "why": "Most frames are bespoke and lit with violet leaning shadows. Frames 3 and 8 pass the v2 showstopper test and frame 7 was made for its sentence. Frame 2's top 45 percent is flat type field, the tray is flat colour sectors and the true scale chip is 9.9 px. Frame 5 is bottom light with a noisy wall. Frame 4 is close to an object in a void. Frames 1, 6 and 9 share the pad module."},
+  {"name": "deck_coherence", "weight": 0.12, "score": 8.0, "why": "The spine holds and gold pills mean one thing. The bay motif changes state across 1, 6 and 9. Frame 2's cobalt void and frame 5's speckled interior sit outside the dusk field family."},
+  {"name": "claim_integrity", "weight": 0.20, "score": 8.0, "why": "Every slide numeral traces, bay counts are computed and all sources are primary. Four looser spots, none changing a fact. Frame 6's 'One bay, 10 MW' reads like an equipment unit and the drawing disclosure is only on frame 1. Frame 3's 'A direct 345 kV line feeds the campus' is stronger than c13's transmission interconnection. Frame 9 sets the PUCT draft under the Riot headline with no claim that it reaches an interconnected site. first_comment lists c9, which no slide cites, and omits c15, which slide 7 cites, both the same release URL."},
+  {"name": "story_and_stakes", "weight": 0.16, "score": 7.8, "why": "County, parties, decision, body, docket and deadline are named. The Texan stake is general and the deck never says why idle but paid 910 MW matters to grid or water planning."},
+  {"name": "sequence_and_momentum", "weight": 0.10, "score": 7.6, "why": "The cover earns the swipe and frame 5 is the turn. Frames 2 and 3 could merge. Frame 9's headline repeats frame 6."},
+  {"name": "voice", "weight": 0.10, "score": 7.4, "why": "Clean and careful. Release heavy, with Riot says opening most bodies. Only the caption hook has a voice."},
+  {"name": "variety", "weight": 0.10, "score": 7.3, "why": "The wonder tone differs from the last four decks. Empty pads as a drawing unit recur from no. 69, no. 75 and no. 76."}
+ ],
+ "weighted_score": 7.67, "hard_fails": [], "ship": false,
+ "one_sentence_fix": "Give frame 9 a fact a reader can act on instead of a repeat of frame 6, either sourcing whether the Project 59999 agreement reaches an interconnected site like Corsicana or scoping the line to new interconnections.",
+ "artwork_weakest_frames": [
+  {"slide": 2, "problem": "Flat cobalt type field over a tray of flat colour sectors with a 10 px chip, reading at feed size as a pin on an orange blob.", "fix": "Lower to about 30 degrees and push in so the tray runs off both edges from y 700 down, with Navarro casting onto its neighbours and an accent pill leader to the chip."},
+  {"slide": 4, "problem": "An isometric pad block floats on a flat violet field with no ground or contact.", "fix": "Seat it on a sweep or caliche ground with a contact shadow and crop so it fills half the frame and runs off the lower left."},
+  {"slide": 5, "problem": "Dead bottom third under the headline and a speckled wall that reads as noise.", "fix": "Drop the camera so the bus and switch base run into the bottom third, and use a smooth lit painted steel wall with one soft gradient."},
+  {"slide": 9, "problem": "The same pad module as frames 1 and 6 at a similar raking angle, so the close reads as a re-render.", "fix": "Go low at one lit bay's edge with the others receding, or light only the 40 first phase bays among the unlit 51 of the full 91."}
+ ]}

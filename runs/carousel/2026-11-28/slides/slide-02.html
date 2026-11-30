@@ -1,0 +1,229 @@
+<!doctype html>
+<!-- 2026-11-28, frame 2 of 9, NAVARRO COUNTY (c25 c12). BESPOKE, txthree. A tabletop model in the wonder studio: the real county
+     outlines around Corsicana (assets/geo/tx-counties.topo.json), clipped to a round chalk tray and extruded as chamfered
+     slabs, Navarro County raised high in umber blackland clay among lower neighbours in copper prairie, limestone, ochre and
+     rust, the chalk base showing between them. At the Corsicana gazetteer point (assets/geo/tx-places.json) stands the
+     332 acre parcel as a true scale square chip on its plinth with a lathed pin at its corner. Nothing is shown magnified. The square is never the real parcel shape. No text, no logo, no site, no building. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:150px; width:920px; text-align:left">In Navarro County, on the ERCOT grid</h1>
+<p class="dek" data-follow="20" style="left:82px; width:800px; font-size:29px">The state's filing for Riot's Corsicana data center building lists Navarro County. Riot says the site has direct access to 1 GW of high voltage capacity in the ERCOT market.</p>
+<script>window.FIG = {"leased_mw": 910, "acres": 332, "lease_years": 15, "phase1_mw": 400, "phase1_month": "September", "phase1_year": 2027, "phase1_share_pct": 44, "phase2_mw": 200, "phase2_month": "January", "phase2_year": 2028, "phase2_share_pct": 22, "phase3_mw": 310, "phase3_month": "July", "phase3_year": 2028, "phase3_share_pct": 34, "phase_sum": 910, "phase_count": 3, "phase1_cum_mw": 400, "phase2_cum_mw": 600, "rent_start_days": 60, "months_p1_to_p3": 10, "kv": 345, "site_gw": 1, "mw_per_acre": 2.7, "contract_bn": 28, "annual_rent_bn": 1.8, "extended_bn": 54, "extension_years": 5, "capex_per_mw_m": 6, "capex_bn": 5.5, "riot_funds_per_mw_m": 2, "reimbursed_per_mw_m": 4, "total_leased_mw": 1151, "corsicana_share_pct": 79, "amd_mw": 25, "built_year": 2023, "operational_year": 2024, "comment_close_day": 14, "hearing_request_day": 14, "delay_threshold_months": 24, "puc_project": 59999, "bay_mw": 10, "bays_p1": 40, "bays_p2": 20, "bays_p3": 31, "bays_total": 91, "bays_per_row": 10, "row_mw": 100};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-11-28-groundlease-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/topojson-client.min.js"></script>
+<script src="@@ASSETS@@/js/txgeo.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  /* HONEST. The one figure is FIG.acres. The parcel chip is a square whose AREA is FIG.acres at the model's own scale,
+   * computed from the equal area projection and checked below; it is a square on purpose, never the real parcel shape.
+   * Nothing is magnified, so the chip's size against the county is the true comparison. The county shapes are the committed Census geometry, the chip stands at the committed gazetteer point for
+   * Corsicana, the slab heights are exaggerated to make a model, and the materials are drawn to illustrate the ground. */
+  const FIG = window.FIG;
+  if (!(FIG.acres > 0)) throw new Error("frame 2 draws one figure, acres, and it is missing");
+
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Navarro County", counter: "02 / 09", src: "c25 c12", fit: { min: 72, max: 98, maxLines: 2 } });
+  const R = CH.stage(TXT, gl, W, { fov: 30, near: 0.1, far: 400, fog: 0 });
+  /* the sweep: a 60 unit floor shifted toward the camera so it runs under the tray to the frame's foot, its wall kept just
+   * behind the tray, and cobalt on floor, wall and top so the type stands on the tone's deep blue */
+  /* round 3: the wall stands well back of the tray (its foot at z -14) and floor and wall take one cobalt, then a linear fog in
+   * that same cobalt swallows the floor from just past the tray's far rim, so no floor to wall seam is left to show */
+  const sweep = TXT.studio(R, { tone: "wonder", w: 120, d: 80, h: 40, radius: 6, env: 0.95, hemi: 0.6, floor: "#2f50bc", wall: "#2f4fb8", top: "#1f3fa8" });
+  sweep.position.z = 40 - 14;
+  R.scene.fog = new THREE.Fog(new THREE.Color("#2c4cb6"), 21.5, 33);
+
+  /* THE GEOGRAPHY, from the committed files only */
+  const xget = (u) => new Promise((ok, no) => { const r = new XMLHttpRequest(); r.open("GET", u); r.onload = () => (r.status === 0 || r.status === 200) ? ok(JSON.parse(r.responseText)) : no(new Error("slide 02: could not read " + u)); r.onerror = () => no(new Error("slide 02: could not read " + u)); r.send(); });
+  const topo = await xget("@@ASSETS@@/geo/tx-counties.topo.json");
+  const gaz = await xget("@@ASSETS@@/geo/tx-places.json");
+  const counties = TXGeo.counties(topo), state = TXGeo.outline(topo);
+  const corsP = gaz.places.find(p => p.id === "metro-corsicana");
+  if (!corsP) throw new Error("Corsicana is missing from the gazetteer");
+  const CORS = [corsP.lon, corsP.lat];
+  const proj = TXGeo.texasProjection(state, [[0, 0], [1080, 1350]]);
+  const path = d3.geoPath(proj);
+  /* map scale from the equal area projection: a small lon/lat square's projected area against its area on the sphere */
+  const R_EARTH = 6371008.8, M2_PER_ACRE = 4046.86;
+  const pxPerM = (() => { const e = 0.02, sq = { type: "Polygon", coordinates: [[[CORS[0] - e, CORS[1] - e], [CORS[0] - e, CORS[1] + e], [CORS[0] + e, CORS[1] + e], [CORS[0] + e, CORS[1] - e], [CORS[0] - e, CORS[1] - e]]] };
+    let m2 = d3.geoArea(sq) * R_EARTH * R_EARTH; if (m2 > 2 * Math.PI * R_EARTH * R_EARTH) m2 = 4 * Math.PI * R_EARTH * R_EARTH - m2;
+    return Math.sqrt(Math.abs(path.area(sq)) / m2); })();
+  /* THE MODEL SCALE: one scene unit is 10 km. x east, z south, centred on Corsicana. */
+  const KM_PER_UNIT = 10, c0 = proj(CORS);
+  const toW = (ll) => { const p = proj(ll); return [(p[0] - c0[0]) / pxPerM / 1000 / KM_PER_UNIT, (p[1] - c0[1]) / pxPerM / 1000 / KM_PER_UNIT]; };
+
+  /* the tray: every county ring clipped to a 96 sided circle (Sutherland Hodgman, the clip is convex) */
+  const TRAY_R = 4.5, NSEG = 96, circ = [];
+  for (let i = 0; i < NSEG; i++) { const a = i / NSEG * Math.PI * 2; circ.push([TRAY_R * Math.cos(a), TRAY_R * Math.sin(a)]); }
+  function clip(poly) {
+    let out = poly;
+    for (let i = 0; i < NSEG && out.length; i++) {
+      const A = circ[i], B = circ[(i + 1) % NSEG], inp = out; out = [];
+      const side = (p) => (B[0] - A[0]) * (p[1] - A[1]) - (B[1] - A[1]) * (p[0] - A[0]);
+      for (let k = 0; k < inp.length; k++) {
+        const P = inp[k], Q = inp[(k + 1) % inp.length], sp = side(P), sq = side(Q);
+        if (sp >= 0) out.push(P);
+        if ((sp >= 0) !== (sq >= 0)) { const t = sp / (sp - sq); out.push([P[0] + t * (Q[0] - P[0]), P[1] + t * (Q[1] - P[1])]); }
+      }
+    }
+    return out;
+  }
+  const rings = [];   /* { name, ring (world x,z) } */
+  for (const f of counties.features) {
+    const g = f.geometry, polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+    for (const p of polys) {
+      const ring = p[0].map(toW);
+      if (!ring.some(q => Math.hypot(q[0], q[1]) < TRAY_R + 1)) continue;
+      const c = clip(ring.slice(0, -1));
+      if (c.length >= 3) rings.push({ name: f.properties.name, ring: c, full: ring });
+    }
+  }
+  const nav = rings.find(r => r.name === "Navarro");
+  if (!nav) throw new Error("Navarro is not on the tray");
+  if (nav.full.some(q => Math.hypot(q[0], q[1]) > TRAY_R - 0.15)) throw new Error("the whole of Navarro must sit inside the tray");
+  { let inside = false; const r = nav.full; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { if (((r[i][1] > 0) !== (r[j][1] > 0)) && (0 < (r[j][0] - r[i][0]) * (0 - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0])) inside = !inside; }
+    if (!inside) throw new Error("the Corsicana point must sit inside Navarro County"); }
+
+  /* MATERIALS, named for what they are so the surface pass gives each its tooth */
+  const crackTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    g.fillStyle = "#ffffff"; g.fillRect(0, 0, w, h);
+    const rnd = CH.rng(77), pts = [], N = 26;
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) pts.push([(i + 0.15 + 0.7 * rnd()) * w / N, (j + 0.15 + 0.7 * rnd()) * h / N]);
+    const img = g.getImageData(0, 0, w, h), d = img.data, cell = w / N;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const gi = Math.floor(x / cell), gj = Math.floor(y / cell); let d1 = 1e9, d2 = 1e9;
+      for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const ii = (gi + a + N) % N, jj = (gj + b + N) % N, p = pts[ii * N + jj];
+        let dx = x - p[0], dy = y - p[1]; dx -= Math.round(dx / w) * w; dy -= Math.round(dy / h) * h; const dd = Math.hypot(dx, dy); if (dd < d1) { d2 = d1; d1 = dd; } else if (dd < d2) d2 = dd; }
+      const e = d2 - d1, k = e < 2.4 ? 0.45 + 0.55 * e / 2.4 : 0.92 + 0.08 * rnd(), q = (y * w + x) * 4;
+      d[q] = d[q + 1] = d[q + 2] = Math.round(255 * k);
+    }
+    g.putImageData(img, 0, 0);
+  }, [1, 1]);
+  crackTex.repeat.set(0.32, 0.32);
+  /* the neighbours' field quilt: a patchwork of fields 1 to 3 km across with darker hedgerow seams, so the prairie slabs carry
+   * tooth instead of flat colour (one texture tile is 4 scene units, 40 km) */
+  const quiltTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    g.fillStyle = "#ffffff"; g.fillRect(0, 0, w, h);
+    const rnd = CH.rng(311);
+    let y = 0;
+    while (y < h) { const rh = 14 + rnd() * 40; let x = 0;
+      while (x < w) { const rw = 10 + rnd() * 30 + (rnd() < 0.3 ? rnd() * 60 : 0), v = Math.round(255 * (0.7 + 0.3 * rnd()));
+        g.fillStyle = "rgb(" + v + "," + v + "," + v + ")"; g.fillRect(x, y, rw, rh);
+        /* a few furrowed fields */
+        if (rnd() < 0.35) { g.strokeStyle = "rgba(0,0,0,0.06)"; g.lineWidth = 1; for (let k = x + 3; k < x + rw; k += 4) { g.beginPath(); g.moveTo(k, y); g.lineTo(k, y + rh); g.stroke(); } }
+        g.strokeStyle = "rgba(40,20,10,0.16)"; g.lineWidth = 1.2; g.strokeRect(x + 0.8, y + 0.8, rw - 1.6, rh - 1.6);
+        x += rw; }
+      y += rh; }
+  }, [1, 1]);
+  quiltTex.repeat.set(0.3, 0.3);
+  const mat = (name, o, surf) => { const m = new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.9, metalness: 0 }, o)); m.name = name; if (surf) m.userData.txSurface = surf; return m; };
+  const M = {
+    clay: mat("blackland-clay-dirt", { color: 0x9a5530, map: crackTex, roughness: 0.94 }, "concrete"),
+    chalk: mat("chalk-conc-base", { color: 0xeee6da, roughness: 0.95 }, "concrete"),
+    copper: mat("copper-prairie-dirt", { color: 0xd4652a, map: quiltTex, roughness: 0.92 }, "concrete"),
+    lime: mat("limestone-conc", { color: 0xf2c27a, map: quiltTex, roughness: 0.9 }, "concrete"),
+    ochre: mat("ochre-loam-dirt", { color: 0xe9a032, map: quiltTex, roughness: 0.92 }, "concrete"),
+    rust: mat("rust-loam-dirt", { color: 0xb8462c, map: quiltTex, roughness: 0.92 }, "concrete"),
+    chip: mat("chip-conc-pad", { color: 0xfff4e4, roughness: 0.8 }, "concrete"),
+    plinth: mat("plinth-limestone-conc", { color: 0xd9c4a2, roughness: 0.85 }, "concrete"),
+    steel: mat("galv-steel", { color: 0xc4ccd6, metalness: 0.85, roughness: 0.32 }, "metal"),
+    brass: mat("brass-cast-metal", { color: 0xe0b060, metalness: 0.9, roughness: 0.3 }, "metal"),
+    glaze: mat("pin-glaze-plastic", { color: 0xfff1dc, roughness: 0.22 }, "plastic")
+  };
+  const NEIGH = [M.copper, M.lime, M.ochre, M.rust, M.copper, M.ochre, M.lime, M.rust];
+
+  /* THE TRAY: a chalk drum with a rounded rim, the counties seated on it */
+  const BASE_H = 0.12;
+  const drum = new THREE.Mesh(new THREE.CylinderGeometry(TRAY_R + 0.18, TRAY_R + 0.24, BASE_H, 128), M.chalk);
+  drum.position.y = BASE_H / 2; TXT.add(R, drum);
+  const H_NAV = 0.62, BEV = 0.03;
+  const slab = (ring, h, m) => {
+    const sh = new THREE.Shape(ring.map(q => new THREE.Vector2(q[0], -q[1])));
+    const g = new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: true, bevelThickness: BEV, bevelSize: BEV, bevelOffset: -0.05, bevelSegments: 3, steps: 1, curveSegments: 1 });
+    const me = new THREE.Mesh(g, m); me.rotation.x = -Math.PI / 2; me.position.y = BASE_H + BEV; me.userData.txBevel = false;
+    TXT.add(R, me); return me;
+  };
+  let ni = 0; const heights = {};
+  for (const r of rings) {
+    if (r === nav) continue;
+    const h = 0.12 + 0.07 * ((ni * 37) % 5) / 4; heights[r.name] = h;
+    slab(r.ring, h, NEIGH[ni++ % NEIGH.length]);
+  }
+  slab(nav.ring, H_NAV, M.clay);
+  if (Object.values(heights).some(h => h >= H_NAV / 3)) throw new Error("Navarro must stand well above every neighbour");
+  const TOP = BASE_H + BEV + H_NAV + BEV;
+
+  /* THE PARCEL CHIP at Corsicana: true scale. Side in metres = sqrt(acres x 4046.86), in units at KM_PER_UNIT. */
+  const SIDE_M = Math.sqrt(FIG.acres * M2_PER_ACRE), SIDE = SIDE_M / 1000 / KM_PER_UNIT;
+  { const acresDrawn = (SIDE * KM_PER_UNIT * 1000) ** 2 / M2_PER_ACRE;
+    if (Math.abs(acresDrawn - FIG.acres) > 0.01) throw new Error("the chip draws " + acresDrawn + " acres, FIG says " + FIG.acres); }
+  const chipGroup = (s, hp, hc) => {
+    const g = new THREE.Group();
+    const pl = TXT.roundedBox(s, hp, s, Math.min(s * 0.06, hp * 0.4), M.plinth); pl.position.y = hp / 2; g.add(pl);
+    const ch = TXT.roundedBox(s, hc, s, Math.min(s * 0.05, hc * 0.4), M.chip); ch.position.y = hp + hc / 2; g.add(ch);
+    g.userData.top = hp + hc; return g;
+  };
+  const chip = chipGroup(SIDE, 0.022, 0.03); chip.position.set(0, TOP, 0); TXT.add(R, chip);
+
+  /* THE PIN, lathed and upright at the chip's north east corner: foot washer, needle, turned collar, glazed head */
+  const lathe = (pts, m) => new THREE.Mesh(new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), 40), m);
+  const pin = new THREE.Group();
+  pin.add(lathe([[0, 0], [0.034, 0], [0.036, 0.004], [0.034, 0.01], [0.012, 0.014], [0.0075, 0.02], [0.0075, 0.3], [0, 0.3]], M.steel));
+  pin.add(lathe([[0, 0.29], [0.012, 0.29], [0.026, 0.3], [0.03, 0.315], [0.026, 0.33], [0.014, 0.338], [0.014, 0.37], [0, 0.37]], M.brass));
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.058, 40, 24), M.glaze); head.position.y = 0.415; pin.add(head);
+  pin.scale.setScalar(0.8); pin.position.set(SIDE / 2 + 0.012, TOP + 0.052, -SIDE / 2 - 0.012); TXT.add(R, pin);
+  /* the pin stands on the chip's corner tier, so its foot sits half on the chip top */
+  pin.position.y = TOP + chip.userData.top;
+
+  /* THE FINDER: a thin accent ring laid on the clay around the true scale chip, so the eye finds the chip without anything
+   * being magnified. It marks a place and measures nothing, so it carries no figure. */
+  const RING_R = 0.3, RING_W = 0.026;
+  const ringMat = new THREE.MeshBasicMaterial({ color: 0xffc600, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  ringMat.name = "accent-ring-marker"; ringMat.userData.txSurface = false;
+  const ring = new THREE.Mesh(new THREE.RingGeometry(RING_R - RING_W / 2, RING_R + RING_W / 2, 128), ringMat);
+  ring.rotation.x = -Math.PI / 2; ring.position.set(0, TOP + 0.004, 0); ring.userData.txBevel = false; ring.castShadow = false;
+  TXT.add(R, ring);
+  if (RING_R - RING_W / 2 <= SIDE * Math.SQRT1_2) throw new Error("the finder ring must clear the chip");
+
+  /* CAMERA: raked 45 degrees off plan from the south, toward Corsicana, the tray low in the frame under the type */
+  /* round 3: a 30 degree rake, pushed in so the tray runs off both sides, Corsicana a little below centre; a low key from behind
+   * on the north west so Navarro's raised walls cast long and forward across the southern neighbours */
+  const D = 17.5, EL = 30 * Math.PI / 180;
+  CH.aim(THREE, R, TXT, [0, D * Math.sin(EL), D * Math.cos(EL)], [0, TOP, 0], 560, 895, 30);
+  TXT.deckRig(R, CH.rigSpec(W, 12, 4096), Object.assign(CH.rigOpts([0.4, 0, 0], { distance: 40, shadowFar: 120, normalBias: 0.01 }), { light: { az: -135, el: 22 } }));
+
+  /* checks on what the camera shows: the whole Navarro outline in frame and clear of the type */
+  const dekR = document.querySelector(".dek").getBoundingClientRect(), typeBottom = dekR.bottom;
+  { const far = CH.project(THREE, R, [0, TOP, -TRAY_R - 0.24]), L = CH.project(THREE, R, [-TRAY_R - 0.24, BASE_H, 0]), Rt = CH.project(THREE, R, [TRAY_R + 0.24, BASE_H, 0]);
+    let navTop = 1e9; for (const q of nav.full) navTop = Math.min(navTop, CH.project(THREE, R, [q[0], TOP, q[1]])[1]);
+    console.error("slide-02 tray far rim y " + far[1].toFixed(0) + ", Navarro top y " + navTop.toFixed(0) + ", tray x " + L[0].toFixed(0) + " to " + Rt[0].toFixed(0) + ", type ends " + typeBottom.toFixed(0));
+    if (far[1] < typeBottom + 60) throw new Error("the tray's far rim runs under the type");
+    if (!(L[0] < 0 && Rt[0] > 1080)) throw new Error("the tray must run off both sides of the frame"); }
+  { const t0 = CH.project(THREE, R, [-SIDE / 2, TOP, 0]), t1 = CH.project(THREE, R, [SIDE / 2, TOP, 0]);
+    console.error("slide-02 chip side " + SIDE_M.toFixed(1) + " m, true chip " + Math.hypot(t1[0] - t0[0], t1[1] - t0[1]).toFixed(1) + " px"); }
+
+  const cx = CH.develop(await TXT.snapshot(R, {}), gl);
+  CH.seat(cx, { a: 0.22, fade: 200 });
+  TXLOOK.footWash(cx, { tone: "wonder", a: 0.72, height: 230 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

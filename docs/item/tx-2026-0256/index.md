@@ -23,6 +23,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 
 - 2026-11-22 · Admitted from UT Austin's November 17th announcement. Horizon is open to early users, and its CPU servers are due in early 2027.
 - 2026-11-25 · Checked and unchanged. The decision still stands as decided.
+- 2026-11-28 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · Horizon's opening to its first researchers still reads as the university announced it.
 
 ## Evidence

@@ -47,6 +47,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked again. Richardson ISD's legislative ask still puts classroom AI guidance first, with no newer draft posted.
 - 2026-11-22 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-25 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-11-28 · Richardson ISD's draft legislative ask still puts classroom AI guidance first, and no adopted version has been posted.
 - 2026-11-29 · Richardson ISD's legislative ask still puts classroom AI guidance first, with no final board adoption shown.
 
 ## Evidence

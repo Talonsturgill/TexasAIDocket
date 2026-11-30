@@ -48,6 +48,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked again. The water board's questions stand as ERCOT relayed them, and the request still carries its December date.
 - 2026-11-22 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-25 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-11-28 · ERCOT's questions for data centers on behalf of the water board have no published results yet.
 - 2026-11-29 · The grid operator's questions for data centers on behalf of the water board still show no published answers.
 
 ## Evidence

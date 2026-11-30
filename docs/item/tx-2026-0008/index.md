@@ -52,6 +52,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked again. The code still carries the three competing Subchapter S versions, and no cleanup bill has been enacted to merge them.
 - 2026-11-22 · Checked and unchanged. Still open, with no dated movement.
 - 2026-11-25 · Checked and unchanged. Still open, with no dated movement.
+- 2026-11-28 · Chapter 2054 still carries its competing AI subchapters with the duplicated section numbers. No cleanup bill has reached the code.
 - 2026-11-29 · The Government Code still carries the three AI subchapters under one letter, and the duplicated section numbers are still there.
 
 ## Evidence

@@ -54,6 +54,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked again. Denton's moratorium resolution is still where the council left it, with no hearing schedule adopted since.
 - 2026-11-22 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-25 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-11-28 · Denton's data center moratorium resolution has not moved past the council's own schedule of hearings.
 - 2026-11-29 · Denton's moratorium resolution and its hearing schedule still show no final council vote.
 
 ## Evidence

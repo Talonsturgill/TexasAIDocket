@@ -58,6 +58,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · The comment window closed on September 17th.
 - 2026-11-22 · The comment window closed on September 17th.
 - 2026-11-25 · The comment window closed on September 17th.
+- 2026-11-28 · The comment window closed on September 17th.
 - 2026-11-29 · The review of the grid's offer caps still has no commission order after comments closed. The comment window closed on September 17th.
 
 ## Evidence

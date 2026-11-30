@@ -52,6 +52,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · The comment window closed on October 20th.
 - 2026-11-22 · The comment window closed on October 20th.
 - 2026-11-25 · The comment window closed on October 20th.
+- 2026-11-28 · The comment window closed on October 20th.
 - 2026-11-29 · The commodities regulator's question on compute derivatives still has no final action. The comment window closed on October 20th.
 
 ## Evidence

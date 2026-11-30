@@ -57,6 +57,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked again. The workforce hearing record stands as held, and the committee has published no report from it.
 - 2026-11-22 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-25 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-11-28 · The Senate committee's hearing on AI and the Texas workforce has produced no report yet.
 - 2026-11-29 · The Senate committee's hearing on AI and the workforce still has no published report following it.
 
 ## Evidence

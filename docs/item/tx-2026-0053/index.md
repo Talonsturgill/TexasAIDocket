@@ -57,6 +57,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked again. The AI board policy is still at its second reading stage, with no final vote recorded since.
 - 2026-11-22 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-25 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-11-28 · Houston ISD's AI board policy still waits on its second reading, and no adopted text has been posted.
 - 2026-11-29 · Houston ISD's AI policy has not moved past the second reading the record already shows.
 
 ## Evidence

@@ -42,6 +42,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked again. The judges' condition on El Paso Electric's gas plant for Meta still awaits a commission vote.
 - 2026-11-22 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-25 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-11-28 · The judges' proposal for El Paso Electric's gas plant for Meta still waits on the commission's final order.
 - 2026-11-29 · The judges' conditional backing of El Paso Electric's gas plant for Meta still awaits a commission order.
 
 ## Evidence

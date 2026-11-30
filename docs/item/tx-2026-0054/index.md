@@ -11,7 +11,7 @@ HGACBuy is the cooperative purchasing program run by the Houston-Galveston Area 
 - Public access: Write to the decider
 - Take part: https://www.hgacbuy.org/products-and-services/view-contract?contractid=3147
 
-- Last checked: 2026-11-25
+- Last checked: 2026-11-28
 
 ## Dates
 
@@ -53,6 +53,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-18 · HGACBuy's catalog still lists AI consulting services under contract AI05-26.
 - 2026-11-21 · The regional purchasing catalog still lists the AI consulting contract, and its terms read as cited.
 - 2026-11-25 · The regional council's purchasing catalog still lists AI consulting under the same contract, open to member governments that buy through it.
+- 2026-11-28 · The H-GAC cooperative contract and its product listing are still posted as the record describes them.
 
 ## Evidence
 

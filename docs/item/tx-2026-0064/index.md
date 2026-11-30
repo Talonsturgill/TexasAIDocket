@@ -57,6 +57,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked again. The preliminary decision on Crusoe's Abilene gas plant still stands, with no final permit action posted.
 - 2026-11-22 · Checked and unchanged. Still open, with no dated movement.
 - 2026-11-25 · Checked and unchanged. Still open, with no dated movement.
+- 2026-11-28 · TCEQ's preliminary decision on Crusoe's Abilene power plant still stands, with no final permit posted.
 - 2026-11-29 · The Crusoe plant permit at the Abilene campus still sits at the preliminary decision, with no final permit shown.
 
 ## Evidence

@@ -54,6 +54,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked again. Austin's land code still has no data center definition, and the resolution has not produced an amendment.
 - 2026-11-22 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-25 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-11-28 · Austin's land code still has no definition of a data center, and the council resolution to write one in has not produced an ordinance.
 - 2026-11-29 · Austin's resolution to define data centers in the land code still shows no adopted code text.
 
 ## Evidence

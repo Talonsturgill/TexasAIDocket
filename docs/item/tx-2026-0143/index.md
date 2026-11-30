@@ -44,6 +44,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked again. The Batch Zero questionnaire rule still stands, and a data center that does not answer still comes off the list.
 - 2026-11-22 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-25 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-11-28 · ERCOT's Batch Zero questionnaire still carries its rule that a data center that does not answer comes off the list.
 - 2026-11-29 · The Batch Zero questionnaires still carry the rule that a data center that does not answer comes off the list.
 
 ## Evidence

@@ -52,6 +52,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked again. The House efficiency committee's charge on state AI use is still open, with no interim report out.
 - 2026-11-22 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-25 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-11-28 · The House efficiency committee's charge to study AI for spotting fraud in state spending is still open, with no report filed.
 - 2026-11-29 · The House efficiency committee's charge on state use of AI still stands, with no report published yet.
 
 ## Evidence

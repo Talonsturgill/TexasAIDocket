@@ -19,12 +19,12 @@
   "recent_lists_note": "These three lists are the exclusions handed to the caption room and they were hand-kept. On 2026-08-20 the fourth panel found structures_recent reading [\"ledger\", \"pivot\", \"question and answer\"] when the last three shipped structures were [\"ledger\", \"two columns\", \"question and answer\"], so it dropped a structure that IS off the table and held one that is not. Wrong in both directions from one hand edit. They are now recomputed from entries and are ordered OLDEST FIRST, matching the entries list, and scripts/carousel/caption_check.py should derive them rather than read them. That is an upgrade-lane change and it is written into this run's proposals."
  },
  "opening_moves_recent": [
-  "the place",
   "the two things",
   "the quiet decision",
   "the object",
   "the number that is wrong",
-  "the plain question"
+  "the plain question",
+  "the correction"
  ],
  "entries": [
   {
@@ -1645,6 +1645,25 @@
    "move_note": "The question is the legal one in the rule, answered by the comptroller and then by his own fiscal note."
   },
   {
+   "date": "2026-11-28",
+   "carousel_no": 91,
+   "opening_move": "the correction",
+   "structure": "Ledger",
+   "closing_move": "ask the one question the decision leaves open",
+   "first_line": "Riot's largest lease comes with no computers.",
+   "words": 148,
+   "commas": 3,
+   "commas_per_100w": 2.03,
+   "chars": 883,
+   "hashtags": [
+    "#NavarroCounty",
+    "#ERCOT",
+    "#PUCT"
+   ],
+   "critic_note": "The critic picked the correction over the deadline, whose first line copied the craft file's example with the date changed, and cut an absence line the claims could not carry. The panel's integrity judge then found the closing question tied the lease to a draft scoped to loads interconnecting, so the close now names the draft and where comments go, and Navarro County moved out of Riot's attribution.",
+   "move_note": "Opens on what a reader assumes about an AI lab's lease, then what Riot's release says, what it leaves unnamed, the rent clause, and the comment window, then where the commission takes comments, closing on how much of the first phase will run."
+  },
+  {
    "date": "2026-11-29",
    "carousel_no": 90,
    "opening_move": "the before and after",
@@ -1665,12 +1684,12 @@
   }
  ],
  "structures_recent": [
-  "Ladder",
   "Pivot",
-  "Question and answer"
+  "Question and answer",
+  "Ledger"
  ],
  "closing_moves_recent": [
-  "name what happens next and when"
+  "ask the one question the decision leaves open"
  ],
  "_derived_note": "opening_moves_recent, structures_recent and closing_moves_recent are DERIVED by out/<date>/update_ledgers.py every run, by ledger_check.windows() and ledger_check's own slice of the entries before the newest date. They were hand-maintained until 2026-09-10 and had drifted, which mis-briefed the caption room on that run: the list said Ledger was excluded when it was not, and never mentioned Two columns or the close no. 19 actually shipped."
 }
