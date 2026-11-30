@@ -126,7 +126,7 @@ class RestTests(unittest.TestCase):
         with self.assertRaises(ValueError): rest.build(m)
 
     def test_unknown_platform_and_batch_refused(self):
-        for platform in ('x', ['facebook', 'linkedin']):
+        for platform in ('threads', ['facebook', 'linkedin']):
             m = manifest(); m['platform'] = platform
             with self.assertRaises((ValueError, TypeError)): rest.build(m)
 
@@ -390,6 +390,133 @@ class RestTests(unittest.TestCase):
         completed = subprocess.CompletedProcess([], 0, '<html>error</html>\n502', '')
         with patch.object(rest.subprocess, 'run', return_value=completed):
             with self.assertRaises(RuntimeError): rest.transport('/uploadposts/users')
+
+
+class XProbeTests(unittest.TestCase):
+    def test_missing_ffprobe_refuses_cleanly(self):
+        with patch.object(rest.subprocess, 'run', side_effect=FileNotFoundError('ffprobe')):
+            with self.assertRaises(ValueError): rest.x_video_seconds('clip.mp4')
+
+
+class XTests(unittest.TestCase):
+    """X (Twitter) posts, added 2026-11-30. Offline; the video probe is stubbed."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.slides = []
+        for n in range(9):
+            path = Path(self.dir.name) / ('slide-%02d.jpg' % (n + 1))
+            path.write_bytes(b'slide %d' % n)
+            self.slides.append({'path': str(path), 'sha256': rest.file_hash(path)})
+        film = Path(self.dir.name) / 'film.mp4'
+        film.write_bytes(b'film')
+        self.film = [{'path': str(film), 'sha256': rest.file_hash(film)}]
+        probe = patch.object(rest, 'x_video_seconds', return_value=58.0)
+        self.probe = probe.start()
+        self.addCleanup(probe.stop)
+
+    def routes(self):
+        for repo, (user, _, routine) in rest.BRANDS.items():
+            yield repo, user, routine
+
+    def x_manifest(self, repo, user, routine, title='Texas just put AI on the grid desk.', **options):
+        kind = 'video' if routine == 'video' else 'photos'
+        media = self.film if kind == 'video' else self.slides[:4]
+        return {'repository': repo, 'edition_id': '2026-11-30', 'user': user, 'platform': 'x',
+                'placement': 'feed', 'segment_index': 0, 'media_type': kind, 'media': media,
+                'title': title, 'options': dict(options)}
+
+    def test_x_post_builds_for_every_route(self):
+        for repo, user, routine in self.routes():
+            path, fields, _, identity = rest.build(self.x_manifest(repo, user, routine))
+            self.assertEqual(fields['platform[]'], 'x')
+            self.assertEqual(fields['user'], user)
+            self.assertEqual(identity['platform'], 'x')
+            self.assertNotIn('first_comment', fields)
+            self.assertEqual(path, '/upload' if routine == 'video' else '/upload_photos')
+
+    def test_x_never_sends_a_first_comment(self):
+        for repo, user, routine in self.routes():
+            m = self.x_manifest(repo, user, routine, first_comment='More on the record.')
+            _, fields, _, _ = rest.build(m)
+            self.assertNotIn('first_comment', fields)
+
+    def test_x_copy_rules(self):
+        bad = ['x' * 281,
+               'Read it at texasaidocket.com today',
+               'Read it at https://example.org now',
+               'A big day — for Texas',
+               'Three things; all new',
+               'The verdict: yes',
+               'A new pattern in Austin',
+               "It's not a pilot, it's a rollout",
+               'Grid news #AI #Texas']
+        for repo, user, routine in self.routes():
+            for title in bad:
+                with self.assertRaises(ValueError, msg=title):
+                    rest.build(self.x_manifest(repo, user, routine, title=title))
+
+    def test_x_weight_counts_wide_characters_double(self):
+        self.assertEqual(rest.x_weight('abc'), 3)
+        self.assertEqual(rest.x_weight('\U0001F916'), 2)
+        for repo, user, routine in self.routes():
+            rest.build(self.x_manifest(repo, user, routine, title='a' * 280))
+            with self.assertRaises(ValueError):
+                rest.build(self.x_manifest(repo, user, routine, title='a' * 279 + '\U0001F916'))
+
+    def test_x_one_hashtag_is_allowed(self):
+        for repo, user, routine in self.routes():
+            rest.build(self.x_manifest(repo, user, routine, title='Texas puts AI on the grid desk #TexasAI'))
+
+    def test_x_deck_needs_a_layout_past_four_images(self):
+        for repo, user, routine in self.routes():
+            if routine == 'video':
+                continue
+            m = self.x_manifest(repo, user, routine)
+            m['media'] = self.slides
+            with self.assertRaises(ValueError):
+                rest.build(m)
+            m['options']['x_thread_image_layout'] = '1,4,4'
+            _, fields, _, _ = rest.build(m)
+            self.assertEqual(fields['x_thread_image_layout'], '1,4,4')
+            for layout in ('4,4', '0,4,4,1', '5,4', '1,4,3'):
+                m['options']['x_thread_image_layout'] = layout
+                with self.assertRaises(ValueError, msg=layout):
+                    rest.build(m)
+
+    def test_x_has_no_story_or_document(self):
+        for repo, user, routine in self.routes():
+            m = self.x_manifest(repo, user, routine)
+            m['placement'] = 'story'
+            with self.assertRaises(ValueError):
+                rest.build(m)
+
+    def test_x_video_length_and_layout_limits(self):
+        for repo, user, routine in self.routes():
+            if routine != 'video':
+                continue
+            self.probe.return_value = 141.0
+            with self.assertRaises(ValueError):
+                rest.build(self.x_manifest(repo, user, routine))
+            self.probe.return_value = 140.0
+            rest.build(self.x_manifest(repo, user, routine))
+            with self.assertRaises(ValueError):
+                rest.build(self.x_manifest(repo, user, routine, x_thread_image_layout='1'))
+
+    def test_x_options_stay_on_x(self):
+        for repo, user, routine in self.routes():
+            m = self.x_manifest(repo, user, routine, x_thread_image_layout='4')
+            m['platform'] = 'tiktok'
+            with self.assertRaises(ValueError):
+                rest.build(m)
+
+    def test_x_receipt_keeps_an_x_permalink(self):
+        info = {'state': 'ACCEPTED', 'response': {'results': {'x': {
+            'platform_post_id': '1995000000000000000',
+            'post_url': 'https://x.com/TexasAIDocket/status/1995000000000000000'}}}}
+        receipt = rest.compact_receipt(info)
+        self.assertEqual(receipt['post_url'], 'https://x.com/TexasAIDocket/status/1995000000000000000')
 
 
 if __name__ == '__main__':
