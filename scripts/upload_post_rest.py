@@ -216,7 +216,11 @@ def build(manifest):
     require(type(manifest['segment_index']) is int and manifest['segment_index'] >= 0, 'invalid segment index')
     require(placement == 'story' or manifest['segment_index'] == 0, 'feed segment index must be zero')
     require(kind in ENDPOINTS, 'unsupported media type')
-    require(kind == 'video' if routine == 'video' else kind in {'document', 'photos'}, 'media does not match routine')
+    require(kind == 'video' if routine == 'video' else kind in {'document', 'photos', 'video'}, 'media does not match routine')
+    # The deck also ships as a short Reel (owner, November 30th, 2026): Instagram, Facebook and
+    # YouTube feed only. LinkedIn keeps the PDF and TikTok keeps the photo carousel.
+    require(routine != 'carousel' or kind != 'video' or (placement == 'feed' and platform in {'instagram', 'facebook', 'youtube'}),
+            'a deck Reel goes only to the Instagram, Facebook or YouTube feed')
     require(kind != 'document' or (platform == 'linkedin' and placement == 'feed'), 'documents require LinkedIn feed')
     require(kind != 'photos' or platform != 'youtube', 'YouTube cannot publish a photo carousel')
     require(routine != 'carousel' or platform != 'linkedin' or kind == 'document', 'LinkedIn carousel requires released PDF')
@@ -264,7 +268,8 @@ def build(manifest):
     if platform == 'facebook':
         expected_page = '113073681274871'
         require(str(options.get('facebook_page_id', '')) == expected_page, 'verified bound Facebook Page ID required')
-        fixed('facebook_media_type', 'STORIES' if placement == 'story' else ('VIDEO' if kind == 'video' else 'POSTS'))
+        reel = 'REELS' if routine == 'carousel' else 'VIDEO'  # the deck Reel is under 60 s, so REELS never truncates it
+        fixed('facebook_media_type', 'STORIES' if placement == 'story' else (reel if kind == 'video' else 'POSTS'))
         if kind == 'video':
             fixed('video_state', 'PUBLISHED')
     else:
