@@ -46,6 +46,7 @@ from site_pages.feeds import *
 from site_pages.editorial import *
 from site_pages.policies import *
 from site_pages.datacenters import *
+from site_pages.bills import *
 
 
 def _remove_output_tree(out: Path) -> None:
@@ -579,6 +580,20 @@ def build(out: Path, today: str) -> dict:
     _dcn |= facility_explorer.authorised(_dcent)
     _dcn |= connection_explorer.authorised(_dcent)
     w("datacenters/index.html", datacenters_page(today), _dcn)
+
+    # THE AI BILL TRACKER, from the Legislature's bill history files, read daily into
+    # `ledger/bills/tx.json`. No ledger means no read has landed yet, and an empty tracker
+    # would claim there are no AI bills, so nothing is written at all until there is something
+    # true to show. Each page brings the exact numeral strings it printed, so the gate checks
+    # figures against the call that made them.
+    _bills = bills_ledger()
+    if _bills:
+        _bhtml, _bn = bills_index_page(_bills, today)
+        w("bills/index.html", _bhtml, _bn)
+        _bnotes = bills_summaries()
+        for _b in _bills["bills"].values():
+            _bhtml, _bn = bill_page(_b, _bills, today, _bnotes.get(_b["slug"]))
+            w(f"bills/{_b['slug']}/index.html", _bhtml, _bn)
 
     # A permissive robots.txt is the product strategy, not a concession. For a record built to
     # be cited, blocking the crawlers that cite it would be self-defeating.
@@ -1135,7 +1150,7 @@ def self_test() -> int:
         families = {
             "site_pages.editorial", "site_pages.docket", "site_pages.watch",
             "site_pages.feeds", "site_pages.datacenters",
-            "site_pages.policies",
+            "site_pages.policies", "site_pages.bills",
         }
         owners = {globals()[name].__module__ for name in builders}
         check("page builders stay in explicit family modules",
