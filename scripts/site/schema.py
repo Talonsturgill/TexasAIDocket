@@ -321,7 +321,10 @@ def dataset_node(ctx: Ctx, items: list, today: str) -> dict:
         "dateModified": today,
         "keywords": ["Texas", "artificial intelligence", "data centers", "ERCOT",
                      "public records", "state policy"],
-        "spatialCoverage": {"@type": "State", "name": "Texas"},
+        # Place, not State (Search Console, August 20th, 2026, "Invalid object type for field
+        # spatialCoverage"). Google's Dataset reader takes Text or Place here and rejects a
+        # subtype. The Report nodes keep their State and County places, which it doesn't read.
+        "spatialCoverage": {"@type": "Place", "name": "Texas, United States"},
         "variableMeasured": [
             {"@type": "PropertyValue", "name": "status",
              "description": "Whether the decision is pending, decided or withdrawn."},

@@ -1,7 +1,9 @@
 """Home, article, and video page renderers."""
 from __future__ import annotations
 
+import datetime as _dt
 import re
+from zoneinfo import ZoneInfo
 
 from site_context import (
     HOIST, NAV, RAW, SCHEMA_CTX, SITE_NAME, SITE_URL, _dt, article_media, csp, dk, e, favicon,
@@ -10,6 +12,29 @@ from site_context import (
 )
 from site_pages.docket import _place_facts, covers_section
 from site_pages.watch import ask_box, county_links
+
+
+def upload_datetime(value) -> str:
+    """A VideoObject uploadDate as a full ISO 8601 datetime with its UTC offset.
+
+    Search Console flagged the bare date ("Invalid datetime value for uploadDate", "missing a
+    timezone", October 8th, 2026). A day with no time is noon in Austin on that day, with the
+    offset Central time had then, so the stamp never moves a film to the wrong day.
+    """
+    text = str(value).strip()
+    try:
+        day = _dt.date.fromisoformat(text[:10])
+    except ValueError:
+        return text
+    if len(text) > 10:
+        try:
+            stamp = _dt.datetime.fromisoformat(text.replace("Z", "+00:00"))
+            if stamp.tzinfo is None:
+                stamp = stamp.replace(tzinfo=ZoneInfo("America/Chicago"))
+            return stamp.isoformat()
+        except ValueError:
+            pass
+    return _dt.datetime(day.year, day.month, day.day, 12, tzinfo=ZoneInfo("America/Chicago")).isoformat()
 
 def videos_page(today: str) -> str:
     """The Dispatch feed as a full-bleed vertical feed, one film per screen.
@@ -711,7 +736,7 @@ font-size:12px;line-height:2;color:var(--mute)}
             "name": str(v["title"]),
             "description": video_description(v),
             "thumbnailUrl": video_media_url(manifest, v["poster"]),
-            "uploadDate": str(v["date"]),
+            "uploadDate": upload_datetime(v["date"]),
             "contentUrl": video_media_url(manifest, v["video"]),
             "url": f'{SITE_URL}/videos/#{v["id"]}',
             "inLanguage": "en-US",
