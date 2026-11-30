@@ -11,7 +11,7 @@ UT Southwestern Medical Center built a process that reads and grades the post en
 - Public access: Closed
 - Take part: https://www.utsouthwestern.edu/research/scientific-report/articles/ai-innovations-in-medical-education.html
 
-- Last checked: 2026-11-26
+- Last checked: 2026-11-29
 
 ## Dates
 
@@ -53,6 +53,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-20 · UT Southwestern still describes AI as doing most of the grading on its medical students' written work.
 - 2026-11-24 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-26 · Checked and unchanged. The decision still stands as decided.
+- 2026-11-29 · UT Southwestern still says AI does most of the grading on its students' clinical exam notes.
 
 ## Evidence
 

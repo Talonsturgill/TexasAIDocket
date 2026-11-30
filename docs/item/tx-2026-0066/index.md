@@ -11,7 +11,7 @@ San Angelo created Section 430 of its zoning ordinance, the first full land use 
 - Public access: Public meeting
 - Take part: https://www.sanangelo.gov/803/Data-Center-Information
 
-- Last checked: 2026-11-26
+- Last checked: 2026-11-29
 
 ## Dates
 
@@ -58,6 +58,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-20 · San Angelo's zoning code still treats data centers as a use that needs the city's conditional approval.
 - 2026-11-24 · San Angelo's code still lists data centers as a conditional use, so each one needs the city's approval.
 - 2026-11-26 · Checked and unchanged. The decision still stands as decided.
+- 2026-11-29 · San Angelo's zoning code still treats a data center as a conditional use only.
 
 ## Evidence
 

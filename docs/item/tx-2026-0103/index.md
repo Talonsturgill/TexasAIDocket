@@ -13,7 +13,7 @@ The Department of Energy announced the recipients of its Genesis Mission in Wash
 - Public access: Closed
 - Take part: https://news.utexas.edu/2026/07/22/department-of-energys-new-ai-for-science-genesis-mission-awards-funding-to-5-ut-research-projects/
 
-- Last checked: 2026-11-26
+- Last checked: 2026-11-29
 
 ## Dates
 
@@ -56,6 +56,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-21 · All four Texas campuses still hold their roles in the Energy Department's AI for science program, as the department's own account lists them.
 - 2026-11-24 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-26 · Checked and unchanged. The decision still stands as decided.
+- 2026-11-29 · The four Texas campuses still hold the roles the Energy Department named in its AI for science program.
 
 ## Evidence
 

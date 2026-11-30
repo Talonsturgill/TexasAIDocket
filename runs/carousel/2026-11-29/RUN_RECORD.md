@@ -107,6 +107,10 @@ Escalated to UPGRADE_BACKLOG.md for a maintainer: a ruling on the repair re-revi
 
 **Sources.** Logged in SOURCES_FIELD_LOG.md: the Soluna redirect, the scanned PDF behind tx-2026-0027, and the NSF award API and TOP500 row answering.
 
+## Time
+
+Minutes from wake by `studio_clock.py`: record 15.57, audition 53.08, art 97.42, review 263.14, panel 358.92, package 399.96. The slide critic and repair loop took the largest share, then three panel rounds with art director rechecks of the cover and close after rounds 1 and 2. The site rebuild ran twice, because `house_style_check` refused a note sentence.
+
 ## Gate status
 
 <!-- gate-status:begin -->

@@ -12,7 +12,7 @@ The City of Starbase gave notice that its City Commission will meet on December 
 - Comment closes: 2026-12-09
 - Take part: https://cdn.prod.website-files.com/67fcab04e05680343de9ea4e/6aee00848f7bbe0cdee604da_6aee005cf2854ef8fc7713ed_Public_Hearing_Notice_Tax_Abatement_Dec9_2026.pdf
 
-- Last checked: 2026-11-26
+- Last checked: 2026-11-29
 
 ## Dates
 
@@ -28,6 +28,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-20 · The Starbase hearing on SpaceX's tax abatement request is still set for December 9th.
 - 2026-11-24 · The comment window is still open, closing December 9th.
 - 2026-11-26 · The comment window is still open, closing December 9th.
+- 2026-11-29 · SpaceX's abatement request before Starbase still awaits the city's hearing. The comment window is still open, closing December 9th.
 
 ## Evidence
 

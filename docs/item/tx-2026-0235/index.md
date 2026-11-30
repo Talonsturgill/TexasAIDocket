@@ -11,7 +11,7 @@ The Pflugerville City Council approved Resolution RES-1443 on October 27th, 2026
 - Public access: Write to the decider
 - Take part: https://webapi.legistar.com/v1/pflugerville/matters/18184
 
-- Last checked: 2026-11-25
+- Last checked: 2026-11-29
 
 ## Dates
 
@@ -31,6 +31,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-22 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-25 · Checked and unchanged. The decision still stands as decided.
+- 2026-11-29 · Pflugerville's technology standards, facial recognition included, still stand as adopted.
 
 ## Evidence
 

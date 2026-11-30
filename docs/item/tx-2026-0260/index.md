@@ -11,7 +11,7 @@ UTMB Health says AI now helps run the Comprehensive Lung Cancer Screening Progra
 - Public access: Write to the decider
 - Take part: https://www.utmb.edu/news/article/utmb-news/2026/11/19/ai-adds-a-new-layer-of-support-to-lung-cancer-screening-at-utmb-health
 
-- Last checked: 2026-11-25
+- Last checked: 2026-11-29
 
 ## Dates
 
@@ -22,6 +22,7 @@ UTMB Health says AI now helps run the Comprehensive Lung Cancer Screening Progra
 One dated line per check, oldest first. A line that says nothing changed means somebody looked and it had not.
 
 - 2026-11-25 · Admitted from UTMB Health's November 19th account. It describes the system in use and publishes no accuracy or volume figures.
+- 2026-11-29 · UTMB's lung nodule program still reads as described.
 
 ## Evidence
 
