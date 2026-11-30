@@ -126,7 +126,7 @@ class RestTests(unittest.TestCase):
         with self.assertRaises(ValueError): rest.build(m)
 
     def test_unknown_platform_and_batch_refused(self):
-        for platform in ('x', ['facebook', 'linkedin']):
+        for platform in ('threads', ['facebook', 'linkedin']):
             m = manifest(); m['platform'] = platform
             with self.assertRaises((ValueError, TypeError)): rest.build(m)
 
@@ -390,6 +390,12 @@ class RestTests(unittest.TestCase):
         completed = subprocess.CompletedProcess([], 0, '<html>error</html>\n502', '')
         with patch.object(rest.subprocess, 'run', return_value=completed):
             with self.assertRaises(RuntimeError): rest.transport('/uploadposts/users')
+
+
+class XProbeTests(unittest.TestCase):
+    def test_missing_ffprobe_refuses_cleanly(self):
+        with patch.object(rest.subprocess, 'run', side_effect=FileNotFoundError('ffprobe')):
+            with self.assertRaises(ValueError): rest.x_video_seconds('clip.mp4')
 
 
 class XTests(unittest.TestCase):

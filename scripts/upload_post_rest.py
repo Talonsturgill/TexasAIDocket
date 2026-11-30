@@ -154,9 +154,12 @@ def x_copy_problems(text):
 
 
 def x_video_seconds(path):
-    result = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
-                             '-of', 'default=noprint_wrappers=1:nokey=1', str(path)],
-                            capture_output=True, text=True, timeout=60, check=False)
+    try:
+        result = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                                 '-of', 'default=noprint_wrappers=1:nokey=1', str(path)],
+                                capture_output=True, text=True, timeout=60, check=False)
+    except (OSError, subprocess.TimeoutExpired):
+        raise ValueError('X video duration could not be probed') from None
     try:
         return float(result.stdout.strip())
     except ValueError:
