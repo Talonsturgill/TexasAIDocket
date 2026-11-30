@@ -5688,6 +5688,66 @@
     "hex": "#ff8a5a",
     "note": "Watch tone sweep floor under violet and navy."
    }
+  },
+  {
+   "date": "2026-11-29",
+   "carousel_no": 90,
+   "written_from": "deck_coherence's median L* per frame at 432 px off the final renders, layout_check's accent share, by update_ledgers.py.",
+   "register": "BESPOKE, LOOK V2 win tone, nine slide artists. A Hill Country low water crossing in flood with a blank depth gauge and one lime route up the valley (1), a TXBENCH relief of a terraced limestone watershed cut into 4,000 tiles in 40 blocks with a lime flood path (2), a worm's eye under an iced 345 kV lattice tower with a lineworker and one lime phase (3), a raked aerial of an unbranded liquid cooled hall with 20 rooftop cells and a blank limestone entry wall (4), a milled copper cold plate with channels at 132, 140 and 180 on one scale (5), a stack of 500 teal anodised plates with plate 24 pulled out in lime (6), an oak bench with one weathered gunmetal cube and ten empty glass cubes in window light (7), a heat blued fixture plate with 201 brass slugs in one pocket and three empty pockets (8), the real county relief with Williamson raised in copper under an empty glass sleeve and glass threads to a creek and a tower (9).",
+   "structural_laws": [],
+   "techniques": [
+    "a creek crossing in flood at water level",
+    "a tiled watershed material relief",
+    "a worm's eye under an iced transmission tower",
+    "a raked aerial of a building with a blank sign",
+    "a machined cold plate as a measured scale",
+    "a counted plate stack with one pulled",
+    "empty glass forms beside a solid block",
+    "a fixture plate with full and empty pockets",
+    "a county relief with one county raised"
+   ],
+   "value": {
+    "per_frame_median_L": [
+     46.1,
+     54.3,
+     44.6,
+     48.6,
+     38.5,
+     48.7,
+     35.2,
+     41.5,
+     55.5
+    ],
+    "deck_median_L": 46.1,
+    "max_adjacent_delta": 14.0,
+    "mean_adjacent_delta": 9.5,
+    "note": "Measured by deck_coherence's median_lstar at 432 px off the final renders."
+   },
+   "accent": {
+    "hex": "#a3e635",
+    "name": "lime",
+    "frames_above_floor": [
+     2,
+     5,
+     6
+    ],
+    "share": [
+     0.0,
+     0.0311,
+     0.0,
+     0.0,
+     0.0077,
+     0.0029,
+     0.0,
+     0.0004,
+     0.0004
+    ],
+    "note": "A figure measured or printed for Horizon, or the route of its work, only."
+   },
+   "ground": {
+    "hex": "#ffd36a",
+    "note": "Win tone butter floor under cerulean and teal."
+   }
   }
  ]
 }

@@ -1,0 +1,209 @@
+{
+ "weighted_score": 7.066,
+ "judges": [
+  6.87,
+  7.32,
+  7.1
+ ],
+ "spread": 0.45,
+ "criteria": {
+  "artwork_craft": {
+   "score": 6.8,
+   "weight": 0.22,
+   "judges": [
+    6.8,
+    6.6,
+    7.3
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.5,
+   "weight": 0.12,
+   "judges": [
+    7.3,
+    7.5,
+    7.5
+   ]
+  },
+  "claim_integrity": {
+   "score": 7.5,
+   "weight": 0.2,
+   "judges": [
+    6.8,
+    8.5,
+    7.5
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.0,
+   "weight": 0.16,
+   "judges": [
+    7.0,
+    7.0,
+    6.5
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.0,
+    7.0
+   ]
+  },
+  "voice": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.2,
+    7.0,
+    7.0
+   ]
+  },
+  "variety": {
+   "score": 6.5,
+   "weight": 0.1,
+   "judges": [
+    6.0,
+    7.5,
+    6.5
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 1 refused on the threshold, not on a fault, and scored 6.87 against a 8.0 bar. That dissent is carried in the median",
+  "judge 2 refused on the threshold, not on a fault, and scored 7.32 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 7.1 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 1,
+   "score": 6.87,
+   "reason": "judge 1 refused on the threshold, not on a fault, and scored 6.87 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 2,
+   "score": 7.32,
+   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.32 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 3,
+   "score": 7.1,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.1 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "contested": [
+  "claim_integrity",
+  "variety"
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 5,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "A concentric moire ring pattern covers the whole copper plate face. It reads as an interference artifact, not machining.",
+     "fix": "Replace the ring normal map with a low-frequency face-mill swirl at about one tenth the frequency and add a broad specular sweep, so the plate reads as polished copper at 432 px."
+    },
+    {
+     "judge": 2,
+     "problem": "Concentric moire rings cover the whole copper plate at full size, and the plate reads as a tilted slab floating off a teal void with a toy manifold and stray screws.",
+     "fix": "Replace the ring normal map with a low-frequency face-mill swirl at roughness about 0.35, and crop the plate off the left, right and bottom edges under a low raking key so the channel walls cast into the floors."
+    },
+    {
+     "judge": 3,
+     "problem": "A strong moire ripple covers the whole copper plate at full size, and the three channels with pills read as a bar chart on an orange board rather than a machined cold plate.",
+     "fix": "Replace the high-frequency procedural copper normal or texture with a low-frequency brushed or milled finish, or mipmap and anisotropically filter it. Then crop tighter on the manifold and channel ends under a raking key so the fittings and milled walls carry the part."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The three empty pocket floors carry striped shadow banding that reads as a render artifact. The 201 slugs are flat yellow plastic rather than turned brass. The lime label pill puts the accent on NSF money.",
+     "fix": "Raise the shadow bias and normal bias (or soften the PCSS sampling) on the studio key so the pocket floors render as clean ground steel with one soft cast. Give the slugs a metallic brass material with roughness about 0.3 and an environment reflection. Make the label pill the tone's dark wash rather than lime."
+    },
+    {
+     "judge": 2,
+     "problem": "The floors of the three empty pockets show striped ripple banding (a shadow or normal artifact), and the three blank tags read as placeholders.",
+     "fix": "Smooth the pocket-floor normal to a fine fly-cut with one tight specular arc and drop the key so the near walls cast a hard navy shadow. Engrave the three tags with the three missing answers, or remove them."
+    },
+    {
+     "judge": 3,
+     "problem": "Concentric banding (shadow acne or moire) rings across the three empty pockets, and the three blank tags read as an unfinished frame rather than a stated absence.",
+     "fix": "Raise the shadow bias or normal bias on the pocket floors and give them a fine ground-steel finish so they read as clean empty cuts. Then either engrave the tags with the absence nouns already in the dek (early users, first projects, how to apply) as accent-free DOM pills, or remove the tags."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The hall is a primitive kit box on untextured flat yellow prairie with lollipop trees, and the sky and type take about 35 percent of the frame above the subject.",
+     "fix": "Lower the camera and push the horizon up so the hall and the blank monument sign fill the middle and lower two thirds. Add ground variation and contact dirt at the hall's base and the sign's plinth, and seat the type on a tighter wash."
+    },
+    {
+     "judge": 2,
+     "problem": "The lower 40 percent is flat mustard prairie around a small blank sign, and the oversaturated field gives the frame a game-asset look outside the deck's palette.",
+     "fix": "Drop the camera to the gate and push in so the blank monument sign fills the lower-right third, with a raking key throwing its recess shadow and the hall behind as a second plane. Desaturate the field toward blackland green-gold."
+    },
+    {
+     "judge": 3,
+     "problem": "A kit data hall and cutout live oaks stand on a flat, evenly saturated yellow field with no ground variation, so the frame reads as a game asset more than a place.",
+     "fix": "Lower the sun to a late raking angle with long shadows across the prairie. Break up the field with blackland soil tone, mown verge and a drainage swale, and push the camera closer so the blank monument sign and the hall's rooftop cells share the focal third."
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The spray is clusters of round puffball sprites (popcorn at full size), the foam line is a lumpy white band, and the falling sheet is uniform vertical streaks, so the water reads as cartoon.",
+     "fix": "Swap the puff sprites for streaked, motion-blurred spray particles and vary the falling sheet's thickness and opacity across its width, breaking the foam line into irregular patches at the curb."
+    },
+    {
+     "judge": 2,
+     "problem": "The spray is round popcorn sprites, the foam is a lumpy white band, and the bank rocks are extruded tan prisms, which makes the cover read as a toy.",
+     "fix": "Swap the sprites for streaked translucent spray cards. Replace the prisms with fractured, stepped wet limestone ledges seated in the current with a foam collar, and give one large ledge the left foreground."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The frosted cap turns the Williamson slab into a pale blue plate on an orange plinth at feed size, and the bottom quarter is blank tiles.",
+     "fix": "Thin the cap to a clear glass sleeve over a visible copper top, and drop the camera target so the relief and its long teal cast shadow start just below the dek and fill the lower half."
+    },
+    {
+     "judge": 3,
+     "problem": "The county tiles read as a generic yellow mosaic at 432 px, with no Texas outline and no label on the raised Williamson block, so the close has no landmark and the glass threads read as clutter.",
+     "fix": "Pull the camera back and up so the Texas outline and Gulf edge are in frame. Add a DOM pill reading 'Round Rock' at the raised Williamson block, and drop the eastern tower thread so the one thread to the Hill Country creek carries the frame."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 2,
+ "rounds": 2,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rung": 7.7,
+ "work_order": "no judge found a hard fail, and the median 7.066 is under this round's rung of 7.7. KEEP EDITING: fix the judges' named defects, re-render and re-score. At the round cap the finished deck ships whatever it scored. Start with the frames the judges charge the art for, in this order, slides 5, 8, 4, 1, 9 (`artwork_weakest_frames`), one concrete change each",
+ "craft_floor": "pending, because a deck under its rung is sent back by the work order first"
+}

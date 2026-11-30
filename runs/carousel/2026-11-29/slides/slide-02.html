@@ -1,0 +1,252 @@
+<!doctype html>
+<!-- 2026-11-29, frame 2 of 9, PHASE ONE (c2 c7). BESPOKE, LOOK V2 win. A TXBENCH material relief in plan under the chassis
+     key: an illustrative Hill Country watershed laid as a stepped limestone mosaic. The basin is cut by fine grout into exactly
+     FIG.gpus_phase1 tiles, grouped by deep grout into FIG.tile_blocks blocks of FIG.tile_block. Each tile takes the height of
+     the terraced ground at its centre, so the ledge contours step tile by tile. Tributary tiles are glazed comal blue and set
+     low; the tiles of the main flood path stand one step proud in lime enamel from the far divide to the outlet. Outside the
+     tiled basin the dry country is caliche with juniper, and the creek drains into a deep comal reservoir in the lower left,
+     which carries the type. No text, no logo, no real place drawn. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:798px; width:690px; text-align:left">4,000 GPUs, one tile each</h1>
+<p class="dek" data-follow="20" style="left:74px; width:600px">Early users get first access to Horizon's first phase of 4,000 GPUs. With Horizon added, the Texas Advanced Computing Center holds nearly 5,500 GPUs.</p>
+<div class="lab" id="lab1">One tile, one GPU</div>
+<script>window.FIG = {"gpus_phase1": 4000, "tacc_gpus": 5500, "top500_rank": 24, "top500_year": 2026, "hpl_pf": 132, "rpeak_pf": 167.14, "cores": 144000, "hpl_share_pct": 79, "gpu_peak_pf": 140, "combined_pf": 180, "cpu_year": 2027, "dc_mw": 20, "frontera_x": 10, "eff_x": 6, "read_tbps": 12, "nsf_fy2026": 201000000, "nsf_fy2026_m": 201, "frontera_retired_year": 2026, "gpu_per_mw": 200, "frontera_years_floor": 7, "list_size": 500, "tile_block": 100, "tile_blocks": 40, "slugs": 201, "glass_forms": 10};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txbench.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-11-29-horizon-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script>
+window.renderReady = (async () => {
+  /* HONEST. The art draws one count: the basin's tiles, FIG.gpus_phase1 of them, grouped into FIG.tile_blocks blocks of
+   * FIG.tile_block. Both are counted below from the tiles actually laid and checked against the figures. The watershed,
+   * its ledges, creeks and reservoir are drawn to illustrate and stand for no figure. */
+  const FIG = window.FIG, N_TILES = FIG.gpus_phase1, PER = FIG.tile_block, N_BLOCKS = FIG.tile_blocks;
+  if (N_BLOCKS * PER !== N_TILES) throw new Error("tile_blocks x tile_block must equal gpus_phase1");
+  const SIDE = Math.round(Math.sqrt(PER));
+  if (SIDE * SIDE !== PER) throw new Error("a block must be a square of tiles, FIG.tile_block is " + PER);
+
+  const cx = await CH.bootFlat({ kicker: "Phase one", counter: "02 / 09", src: "c2 c7", fit: { min: 70, max: 98, maxLines: 2 } });
+  cx.scale(2, 2);
+  TX.reseed(CH.SEED + 2);
+  const L = TXLOOK.lin, F = (x, y, n) => TX.fbm2(x, y, { octaves: n || 3 });
+  const smooth = (e0, e1, x) => { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+  const hash = (a, b) => { let h = Math.imul(a | 0, 374761393) ^ Math.imul(b | 0, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+
+  /* THE BLOCK GRID. Blocks of SIDE x SIDE tiles on a 7 x 8 grid; the cells left empty are the dry country beyond the divide
+   * and the reservoir in the lower left that carries the type. */
+  const TS = 15, BS = TS * SIDE, GX = 15, GY = 30, BC = 7, BR = 8;
+  const EMPTY = new Set(["0,0", "4,5", "4,6", "4,7"]);
+  for (let r = 5; r <= 7; r++) for (let c = 0; c <= 3; c++) EMPTY.add(c + "," + r);
+  const used = []; for (let r = 0; r < BR; r++) for (let c = 0; c < BC; c++) if (!EMPTY.has(c + "," + r)) used.push([c, r]);
+  const cellUsed = (c, r) => c >= 0 && r >= 0 && c < BC && r < BR && !EMPTY.has(c + "," + r);
+  const NT = BC * SIDE, NR = BR * SIDE;
+
+  /* THE CREEKS, in CSS px. The main flood path runs from the far divide (top left) to the outlet (left side of the lower
+   * blocks) and on into the reservoir. Tributaries join it. */
+  const MAIN = [[250, 34], [292, 140], [372, 228], [478, 300], [462, 420], [540, 522], [668, 600], [790, 690], [858, 800], [866, 920], [826, 1030], [800, 1120], [792, 1172], [770, 1204], [730, 1216], [680, 1228]];
+  const TRIBS = [
+    [[1050, 96], [960, 190], [880, 300], [770, 380], [650, 430], [540, 522]],
+    [[960, 40], [905, 140], [880, 300]],
+    [[620, 34], [590, 130], [520, 200], [478, 300]],
+    [[60, 260], [170, 300], [290, 330], [400, 330], [478, 300]],
+    [[40, 560], [150, 600], [280, 590], [400, 560], [462, 420]],
+    [[300, 760], [380, 690], [470, 640], [580, 580]],
+    [[1060, 520], [960, 600], [850, 650], [790, 690]],
+    [[1060, 780], [980, 830], [858, 860]],
+    [[1050, 1180], [990, 1100], [900, 1040], [826, 1030]],
+    [[760, 40], [770, 180], [770, 380]],
+    [[60, 420], [160, 440], [262, 470], [350, 480]]
+  ];
+  const segD = (px, py, ax, ay, bx, by) => { const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)));
+    return Math.hypot(px - ax - t * dx, py - ay - t * dy); };
+  const lineD = (pts, x, y) => { let d = 1e9; for (let i = 1; i < pts.length; i++) d = Math.min(d, segD(x, y, pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1])); return d; };
+  const wig = (x, y) => [x + 16 * F(x / 140, y / 140, 2), y + 16 * F(x / 140 + 7.1, y / 140 + 3.3, 2)];
+  const dMain = (x, y) => { const [a, b] = wig(x, y); return lineD(MAIN, a, b); };
+  const dTrib = (x, y) => { const [a, b] = wig(x, y); let d = 1e9; for (const t of TRIBS) d = Math.min(d, lineD(t, a, b)); return d; };
+
+  /* THE GROUND: valleys carved along the creeks, the divide high at the frame's top and right, cut into limestone ledges */
+  const STEP = 19;
+  function rawH(x, y) {
+    const v = Math.min(dMain(x, y), dTrib(x, y) * 1.5);
+    return 1.75 * (8 + 46 * (1 - Math.exp(-v / 150)) + 9 * F(x / 260, y / 260, 3) + 12 * (1 - y / 1350) + 6 * (x / 1080));
+  }
+  const terrace = (h) => { const t = h / STEP, k = Math.floor(t), f = t - k; return STEP * (k + smooth(0.8, 1, f)); };
+  const level = (h) => Math.floor(h / STEP);
+
+  /* THE TILES. Every tile of every used block is laid and counted here. Each takes the terraced height at its centre. */
+  /* THE OUTLET: the flood path leaves the basin off the bottom edge of the lower blocks, stepping down a notch cut in
+   * the bluff into a carved channel that runs out of the frame */
+  const OUTX = GX + 5 * BS, OUTY = 1206, NOTCH = 130;   /* the lower left corner of the stub, clear of the site line */
+  const tileWet = new Float32Array(NT * NR), tileH = new Float32Array(NT * NR);
+  const tileTop = new Float32Array(NT * NR).fill(NaN), tileKind = new Uint8Array(NT * NR), tileLv = new Int16Array(NT * NR), tileJit = new Float32Array(NT * NR);
+  let laid = 0; const blockCount = new Map();
+  for (const [c, r] of used) for (let j = 0; j < SIDE; j++) for (let i = 0; i < SIDE; i++) {
+    const ti = c * SIDE + i, tj = r * SIDE + j, x = GX + (ti + 0.5) * TS, y = GY + (tj + 0.5) * TS, k = tj * NT + ti;
+    const h = rawH(x, y), dm = dMain(x, y), dt = dTrib(x, y);
+    let top = terrace(h) + 2, kind = 1;
+    if (dm < 23) { kind = 4; top = terrace(h) + 10; }
+    else if (dt < 9.5) { kind = 3; top = terrace(h) - 7; }
+    { const d = Math.hypot(x - OUTX, y - OUTY);
+      if (kind === 4 && d < NOTCH) top = Math.min(top, 4.5 + 7 * Math.floor(d / 20));             /* the lime tiles step down the notch */
+      else if (d < 74) top = Math.min(top, 16 + 7 * Math.floor(d / 20) + 0.25 * Math.max(0, 74 - Math.abs(y - OUTY)) * 0); }
+    tileWet[k] = smooth(70, 0, Math.min(dm, dt)); tileH[k] = h;
+    tileTop[k] = top; tileKind[k] = kind; tileLv[k] = level(h); tileJit[k] = hash(ti, tj);
+    laid++; blockCount.set(c + "," + r, (blockCount.get(c + "," + r) || 0) + 1);
+  }
+  if (laid !== N_TILES) throw new Error("tiles laid " + laid + " differ from FIG.gpus_phase1 " + N_TILES);
+  if (blockCount.size !== N_BLOCKS) throw new Error("blocks laid " + blockCount.size + " differ from FIG.tile_blocks " + N_BLOCKS);
+  for (const [b, n] of blockCount) if (n !== PER) throw new Error("block " + b + " holds " + n + " tiles, not FIG.tile_block " + PER);
+  let pathTiles = 0; for (let k = 0; k < tileKind.length; k++) if (tileKind[k] === 4) pathTiles++;
+  console.error("slide-02 tiles " + laid + " blocks " + blockCount.size + " path tiles " + pathTiles);
+
+  /* THE RESERVOIR: a soft blob in the lower left, kept off the tiled blocks by a limestone shore */
+  const dRect = (x, y, x0, y0, x1, y1) => { const dx = Math.max(x0 - x, 0, x - x1), dy = Math.max(y0 - y, 0, y - y1); return Math.hypot(dx, dy); };
+  function dBasin(x, y) {
+    let d = 1e9; for (const [c, r] of used) d = Math.min(d, dRect(x, y, GX + c * BS, GY + r * BS, GX + (c + 1) * BS, GY + (r + 1) * BS)); return d;
+  }
+  const lakeS = (x, y) => {
+    const blob = Math.hypot((x - 340) / 620, (y - 1140) / 430) - 1;
+    return Math.max(blob * 360, 30 - dBasin(x, y)) + 12 * F(x / 90, y / 90, 3);
+  };
+
+  const inBasin = (x, y) => { const c = Math.floor((x - GX) / BS), r = Math.floor((y - GY) / BS); return x >= GX && y >= GY && cellUsed(c, r); };
+  const tileAt = (ti, tj) => (ti < 0 || tj < 0 || ti >= NT || tj >= NR) ? NaN : tileTop[tj * NT + ti];
+
+  /* JUNIPER on the dry country: a jittered grid of round crowns */
+  function juniper(x, y) {
+    const g = 26, gi = Math.floor(x / g), gj = Math.floor(y / g);
+    let best = 0;
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
+      const ii = gi + a, jj = gj + b; if (hash(ii * 3 + 1, jj * 7 + 2) > 0.42) continue;
+      const cxp = (ii + 0.2 + 0.6 * hash(ii, jj + 9)) * g, cyp = (jj + 0.2 + 0.6 * hash(ii + 5, jj)) * g, rr = 6 + 6 * hash(ii + 2, jj + 3);
+      const d = Math.hypot(x - cxp, y - cyp) / rr; if (d < 1) best = Math.max(best, (6 + 4 * hash(ii, jj)) * Math.sqrt(1 - d * d) * (0.85 + 0.15 * F(x / 2.5, y / 2.5, 1)));
+    }
+    return best;
+  }
+
+  let lastX = NaN, lastY = NaN, lastG = null;
+  function geo(X, Y) {
+    if (X === lastX && Y === lastY) return lastG; lastX = X; lastY = Y;
+    if (inBasin(X, Y)) {
+      const ti = Math.floor((X - GX) / TS), tj = Math.floor((Y - GY) / TS), k = tj * NT + ti;
+      const lx = X - GX - ti * TS, ly = Y - GY - tj * TS, top = tileTop[k], kind = tileKind[k];
+      /* the nearest edge, its neighbour tile, and whether that edge is a block joint */
+      const eL = lx, eR = TS - lx, eT = ly, eB = TS - ly, e = Math.min(eL, eR, eT, eB);
+      let ni = ti, nj = tj; if (e === eL) ni--; else if (e === eR) ni++; else if (e === eT) nj--; else nj++;
+      const blockJoint = Math.floor(ni / SIDE) !== Math.floor(ti / SIDE) || Math.floor(nj / SIDE) !== Math.floor(tj / SIDE);
+      const nTop = tileAt(ni, nj);
+      const half = blockJoint ? 1.5 : 0.55, depth = blockJoint ? 3.2 : 0.9;
+      if (e < half) {
+        const floor = (Number.isNaN(nTop) ? top - 8 : Math.min(top, nTop)) - depth;
+        return (lastG = [floor + 0.25 * F(X / 1.5, Y / 1.5, 1), blockJoint ? 9 : 2]);
+      }
+      const bev = 1.6, q = e - half;
+      let h = top;
+      if (q < bev) h -= bev * (1 - Math.sqrt(Math.max(0, 1 - Math.pow(1 - q / bev, 2))));
+      h += 0.18 * F(X / 2.2 + ti, Y / 2.2, 2) + 0.35 * (tileJit[k] - 0.5);
+      if (kind === 3) { h += 0.2 * F(X / 4, Y / 4, 1);
+        /* the incised water catches a lit rim where it meets a dry tile */
+        const nk = (ni < 0 || nj < 0 || ni >= NT || nj >= NR) ? 0 : tileKind[nj * NT + ni];
+        if (q < 2.2 && nk !== 3 && nk !== 4) return (lastG = [h, 13]); }
+      return (lastG = [h, kind]);
+    }
+    const s = lakeS(X, Y);
+    if (s < 0) return (lastG = [1.2 + 0.25 * F(X / 7, Y / 18, 2) + 0.12 * F(X / 2, Y / 3, 1) + 0.35 * Math.sin(Y / 5.5 + 3 * F(X / 60, Y / 40, 2)) * smooth(-90, -10, s), 5]);
+    /* the dry country and the shore, stepping down to the water in limestone shelves */
+    /* the kicker's corner is one smooth upland shelf, so no ledge edge runs through its line */
+    const kq = smooth(40, 0, Math.max(dRect(X, Y, 50, 60, 250, 130), 0));
+    const rh = rawH(X, Y);
+    let g = terrace(rh) * (1 - kq) + (rh * 0.4 + 44) * kq - 12 + 0.8 * F(X / 3, Y / 3, 2) + 0.6 * F(X / 18, Y / 18, 2);
+    const shelf = 1.2 + 4.2 * Math.floor(s / 10) + 4.2 * smooth(0.72, 1, (s / 10) % 1);
+    let m = 0;
+    if (shelf < g) { g = shelf; m = s < 14 ? 7 : 8; }
+    /* the outlet channel: the creek leaves the tiles and runs over the shore into the reservoir */
+    const dmo = dMain(X, Y);
+    if (X < OUTX + 2 && Y > OUTY - 60 && Y < OUTY + 50 && dmo < 22) {
+      /* the carved channel: lit water between lime enamel lips, cut through wet limestone banks */
+      if (dmo < 9) { g = 1.0 + 0.3 * F(X / 5, Y / 5, 1); m = 6; }
+      else if (dmo < 13.5) { g = 3.5 + 2.2 * Math.sin(Math.PI * (dmo - 9) / 4.5); m = 12; }
+      else { g = Math.min(g, 2 + (dmo - 13.5) * 1.6 + 0.4 * F(X / 3, Y / 3, 1)); m = 7; }
+    }
+    else if (m === 0 && kq < 0.05) { const jn = juniper(X, Y); if (jn > 0.3) { g += jn; m = 10; } }
+    return (lastG = [g, m]);
+  }
+
+  const height = (X, Y) => geo(X, Y)[0], material = (X, Y) => geo(X, Y)[1];
+  /* hypsometric limestone: honey in the valleys, cream on the divide, every tile a little different */
+  const HYPS = ["#bf6c22", "#d0802c", "#de973a", "#e8ae50", "#efc46c", "#f3d68c", "#f4d68a", "#f6de9e", "#f7e4ae"].map(c => L(c));
+  const WETO = L('#b8682a');
+  let H_LO = 1e9, H_HI = -1e9; for (let k = 0; k < tileH.length; k++) if (tileKind[k] && !Number.isNaN(tileTop[k])) { H_LO = Math.min(H_LO, tileH[k]); H_HI = Math.max(H_HI, tileH[k]); }
+  H_LO += 6; H_HI -= 10;
+  const GROUT = L('#d9a864'), GROUT_DEEP = L('#b47a44'), TRIB = L('#2a86b0'), TRIB2 = L('#52b8d8'), LIMEC = L('#a3e635'), LIMEC2 = L('#c8f25a');
+  const CALICHE = L('#df9c58'), CALICHE2 = L('#c9824a'), JUN = L('#3f8a3c'), JUN2 = L('#2f6e44'), SHORE = L('#d39a62'), WET = L('#9c7a58');
+  const DEEP = L('#123f78'), MIDW = L('#1d6a9e'), SHAL = L('#3aa6b8'), OUT = L('#5cc6dc');
+  const mixc = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const sc3 = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+  const albedo = (X, Y, m) => {
+    if (m === 1 || m === 3 || m === 4) {
+      const ti = Math.floor((X - GX) / TS), tj = Math.floor((Y - GY) / TS), k = tj * NT + ti, jit = tileJit[k];
+      if (m === 4) return sc3(mixc(LIMEC, LIMEC2, 0.25 * jit), 0.96 + 0.06 * F(X / 3, Y / 3, 1));
+      if (m === 3) return sc3(mixc(TRIB, TRIB2, 0.2 + 0.35 * jit), 0.95 + 0.08 * F(X / 4, Y / 4, 1));
+      const hn = Math.max(0, Math.min(1, (tileH[k] - H_LO) / (H_HI - H_LO))), lv = Math.max(0, Math.min(HYPS.length - 1, Math.round(hn * (HYPS.length - 1))));
+      /* the furniture's corners: the ridge tiles there take a deeper honey so the seat over them reads warm, never a grey veil */
+      const fur = Math.max(smooth(150, 40, dRect(X, Y, 80, 70, 230, 110)), smooth(150, 40, dRect(X, Y, 880, 70, 1000, 110)));
+      const c = mixc(mixc(HYPS[lv], L('#eaa848'), 0.6 * fur), WETO, 0.55 * tileWet[k]), tooth = 0.95 + 0.05 * F(X / 1.6, Y / 1.6, 1) + 0.04 * F(X / 9, Y / 9, 2);
+      return sc3(mixc(c, L('#e8b878'), 0.12 * jit), tooth * (0.94 + 0.08 * jit));
+    }
+    if (m === 2) return sc3(GROUT, 0.9 + 0.1 * F(X / 2, Y / 2, 1));
+    if (m === 9) return sc3(GROUT_DEEP, 0.9 + 0.1 * F(X / 2, Y / 2, 1));
+    if (m === 5) {
+      const d = -lakeS(X, Y);
+      const c = d < 30 ? mixc(SHAL, MIDW, smooth(0, 30, d)) : mixc(MIDW, DEEP, smooth(30, 200, d));
+      return sc3(c, 0.97 + 0.05 * F(X / 30, Y / 60, 2));
+    }
+    if (m === 6) return sc3(OUT, 0.96 + 0.06 * F(X / 4, Y / 4, 1));
+    if (m === 12) return sc3(LIMEC, 1.02);
+    if (m === 13) return sc3(L('#8fe0f0'), 1.0);
+    if (m === 7) return sc3(WET, 0.95 + 0.08 * F(X / 3, Y / 3, 2));
+    if (m === 8) return sc3(SHORE, 0.92 + 0.1 * F(X / 3, Y / 3, 2));
+    if (m === 10) return sc3(mixc(JUN, JUN2, 0.5 + 0.5 * F(X / 6, Y / 6, 1)), 0.9 + 0.15 * F(X / 2, Y / 2, 1));
+    return sc3(mixc(CALICHE, CALICHE2, 0.5 + 0.5 * F(X / 70, Y / 70, 2)), 0.92 + 0.08 * F(X / 2.4, Y / 2.4, 2));
+  };
+
+  const RL = TXLOOK.reliefLight();
+  TXBENCH.relief(cx, { ...RL, x: 0, y: 0, w: 1080, h: 1350, scale: 2, height, material, albedo,
+    spec: { 0: [0.05, 8], 1: [0.12, 14], 2: [0.03, 6], 9: [0.03, 6], 3: [1.1, 60], 4: [0.9, 40], 5: [1.4, 80], 6: [1.2, 70], 11: [0.5, 30], 12: [0.9, 40], 13: [1.0, 50], 7: [0.4, 24], 8: [0.06, 8], 10: [0.08, 10] },
+    ambColor: [0.24, 0.68, 0.98], ambient: 0.64, diffuse: 1.2, ao: 0.7, aoRadius: 10, shadow: 0.86, softness: 3, castLength: 700, dither: true });
+
+  /* the label: one path tile, ringed, with the pill beside it */
+  { let best = null;
+    for (let k = 0; k < tileKind.length; k++) if (tileKind[k] === 4) { const ti = k % NT, tj = Math.floor(k / NT), x = GX + (ti + 0.5) * TS, y = GY + (tj + 0.5) * TS;
+      const sc = -Math.hypot(x - 560, y - 530); if (!best || sc > best.sc) best = { sc, x, y }; }
+    const lab = document.getElementById("lab1"), w = lab.getBoundingClientRect().width;
+    lab.style.left = Math.round(best.x + 22) + "px"; lab.style.top = Math.round(best.y - 72) + "px";
+    cx.save(); cx.strokeStyle = "rgba(251,255,240,0.95)"; cx.lineWidth = 3; cx.beginPath(); cx.roundRect(best.x - 11, best.y - 11, 22, 22, 6); cx.stroke(); cx.restore();
+    if (best.x + 22 + w > 1040) throw new Error("label runs off the frame"); }
+
+  /* the seat hugs the inked type, not the hook's box, so the creek's mouth beside the dek keeps its colour */
+  { const hb = document.getElementById("hook"), rg = document.createRange(); rg.selectNodeContents(hb);
+    const rr = rg.getBoundingClientRect(), dr = document.querySelector(".dek").getBoundingClientRect();
+    const x0 = Math.min(rr.left, dr.left), x1 = Math.min(Math.max(rr.right, dr.right), 700);
+    CH.seat(cx, { box: { x: x0, y: rr.top, w: x1 - x0, h: dr.bottom - rr.top }, a: 0.4, fade: 120 }); }
+  CH.seat(cx, { sel: '.kick', a: 0.52, fade: 60 });
+  CH.seat(cx, { sel: '.count', a: 0.52, fade: 60 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.55, height: 200 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

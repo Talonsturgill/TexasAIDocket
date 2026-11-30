@@ -1,0 +1,210 @@
+<!doctype html>
+<!-- BESPOKE, 2026-11-29, frame 4 of 9, ROUND ROCK. A spatial scene through txthree.js under the v2win noon sky.
+A raked aerial about 45 m up over blackland prairie north of Austin: an illustrative unbranded liquid cooled data hall
+(kit data_center, no gensets, no name, no logo) with exactly FIG.dc_mw rooftop dry cooler cells, one per megawatt,
+re-laid in this frame's own code in two rows and checked against the figure, their headers and risers painted comal blue
+as the deck's coolant. A two lane drive runs from the frontage road up to the gate, and at its mouth a limestone entry wall
+stands with its recessed name panel left blank, the frame's focal point. Drawn to illustrate: no real building, no real
+owner, no legible text. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:132px; width:940px">20 megawatts, and no owner in the release</h1>
+<p class="dek" id="dek" data-follow="16" style="left:80px; width:920px; font-size:25px; line-height:1.36">Horizon runs on a new 20 megawatt liquid cooled data center in Round Rock. The release names no owner or operator. NSF's award says a commercial hyperscale data center will host it, naming neither the company nor Round Rock. Drawn to illustrate, one rooftop cell per megawatt.</p>
+<script>window.FIG = {"dc_mw": 20};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-11-29-horizon-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Round Rock", counter: "04 / 09", src: "c6 c26 c27", fit: { min: 74, max: 84, maxLines: 2 } });
+  const R = CH.stage(TXT, gl, W, { fov: 48, near: 0.2, far: 4000, fog: 0.00035 });
+
+  /* THE FIGURE. One rooftop dry cooler cell per megawatt, read from FIG and laid out in two rows. */
+  const MW = window.FIG.dc_mw;
+  if (!Number.isInteger(MW) || MW <= 0) throw new Error('FIG.dc_mw must be a positive integer, got ' + MW);
+  const ROWS = 2, PER = MW / ROWS;
+  if (!Number.isInteger(PER)) throw new Error('FIG.dc_mw ' + MW + ' does not split into ' + ROWS + ' even rows');
+
+  /* THE HALL. kit data_center, unbranded: no gensets, cream insulated panels, the kit's fence and gate. */
+  const L = 120, D = 40;
+  const dc = K.make('data_center', { length: L, depth: D, height: 14, gensets: 0, fence: true, color: 0xf1e7d2, panels: 'vertical', seed: 11 });
+  /* the cooler cells: every InstancedMesh with instances is one part of the cooler template. Re-lay them from FIG. */
+  const cells = [], m4 = new THREE.Matrix4(), pv = new THREE.Vector3(), qv = new THREE.Quaternion(), sv = new THREE.Vector3();
+  dc.traverse((m) => { if (m.isInstancedMesh && m.count > 0) cells.push(m); });
+  if (!cells.length) throw new Error('the data hall built no rooftop cooler cells');
+  const zs = new Set(); let yRoof = 0;
+  cells[0].getMatrixAt(0, m4); m4.decompose(pv, qv, sv); yRoof = pv.y;
+  for (let i = 0; i < cells[0].count; i++) { cells[0].getMatrixAt(i, m4); m4.decompose(pv, qv, sv); zs.add(Math.round(pv.z * 100) / 100); }
+  const rowZ = Array.from(zs).sort((a, b) => a - b);
+  if (rowZ.length !== 2) throw new Error('expected the kit roof to carry 2 cooler rows, found ' + rowZ.length);
+  const CELL_K = 0.8;   /* each cell trimmed along the row so twenty stand apart with a clear gap between them */
+  const useZ = [rowZ[0] + 1, rowZ[1] + 3];   /* two rows of ten, the front one near the parapet */
+  const places = [];
+  for (let j = 0; j < ROWS; j++) for (let i = 0; i < PER; i++) places.push([-L / 2 + 8 + (i + 0.5) * (L - 16) / PER, yRoof, useZ[j]]);
+  cells.forEach((im) => {
+    if (im.instanceMatrix.count < MW) throw new Error('cooler capacity ' + im.instanceMatrix.count + ' is under FIG.dc_mw ' + MW);
+    places.forEach((p, i) => { m4.compose(new THREE.Vector3(p[0], p[1], p[2]), new THREE.Quaternion(), new THREE.Vector3(CELL_K, 1, 1)); im.setMatrixAt(i, m4); });
+    im.count = MW; im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere(); im.computeBoundingBox();
+  });
+  const drawn = cells.map((im) => im.count);
+  if (!drawn.every((n) => n === MW) || places.length !== MW || ROWS * PER !== MW) throw new Error('drawn cooler cells ' + drawn.join(',') + ' disagree with FIG.dc_mw ' + MW);
+  window.__coolerCells = MW;
+
+  /* THE COOLANT. The kit's rooftop headers become the deck's comal line, and risers carry it down the face into the hall. */
+  const comalPaint = K.mat('coolant-pipe-comal-paint', { color: CH.COMAL, metalness: 0.25, roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.2 }, true);
+  comalPaint.userData.txSurface = 'paint';
+  dc.traverse((m) => { if (!m.isMesh || m.isInstancedMesh || !m.material || !m.material.color) return;
+    if (m.material.color.getHex() === 0x6f7a80 && Math.abs((m.material.metalness || 0) - 0.5) < 0.01) m.material = comalPaint; });
+  /* where the kit put the hall, after its own re-centring: the cooler InstancedMesh stands at the shift */
+  const shift = cells[0].position.clone();
+  const zFront = shift.z + rowZ[1] + 5.25 + 9.75;   /* the hall's +z wall: zc + D/2 */
+  const coolant = new THREE.Group();
+  [-30, -6, 18].forEach((x) => { [-0.7, 0.7].forEach((dx) => {
+    coolant.add(TXT.tube([[x + dx, 0.3, zFront + 1.2], [x + dx, 0.3, zFront + 3.5], [x + dx, 12.9, zFront + 3.5], [x + dx, 13.6, zFront + 1.0], [x + dx, 13.6, zFront - 6]].map((p) => [p[0] + shift.x, p[1], p[2]]), 0.32, comalPaint, { segments: 60, radial: 12, tension: 0.05 }));
+  }); });
+  TXT.add(R, coolant);
+
+  /* THE GROUND: blackland prairie in noon gold, the site on it */
+  TXT.ground(R, { surface: 'grass', size: 3000, tile: 7, seed: 1129, color: 0xb4a048 });
+  /* ONLY THE COUNTED CELLS ON THE ROOF: the kit's three rooftop air handling boxes (5 x 3.2 x 3.5 m at the back
+   * parapet) are cut out of its merged meshes, so nothing else on the roof reads as a cell */
+  { const zb0 = -(D + 20 + 8 + 12) / 2 + 12, yR = 14 - 1.0; let cut = 0;
+    const boxes = [-L / 2 + 20, L / 2 - 30, 0].map((x) => [x - 2.7, yR - 0.02, zb0 + 4 - 2.0, x + 2.7, yR + 3.5, zb0 + 4 + 2.0]);
+    const inBox = (x, y, z) => boxes.some((b) => x >= b[0] && x <= b[3] && y >= b[1] && y <= b[4] && z >= b[2] && z <= b[5]);
+    dc.children.forEach((m) => { if (!m.isMesh || m.isInstancedMesh) return; let g = m.geometry; if (g.index) g = g.toNonIndexed();
+      const P = g.attributes.position, Nn = g.attributes.normal, U = g.attributes.uv, keep = [];
+      for (let t = 0; t < P.count; t += 3) { let all = true; for (let k = 0; k < 3; k++) if (!inBox(P.getX(t + k), P.getY(t + k), P.getZ(t + k))) { all = false; break; } if (all) cut++; else keep.push(t); }
+      if (keep.length * 3 === P.count) return;
+      const ng = new THREE.BufferGeometry(), pos = new Float32Array(keep.length * 9), nor = new Float32Array(keep.length * 9), uv = new Float32Array(keep.length * 6);
+      keep.forEach((t, i) => { for (let k = 0; k < 3; k++) { pos.set([P.getX(t + k), P.getY(t + k), P.getZ(t + k)], (i * 3 + k) * 3);
+        if (Nn) nor.set([Nn.getX(t + k), Nn.getY(t + k), Nn.getZ(t + k)], (i * 3 + k) * 3); if (U) uv.set([U.getX(t + k), U.getY(t + k)], (i * 3 + k) * 2); } });
+      ng.setAttribute('position', new THREE.BufferAttribute(pos, 3)); ng.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); ng.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+      ng.computeBoundingSphere(); ng.computeBoundingBox(); m.geometry = ng; });
+    if (cut < 12) throw new Error('the rooftop air handlers were not cut out (' + cut + ' triangles)'); }
+  dc.position.set(0, 0, 0); TXT.add(R, dc); TXT.contact(R, dc, { opacity: 0.85 });
+
+  /* THE DRIVE: from the gate gap in the front fence out to the frontage road, two lanes */
+  const gateX = shift.x + L / 2 - 12, gateZ = shift.z + 39;
+  const FR_Z = gateZ + 34;
+
+  /* THE ENTRY WALL. A limestone monument, refined here from the chassis model: coursed ashlar blocks, a cast stone cap,
+   * a plinth, and a recessed name panel 0.12 m deep, deliberately blank. */
+  const SW = 20, SH = 5.3, SD = 1.3;
+  const sign = new THREE.Group();
+  const ashTex = CH.canvasTex(THREE, 1024, 300, (g, w, h) => {
+    const r = CH.rng(4404); g.fillStyle = '#e8d6b4'; g.fillRect(0, 0, w, h);
+    const rows = 5, rh = h / rows;
+    for (let k = 0; k < rows; k++) { let x = -r() * 120; while (x < w) { const bw = 110 + r() * 140, t = 0.86 + r() * 0.2;
+      g.fillStyle = `rgb(${232 * t | 0},${212 * t | 0},${176 * t | 0})`; g.fillRect(x + 3, k * rh + 3, bw - 6, rh - 6);
+      for (let s = 0; s < 40; s++) { g.fillStyle = `rgba(160,130,92,${(0.08 + r() * 0.14).toFixed(2)})`; g.fillRect(x + r() * bw, k * rh + r() * rh, 2 + r() * 6, 1 + r() * 3); }
+      x += bw; } }
+    g.fillStyle = 'rgba(150,126,96,0.55)'; for (let k = 1; k < rows; k++) g.fillRect(0, k * rh - 2, w, 4);
+  });
+  const ashlar = new THREE.MeshStandardMaterial({ name: 'limestone-ashlar', color: 0xffffff, map: ashTex, roughness: 0.82 });
+  ashlar.userData.txSurface = 'concrete';
+  const capM = new THREE.MeshStandardMaterial({ name: 'limestone-cast-cap', color: CH.LIME_STONE, roughness: 0.7 });
+  const recessM = new THREE.MeshStandardMaterial({ name: 'limestone-honed-panel', color: 0xb4966c, roughness: 0.6 });
+  const plinthM = new THREE.MeshStandardMaterial({ name: 'conc-plinth', color: 0xbfb19a, roughness: 0.9 });
+  const PW = SW * 0.62, PH = SH * 0.46, PY = 0.35 + SH * 0.52, REC = 0.3;
+  const plinth = TXT.roundedBox(SW + 0.6, 0.35, SD + 0.6, 0.06, plinthM); plinth.position.y = 0.175; sign.add(plinth);
+  /* the body around the panel opening: lower, upper, left, right blocks, so the recess is a real hole */
+  const y0 = 0.35, y1 = 0.35 + SH, px0 = -PW / 2, px1 = PW / 2, py0 = PY - PH / 2, py1 = PY + PH / 2;
+  const blk = (x0, x1, ya, yb) => { const b = TXT.roundedBox(x1 - x0, yb - ya, SD, 0.03, ashlar); b.position.set((x0 + x1) / 2, (ya + yb) / 2, 0); b.userData.txBevel = false; sign.add(b); };
+  blk(-SW / 2, SW / 2, y0, py0); blk(-SW / 2, SW / 2, py1, y1); blk(-SW / 2, px0, py0, py1); blk(px1, SW / 2, py0, py1);
+  const back = TXT.roundedBox(PW, PH, SD - REC, 0.01, recessM); back.position.set(0, PY, -REC / 2); sign.add(back);
+  /* the lip's own shade: the reveal inside the top and left edges of the empty panel, in the tone's teal shadow */
+  const revealM = new THREE.MeshStandardMaterial({ name: 'limestone-reveal-shade', color: 0x4f6f6a, roughness: 0.8 });
+  { const t = TXT.roundedBox(PW, 0.07, REC, 0.005, revealM); t.position.set(0, py1 - 0.035, SD / 2 - REC / 2); t.userData.txBevel = false; sign.add(t);
+    const l = TXT.roundedBox(0.06, PH, REC, 0.005, revealM); l.position.set(px0 + 0.03, PY, SD / 2 - REC / 2); l.userData.txBevel = false; sign.add(l); }
+  const cap = TXT.roundedBox(SW + 0.3, 0.28, SD + 0.3, 0.07, capM); cap.position.y = y1 + 0.14; sign.add(cap);
+  sign.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  /* THE CAMERA: the round one raked aerial brought in and down, about 30 m up off the hall's front right corner */
+  const camFrom = [shift.x + 75, 22, shift.z + 112];
+  const look = CH.aim(THREE, R, TXT, camFrom, [shift.x + 2, 8, shift.z], 500, 625, 54);
+  TXT.frame(R, { fov: 54, from: camFrom, look });
+  /* every cell must stand inside the frame: project each cell's two ends and count the ones fully in */
+  { const half = 3.6 * CELL_K; let inside = 0;
+    places.forEach((p) => { const a = CH.project(THREE, R, [p[0] + shift.x - half, p[1] + 1, p[2] + shift.z]), b = CH.project(THREE, R, [p[0] + shift.x + half, p[1] + 1, p[2] + shift.z]);
+      if (Math.min(a[0], b[0]) > 16 && Math.max(a[0], b[0]) < 1064 && a[1] > 0 && a[1] < 1350) inside++; });
+    window.__cellsInFrame = inside; console.log('cells in frame ' + inside + ' of ' + MW); }
+  const hit = (sx, sy) => { R.camera.updateMatrixWorld(true); const v = new THREE.Vector3(sx / 1080 * 2 - 1, 1 - sy / 1350 * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize();
+    const t = -R.camera.position.y / v.y; return [R.camera.position.x + v.x * t, R.camera.position.z + v.z * t]; };
+  /* THE FRONTAGE ROAD: two lanes square to the lens, crossing the frame above the footer, so no edge reaches the
+   * claim ids or the site line. Its centre is the ground point under screen y 1105. */
+  const rightV = new THREE.Vector3().setFromMatrixColumn(R.camera.matrixWorld, 0); rightV.y = 0; rightV.normalize();
+  const fwdG = [-rightV.z, rightV.x];   /* ground direction square to the road */
+  const [frX, frZ] = hit(540, 945);
+  const front = K.make('road', { length: 700, lanes: 2, sidewalk: false, parkway: 0.6, seed: 5 });
+  front.rotation.y = Math.atan2(-rightV.z, rightV.x); front.position.set(frX, 0, frZ); TXT.add(R, front);
+  const offRoad = (x, z) => Math.abs((x - frX) * fwdG[0] + (z - frZ) * fwdG[1]);
+  /* THE ENTRY WALL: at the gate, between the fence and the frontage road, the frame's subject */
+  let [signX, signZ] = hit(700, 1085);
+  if (signZ < shift.z + 44) signZ = shift.z + 44;
+  if (Math.hypot(signX - camFrom[0], signZ - camFrom[2]) > 140) throw new Error('the entry wall landed too far from the camera');
+  if (offRoad(signX, signZ) < 8) throw new Error('the entry wall stands on the frontage road');
+  const yawCam = Math.atan2(camFrom[0] - signX, camFrom[2] - signZ);
+  sign.position.set(signX, 0, signZ); sign.rotation.y = yawCam; TXT.add(R, sign); TXT.contact(R, sign, { opacity: 1.0 });
+
+  /* GROUND VARIATION: soil tone patches, a mown verge either side of the frontage road, a drainage swale beyond it,
+   * worn dirt at the hall's base and round the wall's plinth. Flat decals on the ground, each soft edged. */
+  const blobTex = (seed, hard) => CH.canvasTex(THREE, 256, 256, (g, w, h) => { const r = CH.rng(seed); g.clearRect(0, 0, w, h);
+    for (let i = 0; i < 26; i++) { const x = w * (0.2 + r() * 0.6), y = h * (0.2 + r() * 0.6), rad = w * (0.12 + r() * 0.22), gr = g.createRadialGradient(x, y, 0, x, y, rad);
+      gr.addColorStop(0, `rgba(255,255,255,${hard ? 0.9 : 0.55})`); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
+    for (let i = 0; i < 1800; i++) { g.fillStyle = `rgba(255,255,255,${(r() * 0.25).toFixed(2)})`; g.fillRect(r() * w, r() * h, 2, 2); } });
+  const decal = (x, z, w, d, rot, color, seed, op, name, hard) => { const m = new THREE.MeshStandardMaterial({ name, color, map: blobTex(seed, hard), transparent: true, opacity: op, roughness: 0.95, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+    m.userData.txSurface = false; const pl = new THREE.Mesh(new THREE.PlaneGeometry(w, d), m); pl.rotation.set(-Math.PI / 2, 0, rot); pl.position.set(x, 0.03, z); pl.receiveShadow = true; R.scene.add(pl); return pl; };
+  { const r = CH.rng(77); const soil = [0x6e5a2e, 0x7d8a3a, 0x5d6b2c, 0x9a7a3e, 0x4f5f2a];
+    for (let i = 0; i < 70; i++) { const x = shift.x - 220 + r() * 420, z = shift.z - 160 + r() * 330, sz = 14 + r() * 46;
+      decal(x, z, sz, sz * (0.5 + r() * 0.6), r() * 3, soil[i % soil.length], 300 + i, 0.55 + r() * 0.3, 'soil-tone-patch', false); } }
+  { const ang = Math.atan2(-rightV.z, rightV.x), lawnTex = CH.canvasTex(THREE, 64, 512, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+      for (let k = 0; k < 16; k++) { g.fillStyle = k % 2 ? 'rgba(232,238,214,1)' : 'rgba(255,255,255,1)'; g.fillRect(0, k * h / 16, w, h / 16); } });
+    const verge = new THREE.MeshStandardMaterial({ name: 'mown-verge-grass', color: 0x86983f, map: lawnTex, roughness: 0.9 }); verge.userData.txSurface = false;
+    [-1, 1].forEach((sd) => { const pl = new THREE.Mesh(new THREE.PlaneGeometry(700, 7), verge); pl.rotation.set(-Math.PI / 2, 0, ang); pl.position.set(frX + fwdG[0] * sd * 9.5, 0.02, frZ + fwdG[1] * sd * 9.5); pl.receiveShadow = true; R.scene.add(pl); });
+    /* the swale: a shallow green trough on the hall's side of the road, its wet floor darker */
+    const sw = new THREE.MeshStandardMaterial({ name: 'swale-wet-grass', color: 0x3f6a34, roughness: 0.7 }); sw.userData.txSurface = false;
+    const swe = new THREE.MeshStandardMaterial({ name: 'swale-bank-grass', color: 0x5f8638, roughness: 0.9 }); swe.userData.txSurface = false;
+    [[17, 6, swe, 0.025], [17, 2.6, sw, 0.03]].forEach(([off, wd, mt, y]) => { const pl = new THREE.Mesh(new THREE.PlaneGeometry(700, wd), mt); pl.rotation.set(-Math.PI / 2, 0, ang); pl.position.set(frX - fwdG[0] * off, y, frZ - fwdG[1] * off); pl.receiveShadow = true; R.scene.add(pl); }); }
+  decal(shift.x, zFront + 6, L + 30, 16, 0, 0x5a4a2a, 901, 0.75, 'dirt-hall-base', true);
+  decal(signX, signZ, SW + 6, 7, -yawCam, 0x4e4024, 902, 0.85, 'dirt-plinth-wear', true);
+
+  /* PRAIRIE: scatter in the far field behind the fence line, tall grass blocks either side of the frontage road */
+  TXT.scatter(R, { kind: 'grass', count: 7000, area: [-260, -220, 260, shift.z + 40], avoid: [[shift.x - L / 2 - 30, shift.z - 42, shift.x + L / 2 + 26, shift.z + 42]], seed: 29, scale: [0.6, 1.4], colors: [0xb8a248, 0x9c9a3e, 0xc9b25a, 0x8a8f3a, 0x7d8a36] });
+  { let i = 0; for (let x = gateX - 180; x <= gateX + 130; x += 20) for (let z = gateZ + 8; z <= gateZ + 170; z += 17) {
+    if (offRoad(x, z) < 14) continue; if (Math.hypot(x - signX, z - signZ) < 12) continue;
+    const p = K.make('pasture', { width: 26, depth: 22, height: 0.75, season: i % 3 ? 'fall' : 'summer', flowers: 'none', density: 1, seed: 40 + i }); p.position.set(x, 0, z); TXT.add(R, p); i++; } }
+  /* far live oak mottes on the prairie behind the hall */
+  [[-170, -190, 12], [-120, -260, 10], [90, -230, 11], [190, -170, 9], [-230, -60, 10], [-60, -330, 13], [-20, -345, 11], [30, -320, 12], [160, -360, 14], [210, -340, 12], [-260, -300, 12], [-300, -180, 11], [-330, -380, 14], [280, -260, 10], [120, -150, 8], [-240, 120, 12], [-340, 200, 14], [-180, 260, 11], [-420, 90, 13]].forEach(([x, z, h], i) => {
+    const t = K.make('live_oak', { height: h, spread: h * 1.9, seed: 70 + i }); t.position.set(x, 0, z); TXT.add(R, t); TXT.contact(R, t, { opacity: 0.95 }); });
+
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2win, { zenith: 0x062f68, horizon: 0x1d64aa, haze: 0x8cc6e6, span: 0.8 }));   /* the noon sky, deepened toward the top so the type sits on the sky itself */
+  const spec = CH.rigSpec(W, 260, 4096); spec.key = Object.assign({}, spec.key, { radius: 4 });
+  TXT.deckRig(R, spec, CH.rigOpts([shift.x + 20, 0, shift.z + 40], { distance: 400, shadowFar: 900, normalBias: 0.04 }));
+  TXT.weather(R, { grime: 0.3, height: 1.4 });
+
+  const cx = CH.develop(await TXT.snapshot(R, {}), gl);
+  CH.seat(cx, { sel: '.hook', a: 0.22, fade: 200 });
+  CH.seat(cx, { sel: '.dek', a: 0.26, fade: 150 });
+  CH.seat(cx, { sel: '.kick, .count', a: 0.25, fade: 120 });
+  TXLOOK.footWash(cx, { a: 0.5, height: 220 });
+  CH.seat(cx, { sel: '.src', a: 0.52, fade: 110 });   /* knock the drive's curb out behind the claim ids */
+  CH.seat(cx, { sel: '.tx-site', a: 0.54, fade: 110 });
+  CH.seat(cx, { sel: '.dek', a: 0.34, fade: 60 });   /* second, tighter seat under the dek, contrast floor 4.5 */
+  TXDECK.finish(cx);
+  return true;
+})();
+</script></body></html>

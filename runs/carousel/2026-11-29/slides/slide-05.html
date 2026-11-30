@@ -1,0 +1,237 @@
+<!doctype html>
+<!-- 2026-11-29, frame 5 of 9, MEASURED (c4 c10 c5). BESPOKE, LOOK V2 win. Rebuilt in txthree after the critic's round
+     (a low orthographic oblique, 34 degrees down, under a raking butter key from the left). A GPU liquid cold plate in
+     milled copper on the win sweep, its right and front edges off the frame. A brushed nickel manifold on its left edge
+     carries one barbed port per channel, and each channel runs straight out of its own port: three ball end milled
+     channels whose lengths are FIG.hpl_pf, FIG.gpu_peak_pf and FIG.combined_pf on one scale (x is parallel to the screen,
+     so the drawn lengths keep their ratio). The 132 channel is full of lime lit coolant over a skived pin fin field, the
+     140 channel holds clear comal coolant over bare copper, the 180 channel is cut to depth and dry, its floor showing
+     end mill tool marks. An outlet barb stands at each channel's far end. The plate stands in the frame on its back left
+     corner, its bevelled edge and thickness showing, and runs off the right and bottom. No logo, no name, no legible text, no product likeness. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:142px; width:920px; text-align:left">132 petaflops measured, 180 projected</h1>
+<p class="dek" data-follow="20" style="left:82px; width:910px">UT Austin reports Horizon delivered 132 petaflops on the High-Performance Linpack benchmark. The release lists 140 GPU peak petaflops and projects 180 with CPUs added in early 2027. The TOP500 list prints its theoretical peak as 167.14.</p>
+<div class="lab" id="lab-hpl">132 measured</div>
+<div class="lab plain" id="lab-peak" style="background:linear-gradient(180deg,#22729c,#175a80); color:#f2fbff; box-shadow:0 8px 22px rgba(11,58,68,0.45)">140 GPU peak</div>
+<div class="lab plain" id="lab-proj" style="background:linear-gradient(180deg,#145564,#0b3a44); color:#fbfff0; box-shadow:0 8px 22px rgba(11,58,68,0.45)">180 projected</div>
+<script>window.FIG = {"hpl_pf": 132, "gpu_peak_pf": 140, "combined_pf": 180};</script>
+<script src="@@ASSETS@@/js/noise.js"></script><script src="@@ASSETS@@/js/txtype.js"></script><script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script><script src="@@ASSETS@@/js/txdeck.js"></script><script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-11-29-horizon-bespoke.js"></script><script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  /* HONEST. Three lengths are drawn, read from window.FIG and checked below in world space and on screen: each channel
+   * runs from its port on the manifold's face to the far end of its ball end, FIG.hpl_pf, FIG.gpu_peak_pf and
+   * FIG.combined_pf on one scale. The pins, barbs and screws stand for no figure. */
+  const F3 = [window.FIG.hpl_pf, window.FIG.gpu_peak_pf, window.FIG.combined_pf];
+  if (!F3.every(v => Number.isFinite(v) && v > 0) || !(F3[0] < F3[1] && F3[1] < F3[2])) throw new Error("FIG lengths must be positive and rise");
+
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Measured", counter: "05 / 09", src: "c4 c10 c5 c30", fit: { min: 64, max: 80, maxLines: 2 } });
+  const dekEl = document.querySelector(".dek"), dR = dekEl.getBoundingClientRect(), TYPE_FOOT = dR.top + dR.height;
+  if (TYPE_FOOT > 590) throw new Error("the type runs to " + TYPE_FOOT + ", the plate needs the frame under 590");
+  const R = CH.stage(TXT, gl, W, { fov: 30, near: 0.01, far: 40, fog: 0, exposure: 1.0 });
+  TXT.studio(R, Object.assign(CH.studioOpts({ w: 2.4, d: 2.2 }), { floor: 0x13707e, wall: 0x2f97df, softbox: 6 }));
+  const rnd = CH.rng(CH.SEED + 55);
+  /* A WARM ENVIRONMENT for the metals: a butter dome, a big softbox up on the key's side, a teal fill panel low */
+  { const env = new THREE.Scene();
+    env.add(new THREE.Mesh(new THREE.SphereGeometry(20, 32, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x8a6878).multiplyScalar(0.8), side: THREE.BackSide })));
+    const panel = (w, h, c, k, p) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(p[0], p[1], p[2]); m.lookAt(0, 0, 0); env.add(m); };
+    panel(9, 5, 0xfff3b8, 1.6, [-9, 3, 2]); panel(14, 1.0, 0xffc890, 0.9, [0, 5.2, -7.5]); panel(14, 2.5, 0x5a4fb0, 0.8, [0, 3.2, -8.5]); panel(12, 6, 0xffd8a0, 0.9, [0, 6, 9]); panel(10, 3, 0x2fa58a, 1.2, [8, 1, 4]); panel(16, 3, 0x6a5ae0, 1.5, [0, 0.8, 9]);
+    const pm = new THREE.PMREMGenerator(R.renderer); R.scene.environment = pm.fromScene(env, 0.04).texture; pm.dispose();
+    if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = 1.05; }
+  CH.KEY_SCALE = 0.75;
+  const shadowAll = (g) => { g.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+
+  /* ---------------- DIMENSIONS, metres ---------------- */
+  const PW = 0.44, PD = 0.60, PH = 0.022, CD = 0.010, CW = 0.034, CR = CW / 2;
+  const MX0 = 0.012, MX1 = 0.082;                         /* the manifold's footprint on x; its face is MX1 */
+  const ZC = [-0.19, -0.07, 0.05];                         /* channel centre lines, back to front */
+  const KIND = ["lime", "comal", "dry"];
+  const XS = MX1;                                          /* every channel's port: the manifold face */
+  /* the camera stands 7 degrees round to the left, so the plate's left side and thickness show; parallel lines keep their ratio */
+  const CAM_AZ = 7 * Math.PI / 180, CORNER_PX = 70;
+  const ZC_FRONT = 0.05, PD_ = 0.60;   /* the front channel sits furthest right on screen: the turned camera shifts it by its depth */
+  const X_END_MAX = (960 - CORNER_PX - (ZC_FRONT + PD_ / 2) * Math.sin(CAM_AZ) * (1080 / 0.40)) / ((1080 / 0.40) * Math.cos(CAM_AZ));
+  const KM = (X_END_MAX - XS) / F3[2];                     /* metres per petaflop, one scale */
+  const XE = F3.map(v => XS + v * KM);
+  for (let i = 0; i < 3; i++) if (Math.abs((XE[i] - XS) / (XE[2] - XS) - F3[i] / F3[2]) > 1e-12) throw new Error("channel " + KIND[i] + " off its figure");
+
+  /* ---------------- TEXTURES ---------------- */
+  /* fly cutter passes on the plate face: long overlapping arcs */
+  /* A LOW FREQUENCY FACE MILL FINISH: four broad passes of a 1.4 m radius cutter, a soft band every 22 texels (about a
+   * tenth of the old frequency), drawn blurred so nothing aliases, under a broad diagonal sheen */
+  const faceMill = (g, w, h, lite, dark) => {
+    g.save(); g.filter = "blur(3px)";
+    for (let p = 0; p < 4; p++) { const R0 = 1400, cy = -R0 + 120 + p * 270, cxp = w * (0.35 + 0.18 * (p % 2));
+      for (let k = 0; k < 13; k++) { g.strokeStyle = k % 2 ? lite : dark; g.lineWidth = 11; g.beginPath(); g.arc(cxp, cy, R0 + k * 22, 0.2, Math.PI - 0.2); g.stroke(); } }
+    g.restore();
+  };
+  const mip = (t) => { t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 16; t.needsUpdate = true; return t; };
+  /* THE FLY CUT: a coarse arc set, a band every 8 texels (a third of the old swirl frequency), drawn over the broad face
+   * mill passes. Mipmapped with anisotropy 16 so it never aliases into rings. */
+  const flyCut = (g, w, h, lite, dark) => {
+    for (let p = 0; p < 3; p++) { const R0 = 900, cy = -R0 + 60 + p * 380, cxp = w * (0.3 + 0.25 * p);
+      for (let k = 0; k < 60; k++) { g.strokeStyle = k % 2 ? lite : dark; g.lineWidth = 4; g.beginPath(); g.arc(cxp, cy, R0 + k * 8, 0.15, Math.PI - 0.15); g.stroke(); } }
+  };
+  const flyTex = mip(CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    g.fillStyle = "#b8734a"; g.fillRect(0, 0, w, h);
+    faceMill(g, w, h, "rgba(255,206,168,0.14)", "rgba(120,52,32,0.14)");
+    flyCut(g, w, h, "rgba(255,214,180,0.20)", "rgba(110,46,28,0.20)");
+  }, [1, 1]));
+  /* end mill tool marks on the dry floor: the cutter's swept arcs, one every 1.2 mm along the cut */
+  const toolTex = CH.canvasTex(THREE, 2048, 128, (g, w, h) => {
+    g.fillStyle = "#f0a676"; g.fillRect(0, 0, w, h);
+    for (let x = -h; x < w + h; x += 26) { g.strokeStyle = "rgba(150,70,44,0.10)"; g.lineWidth = 3; g.beginPath(); g.arc(x, h / 2, h * 0.52, -Math.PI / 2, Math.PI / 2); g.stroke(); }
+  });
+
+  /* ---------------- MATERIALS ---------------- */
+  const rTex = mip(CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    g.fillStyle = "rgb(200,200,200)"; g.fillRect(0, 0, w, h);
+    faceMill(g, w, h, "rgba(110,110,110,0.16)", "rgba(255,255,255,0.14)");
+    flyCut(g, w, h, "rgba(90,90,90,0.22)", "rgba(255,255,255,0.18)");
+  }, [1, 1])); rTex.colorSpace = THREE.NoColorSpace;
+  const copper = K.mat('cold-plate-milled-copper', { color: 0xffffff, map: flyTex, roughnessMap: rTex, metalness: 1, roughness: 0.3, envMapIntensity: 1.5, clearcoat: 0.3, clearcoatRoughness: 0.1 }, true);
+  const copperFresh = K.mat('channel-floor-fresh-copper', { color: 0xffffff, map: toolTex, metalness: 0.55, roughness: 0.3, emissive: 0x6a2a10, emissiveIntensity: 0.25 }, true);
+  const copperFloor = K.mat('channel-floor-copper', { color: 0xe08a5a, metalness: 1, roughness: 0.26 }, true);
+  const nickel = K.mat('manifold-brushed-nickel', { color: 0xd4dce4, metalness: 1, roughness: 0.28 }, true);
+  const steel = K.mat('socket-screw-stainless-steel', { color: 0xc9d2d8, metalness: 0.7, roughness: 0.34 }, true);
+  const oring = K.mat('oring-fluoro-rubber', { color: 0x14907a, roughness: 0.6 }, true);
+  const limeLiquid = K.mat('hz-lime-coolant', { color: 0x5fae14, emissive: 0xa3e635, emissiveIntensity: 0.38, metalness: 0, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05 }, true);
+  const comalLiquid = K.mat('hz-comal-coolant', { color: 0x2f9ccc, metalness: 0, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.03, transmission: 0.3, thickness: 0.01, ior: 1.33, transparent: true, opacity: 0.92, attenuationColor: new THREE.Color(0x2a7a9e), attenuationDistance: 0.02 }, true);
+  limeLiquid.userData.txSurface = false; comalLiquid.userData.txSurface = false;
+  const bore = K.mat('barb-bore-comal-coolant', { color: 0x2a7a9e, roughness: 0.1, metalness: 0, clearcoat: 1 }, true); bore.userData.txSurface = false;
+
+  /* ---------------- THE PLATE: a base slab and a top layer with the three channels cut through it ---------------- */
+  const plate = new THREE.Group();
+  const baseT = PH - CD;
+  const base = TXT.roundedBox(PW, baseT, PD, 0.002, copper); base.position.set(PW / 2, baseT / 2, 0); plate.add(base);
+  const stadium = (path, x0, x1, zc, r) => {        /* a ball end slot in shape space (x, y = -z) */
+    const yc = -zc;
+    path.moveTo(x0, yc - r); path.lineTo(x1 - r, yc - r); path.absarc(x1 - r, yc, r, -Math.PI / 2, Math.PI / 2, false);
+    path.lineTo(x0, yc + r); path.lineTo(x0, yc - r); return path;
+  };
+  { const sh = new THREE.Shape(); const rr = 0.012;
+    sh.moveTo(rr, PD / 2); sh.lineTo(PW - rr, PD / 2); sh.absarc(PW - rr, PD / 2 - rr, rr, Math.PI / 2, 0, true); sh.lineTo(PW, -PD / 2 + rr);
+    sh.absarc(PW - rr, -PD / 2 + rr, rr, 0, -Math.PI / 2, true); sh.lineTo(rr, -PD / 2); sh.absarc(rr, -PD / 2 + rr, rr, -Math.PI / 2, -Math.PI, true);
+    sh.lineTo(0, PD / 2 - rr); sh.absarc(rr, PD / 2 - rr, rr, Math.PI, Math.PI / 2, true);
+    for (let i = 0; i < 3; i++) sh.holes.push(stadium(new THREE.Path(), MX0 + 0.02, XE[i], ZC[i], CR));
+    const bev = 0.0011;
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: CD - 2 * bev, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 3, curveSegments: 40 });
+    geo.rotateX(-Math.PI / 2);
+    const uv = geo.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) / 0.62 + 0.01, uv.getY(k) / 0.64 + 0.5);
+    const top = new THREE.Mesh(geo, copper); top.position.y = baseT + bev; top.userData.txBevel = false; plate.add(top); }
+  /* the channel floors: fresh copper with tool marks in the dry channel, plain milled copper under the coolant */
+  const slotShape = (i, inset) => stadium(new THREE.Shape(), MX0 + 0.02, XE[i] - inset, ZC[i], CR - inset);
+  for (let i = 0; i < 3; i++) {
+    const g = new THREE.ShapeGeometry(slotShape(i, 0.0002), 40); g.rotateX(-Math.PI / 2);
+    if (KIND[i] === "dry") { const uv = g.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setXY(k, (uv.getX(k) - XS) / 0.25, (uv.getY(k) + ZC[i] + CR) / CW); }
+    const m = new THREE.Mesh(g, KIND[i] === "dry" ? copperFresh : copperFloor); m.position.y = baseT + 0.0002; m.userData.txBevel = false; plate.add(m);
+  }
+  /* the skived pin fin field in the measured channel, over the die */
+  const PIN_R = 0.0013, PIN_H = CD - 0.0008;
+  const pinGeo = new THREE.CylinderGeometry(PIN_R * 0.85, PIN_R, PIN_H, 16);
+  let pins = 0;
+  for (let x = XS + 0.034; x < XE[0] - 0.03; x += 0.0062) for (let k = -1.5; k <= 1.5; k += 1) {
+    const p = new THREE.Mesh(pinGeo, copperFloor); p.position.set(x + (Math.abs(k) === 0.5 ? 0.0029 : 0), baseT + PIN_H / 2, ZC[0] + k * 0.0078); p.userData.txBevel = false; plate.add(p); pins++;
+  }
+  /* the coolant: lime in the measured channel, clear comal in the rated one, a rounded edge standing as the meniscus */
+  const liquid = (i, level, mat) => {
+    const bev = 0.0012, g = new THREE.ExtrudeGeometry(slotShape(i, 0.0004), { depth: 0.002, bevelEnabled: true, bevelThickness: bev, bevelSize: 0.0004, bevelSegments: 4, curveSegments: 40 });
+    g.rotateX(-Math.PI / 2); const m = new THREE.Mesh(g, mat); m.position.y = level - 0.002 - bev; m.userData.txBevel = false; plate.add(m); return m;
+  };
+  const LIME_LEVEL = PH - 0.0035; liquid(0, LIME_LEVEL, limeLiquid);
+  liquid(1, PH - 0.0035, comalLiquid);
+  /* socket head cap screws: back edge, near edge and manifold corners */
+  const screw = (x, z, y, r) => {
+    const g = new THREE.Group(); const head = new THREE.Mesh(new THREE.CylinderGeometry(r, r, r * 1.1, 32), steel); head.position.y = r * 0.55; g.add(head);
+    const sock = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.46, r * 0.46, 0.0006, 6), K.mat('screw-socket-dark-steel', { color: 0x355a66, metalness: 0.8, roughness: 0.5 }, true));
+    sock.position.y = r * 1.1 + 0.0002; g.add(sock); g.position.set(x, y, z); plate.add(g); return g;
+  };
+  /* COUNTERBORED BOLT HOLES round the plate's edge, empty: a lapped counterbore ring, its shadowed floor, the dark bore */
+  { const ringM = K.mat('counterbore-lapped-copper', { color: 0xf0b088, metalness: 1, roughness: 0.18 }, true), cbM = K.mat('counterbore-floor-copper', { color: 0x7a3a2a, metalness: 0.8, roughness: 0.4 }, true), boreM = K.mat('bolt-bore-shadow', { color: 0x3a2440, roughness: 0.8 }, true);
+    const hole = (x, z) => { const r1 = new THREE.Mesh(new THREE.RingGeometry(0.0066, 0.0082, 40), ringM); r1.rotation.x = -Math.PI / 2; r1.position.set(x, PH + 0.00015, z); plate.add(r1);
+      const f = new THREE.Mesh(new THREE.CircleGeometry(0.0066, 40), cbM); f.rotation.x = -Math.PI / 2; f.position.set(x, PH + 0.0001, z); plate.add(f);
+      const b2 = new THREE.Mesh(new THREE.CircleGeometry(0.0036, 32), boreM); b2.rotation.x = -Math.PI / 2; b2.position.set(x, PH + 0.00018, z); plate.add(b2);
+      [r1, f, b2].forEach(m => { m.userData.txBevel = false; m.material.userData.txSurface = false; }); };
+    for (let x = 0.03; x < PW; x += 0.06) hole(x, -PD / 2 + 0.022);
+    [0.14, 0.2, 0.26].forEach(z => hole(0.024, z)); }
+  /* the manifold: brushed nickel, 22 mm proud, one barbed port above each channel's mouth */
+  const MZ0 = ZC[0] - 0.05, MZ1 = ZC[2] + 0.05, MH = 0.010;
+  { const man = TXT.roundedBox(MX1 - MX0, MH, MZ1 - MZ0, 0.004, nickel); man.position.set((MX0 + MX1) / 2, PH + MH / 2, (MZ0 + MZ1) / 2); plate.add(man);
+    [[MX0 + 0.012, MZ0 + 0.012], [MX1 - 0.012, MZ0 + 0.012], [MX0 + 0.012, MZ1 - 0.012], [MX1 - 0.012, MZ1 - 0.012]].forEach(p => screw(p[0], p[1], PH + MH, 0.0042)); }
+  const barb = (x, z, y, filled) => {
+    const g = new THREE.Group();
+    const nut = new THREE.Mesh(new THREE.CylinderGeometry(0.0085, 0.0085, 0.006, 6), nickel); nut.position.y = 0.003; g.add(nut);
+    const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.006, 24), nickel); sh.position.y = 0.009; g.add(sh);
+    for (let k = 0; k < 3; k++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.0042, 0.0058, 0.004, 24), nickel); c.position.y = 0.0135 + k * 0.004; g.add(c); }
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(0.0028, 0.0028, 0.0004, 20), filled ? bore : K.mat('barb-bore-dry-steel', { color: 0x4a6b78, roughness: 0.5, metalness: 0.6 }, true)); b.position.y = 0.0256; g.add(b);
+    g.position.set(x, y, z); plate.add(g); return g;
+  };
+  for (let i = 0; i < 3; i++) {
+    /* the inlet: a barb in channel i's mouth at the manifold's face, a nickel nipple from the manifold into it */
+    const lvl = KIND[i] === "lime" ? LIME_LEVEL : KIND[i] === "comal" ? PH - 0.0035 : baseT;
+    barb(XS + 0.011, ZC[i], lvl, KIND[i] !== "dry");
+    { const n = new THREE.Mesh(new THREE.CylinderGeometry(0.0032, 0.0032, 0.011, 20), nickel); n.rotation.z = Math.PI / 2; n.position.set(XS + 0.0045, lvl + 0.009, ZC[i]); plate.add(n); }
+    barb(XE[i] - CR, ZC[i], KIND[i] === "lime" ? LIME_LEVEL : KIND[i] === "comal" ? PH - 0.0035 : baseT, KIND[i] !== "dry");   /* the outlet at its far end */
+  }
+  shadowAll(plate);
+  plate.traverse(m => { if (m.isMesh && m.material && (m.material === limeLiquid || m.material === comalLiquid)) m.castShadow = false; });
+  TXT.add(R, plate); TXT.contact(R, plate);
+
+  /* ---------------- CAMERA: orthographic, 34 degrees down, 7 degrees round to the left. ---------------- */
+  const EL = 34 * Math.PI / 180, sa = Math.sin(CAM_AZ), ca = Math.cos(CAM_AZ);
+  const dirv = new THREE.Vector3(-sa * Math.cos(EL), Math.sin(EL), ca * Math.cos(EL));
+  const rightV = new THREE.Vector3(ca, 0, sa), upV = new THREE.Vector3(sa * Math.sin(EL), Math.cos(EL), -ca * Math.sin(EL));
+  const SPAN = 0.40, PXM = CH.W / SPAN;
+  /* the plate's back left corner sits at CORNER_PX in from the left, under the dek's foot, and its back edge rises to the right */
+  const P0 = new THREE.Vector3(0, PH, -PD / 2), CORNER_Y = TYPE_FOOT + 112;
+  const LE = P0.dot(rightV) - CORNER_PX / PXM, TE = P0.dot(upV) + CORNER_Y / PXM;
+  const cxw = LE + SPAN / 2, cyw = TE - SPAN * CH.H / CH.W / 2;
+  const lookC = new THREE.Vector3().addScaledVector(rightV, cxw).addScaledVector(upV, cyw);
+  CH.ortho(THREE, R, SPAN);
+  TXT.frame(R, { from: lookC.clone().addScaledVector(dirv, 5).toArray(), look: lookC.toArray() }); R.camera.updateProjectionMatrix(); R.camera.updateMatrixWorld(true);
+  const proj = (x, y, z) => CH.project(THREE, R, [x, y, z]);
+  /* the plate stands in the frame on its back left corner and runs off right and bottom; its back edge clears the type */
+  if (proj(0, PH, -PD / 2)[0] < 40) throw new Error("the plate's left corner must sit inside the frame");
+  { const xr = (980 - CORNER_PX) / (PXM * ca), yb = proj(xr, PH + 0.001, -PD / 2)[1]; if (yb < TYPE_FOOT + 24) throw new Error("the plate's back edge meets the type at " + yb.toFixed(0)); }
+  if (proj(PW, PH, 0)[0] < CH.W + 4) throw new Error("the plate must run off the right edge");
+  if (Math.min(proj(0, 0, PD / 2)[1], proj(PW, 0, PD / 2)[1]) < CH.H + 4) throw new Error("the plate must run off the bottom");
+  XE.forEach((x, i) => { const q = proj(x, PH, ZC[i]); if (q[0] > CH.W - 70) throw new Error('channel ' + KIND[i] + ' end leaves the frame at ' + q[0].toFixed(0)); });
+  /* screen lengths: an orthographic camera keeps parallel lines in ratio, so the projected lengths keep the figures' ratio */
+  const sx = XE.map((x, i) => { const a = proj(x, PH, ZC[i]), b = proj(XS, PH, ZC[i]); return Math.hypot(a[0] - b[0], a[1] - b[1]); });
+  for (let i = 0; i < 3; i++) if (Math.abs(sx[i] / sx[2] - F3[i] / F3[2]) > 1e-4) throw new Error("screen length of " + KIND[i] + " is off its figure");
+
+  /* ---------------- THE KEY: raking butter light from the left ---------------- */
+  TXT.deckRig(R, CH.rigSpec(W, 0.9, 4096), Object.assign(CH.rigOpts([0.2, 0, -0.05], { distance: 3, shadowFar: 8, normalBias: 0.0004 }), { light: { az: -55, el: 32 } }));
+  /* THE SPECULAR SWEEP: a warm lamp hung where the plate's mirror direction looks, so the copper carries a moving highlight */
+  { const Vd = dirv.clone(), Ld = new THREE.Vector3(-Vd.x, Vd.y, -Vd.z), at = new THREE.Vector3(0.24, PH, -0.06).addScaledVector(Ld, 0.9);
+    void at; }
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+
+  /* ---------------- LABELS: a pill under each channel's far end, its right edge on the end. Lime only on 132. ---------------- */
+  [["lab-hpl", 0], ["lab-peak", 1], ["lab-proj", 2]].forEach(([id, i]) => {
+    const el = document.getElementById(id), w = el.offsetWidth, h = el.offsetHeight, q = proj(XE[i], PH, ZC[i] + CR);
+    el.style.left = Math.round(Math.min(CH.W - 80 - w, q[0] - w)) + "px"; el.style.top = Math.round(q[1] + 10) + "px";
+  });
+  console.error("slide-05 pins " + pins + " ends px " + XE.map((x, i) => proj(x, PH, ZC[i])[0].toFixed(1)).join(","));
+
+  CH.seat(cx, { a: 0.4, fade: 150 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.6, height: 220 });
+  CH.seat(cx, { sel: '.tx-site, .src', a: 0.54, fade: 120 }); CH.seat(cx, { sel: '.count', a: 0.45, fade: 90 });   /* contrast floor 4.5, panel_ready */
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

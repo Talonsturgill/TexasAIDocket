@@ -1,0 +1,11 @@
+# Slide 03 concepts, THE SECOND JOB (stress testing the grid before the next winter storm)
+
+1. **Worm's eye under a rimed 345 kV tower.** A lattice transmission tower seen from the frosted caliche at its foot on a clear morning after freezing fog, rime on its windward members, icicles off every glass insulator string and conductor, one phase lit lime as the line under test running out to the next tower in the haze, a lineworker in a hard hat at the leg looking up. Only this beat has it, because the sentence is about the grid and the next winter storm, and ice on a live line is the one picture a Texan who lived through a freeze reads in a second.
+
+2. **Thirty metres up, at one insulator string.** The camera hangs beside a crossarm tip, so a single glass string clad in feathered rime ice fills a third of the frame, the lime conductor sweeping away from its clamp over a frosted Hill Country with a tiny bucket truck far below. Only this beat, because the work named is a stress test of the line itself, seen where it would fail, though it loses the human scale against the tower leg the dossier asks for.
+
+3. **The specimen on a studio sweep.** One full glass suspension string stood upright on a cerulean sweep, its lower half sheathed in clear glaze ice and its upper half bare, a lime clamp at its foot, the way a lab would present the thing a simulation would stress. Only this beat, because it isolates what a winter storm does to the grid, but it reads as a product shot and drifts from the person and the place.
+
+**Pick: 1.** It is the only one that passes point 1 and the acceptance list together: the ice, the grid and the human scale in one picture, and a worm's eye outdoor world differs from frame 2's plan relief and frame 4's aerial over the prairie.
+
+**Composition.** The tower stands in the left 55 percent from the frosted ground at the bottom to its peak near the top. Its far spans fan down and right toward the vanishing point, so the open cerulean sky above the top shield wire, upper right, is the quiet. The headline sits there in four lines, right aligned, with the dek following under it in a narrower right aligned column. The lime phase runs along the lowest edge of the fan, away from the type.

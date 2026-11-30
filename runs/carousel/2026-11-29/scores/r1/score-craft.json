@@ -1,0 +1,77 @@
+{
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 6.8,
+   "why": "Every frame bespoke; 2 and 6 meet the showstopper test; four frames lean on defaults: cover water and foam and rocks, frame 4 kit hall with a teal plate over sky and dead prairie, frame 8 streak banding and ring floors, frame 5 bar chart on an orange gradient, frame 3 no winter."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.3,
+   "why": "Spine holds; the accent has two meanings, lime on planned work on 1, 3 and 9; frame 8's cobalt sits outside the teal register."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 8.0,
+   "why": "Every numeral and drawn count traces; frame 4's roof shows 20 cells plus 3 kit air handlers; 'Built to trace' leans on c12's paraphrase."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 7.0,
+   "why": "Clear on what, who, where and how much; nothing a Texan can do."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.2,
+   "why": "Hook and payoff strong; 5, 6, 7 three spec frames in a row; frame 9's dek partly restates 8."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.2,
+   "why": "On register; slide 6's spec line flat; $201,000,000.00 with cents reads as a machine."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Techniques new; tone fresh; topic next to no. 73 and the caption opens on its subject."
+  }
+ ],
+ "weighted_score": 7.232,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Rebuild the cover as real material at a lower, closer camera and lift the teal halo off the dek.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 4,
+   "problem": "hovering annex, dead lower prairie, hook on a teal plate, small flat sign, 3 kit air handlers muddle the count",
+   "fix": "camera to the gate so the blank sign fills the lower right third under a raking key, delete the 3 non-cell rooftop units, seat the hook in darker sky"
+  },
+  {
+   "slide": 1,
+   "problem": "primitive water, flat lip strip, ellipse foam, dome outflows, blob rocks, teal halo behind the dek",
+   "fix": "waterline camera, wet chamfered slab, culvert falls, ledged limestone, chop"
+  },
+  {
+   "slide": 8,
+   "problem": "flat cobalt field with streaks, ring pattern floors, empty pockets carry no cue",
+   "fix": "face mill swirl on heat blued steel with a temper band, a blank incised tag in each empty pocket"
+  },
+  {
+   "slide": 5,
+   "problem": "reads as a bar chart, no channel wall depth, second plate and stray screws",
+   "fix": "30 degree oblique under a low key, crop off right and bottom, delete the second plate"
+  },
+  {
+   "slide": 3,
+   "problem": "summer sky, no ice at feed size, floating marker",
+   "fix": "thick rime sleeves, paler cold sky, low side sun with long shadow stripes"
+  }
+ ]
+}

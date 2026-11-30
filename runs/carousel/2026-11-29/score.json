@@ -1,0 +1,191 @@
+{
+ "weighted_score": 7.316,
+ "judges": [
+  7.29,
+  7.25,
+  7.32
+ ],
+ "spread": 0.07,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.3,
+   "weight": 0.22,
+   "judges": [
+    7.3,
+    7.0,
+    7.3
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.0,
+   "weight": 0.12,
+   "judges": [
+    7.0,
+    7.0,
+    7.0
+   ]
+  },
+  "claim_integrity": {
+   "score": 8.0,
+   "weight": 0.2,
+   "judges": [
+    8.0,
+    8.0,
+    8.0
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.0,
+   "weight": 0.16,
+   "judges": [
+    7.0,
+    7.0,
+    7.0
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.3,
+    7.0,
+    7.0
+   ]
+  },
+  "voice": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.4,
+    7.0,
+    7.0
+   ]
+  },
+  "variety": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    6.5,
+    7.5,
+    7.5
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": true,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "artwork_weakest_frames": [
+  {
+   "slide": 8,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The four square pockets in streaky blue brushed steel read as a flat UI diagram. The three empty pockets have no depth cue beyond one bevel, and the lime key slug is tiny.",
+     "fix": "Lower the key so each pocket's near wall casts a hard navy shadow across a third of its floor, machine the floors with fly-cut arcs a value darker, and stand the lime key slug taller beside its empty seat ring with the pill pointing at it."
+    },
+    {
+     "judge": 2,
+     "problem": "Four flat cobalt pockets, three empty and unexplained, with streak banded metal and no depth in the voids. It is the flattest material in the deck, and the empty pockets read as 'a quarter funded' rather than 'three answers missing'.",
+     "fix": "Engrave each empty pocket's floor with its missing item (users, projects, apply), drop the key to about 25 degrees so each near wall casts a hard navy shadow across a third of the floor, and replace the streak texture with fly cut arcs."
+    },
+    {
+     "judge": 3,
+     "problem": "A flat brushed-blue plate under even light. Three of the four pockets are empty, unlabelled navy rectangles, so at 432 px the frame is mid-blue with a small orange patch in one corner, and the missing answers carry no visible meaning.",
+     "fix": "Light the plate from the upper left with a raking key so the pocket walls throw long shadows, and fill the three empty pockets with a frosted engraved tag each (users, projects, how to apply), lying face up and lit at a glancing angle. The emptiness then reads as named missing parts, not dead area."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The bottom 40 percent is undifferentiated prairie under the footer, the blank monument sign (the frame's argument) is small, and the 20 rooftop cells the dek promises can't be counted because several are occluded.",
+     "fix": "Bring the camera down and forward to the gate so the blank sign fills the lower right third with a hard shadow in its empty recess. Rake the hall behind so all 20 roof cells read as a clean countable row, and crop the dead prairie."
+    },
+    {
+     "judge": 2,
+     "problem": "The blank sign is a strong focal, but the lower third is undifferentiated prairie and the hall is a generic kit box.",
+     "fix": "Lower the camera to about 12 m and push it toward the sign so the sign takes the lower right third with a hard shadow in its recess, and crop the empty prairie off the bottom."
+    },
+    {
+     "judge": 3,
+     "problem": "The hall and grass are primitive game-engine geometry with a flat repeating grass texture, and the top 35 percent is an empty sky band holding the dek, so the blank sign, which is the subject, sits small at mid-frame.",
+     "fix": "Drop the camera to eye height at the sign and push the blank monument sign into the lower-left foreground so it fills about a third of the frame, with the hall going out of focus behind it. Let the hall's roofline carry the dek's quiet, not the sky."
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The crossing, rocks and culvert jets still read as a toy model, and a stray green hump pokes through the pool at the left jet (noted in the art review).",
+     "fix": "Rebuild the foreground ledges as fractured, wet, stepped limestone seated in the current with foam collars and contact shadows. Remove the terrain hump, and break the falling sheet into uneven streams."
+    },
+    {
+     "judge": 2,
+     "problem": "The cover reads as a game asset: cone trees, blocky tan foreground rocks, the falling sheet as uniform vertical streaks, and the type owning the top 42 percent, so the crossing sits small in the lower half.",
+     "fix": "Drop the camera to the crossing lip so the slab, the gauge and the falling water fill the lower 55 percent. Replace the foreground rocks with fractured, wet ledge limestone with foam collars, and break the falling sheet into separate jets."
+    },
+    {
+     "judge": 3,
+     "problem": "Busy and blocky. The puffball foam and a stray green hump in the pool clutter the lower half, the dek runs five lines into the hills, and the gauge post, the one subject, sits small at centre.",
+     "fix": "Crop in so the gauge post and the water over the crossing fill the lower 60 percent at larger scale, smooth the foam into one continuous wet sheet with a silt line, remove the terrain hump, and cut the dek to two lines."
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The pylon is a thin pale wireframe on a clear cerulean sky, and the winter is only faint flecks and plinth snow. At 432 px it reads as a sunny-day tower, not 'before the next winter storm'.",
+     "fix": "Model thick white rime sleeves on every conductor and icicle beards on the insulator strings. Drop the sky to a pale overcast winter blue with a low raking sun so the lattice throws long teal shadow stripes across wind-drifted snow banked on the windward legs."
+    },
+    {
+     "judge": 2,
+     "problem": "The tower and the scale figure are strong, but nothing says winter storm at feed size.",
+     "fix": "Add thick white rime sleeves on the conductors and drifted snow banked at each leg plinth, with the worker's and lattice's long shadows cast across the snow."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 3,
+     "problem": "The concentric ripple normal on the copper reads as moire or woodgrain across the plate and fights the three channels, which are the argument.",
+     "fix": "Replace the ring normal with a low-frequency face-mill swirl at about a tenth of the current frequency. Add a bevelled plate edge with visible thickness and one specular sweep, so the copper reads as machined metal and the channels carry the contrast."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The focal is split between the copper Williamson slab, the bead threads, the creek basin and a wire pylon. The bottom third is dead tiles, and the Gulf sits along the top edge.",
+     "fix": "Push the camera in and down until Williamson and the one lime thread to the creek fill the middle half, crop the dead lower tiles off the bottom edge, and turn the relief so the Gulf falls to the lower right."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 3,
+ "rounds": 3,
+ "rounds_source": "this module's own log of cards it has scored",
+ "at_cap": true,
+ "rung": null,
+ "shortfall": "at the round cap the finished deck ships at 7.316, 0.684 under the 8.0 top rung. Name that in the email and the run record",
+ "craft_floor": "capped",
+ "craft_note": "at the round cap the craft floor stands down. The art median 7.3 is under 8.5 and the deck ships as it is. Name it in the run record"
+}

@@ -1,0 +1,175 @@
+<!doctype html>
+<!-- 2026-11-29, frame 6 of 9, NO. 24. One tall column of exactly FIG.list_size thin teal anodised aluminium plates on the
+win studio sweep, banded into fifths by a deeper seam every hundred, seen through an orthographic camera raked a little
+above and to the left. Plate FIG.top500_rank counted from the top is slid out of the left face like a drawer, in lime.
+The headline sits in the open cerulean wall left of the stack, under the drawer's tip. Every count is read from window.FIG
+and checked. No text on any plate. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:420px; width:470px; text-align:left">No. 24 of 500</h1>
+<p class="dek" data-follow="28" style="left:74px; width:440px; font-size:29px">UT Austin says Horizon ranks No. 24 on the November 2026 TOP500 list. The list shows a Dell system with NVIDIA GB200 superchips at the Texas Advanced Computing Center.</p>
+<div class="lab" id="l-rank" style="font-size:30px">No. 24</div>
+<script>window.FIG = {"top500_rank": 24, "list_size": 500};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-11-29-horizon-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "TOP500", counter: "06 / 09", src: "c3 c30", fit: { min: 104, max: 150, maxLines: 2 } });
+  const P = CH.P, rnd = CH.rng(CH.SEED + 6);
+
+  /* ---- THE FIGURE ------------------------------------------------------------------------------------------
+   * The column holds FIG.list_size plates. The pulled plate is number FIG.top500_rank counted from the top (1 = top). */
+  const N = FIG.list_size, RANK = FIG.top500_rank;
+  if (!Number.isInteger(N) || N < 100 || N % 100) throw new Error('list_size is not a whole count of hundreds: ' + N);
+  if (!Number.isInteger(RANK) || RANK < 1 || RANK > N) throw new Error('top500_rank is not a slot in the list: ' + RANK);
+
+  /* plates in metres: 0.62 deep along x (the drawer's run), 0.95 wide along z, 4.2 mm thick on a 4.9 mm pitch, and a
+   * 7 mm seam after every hundredth plate so the column reads in fifths */
+  const PX = 0.62, PZ = 0.95, T = 0.0036, PITCH = 0.0049, SEAM = 0.007, PULL = 0.50;
+  const seams = N / 100 - 1, H = N * PITCH + seams * SEAM;
+  const yOf = (k) => { /* k = 1 is the TOP plate; returns the plate's centre height */
+    const fromBottom = N - k;                      /* 0 for the bottom plate */
+    const seamsBelow = Math.floor(fromBottom / 100);
+    return PITCH / 2 + fromBottom * PITCH + seamsBelow * SEAM;
+  };
+
+  const R = CH.stage(TXT, gl, W, { fov: 30, near: 0.05, far: 80, fog: 0 });
+  /* THE CAMERA: parallel, from the front left and 19 degrees above, so the count runs straight and the drawer's run reads */
+  const SPAN = 2.95, D = new THREE.Vector3(-0.56, 0.34, 0.76).normalize(), YAW = Math.atan2(D.x, D.z);
+  const cam = CH.ortho(THREE, R, SPAN); cam.near = 0.01; cam.far = 60; cam.updateProjectionMatrix();
+  /* where the camera aims: shifted so the column stands in the right half and its foot sits low in the frame */
+  const AIM = new THREE.Vector3(-0.42, H * 0.5 + 0.06, 0);
+  { const right = new THREE.Vector3().crossVectors(D.clone().negate(), new THREE.Vector3(0, 1, 0)).normalize(); AIM.addScaledVector(right, -0.36); }
+  cam.position.copy(AIM).addScaledVector(D, 22); cam.lookAt(AIM); cam.updateMatrixWorld(true);
+
+  /* THE STUDIO: the sweep turned square to the camera, shallow, so its turn sits low behind the stack and the wall
+   * holds the type */
+  TXT.studio(R, { tone: CH.TONE, w: 16, d: 8, h: 9, radius: 0.5, env: 0.4, hemi: 0.18, softbox: 5 });
+  /* the wall stands 1.15 m behind the column along the view, the floor runs out under the camera */
+  R.studio.sweep.rotation.y = YAW; R.studio.sweep.position.set(Math.sin(YAW) * 3.35, 0, Math.cos(YAW) * 3.35);
+  { const sw = R.studio.sweep, pos = sw.geometry.attributes.position, col = sw.geometry.attributes.color, c = new THREE.Color();
+    const fl = new THREE.Color(P.floor).multiplyScalar(0.82), foot = new THREE.Color('#e8913a').multiplyScalar(0.6), lo = new THREE.Color(P.wall).multiplyScalar(0.42), hi = new THREE.Color(P.skyTop).multiplyScalar(0.36), deep = new THREE.Color(P.shade).lerp(new THREE.Color(P.fill), 0.35);
+    for (let i = 0; i < pos.count; i++) { const y = pos.getY(i);
+      /* the floor deepens toward the camera, butter at the column's foot to a deep teal at the frame's foot */
+      if (y < 0.002) { const z = pos.getZ(i); c.copy(fl).lerp(deep, Math.min(1, Math.max(0, (z + 3.55) / 1.7)) ** 1.1); } else c.copy(fl).lerp(lo, Math.min(1, y / 0.16) ** 0.7).lerp(hi, Math.min(1, Math.max(0, (y - 0.8) / 2.6)) ** 1.1);
+      col.setXYZ(i, c.r, c.g, c.b); }
+    col.needsUpdate = true; }
+
+  /* ---- THE PLATES --------------------------------------------------------------------------------------------
+   * anodised aluminium: a deep teal dye over brushed metal, a satin roughness, the edges catching the key */
+  const anod = K.mat('teal-anodised-aluminium', { color: 0x1aa59c, metalness: 0.38, roughness: 0.36, clearcoat: 0.35, clearcoatRoughness: 0.3 }, true);
+  anod.userData.txSurface = 'brushed';
+  const anodSeam = K.mat('teal-anodised-aluminium-seam', { color: 0x0f7f8a, metalness: 0.45, roughness: 0.3, clearcoat: 0.4, clearcoatRoughness: 0.25 }, true);
+  anodSeam.userData.txSurface = 'brushed';
+  const plateGeo = TXT.roundedBox(PX, T, PZ, 0.0017, anod, { segments: 2 }).geometry;
+  /* a seam plate (every hundredth, counted from the top) is set 4 mm in and carries a deeper round, so its edge reads */
+  const seamGeo = TXT.roundedBox(PX - 0.008, T, PZ - 0.008, 0.0021, anodSeam, { segments: 2 }).geometry;
+  const isSeam = (k) => k % 100 === 0 && k !== N;
+  const plain = [], seamK = [];
+  /* plate 1 is the crisp top plate, built on its own; RANK is the drawer */
+  for (let k = 2; k <= N; k++) { if (k === RANK) continue; (isSeam(k) ? seamK : plain).push(k); }
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s1 = new THREE.Vector3(1, 1, 1), c = new THREE.Color();
+  const build = (geo, mat, ks) => {
+    const im = new THREE.InstancedMesh(geo, mat, ks.length);
+    ks.forEach((k, i) => {
+      /* hand stacked: each sheet sits a millimetre or so off true, a hair of twist, so the edge reads as sheets */
+      /* a gentle wobble down the column (two slow waves) plus each sheet's own hand error */
+      const jx = 0.0024 * Math.sin(k * 0.13) + 0.0016 * Math.sin(k * 0.047 + 1.3) + (rnd() - 0.5) * 0.0026;
+      const jz = 0.0022 * Math.sin(k * 0.09 + 0.7) + 0.0014 * Math.sin(k * 0.031 + 2.1) + (rnd() - 0.5) * 0.0026, rot = (rnd() - 0.5) * 0.003;
+      q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rot);
+      m4.compose(new THREE.Vector3(jx, yOf(k), jz), q, s1); im.setMatrixAt(i, m4);
+      const v = (rnd() < 0.08 ? 0.72 : 0.84) + rnd() * 0.24; c.setRGB(v * (0.94 + rnd() * 0.08), v * (0.97 + rnd() * 0.05), v); im.setColorAt(i, c);
+    });
+    im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true;
+    im.castShadow = true; im.receiveShadow = true; im.userData.txBevel = false; R.scene.add(im); return im;
+  };
+  const stackA = build(plateGeo, anod, plain), stackB = build(seamGeo, anodSeam, seamK);
+  /* THE TOP PLATE: one crisp anodised sheet, true and square, a fine clean satin with a lit edge */
+  const topMat = K.mat('teal-anodised-aluminium-top', { color: 0x1aa59c, metalness: 0.5, roughness: 0.28, clearcoat: 0.7, clearcoatRoughness: 0.12 }, true);
+  topMat.userData.txSurface = false;
+  const topPlate = TXT.roundedBox(PX, T, PZ, 0.0017, topMat, { segments: 2 }); topPlate.position.y = yOf(1); topPlate.castShadow = topPlate.receiveShadow = true; topPlate.userData.txBevel = false; R.scene.add(topPlate);
+
+  /* THE DRAWER: plate RANK from the top, in lime, slid PULL metres out of the left face, with a rounded finger lip */
+  const lime = CH.limeMat(K).clone(); lime.color.setHex(0x8fd024); lime.clearcoat = 0.0; lime.roughness = 0.62; lime.emissiveIntensity = 0.14; lime.envMapIntensity = 0.35;
+  /* the bevel: a polished chamfer run along the drawer's top edges, catching the key */
+  const bevel = K.mat('hz-lime-bevel', { color: 0xc8f55a, metalness: 0.55, roughness: 0.14, emissive: 0xa3e635, emissiveIntensity: 0.25, clearcoat: 1, clearcoatRoughness: 0.05 }, true); bevel.userData.txSurface = false;
+  const drawer = new THREE.Group();
+  const dPlate = TXT.roundedBox(PX, T, PZ, 0.0017, lime, { segments: 2 }); dPlate.castShadow = dPlate.receiveShadow = true; drawer.add(dPlate);
+  const lip = TXT.roundedBox(0.016, T * 2.6, PZ * 0.36, 0.0035, lime, { segments: 3 }); lip.position.set(-PX / 2 - 0.004, 0, 0); lip.castShadow = true; drawer.add(lip);
+  [[PX, 0.0024, 0.0016, 0, PZ / 2 - 0.0008], [0.0016, 0.0024, PZ, -PX / 2 + 0.0008, 0]].forEach(([w, h, d, x, z]) => {
+    const b = TXT.roundedBox(w, h, d, 0.0007, bevel, { segments: 1 }); b.position.set(x, T / 2 - 0.0009, z); b.userData.txBevel = false; drawer.add(b); });
+  drawer.position.set(-PULL, yOf(RANK), 0); dPlate.userData.txBevel = false; lip.userData.txBevel = false;
+  R.scene.add(drawer);
+  /* THE EMPTY SLOT: where the plate left, a deep teal navy cavity the full pitch tall, set just inside the faces, so the
+   * open slot reads dark on the front face and in the throat on the left face */
+  const cavMat = K.mat('slot-cavity', { color: 0x0b2a3c, roughness: 0.9, metalness: 0 }, true); cavMat.userData.txSurface = false;
+  const slotX0 = -PULL + PX / 2, slotX1 = PX / 2 - 0.0035;
+  const cav = new THREE.Mesh(new THREE.BoxGeometry(slotX1 - slotX0, PITCH * 1.02, PZ - 0.007), cavMat);
+  cav.position.set((slotX0 + slotX1) / 2, yOf(RANK), 0); cav.receiveShadow = true; cav.userData.txBevel = false; R.scene.add(cav);
+  /* the throat on the left face: the sheets just above and below the drawer pulled a hair apart and shaded, a dark lip
+   * around the lime plate where it leaves the column */
+  const throat = new THREE.Mesh(new THREE.BoxGeometry(0.004, PITCH * 2.6, PZ + 0.004), cavMat);
+  throat.position.set(-PX / 2 - 0.0008, yOf(RANK), 0); throat.userData.txBevel = false; R.scene.add(throat);
+
+  /* THE CHECK: the drawn column must hold exactly the figure, and the lime slot must sit at the rank from the top */
+  const drawn = stackA.count + stackB.count + 1 + 1;   /* instanced sheets, the top plate, the drawer */
+  if (drawn !== FIG.list_size) throw new Error('the column draws ' + drawn + ' plates, the figure is ' + FIG.list_size);
+  const above = 1 + plain.filter((k) => k < RANK).length + seamK.filter((k) => k < RANK).length;   /* the top plate, then the sheets */
+  if (above + 1 !== FIG.top500_rank) throw new Error('the drawer is plate ' + (above + 1) + ' from the top, the figure is ' + FIG.top500_rank);
+  const ys = []; for (let k = 1; k <= N; k++) ys.push(yOf(k));
+  for (let i = 1; i < ys.length; i++) if (!(ys[i] < ys[i - 1])) throw new Error('plate heights do not run down the column');
+  if (Math.abs(drawer.position.y - ys[RANK - 1]) > 1e-9) throw new Error('the drawer is not in its slot');
+
+  /* the base the column stands on: a 6 mm teal anodised foot plate, a touch larger, so the stack meets the floor on a part */
+  const foot = TXT.roundedBox(PX + 0.03, 0.006, PZ + 0.03, 0.0025, anodSeam, { segments: 2 }); foot.position.y = -0.003 + 0.0005; foot.castShadow = foot.receiveShadow = true;
+  /* lift everything 6 mm onto the foot */
+  /* THE DRAWER'S SHADOW on the sheets below it: the key rakes across the left face, so the pulled plate lays a soft navy
+   * fall just under its slot, darkest at the slot and gone a hand's width down */
+  const shTex = CH.canvasTex(THREE, 8, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h);
+    gr.addColorStop(0, 'rgba(8,36,52,0.78)'); gr.addColorStop(0.18, 'rgba(8,36,52,0.55)'); gr.addColorStop(0.6, 'rgba(8,36,52,0.16)'); gr.addColorStop(1, 'rgba(8,36,52,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const SH_H = 0.16, shMat = new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false, fog: false }); shMat.userData.txSurface = false;
+  const shade = new THREE.Mesh(new THREE.PlaneGeometry(PZ + 0.006, SH_H), shMat); shade.rotation.y = -Math.PI / 2;
+  shade.position.set(-PX / 2 - 0.0042, yOf(RANK) - PITCH * 1.3 - SH_H / 2, 0); shade.userData.txBevel = false; shade.renderOrder = 2; R.scene.add(shade);
+  [stackA, stackB, drawer, topPlate, cav, throat, shade].forEach((o) => { o.position.y += 0.006; });
+  foot.position.y = 0.003; R.scene.add(foot);
+  const contactProxy = new THREE.Group(); const box = new THREE.Mesh(new THREE.BoxGeometry(PX + 0.03, H, PZ + 0.03), new THREE.MeshBasicMaterial({ visible: false }));
+  box.position.y = H / 2; contactProxy.add(box); R.scene.add(contactProxy); TXT.contact(R, contactProxy);
+
+  CH.KEY_SCALE = 1.05; { const spec = CH.rigSpec(W, 6, 4096); spec.key = Object.assign({}, spec.key, { radius: 0.35 });
+    TXT.deckRig(R, spec, Object.assign(CH.rigOpts([0, H * 0.5, 0], { distance: 30, shadowFar: 70, normalBias: 0.004 }), { light: { az: -104, el: 27 } })); }
+  /* a cool rim from behind on the right, so the column's far edges lift off the wall */
+  { const rim = new THREE.DirectionalLight(new THREE.Color(P.rim), 1.3); rim.position.set(6, H * 0.8, -7); rim.target.position.set(0, H * 0.5, 0); R.scene.add(rim); R.scene.add(rim.target); }
+
+  /* ---- TYPE, placed off the drawer --------------------------------------------------------------------------- */
+  const tip = CH.project(THREE, R, [-PULL - PX / 2 - 0.02, yOf(RANK) + 0.006, 0]);
+  const lab = document.getElementById('l-rank'); const lr = lab.getBoundingClientRect();
+  lab.style.left = Math.round(tip[0] - lr.width * 0.82) + 'px'; lab.style.top = Math.round(tip[1] - lr.height - 34) + 'px';
+  { const h = document.getElementById('hook'); h.style.top = Math.round(tip[1] + 40) + 'px'; CH.follow(); }
+
+  const cx = CH.develop(await TXT.snapshot(R, {}), gl);
+  CH.seat(cx, { a: 0.38, fade: 190 });
+  TXLOOK.footWash(cx, { a: 0.5, height: 260 });
+  CH.seat(cx, { sel: '.src', a: 0.5, fade: 100 });   /* contrast floor 4.5, panel_ready */
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

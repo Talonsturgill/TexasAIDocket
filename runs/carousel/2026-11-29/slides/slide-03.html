@@ -1,0 +1,268 @@
+<!doctype html>
+<!-- 2026-11-29, frame 3 of 9. THE SECOND JOB. A worm's eye under a 345 kV lattice tower on a clear morning after freezing
+     fog: rime on the windward face of every member, icicles off each glass insulator string and every conductor, frost on
+     the caliche at its foot, a lineworker at the near leg looking up for scale, and one phase glowing comal blue as the line under
+     test, running out through the haze to the next tower. The far spans fan down and right, so the open sky above them,
+     upper right, carries the type. No legible text, no logo, no real tower or person. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:570px; top:150px; width:430px; text-align:right">Stress testing the grid before the next winter storm</h1>
+<p class="dek" data-follow="26" style="left:648px; width:352px; font-size:26px; line-height:1.36; text-align:right">Leite also named stress testing the power grid before the next winter storm. She listed analyzing massive amounts of biological data too. Both are plans, not results.</p>
+
+<script>window.FIG = {"gpus_phase1": 4000, "tacc_gpus": 5500, "top500_rank": 24, "top500_year": 2026, "hpl_pf": 132, "rpeak_pf": 167.14, "cores": 144000, "hpl_share_pct": 79, "gpu_peak_pf": 140, "combined_pf": 180, "cpu_year": 2027, "dc_mw": 20, "frontera_x": 10, "eff_x": 6, "read_tbps": 12, "nsf_fy2026": 201000000, "nsf_fy2026_m": 201, "frontera_retired_year": 2026, "gpu_per_mw": 200, "frontera_years_floor": 7, "list_size": 500, "tile_block": 100, "tile_blocks": 40, "slugs": 201, "glass_forms": 10};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-11-29-horizon-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  /* THIS FRAME DRAWS NO FIGURE. window.FIG carries the deck's figures, and the art reads none of them: it earns its place
+   * by its subject. So the frame refuses if a numeral ever reaches its copy, since nothing here computes one. */
+  if (!window.FIG || typeof window.FIG !== 'object') throw new Error('FIG missing');
+  ['hook'].forEach((id) => { if (/[0-9]/.test(document.getElementById(id).textContent)) throw new Error('slide 3 prints a numeral it does not compute'); });
+  if (/[0-9]/.test(document.querySelector('.dek').textContent)) throw new Error('slide 3 dek prints a numeral it does not compute');
+
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The second job", counter: "03 / 09", src: "c13 c14", fit: { min: 54, max: 74, maxLines: 5 } });
+  const RG = CH.rng(CH.SEED + 303);
+
+  /* THE WORLD: the morning after an ice storm. v2win's cerulean overhead, a low butter sun raking in from the left of the
+   * camera, the horizon gone to a pale icy haze. */
+  const SUN = { az: -121, el: 13 };   /* low, from frame left and a little beyond the tower, so its shadows run at the camera */
+  const WORLD = { el: [12, 15], skyEl: SUN.el, zenith: 0x0a3a9c, horizon: 0xc6ecff, haze: 0xe4f4fc, ground: 0xeef6fc,
+    sun: 0xffe6b0, sunDisc: 22, glow: 1.0, horizonGlow: 0.7, span: 0.6, clouds: 0.12, envIntensity: 1.0 };
+  const R = CH.stage(TXT, gl, W, { fov: 82, fog: 0.0042, near: 0.1, far: 3000, exposure: 1.0 });
+  const FROM = [15, 1.0, 20], LOOK = [7, 14, 0];
+  TXT.frame(R, { fov: 82, from: FROM, look: LOOK });
+  TXT.sky(R, WORLD);
+
+  /* THE GROUND: caliche under a skin of frost, a gravel pad under the tower, frosted winter grass round it */
+  TXT.ground(R, { surface: 'caliche', size: 1400, tile: 5, color: 0xf8fafc, seed: 2911 });
+  const wind = new THREE.Vector3(0.25, 0, 1).normalize();          /* the fog came in on this wind: rime grows into it */
+
+  /* THE TOWER: kit 345 kV double circuit, glass strings, the conductors drawn below so one phase can carry the accent */
+  const tower = K.make('transmission_tower', { seed: 7, voltage: 345, insulator: 'glass', leads: 0 });
+  /* the kit's number plate hangs mid face with nothing behind it from this camera, so it comes off: the art carries no plate */
+  const unplate = (t) => { const off = []; t.traverse((m) => { if (m.isMesh && m.material && m.material.color && [0xb42a22, 0xe8e4d8].includes(m.material.color.getHex())) off.push(m); }); off.forEach((m) => m.parent.remove(m)); return off.length; };
+  if (unplate(tower) < 1) throw new Error('number plate not found to remove');
+  TXT.add(R, tower);
+  const A = tower.userData.attach, SH = tower.userData.shield;
+  if (!A || A.length !== 6 || !SH || SH.length !== 2) throw new Error('tower attach points are not 6 phases and 2 shields');
+
+  /* the next towers down the line, in the haze */
+  const SPAN = 300;
+  [-1, -2].forEach((k) => { const t = K.make('transmission_tower', { seed: 7, voltage: 345, insulator: 'glass', leads: 0 }); t.position.z = k * SPAN; unplate(t); TXT.add(R, t); });
+
+  /* MATERIALS, named for what they are so the surface pass picks the right surface */
+  const rime = new THREE.MeshStandardMaterial({ name: 'rime-frost', color: 0xf6fbff, roughness: 0.82, metalness: 0, envMapIntensity: 1.1 });
+  rime.userData.txSurface = 'mineral'; rime.userData.txRelief = 1.4;
+  /* glaze icicles: clear ice reads as nothing against a blue sky at feed size, so these are the milky white of real
+   * icicles full of trapped air, with a wet clearcoat that catches the low sun */
+  const icicle = new THREE.MeshPhysicalMaterial({ name: 'icicle-glass', color: 0xf2fbff, roughness: 0.22, metalness: 0, clearcoat: 1,
+    clearcoatRoughness: 0.06, emissive: 0x9fd8f0, emissiveIntensity: 0.18, envMapIntensity: 1.4 });
+  const cond = new THREE.MeshStandardMaterial({ name: 'alu-conductor', color: 0xb9c0c6, metalness: 0.88, roughness: 0.38 });
+  /* the line under test is planned work, so it takes no accent: it glows in the lit comal blue of the deck's material code */
+  const testMat = new THREE.MeshStandardMaterial({ name: 'comal-lit-line', color: CH.COMAL_LIT, emissive: CH.COMAL_LIT, emissiveIntensity: 0.75, roughness: 0.3, metalness: 0.1 });
+  testMat.userData.txSurface = false;
+
+  /* RIME ON THE STEEL: every face of the lattice that looks into the wind, or up, takes a white rind 12 mm proud */
+  const steelMeshes = [];
+  tower.traverse((m) => { if (m.isMesh && m.material && m.material.metalness > 0.69 && m.material.metalness < 0.75 && !m.material.transparent) steelMeshes.push(m); });
+  let rimeTris = 0;
+  steelMeshes.forEach((m) => {
+    const src = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry, P = src.attributes.position.array, out = [];
+    const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), n = new THREE.Vector3(), e1 = new THREE.Vector3(), e2 = new THREE.Vector3();
+    for (let i = 0; i < P.length; i += 9) {
+      a.fromArray(P, i); b.fromArray(P, i + 3); c.fromArray(P, i + 6);
+      n.crossVectors(e1.subVectors(b, a), e2.subVectors(c, a)); const L = n.length(); if (L < 1e-9) continue; n.divideScalar(L);
+      const w = n.dot(wind), up = n.y;
+      if (w < 0.42 && up < 0.72) continue;
+      const d = 0.006 + 0.012 * Math.max(0, w) + 0.01 * Math.max(0, up);
+      [a, b, c].forEach((v) => out.push(v.x + n.x * d, v.y + n.y * d, v.z + n.z * d));
+    }
+    if (!out.length) return;
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(out, 3)); g.computeVertexNormals();
+    const rm = new THREE.Mesh(g, rime); rm.userData.txBevel = false; rm.castShadow = false; rm.receiveShadow = true; tower.add(rm);
+    rimeTris += out.length / 9;
+  });
+  if (rimeTris < 500) throw new Error('rime pass found too little windward steel: ' + rimeTris);
+
+  /* INSTANCED ICE: one cone geometry (apex down, base at y 0) and one ring geometry, placed by matrices */
+  const coneG = new THREE.ConeGeometry(1, 1, 7, 1); coneG.rotateX(Math.PI); coneG.translate(0, -0.5, 0);
+  const ringG = new THREE.TorusGeometry(0.118, 0.05, 7, 20); ringG.rotateX(Math.PI / 2); ringG.scale(1, 0.62, 1);
+  const lumpG = new THREE.IcosahedronGeometry(1, 1);
+  const cones = [], rings = [], lumps = [];
+  const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), S3 = new THREE.Vector3(), P3 = new THREE.Vector3();
+  const addCone = (x, y, z, len, rad) => { cones.push(new THREE.Matrix4().compose(P3.set(x, y, z), Q.setFromEuler(new THREE.Euler((RG() - 0.5) * 0.08, 0, (RG() - 0.5) * 0.08)), S3.set(rad, len, rad))); };
+
+  const testPhase = A.filter((a) => a.x < 0).sort((p, q) => p.y - q.y)[0];   /* the line under test */
+  /* ice on every glass string: a rime ring on each disc rim, set into the wind, and icicles off the skirt */
+  const STR = 3.2;                                       /* the 345 kV string length in the kit (power.js TOWER[345].str) */
+  let discCount = 0;
+  const strings = A.map((a) => ({ x: a.x, y: a.y, z: a.z || 0 }));
+  [tower].forEach(() => strings.forEach((s) => {
+    const top = s.y + 0.1 + STR, s0 = top - 0.24, s1 = top - STR + 0.28, n = Math.max(3, Math.floor((s0 - s1) / 0.146));
+    for (let i = 0; i < n; i++) {
+      const yy = s0 - (i + 1) * 0.146, rimY = yy + 0.104;
+      rings.push(new THREE.Matrix4().compose(P3.set(s.x + wind.x * 0.018, rimY + 0.012, s.z + wind.z * 0.018), Q.identity(), S3.set(1, 1, 1)));
+      const k = (s.x === testPhase.x && s.y === testPhase.y) ? 18 : 11;
+      for (let j = 0; j < k; j++) {
+        const t = (j + RG() * 0.6) / k * Math.PI * 2, rr = 0.118;
+        const lee = 0.6 + 0.4 * Math.cos(t - Math.atan2(wind.x, wind.z));   /* longer into the wind */
+        addCone(s.x + Math.sin(t) * rr, rimY - 0.01, s.z + Math.cos(t) * rr, (0.08 + Math.pow(RG(), 1.4) * ((s.x === testPhase.x && s.y === testPhase.y) ? 0.7 : 0.48)) * lee, 0.016 + RG() * 0.012);
+      }
+      discCount++;
+    }
+  }));
+  if (discCount < 6 * 15) throw new Error('ice found too few discs: ' + discCount);
+
+  /* THE CONDUCTORS. Twin bundle per phase, 0.457 m apart as the kit hangs them, sagging under ice to the next tower each
+   * way. The lowest phase on the far circuit is the line under test and carries the accent. */
+  const SAG = 12.5;
+  /* a true catenary: solve the parameter for SAG over SPAN, then y(z) = y0 - a (cosh(S/2a) - cosh((z - S/2)/a)) */
+  let CA = SPAN * SPAN / (8 * SAG);
+  for (let it = 0; it < 60; it++) CA = SPAN / 2 / Math.acosh(1 + SAG / CA);
+  if (Math.abs(CA * (Math.cosh(SPAN / 2 / CA) - 1) - SAG) > 1e-3) throw new Error('catenary did not solve');
+  const drop = (d) => CA * (Math.cosh(SPAN / 2 / CA) - Math.cosh((d - SPAN / 2) / CA));
+  const span = (x, y, z0, dir, r, mat, iceOn, reach) => {
+    const pts = [], N = 160;
+    for (let i = 0; i <= N; i++) { const t = Math.pow(i / N, 1.6), z = z0 + dir * t * SPAN; pts.push(new THREE.Vector3(x, y - drop(t * SPAN), z)); }
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 420, r, 8, false), mat); m.userData.txBevel = false; TXT.add(R, m, { receive: false });
+    if (iceOn) {
+      /* the ice sleeve: 3 to 4 cm of rime all round the wire, thicker on the windward side */
+      const sr = r > 0.01 ? 0.095 : 0.08;   /* scaled so a sleeve reads at feed size: a heavy accretion, about 19 cm across */
+      const sleeve = new THREE.Mesh(new THREE.TubeGeometry(curve, 420, sr, 9, false), rime);
+      sleeve.position.set(wind.x * 0.008, 0.006, 0); sleeve.userData.txBevel = false; TXT.add(R, sleeve, { cast: false });
+    }
+    /* icicles under the wire, every 0.22 m out to `reach` metres, longer where the line runs low */
+    for (let d = 0.6; d < reach; d += 0.16 + RG() * 0.14) {
+      const yy = y - drop(d);
+      addCone(x + (RG() - 0.5) * 0.02, yy - (iceOn ? r + 0.03 : r * 1.2), z0 + dir * d, 0.05 + Math.pow(RG(), 2.0) * (iceOn ? 0.4 : 0.18), 0.009 + RG() * 0.008);
+    }
+  };
+  let wires = 0, testWires = 0;
+  A.forEach((a) => {
+    const isTest = a === testPhase;
+    [-0.2285, 0.2285].forEach((dx) => [1, -1].forEach((dir) => {
+      span(a.x + dx, a.y, 0, dir, isTest ? 0.075 : 0.0145, isTest ? testMat : cond, !isTest, dir > 0 ? 40 : 60);
+      wires++; if (isTest) testWires++;
+    }));
+  });
+  SH.forEach((s) => [1, -1].forEach((dir) => { span(s.x, s.y, 0, dir, 0.0075, cond, true, dir > 0 ? 40 : 60); wires++; }));
+  if (wires !== 6 * 2 * 2 + 4 || testWires !== 4) throw new Error('conductor count wrong: ' + wires + ' test ' + testWires);
+
+  /* ICE BEARDS under every crossarm's bottom chords, the first thing a reader sees from the ground: the arm runs along x
+   * from the body to the hanger at height ya, its two bottom chords 0.28 m either side of the line */
+  let beard = 0;
+  A.forEach((a) => {
+    const ya = a.y + 0.1 + STR + 0.05, sx = Math.sign(a.x), L = Math.abs(a.x) + 0.12;
+    for (let x = 1.2; x < L; x += 0.07 + RG() * 0.06) [-0.28, 0.28].forEach((z) => {
+      addCone(sx * x, ya - 0.02, z + (RG() - 0.5) * 0.04, 0.06 + Math.pow(RG(), 1.6) * 0.55, 0.014 + RG() * 0.014); beard++;
+    });
+  });
+  if (beard < 300) throw new Error('too few crossarm icicles: ' + beard);
+
+  /* rime lumps on the crossarm tips and hanger plates, where the fog met the steel first */
+  A.forEach((a) => { const top = a.y + 0.1 + STR; for (let j = 0; j < 7; j++) lumps.push(new THREE.Matrix4().compose(P3.set(a.x + (RG() - 0.5) * 0.4, top + 0.04 + RG() * 0.06, (RG() - 0.2) * 0.5), Q.setFromEuler(new THREE.Euler(RG() * 3, RG() * 3, RG() * 3)), S3.set(0.07 + RG() * 0.07, 0.04 + RG() * 0.04, 0.07 + RG() * 0.07))); });
+
+  const inst = (geo, mat, list) => { const im = new THREE.InstancedMesh(geo, mat, list.length); list.forEach((m, i) => im.setMatrixAt(i, m)); im.instanceMatrix.needsUpdate = true; im.castShadow = false; im.receiveShadow = true; im.userData.txBevel = false; R.scene.add(im); return im; };
+  /* the brightest glint: the low sun catching the wet ice at the foot of the test string */
+  CH.lampGlow(THREE, R, [testPhase.x + 0.1, testPhase.y + 0.5, 0.25], 0xfff4d6, 2.4, 0);
+  CH.lampGlow(THREE, R, [testPhase.x - 0.1, testPhase.y + 1.6, 0.25], 0xfff8e6, 1.3, 0);
+  inst(coneG, icicle, cones); inst(ringG, rime, rings); inst(lumpG, rime, lumps);
+
+  /* frost and rime collars on the four concrete piers */
+  const legs = [[4.6, 4.6], [-4.6, 4.6], [-4.6, -4.6], [4.6, -4.6]];
+  legs.forEach(([x, z]) => { const c = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.05, 8, 28), rime); c.rotation.x = Math.PI / 2; c.position.set(x, 0.56, z); c.scale.set(1, 1, 0.5); c.userData.txBevel = false; TXT.add(R, c); });
+
+  /* BLOWN SNOW at the tower foot: a skin of wind-streaked snow fading out over the frost, and drifts against each plinth */
+  const snowTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    const r2 = CH.rng(77), gr = g.createRadialGradient(w / 2, h / 2, w * 0.1, w / 2, h / 2, w / 2);
+    gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.6, 'rgba(250,253,255,0.7)'); gr.addColorStop(1, 'rgba(250,253,255,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.globalCompositeOperation = 'source-atop';
+    for (let i = 0; i < 900; i++) { const x = r2() * w, y = r2() * h, L = 20 + r2() * 90; g.strokeStyle = r2() < 0.5 ? 'rgba(200,226,245,0.45)' : 'rgba(255,255,255,0.9)'; g.lineWidth = 1 + r2() * 3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + L * 0.25, y + L); g.stroke(); }
+  });
+  const snowMat = new THREE.MeshStandardMaterial({ name: 'snow-drift', color: 0xffffff, map: snowTex, transparent: true, roughness: 0.9, depthWrite: false });
+  snowMat.userData.txSurface = false;
+  const pad = new THREE.Mesh(new THREE.CircleGeometry(15, 72), snowMat);
+  pad.rotation.x = -Math.PI / 2; pad.position.y = 0.015; pad.receiveShadow = true; R.scene.add(pad);
+  const drift = new THREE.MeshStandardMaterial({ name: 'snow-drift-pack', color: 0xfbfdff, roughness: 0.88, envMapIntensity: 1.1 });
+  drift.userData.txSurface = 'mineral';
+  /* WIND DRIFTED SNOW banked against the windward (+z) side of each leg: a heightfield that climbs to the pier's top at the
+   * steel and tails off upwind over 2.6 m, with a crisp crest and wind ripples */
+  const driftGeo = () => {
+    const g = new THREE.PlaneGeometry(2.2, 2.9, 44, 58); g.rotateX(-Math.PI / 2);
+    const pz = g.attributes.position, nz = CH.rng(901);
+    const ph = [nz() * 6, nz() * 6];
+    for (let i = 0; i < pz.count; i++) {
+      const u = pz.getX(i) / 1.1, v = (pz.getZ(i) + 1.45) / 2.9;          /* v 0 at the leg, 1 upwind */
+      const across = Math.max(0, 1 - Math.pow(Math.abs(u), 2.2));
+      let h = 0.62 * Math.pow(Math.max(0, 1 - v), 1.35) * across;
+      h += 0.025 * Math.sin(v * 38 + u * 3 + ph[0]) * across * (1 - v);    /* wind ripples */
+      h *= 1 + 0.12 * Math.sin(u * 7 + ph[1]);
+      pz.setY(i, Math.max(0, h) - 0.01); pz.setZ(i, pz.getZ(i) + 1.45);
+    }
+    g.computeVertexNormals(); return g;
+  };
+  legs.forEach(([x, z], i) => {
+    const g = new THREE.Group(), m = new THREE.Mesh(driftGeo(), drift); m.userData.txBevel = false; g.add(m);
+    g.position.set(x, 0, z + 0.25); g.rotation.y = (i - 1.5) * 0.08; TXT.add(R, g); TXT.contact(R, g, { dirt: false });
+  });
+  /* BLOWN SNOW in the air near the ground: fine grains streaming low on the wind */
+  {
+    const n = 5200, pos = new Float32Array(n * 3), rs = CH.rng(902);
+    for (let i = 0; i < n; i++) { pos[i * 3] = -18 + rs() * 36; pos[i * 3 + 1] = Math.pow(rs(), 2.4) * 2.6; pos[i * 3 + 2] = -14 + rs() * 32; }
+    const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const pm = new THREE.PointsMaterial({ name: 'snow-glow-grains', map: CH.glowTex(THREE), color: 0xffffff, size: 0.06, sizeAttenuation: true, transparent: true, opacity: 0.75, depthWrite: false });
+    pm.userData.txSurface = false; R.scene.add(new THREE.Points(pg, pm));
+  }
+  /* frosted bunchgrass in clumps: round each leg, and in loose colonies over the field */
+  const GRASS = ['#efe4c4', '#dcc796', '#f7f2e6', '#cfb57e'];
+  let clumps = 0;
+  legs.forEach(([x, z], i) => { for (let j = 0; j < 4; j++) { const a = j * 1.57 + i, cx2 = x + Math.cos(a) * 1.9, cz2 = z + Math.sin(a) * 1.9;
+    TXT.scatter(R, { kind: 'grass', count: 55, area: [cx2 - 0.55, cz2 - 0.55, cx2 + 0.55, cz2 + 0.55], seed: 3000 + i * 10 + j, scale: [0.55, 0.95], colors: GRASS }); clumps++; } });
+  for (let j = 0; j < 46; j++) { const cx2 = -30 + RG() * 50, cz2 = -40 + RG() * 58; if (Math.abs(cx2) < 9 && Math.abs(cz2) < 9) continue; if (cx2 > 10 && cz2 > 13) continue;
+    TXT.scatter(R, { kind: 'grass', count: 40, area: [cx2 - 0.6, cz2 - 0.6, cx2 + 0.6, cz2 + 0.6], seed: 3100 + j, scale: [0.5, 0.9], colors: GRASS }); clumps++; }
+  TXT.scatter(R, { kind: 'grass', count: 1400, area: [-40, -60, 40, 19], avoid: [[-12, -12, 12, 12], [10, 13, 20, 23]], seed: 2912, scale: [0.25, 0.45], colors: GRASS });
+
+  /* THE LINEWORKER, at the near leg, looking up at the iced strings: hard hat, a burnt orange FR jacket, jeans */
+  /* head tipped back toward the test string, his right arm raised toward it */
+  const worker = K.make('person', { seed: 12, role: 'worker', pose: 'look_up', hat: 'hard', hatColor: 0xf6f3ea, vest: false, shirt: 0xd5622a, trousers: 0x2e4f86, build: 'male',
+    headPitch: -0.85, hands: [null, [-0.22, 2.25, 0.42]] });
+  worker.position.set(6.3, 0, 4.0); worker.rotation.y = -1.25;
+  TXT.add(R, worker); TXT.contact(R, worker);
+
+  /* THE LIGHT: a low butter sun raking from the left of the camera, so the lattice lays long stripes across the frost */
+  const spec = CH.rigSpec(W, 60, 4096); spec.key = Object.assign({}, spec.key, { color: 0xffe2a4, i: spec.key.i * 2.0 });
+  TXT.deckRig(R, spec, { light: SUN, target: [12, 0, 10], distance: 180, shadowFar: 420, normalBias: 0.02 });
+  CH.unacne(R, 0.02);
+
+  const cx = CH.develop(await TXT.snapshot(R, {}), gl);
+  CH.seat(cx, { a: 0.53, fade: 220 });
+  /* the kicker sits where the near iced spans leave the frame: a soft deep-hue seat under it so no wire runs through it */
+  const kb = document.querySelector('.kick').getBoundingClientRect();
+  CH.seat(cx, { box: { x: kb.left - 20, y: kb.top - 10, w: kb.width + 60, h: kb.height + 20 }, a: 0.5, fade: 230 });
+  TXLOOK.footWash(cx, { a: 0.66, height: 280 });
+  CH.seat(cx, { sel: '.src, .tx-site', a: 0.54, fade: 120 }); CH.seat(cx, { sel: '.count', a: 0.5, fade: 90 });   /* contrast floor 4.5, panel_ready */
+  CH.seat(cx, { sel: '.dek', a: 0.4, fade: 70 });   /* second, tighter seat under the dek, contrast floor 4.5 */
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

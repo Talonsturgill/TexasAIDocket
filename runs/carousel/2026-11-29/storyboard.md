@@ -121,8 +121,8 @@ risks:
 - water reading as blue plastic at feed size, so the break, the wet limestone and the gauge carry it
 type:
   kicker: "Opened to early users"
-  hook: "UT Austin names a Hill Country flood as its work"
-  dek: "UT Austin announced on November 17th that Horizon opened to early users. Vice president for research Fernanda Leite named tracing how a flash flood will move through a Hill Country watershed among the work it is for."
+  hook: "UT Austin's research chief lists flood tracing among its new supercomputer's work"
+  dek: "UT Austin announced on November 17th that Horizon, its new supercomputer, opened to early users. Vice president for research Fernanda Leite named tracing how a flash flood will move through a Hill Country watershed among the work it is for."
 ```
 ---
 ```yaml
@@ -499,7 +499,7 @@ risks:
 - money as one unit per million echoing an earlier deck, so the slugs are tool steel in a machined plate
 type:
   kicker: "What's public"
-  hook: "The award shows the money. The release names no users."
+  hook: "The award shows the money. The release counts no users."
   dek: "NSF obligated $201 million to the facility's construction award in fiscal year 2026. The release gives no count of early users, names no first projects and doesn't say how researchers apply."
 ```
 ---
