@@ -503,6 +503,11 @@ def services_page(items: list, today: str) -> str:
     and the verification rules read better as a paragraph inside it than as a heading of their
     own. What a reader can hold this desk to kept its own section, because it is the part of
     this page that no competitor can copy without meaning it.
+
+    CUT TO A SCAN on 2026-11-30, on the owner's call after reading it as a customer would and
+    finding it about ten times too long: "too many letters on the screen". Each block is now a
+    heading and one plain line. The method prose lives on the About page, the facts each offer
+    makes are unchanged, and a new sentence here has to earn its place against that bar.
     """
     proj = dk.project(items, today)
     c = proj["counts"]
@@ -521,21 +526,17 @@ def services_page(items: list, today: str) -> str:
         f'<div class="cap"><span class="k">{k}</span><h3>{h}</h3><p>{t}</p></div>'
         for k, h, t in (
             ("Answer", "Voice and chat that never sleeps",
-             "Every call picked up. Every job booked. 2am in February and through the "
-             "August rush."),
+             "Every call picked up and every job booked."),
             ("Retrieve", "Assistants that know your files",
-             "Twenty years of contracts and permits. Answers with the source attached."),
+             "Answers from your own documents with the source attached."),
             ("Automate", "Workflows that run themselves",
-             "Invoicing and scheduling. Data entry and reporting. The busywork moves itself."),
+             "Invoicing and scheduling handled. Data entry too."),
             ("Draft", "The paperwork engine",
-             "Proposals and bids drafted in hours. Permits and filings too. Texas runs on "
-             "paperwork."),
+             "Proposals and bids drafted in hours. Permit filings too."),
             ("Employ", "Digital employees",
-             "The hire you couldn't make. A named agent with a real job description. On shift "
-             "around the clock."),
+             "A named agent with a real job. On shift around the clock."),
             ("Connect", "The whole back office",
-             "Connected agents running your operation together. Wired into the tools you "
-             "already pay for."),
+             "Agents wired into the tools you already pay for."),
         ))
 
     offers = "".join(
@@ -545,18 +546,14 @@ def services_page(items: list, today: str) -> str:
         f'<p class="terms">{terms}</p></div>'
         for h, when, t, terms, lead in (
             ("The Field Study", "A scoped paid pilot",
-             "Start with one recurring workflow. For document-heavy work, an approved packet becomes a source-linked "
-             "index that is tested against the questions your team already answers. "
-             "A named reviewer decides what the evidence supports.",
-             "A fixed scope, fee and schedule are agreed before work begins.", True),
+             "One workflow, tested on your own documents.",
+             "Fixed scope and fee, agreed before work begins.", True),
             ("The Build", "Live inside a month, typically",
-             "Whatever the Field Study surfaces, or what you already know you want. Shipped "
-             "to production behind real quality gates. Improved on a schedule after that.",
-             "Every build ends with something you own.", False),
+             "Shipped to production behind real quality gates. Improved on a schedule after that.",
+             "You own what gets built.", False),
             ("The Partnership", "Ongoing",
-             "An embedded engineer and standing AI leadership. Built for owners who want to "
-             "win the AI front of their industry without becoming engineers.",
-             "On the hook for the outcome, not the deliverable.", False),
+             "An embedded engineer and standing AI leadership.",
+             "On the hook for the outcome.", False),
         ))
 
     # THE FOUR FIELDS, BUILT BEFORE THE TEMPLATE so the label text sits in one readable place
@@ -578,8 +575,8 @@ def services_page(items: list, today: str) -> str:
     body = f"""
 <section class="hero rise studio-hero">
   <h1>Texas is where it gets <em>built</em>.</h1>
-  <p class="herolede">The data centers. The load. The water. It is all landing here first.
-  The businesses that move first will own the decade.</p>
+  <p class="herolede">AI agents, automations and assistants for Texas businesses. Built by the
+  desk behind the Texas AI Docket.</p>
   <div class="ctarow">
     <a class="cta solid" href="#start">Discuss one workflow</a>
     <a class="cta ghost" href="document-demo/">Try the document demo</a>
@@ -587,72 +584,47 @@ def services_page(items: list, today: str) -> str:
 </section>
 
 <section data-reveal>
-  <h2>One desk, two jobs</h2>
-  <p class="sub">AI is arriving in Texas the way oil and rail once did. As land. As load. As
-  water rights. As filings nobody reads until the concrete is poured.</p>
-  <p>The docket tracks those decisions one at a time with the source attached. Every fact
-  carries a claim id and traces to a fetched document. Every numeral is produced by code, and
-  a build gate fails on any figure that traces to no computation. Where something is not
-  public the gap is published instead of an estimate.</p>
-  <p>The same desk runs a working AI studio. Agentic systems and digital employees. Paperwork
-  engines and assistants trained on a company's own files. Writing the beat every morning is
-  exactly why the studio knows what actually pays.</p>
-  <p class="sub">Every figure below is counted from the live record at the moment this page was
-  built. It moves when the work does.</p>
-  <div class="statrow">{stats}</div>
-</section>
-
-<section data-reveal>
   <h2>What gets built</h2>
-  <p class="sub">If the work happens on a screen it can probably be built. Bring a specific ask
-  or begin with a focused Field Study.</p>
   <div class="capgrid">{caps}</div>
 </section>
 
 <section id="field-study" data-reveal>
-  <h2>Find the source behind the answer</h2>
-  <p class="sub">A practical starting point for environmental and engineering teams that spend
-  time finding the right page or plan version. The Field Study tests one document workflow
-  before a larger build.</p>
+  <h2>Start with a Field Study</h2>
+  <p class="sub">A paid pilot on one document workflow, before any larger build.</p>
   <div class="holds">
-    <div class="hold"><h3>A packet you approve</h3><p>Choose the source documents and the
-      questions the workflow needs to answer. Agree what is in scope and who may use it.</p></div>
-    <div class="hold"><h3>An index you can inspect</h3><p>Find the passage behind an answer.
-      Keep its source and version attached. Questions the packet does not settle go into
-      a review queue.</p></div>
-    <div class="hold"><h3>A person who decides</h3><p>Name a reviewer before the pilot starts.
-      That person checks the evidence and decides what the work supports. The tool does not
-      approve a filing or determine compliance.</p></div>
-    <div class="hold"><h3>A measured next step</h3><p>Compare the workflow against your team's
-      baseline time and agreed test questions. Decide whether to expand it, revise it or stop.</p></div>
+    <div class="hold"><h3>You pick the documents</h3><p>Choose the packet and the questions
+      it has to answer.</p></div>
+    <div class="hold"><h3>A person decides</h3><p>A named reviewer checks the evidence. The
+      tool never approves a filing.</p></div>
+    <div class="hold"><h3>Measured results</h3><p>Tested against your team's baseline. Then
+      expand, revise or stop.</p></div>
   </div>
-  <p>One approved packet. One workflow. A source-linked prototype, an unresolved-question queue
-  and a review of the test results. Scope, fixed fee and timing are agreed after discovery.</p>
   <div class="ctarow"><a class="cta solid" href="document-demo/">Try the public-source example</a>
     <a class="cta ghost" href="#start">Discuss one workflow</a></div>
 </section>
 
 <section id="ways" data-reveal>
   <h2>Three ways in</h2>
-  <p class="sub">Every engagement ends with something you own. Scope and price are set on a
-  call against your numbers.</p>
+  <p class="sub">Priced on a call against your numbers.</p>
   <div class="offers">{offers}</div>
 </section>
 
 <section data-reveal>
-  <h2>What you can hold this desk to</h2>
+  <h2>The docket is the proof</h2>
+  <p class="sub">The same desk tracks AI decisions across Texas, with a source behind every
+  fact. Counted live from the record.</p>
+  <div class="statrow">{stats}</div>
+</section>
+
+<section data-reveal>
+  <h2>What you can count on</h2>
   <div class="holds">
-    <div class="hold"><h3>Your outcome outranks the invoice</h3>
-      <p>This desk recommends what it would do with its own money. Sometimes that is a smaller
-      build. Sometimes it is no.</p></div>
-    <div class="hold"><h3>Plain talk both directions</h3>
-      <p>Bad news arrives early and plain. No soft version. Same expected back. A problem said
-      early is still small.</p></div>
-    <div class="hold"><h3>The build gets guarded even from the brief</h3>
-      <p>Most AI projects die of enthusiasm. When the exciting ask and the right build
-      disagree, you hear it. That judgement is what you pay for.</p></div>
-    <div class="hold"><h3>Nobody chases this desk</h3>
-      <p>A reply lands inside one business day.</p></div>
+    <div class="hold"><h3>Straight advice</h3>
+      <p>Sometimes that means a smaller build. Sometimes no.</p></div>
+    <div class="hold"><h3>Bad news early</h3>
+      <p>Plain talk in both directions.</p></div>
+    <div class="hold"><h3>Fast replies</h3>
+      <p>Inside one business day.</p></div>
   </div>
 </section>
 
@@ -664,7 +636,7 @@ def services_page(items: list, today: str) -> str:
       <ul class="altways">
         <li><span class="k">Not ready</span>
           <a href="../scan/">Run the bottleneck scan</a>
-          <p>Free. It reads your own site and says where AI would and would not help.</p></li>
+          <p>Free. It reads your site and shows where AI would and would not help.</p></li>
         <li><span class="k">Rather talk</span>
           <a href="{BOOKING_URL}" target="_blank" rel="noopener">Book a call</a>
           <p>Skip the back and forth.</p></li>
