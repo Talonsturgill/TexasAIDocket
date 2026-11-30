@@ -178,8 +178,9 @@ and re-run the dry run rather than forcing it:
 - Pass the X post as the manifest `title`. Set `made_with_ai` to `true` only where the other
   platforms already disclose AI-generated media for this edition.
 
-**Media.** Use the same released, legibility-checked 4:5 feed images already prepared for
-Instagram (JPEG or PNG, each under 5 MB), in the released order, all of them. X shows at most 4
+**Media.** Use the released, legibility-checked 4:5 feed images (JPEG or PNG, each under 5 MB,
+converted the same way as for TikTok), in the released order, all of them. X gets the photos,
+not the deck Reel. X shows at most 4
 images per post, so the helper posts the deck as a short thread with
 `x_thread_image_layout`. For a 9-slide deck use `1,4,4`: the cover slide alone on the first post,
 where a single tall image fills the feed and its headline is not cropped by a grid, then the
