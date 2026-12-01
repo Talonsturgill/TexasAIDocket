@@ -319,26 +319,38 @@ class Boundary:
         return self.robots[key]
 
     def __call__(self, url: str, items: list) -> str | None:
+        return self.refusal(url, items)[0]
+
+    def refusal(self, url: str, items: list) -> tuple[str | None, bool]:
+        """(why, measured). `measured` is True only for a refusal that is a standing rule.
+
+        THE TWO KINDS OF NO ARE DIFFERENT FACTS (2026-12-01). The crawl registry, an item's own
+        measured robots boundary and a robots.txt that names this project are rules a site has
+        published, and they answer the same way tomorrow. A robots.txt that did not answer is a
+        failure that may clear by the next run. `apply` treats the first kind as a measured
+        boundary and the second as unreachable, see there.
+        """
         why = crawl_boundary.forbidden(url, self.registry)
         if why:
-            return why
+            return why, True
         try:
             parts = urlsplit(url)
             host = (parts.hostname or "").lower()
         except ValueError:
-            return "the url can't be parsed, so it is not fetched"
+            return "the url can't be parsed, so it is not fetched", False
         for it in items:
             block = it.get("unreachable")
             if (isinstance(block, dict) and block.get("boundary") == "robots"
                     and host in [str(h).lower() for h in (block.get("hosts") or [])]):
-                return f"{host} refuses this project in robots.txt, measured {block.get('checked')}"
+                return (f"{host} refuses this project in robots.txt, measured "
+                        f"{block.get('checked')}", True)
         rules = self._robots(parts.scheme or "https", host)
         if isinstance(rules, str):
-            return f"{host}: {rules}"
+            return f"{host}: {rules}", False
         path = (parts.path or "/") + (("?" + parts.query) if parts.query else "")
         if robots_refuses(rules, path):
-            return f"{host} disallows this path to this project in robots.txt"
-        return None
+            return f"{host} disallows this path to this project in robots.txt", True
+        return None, False
 
 
 # --------------------------------------------------------------------------- the check
@@ -361,12 +373,16 @@ def check(items: list, cache: dict, opener=None, gate=None) -> tuple[list, dict,
         prior = cache.get(url) or {}
         # NEVER REQUESTED. A refused url withholds the stamp exactly as an unreachable one does,
         # because nothing about the page was read.
-        why = gate(url, [it for it, _ in pairs])
+        owners = [it for it, _ in pairs]
+        if hasattr(gate, "refusal"):
+            why, measured = gate.refusal(url, owners)
+        else:
+            why, measured = gate(url, owners), False
         if why:
             stats["refused"] += 1
             for it, c in pairs:
                 findings.append({"item": it["id"], "claim": c["id"], "url": url,
-                                 "state": UNREACHABLE,
+                                 "state": UNREACHABLE, "measured": measured,
                                  "why": f"not requested. The crawl boundary refuses it: {why}"})
             continue
         state, body, meta = fetch(url, prior, opener)
@@ -489,15 +505,70 @@ def movement_line(item: dict, today: _dt.date) -> str:
     return f"Checked and unchanged. Still {status or 'open'}, with no dated movement."
 
 
+def _declared_hosts(item: dict, today: _dt.date) -> set:
+    """Hosts the item's own crawl boundary covers, while its measurement is still live.
+
+    The same window the staleness gate honours, read from the same constants, so a boundary
+    this check excuses is one the gate would also accept as measured, and one that has lapsed
+    excuses nothing here either.
+    """
+    block = item.get("unreachable")
+    if not isinstance(block, dict):
+        return set()
+    if str(block.get("boundary", "")) not in ds.UNREACHABLE_BOUNDARIES:
+        return set()
+    try:
+        age = (today - ds.parse_date(str(block.get("checked", "")))).days
+    except Exception:  # noqa: BLE001
+        return set()
+    if age < 0 or age > ds.UNREACHABLE_WINDOW_DAYS:
+        return set()
+    return {str(h).lower() for h in (block.get("hosts") or []) if str(h).strip()}
+
+
+def _behind_boundary(f: dict, item: dict, today: _dt.date) -> bool:
+    """A claim this run could not read because a measured, standing boundary stands in front of it."""
+    if f["state"] != UNREACHABLE:
+        return False
+    if f.get("measured"):
+        return True
+    try:
+        host = (urlsplit(f.get("url") or "").hostname or "").lower()
+    except ValueError:
+        return False
+    return bool(host) and host in _declared_hosts(item, today)
+
+
 def apply(items: list, findings: list, today: _dt.date) -> list:
-    """Stamp only the items whose EVERY claim came back unchanged. Returns the ids stamped.
+    """Stamp the items whose claims all came back unchanged, or sit behind a measured boundary.
 
     THE UNIT IS THE ITEM AND NOT THE CLAIM, deliberately. `last_verified` is a statement about
     the whole item, so stamping it while one of its four claims is unreachable would publish a
     date that says more than was actually checked.
+
+    A MEASURED BOUNDARY IS NOT AN UNREACHABLE SOURCE (2026-12-01). Until then a claim behind the
+    crawl registry, a robots.txt that names this project, or the item's own measured boundary
+    withheld the stamp exactly as a 500 did. Those answer the same way every day, so the stamp
+    was withheld every day, and the item could only be saved by the model reading its primary
+    source by hand later in the run and writing "closed to rereading" into its log. On
+    2026-12-01 a run died on a usage limit before that step, five live items went past twice
+    their leash, and the staleness gate held every page release behind them.
+
+    So an item is stamped when every claim either read unchanged or sits behind such a boundary,
+    and AT LEAST ONE claim read unchanged, so something about the item was always looked at.
+    Its movement line says plainly which accounts were not reread, the same sentence the
+    routine was already writing by hand. A source that did not answer, a PDF this check cannot
+    read, or a quote that moved still withholds the stamp, as before. The staleness gate is not
+    touched: it still reads only `last_verified` and the item's own boundary.
     """
+    by_id = {it["id"]: it for it in items}
     state: dict[str, set] = {}
+    barred: dict[str, set] = {}
     for f in findings:
+        it = by_id.get(f["item"])
+        if it is not None and _behind_boundary(f, it, today):
+            barred.setdefault(f["item"], set()).add(f.get("url"))
+            continue
         state.setdefault(f["item"], set()).add(f["state"])
     clean = {i for i, s in state.items() if s == {UNCHANGED}}
     stamped = []
@@ -513,10 +584,22 @@ def apply(items: list, findings: list, today: _dt.date) -> list:
         # the record USED to hold, which is why history sits outside `gate_numerals` at all. A
         # note written here states only what was still true, so it may be held to a much harder
         # rule, and the marker is how the two are told apart without guessing from the prose.
+        note = movement_line(it, today)
+        n = len(barred.get(it["id"], ()))
+        if n:
+            note += " " + (CLOSED_ONE if n == 1 else CLOSED_MANY)
         it.setdefault("history", []).append(
-            {"date": today.isoformat(), "note": movement_line(it, today), "checked": True})
+            {"date": today.isoformat(), "note": note, "checked": True})
         stamped.append(it["id"])
     return stamped
+
+
+# The routine's own hand-written wording since 2026-11-26, kept word for word so the log reads
+# the same whichever of the two wrote it. It names the decision's sources and never the check.
+CLOSED_ONE = ("One published account of the decision is closed to rereading, so what it reported "
+              "stands on its earlier reading.")
+CLOSED_MANY = ("Some published accounts of the decision are closed to rereading, so what they "
+               "reported stands on its earlier reading.")
 
 
 # --------------------------------------------------------------------------- report
@@ -951,6 +1034,67 @@ def self_test() -> int:  # noqa: C901
                      server({"https://n.example/a": page}))
     ok("a robots.txt that answers 404 states no rule, and the page is read",
        f7[0]["state"] == UNCHANGED, str(f7))
+
+    print("\na measured boundary is not an unreachable source (2026-12-01)")
+    named_off = b"User-agent: ClaudeBot\nDisallow: /\n"
+
+    def two(iid, second):
+        return {"id": iid, "status": "open", "last_verified": "2026-08-20", "claims": [
+            {"id": iid + "-c1", "verbatim_quote": quote, "source_url": "https://ok.example/a"},
+            {"id": iid + "-c2", "verbatim_quote": quote, "source_url": second}]}
+
+    rb = two("tx-rb", "https://news.example/story")
+    f8, _, _ = check([rb], {}, server({"https://ok.example/a": page,
+                                       "https://news.example/robots.txt": named_off}))
+    ok("a claim behind a robots.txt that names this project is marked measured",
+       any(x.get("measured") for x in f8 if x["claim"] == "tx-rb-c2"), str(f8))
+    ok("...and the item is stamped on the claim that read unchanged",
+       apply([rb], f8, today) == ["tx-rb"], str(f8))
+    ok("...with a log line that says which account was not reread",
+       rb["history"][-1]["note"].endswith(CLOSED_ONE), str(rb.get("history")))
+
+    tr = two("tx-tr", "https://flaky.example/story")
+    f9, _, _ = check([tr], {}, server({"https://ok.example/a": page,
+                                       "https://flaky.example/robots.txt": 503}))
+    ok("a robots.txt that did not answer is NOT a measured boundary",
+       not any(x.get("measured") for x in f9), str(f9))
+    ok("...so it still withholds the stamp", apply([tr], f9, today) == [], str(f9))
+
+    dc = two("tx-dc", "https://wall.example/story")
+    dc["unreachable"] = {"hosts": ["wall.example"], "boundary": "blocks_every_client",
+                         "checked": "2026-08-22"}
+    f10, _, _ = check([dc], {}, server({"https://ok.example/a": page,
+                                        "https://wall.example/story": 403}))
+    ok("a 403 from a host the item has measured as blocking every client is excused",
+       apply([dc], f10, today) == ["tx-dc"], str(f10))
+
+    old = two("tx-old", "https://wall.example/story")
+    old["unreachable"] = {"hosts": ["wall.example"], "boundary": "blocks_every_client",
+                          "checked": "2026-08-10"}
+    f11, _, _ = check([old], {}, server({"https://ok.example/a": page,
+                                         "https://wall.example/story": 403}))
+    ok("...but not once that measurement has lapsed past the staleness gate's window",
+       apply([old], f11, today) == [], str(f11))
+
+    alone = item("tx-alone", "https://news.example/story", quote)
+    f12, _, _ = check([alone], {}, server({"https://news.example/robots.txt": named_off}))
+    ok("an item with nothing read at all is never stamped", apply([alone], f12, today) == [],
+       str(f12))
+
+    moved = two("tx-mv", "https://news.example/story")
+    gone = f"<html><body><p>nothing here</p></body></html>".encode()
+    f13, _, _ = check([moved], {"https://ok.example/a": {"proven": ["tx-mv-c1"]}},
+                      server({"https://ok.example/a": gone,
+                              "https://news.example/robots.txt": named_off}))
+    ok("a quote that moved still withholds the stamp beside a measured boundary",
+       apply([moved], f13, today) == [], str(f13))
+
+    for extra in (CLOSED_ONE, CLOSED_MANY):
+        ok("the closed-to-rereading sentence is narration clean",
+           not db.NARRATION.search(extra), extra)
+        ok("...stays under the thirty word backstop", len(extra.split()) <= 30, extra)
+        ok("...and carries no colon, semicolon, dash or figure",
+           not re.search(r"[:;–—0-9]", extra), extra)
 
     print("\nreverify self-test: " + ("all passed" if not fails else f"{fails} FAILED"))
     return 1 if fails else 0

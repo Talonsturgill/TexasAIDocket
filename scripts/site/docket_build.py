@@ -76,7 +76,8 @@ import caption_check                                               # noqa: E402
 # So the predicate is IMPORTED. Two copies of a rule about which items are unreachable is how
 # the two gates disagreed in the first place, and CLAUDE.md names that shape three times: a
 # value with one home, surfaces that keep their own copy, and nothing in between checking.
-from docket_staleness import unreachable_state, UNREACHABLE_WINDOW_DAYS  # noqa: E402
+from docket_staleness import (unreachable_state, UNREACHABLE_WINDOW_DAYS,  # noqa: E402
+                              LIVE as LIVE_STATUSES, FINAL_LEASH_DAYS)
 
 # EVERY FIELD AN ITEM MUST CARRY. Named rather than written inline in the validator, because
 # `schema_contract.py` checks the record's shape against this exact list. Two copies of a
@@ -928,7 +929,19 @@ def gate_banned_words(items: list) -> Result:
 
 def gate_staleness(items: list, today: str,
                    warn_days: int = 2, fail_days: int = 6) -> Result:
-    """Two bands, and the outer one is a HARD FAIL.
+    """Reports how stale the record is. It NEVER fails (owner's call, 2026-12-01).
+
+    UNTIL 2026-12-01 THE OUTER BAND WAS A HARD FAIL, and on December 1st it and its sibling in
+    docket_staleness held every page release for a day over five records, with thirty-two more
+    due to do the same on December 4th because their sources refuse this project's reader. The
+    owner's words: a source that blocks the checker must never be a release blocker, and a
+    stale record is no reason to stop updating the site. Every item page prints the date it was
+    last verified, so publishing an older record is not a claim that it is current. The band
+    past six days still says so, loudly, as a warning.
+
+    A FINAL ITEM (decided, withdrawn) warns only past its monthly look, FINAL_LEASH_DAYS.
+
+    What follows is the history of the bands, kept because the reasoning still sets them.
 
     THE BANDS WERE 45 AND 120 DAYS UNTIL 2026-08-18. That was the loosest gate in this repo by
     a wide margin, and it was enforcing nothing: the selector called an item due after 3 days
@@ -950,6 +963,7 @@ def gate_staleness(items: list, today: str,
     r = Result("staleness")
     t = _dt.date.fromisoformat(today)
     aged = []
+    status_of = {it.get("id"): it.get("status", "unknown") for it in items}
     for it in items:
         try:
             age = (t - _dt.date.fromisoformat(str(it.get("last_verified")))).days
@@ -966,15 +980,22 @@ def gate_staleness(items: list, today: str,
         #
         # It still WARNS, at every age, because the obligation does not go away and the window
         # on the measurement does expire. What it never becomes is a reason not to publish.
+        final = status_of.get(i) not in LIVE_STATUSES
         if blocked:
+            if final and age <= FINAL_LEASH_DAYS:
+                continue
             left = UNREACHABLE_WINDOW_DAYS - blocked["checked_age_days"]
+            when = (f"{left}d left on that measurement" if left >= 0
+                    else f"that measurement is {-left}d past its window, re-measure it")
             r.warn(f"{i}: not re-verified in {age} days and UNREACHABLE, boundary "
                    f"{blocked['boundary']} on {', '.join(blocked['hosts'])} measured "
-                   f"{blocked['checked']}, {left}d left on that measurement. Re-measure the "
-                   f"boundary; never route around it")
+                   f"{blocked['checked']}, {when}. Never route around it")
+        elif final:
+            if age > FINAL_LEASH_DAYS:
+                r.warn(f"{i}: final, not re-verified in {age} days, due for its monthly look")
         elif age > fail_days:
-            r.fail(f"{i}: not re-verified in {age} days, past the {fail_days} day limit. "
-                   f"Re-verify it or drop it; publishing it as current is a false claim")
+            r.warn(f"{i}: live, not re-verified in {age} days, past the {fail_days} day band. "
+                   f"Its page shows that date; re-verify it")
         elif age > warn_days:
             r.warn(f"{i}: not re-verified in {age} days, due for a re-check")
     if r.status == "PASS":
@@ -1694,10 +1715,15 @@ def self_test() -> int:
            gate_staleness([base(last_verified="2026-08-08")], today), "WARN")
     expect("six days is still the warn band",
            gate_staleness([base(last_verified="2026-08-05")], today), "WARN")
-    expect("seven days is the hard band",
-           gate_staleness([base(last_verified="2026-08-04")], today), "FAIL")
-    expect("staleness FAILS far past the outer band",
-           gate_staleness([base(last_verified="2025-12-01")], today), "FAIL")
+    # NOTHING HERE FAILS (2026-12-01). The outer band warns, and the page shows the date.
+    expect("seven days warns, it no longer fails",
+           gate_staleness([base(last_verified="2026-08-04")], today), "WARN")
+    expect("far past the outer band it still only warns",
+           gate_staleness([base(last_verified="2025-12-01")], today), "WARN")
+    expect("a decided item inside its monthly look passes",
+           gate_staleness([base(status="decided", last_verified="2026-08-01")], today), "PASS")
+    expect("...and past it, warns",
+           gate_staleness([base(status="decided", last_verified="2026-07-01")], today), "WARN")
 
     # THE TWO STALENESS GATES SHARE ONE CRAWL BOUNDARY DECISION, and this is what pins it.
     # Until 2026-09-23 they did not. `docket_staleness` learned to separate an item nobody
@@ -1710,8 +1736,8 @@ def self_test() -> int:
         d.update(o)
         return d
     _door = {"url": "https://example.invalid/agenda", "room": "contact_only"}
-    expect("an item past the hard band with no boundary still FAILS",
-           gate_staleness([base(last_verified="2025-12-01", public_access=_door)], today), "FAIL")
+    expect("an item past the outer band with no boundary warns",
+           gate_staleness([base(last_verified="2025-12-01", public_access=_door)], today), "WARN")
     expect("...and a PROVEN boundary takes it out of the hard band",
            gate_staleness([base(last_verified="2025-12-01", public_access=_door,
                                 unreachable=_blocked())], today), "WARN")
@@ -1721,12 +1747,12 @@ def self_test() -> int:
     # gate has to honour the SAME window docket_staleness does or the two disagree again.
     _stale_measure = (_dt.date.fromisoformat(today)
                       - _dt.timedelta(days=UNREACHABLE_WINDOW_DAYS + 1)).isoformat()
-    expect("...and a boundary measured past its own window stops counting",
+    expect("...and a boundary measured past its own window still never fails",
            gate_staleness([base(last_verified="2025-12-01", public_access=_door,
-                                unreachable=_blocked(checked=_stale_measure))], today), "FAIL")
-    expect("...and a boundary that misses the item's own front door proves nothing",
+                                unreachable=_blocked(checked=_stale_measure))], today), "WARN")
+    expect("...and a boundary that misses the item's own front door warns, never fails",
            gate_staleness([base(last_verified="2025-12-01", public_access=_door,
-                                unreachable=_blocked(hosts=["other.invalid"]))], today), "FAIL")
+                                unreachable=_blocked(hosts=["other.invalid"]))], today), "WARN")
 
     _source_boundary = _blocked(hosts=["paper.invalid"], note=(
         "Claim-source boundary v1.\n"
@@ -1741,15 +1767,15 @@ def self_test() -> int:
     import copy
     _uncovered = copy.deepcopy(_source_record)
     _uncovered["claims"].append({"source_url": "https://other.invalid/new", "verbatim_quote": "New quote"})
-    expect("one uncovered cited source restores hard staleness failure",
-           gate_staleness([_uncovered], today), "FAIL")
+    expect("one uncovered cited source warns, never fails",
+           gate_staleness([_uncovered], today), "WARN")
 
     # THE DISTINCTION THE BUILDER DEPENDS ON. A stale record is loud everywhere and stops only
     # the ship, never the rebuild. Anything that would make the OUTPUT wrong still stops both.
     stale_only = [base(last_verified="2025-12-01")]
     n_all, _ = run_gates(stale_only, today)
     n_block, _ = run_gates(stale_only, today, blocking_only=True)
-    check("a stale record fails validate", n_all >= 1, str(n_all))
+    check("a stale record never fails validate (2026-12-01)", n_all == 0, str(n_all))
     check("...and does NOT stop a rebuild", n_block == 0, str(n_block))
 
     broken = [base(last_verified=today, topic="not-a-real-topic")]
