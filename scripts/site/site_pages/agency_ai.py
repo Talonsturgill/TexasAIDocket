@@ -7,10 +7,33 @@ from site_context import SITE_NAME, e, page
 
 __all__ = ["agency_ai_index", "agency_ai_item"]
 
+
+def _declare(rows) -> str:
+    """The record's proper names, declared to the house style gate the way the rest of the site
+    does it. A vendor named "Example US LLP" is a company, never a first person "us", and the
+    comma in "enChoice, Inc." is the registry's spelling, never a sentence this desk wrote."""
+    names = set()
+    for r in rows:
+        for v in [r.get("agency"), r.get("vendor"), *(r.get("brands") or [])]:
+            if v:
+                names.update({str(v).strip(), ag.name(v)})
+    return "".join(f'<span hidden data-proper-name="{e(n)}"></span>' for n in sorted(names) if n)
+
+
+def _dated(sentence: str, r: dict) -> str:
+    """One summary sentence, escaped, with each of the row's own dates marked as a `<time>`."""
+    html = e(sentence)
+    for key in ("date", "last_order", "start", "end"):
+        iso = r.get(key)
+        txt = e(ag.ordinal(iso)) if iso else ""
+        if txt and txt in html and f">{txt}</time>" not in html:
+            html = html.replace(txt, f'<time datetime="{e(iso)}">{txt}</time>', 1)
+    return html
+
 NOT = ("This register is built from what vendors on DIR cooperative contracts report each "
-       "month. Agencies also buy outside those contracts, and a sale appears here only when its "
-       "own record names AI, so the list is a floor and never a full count. A sales figure is "
-       "what vendors reported to DIR, which can differ from what an agency finally paid.")
+       "month. Agencies also buy outside those contracts. A sale appears here only when its own "
+       "record names AI, so the list is a floor and never a full count. A sales figure is what "
+       "vendors reported to DIR. That can differ from what an agency finally paid.")
 
 
 def _row(r: dict, depth: str) -> str:
@@ -42,6 +65,7 @@ def agency_ai_index(data: dict, today: str) -> str:
         '<p class="crumb"><a href="../">Texas AI Docket</a> <span aria-hidden="true">/</span> '
         'What Texas agencies buy in AI.</p>'
         '<h1>What Texas agencies buy in AI</h1>'
+        + _declare(rows) +
         '<p>Every morning this page reads the sales reports vendors file with the Texas '
         'Department of Information Resources, published on the Texas Open Data Portal. It keeps '
         'each purchase a state agency made when the record names AI. That can be the words '
@@ -106,7 +130,8 @@ def agency_ai_item(r: dict, data: dict, today: str) -> str:
         '<p class="crumb"><a href="../">What Texas agencies buy in AI</a> '
         f'<span aria-hidden="true">/</span> {e(head)}.</p>'
         f'<h1>{e(head)}</h1>'
-        + "".join(f"<p>{e(s)}</p>" for s in ag.summary(r, data.get("sources") or {}))
+        + _declare([r])
+        + "".join(f"<p>{_dated(s, r)}</p>" for s in ag.summary(r, data.get("sources") or {}))
         + '<h2>What the record says</h2>'
         f'<dl class="agfacts" data-prose="data">{dl}</dl>'
         f'<p class="qnote">Source {links}. First read '
