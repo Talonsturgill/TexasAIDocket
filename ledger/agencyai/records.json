@@ -1,0 +1,2411 @@
+{
+  "_spec": {
+    "version": 1,
+    "note": "Texas state agency AI purchases and contracts, read daily from official registers. Rows are never deleted. See scripts/agencyai/collect.py."
+  },
+  "checked_at": "2026-12-01",
+  "baseline": "2026-12-01",
+  "sources": {
+    "dir_sales": {
+      "name": "DIR cooperative contract sales reports",
+      "owner": "Texas Department of Information Resources",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "archive_url": "https://data.texas.gov/d/w64c-ndf7",
+      "about": "Vendors on DIR cooperative contracts report every sale to a public customer each month. DIR publishes the reports on the Texas Open Data Portal."
+    },
+    "dir_contracts": {
+      "name": "DIR active cooperative contracts",
+      "owner": "Texas Department of Information Resources",
+      "url": "https://data.texas.gov/d/vipt-h4ye",
+      "about": "The contracts DIR has awarded that any Texas public customer may buy through, with the solicitation each one came from."
+    }
+  },
+  "records": [
+    {
+      "id": "dir-0000010255-b012ff",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas Cyber Command",
+      "vendor": "Carahsoft Technology Corporation",
+      "resellers": [],
+      "brands": [
+        "Anthropic"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "Anthropic",
+      "description": "Software, Commercial Off-the-Shelf (COTS) and Related Services",
+      "contract": "DIR-CPO-5687",
+      "solicitation": "DIR-CPO-TMP-570",
+      "ref": "0000010255",
+      "amount": 43512.0,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 2,
+      "date": "2026-05-19",
+      "last_order": "2026-05-19",
+      "months": [
+        "202607",
+        "202607"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=0000010255&contract_number=DIR-CPO-5687",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Anthropic"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 43512.0
+        }
+      ]
+    },
+    {
+      "id": "dir-0000010285-5361ce",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas Cyber Command",
+      "vendor": "Carahsoft Technology Corporation",
+      "resellers": [],
+      "brands": [
+        "OpenAI"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "OpenAI",
+      "description": "Education Information Technology (I.T.) Products and Related Services",
+      "contract": "DIR-CPO-5683",
+      "solicitation": "DIR-CPO-TMP-588",
+      "ref": "0000010285",
+      "amount": 34452.0,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 1,
+      "date": "2026-06-03",
+      "last_order": "2026-06-03",
+      "months": [
+        "202608",
+        "202608"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=0000010285&contract_number=DIR-CPO-5683",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "OpenAI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 34452.0
+        }
+      ]
+    },
+    {
+      "id": "dir-0000017880-926b7e",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas Department of Motor Vehicles",
+      "vendor": "NAGARRO, INC.",
+      "resellers": [],
+      "brands": [
+        "Services"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "Services",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5150",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "0000017880",
+      "amount": 24236.1,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 1,
+      "date": "2026-07-22",
+      "last_order": "2026-07-22",
+      "months": [
+        "202608",
+        "202608"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=0000017880&contract_number=DIR-CPO-5150",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 24236.1
+        }
+      ]
+    },
+    {
+      "id": "dir-103-dp008804-481c73",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas Legislative Council",
+      "vendor": "Carahsoft Technology Corporation",
+      "resellers": [],
+      "brands": [
+        "Anthropic"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "Anthropic",
+      "description": "Software, Commercial Off-the-Shelf (COTS) and Related Services",
+      "contract": "DIR-CPO-5687",
+      "solicitation": "DIR-CPO-TMP-570",
+      "ref": "103-DP008804",
+      "amount": 94080.0,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 1,
+      "date": "2026-04-20",
+      "last_order": "2026-04-20",
+      "months": [
+        "202605",
+        "202605"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=103-DP008804&contract_number=DIR-CPO-5687",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Anthropic"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 94080.0
+        }
+      ]
+    },
+    {
+      "id": "dir-103-dp008860-24d597",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas Legislative Council",
+      "vendor": "Carahsoft Technology Corporation",
+      "resellers": [],
+      "brands": [
+        "Anthropic"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "Anthropic",
+      "description": "Software, Commercial Off-the-Shelf (COTS) and Related Services",
+      "contract": "DIR-CPO-5687",
+      "solicitation": "DIR-CPO-TMP-570",
+      "ref": "103-DP008860",
+      "amount": 4939.2,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 1,
+      "date": "2026-06-03",
+      "last_order": "2026-06-03",
+      "months": [
+        "202606",
+        "202606"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=103-DP008860&contract_number=DIR-CPO-5687",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Anthropic"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 4939.2
+        }
+      ]
+    },
+    {
+      "id": "dir-17880-6007ca",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas Department of Motor Vehicles",
+      "vendor": "NAGARRO, INC.",
+      "resellers": [],
+      "brands": [
+        "Services"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "Services",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5150",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "17880",
+      "amount": 22228.33,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 2,
+      "date": "2026-07-22",
+      "last_order": "2026-07-22",
+      "months": [
+        "202608",
+        "202608"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=17880&contract_number=DIR-CPO-5150",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 22228.33
+        }
+      ]
+    },
+    {
+      "id": "dir-25-0000338-822cad",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas Secretary of State",
+      "vendor": "Iron Mountain Information Management Services, Inc.",
+      "resellers": [],
+      "brands": [
+        "Iron Mountain"
+      ],
+      "products": [
+        "Services / General"
+      ],
+      "title": "Iron Mountain",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5136",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "25-0000338",
+      "amount": 273188.28,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 41,
+      "date": "2025-11-22",
+      "last_order": "2026-09-22",
+      "months": [
+        "202605",
+        "202609"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=25-0000338&contract_number=DIR-CPO-5136",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 273188.28
+        }
+      ]
+    },
+    {
+      "id": "dir-26-0001970-a6a78c",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas Workforce Commission",
+      "vendor": "enChoice, Inc.",
+      "resellers": [],
+      "brands": [
+        "IBM"
+      ],
+      "products": [
+        "Services / General"
+      ],
+      "title": "IBM",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5143",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "26-0001970",
+      "amount": 3140.25,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 1,
+      "date": "2025-12-17",
+      "last_order": "2025-12-17",
+      "months": [
+        "202608",
+        "202608"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=26-0001970&contract_number=DIR-CPO-5143",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 3140.25
+        }
+      ]
+    },
+    {
+      "id": "dir-26-0002409-1f48ee",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas Facilities Commission",
+      "vendor": "Carahsoft Technology Corporation",
+      "resellers": [],
+      "brands": [
+        "Anthropic"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "Anthropic",
+      "description": "Software, Commercial Off-the-Shelf (COTS) and Related Services",
+      "contract": "DIR-CPO-5687",
+      "solicitation": "DIR-CPO-TMP-570",
+      "ref": "26-0002409",
+      "amount": 19600.0,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 1,
+      "date": "2026-07-27",
+      "last_order": "2026-07-27",
+      "months": [
+        "202609",
+        "202609"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=26-0002409&contract_number=DIR-CPO-5687",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Anthropic"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 19600.0
+        }
+      ]
+    },
+    {
+      "id": "dir-26-00336-627fda",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Office of the Governor",
+      "vendor": "Carahsoft Technology Corporation",
+      "resellers": [],
+      "brands": [
+        "Anthropic"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "Anthropic",
+      "description": "Software, Commercial Off-the-Shelf (COTS) and Related Services",
+      "contract": "DIR-CPO-5687",
+      "solicitation": "DIR-CPO-TMP-570",
+      "ref": "26-00336",
+      "amount": 16843.4,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 2,
+      "date": "2026-06-03",
+      "last_order": "2026-06-03",
+      "months": [
+        "202607",
+        "202607"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=26-00336&contract_number=DIR-CPO-5687",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Anthropic"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 16843.4
+        }
+      ]
+    },
+    {
+      "id": "dir-320915-243433",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas Department of Criminal Justice",
+      "vendor": "LEO Technologies, LLC",
+      "resellers": [],
+      "brands": [
+        "VERUS"
+      ],
+      "products": [],
+      "title": "VERUS",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5165",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "320915",
+      "amount": 637500.0,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 1,
+      "date": "2023-07-19",
+      "last_order": "2023-07-19",
+      "months": [],
+      "dataset": "w64c-ndf7",
+      "url": "https://data.texas.gov/d/w64c-ndf7",
+      "rows_url": "https://data.texas.gov/resource/w64c-ndf7.json?po_number=320915&contract_number=DIR-CPO-5165",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 637500.0
+        }
+      ]
+    },
+    {
+      "id": "dir-321317-5a0439",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas Department of Criminal Justice",
+      "vendor": "LEO Technologies, LLC",
+      "resellers": [],
+      "brands": [
+        "VERUS"
+      ],
+      "products": [],
+      "title": "VERUS",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5165",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "321317",
+      "amount": 600000.0,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 1,
+      "date": "2023-08-31",
+      "last_order": "2023-08-31",
+      "months": [],
+      "dataset": "w64c-ndf7",
+      "url": "https://data.texas.gov/d/w64c-ndf7",
+      "rows_url": "https://data.texas.gov/resource/w64c-ndf7.json?po_number=321317&contract_number=DIR-CPO-5165",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 600000.0
+        }
+      ]
+    },
+    {
+      "id": "dir-321866-14b3fe",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Office of the Attorney General of Texas",
+      "vendor": "enChoice, Inc.",
+      "resellers": [],
+      "brands": [
+        "ImageTrust"
+      ],
+      "products": [],
+      "title": "ImageTrust",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5143",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "321866",
+      "amount": 142730.01,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 9,
+      "date": "2023-11-07",
+      "last_order": "2023-11-07",
+      "months": [],
+      "dataset": "w64c-ndf7",
+      "url": "https://data.texas.gov/d/w64c-ndf7",
+      "rows_url": "https://data.texas.gov/resource/w64c-ndf7.json?po_number=321866&contract_number=DIR-CPO-5143",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 142730.01
+        }
+      ]
+    },
+    {
+      "id": "dir-326995-5aa894",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Office of the Attorney General of Texas",
+      "vendor": "enChoice, Inc.",
+      "resellers": [],
+      "brands": [
+        "ImageTrust"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "ImageTrust",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5143",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "326995",
+      "amount": 231361.16,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 16,
+      "date": "2025-09-29",
+      "last_order": "2025-09-29",
+      "months": [
+        "202509",
+        "202509"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=326995&contract_number=DIR-CPO-5143",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 231361.16
+        }
+      ]
+    },
+    {
+      "id": "dir-327770-ad07ad",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas Department of Transportation",
+      "vendor": "Carahsoft Technology Corporation",
+      "resellers": [],
+      "brands": [
+        "OpenAI"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "OpenAI",
+      "description": "Education Information Technology (I.T.) Products and Related Services",
+      "contract": "DIR-CPO-5683",
+      "solicitation": "DIR-CPO-TMP-588",
+      "ref": "327770",
+      "amount": 58806.0,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 1,
+      "date": "2026-01-30",
+      "last_order": "2026-01-30",
+      "months": [
+        "202604",
+        "202604"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=327770&contract_number=DIR-CPO-5683",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "OpenAI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 58806.0
+        }
+      ]
+    },
+    {
+      "id": "dir-3700258812-d69ef2",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Office of the Attorney General of Texas",
+      "vendor": "enChoice, Inc.",
+      "resellers": [],
+      "brands": [
+        "IBM"
+      ],
+      "products": [],
+      "title": "IBM",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5143",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "3700258812",
+      "amount": 124624.5,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 1,
+      "date": "2023-09-25",
+      "last_order": "2023-09-25",
+      "months": [],
+      "dataset": "w64c-ndf7",
+      "url": "https://data.texas.gov/d/w64c-ndf7",
+      "rows_url": "https://data.texas.gov/resource/w64c-ndf7.json?po_number=3700258812&contract_number=DIR-CPO-5143",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 124624.5
+        }
+      ]
+    },
+    {
+      "id": "dir-3700428991-f8f25b",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Railroad Commission of Texas",
+      "vendor": "Carahsoft Technology Corporation",
+      "resellers": [],
+      "brands": [
+        "PROGRESS SOFTWARE"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "PROGRESS SOFTWARE",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5131",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "3700428991",
+      "amount": 6859.02,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 2,
+      "date": "2026-08-13",
+      "last_order": "2026-08-13",
+      "months": [
+        "202609",
+        "202609"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=3700428991&contract_number=DIR-CPO-5131",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 6859.02
+        }
+      ]
+    },
+    {
+      "id": "dir-4500110126-1eb9a2",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas Department of Motor Vehicles",
+      "vendor": "Carahsoft Technology Corporation",
+      "resellers": [],
+      "brands": [
+        "Anthropic"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "Anthropic",
+      "description": "Software, Commercial Off-the-Shelf (COTS) and Related Services",
+      "contract": "DIR-CPO-5687",
+      "solicitation": "DIR-CPO-TMP-570",
+      "ref": "4500110126",
+      "amount": 49000.0,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 1,
+      "date": "2026-07-10",
+      "last_order": "2026-07-10",
+      "months": [
+        "202609",
+        "202609"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=4500110126&contract_number=DIR-CPO-5687",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Anthropic"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 49000.0
+        }
+      ]
+    },
+    {
+      "id": "dir-4500110651-ad1bff",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas Parks and Wildlife Department",
+      "vendor": "Carahsoft Technology Corporation",
+      "resellers": [],
+      "brands": [
+        "Anthropic"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "Anthropic",
+      "description": "Software, Commercial Off-the-Shelf (COTS) and Related Services",
+      "contract": "DIR-CPO-5687",
+      "solicitation": "DIR-CPO-TMP-570",
+      "ref": "4500110651",
+      "amount": 14504.0,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 2,
+      "date": "2026-07-30",
+      "last_order": "2026-07-30",
+      "months": [
+        "202609",
+        "202609"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=4500110651&contract_number=DIR-CPO-5687",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Anthropic"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 14504.0
+        }
+      ]
+    },
+    {
+      "id": "dir-4500111515-a79b35",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Office of the Attorney General of Texas",
+      "vendor": "enChoice, Inc.",
+      "resellers": [],
+      "brands": [
+        "ImageTrust"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "ImageTrust",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5143",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "4500111515",
+      "amount": 233233.83,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 10,
+      "date": "2026-08-26",
+      "last_order": "2026-08-26",
+      "months": [
+        "202608",
+        "202608"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=4500111515&contract_number=DIR-CPO-5143",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 233233.83
+        }
+      ]
+    },
+    {
+      "id": "dir-4500111936-90f680",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Office of the Attorney General of Texas",
+      "vendor": "Freeit Data Solutions, Inc.",
+      "resellers": [],
+      "brands": [
+        "OneTrust"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "OneTrust",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5170",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "4500111936",
+      "amount": 119401.43,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 2,
+      "date": "2026-09-14",
+      "last_order": "2026-09-14",
+      "months": [
+        "202609",
+        "202609"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=4500111936&contract_number=DIR-CPO-5170",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 119401.43
+        }
+      ]
+    },
+    {
+      "id": "dir-5700136587-44fb86",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas Workforce Commission",
+      "vendor": "enChoice, Inc.",
+      "resellers": [],
+      "brands": [
+        "IBM"
+      ],
+      "products": [],
+      "title": "IBM",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5143",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "5700136587",
+      "amount": 496080.0,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 1,
+      "date": "2023-09-06",
+      "last_order": "2023-09-06",
+      "months": [],
+      "dataset": "w64c-ndf7",
+      "url": "https://data.texas.gov/d/w64c-ndf7",
+      "rows_url": "https://data.texas.gov/resource/w64c-ndf7.json?po_number=5700136587&contract_number=DIR-CPO-5143",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 496080.0
+        }
+      ]
+    },
+    {
+      "id": "dir-5700170405-2da2b2",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Office of the Attorney General of Texas",
+      "vendor": "enChoice, Inc.",
+      "resellers": [],
+      "brands": [
+        "IBM"
+      ],
+      "products": [],
+      "title": "IBM",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5143",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "5700170405",
+      "amount": 137087.72,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 1,
+      "date": "2024-08-12",
+      "last_order": "2024-08-12",
+      "months": [],
+      "dataset": "w64c-ndf7",
+      "url": "https://data.texas.gov/d/w64c-ndf7",
+      "rows_url": "https://data.texas.gov/resource/w64c-ndf7.json?po_number=5700170405&contract_number=DIR-CPO-5143",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 137087.72
+        }
+      ]
+    },
+    {
+      "id": "dir-5700190644-c54e28",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas Health and Human Services Commission",
+      "vendor": "Carahsoft Technology Corporation",
+      "resellers": [],
+      "brands": [
+        "PROGRESS SOFTWARE"
+      ],
+      "products": [],
+      "title": "PROGRESS SOFTWARE",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5131",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "5700190644",
+      "amount": 7912.8,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 1,
+      "date": "2025-06-02",
+      "last_order": "2025-06-02",
+      "months": [],
+      "dataset": "w64c-ndf7",
+      "url": "https://data.texas.gov/d/w64c-ndf7",
+      "rows_url": "https://data.texas.gov/resource/w64c-ndf7.json?po_number=5700190644&contract_number=DIR-CPO-5131",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 7912.8
+        }
+      ]
+    },
+    {
+      "id": "dir-5700205601-2e30ce",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Railroad Commission of Texas",
+      "vendor": "Carahsoft Technology Corporation",
+      "resellers": [],
+      "brands": [
+        "PROGRESS SOFTWARE"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "PROGRESS SOFTWARE",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5131",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "5700205601",
+      "amount": 3952.8,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 1,
+      "date": "2026-01-30",
+      "last_order": "2026-01-30",
+      "months": [
+        "202603",
+        "202603"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=5700205601&contract_number=DIR-CPO-5131",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 3952.8
+        }
+      ]
+    },
+    {
+      "id": "dir-64689518-23b173",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas Facilities Commission",
+      "vendor": "Carahsoft Technology Corporation",
+      "resellers": [],
+      "brands": [
+        "Anthropic"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "Anthropic",
+      "description": "Software, Commercial Off-the-Shelf (COTS) and Related Services",
+      "contract": "DIR-CPO-5687",
+      "solicitation": "DIR-CPO-TMP-570",
+      "ref": "64689518",
+      "amount": 14504.0,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 2,
+      "date": "2026-06-10",
+      "last_order": "2026-06-10",
+      "months": [
+        "202609",
+        "202609"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=64689518&contract_number=DIR-CPO-5687",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Anthropic"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 14504.0
+        }
+      ]
+    },
+    {
+      "id": "dir-696-4-ec051506-28bdd6",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas Department of Criminal Justice",
+      "vendor": "LEO Technologies, LLC",
+      "resellers": [],
+      "brands": [
+        "VERUS"
+      ],
+      "products": [],
+      "title": "VERUS",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5165",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "696-4-EC051506",
+      "amount": 19500000.0,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 23,
+      "date": "2023-11-01",
+      "last_order": "2025-08-01",
+      "months": [],
+      "dataset": "w64c-ndf7",
+      "url": "https://data.texas.gov/d/w64c-ndf7",
+      "rows_url": "https://data.texas.gov/resource/w64c-ndf7.json?po_number=696-4-EC051506&contract_number=DIR-CPO-5165",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 19500000.0
+        }
+      ]
+    },
+    {
+      "id": "dir-696-6-ee045193-a7fb8a",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas Department of Criminal Justice",
+      "vendor": "LEO Technologies, LLC",
+      "resellers": [],
+      "brands": [
+        "VERUS"
+      ],
+      "products": [
+        "Services / General"
+      ],
+      "title": "VERUS",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5165",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "696-6-EE045193",
+      "amount": 25500000.03,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 12,
+      "date": "2025-09-01",
+      "last_order": "2026-08-01",
+      "months": [
+        "202509",
+        "202608"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=696-6-EE045193&contract_number=DIR-CPO-5165",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 25500000.03
+        }
+      ]
+    },
+    {
+      "id": "dir-930-26-7881-cd372e",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas Treasury Safekeeping Trust Company",
+      "vendor": "Carahsoft Technology Corporation",
+      "resellers": [],
+      "brands": [
+        "Anthropic"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "Anthropic",
+      "description": "Software, Commercial Off-the-Shelf (COTS) and Related Services",
+      "contract": "DIR-CPO-5687",
+      "solicitation": "DIR-CPO-TMP-570",
+      "ref": "930-26-7881",
+      "amount": 49000.0,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 1,
+      "date": "2026-07-20",
+      "last_order": "2026-07-20",
+      "months": [
+        "202608",
+        "202608"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=930-26-7881&contract_number=DIR-CPO-5687",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Anthropic"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 49000.0
+        }
+      ]
+    },
+    {
+      "id": "dir-contract-cpo-5131",
+      "source": "dir_contracts",
+      "kind": "contract",
+      "agency": "Texas Department of Information Resources",
+      "vendor": "Carahsoft Technology Corporation",
+      "title": "Carahsoft Technology Corporation DIR-CPO-5131",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract_kinds": [
+        "Software / Software"
+      ],
+      "contract": "DIR-CPO-5131",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "DIR-CPO-5131",
+      "amount": null,
+      "date": "2025-03-28",
+      "start": "2025-03-28",
+      "end": "2027-03-28",
+      "url": "https://data.texas.gov/d/vipt-h4ye",
+      "rows_url": "https://data.texas.gov/resource/vipt-h4ye.json?contract_number=DIR-CPO-5131",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "dir-contract-cpo-5132",
+      "source": "dir_contracts",
+      "kind": "contract",
+      "agency": "Texas Department of Information Resources",
+      "vendor": "PMCS Services, Inc.",
+      "title": "PMCS Services, Inc. DIR-CPO-5132",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract_kinds": [
+        "Software / Software"
+      ],
+      "contract": "DIR-CPO-5132",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "DIR-CPO-5132",
+      "amount": null,
+      "date": "2023-04-19",
+      "start": "2023-04-19",
+      "end": "2027-04-19",
+      "url": "https://data.texas.gov/d/vipt-h4ye",
+      "rows_url": "https://data.texas.gov/resource/vipt-h4ye.json?contract_number=DIR-CPO-5132",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "dir-contract-cpo-5134",
+      "source": "dir_contracts",
+      "kind": "contract",
+      "agency": "Texas Department of Information Resources",
+      "vendor": "CommunityLogiq Software Inc 981319216",
+      "title": "CommunityLogiq Software Inc 981319216 DIR-CPO-5134",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract_kinds": [
+        "Software / Software"
+      ],
+      "contract": "DIR-CPO-5134",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "DIR-CPO-5134",
+      "amount": null,
+      "date": "2023-05-31",
+      "start": "2023-05-31",
+      "end": "2027-05-31",
+      "url": "https://data.texas.gov/d/vipt-h4ye",
+      "rows_url": "https://data.texas.gov/resource/vipt-h4ye.json?contract_number=DIR-CPO-5134",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "dir-contract-cpo-5138",
+      "source": "dir_contracts",
+      "kind": "contract",
+      "agency": "Texas Department of Information Resources",
+      "vendor": "SmartBridge, LLC",
+      "title": "SmartBridge, LLC DIR-CPO-5138",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract_kinds": [
+        "Services / Other"
+      ],
+      "contract": "DIR-CPO-5138",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "DIR-CPO-5138",
+      "amount": null,
+      "date": "2023-05-25",
+      "start": "2023-05-25",
+      "end": "2027-05-25",
+      "url": "https://data.texas.gov/d/vipt-h4ye",
+      "rows_url": "https://data.texas.gov/resource/vipt-h4ye.json?contract_number=DIR-CPO-5138",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "dir-contract-cpo-5139",
+      "source": "dir_contracts",
+      "kind": "contract",
+      "agency": "Texas Department of Information Resources",
+      "vendor": "Deloitte Consulting LLP",
+      "title": "Deloitte Consulting LLP DIR-CPO-5139",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract_kinds": [
+        "Services / Other"
+      ],
+      "contract": "DIR-CPO-5139",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "DIR-CPO-5139",
+      "amount": null,
+      "date": "2024-12-30",
+      "start": "2024-12-30",
+      "end": "2026-12-30",
+      "url": "https://data.texas.gov/d/vipt-h4ye",
+      "rows_url": "https://data.texas.gov/resource/vipt-h4ye.json?contract_number=DIR-CPO-5139",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "dir-contract-cpo-5140",
+      "source": "dir_contracts",
+      "kind": "contract",
+      "agency": "Texas Department of Information Resources",
+      "vendor": "CGI TECHNOLOGIES AND SOLUTIONS INC.",
+      "title": "CGI TECHNOLOGIES AND SOLUTIONS INC. DIR-CPO-5140",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract_kinds": [
+        "Services / Other"
+      ],
+      "contract": "DIR-CPO-5140",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "DIR-CPO-5140",
+      "amount": null,
+      "date": "2024-04-22",
+      "start": "2024-04-22",
+      "end": "2028-04-22",
+      "url": "https://data.texas.gov/d/vipt-h4ye",
+      "rows_url": "https://data.texas.gov/resource/vipt-h4ye.json?contract_number=DIR-CPO-5140",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "dir-contract-cpo-5149",
+      "source": "dir_contracts",
+      "kind": "contract",
+      "agency": "Texas Department of Information Resources",
+      "vendor": "Slalom, Inc",
+      "title": "Slalom, Inc DIR-CPO-5149",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract_kinds": [
+        "Services / Other"
+      ],
+      "contract": "DIR-CPO-5149",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "DIR-CPO-5149",
+      "amount": null,
+      "date": "2024-04-04",
+      "start": "2024-04-04",
+      "end": "2028-04-04",
+      "url": "https://data.texas.gov/d/vipt-h4ye",
+      "rows_url": "https://data.texas.gov/resource/vipt-h4ye.json?contract_number=DIR-CPO-5149",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "dir-contract-cpo-5150",
+      "source": "dir_contracts",
+      "kind": "contract",
+      "agency": "Texas Department of Information Resources",
+      "vendor": "NAGARRO, INC.",
+      "title": "NAGARRO, INC. DIR-CPO-5150",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract_kinds": [
+        "Services / Other"
+      ],
+      "contract": "DIR-CPO-5150",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "DIR-CPO-5150",
+      "amount": null,
+      "date": "2024-07-15",
+      "start": "2024-07-15",
+      "end": "2028-07-15",
+      "url": "https://data.texas.gov/d/vipt-h4ye",
+      "rows_url": "https://data.texas.gov/resource/vipt-h4ye.json?contract_number=DIR-CPO-5150",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "dir-contract-cpo-5153",
+      "source": "dir_contracts",
+      "kind": "contract",
+      "agency": "Texas Department of Information Resources",
+      "vendor": "Accenture LLP",
+      "title": "Accenture LLP DIR-CPO-5153",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract_kinds": [
+        "Services / Other"
+      ],
+      "contract": "DIR-CPO-5153",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "DIR-CPO-5153",
+      "amount": null,
+      "date": "2025-02-06",
+      "start": "2025-02-06",
+      "end": "2027-02-06",
+      "url": "https://data.texas.gov/d/vipt-h4ye",
+      "rows_url": "https://data.texas.gov/resource/vipt-h4ye.json?contract_number=DIR-CPO-5153",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "dir-contract-cpo-5155",
+      "source": "dir_contracts",
+      "kind": "contract",
+      "agency": "Texas Department of Information Resources",
+      "vendor": "Rackspace US, Inc.",
+      "title": "Rackspace US, Inc. DIR-CPO-5155",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract_kinds": [
+        "Services / Other"
+      ],
+      "contract": "DIR-CPO-5155",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "DIR-CPO-5155",
+      "amount": null,
+      "date": "2025-03-05",
+      "start": "2025-03-05",
+      "end": "2027-03-05",
+      "url": "https://data.texas.gov/d/vipt-h4ye",
+      "rows_url": "https://data.texas.gov/resource/vipt-h4ye.json?contract_number=DIR-CPO-5155",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "dir-contract-cpo-5156",
+      "source": "dir_contracts",
+      "kind": "contract",
+      "agency": "Texas Department of Information Resources",
+      "vendor": "TEKsystems Global Services, LLC",
+      "title": "TEKsystems Global Services, LLC DIR-CPO-5156",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract_kinds": [
+        "Services / Other"
+      ],
+      "contract": "DIR-CPO-5156",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "DIR-CPO-5156",
+      "amount": null,
+      "date": "2024-09-16",
+      "start": "2024-09-16",
+      "end": "2028-09-16",
+      "url": "https://data.texas.gov/d/vipt-h4ye",
+      "rows_url": "https://data.texas.gov/resource/vipt-h4ye.json?contract_number=DIR-CPO-5156",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "dir-contract-cpo-5160",
+      "source": "dir_contracts",
+      "kind": "contract",
+      "agency": "Texas Department of Information Resources",
+      "vendor": "LANSHORE, LLC",
+      "title": "LANSHORE, LLC DIR-CPO-5160",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract_kinds": [
+        "Services / Other"
+      ],
+      "contract": "DIR-CPO-5160",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "DIR-CPO-5160",
+      "amount": null,
+      "date": "2025-03-06",
+      "start": "2025-03-06",
+      "end": "2026-12-13",
+      "url": "https://data.texas.gov/d/vipt-h4ye",
+      "rows_url": "https://data.texas.gov/resource/vipt-h4ye.json?contract_number=DIR-CPO-5160",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "dir-contract-cpo-5163",
+      "source": "dir_contracts",
+      "kind": "contract",
+      "agency": "Texas Department of Information Resources",
+      "vendor": "World Wide Technology, LLC",
+      "title": "World Wide Technology, LLC DIR-CPO-5163",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract_kinds": [
+        "Services / Technical"
+      ],
+      "contract": "DIR-CPO-5163",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "DIR-CPO-5163",
+      "amount": null,
+      "date": "2025-04-11",
+      "start": "2025-04-11",
+      "end": "2027-04-11",
+      "url": "https://data.texas.gov/d/vipt-h4ye",
+      "rows_url": "https://data.texas.gov/resource/vipt-h4ye.json?contract_number=DIR-CPO-5163",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "dir-contract-cpo-5165",
+      "source": "dir_contracts",
+      "kind": "contract",
+      "agency": "Texas Department of Information Resources",
+      "vendor": "LEO Technologies, LLC",
+      "title": "LEO Technologies, LLC DIR-CPO-5165",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract_kinds": [
+        "Software / Software"
+      ],
+      "contract": "DIR-CPO-5165",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "DIR-CPO-5165",
+      "amount": null,
+      "date": "2023-07-15",
+      "start": "2023-07-15",
+      "end": "2027-07-15",
+      "url": "https://data.texas.gov/d/vipt-h4ye",
+      "rows_url": "https://data.texas.gov/resource/vipt-h4ye.json?contract_number=DIR-CPO-5165",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "dir-contract-cpo-5168",
+      "source": "dir_contracts",
+      "kind": "contract",
+      "agency": "Texas Department of Information Resources",
+      "vendor": "Via Science, Inc.",
+      "title": "Via Science, Inc. DIR-CPO-5168",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract_kinds": [
+        "Software / Software"
+      ],
+      "contract": "DIR-CPO-5168",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "DIR-CPO-5168",
+      "amount": null,
+      "date": "2025-03-07",
+      "start": "2025-03-07",
+      "end": "2027-03-07",
+      "url": "https://data.texas.gov/d/vipt-h4ye",
+      "rows_url": "https://data.texas.gov/resource/vipt-h4ye.json?contract_number=DIR-CPO-5168",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "dir-po-0004510-f1c605",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas General Land Office",
+      "vendor": "Carahsoft Technology Corporation",
+      "resellers": [],
+      "brands": [
+        "OpenAI"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "OpenAI",
+      "description": "Education Information Technology (I.T.) Products and Related Services",
+      "contract": "DIR-CPO-5683",
+      "solicitation": "DIR-CPO-TMP-588",
+      "ref": "po-0004510",
+      "amount": 58806.0,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 1,
+      "date": "2025-09-04",
+      "last_order": "2025-09-04",
+      "months": [
+        "202512",
+        "202512"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=po-0004510&contract_number=DIR-CPO-5683",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "OpenAI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 58806.0
+        }
+      ]
+    },
+    {
+      "id": "dir-po-0005312-bef9bd",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas General Land Office",
+      "vendor": "Freeit Data Solutions, Inc.",
+      "resellers": [],
+      "brands": [
+        "OneTrust"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "OneTrust",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5170",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "PO-0005312",
+      "amount": 169595.0,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 3,
+      "date": "2025-12-15",
+      "last_order": "2025-12-15",
+      "months": [
+        "202512",
+        "202512"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=PO-0005312&contract_number=DIR-CPO-5170",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 169595.0
+        }
+      ]
+    },
+    {
+      "id": "dir-po-0006896-d5f670",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Office of the Attorney General of Texas",
+      "vendor": "enChoice, Inc.",
+      "resellers": [],
+      "brands": [
+        "IBM"
+      ],
+      "products": [],
+      "title": "IBM",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5143",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "PO-0006896",
+      "amount": 49920.0,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 6,
+      "date": "2024-03-12",
+      "last_order": "2024-03-12",
+      "months": [],
+      "dataset": "w64c-ndf7",
+      "url": "https://data.texas.gov/d/w64c-ndf7",
+      "rows_url": "https://data.texas.gov/resource/w64c-ndf7.json?po_number=PO-0006896&contract_number=DIR-CPO-5143",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 49920.0
+        }
+      ]
+    },
+    {
+      "id": "dir-po-0008369-299b8e",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Office of the Attorney General of Texas",
+      "vendor": "enChoice, Inc.",
+      "resellers": [],
+      "brands": [
+        "IBM"
+      ],
+      "products": [],
+      "title": "IBM",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5143",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "PO-0008369",
+      "amount": 202642.44,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 2,
+      "date": "2024-09-01",
+      "last_order": "2024-09-01",
+      "months": [],
+      "dataset": "w64c-ndf7",
+      "url": "https://data.texas.gov/d/w64c-ndf7",
+      "rows_url": "https://data.texas.gov/resource/w64c-ndf7.json?po_number=PO-0008369&contract_number=DIR-CPO-5143",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 202642.44
+        }
+      ]
+    },
+    {
+      "id": "dir-po-0008813-956456",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Office of the Attorney General of Texas",
+      "vendor": "enChoice, Inc.",
+      "resellers": [],
+      "brands": [
+        "IBM"
+      ],
+      "products": [],
+      "title": "IBM",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5143",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "PO-0008813",
+      "amount": 84032.52,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 3,
+      "date": "2024-09-01",
+      "last_order": "2024-09-01",
+      "months": [],
+      "dataset": "w64c-ndf7",
+      "url": "https://data.texas.gov/d/w64c-ndf7",
+      "rows_url": "https://data.texas.gov/resource/w64c-ndf7.json?po_number=PO-0008813&contract_number=DIR-CPO-5143",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 84032.52
+        }
+      ]
+    },
+    {
+      "id": "dir-po-0010109-459d47",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Office of the Attorney General of Texas",
+      "vendor": "enChoice, Inc.",
+      "resellers": [],
+      "brands": [
+        "IBM"
+      ],
+      "products": [],
+      "title": "IBM",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5143",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "PO-0010109",
+      "amount": 77550.0,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 8,
+      "date": "2024-11-06",
+      "last_order": "2024-11-06",
+      "months": [],
+      "dataset": "w64c-ndf7",
+      "url": "https://data.texas.gov/d/w64c-ndf7",
+      "rows_url": "https://data.texas.gov/resource/w64c-ndf7.json?po_number=PO-0010109&contract_number=DIR-CPO-5143",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 77550.0
+        }
+      ]
+    },
+    {
+      "id": "dir-po-0013103-604f43",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Office of the Attorney General of Texas",
+      "vendor": "enChoice, Inc.",
+      "resellers": [],
+      "brands": [
+        "IBM"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "IBM",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5143",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "PO-0013103",
+      "amount": 228622.4,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 2,
+      "date": "2025-09-01",
+      "last_order": "2025-09-01",
+      "months": [
+        "202509",
+        "202509"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=PO-0013103&contract_number=DIR-CPO-5143",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 228622.4
+        }
+      ]
+    },
+    {
+      "id": "dir-po-0013187-74f2d4",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Office of the Attorney General of Texas",
+      "vendor": "enChoice, Inc.",
+      "resellers": [],
+      "brands": [
+        "IBM"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "IBM",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5143",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "PO-0013187",
+      "amount": 94805.6,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 3,
+      "date": "2025-09-01",
+      "last_order": "2025-09-01",
+      "months": [
+        "202509",
+        "202509"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=PO-0013187&contract_number=DIR-CPO-5143",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 94805.6
+        }
+      ]
+    },
+    {
+      "id": "dir-po-0013502-50ff05",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Office of the Attorney General of Texas",
+      "vendor": "enChoice, Inc.",
+      "resellers": [],
+      "brands": [
+        "IBM"
+      ],
+      "products": [
+        "Services / General"
+      ],
+      "title": "IBM",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5143",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "PO-0013502",
+      "amount": 19500.0,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 4,
+      "date": "2025-09-01",
+      "last_order": "2025-09-01",
+      "months": [
+        "202510",
+        "202605"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=PO-0013502&contract_number=DIR-CPO-5143",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 19500.0
+        }
+      ]
+    },
+    {
+      "id": "dir-po-0014327-0e0def",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Office of the Attorney General of Texas",
+      "vendor": "enChoice, Inc.",
+      "resellers": [],
+      "brands": [
+        "IBM"
+      ],
+      "products": [
+        "Services / General"
+      ],
+      "title": "IBM",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5143",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "PO-0014327",
+      "amount": 24950.0,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 1,
+      "date": "2025-10-23",
+      "last_order": "2025-10-23",
+      "months": [
+        "202601",
+        "202601"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=PO-0014327&contract_number=DIR-CPO-5143",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 24950.0
+        }
+      ]
+    },
+    {
+      "id": "dir-po-0016550-864eb8",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Office of the Attorney General of Texas",
+      "vendor": "Carahsoft Technology Corporation",
+      "resellers": [],
+      "brands": [
+        "Anthropic"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "Anthropic",
+      "description": "Software, Commercial Off-the-Shelf (COTS) and Related Services",
+      "contract": "DIR-CPO-5687",
+      "solicitation": "DIR-CPO-TMP-570",
+      "ref": "PO-0016550",
+      "amount": 24304.0,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 2,
+      "date": "2026-05-28",
+      "last_order": "2026-05-28",
+      "months": [
+        "202607",
+        "202608"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=PO-0016550&contract_number=DIR-CPO-5687",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Anthropic"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 24304.0
+        }
+      ]
+    },
+    {
+      "id": "dir-po-0018011-ae5750",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Office of the Attorney General of Texas",
+      "vendor": "enChoice, Inc.",
+      "resellers": [],
+      "brands": [
+        "IBM"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "IBM",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5143",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "PO-0018011",
+      "amount": 94805.6,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 3,
+      "date": "2026-09-01",
+      "last_order": "2026-09-01",
+      "months": [
+        "202609",
+        "202609"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=PO-0018011&contract_number=DIR-CPO-5143",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 94805.6
+        }
+      ]
+    },
+    {
+      "id": "dir-po-0018017-19c691",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Office of the Attorney General of Texas",
+      "vendor": "enChoice, Inc.",
+      "resellers": [],
+      "brands": [
+        "IBM"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "IBM",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5143",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "PO-0018017",
+      "amount": 228622.4,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 2,
+      "date": "2026-09-01",
+      "last_order": "2026-09-01",
+      "months": [
+        "202609",
+        "202609"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=PO-0018017&contract_number=DIR-CPO-5143",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "amount_history": [
+        {
+          "seen": "2026-12-01",
+          "amount": 228622.4
+        }
+      ]
+    }
+  ],
+  "status": {
+    "checked_at": "2026-12-01",
+    "dir_sales:a743-wj72": {
+      "ok": true,
+      "lines_read": 64711,
+      "rows": 31,
+      "span": "fiscal 2026 on"
+    },
+    "dir_sales:w64c-ndf7": {
+      "ok": true,
+      "lines_read": 58,
+      "rows": 12,
+      "span": "fiscal 2010 to 2025"
+    },
+    "dir_contracts": {
+      "ok": true,
+      "lines_read": 91,
+      "rows": 15
+    }
+  }
+}
