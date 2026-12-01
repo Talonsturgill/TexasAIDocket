@@ -166,6 +166,7 @@ jobs:
         run: |
           python3 scripts/bills/ai_classify.py --self-test
           python3 scripts/bills/tlo_collect.py --self-test
+          python3 scripts/bills/moved.py --self-test
 
       # THE NO-STALL HOOK, 2026-09-26. In an unattended run it denies every permission dialog at
       # once, with the route that needs no approval, so a run never waits for nobody. It never
