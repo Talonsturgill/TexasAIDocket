@@ -50,7 +50,7 @@ def main() -> int:
             print(f"numeral gate: {path}: {', '.join(stray[:8])}")
     style = subprocess.run([sys.executable, str(ROOT / "scripts/site/house_style_check.py"),
                             "--docs", str(out)], capture_output=True, text=True)
-    print(style.stdout.strip()[-2000:])
+    print((style.stdout + style.stderr).strip()[-6000:])
     print(f"pagecheck: {len(written)} page(s), {stray_total} with unauthorised numerals, "
           f"house style exit {style.returncode}")
     return 1 if stray_total or style.returncode else 0
