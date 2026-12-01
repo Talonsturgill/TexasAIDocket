@@ -15,7 +15,7 @@ Oncor Electric Delivery has applied to amend its certificate of convenience and 
 - Public access: Public meeting
 - Take part: https://ftp.puc.texas.gov/public/puct-info/agency/om/082126Final.pdf
 
-- Last checked: 2026-11-26
+- Last checked: 2026-11-30
 
 ## Dates
 
@@ -58,6 +58,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-14 · Oncor's second West Texas line stands approved. The commission's docket gained one filing and now lists 534.
 - 2026-11-20 · The commission's final order approving Oncor's second West Texas line still stands. Two more filings have reached its docket, which now lists 536.
 - 2026-11-26 · Checked and unchanged. The decision still stands as decided.
+- 2026-11-30 · The commission's decision on Oncor's second 765 kV line in west Texas stands as recorded. Its docket now lists 537 filings.
 
 ## Evidence
 
@@ -174,6 +175,12 @@ Source (primary_official): https://interchange.puc.texas.gov/search/filings/?Uti
 ### The commission's docket for the application now lists 536 filings.
 
 > 536 filing(s).
+
+Source (primary_official): https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59029&ItemMatch=Equal&DocumentType=ALL&SortOrder=Descending
+
+### The commission's docket for the application now lists 537 filings.
+
+> 537 filing(s).
 
 Source (primary_official): https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59029&ItemMatch=Equal&DocumentType=ALL&SortOrder=Descending
 

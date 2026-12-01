@@ -762,6 +762,11 @@ What the script does, so you know what is already done when you read its report:
 - `--apply` stamps `last_verified` and writes the dated movement line, **for an item whose every
   claim came back unchanged and for no other**. One unreachable source withholds the stamp for
   the whole item, because `last_verified` is a statement about the item rather than the claim.
+  **The one exception is a measured boundary** (since 2026-12-01): a claim behind the crawl
+  registry, a robots.txt that names this project, or the item's own live `unreachable` block
+  does not withhold the stamp, provided at least one other claim on the item read unchanged.
+  The line it writes then says the account is closed to rereading, the sentence you used to
+  write by hand. A source that did not answer, a PDF or a moved quote still withholds it.
 
 **It never edits a claim, a quote, a status or a date, and it never decides what a change means.**
 That is this phase's remaining job and it is the part worth your attention.
@@ -806,6 +811,27 @@ for.
   after 6 days and skips the Pages deploy.
 
 For any item still on the worklist after that, fetch **one primary source** and update it.
+
+**THEN ASK WHAT GOES ROTTEN TOMORROW, AND FINISH IT BEFORE PHASE 4.**
+
+```
+python3 scripts/site/docket_staleness.py --today <tomorrow>
+```
+
+Any item it lists under ROTTEN is a live record whose page will show an old verified date
+tomorrow if this run does not land. Read its primary source now and stamp it, or measure its
+boundary, before any discovery or deck work. On 2026-12-01 five such items were left for later
+in the run, the run died on a usage limit, and the stamps that were made sat on an unmerged
+branch. If the run is at any risk of not reaching Phase 18 (a usage limit, a scout failure, an
+outage), ship the record alone first under the usage-limit protocol rather than letting it ride
+with the deck.
+
+**Rot never blocks a release (owner's call, 2026-12-01).** The release gate names rotten records
+as a warning and publishes anyway, because every item page prints its last verified date. A
+decided or withdrawn item is due once a month and never rots. An item whose source refuses this
+project's reader is never rot either, even when its boundary measurement is past its seven days;
+it is listed as RE-MEASURE OVERDUE, and re-measuring it is still the run's job, because only a
+fresh measurement lets re-verify stamp the item.
 
 - Set `last_verified` **even when nothing changed.** "Checked and unchanged" is a fact about the
   item, and an unset stamp is indistinguishable from never having looked.

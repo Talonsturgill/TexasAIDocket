@@ -10,7 +10,7 @@ The Texas Comptroller proposed amendments to Rule 3.308 on November 18th. They w
 - Comment closes: 2026-12-20
 - Take part: https://www.sos.state.tx.us/texreg/archive/November202026/Proposed%20Rules/34.PUBLIC%20FINANCE.html
 
-- Last checked: 2026-11-27
+- Last checked: 2026-11-30
 
 ## Dates
 
@@ -28,6 +28,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-24 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-26 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-27 · The proposal is now in the Texas Register, published November 20th, and comments are open until December 20th. Its fiscal note puts the state's loss at $1,947,310,000 in the first fiscal year and the local loss at $507,450,000.
+- 2026-11-30 · The comment window is still open, closing December 20th.
 
 ## Evidence
 

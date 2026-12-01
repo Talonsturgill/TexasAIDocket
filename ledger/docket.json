@@ -1029,9 +1029,18 @@
      "source_title": "PUCT Interchange, Docket 59315 filings",
      "source_type": "primary_official",
      "fetched": "2026-11-25"
+    },
+    {
+     "id": "tx-2026-0003-c25",
+     "text": "The commission's docket for the application now lists 5870 filings.",
+     "verbatim_quote": "5870 filing(s).",
+     "source_url": "https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59315&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending",
+     "source_title": "PUCT Interchange, Docket 59315 filings",
+     "source_type": "primary_official",
+     "fetched": "2026-11-30"
     }
    ],
-   "last_verified": "2026-11-25",
+   "last_verified": "2026-11-30",
    "confidence": "high",
    "notes_for_editor": "The 765 kV designation and the 22 county list are taken verbatim from the commission's own case style, not computed. Note for numeral_lint, 765 kV and the docket number are identifiers inside a quoted official title, not measurements this project derived. The Interchange web view renders only the first page of filing rows while reporting the full count on its index line, so the item count is quoted from that line and never counted from the table. The calendar feed's description field never carries a docket number for any entry, so its absence there is not evidence a matter has been dropped. Read the agenda PDF the entry links. This docket is included on the AI beat because 765 kV backbone capacity is the physical answer to large load growth, but the record fetched does NOT state that any particular data center drives this line, and the docket must not be described as a data center project without that link being established.",
    "history": [
@@ -1189,6 +1198,10 @@
     {
      "date": "2026-11-25",
      "note": "The docket for Oncor's 765 kV line keeps drawing filings after the decision, and its index now lists 5869. The decision itself stands as recorded."
+    },
+    {
+     "date": "2026-11-30",
+     "note": "The final order approving Oncor's 765 kV line still governs, and the docket has taken one more filing since the last look. Its index now lists 5870."
     }
    ]
   },
@@ -2040,7 +2053,7 @@
      "fetched": "2026-08-11"
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-11-30",
    "confidence": "high",
    "notes_for_editor": "CORRECTION TO A COMMON BELIEF, please keep it in the published item. The regulatory sandbox is widely attributed to TRAIGA. It is not in TRAIGA. It is Section 2054.706, added by SB 1964, and it took effect September 1st, 2025, four months before TRAIGA did. Whether DIR has actually stood the program up was NOT verified: no DIR page was fetched. That is the obvious follow up and the honest hook is the November 30th, 2026 report.",
    "history": [
@@ -2229,6 +2242,11 @@
     {
      "date": "2026-11-29",
      "note": "The sandbox remains a duty in law, and the technology agency still describes it without a launch date.",
+     "checked": true
+    },
+    {
+     "date": "2026-11-30",
+     "note": "The statute still directs the state technology agency to run an AI sandbox for agencies. No agency has yet been named as a participant on the cited page.",
      "checked": true
     }
    ]
@@ -2916,7 +2934,7 @@
     },
     {
      "date": "2026-11-30",
-     "note": "Checked and unchanged. The federal notice still reads as published, and its comment window stays closed while the commission works toward a final rule.",
+     "note": "The federal notice on reactor licensing and siting reads as it did. Its comment window remains shut while the commission drafts a final rule.",
      "checked": true
     }
    ]
@@ -2975,7 +2993,7 @@
      "fetched": "2026-09-11"
     }
    ],
-   "last_verified": "2026-11-26",
+   "last_verified": "2026-12-01",
    "confidence": "high",
    "notes_for_editor": "This was the ONLY document with artificial intelligence in its title that had an open comment period on the query date. Worth stating plainly in any roundup: the federal AI comment docket is thin right now, and that is itself informative. Texas relevance is national, not specific.",
    "history": [
@@ -3140,6 +3158,11 @@
     {
      "date": "2026-11-26",
      "note": "The comment window closed on September 8th. One published account of the decision is closed to rereading, so what it reported stands on its earlier reading.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-01",
+     "note": "The Federal Register notice on the proposed AI questions for the time use survey still reads as cited. Its record still shows the comment window as closed, with no final notice published since.",
      "checked": true
     }
    ]
@@ -3367,7 +3390,7 @@
      "fetched": "2026-11-25"
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-11-30",
    "confidence": "high",
    "notes_for_editor": "This is an infrastructure item rather than a decision, and the docket may prefer to use the feed as a collector and not publish it as an item. Keeping it has one strong argument: it tells a reader where the calendar actually lives, which is the single most useful thing this docket can hand someone who wants to participate. Its dates are the spine of the recurring collector.",
    "history": [
@@ -3635,6 +3658,11 @@
     {
      "date": "2026-11-29",
      "note": "The commission's meeting feed still publishes dates well into next year, and it still reads as a live calendar.",
+     "checked": true
+    },
+    {
+     "date": "2026-11-30",
+     "note": "The commission's open meeting feed still lists sittings well into next year, and the calendar reads as cited.",
      "checked": true
     }
    ]
@@ -6779,7 +6807,7 @@
     }
    ],
    "id": "tx-2026-0037",
-   "last_verified": "2026-11-26",
+   "last_verified": "2026-12-01",
    "history": [
     {
      "date": "2026-08-18",
@@ -6943,6 +6971,11 @@
     {
      "date": "2026-11-26",
      "note": "Checked and unchanged. Still open, with no dated movement. One published account of the decision is closed to rereading, so what it reported stands on its earlier reading.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-01",
+     "note": "Laredo's own council records still show the moratorium item filed with no action taken, as the record has it. The news reports cited here refuse this project's reader under their robots rules and were not reread, so what they reported stands on its earlier reading.",
      "checked": true
     }
    ]
@@ -12982,7 +13015,7 @@
   },
   {
    "title": "Fort Worth City Council unanimously began a 90 day data center moratorium and adopted grid filing requirements over one dissent",
-   "summary": "The Fort Worth City Council took three data center votes on August 11th, 2026. Members unanimously approved the first steps toward a 90 day moratorium on accepting, processing and approving new data center applications inside the city. Two further items passed over a single dissent. One creates a Data Center and Infrastructure Commission. The other amends the city code so applicants must document their filings for connection to the Texas grid. The pause is not in force yet. Under the city timeline it takes effect on February 16th after public hearings and further votes, and zoning applications filed before then stay outside it. The city held the first public hearing at its November 10th meeting. It has set the second hearing and the first reading for January 12th, 2027, and says the soonest the council can enact the pause is February 2027, by a supermajority. The commission made 19 recommendations, five of them on water.",
+   "summary": "The Fort Worth City Council took three data center votes on August 11th, 2026. Members unanimously approved the first steps toward a 90 day moratorium on accepting, processing and approving new data center applications inside the city. Two further items passed over a single dissent. One creates a Data Center and Infrastructure Commission. The other amends the city code so applicants must document their filings for connection to the Texas grid. The pause is not in force yet. The city's own schedule now puts the adoption vote at its February 23rd, 2027 meeting, and the pause would start then if the vote passes. Its question page still gives February 16th. Zoning applications filed before the pause stay outside it. The city held the first public hearing at its November 10th meeting. It has set the second hearing and the first reading for January 12th, 2027, and says the soonest the council can enact the pause is February 2027, by a supermajority. The commission made 19 recommendations, five of them on water.",
    "topic": "land-water-and-permitting",
    "decider": {
     "name": "Fort Worth City Council",
@@ -13014,9 +13047,9 @@
      "note": "second public hearing and first reading of the moratorium ordinance, tentative"
     },
     {
-     "date": "2027-02-16",
+     "date": "2027-02-23",
      "kind": "effective",
-     "note": "date the 90 day pause would take effect if adopted after public hearings"
+     "note": "tentative council vote to adopt the moratorium, with the 90 day pause starting if it passes, per the city's own schedule"
     }
    ],
    "public_access": {
@@ -13106,10 +13139,28 @@
      "source_type": "primary_official",
      "id": "tx-2026-0062-c9",
      "fetched": "2026-11-15"
+    },
+    {
+     "text": "The city's own schedule now lists the second reading and the adoption vote, which needs a supermajority, for its February 23rd, 2027 council meeting, with the 90 day pause starting if the ordinance is adopted.",
+     "verbatim_quote": "February 23, 2027 City Council Meeting: Second reading of the proposed ordinance and vote for ordinance adoption (requires supermajority); if adopted, 90-day moratorium starts.",
+     "source_url": "https://www.fortworthtexas.gov/government/top-govt-topics/data-centers",
+     "source_title": "City of Fort Worth, Data Centers",
+     "source_type": "primary_official",
+     "id": "tx-2026-0062-c10",
+     "fetched": "2026-12-01"
+    },
+    {
+     "text": "The city's question page still says the adoption vote is tentatively set for February 16th, 2027.",
+     "verbatim_quote": "before voting on adoption of the moratorium, tentatively set for Feb. 16, 2027.",
+     "source_url": "https://www.fortworthtexas.gov/government/top-govt-topics/data-centers",
+     "source_title": "City of Fort Worth, Data Centers",
+     "source_type": "primary_official",
+     "id": "tx-2026-0062-c11",
+     "fetched": "2026-12-01"
     }
    ],
    "id": "tx-2026-0062",
-   "last_verified": "2026-11-26",
+   "last_verified": "2026-12-01",
    "history": [
     {
      "date": "2026-08-19",
@@ -13305,6 +13356,10 @@
      "date": "2026-11-26",
      "note": "Checked and unchanged. Still open, with no dated movement. One published account of the decision is closed to rereading, so what it reported stands on its earlier reading.",
      "checked": true
+    },
+    {
+     "date": "2026-12-01",
+     "note": "Fort Worth's own schedule now sets the council's adoption vote, and the start of the pause if it passes, for February 23rd, 2027. The question page on the same site still gives February 16th, the date KERA reported, so the record now carries both. The rest of the city's page reads as cited. KERA's story still refuses the project's reader and was not reread."
     }
    ],
    "unreachable": {
@@ -13374,7 +13429,7 @@
     }
    ],
    "id": "tx-2026-0063",
-   "last_verified": "2026-11-26",
+   "last_verified": "2026-12-01",
    "history": [
     {
      "date": "2026-08-19",
@@ -13534,6 +13589,11 @@
     {
      "date": "2026-11-26",
      "note": "Checked and unchanged. Still pending, with no dated movement.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-01",
+     "note": "The environmental agency still lists the Longhorn and Goodnight data center air permit applications with published notice, and no decision is dated on either.",
      "checked": true
     }
    ]
@@ -16996,9 +17056,18 @@
      "source_title": "PUCT Interchange, Docket 59029 filings",
      "source_type": "primary_official",
      "fetched": "2026-11-20"
+    },
+    {
+     "id": "tx-2026-0076-c22",
+     "text": "The commission's docket for the application now lists 537 filings.",
+     "verbatim_quote": "537 filing(s).",
+     "source_url": "https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59029&ItemMatch=Equal&DocumentType=ALL&SortOrder=Descending",
+     "source_title": "PUCT Interchange, Docket 59029 filings",
+     "source_type": "primary_official",
+     "fetched": "2026-11-30"
     }
    ],
-   "last_verified": "2026-11-26",
+   "last_verified": "2026-11-30",
    "confidence": "high",
    "notes_for_editor": "The 765 kV designation and the county list come from the commission's own agenda entry, not computed. This is the companion application to Docket 59315, and the record does not state that any particular data center drives either line.",
    "history": [
@@ -17149,6 +17218,10 @@
      "date": "2026-11-26",
      "note": "Checked and unchanged. The decision still stands as decided.",
      "checked": true
+    },
+    {
+     "date": "2026-11-30",
+     "note": "The commission's decision on Oncor's second 765 kV line in west Texas stands as recorded. Its docket now lists 537 filings."
     }
    ]
   },
@@ -17282,7 +17355,7 @@
      "fetched": "2026-09-02"
     }
    ],
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-12-01",
    "confidence": "high",
    "notes_for_editor": "Statewide because the charge covers deployment on Texas roads generally. The room is in Travis County and the subject is not.",
    "history": [
@@ -17447,6 +17520,11 @@
      "date": "2026-11-27",
      "note": "The Senate committee's own hearing notice for its driverless vehicle hearing still reads as it did. Two legislative pages are closed to rereading under this project's crawl rules.",
      "checked": true
+    },
+    {
+     "date": "2026-12-01",
+     "note": "The Senate Transportation committee's own pages still list the August 25th hearing on driverless vehicles and the charge it took up. The hearing notice file and the legislative library page are closed to this project's reader and were not reread.",
+     "checked": true
     }
    ]
   },
@@ -17534,7 +17612,7 @@
     }
    ],
    "id": "tx-2026-0078",
-   "last_verified": "2026-11-26",
+   "last_verified": "2026-12-01",
    "history": [
     {
      "date": "2026-08-21",
@@ -17690,6 +17768,11 @@
     {
      "date": "2026-11-26",
      "note": "Checked and unchanged. Still pending, with no dated movement. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-01",
+     "note": "The House State Affairs meeting list still carries the August 19th hearing and the two September sessions after it. The legislative library page that states its charges is closed to this project's reader and was not reread.",
      "checked": true
     }
    ]
@@ -20384,7 +20467,7 @@
     },
     {
      "date": "2026-11-30",
-     "note": "Checked and unchanged. Still pending, with no dated movement.",
+     "note": "The Senate committee's two sittings on data center cooling water still stand as the record of its interim work. Its report has not appeared on the cited page.",
      "checked": true
     }
    ]
@@ -20910,7 +20993,7 @@
     }
    ],
    "id": "tx-2026-0099",
-   "last_verified": "2026-11-26",
+   "last_verified": "2026-11-30",
    "history": [
     {
      "date": "2026-08-26",
@@ -21074,6 +21157,11 @@
     {
      "date": "2026-11-26",
      "note": "Checked and unchanged. The decision still stands as decided.",
+     "checked": true
+    },
+    {
+     "date": "2026-11-30",
+     "note": "Rice's account of the Army funded antenna array center reads as cited, with AI still named as one of its six disciplines.",
      "checked": true
     }
    ]
@@ -28550,7 +28638,7 @@
    ],
    "notes_for_editor": "The Energy Department's own award document was not located this run, so the award number is not claimed. Rice's page carries the agency name and the partner list. CORRECTED 2026-09-05, at the third scoring round. The title read 'magnets that avoid imported rare earths' and the summary closed 'while cutting dependence on foreign mineral supply', and NOT ONE of this item's four evidence quotes says either. The one quote about the goal reads 'find entirely new materials while simultaneously balancing these supply constraint concerns', which is what the title and the summary now say. The same reading was struck from the deck's slide 6 at round 1 and from the two carousel ledgers at round 2, and this is where it originated. RE-APPLIED after the upgrade lane reverted this file with a git checkout, having read a same length string edit as a stray whitespace reformat. A scorer reading the PUBLISHED item found that its evidence block says every fact above rests on one of these and that not one of the four quotes contained the word magnet or magnetic, so a reader checking only that page could verify the funder, the term, the figure and the coalition and find nothing establishing the subject. Two quotes already verified in this run's claims file were added, one naming the magnetic materials Rice's group chooses between and one naming the target the work is set against.",
    "id": "tx-2026-0124",
-   "last_verified": "2026-11-26",
+   "last_verified": "2026-11-30",
    "history": [
     {
      "date": "2026-09-05",
@@ -28693,6 +28781,11 @@
     {
      "date": "2026-11-26",
      "note": "Checked and unchanged. The decision still stands as decided.",
+     "checked": true
+    },
+    {
+     "date": "2026-11-30",
+     "note": "The Energy Department funded magnet search led from Houston still reads as Rice announced it, with no change to the team or its aims.",
      "checked": true
     }
    ]
@@ -47773,6 +47866,11 @@
      "date": "2026-11-26",
      "note": "Checked and unchanged. The decision still stands as decided.",
      "checked": true
+    },
+    {
+     "date": "2026-11-30",
+     "note": "Rice's plan to hire AI faculty and build for them in the Ion District reads as announced, with no revision posted.",
+     "checked": true
     }
    ],
    "claims": [
@@ -47823,7 +47921,7 @@
     }
    ],
    "id": "tx-2026-0215",
-   "last_verified": "2026-11-26"
+   "last_verified": "2026-11-30"
   },
   {
    "title": "Waymo opens its San Antonio robotaxis to anyone with the app, the airport included, while its flood recall remedy is still listed as under development",
@@ -48739,10 +48837,19 @@
      "source_title": "Texas Animal Health Commission, New World Screwworm",
      "source_type": "primary_official",
      "fetched": "2026-11-27"
+    },
+    {
+     "id": "tx-2026-0218-c46",
+     "text": "The commission now counts 115 Texas premises with a confirmed screwworm detection.",
+     "verbatim_quote": "Total Texas premises confirmed with at least one NWS detection: 115",
+     "source_url": "https://www.tahc.texas.gov/emergency/nws.html",
+     "source_title": "Texas Animal Health Commission, New World Screwworm",
+     "source_type": "primary_official",
+     "fetched": "2026-11-30"
     }
    ],
    "id": "tx-2026-0218",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-30",
    "history": [
     {
      "date": "2026-10-18",
@@ -48797,6 +48904,10 @@
     {
      "date": "2026-11-27",
      "note": "The commission now counts 104 Texas premises in 30 counties with a confirmed screwworm detection, up from 95 premises in 29. The infested zone now takes in parts of Atascosa, Jim Wells, Live Oak and McMullen counties. The USDA laboratory's account of its AI release models reads as cited."
+    },
+    {
+     "date": "2026-11-30",
+     "note": "The commission now counts 115 Texas premises with a confirmed screwworm detection, up from 104. The county count holds at 30 and the infested zone takes in the same counties as before. The USDA laboratory's account of its AI release models is not rechecked today."
     }
    ]
   },
@@ -49996,10 +50107,15 @@
      "date": "2026-11-26",
      "note": "Checked and unchanged. The decision still stands as decided.",
      "checked": true
+    },
+    {
+     "date": "2026-11-30",
+     "note": "Rice's later account of its added AI hires and lab space at The Arc still reads as cited.",
+     "checked": true
     }
    ],
    "id": "tx-2026-0224",
-   "last_verified": "2026-11-26"
+   "last_verified": "2026-11-30"
   },
   {
    "title": "Lockheed Martin brings Hadrian's 24 machine automated machining cell into its Grand Prairie missile parts plant",
@@ -53517,7 +53633,7 @@
      "id": "tx-2026-0242-c30"
     }
    ],
-   "last_verified": "2026-11-26",
+   "last_verified": "2026-11-30",
    "history": [
     {
      "date": "2026-11-06",
@@ -53550,6 +53666,11 @@
     {
      "date": "2026-11-26",
      "note": "Checked and unchanged. The decision still stands as decided.",
+     "checked": true
+    },
+    {
+     "date": "2026-11-30",
+     "note": "ExxonMobil's account of robotic pipe handling on its Permian rigs reads as cited. The company has posted nothing that revises it.",
      "checked": true
     }
    ]
@@ -53867,9 +53988,14 @@
      "date": "2026-11-27",
      "note": "The Texas A&M team's AlphaFold screen of mitochondrial protein pairs still reads as published, with no correction posted.",
      "checked": true
+    },
+    {
+     "date": "2026-11-30",
+     "note": "The Texas A&M AlphaFold screen of mitochondrial protein pairs still reads as published, and its partner list remains free to use.",
+     "checked": true
     }
    ],
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-30",
    "id": "tx-2026-0244"
   },
   {
@@ -56023,7 +56149,7 @@
      "fetched": "2026-11-27"
     }
    ],
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-30",
    "history": [
     {
      "date": "2026-11-21",
@@ -56042,6 +56168,11 @@
     {
      "date": "2026-11-27",
      "note": "The proposal is now in the Texas Register, published November 20th, and comments are open until December 20th. Its fiscal note puts the state's loss at $1,947,310,000 in the first fiscal year and the local loss at $507,450,000."
+    },
+    {
+     "date": "2026-11-30",
+     "note": "The comment window is still open, closing December 20th.",
+     "checked": true
     }
    ],
    "id": "tx-2026-0255"
@@ -56832,7 +56963,7 @@
     "closes": null
    },
    "id": "tx-2026-0262",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-11-30",
    "history": [
     {
      "date": "2026-11-25",
@@ -56846,6 +56977,11 @@
     {
      "date": "2026-11-29",
      "note": "The grid operator's opt in deadline for publishing a data center's water and noise answers still stands.",
+     "checked": true
+    },
+    {
+     "date": "2026-11-30",
+     "note": "ERCOT's approach still leaves a data center's water and noise answers private unless the developer opts in. The question remains open before the grid operator.",
      "checked": true
     }
    ],
@@ -57284,11 +57420,16 @@
     }
    ],
    "id": "tx-2026-0265",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-30",
    "history": [
     {
      "date": "2026-11-27",
      "note": "Admitted from Zipline's November 17th announcement of drone deliveries for Uber Eats customers in Houston."
+    },
+    {
+     "date": "2026-11-30",
+     "note": "Zipline's drone delivery of Uber Eats orders around Houston still stands as announced, starting in Spring.",
+     "checked": true
     }
    ]
   }
