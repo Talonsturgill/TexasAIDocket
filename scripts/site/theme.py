@@ -4256,6 +4256,9 @@ footer.site .block {{ display:grid; gap:var(--gap) calc(var(--gap) * 1.5);
 .signup input:focus {{ outline:none; border-color:var(--accent);
   box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent); }}
 .signup button {{ cursor:pointer; border:0; min-height:44px; }}
+/* Dictation wraps the field in a span, which then becomes the row's flex item. */
+.signup-row > .voice-field {{ flex:1 1 14rem; }}
+.signup-row > .voice-field input {{ width:100%; }}
 .signup-note {{ margin:0; font-size:var(--s-2); color:var(--ink-mute); }}
 .signuppage .signup {{ margin:1.6rem 0 0; }}
 footer.site .colophon {{ width:4rem; height:4rem; fill:var(--ink); opacity:.28; flex:none; }}

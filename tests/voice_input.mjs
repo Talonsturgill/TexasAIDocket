@@ -153,11 +153,11 @@ try {
   await page.close();
 
   const surfaces = {
-    '/': ['askq', 'askfbtext', 'askfbmail', 'contactmsg', 'contactmail'],
-    '/record/': ['askq', 'askfbtext', 'askfbmail', 'contactmsg', 'contactmail'],
-    '/datacenters/': ['gsearch', 'rsearch', 'contactmsg', 'contactmail'],
-    '/scan/': ['sc-mail', 'sc-note', 'contactmsg', 'contactmail'],
-    '/services/': ['contactmsg', 'contactmail']
+    '/': ['askq', 'askfbtext', 'askfbmail', 'contactmsg', 'contactmail', 'signup-foot'],
+    '/record/': ['askq', 'askfbtext', 'askfbmail', 'contactmsg', 'contactmail', 'signup-foot'],
+    '/datacenters/': ['gsearch', 'rsearch', 'contactmsg', 'contactmail', 'signup-foot'],
+    '/scan/': ['sc-mail', 'sc-note', 'contactmsg', 'contactmail', 'signup-foot'],
+    '/services/': ['contactmsg', 'contactmail', 'signup-foot']
   };
   for (const [route, fields] of Object.entries(surfaces)) {
     const p = await pageFor(route, 390, 'prefixed');
