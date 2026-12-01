@@ -82,7 +82,7 @@ def agency_ai_index(data: dict, today: str) -> str:
             f'<strong class="num">{e(ag.n0(t["agencies"]))}</strong> state agencies, with '
             f'<strong class="num">{e(ag.money(t["amount"]))}</strong> in reported sales.</p>'
             '<h2>By agency</h2>'
-            f'<div class="cbtable" data-prose="data">{agencies}</div>'
+            f'<div class="cbtable cbagency" data-prose="data">{agencies}</div>'
             '<h2>Every purchase, newest first</h2>'
             '<div class="cbtable" data-prose="data">'
             + "".join(_row(r, "") for r in buys) + '</div>')
