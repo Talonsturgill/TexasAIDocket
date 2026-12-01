@@ -1,7 +1,7 @@
 {
  "_spec": {
   "version": 2,
-  "generated": "2026-11-27",
+  "generated": "2026-12-01",
   "gates": [
    "banned words",
    "claims",
@@ -57432,6 +57432,3599 @@
      "checked": true
     }
    ]
+  },
+  {
+   "title": "Riot Platforms leases its entire Corsicana data center campus to a Frontier AI lab for 15 years",
+   "summary": "Riot Platforms announced on November 4th, 2026 that it signed a 15-year powered land lease with a Frontier AI lab for its whole Corsicana campus. Riot says the lease covers 910 MW of critical IT capacity on a 332-acre parcel. The company puts the total contract value at approximately $28 billion. Riot delivers the land and the power infrastructure under the lease. State construction records list the Corsicana data center build in Navarro County.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Riot Platforms, Inc.",
+    "type": "company"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Navarro"
+    ],
+    "on_ercot": true,
+    "metro": "Corsicana, TX"
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2026-05-13",
+     "kind": "filed",
+     "note": "Riot registers the Corsicana data center construction project with the Texas Department of Licensing and Regulation"
+    },
+    {
+     "date": "2026-11-04",
+     "kind": "decided",
+     "note": "Riot announces the signed lease for the Corsicana campus"
+    }
+   ],
+   "public_access": {
+    "room": "closed",
+    "how": "The lease is a private company decision. Construction filings for the site are public in the Texas Department of Licensing and Regulation project search.",
+    "url": "https://www.tdlr.texas.gov/TABS/Projects/TABS2026020144",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "Riot's own release carries the lease terms. The TDLR registration (Project Ditto) places the Corsicana data center at a Corsicana address in Navarro County. The release does not name the tenant beyond a leading Frontier AI Lab and gives no signing date, so the release date stands in.",
+   "claims": [
+    {
+     "text": "Riot signed a 15-year lease covering 910 MW of critical IT capacity with a Frontier AI lab at Corsicana.",
+     "verbatim_quote": "Executed a 15-year, 910 critical IT MW triple-net powered land lease with a leading Frontier AI Lab at Corsicana,",
+     "source_url": "https://www.riotplatforms.com/riot-platforms-reports-third-quarter-2026-financial-results-and-strategic-highlights/",
+     "source_title": "Riot Platforms, Riot Platforms Reports Third Quarter 2026 Financial Results and Strategic Highlights",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0266-c1"
+    },
+    {
+     "text": "Riot puts the lease at approximately $28 billion in total contract value.",
+     "verbatim_quote": "representing approximately $28 billion in total contract value and approximately $1.8 billion",
+     "source_url": "https://www.riotplatforms.com/riot-platforms-reports-third-quarter-2026-financial-results-and-strategic-highlights/",
+     "source_title": "Riot Platforms, Riot Platforms Reports Third Quarter 2026 Financial Results and Strategic Highlights",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0266-c2"
+    },
+    {
+     "text": "The lease covers a 332-acre parcel.",
+     "verbatim_quote": "covering 910 MW of critical IT capacity on a contiguous 332-acre parcel.",
+     "source_url": "https://www.riotplatforms.com/riot-platforms-reports-third-quarter-2026-financial-results-and-strategic-highlights/",
+     "source_title": "Riot Platforms, Riot Platforms Reports Third Quarter 2026 Financial Results and Strategic Highlights",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0266-c3"
+    },
+    {
+     "text": "Riot delivers the land and the power infrastructure under the lease.",
+     "verbatim_quote": "The lease is structured as a triple-net powered land lease, under which Riot delivers the land, the power infrastructure, and the powered pads,",
+     "source_url": "https://www.riotplatforms.com/riot-platforms-reports-third-quarter-2026-financial-results-and-strategic-highlights/",
+     "source_title": "Riot Platforms, Riot Platforms Reports Third Quarter 2026 Financial Results and Strategic Highlights",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0266-c4"
+    },
+    {
+     "text": "TDLR lists the Riot Platforms Corsicana Data Center project as a new two-story data center build.",
+     "verbatim_quote": "New Construction of a 2 story, 335428 SF Data center build out that includes Lobby, Storage, Office shell and support spaces.",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Projects/TABS2026020144",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026020144 Project Ditto",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0266-c5"
+    },
+    {
+     "text": "TDLR lists the project's location county as Navarro.",
+     "verbatim_quote": "Navarro",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Projects/TABS2026020144",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026020144 Project Ditto",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0266-c6"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from Riot Platforms' third quarter results and the state construction registration for the Corsicana campus."
+    }
+   ],
+   "id": "tx-2026-0266",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Talty City Council unanimously adopts an ordinance that allows data centers only by conditional use permit",
+   "summary": "The Talty City Council unanimously approved a data center regulation ordinance on September 15th, 2026. The ordinance amends the town's comprehensive zoning ordinance to add data centers as a use allowed by conditional use permit. The same town news page reports Flexential's plans for a 110 acre data center campus in the Talty area. Talty says it has no regulatory authority over that area, and that an ETJ release for it was filed with Kaufman County in February.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Talty City Council",
+    "type": "city"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Kaufman"
+    ],
+    "on_ercot": true,
+    "metro": "Dallas-Fort Worth-Arlington, TX"
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2026-09-15",
+     "kind": "passed",
+     "note": "Talty City Council unanimously approves the data center ordinance"
+    }
+   ],
+   "public_access": {
+    "room": "closed",
+    "how": "The ordinance is adopted. Any future data center inside town limits would need a conditional use permit, which goes before the council in public. The town posts news and ordinances on its website.",
+    "url": "https://www.taltytexas.com/page/article/68",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "The town page dates the data center news August 7th, 2026 and adds a September 16th addendum saying the ordinance passed last night, which gives September 15th. The Flexential site itself sits outside Talty's authority after the ETJ release. NBC DFW (July 29th, 2026) reports the Flexential purchase in Talty, Kaufman County.",
+   "claims": [
+    {
+     "text": "The town reports the data center ordinance was approved on September 15th.",
+     "verbatim_quote": "DATA CENTER REGULATION ORDINANCE APPROVED SEPTEMBER 15",
+     "source_url": "https://www.taltytexas.com/page/article/68",
+     "source_title": "Town of Talty, Data center news and Ordinance No. 2026-04",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0267-c1"
+    },
+    {
+     "text": "The council vote was unanimous.",
+     "verbatim_quote": "The anticipated ordinance on data centers within the City was unanimously approved by the city council last night.",
+     "source_url": "https://www.taltytexas.com/page/article/68",
+     "source_title": "Town of Talty, Data center news and Ordinance No. 2026-04",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0267-c2"
+    },
+    {
+     "text": "The ordinance adds data centers as a use allowed by conditional use permit.",
+     "verbatim_quote": "OF THE COMPREHENSIVE ZONING ORDINANCE TO ADD DATA CENTERS AS A PERMISSIBLE USE BY CONDITIONAL USE PERMIT;",
+     "source_url": "https://www.taltytexas.com/page/article/68",
+     "source_title": "Town of Talty, Data center news and Ordinance No. 2026-04",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0267-c3"
+    },
+    {
+     "text": "Flexential plans a 110 acre data center campus in the Talty area.",
+     "verbatim_quote": "Flexential has announced plans to build a new 110 acre data center campus in the Talty area.",
+     "source_url": "https://www.taltytexas.com/page/article/68",
+     "source_title": "Town of Talty, Data center news and Ordinance No. 2026-04",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0267-c4"
+    },
+    {
+     "text": "Talty says it has no regulatory authority over the Flexential site.",
+     "verbatim_quote": "Though next to its city limits, Talty has no regulatory authority over the area.",
+     "source_url": "https://www.taltytexas.com/page/article/68",
+     "source_title": "Town of Talty, Data center news and Ordinance No. 2026-04",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0267-c5"
+    },
+    {
+     "text": "An ETJ release for the site was filed with Kaufman County in February.",
+     "verbatim_quote": "This ETJ release was filed with Kaufman County in February.",
+     "source_url": "https://www.taltytexas.com/page/article/68",
+     "source_title": "Town of Talty, Data center news and Ordinance No. 2026-04",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0267-c6"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the Town of Talty's ordinance page. The council vote stands as adopted."
+    }
+   ],
+   "id": "tx-2026-0267",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Red Oak signs a city tax abatement with Alamo Mission LLC, the Google-linked owner of a data center campus",
+   "summary": "The City of Red Oak executed a tax abatement with Alamo Mission LLC on October 11th, 2025, according to the Texas Comptroller's abatement database. The agreement covers property in Red Oak Reinvestment Zone #9 and runs from January 1st, 2026 through December 31st, 2035. Citizen Portal reports that Alamo Mission LLC is a subsidiary linked to Google. Citizen Portal also reports the Red Oak Planning and Zoning Commission approved adding a commercial frontage parcel to the company's existing planned development campus for possible future expansion of a data center.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "City of Red Oak",
+    "type": "city"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Ellis"
+    ],
+    "on_ercot": true,
+    "metro": "Dallas-Fort Worth-Arlington, TX"
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2025-10-11",
+     "kind": "signed",
+     "note": "Red Oak executes the abatement with Alamo Mission LLC"
+    },
+    {
+     "date": "2026-01-01",
+     "kind": "effective",
+     "note": "The abatement takes effect"
+    },
+    {
+     "date": "2035-12-31",
+     "kind": "expires",
+     "note": "The abatement ends"
+    }
+   ],
+   "public_access": {
+    "room": "closed",
+    "how": "The agreement is signed. The Comptroller's abatement search tool posts the record for public review.",
+    "url": "https://comptroller.texas.gov/economy/development/search-tools/ch312/abatements-details.php?id=000022109",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "The Comptroller record names the owner, zone and dates but does not describe the project. The Google and data center link comes from Citizen Portal reporting on the Red Oak Planning and Zoning Commission. The Comptroller record shows 80 percent of real property and 100 percent of personal property abated each year, left out of the prose because the rendered figures were not quoted. The record also shows a submission date later than its modified date, worth a second look.",
+   "claims": [
+    {
+     "text": "The Comptroller's abatement record lists Alamo Mission LLC as the property owner on a Red Oak City abatement.",
+     "verbatim_quote": "Alamo Mission LLC",
+     "source_url": "https://comptroller.texas.gov/economy/development/search-tools/ch312/abatements-details.php?id=000022109",
+     "source_title": "Texas Comptroller, Chapter 312 abatement record 000022109, Red Oak City",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0268-c1"
+    },
+    {
+     "text": "The abated property sits in Red Oak Reinvestment Zone #9.",
+     "verbatim_quote": "Red Oak Reinvestment Zone #9",
+     "source_url": "https://comptroller.texas.gov/economy/development/search-tools/ch312/abatements-details.php?id=000022109",
+     "source_title": "Texas Comptroller, Chapter 312 abatement record 000022109, Red Oak City",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0268-c2"
+    },
+    {
+     "text": "The abatement was executed on October 11th, 2025.",
+     "verbatim_quote": "2025-10-11",
+     "source_url": "https://comptroller.texas.gov/economy/development/search-tools/ch312/abatements-details.php?id=000022109",
+     "source_title": "Texas Comptroller, Chapter 312 abatement record 000022109, Red Oak City",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0268-c3"
+    },
+    {
+     "text": "The abatement expires on December 31st, 2035.",
+     "verbatim_quote": "2035-12-31",
+     "source_url": "https://comptroller.texas.gov/economy/development/search-tools/ch312/abatements-details.php?id=000022109",
+     "source_title": "Texas Comptroller, Chapter 312 abatement record 000022109, Red Oak City",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0268-c4"
+    },
+    {
+     "text": "Citizen Portal describes Alamo Mission LLC as linked to Google.",
+     "verbatim_quote": "a subsidiary linked to Google",
+     "source_url": "https://cpo.soar.com/articles/7340494/Red-Oak/Ellis-County/Texas/Commission-OKs-zoning-change-to-fold-commercial-frontage-into-Google-datacenter-campus",
+     "source_title": "Citizen Portal, Commission OKs zoning change to fold commercial frontage into Google data center campus",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0268-c5"
+    },
+    {
+     "text": "Citizen Portal reports the campus parcel addition is for possible data center expansion.",
+     "verbatim_quote": "The Red Oak Planning & Zoning Commission on Dec. 8 approved a zoning amendment that will allow Alamo Mission LLC — a subsidiary linked to Google — to add a commercial frontage parcel to its existing planned development campus for possible future expansion of a data center.",
+     "source_url": "https://cpo.soar.com/articles/7340494/Red-Oak/Ellis-County/Texas/Commission-OKs-zoning-change-to-fold-commercial-frontage-into-Google-datacenter-campus",
+     "source_title": "Citizen Portal, Commission OKs zoning change to fold commercial frontage into Google data center campus",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0268-c6"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the Comptroller's Chapter 312 abatement record for Red Oak."
+    }
+   ],
+   "id": "tx-2026-0268",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "CyrusOne asks Jack County for a county tax abatement for a data center beside the Vistra power plant",
+   "summary": "CyrusOne has asked the Jack County Commissioners Court for a 10-year county tax abatement for a data center in southeastern Jack County. The site sits next to the existing Vistra power plant. CyrusOne says it cut the abated share from 30% to 15% after community feedback. The company says the project represents more than $600 million in new construction value. The Jacksboro Herald-Gazette reports commissioners agreed on June 8th, 2026 to reschedule the public hearing on a reinvestment zone and the abatement to July 27th, 2026.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Jack County Commissioners Court",
+    "type": "county"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Jack"
+    ],
+    "on_ercot": true,
+    "metro": null
+   },
+   "status": "pending",
+   "key_dates": [
+    {
+     "date": "2026-06-08",
+     "kind": "hearing",
+     "note": "Commissioners vote to reschedule the reinvestment zone and abatement hearing"
+    },
+    {
+     "date": "2026-07-27",
+     "kind": "hearing",
+     "note": "Rescheduled public hearing date"
+    }
+   ],
+   "public_access": {
+    "room": "open_meeting",
+    "how": "The Jack County Commissioners Court takes up the abatement in public meetings at the courthouse in Jacksboro. Residents can comment at those meetings.",
+    "url": "https://www.cyrusone.com/data-centers/north-america/jack-county-tx",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "CyrusOne's own page carries the request, the cut to 15% and the value. The Jacksboro Herald-Gazette carries the June 8th vote to reschedule. No final abatement vote was found. A third-party tracker says the court voted January 12th, 2026 to receive the agreement for C1 Jack I LLC, but the county minutes site could not be reached to confirm. The Wise County Messenger places the site near the Wise County line. A lawsuit over open meetings is reported by the Jacksboro paper.",
+   "claims": [
+    {
+     "text": "CyrusOne proposes a data center in southeastern Jack County next to the Vistra power plant.",
+     "verbatim_quote": "CyrusOne is proposing a data center project in southeastern Jack County, on land adjacent to the existing Vistra power plant.",
+     "source_url": "https://www.cyrusone.com/data-centers/north-america/jack-county-tx",
+     "source_title": "CyrusOne, Jack County TX data center page",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0269-c1"
+    },
+    {
+     "text": "CyrusOne requested a 10-year county tax abatement from the Jack County Commissioners Court.",
+     "verbatim_quote": "CyrusOne has requested a 10-year County tax abatement, which is being considered by the Jack County Commissioners Court.",
+     "source_url": "https://www.cyrusone.com/data-centers/north-america/jack-county-tx",
+     "source_title": "CyrusOne, Jack County TX data center page",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0269-c2"
+    },
+    {
+     "text": "CyrusOne cut the abated share from 30% to 15%.",
+     "verbatim_quote": "In response to community feedback, the abated portion was reduced from 30% to 15%,",
+     "source_url": "https://www.cyrusone.com/data-centers/north-america/jack-county-tx",
+     "source_title": "CyrusOne, Jack County TX data center page",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0269-c3"
+    },
+    {
+     "text": "CyrusOne says the project represents more than $600 million in new construction value.",
+     "verbatim_quote": "The project represents more than $600 million in new construction value that becomes tax base for Jack County,",
+     "source_url": "https://www.cyrusone.com/data-centers/north-america/jack-county-tx",
+     "source_title": "CyrusOne, Jack County TX data center page",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0269-c4"
+    },
+    {
+     "text": "Commissioners voted to reschedule the reinvestment zone hearing.",
+     "verbatim_quote": "Jack County commissioners voted to reschedule a public hearing to designate a reinvestment zone and consider a property tax abatement agreement with CyrusOne, operating locally as C1 Jack I. The court agreed Monday, June 8, to set a new date for 10 a.m. Monday, July 27,",
+     "source_url": "https://www.jacksboronewspapers.com/news/hearing-rescheduled-july",
+     "source_title": "Jacksboro Herald-Gazette, Hearing rescheduled to July",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0269-c5"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from CyrusOne's Jack County page and local reporting. No final abatement vote is on record."
+    }
+   ],
+   "id": "tx-2026-0269",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Denison City Council adopts an ordinance updating the zoning districts where data centers are allowed",
+   "summary": "The Denison City Council approved Ordinance No. 5448 at its May 18th, 2026 meeting after a public hearing. The ordinance amends Section 28.49 of the city zoning code to update the districts where a data center is permitted. It also creates a new telecommunications facility use category. Mayor Pro Tem Adams made the motion and Council Member Massey seconded it. KXII reported that the changes would prohibit data centers in certain districts.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Denison City Council",
+    "type": "city"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Grayson"
+    ],
+    "on_ercot": true,
+    "metro": "Sherman-Denison, TX"
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2026-05-18",
+     "kind": "decided",
+     "note": "Council holds a public hearing and approves the data center zoning ordinance"
+    }
+   ],
+   "public_access": {
+    "room": "closed",
+    "how": "The Denison City Council meets in public and posts agendas, packets and minutes on its CivicClerk portal. Residents can speak during public hearings on future zoning cases.",
+    "url": "https://denisontx.portal.civicclerk.com/",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "Agenda caption comes from the May 18th, 2026 agenda packet (CivicClerk file 4265). The approval and ordinance number come from the May 18th minutes as printed in the June 1st, 2026 agenda packet (CivicClerk file 4304) since the standalone minutes PDF has no text layer. The minutes note no dissent but give no tally, so no vote count is stated. The specific districts (light and heavy industrial with a conditional use permit) appear only in KTEN and Govly summaries that were not fetched as primary pages, so they are left out of the summary. Quotes in the caption use curly quote marks and an en dash as printed.",
+   "claims": [
+    {
+     "text": "The May 18th, 2026 agenda item called for an ordinance updating the districts where a data center is permitted.",
+     "verbatim_quote": "to update permitted districts for “Data Center” and to create a new use category for “Telecommunications Facil",
+     "source_url": "https://denisontx.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4265,plainText=true)",
+     "source_title": "City of Denison, May 18, 2026 City Council Meeting Agenda Packet, Item 5.B",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0270-c1"
+    },
+    {
+     "text": "The item amends Section 28.49 of the Denison zoning code.",
+     "verbatim_quote": "Receive a report, hold a discussion, conduct a public hearing and take action on an Ordinance amending Section 28.49 – U",
+     "source_url": "https://denisontx.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4304,plainText=true)",
+     "source_title": "City of Denison, June 1, 2026 City Council Agenda Packet, minutes of May 18, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0270-c2"
+    },
+    {
+     "text": "The council approved the ordinance as Ordinance No. 5448 on a motion by Mayor Pro Tem Adams and a second by Council Member Massey.",
+     "verbatim_quote": "On motion by Mayor Pro Tem Adams, seconded by Council Member Massey, the City Council approved Ordinance No. 5448,",
+     "source_url": "https://denisontx.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4304,plainText=true)",
+     "source_title": "City of Denison, June 1, 2026 City Council Agenda Packet, minutes of May 18, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0270-c3"
+    },
+    {
+     "text": "KXII reported that the changes would prohibit data centers in certain districts.",
+     "verbatim_quote": "If adopted, the zoning changes would prohibit data centers in certain districts.",
+     "source_url": "https://www.kxii.com/2026/05/19/residents-voice-concerns-over-proposed-data-center-zoning-changes-denison/",
+     "source_title": "KXII, Denison city council takes up data center zoning changes; public weighs in with mixed reaction",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0270-c4"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the Denison council agenda packets and the minutes that record the vote."
+    }
+   ],
+   "id": "tx-2026-0270",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Commerce Department's CHIPS office signs a letter of intent to fund Coherent's indium phosphide chip fab in Sherman",
+   "summary": "The CHIPS Program Office at the U.S. Department of Commerce announced on June 16th, 2026 that it signed a letter of intent with Coherent Corp. The letter offers up to $50 million in direct funding for the company's Indium Phosphide semiconductor manufacturing facility in Sherman. A statement in the release says indium phosphide photonics are essential for high speed data transmission within AI systems. The city of Sherman reported a groundbreaking on a $650 million expansion of the Sherman facility. The city says the plant will support 550 jobs at full production.",
+   "topic": "defense-and-federal",
+   "decider": {
+    "name": "U.S. Department of Commerce CHIPS Program Office",
+    "type": "federal"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Grayson"
+    ],
+    "on_ercot": true,
+    "metro": "Sherman-Denison, TX"
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2026-06-16",
+     "kind": "decided",
+     "note": "CHIPS Program Office announces the signed letter of intent for the Sherman facility"
+    }
+   ],
+   "public_access": {
+    "room": "closed",
+    "how": "The CHIPS Program Office posts funding announcements on the NIST news site. Sherman City Council meetings are public and agendas post on the city site.",
+    "url": "https://www.nist.gov/news-events/news/2026/06/department-commerces-chips-program-announces-letter-intent-coherent-50",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "A letter of intent is a preliminary step and a final CHIPS award was not confirmed in any fetched source. The NIST release gives no job count or total project cost. The $650 million and 550 jobs figures come from the City of Sherman news post dated June 16th, 2026 per the page. The AI quote is attributed in the release to Bill Frauenhofer, whose title was not captured. The Sherman post contains a double space after facility, kept as printed.",
+   "claims": [
+    {
+     "text": "The CHIPS Program Office announced a letter of intent to provide up to $50 million in direct funding to Coherent Corp.",
+     "verbatim_quote": "announced the signing of a letter of intent to provide up to $50 million in direct funding to Coherent Corp.",
+     "source_url": "https://www.nist.gov/news-events/news/2026/06/department-commerces-chips-program-announces-letter-intent-coherent-50",
+     "source_title": "NIST news release, CHIPS Program letter of intent with Coherent (June 16, 2026)",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0271-c1"
+    },
+    {
+     "text": "The funding would support Coherent's facility in Sherman.",
+     "verbatim_quote": "world-leading facility in Sherman, Texas, the first and largest high-volume 150mm (6-inch) Indium Phosphide (InP) semiconductor manufacturing facility.",
+     "source_url": "https://www.nist.gov/news-events/news/2026/06/department-commerces-chips-program-announces-letter-intent-coherent-50",
+     "source_title": "NIST news release, CHIPS Program letter of intent with Coherent (June 16, 2026)",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0271-c2"
+    },
+    {
+     "text": "A statement in the release ties indium phosphide photonics to data transmission in AI systems.",
+     "verbatim_quote": "Indium phosphide photonics are essential for enabling high speed data transmission within AI systems, telecommunications, and advanced networks",
+     "source_url": "https://www.nist.gov/news-events/news/2026/06/department-commerces-chips-program-announces-letter-intent-coherent-50",
+     "source_title": "NIST news release, CHIPS Program letter of intent with Coherent (June 16, 2026)",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0271-c3"
+    },
+    {
+     "text": "The city of Sherman reported a groundbreaking on a $650 million expansion at the Sherman facility.",
+     "verbatim_quote": "to break ground on a $650 million expansion at their Sherman facility",
+     "source_url": "https://www.ci.sherman.tx.us/CivicAlerts.aspx?AID=464",
+     "source_title": "City of Sherman, Sherman's Silicon Prairie adds $650m fab as Huang, Anderson, kick-off Coherent expansion",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0271-c4"
+    },
+    {
+     "text": "The city says the facility will support 550 jobs at full production.",
+     "verbatim_quote": "The facility  will quadruple wafer production and support 550 jobs at full production.",
+     "source_url": "https://www.ci.sherman.tx.us/CivicAlerts.aspx?AID=464",
+     "source_title": "City of Sherman, Sherman's Silicon Prairie adds $650m fab as Huang, Anderson, kick-off Coherent expansion",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0271-c5"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the NIST release and the City of Sherman's account of the Coherent letter of intent."
+    }
+   ],
+   "id": "tx-2026-0271",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Anderson County commissioners ask state officials to pause data center development and write statewide rules",
+   "summary": "The Anderson County Commissioners Court approved Resolution No. R-04-2026. It authorizes a letter and an attached citizen petition to state officials about data center development in unincorporated parts of the county. The resolution says Texas counties have limited legal authority over where data centers go and how they operate. The petition asks the state and its agencies to pause in-process data center development while state committees write rules. The county clerk filed the resolution for record on May 4th, 2026, and the Palestine Herald-Press reported the vote.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Anderson County Commissioners Court",
+    "type": "county"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Anderson"
+    ],
+    "on_ercot": true,
+    "metro": "Palestine, TX"
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2026-05-04",
+     "kind": "filed",
+     "note": "The resolution is filed for record with the Anderson County clerk"
+    }
+   ],
+   "public_access": {
+    "room": "open_meeting",
+    "how": "The Anderson County Commissioners Court meets in public in Palestine and posts its records on the county website. Residents can speak to the court about data center development at its regular meetings.",
+    "url": "https://www.andersoncountytx.gov/",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "The resolution PDF on the county site is a scan. Its approval line shows the year 2026 but the day and month are illegible. The clerk's file stamp reads May 4th, 2026, so the vote was likely on or just before that date. The Ground News page summarizes a Palestine Herald-Press story dated May 9th, 2026. No vote count appears in either source.",
+   "claims": [
+    {
+     "text": "Anderson County adopted the measure as Resolution No. R-04-2026.",
+     "verbatim_quote": "RESOLUTION NO. R-04-2026",
+     "source_url": "https://www.andersoncountytx.gov/upload/page/0121/docs/DATA CENTER RESOLUTION.pdf",
+     "source_title": "Anderson County, Data Center Resolution",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0272-c1"
+    },
+    {
+     "text": "The resolution authorizes sending a letter and a citizen petition to state officials.",
+     "verbatim_quote": "APPROVING AND AUTHORIZING THE TRANSMITTAL OF A LETTER AND ATTACHED CITIZEN PETITION TO STATE OFFICIALS REGARDING DATA CENTER DEVELOPMENT IN UNINCORPORATED AREAS OF THE COUNTY",
+     "source_url": "https://www.andersoncountytx.gov/upload/page/0121/docs/DATA CENTER RESOLUTION.pdf",
+     "source_title": "Anderson County, Data Center Resolution",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0272-c2"
+    },
+    {
+     "text": "The resolution says counties have limited authority over data center siting and operations.",
+     "verbatim_quote": "WHEREAS, under current Texas law, counties have limited statutory authority over the siting, permitting, and operational standards for large-scale industrial developments such as data centers in unincorporated areas",
+     "source_url": "https://www.andersoncountytx.gov/upload/page/0121/docs/DATA CENTER RESOLUTION.pdf",
+     "source_title": "Anderson County, Data Center Resolution",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0272-c3"
+    },
+    {
+     "text": "The attached petition asks the state and its agencies to pause in-process data center development.",
+     "verbatim_quote": "Therefore, Anderson County requests the State of Texas and all its agencies to \"pause\" all in-process development for new data centers while the state appointed committees define the regulations for this rapid expansion.",
+     "source_url": "https://www.andersoncountytx.gov/upload/page/0121/docs/DATA CENTER RESOLUTION.pdf",
+     "source_title": "Anderson County, Data Center Resolution",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0272-c4"
+    },
+    {
+     "text": "The Palestine Herald-Press reported that the commissioners court approved the resolution.",
+     "verbatim_quote": "The Anderson County Commissioners Court approved a resolution authorizing a letter from the court",
+     "source_url": "https://ground.news/article/commissioners-pass-resolution-seeking-regulation-of-data-centers",
+     "source_title": "Ground News, summary of Palestine Herald-Press report on commissioners passing a data center resolution",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0272-c5"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the resolution posted on Anderson County's site."
+    }
+   ],
+   "id": "tx-2026-0272",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "A federal deal with Japan funds a NextEra gas power hub in Anderson County that would also supply co-located data centers",
+   "summary": "Comstock Resources announced on March 23rd, 2026 that the Western Haynesville will host the Texas Natural Gas-Fired Power Generation Hub in Anderson County. The hub is planned for up to 5.2 gigawatts of gas-fired generation. It will be owned jointly by Japan and the United States and built and operated by NextEra. Comstock will supply the natural gas. On August 12th, 2026 NextEra said it signed definitive agreements with the U.S. Department of Commerce and the Government of Japan to fund up to 10 gigawatts of gas generation in Texas and Pennsylvania. The Center Square reports the Commerce Department says the output will include power for co-located data centers.",
+   "topic": "power-and-the-grid",
+   "decider": {
+    "name": "U.S. Department of Commerce",
+    "type": "federal"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Anderson"
+    ],
+    "on_ercot": true,
+    "metro": "Palestine, TX"
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2026-03-23",
+     "kind": "decided",
+     "note": "Comstock Resources names Anderson County as the hub site"
+    },
+    {
+     "date": "2026-08-12",
+     "kind": "signed",
+     "note": "NextEra signs definitive funding agreements with the Commerce Department and the Government of Japan"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "The funding deal was made between NextEra and the two governments. Residents can raise questions with the Anderson County Commissioners Court, which meets in public in Palestine.",
+    "url": "https://www.andersoncountytx.gov/",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "Only the Comstock release among the primary sources names Anderson County. The NextEra releases of March 19th and August 12th, 2026 speak of a Texas hub without naming the county. A Utility Dive photo caption also says NextEra will build a 5.2 GW hub in Anderson County. The data center link comes from The Center Square quoting the Commerce Department, and the commerce.gov fact sheet is not among the sources. NextEra's March 19th release says the President approved up to 10 GW of gas generation in Texas and Pennsylvania. The Comstock release says the investment was then still subject to definitive documents, which NextEra says were executed on August 12th.",
+   "claims": [
+    {
+     "text": "Comstock Resources says the Texas Natural Gas-Fired Power Generation Hub will be in Anderson County.",
+     "verbatim_quote": "host the recently announced Texas Natural Gas-Fired Power Generation Hub in Anderson County Texas.",
+     "source_url": "https://www.globenewswire.com/news-release/2026/03/23/3260339/0/en/COMSTOCK-RESOURCES-INC-ANNOUNCES-SELECTION-OF-WESTERN-HAYNESVILLE-SITE-TO-HOST-POWER-GENERATION-HUB.html",
+     "source_title": "Comstock Resources, Comstock Resources, Inc. announces selection of Western Haynesville site to host power generation hub",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0273-c1"
+    },
+    {
+     "text": "The hub is planned for up to 5.2 gigawatts of gas-fired generation.",
+     "verbatim_quote": "will have up to 5.2 GW of natural gas-fired generation",
+     "source_url": "https://www.globenewswire.com/news-release/2026/03/23/3260339/0/en/COMSTOCK-RESOURCES-INC-ANNOUNCES-SELECTION-OF-WESTERN-HAYNESVILLE-SITE-TO-HOST-POWER-GENERATION-HUB.html",
+     "source_title": "Comstock Resources, Comstock Resources, Inc. announces selection of Western Haynesville site to host power generation hub",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0273-c2"
+    },
+    {
+     "text": "Japan and the United States will own the hub jointly.",
+     "verbatim_quote": "The Texas Power Generation Hub will be owned jointly by Japan and the U.S. under the structure of the joint trade agreement and will be built and operated by NextEra,",
+     "source_url": "https://www.globenewswire.com/news-release/2026/03/23/3260339/0/en/COMSTOCK-RESOURCES-INC-ANNOUNCES-SELECTION-OF-WESTERN-HAYNESVILLE-SITE-TO-HOST-POWER-GENERATION-HUB.html",
+     "source_title": "Comstock Resources, Comstock Resources, Inc. announces selection of Western Haynesville site to host power generation hub",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0273-c3"
+    },
+    {
+     "text": "Comstock will supply the natural gas for the hub.",
+     "verbatim_quote": "Comstock will provide natural gas supply for the facility",
+     "source_url": "https://www.globenewswire.com/news-release/2026/03/23/3260339/0/en/COMSTOCK-RESOURCES-INC-ANNOUNCES-SELECTION-OF-WESTERN-HAYNESVILLE-SITE-TO-HOST-POWER-GENERATION-HUB.html",
+     "source_title": "Comstock Resources, Comstock Resources, Inc. announces selection of Western Haynesville site to host power generation hub",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0273-c4"
+    },
+    {
+     "text": "NextEra says it executed definitive agreements with the Commerce Department and Japan to fund up to 10 gigawatts of gas generation.",
+     "verbatim_quote": "NextEra Energy, Inc. (NYSE: NEE) today announced it has executed definitive agreements with the U.S. Department of Commerce and the Government of Japan to fund the development and operation of up to 10 gigawatts of natural gas-powered generation in Texas and Pennsylvania.",
+     "source_url": "https://www.investor.nexteraenergy.com/news-and-events/news-releases/2026/08-12-2026-211611676",
+     "source_title": "NextEra Energy, NextEra Energy, U.S. Department of Commerce and Government of Japan finalize commercial terms",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0273-c5"
+    },
+    {
+     "text": "The Center Square reports the hub will be built in rural Anderson County.",
+     "verbatim_quote": "A new $16 billion natural gas-fired power generation hub will soon be built in rural East Texas in Anderson County.",
+     "source_url": "https://www.aol.com/articles/16b-natural-gas-generation-hub-151900377.html",
+     "source_title": "The Center Square via AOL, New $16B natural gas generation hub being built in East Texas, data center to follow",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0273-c6"
+    },
+    {
+     "text": "The Center Square reports the Commerce Department says the hub will supply power to co-located data centers.",
+     "verbatim_quote": "supplying power to co-located data centers",
+     "source_url": "https://www.aol.com/articles/16b-natural-gas-generation-hub-151900377.html",
+     "source_title": "The Center Square via AOL, New $16B natural gas generation hub being built in East Texas, data center to follow",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0273-c7"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from NextEra's investor release on the terms finalized with Commerce and Japan."
+    }
+   ],
+   "id": "tx-2026-0273",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Polk County commissioners adopt a site impact permit for industrial loads of 1 megawatt or more, data processing centers included",
+   "summary": "The Polk County Commissioners Court adopted an Industrial High-Load Facility Site Impact Permit Policy on April 14th, 2026. The court voted to approve the policy effective immediately after a public hearing on it at the same meeting. The policy reaches facilities with electrical demand of 1 megawatt or more of connected load. Data processing centers are on its list of covered facility types.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Polk County Commissioners Court",
+    "type": "county"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Polk"
+    ],
+    "on_ercot": false,
+    "metro": null
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2026-04-14",
+     "kind": "hearing",
+     "note": "Public hearing on the proposed high-load site impact permit policy"
+    },
+    {
+     "date": "2026-04-14",
+     "kind": "decided",
+     "note": "Commissioners approve the policy effective immediately"
+    }
+   ],
+   "public_access": {
+    "room": "open_meeting",
+    "how": "The Polk County Commissioners Court meets in public in Livingston. Agendas, packets and minutes are posted on the county's CivicClerk portal.",
+    "url": "https://polkcotx.portal.civicclerk.com/",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "The April 14th, 2026 minutes (CivicClerk file 3284) carry the hearing item, the item 22A heading and the motion to approve effective immediately. The covered facility list and the 1 megawatt threshold come from the policy text in the April 14th agenda packet (file 3263), which is the proposed text the court adopted. The minutes text was checked string by string. The minutes also record a 5 to 0 vote but that line was not string checked, so the count is left out. The court separately approved a fee schedule, also left out.",
+   "claims": [
+    {
+     "text": "The April 14th, 2026 minutes record a public hearing on the proposed policy.",
+     "verbatim_quote": "1. OPEN PUBLIC HEARING TO RECEIVE PUBLIC COMMENT ON PROPOSED INDUSTRIAL HIGH-LOAD SITE IMPACT PERMIT POLICY AND FEE SCHEDULE.",
+     "source_url": "https://polkcotx.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3284,plainText=false)",
+     "source_title": "Polk County Commissioners Court, Minutes of the April 14, 2026 regular meeting",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0274-c1"
+    },
+    {
+     "text": "The court took up the high-load site impact permit policy as a regulation to adopt.",
+     "verbatim_quote": "A. INDUSTRIAL HIGH-LOAD FACILITY SITE IMPACT PERMIT POLICY.",
+     "source_url": "https://polkcotx.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3284,plainText=false)",
+     "source_title": "Polk County Commissioners Court, Minutes of the April 14, 2026 regular meeting",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0274-c2"
+    },
+    {
+     "text": "Commissioners moved and seconded to approve the policy effective immediately.",
+     "verbatim_quote": "MOTIONED BY MILT PURVIS, SECONDED BY JERRY CASSITY, APPROVE POLICY, EFFECTIVE IMMEDIATELY.",
+     "source_url": "https://polkcotx.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3284,plainText=false)",
+     "source_title": "Polk County Commissioners Court, Minutes of the April 14, 2026 regular meeting",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0274-c3"
+    },
+    {
+     "text": "The policy applies to facilities with electrical demand of 1 megawatt or more.",
+     "verbatim_quote": "Electrical demand equal to or exceeding 1 megawatt (MW) of connected load;",
+     "source_url": "https://polkcotx.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3263,plainText=false)",
+     "source_title": "Polk County Commissioners Court, April 14, 2026 agenda packet, Industrial High-Load Facility Site Impact Permit Policy",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0274-c4"
+    },
+    {
+     "text": "Data processing centers are listed among the facility types the policy covers.",
+     "verbatim_quote": "Data processing centers",
+     "source_url": "https://polkcotx.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3263,plainText=false)",
+     "source_title": "Polk County Commissioners Court, April 14, 2026 agenda packet, Industrial High-Load Facility Site Impact Permit Policy",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0274-c5"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the Polk County agenda packet that carries the permit policy and the minutes of the meeting."
+    }
+   ],
+   "id": "tx-2026-0274",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Polk County commissioners pass a resolution urging state leaders to give counties a stronger voice on data centers",
+   "summary": "The Polk County Commissioners Court approved a resolution regarding the establishment of additional data centers in Texas on March 24th, 2026. The minutes record a motion by Milt Purvis and a second by Guylene Robertson to approve it. KTRE reports the resolution aims to increase oversight of potential data center development. KTRE also reports it urges state leaders to give counties a stronger voice in data center decisions.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Polk County Commissioners Court",
+    "type": "county"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Polk"
+    ],
+    "on_ercot": false,
+    "metro": null
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2026-03-24",
+     "kind": "decided",
+     "note": "Commissioners approve the data center resolution"
+    }
+   ],
+   "public_access": {
+    "room": "closed",
+    "how": "The resolution is adopted. The Polk County Commissioners Court meets in public and posts agendas and minutes on its CivicClerk portal.",
+    "url": "https://polkcotx.portal.civicclerk.com/",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "The March 24th, 2026 minutes (CivicClerk file 3262) carry the item text and the motion, both string checked. The resolution text itself is not in the published packet, so what it says rests on KTRE. The minutes also show a 5 to 0 vote but that line was not string checked, so the count is left out. KTRE's URL is dated March 25th but its story says the vote came Tuesday morning, which is March 24th.",
+   "claims": [
+    {
+     "text": "The court considered a resolution on the establishment of additional data centers in Texas.",
+     "verbatim_quote": "DISCUSS AND CONSIDER APPROVAL OF RESOLUTION OF THE POLK COUNTY COMMISSIONERS COURT REGARDING THE ESTABLISHMENT OF ADDITIONAL DATA CENTERS IN THE STATE OF TEXAS.",
+     "source_url": "https://polkcotx.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3262,plainText=false)",
+     "source_title": "Polk County Commissioners Court, Minutes of the March 24, 2026 regular meeting",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0275-c1"
+    },
+    {
+     "text": "Commissioners moved and seconded to approve the resolution.",
+     "verbatim_quote": "MOTIONED BY MILT PURVIS, SECONDED BY GUYLENE ROBERTSON, TO APPROVE.",
+     "source_url": "https://polkcotx.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3262,plainText=false)",
+     "source_title": "Polk County Commissioners Court, Minutes of the March 24, 2026 regular meeting",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0275-c2"
+    },
+    {
+     "text": "KTRE reports the resolution aims to increase oversight of potential data center development.",
+     "verbatim_quote": "aimed at increasing oversight of potential data center development,",
+     "source_url": "https://www.ktre.com/2026/03/25/polk-county-seeks-stronger-oversight-prospective-data-centers-amid-water-concerns/",
+     "source_title": "KTRE, Polk County seeks stronger oversight of prospective data centers amid water concerns",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0275-c3"
+    },
+    {
+     "text": "KTRE reports the resolution urges state leaders to give counties a stronger voice.",
+     "verbatim_quote": "It also urges state leaders to give counties a stronger voice in data center development decisions.",
+     "source_url": "https://www.ktre.com/2026/03/25/polk-county-seeks-stronger-oversight-prospective-data-centers-amid-water-concerns/",
+     "source_title": "KTRE, Polk County seeks stronger oversight of prospective data centers amid water concerns",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0275-c4"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the Polk County minutes. The resolution text itself is not in the published packet."
+    }
+   ],
+   "id": "tx-2026-0275",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Lamar University opens Blackboard's AVA AI feedback tools to its faculty for a trial through June 2026",
+   "summary": "Lamar University gave its faculty access to AVA on September 30th, 2025. AVA is Blackboard's suite of AI tools for teaching work. The trial offered two feedback tools called Summarize Feedback and Rewrite Feedback. The university's teaching support blog says AVA would be available through June 30th, 2026 so the school could gather faculty input. Lamar University is in Beaumont.",
+   "topic": "health-and-education",
+   "decider": {
+    "name": "Lamar University",
+    "type": "state-agency"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Jefferson"
+    ],
+    "on_ercot": false,
+    "metro": "Beaumont-Port Arthur, TX"
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2025-09-30",
+     "kind": "decided",
+     "note": "Lamar faculty get access to AVA"
+    },
+    {
+     "date": "2026-06-30",
+     "kind": "expires",
+     "note": "End of the stated AVA availability window"
+    }
+   ],
+   "public_access": {
+    "room": "closed",
+    "how": "The trial window has ended. Lamar University's teaching support blog posts updates on AI tools for faculty.",
+    "url": "https://www.lamar.edu/lu-online/instructional-support/blog/2025/09/new-ai-teaching-assistant-now-available-meet-ava.html",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "Single primary source, a dated post by Timothy Smith on Lamar University's own instructional support blog. Lamar is a public university in the Texas State University System, so decider type is set to state-agency. The page footer shows a December 1st, 2026 publish date that conflicts with the September 30th, 2025 byline and URL path. The byline date is used. The source doesn't say whether Lamar kept AVA after June 30th, 2026.",
+   "claims": [
+    {
+     "text": "Lamar University announced its faculty could test AVA.",
+     "verbatim_quote": "We're excited to announce that Lamar University faculty can now test AVA (AI Virtual Assistant),",
+     "source_url": "https://www.lamar.edu/lu-online/instructional-support/blog/2025/09/new-ai-teaching-assistant-now-available-meet-ava.html",
+     "source_title": "Lamar University, New AI Teaching Assistant Now Available. Meet AVA",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0276-c1"
+    },
+    {
+     "text": "AVA is Blackboard's suite of AI tools for teaching work.",
+     "verbatim_quote": "Blackboard's newest suite of AI-powered tools designed to support your teaching workflow.",
+     "source_url": "https://www.lamar.edu/lu-online/instructional-support/blog/2025/09/new-ai-teaching-assistant-now-available-meet-ava.html",
+     "source_title": "Lamar University, New AI Teaching Assistant Now Available. Meet AVA",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0276-c2"
+    },
+    {
+     "text": "The trial offered the Summarize Feedback and Rewrite Feedback tools.",
+     "verbatim_quote": "and communicate with students: Summarize Feedback and Rewrite Feedback.",
+     "source_url": "https://www.lamar.edu/lu-online/instructional-support/blog/2025/09/new-ai-teaching-assistant-now-available-meet-ava.html",
+     "source_title": "Lamar University, New AI Teaching Assistant Now Available. Meet AVA",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0276-c3"
+    },
+    {
+     "text": "The university set AVA's availability through June 30th, 2026.",
+     "verbatim_quote": "AVA will be available through June 30, 2026, giving us plenty of time to gather faculty insights",
+     "source_url": "https://www.lamar.edu/lu-online/instructional-support/blog/2025/09/new-ai-teaching-assistant-now-available-meet-ava.html",
+     "source_title": "Lamar University, New AI Teaching Assistant Now Available. Meet AVA",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0276-c4"
+    },
+    {
+     "text": "The university's page lists its address in Beaumont.",
+     "verbatim_quote": "Beaumont, Texas 77710",
+     "source_url": "https://www.lamar.edu/lu-online/instructional-support/blog/2025/09/new-ai-teaching-assistant-now-available-meet-ava.html",
+     "source_title": "Lamar University, New AI Teaching Assistant Now Available. Meet AVA",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0276-c5"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from Lamar University's teaching support post announcing AVA for faculty."
+    }
+   ],
+   "id": "tx-2026-0276",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Milam County commissioners approve a tax abatement for a Riot Rockdale data center at the Riot Rockdale Reinvestment Zone",
+   "summary": "The Milam County Commissioners Court took up a tax abatement agreement with Riot Rockdale LLC at its February 9th, 2026 meeting. The posted agenda listed action on the agreement for a data center proposal at the Riot Rockdale Reinvestment Zone. KXXV reports the court voted almost unanimously to give the company a 75% abatement for 10 years. KXXV also reports Riot Rockdale will pay 25% of its property taxes starting in 2028.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Milam County Commissioners Court",
+    "type": "county"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Milam"
+    ],
+    "on_ercot": true,
+    "metro": null
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2026-02-09",
+     "kind": "ordered",
+     "note": "Commissioners take up the Riot Rockdale abatement agreement"
+    }
+   ],
+   "public_access": {
+    "room": "closed",
+    "how": "The Milam County Commissioners Court meets in public in Cameron. Agendas and minutes are posted on its BoardBook page.",
+    "url": "https://meetings.boardbook.org/Public/Organization/3085",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "The BoardBook page for the February 9th, 2026 meeting is titled minutes but shows only the agenda, with no vote recorded. The vote outcome and terms come from KXXV, published February 10th, 2026, which says the vote came this week. KXXV quotes were returned by the fetch tool in two consecutive pieces each and joined with a single space. KXXV also says Commissioner Wesley Payne cast the only no vote, which is left out because no exact quote of it was captured.",
+   "claims": [
+    {
+     "text": "The Milam County Commissioners Court agenda for February 9th, 2026 listed action on a tax abatement agreement with Riot Rockdale LLC.",
+     "verbatim_quote": "Discuss and take action on a Tax Abatement Agreement between Milam County, Texas and Riot Rockdale, LLC,",
+     "source_url": "https://meetings.boardbook.org/Public/Minutes/3085?meeting=726855",
+     "source_title": "Commissioners Court of Milam County, Texas, February 9, 2026 meeting",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0277-c1"
+    },
+    {
+     "text": "The agreement covers a data center proposal at the Riot Rockdale Reinvestment Zone.",
+     "verbatim_quote": "on a data center proposal located at the Riot Rockdale Reinvestment Zone.",
+     "source_url": "https://meetings.boardbook.org/Public/Minutes/3085?meeting=726855",
+     "source_title": "Commissioners Court of Milam County, Texas, February 9, 2026 meeting",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0277-c2"
+    },
+    {
+     "text": "KXXV reports the court voted almost unanimously for a 75% abatement over 10 years.",
+     "verbatim_quote": "The commissioners voted almost unanimously to give the company a 75% tax abatement for 10 years, meaning Riot Rockdale will pay only 25% of their property taxes starting in 2028.",
+     "source_url": "https://www.kxxv.com/news/local-news/in-your-neighborhood/milam-county/paving-the-way-for-progress-milam-county-approves-tax-abatement-for-new-data-center",
+     "source_title": "KXXV, Paving the way for progress. Milam County approves tax abatement for new data center",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0277-c3"
+    },
+    {
+     "text": "KXXV reports the incentives were approved despite concerns from residents and one commissioner.",
+     "verbatim_quote": "Milam County commissioners voted this week to approve significant tax incentives for Riot Rockdale to build a new data center, despite concerns from residents and one commissioner about the steep discount.",
+     "source_url": "https://www.kxxv.com/news/local-news/in-your-neighborhood/milam-county/paving-the-way-for-progress-milam-county-approves-tax-abatement-for-new-data-center",
+     "source_title": "KXXV, Paving the way for progress. Milam County approves tax abatement for new data center",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0277-c4"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the Milam County meeting page and local reporting on the vote."
+    }
+   ],
+   "id": "tx-2026-0277",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Lacy Lakeview City Council approves a nonbinding agreement with Infrakey for a data center near Elm Mott",
+   "summary": "KXXV reports the Lacy Lakeview City Council voted 6 to 1 on December 9th, 2025 to approve a nonbinding memorandum of understanding with data center developer Infrakey. It reports the project sits in Elm Mott and has drawn strong opposition from area residents. A March 2026 city council packet states that the city has entered into an MOU with Infrakey Capital to develop a data center.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Lacy Lakeview City Council",
+    "type": "city"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "McLennan"
+    ],
+    "on_ercot": true,
+    "metro": "Waco, TX"
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2025-12-09",
+     "kind": "decided",
+     "note": "Council approves the memorandum of understanding with Infrakey"
+    }
+   ],
+   "public_access": {
+    "room": "open_meeting",
+    "how": "The Lacy Lakeview City Council meets in public and posts agendas and packets on the city website. Residents can speak during public comment.",
+    "url": "https://www.lacylakeview.org/citycouncil/meeting/city-council-meeting-151",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "The primary claim is a slide in the city's own March 24th, 2026 council packet, prepared by Energy Systems Group for a sewer mining item tied to data center water. The December 9th, 2025 vote and 6 to 1 count come from KXXV, with KWBU reporting the same vote. The December 9th, 2025 agenda and minutes were not reached on the city site. The Texas Tribune reported in May 2026 that Waco had not agreed to the wastewater arrangement and McLennan County had taken no vote.",
+   "claims": [
+    {
+     "text": "A Lacy Lakeview city council packet states the city has entered into an MOU with Infrakey Capital to develop a data center.",
+     "verbatim_quote": "Lacy Lakeview has entered into an MOU with Infrakey Capital to develop a data center.",
+     "source_url": "https://www.lacylakeview.org/media/7596",
+     "source_title": "City of Lacy Lakeview, City Council agenda packet, March 24, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0278-c1"
+    },
+    {
+     "text": "KXXV reports the council voted 6 to 1 to approve the nonbinding memorandum of understanding with Infrakey.",
+     "verbatim_quote": "Lacy Lakeview's Council voted 6-1 Tuesday night to approve a non-binding memorandum of understanding with data center company InfraKey, moving forward with a controversial project in Elm Mott that has drawn strong opposition from area residents.",
+     "source_url": "https://www.kxxv.com/news/local-news/in-your-neighborhood/we-dont-want-this-lacy-lakeview-approves-data-center-agreement-despite-neighbors-opposition",
+     "source_title": "KXXV, We don't want this. Lacy Lakeview approves data center agreement despite neighbors' opposition",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0278-c2"
+    },
+    {
+     "text": "KWBU reports the same vote on a nonbinding agreement with Infrakey.",
+     "verbatim_quote": "Lacy Lakeview City Council members Tuesday voted 6-1 for a nonbinding agreement with data center developer Infrakey",
+     "source_url": "https://www.kwbu.org/news/2025-12-11/tensions-high-with-neighbors-city-of-waco-as-lacy-lakeview-moves-data-center-deal-along",
+     "source_title": "KWBU, Tensions high with neighbors, city of Waco as Lacy Lakeview moves data center deal along",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0278-c3"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the Lacy Lakeview council packet and local reporting on the December vote."
+    }
+   ],
+   "id": "tx-2026-0278",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Leon County commissioners reject a Crusoe Technologies application for a data center tax abatement and reinvestment zone",
+   "summary": "The Leon County Commissioners Court voted on July 13th, 2026 to reject an application by Crusoe Technologies LLC for a tax abatement and designation of a reinvestment zone. The court's minutes say the motion rejected the application as submitted. KXXV reports the application was for a data center and that Crusoe will submit a new application. At the same meeting the court took up a draft of new guidelines and criteria for tax abatements.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Leon County Commissioners Court",
+    "type": "county"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Leon"
+    ],
+    "on_ercot": true,
+    "metro": null
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2026-07-13",
+     "kind": "decided",
+     "note": "Commissioners reject the Crusoe application as submitted"
+    }
+   ],
+   "public_access": {
+    "room": "open_meeting",
+    "how": "The Leon County Commissioners Court meets in public and posts agendas and minutes on the county website. Residents can sign up to speak during public comment.",
+    "url": "https://www.co.leon.tx.us/page/leon.Comm.Agenda.Minutes",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "The county minutes for July 13th, 2026 carry the motion and the guidelines vote. The data center purpose and the reapplication come from KXXV. Minutes quotes were returned in pieces by the fetch tool, so only single unbroken pieces are quoted. No later county action on a refiled Crusoe application was found in the August 10th, 2026 minutes. Several later agenda PDFs had no readable text.",
+   "claims": [
+    {
+     "text": "The court's July 13th, 2026 minutes list an item on the Crusoe Technologies application for a tax abatement.",
+     "verbatim_quote": "6. DISCUSS AND POSSIBLY TAKE ACTION ON APPLICATION BY CRUSOE TECHNOLOGIES, LLC, FOR A TAX ABATEMENT",
+     "source_url": "https://www.co.leon.tx.us/upload/page/4931/docs/AgendaMinutes/Minutes%202026/JULY%2013%202026%20930%20AM%20COMMISSIONERS%20COURT.pdf",
+     "source_title": "Leon County Commissioners Court, Minutes, July 13, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0279-c1"
+    },
+    {
+     "text": "The court moved to reject the application.",
+     "verbatim_quote": "Presentation, and discussion. Commissioner Workman made a motion, seconded by Commissioner Foley to reject the application",
+     "source_url": "https://www.co.leon.tx.us/upload/page/4931/docs/AgendaMinutes/Minutes%202026/JULY%2013%202026%20930%20AM%20COMMISSIONERS%20COURT.pdf",
+     "source_title": "Leon County Commissioners Court, Minutes, July 13, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0279-c2"
+    },
+    {
+     "text": "The court also took up new guidelines and criteria for tax abatements.",
+     "verbatim_quote": "Commissioner Workman presented his draft of the new guidelines and criteria.",
+     "source_url": "https://www.co.leon.tx.us/upload/page/4931/docs/AgendaMinutes/Minutes%202026/JULY%2013%202026%20930%20AM%20COMMISSIONERS%20COURT.pdf",
+     "source_title": "Leon County Commissioners Court, Minutes, July 13, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0279-c3"
+    },
+    {
+     "text": "KXXV reports the abatement agreement was for a data center planned to cost $34 billion.",
+     "verbatim_quote": "The focus of the meeting was a tax abatement agreement with Crusoe Technologies, LLC for the $34 billion data center,",
+     "source_url": "https://www.kxxv.com/news/local-news/data-centers-controversy/leon-county-commissioners-reject-initial-tax-break-application-for-crusoe-technologies-data-center",
+     "source_title": "KXXV, Leon County commissioners reject initial tax break application for Crusoe Technologies data center",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0279-c4"
+    },
+    {
+     "text": "KXXV reports Crusoe will reapply.",
+     "verbatim_quote": "Crusoe Technologies will now submit a new application and reapply.",
+     "source_url": "https://www.kxxv.com/news/local-news/data-centers-controversy/leon-county-commissioners-reject-initial-tax-break-application-for-crusoe-technologies-data-center",
+     "source_title": "KXXV, Leon County commissioners reject initial tax break application for Crusoe Technologies data center",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0279-c5"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the Leon County minutes recording the motion to reject the application."
+    }
+   ],
+   "id": "tx-2026-0279",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Comptroller recommends approval of a JETI school tax limit for a Blue Energy gas plant in Bloomington ISD as Blue Energy partners with Crusoe on an AI campus",
+   "summary": "The Texas Comptroller recommended approval of a JETI application from Brother 1 LLC in a letter dated October 12th, 2026. The project is a natural gas-fired combined cycle plant of a nominal 1,100 MW in Bloomington ISD in Victoria County. Brother 1 LLC is a wholly owned subsidiary of Blue Energy Global Inc. Blue Energy has a partnership with Crusoe to develop a nuclear-powered AI data center campus at the Port of Victoria. Crusoe says Blue Energy would supply power to that campus as early as 2028 before a shift to expected nuclear generation by 2031.",
+   "topic": "power-and-the-grid",
+   "decider": {
+    "name": "Texas Comptroller of Public Accounts",
+    "type": "state-agency"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Victoria"
+    ],
+    "on_ercot": true,
+    "metro": "Victoria, TX"
+   },
+   "status": "pending",
+   "key_dates": [
+    {
+     "date": "2025-10-30",
+     "kind": "filed",
+     "note": "Blue Energy and Crusoe announce the Port of Victoria data center partnership"
+    },
+    {
+     "date": "2026-10-12",
+     "kind": "decided",
+     "note": "Comptroller letter recommends approval of the application"
+    }
+   ],
+   "public_access": {
+    "room": "open_meeting",
+    "how": "The Comptroller posts every filing for application J0043 on its JETI page. Any final agreement goes before the Bloomington ISD board of trustees in a public meeting.",
+    "url": "https://comptroller.texas.gov/economy/development/prop-tax/jeti/application-details.php?id=J0043",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "The Comptroller JETI page lists the applicant as Brother 1 LLC with status Application Phase and a Recommendation Packet posted October 13th, 2026. The packet letter is dated October 12th, 2026, and names Victoria as the county and Edna Lane, Victoria, TX 77951 as the site. Supplement file names on the Comptroller page read blueenergyccgt. The Crusoe release says the Crusoe campus itself sits in Calhoun County, so only Victoria is tagged here for the gas plant. Governor approval and a Bloomington ISD board vote were not found and may still be ahead. Oil and Gas Watch also reported the June 23rd application. The Comptroller packet uses curly quotes in some passages, so quotes were chosen to avoid them.",
+   "claims": [
+    {
+     "text": "The Comptroller found the eligibility requirements met and recommended approval of the application.",
+     "verbatim_quote": "the Texas Comptroller has determined that the eligibility requirements have been satisfied and recommends approval",
+     "source_url": "https://assets.comptroller.texas.gov/open-data/jeti/J0043/J0043-brother1-bloomington-rec.pdf",
+     "source_title": "Texas Comptroller, J0043 Brother 1 LLC Bloomington ISD Recommendation Packet",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0280-c1"
+    },
+    {
+     "text": "The project is a natural gas-fired combined cycle plant of a nominal 1,100 MW.",
+     "verbatim_quote": "a nominal 1,100 MW natural gas-fired combined cycle generating facility",
+     "source_url": "https://assets.comptroller.texas.gov/open-data/jeti/J0043/J0043-brother1-bloomington-rec.pdf",
+     "source_title": "Texas Comptroller, J0043 Brother 1 LLC Bloomington ISD Recommendation Packet",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0280-c2"
+    },
+    {
+     "text": "The application summary places the project in Bloomington ISD in Victoria County.",
+     "verbatim_quote": "School District Bloomington ISD County Victoria Population in County 91,319",
+     "source_url": "https://assets.comptroller.texas.gov/open-data/jeti/J0043/J0043-brother1-bloomington-rec.pdf",
+     "source_title": "Texas Comptroller, J0043 Brother 1 LLC Bloomington ISD Recommendation Packet",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0280-c3"
+    },
+    {
+     "text": "The applicant is a subsidiary of Blue Energy Global Inc.",
+     "verbatim_quote": "Brother 1 LLC and Sister 1 LLC are each a wholly owned subsidiary of Blue Energy Global Inc.",
+     "source_url": "https://assets.comptroller.texas.gov/open-data/jeti/J0043/J0043-brother1-bloomington-rec.pdf",
+     "source_title": "Texas Comptroller, J0043 Brother 1 LLC Bloomington ISD Recommendation Packet",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0280-c4"
+    },
+    {
+     "text": "Blue Energy and Crusoe announced a partnership on a nuclear-powered data center campus at the Port of Victoria.",
+     "verbatim_quote": "Blue Energy and Crusoe today announced a strategic partnership to develop a nuclear-powered data center campus located in the Port of Victoria, Texas.",
+     "source_url": "https://crusoe.ai/resources/newsroom/blue-energy-and-crusoe-partner-to-develop-nuclear-powered-ai-data-center",
+     "source_title": "Crusoe, Blue Energy and Crusoe partner to develop advanced nuclear-powered AI data center project in Port of Victoria Texas",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0280-c5"
+    },
+    {
+     "text": "Crusoe says Blue Energy power would reach the AI campus first and shift to nuclear generation later.",
+     "verbatim_quote": "supplying power to a Crusoe-developed AI factory campus as early as 2028, transitioning to expected nuclear generation by 2031.",
+     "source_url": "https://crusoe.ai/resources/newsroom/blue-energy-and-crusoe-partner-to-develop-nuclear-powered-ai-data-center",
+     "source_title": "Crusoe, Blue Energy and Crusoe partner to develop advanced nuclear-powered AI data center project in Port of Victoria Texas",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0280-c6"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the Comptroller's recommendation packet and Crusoe's account of the Victoria partnership. No school board vote is on record yet."
+    }
+   ],
+   "id": "tx-2026-0280",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Texas A&M University-Kingsville forms an Artificial Intelligence Academic Council to guide its response to generative AI",
+   "summary": "Texas A&M University-Kingsville Provost James M. Palmer announced an Artificial Intelligence Academic Council on March 22nd, 2024. The council gives strategic guidance in response to the shift that generative AI brings to education.",
+   "topic": "health-and-education",
+   "decider": {
+    "name": "Texas A&M University-Kingsville",
+    "type": "state-agency"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Kleberg"
+    ],
+    "on_ercot": true,
+    "metro": "Kingsville, TX"
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2024-03-22",
+     "kind": "decided",
+     "note": "Provost announces the Artificial Intelligence Academic Council"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "The council lists its work and resources on the university website. Residents can reach the university through that site.",
+    "url": "https://www.tamuk.edu/aiacademiccouncil/aboutus/index.html",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "Weaker item. It dates from March 2024, inside the allowed window but older than preferred. Only the university's own council page supports it. A separate TAMUK page offers TAMUS AI Chat to faculty, staff and students but gives no adoption date, so it is not claimed. Drop this item if 2024 items are not wanted.",
+   "claims": [
+    {
+     "text": "The provost announced the council on March 22nd, 2024.",
+     "verbatim_quote": "On March 22, 2024, Provost and Senior Vice President for Academic Affairs, James M. Palmer, announced the formation of the Artificial Intelligence Academic Council at the Title V High Impact Practices in Higher Education 2024 Conference.",
+     "source_url": "https://www.tamuk.edu/aiacademiccouncil/aboutus/index.html",
+     "source_title": "Texas A&M University-Kingsville, Artificial Intelligence Academic Council, About Us",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0281-c1"
+    },
+    {
+     "text": "The council guides the university's response to generative AI.",
+     "verbatim_quote": "This council will provide strategic guidance in response to the nationwide education transformation by Generative AI",
+     "source_url": "https://www.tamuk.edu/aiacademiccouncil/aboutus/index.html",
+     "source_title": "Texas A&M University-Kingsville, Artificial Intelligence Academic Council, About Us",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0281-c2"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the Texas A&M University-Kingsville council page."
+    }
+   ],
+   "id": "tx-2026-0281",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Omnilert picks Uvalde CISD as the first recipient of its Safe Haven grant for AI gun detection on school cameras",
+   "summary": "Omnilert announced on July 22nd, 2025 that Uvalde Consolidated Independent School District is the first recipient of its Safe Haven Grant Program. The grant gives the district a three-year deployment of Omnilert's visual AI gun detection platform across all of its schools. Superintendent Ashley Chohlis said the district would be unable to bring the technology into its schools without the grant. A district technology report posted to the board's BoardBook site says the department added 84 new cameras for a total of 726. The same report says the Omnilert system is in final optimization.",
+   "topic": "health-and-education",
+   "decider": {
+    "name": "Uvalde Consolidated Independent School District",
+    "type": "school-district"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Uvalde"
+    ],
+    "on_ercot": true,
+    "metro": "Uvalde, TX"
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2025-07-22",
+     "kind": "decided",
+     "note": "Omnilert names Uvalde CISD the first Safe Haven grant recipient"
+    }
+   ],
+   "public_access": {
+    "room": "open_meeting",
+    "how": "The Uvalde CISD board and its School Safety and Security Committee meet in public. Agendas and meeting documents are posted on BoardBook.",
+    "url": "https://meetings.boardbook.org/Public/Organization/1047",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "The Omnilert release on its own site carries the grant and the superintendent quote. The district technology report on BoardBook (org 1047 is Uvalde CISD per the BoardBook organization page) confirms deployment but carries no date. No board vote accepting the grant was found. The three-year quote keeps the curly apostrophe the fetched page returned, so check that one character. Topic could also sit under surveillance-and-policing.",
+   "claims": [
+    {
+     "text": "Uvalde CISD is the first recipient of Omnilert's Safe Haven grant.",
+     "verbatim_quote": "The Uvalde Consolidated Independent School District (CISD) has been selected as the first recipient of the grant",
+     "source_url": "https://www.omnilert.com/blog/uvalde-schools-to-receive-ai-gun-detection-system",
+     "source_title": "Omnilert, Uvalde Schools to Receive AI Gun Detection System",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0282-c1"
+    },
+    {
+     "text": "The grant covers a three-year deployment of Omnilert's visual AI gun detection across all district schools.",
+     "verbatim_quote": "a three-year deployment of Omnilert’s visual AI gun detection platform across all of its schools",
+     "source_url": "https://www.omnilert.com/blog/uvalde-schools-to-receive-ai-gun-detection-system",
+     "source_title": "Omnilert, Uvalde Schools to Receive AI Gun Detection System",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0282-c2"
+    },
+    {
+     "text": "The superintendent said the district couldn't bring in the technology without the grant.",
+     "verbatim_quote": "Without the grant program, we would be unable to bring this life-saving technology into our schools",
+     "source_url": "https://www.omnilert.com/blog/uvalde-schools-to-receive-ai-gun-detection-system",
+     "source_title": "Omnilert, Uvalde Schools to Receive AI Gun Detection System",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0282-c3"
+    },
+    {
+     "text": "A district technology report names the Omnilert AI gun detection system as a key part of its safety strategy.",
+     "verbatim_quote": "A key part of our safety strategy is the Omnilert AI visual gun detection system.",
+     "source_url": "https://meetings.boardbook.org/Documents/DownloadPDF/f354065a-4d1f-4420-8923-b5a0bf6dd856?org=1047",
+     "source_title": "Uvalde CISD BoardBook, Camera Expansion and Omnilert AI Deployment Report",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0282-c4"
+    },
+    {
+     "text": "The district added 84 cameras for a total of 726 active surveillance cameras.",
+     "verbatim_quote": "the Technology Department deployed 84 new cameras, bringing our total active surveillance cameras to 726.",
+     "source_url": "https://meetings.boardbook.org/Documents/DownloadPDF/f354065a-4d1f-4420-8923-b5a0bf6dd856?org=1047",
+     "source_title": "Uvalde CISD BoardBook, Camera Expansion and Omnilert AI Deployment Report",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0282-c5"
+    },
+    {
+     "text": "The report says the Omnilert system is in final optimization.",
+     "verbatim_quote": "The system is now in final optimization, with Omnilert technicians fine-tuning the servers and AI software",
+     "source_url": "https://meetings.boardbook.org/Documents/DownloadPDF/f354065a-4d1f-4420-8923-b5a0bf6dd856?org=1047",
+     "source_title": "Uvalde CISD BoardBook, Camera Expansion and Omnilert AI Deployment Report",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0282-c6"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from Omnilert's announcement and the Uvalde CISD board report on the deployment."
+    }
+   ],
+   "id": "tx-2026-0282",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Soluna registers Project Kati II with the state as an AI data center with about 112MW of critical IT load in Willacy County",
+   "summary": "A Soluna company registered Project Kati II with the Texas Department of Licensing and Regulation on October 7th, 2026. The state record lists the site in Willacy County and names Soluna KK Energy Service Co LLC as owner. It describes the facility as an AI data center with a critical IT load of about 112MW. The estimated cost is $471,800,000. Soluna has separately said its venture with Metrobloks would start with an AI and high-performance compute data center of 100+ MW.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Soluna Holdings",
+    "type": "company"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Willacy"
+    ],
+    "on_ercot": true,
+    "metro": "Raymondville, TX"
+   },
+   "status": "pending",
+   "key_dates": [
+    {
+     "date": "2026-10-07",
+     "kind": "filed",
+     "note": "Project Kati II is registered with TDLR as new construction"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "The registration is a state construction record with no public vote. Residents can read it on the TDLR project search and take questions to the Willacy County Commissioners Court.",
+    "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027003019",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "The TDLR TABS record carries the county, owner, cost, date and scope. The Business Wire release is Soluna's own and describes the Metrobloks memorandum of understanding for Project Kati 2, which DatacenterDynamics ties to this same filing. The release text carries no date line but its URL points to January 15th, 2026. Soluna broke ground on the first Project Kati site in 2025, a separate earlier step.",
+   "claims": [
+    {
+     "text": "The state record places the project in Willacy County.",
+     "verbatim_quote": "Willacy",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027003019",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2027003019",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0283-c1"
+    },
+    {
+     "text": "The owner on the record is a Soluna company.",
+     "verbatim_quote": "Soluna KK Energy Service Co LLC",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027003019",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2027003019",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0283-c2"
+    },
+    {
+     "text": "The scope of work describes an AI data center with about 112MW of critical IT load.",
+     "verbatim_quote": "THE MFE-A-Kati2 FACILITY IS A AI DATA CENTER WITH A ±112MW CRITICAL IT LOAD.",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027003019",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2027003019",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0283-c3"
+    },
+    {
+     "text": "The estimated cost is $471,800,000.",
+     "verbatim_quote": "$471,800,000",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027003019",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2027003019",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0283-c4"
+    },
+    {
+     "text": "The project was registered on October 7th, 2026.",
+     "verbatim_quote": "10/7/2026",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027003019",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2027003019",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0283-c5"
+    },
+    {
+     "text": "Soluna says the first phase of its Metrobloks venture would be an AI and high-performance compute data center of 100+ MW.",
+     "verbatim_quote": "The initial development will be a 100+ MW Critical IT (CIT) AI and high-performance compute (HPC) data center",
+     "source_url": "https://www.businesswire.com/news/home/20260115772680/en/Soluna-and-Metrobloks-to-Partner-to-Unlock-100-MW-of-AI-and-HPC-Capacity-at-Project-Kati-2",
+     "source_title": "Business Wire, Soluna and Metrobloks to Partner to Unlock 100 MW of AI and HPC Capacity at Project Kati 2",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0283-c6"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the state construction registrations for Project Kati II."
+    }
+   ],
+   "id": "tx-2026-0283",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "U.S. and Korea back Project Star, a $22.3 billion gas plant in Encinal built to power co-located AI data centers",
+   "summary": "The U.S. Department of Commerce and the government of the Republic of Korea named Project Star in Encinal as a strategic investment project. A Commerce fact sheet places the project in La Salle County with 6,472 MW of capacity at a cost of $22.3 billion. Related Companies and NextEra Energy will lead the project. The Commerce release describes a natural gas power facility dedicated to supplying power to co-located data centers. Dow Jones reported the selection on September 30th, 2026. A Fox TV report says Related Digital plans a 5GW data center on an adjacent site.",
+   "topic": "power-and-the-grid",
+   "decider": {
+    "name": "U.S. Department of Commerce",
+    "type": "federal"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "La Salle"
+    ],
+    "on_ercot": true,
+    "metro": null
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2026-09-30",
+     "kind": "decided",
+     "note": "Commerce and Korea announce Project Star as a strategic investment project"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "The selection came from the two national governments with no local hearing. Residents can follow later permits for the plant and the data center and take questions to the La Salle County Commissioners Court.",
+    "url": "https://www.commerce.gov/node/7318",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "The Commerce release and fact sheet carry no date on the page. The September 30th, 2026 date comes from the Dow Jones story on Morningstar. The 5GW data center figure is attributed by Fox to Related Digital and is not in the Commerce text. Encinal sits in La Salle County per the fact sheet.",
+   "claims": [
+    {
+     "text": "The Commerce fact sheet places Project Star in Encinal in La Salle County.",
+     "verbatim_quote": "Location: Encinal, La Salle County, Texas",
+     "source_url": "https://www.commerce.gov/node/7317",
+     "source_title": "U.S. Department of Commerce, fact sheet on Korea and United States strategic investment projects",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0284-c1"
+    },
+    {
+     "text": "The plant has 6,472 MW of capacity.",
+     "verbatim_quote": "Capacity: 6,472 MW",
+     "source_url": "https://www.commerce.gov/node/7317",
+     "source_title": "U.S. Department of Commerce, fact sheet on Korea and United States strategic investment projects",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0284-c2"
+    },
+    {
+     "text": "The project costs $22.3 billion.",
+     "verbatim_quote": "Cost: $22.3 billion",
+     "source_url": "https://www.commerce.gov/node/7317",
+     "source_title": "U.S. Department of Commerce, fact sheet on Korea and United States strategic investment projects",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0284-c3"
+    },
+    {
+     "text": "The fact sheet says the project will support AI data centers.",
+     "verbatim_quote": "will support the stable operation of AI data centers",
+     "source_url": "https://www.commerce.gov/node/7317",
+     "source_title": "U.S. Department of Commerce, fact sheet on Korea and United States strategic investment projects",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0284-c4"
+    },
+    {
+     "text": "Related Companies and NextEra Energy will lead the project.",
+     "verbatim_quote": "The project will be led by developer Related Companies and U.S. power company NextEra Energy.",
+     "source_url": "https://www.commerce.gov/node/7318",
+     "source_title": "U.S. Department of Commerce, Korea and the United States Announce Historic Strategic Investment Projects",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0284-c5"
+    },
+    {
+     "text": "The release describes a natural gas power facility in Encinal dedicated to powering co-located data centers.",
+     "verbatim_quote": "a $22.3 billion natural gas power facility (6,472 MW) in Encinal, Texas, dedicated to supplying power to co-located data centers",
+     "source_url": "https://www.commerce.gov/node/7318",
+     "source_title": "U.S. Department of Commerce, Korea and the United States Announce Historic Strategic Investment Projects",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0284-c6"
+    },
+    {
+     "text": "Dow Jones reported on September 30th, 2026 that Commerce and Korea selected NextEra Energy Resources.",
+     "verbatim_quote": "NextEra Energy Resources was selected by the Commerce Department and the South Korean government",
+     "source_url": "https://www.morningstar.com/news/dow-jones/202609309246/nextera-energy-unit-selected-to-work-on-22-billion-texas-energy-infrastructure-campus",
+     "source_title": "Morningstar, Dow Jones, NextEra Energy Unit Selected to Work on $22 Billion Texas Energy Infrastructure Campus",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0284-c7"
+    },
+    {
+     "text": "Fox reports Related Digital says the plant would power a 5GW data center on an adjacent site.",
+     "verbatim_quote": "the power plant will be used to power a 5GW data center on an adjacent site",
+     "source_url": "https://www.fox7austin.com/news/south-texas-get-22b-power-project-tied-data-center",
+     "source_title": "Fox 7 Austin, South Texas to get $22B power project tied to data center",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0284-c8"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the Commerce Department's announcement and fact sheet naming Project Star."
+    }
+   ],
+   "id": "tx-2026-0284",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Aligned Data Centers breaks ground on Project Caprock, a 540 MW data center campus in Hale County outside Abernathy",
+   "summary": "Aligned Data Centers announced on April 9th, 2026 that it broke ground on Project Caprock. The company describes a 540 MW campus on 313 acres in Hale County just outside Abernathy. Aligned says it is building and funding the dedicated electrical infrastructure for the site. It says its system recirculates the same water to protect the local Ogallala Aquifer. The company gives an anticipated service date of Q1 2027.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Aligned Data Centers",
+    "type": "company"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Hale"
+    ],
+    "on_ercot": false,
+    "metro": "Plainview, TX"
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2026-04-09",
+     "kind": "decided",
+     "note": "Aligned announces the groundbreaking on Project Caprock"
+    }
+   ],
+   "public_access": {
+    "room": "closed",
+    "how": "Construction is underway on private land. Residents can follow county business at Hale County Commissioners Court meetings and city business at Abernathy City Council meetings.",
+    "url": "https://aligneddc.com/press-release/aligned-breaks-ground-on-project-caprock/",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "All claims come from the company's own release. KTTZ's April 10th, 2026 newscast also reported the groundbreaking in Hale County. No Hale County abatement record was located. Grid status is uncertain because Plainview and much of Hale County are served by SPS in SPP. on_ercot is set true per the brief's default and needs a check.",
+   "claims": [
+    {
+     "text": "Aligned broke ground on a 540 MW data center campus of 313 acres in Hale County.",
+     "verbatim_quote": "a new 540 MW, 313-acre data center campus, located in Hale County just outside of Abernathy, Texas.",
+     "source_url": "https://aligneddc.com/press-release/aligned-breaks-ground-on-project-caprock/",
+     "source_title": "Aligned Data Centers, Aligned Data Centers Breaks Ground on Project Caprock",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0285-c1"
+    },
+    {
+     "text": "Aligned says it is building and funding the electrical infrastructure that will power the campus.",
+     "verbatim_quote": "building and funding the dedicated electrical infrastructure required to power its Caprock campus",
+     "source_url": "https://aligneddc.com/press-release/aligned-breaks-ground-on-project-caprock/",
+     "source_title": "Aligned Data Centers, Aligned Data Centers Breaks Ground on Project Caprock",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0285-c2"
+    },
+    {
+     "text": "The company says its system recirculates the same water, protecting the local Ogallala Aquifer.",
+     "verbatim_quote": "recirculates the same water, protecting the local Ogallala Aquifer",
+     "source_url": "https://aligneddc.com/press-release/aligned-breaks-ground-on-project-caprock/",
+     "source_title": "Aligned Data Centers, Aligned Data Centers Breaks Ground on Project Caprock",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0285-c3"
+    },
+    {
+     "text": "Aligned gives an anticipated service date of Q1 2027.",
+     "verbatim_quote": "with an anticipated service date of Q1 2027.",
+     "source_url": "https://aligneddc.com/press-release/aligned-breaks-ground-on-project-caprock/",
+     "source_title": "Aligned Data Centers, Aligned Data Centers Breaks Ground on Project Caprock",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0285-c4"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from Aligned Data Centers' groundbreaking release for Project Caprock."
+    }
+   ],
+   "id": "tx-2026-0285",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Google and Intersect announce construction of the Meitner Energy Center data center in Gray and Roberts counties",
+   "summary": "Google and Intersect announced on June 4th, 2026 that they are building the Meitner Energy Center in Gray and Roberts counties. The project pairs a new data center with more than a gigawatt of wind, solar and battery storage. Google says the data center will come online alongside dedicated clean power. A state construction registration lists a 1-story data center with associated central utility buildings.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Google and Intersect",
+    "type": "company"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Gray",
+     "Roberts"
+    ],
+    "on_ercot": false,
+    "metro": "Pampa, TX"
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2026-03-12",
+     "kind": "filed",
+     "note": "Project Pumpkin 1A registered with the Texas Department of Licensing and Regulation"
+    },
+    {
+     "date": "2026-06-04",
+     "kind": "decided",
+     "note": "Google and Intersect announce construction of the Meitner Energy Center"
+    }
+   ],
+   "public_access": {
+    "room": "closed",
+    "how": "Construction is underway. Residents can follow county business at Gray County Commissioners Court meetings, which are open to the public.",
+    "url": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2026014814",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "The announcement claims come from Intersect's and Google's own pages. The construction record is the TDLR TABS registration TABS2026014814. A second TDLR record, TABS2026011989, lists Project Pumpkin 2A at the same site. The Pampa News reported that Gray County commissioners approved an Intersect Power abatement for the Meitner Project on January 15th, 2024, but that article describes solar and hydrogen plans, so it is left out. Gray and Roberts are SPS territory, so on_ercot is false.",
+   "claims": [
+    {
+     "text": "Google and Intersect announced construction of the Meitner Energy Center in Gray and Roberts counties on June 4th, 2026.",
+     "verbatim_quote": "GRAY AND ROBERTS COUNTIES, Texas—June 4, 2026—Google and Intersect today announced construction of the Meitner Energy Center",
+     "source_url": "https://www.intersect.com/news/google-and-intersect-deepen-texas-roots-with-new-data-center-and-energy-investments-in-gray-and-roberts-counties",
+     "source_title": "Intersect, Google and Intersect Deepen Texas Roots with New Data Center and Energy Investments in Gray and Roberts Counties",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0286-c1"
+    },
+    {
+     "text": "The project pairs a data center with more than a gigawatt of wind, solar and battery storage.",
+     "verbatim_quote": "the project includes a data center co-located with more than a gigawatt of wind, solar, and battery storage systems",
+     "source_url": "https://www.intersect.com/news/google-and-intersect-deepen-texas-roots-with-new-data-center-and-energy-investments-in-gray-and-roberts-counties",
+     "source_title": "Intersect, Google and Intersect Deepen Texas Roots with New Data Center and Energy Investments in Gray and Roberts Counties",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0286-c2"
+    },
+    {
+     "text": "Google says the data center will come online alongside dedicated clean power.",
+     "verbatim_quote": "Co-location means the data center will come online alongside dedicated clean power",
+     "source_url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/meitner-energy-center/",
+     "source_title": "Google, The Keyword, Meitner Energy Center",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0286-c3"
+    },
+    {
+     "text": "A state construction registration lists a 1-story data center with associated central utility buildings.",
+     "verbatim_quote": "1-story data center with associated central utility buildings.",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2026014814",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026014814, Project Pumpkin 1A",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0286-c4"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from Google's and Intersect's announcements and the state construction registration."
+    }
+   ],
+   "id": "tx-2026-0286",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Intersect builds the Roman energy project with an air-cooled Google data center in Deaf Smith County north of Hereford",
+   "summary": "Intersect describes its Roman Clean Energy Project as wind, solar, firming natural gas and battery storage co-located with an air-cooled data center in Deaf Smith County. ABC7 Amarillo reports the development is known as Project Roman and will be operated by Google. On October 14th, 2026 Intersect and Google announced a $50 million community investment across Deaf Smith, Gray and Roberts counties.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Intersect",
+    "type": "company"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Deaf Smith"
+    ],
+    "on_ercot": false,
+    "metro": "Hereford, TX"
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2026-10-14",
+     "kind": "decided",
+     "note": "Intersect and Google announce a community investment fund for Deaf Smith, Gray and Roberts counties"
+    }
+   ],
+   "public_access": {
+    "room": "closed",
+    "how": "Construction is underway on private land. Residents can follow county business at Deaf Smith County Commissioners Court meetings, which are open to the public.",
+    "url": "https://www.intersect.com/portfolio/roman",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "Intersect's portfolio page carries the project description and status but no dates. The dated decision is the October 14th, 2026 community investment release. ABC7 Amarillo carries the Project Roman name, Google as operator and the location north of Hereford. ABC7 quotes the county judge on a county agreement with the companies but gives no vote date, so no county decision is claimed. Deaf Smith is SPS territory, so on_ercot is false.",
+   "claims": [
+    {
+     "text": "Intersect describes Roman as a wind, solar, firming natural gas and battery storage project.",
+     "verbatim_quote": "The Roman Clean Energy Project is a wind, solar, firming natural gas, and battery storage project",
+     "source_url": "https://www.intersect.com/portfolio/roman",
+     "source_title": "Intersect, Roman",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0287-c1"
+    },
+    {
+     "text": "The project is co-located with an air-cooled data center in Deaf Smith County.",
+     "verbatim_quote": "co-located with an air-cooled data center in Deaf Smith County, Texas.",
+     "source_url": "https://www.intersect.com/portfolio/roman",
+     "source_title": "Intersect, Roman",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0287-c2"
+    },
+    {
+     "text": "Intersect and Google committed $50 million in community investment across three counties.",
+     "verbatim_quote": "Intersect and Google have committed $50 million in long-term community investment",
+     "source_url": "https://www.intersect.com/news/50m-community-investment-announced-for-deaf-smith-roberts-and-gray-counties-in-texas",
+     "source_title": "Intersect, $50M Community Investment Announced for Deaf Smith, Roberts, and Gray Counties in Texas",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0287-c3"
+    },
+    {
+     "text": "Deaf Smith County is home to the Roman Energy Center.",
+     "verbatim_quote": "across Deaf Smith, Gray, and Roberts Counties, home of the Meitner and Roman Energy Centers.",
+     "source_url": "https://www.intersect.com/news/50m-community-investment-announced-for-deaf-smith-roberts-and-gray-counties-in-texas",
+     "source_title": "Intersect, $50M Community Investment Announced for Deaf Smith, Roberts, and Gray Counties in Texas",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0287-c4"
+    },
+    {
+     "text": "ABC7 Amarillo reports Project Roman is planned for 3,700 acres and will be operated by Google.",
+     "verbatim_quote": "The development, known as Project Roman, is planned for 3,700 acres and will be operated by Google.",
+     "source_url": "https://abc7amarillo.com/news/local/hundreds-in-deaf-smith-county-seek-answers-on-google-data-center-renewables-project-hereford-texas-project-roman-intersect-blattner-marilyn-bell-county-judge-dj-wagner-junie-wagner-chamber-of-commerce",
+     "source_title": "ABC7 Amarillo, Hundreds in Deaf Smith County seek answers on Google data center, renewables project",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0287-c5"
+    },
+    {
+     "text": "ABC7 Amarillo reports the site sits 22 miles north of Hereford.",
+     "verbatim_quote": "The project, located 22 miles north of Hereford, is expected to bring 2,500 construction jobs and 90 permanent jobs.",
+     "source_url": "https://abc7amarillo.com/news/local/hundreds-in-deaf-smith-county-seek-answers-on-google-data-center-renewables-project-hereford-texas-project-roman-intersect-blattner-marilyn-bell-county-judge-dj-wagner-junie-wagner-chamber-of-commerce",
+     "source_title": "ABC7 Amarillo, Hundreds in Deaf Smith County seek answers on Google data center, renewables project",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0287-c6"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from Intersect's Roman project page and its community investment announcement."
+    }
+   ],
+   "id": "tx-2026-0287",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "MARA closes its purchase of a Hansford County wind farm where it will run ASIC mining hardware",
+   "summary": "MARA Holdings announced on February 18th, 2025 that it closed its acquisition of a wind farm in Hansford County. The company says the site has 240 megawatts of interconnection capacity and 114 megawatts of nameplate wind capacity. MARA says the site will run last-generation ASIC mining hardware.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "MARA Holdings",
+    "type": "company"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Hansford"
+    ],
+    "on_ercot": false,
+    "metro": null
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2025-02-18",
+     "kind": "decided",
+     "note": "MARA announces the closing of the Hansford County wind farm acquisition"
+    }
+   ],
+   "public_access": {
+    "room": "closed",
+    "how": "The purchase is complete. Residents can raise questions at Hansford County Commissioners Court meetings, which are open to the public.",
+    "url": "https://ir.mara.com/news-events/press-releases/detail/1389/mara-holdings-announces-closing-of-texas-wind-farm-acquisition",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "All claims come from MARA's own release. The release doesn't say which grid the site connects to. Hansford is in the northern Panhandle, so on_ercot is false per the brief.",
+   "claims": [
+    {
+     "text": "MARA closed its purchase of a Hansford County wind farm with 240 megawatts of interconnection capacity.",
+     "verbatim_quote": "has closed its previously announced acquisition of a wind farm in Hansford County, Texas, with 240 megawatts of interconnection capacity",
+     "source_url": "https://ir.mara.com/news-events/press-releases/detail/1389/mara-holdings-announces-closing-of-texas-wind-farm-acquisition",
+     "source_title": "MARA Holdings, MARA Holdings Announces Closing of Texas Wind Farm Acquisition",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0288-c1"
+    },
+    {
+     "text": "The site has 114 megawatts of nameplate wind capacity.",
+     "verbatim_quote": "with 240 megawatts of interconnection capacity and 114 megawatts of nameplate wind capacity.",
+     "source_url": "https://ir.mara.com/news-events/press-releases/detail/1389/mara-holdings-announces-closing-of-texas-wind-farm-acquisition",
+     "source_title": "MARA Holdings, MARA Holdings Announces Closing of Texas Wind Farm Acquisition",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0288-c2"
+    },
+    {
+     "text": "MARA says the site will use last-generation ASIC mining hardware.",
+     "verbatim_quote": "last-generation ASIC mining hardware that would have otherwise been written off or sold into the secondary market.",
+     "source_url": "https://ir.mara.com/news-events/press-releases/detail/1389/mara-holdings-announces-closing-of-texas-wind-farm-acquisition",
+     "source_title": "MARA Holdings, MARA Holdings Announces Closing of Texas Wind Farm Acquisition",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0288-c3"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from MARA's release on closing the Hansford County wind farm purchase."
+    }
+   ],
+   "id": "tx-2026-0288",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Google builds a data center in Wilbarger County and files two $500 million data center projects in Vernon",
+   "summary": "Google announced on February 24th, 2026 that it has a new data center under construction in Wilbarger County. The company says the site will sit alongside new clean power developed by AES. Texas Department of Licensing and Regulation records list a new data center project owned by Planton Investments LLC. Data Center Dynamics reports that Google filed two $500 million data center projects in Vernon and that the filings carry the address of Google's headquarters campus.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Google",
+    "type": "company"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Wilbarger"
+    ],
+    "on_ercot": true,
+    "metro": "Vernon, TX"
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2026-02-24",
+     "kind": "decided",
+     "note": "Google announces the Wilbarger County data center"
+    },
+    {
+     "date": "2026-07-11",
+     "kind": "filed",
+     "note": "A new data center project is registered with the state licensing agency"
+    }
+   ],
+   "public_access": {
+    "room": "closed",
+    "how": "This is a private company decision. Residents can look up the construction registration in the state licensing agency's building project database.",
+    "url": "https://www.tdlr.texas.gov/TABS/Projects/TABS2026025053",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "Google blog (Feb 24, 2026) is the primary corporate source and names Wilbarger County. TDLR TABS2026025053 (Project Rise 1A, FM 2897 S, Vernon, owner Planton Investments LLC, $500,000,000, registered 7/11/2026) is primary official but does not name Google. A twin TDLR filing TABS2026025297 (Rise 2A, owner spelled Platon Investments LLC, registered 7/15/2026) exists. The Google link to these filings rests on Data Center Dynamics, whose article shows no date. Comptroller also lists a separate Crusoe Data Center Project zone in Wilbarger County, but that abatement was executed in 2022 so it was left out.",
+   "claims": [
+    {
+     "text": "Google says it has a new data center under construction in Wilbarger County.",
+     "verbatim_quote": "with a new data center under construction in Wilbarger County and agreements to support local energy resilience",
+     "source_url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/data-center-wilbarger-county/",
+     "source_title": "Google, The Keyword, Wilbarger County data center announcement",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0289-c1"
+    },
+    {
+     "text": "Google says the data center will be built alongside new clean power from AES.",
+     "verbatim_quote": "It will be co-located with — or built alongside — new clean power developed by AES.",
+     "source_url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/data-center-wilbarger-county/",
+     "source_title": "Google, The Keyword, Wilbarger County data center announcement",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0289-c2"
+    },
+    {
+     "text": "A state construction registration describes a new data center with electrical yards and a security entrance.",
+     "verbatim_quote": "New data center with associated mechanical and electrical yards, fire lanes, security entrance, and utilties.",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Projects/TABS2026025053",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026025053",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0289-c3"
+    },
+    {
+     "text": "The state registration names Planton Investments LLC as the owner.",
+     "verbatim_quote": "Planton Investments LLC",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Projects/TABS2026025053",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026025053",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0289-c4"
+    },
+    {
+     "text": "Data Center Dynamics reports that Google filed two $500 million data center projects in Vernon.",
+     "verbatim_quote": "Google has filed to develop two $500 million data center projects in Vernon, Wilbarger County, Texas.",
+     "source_url": "https://www.datacenterdynamics.com/en/news/google-files-for-two-data-centers-in-vernon-texas/",
+     "source_title": "Data Center Dynamics, Google files for two data centers in Vernon, Texas",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0289-c5"
+    },
+    {
+     "text": "Data Center Dynamics reports the filings list the address of Google's headquarters campus.",
+     "verbatim_quote": "1600 Ampitheatre Parkway, California, as their address, which is the Googleplex campus.",
+     "source_url": "https://www.datacenterdynamics.com/en/news/google-files-for-two-data-centers-in-vernon-texas/",
+     "source_title": "Data Center Dynamics, Google files for two data centers in Vernon, Texas",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0289-c6"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from Google's Wilbarger County announcement and the state construction registrations."
+    }
+   ],
+   "id": "tx-2026-0289",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Haskell County grants a 100% county tax abatement to a Crusoe data center project with a $1 billion minimum investment",
+   "summary": "Haskell County posted a tax abatement agreement with Haskell DC Owner LLC for one or more data centers. The agreement sends notices in care of Crusoe Energy Systems LLC. The Commissioners Court designated the Haskell County Crusoe RZ 2026 reinvestment zone on April 28th, 2026. The agreement grants a 100% abatement of county property taxes for a ten year period per phase. It requires a minimum initial capital investment of $1 billion.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Haskell County Commissioners Court",
+    "type": "county"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Haskell"
+    ],
+    "on_ercot": true,
+    "metro": null
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2026-04-28",
+     "kind": "ordered",
+     "note": "Commissioners Court designates the Haskell County Crusoe reinvestment zone"
+    }
+   ],
+   "public_access": {
+    "room": "open_meeting",
+    "how": "The Haskell County Commissioners Court meets in public. The county posts abatement agreements and notices on its tax abatement page.",
+    "url": "https://www.haskellcountytx.gov/page/haskell.Abatement",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "Source is the agreement PDF on the county site, filed under the name Crusoe Fully Executed Abatement agreement 6.23.26, which suggests court approval or execution on June 23, 2026. The signature dates inside the PDF are blank, so no June date is stated as fact. A KTAB story from March 2025 also mentions a Google owned Cloud West Center with a 50% county abatement, unverified against a primary source and left out.",
+   "claims": [
+    {
+     "text": "The agreement names Haskell DC Owner LLC as the project entity.",
+     "verbatim_quote": "and HASKELL DC OWNER, LLC,",
+     "source_url": "https://www.haskellcountytx.gov/upload/page/9220/docs/Crusoe%20Fully%20Executed%20Abatement%20agreement%206.23.26.pdf",
+     "source_title": "Haskell County, Tax Abatement Agreement with Haskell DC Owner LLC",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0290-c1"
+    },
+    {
+     "text": "The agreement's notice address runs in care of Crusoe Energy Systems.",
+     "verbatim_quote": "c/o Crusoe Energy Systems LLC",
+     "source_url": "https://www.haskellcountytx.gov/upload/page/9220/docs/Crusoe%20Fully%20Executed%20Abatement%20agreement%206.23.26.pdf",
+     "source_title": "Haskell County, Tax Abatement Agreement with Haskell DC Owner LLC",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0290-c2"
+    },
+    {
+     "text": "The Commissioners Court acted on April 28th, 2026 under Chapter 312 of the Tax Code.",
+     "verbatim_quote": "WHEREAS, on April 28, 2026, the Commissioners Court of Haskell County, Texas, pursuant to Chapter 312, Texas Tax Code,",
+     "source_url": "https://www.haskellcountytx.gov/upload/page/9220/docs/Crusoe%20Fully%20Executed%20Abatement%20agreement%206.23.26.pdf",
+     "source_title": "Haskell County, Tax Abatement Agreement with Haskell DC Owner LLC",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0290-c3"
+    },
+    {
+     "text": "The court designated the Haskell County Crusoe RZ 2026 reinvestment zone.",
+     "verbatim_quote": "designated certain property located in Haskell County, Texas as the Haskell County Crusoe RZ 2026; and",
+     "source_url": "https://www.haskellcountytx.gov/upload/page/9220/docs/Crusoe%20Fully%20Executed%20Abatement%20agreement%206.23.26.pdf",
+     "source_title": "Haskell County, Tax Abatement Agreement with Haskell DC Owner LLC",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0290-c4"
+    },
+    {
+     "text": "The project entity plans to build and run one or more data centers in the zone.",
+     "verbatim_quote": "the Project Entity intends to construct, operate and maintain one or more Data Centers within the Reinvestment Zone",
+     "source_url": "https://www.haskellcountytx.gov/upload/page/9220/docs/Crusoe%20Fully%20Executed%20Abatement%20agreement%206.23.26.pdf",
+     "source_title": "Haskell County, Tax Abatement Agreement with Haskell DC Owner LLC",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0290-c5"
+    },
+    {
+     "text": "The county grants a 100% property tax abatement.",
+     "verbatim_quote": "then there shall be granted and allowed hereunder to Project Entity by the County Authorities a 100% property tax abatement",
+     "source_url": "https://www.haskellcountytx.gov/upload/page/9220/docs/Crusoe%20Fully%20Executed%20Abatement%20agreement%206.23.26.pdf",
+     "source_title": "Haskell County, Tax Abatement Agreement with Haskell DC Owner LLC",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0290-c6"
+    },
+    {
+     "text": "The abatement requires a minimum initial capital investment of $1 billion.",
+     "verbatim_quote": "with a minimum initial Capital Investment of $1 billion dollars on or before the second (2nd) anniversary",
+     "source_url": "https://www.haskellcountytx.gov/upload/page/9220/docs/Crusoe%20Fully%20Executed%20Abatement%20agreement%206.23.26.pdf",
+     "source_title": "Haskell County, Tax Abatement Agreement with Haskell DC Owner LLC",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0290-c7"
+    },
+    {
+     "text": "Each phase's abatement runs for a ten year period.",
+     "verbatim_quote": "for each Phase shall mean the ten-year period",
+     "source_url": "https://www.haskellcountytx.gov/upload/page/9220/docs/Crusoe%20Fully%20Executed%20Abatement%20agreement%206.23.26.pdf",
+     "source_title": "Haskell County, Tax Abatement Agreement with Haskell DC Owner LLC",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0290-c8"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the abatement agreement posted on Haskell County's site."
+    }
+   ],
+   "id": "tx-2026-0290",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Haskell County designates a reinvestment zone for Homebound data centers and grants a 100% county tax abatement",
+   "summary": "The Haskell County Commissioners Court designated the Haskell County Journey reinvestment zone on June 24th, 2025. The county's abatement agreement covers one or more data centers in the zone. The agreement anticipates initial capital costs of about $1 billion for Phase 1. The county grants a 100% abatement of its property taxes. The county's abatement page lists a Homebound data center entry named Thelma dated June 24th, 2025.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Haskell County Commissioners Court",
+    "type": "county"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Haskell"
+    ],
+    "on_ercot": true,
+    "metro": null
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2025-06-24",
+     "kind": "ordered",
+     "note": "Commissioners Court designates the Haskell County Journey reinvestment zone"
+    }
+   ],
+   "public_access": {
+    "room": "open_meeting",
+    "how": "The Haskell County Commissioners Court meets in public. The county posts abatement agreements on its tax abatement page.",
+    "url": "https://www.haskellcountytx.gov/page/haskell.Abatement",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "The agreement PDF is served from newtools.cira.state.tx.us, the state hosted copy of the county website at the same upload path the county site uses. The county abatement page lists both Homebound Data Center -Thelma and Homebound Group, LLC - Journey at June 24, 2025. Only the Journey agreement was read. Signature dates in the PDF are not legible.",
+   "claims": [
+    {
+     "text": "The Commissioners Court designated the reinvestment zone on June 24th, 2025.",
+     "verbatim_quote": "designated by the Commissioner's Court on June 24, 2025, as the Haskell County Journey 2025 RZ",
+     "source_url": "https://newtools.cira.state.tx.us/upload/page/9220/docs/Homebound%20Group%20LLC.pdf",
+     "source_title": "Haskell County, Tax Abatement Agreement between Haskell County and Homebound Group LLC",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0291-c1"
+    },
+    {
+     "text": "The project entity plans to build and run one or more data centers in the zone.",
+     "verbatim_quote": "intends to construct. operate and maintain one or more Data Centers within the Reinvestment Zone",
+     "source_url": "https://newtools.cira.state.tx.us/upload/page/9220/docs/Homebound%20Group%20LLC.pdf",
+     "source_title": "Haskell County, Tax Abatement Agreement between Haskell County and Homebound Group LLC",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0291-c2"
+    },
+    {
+     "text": "The agreement anticipates initial capital costs of approximately $1 billion for Phase 1.",
+     "verbatim_quote": "Phase 1 of which is anticipated to have initial capital costs of approximately $1 billion dollars",
+     "source_url": "https://newtools.cira.state.tx.us/upload/page/9220/docs/Homebound%20Group%20LLC.pdf",
+     "source_title": "Haskell County, Tax Abatement Agreement between Haskell County and Homebound Group LLC",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0291-c3"
+    },
+    {
+     "text": "The county grants a 100% abatement of its property taxes.",
+     "verbatim_quote": "a 100% property tax abatement of the ad valorem property taxes levied by the County",
+     "source_url": "https://newtools.cira.state.tx.us/upload/page/9220/docs/Homebound%20Group%20LLC.pdf",
+     "source_title": "Haskell County, Tax Abatement Agreement between Haskell County and Homebound Group LLC",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0291-c4"
+    },
+    {
+     "text": "The county's abatement page lists a Homebound data center entry named Thelma.",
+     "verbatim_quote": "Homebound Data Center -Thelma",
+     "source_url": "https://www.haskellcountytx.gov/page/haskell.Abatement",
+     "source_title": "Haskell County, Tax Abatement page",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0291-c5"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the Homebound abatement agreement and Haskell County's abatement page."
+    }
+   ],
+   "id": "tx-2026-0291",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Crusoe and Lancium announce a 1.0 gigawatt AI data center campus in Childress with construction set to begin in 2026",
+   "summary": "Crusoe and Lancium announced on July 15th, 2026 a 1.0 gigawatt AI data center campus in Childress. Lancium acquires and owns the land and secures the power interconnect. The companies expect construction to begin in the third quarter of 2026. They say the campus will bring over 100 long-term permanent jobs to Childress County.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Crusoe and Lancium",
+    "type": "company"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Childress"
+    ],
+    "on_ercot": true,
+    "metro": null
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2026-07-15",
+     "kind": "decided",
+     "note": "Crusoe and Lancium announce the Childress campus"
+    }
+   ],
+   "public_access": {
+    "room": "closed",
+    "how": "This is a private company decision. Residents can raise questions with Childress County commissioners at their public meetings.",
+    "url": "https://www.crusoe.ai/resources/newsroom/crusoe-and-lancium-announce-1-gigawatt-ai-data-center-campus-in-childress-texas",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "Crusoe newsroom release dated July 15, 2026 is the only source used. TDLR TABS2027000824 registers Project Hyper - Childress at 525 A CO RD 23, owner Childress DC1, LLC, $2,400,000,000, registered 9/11/2026. No fetched source ties that filing to Crusoe, so it is left out of the claims. ERCOT status of the site was not confirmed and defaults to true.",
+   "claims": [
+    {
+     "text": "Crusoe and Lancium announced a 1.0 gigawatt AI data center campus in Childress.",
+     "verbatim_quote": "today announced a 1.0 gigawatt (GW) AI data center campus in Childress, Texas.",
+     "source_url": "https://www.crusoe.ai/resources/newsroom/crusoe-and-lancium-announce-1-gigawatt-ai-data-center-campus-in-childress-texas",
+     "source_title": "Crusoe newsroom, Crusoe and Lancium Announce 1.0 Gigawatt AI Data Center Campus in Childress, Texas",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0292-c1"
+    },
+    {
+     "text": "Lancium owns the land and secures the power interconnect.",
+     "verbatim_quote": "Lancium acquires and owns the land, secures the power interconnect, and manages energy orchestration for the campus;",
+     "source_url": "https://www.crusoe.ai/resources/newsroom/crusoe-and-lancium-announce-1-gigawatt-ai-data-center-campus-in-childress-texas",
+     "source_title": "Crusoe newsroom, Crusoe and Lancium Announce 1.0 Gigawatt AI Data Center Campus in Childress, Texas",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0292-c2"
+    },
+    {
+     "text": "Construction is expected to begin in the third quarter of 2026.",
+     "verbatim_quote": "Construction is expected to begin in Q3 2026, creating thousands of local construction jobs,",
+     "source_url": "https://www.crusoe.ai/resources/newsroom/crusoe-and-lancium-announce-1-gigawatt-ai-data-center-campus-in-childress-texas",
+     "source_title": "Crusoe newsroom, Crusoe and Lancium Announce 1.0 Gigawatt AI Data Center Campus in Childress, Texas",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0292-c3"
+    },
+    {
+     "text": "The companies expect over 100 long-term permanent jobs in Childress County.",
+     "verbatim_quote": "over 100 long-term permanent positions in Childress County.",
+     "source_url": "https://www.crusoe.ai/resources/newsroom/crusoe-and-lancium-announce-1-gigawatt-ai-data-center-campus-in-childress-texas",
+     "source_title": "Crusoe newsroom, Crusoe and Lancium Announce 1.0 Gigawatt AI Data Center Campus in Childress, Texas",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0292-c4"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from Crusoe's announcement of the Childress campus."
+    }
+   ],
+   "id": "tx-2026-0292",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "PUCT Docket 59182, Oncor and LCRA TSC application for the Big Hill to Sand Lake 765 kV line with route links in ten counties",
+   "summary": "Oncor and LCRA Transmission Services Corporation filed a joint application with the Public Utility Commission of Texas on January 15th, 2026. The companies seek approval to build a 765kV line from Ward to Schleicher counties. Oncor says preliminary route links sit in ten counties including Crane and Upton. Oncor puts the line at about 197 miles depending on the final route. LCRA ties the need to Permian Basin growth that includes more non oil and gas loads.",
+   "topic": "power-and-the-grid",
+   "decider": {
+    "name": "Public Utility Commission of Texas",
+    "type": "state-agency"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Crane",
+     "Crockett",
+     "Irion",
+     "Pecos",
+     "Reagan",
+     "Reeves",
+     "Schleicher",
+     "Tom Green",
+     "Upton",
+     "Ward"
+    ],
+    "on_ercot": true,
+    "metro": null
+   },
+   "status": "pending",
+   "key_dates": [
+    {
+     "date": "2026-01-15",
+     "kind": "filed",
+     "note": "Oncor and LCRA TSC file the joint application"
+    }
+   ],
+   "public_access": {
+    "room": "open_meeting",
+    "how": "The commission decides the case at a public open meeting. Filings are posted under Docket 59182 on the commission's Interchange site.",
+    "url": "https://www.lcra.org/energy/electric-transmission/transmission-line-routing/big-hill-to-sand-lake-765-kv-transmission-project/",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "Oncor release dated January 15, 2026 lists the ten counties with route links. The LCRA project page lists a wider study area that also includes Ector and Winkler, which are left out because route links there are not stated. The intervention deadline was February 16, 2026 per LCRA. A FactSet commentary says ALJs recommended denial on August 20, 2026 and the commission remanded the consolidated case to SOAH on September 11, 2026. That was not checked against a primary source, so status stays pending. Neither utility page mentions data centers by name.",
+   "claims": [
+    {
+     "text": "Oncor and LCRA TSC asked state regulators to approve a 765 kV line between Ward and Schleicher counties.",
+     "verbatim_quote": "Oncor, LCRA TSC Request Approval to Build 765kV Transmission Line from Ward to Schleicher Counties",
+     "source_url": "https://www.oncor.com/content/oncorwww/wire/en/home/newsroom/oncor--lcra-tsc-request-approval-to-build-765kv-transmission-lin.html",
+     "source_title": "Oncor newsroom, Oncor, LCRA TSC Request Approval to Build 765kV Transmission Line from Ward to Schleicher Counties",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0293-c1"
+    },
+    {
+     "text": "The companies jointly filed an application to amend their certificates.",
+     "verbatim_quote": "The companies on Thursday jointly filed an application to amend their respective Certificates of Convenience",
+     "source_url": "https://www.oncor.com/content/oncorwww/wire/en/home/newsroom/oncor--lcra-tsc-request-approval-to-build-765kv-transmission-lin.html",
+     "source_title": "Oncor newsroom, Oncor, LCRA TSC Request Approval to Build 765kV Transmission Line from Ward to Schleicher Counties",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0293-c2"
+    },
+    {
+     "text": "Oncor says preliminary route links sit in Crane, Crockett, Irion, Pecos, Reagan and Reeves counties.",
+     "verbatim_quote": "Preliminary route links submitted for PUCT consideration are located in Crane, Crockett, Irion, Pecos, Reagan, Reeves,",
+     "source_url": "https://www.oncor.com/content/oncorwww/wire/en/home/newsroom/oncor--lcra-tsc-request-approval-to-build-765kv-transmission-lin.html",
+     "source_title": "Oncor newsroom, Oncor, LCRA TSC Request Approval to Build 765kV Transmission Line from Ward to Schleicher Counties",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0293-c3"
+    },
+    {
+     "text": "The same list continues with Schleicher, Tom Green, Upton and Ward counties.",
+     "verbatim_quote": "Schleicher, Tom Green, Upton and Ward counties.",
+     "source_url": "https://www.oncor.com/content/oncorwww/wire/en/home/newsroom/oncor--lcra-tsc-request-approval-to-build-765kv-transmission-lin.html",
+     "source_title": "Oncor newsroom, Oncor, LCRA TSC Request Approval to Build 765kV Transmission Line from Ward to Schleicher Counties",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0293-c4"
+    },
+    {
+     "text": "Oncor puts the line at about 197 miles depending on the final route.",
+     "verbatim_quote": "The proposed line will be approximately 197 miles, depending on the final route approved by the PUCT.",
+     "source_url": "https://www.oncor.com/content/oncorwww/wire/en/home/newsroom/oncor--lcra-tsc-request-approval-to-build-765kv-transmission-lin.html",
+     "source_title": "Oncor newsroom, Oncor, LCRA TSC Request Approval to Build 765kV Transmission Line from Ward to Schleicher Counties",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0293-c5"
+    },
+    {
+     "text": "The case is PUC Docket 59182.",
+     "verbatim_quote": "under PUC Docket No. 59182",
+     "source_url": "https://www.lcra.org/energy/electric-transmission/transmission-line-routing/big-hill-to-sand-lake-765-kv-transmission-project/",
+     "source_title": "LCRA, Big Hill to Sand Lake 765-kV Transmission Project",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0293-c6"
+    },
+    {
+     "text": "LCRA cites growth in non oil and gas loads in the Permian Basin.",
+     "verbatim_quote": "a significant increase in the number of non-oil and gas loads in the Permian Basin region.",
+     "source_url": "https://www.lcra.org/energy/electric-transmission/transmission-line-routing/big-hill-to-sand-lake-765-kv-transmission-project/",
+     "source_title": "LCRA, Big Hill to Sand Lake 765-kV Transmission Project",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0293-c7"
+    },
+    {
+     "text": "LCRA expects a commission decision and a final route.",
+     "verbatim_quote": "PUC decision and final route determination expected",
+     "source_url": "https://www.lcra.org/energy/electric-transmission/transmission-line-routing/big-hill-to-sand-lake-765-kv-transmission-project/",
+     "source_title": "LCRA, Big Hill to Sand Lake 765-kV Transmission Project",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0293-c8"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from Oncor's and LCRA's accounts of the application. The case is still before the commission."
+    }
+   ],
+   "id": "tx-2026-0293",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Hill County commissioners order a one-year data center moratorium and then end it in favor of a review checklist",
+   "summary": "Hill County commissioners voted on May 12th, 2026 to place a one-year moratorium on data center construction in the county. The Texas Tribune reports that the court later voted unanimously to end the moratorium and adopt a checklist it will require of data center developers. The county has posted a Major Industrial Development Review Policy that names data centers among the projects it covers.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Hill County Commissioners Court",
+    "type": "county"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Hill"
+    ],
+    "on_ercot": true,
+    "metro": null
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2026-05-12",
+     "kind": "ordered",
+     "note": "Commissioners order a one-year moratorium on data center construction"
+    },
+    {
+     "date": "2026-06-04",
+     "kind": "decided",
+     "note": "Commissioners vote to end the moratorium and adopt a checklist, as the Texas Tribune reports"
+    }
+   ],
+   "public_access": {
+    "room": "open_meeting",
+    "how": "The Hill County Commissioners Court meets in public and posts its minutes on the county website.",
+    "url": "https://www.co.hill.tx.us/page/hill.Court.Minutes",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "The May 12, 2026 minutes record the moratorium as Order 2026-5154, passed on a roll call with Holcomb, Crumpton and Judge Brassell voting yes and Hawkins and Lake voting no. The minutes for the rescission meeting (listed on the county minutes page as June 4, 2026) are a scanned PDF with no machine-readable text, so the rescission rests on the Texas Tribune report dated June 5, 2026, which says the vote came on Thursday. The posted policy PDF has an unfilled adoption date. A revised copy on the county site reads as amended in June 2026 but the day is blank. The Tribune says developer RCM Hill, LLC sued the county in federal court before the rescission.",
+   "claims": [
+    {
+     "text": "Hill County commissioners ordered a one-year moratorium on data center construction in the county.",
+     "verbatim_quote": "it is hereby ordered to approve placing a one-year moratorium on data center construction in Hill County",
+     "source_url": "https://www.co.hill.tx.us/upload/page/7613/docs/CCMinutes/2026/CC%20Minutes%20on%20May%2012%202026.pdf",
+     "source_title": "Hill County Commissioners Court, Minutes of May 12, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0294-c1"
+    },
+    {
+     "text": "The county's posted review policy names data centers among the projects it covers.",
+     "verbatim_quote": "The Commissioners Court finds that projects such as data centers, battery energy storage facilities",
+     "source_url": "https://newtools.cira.state.tx.us/upload/page/7605/docs/Hill County Development Checklist.pdf",
+     "source_title": "Hill County, Major Industrial Development Review Policy and Checklist",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0294-c2"
+    },
+    {
+     "text": "The Texas Tribune reports that commissioners voted unanimously to end the moratorium and adopt a checklist.",
+     "verbatim_quote": "The Hill County Commissioners on Thursday voted unanimously to end the moratorium and adopt a checklist it will require",
+     "source_url": "https://www.texastribune.org/2026/06/05/texas-hill-county-moratorium-rescinded-data-centers/",
+     "source_title": "The Texas Tribune, Hill County rescinds data center moratorium",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0294-c3"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the Hill County minutes and review policy, with the Texas Tribune's report of the later vote to end the moratorium."
+    }
+   ],
+   "id": "tx-2026-0294",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "CyrusOne registers a data hall tenant fit out at its DFW10 data center near Whitney with the state",
+   "summary": "CyrusOne registered a tenant fit out at its DFW10 facility with the Texas Department of Licensing and Regulation. The registration is dated September 18th, 2025. It lists the site at 557 CR 3610 in Whitney and an estimated cost of $275,000,000. The scope is interior data hall work with data rack containment and support infrastructure. The state record places the site in Hill County.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "CyrusOne",
+    "type": "company"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Hill"
+    ],
+    "on_ercot": true,
+    "metro": null
+   },
+   "status": "pending",
+   "key_dates": [
+    {
+     "date": "2025-09-18",
+     "kind": "filed",
+     "note": "The DFW10 tenant fit out is registered with TDLR"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "The registration is a state construction record with no public vote. Residents can read it in the TDLR project search and take questions to the Hill County Commissioners Court.",
+    "url": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2026001239",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "Single source, TDLR TABS project TABS2026001239. The record lists the type of work as Renovation/Alteration, a start date of 5/23/2026 and a completion date of 10/6/2026, with JHET Architects as design firm. The record does not say whether the larger DFW10 campus has a county abatement.",
+   "claims": [
+    {
+     "text": "The state record names the project as a tenant fit out at CyrusOne DFW10.",
+     "verbatim_quote": "CyrusOne DFW10 | Tenant Fit Out",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2026001239",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026001239",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0295-c1"
+    },
+    {
+     "text": "The scope is interior data hall work with data rack containment and support infrastructure.",
+     "verbatim_quote": "INTERIOR LEVEL 01 DATA HALL TENANT FIT OUT INCLUDING DATA RACK CONTAINMENT AND SUPPORT INFRASTRUCTURE",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2026001239",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026001239",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0295-c2"
+    },
+    {
+     "text": "The estimated cost is $275,000,000.",
+     "verbatim_quote": "$275,000,000",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2026001239",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026001239",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0295-c3"
+    },
+    {
+     "text": "The site address is 557 CR 3610 in Whitney.",
+     "verbatim_quote": "557 CR 3610",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2026001239",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026001239",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0295-c4"
+    },
+    {
+     "text": "The state record places the site in Hill County.",
+     "verbatim_quote": "Hill",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2026001239",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026001239",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0295-c5"
+    },
+    {
+     "text": "The site is in Whitney.",
+     "verbatim_quote": "Whitney, TX 76692",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2026001239",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026001239",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0295-c6"
+    },
+    {
+     "text": "The record shows a registration date of September 18th, 2025.",
+     "verbatim_quote": "Registration Date: 9/18/2025",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2026001239",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026001239",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0295-c7"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the state construction registration for CyrusOne's DFW10 data hall."
+    }
+   ],
+   "id": "tx-2026-0295",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Amazon Data Services registers new data center buildings on County Road 241 near Floydada with the state",
+   "summary": "Amazon Data Services registered new data center construction near Floydada with the Texas Department of Licensing and Regulation in 2026. The first registration was filed July 20th, 2026 for a new data center building at 1752 County Road 241 with an estimated cost of $300,000,000. Registrations filed August 5th, 2026 under the name Horizon Junction add another data center building and a water building. The state records place the buildings in Floyd County.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Amazon Data Services, Inc.",
+    "type": "company"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Floyd"
+    ],
+    "on_ercot": true,
+    "metro": "Plainview, TX"
+   },
+   "status": "pending",
+   "key_dates": [
+    {
+     "date": "2026-07-20",
+     "kind": "filed",
+     "note": "The first data center building is registered with TDLR as new construction"
+    },
+    {
+     "date": "2026-08-05",
+     "kind": "filed",
+     "note": "Horizon Junction buildings are registered with TDLR as new construction"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "The registrations are state construction records with no public vote. Residents can read them in the TDLR project search and take questions to the Floyd County Commissioners Court.",
+    "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026025594",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "TABS2026025594 is titled CONFIDENTIAL DATA CENTER, Building A, 1752 County Road 241, registered 7/20/2026, $300,000,000, start 8/1/2026, completion 4/1/2027, design firm Gensler. TABS2026027103 (Building B, 1762 County Road 241, $300,000,000), TABS2026027104 (Building C, 1774 County Road 241, $300,000,000) and TABS2026027106 (Building M, water building, $2,000,000) were all registered 8/5/2026 under Horizon Junction with the same owner. TABS2026027105 (Building D) was not opened. TABS2026028129 (Building N, new building, $16,000,000) was registered 8/18/2026. on_ercot set true by default. Floyd County may be outside ERCOT, so check. No county abatement was found. Verifier note: no surviving source says which grid serves the site, so on_ercot was left true. Floyd County sits in the South Plains, where much of the area is outside ERCOT, so an editor should confirm.",
+   "claims": [
+    {
+     "text": "The first registration names Amazon Data Services as owner.",
+     "verbatim_quote": "AMAZON DATA SERVICES, INC",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026025594",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026025594",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0296-c1"
+    },
+    {
+     "text": "The first registration describes a new data center building.",
+     "verbatim_quote": "New data center building",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026025594",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026025594",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0296-c2"
+    },
+    {
+     "text": "The first building's estimated cost is $300,000,000.",
+     "verbatim_quote": "$300,000,000",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026025594",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026025594",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0296-c3"
+    },
+    {
+     "text": "The first building sits at 1752 County Road 241.",
+     "verbatim_quote": "1752 County Road 241",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026025594",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026025594",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0296-c4"
+    },
+    {
+     "text": "The first building's address is in Floydada.",
+     "verbatim_quote": "Floydada, TX 79235",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026025594",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026025594",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0296-c5"
+    },
+    {
+     "text": "The first registration is dated July 20th, 2026.",
+     "verbatim_quote": "7/20/2026",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026025594",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026025594",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0296-c6"
+    },
+    {
+     "text": "The state record places the first building in Floyd County.",
+     "verbatim_quote": "Floyd",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026025594",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026025594",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0296-c7"
+    },
+    {
+     "text": "A later registration describes a data center building.",
+     "verbatim_quote": "Data center building",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026027103",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026027103, Horizon Junction",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0296-c8"
+    },
+    {
+     "text": "Another registration describes a water building.",
+     "verbatim_quote": "Water building",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026027106",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026027106, Horizon Junction",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0296-c9"
+    },
+    {
+     "text": "The later data center building registration carries the project name Horizon Junction.",
+     "verbatim_quote": "Horizon Junction",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026027103",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026027103, Horizon Junction",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0296-c10"
+    },
+    {
+     "text": "The later data center building registration is dated August 5th, 2026.",
+     "verbatim_quote": "8/5/2026",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026027103",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026027103, Horizon Junction",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0296-c11"
+    },
+    {
+     "text": "The water building registration carries the project name Horizon Junction.",
+     "verbatim_quote": "Horizon Junction",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026027106",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026027106, Horizon Junction",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0296-c12"
+    },
+    {
+     "text": "The water building registration is dated August 5th, 2026.",
+     "verbatim_quote": "8/5/2026",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026027106",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026027106, Horizon Junction",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0296-c13"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the state construction registrations for the Floydada data center buildings."
+    }
+   ],
+   "id": "tx-2026-0296",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Weatherford ISD trustees approve TASB policy Update 126 with a local artificial intelligence policy",
+   "summary": "Weatherford ISD trustees approved TASB Policy Service Update 126 at their December 8th, 2025 board meeting. The update came to the board for first reading in November 2025 and listed a local policy on technology resources and artificial intelligence. The recommended policy text lets employees and students explore AI in and out of the classroom. It also says a student may use AI tools only with teacher permission.",
+   "topic": "health-and-education",
+   "decider": {
+    "name": "Weatherford ISD Board of Trustees",
+    "type": "school-district"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Parker"
+    ],
+    "on_ercot": true,
+    "metro": "Dallas-Fort Worth-Arlington, TX"
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2025-11-17",
+     "kind": "introduced",
+     "note": "Update 126 comes to the board for first reading"
+    },
+    {
+     "date": "2025-12-08",
+     "kind": "passed",
+     "note": "The board approves Update 126 on second reading"
+    }
+   ],
+   "public_access": {
+    "room": "open_meeting",
+    "how": "Weatherford ISD trustees meet in public and post agendas and supporting documents on BoardBook.",
+    "url": "https://meetings.boardbook.org/Public/Organization/992",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "The approval date comes from a February 9, 2026 Weatherford ISD agenda memo that refers back to the December 8, 2025 vote. The December 8, 2025 memo presents Update 126 for approval on second reading and the November 17, 2025 memo presents it for first reading. The AI policy wording is quoted from the TASB Update 126 packet posted for Weatherford ISD, issued 10/29/2025. The board may have edited the recommended text before adoption, so the claims describe it as recommended text. Weatherford ISD is placed in Parker County by its home city of Weatherford.",
+   "claims": [
+    {
+     "text": "The board approved TASB Policy Service Update 126 at its December 8th, 2025 meeting.",
+     "verbatim_quote": "At the December 8, 2025, Board meeting, the Board approved TASB Policy Service Update 126",
+     "source_url": "https://meetings.boardbook.org/Documents/DownloadPDF/9e4f64e6-73d1-4ffb-83b4-6fed9edbbba0?org=992",
+     "source_title": "Weatherford ISD, Board agenda item on CH (Local) and CV (Local), February 9, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0297-c1"
+    },
+    {
+     "text": "Update 126 included a local policy on technology resources and artificial intelligence.",
+     "verbatim_quote": "CQD(LOCAL): TECHNOLOGY RESOURCES - ARTIFICIAL INTELLIGENCE",
+     "source_url": "https://meetings.boardbook.org/Documents/DownloadPDF/3b810b60-3131-4f4b-99bf-f854060da262?org=992",
+     "source_title": "Weatherford ISD, Board agenda item, TASB Policy Services Update 126 second reading, December 8, 2025",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0297-c2"
+    },
+    {
+     "text": "Update 126 first came to the board for review on first reading.",
+     "verbatim_quote": "This revision to policy is for Board review on first reading.",
+     "source_url": "https://meetings.boardbook.org/Documents/DownloadPDF/3ee8837e-9a39-4361-a86d-3bdbcf342b1c?org=992",
+     "source_title": "Weatherford ISD, Board agenda item, TASB Policy Services Update 126 first reading, November 17, 2025",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0297-c3"
+    },
+    {
+     "text": "The first reading memo for Update 126 is dated November 17th, 2025.",
+     "verbatim_quote": "November 17, 2025",
+     "source_url": "https://meetings.boardbook.org/Documents/DownloadPDF/3ee8837e-9a39-4361-a86d-3bdbcf342b1c?org=992",
+     "source_title": "Weatherford ISD, Board agenda item, TASB Policy Services Update 126 first reading, November 17, 2025",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0297-c4"
+    },
+    {
+     "text": "The memo's subject is the first reading of Update 126.",
+     "verbatim_quote": "Update 126 – First Reading",
+     "source_url": "https://meetings.boardbook.org/Documents/DownloadPDF/3ee8837e-9a39-4361-a86d-3bdbcf342b1c?org=992",
+     "source_title": "Weatherford ISD, Board agenda item, TASB Policy Services Update 126 first reading, November 17, 2025",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0297-c5"
+    },
+    {
+     "text": "The recommended policy lets employees and students explore AI in and out of the classroom.",
+     "verbatim_quote": "Employees and students shall be permitted to explore AI and implement its use in and out of the classroom",
+     "source_url": "https://meetings.boardbook.org/Documents/DownloadPDF/0b97a1c2-a3bd-49de-be77-a98e93524458?org=992",
+     "source_title": "Weatherford ISD, TASB Localized Policy Manual Update 126 packet",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0297-c6"
+    },
+    {
+     "text": "The recommended policy says a student may use AI tools only with teacher permission.",
+     "verbatim_quote": "A student shall only use AI tools with teacher permission and shall be expected to produce original work",
+     "source_url": "https://meetings.boardbook.org/Documents/DownloadPDF/0b97a1c2-a3bd-49de-be77-a98e93524458?org=992",
+     "source_title": "Weatherford ISD, TASB Localized Policy Manual Update 126 packet",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0297-c7"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the Weatherford ISD board documents for the policy update."
+    }
+   ],
+   "id": "tx-2026-0297",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Texas Higher Education Coordinating Board gives South Plains College a Star Award for an AI course redesign in Levelland",
+   "summary": "The Texas Higher Education Coordinating Board announced its 2025 Star Awards in a release dated December 2nd, 2025. South Plains College was among the recipients. The board says the college redesigned 65 technical education courses across seven departments and integrated artificial intelligence tools and open educational resources. The college says programs including automotive technology and welding use AI to focus coursework on simulations. South Plains College is based in Levelland.",
+   "topic": "health-and-education",
+   "decider": {
+    "name": "Texas Higher Education Coordinating Board",
+    "type": "state-agency"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Hockley"
+    ],
+    "on_ercot": true,
+    "metro": "Lubbock, TX"
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2025-12-02",
+     "kind": "decided",
+     "note": "The Coordinating Board announces the 2025 Star Awards"
+    }
+   ],
+   "public_access": {
+    "room": "closed",
+    "how": "The award is final. Residents can follow South Plains College at meetings of its board of regents, which are open to the public.",
+    "url": "https://www.southplainscollege.edu/about/board_of_regents/meetingnotice.php",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "The THECB release page shows two dates, December 2, 2025 and December 3, 2025, likely posted and updated. The SPC newsroom story has no publication date and says the award was presented at the Higher EDge 2025 conference in December in Austin. The college's adoption of AI tools in courses is a college decision with no single dated vote. SPC's main campus is at 1401 College Avenue in Levelland, which sits in Hockley County. on_ercot set true by default. Levelland may be served from outside ERCOT, so check.",
+   "claims": [
+    {
+     "text": "The Coordinating Board's release announces its 2025 Star Awards.",
+     "verbatim_quote": "Six colleges and universities received the Texas Higher Education Coordinating Board (THECB) 2025 Star Awards",
+     "source_url": "https://www.highered.texas.gov/texas-higher-ed-institutions-recognized-for-strengthening-classroom-to-workforce-pipeline/",
+     "source_title": "Texas Higher Education Coordinating Board, Texas Higher Ed Institutions Recognized for Strengthening Classroom to Workforce Pipeline",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0298-c1"
+    },
+    {
+     "text": "The release is dated December 2nd, 2025.",
+     "verbatim_quote": "December 2, 2025",
+     "source_url": "https://www.highered.texas.gov/texas-higher-ed-institutions-recognized-for-strengthening-classroom-to-workforce-pipeline/",
+     "source_title": "Texas Higher Education Coordinating Board, Texas Higher Ed Institutions Recognized for Strengthening Classroom to Workforce Pipeline",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0298-c2"
+    },
+    {
+     "text": "The Coordinating Board says South Plains College redesigned 65 technical education courses across seven departments and integrated artificial intelligence tools and open educational resources.",
+     "verbatim_quote": "South Plains College redesigned 65 technical education courses across seven departments, integrating artificial intelligence tools and open educational resources (OER) to reduce textbook costs",
+     "source_url": "https://www.highered.texas.gov/texas-higher-ed-institutions-recognized-for-strengthening-classroom-to-workforce-pipeline/",
+     "source_title": "Texas Higher Education Coordinating Board, Texas Higher Ed Institutions Recognized for Strengthening Classroom to Workforce Pipeline",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0298-c3"
+    },
+    {
+     "text": "South Plains College is among the recipients of the awards.",
+     "verbatim_quote": "The awards were given in three categories to South Plains College",
+     "source_url": "https://www.highered.texas.gov/texas-higher-ed-institutions-recognized-for-strengthening-classroom-to-workforce-pipeline/",
+     "source_title": "Texas Higher Education Coordinating Board, Texas Higher Ed Institutions Recognized for Strengthening Classroom to Workforce Pipeline",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0298-c4"
+    },
+    {
+     "text": "South Plains College says the Coordinating Board granted it a 2025 Star Award for AI-augmented course redesign.",
+     "verbatim_quote": "The Texas Higher Education Coordinating Board granted a 2025 Star Award to SPC for its strides in AI-augmented OER",
+     "source_url": "https://www.southplainscollege.edu/newsroom/2025_star_award.php",
+     "source_title": "South Plains College, SPC preps for 2026 with Star Award-winning OER, AI course redesign",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0298-c5"
+    },
+    {
+     "text": "The college says programs including automotive technology and welding use AI to focus coursework on simulations.",
+     "verbatim_quote": "OER in programs including automotive technology and welding integrates AI to focus coursework on simulations",
+     "source_url": "https://www.southplainscollege.edu/newsroom/2025_star_award.php",
+     "source_title": "South Plains College, SPC preps for 2026 with Star Award-winning OER, AI course redesign",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0298-c6"
+    },
+    {
+     "text": "The college's address is in Levelland.",
+     "verbatim_quote": "South Plains College 1401 College Avenue, Box 5, Levelland, TX 79336",
+     "source_url": "https://www.southplainscollege.edu/newsroom/2025_star_award.php",
+     "source_title": "South Plains College, SPC preps for 2026 with Star Award-winning OER, AI course redesign",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0298-c7"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the Coordinating Board's Star Awards release and South Plains College's own account."
+    }
+   ],
+   "id": "tx-2026-0298",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Coryell County commissioners table Resolution 2026-03 on data centers",
+   "summary": "The Coryell County Commissioners Court took up Resolution 2026-03 on data centers at its April 28th, 2026 meeting. The court tabled the resolution after a motion and a second. KXXV reports the resolution would have paused any proposed data center at the county level until the state of Texas does more research. KXXV also reports the court said any resolution would not be a complete ban on data centers.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Coryell County Commissioners Court",
+    "type": "county"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Coryell"
+    ],
+    "on_ercot": true,
+    "metro": "Killeen-Temple, TX"
+   },
+   "status": "pending",
+   "key_dates": [
+    {
+     "date": "2026-04-28",
+     "kind": "decided",
+     "note": "Commissioners table Resolution 2026-03 on data centers"
+    }
+   ],
+   "public_access": {
+    "room": "open_meeting",
+    "how": "The court meets in public and the county clerk posts its agendas and minutes online. Residents can ask the court to bring the resolution back.",
+    "url": "https://coryellcountyclerk.com/agendas-minutes/",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "The agenda and minutes come from the Coryell County Clerk's site. The minutes of May 12th, 2026 carry no data center item. Later 2026 minutes were not checked for a return of the resolution. The description of what the resolution would do comes only from KXXV.",
+   "claims": [
+    {
+     "text": "The April 28th, 2026 agenda listed Resolution 2026-03 on data centers.",
+     "verbatim_quote": "15. Discussion and consideration of Resolution 2026-03 on data centers.",
+     "source_url": "https://coryellcountyclerk.com/wp-content/uploads/2026/04/CC-AGENDA-APRIL-28.pdf",
+     "source_title": "Coryell County Commissioners Court, agenda for April 28, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0299-c1"
+    },
+    {
+     "text": "The court tabled the resolution after a motion and a second.",
+     "verbatim_quote": "15. The Court tabled the consideration of Resolution 2026-03 on data centers after a motion by Commissioner Kyle Matthews and a second by Commissioner Ryan Basham.",
+     "source_url": "https://coryellcountyclerk.com/wp-content/uploads/2026/05/April-28-2026-CC-Mins.pdf",
+     "source_title": "Coryell County Commissioners Court, minutes of April 28, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0299-c2"
+    },
+    {
+     "text": "KXXV reports commissioners voted to table a resolution on data centers.",
+     "verbatim_quote": "Coryell County Commissioners voted to table a decision on adopting a resolution to ban data center across the county.",
+     "source_url": "https://www.kxxv.com/news/local-news/in-your-neighborhood/coryell-county/coryell-county-commissioners-vote-to-pause-proposed-ban-on-data-centers",
+     "source_title": "KXXV, Coryell County commissioners vote to pause proposed ban on data centers",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0299-c3"
+    },
+    {
+     "text": "KXXV reports the resolution would pause proposed data centers at the county level until the state does more research.",
+     "verbatim_quote": "Instead, it would pause any proposed data center at the county level until further research is done by the state of Texas.",
+     "source_url": "https://www.kxxv.com/news/local-news/in-your-neighborhood/coryell-county/coryell-county-commissioners-vote-to-pause-proposed-ban-on-data-centers",
+     "source_title": "KXXV, Coryell County commissioners vote to pause proposed ban on data centers",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0299-c4"
+    },
+    {
+     "text": "KXXV reports the court said any resolution would not be a complete ban on data centers.",
+     "verbatim_quote": "During the meeting, the court said any resolution would not be a 100 percent ban on data centers.",
+     "source_url": "https://www.kxxv.com/news/local-news/in-your-neighborhood/coryell-county/coryell-county-commissioners-vote-to-pause-proposed-ban-on-data-centers",
+     "source_title": "KXXV, Coryell County commissioners vote to pause proposed ban on data centers",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0299-c5"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the Coryell County agenda and minutes recording the motion to table."
+    }
+   ],
+   "id": "tx-2026-0299",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Limestone County commissioners adopt a moratorium on data centers modeled on Hill County's",
+   "summary": "The Limestone County Commissioners Court voted on May 26th, 2026 to adopt a moratorium on data centers. The motion adopted the same moratorium as Hill County with Limestone County written in place of Hill County. The motion says the moratorium is to study what data centers would do to the county's water, electricity and land. All commissioners voted aye. The court entered the moratorium into the record at its July 14th, 2026 meeting.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Limestone County Commissioners Court",
+    "type": "county"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Limestone"
+    ],
+    "on_ercot": true,
+    "metro": null
+   },
+   "status": "decided",
+   "key_dates": [
+    {
+     "date": "2026-05-26",
+     "kind": "ordered",
+     "note": "Commissioners adopt a moratorium on data centers"
+    },
+    {
+     "date": "2026-07-14",
+     "kind": "ordered",
+     "note": "Commissioners enter the moratorium into the record"
+    }
+   ],
+   "public_access": {
+    "room": "closed",
+    "how": "The court meets in public and posts agendas and minutes on its CivicClerk portal.",
+    "url": "https://limestonecotx.portal.civicclerk.com/",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "Both quotes come from the court's own minutes served by its CivicClerk portal. The moratorium text itself was not read, so its length and terms are not stated. Hill County, whose moratorium this copied, reportedly rescinded its own after a developer lawsuit in June 2026 (Texas Tribune headline seen in search, not fetched). Whether Limestone's moratorium still stands after July 14th, 2026 was not checked.",
+   "claims": [
+    {
+     "text": "The meeting was held on May 26th, 2026.",
+     "verbatim_quote": "BE IT REMEMBERED that there came on Tuesday, May 26, 2026 on the hour of 9:00 AM, and",
+     "source_url": "https://limestonecotx.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=253,plainText=false)",
+     "source_title": "Limestone County Commissioners Court, minutes of May 26, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0300-c1"
+    },
+    {
+     "text": "The agenda item was a moratorium on data centers.",
+     "verbatim_quote": "11. Discuss and/or take action on moratorium on data centers.",
+     "source_url": "https://limestonecotx.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=253,plainText=false)",
+     "source_title": "Limestone County Commissioners Court, minutes of May 26, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0300-c2"
+    },
+    {
+     "text": "The motion adopted the Hill County moratorium with Limestone County in its place, to study the effect on water, electricity and land.",
+     "verbatim_quote": "Commissioner Forrest MOVED to approve adopting the same moratorium, which is to study what it would do to the County in the way of water, electricity, land and so forth. Substitute Limestone County in place of the word Hill County.",
+     "source_url": "https://limestonecotx.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=253,plainText=false)",
+     "source_title": "Limestone County Commissioners Court, minutes of May 26, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0300-c3"
+    },
+    {
+     "text": "All commissioners voted aye.",
+     "verbatim_quote": "ALL AYE MOTION CARRIED",
+     "source_url": "https://limestonecotx.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=253,plainText=false)",
+     "source_title": "Limestone County Commissioners Court, minutes of May 26, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0300-c4"
+    },
+    {
+     "text": "The court entered the moratorium into the record at a later meeting.",
+     "verbatim_quote": "For Record: Limestone County Moratorium on Data Centers approved at 05/26/26 meeting.",
+     "source_url": "https://limestonecotx.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=272,plainText=false)",
+     "source_title": "Limestone County Commissioners Court, minutes of July 14, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0300-c5"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the Limestone County minutes of May 26th and July 14th, 2026."
+    }
+   ],
+   "id": "tx-2026-0300",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "C1 Freestone 1 registers a data center building near Fairfield as CyrusOne develops a Freestone County campus",
+   "summary": "C1 Freestone 1, LLC registered the DFW20B fit-out with the Texas Department of Licensing and Regulation on August 4th, 2026. The state record places the building at 1354 FM 488 in Fairfield in Freestone County. It describes the work as the interior fit out of a data center building with an estimated cost of $100,000,000. The Comptroller lists the Freestone Data Center owned by C1 Freestone 1, LLC as a registered qualifying large data center project effective March 24th, 2026. CyrusOne says it is developing a multiphase data center campus in Freestone County that will use grid and onsite generation.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "C1 Freestone 1, LLC",
+    "type": "company"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Freestone"
+    ],
+    "on_ercot": true,
+    "metro": null
+   },
+   "status": "pending",
+   "key_dates": [
+    {
+     "date": "2026-03-24",
+     "kind": "effective",
+     "note": "Comptroller registration of the Freestone Data Center as a qualifying large data center project takes effect"
+    },
+    {
+     "date": "2026-08-04",
+     "kind": "filed",
+     "note": "DFW20B fit-out registered with TDLR"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "The registrations are state records with no public vote. Residents can read them on the TDLR project search and the Comptroller's data center lists and take questions to the Freestone County Commissioners Court.",
+    "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026026905",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "The TDLR record and the Comptroller list share the owner name C1 Freestone 1, LLC, but the Comptroller list gives no county. A second TDLR record, TABS2026026013, registered July 23rd, 2026, lists DFW20A at 1356 FM 488 in Fairfield with owner CL FREESTONE 1 LLC and an estimated cost of $500,000,000. Neither state record names CyrusOne, so the CyrusOne link rests on CyrusOne's own Freestone County page and the DFW naming. The Freestone County Times reported a reinvestment zone hearing for the project but those articles were not dated clearly enough to use.",
+   "claims": [
+    {
+     "text": "The TDLR record places the project in Freestone County.",
+     "verbatim_quote": "Freestone",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026026905",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026026905",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0301-c1"
+    },
+    {
+     "text": "The building sits at 1354 FM 488 in Fairfield.",
+     "verbatim_quote": "1354 FM 488",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026026905",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026026905",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0301-c2"
+    },
+    {
+     "text": "The owner on the record is C1 Freestone 1, LLC.",
+     "verbatim_quote": "C1 Freestone 1, LLC",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026026905",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026026905",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0301-c3"
+    },
+    {
+     "text": "The scope of work is the interior fit out of a data center building for the DFW20B facility.",
+     "verbatim_quote": "ONE STORY INTERIOR FIT OUT OF DATA CENTER BUILDING",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026026905",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026026905",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0301-c4"
+    },
+    {
+     "text": "The facility is named DFW20B.",
+     "verbatim_quote": "DFW20B",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026026905",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026026905",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0301-c5"
+    },
+    {
+     "text": "The estimated cost is $100,000,000.",
+     "verbatim_quote": "$100,000,000",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026026905",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026026905",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0301-c6"
+    },
+    {
+     "text": "The project was registered on August 4th, 2026.",
+     "verbatim_quote": "8/4/2026",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026026905",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026026905",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0301-c7"
+    },
+    {
+     "text": "The Comptroller lists the Freestone Data Center owned by C1 Freestone 1, LLC with an effective date of March 24th, 2026.",
+     "verbatim_quote": "Freestone Data Center 03/24/2026 C1 Freestone 1, LLC",
+     "source_url": "https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php",
+     "source_title": "Texas Comptroller of Public Accounts, Data Center Lists",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0301-c8"
+    },
+    {
+     "text": "The entry sits on the Comptroller's list of registered qualifying large data center projects.",
+     "verbatim_quote": "Registered Qualifying Large Data Center Projects",
+     "source_url": "https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php",
+     "source_title": "Texas Comptroller of Public Accounts, Data Center Lists",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0301-c9"
+    },
+    {
+     "text": "CyrusOne says it is developing a multiphase data center campus in Freestone County.",
+     "verbatim_quote": "CyrusOne is developing a state-of-the-art, multiphase data center campus in Freestone County, Texas",
+     "source_url": "https://www.cyrusone.com/data-centers/north-america/freestone-county-texas",
+     "source_title": "CyrusOne, Freestone County, Texas data center page",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0301-c10"
+    },
+    {
+     "text": "CyrusOne says the campus will use grid and onsite generation.",
+     "verbatim_quote": "This multiphase campus will utilize both grid and onsite generation to power our facilities.",
+     "source_url": "https://www.cyrusone.com/data-centers/north-america/freestone-county-texas",
+     "source_title": "CyrusOne, Freestone County, Texas data center page",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0301-c11"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the state construction registration, the Comptroller's list of qualifying large data center projects and CyrusOne's Freestone County page."
+    }
+   ],
+   "id": "tx-2026-0301",
+   "last_verified": "2026-12-01"
+  },
+  {
+   "title": "Spur DC Owner LLCs register two Project Hyper data center buildings in Kent County with the state",
+   "summary": "Two Project Hyper data center buildings were registered with the Texas Department of Licensing and Regulation on October 1st, 2026. The state records place Spur Building 1 and Spur Building 2 in Kent County. Each record lists an estimated cost of $2,400,000,000 and describes a single story data center. The owners are listed as Spur DC Owner 1 LLC and Spur DC Owner 2 LLC. DatacenterDynamics reports that Crusoe filed for the two buildings in Jayton.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Spur DC Owner 1 LLC and Spur DC Owner 2 LLC",
+    "type": "company"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Kent"
+    ],
+    "on_ercot": true,
+    "metro": null
+   },
+   "status": "pending",
+   "key_dates": [
+    {
+     "date": "2026-10-01",
+     "kind": "filed",
+     "note": "Spur Building 1 and Spur Building 2 registered with TDLR"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "The registrations are state construction records with no public vote. Residents can read them on the TDLR project search and take questions to the Kent County Commissioners Court.",
+    "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027002494",
+    "closes": null
+   },
+   "confidence": "high",
+   "notes_for_editor": "The TDLR records TABS2027002494 and TABS2027002499 carry the county, owners, cost, date and scope. Neither names Crusoe. The Crusoe attribution rests on DatacenterDynamics. The records list the location as Country Road 233 and P2390 with no street address. No Kent County abatement or reinvestment zone record was found. The decider is the owner named on the state records, since no primary source names Crusoe.",
+   "claims": [
+    {
+     "text": "The first record is for Project Hyper Spur Building 1.",
+     "verbatim_quote": "Project Hyper - Spur Building 1",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027002494",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2027002494",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0302-c1"
+    },
+    {
+     "text": "The record places the project in Kent County.",
+     "verbatim_quote": "Kent",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027002494",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2027002494",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0302-c2"
+    },
+    {
+     "text": "The scope describes a single story data center.",
+     "verbatim_quote": "Single story data center including office space, multiple data centers and associated support spaces.",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027002494",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2027002494",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0302-c3"
+    },
+    {
+     "text": "The estimated cost is $2,400,000,000.",
+     "verbatim_quote": "$2,400,000,000",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027002494",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2027002494",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0302-c4"
+    },
+    {
+     "text": "The owner of Spur Building 1 is Spur DC Owner 1 LLC.",
+     "verbatim_quote": "Spur DC Owner 1 LLC",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027002494",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2027002494",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0302-c5"
+    },
+    {
+     "text": "The project was registered on October 1st, 2026.",
+     "verbatim_quote": "10/1/2026",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027002494",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2027002494",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0302-c6"
+    },
+    {
+     "text": "A second record covers Spur Building 2 with owner Spur DC Owner 2 LLC.",
+     "verbatim_quote": "Spur DC Owner 2 LLC",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2027002499",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2027002499",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0302-c7"
+    },
+    {
+     "text": "The second record is for Project Hyper Spur Building 2.",
+     "verbatim_quote": "Project Hyper - Spur Building 2",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2027002499",
+     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2027002499",
+     "source_type": "primary_official",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0302-c8"
+    },
+    {
+     "text": "DatacenterDynamics reports that Crusoe filed for the two buildings in Jayton.",
+     "verbatim_quote": "Crusoe has filed for two data center building developments in Jayton, Texas.",
+     "source_url": "https://datacenterdynamics.com/en/news/crusoe-files-for-48bn-data-center-campus-in-jayton-texas",
+     "source_title": "DatacenterDynamics, Crusoe files for $4.8bn data center campus in Jayton, Texas",
+     "source_type": "journalism",
+     "fetched": "2026-12-01",
+     "id": "tx-2026-0302-c9"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "note": "Admitted from the two state construction registrations for Project Hyper."
+    }
+   ],
+   "id": "tx-2026-0302",
+   "last_verified": "2026-12-01"
   }
  ]
 }
