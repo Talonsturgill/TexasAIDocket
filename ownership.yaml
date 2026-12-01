@@ -459,6 +459,22 @@ rules:
       only route back if a parser turns out to have been wrong, because ERCOT keeps no
       archive to refetch from. One file per feed per day, written once and never revised.
 
+  # THE AI BILL TRACKER'S READING, written by `.github/workflows/bills.yml` from the Legislature's
+  # bulk FTP. It is
+  # a cron collector like the data center registry, so it runs as `gridwatch`, the actor that
+  # already owns unattended collectors and may already rebuild docs/. A second actor for the
+  # same shape of job would be a second set of rules to keep in step for no extra protection.
+  #
+  # `tx.json`, `index.json` and `moved.json` are rewritten in full on every reading, because a
+  # bill's state is REVISED, not appended. `changes.jsonl` is the one history here and it is
+  # append only: it records the day each bill moved, which no later reading can recover.
+  - path: "ledger/bills/**"
+    owner: gridwatch
+    append_only: false
+  - path: "ledger/bills/changes.jsonl"
+    owner: gridwatch
+    append_only: true
+
   # ---------------------------------------------------------------- the site: THE GATES
   # A routine that can edit the gate that judges it has no gate.
   #
