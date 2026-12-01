@@ -46,6 +46,7 @@ from site_pages.feeds import *
 from site_pages.editorial import *
 from site_pages.policies import *
 from site_pages.datacenters import *
+from site_pages.agency_ai import *
 from site_pages.bills import *
 
 
@@ -389,6 +390,14 @@ def build(out: Path, today: str) -> dict:
             if _f.get("effective"):
                 _rcnums.add(str(_f["effective"]))
         w("registry-changes/index.html", registry_changes_page(_rc, today), _rcnums)
+    # WHAT TEXAS AGENCIES BUY IN AI. Read every morning by .github/workflows/agencyai.yml from
+    # DIR's vendor sales reports on data.texas.gov. The index is written even before the first
+    # reading so the footer link is never a dead one. Every figure is computed by agency_ai.
+    _ag = agency_ai.load()
+    _agnums = agency_ai.numerals(_ag)
+    w("agency-ai/index.html", agency_ai_index(_ag, today), _agnums)
+    for _r in agency_ai.published(_ag):
+        w(f"agency-ai/{_r['id']}/index.html", agency_ai_item(_r, _ag, today), _agnums)
     # THE SECOND STATE REGISTER. Every numeral on that page is computed by tdlr_projects from
     # the filings, so the authorised set is built by calling the same functions rather than by
     # listing figures here.

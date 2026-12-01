@@ -395,6 +395,15 @@ jobs:
       - name: Grid watch collector self-test (hermetic, gates every collection)
         run: python3 scripts/gridwatch/gridwatch_collect.py --self-test
 
+      # THE AGENCY AI REGISTER. Classifier, collector and the site's own checks, all hermetic.
+      # The live read runs in agencyai.yml, never here.
+      - name: Agency AI register self-tests (classifier, collector, site checks)
+        run: |
+          python3 scripts/agencyai/classify.py --self-test
+          python3 scripts/agencyai/collect.py --self-test
+          python3 scripts/site/agency_ai.py --self-test
+          python3 scripts/site/agency_ai.py
+
       - name: Calendar arithmetic self-test (an item is not a date, and a gap is information)
         run: |
           # The record page plots 122 EVENTS rather than 64 items, because half the items carry
