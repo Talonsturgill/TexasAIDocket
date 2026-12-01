@@ -1,0 +1,129 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.2458,
+        0.645,
+        0.6471
+      ],
+      "band_ratio": 1.2474
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot stands inside something built"
+      ],
+      "bands": [
+        0.3235,
+        0.6071,
+        0.3456
+      ],
+      "band_ratio": 0.8193
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "console error: TXBENCH: RELIEF {\"height_range\":26.262717247009277,\"materials\":6,\"cast_fraction\":0.1635804183813443,\"area\":1,\"render_ms\":6778.300000000745}"
+      ],
+      "bands": [
+        0.4601,
+        0.7836,
+        0.8088
+      ],
+      "band_ratio": 1.1725
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.1345,
+        0.3235,
+        0.4743
+      ],
+      "band_ratio": 1.4905
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.3403,
+        0.9307,
+        0.8952
+      ],
+      "band_ratio": 1.2264
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 69% of this slide's own average craft density (top 91% / mid 100% / bottom 56% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "console error: slide-06 seats [{\"kind\":\"single\",\"seats\":100,\"flush\":72,\"proud\":28,\"frost\":0},{\"kind\":\"all\",\"seats\":100,\"flush\":95,\"proud\":0,\"frost\":5}]",
+        "console error: TXBENCH: RELIEF {\"height_range\":46.99060190280921,\"materials\":17,\"cast_fraction\":0.29544084362139916,\"area\":1,\"render_ms\":17362.400000000373}"
+      ],
+      "bands": [
+        0.9139,
+        1.0,
+        0.5607
+      ],
+      "band_ratio": 0.6898
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.2836,
+        0.6933,
+        0.9338
+      ],
+      "band_ratio": 1.4358
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [
+        "console error: slide-08 cups 50000 in 50 blocks",
+        "console error: TXBENCH: RELIEF {\"height_range\":80.01990667192584,\"materials\":12,\"cast_fraction\":0.6238986625514403,\"area\":1,\"render_ms\":15868.700000001118}"
+      ],
+      "bands": [
+        0.5252,
+        0.645,
+        0.5239
+      ],
+      "band_ratio": 0.9308
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "a drawn rule crosses the glyph band of 'Rice says it could help robots, prosthet' (canvas edge .pixels at 121,215 837x4) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'Rice says it could help robots, prosthet' (canvas edge .pixels at 121,224 837x3.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass"
+      ],
+      "bands": [
+        0.5483,
+        0.4517,
+        0.7261
+      ],
+      "band_ratio": 1.2471
+    }
+  ],
+  "fails": 0,
+  "warns": 14,
+  "verdict": "WARN"
+}

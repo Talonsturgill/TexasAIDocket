@@ -1,0 +1,67 @@
+{
+ "lens": "craft",
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.0
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 8.0
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 8.0
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 6.5
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.5
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.0
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.0
+  }
+ ],
+ "weighted_score": 7.29,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Rebuild the close as a low macro at the bench edge with the clipped patch filling half the frame and the window opened onto the sky, and give the cover a raked three-quarter camera with light through the elastomer.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 9,
+   "problem": "Empty peach bench fills the middle, a violet shadow from nothing in frame, a flat cobalt wall with no sky, the clipped patch about a fifth of the frame.",
+   "fix": "Bench-edge camera about 25 cm out so the clipped patch fills the lower 55 percent, remove the occluder's shadow, a real window onto the sky."
+  },
+  {
+   "slide": 5,
+   "problem": "No dominant subject, the patch small at the right edge, the clipper cut by the footer, a blank top wash.",
+   "fix": "The planned ring round a centred patch filling 60 percent of the frame, the clipper inside the safe area."
+  },
+  {
+   "slide": 1,
+   "problem": "A frontal flat pink plane, the tweezers a sliver, no transmitted light, nothing casts, a muddy grey corner under the footer.",
+   "fix": "Rotate the patch to three-quarter, tines fully in frame, backlight with a warm shadow, lift the bottom band off grey."
+  },
+  {
+   "slide": 4,
+   "problem": "A noisy wavy procedural plate texture and a desaturated mauve haze top right.",
+   "fix": "Fine concentric fly-cut marks at low amplitude and the upper right pushed to cobalt violet."
+  }
+ ],
+ "notes": "Accent slips: S9 clip jaws toothed orange, S7 heated plate saturated orange rather than dusk ember."
+}

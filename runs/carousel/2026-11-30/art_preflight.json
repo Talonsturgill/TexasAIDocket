@@ -1,0 +1,238 @@
+{
+  "version": 2,
+  "selected": [
+    1,
+    6,
+    9
+  ],
+  "inputs": {
+    "slides/slide-01.html": "570411f563d96e5ccda46ee0cf3477de657a1a2de894865f88d44046b1aec29f",
+    "render/slide-01.png": "d8bed122b366b06860539a04351dfb22c9904f866a12b15466514dafc0ec5db3",
+    "assets/js/deck/2026-11-30-skin-bespoke.js": "c4a67e7e0f3a4210a2a68d66621394ea6f148a889ffe3a19efeacd794aef50b4",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-06.html": "fb14d39b8ad248ef26368f70285c9aed2718345e77c09baf6b959c808db7e663",
+    "render/slide-06.png": "72d3147ad22accdbb0d8adc815aa0eb51d6d35b380f3e452d4d00e53d770a0ed",
+    "assets/js/txbench.js": "6aee9f0f657aa8723a635683cb6482a2a0ad31aabcd5a633e3cb3a4d34f1f638",
+    "slides/slide-09.html": "980b4b9ce034590cee35f28c04f42717752f25375c2966917d0b89324ee64502",
+    "render/slide-09.png": "86fe9e004af4a5b41b7f693a240b3e27841f438b60931229dc810bdb84a9cf6e"
+  },
+  "value_measurements": [
+    {
+      "frame": "slide-01.png",
+      "median_L": 46.5,
+      "mid": 0.528,
+      "dark": 0.0,
+      "grey_mid": 0.018,
+      "vivid": 0.828,
+      "median_C": 47.8
+    },
+    {
+      "frame": "slide-06.png",
+      "median_L": 36.0,
+      "mid": 0.492,
+      "dark": 0.012,
+      "grey_mid": 0.025,
+      "vivid": 0.814,
+      "median_C": 51.2
+    },
+    {
+      "frame": "slide-09.png",
+      "median_L": 55.9,
+      "mid": 0.684,
+      "dark": 0.001,
+      "grey_mid": 0.005,
+      "vivid": 0.666,
+      "median_C": 37.0
+    }
+  ],
+  "review": {
+    "decision": "accept",
+    "inputs": {
+      "slides/slide-01.html": "570411f563d96e5ccda46ee0cf3477de657a1a2de894865f88d44046b1aec29f",
+      "render/slide-01.png": "d8bed122b366b06860539a04351dfb22c9904f866a12b15466514dafc0ec5db3",
+      "assets/js/deck/2026-11-30-skin-bespoke.js": "c4a67e7e0f3a4210a2a68d66621394ea6f148a889ffe3a19efeacd794aef50b4",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-06.html": "fb14d39b8ad248ef26368f70285c9aed2718345e77c09baf6b959c808db7e663",
+      "render/slide-06.png": "72d3147ad22accdbb0d8adc815aa0eb51d6d35b380f3e452d4d00e53d770a0ed",
+      "assets/js/txbench.js": "6aee9f0f657aa8723a635683cb6482a2a0ad31aabcd5a633e3cb3a4d34f1f638",
+      "slides/slide-09.html": "980b4b9ce034590cee35f28c04f42717752f25375c2966917d0b89324ee64502",
+      "render/slide-09.png": "86fe9e004af4a5b41b7f693a240b3e27841f438b60931229dc810bdb84a9cf6e"
+    },
+    "frames": [
+      {
+        "slide": 1,
+        "role": "cover",
+        "subject": "A three-quarter view of a translucent peach and pink elastomer patch filling the lower half of the frame. Inside it, cobalt serpentines on the upper plane cross violet serpentines on a lower plane at about 90 degrees, both running on the diagonal. A gold rimmed contact strip with five pinned pads runs along its near left edge. Two steel tweezer tines, the upper one tapered and slotted, pinch that strip from the left. A warm glow sits under the patch's rim.",
+        "visual_consequence": "At 432 px (proof) and at native size (r2c1, r2c2), two distinct layers of wiring cross inside one soft skin held up in tweezers. Colour and depth separate the planes, so the claim of thin silicon in two layers within a soft material reads without the headline. The patch rim clears the dek by more than 100 px. The new darken-only seat keeps 'texasaidocket.com' and the claim ids clear and legible (r3c1, r3c2).",
+        "weakness": "The lower tweezer tine is blown out to a nearly flat white slab with no steel modelling (r2c1, about x 0 to 560, y 690 to 830). The glow under the rim clips toward white (r3c1 and r3c2, around x 500 to 800, y 300 to 500), so it reads as a bloom rather than warm light on a surface. The contact pads have washed out to pale cream and no longer read clearly as gold (r2c1). None of these breaks the subject or the encoding at feed size.",
+        "repair": "None needed for the audition. If the frame is touched again, bring the lower tine and the glow down below clipping so both keep form, and give the pads back their gold albedo.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "slides/slide-01.html": "570411f563d96e5ccda46ee0cf3477de657a1a2de894865f88d44046b1aec29f",
+          "render/slide-01.png": "d8bed122b366b06860539a04351dfb22c9904f866a12b15466514dafc0ec5db3",
+          "assets/js/deck/2026-11-30-skin-bespoke.js": "c4a67e7e0f3a4210a2a68d66621394ea6f148a889ffe3a19efeacd794aef50b4",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+        }
+      },
+      {
+        "slide": 6,
+        "role": "evidence",
+        "subject": "Two cerulean anodised aluminium racks shown in relief, each with 10 by 10 chamfered seats holding peach silicone chips. A braided grey cord enters the left rack through a hex nut, and three gold strands with routed gold traces enter the right rack. Pills label them 'One mixed signal' and 'All three channels'. They sit on a stippled violet field.",
+        "visual_consequence": "This frame is unchanged, and its source and render digests match the prior reviews. The left rack is visibly disordered, with 28 proud chips casting violet shadows. The right rack is almost perfectly seated, with 5 frosted blanks. One cord against three strands is the cause, so the 72 against 95 contrast reads as a count without the headline.",
+        "weakness": "The fine ribbing on the anodised faces reads as a ripple at native size (r1c1, r2c2) but does not moire at 432 px. The five frosted seats could pass for empty sockets without the dek. Two left rack chips (row 3 col 4, row 6 col 6) are shifted rather than tilted.",
+        "repair": "None needed.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-11-30-skin-bespoke.js": "c4a67e7e0f3a4210a2a68d66621394ea6f148a889ffe3a19efeacd794aef50b4",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-06.html": "fb14d39b8ad248ef26368f70285c9aed2718345e77c09baf6b959c808db7e663",
+          "render/slide-06.png": "72d3147ad22accdbb0d8adc815aa0eb51d6d35b380f3e452d4d00e53d770a0ed",
+          "assets/js/txbench.js": "6aee9f0f657aa8723a635683cb6482a2a0ad31aabcd5a633e3cb3a4d34f1f638"
+        }
+      },
+      {
+        "slide": 9,
+        "role": "close",
+        "subject": "A pink three layer patch on a lilac handling film at the front edge of a matte peach bench. Three stainless alligator clips with coil springs, cobalt caps and orange toothed jaws bite its front edge, and translucent sheathed leads run to the right. A teal radio board sits behind it, and a blurred jar, a stand and lilac window uprights stand behind the type.",
+        "visual_consequence": "The camera, patch, clips and leads are the accepted build. Each clip's jaws close on the patch's edge with an attached shadow on the bench. Three channels clipped to a prototype on a lab bench reads as a device still being tested, which is the close's point.",
+        "weakness": "The window repair did not visibly land. At native size (r1c1, r1c2) and at 432 px, the field behind the type is still an even cobalt plane. The only change is a soft lavender band about 100 px tall across the very top. I see no cloud forms, horizon, sky gradient or glass reflection, so the window still reads as a wall, which is what the panel charged. The clip handles remain faceted blocks, and the patch reads as a tinted pink slab rather than clear elastomer.",
+        "repair": "None needed for the audition. For the panel's window charge, give the window a visible sky: a cobalt to peach v2wonder gradient with a bright horizon just above the bench line and one or two soft cloud masses beside the type rather than behind it. Then add a thin specular streak on the glass so the uprights read as mullions.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-11-30-skin-bespoke.js": "c4a67e7e0f3a4210a2a68d66621394ea6f148a889ffe3a19efeacd794aef50b4",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-09.html": "980b4b9ce034590cee35f28c04f42717752f25375c2966917d0b89324ee64502",
+          "render/slide-09.png": "86fe9e004af4a5b41b7f693a240b3e27841f438b60931229dc810bdb84a9cf6e"
+        }
+      }
+    ]
+  },
+  "plan": {
+    "hardest_frame": 6,
+    "visual_argument": "Rice's skin sensor drawn from the fingertip down into its own silicon and back out to the bench. The deck opens on the clear patch held up to the light in steel tweezers, shows the old one cord problem on a lab bench, the oriented elements in plan and the two layers in section, then carries every result as a physical count, eight objects on a tray, two racks of 100 seats, a stack of 98 shims with 2 apart, a strip of 50,000 dimples, before closing on the patch clipped to its leads on a Rice bench.",
+    "build_risk": "Frame 6 must make a floor and an approximation read as two racks of 100 seats at 432 px without becoming a chart or flat blocks, and the five frosted seats must read as unstated rather than unfinished.",
+    "distinct_from_recent": "Nov 29 drew a creek crossing, a tiled watershed, a cold plate, a plate stack, glass forms and a county relief. Nov 27 drew racks, paper reams and a Register page. Nov 26 a turboshaft and a hangar. Nov 25 glass lungs and folders. Nov 24 drone aerials over roofs. None drew a fingertip macro, a skin sensor, a lab bench of rigs, seat racks, a shim stack or a dimpled strip."
+  },
+  "frame_inputs": {
+    "1": {
+      "slides/slide-01.html": "570411f563d96e5ccda46ee0cf3477de657a1a2de894865f88d44046b1aec29f",
+      "render/slide-01.png": "d8bed122b366b06860539a04351dfb22c9904f866a12b15466514dafc0ec5db3",
+      "assets/js/deck/2026-11-30-skin-bespoke.js": "c4a67e7e0f3a4210a2a68d66621394ea6f148a889ffe3a19efeacd794aef50b4",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+    },
+    "6": {
+      "assets/js/deck/2026-11-30-skin-bespoke.js": "c4a67e7e0f3a4210a2a68d66621394ea6f148a889ffe3a19efeacd794aef50b4",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-06.html": "fb14d39b8ad248ef26368f70285c9aed2718345e77c09baf6b959c808db7e663",
+      "render/slide-06.png": "72d3147ad22accdbb0d8adc815aa0eb51d6d35b380f3e452d4d00e53d770a0ed",
+      "assets/js/txbench.js": "6aee9f0f657aa8723a635683cb6482a2a0ad31aabcd5a633e3cb3a4d34f1f638"
+    },
+    "9": {
+      "assets/js/deck/2026-11-30-skin-bespoke.js": "c4a67e7e0f3a4210a2a68d66621394ea6f148a889ffe3a19efeacd794aef50b4",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-09.html": "980b4b9ce034590cee35f28c04f42717752f25375c2966917d0b89324ee64502",
+      "render/slide-09.png": "86fe9e004af4a5b41b7f693a240b3e27841f438b60931229dc810bdb84a9cf6e"
+    }
+  },
+  "needs_review": [],
+  "shipped_inputs": {
+    "slides/slide-01.html": "570411f563d96e5ccda46ee0cf3477de657a1a2de894865f88d44046b1aec29f",
+    "slide-01.png": "d8bed122b366b06860539a04351dfb22c9904f866a12b15466514dafc0ec5db3",
+    "slides/slide-06.html": "fb14d39b8ad248ef26368f70285c9aed2718345e77c09baf6b959c808db7e663",
+    "slide-06.png": "72d3147ad22accdbb0d8adc815aa0eb51d6d35b380f3e452d4d00e53d770a0ed",
+    "slides/slide-09.html": "980b4b9ce034590cee35f28c04f42717752f25375c2966917d0b89324ee64502",
+    "slide-09.webp": "f6337526624074e7fc5c05a0deb7d6fb1bd5c3f7426d43da60b6a1e9da18f672"
+  },
+  "encodings": [
+    {
+      "to": "slide-01.png",
+      "to_sha256": "d8bed122b366b06860539a04351dfb22c9904f866a12b15466514dafc0ec5db3",
+      "from_sha256": "d8bed122b366b06860539a04351dfb22c9904f866a12b15466514dafc0ec5db3",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-06.png",
+      "to_sha256": "72d3147ad22accdbb0d8adc815aa0eb51d6d35b380f3e452d4d00e53d770a0ed",
+      "from_sha256": "72d3147ad22accdbb0d8adc815aa0eb51d6d35b380f3e452d4d00e53d770a0ed",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-09.webp",
+      "to_sha256": "f6337526624074e7fc5c05a0deb7d6fb1bd5c3f7426d43da60b6a1e9da18f672",
+      "from_sha256": "86fe9e004af4a5b41b7f693a240b3e27841f438b60931229dc810bdb84a9cf6e",
+      "psnr_db": 40.141
+    }
+  ]
+}

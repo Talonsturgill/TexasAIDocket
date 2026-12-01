@@ -1,0 +1,72 @@
+{
+ "lens": "craft",
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.0
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.8
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 8.0
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 7.0
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.5
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.0
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.5
+  }
+ ],
+ "weighted_score": 7.4,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Rebuild the cover so the patch fills at least half the frame, lit from behind, with real two-arm tweezers and a contact glow.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 1,
+   "problem": "The patch fills only 30 to 40 percent and sits below a gradient void, the tweezer is one flat slab, no contact or transmitted light, the planes merge at 432 px.",
+   "fix": "Push the camera in so the patch fills half the frame, key it from behind, model both tweezer arms, add a warm contact glow."
+  },
+  {
+   "slide": 5,
+   "problem": "A loose flat lay on empty felt, the patch and board tiny, the finger a severed tube, the clipper flat slabs.",
+   "fix": "Tighten the ring round a patch scaled about 1.5 times and bring a fingertip in pressing the patch."
+  },
+  {
+   "slide": 9,
+   "problem": "Flat orange bench with an unexplained shadow, a blurred cobalt wall instead of the planned window, a dead band from y 850 to 1150.",
+   "fix": "Build the mullioned window onto the sky, maple grain, camera at bench-edge height."
+  },
+  {
+   "slide": 8,
+   "problem": "At 432 px the strip reads as striped ribbing, and pegboard holes sit in type zones.",
+   "fix": "Wider ribs every block, every tenth wider, holes off the type."
+  },
+  {
+   "slide": 7,
+   "problem": "The strays read as cobalt plates and the heated plate as an orange candy slab.",
+   "fix": "Strays in the stack's warm steel, heated plate steel with an edge glow."
+  }
+ ],
+ "notes": "Accent leaks: orange-ember reads on the gold bar of 1, the pad rims of 4 and the clip jaws of 9. Judged partly against a stale contact sheet."
+}

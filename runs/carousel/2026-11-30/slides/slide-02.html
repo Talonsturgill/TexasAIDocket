@@ -1,0 +1,331 @@
+<!doctype html>
+<!-- 2026-11-30, frame 2 of 9. ONE READING (c5). A lab bench in a window lit room, seen from a stool's height: a two jaw
+     stretching jig pulling a peach strip, a polished steel mandrel with a strip bent over it and a ceramic hot plate with
+     a strip on its ember top. The three gold leads run to one point at the front of the bench, twist round each other
+     into a steel ferrule and leave it as ONE grey braided cord that runs off the bench edge toward the camera. No lead
+     and no rig is labelled: the release does not map the channels. Headline top right over the painted block wall,
+     dek bottom left over the cabinet front beside the cord. Drawn to illustrate: no real lab, no logo, no text. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:356px; top:150px; width:650px; text-align:right">One reading, three possible causes</h1>
+<p class="dek" id="dek" style="left:76px; top:1062px; width:615px; font-size:27px">In a conventional flexible sensor one change in electrical resistance can mean the material was stretched, bent or heated. Here three rigs share one cord. Nothing on it says which one moved.</p>
+
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-11-30-skin-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The old problem", counter: "02 / 09", src: "c5", fit: { min: 72, max: 96, maxLines: 3 } });
+
+  /* this frame draws no figure: FIG is empty by the brief, and the art draws no count from it */
+  if (Object.keys(window.FIG).length !== 0) throw new Error('frame 2 carries no figure, FIG must be empty');
+
+  const R = CH.stage(TXT, gl, W, { fov: 50, near: 0.02, far: 30, fog: 0 });
+  const rnd = CH.rng(CH.SEED + 202);
+  const V = (a) => new THREE.Vector3(a[0], a[1], a[2]);
+  const tex = (w, h, paint, rep) => CH.canvasTex(THREE, w, h, paint, rep);
+  const sh = (o) => { o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return o; };
+  const rb = (w, h, d, r, m) => sh(TXT.roundedBox(w, h, d, r, m));
+  const phys = (name, o) => { const m = new THREE.MeshPhysicalMaterial(o); m.name = name; return m; };
+
+  /* ---- THE ROOM, metres. x right, y up, z toward the camera. Back wall inner face at z = -1.5. ---------------------- */
+  const RW = 4.4, RD = 3.6, RH = 3.0, BLOCK = 0x5a6fd8;
+  const room = TXT.interior(R, { w: RW, d: RD, h: RH, floor: 'concrete', wall: BLOCK, trim: 0x1c2a7a, window: null, ceiling: true, light: 0.6 });
+  TXT.studio(R, Object.assign(CH.studioOpts({ w: 5, d: 5 }), { softbox: 1.6 }));
+  R.scene.remove(R.studio.sweep); R.room = room;
+  R.scene.background = new THREE.Color(0x24308a);
+
+  /* painted concrete block: 0.4 x 0.2 m courses, struck joints, a satin cobalt paint with roller stipple */
+  const blockTex = tex(1024, 1024, (g, w, h) => {
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 12000; i++) { g.fillStyle = 'rgba(' + (rnd() < 0.5 ? '196,204,240' : '255,255,255') + ',' + (0.2 + rnd() * 0.35) + ')'; const s = 1 + rnd() * 3; g.fillRect(rnd() * w, rnd() * h, s, s); }
+    g.strokeStyle = 'rgba(70,78,150,0.9)'; g.lineWidth = 6;
+    for (let r = 0; r <= 8; r++) { const y = r * h / 8; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke();
+      for (let c = 0; c < 4; c++) { const x = (c + (r % 2 ? 0.5 : 0)) * w / 4; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + h / 8); g.stroke(); } }
+  });
+  room.children.forEach((c) => {
+    if (!c.isMesh || !c.material || !c.material.color || c.material.color.getHex() !== new THREE.Color(BLOCK).getHex()) return;
+    const t = blockTex.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    const along = Math.abs(c.position.z + RD / 2) < 0.01 ? RW : RD; t.repeat.set(along / 1.6, RH / 1.6);
+    const m = new THREE.MeshStandardMaterial({ color: BLOCK, roughness: 0.82, name: 'block-paint' }); m.userData.txSurface = false; c.material = m; c.userData.txSurface = false;
+  });
+  const BACK = -RD / 2 + 0.1;                                   /* the back wall's inner face */
+
+  /* ---- THE BENCH: a cobalt violet epoxy resin top on painted steel cabinets ----------------------------------------- */
+  const TOP_Y = 0.92, TOP_T = 0.032, BZ1 = BACK + 0.02, BZ0 = BZ1 + 0.76, BW = 2.6;   /* BZ0 is the front edge */
+  const resin = phys('phenolic-resin-top', { color: 0x1f9a94, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3, metalness: 0 });
+  resin.userData.txSurface = 'plastic';
+  const top = rb(BW, TOP_T, BZ0 - BZ1, 0.008, resin); top.position.set(0, TOP_Y - TOP_T / 2, (BZ0 + BZ1) / 2); R.scene.add(top);
+  /* a 25 mm drip groove routed along the front, so the edge catches two highlights */
+  const groove = rb(BW - 0.04, 0.004, 0.006, 0.0015, phys('phenolic-resin-groove', { color: 0x0f5a5a, roughness: 0.5 }));
+  groove.position.set(0, TOP_Y - TOP_T - 0.0005, BZ0 - 0.025); R.scene.add(groove);
+  const cabPaint = phys('painted-steel-cabinet', { color: 0x2f4db4, roughness: 0.45, metalness: 0.25, clearcoat: 0.35, clearcoatRoughness: 0.4 });
+  /* the lab's instruments: machined steel and bead blasted aluminium, cool so the ember plate is the one warm accent */
+  const steel = phys('machined-steel', { color: 0x98a8c8, metalness: 0.88, roughness: 0.3, anisotropy: 0.6 }), alu = phys('brushed-aluminium', { color: 0xb2c0da, metalness: 0.82, roughness: 0.36, anisotropy: 0.7 }), gold = CH.goldMat(K);
+  const CAB_Z = BZ0 - 0.05;
+  const carcass = rb(BW - 0.08, TOP_Y - TOP_T - 0.1, 0.6, 0.01, cabPaint); carcass.position.set(0, (TOP_Y - TOP_T + 0.1) / 2, CAB_Z - 0.3); R.scene.add(carcass);
+  const kick = rb(BW - 0.12, 0.1, 0.5, 0.006, phys('rubber-kick', { color: 0x161a4a, roughness: 0.8 })); kick.position.set(0, 0.05, CAB_Z - 0.34); R.scene.add(kick);
+  /* THE CABINET FRONT: one painted steel face with a soft sheen falling off from the lip down, a single door reveal and a
+   * steel nosing on the bench edge. Nothing seamed or blocky sits behind the dek. */
+  const sheenTex = tex(8, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h);
+    gr.addColorStop(0, '#9fb6ff'); gr.addColorStop(0.12, '#6f8cf0'); gr.addColorStop(0.5, '#4565d6'); gr.addColorStop(1, '#2a3c9e'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const frontM = phys('painted-steel-cabinet-front', { color: 0xffffff, map: sheenTex, roughness: 0.34, metalness: 0.2, clearcoat: 0.6, clearcoatRoughness: 0.25 });
+  frontM.userData.txSurface = 'paint';
+  const FH = TOP_Y - TOP_T - 0.1, doors = [];
+  const front = rb(BW - 0.08, FH - 0.01, 0.022, 0.006, frontM); front.position.set(0, 0.1 + FH / 2, CAB_Z + 0.011); R.scene.add(front); doors.push(front);
+  const rev = rb(0.004, FH - 0.06, 0.004, 0.0015, phys('door-reveal', { color: 0x14206a, roughness: 0.7 })); rev.position.set(0.34, 0.1 + FH / 2, CAB_Z + 0.0225); R.scene.add(rev);
+  const nosing = rb(BW, 0.007, 0.006, 0.0025, steel); nosing.position.set(0, TOP_Y - 0.0035, BZ0 + 0.002); R.scene.add(nosing);
+  const plateM = phys('cream-plastic-plate', { color: 0xf3ead8, roughness: 0.35, clearcoat: 0.4 });
+
+  /* ---- THE STRIPS. The skin, clear peach elastomer warmed so it reads peach, with a faint silicon serpentine ------- */
+  const elast = phys('elastomer-peach', { color: 0xffbf98, roughness: 0.2, transmission: 0.35, thickness: 0.002, ior: 1.41,
+    attenuationColor: 0xf09a66, attenuationDistance: 0.004, clearcoat: 1, clearcoatRoughness: 0.08, sheen: 0.4, sheenColor: 0xffd8c0 });
+  elast.userData.txSurface = 'plastic';
+  const si = CH.siliconMat(K);
+  const SW = 0.02, ST = 0.0022;
+  /* a ribbon along a path, its width along the fixed `side` axis */
+  const ribbon = (pts, side, w, t, mat, segs) => {
+    const curve = new THREE.CatmullRomCurve3(pts.map(V)), n = segs || 80, P = [], I = [], s = V(side).normalize();
+    for (let i = 0; i <= n; i++) {
+      const p = curve.getPoint(i / n), tg = curve.getTangent(i / n), nrm = new THREE.Vector3().crossVectors(s, tg).normalize();
+      if (nrm.y < 0) nrm.negate();
+      [[-1, 1], [1, 1], [1, -1], [-1, -1]].forEach(([a, b]) => { P.push(p.x + s.x * a * w / 2 + nrm.x * b * t / 2, p.y + s.y * a * w / 2 + nrm.y * b * t / 2, p.z + s.z * a * w / 2 + nrm.z * b * t / 2); });
+    }
+    for (let i = 0; i < n; i++) for (let k = 0; k < 4; k++) {
+      const a = i * 4 + k, b = i * 4 + (k + 1) % 4, c = a + 4, d = b + 4; I.push(a, c, b, b, c, d);
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals();
+    return sh(new THREE.Mesh(g, mat));
+  };
+  /* a pad and a solder bead at a strip's end, where its lead leaves */
+  const pad = (p) => { const g = new THREE.Group(); const a = rb(0.012, 0.0012, 0.01, 0.0004, gold); a.position.set(p[0], p[1], p[2]); g.add(a);
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.0028, 16, 10), gold); b.scale.set(1, 0.55, 1); b.position.set(p[0], p[1] + 0.001, p[2]); g.add(b); R.scene.add(sh(g)); return g; };
+
+  /* ---- RIG 1, PULL: a two jaw stretching jig on an aluminium rail, a lead screw and a hand wheel ------------------ */
+  const PULL_X = -0.205, RIG_Z = BZ1 + 0.4;
+  const jig = new THREE.Group(); jig.position.set(PULL_X, TOP_Y, RIG_Z + 0.04); jig.rotation.y = 0.22;
+  { const railL = 0.3;
+    const rail = rb(railL, 0.026, 0.07, 0.004, alu); rail.position.set(0, 0.013 + 0.008, 0); jig.add(rail);
+    const slot = rb(railL - 0.01, 0.004, 0.012, 0.001, phys('t-slot-shadow', { color: 0x1a1d48, roughness: 0.7 })); slot.position.set(0, 0.0345, 0); jig.add(slot);
+    [-1, 1].forEach((s) => { const f = rb(0.03, 0.008, 0.09, 0.003, phys('rubber-foot', { color: 0x1c1f52, roughness: 0.85 })); f.position.set(s * (railL / 2 - 0.02), 0.004, 0); jig.add(f); });
+    const jaw = (x, carriage) => {
+      const g = new THREE.Group(); g.position.x = x;
+      if (carriage) { const c = rb(0.05, 0.02, 0.08, 0.004, alu); c.position.y = 0.044; g.add(c); }
+      const by = carriage ? 0.054 : 0.034;
+      const body = rb(0.036, 0.062, 0.06, 0.005, steel); body.position.y = by + 0.031; g.add(body);
+      const cap = rb(0.04, 0.012, 0.064, 0.004, steel); cap.position.y = by + 0.068; g.add(cap);
+      const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.014, 24), phys('knurled-steel', { color: 0x7e8cb0, metalness: 1, roughness: 0.42 })); knob.position.y = by + 0.082; g.add(knob);
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.02, 12), steel); stem.position.y = by + 0.074; g.add(stem);
+      [-1, 1].forEach((s) => { const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.003, 16), steel); bolt.position.set(0, by + 0.0745, s * 0.022); g.add(bolt); });
+      return g;
+    };
+    const J0 = -railL / 2 + 0.04, J1 = railL / 2 - 0.07;
+    jig.add(jaw(J0, false)); jig.add(jaw(J1, true));
+    [-1, 1].forEach((sx) => [-1, 1].forEach((sz) => { const h = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, 0.002, 16), steel); h.position.set(sx * (railL / 2 - 0.012), 0.035, sz * 0.024); jig.add(h); }));
+    /* the lead screw from the carriage to an end bracket, the hand wheel beyond it */
+    const brk = rb(0.012, 0.06, 0.05, 0.003, alu); brk.position.set(railL / 2 - 0.006, 0.064, 0); jig.add(brk);
+    const screw = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, 0.07, 16), steel); screw.rotation.z = Math.PI / 2; screw.position.set(railL / 2 - 0.04, 0.07, 0); jig.add(screw);
+    const wheel = new THREE.Group(); wheel.position.set(railL / 2 + 0.012, 0.07, 0);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.028, 0.0045, 14, 40), phys('anodised-cobalt-wheel', { color: 0x3550c8, metalness: 0.7, roughness: 0.3 })); rim.rotation.y = Math.PI / 2; wheel.add(rim);
+    for (let k = 0; k < 3; k++) { const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.0025, 0.0025, 0.056, 10), steel); sp.rotation.x = k * Math.PI / 3; wheel.add(sp); }
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.012, 20), steel); hub.rotation.z = Math.PI / 2; wheel.add(hub);
+    const handle = new THREE.Mesh(new THREE.CapsuleGeometry(0.004, 0.018, 6, 12), phys('black-acetal-handle', { color: 0x1d1f3c, roughness: 0.35 })); handle.rotation.z = Math.PI / 2; handle.position.set(0.012, 0.024, 0); wheel.add(handle);
+    jig.add(wheel);
+    /* the strip, clamped in both jaws at grip height, pulled taut and a little narrower between them */
+    const gy = 0.034 + 0.044 + 0.002;
+    const sL = (J1 - J0) + 0.03;
+    const strip = rb(sL, ST, SW * 0.86, 0.0008, elast); strip.position.set((J0 + J1) / 2, gy + 0.002, 0); jig.add(strip);
+    for (let k = 0; k < 2; k++) { const sv = CH.serp(sL * 0.62, 0.0026, 5, 0.0006, si); sv.position.set((J0 + J1) / 2, gy + 0.0035, -0.0035 + k * 0.007); jig.add(sv); }
+    jig.userData.pad = [J1 - 0.035 + 0.01, gy + 0.0035, SW * 0.2];
+  }
+  TXT.add(R, jig);
+
+  /* ---- RIG 2, BEND: a polished steel mandrel in two V block stands, a strip draped over it with clip weights ------ */
+  const BEND_X = 0.03;
+  const bend = new THREE.Group(); bend.position.set(BEND_X, TOP_Y, RIG_Z - 0.17); bend.rotation.y = -1.32;
+  const MR = 0.034, MY = 0.14;
+  { const base = rb(0.24, 0.014, 0.12, 0.004, alu); base.position.y = 0.007; bend.add(base);
+    [-1, 1].forEach((sx) => [-1, 1].forEach((sz) => { const h = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.002, 16), steel); h.position.set(sx * 0.105, 0.0145, sz * 0.045); bend.add(h); }));
+    [-1, 1].forEach((s) => {
+      const post = rb(0.024, MY - 0.008, 0.06, 0.004, alu); post.position.set(s * 0.1, 0.014 + (MY - 0.008) / 2 - 0.006, 0); bend.add(post);
+      const vb = rb(0.03, 0.026, 0.07, 0.004, steel); vb.position.set(s * 0.1, MY - MR - 0.006, 0); bend.add(vb);
+      const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.012, 20), phys('knurled-steel', { color: 0x7e8cb0, metalness: 1, roughness: 0.42 }));
+      knob.rotation.x = Math.PI / 2; knob.position.set(s * 0.1, MY - 0.03, 0.04); bend.add(knob);
+    });
+    const mand = new THREE.Mesh(new THREE.CylinderGeometry(MR, MR, 0.26, 48, 1, true), phys('polished-steel-mandrel', { color: 0xa4b4d4, metalness: 0.92, roughness: 0.16, anisotropy: 0.5 }));
+    mand.rotation.z = Math.PI / 2; mand.position.y = MY; bend.add(mand);
+    /* brushed steel end caps with a chamfered rim, never a bare lit disc */
+    const capM = phys('brushed-steel-cap', { color: 0x7e90b6, metalness: 0.95, roughness: 0.38, anisotropy: 0.8 });
+    [-1, 1].forEach((s) => { const c = new THREE.Mesh(new THREE.TorusGeometry(MR * 0.93, 0.0028, 12, 48), steel); c.rotation.y = Math.PI / 2; c.position.set(s * 0.1302, MY, 0); bend.add(c);
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(MR * 0.93, MR * 0.93, 0.002, 48), capM); cap.rotation.z = Math.PI / 2; cap.position.set(s * 0.1295, MY, 0); bend.add(cap);
+      const ctr = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.002, 16), phys('centre-drill', { color: 0x2a3060, roughness: 0.5 })); ctr.rotation.z = Math.PI / 2; ctr.position.set(s * 0.1307, MY, 0); bend.add(ctr); });
+    /* the strip over the top, hanging down front and back, its ends weighted by small steel clips */
+    const pts = [], R2 = MR + ST / 2 + 0.0004;
+    pts.push([0, MY - 0.085, -R2 - 0.006]);
+    for (let k = 0; k <= 16; k++) { const a = Math.PI - k / 16 * Math.PI; pts.push([0, MY + Math.sin(a) * R2, Math.cos(a) * R2]); }
+    pts.push([0, MY - 0.09, R2 + 0.005]);
+    const strip = ribbon(pts, [1, 0, 0], SW * 1.3, ST, elast, 120); bend.add(strip);
+    [-1, 1].forEach((s) => { const w = rb(0.028, 0.014, 0.008, 0.002, steel); w.position.set(0, MY - 0.093 + (s < 0 ? 0.004 : 0), s * (R2 + 0.008)); bend.add(w); });
+    /* the serpentine on the strip's outer face, following the bend over the top */
+    const sp = []; for (let k = 0; k <= 60; k++) { const a = Math.PI * 0.85 - k / 60 * Math.PI * 0.7, rr = R2 + ST / 2 + 0.0004; sp.push(new THREE.Vector3(Math.sin(k / 60 * Math.PI * 10) * 0.005, MY + Math.sin(a) * rr, Math.cos(a) * rr)); }
+    bend.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sp), 240, 0.0006, 6), si));
+    bend.userData.pad = [0, MY - 0.06, R2 + ST / 2 + 0.002];
+  }
+  TXT.add(R, bend);
+
+  /* ---- RIG 3, HEAT: a ceramic hot plate, enamel body, the ember top, a strip lying on it ------------------------- */
+  const HEAT_X = 0.255;
+  const hot = new THREE.Group(); hot.position.set(HEAT_X, TOP_Y, RIG_Z + 0.02); hot.rotation.y = -0.32;
+  /* THE ACCENT: dusk ember #B4664F, glowing brightest at the centre of the plate and fading to its rim */
+  const glowMap = tex(256, 256, (g, w, h) => { const r = g.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w * 0.62);
+    r.addColorStop(0, '#ffffff'); r.addColorStop(0.35, '#c8c8c8'); r.addColorStop(0.75, '#5a5a5a'); r.addColorStop(1, '#202020'); g.fillStyle = r; g.fillRect(0, 0, w, h); });
+  const ember = phys('sk-ember-ceramic', { color: 0x8e4632, roughness: 0.55, emissive: 0xd0501f, emissiveMap: glowMap, emissiveIntensity: 1.9 });
+  ember.userData.txSurface = 'plastic';
+  { const enamel = phys('cream-enamel-steel', { color: 0xf4e7d2, roughness: 0.3, clearcoat: 0.8, clearcoatRoughness: 0.15 });
+    const body = rb(0.2, 0.07, 0.24, 0.014, enamel); body.position.y = 0.008 + 0.035; hot.add(body);
+    [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(([a, b]) => { const f = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.011, 0.008, 18), phys('rubber-foot', { color: 0x1c1f52, roughness: 0.85 })); f.position.set(a * 0.08, 0.004, b * 0.095); hot.add(f); });
+    /* a stainless top ring, then the ceramic plate inset in it */
+    const ring = rb(0.184, 0.006, 0.184, 0.006, steel); ring.position.set(0, 0.081, -0.012); hot.add(ring);
+    const plate = rb(0.164, 0.007, 0.164, 0.004, ember); plate.position.set(0, 0.0855, -0.012); hot.add(plate);
+    hot.userData.plate = plate;
+    /* the front: a knob with grip flutes and a dark pilot lens, no marks */
+    const knob = new THREE.Group();
+    const kb = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.019, 0.016, 32), phys('navy-phenolic-knob', { color: 0x1e2466, roughness: 0.35, clearcoat: 0.6 })); kb.rotation.x = Math.PI / 2; knob.add(kb);
+    for (let k = 0; k < 12; k++) { const fl = rb(0.003, 0.004, 0.016, 0.001, kb.material); const a = k / 12 * Math.PI * 2; fl.position.set(Math.cos(a) * 0.018, Math.sin(a) * 0.018, 0); fl.rotation.z = a; knob.add(fl); }
+    const ptr = rb(0.003, 0.012, 0.002, 0.001, plateM); ptr.position.set(0, 0.006, 0.009); ptr.rotation.z = -0.6; knob.add(ptr);
+    knob.position.set(-0.04, 0.042, 0.128); hot.add(knob);
+    const lens = new THREE.Mesh(new THREE.SphereGeometry(0.007, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), phys('smoked-lens', { color: 0x30306a, roughness: 0.1, clearcoat: 1 }));
+    lens.rotation.x = Math.PI / 2; lens.position.set(0.04, 0.042, 0.12); hot.add(lens);
+    /* the strip on the ember top, a little curled at its free end */
+    const py = 0.0855 + 0.0035 + ST / 2 + 0.0003;
+    const strip = ribbon([[-0.06, py + 0.004, 0.035], [-0.03, py, 0.02], [0.02, py, -0.005], [0.06, py + 0.0006, -0.025]], [0.42, 0, 0.9], SW, ST, elast, 60); hot.add(strip);
+    const sp = CH.serp(0.08, 0.0026, 5, 0.0006, si); sp.rotation.y = 0.44; sp.position.set(0.0, py + ST / 2 + 0.0004, 0.005); hot.add(sp);
+    hot.userData.pad = [-0.055, py + 0.003, 0.034];
+  }
+  TXT.add(R, hot);
+  /* the plate's heat as light: a low warm point over it, so the strip and the ring take the ember */
+  { const pl = new THREE.PointLight(0xff6a30, 0.06, 0.16, 2); pl.position.set(0, 0.098, -0.012); hot.add(pl);
+    /* a thin heat shimmer over the strip: an additive ember haze just above the plate */
+    const hz = new THREE.Sprite(new THREE.SpriteMaterial({ map: CH.glowTex ? CH.glowTex(THREE) : null, color: 0xff7a40, transparent: true, opacity: 0.32, depthWrite: false, blending: THREE.AdditiveBlending }));
+    hz.material.name = 'heat-haze'; hz.material.userData.txSurface = false; hz.scale.set(0.15, 0.05, 1); hz.position.set(0, 0.1, -0.01); hot.add(hz); }   /* a faint warm bloom on the strip, too short to reach the resin */
+
+  /* ---- THE LEADS AND THE CORD. Each strip's pad sends one gold lead to the twist; one braided cord leaves it ------- */
+  const worldOf = (grp, p) => { grp.updateMatrixWorld(true); return V(p).applyMatrix4(grp.matrixWorld); };
+  const rigs = [jig, bend, hot];
+  const pads = rigs.map((g) => { const w = worldOf(g, g.userData.pad); pad([w.x, w.y, w.z]); return w; });
+  const LR = 0.0022, LY = TOP_Y + LR + 0.004;                                   /* a lead lying on the resin */
+  const TW0 = V([0.09, LY + 0.004, BZ0 - 0.14]), TW1 = V([0.135, LY + 0.005, BZ0 - 0.05]);   /* the twist runs TW0 to TW1 */
+    /* each lead leaves its pad, drops to the resin and runs in a lazy curve to the twist */
+  const leadPaths = pads.map((pd, k) => {
+    const lift = k === 1 ? V([pd.x + 0.004, pd.y - 0.03, pd.z + 0.012]) : V([pd.x + (k === 0 ? 0.015 : -0.015), pd.y - 0.01, pd.z + 0.03]);
+    const down = V([pd.x * 0.92, LY, pd.z + 0.11]);
+    const mid = V([pd.x + (TW0.x - pd.x) * 0.6, LY, Math.max(pd.z + 0.13, TW0.z - 0.03)]);
+    const near = TW0.clone().addScaledVector(V([TW1.x - TW0.x, 0, TW1.z - TW0.z]).normalize(), -0.025); near.x += (k - 1) * 0.008; near.y = LY;
+    return [pd, lift, down, mid, near, TW0];
+  });
+  const leads = leadPaths.map((pp) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pp, false, 'centripetal'), 240, LR, 10), gold); R.scene.add(sh(m)); return m; });
+  /* the twist: three strands wound round the axis TW0 to TW1, two and a half turns */
+  const ax = new THREE.Vector3().subVectors(TW1, TW0), axL = ax.length(); ax.normalize();
+  const u = new THREE.Vector3(0, 1, 0).cross(ax).normalize(), v = new THREE.Vector3().crossVectors(ax, u);
+  const strands = [];
+  for (let s = 0; s < 3; s++) {
+    const P = [];
+    for (let k = 0; k <= 80; k++) { const t = k / 80, a = s * Math.PI * 2 / 3 + t * Math.PI * 5, rr = LR * 1.25 * Math.min(1, t * 6);
+      P.push(TW0.clone().addScaledVector(ax, t * axL).addScaledVector(u, Math.cos(a) * rr).addScaledVector(v, Math.sin(a) * rr)); }
+    const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P), 200, LR, 10), gold); R.scene.add(sh(m)); strands.push(m);
+  }
+  /* the ferrule where the twist ends, crimped steel */
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), ax);
+  const fer = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.005, 0.022, 32), phys('crimped-steel-ferrule', { color: 0xc9d4e6, metalness: 1, roughness: 0.25 }));
+  fer.quaternion.copy(q); fer.position.copy(TW1).addScaledVector(ax, 0.011); R.scene.add(sh(fer));
+  [0.004, 0.018].forEach((d) => { const c = new THREE.Mesh(new THREE.TorusGeometry(0.0054, 0.0009, 8, 32), steel); c.quaternion.copy(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), ax)); c.position.copy(TW1).addScaledVector(ax, d); R.scene.add(sh(c)); });
+  /* THE CORD: one grey braided sleeve leaving the ferrule, off the bench edge and up toward the camera */
+  const braid = tex(256, 128, (g, w, h) => {
+    g.fillStyle = '#9b9ea8'; g.fillRect(0, 0, w, h);
+    const n = 8, cw = w / n;
+    for (let i = 0; i < n; i++) for (let j = 0; j < 4; j++) {
+      const x = i * cw, y = j * h / 4, dir = (i + j) % 2 ? 1 : -1;
+      for (let k = 0; k < 5; k++) { g.strokeStyle = k % 2 ? 'rgba(226,228,236,0.95)' : 'rgba(48,50,66,0.9)'; g.lineWidth = 4;
+        g.beginPath(); g.moveTo(x + k * cw / 5, y + (dir > 0 ? 0 : h / 4)); g.lineTo(x + k * cw / 5 + cw / 5, y + (dir > 0 ? h / 4 : 0)); g.stroke(); }
+    }
+  });
+  const CORD_R = 0.0045;
+  /* a slim signal cable: along the resin, over the steel nosing, hanging down the cabinet face and out of frame right */
+  const cordPts = [TW1.clone().addScaledVector(ax, 0.02), V([0.165, LY + CORD_R, BZ0 - 0.015]), V([0.185, TOP_Y + CORD_R + 0.001, BZ0 + 0.002]), V([0.2, TOP_Y - 0.02, BZ0 + 0.012]),
+    V([0.25, TOP_Y - 0.06, BZ0 + 0.04]), V([0.35, TOP_Y - 0.1, BZ0 + 0.08]), V([0.5, TOP_Y - 0.12, BZ0 + 0.12])];
+  const cordCurve = new THREE.CatmullRomCurve3(cordPts), cordLen = cordCurve.getLength();
+  braid.wrapS = braid.wrapT = THREE.RepeatWrapping; braid.repeat.set(cordLen / 0.006, 1);
+  const braidBump = braid.clone(); braidBump.needsUpdate = true; braidBump.colorSpace = THREE.NoColorSpace;
+  const braidMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: braid, bumpMap: braidBump, bumpScale: 1.2, roughness: 0.55, sheen: 0.3, sheenColor: 0xe0e2ea, name: 'braided-nylon-sleeve' });
+  braidMat.userData.txSurface = 'fabric';
+  const cord = new THREE.Mesh(new THREE.TubeGeometry(cordCurve, 400, CORD_R, 20), braidMat); R.scene.add(sh(cord));
+  /* the cord's contact where it lies on the resin and crosses the lip: a soft occlusion pressed into the top */
+  { const occ = tex(128, 128, (g, w, h) => { const r = g.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, w, h); });
+    const om = new THREE.MeshBasicMaterial({ color: 0x0a0f3a, alphaMap: occ, transparent: true, opacity: 0.55, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, name: 'cord-contact' }); om.userData.txSurface = false;
+    for (let t = 0; t <= 1.0001; t += 0.02) { const p = cordCurve.getPoint(t); if (p.z > BZ0 + 0.004 || p.y > TOP_Y + CORD_R * 2.2) continue;
+      const d = new THREE.Mesh(new THREE.PlaneGeometry(0.018, 0.018), om); d.rotation.x = -Math.PI / 2; d.position.set(p.x, TOP_Y + 0.0006, p.z); d.renderOrder = 1; d.userData.txBevel = false; R.scene.add(d); } }
+
+  /* ONE CORD, THREE LEADS: the art says one reading from three rigs, checked, never assumed */
+  if (rigs.length !== 3 || leads.length !== 3 || strands.length !== 3) throw new Error('frame 2 must draw three rigs, three leads and three strands');
+  const cords = []; R.scene.traverse((m) => { if (m.isMesh && m.material && m.material.name === 'braided-nylon-sleeve') cords.push(m); });
+  if (cords.length !== 1) throw new Error('exactly one cord must leave the twist, found ' + cords.length);
+  /* the accent is heat and only heat: the plate top is the one ember surface in the scene */
+  const emb = []; R.scene.traverse((m) => { if (m.isMesh && m.material === ember) emb.push(m); });
+  if (emb.length !== 1 || emb[0] !== hot.userData.plate) throw new Error('the ember accent must sit on the hot plate top alone');
+
+  /* a little lab life at the bench's far ends, never on the rigs: a glass beaker with a stir rod, a pair of tweezers */
+  { const glass = phys('borosilicate-glass', { color: 0xf4f6ff, roughness: 0.04, transmission: 0.95, thickness: 0.002, ior: 1.47, clearcoat: 1 });
+    const bk = TXT.lathe([[0, 0], [0.032, 0], [0.034, 0.004], [0.034, 0.085], [0.037, 0.09], [0.035, 0.092], [0.032, 0.088], [0.032, 0.005], [0, 0.004]], glass, { segments: 48 });
+    bk.position.set(-1.02, TOP_Y, BZ1 + 0.2); R.scene.add(sh(bk));
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.0025, 0.0025, 0.14, 10), glass); rod.position.set(-1.01, TOP_Y + 0.07, BZ1 + 0.2); rod.rotation.z = -0.25; R.scene.add(rod);
+    const tw = new THREE.Group(); [-1, 1].forEach((s) => { const a = rb(0.11, 0.0016, 0.005, 0.0006, steel); a.position.set(0, 0.0012, s * 0.003); a.rotation.y = s * 0.04; tw.add(a); });
+    tw.position.set(-0.75, TOP_Y, BZ0 - 0.12); tw.rotation.y = 0.5; R.scene.add(sh(tw)); }
+
+  /* ---- THE CAMERA: a stool's height at the bench, looking down the three rigs to the cord ------------------------ */
+  TXT.frame(R, { fov: 66, from: [-0.025, 1.12, BZ0 + 0.37], look: [-0.005, 0.96, RIG_Z] });
+
+  /* ---- THE LIGHT: the window's honey key from the left and a little behind, its frame casting bars --------------- */
+  const LIGHT = { az: -72, el: 28 };
+  { const spec = CH.rigSpec(W, 2.6, 4096); TXT.deckRig(R, spec, Object.assign(CH.rigOpts([0, TOP_Y, (BZ0 + BZ1) / 2], { distance: 5, shadowFar: 12, normalBias: 0.004 }), { light: LIGHT })); }
+  { /* the window itself stands out of frame on the key's side: a frame square to the light, so its panes land on the wall
+     * and the bench as a true window of honey light crossed by its mullion and transom */
+    const gm = new THREE.MeshBasicMaterial({ color: 0x000000, colorWrite: false, depthWrite: false, name: 'window-frame-gobo' }); gm.userData.txSurface = false;
+    const g = new THREE.Group();
+    const bar = (w, h, x, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.04), gm); m.position.set(x, y, 0); m.castShadow = true; m.receiveShadow = false; m.userData.txBevel = false; m.userData.txNoContact = true; g.add(m); };
+    const OW = 1.5, OH = 1.25;                       /* the opening */
+    bar(10, 4, 0, OH / 2 + 2); bar(10, 4, 0, -OH / 2 - 2); bar(4, OH, -OW / 2 - 2, 0); bar(4, OH, OW / 2 + 2, 0);
+    bar(0.06, OH, 0, 0); bar(OW, 0.05, 0, 0.12);       /* mullion and transom */
+    const a = LIGHT.az * Math.PI / 180, e = LIGHT.el * Math.PI / 180, L = V([Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)]);
+    const C = V([-0.25, 1.2, BZ1 + 0.1]);
+    g.position.copy(C).addScaledVector(L, 1.9); g.lookAt(C.clone().addScaledVector(L, 3)); R.scene.add(g);
+  }
+
+  rigs.forEach((g) => TXT.contact(R, g, { y: TOP_Y, opacity: 0.6 }));
+
+  const cx = CH.develop(await TXT.snapshot(R, {}), gl);
+  CH.seat(cx, { sel: '.hook', a: 0.34, fade: 170 });
+  CH.seat(cx, { sel: '.dek', a: 0.4, fade: 150 });
+  CH.seat(cx, { sel: '.kick', a: 0.5, fade: 70 });
+  TXLOOK.footWash(cx, { a: 0.45, height: 220 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

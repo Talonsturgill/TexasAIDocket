@@ -1,0 +1,310 @@
+<!doctype html>
+<!-- 2026-11-30, frame 5 of 9. THE TEST. A knolling flat lay seen from almost overhead through a long lens: a jade felt tray
+     on the wonder sweep holds the patch and a small wireless board at its centre, and the eight things the team tested it on
+     lie in a ring round them at true relative size: a sponge, an eraser, a pen, an earbud, a nail clipper, a bare aluminium
+     plate, one plate glowing ember with heat, and a finger reaching in from the bottom edge. The heated plate is the only
+     accent coloured thing. The ring's count is FIG.named_objects, asserted below. Type centred across the top, over the open
+     sweep beyond the tray's far rim. Drawn to illustrate; no text, no logo, no likeness. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:90px; top:150px; width:900px; text-align:center">Eight objects and stimuli, from a finger to a heated plate</h1>
+<p class="dek" data-follow="22" style="left:80px; width:920px; font-size:27px; text-align:center">The team paired the sensor with a wireless link and a deep learning model. They tested it on eight objects and stimuli, including a finger, a sponge, an eraser, a pen, an earbud, a nail clipper and heated and unheated metal plates.</p>
+
+<script>window.FIG = {"named_objects": 8};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-11-30-skin-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The test", counter: "05 / 09", src: "c10 c11", fit: { min: 68, max: 82, maxLines: 2 } });
+  const P = CH.P, RG = CH.rng(CH.SEED + 505);
+  const R = CH.stage(TXT, gl, W, { fov: 26, near: 0.01, far: 30, fog: 0, exposure: 1.0 });
+  TXT.studio(R, Object.assign(CH.studioOpts({ w: 4, d: 3 }), { env: 1.0, hemi: 0.75, softbox: 6, floor: '#3a5fd0' }));
+  const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+  const tex = (w, h, paint, rep) => { const t = CH.canvasTex(THREE, w, h, paint, rep); return t; };
+  const dataTex = (w, h, paint) => { const t = CH.canvasTex(THREE, w, h, paint); t.colorSpace = THREE.NoColorSpace; return t; };
+  const rrect = (w, d, r) => { const s = new THREE.Shape(), x = -w / 2, y = -d / 2;
+    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + d - r); s.quadraticCurveTo(x + w, y + d, x + w - r, y + d);
+    s.lineTo(x + r, y + d); s.quadraticCurveTo(x, y + d, x, y + d - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
+  /* a shape in the x-z plane, extruded up by h with a soft bevel, its base on y = 0 */
+  /* extruded caps take shape coordinates in metres as UVs; this lays a planar 0..1 map over the footprint instead */
+  const planarUV = (geo, w, d) => { const p = geo.attributes.position, uv = []; for (let i = 0; i < p.count; i++) uv.push(p.getX(i) / w + 0.5, 1 - (p.getZ(i) / d + 0.5)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); return geo; };
+  const slab = (shape, h, bev, mat) => { const g = new THREE.ExtrudeGeometry(shape, { depth: h - 2 * bev, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 4, curveSegments: 32 });
+    g.rotateX(-Math.PI / 2); g.translate(0, bev, 0); g.computeBoundingBox(); const bb = g.boundingBox; planarUV(g, bb.max.x - bb.min.x, bb.max.z - bb.min.z); return new THREE.Mesh(g, mat); };
+
+  /* ---- THE TRAY: a honey birch frame with a jade felt bed ---------------------------------------------------- */
+  const TW = 0.80, TD = 0.96, RIM = 0.022, TH = 0.016;
+  const birch = K.mat('sk-tray-wood', { color: 0xffffff, roughness: 0.5, clearcoat: 0.6, clearcoatRoughness: 0.25,
+    map: tex(1024, 1024, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, '#e9a560'); gr.addColorStop(1, '#f0b673'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      for (let k = 0; k < 260; k++) { const y = RG() * h; g.strokeStyle = 'rgba(' + (RG() < 0.5 ? '170,90,40' : '255,214,160') + ',' + (0.08 + RG() * 0.14) + ')'; g.lineWidth = 1 + RG() * 3; g.beginPath(); g.moveTo(0, y);
+        for (let x = 0; x <= w; x += 32) g.lineTo(x, y + Math.sin(x * 0.01 + k) * 6); g.stroke(); } }) }, true);
+  const frameShape = rrect(TW, TD, 0.04); frameShape.holes.push(rrect(TW - 2 * RIM, TD - 2 * RIM, 0.025));
+  const tray = slab(frameShape, TH, 0.003, birch); R.scene.add(tray);
+  const base = slab(rrect(TW - 0.004, TD - 0.004, 0.038), 0.004, 0.001, birch); R.scene.add(base);
+  /* the felt: a fibre colour map with soft painted contact under every object (filled in once they are placed) */
+  const FS = 2048, feltC = document.createElement('canvas'); feltC.width = feltC.height = FS; const fg = feltC.getContext('2d');
+  const FW = TW - 2 * RIM - 0.002, FD = TD - 2 * RIM - 0.002, FY = 0.007;
+  const fpx = (x) => (x / FW + 0.5) * FS, fpz = (z) => (z / FD + 0.5) * FS;
+  { const gr = fg.createRadialGradient(FS * 0.45, FS * 0.45, 0, FS / 2, FS / 2, FS * 0.75); gr.addColorStop(0, '#a49cf2'); gr.addColorStop(1, '#7d74dc');
+    fg.fillStyle = gr; fg.fillRect(0, 0, FS, FS);
+    for (let k = 0; k < 160000; k++) { const c = RG(); fg.fillStyle = c < 0.5 ? 'rgba(226,214,255,' + (0.06 + RG() * 0.08) + ')' : 'rgba(52,36,140,' + (0.05 + RG() * 0.09) + ')';
+      const a = RG() * 6.28, L = 2 + RG() * 7; fg.save(); fg.translate(RG() * FS, RG() * FS); fg.rotate(a); fg.fillRect(-L / 2, -0.6, L, 1.2); fg.restore(); } }
+  const feltMap = new THREE.CanvasTexture(feltC); feltMap.colorSpace = THREE.SRGBColorSpace; feltMap.anisotropy = 8;
+  const feltBump = dataTex(2048, 2048, (g, w, h) => { g.fillStyle = '#808080'; g.fillRect(0, 0, w, h); g.lineWidth = 1.2;
+    for (let k = 0; k < 140000; k++) { g.strokeStyle = RG() < 0.5 ? 'rgba(255,255,255,0.22)' : 'rgba(0,0,0,0.22)'; const x = RG() * w, y = RG() * h, a = RG() * 6.28, L = 3 + RG() * 9; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a + 0.6) * L * 0.5, y + Math.sin(a + 0.6) * L * 0.5, x + Math.cos(a) * L, y + Math.sin(a) * L); g.stroke(); } });
+  const feltMat = K.mat('sk-felt', { color: 0xffffff, map: feltMap, bumpMap: feltBump, bumpScale: 2.2, roughness: 0.95, sheen: 0.7, sheenColor: 0xd8ccff, sheenRoughness: 0.6 }, true);
+  feltMat.userData.txSurface = false;
+  const felt = slab(rrect(FW, FD, 0.024), 0.003, 0.0008, feltMat); felt.position.y = 0.004; R.scene.add(felt);
+  shadowAll(tray); shadowAll(base); felt.receiveShadow = true; felt.castShadow = false;
+
+  /* ---- THE OBJECTS, each built with its own form at true size in metres --------------------------------------- */
+  /* SPONGE: a yellow cellulose block cut square from a loaf, its top really pitted with open cells (each pore a displaced
+   * bowl in a dense grid, darker at its bottom), bonded to a dark green scouring pad 8 mm thick underneath */
+  function sponge() {
+    const g = new THREE.Group(), SW = 0.09, SH = 0.016, SD = 0.06, ST = 0.008;
+    const pores = []; for (let k = 0; k < 520; k++) pores.push([(RG() - 0.5) * SW * 0.97, (RG() - 0.5) * SD * 0.97, 0.0005 + Math.pow(RG(), 2.2) * 0.0021, 0.6 + RG() * 0.4, RG() * 3.14]);
+    const depthAt = (x, z) => { let d = 0; for (const [px, pz, r, e, a] of pores) { const dx = x - px, dz = z - pz; if (Math.abs(dx) > r * 1.1 || Math.abs(dz) > r * 1.1) continue;
+        const c = Math.cos(a), s2 = Math.sin(a), u = (dx * c + dz * s2) / r, w = (-dx * s2 + dz * c) / (r * e), q = u * u + w * w; if (q < 1) d = Math.max(d, (1 - q) * Math.min(0.0022, r * 1.3)); } return d; };
+    const col = tex(1800, 1200, (c, w, h) => { c.fillStyle = '#f9c62e'; c.fillRect(0, 0, w, h);
+      for (let k = 0; k < 30000; k++) { c.fillStyle = RG() < 0.5 ? 'rgba(255,236,150,0.3)' : 'rgba(196,128,20,0.25)'; c.beginPath(); c.arc(RG() * w, RG() * h, 0.8 + RG() * 1.6, 0, 6.28); c.fill(); }
+      pores.forEach(([x, z, r, e, a]) => { const X = (x / SW + 0.5) * w, Y = (z / SD + 0.5) * h, R2 = r / SW * w; c.save(); c.translate(X, Y); c.rotate(a);
+        const gr = c.createRadialGradient(0, 0, 0, 0, 0, R2); gr.addColorStop(0, 'rgba(120,58,6,0.95)'); gr.addColorStop(0.7, 'rgba(176,104,10,0.85)'); gr.addColorStop(1, 'rgba(240,180,40,0)');
+        c.scale(1, e); c.fillStyle = gr; c.beginPath(); c.arc(0, 0, R2, 0, 6.28); c.fill(); c.restore(); }); });
+    const side = tex(1024, 256, (c, w, h) => { c.fillStyle = '#f6c232'; c.fillRect(0, 0, w, h); for (let k = 0; k < 1400; k++) { const r = 1 + Math.pow(RG(), 2) * 4; c.fillStyle = 'rgba(' + (170 + RG() * 40) + ',' + (100 + RG() * 30) + ',12,' + (0.45 + RG() * 0.4) + ')'; c.beginPath(); c.ellipse(RG() * w, RG() * h, r, r * (0.6 + RG() * 0.4), RG() * 3, 0, 6.28); c.fill(); } });
+    const topM = K.mat('sk-sponge-foam-top', { color: 0xffffff, map: col, roughness: 0.96 }, true); topM.userData.txSurface = false;
+    const sideM = K.mat('sk-sponge-foam-side', { color: 0xffffff, map: side, bumpMap: side, bumpScale: 3, roughness: 0.97 }, true); sideM.userData.txSurface = false;
+    /* the top: a dense plane, each vertex sunk into any pore over it */
+    const NX = 200, NZ = 134, tg = new THREE.PlaneGeometry(SW, SD, NX, NZ); tg.rotateX(-Math.PI / 2);
+    const tp = tg.attributes.position, tuv = tg.attributes.uv;
+    for (let i = 0; i < tp.count; i++) { const x = tp.getX(i), z = tp.getZ(i), edge = Math.min(SW / 2 - Math.abs(x), SD / 2 - Math.abs(z));
+      tp.setY(i, -depthAt(x, z) - (edge < 0.0012 ? (0.0012 - edge) * 0.8 : 0)); tuv.setXY(i, x / SW + 0.5, 0.5 - z / SD); }
+    tg.computeVertexNormals();
+    const top = new THREE.Mesh(tg, topM); top.position.y = ST + SH; top.userData.txBevel = false; g.add(top);
+    /* a solid core under the pitted skin, so the block casts one closed shadow with no light through its seams */
+    const core = new THREE.Mesh(new THREE.BoxGeometry(SW - 0.0006, SH - 0.0025, SD - 0.0006), sideM); core.position.y = ST + (SH - 0.0025) / 2; core.userData.txBevel = false; g.add(core);
+    /* the four cut walls */
+    [[SW, 0, SD / 2, 0], [SW, 0, -SD / 2, Math.PI], [SD, SW / 2, 0, Math.PI / 2], [SD, -SW / 2, 0, -Math.PI / 2]].forEach(([w, x, z, r]) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, SH), sideM); m.position.set(x, ST + SH / 2, z); m.rotation.y = r; m.userData.txBevel = false; g.add(m); });
+    const scour = tex(768, 768, (c, w, h) => { c.fillStyle = '#0d5530'; c.fillRect(0, 0, w, h); for (let k = 0; k < 18000; k++) { c.strokeStyle = 'rgba(' + (RG() < 0.5 ? '70,190,110' : '3,36,22') + ',0.65)'; c.lineWidth = 1.3; c.beginPath(); const x = RG() * w, y = RG() * h, a = RG() * 6.28; c.moveTo(x, y); c.quadraticCurveTo(x + Math.cos(a) * 8, y + Math.sin(a) * 8, x + Math.cos(a + 1.2) * 14, y + Math.sin(a + 1.2) * 14); c.stroke(); } });
+    const pad = TXT.roundedBox(SW + 0.0006, ST, SD + 0.0006, 0.0016, K.mat('sk-scour-felt', { color: 0xffffff, map: scour, bumpMap: scour, bumpScale: 4, roughness: 0.92 }, true)); pad.position.y = ST / 2; g.add(pad);
+    return shadowAll(g);
+  }
+  /* ERASER: a pink wedge, both ends cut on the bias, a cobalt paper sleeve round its middle, one corner worn round */
+  function eraser() {
+    const g = new THREE.Group(), L = 0.05, H = 0.012, D = 0.02, cut = 0.006;
+    const s = new THREE.Shape(); s.moveTo(-L / 2, 0); s.lineTo(L / 2, 0); s.lineTo(L / 2 - cut, H); s.lineTo(-L / 2 + cut + 0.002, H); s.closePath();
+    const geo = new THREE.ExtrudeGeometry(s, { depth: D - 0.002, bevelEnabled: true, bevelThickness: 0.001, bevelSize: 0.0012, bevelSegments: 5 }); geo.translate(0, 0, -(D - 0.002) / 2);
+    const rub = K.mat('sk-eraser-rubber', { color: 0xff8fa8, roughness: 0.78, sheen: 0.3, sheenColor: 0xffd0dc }, true);
+    const e = new THREE.Mesh(geo, rub); e.position.y = 0.0012; g.add(e);
+    const sl = TXT.roundedBox(0.026, H + 0.0034, D + 0.0026, 0.0012, K.mat('sk-sleeve-paper', { color: 0x2f5fd8, roughness: 0.6, clearcoat: 0.3 }, true)); sl.position.set(-0.002, (H + 0.0034) / 2 + 0.0003, 0); g.add(sl);
+    const band = TXT.roundedBox(0.0262, 0.0014, D + 0.0029, 0.0006, K.mat('sk-sleeve-band', { color: 0xfff1dc, roughness: 0.55 }, true)); band.position.set(-0.002, H + 0.0026, 0); g.add(band);
+    return shadowAll(g);
+  }
+  /* PEN: a turned body along x, a ribbed grip, a steel cone and ball, a capped end with a pocket clip */
+  function pen() {
+    const g = new THREE.Group(), prof = [];
+    const add = (r, y) => prof.push(new THREE.Vector2(r, y));
+    add(0.0001, 0); add(0.0005, 0.0003); add(0.0006, 0.0008); add(0.0012, 0.0016); add(0.0026, 0.006); add(0.0034, 0.0105);
+    const tipPts = prof.slice();
+    const tip = new THREE.Mesh(new THREE.LatheGeometry(tipPts, 40), K.mat('sk-pen-tip-steel', { color: 0xe4ecf6, metalness: 1, roughness: 0.18 }, true)); g.add(tip);
+    const grip = []; grip.push(new THREE.Vector2(0.0034, 0.0103)); for (let k = 0; k <= 28; k++) { const y = 0.011 + k * 0.0011; grip.push(new THREE.Vector2(0.0047 + (k % 2 ? 0.0003 : 0), y)); } grip.push(new THREE.Vector2(0.0046, 0.0425));
+    g.add(new THREE.Mesh(new THREE.LatheGeometry(grip, 40), K.mat('sk-pen-grip-rubber', { color: 0x1c2f8a, roughness: 0.6 }, true)));
+    const barrel = [new THREE.Vector2(0.0044, 0.042), new THREE.Vector2(0.0047, 0.044), new THREE.Vector2(0.0047, 0.118), new THREE.Vector2(0.0050, 0.119), new THREE.Vector2(0.0050, 0.136), new THREE.Vector2(0.0046, 0.139), new THREE.Vector2(0.003, 0.1405), new THREE.Vector2(0.0001, 0.141)];
+    g.add(new THREE.Mesh(new THREE.LatheGeometry(barrel, 48), K.mat('sk-pen-housing-gloss', { color: 0x2b5be8, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.05 }, true)));
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.0049, 0.0006, 12, 40), K.mat('sk-pen-ring-steel', { color: 0xdfe8f2, metalness: 1, roughness: 0.2 }, true)); ring.rotation.x = Math.PI / 2; ring.position.y = 0.1185; g.add(ring);
+    const clipC = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0.137, 0.0049), new THREE.Vector3(0, 0.1365, 0.0068), new THREE.Vector3(0, 0.12, 0.0066), new THREE.Vector3(0, 0.104, 0.006), new THREE.Vector3(0, 0.101, 0.0053)]);
+    const clipG = new THREE.TubeGeometry(clipC, 40, 0.0011, 10, false); clipG.scale(1.7, 1, 1);
+    g.add(new THREE.Mesh(clipG, K.mat('sk-pen-clip-steel', { color: 0xdfe8f2, metalness: 1, roughness: 0.22 }, true)));
+    /* lie it down along x, tip toward +x, the clip to the side so it rests on the barrel */
+    const o = new THREE.Group(); o.add(g); g.rotation.set(0, 0, -Math.PI / 2); g.position.set(-0.0705, 0.0047, 0);
+    return shadowAll(o);
+  }
+  /* EARBUD: a white bud with a dark mesh port and a soft silicone tip, the stem turned on a lathe with a silver mic end */
+  function earbud() {
+    const g = new THREE.Group(), white = K.mat('sk-bud-plastic-gloss', { color: 0xfbfbff, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.06 }, true);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.0088, 40, 28), white); head.scale.set(1, 0.82, 1.05); head.position.set(0, 0.0074, 0); g.add(head);
+    const tipM = K.mat('sk-bud-tip-rubber', { color: 0xe8ecf8, roughness: 0.55, sheen: 0.4, sheenColor: 0xffffff }, true);
+    const tp = [new THREE.Vector2(0.0001, 0.0062), new THREE.Vector2(0.0035, 0.0058), new THREE.Vector2(0.0052, 0.0035), new THREE.Vector2(0.0056, 0.001), new THREE.Vector2(0.0044, 0)];
+    const tip = new THREE.Mesh(new THREE.LatheGeometry(tp, 32), tipM); tip.rotation.z = Math.PI / 2; tip.position.set(-0.0072, 0.0068, -0.002); tip.rotation.y = 0.3; g.add(tip);
+    const port = new THREE.Mesh(new THREE.CircleGeometry(0.0022, 24), K.mat('sk-bud-mesh-fabric', { color: 0x2a2f45, roughness: 0.8 }, true)); port.position.set(0.0012, 0.0146, -0.0016); port.rotation.x = -Math.PI / 2; g.add(port);
+    const sp = []; for (let k = 0; k <= 20; k++) { const t = k / 20; sp.push(new THREE.Vector2(0.0034 - 0.0004 * t, t * 0.026)); } sp.push(new THREE.Vector2(0.0026, 0.0268)); sp.push(new THREE.Vector2(0.0001, 0.027));
+    const stem = new THREE.Mesh(new THREE.LatheGeometry(sp, 32), white); stem.rotation.x = Math.PI / 2; stem.position.set(0.0012, 0.0034, 0.004); g.add(stem);
+    const mic = new THREE.Mesh(new THREE.CylinderGeometry(0.0029, 0.0029, 0.0016, 28), K.mat('sk-bud-mic-steel', { color: 0xd8e0ea, metalness: 1, roughness: 0.25 }, true)); mic.rotation.x = Math.PI / 2; mic.position.set(0.0012, 0.0034, 0.0302); g.add(mic);
+    return shadowAll(g);
+  }
+  /* NAIL CLIPPER: two chrome leaves riveted at the tail with the jaw lips turned in at the front, a nail file tongue, and the
+   * curved lever on its pin swung a little aside so the file shows, a thumb dimple near its rounded end */
+  function clipper() {
+    const g = new THREE.Group(), chrome = K.mat('sk-clip-chrome-steel', { color: 0xf6f8fc, metalness: 1, roughness: 0.1, clearcoat: 0.5, envMapIntensity: 1.4 }, true);
+    const leafShape = () => { const s = new THREE.Shape(); s.moveTo(-0.025, -0.00525); s.lineTo(0.022, -0.0068); s.quadraticCurveTo(0.029, -0.0069, 0.0296, -0.0042);
+      s.quadraticCurveTo(0.0276, 0, 0.0296, 0.0042); s.quadraticCurveTo(0.029, 0.0069, 0.022, 0.0068); s.lineTo(-0.025, 0.00525); s.absarc(-0.025, 0, 0.00525, Math.PI / 2, Math.PI * 1.5, false); return s; };
+    /* each leaf bent along its length: the lower one turns up into its jaw, the upper one sweeps down into its own */
+    const bend = (m, f) => { const q = m.geometry.attributes.position; for (let i = 0; i < q.count; i++) q.setY(i, q.getY(i) + f(q.getX(i))); m.geometry.computeVertexNormals(); return m; };
+    const lower = bend(slab(leafShape(), 0.0016, 0.0005, chrome), (x) => x > 0.018 ? Math.pow((x - 0.018) / 0.0116, 2) * 0.0013 : 0); g.add(lower);
+    const upper = bend(slab(leafShape(), 0.0016, 0.0005, chrome), (x) => 0.0004 * Math.sin(Math.PI * (x + 0.029) / 0.05) - (x > 0.018 ? Math.pow((x - 0.018) / 0.0116, 2) * 0.0014 : 0)); upper.position.y = 0.0034; g.add(upper);
+    /* the jaw lips, turned in to meet */
+    const lip = () => { const s = new THREE.Shape(); s.moveTo(0.0245, -0.0066); s.quadraticCurveTo(0.029, -0.0069, 0.0296, -0.0042); s.quadraticCurveTo(0.0276, 0, 0.0296, 0.0042); s.quadraticCurveTo(0.029, 0.0069, 0.0245, 0.0066); s.closePath(); return s; };
+    const rivet = new THREE.Mesh(new THREE.CylinderGeometry(0.0019, 0.0019, 0.0058, 24), chrome); rivet.position.set(-0.025, 0.0029, 0); g.add(rivet);
+    const rdome = new THREE.Mesh(new THREE.SphereGeometry(0.0024, 24, 12, 0, 6.29, 0, 1.2), chrome); rdome.scale.y = 0.5; rdome.position.set(-0.025, 0.0056, 0); g.add(rdome);
+    const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.0013, 0.0013, 0.0062, 20), chrome); pin.position.set(0.017, 0.0048, 0); g.add(pin);
+    const pivot = new THREE.Group(); pivot.position.set(0.017, 0.0078, 0); pivot.rotation.set(0, 0.26, -0.05); g.add(pivot);
+    /* the file tongue, under the lever, its face cut with fine cross teeth */
+    const fileT = dataTex(256, 64, (c, w, h) => { c.fillStyle = '#888'; c.fillRect(0, 0, w, h); c.strokeStyle = '#222'; c.lineWidth = 1; for (let x = -h; x < w; x += 4) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x + h, h); c.stroke(); c.beginPath(); c.moveTo(x + h, 0); c.lineTo(x, h); c.stroke(); } });
+    const fs = new THREE.Shape(); fs.moveTo(0.003, -0.0036); fs.lineTo(-0.038, -0.0032); fs.absarc(-0.038, 0, 0.0032, Math.PI * 1.5, Math.PI / 2, true); fs.lineTo(0.003, 0.0036); fs.closePath();
+    const file = slab(fs, 0.0009, 0.0002, K.mat('sk-clip-file-steel', { color: 0xc9d2de, metalness: 1, roughness: 0.42, bumpMap: fileT, bumpScale: 2 }, true)); file.position.y = -0.0018; file.rotation.y = -0.34; pivot.add(file);
+    const ls = new THREE.Shape(); ls.moveTo(0, -0.0052); ls.absarc(0, 0, 0.0052, -Math.PI / 2, Math.PI / 2, false); ls.lineTo(-0.02, 0.0042); ls.quadraticCurveTo(-0.034, 0.0058, -0.044, 0.0056);
+    ls.absarc(-0.044, 0, 0.0056, Math.PI / 2, Math.PI * 1.5, false); ls.quadraticCurveTo(-0.034, -0.0058, -0.02, -0.0042); ls.closePath();
+    /* the lever arches: it rises off the pin, crowns, and dips to the rounded thumb end */
+    const lever = bend(slab(ls, 0.0016, 0.0006, chrome), (x) => 0.0042 * Math.sin(Math.PI * Math.min(1, Math.max(0, -x / 0.05)))); pivot.add(lever);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.0026, 24, 12, 0, 6.29, 0, 1.3), chrome); head.scale.y = 0.55; head.position.set(0, 0.0015, 0); pivot.add(head);
+    const dimple = new THREE.Mesh(new THREE.CircleGeometry(0.0038, 32), K.mat('sk-clip-dimple-steel', { color: 0xb9c6d8, metalness: 1, roughness: 0.36 }, true)); dimple.rotation.x = -Math.PI / 2; dimple.position.set(-0.039, 0.00165 + 0.0042 * Math.sin(Math.PI * 0.78), 0); pivot.add(dimple);
+    return shadowAll(g);
+  }
+  /* METAL PLATE: a 50 mm square plate with bevelled edges; the unheated one brushed aluminium, the heated one the ember */
+  const brushR = dataTex(512, 512, (c, w, h) => { c.fillStyle = '#6b6b6b'; c.fillRect(0, 0, w, h); for (let k = 0; k < 2400; k++) { const v = 60 + RG() * 90; c.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; c.fillRect(0, RG() * h, w, 1); } });
+  const brushC = tex(512, 512, (c, w, h) => { c.fillStyle = '#cfdbe6'; c.fillRect(0, 0, w, h); for (let k = 0; k < 2400; k++) { c.fillStyle = 'rgba(' + (RG() < 0.5 ? '170,186,206' : '246,250,255') + ',' + (0.08 + RG() * 0.14) + ')'; c.fillRect(0, RG() * h, w, 1); } });
+  function plate(heated) {
+    const g = new THREE.Group(), S = 0.05, T = 0.003;
+    const m = heated ? CH.emberMat(K) : K.mat('sk-plate-alu-brushed', { color: 0xffffff, map: brushC, metalness: 0.3, roughness: 0.3, roughnessMap: brushR, anisotropy: 0.8, clearcoat: 0.4 }, true);
+    const p = slab(rrect(S, S, 0.004), T, 0.0007, m); g.add(p);
+    if (heated) { /* the heat in the plate itself: a brighter core where the heater sits under it */
+      const core = new THREE.Mesh(new THREE.PlaneGeometry(S * 0.9, S * 0.9), new THREE.MeshBasicMaterial({ map: tex(256, 256, (c, w, h) => { const gr = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,170,120,0.55)'); gr.addColorStop(1, 'rgba(255,140,90,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+      core.rotation.x = -Math.PI / 2; core.position.y = T + 0.0002; g.add(core);
+    }
+    return shadowAll(g);
+  }
+  /* FINGERTIP: only the last joint of an index finger, entering from the frame's right edge, pad down, rolled so the nail
+   * turns away from the lens and the pad's soft side presses the patch. Fingerprint ridges and the joint crease in the skin. */
+  function finger() {
+    const L = 0.075, pts = [], bump = (s, c, w, a) => a * Math.exp(-Math.pow((s - c) / w, 2));
+    const rad = (s) => s < 0.0095 ? 0.0087 * Math.sqrt(Math.max(0, 1 - Math.pow((0.0095 - s) / 0.0095, 2))) : 0.0087 + bump(s, 0.015, 0.006, 0.0003) + bump(s, 0.026, 0.003, -0.0004) + bump(s, 0.031, 0.005, 0.0008) + Math.max(0, s - 0.03) * 0.012;
+    for (let i = 0; i <= 120; i++) { const s = i / 120 * L; pts.push(new THREE.Vector2(Math.max(0.0002, rad(s)), s)); }
+    const geo = new THREE.LatheGeometry(pts, 80); geo.rotateX(Math.PI / 2);
+    { const q = geo.attributes.position; for (let k = 0; k < q.count; k++) { const y = q.getY(k); if (y < 0) q.setY(k, y * 0.82); } geo.computeVertexNormals(); }
+    const skinT = tex(1024, 1024, (c, w, h) => { c.fillStyle = '#f2a283'; c.fillRect(0, 0, w, h);
+      for (let k = 0; k < 14000; k++) { c.fillStyle = 'rgba(' + (RG() < 0.5 ? '205,112,92' : '255,218,196') + ',0.13)'; c.fillRect(RG() * w, RG() * h, 2, 2); }
+      /* the whorl on the pad side (u near 0.75 after the lathe's start), fine arcs */
+      for (let r = 6; r < 150; r += 5) { c.strokeStyle = 'rgba(196,104,86,0.28)'; c.lineWidth = 1.4; c.beginPath(); c.ellipse(w * 0.75, h * 0.93, r * 1.6, r, 0, 0, 6.28); c.stroke(); }
+      const y0 = (1 - 0.026 / L) * h; const gr = c.createLinearGradient(0, y0 - 30, 0, y0 + 30); gr.addColorStop(0, 'rgba(226,116,96,0)'); gr.addColorStop(0.5, 'rgba(226,116,96,0.4)'); gr.addColorStop(1, 'rgba(226,116,96,0)'); c.fillStyle = gr; c.fillRect(0, y0 - 30, w, 60);
+      for (let j = -3; j <= 3; j++) { c.strokeStyle = 'rgba(150,62,54,' + (0.55 - Math.abs(j) * 0.11) + ')'; c.lineWidth = 1.8; c.beginPath(); const y = y0 + j * 5; c.moveTo(0, y); c.quadraticCurveTo(w * 0.5, y + (j % 2 ? 4 : -4), w, y); c.stroke(); } });
+    const sm = CH.skinMat(K).clone(); sm.map = skinT; sm.color = new THREE.Color(0xffffff); sm.transmission = 0; sm.roughness = 0.48; sm.sheen = 0.7;
+    const f = new THREE.Mesh(geo, sm);
+    const nailG = new THREE.CylinderGeometry(0.0071, 0.0071, 0.0125, 32, 1, true, Math.PI - 1.0, 2.0); nailG.rotateX(Math.PI / 2);
+    const nail = new THREE.Mesh(nailG, K.mat('sk-nail-gloss', { color: 0xf8cfc2, roughness: 0.15, clearcoat: 1, clearcoatRoughness: 0.05, side: THREE.DoubleSide }, true)); nail.position.set(0, 0.0087 - 0.0071 + 0.0006, 0.0088);
+    const roll = new THREE.Group(); roll.add(f, nail); roll.rotation.z = -0.95;     /* the nail turns toward the far side */
+    const pitch = new THREE.Group(); pitch.add(roll); pitch.rotation.x = -0.24; pitch.position.y = 0.0082;   /* the joint rises toward the edge */
+    const o = new THREE.Group(); o.add(pitch); return shadowAll(o);
+  }
+
+  /* ---- CAMERA FIRST, so the fingertip can be placed against the frame's right edge -------------------------------- */
+  const FOV = 24, FROM = [0.02, 0.60, 0.47];
+  const LOOK = CH.aim(THREE, R, TXT, FROM, [0.0, FY, 0.0], 540, 900, FOV);
+  TXT.frame(R, { fov: FOV, from: FROM, look: LOOK });
+  const edgeAt = (sy) => { R.camera.updateMatrixWorld(true); const rc = new THREE.Raycaster(); rc.setFromCamera(new THREE.Vector2(1, 1 - 2 * sy / 1350), R.camera);
+    const t = (FY - rc.ray.origin.y) / rc.ray.direction.y; return rc.ray.origin.clone().add(rc.ray.direction.clone().multiplyScalar(t)); };
+  const EX = edgeAt(1010).x;
+  /* ---- THE CENTRE: the patch and the small wireless board it talks through ---------------------------------- */
+  const centre = new THREE.Group(); centre.position.y = FY; R.scene.add(centre);
+  /* the patch, built here at true size: a 30 x 20 mm peach elastomer slab, two planes of iridescent silicon serpentines
+   * crossing inside it, three gold pads on its near edge */
+  const PRESS = [0.0015, 0.0008];   /* where the fingertip presses, in the patch's own plane */
+  const patch = new THREE.Group(); patch.rotation.y = Math.PI + 0.06;
+  const PT = 0.0012;
+  { const PW = 0.03, PD = 0.02;
+    const gel = K.mat('sk-patch-elastomer-gel', { color: 0xffc29a, roughness: 0.14, clearcoat: 1, clearcoatRoughness: 0.05, sheen: 0.5, sheenColor: 0xffe6d4, transparent: true, opacity: 0.93 }, true);
+    /* the slab, dimpled where the pad presses it, with a low swell round the dimple */
+    const sg = new THREE.BoxGeometry(PW, PT, PD, 60, 1, 40), sp = sg.attributes.position;
+    const dent = (x, z) => { const d = Math.hypot(x - PRESS[0], z - PRESS[1]); return d < 0.0075 ? -0.00045 * (Math.cos(Math.PI * d / 0.0075) + 1) / 2 : (d < 0.011 ? 0.00008 * Math.sin(Math.PI * (d - 0.0075) / 0.0035) : 0); };
+    for (let i = 0; i < sp.count; i++) if (sp.getY(i) > 0) sp.setY(i, sp.getY(i) + dent(sp.getX(i), sp.getZ(i)));
+    sg.computeVertexNormals();
+    const sl = new THREE.Mesh(sg, gel); sl.position.y = PT / 2; patch.add(sl);
+    const si = CH.siliconMat(K);
+    const follow = (m, y) => { m.updateMatrix(); const q = m.geometry.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < q.count; i++) { v.fromBufferAttribute(q, i).applyMatrix4(m.matrix); q.setY(i, q.getY(i) + dent(v.x, v.z)); } m.geometry.computeVertexNormals(); };
+    for (let r = 0; r < 4; r++) { const a = CH.serp(PW * 0.78, 0.0009, 6, 0.00028, si); a.position.set(0, PT * 0.78, -PD * 0.3 + r * PD * 0.2); follow(a); patch.add(a); }
+    for (let r = 0; r < 4; r++) { const b = CH.serp(PD * 0.74, 0.0009, 4, 0.00028, si); b.rotation.y = Math.PI / 2; b.position.set(-PW * 0.3 + r * PW * 0.2, PT * 0.9, -0.0006); follow(b); patch.add(b); }
+    for (let p = 0; p < 3; p++) { const pad = TXT.roundedBox(0.0028, 0.0003, 0.002, 0.0001, CH.goldMat(K)); pad.position.set(-PW * 0.28 + p * PW * 0.28, PT + 0.00012, PD / 2 - 0.0019); pad.name = 'pad'; patch.add(pad); } }
+  /* THE HERO. The patch and its board are drawn half again larger than the objects round them, so the press reads; the
+   * press point lands 36 mm in from the frame's right edge, so only the fingertip's last joint enters the frame */
+  const HS = 1.5; patch.scale.setScalar(HS);
+  const PX = EX - 0.036, PZ = 0.008;
+  { const c = Math.cos(patch.rotation.y), sn = Math.sin(patch.rotation.y), lx = PRESS[0] * HS, lz = PRESS[1] * HS;
+    patch.position.set(PX - (lx * c + lz * sn), 0, PZ - (-lx * sn + lz * c));
+    /* the press's own shadow on the gel, where the pad meets it */
+    const dt = tex(256, 256, (g2, w, h) => { const gr = g2.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(60,20,70,0.7)'); gr.addColorStop(0.5, 'rgba(80,30,90,0.38)'); gr.addColorStop(1, 'rgba(80,30,90,0)'); g2.fillStyle = gr; g2.fillRect(0, 0, w, h); });
+    const decal = new THREE.Mesh(new THREE.PlaneGeometry(0.024, 0.016), new THREE.MeshBasicMaterial({ map: dt, transparent: true, depthWrite: false }));
+    decal.rotation.x = -Math.PI / 2; decal.position.set(PX + 0.005, PT * HS - 0.0005, PZ + 0.002); centre.add(decal); }
+  centre.add(patch);
+  const board = K.make('radio_board'); board.scale.setScalar(HS); board.position.set(PX - 0.068, 0, PZ - 0.012); board.rotation.y = -0.15; centre.add(board);
+  /* the gold flex lead from the patch's middle pad round to the board */
+  { centre.updateMatrixWorld(true); const pads = []; patch.traverse((m) => { if (m.name === 'pad') pads.push(m); });
+    const a = centre.worldToLocal(pads[1].getWorldPosition(new THREE.Vector3())), b = centre.worldToLocal(board.localToWorld(new THREE.Vector3(0.0115, 0.0012, 0.003)));
+    const c = new THREE.CatmullRomCurve3([a.clone().setY(0.0014), new THREE.Vector3(a.x - 0.002, 0.0009, a.z - 0.007), new THREE.Vector3((a.x + b.x) / 2, 0.0008, Math.min(a.z, b.z) - 0.01), new THREE.Vector3(b.x + 0.006, 0.0009, b.z - 0.002), b]);
+    const fl = new THREE.TubeGeometry(c, 60, 0.0011, 8, false);
+    const lead = new THREE.Mesh(fl, CH.goldMat(K)); lead.scale.set(1, 1, 1); lead.castShadow = true; centre.add(lead); }
+  shadowAll(centre);
+
+  /* ---- THE RING: the eight test items, in the order the dek names them -------------------------------------- */
+  /* the fingertip's lowest point, about 5 mm along its axis from its origin, lands on the press point */
+  const pw = patch.localToWorld(new THREE.Vector3(PRESS[0], 0, PRESS[1]));
+  const items = [
+    { name: 'finger',         make: finger,               at: [pw.x - 0.005, pw.z],  ry: Math.PI / 2 - 0.08, y: PT * HS - 0.0006 },
+    /* the other seven packed round the patch (PX, PZ): above, to its left and below, the finger on its right */
+    { name: 'sponge',         make: sponge,               at: [PX - 0.14, PZ - 0.045], ry: 0.3 },
+    { name: 'eraser',         make: eraser,               at: [PX - 0.075, PZ - 0.095], ry: 0.25 },
+    { name: 'pen',            make: pen,                  at: [PX - 0.042, PZ - 0.062], ry: -0.2 },
+    { name: 'earbud',         make: earbud,               at: [PX + 0.002, PZ - 0.032], ry: 2.0 },
+    { name: 'nail clipper',   make: clipper,              at: [PX - 0.024, PZ + 0.046], ry: 0.1 },
+    { name: 'heated plate',   make: () => plate(true),    at: [PX - 0.136, PZ + 0.034], ry: 0.2 },
+    { name: 'unheated plate', make: () => plate(false),   at: [PX - 0.08, PZ + 0.05], ry: -0.16 },
+  ];
+  const placed = [];
+  items.forEach((it) => { const o = it.make(); o.position.set(it.at[0], FY + (it.y || 0), it.at[1]); o.rotation.y = it.ry; R.scene.add(o); placed.push(o); o.userData.item = it.name; });
+  if (placed.length !== FIG.named_objects) throw new Error('the tray holds ' + placed.length + ' test items, not FIG.named_objects ' + FIG.named_objects);
+  if (new Set(items.map((i) => i.name)).size !== FIG.named_objects) throw new Error('two test items share a name');
+  if (items.filter((i) => /heated/.test(i.name) && !/unheated/.test(i.name)).length !== 1) throw new Error('exactly one heated plate carries the accent');
+
+  /* contact under every item and the centre, painted into the felt: a soft violet navy core and a wider falloff */
+  { const sh = [0.0012, -0.0008], cc = document.createElement('canvas'); cc.width = cc.height = FS; const cg = cc.getContext('2d'), v = new THREE.Vector3();
+    /* each object's own footprint: the convex hull of every vertex within a few millimetres of the felt, filled and blurred */
+    const hull = (P) => { P.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+      const lo = [], up = []; for (const p of P) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+      for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); } return lo.slice(0, -1).concat(up.slice(0, -1)); };
+    [...placed.slice(1), patch, board].forEach((o) => { o.updateMatrixWorld(true); const pts = [];
+      o.traverse((m) => { if (!m.isMesh) return; const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i += 1) { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); if (v.y - FY < 0.004) pts.push([fpx(v.x + sh[0]), fpz(v.z + sh[1])]); } });
+      if (pts.length < 3) return; const H = hull(pts); cg.fillStyle = 'rgba(16,26,84,0.8)'; cg.beginPath(); H.forEach((q, i) => i ? cg.lineTo(q[0], q[1]) : cg.moveTo(q[0], q[1])); cg.closePath(); cg.fill(); });
+    fg.save(); fg.filter = 'blur(10px)'; fg.globalAlpha = 0.45; fg.drawImage(cc, 0, 0); fg.filter = 'blur(3px)'; fg.globalAlpha = 0.85; fg.drawImage(cc, 0, 0); fg.restore();
+    /* the heated plate warms the felt a little round it */
+    const hp = placed[6].position, hg = fg.createRadialGradient(fpx(hp.x), fpz(hp.z), 0, fpx(hp.x), fpz(hp.z), FS * 0.09);
+    hg.addColorStop(0, 'rgba(255,150,100,0.35)'); hg.addColorStop(1, 'rgba(255,150,100,0)'); fg.globalCompositeOperation = 'lighter'; fg.fillStyle = hg; fg.fillRect(0, 0, FS, FS); fg.globalCompositeOperation = 'source-over';
+    feltMap.needsUpdate = true; }
+  placed.forEach((o) => TXT.contact(R, o)); TXT.contact(R, tray);
+
+  /* ---- KEY ---- */
+  TXT.deckRig(R, CH.rigSpec(W, 0.7, 4096), Object.assign(CH.rigOpts([0, 0, 0], { distance: 4, shadowFar: 10, normalBias: 0.001 }), { light: { az: -62, el: 30 } }));
+
+  const cx = CH.develop(await TXT.snapshot(R, {}), gl);
+  /* one even darken-only band in the tone's deep hue behind the kicker, counter, hook and dek */
+  TXLOOK.typeWash(cx, { tone: CH.TONE, a: 0.72, fade: 200, pad: 40 });
+  CH.seat(cx, { sel: '.dek', a: 0.4, fade: 90 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.7, height: 280 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

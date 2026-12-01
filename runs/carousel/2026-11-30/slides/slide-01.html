@@ -1,0 +1,214 @@
+<!doctype html>
+<!-- 2026-11-30, frame 1 of 9, the cover. BESPOKE, look v2, tone wonder. A macro in TXT.studio wonder: a pair of machined
+steel tweezers holds the clear peach elastomer skin patch up by its gold contact edge over the honey sweep. A honey key
+from behind and above passes through the elastomer, so its two offset planes of violet silicon serpentines stand out in
+the glow and throw their violet shadow pattern onto the floor below. The headline sits across the quiet cobalt wall at
+the top. No figure is drawn; the patch is drawn to illustrate. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:168px; width:936px; text-align:left">A skin sensor from Rice sorts its own signals before any AI sees them</h1>
+<p class="dek" data-follow="30" style="left:74px; width:930px">Researchers at Rice University and Sungkyunkwan University in South Korea built a flexible sensor of extremely thin silicon in a soft material. The patch is drawn to illustrate.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-11-30-skin-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  /* THE FIGURES. This frame draws no count, length or share: it earns its place by its subject. The check keeps it so. */
+  if (Object.keys(window.FIG).length !== 0) throw new Error('frame 1 draws no figure, but FIG carries ' + Object.keys(window.FIG).join(','));
+
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Rice University, Houston", counter: "01 / 09", src: "c1 c8 c4 c17", fit: { min: 80, max: 100, maxLines: 3 } });
+  const R = CH.stage(TXT, gl, W, { fov: 24, near: 0.002, far: 20, fog: 0 });
+  const mm = (v) => v / 1000;
+
+  /* ---- THE PATCH, built flat in its own frame: 30 x 20 mm of clear elastomer, 2 mm thick, its left end the contact edge */
+  const PW = mm(30), PD = mm(20), PT = mm(2.4);
+  /* the patch is soft: held at its left end, it curls gently away from the tweezers (2 mm at the free end) */
+  const BEND = mm(2.0) / (PW * PW);
+  const bend = (x) => -BEND * Math.pow(Math.max(0, x + PW / 2), 2);
+  const inner = new THREE.Group(); inner.name = 'held_patch';
+  const bendGeo = (g) => { const p = g.attributes.position; for (let k = 0; k < p.count; k++) p.setY(k, p.getY(k) + bend(p.getX(k))); g.computeVertexNormals(); };
+
+  const el = CH.elastomerMat(K).clone();
+  Object.assign(el, { color: new THREE.Color(0xfff0e4), transmission: 1, thickness: PT, attenuationColor: new THREE.Color(0xf6a070), attenuationDistance: mm(14),
+    roughness: 0.03, ior: 1.42, clearcoat: 1, clearcoatRoughness: 0.03, opacity: 1, transparent: false, specularIntensity: 1, sheen: 0 });
+  el.name = 'sk-elast-clear';
+  let slab;
+  {
+    const g = new THREE.BoxGeometry(PW, PT, PD, 240, 10, 160), p = g.attributes.position, r = mm(0.6);
+    const hx = PW / 2, hy = PT / 2, hz = PD / 2, v = new THREE.Vector3(), inn = new THREE.Vector3();
+    for (let k = 0; k < p.count; k++) {
+      v.fromBufferAttribute(p, k);
+      inn.set(Math.max(-hx + r, Math.min(hx - r, v.x)), Math.max(-hy + r, Math.min(hy - r, v.y)), Math.max(-hz + r, Math.min(hz - r, v.z)));
+      const d = v.clone().sub(inn); if (d.length() > 1e-9) v.copy(inn).add(d.normalize().multiplyScalar(r));
+      p.setXYZ(k, v.x, v.y + hy, v.z);
+    }
+    bendGeo(g);
+    slab = new THREE.Mesh(g, el); slab.userData.txBevel = false; slab.name = 'elastomer';
+    inner.add(slab);
+  }
+
+  /* THE SILICON: two planes of flat serpentine ribbons, the lower one running along the patch and the upper one across
+   * it, 0.64 mm apart in the elastomer, so at this angle the two planes read offset */
+  const si = CH.siliconMat(K).clone();
+  Object.assign(si, { color: new THREE.Color(0x4f2fd0), metalness: 0.55, roughness: 0.2, iridescence: 1, iridescenceIOR: 1.6, iridescenceThicknessRange: [220, 640], clearcoat: 0.6 });
+  si.name = 'sk-si-ribbon';
+  const ribbon = (pts, wid, thk, y0, mat) => {
+    const pos = [], idx = [], n = pts.length;
+    for (let i = 0; i < n; i++) {
+      const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)];
+      let tx = b[0] - a[0], tz = b[1] - a[1]; const tl = Math.hypot(tx, tz); tx /= tl; tz /= tl;
+      for (const side of [-1, 1]) {
+        const x = pts[i][0] - tz * wid / 2 * side, z = pts[i][1] + tx * wid / 2 * side;
+        pos.push(x, y0 + thk / 2, z, x, y0 - thk / 2, z);
+      }
+    }
+    for (let i = 0; i < n - 1; i++) {
+      const A = i * 4, B = (i + 1) * 4;
+      idx.push(A, A + 2, B, A + 2, B + 2, B, A + 1, B + 1, A + 3, A + 3, B + 1, B + 3, A, B, A + 1, A + 1, B, B + 1, A + 2, A + 3, B + 2, A + 3, B + 3, B + 2);
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); bendGeo(g);
+    const m = new THREE.Mesh(g, mat || si); m.userData.txBevel = false; return m;
+  };
+  const meander = (len, amp, period, along, at, step, x0) => {
+    const out = [];
+    for (let t = -len / 2; t <= len / 2 + 1e-9; t += step) {
+      const ph = 2 * Math.PI * (t + len / 2) / period;
+      const w = Math.sign(Math.sin(ph)) * Math.pow(Math.abs(Math.sin(ph)), 0.45) * amp;   /* a horseshoe serpentine */
+      const q = t + 0.18 * amp * Math.sin(2 * ph) + (x0 || 0);
+      out.push(along === 'x' ? [q, at + w] : [at + w, q]);
+    }
+    return out;
+  };
+  const RW = mm(0.36), RT = mm(0.06), STEP = mm(0.03);
+  const ROWS = [-6.4, -3.2, 0, 3.2, 6.4], COLS = [-6.5, -2, 2.5, 7, 11.5];
+  /* the lower plane, deeper in the elastomer: dimmer, warmer, its oxide film running gold to violet */
+  const siLow = si.clone(); siLow.name = 'sk-si-ribbon-deep';
+  Object.assign(siLow, { color: new THREE.Color(0x8c5cb8), metalness: 0.45, roughness: 0.34, envMapIntensity: 0.55, iridescence: 1, iridescenceIOR: 1.8, iridescenceThicknessRange: [380, 560], clearcoat: 0.2 });
+  /* the upper plane, near the surface: cobalt violet and bright */
+  const siUp = si.clone(); siUp.name = 'sk-si-ribbon-top';
+  Object.assign(siUp, { color: new THREE.Color(0x3a3fe0), metalness: 0.6, roughness: 0.16 });
+  ROWS.forEach(z => inner.add(ribbon(meander(mm(21), mm(0.95), mm(2.6), 'x', mm(z), STEP, mm(1.5)), mm(0.42), RT, PT * 0.24, siLow)));
+  COLS.forEach(x => inner.add(ribbon(meander(mm(15), mm(0.8), mm(2.2), 'z', mm(x), STEP), RW, RT, PT * 0.78, siUp)));
+  /* GOLD: a contact pad per row along the held end, each with a trace running in to its serpentine */
+  const au = CH.goldMat(K).clone(); au.name = 'sk-gold-contact'; Object.assign(au, { color: new THREE.Color(0xf2c35a), metalness: 0.9, roughness: 0.38, envMapIntensity: 0.6, emissive: new THREE.Color(0x9a6a14), emissiveIntensity: 1.0 }); au.userData.txSurface = false;
+  /* the gold contact edge the tweezers pinch, top and bottom of the held end */
+  for (const yy of [PT + mm(0.045), -mm(0.045)]) { const e = TXT.roundedBox(mm(2.8), mm(0.09), PD - mm(1.6), mm(0.04), au, { segments: 4 }); e.position.set(-PW / 2 + mm(1.7), yy + Math.sign(yy) * mm(0.02), 0); e.userData.txBevel = false; inner.add(e); }
+  ROWS.forEach((z) => {
+    const pad = new THREE.Mesh(new THREE.BoxGeometry(mm(1.5), mm(0.04), mm(1.5)), au);
+    pad.position.set(-PW / 2 + mm(3.9), PT + mm(0.045), mm(z)); pad.position.y += bend(pad.position.x); pad.userData.txBevel = false; inner.add(pad);
+    const tr = ribbon([[-PW / 2 + mm(4.6), mm(z)], [-PW / 2 + mm(5.3), mm(z)], [-PW / 2 + mm(6.0), mm(z)]], mm(0.3), mm(0.04), PT + mm(0.04), au);
+    inner.add(tr);
+  });
+
+  /* THE TWEEZERS: two machined stainless blades, chamfered, tapering from 8 mm to a 1.7 mm tip, with a grip of cross
+   * serrations, closed on the patch's contact edge from above and below */
+  const steel = CH.steelMat(K).clone(); steel.name = 'tweezer-brushed-steel';
+  Object.assign(steel, { color: new THREE.Color(0xccd0d5), metalness: 1, roughness: 0.42, envMapIntensity: 0.38 }); steel.userData.txSurface = 'brushed';
+  const BL = mm(78), BT = mm(0.75), GRIP = mm(2.4);
+  const blade = (up) => {
+    const sh = new THREE.Shape();
+    const w0 = mm(1.3), w1 = mm(6.8), rt = mm(0.45);
+    sh.moveTo(0, -w0 / 2 + rt); sh.quadraticCurveTo(0, -w0 / 2, rt, -w0 / 2);
+    sh.lineTo(mm(26), -w1 / 2); sh.lineTo(BL, -w1 / 2 - mm(1)); sh.lineTo(BL, w1 / 2 + mm(1)); sh.lineTo(mm(26), w1 / 2);
+    sh.lineTo(rt, w0 / 2); sh.quadraticCurveTo(0, w0 / 2, 0, w0 / 2 - rt); sh.closePath();
+    const g = new THREE.ExtrudeGeometry(sh, { depth: BT - mm(0.24), bevelEnabled: true, bevelThickness: mm(0.12), bevelSize: mm(0.12), bevelSegments: 3, curveSegments: 12 });
+    g.translate(0, 0, mm(0.12)); g.rotateX(-Math.PI / 2); g.rotateY(Math.PI);   /* length along -x from the tip, thickness along +y */
+    const m = new THREE.Mesh(g, steel); m.userData.txBevel = false;
+    const grp = new THREE.Group(); grp.add(m);
+    /* the grip: raised cross serrations on the outer face */
+    for (let i = 0; i < 16; i++) {
+      const xs = -mm(16) - i * mm(1.6), wd = mm(1.3) + (mm(6.8) - mm(1.3)) * Math.min(1, -xs / mm(26)) - mm(1.2);
+      const s = TXT.roundedBox(mm(0.55), mm(0.22), wd, mm(0.1), steel); s.position.set(xs, BT + mm(0.08), 0); s.userData.txBevel = false; grp.add(s);
+    }
+    /* the blades open toward the back by the patch's own thickness, then bow */
+    if (up) { grp.position.set(-PW / 2 + GRIP, PT, 0); grp.rotation.z = -0.045; }
+    else { grp.scale.y = -1; grp.position.set(-PW / 2 + GRIP, 0, 0); grp.rotation.z = 0.045; }
+    return grp;
+  };
+  inner.add(blade(true)); inner.add(blade(false));
+
+  /* the pose: the held patch turned in its own plane, tilted back to face the lens, and yawed so its edge shows */
+  inner.rotation.y = THREE.MathUtils.degToRad(19);
+  const mid = new THREE.Group(); mid.rotation.x = THREE.MathUtils.degToRad(32); mid.add(inner);
+  const outer = new THREE.Group(); outer.rotation.y = THREE.MathUtils.degToRad(-47); outer.add(mid);
+  outer.updateMatrixWorld(true);
+  {
+    const pb = new THREE.Box3().setFromObject(slab), ctr = pb.getCenter(new THREE.Vector3());
+    const all = new THREE.Box3().setFromObject(outer);
+    const lift = Math.max(mm(12) - pb.min.y, mm(1.2) - all.min.y);
+    outer.position.set(-ctr.x, lift, -ctr.z);
+    outer.updateMatrixWorld(true);
+  }
+  TXT.add(R, outer);
+  slab.castShadow = false;            /* clear elastomer passes the key: only the silicon, the gold and the steel cast */
+  const P = new THREE.Box3().setFromObject(slab).getCenter(new THREE.Vector3());
+
+  /* ---- THE STUDIO: the honey sweep runs back under the patch and turns up into a cobalt wall behind the type -------- */
+  { const sw = TXT.studio(R, { tone: CH.TONE, w: 0.5, d: 0.2, h: 0.12, radius: 0.008, wall: 0x2f58cc, top: 0x1d3aa0, env: 0.95, hemi: 0.75, softbox: 6 });
+    sw.position.z = 0.058; R.studio.wallZ += 0.058;
+    R.scene.background = new THREE.Color(0x101c9a); }   /* the backdrop past the wall's top takes the wall's own lit cobalt, so no seam shows */
+
+  /* ---- THE KEY: honey light from behind and above, through the elastomer, throwing the ribbons onto the floor ------- */
+  const LAZ = -155, LEL = 38;
+  {
+    CH.KEY_SCALE = 0.95;
+    const spec = CH.rigSpec(W, 0.11, 4096);
+    TXT.deckRig(R, spec, Object.assign(CH.rigOpts([P.x, 0, P.z], { distance: 0.6, shadowFar: 1.4, normalBias: 0.00002 }), { light: { az: LAZ, el: LEL } }));
+    R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.camera.near = 0.05; l.shadow.camera.updateProjectionMatrix(); } });
+  }
+  /* the light the patch gathers, laid where its shadow falls: a warm glow with a violet core on the sweep */
+  {
+    const a = LAZ * Math.PI / 180, e = LEL * Math.PI / 180, dir = new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e));
+    const at = P.clone().sub(dir.clone().multiplyScalar(P.y / dir.y));
+    const cc = document.createElement('canvas'); cc.width = cc.height = 256; const g2 = cc.getContext('2d');
+    const gr = g2.createRadialGradient(128, 128, 4, 128, 128, 128);
+    gr.addColorStop(0, 'rgba(255,190,120,0.75)'); gr.addColorStop(0.5, 'rgba(220,150,255,0.35)'); gr.addColorStop(1, 'rgba(214,150,255,0)');
+    g2.fillStyle = gr; g2.fillRect(0, 0, 256, 256);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(mm(40), mm(30)), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cc), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    m.material.userData.txSurface = false; m.userData.txBevel = false;
+    m.rotation.x = -Math.PI / 2; m.rotation.z = -THREE.MathUtils.degToRad(26); m.position.set(at.x, mm(0.03), at.z); m.name = 'patch-glow'; R.scene.add(m);
+    /* and under the patch itself, where the lens sees the floor: a soft violet contact shade with the transmitted warmth inside it */
+    const fb = new THREE.Box3().setFromObject(outer), fc = fb.getCenter(new THREE.Vector3()), fs = fb.getSize(new THREE.Vector3());
+    const mk = (stops, add, sx, sz, dz, y) => {
+      const c2 = document.createElement('canvas'); c2.width = c2.height = 256; const q = c2.getContext('2d');
+      const g3 = q.createRadialGradient(128, 128, 2, 128, 128, 128); stops.forEach(t => g3.addColorStop(t[0], t[1])); q.fillStyle = g3; q.fillRect(0, 0, 256, 256);
+      const d = new THREE.Mesh(new THREE.PlaneGeometry(sx, sz), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c2), transparent: true, depthWrite: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending }));
+      d.material.userData.txSurface = false; d.userData.txBevel = false; d.rotation.x = -Math.PI / 2; d.rotation.z = -THREE.MathUtils.degToRad(47);
+      d.position.set(P.x + mm(1), y, P.z + dz); d.renderOrder = -1; R.scene.add(d); return d;
+    };
+    mk([[0, 'rgba(46,30,120,0.62)'], [0.55, 'rgba(46,30,120,0.32)'], [1, 'rgba(46,30,120,0)']], false, mm(40), mm(26), mm(5), mm(0.02)).name = 'patch-shade';
+    mk([[0, 'rgba(255,176,90,0.95)'], [0.35, 'rgba(255,150,100,0.6)'], [0.7, 'rgba(230,120,200,0.22)'], [1, 'rgba(200,120,255,0)']], true, mm(70), mm(40), -mm(16), mm(0.04)).name = 'patch-warmth';
+  }
+
+  /* ---- THE CAMERA: a 24 degree lens 12 cm off, 30 degrees above, looking down through the patch onto the honey floor */
+  const from = [P.x + mm(23.3), P.y + mm(49.8), P.z + mm(107)];
+  const look = CH.aim(THREE, R, TXT, from, [P.x, P.y, P.z], 590, 888, 24);
+  TXT.frame(R, { fov: 24, from, look });
+
+  const cx = CH.develop(await TXT.snapshot(R, {}), gl);
+  CH.seat(cx, { a: 0.52, fade: 170 });
+  TXLOOK.footWash(cx, { a: 0.8, height: 280 });
+  CH.seat(cx, { sel: '.src', a: 0.5, fade: 100 });
+  CH.seat(cx, { sel: '.tx-site', a: 0.6, fade: 70 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

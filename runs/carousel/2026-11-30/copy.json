@@ -1,0 +1,204 @@
+{
+ "date": "2026-11-30",
+ "carousel_no": 91,
+ "document_title": "A Rice skin sensor that sorts its own signals before any AI sees them",
+ "_note": "Caption carried verbatim from caption.txt. Slide strings polished by the copywriter from storyboard.md and held to the claim quotes in claims.json. Every numeral is in claims.json or figures.json. Drawn to illustrate appears only on S1. More than 95% and approximately 72% keep their hedges and no difference between them is printed. c4 is paraphrased on S4 as in the caption.",
+ "caption": "A Rice team sorts signals in hardware.\n\nRaudel Avila is on the Rice mechanical engineering faculty. Researchers there and at Sungkyunkwan University in South Korea built the sensor.\n\nIn a conventional flexible sensor one resistance change can mean stretched, bent or heated. This one points its elements in different directions. Some respond more to stretching and bending, others more to temperature. Avila says the signals are separated before any AI system sees them.\n\nWith all three channels the system identified test objects with more than 95% accuracy. A model fed only one mixed signal reached approximately 72%.\n\nRice says the sensor could help robots, prosthetics and wearable devices. The release says more work is still needed. Where would a machine with a better sense of touch help you most?\n\n#RiceUniversity #ScienceAdvances #Prosthetics\n",
+ "slides": {
+  "S1": {
+   "n": 1,
+   "file": "slide-01.html",
+   "kicker": "Rice University, Houston",
+   "headline": "A skin sensor from Rice sorts its own signals before any AI sees them",
+   "claims": [
+    "c1",
+    "c8",
+    "c4",
+    "c17"
+   ],
+   "cite": "c1 c8 c4 c17",
+   "body": "Researchers at Rice University and Sungkyunkwan University in South Korea built a flexible sensor of extremely thin silicon in a soft material. The patch is drawn to illustrate.",
+   "labels": [],
+   "strings": [
+    "texasaidocket.com",
+    "A skin sensor from Rice sorts its own signals before any AI sees them",
+    "Researchers at Rice University and Sungkyunkwan University in South Korea built a flexible sensor of extremely thin silicon in a soft material. The patch is drawn to illustrate.",
+    "Rice University, Houston",
+    "01 / 09",
+    "c1 c8 c4 c17"
+   ]
+  },
+  "S2": {
+   "n": 2,
+   "file": "slide-02.html",
+   "kicker": "The old problem",
+   "headline": "One reading, three possible causes",
+   "claims": [
+    "c5"
+   ],
+   "cite": "c5",
+   "body": "In a conventional flexible sensor one change in electrical resistance can mean the material was stretched, bent or heated. Here three rigs share one cord. Nothing on it says which one moved.",
+   "labels": [],
+   "strings": [
+    "texasaidocket.com",
+    "One reading, three possible causes",
+    "In a conventional flexible sensor one change in electrical resistance can mean the material was stretched, bent or heated. Here three rigs share one cord. Nothing on it says which one moved.",
+    "The old problem",
+    "02 / 09",
+    "c5"
+   ]
+  },
+  "S3": {
+   "n": 3,
+   "file": "slide-03.html",
+   "kicker": "The first trick",
+   "headline": "Silicon elements pointed in different directions",
+   "claims": [
+    "c6",
+    "c12"
+   ],
+   "cite": "c6 c12",
+   "body": "The team pointed tiny sensing elements in different directions. Some respond more to stretching and bending, others more to temperature.",
+   "labels": [],
+   "strings": [
+    "texasaidocket.com",
+    "Silicon elements pointed in different directions",
+    "The team pointed tiny sensing elements in different directions. Some respond more to stretching and bending, others more to temperature.",
+    "The first trick",
+    "03 / 09",
+    "c6 c12"
+   ]
+  },
+  "S4": {
+   "n": 4,
+   "file": "slide-04.html",
+   "kicker": "The second trick",
+   "headline": "Two layers, one above the other",
+   "claims": [
+    "c7",
+    "c3",
+    "c4"
+   ],
+   "cite": "c7 c3 c4",
+   "body": "Stacking sensing elements in two layers lets the device tell stretching apart from bending. Raudel Avila of Rice is a corresponding author of the study. He says the signals are separated in the hardware before any AI system sees them.",
+   "labels": [],
+   "strings": [
+    "texasaidocket.com",
+    "Two layers, one above the other",
+    "Stacking sensing elements in two layers lets the device tell stretching apart from bending. Raudel Avila of Rice is a corresponding author of the study. He says the signals are separated in the hardware before any AI system sees them.",
+    "The second trick",
+    "04 / 09",
+    "c7 c3 c4"
+   ]
+  },
+  "S5": {
+   "n": 5,
+   "file": "slide-05.html",
+   "kicker": "The test",
+   "headline": "Eight objects and stimuli, from a finger to a heated plate",
+   "claims": [
+    "c10",
+    "c11"
+   ],
+   "cite": "c10 c11",
+   "body": "The team paired the sensor with a wireless link and a deep learning model. They tested it on eight objects and stimuli, including a finger, a sponge, an eraser, a pen, an earbud, a nail clipper and heated and unheated metal plates.",
+   "labels": [],
+   "strings": [
+    "texasaidocket.com",
+    "Eight objects and stimuli, from a finger to a heated plate",
+    "The team paired the sensor with a wireless link and a deep learning model. They tested it on eight objects and stimuli, including a finger, a sponge, an eraser, a pen, an earbud, a nail clipper and heated and unheated metal plates.",
+    "The test",
+    "05 / 09",
+    "c10 c11"
+   ]
+  },
+  "S6": {
+   "n": 6,
+   "file": "slide-06.html",
+   "kicker": "The result",
+   "headline": "More than 95% accuracy with all three channels",
+   "claims": [
+    "c12",
+    "c13"
+   ],
+   "cite": "c12 c13",
+   "body": "A model fed only one mixed signal reached approximately 72% accuracy. Each seat stands for one in a hundred, and a chip left proud is a miss. The frosted seats are the share the release leaves unstated.",
+   "labels": [
+    "One mixed signal",
+    "All three channels"
+   ],
+   "strings": [
+    "texasaidocket.com",
+    "More than 95% accuracy with all three channels",
+    "A model fed only one mixed signal reached approximately 72% accuracy. Each seat stands for one in a hundred, and a chip left proud is a miss. The frosted seats are the share the release leaves unstated.",
+    "The result",
+    "06 / 09",
+    "c12 c13",
+    "One mixed signal",
+    "All three channels"
+   ]
+  },
+  "S7": {
+   "n": 7,
+   "file": "slide-07.html",
+   "kicker": "Hot or not",
+   "headline": "Heated plate or unheated, right 98 times in 100",
+   "claims": [
+    "c14"
+   ],
+   "cite": "c14",
+   "body": "In a separate test the system told heated metal plates from unheated ones in 98 out of 100 measurements. The 2 lying apart are the ones it missed.",
+   "labels": [],
+   "strings": [
+    "texasaidocket.com",
+    "Heated plate or unheated, right 98 times in 100",
+    "In a separate test the system told heated metal plates from unheated ones in 98 out of 100 measurements. The 2 lying apart are the ones it missed.",
+    "Hot or not",
+    "07 / 09",
+    "c14"
+   ]
+  },
+  "S8": {
+   "n": 8,
+   "file": "slide-08.html",
+   "kicker": "The wear",
+   "headline": "Still working after 50,000 cycles",
+   "claims": [
+    "c9"
+   ],
+   "cite": "c9",
+   "body": "In tests the sensor kept working after 50,000 cycles of mechanical loading.",
+   "labels": [],
+   "strings": [
+    "texasaidocket.com",
+    "Still working after 50,000 cycles",
+    "In tests the sensor kept working after 50,000 cycles of mechanical loading.",
+    "The wear",
+    "08 / 09",
+    "c9"
+   ]
+  },
+  "S9": {
+   "n": 9,
+   "file": "slide-09.html",
+   "kicker": "Still on the bench",
+   "headline": "Rice says it could help robots, prosthetics and wearables",
+   "claims": [
+    "c16",
+    "c2",
+    "c15"
+   ],
+   "cite": "c16 c2 c15",
+   "body": "The study appeared in the journal Science Advances. The release says more work is still needed to expand what the technology can do.",
+   "labels": [],
+   "strings": [
+    "texasaidocket.com",
+    "Rice says it could help robots, prosthetics and wearables",
+    "The study appeared in the journal Science Advances. The release says more work is still needed to expand what the technology can do.",
+    "Still on the bench",
+    "09 / 09",
+    "c16 c2 c15"
+   ]
+  }
+ }
+}

@@ -1,0 +1,297 @@
+<!doctype html>
+<!-- 2026-11-30, frame 8 of 9, THE WEAR (c9). BESPOKE, LOOK V2 wonder. A TXBENCH material relief in plan under the chassis
+     key: one long clear peach elastomer strip lies on the diagonal across a cobalt anodised test plate, gripped at its
+     upper end by a scuffed steel clamp with two socket head cap screws, its cut end and three gold contact pads standing
+     out past the jaw. Its face is pressed with exactly FIG.cycles shallow cups in FIG.dimple_blocks blocks of
+     FIG.dimple_block, each block parted from the next by a proud rib, and three gold serpentine traces run its whole
+     length through every block, unbroken. The cups are thin, so the cobalt plate shows violet in each one. The strip
+     runs out of frame at the lower left. No text, no logo, no numeral in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:76px; top:150px; width:600px; text-align:left">Still working after 50,000 cycles</h1>
+<p class="dek" id="dek" style="left:600px; top:900px; width:400px; text-align:right; font-size:29px">In tests the sensor kept working after 50,000 cycles of mechanical loading.</p>
+<script>window.FIG = {"cycles": 50000, "dimple_block": 1000, "dimple_blocks": 50};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txbench.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-11-30-skin-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script>
+window.renderReady = (async () => {
+  /* HONEST. The one figure the art draws is the count of cups pressed in the strip: FIG.dimple_blocks blocks, each of
+   * ROWS x COLS cups, which must equal FIG.dimple_block, for FIG.cycles in all. The layout is derived from FIG below and
+   * every cup centre is enumerated and checked to lie inside the visible frame, so a reader can (in principle) count
+   * them all. The strip, the clamp, the plate and the traces are drawn to illustrate and stand for no figure. */
+  const CYC = window.FIG.cycles, PER = window.FIG.dimple_block, NB = window.FIG.dimple_blocks;
+  if (![CYC, PER, NB].every(Number.isInteger)) throw new Error("FIG counts must be integers");
+  if (PER * NB !== CYC) throw new Error("FIG.dimple_block x FIG.dimple_blocks " + PER * NB + " differs from FIG.cycles " + CYC);
+  /* EACH BLOCK IS ONE TILE: a shallow dish of CA x CR cups, framed on all four sides by proud gutters. The tiles stand in
+   * NCOL columns laid like brickwork, parted by the NCOL - 1 lengthwise gutters that carry the three gold traces. */
+  const CA = 25, CR_ = PER / CA;                         /* 25 cups across a tile, 40 along it */
+  if (!Number.isInteger(CR_)) throw new Error("a tile of " + PER + " does not split into " + CA + " across");
+  const NCOL = 4, NTRACE = NCOL - 1;
+  if (NTRACE !== 3) throw new Error("three gold traces are drawn, the layout gives " + NTRACE);
+  const NPC = []; for (let k = 0; k < NCOL; k++) NPC.push(Math.floor(NB / NCOL) + (k % 2 === 0 && k / 2 < NB % NCOL ? 1 : 0));
+  if (NPC.reduce((a, b) => a + b, 0) !== NB) throw new Error("the tile columns hold " + NPC + ", not FIG.dimple_blocks " + NB);
+
+  const cx = await CH.bootFlat({ kicker: "The wear", counter: "08 / 09", src: "c9", fit: { min: 62, max: 92, maxLines: 3 } });
+  cx.scale(2, 2);
+  TX.reseed(CH.SEED + 8);
+  const L = TXLOOK.lin, F = (x, y, n) => TX.fbm2(x, y, { octaves: n || 3 });
+  const smooth = (e0, e1, x) => { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+  const D2R = Math.PI / 180;
+
+  /* THE STRIP'S FRAME. s runs along the strip from the first block (0) toward the tail at the lower left, t across it. */
+  const TH = 39 * D2R, dX = -Math.sin(TH), dY = Math.cos(TH), nX = Math.cos(TH), nY = Math.sin(TH);
+  const TWD = 76, LW = 17, GT = 11, INS = 3.2;           /* tile width, trace gutter width, cross gutter, cup inset (CSS px) */
+  const FW = NCOL * TWD + NTRACE * LW, FL = 1066;        /* the field's size in the strip's own (unstretched) measure */
+  const TLEN = NPC.map(n => (FL - (n - 1) * GT) / n);    /* each column's tile length */
+  const colT0 = (k) => -FW / 2 + k * (TWD + LW);
+  const PXc = (TWD - 2 * INS) / CA, PYc = TLEN.map(l => (l - 2 * INS) / CR_);
+  /* where a point of the field falls: its column, tile and offsets, or null in a gutter */
+  const tileAt = (sm, t) => { const u0 = t + FW / 2, k = Math.floor(u0 / (TWD + LW)); if (k < 0 || k >= NCOL) return null;
+    const u = u0 - k * (TWD + LW); if (u > TWD) return null;
+    const j = Math.floor(sm / (TLEN[k] + GT)); if (j < 0 || j >= NPC[k]) return null;
+    const r = sm - j * (TLEN[k] + GT); if (r > TLEN[k]) return null; return { k, j, u, r }; };
+  const SW = FW + 76, HS = 7, CUP_RX = 0.4 * PXc, CUP_D = 1.0, RIB_H = 2.6, DISH = 3.0;
+  const C = { x: 556 - 0.629 * 40, y: 690 + 0.777 * 40 };                          /* the field's centre on the page */
+  const O = { x: C.x - dX * FL / 2, y: C.y - dY * FL / 2 };
+  const toS = (X, Y) => { const ex = X - O.x, ey = Y - O.y; return [ex * dX + ey * dY, ex * nX + ey * nY]; };
+  const toP = (s, t) => [O.x + s * dX + t * nX, O.y + s * dY + t * nY];
+
+  /* the trace lanes run down the lengthwise gutters between the tile columns */
+  const lanes = []; for (let k = 0; k < NTRACE; k++) lanes.push(colT0(k) + TWD + LW / 2);
+
+  /* THE LOAD. Over the mandrel the strip's face stretches along its length (the rows fan apart) and narrows across it.
+   * sP is a distance along the strip on the page, sM the same point in the strip's own measure. */
+  const SR = FL * 0.34, A_ST = 20, BW = 42;
+  const erf = (x) => { const sg = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x);
+    return sg * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x)); };
+  const bell = (sp) => Math.exp(-Math.pow((sp - SR) / BW, 2));
+  const toM = (sp) => sp - A_ST * 0.5 * (1 + erf((sp - SR) / BW));
+  const toPh = (sm) => { let lo = sm - 1, hi = sm + A_ST + 1; for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (toM(mid) < sm) lo = mid; else hi = mid; } return (lo + hi) / 2; };
+  const SC1_ = -26;
+  const widthAt = (sp) => 1 - 0.085 * bell(sp) + 0.07 * Math.exp(-Math.pow((sp - SC1_ - 5) / 9, 2));
+
+  /* enumerate every cup and check the count and that each lies inside the visible frame */
+  { let n = 0, blocks = 0;
+    for (let k = 0; k < NCOL; k++) for (let j = 0; j < NPC[k]; j++) { let inB = 0;
+      for (let rr = 0; rr < CR_; rr++) for (let c = 0; c < CA; c++) {
+        const sm = j * (TLEN[k] + GT) + INS + (rr + 0.5) * PYc[k], tm = colT0(k) + INS + (c + 0.5) * PXc;
+        const back = tileAt(sm, tm); if (!back || back.k !== k || back.j !== j) throw new Error("cup " + n + " does not fall in its own tile");
+        const sp = toPh(sm), [x, y] = toP(sp, tm * widthAt(sp));
+        if (x < 10 || x > 1070 || y < 10 || y > 1340) throw new Error("cup " + n + " lies outside the frame at " + x.toFixed(0) + "," + y.toFixed(0));
+        n++; inB++;
+      }
+      if (inB !== PER) throw new Error("tile " + blocks + " holds " + inB + " cups, FIG.dimple_block is " + PER);
+      blocks++; }
+    if (n !== CYC || blocks !== NB) throw new Error("the strip holds " + n + " cups in " + blocks + " blocks, FIG says " + CYC + " in " + NB);
+    console.error("slide-08 cups " + n + " in " + blocks + " blocks"); }
+
+  /* the clamp across the strip's upper end, and the strip's cut end past it */
+  const SC0 = -146, SC1 = -26, CW = SW + 128, CH_ = 30, CR = 9, SEND = -153;   /* the cut end tucks just past the jaw, clear of the counter */
+  const SCREW = [-(SW / 2 + 34), SW / 2 + 34].map(t => ({ s: (SC0 + SC1) / 2, t, r: 18 }));
+  const PAD0 = -262, PAD1 = -258, STAIL = FL + 58, TPAD0 = FL + 18, TPAD1 = FL + 44;
+  const TA = 2.6, TP = 22, TW = 2.8;                    /* serpentine amplitude, period and width */
+
+  const sdRect = (u, v, hw, hh, r) => { const qx = Math.abs(u) - (hw - r), qy = Math.abs(v) - (hh - r);
+    return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r; };
+  const sdHex = (x, y, r) => { const kx = -0.866025, ky = 0.5, kz = 0.57735; x = Math.abs(x); y = Math.abs(y);
+    const dd = 2 * Math.min(kx * x + ky * y, 0); x -= dd * kx; y -= dd * ky; x -= Math.max(-kz * r, Math.min(kz * r, x)); y -= r; return Math.hypot(x, y) * Math.sign(y); };
+
+  /* the plate: cobalt anodised, satin, an M6 tapped hole grid */
+  const HOLE = 128, HR = 5.6;
+  const TYPE_BOX = Array.from(document.querySelectorAll('.hook, .dek, .kick, .count, .src, #site')).map(e => e.getBoundingClientRect()).filter(r => r.width)
+    .map(r => [r.left - 44, r.top - 44, r.right + 44, r.bottom + 44]);
+  const holeFree = (hx, hy) => TYPE_BOX.some(b => hx > b[0] && hx < b[2] && hy > b[1] && hy < b[3]);
+  function plate(X, Y) {
+    const gx = ((X - 40) % HOLE + HOLE) % HOLE - HOLE / 2, gy = ((Y - 34) % HOLE + HOLE) % HOLE - HOLE / 2, r = Math.hypot(gx, gy);
+    if (r < HR + 1.6 && !holeFree(X - gx, Y - gy)) {
+      if (r < HR) return [-5 + 0.5 * Math.sin(r * 5.2 + Math.atan2(gy, gx)), 1];
+      return [-(HR + 1.6 - r) * 1.1, 1];
+    }
+    return [0.06 * F(X / 1.5, Y / 1.5, 1) + 0.25 * F(X / 300, Y / 300, 2), 0];
+  }
+
+  /* THE MANDREL. A polished steel roller lies across the strip a third of the way down the field; the strip is bent
+   * over it, rising on tangent lines from the plate to wrap its crown, so the blocks there ride a curve under the key. */
+  const RR = 32, RB = 3.0 * RR, RLEN = SW / 2 + 70;
+  const PHI = 2 * Math.atan(RR / RB), TS = RR * Math.sin(PHI), TH_ = RR * (1 + Math.cos(PHI));
+  function hump(s) {
+    const ds = Math.abs(s - SR);
+    if (ds <= TS) return RR + Math.sqrt(RR * RR - ds * ds);
+    if (ds < RB) { const u = (RB - ds) / (RB - TS); return TH_ * u * u * (3 - 2 * u) * 0.5 + TH_ * u * 0.5; }
+    return 0;
+  }
+  /* the bend's own light: the slope facing the clamp turns toward the key (az -40 puts the key on that side of the
+   * strip's axis), the far slope turns from it, a sheen runs along the crown and the strip creases where it meets the plate */
+  const bendShade = (s) => {
+    const ds = s - SR; if (Math.abs(ds) >= RB + 8) return 1;
+    const g = (hump(s - 0.5) - hump(s + 0.5)), crest = Math.exp(-Math.pow(ds / (RR * 0.28), 2)), foot = Math.exp(-Math.pow((Math.abs(ds) - RB) / 7, 2));
+    return (1 - 0.42 * Math.max(-1, Math.min(1, g))) * (1 + 0.32 * crest) * (1 - 0.3 * foot);
+  };
+  let lastX = NaN, lastY = NaN, lastG = null;
+  function geo(X, Y) {
+    if (X === lastX && Y === lastY) return lastG; lastX = X; lastY = Y;
+    const [s, t] = toS(X, Y);
+    /* the clamp jaw and its screws stand above everything */
+    const sm = (SC0 + SC1) / 2, jd = sdRect(s - sm, t, (SC1 - SC0) / 2, CW / 2, CR);
+    if (jd < 0) {
+      const d = -jd;
+      let h = CH_ * (d < 7 ? Math.sqrt(1 - Math.pow((7 - d) / 7, 2)) : 1) + 0.05 * F(s / 0.7, t / 40, 1);
+      for (const sc of SCREW) {
+        const rr = Math.hypot(s - sc.s, t - sc.t);
+        if (rr < sc.r + 2.5) {
+          if (rr > sc.r) return (lastG = [h - 1.8 * Math.sin((rr - sc.r) / 2.5 * Math.PI), 6]);     /* the counterbore's edge */
+          const hx = sdHex(s - sc.s, t - sc.t, 6.5);
+          if (hx < 0) return (lastG = [h + 4 - 5, 8]);                                                    /* the hex socket */
+          return (lastG = [h + 7 * Math.sqrt(Math.max(0, 1 - Math.pow(rr / sc.r, 4))) + 0.6, 7]);
+        }
+      }
+      /* scuffs on the jaw's lower lip, where it bites the strip */
+      if (s > SC1 - 16 && Math.abs(t) < SW / 2 + 30) { const sc = F(t / 1.2, s / 9, 2); if (sc > 0.35) h -= 1.4 * (sc - 0.35); const sk = Math.abs(F(t / 30 + s / 3, s / 1.5, 1)); if (sk < 0.03) h -= 0.5; }
+      return (lastG = [h, 6]);
+    }
+    /* the strip, in its own measure: stretched along and pinched across over the mandrel, swollen where the jaw bites */
+    const sP = s, tP = t;
+    { const sm_ = toM(sP), w_ = widthAt(sP); return (lastG = strip(sP, sm_, tP / w_, X, Y) || under(sP, tP, X, Y)); }
+  }
+  function strip(sP, s, t, X, Y) {
+    const half = SW / 2, et = half - Math.abs(t), es = Math.min(s - SEND, STAIL - s);
+    if (et > -0.5 && es > -0.5) {
+      const e = Math.min(et, es + (es < 10 ? 0 : 99));
+      const er = es < 10 && et < 10 ? 10 - Math.hypot(10 - et, 10 - es) : e;   /* rounded cut corners at both ends */
+      if (er > -0.5) {
+        const ee = Math.max(0, er);
+        let h = HS * (ee < 5 ? Math.sqrt(Math.max(0, 1 - Math.pow((5 - ee) / 5, 2))) : 1);
+        let m = ee < 4 ? 9 : 2, inRib = false;
+        const hb = hump(sP); h += hb;
+        /* the jaw's bite: a dented groove at its lip, then the elastomer squeezed out past it */
+        if (s > SC1 && s < SC1 + 5) h -= 2.2 * Math.sin((s - SC1) / 5 * Math.PI) * smooth(0, 14, et);
+        if (s > SC1 + 3 && s < SC1 + 22) h += 2.0 * Math.sin((s - SC1 - 3) / 19 * Math.PI) * smooth(0, 20, et);
+        h += 0.08 * F(s / 3, t / 3, 1);
+        /* the field */
+        /* the field: a raised gutter plateau with a rounded border, each tile a dish sunk into it */
+        { const fe = Math.min(FW / 2 + 9 - Math.abs(t), s + 9, FL + 9 - s);
+          if (fe > 0) {
+            h += RIB_H * smooth(0, 4, fe); m = fe < 4 ? m : 4; inRib = true;
+            const ti = tileAt(s, t);
+            if (ti) {
+              const e = Math.min(ti.u, TWD - ti.u, ti.r, TLEN[ti.k] - ti.r);
+              h -= DISH * smooth(0, 3.2, e); m = 10; inRib = false;
+              const pyc = PYc[ti.k], cu = (ti.u - INS) / PXc, cr = (ti.r - INS) / pyc;
+              if (cu >= 0 && cu < CA && cr >= 0 && cr < CR_) {
+                const du = (cu - Math.floor(cu) - 0.5) * PXc, dr = (cr - Math.floor(cr) - 0.5) * pyc, ry = 0.4 * pyc;
+                const q = (du * du) / (CUP_RX * CUP_RX) + (dr * dr) / (ry * ry);
+                if (q < 1) { h -= CUP_D * (1 - q); m = 3; }
+              }
+            }
+          }
+        }
+        /* the gold: three serpentine traces the whole length, and their pads past the jaw */
+        for (let k = 0; k < lanes.length; k++) {
+          const tc = lanes[k];
+          if (s > PAD0 && s < PAD1 && Math.abs(t - tc) < 11) { const pe = Math.min(s - PAD0, PAD1 - s, 11 - Math.abs(t - tc)); return (lastG = [hb + HS + 0.9 * Math.min(1, pe / 1.2), 5]); }
+          if (s > TPAD0 && s < TPAD1 && Math.abs(t - tc) < 11) { const pe = Math.min(s - TPAD0, TPAD1 - s, 11 - Math.abs(t - tc)); return (lastG = [HS + 0.9 * Math.min(1, pe / 1.2), 5]); }
+          if (s >= PAD1 && s <= TPAD0) {                        /* each trace rides up over every rib, unbroken */
+            const ph = 2 * Math.PI * s / TP, off = t - (tc + TA * Math.sin(ph)), dist = Math.abs(off) / Math.sqrt(1 + Math.pow(TA * 2 * Math.PI / TP * Math.cos(ph), 2));
+            if (dist < TW / 2) return (lastG = [h + 0.75 * Math.sqrt(1 - Math.pow(dist / (TW / 2), 2)) + 0.1, 5]);
+          }
+        }
+        return (lastG = [h, m]);
+      }
+    }
+    return null;
+  }
+  function under(s, t, X, Y) {
+    /* the mandrel's ends, past the strip's edges */
+    if (Math.abs(t) < RLEN && Math.abs(s - SR) < RR) {
+      const ds = s - SR, endR = RLEN - Math.abs(t), cap = endR < 6 ? Math.sqrt(Math.max(0, 1 - Math.pow((6 - endR) / 6, 2))) : 1;
+      return [RR + Math.sqrt(RR * RR - ds * ds) * cap, 11];
+    }
+    return plate(X, Y);
+  }
+
+  const height = (X, Y) => geo(X, Y)[0], material = (X, Y) => geo(X, Y)[1];
+  const P = CH.P;
+  const COB = L('#2f56c8'), VIO = L('#4a35b0'), COB2 = L('#3d72e6'), NAVY = L('#1b2a7a');
+  const PEACH = L('#f7ad80'), PEACH2 = L('#ffc59c'), CUPC = L('#9a6ad8'), RIB = L('#ec8a5e'), EDGE = L('#f08a62');
+  const GOLD = L('#e9b14a'), GOLD2 = L('#c98a2a');
+  const S_SKY = L('#cfe0ff'), S_VIO = L('#7c6ae0'), S_NAVY = L('#2a3a8e'), S_HOT = L('#fff1dc'), S_RIM = L('#9cc4ff');
+  const mixc = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const sc3 = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+  const albedo0 = (X, Y, m) => {
+    const [s, t] = toS(X, Y);
+    if (m === 0 || m === 1) {
+      /* the plate: cobalt toward the key at the upper left, deepening to violet at the lower right */
+      const g = Math.max(0, Math.min(1, (X / 1080 * 0.55 + Y / 1350 * 0.45))), c = mixc(mixc(COB2, COB, smooth(0, 0.5, g)), VIO, smooth(0.45, 1, g));
+      const k = 0.94 + 0.05 * F(X / 1.6, Y / 1.6, 1) + 0.04 * F(X / 120, Y / 60, 2);
+      return m === 1 ? sc3(mixc(c, NAVY, 0.45), 0.8) : sc3(c, k);
+    }
+    if (m === 2 || m === 9) {
+      const k = 0.97 + 0.04 * F(s / 6, t / 6, 2) + 0.03 * F(s / 90, t / 30, 2);
+      let c = mixc(PEACH, PEACH2, 0.4 + 0.3 * F(s / 200, t / 120, 2));
+      /* the elastomer is clear: the plate's tapped holes ghost through it as soft violet spots */
+      { const gx = ((X - 40) % HOLE + HOLE) % HOLE - HOLE / 2, gy = ((Y - 34) % HOLE + HOLE) % HOLE - HOLE / 2, r = Math.hypot(gx, gy);
+        c = mixc(c, CUPC, 0.16 * smooth(HR + 6, HR - 2, r)); }
+      return m === 9 ? sc3(mixc(c, EDGE, 0.55), 0.95) : sc3(c, k);
+    }
+    if (m === 10) return sc3(mixc(PEACH2, CUPC, 0.28), 1.0 + 0.04 * F(s / 4, t / 4, 1));
+    if (m === 11) {
+      /* polished steel roller: the sky above its crown, a hot line of the key, the cobalt plate low on its flanks */
+      const q = (s - SR) / RR;
+      let c = q < -0.55 ? mixc(S_NAVY, S_VIO, smooth(-1, -0.55, q)) : q < 0.1 ? mixc(S_VIO, S_SKY, smooth(-0.55, 0.0, q)) : mixc(S_SKY, S_NAVY, smooth(0.25, 1, q));
+      c = mixc(c, S_HOT, 0.8 * Math.exp(-Math.pow((q + 0.18) / 0.07, 2)));
+      return sc3(c, 0.95 + 0.06 * F(t / 40, s / 0.6, 1));
+    }
+    if (m === 3) return sc3(mixc(PEACH, CUPC, 0.5), 0.96 + 0.05 * F(s / 4, t / 4, 1));
+    if (m === 4) return sc3(RIB, 1.0);
+    if (m === 5) return sc3(mixc(GOLD, GOLD2, 0.5 + 0.5 * F(s / 30, t / 8, 2)), 1.0);
+    if (m === 6 || m === 7 || m === 8) {
+      /* brushed steel: the sky, the key's hot band and the cobalt plate faked across the jaw */
+      const u = (t + CW / 2) / CW;
+      let c = mixc(mixc(S_RIM, S_VIO, 0.35), S_SKY, 0.5 + 0.5 * Math.sin(u * 7.0 + 0.6));
+      c = mixc(c, S_HOT, 0.55 * Math.exp(-Math.pow((u - 0.5) / 0.06, 2)));
+      /* the jaw's chamfered edges take the cobalt plate */
+      { const jd = -sdRect(s - (SC0 + SC1) / 2, t, (SC1 - SC0) / 2, CW / 2, CR); if (jd < 7) c = mixc(c, s < SC0 + 7 ? S_HOT : S_NAVY, 0.6 * (1 - jd / 7)); }
+      if (m === 7) c = mixc(c, S_SKY, 0.3);
+      if (m === 8) c = mixc(S_NAVY, S_VIO, 0.3);
+      const brush = 0.92 + 0.1 * F(s / 0.5, t / 60, 1);
+      /* scuffs: bright scratches on the biting lip */
+      const inLip = s > SC1 - 16 && Math.abs(t) < SW / 2 + 30, lip = inLip ? (F(t / 1.2, s / 9, 2) > 0.35 ? 1.3 : 0.82) : 1;
+      return sc3(c, brush * lip);
+    }
+    return PEACH;
+  };
+
+  const albedo = (X, Y, m) => { const a = albedo0(X, Y, m); if (m === 0 || m === 1 || m === 6 || m === 7 || m === 8 || m === 11) return a;
+    const sp = toS(X, Y)[0], k = bendShade(sp), g = Math.max(0, Math.min(1, hump(sp + 0.5) - hump(sp - 0.5) > 0 ? 0 : (hump(sp - 0.5) - hump(sp + 0.5))));
+    /* the far slope falls into violet shade; the crown is burnished; the jaw's dent holds a violet line */
+    let c = mixc(a, sc3(VIO, 1.4), 0.35 * g);
+    const dent = (sp > SC1 && sp < SC1 + 6) ? 0.35 * Math.sin((sp - SC1) / 6 * Math.PI) : 0;
+    c = mixc(c, VIO, dent);
+    return [c[0] * k, c[1] * k, c[2] * k]; };
+  const RL = TXLOOK.reliefLight();
+  TXBENCH.relief(cx, { ...RL, x: 0, y: 0, w: 1080, h: 1350, scale: 2, height, material, albedo,
+    spec: { 10: [0.35, 40], 11: [1.6, 60], 0: [0.22, 16], 1: [0.1, 8], 2: [0.42, 42], 9: [0.3, 30], 3: [0.5, 40], 4: [0.5, 40], 5: [1.3, 40], 6: [1.3, 26], 7: [1.5, 40], 8: [0.3, 10] },
+    ambient: 0.55, diffuse: 1.15, ao: 0.6, aoRadius: 6, shadow: 0.8, softness: 4, castLength: 160, dither: true, visBlur: 1, visSharp: [3, 4, 5, 10] });
+
+  CH.seat(cx, { sel: '.hook', a: 0.22, fade: 160 });
+  CH.seat(cx, { sel: '.dek', a: 0.26, fade: 150 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.55, height: 220 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

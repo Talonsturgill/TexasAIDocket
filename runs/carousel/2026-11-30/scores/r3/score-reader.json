@@ -1,0 +1,78 @@
+{
+ "lens": "reader",
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.5,
+   "why": "Bespoke frames that differ in world, camera and scale, all on look v2 colour with no black field. Slide 6 is the best frame: two anodised racks of 100 seats. I counted 28 proud chips on the left and 5 frosted seats on the right, which matches figures.json single_wrong_per100=28 and acc_all_wrong_ceiling=5, and the count reads at feed size. Slide 7's stack of 98 shims with 2 lying apart is bold and true to c14, and slide 4's exploded section reads as two planes. The weak frames hold it at a 7. Slide 2's rigs are toy-like primitives on a flat, empty teal bench, the strip on the mandrel can't be read as a strip, and the twist where three leads become one cord (the planned focal point) is a small gold detail at mid-right. Slide 9 spends its middle band on blank bench and a blurred window, and the patch and clips sit in the bottom 40 percent. Slide 8's 50 dimple blocks read as a hatch texture in a grid at 432 px, so 50,000 is not felt as a mass. Slide 1's patch is a thick glassy slab, which works against 'extremely thin silicon', and the sweep under it blows out to white at the bottom. Slide 5 scatters the objects rather than ringing the patch. The eraser is an odd trapezoid primitive, and the heated plate reads as a glowing coral tile."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 8.0,
+   "why": "The spine holds across the contact sheet. It has a cobalt and violet field with peach and ember warm ground, one serif headline face, a mono kicker, counter and site line, and footer pills. The ember accent means heat on 2, 3, 5 and 7, as the storyboard declares. The patch motif changes state as declared: held up on 1, in plan on 3, in section on 4, centred among the test objects on 5, worn on 8 and clipped on 9. The camera moves from macro to room to plan and back. Slide 6's flat diagrammatic racks and slide 8's top-down pegboard sit slightly outside the rendered-space frames around them, but on a bespoke deck that is a change of camera, not a broken spine."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 8.5,
+   "why": "Every numeral on a slide traces to a claim or to figures.json: 95 (c12), 72 (c13), 98, 100 and 2 (c14, with 2 computed as plates_wrong), and 50,000 (c9). The caption carries only 95 and 72. The hedges survive: 'more than 95%' and 'approximately 72%'. Slide 6 shows the 5 seats the release leaves unstated as frosted, not as misses, and draws no difference between the racks, which is scrupulous. Slide 1 says the patch is drawn to illustrate. Every claim rests on one Rice news release, because the Science Advances paper returned 403 and is recorded as rejected rather than cited, so a primary filing existed and was not read. Slide 2's 'Here three rigs share one cord' presents an invented bench as the scene and carries no illustration flag, which is a little looser than the cover's honesty. I could not locate a render or machine-QA report file in out/2026-11-30/final/ (I tried report.json and report.md), so I verified no QA verdict and charged no fail for one."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 6.0,
+   "why": "A Texan learns what happened (a sensor that separates stretch, bend and heat in hardware), who did it (Rice with Sungkyunkwan, and Raudel Avila on slide 4) and where (kicker 'Rice University, Houston'). Nothing in the deck says what they can do next. There is no decision, body or deadline, and the only stake is Rice's own 'could help robots, prosthetics and wearables' on slide 9, which is a general future. The Texas AI angle is thin: a deep learning classifier on slide 5 is the whole of the AI, and the headline promise 'before any AI sees them' is never paid off with why that matters to a person. Nothing explains why a Houston lab result reaches a Texan's life beyond the release's could."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "The cover earns the swipe with a clear promise. Slide 2 pays at once with the problem of one reading and three causes, and 3 and 4 give the two tricks. The turn comes at 6, where the racks make 72 against more than 95 visible. Slides 7 and 8 are additional results that could be reordered or trimmed without loss, since slide 8's durability is a separate fact after the payoff. The close is honest ('Still on the bench') but lands softly on the release's own could and offers the reader nothing to do."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 6.5,
+   "why": "Clean and on house rules. I found no colons, semicolons, dashes, banned words or year on a same-year date, and 'November 30th' takes the ordinal. It reads as a careful paraphrase of a university release rather than as a Texan who knows the subject. There is no regional texture beyond the word Houston, and the caption opens on the flat 'A Rice team sorts signals in hardware.' Its second paragraph spends prime lines on a faculty title. The closing question 'Where would a machine with a better sense of touch help you most?' is a generic engagement prompt."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "The storyboard says no deck in the 30-day window has drawn AI at the hardware level and that the wonder tone last ran November 24th. The count-as-object technique (racks of seats, a shim stack, dimple blocks) is fresh against the power and data-center decks the storyboard names as refused. The familiar move is that the measured-scale relief and the studio-sweep object frames are now the house default. I did not read the variety ledger, so I can't confirm divergence from the last four decks on every axis."
+  }
+ ],
+ "weighted_score": 7.42,
+ "hard_fails": [],
+ "ship": true,
+ "one_sentence_fix": "Give the reader the stake the story lacks: replace slide 8's durability beat with a frame that says concretely what separating signals in hardware changes for a person, such as a prosthetic hand that can tell a hot pan from a firm grip, held to Rice's own 'could' and flagged as illustration, and close on where a Texan can follow the work.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "problem": "The rigs are toy primitives on an empty flat teal bench, and the twist of three leads into one cord, the frame's whole argument, is a small detail at mid-right while the bench plane eats the lower third.",
+   "fix": "Drop the camera to bench height, three-quarter on the twist, so the braided cord and the point where the three leads merge fill the foreground at about a third of the frame, with the three rigs stepping back behind it in perspective."
+  },
+  {
+   "slide": 9,
+   "problem": "The middle band is blank bench and a blurred window, the patch and clips sit in the bottom 40 percent, and the headline floats over an unreadable backdrop.",
+   "fix": "Move the camera in to the bench edge so the clipped patch and its three leads fill the lower two thirds, and crop the window to a lit strip behind the headline so the blank wood between them disappears."
+  },
+  {
+   "slide": 8,
+   "problem": "At 432 px the 50 dimple blocks read as a gridded hatch texture, so 50,000 never reads as a felt mass and the strip looks like a tiled mat.",
+   "fix": "Rake the key low across the strip from the clamp end so each block's cups and proud gutters cast visible shadows, and widen the gutters so the 50 blocks read as countable tiles."
+  },
+  {
+   "slide": 1,
+   "problem": "The 'extremely thin' patch is modelled as a thick glassy slab, and the sweep under it blows out to white.",
+   "fix": "Model the patch at sheet thickness with a slight curl at the free edge so it reads thin against the tweezers, and bring the backlight down so the floor holds peach rather than clipping to white."
+  },
+  {
+   "slide": 5,
+   "problem": "The objects are scattered rather than ringed round the patch, the eraser is an odd trapezoid primitive, and the heated plate reads as a glowing coral tile.",
+   "fix": "Ring the eight items round the patch at the centre, rebuild the eraser as a plain rounded block, and give the heated plate a metal body with an ember glow at its edge so it reads as heated metal."
+  }
+ ]
+}
