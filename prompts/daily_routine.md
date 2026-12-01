@@ -887,6 +887,18 @@ feed:
    row's `/agency-ai/` page, and state no figure the register does not hold. A purchase is worth
    a deck when its size, its agency or its brand is news on its own, and the reported total is
    always "what vendors reported to DIR", never "what the agency paid".
+8. **The AI bill tracker** — `python3 scripts/bills/moved.py --fresh 2 --today <today>`. No fetch.
+   It prints every AI bill the `bills` collector found filed or moved in the last two days, read
+   from the Legislature's own bill history files, each with its caption, status, authors,
+   committee, next hearing, what moved in words, its official page on capitol.texas.gov and its
+   page on this site. **Texas Legislature only.** A bill is a candidate, never an admitted item,
+   and an empty list is the usual answer between sessions. The official bill history is the
+   primary source. Cite it, link the bill's `/bills/<slug>/` page, and quote the caption as the
+   Legislature wrote it. A bill is worth a deck when what moved is news on its own: a hearing set,
+   a committee vote, passage in a chamber, a signature or a veto, or a filing whose subject nobody
+   has covered. Filing is not passage and a referral is not a hearing, so say exactly what
+   happened. Never state or imply whether a bill will pass. Admit one as a `pending` item whose
+   decider is the Texas Legislature, through `seed/docket_seed.json` like anything else.
 
 New items are written into `seed/docket_seed.json`, **not** straight into the ledger.
 
