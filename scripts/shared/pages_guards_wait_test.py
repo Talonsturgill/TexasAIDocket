@@ -15,7 +15,8 @@ and `git` on PATH, so the workflow and the test can't drift. Nothing here re-typ
   timeout                 a guard that never finishes refuses after the bound, and polls a bounded number of times.
   transient API error     reads as not yet, never as success.
   exact SHA               the query names the commit `git rev-parse HEAD` returned.
-  stale dispatch          the unchanged target step still exits green without deploying when main has moved.
+  stale dispatch          a guarded commit off main's history exits green without deploying.
+  pinned release          a guarded commit main has moved past publishes itself, still behind its own guards.
   deploy pin              the deploy job still packages the verified SHA.
   mutations               an unbounded loop, a loop that waits on a failure, and the old immediate refusal are
                           each caught by a test that would have passed them.
@@ -349,13 +350,49 @@ class WaitStep(unittest.TestCase):
 
 
 class StaleDispatchAndPin(unittest.TestCase):
-    def test_a_stale_dispatch_still_exits_green_without_deploying(self):
+    def test_a_dispatch_off_mains_history_still_exits_green_without_deploying(self):
+        for rel in ("diverged", "behind", "identical", ""):
+            h = Harness(step(pages_doc(), TARGET_STEP)["run"])
+            self.addCleanup(h.close); h.install([("raw", rel)])
+            done, _ = h.run(GUARDED_SHA="a" * 40)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertIn("deploy=false", h.output.read_text())
+            self.assertNotIn("deploy=true", h.output.read_text())
+            self.assertIn("not on main's history", done.stdout)
+
+    def test_a_guarded_commit_main_has_moved_past_publishes_itself(self):
+        # 2026-12-01: main moved faster than full guards, so every green release skipped and none shipped.
         h = Harness(step(pages_doc(), TARGET_STEP)["run"])
-        self.addCleanup(h.close); h.install([("completed", "success")])
+        self.addCleanup(h.close); h.install([("raw", "ahead")])
         done, _ = h.run(GUARDED_SHA="a" * 40)
         self.assertEqual(done.returncode, 0, done.stderr)
-        self.assertIn("deploy=false", h.output.read_text())
-        self.assertIn("main advanced", done.stdout)
+        text = h.output.read_text()
+        self.assertIn("deploy=true", text)
+        self.assertIn("sha=" + "a" * 40, text)
+        self.assertIn("pinned=true", text)
+        self.assertNotIn("sha=" + SHA, text)
+        self.assertIn("compare/" + "a" * 40 + "..." + SHA, h.calls.read_text())
+
+    def test_a_malformed_guarded_sha_refuses(self):
+        h = Harness(step(pages_doc(), TARGET_STEP)["run"])
+        self.addCleanup(h.close); h.install([("raw", "ahead")])
+        done, calls = h.run(GUARDED_SHA="main")
+        self.assertEqual((done.returncode, calls), (1, 0))
+        self.assertNotIn("deploy=true", h.output.read_text())
+
+    def test_a_pinned_release_still_needs_its_own_guards_but_not_a_still_main(self):
+        h = Harness(step(pages_doc(), WAIT_STEP)["run"])
+        self.addCleanup(h.close); h.install([("completed", "success")])
+        done, calls = h.run(TEST_MAIN_SHA="b" * 40, PINNED="true")
+        self.assertEqual((done.returncode, calls), (0, 1), done.stdout + done.stderr)
+        self.assertTrue(h.output.read_text().endswith("deploy=true\n"))
+        self.assertIn("commits/" + SHA + "/check-runs", h.calls.read_text())
+        for conclusion in ("failure", "cancelled"):
+            h = Harness(step(pages_doc(), WAIT_STEP)["run"])
+            self.addCleanup(h.close); h.install([("completed", conclusion)])
+            done, _ = h.run(TEST_MAIN_SHA="b" * 40, PINNED="true")
+            self.assertEqual(done.returncode, 1)
+            self.assertNotIn("deploy=true", h.output.read_text())
 
     def test_a_matching_or_recovery_dispatch_authorizes_the_deploy(self):
         for guarded in (SHA, ""):
