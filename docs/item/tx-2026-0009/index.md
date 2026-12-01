@@ -8,7 +8,7 @@ The Department of Information Resources is required to establish a program letti
 - Status: pending
 - Public access: Write to the decider
 
-- Last checked: 2026-11-29
+- Last checked: 2026-11-30
 
 ## Dates
 
@@ -57,6 +57,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-26 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-27 · The state technology agency's AI sandbox is still a duty in law with no program launched that its own pages show.
 - 2026-11-29 · The sandbox remains a duty in law, and the technology agency still describes it without a launch date.
+- 2026-11-30 · The statute still directs the state technology agency to run an AI sandbox for agencies. No agency has yet been named as a participant on the cited page.
 
 ## Evidence
 

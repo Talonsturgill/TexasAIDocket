@@ -1286,6 +1286,10 @@ def facility_css() -> str:
    give a county, and its third column is an intentional spacer holding nothing. Same fault as
    above, same fix: the name takes the flexible track and the empty one takes none. */
 .cbjoin .cbrow { grid-template-columns:1fr 7rem 0 5.4rem 6rem; }
+/* THE AGENCY AI TABLE names a state agency in its first column, and an agency name runs
+   long ("Office of the Attorney General of Texas"). Its rows hold three cells and an empty
+   fourth, so the name takes the flexible track and the empty cell takes none. */
+.cbagency .cbrow { grid-template-columns:1fr 8rem 9.5rem 0; }
 /* THE CAMPUS TABLE carries a project name in the first column, a name the filer wrote
    rather than one this project chose, so it is the longest string on the page and the
    flexible track belongs to it. */
@@ -1327,6 +1331,8 @@ def facility_css() -> str:
      register's narrow first column. */
   .cbjoin .cbrow { grid-template-columns:1fr; }
   .cbjoin .cbd { grid-row:auto; }
+  .cbagency .cbrow { grid-template-columns:1fr; }
+  .cbagency .cbd { grid-row:auto; }
   .cbcamp .cbrow { grid-template-columns:1fr; }
   .cbcamp .cbd { grid-row:auto; }
   /* THE STACK UNDOES THE ALIGNMENT. Narrow, the four cells after the year stack in one

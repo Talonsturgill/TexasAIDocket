@@ -20,7 +20,7 @@ The USDA Agricultural Research Service says it is managing New World screwworm w
 - Public access: Write to the decider
 - Take part: https://www.ars.usda.gov/news-events/news/research-news/2026/tracking-the-path-of-new-world-screwworm
 
-- Last checked: 2026-11-27
+- Last checked: 2026-11-30
 
 ## Dates
 
@@ -43,6 +43,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-21 · The commission now counts 90 Texas premises in 29 counties with a confirmed screwworm detection. That is up from 77 premises in 25 counties. The infested zone now reaches parts of Andrews and Duval counties. Hidalgo and Kenedy are in it now. So are Martin and Midland. Uvalde, Webb and Willacy are too. The USDA laboratory's account of its AI release models reads as cited.
 - 2026-11-24 · The commission now counts 95 Texas premises with a confirmed screwworm detection, up from 90. The county count holds at 29. Cameron County has joined the infested zone. The USDA laboratory's account of its AI release models reads as cited.
 - 2026-11-27 · The commission now counts 104 Texas premises in 30 counties with a confirmed screwworm detection, up from 95 premises in 29. The infested zone now takes in parts of Atascosa, Jim Wells, Live Oak and McMullen counties. The USDA laboratory's account of its AI release models reads as cited.
+- 2026-11-30 · The commission now counts 115 Texas premises with a confirmed screwworm detection, up from 104. The county count holds at 30 and the infested zone takes in the same counties as before. The USDA laboratory's account of its AI release models is not rechecked today.
 
 ## Evidence
 
@@ -315,6 +316,12 @@ Source (primary_official): https://www.tahc.texas.gov/emergency/nws.html
 ### The infested zone now reaches parts of Atascosa, Jim Wells, Live Oak and McMullen counties as well.
 
 > There are currently movement restrictions in place due to an established New World Screwworm Infested Zone in parts of the following Texas counties: Andrews, Atascosa, Bandera, Brewster, Brooks, Cameron, Crockett, Culberson, Dimmit, Duval, Edwards, El Paso, Fisher, Frio, Goliad, Hidalgo, Hudspeth, Irion, Jeff Davis, Jim Hogg, Jim Wells, Kenedy, La Salle, Live Oak, Martin, McMullen, Medina, Midland, Mitchell, Nolan, Pecos, Presidio, Reagan, Reeves, Schleicher, Scurry, Starr, Sutton, Terrell, Uvalde, Val Verde, Webb, Willacy, Zapata, Zavala.
+
+Source (primary_official): https://www.tahc.texas.gov/emergency/nws.html
+
+### The commission now counts 115 Texas premises with a confirmed screwworm detection.
+
+> Total Texas premises confirmed with at least one NWS detection: 115
 
 Source (primary_official): https://www.tahc.texas.gov/emergency/nws.html
 
