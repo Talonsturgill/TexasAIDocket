@@ -80,6 +80,7 @@ jobs:
         run: |
           python3 scripts/agencyai/collect.py --collect --today "$(date -u +%F)"
           python3 scripts/site/agency_ai.py
+          python3 scripts/agencyai/pagecheck.py
           python3 scripts/agencyai/report.py >> "$GITHUB_STEP_SUMMARY"
           python3 scripts/agencyai/report.py
 
@@ -115,7 +116,9 @@ jobs:
 
       - name: Refuse a register the site can't publish
         # A row that fails the site's own checks never reaches main. The run goes red instead.
-        run: python3 scripts/site/agency_ai.py
+        run: |
+          python3 scripts/site/agency_ai.py
+          python3 scripts/agencyai/pagecheck.py
 
       - name: Rebuild the published site
         run: python3 scripts/site/site_build.py --out docs --today "$(date -u +%F)"
