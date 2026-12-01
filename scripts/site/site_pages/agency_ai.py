@@ -122,6 +122,8 @@ def agency_ai_item(r: dict, data: dict, today: str) -> str:
             f'{ag.listing([ag.name(b) for b in r.get("brands") or []][:3])}'
             if r["kind"] == "purchase" and r.get("brands")
             else f'{ag.name(r.get("vendor") or r["title"])} AI contract')
+    tag = (f'purchase order {r["ref"]}' if r["kind"] == "purchase" and r.get("ref")
+           else f'contract {r["contract"]}' if r.get("contract") else "")
     links = (f'<a href="{e(src.get("url") or r["url"])}">{e(src.get("name") or r["source"])}</a>')
     if r.get("rows_url"):
         links += f' and <a href="{e(r["rows_url"])}">the rows behind this page</a>'
@@ -140,7 +142,9 @@ def agency_ai_item(r: dict, data: dict, today: str) -> str:
         f'{e(ag.ordinal(r.get("last_seen") or r["first_seen"]))}</time>.</p>'
         f'<h2>What this page is not</h2><p>{e(NOT)}</p></article>')
     return page(
-        title=f"{head} · {SITE_NAME}",
+        # AN AGENCY BUYS THE SAME BRAND ON MANY ORDERS, so the headline repeats across pages
+        # and seo_check refuses duplicate titles. The order or contract number tells them apart.
+        title=f"{head}, {tag} · {SITE_NAME}" if tag else f"{head} · {SITE_NAME}",
         desc=" ".join(ag.summary(r, data.get("sources") or {}))[:180].rsplit(" ", 1)[0],
         body=body, depth=2, active=None, today=today,
         canonical=f"agency-ai/{r['id']}/", revised=False, extra_css="facility.css")
