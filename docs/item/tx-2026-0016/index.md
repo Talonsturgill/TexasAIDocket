@@ -55,7 +55,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · The Federal Register's own record of the notice on adding AI questions to the time use survey still reads as cited. The notice page was not matched word for word.
 - 2026-11-22 · The federal comment window on the proposed AI questions for the time use survey still reads as closed on September 8th, with no final notice published since.
 - 2026-11-26 · The comment window closed on September 8th. One published account of the decision is closed to rereading, so what it reported stands on its earlier reading.
-- 2026-12-01 · The Federal Register notice on the proposed AI questions for the time use survey still reads as cited, and its record still shows the comment window as closed, with no final notice published since.
+- 2026-12-01 · The Federal Register notice on the proposed AI questions for the time use survey still reads as cited. Its record still shows the comment window as closed, with no final notice published since.
 
 ## Evidence
 
