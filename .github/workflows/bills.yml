@@ -76,6 +76,16 @@ jobs:
         continue-on-error: true
         run: python3 scripts/site/site_build.py --out docs --today "$(date -u +%F)"
 
+      # A FIRST READING TAKES HALF AN HOUR AND MAIN DOES NOT WAIT. The first live run, 2026-12-01,
+      # read all 1,715 bill histories and rebuilt the site, and in that time two other commits
+      # landed on main and rebuilt docs/ too. A rebase of one rebuilt docs/ onto another always
+      # conflicts, so the reading was lost although nothing in it was wrong.
+      #
+      # So a conflict is answered the only way that is correct for generated output: start from
+      # the new main, put this reading's ledger back, and rebuild docs/ there. The ledger under
+      # ledger/bills/ is written by this job alone, so carrying it across can never overwrite
+      # another writer's work, and docs/ is a pure function of the ledgers, so rebuilding it is
+      # the merge.
       - name: Commit the reading
         if: steps.read.outputs.skip != '1'
         run: |
@@ -92,8 +102,10 @@ jobs:
             echo "::error::this job is ${AHEAD} commits ahead of main; refusing to push"
             exit 1
           fi
+          SAVED="$RUNNER_TEMP/bills-ledger"
+          rm -rf "$SAVED" && cp -r ledger/bills "$SAVED"
 
-          for delay in 2 4 8 16 0; do
+          for attempt in 1 2 3; do
             git fetch --quiet origin main || true
             if git rebase --quiet origin/main; then
               if git push origin HEAD:main; then
@@ -102,10 +114,19 @@ jobs:
               echo "push rejected"
             else
               git rebase --abort || true
-              echo "::warning::rebase onto main conflicted; refusing to overwrite trunk"
+              echo "::warning::main moved and rebuilt docs/ too; rebuilding this reading on top of it"
+              git reset --quiet --hard origin/main
+              rm -rf ledger/bills && cp -r "$SAVED" ledger/bills
+              python3 scripts/site/site_build.py --out docs --today "$(date -u +%F)"
+              git add ledger/bills docs
+              python3 scripts/shared/ownership_check.py --actor gridwatch --staged
+              git commit --quiet -m "bills: Legislature FTP reading"
+              if git push origin HEAD:main; then
+                echo "pushed after rebuild"; echo "pushed=1" >> "$GITHUB_ENV"; exit 0
+              fi
+              echo "push rejected after rebuild"
             fi
-            [ "$delay" = 0 ] && break
-            echo "retrying in ${delay}s"; sleep "$delay"
+            sleep $((attempt * 8))
           done
           echo "::error::could not push the bills reading; rerun once main is settled"
           exit 1
