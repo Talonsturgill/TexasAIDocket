@@ -4243,6 +4243,21 @@ footer.site .block {{ display:grid; gap:var(--gap) calc(var(--gap) * 1.5);
    corner and read as a placeholder rather than as the mark. The ink at low opacity is the same
    star in the same colour the page is set in, and it flips with the mode, which a hardcoded white
    would not: on the paper register a white star is an empty corner. */
+/* THE EMAIL SIGNUP sits above the footer links on every page, so a reader who got to the end of
+   anything is one field away from the next story. Same input as the record finder, same button
+   as every other call to action, and a 44 pixel row so a thumb can hit both. */
+.signup {{ display:grid; gap:.5rem; margin:0 0 1.4rem; max-width:34rem; }}
+.signup-head {{ font-family:var(--mono); font-size:var(--s-2); letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-bright); }}
+.signup-row {{ display:flex; gap:.6rem; flex-wrap:wrap; }}
+.signup input {{ flex:1 1 14rem; min-width:0; min-height:44px; padding:.55rem .7rem;
+  font:400 var(--s0)/1.4 var(--body); color:var(--ink-bright); caret-color:var(--accent);
+  background:var(--panel); border:var(--hair) solid var(--rule-strong); border-radius:.35rem; }}
+.signup input:focus {{ outline:none; border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent); }}
+.signup button {{ cursor:pointer; border:0; min-height:44px; }}
+.signup-note {{ margin:0; font-size:var(--s-2); color:var(--ink-mute); }}
+.signuppage .signup {{ margin:1.6rem 0 0; }}
 footer.site .colophon {{ width:4rem; height:4rem; fill:var(--ink); opacity:.28; flex:none; }}
 @media (max-width:34rem) {{
   footer.site .block {{ grid-template-columns:1fr; }}

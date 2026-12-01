@@ -532,6 +532,7 @@ def build(out: Path, today: str) -> dict:
     w("services/document-demo/index.html", demo_html, demo_numerals)
     w("services/thanks/index.html", services_thanks_page(today))
     w("privacy/index.html", privacy_page(today))
+    w("subscribe/index.html", subscribe_page(today))
     w("about/index.html", about_page(today))
     w("water/index.html", water_page(today), _watch_numerals(waterwatch_page))
     # THE MAP LINKS TO RECORDS RATHER THAN TOOLTIP DEAD ENDS. The family comes from the same
