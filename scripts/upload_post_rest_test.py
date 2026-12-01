@@ -53,6 +53,96 @@ class RestTests(unittest.TestCase):
         mock.start()
         self.addCleanup(mock.stop)
 
+    # LinkedIn organization tags (owner, November 30th, 2026).
+    HM = {'name': 'Houston Methodist', 'urn': 'urn:li:organization:4529'}
+    UT = {'name': 'The University of Texas at Austin', 'urn': 'urn:li:organization:3065'}
+
+    def tagged_manifest(kind='document', repo='TexasAIDocket', **options):
+        m = manifest('linkedin', kind, repo=repo)
+        m['options'].update(options)
+        m['mentions'] = [dict(RestTests.HM)]
+        return m
+
+    def test_tag_goes_on_exact_name_in_commentary(self):
+        m = RestTests.tagged_manifest(description='Houston Methodist now reads scans with AI. Houston Methodist said so.')
+        fields = rest.build(m)[1]
+        self.assertEqual(fields['description'],
+                         '@[Houston Methodist](urn:li:organization:4529) now reads scans with AI. Houston Methodist said so.')
+        self.assertNotIn('@[', fields['title'])
+
+    def test_tag_skipped_when_name_is_not_written_exactly(self):
+        for text in ('houston methodist reads scans.', 'Houston Methodists read scans.', 'No name here.'):
+            m = RestTests.tagged_manifest(description=text)
+            self.assertEqual(rest.build(m)[1]['description'], text)
+
+    def test_video_commentary_moves_title_into_linkedin_description(self):
+        m = RestTests.tagged_manifest('video', 'TexasAIDispatch')
+        m['title'] = 'Houston Methodist tests an AI nurse line.'
+        fields = rest.build(m)[1]
+        self.assertEqual(fields['linkedin_description'],
+                         '@[Houston Methodist](urn:li:organization:4529) tests an AI nurse line.')
+        self.assertEqual(fields['title'], 'Houston Methodist tests an AI nurse line.')
+
+    def test_no_tag_inside_another_tag(self):
+        m = RestTests.tagged_manifest(description='The University of Texas at Austin and Houston Methodist.')
+        m['mentions'] = [dict(RestTests.UT), {'name': 'Texas', 'urn': 'urn:li:organization:1'}, dict(RestTests.HM)]
+        self.assertEqual(rest.build(m)[1]['description'],
+                         '@[The University of Texas at Austin](urn:li:organization:3065) and '
+                         '@[Houston Methodist](urn:li:organization:4529).')
+
+    def test_tags_only_on_linkedin_and_raw_tokens_become_names(self):
+        m = manifest('facebook')
+        m['mentions'] = [dict(RestTests.HM)]
+        with self.assertRaises(ValueError): rest.build(m)
+        m = manifest('facebook')
+        m['title'] = '@[Houston Methodist](urn:li:organization:4529) reads scans.'
+        self.assertEqual(rest.build(m)[1]['title'], 'Houston Methodist reads scans.')
+        m = manifest('linkedin', 'document', repo='TexasAIDocket')
+        m['options']['description'] = 'Ask @[Somebody](urn:li:organization:99) today.'
+        self.assertEqual(rest.build(m)[1]['description'], 'Ask Somebody today.')
+
+    def test_bad_tags_refused(self):
+        for bad in ([{'name': 'Houston Methodist', 'urn': 'urn:li:person:abc'}],
+                    [{'name': '', 'urn': 'urn:li:organization:4529'}],
+                    [{'name': 'A](urn:li:organization:1) [B', 'urn': 'urn:li:organization:4529'}],
+                    [dict(RestTests.HM), dict(RestTests.HM)],
+                    [{'name': 'Texas AI Docket', 'urn': 'urn:li:organization:78748279'}],
+                    [{'name': 'N' + str(i), 'urn': 'urn:li:organization:' + str(i)} for i in range(1, 7)]):
+            m = RestTests.tagged_manifest(description='Houston Methodist reads scans.')
+            m['mentions'] = bad
+            with self.assertRaises(ValueError): rest.build(m)
+
+    def test_org_lookup_is_texas_only_and_well_formed(self):
+        code, response = rest.read('linkedin-org', {'user': 'default', 'url': 'https://www.linkedin.com/company/houston-methodist/'},
+                                   send=lambda path: (200, {'success': True, 'name': 'Houston Methodist'}))
+        self.assertEqual(response['name'], 'Houston Methodist')
+        for query in ({'user': 'other', 'url': 'houston-methodist'},
+                      {'user': 'default', 'url': 'https://www.linkedin.com/in/someone'},
+                      {'user': 'default', 'url': 'https://evil.example/company/x'},
+                      {'user': 'default'}):
+            with self.assertRaises(ValueError):
+                rest.read('linkedin-org', query, send=lambda *a: self.fail('network'))
+
+    def test_upload_keeps_only_tags_upload_post_confirms(self):
+        answers = {'urn:li:organization:4529': (200, {'success': True, 'urn': 'urn:li:organization:4529', 'name': 'Houston Methodist'}),
+                   'urn:li:organization:3065': (200, {'success': True, 'urn': 'urn:li:organization:3065', 'name': 'UT Austin'})}
+
+        def send(path, *rest_args):
+            self.assertFalse(rest_args, 'dry run must not post')
+            self.assertIn('/uploadposts/linkedin/resolve-organization?', path)
+            for urn, answer in answers.items():
+                if urn.replace(':', '%3A') in path:
+                    return answer
+            raise RuntimeError('transport failed')
+
+        m = RestTests.tagged_manifest(description='The University of Texas at Austin and Houston Methodist and Port Houston.')
+        m['mentions'] = [dict(RestTests.UT), dict(RestTests.HM), {'name': 'Port Houston', 'urn': 'urn:li:organization:77'}]
+        with tempfile.TemporaryDirectory() as d:
+            result = rest.upload(m, d, True, send=send)
+        self.assertEqual(result['fields']['description'],
+                         'The University of Texas at Austin and @[Houston Methodist](urn:li:organization:4529) and Port Houston.')
+        self.assertEqual(result['untagged'], ['The University of Texas at Austin', 'Port Houston'])
+
     def test_facebook_full_video_is_explicit(self):
         path, fields, _, _ = rest.build(manifest())
         self.assertEqual(path, '/upload')

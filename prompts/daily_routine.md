@@ -96,6 +96,33 @@ YouTube does not accept an image carousel through this flow, so YouTube gets onl
 Never omit slides silently to fit a platform cap; report the unsupported format instead. Pass the LinkedIn document caption as `description`; any site CTA belongs only in
 its optional `first_comment`. Do not invoke a separate comment-writing tool.
 
+### LinkedIn organization tags (owner, November 30th, 2026)
+
+Tag the organizations a LinkedIn post names on their own LinkedIn Pages. Texas page only, LinkedIn
+only. No other platform and no other profile gets tags.
+
+1. Write and check the LinkedIn caption first, exactly as today. Tags never change its words.
+2. List the organizations the caption names by full proper name, at most five, such as agencies,
+   cities, universities, hospitals, companies, ports and courts. Never people. LinkedIn lets an app
+   tag a person only when that person has connected their own LinkedIn to Upload-Post, so
+   officials and legislators are never tagged.
+3. Find each one's official LinkedIn Page from a web search or the organization's own website,
+   then confirm it with `python3 scripts/upload_post_rest.py read linkedin-org --query user=default --query url=<company Page URL or vanity name>`.
+   It returns `urn` and `name`. The account allows 60 lookups an hour in total, so spend at most
+   ten a run and never retry one in a loop.
+4. Keep a tag only when the returned `name` appears in the caption word for word with the same
+   capitals, and the Page is plainly that same body, not a namesake, fan page, local chapter or
+   another state's office. Otherwise leave that organization untagged. You may change how the
+   caption writes the name to the exact Page name only if the sentence still reads naturally and
+   the caption passes its copy checks again.
+5. Add `"mentions": [{"name": "<exact Page name>", "urn": "urn:li:organization:<id>"}]` to the
+   LinkedIn manifest only. The helper tags the first exact use of each name in the post
+   commentary (`description` for the PDF), re-checks every tag with Upload-Post before posting, keeps any tag it
+   cannot confirm as the plain name and lists it under `untagged`.
+6. Tags never delay or block a post. If a lookup fails, or the dry-run refuses the manifest over
+   `mentions`, drop `mentions` and post untagged. Name the tagged and untagged organizations in
+   the run report.
+
 Use concise social copy. **No URLs in any public post text on any platform**, including
 Facebook, LinkedIn, Instagram, TikTok, YouTube and Stories. This includes titles, captions,
 descriptions, platform-specific overrides, bare domains, short links, and Markdown links. A short

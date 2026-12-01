@@ -27,6 +27,7 @@ ROUTES = {
     'linkedin-pin': ('/uploadposts/users/linkedin-page', {'profile_username'}),
     'facebook-pages': ('/uploadposts/facebook/pages', {'profile'}),
     'linkedin-pages': ('/uploadposts/linkedin/pages', {'profile'}),
+    'linkedin-org': ('/uploadposts/linkedin/resolve-organization', {'user', 'url'}),
     'tiktok-settings': ('/uploadposts/tiktok/settings', {'profile'}),
     'history': ('/uploadposts/history', {'page', 'limit'}),
     'status': ('/uploadposts/status', {'request_id', 'job_id'}),
@@ -199,12 +200,95 @@ def x_contract(platform, placement, kind, media, title, options):
                 'X video over 140 s, the free-account limit')
 
 
+# LinkedIn organization tags (owner, November 30th, 2026). Texas only, LinkedIn only, organizations
+# only. LinkedIn lets an app tag a person only when that person has connected their own LinkedIn to
+# Upload-Post, so officials and legislators are never tagged. A tag renders only when the name in
+# the post matches the Page name exactly, so the helper tags a name only where the caption already
+# writes it word for word, and re-checks every tag against Upload-Post before posting. Anything it
+# cannot confirm stays as the plain name. Tags never delay or block a post.
+MENTION_LIMIT = 5
+ORG_URN = re.compile(r'urn:li:organization:[0-9]{1,15}')
+MENTION_TOKEN = re.compile(r'@\[([^\]\n]+)\]\((urn:li:organization:[0-9]{1,15})\)')
+LINKEDIN_COMPANY = re.compile(r'https://(?:www\.)?linkedin\.com/(?:company|showcase|school)/[A-Za-z0-9_-]{1,100}/?')
+VANITY = re.compile(r'[A-Za-z0-9][A-Za-z0-9_-]{0,99}')
+
+
+def plain_mentions(text):
+    """Turn any mention token back into the plain name. Only verified tags are ever added."""
+    return MENTION_TOKEN.sub(r'\1', text) if isinstance(text, str) else text
+
+
+def mention_list(manifest):
+    mentions = manifest.get('mentions', [])
+    require(isinstance(mentions, list) and len(mentions) <= MENTION_LIMIT,
+            'mentions must be a list of at most ' + str(MENTION_LIMIT))
+    seen = set()
+    for item in mentions:
+        require(isinstance(item, dict) and set(item) == {'name', 'urn'}, 'each mention needs only name and urn')
+        name, urn = item['name'], item['urn']
+        require(isinstance(name, str) and name and name == name.strip() and not set(name) & set('[]()@\n'),
+                'mention name must be the exact LinkedIn Page name')
+        require(isinstance(urn, str) and ORG_URN.fullmatch(urn) is not None,
+                'mention urn must be urn:li:organization:<id>')
+        require(urn not in seen, 'duplicate mention')
+        seen.add(urn)
+    return mentions
+
+
+def tag_text(text, mentions):
+    """Tag the first exact, whole-word use of each name, never inside a tag already placed."""
+    tagged = []
+    for item in mentions:
+        name = item['name']
+        found = re.compile(r'(?<![\w@\[])' + re.escape(name) + r'(?![\w\]])')
+        pieces = MENTION_TOKEN.split(text)
+        # split() returns text, name, urn, text, ...; only the plain text pieces are searched.
+        for index in range(0, len(pieces), 3):
+            hit = found.search(pieces[index])
+            if hit:
+                segment = pieces[index]
+                pieces[index] = segment[:hit.start()] + '@[' + name + '](' + item['urn'] + ')' + segment[hit.end():]
+                tagged.append(name)
+                break
+        text = rejoin(pieces)
+    return text, tagged
+
+
+def rejoin(pieces):
+    out = []
+    for index, piece in enumerate(pieces):
+        if index % 3 == 0:
+            out.append(piece)
+        elif index % 3 == 1:
+            out.append('@[' + piece + '](' + pieces[index + 1] + ')')
+    return ''.join(out)
+
+
+def verify_mentions(manifest, send):
+    """Keep only tags Upload-Post resolves to the same organization and the same exact name."""
+    if not manifest.get('mentions'):
+        return manifest, []
+    kept, skipped = [], []
+    for item in mention_list(manifest):
+        try:
+            code, response = read('linkedin-org', {'user': manifest['user'], 'url': item['urn']}, send)
+        except (RuntimeError, OSError, ValueError, subprocess.TimeoutExpired):
+            code, response = 0, None
+        good = (200 <= code < 300 and isinstance(response, dict) and response.get('success') is True
+                and response.get('urn') == item['urn'] and response.get('name') == item['name'])
+        (kept if good else skipped).append(item)
+    out = {key: value for key, value in manifest.items() if key != 'mentions'}
+    if kept:
+        out['mentions'] = kept
+    return out, [item['name'] for item in skipped]
+
+
 def build(manifest):
     """Validate a single bound destination and return path, fields, media, identity."""
     require(isinstance(manifest, dict), 'manifest must be an object')
     required = {'repository', 'edition_id', 'user', 'platform', 'placement',
                 'segment_index', 'media_type', 'media', 'title'}
-    require(required <= manifest.keys() <= required | {'options'}, 'invalid manifest fields')
+    require(required <= manifest.keys() <= required | {'options', 'mentions'}, 'invalid manifest fields')
     repo = manifest['repository']
     require(repo in BRANDS, 'repository is not an authorized daily routine')
     user, organization, routine = BRANDS[repo]
@@ -241,12 +325,14 @@ def build(manifest):
 
     # Protect the final outbound multipart payload even if a stale prompt supplies a URL.
     # Never promote a discarded URL into a comment. Only the explicit first_comment may carry it.
-    title = url_free_copy(manifest['title'])
+    title = url_free_copy(plain_mentions(manifest['title']))
     require(title.strip(), 'title/caption must contain text besides a URL')
     for key, value in options.items():
         if key in {'title', 'description', 'caption'} or key.endswith(('_title', '_description', '_caption')):
             require(isinstance(value, str), 'post copy must be text')
-            options[key] = url_free_copy(value)
+            options[key] = url_free_copy(plain_mentions(value))
+    if isinstance(options.get('first_comment'), str):
+        options['first_comment'] = plain_mentions(options['first_comment'])
     if placement == 'story' or str(options.get('disable_comment', '')).lower() in {'true', '1'}:
         options.pop('first_comment', None)
 
@@ -262,7 +348,21 @@ def build(manifest):
                 'LinkedIn organization does not match repository')
         options['target_linkedin_page_id'] = urn
         fixed('visibility', 'PUBLIC')
+        mentions = mention_list(manifest)
+        if mentions:
+            require(user == 'default' and organization == '78748279', 'LinkedIn tags are for the Texas page only')
+            require(placement == 'feed', 'LinkedIn tags go on feed posts only')
+            require(all(item['urn'] != urn for item in mentions), 'do not tag the brand page itself')
+            # Upload-Post reads tags from the commentary: `description` for a PDF, and
+            # `linkedin_description` or `description` for a video, whose commentary is the title otherwise.
+            key = 'description' if kind == 'document' else next(
+                (k for k in ('linkedin_description', 'description') if isinstance(options.get(k), str) and options[k].strip()), None)
+            if key is None and kind == 'video':
+                key, options['linkedin_description'] = 'linkedin_description', title
+            if key is not None and isinstance(options.get(key), str):
+                options[key], _ = tag_text(options[key], mentions)
     else:
+        require(not manifest.get('mentions'), 'tags are for LinkedIn only')
         require('target_linkedin_page_id' not in options and 'visibility' not in options,
                 'LinkedIn options on another platform')
     if platform == 'facebook':
@@ -363,6 +463,11 @@ def read(route, query, send=transport):
         require(bool(query.get('user')) and bool(query.get('platform')), 'media user and platform required')
         if query['platform'] == 'linkedin':
             require(query.get('page_urn') == '78748279', 'bound LinkedIn organization required')
+    if route == 'linkedin-org':
+        require(query.get('user') == 'default', 'LinkedIn tags are for the Texas profile only')
+        url = query.get('url', '')
+        require(any(rx.fullmatch(url) for rx in (ORG_URN, LINKEDIN_COMPANY, VANITY)),
+                'a LinkedIn company Page URL, vanity name or organization URN is required')
     if query:
         path += '?' + urlencode(query)
     status, response = send(path)
@@ -426,6 +531,7 @@ def compact_receipt(info):
 
 
 def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=None):
+    manifest, untagged = verify_mentions(manifest, send)
     path, fields, media, identity = build(manifest)
     receipt = Path(receipt_dir) / ('upload-post-' + digest(identity) + '.json')
     fingerprint = digest({'identity': identity, 'media_sha256': [m['sha256'] for m in media],
@@ -433,6 +539,8 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
     info = {'identity': identity, 'fingerprint': fingerprint, 'endpoint': path,
             'receipt': str(receipt), 'state': 'UNKNOWN',
             'started_at': datetime.now(timezone.utc).isoformat()}
+    if untagged:
+        info['untagged'] = untagged
     if dry_run:
         return {**info, 'state': 'DRY_RUN', 'fields': fields, 'media': media}
     require(receipt.parent.is_dir(), 'existing edition scratch directory required')
