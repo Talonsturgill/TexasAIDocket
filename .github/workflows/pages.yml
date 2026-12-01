@@ -83,18 +83,44 @@ jobs:
       # moved. Before this comparison, that completion launched Pages against the newer unguarded
       # head and created a failed release by design. It was safe and noisy. The newer head will
       # dispatch its own release after its own guards pass, so the stale request exits cleanly.
+      #
+      # BUT A RELEASE THAT ALWAYS DEFERS NEVER SHIPS (2026-12-01). Full guards take most of an
+      # hour, and on busy days main moves faster than that: collectors, dependency bumps and
+      # merges land every half hour. Every green release then found main had moved and skipped,
+      # and the live site sat a day behind with every guard green. So a dispatched release whose
+      # guarded commit is still on main's history now publishes THAT commit, exactly as guarded,
+      # and the newer commit's own release supersedes it when its guards pass. Nothing unguarded
+      # is published: the deploy job packages the guarded SHA, and the rebuild checks below run
+      # against it. Releases cannot go backwards: guards on main run one at a time, so their
+      # releases are dispatched oldest first, and this workflow's concurrency group runs them in
+      # that order and drops a queued older one when a newer one arrives.
       - name: Select the guarded main commit
         id: target
         env:
           GUARDED_SHA: ${{ inputs.guarded_sha }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           SHA=$(git rev-parse HEAD)
-          echo "sha=${SHA}" >> "$GITHUB_OUTPUT"
+          echo "pinned=false" >> "$GITHUB_OUTPUT"
           if [ -n "$GUARDED_SHA" ] && [ "$GUARDED_SHA" != "$SHA" ]; then
-            echo "deploy=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::main advanced from guarded ${GUARDED_SHA} to ${SHA}; the newer guard run owns the release"
-            exit 0
+            if ! [[ "$GUARDED_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "::error::guarded_sha is not a full commit SHA; refusing to deploy"
+              exit 1
+            fi
+            rel=$(gh api "repos/${GITHUB_REPOSITORY}/compare/${GUARDED_SHA}...${SHA}" --jq '.status')
+            if [ "$rel" != "ahead" ]; then
+              echo "sha=${SHA}" >> "$GITHUB_OUTPUT"
+              echo "deploy=false" >> "$GITHUB_OUTPUT"
+              echo "::notice::guarded ${GUARDED_SHA} is not on main's history (${rel}); the newer guard run owns the release"
+              exit 0
+            fi
+            git fetch --depth=1 -q origin "$GUARDED_SHA"
+            git checkout -q "$GUARDED_SHA"
+            echo "::notice::main advanced from guarded ${GUARDED_SHA} to ${SHA}; publishing the guarded commit now, and the newer one's release will supersede it"
+            SHA=$GUARDED_SHA
+            echo "pinned=true" >> "$GITHUB_OUTPUT"
           fi
+          echo "sha=${SHA}" >> "$GITHUB_OUTPUT"
           echo "deploy=true" >> "$GITHUB_OUTPUT"
 
       # THE EXACT SHA, NOT A GREEN RUN SOMEWHERE NEAR IT. Scheduled recovery has no input SHA,
@@ -122,6 +148,7 @@ jobs:
           GUARDS_WAIT_SECONDS: "4500"
           GUARDS_POLL_SECONDS: "60"
           GUARDS_API_RETRIES: "4"
+          PINNED: ${{ steps.target.outputs.pinned }}
         run: |
           SHA=$(git rev-parse HEAD)
           echo "deploy=false" >> "$GITHUB_OUTPUT"
@@ -158,7 +185,8 @@ jobs:
               echo "::error::invalid current main SHA; refusing to deploy"
               exit 1
             fi
-            if [ "$current" != "$SHA" ]; then
+            # A pinned release is an older guarded commit by design, so main having moved is expected.
+            if [ "$current" != "$SHA" ] && [ "${PINNED}" != "true" ]; then
               echo "::notice::main advanced from ${SHA} to ${current}; newer guards own the release"
               exit 0
             fi
