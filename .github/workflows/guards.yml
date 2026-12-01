@@ -168,6 +168,11 @@ jobs:
           python3 scripts/bills/tlo_collect.py --self-test
           python3 scripts/bills/moved.py --self-test
 
+      # The county coverage worklist the daily routine searches in Phase 4. Hermetic: it reads
+      # the gazetteer and invented items, so it proves the order and the rotation with no network.
+      - name: County coverage self-test (prove it can go red)
+        run: python3 scripts/site/county_coverage.py --self-test
+
       # THE NO-STALL HOOK, 2026-09-26. In an unattended run it denies every permission dialog at
       # once, with the route that needs no approval, so a run never waits for nobody. It never
       # approves anything. The self-test replays the 2026-09-25 dialog, proves an attended session
