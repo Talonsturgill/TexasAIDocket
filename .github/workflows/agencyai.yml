@@ -1,0 +1,182 @@
+name: agencyai
+
+# WHAT TEXAS STATE AGENCIES BUY IN AI, READ EVERY MORNING FROM THE STATE'S OWN DATA.
+#
+# Vendors on the Department of Information Resources' cooperative contracts report every sale
+# to a public customer each month, and DIR publishes those reports on the Texas Open Data
+# Portal. This job reads them every day, keeps the purchases state agencies made where the
+# record names AI, folds them into ledger/agencyai/records.json, rebuilds the site so every
+# purchase has its own page under /agency-ai/, and pushes to main. The daily routine then picks
+# up anything new through `scripts/site/agency_ai.py --fresh` in its discovery phase.
+#
+# WHY A CRON AND NOT A ROUTINE PHASE
+#   The read is deterministic. No model decides what is an AI purchase here: classify.py does,
+#   by named words, and every published row shows the words that put it there. A cron can't
+#   skip a day because an editorial phase failed, and a failed fetch costs nothing, because
+#   DIR keeps the whole history on the portal and the next run reads it again.
+#
+# WHY 10:47 UTC
+#   4:47am in Texas in winter and 5:47am in summer, ahead of the daily routine, and clear of
+#   the grid watch collector's 14:00 run, which also rebuilds docs/ and pushes to main. Two
+#   rebuilds racing for the same pages is the one way this job can fail for no reason of its
+#   own, so the hours are kept apart and the push step rebuilds once more if it still loses.
+#
+# THE SAME LANE A PULL REQUEST WOULD RUN
+#   `ownership_check --actor agencyai` runs before the push. The collector owns
+#   ledger/agencyai/** and may rebuild docs/. It can't touch its own code, the docket or any
+#   other ledger.
+#
+# A RECOVERY LEVER THAT NEEDS NO EXTRA PERMISSION. Touch the sentinel and merge it to main:
+#
+#     date -u +%FT%TZ > .github/recover-agencyai
+on:
+  schedule:
+    - cron: "47 10 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/recover-agencyai"
+  # A pull request that changes the collector reads the live data WITHOUT writing anything, so
+  # the first real reading is proved before the merge rather than discovered after it.
+  pull_request:
+    paths:
+      - "scripts/agencyai/**"
+      - "scripts/site/agency_ai.py"
+      - ".github/workflows/agencyai.yml"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: agencyai-${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  dry-run:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - run: python -m pip install --quiet --no-deps --requirement requirements.txt
+
+      - name: Prove the collector's own checks can go red
+        run: |
+          python3 scripts/agencyai/classify.py --self-test
+          python3 scripts/agencyai/collect.py --self-test
+          python3 scripts/site/agency_ai.py --self-test
+
+      - name: Read the live data, write nothing back
+        run: |
+          python3 scripts/agencyai/collect.py --collect --today "$(date -u +%F)"
+          python3 scripts/site/agency_ai.py
+          python3 scripts/agencyai/report.py >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/agencyai/report.py
+
+  collect:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      # `main` BY NAME, for the reason gridwatch.yml gives at length. The workspace is trunk, so
+      # the only commit this job can ever push is its own reading.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - run: python -m pip install --quiet --no-deps --requirement requirements.txt
+
+      - name: Prove the collector's own checks can go red
+        run: |
+          python3 scripts/agencyai/classify.py --self-test
+          python3 scripts/agencyai/collect.py --self-test
+          python3 scripts/site/agency_ai.py --self-test
+
+      - name: Read DIR's sales reports and contracts
+        run: |
+          echo agencyai > .git/ACTOR
+          python3 scripts/agencyai/collect.py --collect --today "$(date -u +%F)"
+
+      - name: Refuse a register the site can't publish
+        # A row that fails the site's own checks never reaches main. The run goes red instead.
+        run: python3 scripts/site/agency_ai.py
+
+      - name: Rebuild the published site
+        run: python3 scripts/site/site_build.py --out docs --today "$(date -u +%F)"
+
+      - name: Stay in lane
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing changed, nothing to check"; exit 0
+          fi
+          python3 scripts/shared/ownership_check.py --actor agencyai --staged
+
+      - name: Commit and push
+        run: |
+          if git diff --cached --quiet; then
+            echo "no new purchase and no site change"; exit 0
+          fi
+          git config user.name  "Talon Sturgill"
+          git config user.email "Talon.sturgill@gmail.com"
+          cp ledger/agencyai/records.json "$RUNNER_TEMP/records.json"
+          git commit -q -m "agencyai: DIR sales and contracts read $(date -u +%F)"
+
+          AHEAD=$(git rev-list --count origin/main..HEAD)
+          if [ "$AHEAD" != "1" ]; then
+            echo "::error::this job is ${AHEAD} commits ahead of main and should be 1. Refusing to push."
+            exit 1
+          fi
+
+          for attempt in 1 2; do
+            for delay in 2 4 8 0; do
+              git fetch --quiet origin main || true
+              if git rebase --quiet origin/main; then
+                if git push origin HEAD:main; then
+                  echo "pushed"; exit 0
+                fi
+                echo "push rejected"
+              else
+                git rebase --abort || true
+                echo "::warning::rebase onto origin/main conflicted"
+                break
+              fi
+              [ "$delay" = 0 ] && break
+              sleep "$delay"
+            done
+            [ "$attempt" = 2 ] && break
+            # Another job rebuilt docs/ while this one was building. Start again from trunk with
+            # this reading's ledger and rebuild once, so the pages match both.
+            echo "rebuilding on the new trunk"
+            git reset --quiet --hard origin/main
+            cp "$RUNNER_TEMP/records.json" ledger/agencyai/records.json
+            python3 scripts/site/site_build.py --out docs --today "$(date -u +%F)"
+            git add -A
+            python3 scripts/shared/ownership_check.py --actor agencyai --staged
+            git commit -q -m "agencyai: DIR sales and contracts read $(date -u +%F)"
+          done
+          echo "::error::could not push the reading. DIR keeps its history, so the next run recovers it."
+          exit 1
+
+      # The push above uses GITHUB_TOKEN, so GitHub suppresses push-triggered workflows. Start
+      # the full suite directly; Pages deploys only after it passes.
+      - name: Run full guards for the new main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run guards.yml --ref main

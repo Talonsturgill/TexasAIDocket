@@ -56,6 +56,7 @@ import entities
 import registry_changes
 import registry_graph
 import tdlr_projects
+import agency_ai
 import run_complete
 
 LEDGER = REPO_ROOT / "ledger" / "docket.json"
@@ -149,7 +150,7 @@ NAV = [("", "Home"), ("record/", "Docket"), ("datacenters/", "Data centers"),
 # with nothing on the site linking to it. It was in the sitemap and reachable by URL, which is
 # exactly enough to look fine and to be unread. `link_check.py` is what found it.
 FOOTNAV = NAV[1:] + [("about/", "About"), ("topic/", "Beats"), ("place/", "Places"), ("sources/", "Sources"),
-                     ("questions/", "Questions"), ("scan/", "Scan"), ("privacy/", "Privacy")]
+                     ("agency-ai/", "Agency AI"), ("questions/", "Questions"), ("scan/", "Scan"), ("privacy/", "Privacy")]
 
 # WHERE THIS RECORD IS, ELSEWHERE ON THE WEB.
 #

@@ -851,6 +851,15 @@ feed:
    **explicitly allows our agent**.
 6. **Texas Tribune WP REST API** as a **lead finder only, never as the citation.** Full article
    bodies, keyword-filtered. Whatever it surfaces, go get the official record.
+7. **The agency AI register** — `python3 scripts/site/agency_ai.py --fresh 2 --today <today>`.
+   No fetch. It prints the state agency AI purchases and DIR AI contracts that the `agencyai`
+   collector first read in the last two days from DIR's vendor sales reports on data.texas.gov,
+   each with its summary, its source row link and its page on this site. **Texas state agencies
+   only.** A row is a candidate, never an admitted item, and an empty list is the usual answer
+   because DIR publishes monthly. The dataset row is the primary source. Cite it, link the
+   row's `/agency-ai/` page, and state no figure the register does not hold. A purchase is worth
+   a deck when its size, its agency or its brand is news on its own, and the reported total is
+   always "what vendors reported to DIR", never "what the agency paid".
 
 New items are written into `seed/docket_seed.json`, **not** straight into the ledger.
 

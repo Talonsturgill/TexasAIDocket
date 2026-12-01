@@ -1,0 +1,119 @@
+"""Texas state agency AI purchases and contracts, read daily from DIR's own registers."""
+from __future__ import annotations
+
+import agency_ai as ag
+
+from site_context import SITE_NAME, e, page
+
+__all__ = ["agency_ai_index", "agency_ai_item"]
+
+NOT = ("This register is built from what vendors on DIR cooperative contracts report each "
+       "month. Agencies also buy outside those contracts, and a sale appears here only when its "
+       "own record names AI, so the list is a floor and never a full count. A sales figure is "
+       "what vendors reported to DIR, which can differ from what an agency finally paid.")
+
+
+def _row(r: dict, depth: str) -> str:
+    amt = (f'<span class="cbm"><strong class="num">{e(ag.money(r["amount"]))}</strong></span>'
+           if r.get("amount") is not None else '<span class="cbm"></span>')
+    what = ", ".join(r.get("brands") or []) or r.get("vendor") or r["title"]
+    when = ag.ordinal(r.get("date")) or ag.ordinal(r.get("start"))
+    return (f'<div class="cbrow"><span class="cbd"><a href="{depth}{e(r["id"])}/">'
+            f'{e(ag.plain(r["agency"]))}</a></span>{amt}'
+            f'<span class="cbs">{e(ag.plain(what))}</span>'
+            f'<span class="cbc">{e(when)}</span></div>')
+
+
+def agency_ai_index(data: dict, today: str) -> str:
+    rows = ag.published(data)
+    buys = [r for r in rows if r["kind"] == "purchase"]
+    cons = [r for r in rows if r["kind"] == "contract"]
+    t = ag.totals(buys)
+    read = ag.ordinal(data.get("checked_at"))
+    agencies = "".join(
+        f'<div class="cbrow"><span class="cbd">{e(ag.plain(a["agency"]))}</span>'
+        f'<span class="cbm"><strong class="num">{e(ag.money(a["amount"]))}</strong></span>'
+        f'<span class="cbs">{e(ag.n0(a["rows"]))} '
+        f'{"purchase order" if a["rows"] == 1 else "purchase orders"}</span>'
+        f'<span class="cbc"></span></div>' for a in ag.by_agency(buys))
+    body = (
+        '<article class="prose agencyai">'
+        '<p class="crumb"><a href="../">Texas AI Docket</a> <span aria-hidden="true">/</span> '
+        'What Texas agencies buy in AI.</p>'
+        '<h1>What Texas agencies buy in AI</h1>'
+        '<p>Every morning this page reads the sales reports vendors file with the Texas '
+        'Department of Information Resources, published on the Texas Open Data Portal. It keeps '
+        'each purchase a state agency made when the record names AI. That can be the words '
+        'artificial intelligence or a known AI product. It can also be DIR\'s own contract '
+        'solicitation for AI. Each purchase links to a page that quotes the record and links '
+        'back to it.</p>'
+        + (f'<p class="qnote">Last read <time datetime="{e(data["checked_at"])}">'
+           f'{e(read)}</time>. Dollar figures are rounded to the nearest whole dollar.</p>'
+           if data.get("checked_at") else
+           '<p class="qnote">The first reading runs on the next scheduled morning.</p>'))
+    if buys:
+        body += (
+            f'<p><strong class="num">{e(ag.n0(t["rows"]))}</strong> purchase orders from '
+            f'<strong class="num">{e(ag.n0(t["agencies"]))}</strong> state agencies, with '
+            f'<strong class="num">{e(ag.money(t["amount"]))}</strong> in reported sales.</p>'
+            '<h2>By agency</h2>'
+            f'<div class="cbtable" data-prose="data">{agencies}</div>'
+            '<h2>Every purchase, newest first</h2>'
+            '<div class="cbtable" data-prose="data">'
+            + "".join(_row(r, "") for r in buys) + '</div>')
+    else:
+        body += '<p>No purchase has been read yet.</p>'
+    if cons:
+        body += ('<h2>The AI contracts agencies buy through</h2>'
+                 '<p>DIR awarded these under its solicitation for artificial intelligence '
+                 'products and services.</p>'
+                 '<div class="cbtable" data-prose="data">'
+                 + "".join(_row(r, "") for r in cons) + '</div>')
+    body += f'<h2>What this register is not</h2><p>{e(NOT)}</p></article>'
+    return page(
+        title=f"What Texas agencies buy in AI · {SITE_NAME}",
+        desc="Texas state agency AI purchases and contracts, read every morning from the "
+             "sales reports vendors file with the Department of Information Resources.",
+        body=body, depth=1, active=None, today=today,
+        canonical="agency-ai/", revised=False, extra_css="facility.css")
+
+
+def agency_ai_item(r: dict, data: dict, today: str) -> str:
+    src = (data.get("sources") or {}).get(r["source"]) or {}
+    facts = []
+    for label, key in (("Agency", "agency"), ("Vendor", "vendor"), ("Contract", "contract"),
+                       ("Solicitation", "solicitation"), ("Purchase order", "ref")):
+        v = r.get(key)
+        if v and not (key == "ref" and r["kind"] == "contract"):
+            facts.append((label, v))
+    if r.get("brands"):
+        facts.append(("Brand", ", ".join(r["brands"])))
+    if r.get("products"):
+        facts.append(("Product", ", ".join(r["products"])))
+    if r.get("description"):
+        facts.append(("Solicitation title", ag.quote(r["description"])))
+    dl = "".join(f"<dt>{e(k)}</dt><dd><cite>{e(v)}</cite></dd>" for k, v in facts)
+    head = (f'{ag.plain(r["agency"])} buys {ag.plain(", ".join(r.get("brands") or []))}'
+            if r["kind"] == "purchase" and r.get("brands")
+            else f'{ag.plain(r.get("vendor") or r["title"])} AI contract')
+    links = (f'<a href="{e(src.get("url") or r["url"])}">{e(src.get("name") or r["source"])}</a>')
+    if r.get("rows_url"):
+        links += f' and <a href="{e(r["rows_url"])}">the rows behind this page</a>'
+    body = (
+        '<article class="prose agencyai">'
+        '<p class="crumb"><a href="../">What Texas agencies buy in AI</a> '
+        f'<span aria-hidden="true">/</span> {e(head)}.</p>'
+        f'<h1>{e(head)}</h1>'
+        + "".join(f"<p>{e(s)}</p>" for s in ag.summary(r, data.get("sources") or {}))
+        + '<h2>What the record says</h2>'
+        f'<dl class="agfacts" data-prose="data">{dl}</dl>'
+        f'<p class="qnote">Source {links}. First read '
+        f'<time datetime="{e(r["first_seen"])}">{e(ag.ordinal(r["first_seen"]))}</time>, '
+        f'last read <time datetime="{e(r.get("last_seen") or r["first_seen"])}">'
+        f'{e(ag.ordinal(r.get("last_seen") or r["first_seen"]))}</time>.</p>'
+        f'<h2>What this page is not</h2><p>{e(NOT)}</p></article>')
+    return page(
+        title=f"{head} · {SITE_NAME}",
+        desc=" ".join(ag.summary(r, data.get("sources") or {}))[:180].rsplit(" ", 1)[0],
+        body=body, depth=2, active=None, today=today,
+        canonical=f"agency-ai/{r['id']}/", revised=False, extra_css="facility.css")

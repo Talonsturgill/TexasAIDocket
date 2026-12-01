@@ -33,6 +33,7 @@ actors:
   ask:       The ask box's archive lane routine. Fires on API trigger.
   dispatch:  The video routine, which lives in TexasAIDispatch and reaches in for one file.
   news:      The deterministic headline collector. May update its snapshot and rebuild the site.
+  agencyai:  The state agency AI purchase collector. Runs on cron, reads DIR's open data, rebuilds the site.
   human:     A maintainer session. Owns anything an unattended run must never rewrite.
 
 # WHY `daily` AND NOT `docket` PLUS `carousel` (2026-08-12)
@@ -56,6 +57,7 @@ branch_actors:
   "claude/dispatch-": dispatch
   "news/":            news
   "gridwatch/":       gridwatch
+  "agencyai/":        agencyai
   "claude/ask-":      ask
   "claude/upgrade-":  upgrade
 
@@ -451,6 +453,13 @@ rules:
     owner: gridwatch
     append_only: false
 
+  # THE AGENCY AI REGISTER. Written by .github/workflows/agencyai.yml and nothing else. Rows
+  # are never deleted and first_seen never moves, which collect.py enforces in merge(). The
+  # collector's own code under scripts/agencyai stays a maintainer's, so the run can't edit
+  # what decides what it publishes.
+  - path: "ledger/agencyai/**"
+    owner: agencyai
+
   - path: "ledger/gridwatch/raw/**"
     owner: gridwatch
     append_only: true
@@ -575,7 +584,7 @@ rules:
   - path: "docs/**"
     owner: human
     generated: true
-    rebuild_by: [daily, gridwatch, news, human, dispatch]
+    rebuild_by: [daily, gridwatch, news, human, dispatch, agencyai]
     note: >
       A pure deterministic function of the ledgers. site_fresh_check.py rebuilds into a temp
       dir and proves byte equality, which is what makes it impossible for a run to corrupt
@@ -591,7 +600,7 @@ rules:
       site_build copies it through verbatim.
   - path: "docs/videos/index.html"
     owner: human
-    rebuild_by: [daily, gridwatch, dispatch]
+    rebuild_by: [daily, gridwatch, dispatch, agencyai]
     note: >
       GENERATED, and this rule changed on 2026-08-13. It was written as a hand-built static
       passthrough, copied verbatim and never regenerated, which is how the sibling product
