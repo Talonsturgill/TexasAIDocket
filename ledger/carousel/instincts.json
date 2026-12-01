@@ -681,7 +681,8 @@
         "2026-11-20",
         "2026-11-22",
         "2026-11-25",
-        "2026-11-29"
+        "2026-11-29",
+        "2026-11-30"
       ],
       "contradicted": []
     },
@@ -787,7 +788,8 @@
         "2026-11-08",
         "2026-11-12",
         "2026-11-13",
-        "2026-11-20"
+        "2026-11-20",
+        "2026-11-30"
       ],
       "contradicted": []
     },
@@ -2042,6 +2044,14 @@
       "learned": "2026-11-29",
       "instinct": "Measure an artist's detail fix with layout_check on the deck render, never with a hand-picked rect, because a private measurement can pass while the gate's own rect fails.",
       "evidence": "No. 90 frame 5, the artist measured 0.32 detail on a rect of its own choosing in round 3, and layout_check read 0.17 on the dossier rect, costing another repair.",
+      "confirmed": [],
+      "contradicted": []
+    },
+    {
+      "id": "reassemble-after-every-render",
+      "learned": "2026-11-30",
+      "instinct": "Re-run assemble.py after every render, however small, and before spawning a scorer, because the judges read the contact sheet and PDF and those do not follow the PNGs on their own.",
+      "evidence": "No. 91 round 1, frames repaired after assembly reached the panel through a stale contact sheet and PDF, and the integrity judge charged a hard fail that re-assembling cleared.",
       "confirmed": [],
       "contradicted": []
     }

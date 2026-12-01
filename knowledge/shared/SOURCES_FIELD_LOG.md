@@ -2772,3 +2772,14 @@ layer**, so neither `fetch_doc.py` nor `pdftotext` can confirm a quote on it. Ni
 answered** with Horizon at row 24, printing Rmax 132.00 and Rpeak 167.14 with power not listed. **UT Austin's
 November 17th release answered.** The Fort Worth Report piece on Tarrant County's abatement guidelines sits behind
 the crawl boundary (`fetch_doc.py` exit 3) and was not routed around.
+
+## 2026-11-30 (carousel no. 91)
+
+**Rice University's news release of November 30th answered `fetch_doc.py`** and carried every figure the deck used.
+**The Science Advances paper answered 403** and was recorded as rejected rather than cited. **The PUC Interchange
+filing lists for control numbers 59315 and 59029 had moved on** since the last stamp: the quoted filing counts were
+gone and the lists now read 5870 and 537 filings, so tx-2026-0003 and tx-2026-0076 took new count claims. **TAHC's
+emergency page (`tahc.texas.gov/emergency/nws.html`) had moved its premises count**, now 115, and tx-2026-0218 was
+updated. **Five sources the reverify fetcher could not reach answered `fetch_doc.py`** with their quotes intact, and
+tx-2026-0099, 0124, 0215, 0224 and 0244 were stamped from those reads. The reverify sweep otherwise met the crawl
+boundary on 49 urls and was not routed around.
