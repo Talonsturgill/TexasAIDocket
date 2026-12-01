@@ -62,6 +62,14 @@ class Nums:
         self.allowed.add(s)
         return s
 
+    def when(self, iso: str) -> str:
+        """A date as the site's `<time>` chip, already escaped. The house style check exempts a
+        `<time>` whose text renders its own `datetime`, which keeps a table cell's date from
+        being read with whatever bill number stands next to it once the quoted cells are gone
+        ("SB 35" then a date reads as "35 November")."""
+        s = self.date(iso)
+        return f'<time datetime="{e(str(iso)[:10])}">{e(s)}</time>' if s else ""
+
     def text(self, s: str) -> str:
         """A string the record supplied whole, like a bill number or a room."""
         s = str(s or "")
@@ -110,6 +118,20 @@ def _why(b: dict) -> str:
     return f"It is on this list because its caption or subject list names {e(said)}."
 
 
+def _desc_caption(cap: str) -> str:
+    """The caption for a search description, cut at its first semicolon or colon.
+
+    The page metadata is house prose and the house uses neither mark, but a Legislature caption
+    often joins clauses with one ("...incidents; authorizing civil penalties."). Rewriting the
+    clause would put words in the Legislature's mouth, so the description keeps only the caption's
+    first clause, whole, and the full caption stays on the page in its blockquote."""
+    cap = " ".join(str(cap or "").split())
+    for mark in (";", ":"):
+        cap = cap.split(mark, 1)[0]
+    cap = cap.rstrip(" ,.")
+    return f"{cap}." if cap else ""
+
+
 def _session_label(doc: dict) -> str:
     name = (doc.get("session") or {}).get("name") or ""
     return name.replace(" Regular Session", "") or "Texas Legislature"
@@ -135,8 +157,8 @@ def bills_index_page(doc: dict, today: str) -> tuple[str, set]:
                 f'<tr><th scope="row"><a href="{e(b["slug"])}/">{e(nums.text(b["number"]))}</a></th>'
                 f'<td><cite>{e(b["caption"])}</cite></td>'
                 f'<td><cite>{e(b["status"])}</cite></td>'
-                f'<td>{e(nums.date((b.get("last_action") or {}).get("date") or b.get("status_date")))}</td>'
-                f'<td>{e(nums.date(nh["date"])) if nh else ""}</td></tr>')
+                f'<td>{nums.when((b.get("last_action") or {}).get("date") or b.get("status_date"))}</td>'
+                f'<td>{nums.when(nh["date"]) if nh else ""}</td></tr>')
         sections.append(
             f'<h2>{e(label)} <span class="meta">{nums.n(len(rows))}</span></h2>'
             f'<table class="rtable" data-prose="data"><thead><tr><th scope="col">Bill</th>'
@@ -174,11 +196,11 @@ def bill_page(b: dict, doc: dict, today: str, summary: dict | None = None) -> tu
         facts.append(("Committee", e(b["committee"])))
     if nh:
         where = " ".join(x for x in (nums.time(nh.get("time")), nums.text(nh.get("location"))) if x)
-        facts.append(("Next hearing", e(nums.date(nh["date"])) + (f" at {e(where)}" if where else "")))
+        facts.append(("Next hearing", nums.when(nh["date"]) + (f" at {e(where)}" if where else "")))
     if last:
-        facts.append(("Latest action", f'{e(nums.date(last["date"]))} <cite>{e(last["action"])}</cite>'))
+        facts.append(("Latest action", f'{nums.when(last["date"])} <cite>{e(last["action"])}</cite>'))
     dl = "".join(f'<div class="drow"><dt>{k}</dt><dd>{v}</dd></div>' for k, v in facts)
-    hist = "".join(f'<tr><td>{e(nums.date(h["date"]))}</td><td><cite>{e(h["action"])}</cite></td></tr>'
+    hist = "".join(f'<tr><td>{nums.when(h["date"])}</td><td><cite>{e(h["action"])}</cite></td></tr>'
                    for h in reversed(b.get("history") or []))
     plain = ""
     if summary and summary.get("text"):
@@ -200,8 +222,7 @@ def bill_page(b: dict, doc: dict, today: str, summary: dict | None = None) -> tu
   <p>The details above are copied from the bill's history file on the Legislature's download server, read {read}.</p>
 </div>
 """
-    cap = b["caption"]
-    desc = f"{number}, {leg}. {cap}"
+    desc = f"{number}, {leg}. {_desc_caption(b['caption'])}"
     if len(desc) > 155:
         desc = desc[:152].rsplit(" ", 1)[0] + "..."
     html = page(title=f"{number} · Texas AI bills · {SITE_NAME}", desc=desc, body=body, depth=2,
