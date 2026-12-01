@@ -82,7 +82,7 @@ def agency_ai_index(data: dict, today: str) -> str:
             f'<strong class="num">{e(ag.n0(t["agencies"]))}</strong> state agencies, with '
             f'<strong class="num">{e(ag.money(t["amount"]))}</strong> in reported sales.</p>'
             '<h2>By agency</h2>'
-            f'<div class="cbtable" data-prose="data">{agencies}</div>'
+            f'<div class="cbtable cbagency" data-prose="data">{agencies}</div>'
             '<h2>Every purchase, newest first</h2>'
             '<div class="cbtable" data-prose="data">'
             + "".join(_row(r, "") for r in buys) + '</div>')
@@ -122,6 +122,8 @@ def agency_ai_item(r: dict, data: dict, today: str) -> str:
             f'{ag.listing([ag.name(b) for b in r.get("brands") or []][:3])}'
             if r["kind"] == "purchase" and r.get("brands")
             else f'{ag.name(r.get("vendor") or r["title"])} AI contract')
+    tag = (f'purchase order {r["ref"]}' if r["kind"] == "purchase" and r.get("ref")
+           else f'contract {r["contract"]}' if r.get("contract") else "")
     links = (f'<a href="{e(src.get("url") or r["url"])}">{e(src.get("name") or r["source"])}</a>')
     if r.get("rows_url"):
         links += f' and <a href="{e(r["rows_url"])}">the rows behind this page</a>'
@@ -140,7 +142,9 @@ def agency_ai_item(r: dict, data: dict, today: str) -> str:
         f'{e(ag.ordinal(r.get("last_seen") or r["first_seen"]))}</time>.</p>'
         f'<h2>What this page is not</h2><p>{e(NOT)}</p></article>')
     return page(
-        title=f"{head} · {SITE_NAME}",
+        # AN AGENCY BUYS THE SAME BRAND ON MANY ORDERS, so the headline repeats across pages
+        # and seo_check refuses duplicate titles. The order or contract number tells them apart.
+        title=f"{head}, {tag} · {SITE_NAME}" if tag else f"{head} · {SITE_NAME}",
         desc=" ".join(ag.summary(r, data.get("sources") or {}))[:180].rsplit(" ", 1)[0],
         body=body, depth=2, active=None, today=today,
         canonical=f"agency-ai/{r['id']}/", revised=False, extra_css="facility.css")
