@@ -256,5 +256,16 @@ class StateTests(unittest.TestCase):
                         {'state': 'ACCEPTED', 'post_url': 'https://storage.example/p'}]:
             with self.assertRaises(state.StateBlocked): state.validate_result(receipt)
 
+    def test_new_platforms_and_their_permalinks_are_accepted(self):
+        for index, platform in enumerate(('threads', 'bluesky', 'pinterest', 'telegram', 'discord')):
+            new = identity(index); new['platform'] = platform; new['placement'] = 'feed'
+            self.assertEqual(self.a.claim(new, 'c' * 64)['state'], 'UNKNOWN')
+        bad = identity(); bad['platform'] = 'mastodon'
+        with self.assertRaises(state.StateBlocked): self.a.claim(bad, 'd' * 64)
+        for url in ('https://www.threads.com/@texasaidocket/post/DAbc123', 'https://bsky.app/profile/a.bsky.social/post/3l',
+                    'https://www.pinterest.com/pin/123/', 'https://t.me/texasaidocket/42', 'https://discord.com/channels/1/2/3'):
+            state.validate_result({'state': 'ACCEPTED', 'post_url': url})
+        with self.assertRaises(state.StateBlocked):
+            state.validate_result({'state': 'ACCEPTED', 'post_url': 'https://discord.com/api/webhooks/1/secret'})
 
 if __name__ == '__main__': unittest.main()
