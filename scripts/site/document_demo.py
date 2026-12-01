@@ -116,7 +116,8 @@ def render(today: str) -> tuple[str, set]:
     <a href="{e(data['status_url'])}" target="_blank" rel="noopener">Check the current permit
       <span class="vh">opens TCEQ in a new tab</span></a>
   </div>
-  <p class="di-boundary">Selected passages only. It does not summarize the permit or decide compliance.</p>
+  <p class="di-boundary">Selected passages only, not a complete permit summary. It does not decide compliance.
+    No facility records are included.</p>
   <div class="di-controls" data-enhanced hidden>
     <div class="di-search"><label for="di-query">Find a topic or section</label>
       <input id="di-query" type="search" placeholder="Try retention, SWP3 or calibration"
@@ -140,7 +141,7 @@ def render(today: str) -> tuple[str, set]:
   <p id="di-empty" class="di-empty" hidden>Not in this sample. That does not mean it is absent from the permit.
     Clear the filters or <a href="{e(data['source_url'])}" target="_blank" rel="noopener">read the full permit</a>.</p>
   <div class="di-results">{''.join(rows)}</div>
-  <p class="di-session-note">Your choices stay in this page and reset on reload. A review label is not a regulatory finding.</p>
+  <p class="di-session-note">Your choices stay in this page. Reloading resets them. A review label is not a regulatory finding.</p>
   <p class="di-verified" data-prose="data">Source locations checked {e(verified)}. Confirm the wording in the official permit.</p>
 </section>
 <section class="di-next">
