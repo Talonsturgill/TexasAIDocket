@@ -1,0 +1,94 @@
+name: page-publish
+
+# Publish a copy-only page (Services, About) without waiting on the full release.
+#
+# The full release in pages.yml waits on every guard, the docket freshness gate included, and
+# that gate holds the whole site when one record is overdue. A Services page carries no record,
+# so holding it back protects nothing. Owner's instruction, 2026-12-01: get the Services page
+# up and stop waiting on the docket re-check.
+#
+# THE DOCKET'S GATE IS UNTOUCHED. This starts from the site exactly as the last full pages.yml
+# deploy published it and replaces only the listed pages, which scripts/site/page_overlay.py
+# limits to the copy sections. Every docket page, ledger file and feed stays as that guarded
+# release left it. The next full release publishes main's whole docs/ and supersedes this.
+
+on:
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: Built pages to publish, relative to docs/, separated by spaces
+        required: true
+        type: string
+        default: services/index.html services/document-demo/index.html
+
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+
+# The same group as pages.yml, so a page publish and a full release never overlap.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      # THE LAST FULL RELEASE, read from pages.yml's own runs: the newest one whose deploy job
+      # succeeded. A deployment record alone would also name this workflow's own publishes,
+      # and building on one of those would carry main's unguarded docket pages forward.
+      - name: Find the commit the last full release published
+        id: base
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in $(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/pages.yml/runs?status=success&per_page=50" --jq '.workflow_runs[].id'); do
+            c=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${id}/jobs" --jq '.jobs[] | select(.name=="deploy") | .conclusion')
+            if [ "$c" = "success" ]; then
+              sha=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${id}" --jq '.head_sha')
+              echo "sha=${sha}" >> "$GITHUB_OUTPUT"
+              echo "::notice::building on the site pages.yml published from ${sha}"
+              exit 0
+            fi
+          done
+          echo "::error::no successful full release found in the last 50 pages runs; refusing to publish"
+          exit 1
+
+      - name: Lay the listed pages over the published site
+        env:
+          BASE_SHA: ${{ steps.base.outputs.sha }}
+          PAGES: ${{ inputs.pages }}
+        run: |
+          mkdir -p _base
+          git archive "$BASE_SHA" docs | tar -x -C _base
+          python3 scripts/site/page_overlay.py --self-test
+          # shellcheck disable=SC2086
+          python3 scripts/site/page_overlay.py --base _base/docs --src docs --pages $PAGES
+
+      - name: The copy about to be published keeps the house rules
+        run: python3 scripts/site/house_style_check.py --docs _base/docs
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _base/docs
+
+      - name: Deploy, with backoff
+        id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Retry once
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
