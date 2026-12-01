@@ -152,6 +152,20 @@ NAV = [("", "Home"), ("record/", "Docket"), ("datacenters/", "Data centers"),
 FOOTNAV = NAV[1:] + [("about/", "About"), ("topic/", "Beats"), ("place/", "Places"), ("sources/", "Sources"),
                      ("agency-ai/", "Agency AI"), ("questions/", "Questions"), ("scan/", "Scan"), ("privacy/", "Privacy")]
 
+
+def _bills_published() -> bool:
+    """True when the bill tracker has a reading to build from. The footer links it only then,
+    because a link to a page the build did not write is a broken link on every page."""
+    try:
+        doc = json.loads((REPO_ROOT / "ledger" / "bills" / "tx.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return bool(doc.get("bills"))
+
+
+if _bills_published():
+    FOOTNAV.insert(len(NAV) - 1, ("bills/", "AI bills"))
+
 # WHERE THIS RECORD IS, ELSEWHERE ON THE WEB.
 #
 # Two jobs from one list, and the second is the one that is easy to forget. The visible job is
