@@ -11,7 +11,7 @@ Laredo City Council declined to impose a temporary moratorium on data center per
 - Public access: Public meeting
 - Take part: https://cityoflaredo.legistar.com/Calendar.aspx
 
-- Last checked: 2026-11-26
+- Last checked: 2026-12-01
 
 ## Dates
 
@@ -57,6 +57,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Laredo's agenda records still show the council declining a moratorium and directing staff toward permanent data center rules.
 - 2026-11-22 · Laredo's own matter history still records the moratorium item as no action taken, and the council's direction toward permanent standards stands as the record has it.
 - 2026-11-26 · Checked and unchanged. Still open, with no dated movement. One published account of the decision is closed to rereading, so what it reported stands on its earlier reading.
+- 2026-12-01 · Laredo's own council records still show the moratorium item filed with no action taken, as the record has it. The news reports cited here refuse this project's reader under their robots rules and were not reread, so what they reported stands on its earlier reading.
 
 ## Evidence
 

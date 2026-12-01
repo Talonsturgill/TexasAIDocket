@@ -1,6 +1,6 @@
 # Fort Worth City Council unanimously began a 90 day data center moratorium and adopted grid filing requirements over one dissent
 
-The Fort Worth City Council took three data center votes on August 11th, 2026. Members unanimously approved the first steps toward a 90 day moratorium on accepting, processing and approving new data center applications inside the city. Two further items passed over a single dissent. One creates a Data Center and Infrastructure Commission. The other amends the city code so applicants must document their filings for connection to the Texas grid. The pause is not in force yet. Under the city timeline it takes effect on February 16th after public hearings and further votes, and zoning applications filed before then stay outside it. The city held the first public hearing at its November 10th meeting. It has set the second hearing and the first reading for January 12th, 2027, and says the soonest the council can enact the pause is February 2027, by a supermajority. The commission made 19 recommendations, five of them on water.
+The Fort Worth City Council took three data center votes on August 11th, 2026. Members unanimously approved the first steps toward a 90 day moratorium on accepting, processing and approving new data center applications inside the city. Two further items passed over a single dissent. One creates a Data Center and Infrastructure Commission. The other amends the city code so applicants must document their filings for connection to the Texas grid. The pause is not in force yet. The city's own schedule now puts the adoption vote, and the start of the pause if it passes, at its February 23rd, 2027 meeting, though its question page still gives February 16th. Zoning applications filed before the pause stay outside it. The city held the first public hearing at its November 10th meeting. It has set the second hearing and the first reading for January 12th, 2027, and says the soonest the council can enact the pause is February 2027, by a supermajority. The commission made 19 recommendations, five of them on water.
 
 - Topic: land-water-and-permitting
 - Decided by: Fort Worth City Council (city)
@@ -11,14 +11,14 @@ The Fort Worth City Council took three data center votes on August 11th, 2026. M
 - Public access: Public meeting
 - Take part: https://www.fortworthtexas.gov/government/top-govt-topics/data-centers
 
-- Last checked: 2026-11-26
+- Last checked: 2026-12-01
 
 ## Dates
 
 - 2026-08-11 · ordered: council votes on the moratorium process, the commission and the code amendment
 - 2026-11-10 · hearing: first public hearing in the moratorium process, at the council's 6 p.m. meeting
 - 2027-01-12 · hearing: second public hearing and first reading of the moratorium ordinance, tentative
-- 2027-02-16 · effective: date the 90 day pause would take effect if adopted after public hearings
+- 2027-02-23 · effective: tentative council vote to adopt the moratorium, with the 90 day pause starting if it passes, per the city's own schedule
 
 ## How this decision moved
 
@@ -65,6 +65,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-19 · Fort Worth's data center page still describes the moratorium and its hearings as the record has them.
 - 2026-11-24 · Fort Worth's data center page still describes the moratorium and its hearings as the record has them. KERA's story refused the project's reader and was not read.
 - 2026-11-26 · Checked and unchanged. Still open, with no dated movement. One published account of the decision is closed to rereading, so what it reported stands on its earlier reading.
+- 2026-12-01 · Fort Worth's own schedule now sets the council's adoption vote, and the start of the pause if it passes, for February 23rd, 2027. The question page on the same site still gives February 16th, the date KERA reported, so the record now carries both. The rest of the city's page reads as cited. KERA's story still refuses the project's reader and was not reread.
 
 ## Evidence
 
@@ -121,6 +122,18 @@ Source (primary_official): https://www.fortworthtexas.gov/government/top-govt-to
 ### The city's tentative next step is a second public hearing and first reading of the ordinance at the January 12th, 2027 council meeting.
 
 > January 12, 2027 City Council Meeting: Second public hearing and first reading of the proposed ordinance in the legal process to enact a moratorium on data center development.
+
+Source (primary_official): https://www.fortworthtexas.gov/government/top-govt-topics/data-centers
+
+### The city's own schedule now lists the second reading and the adoption vote, which needs a supermajority, for its February 23rd, 2027 council meeting, with the 90 day pause starting if the ordinance is adopted.
+
+> February 23, 2027 City Council Meeting: Second reading of the proposed ordinance and vote for ordinance adoption (requires supermajority); if adopted, 90-day moratorium starts.
+
+Source (primary_official): https://www.fortworthtexas.gov/government/top-govt-topics/data-centers
+
+### The city's question page still says the adoption vote is tentatively set for February 16th, 2027.
+
+> before voting on adoption of the moratorium, tentatively set for Feb. 16, 2027.
 
 Source (primary_official): https://www.fortworthtexas.gov/government/top-govt-topics/data-centers
 

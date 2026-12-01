@@ -11,7 +11,7 @@ Zipline says its drone delivery for Uber Eats customers in Houston launched on N
 - Public access: Write to the decider
 - Take part: https://www.zipline.com/newsroom/zipline-is-now-delivering-to-uber-eats-customers-in-houston
 
-- Last checked: 2026-11-27
+- Last checked: 2026-11-30
 
 ## Dates
 
@@ -22,6 +22,7 @@ Zipline says its drone delivery for Uber Eats customers in Houston launched on N
 One dated line per check, oldest first. A line that says nothing changed means somebody looked and it had not.
 
 - 2026-11-27 · Admitted from Zipline's November 17th announcement of drone deliveries for Uber Eats customers in Houston.
+- 2026-11-30 · Zipline's drone delivery of Uber Eats orders around Houston still stands as announced, starting in Spring.
 
 ## Evidence
 
