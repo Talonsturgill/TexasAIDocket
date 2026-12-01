@@ -87,8 +87,28 @@ Three properties this tool must keep:
     docket_staleness.py --json
     docket_staleness.py --self-test
 
+  5 NOTHING HERE FREEZES THE SITE (owner's call, 2026-12-01). On December 1st five rotten
+    records held every page release for a day, the Services, agency AI and bills pages with
+    them, and thirty-two more stood to do the same on December 4th because their sources
+    refuse this project's reader. The owner's words: a source that blocks the checker must
+    never be a release blocker, and a stale record is no reason to stop updating the site.
+    So rot is still named, loudly, every run, and the exit code still says it, but the
+    release gate reports it rather than failing on it. Every item page prints the date it was
+    last verified, so a reader sees exactly how fresh each record is.
+
+    Three changes go with it:
+
+      - A FINAL ITEM (decided, withdrawn) IS OFF THE TWO-DAY LEASH. It is due once a month,
+        never rotten, and keeps its last verified date on the page. Only live items can rot.
+      - A BOUNDARY MEASUREMENT PAST ITS WINDOW STILL KEEPS THE ITEM OUT OF ROT. It is printed
+        as overdue for re-measuring, because the obligation stands, but a source that shut its
+        door is the source's limit, not the run's failure, whatever the date on the measurement.
+      - The window still decides what re-verify may stamp. A stamp says the record was read,
+        and a lapsed measurement is no evidence of that.
+
 EXIT CODES
     0  nothing rotten          2  at least one item is rotten          1  the tool broke
+    The release gate in guards.yml reports exit 2 as a warning and never fails on it.
 """
 from __future__ import annotations
 
@@ -115,9 +135,12 @@ SLA = {
     "pending": LEASH_DAYS,
     "unknown": LEASH_DAYS,
 }
+# FINAL ITEMS ARE OFF THE TWO-DAY LEASH (owner's call, 2026-12-01). A decided or withdrawn
+# item gets a monthly look, so an appeal or a correction is still caught, and it never rots.
+FINAL_LEASH_DAYS = 30
 SLA_TERMINAL = {
-    "decided": LEASH_DAYS,
-    "withdrawn": LEASH_DAYS,
+    "decided": FINAL_LEASH_DAYS,
+    "withdrawn": FINAL_LEASH_DAYS,
 }
 # Statuses where the world can still move under us.
 LIVE = {"open", "pending", "unknown"}
@@ -137,7 +160,11 @@ def _host(url: str) -> str:
 
 
 def unreachable_state(item: dict, today: _dt.date) -> dict | None:
-    """Return the item's live crawl-boundary declaration, or None.
+    """Return the item's crawl-boundary declaration, or None.
+
+    A measurement past UNREACHABLE_WINDOW_DAYS still counts, marked `lapsed` (owner's call,
+    2026-12-01: a source that refuses the checker is never a release blocker). A lapsed
+    measurement is owed a re-measure and is printed as such; it never earns a re-verify stamp.
 
     Legacy declarations cover the public-access host. Claim-source declarations cover every
     exact cited URL, with fresh robots hashes and an independently checked accessible county
@@ -157,7 +184,7 @@ def unreachable_state(item: dict, today: _dt.date) -> dict | None:
     except Exception:
         return None
     age = (today - checked).days
-    if age < 0 or age > UNREACHABLE_WINDOW_DAYS:
+    if age < 0:
         return None
     door = _host((item.get("public_access") or {}).get("url"))
     note = str(block.get("note", ""))
@@ -200,6 +227,7 @@ def unreachable_state(item: dict, today: _dt.date) -> dict | None:
         return None
     return {"hosts": hosts, "boundary": block.get("boundary"),
             "checked": checked.isoformat(), "checked_age_days": age,
+            "lapsed": age > UNREACHABLE_WINDOW_DAYS,
             "note": str(block.get("note", ""))[:160]}
 
 # The unscheduled-decision leash. Equal to the flat leash now, so it tightens nothing and is
@@ -375,15 +403,16 @@ def main() -> int:
     # filed rather than hidden. The age is printed too: a reader of this output should be able
     # to see exactly how stale the record is admitting it has gone.
     if blocked:
-        print(f"\n  UNREACHABLE, and NOT counted as rot. The boundary is measured, the record "
-              f"can't go back to the source, and working harder does not touch it:")
+        print(f"\n  UNREACHABLE, and NOT counted as rot. The source refuses this project's "
+              f"reader, the record keeps its last verified date, and working harder does not touch it:")
         for r in blocked:
             u = r["unreachable"]
-            print(f"    {r['id']}  ({r['age_days']}d since last verified, boundary "
-                  f"{u['boundary']} on {', '.join(u['hosts'])}, measured {u['checked']}, "
-                  f"{UNREACHABLE_WINDOW_DAYS - u['checked_age_days']}d left)")
-        print(f"    RE-MEASURE the boundary within {UNREACHABLE_WINDOW_DAYS}d or these go "
-              f"rotten again. Never route around one.")
+            left = UNREACHABLE_WINDOW_DAYS - u["checked_age_days"]
+            when = f"{left}d left" if left >= 0 else f"RE-MEASURE OVERDUE by {-left}d"
+            print(f"    {r['id']}  ({r['status']}, {r['age_days']}d since last verified, boundary "
+                  f"{u['boundary']} on {', '.join(u['hosts'])}, measured {u['checked']}, {when})")
+        print(f"    Re-measure each boundary every {UNREACHABLE_WINDOW_DAYS}d. A lapsed one still "
+              f"never blocks a release. Never route around one.")
     return 2 if rotten else 0
 
 
@@ -449,12 +478,15 @@ def self_test() -> int:
     expect("past twice the limit while live is rotten", r["rotten"], True)
     # Decided items are on the SAME leash now. A decision that was appealed, rescinded or
     # superseded is exactly the claim that goes stale without announcing itself.
-    expect("a decided item is due at 10 days like anything else", assess(
-        item(status="decided", last_verified="2026-08-01"), today)["due"], True)
-    expect("...and inside two days it is not", assess(
-        item(status="decided", last_verified="2026-08-10"), today)["due"], False)
-    expect("...but it is never ROTTEN, because rot is a live-item condition", assess(
-        item(status="decided", last_verified="2026-08-01"), today)["rotten"], False)
+    # Final items are off the two-day leash (2026-12-01): a monthly look, never rot.
+    expect("a decided item is NOT due at 10 days", assess(
+        item(status="decided", last_verified="2026-08-01"), today)["due"], False)
+    expect("...but it is due past its monthly look", assess(
+        item(status="decided", last_verified="2026-07-01"), today)["due"], True)
+    expect("...and a withdrawn item is on the same monthly look", assess(
+        item(status="withdrawn", last_verified="2026-08-01"), today)["sla_days"], FINAL_LEASH_DAYS)
+    expect("...and it is never ROTTEN, because rot is a live-item condition", assess(
+        item(status="decided", last_verified="2026-01-01"), today)["rotten"], False)
 
     # NO CAP is the default, and that is the whole point of the 2026-08-18 change.
     items = [item(id=f"i{n}", status="open", last_verified="2026-07-25") for n in range(9)]
@@ -505,8 +537,12 @@ def self_test() -> int:
     # minus 7 days is 2026-08-04, so that date is the last one that still counts.
     expect("a measurement exactly at the window still counts", assess(
         item(unreachable=blocked(checked="2026-08-04"), **rotten_base), today)["rotten"], False)
-    expect("...and one day past it does not", assess(
-        item(unreachable=blocked(checked="2026-08-03"), **rotten_base), today)["rotten"], True)
+    # A SOURCE THAT REFUSES THE CHECKER NEVER BLOCKS (2026-12-01). Past the window it is still
+    # not rot, it is marked lapsed, and lapsed is what re-verify reads to refuse a stamp.
+    late = assess(item(unreachable=blocked(checked="2026-08-03"), **rotten_base), today)
+    expect("...and one day past it is still not rot", late["rotten"], False)
+    expect("...but it is marked lapsed, so the re-measure is owed", late["unreachable"]["lapsed"], True)
+    expect("...and a fresh one is not", ok["unreachable"]["lapsed"], False)
     # A BLOCK THAT DOES NOT COVER THE ITEM'S OWN FRONT DOOR is a fact about some third source.
     expect("a block that misses the public_access host proves nothing", assess(
         item(unreachable=blocked(hosts=["www.axon.com"]), **rotten_base), today)["rotten"], True)
@@ -550,9 +586,14 @@ def self_test() -> int:
         ("unrelated robots URL", lambda c: replace_note(c, "https://paper.invalid/robots.txt", "https://other.invalid/robots.txt")),
         ("unknown scope", lambda c: replace_note(c, "boundary v1", "boundary v2")),
         ("additional uncovered claim", lambda c: c["claims"].append({"source_url": "https://other.invalid/new", "verbatim_quote": "New quote"})),
-        ("expired declaration", lambda c: c["unreachable"].update(checked="2026-08-01")),
     ]:
         expect("claim-source boundary rejects " + label, source_state(change), None)
+    def _expire(c):
+        c["unreachable"].update(checked="2026-08-01")
+        replace_note(c, "2026-08-10", "2026-08-01")
+    expired = source_state(_expire)
+    expect("an expired claim-source declaration still counts, marked lapsed",
+           bool(expired) and expired["lapsed"], True)
 
     if failures:
         print(f"\ndocket_staleness self-test: {failures} FAILED", file=sys.stderr)
