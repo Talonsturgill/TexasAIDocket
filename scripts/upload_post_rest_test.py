@@ -116,7 +116,7 @@ class RestTests(unittest.TestCase):
         code, response = rest.read('linkedin-org', {'user': 'default', 'url': 'https://www.linkedin.com/company/houston-methodist/'},
                                    send=lambda path: (200, {'success': True, 'name': 'Houston Methodist'}))
         self.assertEqual(response['name'], 'Houston Methodist')
-        for query in ({'user': 'alaska_ai', 'url': 'houston-methodist'},
+        for query in ({'user': 'other', 'url': 'houston-methodist'},
                       {'user': 'default', 'url': 'https://www.linkedin.com/in/someone'},
                       {'user': 'default', 'url': 'https://evil.example/company/x'},
                       {'user': 'default'}):
