@@ -16,11 +16,12 @@ NOT = ("This register is built from what vendors on DIR cooperative contracts re
 def _row(r: dict, depth: str) -> str:
     amt = (f'<span class="cbm"><strong class="num">{e(ag.money(r["amount"]))}</strong></span>'
            if r.get("amount") is not None else '<span class="cbm"></span>')
-    what = ", ".join(r.get("brands") or []) or r.get("vendor") or r["title"]
+    what = ag.listing([ag.name(b) for b in (r.get("brands") or [])][:3]) or \
+        ag.name(r.get("vendor") or r["title"])
     when = ag.ordinal(r.get("date")) or ag.ordinal(r.get("start"))
     return (f'<div class="cbrow"><span class="cbd"><a href="{depth}{e(r["id"])}/">'
-            f'{e(ag.plain(r["agency"]))}</a></span>{amt}'
-            f'<span class="cbs">{e(ag.plain(what))}</span>'
+            f'{e(ag.name(r["agency"]))}</a></span>{amt}'
+            f'<span class="cbs">{e(what)}</span>'
             f'<span class="cbc">{e(when)}</span></div>')
 
 
@@ -31,7 +32,7 @@ def agency_ai_index(data: dict, today: str) -> str:
     t = ag.totals(buys)
     read = ag.ordinal(data.get("checked_at"))
     agencies = "".join(
-        f'<div class="cbrow"><span class="cbd">{e(ag.plain(a["agency"]))}</span>'
+        f'<div class="cbrow"><span class="cbd">{e(ag.name(a["agency"]))}</span>'
         f'<span class="cbm"><strong class="num">{e(ag.money(a["amount"]))}</strong></span>'
         f'<span class="cbs">{e(ag.n0(a["rows"]))} '
         f'{"purchase order" if a["rows"] == 1 else "purchase orders"}</span>'
@@ -93,9 +94,10 @@ def agency_ai_item(r: dict, data: dict, today: str) -> str:
     if r.get("description"):
         facts.append(("Solicitation title", ag.quote(r["description"])))
     dl = "".join(f"<dt>{e(k)}</dt><dd><cite>{e(v)}</cite></dd>" for k, v in facts)
-    head = (f'{ag.plain(r["agency"])} buys {ag.plain(", ".join(r.get("brands") or []))}'
+    head = (f'{ag.name(r["agency"])} buys '
+            f'{ag.listing([ag.name(b) for b in r.get("brands") or []][:3])}'
             if r["kind"] == "purchase" and r.get("brands")
-            else f'{ag.plain(r.get("vendor") or r["title"])} AI contract')
+            else f'{ag.name(r.get("vendor") or r["title"])} AI contract')
     links = (f'<a href="{e(src.get("url") or r["url"])}">{e(src.get("name") or r["source"])}</a>')
     if r.get("rows_url"):
         links += f' and <a href="{e(r["rows_url"])}">the rows behind this page</a>'

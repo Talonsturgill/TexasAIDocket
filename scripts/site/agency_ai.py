@@ -92,6 +92,25 @@ def plain(text: str) -> str:
     return t.strip(" ,")
 
 
+# A company's legal suffix after a comma ("LEO Technologies, LLC") reads in prose without the
+# comma and means the same company. The record's own spelling stays in the quoted fields.
+_SUFFIX = re.compile(r",\s*(LLC|L\.L\.C\.|Inc\.?|Incorporated|Corp\.?|Corporation|Co\.?|Ltd\.?|"
+                     r"LP|L\.P\.|LLP|PLLC|PC|P\.C\.|NA|N\.A\.)(?=$|[\s,.])", re.I)
+
+
+def name(text: str) -> str:
+    """A vendor or agency name in the site's own voice, legal suffix kept, its comma dropped."""
+    return plain(_SUFFIX.sub(lambda m: " " + m.group(1), str(text or "")))
+
+
+def listing(items) -> str:
+    """One, two or three things as a reader says them. "A and B" or "A, B and C"."""
+    items = [i for i in items if i]
+    if len(items) <= 2:
+        return " and ".join(items)
+    return ", ".join(items[:-1]) + " and " + items[-1]
+
+
 def quote(text: str, limit: int = 420) -> str:
     """The source's own words, whitespace collapsed, cut at a word with an ellipsis if long."""
     t = re.sub(r"\s+", " ", str(text or "")).strip()
@@ -117,14 +136,14 @@ def summary(r: dict, sources: dict) -> list[str]:
     too: no colon, no semicolon, no dash, and a date in the ordinal form.
     """
     src = (sources.get(r["source"]) or {}).get("name") or r["source"]
-    agency = plain(r["agency"])
+    agency = name(r["agency"])
     out = []
-    words = ", ".join(f'"{w}"' for w in (r["ai"].get("matched") or [])[:4])
+    words = listing([f'"{w}"' for w in (r["ai"].get("matched") or [])[:3]])
     if r.get("kind") == "purchase":
-        what = plain(", ".join(r.get("brands") or [])) or "products or services"
+        what = listing([name(b) for b in (r.get("brands") or [])][:3]) or "products or services"
         lead = f"{agency} bought {what}"
         if r.get("vendor"):
-            lead += f" from {plain(r['vendor'])}"
+            lead += f" from {name(r['vendor'])}"
         if r.get("contract"):
             lead += f" through DIR contract {plain(r['contract'])}"
         out.append(lead + ".")
@@ -143,7 +162,7 @@ def summary(r: dict, sources: dict) -> list[str]:
     if r.get("kind") == "contract":
         lead = f"DIR awarded contract {plain(r.get('contract') or r.get('ref') or r['title'])}"
         if r.get("vendor"):
-            lead += f" to {plain(r['vendor'])}"
+            lead += f" to {name(r['vendor'])}"
         if r.get("solicitation"):
             lead += f" under solicitation {plain(r['solicitation'])}"
         out.append(lead + ".")
@@ -157,7 +176,7 @@ def summary(r: dict, sources: dict) -> list[str]:
     when = ordinal(r.get("date"))
     lead = f"{agency} {'posted' if r.get('kind') == 'solicitation' else 'reported'} {article(k)} {k}"
     if r.get("vendor"):
-        lead += f" with {plain(r['vendor'])}"
+        lead += f" with {name(r['vendor'])}"
     lead += f" in the {src}"
     if when:
         lead += f", dated {when}"
