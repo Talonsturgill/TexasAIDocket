@@ -1,0 +1,3448 @@
+{
+ "_spec": {
+  "version": 1,
+  "generated": "2026-11-30",
+  "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/",
+  "writer": "scripts/bills/tlo_collect.py",
+  "note": "Every AI bill in the session, one record per bill, copied from the Legislature's bill history files on its bulk FTP. Rewritten in full on each reading."
+ },
+ "session": {
+  "tag": "90R",
+  "name": "90th Legislature Regular Session"
+ },
+ "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/",
+ "read_at": "2026-12-01T02:39:21Z",
+ "bills_in_session": 1715,
+ "files_read_today": 1715,
+ "bills": {
+  "hb-1139": {
+   "number": "HB 1139",
+   "slug": "hb-1139",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to the repeal of the exemptions from sales and use taxes for property used in certain data centers and large data center projects.",
+   "status": "Filed",
+   "status_date": "2026-11-13",
+   "last_action": {
+    "date": "2026-11-13",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "González, Jessica"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-13",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Data Centers (IC4MU)",
+    "Taxation--Sales (I0800)",
+    "COMPTROLLER OF PUBLIC ACCOUNTS (V2608)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1139",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB01100_HB01199/HB%201139.xml",
+   "last_update": "11/17/2026 2:00:27 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-1201": {
+   "number": "HB 1201",
+   "slug": "hb-1201",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to required reporting of rogue artificial intelligence incidents; authorizing civil penalties.",
+   "status": "Filed",
+   "status_date": "2026-11-17",
+   "last_action": {
+    "date": "2026-11-17",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Bhojani"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-17",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Civil Remedies & Liabilities (I0065)",
+    "Electronic Information Systems (I0311)",
+    "Safety (I0740)",
+    "COMPUTERS & SOFTWARE (S2425)",
+    "ATTORNEY GENERAL (V2811)",
+    "INFORMATION RESOURCES, DEPARTMENT OF (V9827)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1201",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB01200_HB01299/HB%201201.xml",
+   "last_update": "11/18/2026 2:00:06 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-1225": {
+   "number": "HB 1225",
+   "slug": "hb-1225",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to the portion of the value of property that is a data center that may be exempted from ad valorem taxation under agreements entered into under the Property Redevelopment and Tax Abatement Act.",
+   "status": "Filed",
+   "status_date": "2026-11-18",
+   "last_action": {
+    "date": "2026-11-18",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Herbert"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-18",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Data Centers (IC4MU)",
+    "Taxation--City (I0775)",
+    "Taxation--Property-Exemptions (I0793)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1225",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB01200_HB01299/HB%201225.xml",
+   "last_update": "11/19/2026 2:00:10 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-1245": {
+   "number": "HB 1245",
+   "slug": "hb-1245",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to required disclosures on certain political advertising that contains altered media; creating a criminal offense.",
+   "status": "Filed",
+   "status_date": "2026-11-18",
+   "last_action": {
+    "date": "2026-11-18",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Collier"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-18",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Crimes--Miscellaneous (I0200)",
+    "Elections--Campaign Financing (I0290)",
+    "Elections--Candidates (I0280)",
+    "Ethics (I0345)",
+    "ADVERTISING (S2680)",
+    "VIDEOTAPE & FILM (S2361)",
+    "ETHICS COMMISSION, TEXAS (V9939)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence",
+     "altered media"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1245",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB01200_HB01299/HB%201245.xml",
+   "last_update": "11/20/2026 2:00:15 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-1250": {
+   "number": "HB 1250",
+   "slug": "hb-1250",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to a collision data reporting requirement for automated motor vehicle authorization holders.",
+   "status": "Filed",
+   "status_date": "2026-11-19",
+   "last_action": {
+    "date": "2026-11-19",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Bucy"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-19",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Vehicles & Traffic--General (I0865)",
+    "Vehicles & Traffic--Rules of Road (I0860)",
+    "Vehicles & Traffic--Vehicle Registration (I0845)",
+    "ACCIDENTS (S0333)",
+    "MOTOR VEHICLES, TEXAS DEPARTMENT OF (V0812)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "autonomous vehicle"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1250",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB01200_HB01299/HB%201250.xml",
+   "last_update": "11/21/2026 2:00:06 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-1252": {
+   "number": "HB 1252",
+   "slug": "hb-1252",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to requiring an applicant for a permit issued by the Texas Commission on Environmental Quality relating to the operation of a data center to notify the commissioners court of the county in which the data center is or will be located.",
+   "status": "Filed",
+   "status_date": "2026-11-19",
+   "last_action": {
+    "date": "2026-11-19",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Morales Shaw"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-19",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "County Government--General (I0096)",
+    "Data Centers (IC4MU)",
+    "Environment--General (I0340)",
+    "PERMITS (S0011)",
+    "ENVIRONMENTAL QUALITY, TEXAS COMMISSION ON (V0334)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1252",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB01200_HB01299/HB%201252.xml",
+   "last_update": "11/20/2026 2:00:15 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-1255": {
+   "number": "HB 1255",
+   "slug": "hb-1255",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to registration and community outreach requirements for large data centers.",
+   "status": "Filed",
+   "status_date": "2026-11-19",
+   "last_action": {
+    "date": "2026-11-19",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Lalani"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-19",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Data Centers (IC4MU)",
+    "Utilities--Electric (I0831)",
+    "PUBLIC NOTICE (S0264)",
+    "PUBLIC UTILITY COMMISSION (V0023)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1255",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB01200_HB01299/HB%201255.xml",
+   "last_update": "11/21/2026 2:00:07 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-1271": {
+   "number": "HB 1271",
+   "slug": "hb-1271",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to the repeal of the exemptions from sales and use taxes for property used in certain data centers and large data center projects.",
+   "status": "Filed",
+   "status_date": "2026-11-20",
+   "last_action": {
+    "date": "2026-11-20",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Castellano"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-20",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Data Centers (IC4MU)",
+    "Taxation--Property-Exemptions (I0793)",
+    "Taxation--Sales (I0800)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1271",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB01200_HB01299/HB%201271.xml",
+   "last_update": "11/21/2026 2:00:07 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-1272": {
+   "number": "HB 1272",
+   "slug": "hb-1272",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to the public disclosure of local economic development agreements involving data centers.",
+   "status": "Filed",
+   "status_date": "2026-11-20",
+   "last_action": {
+    "date": "2026-11-20",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Castellano"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-20",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Data Centers (IC4MU)",
+    "Economic & Industrial Development--General (I0214)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1272",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB01200_HB01299/HB%201272.xml",
+   "last_update": "11/21/2026 2:00:07 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-1273": {
+   "number": "HB 1273",
+   "slug": "hb-1273",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to the siting, construction, permitting, and operation of certain data centers; requiring local option elections; imposing a temporary moratorium; establishing an annual payments to county residents; repealing certain tax exemptions; providing civil penalties.",
+   "status": "Filed",
+   "status_date": "2026-11-20",
+   "last_action": {
+    "date": "2026-11-20",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Castellano"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-20",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "City Government--General (I0060)",
+    "County Government--General (I0096)",
+    "Data Centers (IC4MU)",
+    "Elections--General (I0310)",
+    "Political Subdivisions (I0588)",
+    "State Agencies, Boards & Commissions (I0749)",
+    "Utilities--Electric (I0831)",
+    "PERMITS (S0011)",
+    "PUBLIC NOTICE (S0264)",
+    "ENVIRONMENTAL QUALITY, TEXAS COMMISSION ON (V0334)",
+    "PUBLIC UTILITY COMMISSION (V0023)",
+    "WATER DEVELOPMENT BOARD, TEXAS (V2481)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence",
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1273",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB01200_HB01299/HB%201273.xml",
+   "last_update": "11/21/2026 2:00:07 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-167": {
+   "number": "HB 167",
+   "slug": "hb-167",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to the repeal of the exemptions from sales and use taxes for property used in certain data centers and large data center projects.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Martinez Fischer"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Data Centers (IC4MU)",
+    "Electronic Information Systems (I0311)",
+    "Taxation--Sales (I0800)",
+    "COMPTROLLER OF PUBLIC ACCOUNTS (V2608)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB167",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00100_HB00199/HB%20167.xml",
+   "last_update": "11/10/2026 2:00:08 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-248": {
+   "number": "HB 248",
+   "slug": "hb-248",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to the inclusion of provenance data on certain content created or posted on a social media platform.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Lalani"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Business & Commerce--Trade Practices (I0006)",
+    "Civil Remedies & Liabilities (I0065)",
+    "Crimes--Against Persons--Sexual (I0171)",
+    "Electronic Information Systems (I0311)",
+    "INTERNET (S0130)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB248",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00200_HB00299/HB%20248.xml",
+   "last_update": "11/10/2026 2:00:10 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-268": {
+   "number": "HB 268",
+   "slug": "hb-268",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to digital citizenship instruction in public schools.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "González, Mary"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Education--Primary & Secondary--Curriculum (I0228)",
+    "Electronic Information Systems (I0311)",
+    "EMAIL & ELECTRONIC COMMUNICATIONS (S0321)",
+    "INTERNET (S0130)",
+    "LITERACY (S0178)",
+    "EDUCATION, STATE BOARD OF (V0086)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB268",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00200_HB00299/HB%20268.xml",
+   "last_update": "11/19/2026 2:00:11 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-273": {
+   "number": "HB 273",
+   "slug": "hb-273",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to the use of artificial intelligence by health care providers.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Bhojani"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Health Care Providers (I0387)",
+    "HEALTH & HUMAN SERVICES COMMISSION (V0177)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB273",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00200_HB00299/HB%20273.xml",
+   "last_update": "11/11/2026 2:00:15 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-280": {
+   "number": "HB 280",
+   "slug": "hb-280",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to a prohibition on the use of certain personalized dynamic pricing models by a business in this state.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Lalani"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Business & Commerce--General (I0050)",
+    "Consumer Protection (I0080)",
+    "Financial--General (I0365)",
+    "COMPUTERS & SOFTWARE (S2425)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB280",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00200_HB00299/HB%20280.xml",
+   "last_update": "11/19/2026 2:00:11 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-374": {
+   "number": "HB 374",
+   "slug": "hb-374",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to certain requirements applicable to governmental entities with respect to an agreement prohibiting the release of information regarding a data center project; providing a civil penalty.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "González, Mary"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "City Government--General (I0060)",
+    "County Government--General (I0096)",
+    "Data Centers (IC4MU)",
+    "Electronic Information Systems (I0311)",
+    "State Agencies, Boards & Commissions (I0749)",
+    "State Finances--Management & Control (I0748)",
+    "ATTORNEY GENERAL (V2811)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB374",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00300_HB00399/HB%20374.xml",
+   "last_update": "11/11/2026 2:00:16 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-405": {
+   "number": "HB 405",
+   "slug": "hb-405",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to requiring a business in this state to disclose the use of certain personalized dynamic pricing models.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "González, Mary"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Business & Commerce--General (I0050)",
+    "Financial--General (I0365)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB405",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00400_HB00499/HB%20405.xml",
+   "last_update": "11/10/2026 2:00:14 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-408": {
+   "number": "HB 408",
+   "slug": "hb-408",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to the repeal of the exemptions from sales and use taxes for property used in certain data centers and large data center projects.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Isaac"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Data Centers (IC4MU)",
+    "Electronic Information Systems (I0311)",
+    "Taxation--Sales (I0800)",
+    "COMPTROLLER OF PUBLIC ACCOUNTS (V2608)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB408",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00400_HB00499/HB%20408.xml",
+   "last_update": "11/10/2026 2:00:14 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-416": {
+   "number": "HB 416",
+   "slug": "hb-416",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to a restriction on state agency deployment and use of an artificial intelligence system regarding an employment decision or confidential information.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "González, Mary"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Labor--General (I0500)",
+    "State Agencies, Boards & Commissions (I0749)",
+    "State Employees (I0626)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB416",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00400_HB00499/HB%20416.xml",
+   "last_update": "11/10/2026 2:00:14 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-427": {
+   "number": "HB 427",
+   "slug": "hb-427",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to a criminal offense for the creation or distribution of certain artificially generated media with the intent to influence the outcome of an election.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "González, Mary"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Crimes--Miscellaneous (I0200)",
+    "Elections--Candidates (I0280)",
+    "Elections--General (I0310)",
+    "Electronic Information Systems (I0311)",
+    "ADVERTISING (S2680)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "synthetic_media",
+    "reasons": [
+     "artificially generated media"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB427",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00400_HB00499/HB%20427.xml",
+   "last_update": "11/11/2026 2:00:17 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-441": {
+   "number": "HB 441",
+   "slug": "hb-441",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to public school instruction and courses in artificial intelligence system usage.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Bhojani"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Education--Primary & Secondary--Curriculum (I0228)",
+    "EDUCATION, STATE BOARD OF (V0086)",
+    "HIGHER EDUCATION COORDINATING BOARD, TEXAS (V4280)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB441",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00400_HB00499/HB%20441.xml",
+   "last_update": "11/17/2026 2:00:28 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-474": {
+   "number": "HB 474",
+   "slug": "hb-474",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to human oversight and review of decisions and actions involving artificial intelligence systems used by state agencies.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Bhojani"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "INFORMATION RESOURCES, DEPARTMENT OF (V9827)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB474",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00400_HB00499/HB%20474.xml",
+   "last_update": "11/11/2026 2:00:18 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-487": {
+   "number": "HB 487",
+   "slug": "hb-487",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to emergency response procedures for automated motor vehicles operated by an authorization holder.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Bucy"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Health--Emergency Services & Personnel (I0384)",
+    "Vehicles & Traffic--Rules of Road (I0860)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "autonomous vehicle"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB487",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00400_HB00499/HB%20487.xml",
+   "last_update": "11/11/2026 2:00:18 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-510": {
+   "number": "HB 510",
+   "slug": "hb-510",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to human oversight and override for certain high-risk artificial intelligence systems; providing a civil penalty.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Bhojani"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "ATTORNEY GENERAL (V2811)",
+    "INFORMATION RESOURCES, DEPARTMENT OF (V9827)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence",
+     "high-risk system"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB510",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00500_HB00599/HB%20510.xml",
+   "last_update": "11/11/2026 2:00:19 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-529": {
+   "number": "HB 529",
+   "slug": "hb-529",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to water conservation plans, data center and related facility water use and wastewater reporting, water resource impact assessments, notice to local entities, public participation, and public disclosure; providing for enforcement and fees.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Bhojani"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Data Centers (IC4MU)",
+    "Open Meetings (I0546)",
+    "Special Districts & Authorities--Groundwater Conserve Dist. (I0013)",
+    "Water--Conservation (I097L)",
+    "INTERNET (S0130)",
+    "ENVIRONMENTAL QUALITY, TEXAS COMMISSION ON (V0334)",
+    "WATER DEVELOPMENT BOARD, TEXAS (V2481)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB529",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00500_HB00599/HB%20529.xml",
+   "last_update": "11/17/2026 2:00:28 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-547": {
+   "number": "HB 547",
+   "slug": "hb-547",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to county noise study requirements and site construction approval for facilities operated by certain large load electric customers, authorizing a fee.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Bhojani"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "County Government--General (I0096)",
+    "Data Centers (IC4MU)",
+    "Environment--Noise (I0335)",
+    "Utilities--Electric (I0831)",
+    "PERMITS (S0011)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB547",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00500_HB00599/HB%20547.xml",
+   "last_update": "11/14/2026 2:00:09 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-561": {
+   "number": "HB 561",
+   "slug": "hb-561",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to cybersecurity safeguards, required contractual protections, and civil remedies for certain commercial agreements involving artificial intelligence vendors.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Bhojani"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Business & Commerce--General (I0050)",
+    "Civil Remedies & Liabilities (I0065)",
+    "AUDITS & AUDITORS (S4334)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB561",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00500_HB00599/HB%20561.xml",
+   "last_update": "11/18/2026 2:00:07 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-585": {
+   "number": "HB 585",
+   "slug": "hb-585",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to the requirements for artificial intelligence operations of state agencies, establishing artificial intelligence divisions.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Bhojani"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "State Agencies, Boards & Commissions (I0749)",
+    "INFORMATION RESOURCES, DEPARTMENT OF (V9827)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB585",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00500_HB00599/HB%20585.xml",
+   "last_update": "11/18/2026 2:00:07 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-587": {
+   "number": "HB 587",
+   "slug": "hb-587",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to the authority of a county to regulate the construction of certain industrial and offensive land use facilities.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Money"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "County Government--Land Use & Zoning (I0098)",
+    "Data Centers (IC4MU)",
+    "Energy--Solar (I0316)",
+    "Energy--Wind (IA9YE)",
+    "Environment--Solid Waste (I0330)",
+    "Utilities--Electric (I0831)",
+    "Utilities--Water & Sewer (I0002)",
+    "CEMENT & CONCRETE (S0315)",
+    "LANDFILLS (S0390)",
+    "PERMITS (S0011)",
+    "SALVAGE YARDS & SALVAGE DEALERS (S2735)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB587",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00500_HB00599/HB%20587.xml",
+   "last_update": "11/18/2026 2:00:07 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-588": {
+   "number": "HB 588",
+   "slug": "hb-588",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to a health care facility grant program supporting the use of artificial intelligence technology in scanning medical images for cancer detection.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Lalani"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Electronic Information Systems (I0311)",
+    "Health--Other Diseases & Medical Conditions (I0383)",
+    "Hospitals (I0400)",
+    "State Finances--Appropriations (I0746)",
+    "CANCER (S0658)",
+    "DIAGNOSTIC IMAGING SERVICES (S0581)",
+    "HEALTH & HUMAN SERVICES COMMISSION (V0177)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB588",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00500_HB00599/HB%20588.xml",
+   "last_update": "11/11/2026 2:00:21 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-605": {
+   "number": "HB 605",
+   "slug": "hb-605",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to the establishment of the Texas Department of Artificial Intelligence and oversight of artificial intelligence systems used by state agencies.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Bhojani"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "State Agencies, Boards & Commissions (I0749)",
+    "State Agencies, Boards & Commissions--Newly Proposed (I0773)",
+    "Sunset—Required Reviews (I0021)",
+    "TEXAS DEPARTMENT OF ARTIFICIAL INTELLIGENCE ACT (P61FU)",
+    "INTERNET (S0130)",
+    "ARTIFICIAL INTELLIGENCE COUNCIL, TEXAS (V93LG)",
+    "ARTIFICIAL INTELLIGENCE, TEXAS DEPARTMENT OF (VF7VB)",
+    "ATTORNEY GENERAL (V2811)",
+    "AUDITOR, STATE (V4364)",
+    "COMPTROLLER OF PUBLIC ACCOUNTS (V2608)",
+    "CYBER COMMAND, TEXAS (VT8YK)",
+    "INFORMATION RESOURCES, DEPARTMENT OF (V9827)",
+    "LEGISLATIVE BUDGET BOARD (V0161)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB605",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00600_HB00699/HB%20605.xml",
+   "last_update": "11/18/2026 2:00:07 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-625": {
+   "number": "HB 625",
+   "slug": "hb-625",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to the labeling of artificial intelligence systems by businesses for commercial purposes.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Bhojani"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Business & Commerce--General (I0050)",
+    "Business & Commerce--Trade Practices (I0006)",
+    "PACKAGING & LABELING REQUIREMENTS (S0339)",
+    "ATTORNEY GENERAL (V2811)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB625",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00600_HB00699/HB%20625.xml",
+   "last_update": "11/11/2026 2:00:22 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-639": {
+   "number": "HB 639",
+   "slug": "hb-639",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to required disclosures on certain political advertising that contains altered media; creating a criminal offense.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Bhojani"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Crimes--Miscellaneous (I0200)",
+    "Elections--Campaign Financing (I0290)",
+    "Elections--Candidates (I0280)",
+    "Ethics (I0345)",
+    "ADVERTISING (S2680)",
+    "VIDEOTAPE & FILM (S2361)",
+    "ETHICS COMMISSION, TEXAS (V9939)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence",
+     "altered media"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB639",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00600_HB00699/HB%20639.xml",
+   "last_update": "11/11/2026 2:00:22 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-671": {
+   "number": "HB 671",
+   "slug": "hb-671",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to required disclosures on certain political advertising that contains altered media; creating a criminal offense.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Gámez"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Crimes--Miscellaneous (I0200)",
+    "Elections--Campaign Financing (I0290)",
+    "Elections--Candidates (I0280)",
+    "Ethics (I0345)",
+    "ADVERTISING (S2680)",
+    "VIDEOTAPE & FILM (S2361)",
+    "ETHICS COMMISSION, TEXAS (V9939)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence",
+     "altered media"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB671",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00600_HB00699/HB%20671.xml",
+   "last_update": "11/11/2026 2:00:23 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-677": {
+   "number": "HB 677",
+   "slug": "hb-677",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to a study on employer and state agency use of automated employment decision tools in assessing an applicant's suitability for a position.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Bhojani"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Business & Commerce--General (I0050)",
+    "Interim Studies (I0448)",
+    "Labor--General (I0500)",
+    "State Agencies, Boards & Commissions (I0749)",
+    "COMPUTERS & SOFTWARE (S2425)",
+    "INFORMATION RESOURCES, DEPARTMENT OF (V9827)",
+    "WORKFORCE COMMISSION, TEXAS (V0470)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence",
+     "automated decision"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB677",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00600_HB00699/HB%20677.xml",
+   "last_update": "11/11/2026 2:00:23 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-681": {
+   "number": "HB 681",
+   "slug": "hb-681",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to the repeal of the exemptions from sales and use taxes for property used in certain data centers and large data center projects.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Vasut"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Data Centers (IC4MU)",
+    "Electronic Information Systems (I0311)",
+    "Taxation--Sales (I0800)",
+    "COMPTROLLER OF PUBLIC ACCOUNTS (V2608)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB681",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00600_HB00699/HB%20681.xml",
+   "last_update": "11/11/2026 2:00:23 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-696": {
+   "number": "HB 696",
+   "slug": "hb-696",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to prohibiting certain governmental entities from entering into an agreement prohibiting the entity from releasing certain information regarding a data center project.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Ochoa"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Data Centers (IC4MU)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB696",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00600_HB00699/HB%20696.xml",
+   "last_update": "11/11/2026 2:00:23 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-706": {
+   "number": "HB 706",
+   "slug": "hb-706",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to election and public hearing requirements before a municipality may enter into a data center development agreement under certain economic development programs.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Ochoa"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "City Government--General (I0060)",
+    "Data Centers (IC4MU)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB706",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00700_HB00799/HB%20706.xml",
+   "last_update": "11/11/2026 2:00:24 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-732": {
+   "number": "HB 732",
+   "slug": "hb-732",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to the ineligibility of certain data centers for state and local economic development incentives.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Perez, Vincent"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "City Government--Finance (I0062)",
+    "County Government--Finance (I0097)",
+    "Data Centers (IC4MU)",
+    "Economic & Industrial Development--General (I0214)",
+    "Taxation--Property-Exemptions (I0793)",
+    "REINVESTMENT ZONES (S0342)",
+    "TEXAS ENTERPRISE FUND (S0615)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB732",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00700_HB00799/HB%20732.xml",
+   "last_update": "11/13/2026 2:00:09 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-734": {
+   "number": "HB 734",
+   "slug": "hb-734",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to the public disclosure of local economic development agreements involving data centers.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Perez, Vincent"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Data Centers (IC4MU)",
+    "Economic & Industrial Development--General (I0214)",
+    "PUBLIC NOTICE (S0264)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB734",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00700_HB00799/HB%20734.xml",
+   "last_update": "11/13/2026 2:00:09 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-750": {
+   "number": "HB 750",
+   "slug": "hb-750",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to the repealing of the sales tax exemption for data centers.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Jimenez"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Data Centers (IC4MU)",
+    "Taxation--Sales (I0800)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB750",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00700_HB00799/HB%20750.xml",
+   "last_update": "11/13/2026 2:00:09 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-813": {
+   "number": "HB 813",
+   "slug": "hb-813",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to bullying and cyberbullying in public schools.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Reynolds"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Education--Primary & Secondary--Discipline (I0244)",
+    "Education--Primary & Secondary--Other School Personnel (I0246)",
+    "Education--Primary & Secondary--Teachers (I0242)",
+    "Education--School Districts (I0220)",
+    "Electronic Information Systems (I0311)",
+    "Human Relations (I0410)",
+    "Mental Health & Substance Abuse (I0019)",
+    "BULLYING (S0543)",
+    "DISCRIMINATION (S0052)",
+    "EMAIL & ELECTRONIC COMMUNICATIONS (S0321)",
+    "INTERNET (S0130)",
+    "EDUCATION AGENCY, TEXAS (V9941)",
+    "EDUCATION, COMMISSIONER OF (V9954)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB813",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00800_HB00899/HB%20813.xml",
+   "last_update": "11/13/2026 2:00:11 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-851": {
+   "number": "HB 851",
+   "slug": "hb-851",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to the repeal of the sales and use tax exemptions for data centers and the ineligibility of data centers for enterprise project tax refunds.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Perez, Vincent"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Business & Commerce--Enterprise Zones (I0049)",
+    "Data Centers (IC4MU)",
+    "Taxation--Sales (I0800)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB851",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00800_HB00899/HB%20851.xml",
+   "last_update": "11/13/2026 2:00:12 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-914": {
+   "number": "HB 914",
+   "slug": "hb-914",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to the required disclosure to a consumer that the consumer is interacting with an artificial intelligence system.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Lalani"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Business & Commerce--Trade Practices (I0006)",
+    "Consumer Protection (I0080)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB914",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00900_HB00999/HB%20914.xml",
+   "last_update": "11/10/2026 2:00:28 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-928": {
+   "number": "HB 928",
+   "slug": "hb-928",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to required municipal and county approval to construct a data center.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Mizani"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "City Government--General (I0060)",
+    "County Government--General (I0096)",
+    "Data Centers (IC4MU)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB928",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00900_HB00999/HB%20928.xml",
+   "last_update": "11/13/2026 2:00:14 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-929": {
+   "number": "HB 929",
+   "slug": "hb-929",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to a disclosure of the use of generative artificial intelligence in certain political advertising; providing a civil penalty.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Mizani"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Crimes--Miscellaneous (I0200)",
+    "Elections--Campaign Financing (I0290)",
+    "Elections--Candidates (I0280)",
+    "Ethics (I0345)",
+    "ADVERTISING (S2680)",
+    "VIDEOTAPE & FILM (S2361)",
+    "ETHICS COMMISSION, TEXAS (V9939)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence",
+     "generative system"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB929",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00900_HB00999/HB%20929.xml",
+   "last_update": "11/13/2026 2:00:14 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-950": {
+   "number": "HB 950",
+   "slug": "hb-950",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to the use of certain algorithmic devices in the determination of residential rental prices.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Lopez-Resendez"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Business & Commerce--Trade Practices (I0006)",
+    "Consumer Protection (I0080)",
+    "Property Interests--Landlord & Tenant (I0610)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "algorithm"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB950",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00900_HB00999/HB%20950.xml",
+   "last_update": "11/13/2026 2:00:14 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "sb-100": {
+   "number": "SB 100",
+   "slug": "sb-100",
+   "type": "Senate Bill",
+   "chamber": "Senate",
+   "caption": "Relating to bullying and cyberbullying in public schools.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "Senate",
+    "code": "S001"
+   },
+   "authors": [
+    {
+     "name": "Menéndez"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Received by the Secretary of the Senate",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S000"
+    },
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Education--Primary & Secondary--Discipline (I0244)",
+    "Education--Primary & Secondary--Other School Personnel (I0246)",
+    "Education--Primary & Secondary--Teachers (I0242)",
+    "Education--School Districts (I0220)",
+    "Electronic Information Systems (I0311)",
+    "Human Relations (I0410)",
+    "Mental Health & Substance Abuse (I0019)",
+    "BULLYING (S0543)",
+    "DISCRIMINATION (S0052)",
+    "EMAIL & ELECTRONIC COMMUNICATIONS (S0321)",
+    "INTERNET (S0130)",
+    "EDUCATION AGENCY, TEXAS (V9941)",
+    "EDUCATION, COMMISSIONER OF (V9954)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB100",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/senate_bills/SB00100_SB00199/SB%20100.xml",
+   "last_update": "11/14/2026 2:00:10 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "sb-156": {
+   "number": "SB 156",
+   "slug": "sb-156",
+   "type": "Senate Bill",
+   "chamber": "Senate",
+   "caption": "Relating to the use of certain algorithmic devices in the determination of residential rental prices.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "Senate",
+    "code": "S001"
+   },
+   "authors": [
+    {
+     "name": "Menéndez"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Received by the Secretary of the Senate",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S000"
+    },
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Business & Commerce--Trade Practices (I0006)",
+    "Civil Remedies & Liabilities (I0065)",
+    "Consumer Protection (I0080)",
+    "Property Interests--Landlord & Tenant (I0610)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "algorithm"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB156",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/senate_bills/SB00100_SB00199/SB%20156.xml",
+   "last_update": "11/19/2026 2:00:14 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "sb-255": {
+   "number": "SB 255",
+   "slug": "sb-255",
+   "type": "Senate Bill",
+   "chamber": "Senate",
+   "caption": "Relating to the use of certain algorithmic devices in the determination of residential rental prices.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "Senate",
+    "code": "S001"
+   },
+   "authors": [
+    {
+     "name": "Rehmet"
+    },
+    {
+     "name": "Cook, Molly"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Received by the Secretary of the Senate",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S000"
+    },
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Business & Commerce--Trade Practices (I0006)",
+    "Civil Remedies & Liabilities (I0065)",
+    "Consumer Protection (I0080)",
+    "Property Interests--Landlord & Tenant (I0610)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "algorithm"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB255",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/senate_bills/SB00200_SB00299/SB%20255.xml",
+   "last_update": "11/24/2026 2:00:08 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "sb-293": {
+   "number": "SB 293",
+   "slug": "sb-293",
+   "type": "Senate Bill",
+   "chamber": "Senate",
+   "caption": "Relating to the repeal of the exemptions from sales and use taxes for property used in certain data centers and large data center projects.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "Senate",
+    "code": "S001"
+   },
+   "authors": [
+    {
+     "name": "Huffman"
+    },
+    {
+     "name": "Alvarado"
+    },
+    {
+     "name": "Ashby"
+    },
+    {
+     "name": "Bettencourt"
+    },
+    {
+     "name": "Campbell"
+    },
+    {
+     "name": "Cook, David"
+    },
+    {
+     "name": "Flores"
+    },
+    {
+     "name": "Hagenbuch"
+    },
+    {
+     "name": "Hall"
+    },
+    {
+     "name": "Hinojosa, Adam"
+    },
+    {
+     "name": "Hinojosa, Juan \"Chuy\""
+    },
+    {
+     "name": "Hughes"
+    },
+    {
+     "name": "King"
+    },
+    {
+     "name": "Kolkhorst"
+    },
+    {
+     "name": "Ligon"
+    },
+    {
+     "name": "Parker"
+    },
+    {
+     "name": "Paul"
+    },
+    {
+     "name": "Paxton"
+    },
+    {
+     "name": "Perry"
+    },
+    {
+     "name": "Schwertner"
+    },
+    {
+     "name": "Sparks"
+    },
+    {
+     "name": "West"
+    },
+    {
+     "name": "Zaffirini"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Received by the Secretary of the Senate",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S000"
+    },
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Data Centers (IC4MU)",
+    "Electronic Information Systems (I0311)",
+    "Taxation--Sales (I0800)",
+    "COMPTROLLER OF PUBLIC ACCOUNTS (V2608)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB293",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/senate_bills/SB00200_SB00299/SB%20293.xml",
+   "last_update": "11/19/2026 2:00:14 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "sb-296": {
+   "number": "SB 296",
+   "slug": "sb-296",
+   "type": "Senate Bill",
+   "chamber": "Senate",
+   "caption": "Relating to the siting, construction, permitting, and operation of certain data centers; requiring local option elections; imposing a temporary moratorium; establishing an annual payments to county residents; repealing certain tax exemptions; providing civil penalties.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "Senate",
+    "code": "S001"
+   },
+   "authors": [
+    {
+     "name": "Gutierrez"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Received by the Secretary of the Senate",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S000"
+    },
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Data Centers (IC4MU)",
+    "Elections--General (I0310)",
+    "Elections--Initiative, Referendum & Recall (I0300)",
+    "PERMITS (S0011)",
+    "PUBLIC NOTICE (S0264)",
+    "ENVIRONMENTAL QUALITY, TEXAS COMMISSION ON (V0334)",
+    "PUBLIC UTILITY COMMISSION (V0023)",
+    "WATER DEVELOPMENT BOARD, TEXAS (V2481)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence",
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB296",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/senate_bills/SB00200_SB00299/SB%20296.xml",
+   "last_update": "11/11/2026 2:00:27 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "sb-32": {
+   "number": "SB 32",
+   "slug": "sb-32",
+   "type": "Senate Bill",
+   "chamber": "Senate",
+   "caption": "Relating to the issuance by the Public Utilities Commission of Texas of a permit for the construction of a large computational load site; providing an administrative penalty.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "Senate",
+    "code": "S001"
+   },
+   "authors": [
+    {
+     "name": "Zaffirini"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Received by the Secretary of the Senate",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S000"
+    },
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Data Centers (IC4MU)",
+    "Environment--Water (I0320)",
+    "Utilities--Electric (I0831)",
+    "PERMITS (S0011)",
+    "ENVIRONMENTAL QUALITY, TEXAS COMMISSION ON (V0334)",
+    "PUBLIC UTILITY COMMISSION (V0023)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB32",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/senate_bills/SB00001_SB00099/SB%2032.xml",
+   "last_update": "11/10/2026 2:00:38 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "sb-33": {
+   "number": "SB 33",
+   "slug": "sb-33",
+   "type": "Senate Bill",
+   "chamber": "Senate",
+   "caption": "Relating to the recovery of costs related to providing electricity service to customers at a computational load site.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "Senate",
+    "code": "S001"
+   },
+   "authors": [
+    {
+     "name": "Zaffirini"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Received by the Secretary of the Senate",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S000"
+    },
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Data Centers (IC4MU)",
+    "Electronic Information Systems (I0311)",
+    "Utilities--Electric (I0831)",
+    "PUBLIC UTILITY COMMISSION (V0023)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB33",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/senate_bills/SB00001_SB00099/SB%2033.xml",
+   "last_update": "11/10/2026 2:00:38 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "sb-338": {
+   "number": "SB 338",
+   "slug": "sb-338",
+   "type": "Senate Bill",
+   "chamber": "Senate",
+   "caption": "Relating to data centers.",
+   "status": "Filed",
+   "status_date": "2026-11-12",
+   "last_action": {
+    "date": "2026-11-12",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "Senate",
+    "code": "S001"
+   },
+   "authors": [
+    {
+     "name": "Perry"
+    },
+    {
+     "name": "Campbell"
+    },
+    {
+     "name": "Cook, David"
+    },
+    {
+     "name": "Flores"
+    },
+    {
+     "name": "Hagenbuch"
+    },
+    {
+     "name": "Hall"
+    },
+    {
+     "name": "Hinojosa, Adam"
+    },
+    {
+     "name": "Hinojosa, Juan \"Chuy\""
+    },
+    {
+     "name": "Huffman"
+    },
+    {
+     "name": "Hughes"
+    },
+    {
+     "name": "Kolkhorst"
+    },
+    {
+     "name": "Ligon"
+    },
+    {
+     "name": "Parker"
+    },
+    {
+     "name": "Paul"
+    },
+    {
+     "name": "Paxton"
+    },
+    {
+     "name": "Sparks"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-12",
+     "action": "Received by the Secretary of the Senate",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S000"
+    },
+    {
+     "date": "2026-11-12",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "City Government--General (I0060)",
+    "Data Centers (IC4MU)",
+    "Education--School Districts (I0220)",
+    "Governor (I0375)",
+    "Taxation--Property-Exemptions (I0793)",
+    "Utilities--Electric (I0831)",
+    "Utilities--Water & Sewer (I0002)",
+    "Water--Conservation (I097L)",
+    "Water--General (I0885)",
+    "DEVELOPMENT CORPORATIONS (S0372)",
+    "PERMITS (S0011)",
+    "ELECTRIC RELIABILITY COUNCIL OF TEXAS (ERCOT) (V0167)",
+    "ENVIRONMENTAL QUALITY, TEXAS COMMISSION ON (V0334)",
+    "PUBLIC UTILITY COMMISSION (V0023)",
+    "WATER DEVELOPMENT BOARD, TEXAS (V2481)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB338",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/senate_bills/SB00300_SB00399/SB%20338.xml",
+   "last_update": "11/13/2026 2:00:17 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "sb-34": {
+   "number": "SB 34",
+   "slug": "sb-34",
+   "type": "Senate Bill",
+   "chamber": "Senate",
+   "caption": "Relating to county authority to regulate the development of certain large electricity users.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "Senate",
+    "code": "S001"
+   },
+   "authors": [
+    {
+     "name": "Zaffirini"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Received by the Secretary of the Senate",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S000"
+    },
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "County Government--Land Use & Zoning (I0098)",
+    "Data Centers (IC4MU)",
+    "Utilities--Electric (I0831)",
+    "PERMITS (S0011)",
+    "PLATTING (S0285)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB34",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/senate_bills/SB00001_SB00099/SB%2034.xml",
+   "last_update": "11/10/2026 2:00:38 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "sb-35": {
+   "number": "SB 35",
+   "slug": "sb-35",
+   "type": "Senate Bill",
+   "chamber": "Senate",
+   "caption": "Relating to the sharing of information related to large load customers by the independent organization certified for the ERCOT power region with the Texas Water Development Board.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "Senate",
+    "code": "S001"
+   },
+   "authors": [
+    {
+     "name": "Zaffirini"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Received by the Secretary of the Senate",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S000"
+    },
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Data Centers (IC4MU)",
+    "Electronic Information Systems (I0311)",
+    "Water--Conservation (I097L)",
+    "ELECTRIC RELIABILITY COUNCIL OF TEXAS (ERCOT) (V0167)",
+    "PUBLIC UTILITY COMMISSION (V0023)",
+    "WATER DEVELOPMENT BOARD, TEXAS (V2481)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB35",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/senate_bills/SB00001_SB00099/SB%2035.xml",
+   "last_update": "11/17/2026 2:00:29 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "sb-36": {
+   "number": "SB 36",
+   "slug": "sb-36",
+   "type": "Senate Bill",
+   "chamber": "Senate",
+   "caption": "Relating to the eligibility of data centers and large data center projects to participate in certain incentive programs offered by the state and local governments.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "Senate",
+    "code": "S001"
+   },
+   "authors": [
+    {
+     "name": "Zaffirini"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Received by the Secretary of the Senate",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S000"
+    },
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "City Government--General (I0060)",
+    "County Government--General (I0096)",
+    "Data Centers (IC4MU)",
+    "Electronic Information Systems (I0311)",
+    "Taxation--Property-Appraisals & Appraisal Districts (I0792)",
+    "Taxation--Sales (I0800)",
+    "REGIONAL DEVELOPMENT AGREEMENTS (S0087)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "adjacent",
+    "reasons": [
+     "data center"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB36",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/senate_bills/SB00001_SB00099/SB%2036.xml",
+   "last_update": "11/17/2026 2:00:29 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "sb-46": {
+   "number": "SB 46",
+   "slug": "sb-46",
+   "type": "Senate Bill",
+   "chamber": "Senate",
+   "caption": "Relating to required disclosures on certain political advertising that contains altered media; creating a criminal offense.",
+   "status": "Filed",
+   "status_date": "2026-11-09",
+   "last_action": {
+    "date": "2026-11-09",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "Senate",
+    "code": "S001"
+   },
+   "authors": [
+    {
+     "name": "Zaffirini"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-11-09",
+     "action": "Received by the Secretary of the Senate",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S000"
+    },
+    {
+     "date": "2026-11-09",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Crimes--Miscellaneous (I0200)",
+    "Elections--Campaign Financing (I0290)",
+    "Elections--Candidates (I0280)",
+    "Ethics (I0345)",
+    "ADVERTISING (S2680)",
+    "ETHICS COMMISSION, TEXAS (V9939)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence",
+     "altered media"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB46",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/senate_bills/SB00001_SB00099/SB%2046.xml",
+   "last_update": "11/10/2026 2:00:38 AM",
+   "fetched_at": "2026-12-01T02:39:21Z"
+  }
+ }
+}
