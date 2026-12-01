@@ -1,0 +1,123 @@
+name: AI bill tracker
+
+# Every AI bill filed for the Texas Legislature, read DAILY from the Legislature's own bulk FTP.
+#
+# WHY THE FTP AND NOT TEXAS LEGISLATURE ONLINE'S PAGES. TLO's bill pages, reports and search sit
+# behind its robots file and so behind this repository's crawl boundary
+# (scripts/shared/crawl_boundary.py). The Legislature publishes the same bill histories for
+# download at ftp.legis.state.tx.us, which its own FAQ names as the place to download bills. It
+# needs no account and no key. Every bill page links to the bill's TLO page for readers.
+#
+# A FILE IS READ ONLY WHEN IT CHANGED. The collector lists each folder and keeps every file's
+# listing line in ledger/bills/index.json, so the first run reads the whole session once and a
+# normal day reads only the bills that moved.
+#
+# ITS OWN WORKFLOW, for the reason datacenters.yml gives: an FTP outage must never be able to
+# cost an ERCOT reading.
+
+on:
+  schedule:
+    - cron: "30 12 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/bills/**"
+      - ".github/workflows/bills.yml"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: bills
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - run: python -m pip install --quiet --no-deps --requirement requirements.txt
+
+      # Hermetic, no network. A classifier or reader whose own checks are broken has no
+      # business writing the record, so this gates the fetch rather than reporting after it.
+      - name: Prove the classifier and the reader can go red
+        run: |
+          python3 scripts/bills/ai_classify.py --self-test
+          python3 scripts/bills/tlo_collect.py --self-test
+
+      # Exit 2 is "nothing written": the FTP refused, the session folder is not there yet, or a
+      # file had a shape the reader does not know. Only a crash fails the job.
+      - name: Read the session from the Legislature's FTP
+        id: read
+        timeout-minutes: 60
+        run: |
+          python3 scripts/bills/tlo_collect.py --collect || rc=$?
+          if [ "${rc:-0}" = 2 ]; then
+            echo "::warning::no bill reading today (FTP refused, folder missing or a shape change); nothing written"
+            echo "skip=1" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          exit "${rc:-0}"
+
+      - name: Rebuild the published site
+        id: rebuild
+        if: steps.read.outputs.skip != '1'
+        continue-on-error: true
+        run: python3 scripts/site/site_build.py --out docs --today "$(date -u +%F)"
+
+      - name: Commit the reading
+        if: steps.read.outputs.skip != '1'
+        run: |
+          git config user.name  "texas-ai-docket-bot"
+          git config user.email "bot@texasaidocket.com"
+          git add ledger/bills docs || true
+          git diff --cached --quiet && echo "nothing new" && exit 0
+          # The ownership gate a pull request would run, run here because there is no pull
+          # request. This actor owns the bills ledger and may rebuild docs, and nothing else.
+          python3 scripts/shared/ownership_check.py --actor gridwatch --staged
+          git commit -m "bills: Legislature FTP reading"
+          AHEAD=$(git rev-list --count origin/main..HEAD)
+          if [ "$AHEAD" != "1" ]; then
+            echo "::error::this job is ${AHEAD} commits ahead of main; refusing to push"
+            exit 1
+          fi
+
+          for delay in 2 4 8 16 0; do
+            git fetch --quiet origin main || true
+            if git rebase --quiet origin/main; then
+              if git push origin HEAD:main; then
+                echo "pushed"; echo "pushed=1" >> "$GITHUB_ENV"; exit 0
+              fi
+              echo "push rejected"
+            else
+              git rebase --abort || true
+              echo "::warning::rebase onto main conflicted; refusing to overwrite trunk"
+            fi
+            [ "$delay" = 0 ] && break
+            echo "retrying in ${delay}s"; sleep "$delay"
+          done
+          echo "::error::could not push the bills reading; rerun once main is settled"
+          exit 1
+
+      - name: Run full guards for the new main
+        if: env.pushed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run guards.yml --ref main
+
+      - name: Say so when the rebuild failed
+        if: steps.rebuild.outcome == 'failure'
+        run: |
+          echo "::error::the reading landed and the site rebuild did not, so docs/ is now \
+          older than the ledger and site_fresh_check will go red on the next pull request."

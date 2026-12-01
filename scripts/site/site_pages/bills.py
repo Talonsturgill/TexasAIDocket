@@ -1,0 +1,210 @@
+"""The Texas AI bill tracker: one index and one page per bill, from `ledger/bills/tx.json`.
+
+WHAT THIS PUBLISHES AND WHAT IT DOES NOT. The ledger is the Legislature's own bill history files,
+read daily from its bulk FTP by `scripts/bills/tlo_collect.py`. Every fact on these pages is a field
+in that ledger, and the
+caption and every history line are the Legislature's own words, set in `<blockquote>` and `<cite>`
+because a quotation is never rewritten to house style. A plain-English summary appears only when
+`ledger/bills/summaries.json` holds one for that bill, written from the bill's text by the daily
+routine. Nothing here estimates whether a bill will pass.
+
+NO LEDGER, NO PAGES. Until the first read lands there is nothing true to say about any bill, so the
+build writes nothing at all rather than an empty tracker.
+
+EVERY NUMERAL IS AUTHORISED BY THE CALL THAT RENDERED IT. `Nums` collects the exact strings this
+module prints, and the build hands that set to the numeral gate with the page.
+"""
+from __future__ import annotations
+
+import datetime as _dt
+import json
+from pathlib import Path
+
+from site_context import SITE_NAME, e, ordinal, page
+
+__all__ = ["bills_index_page", "bill_page", "bills_ledger", "bills_summaries"]
+
+LEDGER = Path(__file__).resolve().parents[3] / "ledger" / "bills" / "tx.json"
+SUMMARIES = LEDGER.parent / "summaries.json"
+
+TIERS = (("core", "Artificial intelligence"),
+         ("synthetic_media", "Deepfakes and synthetic media"),
+         ("adjacent", "Data centers, biometrics and autonomous vehicles"))
+REASON_WORDS = {"artificial intelligence": "artificial intelligence",
+                "machine learning": "machine learning", "generative system": "a generative system",
+                "large language model": "a large language model", "neural network": "a neural network",
+                "chatbot": "chatbots", "algorithm": "an algorithm",
+                "automated decision": "automated decisions", "high-risk system": "a high-risk system",
+                "deepfake": "deepfakes", "synthetic media": "synthetic media",
+                "digital replica": "digital replicas",
+                "artificially generated media": "artificially generated or altered media",
+                "altered media": "altered media", "data center": "data centers",
+                "facial recognition": "facial recognition", "biometric identifier": "biometric identifiers",
+                "autonomous vehicle": "autonomous vehicles", "autonomous system": "autonomous systems"}
+
+
+class Nums:
+    """Format and authorise in one call, so a printed figure and an allowed one can't differ."""
+
+    def __init__(self) -> None:
+        self.allowed: set[str] = set()
+
+    def n(self, v) -> str:
+        s = f"{int(v):,}"
+        self.allowed.add(s)
+        return s
+
+    def date(self, iso: str) -> str:
+        if not iso:
+            return ""
+        d = _dt.date.fromisoformat(str(iso)[:10])
+        s = f"{ordinal(d)}, {d.year}"
+        self.allowed.add(s)
+        return s
+
+    def text(self, s: str) -> str:
+        """A string the record supplied whole, like a bill number or a room."""
+        s = str(s or "")
+        if s:
+            self.allowed.add(s)
+        return s
+
+    def time(self, hhmm: str) -> str:
+        try:
+            t = _dt.time.fromisoformat(str(hhmm)[:5])
+        except ValueError:
+            return ""
+        s = t.strftime("%I:%M %p").lstrip("0")
+        self.allowed.add(s)
+        return s
+
+
+def bills_ledger() -> dict | None:
+    try:
+        doc = json.loads(LEDGER.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return doc if doc.get("bills") else None
+
+
+def bills_summaries() -> dict:
+    try:
+        return json.loads(SUMMARIES.read_text(encoding="utf-8")).get("bills") or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def next_hearing(b: dict, today: str) -> dict | None:
+    return next((h for h in b.get("hearings") or [] if h.get("date", "") >= today), None)
+
+
+def _people(ps: list) -> str:
+    return ", ".join(e(p["name"]) + (f" ({e(p['party'])})" if p.get("party") else "") for p in ps)
+
+
+def _why(b: dict) -> str:
+    words = [REASON_WORDS.get(r, r) for r in (b.get("classification") or {}).get("reasons") or []]
+    if not words:
+        return ""
+    said = words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]
+    return f"It is on this list because its caption or subject list names {e(said)}."
+
+
+def _session_label(doc: dict) -> str:
+    name = (doc.get("session") or {}).get("name") or ""
+    return name.replace(" Regular Session", "") or "Texas Legislature"
+
+
+def bills_index_page(doc: dict, today: str) -> tuple[str, set]:
+    nums = Nums()
+    bills = sorted(doc["bills"].values(),
+                   key=lambda b: (b["number"].split()[0], int(b["number"].split()[1])))
+    leg = _session_label(doc)
+    nums.text(leg)
+    heard = [b for b in bills if next_hearing(b, today)]
+    read = nums.date((doc.get("read_at") or today)[:10])
+    sections = []
+    for key, label in TIERS:
+        rows = [b for b in bills if (b.get("classification") or {}).get("tier") == key]
+        if not rows:
+            continue
+        trs = []
+        for b in rows:
+            nh = next_hearing(b, today)
+            trs.append(
+                f'<tr><th scope="row"><a href="{e(b["slug"])}/">{e(nums.text(b["number"]))}</a></th>'
+                f'<td><cite>{e(b["caption"])}</cite></td>'
+                f'<td><cite>{e(b["status"])}</cite></td>'
+                f'<td>{e(nums.date((b.get("last_action") or {}).get("date") or b.get("status_date")))}</td>'
+                f'<td>{e(nums.date(nh["date"])) if nh else ""}</td></tr>')
+        sections.append(
+            f'<h2>{e(label)} <span class="meta">{nums.n(len(rows))}</span></h2>'
+            f'<table class="rtable" data-prose="data"><thead><tr><th scope="col">Bill</th>'
+            f'<th scope="col">Caption</th><th scope="col">Latest action</th>'
+            f'<th scope="col">Date</th><th scope="col">Next hearing</th></tr></thead>'
+            f'<tbody>{"".join(trs)}</tbody></table>')
+    body = f"""
+<h1>Texas AI bills</h1>
+<div class="prose">
+  <p>Every bill filed for the {e(leg)} whose caption or subject list names artificial intelligence, synthetic media or the systems built around them. The list counts {nums.n(len(bills))} bills, and {nums.n(len(heard))} have a hearing date in their history.</p>
+  <p>Every bill's caption, authors and actions are the Legislature's own, read {read} from the bill history files it publishes for download. Each bill links to its page at Texas Legislature Online.</p>
+</div>
+{"".join(sections)}
+"""
+    html = page(title=f"Texas AI bills · {SITE_NAME}",
+                desc=f"Every AI bill filed for the {leg}, with each bill's status, authors, history and next hearing.",
+                body=body, depth=1, active=None, today=today, canonical="bills/")
+    return html, nums.allowed
+
+
+def bill_page(b: dict, doc: dict, today: str, summary: dict | None = None) -> tuple[str, set]:
+    nums = Nums()
+    leg = nums.text(_session_label(doc))
+    number = nums.text(b["number"])
+    nh = next_hearing(b, today)
+    last = b.get("last_action") or {}
+    facts = []
+    if b.get("authors"):
+        facts.append(("Filed by", _people(b["authors"])))
+    if b.get("coauthors"):
+        facts.append(("Coauthors", _people(b["coauthors"])))
+    if b.get("sponsors"):
+        facts.append(("Senate sponsors", _people(b["sponsors"])))
+    if b.get("committee"):
+        facts.append(("Committee", e(b["committee"])))
+    if nh:
+        where = " ".join(x for x in (nums.time(nh.get("time")), nums.text(nh.get("location"))) if x)
+        facts.append(("Next hearing", e(nums.date(nh["date"])) + (f" at {e(where)}" if where else "")))
+    if last:
+        facts.append(("Latest action", f'{e(nums.date(last["date"]))} <cite>{e(last["action"])}</cite>'))
+    dl = "".join(f'<div class="drow"><dt>{k}</dt><dd>{v}</dd></div>' for k, v in facts)
+    hist = "".join(f'<tr><td>{e(nums.date(h["date"]))}</td><td><cite>{e(h["action"])}</cite></td></tr>'
+                   for h in reversed(b.get("history") or []))
+    plain = ""
+    if summary and summary.get("text"):
+        plain = (f'<h2>What it would do</h2><div class="prose"><p>{e(summary["text"])}</p>'
+                 f'<p class="meta" data-prose="data">Written from the bill text as filed {e(nums.date(summary.get("from_text_dated")))}</p></div>')
+    read = nums.date((b.get("fetched_at") or today)[:10])
+    body = f"""
+<p class="meta" data-prose="data"><a href="../">Texas AI bills</a> · {e(leg)}</p>
+<h1>{e(number)}</h1>
+<blockquote>{e(b["caption"])}</blockquote>
+<p class="meta" data-prose="data">The bill's caption, in the Legislature's words</p>
+{plain}
+<dl class="dfacts" data-prose="data">{dl}</dl>
+<div class="prose"><p>{_why(b)}</p></div>
+{f'<h2>History</h2><table class="rtable" data-prose="data"><thead><tr><th scope="col">Date</th><th scope="col">Action</th></tr></thead><tbody>{hist}</tbody></table>' if hist else ""}
+<h2>Sources</h2>
+<div class="prose">
+  <p>The official record for {e(number)} is its <a href="{e(b["official_url"])}">page at Texas Legislature Online</a>.</p>
+  <p>The details above are copied from the bill's history file on the Legislature's download server, read {read}.</p>
+</div>
+"""
+    cap = b["caption"]
+    desc = f"{number}, {leg}. {cap}"
+    if len(desc) > 155:
+        desc = desc[:152].rsplit(" ", 1)[0] + "..."
+    html = page(title=f"{number} · Texas AI bills · {SITE_NAME}", desc=desc, body=body, depth=2,
+                active=None, today=today, canonical=f"bills/{b['slug']}/")
+    return html, nums.allowed
+

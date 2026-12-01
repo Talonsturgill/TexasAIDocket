@@ -2,7 +2,7 @@
  "_spec": 1,
  "source": "waterdatafortexas.org recent-conditions.json, archived under ledger/gridwatch/raw by waterwatch_collect",
  "note": "Gauge positions, which do not change. Storage and capacity are not here: those move daily and live in ledger/gridwatch/water.jsonl. Built by scripts/shared/reservoirs.py, never hand-edited.",
- "count": 123,
+ "count": 124,
  "reservoirs": {
   "Abilene": {
    "name": "Lake Abilene",
@@ -230,6 +230,12 @@
    "name": "Lake Cypress Springs",
    "lon": -95.15889,
    "lat": 33.06611,
+   "texas": true
+  },
+  "Diversion": {
+   "name": "Lake Diversion",
+   "lon": -98.95692,
+   "lat": 33.80259,
    "texas": true
   },
   "EVSpence": {
