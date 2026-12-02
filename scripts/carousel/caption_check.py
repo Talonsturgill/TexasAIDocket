@@ -134,6 +134,10 @@ BRITISH = {
 }
 BRITISH_RX = re.compile(r"\b(" + "|".join(sorted(BRITISH, key=len, reverse=True)) + r")\b",
                         re.IGNORECASE)
+# A TEXAS PLACE NAME IS NOT A SPELLING CHOICE. Sulphur Springs is the Hopkins County seat and the
+# Sulphur River runs through Northeast Texas. Rewriting either to "sulfur" would misname a real
+# place, so these exact proper nouns are blanked before the spelling check and nothing else is.
+BRITISH_PLACE_NAMES = re.compile(r"\bSulphur (?:Springs|River|Bluff)\b")
 OPENER = re.compile(r"(?:^|(?<=[.!?])\s+|\n)\s*(And|But)\b")
 # AN AGENDA ITEM NUMBER IS NOT FIRST PERSON. A period is a word boundary, so `\bI\b` matched
 # the I in "No action taken due to I.3 failed", which is Brazoria County's own minute line and
@@ -651,7 +655,7 @@ def check(text: str) -> list[str]:
 
     for m in set(CANNOT.findall(prose)):
         problems.append(f'"{m}": never "cannot", always "can\'t"')
-    for m in {x.lower() for x in BRITISH_RX.findall(prose)}:
+    for m in {x.lower() for x in BRITISH_RX.findall(BRITISH_PLACE_NAMES.sub(" ", prose))}:
         problems.append(f'"{m}" is British spelling: write "{BRITISH[m]}". This site is '
                         f"published in Texas")
     for m in set(OPENER.findall(prose)):
@@ -934,6 +938,10 @@ def self_test() -> int:
     ok("...and names the American form",
        catches("Three data centres were approved.", 'write "centers"'))
     ok("...and it is caught capitalised", catches("Centre Street rules apply.", "British"))
+    ok("a Texas town named Sulphur Springs passes",
+       not catches("The Sulphur Springs City Council voted 5 to 2.", "British"))
+    ok("...but sulphur as a word still fails",
+       catches("The plant emits sulphur dioxide.", "British spelling"))
     for fine in ("Three data centers were approved.", "The enterprise franchise will advertise.",
                  "The program comprises a license and a practice.",
                  "It will analyze the fiber optic route."):
