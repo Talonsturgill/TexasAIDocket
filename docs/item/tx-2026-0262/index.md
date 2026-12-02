@@ -9,7 +9,7 @@ ERCOT asked data center developers in a September 14th, 2026 survey about their 
 - Public access: Write to the decider
 - Take part: https://www.ercot.com/services/comm/mkt_notices/M-B112026-01
 
-- Last checked: 2026-11-30
+- Last checked: 2026-12-02
 
 ## Dates
 
@@ -25,6 +25,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-27 · ERCOT still says a data center's water and noise answers go public only if its developer opts in, and the December 4th date stands.
 - 2026-11-29 · The grid operator's opt in deadline for publishing a data center's water and noise answers still stands.
 - 2026-11-30 · ERCOT's approach still leaves a data center's water and noise answers private unless the developer opts in. The question remains open before the grid operator.
+- 2026-12-02 · ERCOT's opt-in rule for publishing a data center's water and noise answers still reads as cited, with the December 4th deadline standing.
 
 ## Evidence
 

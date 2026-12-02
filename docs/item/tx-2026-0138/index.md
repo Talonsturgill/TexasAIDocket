@@ -11,7 +11,7 @@ The Lubbock City Council held a public hearing on September 8th, 2026 on a citiz
 - Public access: Public meeting
 - Take part: https://www.mylubbock.us/AgendaCenter
 
-- Last checked: 2026-11-27
+- Last checked: 2026-12-02
 
 ## Dates
 
@@ -51,6 +51,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-08 · Lubbock's procedure toward a temporary data center moratorium still reads as the city set it out, with no final vote posted.
 - 2026-11-14 · Lubbock's procedure toward a temporary data center moratorium stays as last read. The city's pages still refuse every reader.
 - 2026-11-27 · The public radio account of Lubbock starting a data center moratorium still stands. The city's page and one television account are closed to rereading.
+- 2026-12-02 · Lubbock's moratorium procedure still reads as reported, with no final council vote found. Some published accounts stay closed to rereading, so what they reported stands on its earlier reading.
 
 ## Evidence
 

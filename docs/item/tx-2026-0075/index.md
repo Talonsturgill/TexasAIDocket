@@ -12,7 +12,7 @@ The Pflugerville City Council approved on second reading on August 11th, 2026 an
 - Comment closes: 2026-11-03
 - Take part: https://legistar1.granicus.com/Pflugerville/attachments/1d648f39-3bbb-4159-a4a7-a3c19b80bfcd.pdf
 
-- Last checked: 2026-11-27
+- Last checked: 2026-12-02
 
 ## Dates
 
@@ -61,6 +61,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-17 · The council's voting history and the news account of the charter election still read as quoted. The city's attached ordinance text could not be checked again, so it rests on the earlier reading.
 - 2026-11-21 · Pflugerville's order calling the charter election still reads as passed in the city's own legislative history.
 - 2026-11-27 · Pflugerville's charter amendment election still reads as ordered, in the city's own agenda record and in the local account. Two council pages are closed to rereading.
+- 2026-12-02 · Pflugerville's charter amendment on AI still stands as ordered. The comment window closed on November 3rd. Some published accounts stay closed to rereading, so what they reported stands on its earlier reading.
 
 ## Evidence
 

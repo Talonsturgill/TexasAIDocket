@@ -78,7 +78,7 @@ Gate repairs made during the art: frame 2 loaded geodata with `fetch()` at rende
 | claims         | PASS   | 50 verified claim(s) |
 | render         | PASS   | 9 slide(s) |
 | qa             | WARN   | 0 fail(s), 4 warn(s) |
-| aggregates     | STALE  | aggregate_report.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
+| aggregates     | PASS   | 4 declaration(s), 4 numeric phrase(s) in the render, all re-derived |
 | assembly       | PASS   | 9 slide(s), 23.41 MB, vector |
 | score          | WARN   | 7.414 at the round cap after 3 round(s), the finished deck ships; 8.0 top rung, shortfall named |
 | labels         | PASS   | 78 claim id(s) checked, every label beside one traces to the shape its claim proves |
@@ -93,3 +93,17 @@ Gate repairs made during the art: frame 2 loaded geodata with `fetch()` at rende
 | numerals       | PASS   | 30 numeral(s) over 9 frame(s), every one reachable |
 | completion     | PASS   | the deck shipped |
 <!-- gate-status:end -->
+
+## Art preflight and the panel
+
+The art director reviewed frames 1, 4 and 9 four times before accepting. Frame 9's lectern veneer was re-projected at the dais panels' texel density and accepted on the second pass. Frame 1's gold crowns failed two material passes (a brushed shader, then the restored accent hue), so the representation changed: each crown is now stacked anodised segments, one per metre or $10 million, with recessed joints, and the footings carry a feathered clay splash band. Accepted on the fourth pass. After panel round 1, frame 4's story pole was capped with the tall pier's own coping and re-reviewed and accepted.
+
+Panel, three judges a round, medians from `score.json`:
+
+- Round 1, 7.17. One hard fail, integrity: slide 6's dek said "From 2042" the levy is $35,000,215 with and without the limitation, which c47 to c50 refute for 2043 to 2046, and c20's text carried a range its quote does not. Repaired to "In 2042" and c20 scoped to the single year. Copy scoped to the plant's own levy on slide 3 and in the caption. Slide 3 recomposed so the whole sawn bar sits in frame (all three judges). Slide 5's key lowered to a raking angle.
+- Round 2, 7.452. One hard fail, integrity: slide 8's rewrite "TSMC's only signed land agreement is with a broker" was an unscoped universal, and "only" came from c27's paraphrase rather than its quote. Repaired to "For this site TSMC's signed agreement is with a land broker", c27 rescoped to this application in the claims file and in the record (tx-2026-0261-c16), and the caption scoped the same way. Slide 6's washes narrowed.
+- Round 3, the cap, 7.414. No hard fails. The deck ships at the cap 0.586 under the 8.0 top rung. The craft floor stood down at the cap with the art median at 7.3.
+
+Named and not repaired, for the next run: slide 9 still reads as a courtroom dais to two judges, slide 5 still reads as a chart plate, slides 6 and 8 seat type on visible washes, slide 7's lower third is flagged dead by machine QA, and the deck gives no time, place or comment route for the December 10th meeting because the district's own notice (csisd.org) returned 403.
+
+The same hard-fail shape appeared twice: a claim's TEXT asserted more than its QUOTE (c20's range, c27's "only"), and the copy inherited the paraphrase. `claims_check` passed both because it checks the quote against the source, not the text against the quote.
