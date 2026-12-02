@@ -320,8 +320,11 @@ def _search_key(b: dict) -> str:
 
 
 def _bills_filter() -> str:
-    """Progressive search for the tracker. The box stays hidden until this runs, so with script
-    off the reader still gets every table whole and no dead control."""
+    """Search, topic chips and sort for the tracker. The finder stays hidden until this runs,
+    so with script off the reader still gets every card and no dead control.
+
+    The search and topic live in the address as `?q=` and `?topic=`, so a filtered list can be
+    shared or bookmarked and comes back the way it was left."""
     return """<script>
 (function () {
   var tools = document.getElementById('btools');
@@ -329,32 +332,85 @@ def _bills_filter() -> str:
   var clear = document.getElementById('bclear');
   var count = document.getElementById('bcount');
   var empty = document.getElementById('bempty');
-  if (!tools || !search || !clear || !count || !empty) return;
+  var sort = document.getElementById('bsortsel');
+  if (!tools || !search || !clear || !count || !empty || !sort) return;
   var groups = [].slice.call(document.querySelectorAll('[data-bill-group]'));
+  var chips = [].slice.call(tools.querySelectorAll('[data-topic]'));
+  var topic = '';
   function fold(s) {
     return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase();
+  }
+  function remember() {
+    try {
+      var u = new URL(location.href);
+      if (search.value.trim()) u.searchParams.set('q', search.value.trim()); else u.searchParams.delete('q');
+      if (topic) u.searchParams.set('topic', topic); else u.searchParams.delete('topic');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (err) { /* an address that cannot be rewritten just is not remembered */ }
+  }
+  function order() {
+    var by = sort.value;
+    groups.forEach(function (g) {
+      var list = g.querySelector('.blist');
+      if (!list) return;
+      var cards = [].slice.call(list.children);
+      cards.sort(function (a, b) {
+        if (by === 'last') {
+          var d = (b.getAttribute('data-last') || '').localeCompare(a.getAttribute('data-last') || '');
+          if (d) return d;
+        }
+        return Number(a.getAttribute('data-n')) - Number(b.getAttribute('data-n'));
+      });
+      cards.forEach(function (c) { list.appendChild(c); });
+    });
   }
   function apply() {
     var words = fold(search.value).trim().split(/\\s+/).filter(Boolean);
     var shown = 0;
     groups.forEach(function (g) {
       var inGroup = 0;
-      [].slice.call(g.querySelectorAll('tbody tr')).forEach(function (row) {
-        var key = row.getAttribute('data-bill-search') || '';
-        var match = words.every(function (w) { return key.indexOf(w) !== -1; });
-        row.hidden = !match;
+      var inTopic = !topic || g.getAttribute('data-bill-group') === topic;
+      [].slice.call(g.querySelectorAll('[data-bill]')).forEach(function (card) {
+        var key = card.getAttribute('data-bill-search') || '';
+        var match = inTopic && words.every(function (w) { return key.indexOf(w) !== -1; });
+        card.hidden = !match;
         if (match) inGroup++;
       });
       g.hidden = inGroup === 0;
       shown += inGroup;
     });
+    chips.forEach(function (c) {
+      c.setAttribute('aria-pressed', String(c.getAttribute('data-topic') === topic));
+    });
     count.textContent = String(shown);
     empty.hidden = shown !== 0;
-    clear.disabled = !words.length;
+    clear.hidden = !words.length && !topic;
+    remember();
+  }
+  function stick() {
+    var head = document.querySelector('.masthead');
+    var top = 0;
+    if (head && getComputedStyle(head).position === 'sticky') top = head.getBoundingClientRect().height;
+    tools.style.top = top + 'px';
+    tools.classList.toggle('stuck', tools.getBoundingClientRect().top <= top + 1 && window.scrollY > 0);
   }
   search.addEventListener('input', apply);
-  clear.addEventListener('click', function () { search.value = ''; apply(); search.focus(); });
+  search.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') search.blur(); });
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () { topic = c.getAttribute('data-topic') || ''; apply(); });
+  });
+  sort.addEventListener('change', order);
+  clear.addEventListener('click', function () { search.value = ''; topic = ''; apply(); search.focus(); });
+  window.addEventListener('resize', stick);
+  window.addEventListener('scroll', stick, { passive: true });
+  try {
+    var q = new URL(location.href).searchParams;
+    search.value = q.get('q') || '';
+    var t = q.get('topic') || '';
+    if (chips.some(function (c) { return c.getAttribute('data-topic') === t; })) topic = t;
+  } catch (err) { /* no saved state */ }
   tools.classList.add('live');
+  stick();
   apply();
 })();
 </script>"""
@@ -418,55 +474,154 @@ def _bill_ld(b: dict, leg: str) -> list:
                                                   (b["number"], f"bills/{b['slug']}/")])]
 
 
+TIER_SHORT = {"core": "AI", "synthetic_media": "Deepfakes", "adjacent": "Data centers and more"}
+
+
+def _person(p: dict) -> str:
+    """"Doe, Jane" as a reader says it, "Jane Doe"."""
+    n = (p.get("name") or "") if isinstance(p, dict) else str(p or "")
+    return " ".join(reversed(n.split(", ", 1))) if ", " in n else n
+
+
+def _short_when(nums: Nums, iso: str) -> str:
+    """A card's date as a compact `<time>` chip, "Nov 9". The house style check exempts a chip
+    that renders its own datetime, and this form is one it lists."""
+    if not iso:
+        return ""
+    d = _dt.date.fromisoformat(str(iso)[:10])
+    s = f"{d:%b} {d.day}"
+    nums.allowed.add(s)
+    return f'<time datetime="{e(d.isoformat())}">{e(s)}</time>'
+
+
+def _plain_title(summary: dict | None, nums: Nums) -> str:
+    """The opening of a bill's plain-English summary, as the card's headline.
+
+    The summary opens "This bill would ...", so the card keeps the words after that and
+    capitalises the first one. Every figure in it was traced to the bill text by
+    `summaries.py --check`, so the page authorises exactly those."""
+    text = (summary or {}).get("text") or ""
+    parts = re.split(r"(?<=[a-z0-9\)])\.\s", text.strip(), maxsplit=2)
+    first = parts[0].rstrip(".")
+    for lead in ("This bill would ", "The bill would ", "This bill "):
+        if first.startswith(lead):
+            first = first[len(lead):]
+            break
+    # A short opener only sets the scene ("This bill would cover any retailer doing business in
+    # Texas."), so the second sentence comes with it and the card says what the bill does.
+    if first and len(first) < 95 and len(parts) > 1:
+        first = f"{first}. {parts[1].rstrip('.')}"
+    if not first:
+        return ""
+    for fig in _NUMERAL.findall(first):
+        nums.text(fig)
+    return first[0].upper() + first[1:] + "."
+
+
+def _card(b: dict, summary: dict | None, today: str, nums: Nums) -> str:
+    title = _plain_title(summary, nums)
+    authors = [a for a in b.get("authors") or [] if isinstance(a, dict) and a.get("name")]
+    who = ""
+    if authors:
+        who = e(_person(authors[0]))
+        if len(authors) > 1:
+            more = len(authors) - 1
+            who += f" and {nums.n(more)} {'other' if more == 1 else 'others'}"
+    last = (b.get("last_action") or {}).get("date") or b.get("status_date") or ""
+    nh = next_hearing(b, today)
+    meta = [f'<span class="bwho">{who}</span>' if who else "",
+            f'<span>{e(b.get("chamber") or "")}</span>' if b.get("chamber") else "",
+            _short_when(nums, last),
+            f'<span class="bhear">Hearing {_short_when(nums, nh["date"])}</span>' if nh else ""]
+    number = nums.text(b["number"])
+    num_key = int(b["number"].split()[1])
+    sort_num = (0 if b["number"].startswith("H") else 100000) + num_key
+    key = _search_key(b) + " | " + _fold(" ".join(x for x in (title, b.get("chamber") or "") if x))
+    tier = (b.get("classification") or {}).get("tier") or ""
+    return (f'<li class="bcard" data-bill data-bill-search="{e(key)}" data-tier="{e(tier)}" '
+            f'data-n="{sort_num}" data-last="{e(str(last)[:10])}">'
+            f'<div class="btop"><h3><a href="{e(b["slug"])}/">{e(number)}</a></h3>'
+            f'<span class="bstage"><cite>{e(b.get("status") or "")}</cite></span></div>'
+            + (f'<p class="btitle">{e(title)}</p>' if title else "")
+            + f'<p class="bcap"><cite>{e(b["caption"])}</cite></p>'
+            f'<p class="bmeta" data-prose="data">{"".join(m for m in meta if m)}</p></li>')
+
+
+_SEARCH_ICON = ('<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" '
+                'cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 '
+                '4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>')
+
+
 def bills_index_page(doc: dict, today: str) -> tuple[str, set]:
     nums = Nums()
+    summaries = bills_summaries()
     bills = sorted(doc["bills"].values(),
                    key=lambda b: (b["number"].split()[0], int(b["number"].split()[1])))
     leg = _session_label(doc)
     nums.text(leg)
     heard = [b for b in bills if next_hearing(b, today)]
     read = nums.date((doc.get("read_at") or today)[:10])
-    sections = []
+    house = sum(1 for b in bills if b.get("chamber") == "House")
+    senate = sum(1 for b in bills if b.get("chamber") == "Senate")
+    sections, chips = [], []
     for key, label in TIERS:
         rows = [b for b in bills if (b.get("classification") or {}).get("tier") == key]
         if not rows:
             continue
-        trs = []
-        for b in rows:
-            nh = next_hearing(b, today)
-            trs.append(
-                f'<tr data-bill-search="{e(_search_key(b))}"><th scope="row"><a href="{e(b["slug"])}/">{e(nums.text(b["number"]))}</a></th>'
-                f'<td><cite>{e(b["caption"])}</cite></td>'
-                f'<td><cite>{e(b["status"])}</cite></td>'
-                f'<td>{nums.when((b.get("last_action") or {}).get("date") or b.get("status_date"))}</td>'
-                f'<td>{nums.when(nh["date"]) if nh else ""}</td></tr>')
+        cards = "".join(_card(b, summaries.get(b["slug"]), today, nums) for b in rows)
+        count = nums.n(len(rows))
         sections.append(
-            f'<section data-bill-group>'
-            f'<h2>{e(label)} <span class="meta">{nums.n(len(rows))}</span></h2>'
-            f'<table class="rtable" data-prose="data"><thead><tr><th scope="col">Bill</th>'
-            f'<th scope="col">Caption</th><th scope="col">Latest action</th>'
-            f'<th scope="col">Date</th><th scope="col">Next hearing</th></tr></thead>'
-            f'<tbody>{"".join(trs)}</tbody></table></section>')
+            f'<section class="bgroup" data-bill-group="{e(key)}" aria-labelledby="g-{e(key)}">'
+            f'<h2 id="g-{e(key)}">{e(label)} <span class="bn">{count}</span></h2>'
+            f'<ul class="blist" role="list">{cards}</ul></section>')
+        chips.append(f'<button class="bchip" type="button" data-topic="{e(key)}" aria-pressed="false">'
+                     f'{e(TIER_SHORT.get(key, label))} <span>{count}</span></button>')
+    total = nums.n(len(bills))
+    opens = ""
+    mod, _rec = _odds()
+    if mod is not None:
+        tag = (doc.get("session") or {}).get("tag") or "90R"
+        try:
+            opens = nums.date(mod.session_start(tag).isoformat())
+        except Exception:  # noqa: BLE001  a missing date drops a tile, never the page
+            opens = ""
+    tiles = [("Bills", total), ("House", nums.n(house)), ("Senate", nums.n(senate))]
+    stats = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in tiles)
+    if opens:
+        stats += f'<div class="bwide"><dt>Session opens</dt><dd class="bsmall">{e(opens)}</dd></div>'
     body = f"""
+<header class="bhero">
 <h1>Texas AI bills</h1>
+<p class="blede">Every AI bill filed for the {e(leg)}, in plain English. Open any bill for its history, its authors and its odds from past sessions.</p>
+<dl class="bstats" data-prose="data">{stats}</dl>
+</header>
+<div class="btools" id="btools" role="search">
+  <label class="bfind" for="bsearch"><span class="vh">Find a bill</span>{_SEARCH_ICON}
+    <input id="bsearch" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search by bill, topic or author"></label>
+  <div class="brow">
+    <button class="bchip" type="button" data-topic="" aria-pressed="true">All <span>{total}</span></button>
+    {"".join(chips)}
+    <label class="bsort" for="bsortsel">Sort
+      <select id="bsortsel"><option value="n">Bill number</option><option value="last">Latest action</option></select></label>
+  </div>
+  <p class="bcount" aria-live="polite"><span><strong class="num" id="bcount">{total}</strong> shown</span>
+    <button class="bclear" id="bclear" type="button" hidden>Clear</button></p>
+</div>
+<p class="bempty" id="bempty" hidden>No bill matches that search.</p>
+{"".join(sections)}
+<section class="babout" aria-labelledby="g-about">
+<h2 id="g-about">How this list is made</h2>
 <div class="prose">
-  <p>Every bill filed for the {e(leg)} whose caption or subject list names artificial intelligence, synthetic media or the systems built around them. The list counts {nums.n(len(bills))} bills, and {nums.n(len(heard))} have a hearing date in their history.</p>
+  <p>Every bill filed for the {e(leg)} whose caption or subject list names artificial intelligence, synthetic media or the systems built around them. The list counts {total} bills, and {nums.n(len(heard))} have a hearing date in their history.</p>
   <p>Every bill's caption, authors and actions are the Legislature's own, read {read} from the bill history files it publishes for download. Each bill links to its page at Texas Legislature Online.</p>
   <p>Each bill page also gives its odds from past sessions. They count how often bills at the same point became law. <a href="odds/">How the odds are worked out</a></p>
 </div>
-<div class="rtools" id="btools" role="search">
-  <label class="rfind" for="bsearch"><span>Find a bill</span>
-    <input id="bsearch" type="search" autocomplete="off" placeholder="Bill number, caption or author"></label>
-  <p class="rresult" id="bresult" aria-live="polite"><strong class="num" id="bcount">{nums.n(len(bills))}</strong> shown</p>
-  <button class="rclear" id="bclear" type="button" disabled>Clear</button>
-</div>
-<p class="rempty" id="bempty" hidden>No bill matches that search.</p>
-{"".join(sections)}
+</section>
 {_bills_filter()}
 """
     html = page(title=f"Texas AI bills, {leg} · {SITE_NAME}",
                 desc=f"Every AI bill filed for the {leg}, with each bill's status, authors, history and next hearing.",
-                body=body, depth=1, active=None, today=today, canonical="bills/",
+                body=body, depth=1, active=None, today=today, canonical="bills/", extra_css="bills.css",
                 extra_ld=[schema.breadcrumbs(SCHEMA_CTX, [(SITE_NAME, ""), ("Texas AI bills", "bills/")]),
                           schema.collection_node(
                               SCHEMA_CTX, name=f"Texas AI bills, {leg}", path="bills/",
