@@ -1,0 +1,4510 @@
+{
+ "_spec": {
+  "version": 1,
+  "writer": "scripts/site/coverage.py",
+  "law": "Read from published stories and the two trackers only. Covered means a story already told the lead. A lead is one input among many for a story, never the only one."
+ },
+ "stories": [
+  {
+   "kind": "deck",
+   "id": "deck-2026-08-16",
+   "date": "2026-08-16",
+   "title": "Terafab, Grimes County",
+   "url": "https://texasaidocket.com/articles/2026-08-16/",
+   "entities": [
+    "Anderson-Shiro CISD",
+    "ERCOT",
+    "Grimes County",
+    "Iola ISD",
+    "Office of the Texas Governor",
+    "Public Utility Commission of Texas",
+    "SpaceX",
+    "TeraFab AI, LLC",
+    "Terafab"
+   ],
+   "counties": [
+    "Grimes"
+   ],
+   "agencyai_rows": [],
+   "bills": [
+    "SB 6"
+   ]
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-08-18",
+   "date": "2026-08-18",
+   "title": "Future 2, and the rule not yet written",
+   "url": "https://texasaidocket.com/articles/2026-08-18/",
+   "entities": [
+    "C. Martinez Elementary",
+    "Gregg Elementary",
+    "Harris County",
+    "Houston ISD School Board",
+    "Houston Independent School District",
+    "Katy Independent School District",
+    "Mike Miles",
+    "The Texan"
+   ],
+   "counties": [
+    "Harris"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-08-18-the-only-machine-you-can-check",
+   "date": "2026-08-18",
+   "title": "The only machine you can check",
+   "url": "https://texasaidocket.com/videos/#2026-08-18-the-only-machine-you-can-check",
+   "entities": [
+    "abilene",
+    "horizon",
+    "round rock",
+    "sabey",
+    "tacc",
+    "taylor",
+    "williamson"
+   ],
+   "counties": [
+    "Williamson"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-08-19",
+   "date": "2026-08-19",
+   "title": "Batch Zero, and the calendar with a hole in it",
+   "url": "https://texasaidocket.com/articles/2026-08-19/",
+   "entities": [
+    "Data Center Coalition",
+    "ERCOT",
+    "Greg Abbott",
+    "Office of the Texas Governor",
+    "Pablo Vegas",
+    "Public Utility Commission of Texas",
+    "Thomas Gleeson"
+   ],
+   "counties": [],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-08-20",
+   "date": "2026-08-20",
+   "title": "The ballot that decides nothing",
+   "url": "https://texasaidocket.com/articles/2026-08-20/",
+   "entities": [
+    "2026 Pflugerville Charter Review Commission",
+    "Flock Group, Inc.",
+    "Lago Vista",
+    "League City",
+    "League City City Council",
+    "League City Police Department",
+    "Nick Long",
+    "Pflugerville",
+    "Pflugerville City Council"
+   ],
+   "counties": [
+    "Galveston",
+    "Harris"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-08-21",
+   "date": "2026-08-21",
+   "title": "Texas authorized what was already driving",
+   "url": "https://texasaidocket.com/articles/2026-08-21/",
+   "entities": [
+    "Atlas Energy Solutions",
+    "Aurora Innovation",
+    "Kodiak",
+    "NHTSA",
+    "National Federation for the Blind of Texas",
+    "Raul Gallegos",
+    "Texas Department of Motor Vehicles",
+    "Texas Department of Public Safety",
+    "Texas Department of Transportation",
+    "Texas Senate Committee on Transportation",
+    "Waymo"
+   ],
+   "counties": [],
+   "agencyai_rows": [],
+   "bills": [
+    "SB 2807"
+   ]
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-08-22",
+   "date": "2026-08-22",
+   "title": "The rule never says data center.",
+   "url": "https://texasaidocket.com/articles/2026-08-22/",
+   "entities": [
+    "Blind Mice Labs",
+    "CyrusOne, LP",
+    "Data Center Coalition",
+    "Electric Reliability Council of Texas",
+    "EnerShield AI",
+    "Modern Tex Consulting LLC",
+    "Public Utility Commission of Texas",
+    "Texas A&M University Energy Institute"
+   ],
+   "counties": [],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-08-25",
+   "date": "2026-08-25",
+   "title": "Fifteen actions, and whether the instrument binds",
+   "url": "https://texasaidocket.com/articles/2026-08-25/",
+   "entities": [
+    "Archer County",
+    "Brazoria County",
+    "Compal USA Technology",
+    "Corpus Christi",
+    "El Paso",
+    "Fort Worth",
+    "Hays County",
+    "Hill County",
+    "Killeen",
+    "Laredo",
+    "Lubbock County",
+    "Old Ocean Datacenter LLC",
+    "San Angelo",
+    "San Marcos",
+    "Tom Green County",
+    "Wichita Falls",
+    "Williamson County"
+   ],
+   "counties": [
+    "Tarrant"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-08-26",
+   "date": "2026-08-26",
+   "title": "The billion buys no building. UT Dell Medical Center, Phase 1",
+   "url": "https://texasaidocket.com/articles/2026-08-26/",
+   "entities": [
+    "Dell Medical Center",
+    "MD Anderson",
+    "Qualified Health",
+    "UT Austin",
+    "UT System Board of Regents",
+    "UTMB Galveston"
+   ],
+   "counties": [
+    "Travis"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-08-27",
+   "date": "2026-08-27",
+   "title": "Two releases. Neither names a room.",
+   "url": "https://texasaidocket.com/articles/2026-08-27/",
+   "entities": [
+    "Amazon.com, Inc.",
+    "Archer County",
+    "Brazoria County",
+    "Brazos County",
+    "City of Austin",
+    "City of Denton",
+    "City of Taylor",
+    "Greg Abbott",
+    "Kirk Watson",
+    "Office of the Texas Governor",
+    "Public Utility Commission of Texas",
+    "Senate Committee on Water, Agriculture and Rural Affairs",
+    "Travis County"
+   ],
+   "counties": [
+    "Travis"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-08-28",
+   "date": "2026-08-28",
+   "title": "The order stands and the question underneath it is open, Docket 59220",
+   "url": "https://texasaidocket.com/articles/2026-08-28/",
+   "entities": [
+    "Armstrong County",
+    "Crusoe Energy Systems LLC",
+    "Electric Reliability Council of Texas",
+    "Ensign Infrastructure LLC",
+    "FGE Goodnight I, LLC",
+    "GOODNIT1",
+    "Golden Spread Electric Cooperative",
+    "Greenbelt Electric Cooperative",
+    "Public Utility Commission of Texas"
+   ],
+   "counties": [
+    "Armstrong"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-08-28-the-grade-the-machine-had-to-clear",
+   "date": "2026-08-28",
+   "title": "The grade the machine had to clear",
+   "url": "https://texasaidocket.com/videos/#2026-08-28-the-grade-the-machine-had-to-clear",
+   "entities": [
+    "dallas fed",
+    "exxon",
+    "helmerich and payne",
+    "midland",
+    "permian basin"
+   ],
+   "counties": [
+    "Midland"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-08-29",
+   "date": "2026-08-29",
+   "title": "The rooms are named and the consent procedure is not, NSF award 2535195",
+   "url": "https://texasaidocket.com/articles/2026-08-29/",
+   "entities": [
+    "Austin",
+    "Good Systems",
+    "Human Environment with Robots (HERO) Facility Network",
+    "Indiana University Bloomington",
+    "Joydeep Biswas",
+    "Massachusetts Institute of Technology",
+    "National Science Foundation",
+    "Travis County",
+    "Tufts University",
+    "University of Texas at Austin",
+    "University of Utah",
+    "Yale University"
+   ],
+   "counties": [
+    "Travis"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-08-30",
+   "date": "2026-08-30",
+   "title": "The fee, the network, and who was reading it",
+   "url": "https://texasaidocket.com/articles/2026-08-30/",
+   "entities": [
+    "Andrew Mahaleris",
+    "El Paso",
+    "Flock",
+    "Greg Abbott",
+    "Motor Vehicle Crime Prevention Authority",
+    "Office of the Texas Governor",
+    "Pflugerville",
+    "Pflugerville City Council",
+    "Texas Department of Motor Vehicles",
+    "Texas Department of Public Safety",
+    "Texas Legislature"
+   ],
+   "counties": [],
+   "agencyai_rows": [],
+   "bills": [
+    "HB 149",
+    "HB 3512",
+    "SB 1964"
+   ]
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-09-01-the-loop-begins-with-a-question",
+   "date": "2026-09-01",
+   "title": "The loop begins with a question",
+   "url": "https://texasaidocket.com/videos/#2026-09-01-the-loop-begins-with-a-question",
+   "entities": [
+    "arm-mip",
+    "brazos county",
+    "bryan",
+    "national science foundation",
+    "texas a&m university"
+   ],
+   "counties": [
+    "Brazos"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-02",
+   "date": "2026-09-02",
+   "title": "The hearing came off. The charge did not move.",
+   "url": "https://texasaidocket.com/articles/2026-09-02/",
+   "entities": [
+    "Dell Technologies",
+    "Fort Worth ISD",
+    "HCA Healthcare",
+    "National Nurses Union",
+    "Northside ISD",
+    "Senate Committee on Economic Development",
+    "Texas Legislature Online",
+    "Texas Tech University"
+   ],
+   "counties": [],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-03",
+   "date": "2026-09-03",
+   "title": "VISION is No. 66. Both documents say will.",
+   "url": "https://texasaidocket.com/articles/2026-09-03/",
+   "entities": [
+    "Board of Regents",
+    "NVIDIA",
+    "TAMUS governance",
+    "TOP500",
+    "Tarleton State University",
+    "The Texas A&M University System",
+    "West Campus Data Center"
+   ],
+   "counties": [],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-09-03-what-the-ground-still-holds",
+   "date": "2026-09-03",
+   "title": "What the ground still holds",
+   "url": "https://texasaidocket.com/videos/#2026-09-03-what-the-ground-still-holds",
+   "entities": [
+    "Autonomous Pivot",
+    "Crosby County",
+    "Lloyd Arthur",
+    "Ralls",
+    "Texas Alliance for Water Conservation"
+   ],
+   "counties": [
+    "Crosby"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-04",
+   "date": "2026-09-04",
+   "title": "Tested on the faces walking out.",
+   "url": "https://texasaidocket.com/articles/2026-09-04/",
+   "entities": [
+    "AiFi",
+    "Arun Vemury",
+    "Bureau of Transportation Statistics",
+    "Cameron Whitelam",
+    "Hidalgo County",
+    "Larry Panetta",
+    "Marga A. Lopez",
+    "Maryland Test Facility",
+    "NEC National Security Systems",
+    "Paravision",
+    "Progreso International Bridge",
+    "U.S. Customs and Border Protection",
+    "U.S. Department of Homeland Security Science and Technology Directorate"
+   ],
+   "counties": [
+    "Hidalgo"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-05",
+   "date": "2026-09-05",
+   "title": "71 percent from one country.",
+   "url": "https://texasaidocket.com/articles/2026-09-05/",
+   "entities": [
+    "Advanced Research Projects Agency-Energy",
+    "Carrier Global",
+    "Colorado State University",
+    "Geoffroy Hautier",
+    "Jakoah Brgoch",
+    "Newfound Materials",
+    "Rice University",
+    "U.S. Department of Energy",
+    "U.S. Geological Survey",
+    "University of Houston"
+   ],
+   "counties": [
+    "Harris"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-09-06-before-the-match",
+   "date": "2026-09-06",
+   "title": "Before the match",
+   "url": "https://texasaidocket.com/videos/#2026-09-06-before-the-match",
+   "entities": [
+    "customs and border protection",
+    "dhs science and technology",
+    "facial biometrics",
+    "hidalgo county",
+    "progreso international bridge"
+   ],
+   "counties": [
+    "Hidalgo"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-07",
+   "date": "2026-09-07",
+   "title": "Frontera's queues close October 1st.",
+   "url": "https://texasaidocket.com/articles/2026-09-07/",
+   "entities": [
+    "Frontera",
+    "Horizon",
+    "Leadership Class Computing Facility",
+    "NAIRR",
+    "National Science Foundation",
+    "Texas Advanced Computing Center",
+    "The University of Texas at Austin"
+   ],
+   "counties": [
+    "Travis"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-08",
+   "date": "2026-09-08",
+   "title": "Austin's order names six kinds of equipment.",
+   "url": "https://texasaidocket.com/articles/2026-09-08/",
+   "entities": [
+    "Austin City Council",
+    "Austin Parks and Recreation Department",
+    "City Code Chapter 2-19",
+    "City Manager",
+    "City of Austin",
+    "Council Climate, Water, Environment, and Parks Committee"
+   ],
+   "counties": [
+    "Travis"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-09-08-the-clock-that-has-not-started",
+   "date": "2026-09-08",
+   "title": "The clock that has not started",
+   "url": "https://texasaidocket.com/videos/#2026-09-08-the-clock-that-has-not-started",
+   "entities": [
+    "brownsville",
+    "cameron county",
+    "data centers",
+    "moratorium"
+   ],
+   "counties": [
+    "Cameron"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-09",
+   "date": "2026-09-09",
+   "title": "When does this patient go home?",
+   "url": "https://texasaidocket.com/articles/2026-09-09/",
+   "entities": [
+    "Houston Methodist Hospital",
+    "JAMA Network Open",
+    "SQUIRE reporting guideline"
+   ],
+   "counties": [
+    "Travis"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-09-09-the-clock-that-has-not-started",
+   "date": "2026-09-09",
+   "title": "The clock that has not started",
+   "url": "https://texasaidocket.com/videos/#2026-09-09-the-clock-that-has-not-started",
+   "entities": [
+    "Houston Methodist",
+    "Texas A&M"
+   ],
+   "counties": [
+    "Harris"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-10",
+   "date": "2026-09-10",
+   "title": "Certified by its maker. Audited that day.",
+   "url": "https://texasaidocket.com/articles/2026-09-10/",
+   "entities": [
+    "Austin",
+    "Department of Transportation",
+    "Jonathan Morrison",
+    "National Highway Traffic Safety Administration",
+    "Office of Defects Investigation",
+    "Tesla Cybercab",
+    "Tesla, Inc.",
+    "Travis County",
+    "Zoox"
+   ],
+   "counties": [
+    "Travis"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-09-10-the-seat-stays-empty",
+   "date": "2026-09-10",
+   "title": "The seat stays empty",
+   "url": "https://texasaidocket.com/videos/#2026-09-10-the-seat-stays-empty",
+   "entities": [
+    "Federal Aviation Administration",
+    "Joby Aviation",
+    "Texas Department of Transportation"
+   ],
+   "counties": [
+    "Tarrant"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-11",
+   "date": "2026-09-11",
+   "title": "Texas put AI in a money class.",
+   "url": "https://texasaidocket.com/articles/2026-09-11/",
+   "entities": [
+    "89th Texas Legislature",
+    "Committee of the Full Board",
+    "House Bill 27",
+    "Texas Education Agency",
+    "Texas Register",
+    "Texas State Board of Education"
+   ],
+   "counties": [],
+   "agencyai_rows": [],
+   "bills": [
+    "HB 27"
+   ]
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-09-11-the-warning-stays-local",
+   "date": "2026-09-11",
+   "title": "The warning stays local",
+   "url": "https://texasaidocket.com/videos/#2026-09-11-the-warning-stays-local",
+   "entities": [
+    "Chen Pan",
+    "LoRa",
+    "TinyML",
+    "UT San Antonio",
+    "flood warning prototype"
+   ],
+   "counties": [
+    "Bexar"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-12",
+   "date": "2026-09-12",
+   "title": "Texas State University's AI pavement inspection method",
+   "url": "https://texasaidocket.com/articles/2026-09-12/",
+   "entities": [
+    "Feng Wang",
+    "Ingram School of Engineering",
+    "Jelena Tesic",
+    "Mathematics",
+    "Sensors",
+    "Texas Department of Transportation",
+    "Texas State University",
+    "Texas Transportation Commission"
+   ],
+   "counties": [
+    "Hays"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-09-12-the-proof-decides",
+   "date": "2026-09-12",
+   "title": "The proof decides",
+   "url": "https://texasaidocket.com/videos/#2026-09-12-the-proof-decides",
+   "entities": [
+    "Hengrui Luo",
+    "LAAM",
+    "Lean",
+    "Rice University"
+   ],
+   "counties": [
+    "Harris"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-13",
+   "date": "2026-09-13",
+   "title": "Children are not small adults.",
+   "url": "https://texasaidocket.com/articles/2026-09-13/",
+   "entities": [
+    "American Journal of Neuroradiology",
+    "American Journal of Roentgenology",
+    "Baylor College of Medicine",
+    "Boston Children's Hospital",
+    "Cincinnati Children's Hospital Medical Center",
+    "Texas Children's Hospital",
+    "The Children's Hospital of Philadelphia",
+    "The University of Texas MD Anderson Cancer Center",
+    "The University of Texas Medical Branch",
+    "U.S. Food and Drug Administration",
+    "UT Southwestern Medical Center"
+   ],
+   "counties": [
+    "El Paso"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-09-13-before-it-turns-the-fan",
+   "date": "2026-09-13",
+   "title": "Before it turns the fan",
+   "url": "https://texasaidocket.com/videos/#2026-09-13-before-it-turns-the-fan",
+   "entities": [
+    "GAMBIT",
+    "Harris County",
+    "University of Houston",
+    "permanent magnets"
+   ],
+   "counties": [
+    "Harris"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-14",
+   "date": "2026-09-14",
+   "title": "17 finished. None approved to energize.",
+   "url": "https://texasaidocket.com/articles/2026-09-14/",
+   "entities": [
+    "Dickens County",
+    "ERCOT",
+    "Galaxy Digital Inc.",
+    "M-A080326-04",
+    "Project 59142",
+    "Public Utility Commission of Texas"
+   ],
+   "counties": [],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-09-14-the-case-still-has-work",
+   "date": "2026-09-14",
+   "title": "The case still has work",
+   "url": "https://texasaidocket.com/videos/#2026-09-14-the-case-still-has-work",
+   "entities": [
+    "Autonomy Readiness Measure",
+    "Kodiak AI",
+    "Roehl Transport"
+   ],
+   "counties": [
+    "Dallas"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-15",
+   "date": "2026-09-15",
+   "title": "This room can move a generator.",
+   "url": "https://texasaidocket.com/articles/2026-09-15/",
+   "entities": [
+    "ERCOT",
+    "Public Utility Commission of Texas",
+    "Texas A&M University"
+   ],
+   "counties": [],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-09-15-before-the-trouble-travels",
+   "date": "2026-09-15",
+   "title": "Before the trouble travels",
+   "url": "https://texasaidocket.com/videos/#2026-09-15-before-the-trouble-travels",
+   "entities": [
+    "NSF 2640086",
+    "Texas A&M Engineering Experiment Station",
+    "freshwater digital twins"
+   ],
+   "counties": [
+    "Brazos"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-16",
+   "date": "2026-09-16",
+   "title": "It was built to not tell you.",
+   "url": "https://texasaidocket.com/articles/2026-09-16/",
+   "entities": [
+    "Fort Worth Police Department",
+    "National Science Foundation",
+    "Shuchi Deb",
+    "U.S. Department of Justice",
+    "University of Texas at Arlington"
+   ],
+   "counties": [
+    "Tarrant"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-09-16-the-rock-goes-in",
+   "date": "2026-09-16",
+   "title": "The rock goes in",
+   "url": "https://texasaidocket.com/videos/#2026-09-16-the-rock-goes-in",
+   "entities": [
+    "critical-minerals",
+    "navasota",
+    "nov",
+    "smu",
+    "well-to-mine"
+   ],
+   "counties": [
+    "Grimes"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-17",
+   "date": "2026-09-17",
+   "title": "Software drafts your lab result note.",
+   "url": "https://texasaidocket.com/articles/2026-09-17/",
+   "entities": [
+    "Epic Systems",
+    "Memorial Hermann Health System",
+    "Texas Attorney General",
+    "UC San Diego Health",
+    "healthsystemCIO"
+   ],
+   "counties": [
+    "Harris"
+   ],
+   "agencyai_rows": [],
+   "bills": [
+    "HB 149"
+   ]
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-09-17-after-the-fax-arrives",
+   "date": "2026-09-17",
+   "title": "After the fax arrives",
+   "url": "https://texasaidocket.com/videos/#2026-09-17-after-the-fax-arrives",
+   "entities": [
+    "UTHealth Houston",
+    "iDFAX",
+    "medical fax workflow"
+   ],
+   "counties": [
+    "Harris"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-18",
+   "date": "2026-09-18",
+   "title": "Who writes the county's record?",
+   "url": "https://texasaidocket.com/articles/2026-09-18/",
+   "entities": [
+    "Axon",
+    "Govably",
+    "Hays County Clerk's Office",
+    "Hays County Commissioners Court",
+    "Hays County Sheriff's Office",
+    "Tyler Technologies"
+   ],
+   "counties": [
+    "Hays"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-09-18-within-reach",
+   "date": "2026-09-18",
+   "title": "Within reach",
+   "url": "https://texasaidocket.com/videos/#2026-09-18-within-reach",
+   "entities": [
+    "Joydeep Biswas",
+    "NSF 2535195",
+    "UT Austin",
+    "human and robot co-adaptation"
+   ],
+   "counties": [
+    "Travis"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-19",
+   "date": "2026-09-19",
+   "title": "Texas already had the power to ask.",
+   "url": "https://texasaidocket.com/articles/2026-09-19/",
+   "entities": [
+    "ERCOT",
+    "Office of the Texas Governor",
+    "Public Utility Commission of Texas",
+    "Texas Commission on Environmental Quality",
+    "Texas Water Development Board"
+   ],
+   "counties": [],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-09-19-what-the-eye-misses",
+   "date": "2026-09-19",
+   "title": "What the eye misses",
+   "url": "https://texasaidocket.com/videos/#2026-09-19-what-the-eye-misses",
+   "entities": [
+    "Austin physical AI lab",
+    "Si-Ware Systems",
+    "contact spectral sensing"
+   ],
+   "counties": [
+    "Travis"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-20",
+   "date": "2026-09-20",
+   "title": "Aimed at small systems. Texas has 4,749.",
+   "url": "https://texasaidocket.com/articles/2026-09-20/",
+   "entities": [
+    "Texas A&M Engineering Experiment Station",
+    "Texas Commission on Environmental Quality",
+    "U.S. Environmental Protection Agency",
+    "U.S. National Science Foundation"
+   ],
+   "counties": [
+    "Brazos"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-09-20-where-the-flies-land",
+   "date": "2026-09-20",
+   "title": "Where the flies land",
+   "url": "https://texasaidocket.com/videos/#2026-09-20-where-the-flies-land",
+   "entities": [
+    "ars",
+    "kerrville",
+    "screwworm",
+    "sterile insects",
+    "usda"
+   ],
+   "counties": [
+    "Kerr"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-21",
+   "date": "2026-09-21",
+   "title": "Once a month, a truck takes a picture of your house.",
+   "url": "https://texasaidocket.com/articles/2026-09-21/",
+   "entities": [
+    "Chad West",
+    "City Detect",
+    "City of Dallas",
+    "Dallas City Council Finance Committee",
+    "Dallas Code Compliance",
+    "Dallas Sanitation",
+    "Jeremy Reed",
+    "Kimberly Bizor Tolbert",
+    "Sarrah Morrison"
+   ],
+   "counties": [
+    "Dallas"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-23",
+   "date": "2026-09-23",
+   "title": "Sought by",
+   "url": "https://texasaidocket.com/articles/2026-09-23/",
+   "entities": [
+    "ERCOT",
+    "Kodiak Gas Services",
+    "Office of the Texas Governor",
+    "PUCT",
+    "TCEQ",
+    "TWDB",
+    "Vantage Data Centers"
+   ],
+   "counties": [],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-24",
+   "date": "2026-09-24",
+   "title": "The pod checks the spot",
+   "url": "https://texasaidocket.com/articles/2026-09-24/",
+   "entities": [
+    "FAA",
+    "ICF",
+    "Zipline"
+   ],
+   "counties": [
+    "Armstrong",
+    "Atascosa",
+    "Austin",
+    "Bandera",
+    "Bastrop",
+    "Bexar",
+    "Blanco",
+    "Brazoria",
+    "Brazos",
+    "Burleson",
+    "Burnet",
+    "Caldwell",
+    "Carson",
+    "Chambers",
+    "Colorado",
+    "Comal",
+    "El Paso",
+    "Fort Bend",
+    "Galveston",
+    "Grimes",
+    "Guadalupe",
+    "Harris",
+    "Hays",
+    "Kendall",
+    "Kerr",
+    "Liberty",
+    "Matagorda",
+    "Medina",
+    "Montgomery",
+    "Potter",
+    "Randall",
+    "Robertson",
+    "San Jacinto",
+    "Travis",
+    "Walker",
+    "Waller",
+    "Washington",
+    "Wharton",
+    "Williamson",
+    "Wilson"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-09-24-the-empty-seat-is-an-invitation",
+   "date": "2026-09-24",
+   "title": "The empty seat is an invitation",
+   "url": "https://texasaidocket.com/videos/#2026-09-24-the-empty-seat-is-an-invitation",
+   "entities": [
+    "Aurora Innovation",
+    "Dallas",
+    "Houston",
+    "McLane"
+   ],
+   "counties": [
+    "Dallas"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-09-25-the-vote-that-did-not-come",
+   "date": "2026-09-25",
+   "title": "The vote that did not come",
+   "url": "https://texasaidocket.com/videos/#2026-09-25-the-vote-that-did-not-come",
+   "entities": [
+    "Denton",
+    "ERCOT",
+    "Greg Abbott",
+    "TCEQ"
+   ],
+   "counties": [
+    "Denton"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-26",
+   "date": "2026-09-26",
+   "title": "Nobody at the wheel on Interstate 45",
+   "url": "https://texasaidocket.com/articles/2026-09-26/",
+   "entities": [
+    "Aurora",
+    "City of Dallas",
+    "Kodiak AI",
+    "State Office of Administrative Hearings",
+    "Texas Department of Motor Vehicles",
+    "Waabi"
+   ],
+   "counties": [],
+   "agencyai_rows": [],
+   "bills": [
+    "SB 2807"
+   ]
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-09-26-a-notice-changes-a-day",
+   "date": "2026-09-26",
+   "title": "A notice changes a day",
+   "url": "https://texasaidocket.com/videos/#2026-09-26-a-notice-changes-a-day",
+   "entities": [
+    "Dallas",
+    "Sarrah Morrison"
+   ],
+   "counties": [
+    "Dallas"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-27",
+   "date": "2026-09-27",
+   "title": "Pinnacle, RealPage and a rent recommended overnight",
+   "url": "https://texasaidocket.com/articles/2026-09-27/",
+   "entities": [
+    "Camden Property Trust",
+    "Cushman and Wakefield",
+    "Pinnacle Property Management Services",
+    "RealPage",
+    "U.S. Department of Justice Antitrust Division",
+    "Willow Bridge Property Company"
+   ],
+   "counties": [
+    "Bexar",
+    "Brazoria",
+    "Collin",
+    "Dallas",
+    "Denton",
+    "Fort Bend",
+    "Harris",
+    "Montgomery",
+    "Rockwall",
+    "Tarrant",
+    "Travis",
+    "Williamson"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-28",
+   "date": "2026-09-28",
+   "title": "Agreed to count AI fire detections, SPS counted cameras",
+   "url": "https://texasaidocket.com/articles/2026-09-28/",
+   "entities": [
+    "Pano AI",
+    "Public Utility Commission of Texas",
+    "Southwestern Public Service Company",
+    "Texas House State Affairs Committee",
+    "The Texas Tribune",
+    "Xcel Energy"
+   ],
+   "counties": [
+    "Hutchinson",
+    "Moore"
+   ],
+   "agencyai_rows": [],
+   "bills": [
+    "HB 145"
+   ]
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-09-28-the-lease-behind-the-well",
+   "date": "2026-09-28",
+   "title": "The lease behind the well",
+   "url": "https://texasaidocket.com/videos/#2026-09-28-the-lease-behind-the-well",
+   "entities": [
+    "battalion",
+    "collide",
+    "monument draw",
+    "ward county"
+   ],
+   "counties": [
+    "Ward"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-29",
+   "date": "2026-09-29",
+   "title": "813 gas generators for one AI data center, and who pays",
+   "url": "https://texasaidocket.com/articles/2026-09-29/",
+   "entities": [
+    "City of El Paso",
+    "El Paso Electric",
+    "Enchanted Rock",
+    "KVIA",
+    "Meta Platforms",
+    "Public Utility Commission of Texas",
+    "State Office of Administrative Hearings",
+    "Wurldwide LLC"
+   ],
+   "counties": [
+    "El Paso"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-09-29-the-recording-is-still-a-test",
+   "date": "2026-09-29",
+   "title": "The recording is still a test",
+   "url": "https://texasaidocket.com/videos/#2026-09-29-the-recording-is-still-a-test",
+   "entities": [
+    "austin",
+    "galveston",
+    "houston",
+    "ut austin",
+    "womb watch"
+   ],
+   "counties": [
+    "Travis"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-09-30",
+   "date": "2026-09-30",
+   "title": "A machine reads it first. How Texas scores written STAAR",
+   "url": "https://texasaidocket.com/articles/2026-09-30/",
+   "entities": [
+    "STAAR",
+    "Texas Education Agency",
+    "The Texas Tribune"
+   ],
+   "counties": [],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-09-30-the-camera-count-is-not-the-fire-count",
+   "date": "2026-09-30",
+   "title": "The camera count is not the fire count",
+   "url": "https://texasaidocket.com/videos/#2026-09-30-the-camera-count-is-not-the-fire-count",
+   "entities": [
+    "PUCT",
+    "Southwestern Public Service",
+    "Texas Panhandle",
+    "Xcel Energy"
+   ],
+   "counties": [
+    "Moore"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-01",
+   "date": "2026-10-01",
+   "title": "Same pole. Two councils. Texas cities decide on Flock cameras",
+   "url": "https://texasaidocket.com/articles/2026-10-01/",
+   "entities": [
+    "College Station",
+    "El Paso",
+    "Flock Safety",
+    "Governor Greg Abbott",
+    "Kyle",
+    "Laredo",
+    "League City",
+    "Leander",
+    "Motor Vehicle Crime Prevention Authority",
+    "The Texas Tribune"
+   ],
+   "counties": [],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-10-01-before-the-package-lands",
+   "date": "2026-10-01",
+   "title": "Before the package lands",
+   "url": "https://texasaidocket.com/videos/#2026-10-01-before-the-package-lands",
+   "entities": [
+    "Austin",
+    "Federal Aviation Administration",
+    "Zipline"
+   ],
+   "counties": [
+    "Travis"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-02",
+   "date": "2026-10-02",
+   "title": "Software pointed at a gene. Flies ran the test.",
+   "url": "https://texasaidocket.com/articles/2026-10-02/",
+   "entities": [
+    "AI-MARRVEL",
+    "American Journal of Human Genetics",
+    "Baylor College of Medicine",
+    "Duncan Neurological Research Institute",
+    "GeneMatcher",
+    "Hugo Bellen",
+    "Texas Children's Hospital",
+    "Texome Project"
+   ],
+   "counties": [
+    "Harris"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-10-02-below-the-dark-mark",
+   "date": "2026-10-02",
+   "title": "Below the dark mark",
+   "url": "https://texasaidocket.com/videos/#2026-10-02-below-the-dark-mark",
+   "entities": [
+    "hays county",
+    "pavement",
+    "san marcos",
+    "texas state university"
+   ],
+   "counties": [
+    "Hays"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-10-02-second-before-the-valve-opens",
+   "date": "2026-10-02",
+   "title": "Before the valve opens",
+   "url": "https://texasaidocket.com/videos/#2026-10-02-second-before-the-valve-opens",
+   "entities": [
+    "Houston",
+    "NSF",
+    "READINESS",
+    "Rice"
+   ],
+   "counties": [
+    "Harris"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-03",
+   "date": "2026-10-03",
+   "title": "Not closed yet.",
+   "url": "https://texasaidocket.com/articles/2026-10-03/",
+   "entities": [
+    "Don Burnette",
+    "IKEA",
+    "Kodiak AI"
+   ],
+   "counties": [
+    "Dallas",
+    "Harris"
+   ],
+   "agencyai_rows": [],
+   "bills": [
+    "SB 2807"
+   ]
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-10-03-the-second-point-of-contact",
+   "date": "2026-10-03",
+   "title": "The second point of contact",
+   "url": "https://texasaidocket.com/videos/#2026-10-03-the-second-point-of-contact",
+   "entities": [
+    "austin",
+    "carton-unloading",
+    "contoro",
+    "travis"
+   ],
+   "counties": [
+    "Travis"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-04",
+   "date": "2026-10-04",
+   "title": "The state board said no",
+   "url": "https://texasaidocket.com/articles/2026-10-04/",
+   "entities": [
+    "Aldine ISD",
+    "Alpha School",
+    "Fort Davis ISD",
+    "Houston ISD",
+    "Mike Morath",
+    "State Board of Education",
+    "Texas Education Agency",
+    "Texas Preparatory School"
+   ],
+   "counties": [
+    "Harris",
+    "Jeff Davis"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-05",
+   "date": "2026-10-05",
+   "title": "12 of 120. The UT System's health AI pilots",
+   "url": "https://texasaidocket.com/articles/2026-10-05/",
+   "entities": [
+    "UT Austin",
+    "UT Dell Medical School",
+    "UT Health San Antonio",
+    "UT REAL Health AI",
+    "UT San Antonio",
+    "UT Southwestern",
+    "UT Tyler",
+    "UTHealth Houston",
+    "UTMB",
+    "University of Texas System"
+   ],
+   "counties": [
+    "Bexar",
+    "Dallas",
+    "Galveston",
+    "Harris",
+    "Hidalgo",
+    "Smith",
+    "Travis"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-10-05-before-the-next-watering",
+   "date": "2026-10-05",
+   "title": "Before the next watering",
+   "url": "https://texasaidocket.com/videos/#2026-10-05-before-the-next-watering",
+   "entities": [
+    "agrilife",
+    "slaton",
+    "texas tech"
+   ],
+   "counties": [
+    "Lubbock"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-06",
+   "date": "2026-10-06",
+   "title": "664 acres, staked in feet. Taylor's data center terms",
+   "url": "https://texasaidocket.com/articles/2026-10-06/",
+   "entities": [
+    "Big Watt Digital",
+    "City of Taylor",
+    "HALT Taylor Data Centers",
+    "KEYE",
+    "PowerHouse Data Centers",
+    "Taylor City Council",
+    "Taylor ISD",
+    "Taylor Technology Campus",
+    "Williamson County"
+   ],
+   "counties": [
+    "Williamson"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-10-06-before-the-robot-moves",
+   "date": "2026-10-06",
+   "title": "Before the robot moves",
+   "url": "https://texasaidocket.com/videos/#2026-10-06-before-the-robot-moves",
+   "entities": [
+    "National Science Foundation",
+    "UT Austin",
+    "robot safety"
+   ],
+   "counties": [
+    "Travis"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-07",
+   "date": "2026-10-07",
+   "title": "The tax break came first. Saronic's Brownsville shipyard",
+   "url": "https://texasaidocket.com/articles/2026-10-07/",
+   "entities": [
+    "Cameron County Commissioners Court",
+    "Greater Brownsville Economic Development Corporation",
+    "Port Alpha",
+    "Port of Brownsville",
+    "Saronic Technologies",
+    "The Texas Tribune"
+   ],
+   "counties": [
+    "Cameron"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-10-07-the-warmer-unit",
+   "date": "2026-10-07",
+   "title": "The warmer unit",
+   "url": "https://texasaidocket.com/videos/#2026-10-07-the-warmer-unit",
+   "entities": [
+    "cooling units",
+    "crsc",
+    "facilityops ai",
+    "harris",
+    "houston"
+   ],
+   "counties": [
+    "Harris"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-08",
+   "date": "2026-10-08",
+   "title": "Software on the radio. Merlin's account of the Project Nexus kickoff",
+   "url": "https://texasaidocket.com/articles/2026-10-08/",
+   "entities": [
+    "Archer",
+    "BETA Technologies",
+    "Federal Aviation Administration",
+    "Joby Aviation",
+    "Merlin",
+    "Project Nexus",
+    "TxDOT",
+    "Wisk"
+   ],
+   "counties": [],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-10-08-the-clue-had-to-move",
+   "date": "2026-10-08",
+   "title": "The clue had to move",
+   "url": "https://texasaidocket.com/videos/#2026-10-08-the-clue-had-to-move",
+   "entities": [
+    "AI-MARRVEL",
+    "Baylor",
+    "Texas Children's"
+   ],
+   "counties": [
+    "Harris"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-09",
+   "date": "2026-10-09",
+   "title": "Asked inside the chart. UTMB's OpenEvidence account beside Texas law",
+   "url": "https://texasaidocket.com/articles/2026-10-09/",
+   "entities": [
+    "OpenEvidence",
+    "Qualified Health",
+    "Texas Legislature",
+    "Texas Medical Board",
+    "UT System Board of Regents",
+    "UTMB"
+   ],
+   "counties": [
+    "Galveston"
+   ],
+   "agencyai_rows": [],
+   "bills": [
+    "SB 1188"
+   ]
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-10-09-claude-pilot-the-answer-arrives-with-its-sources",
+   "date": "2026-10-09",
+   "title": "The answer arrives with its sources",
+   "url": "https://texasaidocket.com/videos/#2026-10-09-claude-pilot-the-answer-arrives-with-its-sources",
+   "entities": [
+    "galveston",
+    "openevidence",
+    "southeast texas",
+    "utmb"
+   ],
+   "counties": [
+    "Galveston"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-10-09-freight-moves-the-observer-stays",
+   "date": "2026-10-09",
+   "title": "Freight moves. The observer stays.",
+   "url": "https://texasaidocket.com/videos/#2026-10-09-freight-moves-the-observer-stays",
+   "entities": [
+    "dallas",
+    "houston",
+    "volvo",
+    "waabi",
+    "warp"
+   ],
+   "counties": [
+    "Dallas and Harris"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-10",
+   "date": "2026-10-10",
+   "title": "Austin Community College is writing its AI policy",
+   "url": "https://texasaidocket.com/articles/2026-10-10/",
+   "entities": [
+    "Austin Community College",
+    "Collegewide AI Strategic Planning and Implementation Steering Committees",
+    "TRUST framework"
+   ],
+   "counties": [
+    "Travis"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-11",
+   "date": "2026-10-11",
+   "title": "West Texas A&M's research feedlot and its one AI sentence",
+   "url": "https://texasaidocket.com/articles/2026-10-11/",
+   "entities": [
+    "Center for Advancing Food Animal Production in the Panhandle",
+    "Texas A&M University System",
+    "Texas Cattle Feeders Association",
+    "USDA",
+    "WT Feedlot Research Group",
+    "West Texas A&M University"
+   ],
+   "counties": [
+    "Randall"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-10-11-the-message-goes-to-the-utility",
+   "date": "2026-10-11",
+   "title": "The message goes to the utility",
+   "url": "https://texasaidocket.com/videos/#2026-10-11-the-message-goes-to-the-utility",
+   "entities": [
+    "AEP Texas",
+    "Pano AI",
+    "Public Utility Commission of Texas"
+   ],
+   "counties": [],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-12",
+   "date": "2026-10-12",
+   "title": "UT San Antonio's flood sensor runs its AI on the device",
+   "url": "https://texasaidocket.com/articles/2026-10-12/",
+   "entities": [
+    "Chen Pan",
+    "Klesse College of Engineering and Integrated Design",
+    "NOAA Texas Coastal Management Program",
+    "National Weather Service",
+    "Texas A&M University-Corpus Christi",
+    "UT Arlington",
+    "UT San Antonio",
+    "Water Engineering Research Center"
+   ],
+   "counties": [
+    "Bexar"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-15",
+   "date": "2026-10-15",
+   "title": "A trial court struck an AI transcript. Texas's top court weighs it",
+   "url": "https://texasaidocket.com/articles/2026-10-15/",
+   "entities": [
+    "Bradley Snead",
+    "Courthouse News",
+    "Evan Young",
+    "J. Brett Busby",
+    "Jane Bland",
+    "Jimmy Blacklock",
+    "John Devine",
+    "Kyle Hawkins",
+    "Montgomery County",
+    "Ninth District Court of Appeals",
+    "Stephanie L. Bryant",
+    "Supreme Court of Texas",
+    "Texas Court Reporters Association",
+    "Texas Deposition Reporters Association"
+   ],
+   "counties": [
+    "Montgomery"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-10-15-the-station-that-counts-the-water",
+   "date": "2026-10-15",
+   "title": "The station that counts the water",
+   "url": "https://texasaidocket.com/videos/#2026-10-15-the-station-that-counts-the-water",
+   "entities": [
+    "chen pan",
+    "noaa",
+    "texas coastal management program",
+    "ut san antonio"
+   ],
+   "counties": [
+    "Bexar"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-16",
+   "date": "2026-10-16",
+   "title": "Anyone can ride Waymo to the San Antonio airport now. The flood fix is still listed in development",
+   "url": "https://texasaidocket.com/articles/2026-10-16/",
+   "entities": [
+    "City of San Antonio Aviation",
+    "Jesus Saenz",
+    "NHTSA",
+    "San Antonio International Airport",
+    "Texas Public Radio",
+    "Waymo",
+    "Waymo LLC"
+   ],
+   "counties": [
+    "Bexar"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-17",
+   "date": "2026-10-17",
+   "title": "SPACER, an AI model from MD Anderson, on what may keep T cells out of tumors",
+   "url": "https://texasaidocket.com/articles/2026-10-17/",
+   "entities": [
+    "Cancer Prevention and Research Institute of Texas",
+    "Linghua Wang",
+    "MD Anderson",
+    "National Cancer Institute",
+    "Nature Biomedical Engineering",
+    "SPACER",
+    "Tao Wang"
+   ],
+   "counties": [
+    "Harris"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-18",
+   "date": "2026-10-18",
+   "title": "How USDA uses AI to pick screwworm surveillance and sterile fly release sites in Texas",
+   "url": "https://texasaidocket.com/articles/2026-10-18/",
+   "entities": [
+    "APHIS",
+    "Agricultural Research Service",
+    "CDC",
+    "KRGV",
+    "Kim Lohmeyer",
+    "Texas Animal Health Commission",
+    "USDA"
+   ],
+   "counties": [
+    "Bandera",
+    "Brewster",
+    "Crockett",
+    "Culberson",
+    "Edwards",
+    "El Paso",
+    "Fisher",
+    "Hudspeth",
+    "Irion",
+    "Jeff Davis",
+    "Jim Hogg",
+    "Kerr",
+    "Medina",
+    "Mitchell",
+    "Nolan",
+    "Pecos",
+    "Presidio",
+    "Reagan",
+    "Reeves",
+    "Schleicher",
+    "Scurry",
+    "Starr",
+    "Sutton",
+    "Terrell",
+    "Val Verde",
+    "Zapata",
+    "Zavala"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-10-19-the-ride-and-the-recall",
+   "date": "2026-10-19",
+   "title": "The ride and the recall",
+   "url": "https://texasaidocket.com/videos/#2026-10-19-the-ride-and-the-recall",
+   "entities": [
+    "NHTSA",
+    "Salado Creek",
+    "San Antonio International Airport",
+    "Waymo"
+   ],
+   "counties": [
+    "Bexar"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-20",
+   "date": "2026-10-20",
+   "title": "Houston Methodist's operating room AI and a study tying it to about 25 more cases a month",
+   "url": "https://texasaidocket.com/articles/2026-10-20/",
+   "entities": [
+    "Apella Technology",
+    "Houston Methodist",
+    "Journal of Imaging",
+    "Walter Tower"
+   ],
+   "counties": [
+    "Harris"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-21",
+   "date": "2026-10-21",
+   "title": "Lockheed Martin and Hadrian's 24 machine cell for Grand Prairie, expected in early 2027",
+   "url": "https://texasaidocket.com/articles/2026-10-21/",
+   "entities": [
+    "Hadrian",
+    "Lockheed Martin",
+    "Missiles and Fire Control",
+    "Opus"
+   ],
+   "counties": [
+    "Dallas"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-10-21-who-calls-the-leak",
+   "date": "2026-10-21",
+   "title": "Who calls the leak",
+   "url": "https://texasaidocket.com/videos/#2026-10-21-who-calls-the-leak",
+   "entities": [
+    "Chevron",
+    "EPA",
+    "Percepto",
+    "Permian Basin"
+   ],
+   "counties": [
+    "Travis"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-22",
+   "date": "2026-10-22",
+   "title": "Trained on short, popular posts, models skipped steps",
+   "url": "https://texasaidocket.com/articles/2026-10-22/",
+   "entities": [
+    "COLM 2026",
+    "Purdue University",
+    "Texas A&M University",
+    "University of Texas at Austin"
+   ],
+   "counties": [
+    "Brazos"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-23",
+   "date": "2026-10-23",
+   "title": "One added line sometimes moved the higher risk patient back",
+   "url": "https://texasaidocket.com/articles/2026-10-23/",
+   "entities": [
+    "Beth Israel Deaconess Medical Center",
+    "Research Square",
+    "Stanford Medicine",
+    "UT Southwestern Medical Center",
+    "npj Digital Medicine"
+   ],
+   "counties": [
+    "Dallas"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-24",
+   "date": "2026-10-24",
+   "title": "Tesla's Texas vehicle and Megapack rows read Production. The robot row reads Construction",
+   "url": "https://texasaidocket.com/articles/2026-10-24/",
+   "entities": [
+    "Cortex",
+    "Cybercab",
+    "Megapack",
+    "NHTSA",
+    "Optimus",
+    "Tesla"
+   ],
+   "counties": [
+    "Travis"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-25",
+   "date": "2026-10-25",
+   "title": "233 data centers never returned the water survey",
+   "url": "https://texasaidocket.com/articles/2026-10-25/",
+   "entities": [
+    "ERCOT",
+    "Office of the Governor",
+    "PUC",
+    "Texas Water Development Board",
+    "The Texas Tribune"
+   ],
+   "counties": [],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-26",
+   "date": "2026-10-26",
+   "title": "The drones came first. Drone hubs in Round Rock and Rowlett",
+   "url": "https://texasaidocket.com/articles/2026-10-26/",
+   "entities": [
+    "City of Round Rock",
+    "Community Impact",
+    "DroneXL",
+    "FAA",
+    "Rowlett City Council",
+    "Zipline"
+   ],
+   "counties": [
+    "Williamson"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-29",
+   "date": "2026-10-29",
+   "title": "The load went to the wind. An AI data center plan beside Briscoe Wind",
+   "url": "https://texasaidocket.com/articles/2026-10-29/",
+   "entities": [
+    "Applied Digital",
+    "Briscoe County Commissioners Court",
+    "Briscoe Wind",
+    "ChronoScale",
+    "Soluna Holdings"
+   ],
+   "counties": [
+    "Briscoe"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-30",
+   "date": "2026-10-30",
+   "title": "ChatGPT Enterprise and Darwin AI. Plano's $390,000 AI agenda item",
+   "url": "https://texasaidocket.com/articles/2026-10-30/",
+   "entities": [
+    "Carahsoft Technology Corporation",
+    "City of Plano",
+    "Darwin AI",
+    "OpenAI",
+    "Plano City Council",
+    "SHI Government Solutions"
+   ],
+   "counties": [
+    "Collin",
+    "Denton"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-10-31",
+   "date": "2026-10-31",
+   "title": "League City Proposition A, the November 3rd vote on Flock cameras",
+   "url": "https://texasaidocket.com/articles/2026-10-31/",
+   "entities": [
+    "City of League City",
+    "Flock Group",
+    "Flock Safety",
+    "Harris County Elections",
+    "Houston Public Media",
+    "League City City Council",
+    "Texas Tribune"
+   ],
+   "counties": [
+    "Galveston",
+    "Harris"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-01",
+   "date": "2026-11-01",
+   "title": "Texas A&M plans an AI foundry for new alloys",
+   "url": "https://texasaidocket.com/articles/2026-11-01/",
+   "entities": [
+    "National Science Foundation",
+    "Roku",
+    "Texas A&M Engineering Experiment Station",
+    "Texas A&M University",
+    "WoodNext Foundation"
+   ],
+   "counties": [
+    "Brazos"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-02",
+   "date": "2026-11-02",
+   "title": "A phone on a vehicle window will survey San Antonio's loose dogs",
+   "url": "https://texasaidocket.com/articles/2026-11-02/",
+   "entities": [
+    "City of San Antonio",
+    "Jon Gary",
+    "Mike Koets",
+    "San Antonio Animal Care Services",
+    "Southwest Research Institute"
+   ],
+   "counties": [
+    "Bexar",
+    "Comal",
+    "Medina"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-03",
+   "date": "2026-11-03",
+   "title": "Aurora's driverless trucks at the scale, and the letter's own numbers",
+   "url": "https://texasaidocket.com/articles/2026-11-03/",
+   "entities": [
+    "AUMOVIO",
+    "Aurora Innovation",
+    "Charger Logistics",
+    "FMCSA"
+   ],
+   "counties": [
+    "Comal",
+    "Dallas",
+    "Harris",
+    "Webb"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-04",
+   "date": "2026-11-04",
+   "title": "Permian Resources names two AI tools and prints no measured result for either",
+   "url": "https://texasaidocket.com/articles/2026-11-04/",
+   "entities": [
+    "Permian Resources",
+    "Railroad Commission of Texas",
+    "The Texas Tribune"
+   ],
+   "counties": [
+    "Reeves"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-05",
+   "date": "2026-11-05",
+   "title": "Applied Optoelectronics says power is one reason its 2027 expansion will take longer",
+   "url": "https://texasaidocket.com/articles/2026-11-05/",
+   "entities": [
+    "Applied Optoelectronics"
+   ],
+   "counties": [
+    "Fort Bend"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-06",
+   "date": "2026-11-06",
+   "title": "ExxonMobil has three automated drilling rigs in the Permian and plans more",
+   "url": "https://texasaidocket.com/articles/2026-11-06/",
+   "entities": [
+    "ExxonMobil",
+    "Helmerich & Payne",
+    "Reuters"
+   ],
+   "counties": [
+    "Midland"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-07",
+   "date": "2026-11-07",
+   "title": "Dallas AI cameras on brush trucks flag concerns, not violations",
+   "url": "https://texasaidocket.com/articles/2026-11-07/",
+   "entities": [
+    "Chad West",
+    "City Detect",
+    "City of Dallas",
+    "Dallas City Council",
+    "Dallas Code Compliance",
+    "Dallas Express",
+    "FOX 4"
+   ],
+   "counties": [
+    "Dallas"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-08",
+   "date": "2026-11-08",
+   "title": "Texas A&M screened 630,003 protein pairs with AlphaFold-Multimer",
+   "url": "https://texasaidocket.com/articles/2026-11-08/",
+   "entities": [
+    "AlphaFold-Multimer",
+    "Department of Biochemistry and Biophysics",
+    "Google DeepMind",
+    "MitoMatch",
+    "Texas A&M AgriLife Research",
+    "Texas A&M High Performance Research Computing",
+    "Texas A&M University",
+    "The Welch Foundation"
+   ],
+   "counties": [
+    "Brazos"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-10",
+   "date": "2026-11-10",
+   "title": "64 Frontera CPU nodes, 8 Vista GPU nodes, almost the same speed by one lab's account",
+   "url": "https://texasaidocket.com/articles/2026-11-10/",
+   "entities": [
+    "Frontera",
+    "GROMACS",
+    "Horizon",
+    "NSF Leadership-Class Computing Facility",
+    "NVIDIA GH200",
+    "Oden Institute",
+    "Texas Advanced Computing Center",
+    "The University of Texas at Austin",
+    "UT Southwestern Medical Center",
+    "Vista"
+   ],
+   "counties": [
+    "Travis"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-11",
+   "date": "2026-11-11",
+   "title": "Brownsville let the land go, and Starbase hears SpaceX's tax abatement December 9th",
+   "url": "https://texasaidocket.com/articles/2026-11-11/",
+   "entities": [
+    "Cameron County",
+    "Cameron County Enterprise Zone",
+    "City of Brownsville",
+    "City of Starbase",
+    "ERCOT",
+    "Port of Brownsville",
+    "South Texas Environmental Justice Network",
+    "SpaceX",
+    "Texas Tribune"
+   ],
+   "counties": [
+    "Cameron"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-11-11-the-empty-seat",
+   "date": "2026-11-11",
+   "title": "The empty seat",
+   "url": "https://texasaidocket.com/videos/#2026-11-11-the-empty-seat",
+   "entities": [
+    "IKEA",
+    "Interstate 45",
+    "Kodiak AI"
+   ],
+   "counties": [
+    "Harris"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-12",
+   "date": "2026-11-12",
+   "title": "Two names hold 74 percent of the 3,164 automated vehicles on the TxDMV report",
+   "url": "https://texasaidocket.com/articles/2026-11-12/",
+   "entities": [
+    "Aurora",
+    "Avride",
+    "Charger USA",
+    "City of Austin",
+    "City of Dallas",
+    "Department of Public Safety",
+    "Kodiak",
+    "Tesla Robotaxi",
+    "Texas Department of Motor Vehicles",
+    "Volvo",
+    "Waabi",
+    "Waymo"
+   ],
+   "counties": [],
+   "agencyai_rows": [],
+   "bills": [
+    "SB 2807"
+   ]
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-11-12-the-brush-hides-it",
+   "date": "2026-11-12",
+   "title": "The brush hides it",
+   "url": "https://texasaidocket.com/videos/#2026-11-12-the-brush-hides-it",
+   "entities": [
+    "Customs and Border Protection",
+    "Jim Wells County",
+    "Screwworm",
+    "USDA APHIS"
+   ],
+   "counties": [
+    "Jim Wells"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-13",
+   "date": "2026-11-13",
+   "title": "All 245 Large Loads answered ERCOT, and cooling questions had the highest N/A rate",
+   "url": "https://texasaidocket.com/articles/2026-11-13/",
+   "entities": [
+    "ERCOT",
+    "Office of the Governor",
+    "Public Utility Commission of Texas",
+    "Texas Water Development Board"
+   ],
+   "counties": [],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-14",
+   "date": "2026-11-14",
+   "title": "Over $19 million for a Lubbock computing cluster, and the announcement gives no install date",
+   "url": "https://texasaidocket.com/articles/2026-11-14/",
+   "entities": [
+    "Nvidia",
+    "Office of the Governor",
+    "Texas CHIPS Office",
+    "Texas Semiconductor Innovation Fund",
+    "Texas Tech University"
+   ],
+   "counties": [
+    "Lubbock"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-11-14-who-sets-it-down",
+   "date": "2026-11-14",
+   "title": "Who sets it down",
+   "url": "https://texasaidocket.com/videos/#2026-11-14-who-sets-it-down",
+   "entities": [
+    "Matrix Renewables",
+    "Navarro County",
+    "SOLV Energy",
+    "Terabase Energy",
+    "Tormes Solar"
+   ],
+   "counties": [
+    "Navarro"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-15",
+   "date": "2026-11-15",
+   "title": "Only 29% of Texas school and district leaders reported a student AI policy, and Texas 2036 counts Texas outside 42 states with some form of school AI guidance",
+   "url": "https://texasaidocket.com/articles/2026-11-15/",
+   "entities": [
+    "Texas 2036",
+    "Texas Legislature",
+    "Texas school districts"
+   ],
+   "counties": [],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-11-15-the-box-on-the-bottom",
+   "date": "2026-11-15",
+   "title": "The box on the bottom",
+   "url": "https://texasaidocket.com/videos/#2026-11-15-the-box-on-the-bottom",
+   "entities": [
+    "Barbours Cut",
+    "Bayport",
+    "ILA",
+    "Kaleris",
+    "Port Houston"
+   ],
+   "counties": [
+    "Harris"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-16",
+   "date": "2026-11-16",
+   "title": "A $200,000 grant funds a one year UT San Antonio pilot that plans to analyze veterans' recorded stories with natural language processing",
+   "url": "https://texasaidocket.com/articles/2026-11-16/",
+   "entities": [
+    "San Antonio Medical Foundation",
+    "South Texas Veterans Health Care System",
+    "UT Health San Antonio",
+    "UT San Antonio"
+   ],
+   "counties": [
+    "Bexar"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-11-16-the-eighth-watcher",
+   "date": "2026-11-16",
+   "title": "The eighth watcher",
+   "url": "https://texasaidocket.com/videos/#2026-11-16-the-eighth-watcher",
+   "entities": [
+    "Axonis",
+    "Clear Creek",
+    "Dickinson Bayou",
+    "Friendswood",
+    "Galveston County Consolidated Drainage District",
+    "League City",
+    "Simplicity Integration"
+   ],
+   "counties": [
+    "Galveston"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-17",
+   "date": "2026-11-17",
+   "title": "Since December 2023 a TEA scoring engine has read English STAAR written answers first, and reading rescore requests rose from 2,758 in spring 2024 to 64,489 this spring",
+   "url": "https://texasaidocket.com/articles/2026-11-17/",
+   "entities": [
+    "Dallas ISD",
+    "STAAR",
+    "Texas Education Agency",
+    "Texas Tribune"
+   ],
+   "counties": [],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-11-17-out-of-the-red-zone",
+   "date": "2026-11-17",
+   "title": "Out of the red zone",
+   "url": "https://texasaidocket.com/videos/#2026-11-17-out-of-the-red-zone",
+   "entities": [
+    "ExxonMobil",
+    "FlexRobotics",
+    "Helmerich & Payne",
+    "Midland",
+    "Permian Basin"
+   ],
+   "counties": [
+    "Midland"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-18",
+   "date": "2026-11-18",
+   "title": "A UT Dallas study paired satellite readings of eight air pollutants from 2022 with CDC cancer data for all 254 Texas counties, and found that counties with more pollution tended to have more cancer",
+   "url": "https://texasaidocket.com/articles/2026-11-18/",
+   "entities": [
+    "CDC",
+    "Copernicus Atmosphere Monitoring Service",
+    "Environmental Monitoring and Assessment",
+    "Sentinel-5 Precursor",
+    "UT Dallas"
+   ],
+   "counties": [],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-11-18-the-bag-is-already-here",
+   "date": "2026-11-18",
+   "title": "The bag is already here",
+   "url": "https://texasaidocket.com/videos/#2026-11-18-the-bag-is-already-here",
+   "entities": [
+    "Google Public Sector",
+    "Houston",
+    "Jet Propulsion Laboratory",
+    "NASA Johnson Space Center",
+    "Physical Intelligence",
+    "iMETRO"
+   ],
+   "counties": [
+    "Harris"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-19",
+   "date": "2026-11-19",
+   "title": "UT Arlington is designing an AI trap meant to keep wild screwworm flies and free the sterile ones, in a $3.1 million USDA project that runs through June 2028",
+   "url": "https://texasaidocket.com/articles/2026-11-19/",
+   "entities": [
+    "APHIS",
+    "Knipling-Bushland Livestock Insects Research Laboratory",
+    "USDA",
+    "USDA Agricultural Research Service",
+    "UT Arlington"
+   ],
+   "counties": [],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-11-19-the-call-comes-first",
+   "date": "2026-11-19",
+   "title": "The call comes first",
+   "url": "https://texasaidocket.com/videos/#2026-11-19-the-call-comes-first",
+   "entities": [
+    "BEACON",
+    "San Antonio",
+    "UT Health San Antonio",
+    "UTSA",
+    "iRemedyACT"
+   ],
+   "counties": [
+    "Frio"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-20",
+   "date": "2026-11-20",
+   "title": "East Texas A&M researchers in Commerce tested AI that checks a drone's location against its own motion sensors, on 96 recorded flights with the in flight test still to come",
+   "url": "https://texasaidocket.com/articles/2026-11-20/",
+   "entities": [
+    "ACM CCS",
+    "Chronos",
+    "East Texas A&M University",
+    "National Science Foundation",
+    "WATCH 2026"
+   ],
+   "counties": [
+    "Hunt"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-11-20-the-window-stays-gold",
+   "date": "2026-11-20",
+   "title": "The window stays gold",
+   "url": "https://texasaidocket.com/videos/#2026-11-20-the-window-stays-gold",
+   "entities": [
+    "Amelia Vance",
+    "Dallas County",
+    "Mesquite ISD",
+    "Panorama Education",
+    "Solara"
+   ],
+   "counties": [
+    "Dallas"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-21",
+   "date": "2026-11-21",
+   "title": "DARPA's Triage Challenge finals at TEEX's Disaster City in College Station tested drones and ground robots that find simulated casualties for human medics",
+   "url": "https://texasaidocket.com/articles/2026-11-21/",
+   "entities": [
+    "DARPA",
+    "DRONE",
+    "Disruptors",
+    "Jeremy Pamplin",
+    "RoboScout",
+    "Stephen Winchell",
+    "TEEX",
+    "Texas A&M Engineering Extension Service"
+   ],
+   "counties": [
+    "Brazos"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-11-21-the-camera-sees-the-curb",
+   "date": "2026-11-21",
+   "title": "The camera sees the curb",
+   "url": "https://texasaidocket.com/videos/#2026-11-21-the-camera-sees-the-curb",
+   "entities": [
+    "City Detect",
+    "City of Dallas",
+    "Dallas Code Compliance",
+    "Dallas County"
+   ],
+   "counties": [
+    "Dallas"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-22",
+   "date": "2026-11-22",
+   "title": "The IC² Institute and Dell Med's AI Learning Lab splits 80 clinicians between Claude and UpToDate with its AI switched off",
+   "url": "https://texasaidocket.com/articles/2026-11-22/",
+   "entities": [
+    "AI Learning Lab",
+    "American Medical Association",
+    "Claude",
+    "Dell Medical School",
+    "IC² Institute",
+    "James Korndorffer",
+    "Sookja Kang",
+    "Tu-Quyen Dao",
+    "UpToDate"
+   ],
+   "counties": [
+    "Travis"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-11-22-the-satellite-points",
+   "date": "2026-11-22",
+   "title": "The satellite points",
+   "url": "https://texasaidocket.com/videos/#2026-11-22-the-satellite-points",
+   "entities": [
+    "ASTERRA",
+    "Arlington",
+    "Arlington Water Utilities",
+    "Paradigm Satellite Leak Detection",
+    "Tarrant County"
+   ],
+   "counties": [
+    "Tarrant"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-24",
+   "date": "2026-11-24",
+   "title": "Texas A&M says Florida's state drone team made its CLARKE disaster damage reader standard procedure",
+   "url": "https://texasaidocket.com/articles/2026-11-24/",
+   "entities": [
+    "AI Institute for Societal Decision Making",
+    "CLARKE",
+    "CRASAR",
+    "David Merrick",
+    "FL-UAS1",
+    "National Science Foundation",
+    "Semafor",
+    "Texas A&M University",
+    "Tom Manzini"
+   ],
+   "counties": [
+    "Brazos"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-11-24-dinner-refuses-to-land",
+   "date": "2026-11-24",
+   "title": "Dinner refuses to land",
+   "url": "https://texasaidocket.com/videos/#2026-11-24-dinner-refuses-to-land",
+   "entities": [
+    "Harris County",
+    "Round Rock",
+    "Spring",
+    "Stony Point High School",
+    "Uber Eats",
+    "Zipline"
+   ],
+   "counties": [
+    "Harris"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-25",
+   "date": "2026-11-25",
+   "title": "UTMB Health adds AI to lung nodule review. About two thirds of its program's nodules came outside screening",
+   "url": "https://texasaidocket.com/articles/2026-11-25/",
+   "entities": [
+    "Amanda Rodriguez",
+    "Bunkerhill",
+    "Shawn Nishi",
+    "US Preventive Services Task Force",
+    "UTMB Health"
+   ],
+   "counties": [
+    "Galveston"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-11-25-two-eyes-on-the-smoke",
+   "date": "2026-11-25",
+   "title": "Two eyes on the smoke",
+   "url": "https://texasaidocket.com/videos/#2026-11-25-two-eyes-on-the-smoke",
+   "entities": [
+    "Hutchinson County",
+    "Pano AI",
+    "Smokehouse Creek fire",
+    "Stinnett",
+    "Texas Panhandle",
+    "Xcel Energy"
+   ],
+   "counties": [
+    "Hutchinson"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-26",
+   "date": "2026-11-26",
+   "title": "Texas Tech says its AI aircraft maintenance tools have been provided to the Army",
+   "url": "https://texasaidocket.com/articles/2026-11-26/",
+   "entities": [
+    "AVX Defense Technologies",
+    "Army Aviation and Missile Command",
+    "GE Aerospace",
+    "Henry Johnston",
+    "Institute for Materials, Manufacturing and Sustainment",
+    "Texas Tech University",
+    "Tommy Dang",
+    "U.S. Army"
+   ],
+   "counties": [
+    "Lubbock",
+    "Tarrant"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-11-26-the-screen-reads-next",
+   "date": "2026-11-26",
+   "title": "The screen reads next",
+   "url": "https://texasaidocket.com/videos/#2026-11-26-the-screen-reads-next",
+   "entities": [
+    "Experion Operations Assistant",
+    "Honeywell",
+    "Jefferson County",
+    "Port Arthur",
+    "TotalEnergies",
+    "delayed coker"
+   ],
+   "counties": [
+    "Jefferson"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-27",
+   "date": "2026-11-27",
+   "title": "Texas comptroller proposes that AI and cloud computing fall outside the data processing tax",
+   "url": "https://texasaidocket.com/articles/2026-11-27/",
+   "entities": [
+    "Don Huffines",
+    "Robin Robinson",
+    "Sarah Eckhardt",
+    "Texas Comptroller of Public Accounts",
+    "Texas Legislature",
+    "Texas Register"
+   ],
+   "counties": [],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-11-27-the-scan-that-cuts-the-line",
+   "date": "2026-11-27",
+   "title": "The scan that cuts the line",
+   "url": "https://texasaidocket.com/videos/#2026-11-27-the-scan-that-cuts-the-line",
+   "entities": [
+    "Aidoc",
+    "Ginny Torno",
+    "Harris County",
+    "Houston",
+    "Houston Methodist",
+    "Texas Medical Center"
+   ],
+   "counties": [
+    "Harris"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-11-28-the-host-he-built",
+   "date": "2026-11-28",
+   "title": "The host he built",
+   "url": "https://texasaidocket.com/videos/#2026-11-28-the-host-he-built",
+   "entities": [
+    "Abbas Zoeb",
+    "Haniya",
+    "Wok & Karahi"
+   ],
+   "counties": [
+    "Harris"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-29",
+   "date": "2026-11-29",
+   "title": "Horizon opened to early users. The release names no owner and no first projects",
+   "url": "https://texasaidocket.com/articles/2026-11-29/",
+   "entities": [
+    "Dan Stanzione",
+    "Fernanda Leite",
+    "Frontera",
+    "Horizon",
+    "John West",
+    "Katie Antypas",
+    "NSF Leadership-Class Computing Facility",
+    "National Science Foundation",
+    "TOP500",
+    "Texas Advanced Computing Center",
+    "The University of Texas at Austin",
+    "Vista"
+   ],
+   "counties": [
+    "Williamson"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-11-29-the-line-that-listens",
+   "date": "2026-11-29",
+   "title": "The line that listens",
+   "url": "https://texasaidocket.com/videos/#2026-11-29-the-line-that-listens",
+   "entities": [
+    "Axon",
+    "Brazos County",
+    "Brazos County 911 District",
+    "Bryan",
+    "Prepared"
+   ],
+   "counties": [
+    "Brazos"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-11-30",
+   "date": "2026-11-30",
+   "title": "A Rice skin sensor that sorts its own signals before any AI sees them",
+   "url": "https://texasaidocket.com/articles/2026-11-30/",
+   "entities": [
+    "Raudel Avila",
+    "Rice University",
+    "Science Advances",
+    "Sungkyunkwan University"
+   ],
+   "counties": [
+    "Harris"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-11-30-the-draft-and-the-check",
+   "date": "2026-11-30",
+   "title": "The draft and the check",
+   "url": "https://texasaidocket.com/videos/#2026-11-30-the-draft-and-the-check",
+   "entities": [
+    "GovAI",
+    "National Weather Service",
+    "Wise County",
+    "Wise County Sheriff's Office"
+   ],
+   "counties": [
+    "Wise"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "film",
+   "id": "film-2026-12-01-june-or-july",
+   "date": "2026-12-01",
+   "title": "June or July",
+   "url": "https://texasaidocket.com/videos/#2026-12-01-june-or-july",
+   "entities": [
+    "AgriLife Research and Extension Center at Corpus Christi",
+    "Coastal Bend",
+    "South Texas",
+    "Texas A&M AgriLife"
+   ],
+   "counties": [
+    "Nueces"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  },
+  {
+   "kind": "deck",
+   "id": "deck-2026-12-02",
+   "date": "2026-12-02",
+   "title": "TSMC asks College Station ISD to limit its school tax, an estimated $354,128,128",
+   "url": "https://texasaidocket.com/articles/2026-12-02/",
+   "entities": [
+    "Brazos County",
+    "College Station ISD",
+    "TSMC",
+    "TSMC Arizona Corporation",
+    "Texas Comptroller of Public Accounts"
+   ],
+   "counties": [
+    "Brazos"
+   ],
+   "agencyai_rows": [],
+   "bills": []
+  }
+ ],
+ "leads": [
+  {
+   "tracker": "agency AI register",
+   "id": "dir-4500111936-90f680",
+   "kind": "purchase",
+   "agency": "Office of the Attorney General of Texas",
+   "seller": "Freeit Data Solutions Inc.",
+   "brands": [
+    "OneTrust"
+   ],
+   "date": "2026-09-14",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-4500111936-90f680/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-po-0018017-19c691",
+   "kind": "purchase",
+   "agency": "Office of the Attorney General of Texas",
+   "seller": "enChoice Inc.",
+   "brands": [
+    "IBM"
+   ],
+   "date": "2026-09-01",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-po-0018017-19c691/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-po-0018011-ae5750",
+   "kind": "purchase",
+   "agency": "Office of the Attorney General of Texas",
+   "seller": "enChoice Inc.",
+   "brands": [
+    "IBM"
+   ],
+   "date": "2026-09-01",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-po-0018011-ae5750/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-4500111515-a79b35",
+   "kind": "purchase",
+   "agency": "Office of the Attorney General of Texas",
+   "seller": "enChoice Inc.",
+   "brands": [
+    "ImageTrust"
+   ],
+   "date": "2026-08-26",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-4500111515-a79b35/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-3700428991-f8f25b",
+   "kind": "purchase",
+   "agency": "Railroad Commission of Texas",
+   "seller": "Carahsoft Technology Corporation",
+   "brands": [
+    "PROGRESS SOFTWARE"
+   ],
+   "date": "2026-08-13",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-3700428991-f8f25b/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-4500110651-ad1bff",
+   "kind": "purchase",
+   "agency": "Texas Parks and Wildlife Department",
+   "seller": "Carahsoft Technology Corporation",
+   "brands": [
+    "Anthropic"
+   ],
+   "date": "2026-07-30",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-4500110651-ad1bff/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-26-0002409-1f48ee",
+   "kind": "purchase",
+   "agency": "Texas Facilities Commission",
+   "seller": "Carahsoft Technology Corporation",
+   "brands": [
+    "Anthropic"
+   ],
+   "date": "2026-07-27",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-26-0002409-1f48ee/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-17880-6007ca",
+   "kind": "purchase",
+   "agency": "Texas Department of Motor Vehicles",
+   "seller": "NAGARRO INC.",
+   "brands": [],
+   "date": "2026-07-22",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-17880-6007ca/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-0000017880-926b7e",
+   "kind": "purchase",
+   "agency": "Texas Department of Motor Vehicles",
+   "seller": "NAGARRO INC.",
+   "brands": [],
+   "date": "2026-07-22",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-0000017880-926b7e/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-930-26-7881-cd372e",
+   "kind": "purchase",
+   "agency": "Texas Treasury Safekeeping Trust Company",
+   "seller": "Carahsoft Technology Corporation",
+   "brands": [
+    "Anthropic"
+   ],
+   "date": "2026-07-20",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-930-26-7881-cd372e/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-4500110126-1eb9a2",
+   "kind": "purchase",
+   "agency": "Texas Department of Motor Vehicles",
+   "seller": "Carahsoft Technology Corporation",
+   "brands": [
+    "Anthropic"
+   ],
+   "date": "2026-07-10",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-4500110126-1eb9a2/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-64689518-23b173",
+   "kind": "purchase",
+   "agency": "Texas Facilities Commission",
+   "seller": "Carahsoft Technology Corporation",
+   "brands": [
+    "Anthropic"
+   ],
+   "date": "2026-06-10",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-64689518-23b173/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-26-00336-627fda",
+   "kind": "purchase",
+   "agency": "Office of the Governor",
+   "seller": "Carahsoft Technology Corporation",
+   "brands": [
+    "Anthropic"
+   ],
+   "date": "2026-06-03",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-26-00336-627fda/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-103-dp008860-24d597",
+   "kind": "purchase",
+   "agency": "Texas Legislative Council",
+   "seller": "Carahsoft Technology Corporation",
+   "brands": [
+    "Anthropic"
+   ],
+   "date": "2026-06-03",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-103-dp008860-24d597/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-0000010285-5361ce",
+   "kind": "purchase",
+   "agency": "Texas Cyber Command",
+   "seller": "Carahsoft Technology Corporation",
+   "brands": [
+    "OpenAI"
+   ],
+   "date": "2026-06-03",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-0000010285-5361ce/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-po-0016550-864eb8",
+   "kind": "purchase",
+   "agency": "Office of the Attorney General of Texas",
+   "seller": "Carahsoft Technology Corporation",
+   "brands": [
+    "Anthropic"
+   ],
+   "date": "2026-05-28",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-po-0016550-864eb8/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-0000010255-b012ff",
+   "kind": "purchase",
+   "agency": "Texas Cyber Command",
+   "seller": "Carahsoft Technology Corporation",
+   "brands": [
+    "Anthropic"
+   ],
+   "date": "2026-05-19",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-0000010255-b012ff/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-103-dp008804-481c73",
+   "kind": "purchase",
+   "agency": "Texas Legislative Council",
+   "seller": "Carahsoft Technology Corporation",
+   "brands": [
+    "Anthropic"
+   ],
+   "date": "2026-04-20",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-103-dp008804-481c73/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-5700205601-2e30ce",
+   "kind": "purchase",
+   "agency": "Railroad Commission of Texas",
+   "seller": "Carahsoft Technology Corporation",
+   "brands": [
+    "PROGRESS SOFTWARE"
+   ],
+   "date": "2026-01-30",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-5700205601-2e30ce/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-327770-ad07ad",
+   "kind": "purchase",
+   "agency": "Texas Department of Transportation",
+   "seller": "Carahsoft Technology Corporation",
+   "brands": [
+    "OpenAI"
+   ],
+   "date": "2026-01-30",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-327770-ad07ad/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-26-0001970-a6a78c",
+   "kind": "purchase",
+   "agency": "Texas Workforce Commission",
+   "seller": "enChoice Inc.",
+   "brands": [
+    "IBM"
+   ],
+   "date": "2025-12-17",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-26-0001970-a6a78c/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-po-0005312-bef9bd",
+   "kind": "purchase",
+   "agency": "Texas General Land Office",
+   "seller": "Freeit Data Solutions Inc.",
+   "brands": [
+    "OneTrust"
+   ],
+   "date": "2025-12-15",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-po-0005312-bef9bd/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-25-0000338-822cad",
+   "kind": "purchase",
+   "agency": "Texas Secretary of State",
+   "seller": "Iron Mountain Information Management Services Inc.",
+   "brands": [
+    "Iron Mountain"
+   ],
+   "date": "2025-11-22",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-25-0000338-822cad/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-po-0014327-0e0def",
+   "kind": "purchase",
+   "agency": "Office of the Attorney General of Texas",
+   "seller": "enChoice Inc.",
+   "brands": [
+    "IBM"
+   ],
+   "date": "2025-10-23",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-po-0014327-0e0def/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-326995-5aa894",
+   "kind": "purchase",
+   "agency": "Office of the Attorney General of Texas",
+   "seller": "enChoice Inc.",
+   "brands": [
+    "ImageTrust"
+   ],
+   "date": "2025-09-29",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-326995-5aa894/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-po-0004510-f1c605",
+   "kind": "purchase",
+   "agency": "Texas General Land Office",
+   "seller": "Carahsoft Technology Corporation",
+   "brands": [
+    "OpenAI"
+   ],
+   "date": "2025-09-04",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-po-0004510-f1c605/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-po-0013502-50ff05",
+   "kind": "purchase",
+   "agency": "Office of the Attorney General of Texas",
+   "seller": "enChoice Inc.",
+   "brands": [
+    "IBM"
+   ],
+   "date": "2025-09-01",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-po-0013502-50ff05/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-po-0013187-74f2d4",
+   "kind": "purchase",
+   "agency": "Office of the Attorney General of Texas",
+   "seller": "enChoice Inc.",
+   "brands": [
+    "IBM"
+   ],
+   "date": "2025-09-01",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-po-0013187-74f2d4/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-po-0013103-604f43",
+   "kind": "purchase",
+   "agency": "Office of the Attorney General of Texas",
+   "seller": "enChoice Inc.",
+   "brands": [
+    "IBM"
+   ],
+   "date": "2025-09-01",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-po-0013103-604f43/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-696-6-ee045193-a7fb8a",
+   "kind": "purchase",
+   "agency": "Texas Department of Criminal Justice",
+   "seller": "LEO Technologies LLC",
+   "brands": [
+    "VERUS"
+   ],
+   "date": "2025-09-01",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-696-6-ee045193-a7fb8a/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-5700190644-c54e28",
+   "kind": "purchase",
+   "agency": "Texas Health and Human Services Commission",
+   "seller": "Carahsoft Technology Corporation",
+   "brands": [
+    "PROGRESS SOFTWARE"
+   ],
+   "date": "2025-06-02",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-5700190644-c54e28/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-contract-cpo-5163",
+   "kind": "contract",
+   "agency": "Texas Department of Information Resources",
+   "seller": "World Wide Technology LLC",
+   "brands": [],
+   "date": "2025-04-11",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-contract-cpo-5163/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-contract-cpo-5131",
+   "kind": "contract",
+   "agency": "Texas Department of Information Resources",
+   "seller": "Carahsoft Technology Corporation",
+   "brands": [],
+   "date": "2025-03-28",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-contract-cpo-5131/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-contract-cpo-5168",
+   "kind": "contract",
+   "agency": "Texas Department of Information Resources",
+   "seller": "Via Science Inc.",
+   "brands": [],
+   "date": "2025-03-07",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-contract-cpo-5168/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-contract-cpo-5160",
+   "kind": "contract",
+   "agency": "Texas Department of Information Resources",
+   "seller": "LANSHORE LLC",
+   "brands": [],
+   "date": "2025-03-06",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-contract-cpo-5160/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-contract-cpo-5155",
+   "kind": "contract",
+   "agency": "Texas Department of Information Resources",
+   "seller": "Rackspace US Inc.",
+   "brands": [],
+   "date": "2025-03-05",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-contract-cpo-5155/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-contract-cpo-5153",
+   "kind": "contract",
+   "agency": "Texas Department of Information Resources",
+   "seller": "Accenture LLP",
+   "brands": [],
+   "date": "2025-02-06",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-contract-cpo-5153/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-contract-cpo-5139",
+   "kind": "contract",
+   "agency": "Texas Department of Information Resources",
+   "seller": "Deloitte Consulting LLP",
+   "brands": [],
+   "date": "2024-12-30",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-contract-cpo-5139/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-po-0010109-459d47",
+   "kind": "purchase",
+   "agency": "Office of the Attorney General of Texas",
+   "seller": "enChoice Inc.",
+   "brands": [
+    "IBM"
+   ],
+   "date": "2024-11-06",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-po-0010109-459d47/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-contract-cpo-5156",
+   "kind": "contract",
+   "agency": "Texas Department of Information Resources",
+   "seller": "TEKsystems Global Services LLC",
+   "brands": [],
+   "date": "2024-09-16",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-contract-cpo-5156/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-po-0008813-956456",
+   "kind": "purchase",
+   "agency": "Office of the Attorney General of Texas",
+   "seller": "enChoice Inc.",
+   "brands": [
+    "IBM"
+   ],
+   "date": "2024-09-01",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-po-0008813-956456/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-po-0008369-299b8e",
+   "kind": "purchase",
+   "agency": "Office of the Attorney General of Texas",
+   "seller": "enChoice Inc.",
+   "brands": [
+    "IBM"
+   ],
+   "date": "2024-09-01",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-po-0008369-299b8e/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-5700170405-2da2b2",
+   "kind": "purchase",
+   "agency": "Office of the Attorney General of Texas",
+   "seller": "enChoice Inc.",
+   "brands": [
+    "IBM"
+   ],
+   "date": "2024-08-12",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-5700170405-2da2b2/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-contract-cpo-5150",
+   "kind": "contract",
+   "agency": "Texas Department of Information Resources",
+   "seller": "NAGARRO INC.",
+   "brands": [],
+   "date": "2024-07-15",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-contract-cpo-5150/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-contract-cpo-5140",
+   "kind": "contract",
+   "agency": "Texas Department of Information Resources",
+   "seller": "CGI TECHNOLOGIES AND SOLUTIONS INC.",
+   "brands": [],
+   "date": "2024-04-22",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-contract-cpo-5140/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-contract-cpo-5149",
+   "kind": "contract",
+   "agency": "Texas Department of Information Resources",
+   "seller": "Slalom Inc",
+   "brands": [],
+   "date": "2024-04-04",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-contract-cpo-5149/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-po-0006896-d5f670",
+   "kind": "purchase",
+   "agency": "Office of the Attorney General of Texas",
+   "seller": "enChoice Inc.",
+   "brands": [
+    "IBM"
+   ],
+   "date": "2024-03-12",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-po-0006896-d5f670/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-321866-14b3fe",
+   "kind": "purchase",
+   "agency": "Office of the Attorney General of Texas",
+   "seller": "enChoice Inc.",
+   "brands": [
+    "ImageTrust"
+   ],
+   "date": "2023-11-07",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-321866-14b3fe/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-696-4-ec051506-28bdd6",
+   "kind": "purchase",
+   "agency": "Texas Department of Criminal Justice",
+   "seller": "LEO Technologies LLC",
+   "brands": [
+    "VERUS"
+   ],
+   "date": "2023-11-01",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-696-4-ec051506-28bdd6/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-3700258812-d69ef2",
+   "kind": "purchase",
+   "agency": "Office of the Attorney General of Texas",
+   "seller": "enChoice Inc.",
+   "brands": [
+    "IBM"
+   ],
+   "date": "2023-09-25",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-3700258812-d69ef2/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-5700136587-44fb86",
+   "kind": "purchase",
+   "agency": "Texas Workforce Commission",
+   "seller": "enChoice Inc.",
+   "brands": [
+    "IBM"
+   ],
+   "date": "2023-09-06",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-5700136587-44fb86/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-321317-5a0439",
+   "kind": "purchase",
+   "agency": "Texas Department of Criminal Justice",
+   "seller": "LEO Technologies LLC",
+   "brands": [
+    "VERUS"
+   ],
+   "date": "2023-08-31",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-321317-5a0439/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-320915-243433",
+   "kind": "purchase",
+   "agency": "Texas Department of Criminal Justice",
+   "seller": "LEO Technologies LLC",
+   "brands": [
+    "VERUS"
+   ],
+   "date": "2023-07-19",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-320915-243433/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-contract-cpo-5165",
+   "kind": "contract",
+   "agency": "Texas Department of Information Resources",
+   "seller": "LEO Technologies LLC",
+   "brands": [],
+   "date": "2023-07-15",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-contract-cpo-5165/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-contract-cpo-5134",
+   "kind": "contract",
+   "agency": "Texas Department of Information Resources",
+   "seller": "CommunityLogiq Software Inc 981319216",
+   "brands": [],
+   "date": "2023-05-31",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-contract-cpo-5134/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-contract-cpo-5138",
+   "kind": "contract",
+   "agency": "Texas Department of Information Resources",
+   "seller": "SmartBridge LLC",
+   "brands": [],
+   "date": "2023-05-25",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-contract-cpo-5138/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "agency AI register",
+   "id": "dir-contract-cpo-5132",
+   "kind": "contract",
+   "agency": "Texas Department of Information Resources",
+   "seller": "PMCS Services Inc.",
+   "brands": [],
+   "date": "2023-04-19",
+   "first_seen": "2026-12-01",
+   "page": "https://texasaidocket.com/agency-ai/dir-contract-cpo-5132/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-1139",
+   "number": "HB 1139",
+   "caption": "Relating to the repeal of the exemptions from sales and use taxes for property used in certain data centers and large data center projects.",
+   "status": "Filed",
+   "date": "2026-11-13",
+   "page": "https://texasaidocket.com/bills/hb-1139/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-1201",
+   "number": "HB 1201",
+   "caption": "Relating to required reporting of rogue artificial intelligence incidents; authorizing civil penalties.",
+   "status": "Filed",
+   "date": "2026-11-17",
+   "page": "https://texasaidocket.com/bills/hb-1201/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-1225",
+   "number": "HB 1225",
+   "caption": "Relating to the portion of the value of property that is a data center that may be exempted from ad valorem taxation under agreements entered into under the Property Redevelopment and Tax Abatement Act.",
+   "status": "Filed",
+   "date": "2026-11-18",
+   "page": "https://texasaidocket.com/bills/hb-1225/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-1245",
+   "number": "HB 1245",
+   "caption": "Relating to required disclosures on certain political advertising that contains altered media; creating a criminal offense.",
+   "status": "Filed",
+   "date": "2026-11-18",
+   "page": "https://texasaidocket.com/bills/hb-1245/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-1250",
+   "number": "HB 1250",
+   "caption": "Relating to a collision data reporting requirement for automated motor vehicle authorization holders.",
+   "status": "Filed",
+   "date": "2026-11-19",
+   "page": "https://texasaidocket.com/bills/hb-1250/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-1252",
+   "number": "HB 1252",
+   "caption": "Relating to requiring an applicant for a permit issued by the Texas Commission on Environmental Quality relating to the operation of a data center to notify the commissioners court of the county in which the data center is or will be located.",
+   "status": "Filed",
+   "date": "2026-11-19",
+   "page": "https://texasaidocket.com/bills/hb-1252/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-1255",
+   "number": "HB 1255",
+   "caption": "Relating to registration and community outreach requirements for large data centers.",
+   "status": "Filed",
+   "date": "2026-11-19",
+   "page": "https://texasaidocket.com/bills/hb-1255/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-1271",
+   "number": "HB 1271",
+   "caption": "Relating to the repeal of the exemptions from sales and use taxes for property used in certain data centers and large data center projects.",
+   "status": "Filed",
+   "date": "2026-11-20",
+   "page": "https://texasaidocket.com/bills/hb-1271/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-1272",
+   "number": "HB 1272",
+   "caption": "Relating to the public disclosure of local economic development agreements involving data centers.",
+   "status": "Filed",
+   "date": "2026-11-20",
+   "page": "https://texasaidocket.com/bills/hb-1272/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-1273",
+   "number": "HB 1273",
+   "caption": "Relating to the siting, construction, permitting, and operation of certain data centers; requiring local option elections; imposing a temporary moratorium; establishing an annual payments to county residents; repealing certain tax exemptions; providing civil penalties.",
+   "status": "Filed",
+   "date": "2026-11-20",
+   "page": "https://texasaidocket.com/bills/hb-1273/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-167",
+   "number": "HB 167",
+   "caption": "Relating to the repeal of the exemptions from sales and use taxes for property used in certain data centers and large data center projects.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-167/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-248",
+   "number": "HB 248",
+   "caption": "Relating to the inclusion of provenance data on certain content created or posted on a social media platform.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-248/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-268",
+   "number": "HB 268",
+   "caption": "Relating to digital citizenship instruction in public schools.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-268/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-273",
+   "number": "HB 273",
+   "caption": "Relating to the use of artificial intelligence by health care providers.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-273/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-280",
+   "number": "HB 280",
+   "caption": "Relating to a prohibition on the use of certain personalized dynamic pricing models by a business in this state.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-280/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-374",
+   "number": "HB 374",
+   "caption": "Relating to certain requirements applicable to governmental entities with respect to an agreement prohibiting the release of information regarding a data center project; providing a civil penalty.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-374/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-405",
+   "number": "HB 405",
+   "caption": "Relating to requiring a business in this state to disclose the use of certain personalized dynamic pricing models.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-405/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-408",
+   "number": "HB 408",
+   "caption": "Relating to the repeal of the exemptions from sales and use taxes for property used in certain data centers and large data center projects.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-408/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-416",
+   "number": "HB 416",
+   "caption": "Relating to a restriction on state agency deployment and use of an artificial intelligence system regarding an employment decision or confidential information.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-416/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-427",
+   "number": "HB 427",
+   "caption": "Relating to a criminal offense for the creation or distribution of certain artificially generated media with the intent to influence the outcome of an election.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-427/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-441",
+   "number": "HB 441",
+   "caption": "Relating to public school instruction and courses in artificial intelligence system usage.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-441/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-474",
+   "number": "HB 474",
+   "caption": "Relating to human oversight and review of decisions and actions involving artificial intelligence systems used by state agencies.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-474/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-487",
+   "number": "HB 487",
+   "caption": "Relating to emergency response procedures for automated motor vehicles operated by an authorization holder.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-487/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-510",
+   "number": "HB 510",
+   "caption": "Relating to human oversight and override for certain high-risk artificial intelligence systems; providing a civil penalty.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-510/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-529",
+   "number": "HB 529",
+   "caption": "Relating to water conservation plans, data center and related facility water use and wastewater reporting, water resource impact assessments, notice to local entities, public participation, and public disclosure; providing for enforcement and fees.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-529/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-547",
+   "number": "HB 547",
+   "caption": "Relating to county noise study requirements and site construction approval for facilities operated by certain large load electric customers, authorizing a fee.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-547/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-561",
+   "number": "HB 561",
+   "caption": "Relating to cybersecurity safeguards, required contractual protections, and civil remedies for certain commercial agreements involving artificial intelligence vendors.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-561/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-585",
+   "number": "HB 585",
+   "caption": "Relating to the requirements for artificial intelligence operations of state agencies, establishing artificial intelligence divisions.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-585/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-587",
+   "number": "HB 587",
+   "caption": "Relating to the authority of a county to regulate the construction of certain industrial and offensive land use facilities.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-587/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-588",
+   "number": "HB 588",
+   "caption": "Relating to a health care facility grant program supporting the use of artificial intelligence technology in scanning medical images for cancer detection.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-588/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-605",
+   "number": "HB 605",
+   "caption": "Relating to the establishment of the Texas Department of Artificial Intelligence and oversight of artificial intelligence systems used by state agencies.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-605/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-625",
+   "number": "HB 625",
+   "caption": "Relating to the labeling of artificial intelligence systems by businesses for commercial purposes.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-625/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-639",
+   "number": "HB 639",
+   "caption": "Relating to required disclosures on certain political advertising that contains altered media; creating a criminal offense.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-639/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-671",
+   "number": "HB 671",
+   "caption": "Relating to required disclosures on certain political advertising that contains altered media; creating a criminal offense.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-671/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-677",
+   "number": "HB 677",
+   "caption": "Relating to a study on employer and state agency use of automated employment decision tools in assessing an applicant's suitability for a position.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-677/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-681",
+   "number": "HB 681",
+   "caption": "Relating to the repeal of the exemptions from sales and use taxes for property used in certain data centers and large data center projects.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-681/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-696",
+   "number": "HB 696",
+   "caption": "Relating to prohibiting certain governmental entities from entering into an agreement prohibiting the entity from releasing certain information regarding a data center project.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-696/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-706",
+   "number": "HB 706",
+   "caption": "Relating to election and public hearing requirements before a municipality may enter into a data center development agreement under certain economic development programs.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-706/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-732",
+   "number": "HB 732",
+   "caption": "Relating to the ineligibility of certain data centers for state and local economic development incentives.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-732/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-734",
+   "number": "HB 734",
+   "caption": "Relating to the public disclosure of local economic development agreements involving data centers.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-734/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-750",
+   "number": "HB 750",
+   "caption": "Relating to the repealing of the sales tax exemption for data centers.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-750/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-813",
+   "number": "HB 813",
+   "caption": "Relating to bullying and cyberbullying in public schools.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-813/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-851",
+   "number": "HB 851",
+   "caption": "Relating to the repeal of the sales and use tax exemptions for data centers and the ineligibility of data centers for enterprise project tax refunds.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-851/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-914",
+   "number": "HB 914",
+   "caption": "Relating to the required disclosure to a consumer that the consumer is interacting with an artificial intelligence system.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-914/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-928",
+   "number": "HB 928",
+   "caption": "Relating to required municipal and county approval to construct a data center.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-928/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-929",
+   "number": "HB 929",
+   "caption": "Relating to a disclosure of the use of generative artificial intelligence in certain political advertising; providing a civil penalty.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-929/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "hb-950",
+   "number": "HB 950",
+   "caption": "Relating to the use of certain algorithmic devices in the determination of residential rental prices.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/hb-950/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "sb-100",
+   "number": "SB 100",
+   "caption": "Relating to bullying and cyberbullying in public schools.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/sb-100/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "sb-156",
+   "number": "SB 156",
+   "caption": "Relating to the use of certain algorithmic devices in the determination of residential rental prices.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/sb-156/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "sb-255",
+   "number": "SB 255",
+   "caption": "Relating to the use of certain algorithmic devices in the determination of residential rental prices.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/sb-255/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "sb-293",
+   "number": "SB 293",
+   "caption": "Relating to the repeal of the exemptions from sales and use taxes for property used in certain data centers and large data center projects.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/sb-293/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "sb-296",
+   "number": "SB 296",
+   "caption": "Relating to the siting, construction, permitting, and operation of certain data centers; requiring local option elections; imposing a temporary moratorium; establishing an annual payments to county residents; repealing certain tax exemptions; providing civil penalties.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/sb-296/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "sb-32",
+   "number": "SB 32",
+   "caption": "Relating to the issuance by the Public Utilities Commission of Texas of a permit for the construction of a large computational load site; providing an administrative penalty.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/sb-32/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "sb-33",
+   "number": "SB 33",
+   "caption": "Relating to the recovery of costs related to providing electricity service to customers at a computational load site.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/sb-33/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "sb-338",
+   "number": "SB 338",
+   "caption": "Relating to data centers.",
+   "status": "Filed",
+   "date": "2026-11-12",
+   "page": "https://texasaidocket.com/bills/sb-338/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "sb-34",
+   "number": "SB 34",
+   "caption": "Relating to county authority to regulate the development of certain large electricity users.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/sb-34/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "sb-35",
+   "number": "SB 35",
+   "caption": "Relating to the sharing of information related to large load customers by the independent organization certified for the ERCOT power region with the Texas Water Development Board.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/sb-35/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "sb-36",
+   "number": "SB 36",
+   "caption": "Relating to the eligibility of data centers and large data center projects to participate in certain incentive programs offered by the state and local governments.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/sb-36/",
+   "coverage": "uncovered",
+   "covered_by": []
+  },
+  {
+   "tracker": "AI bill tracker",
+   "id": "sb-46",
+   "number": "SB 46",
+   "caption": "Relating to required disclosures on certain political advertising that contains altered media; creating a criminal offense.",
+   "status": "Filed",
+   "date": "2026-11-09",
+   "page": "https://texasaidocket.com/bills/sb-46/",
+   "coverage": "uncovered",
+   "covered_by": []
+  }
+ ]
+}

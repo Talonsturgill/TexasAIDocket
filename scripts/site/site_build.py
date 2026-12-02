@@ -38,6 +38,7 @@ import connection_explorer
 import facility_explorer
 import document_demo
 import unlisted_previews
+import coverage
 
 from site_context import *
 from site_pages.watch import *
@@ -394,10 +395,20 @@ def build(out: Path, today: str) -> dict:
     # DIR's vendor sales reports on data.texas.gov. The index is written even before the first
     # reading so the footer link is never a dead one. Every figure is computed by agency_ai.
     _ag = agency_ai.load()
-    _agnums = agency_ai.numerals(_ag)
-    w("agency-ai/index.html", agency_ai_index(_ag, today), _agnums)
+    # WHAT THE DOCKET ALREADY PUBLISHED ABOUT EACH LEAD (owner, 2026-12-02). A purchase or a bill
+    # a deck, a film or an agency story already told is marked and linked, never shown as if
+    # nobody had written it. The titles printed are the stories' own, so their figures are too.
+    _cov = coverage.site_map()
+    _agnums = agency_ai.numerals(_ag) | coverage.numerals({"rows": _cov["rows"]})
+    w("agency-ai/index.html", agency_ai_index(_ag, today, _cov["rows"]), _agnums)
     for _r in agency_ai.published(_ag):
-        w(f"agency-ai/{_r['id']}/index.html", agency_ai_item(_r, _ag, today), _agnums)
+        w(f"agency-ai/{_r['id']}/index.html", agency_ai_item(_r, _ag, today, _cov["rows"]),
+          _agnums)
+    # THE SHARED COVERAGE RECORD, for the pipelines that run outside this repository. The
+    # Dispatch film routine reads it from main. Every story this site published, what each one
+    # names, and every tracker lead with whether a story already covered it.
+    w("coverage/leads.json", json.dumps(coverage.published_record(_cov), indent=1,
+                                        ensure_ascii=False) + "\n")
     # THE SECOND STATE REGISTER. Every numeral on that page is computed by tdlr_projects from
     # the filings, so the authorised set is built by calling the same functions rather than by
     # listing figures here.
@@ -598,11 +609,12 @@ def build(out: Path, today: str) -> dict:
     # figures against the call that made them.
     _bills = bills_ledger()
     if _bills:
-        _bhtml, _bn = bills_index_page(_bills, today)
+        _bhtml, _bn = bills_index_page(_bills, today, _cov["bills"])
         w("bills/index.html", _bhtml, _bn)
         _bnotes = bills_summaries()
         for _b in _bills["bills"].values():
-            _bhtml, _bn = bill_page(_b, _bills, today, _bnotes.get(_b["slug"]))
+            _bhtml, _bn = bill_page(_b, _bills, today, _bnotes.get(_b["slug"]),
+                                    _cov["bills"].get(_b["slug"]))
             w(f"bills/{_b['slug']}/index.html", _bhtml, _bn)
         _bodds = bills_odds_page(today, (_bills.get("session") or {}).get("tag") or "90R")
         if _bodds:

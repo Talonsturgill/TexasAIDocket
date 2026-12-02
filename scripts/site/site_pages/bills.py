@@ -25,6 +25,7 @@ import sys
 import unicodedata
 from pathlib import Path
 
+import coverage
 from site_context import SCHEMA_CTX, SITE_NAME, e, ordinal, page, schema
 
 __all__ = ["bills_index_page", "bill_page", "bills_ledger", "bills_summaries", "bills_odds_page"]
@@ -418,8 +419,12 @@ def _bill_ld(b: dict, leg: str) -> list:
                                                   (b["number"], f"bills/{b['slug']}/")])]
 
 
-def bills_index_page(doc: dict, today: str) -> tuple[str, set]:
+def bills_index_page(doc: dict, today: str, cov: dict | None = None) -> tuple[str, set]:
     nums = Nums()
+    cov = cov or {}
+    for st in cov.values():
+        for x in st["stories"]:
+            nums.text(x["title"])
     bills = sorted(doc["bills"].values(),
                    key=lambda b: (b["number"].split()[0], int(b["number"].split()[1])))
     leg = _session_label(doc)
@@ -435,7 +440,7 @@ def bills_index_page(doc: dict, today: str) -> tuple[str, set]:
         for b in rows:
             nh = next_hearing(b, today)
             trs.append(
-                f'<tr data-bill-search="{e(_search_key(b))}"><th scope="row"><a href="{e(b["slug"])}/">{e(nums.text(b["number"]))}</a></th>'
+                f'<tr data-bill-search="{e(_search_key(b))}"><th scope="row"><a href="{e(b["slug"])}/">{e(nums.text(b["number"]))}</a>{coverage.mark_html(cov.get(b["slug"]), e)}</th>'
                 f'<td><cite>{e(b["caption"])}</cite></td>'
                 f'<td><cite>{e(b["status"])}</cite></td>'
                 f'<td>{nums.when((b.get("last_action") or {}).get("date") or b.get("status_date"))}</td>'
@@ -476,8 +481,14 @@ def bills_index_page(doc: dict, today: str) -> tuple[str, set]:
     return html, nums.allowed
 
 
-def bill_page(b: dict, doc: dict, today: str, summary: dict | None = None) -> tuple[str, set]:
+def bill_page(b: dict, doc: dict, today: str, summary: dict | None = None,
+              cov: dict | None = None) -> tuple[str, set]:
     nums = Nums()
+    for x in (cov or {}).get("stories") or []:
+        nums.text(x["title"])
+    # Folded onto the line above so a bill no story covers renders byte for byte as before.
+    cov_html = ("\n<h2>Coverage</h2><div class=\"prose\">" + coverage.link_html(cov, e) + "</div>"
+                if cov else "")
     leg = nums.text(_session_label(doc))
     number = nums.text(b["number"])
     nh = next_hearing(b, today)
@@ -519,7 +530,7 @@ def bill_page(b: dict, doc: dict, today: str, summary: dict | None = None) -> tu
 <p class="meta" data-prose="data">The bill's caption, in the Legislature's words</p>
 {plain}
 <dl class="dfacts" data-prose="data">{dl}</dl>
-<div class="prose"><p>{_why(b)}</p></div>
+<div class="prose"><p>{_why(b)}</p></div>{cov_html}
 {_odds_section(b, doc, today, nums)}
 {f'<h2>History</h2><table class="rtable" data-prose="data"><thead><tr><th scope="col">Date</th><th scope="col">Action</th></tr></thead><tbody>{hist}</tbody></table>' if hist else ""}
 <h2>Sources</h2>

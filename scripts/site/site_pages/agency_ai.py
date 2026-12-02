@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import agency_ai as ag
+import coverage
 
 from site_context import SCHEMA_CTX, SITE_NAME, e, page, schema
 
@@ -36,7 +37,7 @@ NOT = ("This register is built from what vendors on DIR cooperative contracts re
        "vendors reported to DIR. That can differ from what an agency finally paid.")
 
 
-def _row(r: dict, depth: str) -> str:
+def _row(r: dict, depth: str, cov: dict | None = None) -> str:
     amt = (f'<span class="cbm"><strong class="num">{e(ag.money(r["amount"]))}</strong></span>'
            if r.get("amount") is not None else '<span class="cbm"></span>')
     what = ag.listing([ag.name(b) for b in (r.get("brands") or [])][:3]) or \
@@ -44,11 +45,11 @@ def _row(r: dict, depth: str) -> str:
     when = ag.ordinal(r.get("date")) or ag.ordinal(r.get("start"))
     return (f'<div class="cbrow"><span class="cbd"><a href="{depth}{e(r["id"])}/">'
             f'{e(ag.name(r["agency"]))}</a></span>{amt}'
-            f'<span class="cbs">{e(what)}</span>'
+            f'<span class="cbs">{e(what)}{coverage.mark_html((cov or {}).get(r["id"]), e)}</span>'
             f'<span class="cbc">{e(when)}</span></div>')
 
 
-def agency_ai_index(data: dict, today: str) -> str:
+def agency_ai_index(data: dict, today: str, cov: dict | None = None) -> str:
     rows = ag.published(data)
     buys = [r for r in rows if r["kind"] == "purchase"]
     cons = [r for r in rows if r["kind"] == "contract"]
@@ -85,7 +86,7 @@ def agency_ai_index(data: dict, today: str) -> str:
             f'<div class="cbtable cbagency" data-prose="data">{agencies}</div>'
             '<h2>Every purchase, newest first</h2>'
             '<div class="cbtable" data-prose="data">'
-            + "".join(_row(r, "") for r in buys) + '</div>')
+            + "".join(_row(r, "", cov) for r in buys) + '</div>')
     else:
         body += '<p>No purchase has been read yet.</p>'
     if cons:
@@ -93,7 +94,7 @@ def agency_ai_index(data: dict, today: str) -> str:
                  '<p>DIR awarded these under its solicitation for artificial intelligence '
                  'products and services.</p>'
                  '<div class="cbtable" data-prose="data">'
-                 + "".join(_row(r, "") for r in cons) + '</div>')
+                 + "".join(_row(r, "", cov) for r in cons) + '</div>')
     body += f'<h2>What this register is not</h2><p>{e(NOT)}</p></article>'
     return page(
         # THE TITLE SAYS WHAT A SEARCHER TYPES. The heading asks the reader's question, and
@@ -114,7 +115,7 @@ def agency_ai_index(data: dict, today: str) -> str:
                                  f"agency-ai/{r['id']}/") for r in rows])])
 
 
-def agency_ai_item(r: dict, data: dict, today: str) -> str:
+def agency_ai_item(r: dict, data: dict, today: str, cov: dict | None = None) -> str:
     src = (data.get("sources") or {}).get(r["source"]) or {}
     facts = []
     for label, key in (("Agency", "agency"), ("Vendor", "vendor"), ("Contract", "contract"),
@@ -145,6 +146,7 @@ def agency_ai_item(r: dict, data: dict, today: str) -> str:
         f'<h1>{e(head)}</h1>'
         + _declare([r])
         + "".join(f"<p>{_dated(s, r)}</p>" for s in ag.summary(r, data.get("sources") or {}))
+        + coverage.link_html((cov or {}).get(r["id"]), e)
         + '<h2>What the record says</h2>'
         f'<dl class="agfacts" data-prose="data">{dl}</dl>'
         f'<p class="qnote">Source {links}. First read '

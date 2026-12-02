@@ -176,6 +176,16 @@ def main() -> int:
     raw = doc.get("bills") or {}
     bills = raw if isinstance(raw, dict) else {b["slug"]: b for b in raw}
     rows = fresh(load_changes(LEDGER_DIR / "changes.jsonl"), bills, a.fresh, a.today)
+    # EACH BILL SAYS WHETHER A STORY ALREADY NAMED IT (owner, 2026-12-02). A covered bill is
+    # news again only for what moved since the story, which `moved` already names.
+    sys.path.insert(0, str(ROOT / "scripts" / "site"))
+    import coverage
+    tag = coverage.session_tag(doc)
+    for r in rows:
+        st = coverage.bill_status(bills[r["slug"]], tag)
+        r["coverage"] = (st or {}).get("status", "uncovered")
+        r["covered_by"] = [{k: x[k] for k in ("kind", "date", "title", "url")}
+                           for x in (st or {}).get("stories", [])]
     print(json.dumps(rows, indent=2, ensure_ascii=False))
     return 0
 
