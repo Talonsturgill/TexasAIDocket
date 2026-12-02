@@ -318,6 +318,32 @@ def threads_native(options, reply, title):
     return problems
 
 
+# The Texas email list (owner, December 2nd, 2026, "keep finding ways to grow the Texas AI docket
+# publication"). Every Texas Instagram, Facebook and LinkedIn feed post's first comment ends with
+# one line pointing at the signup page, so a reader who wants each story by email is one tap away.
+# A post sent with no comment gets that line as its comment. The line is added only while the
+# comment stays inside the platform's own comment limit (LinkedIn 1,250 characters, Instagram
+# 2,200, Facebook 8,000), never on a Story, never where comments are off, and never twice.
+SIGNUP_LINE = 'Get each new Texas AI story by email https://texasaidocket.com/subscribe/'
+SIGNUP_COMMENT_LIMITS = {'linkedin': 1250, 'instagram': 2200, 'facebook': 8000}
+
+
+def with_signup(platform, placement, user, options):
+    """End a Texas feed comment with the email signup line, in place."""
+    limit = SIGNUP_COMMENT_LIMITS.get(platform)
+    if limit is None or placement != 'feed' or user != 'default':
+        return
+    if str(options.get('disable_comment', '')).lower() in {'true', '1'}:
+        return
+    comment = options.get('first_comment')
+    if not isinstance(comment, str) or not comment.strip():
+        options['first_comment'] = SIGNUP_LINE
+    elif 'texasaidocket.com/subscribe' not in comment:
+        joined = comment.rstrip() + '\n\n' + SIGNUP_LINE
+        if len(joined) <= limit:
+            options['first_comment'] = joined
+
+
 def new_platform_contract(platform, placement, kind, media, title, options, raw_options):
     """Validate a Threads, Bluesky, Pinterest, Telegram or Discord post in place.
 
@@ -595,6 +621,7 @@ def build(manifest):
         options['first_comment'] = plain_mentions(options['first_comment'])
     if placement == 'story' or str(options.get('disable_comment', '')).lower() in {'true', '1'}:
         options.pop('first_comment', None)
+    with_signup(platform, placement, user, options)
 
     x_contract(platform, placement, kind, media, manifest['title'], options)
     new_platform_contract(platform, placement, kind, media, manifest['title'], options, manifest.get('options', {}))

@@ -336,6 +336,8 @@ class RestTests(unittest.TestCase):
                         self.assertEqual(fields[key], 'What happens next?')
                     if placement == 'story':
                         self.assertNotIn('first_comment', fields)
+                    elif platform in rest.SIGNUP_COMMENT_LIMITS:
+                        self.assertEqual(fields['first_comment'], comment + '\n\n' + rest.SIGNUP_LINE)
                     else:
                         self.assertEqual(fields['first_comment'], comment)
 
@@ -346,9 +348,37 @@ class RestTests(unittest.TestCase):
         _, fields, _, _ = rest.build(m)
         self.assertEqual(fields['description'], 'Watch the hearing.')
         self.assertNotIn('first_comment', fields)
+        tiktok = manifest('tiktok', 'photos', repo='TexasAIDocket')
+        tiktok['options'] = {'description': 'What comes next?'}
+        self.assertNotIn('first_comment', rest.build(tiktok)[1])
+
+    def test_texas_feed_comments_end_with_the_signup_line(self):
         doc = manifest('linkedin', 'document', repo='TexasAIDocket')
         doc['options'] = {'description': 'What comes next?'}
-        self.assertNotIn('first_comment', rest.build(doc)[1])
+        self.assertEqual(rest.build(doc)[1]['first_comment'], rest.SIGNUP_LINE)
+        sources = 'Sources, one record.\nhttps://example.gov/a'
+        for platform in ('facebook', 'instagram', 'linkedin'):
+            with self.subTest(platform=platform):
+                kind = 'document' if platform == 'linkedin' else 'photos'
+                m = manifest(platform, kind, repo='TexasAIDocket')
+                m['options']['first_comment'] = sources
+                self.assertEqual(rest.build(m)[1]['first_comment'],
+                                 sources + '\n\n' + rest.SIGNUP_LINE)
+                m['options']['first_comment'] = sources + '\n' + rest.SIGNUP_LINE
+                self.assertEqual(rest.build(m)[1]['first_comment'].count('/subscribe/'), 1)
+        full = manifest('linkedin', 'document', repo='TexasAIDocket')
+        full['options']['first_comment'] = 'x' * 1240
+        self.assertEqual(rest.build(full)[1]['first_comment'], 'x' * 1240)
+        story = manifest('instagram', 'photos', 'story', repo='TexasAIDocket')
+        self.assertNotIn('first_comment', rest.build(story)[1])
+        off = manifest('facebook', 'photos', repo='TexasAIDocket')
+        off['options']['disable_comment'] = True
+        self.assertNotIn('first_comment', rest.build(off)[1])
+        for platform in ('tiktok', 'youtube', 'x'):
+            options = {}
+            rest.with_signup(platform, 'feed', 'default', options)
+            self.assertEqual(options, {})
+        self.assertNotRegex(rest.SIGNUP_LINE.replace('https://', ''), r'[;:\u2014\u2013]')
 
     def test_plain_public_copy_is_unchanged(self):
         copy = 'The U.S. share rose by 0.5 percent.\n\nWhat comes next?'
