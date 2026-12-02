@@ -78,18 +78,18 @@ Gate repairs made during the art: frame 2 loaded geodata with `fetch()` at rende
 | claims         | PASS   | 50 verified claim(s) |
 | render         | PASS   | 9 slide(s) |
 | qa             | WARN   | 0 fail(s), 4 warn(s) |
-| aggregates     | PASS   | 4 declaration(s), 4 numeric phrase(s) in the render, all re-derived |
-| assembly       | PASS   | 9 slide(s), 23.27 MB, vector |
-| score          | ABSENT | score.json not written yet |
+| aggregates     | STALE  | aggregate_report.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
+| assembly       | PASS   | 9 slide(s), 23.39 MB, vector |
+| score          | STALE  | score.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
 | labels         | ABSENT | label_report.json not written yet. Run scripts/carousel/label_guard.py <run-dir> |
 | quantifiers    | ABSENT | quantifier_report.json not written yet. Run scripts/carousel/quantifier_check.py <run-dir> |
 | verbatim       | ABSENT | verbatim_report.json not written yet. Run scripts/carousel/verbatim_check.py --date <date> |
-| dossiers       | PASS   | 32,997 chars planned |
-| caption        | PASS   | 155 words |
-| craft floor    | PASS   | 9 frame(s), median 1614, floor 291 |
+| dossiers       | PASS   | 33,014 chars planned |
+| caption        | PASS   | 158 words |
+| craft floor    | PASS   | 9 frame(s), median 1614, floor 290 |
 | plan vs render | WARN   | 0 of 57 acceptance item(s) checkable |
 | texan          | WARN   | places Brazos County, College Station, Station ISD / body yes / deadline yes / next step NO |
 | absences       | WARN   | 2 of 4 scoped to a named document, 2 unscoped |
 | numerals       | PASS   | 30 numeral(s) over 9 frame(s), every one reachable |
-| completion     | ABSENT | not scored yet |
+| completion     | FAIL   | THE DECK DID NOT SHIP, so this run is not done |
 <!-- gate-status:end -->
