@@ -1053,6 +1053,17 @@ down it belongs in the run record, never in reader copy.
 Poll, in this order, and stop when you have enough for a solid run rather than exhausting every
 feed:
 
+**EXCEPT THE COMMENT WINDOWS, WHICH ARE SWEPT IN FULL EVERY RUN (owner, December 2nd, 2026).**
+The front page's "Deadlines you can still meet" panel is built only from items whose room is
+`open_comment`, and on December 2nd it showed one window for all of Texas because discovery
+stopped before it reached them. Sources 1, 3 and 4 below are never skipped for having enough
+material. From each, admit every comment window that is still open and fits the docket's scope
+(AI, data centers, large loads and the grid, state AI policy, and federal AI notices), with its
+close date quoted from the source. Also re-read any held seed row whose `held_reason` names a
+missing primary source for a comment window, and promote it once the primary is quoted. On
+December 2nd that was Project No. 59999, the PUCT staff's standard large load interconnection
+agreement, comments due December 14th, 2026.
+
 1. **PUCT calendar RSS** — `puc.texas.gov/agency/calendar/GetCalendarRss.aspx`. The highest value
    poll: project numbers **and** comment deadlines, before they pass.
 2. **PUCT Interchange** by control number for anything the calendar names, plus the numbers

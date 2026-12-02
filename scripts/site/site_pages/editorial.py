@@ -1165,11 +1165,21 @@ def home(items: list, today: str, runs: list | None = None) -> str:
             f'<li><a class="open-now-item {state}" href="item/{e(a["id"])}/">'
             f'<span class="open-now-date">'
             f'<time datetime="{e(a["closes"])}">{e(short_date(a["closes"]))}</time>'
-            f'<span>{e(remaining)}</span></span>'
+            f'<span class="vh">, </span><span>{e(remaining)}</span></span>'
             f'<span class="open-now-copy"><span class="open-now-state">{state_label}</span>'
             f'<span class="open-now-title">{e(a["title"])}</span></span>'
             f'<span class="open-now-go" aria-hidden="true"></span></a></li>')
     action_rows_html = "".join(action_rows)
+
+    # THE INTRO FOLLOWS THE COUNT. "The closest" reads as a selection from many, so beside a
+    # count of one or two it told readers the record was hiding windows or that Texas had only
+    # one door open. When every open window fits in the rows, say that the rows are all of them
+    # and where a new one comes from, rather than implying a longer list sits behind them.
+    if len(act) > 3:
+        open_now_intro = "The closest verified public comment deadlines in the record."
+    else:
+        open_now_intro = ("Every public comment window on the record that is still open, each "
+                          "checked against its source. New windows are added as agencies open them.")
 
     if action_rows_html:
         open_now = f"""
@@ -1179,7 +1189,7 @@ def home(items: list, today: str, runs: list | None = None) -> str:
       <p class="open-now-total"><span class="num">{len(act):02d}</span> verified</p>
     </div>
     <h2 id="open-now-title">Deadlines you can still meet</h2>
-    <p class="open-now-intro">The closest verified public comment deadlines in the record.</p>
+    <p class="open-now-intro">{open_now_intro}</p>
     <ol class="open-now-list">{action_rows_html}</ol>
     <a class="open-now-more" href="questions/taking-part/"><span>See every way to take part</span></a>
   </aside>"""
