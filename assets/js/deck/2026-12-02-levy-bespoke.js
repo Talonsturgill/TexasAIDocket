@@ -7,7 +7,7 @@
  * key (TXT.deckRig(..., { light })) and places its own type, seated with CH.seat. It mounts the type faces and the
  * furniture (CH.start), and hands a frame the helpers below. There is no drawFrame.
  *
- * THE ACCENT. Dusk gold #E0956A means ONE thing: the estimated school levy loss, as the Comptroller's table counts it.
+ * THE ACCENT. Dusk gold #E3A43A means ONE thing: the estimated school levy loss, as the Comptroller's table counts it.
  * Never on a building, a job, a chip, a person, a date, the sun or the levy the district keeps.
  * THE MATERIAL CODE. Warm limestone and pasture are Brazos County. Brushed aluminium and white enamel are the proposed
  * plant and its tools. Paper and board are the filing. Cast concrete is the levy the district keeps.
@@ -28,14 +28,14 @@
     sky: { preset: "v2explainer" },
     ground: "#ffc68a",
     material: "#e9dcc6",
-    accent: "#E0956A",
+    accent: "#E3A43A",
     grade: TXLOOK.grade("explainer")
   });
 
   var N = {};
   N.KEY_SCALE = 1;
   N.W = 1080; N.H = 1350; N.SEED = 20261202; N.TONE = "explainer"; N.P = TXLOOK.palette("explainer"); N.INK = N.P.ink;
-  N.ACCENT = 0xe0956a;        /* dusk gold: the estimated school levy loss, as the Comptroller table counts it, and nothing else */
+  N.ACCENT = 0xe3a43a;        /* dusk gold: the estimated school levy loss, as the Comptroller table counts it, and nothing else */
   N.LIME = 0xe9dcc6; N.PASTURE = 0x8fae4f; N.ALU = 0xc9d3de; N.ENAMEL = 0xf4f6f8; N.COPPER = 0xc8734a; N.PAPER = 0xf6f1e6;
   N.BOARD = 0x2a7fd6; N.INDIGO = 0x2a1e78;
   N.canvasTex = function (THREE, w, h, paint, repeat) {
@@ -46,7 +46,7 @@
   };
   N.rng = function (seed) { var t = seed >>> 0; return function () { t = (t + 0x6D2B79F5) >>> 0; var r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; };
   /* the accent: the estimated loss, dusk gold anodised aluminium so it takes the sky in its faces */
-  N.lossMat = function (K) { return K.mat("lv-loss-gold", { color: 0xe0956a, metalness: 0.7, roughness: 0.32, clearcoat: 0.4, clearcoatRoughness: 0.2 }, true); };
+  N.lossMat = function (K) { return K.mat("lv-loss-gold", { color: 0xe3a43a, metalness: 0.7, roughness: 0.32, clearcoat: 0.4, clearcoatRoughness: 0.2 }, true); };
   /* the levy the district keeps: cast concrete */
   N.concreteMat = function (K) { return K.mat("lv-conc-cast", { color: 0xd9cdb4, metalness: 0, roughness: 0.85 }, true); };
   /* the levy the district keeps: warm copper */

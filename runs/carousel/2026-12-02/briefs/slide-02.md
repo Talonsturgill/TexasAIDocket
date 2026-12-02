@@ -25,7 +25,7 @@ A dek sentence that only describes the picture must describe YOUR picture truthf
 This frame carries no figure in its drawing. It must still be a finished, specific picture.
 
 ## Acceptance (the critic grades against these)
-- the county relief owns at least 40 percent of the frame area
+- the whole county outline is in frame and the relief owns at least 25 percent of the frame area
 - the county relief covers at least 40 percent of the frame
 - the county outline is drawn from the committed TopoJSON, not by hand
 - no site pin, precinct line or ETJ line is drawn
@@ -33,7 +33,7 @@ This frame carries no figure in its drawing. It must still be a finished, specif
 - no numeral on this slide is absent from claims.json or figures.json
 
 ## The spine
-- chassis: `assets/js/deck/2026-12-02-levy-bespoke.js` (declares `bespoke: true`, LOOK V2 tone `explainer`, accent `#E0956A` meaning: the estimated school levy loss, as the Comptroller's table counts it). Load it after `txdeck.js` and `txlook.js`. Helpers: `CH.boot`, `CH.bootFlat`, `CH.stage`, `CH.rig`, `CH.develop`, `CH.seat`, `CH.studioOpts`, `CH.lossMat` (the accent gold, the loss and nothing else), `CH.concreteMat` (the levy kept), `CH.aluMat`, `CH.enamelMat`, `CH.limeMat`, `CH.paperMat`, `CH.woodMat`, `CH.goldMat`.
+- chassis: `assets/js/deck/2026-12-02-levy-bespoke.js` (declares `bespoke: true`, LOOK V2 tone `explainer`, accent `#E3A43A` meaning: the estimated school levy loss, as the Comptroller's table counts it). Load it after `txdeck.js` and `txlook.js`. Helpers: `CH.boot`, `CH.bootFlat`, `CH.stage`, `CH.rig`, `CH.develop`, `CH.seat`, `CH.studioOpts`, `CH.lossMat` (the accent gold, the loss and nothing else), `CH.concreteMat` (the levy kept), `CH.aluMat`, `CH.enamelMat`, `CH.limeMat`, `CH.paperMat`, `CH.woodMat`, `CH.goldMat`.
 - shared models you MAY use (never must): `survey_stake`, `filing_packet`, `chip_die`, `levy_bar` from the chassis's `installKit`. Use assets/geo/tx-counties.topo.json for Brazos County (FIPS 48041) and its neighbours; TXGeo for College Station. No site pin.
 - type faces, counter, kicker, site line and `TXDECK.finish` are fixed. Everything else is yours, including where the type sits.
 - file: `out/2026-12-02/slides/slide-02.html`

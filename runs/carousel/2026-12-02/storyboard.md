@@ -18,7 +18,7 @@ Base: MEASURED SCALE, tone explainer. The Comptroller's twenty year table built 
 
 `assets/js/deck/2026-12-02-levy-bespoke.js`. LOOK V2, tone EXPLAINER (`TXT.V2_WORLD.explainer`, v2explainer), bespoke. Explainer last ran November 26th. Cerulean sky, ice blue horizon, a clean near white key, indigo shadows, never black.
 
-THE ACCENT is dusk gold #E0956A and means ONE thing: the estimated school levy loss, as the Comptroller's table counts it. The pillar crowns (1, 6), the sawn offcut (3), the story pole (4), the channel floors (5), the ten weights (7). Never on the sun, a building, a person, a job, a date or the levy the district keeps.
+THE ACCENT is dusk gold #E3A43A and means ONE thing: the estimated school levy loss, as the Comptroller's table counts it. The pillar crowns (1, 6), the sawn offcut (3), the story pole (4), the channel floors (5), the ten weights (7). Never on the sun, a building, a person, a job, a date or the levy the district keeps.
 
 THE MATERIAL CODE: cast concrete is the levy the district keeps. Dusk gold anodised aluminium is the estimated loss. Red Brazos clay, sandy loam and post oak olive are the county. Galvanized steel and brick are the vernacular a reader knows.
 
@@ -32,7 +32,7 @@ VALUE CUT: frame 5
 
 | token | hex | role |
 |---|---|---|
-| accent | #E0956A | dusk gold, the estimated school levy loss only |
+| accent | #E3A43A | dusk gold, the estimated school levy loss only |
 | concrete | #D9CDB4 | the levy the district keeps |
 | clay | #8C5A3C | Brazos red clay |
 | loam | #C9B393 | sandy loam and straw |
@@ -84,33 +84,9 @@ primary_image:
   - left
   - right
   - bottom
-accent: '#E0956A'
+accent: '#E3A43A'
 job: Stop a reader on twenty years of a school district's tax standing in a field, with the gold showing what the limitation would take.
-claims:
-- c1
-- c4
-- c14
-- c17
-- c18
-- c34
-- c35
-- c36
-- c37
-- c38
-- c39
-- c40
-- c41
-- c42
-- c43
-- c44
-- c45
-- c46
-- c19
-- c20
-- c47
-- c48
-- c49
-- c50
+claims: [c1, c4, c14, c17, c18, c34, c35, c36, c37, c38, c39, c40, c41, c42, c43, c44, c45, c46, c19, c20, c47, c48, c49, c50]
 numerals:
 - value: 354,128,128
   value_from: c17
@@ -148,14 +124,13 @@ acceptance:
 - no numeral on this slide is absent from claims.json or figures.json
 risks:
 - the subject reading as a flat block on a flat field at 432 px
-type:
-  kicker: College Station ISD, Brazos County
-  hook: TSMC asks to limit a school tax, an estimated $354,128,128
-  dek: TSMC Arizona Corporation applied for a JETI school tax limitation with College Station ISD. Each pillar stands for one year of the Comptroller's table and is drawn to illustrate. The gold is the
-    estimated loss.
 data_in_art:
   figure: loss_by_year
   drives: gold crown height of each of the twenty pillars is loss_by_year over pillar_dollars_per_m, concrete height levy_with_by_year over the same, read in code and asserted
+type:
+  kicker: "College Station ISD, Brazos County"
+  hook: "TSMC asks to limit a school tax, an estimated $354,128,128"
+  dek: "TSMC Arizona Corporation applied for a JETI school tax limitation with College Station ISD. Each pillar stands for a tax year in the Comptroller's table and is drawn to illustrate. The gold is the estimated loss."
 ```
 ---
 ```yaml
@@ -170,16 +145,9 @@ primary_image:
   - 1270
   bleeds:
   - right
-accent: '#E0956A'
+accent: none
 job: Put the story on the map and name what the plant would make.
-claims:
-- c4
-- c5
-- c6
-- c7
-- c8
-- c9
-- c31
+claims: [c5, c6, c8, c9, c31]
 numerals:
 - value: '22.6'
   value_from: c31
@@ -205,7 +173,7 @@ art:
   value_structure: LOOK V2 colour, no near black field, lightest is the key's specular on the subject.
 verbatim: []
 acceptance:
-- the county relief owns at least 40 percent of the frame area
+- the whole county outline is in frame and the relief owns at least 25 percent of the frame area
 - the county relief covers at least 40 percent of the frame
 - the county outline is drawn from the committed TopoJSON, not by hand
 - no site pin, precinct line or ETJ line is drawn
@@ -214,10 +182,9 @@ acceptance:
 risks:
 - the subject reading as a flat block on a flat field at 432 px
 type:
-  kicker: Brazos County Precinct 1
-  hook: The county calls it a chip plant, not a data center
-  dek: KCEN reports the site is in College Station's extraterritorial jurisdiction. The application says the plant would make leading-edge logic chips and ties them to the expansion of domestic AI. The
-    county puts the project at $22.6 billion.
+  kicker: "Brazos County Precinct 1"
+  hook: "The county calls it a chip plant, not a data center"
+  dek: "KCEN reports the site is in College Station's extraterritorial jurisdiction. The application says the plant would make leading-edge logic chips and ties them to the expansion of domestic AI. The county puts the project at $22.6 billion."
 ```
 ---
 ```yaml
@@ -233,13 +200,9 @@ primary_image:
   bleeds:
   - left
   - right
-accent: '#E0956A'
+accent: '#E3A43A'
 job: Show the ask as one cut, 47 percent of the bar.
-claims:
-- c14
-- c15
-- c16
-- c17
+claims: [c14, c15, c16, c17]
 numerals:
 - value: '47'
   computed_by: compute.py, benefit_share_pct
@@ -282,13 +245,13 @@ acceptance:
 - no numeral on this slide is absent from claims.json or figures.json
 risks:
 - the subject reading as a flat block on a flat field at 432 px
-type:
-  kicker: The Comptroller's estimate
-  hook: The limit takes an estimated 47 percent of the levy
-  dek: The Comptroller estimates the school levy at $759,302,247 without the limitation and $405,174,120 with it. The gross benefit is $354,128,128. The limitation percent is 50%.
 data_in_art:
   figure: benefit_share_pct
   drives: the gold offcut's share of the bar length is benefit over levy_without, computed in code and asserted
+type:
+  kicker: "The Comptroller's estimate"
+  hook: "The limit takes an estimated 47 percent of the levy"
+  dek: "The Comptroller estimates the school levy at $759,302,247 without the limitation and $405,174,120 with it. The gross benefit is $354,128,128. The limitation percent is 50%."
 ```
 ---
 ```yaml
@@ -305,11 +268,9 @@ primary_image:
   - top
   - left
   - bottom
-accent: '#E0956A'
+accent: '#E3A43A'
 job: Make the biggest single year feel like half a wall.
-claims:
-- c12
-- c18
+claims: [c12, c18]
 numerals:
 - value: '2032'
   value_from: c12
@@ -349,14 +310,14 @@ acceptance:
 - no numeral on this slide is absent from claims.json or figures.json
 risks:
 - the subject reading as a flat block on a flat field at 432 px
-type:
-  kicker: The first incentive year
-  hook: The 2032 estimated levy falls from $80,840,252 to $40,558,366
-  dek: Those are the Comptroller's estimates for 2032, without the limitation and with it. Each course of brick stands for a million dollars.
 data_in_art:
   figure: pier_without_courses
   drives: 'pier height in brick courses: the tall pier FIG.pier_without_courses courses, the short pier FIG.pier_with_courses courses, the gold run of the pole FIG.pole_gold_courses courses, counted in
     code and asserted'
+type:
+  kicker: "The first incentive year"
+  hook: "The 2032 estimated levy falls from $80,840,252 to $40,558,366"
+  dek: "Those are the Comptroller's estimates for 2032, without the limitation and with it. Each course of brick stands for a million dollars."
 ```
 ---
 ```yaml
@@ -371,18 +332,11 @@ primary_image:
   - 1080
   - 1300
   bleeds:
-  - top
-  - bottom
-accent: '#E0956A'
+  - left
+  - right
+accent: '#E3A43A'
 job: Show the surprise in the document, that the loss starts before the incentive does.
-claims:
-- c10
-- c11
-- c34
-- c35
-- c36
-- c37
-- c38
+claims: [c10, c11, c12, c34, c35, c36, c37, c38]
 numerals:
 - value: '2027'
   value_from: c10
@@ -425,13 +379,13 @@ acceptance:
 - no numeral on this slide is absent from claims.json or figures.json
 risks:
 - the subject reading as a flat block on a flat field at 432 px
-type:
-  kicker: Attachment B, 20-Year Analysis
-  hook: The loss starts before the incentive does
-  dek: Construction is projected for 2027 to 2031. In those years the levy with the limitation stays at $276,480. The table counts $123,575,386 of the estimated loss before 2032.
 data_in_art:
   figure: loss_by_year
   drives: row count FIG.table_years, each row's gold floor length loss_by_year on the plate scale, the bracket over FIG.build_years rows, asserted
+type:
+  kicker: "Attachment B, 20-Year Analysis"
+  hook: "The loss starts before the incentive does"
+  dek: "Construction is projected for 2027 to 2031. In those years the levy with the limitation stays at $276,480. The table counts $123,575,386 of the estimated loss before 2032."
 ```
 ---
 ```yaml
@@ -449,16 +403,9 @@ primary_image:
   - left
   - right
   - bottom
-accent: '#E0956A'
+accent: '#E3A43A'
 job: Show where the loss ends, and that from 2042 nothing is taken.
-claims:
-- c13
-- c19
-- c20
-- c47
-- c48
-- c49
-- c50
+claims: [c13, c19, c20, c47, c48, c49, c50]
 numerals:
 - value: 17,597,498
   value_from: c19
@@ -504,18 +451,18 @@ acceptance:
 - no numeral on this slide is absent from claims.json or figures.json
 risks:
 - the subject reading as a flat block on a flat field at 432 px
-type:
-  kicker: Where it ends
-  hook: From 2042 the estimated loss is $0
-  dek: The estimated loss falls to $17,597,498 in 2041, the last incentive year. From 2042 the table puts the levy at $35,000,215 with the limitation and without it.
 data_in_art:
   figure: loss_by_year
   drives: 'pillar height: concrete height levy_with_by_year and gold crown height loss_by_year over pillar_dollars_per_m for each of the twenty pillars, read in code and asserted'
+type:
+  kicker: "Where it ends"
+  hook: "From 2042 the estimated loss is $0"
+  dek: "The estimated loss falls to $17,597,498 in 2041, the last incentive year. From 2042 the table puts the levy at $35,000,215 with the limitation and without it."
 ```
 ---
 ```yaml
 slide: 7
-layout: GRID
+layout: OBJECT_AND_CAPTION
 primary_image:
   subject: a fitted walnut case of ten equal gilt weights in indigo felt pockets, nine seated and one lifted out onto the lid's felt beside its empty pocket
   rect:
@@ -525,14 +472,10 @@ primary_image:
   - 1300
   bleeds:
   - right
-accent: '#E0956A'
+  - bottom
+accent: '#E3A43A'
 job: Show what TSMC would put up against its promise, one tenth of the benefit.
-claims:
-- c17
-- c21
-- c22
-- c23
-- c32
+claims: [c17, c21, c22, c23, c32]
 numerals:
 - value: 35,412,813
   value_from: c21
@@ -574,13 +517,13 @@ acceptance:
 - no numeral on this slide is absent from claims.json or figures.json
 risks:
 - the subject reading as a flat block on a flat field at 432 px
-type:
-  kicker: The bond and the jobs
-  hook: The bond is one tenth of the estimated benefit
-  dek: The performance bond is set at $35,412,813, the one weight of ten lifted out. The law requires 35 jobs paying at least $73,603. The county projects at least 2,099 direct jobs averaging $133,000.
 data_in_art:
   figure: bond_share_pct
   drives: 'weight count: 100 over FIG.bond_share_pct weights, one lifted out, counted in code and asserted'
+type:
+  kicker: "The bond and the jobs"
+  hook: "The bond is one tenth of the estimated benefit"
+  dek: "The performance bond is set at $35,412,813, the one weight of ten lifted out. The law requires 35 jobs paying at least $73,603. The county projects at least 2,099 direct jobs averaging $133,000."
 ```
 ---
 ```yaml
@@ -597,15 +540,9 @@ primary_image:
   - left
   - right
   - bottom
-accent: '#E0956A'
+accent: none
 job: Be honest that nothing is committed, no land bought and no plant decided.
-claims:
-- c24
-- c25
-- c26
-- c27
-- c28
-- c30
+claims: [c24, c25, c26, c27, c28]
 numerals: []
 depth:
   eye: 1.1
@@ -640,9 +577,9 @@ acceptance:
 risks:
 - the subject reading as a flat block on a flat field at 432 px
 type:
-  kicker: Texas or Arizona
-  hook: The only signed agreement is with a land broker
-  dek: TSMC told the state it is weighing Texas against Arizona. It called the limitation a compelling factor, and the Comptroller agreed. Its land agreements don't commit it to buy land.
+  kicker: "Texas or Arizona"
+  hook: "The only signed agreement is with a land broker"
+  dek: "TSMC told the state it is weighing Texas against Arizona. It called the limitation a compelling factor, and the Comptroller agreed. Its land agreements don't commit it to buy land."
 ```
 ---
 ```yaml
@@ -656,14 +593,12 @@ primary_image:
   - 1080
   - 1350
   bleeds:
-  - top
+  - left
   - right
-accent: '#E0956A'
+  - bottom
+accent: none
 job: Leave the reader with the next step and the decision still open.
-claims:
-- c29
-- c30
-- c33
+claims: [c29, c30, c33]
 numerals: []
 depth:
   eye: 1.6
@@ -697,7 +632,7 @@ acceptance:
 risks:
 - the subject reading as a flat block on a flat field at 432 px
 type:
-  kicker: College Station ISD board
-  hook: A public board meeting reported for December 10th
-  dek: Manufacturing Dive reports the College Station ISD board will hold a public meeting December 10th. The governor and the board still have to approve. TSMC has made no final investment decision.
+  kicker: "College Station ISD board"
+  hook: "A public board meeting reported for December 10th"
+  dek: "Manufacturing Dive reports the College Station ISD board will hold a public meeting December 10th. The governor and the board still have to approve. TSMC has made no final investment decision."
 ```

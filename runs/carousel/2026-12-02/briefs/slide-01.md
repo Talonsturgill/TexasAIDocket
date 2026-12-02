@@ -13,7 +13,7 @@ Focal: the 2031 pillar's gold crown on its concrete stub.
 - kicker: `College Station ISD, Brazos County`
 - counter: `01 / 09`
 - headline (verbatim): `TSMC asks to limit a school tax, an estimated $354,128,128`
-- dek (verbatim): `TSMC Arizona Corporation applied for a JETI school tax limitation with College Station ISD. Each pillar stands for one year of the Comptroller's table and is drawn to illustrate. The gold is the estimated loss.`
+- dek (verbatim): `TSMC Arizona Corporation applied for a JETI school tax limitation with College Station ISD. Each pillar stands for a tax year in the Comptroller's table and is drawn to illustrate. The gold is the estimated loss.`
 - labels (optional, keep any you use verbatim): []
 - claim ids (the `src` furniture): `c1 c4 c17 c34 to c50`
 
@@ -34,7 +34,7 @@ What the art must carry: gold crown height of each of the twenty pillars is loss
 - no numeral on this slide is absent from claims.json or figures.json
 
 ## The spine
-- chassis: `assets/js/deck/2026-12-02-levy-bespoke.js` (declares `bespoke: true`, LOOK V2 tone `explainer`, accent `#E0956A` meaning: the estimated school levy loss, as the Comptroller's table counts it). Load it after `txdeck.js` and `txlook.js`. Helpers: `CH.boot`, `CH.bootFlat`, `CH.stage`, `CH.rig`, `CH.develop`, `CH.seat`, `CH.studioOpts`, `CH.lossMat` (the accent gold, the loss and nothing else), `CH.concreteMat` (the levy kept), `CH.aluMat`, `CH.enamelMat`, `CH.limeMat`, `CH.paperMat`, `CH.woodMat`, `CH.goldMat`.
+- chassis: `assets/js/deck/2026-12-02-levy-bespoke.js` (declares `bespoke: true`, LOOK V2 tone `explainer`, accent `#E3A43A` meaning: the estimated school levy loss, as the Comptroller's table counts it). Load it after `txdeck.js` and `txlook.js`. Helpers: `CH.boot`, `CH.bootFlat`, `CH.stage`, `CH.rig`, `CH.develop`, `CH.seat`, `CH.studioOpts`, `CH.lossMat` (the accent gold, the loss and nothing else), `CH.concreteMat` (the levy kept), `CH.aluMat`, `CH.enamelMat`, `CH.limeMat`, `CH.paperMat`, `CH.woodMat`, `CH.goldMat`.
 - shared models you MAY use (never must): `survey_stake`, `filing_packet`, `chip_die`, `levy_bar` from the chassis's `installKit`. levy_bar may help as a reference, but build the pillars properly: 1.2 m square concrete shafts with form tie holes and a dusk gold anodised crown via CH.lossMat and CH.concreteMat. Kit: person, pasture, live_oak, cedar_elm, barbed_wire_fence.
 - type faces, counter, kicker, site line and `TXDECK.finish` are fixed. Everything else is yours, including where the type sits.
 - file: `out/2026-12-02/slides/slide-01.html`
