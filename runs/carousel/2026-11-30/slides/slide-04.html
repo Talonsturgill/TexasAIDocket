@@ -1,0 +1,167 @@
+<!doctype html>
+<!-- 2026-11-30, frame 4 of 9, THE SECOND TRICK. An orthographic raked three quarter cutaway of the skin patch, exploded up
+     faint dashed guides above a blued anodised machined plate: clear peach elastomer sheets with exactly
+     FIG.layers planes of iridescent violet serpentines between them, the lower plane across, the upper lengthwise.
+     The plane count is read from window.FIG and checked. Drawn to illustrate (the caption on frame 1 says so). -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:214px; width:450px; text-align:left">Two layers, one above the other</h1>
+<p class="dek" data-follow="30" style="left:74px; width:352px; font-size:28px">Stacking sensing elements in two layers lets the device tell stretching apart from bending. Raudel Avila of Rice is a corresponding author of the study. He says the signals are separated in the hardware before any AI system sees them.</p>
+<script>window.FIG = {"layers": 2};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-11-30-skin-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The second trick", counter: "04 / 09", src: "c7 c3 c4", fit: { min: 76, max: 92, maxLines: 3 } });
+  const P = CH.P;
+
+  /* THE FIGURE: the number of silicon planes in the stack */
+  const NL = FIG.layers;
+  if (!Number.isInteger(NL) || NL < 1) throw new Error('FIG.layers must be a whole number of planes, got ' + NL);
+
+  const R = CH.stage(TXT, gl, W, { fov: 20, near: 0.001, far: 5, fog: 0 });
+
+  /* THE STUDIO, at true size round a 70 mm fixture: a short floor so the cobalt wall rises behind the stack */
+  const sweep = TXT.studio(R, { tone: CH.TONE, w: 1.4, d: 0.9, h: 0.6, radius: 0.1, env: 0.95, hemi: 0.9, softbox: 3.2, floor: '#9a70ff', wall: '#3550c8', top: '#1f3fa8' });
+  sweep.receiveShadow = false;
+
+  /* THE FIXTURE: a blued anodised machined plate with one shallow pocket the patch seats in */
+  const PW = 0.046, PDp = 0.05, PH = 0.008, POCK = 0.0005, PZ = 0.008;
+  const plate = K.make('machined_plate', { w: PW, d: PDp, h: PH, pockets: 1, pocketDepth: POCK, wall: 0.006, finish: 'fly_cut', floor: 'ground', metal: 'blued' });
+  { /* THE PLATE'S FINISH, redone: fine concentric fly cut rings at low amplitude on blued anodising, quiet at feed size */
+    const ringTex = (base, lite, dark, amp) => CH.canvasTex(THREE, 2048, 2048, (g, w, h) => {
+      g.fillStyle = base; g.fillRect(0, 0, w, h); const r = CH.rng(4404), cxp = w * 0.5, cyp = h * 0.5;
+      for (let rr = 4; rr < w * 0.75; rr += 3.2) { g.strokeStyle = (r() < 0.5 ? lite : dark) + (amp * (0.5 + r() * 0.5)).toFixed(3) + ')'; g.lineWidth = 1.2;
+        g.beginPath(); g.arc(cxp, cyp, rr, 0, Math.PI * 2); g.stroke(); }
+    });
+    const map = ringTex('#2a62c0', 'rgba(150,200,255,', 'rgba(10,30,90,', 0.09);
+    const rough = ringTex('#707070', 'rgba(150,150,150,', 'rgba(70,70,70,', 0.25); rough.colorSpace = THREE.NoColorSpace;
+    const land = new THREE.MeshPhysicalMaterial({ name: 'blued-anodised-flycut', color: 0xffffff, map, roughnessMap: rough, metalness: 0.45, roughness: 0.42, clearcoat: 0.3, clearcoatRoughness: 0.25 });
+    const flo = new THREE.MeshPhysicalMaterial({ name: 'blued-anodised-ground', color: 0x2458b4, metalness: 0.45, roughness: 0.5 });
+    land.userData.txSurface = false; flo.userData.txSurface = false;
+    plate.traverse((m) => { if (!m.isMesh) return;
+      if (Array.isArray(m.material)) m.material = [land, m.material[1]];
+      else if (/floor/.test(m.material.name || '')) m.material = flo; });
+  }
+  /* the plate runs long toward the camera, so it fills the foot of the frame, and short on the left, so its edge stays
+   * clear of the dek. The patch sits in the back of the pocket; the check below proves it fits. */
+  const fixture = new THREE.Group(); fixture.rotation.y = -0.62; plate.position.z = PZ; fixture.add(plate); R.scene.add(fixture);
+  { const pk = plate.userData.pockets[0];
+    if (0.032 / 2 > pk.w / 2 || -PZ - 0.022 / 2 < pk.z - pk.d / 2 || -PZ + 0.022 / 2 > pk.z + pk.d / 2) throw new Error('the patch does not sit inside the pocket'); }
+  TXT.contact(R, fixture);
+  const floorY = PH - POCK;
+
+  /* THE PATCH, exploded. 30 x 20 mm sheets, thickness exaggerated so each reads as a slab */
+  const SW = 0.032, SD = 0.022, ST = 0.0008, GAP = 0.0135;
+  /* A WARM, EVEN ROOM for the clear sheets and the gold, so neither mirrors the violet sweep: a honey dome with one soft
+   * white box overhead. The sheets then read as clear peach and the pads as true gold. */
+  const warmEnv = (() => {
+    const env = new THREE.Scene();
+    env.add(new THREE.Mesh(new THREE.SphereGeometry(20, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
+      vertexShader: 'varying vec3 v; void main(){ v = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: 'varying vec3 v; void main(){ vec3 lo = vec3(0.55,0.36,0.26), hi = vec3(1.0,0.86,0.66); gl_FragColor = vec4(mix(lo, hi, smoothstep(-0.2, 0.8, v.y)), 1.0); }' })));
+    const box = new THREE.Mesh(new THREE.PlaneGeometry(10, 6), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide }));
+    box.material.color.multiplyScalar(2.2); box.position.set(-6, 12, 6); box.lookAt(0, 0, 0); env.add(box);
+    const pm = new THREE.PMREMGenerator(R.renderer), t = pm.fromScene(env, 0.03).texture; pm.dispose(); return t;
+  })();
+  /* clear peach elastomer: a thin tint over what lies behind it, about a third, with a clear coat that catches the key */
+  const elast = new THREE.MeshPhysicalMaterial({ name: 'clear-elastomer', color: 0xffc8a2, metalness: 0, roughness: 0.08, transparent: true, opacity: 0.34,
+    clearcoat: 1, clearcoatRoughness: 0.06, specularIntensity: 0.6, envMap: warmEnv, envMapIntensity: 0.35, depthWrite: false });
+  elast.userData.txSurface = 'glass';
+  const rimMat = new THREE.LineBasicMaterial({ color: 0xffe2c8, transparent: true, opacity: 0.7 });
+  const si = CH.siliconMat(K).clone(); si.color.set(0x8a6cff); si.roughness = 0.12; si.emissive = new THREE.Color(0x3a1fa0); si.emissiveIntensity = 0.6; si.iridescence = 1; si.iridescenceThicknessRange = [260, 640]; si.name = 'sk-si-ribbon';
+  const au = CH.goldMat(K).clone(); au.name = 'gold-contact'; au.color.set(0xe9ac34); au.roughness = 0.26; au.envMap = warmEnv; au.envMapIntensity = 1.2;
+
+  const patch = new THREE.Group(); patch.rotation.y = -0.62; R.scene.add(patch);
+  /* THE EXPLOSION IS A STAGGERED FAN: each level steps back and right of the one below, so each ribbon plane lies in
+   * open air beside the sheet above it. Level 0 stays seated in the pocket. */
+  const STEP_X = 0.0012, STEP_Z = -0.0046;
+  const level = (i) => { const g = new THREE.Group(); g.position.set(i * STEP_X, 0, i * STEP_Z); patch.add(g); return g; };
+  /* a sheet: a thin rounded slab of clear elastomer with a pale rim line so its edge reads against any ground */
+  const sheet = (parent, y) => {
+    const g = new THREE.Group();
+    const sl = TXT.roundedBox(SW, ST, SD, 0.0004, elast); sl.castShadow = false; sl.receiveShadow = true; sl.userData.txBevel = false; sl.renderOrder = 2; g.add(sl);
+    const rim = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(SW, ST, SD)), rimMat); g.add(rim);
+    g.position.y = y + ST / 2; parent.add(g); return g;
+  };
+  /* a ribbon plane: flat serpentines of silicon seated on its sheet, gold contact pads at both ends, `along` x or z */
+  let planes = 0;
+  const ribbonPlane = (parent, y, along) => {
+    const g = new THREE.Group(); g.userData.plane = true;
+    const rows = 3, len = along === 'x' ? SW * 0.8 : SD * 0.8;
+    const span = along === 'x' ? SD * 0.56 : SW * 0.6;
+    for (let r = 0; r < rows; r++) {
+      const off = -span / 2 + r * span / (rows - 1);
+      const sp = CH.serp(len, 0.0016, along === 'x' ? 5 : 3, 0.00058, si); sp.scale.y = 0.45; sp.castShadow = true;
+      const row = new THREE.Group(); row.add(sp);
+      for (const e of [-1, 1]) { const pad = TXT.roundedBox(0.0019, 0.0003, 0.0019, 0.0001, au); pad.position.set(e * len / 2, 0, 0); pad.castShadow = true; row.add(pad); }
+      if (along === 'x') row.position.z = off; else { row.rotation.y = Math.PI / 2; row.position.x = off; }
+      g.add(row);
+    }
+    g.position.y = y + 0.00028; parent.add(g); planes++; return g;
+  };
+  let y = floorY;
+  for (let L = 0; L < NL; L++) {
+    const lv = level(L);
+    sheet(lv, y); ribbonPlane(lv, y + ST, L % 2 ? 'z' : 'x');
+    y += ST + GAP;
+  }
+  sheet(level(NL), y); y += ST;   /* the cover sheet, no silicon on it */
+  const TOP = y;
+  /* THE CHECK: the drawing carries exactly FIG.layers planes */
+  let drawn = 0; patch.traverse((o) => { if (o.userData.plane) drawn++; });
+  if (drawn !== NL || planes !== NL) throw new Error('the stack draws ' + drawn + ' silicon planes, FIG.layers is ' + NL);
+
+  /* THE CAMERA: orthographic, raked 30 degrees, the stack in the right of the frame beside the type column */
+  const SPAN = 0.072;
+  const cam = CH.ortho(THREE, R, SPAN);
+  const EL = 40 * Math.PI / 180, D = 0.6, ctr = new THREE.Vector3(0, (floorY + TOP) / 2, 0);
+  const dir = new THREE.Vector3(0, Math.sin(EL), Math.cos(EL));
+  let look = ctr.clone();
+  for (let it = 0; it < 3; it++) {
+    cam.position.copy(look).addScaledVector(dir, D); cam.lookAt(look); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+    const q = CH.project(THREE, R, [ctr.x, ctr.y, ctr.z]), ex = q[0] - 680, ey = q[1] - 812;
+    const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1), k = SPAN / CH.W;
+    look.addScaledVector(right, ex * k).addScaledVector(up, -ey * k);
+  }
+  cam.position.copy(look).addScaledVector(dir, D); cam.lookAt(look); cam.updateMatrixWorld(true);
+  R._txLook = [look.x, look.y, look.z];
+
+  /* THE KEY: high front left, so ribbon shadows fall back and right onto the sheet below */
+  TXT.deckRig(R, CH.rigSpec(W, 0.2, 4096), Object.assign(CH.rigOpts([0, 0.02, 0], { distance: 0.8, shadowFar: 2, normalBias: 0.0003 }), { light: { az: -40, el: 60 } }));
+  CH.unacne(R, 0.0002);
+  /* the ribbons' casts on the clear sheet below stay a soft violet ghost, never a second dark ribbon */
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow && 'intensity' in l.shadow) { l.shadow.intensity = 0.2; l.shadow.radius = 6; } });
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  { /* the upper right sweep carried to the wonder cobalt and violet as a soft glow, lighten only */
+    cx.save(); cx.globalCompositeOperation = 'screen';
+    const gg = cx.createRadialGradient(930, 250, 10, 930, 250, 520); gg.addColorStop(0, 'rgba(70,110,235,0.42)'); gg.addColorStop(0.5, 'rgba(110,70,220,0.2)'); gg.addColorStop(1, 'rgba(110,70,220,0)');
+    cx.fillStyle = gg; cx.fillRect(0, 0, CH.W, CH.H); cx.restore(); }
+  CH.seat(cx, { a: 0.5, fade: 170 });
+  { /* the bright sweep top sinks a step under the kicker and counter, darken only, in the tone's own deep hue */
+    const g = cx.createLinearGradient(0, 0, 0, 260); g.addColorStop(0, TXLOOK.rgba(P.low, 0.5)); g.addColorStop(0.55, TXLOOK.rgba(P.low, 0.32)); g.addColorStop(1, TXLOOK.rgba(P.low, 0));
+    cx.fillStyle = g; cx.fillRect(0, 0, CH.W, 260); }
+  TXLOOK.footWash(cx, { a: 0.42, height: 220 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>
