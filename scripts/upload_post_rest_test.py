@@ -1053,9 +1053,22 @@ class ScheduleTests(unittest.TestCase):
             for key in ('daily', 'weekend'):
                 hours = entry.get(key, entry['daily'])
                 self.assertEqual(len(hours), 4)
-                self.assertEqual(hours, sorted(hours))
+                self.assertEqual(len(set(hours)), 4)
+                # Listed best first. Bluesky and Pinterest rank a later hour above an earlier one.
+                if platform not in {'bluesky', 'pinterest'}:
+                    self.assertEqual(hours, sorted(hours))
         for platform in ('facebook', 'instagram'):
             self.assertEqual(len(self.w.table(platform, 'story')['daily']), 4)
+
+    def test_slots_are_tried_best_first_within_a_day(self):
+        # 11 PM Central on Wednesday December 2nd: Bluesky's evening slot leads Thursday, then 9 AM.
+        now = self.w.datetime(2026, 12, 3, 5, 0, tzinfo=self.w.timezone.utc)
+        first = self.w.plan('bluesky', 'feed', now)
+        self.assertEqual(self.w.describe(first), 'Thu Dec 3, 7:30 PM Central')
+        second = self.w.plan('bluesky', 'feed', now, pending=[first])
+        self.assertEqual(self.w.describe(second), 'Thu Dec 3, 9:00 AM Central')
+        self.assertEqual(self.w.describe(self.w.plan('pinterest', 'feed', now)), 'Thu Dec 3, 11:00 AM Central')
+        self.assertEqual(self.w.describe(self.w.plan('telegram', 'feed', now)), 'Thu Dec 3, 7:30 AM Central')
 
     def test_next_slot_is_central_time_including_weekends(self):
         # 3:30 AM Central on a winter Wednesday: Instagram's first slot is 6:15 AM CST.
