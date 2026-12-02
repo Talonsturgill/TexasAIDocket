@@ -593,6 +593,42 @@ def verify_mentions(manifest, send):
     return out, [item['name'] for item in skipped]
 
 
+# Comment BILLS (owner, December 2nd, 2026). Texas Instagram reached about 12,000 people in 30 days
+# with 0 link taps and the newsletter had 1 subscriber. An Upload-Post account rule on the Texas
+# Instagram DMs the newsletter signup to anyone who comments BILLS. Two set days a week, and never
+# every post, the deck's Instagram caption ends with one useful ask that names what the reader gets.
+# The owner's worry was that it could feel gimmicky, so it is one line on two days, tied to the bills.
+BILLS_REPOSITORY = 'Talonsturgill/TexasAIDocket'
+BILLS_WEEKDAYS = {1, 3}  # Tuesday and Thursday in Central time (Monday is 0)
+BILLS_SESSION_OPENS = (2027, 1, 12)  # the 90th Legislature convenes January 12th, 2027
+INSTAGRAM_CAPTION_LIMIT = 2200
+
+
+def central_today():
+    """Today's date in the brand's time zone (America/Chicago)."""
+    return post_windows.to_local(datetime.now(timezone.utc)).date()
+
+
+def bills_ask(day):
+    """The comment BILLS line for this Central date, or None on the other five days."""
+    if day.weekday() not in BILLS_WEEKDAYS:
+        return None
+    if (day.year, day.month, day.day) < BILLS_SESSION_OPENS:
+        return "Comment BILLS and we'll DM you free alerts on Texas AI bills before the Legislature opens January 12."
+    return "Comment BILLS and we'll DM you free alerts when Texas AI bills move."
+
+
+def with_bills_ask(repo, platform, placement, title, day=None):
+    """Append the BILLS ask to the Texas deck's Instagram feed caption on its two days."""
+    if repo != BILLS_REPOSITORY or platform != 'instagram' or placement != 'feed':
+        return title
+    ask = bills_ask(day or central_today())
+    if ask is None or re.search(r'\bBILLS\b', title):
+        return title
+    out = title.rstrip() + '\n\n' + ask
+    return out if len(out) <= INSTAGRAM_CAPTION_LIMIT else title
+
+
 def build(manifest):
     """Validate a single bound destination and return path, fields, media, identity."""
     require(isinstance(manifest, dict), 'manifest must be an object')
@@ -652,6 +688,7 @@ def build(manifest):
     # Never promote a discarded URL into a comment. Only the explicit first_comment may carry it.
     title = url_free_copy(plain_mentions(manifest['title']))
     require(title.strip(), 'title/caption must contain text besides a URL')
+    title = with_bills_ask(repo, platform, placement, title)
     for key, value in options.items():
         if key in {'title', 'description', 'caption'} or key.endswith(('_title', '_description', '_caption')):
             require(isinstance(value, str), 'post copy must be text')

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline regression tests. No live provider calls or publishing."""
 import copy
+from datetime import date
 import hashlib
 import json
 from pathlib import Path
@@ -52,6 +53,36 @@ class RestTests(unittest.TestCase):
         mock = patch.object(rest, 'GitState', return_value=self.remote)
         mock.start()
         self.addCleanup(mock.stop)
+        # A Monday, so the Tuesday and Thursday BILLS ask never changes another test's caption.
+        day = patch.object(rest, 'central_today', return_value=date(2026, 12, 7))
+        day.start()
+        self.addCleanup(day.stop)
+
+    def test_bills_ask_on_deck_instagram_tuesday_and_thursday_only(self):
+        m = manifest('instagram', 'video', repo='TexasAIDocket')
+        _, fields, _, _ = rest.build(m)
+        self.assertEqual(fields['title'], 'Released daily edition')
+        for day in (date(2026, 12, 8), date(2026, 12, 10)):
+            with patch.object(rest, 'central_today', return_value=day):
+                _, fields, _, _ = rest.build(manifest('instagram', 'video', repo='TexasAIDocket'))
+                self.assertTrue(fields['title'].startswith('Released daily edition\n\nComment BILLS'))
+                self.assertIn('January 12', fields['title'])
+                self.assertEqual(rest.public_copy_problems('ask', fields['title'], 2200), [])
+        with patch.object(rest, 'central_today', return_value=date(2027, 1, 14)):
+            _, fields, _, _ = rest.build(manifest('instagram', 'photos', repo='TexasAIDocket'))
+            self.assertTrue(fields['title'].endswith('when Texas AI bills move.'))
+
+    def test_bills_ask_never_on_other_placements_brands_or_twice(self):
+        with patch.object(rest, 'central_today', return_value=date(2026, 12, 8)):
+            for m in (manifest('instagram', 'video', repo='TexasAIDispatch'),
+                      manifest('facebook', 'video', repo='TexasAIDocket'),
+                      manifest('instagram', 'video', placement='story', repo='TexasAIDispatch')):
+                _, fields, _, _ = rest.build(m)
+                self.assertNotIn('BILLS', fields['title'])
+            m = manifest('instagram', 'video', repo='TexasAIDocket')
+            m['title'] = 'Released daily edition\n\nComment BILLS for alerts.'
+            _, fields, _, _ = rest.build(m)
+            self.assertEqual(fields['title'].count('BILLS'), 1)
 
     # LinkedIn organization tags (owner, November 30th, 2026).
     HM = {'name': 'Houston Methodist', 'urn': 'urn:li:organization:4529'}
