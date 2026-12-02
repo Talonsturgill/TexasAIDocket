@@ -1,0 +1,80 @@
+name: Past sessions bill record
+
+# The record that every bill's base-rate estimate rests on. It reads every House and Senate bill
+# of past regular sessions from the Legislature's own bulk FTP and keeps one gzipped JSON line per
+# bill under ledger/bills/past/. See scripts/bills/past_sessions.py for why and for the shape.
+#
+# A past session never changes, so this runs by hand when a session ends, not on a schedule.
+# It writes to the branch bill-history-data and never to main, so the record lands on main only
+# through a pull request that passes every check.
+
+on:
+  workflow_dispatch:
+    inputs:
+      sessions:
+        description: "Space separated session tags"
+        default: "87R 88R 89R"
+  push:
+    branches: [bill-odds]
+    paths:
+      - ".github/workflows/bill-history.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bill-history
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        session: [87R, 88R, 89R]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install --quiet --no-deps --requirement requirements.txt
+      - name: Prove the reader can go red
+        run: python3 scripts/bills/past_sessions.py --self-test
+      - name: Read ${{ matrix.session }}
+        if: github.event_name == 'push' || contains(format(' {0} ', inputs.sessions), format(' {0} ', matrix.session))
+        run: python3 scripts/bills/past_sessions.py --collect --session ${{ matrix.session }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: past-${{ matrix.session }}
+          path: ledger/bills/past/
+          if-no-files-found: ignore
+
+  keep:
+    needs: read
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/past
+          pattern: past-*
+          merge-multiple: true
+      - name: Push the record to bill-history-data
+        run: |
+          ls -la "$RUNNER_TEMP/past" || { echo "::error::no session was read"; exit 1; }
+          git config user.name  "texas-ai-docket-bot"
+          git config user.email "bot@texasaidocket.com"
+          git checkout -B bill-history-data
+          mkdir -p ledger/bills/past
+          cp "$RUNNER_TEMP"/past/*.jsonl.gz ledger/bills/past/
+          git add ledger/bills/past
+          git diff --cached --quiet && echo "nothing new" && exit 0
+          git commit -m "bills: past regular sessions from the Legislature FTP"
+          git push --force origin HEAD:bill-history-data
