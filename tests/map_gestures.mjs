@@ -236,25 +236,21 @@ ok('the reset control puts the whole state back',
 ok('...and hides itself again', await page.$eval('#mapreset', (b) => b.hidden));
 
 // ---- THE ONE FINGER PICKER STILL WORKS, which is the thing the gesture layer could break.
-// THE TAP LANDS ON A COUNTY THAT IS NOT A LINK. It used to land on the middle of the drawing,
-// which was safe while the middle of Texas had nothing on the record. Once that county was
-// filed, a tap there did what a tap is meant to do and opened its page, and the readout this
-// asks about was on the page the test had just left. Lit or not, the readout names the county,
-// so the check is the same and the tap no longer depends on which counties have been filed.
-const pick = await page.$$eval('svg.txmap path.c', (ps) => {
-  for (const p of ps) {
-    if (p.closest('a')) continue;
-    const b = p.getBoundingClientRect();
-    if (b.width < 6 || b.height < 6) continue;
-    const x = b.x + b.width / 2, y = b.y + b.height / 2;
-    if (x < 2 || y < 2 || x > innerWidth - 2 || y > innerHeight - 2) continue;
-    const hit = document.elementFromPoint(x, y);
-    if (hit && hit.closest('path.c') === p) return {x, y};
-  }
-  return null;
+const box = await page.$eval('svg.txmap', (s) => {
+  const r = s.getBoundingClientRect();
+  return {x: r.x, y: r.y, w: r.width, h: r.height};
 });
-ok('there is an unlinked county in view to tap', pick !== null);
-await page.touchscreen.tap(pick.x, pick.y);
+// A FINGER DOWN, NOT A TAP. Nearly every county is on the record now, so a real tap on the
+// middle of the state lands on a link and opens that county's page, and the readout this is
+// here to read goes with it. A touchstart dispatched at the element names the county exactly
+// as a thumb does, and since no click follows a synthetic touch, nothing navigates.
+const fingerDown = (x, y) => page.evaluate(([x, y]) => {
+  const map = document.querySelector('svg.txmap');
+  const t = new Touch({identifier: 9, target: map, clientX: x, clientY: y});
+  map.dispatchEvent(new TouchEvent('touchstart', {bubbles: true, cancelable: true,
+    touches: [t], targetTouches: [t], changedTouches: [t]}));
+}, [x, y]);
+await fingerDown(box.x + box.w / 2, box.y + box.h / 2);
 await page.waitForTimeout(120);
 const read = await page.$eval('#mapread', (el) => el.textContent.trim());
 ok('one finger still names the county under it', /County/.test(read), `readout: "${read}"`);
@@ -286,8 +282,9 @@ ok(`zooming grows the smallest county, ${smallest.toFixed(1)}px to `
 //
 // GETTING BOTH REAL AT ONCE takes some care. Two fingers deliberately blank the readout,
 // because a gesture is not a pick, so the pinch that summons the reset button is also what
-// empties the thing beside it. The order that leaves both live is pinch, then tap. The tap
-// has to land on a county that is NOT a link, or it navigates and measures the next page.
+// empties the thing beside it. The order that leaves both live is pinch, then a finger down.
+// It is a dispatched touchstart rather than a tap, because nearly every county is a link now
+// and a real tap would navigate and measure the next page.
 // The map is zoomed several times over by this point, so most counties have been carried off
 // the glass and their centres are coordinates no finger can reach. `elementFromPoint` answers
 // null out there, so the point has to be inside the drawing AND inside the window, and it has
@@ -298,7 +295,6 @@ const quiet = await page.$$eval('svg.txmap path.c', (ps) => {
     x > Math.max(box.left, 0) + 2 && x < Math.min(box.right, innerWidth) - 2 &&
     y > Math.max(box.top, 0) + 2 && y < Math.min(box.bottom, innerHeight) - 2;
   for (const p of ps) {
-    if (p.closest('a')) continue;
     const b = p.getBoundingClientRect();
     if (b.width < 6 || b.height < 6) continue;
     const x = b.x + b.width / 2, y = b.y + b.height / 2;
@@ -308,9 +304,8 @@ const quiet = await page.$$eval('svg.txmap path.c', (ps) => {
   }
   return null;
 });
-ok('there is a county on the record with nothing filed against it, to tap without navigating',
-   quiet !== null);
-await page.touchscreen.tap(quiet.x, quiet.y);
+ok('there is a county on the glass to put a finger on', quiet !== null);
+await fingerDown(quiet.x, quiet.y);
 await page.waitForTimeout(120);
 
 const {rows, skipped} = await page.evaluate(MEASURE, ['#mapread', '#mapreset']);
