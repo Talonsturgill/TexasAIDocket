@@ -1,0 +1,312 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-02, frame 8 of 9, NOTHING SIGNED (rebuild round). An outdoor world under a deepened v2explainer
+     morning sky, through txthree.js close on the latch of a closed galvanized pipe ranch gate: a once folded off white agreement
+     (one empty signature line, a faint illegible stroke, nothing legible) is pinched behind a galvanized chain wrapped twice round the gate stile and a weathered zinc spangled
+     oilfield pipe post (flat welded cap, rough poured concrete collar), closed by a laminated steel padlock. The gate
+     recedes left across low tawny bunchgrass and bare ground to the horizon; a depth pass holds focus on the sheet. No
+     building, stake, person, text, logo, numeral or accent is drawn. This frame carries no figure (window.FIG is empty). -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:116px; width:700px; text-align:left">For this site TSMC's signed agreement is with a land broker</h1>
+<p class="dek" data-follow="26" style="left:74px; width:660px; font-size:29px">TSMC told the state it is weighing Texas against Arizona. It called the limitation a compelling factor, and the Comptroller agreed. Its land agreements don't commit it to buy land.</p>
+
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-02-levy-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* LOCAL COORDINATES: the gate runs along x at z = 0, the road arrives from +z, the pasture lies at -z. The whole
+ * ranch is turned by YAW so the deck's morning sun stands behind the gate and to the left of the camera. */
+const SUN_TURN = 150;          /* degrees between the sun's bearing and the camera's forward */
+const CAM_FOV = 30;
+const CAM_LOCAL = [3.45, 1.45, 2.2];
+const CHAIN_Y = 1.085;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Texas or Arizona", counter: "08 / 09", src: "c24 c25 c26 c27 c28", fit: { min: 70, max: 90, maxLines: 3 } });
+
+  /* ---- HONEST: this frame carries no figure, and draws none ---- */
+
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const rnd = CH.rng(CH.SEED + 8);
+  const R = CH.stage(TXT, gl, W, { fov: CAM_FOV, near: 0.02, far: 5000 });
+
+  /* ---- THE RANCH'S BEARING ---- */
+  const f = CH.bearing(TXT, SUN_TURN);
+  const YAW = Math.atan2(-f[0], -f[1]), cy = Math.cos(YAW), sy = Math.sin(YAW);
+  const wp = (x, y, z) => [x * cy + z * sy, y, -x * sy + z * cy];
+  const place = (obj, x, z, ry, y) => { const p = wp(x, y || 0, z); obj.position.set(p[0], p[1], p[2]); obj.rotation.y = (ry || 0) + YAW; R.scene.add(obj); obj.updateMatrixWorld(true); return obj; };
+  const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh || m.isInstancedMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+
+  /* ---- THE SKY AND THE GROUND ---- */
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2explainer, { clouds: 0.16, zenith: 0x123c9c, horizon: 0x7cb6ee }));
+  TXT.ground(R, { surface: 'grass', color: 0xb39c64, size: 3000, tile: 5, seed: 1202 });
+
+  /* ---- THE GATE: the kit's pipe rail gate, its own small chain taken off so the frame's chain can be built true ---- */
+  const GW = 3.66;
+  const gate = K.make('ranch_gate', { w: GW, finish: 'galvanized', fence: true, seed: 8 });
+  const drop = [];
+  gate.traverse((m) => { if (m.isMesh && m.geometry && m.geometry.type === 'TorusGeometry' && Math.abs(m.geometry.parameters.tube - 0.0045) < 1e-6) drop.push(m); });
+  if (drop.length !== 9) throw new Error('expected the kit latch chain of 9 links, found ' + drop.length);
+  drop.forEach((m) => m.parent.remove(m));
+  /* the oilfield pipe posts: weathered galvanized pipe, dulled grey with white rust, scuffs and a dark wet line at
+     the collar, each topped by a flat welded plate cap and set in a cast concrete collar */
+  const pipeTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    g.fillStyle = '#a3abb2'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 520; i++) { const x = rnd() * w, y = rnd() * h, r0 = 3 + rnd() * 8, n = 5 + Math.floor(rnd() * 3); const v = Math.round(150 + rnd() * 70); g.fillStyle = 'rgba(' + v + ',' + (v + 6) + ',' + (v + 14) + ',0.22)'; g.beginPath(); for (let k = 0; k < n; k++) { const a = k / n * 6.283 + rnd() * 0.6, rr = r0 * (0.6 + rnd() * 0.5); g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.closePath(); g.fill(); }
+    for (let i = 0; i < 160; i++) { g.fillStyle = 'rgba(' + (rnd() < 0.5 ? '96,104,118' : '200,206,212') + ',' + (0.03 + rnd() * 0.06).toFixed(2) + ')'; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 6 + rnd() * 40, 4 + rnd() * 26, rnd() * 3, 0, 7); g.fill(); }
+    for (let i = 0; i < 70; i++) { g.strokeStyle = 'rgba(236,240,244,' + (0.2 + rnd() * 0.35).toFixed(2) + ')'; g.lineWidth = 1 + rnd() * 2; const x = rnd() * w, y = rnd() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (rnd() - 0.5) * 50, y + (rnd() - 0.5) * 8); g.stroke(); }
+    for (let i = 0; i < 900; i++) { g.fillStyle = 'rgba(245,247,250,' + (0.15 + rnd() * 0.35).toFixed(2) + ')'; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 3, 1 + rnd() * 2); }
+    for (let i = 0; i < 26; i++) { const x = rnd() * w; const gr = g.createLinearGradient(0, h * 0.7, 0, h); gr.addColorStop(0, 'rgba(70,74,92,0)'); gr.addColorStop(1, 'rgba(70,74,92,0.35)'); g.fillStyle = gr; g.fillRect(x, h * 0.7, 3 + rnd() * 10, h * 0.3); }
+  });
+  pipeTex.wrapS = pipeTex.wrapT = THREE.RepeatWrapping; pipeTex.repeat.set(1, 3);
+  const postPipe = new THREE.MeshPhysicalMaterial({ map: pipeTex, color: 0xffffff, metalness: 0.55, roughness: 0.58, name: 'galv-pipe-post-weathered' });
+  postPipe.userData.txSurface = 'metal';
+  let posts = 0;
+  gate.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === 0x3a3632) { m.material = postPipe; posts++; } });
+  if (posts < 6) throw new Error('the gate posts were not found to refinish: ' + posts);
+  /* the kit's domed caps and beads come off; a flat plate cap with its weld bead and a concrete collar go on */
+  const caps = [], beads = [];
+  gate.traverse((m) => { if (!m.isMesh || !m.geometry) return; const P = m.geometry.parameters || {};
+    if (m.geometry.type === 'SphereGeometry' && Math.abs(P.radius - 0.06) < 1e-6) caps.push(m);
+    if (m.geometry.type === 'TorusGeometry' && Math.abs(P.radius - 0.058) < 1e-6) beads.push(m); });
+  if (caps.length !== 4) throw new Error('expected 4 post caps on the gate, found ' + caps.length);
+  const weldM = new THREE.MeshPhysicalMaterial({ color: 0x7e8590, metalness: 0.6, roughness: 0.62, name: 'weld-bead-steel' });
+  const collarM = new THREE.MeshPhysicalMaterial({ color: 0xa8a294, roughness: 0.9, metalness: 0, name: 'conc-collar-cast' });
+  collarM.userData.txSurface = 'concrete';
+  caps.forEach((c) => {
+    const x = c.position.x, y = c.position.y; c.parent.remove(c);
+    const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.068, 0.009, 32), postPipe); plate.position.set(x, y + 0.0045, 0); gate.add(plate);
+    const weld = new THREE.Mesh(new THREE.TorusGeometry(0.058, 0.0055, 8, 40), weldM); weld.rotation.x = Math.PI / 2; weld.position.set(x, y + 0.001, 0); gate.add(weld);
+    const collar = TXT.lathe([[0, 0], [0.2, 0], [0.205, 0.025], [0.17, 0.07], [0.11, 0.1], [0.062, 0.11], [0, 0.11]], collarM, { segments: 48 });
+    { const P = collar.geometry.attributes.position; for (let k = 0; k < P.count; k++) { const px = P.getX(k), pz = P.getZ(k), py = P.getY(k), rr = Math.hypot(px, pz); if (rr < 0.07) continue; const a = Math.atan2(pz, px), n = 1 + 0.12 * Math.sin(a * 3 + x * 7) + 0.07 * Math.sin(a * 7 + 1.3) + (rnd() - 0.5) * 0.06; P.setX(k, px * n); P.setZ(k, pz * n); P.setY(k, py * (1 + (rnd() - 0.5) * 0.25)); } P.needsUpdate = true; collar.geometry.computeVertexNormals(); }
+    collar.position.set(x, -0.035, 0); collar.userData.txBevel = false; gate.add(collar);
+  });
+  beads.forEach((b) => b.parent.remove(b));
+  shadowAll(gate); place(gate, 0, 0, 0);
+  const POST_X = GW / 2 + 0.1, STILE_X = GW / 2 - 0.04;
+
+  /* ---- THE FENCE LINE carried on past the gate's own H braces, both ways to the haze ---- */
+  const FL = 60, fenceEnd = GW / 2 + 0.1 + 5.0;
+  const fences = [];
+  for (const s of [-1, 1]) { const fe = K.make('barbed_wire_fence', { length: FL, strands: 4, spacing: 3.6, seed: 20 + s }); shadowAll(fe); place(fe, s * (fenceEnd + FL / 2), 0, 0); fences.push(fe); }
+
+  /* ---- THE ROAD: pale caliche, arriving from the camera's side and stopping at the gate ---- */
+  const RL = 46;
+  const road = K.make('caliche_road', { length: RL, width: 4.8, curve: 0.04, centerGrass: true, verge: 0.6, ground: 0x8f9a48, seed: 4 });
+  /* the verge tufts take the pasture's own olive, so the grass at the post foot reads as grass and not as pale straw */
+  let tuftsTinted = 0;
+  road.traverse((m) => { if (m.isMesh) { m.receiveShadow = true; if (!m.isInstancedMesh && m.material && m.material.color) { m.material = m.material.clone(); m.material.color.set(0xe4cfa8); } } if (m.isInstancedMesh && m.material && m.material.color) { m.material = m.material.clone(); m.material.color.multiply(new THREE.Color(0xe6d8a8)); tuftsTinted++; } });
+  place(road, 0.0, RL / 2 + 0.2, 0);
+
+  /* ---- THE PASTURE: uncut fall grass past the gate to the horizon, a mown strip along the fence ---- */
+  const fields = [];
+  for (const x of [-60, -40, -20, 0, 20]) for (const [z, d] of [[-12.8, 1.1], [-36.8, 0.8], [-60.8, 0.6]]) fields.push([x, z, d]);
+  fields.push([-16.5, 13.5, 0.7], [-40.5, 13.5, 0.6], [16.5, 13.5, 0.7]);
+  /* a closer band laid over the fence line, so the uncut grass reaches the wire rather than thinning out short of it */
+  for (const x of [-36, -18, 0, 18, 36]) fields.push([x, -6.6, 1.2, 12]);
+  fields.forEach(([x, z, d, dd], i) => {
+    const p = K.make('pasture', { width: 30, depth: dd || 24, height: 0.26, density: d * 0.55, season: 'summer', flowers: 'none', drift: 0.5, seed: 30 + i });
+    p.traverse((m) => { if ((m.isMesh || m.isInstancedMesh) && m.material && m.material.color) { m.material = m.material.clone(); m.material.color.multiply(new THREE.Color(0xe2e8b4)); } });
+    place(p, x, z, 0);
+  });
+
+  /* ---- THE CHAIN: galvanized proof coil wrapped twice round the latch post and the gate's end stile ---- */
+  const galv = new THREE.MeshPhysicalMaterial({ color: 0xd4dbe4, metalness: 0.92, roughness: 0.3, clearcoat: 0.3, clearcoatRoughness: 0.25, name: 'galv-steel-chain' });
+  galv.userData.txSurface = 'metal';
+  const LR = 0.022, LT = 0.0066, LS = 1.55, PITCH = 2 * (LR * LS - LT) * 0.93;
+  const linkGeo = new THREE.TorusGeometry(LR, LT, 14, 36);
+  const chain = new THREE.Group();
+  const UP = V(0, 1, 0);
+  const linkAt = (p, t, k) => {
+    const Y = t.clone().normalize();
+    let Z = (k % 2 === 0) ? UP.clone().sub(Y.clone().multiplyScalar(UP.dot(Y))) : Y.clone().cross(UP);
+    if (Z.lengthSq() < 1e-6) Z = V(1, 0, 0).sub(Y.clone().multiplyScalar(Y.x)); Z.normalize();
+    const X = Y.clone().cross(Z).normalize();
+    const m = new THREE.Mesh(linkGeo, galv); m.scale.set(1, LS, 1);
+    m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z));
+    m.position.copy(p); m.castShadow = true; m.receiveShadow = true; chain.add(m); return m;
+  };
+  /* lay links along a polyline at the chain's pitch */
+  const layLinks = (pts, k0) => {
+    let k = k0 || 0, carry = 0; const out = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i], b = pts[i + 1], seg = b.clone().sub(a), L = seg.length(), t = seg.clone().normalize();
+      let s = carry;
+      while (s <= L) { out.push(linkAt(a.clone().add(t.clone().multiplyScalar(s)), t, k++)); s += PITCH; }
+      carry = s - L;
+    }
+    return out;
+  };
+  /* two turns, each an ellipse hugging post and stile, the second a link lower and a touch wider */
+  const xc = (STILE_X - 0.021 - 0.036 + POST_X + 0.057 + 0.036) / 2, A = (POST_X + 0.057 + 0.036 - (STILE_X - 0.021 - 0.036)) / 2, B = 0.1;
+  const wrapPts = [];
+  for (let turn = 0; turn < 2; turn++) {
+    for (let i = 0; i <= 64; i++) {
+      const th = Math.PI / 2 + (i / 64) * Math.PI * 2;
+      const grow = turn * 0.008 + (i / 64) * 0.004;
+      const sag = 0.012 * Math.max(0, Math.sin(th));               /* the front of each turn hangs a little */
+      wrapPts.push(V(xc + Math.cos(th) * (A + grow), CHAIN_Y - turn * 0.044 - (i / 64) * 0.044 - sag, Math.sin(th) * (B + grow)));
+    }
+  }
+  const nWrap = layLinks(wrapPts, 0).length;
+  /* the padlock hangs at the front of the wrap, its shackle through the first and last links */
+  const front = V(xc, CHAIN_Y - 0.012, B + 0.006);
+  /* the free tail: from the lock down past the bottom rail, swinging a little toward the camera */
+  const tailPts = [V(xc + 0.012, CHAIN_Y - 0.085, B + 0.012), V(xc + 0.03, CHAIN_Y - 0.2, B + 0.03), V(xc + 0.036, CHAIN_Y - 0.33, B + 0.045), V(xc + 0.03, CHAIN_Y - 0.43, B + 0.05)];
+  const nTail = layLinks(tailPts, 1).length;
+  if (nWrap < 20 || nTail < 6) throw new Error('chain too short: wrap ' + nWrap + ' tail ' + nTail);
+
+  /* ---- THE PADLOCK: laminated steel plates, riveted, a hardened shackle. No mark, no maker, no numeral ---- */
+  const lock = new THREE.Group();
+  const lamSteel = new THREE.MeshPhysicalMaterial({ color: 0xc9d0da, metalness: 0.88, roughness: 0.34, clearcoat: 0.2, name: 'laminated-steel-padlock' });
+  lamSteel.userData.txSurface = 'brushed';
+  const lamEdge = new THREE.MeshPhysicalMaterial({ color: 0x5a5f78, metalness: 0.7, roughness: 0.5, name: 'laminated-steel-seam' });
+  const shackleM = new THREE.MeshPhysicalMaterial({ color: 0xeef2f8, metalness: 1, roughness: 0.18, name: 'hardened-steel-shackle' });
+  shackleM.userData.txSurface = 'metal';
+  const BW = 0.084, BH = 0.07, BD = 0.036, NP = 12;
+  const core = TXT.roundedBox(BW - 0.003, BH, BD - 0.003, 0.004, lamEdge); core.position.y = -BH / 2; lock.add(core);
+  for (let i = 0; i < NP; i++) {
+    const h = BH / NP, pl = TXT.roundedBox(BW, h * 0.86, BD, Math.min(0.0035, h * 0.4), lamSteel);
+    pl.position.y = -h * (i + 0.5); lock.add(pl);
+  }
+  for (const sx of [-1, 1]) for (const syy of [-1, 1]) {
+    const rv = new THREE.Mesh(new THREE.SphereGeometry(0.0034, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), shackleM);
+    rv.rotation.x = Math.PI / 2; rv.position.set(sx * (BW / 2 - 0.008), -BH / 2 + syy * (BH / 2 - 0.008), BD / 2); lock.add(rv);
+  }
+  const SW = 0.044, SH = 0.06, SR = 0.0075, sp = [];
+  for (let i = 0; i <= 24; i++) { const a = Math.PI * i / 24; sp.push([-Math.cos(a) * SW / 2, SH - SW / 2 + Math.sin(a) * SW / 2, 0]); }
+  const shk = TXT.tube([[-SW / 2, -0.004, 0], [-SW / 2, SH - SW / 2, 0], ...sp, [SW / 2, SH - SW / 2, 0], [SW / 2, -0.004, 0]], SR, shackleM, { segments: 120, radial: 16, tension: 0.1 });
+  lock.add(shk);
+  shadowAll(lock);
+  /* face the lock to the camera, hung so its shackle crown sits in the wrap's front link */
+  const camW = V(...wp(...CAM_LOCAL));
+  lock.position.set(front.x, front.y - SH + 0.004, front.z + 0.014);
+  lock.rotation.set(0.12, Math.atan2(CAM_LOCAL[0] - front.x, CAM_LOCAL[2] - front.z), 0.04);
+  chain.add(lock);
+  /* ---- THE ONE PAPER: a folded sheet tucked under the chain against the stile, blank to the eye ---- */
+  const paper = new THREE.Group();
+  /* the agreement: once folded, warm off white, a soft shade along the crease, and on the lower leaf one empty
+     signature line with a faint illegible stroke above it. Nothing on it can be read */
+  const sheetTex = (lowerLeaf) => CH.canvasTex(THREE, 512, 336, (g, w, h) => {
+    g.fillStyle = '#efe6d2'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 900; k++) { g.fillStyle = 'rgba(150,130,100,' + (0.02 + rnd() * 0.04).toFixed(3) + ')'; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2, 1); }
+    const cg = g.createLinearGradient(0, lowerLeaf ? 0 : h, 0, lowerLeaf ? h * 0.18 : h * 0.82); cg.addColorStop(0, 'rgba(120,100,90,0.22)'); cg.addColorStop(1, 'rgba(120,100,90,0)'); g.fillStyle = cg; g.fillRect(0, 0, w, h);
+    if (lowerLeaf) {
+      g.strokeStyle = 'rgba(90,86,110,0.55)'; g.lineWidth = 2; g.beginPath(); g.moveTo(w * 0.14, h * 0.8); g.lineTo(w * 0.62, h * 0.8); g.stroke();
+      g.strokeStyle = 'rgba(52,58,110,0.42)'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(w * 0.17, h * 0.76);
+      for (let t = 0; t <= 1.0001; t += 0.02) { const x = w * (0.17 + t * 0.36), y = h * (0.74 - 0.05 * Math.sin(t * 19) * (1 - t * 0.5) - t * 0.03); g.lineTo(x, y); }
+      g.stroke();
+    }
+  });
+  const paperM = new THREE.MeshPhysicalMaterial({ map: sheetTex(false), color: 0xe6dcc6, roughness: 0.92, metalness: 0, sheen: 0.25, sheenColor: 0xf6ead2, emissive: 0x2a2216, emissiveIntensity: 0.45, side: THREE.DoubleSide, name: 'paper-sheet-folded' });
+  const paperLowM = paperM.clone(); paperLowM.map = sheetTex(true); paperLowM.name = 'paper-sheet-folded-leaf';
+  paperM.userData.txSurface = false;
+  const PW = 0.216, PH = 0.14;
+  const panel = (bend, mat, lift) => { const g = new THREE.PlaneGeometry(PW, PH, 12, 8), P = g.attributes.position;
+    for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i); P.setZ(i, Math.sin((x / PW + 0.5) * Math.PI) * 0.006 * bend + (y / PH) * (y / PH) * 0.004 + (lift ? lift * Math.pow(Math.max(0, (x / PW + 0.5) - 0.7) / 0.3, 2) * Math.pow(Math.max(0, 0.5 - y / PH - 0.6 + 0.5) / 0.4, 2) : 0)); }
+    g.computeVertexNormals(); const m = new THREE.Mesh(g, mat || paperM); m.castShadow = true; m.receiveShadow = true; return m; };
+  const upper = panel(1, paperM, 0); upper.position.y = PH / 2; paper.add(upper);
+  const lowerHinge = new THREE.Group(); lowerHinge.rotation.x = 0.16; paper.add(lowerHinge);
+  const lower = panel(-1, paperLowM, 0.022); lower.position.y = -PH / 2; lowerHinge.add(lower);
+  /* the crease: a fine shaded line on the fold, and where each turn of chain pinches the sheet, a soft shadow */
+  const pinchTex = CH.canvasTex(THREE, 64, 64, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const pinchM = new THREE.MeshBasicMaterial({ alphaMap: pinchTex, color: 0x3a2c5a, transparent: true, opacity: 0.5, depthWrite: false, name: 'chain-pinch-shadow' }); pinchM.userData.txSurface = false;
+  for (const [yy, hh, op] of [[0.092, 0.03, 0.2], [0.05, 0.03, 0.18], [0.003, 0.008, 0.22]]) { const sh = new THREE.Mesh(new THREE.PlaneGeometry(PW * 0.98, hh), pinchM.clone()); sh.material.opacity = op; sh.position.set(0, yy, 0.0115); upper.add(sh); }
+  let paperPanels = 0; paper.traverse((m) => { if (m.isMesh && (m.material === paperM || m.material === paperLowM)) paperPanels++; });
+  if (paperPanels !== 2) throw new Error('the folded sheet wants two panels, has ' + paperPanels);
+  paper.position.set(STILE_X + 0.0, CHAIN_Y - 0.1, 0.07); paper.rotation.set(-0.08, 0.32, -0.12);
+  chain.add(paper);
+  place(chain, 0, 0, 0);
+
+  /* ---- CONTACT: a soft occlusion at the foot of every post the gate and the fences stand on ---- */
+  const aoTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.45, 'rgba(255,255,255,0.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const aoMat = new THREE.MeshBasicMaterial({ map: aoTex, color: 0x1c1650, transparent: true, opacity: 0.7, depthWrite: false, name: 'contact-occlusion' });
+  aoMat.userData.txSurface = false;
+  let feet = 0;
+  const footAt = (bb) => {
+    const sz = bb.getSize(V(0, 0, 0));
+    if (bb.min.y > 0.05 || sz.y < 0.9 || Math.max(sz.x, sz.z) > 0.35) return;
+    const c = bb.getCenter(V(0, 0, 0)), r = Math.max(sz.x, sz.z) * 3.2 + 0.12;
+    const d = new THREE.Mesh(new THREE.PlaneGeometry(r, r), aoMat); d.rotation.x = -Math.PI / 2; d.position.set(c.x, 0.012, c.z); d.renderOrder = 2; R.scene.add(d); feet++;
+  };
+  [gate, ...fences].forEach((grp) => grp.traverse((m) => {
+    if (m.isInstancedMesh) {
+      if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+      const M4 = new THREE.Matrix4();
+      for (let i = 0; i < m.count; i++) { m.getMatrixAt(i, M4); footAt(m.geometry.boundingBox.clone().applyMatrix4(M4.premultiply(m.matrixWorld))); }
+      return;
+    }
+    if (m.isMesh) footAt(new THREE.Box3().setFromObject(m));
+  }));
+  /* the fence kit merges its posts into one buffer, so their feet are laid where its own layout puts them */
+  fences.forEach((fe) => {
+    const L = FL, sp = 3.6, nSp = Math.max(1, Math.round((L - 5) / sp)), xs = [];
+    for (let i = 0; i <= nSp; i++) xs.push([-L / 2 + 2.5 + i * (L - 5) / nSp, 0.05]);
+    for (const e of [-L / 2, L / 2]) { xs.push([e, 0.12], [e - Math.sign(e) * 2.3, 0.1]); }
+    xs.forEach(([x, rr]) => { const w = fe.localToWorld(V(x, 0, 0)); footAt(new THREE.Box3(V(w.x - rr, 0, w.z - rr), V(w.x + rr, 1.4, w.z + rr))); });
+  });
+  if (feet < 30) throw new Error('found only ' + feet + ' post feet for contact');
+
+  /* ---- THE CAMERA: gate height, raked across the gate from in front of the latch post ---- */
+  const paperW = V(...wp(STILE_X + 0.03, CHAIN_Y - 0.06, 0.08));
+  const LOOK = CH.aim(THREE, R, TXT, wp(...CAM_LOCAL), [paperW.x, paperW.y, paperW.z], 780, 880, CAM_FOV);
+  TXT.frame(R, { fov: CAM_FOV, from: wp(...CAM_LOCAL), look: LOOK });
+
+  /* ---- THE KEY: the deck's morning sun, behind the gate on the camera's left ---- */
+  CH.rig(TXT, R, W, 22, wp(0, 0, -1), { map: 4096, distance: 60, shadowFar: 140, normalBias: 0.012 });
+
+  const shot = await TXT.snapshot(R, {});
+  /* ---- FOCUS on the sheet: a depth pass, the near ground and the far pasture drawn from a blurred copy ---- */
+  R.camera.updateMatrixWorld(true);
+  const FOCUS = R.camera.position.distanceTo(paperW);
+  const WW = gl.width, HH = gl.height;
+  const sharp = document.createElement('canvas'); sharp.width = WW; sharp.height = HH; sharp.getContext('2d').drawImage(gl, 0, 0);
+  const fragDoF = 'uniform float uF; varying float vD; void main(){ float m = max(smoothstep(0.25, 1.1, uF - vD), 0.55 * smoothstep(1.2, 9.0, vD - uF)); gl_FragColor = vec4(m, m, m, 1.0); }';
+  const depthMat = new THREE.ShaderMaterial({ uniforms: { uF: { value: FOCUS } }, toneMapped: false, fog: false, side: THREE.DoubleSide,
+    vertexShader: 'varying float vD; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vD = -mv.z; gl_Position = projectionMatrix * mv; }', fragmentShader: fragDoF });
+  const instDepth = new THREE.ShaderMaterial({ uniforms: { uF: { value: FOCUS } }, toneMapped: false, fog: false, side: THREE.DoubleSide,
+    vertexShader: 'varying float vD; void main(){ vec4 mv = modelViewMatrix * instanceMatrix * vec4(position,1.0); vD = -mv.z; gl_Position = projectionMatrix * mv; }', fragmentShader: fragDoF });
+  const saved = [];
+  R.scene.traverse((m) => { if ((m.isMesh || m.isInstancedMesh) && m.material) { saved.push([m, m.material, m.visible]); const tr = m.material.transparent || m.userData.txSky; m.material = m.isInstancedMesh ? instDepth : depthMat; if (tr) m.visible = false; } });
+  const bg = R.scene.background, fogS = R.scene.fog, tm = R.renderer.toneMapping;
+  R.scene.background = new THREE.Color(0.55, 0.55, 0.55); R.scene.fog = null; R.renderer.toneMapping = THREE.NoToneMapping;
+  R.renderer.render(R.scene, R.camera);
+  const mask = document.createElement('canvas'); mask.width = WW; mask.height = HH; mask.getContext('2d').drawImage(gl, 0, 0);
+  saved.forEach(([m, mat, v]) => { m.material = mat; m.visible = v; });
+  R.scene.background = bg; R.scene.fog = fogS; R.renderer.toneMapping = tm;
+  const comp = document.createElement('canvas'); comp.width = WW; comp.height = HH; const cc = comp.getContext('2d');
+  cc.filter = 'blur(14px)'; cc.drawImage(sharp, 0, 0); cc.filter = 'none';
+  const sd = sharp.getContext('2d').getImageData(0, 0, WW, HH), md = mask.getContext('2d').getImageData(0, 0, WW, HH);
+  for (let i = 0; i < sd.data.length; i += 4) sd.data[i + 3] = 255 - md.data[i];
+  const near = document.createElement('canvas'); near.width = WW; near.height = HH; near.getContext('2d').putImageData(sd, 0, 0);
+  cc.drawImage(near, 0, 0);
+  const cx = CH.develop(shot, comp);
+  CH.seat(cx, { a: 0.46, fade: 190 });
+  CH.seat(cx, { sel: '.dek', a: 0.4, fade: 90 });
+  CH.seat(cx, { sel: '.kick', a: 0.3, fade: 70 });
+  CH.seat(cx, { sel: '.count', a: 0.5, fade: 70 });
+  CH.seat(cx, { sel: '.src', a: 0.55, fade: 60 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.6, height: 260 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

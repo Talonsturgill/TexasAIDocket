@@ -1,0 +1,22 @@
+{
+  "lens": "reader", "round": 3,
+  "criteria": [
+    {"name": "artwork_craft", "weight": 0.22, "score": 7.3, "why": "Every frame is a rendered picture made for its own sentence. S1's rail of concrete and gold pillars with a person for scale, S7's walnut case with the tenth weight lifted out, S4's brick stacks and S6's stepped concrete with a figure own the frame at feed size. On S3 the beams take up less than a third of the frame over a flat peach floor. S8's chained paper and padlock look plasticky. S9's crowd is blurred mannequins and a band of blank wall sits under the dek. S5 is a bar chart in a plate. Machine QA flags a dead lower zone on S7."},
+    {"name": "deck_coherence", "weight": 0.12, "score": 7.8, "why": "Blue tone washes, the same serif headline and mono kicker, counter and site line, gold meaning the estimated levy loss on S1, S3, S4, S5 and S7. The story runs in order. S2's map palette and S8's desaturated frame sit outside it."},
+    {"name": "claim_integrity", "weight": 0.20, "score": 7.5, "why": "Every levy figure traces to the Comptroller packet. The bond as one tenth checks out. County and Manufacturing Dive figures are attributed. S8's 'land broker' compresses c27's 'real estate broker that Applicant authorized to begin negotiating for land'. 'Estimated loss' recasts 'gross tax benefit', and no claim establishes who bears it. No hard fail."},
+    {"name": "story_and_stakes", "weight": 0.16, "score": 7.0, "why": "A Texan learns who, where, what and who decides. They do not learn what they can do: S9 names December 10th only as a reported meeting with no time, place or way to speak. JETI is never expanded. S3's 50% under a 47 percent headline is not reconciled. Who absorbs the loss is open."},
+    {"name": "sequence_and_momentum", "weight": 0.10, "score": 7.5, "why": "The cover leads with the number, S2 pays at once, the deck turns at S5 and S8 and lands on a dated meeting. S3 and S4 could merge."},
+    {"name": "voice", "weight": 0.10, "score": 7.5, "why": "Plain, specific, not boosterish, honest about conditional status. Some lines read as a table read aloud. The caption's closing question is a good human touch. House rules hold."},
+    {"name": "variety", "weight": 0.10, "score": 7.5, "why": "Mixes a pasture rail, county relief, sawhorses, brick, a machined plate, a weight case, a ranch gate and a board room. S6 echoes a terraced relief and the opening move is familiar."}
+  ],
+  "weighted_score": 7.41,
+  "hard_fails": [],
+  "ship": true,
+  "one_sentence_fix": "Make S9 a usable next step with the board's own notice, and say on S3 who absorbs the estimated levy loss.",
+  "artwork_weakest_frames": [
+    {"slide": 8, "problem": "Grey pipe on a washed-out prairie with no gold or tone colour; the chained paper and padlock look stuck to the post.", "fix": "Push the camera in low on the padlock and paper, hang the paper from the chain with a contact shadow, and light it with warm late sun against blue sky."},
+    {"slide": 3, "problem": "The beams take up less than a third of the frame and sit low under a heavy headline.", "fix": "Drop the camera to beam height and crop so the beams fill the middle half of the frame."},
+    {"slide": 9, "problem": "Blurred mannequin crowd, podium cut off at the bottom and an empty wall under the dek.", "fix": "Reframe from behind the podium with the microphone and a sign-up sheet sharp in the lower half, and a few in-focus seated figures."},
+    {"slide": 7, "problem": "Dead lower zone; the lifted weight floats on flat velvet.", "fix": "Set the lifted weight just above the empty socket with a hard contact shadow and run the case's front edge into the bottom third."}
+  ]
+}

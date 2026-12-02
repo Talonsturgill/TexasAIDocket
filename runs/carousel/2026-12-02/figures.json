@@ -1,0 +1,494 @@
+{
+ "_note": "Every value is extracted from a claim quote by compute.py, or computed here from values so extracted.",
+ "levy_without": {
+  "value": 759302247,
+  "from": [
+   "c15"
+  ],
+  "basis": "estimated school M&O levy without the limitation, dollars"
+ },
+ "levy_with": {
+  "value": 405174120,
+  "from": [
+   "c16"
+  ],
+  "basis": "estimated school M&O levy with the limitation, dollars"
+ },
+ "benefit": {
+  "value": 354128128,
+  "from": [
+   "c17"
+  ],
+  "basis": "estimated M&O gross tax benefit, dollars"
+ },
+ "limit_pct": {
+  "value": 50,
+  "from": [
+   "c14"
+  ],
+  "basis": "limitation percent"
+ },
+ "bond": {
+  "value": 35412813,
+  "from": [
+   "c21"
+  ],
+  "basis": "performance bond, dollars"
+ },
+ "wage_floor": {
+  "value": 73603,
+  "from": [
+   "c22"
+  ],
+  "basis": "minimum annual wage per qualifying job, dollars"
+ },
+ "min_jobs": {
+  "value": 35,
+  "from": [
+   "c23"
+  ],
+  "basis": "statutory minimum jobs"
+ },
+ "jobs": {
+  "value": 2099,
+  "from": [
+   "c32"
+  ],
+  "basis": "direct jobs the county release projects, a floor (at least)"
+ },
+ "salary": {
+  "value": 133000,
+  "from": [
+   "c32"
+  ],
+  "basis": "average annual salary the county release projects, dollars"
+ },
+ "project_b": {
+  "value": "22.6",
+  "from": [
+   "c31"
+  ],
+  "basis": "the county's figure for the project, billions of dollars, as printed"
+ },
+ "build_start": {
+  "value": 2027,
+  "from": [
+   "c10"
+  ],
+  "basis": "projected first year of construction"
+ },
+ "build_end": {
+  "value": 2031,
+  "from": [
+   "c11"
+  ],
+  "basis": "projected last year of construction"
+ },
+ "period_start": {
+  "value": 2032,
+  "from": [
+   "c12"
+  ],
+  "basis": "first year of the incentive period"
+ },
+ "period_end": {
+  "value": 2041,
+  "from": [
+   "c13"
+  ],
+  "basis": "last year of the incentive period"
+ },
+ "period_years": {
+  "value": 10,
+  "from": [
+   "c12",
+   "c13"
+  ],
+  "basis": "years in the incentive period, inclusive count"
+ },
+ "table_years": {
+  "value": 20,
+  "from": [
+   "c34",
+   "c35",
+   "c36",
+   "c37",
+   "c38",
+   "c18",
+   "c39",
+   "c40",
+   "c41",
+   "c42",
+   "c43",
+   "c44",
+   "c45",
+   "c46",
+   "c19",
+   "c20",
+   "c47",
+   "c48",
+   "c49",
+   "c50"
+  ],
+  "basis": "rows in the 20 year table"
+ },
+ "table_first": {
+  "value": 2027,
+  "from": [
+   "c34"
+  ],
+  "basis": "first tax year in the table"
+ },
+ "table_last": {
+  "value": 2046,
+  "from": [
+   "c50"
+  ],
+  "basis": "last tax year in the table"
+ },
+ "loss_by_year": {
+  "value": {
+   "2027": 0,
+   "2028": 2519361,
+   "2029": 11408361,
+   "2030": 32702673,
+   "2031": 76944991,
+   "2032": 40281886,
+   "2033": 33945132,
+   "2034": 25957910,
+   "2035": 20810093,
+   "2036": 19116275,
+   "2037": 18589096,
+   "2038": 18333634,
+   "2039": 18083282,
+   "2040": 17837936,
+   "2041": 17597498,
+   "2042": 0,
+   "2043": 0,
+   "2044": 0,
+   "2045": 0,
+   "2046": 0
+  },
+  "from": [
+   "c34",
+   "c35",
+   "c36",
+   "c37",
+   "c38",
+   "c18",
+   "c39",
+   "c40",
+   "c41",
+   "c42",
+   "c43",
+   "c44",
+   "c45",
+   "c46",
+   "c19",
+   "c20",
+   "c47",
+   "c48",
+   "c49",
+   "c50"
+  ],
+  "basis": "estimated levy loss each tax year, dollars"
+ },
+ "loss_m_by_year": {
+  "value": {
+   "2027": 0.0,
+   "2028": 2.5,
+   "2029": 11.4,
+   "2030": 32.7,
+   "2031": 76.9,
+   "2032": 40.3,
+   "2033": 33.9,
+   "2034": 26.0,
+   "2035": 20.8,
+   "2036": 19.1,
+   "2037": 18.6,
+   "2038": 18.3,
+   "2039": 18.1,
+   "2040": 17.8,
+   "2041": 17.6,
+   "2042": 0.0,
+   "2043": 0.0,
+   "2044": 0.0,
+   "2045": 0.0,
+   "2046": 0.0
+  },
+  "from": [
+   "c34",
+   "c35",
+   "c36",
+   "c37",
+   "c38",
+   "c18",
+   "c39",
+   "c40",
+   "c41",
+   "c42",
+   "c43",
+   "c44",
+   "c45",
+   "c46",
+   "c19",
+   "c20",
+   "c47",
+   "c48",
+   "c49",
+   "c50"
+  ],
+  "basis": "annual loss in millions, one decimal, a DRAWING value only"
+ },
+ "levy_without_by_year": {
+  "value": {
+   "2027": 276480,
+   "2028": 2795841,
+   "2029": 11684841,
+   "2030": 32979153,
+   "2031": 77221471,
+   "2032": 80840252,
+   "2033": 68166744,
+   "2034": 52192300,
+   "2035": 41896666,
+   "2036": 38509029,
+   "2037": 37454673,
+   "2038": 36943749,
+   "2039": 36443044,
+   "2040": 35952352,
+   "2041": 35471475,
+   "2042": 35000215,
+   "2043": 34538381,
+   "2044": 34085783,
+   "2045": 33642237,
+   "2046": 33207562
+  },
+  "from": [
+   "c34",
+   "c35",
+   "c36",
+   "c37",
+   "c38",
+   "c18",
+   "c39",
+   "c40",
+   "c41",
+   "c42",
+   "c43",
+   "c44",
+   "c45",
+   "c46",
+   "c19",
+   "c20",
+   "c47",
+   "c48",
+   "c49",
+   "c50"
+  ],
+  "basis": "levy without the limitation each year, dollars"
+ },
+ "levy_with_by_year": {
+  "value": {
+   "2027": 276480,
+   "2028": 276480,
+   "2029": 276480,
+   "2030": 276480,
+   "2031": 276480,
+   "2032": 40558366,
+   "2033": 34221612,
+   "2034": 26234390,
+   "2035": 21086573,
+   "2036": 19392755,
+   "2037": 18865576,
+   "2038": 18610114,
+   "2039": 18359762,
+   "2040": 18114416,
+   "2041": 17873978,
+   "2042": 35000215,
+   "2043": 34538381,
+   "2044": 34085783,
+   "2045": 33642237,
+   "2046": 33207562
+  },
+  "from": [
+   "c34",
+   "c35",
+   "c36",
+   "c37",
+   "c38",
+   "c18",
+   "c39",
+   "c40",
+   "c41",
+   "c42",
+   "c43",
+   "c44",
+   "c45",
+   "c46",
+   "c19",
+   "c20",
+   "c47",
+   "c48",
+   "c49",
+   "c50"
+  ],
+  "basis": "levy with the limitation each year, dollars"
+ },
+ "pre_period_loss": {
+  "value": 123575386,
+  "from": [
+   "c38"
+  ],
+  "basis": "cumulative estimated loss printed for 2031, before the incentive period"
+ },
+ "in_period_loss": {
+  "value": 230552742,
+  "from": [
+   "c17",
+   "c38"
+  ],
+  "basis": "gross benefit minus the loss counted through 2031"
+ },
+ "loss_years": {
+  "value": 14,
+  "from": [
+   "c34",
+   "c35",
+   "c36",
+   "c37",
+   "c38",
+   "c18",
+   "c39",
+   "c40",
+   "c41",
+   "c42",
+   "c43",
+   "c44",
+   "c45",
+   "c46",
+   "c19",
+   "c20",
+   "c47",
+   "c48",
+   "c49",
+   "c50"
+  ],
+  "basis": "table years with a loss above zero"
+ },
+ "zero_years": {
+  "value": 6,
+  "from": [
+   "c34",
+   "c35",
+   "c36",
+   "c37",
+   "c38",
+   "c18",
+   "c39",
+   "c40",
+   "c41",
+   "c42",
+   "c43",
+   "c44",
+   "c45",
+   "c46",
+   "c19",
+   "c20",
+   "c47",
+   "c48",
+   "c49",
+   "c50"
+  ],
+  "basis": "table years with no loss"
+ },
+ "y2032_without": {
+  "value": 80840252,
+  "from": [
+   "c18"
+  ],
+  "basis": "2032 levy without the limitation"
+ },
+ "y2032_with": {
+  "value": 40558366,
+  "from": [
+   "c18"
+  ],
+  "basis": "2032 levy with the limitation"
+ },
+ "y2032_loss": {
+  "value": 40281886,
+  "from": [
+   "c18"
+  ],
+  "basis": "2032 estimated loss"
+ },
+ "y2041_loss": {
+  "value": 17597498,
+  "from": [
+   "c19"
+  ],
+  "basis": "2041 estimated loss"
+ },
+ "y2042_levy": {
+  "value": 35000215,
+  "from": [
+   "c20"
+  ],
+  "basis": "2042 levy, equal with and without"
+ },
+ "benefit_share_pct": {
+  "value": 47,
+  "from": [
+   "c15",
+   "c17"
+  ],
+  "basis": "gross benefit as a share of the levy without the limitation, half up to a whole percent"
+ },
+ "bond_share_pct": {
+  "value": 10,
+  "from": [
+   "c17",
+   "c21"
+  ],
+  "basis": "bond as a share of the gross benefit, half up to a whole percent"
+ },
+ "course_dollars": {
+  "value": 1000000,
+  "from": [],
+  "basis": "drawing rule, one brick course per $1 million"
+ },
+ "pier_without_courses": {
+  "value": 81,
+  "from": [
+   "c18"
+  ],
+  "basis": "2032 levy without, in courses, half up"
+ },
+ "pier_with_courses": {
+  "value": 41,
+  "from": [
+   "c18"
+  ],
+  "basis": "2032 levy with, in courses, half up"
+ },
+ "pole_gold_courses": {
+  "value": 40,
+  "from": [
+   "c18"
+  ],
+  "basis": "courses between the two piers, the loss on the pole"
+ },
+ "pillar_dollars_per_m": {
+  "value": 10000000,
+  "from": [],
+  "basis": "drawing rule, one metre of pillar per $10 million"
+ },
+ "build_years": {
+  "value": 5,
+  "from": [
+   "c10",
+   "c11"
+  ],
+  "basis": "construction years, inclusive count"
+ }
+}

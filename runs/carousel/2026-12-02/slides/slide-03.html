@@ -1,0 +1,248 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-02, frame 3 of 9, THE ASK. One cast concrete bar stands for the whole estimated school levy without
+     the limitation. It lies across two pine saw horses in the explainer studio sweep, sawn square through, and its solid
+     gold casting offcut has been swung open on its back kerf corner, so both flat sawn faces (aggregate on the concrete,
+     raw gold on the offcut) turn to the camera across the gap. The offcut's share of the bar's length is
+     FIG.benefit / FIG.levy_without, computed here and checked against the meshes as built. A thin grey and gold spill
+     lies under the kerf, and a steel tape, ticks only, is hooked over the concrete's sawn face. No numeral, no text, no
+     logo in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:146px; width:900px; text-align:left; letter-spacing:0.004em">The limit takes an estimated 47 percent of the plant's levy</h1>
+<p class="dek" data-follow="18" style="left:82px; width:800px; font-size:27px; line-height:1.36; text-align:left">The Comptroller estimates the plant's school levy at $759,302,247 without the limitation and $405,174,120 with it. The gross benefit is $354,128,128. The limitation percent is 50%.</p>
+
+<script>window.FIG = {"levy_without": 759302247, "levy_with": 405174120, "benefit": 354128128, "benefit_share_pct": 47};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-02-levy-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The Comptroller's estimate", counter: "03 / 09", src: "c14 c15 c16 c17", fit: { min: 72, max: 90, maxLines: 3 } });
+
+  /* ---- HONEST: the cut is read from FIG ---- */
+  const FIG = window.FIG;
+  const SHARE = FIG.benefit / FIG.levy_without;
+  if (!(SHARE > 0 && SHARE < 1)) throw new Error('the benefit is not a share of the levy: ' + SHARE);
+  if (Math.round(SHARE * 100) !== FIG.benefit_share_pct) throw new Error('benefit / levy_without rounds to ' + Math.round(SHARE * 100) + ', FIG.benefit_share_pct is ' + FIG.benefit_share_pct);
+  /* the Comptroller's table rounds each line to the dollar, so without less with may sit a dollar off the benefit */
+  if (Math.abs(FIG.levy_without - FIG.levy_with - FIG.benefit) > 1) throw new Error('levy_without less levy_with is not the benefit');
+
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const rnd = CH.rng(CH.SEED + 3);
+  const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+
+  /* ---- THE BAR, metres. The whole levy is BAR_L long; the cut falls at (1 - SHARE) of it from the near end ---- */
+  const BAR_L = 1.52, BS = 0.15, HT = 0.54;            /* bar length, square section, saw horse height to the bar's underside */
+  const OFF_L = BAR_L * SHARE, KEPT_L = BAR_L - OFF_L, SLIDE = 0.12;
+  const X0 = -BAR_L / 2 - 0.02;                          /* the bar's near end */
+
+  CH.KEY_SCALE = 0.72;
+  const R = CH.stage(TXT, gl, W, { fov: 34, near: 0.05, far: 60, fog: 0.004, exposure: 0.92 });
+
+  /* ---- THE STUDIO: the explainer sweep, the floor warm, the wall climbing to deep blue behind the headline ---- */
+  const sweep = TXT.studio(R, Object.assign(CH.studioOpts({ w: 5, d: 3.4 }), { w: 16, d: 5, radius: 1.4, h: 7, env: 0.8, hemi: 0.5, softbox: 4.5 }));
+  {
+    const pos = sweep.geometry.attributes.position, col = sweep.geometry.attributes.color;
+    const nearF = new THREE.Color('#e9824a'), farF = new THREE.Color('#f7ad6e'), foot = new THREE.Color('#6a54d0'), wallC = new THREE.Color('#2556c4'), top = new THREE.Color('#102c80');
+    for (let i = 0; i < pos.count; i++) {
+      const y = pos.getY(i), z = pos.getZ(i), x = pos.getX(i);
+      let c;
+      if (y < 0.001) { const t = Math.max(0, Math.min(1, (2.5 - z) / 5)); c = nearF.clone().lerp(farF, t * t * (3 - 2 * t)); }
+      else { const t = Math.min(1, y / 0.7), u = Math.max(0, Math.min(1, (y - 1.0) / 2.6)); c = farF.clone().lerp(foot, Math.min(1, t * 2)).lerp(wallC, t * t * (3 - 2 * t)).lerp(top, u * u * (3 - 2 * u)); }
+      const e = Math.min(1, Math.abs(x) / 8); c.multiplyScalar(1 - 0.14 * e * e);
+      col.setXYZ(i, c.r, c.g, c.b);
+    }
+    col.needsUpdate = true;
+    /* the floor is worked: a fine troweled grain and scuffs in the sweep's own albedo, so no patch of it is a bare gradient */
+    const fc = document.createElement('canvas'); fc.width = fc.height = 512; const fx = fc.getContext('2d');
+    fx.fillStyle = '#ffffff'; fx.fillRect(0, 0, 512, 512);
+    let sd = 99; const rn = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 9000; i++) { const v = 200 + Math.floor(rn() * 55); fx.fillStyle = 'rgba(' + v + ',' + (v - 8) + ',' + (v - 20) + ',0.6)'; fx.fillRect(rn() * 512, rn() * 512, 1 + rn() * 2.5, 1 + rn() * 2.5); }
+    for (let i = 0; i < 140; i++) { const x = rn() * 512, y = rn() * 512, l = 20 + rn() * 70, t = rn() * Math.PI; fx.strokeStyle = 'rgba(150,120,110,' + (0.12 + rn() * 0.2).toFixed(2) + ')'; fx.lineWidth = 0.8 + rn() * 2; fx.beginPath(); fx.moveTo(x, y); fx.lineTo(x + Math.cos(t) * l, y + Math.sin(t) * l); fx.stroke(); }
+    const ft = new THREE.CanvasTexture(fc); ft.wrapS = ft.wrapT = THREE.RepeatWrapping; ft.repeat.set(6, 6); ft.colorSpace = THREE.SRGBColorSpace; ft.anisotropy = 8;
+    sweep.material.map = ft; sweep.material.needsUpdate = true;
+  }
+
+  /* ---- MATERIALS ---- */
+  const conc = CH.concreteMat(K).clone(); conc.name = 'lv-conc-cast';
+  /* cast concrete: a mottled paste with form bugholes and a faint lift line, so the kept piece reads as poured, not foam */
+  conc.map = CH.canvasTex(THREE, 1024, 256, (g, w, h) => {
+    g.fillStyle = '#cbbda2'; g.fillRect(0, 0, w, h);
+    const r2 = CH.rng(515);
+    for (let i = 0; i < 90; i++) { const x = r2() * w, y = r2() * h, rr = 20 + r2() * 60, gr = g.createRadialGradient(x, y, 0, x, y, rr), tone = r2() > 0.5 ? '160,145,122' : '226,214,190';
+      gr.addColorStop(0, 'rgba(' + tone + ',0.1)'); gr.addColorStop(1, 'rgba(' + tone + ',0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+    for (let i = 0; i < 300; i++) { const x = r2() * w, y = r2() * h, rr = 0.6 + Math.pow(r2(), 3) * 1.6; g.fillStyle = 'rgba(70,58,50,0.55)'; g.beginPath(); g.arc(x, y, rr, 0, Math.PI * 2); g.fill();
+      g.fillStyle = 'rgba(255,248,232,0.4)'; g.beginPath(); g.arc(x + rr * 0.5, y + rr * 0.5, rr * 0.6, 0, Math.PI * 2); g.fill(); }
+    g.fillStyle = 'rgba(120,104,86,0.18)'; g.fillRect(0, h * 0.62, w, 2);
+  });
+  conc.color.set(0xd2c6b2); conc.needsUpdate = true;
+  const gold = CH.lossMat(K).clone(); gold.name = 'lv-loss-gold'; gold.metalness = 0.72; gold.roughness = 0.26; gold.clearcoat = 0.6; gold.clearcoatRoughness = 0.2;
+  gold.transmission = 0; gold.transparent = false; gold.opacity = 1; gold.emissive = new THREE.Color(0xe3a43a); gold.emissiveIntensity = 0.05; gold.userData.txSurface = 'metal';
+  /* the sawn faces: a diamond blade opens the aggregate, so the concrete's cut end shows stones in a paste */
+  const aggTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    g.fillStyle = '#d6c8ad'; g.fillRect(0, 0, w, h);
+    const r2 = CH.rng(77);
+    for (let i = 0; i < 2600; i++) { g.fillStyle = 'rgba(150,130,100,' + (0.05 + r2() * 0.08) + ')'; g.fillRect(r2() * w, r2() * h, 2, 2); }
+    for (let i = 0; i < 150; i++) {
+      const x = r2() * w, y = r2() * h, rx = 6 + r2() * 20, ry = rx * (0.55 + r2() * 0.4), a = r2() * Math.PI;
+      const tone = ['#b59c7e', '#9d8a78', '#c9b49a', '#8f7f72', '#d9c3a4', '#a88f86'][Math.floor(r2() * 6)];
+      g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = tone; g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = 'rgba(90,70,60,0.35)'; g.lineWidth = 1.2; g.stroke(); g.restore();
+    }
+  });
+  const cutConc = new THREE.MeshStandardMaterial({ map: aggTex, roughness: 0.6, metalness: 0, name: 'conc-sawn-face' });
+  cutConc.userData.txSurface = false;
+  /* the offcut's sawn face: the same rough sawn section as the concrete's, in the gold casting's own tones */
+  const sawTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    g.fillStyle = '#d99a34'; g.fillRect(0, 0, w, h);
+    const r2 = CH.rng(808);
+    for (let i = 0; i < 2600; i++) { g.fillStyle = 'rgba(120,74,18,' + (0.05 + r2() * 0.1) + ')'; g.fillRect(r2() * w, r2() * h, 2, 2); }
+    for (let i = 0; i < 150; i++) {
+      const x = r2() * w, y = r2() * h, rx = 6 + r2() * 20, ry = rx * (0.55 + r2() * 0.4), a = r2() * Math.PI;
+      const tone = ['#c99032', '#e2ac4c', '#d29a3a', '#dca244', '#bd862c', '#e6b45a'][Math.floor(r2() * 6)];
+      g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = tone; g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = 'rgba(100,60,16,0.25)'; g.lineWidth = 1.2; g.stroke(); g.restore();
+    }
+  });
+  const cutGold = new THREE.MeshPhysicalMaterial({ map: sawTex, color: 0xffffff, metalness: 0.4, roughness: 0.6, transmission: 0, transparent: false, name: 'gold-sawn-face' });
+  cutGold.userData.txSurface = false;
+  const pine = CH.woodMat(K);
+  const pineTex = CH.canvasTex(THREE, 512, 1024, (g, w, h) => {
+    g.fillStyle = '#d8a66a'; g.fillRect(0, 0, w, h);
+    const r2 = CH.rng(31);
+    for (let l = 0; l < 90; l++) { const x0 = r2() * w, a = 0.05 + r2() * 0.12, ph = r2() * 6; g.strokeStyle = 'rgba(150,88,40,' + a + ')'; g.lineWidth = 1 + r2() * 3; g.beginPath(); g.moveTo(x0, 0);
+      for (let y = 0; y <= h; y += 16) g.lineTo(x0 + Math.sin(y * 0.01 + ph) * 6, y); g.stroke(); }
+    for (let k = 0; k < 3; k++) { const x = r2() * w, y = r2() * h; const gr = g.createRadialGradient(x, y, 0, x, y, 18); gr.addColorStop(0, 'rgba(110,56,24,0.7)'); gr.addColorStop(1, 'rgba(110,56,24,0)'); g.fillStyle = gr; g.fillRect(x - 20, y - 20, 40, 40); }
+  });
+  const pineM = new THREE.MeshPhysicalMaterial({ map: pineTex, color: 0xffffff, roughness: 0.72, name: 'pine-lumber' });
+  pineM.userData.txSurface = 'wood';
+  const steel = new THREE.MeshPhysicalMaterial({ color: 0xdfe5f0, metalness: 0.9, roughness: 0.28, name: 'steel-tape-blade' });
+  steel.userData.txSurface = 'metal';
+  const enamel = CH.enamelMat(K);
+  const rubber = new THREE.MeshStandardMaterial({ color: 0x2a2f6a, roughness: 0.8, name: 'rubber-grip' });
+
+  /* a box between two points, its long axis along them */
+  const strut = (p0, p1, sx, sz, mat, rad) => {
+    const d = p1.clone().sub(p0), L = d.length();
+    const m = TXT.roundedBox(sx, L, sz, rad == null ? 0.004 : rad, mat);
+    m.position.copy(p0).add(p1).multiplyScalar(0.5);
+    m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize());
+    return m;
+  };
+
+  /* ---- THE SAW HORSES: a 2x4 beam on edge, four splayed legs, plywood gussets and a stretcher each side ---- */
+  const sawHorse = () => {
+    const g = new THREE.Group(), BL = 0.82, bw = 0.045, bh = 0.09, top = HT;
+    const beam = TXT.roundedBox(bw * 1.6, bh, BL, 0.005, pineM); beam.position.set(0, top - bh / 2, 0); g.add(beam);
+    const legs = [];
+    for (const sz of [-1, 1]) for (const sx of [-1, 1]) {
+      const p0 = V(sx * 0.03, top - 0.02, sz * (BL / 2 - 0.08)), p1 = V(sx * 0.17, 0.0, sz * (BL / 2 + 0.02));
+      const leg = strut(p0, p1, 0.04, 0.07, pineM); g.add(leg); legs.push([p0, p1]);
+    }
+    for (const sz of [-1, 1]) {
+      /* the gusset: a plywood trapezoid joining the two legs under the beam's end */
+      const z = sz * (BL / 2 - 0.06);
+      const gus = TXT.extrude([[-0.11, 0], [0.11, 0], [0.06, 0.16], [-0.06, 0.16]], 0.012, pineM, { bevelThickness: 0.002, bevelSize: 0.002, bevelSegments: 2 });
+      gus.position.set(0, top - bh - 0.14, z + sz * 0.035); g.add(gus);
+      /* a low stretcher between the legs on this side */
+      const st = strut(V(-0.15, 0.16, sz * (BL / 2 - 0.0)), V(0.15, 0.16, sz * (BL / 2 - 0.0)), 0.03, 0.03, pineM, 0.004);
+      st.rotation.set(0, 0, Math.PI / 2); st.position.set(0, HT * 0.26, sz * (BL / 2 - 0.003)); g.add(st);
+    }
+    /* a long brace along the beam, under it, from leg to leg */
+    const br = TXT.roundedBox(0.03, 0.05, BL - 0.16, 0.004, pineM); br.position.set(0, HT * 0.5, 0); g.add(br);
+        return shadowAll(g);
+  };
+
+  /* ---- THE CUT: the near piece is concrete, the offcut gold, their lengths read from SHARE ---- */
+  const BY = HT + BS / 2;                                    /* the bar's centre line, resting on the horses */
+  /* both pieces are hard edged: the kerf ends are sawn flat, slot 0 (+x) of the kept piece and slot 1 (-x) of the offcut */
+  const kept = new THREE.Mesh(new THREE.BoxGeometry(KEPT_L, BS, BS), [cutConc, conc, conc, conc, conc, conc]);
+  kept.position.set(X0 + KEPT_L / 2, BY, 0);
+  const off = new THREE.Mesh(new THREE.BoxGeometry(OFF_L, BS, BS), [gold, cutGold, gold, gold, gold, gold]);
+  const OFF_X0 = X0 + KEPT_L + SLIDE;
+  /* the offcut has slid straight along the line of the bar, the tape still running across the gap */
+  const SWING = 0, UO = V(Math.cos(SWING), 0, -Math.sin(SWING)), NO = V(Math.sin(SWING), 0, Math.cos(SWING)), PIV = V(OFF_X0, BY, -BS / 2);
+  off.position.copy(PIV).addScaledVector(UO, OFF_L / 2).addScaledVector(NO, BS / 2); off.rotation.y = SWING;
+  [kept, off].forEach((m) => { m.castShadow = true; m.receiveShadow = true; m.userData.txBevel = false; R.scene.add(m); });
+  /* CHECK what was built against the figure: the offcut's length over the whole bar is the benefit's share */
+  {
+    const len = (m) => { m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox; return b.max.x - b.min.x; };
+    const lk = len(kept), lo = len(off), drawn = lo / (lk + lo);
+    if (Math.abs(drawn - SHARE) > 0.01 * SHARE) throw new Error('the gold offcut is ' + (drawn * 100).toFixed(2) + ' percent of the bar, the figure says ' + (SHARE * 100).toFixed(2));
+    if (Math.abs(lk + lo - BAR_L) > 0.002) throw new Error('the two pieces do not make the whole bar: ' + (lk + lo));
+  }
+
+  /* the horses: one under the kept piece, one under the offcut, each at its piece's middle */
+  const h1 = sawHorse(), h2 = sawHorse();
+  h1.position.set(X0 + KEPT_L * 0.48, 0, 0); h2.position.copy(PIV).addScaledVector(UO, OFF_L * 0.5).addScaledVector(NO, BS / 2); h2.position.y = 0; h2.rotation.y = SWING;
+  TXT.add(R, h1); TXT.add(R, h2);
+  TXT.contact(R, h1); TXT.contact(R, h2);
+  /* the cut's own spoil: grit and chips from the saw kerf, thick under the cut and thinning out across the warm floor */
+  { const CX = X0 + KEPT_L + 0.02;
+    TXT.scatter(R, { kind: 'rock', count: 900, area: [CX - 0.9, -0.7, CX + 0.9, 1.1], scale: [0.004, 0.014], seed: 20261202, colors: [0xe9d2a6, 0xcdb28a, 0xf2e2c2, 0xb79a72, 0xd8a24a], clumping: 0.15 });
+    TXT.scatter(R, { kind: 'rock', count: 500, area: [CX - 0.35, -0.3, CX + 0.35, 0.45], scale: [0.003, 0.009], seed: 20261203, colors: [0xefe0c0, 0xd6c19a, 0xe3a43a], clumping: 0.05 }); }
+
+  /* ---- THE TAPE: a steel blade hooked over the near end, running along the top of the kept piece to its case ---- */
+  {
+    const tickTex = CH.canvasTex(THREE, 2048, 64, (g, w, h) => {
+      g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+      for (let i = 0; i <= 320; i++) { const x = i / 320 * w, big = i % 10 === 0, mid = i % 5 === 0; g.fillStyle = '#20286a'; g.fillRect(x, 0, big ? 4 : 2, big ? h * 0.7 : (mid ? h * 0.5 : h * 0.3)); }
+    });
+    const bladeM = new THREE.MeshPhysicalMaterial({ map: tickTex, color: 0xffffff, metalness: 0.1, roughness: 0.3, clearcoat: 0.8, emissive: 0x6070a0, emissiveIntensity: 0.25, name: 'steel-tape-blade' });
+    bladeM.userData.txSurface = false;
+    const TL = BAR_L + SLIDE - 0.1, TZ = BS / 2 - 0.024;
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(TL, 0.0012, 0.032), [steel, steel, bladeM, steel, steel, steel]);
+    blade.position.set(X0 + TL / 2, HT + BS + 0.0008, TZ); blade.castShadow = true; blade.receiveShadow = true; blade.userData.txBevel = false; R.scene.add(blade);
+    const hook = TXT.roundedBox(0.0015, 0.022, 0.034, 0.0005, steel); hook.position.set(X0 - 0.0012, HT + BS - 0.01, TZ); R.scene.add(hook);
+    /* the case: a rounded white enamel body with a navy grip band and a steel belt clip */
+    const cs = new THREE.Group();
+    const body = TXT.roundedBox(0.075, 0.072, 0.04, 0.018, enamel); body.position.y = 0.036; cs.add(body);
+    const band = TXT.roundedBox(0.077, 0.03, 0.042, 0.008, rubber); band.position.y = 0.03; cs.add(band);
+    const lock = TXT.roundedBox(0.02, 0.008, 0.012, 0.003, rubber); lock.position.set(-0.012, 0.074, 0); cs.add(lock);
+    const clip = TXT.roundedBox(0.05, 0.05, 0.004, 0.002, steel); clip.position.set(0.0, 0.034, -0.022); cs.add(clip);
+    cs.position.set(X0 + TL + 0.04, HT + BS, TZ - 0.005); cs.rotation.y = 0.12; shadowAll(cs); R.scene.add(cs);
+  }
+
+  /* ---- THE CAMERA: pulled back to a shallow three quarter from the front left, so the whole bar, both ends and the
+     kerf between them, sits inside the frame and the 53 to 47 split can be read by eye ---- */
+  const FOV = 34;
+  const FROM = [X0 + KEPT_L - 0.6, 1.4, 4.35];
+  const KP = [X0 + KEPT_L + 0.06, BY, 0];
+  const LOOK = CH.aim(THREE, R, TXT, FROM, KP, 578, 715, FOV);
+  TXT.frame(R, { fov: FOV, from: FROM, look: LOOK });
+
+  /* how much of the frame's width the bar spans, for the record */
+  { const a = CH.project(THREE, R, [X0, BY + BS / 2, BS / 2]), b = CH.project(THREE, R, PIV.clone().addScaledVector(UO, OFF_L).addScaledVector(NO, BS).toArray());
+    const span = (b[0] - a[0]) / CH.W; document.body.dataset.barSpan = span.toFixed(3);
+    if (span < 0.7) throw new Error('the bar spans only ' + span.toFixed(3) + ' of the frame width');
+    if (a[0] < 0.06 * CH.W || b[0] > 0.94 * CH.W) throw new Error('an end of the bar leaves the frame: ' + a[0].toFixed(0) + ' to ' + b[0].toFixed(0)); }
+
+  /* ---- THE KEY: front left, so the gold sawn face takes it; the bounce under the bar is indigo, never brown ---- */
+  R.scene.traverse((l) => { if (l.isHemisphereLight) l.groundColor.set(0x3a2f8a); });
+  { const spec = CH.rigSpec(W, 3.2, 4096); TXT.deckRig(R, spec, Object.assign(CH.rigOpts([0, 0.5, 0], { distance: 8, shadowFar: 20, normalBias: 0.004 }), { light: { az: -60, el: 40 } })); }
+
+  const cx = CH.develop(await TXT.snapshot(R, {}), gl);
+  CH.seat(cx, { sel: '.hook, .kick, .dek', a: 0.36, fade: 140 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.7, height: 260 });
+  CH.seat(cx, { sel: '.src, .tx-site', a: 0.45, fade: 60 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

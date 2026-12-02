@@ -1,0 +1,24 @@
+{
+  "lens": "integrity", "round": 2,
+  "criteria": [
+    {"name": "artwork_craft", "weight": 0.22, "score": 7.2, "why": "Each picture belongs to its own sentence. Slide 3 now holds the whole sawn bar, gold share about 0.46, matching 47 percent. Slide 7 reads the 1 in 10 bond at feed size. On slide 9 the room still reads as a courtroom. On slide 6 the tallest crown carries a muddy violet-to-gold gradient and blurred wash blobs sit behind the kicker and counter. Slide 3 is two sawhorses on a peach sweep with pebble confetti. On slide 8 the dek sits on a heavy navy wash and the chain and padlock read as primitives."},
+    {"name": "deck_coherence", "weight": 0.12, "score": 7.6, "why": "The spine holds. The gold means the estimated loss on slides 1, 3, 4, 5, 6 and 7. The story runs in order. Slide 2's flat map world breaks the material vocabulary, and slide 9 is a different interior idiom."},
+    {"name": "claim_integrity", "weight": 0.20, "score": 5.0, "why": "The round 1 hard fail is repaired, and slide 6's headline is supported by c20 and c47 to c50. Every numeral checked traces. A new defect came in with the round 2 rewrite: the slide 8 headline 'TSMC's only signed land agreement is with a broker' is an unscoped universal about the company. c27's quote is about this application only, and 'only' comes from c27's paraphrased text. Lesser: two absences dated by a KCEN report of November 23rd; the caption calls it 'TSMC's College Station plant' although the site is in the ETJ; slide 2 sets the chip at the county's centre."},
+    {"name": "story_and_stakes", "weight": 0.16, "score": 7.0, "why": "Names applicant, district, county, the estimate and the approvals still needed. No time, place or way to speak at the meeting. Whether the district actually loses the money is never addressed."},
+    {"name": "sequence_and_momentum", "weight": 0.10, "score": 7.5, "why": "The cover earns the swipe. Slide 5 is a real turn. Slides 3 and 4 restate levy-with versus without at two scales. The close lands on a meeting the deck can't characterise."},
+    {"name": "voice", "weight": 0.10, "score": 7.2, "why": "Plain, specific and attributed. Slide 3's 'The limitation percent is 50%' is form language, and slide 1 sets the figure in apposition to the tax rather than to the benefit."},
+    {"name": "variety", "weight": 0.10, "score": 7.5, "why": "A measured pillar rail, a brick story pole, a sawn bar and a ranch gate are fresh. The relief county map is a familiar move."}
+  ],
+  "weighted_score": 6.84,
+  "hard_fails": [
+    "Slide 8 headline 'TSMC's only signed land agreement is with a broker' states an unscoped universal about the company. Its cited claim c27 quotes only that the executed agreement in this application is 'simply with a real estate broker that Applicant authorized to begin negotiating for land'. Fix: scope it to this application and drop 'only', rewrite c27's text to match its quote, and scope the caption's opening line the same way."
+  ],
+  "ship": false,
+  "one_sentence_fix": "Rescope the slide 8 headline, the caption's opening line and claim c27's text to the Brazos County application, without the word 'only'.",
+  "artwork_weakest_frames": [
+    {"slide": 9, "problem": "The board room reads as a stock courtroom with a raised dais, a US flag and smeared avatar residents.", "fix": "Replace the dais with a trustees' table at floor level with name plates, and cut the crowd to three or four modelled backs."},
+    {"slide": 6, "problem": "The tallest gold crown carries a muddy violet-to-gold gradient, and blurred wash blobs behind the kicker and counter read as plates.", "fix": "Give the tallest crown the same anodised gold as its neighbours, and replace the per-element blobs with one sky typeWash."},
+    {"slide": 3, "problem": "Two sawhorses on an empty peach sweep with pebble confetti. The gold piece reads as a flat box.", "fix": "Give the gold offcut a sawn end face facing the camera, remove the pebble scatter and seat the sawhorses on a worn plank floor."},
+    {"slide": 8, "problem": "The dek sits on a heavy navy wash over busy sprite grass, and the chain and padlock read as primitives.", "fix": "Lower the camera so clear sky carries the type, and re-material the padlock and chain as galvanised steel."}
+  ]
+}

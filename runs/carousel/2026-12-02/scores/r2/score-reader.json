@@ -1,0 +1,22 @@
+{
+  "lens": "reader", "round": 2,
+  "criteria": [
+    {"name": "artwork_craft", "weight": 0.22, "score": 7.7, "why": "Most frames are made for their own sentence. S1 runs a colonnade of year pillars with a person for scale and gold over concrete, heights matching figures.json. S4 sets brick piers of 81 and 41 courses with a gold pole for the 40-course loss. S6 puts a person at the wall where the gold ends. S7's tray of ten weights with one lifted out is the best idea in the deck. S8's locked ranch gate is strong. S5 is a bar chart in a glass case on brushed blue with no world. On S3 the sawhorses sit in the bottom 45 percent on a peach void, and the frame never says that gold is the loss. S9's close is a generic courtroom-style room. machine_qa flags S7's bottom third as dead."},
+    {"name": "deck_coherence", "weight": 0.12, "score": 8.0, "why": "The spine holds. Same sky or wash, serif headline, mono kicker, counter and site line on every frame. The gold means the levy loss on S1, S3, S4, S5 and S6, and on S7 extends to benefit weights. The story runs in tax-year order. S2's green and red relief and S9's orange wood sit outside the palette."},
+    {"name": "claim_integrity", "weight": 0.20, "score": 7.8, "why": "Every slide and caption numeral traces to claims.json or figures.json. The Dec 10 meeting is attributed to Manufacturing Dive, the $22.6 billion and 2,099 jobs to the county. The precinct and ETJ location leans on KCEN. The Comptroller's term is 'gross tax benefit' (c17), rendered as an 'estimated loss' to the school levy."},
+    {"name": "story_and_stakes", "weight": 0.16, "score": 7.0, "why": "A Texan learns who, where, what, when the money moves and how firm the deal is. 'Estimated loss' never says who bears it, so a College Station parent can't tell whether their school loses this money. The one action is a meeting reported by a medium-confidence secondary source, with no time, place or comment route. JETI is never expanded."},
+    {"name": "sequence_and_momentum", "weight": 0.10, "score": 7.8, "why": "The cover earns a swipe. S2 grounds the place and S3 pays off the 47 percent. S5 and S8 are real turns. S4 and S6 partly restate S1. The close is a date rather than a landing."},
+    {"name": "voice", "weight": 0.10, "score": 7.3, "why": "Clean, sourced and unhyped, following the house rules. Some lines read like form fields: S3's 'The limitation percent is 50%.', S6's table line, S5's 'The table counts...'. Little regional texture beyond place names."},
+    {"name": "variety", "weight": 0.10, "score": 7.5, "why": "Each frame uses a different medium and camera. Ledgers of the last four decks not audited."}
+  ],
+  "weighted_score": 7.59,
+  "hard_fails": [],
+  "ship": false,
+  "one_sentence_fix": "Say who absorbs the estimated $354,128,128 and what a resident can do on December 10th, or say plainly that no primary notice exists.",
+  "artwork_weakest_frames": [
+    {"slide": 5, "problem": "A flat horizontal bar chart in a brushed-blue glass case with no world, light direction or contact.", "fix": "Rebuild the 20 years as physical slabs on a bench under one raking key with cast shadows, the 2027 to 2031 group all gold and stood apart."},
+    {"slide": 3, "problem": "The sawhorses and bar fill only the bottom 45 percent on a peach void, and nothing on the frame says that gold is the loss.", "fix": "Push the camera in so the sawn bar fills at least half the frame, and add an accent pill on the gold half reading the estimated loss."},
+    {"slide": 9, "problem": "A generic courtroom-style room with a judge's bench, a US flag and a blurred crowd. Nothing makes it a College Station ISD board room.", "fix": "Dress the dais as a school board, with a nameplate row, a Texas flag beside the US flag and a district seal shape without text."},
+    {"slide": 7, "problem": "machine_qa flags the bottom third as dead. The lower half is a flat velvet lid under type, and the lifted weight floats without contact.", "fix": "Tilt the camera so the open tray runs to the bottom edge and rest the lifted weight on the lid with a contact shadow."}
+  ]
+}

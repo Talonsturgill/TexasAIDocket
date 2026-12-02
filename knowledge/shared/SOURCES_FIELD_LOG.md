@@ -2783,3 +2783,15 @@ emergency page (`tahc.texas.gov/emergency/nws.html`) had moved its premises coun
 updated. **Five sources the reverify fetcher could not reach answered `fetch_doc.py`** with their quotes intact, and
 tx-2026-0099, 0124, 0215, 0224 and 0244 were stamped from those reads. The reverify sweep otherwise met the crawl
 boundary on 49 urls and was not routed around.
+
+## 2026-12-02 (carousel no. 92)
+
+**The Comptroller's JETI open data assets answered `fetch_doc.py`** for application J0055, and the recommendation
+packet's Attachment B carried all twenty table rows verbatim. The application's own scanned pages are images with no
+extractable text, so the county's $22.6 billion and 2,099 jobs were carried from journalism and rejected as primary.
+**csisd.org answered 403**, so the College Station ISD board's own notice for the reported December 10th meeting was
+not read and the meeting rests on Manufacturing Dive. **Several county and city hosts answered 403 to the reverify
+read**: wilcotx.gov, brazoscountytx.gov, mylubbock.us, hayscountytx.gov, leandertx.gov, and globenewswire.com. The
+items behind them stay unconfirmed this run. **Lubbock's December 1st postponement is reported only by fox34.com**,
+which the crawl boundary refuses, and was not routed around. **The PUCT RSS feed returned raw XML** to the checker
+and was read through `fetch_doc.py`.

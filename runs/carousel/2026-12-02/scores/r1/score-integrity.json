@@ -1,0 +1,25 @@
+{
+  "lens": "integrity",
+  "round": 1,
+  "criteria": [
+    {"name": "artwork_craft", "weight": 0.22, "score": 7.2, "why": "The data frames hold to their declared scales. S5 plate bar ends sit at about 1195 px for 2031 and 1250 px for 2032 against $77.2M and $80.8M. The 2032 split is roughly half cream and half gold, and the 2042 to 2046 rows are cream only and step down. S1 follows the stated rule of $10M per metre. S4 piers read as about 41 and 81 courses. S1, S4, S5, S6 and S7 are strong, lit, rounded and distinct. What holds the score down: S3 crops both ends of the cut bar off frame, so the 47/53 split can't be seen, and it is two generic saw horses on a peach void. S9 is a courtroom-style dais with a US flag and low-detail faceless crowd figures. S6 has a muddy violet gradient on the tallest pillar's crown and blurred wash blobs behind the kicker and counter. S7's lower half is a flat felt panel carrying the type, and machine_qa flags it as top-loaded."},
+    {"name": "deck_coherence", "weight": 0.12, "score": 7.8, "why": "The spine holds across all nine. The rail motif returns from the 2031 end on S1 to the 2046 end on S6, and the gold for the levy loss runs across S1, S3, S4, S5, S6 and S7. The accent slips on S7, where the lifted weight stands for the bond. S2 and S9 sit slightly outside the material vocabulary."},
+    {"name": "claim_integrity", "weight": 0.20, "score": 4.5, "why": "Every numeral traces to figures.json or a claim. Several claims stretch their sources. (1) S6 body: 'From 2042 the table puts the levy at $35,000,215 with the limitation and without it.' The deck's own cited claims c47 to c50 put 2043 to 2046 at $34,538,381, $34,085,783, $33,642,237 and $33,207,562. Claim c20's text goes beyond its quote, which is the 2042 row only. (2) The S3 headline, the S3 body and the caption drop 'the plant's', which c15's own text carries. 'Loss' has no quoted column header behind it, and the deck never says who bears the M&O reduction. (3) The caption's first line and the S8 headline turn c27's answer into an unscoped universal. (4) c31's quote does not carry the county attribution the slide gives the $22.6 billion. (5) The 2,099 jobs and the December 10th meeting rest on journalism, both attributed on the slides."},
+    {"name": "story_and_stakes", "weight": 0.16, "score": 7.0, "why": "It names the county, the body and a date. The next step is thin. There is no time, place or primary notice, and the texan gate says 'next step NO'. The 47 percent stake can mislead."},
+    {"name": "sequence_and_momentum", "weight": 0.10, "score": 7.5, "why": "The cover earns the swipe. S5 is a real turn. S4 largely repeats information already in S1 and S5."},
+    {"name": "voice", "weight": 0.10, "score": 7.3, "why": "Clean and specific, no house-rule breaks found. Some lines are flat and read like forms: S3 'The limitation percent is 50%.' and S7's string of statutory figures."},
+    {"name": "variety", "weight": 0.10, "score": 7.5, "why": "Today's outdoor measured rail, brick piers, machined plate and walnut weight case diverge from the last three decks. The explainer tone repeats from November 26th."}
+  ],
+  "weighted_score": 6.77,
+  "hard_fails": [
+    "S6 body: 'From 2042 the table puts the levy at $35,000,215 with the limitation and without it' is a universal that the deck's own cited claims refute (c47 to c50 give $34,538,381, $34,085,783, $33,642,237 and $33,207,562 for 2043 to 2046). Claim c20's text asserts a 'from 2042' range its quote does not carry. Fix: 'In 2042 the table puts the levy at $35,000,215 with the limitation and without it', and rewrite c20's text to the single year."
+  ],
+  "ship": false,
+  "one_sentence_fix": "Scope every levy figure to the plant on S3, in the caption and on the cover, and change S6 to 'In 2042'.",
+  "artwork_weakest_frames": [
+    {"slide": 3, "problem": "Both ends of the cut bar run off frame, so the 53/47 split can't be read. The subject is a generic saw-horse pair on an empty peach void.", "fix": "Pull the camera back and raise it so the whole bar sits in frame at its measured proportion, with the gold offcut lifted a hand's width off the kerf."},
+    {"slide": 9, "problem": "Low-detail, faceless crowd figures and a courtroom-style dais with a US flag read as a stock court, not a school board room.", "fix": "Swap to a trustees' table with name plates and an empty public-comment lectern in the foreground, with three or four modelled people seen from behind at most."},
+    {"slide": 6, "problem": "The tallest crown has a muddy violet-to-gold gradient artifact. Blurred wash blobs behind the kicker and counter read as type plates.", "fix": "Fix the tallest crown's material or exposure so it matches the other anodised crowns, and drop the per-element wash blobs for one sky typeWash."},
+    {"slide": 7, "problem": "The bottom half is a flat indigo felt lid carrying the type, and machine_qa flags it as top-loaded.", "fix": "Tilt the camera so the open case fills the frame to the bottom edge, with the type in the felt's lit falloff instead of on a flat panel."}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "lens": "craft", "round": 2,
+  "criteria": [
+    {"name": "artwork_craft", "weight": 0.22, "score": 7.3, "why": "Four frames hold up as commissioned pictures: S1's pillar field at true scale against a standing figure, S4's brick piers with a gold story pole at 41 and 81 courses, S7's weight case with one socket empty, S9's lit boardroom with the lectern as focal point. S3: the sawn bar is now whole, but the subject sits in the lower half on a peach floor scattered with confetti gravel, and the gold half is an untextured flat box. S5 is measured correctly but almost flat and reads as an infographic; its top five gold bars are a muddy ochre. S6: the far 2031 pillar's top is graded to a dirty violet brown, the figure is low-poly at its size, and a blurred navy plate holds the dek. S2 and S8 set body copy on visible wash blobs. S8's gate post shows vertical texture seams."},
+    {"name": "deck_coherence", "weight": 0.12, "score": 7.8, "why": "Same serif headline, mono kicker, counter and site line; cobalt-to-violet washes carry S1 to S9; gold means the estimated loss on S1, S3, S4, S5 and S6. The story runs in order. S1 and S6 bookend the same pillar field. S2's green and brick-red relief sits outside the palette, S7 stretches the accent toward a second meaning, and S8 and S9 carry no gold."},
+    {"name": "claim_integrity", "weight": 0.20, "score": 8.0, "why": "Recomputed against figures.json: 47, one tenth, 123,575,386, 2032's pair and 2042's equal levies all hold, and 2043 to 2046 rows are zero loss. Levy figures keep 'estimated'. Attributions on S2 and S9 are present. S3's dek mixes '47 percent' with 'The limitation percent is 50%', which a reader can confuse."},
+    {"name": "story_and_stakes", "weight": 0.16, "score": 8.0, "why": "A Texan learns who, what, where, how much and what comes next. The caption honestly marks what is unknown. The deck never says what a resident can do at the meeting, and what 47 percent means for the district is abstract."},
+    {"name": "sequence_and_momentum", "weight": 0.10, "score": 7.6, "why": "The cover earns the swipe, S3 pays off at once, S8 is a real turn, S9 closes on a dated event. S4, S5 and S6 spend three frames on the year table, and one frame is cuttable."},
+    {"name": "voice", "weight": 0.10, "score": 7.2, "why": "Clean and within the house rules, careful rather than Texan. S3's 'The limitation percent is 50%' and S1's 'drawn to illustrate' read as methodology notes."},
+    {"name": "variety", "weight": 0.10, "score": 7.5, "why": "Material reliefs mixed with spatial scenes, no two adjacent frames sharing a world. Ledger not read. The pillar-and-figure field is a familiar measured-scale move."}
+  ],
+  "weighted_score": 7.652,
+  "hard_fails": [],
+  "ship": false,
+  "one_sentence_fix": "Rebuild S3 and S5 as lit physical objects that fill at least half the frame.",
+  "artwork_weakest_frames": [
+    {"slide": 3, "problem": "The subject sits in the lower 45% on a featureless peach floor with confetti gravel. The gold half is an untextured flat box.", "fix": "Drop the camera to bench height and push in so the bars and kerf span the width and fill half the frame. Give the gold bar a brushed cast-metal material with a bevel, and a shop floor with sawdust."},
+    {"slide": 5, "problem": "The ledger is almost flat under glass and reads as a bar chart. The 2027 to 2031 bars render a muddy ochre.", "fix": "Turn the plate to a raking three-quarter view under the low key, raise each bar's relief, and give the bars under the glass the deck's gold albedo."},
+    {"slide": 6, "problem": "The tallest far pillar's top is graded to a dirty violet brown, the figure is crude at its size, and a blurred navy plate holds the dek.", "fix": "Fix the pillar-top material so the cap stays gold, move the figure back, and lower the horizon so the dek sits on clear sky."},
+    {"slide": 8, "problem": "Body copy on a visible wash plate, gate post texture seams, and the broker paper small and pale.", "fix": "Bring the camera in on the chained post and the signed sheet, fix the post's UV seams, and set the type in the sky without a plate."}
+  ]
+}
