@@ -1,0 +1,125 @@
+name: newsletter
+
+# EACH NEW STORY GOES TO THE EMAIL LIST, ONCE, AFTER IT IS LIVE.
+#
+# scripts/newsletter/story_email.py decides what is due: the newest published article from
+# today or yesterday in Texas time that has not been mailed, at most one a day, and only once
+# texasaidocket.com serves its page. This job claims that story in ledger/newsletter/sent.json,
+# pushes the claim to main, and only then sends through Buttondown. A failed send releases the
+# claim. A push that fails after a send cannot happen, because the push comes first.
+#
+# THE KEY IS THE BUTTONDOWN_API_KEY REPOSITORY SECRET, and until it exists this job does nothing
+# and stays green. It claims nothing without a key, so adding the key later never mails a
+# backlog. The key needs Buttondown's sending permission.
+#
+# Triggers are the ones that arrive. A run landing on main may mean an article is about to
+# publish, the hourly cron is a free second chance, and schedule-backstop.yml dispatches this
+# job whenever it has been quiet for two hours, because GitHub's cron alone cannot be trusted.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "runs/carousel/**"
+      - "scripts/newsletter/**"
+      - ".github/workflows/newsletter.yml"
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+
+concurrency:
+  group: newsletter
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - run: python -m pip install --quiet --no-deps --requirement requirements.txt
+
+      - name: Prove the picker, the composer and the sender can go red
+        run: python3 scripts/newsletter/story_email.py --self-test
+
+      - name: Find the story that is due
+        id: pick
+        run: |
+          if [ -z "$BUTTONDOWN_API_KEY" ]; then
+            echo "::notice::no BUTTONDOWN_API_KEY secret yet, so nothing is claimed or sent"
+            exit 0
+          fi
+          date=$(python3 scripts/newsletter/story_email.py --pick)
+          echo "date=${date}" >> "$GITHUB_OUTPUT"
+          [ -n "$date" ] && echo "Due: ${date}" || echo "Nothing due."
+
+      - name: Claim it on main before sending
+        if: steps.pick.outputs.date != ''
+        env:
+          DATE: ${{ steps.pick.outputs.date }}
+        run: |
+          git config user.name  "texas-ai-docket-bot"
+          git config user.email "bot@texasaidocket.com"
+          python3 scripts/newsletter/story_email.py --claim "$DATE"
+          git add ledger/newsletter
+          python3 scripts/shared/ownership_check.py --actor gridwatch --staged
+          git commit --quiet -m "newsletter: claim the ${DATE} story"
+          for attempt in 1 2 3; do
+            git fetch --quiet origin main || true
+            if git rebase --quiet origin/main && git push origin HEAD:main; then
+              echo "claimed"; echo "pushed=1" >> "$GITHUB_ENV"; exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 8))
+          done
+          echo "::error::could not push the claim, so nothing was sent"
+          exit 1
+
+      - name: Send it to the list
+        id: send
+        if: steps.pick.outputs.date != ''
+        env:
+          DATE: ${{ steps.pick.outputs.date }}
+        run: python3 scripts/newsletter/story_email.py --send "$DATE"
+
+      - name: Release the claim when the send failed
+        if: failure() && steps.send.outcome == 'failure'
+        env:
+          DATE: ${{ steps.pick.outputs.date }}
+        run: |
+          python3 scripts/newsletter/story_email.py --release "$DATE"
+          git add ledger/newsletter
+          python3 scripts/shared/ownership_check.py --actor gridwatch --staged
+          git commit --quiet -m "newsletter: release the unsent ${DATE} story"
+          for attempt in 1 2 3; do
+            git fetch --quiet origin main || true
+            if git rebase --quiet origin/main && git push origin HEAD:main; then
+              echo "pushed=1" >> "$GITHUB_ENV"; exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 8))
+          done
+          echo "::error::the send failed and the claim could not be released, so ${DATE} will not be retried"
+
+      # A push made with GITHUB_TOKEN starts no other workflow, so the new main gets its guards
+      # here, the same as every other job that writes main.
+      - name: Run full guards for the new main
+        if: always() && env.pushed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run guards.yml --ref main

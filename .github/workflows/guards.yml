@@ -160,6 +160,11 @@ jobs:
       - name: crawl_boundary self-test (prove it can go red)
         run: python3 scripts/shared/crawl_boundary.py --self-test
 
+      # The story email. Hermetic: the picker, the live page check and the sender all run on
+      # invented stories and a fake Buttondown, so no pull request can mail the list.
+      - name: Story email self-test (prove it can go red)
+        run: python3 scripts/newsletter/story_email.py --self-test
+
       # The AI bill tracker's classifier and FTP reader. Hermetic: the reader replays a folder of
       # invented bill histories, so a pull request proves both without a network.
       - name: Bill tracker self-test (prove it can go red)
