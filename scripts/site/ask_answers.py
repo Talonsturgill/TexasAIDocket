@@ -428,10 +428,19 @@ __RETRIEVER__
            rarity counts. */
         if (stemmed) { score += idf(stemmed) * 0.5; hitTerms += 1; }
       });
-      if (!top || score > top.score)
+      /* A TIE BETWEEN A COUNTY AND A METRO GOES TO THE METRO. "Lubbock" matches the Lubbock
+         County question and the Lubbock metro question equally, and the reader who leaves out
+         "County" asked about the place, which is the metro. A reader who types "County" scores
+         higher on the county question, since that word counts, so the tie only settles the
+         bare name. Every other tie still goes to the earlier question, as before. */
+      var better = function (cur) {
+        return !cur || score > cur.score || (score === cur.score && score > 0 &&
+          cur.c.route && cur.c.route.view === "by_county" && c.route && c.route.view === "by_metro");
+      };
+      if (better(top))
         top = { c: c, score: score, terms: hitTerms, exact: exactTerms };
       /* THE BEST NON-ITEM CANDIDATE, kept so the two-term rule below can fall back to it. */
-      if (c.route && c.route.view !== "item" && (!topView || score > topView.score))
+      if (c.route && c.route.view !== "item" && better(topView))
         topView = { c: c, score: score, terms: hitTerms, exact: exactTerms };
     });
     /* A direct mention of a county, a topic word or a decider outranks a fuzzy catalogue
