@@ -46,7 +46,13 @@ jobs:
         run: python3 scripts/bills/past_sessions.py --self-test
       - name: Read ${{ matrix.session }}
         if: github.event_name == 'push' || contains(format(' {0} ', inputs.sessions), format(' {0} ', matrix.session))
-        run: python3 scripts/bills/past_sessions.py --collect --session ${{ matrix.session }}
+        # A past session never changes, so a session already kept in the repository is not read again.
+        run: |
+          if [ -f "ledger/bills/past/${{ matrix.session }}.jsonl.gz" ]; then
+            echo "${{ matrix.session }} is already kept"
+          else
+            python3 scripts/bills/past_sessions.py --collect --session ${{ matrix.session }}
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: past-${{ matrix.session }}
