@@ -489,6 +489,13 @@ rules:
   - path: "ledger/bills/summaries.json"
     owner: daily
     append_only: false
+  # THE STORY EMAIL LEDGER. Written by .github/workflows/newsletter.yml through
+  # scripts/newsletter/story_email.py and nothing else. A row is claimed before the send and
+  # released only when the send failed, so it is revised rather than appended. It runs as
+  # `gridwatch`, the actor that already owns the unattended jobs.
+  - path: "ledger/newsletter/**"
+    owner: gridwatch
+    append_only: false
 
   # ---------------------------------------------------------------- the site: THE GATES
   # A routine that can edit the gate that judges it has no gate.

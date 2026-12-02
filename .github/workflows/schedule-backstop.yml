@@ -5,8 +5,8 @@ name: schedule backstop
 # Every scheduled workflow in this repository thinned from about twelve runs a day to about one
 # that week. Nothing failed, so nothing reported. The headline collector went quiet first and the
 # homepage news bar went stale. Grid watch, the data center registry, the generator and queue
-# collectors, the agency purchase orders, the bills reading and the two hour Pages recovery all
-# ride the same timer, so all of them were starving the same way.
+# collectors, the agency purchase orders, the bills reading, the story email and the two hour Pages recovery
+# all ride the same timer, so all of them were starving the same way.
 #
 # So this rides on the events that do arrive. Every merge to main starts it, and merges happen
 # many times a day. Its own hourly cron is a second chance that costs nothing when it is skipped.
@@ -52,6 +52,7 @@ jobs:
           # cadence plus slack, so a timer that is merely late is left alone.
           JOBS: |
             news.yml 6
+            newsletter.yml 2
             pages.yml 4
             livecheck.yml 7
             gridwatch.yml 13
