@@ -214,6 +214,39 @@ def send(subject: str, body: str, key: str, opener=None) -> str:
     return str(data.get("id") or "")
 
 
+
+def api_get(path: str, key: str, opener=None) -> dict:
+    """One read from the Buttondown API, or {} when it can't be read."""
+    req = urllib.request.Request(
+        "https://api.buttondown.com/v1/" + path,
+        headers={"Authorization": f"Token {key}", "X-API-Version": API_VERSION,
+                 "User-Agent": UA})
+    try:
+        with (opener or urllib.request.urlopen)(req, timeout=30) as resp:
+            return json.loads(resp.read().decode("utf-8") or "{}")
+    except (urllib.error.URLError, OSError, ValueError) as err:
+        print(f"could not read {path.split('?')[0]}, {getattr(err, 'code', err)}")
+        return {}
+
+
+def report(key: str, opener=None) -> list[str]:
+    """How many people are on the list, and how the last few emails did. Counts only, no addresses."""
+    lines = []
+    for kind, label in (("regular", "confirmed subscribers"),
+                        ("unactivated", "waiting to confirm")):
+        data = api_get(f"subscribers?type={kind}&page_size=1", key, opener)
+        if "count" in data:
+            lines.append(f"{label} {data['count']}")
+    emails = api_get("emails?ordering=-publish_date&page_size=5", key, opener)
+    for e in emails.get("results", [])[:5]:
+        stats = api_get(f"emails/{e.get('id')}/analytics", key, opener) if e.get("id") else {}
+        nums = " ".join(f"{k} {stats[k]}" for k in
+                        ("recipients", "deliveries", "opens", "clicks", "unsubscriptions")
+                        if k in stats)
+        lines.append(f"{str(e.get('publish_date') or '')[:10]} {e.get('status')} "
+                     f"{str(e.get('subject') or '')[:70]} | {nums or 'no stats yet'}")
+    return lines
+
 def find(date: str) -> dict:
     for r in runs():
         if r.get("date") == date:
@@ -230,10 +263,19 @@ def main() -> None:
     g.add_argument("--release")
     g.add_argument("--send")
     g.add_argument("--self-test", action="store_true")
+    g.add_argument("--report", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     if args.self_test:
         return self_test()
+    if args.report:
+        key = (os.environ.get("BUTTONDOWN_API_KEY") or "").strip()
+        if not key:
+            print("SKIP, no BUTTONDOWN_API_KEY secret yet")
+            return
+        for line in report(key):
+            print(line)
+        return
     today = today_texas()
     if args.pick:
         r = pick(runs(), load_ledger(), today)
@@ -334,6 +376,29 @@ def self_test() -> None:
     check("send pins the API version", seen.get("X-api-version") == API_VERSION)
     check("send confirms a live send", seen.get("X-buttondown-live-dangerously") == "true")
     check("send uses the documented token header", seen.get("Authorization") == "Token k")
+
+    pages = {
+        "subscribers?type=regular&page_size=1": {"count": 3, "results": [{"email_address": "a@b.c"}]},
+        "subscribers?type=unactivated&page_size=1": {"count": 1},
+        "emails?ordering=-publish_date&page_size=5": {"results": [
+            {"id": "em_1", "status": "sent", "publish_date": "2026-12-02T17:20:00Z", "subject": "TSMC"}]},
+        "emails/em_1/analytics": {"recipients": 3, "deliveries": 3, "opens": 2, "clicks": 1},
+    }
+    class Page(Resp):
+        def __init__(self, body): self.body = body
+        def read(self): return json.dumps(self.body).encode()
+    def reader(req, timeout=0):
+        path = req.full_url.split("/v1/", 1)[1]
+        if path not in pages:
+            raise urllib.error.URLError("missing")
+        return Page(pages[path])
+    out = report("k", reader)
+    check("report counts the list", out[:2] == ["confirmed subscribers 3", "waiting to confirm 1"])
+    check("report reads each email's numbers",
+          out[2] == "2026-12-02 sent TSMC | recipients 3 deliveries 3 opens 2 clicks 1")
+    check("report never prints an address", "@" not in "\n".join(out))
+    pages.pop("emails/em_1/analytics")
+    check("report survives a missing read", report("k", reader)[2].endswith("no stats yet"))
     if failures:
         fail(f"{len(failures)} self-test check(s) failed")
     print("story_email self-test ok")
