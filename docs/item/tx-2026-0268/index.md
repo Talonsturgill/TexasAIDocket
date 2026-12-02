@@ -1,6 +1,6 @@
 # Red Oak signs a city tax abatement with Alamo Mission LLC, the Google-linked owner of a data center campus
 
-The City of Red Oak executed a tax abatement with Alamo Mission LLC on October 11th, 2025, according to the Texas Comptroller's abatement database. The agreement covers property in Red Oak Reinvestment Zone #9 and runs from January 1st, 2026 through December 31st, 2035. Citizen Portal reports that Alamo Mission LLC is a subsidiary linked to Google. Citizen Portal also reports the Red Oak Planning and Zoning Commission approved adding a commercial frontage parcel to the company's existing planned development campus for possible future expansion of a data center.
+The City of Red Oak executed a tax abatement with Alamo Mission LLC on October 11th, 2025, according to the Texas Comptroller's abatement database. The agreement covers property in Red Oak Reinvestment Zone #9 and runs from January 1st, 2026 through December 31st, 2035. Citizen Portal reports that Alamo Mission LLC is a subsidiary linked to Google. Citizen Portal also reports a vote by the Red Oak Planning and Zoning Commission. It approved adding a commercial frontage parcel to the company's existing planned development campus for possible future expansion of a data center.
 
 - Topic: data-centers
 - Decided by: City of Red Oak (city)

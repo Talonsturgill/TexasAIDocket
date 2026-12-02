@@ -1,4 +1,4 @@
-# Aligned Data Centers breaks ground on Project Caprock, a 540 MW data center campus in Hale County outside Abernathy
+# Aligned Data Centers breaks ground on Project Caprock, a data center campus in Hale County outside Abernathy
 
 Aligned Data Centers announced on April 9th, 2026 that it broke ground on Project Caprock. The company describes a 540 MW campus on 313 acres in Hale County just outside Abernathy. Aligned says it is building and funding the dedicated electrical infrastructure for the site. It says its system recirculates the same water to protect the local Ogallala Aquifer. The company gives an anticipated service date of Q1 2027.
 

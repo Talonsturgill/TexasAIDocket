@@ -1,6 +1,6 @@
 # Commerce Department's CHIPS office signs a letter of intent to fund Coherent's indium phosphide chip fab in Sherman
 
-The CHIPS Program Office at the U.S. Department of Commerce announced on June 16th, 2026 that it signed a letter of intent with Coherent Corp. The letter offers up to $50 million in direct funding for the company's Indium Phosphide semiconductor manufacturing facility in Sherman. A statement in the release says indium phosphide photonics are essential for high speed data transmission within AI systems. The city of Sherman reported a groundbreaking on a $650 million expansion of the Sherman facility. The city says the plant will support 550 jobs at full production.
+The CHIPS Program Office at the U.S. Department of Commerce announced on June 16th, 2026 that it signed a letter of intent with Coherent Corp. The letter offers direct funding of up to $50 million for the company's Indium Phosphide semiconductor manufacturing facility in Sherman. A statement in the release says indium phosphide photonics are essential for high speed data transmission within AI systems. The city of Sherman reported a groundbreaking on a $650 million expansion of the Sherman facility. The city says the plant will support 550 jobs at full production.
 
 - Topic: defense-and-federal
 - Decided by: U.S. Department of Commerce CHIPS Program Office (federal)

@@ -1,6 +1,6 @@
 # Little Cypress-Mauriceville CISD trustees adopt TASB policy Update 126 with a local artificial intelligence policy
 
-Little Cypress-Mauriceville CISD trustees approved TASB Policy Update 126 on second reading on January 12th, 2026. The motion carried unanimously. The board had approved the first reading on December 8th, 2025. The Update 126 comparison packet posted for the district includes a new CQD(LOCAL) policy on artificial intelligence that says AI should be used only as a support tool to enhance student outcomes.
+Little Cypress-Mauriceville CISD trustees approved TASB Policy Update 126 on second reading on January 12th, 2026. The motion carried unanimously. The board had approved the first reading on December 8th, 2025. The Update 126 comparison packet posted for the district includes a new CQD(LOCAL) policy on artificial intelligence. It says AI should be used only as a support tool to enhance student outcomes.
 
 - Topic: health-and-education
 - Decided by: Little Cypress-Mauriceville CISD Board of Trustees (school-district)
@@ -15,7 +15,7 @@ Little Cypress-Mauriceville CISD trustees approved TASB Policy Update 126 on sec
 
 ## Dates
 
-- 2025-12-08 · introduced: Trustees approve Update 126 on first reading
+- 2025-12-08 · passed: Trustees approve Update 126 on first reading
 - 2026-01-12 · passed: Trustees approve Update 126 on second reading
 
 ## How this decision moved
