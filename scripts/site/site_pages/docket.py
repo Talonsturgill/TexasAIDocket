@@ -1,5 +1,6 @@
 """Docket, topic, item, and place page renderers."""
 from __future__ import annotations
+import re
 
 from site_context import (
     LICENCE, SCHEMA_CTX, SITE_NAME, SITE_URL, _dt, _place_facts, _place_slug,
@@ -1030,7 +1031,7 @@ def item_page(it: dict, today: str) -> str:
 </article>
 """
     return page(title=f'{it["title"]} · {SITE_NAME}', depth=2, active="record/",
-                desc=it["summary"][:180], body=body, today=today,
+                desc=_clip_desc(it["summary"]), body=body, today=today,
                 canonical=f'item/{it["id"]}/',
                 # ITS OWN CARD, carrying its own headline. A shared decision link now shows
                 # what the decision is rather than the site's generic mark.
@@ -1202,3 +1203,23 @@ in yet.</p></div>
 
 
 __all__ = ['docket_index', '_CAL_JS', 'docket_calendar_section', 'topic_chips', 'topic_page', 'TOPIC_BLURBS', 'topic_blurb', '_open_now', 'topics_index', 'covers_section', '_item_metros', 'item_where', 'item_timeline', 'item_page', 'place_page', 'places_index']
+
+
+# A DESCRIPTION CUT AT A FIXED CHARACTER COUNT CAN SPLIT A DATE. Eagle Pass's summary reached
+# its 180th character in the middle of "December 9th", so the search snippet ended on a bare
+# "December 9" that the house style check rightly refused. The clip now keeps whole sentences
+# while they fit, and only falls back to a word boundary when the first sentence alone is too long.
+def _clip_desc(text: str, limit: int = 180) -> str:
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    kept = ""
+    for sent in re.split(r"(?<=[.!?])\s+", text):
+        trial = f"{kept} {sent}".strip()
+        if len(trial) > limit:
+            break
+        kept = trial
+    if len(kept) >= 50:
+        return kept
+    cut = text[:limit].rsplit(" ", 1)[0]
+    return cut.rstrip(" ,;:")
