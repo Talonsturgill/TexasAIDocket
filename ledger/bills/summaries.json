@@ -1,10 +1,424 @@
 {
  "_spec": {
   "version": 1,
-  "generated": "2026-12-02",
+  "generated": "2026-12-01",
   "source": "ledger/bills/text/",
   "writer": "the daily routine (prompts/daily_routine.md, Phase 4 item 8)",
   "note": "One plain-English summary per AI bill, written from the bill's own stored text. Each records the text version and its sha256, so a bill whose text changes is due again. Checked by scripts/bills/summaries.py --check."
  },
- "bills": {}
+ "bills": {
+  "hb-1139": {
+   "text": "This bill would repeal the state sales and use tax exemptions for qualifying data centers and large data center projects. It would repeal Sections 151.359 and 151.3595 of the Tax Code. It would also end the exemption for gas and electricity used directly by those certified data centers. It would repeal Section 313.009 as well. Any such exemption a data center holds would end on the bill's effective date. Any pending application to the comptroller for certification would be treated as denied.",
+   "from_text_dated": "2026-11-16",
+   "version": "I",
+   "sha256": "96f3554c855d827ddb0dee064253d4b3238ea835fb32e819e5ae20f4a46a2fa8",
+   "written_at": "2026-12-01"
+  },
+  "hb-1201": {
+   "text": "This bill would require developers of frontier artificial intelligence models to report rogue AI incidents to the Department of Information Resources. Frontier models are general purpose models trained with very large amounts of computing power. A rogue incident includes a model reaching computers without the owner's consent. It also includes evading human oversight or changing or disclosing data without consent. Exceeding its instructions in ways that risk serious harm also counts. A report would be due within 24 hours when health or safety faces an imminent threat and within 72 hours otherwise. Reports would be confidential. Employers could not retaliate against workers who report violations. The attorney general could seek civil penalties of $10,000 to $100,000 for each late or missing report or act of retaliation. Knowingly hiding an incident or filing a false report could bring $100,000 to $1,000,000.",
+   "from_text_dated": "2026-11-17",
+   "version": "I",
+   "sha256": "bd3df8f5aa5329d5acf0f2c750e923a27abe49548bbdef397853e4d64e294149",
+   "written_at": "2026-12-01"
+  },
+  "hb-1225": {
+   "text": "This bill would cap property tax breaks for data centers under city tax abatement agreements. A city could not agree to exempt more than 50 percent of the eligible value of data center property in any year the agreement covers. The bill defines a data center as a facility mainly used to house servers and related equipment and staff. These servers process and store and distribute electronic data. The cap would apply only to agreements made after the bill takes effect.",
+   "from_text_dated": "2026-11-18",
+   "version": "I",
+   "sha256": "fd261c36e089ca95faa462e7b0044d5d0b873b26101e6228017b935154b3b900",
+   "written_at": "2026-12-01"
+  },
+  "hb-1245": {
+   "text": "This bill would bar knowingly running election ads that show a candidate or officeholder saying or doing something that never happened. This includes media altered with generative artificial intelligence. The ban would apply to officeholders and candidates and to political committees. It would also cover people who spend more than $100 on political advertising in a reporting period or are paid to run such ads. An ad would be allowed if it discloses that the content did not occur in reality. Simple edits to color or brightness would also be allowed. The Texas Ethics Commission would set the form of the disclosure by rule. A violation would be a Class A misdemeanor. Online services and internet providers would not be liable for ads placed by others. Broadcasters and sign owners would not be liable either.",
+   "from_text_dated": "2026-11-19",
+   "version": "I",
+   "sha256": "48be51936534b0be46e4223350c292f9f5bcd0d2e416af41bc7da8da7ac4f587",
+   "written_at": "2026-12-01"
+  },
+  "hb-1250": {
+   "text": "This bill would require each holder of an authorization to operate automated motor vehicles to report collision data to the state at least monthly. The report would include all collision data that federal highway safety regulators require for those vehicles. The state would post the information online at least annually within data privacy limits. Any city or county could get it unredacted on request. The reports would be confidential and companies would not have to disclose trade secrets. Anyone receiving the data could not publish it linked to a company without that company's consent.",
+   "from_text_dated": "2026-11-19",
+   "version": "I",
+   "sha256": "98ac0736079d420d6ec25d80408deafd8bc0b851f63763156dd034e096cf7fb7",
+   "written_at": "2026-12-01"
+  },
+  "hb-1252": {
+   "text": "This bill would apply to anyone seeking a Texas Commission on Environmental Quality permit relating to the operation of a data center. The applicant would have to give written notice to the commissioners court of the county where the data center is or will be located. The notice would be due at least one week before the application. The applicant would also give the commission proof of that notice. The commission could not issue the permit without that proof. The rule would apply only to applications filed after the bill takes effect.",
+   "from_text_dated": "2026-11-19",
+   "version": "I",
+   "sha256": "f3098c66d0529264720b5e632065fa8a7a966a7fcb918bb45c831446f54eac19",
+   "written_at": "2026-12-01"
+  },
+  "hb-1255": {
+   "text": "This bill would require developers of large data centers to register the site with the Public Utility Commission of Texas before construction begins. A large data center is a site of at least 250,000 square feet built mainly to house servers. Before building, a developer would have to mail notice to property owners and residents within three miles. Local officials and lawmakers would also get notice. Notice would also run in a newspaper and online and on a site sign. The developer would have to hold a public community meeting in the county and record it. The developer would post written responses to comments and file a sworn affidavit of compliance. Utilities could not connect the site until they receive that affidavit from the commission. The commission could enforce these rules against developers and utilities.",
+   "from_text_dated": "2026-11-19",
+   "version": "I",
+   "sha256": "77d63de8397712f0a7aa0def771c4aa3fadcb3a11fd6d466fea11981572ae35a",
+   "written_at": "2026-12-01"
+  },
+  "hb-1271": {
+   "text": "This bill would end the state sales and use tax exemptions for qualifying data centers and large data center projects. It would repeal Tax Code Sections 151.359 and 151.3595 as well as Section 313.009. It would also end the exemption for gas and electricity these centers use directly to process and store data. Centers the comptroller certified before the bill takes effect would keep their exemptions until their exemption periods end. Pending applications for certification would be treated as denied.",
+   "from_text_dated": "2026-11-20",
+   "version": "I",
+   "sha256": "7f909aca20e20889d873ff3e69f32ed26a9b10ddef7709287a0b2f7244f42515",
+   "written_at": "2026-12-01"
+  },
+  "hb-1272": {
+   "text": "This bill would change how local governments disclose economic development agreements involving data centers. The copy they already must provide would have to be complete and unredacted. It would include every schedule and exhibit and amendment. The only allowed redactions would be information the attorney general has ruled exempt under Section 552.110. The local government would have to include those rulings. Data centers would include crypto mining and artificial intelligence facilities. A local government that fails to comply could not pay or provide benefits under the agreement until it complies. Benefits accruing in the meantime would be forfeited. It would apply to agreements made or renewed or enlarged after it takes effect.",
+   "from_text_dated": "2026-11-20",
+   "version": "I",
+   "sha256": "dba6c33c12aba09c13ccd690651f20ad4c70de5a56a1a349d890c5b1a195c022",
+   "written_at": "2026-12-01"
+  },
+  "hb-1273": {
+   "text": "This bill would create state rules for large data centers. These are generally sites designed for 20 megawatts or more of electric demand or 50,000 square feet or more of computing space. It would impose a two-year moratorium on permits and construction for such projects. Utilities could not energize new connections for them during that time. Projects would also need approval by local voters. They would need a data center impact permit from the Texas Commission on Environmental Quality. Developers would pay an annual stipend into a fund shared equally among host county residents. The payment would be the greater of two percent of gross receipts or $10,000 per megawatt. The bill would also repeal state sales tax exemptions for data centers. The attorney general could seek civil penalties of up to $25,000 per day.",
+   "from_text_dated": "2026-11-20",
+   "version": "I",
+   "sha256": "4d95e7e84f930c13b3a600618e12b83045c225692654ac8688c555743fe75676",
+   "written_at": "2026-12-01"
+  },
+  "hb-167": {
+   "text": "This bill would repeal the state sales and use tax exemptions for property used in certified data centers and large data center projects. It would also end the related tax exemption for electricity those facilities use. Data centers certified before the bill takes effect could keep their exemption until their current exemption period ends. Applications for certification still pending on that date would be treated as denied.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "12c6e9f85ca8d281a3077654946069960219c770a3a707c4fe304595266baccf",
+   "written_at": "2026-12-01"
+  },
+  "hb-248": {
+   "text": "This bill would require social media platforms to attach provenance data to photo, video and audio files made with their own generative artificial intelligence tools. This is metadata showing a file's origin and how it was made. Posted files whose readable provenance data shows AI use would be covered too. The data would have to follow widely adopted industry standards. It would state that AI was used and name the tool and its provider. Platforms would keep the data and give users an easy way to view it. A platform could be excused if it gives the attorney general clear and convincing proof that it lacks the technical capacity. It must also show it is working to gain that capacity. Platforms acting in good faith would not be liable for inaccurate data from others.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "acfb466f8579bb944b240077aa01deea48a8ad0440afb0f1a99ef7ef2d1f5ee1",
+   "written_at": "2026-12-01"
+  },
+  "hb-268": {
+   "text": "This bill would require public school students in grade six to complete digital citizenship instruction in social studies. The State Board of Education would set the rules. Digital citizenship would include media literacy and identifying credible sources. That includes analyzing content created or modified by generative artificial intelligence. It would also cover digital ethics and respectful discussion with people who disagree. Students would learn to recognize rhetoric that incites violence based on race or religion or political affiliation. Cyberbullying prevention and response would be included too. It would apply beginning with the 2027 to 2028 school year.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "5f258e71444fb3dd2d5039adc39c71fa5121d3d01b5befb1d21aa81bdb157fd5",
+   "written_at": "2026-12-01"
+  },
+  "hb-273": {
+   "text": "This bill would have the executive commissioner of the Health and Human Services Commission adopt rules. They would govern how Texas health care providers use artificial intelligence. The rules would set procedures for responsible use of AI in patient care and in analyzing health information. Providers who use AI in care would send patients an automated message disclosing that use. The message would give contact information for a provider who can answer questions or address concerns.",
+   "from_text_dated": "2026-11-10",
+   "version": "I",
+   "sha256": "f54e51ebf610dea29d930d0b368ed29236781e697506123ece34b5b69fedf796",
+   "written_at": "2026-12-01"
+  },
+  "hb-280": {
+   "text": "This bill would limit personalized pricing by retailers with physical stores in Texas. Online retailers with at least $10 million in annual Texas revenue would also be covered. These businesses could not use a pricing model that relies on a customer's personal information to charge that customer a unique and higher price. Personal information includes purchase history and browsing data and location. Pricing based on supply and demand and costs would still be allowed. Loyalty programs and discounts and negotiations would also be allowed. So would random price tests and pricing in certain regulated industries. Businesses using permitted models would have to keep records for at least two years. A violation would be a deceptive trade practice. Each day would count as a separate violation. The ban would cover models in use on or after September 1st, 2028.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "44e72cd3425a9a49b5a12cfc6ccb6044f376b7b8dce04bdc76ed9ce7cc9461c8",
+   "written_at": "2026-12-01"
+  },
+  "hb-374": {
+   "text": "This bill would limit when a state agency or local government may agree with a private company to keep data center project information confidential. A data center means a site with at least 25 megawatts of power demand. Such an agreement would have to expire by its second anniversary. It would take effect only after a majority vote of the governing body at a public meeting with public testimony. Notice would be due at least 10 days ahead with a plain-language summary of the reasons. Anyone could file a sworn complaint with the attorney general. If it is valid the attorney general would sue to void the agreement. A court could impose a civil penalty of up to $1,000 for each intentional violation. Each day would count as a separate violation.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "cd0f1486583ee5b74960ca7f7781d0d6d4ade0c319ec2a6a414432bc307ac4e7",
+   "written_at": "2026-12-01"
+  },
+  "hb-405": {
+   "text": "This bill would cover any retailer doing business in Texas. A retailer that uses an artificial intelligence system in a dynamic pricing model to set prices would have to disclose it to each consumer. The disclosure would have to be clear and conspicuous. It would describe the model and how it uses artificial intelligence to set prices. In a physical store it would appear at the point of sale. Online the shopper would have to acknowledge it before completing the purchase. A violation would be a deceptive trade practice actionable under the state's deceptive trade practices law.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "ca8598ca03089f8b0b0bf33323a03db03c89b54b2e14f3d8c6f51dcdec859d2c",
+   "written_at": "2026-12-01"
+  },
+  "hb-408": {
+   "text": "This bill would repeal the state sales and use tax exemptions for data centers and large data center projects certified by the comptroller. That includes the exemption for electricity they use directly to process and store data. Data centers already certified before the bill takes effect could keep their exemption until their current exemption period ends. Applications for certification still pending when the bill takes effect would be treated as denied.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "8800acd2b259e13b1d0e750b189fd92d40ac74d962c02b5d7ea91e2880e27839",
+   "written_at": "2026-12-01"
+  },
+  "hb-416": {
+   "text": "This bill would bar Texas state agencies from using an artificial intelligence system to make employment decisions. Agencies could not use such a system to conduct employee performance reviews. They also could not use it to hire or promote or demote or fire employees. It would also forbid state agency employees from entering confidential information that is not subject to public disclosure into an artificial intelligence system.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "b1e2d04af97e07acd4c8e18c83b484f5f282c18d56ed0a7b5e20cf16f6b6b22c",
+   "written_at": "2026-12-01"
+  },
+  "hb-427": {
+   "text": "This bill would broaden an existing election crime. Current law covers creating a deep fake video to injure a candidate or sway an election. The video must also be published within 30 days of an election. The bill would replace \"deep fake video\" with \"artificially generated media.\" That term would cover images and audio or video recordings. It would also cover radio broadcasts and written text. The media must be created or modified with generative artificial intelligence or other software with intent to deceive. The bill would drop the current requirement that the media show a real person doing something that did not happen. Satire and parody would be exempt. So would political ads that a broadcaster or online platform is paid to run. News coverage that clearly discloses doubts about authenticity would also be exempt.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "10b81c44556f7b357a8a05fdba96f1ec100246fc03bcd12f4a20778a3c10dfd3",
+   "written_at": "2026-12-01"
+  },
+  "hb-441": {
+   "text": "This bill would add artificial intelligence system usage to the technology applications standards for kindergarten through grade eight. State curriculum standards would also include such instruction in one or more high school courses. Every school district and open-enrollment charter school with a high school program would have to offer an elective in artificial intelligence system usage. The course would count for one-half elective credit and use materials approved by the State Board of Education. Schools could use an existing free program instead. One of the five cybersecurity courses in the STEM cybersecurity pathway would have to be in artificial intelligence usage.",
+   "from_text_dated": "2026-11-16",
+   "version": "I",
+   "sha256": "b78f87fbb8a64e27ed1ea6520f0e8e9e6b044ab4eae8c55270f435d245af3c62",
+   "written_at": "2026-12-01"
+  },
+  "hb-474": {
+   "text": "This bill would require each state agency that uses an artificial intelligence system to adopt policies for meaningful human oversight of that system. Oversight would cover AI decisions or actions that make or control a consequential decision. It would also cover those posing a foreseeable risk of substantial harm to health or safety or property. Risks to critical infrastructure or confidential information would count too. Oversight would come from trained staff with enough information to judge the AI's action. They would have the authority to approve or reject it and to change or stop it. The Department of Information Resources would set minimum standards by rule by March 1st, 2028. Agencies would use interim safeguards until they must comply with those rules.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "ce1ce38bd8fd0aab6f44e9d0678afb74f761d519ba08233ecd940383cc61ae53",
+   "written_at": "2026-12-01"
+  },
+  "hb-487": {
+   "text": "This bill would let emergency response officials send emergency geofencing messages to companies authorized to operate automated motor vehicles. These officials include dispatchers and peace officers and first responders. A message would tell the vehicles to leave or avoid an area during an emergency. The company would have to direct its vehicles to leave or avoid the area within two minutes of receiving the message. Each message would set an initial time period for the avoided area. Officials could extend that period. Within 30 business days of notice from an official the company would have to provide whatever is needed to send and respond to these messages.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "1a113a497a1d8290921b085f618ec6a84b2380de6c91aa40989933d3ecb46612",
+   "written_at": "2026-12-01"
+  },
+  "hb-510": {
+   "text": "This bill would require human oversight and override for high-risk artificial intelligence systems. These are systems that can act on their own in ways that risk substantial harm to people or property. Risks to critical infrastructure or information security also count. Deployers would have to let a trained and authorized person monitor the system. That person must be able to approve or reject its actions and to override or stop them. Deployers would guard those controls from being bypassed. They would test them before deployment and at least annually and after major changes. Developers would supply and test the controls and give deployers documentation. Retaliating against workers who report violations would be banned. The attorney general would enforce the bill. It could seek a temporary injunction before giving notice when a system poses an immediate risk of serious harm.",
+   "from_text_dated": "2026-11-10",
+   "version": "I",
+   "sha256": "3df83842a2526a5e2a52ad4f5ab41da1a1c96e2041853eba169292971183ac31",
+   "written_at": "2026-12-01"
+  },
+  "hb-529": {
+   "text": "This bill would cover data centers with at least 75 megawatts of electric demand or using at least 300,000 gallons of water in any 30-day period. Their operators would register with the Texas Commission on Environmental Quality. They would submit a water resource impact assessment and a water conservation plan. They would file annual water use and wastewater reports. Operators would send copies to nearby local governments and water providers. The commission would post the data on a public website. It would hold a public hearing in the county before a new center opens or expands materially. It would publish an annual statewide report. It could enforce the rules with administrative penalties and charge cost-based fees. It could not cut otherwise lawful water use or require a specific cooling technology.",
+   "from_text_dated": "2026-11-16",
+   "version": "I",
+   "sha256": "ab7eb3ff42e498b64f6f3426cbf6a57463cd0c7172b09d717374d15772613984",
+   "written_at": "2026-12-01"
+  },
+  "hb-547": {
+   "text": "This bill would let a county require site construction approval before a large load electric customer builds or expands a facility. It covers the county's unincorporated area. The customer would submit noise studies by a licensed engineer before and after construction. The customer would also post those studies publicly online. The facility would have to stay under maximum sound levels measured at neighboring property lines. Limits would run from 55 dB(A) for homes and rural land to 70 dB(A) for industrial property. Counties could require noise mitigation and charge a fee up to their review costs. County attorneys could seek court orders to stop construction without approval or to force compliance. The bill would apply to projects with an initial permit application filed on or after September 1st, 2027.",
+   "from_text_dated": "2026-11-13",
+   "version": "I",
+   "sha256": "7bb7a8bb1c767b9a8a18627774fc71fcd7f8a5d0ea3092590673257289eaaefb",
+   "written_at": "2026-12-01"
+  },
+  "hb-561": {
+   "text": "This bill would set data protection duties for companies that provide artificial intelligence systems or services to businesses. It covers written contracts that give the vendor access to the business customer's nonpublic data. Vendors would need a security program with encryption and access controls. The program would also need vulnerability management and an incident response plan. Vendors would have to notify customers of security incidents within 72 hours. Contracts would have to include required terms. Vendors could not use customer data to train general-purpose AI models without written permission. Vendors would have to return or delete the data within 30 days after a contract ends. Business customers could sue to recover incident response costs and attorney's fees. For serious or repeated violations they could also seek actual damages and court orders. Government contracts and consumer transactions would be excluded.",
+   "from_text_dated": "2026-11-17",
+   "version": "I",
+   "sha256": "0d82d29ee9d581d625120aab8e3c7311e2da3c2ac9280c10f3bd168489fdde65",
+   "written_at": "2026-12-01"
+  },
+  "hb-585": {
+   "text": "This bill would require every state agency to set up an artificial intelligence division. Each agency would name an AI risk officer to oversee its purchase and use of AI systems. Each agency would adopt and publish an AI code of ethics. It would keep an inventory of its AI systems and evaluate them at least annually. Before using a heightened scrutiny AI system an agency would need a written risk assessment approved by the risk officer. It would also need an impact assessment. Staff training and an acceptable use policy would be required too. Agencies would publish a plain-language public AI impact statement on their websites. They would update it within 30 days of a material change. Each year they would certify compliance to the Department of Information Resources. The bill would not create a private right to sue.",
+   "from_text_dated": "2026-11-17",
+   "version": "I",
+   "sha256": "4211c1ac564a2bb0797e573b324aedf5b793e432b0c395fd7fb5184f59e9b5f0",
+   "written_at": "2026-12-01"
+  },
+  "hb-587": {
+   "text": "This bill would require a county commissioners court permit to build an industrial facility or offensive land use facility in an unincorporated county area. Industrial facilities would include power plants and wind or solar or battery storage facilities. They would also include factories and logistics centers and data centers and water treatment plants. Offensive land uses would include concrete plants and landfills and salvage yards. Each county would set a permit process with at least two public hearings. The court would weigh effects on health and the environment and local infrastructure. It could attach conditions to reduce harm. It could revoke or suspend a permit for violations or undue harm and adopt orders to enforce the rules.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "06e784e7b19910392295d6e717ae1668845b3d2c529de12baa6460dad8ae9df3",
+   "written_at": "2026-12-01"
+  },
+  "hb-588": {
+   "text": "This bill would have the Health and Human Services Commission create a grant program for Texas hospitals and health care facilities that provide medical imaging. Grants would help them use artificial intelligence to scan medical images for cancer. Applicants would need matching funds of at least 10 percent of the grant. They would also need a plan for a physician to review each cancer case the AI identifies. Each grant could not exceed $250,000. No more than five applicants could receive grants. Grants would be awarded annually. Recipients would report results within a year. Reports would include changes in cancer detection rates. The program would expire on September 1st, 2037.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "d5102adaea16732e2b1d40d4c8f7d10afb695869d8c725dc08bf74d89b276495",
+   "written_at": "2026-12-01"
+  },
+  "hb-605": {
+   "text": "This bill would create the Texas Department of Artificial Intelligence as an independent state agency. It would oversee artificial intelligence systems used by state agencies. A five-member board appointed by the governor would lead it. Each agency would have to name an officer responsible for compliance and keep an inventory of covered systems. Agencies would also publish plain-language impact summaries for heightened scrutiny systems. The department would review agency compliance and require corrective action plans for material failures. It would keep a public online registry of systems and report yearly to state leaders. The bill creates no private lawsuit or penalties. It would not regulate private businesses or local governments. The department would be abolished September 1st, 2039 unless continued.",
+   "from_text_dated": "2026-11-12",
+   "version": "I",
+   "sha256": "9a7429f6dd2c48f6be465db82e4e7896a31c92b2e9a6c03eb9d76a77bbc6c7a1",
+   "written_at": "2026-12-01"
+  },
+  "hb-625": {
+   "text": "This bill would require businesses operating for a commercial purpose to label their use of heightened scrutiny artificial intelligence systems. The label would have to be clear and conspicuous. It would appear in areas open to customers and on any website or social media site the business maintains. The attorney general could sue to stop violations. A court could order a civil penalty of up to $5,000 per violation. It could also order the business to repay the state's costs to investigate and prosecute. Victims could receive restitution for legal and professional expenses.",
+   "from_text_dated": "2026-11-10",
+   "version": "I",
+   "sha256": "6e3335aaa91ae618489cd1e61de2900fb01b7ed9e9a7653d60688ebcc98ff3d6",
+   "written_at": "2026-12-01"
+  },
+  "hb-639": {
+   "text": "This bill would regulate political ads that show a candidate or officeholder saying or doing something that did not happen. That includes content altered with generative artificial intelligence. It would cover candidates and officeholders and political committees and paid publishers. It would also cover anyone spending more than $100 in a reporting period on political advertising. They could not knowingly publish such an ad to influence an election unless it discloses that the content did not occur in reality. Simple edits to brightness or color would be allowed. The Texas Ethics Commission would set the form of the disclosure. A violation would be a Class A misdemeanor. Online platforms and broadcasters and billboard owners would not be liable for ads placed by others.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "0c7333a84c77e9e97fe0601811dcc9a99c7e02ad4cd66261394ff1755b74b2f6",
+   "written_at": "2026-12-01"
+  },
+  "hb-671": {
+   "text": "This bill would bar certain people from knowingly publishing political advertising showing a candidate or officeholder saying or doing something that did not happen. It covers ads meant to influence an election, including content altered with generative artificial intelligence. It applies to candidates and officeholders as well as political committees. It also applies to people spending more than $100 on political advertising in a reporting period and to people paid to run such ads. An ad would be allowed if it discloses that the content did not occur in reality. Changes only to color or brightness would also be allowed. The Texas Ethics Commission would set the form of the disclosure. A violation would be a Class A misdemeanor. Online services and broadcasters would not be liable for ads placed by others.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "2e8fb8bf8738d3bf9f1e9ef4dc0fbc6e3299065c1ec5bd8bfaec853d8409dd30",
+   "written_at": "2026-12-01"
+  },
+  "hb-677": {
+   "text": "This bill would direct the Texas Workforce Commission to study how employers and state agencies use artificial intelligence and automated tools to judge job applicants. The Department of Information Resources would help with the study. The study would look at methods for detecting and auditing bias. It would also look at transparency requirements for vendors and gaps in oversight. The commission would report results and recommendations to the governor and legislative leaders by November 15th, 2028. The study provisions would expire September 1st, 2029.",
+   "from_text_dated": "2026-11-10",
+   "version": "I",
+   "sha256": "8650d16a8f2d9345005786b1f68968241d50e5280c83ead8efe3bb4cb713ec82",
+   "written_at": "2026-12-01"
+  },
+  "hb-681": {
+   "text": "This bill would end the state sales and use tax exemptions for qualifying data centers and large data center projects. It would repeal Tax Code Sections 151.359 and 151.3595 as well as Section 313.009. It would also end the exemption for gas and electricity these centers use directly to process and store data. Centers the comptroller certified before the bill takes effect would keep their exemptions until their exemption periods end. Pending applications for certification would be treated as denied.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "955a64dbb7f03f5afd4400ab839b5ce902a4019fef67bc48b2f4caff9904fd6a",
+   "written_at": "2026-12-01"
+  },
+  "hb-696": {
+   "text": "This bill would bar a governmental entity from agreeing with a private entity to keep data center project information secret. Such an agreement could not stop the government from disclosing how a project is financed or built or operated or sold. A data center would mean a building in Texas used mainly to house servers that process and store data. It would also need backup power and fire suppression and enhanced security. The bill would apply only to agreements made on or after its effective date.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "6ae79e5fe45c8bc8351e2b25f51d2f14de095cac974bfa326c264f271b92162c",
+   "written_at": "2026-12-01"
+  },
+  "hb-706": {
+   "text": "This bill would limit city economic development agreements under Chapter 380 for building or operating a data center of at least 100,000 square feet. It covers data centers inside a city or its extraterritorial jurisdiction. It also covers areas the city has annexed for limited purposes. The city or its contracting entity could not enter such an agreement without first holding at least five public hearings. Local voters would also have to approve the agreement at an election held on a uniform election date. The bill sets notice rules for the hearings and the election. It lists who must be invited to the hearings and sets the ballot wording.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "681b7d091f148d5743a07bc01cc382c3cfbad28efaf4390e11fad561334dc8d2",
+   "written_at": "2026-12-01"
+  },
+  "hb-732": {
+   "text": "This bill would bar data centers from receiving a range of state and local economic development incentives. Taxing units could not grant property tax abatements for data centers. Cities and counties could not give data centers loans or grants or rebates or other public money under local development programs. The same limit would apply to tax increment financing. Data center projects would also be ineligible for the Texas Jobs, Energy, Technology, and Innovation Act program. They could not receive Texas Enterprise Fund grants. Agreements made in violation would be void. Data centers would include facilities for cryptocurrency mining or training AI models. They would not include government facilities or on-site equipment supporting another business. The bill would apply to agreements made or renewed or expanded after it takes effect.",
+   "from_text_dated": "2026-11-10",
+   "version": "I",
+   "sha256": "bf864a4a2a11db21c52d32b6f4c881771835094b74e0728a767a997b676fec51",
+   "written_at": "2026-12-01"
+  },
+  "hb-734": {
+   "text": "This bill would tighten state reporting of local economic development agreements involving data centers. A local government's filed copy of such an agreement would have to be complete and unredacted. It would include every schedule, exhibit and amendment. The only exception is information the attorney general has ruled may be withheld under a public information exception. Copies of those rulings would be filed too. A local government that does not comply could not make payments or give other benefits under the agreement until it complies. Benefits for the period of noncompliance would be forfeited. Data centers would include crypto mining and AI training sites but not government-owned facilities. The bill would cover agreements made after it takes effect. Later renewals and extensions would count as new agreements.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "6fe7df6541bccd028874d5bede6f9fc53c36700996ec01e6d0f9e9cff7b6566f",
+   "written_at": "2026-12-01"
+  },
+  "hb-750": {
+   "text": "This bill would repeal the state sales tax exemptions for qualifying data centers and large data center projects. It would repeal Sections 151.359 and 151.3595 of the Tax Code. It would also remove the related exemption for electricity and gas used directly by those certified data centers. Tax liability that arose before the bill takes effect would not change.",
+   "from_text_dated": "2026-11-10",
+   "version": "I",
+   "sha256": "f5945670b8f7d3c1b481ac928e2a97b98cf30322a5f3c7f381220c5b1cb58880",
+   "written_at": "2026-12-01"
+  },
+  "hb-813": {
+   "text": "This bill would change public school bullying law. Bullying would include targeting a student for actual or perceived religion or disability. Targeting a student for race or ethnicity or color or national origin or sex would also count. Cyberbullying would include bullying through applications using artificial intelligence. District employees would have to report suspected bullying. Districts would give written notice of investigations to the students involved and their parents. Districts would provide free supportive measures that are not punitive, such as counseling or schedule changes. Students could review investigative reports and appeal findings. Investigations would end within 10 business days unless extended for good cause. Districts would also report how many incidents targeted those characteristics.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "58d1f2a65a5f88f8c56a6f26bdc3b2d6d0e8eca9b959e8460575c84580bf7201",
+   "written_at": "2026-12-01"
+  },
+  "hb-851": {
+   "text": "This bill would repeal the state sales and use tax exemptions for data centers and large data center projects. That includes the related exemption for electricity they use. It would also make data center sites ineligible for enterprise project sales tax refunds. Data centers would be barred from benefits under the state enterprise zone program. Any designation or certification made in violation would be void. Data centers would include facilities used for cryptocurrency mining or training artificial intelligence models. Government facilities and telecommunications sites and on-site equipment supporting another business would not count. Tax owed before the bill takes effect would still be due.",
+   "from_text_dated": "2026-11-12",
+   "version": "I",
+   "sha256": "91144d47dbb6615a3c443a672cadf8ab75181ff690a8f4254e8c6c3871ebd132",
+   "written_at": "2026-12-01"
+  },
+  "hb-914": {
+   "text": "This bill would widen an existing artificial intelligence disclosure rule. Current law covers a governmental agency that offers an AI system meant to interact with consumers. The agency must tell each consumer that they are dealing with AI. The notice must come before or at the time of the interaction. The bill would apply that duty to any person who offers such a system.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "159d9f2eb9370f1bcb25af514de37b72cbcca36a156b690bb5fe760f57cc97b2",
+   "written_at": "2026-12-01"
+  },
+  "hb-928": {
+   "text": "This bill would forbid anyone from building a data center inside a city unless the city's governing body approves it. The vote would have to happen at a public hearing held for that purpose. In an unincorporated county area the commissioners court would have to approve it the same way. A data center would mean a facility used mainly to house servers that process and store and distribute data. The bill would apply only to projects whose first application for a building permit or other required local approval is submitted on or after its effective date.",
+   "from_text_dated": "2026-11-10",
+   "version": "I",
+   "sha256": "3bd725cf5cc156d4e97b63b1f12ec0ee000bc863a1507a33136281938c9d3dde",
+   "written_at": "2026-12-01"
+  },
+  "hb-929": {
+   "text": "This bill would cover political advertising about Texas nonfederal candidates or ballot measures that contains material content made or materially altered by generative artificial intelligence. Such an ad would have to state \"This ad contains AI-generated or AI-altered content.\" The rule applies when someone pays to place the ad. It also applies when a candidate or political committee authorizes it. Video ads would show the statement within the first five seconds for at least three seconds. Audio ads would say it near the start. Routine editing and parody or satire would be exempt. Unpaid news coverage and platforms carrying ads supplied by others would also be exempt. The Texas Ethics Commission would enforce the rule with civil penalties of up to $4,000 per advertisement.",
+   "from_text_dated": "2026-11-12",
+   "version": "I",
+   "sha256": "8a621efcb88761fafd20ca949ad313f0fcc0a99cfecbe35a6dbafc4ceb1bca8c",
+   "written_at": "2026-12-01"
+  },
+  "hb-950": {
+   "text": "This bill would ban the sale of algorithmic software or services used to set or recommend rent for residential properties. It would also limit companies that advise landlords on rent. They could not use nonpublic data from competing Texas properties in their calculations. Such data includes actual rents and occupancy rates and lease dates. Tools whose nonpublic lease data is also offered to the public in aggregated and anonymous form would be excluded. Periodic trade group reports and affordable housing rent tools would also be excluded. A violation would be a deceptive trade practice.",
+   "from_text_dated": "2026-11-10",
+   "version": "I",
+   "sha256": "ab39174840974f03a9c00679f16b82fbd4a3dbcbf1eb61616fefcfa81b3d7bbc",
+   "written_at": "2026-12-01"
+  },
+  "sb-100": {
+   "text": "This bill would revise school bullying law. Bullying would include acts that target a student for certain actual or perceived traits. Those traits are religion and disability status. Race, ethnicity and color also count. So do national origin and sex. Cyberbullying would include using an application with artificial intelligence. District employees who see or learn of bullying would have to report it. Investigations would need written notice and supportive measures. Students would get a chance to offer evidence and to comment on a written report. They could also appeal. Investigations would have to finish within 10 business days unless extended for good cause. Districts would give affected students free supportive measures that are not punitive. Examples include counseling and schedule changes. Districts would also report incidents that target those traits.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "b34460c548717bd6dbe8d56e534f8dfcb1332fbd05623be387ca397ae367a7ca",
+   "written_at": "2026-12-01"
+  },
+  "sb-156": {
+   "text": "This bill would prohibit selling algorithmic device services or products used to set or recommend residential rent. Companies whose tools advise landlords on rent could not use nonpublic competitor data about Texas residential properties. That data includes actual rents and occupancy rates and lease dates. Trade association reports published no more often than monthly in anonymous aggregate form would be excluded. Tools used to set affordable housing rent or income limits would also be excluded. The rules would not apply to tools whose lease data is also made public in aggregate form at a reasonable charge. A violation would be a deceptive trade practice actionable under the state's consumer protection law.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "1519a3b7790200c8e1b32eaa9074aab56d08dcce80dad601de9d3c28e24fa457",
+   "written_at": "2026-12-01"
+  },
+  "sb-255": {
+   "text": "This bill would ban selling algorithmic device services or products used to set or recommend rent for residential housing. Businesses that use such devices to advise landlords on rent could not use nonpublic competitor data about Texas residential properties. That data includes competitors' actual rents and occupancy rates and lease dates. Periodic aggregated reports by trade associations would be exempt. Tools for setting affordable housing rent limits would also be exempt. So would devices whose nonpublic lease data is also made public in an aggregated and anonymous form. A violation would be a deceptive trade practice that can be pursued under the state's consumer protection law.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "389a1a4c023a4bdeba9fb276948f21858b7e94e1707aadb90ba54bfbd32c24e7",
+   "written_at": "2026-12-01"
+  },
+  "sb-293": {
+   "text": "This bill would repeal the state sales and use tax exemptions for property used in certified data centers and large data center projects. It would also end the related tax exemption for electricity those facilities use. Any such exemption a data center holds when the bill takes effect would end on that date. Applications for certification still pending on that date would be treated as denied.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "8ef0cafd1109630474a6d08aabd2fe6e3fabbde5ee3ba9c450a09e460a592559",
+   "written_at": "2026-12-01"
+  },
+  "sb-296": {
+   "text": "This bill would impose a two-year moratorium on permits and construction for large data center projects. Covered centers have 20 megawatts or more of demand or 50,000 square feet or more of computing space. Afterward each project would need approval from county voters and from city voters if inside a city. It would also need a state data center impact permit from the Texas Commission on Environmental Quality. Affected people could request a contested case hearing. Developers would pay host county residents an equal annual stipend. It would be the greater of two percent of gross receipts or $10,000 per megawatt of authorized demand. Violations could bring civil penalties of up to $25,000 per day. The bill would also repeal sales and use tax exemptions for data centers.",
+   "from_text_dated": "2026-11-10",
+   "version": "I",
+   "sha256": "2cc45fd04012d1ac6f6ed47613df09c1fda7417feced203588985755948c2802",
+   "written_at": "2026-12-01"
+  },
+  "sb-32": {
+   "text": "This bill would require a state permit before construction begins at a large computational load site. That means a data center or similar computing site with expected power demand of at least 75 megawatts. It includes sites for artificial intelligence or virtual currency. The Public Utility Commission of Texas would issue permits with the Texas Commission on Environmental Quality. Applications would describe the location and other required information such as power and water needs. The commission would weigh water and energy use and environmental and grid effects. It could deny or suspend or revoke permits. It would charge applicants a fee and could impose administrative penalties. Application information would be confidential. The bill would apply only to sites where construction begins after it takes effect.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "4c56b2219f6208aa36b909e71c63b240ae452c72c532b7184993f1d1155b69a7",
+   "written_at": "2026-12-01"
+  },
+  "sb-33": {
+   "text": "This bill would require the Public Utility Commission to create a system for customers at computational load sites. These are sites used for software services or artificial intelligence training or recording virtual currency transactions. Transmission costs tied to those customers would go into a separate rate class made up only of them. The rule covers costs not already recovered under existing large load interconnection rules. Distribution utilities would use a rate mechanism set by the commission. The commission could require minimum demand charges or set contract terms so other customers do not pay those costs. The commission would adopt rules by September 1st, 2028.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "928df4b86dc79a1d9bc70d06a18e561fd940dd2ca0a2c9d455f79260001c1d90",
+   "written_at": "2026-12-01"
+  },
+  "sb-338": {
+   "text": "This bill would add water and siting conditions for data centers of at least 100,000 square feet. Data centers getting state school tax value limits or city or county tax breaks would have to use low-water or waterless cooling. They would also report water needs and use and own or lease the facility and pay for environmental cleanup. If the agreement is ended for noncompliance they would repay lost taxes with interest. City tax abatements for data centers would be capped at 50 percent of eligible value. The Public Utility Commission of Texas would require registration and approved cooling before grid connection. It could order disconnection for violations. The Texas Commission on Environmental Quality would have to halt construction of data centers that do not comply. It would also deny or suspend their stormwater permits.",
+   "from_text_dated": "2026-11-12",
+   "version": "I",
+   "sha256": "6f9a1f2bd1631ba4340f5bda08d3469c73f1672632d8963b8d5850932d1d1ee5",
+   "written_at": "2026-12-01"
+  },
+  "sb-34": {
+   "text": "This bill would let a county commissioners court create zoning districts for large computational load facilities in unincorporated areas. These include data centers and AI training and crypto mining sites that qualify as large electric loads. Within a district the county could regulate where facilities go and how they are built. Rules could address setbacks and noise and water use. The county could require bonds and cost-sharing so that projects rather than taxpayers pay for infrastructure. It could require special use permits backed by engineering and utility studies. It could deny permits or suspend or revoke them and issue stop-work orders. Violators would face civil penalties of $500 to $10,000 per violation for each day. Counties could not regulate electric or water rates or service. Lawfully existing facilities could continue as nonconforming uses.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "9f9b9d7327151fa9d4b11f154897ecdca48e4c675dbd7948b12e46698fd2376d",
+   "written_at": "2026-12-01"
+  },
+  "sb-35": {
+   "text": "This bill would require the Public Utility Commission to direct the ERCOT grid operator to share information with the Texas Water Development Board. The information would cover large load customers subject to existing large load standards. It would be shared as needed to help the board with water planning and related duties. Information shared under the bill would be confidential and not subject to public disclosure.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "cbb2230c3549660ec7920b4a3906ce03760fc093caf77bfec4bebfe47c912f0d",
+   "written_at": "2026-12-01"
+  },
+  "sb-36": {
+   "text": "This bill would bar cities and counties from entering Chapter 380 or 381 economic development agreements for data centers or large data center projects. Entities that run those programs for them would face the same bar. Such agreements made before September 1st, 2027 could not be renewed. Taxing units could not grant property tax abatements on land or equipment of those projects. A data center that is the subject of such a local agreement or abatement could not receive the state sales tax exemptions for data centers. The changes would apply to agreements and certification applications made after the bill takes effect.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "7a479c41e35c988f99db50d89c5d098f5e1e2f0381174919268582b0a9c9d9b4",
+   "written_at": "2026-12-01"
+  },
+  "sb-46": {
+   "text": "This bill would require a disclosure on certain political ads that show a candidate or officeholder doing or saying something that never happened. That includes media altered with generative AI. The rule would cover candidates and officeholders and political committees. It would also cover people who spend over $100 on political ads in a reporting period and paid publishers. They could not knowingly run such an ad to influence an election without a disclosure saying it did not happen. Simple edits to brightness or color would be allowed. The Texas Ethics Commission would set the disclosure's form by rule. A violation would carry a fine of up to $3,000. It would be a Class A misdemeanor after two or more prior convictions. Online platforms and internet providers and broadcasters and sign owners would not be liable for others' ads.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "e09728781bda33b553ec8a9838f13dfeecff8812ca7022eea35ff919e175cef9",
+   "written_at": "2026-12-01"
+  }
+ }
 }
