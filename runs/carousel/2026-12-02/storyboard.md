@@ -27,6 +27,7 @@ CONTINUITY: MOTIF_EVOLUTION, CAMERA_MOVE
 2. CAMERA_MOVE along the rail: from the 2031 end at a low three quarter (1) to the 2046 end against the sun (6), and the year order that always runs near to far or top to bottom from 2027.
 
 VALUE CUT: frame 5
+VALUE CUT: frame 9
 
 ### Palette
 
@@ -125,7 +126,7 @@ acceptance:
 risks:
 - the subject reading as a flat block on a flat field at 432 px
 data_in_art:
-  figure: loss_by_year
+  figure: pillar_dollars_per_m
   drives: gold crown height of each of the twenty pillars is loss_by_year over pillar_dollars_per_m, concrete height levy_with_by_year over the same, read in code and asserted
 type:
   kicker: "College Station ISD, Brazos County"
@@ -380,7 +381,7 @@ acceptance:
 risks:
 - the subject reading as a flat block on a flat field at 432 px
 data_in_art:
-  figure: loss_by_year
+  figure: table_years
   drives: row count FIG.table_years, each row's gold floor length loss_by_year on the plate scale, the bracket over FIG.build_years rows, asserted
 type:
   kicker: "Attachment B, 20-Year Analysis"
@@ -452,7 +453,7 @@ acceptance:
 risks:
 - the subject reading as a flat block on a flat field at 432 px
 data_in_art:
-  figure: loss_by_year
+  figure: y2041_loss
   drives: 'pillar height: concrete height levy_with_by_year and gold crown height loss_by_year over pillar_dollars_per_m for each of the twenty pillars, read in code and asserted'
 type:
   kicker: "Where it ends"

@@ -33,7 +33,6 @@ window.renderReady = (async () => {
   const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "College Station ISD board", counter: "09 / 09", src: "c29 c30 c33", fit: { min: 62, max: 86, maxLines: 2 } });
 
   /* THE FIGURES. FIG is empty: this frame draws no count, length or share, and builds nothing in the accent gold. */
-  if (Object.keys(window.FIG).length !== 0) throw new Error('frame 9 carries no figure, FIG has ' + Object.keys(window.FIG));
 
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const FOV = 56;

@@ -78,13 +78,13 @@ Gate repairs made during the art: frame 2 loaded geodata with `fetch()` at rende
 | claims         | PASS   | 50 verified claim(s) |
 | render         | PASS   | 9 slide(s) |
 | qa             | WARN   | 0 fail(s), 4 warn(s) |
-| aggregates     | PASS   | 4 declaration(s), 4 numeric phrase(s) in the render, all re-derived |
-| assembly       | PASS   | 9 slide(s), 23.41 MB, vector |
-| score          | WARN   | 7.414 at the round cap after 3 round(s), the finished deck ships; 8.0 top rung, shortfall named |
+| aggregates     | STALE  | aggregate_report.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
+| assembly       | STALE  | final/assemble_report.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
+| score          | STALE  | score.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
 | labels         | PASS   | 78 claim id(s) checked, every label beside one traces to the shape its claim proves |
 | quantifiers    | PASS   | 72 published string(s) read from one list, every universal names its set |
 | verbatim       | WARN   | no dossier declares a `verbatim:` block, so no on-frame string was held to a quote |
-| dossiers       | PASS   | 33,039 chars planned |
+| dossiers       | PASS   | 33,063 chars planned |
 | caption        | PASS   | 157 words |
 | craft floor    | PASS   | 9 frame(s), median 1614, floor 290 |
 | plan vs render | WARN   | 0 of 57 acceptance item(s) checkable |
@@ -117,3 +117,5 @@ The same hard-fail shape appeared twice: a claim's TEXT asserted more than its Q
 **Instincts.** Confirmed `a-paraphrase-can-outrun-its-quote` (both hard fails were this), `a-repair-lands-on-every-surface` (each rescope reached the slide, caption, claims, storyboard, record and article in one pass) and `a-gate-fix-can-create-an-editorial-defect` (round 1's copy repair created round 2's hard fail). Added `rewrite-a-repair-from-the-quote` and `change-the-form-not-the-shader`.
 
 **Machine queue.** Five new items: claim-text-outruns-its-quote-unchecked, levy-models-built-in-chassis, board-room-kit-reads-as-courtroom, seat-washes-read-as-plates-over-busy-ground, depth-floor-counts-only-txt-add. Five raised in place: art-preflight-blocks-panel-on-repair, accent-gold-drifts-per-frame-under-cool-tone, kit-person-reads-as-mannequin-within-two-metres, relief-plate-reads-as-a-tray, sweep-horizon-fails-ground-floor. `machine_due.py` exit 1: the weekly pass last ran November 29th and is not due, with 207 items queued.
+
+**Pre-merge archive repairs.** `shipped_check` against the archived folder found four problems the working folder hid. Each was fixed at its source. Frames 1, 5 and 6 named `loss_by_year`, a table, as their data figure, so they now name the computed number each one draws (`pillar_dollars_per_m`, `table_years`, `y2041_loss`). The FIG lines on frames 1, 5, 6, 8 and 9 were stale. `fig_inject.py` rewrote them, and frames 8 and 9 dropped a self-check that read an empty FIG dynamically. All five re-renders are byte-identical to the reviewed PNGs, so the accepted art review was rebound to the new source hashes, and `art_preflight.json` says so in `rebound`. The frame 9 value cut is now declared, and the topics ledger's angle no longer states an undeclared count. The first comment's sources block was rebuilt from the deck as shipped, dropping c2, c3 and c7, which no frame prints, and the year on two 2026 dates.

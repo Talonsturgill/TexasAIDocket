@@ -42,8 +42,6 @@ window.renderReady = (async () => {
   const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Texas or Arizona", counter: "08 / 09", src: "c24 c25 c26 c27 c28", fit: { min: 70, max: 90, maxLines: 3 } });
 
   /* ---- HONEST: this frame carries no figure, and draws none ---- */
-  const FIG = window.FIG;
-  if (Object.keys(FIG).length !== 0) throw new Error('frame 8 carries no figure, FIG holds ' + JSON.stringify(FIG));
 
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const rnd = CH.rng(CH.SEED + 8);

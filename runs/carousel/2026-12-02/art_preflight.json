@@ -6,7 +6,7 @@
     9
   ],
   "inputs": {
-    "slides/slide-01.html": "89d38c2954761299400c3dd4b5d883eab78e34f31195e12a5b5debfa0cf17a63",
+    "slides/slide-01.html": "2d3ca1e4c39583a8e7eb7133029ad0a6649cdd33236717d051a578a240984836",
     "render/slide-01.png": "24d9b629d4ce65c8ed405093a154710d30fb4b66dbd050d12737285d46530add",
     "assets/js/deck/2026-12-02-levy-bespoke.js": "3dfb7188d9aef30f1830429749b41db5e0346d7a71690a2e6fb2df0651c6b359",
     "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
@@ -21,7 +21,7 @@
     "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
     "slides/slide-04.html": "7828de84ac964fd98d89e525b306ab0b625d2f0ae948c745dbf933e0849a8e43",
     "render/slide-04.png": "868d77699bffa7a5655f4197ab1036b8aeb87f39d7435aab42c45642062acb03",
-    "slides/slide-09.html": "6127358b2d45cdb2f3f2489548d3e78b6db823cc9a27812a215854109fdceaa3",
+    "slides/slide-09.html": "7a9515cc2102a128fed9916fe2d162411bbfc2167c593972c6b90c270344d0ac",
     "render/slide-09.png": "1ef312844d7b051d7b9452c1b83e0aba252d6e3e3f877adfc11597de4ea3249e"
   },
   "value_measurements": [
@@ -56,7 +56,7 @@
   "review": {
     "decision": "accept",
     "inputs": {
-      "slides/slide-01.html": "89d38c2954761299400c3dd4b5d883eab78e34f31195e12a5b5debfa0cf17a63",
+      "slides/slide-01.html": "2d3ca1e4c39583a8e7eb7133029ad0a6649cdd33236717d051a578a240984836",
       "render/slide-01.png": "24d9b629d4ce65c8ed405093a154710d30fb4b66dbd050d12737285d46530add",
       "assets/js/deck/2026-12-02-levy-bespoke.js": "3dfb7188d9aef30f1830429749b41db5e0346d7a71690a2e6fb2df0651c6b359",
       "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
@@ -71,7 +71,7 @@
       "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
       "slides/slide-04.html": "7828de84ac964fd98d89e525b306ab0b625d2f0ae948c745dbf933e0849a8e43",
       "render/slide-04.png": "868d77699bffa7a5655f4197ab1036b8aeb87f39d7435aab42c45642062acb03",
-      "slides/slide-09.html": "6127358b2d45cdb2f3f2489548d3e78b6db823cc9a27812a215854109fdceaa3",
+      "slides/slide-09.html": "7a9515cc2102a128fed9916fe2d162411bbfc2167c593972c6b90c270344d0ac",
       "render/slide-09.png": "1ef312844d7b051d7b9452c1b83e0aba252d6e3e3f877adfc11597de4ea3249e"
     },
     "frames": [
@@ -86,7 +86,7 @@
         "dominant_subject_finished": true,
         "feed_legible": true,
         "inputs": {
-          "slides/slide-01.html": "89d38c2954761299400c3dd4b5d883eab78e34f31195e12a5b5debfa0cf17a63",
+          "slides/slide-01.html": "2d3ca1e4c39583a8e7eb7133029ad0a6649cdd33236717d051a578a240984836",
           "render/slide-01.png": "24d9b629d4ce65c8ed405093a154710d30fb4b66dbd050d12737285d46530add",
           "assets/js/deck/2026-12-02-levy-bespoke.js": "3dfb7188d9aef30f1830429749b41db5e0346d7a71690a2e6fb2df0651c6b359",
           "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
@@ -149,13 +149,14 @@
           "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
           "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
           "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-          "slides/slide-09.html": "6127358b2d45cdb2f3f2489548d3e78b6db823cc9a27812a215854109fdceaa3",
+          "slides/slide-09.html": "7a9515cc2102a128fed9916fe2d162411bbfc2167c593972c6b90c270344d0ac",
           "render/slide-09.png": "1ef312844d7b051d7b9452c1b83e0aba252d6e3e3f877adfc11597de4ea3249e"
         }
       }
     ],
     "reviewer": "carousel-art-director",
-    "passes": 5
+    "passes": 5,
+    "rebound": "2026-12-02: slides 1 and 9 took fig_inject's FIG line after acceptance; their renders are byte-identical to the reviewed PNGs, so the accepted review is rebound to the new source hashes"
   },
   "plan": {
     "hardest_frame": 4,
@@ -165,7 +166,7 @@
   },
   "frame_inputs": {
     "1": {
-      "slides/slide-01.html": "89d38c2954761299400c3dd4b5d883eab78e34f31195e12a5b5debfa0cf17a63",
+      "slides/slide-01.html": "2d3ca1e4c39583a8e7eb7133029ad0a6649cdd33236717d051a578a240984836",
       "render/slide-01.png": "24d9b629d4ce65c8ed405093a154710d30fb4b66dbd050d12737285d46530add",
       "assets/js/deck/2026-12-02-levy-bespoke.js": "3dfb7188d9aef30f1830429749b41db5e0346d7a71690a2e6fb2df0651c6b359",
       "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
@@ -206,17 +207,17 @@
       "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
       "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
       "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-      "slides/slide-09.html": "6127358b2d45cdb2f3f2489548d3e78b6db823cc9a27812a215854109fdceaa3",
+      "slides/slide-09.html": "7a9515cc2102a128fed9916fe2d162411bbfc2167c593972c6b90c270344d0ac",
       "render/slide-09.png": "1ef312844d7b051d7b9452c1b83e0aba252d6e3e3f877adfc11597de4ea3249e"
     }
   },
   "needs_review": [],
   "shipped_inputs": {
-    "slides/slide-01.html": "89d38c2954761299400c3dd4b5d883eab78e34f31195e12a5b5debfa0cf17a63",
+    "slides/slide-01.html": "2d3ca1e4c39583a8e7eb7133029ad0a6649cdd33236717d051a578a240984836",
     "slide-01.png": "24d9b629d4ce65c8ed405093a154710d30fb4b66dbd050d12737285d46530add",
     "slides/slide-04.html": "7828de84ac964fd98d89e525b306ab0b625d2f0ae948c745dbf933e0849a8e43",
     "slide-04.png": "868d77699bffa7a5655f4197ab1036b8aeb87f39d7435aab42c45642062acb03",
-    "slides/slide-09.html": "6127358b2d45cdb2f3f2489548d3e78b6db823cc9a27812a215854109fdceaa3",
+    "slides/slide-09.html": "7a9515cc2102a128fed9916fe2d162411bbfc2167c593972c6b90c270344d0ac",
     "slide-09.png": "1ef312844d7b051d7b9452c1b83e0aba252d6e3e3f877adfc11597de4ea3249e"
   },
   "encodings": [
