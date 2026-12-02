@@ -123,6 +123,10 @@ bindings, duplicate prevention and evidence, with these differences:
   edition).
 - Run `connected` first and skip what isn't connected (exit 4 is not an error). One platform's
   problem never stops another.
+- **The helper picks the time.** Where it schedules uploads into the platform's next free daily
+  slot in Central time (`scripts/post_windows.py`), never pass `scheduled_date`, `add_to_queue` or
+  `async_upload` yourself, and record a receipt in state `SCHEDULED` (with its `job_id` and
+  `scheduled_for`) as delivered for this run, not pending or failed.
 
 ## STEP 5 — ADD IT TO THE SITE AND MERGE
 
