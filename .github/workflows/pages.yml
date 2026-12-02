@@ -283,6 +283,17 @@ jobs:
         with:
           path: docs
 
+      # REMEMBER WHAT WAS LIVE, before this deploy replaces it. The index step below sends every
+      # url this sitemap does not list, because a page that did not exist yesterday is the one a
+      # crawler most needs to hear about, and most new pages (bills, agency purchases) carry no
+      # lastmod for the `since` filter to catch. A failed fetch leaves no file and the index step
+      # falls back to `since` alone. Never fails the deploy.
+      - name: Remember the live sitemap
+        continue-on-error: true
+        run: |
+          curl -fsSL --max-time 30 https://texasaidocket.com/sitemap.xml \
+            -o "$RUNNER_TEMP/live-sitemap.xml" || rm -f "$RUNNER_TEMP/live-sitemap.xml"
+
       - name: Deploy, with backoff
         id: deployment
         uses: actions/deploy-pages@v4
@@ -304,7 +315,7 @@ jobs:
       # unchanged spends the request for nothing, and doing it on a failed deploy points a
       # crawler at the old page.
       #
-      # ONLY WHAT CHANGED TODAY. IndexNow expects the delta. Sending all 150 urls on every
+      # ONLY WHAT CHANGED TODAY, PLUS WHAT IS NEW. IndexNow expects the delta. Sending all 150 urls on every
       # deploy when one page moved reads as abuse and earns 429s or quiet ignoring, so this
       # filters on the sitemap's own lastmod. The full set was submitted once by hand as a
       # seed and does not need repeating.
@@ -317,4 +328,5 @@ jobs:
         continue-on-error: true
         run: |
           git fetch origin main --depth=1 -q || true
-          python3 scripts/site/indexnow.py --since "$(date -u +%F)"
+          python3 scripts/site/indexnow.py --since "$(date -u +%F)" \
+            --previous "$RUNNER_TEMP/live-sitemap.xml"
