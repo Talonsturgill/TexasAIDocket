@@ -604,6 +604,9 @@ def build(out: Path, today: str) -> dict:
         for _b in _bills["bills"].values():
             _bhtml, _bn = bill_page(_b, _bills, today, _bnotes.get(_b["slug"]))
             w(f"bills/{_b['slug']}/index.html", _bhtml, _bn)
+        _bodds = bills_odds_page(today, (_bills.get("session") or {}).get("tag") or "90R")
+        if _bodds:
+            w("bills/odds/index.html", *_bodds)
 
     # A permissive robots.txt is the product strategy, not a concession. For a record built to
     # be cited, blocking the crawlers that cite it would be self-defeating.

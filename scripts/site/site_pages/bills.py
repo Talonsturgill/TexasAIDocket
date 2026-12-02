@@ -6,7 +6,9 @@ in that ledger, and the
 caption and every history line are the Legislature's own words, set in `<blockquote>` and `<cite>`
 because a quotation is never rewritten to house style. A plain-English summary appears only when
 `ledger/bills/summaries.json` holds one for that bill, written from the bill's text by the daily
-routine. Nothing here estimates whether a bill will pass.
+routine. The only figure about a bill's prospects is the base rate from `scripts/bills/odds.py`,
+which counts how often past bills at the same point became law, labelled as such, with its method
+on its own page at `bills/odds/`.
 
 NO LEDGER, NO PAGES. Until the first read lands there is nothing true to say about any bill, so the
 build writes nothing at all rather than an empty tracker.
@@ -19,12 +21,13 @@ from __future__ import annotations
 import datetime as _dt
 import json
 import re
+import sys
 import unicodedata
 from pathlib import Path
 
 from site_context import SCHEMA_CTX, SITE_NAME, e, ordinal, page, schema
 
-__all__ = ["bills_index_page", "bill_page", "bills_ledger", "bills_summaries"]
+__all__ = ["bills_index_page", "bill_page", "bills_ledger", "bills_summaries", "bills_odds_page"]
 
 LEDGER = Path(__file__).resolve().parents[3] / "ledger" / "bills" / "tx.json"
 SUMMARIES = LEDGER.parent / "summaries.json"
@@ -91,6 +94,166 @@ class Nums:
         s = t.strftime("%I:%M %p").lstrip("0")
         self.allowed.add(s)
         return s
+
+
+# ---- Base rates from past sessions -------------------------------------------------------------
+
+_BILLS_DIR = Path(__file__).resolve().parents[2].parent / "scripts" / "bills"
+_ODDS = {}
+
+STAGE_NOW = {
+    "filed": "has been filed and has not yet gone to a committee",
+    "referred": "is in committee and has not had a hearing",
+    "heard": "has had a committee hearing and has not been voted out",
+    "reported": "has been voted out of committee and has not passed its chamber",
+    "passed_one": "has passed one chamber and not yet the other",
+    "passed_both": "has passed both chambers and waits on the governor",
+}
+STAGE_NAME = {"filed": "Filed", "referred": "In committee", "heard": "Heard in committee",
+              "reported": "Voted out of committee", "passed_one": "Passed one chamber",
+              "passed_both": "Passed both chambers"}
+CHAMBER = {"HB": "House", "SB": "Senate"}
+
+
+def _odds():
+    """The odds module and the past record, loaded once per build. None if either is missing,
+    and then no page prints a figure."""
+    if "rec" not in _ODDS:
+        try:
+            if str(_BILLS_DIR) not in sys.path:
+                sys.path.insert(0, str(_BILLS_DIR))
+            import odds as _o  # noqa: E402
+            rec = _o.Record.load()
+            _ODDS.update(mod=_o, rec=rec if rec.bills else None)
+        except Exception:  # noqa: BLE001  a broken record must not take the bill pages down
+            _ODDS.update(mod=None, rec=None)
+    return _ODDS.get("mod"), _ODDS.get("rec")
+
+
+def _years(nums: Nums, mod, rec) -> str:
+    ys = [nums.text(str(mod.year_of(t))) for t in rec.sessions]
+    return ys[0] if len(ys) == 1 else ", ".join(ys[:-1]) + " and " + ys[-1]
+
+
+def _when(nums: Nums, off: int) -> str:
+    if off < 0:
+        return f"{nums.n(-off)} days before the session opened"
+    if off == 0:
+        return "on the day the session opened"
+    return f"{nums.n(off)} days into the session"
+
+
+def _share(nums: Nums, law: int, n: int) -> str:
+    if not law:
+        return "none"
+    pct = 100 * law / n
+    return f"about {nums.n(round(pct))} percent" if pct >= 1 else "less than 1 percent" + nums.text("1")[:0]
+
+
+def _odds_section(b: dict, doc: dict, today: str, nums: Nums) -> str:
+    mod, rec = _odds()
+    if not mod or not rec:
+        return ""
+    chamber = b["number"].split()[0]
+    est = mod.estimate(rec, chamber, b.get("history") or [], (doc.get("session") or {}).get("tag", ""), today)
+    if not est:
+        return ""
+    now = STAGE_NOW[est["stage"]]
+    how = ('<p class="meta" data-prose="data">A base rate from past sessions, not a forecast. It counts '
+           'only chamber, stage and timing, and knows nothing about what this bill says or who backs it. '
+           '<a href="../odds/">How the odds are worked out</a></p>')
+    if est["thin"]:
+        return (f'<h2>Odds from past sessions</h2><div class="prose"><p>This bill {e(now)}. Too few past '
+                f'bills stood at that point on this day of a session to give a fair figure.</p>{how}</div>')
+    years = _years(nums, mod, rec)
+    paras = [f"This bill {e(now)}.",
+             f"In {years}, {nums.n(est['n'])} {CHAMBER.get(chamber, chamber)} bills stood at the same point "
+             f"{_when(nums, est['offset'])}.",
+             f"Of those, {nums.n(est['law'])} became law, {_share(nums, est['law'], est['n'])}."
+             if est["law"] else "None of those became law."]
+    if est["twin_law"]:
+        paras.append(f"Another {nums.n(est['twin_law'])} were set aside for a matching bill from the other "
+                     f"chamber, and that bill became law.")
+    if est["ai_n"] >= mod.MIN_N:
+        paras.append(f"Among the {nums.n(est['ai_n'])} AI bills in that group, {nums.n(est['ai_law'])} "
+                     f"became law.")
+    return (f'<h2>Odds from past sessions</h2><div class="prose"><p>{" ".join(paras)}</p>{how}</div>')
+
+
+def bills_odds_page(today: str, session: str = "90R") -> tuple[str, set] | None:
+    """The method behind every bill's base rate, with today's full table."""
+    nums = Nums()
+    mod, rec = _odds()
+    if not mod or not rec:
+        return None
+    years = _years(nums, mod, rec)
+    total = nums.n(len(rec.bills))
+    off = mod.offset_of(session, today)
+    opens = nums.date(mod.session_start(session).isoformat())
+    rules = "".join(
+        f'<tr><th scope="row">{e(STAGE_NAME[s])}</th><td>{" or ".join("<cite>" + e(w) + "</cite>" for w in ws)}</td></tr>'
+        for s, ws in (
+            ("filed", ["Filed", "Received by the Secretary of the Senate"]),
+            ("referred", ["Referred to"]),
+            ("heard", ["Considered in public hearing", "Considered in formal meeting", "Testimony taken"]),
+            ("reported", ["Reported favorably", "Reported from committee", "Recommended to be sent to Local"]),
+            ("passed_one", ["Reported engrossed", "Received from the House", "Received from the Senate"]),
+            ("passed_both", ["Reported enrolled", "Sent to the Governor", "Transmitted to the Governor"])))
+    rows = []
+    if 0 <= off + 200 and off <= mod.LAST_DAY:
+        t = rec.table(off)
+        for ch in ("HB", "SB"):
+            for s in mod.STAGES:
+                c = t.get((ch, s))
+                if not c or c["n"] < mod.MIN_N:
+                    continue
+                share = f"{nums.n(round(100 * c['law'] / c['n']))}%" if c["law"] else nums.text("0") + "%"
+                nums.text(share)
+                rows.append(f'<tr><th scope="row">{CHAMBER[ch]}</th><td>{e(STAGE_NAME[s])}</td>'
+                            f'<td>{nums.n(c["n"])}</td><td>{nums.n(c["law"])}</td><td>{e(share)}</td></tr>')
+    table = (f'<h2>Today\'s table</h2><div class="prose"><p>These are the groups every bill page draws on '
+             f'today, {_when(nums, off)} of the {nums.text(session[:2])}th Legislature, which opens {opens}.</p></div>'
+             f'<table class="rtable" data-prose="data"><thead><tr><th scope="col">Chamber</th>'
+             f'<th scope="col">Stage</th><th scope="col">Past bills</th><th scope="col">Became law</th>'
+             f'<th scope="col">Share</th></tr></thead><tbody>{"".join(rows)}</tbody></table>') if rows else ""
+    body = f"""
+<p class="meta" data-prose="data"><a href="../">Texas AI bills</a></p>
+<h1>How the bill odds are worked out</h1>
+<div class="prose">
+  <p>Each bill page gives a base rate. It answers one question. Of the past bills from the same chamber that stood at the same stage on the same day of their session, how many became law?</p>
+  <p>The record is every House and Senate bill of the regular sessions of {years}, {total} bills in all. It is copied from the bill history files the Legislature publishes for download. The counting rules are kept with this site's code.</p>
+  <p>It is a count and not a model. It knows a bill's chamber, its stage and the date. It knows nothing about what the bill says, who wrote it, who backs it or the politics of the year.</p>
+</div>
+<h2>What counts as each stage</h2>
+<div class="prose"><p>Each stage is read from the Legislature's own wording in a bill's history. A later stage counts as reaching the earlier ones too.</p></div>
+<table class="rtable" data-prose="data"><thead><tr><th scope="col">Stage</th><th scope="col">History lines that count</th></tr></thead><tbody>{rules}</tbody></table>
+<h2>What counts as law</h2>
+<div class="prose">
+  <p>A bill became law when the governor signed it or let it become law without a signature. A history line giving an effective date also counts. A line-item veto still leaves a bill law. A full veto does not.</p>
+  <p>Joint resolutions are left out of the record and get no figure, because voters decide them at an election.</p>
+</div>
+<h2>Lining up the calendar</h2>
+<div class="prose">
+  <p>A bill still waiting in committee in May has far worse odds than one waiting there in February. So every past bill is lined up by days since its own session opened. A regular session opens on the second Tuesday of January.</p>
+  <p>Before a session opens, the same rule compares a prefiled bill with past bills that had been prefiled by the same point.</p>
+  <p>When fewer than {nums.n(mod.MIN_N)} past bills stood at a point, the bill page gives no figure. A share of a handful of bills says little.</p>
+</div>
+<h2>Companion bills</h2>
+<div class="prose">
+  <p>The House and Senate often pass one of two matching bills and set the other aside. A bill set aside this way did not become law, and its count says so. Each bill page also says how many in its group were set aside for a matching bill that did become law.</p>
+</div>
+<h2>What it leaves out</h2>
+<div class="prose">
+  <p>Special sessions are not in the record. Sessions differ. A year with a crowded calendar or a fight between the chambers can move every share. A bill whose ideas are folded into another bill counts as not becoming law.</p>
+</div>
+{table}
+"""
+    html = page(title=f"How the Texas bill odds are worked out · {SITE_NAME}",
+                desc="How each Texas AI bill's odds are counted from past sessions, with the rules and today's table.",
+                body=body, depth=2, active=None, today=today, canonical="bills/odds/",
+                extra_ld=[schema.breadcrumbs(SCHEMA_CTX, [(SITE_NAME, ""), ("Texas AI bills", "bills/"),
+                                                          ("How the bill odds are worked out", "bills/odds/")])])
+    return html, nums.allowed
 
 
 def bills_ledger() -> dict | None:
@@ -289,6 +452,7 @@ def bills_index_page(doc: dict, today: str) -> tuple[str, set]:
 <div class="prose">
   <p>Every bill filed for the {e(leg)} whose caption or subject list names artificial intelligence, synthetic media or the systems built around them. The list counts {nums.n(len(bills))} bills, and {nums.n(len(heard))} have a hearing date in their history.</p>
   <p>Every bill's caption, authors and actions are the Legislature's own, read {read} from the bill history files it publishes for download. Each bill links to its page at Texas Legislature Online.</p>
+  <p>Each bill page also gives its odds from past sessions. They count how often bills at the same point became law. <a href="odds/">How the odds are worked out</a></p>
 </div>
 <div class="rtools" id="btools" role="search">
   <label class="rfind" for="bsearch"><span>Find a bill</span>
@@ -356,6 +520,7 @@ def bill_page(b: dict, doc: dict, today: str, summary: dict | None = None) -> tu
 {plain}
 <dl class="dfacts" data-prose="data">{dl}</dl>
 <div class="prose"><p>{_why(b)}</p></div>
+{_odds_section(b, doc, today, nums)}
 {f'<h2>History</h2><table class="rtable" data-prose="data"><thead><tr><th scope="col">Date</th><th scope="col">Action</th></tr></thead><tbody>{hist}</tbody></table>' if hist else ""}
 <h2>Sources</h2>
 <div class="prose">
