@@ -79,17 +79,17 @@ Gate repairs made during the art: frame 2 loaded geodata with `fetch()` at rende
 | render         | PASS   | 9 slide(s) |
 | qa             | WARN   | 0 fail(s), 4 warn(s) |
 | aggregates     | STALE  | aggregate_report.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
-| assembly       | PASS   | 9 slide(s), 23.39 MB, vector |
-| score          | STALE  | score.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
-| labels         | ABSENT | label_report.json not written yet. Run scripts/carousel/label_guard.py <run-dir> |
-| quantifiers    | ABSENT | quantifier_report.json not written yet. Run scripts/carousel/quantifier_check.py <run-dir> |
-| verbatim       | ABSENT | verbatim_report.json not written yet. Run scripts/carousel/verbatim_check.py --date <date> |
-| dossiers       | PASS   | 33,014 chars planned |
-| caption        | PASS   | 158 words |
+| assembly       | PASS   | 9 slide(s), 23.41 MB, vector |
+| score          | WARN   | 7.414 at the round cap after 3 round(s), the finished deck ships; 8.0 top rung, shortfall named |
+| labels         | PASS   | 78 claim id(s) checked, every label beside one traces to the shape its claim proves |
+| quantifiers    | PASS   | 72 published string(s) read from one list, every universal names its set |
+| verbatim       | WARN   | no dossier declares a `verbatim:` block, so no on-frame string was held to a quote |
+| dossiers       | PASS   | 33,039 chars planned |
+| caption        | PASS   | 157 words |
 | craft floor    | PASS   | 9 frame(s), median 1614, floor 290 |
 | plan vs render | WARN   | 0 of 57 acceptance item(s) checkable |
 | texan          | WARN   | places Brazos County, College Station, Station ISD / body yes / deadline yes / next step NO |
 | absences       | WARN   | 2 of 4 scoped to a named document, 2 unscoped |
 | numerals       | PASS   | 30 numeral(s) over 9 frame(s), every one reachable |
-| completion     | FAIL   | THE DECK DID NOT SHIP, so this run is not done |
+| completion     | PASS   | the deck shipped |
 <!-- gate-status:end -->

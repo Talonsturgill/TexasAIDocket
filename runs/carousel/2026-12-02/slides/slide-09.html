@@ -1,0 +1,312 @@
+<!doctype html>
+<!-- BESPOKE, carousel no. 92, 2026-12-02, frame 9 of 9, the close: THE WAY IN. A school district board room in late
+     afternoon, seen from just behind the empty public podium at standing eye height. Its gooseneck microphone catches
+     the window light from the left, residents sit in the public rows to the left seen only from behind, and the dais
+     runs across the back of the room with its chairs empty. The headline stands in a column high on the left over the
+     quiet upper room. This frame draws no count, and the dais chairs are not the board's size. No legible text, no
+     logo, no likeness. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:84px; top:128px; width:900px; text-align:left">A public board meeting reported for December 10th</h1>
+<p class="dek" data-follow="54" style="left:86px; width:820px; font-size:27px; text-align:left">Manufacturing Dive reports the College Station ISD board will hold a public meeting December 10th. The governor and the board still have to approve. TSMC has made no final investment decision.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-02-levy-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "College Station ISD board", counter: "09 / 09", src: "c29 c30 c33", fit: { min: 62, max: 86, maxLines: 2 } });
+
+  /* THE FIGURES. FIG is empty: this frame draws no count, length or share, and builds nothing in the accent gold. */
+  if (Object.keys(window.FIG).length !== 0) throw new Error('frame 9 carries no figure, FIG has ' + Object.keys(window.FIG));
+
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const FOV = 56;
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 120, fog: 0.0 });
+  const rng = CH.rng(CH.SEED + 9);
+
+  /* ---- THE ROOM ---- */
+  const RW = 10, RD = 22, RH = 8.6, BACKZ = -RD / 2, LX = -RW / 2;
+  const room = TXT.interior(R, { w: RW, d: RD, h: RH, floor: 'concrete', wall: 0x1d3285, trim: 0x1c2a6a, window: null, ceiling: false, light: 0.5 });
+  { const sw = TXT.studio(R, Object.assign(CH.studioOpts({ w: 4, d: 4 }), { env: 0.45, hemi: 0.28, softbox: 4.5 }));
+    sw.visible = false; R.scene.remove(sw); R.room = room; delete R.studio; }
+
+  const tooth = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    g.fillStyle = '#808080'; g.fillRect(0, 0, w, h); const r = CH.rng(77);
+    for (let i = 0; i < 9000; i++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? '60,60,60' : '200,200,200') + ',' + (0.04 + r() * 0.08) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
+  }, [4, 4]);
+
+  /* the carpet: a deep indigo loop pile with a small teal and violet fleck and a faint grid of tiles */
+  const carpetTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    g.fillStyle = '#2c2f8c'; g.fillRect(0, 0, w, h); const r = CH.rng(311);
+    for (let i = 0; i < 30000; i++) { const k = r(); g.fillStyle = k < 0.45 ? 'rgba(20,16,70,' + (0.10 + r() * 0.15) + ')' : (k < 0.8 ? 'rgba(90,120,230,' + (0.08 + r() * 0.12) + ')' : 'rgba(60,200,220,' + (0.06 + r() * 0.08) + ')'); g.fillRect(r() * w, r() * h, 1 + r() * 1.5, 1 + r() * 1.5); }
+    g.strokeStyle = 'rgba(16,12,60,0.35)'; g.lineWidth = 2; g.strokeRect(1, 1, w - 2, h - 2);
+  }, [16, 21]);
+  const carpet = new THREE.Mesh(new THREE.PlaneGeometry(RW, RD), new THREE.MeshStandardMaterial({ color: 0xffffff, map: carpetTex, roughness: 0.97, metalness: 0, name: 'carpet-loop-pile' }));
+  carpet.material.userData.txSurface = 'fabric';
+  carpet.rotation.x = -Math.PI / 2; carpet.position.set(0, 0.004, 0); carpet.receiveShadow = true; room.add(carpet);
+
+  /* the back wall: walnut panelling to 2.5 m behind the dais, cobalt plaster above */
+  const walnut = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: K.tex('wood', { color: '#7a4026' }), roughness: 0.42, roughnessMap: tooth, clearcoat: 0.7, clearcoatRoughness: 0.22, name: 'walnut-veneer' });
+  const walnutDk = new THREE.MeshPhysicalMaterial({ color: 0x9a6a50, map: K.tex('wood', { color: '#5a2c1a' }), roughness: 0.55, clearcoat: 0.3, name: 'walnut-veneer-dark' });
+  const PANEL_H = 2.5, wallZ = BACKZ + 0.1;
+  const SOFF = 0;   /* no soffit: the tall plaster wall runs clear to the ceiling, out of frame */
+  { const back = TXT.roundedBox(RW - 0.25, PANEL_H, 0.06, 0.01, walnutDk); back.position.set(0, PANEL_H / 2, wallZ + 0.03); room.add(back);
+    const cols = 8, pw = (RW - 0.6) / cols;
+    for (let i = 0; i < cols; i++) { const p = TXT.roundedBox(pw - 0.12, PANEL_H - 0.5, 0.03, 0.012, walnut); p.position.set(-RW / 2 + 0.3 + pw * (i + 0.5), PANEL_H / 2 + 0.05, wallZ + 0.07); room.add(p); }
+    const crown = TXT.roundedBox(RW - 0.2, 0.09, 0.1, 0.02, walnut); crown.position.set(0, PANEL_H + 0.02, wallZ + 0.07); room.add(crown);
+    /* rail trim across the panelling and a dark kick plate along its foot, so the planks read as joinery */
+    const rail = TXT.roundedBox(RW - 0.3, 0.06, 0.06, 0.02, walnutDk); rail.position.set(0, 1.62, wallZ + 0.1); room.add(rail);
+    const rail2 = TXT.roundedBox(RW - 0.3, 0.03, 0.04, 0.012, walnut); rail2.position.set(0, 1.68, wallZ + 0.12); room.add(rail2);
+    const kickM = new THREE.MeshPhysicalMaterial({ color: 0x241a3a, roughness: 0.35, metalness: 0.3, clearcoat: 0.6, name: 'kick-plate-satin' });
+    const kick = TXT.roundedBox(RW - 0.3, 0.16, 0.05, 0.012, kickM); kick.position.set(0, 0.08, wallZ + 0.1); room.add(kick);
+    /* a blank bronze seal over the dais, no legend */
+    /* the plaster above the panelling: falling from the ceiling's navy into a lit cobalt at the crown, the window's falloff
+       across it, so the wall the dek stands on has no hard band */
+    const upTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(0, '#3a3c9c'); gr.addColorStop(1, '#4a52b8'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      const r = CH.rng(5); for (let k = 0; k < 40000; k++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? '10,10,50' : '190,200,255') + ',' + (0.03 + r() * 0.04) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 3, 1 + r() * 3); } });
+    const upM = new THREE.MeshStandardMaterial({ map: upTex, color: 0xffffff, roughness: 0.93, name: 'plaster-wall-painted' });
+    const upH = RH - PANEL_H;
+    const up = new THREE.Mesh(new THREE.PlaneGeometry(RW - 0.2, upH), upM); up.position.set(0, PANEL_H + upH / 2, BACKZ + 0.105); up.receiveShadow = true; room.add(up);
+    /* plaster pilasters up the tall wall: vertical only, so no edge runs across a line of type */
+    const pilM = new THREE.MeshStandardMaterial({ map: upTex, color: 0xdfe2ff, roughness: 0.9, name: 'plaster-pilaster' });
+    [-3.9, -1.3, 1.3, 3.9].forEach((x) => { const pl = TXT.roundedBox(0.34, upH - 0.1, 0.12, 0.03, pilM); pl.position.set(x, PANEL_H + upH / 2 + 0.05, BACKZ + 0.16); pl.receiveShadow = true; pl.castShadow = true; room.add(pl); });
+    /* the right wall: wainscot */
+    const wn = TXT.roundedBox(0.04, 1.05, RD - 0.4, 0.008, walnutDk); wn.position.set(RW / 2 - 0.12, 0.525, 0); room.add(wn);
+    const cap = TXT.roundedBox(0.07, 0.05, RD - 0.4, 0.01, walnut); cap.position.set(RW / 2 - 0.13, 1.07, 0); room.add(cap); }
+
+  /* THE WINDOWS down the left wall: tall panes of a late afternoon sky behind bronze mullions, the light's source */
+  const skyTex = CH.canvasTex(THREE, 64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h);
+    gr.addColorStop(0, '#5aa8ff'); gr.addColorStop(0.5, '#a8d8ff'); gr.addColorStop(0.82, '#ffe6c8'); gr.addColorStop(1, '#ffd2a0'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const bronze = new THREE.MeshStandardMaterial({ color: 0x3a2a3a, roughness: 0.4, metalness: 0.7, name: 'bronze-anodised-mullion' });
+  const WINZ = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => 8.6 - k * 2.6);
+  for (const z of WINZ) {
+    const ww = 1.6, wh = 2.9, y = 2.2;
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry(ww, wh), new THREE.MeshBasicMaterial({ map: skyTex, color: 0xffffff, name: 'window-sky' }));
+    pane.material.color.multiplyScalar(1.7); pane.material.userData.txSurface = false;
+    pane.rotation.y = Math.PI / 2; pane.position.set(LX + 0.105, y, z); room.add(pane);
+    const fr = (w, h, dy, dz) => { const b = TXT.roundedBox(0.06, h, w, 0.012, bronze); b.position.set(LX + 0.13, y + dy, z + dz); room.add(b); };
+    fr(ww + 0.08, 0.07, wh / 2, 0); fr(ww + 0.08, 0.07, -wh / 2, 0); fr(0.07, wh, 0, ww / 2); fr(0.07, wh, 0, -ww / 2); fr(0.04, wh, 0, 0); fr(ww, 0.04, 0.45, 0);
+    const sill = TXT.roundedBox(0.16, 0.04, ww + 0.2, 0.01, walnut); sill.position.set(LX + 0.17, y - wh / 2 - 0.04, z); room.add(sill);
+  }
+
+  /* the left wall as a shadow caster with the window openings cut out, so the low sun lays window shaped pools on
+     the carpet: invisible to the camera, present in the key's shadow map */
+  { const cm = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, name: 'window-wall-caster' }); cm.userData.txSurface = false;
+    const piece = (h, d, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(0.2, h, d), cm); b.position.set(LX - 0.15, y, z); b.castShadow = true; b.receiveShadow = false; b.userData.txBevel = false; R.scene.add(b); };
+    piece(0.75, RD, 0.375, 0); piece(RH - 3.65, RD, 3.65 + (RH - 3.65) / 2, 0);
+    let zPrev = RD / 2;
+    for (const z of WINZ) { const z0 = z + 0.8, z1 = z - 0.8; piece(2.9, zPrev - z0, 2.2, (zPrev + z0) / 2); piece(2.9, 0.06, 2.2, z); zPrev = z1; }
+    piece(2.9, zPrev + RD / 2, 2.2, (zPrev - RD / 2) / 2); }
+
+  const CANS = [];
+  /* the ceiling: an acoustic field with recessed downlights */
+  { const c = new THREE.Mesh(new THREE.PlaneGeometry(RW, RD), new THREE.MeshStandardMaterial({ color: 0x2e2e78, roughness: 0.9, name: 'acoustic-tile' })); c.rotation.x = Math.PI / 2; c.position.set(0, RH - 0.01, 0); room.add(c); }
+
+  const SEAT_DZ = 0.02;
+  /* ---- THE DAIS (kit), its chairs empty ---- */
+  const dais = K.make('hearing_dais', { seats: 5, curve: 0, wood: 0x7a4026, carpet: 0x23206a, chairs: true, mics: true, plates: true, steps: false });
+  { const b = new THREE.Box3().setFromObject(dais); dais.position.set(0, 0, BACKZ + 1.6 - b.min.z); }
+  TXT.add(R, dais); TXT.contact(R, dais, { opacity: 0.55 });
+  /* a water glass before each empty chair on the work surface, beside the kit's blank brass nameplates */
+  dais.updateMatrixWorld(true);
+  const DCH = [];
+  dais.traverse((o) => { if (o.isGroup && o !== dais && Math.abs(o.position.y - 0.3) < 0.02 && o.children.length >= 3) { const w = new THREE.Vector3(); o.getWorldPosition(w); DCH.push(w); } });
+  if (DCH.length < 3) throw new Error('the dais chairs were not found: ' + DCH.length);
+  { const glassM = new THREE.MeshPhysicalMaterial({ color: 0xeaf4ff, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.45, clearcoat: 1, name: 'glass-tumbler' }); glassM.userData.txSurface = false;
+    const waterM = new THREE.MeshPhysicalMaterial({ color: 0x9fd6ff, roughness: 0.1, transparent: true, opacity: 0.55, emissive: 0x16304a, name: 'water' }); waterM.userData.txSurface = false;
+    DCH.forEach((c) => { const g = TXT.lathe([[0, 0], [0.034, 0], [0.04, 0.13], [0.037, 0.13], [0.031, 0.006], [0, 0.006]], glassM, { segments: 40 });
+      g.position.set(c.x - 0.38, 1.026, c.z + 0.62); R.scene.add(g);
+      const wv = TXT.lathe([[0, 0], [0.031, 0], [0.035, 0.085], [0, 0.085]], waterM, { segments: 40 }); wv.position.set(c.x - 0.38, 1.033, c.z + 0.62); R.scene.add(wv); }); }
+  const flags = K.make('flags_pair', {}); flags.position.set(4.6, 0, BACKZ + 1.0); flags.rotation.y = -0.3; TXT.add(R, flags); TXT.contact(R, flags, { opacity: 0.5 });
+
+  /* ---- THE PUBLIC ROWS, both sides of a centre aisle, residents seated in them facing the dais, seen from behind ---- */
+  const SC = [0, 0, -3.2], ROWS = 4, PER = 12;
+  const seats = K.make('public_seating', { rows: ROWS, perRow: PER, aisle: true, color: 0x2b7fa0, frame: 'black' });
+  seats.rotation.y = Math.PI; seats.position.set(SC[0], 0, SC[2]); TXT.add(R, seats); TXT.contact(R, seats, { opacity: 0.5 });
+  /* the chair centres, as public_seating lays them out with an aisle, in its own frame */
+  const XS = []; { const nl = Math.floor(PER / 2), nr = PER - nl; for (let i = 0; i < nl; i++) XS.push(-0.45 - (nl - 1 - i) * 0.56 - 0.28); for (let i = 0; i < nr; i++) XS.push(0.45 + i * 0.56 + 0.28); }
+  const people = [], prng = CH.rng(CH.SEED + 919);
+  const SHIRTS = [0x2f9e8f, 0xd8d2c4, 0x3a5fd0, 0x8a3f6a, 0x6e7fae, 0xe7e1d6, 0x2c3e74, 0xb8574a, 0x4f8a5a, 0x7a68c8];
+  for (let j = 0; j < ROWS; j++) for (let i = 0; i < PER; i++) {
+    if (prng() < 0.38) continue;
+    if (j === 3 || (j === 2 && Math.abs(XS[i]) > 2.0)) continue;   /* the row nearest the podium stays empty, so no figure is cut by the frame's edge */   /* some seats stay empty: the rows are illustrative, never a count */
+    const lx = XS[i], lz = (j - (ROWS - 1) / 2) * -0.95;
+    const p = K.make('person', { seed: 43 + j * 31 + i * 7, role: 'resident', pose: 'sit_read', headPitch: 0.0, hat: 'none', vest: false, detail: j === 0 ? 'full' : 'full', shirt: SHIRTS[(i * 3 + j) % SHIRTS.length] });
+    p.rotation.y = Math.PI; p.position.set(SC[0] - lx, 0, SC[2] - lz + SEAT_DZ);
+    TXT.add(R, p); people.push(p);
+  }
+  if (!people.length) throw new Error('no resident seated');
+
+  /* ---- THE LECTERN, built here: a walnut body on a plinth, a bevelled reading slope with a book stop lip, inset panels
+     on the speaker's face and side, and a gooseneck clamped into a base on the slope. The speaker's side is +z, toward
+     the reader, and nobody stands at it. ---- */
+  const POD = [0.22, 0, -0.75];
+  const pod = new THREE.Group(); pod.name = 'lectern';
+  const SLOPE = Math.atan2(0.145, 0.52);
+  const ySlope = (z) => 1.037 + (0.25 - z) * Math.tan(SLOPE);   /* the top of the reading slope at depth z */
+  let MICHEAD = null, MICH = null;
+  {
+    const plinth = TXT.roundedBox(0.72, 0.07, 0.58, 0.018, walnutDk); plinth.position.y = 0.035; pod.add(plinth);
+    const body = TXT.extrude([[-0.25, 0.07], [0.23, 0.07], [0.23, 1.0], [-0.25, 1.14]], 0.62, walnut, { bevelThickness: 0.01, bevelSize: 0.01, bevelSegments: 4 });
+    body.geometry.translate(0, 0, -0.31); body.geometry.rotateY(-Math.PI / 2); pod.add(body);
+    const top = TXT.roundedBox(0.68, 0.028, 0.56, 0.0135, walnut, { segments: 6 }); top.rotation.x = SLOPE; top.position.set(0, ySlope(-0.01) - 0.013, -0.01); pod.add(top);
+    const lip = TXT.roundedBox(0.69, 0.042, 0.03, 0.0145, walnutDk, { segments: 6 }); lip.position.set(0, ySlope(0.25) + 0.012, 0.262); pod.add(lip);
+    /* the speaker's face: a raised moulded frame round an inset panel, and a hand shelf under the slope */
+    const face = 0.232;
+    const inset = TXT.roundedBox(0.46, 0.62, 0.012, 0.005, walnutDk); inset.position.set(0, 0.5, face - 0.004); pod.add(inset);
+    [[0.52, 0.03, 0, 0.83], [0.52, 0.03, 0, 0.17], [0.03, 0.66, -0.245, 0.5], [0.03, 0.66, 0.245, 0.5]].forEach(([w, h, x, y]) => { const b = TXT.roundedBox(w, h, 0.022, 0.008, walnut); b.position.set(x, y, face + 0.008); pod.add(b); });
+    const shelf = TXT.roundedBox(0.56, 0.022, 0.07, 0.008, walnut); shelf.position.set(0, 0.9, face + 0.03); pod.add(shelf);
+    /* the right side: the same inset panel */
+    const side = TXT.roundedBox(0.012, 0.66, 0.36, 0.005, walnutDk); side.position.set(0.312, 0.52, -0.01); pod.add(side);
+    [[0.03, 0.4, 0.86], [0.03, 0.4, 0.18]].forEach(([h, d, y]) => { const b = TXT.roundedBox(0.022, h, d, 0.008, walnut); b.position.set(0.318, y, -0.01); pod.add(b); });
+    [-0.2, 0.18].forEach((z) => { const b = TXT.roundedBox(0.022, 0.7, 0.03, 0.008, walnut); b.position.set(0.318, 0.52, z); pod.add(b); });
+    /* the microphone: a cast base clamped on the slope near its high edge, the gooseneck, a nickel grille head with a live ring */
+    const nickel = new THREE.MeshPhysicalMaterial({ color: 0xdfe5ee, metalness: 1, roughness: 0.22, clearcoat: 0.4, name: 'satin-nickel-gooseneck' }); nickel.userData.txSurface = 'metal';
+    const blackCast = new THREE.MeshPhysicalMaterial({ color: 0x24263a, metalness: 0.6, roughness: 0.38, clearcoat: 0.3, name: 'cast-zinc-black' }); blackCast.userData.txSurface = 'metal';
+    const BZ = -0.17, BY = ySlope(BZ);
+    /* a short stack of blank agenda sheets under the mic base, nothing legible on them */
+    const agendaM = new THREE.MeshStandardMaterial({ color: 0xc9d0e6, roughness: 0.9, name: 'paper-agenda' });
+    const STACK = 4;
+    for (let k = 0; k < STACK; k++) { const sh = TXT.roundedBox(0.216, 0.0012, 0.279, 0.0005, agendaM); sh.rotation.x = SLOPE; sh.rotation.y = (k - 1.5) * 0.025; sh.position.set(-0.02 + k * 0.004, ySlope(-0.08) + 0.0008 + k * 0.0013, -0.08); pod.add(sh); }
+    const PAD = STACK * 0.0013;
+    const clamp = TXT.roundedBox(0.09, 0.03, 0.07, 0.01, blackCast); clamp.rotation.x = SLOPE; clamp.position.set(0, BY + 0.015 + PAD, BZ); pod.add(clamp);
+    /* the speaker timer on the slope's high corner: a small housing with three lenses, the green one lit, no digits */
+    const timer = new THREE.Group();
+    const th = TXT.roundedBox(0.12, 0.045, 0.05, 0.01, blackCast); timer.add(th);
+    [[0x0c3a1a, 0x20d060, 1.1], [0x3a300a, 0x000000, 0], [0x3a0c0c, 0x000000, 0]].forEach(([c, e, ei], k) => { const l = new THREE.Mesh(new THREE.SphereGeometry(0.011, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: c, emissive: e, emissiveIntensity: ei, roughness: 0.2, name: 'timer-lens' })); l.material.userData.txSurface = false; l.rotation.x = Math.PI / 2; l.position.set(-0.035 + k * 0.035, 0, 0.025); timer.add(l); });
+    timer.rotation.x = SLOPE; timer.position.set(-0.22, ySlope(-0.2) + 0.0225 / Math.cos(SLOPE) + 0.001, -0.2); pod.add(timer);
+    /* the timer's rubber foot, flush on the slope, and its tight occlusion */
+    const foot = TXT.roundedBox(0.124, 0.003, 0.054, 0.001, new THREE.MeshStandardMaterial({ color: 0x0c0c18, roughness: 1, name: 'rubber-foot' })); foot.rotation.x = SLOPE; foot.position.set(-0.22, ySlope(-0.2) + 0.0015, -0.2); pod.add(foot);
+    const aoT = CH.canvasTex(THREE, 128, 64, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    const ao = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.09), new THREE.MeshBasicMaterial({ map: aoT, color: 0x120a26, transparent: true, opacity: 0.75, depthWrite: false, name: 'timer-ao' })); ao.material.userData.txSurface = false;
+    ao.rotation.x = -Math.PI / 2 + SLOPE; ao.position.set(-0.22, ySlope(-0.2) + 0.0005, -0.2); pod.add(ao);
+    const jaw = TXT.roundedBox(0.09, 0.05, 0.02, 0.006, blackCast); jaw.position.set(0, ySlope(-0.27) - 0.005, -0.278); pod.add(jaw);
+    const collar = TXT.lathe([[0, 0], [0.022, 0], [0.024, 0.006], [0.016, 0.03], [0.009, 0.045], [0, 0.045]], blackCast, { segments: 40 }); collar.position.set(0, BY + 0.028 + PAD, BZ); pod.add(collar);
+    const y0 = BY + 0.07 + PAD, pts = [[0, y0, BZ], [0.018, y0 + 0.09, BZ - 0.004], [0.04, y0 + 0.16, BZ + 0.012], [0.034, y0 + 0.2, BZ + 0.06], [0.014, y0 + 0.2, BZ + 0.1]];
+    const neck = TXT.tube(pts, 0.0052, nickel, { segments: 120, radial: 12, tension: 0.5 }); pod.add(neck);
+    /* the ribs of the flexible neck */
+    const curve = new THREE.CatmullRomCurve3(pts.map((q) => V(q[0], q[1], q[2])), false, 'catmullrom', 0.5);
+    for (let k = 1; k < 24; k++) { const t = k / 24, q = curve.getPoint(t), tg = curve.getTangent(t); const rb = new THREE.Mesh(new THREE.TorusGeometry(0.0055, 0.0011, 6, 18), nickel); rb.position.copy(q); rb.quaternion.setFromUnitVectors(V(0, 0, 1), tg); pod.add(rb); }
+    const head = new THREE.Group(); const end = curve.getPoint(1), dir = curve.getTangent(1);
+    head.position.copy(end); head.quaternion.setFromUnitVectors(V(0, 1, 0), dir);
+    const body2 = TXT.lathe([[0, 0], [0.0075, 0], [0.0095, 0.01], [0.0105, 0.05], [0, 0.05]], nickel, { segments: 32 }); head.add(body2);
+    const grilleTex = CH.canvasTex(THREE, 128, 128, (g, w, h) => { g.fillStyle = '#d8dee8'; g.fillRect(0, 0, w, h); g.fillStyle = '#3a3f58'; for (let y = 2; y < h; y += 6) for (let x = (y % 12 ? 3 : 0); x < w; x += 6) g.fillRect(x, y, 3, 3); }, [3, 3]);
+    const grille = new THREE.Mesh(new THREE.SphereGeometry(0.0115, 28, 20, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhysicalMaterial({ map: grilleTex, color: 0xffffff, metalness: 0.9, roughness: 0.3, name: 'mic-grille-nickel' }));
+    grille.material.userData.txSurface = false; grille.position.y = 0.05; grille.scale.y = 1.6; head.add(grille);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.0106, 0.0016, 10, 32), new THREE.MeshStandardMaterial({ color: 0x400000, emissive: 0xff3020, emissiveIntensity: 4, name: 'mic-live-ring' }));
+    ring.material.userData.txSurface = false; ring.rotation.x = Math.PI / 2; ring.position.y = 0.047; head.add(ring);
+    head.scale.setScalar(1.3); pod.add(head); MICHEAD = ring; MICH = head;
+  }
+  /* the lectern's veneer, box-projected in the lectern's own metres at the dais panels' texel density, so its grain runs
+     the same way and at the same scale as the panelling behind instead of one texture squeezed onto every small part */
+  pod.updateMatrixWorld(true);
+  pod.traverse((m) => {
+    if (!m.isMesh || (m.material !== walnut && m.material !== walnutDk)) return;
+    const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(); g.computeVertexNormals();
+    const P = g.attributes.position, Nn = g.attributes.normal, uv = new Float32Array(P.count * 2), v = new THREE.Vector3(), n = new THREE.Vector3();
+    const nm = new THREE.Matrix3().getNormalMatrix(m.matrix);
+    for (let i = 0; i < P.count; i++) {
+      v.fromBufferAttribute(P, i).applyMatrix4(m.matrix); n.fromBufferAttribute(Nn, i).applyMatrix3(nm);
+      const ax = Math.abs(n.x), ay = Math.abs(n.y), az = Math.abs(n.z);
+      let a, b; if (az >= ax && az >= ay) { a = v.x; b = v.y; } else if (ax >= ay) { a = v.z; b = v.y; } else { a = v.x; b = v.z; }
+      uv[i * 2] = a / 0.9 + 0.37; uv[i * 2 + 1] = b / 1.9 + 0.11;
+    }
+    g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); m.geometry = g;
+  });
+  pod.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  pod.position.set(POD[0], 0, POD[2]); R.scene.add(pod); TXT.contact(R, pod, { opacity: 0.85 });
+
+  /* ---- CAMERA: lower, just behind the empty lectern and a little left, tilted so the tall lit wall over the dais fills
+     the upper half and carries the type; the window at the room's back left corner sits on the frame's left edge ---- */
+  dais.updateMatrixWorld(true); pod.updateMatrixWorld(true);
+  const HW = new THREE.Vector3(); MICH.localToWorld(HW.set(0, 0.06, 0));
+  const FROM = [POD[0] - 0.12, 1.45, POD[2] + 2.2];
+  CH.follow();
+  const db = document.querySelector('.dek').getBoundingClientRect();
+  const LOOK = CH.aim(THREE, R, TXT, FROM, [-0.6, PANEL_H + 0.05, BACKZ + 0.1], 470, Math.round(db.bottom + 70), FOV);
+  TXT.frame(R, { fov: FOV, from: FROM, look: LOOK });
+  /* the ceiling meets the wall above the frame, so no edge crosses the type */
+  if (CH.project(THREE, R, [0, RH, BACKZ + 0.1])[1] > 40) throw new Error('the ceiling edge comes into the frame at ' + Math.round(CH.project(THREE, R, [0, RH, BACKZ + 0.1])[1]));
+
+  /* ---- LIGHT: late sun through the left windows, low and warm, the room's fill held down so it reads ---- */
+  CH.KEY_SCALE = 2.4;
+  TXT.deckRig(R, CH.rigSpec(W, 18, 4096), Object.assign(CH.rigOpts([0, 0, -2], { distance: 24, shadowFar: 60, normalBias: 0.015 }), { light: { az: -74, el: 22 } }));
+  CH.unacne(R, 0.015);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.color.set(0xffd9b0); });
+  /* a narrow cool downlight on the lectern so the nickel head and the note read */
+  CH.flood(THREE, R, [POD[0] + 0.2, 4.1, POD[2] + 0.9], [POD[0], 1.1, POD[2]], { color: 0xffe8cc, i: 24, reach: 8, angle: 0.3, penumbra: 0.85 });
+  CH.flood(THREE, R, [0, 4.0, BACKZ + 6.5], [0, 0.8, BACKZ + 2.8], { color: 0xffe2c0, i: 9, reach: 12, angle: 0.5, penumbra: 0.8 });
+  { const pl = new THREE.PointLight(0xfff2e0, 0.35, 0.8, 2); pl.position.set(HW.x - 0.2, HW.y + 0.2, HW.z + 0.15); R.scene.add(pl); }
+  /* THE SHAFT: late sun through the back left window, across the tall wall and the dais */
+  { const WZs = WINZ[WINZ.length - 1], SRC = V(LX - 3.2, 3.9, WZs + 0.3), TGT = V(2.4, 1.5, BACKZ + 1.4);
+    const sun = new THREE.SpotLight(0xffc48a, 900, 0, 0.3, 0.45, 2); sun.position.copy(SRC); sun.target.position.copy(TGT);
+    sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; sun.shadow.camera.near = 1; sun.shadow.camera.far = 30;
+    R.scene.add(sun); R.scene.add(sun.target);
+    /* the shaft made visible in the air: a soft additive beam from the window opening toward the wall */
+    const A = SRC.clone().lerp(TGT, (LX - SRC.x) / (TGT.x - SRC.x)), L = A.distanceTo(TGT) * 0.85;
+    const bt = CH.canvasTex(THREE, 64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,220,180,0.9)'); gr.addColorStop(1, 'rgba(255,220,180,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      const gx = g.createLinearGradient(0, 0, w, 0); gx.addColorStop(0, 'rgba(0,0,0,1)'); gx.addColorStop(0.5, 'rgba(0,0,0,0)'); gx.addColorStop(1, 'rgba(0,0,0,1)'); g.globalCompositeOperation = 'destination-out'; g.fillStyle = gx; g.fillRect(0, 0, w, h); });
+    const cg = new THREE.CylinderGeometry(0.75, 1.3, L, 40, 1, true); cg.translate(0, -L / 2, 0);
+    const beam = new THREE.Mesh(cg, new THREE.MeshBasicMaterial({ map: bt, color: 0xffd8b0, transparent: true, opacity: 0.09, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false, name: 'sun-shaft' }));
+    beam.material.userData.txSurface = false; beam.castShadow = false; beam.receiveShadow = false;
+    beam.position.copy(A); beam.quaternion.setFromUnitVectors(V(0, -1, 0), TGT.clone().sub(A).normalize()); R.scene.add(beam); }
+  if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = 0.6;
+
+  /* ---- THE SHOT, then a depth pass: the lectern and its mic stay sharp, the rows and the dais go soft ---- */
+  const shot = await TXT.snapshot(R, { stage: false });
+  const WW = gl.width, HH = gl.height;
+  const sharp = document.createElement('canvas'); sharp.width = WW; sharp.height = HH; sharp.getContext('2d').drawImage(gl, 0, 0);
+  { const depthMat = new THREE.ShaderMaterial({ toneMapped: false, fog: false,
+      vertexShader: 'varying float vD; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vD = -mv.z; gl_Position = projectionMatrix * mv; }',
+      fragmentShader: 'varying float vD; void main(){ float m = smoothstep(2.1, 3.0, vD) * (1.0 - smoothstep(6.5, 8.0, vD)); gl_FragColor = vec4(m, m, m, 1.0); }' });
+    const instDepth = new THREE.ShaderMaterial({ toneMapped: false, fog: false,
+      vertexShader: 'varying float vD; void main(){ vec4 mv = modelViewMatrix * instanceMatrix * vec4(position,1.0); vD = -mv.z; gl_Position = projectionMatrix * mv; }',
+      fragmentShader: 'varying float vD; void main(){ float m = smoothstep(2.1, 3.0, vD) * (1.0 - smoothstep(6.5, 8.0, vD)); gl_FragColor = vec4(m, m, m, 1.0); }' });
+    const saved = [];
+    R.scene.traverse((m) => { if ((m.isMesh || m.isInstancedMesh) && m.material) { saved.push([m, m.material, m.visible]); const tr = m.material.transparent; m.material = m.isInstancedMesh ? instDepth : depthMat; if (tr) m.visible = false; } });
+    const bg = R.scene.background, fogS = R.scene.fog, tm = R.renderer.toneMapping;
+    R.scene.background = new THREE.Color(1, 1, 1); R.scene.fog = null; R.renderer.toneMapping = THREE.NoToneMapping;
+    R.renderer.render(R.scene, R.camera);
+    var mask = document.createElement('canvas'); mask.width = WW; mask.height = HH; mask.getContext('2d').drawImage(gl, 0, 0);
+    saved.forEach(([m, mat, v]) => { m.material = mat; m.visible = v; });
+    R.scene.background = bg; R.scene.fog = fogS; R.renderer.toneMapping = tm; }
+  const comp = document.createElement('canvas'); comp.width = WW; comp.height = HH; const cc = comp.getContext('2d');
+  cc.filter = 'blur(13px)'; cc.drawImage(sharp, 0, 0); cc.filter = 'none';
+  { const sd = sharp.getContext('2d').getImageData(0, 0, WW, HH), md = mask.getContext('2d').getImageData(0, 0, WW, HH);
+    for (let i = 0; i < sd.data.length; i += 4) sd.data[i + 3] = 255 - md.data[i];
+    const nearC = document.createElement('canvas'); nearC.width = WW; nearC.height = HH; nearC.getContext('2d').putImageData(sd, 0, 0); cc.drawImage(nearC, 0, 0); }
+  const cx = CH.develop(shot, comp);
+
+  /* ---- CHECKS on the art as drawn ---- */
+  const area = (o) => { const r = CH.rectOf(THREE, R, o, 0); const x0 = Math.max(0, r[0]), y0 = Math.max(0, r[1]), x1 = Math.min(1080, r[0] + r[2]), y1 = Math.min(1350, r[1] + r[3]); return Math.max(0, x1 - x0) * Math.max(0, y1 - y0) / (1080 * 1350); };
+  const podA = area(pod), daisA = area(dais);
+  window.__frame9 = { podA: +podA.toFixed(3), daisA: +daisA.toFixed(3) };
+  if (podA + daisA < 0.40) throw new Error('the podium and dais own ' + (podA + daisA).toFixed(2) + ' of the frame, under 0.40');
+
+  CH.follow();
+  CH.seat(cx, { a: 0.5, fade: 200 });
+  CH.seat(cx, { sel: '.dek', a: 0.6, fade: 140 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.6, height: 260 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

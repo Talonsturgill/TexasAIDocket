@@ -1,0 +1,4 @@
+# Directors room pitches, 2026-12-02
+A. MEASURED SCALE (explainer, dusk gold #E0956A = the estimated school M&O levy loss as the Comptroller's table counts it): the twenty year table as a rail of twenty concrete pillars in Brazos pasture at 1 m per $10M, gold crowns for the loss; cover from the 2031 end, frame 6 from the 2046 end; county relief; sawn bar 47 percent; brick piers 2032; Attachment B machined plate; bench inlay with bond collar; chained ranch gate; board room from behind the podium.
+B. THE BARGAIN (explainer, dusk gold): die macro on a vacuum wand; litho bay; packet relief with 14 accent rows; equal arm balance arrested at notch 50; sawn clay bar; forty bars on a granite plate; 2,099 people on a field; walnut case of ten gilt weights, one lifted (the bond); board room from the public seats.
+C. THE PLACE: pending at synthesis time (see below).

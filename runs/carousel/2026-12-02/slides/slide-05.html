@@ -1,0 +1,180 @@
+<!doctype html>
+<!-- 2026-12-02, frame 5 of 9, BEFORE IT STARTS (c10 c11 c12 c34 to c38). BESPOKE, LOOK V2 explainer. A txthree still life in
+     TXT.studio: Attachment B machined into a thick cobalt anodised plate lying on a violet sweep, seen through an orthographic
+     camera tilted 15 degrees off plan, so every length stays parallel and true. Twenty slots with chamfered bare aluminium
+     walls, one per year of the table, each exactly as long as that year's levy without the limitation on one scale. In each
+     slot a cream concrete inlay runs the length of the levy with the limitation and a gold anodised floor runs the rest, the
+     loss. A raised polished rail, screwed down at its corners, brackets the first FIG.build_years slots. A drilled index hole
+     marks every row. Low raking key from the upper left. No text in the art. The type sits in the quiet the short later rows
+     leave at lower right. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:602px; top:604px; width:398px; text-align:left">The loss starts before the incentive does</h1>
+<p class="dek" style="left:604px; width:396px; font-size:27px; line-height:1.36">Construction is projected for 2027 to 2031. In those years the levy with the limitation stays at $276,480. The table counts $123,575,386 of the estimated loss before 2032.</p>
+<div class="lab plain" id="lab-build" style="font-size:24px; padding:6px 18px 7px; left:700px; top:180px">2027 to 2031</div>
+<script>window.FIG = {"table_years": 20, "loss_by_year": {"2027": 0, "2028": 2519361, "2029": 11408361, "2030": 32702673, "2031": 76944991, "2032": 40281886, "2033": 33945132, "2034": 25957910, "2035": 20810093, "2036": 19116275, "2037": 18589096, "2038": 18333634, "2039": 18083282, "2040": 17837936, "2041": 17597498, "2042": 0, "2043": 0, "2044": 0, "2045": 0, "2046": 0}, "levy_with_by_year": {"2027": 276480, "2028": 276480, "2029": 276480, "2030": 276480, "2031": 276480, "2032": 40558366, "2033": 34221612, "2034": 26234390, "2035": 21086573, "2036": 19392755, "2037": 18865576, "2038": 18610114, "2039": 18359762, "2040": 18114416, "2041": 17873978, "2042": 35000215, "2043": 34538381, "2044": 34085783, "2045": 33642237, "2046": 33207562}, "levy_without_by_year": {"2027": 276480, "2028": 2795841, "2029": 11684841, "2030": 32979153, "2031": 77221471, "2032": 80840252, "2033": 68166744, "2034": 52192300, "2035": 41896666, "2036": 38509029, "2037": 37454673, "2038": 36943749, "2039": 36443044, "2040": 35952352, "2041": 35471475, "2042": 35000215, "2043": 34538381, "2044": 34085783, "2045": 33642237, "2046": 33207562}, "build_years": 5};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-02-levy-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  /* HONEST. Every count and length below is read from window.FIG. The row count, the years, the identity
+   * without = with + loss, the dek's two dollar figures and its year range are checked against FIG, and after the scene
+   * is built every slot, gold floor and the bracket are projected through the camera and measured back in frame px. */
+  const F0 = window.FIG, YEARS = Object.keys(F0.loss_by_year).sort();
+  if (YEARS.length !== F0.table_years) throw new Error("rows " + YEARS.length + " differ from FIG.table_years " + F0.table_years);
+  ["levy_with_by_year", "levy_without_by_year"].forEach(k => { const ks = Object.keys(F0[k]).sort(); if (ks.join() !== YEARS.join()) throw new Error(k + " years differ from loss_by_year"); });
+  /* the table rounds each column on its own, so with + loss may miss without by a dollar; more than that is a wrong figure */
+  YEARS.forEach(y => { if (Math.abs(F0.levy_with_by_year[y] + F0.loss_by_year[y] - F0.levy_without_by_year[y]) > 1) throw new Error(y + ": with + loss is not without"); });
+  const BY = F0.build_years;
+  if (!Number.isInteger(BY) || BY < 1 || BY >= YEARS.length) throw new Error("FIG.build_years is out of range");
+  const buildLoss = YEARS.slice(0, BY).reduce((s, y) => s + F0.loss_by_year[y], 0);
+  const dekText = document.querySelector(".dek").textContent, fmt = n => "$" + n.toLocaleString("en-US");
+  if (dekText.indexOf(fmt(buildLoss)) < 0) throw new Error("the dek's build year loss is not " + fmt(buildLoss));
+  YEARS.slice(0, BY).forEach(y => { if (dekText.indexOf(fmt(F0.levy_with_by_year[y])) < 0) throw new Error("the dek's kept levy differs in " + y); });
+  if (dekText.indexOf(YEARS[0] + " to " + YEARS[BY - 1]) < 0 || dekText.indexOf("before " + YEARS[BY]) < 0) throw new Error("the dek's years differ from FIG");
+
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Attachment B, 20-Year Analysis", counter: "05 / 09", src: "c10 c11 c12 c34 to c38", fit: { min: 50, max: 64, maxLines: 3 } });
+  /* seat the dek under the headline's last real line of ink, not under its box */
+  { const rg = document.createRange(), hk = document.getElementById("hook"); rg.selectNodeContents(hk);
+    const lines = Array.from(rg.getClientRects()), lastBot = Math.max(...lines.map(r => r.bottom));
+    document.querySelector(".dek").style.top = Math.round(lastBot + 24) + "px"; }
+
+  /* THE TABLE'S GEOMETRY in frame px on the plate's top face. One scale for every slot: the largest levy without the
+   * limitation fills X0 to XMAX. 1 frame px is 1 mm on the plate. */
+  const X0 = 128, XMAX = 972, CH_H = 42, PITCH = 50, TOP = 166, BRK_GAP = 24;
+  const MAXV = Math.max(...YEARS.map(y => F0.levy_without_by_year[y])), S = (XMAX - X0) / MAXV;
+  const rows = YEARS.map((y, i) => {
+    const top = TOP + i * PITCH + (i >= BY ? BRK_GAP : 0);
+    return { y, i, top, bot: top + CH_H, mid: top + CH_H / 2, len: F0.levy_without_by_year[y] * S, kept: (F0.levy_without_by_year[y] - F0.loss_by_year[y]) * S, loss: F0.loss_by_year[y] * S };
+  });
+  const RAIL = { x0: 66, x1: 1014, y0: rows[0].top - 20, y1: rows[BY - 1].bot + 14, r: 26, w: 22 };
+  if (RAIL.y1 + RAIL.w / 2 >= rows[BY].top - 2) throw new Error("the rail runs into the first incentive row");
+  const HOLE_X = 98, PB = { x0: 40, y0: 126, x1: 1040, y1: 1196, r: 22 };
+  const hookEl = document.getElementById("hook"), dekEl = document.querySelector(".dek");
+  const hb = hookEl.getBoundingClientRect(), db = dekEl.getBoundingClientRect();
+  rows.forEach(r => { if (r.top < db.bottom + 10 && r.bot > hb.top - 10 && X0 + r.len + 18 > hb.left) throw new Error("row " + r.y + " runs under the type"); });
+  if (db.bottom > 1180) throw new Error("the dek runs off the plate, ends at " + db.bottom);
+  { const lab = document.getElementById("lab-build"), lb = lab.getBoundingClientRect();
+    lab.style.left = Math.round(RAIL.x1 - 40 - lb.width) + "px"; lab.style.top = Math.round(rows[1].top + 4) + "px";
+    const nb = lab.getBoundingClientRect(); rows.slice(0, BY).forEach(r => { if (r.top < nb.bottom + 6 && r.bot > nb.top - 6 && X0 + r.len + 12 > nb.left) throw new Error("the pill sits on row " + r.y); });
+    if (lab.textContent !== YEARS[0] + " to " + YEARS[BY - 1]) throw new Error("the pill's years differ from FIG"); }
+
+  /* THE CAMERA'S MAP. Orthographic, tilted EL off plan toward the plate's top: frame x is world x exactly, and a point on
+   * the plate's top face at depth z lands at frame y = 675 + z * sin(EL) * 1000. */
+  const EL = 75 * Math.PI / 180, SE = Math.sin(EL);
+  const MM = 0.001, BASE = 30 * MM, LAYER = 36 * MM, PT = BASE + LAYER, FLOOR_G = BASE + 4 * MM, FLOOR_K = BASE + 15 * MM;
+  const wx = px => (px - 540) * MM, wz = py => (py - 675) * MM / SE;
+
+  const R = CH.stage(TXT, gl, W, { fog: 0, near: 0.01, far: 40 });
+  TXT.studio(R, { tone: CH.TONE, w: 5, d: 5, h: 2, radius: 0.4, env: 0.95, hemi: 0.75, softbox: 4.2, floor: '#5a46c8', wall: '#2a5fd0', top: '#1f3fa8' });
+
+  /* MATERIALS. The anodise is the cobalt filing colour; the cut walls and chamfers are bare aluminium; the inlay is the
+   * district's concrete; the floor is the deck's gold, the loss and nothing else. */
+  /* the anodise's face: brushed along the rows, lit cobalt at the upper left falling to a deep violet navy at the lower
+   * right, so the face reads as a lit metal plane and not a flat card. Mapped through the extrude's shape space. */
+  const faceTex = CH.canvasTex(THREE, 1024, 1140, (g, w, h) => {
+    const lg = g.createLinearGradient(0, 0, w, h); lg.addColorStop(0, '#4a92f6'); lg.addColorStop(0.35, '#2468d6'); lg.addColorStop(0.75, '#1c46b0'); lg.addColorStop(1, '#23288e');
+    g.fillStyle = lg; g.fillRect(0, 0, w, h);
+    const rg = g.createRadialGradient(w * 0.2, h * 0.12, 10, w * 0.2, h * 0.12, w * 0.8); rg.addColorStop(0, 'rgba(150,200,255,0.30)'); rg.addColorStop(1, 'rgba(150,200,255,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, w, h);
+    const rn = CH.rng(5505);
+    for (let y = 0; y < h; y += 1) { const a = 0.025 + rn() * 0.05; g.fillStyle = (rn() < 0.5 ? 'rgba(200,225,255,' : 'rgba(10,20,70,') + a.toFixed(3) + ')'; g.fillRect(0, y, w, 1); }
+  });
+  faceTex.repeat.set(1 / 1.0, 1 / ((PB.y1 - PB.y0) * MM / SE)); faceTex.offset.set(0.5, -(-wz(PB.y1)) / ((PB.y1 - PB.y0) * MM / SE));
+  const anod = new THREE.MeshPhysicalMaterial({ name: 'anodised-alu-cobalt', color: 0xffffff, map: faceTex, metalness: 0.3, roughness: 0.42, clearcoat: 0.25, clearcoatRoughness: 0.35 });
+  anod.userData.txSurface = false;
+  const bare = new THREE.MeshPhysicalMaterial({ name: 'machined-alu-bare', color: 0xe2e8f0, metalness: 1, roughness: 0.22 });
+  const conc = new THREE.MeshPhysicalMaterial({ name: 'conc-inlay', color: 0xc9ae80, metalness: 0, roughness: 0.82 });
+  const gold = new THREE.MeshPhysicalMaterial({ name: 'gold-anodised-floor', color: 0xdb922c, metalness: 0.35, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.12 });
+  gold.userData.txSurface = false;
+  const rail = new THREE.MeshPhysicalMaterial({ name: 'polished-alu-rail', color: 0xf4f1ea, metalness: 0.85, roughness: 0.24, clearcoat: 0.5 });
+
+  const rr = (p, x0, y0, x1, y1, r) => { /* a rounded rect in shape space: (wx, -wz) */
+    r = Math.min(r, (x1 - x0) / 2, (y1 - y0) / 2);
+    const a = [wx(x0), -wz(y1)], b = [wx(x1), -wz(y0)], rx = r * MM, ry = r * MM / SE;
+    p.moveTo(a[0] + rx, a[1]); p.lineTo(b[0] - rx, a[1]); p.quadraticCurveTo(b[0], a[1], b[0], a[1] + ry);
+    p.lineTo(b[0], b[1] - ry); p.quadraticCurveTo(b[0], b[1], b[0] - rx, b[1]); p.lineTo(a[0] + rx, b[1]);
+    p.quadraticCurveTo(a[0], b[1], a[0], b[1] - ry); p.lineTo(a[0], a[1] + ry); p.quadraticCurveTo(a[0], a[1], a[0] + rx, a[1]); return p; };
+  const plate = new THREE.Group();
+  /* the base slab, full size, its edges rounded */
+  { const sh = rr(new THREE.Shape(), PB.x0, PB.y0, PB.x1, PB.y1, PB.r);
+    const g = new THREE.ExtrudeGeometry(sh, { depth: BASE - 6 * MM, bevelEnabled: true, bevelThickness: 3 * MM, bevelSize: 3 * MM, bevelOffset: -3 * MM, bevelSegments: 3, curveSegments: 10 });
+    g.rotateX(-Math.PI / 2); g.translate(0, 3 * MM, 0); plate.add(new THREE.Mesh(g, [anod, bare])); }
+  /* the top layer, the slots and index holes milled through it, every edge chamfered and cut to bare metal */
+  { const sh = rr(new THREE.Shape(), PB.x0, PB.y0, PB.x1, PB.y1, PB.r);
+    rows.forEach(r => { sh.holes.push(rr(new THREE.Path(), X0, r.top, X0 + Math.max(r.len, 1.2), r.bot, 5));
+      const hp = new THREE.Path(); hp.absellipse(wx(HOLE_X), -wz(r.mid), 6 * MM, 6 * MM / SE, 0, Math.PI * 2, true); sh.holes.push(hp); });
+    const bt = 3 * MM;
+    const g = new THREE.ExtrudeGeometry(sh, { depth: LAYER - 2 * bt, bevelEnabled: true, bevelThickness: bt, bevelSize: bt, bevelOffset: -bt, bevelSegments: 2, curveSegments: 8 });
+    g.rotateX(-Math.PI / 2); g.translate(0, BASE + bt, 0); plate.add(new THREE.Mesh(g, [anod, bare])); }
+  /* the floors: concrete inlay for the levy kept, gold for the loss, each exactly its length */
+  const floors = [];
+  rows.forEach(r => {
+    const d = CH_H * MM / SE, zc = wz(r.mid);
+    if (r.kept > 0) { const h = FLOOR_K - BASE, m = new THREE.Mesh(new THREE.BoxGeometry(r.kept * MM, h, d), conc); m.position.set(wx(X0 + r.kept / 2), BASE + h / 2, zc); m.userData.txBevel = false; plate.add(m); floors.push({ r, kind: 'kept', m }); }
+    if (r.loss > 0) { const h = FLOOR_G - BASE, m = new THREE.Mesh(new THREE.BoxGeometry(r.loss * MM, h, d), gold); m.position.set(wx(X0 + r.kept + r.loss / 2), BASE + h / 2, zc); m.userData.txBevel = false; plate.add(m); floors.push({ r, kind: 'loss', m }); }
+  });
+  /* the bracket rail, a rounded ring standing on the plate, and its four cap screws */
+  { const sh = rr(new THREE.Shape(), RAIL.x0 - RAIL.w / 2, RAIL.y0 - RAIL.w / 2, RAIL.x1 + RAIL.w / 2, RAIL.y1 + RAIL.w / 2, RAIL.r + RAIL.w / 2);
+    sh.holes.push(rr(new THREE.Path(), RAIL.x0 + RAIL.w / 2, RAIL.y0 + RAIL.w / 2, RAIL.x1 - RAIL.w / 2, RAIL.y1 - RAIL.w / 2, RAIL.r - RAIL.w / 2));
+    const bt = 6 * MM, g = new THREE.ExtrudeGeometry(sh, { depth: 10 * MM, bevelEnabled: true, bevelThickness: bt, bevelSize: 8 * MM, bevelOffset: -8 * MM, bevelSegments: 5, curveSegments: 12 });
+    g.rotateX(-Math.PI / 2); g.translate(0, PT + bt, 0); const m = new THREE.Mesh(g, rail); m.name = 'bracket'; plate.add(m);
+    const cap = new THREE.MeshPhysicalMaterial({ name: 'black-oxide-screw', color: 0x1b1f3a, metalness: 0.8, roughness: 0.35 });
+    [[RAIL.x0 + 8, RAIL.y0 + 8], [RAIL.x1 - 8, RAIL.y0 + 8], [RAIL.x0 + 8, RAIL.y1 - 8], [RAIL.x1 - 8, RAIL.y1 - 8]].forEach(([px, py]) => {
+      const s = new THREE.Mesh(new THREE.CylinderGeometry(9 * MM, 10 * MM, 8 * MM, 28), cap); s.position.set(wx(px), PT + 22 * MM + 4 * MM, wz(py)); plate.add(s);
+      const hx = new THREE.Mesh(new THREE.CylinderGeometry(4 * MM, 4 * MM, 1.2 * MM, 6), bare); hx.position.set(wx(px), PT + 30 * MM + 0.2 * MM, wz(py)); hx.userData.txBevel = false; plate.add(hx); }); }
+  TXT.add(R, plate);
+  TXT.contact(R, plate);
+
+  /* the camera */
+  const cam = CH.ortho(THREE, R, CH.W * MM);
+  const look = new THREE.Vector3(0, PT, 0), dir = new THREE.Vector3(0, Math.sin(EL), Math.cos(EL));
+  cam.position.copy(look).addScaledVector(dir, 6); cam.lookAt(look); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+  R._txLook = [look.x, look.y, look.z];
+
+  /* MEASURED BACK through the camera: each floor's projected length is its figure on the scale within 1 px, the slots
+   * number FIG.table_years, and the bracket's projected inner edge holds exactly the first BY row centres. */
+  { const P = (x, y, z) => CH.project(THREE, R, [x, y, z]);
+    if (rows.length !== F0.table_years) throw new Error("slots " + rows.length + " differ from FIG.table_years");
+    rows.forEach(r => {
+      const g = floors.find(f => f.r === r && f.kind === 'loss'), k = floors.find(f => f.r === r && f.kind === 'kept');
+      const span = f => { if (!f) return 0; f.m.geometry.computeBoundingBox(); const bb = f.m.geometry.boundingBox, c = f.m.position;
+        const a = P(c.x + bb.min.x, c.y + bb.max.y, c.z), b = P(c.x + bb.max.x, c.y + bb.max.y, c.z); return b[0] - a[0]; };
+      const gp = span(g), kp = span(k);
+      if (Math.abs(gp - F0.loss_by_year[r.y] * S) > 1) throw new Error(r.y + " gold floor projects to " + gp.toFixed(2) + " px, the figure is " + (F0.loss_by_year[r.y] * S).toFixed(2));
+      if (Math.abs(gp + kp - F0.levy_without_by_year[r.y] * S) > 1) throw new Error(r.y + " slot projects to " + (gp + kp).toFixed(2) + " px, the figure is " + (F0.levy_without_by_year[r.y] * S).toFixed(2));
+    });
+    const top = P(0, PT, wz(RAIL.y0))[1], bot = P(0, PT, wz(RAIL.y1))[1];
+    const inside = rows.filter(r => { const y = P(0, FLOOR_G, wz(r.mid))[1]; return y > top && y < bot; }).map(r => r.i);
+    if (inside.length !== BY || inside.some((v, k) => v !== k)) throw new Error("the bracket holds rows " + inside + ", not the first " + BY); }
+
+  /* THE KEY: low and raking from the upper left of the frame, so every slot's far wall throws its shadow down its floor */
+  TXT.deckRig(R, CH.rigSpec(W, 1.7, 4096), Object.assign(CH.rigOpts([0, 0, 0], { distance: 5, shadowFar: 12, normalBias: 0.0004 }), { light: { az: -45, el: 34 } }));
+  CH.unacne(R, 0.0004);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.radius = 3; if ('intensity' in l.shadow) l.shadow.intensity = 0.58; } });
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.42, fade: 120 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.5, height: 200 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

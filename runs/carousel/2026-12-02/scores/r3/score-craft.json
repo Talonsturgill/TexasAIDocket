@@ -1,0 +1,23 @@
+{
+  "lens": "craft", "round": 3,
+  "criteria": [
+    {"name": "artwork_craft", "weight": 0.22, "score": 7.3, "why": "Every picture was made for its own sentence, and the nine differ in world, camera and medium. The scale holds where declared: slide 4's piers read about 80 and 41 courses against 81 and 41, and on slide 1 the 2031 all-gold pillar is the tallest with 2032 split. Slides 4 and 7 are the strongest. Slide 3's gold-against-concrete beams are a thin strip, with the detail going to sawhorses and pebbles. Slide 5 reads as an infographic panel. Slides 6 and 8 seat type on large blurred navy rectangles; slide 6's far rail breaks into a stepped gold sliver, and slide 8's agreement is a near-blank card. Slide 2's dek sits on a navy blob. Machine QA warns of a dead lower zone on slide 7. Slide 9's crowd is soft mannequins, accepted as depth of field."},
+    {"name": "deck_coherence", "weight": 0.12, "score": 7.5, "why": "Saturated explainer blue, the same serif, mono kicker and counter, the site line on all nine. Gold means the estimated loss on 1, 3, 4, 5, 6 and 7, and the rail returns on 6 changing state. Slide 2 leaves the palette, slide 8 is desaturated, and the gold drifts from orange to mustard to brass."},
+    {"name": "claim_integrity", "weight": 0.20, "score": 8.0, "why": "Every levy numeral traces to the Comptroller's packet. 47, one tenth and the courses all match figures. The December 10th meeting rests on Manufacturing Dive at medium confidence and slide 9 says so. On slide 2 the chip sits at the county centre with no drawn-to-illustrate note."},
+    {"name": "story_and_stakes", "weight": 0.16, "score": 7.5, "why": "Applicant, body, place, size and the approvals still due are named. The dated way in is attributed to journalism. Nothing tells a reader how to take part."},
+    {"name": "sequence_and_momentum", "weight": 0.10, "score": 7.5, "why": "The cover earns the swipe, slide 5 is the turn, slide 6 the end, 7 to 9 the bond, land and meeting. Slides 3 and 4 overlap."},
+    {"name": "voice", "weight": 0.10, "score": 7.0, "why": "Clean and on house rules. Slide 8's headline has bite. Several lines read as a table read aloud, with little Brazos texture."},
+    {"name": "variety", "weight": 0.10, "score": 7.5, "why": "A measured pillar rail, a weight case, a ranch gate and a board room are fresh against the last three decks. The measured-scale relief is familiar and slide 5 is close to a standard bar chart."}
+  ],
+  "weighted_score": 7.51,
+  "hard_fails": [],
+  "ship": true,
+  "one_sentence_fix": "Rebuild slide 3 so the beams own the frame at beam height, then reseat slides 6 and 8's type on composed sky.",
+  "artwork_weakest_frames": [
+    {"slide": 3, "problem": "The gold-against-concrete beams are a thin strip and the sawhorses and pebbles take the detail.", "fix": "Drop the camera to beam height in close three-quarter view so the beams span the frame, and crop the legs and gravel below."},
+    {"slide": 6, "problem": "A large blurred navy rectangle sits behind the type and the far rail resolves into a stepped gold sliver.", "fix": "Lower the camera so open sky sits behind the type and reframe the far crowns to step down cleanly."},
+    {"slide": 5, "problem": "An orthographic bar chart behind glass with a flat key and one year pill.", "fix": "Tilt to a low three-quarter camera with a raking key and engrave the year beside every row."},
+    {"slide": 8, "problem": "The navy wash muddies the sky and the agreement is a near-blank pale card.", "fix": "Remove the wash and model the agreement folded with a header block and signature stroke, lit warmer than the steel."},
+    {"slide": 2, "problem": "The dek sits on a navy blob and the die is a generic icon.", "fix": "Move the dek into the field's quiet lower left and give the die a contact shadow and bevel."}
+  ]
+}

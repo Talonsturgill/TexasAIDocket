@@ -2,7 +2,7 @@
 
 ## The story, and what the fact check did to it
 
-TSMC Arizona Corporation is the applicant on JETI application J0055 with College Station ISD (c1). The Comptroller posted the application on November 23rd and its recommendation packet on November 24th, 2026 (c2, c3). The campus would make leading edge logic chips (c6), which the county release puts at 2 nanometer or more advanced for AI, high performance computing and mobile (c7), and the application ties them to the expansion of domestic AI (c8). The county says it is a chip plant, not a data center (c9), in Brazos County Precinct 1 inside College Station's extraterritorial jurisdiction (c5). Construction 2027 to 2031 (c10, c11), incentive period 2032 to 2041 (c12, c13), limitation 50% (c14). The Comptroller estimates the school M&O levy at $759,302,247 without the limitation and $405,174,120 with it, a gross benefit of $354,128,128 (c15 to c17), 47 percent of the levy (figures benefit_share_pct). The 20 year table (c18 to c20, c34 to c50) counts $123,575,386 of that loss in 2028 to 2031, before the incentive period starts, while the levy with the limitation stays at $276,480 a year. The biggest year is 2032 (c18). The loss ends in 2041 at $17,597,498 (c19) and is $0 from 2042 (c20). Bond $35,412,813, one tenth of the benefit (c21). Wage floor $73,603 (c22), 35 jobs required (c23). The county projects at least 2,099 direct jobs averaging $133,000 and puts the project at $22.6 billion (c31, c32, county figures). TSMC weighs Texas against Arizona (c25), calls the limitation a compelling factor (c26), the Comptroller agreed (c24). Its only executed agreement is with a land broker (c27) and commits it to nothing (c28). The governor and the College Station ISD board still have to approve (c29), and TSMC has made no final investment decision (c30). Manufacturing Dive reports a board public meeting December 10th (c33, medium). The fact check carried 50 claims and rejected the application's own image pages, an unreachable recommendation letter and an unconfirmed jobs year.
+TSMC Arizona Corporation is the applicant on JETI application J0055 with College Station ISD (c1). The Comptroller posted the application on November 23rd and its recommendation packet on November 24th, 2026 (c2, c3). The campus would make leading edge logic chips (c6), which the county release puts at 2 nanometer or more advanced for AI, high performance computing and mobile (c7), and the application ties them to the expansion of domestic AI (c8). The county says it is a chip plant, not a data center (c9), in Brazos County Precinct 1 inside College Station's extraterritorial jurisdiction (c5). Construction 2027 to 2031 (c10, c11), incentive period 2032 to 2041 (c12, c13), limitation 50% (c14). The Comptroller estimates the school M&O levy at $759,302,247 without the limitation and $405,174,120 with it, a gross benefit of $354,128,128 (c15 to c17), 47 percent of the levy (figures benefit_share_pct). The 20 year table (c18 to c20, c34 to c50) counts $123,575,386 of that loss in 2028 to 2031, before the incentive period starts, while the levy with the limitation stays at $276,480 a year. The biggest year is 2032 (c18). The loss ends in 2041 at $17,597,498 (c19) and is $0 from 2042 (c20). Bond $35,412,813, one tenth of the benefit (c21). Wage floor $73,603 (c22), 35 jobs required (c23). The county projects at least 2,099 direct jobs averaging $133,000 and puts the project at $22.6 billion (c31, c32, county figures). TSMC weighs Texas against Arizona (c25), calls the limitation a compelling factor (c26), the Comptroller agreed (c24). For this application its executed agreement is with a land broker (c27) and commits it to nothing (c28). The governor and the College Station ISD board still have to approve (c29), and TSMC has made no final investment decision (c30). Manufacturing Dive reports a board public meeting December 10th (c33, medium). The fact check carried 50 claims and rejected the application's own image pages, an unreachable recommendation letter and an unconfirmed jobs year.
 
 Docket item tx-2026-0261, Brazos County.
 
@@ -250,8 +250,8 @@ data_in_art:
   drives: the gold offcut's share of the bar length is benefit over levy_without, computed in code and asserted
 type:
   kicker: "The Comptroller's estimate"
-  hook: "The limit takes an estimated 47 percent of the levy"
-  dek: "The Comptroller estimates the school levy at $759,302,247 without the limitation and $405,174,120 with it. The gross benefit is $354,128,128. The limitation percent is 50%."
+  hook: "The limit takes an estimated 47 percent of the plant's levy"
+  dek: "The Comptroller estimates the plant's school levy at $759,302,247 without the limitation and $405,174,120 with it. The gross benefit is $354,128,128. The limitation percent is 50%."
 ```
 ---
 ```yaml
@@ -457,7 +457,7 @@ data_in_art:
 type:
   kicker: "Where it ends"
   hook: "From 2042 the estimated loss is $0"
-  dek: "The estimated loss falls to $17,597,498 in 2041, the last incentive year. From 2042 the table puts the levy at $35,000,215 with the limitation and without it."
+  dek: "The estimated loss falls to $17,597,498 in 2041, the last incentive year. In 2042 the table puts the levy at $35,000,215 with the limitation and without it."
 ```
 ---
 ```yaml
@@ -578,7 +578,7 @@ risks:
 - the subject reading as a flat block on a flat field at 432 px
 type:
   kicker: "Texas or Arizona"
-  hook: "The only signed agreement is with a land broker"
+  hook: "For this site TSMC's signed agreement is with a land broker"
   dek: "TSMC told the state it is weighing Texas against Arizona. It called the limitation a compelling factor, and the Comptroller agreed. Its land agreements don't commit it to buy land."
 ```
 ---

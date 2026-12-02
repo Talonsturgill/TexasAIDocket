@@ -1,0 +1,205 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-02, frame 6 of 9, WHERE IT ENDS. A spatial scene through txthree.js: the rail of twenty cast
+     concrete levy pillars in a Brazos County pasture, seen from its 2046 end with a 50 mm lens at eye height, the
+     morning sun ahead of the camera and behind the rail. The five nearest pillars (2042 to 2046) are plain concrete; the
+     gold crowns (the estimated loss, the accent's one meaning) climb away toward 2031. A person rests a palm on the 2042
+     pillar, the first with no gold. Every height is read from window.FIG. No numeral, no text, no logo in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:132px; width:936px; text-align:left">From 2042 the estimated loss is $0</h1>
+<p class="dek" data-follow="22" style="left:74px; width:690px; font-size:29px">The estimated loss falls to $17,597,498 in 2041, the last incentive year. In 2042 the table puts the levy at $35,000,215 with the limitation and without it.</p>
+
+<script>window.FIG = {"table_years": 20, "loss_by_year": {"2027": 0, "2028": 2519361, "2029": 11408361, "2030": 32702673, "2031": 76944991, "2032": 40281886, "2033": 33945132, "2034": 25957910, "2035": 20810093, "2036": 19116275, "2037": 18589096, "2038": 18333634, "2039": 18083282, "2040": 17837936, "2041": 17597498, "2042": 0, "2043": 0, "2044": 0, "2045": 0, "2046": 0}, "levy_with_by_year": {"2027": 276480, "2028": 276480, "2029": 276480, "2030": 276480, "2031": 276480, "2032": 40558366, "2033": 34221612, "2034": 26234390, "2035": 21086573, "2036": 19392755, "2037": 18865576, "2038": 18610114, "2039": 18359762, "2040": 18114416, "2041": 17873978, "2042": 35000215, "2043": 34538381, "2044": 34085783, "2045": 33642237, "2046": 33207562}, "levy_without_by_year": {"2027": 276480, "2028": 2795841, "2029": 11684841, "2030": 32979153, "2031": 77221471, "2032": 80840252, "2033": 68166744, "2034": 52192300, "2035": 41896666, "2036": 38509029, "2037": 37454673, "2038": 36943749, "2039": 36443044, "2040": 35952352, "2041": 35471475, "2042": 35000215, "2043": 34538381, "2044": 34085783, "2045": 33642237, "2046": 33207562}, "pillar_dollars_per_m": 10000000};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-02-levy-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Where it ends", counter: "06 / 09", src: "c13 c19 c20 c47 to c50", fit: { min: 76, max: 98, maxLines: 2 } });
+
+  /* ---- HONEST: every pillar's two heights are read from FIG, and the build is checked against them ---- */
+  const FIG = window.FIG, DPM = FIG.pillar_dollars_per_m;
+  const YEARS = Object.keys(FIG.loss_by_year).map(Number).sort((a, b) => a - b);
+  if (YEARS.length !== FIG.table_years) throw new Error('loss_by_year has ' + YEARS.length + ' years, table_years is ' + FIG.table_years);
+  YEARS.forEach((y) => { if (!(y in FIG.levy_with_by_year)) throw new Error('levy_with_by_year lacks ' + y); });
+  if (!(DPM > 0)) throw new Error('pillar_dollars_per_m is not a scale: ' + DPM);
+  const LAST = YEARS[YEARS.length - 1];
+  const PLAIN = YEARS.filter((y) => FIG.loss_by_year[y] === 0 && y > 2041);
+  if (PLAIN.length !== 5) throw new Error('the five nearest pillars should carry no loss, FIG gives ' + PLAIN.length);
+
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+  const rnd = CH.rng(CH.SEED + 6);
+
+  /* the type lives in the sky, top left */
+  { const h = document.getElementById('hook').getBoundingClientRect(), d = document.querySelector('.dek').getBoundingClientRect();
+    if (h.left < 64 || d.left < 64 || h.right > 1016 || d.right > 1016) throw new Error('the type leaves the safe margin'); }
+
+  /* ---- THE RAIL: twenty pillars along +z, 3 m apart, the 2046 pillar nearest at z 0 ---- */
+  const SP = 3.0, PW = 1.2;
+  const zOf = (y) => (LAST - y) * SP;
+
+  const R = CH.stage(TXT, gl, W, { fov: 40, near: 0.05, far: 5000, fog: 0.0016, exposure: 0.86 });
+
+  /* the camera: eye height, behind and left of the 2046 end, a 50 mm lens on the portrait frame */
+  /* the turn is the picture: the 2042 pillar and its person on the left third, the 2041 crown right behind them */
+  /* a long lens from well back and to the right of the rail: the plain pillars stand at the left edge, the turn sits on
+     the left third and the gold climbs away to the right, compressed so the far crowns stand tall */
+  const FOV = 18, FROM = [-7.0, 2.2, -18.0];
+  const LOOK = CH.aim(THREE, R, TXT, FROM, [0.0, 0.0, zOf(2042)], 330, 1180, FOV);
+  TXT.frame(R, { fov: FOV, from: FROM, look: LOOK });
+
+  /* the explainer sky, its horizon deepened a step: a long lens sees only the low sky, and the type sits in it */
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2explainer, { horizon: 0x3f80dc, zenith: 0x1a4fb8 }));
+
+  /* ---- MATERIALS ---- */
+  /* the chassis materials, toned for a sunlit field: the cast concrete a step deeper so its lit and shade faces part,
+     and the dusk gold anodise a satin finish so its faces carry the accent itself rather than mirroring the pasture */
+  const conc = CH.concreteMat(K).clone(); conc.name = 'lv-conc-cast-field'; conc.color = new THREE.Color(0xffffff); conc.roughness = 0.9;
+  /* cast concrete: a cool warm mottle, laitance streaks down the face and scattered bug holes from the pour */
+  conc.map = CH.canvasTex(THREE, 512, 1024, (g, w, h) => {
+    g.fillStyle = '#cdc6b8'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 220; i++) { const x = rnd() * w, y = rnd() * h, r = 20 + rnd() * 90, gr = g.createRadialGradient(x, y, 0, x, y, r), c = rnd() > 0.5 ? '150,140,128' : '236,230,218';
+      gr.addColorStop(0, 'rgba(' + c + ',' + (0.12 + rnd() * 0.18) + ')'); gr.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+    for (let i = 0; i < 60; i++) { const x = rnd() * w, y0 = rnd() * h * 0.6, l = 80 + rnd() * 400; g.strokeStyle = 'rgba(120,110,100,' + (0.05 + rnd() * 0.08) + ')'; g.lineWidth = 2 + rnd() * 6; g.beginPath(); g.moveTo(x, y0); g.lineTo(x + (rnd() - 0.5) * 8, y0 + l); g.stroke(); }
+    for (let i = 0; i < 420; i++) { const x = rnd() * w, y = rnd() * h, r = 0.5 + rnd() * 1.1; g.fillStyle = 'rgba(70,62,58,' + (0.35 + rnd() * 0.4) + ')'; g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill(); g.fillStyle = 'rgba(250,246,236,0.35)'; g.beginPath(); g.arc(x + 0.8, y + 1, r * 0.7, 0, 6.3); g.fill(); }
+  }, [1, 3]);
+  const loss = CH.lossMat(K).clone(); loss.name = 'lv-loss-gold-satin'; loss.metalness = 0.3; loss.roughness = 0.36; loss.envMapIntensity = 0.6; loss.clearcoat = 0.5; loss.clearcoatRoughness = 0.18; loss.emissive = new THREE.Color(0xe3a43a); loss.emissiveIntensity = 0.16; loss.userData.txSurface = 'brushed';
+  if (loss.color.getHex() !== CH.ACCENT) throw new Error('the loss gold is not the accent');
+  const tieMat = new THREE.MeshStandardMaterial({ color: 0x3a3352, roughness: 0.9, name: 'form-tie-cone' }); tieMat.userData.txSurface = false;
+  const jointMat = new THREE.MeshStandardMaterial({ color: 0xb8aa92, roughness: 0.95, name: 'conc-lift-joint' }); jointMat.userData.txSurface = 'concrete';
+  const capMat = new THREE.MeshStandardMaterial({ color: 0xe8dcc4, roughness: 0.8, name: 'conc-cap-trowel' }); capMat.userData.txSurface = 'concrete';
+
+  /* ---- ONE PILLAR: a cast shaft to the levy with the limitation, the gold crown above it to the loss ---- */
+  const built = {};
+  const pillar = (year) => {
+    const hc = FIG.levy_with_by_year[year] / DPM, hl = FIG.loss_by_year[year] / DPM;
+    const g = new THREE.Group(); g.userData.year = year;
+    const shaft = TXT.roundedBox(PW, hc, PW, Math.min(0.035, hc / 3), conc); shaft.position.y = hc / 2; shaft.name = 'shaft'; g.add(shaft);
+    if (hc > 1.0) {
+      /* form tie cones in a grid on the two faces the camera sees, and a lift joint every 1.2 m */
+      for (let ty = 0.45; ty < hc - 0.3; ty += 0.6) for (const tx of [-0.3, 0.3]) {
+        const a = new THREE.Mesh(new THREE.CircleGeometry(0.021, 18), tieMat); a.position.set(PW / 2 + 0.002, ty, tx); a.rotation.y = Math.PI / 2; g.add(a);
+        const b = new THREE.Mesh(new THREE.CircleGeometry(0.021, 18), tieMat); b.position.set(tx, ty, -PW / 2 - 0.002); b.rotation.y = Math.PI; g.add(b);
+      }
+      for (let jy = 1.2; jy < hc - 0.2; jy += 1.2) { const j = TXT.roundedBox(PW + 0.006, 0.012, PW + 0.006, 0.004, jointMat); j.position.y = jy; g.add(j); }
+    }
+    let crown = null;
+    if (hl > 0) {
+      crown = TXT.roundedBox(PW, hl, PW, Math.min(0.06, hl / 3), loss); crown.position.y = hc + hl / 2; crown.name = 'crown'; g.add(crown);
+    } else {
+      const cap = TXT.roundedBox(PW - 0.04, 0.02, PW - 0.04, 0.006, capMat); cap.position.y = hc - 0.006; g.add(cap);
+    }
+    g.position.set(0, 0, zOf(year)); shadowAll(g); TXT.add(R, g);
+    built[year] = { g, shaft, crown, hc, hl };
+    return g;
+  };
+  YEARS.forEach(pillar);
+
+  /* the check: every shaft and every crown measured against FIG */
+  {
+    let n = 0, plainCrowns = 0;
+    YEARS.forEach((y) => {
+      const b = built[y]; n++;
+      const sb = new THREE.Box3().setFromObject(b.shaft), sh = sb.max.y - sb.min.y;
+      if (Math.abs(sh - FIG.levy_with_by_year[y] / DPM) > 1e-4) throw new Error(y + ' shaft is ' + sh + ' m, FIG gives ' + FIG.levy_with_by_year[y] / DPM);
+      if (Math.abs(sb.min.y) > 1e-4) throw new Error(y + ' shaft does not stand on the ground');
+      const want = FIG.loss_by_year[y] / DPM;
+      if (want === 0) { if (b.crown) throw new Error(y + ' carries gold with no loss'); if (PLAIN.includes(y)) plainCrowns += 0; }
+      else {
+        if (!b.crown) throw new Error(y + ' lost its crown');
+        const cb = new THREE.Box3().setFromObject(b.crown), ch = cb.max.y - cb.min.y;
+        if (Math.abs(ch - want) > 1e-4) throw new Error(y + ' crown is ' + ch + ' m, FIG gives ' + want);
+        if (Math.abs(cb.min.y - sb.max.y) > 1e-4) throw new Error(y + ' crown does not sit on its shaft');
+      }
+    });
+    if (n !== FIG.table_years) throw new Error('drew ' + n + ' pillars, table_years is ' + FIG.table_years);
+    PLAIN.forEach((y) => { if (built[y].crown) plainCrowns++; });
+    if (plainCrowns !== 0) throw new Error('a near pillar carries gold');
+  }
+
+  /* ---- THE GROUND: caliche under fall pasture, the rail on its own bare strip ---- */
+  TXT.ground(R, { surface: 'caliche', size: 1200, tile: 3.5, seed: 61202 });
+  /* the pasture: fall bunchgrass in blocks, kept off the rail's caliche strip, thinning at the edges into the ground */
+  [[11, 6, 14, 22], [11, 30, 14, 26], [12, 60, 16, 30], [-12, 30, 14, 30], [-12, 62, 14, 34], [28, 20, 18, 30], [26, 56, 22, 40]].forEach(([x, z, w, d], k) => {
+    const pa = K.make('pasture', { seed: 61 + k, width: w, depth: d, height: 0.55, density: 0.75, season: 'fall', drift: 0.6 }); pa.position.set(x, 0, z); TXT.add(R, pa); });
+  TXT.scatter(R, { kind: 'grass', count: 9000, area: [-40, -4, 40, 150], avoid: [[-2.2, -6, 2.6, 70]], seed: 6120, scale: [0.25, 0.55], variants: 8, colors: [0xc9b46a, 0xb7a85a, 0xd8c27a, 0x9ea24e, 0xe0c88a] });
+
+  /* ---- THE FENCE beside the rail, on its far side ---- */
+  for (let k = 0; k < 4; k++) {
+    const f = K.make('barbed_wire_fence', { length: 20, strands: 4, spacing: 3.6, seed: 60 + k });
+    f.rotation.y = Math.PI / 2; f.position.set(3.8, 0, -6 + 10 + k * 20); shadowAll(f); TXT.add(R, f);
+  }
+
+  /* ---- THE FAR TREELINE: live oak and cedar elm on the pasture's edge ---- */
+  for (let k = 0; k < 14; k++) {
+    const kind = k % 3 === 0 ? 'cedar_elm' : 'live_oak';
+    const t = K.make(kind, { seed: 600 + k });
+    t.position.set(-120 + k * 18 + (rnd() - 0.5) * 8, 0, 175 + rnd() * 40); t.rotation.y = rnd() * 6.28; TXT.add(R, t);
+  }
+  { const t = K.make('live_oak', { seed: 690, height: 9, spread: 16 }); t.position.set(22, 0, 70); TXT.add(R, t); TXT.contact(R, t); }
+
+  /* ---- THE PERSON at the 2042 pillar, a palm on its plain concrete, looking up the rail toward the gold ---- */
+  const PZ = zOf(2042) - 0.25, PX = -1.02;
+  const person = K.make('person', { seed: 42, role: 'resident', pose: 'stand', hat: 'none', shirt: 0x3a5fc8, trousers: 0x2c2f4a,
+    hands: [[-PW / 2 - PX - 0.01, 1.32, 0.25], null], handShape: ['press', 'grip'] });
+  person.position.set(PX, 0, PZ); shadowAll(person); TXT.add(R, person); TXT.contact(R, person);
+  { const pb = new THREE.Box3().setFromObject(person); if (Math.abs(pb.min.y) > 0.05) throw new Error('the person does not stand on the ground: ' + pb.min.y); }
+
+  YEARS.forEach((y) => TXT.contact(R, built[y].g));
+  /* a tight occlusion where each shaft meets the caliche */
+  { const ao = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, w * 0.3, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    YEARS.forEach((y) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(PW + 0.55, PW + 0.55), new THREE.MeshBasicMaterial({ map: ao, color: 0x2a1e58, transparent: true, opacity: 0.7, depthWrite: false, name: 'base-occlusion' }));
+      m.material.userData.txSurface = false; m.userData.txBevel = false; m.rotation.x = -Math.PI / 2; m.position.set(0, 0.004, zOf(y)); m.renderOrder = 1; R.scene.add(m); });
+    const pm = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.5), new THREE.MeshBasicMaterial({ map: ao, color: 0x2a1e58, transparent: true, opacity: 0.6, depthWrite: false, name: 'feet-occlusion' }));
+    pm.material.userData.txSurface = false; pm.rotation.x = -Math.PI / 2; pm.position.set(PX, 0.005, PZ); R.scene.add(pm); }
+
+  /* ---- THE KEY: the morning sun ahead of the camera and behind the rail, on the sky's own bearing ---- */
+  { const spec = CH.rigSpec(W, 40, 4096); spec.rim = Object.assign({}, spec.rim, { i: 0.45, color: 0x8a7af2 }); spec.ambient = Object.assign({}, spec.ambient, { i: 0.18 }); spec.fill = Object.assign({}, spec.fill, { i: 0.5 }); TXT.deckRig(R, spec, Object.assign(CH.rigOpts([0, 0, 22], { distance: 90, shadowFar: 220, normalBias: 0.03 }), { light: { az: 35, el: 33 } })); }
+  if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = 0.55;
+  /* the shade faces the camera sees: sky fill from above and the caliche's warm bounce from below and in front */
+  R.scene.add(new THREE.HemisphereLight(0xd2d8f2, 0xe0b080, 0.5));
+  { const b = new THREE.DirectionalLight(0xffe4c8, 0.55); b.position.set(-16, 3, -14); R.scene.add(b); }
+
+  /* ---- COMPOSITION CHECKS: the nearest pillar owns 35 percent of the frame height, the person stands in frame ---- */
+  {
+    const inFrame = YEARS.slice().reverse().find((y) => { const q = CH.rectOf(THREE, R, built[y].g, 0); return q[0] < CH.W && q[0] + q[2] > 0; });
+    if (FIG.loss_by_year[inFrame] !== 0) throw new Error('the nearest pillar in frame carries gold: ' + inFrame);
+    const r = CH.rectOf(THREE, R, built[inFrame].g, 0), top = Math.max(0, r[1]), bot = Math.min(CH.H, r[1] + r[3]);
+    const share = (bot - top) / CH.H;
+    window.__dbg = { near: r.map(Math.round), share: share.toFixed(2), person: CH.rectOf(THREE, R, person, 0).map(Math.round),
+      p2031: CH.rectOf(THREE, R, built[2031].g, 0).map(Math.round), p2032: CH.rectOf(THREE, R, built[2032].g, 0).map(Math.round), p2041: CH.rectOf(THREE, R, built[2041].g, 0).map(Math.round), lights: (() => { const a = []; R.scene.traverse((l) => { if (l.isLight) a.push(l.type.slice(0, 4) + ':' + l.intensity.toFixed(2) + (l.position ? '@' + l.position.toArray().map(Math.round).join(',') : '') + (l.castShadow ? 'S' : '')); }); return a; })(), env: R.scene.environmentIntensity, exp: R.renderer.toneMappingExposure };
+    if (share < 0.35) throw new Error('the nearest pillar owns ' + share.toFixed(2) + ' of the frame height, under 0.35');
+  }
+
+  const shot = await TXT.snapshot(R, {});
+  const cx = CH.develop(shot, gl);
+  CH.seat(cx, { a: 0.4, fade: 70 });
+  CH.seat(cx, { sel: '.dek', a: 0.5, fade: 36 });
+  CH.seat(cx, { sel: '.kick', a: 0.4, fade: 60 });
+  CH.seat(cx, { sel: '.count', a: 0.45, fade: 60 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.62, height: 260 });
+  CH.seat(cx, { sel: '.tx-site', a: 0.7, fade: 50 });
+  CH.seat(cx, { sel: '.src', a: 0.5, fade: 60 });
+  TXDECK.finish(cx);
+  if (window.__DEBUG6) { const d = document.createElement('pre'); d.textContent = JSON.stringify(window.__dbg); d.style.cssText = 'position:absolute;left:70px;top:1180px;color:#fff;font-size:18px;z-index:99;white-space:pre-wrap;width:900px'; document.body.appendChild(d); }
+  return true;
+})();
+</script>
+</body>
+</html>

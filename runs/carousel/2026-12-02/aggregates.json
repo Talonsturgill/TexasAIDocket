@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-02",
+ "_note": "Every count the deck states, with the claim it was quoted from or the code that computed it.",
+ "aggregates": [
+  {
+   "phrase": "35 jobs",
+   "slide": "slide-07.html",
+   "kind": "count",
+   "value": 35,
+   "quoted_from": "c23",
+   "quote": "Minimum required jobs per Sec. 403.604 35"
+  },
+  {
+   "phrase": "2,099 direct jobs",
+   "slide": "slide-07.html",
+   "kind": "count",
+   "value": 2099,
+   "quoted_from": "c32",
+   "quote": "projected to create at least 2,099 direct jobs with an average annual salary of $133,000"
+  },
+  {
+   "phrase": "three documents",
+   "slide": "first_comment.txt",
+   "kind": "count",
+   "value": 3,
+   "from_claims": [
+    "c4",
+    "c1",
+    "c28"
+   ]
+  },
+  {
+   "phrase": "two news reports",
+   "slide": "first_comment.txt",
+   "kind": "count",
+   "value": 2,
+   "from_claims": [
+    "c5",
+    "c33"
+   ]
+  }
+ ]
+}
