@@ -32,6 +32,7 @@ ROUTES = {
     'history': ('/uploadposts/history', {'page', 'limit'}),
     'status': ('/uploadposts/status', {'request_id', 'job_id'}),
     'media': ('/uploadposts/media', {'user', 'platform', 'page_urn', 'limit', 'cursor'}),
+    'pinterest-boards': ('/uploadposts/pinterest/boards', {'profile'}),
 }
 BRANDS = {
     'Talonsturgill/TexasAIDispatch': ('default', '78748279', 'video'),
@@ -200,6 +201,227 @@ def x_contract(platform, placement, kind, media, title, options):
                 'X video over 140 s, the free-account limit')
 
 
+# Threads, Bluesky, Pinterest, Telegram and Discord, owner's request 2026-12-01. Texas profile only.
+# Each is used only while `read users` shows it connected on the bound profile (account present,
+# reauth_required false). Otherwise upload() skips it with state SKIPPED and makes no claim or POST.
+# Limits, from Upload-Post's upload-photo, upload-video and upload-text pages (2026-12-01) unless noted:
+# - Threads: 500 characters, up to 20 images in one carousel (JPEG or PNG, 8 MB each, Meta's Threads
+#   API), video up to 300 s and 1 GB (Meta). One topic tag of 1 to 50 characters, alt text 1,000.
+# - Bluesky: 300 graphemes (counted here as code points, never fewer than graphemes), 4 images
+#   (Upload-Post publishes the first 4 and drops the rest), video up to 10 min and 300 MB.
+# - Pinterest: board required (read from the pinterest-boards route), title 100, description 800,
+#   alt text 500 (Pinterest API v5 PinCreate), 1 image or a 2 to 5 image carousel, video 4 s to
+#   15 min and 2 GB (Pinterest spec). The pin link is the brand site.
+# - Telegram: caption 1,024 characters, album of up to 10 photos (10 MB each, Bot API sendPhoto),
+#   video up to 50 MB (Bot API upload limit).
+# - Discord: message 2,000 characters, up to 10 attachments, each up to 10 MiB (an unboosted
+#   server's limit) and 25 MiB in all (Discord's request limit).
+# Public copy and alt text follow the X copy rules except length: no link or domain, at most one
+# hashtag, no em or en dash, semicolon or colon, never "pattern", never "it's not X, it's Y".
+NEW_PLATFORMS = ('threads', 'bluesky', 'pinterest', 'telegram', 'discord')
+NEW_PLATFORM_USER = 'default'
+BRAND_SITE = 'https://texasaidocket.com/'
+NEW_LABEL = {'threads': 'Threads', 'bluesky': 'Bluesky', 'pinterest': 'Pinterest',
+             'telegram': 'Telegram', 'discord': 'Discord'}
+MB = 1024 * 1024
+NEW_LIMITS = {
+    'threads': {'text': 500, 'photos': (1, 20), 'image_bytes': 8 * MB, 'seconds': (0, 300), 'video_bytes': 1024 * MB},
+    'bluesky': {'text': 300, 'photos': (1, 4), 'image_bytes': 20 * MB, 'seconds': (0, 600), 'video_bytes': 300 * MB},
+    'pinterest': {'text': 100, 'photos': (1, 5), 'image_bytes': 20 * MB, 'seconds': (4, 900), 'video_bytes': 2048 * MB},
+    'telegram': {'text': 1024, 'photos': (1, 10), 'image_bytes': 10 * MB, 'seconds': (0, None), 'video_bytes': 50 * MB},
+    'discord': {'text': 2000, 'photos': (1, 10), 'image_bytes': 10 * MB, 'seconds': (0, None), 'video_bytes': 10 * MB},
+}
+DISCORD_MAX_TOTAL_BYTES = 25 * MB
+NEW_OPTIONS = {
+    'threads': {'threads_topic_tag', 'threads_alt_text', 'threads_is_made_with_ai'},
+    'bluesky': {'bluesky_alt_text', 'bluesky_langs'},
+    'pinterest': {'pinterest_description', 'pinterest_alt_text', 'pinterest_link', 'pinterest_board_id',
+                  'pinterest_cover_image_key_frame_time'},
+    'telegram': {'telegram_disable_notification'},
+    'discord': {'discord_alt_text'},
+}
+# Public text options and their character limits. Every one obeys the copy rules.
+NEW_TEXT_OPTIONS = {'threads_alt_text': 1000, 'bluesky_alt_text': 2000, 'pinterest_description': 800,
+                    'pinterest_alt_text': 500, 'discord_alt_text': 1024}
+NEW_IMAGE_SUFFIXES = {'.jpg', '.jpeg', '.png'}
+NEW_VIDEO_SUFFIXES = {'.mp4', '.mov'}
+BOARD_ID = re.compile(r'[A-Za-z0-9_-]{1,64}')
+
+
+def video_seconds(path):
+    """Duration by ffprobe. Any probe failure refuses the post (fail closed)."""
+    try:
+        result = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                                 '-of', 'default=noprint_wrappers=1:nokey=1', str(path)],
+                                capture_output=True, text=True, timeout=60, check=False)
+    except (OSError, subprocess.TimeoutExpired):
+        raise ValueError('video duration could not be probed') from None
+    try:
+        seconds = float(result.stdout.strip())
+    except ValueError:
+        raise ValueError('video duration could not be probed') from None
+    require(seconds == seconds and 0 < seconds < float('inf'), 'video duration could not be probed')
+    return seconds
+
+
+def public_copy_problems(label, text, limit):
+    """The owner's copy rules, shared with X, at another platform's length limit."""
+    if not isinstance(text, str) or not text.strip():
+        return [label + ' needs text']
+    problems = []
+    import unicodedata
+    if len(unicodedata.normalize('NFC', text)) > limit:
+        problems.append(label + ' is over ' + str(limit) + ' characters')
+    if X_ANY_URL.search(text):
+        problems.append(label + ' must carry no link or domain')
+    for char, name in X_BANNED_CHARACTERS.items():
+        if char in text:
+            problems.append(label + ' contains a ' + name)
+    if re.search(r'\bpattern', text, re.I):
+        problems.append(label + ' uses the word pattern')
+    if X_NOT_THIS_THAT.search(text):
+        problems.append(label + ' uses the "it is not X, it is Y" construction')
+    if len(re.findall(r'(?<!\w)#\w+', text)) > 1:
+        problems.append(label + ' carries more than one hashtag')
+    return problems
+
+
+def new_platform_contract(platform, placement, kind, media, title, options, raw_options):
+    """Validate a Threads, Bluesky, Pinterest, Telegram or Discord post in place.
+
+    `title` and `raw_options` are the copy as the manifest wrote it, before any URL stripping,
+    so a link is refused rather than silently cut out of a sentence."""
+    if platform not in NEW_PLATFORMS:
+        require(not any(key.startswith(tuple(p + '_' for p in NEW_PLATFORMS)) for key in options),
+                'options for a new platform on another platform')
+        return
+    name = NEW_LABEL[platform]
+    limits = NEW_LIMITS[platform]
+    require(placement == 'feed', name + ' has no Story placement')
+    require(kind in {'photos', 'video'}, name + ' takes photos or one video, not a document')
+    # No reply or first comment on the new platforms: the routine's comment carries the site link.
+    options.pop('first_comment', None)
+    require(options.keys() <= NEW_OPTIONS[platform], 'unsupported ' + name + ' option')
+    problems = public_copy_problems(name + (' title' if platform == 'pinterest' else ' post'), title, limits['text'])
+    for key, limit in NEW_TEXT_OPTIONS.items():
+        if key in options:
+            problems += public_copy_problems(name + ' ' + key, raw_options.get(key), limit)
+    require(not problems, '; '.join(problems))
+    if kind == 'photos':
+        low, high = limits['photos']
+        require(low <= len(media) <= high, name + ' takes ' + str(low) + ' to ' + str(high) + ' images')
+        total = 0
+        for item in media:
+            path = Path(item['path'])
+            require(path.suffix.lower() in NEW_IMAGE_SUFFIXES, name + ' images must be JPEG or PNG')
+            size = path.stat().st_size
+            require(size <= limits['image_bytes'], name + ' image over ' + str(limits['image_bytes'] // MB) + ' MB')
+            total += size
+        if platform == 'discord':
+            require(total <= DISCORD_MAX_TOTAL_BYTES, 'Discord attachments over 25 MB in all')
+        require('pinterest_cover_image_key_frame_time' not in options, 'a Pinterest cover frame is for video')
+    else:
+        path = Path(media[0]['path'])
+        require(path.suffix.lower() in NEW_VIDEO_SUFFIXES, name + ' video must be MP4 or MOV')
+        require(path.stat().st_size <= limits['video_bytes'],
+                name + ' video over ' + str(limits['video_bytes'] // MB) + ' MB')
+        seconds = video_seconds(path)
+        shortest, longest = limits['seconds']
+        require(seconds >= shortest, name + ' video under ' + str(shortest) + ' s')
+        require(longest is None or seconds <= longest, name + ' video over ' + str(longest) + ' s')
+    if platform == 'threads':
+        tag = options.get('threads_topic_tag')
+        if tag is not None:
+            require(isinstance(tag, str) and 1 <= len(tag) <= 50 and not set(tag) & set('.&#')
+                    and not public_copy_problems('Threads topic tag', tag, 50),
+                    'threads_topic_tag must be 1 to 50 characters with no period, ampersand or hash')
+        if 'threads_is_made_with_ai' in options:
+            require(isinstance(options['threads_is_made_with_ai'], bool), 'threads_is_made_with_ai must be true or false')
+    if platform == 'bluesky':
+        langs = options.setdefault('bluesky_langs', 'en')
+        require(isinstance(langs, str) and re.fullmatch(r'[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})?(?:,[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})?){0,2}', langs),
+                'bluesky_langs must be up to 3 comma-separated language codes')
+    if platform == 'pinterest':
+        description = options.get('pinterest_description')
+        require(isinstance(description, str) and description.strip(), 'Pinterest needs pinterest_description')
+        board = options.get('pinterest_board_id')
+        require(isinstance(board, str) and BOARD_ID.fullmatch(board), 'Pinterest needs the brand board ID')
+        require(options.get('pinterest_link', BRAND_SITE) == BRAND_SITE, 'the Pinterest link is the brand site')
+        options['pinterest_link'] = BRAND_SITE
+        frame = options.get('pinterest_cover_image_key_frame_time')
+        require(frame is None or (type(frame) is int and frame >= 0), 'pinterest_cover_image_key_frame_time must be whole seconds')
+    if platform == 'telegram':
+        if 'telegram_disable_notification' in options:
+            require(isinstance(options['telegram_disable_notification'], bool), 'telegram_disable_notification must be true or false')
+
+
+def account_connected(entry):
+    """Connected means the account is present and reauth_required is exactly false."""
+    if not isinstance(entry, dict) or not entry:
+        return False
+    if 'reauth_required' in entry:
+        return entry['reauth_required'] is False
+    # Telegram and Discord accounts may be keyed by a connection name.
+    return any(isinstance(item, dict) and item.get('reauth_required') is False for item in entry.values())
+
+
+def connected_platforms(user, send):
+    """Which new platforms the bound profile has connected, from the users route."""
+    require(user == NEW_PLATFORM_USER, 'new platforms are for the Texas profile only')
+    code, response = read('users', {}, send)
+    require(200 <= code < 300 and isinstance(response, dict), 'Upload-Post users read failed; HTTP ' + str(code))
+    profiles = response.get('profiles')
+    require(isinstance(profiles, list), 'Upload-Post users read returned no profiles')
+    profile = next((p for p in profiles if isinstance(p, dict) and p.get('username') == user), None)
+    require(profile is not None, 'bound profile ' + user + ' not found')
+    accounts = profile.get('social_accounts') or {}
+    require(isinstance(accounts, dict), 'social_accounts is not an object')
+    return {platform: account_connected(accounts.get(platform)) for platform in NEW_PLATFORMS}
+
+
+def board_key(name):
+    return re.sub(r'[^a-z0-9]', '', name.lower()) if isinstance(name, str) else ''
+
+
+def brand_board(user, send):
+    """Return (board_id, board_name, None) for the board named like the brand, or (None, None, reason)."""
+    code, response = read('pinterest-boards', {'profile': user}, send)
+    require(200 <= code < 300 and isinstance(response, dict) and isinstance(response.get('boards'), list),
+            'Upload-Post Pinterest boards read failed; HTTP ' + str(code))
+    boards = [b for b in response['boards'] if isinstance(b, dict) and isinstance(b.get('id'), (str, int))
+              and BOARD_ID.fullmatch(str(b['id'])) and isinstance(b.get('name'), str)]
+    for test in (lambda key: key == 'texasaidocket', lambda key: 'texasai' in key):
+        found = [b for b in boards if test(board_key(b['name']))]
+        if len(found) == 1:
+            return str(found[0]['id']), found[0]['name'], None
+        if len(found) > 1:
+            return None, None, 'more than one Pinterest board is named like the brand'
+    return None, None, 'no board: no Pinterest board is named like the brand (Texas AI Docket)'
+
+
+def gate_new_platform(manifest, send):
+    """Skip a new platform that is not connected, and bind Pinterest to the brand board.
+
+    Returns (manifest, skip_reason). A read failure raises, which blocks this platform only."""
+    platform = manifest.get('platform')
+    if platform not in NEW_PLATFORMS:
+        return manifest, None
+    require(manifest.get('repository') in BRANDS, 'repository is not an authorized daily routine')
+    user = BRANDS[manifest['repository']][0]
+    require(manifest.get('user') == user == NEW_PLATFORM_USER, 'new platforms are for the Texas profile only')
+    if not connected_platforms(user, send)[platform]:
+        return manifest, 'not connected'
+    if platform == 'pinterest':
+        board, _, reason = brand_board(user, send)
+        if board is None:
+            return manifest, reason
+        options = dict(manifest.get('options', {}))
+        require(options.get('pinterest_board_id', board) == board, 'pinterest_board_id is not the brand board')
+        options['pinterest_board_id'] = board
+        manifest = {**manifest, 'options': options}
+    return manifest, None
+
+
 # LinkedIn organization tags (owner, November 30th, 2026). Texas only, LinkedIn only, organizations
 # only. LinkedIn lets an app tag a person only when that person has connected their own LinkedIn to
 # Upload-Post, so officials and legislators are never tagged. A tag renders only when the name in
@@ -295,16 +517,18 @@ def build(manifest):
     require(manifest['user'] == user, 'profile does not match repository')
     require(isinstance(manifest['edition_id'], str) and manifest['edition_id'].strip(), 'edition ID required')
     platform, placement, kind = (manifest[k] for k in ('platform', 'placement', 'media_type'))
-    require(platform in {'facebook', 'linkedin', 'instagram', 'tiktok', 'youtube', 'x'}, 'unsupported platform')
+    require(platform in {'facebook', 'linkedin', 'instagram', 'tiktok', 'youtube', 'x', *NEW_PLATFORMS}, 'unsupported platform')
+    require(platform not in NEW_PLATFORMS or user == NEW_PLATFORM_USER, 'new platforms are for the Texas profile only')
     require(placement in {'feed', 'story'}, 'unsupported placement')
     require(type(manifest['segment_index']) is int and manifest['segment_index'] >= 0, 'invalid segment index')
     require(placement == 'story' or manifest['segment_index'] == 0, 'feed segment index must be zero')
     require(kind in ENDPOINTS, 'unsupported media type')
     require(kind == 'video' if routine == 'video' else kind in {'document', 'photos', 'video'}, 'media does not match routine')
     # The deck also ships as a short Reel (owner, November 30th, 2026): Instagram, Facebook and
-    # YouTube feed only. LinkedIn keeps the PDF and TikTok keeps the photo carousel.
-    require(routine != 'carousel' or kind != 'video' or (placement == 'feed' and platform in {'instagram', 'facebook', 'youtube'}),
-            'a deck Reel goes only to the Instagram, Facebook or YouTube feed')
+    # YouTube feed. LinkedIn keeps the PDF and TikTok keeps the photo carousel. The new platforms
+    # (December 1st, 2026) may take the Reel where their image cap would drop slides.
+    require(routine != 'carousel' or kind != 'video' or (placement == 'feed' and platform in {'instagram', 'facebook', 'youtube', *NEW_PLATFORMS}),
+            'a deck Reel goes only to the Instagram, Facebook, YouTube or a new platform feed')
     require(kind != 'document' or (platform == 'linkedin' and placement == 'feed'), 'documents require LinkedIn feed')
     require(kind != 'photos' or platform != 'youtube', 'YouTube cannot publish a photo carousel')
     require(routine != 'carousel' or platform != 'linkedin' or kind == 'document', 'LinkedIn carousel requires released PDF')
@@ -320,7 +544,8 @@ def build(manifest):
         require(file_hash(path) == item['sha256'], 'local media hash mismatch')
     require(isinstance(manifest['title'], str) and manifest['title'].strip(), 'title/caption required')
     options = dict(manifest.get('options', {}))
-    require(options.keys() <= OPTIONS[kind], 'unsupported REST option')
+    allowed = NEW_OPTIONS[platform] | {'first_comment'} if platform in NEW_PLATFORMS else OPTIONS[kind]
+    require(options.keys() <= allowed, 'unsupported REST option')
     require(all(isinstance(v, (str, bool, int)) for v in options.values()), 'options must be scalar values')
 
     # Protect the final outbound multipart payload even if a stale prompt supplies a URL.
@@ -337,6 +562,7 @@ def build(manifest):
         options.pop('first_comment', None)
 
     x_contract(platform, placement, kind, media, manifest['title'], options)
+    new_platform_contract(platform, placement, kind, media, manifest['title'], options, manifest.get('options', {}))
 
     def fixed(key, value):
         require(key not in options or options[key] == value, 'conflicting placement/account option: ' + key)
@@ -457,6 +683,8 @@ def read(route, query, send=transport):
         require(str(query.get('page', '1')).isdigit() and int(query.get('page', '1')) >= 1, 'history page must be positive')
     if route in {'facebook-pin', 'linkedin-pin'}:
         require(query.get('profile_username') == 'default', 'bound profile required')
+    if route == 'pinterest-boards':
+        require(query.get('profile') == NEW_PLATFORM_USER, 'Pinterest boards are read for the Texas profile only')
     if route == 'tiktok-settings':
         require(bool(query.get('profile')), 'TikTok profile required')
     if route == 'media':
@@ -516,9 +744,13 @@ def compact_receipt(info):
                     url = urlsplit(item)
                     host = (url.hostname or '').lower()
                     allowed = ('facebook.com', 'instagram.com', 'linkedin.com', 'tiktok.com', 'youtube.com', 'youtu.be',
-                               'x.com', 'twitter.com')
+                               'x.com', 'twitter.com', 'threads.net', 'threads.com', 'bsky.app',
+                               'pinterest.com', 'pin.it', 't.me', 'discord.com')
                     if (url.scheme == 'https' and not url.username and not url.password and
                             any(host == domain or host.endswith('.' + domain) for domain in allowed)
+                            # A Discord webhook URL carries its secret in the path; keep only message links.
+                            and not ((host == 'discord.com' or host.endswith('.discord.com'))
+                                     and not url.path.startswith('/channels/'))
                             and redact(item) == item):
                         result.setdefault(key, item)
                 elif isinstance(item, (dict, list)):
@@ -532,6 +764,11 @@ def compact_receipt(info):
 
 def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=None):
     manifest, untagged = verify_mentions(manifest, send)
+    manifest, skipped = gate_new_platform(manifest, send)
+    if skipped:
+        # Nothing is claimed or sent, so a later run can post once the account is connected.
+        identity = {k: manifest.get(k) for k in ('repository', 'edition_id', 'user', 'platform', 'placement', 'segment_index')}
+        return {'identity': identity, 'state': 'SKIPPED', 'skip_reason': skipped}
     path, fields, media, identity = build(manifest)
     receipt = Path(receipt_dir) / ('upload-post-' + digest(identity) + '.json')
     fingerprint = digest({'identity': identity, 'media_sha256': [m['sha256'] for m in media],
@@ -593,6 +830,8 @@ def main():
     post.add_argument('--manifest', required=True)
     post.add_argument('--receipt-dir', required=True)
     post.add_argument('--dry-run', action='store_true')
+    connected = sub.add_parser('connected', help='Which of Threads, Bluesky, Pinterest, Telegram and Discord are connected')
+    connected.add_argument('--repository', required=True, choices=BRANDS)
     state = sub.add_parser('state')
     state.add_argument('--repository', required=True, choices=BRANDS)
     state.add_argument('--edition-id')
@@ -605,6 +844,15 @@ def main():
                 store.initialize()
             print(canonical(store.records(args.edition_id)))
             return 0
+        if args.command == 'connected':
+            user = BRANDS[args.repository][0]
+            report = {platform: ('connected' if ok else 'not connected')
+                      for platform, ok in connected_platforms(user, transport).items()}
+            if report['pinterest'] == 'connected':
+                board, name, reason = brand_board(user, transport)
+                report['pinterest_board'] = {'id': board, 'name': name} if board else reason
+            print(canonical({'profile': user, 'platforms': report}))
+            return 0
         if args.command == 'read':
             pairs = [item.split('=', 1) for item in args.query]
             require(all(len(item) == 2 for item in pairs), 'query must be KEY=VALUE')
@@ -614,6 +862,8 @@ def main():
             return 0 if 200 <= status < 300 else 2
         result = upload(json.loads(Path(args.manifest).read_text()), args.receipt_dir, args.dry_run)
         print(canonical(result))
+        if result['state'] == 'SKIPPED':
+            return 4  # 4 = skipped (not connected or no Pinterest board), nothing claimed or sent
         return 0 if result['state'] == 'DRY_RUN' else 3  # 3 = reconciliation required, not publication success
     except (ValueError, OSError, RuntimeError, subprocess.TimeoutExpired) as error:
         print('BLOCKED: ' + str(error), file=sys.stderr)
