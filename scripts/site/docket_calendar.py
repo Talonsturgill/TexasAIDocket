@@ -64,6 +64,11 @@ KIND_LABEL = {
     # party it binds, and it is NOT a door under `DOOR_KINDS`, because a board reporting to the
     # Governor is not somewhere a Texan turns up and speaks.
     "administrative_deadline": "administrative deadline",
+    # ADDED 2026-12-02, the day the record admitted tx-2026-0297, a school board taking up TASB
+    # policy Update 126 on first reading before it voted the update in. `introduced` is in the
+    # schema's vocabulary and had never reached the shipped ledger, so it had no label and would
+    # have reached a reader as the slug. NOT actionable: a first reading is a step already taken.
+    "introduced": "introduced",
 }
 
 # The kinds that are a DOOR rather than a record of something already done. A reader scanning a

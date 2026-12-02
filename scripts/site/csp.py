@@ -101,9 +101,11 @@ CONNECT_HOSTS = (
                                            # its iframe, which is Cloudflare's own guidance
     ASK_ORIGIN,     # the ask box's written lane
     SCAN_ORIGIN,    # the scan gatekeeper, the watch page's feed, and nothing else
+    "https://buttondown.com",   # the email signup's form action, which the audit counts here too
 )
 FORM_HOSTS = (
     "https://formsubmit.co",
+    "https://buttondown.com",   # the email list's signup form, a plain form post in a new tab
 )
 
 

@@ -708,7 +708,10 @@ class NewPlatformTests(unittest.TestCase):
                 self.assertEqual(fields['platform[]'], platform)
                 self.assertEqual(fields['user'], 'default')
                 self.assertEqual(identity['platform'], platform)
-                self.assertNotIn('first_comment', fields)
+                if platform == 'threads':
+                    self.assertEqual(fields['first_comment'], 'More at https://texasaidocket.com/')
+                else:
+                    self.assertNotIn('first_comment', fields)
                 self.assertEqual(path, '/upload' if routine == 'video' else '/upload_photos')
 
     def test_copy_rules_on_every_new_platform(self):
@@ -727,7 +730,9 @@ class NewPlatformTests(unittest.TestCase):
                 for title in bad:
                     with self.assertRaises(ValueError, msg=(platform, title)):
                         rest.build(self.new_manifest(repo, user, routine, platform, title=title))
-                rest.build(self.new_manifest(repo, user, routine, platform, title='Texas AI rules #TexasAI'))
+                # Threads takes its topic through the API and refuses a hashtag in the text.
+                tag = '' if platform == 'threads' else ' #TexasAI'
+                rest.build(self.new_manifest(repo, user, routine, platform, title='Texas AI rules' + tag))
 
     def test_length_limits(self):
         for repo, user, routine in self.routes():
@@ -828,16 +833,35 @@ class NewPlatformTests(unittest.TestCase):
 
     def test_threads_topic_tag_and_bluesky_language(self):
         for repo, user, routine in self.routes():
-            _, fields, _, _ = rest.build(self.new_manifest(repo, user, routine, 'threads', threads_topic_tag='Texas AI',
+            _, fields, _, _ = rest.build(self.new_manifest(repo, user, routine, 'threads', threads_topic_tag='Texas',
                                                            threads_is_made_with_ai=True))
-            self.assertEqual(fields['threads_topic_tag'], 'Texas AI')
-            for tag in ('', 'a.b', 'A&B', 'x' * 51, '#tag'):
+            self.assertEqual(fields['threads_topic_tag'], 'Texas')
+            _, fields, _, _ = rest.build(self.new_manifest(repo, user, routine, 'threads'))
+            self.assertEqual(fields['threads_topic_tag'], 'Texas')
+            for tag in ('', 'a.b', 'A&B', 'x' * 51, '#tag', 'Texas AI', 'Other Brand'):
                 with self.assertRaises(ValueError, msg=tag):
                     rest.build(self.new_manifest(repo, user, routine, 'threads', threads_topic_tag=tag))
             _, fields, _, _ = rest.build(self.new_manifest(repo, user, routine, 'bluesky'))
             self.assertEqual(fields['bluesky_langs'], 'en')
             with self.assertRaises(ValueError):
                 rest.build(self.new_manifest(repo, user, routine, 'bluesky', bluesky_langs='english please'))
+
+    def test_threads_site_link_rides_in_the_reply(self):
+        for repo, user, routine in self.routes():
+            _, fields, _, _ = rest.build(self.new_manifest(repo, user, routine, 'threads'))
+            self.assertEqual(fields['first_comment'], rest.THREADS_REPLY)
+            self.assertNotIn('http', fields['title'])
+            good = 'The full record for this vote https://texasaidocket.com/decisions/'
+            _, fields, _, _ = rest.build(self.new_manifest(repo, user, routine, 'threads', first_comment=good))
+            self.assertEqual(fields['first_comment'], good)
+            for reply in ('More at https://example.com/', 'No link here',
+                          'Two https://texasaidocket.com/ https://texasaidocket.com/a/',
+                          'Read it: https://texasaidocket.com/', 'A new pattern https://texasaidocket.com/',
+                          'Follow #TexasAI https://texasaidocket.com/', 'x' * 401 + ' https://texasaidocket.com/'):
+                with self.assertRaises(ValueError, msg=reply):
+                    rest.build(self.new_manifest(repo, user, routine, 'threads', first_comment=reply))
+            with self.assertRaises(ValueError):
+                rest.build(self.new_manifest(repo, user, routine, 'threads', title='Texas put AI on the agenda #TexasAI'))
 
     def test_no_story_or_document(self):
         for repo, user, routine in self.routes():

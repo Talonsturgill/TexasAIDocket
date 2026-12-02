@@ -28,3 +28,20 @@
 .voice-status { position:absolute; width:1px; height:1px; padding:0; margin:-1px;
   overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
 @media (prefers-reduced-motion:reduce) { .voice-input-button { transition:none; } }
+/* The email signup sits above the footer links on every page. It rides in the field sheet that
+   every page already loads, because site.css has no room left inside its one round trip budget.
+   Same input as the record finder, same button as every other call to action, 44 pixel rows. */
+.signup { display:grid; gap:.5rem; margin:0 0 1.4rem; max-width:34rem; }
+.signup-head { font-family:var(--mono); font-size:var(--s-2); letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-bright); }
+.signup-row { display:flex; gap:.6rem; flex-wrap:wrap; }
+.signup input { flex:1 1 14rem; width:100%; min-width:0; min-height:44px; padding:.55rem .7rem;
+  font:400 var(--s0)/1.4 var(--body); color:var(--ink-bright); caret-color:var(--accent);
+  background:var(--panel); border:var(--hair) solid var(--rule-strong); border-radius:.35rem; }
+.signup input:focus { outline:none; border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent); }
+.signup button { cursor:pointer; border:0; min-height:44px; }
+/* Dictation wraps the field in a span, which then becomes the row's flex item. */
+.signup-row > .voice-field { flex:1 1 14rem; }
+.signup-note { margin:0; font-size:var(--s-2); color:var(--ink-mute); }
+.signuppage .signup { margin:1.6rem 0 0; }

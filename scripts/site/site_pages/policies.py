@@ -14,6 +14,9 @@ def privacy_page(today: str) -> str:
   <p>FormSubmit processes submissions and keeps a temporary submission archive under its own policy. Delivered messages also remain in the desk's Google-hosted inbox.</p>
   <p>See <a href="https://formsubmit.co/privacy.pdf">FormSubmit's privacy policy</a> and <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
   <p>Ask feedback uses the same route. A reader can choose whether to attach the last question and answer before submitting feedback.</p>
+  <h2 id="email">The email list</h2>
+  <p>The signup form sends the email address entered to Buttondown, which hosts the list. Buttondown emails a link to confirm before anything else arrives.</p>
+  <p>Every email carries an unsubscribe link. See <a href="https://buttondown.com/legal/privacy">Buttondown's privacy policy</a>.</p>
   <h2 id="scanner">Scanner requests</h2>
   <p>Scanner receives the website and any optional details submitted with a request. It also records connection information for abuse prevention.</p>
   <p>Cloudflare stores request details and progress. An automated research process reads public business information to prepare the report.</p>
@@ -38,7 +41,7 @@ def privacy_page(today: str) -> str:
   <p>Describe the request and give an email address for the response. Avoid including sensitive documents in the initial message.</p>
 </div>
 """
-    return page(title=f"Privacy · {SITE_NAME}", desc="How Texas AI Docket handles contact messages, Scanner requests and Ask questions, including retention and requests for deletion.", body=body, depth=1, active=None, today=today, canonical="privacy/")
+    return page(title=f"Privacy · {SITE_NAME}", desc="How Texas AI Docket handles contact messages, the email list, Scanner requests and Ask questions, including retention and requests for deletion.", body=body, depth=1, active=None, today=today, canonical="privacy/")
 
 
 def services_thanks_page(today: str) -> str:
@@ -48,3 +51,19 @@ def services_thanks_page(today: str) -> str:
 <div class="prose"><p>The desk replies to the email address supplied with the message.</p>
 <p><a href="../">Return to Services</a> or <a href="../../record/">explore the Docket</a>.</p></div>''',
                 depth=2, active="services/", today=today, canonical="services/thanks/")
+
+
+def subscribe_page(today: str) -> str:
+    body = f"""
+<div class="signuppage">
+<h1>Texas AI Docket by email</h1>
+<div class="prose">
+  <p>How Texas government, schools and business are putting AI to work, from the public record.</p>
+  <p>Enter an email address and confirm from the email that arrives. Unsubscribe any time from any email.</p>
+</div>
+{subscribe_form("page")}
+</div>
+"""
+    return page(title=f"Email list · {SITE_NAME}",
+                desc="Get Texas AI Docket by email. New Texas AI stories from the public record, with an unsubscribe link in every email.",
+                body=body, depth=1, active=None, today=today, canonical="subscribe/")

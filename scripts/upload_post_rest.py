@@ -286,6 +286,38 @@ def public_copy_problems(label, text, limit):
     return problems
 
 
+# Threads, tuned for Threads (owner, December 1st, 2026). Sources read December 1st, 2026:
+# Meta's Threads API docs (one topic tag per post, sent as its own field; an in-text hashtag is
+# the "not preferred" way and only the first one counts), Meta's March 2025 note that posts with
+# a topic "generally receive more views", and Buffer's 2025 Threads data (link posts have the
+# lowest median engagement). So every Texas post carries the Texas topic tag through the API, no
+# hashtag in the text and no link in the post, and the site link goes in a reply under it.
+THREADS_TOPIC_TAG = 'Texas'
+THREADS_REPLY = 'Every Texas AI decision, sourced and searchable https://texasaidocket.com/'
+THREADS_REPLY_LINK = re.compile(r'https://(?:www\.)?texasaidocket\.com(?:/[^\s]*)?')
+
+
+def threads_native(options, reply, title):
+    """Set the brand topic tag and the site-link reply; return copy problems."""
+    tag = options.setdefault('threads_topic_tag', THREADS_TOPIC_TAG)
+    require(tag == THREADS_TOPIC_TAG, 'the Threads topic tag is always ' + THREADS_TOPIC_TAG)
+    problems = []
+    if isinstance(title, str) and re.search(r'(?<!\w)#\w+', title):
+        problems.append('Threads post carries a hashtag (the topic tag goes through the API)')
+    reply = THREADS_REPLY if reply is None else reply
+    require(isinstance(reply, str), 'the Threads reply must be text')
+    words = reply.split()
+    links = [word for word in words if X_ANY_URL.search(word)]
+    require(len(links) == 1 and THREADS_REPLY_LINK.fullmatch(links[0]) is not None,
+            'the Threads reply carries exactly one link, to https://texasaidocket.com/')
+    text = ' '.join(word for word in words if word not in links)
+    problems += public_copy_problems('Threads reply', text, 400)
+    if re.search(r'(?<!\w)#\w+', text):
+        problems.append('Threads reply carries a hashtag')
+    options['first_comment'] = reply
+    return problems
+
+
 def new_platform_contract(platform, placement, kind, media, title, options, raw_options):
     """Validate a Threads, Bluesky, Pinterest, Telegram or Discord post in place.
 
@@ -299,10 +331,13 @@ def new_platform_contract(platform, placement, kind, media, title, options, raw_
     limits = NEW_LIMITS[platform]
     require(placement == 'feed', name + ' has no Story placement')
     require(kind in {'photos', 'video'}, name + ' takes photos or one video, not a document')
-    # No reply or first comment on the new platforms: the routine's comment carries the site link.
-    options.pop('first_comment', None)
+    # No reply on Bluesky, Pinterest, Telegram or Discord. Threads keeps a link-free post and
+    # carries the site link in its own reply (threads_native below).
+    reply = options.pop('first_comment', None)
     require(options.keys() <= NEW_OPTIONS[platform], 'unsupported ' + name + ' option')
     problems = public_copy_problems(name + (' title' if platform == 'pinterest' else ' post'), title, limits['text'])
+    if platform == 'threads':
+        problems += threads_native(options, reply, title)
     for key, limit in NEW_TEXT_OPTIONS.items():
         if key in options:
             problems += public_copy_problems(name + ' ' + key, raw_options.get(key), limit)

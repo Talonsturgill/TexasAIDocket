@@ -273,15 +273,29 @@ rules below, so rewrite and re-run the dry run rather than forcing it. Rules for
   no colon (write a time as "8 a.m.", never "8:00"), never the word "pattern", and never the "it's
   not X, it's Y" construction. They apply to alt text and the Pinterest description too.
 - Every fact must already be in the released edition. Same sourcing bar as the caption.
-- Send no `first_comment`. The helper drops it on these five.
+- Send no `first_comment` on Bluesky, Pinterest, Telegram or Discord. The helper drops it there.
+  Threads is the one exception, below.
 - Pass each platform's post as the manifest `title`.
 
 Per platform (limits are the helper's, counted in characters):
-- **Threads**, at most 500 (aim for 200 to 400). Conversational and direct: the hook line, two or
-  three short lines with the detail a reader would repeat, and an optional short brand line.
-  Optional `threads_topic_tag` (one topic, 1 to 50 characters, no period, ampersand or hash), for
-  example `Texas AI`. Optional `threads_alt_text` (at most 1,000). Set `threads_is_made_with_ai` to
-  `true` only where the other platforms already disclose AI-generated media for this edition.
+- **Threads** (tuned for Threads, December 1st, 2026), at most 500, aim for 150 to 350. Shorter
+  posts draw the most engagement per view on Threads, and a post over 500 splits into a reply
+  chain, so stay well under. Write it the way a sharp Texas reporter talks on Threads, plain and
+  conversational, never a press release. The first line is the news itself (who, where, the
+  number). The first line must make sense alone, because the carousel shows under it, and you may point
+  to the slides ("swipe for the full record"). Then one or two short lines with the detail a reader would repeat to a friend.
+  Lead with what the decision does for Texans, businesses or agencies, not with parties or
+  politicians, because Threads holds back political content from people who do not follow the
+  account. You may end on one short, specific question to Texans about the decision, because
+  replies are the strongest ranking signal on Threads, but never open with a question and never
+  ask "thoughts?". No hashtag in the text: the helper sends the topic tag `Texas` through the API
+  (Meta's preferred way, one tag per post) and refuses a hashtag in the post. Do not send
+  `threads_topic_tag` unless it is exactly `Texas`. No link in the post. Threads gets a reply under
+  the post with the site link: send `first_comment` as one plain line with exactly one
+  https://texasaidocket.com/ link (the page for this edition where one exists), under 400
+  characters without the link. If you send none, the helper uses its default reply to the home
+  page. Optional `threads_alt_text` (at most 1,000). Set `threads_is_made_with_ai` to `true` only
+  where the other platforms already disclose AI-generated media for this edition.
 - **Bluesky**, at most 300 (aim for 180 to 280). Newsroom plain: the hook and one detail, nothing
   else. Set `bluesky_alt_text` (at most 2,000) describing what the media shows. Language defaults to
   English.
@@ -316,7 +330,7 @@ Never drop slides to fit a platform's image cap.
 
 Manifest example (shape only): `"platform": "threads", "placement": "feed", "segment_index": 0,
 "media_type": "photos", "media": [all slides in order], "title": "<Threads post>",
-"options": {"threads_topic_tag": "Texas AI"}`, or for Pinterest `"media_type": "video",
+"options": {"first_comment": "<one line> https://texasaidocket.com/<page>"}`, or for Pinterest `"media_type": "video",
 "media": [the deck Reel], "title": "<pin title>", "options": {"pinterest_description": "<...>"}`.
 
 **Evidence.** Poll the original request like any other platform and record each post ID and its

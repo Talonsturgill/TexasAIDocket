@@ -1,4 +1,9 @@
 {
+ "_spec": {
+  "version": 1,
+  "writer": "scripts/bills/tlo_text.py",
+  "note": "One AI bill's latest text as the Legislature published it. text is the bill as read, sha256 is of that text, and summaries.py writes from it."
+ },
  "slug": "hb-914",
  "number": "HB 914",
  "version": "I",
