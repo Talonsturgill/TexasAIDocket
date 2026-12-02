@@ -479,7 +479,25 @@ await tp.waitForTimeout(400);
 const bb = await (await tp.$("svg.txmap")).boundingBox();
 const cdp = await touch.newCDPSession(tp);
 const named = new Set();
-const y = bb.y + bb.height * 0.5;
+// THE ROW CROSSES A COUNTY WITH NOTHING FILED. It used to be the map's middle row, which
+// stopped crossing one once the docket filed the counties along it, and the check below that
+// wants both kinds of readout failed on a map that was working. So the row is put through the
+// centre of a county with no link, and the drag still runs across most of the state.
+const unfiled = await tp.$$eval("svg.txmap path.c", (ps) => {
+  const box = document.querySelector("svg.txmap").getBoundingClientRect();
+  for (const p of ps) {
+    if (p.closest("a")) continue;
+    const b = p.getBoundingClientRect();
+    if (b.width < 4 || b.height < 4) continue;
+    const x = b.x + b.width / 2, y = b.y + b.height / 2;
+    const fx = (x - box.left) / box.width, fy = (y - box.top) / box.height;
+    if (fx < 0.3 || fx > 0.8 || fy < 0.25 || fy > 0.75) continue;
+    const hit = document.elementFromPoint(x, y);
+    if (hit && hit.closest("path.c") === p) return fy;
+  }
+  return null;
+});
+const y = bb.y + bb.height * (unfiled === null ? 0.5 : unfiled);
 await cdp.send("Input.dispatchTouchEvent",
                { type: "touchStart", touchPoints: [{ x: bb.x + bb.width * 0.25, y }] });
 for (let f = 0.25; f <= 0.85; f += 0.025) {

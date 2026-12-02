@@ -236,11 +236,25 @@ ok('the reset control puts the whole state back',
 ok('...and hides itself again', await page.$eval('#mapreset', (b) => b.hidden));
 
 // ---- THE ONE FINGER PICKER STILL WORKS, which is the thing the gesture layer could break.
-const box = await page.$eval('svg.txmap', (s) => {
-  const r = s.getBoundingClientRect();
-  return {x: r.x, y: r.y, w: r.width, h: r.height};
+// THE TAP LANDS ON A COUNTY THAT IS NOT A LINK. It used to land on the middle of the drawing,
+// which was safe while the middle of Texas had nothing on the record. Once that county was
+// filed, a tap there did what a tap is meant to do and opened its page, and the readout this
+// asks about was on the page the test had just left. Lit or not, the readout names the county,
+// so the check is the same and the tap no longer depends on which counties have been filed.
+const pick = await page.$$eval('svg.txmap path.c', (ps) => {
+  for (const p of ps) {
+    if (p.closest('a')) continue;
+    const b = p.getBoundingClientRect();
+    if (b.width < 6 || b.height < 6) continue;
+    const x = b.x + b.width / 2, y = b.y + b.height / 2;
+    if (x < 2 || y < 2 || x > innerWidth - 2 || y > innerHeight - 2) continue;
+    const hit = document.elementFromPoint(x, y);
+    if (hit && hit.closest('path.c') === p) return {x, y};
+  }
+  return null;
 });
-await page.touchscreen.tap(box.x + box.w / 2, box.y + box.h / 2);
+ok('there is an unlinked county in view to tap', pick !== null);
+await page.touchscreen.tap(pick.x, pick.y);
 await page.waitForTimeout(120);
 const read = await page.$eval('#mapread', (el) => el.textContent.trim());
 ok('one finger still names the county under it', /County/.test(read), `readout: "${read}"`);
