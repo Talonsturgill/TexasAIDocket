@@ -597,6 +597,8 @@ def verify_mentions(manifest, send):
 # with 0 link taps and the newsletter had 1 subscriber. An Upload-Post account rule on the Texas
 # Instagram DMs the newsletter signup to anyone who comments BILLS. Two set days a week, and never
 # every post, the deck's Instagram caption ends with one useful ask that names what the reader gets.
+# The list is the daily story email (scripts/newsletter/story_email.py), so the ask promises that
+# email and never a bill-only alert service that does not exist.
 # The owner's worry was that it could feel gimmicky, so it is one line on two days, tied to the bills.
 BILLS_REPOSITORY = 'Talonsturgill/TexasAIDocket'
 BILLS_WEEKDAYS = {1, 3}  # Tuesday and Thursday in Central time (Monday is 0)
@@ -614,8 +616,9 @@ def bills_ask(day):
     if day.weekday() not in BILLS_WEEKDAYS:
         return None
     if (day.year, day.month, day.day) < BILLS_SESSION_OPENS:
-        return "Comment BILLS and we'll DM you free alerts on Texas AI bills before the Legislature opens January 12."
-    return "Comment BILLS and we'll DM you free alerts when Texas AI bills move."
+        return ("Comment BILLS and we'll DM you a link to our free daily Texas AI email, "
+                "with the bills to watch before the Legislature opens January 12.")
+    return "Comment BILLS and we'll DM you a link to our free daily Texas AI email, bills included."
 
 
 def with_bills_ask(repo, platform, placement, title, day=None):

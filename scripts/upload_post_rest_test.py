@@ -70,7 +70,7 @@ class RestTests(unittest.TestCase):
                 self.assertEqual(rest.public_copy_problems('ask', fields['title'], 2200), [])
         with patch.object(rest, 'central_today', return_value=date(2027, 1, 14)):
             _, fields, _, _ = rest.build(manifest('instagram', 'photos', repo='TexasAIDocket'))
-            self.assertTrue(fields['title'].endswith('when Texas AI bills move.'))
+            self.assertTrue(fields['title'].endswith('daily Texas AI email, bills included.'))
 
     def test_bills_ask_never_on_other_placements_brands_or_twice(self):
         with patch.object(rest, 'central_today', return_value=date(2026, 12, 8)):

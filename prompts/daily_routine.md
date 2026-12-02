@@ -106,7 +106,7 @@ as blocked. Every public caption except the YouTube title ends with one link-fre
 its own, such as "Follow for a new Texas AI story every day." It obeys the copy rules and adds no
 claim. COMMENT BILLS (owner, December 2nd, 2026): on Tuesdays and Thursdays, Central time, the
 helper itself adds one last line to the Instagram feed caption asking readers to comment BILLS for
-free Texas AI bill alerts, and an Upload-Post account rule DMs each of them the newsletter signup.
+the free daily email, and an Upload-Post account rule DMs each of them the newsletter signup.
 Write the caption as on any other day and never add a BILLS line, a comment-for-a-link ask or a DM
 promise yourself, on any platform or any other day. Convert WebP to supported JPEG/PNG if needed,
 checking identical dimensions, full content and legibility; do not change the released artwork.
