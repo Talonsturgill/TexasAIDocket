@@ -504,10 +504,40 @@ await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }
 await tp.waitForTimeout(700);
 check("a thumb dragged across the map names the counties it crosses",
       named.size >= 6, `${named.size} named`);
+// WHAT A COUNTY HOLDS IS DATA, so the line this drag crosses can't be required to hold an empty
+// county. It did until Dec 2nd, 2026, when every county the line crossed held a record and this
+// went red on main with the map code unchanged. Every county it names must carry
+// one of the two readouts, at least one must count its decisions, and the empty readout is
+// proved on an empty county found on the map rather than on whichever ones the line happens to cross.
+const READOUT = /^.+ County\. (?:\d+ decisions? on the record\. Lift to open\.|Nothing on the record yet\.)$/;
+const empty = await tp.evaluate(() => {
+  for (const p of document.querySelectorAll("svg.txmap path.c:not([data-n])")) {
+    const r = p.getBoundingClientRect();
+    for (const [fx, fy] of [[0.5, 0.5], [0.4, 0.5], [0.6, 0.5], [0.5, 0.4], [0.5, 0.6]]) {
+      const x = r.left + r.width * fx, y = r.top + r.height * fy;
+      const el = document.elementFromPoint(x, y);
+      if (el && el.closest && el.closest("path.c") === p) return { x, y };
+    }
+  }
+  return null;
+});
+let emptyRead = "no empty county on the map";
+if (empty) {
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [empty] });
+  await tp.waitForTimeout(60);
+  emptyRead = await tp.evaluate(() => document.getElementById("mapread").textContent.trim());
+  // Ended as a drag, never a tap, so this read opens no page and the release check below
+  // still measures the drag above.
+  await cdp.send("Input.dispatchTouchEvent",
+                 { type: "touchMove", touchPoints: [{ x: empty.x + 20, y: empty.y }] });
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await tp.waitForTimeout(700);
+}
 check("...and says what each one holds",
+      [...named].every((t) => READOUT.test(t)) &&
       [...named].some((t) => /\d+ decisions? on the record/.test(t)) &&
-      [...named].some((t) => /Nothing on the record/.test(t)),
-      [...named].slice(0, 2).join(" | "));
+      (!empty || /Nothing on the record yet\.$/.test(emptyRead)),
+      [...named].slice(0, 2).join(" | ") + " | " + emptyRead);
 check("...and releasing the drag does not navigate", tp.url() === urlBeforeRelease, tp.url());
 
 const lit = await tp.$("svg.txmap a.cl");
