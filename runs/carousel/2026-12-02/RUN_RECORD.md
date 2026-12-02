@@ -78,8 +78,8 @@ Gate repairs made during the art: frame 2 loaded geodata with `fetch()` at rende
 | claims         | PASS   | 50 verified claim(s) |
 | render         | PASS   | 9 slide(s) |
 | qa             | WARN   | 0 fail(s), 4 warn(s) |
-| aggregates     | STALE  | aggregate_report.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
-| assembly       | STALE  | final/assemble_report.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
+| aggregates     | PASS   | 4 declaration(s), 4 numeric phrase(s) in the render, all re-derived |
+| assembly       | PASS   | 9 slide(s), 23.41 MB, vector |
 | score          | STALE  | score.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
 | labels         | PASS   | 78 claim id(s) checked, every label beside one traces to the shape its claim proves |
 | quantifiers    | PASS   | 72 published string(s) read from one list, every universal names its set |
