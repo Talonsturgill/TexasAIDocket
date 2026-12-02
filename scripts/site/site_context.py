@@ -150,7 +150,7 @@ NAV = [("", "Home"), ("record/", "Docket"), ("datacenters/", "Data centers"),
 # with nothing on the site linking to it. It was in the sitemap and reachable by URL, which is
 # exactly enough to look fine and to be unread. `link_check.py` is what found it.
 FOOTNAV = NAV[1:] + [("about/", "About"), ("topic/", "Beats"), ("place/", "Places"), ("sources/", "Sources"),
-                     ("agency-ai/", "Agency AI"), ("questions/", "Questions"), ("scan/", "Scan"), ("privacy/", "Privacy")]
+                     ("agency-ai/", "Agency AI"), ("questions/", "Questions"), ("scan/", "Scan"), ("subscribe/", "Email list"), ("privacy/", "Privacy")]
 
 
 def _bills_published() -> bool:
@@ -165,6 +165,25 @@ def _bills_published() -> bool:
 
 if _bills_published():
     FOOTNAV.insert(len(NAV) - 1, ("bills/", "AI bills"))
+
+# THE EMAIL LIST. Reels and posts reach thousands of people a month and almost none of them
+# follow, so the one durable way back to a reader is their inbox. The form is a plain POST to
+# Buttondown's embed endpoint in a new tab, the embed route Buttondown documents, so it needs no script,
+# no key and nothing on this site that could break. Buttondown sends the confirm email itself.
+NEWSLETTER_ACTION = "https://buttondown.com/api/emails/embed-subscribe/TexasAIDocket"
+
+
+def subscribe_form(slot: str = "foot") -> str:
+    """One email field and one button. `slot` keeps ids unique when a page holds two forms."""
+    return (f'<form class="signup" action="{NEWSLETTER_ACTION}" method="post" target="_blank">\n'
+            f'  <label class="signup-head" for="signup-{slot}">Get Texas AI Docket by email</label>\n'
+            f'  <div class="signup-row"><input type="email" name="email" id="signup-{slot}" required '
+            f'placeholder="Your email" autocomplete="email" inputmode="email" spellcheck="false">'
+            f'<button class="cta solid" type="submit">Subscribe</button></div>\n'
+            f'  <p class="signup-note">New Texas AI stories from the public record. Confirm from the '
+            f'email that arrives, and unsubscribe any time.</p>\n'
+            f'</form>')
+
 
 # WHERE THIS RECORD IS, ELSEWHERE ON THE WEB.
 #
@@ -799,6 +818,7 @@ def page(*, title: str, desc: str, body: str, depth: int, active: str,
   <div class="wrap block">
     {star("colophon")}
     <div>
+      {subscribe_form()}
       <ul class="footnav" data-prose="data">{footnav}</ul>
       <ul class="socials" data-prose="data">{socials(depth)}</ul>
       <p class="colophon-line" data-prose="data">{colophon}</p>
