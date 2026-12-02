@@ -676,7 +676,8 @@ def _sheet_version(name: str) -> str:
         body = Path(__file__).with_name("document_demo.css").read_text(encoding="utf-8")
         return hashlib.sha256(body.encode("utf-8")).hexdigest()[:10]
     body = {"home.css": theme.home_css, "record.css": theme.record_css,
-            "facility.css": theme.facility_css, "finishing.css": theme.finishing_css}[name]()
+            "facility.css": theme.facility_css, "finishing.css": theme.finishing_css,
+            "bills.css": theme.bills_css}[name]()
     return hashlib.sha256(body.encode("utf-8")).hexdigest()[:10]
 
 

@@ -189,6 +189,7 @@ def build(out: Path, today: str) -> dict:
     w("finishing.css", theme.finishing_css())
     w("record.css", theme.record_css())
     w("facility.css", theme.facility_css())
+    w("bills.css", theme.bills_css())
 
     # THE DATA CENTER PLATE IS DECORATIVE AND DECLARED AS SUCH IN THE MARKUP. It is committed
     # under assets rather than generated during a build because the selected image is an art
