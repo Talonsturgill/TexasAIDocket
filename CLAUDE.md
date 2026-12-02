@@ -550,6 +550,25 @@ physical system on a scale of days. They are siblings, not parent and child. The
   one in `ownership.yaml` rather than covered by a glob. The collectors, the model config and the
   ledgers are off limits to it. That check never blocks a run and a bad run never stops the check.
 
+## Agency AI stories (hard rules, owner, December 2nd, 2026)
+
+A new find in the agency AI register becomes one original story, posted on every connected Texas
+account and published under `/agency-ai/stories/`, by its own routine
+(`prompts/agency_story_routine.md`), fully autonomously. The owner: *"if something comes through
+and it's new, then just do a story on it and post it everywhere."* These do not bend:
+
+- Only rows `agencyai.yml` re-read clean at their own source URL that morning are written, and
+  only from the fact sheet `scripts/agencyai/stories.py pick` prints. The routine's container
+  can't reach `.texas.gov`, which is why the re-read runs on Actions.
+- `stories.py check` is the gate: register-computed figures only, never "paid" or "spent" (the
+  register holds what vendors reported to DIR), house style, each platform's copy rules and a
+  render of the page. The routine never edits the checker. `scripts/agencyai/**` stays a
+  maintainer's.
+- At most two stories a day, and never two on one row. `ledger/agencystory/stories.json` and the
+  social state branch (edition id `agency-story-<row id>`) both guard it.
+- X keeps room for the daily edition: the routine posts to X only when fewer than eight X posts
+  went out in the last 24 hours.
+
 ## Sibling repos
 
 | Repo | Owns |
@@ -1013,7 +1032,8 @@ once" for a big file. `out/<run>/tmp/` takes big files.
 ## Layout
 
 - `prompts/` — `daily_routine.md` is the single source of truth for the one daily routine, which
-  maintains the record and then ships the deck. `ROUTINE_PROMPT.txt` is the thin pointer pasted
+  maintains the record and then ships the deck. `agency_story_routine.md` is the agency AI story
+  routine's. `ROUTINE_PROMPT.txt` is the thin pointer pasted
   into the routines UI, which says only "read that file from main and execute it", deliberately,
   so the real instructions stay versioned and reviewable rather than living in a settings box
   nobody diffs.
