@@ -252,8 +252,16 @@ class RestTests(unittest.TestCase):
         _, fields, _, _ = rest.build(m)
         self.assertEqual(fields['privacyStatus'], 'public')
 
+    def test_deck_reel_goes_to_tiktok_as_a_public_video(self):
+        # TikTok photo decks held viewers a median 2.9 s against 13 s for its videos (Nov 13 to Dec 1)
+        path, fields, _, _ = rest.build(manifest('tiktok', 'video', repo='TexasAIDocket'))
+        self.assertEqual(path, '/upload')
+        self.assertEqual(fields['post_mode'], 'DIRECT_POST')
+        self.assertEqual(fields['privacy_level'], 'PUBLIC_TO_EVERYONE')
+        with self.assertRaises(ValueError): rest.build(manifest('tiktok', 'video', placement='story', repo='TexasAIDocket'))
+
     def test_deck_reel_refused_elsewhere(self):
-        for platform in ('linkedin', 'tiktok'):
+        for platform in ('linkedin',):
             with self.assertRaises(ValueError): rest.build(manifest(platform, 'video', repo='TexasAIDocket'))
         with self.assertRaises(ValueError): rest.build(manifest('instagram', 'video', placement='story', repo='TexasAIDocket'))
 

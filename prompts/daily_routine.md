@@ -69,11 +69,11 @@ Do not revive older backlog editions as part of a daily run. Re-firing an alread
 edition means reconcile its social status, not render or publish another copy.
 
 Use REST `POST /api/upload_document` for the released LinkedIn PDF with its document title and post copy.
-Use REST `POST /api/upload_photos` for the same ordered final slides on TikTok, where the connected
-account supports that format.
+TikTok gets the deck Reel below as a video (December 2nd, 2026). Use REST `POST /api/upload_photos`
+for the same ordered final slides on TikTok only when the Reel fails to render.
 
-THE DECK REEL (owner, November 30th, 2026; rebuilt December 2nd, 2026). Instagram, Facebook and
-YouTube receive the deck as a vertical video, not as photos. Thirty days of analytics read on
+THE DECK REEL (owner, November 30th, 2026; rebuilt December 2nd, 2026). Instagram, Facebook,
+YouTube and TikTok receive the deck as a vertical video, not as photos. Thirty days of analytics read on
 November 30th: image decks reached 0 to 10 people each on Instagram and Facebook, while Reels from
 the same accounts reached about 1,200. On December 2nd the owner called the first version bad: no
 music anyone could hear, and text going by too fast to read. So the Reel now sets each slide's own
@@ -98,11 +98,22 @@ The body copy is not in the Reel: it stays in the carousel and in the caption. I
 record which mode its JSON line reports. Probe the file and look at one frame from each slide and
 the end card before upload: every headline whole and inside the frame, no slide's words doubled.
 Publish it with REST `POST /api/upload` as `media_type` `video`: Instagram as a Reel,
-Facebook as a Reel on the bound Page (the helper sets `facebook_media_type=REELS` for a deck), and
-YouTube as a Short with a plain, searchable title of about 60 characters, no colon, and the caption
-as `youtube_description`. LinkedIn keeps the PDF and TikTok keeps the photo carousel. If the Reel
-fails to render, post the photo carousel to Instagram and Facebook as before and report the Reel
-as blocked. Every public caption except the YouTube title ends with one link-free follow line on
+Facebook as a Reel on the bound Page (the helper sets `facebook_media_type=REELS` for a deck),
+TikTok as a public video with the caption as `title`, and YouTube as a Short with the caption as
+`youtube_description`. LinkedIn keeps the PDF. Why TikTok moved (December 2nd, 2026): from
+November 13th to December 1st its photo decks held viewers a median 2.9 s against 13 s for its
+videos, and no photo deck passed 115 views. If the Reel fails to render, post the photo carousel to
+Instagram, Facebook and TikTok as before and report the Reel as blocked.
+
+The YouTube Short title (December 2nd, 2026) is a short scene line of 25 to 45 characters that
+names the person, place or thing on screen and holds a tension or a question, never an agency
+headline. Read on December 2nd: the four Shorts over 1,000 views were titled "Who tightens the drill
+pipe now", "The model said June, the farmer said July", "The call comes first" and "The camera sees
+the curb", while "TSMC asks College Station ISD to limit its school tax" and "Who answers the
+non-emergency line in Bryan" sat near 120. Keep the searchable names (the city, the agency, the
+company) in `youtube_description`, not in a long title. No colon, no first person.
+
+Every public caption except the YouTube title ends with one link-free follow line on
 its own, such as "Follow for a new Texas AI story every day." It obeys the copy rules and adds no
 claim. Convert WebP to supported JPEG/PNG if needed,
 checking identical dimensions, full content and legibility; do not change the released artwork.
