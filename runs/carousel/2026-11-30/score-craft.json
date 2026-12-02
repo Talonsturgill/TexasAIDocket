@@ -1,0 +1,73 @@
+{
+ "lens": "craft",
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.5,
+   "why": "Six of the nine frames are strong, purpose-built pictures. Slide 3 is a TXBENCH relief that fills the lower two thirds. Violet serpentines run on two axes, ember meanders sit at two orientations and every ribbon casts onto the peach elastomer. Exactly three gold leads leave the bottom edge. Slide 6 has two cerulean racks with 28 proud chips and 5 frosted seats. I counted both off the render and they match figures.json single_wrong_per100=28 and acc_all_wrong_ceiling=5. The chips cast violet shadows and the labels are accent pills. Slide 7's shim stack fills about 55 percent of the frame height. It has lit edges, the heated plate is the only ember object and two strays lie in the foreground. Slide 8's strip is draped over two steel rods with a pegboard behind it and a clamp running off the top edge. Slide 1 holds the translucent patch in tweezers with the two serpentine planes clearly separated by colour. What holds the score down: Slide 9's back wall is still a flat cobalt plane behind the type. There is no sky, horizon or glass, so the window reads as a wall, as art_preflight.json's own reviewer says. The clip handles are faceted blocks and a large cast shadow sits on an empty bench. Slide 5 says objects at true relative scale, but the sponge is nearly as long as the pen and the eraser is oversized. The earbud reads as an eyeball. The patch sits at the right edge under the finger rather than at the centre of a ring, and the objects are scattered rather than composed. Slide 4's blued plate is a flat saturated blue slab across about 40 percent of the frame. It has no visible tool marks or anodising, so the lower half of the frame is a dead zone. Slide 1's lower tweezer tine is blown out to a flat white slab and its contact pads have washed out to cream (preflight confirms both). Per frame, the type sits in quiet the composition made, with no plates."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 8.0,
+   "why": "The spine holds on the contact sheet. Every frame shares the cobalt to violet wonder palette, peach elastomer and gold leads, the same serif hook and mono kicker, and the same counter and site line. The motif evolves as the storyboard promised: the patch whole (1), its field in plan (3), in section (4), on the tray (5), the worn strip (8) and clipped on the bench (9). Camera and world change frame to frame, which a bespoke deck asks for, and the story runs in order. There are two small faults. The accent is declared as heat only, but slide 8's strip gutters and slide 5's sponge pits sit close to the ember hue. Slide 2's saturated teal bench is a hue that appears nowhere else in the deck."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 8.0,
+   "why": "Every slide numeral traces to a claim or figure. 95% is c12 and acc_all_floor. 72% is c13. 98, 100 and 2 are c14, plates_right, plates_total and plates_wrong. 50,000 is c9. The drawn counts match figures.json: 28 proud and 5 frosted chips on slide 6, three leads on slides 3 and 9, and eight test items on slide 5. Hedges are kept ('more than', 'approximately'), and slide 6 draws no difference between the racks. Slide 1 says 'drawn to illustrate'. All 17 claims rest on one university release. The paper itself was refused (science.org returned 403), so the deck leans on the press office where a filing exists. The rejection is recorded honestly. I could not locate a render QA report at out/2026-11-30/final/report.json, so I can't confirm the machine-QA result from the files I was given."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 7.0,
+   "why": "What happened, who did it and where are clear: Rice and Sungkyunkwan, Raudel Avila as a named corresponding author, Houston on slide 1's kicker. The mechanism is explained in two steps across slides 3 and 4. The stake stays general. Slide 9 has only 'could help robots, prosthetics and wearables'. It gives a Texan no concrete next thing, such as a Texas use, a lab or a timeline, and that is the nature of a lab release."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "The cover earns the swipe with its strong macro, and slide 2 pays at once with the problem of one cord and three causes. The deck turns at slides 3 and 4 with the two tricks, then lands its result on slide 6. Slides 7 and 8 are further results stacked after the headline result. Either could move or merge without loss, and slide 9 closes softly on a hedge rather than landing."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "The copy is clean and house-rule compliant: no colons, dashes, banned words or first person, and 'can't' is not needed. It sits close to the release ('Two layers, one above the other' is the release's own phrase). 'Hot or not' is the one line with personality. There is little Texas specificity beyond 'Houston', and slide 5's dek is a list read off the release."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 8.0,
+   "why": "Per the preflight plan's distinct_from_recent, none of the last five decks drew a skin sensor, a lab bench of rigs, seat racks, a shim stack or a dimpled strip. Wonder tone last ran on November 24th. Slide 6's count racks echo November 27th's racks somewhat, but the material and the reading differ."
+  }
+ ],
+ "weighted_score": 7.58,
+ "hard_fails": [],
+ "ship": true,
+ "one_sentence_fix": "Rebuild slide 9 so the close is a picture rather than a cobalt wall over a bench. Put a real v2wonder Houston sky in the window, with a bright horizon just above the bench line and mullions catching a specular, and move the camera low and close so the clipped patch fills half the frame and the close lands with the same authority as the cover.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 9,
+   "problem": "The window behind the type renders as an even cobalt plane with no sky, horizon or glass, so the close stands in front of a wall. The clip handles are faceted blocks, and a large empty bench and cast shadow take up the middle third.",
+   "fix": "Light the window with a TXT.sky v2wonder gradient from cobalt to peach, with a bright horizon just above the bench line and one soft cloud mass to the side of the type. Add a thin specular streak on each upright, and drop the camera lower and closer so the patch and clips fill at least half the frame."
+  },
+  {
+   "slide": 5,
+   "problem": "The objects are not at true relative scale (the sponge is nearly pen length, the eraser is oversized). The earbud reads as an eyeball, and the patch sits at the right edge rather than at the centre of a composed ring, so the tray reads as a scatter of kit props.",
+   "fix": "Rescale every object to real millimetres against the pen, re-model the earbud with a stem and a mesh grille, and arrange the eight around the patch and board at the frame centre in a deliberate ring with the finger reaching in from the bottom edge."
+  },
+  {
+   "slide": 4,
+   "problem": "The blued machined plate is a flat, untextured saturated blue slab across the lower 40 percent of the frame. That dead zone takes area from the exploded stack, which is the actual subject.",
+   "fix": "Crop the plate so the exploded stack fills the right two thirds. Give the plate visible concentric fly-cut tool marks and an anodised sheen catching the key, and add a soft violet contact shadow under each lifted layer so the separation between the layers reads."
+  },
+  {
+   "slide": 1,
+   "problem": "The lower tweezer tine is clipped to a flat white slab with no steel modelling, the glow under the patch rim blooms to white, and the gold contact pads have washed out to cream.",
+   "fix": "Pull the back key's intensity down on the tine and the rim glow until both sit below clipping, and restore the pads' gold albedo with a warm specular so the focal point the storyboard named, the gold edge where the tweezers grip, reads as gold."
+  }
+ ]
+}

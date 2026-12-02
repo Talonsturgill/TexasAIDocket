@@ -18,15 +18,20 @@ from __future__ import annotations
 
 import datetime as _dt
 import json
+import re
 import unicodedata
 from pathlib import Path
 
-from site_context import SITE_NAME, e, ordinal, page
+from site_context import SCHEMA_CTX, SITE_NAME, e, ordinal, page, schema
 
 __all__ = ["bills_index_page", "bill_page", "bills_ledger", "bills_summaries"]
 
 LEDGER = Path(__file__).resolve().parents[3] / "ledger" / "bills" / "tx.json"
 SUMMARIES = LEDGER.parent / "summaries.json"
+
+VERSION_WORDS = {"I": "introduced", "H": "House committee report", "E": "engrossed",
+                 "S": "Senate committee report", "F": "enrolled"}
+_NUMERAL = re.compile(r"\d(?:[\d,]*\d)?(?:\.\d+)?")
 
 TIERS = (("core", "Artificial intelligence"),
          ("synthetic_media", "Deepfakes and synthetic media"),
@@ -197,6 +202,59 @@ def _session_label(doc: dict) -> str:
     return name.replace(" Regular Session", "") or "Texas Legislature"
 
 
+_DANGLING = {"a", "an", "and", "artificial", "as", "at", "by", "certain", "for", "from", "in", "of", "on",
+             "or", "related", "that", "the", "to", "under", "which", "with"}
+
+
+def _title_caption(cap: str, room: int = 72) -> str:
+    """The caption's first clause, short enough to sit in a search result's title.
+
+    A bill number alone is the one thing a searcher who doesn't already know the bill can't
+    type. "HB 1139" finds nobody who is looking for the deepfake bill, so the title carries
+    what the bill is about, in the Legislature's own words and cut at a whole word."""
+    cap = _desc_caption(cap).rstrip(".")
+    for lead in ("Relating to ", "relating to ", "the ", "The "):
+        cap = cap.removeprefix(lead)
+    words = cap.split()
+    if len(cap) > room:
+        words = cap[:room + 1].split()[:-1] if cap[room:room + 1] != " " else cap[:room].split()
+    # A cut that ends on "for" or "that" reads as a broken sentence in a result, so the cut
+    # walks back to the last word that carries meaning.
+    while words and words[-1].lower().strip(",") in _DANGLING:
+        words.pop()
+    return " ".join(words).rstrip(",")
+
+
+def _bill_ld(b: dict, leg: str) -> list:
+    """The bill as a `Legislation` node and the trail back to the tracker.
+
+    `sameAs` points at Texas Legislature Online, which is the bill's own record, so an engine
+    resolving "Texas HB 1139" can tie this page to the official one rather than treat it as a
+    stranger with the same name."""
+    url = SCHEMA_CTX.url(f"bills/{b['slug']}/")
+    node = {
+        "@context": "https://schema.org", "@type": "Legislation",
+        "@id": f"{url}#bill",
+        "name": f"Texas {b['number']}",
+        "alternateName": b["number"],
+        "legislationIdentifier": b["number"],
+        "description": " ".join(str(b.get("caption") or "").split()),
+        "legislationType": "Bill",
+        "legislationJurisdiction": {"@type": "State", "name": "Texas"},
+        "isPartOf": {"@type": "CreativeWorkSeries", "name": f"Texas Legislature, {leg}"},
+        "url": url,
+        "inLanguage": "en-US",
+        "publisher": {"@id": SCHEMA_CTX.url("#org")},
+    }
+    if b.get("official_url"):
+        node["sameAs"] = b["official_url"]
+    if b.get("authors"):
+        node["author"] = [{"@type": "Person", "name": p["name"]}
+                          for p in b["authors"] if isinstance(p, dict) and p.get("name")]
+    return [node, schema.breadcrumbs(SCHEMA_CTX, [(SITE_NAME, ""), ("Texas AI bills", "bills/"),
+                                                  (b["number"], f"bills/{b['slug']}/")])]
+
+
 def bills_index_page(doc: dict, today: str) -> tuple[str, set]:
     nums = Nums()
     bills = sorted(doc["bills"].values(),
@@ -242,9 +300,15 @@ def bills_index_page(doc: dict, today: str) -> tuple[str, set]:
 {"".join(sections)}
 {_bills_filter()}
 """
-    html = page(title=f"Texas AI bills · {SITE_NAME}",
+    html = page(title=f"Texas AI bills, {leg} · {SITE_NAME}",
                 desc=f"Every AI bill filed for the {leg}, with each bill's status, authors, history and next hearing.",
-                body=body, depth=1, active=None, today=today, canonical="bills/")
+                body=body, depth=1, active=None, today=today, canonical="bills/",
+                extra_ld=[schema.breadcrumbs(SCHEMA_CTX, [(SITE_NAME, ""), ("Texas AI bills", "bills/")]),
+                          schema.collection_node(
+                              SCHEMA_CTX, name=f"Texas AI bills, {leg}", path="bills/",
+                              description=f"Every AI bill filed for the {leg}.",
+                              count=len(bills),
+                              elements=[(b["number"], f"bills/{b['slug']}/") for b in bills])])
     return html, nums.allowed
 
 
@@ -273,8 +337,16 @@ def bill_page(b: dict, doc: dict, today: str, summary: dict | None = None) -> tu
                    for h in reversed(b.get("history") or []))
     plain = ""
     if summary and summary.get("text"):
+        # Every figure in a summary was traced to the bill text by `summaries.py --check`, so
+        # the page authorises exactly those and nothing else.
+        for fig in _NUMERAL.findall(summary["text"]):
+            nums.text(fig)
+        made = VERSION_WORDS.get(summary.get("version", ""), "filed")
+        dated = nums.date(summary.get("from_text_dated"))
         plain = (f'<h2>What it would do</h2><div class="prose"><p>{e(summary["text"])}</p>'
-                 f'<p class="meta" data-prose="data">Written from the bill text as filed {e(nums.date(summary.get("from_text_dated")))}</p></div>')
+                 f'<p class="meta" data-prose="data">A plain-English reading of the {e(made)} text'
+                 f'{" listed " + e(dated) if dated else ""}. It describes the bill and says nothing about '
+                 f'whether it will pass.</p></div>')
     read = nums.date((b.get("fetched_at") or today)[:10])
     body = f"""
 <p class="meta" data-prose="data"><a href="../">Texas AI bills</a> · {e(leg)}</p>
@@ -294,7 +366,10 @@ def bill_page(b: dict, doc: dict, today: str, summary: dict | None = None) -> tu
     desc = f"{number}, {leg}. {_desc_caption(b['caption'])}"
     if len(desc) > 155:
         desc = desc[:152].rsplit(" ", 1)[0] + "..."
-    html = page(title=f"{number} · Texas AI bills · {SITE_NAME}", desc=desc, body=body, depth=2,
-                active=None, today=today, canonical=f"bills/{b['slug']}/")
+    about = _title_caption(b["caption"])
+    html = page(title=(f"Texas {number}, {about} · {SITE_NAME}" if about
+                       else f"Texas {number} · Texas AI bills · {SITE_NAME}"),
+                desc=desc, body=body, depth=2, active=None, today=today,
+                canonical=f"bills/{b['slug']}/", extra_ld=_bill_ld(b, leg))
     return html, nums.allowed
 

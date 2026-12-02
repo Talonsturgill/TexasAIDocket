@@ -644,6 +644,33 @@ The clock never edits a shipped run or enforces a time cutoff. Archive its JSON 
    request, so keep network use to the fetchers the routine names. CLAUDE.md has the account
    under "THE NO-STALL HOOK".
 3. `git fetch origin main && git checkout -B claude/daily-<date> origin/main`.
+
+   **THEN LAND YESTERDAY'S FINISHED DECK IF ITS RUN DIED BEFORE THE MERGE (owner, 2026-12-01).**
+   The November 30th run finished its deck, its web article and its retro, then hit the
+   account's weekly usage limit inside Phase 17's weekly pass, before Phase 18. Nothing merged,
+   no pull request existed, and the next run starts from `main`, so the finished edition sat on
+   its branch and the homepage kept showing the deck before it until the owner noticed.
+
+   Let `<prev>` be the day before `<date>`. Run this read-only check:
+
+   ```
+   git fetch origin "+refs/heads/claude/daily-<prev>:refs/remotes/origin/claude/daily-<prev>" \
+     && git cat-file -e origin/claude/daily-<prev>:runs/carousel/<prev>/RUN_RECORD.md \
+     && git cat-file -e origin/claude/daily-<prev>:ledger/articles/<prev>.json \
+     && ! git cat-file -e origin/main:runs/carousel/<prev>/RUN_RECORD.md \
+     && echo ORPHANED
+   ```
+
+   Only `ORPHANED`, and no pull request from that branch already merged or closed, calls for
+   this. A closed one was closed on purpose and stays closed. Then, before any of today's work:
+   check out that branch, `git merge origin/main`, rebuild exactly as Phase 16 step 4 does with
+   `--today <date>`, run `python3 scripts/site/article_check.py --date <prev>`, push with
+   `scripts/shared/push.sh`, open a READY pull request and merge it on green exactly as Phase 18
+   says. Do not re-render, re-panel, rewrite its archive or post it anywhere. That is a site
+   landing, not a revived edition. Say in today's run record that it landed and that its social
+   delivery did not run. Then return to `claude/daily-<date>` with step 3's command, so today's
+   branch starts from the `main` that now carries it. Any other answer, including a failed
+   fetch, means there is nothing to land. Go on.
 4. Read `prompts/NEXT_RUN.md` if it exists: a story queued by the previous run. Archive it into
    the run directory at ship time.
 5. Read the context files above.
@@ -939,6 +966,20 @@ feed:
    map. An empty search is the expected answer for some rural counties. Admit what you find
    through `seed/docket_seed.json` like anything else. When an item lights a new county, the site
    builds its page and the map count rises on the next rebuild with no other step.
+
+   **Then write the plain-English summaries.** `python3 scripts/bills/summaries.py --due` lists
+   every AI bill whose stored text has no summary, or whose text changed since its summary was
+   written. Write up to 15 a day, oldest bill number first, into `ledger/bills/summaries.json`
+   under `bills.<slug>`. Read the bill's own text in the `text_file` it names. `[[-...-]]` is
+   language the bill strikes from current law and `{{+...+}}` is language it adds, so describe
+   the change, never the struck words as if they were law. Each summary is 25 to 140 words and
+   says what the bill would do, who it would apply to and what it would require or forbid, in
+   plain words a reader with no legal training follows. It never says whether the bill will pass,
+   who backs it, or whether it is good. No em dashes, semicolons or colons. Copy `version` and
+   `sha256` from the due entry, set `from_text_dated` to the text record's `listed_on` and
+   `written_at` to today. Run `python3 scripts/bills/summaries.py --check` and fix every problem
+   it names before you commit. An empty due list is the usual answer once the back catalogue is
+   written.
 
 New items are written into `seed/docket_seed.json`, **not** straight into the ledger.
 

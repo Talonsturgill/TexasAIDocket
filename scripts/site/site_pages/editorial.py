@@ -1280,11 +1280,16 @@ def home(items: list, today: str, runs: list | None = None) -> str:
     # the half that was empty now says what the site is for every query that is not the name.
     # Same words as the hero lede, deliberately: a title that promises one thing and a page
     # that opens on another is the mismatch a reader bounces off.
-    return page(title=f"{SITE_NAME} · Every AI decision in Texas and the source behind it",
+    #
+    # THE SECOND HALF NOW NAMES WHAT PEOPLE SEARCH FOR (2026-12-01). Nobody types "AI decision".
+    # They type Texas AI law, Texas AI bills, Texas AI regulation. The record holds all three, so
+    # the title says so in those words, and the lede's promise of a source stays at the end.
+    return page(title=f"{SITE_NAME} · Texas AI laws, bills and decisions, tracked to the source",
                 depth=0, active="", home_page=True,
                 og_image=og.cover_path(), og_alt=og.COVER_ALT,
-                desc=("A fact-checked record of AI decisions in Texas. Who decided, by when, "
-                      "and whether you can still comment."),
+                desc=("A fact-checked record of AI law and policy in Texas. Every AI bill, rule, "
+                      "agency purchase and data center decision, who decides, and whether you "
+                      "can still comment."),
                 body=body, today=today, canonical="",
                 extra_css="home.css",
                 # THE DATASET NODE THE WHOLE RECORD HANGS OFF. Every one of the 58 Reports says

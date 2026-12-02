@@ -1,0 +1,191 @@
+{
+ "weighted_score": 7.42,
+ "judges": [
+  7.42,
+  7.58,
+  7.42
+ ],
+ "spread": 0.16,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.5,
+   "weight": 0.22,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  "deck_coherence": {
+   "score": 8.0,
+   "weight": 0.12,
+   "judges": [
+    8.0,
+    8.0,
+    8.0
+   ]
+  },
+  "claim_integrity": {
+   "score": 8.0,
+   "weight": 0.2,
+   "judges": [
+    8.0,
+    8.0,
+    8.5
+   ]
+  },
+  "story_and_stakes": {
+   "score": 6.0,
+   "weight": 0.16,
+   "judges": [
+    6.0,
+    7.0,
+    6.0
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  "voice": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.0,
+    6.5
+   ]
+  },
+  "variety": {
+   "score": 8.0,
+   "weight": 0.1,
+   "judges": [
+    8.0,
+    8.0,
+    7.5
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": true,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "artwork_weakest_frames": [
+  {
+   "slide": 9,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The window behind the type is still a flat cobalt plane with a blurred jar. The clip handles are faceted blocks, and the patch reads as an opaque pink slab, so the close has no world and no clear elastomer.",
+     "fix": "Render a real v2wonder sky in the window, a cobalt-to-peach gradient with a bright horizon just above the bench line, and give the patch a transmissive clear-elastomer material with the serpentines showing through."
+    },
+    {
+     "judge": 2,
+     "problem": "The window behind the type renders as an even cobalt plane with no sky, horizon or glass, so the close stands in front of a wall. The clip handles are faceted blocks, and a large empty bench and cast shadow take up the middle third.",
+     "fix": "Light the window with a TXT.sky v2wonder gradient from cobalt to peach, with a bright horizon just above the bench line and one soft cloud mass to the side of the type. Add a thin specular streak on each upright, and drop the camera lower and closer so the patch and clips fill at least half the frame."
+    },
+    {
+     "judge": 3,
+     "problem": "The middle band is blank bench and a blurred window, the patch and clips sit in the bottom 40 percent, and the headline floats over an unreadable backdrop.",
+     "fix": "Move the camera in to the bench edge so the clipped patch and its three leads fill the lower two thirds, and crop the window to a lit strip behind the headline so the blank wood between them disappears."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The eight objects sit small on the felt, and the hook is set small at the top, so the frame has no dominant subject at feed size.",
+     "fix": "Push the camera in so the ring of objects bleeds off the right and bottom edges and fills at least 60 percent of the frame, with the heated plate largest in the foreground."
+    },
+    {
+     "judge": 2,
+     "problem": "The objects are not at true relative scale (the sponge is nearly pen length, the eraser is oversized). The earbud reads as an eyeball, and the patch sits at the right edge rather than at the centre of a composed ring, so the tray reads as a scatter of kit props.",
+     "fix": "Rescale every object to real millimetres against the pen, re-model the earbud with a stem and a mesh grille, and arrange the eight around the patch and board at the frame centre in a deliberate ring with the finger reaching in from the bottom edge."
+    },
+    {
+     "judge": 3,
+     "problem": "The objects are scattered rather than ringed round the patch, the eraser is an odd trapezoid primitive, and the heated plate reads as a glowing coral tile.",
+     "fix": "Ring the eight items round the patch at the centre, rebuild the eraser as a plain rounded block, and give the heated plate a metal body with an ember glow at its edge so it reads as heated metal."
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The lower tweezer tine clips to a flat white slab and the glow under the patch rim blows out, so the cover's focal grip loses its steel and gold.",
+     "fix": "Pull the back key down until the tine and the rim glow sit below clipping, and restore the gold albedo on the contact pads."
+    },
+    {
+     "judge": 2,
+     "problem": "The lower tweezer tine is clipped to a flat white slab with no steel modelling, the glow under the patch rim blooms to white, and the gold contact pads have washed out to cream.",
+     "fix": "Pull the back key's intensity down on the tine and the rim glow until both sit below clipping, and restore the pads' gold albedo with a warm specular so the focal point the storyboard named, the gold edge where the tweezers grip, reads as gold."
+    },
+    {
+     "judge": 3,
+     "problem": "The 'extremely thin' patch is modelled as a thick glassy slab, and the sweep under it blows out to white.",
+     "fix": "Model the patch at sheet thickness with a slight curl at the free edge so it reads thin against the tweezers, and bring the backlight down so the floor holds peach rather than clipping to white."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Three flat transparent planes over a blue slab read as a diagram, not a modelled section. The dek is crammed into a 13-line column.",
+     "fix": "Give each elastomer layer real thickness and a rim-lit edge, drop the camera so the exploded stack fills the right two thirds and bleeds off the bottom, and widen the dek column by moving it under the hook."
+    },
+    {
+     "judge": 2,
+     "problem": "The blued machined plate is a flat, untextured saturated blue slab across the lower 40 percent of the frame. That dead zone takes area from the exploded stack, which is the actual subject.",
+     "fix": "Crop the plate so the exploded stack fills the right two thirds. Give the plate visible concentric fly-cut tool marks and an anodised sheen catching the key, and add a soft violet contact shadow under each lifted layer so the separation between the layers reads."
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 3,
+     "problem": "The rigs are toy primitives on an empty flat teal bench, and the twist of three leads into one cord, the frame's whole argument, is a small detail at mid-right while the bench plane eats the lower third.",
+     "fix": "Drop the camera to bench height, three-quarter on the twist, so the braided cord and the point where the three leads merge fill the foreground at about a third of the frame, with the three rigs stepping back behind it in perspective."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 3,
+     "problem": "At 432 px the 50 dimple blocks read as a gridded hatch texture, so 50,000 never reads as a felt mass and the strip looks like a tiled mat.",
+     "fix": "Rake the key low across the strip from the clamp end so each block's cups and proud gutters cast visible shadows, and widen the gutters so the 50 blocks read as countable tiles."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 3,
+ "rounds": 3,
+ "rounds_source": "this module's own log of cards it has scored",
+ "at_cap": true,
+ "rung": null,
+ "shortfall": "at the round cap the finished deck ships at 7.42, 0.58 under the 8.0 top rung. Name that in the email and the run record",
+ "craft_floor": "capped",
+ "craft_note": "at the round cap the craft floor stands down. The art median 7.5 is under 8.5 and the deck ships as it is. Name it in the run record"
+}

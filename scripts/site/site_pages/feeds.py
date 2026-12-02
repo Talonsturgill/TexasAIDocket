@@ -664,7 +664,31 @@ def llms_txt(items: list, today: str) -> str:
         f"- [Every source a claim was checked against]({SITE_URL}/sources/)",
         f"- [Texas Grid Watch, the daily ERCOT record]({SITE_URL}/grid/)",
         f"- [Texas Water Watch]({SITE_URL}/water/)",
+        f"- [Texas AI bills in the Legislature, with status and hearings]({SITE_URL}/bills/)",
+        f"- [What Texas state agencies buy in AI, purchase by purchase]({SITE_URL}/agency-ai/)",
+        f"- [Every certified data center in Texas and the companies behind it]({SITE_URL}/datacenters/)",
+        f"- [Articles, one verified Texas AI story at a time]({SITE_URL}/articles/)",
+        f"- [About the Texas AI Docket and how it checks a fact]({SITE_URL}/about/)",
+        "",
     ]
+
+    # THE BILLS, NAMED, because "is HB 1201 tracked here" is a question a model should be able
+    # to answer from this file without crawling the tracker. The caption is the Legislature's
+    # own, cut at its first clause the same way the bill page's description is.
+    try:
+        from site_pages.bills import _desc_caption, bills_ledger
+        _bdoc = bills_ledger()
+    except Exception:                                   # noqa: BLE001 - the map never blocks a build
+        _bdoc = None
+    if _bdoc and _bdoc.get("bills"):
+        _bl = sorted(_bdoc["bills"].values(),
+                     key=lambda b: (b["number"].split()[0], int(b["number"].split()[1])))
+        parts += ["## Texas AI bills", "",
+                  "Every bill filed in the Texas Legislature whose caption or subjects name "
+                  "artificial intelligence, synthetic media or data centers.", ""]
+        parts += [f"- [{b['number']}]({SITE_URL}/bills/{b['slug']}/): {_desc_caption(b['caption'])}"
+                  for b in _bl]
+        parts += [""]
 
     # THE TWELVE QUESTION PAGES, NAMED. This file exists so a model can find the answer without
     # crawling, and one link to a hub is a link to twelve more links. Naming them here is the

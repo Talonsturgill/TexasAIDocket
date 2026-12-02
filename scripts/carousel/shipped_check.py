@@ -1020,10 +1020,22 @@ def g_fig_lines(d: Path):
             return (f"written by fig_inject before it stopped reading string literals as code (through "
                     f"{FIG_STRINGS_SINCE}), and current under that reading. Under today's: "
                     f"{len(probs)} finding(s), first: {probs[0][:140]}")
+    # KEY COUNTS AND ALIASES ARE NOT DYNAMIC from FIG_ALIASES_SINCE on (2026-12-01, the November
+    # 30th deck). A deck through that date was written by the tool that called
+    # `Object.keys(FIG).length` and `const F = window.FIG` dynamic and handed those slides every
+    # figure. Measured both ways, the same as the strings change above.
+    if probs and d.name <= FIG_ALIASES_SINCE and not problems:
+        legacy, lprobs, _ = m.run_dir(d, False, legacy_strings=d.name <= FIG_STRINGS_SINCE,
+                                      legacy_aliases=True)
+        if not legacy and not lprobs:
+            return (f"written by fig_inject before it read FIG aliases by name (through "
+                    f"{FIG_ALIASES_SINCE}), and current under that reading. Under today's: "
+                    f"{len(probs)} finding(s), first: {probs[0][:140]}")
     return probs
 
 
 FIG_STRINGS_SINCE = "2026-11-24"   # the newest deck written before fig_inject blanked string literals
+FIG_ALIASES_SINCE = "2026-11-29"   # the newest deck written before fig_inject read aliases by name
 
 
 def g_art_preflight(d: Path):

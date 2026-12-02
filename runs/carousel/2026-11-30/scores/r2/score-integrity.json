@@ -1,0 +1,67 @@
+{
+ "lens": "integrity",
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.5
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 8.0
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.5
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 6.0
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.5
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 6.5
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.0
+  }
+ ],
+ "weighted_score": 7.17,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Redraw frame 3 so the same violet serpentine element repeats at different orientations, drop the separate ember meander component and the three exit leads unless the frame also cites c12.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 8,
+   "problem": "The 50,000 dimples render as fine striped bars that read as a hatch at 432 px, no dimple or block boundary legible.",
+   "fix": "50 visibly separate blocks with wide proud gutters, each a cupped field under a low raking key."
+  },
+  {
+   "slide": 9,
+   "problem": "No window onto the sky, a flat cobalt wall, the patch a pink slab, faceted clip handles.",
+   "fix": "Open the back wall onto a v2wonder sky behind the type and a clear transmissive patch."
+  },
+  {
+   "slide": 1,
+   "problem": "Tweezers a barely legible wedge, the patch a flat plane with no visible thinness, the source line on the gold pads.",
+   "fix": "Pull back and rotate so the thin lit edge and the tines read, raise the patch clear of the footer."
+  },
+  {
+   "slide": 2,
+   "problem": "Three small rigs in a mostly empty frame.",
+   "fix": "Bench-height camera pushed in so the rigs fill the middle third and the cord leads toward the lens."
+  }
+ ],
+ "notes": "claim_integrity loosenings: frame 3's three exit leads carry c12's three channels while the frame cites only c6, and the ember meanders draw two kinds of element where c6 says direction; slide 5's dek drops c11's 'including'; a stale caption aggregate (removed after this card). Caption voice: the opener drops Sungkyunkwan."
+}

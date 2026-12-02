@@ -1,0 +1,62 @@
+{
+ "lens": "reader",
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.5
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 8.0
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 8.0
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 6.5
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.5
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 6.5
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.5
+  }
+ ],
+ "weighted_score": 7.4,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Rebuild the S1 cover so the patch reads at 432 px as one held, visibly thin, translucent object with its whole outline and the tweezers in frame.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 1,
+   "problem": "The cover subject does not read as an object: tweezers a sliver at the left edge, no patch outline or edge thickness, squiggles on a gradient.",
+   "fix": "Pull back and rotate the patch so its whole outline, gold edge and tweezer jaws are in frame filling half the frame, backlit with a soft shadow on the sweep."
+  },
+  {
+   "slide": 9,
+   "problem": "The patch and leads sit small in the bottom third under a blurred window.",
+   "fix": "Drop the camera to the bench edge and push in so the patch and clips fill the lower two thirds."
+  },
+  {
+   "slide": 2,
+   "problem": "Three toy-like rigs in a wide shot, the one-cord twist a thin line at lower right.",
+   "fix": "Lower and tighten the camera so the braided twist is large in the foreground."
+  }
+ ],
+ "notes": "Caption paragraph two opened on 'Avila' before he was introduced; fixed after this card. S7's 'the 2 lying apart' may be ambiguous beside two plates."
+}

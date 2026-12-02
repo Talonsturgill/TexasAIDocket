@@ -5,7 +5,7 @@ import connection_explorer
 import facility_explorer
 
 from site_context import (
-    SITE_NAME, beyond_panel, e, entities, facility_dossier, page, re,
+    SCHEMA_CTX, SITE_NAME, beyond_panel, schema, e, entities, facility_dossier, page, re,
     registry_changes, tdlr_projects,
 )
 
@@ -123,11 +123,18 @@ def facility_page(d: dict, today: str, filings: list | None = None) -> str:
         f'of who runs the building.</p>'
         f'</article>')
     return page(
-        title=f"{name} data center · {SITE_NAME}",
+        # A REGISTRY NAME OFTEN ENDS IN "DATA CENTER" ALREADY, and appending it again printed
+        # "1102 McKinzie LLC Data Center data center" in a search result.
+        title=(f"{name}, Texas · {SITE_NAME}" if name.lower().rstrip(" .").endswith(
+                   ("data center", "data centers", "datacenter"))
+               else f"{name} data center, Texas · {SITE_NAME}"),
         desc=_facility_desc(d.get("summary") or ""),
         body=body, depth=2, active=None, today=today,
         canonical=f"facility/{d['slug']}/",
-        revised=False, extra_css="facility.css")
+        revised=False, extra_css="facility.css",
+        extra_ld=[schema.breadcrumbs(SCHEMA_CTX, [(SITE_NAME, ""),
+                                                  ("Texas data centers", "datacenters/"),
+                                                  (name, f"facility/{d['slug']}/")])])
 
 
 
@@ -155,7 +162,11 @@ def company_page(item: dict, data: dict, dossiers: dict, is_group: bool, today: 
                             f"{name} on, by role."),
         body=body, depth=2, active=None, today=today,
         canonical=f"company/{item['slug']}/",
-        revised=False, extra_css="facility.css")
+        revised=False, extra_css="facility.css",
+        extra_ld=[schema.breadcrumbs(SCHEMA_CTX, [(SITE_NAME, ""),
+                                                  ("Texas data centers", "datacenters/"),
+                                                  ("Who is behind the registry", "company/"),
+                                                  (name, f"company/{item['slug']}/")])])
 
 
 

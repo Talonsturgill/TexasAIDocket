@@ -1,0 +1,116 @@
+{
+ "date": "2026-11-30",
+ "_note": "Every count the deck states, with the claim it was quoted from or the code that computed it.",
+ "aggregates": [
+  {
+   "phrase": "100 measurements",
+   "slide": "slide-07.html",
+   "kind": "count",
+   "value": 100,
+   "quoted_from": "c14",
+   "quote": "In a separate experiment, the system correctly distinguished heated and unheated plates in 98 out of 100 measurements."
+  },
+  {
+   "phrase": "98 out of 100",
+   "slide": "slide-07.html",
+   "kind": "count",
+   "value": 98,
+   "quoted_from": "c14",
+   "quote": "In a separate experiment, the system correctly distinguished heated and unheated plates in 98 out of 100 measurements."
+  },
+  {
+   "phrase": "50,000 cycles",
+   "slide": "slide-08.html",
+   "kind": "count",
+   "value": 50000,
+   "quoted_from": "c9",
+   "quote": "Notably, tests showed that the sensor remained functional after 50,000 cycles of mechanical loading"
+  },
+  {
+   "phrase": "two layers",
+   "slide": "slide-04.html",
+   "kind": "count",
+   "value": 2,
+   "quoted_from": "c7",
+   "quote": "They also placed sensing elements in two layers, one above the other, allowing the device to tell the difference between stretching and bending."
+  },
+  {
+   "phrase": "three channels",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 3,
+   "quoted_from": "c12",
+   "quote": "Using information from all three sensing channels, the system correctly classified the objects with more than 95% accuracy."
+  },
+  {
+   "phrase": "all three channels",
+   "slide": "slide-06.html",
+   "kind": "count",
+   "value": 3,
+   "quoted_from": "c12",
+   "quote": "Using information from all three sensing channels, the system correctly classified the objects with more than 95% accuracy."
+  },
+  {
+   "phrase": "Eight objects",
+   "slide": "slide-05.html",
+   "kind": "count",
+   "value": 8,
+   "quoted_from": "c11",
+   "quote": "They tested the technology using eight different objects and stimuli, including a finger, sponge, eraser, pen, earbud, nail clipper and heated and unheated metal plates."
+  },
+  {
+   "phrase": "The 2 lying apart",
+   "slide": "slide-07.html",
+   "kind": "count",
+   "value": 2,
+   "computed_by": "compute.py plates_wrong, plates_total minus plates_right",
+   "from": [
+    "c14"
+   ]
+  },
+  {
+   "phrase": "three possible causes",
+   "slide": "slide-02.html",
+   "kind": "count",
+   "value": 3,
+   "computed_by": "compute.py causes, the three outcomes c5 lists",
+   "from": [
+    "c5"
+   ]
+  },
+  {
+   "phrase": "three rigs",
+   "slide": "slide-02.html",
+   "kind": "count",
+   "value": 3,
+   "computed_by": "compute.py causes, the three outcomes c5 lists",
+   "from": [
+    "c5"
+   ]
+  },
+  {
+   "phrase": "two layers lets",
+   "slide": "slide-04.html",
+   "kind": "count",
+   "value": 2,
+   "quoted_from": "c7",
+   "quote": "They also placed sensing elements in two layers, one above the other, allowing the device to tell the difference between stretching and bending."
+  },
+  {
+   "phrase": "98 times",
+   "slide": "slide-07.html",
+   "kind": "count",
+   "value": 98,
+   "quoted_from": "c14",
+   "quote": "In a separate experiment, the system correctly distinguished heated and unheated plates in 98 out of 100 measurements."
+  },
+  {
+   "phrase": "eight objects and stimuli",
+   "slide": "slide-05.html",
+   "kind": "count",
+   "value": 8,
+   "quoted_from": "c11",
+   "quote": "They tested the technology using eight different objects and stimuli, including a finger, sponge, eraser, pen, earbud, nail clipper and heated and unheated metal plates."
+  }
+ ]
+}

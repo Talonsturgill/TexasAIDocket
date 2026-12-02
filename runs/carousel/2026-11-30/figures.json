@@ -1,0 +1,117 @@
+{
+ "_note": "Every value is extracted from a claim quote by compute.py, or computed here from values so extracted.",
+ "acc_all_floor": {
+  "value": 95,
+  "from": [
+   "c12"
+  ],
+  "basis": "percent correct with all three channels, a floor (more than)"
+ },
+ "acc_single": {
+  "value": 72,
+  "from": [
+   "c13"
+  ],
+  "basis": "percent correct with one mixed signal, approximate"
+ },
+ "plates_right": {
+  "value": 98,
+  "from": [
+   "c14"
+  ],
+  "basis": "plate measurements told apart correctly"
+ },
+ "plates_total": {
+  "value": 100,
+  "from": [
+   "c14"
+  ],
+  "basis": "plate measurements in the test"
+ },
+ "plates_wrong": {
+  "value": 2,
+  "from": [
+   "c14"
+  ],
+  "basis": "plate measurements not told apart, total minus right"
+ },
+ "objects": {
+  "value": 8,
+  "from": [
+   "c11"
+  ],
+  "basis": "objects and stimuli tested, the word mapped to its numeral"
+ },
+ "named_objects": {
+  "value": 8,
+  "from": [
+   "c11"
+  ],
+  "basis": "items the quote lists, heated and unheated plates counted apart: a finger; sponge; eraser; pen; earbud; nail clipper; heated metal plate; unheated metal plate"
+ },
+ "channels": {
+  "value": 3,
+  "from": [
+   "c12"
+  ],
+  "basis": "sensing channels, the word mapped to its numeral"
+ },
+ "layers": {
+  "value": 2,
+  "from": [
+   "c7"
+  ],
+  "basis": "stacked layers of sensing elements"
+ },
+ "cycles": {
+  "value": 50000,
+  "from": [
+   "c9"
+  ],
+  "basis": "mechanical loading cycles survived"
+ },
+ "single_wrong_per100": {
+  "value": 28,
+  "from": [
+   "c13"
+  ],
+  "basis": "of every 100, the share the one-signal model missed, approximate like its input"
+ },
+ "acc_all_wrong_ceiling": {
+  "value": 5,
+  "from": [
+   "c12"
+  ],
+  "basis": "of every 100, at most this many missed with three channels (fewer than), from the floor"
+ },
+ "causes": {
+  "value": 3,
+  "from": [
+   "c5"
+  ],
+  "basis": "possible causes c5 lists for one resistance change: stretched; bent; heated"
+ },
+ "dimple_block": {
+  "value": 1000,
+  "from": [
+   "c9"
+  ],
+  "basis": "drawing rule, dimples grouped into blocks of this many so the field reads at feed size, a rule and never a count"
+ },
+ "dimple_blocks": {
+  "value": 50,
+  "from": [
+   "c9"
+  ],
+  "basis": "cycles over dimple_block, whole blocks"
+ },
+ "rack_seats": {
+  "value": 100,
+  "from": [
+   "c12",
+   "c13",
+   "c14"
+  ],
+  "basis": "drawing rule, one rack or stack stands for 100 tests, matching c14's own 100 and the percent base of c12 and c13"
+ }
+}
