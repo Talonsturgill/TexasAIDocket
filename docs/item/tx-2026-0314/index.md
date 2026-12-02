@@ -1,0 +1,72 @@
+# TexAmericas Center board takes up a sale of up to 490 acres to Potentia Development for the Project Big Pine data center site in Bowie County
+
+The TexAmericas Center board of directors put Resolution 20260224-04 on its February 24th, 2026 agenda for action. The resolution would authorize the executive director to execute a contract to sell about 490 acres but not less than 280 acres to Potentia Development LLC. A January 27th, 2026 version of the same resolution is posted by TexAmericas Center as tabled. Expansion Solutions Magazine reports the site is Project Big Pine, a 500-acre platform designed for data centers within TexAmericas Center in Bowie County, with an estimated $3.5 billion projected investment.
+
+- Topic: data-centers
+- Decided by: TexAmericas Center Board of Directors (special-district)
+- Where: Bowie
+- Statistical areas:
+  - Texarkana, TX-AR
+- Status: unknown
+- Public access: Public meeting
+- Take part: https://www.texamericascenter.com/wp-content/uploads/2026/02/20260224-Board-Agenda.pdf
+
+- Last checked: 2026-12-02
+
+## Dates
+
+- 2026-01-27 · decided: The first version of the land sale resolution is posted as tabled
+- 2026-02-24 · hearing: The board agenda lists the land sale resolution for action
+
+## How this decision moved
+
+One dated line per check, oldest first. A line that says nothing changed means somebody looked and it had not.
+
+- 2026-12-02 · Admitted from TexAmericas Center records, with every quote checked against its source page.
+
+## Evidence
+
+Every fact above rests on one of these. The words are the source's own.
+
+### The TexAmericas Center board agenda for February 24th, 2026 lists a resolution authorizing a land sale contract with Potentia Development.
+
+> Consider and take action upon Resolution #20260224-04 authorizing the Executive Director/CEO to execute a contract
+
+Source (primary_official): https://www.texamericascenter.com/wp-content/uploads/2026/02/20260224-Board-Agenda.pdf
+
+### The contract covers about 490 acres but not less than 280 acres with Potentia Development LLC.
+
+> for the sale of approximately 490 acres but not less than 280 acres with Potentia Development, LLC;
+
+Source (primary_official): https://www.texamericascenter.com/wp-content/uploads/2026/02/20260224-Board-Agenda.pdf
+
+### TexAmericas Center posts the January 27th, 2026 version of the resolution as tabled.
+
+> Resolution 20260127-08 RESOLUTION TABLED
+
+Source (primary_official): https://texamericascenter.com/document/resolution-20260127-08-resolution-tabled-authorizing-ed-to-negotiate-and-execute-contract-for-sale-of-approx-490-acres-but-not-less-than-280-acres-with-potentia-development-llc/
+
+### TexAmericas Center posts Resolution 20260224-04 authorizing the contract for sale with Potentia Development.
+
+> Resolution 20260224-04 Authorizing the ED to negotiate and Execute a Contract for Sale of Approx 490 acres but not less than 280 acres with Potentia Development, LLC
+
+Source (primary_official): https://texamericascenter.com/document/resolution-20260224-04-authorizing-the-ed-to-negotiate-and-execute-a-contract-for-sale-of-approx-490-acres-but-not-less-than-280-acres-with-potentia-development-llc/
+
+### Expansion Solutions Magazine reports Project Big Pine is a 500-acre platform within TexAmericas Center in Bowie County.
+
+> a 500-acre mission-critical infrastructure platform planned within TexAmericas Center in Bowie County, Texas
+
+Source (journalism): https://www.expansionsolutionsmagazine.com/texamericas-center-and-potentia-development-project-big-pine-texas/
+
+### Expansion Solutions Magazine reports Project Big Pine is designed for data centers.
+
+> Designed for data centers.
+
+Source (journalism): https://www.expansionsolutionsmagazine.com/texamericas-center-and-potentia-development-project-big-pine-texas/
+
+### The magazine reports an estimated $3.5 billion projected investment.
+
+> The development carries an estimated $3.5 billion projected investment and is expected to support approximately
+
+Source (journalism): https://www.expansionsolutionsmagazine.com/texamericas-center-and-potentia-development-project-big-pine-texas/
+
