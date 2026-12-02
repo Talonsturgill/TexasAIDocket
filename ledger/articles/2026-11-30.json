@@ -16,7 +16,7 @@
  },
  "introduction": [
   {
-   "text": "[Researchers at Rice University and Sungkyunkwan University in South Korea built a flexible electronic sensor aimed at giving machines a more humanlike sense of touch](c1). [It is made of extremely thin silicon layers in a soft, stretchable material](c8), and [the work appears in Science Advances](c2).",
+   "text": "[Researchers at Rice University and Sungkyunkwan University in South Korea built a flexible electronic sensor aimed at giving machines a more humanlike sense of touch](c1). [It is made of extremely thin silicon layers in a soft stretchable material](c8). [The work appears in Science Advances](c2).",
    "claims": [
     "c1",
     "c8",
@@ -24,7 +24,7 @@
    ]
   },
   {
-   "text": "[Raudel Avila, a Rice assistant professor of mechanical engineering, is a corresponding author](c3). [He says the team separates the signals in the hardware itself, before the information reaches an artificial intelligence system](c4).",
+   "text": "[Raudel Avila is a Rice assistant professor of mechanical engineering and a corresponding author](c3). [He says the team separates the signals in the hardware itself](c4). [That happens before the information reaches an artificial intelligence system](c4).",
    "claims": [
     "c3",
     "c4"
@@ -36,13 +36,13 @@
    "heading": "The problem it is built around",
    "paragraphs": [
     {
-     "text": "[In a conventional flexible sensor, one change in electrical resistance can mean the material was stretched, bent or heated](c5). A model reading that one signal has to guess which of the three happened.",
+     "text": "[In a conventional flexible sensor one change in electrical resistance can mean the material was stretched, bent or heated](c5). A model reading that one signal has to guess which of the three happened.",
      "claims": [
       "c5"
      ]
     },
     {
-     "text": "[The Rice design points tiny sensing elements in different directions, so some respond more to stretching and bending and others more to temperature](c6). [A second layer of elements, one above the other, lets the device tell stretching apart from bending](c7).",
+     "text": "[The Rice design points tiny sensing elements in different directions](c6). [Some respond more to stretching and bending and others more to temperature](c6). [A second layer of elements sits above the first and lets the device tell stretching apart from bending](c7).",
      "claims": [
       "c6",
       "c7"
@@ -61,7 +61,7 @@
      ]
     },
     {
-     "text": "[Using all three sensing channels, the system classified the objects correctly with more than {{number:c12}}% accuracy](c12). [A model given only one mixed signal reached approximately {{number:c13}}%](c13). The first figure is a floor and the second is approximate, so the release supports no exact difference between them.",
+     "text": "[With all three sensing channels the system classified the objects correctly with more than {{number:c12}}% accuracy](c12). [A model given only one mixed signal reached approximately {{number:c13}}%](c13). The first figure is a floor and the second is approximate, so the release supports no exact difference between them.",
      "claims": [
       "c12",
       "c13"
