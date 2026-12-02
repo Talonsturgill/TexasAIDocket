@@ -737,7 +737,7 @@ class NewPlatformTests(unittest.TestCase):
     def test_length_limits(self):
         for repo, user, routine in self.routes():
             for platform, limit in (('threads', 500), ('bluesky', 300), ('pinterest', 100),
-                                    ('telegram', 1024), ('discord', 2000)):
+                                    ('telegram', 988), ('discord', 2000)):
                 rest.build(self.new_manifest(repo, user, routine, platform, title='a' * limit))
                 with self.assertRaises(ValueError, msg=platform):
                     rest.build(self.new_manifest(repo, user, routine, platform, title='a' * (limit + 1)))
@@ -893,6 +893,36 @@ class NewPlatformTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     rest.build(self.new_manifest(repo, user, routine, 'pinterest', pinterest_cover_image_key_frame_time='3'))
 
+    def test_pinterest_links_to_the_edition_page(self):
+        for repo, user, routine in self.routes():
+            page = 'https://texasaidocket.com/decisions/2026-12-01-ercot-ai-forecast/'
+            _, fields, _, _ = rest.build(self.new_manifest(repo, user, routine, 'pinterest', pinterest_link=page))
+            self.assertEqual(fields['pinterest_link'], page)
+            for bad in ('http://texasaidocket.com/x', 'https://texasaidocket.com.evil.org/', 'https://evil.org/texasaidocket.com/',
+                        'https://texasaidocket.com/../x', 'https://texasaidocket.com/a?b=c', 'https://texasaidocket.com/a b', 7):
+                with self.assertRaises(ValueError, msg=bad):
+                    rest.build(self.new_manifest(repo, user, routine, 'pinterest', pinterest_link=bad))
+
+    def test_telegram_caption_bold_headline_and_link(self):
+        for repo, user, routine in self.routes():
+            copy = 'Austin & Dallas <get> new AI rules\nThe Railroad Commission voted 3 to 0\nIt takes effect Jan. 1'
+            page = 'https://texasaidocket.com/decisions/2026-12-01-rrc/'
+            _, fields, _, _ = rest.build(self.new_manifest(repo, user, routine, 'telegram', title=copy, telegram_link=page))
+            self.assertEqual(fields['telegram_parse_mode'], 'HTML')
+            self.assertNotIn('telegram_link', fields)
+            self.assertEqual(fields['telegram_title'],
+                             '<b>Austin &amp; Dallas &lt;get&gt; new AI rules</b>\nThe Railroad Commission voted 3 to 0\n'
+                             'It takes effect Jan. 1\n\n<a href="' + page + '">Full record on the Texas AI Docket</a>')
+            _, fields, _, _ = rest.build(self.new_manifest(repo, user, routine, 'telegram', title='One line'))
+            self.assertEqual(fields['telegram_title'],
+                             '<b>One line</b>\n\n<a href="https://texasaidocket.com/">Full record on the Texas AI Docket</a>')
+            for bad in ('https://t.me/x', 'https://texasaidocket.com/"><b>x', 'javascript:alert(1)'):
+                with self.assertRaises(ValueError, msg=bad):
+                    rest.build(self.new_manifest(repo, user, routine, 'telegram', telegram_link=bad))
+            for option in ('telegram_title', 'telegram_parse_mode'):
+                with self.assertRaises(ValueError, msg=option):
+                    rest.build(self.new_manifest(repo, user, routine, 'telegram', **{option: 'HTML'}))
+
     def test_new_platforms_are_texas_only(self):
         with self.assertRaises(ValueError):
             rest.read('pinterest-boards', {'profile': 'another_brand'}, self.sender())
@@ -1023,9 +1053,22 @@ class ScheduleTests(unittest.TestCase):
             for key in ('daily', 'weekend'):
                 hours = entry.get(key, entry['daily'])
                 self.assertEqual(len(hours), 4)
-                self.assertEqual(hours, sorted(hours))
+                self.assertEqual(len(set(hours)), 4)
+                # Listed best first. Bluesky and Pinterest rank a later hour above an earlier one.
+                if platform not in {'bluesky', 'pinterest'}:
+                    self.assertEqual(hours, sorted(hours))
         for platform in ('facebook', 'instagram'):
             self.assertEqual(len(self.w.table(platform, 'story')['daily']), 4)
+
+    def test_slots_are_tried_best_first_within_a_day(self):
+        # 11 PM Central on Wednesday December 2nd: Bluesky's evening slot leads Thursday, then 9 AM.
+        now = self.w.datetime(2026, 12, 3, 5, 0, tzinfo=self.w.timezone.utc)
+        first = self.w.plan('bluesky', 'feed', now)
+        self.assertEqual(self.w.describe(first), 'Thu Dec 3, 7:30 PM Central')
+        second = self.w.plan('bluesky', 'feed', now, pending=[first])
+        self.assertEqual(self.w.describe(second), 'Thu Dec 3, 9:00 AM Central')
+        self.assertEqual(self.w.describe(self.w.plan('pinterest', 'feed', now)), 'Thu Dec 3, 11:00 AM Central')
+        self.assertEqual(self.w.describe(self.w.plan('telegram', 'feed', now)), 'Thu Dec 3, 7:30 AM Central')
 
     def test_next_slot_is_central_time_including_weekends(self):
         # 3:30 AM Central on a winter Wednesday: Instagram's first slot is 6:15 AM CST.

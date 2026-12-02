@@ -249,8 +249,9 @@ that day, so it never makes the run's social delivery incomplete.
 the one board named like the brand (exactly "Texas AI Docket" first, otherwise the only board whose
 name contains "Texas AI"). Do not pass `pinterest_board_id` yourself. With no such board, or more
 than one, the helper skips Pinterest (exit 4) with a `no board` or `more than one` reason: report
-Pinterest as SKIPPED with that reason. Never create a board during a run. The helper sets the pin's
-destination link to https://texasaidocket.com/ itself.
+Pinterest as SKIPPED with that reason. Never create a board during a run. The pin links to
+`pinterest_link` (below), which the helper accepts only as a page on https://texasaidocket.com/ and
+sets to the home page when you send none.
 
 **Order and isolation.** Publish these five AFTER every existing feed placement, Story and X post of
 this edition has been submitted, in this order: Threads, Bluesky, Pinterest, Telegram, Discord.
@@ -266,8 +267,9 @@ declarative, Texas first, measurement over assertion). The helper refuses anythi
 rules below, so rewrite and re-run the dry run rather than forcing it. Rules for all five:
 - Lead with the most concrete fact of the edition (who, where, the number) in plain words. No
   question as a hook, no "breaking", no "thread" or "1/" markers, no emoji strings.
-- No link, URL, bare domain or "link in bio" pointer in the copy or alt text. Pinterest carries the
-  site in its own link field, which the helper fills.
+- No link, URL, bare domain or "link in bio" pointer in the copy or alt text. Pinterest and Telegram
+  carry this edition's page in their own fields (`pinterest_link`, `telegram_link`), and the helper
+  places it.
 - Zero or one hashtag, and only a real, specific tag people follow. Never a tag stack.
 - The owner's rules for anything published under their name: no em dash or en dash, no semicolon,
   no colon (write a time as "8 a.m.", never "8:00"), never the word "pattern", and never the "it's
@@ -296,19 +298,33 @@ Per platform (limits are the helper's, counted in characters):
   characters without the link. If you send none, the helper uses its default reply to the home
   page. Optional `threads_alt_text` (at most 1,000). Set `threads_is_made_with_ai` to `true` only
   where the other platforms already disclose AI-generated media for this edition.
-- **Bluesky**, at most 300 (aim for 180 to 280). Newsroom plain: the hook and one detail, nothing
-  else. Set `bluesky_alt_text` (at most 2,000) describing what the media shows. Language defaults to
-  English.
-- **Pinterest**, the `title` at most 100 (aim for 50 to 90), a plain searchable headline people
-  would type into search, for example the agency, the place and the decision. Required
-  `pinterest_description` at most 800 (aim for 250 to 500): two to four plain sentences with the
-  words a Texan would search for, what the post explains and why it matters, ending with a line
-  such as "The full record is on the Texas AI Docket site." Optional `pinterest_alt_text` (at most
-  500).
-- **Telegram**, a caption of at most 1,024 (aim for 300 to 700). A channel brief: the hook line,
-  two to four short lines of the key facts, and a short brand sign-off. Optional
-  `telegram_disable_notification` `false` (the default) so subscribers are notified.
-- **Discord**, at most 2,000 (aim for 300 to 900). A community update: the hook line, a few short
+Bluesky, Pinterest and Telegram were tuned for their platforms on December 2nd, 2026 (sources and
+confidence are in `scripts/post_windows.py` and the helper). The helper schedules each into its own
+best Central-time window, so write for the reader who sees it then.
+- **Bluesky**, at most 300, aim for 150 to 260. Bluesky's audience is news heavy and its feeds run in
+  time order or on keywords, so the first sentence is the news itself (who, where, the number) and the
+  second is the one detail that makes it matter in Texas. Nothing else, no sign-off. Video draws the
+  most interactions on Bluesky (Buffer, March 2026), so the media below is video. At most one
+  hashtag, at the end, and only one a real Bluesky feed follows (#TxLege for a Legislature item,
+  otherwise none). Set `bluesky_alt_text` (at most 2,000) describing what the media shows. Language
+  defaults to English.
+- **Pinterest**, the `title` at most 100, aim for 40 to 90, with the search words (the agency, the
+  place, the topic) in the first 40 characters, because Pinterest often shows only those. Pinterest
+  is a search engine where a pin earns its reach over weeks, so write the pin as an explainer that is
+  still true next month ("How ERCOT uses AI to forecast Texas power demand"), never as breaking news.
+  Required `pinterest_description` at most 800, aim for 200 to 350: two or three plain sentences
+  carrying at most five phrases a Texan would type into search, what the pin explains and why it
+  matters. No hashtags. Set `pinterest_alt_text` (at most 500). Set `pinterest_link` to this
+  edition's own page on https://texasaidocket.com/ (the same page as the Threads reply) where one
+  exists, because a fresh page link keeps far more distribution than the home page every day.
+- **Telegram**, at most 988 (the helper adds the link line to reach Telegram's 1,024), aim for 300
+  to 700. A channel brief readers take in from the notification. The first line is the headline as
+  one plain sentence (the helper sets it in bold), then two to four short lines of the key facts,
+  each on its own line. Write plain text with no markup, no sign-off and no link: the helper escapes
+  the text and ends every post with "Full record on the Texas AI Docket" linked to `telegram_link`.
+  Set `telegram_link` to this edition's page on https://texasaidocket.com/ where one exists (the
+  home page otherwise). Leave `telegram_disable_notification` unset so subscribers are notified.
+- **Discord** (dropped by the owner December 2nd, 2026, so it stays unconnected and SKIPPED), at most 2,000 (aim for 300 to 900). A community update: the hook line, a few short
   lines of the facts and what happens next, and a short brand sign-off. Optional
   `discord_alt_text` (at most 1,024, one per attachment, separated by `|`).
 
