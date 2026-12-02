@@ -182,10 +182,19 @@ def load_stored() -> dict:
     return out
 
 
+# Every file under ledger/ carries a _spec envelope, and port_audit's schema gate fails any pull
+# request while one does not. These files first shipped without it, so the envelope is set on
+# every write rather than trusted from what was read back.
+SPEC = {"version": 1, "writer": "scripts/bills/tlo_text.py",
+        "note": "One AI bill's latest text as the Legislature published it. text is the bill as "
+                "read, sha256 is of that text, and summaries.py writes from it."}
+
+
 def write(records: dict) -> None:
     TEXT_DIR.mkdir(parents=True, exist_ok=True)
     for slug, r in records.items():
-        (TEXT_DIR / f"{slug}.json").write_text(json.dumps(r, indent=1, ensure_ascii=False) + "\n",
+        body = {"_spec": SPEC, **{k: v for k, v in r.items() if k != "_spec"}}
+        (TEXT_DIR / f"{slug}.json").write_text(json.dumps(body, indent=1, ensure_ascii=False) + "\n",
                                                encoding="utf-8")
 
 
