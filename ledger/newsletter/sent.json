@@ -1,0 +1,14 @@
+{
+ "_spec": {
+  "version": 1,
+  "writer": "scripts/newsletter/story_email.py",
+  "note": "Every story emailed to the Texas AI Docket list. date is the article's date, claimed before the send so no story is ever mailed twice."
+ },
+ "sent": [
+  {
+   "date": "2026-12-02",
+   "title": "TSMC asks College Station ISD to limit its school tax, an estimated $354,128,128",
+   "sent_on": "2026-12-02"
+  }
+ ]
+}
