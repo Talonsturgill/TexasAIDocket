@@ -11,7 +11,7 @@ The Killeen Planning and Zoning Commission voted against a conditional use permi
 - Public access: Public meeting
 - Take part: https://www.kwtx.com/2026/04/28/killeen-planning-commission-denies-permit-proposed-data-center/
 
-- Last checked: 2026-11-27
+- Last checked: 2026-12-02
 
 ## Dates
 
@@ -55,6 +55,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-08 · Killeen's planning commission vote against the ONMINE data center permit still reads as recorded.
 - 2026-11-12 · The city's own page still carries the commission's vote against the ONMINE permit.
 - 2026-11-27 · Killeen's planning commission vote against the data center permit still reads as reported. The television account of the meeting is closed to rereading, so what it said stands on its earlier reading.
+- 2026-12-02 · The Killeen agenda and the account of the commission's vote both read as cited. The television station's report stays closed to rereading by its own robots file.
 
 ## Evidence
 

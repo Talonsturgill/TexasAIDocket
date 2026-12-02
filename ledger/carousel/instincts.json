@@ -145,7 +145,8 @@
         "2026-09-18",
         "2026-09-27",
         "2026-10-02",
-        "2026-10-05"
+        "2026-10-05",
+        "2026-12-02"
       ],
       "contradicted": []
     },
@@ -237,7 +238,8 @@
         "2026-11-19",
         "2026-11-20",
         "2026-11-25",
-        "2026-11-27"
+        "2026-11-27",
+        "2026-12-02"
       ],
       "contradicted": []
     },
@@ -288,7 +290,8 @@
         "2026-10-30",
         "2026-11-13",
         "2026-11-24",
-        "2026-11-29"
+        "2026-11-29",
+        "2026-12-02"
       ],
       "contradicted": []
     },
@@ -2052,6 +2055,22 @@
       "learned": "2026-11-30",
       "instinct": "Re-run assemble.py after every render, however small, and before spawning a scorer, because the judges read the contact sheet and PDF and those do not follow the PNGs on their own.",
       "evidence": "No. 91 round 1, frames repaired after assembly reached the panel through a stale contact sheet and PDF, and the integrity judge charged a hard fail that re-assembling cleared.",
+      "confirmed": [],
+      "contradicted": []
+    },
+    {
+      "id": "rewrite-a-repair-from-the-quote",
+      "learned": "2026-12-02",
+      "instinct": "When a judge sends a sentence back, rewrite it from the claim's verbatim quote and never from the claim's text, because the text is where the excess came from.",
+      "evidence": "No. 92 repaired round 1's hard fail by rescoping slide 8 to 'TSMC's only signed land agreement is with a broker', and round 2's integrity judge failed it because 'only' came from c27's paraphrase, not its quote, the same shape as round 1's c20 range.",
+      "confirmed": [],
+      "contradicted": []
+    },
+    {
+      "id": "change-the-form-not-the-shader",
+      "learned": "2026-12-02",
+      "instinct": "When a surface reads as a flat slab after two material passes, give it geometry that catches the light, such as segments, joints or chamfers, instead of a third shader tweak.",
+      "evidence": "No. 92 frame 1's gold crowns stayed a blank slab through a brushed shader and a hue restore. The art director accepted them on the pass that rebuilt each crown as one metre anodised segments with recessed joints.",
       "confirmed": [],
       "contradicted": []
     }

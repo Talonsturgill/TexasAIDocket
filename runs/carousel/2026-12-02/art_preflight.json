@@ -1,0 +1,243 @@
+{
+  "version": 2,
+  "selected": [
+    1,
+    4,
+    9
+  ],
+  "inputs": {
+    "slides/slide-01.html": "2d3ca1e4c39583a8e7eb7133029ad0a6649cdd33236717d051a578a240984836",
+    "render/slide-01.png": "24d9b629d4ce65c8ed405093a154710d30fb4b66dbd050d12737285d46530add",
+    "assets/js/deck/2026-12-02-levy-bespoke.js": "3dfb7188d9aef30f1830429749b41db5e0346d7a71690a2e6fb2df0651c6b359",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-04.html": "7828de84ac964fd98d89e525b306ab0b625d2f0ae948c745dbf933e0849a8e43",
+    "render/slide-04.png": "868d77699bffa7a5655f4197ab1036b8aeb87f39d7435aab42c45642062acb03",
+    "slides/slide-09.html": "7a9515cc2102a128fed9916fe2d162411bbfc2167c593972c6b90c270344d0ac",
+    "render/slide-09.png": "1ef312844d7b051d7b9452c1b83e0aba252d6e3e3f877adfc11597de4ea3249e"
+  },
+  "value_measurements": [
+    {
+      "frame": "slide-01.png",
+      "median_L": 47.2,
+      "mid": 0.776,
+      "dark": 0.005,
+      "grey_mid": 0.143,
+      "vivid": 0.668,
+      "median_C": 49.0
+    },
+    {
+      "frame": "slide-04.png",
+      "median_L": 47.7,
+      "mid": 0.762,
+      "dark": 0.0,
+      "grey_mid": 0.038,
+      "vivid": 0.718,
+      "median_C": 47.4
+    },
+    {
+      "frame": "slide-09.png",
+      "median_L": 24.6,
+      "mid": 0.317,
+      "dark": 0.149,
+      "grey_mid": 0.008,
+      "vivid": 0.823,
+      "median_C": 59.7
+    }
+  ],
+  "review": {
+    "decision": "accept",
+    "inputs": {
+      "slides/slide-01.html": "2d3ca1e4c39583a8e7eb7133029ad0a6649cdd33236717d051a578a240984836",
+      "render/slide-01.png": "24d9b629d4ce65c8ed405093a154710d30fb4b66dbd050d12737285d46530add",
+      "assets/js/deck/2026-12-02-levy-bespoke.js": "3dfb7188d9aef30f1830429749b41db5e0346d7a71690a2e6fb2df0651c6b359",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-04.html": "7828de84ac964fd98d89e525b306ab0b625d2f0ae948c745dbf933e0849a8e43",
+      "render/slide-04.png": "868d77699bffa7a5655f4197ab1036b8aeb87f39d7435aab42c45642062acb03",
+      "slides/slide-09.html": "7a9515cc2102a128fed9916fe2d162411bbfc2167c593972c6b90c270344d0ac",
+      "render/slide-09.png": "1ef312844d7b051d7b9452c1b83e0aba252d6e3e3f877adfc11597de4ea3249e"
+    },
+    "frames": [
+      {
+        "slide": 1,
+        "role": "cover",
+        "subject": "A rail of twenty levy pillars in Brazos pasture on a red clay strip. Each gold crown is a stack of chamfered anodised segments, one per metre, with a recessed dark joint and a bright lip between segments. The near construction-year pillars are almost all gold and the tallest is about 45 percent of the frame height. The 2032 pillar has a small person at its base and is half concrete with form tie holes, half gold. The rail steps away to the right until the far pillars are plain concrete.",
+        "visual_consequence": "Without the headline, a reader sees that most of each early year's height is gold, roughly half of the 2032 pillar is gold, and the far pillars carry none. Because the gold is built from countable equal segments, a reader can see the loss as so many units per year falling away down the rail. The person gives the scale. The gold matches frame 4's story pole.",
+        "weakness": "The repair landed. Every crown is articulated by segment joints that throw a dark shadow line, with a lit chamfer lip catching the key. The footing band is a feathered, speckled dark clay band at grade, its top edge still fairly crisp on the nearer pillars. Residual: the near-left crown's key-lit face is washed to pale cream, and the post oak at the left edge is a flat sprite. Neither breaks the frame at feed size.",
+        "repair": "none required",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "slides/slide-01.html": "2d3ca1e4c39583a8e7eb7133029ad0a6649cdd33236717d051a578a240984836",
+          "render/slide-01.png": "24d9b629d4ce65c8ed405093a154710d30fb4b66dbd050d12737285d46530add",
+          "assets/js/deck/2026-12-02-levy-bespoke.js": "3dfb7188d9aef30f1830429749b41db5e0346d7a71690a2e6fb2df0651c6b359",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+        }
+      },
+      {
+        "slide": 4,
+        "role": "evidence",
+        "subject": "Seen from a worm's eye: two freestanding modular brick piers on courtyard paving in front of a brick school wing with a red canopy. The tall pier rises about 75 percent of the frame height and the short one is about half its height. A story pole stands between them, wood over the short pier's courses and dusk gold over the courses it lacks. The pole now ends in the same cast stone coping slab that caps both piers.",
+        "visual_consequence": "At 432 px one pier is plainly about twice the other. The gold run starts where the short pier's coping sits and ends under a coping identical to the tall pier's, so a reader sees without the headline that the gold is the missing half of the 2032 levy.",
+        "weakness": "The caps still sit 30 to 50 native px apart because the tall pier stands nearer the lens, which reads as perspective at 432 px. The pier bases carry none of the planned weathering and the school wing's windows are flat grey panes. The frame reads without either fix.",
+        "repair": "none required",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-02-levy-bespoke.js": "3dfb7188d9aef30f1830429749b41db5e0346d7a71690a2e6fb2df0651c6b359",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-04.html": "7828de84ac964fd98d89e525b306ab0b625d2f0ae948c745dbf933e0849a8e43",
+          "render/slide-04.png": "868d77699bffa7a5655f4197ab1036b8aeb87f39d7435aab42c45642062acb03"
+        }
+      },
+      {
+        "slide": 9,
+        "role": "close",
+        "subject": "A board meeting room seen from just behind the empty public podium. The podium carries a gooseneck microphone, a sheet of paper and a three-light timer. Defocused residents sit in blue chairs on both sides. The panelled wood dais behind has empty black chairs, small microphones and a US flag, under an indigo wall with window light falling across it.",
+        "visual_consequence": "Without the headline, it reads as an open public meeting: the microphone at the podium is free and the board's seats are empty, so the reader's next step is to speak there. The frame stays violet and indigo rather than black.",
+        "weakness": "The podium now carries vertical veneer at the dais panels' density, so the horizontal smear is gone. Minor: the ledge and cap rail take vertical stripes across their grain, and one pale bald resident head reads as an unshaded sphere. Neither shows at feed size.",
+        "repair": "none required",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-02-levy-bespoke.js": "3dfb7188d9aef30f1830429749b41db5e0346d7a71690a2e6fb2df0651c6b359",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-09.html": "7a9515cc2102a128fed9916fe2d162411bbfc2167c593972c6b90c270344d0ac",
+          "render/slide-09.png": "1ef312844d7b051d7b9452c1b83e0aba252d6e3e3f877adfc11597de4ea3249e"
+        }
+      }
+    ],
+    "reviewer": "carousel-art-director",
+    "passes": 5,
+    "rebound": "2026-12-02: slides 1 and 9 took fig_inject's FIG line after acceptance; their renders are byte-identical to the reviewed PNGs, so the accepted review is rebound to the new source hashes"
+  },
+  "plan": {
+    "hardest_frame": 4,
+    "visual_argument": "The Comptroller's twenty year table made physical in Brazos County. Every figure is a measured object read against something whose size a Texan knows: a rail of twenty concrete levy pillars at one metre per $10 million with the estimated loss cast in dusk gold, a sawn bar, two school brick piers, a machined plate of the table's twenty rows, a walnut case of ten gilt weights. The gold always means one thing, the estimated school levy loss. The bookends are the place and the process, where nothing is measured because nothing is decided: the county, a shut ranch gate, the board room.",
+    "build_risk": "Frame 4 must make 81 courses against 41 read at 432 px as one pier twice the other, with a gold story pole over the 40 missing courses, under a worm's eye at a school wing, without the brick turning into a hatch texture or the pole vanishing.",
+    "distinct_from_recent": "Nov 30 drew a skin patch in tweezers, a lab bench, element field reliefs, seat racks, a shim stack and a dimpled strip. Nov 29 drew a Hill Country low water crossing, a tiled watershed relief and a liquid cooled hall. Nov 27 drew a violet server rack, paper reams and a Register page. Nov 14 drew wafer boats on a bench. None drew concrete pillars in a pasture, a sawn bar, brick piers, a weight case, a ranch gate or a board room seen from the podium."
+  },
+  "frame_inputs": {
+    "1": {
+      "slides/slide-01.html": "2d3ca1e4c39583a8e7eb7133029ad0a6649cdd33236717d051a578a240984836",
+      "render/slide-01.png": "24d9b629d4ce65c8ed405093a154710d30fb4b66dbd050d12737285d46530add",
+      "assets/js/deck/2026-12-02-levy-bespoke.js": "3dfb7188d9aef30f1830429749b41db5e0346d7a71690a2e6fb2df0651c6b359",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+    },
+    "4": {
+      "assets/js/deck/2026-12-02-levy-bespoke.js": "3dfb7188d9aef30f1830429749b41db5e0346d7a71690a2e6fb2df0651c6b359",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-04.html": "7828de84ac964fd98d89e525b306ab0b625d2f0ae948c745dbf933e0849a8e43",
+      "render/slide-04.png": "868d77699bffa7a5655f4197ab1036b8aeb87f39d7435aab42c45642062acb03"
+    },
+    "9": {
+      "assets/js/deck/2026-12-02-levy-bespoke.js": "3dfb7188d9aef30f1830429749b41db5e0346d7a71690a2e6fb2df0651c6b359",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-09.html": "7a9515cc2102a128fed9916fe2d162411bbfc2167c593972c6b90c270344d0ac",
+      "render/slide-09.png": "1ef312844d7b051d7b9452c1b83e0aba252d6e3e3f877adfc11597de4ea3249e"
+    }
+  },
+  "needs_review": [],
+  "shipped_inputs": {
+    "slides/slide-01.html": "2d3ca1e4c39583a8e7eb7133029ad0a6649cdd33236717d051a578a240984836",
+    "slide-01.png": "24d9b629d4ce65c8ed405093a154710d30fb4b66dbd050d12737285d46530add",
+    "slides/slide-04.html": "7828de84ac964fd98d89e525b306ab0b625d2f0ae948c745dbf933e0849a8e43",
+    "slide-04.png": "868d77699bffa7a5655f4197ab1036b8aeb87f39d7435aab42c45642062acb03",
+    "slides/slide-09.html": "7a9515cc2102a128fed9916fe2d162411bbfc2167c593972c6b90c270344d0ac",
+    "slide-09.png": "1ef312844d7b051d7b9452c1b83e0aba252d6e3e3f877adfc11597de4ea3249e"
+  },
+  "encodings": [
+    {
+      "to": "slide-01.png",
+      "to_sha256": "24d9b629d4ce65c8ed405093a154710d30fb4b66dbd050d12737285d46530add",
+      "from_sha256": "24d9b629d4ce65c8ed405093a154710d30fb4b66dbd050d12737285d46530add",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-04.png",
+      "to_sha256": "868d77699bffa7a5655f4197ab1036b8aeb87f39d7435aab42c45642062acb03",
+      "from_sha256": "868d77699bffa7a5655f4197ab1036b8aeb87f39d7435aab42c45642062acb03",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-09.png",
+      "to_sha256": "1ef312844d7b051d7b9452c1b83e0aba252d6e3e3f877adfc11597de4ea3249e",
+      "from_sha256": "1ef312844d7b051d7b9452c1b83e0aba252d6e3e3f877adfc11597de4ea3249e",
+      "psnr_db": 999.0
+    }
+  ]
+}

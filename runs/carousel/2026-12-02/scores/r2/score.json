@@ -1,0 +1,211 @@
+{
+ "weighted_score": 7.452,
+ "judges": [
+  6.84,
+  7.652,
+  7.59
+ ],
+ "spread": 0.812,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.3,
+   "weight": 0.22,
+   "judges": [
+    7.2,
+    7.3,
+    7.7
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.8,
+   "weight": 0.12,
+   "judges": [
+    7.6,
+    7.8,
+    8.0
+   ]
+  },
+  "claim_integrity": {
+   "score": 7.8,
+   "weight": 0.2,
+   "judges": [
+    5.0,
+    8.0,
+    7.8
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.0,
+   "weight": 0.16,
+   "judges": [
+    7.0,
+    8.0,
+    7.0
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.6,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.6,
+    7.8
+   ]
+  },
+  "voice": {
+   "score": 7.2,
+   "weight": 0.1,
+   "judges": [
+    7.2,
+    7.2,
+    7.3
+   ]
+  },
+  "variety": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  }
+ },
+ "hard_fails": [
+  "Slide 8 headline 'TSMC's only signed land agreement is with a broker' states an unscoped universal about the company. Its cited claim c27 quotes only that the executed agreement in this application is 'simply with a real estate broker that Applicant authorized to begin negotiating for land'. Fix: scope it to this application and drop 'only', rewrite c27's text to match its quote, and scope the caption's opening line the same way."
+ ],
+ "hard_fails_by_judge": [
+  {
+   "judge": 1,
+   "fail": "Slide 8 headline 'TSMC's only signed land agreement is with a broker' states an unscoped universal about the company. Its cited claim c27 quotes only that the executed agreement in this application is 'simply with a real estate broker that Applicant authorized to begin negotiating for land'. Fix: scope it to this application and drop 'only', rewrite c27's text to match its quote, and scope the caption's opening line the same way."
+  }
+ ],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 2 refused on the threshold, not on a fault, and scored 7.652 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 7.59 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 2,
+   "score": 7.652,
+   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.652 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 3,
+   "score": 7.59,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.59 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "note": "the judges disagree by 0.81, which is wider than 0.75. The deck is not understood yet and the disagreement is worth more than the median. Read the outlier's reasoning before acting on the number",
+ "contested": [
+  "claim_integrity"
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 3,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Two sawhorses on an empty peach sweep with pebble confetti. The gold piece reads as a flat box.",
+     "fix": "Give the gold offcut a sawn end face facing the camera, remove the pebble scatter and seat the sawhorses on a worn plank floor."
+    },
+    {
+     "judge": 2,
+     "problem": "The subject sits in the lower 45% on a featureless peach floor with confetti gravel. The gold half is an untextured flat box.",
+     "fix": "Drop the camera to bench height and push in so the bars and kerf span the width and fill half the frame. Give the gold bar a brushed cast-metal material with a bevel, and a shop floor with sawdust."
+    },
+    {
+     "judge": 3,
+     "problem": "The sawhorses and bar fill only the bottom 45 percent on a peach void, and nothing on the frame says that gold is the loss.",
+     "fix": "Push the camera in so the sawn bar fills at least half the frame, and add an accent pill on the gold half reading the estimated loss."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The ledger is almost flat under glass and reads as a bar chart. The 2027 to 2031 bars render a muddy ochre.",
+     "fix": "Turn the plate to a raking three-quarter view under the low key, raise each bar's relief, and give the bars under the glass the deck's gold albedo."
+    },
+    {
+     "judge": 3,
+     "problem": "A flat horizontal bar chart in a brushed-blue glass case with no world, light direction or contact.",
+     "fix": "Rebuild the 20 years as physical slabs on a bench under one raking key with cast shadows, the 2027 to 2031 group all gold and stood apart."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The board room reads as a stock courtroom with a raised dais, a US flag and smeared avatar residents.",
+     "fix": "Replace the dais with a trustees' table at floor level with name plates, and cut the crowd to three or four modelled backs."
+    },
+    {
+     "judge": 3,
+     "problem": "A generic courtroom-style room with a judge's bench, a US flag and a blurred crowd. Nothing makes it a College Station ISD board room.",
+     "fix": "Dress the dais as a school board, with a nameplate row, a Texas flag beside the US flag and a district seal shape without text."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The tallest gold crown carries a muddy violet-to-gold gradient, and blurred wash blobs behind the kicker and counter read as plates.",
+     "fix": "Give the tallest crown the same anodised gold as its neighbours, and replace the per-element blobs with one sky typeWash."
+    },
+    {
+     "judge": 2,
+     "problem": "The tallest far pillar's top is graded to a dirty violet brown, the figure is crude at its size, and a blurred navy plate holds the dek.",
+     "fix": "Fix the pillar-top material so the cap stays gold, move the figure back, and lower the horizon so the dek sits on clear sky."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The dek sits on a heavy navy wash over busy sprite grass, and the chain and padlock read as primitives.",
+     "fix": "Lower the camera so clear sky carries the type, and re-material the padlock and chain as galvanised steel."
+    },
+    {
+     "judge": 2,
+     "problem": "Body copy on a visible wash plate, gate post texture seams, and the broker paper small and pale.",
+     "fix": "Bring the camera in on the chained post and the signed sheet, fix the post's UV seams, and set the type in the sky without a plate."
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 3,
+     "problem": "machine_qa flags the bottom third as dead. The lower half is a flat velvet lid under type, and the lifted weight floats without contact.",
+     "fix": "Tilt the camera so the open tray runs to the bottom edge and rest the lifted weight on the lid with a contact shadow."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 2,
+ "rounds": 2,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 2,
+ "rung": 7.7,
+ "craft_floor": "waiting, because a hard fail is repaired first"
+}

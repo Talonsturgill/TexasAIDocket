@@ -1,0 +1,231 @@
+<!doctype html>
+<!-- 2026-12-02, frame 7 of 9, WHAT IT PUTS UP (c17 c21 c22 c23 c32). BESPOKE, LOOK V2 explainer. A fitted walnut case
+     of equal dusk gold knob weights in indigo felt pockets, shot in the studio from high in front. Its lid lies open
+     flat toward the camera, so the lid's broad indigo felt carries the type. Nine weights sit in their pockets and one
+     stands lifted out on the lid's felt, just past the hinge, beside its empty pocket. The count of weights is read from
+     window.FIG.bond_share_pct (100 over it) and checked in code. No text, mark or numeral is drawn. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:842px; width:600px; text-align:left">The bond is one tenth of the estimated benefit</h1>
+<p class="dek" data-follow="18" style="left:82px; width:880px; font-size:28px">The performance bond is set at $35,412,813, the one weight of ten lifted out. The law requires 35 jobs paying at least $73,603. The county projects at least 2,099 direct jobs averaging $133,000.</p>
+<script>window.FIG = {"bond_share_pct": 10};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-02-levy-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The bond and the jobs", counter: "07 / 09", src: "c17 c21 c22 c23 c32", fit: { min: 68, max: 80, maxLines: 3 } });
+
+  /* HONEST. The set holds 100 / FIG.bond_share_pct equal weights; exactly one is lifted out. Checked three ways below:
+   * the pocket list, the weights built, and the weights standing in a pocket against the one standing on the lid. */
+  const PCT = window.FIG.bond_share_pct;
+  if (!(PCT > 0) || 100 % PCT !== 0) throw new Error('FIG.bond_share_pct must divide 100 into whole weights, got ' + PCT);
+  const NW = 100 / PCT, LIFTED = 1;
+  const COLS = NW % 5 === 0 ? 5 : NW, ROWS = NW / COLS;
+  if (COLS * ROWS !== NW) throw new Error('the case grid ' + COLS + ' x ' + ROWS + ' does not hold ' + NW + ' weights');
+
+  const R = CH.stage(TXT, gl, W, { fov: 30, near: 0.1, far: 120, fog: 0 });
+  const P = CH.P;
+  TXT.studio(R, Object.assign(CH.studioOpts({ w: 9, d: 8 }), { softbox: 5.0, env: 0.95, hemi: 0.6, floor: '#2262c4', wall: '#2a6fd0', top: '#1a4fae' }));
+
+  /* ---- MATERIALS: oiled walnut, indigo felt, dusk gold, nickel ------------------------------------------------ */
+  const grain = CH.canvasTex(THREE, 2048, 1024, (g, w, h) => {
+    const r = CH.rng(7071);
+    g.fillStyle = '#6e3a1f'; g.fillRect(0, 0, w, h);
+    /* figured walnut: long cathedral flames whose x waves are whole periods across the tile, drawn at y and y +/- h, so
+     * the tile wraps seamlessly both ways */
+    for (let k = 0; k < 1100; k++) {
+      const y = r() * h, amp = 3 + r() * 22, n1 = 1 + Math.floor(r() * 3), n2 = 3 + Math.floor(r() * 5), ph = r() * 6.3, lw = 0.6 + r() * 2.8;
+      const dark = r() < 0.6; g.strokeStyle = dark ? 'rgba(46,18,9,' + (0.08 + r() * 0.22) + ')' : 'rgba(176,104,56,' + (0.05 + r() * 0.12) + ')';
+      g.lineWidth = lw;
+      [-h, 0, h].forEach((oy) => { g.beginPath();
+        for (let x = 0; x <= w; x += 8) { const t = x / w * 2 * Math.PI, yy = oy + y + amp * Math.sin(n1 * t + ph) + amp * 0.25 * Math.sin(n2 * t + ph * 2); x === 0 ? g.moveTo(x, yy) : g.lineTo(x, yy); }
+        g.stroke(); });
+    }
+    for (let k = 0; k < 5000; k++) { g.fillStyle = 'rgba(40,16,8,' + (0.12 + r() * 0.22) + ')'; g.fillRect(r() * w, r() * h, 2 + r() * 8, 1); }
+  });
+  grain.wrapS = grain.wrapT = THREE.RepeatWrapping; grain.repeat.set(0.28, 0.8); grain.offset.set(0.5, 0.37);
+  /* the side rails take the same board turned a quarter, so the grain changes direction at each mitre */
+  const grainZ = grain.clone(); grainZ.needsUpdate = true; grainZ.rotation = Math.PI / 2; grainZ.repeat.set(0.8, 0.28); grainZ.offset.set(0.21, 0.5);
+  const walnut = new THREE.MeshPhysicalMaterial({ name: 'walnut-case', color: 0xffffff, map: grain, roughness: 0.55, metalness: 0, clearcoat: 0.4, clearcoatRoughness: 0.35 });
+  walnut.userData.txSurface = 'wood';
+  const walnutZ = walnut.clone(); walnutZ.map = grainZ; walnutZ.name = 'walnut-case-side'; walnutZ.userData.txSurface = 'wood';
+  const fuzz = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    const im = g.createImageData(w, h), r = CH.rng(311);
+    for (let k = 0; k < w * h; k++) { const v = 200 + Math.floor(r() * 55); im.data[4 * k] = im.data[4 * k + 1] = im.data[4 * k + 2] = v; im.data[4 * k + 3] = 255; }
+    g.putImageData(im, 0, 0);
+  }, [3, 3]);
+  const felt = new THREE.MeshPhysicalMaterial({ name: 'felt-indigo', color: 0x3a218c, map: fuzz, roughness: 0.98, metalness: 0,
+    sheen: 1, sheenColor: 0xb08cff, sheenRoughness: 0.45 });
+  felt.userData.txSurface = 'fabric';
+  const feltDeep = felt.clone(); feltDeep.name = 'felt-indigo-pocket'; feltDeep.color = new THREE.Color(0x1c0f5c); feltDeep.userData.txSurface = 'fabric';
+  /* the weights: the deck's dusk gold (#E3A43A albedo), turned and brushed, warmer than the chassis's anodised finish */
+  const gilt = new THREE.MeshPhysicalMaterial({ name: 'lv-loss-gold-brushed', color: 0xe3a43a, metalness: 0.42, roughness: 0.36, envMapIntensity: 0.55, sheen: 0.12, sheenColor: 0xffc84a, anisotropy: 0.4, anisotropyRotation: Math.PI / 2, clearcoat: 0.25, clearcoatRoughness: 0.3 });
+  gilt.userData.txSurface = 'metal';
+  const nickel = new THREE.MeshPhysicalMaterial({ name: 'nickel-hinge', color: 0xc4c8d0, metalness: 1, roughness: 0.26, clearcoat: 0.3 });
+  nickel.userData.txSurface = 'metal';
+
+  /* ---- DIMENSIONS (studio units; one unit is about a decimetre of a real case) -------------------------------- */
+  const PITCH = 0.62, RP = 0.235, RW = 0.2, T = 0.18;
+  const WIN = COLS * PITCH, DIN = ROWS * PITCH, WO = WIN + 2 * T, DO = DIN + 2 * T;
+  const HB = 0.44, FELT_TOP = HB - 0.035, POCKET = 0.3, HL = 0.44, GAP = 0.03;
+  const roundRect = (x0, z0, x1, z1, r) => { const s = new THREE.Shape();
+    s.moveTo(x0 + r, z0); s.lineTo(x1 - r, z0); s.quadraticCurveTo(x1, z0, x1, z0 + r); s.lineTo(x1, z1 - r); s.quadraticCurveTo(x1, z1, x1 - r, z1);
+    s.lineTo(x0 + r, z1); s.quadraticCurveTo(x0, z1, x0, z1 - r); s.lineTo(x0, z0 + r); s.quadraticCurveTo(x0, z0, x0 + r, z0); return s; };
+  const rectPath = (x0, z0, x1, z1, r) => { const p = new THREE.Path();
+    p.moveTo(x0 + r, z0); p.lineTo(x0, z0 + r); p.lineTo(x0, z1 - r); p.lineTo(x0 + r, z1); p.lineTo(x1 - r, z1); p.lineTo(x1, z1 - r); p.lineTo(x1, z0 + r); p.lineTo(x1 - r, z0); p.lineTo(x0 + r, z0); return p; };
+  /* extrude a plan shape (x, z) upward from y0 by h, edges bevelled */
+  const slab = (shape, y0, h, mat, bev) => {
+    bev = bev == null ? 0.02 : bev;
+    const geo = new THREE.ExtrudeGeometry(shape, { depth: Math.max(0.001, h - 2 * bev), bevelEnabled: bev > 0, bevelThickness: bev, bevelSize: bev, bevelSegments: 3, curveSegments: 48 });
+    geo.rotateX(Math.PI / 2); geo.translate(0, y0 + h - bev, 0);
+    const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; return m;
+  };
+
+  const caseG = new THREE.Group();
+  /* THE BASE: hinge on z = 0, base running back to z = -DO */
+  const bz0 = -DO, bz1 = 0;
+  /* a walnut frame of four mitred rails: front and back run along x, the sides along z, each with its own grain */
+  const frame = (z0, z1, h) => {
+    const poly = (pts) => { const s = new THREE.Shape(); s.moveTo(pts[0][0], pts[0][1]); pts.slice(1).forEach((q) => s.lineTo(q[0], q[1])); return s; };
+    const xo = WO / 2, xi = WIN / 2, zi0 = z0 + T, zi1 = z1 - T;
+    caseG.add(slab(poly([[-xo, z0], [xo, z0], [xi, zi0], [-xi, zi0]]), 0, h, walnut, 0.018));
+    caseG.add(slab(poly([[-xo, z1], [-xi, zi1], [xi, zi1], [xo, z1]]), 0, h, walnut, 0.018));
+    caseG.add(slab(poly([[-xo, z0], [-xi, zi0], [-xi, zi1], [-xo, z1]]), 0, h, walnutZ, 0.018));
+    caseG.add(slab(poly([[xo, z0], [xo, z1], [xi, zi1], [xi, zi0]]), 0, h, walnutZ, 0.018));
+  };
+  frame(bz0, bz1, HB);
+  caseG.add(slab(roundRect(-WO / 2 + 0.05, bz0 + 0.05, WO / 2 - 0.05, bz1 - 0.05, 0.06), 0, 0.05, walnut, 0));
+  /* THE FELT INSERT with its pockets */
+  const pockets = [];
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++)
+    pockets.push({ r, c, x: -WIN / 2 + PITCH * (c + 0.5), z: bz1 - T - PITCH * (r + 0.5) });
+  if (pockets.length !== NW) throw new Error('the insert cuts ' + pockets.length + ' pockets, the figure makes ' + NW);
+  { const s = roundRect(-WIN / 2 + 0.005, bz0 + T + 0.005, WIN / 2 - 0.005, bz1 - T - 0.005, 0.02);
+    pockets.forEach((p) => { const h = new THREE.Path(); h.absarc(p.x, p.z, RP, 0, Math.PI * 2, true); s.holes.push(h); });
+    caseG.add(slab(s, FELT_TOP - POCKET, POCKET, felt, 0.045)); }
+  caseG.add(slab(roundRect(-WIN / 2 + 0.005, bz0 + T + 0.005, WIN / 2 - 0.005, bz1 - T - 0.005, 0.02), 0.048, FELT_TOP - POCKET - 0.048 + 0.004, feltDeep, 0));
+
+  /* THE LID, opened flat toward the camera: a shallower walnut tray, its felt a padded panel */
+  const lz0 = GAP, lz1 = GAP + DO;
+  frame(lz0, lz1, HL);
+  caseG.add(slab(roundRect(-WO / 2 + 0.05, lz0 + 0.05, WO / 2 - 0.05, lz1 - 0.05, 0.06), 0, 0.08, walnut, 0));
+  const LID_FELT = HL - 0.03;
+  { const pad = TXT.roundedBox(WIN - 0.01, LID_FELT - 0.06, DIN - 0.01, 0.05, felt); pad.position.set(0, 0.06 + (LID_FELT - 0.06) / 2, (lz0 + lz1) / 2);
+    pad.castShadow = true; pad.receiveShadow = true; caseG.add(pad); }
+  /* nickel hinges straddling the joint */
+  [-1, 1].forEach((sg) => {
+    const x = sg * WIN * 0.3;
+    /* a nickel barrel hinge laid open flat: two leaves screwed to the rails, five knuckles on one pin */
+    const parts = [], LW = 0.42, LD = 0.11, BR = 0.032;
+    [-1, 1].forEach((side) => {
+      const leaf = TXT.roundedBox(LW, 0.012, LD, 0.004, nickel); leaf.position.set(x, HB + 0.006, GAP / 2 + side * (LD / 2 + 0.012)); caseG.add(leaf); parts.push(leaf);
+      [-0.13, 0, 0.13].forEach((dx) => { const sc = new THREE.Mesh(new THREE.SphereGeometry(0.018, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), nickel); sc.scale.y = 0.45;
+        sc.position.set(x + dx, HB + 0.012, GAP / 2 + side * (LD / 2 + 0.02)); caseG.add(sc); parts.push(sc); });
+    });
+    for (let k = 0; k < 5; k++) { const kn = new THREE.Mesh(new THREE.CylinderGeometry(BR, BR, LW / 5 - 0.006, 32), nickel); kn.rotation.z = Math.PI / 2; kn.position.set(x - LW / 2 + LW / 10 + k * LW / 5, HB + BR * 0.55, GAP / 2); caseG.add(kn); parts.push(kn); }
+    [-1, 1].forEach((e) => { const cap = new THREE.Mesh(new THREE.SphereGeometry(0.016, 16, 10), nickel); cap.position.set(x + e * (LW / 2 + 0.006), HB + BR * 0.55, GAP / 2); caseG.add(cap); parts.push(cap); });
+    parts.forEach((m) => { m.castShadow = true; m.receiveShadow = true; });
+  });
+  TXT.add(R, caseG);
+  TXT.contact(R, caseG);
+
+  /* ---- THE WEIGHTS: a turned knob weight, body, shoulder, neck and knob -------------------------------------- */
+  /* a chamfered foot, a turned groove round the body, a rolled shoulder, a collar ring at the neck */
+  const prof = [[0, 0.004], [RW - 0.05, 0], [RW - 0.004, 0.046], [RW, 0.052], [RW, 0.25], [RW - 0.014, 0.258], [RW - 0.014, 0.272], [RW, 0.28], [RW, 0.325],
+    [RW - 0.006, 0.348], [RW - 0.026, 0.363], [0.13, 0.374], [0.104, 0.378], [0.106, 0.386], [0.104, 0.398], [0.086, 0.402], [0.07, 0.41], [0.066, 0.43]];
+  const KC = 0.535, KR = 0.105;
+  for (let k = 0; k <= 14; k++) { const a = -0.98 + (Math.PI / 2 + 0.98) * k / 14; prof.push([Math.max(0, KR * Math.cos(a)), KC + KR * Math.sin(a)]); }
+  prof.push([0, KC + KR]);
+  const weightGeo = new THREE.LatheGeometry(prof.map((p) => new THREE.Vector2(p[0], p[1])), 96);
+  const SEAT = FELT_TOP - POCKET + 0.005;
+  const EMPTY = pockets.find((p) => p.r === 0 && p.c === Math.min(COLS - 1, 3));
+  const weights = [];
+  pockets.forEach((p) => {
+    if (p === EMPTY) return;
+    const m = new THREE.Mesh(weightGeo, gilt); m.position.set(p.x, SEAT, p.z); m.rotation.y = p.c * 0.7; m.castShadow = true; m.receiveShadow = true;
+    m.userData.weight = 'seated'; TXT.add(R, m); weights.push(m);
+  });
+  /* the lifted weight shows the camera its whole turned flank, which the pockets hide on the others: the same gilt, with
+   * the bright studio floor kept out of that flank so it reads gold rather than cream */
+  const giltOut = gilt.clone(); giltOut.envMapIntensity = 0.28; giltOut.sheen = 0; giltOut.userData.txSurface = 'metal';
+  const lifted = new THREE.Mesh(weightGeo, giltOut);
+  lifted.position.set(EMPTY.x, LID_FELT, lz0 + T + RW + PITCH * 0.55); lifted.castShadow = true; lifted.receiveShadow = true; lifted.userData.weight = 'lifted';
+  TXT.add(R, lifted); weights.push(lifted);
+  TXT.contact(R, lifted, { dirt: false });
+  /* radial decals: alpha from a function of r in [0, 1] of the plane's half width */
+  const radial = (fn, col) => { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'), im = g.createImageData(512, 512);
+    for (let j = 0; j < 512; j++) for (let i = 0; i < 512; i++) { const rr = Math.hypot(i - 255.5, j - 255.5) / 256, q = 4 * (j * 512 + i); im.data[q] = col[0]; im.data[q + 1] = col[1]; im.data[q + 2] = col[2]; im.data[q + 3] = Math.round(255 * Math.max(0, Math.min(1, fn(rr)))); }
+    g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+  const decal = (tex, half, x, y, z, op) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(half * 2, half * 2), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, opacity: op == null ? 1 : op, toneMapped: true }));
+    m.material.userData.txSurface = false; m.userData.txBevel = false; m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.renderOrder = 4; R.scene.add(m); return m; };
+  /* the dent: the felt pressed down round the foot, a tight dark ring and a faint raised sheen just beyond it */
+  decal(radial((rr) => { const d = rr * 1.5; return d < 1 ? 0.9 : d < 1.06 ? 0.9 * (1 - (d - 1) / 0.06) : d < 1.22 ? 0.18 * Math.sin((d - 1.06) / 0.16 * Math.PI) : 0; }, [10, 6, 44]), RW * 1.5, lifted.position.x, LID_FELT + 0.002, lifted.position.z);
+  /* the felt's nap rolls into each pocket: a soft shadowed lip just outside every rim */
+  pockets.forEach((p) => decal(radial((rr) => { const d = rr * 1.3; return d < 1 ? 0 : d < 1.2 ? 0.42 * (1 - (d - 1) / 0.2) : 0; }, [12, 6, 50]), RP * 1.3, p.x, FELT_TOP + 0.003, p.z));
+  /* the empty pocket goes deep: occlusion pooled on its floor and darkening down its wall */
+  decal(radial((rr) => 0.55 + 0.4 * rr, [10, 6, 40]), RP, EMPTY.x, FELT_TOP - POCKET + 0.009, EMPTY.z);
+  { const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
+    gr.addColorStop(0, 'rgba(12,7,44,0.05)'); gr.addColorStop(0.5, 'rgba(12,7,44,0.45)'); gr.addColorStop(1, 'rgba(12,7,44,0.85)'); g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
+    const wall = new THREE.Mesh(new THREE.CylinderGeometry(RP - 0.003, RP - 0.003, POCKET - 0.03, 64, 1, true), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, side: THREE.BackSide }));
+    wall.material.userData.txSurface = false; wall.userData.txBevel = false; wall.position.set(EMPTY.x, FELT_TOP - POCKET / 2 - 0.0, EMPTY.z); wall.renderOrder = 4; R.scene.add(wall); }
+
+  /* THE CHECK: what is drawn is what the figure says */
+  let seated = 0, out = 0; R.scene.traverse((o) => { if (o.userData.weight === 'seated') seated++; if (o.userData.weight === 'lifted') out++; });
+  if (seated + out !== NW) throw new Error('the case draws ' + (seated + out) + ' weights, 100 / FIG.bond_share_pct is ' + NW);
+  if (out !== LIFTED || seated !== NW - LIFTED) throw new Error('drawn ' + seated + ' seated and ' + out + ' lifted, want ' + (NW - LIFTED) + ' and ' + LIFTED);
+  if (pockets.filter((p) => !weights.some((w) => w.userData.weight === 'seated' && Math.abs(w.position.x - p.x) < 1e-6 && Math.abs(w.position.z - p.z) < 1e-6)).length !== LIFTED)
+    throw new Error('the empty pockets do not match the weights lifted out');
+
+  /* ---- THE CAMERA: high in front, the lid nearest, the base and its rows above it -------------------------- */
+  const EL = window.__EL || 66 * Math.PI / 180, D = window.__D || 7.2, aimAt = [0, LID_FELT, lz1 - T];
+  const from = [0, D * Math.sin(EL), aimAt[2] + D * Math.cos(EL) - 1.4];
+  CH.aim(THREE, R, TXT, from, aimAt, 540, window.__AY || 1212, 30);
+  R._txLook = aimAt;
+  /* THE TYPE SEAT: the headline starts just under the lifted weight's foot, and the whole block must end on the lid's felt */
+  { const hook = document.getElementById('hook'), dek = document.querySelector('.dek');
+    const foot = CH.project(THREE, R, [lifted.position.x, LID_FELT, lifted.position.z + RW])[1];
+    const wl = CH.project(THREE, R, [lifted.position.x - RW, LID_FELT + 0.3, lifted.position.z])[0], hb = hook.getBoundingClientRect();
+    /* the headline stands in the column beside the lifted weight and ends level with its foot; the dek runs under both */
+    const feltStart = CH.project(THREE, R, [-WIN / 2, LID_FELT, lz0 + T])[1];
+    hook.style.top = Math.round(Math.max(feltStart + 22, foot + 4 - hb.height)) + 'px'; CH.follow();
+    const hr = Math.max.apply(null, Array.prototype.map.call(hook.getClientRects(), (q) => q.right));
+    if (hr > wl - 16) throw new Error('the headline runs to ' + Math.round(hr) + ' into the weight at ' + Math.round(wl));
+    const db = dek.getBoundingClientRect(), edgeL = CH.project(THREE, R, [-WIN / 2, LID_FELT, lz1 - T])[1], edgeR = CH.project(THREE, R, [WIN / 2, LID_FELT, lz1 - T])[1];
+    const caseTop = CH.project(THREE, R, [0, HB, bz0])[1];
+    if (db.bottom > Math.min(edgeL, edgeR) - 12) throw new Error('the dek ends at ' + Math.round(db.bottom) + ' but the felt ends at ' + Math.round(edgeL) + '/' + Math.round(edgeR) + ', foot ' + Math.round(foot) + ', case top ' + Math.round(caseTop));
+    window.__layout = { foot, edgeL, edgeR, caseTop, dekBottom: db.bottom }; }
+
+  /* ---- THE KEY: behind on the right, so the lifted weight throws a long soft shadow down the felt toward the type */
+  CH.KEY_SCALE = 1.5; R.scene.environmentIntensity = 0.72;
+  const SPEC = CH.rigSpec(W, 6, 4096); SPEC.key = Object.assign({}, SPEC.key, { color: 0xfff0d2 });  /* the same key, a shade warmer for gilt */
+  TXT.deckRig(R, SPEC, Object.assign(CH.rigOpts([0, 0, 0], { distance: 14, shadowFar: 40, normalBias: 0.004 }), { light: { az: window.__AZ || 156, el: 44 } }));
+  CH.unacne(R, 0.004);
+
+  const cx = CH.develop(await TXT.snapshot(R), gl);
+  /* the seat sits on the type alone: the headline column and the dek, never over the lifted weight */
+  CH.seat(cx, { sel: '.hook', a: 0.34, fade: 80 });
+  CH.seat(cx, { sel: '.dek', a: 0.3, fade: 80 });
+  TXLOOK.typeSeat(cx, { tone: CH.TONE, sel: '.kick, .count', a: 0.32, fade: 70 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 190 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

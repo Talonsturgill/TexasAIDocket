@@ -1,21 +1,22 @@
-# Denton City Council takes up a data center moratorium resolution and a schedule of the public hearings it would require
+# Denton adopts a 90 day moratorium on new data center applications, citing water, wastewater and electric capacity
 
-An agenda item asked the Denton City Council to approve a resolution on a moratorium. It covers the acceptance and processing and approval of applications for data center development inside the city limits. The same item asked the council to approve a schedule for the notice and public hearings the moratorium would require. The city's legislative record shows no final action and the meeting minutes for August 18th, 2026 are not finalized. Denton runs its own municipal electric utility, so a moratorium here is a city deciding whether to keep taking applications for loads it would have to serve itself.
+The Denton City Council took up the second reading of an ordinance imposing a moratorium on data centers at its December 1st, 2026 meeting. The ordinance cites a shortage of water and wastewater capacity and of electricity under the state's moratorium statutes. Community Impact reported that the council voted 6 to 0 to adopt it. The pause runs 90 days and expires March 1st unless the council grants one 90 day extension. Two approved hyperscale facilities on city-leased land are exempt. They are Core Scientific and Qumulus AI. Denton runs its own municipal electric utility, so the pause covers loads the city would have to serve itself. The city's minutes for the meeting are still in draft.
 
 - Topic: data-centers
 - Decided by: Denton City Council (city)
 - Where: Denton
 - Statistical areas:
   - Dallas-Fort Worth-Arlington, TX
-- Status: pending
+- Status: decided
 - Public access: Public meeting
 - Take part: https://denton-tx.legistar.com/LegislationDetail.aspx?ID=8169473&GUID=01691CB0-D683-4CB1-BBE2-9D9452063A32
 
-- Last checked: 2026-11-29
+- Last checked: 2026-12-02
 
 ## Dates
 
 - 2026-08-18 · hearing: Data center moratorium resolution placed on the City Council agenda
+- 2026-12-01 · decided: City Council takes up the second reading and adoption of the data center moratorium ordinance
 
 ## How this decision moved
 
@@ -55,6 +56,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-22 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-25 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-29 · Denton's moratorium resolution and its hearing schedule still show no final council vote.
+- 2026-12-02 · The council took up the moratorium ordinance's second reading on December 1st. Community Impact reported that it passed 6 to 0. The pause runs 90 days and expires March 1st unless extended once.
 
 ## Evidence
 
@@ -83,4 +85,34 @@ Source (journalism): https://communityimpact.com/denton/government/denton-holds-
 > Denton City Council’s vote on implementing a moratorium could take place as early as Dec. 1.
 
 Source (journalism): https://communityimpact.com/denton/government/denton-holds-final-hearing-first-reading-of-proposed-data-center-moratorium/
+
+### The council's December 1st, 2026 agenda carried the second reading and adoption of an ordinance imposing a moratorium on data centers, citing a shortage of water, wastewater and electric capacity.
+
+> Conduct the second reading and consider adoption of an ordinance of the City of Denton imposing a moratorium on certain commercial uses (data centers), due to a shortage of public facilities including water / wastewater under Texas Local Government Code Section 212.135 as well as electricity under Texas Local Government Code Section 212.1351
+
+Source (primary_official): https://webapi.legistar.com/v1/denton-tx/events/5480/eventitems?AgendaNote=1&MinutesNote=1&Attachments=0
+
+### The council voted 6 to 0 on December 1st to adopt the 90-day moratorium on new commercial data center developments.
+
+> Denton City Council voted 6-0 to approve an ordinance enacting a 90-day moratorium on new commercial data center developments
+
+Source (journalism): https://communityimpact.com/denton/government/denton-city-council-approves-90-day-moratorium-on-data-centers/
+
+### The moratorium expires March 1st unless the council grants one 90-day extension.
+
+> Unless the council votes to grant a 90-day extension, the moratorium will expire March 1.
+
+Source (journalism): https://communityimpact.com/denton/government/denton-city-council-approves-90-day-moratorium-on-data-centers/
+
+### Two approved hyperscale facilities on city-leased land are exempt from the moratorium.
+
+> The two approved hyperscale facilities on city-leased land
+
+Source (journalism): https://communityimpact.com/denton/government/denton-city-council-approves-90-day-moratorium-on-data-centers/
+
+### The exempt facilities are Core Scientific and Qumulus AI, which can continue approved operations and buildouts.
+
+> are exempt and can continue approved operations and facility buildouts
+
+Source (journalism): https://communityimpact.com/denton/government/denton-city-council-approves-90-day-moratorium-on-data-centers/
 

@@ -1,0 +1,506 @@
+[
+ {
+  "slide": 1,
+  "score": 7.1,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 6,
+   "crafted": 6,
+   "unlike_neighbours": 9,
+   "honest": 8
+  },
+  "fixes": [
+   "Recompose so the rail owns the frame. Drop the camera to about 1.2 m and push it in toward the 2031 end so the 2031 and 2032 pillars rise into the empty upper-left blue and reach the top third. At the moment they span about 37 percent of the height and the whole upper-left quadrant is dead sky. Keep the type in its upper-right quiet. Let the 2031 gold crown be the tallest, most lit thing on the canvas, with the rail running off to the right edge behind the type rather than shrinking into a strip along the horizon.",
+   "Make the materials read as what the dek names. The crowns read as streaky, smeared copper or terracotta, not dusk gold anodised metal. Give them a clean brushed-anodised surface with a crisp chamfered top edge and a warm, low dusk key that throws a specular line down each crown. Give the concrete its form panels, tie holes and a little warmth, not a lilac-white flat. Replace the sparse sprite grass tufts on the flat green with dense pasture that has some colour variation and a worn red clay track with ruts, so the ground stops reading as a game floor."
+  ],
+  "verdict": "rework",
+  "render_sha256": "f17987bbe3882d504380e30d74014b65d2b8776647ff7528b5524df414c64b8e",
+  "round": 1
+ },
+ {
+  "slide": 2,
+  "score": 5.5,
+  "points": {
+   "only_this_sentence": 4,
+   "one_idea": 6,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "fixes": [
+   "Rebuild the concept so the picture argues 'chip plant, not a data center' and does more than show a place. Right now a terracotta county with a cluster of cream blocks would sit just as well under any Brazos County headline, and the block grid reads as a server farm as easily as a town. One option is to seat the chain's chip_die model in the relief where College Station sits, as a carved limestone die with its bond-pad ring and a clear die edge, cast-shadowed and touching the red loam. Another is to model the College Station cluster so its street grid becomes a die layout. Either way the one object on the county should be unmistakably a chip at 432 px. Keep it without a pin, ETJ line or precinct line.",
+   "Pull the camera back and lower its angle so Brazos County's whole outline reads as a raised slab with visible wall height. At present it is cropped off three edges and reads as an unrecognisable red blob, which defeats the 'orient' beat. Remove the navy and violet blotches smeared over the green plinth and bleeding onto the relief behind the headline and dek. They read as dirty mid tones rather than a lit world. Seat the type on clean plinth ground with a tight tone wash instead, and soften the Voronoi crack lines on the loam so they read as soil texture and not hatch."
+  ],
+  "verdict": "rebuild",
+  "render_sha256": "9d57f239795d7129cbd6ab223362f9a74c8fbda331efd34baaba61da714643d7",
+  "round": 1
+ },
+ {
+  "slide": 3,
+  "score": 6.6,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 7,
+   "composed": 6,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Make the cut read as a cut. Square off and roughen the two faces that meet at the kerf: a flat sawn face with exposed aggregate on the concrete end and a matching raw face on the gold end, with no rounded bevel on either. Drop the camera lower and closer to the kerf so the gap and the two cut faces are the focal point. Make the steel tape a bright, legible strip that runs unbroken from the concrete across the kerf onto the gold, so the eye reads one bar sawn in two and not two separate blocks on two horses. Right now the gold piece is a glossy rounded orange brick that reads as plastic, and at 432 px the frame shows two loose blocks rather than one bar with 47 percent sawn off it.",
+   "Let the bar carry the frame and the saw horses support it. Push in or raise the camera so the bar sits larger in the middle third and the horse legs no longer run down into the dek band. Cut the sawdust blob under the gap, which reads as stray debris, or make it a clean little spill of concrete and gold dust right under the kerf. Then sit the dek in the quiet floor the reframed picture leaves, rather than on a blurred wash over the horse legs."
+  ],
+  "verdict": "rework",
+  "render_sha256": "e12224ee7b6a164db686246a8c4f1087117c6282412622bbe8c641977ae0332e",
+  "round": 1
+ },
+ {
+  "slide": 4,
+  "score": 7.4,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Craft the brick and the pole so they stop reading as textured boxes. The brick is a flat repeating hot pink decal. Give each brick a slight bevel with recessed grey mortar joints, vary the hue and value from brick to brick toward a real Texas red, and lay a cast stone coping on top of each pier so neither ends in a bare cut. Paint the gold run of the pole in a warmer, satin dusk gold that picks up the key light. At present it is matte peach and sits close to the brick's own hue, so the one accent in the frame is not the brightest thing in it.",
+   "Make the step the focal point and seat the type cleanly. Drop the camera lower and nearer so the worm's eye perspective lifts the short pier's top course, where the gold takes over from the fir, into the optical centre. Let the long cast shadows run across the empty lower left paving toward the viewer so that area is composed rather than left dead. Replace the soft navy blotch behind the headline with an even sky gradient wash, since a blurred smudge behind the type is the fault judges named in recent decks."
+  ],
+  "verdict": "rework",
+  "render_sha256": "afb6c86a96e4aeaf1fee87916bf57c5eba4944073b051b959a822ecc4a60c62b",
+  "round": 1
+ },
+ {
+  "slide": 5,
+  "score": 7.4,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 7,
+   "composed": 8,
+   "crafted": 6,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "fixes": [
+   "Make it a machined object rather than a bevelled bar chart on wallpaper. Give the plate a real milled edge and thickness, a chamfered aluminium border with a cast shadow onto a sweep behind it, and tilt the camera 10 to 15 degrees off plan so the channels show depth. Then rake the key light across the rows so each channel wall catches a highlight and drops a soft shadow onto its floor. At 432 px the frame now reads as a flat blue infographic with no depth, and the brushed texture on the field doesn't lift it.",
+   "Let a stranger read the rows as years and the bracket as construction. Set small DOM year pills (2027, 2031, 2032, 2046) on the index holes, or a single accent pill on the rail reading the dek's own '2027 to 2031' wording. Also push the loss inlay from salmon toward a true gold anodised finish with specular sheen, so it reads as the accent metal against the sandy kept-levy inlay rather than as a second matte fill."
+  ],
+  "verdict": "rework",
+  "render_sha256": "df0a3cc572a782119d90b86da38ce8b845d1d5cef58b4d4f32a51fd394c1fceb",
+  "round": 1
+ },
+ {
+  "slide": 6,
+  "score": 7.6,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "fixes": [
+   "Make the turn the picture. The last crowned pillar (2041) meets the first plain one (2042, where the figure stands) at about a third of the frame width, and at 432 px it reads as a row of small brick-red boxes in the distance. Pull the camera in or lengthen the lens so the 2041 crown and the person at 2042 sit large near the frame's left third. Give the crowns a satin gold metal with a hot rim from the back sun so they read as the accent's gold catching light, not matte terracotta blocks. Lay a long crown shadow across the path that stops dead at 2042.",
+   "Bring back the materials in shade. The near pillars' faces sit in a flat lavender that reads as painted cardboard more than concrete. Add a warm ground bounce and a sky fill so the pour seams and form-tie holes read as cast concrete, and give each base a tight contact shadow on the path. Swap the flat maroon path for caliche gravel with grain. Thin and vary the spiky sprite grass in the left foreground so it stops reading as stamped clumps."
+  ],
+  "verdict": "rework",
+  "render_sha256": "f71e5ed7b49951f94e54c1db681dd939869ea2dae046815a85b006cec824ad60",
+  "round": 1
+ },
+ {
+  "slide": 7,
+  "score": 7.2,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "fixes": [
+   "Seat the lifted weight properly. Right now it straddles the hinge rail and the lid's walnut lip, with its base hanging over the felt edge and its shadow thrown back onto the wood and not under it, so it reads as floating and placed. Set it fully on the lid's felt about one pocket width from the hinge, directly below its own empty pocket. Give it a tight contact shadow and a slight dent in the felt nap, and put a soft long shadow on the felt toward the headline. The lifted weight and the hole then make one diagonal the eye follows. Make the empty pocket's walls darker and deeper (a recessed felt cylinder with occlusion at the bottom) so the absence carries as much weight as the object.",
+   "Finish the case so it stops reading as primitives. The walnut is a striped procedural grain with a hard texture seam down the middle of both rails at x about 800 px of 1600. Use one continuous, figured grain with end-grain on the mitred corners, and replace the grey tab strips of the hinge with real brass barrel hinges. The weights are plain lathe forms in salmon copper. Give them a turned collar, a chamfered foot and a warmer dusk gold albedo with a brushed anisotropic highlight, so they read as fitted gilt weights rather than chess pawns. Felt pocket rims also need a soft rounded lip, not a cut edge."
+  ],
+  "verdict": "rework",
+  "render_sha256": "77f922b8816fddc235d1695d024da805507eeaae41b83455f29b6a5c321e651a",
+  "round": 1
+ },
+ {
+  "slide": 8,
+  "score": 6.6,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "fixes": [
+   "Make the picture belong to this sentence, not just to any story about a locked gate. Pull the camera back and lower it so the caliche road comes up out of the foreground and stops dead at the gate. Beyond the gate, the pasture should run unbroken to the horizon with no tracks and no road. Tuck one folded paper agreement (CH.paperMat, no legible text) under the chain at the latch as the only thing on the gate. Signed paper, shut gate, untouched land then reads as an option held with no land bought. As it stands, a padlocked gate over tall grass would work just as well on a story about a cancelled plant or a closed park.",
+   "Rebuild the post and field as real materials. The latch post is a smooth, saturated teal cylinder with a toy dome cap, which is a primitive left as a primitive. Make it a weathered galvanized or painted oilfield pipe post with scuffs, a welded cap and a concrete collar. Clear the foreground grass blades so both post feet and the gate's bottom rail show their contact shadows on the caliche, which the brief requires. Replace the dense marsh-like reed cards with low, tawny fall bunchgrass and some bare ground so the field reads as Texas pasture rather than wetland. The road is now a grey sliver in the bottom left corner. Give it real caliche colour and texture."
+  ],
+  "verdict": "rework",
+  "render_sha256": "7a3938f594cb921456a8d01331f041aa2daa70b36bbc7f19b74371f6c2e6199c",
+  "round": 1
+ },
+ {
+  "slide": 9,
+  "score": 5.6,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 6,
+   "composed": 4,
+   "crafted": 5,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "fixes": [
+   "Take the type off the plates. The top 37 percent is a flat violet field over a hard bright blue band carrying the dek, and that band is a plate that cuts the room off at the dais panelling. Pull the camera back and tilt it up so the room's own ceiling and the wall above the dais, darkened toward the explainer navy by the window falloff, make the quiet the headline and dek sit in. Drop the band and seat the dek with TXLOOK.typeWash, so the picture runs to the top edge and the empty chairs read as a dais under the headline, not as a strip below a banner.",
+   "Make the focal object read as the focal object. The podium is a bare tapered wood box seen from above that fills the bottom centre, and its microphone grows from behind the far edge on a bare stalk with no visible mount, so the gooseneck seems to stand on the floor. Model a real lectern with a bevelled reading slope, a lip, a front panel inset and a gooseneck clamped into a base on the slope. Drop the camera to standing eye height so the mic head sits against the empty centre chair and catches the window key. The seated figures carry visible texture tears on their shirts and hair and read as stock avatars. Push them softer and further out of focus or simplify them to clean, rounded forms so they stop pulling the eye from the empty podium."
+  ],
+  "verdict": "rework",
+  "render_sha256": "ffe288b5955636f355a76849acc3b2b513ae2153dba94d7286a5a5b2c93f2bea",
+  "round": 1
+ },
+ {
+  "slide": 1,
+  "score": 7.6,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 9,
+   "honest": 7
+  },
+  "verdict": "rework",
+  "round": 2,
+  "render_sha256": "0b8a808b7a3f969900b0c19515aa573bdc3c14e8cbb323f96e80c033653caee9",
+  "fixes": [
+   "see the round 2 hand-back in the run record"
+  ]
+ },
+ {
+  "slide": 2,
+  "score": 7.0,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 6,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "verdict": "rework",
+  "round": 2,
+  "render_sha256": "360f7f40533e25de082829d71d974fd0a3a934e541b2c8ca262d1cd616b400fd",
+  "fixes": [
+   "see the round 2 hand-back in the run record"
+  ]
+ },
+ {
+  "slide": 3,
+  "score": 6.9,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "verdict": "rework",
+  "round": 2,
+  "render_sha256": "718c5f9cbbbdd8f45c782597cbc0fa4c918b93b60f7a7fb41a0619d4d3b36b33",
+  "fixes": [
+   "see the round 2 hand-back in the run record"
+  ]
+ },
+ {
+  "slide": 4,
+  "score": 7.3,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "verdict": "rework",
+  "round": 2,
+  "render_sha256": "a1b1b0fbb5ddaf6130af971a138f87def3fd8d2eab2e67b10fd26e7350ca0d8b",
+  "fixes": [
+   "see the round 2 hand-back in the run record"
+  ]
+ },
+ {
+  "slide": 5,
+  "score": 7.6,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 6,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "verdict": "rework",
+  "round": 2,
+  "render_sha256": "f6c6e46708f2a92f2cd288e54f9a10d1a42dd173c15d9195d1a6f2f40d02467a",
+  "fixes": [
+   "see the round 2 hand-back in the run record"
+  ]
+ },
+ {
+  "slide": 6,
+  "score": 8.1,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 9,
+   "honest": 8
+  },
+  "verdict": "ship",
+  "round": 2,
+  "render_sha256": "074d4f469c1453aae165c0122ce817d6c57a8c2bc3e09ac5f6d01acce38b087c",
+  "fixes": [
+   "see the round 2 hand-back in the run record"
+  ]
+ },
+ {
+  "slide": 7,
+  "score": 7.6,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 9,
+   "composed": 8,
+   "crafted": 6,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "verdict": "rework",
+  "round": 2,
+  "render_sha256": "13ded58b3afb7bd4fe9ca40311648b9672234d83e5363dcb29d191b84ec1b613",
+  "fixes": [
+   "see the round 2 hand-back in the run record"
+  ]
+ },
+ {
+  "slide": 8,
+  "score": 6.8,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 7,
+   "composed": 6,
+   "crafted": 6,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "verdict": "rework",
+  "round": 2,
+  "render_sha256": "2df5207d9bade74ef02057119311a05ce7f7e23c7dcbcda11520280ac29aa04e",
+  "fixes": [
+   "see the round 2 hand-back in the run record"
+  ]
+ },
+ {
+  "slide": 9,
+  "score": 6.8,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 8,
+   "composed": 6,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "verdict": "rework",
+  "round": 2,
+  "render_sha256": "fb2f0fb7dcee34e08260bbfbceeb5ec2650efba530b6e522a87e8ea07941b2b1",
+  "fixes": [
+   "see the round 2 hand-back in the run record"
+  ]
+ },
+ {
+  "slide": 1,
+  "score": 7.7,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 9,
+   "honest": 8
+  },
+  "fixes": [
+   "Relight the field as a real low dusk with a warm key at 8 to 12 degrees from the left rear so each pillar throws a long crisp shadow across the red clay toward the camera, with a dark contact ring under every base and the person's feet.",
+   "Fill the dead upper left by pushing toward the 2031 pillar, and replace the sparse sprite tufts in the bottom third with dense matted pasture with a little depth of field."
+  ],
+  "verdict": "rework",
+  "round": 3,
+  "render_sha256": "0fe91b62a624e9603fa528b7be7b57e98594df301add9c4ed0a7095ee70fc630"
+ },
+ {
+  "slide": 2,
+  "score": 7.5,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "fixes": [
+   "Tighten the headline wash onto the green plinth so its navy halo stops spilling across the county's left rim; one tight seat each for dek and src.",
+   "Make the die read as polished silicon with a cool rim highlight, a faint sheen across the core blocks, brighter pad glints and a crisp contact line."
+  ],
+  "verdict": "rework",
+  "round": 3,
+  "render_sha256": "39a56ff7643cd4fb1663a28ad7256ac3ed938f99cf9970478f158be3bb747cc3"
+ },
+ {
+  "slide": 3,
+  "score": 6.8,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 6,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "fixes": [
+   "Make the gold piece the other half of the same bar with the concrete's cross section, a rough sawn end facing the aggregate face and a warm lit top, with the tape unbroken across the kerf.",
+   "Camera down to bar height three quarter on the kerf, the bar clear of the dek, and remove the speckled dust heap."
+  ],
+  "verdict": "rework",
+  "round": 3,
+  "render_sha256": "45af8d45bab4094a5ae3a03de0e62a6fee418e11ad86575bbf24eea7fd219eaa"
+ },
+ {
+  "slide": 4,
+  "score": 7.8,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 9,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Take out the soft navy blotch behind the dek; one even top to bottom wash across the left column.",
+   "Recess the mortar in a mid warm grey with a thin shadow under each brick's top arris and pull the brick hue toward a fired Texas red."
+  ],
+  "verdict": "rework",
+  "round": 3,
+  "render_sha256": "eed6f2ee9344a5be235ab570749693740eb07f23cbd241955fc7beec8ba33073"
+ },
+ {
+  "slide": 5,
+  "score": 7.8,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "fixes": [
+   "Make the depth show at 432 px with a clearer tilt and a low raking key so each channel's upper wall carries a bright edge and a visible shadow band.",
+   "Make the plate face brushed blue anodised aluminium with a specular sheen and falloff, and clean the dark band along the top of each gold floor."
+  ],
+  "verdict": "rework",
+  "round": 3,
+  "render_sha256": "5f62a5d076cf77460ab575e35ed7c6a13ff5f90ce4f776b907138276ddce3e96"
+ },
+ {
+  "slide": 6,
+  "score": 8.2,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 9,
+   "honest": 8
+  },
+  "fixes": [
+   "Optional: keep the 2031 crown clear of the dek wash.",
+   "Optional: warmer ground bounce on the near pillars."
+  ],
+  "verdict": "ship",
+  "round": 3,
+  "render_sha256": "4e5c93f12a08b6cf333bd179fd25474bb549fbf397cd421c7d125c9d4f5bf8e4"
+ },
+ {
+  "slide": 7,
+  "score": 7.7,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 9,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "fixes": [
+   "Re-material the lifted weight's drum to match its siblings and press a dent into the felt.",
+   "Turn a chamfered foot and collar on all ten weights, a felt floor in the empty pocket, a figured walnut."
+  ],
+  "verdict": "rework",
+  "round": 3,
+  "render_sha256": "f619f061e1e90d7c1e4f2b124f3da034b08afa7cfd840319dc22009fe6295332"
+ },
+ {
+  "slide": 8,
+  "score": 7.1,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "fixes": [
+   "Make the paper read as a signed agreement, folded once with a faint illegible signature stroke and a second blank line, and lower its brightness.",
+   "Show the posts' feet with rough concrete collars and contact shadows, and run the barbed wire off the post to the edge."
+  ],
+  "verdict": "rework",
+  "round": 3,
+  "render_sha256": "017d089d77bc45dee43472ca6efc715762713737ff276ed2bf58c9bbf6e6f196"
+ },
+ {
+  "slide": 9,
+  "score": 7.2,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "fixes": [
+   "Close the dead band between the ceiling and the dais with a window shaft or a lit soffit falling off to navy.",
+   "Nameplates and water glasses on the dais, a shorter gooseneck, a seated timer, softer near residents."
+  ],
+  "verdict": "rework",
+  "round": 3,
+  "render_sha256": "2d3ae4941b88395926fc40a3f5638d18c44b7d1dc7faffa0d71041604de3c889"
+ }
+]

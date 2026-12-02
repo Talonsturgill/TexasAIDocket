@@ -19,7 +19,7 @@
 | kit models | 150 in 10 families |
 | asset libraries | 24 |
 | carousel and shared tools | 81 |
-| record and site tools the routine names | 20 |
+| record and site tools the routine names | 22 |
 | agents | 13 |
 | knowledge files | 43 |
 | examples | 12 |
@@ -32,10 +32,11 @@
 | nonnegotiables | `bespoke_check.py`, `caption_check.py`, `docket_build.py`, `gridwatch_page.py`, `house_style_check.py`, `shipped_check.py`, `waterwatch_page.py`, `word_ban.py` |
 | context | `arsenal.py`, `crawl_boundary.py`, `dossier_check.py`, `fetch_doc.py` |
 | state | `deck_chassis.py`, `depth_floor.py`, `figure_bearing.py`, `panel_ready.py`, `print_ban.py`, `value_register.py` |
-| 0 | `bootstrap.sh`, `docket_build.py`, `guards_local.py`, `ownership_check.py`, `prompt_audit.py`, `studio_clock.py` |
+| 0 | `article_check.py`, `bootstrap.sh`, `docket_build.py`, `guards_local.py`, `ownership_check.py`, `prompt_audit.py`, `push.sh`, `studio_clock.py` |
 | 1 | `instincts.py` |
 | 2 | `docket_build.py`, `docket_staleness.py` |
-| 3 | `places.py`, `reverify.py`, `site_build.py` |
+| 3 | `docket_staleness.py`, `places.py`, `reverify.py`, `site_build.py` |
+| 4 | `agency_ai.py`, `county_coverage.py` |
 | 5 | `docket_build.py`, `docket_ingest.py`, `site_build.py` |
 | 6 | `claims_check.py` |
 | 7 | `favicon.py`, `gridwatch_page.py`, `gridwatch_pagecheck.py`, `indexnow.py`, `media_check.py`, `og.py`, `routine_claims.py`, `schema_check.py`, `seo_check.py`, `site_build.py`, `site_fresh_check.py`, `truetype.py`, `waterwatch_page.py`, `waterwatch_pagecheck.py` |
@@ -437,7 +438,7 @@ Classic scripts expose a global. The engine and the kit are ES modules and are a
 
 **The 2.5D object catalogue** (`TXOBJ.sprite(name)` on the `TXSCENE` bench, canvas only, for the rare frame that is not rendered; a rendered frame takes the kit): `ambulance` 6.7 x 2.7, `battery_container` 12.2 x 2.9, `billboard` 14.6 x 12.0, `camera_pole` 1.2 x 4.5, `capitol` 100.0 x 95.0, `cattle` 2.5 x 1.5, `civic_facade` 30.0 x 20.0, `cooling_tower` 90.0 x 130.0, `dais` 9.0 x 1.3, `data_center` 130.0 x 16.0, `desk` 1.6 x 1.2, `drone` 1.0 x 0.3, `fence_post` 0.2 x 1.4, `filing_box` 0.4 x 0.28, `helicopter` 13.0 x 3.8, `hospital` 60.0 x 30.0, `hospital_bed` 2.2 x 1.3, `house` 16.0 x 6.0, `live_oak` 16.0 x 11.0, `mesquite` 8.0 x 6.0, `office_chair` 0.7 x 1.2, `pallet_boxes` 1.2 x 1.7, `pickup` 5.9 x 1.95, `pine` 7.0 x 26.0, `podium` 0.7 x 1.25, `power_plant` 70.0 x 62.0, `pump_jack` 7.5 x 5.2, `road_sign` 2.0 x 3.0, `school` 60.0 x 8.0, `school_bus` 12.0 x 3.1, `sedan` 4.7 x 1.45, `server_rack` 0.6 x 2.1, `solar_panel` 4.2 x 2.6, `stock_tank` 8.0 x 1.0, `streetlight` 3.0 x 10.0, `strip_mall` 40.0 x 6.0, `student_desk` 0.9 x 0.85, `substation` 22.0 x 12.0, `traffic_signal` 8.0 x 6.5, `transmission_tower` 12.0 x 42.0, `truck_semi` 17.0 x 4.1, `utility_pole` 2.4 x 12.0, `voting_booth` 0.9 x 1.6, `warehouse` 90.0 x 12.0, `water_tower` 12.0 x 38.0, `wind_turbine` 8.0 x 150.0, `windmill` 3.0 x 11.0.
 
-**Earlier deck chassis** (`assets/js/deck/`, read how a `TXDECK.declare` is written, never copy a world): `2026-09-16-lamp.js`, `2026-09-17-nightdraft.js`, `2026-09-18-minutebook.js`, `2026-09-19-firstlight.js`, `2026-09-20-waterworks.js`, `2026-09-21-oakcliff.js`, `2026-09-23-gensetyard.js`, `2026-09-24-droneline.js`, `2026-09-26-fortyfive.js`, `2026-09-27-nightrent.js`, `2026-09-28-watchtower.js`, `2026-09-29-mccloud.js`, `2026-09-30-firstreader.js`, `2026-10-01-plates.js`, `2026-10-02-vials.js`, `2026-10-03-norther.js`, `2026-10-04-noonbell.js`, `2026-10-05-wards.js`, `2026-10-06-prairie.js`, `2026-10-07-portalpha.js`, `2026-10-08-nexus.js`, `2026-10-09-chart.js`, `2026-10-10-lastlawn.js`, `2026-10-11-feedyard.js`, `2026-10-12-crossing.js`, `2026-10-15-transcript.js`, `2026-10-16-curb.js`, `2026-10-16-studio-proof.js`, `2026-10-17-section.js`, `2026-10-18-brush.js`, `2026-10-20-suite.js`, `2026-10-21-cell.js`, `2026-10-22-stair.js`, `2026-10-23-ledger.js`, `2026-10-24-apron.js`, `2026-10-25-returnplate.js`, `2026-10-26-tether.js`, `2026-10-29-caprock.js`, `2026-10-30-balance.js`, `2026-10-31-roadpaint.js`, `2026-11-01-foundry.js`, `2026-11-02-sightline.js`, `2026-11-03-scalelane.js`, `2026-11-04-wellpad.js`, `2026-11-05-dockdoor.js`, `2026-11-06-rigfloor.js`, `2026-11-07-curbside.js`, `2026-11-08-plate.js`, `2026-11-10-tray.js`, `2026-11-11-cityline.js`, `2026-11-12-roster.js`, `2026-11-13-coolingyard.js`, `2026-11-14-waferbench-bespoke.js`, `2026-11-14-waferbench-v2.js`, `2026-11-14-waferbench.js`, `2026-11-15-ruleroom-bespoke.js`, `2026-11-16-voicebench-bespoke.js`, `2026-11-17-scorebench-bespoke.js`, `2026-11-18-landbench-bespoke.js`, `2026-11-19-sortglass-bespoke.js`, `2026-11-20-truetrack-bespoke.js`, `2026-11-21-handoff-bespoke.js`, `2026-11-22-fairtest-bespoke.js`, `2026-11-24-roofread-bespoke.js`, `2026-11-25-secondfind-bespoke.js`, `2026-11-26-flightrecord-bespoke.js`, `2026-11-27-onesheet-bespoke.js`, `2026-11-29-horizon-bespoke.js`, `proof-port-art-direction.js`.
+**Earlier deck chassis** (`assets/js/deck/`, read how a `TXDECK.declare` is written, never copy a world): `2026-09-16-lamp.js`, `2026-09-17-nightdraft.js`, `2026-09-18-minutebook.js`, `2026-09-19-firstlight.js`, `2026-09-20-waterworks.js`, `2026-09-21-oakcliff.js`, `2026-09-23-gensetyard.js`, `2026-09-24-droneline.js`, `2026-09-26-fortyfive.js`, `2026-09-27-nightrent.js`, `2026-09-28-watchtower.js`, `2026-09-29-mccloud.js`, `2026-09-30-firstreader.js`, `2026-10-01-plates.js`, `2026-10-02-vials.js`, `2026-10-03-norther.js`, `2026-10-04-noonbell.js`, `2026-10-05-wards.js`, `2026-10-06-prairie.js`, `2026-10-07-portalpha.js`, `2026-10-08-nexus.js`, `2026-10-09-chart.js`, `2026-10-10-lastlawn.js`, `2026-10-11-feedyard.js`, `2026-10-12-crossing.js`, `2026-10-15-transcript.js`, `2026-10-16-curb.js`, `2026-10-16-studio-proof.js`, `2026-10-17-section.js`, `2026-10-18-brush.js`, `2026-10-20-suite.js`, `2026-10-21-cell.js`, `2026-10-22-stair.js`, `2026-10-23-ledger.js`, `2026-10-24-apron.js`, `2026-10-25-returnplate.js`, `2026-10-26-tether.js`, `2026-10-29-caprock.js`, `2026-10-30-balance.js`, `2026-10-31-roadpaint.js`, `2026-11-01-foundry.js`, `2026-11-02-sightline.js`, `2026-11-03-scalelane.js`, `2026-11-04-wellpad.js`, `2026-11-05-dockdoor.js`, `2026-11-06-rigfloor.js`, `2026-11-07-curbside.js`, `2026-11-08-plate.js`, `2026-11-10-tray.js`, `2026-11-11-cityline.js`, `2026-11-12-roster.js`, `2026-11-13-coolingyard.js`, `2026-11-14-waferbench-bespoke.js`, `2026-11-14-waferbench-v2.js`, `2026-11-14-waferbench.js`, `2026-11-15-ruleroom-bespoke.js`, `2026-11-16-voicebench-bespoke.js`, `2026-11-17-scorebench-bespoke.js`, `2026-11-18-landbench-bespoke.js`, `2026-11-19-sortglass-bespoke.js`, `2026-11-20-truetrack-bespoke.js`, `2026-11-21-handoff-bespoke.js`, `2026-11-22-fairtest-bespoke.js`, `2026-11-24-roofread-bespoke.js`, `2026-11-25-secondfind-bespoke.js`, `2026-11-26-flightrecord-bespoke.js`, `2026-11-27-onesheet-bespoke.js`, `2026-11-29-horizon-bespoke.js`, `2026-11-30-skin-bespoke.js`, `2026-12-02-levy-bespoke.js`, `proof-port-art-direction.js`.
 
 **Geodata** (`assets/geo/`):
 
@@ -528,7 +529,7 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 | `scripts/shared/places.py` | the canonical Texas place record, and the resolver that reads it. | --from --out <text> --self-test | CI | 3 |
 | `scripts/shared/port_audit.py` | is the port actually done, and is what we moved actually wired up? | --root --only --summary --reconcile --self-test | CI | 16 |
 | `scripts/shared/prompt_audit.py` | did this run stop and wait for a human, and on exactly which call. | --json --self-test | CI self-test | 0, 17, 19 |
-| `scripts/shared/push.sh` | push a branch and answer, once, whether the remote now has it. |  |  | 16, 17, 18, failure |
+| `scripts/shared/push.sh` | push a branch and answer, once, whether the remote now has it. |  |  | 0, 16, 17, 18, failure |
 | `scripts/shared/release_shape.py` | prove every deployment reaches Pages through full guards. | --self-test | CI |  |
 | `scripts/shared/reservoirs.py` | where each Texas reservoir actually is, committed once and never guessed. | <command> --self-test | CI |  |
 | `scripts/shared/routine_claims.py` | the routine's claims about published copy, checked against the copy. | --self-test | CI | 7 |
@@ -542,10 +543,12 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 
 | tool | what it is | flags | wired | phases |
 |---|---|---|---|---|
-| `scripts/site/article_check.py` | Reject a shipped carousel without a source-bound, standalone web edition. | --date |  | 16 |
+| `scripts/site/agency_ai.py` | how Texas state agencies buy and use AI, read from the state's own registers. | --self-test --fresh --today | CI | 4 |
+| `scripts/site/article_check.py` | Reject a shipped carousel without a source-bound, standalone web edition. | --date |  | 0, 16 |
+| `scripts/site/county_coverage.py` | which Texas counties the record names, and which to look in today. | --worklist --today --self-test | CI self-test | 4 |
 | `scripts/site/docket_build.py` | the docket's schema, its gates, and the projection the site renders from. | --self-test --validate --project --promote --ledger --today | CI | nonnegotiables, 0, 2, 5, 16 |
 | `scripts/site/docket_ingest.py` | turn a research batch into docket items the gates will accept. | --batch --today --out --self-test | CI self-test | 5 |
-| `scripts/site/docket_staleness.py` | which docket items must be re-verified TODAY, ranked and uncapped. | --today --budget --ledger --json --self-test | CI | 2 |
+| `scripts/site/docket_staleness.py` | which docket items must be re-verified TODAY, ranked and uncapped. | --today --budget --ledger --json --self-test | CI | 2, 3 |
 | `scripts/site/favicon.py` | the mark in the browser tab, computed from the same statute as the wordmark. | --self-test --write | CI self-test | 7 |
 | `scripts/site/gridwatch_page.py` | the Texas Grid Watch, rendered from the record and nothing else. |  | CI | nonnegotiables, 7 |
 | `scripts/site/house_style_check.py` | the house rules, checked against the site that actually shipped. | --docs --self-test | CI | nonnegotiables, 16 |
@@ -590,8 +593,8 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 | service | how the routine uses it | sections |
 |---|---|---|
 | Subagents (Task/Agent tool) | the fixed fan-out in NON-NEGOTIABLES 11; agents are leaf workers | nonnegotiables, 2, 6, artwork, 10, bespoke, 12, 14b, 15, 17 |
-| WebSearch | scouts and the craft refresh | 1 |
-| WebFetch / HTTP fetch | primary sources; robots.txt re-checked per host | nonnegotiables, context, 3, 6, 9, 16, 17 |
+| WebSearch | scouts and the craft refresh | 1, 4 |
+| WebFetch / HTTP fetch | primary sources; robots.txt re-checked per host | nonnegotiables, context, 0, 3, 4, 6, 9, 16, 17 |
 | Gmail connector | create_draft with htmlBody, then get_draft; DRAFT ONLY | daily, 16, 17, 19, success |
 | Supabase connector | the scanner's daily ceiling query, read only | 7 |
 | GitHub (git, PR, checks) | push via scripts/shared/push.sh, PR ready, merge on green head SHA | role, 0, 16, 17, 18 |

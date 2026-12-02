@@ -10,7 +10,7 @@ The Commodity Futures Trading Commission published a request for comment on Augu
 - Comment closes: 2026-10-20
 - Take part: https://www.govinfo.gov/content/pkg/FR-2026-08-21/html/2026-17163.htm
 
-- Last checked: 2026-11-29
+- Last checked: 2026-12-02
 
 ## Dates
 
@@ -53,6 +53,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-22 · The comment window closed on October 20th.
 - 2026-11-25 · The comment window closed on October 20th.
 - 2026-11-29 · The commodities regulator's question on compute derivatives still has no final action. The comment window closed on October 20th.
+- 2026-12-02 · The commodities regulator's proposal on compute derivatives is still pending with no final action. The comment window closed on October 20th.
 
 ## Evidence
 

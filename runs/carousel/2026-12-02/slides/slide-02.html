@@ -1,0 +1,222 @@
+<!doctype html>
+<!-- 2026-12-02, frame 2 of 9, WHERE AND WHAT (c5 c6 c8 c9 c31). BESPOKE, LOOK V2 explainer. A TXBENCH material relief in
+     plan under the chassis key: Brazos County's whole outline from the committed TopoJSON (FIPS 48041, inlined below
+     because the harness opens slides over file://), raised as a tall slab of red sandy
+     loam with a visible wall, standing on a lower sage pasture plinth made of the counties around it. One silicon logic
+     die, drawn to illustrate the kind of thing the plant would make, rests on the loam near the county's middle: a
+     violet die with a seal ring, a ring of aluminium bond pads and an etched core layout, casting its shadow on the soil.
+     It stands for no site: no pin, no precinct line, no ETJ line, no label. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:146px; width:440px; text-align:left">The county calls it a chip plant, not a data center</h1>
+<p class="dek" id="dek" style="left:80px; top:900px; width:370px; font-size:26px">KCEN reports the site is in College Station's extraterritorial jurisdiction. The application says the plant would make leading-edge logic chips and ties them to the expansion of domestic AI. The county puts the project at $22.6 billion.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/txgeo.js"></script>
+<script>/* Brazos County (48041), the counties around it and its computed centroid, extracted by a script from the committed
+   assets/geo/tx-counties.topo.json and assets/geo/tx-places.json. Inlined: the harness opens slides over file://. */
+window.BRAZOS_GEO = {"source":"assets/geo/tx-counties.topo.json (us-atlas), tx-places.json","brazos":{"type":"Feature","id":"48041","properties":{"name":"Brazos"},"geometry":{"type":"MultiPolygon","coordinates":[[[[-96.568453,30.695843],[-96.457185,30.744809],[-96.388988,30.864219],[-96.338738,30.920917],[-96.241827,30.973319],[-96.198756,30.932084],[-96.213113,30.911467],[-96.17722,30.858205],[-96.170041,30.822984],[-96.184399,30.797212],[-96.162863,30.769722],[-96.17722,30.709588],[-96.162863,30.658903],[-96.187988,30.599628],[-96.130559,30.490528],[-96.105434,30.421803],[-96.155684,30.329884],[-96.148506,30.368541],[-96.198756,30.383145],[-96.266952,30.359092],[-96.299256,30.37885],[-96.295667,30.412353],[-96.270542,30.41579],[-96.292077,30.444139],[-96.342328,30.474206],[-96.360274,30.542071],[-96.414113,30.539494],[-96.424881,30.587602],[-96.485899,30.603924],[-96.511024,30.627977],[-96.600757,30.640863],[-96.568453,30.695843]]]]}},"neighbours":{"type":"FeatureCollection","features":[{"type":"Feature","id":"48313","properties":{"name":"Madison"},"geometry":{"type":"MultiPolygon","coordinates":[[[[-96.241827,30.973319],[-96.170041,30.994796],[-96.048005,31.067816],[-95.97622,31.09187],[-95.764451,31.094447],[-95.724969,31.079843],[-95.663951,31.084138],[-95.635237,31.037749],[-95.681897,30.987064],[-95.638826,30.92693],[-95.61729,30.930366],[-95.653183,30.893427],[-95.71779,30.911467],[-95.785987,30.879682],[-95.861362,30.864219],[-96.170041,30.822984],[-96.17722,30.858205],[-96.213113,30.911467],[-96.198756,30.932084],[-96.241827,30.973319]]]]}},{"type":"Feature","id":"48477","properties":{"name":"Washington"},"geometry":{"type":"MultiPolygon","coordinates":[[[[-96.794579,30.160649],[-96.740739,30.197588],[-96.733561,30.2414],[-96.6869,30.256004],[-96.640239,30.29638],[-96.421292,30.343629],[-96.313613,30.384004],[-96.299256,30.37885],[-96.266952,30.359092],[-96.198756,30.383145],[-96.148506,30.368541],[-96.155684,30.329884],[-96.087488,30.288649],[-96.094666,30.225078],[-96.159274,30.207038],[-96.155684,30.14175],[-96.191577,30.138313],[-96.144916,30.070448],[-96.159274,30.054125],[-96.259774,30.075602],[-96.288488,30.097078],[-96.518203,30.065293],[-96.5864,30.064434],[-96.622293,30.044676],[-96.647418,30.145186],[-96.683311,30.151199],[-96.765864,30.139172],[-96.794579,30.160649]]]]}},{"type":"Feature","id":"48051","properties":{"name":"Burleson"},"geometry":{"type":"MultiPolygon","coordinates":[[[[-96.963275,30.557534],[-96.622293,30.731064],[-96.568453,30.695843],[-96.600757,30.640863],[-96.511024,30.627977],[-96.485899,30.603924],[-96.424881,30.587602],[-96.414113,30.539494],[-96.360274,30.542071],[-96.342328,30.474206],[-96.292077,30.444139],[-96.270542,30.41579],[-96.295667,30.412353],[-96.299256,30.37885],[-96.313613,30.384004],[-96.421292,30.343629],[-96.640239,30.29638],[-96.694078,30.320434],[-96.744329,30.319575],[-96.790989,30.390877],[-96.873543,30.457883],[-96.920204,30.539494],[-96.963275,30.557534]]]]}},{"type":"Feature","id":"48395","properties":{"name":"Robertson"},"geometry":{"type":"MultiPolygon","coordinates":[[[[-96.830472,31.105614],[-96.597167,31.220728],[-96.320792,31.357319],[-96.33156,31.252514],[-96.295667,31.181212],[-96.295667,31.139977],[-96.270542,31.078125],[-96.241827,31.060943],[-96.259774,31.005964],[-96.241827,30.973319],[-96.338738,30.920917],[-96.388988,30.864219],[-96.457185,30.744809],[-96.568453,30.695843],[-96.622293,30.731064],[-96.611525,30.757695],[-96.647418,30.779172],[-96.63665,30.804085],[-96.694078,30.864219],[-96.683311,30.906313],[-96.729971,30.89944],[-96.755096,30.92693],[-96.769454,30.99995],[-96.794579,31.066098],[-96.830472,31.105614]]]]}},{"type":"Feature","id":"48185","properties":{"name":"Grimes"},"geometry":{"type":"MultiPolygon","coordinates":[[[[-96.170041,30.822984],[-95.861362,30.864219],[-95.829059,30.630554],[-95.803933,30.337615],[-95.803933,30.245696],[-96.087488,30.228515],[-96.094666,30.225078],[-96.087488,30.288649],[-96.155684,30.329884],[-96.105434,30.421803],[-96.130559,30.490528],[-96.187988,30.599628],[-96.162863,30.658903],[-96.17722,30.709588],[-96.162863,30.769722],[-96.184399,30.797212],[-96.170041,30.822984]]]]}},{"type":"Feature","id":"48471","properties":{"name":"Walker"},"geometry":{"type":"MultiPolygon","coordinates":[[[[-95.61729,30.930366],[-95.434236,31.058366],[-95.434236,30.937239],[-95.380397,30.887413],[-95.398343,30.857346],[-95.326557,30.859923],[-95.358861,30.504273],[-95.36245,30.508568],[-95.599344,30.509427],[-95.829059,30.630554],[-95.861362,30.864219],[-95.785987,30.879682],[-95.71779,30.911467],[-95.653183,30.893427],[-95.61729,30.930366]]]]}},{"type":"Feature","id":"48145","properties":{"name":"Falls"},"geometry":{"type":"MultiPolygon","coordinates":[[[[-97.279133,31.280004],[-96.801757,31.522258],[-96.597167,31.220728],[-96.830472,31.105614],[-96.830472,31.110769],[-97.070954,30.986205],[-97.279133,31.280004]]]]}},{"type":"Feature","id":"48293","properties":{"name":"Limestone"},"geometry":{"type":"MultiPolygon","coordinates":[[[[-96.930972,31.708674],[-96.719203,31.815198],[-96.496667,31.796298],[-96.238238,31.413158],[-96.324381,31.373641],[-96.320792,31.357319],[-96.597167,31.220728],[-96.801757,31.522258],[-96.930972,31.708674]]]]}},{"type":"Feature","id":"48149","properties":{"name":"Fayette"},"geometry":{"type":"MultiPolygon","coordinates":[[[[-97.315026,29.786958],[-97.024293,30.051548],[-97.020704,30.03179],[-96.844829,30.115978],[-96.794579,30.160649],[-96.765864,30.139172],[-96.683311,30.151199],[-96.647418,30.145186],[-96.622293,30.044676],[-96.568453,29.961347],[-96.715614,29.792971],[-96.873543,29.632327],[-97.14274,29.628032],[-97.131972,29.643495],[-97.318616,29.784381],[-97.315026,29.786958]]]]}},{"type":"Feature","id":"48339","properties":{"name":"Montgomery"},"geometry":{"type":"MultiPolygon","coordinates":[[[[-95.829059,30.630554],[-95.599344,30.509427],[-95.36245,30.508568],[-95.358861,30.504273],[-95.31579,30.412353],[-95.236825,30.37885],[-95.204521,30.347924],[-95.226057,30.319575],[-95.165039,30.345347],[-95.096843,30.167521],[-95.251182,30.043817],[-95.294254,30.027495],[-95.423468,30.115119],[-95.473718,30.103092],[-95.502433,30.143468],[-95.552683,30.170958],[-95.592165,30.135736],[-95.620879,30.135736],[-95.67113,30.101374],[-95.760862,30.08677],[-95.803933,30.090206],[-95.803933,30.245696],[-95.803933,30.337615],[-95.829059,30.630554]]]]}},{"type":"Feature","id":"48225","properties":{"name":"Houston"},"geometry":{"type":"MultiPolygon","coordinates":[[[[-95.739326,31.504218],[-95.646005,31.527413],[-95.653183,31.542017],[-95.272718,31.592701],[-95.208111,31.570366],[-95.168628,31.583252],[-95.143503,31.53944],[-95.100432,31.518822],[-95.100432,31.468138],[-95.064539,31.471574],[-95.003521,31.426044],[-94.95686,31.386527],[-95.434236,31.058366],[-95.61729,30.930366],[-95.638826,30.92693],[-95.681897,30.987064],[-95.635237,31.037749],[-95.663951,31.084138],[-95.724969,31.079843],[-95.764451,31.094447],[-95.775219,31.135682],[-95.728558,31.164031],[-95.746505,31.182071],[-95.724969,31.271413],[-95.656772,31.317802],[-95.660362,31.357319],[-95.692665,31.375359],[-95.710612,31.454393],[-95.746505,31.457829],[-95.739326,31.504218]]]]}},{"type":"Feature","id":"48289","properties":{"name":"Leon"},"geometry":{"type":"MultiPolygon","coordinates":[[[[-96.320792,31.357319],[-96.324381,31.373641],[-96.238238,31.413158],[-95.785987,31.618473],[-95.768041,31.597856],[-95.757273,31.643386],[-95.735737,31.653695],[-95.710612,31.615896],[-95.728558,31.583252],[-95.71779,31.554044],[-95.750094,31.552326],[-95.739326,31.504218],[-95.746505,31.457829],[-95.710612,31.454393],[-95.692665,31.375359],[-95.660362,31.357319],[-95.656772,31.317802],[-95.724969,31.271413],[-95.746505,31.182071],[-95.728558,31.164031],[-95.775219,31.135682],[-95.764451,31.094447],[-95.97622,31.09187],[-96.048005,31.067816],[-96.170041,30.994796],[-96.241827,30.973319],[-96.259774,31.005964],[-96.241827,31.060943],[-96.270542,31.078125],[-96.295667,31.139977],[-96.295667,31.181212],[-96.33156,31.252514],[-96.320792,31.357319]]]]}},{"type":"Feature","id":"48287","properties":{"name":"Lee"},"geometry":{"type":"MultiPolygon","coordinates":[[[[-97.332973,30.402904],[-97.153508,30.457024],[-96.963275,30.557534],[-96.920204,30.539494],[-96.873543,30.457883],[-96.790989,30.390877],[-96.744329,30.319575],[-96.694078,30.320434],[-96.640239,30.29638],[-96.6869,30.256004],[-96.733561,30.2414],[-96.740739,30.197588],[-96.794579,30.160649],[-96.844829,30.115978],[-97.020704,30.03179],[-97.024293,30.051548],[-97.081722,30.259441],[-97.200169,30.337615],[-97.332973,30.402904]]]]}},{"type":"Feature","id":"48015","properties":{"name":"Austin"},"geometry":{"type":"MultiPolygon","coordinates":[[[[-96.144916,30.070448],[-96.083898,30.005159],[-96.123381,29.968219],[-96.12697,29.898636],[-96.094666,29.8763],[-96.119791,29.836783],[-96.101845,29.809293],[-96.048005,29.80328],[-96.033648,29.727683],[-96.012113,29.719951],[-96.02647,29.603119],[-96.087488,29.601401],[-96.109023,29.622877],[-96.173631,29.634045],[-96.198756,29.656381],[-96.259774,29.669267],[-96.270542,29.716515],[-96.299256,29.737132],[-96.342328,29.829911],[-96.414113,29.824756],[-96.536149,29.907226],[-96.568453,29.961347],[-96.622293,30.044676],[-96.5864,30.064434],[-96.518203,30.065293],[-96.288488,30.097078],[-96.259774,30.075602],[-96.159274,30.054125],[-96.144916,30.070448]]]]}},{"type":"Feature","id":"48473","properties":{"name":"Waller"},"geometry":{"type":"MultiPolygon","coordinates":[[[[-96.094666,30.225078],[-96.087488,30.228515],[-95.803933,30.245696],[-95.803933,30.090206],[-95.829059,30.081615],[-95.875719,30.121991],[-95.911612,30.128005],[-95.961862,30.163226],[-95.825469,29.788676],[-95.97263,29.728542],[-96.033648,29.727683],[-96.048005,29.80328],[-96.101845,29.809293],[-96.119791,29.836783],[-96.094666,29.8763],[-96.12697,29.898636],[-96.123381,29.968219],[-96.083898,30.005159],[-96.144916,30.070448],[-96.191577,30.138313],[-96.155684,30.14175],[-96.159274,30.207038],[-96.094666,30.225078]]]]}},{"type":"Feature","id":"48331","properties":{"name":"Milam"},"geometry":{"type":"MultiPolygon","coordinates":[[[[-97.315026,30.752541],[-97.257598,30.889991],[-97.070954,30.986205],[-96.830472,31.110769],[-96.830472,31.105614],[-96.794579,31.066098],[-96.769454,30.99995],[-96.755096,30.92693],[-96.729971,30.89944],[-96.683311,30.906313],[-96.694078,30.864219],[-96.63665,30.804085],[-96.647418,30.779172],[-96.611525,30.757695],[-96.622293,30.731064],[-96.963275,30.557534],[-97.153508,30.457024],[-97.271955,30.73536],[-97.315026,30.752541]]]]}}]},"centroid":[-96.30194,30.66095],"centroid_provenance":"computed:area-weighted-centroid"};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txbench.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-02-levy-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script>
+window.renderReady = (async () => {
+  /* HONEST. This frame carries no figure: window.FIG is empty and the art draws no count, length or share. The county's
+   * outline and its neighbours are the committed TopoJSON, projected with TXGeo's Texas Albers; the limestone cluster is
+   * the one die rests near the county's committed centroid and is drawn to illustrate a chip, not a site. */
+  if (Object.keys(window.FIG).length !== 0) throw new Error("frame 2 carries no figure, FIG must be empty");
+
+  const cx = await CH.bootFlat({ kicker: "Brazos County Precinct 1", counter: "02 / 09", src: "c5 c6 c8 c9 c31", fit: { min: 54, max: 68, maxLines: 3 } });
+  cx.scale(2, 2);
+  TX.reseed(CH.SEED + 2);
+  const L = TXLOOK.lin, F = (x, y, n) => TX.fbm2(x, y, { octaves: n || 2 });
+  const rng = CH.rng(CH.SEED + 202);
+  const smooth = (e0, e1, x) => { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  /* the dek sits low left, its bottom kept clear of the claim ids */
+  const dekEl = document.getElementById("dek"), DEK_BOTTOM = 1196;
+  dekEl.style.top = Math.round(DEK_BOTTOM - dekEl.getBoundingClientRect().height) + "px";
+  const hookR = document.getElementById("hook").getBoundingClientRect(), dekR = dekEl.getBoundingClientRect();
+
+  /* THE GEOGRAPHY, from the committed files (via the generated geo module) */
+  const GEO = window.BRAZOS_GEO;
+  if (!GEO) throw new Error("the Brazos geometry module did not load");
+  const brazos = GEO.brazos, CEN = GEO.centroid;
+  if (String(brazos.id) !== "48041" || brazos.properties.name !== "Brazos") throw new Error("the geometry is not Brazos County (48041)");
+  const near = GEO.neighbours.features;
+  if (near.length < 5) throw new Error("the plinth needs the counties around Brazos");
+
+  /* fit: the WHOLE county, north tip to south tip, inside the frame, its east edge near the right */
+  const proj = TXGeo.texasProjection(brazos, [[40, 10], [1040, 1292]]);
+  let path = d3.geoPath(proj), bb = path.bounds(brazos);
+  { const t = proj.translate(); proj.translate([t[0] + (1036 - bb[1][0]), t[1]]); }
+  path = d3.geoPath(proj); bb = path.bounds(brazos);
+  if (bb[0][0] < 0 || bb[0][1] < 0 || bb[1][0] > 1080 || bb[1][1] > 1350) throw new Error("the county must sit whole in the frame");
+  const cenXY = proj(CEN);
+
+  /* RASTERS at device resolution: the county mask, a neighbour id per pixel */
+  const GW = 2160, GH = 2700, N = GW * GH;
+  const off = (draw) => { const c = document.createElement("canvas"); c.width = GW; c.height = GH; const g = c.getContext("2d"); g.scale(2, 2); draw(g); return g.getImageData(0, 0, GW, GH).data; };
+  const mBraz = off(g => { g.fillStyle = "#fff"; g.beginPath(); d3.geoPath(proj, g)(brazos); g.fill(); });
+  const mIds = off(g => near.forEach((f, k) => { g.fillStyle = "rgb(" + (k + 1) + ",0,0)"; g.beginPath(); d3.geoPath(proj, g)(f); g.fill(); }));
+  const mLines = off(g => { g.strokeStyle = "#fff"; g.lineWidth = 3.0; g.lineJoin = "round"; near.forEach(f => { g.beginPath(); d3.geoPath(proj, g)(f); g.stroke(); }); });
+
+  const MB0 = new Float32Array(N), LN = new Float32Array(N), CID = new Uint8Array(N);
+  let covered = 0;
+  for (let q = 0; q < N; q++) { MB0[q] = mBraz[q * 4] > 127 ? 1 : 0; covered += MB0[q]; LN[q] = MB0[q] > 0 ? 0 : mLines[q * 4] / 255; CID[q] = mIds[q * 4 + 3] > 127 ? mIds[q * 4] : 0; }
+  const share = covered / N;
+  /* the whole outline in frame caps the slab near a third of it; under a quarter it would no longer own the frame */
+  if (share < 0.25) throw new Error("the county relief covers " + share.toFixed(3) + " of the frame, under 0.25");
+  console.error("FRAME02 county share " + share.toFixed(3) + " bbox " + JSON.stringify(bb.map(p => p.map(Math.round))) + " centroid " + cenXY.map(Math.round));
+
+  function blur(src, r) {
+    const tmp = new Float32Array(N), o = new Float32Array(N);
+    for (let y = 0; y < GH; y++) { let s = 0; const b = y * GW;
+      for (let x = -r; x <= r; x++) s += src[b + clamp(x, 0, GW - 1)];
+      for (let x = 0; x < GW; x++) { tmp[b + x] = s / (2 * r + 1); s += src[b + Math.min(GW - 1, x + r + 1)] - src[b + Math.max(0, x - r)]; } }
+    for (let x = 0; x < GW; x++) { let s = 0;
+      for (let y = -r; y <= r; y++) s += tmp[clamp(y, 0, GH - 1) * GW + x];
+      for (let y = 0; y < GH; y++) { o[y * GW + x] = s / (2 * r + 1); s += tmp[Math.min(GH - 1, y + r + 1) * GW + x] - tmp[Math.max(0, y - r) * GW + x]; } }
+    return o;
+  }
+  const MB1 = blur(blur(MB0, 12), 12);            /* the shoulder: about 9 css px, so the wall reads as a wall */
+  const LNb = blur(LN, 3);
+
+  /* THE DIE: one logic die resting on the loam a little north west of the centroid, turned a few degrees. Drawn to
+   * illustrate a chip, not mapped to a site, and drawn at no scale. Die local u, v run across its face. */
+  const DS = 236, DROT = -0.17, dca = Math.cos(DROT), dsa = Math.sin(DROT), DX = cenXY[0] - 30, DY = cenXY[1] - 40, DH = 24;
+  const DIE_IN = 0, DIE_SEAL = 1, DIE_PAD = 2, DIE_LOGIC = 3, DIE_SRAM = 4, DIE_ETCH = 5, DIE_EDGE = 6;
+  const DZ = new Float32Array(N), DM = new Int8Array(N).fill(-1), DOUT = new Float32Array(N).fill(99);
+  const sdRect = (u, v, hw, hh, r) => { const qx = Math.abs(u) - (hw - r), qy = Math.abs(v) - (hh - r); return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r; };
+  const PADP = 19.5, PADN = Math.floor((DS - 64) / PADP);
+  { const R0 = DS * 0.75;
+    for (let j = Math.floor((DY - R0) * 2); j <= Math.ceil((DY + R0) * 2); j++) for (let i = Math.floor((DX - R0) * 2); i <= Math.ceil((DX + R0) * 2); i++) {
+      if (i < 0 || j < 0 || i >= GW || j >= GH) continue;
+      const X = (i + 0.5) / 2 - DX, Y = (j + 0.5) / 2 - DY, u = X * dca + Y * dsa, v = -X * dsa + Y * dca;
+      const sd = sdRect(u, v, DS / 2, DS / 2, 5); if (sd >= 0) { if (sd < 8) DOUT[j * GW + i] = sd; continue; }
+      const q = j * GW + i, t = Math.min(1, -sd / 3.5); let z = DH * Math.sqrt(t * (2 - t)), m = sd > -4 ? DIE_EDGE : DIE_IN;
+      const din = -sd;
+      if (din > 7 && din < 10.5) { z += 1.4; m = DIE_SEAL; }                     /* the seal ring */
+      else if (din > 16 && din < 30) {                                        /* the bond pad ring */
+        const along = Math.abs(u) > Math.abs(v) ? v : u, k = Math.round(along / PADP);
+        if (Math.abs(k) <= PADN / 2 && Math.abs(along - k * PADP) < 6) { z += 2.6 * Math.min(1, (6 - Math.abs(along - k * PADP)) / 1.2); m = DIE_PAD; }
+      } else if (din > 38) {                                                  /* the core: a 4 by 4 floorplan with etched streets */
+        const C0 = DS / 2 - 38, cu = (u + C0) / (2 * C0) * 4, cv = (v + C0) / (2 * C0) * 4, fu = cu - Math.floor(cu), fv = cv - Math.floor(cv);
+        const street = Math.min(fu, 1 - fu, fv, 1 - fv) * (2 * C0 / 4);
+        const tu = Math.floor(cu), tv = Math.floor(cv), sram = (tv === 1 || tv === 2) && (tu === 1 || tu === 2) ? false : ((tu + tv) % 3 === 0);
+        if (street < 2.2) { z -= 1.1; m = DIE_ETCH; }
+        else { m = sram ? DIE_SRAM : DIE_LOGIC; z += sram ? 0.5 : 0.9 + 0.25 * (Math.sin(u * 1.3) * Math.sin(v * 1.1) > 0.3 ? 1 : 0); }
+      }
+      DZ[q] = z; DM[q] = m;
+    }
+  }
+  if (PADN < 6) throw new Error("the die needs a visible bond pad ring");
+
+  /* FIELDS: the loam is farmed, so its top is a patchwork of parcels on a jittered grid, each a hair higher or lower
+   * and its own shade of loam. Low contrast on purpose, so it reads as ground and never as a hatch at feed size. */
+  const FP = 64, fieldAt = (X, Y) => {
+    const gx = Math.floor(X / FP), gy = Math.floor(Y / FP); let d1 = 1e9, d2 = 1e9, id = 0;
+    for (let a = -1; a <= 1; a++) for (let c = -1; c <= 1; c++) {
+      const h = Math.sin((gx + a) * 127.1 + (gy + c) * 311.7) * 43758.5453, fr = h - Math.floor(h), h2 = Math.sin((gx + a) * 269.5 + (gy + c) * 183.3) * 43758.5453, fr2 = h2 - Math.floor(h2);
+      const px = (gx + a + 0.15 + 0.7 * fr) * FP, py = (gy + c + 0.15 + 0.7 * fr2) * FP, d = Math.hypot((X - px) * 1.25, Y - py);
+      if (d < d1) { d2 = d1; d1 = d; id = fr; } else if (d < d2) d2 = d;
+    }
+    return [id, d2 - d1];
+  };
+  /* HEIGHT AND MATERIAL. Pasture plinth 0 to 3 css px, lines grooved into it; loam slab 42 px with a rounded shoulder and
+   * a slumped skirt; the die on the loam. */
+  const PAST = 0, LOAM = 1, WALL = 2, LIME = 3, GROOVE = 4;
+  const SLAB = 72;
+  const HB = new Float32Array(N), MT = new Uint8Array(N);
+  for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+    const q = j * GW + i, X = (i + 0.5) / 2, Y = (j + 0.5) / 2, b = MB1[q];
+    if (MB0[q] > 0.5) {
+      const t = clamp((b - 0.5) / 0.5, 0, 1);
+      let h = SLAB * Math.sqrt(t * (2 - t)) * (0.9 + 0.1 * smooth(0, 0.4, t));
+      h += t * (1.6 * F(X / 160, Y / 160, 3) + 0.35 * F(X / 9, Y / 9, 2) + 0.12 * F(X / 2.2, Y / 2.2, 1));
+      const [fid, fe] = fieldAt(X, Y); h += t * 0.4 * (fid - 0.5);
+      let m = t < 0.7 ? WALL : LOAM;
+      if (DOUT[q] < 4) h -= 0.9 * (1 - DOUT[q] / 4);       /* the die beds into the loam: a shallow seat at its foot */
+      if (DM[q] >= 0) { h = SLAB + 0.6 + DZ[q]; m = 10 + DM[q]; }
+      HB[q] = h; MT[q] = m;
+    } else {
+      let h = 2.2 + 0.9 * F(X / 120, Y / 120, 3) + 0.25 * F(X / 7, Y / 7, 2) + 0.4 * ((CID[q] * 37) % 5) / 5;
+      h += 7 * Math.pow(b / 0.5, 2.2);                     /* the loam slumps onto the pasture at the foot of the wall */
+      let m = b > 0.18 ? WALL : PAST;
+      const g = LNb[q]; if (g > 0.05 && b < 0.05) { h -= 1.8 * g; if (g > 0.4) m = GROOVE; }
+      HB[q] = h; MT[q] = m;
+    }
+  }
+  const idx = (X, Y) => clamp(Math.floor(Y * 2), 0, GH - 1) * GW + clamp(Math.floor(X * 2), 0, GW - 1);
+
+  /* COLOUR. Brick red sandy loam, a darker wet red on the shoulder, sage pasture leaning cool, cream limestone. */
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const sc = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+  const LO1 = L('#c4482f'), LO2 = L('#d8633a'), LO3 = L('#a8352c'), LOW = L('#8e2c33');
+  const PA1 = L('#7fa84a'), PA2 = L('#9bbf55'), PA3 = L('#5e9a5a'), PAV = L('#4c7a6a');
+  const SI1 = L('#2e2f6e'), SI2 = L('#4d5aa6'), SI3 = L('#3a3f84'), AL1 = L('#c9d3de'), AL2 = L('#eef2f6');
+  const LM1 = L('#f8d9a4'), LM2 = L('#efc88a'), LMS = L('#e2b072');
+  const albedo = (X, Y, m) => {
+    const q = idx(X, Y);
+    if (m === LOAM) {
+      /* field parcels: a coarse cell noise picks one of three loams, a fine tooth breaks it */
+      const big = 0.5 + 0.5 * F(X / 340 + 7, Y / 340, 3), p = smooth(-0.3, 0.3, F(X / 90 + 11, Y / 70 - 3, 2));
+      const fid = fieldAt(X, Y)[0];
+      let c = mix(LO1, LO2, 0.75 * big + 0.25 * fid); c = mix(c, LO3, 0.14 * p);
+      const dc = DOUT[q] < 6 ? 0.3 + 0.7 * smooth(0, 6, DOUT[q]) : 1;   /* the thin dark contact line under the die */
+      return sc(c, dc * (0.9 + 0.1 * F(X / 2.4, Y / 2.4, 1) + 0.04 * F(X / 12, Y / 12, 1)));
+    }
+    if (m === WALL) return sc(mix(LOW, LO3, 0.55 + 0.3 * F(X / 30, Y / 30, 2)), 0.9 + 0.1 * F(X / 2, Y / 2, 1));
+    if (m >= 10) {
+      const k = m - 10, X0 = X - DX, Y0 = Y - DY;
+      const si = sc(mix(SI1, SI3, 0.45 + 0.12 * F(X / 260, Y / 260, 2)), 0.98 + 0.03 * F(X / 2.5, Y / 2.5, 1));
+      if (k === DIE_PAD) return sc(mix(AL1, AL2, 0.5 + 0.2 * F(X / 4, Y / 4, 1)), 1);
+      if (k === DIE_SEAL) return sc(mix(AL1, si, 0.55), 0.9);
+      if (k === DIE_SRAM) return sc(mix(si, SI2, 0.4), 1.0 + 0.05 * Math.sin(Y0 * 2.2));
+      if (k === DIE_LOGIC) return sc(si, 1.04);
+      if (k === DIE_ETCH) return sc(si, 0.62);
+      if (k === DIE_EDGE) return sc(si, 0.72);
+      return sc(si, 0.85);
+    }
+    if (m === LIME) { const k = 0; return sc(mix(LM1, k % 3 === 0 ? LMS : LM2, 0.35 + 0.3 * F(X / 9, Y / 9, 1)), 0.96 + 0.04 * F(X / 3, Y / 3, 1)); }
+    if (m === GROOVE) return L('#3f6a5c');
+    const id = CID[q], v = ((id * 53) % 7) / 7;
+    let c = mix(mix(PA1, PA2, v), PA3, 0.3 + 0.25 * F(X / 240 + id, Y / 240, 2));
+    c = mix(c, PAV, 0.08 * smooth(0.2, -0.5, F(X / 45, Y / 45, 2)));
+    return sc(c, 0.92 + 0.08 * F(X / 2.2, Y / 2.2, 1));
+  };
+
+  TXLOOK.sky2d(cx, { tone: CH.TONE });
+  const RL = TXLOOK.reliefLight();
+  TXBENCH.relief(cx, { ...RL, x: 0, y: 0, w: 1080, h: 1350, scale: 2,
+    height: (X, Y) => HB[idx(X, Y)], material: (X, Y) => MT[idx(X, Y)], albedo,
+    spec: { [PAST]: [0.06, 8], [LOAM]: [0.12, 12], [WALL]: [0.1, 10], [GROOVE]: [0.02, 4], 10: [1.0, 60], 11: [1.3, 40], 12: [1.5, 34], 13: [0.9, 70], 14: [1.0, 70], 15: [0.3, 20], 16: [0.8, 40] },
+    ambient: 0.55, diffuse: 1.1,
+    keyMask: (X, Y) => 0.78 + 0.22 * Math.exp(-(((X - DX) / 420) ** 2 + ((Y - DY) / 520) ** 2)),
+    ao: 0.7, aoRadius: 10, shadow: 0.85, softness: 4, castLength: 320, dither: true, visBlur: 1 });
+
+  CH.seat(cx, { sel: ".hook", a: 0.3, fade: 50 });
+  CH.seat(cx, { sel: ".dek", a: 0.66, fade: 60 });
+  CH.seat(cx, { sel: ".kick", a: 0.32, fade: 50 });
+  CH.seat(cx, { sel: ".count", a: 0.32, fade: 60 });
+  CH.seat(cx, { sel: ".src", a: 0.34, fade: 60 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.36, height: 170 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

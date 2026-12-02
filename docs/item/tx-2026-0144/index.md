@@ -10,7 +10,7 @@ The Department of Energy published a request for information on September 9th, 2
 - Comment closes: 2026-10-09
 - Take part: https://www.federalregister.gov/documents/2026/09/09/2026-18370/securing-the-united-states-bulk-power-system
 
-- Last checked: 2026-11-29
+- Last checked: 2026-12-02
 
 ## Dates
 
@@ -57,6 +57,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-22 · The comment window closed on October 9th.
 - 2026-11-25 · The comment window closed on October 9th.
 - 2026-11-29 · The federal grid security inquiry still has no final action. The comment window closed on October 9th.
+- 2026-12-02 · The energy department's grid security request is still pending with no final action. The comment window closed on October 9th.
 
 ## Evidence
 
