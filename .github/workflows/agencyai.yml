@@ -43,6 +43,7 @@ on:
     paths:
       - "scripts/agencyai/**"
       - "scripts/site/agency_ai.py"
+      - "scripts/site/site_pages/agency_ai.py"
       - ".github/workflows/agencyai.yml"
 
 permissions:
@@ -75,10 +76,13 @@ jobs:
           python3 scripts/agencyai/classify.py --self-test
           python3 scripts/agencyai/collect.py --self-test
           python3 scripts/site/agency_ai.py --self-test
+          python3 scripts/agencyai/stories.py --self-test
+          python3 scripts/agencyai/story_card.py --self-test
 
       - name: Read the live data, write nothing back
         run: |
           python3 scripts/agencyai/collect.py --collect --today "$(date -u +%F)"
+          python3 scripts/agencyai/stories.py queue --today "$(date -u +%F)"
           python3 scripts/site/agency_ai.py
           python3 scripts/agencyai/pagecheck.py
           python3 scripts/agencyai/report.py >> "$GITHUB_STEP_SUMMARY"
@@ -108,11 +112,20 @@ jobs:
           python3 scripts/agencyai/classify.py --self-test
           python3 scripts/agencyai/collect.py --self-test
           python3 scripts/site/agency_ai.py --self-test
+          python3 scripts/agencyai/stories.py --self-test
+          python3 scripts/agencyai/story_card.py --self-test
 
       - name: Read DIR's sales reports and contracts
         run: |
           echo agencyai > .git/ACTOR
           python3 scripts/agencyai/collect.py --collect --today "$(date -u +%F)"
+
+      # THE STORY QUEUE (owner, December 2nd, 2026). Every fresh row is scored for a story, and
+      # each one over the bar is read again at the exact source URL it cites, here, because the
+      # story routine's container can't reach .texas.gov. The routine writes only from rows this
+      # step marked verified. A failed re-read marks the row unverified and never fails the job.
+      - name: Score fresh rows for a story and re-read them at their source
+        run: python3 scripts/agencyai/stories.py queue --today "$(date -u +%F)"
 
       - name: Refuse a register the site can't publish
         # A row that fails the site's own checks never reaches main. The run goes red instead.
@@ -139,6 +152,7 @@ jobs:
           git config user.name  "Talon Sturgill"
           git config user.email "Talon.sturgill@gmail.com"
           cp ledger/agencyai/records.json "$RUNNER_TEMP/records.json"
+          [ -f ledger/agencyai/story_queue.json ] && cp ledger/agencyai/story_queue.json "$RUNNER_TEMP/story_queue.json"
           git commit -q -m "agencyai: DIR sales and contracts read $(date -u +%F)"
 
           AHEAD=$(git rev-list --count origin/main..HEAD)
@@ -169,6 +183,7 @@ jobs:
             echo "rebuilding on the new trunk"
             git reset --quiet --hard origin/main
             cp "$RUNNER_TEMP/records.json" ledger/agencyai/records.json
+            [ -f "$RUNNER_TEMP/story_queue.json" ] && cp "$RUNNER_TEMP/story_queue.json" ledger/agencyai/story_queue.json
             python3 scripts/site/site_build.py --out docs --today "$(date -u +%F)"
             git add -A
             python3 scripts/shared/ownership_check.py --actor agencyai --staged

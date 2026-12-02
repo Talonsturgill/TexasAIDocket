@@ -34,6 +34,7 @@ actors:
   dispatch:  The video routine, which lives in TexasAIDispatch and reaches in for one file.
   news:      The deterministic headline collector. May update its snapshot and rebuild the site.
   agencyai:  The state agency AI purchase collector. Runs on cron, reads DIR's open data, rebuilds the site.
+  agencystory: The agency AI story routine. Writes one story from a checked register find, posts it and rebuilds the site.
   human:     A maintainer session. Owns anything an unattended run must never rewrite.
 
 # WHY `daily` AND NOT `docket` PLUS `carousel` (2026-08-12)
@@ -58,6 +59,7 @@ branch_actors:
   "news/":            news
   "gridwatch/":       gridwatch
   "agencyai/":        agencyai
+  "claude/agencystory-": agencystory
   "claude/ask-":      ask
   "claude/upgrade-":  upgrade
 
@@ -460,6 +462,12 @@ rules:
   - path: "ledger/agencyai/**"
     owner: agencyai
 
+  # THE AGENCY AI STORIES (owner, December 2nd, 2026). The story routine appends one entry per
+  # story it publishes and nothing else. It may not touch the register it reports on, and the
+  # code that checks its stories (scripts/agencyai/stories.py) stays a maintainer's.
+  - path: "ledger/agencystory/**"
+    owner: agencystory
+
   - path: "ledger/gridwatch/raw/**"
     owner: gridwatch
     append_only: true
@@ -613,7 +621,7 @@ rules:
   - path: "docs/**"
     owner: human
     generated: true
-    rebuild_by: [daily, gridwatch, news, human, dispatch, agencyai]
+    rebuild_by: [daily, gridwatch, news, human, dispatch, agencyai, agencystory]
     note: >
       A pure deterministic function of the ledgers. site_fresh_check.py rebuilds into a temp
       dir and proves byte equality, which is what makes it impossible for a run to corrupt
@@ -629,7 +637,7 @@ rules:
       site_build copies it through verbatim.
   - path: "docs/videos/index.html"
     owner: human
-    rebuild_by: [daily, gridwatch, dispatch, agencyai]
+    rebuild_by: [daily, gridwatch, dispatch, agencyai, agencystory]
     note: >
       GENERATED, and this rule changed on 2026-08-13. It was written as a hand-built static
       passthrough, copied verbatim and never regenerated, which is how the sibling product

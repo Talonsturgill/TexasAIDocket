@@ -33,6 +33,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 LEDGER = ROOT / "ledger" / "agencyai" / "records.json"
+# Original stories written from new finds, by the agencystory routine (scripts/agencyai/stories.py).
+STORIES = ROOT / "ledger" / "agencystory" / "stories.json"
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August",
           "September", "October", "November", "December")
 KINDS = {
@@ -52,6 +54,12 @@ PERSON_FIELDS = ("contact", "contact_name", "buyer", "purchaser", "email", "phon
 def load(path: Path = LEDGER) -> dict:
     if not path.exists():
         return {"records": [], "sources": {}}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_stories(path: Path = STORIES) -> dict:
+    if not path.exists():
+        return {"stories": []}
     return json.loads(path.read_text(encoding="utf-8"))
 
 

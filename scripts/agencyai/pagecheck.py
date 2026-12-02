@@ -24,20 +24,33 @@ import numeral_lint  # noqa: E402
 import site_pages.agency_ai as pages  # noqa: E402
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out")
-    ap.add_argument("--today", default=None)
-    a = ap.parse_args()
-    out = Path(a.out or tempfile.mkdtemp(prefix="agencyai-pages-"))
-    data = ag.load()
-    today = a.today or data.get("checked_at") or "2026-12-01"
+def pages_for(data: dict, today: str, stories: list[dict]) -> list[tuple[str, str, set]]:
+    """Every agency AI page with the numerals its build authorises, the stories included."""
     nums = ag.numerals(data)
-    written = {"agency-ai/index.html": pages.agency_ai_index(data, today)}
-    for r in ag.published(data):
-        written[f"agency-ai/{r['id']}/index.html"] = pages.agency_ai_item(r, data, today)
+    rows = {r["id"]: r for r in ag.published(data)}
+    stories = [s for s in stories if s["id"] in rows]
+    by_row = {s["id"]: s for s in stories}
+
+    def story_nums(s):
+        return set(nums) | set(s.get("figures") or []) | \
+            {s["date"], str(int(s["date"][8:10])), s["date"][:4]}
+    index_nums = set(nums)
+    for s in stories:
+        index_nums |= story_nums(s)
+    out = [("agency-ai/index.html", pages.agency_ai_index(data, today, stories), index_nums)]
+    for r in rows.values():
+        out.append((f"agency-ai/{r['id']}/index.html",
+                    pages.agency_ai_item(r, data, today, by_row.get(r["id"])), nums))
+    for s in stories:
+        out.append((f"agency-ai/stories/{s['slug']}/index.html",
+                    pages.agency_story_page(s, rows[s["id"]], data, today), story_nums(s)))
+    return out
+
+
+def check(out: Path, data: dict, today: str, stories: list[dict]) -> int:
     stray_total = 0
-    for path, html in written.items():
+    written = pages_for(data, today, stories)
+    for path, html, nums in written:
         f = out / path
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(html, encoding="utf-8")
@@ -54,6 +67,17 @@ def main() -> int:
     print(f"pagecheck: {len(written)} page(s), {stray_total} with unauthorised numerals, "
           f"house style exit {style.returncode}")
     return 1 if stray_total or style.returncode else 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out")
+    ap.add_argument("--today", default=None)
+    a = ap.parse_args()
+    out = Path(a.out or tempfile.mkdtemp(prefix="agencyai-pages-"))
+    data = ag.load()
+    today = a.today or data.get("checked_at") or "2026-12-01"
+    return check(out, data, today, ag.load_stories().get("stories") or [])
 
 
 if __name__ == "__main__":
