@@ -208,14 +208,15 @@ def _films() -> list[dict]:
     return out
 
 
-def _agency_stories() -> list[dict]:
+def _agency_stories(root: Path | None = None) -> list[dict]:
     """Stories the agency story automation published. Read tolerantly: any JSON file under
     `ledger/agencystory/` holding story records with a row id. A record without a page or a
     title is not a published story and is skipped."""
     out = []
-    if not AGENCYSTORY.is_dir():
+    root = AGENCYSTORY if root is None else root
+    if not root.is_dir():
         return out
-    for f in sorted(AGENCYSTORY.rglob("*.json")):
+    for f in sorted(root.rglob("*.json")):
         doc = _read(f, None)
         recs = doc if isinstance(doc, list) else (
             (doc or {}).get("stories") or (doc or {}).get("published") or
@@ -225,19 +226,24 @@ def _agency_stories() -> list[dict]:
         for s in recs or []:
             if not isinstance(s, dict):
                 continue
-            row = s.get("row_id") or s.get("row") or s.get("agencyai_id") or s.get("source_row")
+            # `ledger/agencystory/stories.json` (scripts/agencyai/stories.py) keys a story by the
+            # register row's own id, titles it `headline` and serves it at its slug.
+            row = (s.get("row_id") or s.get("row") or s.get("agencyai_id") or s.get("source_row")
+                   or s.get("id"))
             rows = row if isinstance(row, list) else [row]
-            url = s.get("url") or s.get("page") or s.get("path")
-            if not (s.get("title") and url and any(rows)):
+            title = s.get("title") or s.get("headline")
+            url = s.get("url") or s.get("page") or s.get("path") or (
+                f"/agency-ai/stories/{s['slug']}/" if s.get("slug") else None)
+            if not (title and url and any(rows)):
                 continue
             if url.startswith("/"):
                 url = SITE + url
             elif not url.startswith("http"):
                 url = f"{SITE}/{url.strip('/')}/"
-            texts = [s.get("title"), s.get("dek"), s.get("summary"), s.get("caption"),
-                     *(s.get("entities") or [])]
+            texts = [title, s.get("dek"), s.get("summary"), s.get("caption"),
+                     *(s.get("paragraphs") or []), *(s.get("entities") or [])]
             out.append(_story("agency story", f"agencystory-{s.get('slug') or rows[0]}",
-                              s.get("date") or s.get("published") or "", s["title"], url, texts,
+                              s.get("date") or s.get("published") or "", title, url, texts,
                               urls=[*(s.get("sources") or []), url], rows=rows,
                               entities=s.get("entities") or []))
     return out
@@ -495,6 +501,15 @@ def self_test() -> int:
     ok("S.B. 12 and Senate Bill 12 are the same bill",
        set(bills_named(norm("S.B. 12 and Senate Bill 12"))) == {"SB 12"})
     ok("an empty phrase matches nothing", not has(norm("anything"), ""))
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        (Path(tmp) / "stories.json").write_text(json.dumps({"stories": [
+            {"id": "dir-1-ab", "slug": "cyber-command-buys-claude", "date": "2026-12-05",
+             "headline": "Cyber Command buys Claude", "dek": "d", "paragraphs": ["p"]}]}))
+        got = _agency_stories(Path(tmp))
+        ok("an agency story record covers its own row at its own page",
+           len(got) == 1 and got[0]["url"] == f"{SITE}/agency-ai/stories/cyber-command-buys-claude/"
+           and (row_status(row, got) or {}).get("status") == "covered")
     print(f"coverage: {len(fails)} failure(s)")
     return 1 if fails else 0
 
