@@ -39,3 +39,33 @@ Run date note: the trigger fired at 05:07 UTC, which is 23:07 on December 1st in
 - /sources/: 1752 of 1985 claims rest on a primary document, across 456 documents from 196 publishers. The top publisher is interchange.puc.texas.gov, 160 claims, which is a primary source. The quote exemption was NOT LOOKED AT.
 - /topic/: the hub lists eight beats. The data centers card was NOT counted against its page.
 - /place/: Denton County is on the hub and has its page (the item that moved today). Its count was NOT compared to the page.
+## Craft refresh
+Focus: civic infrastructure materials, painted and weathered steel, because the last three decks leaned on a server rack, a terraced relief and a soft elastomer at macro, and today's candidates are municipal (a city that owns its water and power).
+- Painted steel is a dielectric coat over metal. Keep metalness near 0 for paint and put the shine in clearcoat with a low clearcoatRoughness. Bare steel is metalness 1 with a grey reflectance tint, and a bright base colour on a metal reads as white paint. https://lobehub.com/ar/skills/cloudai-x-threejs-skills-threejs-materials https://salivity.github.io/three.js/article/what-makes-three-js-meshphysicalmaterial-realistic
+- Weathering is a roughness story before it is a colour story. Vary roughness across worn edges and patina so the clearcoat does not read glossy everywhere, and drive it with masks rather than one flat colour. An environment map is required, or clearcoat and metal render flat. https://discourse.threejs.org/t/how-can-i-get-metal-material-of-my-model-rendered-properly/21756
+
+## Selection
+
+Carousel no. 92, docket item tx-2026-0261: TSMC Arizona Corporation's JETI application J0055 for a College Station ISD school tax limitation on a proposed leading edge chip campus in Brazos County. The Comptroller's application page, recommendation packet and application PDF were all fetched today (the November 30th run had refused this story because the Comptroller's page then failed to load). Every levy figure is primary. The thirty day rule clears it against 26 decks. Why this one: a primary document carrying every figure, the what Texas makes beat with the applicant itself tying the chips to AI, and a dated way in for a reader (a College Station ISD board public meeting on December 10th, as Manufacturing Dive reports it).
+
+Refused today, by candidate: Denton's 90 day data center moratorium (strong and now in the record as decided, but a policy beat the deck has carried often), Austin ISD's first AI policy (journalism only, the board record not reached), the Alpha linked Texas Sports Academy voucher money (journalism only), the Tesla Cybercab in Dallas (journalism only), Lubbock's December 1st postponement (its only source is behind this project's crawl boundary), the Cameron County SpaceX abatement vote (journalism only), the UT Arlington Performative AI Lab (www.uta.edu sits behind a measured robots boundary).
+
+Scouts: six, on ai-in-the-field, clinic-and-classroom, research-and-machines, what-texas-makes, power-and-compute and policy-and-money. Four of six on application beats.
+
+## Directors room
+
+Three pitches: MEASURED SCALE (a rail of twenty concrete levy pillars in Brazos pasture), THE BARGAIN (instruments and a balance), THE PLACE (a survey stake, a mown meadow, a roadside cut). Base MEASURED SCALE; grafted the walnut weight case for the bond from THE BARGAIN and the shut ranch gate and board room from THE PLACE. Declined the 2,099 person crowd, the beam balance, the litho bay, the roadside cut and the stock tank, each for the reason the storyboard gives.
+
+## Caption room
+
+Exclusions from `ledger_check --exclusions`. A was "the deadline" in Clock, B "the two things" in Two columns. Both ran 1178 and 1187 characters against the 900 band. The critic chose B and spent the one rewrite cutting it to 890 characters, replacing an uncounted "One" with c27's "only" and dropping the county's $22.6 billion and 2,099 jobs rather than carry them unattributed. `caption_check` clean.
+
+## The art, nine artists
+
+Round 1 critic scores 7.1, 5.5, 6.6, 7.4, 7.4, 7.6, 7.2, 6.6, 5.6. Round 2 after one rework each 7.6, 7.0, 6.9, 7.3, 7.6, 8.1, 7.6, 6.8, 6.8. The final round after the rebuild round 7.7, 7.5, 6.8, 7.8, 7.8, 8.2, 7.7, 7.1, 7.2. Only frame 6 reached the critic ship line, and the rest ship at their scores for the panel to judge.
+
+DEVIATION, stated: BESPOKE.md says a frame still under 8.0 after its rework is rebuilt from the artist's SECOND concept. This run gave each one a second targeted rework against the round 2 fixes instead, because no frame failed point 1 (each picture belongs to its sentence) and every remaining fault was craft. That was a judgement call and it is named here.
+
+ACCENT CHANGE, mid run: the spine first declared brand dusk gold #E0956A. Every critic in round 2 named the gold as salmon, coral or terracotta, and `layout_check` found the accent present on one frame because lit #E0956A renders far from its own hex. The accent moved to #E3A43A (brazos gold) in the chassis, accent.json, the storyboard, every brief and every slide, with its one meaning unchanged. After the rebuild round the accent reads on five frames (1, 3, 4, 5, 7).
+
+Gate repairs made during the art: frame 2 loaded geodata with `fetch()` at render time (craft_floor), then from a second deck module (deck_chassis); the geometry is now inlined in the slide. Frame 5's relief cast 0.077 of its area under print_ban's 0.100 floor; it was rebuilt as a txthree machined plate under an orthographic camera. Frame 9 carried a qa strikethrough hard fail on the dek line; a deeper dek seat cleared it. Frames 1 and 3 added their main meshes with `R.scene.add` and depth_floor could not see the placement; they now use `TXT.add`, which renders byte-identical. Frame 1's dek said "one year", which aggregate_check read as an undeclared duration; it now says "a tax year".

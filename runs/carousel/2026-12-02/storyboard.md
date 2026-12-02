@@ -194,7 +194,7 @@ primary_image:
   subject: a 1.52 m cast bar on two timber saw horses in the explainer studio sweep, sawn through, the offcut in dusk gold slid aside, a steel tape along it
   rect:
   - 0
-  - 520
+  - 640
   - 1080
   - 1180
   bleeds:
@@ -364,7 +364,7 @@ composition:
     third, the last rows of the plate, 2042 to 2046 with no gold, and the plate's chamfered edge with its turning marks catching the light and a cast shadow on the field.
   focal: the bracket round the first five rows
 art:
-  technique: TXBENCH.relief in plan under the chassis key, TXLOOK.sky2d field
+  technique: txthree machined plate in TXT.studio under an orthographic camera tilted 15 degrees off plan, a low raking key
   why_this_technique: the news is inside a table, so the table itself becomes a machined object a reader can read by length
   palette: explainer cerulean and ice blue over Brazos red clay, sandy loam and post oak olive, dusk gold for the loss only
   value_structure: LOOK V2 colour, no near black field, lightest is the key's specular on the subject.
