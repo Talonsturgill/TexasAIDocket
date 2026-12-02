@@ -926,6 +926,20 @@ feed:
    happened. Never state or imply whether a bill will pass. Admit one as a `pending` item whose
    decider is the Texas Legislature, through `seed/docket_seed.json` like anything else.
 
+   **Then write the plain-English summaries.** `python3 scripts/bills/summaries.py --due` lists
+   every AI bill whose stored text has no summary, or whose text changed since its summary was
+   written. Write up to 15 a day, oldest bill number first, into `ledger/bills/summaries.json`
+   under `bills.<slug>`. Read the bill's own text in the `text_file` it names. `[[-...-]]` is
+   language the bill strikes from current law and `{{+...+}}` is language it adds, so describe
+   the change, never the struck words as if they were law. Each summary is 25 to 140 words and
+   says what the bill would do, who it would apply to and what it would require or forbid, in
+   plain words a reader with no legal training follows. It never says whether the bill will pass,
+   who backs it, or whether it is good. No em dashes, semicolons or colons. Copy `version` and
+   `sha256` from the due entry, set `from_text_dated` to the text record's `listed_on` and
+   `written_at` to today. Run `python3 scripts/bills/summaries.py --check` and fix every problem
+   it names before you commit. An empty due list is the usual answer once the back catalogue is
+   written.
+
 New items are written into `seed/docket_seed.json`, **not** straight into the ledger.
 
 **Read what the scouts have returned by now and fold it in.** A scout finding that names a real

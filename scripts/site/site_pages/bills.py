@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import datetime as _dt
 import json
+import re
 import unicodedata
 from pathlib import Path
 
@@ -27,6 +28,10 @@ __all__ = ["bills_index_page", "bill_page", "bills_ledger", "bills_summaries"]
 
 LEDGER = Path(__file__).resolve().parents[3] / "ledger" / "bills" / "tx.json"
 SUMMARIES = LEDGER.parent / "summaries.json"
+
+VERSION_WORDS = {"I": "introduced", "H": "House committee report", "E": "engrossed",
+                 "S": "Senate committee report", "F": "enrolled"}
+_NUMERAL = re.compile(r"\d(?:[\d,]*\d)?(?:\.\d+)?")
 
 TIERS = (("core", "Artificial intelligence"),
          ("synthetic_media", "Deepfakes and synthetic media"),
@@ -273,8 +278,16 @@ def bill_page(b: dict, doc: dict, today: str, summary: dict | None = None) -> tu
                    for h in reversed(b.get("history") or []))
     plain = ""
     if summary and summary.get("text"):
+        # Every figure in a summary was traced to the bill text by `summaries.py --check`, so
+        # the page authorises exactly those and nothing else.
+        for fig in _NUMERAL.findall(summary["text"]):
+            nums.text(fig)
+        made = VERSION_WORDS.get(summary.get("version", ""), "filed")
+        dated = nums.date(summary.get("from_text_dated"))
         plain = (f'<h2>What it would do</h2><div class="prose"><p>{e(summary["text"])}</p>'
-                 f'<p class="meta" data-prose="data">Written from the bill text as filed {e(nums.date(summary.get("from_text_dated")))}</p></div>')
+                 f'<p class="meta" data-prose="data">A plain-English reading of the {e(made)} text'
+                 f'{" listed " + e(dated) if dated else ""}. It describes the bill and says nothing about '
+                 f'whether it will pass.</p></div>')
     read = nums.date((b.get("fetched_at") or today)[:10])
     body = f"""
 <p class="meta" data-prose="data"><a href="../">Texas AI bills</a> · {e(leg)}</p>
