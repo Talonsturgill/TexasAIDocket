@@ -832,7 +832,7 @@ class NewPlatformTests(unittest.TestCase):
             self.assertEqual(fields['threads_topic_tag'], 'Texas')
             _, fields, _, _ = rest.build(self.new_manifest(repo, user, routine, 'threads'))
             self.assertEqual(fields['threads_topic_tag'], 'Texas')
-            for tag in ('', 'a.b', 'A&B', 'x' * 51, '#tag', 'Texas AI', 'Alaska'):
+            for tag in ('', 'a.b', 'A&B', 'x' * 51, '#tag', 'Texas AI', 'Other Brand'):
                 with self.assertRaises(ValueError, msg=tag):
                     rest.build(self.new_manifest(repo, user, routine, 'threads', threads_topic_tag=tag))
             _, fields, _, _ = rest.build(self.new_manifest(repo, user, routine, 'bluesky'))
@@ -848,7 +848,7 @@ class NewPlatformTests(unittest.TestCase):
             good = 'The full record for this vote https://texasaidocket.com/decisions/'
             _, fields, _, _ = rest.build(self.new_manifest(repo, user, routine, 'threads', first_comment=good))
             self.assertEqual(fields['first_comment'], good)
-            for reply in ('More at https://alaskaaihq.com/', 'No link here',
+            for reply in ('More at https://example.com/', 'No link here',
                           'Two https://texasaidocket.com/ https://texasaidocket.com/a/',
                           'Read it: https://texasaidocket.com/', 'A new pattern https://texasaidocket.com/',
                           'Follow #TexasAI https://texasaidocket.com/', 'x' * 401 + ' https://texasaidocket.com/'):
