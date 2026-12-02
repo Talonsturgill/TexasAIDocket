@@ -8,7 +8,9 @@ audience). Stories of the agency-find automation, the daily deck and the daily f
 the same slots, so whatever is ready first takes the earliest free slot that day.
 
 How a slot is picked (`plan`):
-  * Candidate slots are this platform's slots for today and the next days, in time order.
+  * Candidate slots are this platform's slots for today and the next days. Within a day they are
+    tried in the order listed, best first, so a platform whose best hour is late (Bluesky's
+    evening) lists it first and an overnight run waits for it rather than taking a weaker hour.
   * A slot must start at least LEAD_MINUTES from now, so the provider has time to accept it.
   * A slot is taken when the profile already has a pending scheduled post for this platform
     within SPACING_MINUTES of it. The pending list comes from GET /uploadposts/schedule.
@@ -30,6 +32,18 @@ Sources and confidence (checked December 2nd, 2026):
   * Sprout Social, "Best times to post on social media in 2026" (2B engagements,
     March 2026): LinkedIn 11 AM to 5 PM, X noon to 6 PM, Pinterest 10 AM to 1 PM weekdays.
   * The owner asked for Threads posts in the morning (December 2nd, 2026).
+  * Bluesky, Pinterest and Telegram, tuned December 2nd, 2026 (no account data yet, so the
+    published studies decide):
+    Bluesky, moderate. Buffer "Best time to post on Bluesky" (August 2026): weekday 6 to 9 PM,
+    weekends best (Saturday 5 PM), weekday 10 AM to 1 PM weakest. SocialPilot (August 2026, 1M+
+    posts): weekday 9 to 11 AM, then 6 to 8 PM. Both agree on the evening, so 7:30 PM comes first,
+    then 9 AM, 5:30 PM and noon. Weekends lead with 5 PM.
+    Pinterest, moderate. Sprout Social 2026: Monday to Wednesday 10 AM to 1 PM, Thursday 2 to 4 PM,
+    Friday 10 to 11 AM, weekends weakest. Pinterest itself says there is no set engagement window
+    and distribution builds over weeks, so timing matters least here.
+    Telegram, low. Channels show posts in time order and readers see them when notified. No US
+    study exists. Morning for news (Postmypost 2025), then lunch and the early evening.
+  * Discord was dropped by the owner on December 2nd, 2026. Its row stays for the unconnected case.
 """
 from datetime import date, datetime, time, timedelta, timezone
 
@@ -51,9 +65,11 @@ WINDOWS = {
     'x': {'daily': [(9, 0), (10, 15), (12, 30), (15, 0)], 'confidence': 'moderate'},
     'threads': {'daily': [(8, 0), (9, 15), (10, 30), (11, 45)],
                 'weekend': [(8, 30), (9, 45), (10, 45), (11, 45)], 'confidence': 'moderate'},
-    'bluesky': {'daily': [(8, 30), (10, 0), (12, 0), (15, 0)], 'confidence': 'low'},
-    'pinterest': {'daily': [(10, 0), (11, 15), (12, 30), (14, 30)], 'confidence': 'moderate'},
-    'telegram': {'daily': [(7, 45), (12, 15), (17, 30), (19, 30)], 'confidence': 'low'},
+    # Listed best first, not in clock order (see the module notes).
+    'bluesky': {'daily': [(19, 30), (9, 0), (17, 30), (12, 0)],
+                'weekend': [(17, 0), (19, 30), (10, 0), (13, 0)], 'confidence': 'moderate'},
+    'pinterest': {'daily': [(11, 0), (14, 0), (10, 0), (12, 30)], 'confidence': 'moderate'},
+    'telegram': {'daily': [(7, 30), (12, 15), (18, 30), (21, 0)], 'confidence': 'low'},
     'discord': {'daily': [(8, 0), (12, 0), (17, 0), (19, 0)], 'confidence': 'low'},
 }
 # Instagram and Facebook Stories keep their own slots, clear of the feed slots.

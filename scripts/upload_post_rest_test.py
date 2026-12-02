@@ -737,7 +737,7 @@ class NewPlatformTests(unittest.TestCase):
     def test_length_limits(self):
         for repo, user, routine in self.routes():
             for platform, limit in (('threads', 500), ('bluesky', 300), ('pinterest', 100),
-                                    ('telegram', 1024), ('discord', 2000)):
+                                    ('telegram', 988), ('discord', 2000)):
                 rest.build(self.new_manifest(repo, user, routine, platform, title='a' * limit))
                 with self.assertRaises(ValueError, msg=platform):
                     rest.build(self.new_manifest(repo, user, routine, platform, title='a' * (limit + 1)))
@@ -892,6 +892,36 @@ class NewPlatformTests(unittest.TestCase):
                 rest.build(self.new_manifest(repo, user, routine, 'pinterest', pinterest_cover_image_key_frame_time=3))
                 with self.assertRaises(ValueError):
                     rest.build(self.new_manifest(repo, user, routine, 'pinterest', pinterest_cover_image_key_frame_time='3'))
+
+    def test_pinterest_links_to_the_edition_page(self):
+        for repo, user, routine in self.routes():
+            page = 'https://texasaidocket.com/decisions/2026-12-01-ercot-ai-forecast/'
+            _, fields, _, _ = rest.build(self.new_manifest(repo, user, routine, 'pinterest', pinterest_link=page))
+            self.assertEqual(fields['pinterest_link'], page)
+            for bad in ('http://texasaidocket.com/x', 'https://texasaidocket.com.evil.org/', 'https://evil.org/texasaidocket.com/',
+                        'https://texasaidocket.com/../x', 'https://texasaidocket.com/a?b=c', 'https://texasaidocket.com/a b', 7):
+                with self.assertRaises(ValueError, msg=bad):
+                    rest.build(self.new_manifest(repo, user, routine, 'pinterest', pinterest_link=bad))
+
+    def test_telegram_caption_bold_headline_and_link(self):
+        for repo, user, routine in self.routes():
+            copy = 'Austin & Dallas <get> new AI rules\nThe Railroad Commission voted 3 to 0\nIt takes effect Jan. 1'
+            page = 'https://texasaidocket.com/decisions/2026-12-01-rrc/'
+            _, fields, _, _ = rest.build(self.new_manifest(repo, user, routine, 'telegram', title=copy, telegram_link=page))
+            self.assertEqual(fields['telegram_parse_mode'], 'HTML')
+            self.assertNotIn('telegram_link', fields)
+            self.assertEqual(fields['telegram_title'],
+                             '<b>Austin &amp; Dallas &lt;get&gt; new AI rules</b>\nThe Railroad Commission voted 3 to 0\n'
+                             'It takes effect Jan. 1\n\n<a href="' + page + '">Full record on the Texas AI Docket</a>')
+            _, fields, _, _ = rest.build(self.new_manifest(repo, user, routine, 'telegram', title='One line'))
+            self.assertEqual(fields['telegram_title'],
+                             '<b>One line</b>\n\n<a href="https://texasaidocket.com/">Full record on the Texas AI Docket</a>')
+            for bad in ('https://t.me/x', 'https://texasaidocket.com/"><b>x', 'javascript:alert(1)'):
+                with self.assertRaises(ValueError, msg=bad):
+                    rest.build(self.new_manifest(repo, user, routine, 'telegram', telegram_link=bad))
+            for option in ('telegram_title', 'telegram_parse_mode'):
+                with self.assertRaises(ValueError, msg=option):
+                    rest.build(self.new_manifest(repo, user, routine, 'telegram', **{option: 'HTML'}))
 
     def test_new_platforms_are_texas_only(self):
         with self.assertRaises(ValueError):

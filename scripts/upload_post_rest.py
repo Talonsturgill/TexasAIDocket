@@ -213,9 +213,10 @@ def x_contract(platform, placement, kind, media, title, options):
 #   (Upload-Post publishes the first 4 and drops the rest), video up to 10 min and 300 MB.
 # - Pinterest: board required (read from the pinterest-boards route), title 100, description 800,
 #   alt text 500 (Pinterest API v5 PinCreate), 1 image or a 2 to 5 image carousel, video 4 s to
-#   15 min and 2 GB (Pinterest spec). The pin link is the brand site.
+#   15 min and 2 GB (Pinterest spec). The pin links to the edition's own page on the brand site
+#   (tuned December 2nd, 2026, below), the home page when there is none.
 # - Telegram: caption 1,024 characters, album of up to 10 photos (10 MB each, Bot API sendPhoto),
-#   video up to 50 MB (Bot API upload limit).
+#   video up to 50 MB (Bot API upload limit). The helper bolds the headline and adds the page link.
 # - Discord: message 2,000 characters, up to 10 attachments, each up to 10 MiB (an unboosted
 #   server's limit) and 25 MiB in all (Discord's request limit).
 # Public copy and alt text follow the X copy rules except length: no link or domain, at most one
@@ -230,7 +231,8 @@ NEW_LIMITS = {
     'threads': {'text': 500, 'photos': (1, 20), 'image_bytes': 8 * MB, 'seconds': (0, 300), 'video_bytes': 1024 * MB},
     'bluesky': {'text': 300, 'photos': (1, 4), 'image_bytes': 20 * MB, 'seconds': (0, 600), 'video_bytes': 300 * MB},
     'pinterest': {'text': 100, 'photos': (1, 5), 'image_bytes': 20 * MB, 'seconds': (4, 900), 'video_bytes': 2048 * MB},
-    'telegram': {'text': 1024, 'photos': (1, 10), 'image_bytes': 10 * MB, 'seconds': (0, None), 'video_bytes': 50 * MB},
+    # 1,024 less the link line the helper appends (two line breaks and 34 characters).
+    'telegram': {'text': 988, 'photos': (1, 10), 'image_bytes': 10 * MB, 'seconds': (0, None), 'video_bytes': 50 * MB},
     'discord': {'text': 2000, 'photos': (1, 10), 'image_bytes': 10 * MB, 'seconds': (0, None), 'video_bytes': 10 * MB},
 }
 DISCORD_MAX_TOTAL_BYTES = 25 * MB
@@ -239,7 +241,7 @@ NEW_OPTIONS = {
     'bluesky': {'bluesky_alt_text', 'bluesky_langs'},
     'pinterest': {'pinterest_description', 'pinterest_alt_text', 'pinterest_link', 'pinterest_board_id',
                   'pinterest_cover_image_key_frame_time'},
-    'telegram': {'telegram_disable_notification'},
+    'telegram': {'telegram_disable_notification', 'telegram_link'},
     'discord': {'discord_alt_text'},
 }
 # Public text options and their character limits. Every one obeys the copy rules.
@@ -248,6 +250,39 @@ NEW_TEXT_OPTIONS = {'threads_alt_text': 1000, 'bluesky_alt_text': 2000, 'pintere
 NEW_IMAGE_SUFFIXES = {'.jpg', '.jpeg', '.png'}
 NEW_VIDEO_SUFFIXES = {'.mp4', '.mov'}
 BOARD_ID = re.compile(r'[A-Za-z0-9_-]{1,64}')
+
+# Tuned for Pinterest and Telegram (owner, December 2nd, 2026). Sources read December 2nd, 2026:
+# Pinterest's own help (keywords in the title, description, board and URL count toward relevance)
+# and Tailwind's 2025 benchmark (a fresh image on a fresh URL kept most of its distribution, the same
+# URL again kept far less), so each pin links to the edition's own page, never always the home page.
+# Telegram channels show posts in time order with no ranking, so the post must read at a glance:
+# Bot API HTML captions (1,024 characters counted after parsing) let the headline go bold, and the
+# post ends with one link to the edition's page. The routine writes plain copy. The helper escapes
+# it, bolds the first line and appends the link, so no markup or URL is ever written by hand.
+BRAND_PAGE = re.compile(r'https://texasaidocket\.com/(?:[A-Za-z0-9_~-]+(?:[./][A-Za-z0-9_~-]+)*/?)?')
+TELEGRAM_LINK_TEXT = 'Full record on the Texas AI Docket'
+
+
+def brand_page(link, name):
+    require(isinstance(link, str) and BRAND_PAGE.fullmatch(link) is not None,
+            'the ' + name + ' link must be a page on https://texasaidocket.com/')
+    return link
+
+
+def telegram_caption(text, link):
+    """HTML caption: escaped copy, first line bold, then the edition link. Returns (caption, visible length)."""
+    import html
+    lines = text.strip().split('\n')
+    head = lines[0].strip()
+    rest = '\n'.join(lines[1:]).strip('\n')
+    caption = '<b>' + html.escape(head, quote=False) + '</b>'
+    visible = len(head)
+    if rest.strip():
+        caption += '\n' + html.escape(rest, quote=False)
+        visible += 1 + len(rest)
+    caption += '\n\n<a href="' + html.escape(link, quote=True) + '">' + TELEGRAM_LINK_TEXT + '</a>'
+    visible += 2 + len(TELEGRAM_LINK_TEXT)
+    return caption, visible
 
 
 def video_seconds(path):
@@ -383,13 +418,17 @@ def new_platform_contract(platform, placement, kind, media, title, options, raw_
         require(isinstance(description, str) and description.strip(), 'Pinterest needs pinterest_description')
         board = options.get('pinterest_board_id')
         require(isinstance(board, str) and BOARD_ID.fullmatch(board), 'Pinterest needs the brand board ID')
-        require(options.get('pinterest_link', BRAND_SITE) == BRAND_SITE, 'the Pinterest link is the brand site')
-        options['pinterest_link'] = BRAND_SITE
+        options['pinterest_link'] = brand_page(options.get('pinterest_link', BRAND_SITE), 'Pinterest')
         frame = options.get('pinterest_cover_image_key_frame_time')
         require(frame is None or (type(frame) is int and frame >= 0), 'pinterest_cover_image_key_frame_time must be whole seconds')
     if platform == 'telegram':
         if 'telegram_disable_notification' in options:
             require(isinstance(options['telegram_disable_notification'], bool), 'telegram_disable_notification must be true or false')
+        link = brand_page(options.pop('telegram_link', BRAND_SITE), 'Telegram')
+        caption, visible = telegram_caption(title, link)
+        require(visible <= 1024, 'Telegram caption over 1024 characters with the link line')
+        options['telegram_title'] = caption
+        options['telegram_parse_mode'] = 'HTML'
 
 
 def account_connected(entry):
