@@ -1,0 +1,216 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-02, frame 4 of 9, THE FIRST INCENTIVE YEAR. An outdoor school courtyard through txthree.js under
+     a v2explainer morning, a low worm's eye: two freestanding red brick piers on warm paving, laid course by course in
+     running bond, the tall one FIG.pier_without_courses courses and the short one FIG.pier_with_courses. A fir story
+     pole stands against the short pier, scribed at every course, natural fir to the short pier's top and painted dusk
+     gold over the FIG.pole_gold_courses courses above it. A school wing low behind. No numeral, text or logo in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:150px; width:470px; text-align:left; letter-spacing:0.004em">The 2032 estimated levy falls from $80,840,252 to $40,558,366</h1>
+<p class="dek" data-follow="22" style="left:74px; width:430px; font-size:27px; line-height:1.36">Those are the Comptroller's estimates for 2032, without the limitation and with it. Each course of brick stands for a million dollars.</p>
+
+<script>window.FIG = {"pier_without_courses": 81, "pier_with_courses": 41, "pole_gold_courses": 40};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-02-levy-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The first incentive year", counter: "04 / 09", src: "c12 c18", fit: { min: 52, max: 66, maxLines: 5 } });
+
+  /* ---- HONEST: every course drawn is read from FIG, counted back from what was built, and checked ---- */
+  const FIG = window.FIG;
+  const NT = FIG.pier_without_courses, NS = FIG.pier_with_courses, NG = FIG.pole_gold_courses;
+  [NT, NS, NG].forEach((n) => { if (!(Number.isInteger(n) && n > 0)) throw new Error('a FIG course count is not a count: ' + n); });
+  if (NS + NG !== NT) throw new Error('the gold run (' + NG + ') does not close the short pier (' + NS + ') to the tall one (' + NT + ')');
+
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const rnd = CH.rng(CH.SEED + 4);
+  const R = CH.stage(TXT, gl, W, { fov: 60, near: 0.02, far: 3000 });
+
+  /* ---- THE BRICK: a modular face brick, 194 x 57 x 92 mm, 10 mm mortar joints, a 67 mm course ---- */
+  const BL = 0.194, BH = 0.057, BW = 0.092, J = 0.010, CO = BH + J;
+  const S = 4 * BL + 3 * J;           /* the pier is four stretchers wide, a gate pier */
+  /* the face of a wire cut brick: sand speckle, a darker fired flash toward one end, fine drag lines */
+  const brickTex = CH.canvasTex(THREE, 512, 160, (g, w, h) => {
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    const fl = g.createLinearGradient(0, 0, w, 0); fl.addColorStop(0, 'rgba(70,30,20,0.22)'); fl.addColorStop(0.45, 'rgba(70,30,20,0)'); fl.addColorStop(1, 'rgba(255,220,190,0.10)'); g.fillStyle = fl; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) { const k = rnd(); g.fillStyle = k > 0.7 ? 'rgba(255,236,210,' + (0.25 + rnd() * 0.3) + ')' : 'rgba(60,24,18,' + (0.12 + rnd() * 0.25) + ')'; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2.5, 1 + rnd() * 2); }
+    for (let l = 0; l < 26; l++) { g.strokeStyle = 'rgba(80,36,24,' + (0.05 + rnd() * 0.08) + ')'; g.lineWidth = 1; const y = rnd() * h; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y + (rnd() - 0.5) * 6); g.stroke(); }
+  });
+  const brickMat = new THREE.MeshPhysicalMaterial({ map: brickTex, color: 0xffffff, roughness: 0.86, metalness: 0, sheen: 0.2, sheenColor: 0xffb08a, name: 'fired-clay-brick' });
+  brickMat.userData.txSurface = 'concrete';
+  const brickGeo = TXT.roundedBox(BL, BH, BW, 0.015, brickMat, { segments: 4 }).geometry;
+  const mortarMat = new THREE.MeshStandardMaterial({ color: 0xa8a198, roughness: 0.97, name: 'mortar-portland-grey' });
+  mortarMat.userData.txSurface = 'concrete';
+  /* Texas reds: Elgin and Mineral Wells range, red to rust to a few dark clinkers */
+  const brickHues = [0xa8402a, 0x9a3626, 0xb44c30, 0x8c3224, 0xa64834, 0x7a2a20, 0xbc5a38, 0x963c2c, 0x6e2a24, 0xc0623e];
+
+  /* one pier: `n` courses in running bond round a square, the stretchers turn at each corner course by course */
+  const pier = (n, cx, cz) => {
+    const slots = [];
+    for (let c = 0; c < n; c++) {
+      const y = c * CO + J + BH / 2, odd = c % 2;
+      for (let f = 0; f < 4; f++) {
+        const along = (f % 2 === 0) !== !!odd;   /* full run of three on this face this course, or two between the returns */
+        const n3 = along ? 4 : 3, span = along ? S : S - 2 * BW - 2 * J;
+        const len = (span - (n3 - 1) * J) / n3;
+        for (let i = 0; i < n3; i++) {
+          const t = -span / 2 + len / 2 + i * (len + J), off = S / 2 - BW / 2;
+          let x, z, ry;
+          if (f === 0) { x = t; z = off; ry = 0; } else if (f === 2) { x = -t; z = -off; ry = 0; }
+          else if (f === 1) { x = off; z = -t; ry = Math.PI / 2; } else { x = -off; z = t; ry = Math.PI / 2; }
+          slots.push({ x: cx + x, y, z: cz + z, ry, sx: len / BL, c });
+        }
+      }
+    }
+    const im = new THREE.InstancedMesh(brickGeo, brickMat, slots.length), M = new THREE.Matrix4(), q = new THREE.Quaternion(), col = new THREE.Color();
+    slots.forEach((s, i) => {
+      M.compose(V(s.x, s.y + (rnd() - 0.5) * 0.002, s.z), q.setFromAxisAngle(V(0, 1, 0), s.ry + (rnd() - 0.5) * 0.004), V(s.sx, 1, 1));
+      im.setMatrixAt(i, M); im.setColorAt(i, col.setHex(brickHues[Math.floor(rnd() * brickHues.length)]).multiplyScalar(0.8 + rnd() * 0.36));
+    });
+    im.castShadow = true; im.receiveShadow = true; im.userData.txBevel = false; R.scene.add(im);
+    /* the mortar core shows in every joint, set back 8 mm from the brick face */
+    const h = n * CO + J;
+    const core = TXT.roundedBox(S - 0.026, h - 0.004, S - 0.026, 0.004, mortarMat); core.position.set(cx, (h - 0.004) / 2, cz);
+    core.castShadow = true; core.receiveShadow = true; R.scene.add(core);
+    /* count the courses back from the bricks actually laid */
+    const courses = new Set(slots.map((s) => s.c)).size;
+    const g = new THREE.Group(); g.position.set(cx, 0, cz); g.userData.courses = courses; g.userData.top = n * CO + J; g.userData.bricks = slots.length;
+    const proxy = new THREE.Mesh(new THREE.BoxGeometry(S, g.userData.top, S), mortarMat); proxy.position.y = g.userData.top / 2; proxy.visible = false; g.add(proxy);
+    R.scene.add(g);
+    return g;
+  };
+
+  /* ---- THE COURTYARD: the two piers side by side on one line, so a course reads the same size on both ---- */
+  const GAPX = 0.25 + 0.04 + 0.36;
+  const TX = GAPX / 2 + S / 2, SX = -(GAPX / 2 + S / 2);
+  const tall = pier(NT, TX, 0), short = pier(NS, SX, 0);
+  if (tall.userData.courses !== NT) throw new Error('the tall pier was laid ' + tall.userData.courses + ' courses, FIG says ' + NT);
+  if (short.userData.courses !== NS) throw new Error('the short pier was laid ' + short.userData.courses + ' courses, FIG says ' + NS);
+  if (tall.userData.bricks !== NT * 14 || short.userData.bricks !== NS * 14) throw new Error('a course is missing a brick');
+  const HT = tall.userData.top, HS = short.userData.top;
+  /* a cast stone coping on each pier: an overhanging slab with a weathered top and a drip groove */
+  const castStone = new THREE.MeshStandardMaterial({ color: 0xeedcc0, roughness: 0.8, name: 'cast-stone-coping' });
+  castStone.userData.txSurface = 'concrete';
+  [[TX, HT], [SX, HS]].forEach(([x, y]) => {
+    const slab = TXT.roundedBox(S + 0.05, 0.07, S + 0.05, 0.012, castStone); slab.position.set(x, y + 0.035, 0);
+    const wash = TXT.roundedBox(S - 0.04, 0.035, S - 0.04, 0.014, castStone); wash.position.set(x, y + 0.087, 0);
+    [slab, wash].forEach((m) => { m.castShadow = m.receiveShadow = true; R.scene.add(m); });
+  });
+
+  /* ---- THE STORY POLE: a 140 mm fir post against the short pier's inner face, scribed at every course ---- */
+  const PW = 0.25, PX = SX + S / 2 + PW / 2 + 0.034, PZ = S / 2 - PW / 2 - 0.02;
+  const firTex = CH.canvasTex(THREE, 256, 1024, (g, w, h) => {
+    g.fillStyle = '#c2925e'; g.fillRect(0, 0, w, h);
+    for (let l = 0; l < 160; l++) { const x0 = rnd() * w, a = 0.05 + rnd() * 0.12; g.strokeStyle = 'rgba(150,84,36,' + a + ')'; g.lineWidth = 1 + rnd() * 3; g.beginPath(); g.moveTo(x0, 0);
+      for (let y = 0; y <= h; y += 32) g.lineTo(x0 + Math.sin(y * 0.01 + l) * 4, y); g.stroke(); }
+    for (let k = 0; k < 6; k++) { const x = rnd() * w, y = rnd() * h; const gr = g.createRadialGradient(x, y, 1, x, y, 14); gr.addColorStop(0, 'rgba(110,56,20,0.6)'); gr.addColorStop(1, 'rgba(110,56,20,0)'); g.fillStyle = gr; g.fillRect(x - 14, y - 14, 28, 28); }
+  });
+  const fir = new THREE.MeshStandardMaterial({ map: firTex, color: 0xd2bea2, roughness: 0.78, name: 'douglas-fir-planed' });
+  fir.userData.txSurface = 'wood';
+  /* the accent: brazos gold paint, the estimated levy loss and nothing else. The albedo sits a step under #E3A43A so that
+     after the tone curve and the grade the lit face RENDERS as the accent (measured with the deck's accent probe). */
+  const goldPaint = new THREE.MeshPhysicalMaterial({ color: 0xcf8a22, roughness: 0.4, metalness: 0.1, clearcoat: 0.6, clearcoatRoughness: 0.16, emissive: 0xe3a43a, emissiveIntensity: 0.02, name: 'loss-gold-satin-paint' });
+  goldPaint.userData.txSurface = 'paint';
+  const lowH = HS, highH = HT - HS;
+  const poleLow = TXT.roundedBox(PW, lowH, PW, 0.008, fir); poleLow.position.set(PX, lowH / 2, PZ);
+  const poleHigh = TXT.roundedBox(PW, highH - 0.002, PW, 0.016, goldPaint); poleHigh.position.set(PX, HS + highH / 2 + 0.001, PZ);
+  [poleLow, poleHigh].forEach((m) => { m.castShadow = true; m.receiveShadow = true; R.scene.add(m); });
+  /* the pole wears the tall pier's own coping, cut to its section, so the gold run's top and the tall pier's top meet on
+     one line from any camera: the coping is stone over the last course on both, never a course of its own */
+  { const ps = TXT.roundedBox(PW + 0.05, 0.07, PW + 0.05, 0.012, castStone); ps.position.set(PX, HT + 0.035, PZ);
+    const pw2 = TXT.roundedBox(PW - 0.04, 0.035, PW - 0.04, 0.014, castStone); pw2.position.set(PX, HT + 0.087, PZ);
+    [ps, pw2].forEach((m) => { m.castShadow = m.receiveShadow = true; R.scene.add(m); }); }
+  /* the scribe marks: one at every course line, on the two faces the camera sees */
+  const scribeFir = new THREE.MeshStandardMaterial({ color: 0x5a2e14, roughness: 0.8, name: 'scribe-mark-fir' }); scribeFir.userData.txSurface = false;
+  const scribeGold = new THREE.MeshStandardMaterial({ color: 0x7a3a1c, roughness: 0.6, name: 'scribe-mark-gold' }); scribeGold.userData.txSurface = false;
+  let goldMarks = 0, firMarks = 0;
+  for (let c = 1; c <= NT; c++) {
+    const y = c * CO + J / 2, isGold = c > NS;
+    const big = c % 5 === 0, mat = isGold ? scribeGold : scribeFir;
+    const a = new THREE.Mesh(new THREE.BoxGeometry(big ? PW * 0.98 : PW * 0.6, 0.006, 0.004), mat); a.position.set(PX - (big ? 0 : PW * 0.19), y, PZ + PW / 2 + 0.0005); R.scene.add(a);
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.006, big ? PW * 0.98 : PW * 0.6), mat); b.position.set(PX + PW / 2 + 0.0005, y, PZ + (big ? 0 : PW * 0.19)); R.scene.add(b);
+    [a, b].forEach((m) => { m.userData.txBevel = false; });
+    if (isGold) goldMarks++; else firMarks++;
+  }
+  if (goldMarks !== NG) throw new Error('the gold run carries ' + goldMarks + ' courses, FIG.pole_gold_courses is ' + NG);
+  if (firMarks !== NS) throw new Error('the fir run carries ' + firMarks + ' courses, FIG.pier_with_courses is ' + NS);
+  if (Math.abs((poleHigh.position.y - (highH - 0.002) / 2) - HS) > 0.003) throw new Error('the gold does not start at the short pier top');
+  /* a steel foot plate the pole stands in */
+  const steelMat = new THREE.MeshStandardMaterial({ color: 0x6f78a8, metalness: 0.8, roughness: 0.4, name: 'galv-steel-plate' });
+  const foot = TXT.roundedBox(PW + 0.05, 0.012, PW + 0.05, 0.004, steelMat); foot.position.set(PX, 0.006, PZ); foot.castShadow = foot.receiveShadow = true; R.scene.add(foot);
+  /* two strap clamps tie the pole to the short pier */
+  [].forEach((y) => { const st = TXT.roundedBox(0.03, 0.04, PW + 0.012, 0.004, steelMat); st.position.set(PX + PW / 2 + 0.006, y, PZ); st.castShadow = true; R.scene.add(st); });
+
+  /* ---- THE COURTYARD FLOOR: warm sandstone pavers, saw jointed ---- */
+  const ground = TXT.ground(R, { surface: 'concrete', size: 400, tile: 2.4, joints: 4, color: 0xf2a27a, seed: CH.SEED + 41 });
+  /* the school wing behind, across the courtyard */
+  const school = K.make('school', { length: 70, brick: '#c46a48', seed: 7 });
+  school.position.set(-6, 0, -30); TXT.add(R, school);
+  const school2 = K.make('school', { length: 50, brick: '#b9603f', seed: 11 });
+  school2.position.set(40, 0, -22); school2.rotation.y = -0.5; TXT.add(R, school2);
+  /* behind the camera and to the right: a live oak and a lamp post, out of frame, whose long shadows reach across the
+     paving at the lower left toward the viewer */
+  [[4.6, 11.5, 9], [6.4, 10.4, 7.5], [2.9, 12.6, 7.5]].forEach(([x, z, h]) => { const post = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, h, 24), steelMat); post.position.set(x, h / 2, z); post.castShadow = true; R.scene.add(post); });
+  { const canopy = TXT.roundedBox(5.5, 0.18, 2.2, 0.03, steelMat); canopy.position.set(7.4, 3.3, 12.2); canopy.castShadow = true; R.scene.add(canopy); }
+
+  TXT.contact(R, tall); TXT.contact(R, short);
+
+  /* ---- THE CAMERA: a 24 mm worm's eye from the paving, the tall pier filling the right ---- */
+  const FOV = 58;
+  const FROM = [TX - 0.2, 0.72, 6.5];
+  const look = CH.aim(THREE, R, TXT, FROM, [PX, HS, PZ + PW / 2], 620, 640, FOV);
+  TXT.frame(R, { fov: FOV, from: FROM, look });
+  TXT.sky(R, 'v2explainer');
+
+  /* ---- THE KEY: morning sun front left, so both pier faces turned to us take it and shadows run back right ---- */
+  { const spec = CH.rigSpec(W, 17, 4096); TXT.deckRig(R, spec, Object.assign(CH.rigOpts([0, 2.5, 0], { distance: 30, shadowFar: 80, normalBias: 0.01 }), { light: { az: 46, el: 23 } })); }
+
+  /* ---- MEASURE what the camera shows, and hold it to the brief ---- */
+  const pTop = CH.project(THREE, R, [TX - S / 2, HT, S / 2]), pBase = CH.project(THREE, R, [TX - S / 2, 0, S / 2]);
+  const share = (pBase[1] - pTop[1]) / CH.H;
+  if (share < 0.6) throw new Error('the tall pier owns ' + share.toFixed(2) + ' of the frame height, under 0.60');
+  /* the gold run's seen width at its narrowest (top) end: the silhouette of its four vertical edges */
+  const gx = [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([sx, sz]) => CH.project(THREE, R, [PX + sx * PW / 2, HT, PZ + sz * PW / 2])[0]);
+  const gw = Math.max.apply(null, gx) - Math.min.apply(null, gx);
+  if (gw < 40) throw new Error('the gold run is ' + gw.toFixed(1) + ' px wide at 1080, under 40');
+  const sTop = CH.project(THREE, R, [SX, HS, S / 2]);
+  window.__frame04 = { share, goldPx: gw, shortTopY: sTop[1], tallTopY: pTop[1], baseY: pBase[1] };
+  console.log('frame04', JSON.stringify(window.__frame04));
+
+  const shot = await TXT.snapshot(R, {});
+  const cx = CH.develop(shot, gl);
+  /* an even sky wash behind the type: deep at the top left, fading right and down, no blotch */
+  { const hb = document.getElementById('hook').getBoundingClientRect(), db = document.querySelector('.dek').getBoundingClientRect();
+    const y1 = db.bottom + 40, f = 220, c = document.createElement('canvas'); c.width = CH.W * 2; c.height = CH.H * 2; const k = c.getContext('2d'); k.scale(2, 2);
+    const v = k.createLinearGradient(0, 0, 0, y1 + f); v.addColorStop(0, TXLOOK.rgba('#0a2a8a', 0.5)); v.addColorStop(y1 / (y1 + f), TXLOOK.rgba('#0a2a8a', 0.42)); v.addColorStop(1, TXLOOK.rgba(CH.P.low, 0));
+    k.fillStyle = v; k.fillRect(0, 0, CH.W, y1 + f);
+    /* the wash is the sky's own blue down the left, and it is gone before it reaches the gold run */
+    const xg = Math.min.apply(null, gx) - 24, xr = Math.min(Math.max(hb.right, db.right), xg - 140), m = k.createLinearGradient(0, 0, xg, 0); m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(xr / xg, 'rgba(0,0,0,0.7)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+    k.globalCompositeOperation = 'destination-in'; k.fillStyle = m; k.fillRect(0, 0, CH.W, CH.H);
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(c, 0, 0); cx.restore(); }
+  CH.seat(cx, { sel: '.dek', a: 0.42, fade: 80 });
+  /* the deep top sky carries the counter: one even band across the top, gone before the coping */
+  { const t = cx.createLinearGradient(0, 0, 0, 230); t.addColorStop(0, TXLOOK.rgba('#0a2a8a', 0.42)); t.addColorStop(0.5, TXLOOK.rgba('#0a2a8a', 0.3)); t.addColorStop(1, TXLOOK.rgba('#0a2a8a', 0)); cx.fillStyle = t; cx.fillRect(0, 0, CH.W, 230); }
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.78, height: 260 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

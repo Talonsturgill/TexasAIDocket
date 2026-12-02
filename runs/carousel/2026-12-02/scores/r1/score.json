@@ -1,0 +1,238 @@
+{
+ "weighted_score": 7.17,
+ "judges": [
+  6.77,
+  7.48,
+  7.19
+ ],
+ "spread": 0.71,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.2,
+   "weight": 0.22,
+   "judges": [
+    7.2,
+    6.8,
+    7.4
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.8,
+   "weight": 0.12,
+   "judges": [
+    7.8,
+    7.5,
+    7.8
+   ]
+  },
+  "claim_integrity": {
+   "score": 6.5,
+   "weight": 0.2,
+   "judges": [
+    4.5,
+    8.0,
+    6.5
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.0,
+   "weight": 0.16,
+   "judges": [
+    7.0,
+    8.0,
+    6.8
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    7.6
+   ]
+  },
+  "voice": {
+   "score": 7.3,
+   "weight": 0.1,
+   "judges": [
+    7.3,
+    7.0,
+    7.3
+   ]
+  },
+  "variety": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  }
+ },
+ "hard_fails": [
+  "S6 body: 'From 2042 the table puts the levy at $35,000,215 with the limitation and without it' is a universal that the deck's own cited claims refute (c47 to c50 give $34,538,381, $34,085,783, $33,642,237 and $33,207,562 for 2043 to 2046). Claim c20's text asserts a 'from 2042' range its quote does not carry. Fix: 'In 2042 the table puts the levy at $35,000,215 with the limitation and without it', and rewrite c20's text to the single year."
+ ],
+ "hard_fails_by_judge": [
+  {
+   "judge": 1,
+   "fail": "S6 body: 'From 2042 the table puts the levy at $35,000,215 with the limitation and without it' is a universal that the deck's own cited claims refute (c47 to c50 give $34,538,381, $34,085,783, $33,642,237 and $33,207,562 for 2043 to 2046). Claim c20's text asserts a 'from 2042' range its quote does not carry. Fix: 'In 2042 the table puts the levy at $35,000,215 with the limitation and without it', and rewrite c20's text to the single year."
+  }
+ ],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 2 refused on the threshold, not on a fault, and scored 7.48 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 7.19 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 2,
+   "score": 7.48,
+   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.48 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 3,
+   "score": 7.19,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.19 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "contested": [
+  "claim_integrity"
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 3,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Both ends of the cut bar run off frame, so the 53/47 split can't be read. The subject is a generic saw-horse pair on an empty peach void.",
+     "fix": "Pull the camera back and raise it so the whole bar sits in frame at its measured proportion, with the gold offcut lifted a hand's width off the kerf."
+    },
+    {
+     "judge": 2,
+     "problem": "Both ends of the bar run off the frame, so the 47 percent share can't be seen. The gold end face carries a bubbly sponge texture with a hard diagonal shadow. The cropped saw horse at bottom left and the speckled debris add noise.",
+     "fix": "Pull the camera back to a bar-height three quarter so the full bar sits inside 8 to 92 percent of the frame width with the kerf at the computed split. Give the gold piece a flat sawn face, and run the steel tape unbroken across the gap."
+    },
+    {
+     "judge": 3,
+     "problem": "Both ends of the cast bar are cropped at the left and right edges, so the 47 percent gold offcut against the kept concrete can't be read. The offcut's cut face has a sponge texture and a stray timber fragment fills the bottom left corner.",
+     "fix": "Pull the camera back or move to a 50 mm lens so the whole bar with both ends sits inside the frame at about 80 percent of the width, then retexture the gold cut face as clean anodised aluminium and remove the bottom-left timber."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "At feed size it reads as a flat bar-chart infographic on a blue glass screen, with black screw dots and stray index blobs. No plate thickness, no tilt and no channel walls catching light.",
+     "fix": "Tilt the camera the planned 15 degrees off plan and add a low raking key from the left so every channel's upper wall carries a bright edge and its floor a shadow band. Give the plate a visible chamfered milled edge casting onto the sweep."
+    },
+    {
+     "judge": 3,
+     "problem": "The plate reads as a flat bar chart. Twenty rows carry no year marks except one pill, and the 2032 row where the incentive begins isn't marked.",
+     "fix": "Add a raised engraved tick and a DOM year pill at the 2032 row and at the 2042 row, and lower the key light so each milled pocket casts a visible shadow."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Low-detail, faceless crowd figures and a courtroom-style dais with a US flag read as a stock court, not a school board room.",
+     "fix": "Swap to a trustees' table with name plates and an empty public-comment lectern in the foreground, with three or four modelled people seen from behind at most."
+    },
+    {
+     "judge": 2,
+     "problem": "The lectern is a plain box whose front panel faces the camera. The gooseneck is overlong, the near residents are smeared avatars, and the top 40 percent is a flat indigo wall.",
+     "fix": "Model a lectern with a reading slope facing the dais and a short clamped gooseneck. Drop to standing eye height so the mic head sits against the empty centre chair."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The dek sits on a large blurred navy plate over the pasture. The grass is clumpy sprite cards on flat sand, and the oversized chain and padlock read as primitives.",
+     "fix": "Drop the camera to bring a rutted caliche road up to the gate posts with contact shadows, and seat the dek in the sky above the tree line instead of on a wash over the field."
+    },
+    {
+     "judge": 3,
+     "problem": "The paper and padlock read as plastic CG. The headline and dek sit on a heavy navy wash laid over busy pasture.",
+     "fix": "Lower the camera so the gate's top rail sits in the lower half and the clear sky fills the top 40 percent for the type, then give the padlock a galvanised steel material with roughness variation and the paper a matte paper material."
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 3,
+     "problem": "The chip is a flat, generic AI-chip icon at the county's middle, where a reader takes it for the site, and the planned College Station limestone cluster is missing.",
+     "fix": "Replace the chip icon with the planned raised limestone College Station cluster at its true position in the southeast of the county, and drop the chip or shrink it to a small relief beside the cluster."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The gold story pole stops visibly short of the tall pier's coping. The brick is a bright repeating decal with white mortar, and the dek sits on a blurred navy smudge.",
+     "fix": "Raise the pole, or reposition the camera, so the gold top meets the tall pier's coping on a sight line. Recess the mortar in warm grey, and replace the smudge with one even left-column tone wash."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The tallest crown has a muddy violet-to-gold gradient artifact. Blurred wash blobs behind the kicker and counter read as type plates.",
+     "fix": "Fix the tallest crown's material or exposure so it matches the other anodised crowns, and drop the per-element wash blobs for one sky typeWash."
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The bottom half is a flat indigo felt lid carrying the type, and machine_qa flags it as top-loaded.",
+     "fix": "Tilt the camera so the open case fills the frame to the bottom edge, with the type in the felt's lit falloff instead of on a flat panel."
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The gold crowns read as stacked orange plastic blocks with seams, the upper-left quadrant is dead sky, and the foreground is sparse sprite grass.",
+     "fix": "Push the camera toward the 2031 pillar so the tall crowns rise into the upper left. Re-material the crowns as brushed anodised gold with a chamfered top."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 1,
+ "rounds": 1,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 1,
+ "rung": 8.0,
+ "craft_floor": "waiting, because a hard fail is repaired first"
+}

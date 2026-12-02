@@ -1,0 +1,280 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-02, frame 1 of 9, THE RAIL. A spatial scene through txthree.js under a v2explainer morning sky.
+     Twenty cast concrete levy pillars, 1.2 m square and 3 m apart along a mown red clay strip, stand in a Brazos County
+     pasture, one per year of the Comptroller's table, the rail bending round its peak so all twenty stand in one frame.
+     Each pillar is as tall as that year's levy without the limitation at one metre per FIG.pillar_dollars_per_m: cast
+     concrete to the levy the district keeps (levy_with), and the deck's dusk gold above it for the estimated loss
+     (loss_by_year), every height read from window.FIG and checked. A person stands at the base of the 2032 pillar for
+     scale. No numeral, no text, no logo in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:604px; top:146px; width:396px; text-align:left">TSMC asks to limit a school tax, an estimated $354,128,128</h1>
+<p class="dek" data-follow="22" style="left:606px; width:394px; font-size:24px; line-height:1.34">TSMC Arizona Corporation applied for a JETI school tax limitation with College Station ISD. Each pillar stands for a tax year in the Comptroller's table and is drawn to illustrate. The gold is the estimated loss.</p>
+
+<script>window.FIG = {"levy_without": 759302247, "levy_with": 405174120, "benefit": 354128128, "limit_pct": 50, "bond": 35412813, "wage_floor": 73603, "min_jobs": 35, "jobs": 2099, "salary": 133000, "project_b": "22.6", "build_start": 2027, "build_end": 2031, "period_start": 2032, "period_end": 2041, "period_years": 10, "table_years": 20, "table_first": 2027, "table_last": 2046, "loss_by_year": {"2027": 0, "2028": 2519361, "2029": 11408361, "2030": 32702673, "2031": 76944991, "2032": 40281886, "2033": 33945132, "2034": 25957910, "2035": 20810093, "2036": 19116275, "2037": 18589096, "2038": 18333634, "2039": 18083282, "2040": 17837936, "2041": 17597498, "2042": 0, "2043": 0, "2044": 0, "2045": 0, "2046": 0}, "loss_m_by_year": {"2027": 0.0, "2028": 2.5, "2029": 11.4, "2030": 32.7, "2031": 76.9, "2032": 40.3, "2033": 33.9, "2034": 26.0, "2035": 20.8, "2036": 19.1, "2037": 18.6, "2038": 18.3, "2039": 18.1, "2040": 17.8, "2041": 17.6, "2042": 0.0, "2043": 0.0, "2044": 0.0, "2045": 0.0, "2046": 0.0}, "levy_without_by_year": {"2027": 276480, "2028": 2795841, "2029": 11684841, "2030": 32979153, "2031": 77221471, "2032": 80840252, "2033": 68166744, "2034": 52192300, "2035": 41896666, "2036": 38509029, "2037": 37454673, "2038": 36943749, "2039": 36443044, "2040": 35952352, "2041": 35471475, "2042": 35000215, "2043": 34538381, "2044": 34085783, "2045": 33642237, "2046": 33207562}, "levy_with_by_year": {"2027": 276480, "2028": 276480, "2029": 276480, "2030": 276480, "2031": 276480, "2032": 40558366, "2033": 34221612, "2034": 26234390, "2035": 21086573, "2036": 19392755, "2037": 18865576, "2038": 18610114, "2039": 18359762, "2040": 18114416, "2041": 17873978, "2042": 35000215, "2043": 34538381, "2044": 34085783, "2045": 33642237, "2046": 33207562}, "pre_period_loss": 123575386, "in_period_loss": 230552742, "loss_years": 14, "zero_years": 6, "y2032_without": 80840252, "y2032_with": 40558366, "y2032_loss": 40281886, "y2041_loss": 17597498, "y2042_levy": 35000215, "benefit_share_pct": 47, "bond_share_pct": 10, "course_dollars": 1000000, "pier_without_courses": 81, "pier_with_courses": 41, "pole_gold_courses": 40, "pillar_dollars_per_m": 10000000, "build_years": 5};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-02-levy-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "College Station ISD, Brazos County", counter: "01 / 09", src: "c1 c4 c17 c34 to c50", fit: { min: 50, max: 66, maxLines: 4 } });
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+  /* ---- HONEST: every height is read from FIG and checked ---- */
+  const FIG = window.FIG, NY = FIG.table_years, PER_M = FIG.pillar_dollars_per_m;
+  const years = Object.keys(FIG.levy_without_by_year).sort();
+  if (!(Number.isInteger(NY) && NY > 0)) throw new Error('FIG.table_years is not a count: ' + NY);
+  if (years.length !== NY) throw new Error('the table has ' + years.length + ' years, FIG.table_years is ' + NY);
+  ['loss_by_year', 'levy_with_by_year'].forEach((k) => { if (Object.keys(FIG[k]).length !== NY) throw new Error(k + ' does not carry ' + NY + ' years'); });
+  if (!(PER_M > 0)) throw new Error('FIG.pillar_dollars_per_m is not a scale: ' + PER_M);
+  const H = years.map((y) => {
+    const loss = FIG.loss_by_year[y], kept = FIG.levy_with_by_year[y], whole = FIG.levy_without_by_year[y];
+    if (loss == null || kept == null) throw new Error('year ' + y + ' is missing from the table');
+    if (Math.abs(kept + loss - whole) > 1) throw new Error('year ' + y + ': kept ' + kept + ' plus loss ' + loss + ' is not the levy without ' + whole);
+    return { year: y, conc: kept / PER_M, gold: loss / PER_M, total: whole / PER_M };
+  });
+  const iOf = (y) => years.indexOf(y);
+
+  const rnd = CH.rng(CH.SEED + 1);
+  const FROM_X = -4.0, FROM_Z = 1.0;
+  let KEY_AZ = 0;
+  const R = CH.stage(TXT, gl, W, { fov: 62, near: 0.05, far: 5000, fog: 0.0016 });
+
+  /* ---- THE PATH: the rail runs along a mown clay strip that bends round its peak, so all twenty stand in one frame.
+     Pillars sit 3 m apart along the curve, measured along it. ---- */
+  const SPACING = 3;
+  const ctrl = [[-8, -52], [-6.5, -40], [-5, -29], [-3.5, -18.5], [-1, -12.5], [3, -11.2], [7.5, -12.5], [14, -16.5], [22, -21.5], [31, -26.5], [41, -31.5], [52, -36.5]];
+  const curve = new THREE.CatmullRomCurve3(ctrl.map(([x, z]) => V(x, 0, z)), false, 'catmullrom', 0.5);
+  const CL = curve.getLength();
+  const S0 = 29.0;   /* arc length of the 2027 pillar from the curve's start */
+  if (S0 + SPACING * (NY - 1) > CL - 2) throw new Error('the path is too short for ' + NY + ' pillars');
+  const at = (s) => curve.getPointAt(s / CL), tan = (s) => curve.getTangentAt(s / CL);
+
+  /* ---- THE MATERIALS: board formed concrete with form joints and tie holes, the deck's dusk gold above it ---- */
+  const concTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    const r = CH.rng(701); g.fillStyle = '#ddd2bc'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 260; i++) { const x = r() * w, y = r() * h, rad = 10 + r() * 60, gr = g.createRadialGradient(x, y, 0, x, y, rad), a = 0.04 + r() * 0.07;
+      gr.addColorStop(0, r() > 0.5 ? `rgba(150,130,110,${a})` : `rgba(250,240,222,${a})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
+    /* board marks: faint horizontal planks of the formwork, 0.15 m each */
+    for (let k = 0; k < 8; k++) { g.fillStyle = `rgba(120,104,88,${0.05 + r() * 0.05})`; g.fillRect(0, k * h / 8, w, 2); g.fillStyle = `rgba(255,250,238,0.05)`; g.fillRect(0, k * h / 8 + 2, w, 3); }
+    /* the panel joint at the tile edge */
+    g.fillStyle = 'rgba(92,70,58,0.55)'; g.fillRect(0, 0, w, 4); g.fillRect(0, 0, 4, h); g.fillStyle = 'rgba(255,246,230,0.35)'; g.fillRect(0, 4, w, 2); g.fillRect(4, 0, 2, h);
+    /* tie holes, four per 1.2 m panel, each a dark cone with a lighter rim */
+    for (const [u, v] of [[0.25, 0.25], [0.75, 0.25], [0.25, 0.75], [0.75, 0.75]]) {
+      const x = u * w, y = v * h, gr = g.createRadialGradient(x, y, 0, x, y, 12);
+      gr.addColorStop(0, 'rgba(58,44,64,0.95)'); gr.addColorStop(0.6, 'rgba(90,76,88,0.8)'); gr.addColorStop(1, 'rgba(240,230,210,0)');
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, 12, 0, Math.PI * 2); g.fill();
+    }
+    for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${r() > 0.5 ? '90,80,76' : '255,250,240'},${(0.05 + r() * 0.12).toFixed(2)})`; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
+  });
+  concTex.wrapS = concTex.wrapT = THREE.RepeatWrapping;
+  const concMat = CH.concreteMat(K).clone(); concMat.map = concTex; concMat.color.set(0xffe2bc); concMat.name = 'conc-cast-board-formed'; concMat.userData.txSurface = 'concrete';
+  /* the loss: the deck's dusk gold (#E3A43A, CH.ACCENT) as clean anodised aluminium, a fine satin with a clear seal, so
+     the warm key draws one bright line down each crown's chamfer instead of a streaked brush */
+  const goldMat = new THREE.MeshPhysicalMaterial({ name: 'anodised-alu-brazos-gold', color: CH.ACCENT, metalness: 0.55, roughness: 0.27,
+    specularColor: CH.ACCENT, specularIntensity: 1.0, clearcoat: 0.45, clearcoatRoughness: 0.06, anisotropy: 0.7, anisotropyRotation: Math.PI / 2,
+    envMapIntensity: 1.25, emissive: CH.ACCENT, emissiveIntensity: 0.08 });
+  /* the anodised crown's own finish: a vertical brush, drawn once on a canvas, that varies the roughness and lifts a
+     faint grain into the gold so each face falls off from a bright edge into reflected sky instead of one flat orange */
+  { const bc = document.createElement('canvas'); bc.width = 64; bc.height = 512; const bx = bc.getContext('2d');
+    let seed = 20261202; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    bx.fillStyle = 'rgb(128,128,128)'; bx.fillRect(0, 0, 64, 512);
+    for (let i = 0; i < 900; i++) { const x = rnd() * 64, w = 0.4 + rnd() * 1.2, v = 96 + Math.floor(rnd() * 70); bx.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',0.55)'; bx.fillRect(x, 0, w, 512); }
+    const g2 = bx.createLinearGradient(0, 0, 0, 512); g2.addColorStop(0, 'rgba(255,255,255,0.10)'); g2.addColorStop(1, 'rgba(0,0,0,0.16)'); bx.fillStyle = g2; bx.fillRect(0, 0, 64, 512);
+    const bt = new THREE.CanvasTexture(bc); bt.wrapS = bt.wrapT = THREE.RepeatWrapping; bt.repeat.set(3, 1); bt.anisotropy = 8;
+    goldMat.roughnessMap = bt; goldMat.bumpMap = bt; goldMat.bumpScale = 1.4; goldMat.metalness = 0.5; goldMat.roughness = 0.3; goldMat.specularIntensity = 0.7; goldMat.clearcoat = 0.4; goldMat.emissiveIntensity = 0.16; goldMat.needsUpdate = true; }
+  goldMat.userData.txSurface = false;
+  /* the recessed joint between crown segments: the same anodised gold, deeper and darker, so it reads as a shadowed groove */
+  const jointMat = new THREE.MeshStandardMaterial({ name: 'anodised-joint', color: 0x7a4a12, metalness: 0.6, roughness: 0.5 }); jointMat.userData.txSurface = false;
+  const splashTex = (() => { const c = document.createElement('canvas'); c.width = 16; c.height = 128; const x = c.getContext('2d');
+    const gr = x.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.55, 'rgba(255,255,255,0.45)'); gr.addColorStop(1, 'rgba(255,255,255,0.9)');
+    x.fillStyle = gr; x.fillRect(0, 0, 16, 128);
+    let sd = 7; const rn = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 420; i++) { const yy = 128 - Math.pow(rn(), 0.6) * 128, a = 0.15 + rn() * 0.5; x.fillStyle = 'rgba(255,255,255,' + a.toFixed(2) + ')'; x.fillRect(rn() * 16, yy, 0.6 + rn() * 1.4, 0.6 + rn() * 2.5); }
+    for (let i = 0; i < 160; i++) { x.clearRect(rn() * 16, 50 + rn() * 70, 0.8 + rn(), 0.8 + rn() * 2); }
+    const t = new THREE.CanvasTexture(c); return t; })();
+  const splashMat = new THREE.MeshStandardMaterial({ name: 'red-clay-splash', color: 0x5a2a1e, alphaMap: splashTex, transparent: true, roughness: 0.9, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+  splashMat.userData.txSurface = false;
+
+  if (goldMat.color.getHex() !== CH.ACCENT) throw new Error('the loss must be the deck accent');
+
+  /* ---- THE RAIL ---- */
+  const W1 = 0.9, rail = [];
+  H.forEach((p, i) => {
+    const s = S0 + i * SPACING, c = at(s), t = tan(s), g = new THREE.Group();
+    if (p.conc > 0) {
+      const cb = TXT.roundedBox(W1, p.conc, W1, Math.min(0.03, p.conc / 3), concMat);
+      K.uvBox(cb.geometry, 1.2); cb.position.y = p.conc / 2; g.add(cb);
+      /* the splash line: rain off the red clay darkens the bottom 0.3 m of every footing, fading up the face */
+      const sh = Math.min(0.45, p.conc), sp = TXT.roundedBox(W1 + 0.006, sh, W1 + 0.006, 0.02, splashMat); sp.position.y = sh / 2; sp.castShadow = false; g.add(sp);
+    }
+    if (p.gold > 0) {
+      /* the crown is stacked from anodised segments, one per metre, which is $10 million at this frame's scale
+         (figures pillar_dollars_per_m), each with a chamfer and a recessed joint, so the key draws a bright line on
+         every joint and a reader can count the loss in tens of millions. The last segment carries the remainder. */
+      const gw = W1 - 0.03, JOINT = 0.035, full = Math.floor(p.gold + 1e-9), rest = p.gold - full;
+      const segs = []; for (let k = 0; k < full; k++) segs.push(1); if (rest > 0.004) segs.push(rest); else if (!segs.length) segs.push(p.gold);
+      let y0 = p.conc;
+      segs.forEach((h, k) => {
+        const top = k === segs.length - 1, hh = top ? h : h - JOINT;
+        const sb = TXT.roundedBox(gw, hh, gw, Math.min(0.045, hh / 3), goldMat, { segments: 5 }); sb.userData.txBevel = false; sb.userData.goldSeg = true;
+        sb.position.y = y0 + hh / 2; g.add(sb);
+        if (!top) { const core = TXT.roundedBox(gw - 0.05, JOINT + 0.002, gw - 0.05, 0.004, jointMat); core.position.y = y0 + h - JOINT / 2; g.add(core); }
+        y0 += h;
+      });
+    }
+    g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    g.position.set(c.x, 0, c.z); g.rotation.y = Math.atan2(t.x, t.z) + Math.PI / 2;
+    g.userData = { year: p.year, conc: p.conc, gold: p.gold };
+    TXT.add(R, g); rail.push(g);
+  });
+  /* the check: the drawn heights are the table's, to the millimetre */
+  if (rail.length !== NY) throw new Error('drew ' + rail.length + ' pillars, FIG.table_years is ' + NY);
+  rail.forEach((g, i) => {
+    g.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(g), want = H[i].total;
+    if (Math.abs(bb.max.y - want) > 0.001 || Math.abs(bb.min.y) > 0.001) throw new Error(H[i].year + ' pillar stands ' + bb.max.y.toFixed(3) + ' m, the table says ' + want.toFixed(3));
+    const golds = g.children.filter((m) => m.material === goldMat || m.material === jointMat);
+    if ((H[i].gold > 0) !== (golds.length >= 1)) throw new Error(H[i].year + ' gold crown drawn wrong');
+    if (golds.length) { const gb2 = new THREE.Box3(); golds.forEach((m) => gb2.union(new THREE.Box3().setFromObject(m))); if (Math.abs((gb2.max.y - gb2.min.y) - H[i].gold) > 0.001) throw new Error(H[i].year + ' gold crown height disagrees with loss_by_year'); }
+  });
+  ['2027', '2042', '2043', '2044', '2045', '2046'].forEach((y) => { if (H[iOf(y)].gold !== 0) throw new Error(y + ' should carry no gold'); });
+  window.__pillars = rail.length;
+
+  /* ---- THE PERSON at the base of the 2032 pillar, looking up ---- */
+  const P32 = rail[iOf('2032')], P31H = H[iOf('2031')].total;
+  const personH = 1.5;
+  if (!(personH < P31H / 5)) throw new Error('the person must stand under a fifth of the 2031 pillar');
+  const who = K.make('person', { seed: 7, role: 'resident', pose: 'look_up', height: personH, hat: 'none', shirt: 0x2f6fd0, trousers: 0x3a3f6a });
+  { const s = S0 + iOf('2032') * SPACING, c = at(s), t = tan(s), nrm = V(t.z, 0, -t.x);   /* the camera side of the rail */
+    const toCam = V(FROM_X - c.x, 0, FROM_Z - c.z).normalize(); if (nrm.dot(toCam) < 0) nrm.multiplyScalar(-1);
+    who.position.set(c.x + nrm.x * 1.15 - t.x * 0.35, 0, c.z + nrm.z * 1.15 - t.z * 0.35);
+    who.rotation.y = Math.atan2(-nrm.x, -nrm.z) + 0.5; }
+  who.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  R.scene.add(who);
+  { const bb = new THREE.Box3().setFromObject(who); if (bb.max.y - bb.min.y > P31H / 5) throw new Error('the person measures ' + (bb.max.y - bb.min.y).toFixed(2) + ' m'); }
+
+  /* ---- THE CAMERA: a standing child's eye, 1.2 m, pushed in on the 2031 end. A SHIFTED LENS: the camera is held
+     level so the pillars stand plumb, and the frame is the top of a taller virtual frame (a rising front, as on a view
+     camera), so the horizon sits low and the sky holds the type. The heading is found here so the twenty pillars are
+     centred in the frame, then nudged a touch right to leave the type column its quiet. ---- */
+  const FROM = [FROM_X, 1.2, FROM_Z];
+  { const PXT = 985, HZ = 1015, FULLH = HZ * 2, FFULL = 2 * Math.atan(HZ / PXT) * 180 / Math.PI;
+    const setYaw = (yw) => { TXT.frame(R, { fov: FFULL, from: FROM, look: [FROM[0] + Math.sin(yw) * 20, FROM[1], FROM[2] - Math.cos(yw) * 20] });
+      R.camera.aspect = CH.W / FULLH; R.camera.setViewOffset(CH.W, FULLH, 0, 0, CH.W, CH.H); R.camera.updateProjectionMatrix(); R.camera.updateMatrixWorld(true); };
+    const extent = () => { let lo = 1e9, hi = -1e9; rail.forEach((g) => { const r = CH.rectOf(THREE, R, g, 0); lo = Math.min(lo, r[0]); hi = Math.max(hi, r[0] + r[2]); }); return [lo, hi]; };
+    let best = null;
+    for (let yw = 0.2; yw <= 0.7; yw += 0.0025) { setYaw(yw); const [lo, hi] = extent(); const c = Math.abs((lo + hi) / 2 - 540); if (!best || c < best[0]) best = [c, yw, lo, hi]; }
+    let yw = best[1], room = Math.min(best[2] - 8, 1072 - best[3]);
+    yw += Math.atan(Math.max(0, Math.min(18, room)) / PXT);
+    setYaw(yw);
+    /* THE KEY'S BEARING, from this heading: a low sun from frame right and a little behind the rail, 68 degrees right of
+       the lens axis, so the long shadows run left across the clay toward the camera */
+    const th = yw - 36 * Math.PI / 180; KEY_AZ = Math.atan2(Math.sin(th), -Math.cos(th)) * 180 / Math.PI; }
+
+  /* ---- THE WORLD: a clear Brazos morning, pasture on red clay ---- */
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2explainer, { zenith: 0x1650b8, horizon: 0x8cc8ff, haze: 0xc4e4ff }));
+  TXT.ground(R, { surface: 'grass', size: 3000, tile: 6, seed: 1202, color: 0x8fae4f });
+  /* the mown red clay strip under the rail: a ribbon along the curve, its edges ragged into the grass */
+  { const clayTex = CH.canvasTex(THREE, 1024, 128, (g, w, h) => { const r = CH.rng(88); g.clearRect(0, 0, w, h);
+      for (let i = 0; i < 900; i++) { const x = r() * w, y = h * (0.12 + r() * 0.76), rad = 6 + r() * 26, gr = g.createRadialGradient(x, y, 0, x, y, rad), a = 0.25 + r() * 0.5;
+        const col = r() > 0.3 ? `rgba(196,92,58,${a})` : `rgba(160,70,48,${a})`; gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(196,92,58,0)'); g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2); }
+      g.fillStyle = 'rgba(200,96,60,0.75)'; g.fillRect(0, h * 0.3, w, h * 0.4);
+      for (let i = 0; i < 3000; i++) { g.fillStyle = `rgba(${r() > 0.5 ? '120,50,36' : '236,150,110'},${(0.1 + r() * 0.2).toFixed(2)})`; g.fillRect(r() * w, h * (0.25 + r() * 0.5), 2, 2); } });
+    clayTex.wrapS = THREE.RepeatWrapping; clayTex.repeat.set(8, 1);
+    const pos = [], uv = [], idx = [], N = 240, half = 3.0;
+    for (let k = 0; k <= N; k++) { const s = CL * k / N, c = at(s), t = tan(s), n = V(t.z, 0, -t.x);
+      pos.push(c.x + n.x * half, 0.02, c.z + n.z * half, c.x - n.x * half, 0.02, c.z - n.z * half); uv.push(k / N, 0, k / N, 1);
+      if (k < N) { const a = k * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }
+    const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); gg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); gg.setIndex(idx); gg.computeVertexNormals();
+    const cm = new THREE.MeshStandardMaterial({ name: 'red-clay-dirt', map: clayTex, transparent: true, roughness: 0.95, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+    cm.userData.txSurface = false;
+    const strip = new THREE.Mesh(gg, cm); strip.receiveShadow = true; strip.userData.txBevel = false; R.scene.add(strip);
+    /* the worn track: two wheel ruts on the camera side of the rail, darker and wetter clay, each a ragged ribbon */
+    const rutTex = CH.canvasTex(THREE, 1024, 64, (g, w, h) => { const r = CH.rng(97); g.clearRect(0, 0, w, h);
+      for (let i = 0; i < 1400; i++) { const x = r() * w, y = h * (0.2 + r() * 0.6), rad = 3 + r() * 10, a = 0.35 + r() * 0.5, gr = g.createRadialGradient(x, y, 0, x, y, rad);
+        gr.addColorStop(0, `rgba(${r() > 0.5 ? '112,40,30' : '138,54,38'},${a})`); gr.addColorStop(1, 'rgba(112,40,30,0)'); g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2); }
+      for (let i = 0; i < 260; i++) { g.fillStyle = 'rgba(236,160,120,0.35)'; g.fillRect(r() * w, h * (0.15 + r() * 0.1), 6 + r() * 14, 2); } });
+    rutTex.wrapS = THREE.RepeatWrapping; rutTex.repeat.set(10, 1);
+    const rutMat = new THREE.MeshStandardMaterial({ name: 'red-clay-rut-wet', map: rutTex, transparent: true, roughness: 0.6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 });
+    rutMat.userData.txSurface = false;
+    for (const off of [1.55, 2.45]) { const P = [], U = [], I = [];
+      for (let k = 0; k <= N; k++) { const s2 = CL * k / N, c = at(s2), t = tan(s2), n = V(t.z, 0, -t.x); if (n.dot(V(FROM_X - c.x, 0, FROM_Z - c.z)) < 0) n.multiplyScalar(-1);
+        const wv = 0.16 + 0.05 * Math.sin(k * 0.7);
+        P.push(c.x + n.x * (off - wv), 0.03, c.z + n.z * (off - wv), c.x + n.x * (off + wv), 0.03, c.z + n.z * (off + wv)); U.push(k / N, 0, k / N, 1);
+        if (k < N) { const a = k * 2; I.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }
+      const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); rg.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); rg.setIndex(I); rg.computeVertexNormals();
+      const rut = new THREE.Mesh(rg, rutMat); rut.receiveShadow = true; rut.userData.txBevel = false; R.scene.add(rut); } }
+  rail.forEach((g) => TXT.contact(R, g, { opacity: 0.9 }));
+  TXT.contact(R, who, { opacity: 0.9 });
+  /* the contact ring: a tight dark occlusion at every base and under the person's feet, sized to each footprint */
+  { const aoTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+      gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    const ring = (x, z, sx, sz, rot, a) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(sx, sz), new THREE.MeshBasicMaterial({ map: aoTex, color: 0x24123a, transparent: true, opacity: a, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6 }));
+      m.material.userData.txSurface = false; m.userData.txBevel = false; m.rotation.set(-Math.PI / 2, 0, rot); m.position.set(x, 0.04, z); m.renderOrder = 2; R.scene.add(m); };
+    rail.forEach((g) => ring(g.position.x, g.position.z, W1 + 0.55, W1 + 0.55, g.rotation.y, 0.8));
+    ring(who.position.x, who.position.z, 0.75, 0.6, who.rotation.y, 0.75); }
+
+  /* pasture: tall bunchgrass behind the rail and in the far field, short scatter on the near side */
+  { let i = 0; for (let x = -60; x <= 110; x += 22) for (let z = -120; z <= -20; z += 20) {
+      /* keep the pasture off the rail strip */
+      let near = false; for (let k = 0; k <= 40; k++) { const c = at(CL * k / 40); if (Math.hypot(c.x - x, c.z - z) < 16) { near = true; break; } }
+      if (near) continue;
+      const p = K.make('pasture', { width: 24, depth: 22, height: 0.7, season: 'fall', flowers: 'none', density: 1, seed: 30 + i }); p.position.set(x, 0, z); R.scene.add(p); i++; } }
+  /* the pasture up to the rail: bunchgrass blocks in summer green and fall straw, a few with wildflower drifts, kept
+     off the clay and out of the sight line to the short early pillars. A block stands only beyond the rail from the
+     lens, or within 6 m of the lens where it falls below the pillar bases. */
+  { let j = 0; const seasons = ['summer', 'fall', 'summer', 'fall', 'fall'];
+    for (let x = -36; x <= 64; x += 10) for (let z = -64; z <= 4; z += 10) {
+      const dc = Math.hypot(x - FROM_X, z - FROM_Z); if (dc < 3.5) continue;
+      let dmin = 1e9, cn = null; for (let k = 0; k <= 200; k++) { const c = at(CL * k / 200), dd = Math.hypot(c.x - x, c.z - z); if (dd < dmin) { dmin = dd; cn = c; } }
+      if (dmin < 3.4) continue;
+      const beyond = Math.hypot(cn.x - FROM_X, cn.z - FROM_Z) < dc;
+      if (beyond && dmin < 4.6) continue;
+      /* the midground between the lens and the rail takes a short grazed sward that stays under the pillar bases */
+      const mid = !beyond;
+      const p = K.make('pasture', { width: 11, depth: 11, height: mid ? 0.3 : 0.55 + (j % 3) * 0.1, season: seasons[j % 5], flowers: (beyond && j % 4 === 1) ? 'mixed' : 'none', density: 1, seed: 90 + j }); p.position.set(x, 0, z); R.scene.add(p); j++; } }
+  TXT.scatter(R, { kind: 'grass', count: 6000, area: [-40, -100, 90, 8], seed: 41, scale: [0.3, 0.6], colors: [0x9cb84e, 0x86a844, 0xb8b45a, 0x7a9a3c, 0xc2a858] });
+  /* a barbed wire fence and live oak mottes on the far line */
+  { const f = K.make('barbed_wire_fence', { length: 120, strands: 4, spacing: 3.6 }); f.position.set(20, 0, -78); f.rotation.y = -0.08; R.scene.add(f); }
+  [[-26, -42, 12], [-40, -110, 11], [-15, -130, 13], [70, -120, 12], [100, -95, 10], [130, -140, 14], [-70, -90, 10]].forEach(([x, z, h], i) => {
+    const t = K.make('live_oak', { height: h, spread: h * 1.9, seed: 50 + i }); t.position.set(x, 0, z); R.scene.add(t); TXT.contact(R, t, { opacity: 0.8 }); });
+
+  /* ---- THE KEY: a low morning sun from the camera's left, so the lit faces turn to the lens and the shadows run
+     right and back along the strip ---- */
+  { const spec = CH.rigSpec(W, 90, 4096); spec.key = Object.assign({}, spec.key, { color: 0xffcf98, i: spec.key.i * 1.05, radius: 3 }); TXT.deckRig(R, spec, Object.assign(CH.rigOpts([12, 0, -18], { distance: 120, shadowFar: 300, normalBias: 0.03 }), { light: { az: KEY_AZ, el: 12 } })); }
+  TXT.weather(R, { grime: 0.42, height: 1.4 });
+
+  /* where the counted pillars land: every one in the frame */
+  { let inside = 0; rail.forEach((g, i) => { const r = CH.rectOf(THREE, R, g, 0); if (r[0] >= 4 && r[0] + r[2] <= 1076 && r[1] >= 0 && r[1] + r[3] <= 1350) inside++; });
+    window.__inFrame = inside; if (inside !== NY) throw new Error('only ' + inside + ' of ' + NY + ' pillars stand wholly in the frame');
+    const a = CH.project(THREE, R, [rail[iOf('2032')].position.x, H[iOf('2032')].total, rail[iOf('2032')].position.z]), b = CH.project(THREE, R, [rail[iOf('2031')].position.x, 0, rail[iOf('2031')].position.z]);
+    console.log('2031/2032 span px ' + (b[1] - a[1]).toFixed(0) + ' of 1350');
+    rail.forEach((g, i) => { const q = CH.project(THREE, R, [g.position.x, H[i].total, g.position.z]); console.log(H[i].year + ' top ' + q.map((v) => v.toFixed(0)).join(',')); }); }
+
+  const cx = CH.develop(await TXT.snapshot(R, {}), gl);
+  CH.seat(cx, { sel: '.hook', a: 0.3, fade: 200 });
+  CH.seat(cx, { sel: '.dek', a: 0.36, fade: 140 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.34, height: 200 });
+  CH.seat(cx, { sel: '.src', a: 0.5, fade: 80 });
+  CH.seat(cx, { sel: '.tx-site', a: 0.36, fade: 80 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

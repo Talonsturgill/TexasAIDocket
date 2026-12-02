@@ -1,0 +1,23 @@
+{
+  "lens": "integrity", "round": 3,
+  "criteria": [
+    {"name": "artwork_craft", "weight": 0.22, "score": 7.2, "why": "Slides 1, 4 and 6 are strong measured scenes; on slide 4 the 41-course pier stands at about 0.55 of the 81-course pier in perspective. Slide 3's sawhorses sit in the lower half of an empty peach sweep. Slide 9 is still a stock courtroom. Slide 5's ledger reads as a flat bar chart under glass. Slides 6 and 8 seat type on visible blurred navy plates. Slide 7 carries machine_qa's dead-bottom-third warning."},
+    {"name": "deck_coherence", "weight": 0.12, "score": 7.8, "why": "One blue-violet v2 explainer palette, the same serif and mono, counter, site line and cite line. Gold means the estimated loss on slides 1, 3, 4, 5, 6 and 7, and the pillar rail on 1 and 6 changes state. Slides 8 and 9 drift toward a stock look and slide 2 sits a little outside."},
+    {"name": "claim_integrity", "weight": 0.2, "score": 7.5, "why": "Both earlier hard fails are repaired: slide 6's dek reads 'In 2042' with c20 cut to the single year, and slide 8 reads 'For this site TSMC's signed agreement is with a land broker' with c27 rescoped to match its quote. Every numeral checked traces. Looser phrasings: slide 1 puts the figure in apposition to 'a school tax'; slide 8 pairs a singular agreement with plural land agreements in the dek; 'no final investment decision' is undated; $22.6 billion and 2,099 jobs rest on journalism, disclosed in rejected[]. Labels, quantifiers and verbatim rows read ABSENT in the run record."},
+    {"name": "story_and_stakes", "weight": 0.16, "score": 7.2, "why": "Names the county, the body, the decision and a date that rests on Manufacturing Dive, honestly said. No frame tells a reader what they can do, and nothing says who bears the loss."},
+    {"name": "sequence_and_momentum", "weight": 0.1, "score": 7.6, "why": "The cover earns the swipe, slides 3 to 6 walk the table, slide 5 is a real turn, and slide 9 closes on the meeting. Slide 2 could move without loss."},
+    {"name": "voice", "weight": 0.1, "score": 7.2, "why": "Clean and on register. Slide 3's 'The limitation percent is 50%.' is a form-field line, and there is little College Station texture."},
+    {"name": "variety", "weight": 0.1, "score": 7.5, "why": "A fresh concept against the last three decks. The blue v2 explainer palette is a familiar move."}
+  ],
+  "weighted_score": 7.40,
+  "hard_fails": [],
+  "ship": true,
+  "one_sentence_fix": "Rebuild slide 9 as a trustees' table at floor level and push slide 3's camera to bench height; these two frames have been named every round.",
+  "artwork_weakest_frames": [
+    {"slide": 9, "problem": "Still a stock courtroom with a raised bench, a US flag and a smeared avatar crowd.", "fix": "Replace the dais with a floor-level trustees' table with blank nameplates, add a Texas flag, and cut the crowd to three or four modelled backs."},
+    {"slide": 3, "problem": "Sawhorses and bar fill only the lower half of an empty peach sweep, and the gold half reads as a flat box.", "fix": "Drop the camera to bench height and push in so the bar and kerf span the width, with a sawn end face toward the camera."},
+    {"slide": 5, "problem": "The ledger reads as a flat bar chart under brushed-blue glass.", "fix": "Turn the plate to a three-quarter raking view under one low key so each bar casts a shadow."},
+    {"slide": 6, "problem": "Type sits on visible blurred navy wash rectangles over the sky.", "fix": "Lower the horizon so the type sits on clear sky under one typeWash."},
+    {"slide": 8, "problem": "The dek sits on a heavy navy wash over the grass, and the broker sheet is small and pale.", "fix": "Bring the camera in on the chained post and sheet, and lift the type into clear sky."}
+  ]
+}
