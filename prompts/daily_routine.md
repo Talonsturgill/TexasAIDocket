@@ -925,6 +925,20 @@ feed:
    has covered. Filing is not passage and a referral is not a hearing, so say exactly what
    happened. Never state or imply whether a bill will pass. Admit one as a `pending` item whose
    decider is the Texas Legislature, through `seed/docket_seed.json` like anything else.
+9. **County coverage (owner, December 1st, 2026)**. Run
+   `python3 scripts/site/county_coverage.py --worklist 2 --today <today>`. No fetch. It prints two
+   counties no admitted item names yet, metro counties first, rotated by date so a county with
+   nothing on the record is not searched every day. The owner's goal is a record that covers every
+   populated Texas county, because a county with no item has no page and a reader there finds
+   nothing. **Spend at most three searches per county.** Look at the commissioners court and city
+   council agendas and minutes, the appraisal district or comptroller abatement records, and local
+   news as a lead. Look for a dated decision on a data center, a large load or power deal, an AI
+   camera or plate reader contract, a school board AI policy, or a hospital or college AI program.
+   A county on this list is a place to LOOK, never a reason to admit. The item meets the same bar
+   as any other, with a primary source and a verbatim quote, and nothing is admitted to fill the
+   map. An empty search is the expected answer for some rural counties. Admit what you find
+   through `seed/docket_seed.json` like anything else. When an item lights a new county, the site
+   builds its page and the map count rises on the next rebuild with no other step.
 
 New items are written into `seed/docket_seed.json`, **not** straight into the ledger.
 
