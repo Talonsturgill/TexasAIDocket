@@ -25,6 +25,7 @@ the bill is due again.
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import re
 import sys
@@ -114,6 +115,35 @@ def problems(summaries: dict, bills: dict, texts: dict) -> list[str]:
     return bad
 
 
+def page_problems(summaries: dict) -> list[str]:
+    """Render each summarised bill page exactly as the build does and run the site's own house
+    style checks on it, so a summary that would turn the published build red is caught here.
+    The page is judged as a whole (sentence length, comma rate, ranges), which is what CI judges."""
+    site = ROOT / "scripts" / "site"
+    for d in (site, site / "site_pages"):
+        if str(d) not in sys.path:
+            sys.path.insert(0, str(d))
+    import house_style_check as hs  # noqa: E402
+    import caption_check  # noqa: E402
+    from site_pages.bills import bill_page, bills_ledger  # noqa: E402
+    doc = bills_ledger() or {}
+    today = dt.date.today().isoformat()
+    bad = []
+    for slug, s in sorted(summaries.items()):
+        b = (doc.get("bills") or {}).get(slug)
+        if not b:
+            continue
+        html, _ = bill_page(b, doc, today, s)
+        found = caption_check.check(hs.our_prose(html)) + hs.orphan_problems(html)
+        running = hs.our_sentences(html)
+        found += caption_check.long_sentences(running)
+        rate = caption_check.rate_problem(running, caption_check.SITE_COMMA_CEILING)
+        if rate:
+            found.append(rate)
+        bad += [f"{slug}: page house style: {f}" for f in found]
+    return bad
+
+
 def self_test() -> int:
     fails = 0
 
@@ -171,7 +201,7 @@ def main() -> int:
         print(json.dumps(due(texts, summaries, bills), indent=1, ensure_ascii=False))
         return 0
     if a.check:
-        bad = problems(summaries, bills, texts)
+        bad = problems(summaries, bills, texts) + page_problems(summaries)
         for b in bad:
             print(f"summaries: {b}")
         print(f"summaries: {len(summaries)} checked, {len(bad)} problem(s)")
