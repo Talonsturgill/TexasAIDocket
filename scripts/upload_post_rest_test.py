@@ -323,7 +323,7 @@ class RestTests(unittest.TestCase):
                     fake_curl = subprocess.CompletedProcess([], 0, stdout='{"request_id":"r1"}\n200')
                     with patch.object(rest.subprocess, 'run', return_value=fake_curl) as run:
                         result = rest.upload(m, d, state_store=MemoryState())
-                    self.assertEqual(result['state'], 'ACCEPTED')
+                    self.assertEqual(result['state'], 'SCHEDULED')
                     args = run.call_args.args[0]
                     fields = dict(args[i + 1].split('=', 1) for i, arg in enumerate(args) if arg == '--form-string')
                     self.assertEqual(fields['title'], 'What changed?')
@@ -389,7 +389,7 @@ class RestTests(unittest.TestCase):
                 self.assertEqual(json.loads(next(Path(d).glob('*.json')).read_text())['state'], 'UNKNOWN')
                 return 200, {'request_id': 'r1', 'success': True}
             result = rest.upload(manifest(), d, send=send)
-            self.assertEqual(result['state'], 'ACCEPTED')
+            self.assertEqual(result['state'], 'SCHEDULED')
             self.assertEqual(result['request_id'], 'r1')
             saved = json.loads(Path(result['receipt']).read_text())
             self.assertEqual(saved, result)
@@ -937,7 +937,7 @@ class NewPlatformTests(unittest.TestCase):
                     store = MemoryState()
                     result = rest.upload(self.new_manifest(repo, user, routine, platform), receipts,
                                          send=self.sender(), state_store=store)
-                    self.assertEqual(result['state'], 'ACCEPTED')
+                    self.assertEqual(result['state'], 'SCHEDULED')
                     self.assertEqual(len(store.entries), 1)
                     path, fields, field = self.posts[-1]
                     self.assertEqual(fields['platform[]'], platform)
@@ -1003,6 +1003,108 @@ class NewPlatformTests(unittest.TestCase):
             self.assertEqual(rest.compact_receipt(info).get('post_url'), url)
         info = {'state': 'ACCEPTED', 'response': {'post_url': 'https://discord.com/api/webhooks/1/secret'}}
         self.assertNotIn('post_url', rest.compact_receipt(info))
+
+
+class ScheduleTests(unittest.TestCase):
+    """Owner, December 2nd, 2026: every Texas post lands in its platform's hot slot, daily."""
+
+    def setUp(self):
+        from datetime import datetime, timezone
+        import post_windows
+        self.w, self.dt, self.utc = post_windows, datetime, timezone.utc
+
+    def at(self, *parts):
+        return self.dt(*parts, tzinfo=self.utc)
+
+    def test_every_platform_has_four_daily_central_slots(self):
+        for platform in ('facebook', 'linkedin', 'instagram', 'tiktok', 'youtube', 'x', *rest.NEW_PLATFORMS):
+            entry = self.w.table(platform)
+            self.assertIn(entry['confidence'], {'high', 'moderate', 'low'})
+            for key in ('daily', 'weekend'):
+                hours = entry.get(key, entry['daily'])
+                self.assertEqual(len(hours), 4)
+                self.assertEqual(hours, sorted(hours))
+        for platform in ('facebook', 'instagram'):
+            self.assertEqual(len(self.w.table(platform, 'story')['daily']), 4)
+
+    def test_next_slot_is_central_time_including_weekends(self):
+        # 3:30 AM Central on a winter Wednesday: Instagram's first slot is 6:15 AM CST.
+        slot = self.w.plan('instagram', 'feed', self.at(2026, 12, 2, 9, 30))
+        self.assertEqual(self.w.iso(slot), '2026-12-02T12:15:00Z')
+        # Saturday afternoon, Threads holds for Sunday morning, not Monday.
+        slot = self.w.plan('threads', 'feed', self.at(2026, 12, 5, 20, 0))
+        self.assertEqual(self.w.iso(slot), '2026-12-06T14:30:00Z')
+        # Summer time shifts the UTC hour, not the Central hour.
+        slot = self.w.plan('threads', 'feed', self.at(2026, 7, 6, 3, 0))
+        self.assertEqual(self.w.iso(slot), '2026-07-06T13:00:00Z')
+
+    def test_taken_and_too_soon_slots_are_skipped(self):
+        now = self.at(2026, 12, 2, 12, 0)  # 6:00 AM Central, 6:15 is inside the lead time
+        first = self.w.plan('instagram', 'feed', now)
+        self.assertEqual(self.w.iso(first), '2026-12-02T13:30:00Z')
+        second = self.w.plan('instagram', 'feed', now, [first])
+        self.assertEqual(self.w.iso(second), '2026-12-02T16:15:00Z')
+        pending = self.w.pending_times({'scheduled_posts': [
+            {'profile_username': 'default', 'platforms': ['instagram'], 'scheduled_date': '2026-12-02T13:30:00Z'},
+            {'profile_username': 'default', 'platforms': ['x'], 'scheduled_date': '2026-12-02T16:15:00Z'},
+            {'profile_username': 'other', 'platforms': ['instagram'], 'scheduled_date': '2026-12-02T16:15:00Z'}]},
+            'instagram')
+        self.assertEqual([self.w.iso(p) for p in pending], ['2026-12-02T13:30:00Z'])
+
+    def test_upload_sends_scheduled_date_and_records_scheduled_state(self):
+        sent = []
+        def send(path, fields=None, media=(), media_field=None):
+            sent.append(dict(fields))
+            return 202, {'success': True, 'job_id': 'job1', 'scheduled_date': fields['scheduled_date']}
+        pending = lambda path: (200, {'scheduled_posts': [
+            {'profile_username': 'default', 'platforms': ['facebook'], 'scheduled_date': '2026-12-02T13:15:00Z'}]})
+        with tempfile.TemporaryDirectory() as d:
+            result = rest.upload(manifest(), d, send=send, state_store=MemoryState(),
+                                 now=self.at(2026, 12, 2, 9, 30), pending_reader=pending)
+        self.assertEqual(result['state'], 'SCHEDULED')
+        self.assertEqual(result['job_id'], 'job1')
+        self.assertEqual(sent[0]['scheduled_date'], '2026-12-02T14:30:00Z')  # 7:15 taken, so 8:30 AM
+        self.assertNotIn('async_upload', sent[0])
+        self.assertEqual(rest.compact_receipt(result)['scheduled_for'], '2026-12-02T14:30:00Z')
+
+    def test_unreadable_pending_list_still_schedules(self):
+        def broken(path):
+            raise RuntimeError('down')
+        sent = []
+        def send(path, fields=None, media=(), media_field=None):
+            sent.append(dict(fields))
+            return 202, {'job_id': 'job2'}
+        with tempfile.TemporaryDirectory() as d:
+            result = rest.upload(manifest('tiktok'), d, send=send, state_store=MemoryState(),
+                                 now=self.at(2026, 12, 2, 9, 30), pending_reader=broken)
+        self.assertEqual(result['state'], 'SCHEDULED')
+        self.assertEqual(sent[0]['scheduled_date'], '2026-12-02T14:15:00Z')
+
+    def test_dry_run_previews_slot_without_network(self):
+        with tempfile.TemporaryDirectory() as d:
+            m = manifest('linkedin')
+            result = rest.upload(m, d, True, send=lambda *a: self.fail('network'),
+                                 now=self.at(2026, 12, 2, 9, 30),
+                                 pending_reader=lambda *a: self.fail('network'))
+        self.assertEqual(result['fields']['scheduled_date'], '2026-12-02T13:30:00Z')  # 7:30 AM Central
+
+    def test_story_segments_follow_the_first_segment_in_order(self):
+        sent = []
+        def send(path, fields=None, media=(), media_field=None):
+            sent.append(fields['scheduled_date'])
+            return 202, {'job_id': 'j' + str(len(sent))}
+        store = MemoryState()
+        with tempfile.TemporaryDirectory() as d:
+            for index in range(3):
+                m = manifest('instagram', 'video', 'story')
+                m['segment_index'] = index
+                rest.upload(m, d, send=send, state_store=store, now=self.at(2026, 12, 2, 9, 30),
+                            pending_reader=lambda path: (200, {'scheduled_posts': []}))
+        self.assertEqual(sent, ['2026-12-02T13:00:00Z', '2026-12-02T13:01:00Z', '2026-12-02T13:02:00Z'])
+
+    def test_schedule_read_is_bound_to_the_texas_profile(self):
+        with self.assertRaises(ValueError):
+            rest.read('schedule', {'profile_username': 'someone_else'}, send=lambda *a: self.fail('network'))
 
 if __name__ == '__main__':
     unittest.main()
