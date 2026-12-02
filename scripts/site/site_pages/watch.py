@@ -725,12 +725,15 @@ def about_page(today: str) -> str:
     report.</li>
     <li><a href="../datacenters/">Data centers</a> follows the buildout. <a href="../grid/">The
     grid</a> and <a href="../water/">water</a> show the physical systems behind it.</li>
+    __BILLS_LINE__<li><a href="../agency-ai/">Agency AI</a> lists what Texas state agencies
+    buy in AI, purchase by purchase.</li>
     <li><a href="../sources/">Sources</a> shows the documents the record rests on, grouped by
     publisher.</li>
   </ul>
 </section>
 </article>
 """
+    body = body.replace("__BILLS_LINE__", _about_bills_line())
     return page(
         title=f"About {SITE_NAME}", depth=1, active=None,
         desc="How Texas AI Docket tracks artificial intelligence decisions across Texas and "
@@ -739,6 +742,15 @@ def about_page(today: str) -> str:
         extra_ld=[schema.breadcrumbs(SCHEMA_CTX, [(SITE_NAME, ""),
                                                    ("About", "about/")])])
 
+
+
+def _about_bills_line() -> str:
+    """The bill tracker's line, written only when the tracker was built, so it is never a dead link."""
+    import site_context as _sc
+    if not _sc._bills_published():
+        return ""
+    return ('<li><a href="../bills/">Texas AI bills</a> tracks every AI bill in the Legislature, '
+            'with its status and next hearing.</li>\n    ')
 
 
 __all__ = ['county_links', 'grid_page', 'ask_box', 'water_page', 'reservoir_page', 'BOOKING_URL', 'SCAN_WORKER', 'SCAN_ENDPOINT', 'TURNSTILE_SITE_KEY', '_SCAN_JS', 'field', 'scan_page', 'SCAN_RESULT_URL', 'watch_page', 'services_page', 'about_page']

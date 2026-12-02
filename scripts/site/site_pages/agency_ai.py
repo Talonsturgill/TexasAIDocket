@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import agency_ai as ag
 
-from site_context import SITE_NAME, e, page
+from site_context import SCHEMA_CTX, SITE_NAME, e, page, schema
 
 __all__ = ["agency_ai_index", "agency_ai_item"]
 
@@ -96,11 +96,22 @@ def agency_ai_index(data: dict, today: str) -> str:
                  + "".join(_row(r, "") for r in cons) + '</div>')
     body += f'<h2>What this register is not</h2><p>{e(NOT)}</p></article>'
     return page(
-        title=f"What Texas agencies buy in AI · {SITE_NAME}",
+        # THE TITLE SAYS WHAT A SEARCHER TYPES. The heading asks the reader's question, and
+        # the title carries the words someone looking for this register would use.
+        title=f"Texas state agency AI purchases and contracts · {SITE_NAME}",
         desc="Texas state agency AI purchases and contracts, read every morning from the "
              "sales reports vendors file with the Department of Information Resources.",
         body=body, depth=1, active=None, today=today,
-        canonical="agency-ai/", revised=False, extra_css="facility.css")
+        canonical="agency-ai/", revised=False, extra_css="facility.css",
+        extra_ld=[schema.breadcrumbs(SCHEMA_CTX, [(SITE_NAME, ""),
+                                                  ("What Texas agencies buy in AI", "agency-ai/")]),
+                  schema.collection_node(
+                      SCHEMA_CTX, name="What Texas agencies buy in AI", path="agency-ai/",
+                      description="Texas state agency AI purchases and contracts.",
+                      count=len(rows),
+                      elements=[(f"{ag.name(r.get('agency') or r.get('vendor') or r['title'])}, "
+                                 f"{r.get('ref') or r.get('contract') or r['id']}",
+                                 f"agency-ai/{r['id']}/") for r in rows])])
 
 
 def agency_ai_item(r: dict, data: dict, today: str) -> str:
@@ -147,4 +158,7 @@ def agency_ai_item(r: dict, data: dict, today: str) -> str:
         title=f"{head}, {tag} · {SITE_NAME}" if tag else f"{head} · {SITE_NAME}",
         desc=" ".join(ag.summary(r, data.get("sources") or {}))[:180].rsplit(" ", 1)[0],
         body=body, depth=2, active=None, today=today,
-        canonical=f"agency-ai/{r['id']}/", revised=False, extra_css="facility.css")
+        canonical=f"agency-ai/{r['id']}/", revised=False, extra_css="facility.css",
+        extra_ld=[schema.breadcrumbs(SCHEMA_CTX, [(SITE_NAME, ""),
+                                                  ("What Texas agencies buy in AI", "agency-ai/"),
+                                                  (head, f"agency-ai/{r['id']}/")])])
