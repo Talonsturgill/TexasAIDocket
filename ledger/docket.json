@@ -57053,7 +57053,7 @@
   },
   {
    "title": "TSMC applies for a JETI school tax limitation for a chip plant in Brazos County, and the Comptroller posts its recommendation packet",
-   "summary": "TSMC Arizona Corporation has applied for a tax limit under the Jobs, Energy, Technology and Innovation Act. It would cap College Station ISD maintenance and operations taxes on a proposed semiconductor plant in Brazos County. The Comptroller posted the application on November 23rd, 2026 and its recommendation packet the next day. The applicant says the plant would make leading edge logic chips on a 2 nanometer or more advanced process, and it ties them to the expansion of AI infrastructure. It projects construction from 2027 to 2031. The packet estimates the company's school tax benefit at $354,128,128. The applicant says it is still weighing Brazos County against Arizona. The College Station ISD board has not acted and no agreement is signed.",
+   "summary": "TSMC Arizona Corporation has applied for a tax limit under the Jobs, Energy, Technology and Innovation Act. It would cap College Station ISD maintenance and operations taxes on a proposed semiconductor plant in Brazos County. The Comptroller posted the application on November 23rd, 2026 and its recommendation packet the next day. The applicant says the plant would make leading edge logic chips on a 2 nanometer or more advanced process, and it ties them to the expansion of AI infrastructure. It projects construction from 2027 to 2031. The packet estimates the company's school tax benefit at $354,128,128, against an estimated levy of $759,302,247 without the limitation and $405,174,120 with it. Its twenty year table counts $123,575,386 of that loss by 2031, before the incentive period starts, and the performance bond is $35,412,813. The applicant says it is still weighing Brazos County against Arizona. The applicant told the Comptroller its only executed agreement is with a land broker. Manufacturing Dive reports the College Station ISD board will hold a public meeting on December 10th. The board has not acted and no limitation agreement is signed.",
    "topic": "state-policy",
    "decider": {
     "name": "Texas Comptroller of Public Accounts",
@@ -57078,6 +57078,11 @@
      "date": "2026-11-24",
      "kind": "ordered",
      "note": "Comptroller recommendation packet posted"
+    },
+    {
+     "date": "2026-12-10",
+     "kind": "hearing",
+     "note": "College Station ISD board public meeting, as Manufacturing Dive reports it"
     }
    ],
    "public_access": {
@@ -57102,6 +57107,10 @@
      "date": "2026-12-02",
      "note": "TSMC's school tax limitation application in Brazos County still reads as the Comptroller posted it, with no board decision yet.",
      "checked": true
+    },
+    {
+     "date": "2026-12-02",
+     "note": "The Comptroller's packet was read in full. It puts the estimated levy at $759,302,247 without the limitation and $405,174,120 with it, and counts $123,575,386 of the loss by 2031. Manufacturing Dive reports a board public meeting on December 10th."
     }
    ],
    "claims": [
@@ -57203,6 +57212,60 @@
      "source_type": "primary_official",
      "fetched": "2026-11-25",
      "id": "tx-2026-0261-c11"
+    },
+    {
+     "id": "tx-2026-0261-c12",
+     "text": "Without the limitation the plant's estimated school M&O levy is $759,302,247.",
+     "verbatim_quote": "Estimated M&O levy without Limitation $759,302,247",
+     "source_url": "https://assets.comptroller.texas.gov/open-data/jeti/J0055/J0055-tsmcarizona-collegestation-rec.pdf",
+     "source_title": "Comptroller recommendation packet, Attachment A",
+     "source_type": "primary_official",
+     "fetched": "2026-12-02"
+    },
+    {
+     "id": "tx-2026-0261-c13",
+     "text": "With the limitation the estimated school M&O levy falls to $405,174,120.",
+     "verbatim_quote": "Estimated M&O levy with Limitation $405,174,120",
+     "source_url": "https://assets.comptroller.texas.gov/open-data/jeti/J0055/J0055-tsmcarizona-collegestation-rec.pdf",
+     "source_title": "Comptroller recommendation packet, Attachment A",
+     "source_type": "primary_official",
+     "fetched": "2026-12-02"
+    },
+    {
+     "id": "tx-2026-0261-c14",
+     "text": "The performance bond is set at $35,412,813.",
+     "verbatim_quote": "Amount of performance bond $35,412,813",
+     "source_url": "https://assets.comptroller.texas.gov/open-data/jeti/J0055/J0055-tsmcarizona-collegestation-rec.pdf",
+     "source_title": "Comptroller recommendation packet, Attachment A",
+     "source_type": "primary_official",
+     "fetched": "2026-12-02"
+    },
+    {
+     "id": "tx-2026-0261-c15",
+     "text": "The Comptroller's 20 year table lists tax year 2031 with an estimated levy loss of $76,944,991 that year.",
+     "verbatim_quote": "2031 $77,221,471 $124,957,786 $276,480 $1,382,400 $76,944,991 $123,575,386",
+     "source_url": "https://assets.comptroller.texas.gov/open-data/jeti/J0055/J0055-tsmcarizona-collegestation-rec.pdf",
+     "source_title": "Comptroller recommendation packet, Attachment B 20-Year Analysis",
+     "source_type": "primary_official",
+     "fetched": "2026-12-02"
+    },
+    {
+     "id": "tx-2026-0261-c16",
+     "text": "Asked by the Comptroller, TSMC said its executed agreement is only with a real estate broker authorized to negotiate for land.",
+     "verbatim_quote": "simply with a real estate broker that Applicant authorized to begin negotiating for land",
+     "source_url": "https://assets.comptroller.texas.gov/open-data/jeti/J0055/J0055-tsmcarizona-collegestation-rec.pdf",
+     "source_title": "Comptroller recommendation packet, Attachment D",
+     "source_type": "primary_official",
+     "fetched": "2026-12-02"
+    },
+    {
+     "id": "tx-2026-0261-c17",
+     "text": "Manufacturing Dive reported the College Station ISD board will hold a public meeting on December 10th as part of the JETI process.",
+     "verbatim_quote": "will hold a public meeting Dec. 10",
+     "source_url": "https://www.manufacturingdive.com/news/tsmc-proposes-226b-advanced-wafer-fab-texas-AI-semiconductors/875671/",
+     "source_title": "Manufacturing Dive, November 25th, 2026",
+     "source_type": "journalism",
+     "fetched": "2026-12-02"
     }
    ]
   },
