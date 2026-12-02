@@ -18,6 +18,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from upload_post_state import GitState
+import post_windows
 from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
 
 BASE = 'https://api.upload-post.com/api'
@@ -33,6 +34,7 @@ ROUTES = {
     'status': ('/uploadposts/status', {'request_id', 'job_id'}),
     'media': ('/uploadposts/media', {'user', 'platform', 'page_urn', 'limit', 'cursor'}),
     'pinterest-boards': ('/uploadposts/pinterest/boards', {'profile'}),
+    'schedule': ('/uploadposts/schedule', {'profile_username', 'from', 'to', 'limit', 'offset'}),
 }
 BRANDS = {
     'Talonsturgill/TexasAIDispatch': ('default', '78748279', 'video'),
@@ -724,6 +726,8 @@ def read(route, query, send=transport):
         require(query.get('profile_username') == 'default', 'bound profile required')
     if route == 'pinterest-boards':
         require(query.get('profile') == NEW_PLATFORM_USER, 'Pinterest boards are read for the Texas profile only')
+    if route == 'schedule':
+        require(query.get('profile_username') == post_windows.PROFILE, 'scheduled posts are read for the Texas profile only')
     if route == 'tiktok-settings':
         require(bool(query.get('profile')), 'TikTok profile required')
     if route == 'media':
@@ -772,6 +776,10 @@ def compact_receipt(info):
         value = info.get(key)
         if isinstance(value, str) and re.fullmatch(r'[A-Za-z0-9_.:-]{1,256}', value):
             result[key] = value
+    for key in ('scheduled_for', 'provider_scheduled_date'):
+        value = info.get(key)
+        if isinstance(value, str) and re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:\d\d)?', value):
+            result[key] = value
     # Each request has exactly one bound platform. A synchronous provider result
     # may put its public identifiers directly or under a platform/results object.
     def visit(value):
@@ -801,7 +809,42 @@ def compact_receipt(info):
     return result
 
 
-def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=None):
+def scheduled_slot(manifest, identity, receipt_dir, reader, now):
+    """Pick the destination's hot slot (owner, December 2nd, 2026). See post_windows.py.
+
+    Returns (utc datetime, note). Every Texas post is scheduled; nothing posts on finish."""
+    platform, placement = manifest['platform'], manifest['placement']
+    segment = manifest['segment_index']
+    if placement == 'story' and segment > 0:
+        # Later Story segments follow the first segment's slot, one minute apart, to keep order.
+        first = dict(identity, segment_index=0)
+        receipt = Path(receipt_dir) / ('upload-post-' + digest(first) + '.json')
+        try:
+            earlier = post_windows.parse(json.loads(receipt.read_text(encoding='utf-8')).get('scheduled_for'))
+        except (OSError, ValueError, AttributeError):
+            earlier = None
+        if earlier is not None:
+            moment = earlier + post_windows.timedelta(minutes=segment)
+            if moment >= now + post_windows.timedelta(minutes=2):
+                return moment, 'follows Story segment 0'
+    if reader is None:
+        return post_windows.plan(platform, placement, now), 'next slot, pending posts not read'
+    query = {'profile_username': post_windows.PROFILE, 'from': post_windows.iso(now),
+             'to': post_windows.iso(now + post_windows.timedelta(days=post_windows.LOOKAHEAD_DAYS + 1)),
+             'limit': '100'}
+    try:
+        code, response = read('schedule', query, reader)
+    except (RuntimeError, OSError, ValueError, subprocess.TimeoutExpired):
+        code, response = 0, None
+    if not 200 <= code < 300 or not isinstance(response, dict):
+        # Never drop a post because the pending list is unreadable: take the next slot.
+        return post_windows.plan(platform, placement, now), 'pending posts unreadable, next slot taken'
+    pending = post_windows.pending_times(response, platform)
+    return post_windows.plan(platform, placement, now, pending), 'next free slot'
+
+
+def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=None, now=None,
+           pending_reader=None):
     manifest, untagged = verify_mentions(manifest, send)
     manifest, skipped = gate_new_platform(manifest, send)
     if skipped:
@@ -817,6 +860,16 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
             'started_at': datetime.now(timezone.utc).isoformat()}
     if untagged:
         info['untagged'] = untagged
+    if manifest['user'] == post_windows.PROFILE:
+        # A dry run never reads the network; production reads pending posts with the real transport.
+        reader = None if dry_run else (pending_reader or (transport if send is transport else None))
+        moment, note = scheduled_slot(manifest, identity, receipt_dir, reader,
+                                      (now or datetime.now(timezone.utc)).astimezone(timezone.utc))
+        # The stable fingerprint above excludes the slot; the request carries it.
+        fields = {k: v for k, v in fields.items() if k != 'async_upload'}
+        fields['scheduled_date'] = post_windows.iso(moment)
+        info.update(scheduled_for=post_windows.iso(moment), scheduled_local=post_windows.describe(moment),
+                    slot_rule=note, window_confidence=post_windows.table(manifest['platform'], manifest['placement'])['confidence'])
     if dry_run:
         return {**info, 'state': 'DRY_RUN', 'fields': fields, 'media': media}
     require(receipt.parent.is_dir(), 'existing edition scratch directory required')
@@ -838,6 +891,11 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
         code, response = send(path, fields, media, ENDPOINTS[manifest['media_type']][1])
         info.update(http_status=code, response=redact(response))
         info['state'] = 'ACCEPTED' if 200 <= code < 300 else 'UNKNOWN'
+        if info['state'] == 'ACCEPTED' and 'scheduled_date' in fields:
+            # Accepted into the provider's scheduler: SCHEDULED is not PUBLISHED. Poll by job_id.
+            info['state'] = 'SCHEDULED'
+            if isinstance(response, dict) and response.get('scheduled_date'):
+                info['provider_scheduled_date'] = response['scheduled_date']
         if isinstance(response, dict):
             for key in ('request_id', 'job_id'):
                 if response.get(key):

@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Daily posting windows for every Texas AI Docket social destination.
+
+Owner's request, December 2nd, 2026: post every day, weekends included, but never the moment
+a run happens to finish. Each post is scheduled through Upload-Post (`scheduled_date`) into
+the next free hot slot of its platform, read in Central time (America/Chicago, the brand's
+audience). Stories of the agency-find automation, the daily deck and the daily film all share
+the same slots, so whatever is ready first takes the earliest free slot that day.
+
+How a slot is picked (`plan`):
+  * Candidate slots are this platform's slots for today and the next days, in time order.
+  * A slot must start at least LEAD_MINUTES from now, so the provider has time to accept it.
+  * A slot is taken when the profile already has a pending scheduled post for this platform
+    within SPACING_MINUTES of it. The pending list comes from GET /uploadposts/schedule.
+  * Story segments after the first follow the first segment's slot, one minute apart, so a
+    Story keeps its order.
+
+Sources and confidence (checked December 2nd, 2026):
+  * Upload-Post best times for this account (profile "default", America/Chicago):
+    Instagram own posts, high, 6 AM best then 7, 10, 5 and 11 AM, afternoons weak.
+    Facebook own posts, high, 7 and 8 AM best, 2 to 3 PM next.
+    YouTube own posts, medium, 5 to 8 AM best.
+    TikTok follower activity, high, 8 to 9 AM peak, 6 PM next, 3 to 7 PM steady.
+    LinkedIn own posts, medium, 4 to 7 AM ahead of later hours (few posts per hour).
+    Threads, X, Bluesky, Pinterest, Telegram, Discord: no account data yet.
+  * Buffer, "Best time to post on social media in 2026" (52M posts, March 2026) and its
+    platform pages: X 9 to 10 AM weekdays, Threads 9 to 11 AM daily (2.5M posts),
+    LinkedIn 3 to 5 PM weekdays and 9 AM Saturday (4.8M posts), TikTok Sunday 9 AM,
+    YouTube Shorts Friday 4 PM.
+  * Sprout Social, "Best times to post on social media in 2026" (2B engagements,
+    March 2026): LinkedIn 11 AM to 5 PM, X noon to 6 PM, Pinterest 10 AM to 1 PM weekdays.
+  * The owner asked for Threads posts in the morning (December 2nd, 2026).
+"""
+from datetime import date, datetime, time, timedelta, timezone
+
+ZONE_NAME = 'America/Chicago'
+PROFILE = 'default'
+LEAD_MINUTES = 20
+SPACING_MINUTES = 25
+LOOKAHEAD_DAYS = 4
+
+# Slots are local Central times (hour, minute). 'weekend' falls back to 'daily'.
+# Every platform has four slots a day: the film, the deck and up to two agency-find stories.
+WINDOWS = {
+    'instagram': {'daily': [(6, 15), (7, 30), (10, 15), (11, 30)], 'confidence': 'high'},
+    'facebook': {'daily': [(7, 15), (8, 30), (14, 15), (15, 30)], 'confidence': 'high'},
+    'youtube': {'daily': [(6, 30), (7, 45), (9, 0), (16, 0)], 'confidence': 'moderate'},
+    'tiktok': {'daily': [(8, 15), (9, 15), (17, 0), (18, 15)], 'confidence': 'high'},
+    'linkedin': {'daily': [(7, 30), (11, 30), (15, 30), (16, 45)],
+                 'weekend': [(9, 0), (11, 30), (18, 0), (20, 30)], 'confidence': 'moderate'},
+    'x': {'daily': [(9, 0), (10, 15), (12, 30), (15, 0)], 'confidence': 'moderate'},
+    'threads': {'daily': [(8, 0), (9, 15), (10, 30), (11, 45)],
+                'weekend': [(8, 30), (9, 45), (10, 45), (11, 45)], 'confidence': 'moderate'},
+    'bluesky': {'daily': [(8, 30), (10, 0), (12, 0), (15, 0)], 'confidence': 'low'},
+    'pinterest': {'daily': [(10, 0), (11, 15), (12, 30), (14, 30)], 'confidence': 'moderate'},
+    'telegram': {'daily': [(7, 45), (12, 15), (17, 30), (19, 30)], 'confidence': 'low'},
+    'discord': {'daily': [(8, 0), (12, 0), (17, 0), (19, 0)], 'confidence': 'low'},
+}
+# Instagram and Facebook Stories keep their own slots, clear of the feed slots.
+STORY_WINDOWS = {
+    'instagram': {'daily': [(7, 0), (10, 45), (12, 15), (13, 0)], 'confidence': 'high'},
+    'facebook': {'daily': [(7, 45), (9, 15), (14, 45), (16, 15)], 'confidence': 'high'},
+}
+
+
+def _first_sunday(year, month):
+    day = date(year, month, 1)
+    return day + timedelta(days=(6 - day.weekday()) % 7)
+
+
+def _offset(local_naive):
+    """UTC offset of Central time at a local wall-clock time (US rules since 2007)."""
+    start = datetime.combine(_first_sunday(local_naive.year, 3) + timedelta(days=7), time(2))
+    end = datetime.combine(_first_sunday(local_naive.year, 11), time(2))
+    return timedelta(hours=-5) if start <= local_naive < end else timedelta(hours=-6)
+
+
+try:
+    from zoneinfo import ZoneInfo
+    ZONE = ZoneInfo(ZONE_NAME)
+except Exception:  # No tz database on the runner: fall back to the fixed US rule above.
+    ZONE = None
+
+
+def to_utc(local_naive):
+    if ZONE is not None:
+        return local_naive.replace(tzinfo=ZONE).astimezone(timezone.utc)
+    return (local_naive - _offset(local_naive)).replace(tzinfo=timezone.utc)
+
+
+def to_local(moment):
+    if ZONE is not None:
+        return moment.astimezone(ZONE).replace(tzinfo=None)
+    utc = moment.astimezone(timezone.utc).replace(tzinfo=None)
+    return utc + _offset(utc - timedelta(hours=6))
+
+
+def iso(moment):
+    return moment.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def parse(value):
+    if not isinstance(value, str) or not value.strip():
+        return None
+    text = value.strip().replace('Z', '+00:00')
+    try:
+        moment = datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    return moment.replace(tzinfo=timezone.utc) if moment.tzinfo is None else moment
+
+
+def table(platform, placement='feed'):
+    source = STORY_WINDOWS if placement == 'story' else WINDOWS
+    if platform not in source:
+        raise ValueError('no posting window for ' + platform + ' ' + placement)
+    return source[platform]
+
+
+def slots(platform, placement, day):
+    entry = table(platform, placement)
+    hours = entry.get('weekend', entry['daily']) if day.weekday() >= 5 else entry['daily']
+    return [to_utc(datetime.combine(day, time(h, m))) for h, m in hours]
+
+
+def pending_times(response, platform):
+    """Scheduled times of the profile's pending posts for one platform."""
+    found = []
+    posts = response.get('scheduled_posts') if isinstance(response, dict) else None
+    for job in posts if isinstance(posts, list) else []:
+        if not isinstance(job, dict):
+            continue
+        if job.get('profile_username') not in (None, PROFILE):
+            continue
+        platforms = job.get('platforms') or job.get('platform') or []
+        platforms = [platforms] if isinstance(platforms, str) else platforms
+        moment = parse(job.get('scheduled_date'))
+        if platform in platforms and moment is not None:
+            found.append(moment)
+    return found
+
+
+def plan(platform, placement, now, pending=(), lookahead=LOOKAHEAD_DAYS):
+    """Return the UTC datetime of the next free hot slot for this destination."""
+    now = now.astimezone(timezone.utc)
+    earliest = now + timedelta(minutes=LEAD_MINUTES)
+    spacing = timedelta(minutes=SPACING_MINUTES)
+    first_day = to_local(now).date()
+    candidates = []
+    for offset in range(lookahead + 1):
+        for slot in slots(platform, placement, first_day + timedelta(days=offset)):
+            if slot >= earliest:
+                candidates.append(slot)
+    for slot in candidates:
+        if all(abs(slot - taken) >= spacing for taken in pending):
+            return slot
+    # Every slot in the lookahead is taken: use the last one rather than drop the post.
+    return candidates[-1]
+
+
+def describe(moment):
+    local = to_local(moment)
+    return local.strftime('%a %b %d, %I:%M %p').replace(' 0', ' ') + ' Central'
+
+
+if __name__ == '__main__':
+    import json
+    print(json.dumps({'zone': ZONE_NAME, 'feed': WINDOWS, 'story': STORY_WINDOWS}, indent=1))

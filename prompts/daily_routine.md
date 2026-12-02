@@ -420,18 +420,34 @@ or rewrite previously shipped artifacts to recover.
 ### Completion and evidence
 
 Poll `read status --query request_id=<original-id>` for an asynchronous upload; an existing
-scheduled job uses `read status --query job_id=<original-id>`. This helper publishes immediately,
-not on a new schedule. Distinguish accepted/scheduled from published. Use bounded backoff
+scheduled job uses `read status --query job_id=<original-id>`. **Nothing posts the moment the run
+finishes** (owner, December 2nd, 2026). The helper schedules every Texas destination through
+Upload-Post `scheduled_date` into the next free hot slot of that platform, in Central time, every
+day including weekends. The slots, their sources and confidence are in `scripts/post_windows.py`.
+Never pass your own `scheduled_date`, `add_to_queue` or timezone, and never ask for an immediate
+post to make a run look finished. The dry run shows the planned slot in `fields.scheduled_date`;
+the real upload records `scheduled_for`, `scheduled_local` and the provider `job_id`, with state
+SCHEDULED. A scheduled post can land many hours after the run ends, so the run does not wait for
+it. Distinguish accepted/scheduled from published. Use bounded backoff
 and honor rate limits. An HTTP success, accepted upload, queue entry or overall success flag is
 not proof that every destination published. Inspect each platform's terminal result and retrieve
 the actual platform post ID/permalink or account media entry. Preserve failures and warnings.
 
 In the existing Gmail draft and final report list each platform and placement separately:
-PUBLISHED with verified post ID/link, FAILED with the provider error, BLOCKED with the missing
+PUBLISHED with verified post ID/link, SCHEDULED with its job ID and slot (for example
+"SCHEDULED job abc123 for Thu 7:30 AM Central"), FAILED with the provider error, BLOCKED with the missing
 setup/capability, UNKNOWN for an uncertain outcome, NOT_APPLICABLE for an unsupported format, or SKIPPED with
 its reason (not connected, or no Pinterest board) for one of the five December 1st platforms.
 Story receipts include every segment and its order. Never mark the whole run's social delivery
-complete if any required destination is failed, pending, blocked or unknown. Production can remain
+complete if any required destination is failed, pending, blocked or unknown. A destination that is
+SCHEDULED with a provider job ID counts as delivered for this run; it is not pending.
+
+**Scheduled posts from earlier runs.** At wake, after `state` is read, list every destination in the
+durable social state still SCHEDULED. For each one whose slot has passed, read
+`read status --query job_id=<job-id>` and history, then record PUBLISHED with its post link or
+FAILED with the provider error, in this run's report under "Earlier scheduled posts". A failed
+scheduled post is reported, never re-posted by this run. One whose slot has not come yet stays
+SCHEDULED and needs nothing. Production can remain
 successfully delivered under its original controller while social delivery is separately incomplete.
 The completion statements elsewhere in this file are extended by this requirement.
 
