@@ -643,10 +643,14 @@ def build(manifest):
         fixed('post_mode', 'DIRECT_POST')
         fixed('privacy_level', 'PUBLIC_TO_EVERYONE')
         if kind == 'photos':
-            # A TikTok photo post shows `title` as a short headline and `description` as the caption.
+            # A TikTok photo post shows `title` as a short headline and its description as the caption.
             # Decks posted with no caption (Nov 13, Nov 15) held viewers 2 to 3 s; decks with one held 7 to 12 s.
+            # Upload-Post ignores the generic `description` for TikTok whenever a title is sent, so the
+            # caption must travel as `tiktok_description` or the post goes out with the headline alone.
             caption = options.get('tiktok_description') or options.get('description')
             require(isinstance(caption, str) and caption.strip(), 'TikTok photo post needs a caption in description')
+            options['tiktok_description'] = caption
+            options.pop('description', None)
     else:
         require('post_mode' not in options and 'privacy_level' not in options, 'TikTok options on another platform')
     if platform == 'youtube':

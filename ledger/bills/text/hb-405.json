@@ -1,0 +1,18 @@
+{
+ "_spec": {
+  "version": 1,
+  "writer": "scripts/bills/tlo_text.py",
+  "note": "One AI bill's latest text as the Legislature published it. text is the bill as read, sha256 is of that text, and summaries.py writes from it."
+ },
+ "slug": "hb-405",
+ "number": "HB 405",
+ "version": "I",
+ "version_words": "introduced",
+ "path": "bills/90R/billtext/html/house_bills/HB00400_HB00499/HB00405I.htm",
+ "source": "ftp://ftp.legis.state.tx.us/bills/90R/billtext/html/house_bills/HB00400_HB00499/HB00405I.htm",
+ "token": "12958 11-09-26  11:00AM",
+ "listed_on": "2026-11-09",
+ "read_at": "2026-12-02T02:24:04Z",
+ "sha256": "ca8598ca03089f8b0b0bf33323a03db03c89b54b2e14f3d8c6f51dcdec859d2c",
+ "text": "90R1467 MLH-D\n\nBy: González of El Paso\nH.B. No. 405\n\nA BILL TO BE ENTITLED\n\nAN ACT\n\nrelating to requiring a business in this state to disclose the use\n\nof certain personalized dynamic pricing models.\n\nBE IT ENACTED BY THE LEGISLATURE OF THE STATE OF TEXAS:\n\nSECTION 1. Subtitle C, Title 5, Business & Commerce Code, is\n\namended by adding Chapter 125 to read as follows:\n\n{{+CHAPTER 125. PERSONALIZED DYNAMIC PRICING+}}\n\n{{+Sec. 125.001. DEFINITIONS. In this chapter:+}}\n\n{{+(1)+}}{{+ +}}{{+ +}}{{+\"Artificial intelligence system\" means any +}}\n\n{{+machine-based system that, for any explicit or implicit objective, +}}\n\n{{+infers from the inputs the system receives how to generate outputs, +}}\n\n{{+including content, decisions, predictions, or recommendations, +}}\n\n{{+that can influence physical or virtual environments.+}}\n\n{{+(2)+}}{{+ +}}{{+ +}}{{+\"Dynamic pricing model\" means a pricing model that +}}\n\n{{+uses an algorithm or other metric to determine the price of a good +}}\n\n{{+or service based on variables related to the market or a consumer.+}}\n\n{{+Sec.+}}{{+ +}}{{+125.002.+}}{{+ +}}{{+ +}}{{+APPLICABILITY. This chapter applies to any +}}\n\n{{+retailer that conducts business in this state, regardless of +}}\n\n{{+whether the retailer uses a machine-based system to identify the +}}\n\n{{+price of a good.+}}\n\n{{+Sec.+}}{{+ +}}{{+125.003.+}}{{+ +}}{{+ +}}{{+DISCLOSURE REQUIREMENT FOR CERTAIN DYNAMIC +}}\n\n{{+PRICING MODELS. (a) A person that uses a dynamic pricing model to +}}\n\n{{+determine the price of a good must disclose use of the model to each +}}\n\n{{+consumer if the model uses an artificial intelligence system.+}}\n\n{{+(b) A disclosure required by this section must:+}}\n\n{{+(1) be clear and conspicuous;+}}\n\n{{+(2)+}}{{+ +}}{{+ +}}{{+include a description of the model and the manner +}}\n\n{{+in which it uses an artificial intelligence system to determine the +}}\n\n{{+price of a good; and+}}\n\n{{+(3) be:+}}\n\n{{+(A)+}}{{+ +}}{{+ +}}{{+made at the point of sale, if the person +}}\n\n{{+conducts business on a physical premises; or+}}\n\n{{+(B)+}}{{+ +}}{{+ +}}{{+presented to the consumer in a manner that +}}\n\n{{+requires the consumer to acknowledge the disclosure before +}}\n\n{{+proceeding to complete the purchase, if the person conducts +}}\n\n{{+business using an Internet website.+}}\n\n{{+Sec.+}}{{+ +}}{{+125.004.+}}{{+ +}}{{+ +}}{{+ENFORCEMENT. A violation of this chapter is a +}}\n\n{{+deceptive trade practice under Subchapter E, Chapter 17, and is +}}\n\n{{+actionable under that subchapter.+}}\n\nSECTION 2. This Act takes effect September 1, 2027."
+}

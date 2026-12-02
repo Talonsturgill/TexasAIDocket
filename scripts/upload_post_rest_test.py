@@ -286,7 +286,10 @@ class RestTests(unittest.TestCase):
         m['options']['description'] = '   '
         with self.assertRaises(ValueError): rest.build(m)
         m['options']['description'] = 'Standard tests can miss the struggle.'
-        self.assertEqual(rest.build(m)[1]['description'], 'Standard tests can miss the struggle.')
+        fields = rest.build(m)[1]
+        # Upload-Post ignores `description` on TikTok when a title is present, so it must ship as tiktok_description
+        self.assertEqual(fields['tiktok_description'], 'Standard tests can miss the struggle.')
+        self.assertNotIn('description', fields)
 
     def test_youtube_separate_description(self):
         m = manifest('youtube')
@@ -324,7 +327,10 @@ class RestTests(unittest.TestCase):
                     args = run.call_args.args[0]
                     fields = dict(args[i + 1].split('=', 1) for i, arg in enumerate(args) if arg == '--form-string')
                     self.assertEqual(fields['title'], 'What changed?')
-                    self.assertEqual(fields['description'], 'Read the public record.')
+                    if platform == 'tiktok' and kind == 'photos':
+                        self.assertNotIn('description', fields)  # the caption ships as tiktok_description
+                    else:
+                        self.assertEqual(fields['description'], 'Read the public record.')
                     self.assertTrue(any(arg.startswith(rest.ENDPOINTS[kind][1] + '=@') for arg in args))
                     for key in overrides:
                         self.assertEqual(fields[key], 'What happens next?')
