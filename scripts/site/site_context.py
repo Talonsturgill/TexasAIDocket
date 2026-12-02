@@ -178,7 +178,7 @@ def subscribe_form(slot: str = "foot") -> str:
     return (f'<form class="signup" action="{NEWSLETTER_ACTION}" method="post" target="_blank">\n'
             f'  <label class="signup-head" for="signup-{slot}">Get Texas AI Docket by email</label>\n'
             f'  <div class="signup-row"><input type="email" name="email" id="signup-{slot}" required '
-            f'placeholder="you@example.com" autocomplete="email">'
+            f'placeholder="Your email" autocomplete="email" inputmode="email" spellcheck="false">'
             f'<button class="cta solid" type="submit">Subscribe</button></div>\n'
             f'  <p class="signup-note">New Texas AI stories from the public record. Confirm from the '
             f'email that arrives, and unsubscribe any time.</p>\n'
