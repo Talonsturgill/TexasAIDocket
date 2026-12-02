@@ -678,7 +678,7 @@ class NewPlatformTests(unittest.TestCase):
         social = {name: {'handle': 'texasaidocket', 'reauth_required': False} for name in accounts.get('connected', rest.NEW_PLATFORMS)}
         social.update(accounts.get('extra', {}))
         return {'success': True, 'profiles': [{'username': 'default', 'social_accounts': social},
-                                              {'username': 'alaska_ai', 'social_accounts': {}}]}
+                                              {'username': 'another_brand', 'social_accounts': {}}]}
 
     def sender(self, users=None, boards=None, users_status=200):
         users = self.users() if users is None else users
@@ -865,7 +865,7 @@ class NewPlatformTests(unittest.TestCase):
 
     def test_new_platforms_are_texas_only(self):
         with self.assertRaises(ValueError):
-            rest.read('pinterest-boards', {'profile': 'alaska_ai'}, self.sender())
+            rest.read('pinterest-boards', {'profile': 'another_brand'}, self.sender())
         for repo, (user, _, routine) in rest.BRANDS.items():
             if user == rest.NEW_PLATFORM_USER:
                 continue
