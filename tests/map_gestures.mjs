@@ -54,6 +54,26 @@ const ctx = await browser.newContext({
 });
 const page = await ctx.newPage();
 await page.goto('file://' + path.resolve(SITE, 'record/index.html'));
+
+// A point a finger can tap that names a county without opening one. It has to be inside the
+// drawing AND inside the window, the topmost thing there rather than merely overlapping it,
+// and on a county that is not a link. Passed to $$eval over the county paths.
+const QUIET = (ps) => {
+  const box = document.querySelector('svg.txmap').getBoundingClientRect();
+  const inside = (x, y) =>
+    x > Math.max(box.left, 0) + 2 && x < Math.min(box.right, innerWidth) - 2 &&
+    y > Math.max(box.top, 0) + 2 && y < Math.min(box.bottom, innerHeight) - 2;
+  for (const p of ps) {
+    if (p.closest('a')) continue;
+    const b = p.getBoundingClientRect();
+    if (b.width < 6 || b.height < 6) continue;
+    const x = b.x + b.width / 2, y = b.y + b.height / 2;
+    if (!inside(x, y)) continue;
+    const hit = document.elementFromPoint(x, y);
+    if (hit && hit.closest('path.c') === p) return {x, y};
+  }
+  return null;
+};
 await page.waitForTimeout(400);
 
 const vb = () => page.$eval('svg.txmap', (s) =>
@@ -236,11 +256,13 @@ ok('the reset control puts the whole state back',
 ok('...and hides itself again', await page.$eval('#mapreset', (b) => b.hidden));
 
 // ---- THE ONE FINGER PICKER STILL WORKS, which is the thing the gesture layer could break.
-const box = await page.$eval('svg.txmap', (s) => {
-  const r = s.getBoundingClientRect();
-  return {x: r.x, y: r.y, w: r.width, h: r.height};
-});
-await page.touchscreen.tap(box.x + box.w / 2, box.y + box.h / 2);
+// The tap lands on a county with nothing filed against it. A county with decisions is a link,
+// and lifting a still thumb on a link opens its page, so a tap at a fixed spot passes or fails
+// with whichever county the records have reached that week. The middle of the state went from
+// empty to linked as the county records filled in, and the readout was gone with the page.
+const tapAt = await page.$$eval('svg.txmap path.c', QUIET);
+ok('there is a county with nothing filed against it on the glass at full extent', tapAt !== null);
+await page.touchscreen.tap(tapAt.x, tapAt.y);
 await page.waitForTimeout(120);
 const read = await page.$eval('#mapread', (el) => el.textContent.trim());
 ok('one finger still names the county under it', /County/.test(read), `readout: "${read}"`);
@@ -278,22 +300,7 @@ ok(`zooming grows the smallest county, ${smallest.toFixed(1)}px to `
 // the glass and their centres are coordinates no finger can reach. `elementFromPoint` answers
 // null out there, so the point has to be inside the drawing AND inside the window, and it has
 // to be the topmost thing at that point rather than merely overlapping it.
-const quiet = await page.$$eval('svg.txmap path.c', (ps) => {
-  const box = document.querySelector('svg.txmap').getBoundingClientRect();
-  const inside = (x, y) =>
-    x > Math.max(box.left, 0) + 2 && x < Math.min(box.right, innerWidth) - 2 &&
-    y > Math.max(box.top, 0) + 2 && y < Math.min(box.bottom, innerHeight) - 2;
-  for (const p of ps) {
-    if (p.closest('a')) continue;
-    const b = p.getBoundingClientRect();
-    if (b.width < 6 || b.height < 6) continue;
-    const x = b.x + b.width / 2, y = b.y + b.height / 2;
-    if (!inside(x, y)) continue;
-    const hit = document.elementFromPoint(x, y);
-    if (hit && hit.closest('path.c') === p) return {x, y};
-  }
-  return null;
-});
+const quiet = await page.$$eval('svg.txmap path.c', QUIET);
 ok('there is a county on the record with nothing filed against it, to tap without navigating',
    quiet !== null);
 await page.touchscreen.tap(quiet.x, quiet.y);
