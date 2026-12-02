@@ -1002,7 +1002,9 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
         info['untagged'] = untagged
     if manifest['platform'] == 'x':
         info['x_text'] = manifest['title']  # local receipt only, for the series repeat check
-    x_extra = manifest['platform'] == 'x' and manifest['segment_index'] >= 1
+    # The weekly roundup's X post (owner, December 2nd, 2026) is budgeted like an X series extra.
+    x_extra = manifest['platform'] == 'x' and (manifest['segment_index'] >= 1
+                                               or post_windows.is_weekly(manifest['edition_id']))
     if x_extra and manifest['user'] == post_windows.PROFILE:
         # X series extra (owner, December 2nd, 2026): its own slots, and only inside the budget.
         moment_now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)

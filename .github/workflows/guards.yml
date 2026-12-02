@@ -179,6 +179,11 @@ jobs:
           python3 scripts/bills/odds.py --self-test
           python3 scripts/bills/odds.py --check
 
+      # The weekly roundup (owner, December 2nd, 2026). Hermetic: invented records, so a pull request
+      # proves the week, the source and figure checks and the card render with no network.
+      - name: Weekly roundup self-test (prove it can go red)
+        run: python3 scripts/weekly/roundup.py --self-test
+
       # The county coverage worklist the daily routine searches in Phase 4. Hermetic: it reads
       # the gazetteer and invented items, so it proves the order and the rotation with no network.
       - name: County coverage self-test (prove it can go red)

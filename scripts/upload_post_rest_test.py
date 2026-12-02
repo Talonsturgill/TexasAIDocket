@@ -1284,6 +1284,40 @@ class XSeriesTests(unittest.TestCase):
                              d, send=send, state_store=store, now=now, pending_reader=reader)
             self.assertEqual(ok['state'], 'SCHEDULED')
 
+    def weekly(self, platform='x'):
+        return {'repository': 'Talonsturgill/TexasAIDocket', 'edition_id': 'weekly-2026-12-04',
+                'user': 'default', 'platform': platform, 'placement': 'feed', 'segment_index': 0,
+                'media_type': 'photos', 'media': self.card,
+                'title': 'Five Texas AI decisions moved this week, from Denton to the Comptroller.',
+                'options': {}}
+
+    def test_weekly_roundup_x_post_is_budgeted_like_an_extra(self):
+        now = self.at(2026, 12, 4, 5, 0)
+        busy = [self.at(2026, 12, 3, 18, 0) + rest.post_windows.timedelta(minutes=30 * n) for n in range(8)]
+        ahead = [{'profile_username': 'default', 'platforms': ['x'], 'scheduled_date': self.w.iso(
+            self.at(2026, 12, day, 12, 0) + rest.post_windows.timedelta(minutes=90 * n))} for day in (4, 5) for n in range(8)]
+        full = lambda path: (200, {'scheduled_posts': ahead}) if 'schedule' in path else (200, self.history(*busy))
+        with tempfile.TemporaryDirectory() as d:
+            result = rest.upload(self.weekly(), d, send=lambda *a: self.fail('sent'),
+                                 state_store=MemoryState(), now=now, pending_reader=full)
+            self.assertEqual(result['state'], 'SKIPPED')
+            self.assertEqual(list(Path(d).iterdir()), [])
+        empty = lambda path: (200, {'scheduled_posts': []}) if 'schedule' in path else (200, {'history': []})
+        sent = []
+        def send(path, fields=None, media=(), media_field=None):
+            sent.append((path, dict(fields)))
+            return 202, {'job_id': 'w1'}
+        with tempfile.TemporaryDirectory() as d:
+            result = rest.upload(self.weekly(), d, send=send, state_store=MemoryState(), now=now,
+                                 pending_reader=empty)
+        self.assertEqual(result['state'], 'SCHEDULED')
+        self.assertEqual(sent[0][0], '/upload_photos')
+        self.assertEqual(sent[0][1]['scheduled_date'], '2026-12-04T14:00:00Z')  # 8 a.m. Central, an extra slot
+
+    def test_daily_main_x_post_is_not_budget_gated(self):
+        self.assertFalse(self.w.is_weekly('2026-12-04'))
+        self.assertTrue(self.w.is_weekly('weekly-2026-12-04'))
+
     def test_dry_run_previews_an_extra_without_network(self):
         with tempfile.TemporaryDirectory() as d:
             result = rest.upload(self.extra(), d, True, send=lambda *a: self.fail('network'),
