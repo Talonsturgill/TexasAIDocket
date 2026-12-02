@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import datetime as _dt
 import json
+import unicodedata
 from pathlib import Path
 
 from site_context import SCHEMA_CTX, SITE_NAME, e, ordinal, page, schema
@@ -132,6 +133,65 @@ def _desc_caption(cap: str) -> str:
     return f"{cap}." if cap else ""
 
 
+def _fold(s: str) -> str:
+    """Lowercase with accents stripped, so "Gonzalez" finds "González"."""
+    return "".join(c for c in unicodedata.normalize("NFD", s.lower()) if not unicodedata.combining(c))
+
+
+def _search_key(b: dict) -> str:
+    """Everything a reader might type to find a bill: its number with and without the space,
+    its caption, every author, coauthor and sponsor, its committee and its subjects."""
+    num = b.get("number", "")
+    people = [p.get("name", "") for k in ("authors", "coauthors", "sponsors", "cosponsors")
+              for p in b.get(k) or [] if isinstance(p, dict)]
+    # "Doe, Jane" is also typed "Jane Doe"
+    people += [" ".join(reversed(n.split(", ", 1))) for n in people if ", " in n]
+    subjects = [x if isinstance(x, str) else (x.get("name") or "") for x in b.get("subjects") or []]
+    parts = [num, num.replace(" ", ""), b.get("caption", ""), b.get("committee", ""), *people, *subjects]
+    return _fold(" | ".join(p for p in parts if p))
+
+
+def _bills_filter() -> str:
+    """Progressive search for the tracker. The box stays hidden until this runs, so with script
+    off the reader still gets every table whole and no dead control."""
+    return """<script>
+(function () {
+  var tools = document.getElementById('btools');
+  var search = document.getElementById('bsearch');
+  var clear = document.getElementById('bclear');
+  var count = document.getElementById('bcount');
+  var empty = document.getElementById('bempty');
+  if (!tools || !search || !clear || !count || !empty) return;
+  var groups = [].slice.call(document.querySelectorAll('[data-bill-group]'));
+  function fold(s) {
+    return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase();
+  }
+  function apply() {
+    var words = fold(search.value).trim().split(/\\s+/).filter(Boolean);
+    var shown = 0;
+    groups.forEach(function (g) {
+      var inGroup = 0;
+      [].slice.call(g.querySelectorAll('tbody tr')).forEach(function (row) {
+        var key = row.getAttribute('data-bill-search') || '';
+        var match = words.every(function (w) { return key.indexOf(w) !== -1; });
+        row.hidden = !match;
+        if (match) inGroup++;
+      });
+      g.hidden = inGroup === 0;
+      shown += inGroup;
+    });
+    count.textContent = String(shown);
+    empty.hidden = shown !== 0;
+    clear.disabled = !words.length;
+  }
+  search.addEventListener('input', apply);
+  clear.addEventListener('click', function () { search.value = ''; apply(); search.focus(); });
+  tools.classList.add('live');
+  apply();
+})();
+</script>"""
+
+
 def _session_label(doc: dict) -> str:
     name = (doc.get("session") or {}).get("name") or ""
     return name.replace(" Regular Session", "") or "Texas Legislature"
@@ -207,24 +267,33 @@ def bills_index_page(doc: dict, today: str) -> tuple[str, set]:
         for b in rows:
             nh = next_hearing(b, today)
             trs.append(
-                f'<tr><th scope="row"><a href="{e(b["slug"])}/">{e(nums.text(b["number"]))}</a></th>'
+                f'<tr data-bill-search="{e(_search_key(b))}"><th scope="row"><a href="{e(b["slug"])}/">{e(nums.text(b["number"]))}</a></th>'
                 f'<td><cite>{e(b["caption"])}</cite></td>'
                 f'<td><cite>{e(b["status"])}</cite></td>'
                 f'<td>{nums.when((b.get("last_action") or {}).get("date") or b.get("status_date"))}</td>'
                 f'<td>{nums.when(nh["date"]) if nh else ""}</td></tr>')
         sections.append(
+            f'<section data-bill-group>'
             f'<h2>{e(label)} <span class="meta">{nums.n(len(rows))}</span></h2>'
             f'<table class="rtable" data-prose="data"><thead><tr><th scope="col">Bill</th>'
             f'<th scope="col">Caption</th><th scope="col">Latest action</th>'
             f'<th scope="col">Date</th><th scope="col">Next hearing</th></tr></thead>'
-            f'<tbody>{"".join(trs)}</tbody></table>')
+            f'<tbody>{"".join(trs)}</tbody></table></section>')
     body = f"""
 <h1>Texas AI bills</h1>
 <div class="prose">
   <p>Every bill filed for the {e(leg)} whose caption or subject list names artificial intelligence, synthetic media or the systems built around them. The list counts {nums.n(len(bills))} bills, and {nums.n(len(heard))} have a hearing date in their history.</p>
   <p>Every bill's caption, authors and actions are the Legislature's own, read {read} from the bill history files it publishes for download. Each bill links to its page at Texas Legislature Online.</p>
 </div>
+<div class="rtools" id="btools" role="search">
+  <label class="rfind" for="bsearch"><span>Find a bill</span>
+    <input id="bsearch" type="search" autocomplete="off" placeholder="Bill number, caption or author"></label>
+  <p class="rresult" id="bresult" aria-live="polite"><strong class="num" id="bcount">{nums.n(len(bills))}</strong> shown</p>
+  <button class="rclear" id="bclear" type="button" disabled>Clear</button>
+</div>
+<p class="rempty" id="bempty" hidden>No bill matches that search.</p>
 {"".join(sections)}
+{_bills_filter()}
 """
     html = page(title=f"Texas AI bills, {leg} · {SITE_NAME}",
                 desc=f"Every AI bill filed for the {leg}, with each bill's status, authors, history and next hearing.",
