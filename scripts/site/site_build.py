@@ -395,9 +395,25 @@ def build(out: Path, today: str) -> dict:
     # reading so the footer link is never a dead one. Every figure is computed by agency_ai.
     _ag = agency_ai.load()
     _agnums = agency_ai.numerals(_ag)
-    w("agency-ai/index.html", agency_ai_index(_ag, today), _agnums)
+    # THE STORIES WRITTEN FROM IT. Each one keeps the figures it printed the morning it ran,
+    # checked then by scripts/agencyai/stories.py, so a later reading never breaks an old story.
+    _stories = [s for s in agency_ai.load_stories().get("stories") or []]
+    _rows = {_r["id"]: _r for _r in agency_ai.published(_ag)}
+    _stories = [s for s in _stories if s["id"] in _rows]
+    _by_row = {s["id"]: s for s in _stories}
+    _stnums = set(_agnums)
+    for _s in _stories:
+        _stnums |= set(_s.get("figures") or [])
+        _stnums |= {_s["date"], str(int(_s["date"][8:10])), _s["date"][:4]}
+    w("agency-ai/index.html", agency_ai_index(_ag, today, _stories), _stnums)
     for _r in agency_ai.published(_ag):
-        w(f"agency-ai/{_r['id']}/index.html", agency_ai_item(_r, _ag, today), _agnums)
+        w(f"agency-ai/{_r['id']}/index.html",
+          agency_ai_item(_r, _ag, today, _by_row.get(_r["id"])), _agnums)
+    for _s in _stories:
+        _sn = set(_agnums) | set(_s.get("figures") or []) | \
+            {_s["date"], str(int(_s["date"][8:10])), _s["date"][:4]}
+        w(f"agency-ai/stories/{_s['slug']}/index.html",
+          agency_story_page(_s, _rows[_s["id"]], _ag, today), _sn)
     # THE SECOND STATE REGISTER. Every numeral on that page is computed by tdlr_projects from
     # the filings, so the authorised set is built by calling the same functions rather than by
     # listing figures here.

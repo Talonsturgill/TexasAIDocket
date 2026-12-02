@@ -5,7 +5,7 @@ import agency_ai as ag
 
 from site_context import SCHEMA_CTX, SITE_NAME, e, page, schema
 
-__all__ = ["agency_ai_index", "agency_ai_item"]
+__all__ = ["agency_ai_index", "agency_ai_item", "agency_story_page"]
 
 
 def _declare(rows) -> str:
@@ -48,7 +48,16 @@ def _row(r: dict, depth: str) -> str:
             f'<span class="cbc">{e(when)}</span></div>')
 
 
-def agency_ai_index(data: dict, today: str) -> str:
+def _story_list(stories: list[dict], depth: str) -> str:
+    """Stories this desk wrote from the register, newest first, one line each."""
+    items = "".join(
+        f'<li><a href="{depth}stories/{e(s["slug"])}/">{e(s["headline"])}</a> '
+        f'<time datetime="{e(s["date"])}">{e(ag.ordinal(s["date"]))}</time></li>'
+        for s in sorted(stories, key=lambda s: (s["date"], s["slug"]), reverse=True))
+    return f'<ul class="agstories">{items}</ul>' if items else ""
+
+
+def agency_ai_index(data: dict, today: str, stories: list[dict] | None = None) -> str:
     rows = ag.published(data)
     buys = [r for r in rows if r["kind"] == "purchase"]
     cons = [r for r in rows if r["kind"] == "contract"]
@@ -76,6 +85,8 @@ def agency_ai_index(data: dict, today: str) -> str:
            f'{e(read)}</time>. Dollar figures are rounded to the nearest whole dollar.</p>'
            if data.get("checked_at") else
            '<p class="qnote">The first reading runs on the next scheduled morning.</p>'))
+    if stories:
+        body += '<h2>Stories from this register</h2>' + _story_list(stories, "")
     if buys:
         body += (
             f'<p><strong class="num">{e(ag.n0(t["rows"]))}</strong> purchase orders from '
@@ -114,7 +125,7 @@ def agency_ai_index(data: dict, today: str) -> str:
                                  f"agency-ai/{r['id']}/") for r in rows])])
 
 
-def agency_ai_item(r: dict, data: dict, today: str) -> str:
+def agency_ai_item(r: dict, data: dict, today: str, story: dict | None = None) -> str:
     src = (data.get("sources") or {}).get(r["source"]) or {}
     facts = []
     for label, key in (("Agency", "agency"), ("Vendor", "vendor"), ("Contract", "contract"),
@@ -145,6 +156,8 @@ def agency_ai_item(r: dict, data: dict, today: str) -> str:
         f'<h1>{e(head)}</h1>'
         + _declare([r])
         + "".join(f"<p>{_dated(s, r)}</p>" for s in ag.summary(r, data.get("sources") or {}))
+        + (f'<p><a href="../stories/{e(story["slug"])}/">Read the story on this purchase</a>.</p>'
+           if story else "")
         + '<h2>What the record says</h2>'
         f'<dl class="agfacts" data-prose="data">{dl}</dl>'
         f'<p class="qnote">Source {links}. First read '
@@ -162,3 +175,38 @@ def agency_ai_item(r: dict, data: dict, today: str) -> str:
         extra_ld=[schema.breadcrumbs(SCHEMA_CTX, [(SITE_NAME, ""),
                                                   ("What Texas agencies buy in AI", "agency-ai/"),
                                                   (head, f"agency-ai/{r['id']}/")])])
+
+
+def agency_story_page(story: dict, r: dict, data: dict, today: str) -> str:
+    """One original story written from a new find in the register.
+
+    The words were written by the story routine and checked by scripts/agencyai/stories.py
+    against the register the morning it ran. The page says when, and links the record and the
+    source rows, so a reader can check every figure in it."""
+    src = (data.get("sources") or {}).get(r["source"]) or {}
+    links = (f'<a href="../../{e(r["id"])}/">the record page</a>, '
+             f'<a href="{e(src.get("url") or r["url"])}">{e(src.get("name") or r["source"])}</a>')
+    if r.get("rows_url"):
+        links += f' and <a href="{e(r["rows_url"])}">the source rows</a>'
+    body = (
+        '<article class="prose agencyai agstory">'
+        '<p class="crumb"><a href="../../">What Texas agencies buy in AI</a> '
+        f'<span aria-hidden="true">/</span> Story.</p>'
+        f'<h1>{e(story["headline"])}</h1>'
+        + _declare([r])
+        + f'<p class="dek">{e(story["dek"])}</p>'
+        + f'<p class="qnote">Published <time datetime="{e(story["date"])}">'
+          f'{e(ag.ordinal(story["date"]))}</time>, from the register as read that morning.</p>'
+        + "".join(f"<p>{_dated(p, r)}</p>" for p in story["paragraphs"])
+        + f'<p class="qnote">Every figure here comes from {links}. A sales figure is what '
+          f'vendors reported to DIR.</p>'
+        f'<h2>What this story is not</h2><p>{e(NOT)}</p></article>')
+    return page(
+        title=f"{story['headline']} · {SITE_NAME}",
+        desc=story["dek"][:180].rsplit(" ", 1)[0] if len(story["dek"]) > 180 else story["dek"],
+        body=body, depth=3, active=None, today=today,
+        canonical=f"agency-ai/stories/{story['slug']}/", revised=False, extra_css="facility.css",
+        extra_ld=[schema.breadcrumbs(SCHEMA_CTX, [(SITE_NAME, ""),
+                                                  ("What Texas agencies buy in AI", "agency-ai/"),
+                                                  (story["headline"],
+                                                   f"agency-ai/stories/{story['slug']}/")])])
