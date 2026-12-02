@@ -1,35 +1,321 @@
 #!/usr/bin/env python3
-"""Turn the released deck slides into a short vertical Reel.
+"""Turn the released deck into a vertical Reel that a reader can actually read.
 
-Owner, November 30th, 2026: the daily deck also ships as a 20 to 30 second video with motion
-and sound. The Reel goes to Instagram, Facebook and YouTube Shorts; LinkedIn and TikTok keep
-the carousel. Thirty days of analytics read that day showed image decks reaching 0 to 10
-people each on Instagram and Facebook while Reels from the same accounts reached about 1,200.
+Owner, November 30th, 2026: the daily deck also ships as a short vertical video with motion and
+sound. It goes to Instagram, Facebook and YouTube Shorts; LinkedIn and TikTok keep the carousel.
+Thirty days of analytics read that day showed image decks reaching 0 to 10 people each on
+Instagram and Facebook while Reels from the same accounts reached about 1,200.
 
-What it does, and what it never does:
-- Every slide is shown whole, in order, on a 1080x1920 frame. The slide sits centred at full
-  width over a blurred, darkened copy of itself, so no text is ever cropped.
-- Each slide eases in from 94% to 100% of the frame width (a slow push), and slides cross-fade.
-- A music bed from a licence the brand may use runs under it, faded in and out and normalised
-  to about -16 LUFS.
-- It never edits the artwork, never adds words and never exceeds 59 seconds.
+Owner, December 2nd, 2026, on the TSMC Brazos County Reel: no background music, and the text went
+by so fast nobody could read it. The first version held each slide 3.2 seconds, set the slide at
+full width so its body copy was about 27 px tall on a 1080 px frame, and laid a quiet synthesized
+hum under it. This version fixes all three.
+
+What it makes (the TYPESET Reel, used whenever clean plates exist):
+- 1080x1920 at 30 fps. Each slide's art, rendered again with its words hidden
+  (scripts/carousel/reel_plates.py), fills the lower frame with a slow push.
+- The slide's own kicker and headline, word for word from copy.json, are set large in the upper
+  frame, inside the area Instagram and Facebook leave clear of their buttons and caption. The
+  headline is 60 to 96 px, with figures in the deck's accent colour.
+- Every slide holds long enough to read its headline at a relaxed pace (about 3 words a second
+  plus time to look at the art), never under 4.2 s. The cover holds longer and is fully set on the
+  first frame, so the first frame works as the thumbnail.
+- The body copy stays in the carousel and the caption. Nine slides of body copy at a pace a
+  person can follow run past the 90 s Facebook allows a Reel.
+- A licensed music track (assets/reel/music.json, Kevin MacLeod, CC BY 4.0) rotates by date, is
+  levelled to about -15 LUFS under a limiter, fades out at the end, and is credited on the end
+  card, as its licence asks.
+- An end card carries the brand, the site and the music credit.
+
+Without plates (the plate render failed), it falls back to the released slides whole, centred
+over a blurred copy of themselves, with the same reading-pace holds and the same music.
+It never edits the released artwork's content, never adds a claim, and never exceeds 88 seconds.
 
 Usage:
-  python3 scripts/deck_reel.py --out reel.mp4 --music path/to/bed.wav slide-01.png slide-02.png ...
+  python3 scripts/deck_reel.py --out reel.mp4 --copy runs/carousel/<date>/copy.json \\
+      --plates-dir <dir> --date YYYY-MM-DD slide-01.png slide-02.png ...
   python3 scripts/deck_reel.py --selftest
 """
 from __future__ import annotations
 
 import argparse
 import json
+import math
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+from datetime import date as Date
 from pathlib import Path
 
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+REPO = Path(__file__).resolve().parents[1]
+FONTS = REPO / "assets" / "fonts"
+MUSIC = REPO / "assets" / "reel" / "music.json"
+
 W, H, FPS = 1080, 1920, 30
-MAX_SECONDS = 59.0
+MAX_SECONDS = 88.0          # Facebook's Reels API takes 3 to 90 s; Instagram and Shorts take more
+FADE = 0.5                  # cross-fade between slides
+END_CARD = 3.2
+MIN_HOLD, MAX_HOLD = 4.2, 8.0
+WORDS_PER_SECOND = 3.0      # relaxed reading pace for display type
+LOOK_SECONDS = 1.8          # plus time to take in the art
+COVER_EXTRA = 0.8
+LUFS = -15.0
+
+# Layout, in frame pixels. Instagram and Facebook draw their own chrome over the top ~200 px, the
+# bottom ~450 px and down the right edge, so every word sits between y 230 and 700 and x 70 and
+# 1010. The art fills the rest, where being covered costs nothing.
+MARGIN_X = 70
+TEXT_RIGHT = 1010
+KICK_Y = 236
+HEAD_Y = 300
+HEAD_W = 930
+HEAD_MAX_H = 380
+ART_TOP = 700
+ART_FADE = 240
+
+
+def font(name: str, size: int, axes: dict | None = None) -> ImageFont.FreeTypeFont:
+    f = ImageFont.truetype(str(FONTS / name), size)
+    if axes:
+        info = f.get_variation_axes()
+        names = [a["name"].decode() if isinstance(a["name"], bytes) else a["name"] for a in info]
+        f.set_variation_by_axes([axes.get(n, a["default"]) for n, a in zip(names, info)])
+    return f
+
+
+def head_font(size: int) -> ImageFont.FreeTypeFont:
+    return font("Fraunces-Var.ttf", size, {"Optical Size": min(144, size), "Weight": 680,
+                                           "Softness": 0, "Wonky": 0})
+
+
+def mono_font(size: int) -> ImageFont.FreeTypeFont:
+    return font("JetBrainsMono-Medium.ttf", size)
+
+
+# ---------------------------------------------------------------- timing
+
+NUMBERISH = re.compile(r"\d")
+
+
+def effective_words(text: str) -> float:
+    """Words, with a long figure counted as more than one. $354,128,128 takes longer than 'tax'."""
+    n = 0.0
+    for tok in text.split():
+        digits = sum(c.isdigit() for c in tok)
+        n += 1 + (max(0, digits - 4) / 3.0 if digits else 0)
+    return n
+
+
+def hold_for(headline: str, cover: bool) -> float:
+    extra = COVER_EXTRA if cover else 0.0
+    t = LOOK_SECONDS + effective_words(headline) / WORDS_PER_SECOND + extra
+    return max(MIN_HOLD, min(MAX_HOLD + extra, t))
+
+
+def total_seconds(holds: list[float]) -> float:
+    return sum(holds) - FADE * (len(holds) - 1) + END_CARD - FADE
+
+
+def plan(headlines: list[str]) -> list[float]:
+    holds = [hold_for(h, i == 0) for i, h in enumerate(headlines)]
+    if total_seconds(holds) > MAX_SECONDS:
+        room = MAX_SECONDS - END_CARD + FADE * len(holds)
+        holds = [h * room / sum(holds) for h in holds]  # proportional, so the cap always holds
+    return holds
+
+
+# ---------------------------------------------------------------- music
+
+def probe_seconds(path: Path) -> float:
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                          "csv=p=0", str(path)], capture_output=True, text=True).stdout.strip()
+    try:
+        return float(out)
+    except ValueError:
+        return 0.0
+
+
+def pick_track(day: Date, seconds: float, registry: Path = MUSIC) -> dict:
+    """The day's licensed track, rotating so consecutive days differ."""
+    tracks = json.loads(registry.read_text())["tracks"]
+    usable = [t for t in tracks if probe_seconds(REPO / t["file"]) >= seconds + 0.5]
+    if not usable:
+        raise SystemExit("deck_reel: no licensed track is long enough")
+    return usable[day.toordinal() % len(usable)]
+
+
+def integrated_lufs(path: Path) -> float:
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "ebur128",
+                          "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = re.findall(r"I:\s+(-?[\d.]+) LUFS", err)
+    return float(m[-1]) if m else -70.0
+
+
+def credit_lines(track: dict | None) -> list[str]:
+    # No colons or semicolons in outgoing copy (owner's house rule). CC BY 4.0 asks for the title,
+    # the author, the source and the licence with its link.
+    if not track or not track.get("artist"):
+        return []
+    return [f"Music \u201c{track['title']}\u201d by {track['artist']}, incompetech.com",
+            "Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0"]
+
+
+def render_audio(src: Path, seconds: float, out: Path, tmp: Path) -> None:
+    raw = tmp / "music_raw.wav"
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-t", f"{seconds:.3f}",
+         "-af", f"afade=t=in:d=0.25,afade=t=out:st={max(0.0, seconds - 2.4):.3f}:d=2.4",
+         "-ar", "48000", "-ac", "2", str(raw)])
+    gain = LUFS - integrated_lufs(raw)
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af",
+         f"volume={gain:.2f}dB,alimiter=limit=0.84:level=false", "-c:a", "aac", "-b:a", "192k",
+         str(out)])
+
+
+# ---------------------------------------------------------------- pictures
+
+def cover_fit(im: Image.Image, w: int, h: int) -> Image.Image:
+    s = max(w / im.width, h / im.height)
+    r = im.resize((math.ceil(im.width * s), math.ceil(im.height * s)), Image.LANCZOS)
+    x, y = (r.width - w) // 2, (r.height - h) // 2
+    return r.crop((x, y, x + w, y + h))
+
+
+def backdrop(art: Image.Image) -> np.ndarray:
+    """The slide's own colours, blurred and darkened, darkest where the words sit."""
+    bg = cover_fit(art.convert("RGB"), W // 4, H // 4).filter(ImageFilter.GaussianBlur(14))
+    bg = np.asarray(bg.resize((W, H), Image.BICUBIC)).astype(np.float32)
+    ys = np.arange(H, dtype=np.float32)[:, None, None]
+    shade = 0.30 + 0.25 * np.clip((ys - ART_TOP + 120) / 600, 0, 1)
+    return bg * shade
+
+
+def ease(x: float) -> float:
+    x = min(1.0, max(0.0, x))
+    return 1 - (1 - x) ** 3
+
+
+def wrap(text: str, f: ImageFont.FreeTypeFont, width: int) -> list[str]:
+    lines, cur = [], ""
+    for w in text.split():
+        trial = (cur + " " + w).strip()
+        if f.getlength(trial) <= width or not cur:
+            cur = trial
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def fit_headline(text: str) -> tuple[ImageFont.FreeTypeFont, list[str], int]:
+    for size in range(96, 58, -2):
+        f = head_font(size)
+        lines = wrap(text, f, HEAD_W)
+        lh = int(size * 1.1)
+        if len(lines) <= 4 and lh * len(lines) <= HEAD_MAX_H and all(f.getlength(l) <= HEAD_W for l in lines):
+            return f, lines, lh
+    f = head_font(60)
+    return f, wrap(text, f, HEAD_W), 66
+
+
+def readable_accent(hex_colour: str | None) -> tuple[int, int, int]:
+    try:
+        c = tuple(int(hex_colour.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+    except Exception:
+        c = (242, 181, 68)
+    lum = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+    if lum < 150:   # it has to read on the dark ground
+        c = tuple(min(255, int(v * 150 / max(lum, 1))) for v in c)
+    return c
+
+
+def text_layers(kicker: str, counter: str, headline: str, accent) -> list[tuple[Image.Image, int, int, float]]:
+    """(rgba, x, y, appear_delay) for the kicker row and each headline line."""
+    ink, soft = (246, 248, 252, 255), (214, 226, 250, 235)
+    out = []
+    mf = mono_font(28)
+    row = Image.new("RGBA", (W, 44), (0, 0, 0, 0))
+    d = ImageDraw.Draw(row)
+    x = MARGIN_X
+    for ch in kicker.upper():       # tracked mono, like the slide's own kicker
+        d.text((x, 4), ch, font=mf, fill=soft)
+        x += mf.getlength(ch) + 2.2
+    d.text((TEXT_RIGHT - mf.getlength(counter), 4), counter, font=mf, fill=soft)
+    out.append((row, 0, KICK_Y, 0.0))
+    f, lines, lh = fit_headline(headline)
+    for i, line in enumerate(lines):
+        im = Image.new("RGBA", (W, lh + 30), (0, 0, 0, 0))
+        dd = ImageDraw.Draw(im)
+        x = MARGIN_X
+        for word in line.split(" "):
+            col = accent + (255,) if NUMBERISH.search(word) else ink
+            dd.text((x + 2, 5), word, font=f, fill=(0, 0, 0, 120))   # keeps type crisp over art
+            dd.text((x, 2), word, font=f, fill=col)
+            x += f.getlength(word + " ")
+        out.append((im, 0, HEAD_Y + i * lh, 0.12 + 0.11 * i))
+    return out
+
+
+def end_card(art: Image.Image, track: dict | None) -> np.ndarray:
+    base = Image.fromarray(np.clip(backdrop(art) * 0.8, 0, 255).astype(np.uint8))
+    d = ImageDraw.Draw(base)
+    f1 = head_font(96)
+    for i, word in enumerate(["Texas AI", "Docket"]):
+        d.text(((W - f1.getlength(word)) / 2, 540 + i * 108), word, font=f1, fill=(246, 248, 252))
+    f2 = mono_font(34)
+    site = "texasaidocket.com"
+    d.text(((W - f2.getlength(site)) / 2, 810), site, font=f2, fill=(214, 226, 250))
+    f3 = font("Manrope-Var.ttf", 27, {"Weight": 500})
+    for i, line in enumerate(credit_lines(track)):
+        d.text(((W - f3.getlength(line)) / 2, 1110 + i * 40), line, font=f3, fill=(196, 206, 230))
+    return np.asarray(base).astype(np.float32)
+
+
+class Scene:
+    """One slide: its backdrop, its art, its words, and how they move."""
+
+    def __init__(self, art: Image.Image, plate: bool, words, hold: float):
+        self.plate, self.hold, self.words = plate, hold, words
+        self.bg = Image.fromarray(np.clip(backdrop(art), 0, 255).astype(np.uint8))
+        art = art.convert("RGB")
+        k = 1.08 if plate else 1.0
+        self.base = art.resize((int(W * k), int(W * k * art.height / art.width)), Image.LANCZOS)
+        if plate:   # the top of the art melts into the dark band the words sit on
+            ramp = np.clip(np.arange(self.base.height) / ART_FADE, 0, 1) ** 1.4
+            self.ramp = Image.fromarray((ramp[:, None] * 255 * np.ones((1, self.base.width))).astype(np.uint8))
+
+    def frame(self, t: float, first: bool) -> np.ndarray:
+        img = self.bg.copy()
+        p = ease(t / (self.hold + FADE))
+        if self.plate:
+            aw = int(W * (1.0 + 0.07 * p))
+            ah = int(aw * self.base.height / self.base.width)
+            img.paste(self.base.resize((aw, ah), Image.BILINEAR), ((W - aw) // 2, ART_TOP - int(26 * p)),
+                      self.ramp.resize((aw, ah), Image.BILINEAR))
+        else:
+            aw = int(W * (0.96 + 0.04 * p))
+            ah = int(aw * self.base.height / self.base.width)
+            img.paste(self.base.resize((aw, ah), Image.BILINEAR), ((W - aw) // 2, (H - ah) // 2 - 40))
+        if self.words:
+            leave = self.hold - FADE - 0.05
+            out_a = 1.0 - ease((t - leave) / 0.3) if t > leave else 1.0
+            for layer, x, y, delay in self.words:
+                grow = 1.0 if first else ease((t - delay) / 0.42)
+                a = grow * out_a
+                if a <= 0.01:
+                    continue
+                lay = layer
+                if a < 0.999:
+                    lay = layer.copy()
+                    lay.putalpha(Image.fromarray((np.asarray(layer.getchannel("A")) * a).astype(np.uint8)))
+                img.paste(lay, (x, y + int(22 * (1 - grow))), lay)
+        return np.asarray(img).astype(np.float32)
 
 
 def run(cmd: list[str]) -> None:
@@ -46,80 +332,100 @@ def probe(path: Path) -> dict:
     return json.loads(out)
 
 
-def plan(n: int, first: float, each: float, fade: float) -> list[float]:
-    """Seconds each slide is on screen, shrunk evenly if the whole would pass the cap."""
-    holds = [first] + [each] * (n - 1)
-    total = sum(holds) - fade * (n - 1)
-    if total > MAX_SECONDS:
-        k = (MAX_SECONDS - 0.5 + fade * (n - 1)) / sum(holds)
-        holds = [h * k for h in holds]
-    return holds
+def load_copy(path: Path | None, n: int) -> tuple[list[dict], str | None]:
+    if not path:
+        return [{"kicker": "", "headline": ""} for _ in range(n)], None
+    slides = json.loads(path.read_text())["slides"]
+    rows = sorted(slides.values() if isinstance(slides, dict) else slides, key=lambda s: s["n"])
+    acc = path.parent / "accent.json"
+    accent = json.loads(acc.read_text()).get("hex") if acc.is_file() else None
+    return rows, accent
 
 
-def segment(slide: Path, seconds: float, out: Path) -> None:
-    grow = f"trunc({W}*(0.94+0.06*min(t/{seconds:.3f}\\,1))/2)*2"
-    graph = (
-        f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
-        f"boxblur=40:3,eq=brightness=-0.22:saturation=0.8[bg];"
-        f"[0:v]scale={W}:-2,scale=w='{grow}':h=-2:eval=frame[fg];"
-        f"[bg][fg]overlay=x=(W-w)/2:y=(H-h)/2:eval=frame,format=yuv420p,fps={FPS}[v]"
-    )
-    run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", str(FPS), "-t", f"{seconds:.3f}",
-         "-i", str(slide), "-filter_complex", graph, "-map", "[v]", "-an",
-         "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-r", str(FPS), str(out)])
-
-
-def build(slides: list[Path], out: Path, music: Path | None, first: float, each: float, fade: float) -> dict:
+def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: Path | None = None,
+          day: Date | None = None, music: Path | None = None) -> dict:
     if not slides:
         raise SystemExit("deck_reel: no slides given")
     for s in slides:
         if not s.is_file():
             raise SystemExit(f"deck_reel: {s} is missing")
-    holds = plan(len(slides), first, each, fade)
-    with tempfile.TemporaryDirectory(prefix="deck_reel_") as tmp:
-        parts = []
-        for i, (slide, sec) in enumerate(zip(slides, holds)):
-            p = Path(tmp) / f"seg{i:02d}.mp4"
-            segment(slide, sec, p)
-            parts.append(p)
-        total = sum(holds) - fade * (len(slides) - 1)
-        cmd = ["ffmpeg", "-y", "-v", "error"]
-        for p in parts:
-            cmd += ["-i", str(p)]
-        if music:
-            cmd += ["-stream_loop", "-1", "-i", str(music)]
-        chain, last, offset = [], "0:v", 0.0
-        for i in range(1, len(parts)):
-            offset += holds[i - 1] - fade
-            label = f"x{i}"
-            chain.append(f"[{last}][{i}:v]xfade=transition=fade:duration={fade:.3f}:offset={offset:.3f}[{label}]")
-            last = label
-        if not chain:
-            chain.append("[0:v]null[x0]")
-            last = "x0"
-        graph = ";".join(chain)
-        maps = ["-map", f"[{last}]"]
-        if music:
-            a = len(parts)
-            graph += (f";[{a}:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.6,"
-                      f"afade=t=out:st={max(total - 1.5, 0):.3f}:d=1.5,loudnorm=I=-16:TP=-1.5:LRA=11,"
-                      f"aresample=48000[a]")
-            maps += ["-map", "[a]", "-c:a", "aac", "-b:a", "192k"]
-        cmd += ["-filter_complex", graph, *maps, "-t", f"{total:.3f}", "-c:v", "libx264",
-                "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS),
-                "-movflags", "+faststart", str(out)]
-        run(cmd)
+    rows, accent_hex = load_copy(copy, len(slides))
+    if len(rows) != len(slides):
+        raise SystemExit(f"deck_reel: copy has {len(rows)} slides, {len(slides)} images given")
+    plates = []
+    if plates_dir and copy:
+        for s in slides:
+            p = plates_dir / f"{s.stem}-plate.png"
+            plates.append(p if p.is_file() else None)
+    typeset = bool(plates) and all(plates)
+    accent = readable_accent(accent_hex)
+    holds = plan([r["headline"] for r in rows]) if copy else [5.0] * len(slides)
+    seconds = total_seconds(holds)
+    n = len(slides)
+    scenes = []
+    for i, (s, r) in enumerate(zip(slides, rows)):
+        art = Image.open(plates[i] if typeset else s)
+        words = text_layers(r.get("kicker", ""), f"{i + 1:02d} / {n:02d}", r["headline"], accent) if typeset else None
+        scenes.append(Scene(art, typeset, words, holds[i]))
+    track = None if music else pick_track(day or Date.today(), seconds)
+    card = end_card(Image.open(plates[-1] if typeset else slides[-1]), track)
+    starts, t0 = [], 0.0
+    for h in holds:
+        starts.append(t0)
+        t0 += h - FADE
+    end_start = t0
+    frames = int(round(seconds * FPS))
+    with tempfile.TemporaryDirectory(prefix="deck_reel_") as tmpd:
+        tmp = Path(tmpd)
+        audio = tmp / "music.m4a"
+        render_audio(REPO / track["file"] if track else music, seconds, audio, tmp)
+        video = tmp / "video.mp4"
+        enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                                "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264",
+                                "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", str(video)],
+                               stdin=subprocess.PIPE)
+        for k in range(frames):
+            t = k / FPS
+            frame = None
+            for i, sc in enumerate(scenes):
+                lt = t - starts[i]
+                if lt < 0 or lt > sc.hold:
+                    continue
+                f = sc.frame(lt, first=(i == 0))
+                if frame is None:
+                    frame = f
+                else:   # the incoming slide fades up over the outgoing one
+                    a = ease(lt / FADE)
+                    frame = frame * (1 - a) + f * a
+            lt = t - end_start
+            if lt >= 0:
+                a = ease(lt / FADE)
+                frame = card if frame is None else frame * (1 - a) + card * a
+            enc.stdin.write(np.clip(frame, 0, 255).astype(np.uint8).tobytes())
+        enc.stdin.close()
+        if enc.wait() != 0:
+            raise SystemExit("deck_reel: the video encoder failed")
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-i", str(audio), "-map", "0:v",
+             "-map", "1:a", "-c:v", "copy", "-c:a", "copy", "-shortest", "-movflags", "+faststart",
+             str(out)])
     meta = probe(out)
     v = next(s for s in meta["streams"] if s["codec_type"] == "video")
     dur = float(meta["format"]["duration"])
     facts = {"path": str(out), "seconds": round(dur, 2), "width": v["width"], "height": v["height"],
-             "slides": len(slides), "audio": any(s["codec_type"] == "audio" for s in meta["streams"])}
+             "slides": n, "mode": "typeset" if typeset else "whole-slides",
+             "holds": [round(h, 2) for h in holds],
+             "audio": any(s["codec_type"] == "audio" for s in meta["streams"]),
+             "music": {"id": track["id"], "credit": credit_lines(track)} if track else str(music)}
     if (v["width"], v["height"]) != (W, H):
         raise SystemExit(f"deck_reel: rendered {v['width']}x{v['height']}, not {W}x{H}")
-    if dur > MAX_SECONDS + 0.2:
+    if dur > MAX_SECONDS + 0.3:
         raise SystemExit(f"deck_reel: rendered {dur:.1f}s, over the {MAX_SECONDS:.0f}s cap")
-    if music and not facts["audio"]:
-        raise SystemExit("deck_reel: the music bed did not make it into the file")
+    if not facts["audio"]:
+        raise SystemExit("deck_reel: the music did not make it into the file")
+    loud = integrated_lufs(out)
+    facts["lufs"] = round(loud, 1)
+    if loud < LUFS - 4:
+        raise SystemExit(f"deck_reel: the music is too quiet to hear ({loud:.1f} LUFS)")
     return facts
 
 
@@ -127,24 +433,42 @@ def selftest() -> int:
     if not shutil.which("ffmpeg"):
         print("deck_reel selftest: ffmpeg missing")
         return 1
-    with tempfile.TemporaryDirectory(prefix="deck_reel_test_") as tmp:
-        t = Path(tmp)
-        slides = []
-        for i, colour in enumerate(["red", "navy", "darkgreen"]):
-            p = t / f"s{i}.png"
-            run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color=c={colour}:s=864x1080",
-                 "-frames:v", "1", str(p)])
+    good = True
+
+    def check(name, cond):
+        nonlocal good
+        good &= bool(cond)
+        print(f"  {'ok' if cond else 'FAIL'}   {name}")
+
+    tracks = json.loads(MUSIC.read_text())["tracks"]
+    check("a ten-word headline holds at least 4.5 s",
+          hold_for("TSMC asks to limit a school tax, an estimated large sum", False) >= 4.5)
+    check("a long figure counts as more than one word", effective_words("$354,128,128") > 2)
+    check("a twenty-slide deck of long headlines stays under the cap",
+          total_seconds(plan(["word " * 30] * 20)) <= MAX_SECONDS + 0.01)
+    check("every licensed track is on disk and CC BY 4.0",
+          all((REPO / t["file"]).is_file() and t["licence"] == "cc-by-4.0" for t in tracks))
+    check("credits carry no colon or semicolon outside the link",
+          all(";" not in l and ":" not in l for t in tracks for l in credit_lines(t)))
+    with tempfile.TemporaryDirectory(prefix="deck_reel_test_") as tmpd:
+        t = Path(tmpd)
+        slides, rows = [], {}
+        plates = t / "plates"
+        plates.mkdir()
+        for i, colour in enumerate(["#3050c8", "#2a7a40", "#8a3a20"]):
+            p = t / f"slide-0{i + 1}.png"
+            Image.new("RGB", (2160, 2700), colour).save(p)
+            Image.new("RGB", (2160, 2700), colour).save(plates / f"slide-0{i + 1}-plate.png")
             slides.append(p)
-        bed = t / "bed.wav"
-        run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=220:duration=4", str(bed)])
-        facts = build(slides, t / "reel.mp4", bed, 3.5, 3.2, 0.4)
-        want = 3.5 + 3.2 * 2 - 0.4 * 2
-        ok = (facts["width"], facts["height"]) == (W, H) and facts["audio"] and abs(facts["seconds"] - want) < 0.25
-        holds = plan(40, 3.5, 3.2, 0.4)
-        capped = sum(holds) - 0.4 * 39 <= MAX_SECONDS
-        print(f"  {'ok' if ok else 'FAIL'}   three slides render to {W}x{H} with sound, {facts['seconds']}s (want {want:.1f}s)")
-        print(f"  {'ok' if capped else 'FAIL'}   a forty-slide deck is held under {MAX_SECONDS:.0f}s")
-        good = ok and capped
+            rows[f"S{i + 1}"] = {"n": i + 1, "kicker": "Test kicker",
+                                 "headline": f"Headline number {i + 1} costs $1,234,567"}
+        (t / "copy.json").write_text(json.dumps({"slides": rows}))
+        a = build(slides, t / "reel.mp4", t / "copy.json", plates, Date(2026, 12, 3))
+        check(f"three typeset slides render {W}x{H} with music at {a['lufs']} LUFS, {a['seconds']} s",
+              a["mode"] == "typeset" and a["audio"] and (a["width"], a["height"]) == (W, H))
+        b = build(slides, t / "reel2.mp4", t / "copy.json", t / "none", Date(2026, 12, 3))
+        check("without plates it falls back to whole slides, still with music",
+              b["mode"] == "whole-slides" and b["audio"])
     print("deck_reel selftest: " + ("clean" if good else "FAILED"))
     return 0 if good else 1
 
@@ -153,17 +477,18 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("slides", nargs="*", type=Path)
     ap.add_argument("--out", type=Path)
-    ap.add_argument("--music", type=Path)
-    ap.add_argument("--first", type=float, default=3.5, help="seconds on the cover slide")
-    ap.add_argument("--each", type=float, default=3.2, help="seconds on every later slide")
-    ap.add_argument("--fade", type=float, default=0.4)
+    ap.add_argument("--copy", type=Path, help="the edition's copy.json (kicker and headline per slide)")
+    ap.add_argument("--plates-dir", type=Path, help="clean art from scripts/carousel/reel_plates.py")
+    ap.add_argument("--date", help="edition date, which picks the music track (YYYY-MM-DD)")
+    ap.add_argument("--music", type=Path, help="override the licensed rotation with one file")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
     if not a.out:
         ap.error("--out is required")
-    print(json.dumps(build(a.slides, a.out, a.music, a.first, a.each, a.fade)))
+    day = Date.fromisoformat(a.date) if a.date else None
+    print(json.dumps(build(a.slides, a.out, a.copy, a.plates_dir, day, a.music)))
     return 0
 
 
