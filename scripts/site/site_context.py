@@ -168,7 +168,7 @@ if _bills_published():
 
 # THE EMAIL LIST. Reels and posts reach thousands of people a month and almost none of them
 # follow, so the one durable way back to a reader is their inbox. The form is a plain POST to
-# Buttondown's embed endpoint in a new tab, the same route Alaska AI uses, so it needs no script,
+# Buttondown's embed endpoint in a new tab, the embed route Buttondown documents, so it needs no script,
 # no key and nothing on this site that could break. Buttondown sends the confirm email itself.
 NEWSLETTER_ACTION = "https://buttondown.com/api/emails/embed-subscribe/TexasAIDocket"
 
