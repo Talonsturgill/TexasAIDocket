@@ -2,6 +2,18 @@
   "media_base": "https://raw.githubusercontent.com/Talonsturgill/TexasAIDispatch/main",
   "videos": [
     {
+      "id": "2026-11-30-the-draft-and-the-check",
+      "date": "2026-11-30",
+      "title": "The draft and the check",
+      "caption": "Wise County staff turn a National Weather Service forecast into a draft briefing with AI in under five minutes. Staff verify every draft before it goes out.",
+      "video": "/runs/2026-11-30/dispatch.mp4",
+      "poster": "/runs/2026-11-30/poster.png",
+      "video_mobile": "/runs/2026-11-30/dispatch-720.mp4",
+      "poster_thumb": "/runs/2026-11-30/poster-540.jpg",
+      "county": "Wise",
+      "beat": "weather-and-emergency"
+    },
+    {
       "id": "2026-11-29-the-line-that-listens",
       "date": "2026-11-29",
       "title": "The line that listens",
@@ -26,6 +38,18 @@
       "beat": "small-business"
     },
     {
+      "id": "2026-11-27-the-scan-that-cuts-the-line",
+      "date": "2026-11-27",
+      "title": "The scan that cuts the line",
+      "caption": "At Houston Methodist, an AI tool flags a possible problem on a scan and moves that exam to the top of the radiologist's worklist. The radiologist still reads it and makes the call.",
+      "video": "/runs/2026-11-27/dispatch.mp4",
+      "poster": "/runs/2026-11-27/poster.png",
+      "video_mobile": "/runs/2026-11-27/dispatch-720.mp4",
+      "poster_thumb": "/runs/2026-11-27/poster-540.jpg",
+      "county": "Harris",
+      "beat": "clinic"
+    },
+    {
       "id": "2026-11-26-the-screen-reads-next",
       "date": "2026-11-26",
       "title": "The screen reads next",
@@ -36,6 +60,30 @@
       "poster_thumb": "/runs/2026-11-26/poster-540.jpg",
       "county": "Jefferson",
       "beat": "oilfield"
+    },
+    {
+      "id": "2026-11-25-two-eyes-on-the-smoke",
+      "date": "2026-11-25",
+      "title": "Two eyes on the smoke",
+      "caption": "After the Smokehouse Creek fire, Xcel Energy and Pano AI put AI camera stations on Panhandle towers to spot smoke. A person checks every flag before the call goes to 911.",
+      "video": "/runs/2026-11-25/dispatch.mp4",
+      "poster": "/runs/2026-11-25/poster.png",
+      "video_mobile": "/runs/2026-11-25/dispatch-720.mp4",
+      "poster_thumb": "/runs/2026-11-25/poster-540.jpg",
+      "county": "Hutchinson",
+      "beat": "weather-and-emergency"
+    },
+    {
+      "id": "2026-11-24-dinner-refuses-to-land",
+      "date": "2026-11-24",
+      "title": "Dinner refuses to land",
+      "caption": "Uber Eats customers in Spring became the first in the country to order by Zipline drone. The drone hovers high over the yard and lowers the order on a tether.",
+      "video": "/runs/2026-11-24/dispatch.mp4",
+      "poster": "/runs/2026-11-24/poster.png",
+      "video_mobile": "/runs/2026-11-24/dispatch-720.mp4",
+      "poster_thumb": "/runs/2026-11-24/poster-540.jpg",
+      "county": "Harris",
+      "beat": "the-sky"
     },
     {
       "id": "2026-11-22-the-satellite-points",
@@ -62,6 +110,18 @@
       "beat": "city-services"
     },
     {
+      "id": "2026-11-20-the-window-stays-gold",
+      "date": "2026-11-20",
+      "title": "The window stays gold",
+      "caption": "At Mesquite ISD, special education teachers use an AI tool that pulls a student's data into a draft plan. Teachers reported drafting fell to about 45 minutes per student, and the tool won't decide what help a student needs.",
+      "video": "/runs/2026-11-20/dispatch.mp4",
+      "poster": "/runs/2026-11-20/poster.png",
+      "video_mobile": "/runs/2026-11-20/dispatch-720.mp4",
+      "poster_thumb": "/runs/2026-11-20/poster-540.jpg",
+      "county": "Dallas",
+      "beat": "classroom"
+    },
+    {
       "id": "2026-11-19-the-call-comes-first",
       "date": "2026-11-19",
       "title": "The call comes first",
@@ -84,6 +144,18 @@
       "poster_thumb": "/runs/2026-11-18/poster-540.jpg",
       "county": "Harris",
       "beat": "science-machines"
+    },
+    {
+      "id": "2026-11-17-out-of-the-red-zone",
+      "date": "2026-11-17",
+      "title": "Out of the red zone",
+      "caption": "On ExxonMobil's automated rigs in Midland, robot arms move and connect drill pipe that floor crews once handled by hand. The crew runs the robots from a screen in an office on the rig.",
+      "video": "/runs/2026-11-17/dispatch.mp4",
+      "poster": "/runs/2026-11-17/poster.png",
+      "video_mobile": "/runs/2026-11-17/dispatch-720.mp4",
+      "poster_thumb": "/runs/2026-11-17/poster-540.jpg",
+      "county": "Midland",
+      "beat": "oilfield"
     },
     {
       "id": "2026-11-16-the-eighth-watcher",

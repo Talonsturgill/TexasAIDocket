@@ -1,0 +1,67 @@
+{
+ "lens": "reader",
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.0
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.8
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 8.0
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 6.5
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.5
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 6.5
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 6.0
+  }
+ ],
+ "weighted_score": 7.12,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Rebuild the cover so the backlit patch fills at least half the frame and cut the S1 dek to a single sentence.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 1,
+   "problem": "The subject sits in the bottom 40 percent under a five-line dek, floats with no contact, and the tweezers read as a flat wedge.",
+   "fix": "Camera in until the patch fills the lower 55 percent, two machined tines, backlight, a contact shadow, and a one-sentence dek."
+  },
+  {
+   "slide": 5,
+   "problem": "Eight small objects scattered with no dominant subject, the finger severed at the edge.",
+   "fix": "A 30 degree three-quarter view, a tighter overlapping ring round a larger patch, the finger pressing it."
+  },
+  {
+   "slide": 9,
+   "problem": "The patch is cropped at the left edge, the bench middle is empty, a large shadow from an unseen object.",
+   "fix": "Move the camera so the clipped patch sits whole in the lower centre and fills a third, and show or remove the shadow caster."
+  },
+  {
+   "slide": 8,
+   "problem": "The relief reads as stripes and the dek no longer says a dimple is a cycle.",
+   "fix": "Lower raking light, wider gutters, restore the one-line key to the dek."
+  }
+ ],
+ "notes": "Variety: a university release about a lab result is the instrument of nos. 79, 81, 82, 83, 86, 87 and 88. Judged feed size off a stale contact sheet."
+}

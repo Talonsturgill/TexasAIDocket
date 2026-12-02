@@ -45,6 +45,10 @@ DOT = re.compile(r"(?<![\w$.])(?:window\.)?FIG\.([A-Za-z_$][\w$]*)")
 KEY = re.compile(r"(?<![\w$.])(?:window\.)?FIG\[\s*(['\"])([^'\"]+)\1\s*\]")
 # any other use of the bare object: FIG[k], Object.keys(FIG), f(FIG), const F = FIG
 DYNAMIC = re.compile(r"(?<![\w$.])(?:window\.)?FIG(?!\s*\.[A-Za-z_$]|\s*\[\s*['\"]|[\w$])")
+# a key count or key list (`Object.keys(FIG).length`, `.join(...)`) reads no value
+KEYS_ONLY = re.compile(r"Object\.keys\(\s*(?:window\.)?FIG\s*\)\s*\.\s*(?:length\b|join\s*\()")
+# a local alias of the object, read like FIG itself
+ALIAS = re.compile(r"\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:window\.)?FIG\s*(?=[;,\n])")
 
 
 def figures(run: Path) -> dict:
@@ -105,7 +109,8 @@ def blank_strings(code: str) -> tuple[str, list[bool]]:
     return "".join(out), mask
 
 
-def plan(html: str, figs: dict, legacy_strings: bool = False) -> tuple[str, list[str], bool]:
+def plan(html: str, figs: dict, legacy_strings: bool = False,
+         legacy_aliases: bool = False) -> tuple[str, list[str], bool]:
     """(the slide's new text, problems, dynamic). The FIG line itself is not read for names.
     `legacy_strings` reads string literals as code, the way every deck through 2026-11-24 was
     written; shipped_check uses it only to tell an archived deck from a stale one."""
@@ -122,7 +127,23 @@ def plan(html: str, figs: dict, legacy_strings: bool = False) -> tuple[str, list
         inside[s:s + len(k)] = k
     names = ({m.group(1) for m in DOT.finditer(bare)}
              | {m.group(2) for m in KEY.finditer(code) if not inside[m.start()]})
-    dynamic = bool(DYNAMIC.search(bare))
+    # TWO SHAPES THAT READ NO VALUE (2026-12-01, the November 30th deck). Frames 1 and 2 assert
+    # their FIG is empty with `Object.keys(window.FIG).length` and name its keys in the throw, and
+    # frames 6 and 9 take a local alias (`const F0 = window.FIG`) and read names off it. Both were
+    # called dynamic, so a frame that throws on any figure was handed all sixteen and the deck was
+    # called stale. A key count or key list reads no value, and an alias is read like FIG itself.
+    probe = bare if legacy_aliases else KEYS_ONLY.sub(" ", bare)
+    for am in ([] if legacy_aliases else list(ALIAS.finditer(probe))):
+        alias = am.group(1)
+        probe = probe.replace(am.group(0), " " * len(am.group(0)), 1)
+        if alias == "FIG":
+            continue
+        names |= set(re.findall(rf"(?<![\w$.]){re.escape(alias)}\.([A-Za-z_$][\w$]*)", probe))
+        names |= {m.group(2) for m in re.finditer(
+            rf"(?<![\w$.]){re.escape(alias)}\[\s*(['\"])([^'\"]+)\1\s*\]", code)}
+        if re.search(rf"(?<![\w$.]){re.escape(alias)}(?!\s*\.[A-Za-z_$]|\s*\[\s*['\"]|[\w$])", probe):
+            probe += " FIG "
+    dynamic = bool(DYNAMIC.search(probe))
     problems = [f"reads FIG.{n}, which figures.json does not carry" for n in sorted(names - set(figs))]
     if not names and not dynamic and not LINE.search(html):
         return html, problems, dynamic                       # no FIG at all: nothing to write
@@ -139,13 +160,14 @@ def plan(html: str, figs: dict, legacy_strings: bool = False) -> tuple[str, list
     return text, problems, dynamic
 
 
-def run_dir(run: Path, write: bool, legacy_strings: bool = False) -> tuple[list[str], list[str], list[str]]:
+def run_dir(run: Path, write: bool, legacy_strings: bool = False,
+            legacy_aliases: bool = False) -> tuple[list[str], list[str], list[str]]:
     """(written or stale slide names, problems, notes)."""
     figs = figures(run)
     changed, problems, notes, written = [], [], [], []
     for p in sorted((run / "slides").glob("slide-*.html")):
         html = p.read_text(encoding="utf-8")
-        text, probs, dynamic = plan(html, figs, legacy_strings)
+        text, probs, dynamic = plan(html, figs, legacy_strings, legacy_aliases)
         problems += [f"{p.name}: {x}" for x in probs]
         if dynamic:
             notes.append(f"{p.name}: uses FIG dynamically, so it carries every figure")
@@ -256,7 +278,21 @@ def self_test() -> int:
         run_dir(run, True)
         ok("prose apostrophes outside a script do not swallow a read",
            '"hours": 6' in (run / "slides/slide-08.html").read_text())
-        for k in ("06", "07", "08"):
+        # THE REPLAY of no. 91 (2026-12-01): an emptiness guard reads no value, an alias is read by name
+        (run / "slides/slide-09.html").write_text(slide(
+            "if (Object.keys(window.FIG).length !== 0) throw new Error('x ' + Object.keys(window.FIG).join(','));"))
+        _, _, notes = run_dir(run, True)
+        ok("an emptiness guard on FIG is not a dynamic use",
+           not any("slide-09" in n for n in notes) and "window.FIG = {};" in (run / "slides/slide-09.html").read_text(), str(notes))
+        (run / "slides/slide-10.html").write_text(slide("const F0 = window.FIG, H = F0.hours; draw(F0.months);"))
+        _, _, notes = run_dir(run, True)
+        s10 = (run / "slides/slide-10.html").read_text()
+        ok("an alias of FIG is read by name, not called dynamic",
+           not any("slide-10" in n for n in notes) and '"hours": 6' in s10 and '"months": 12' in s10 and "visits" not in s10, s10)
+        (run / "slides/slide-11.html").write_text(slide("const F = window.FIG; Object.values(F).forEach(draw);"))
+        _, _, notes = run_dir(run, True)
+        ok("an alias used whole is still dynamic", any("slide-11" in n for n in notes), str(notes))
+        for k in ("06", "07", "08", "09", "10", "11"):
             (run / f"slides/slide-{k}.html").unlink()
 
         # a slide with no FIG at all is never touched

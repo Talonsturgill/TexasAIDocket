@@ -22389,6 +22389,155 @@
   ]
  },
  {
+  "title": "Rice engineers build a stretchable skin sensor that sorts touch, bending and heat in hardware before an AI model names the object",
+  "summary": "Rice University reported on November 30th, 2026 that its engineers and a team at Sungkyunkwan University in South Korea built a flexible electronic sensor. It tells stretching, bending and temperature apart in the hardware itself. Ultrathin silicon elements are laid in different directions so some respond to strain and others to heat. A second layer separates stretching from bending. Paired with a wireless link and a deep learning model, it identified eight objects and stimuli, among them a finger, a sponge, a pen and heated and unheated metal plates. With all three sensing channels the model was right more than 95% of the time, against approximately 72% for a model given one mixed signal. It told heated from unheated plates in 98 out of 100 measurements and still worked after 50,000 cycles of mechanical loading. The work appears in Science Advances. The release says more work is needed and names no robot or device built with it.",
+  "topic": "research-and-science",
+  "decider": {
+   "name": "Rice University",
+   "type": "company"
+  },
+  "geography": {
+   "statewide": false,
+   "counties": [
+    "Harris"
+   ],
+   "on_ercot": true
+  },
+  "status": "decided",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-11-30",
+    "kind": "filed",
+    "note": "Rice University reports the findings"
+   }
+  ],
+  "public_access": {
+   "room": "contact_only",
+   "how": "The findings are described on Rice University's news page. A research result is not a public proceeding and has no window for comment.",
+   "url": "https://news.rice.edu/news/2026/rice-researchers-develop-artificial-skin-can-distinguish-movement-and-temperature",
+   "closes": null
+  },
+  "claims": [
+   {
+    "text": "Rice University and Sungkyunkwan University researchers built a flexible electronic sensor meant to give machines a more humanlike sense of touch.",
+    "verbatim_quote": "researchers at Rice University and Sungkyunkwan University in South Korea have developed a flexible electronic sensor that takes an important step toward giving machines a more humanlike sense of touch.",
+    "source_url": "https://news.rice.edu/news/2026/rice-researchers-develop-artificial-skin-can-distinguish-movement-and-temperature",
+    "source_title": "Rice News, Rice researchers develop artificial skin that can distinguish movement and temperature",
+    "source_type": "primary_official",
+    "fetched": "2026-11-30",
+    "id": "tx-2026-0266-c1"
+   },
+   {
+    "text": "The research is published in Science Advances.",
+    "verbatim_quote": "The research, published in Science Advances , could help advance electronic skin, soft robotics, wearable health monitors, rehabilitation tools and other technologies that depend on accurately interpreting physical interactions.",
+    "source_url": "https://news.rice.edu/news/2026/rice-researchers-develop-artificial-skin-can-distinguish-movement-and-temperature",
+    "source_title": "Rice News, Rice researchers develop artificial skin that can distinguish movement and temperature",
+    "source_type": "primary_official",
+    "fetched": "2026-11-30",
+    "id": "tx-2026-0266-c2"
+   },
+   {
+    "text": "Raudel Avila of Rice's mechanical engineering faculty is a corresponding author.",
+    "verbatim_quote": "Raudel Avila , assistant professor of mechanical engineering at Rice and a corresponding author of the study.",
+    "source_url": "https://news.rice.edu/news/2026/rice-researchers-develop-artificial-skin-can-distinguish-movement-and-temperature",
+    "source_title": "Rice News, Rice researchers develop artificial skin that can distinguish movement and temperature",
+    "source_type": "primary_official",
+    "fetched": "2026-11-30",
+    "id": "tx-2026-0266-c3"
+   },
+   {
+    "text": "The design separates the signals in the hardware before an AI system reads them.",
+    "verbatim_quote": "Our approach is to separate those signals in the hardware itself, before the information ever reaches an artificial intelligence system.",
+    "source_url": "https://news.rice.edu/news/2026/rice-researchers-develop-artificial-skin-can-distinguish-movement-and-temperature",
+    "source_title": "Rice News, Rice researchers develop artificial skin that can distinguish movement and temperature",
+    "source_type": "primary_official",
+    "fetched": "2026-11-30",
+    "id": "tx-2026-0266-c4"
+   },
+   {
+    "text": "Sensing elements laid in different directions respond either to stretching and bending or to temperature.",
+    "verbatim_quote": "the researchers strategically positioned the microscopic sensing elements in different directions, making some of the elements more sensitive to stretching and bending and others more responsive to temperature changes.",
+    "source_url": "https://news.rice.edu/news/2026/rice-researchers-develop-artificial-skin-can-distinguish-movement-and-temperature",
+    "source_title": "Rice News, Rice researchers develop artificial skin that can distinguish movement and temperature",
+    "source_type": "primary_official",
+    "fetched": "2026-11-30",
+    "id": "tx-2026-0266-c5"
+   },
+   {
+    "text": "Two stacked layers of sensing elements tell stretching apart from bending.",
+    "verbatim_quote": "They also placed sensing elements in two layers, one above the other, allowing the device to tell the difference between stretching and bending.",
+    "source_url": "https://news.rice.edu/news/2026/rice-researchers-develop-artificial-skin-can-distinguish-movement-and-temperature",
+    "source_title": "Rice News, Rice researchers develop artificial skin that can distinguish movement and temperature",
+    "source_type": "primary_official",
+    "fetched": "2026-11-30",
+    "id": "tx-2026-0266-c6"
+   },
+   {
+    "text": "The sensor still worked after 50,000 cycles of mechanical loading.",
+    "verbatim_quote": "Notably, tests showed that the sensor remained functional after 50,000 cycles of mechanical loading, demonstrating its potential for applications requiring repeated movement.",
+    "source_url": "https://news.rice.edu/news/2026/rice-researchers-develop-artificial-skin-can-distinguish-movement-and-temperature",
+    "source_title": "Rice News, Rice researchers develop artificial skin that can distinguish movement and temperature",
+    "source_type": "primary_official",
+    "fetched": "2026-11-30",
+    "id": "tx-2026-0266-c7"
+   },
+   {
+    "text": "The sensor was paired with a wireless link and a deep learning model.",
+    "verbatim_quote": "the researchers combined their sensor with a wireless communication system and a deep learning model.",
+    "source_url": "https://news.rice.edu/news/2026/rice-researchers-develop-artificial-skin-can-distinguish-movement-and-temperature",
+    "source_title": "Rice News, Rice researchers develop artificial skin that can distinguish movement and temperature",
+    "source_type": "primary_official",
+    "fetched": "2026-11-30",
+    "id": "tx-2026-0266-c8"
+   },
+   {
+    "text": "The team tested eight objects and stimuli, among them a finger, a sponge, a pen and heated and unheated metal plates.",
+    "verbatim_quote": "They tested the technology using eight different objects and stimuli, including a finger, sponge, eraser, pen, earbud, nail clipper and heated and unheated metal plates.",
+    "source_url": "https://news.rice.edu/news/2026/rice-researchers-develop-artificial-skin-can-distinguish-movement-and-temperature",
+    "source_title": "Rice News, Rice researchers develop artificial skin that can distinguish movement and temperature",
+    "source_type": "primary_official",
+    "fetched": "2026-11-30",
+    "id": "tx-2026-0266-c9"
+   },
+   {
+    "text": "With all three sensing channels the system classified the objects correctly more than 95% of the time.",
+    "verbatim_quote": "Using information from all three sensing channels, the system correctly classified the objects with more than 95% accuracy.",
+    "source_url": "https://news.rice.edu/news/2026/rice-researchers-develop-artificial-skin-can-distinguish-movement-and-temperature",
+    "source_title": "Rice News, Rice researchers develop artificial skin that can distinguish movement and temperature",
+    "source_type": "primary_official",
+    "fetched": "2026-11-30",
+    "id": "tx-2026-0266-c10"
+   },
+   {
+    "text": "A model given one mixed signal reached approximately 72% accuracy.",
+    "verbatim_quote": "By comparison, a model using only a single mixed sensing signal achieved approximately 72% accuracy.",
+    "source_url": "https://news.rice.edu/news/2026/rice-researchers-develop-artificial-skin-can-distinguish-movement-and-temperature",
+    "source_title": "Rice News, Rice researchers develop artificial skin that can distinguish movement and temperature",
+    "source_type": "primary_official",
+    "fetched": "2026-11-30",
+    "id": "tx-2026-0266-c11"
+   },
+   {
+    "text": "The system told heated from unheated plates in 98 out of 100 measurements.",
+    "verbatim_quote": "In a separate experiment, the system correctly distinguished heated and unheated plates in 98 out of 100 measurements.",
+    "source_url": "https://news.rice.edu/news/2026/rice-researchers-develop-artificial-skin-can-distinguish-movement-and-temperature",
+    "source_title": "Rice News, Rice researchers develop artificial skin that can distinguish movement and temperature",
+    "source_type": "primary_official",
+    "fetched": "2026-11-30",
+    "id": "tx-2026-0266-c12"
+   }
+  ],
+  "history": [
+   {
+    "date": "2026-11-30",
+    "note": "Admitted on the university's own account. The paper itself was not read, so every figure here is the release's."
+   }
+  ],
+  "id": "tx-2026-0266",
+  "last_verified": "2026-11-30"
+ },
+ {
   "title": "Riot Platforms leases its entire Corsicana data center campus to a Frontier AI lab for 15 years",
   "summary": "Riot Platforms announced on November 4th, 2026 that it signed a 15-year powered land lease with a Frontier AI lab for its whole Corsicana campus. Riot says the lease covers 910 MW of critical IT capacity on a 332-acre parcel. The company puts the total contract value at approximately $28 billion. Riot delivers the land and the power infrastructure under the lease. State construction records list the Corsicana data center build in Navarro County.",
   "topic": "data-centers",
@@ -22433,7 +22582,7 @@
     "source_title": "Riot Platforms, Riot Platforms Reports Third Quarter 2026 Financial Results and Strategic Highlights",
     "source_type": "primary_corporate",
     "fetched": "2026-12-01",
-    "id": "tx-2026-0266-c1"
+    "id": "tx-2026-0313-c1"
    },
    {
     "text": "Riot puts the lease at approximately $28 billion in total contract value.",
@@ -22442,7 +22591,7 @@
     "source_title": "Riot Platforms, Riot Platforms Reports Third Quarter 2026 Financial Results and Strategic Highlights",
     "source_type": "primary_corporate",
     "fetched": "2026-12-01",
-    "id": "tx-2026-0266-c2"
+    "id": "tx-2026-0313-c2"
    },
    {
     "text": "The lease covers a 332-acre parcel.",
@@ -22451,7 +22600,7 @@
     "source_title": "Riot Platforms, Riot Platforms Reports Third Quarter 2026 Financial Results and Strategic Highlights",
     "source_type": "primary_corporate",
     "fetched": "2026-12-01",
-    "id": "tx-2026-0266-c3"
+    "id": "tx-2026-0313-c3"
    },
    {
     "text": "Riot delivers the land and the power infrastructure under the lease.",
@@ -22460,7 +22609,7 @@
     "source_title": "Riot Platforms, Riot Platforms Reports Third Quarter 2026 Financial Results and Strategic Highlights",
     "source_type": "primary_corporate",
     "fetched": "2026-12-01",
-    "id": "tx-2026-0266-c4"
+    "id": "tx-2026-0313-c4"
    },
    {
     "text": "TDLR lists the Riot Platforms Corsicana Data Center project as a new two-story data center build.",
@@ -22469,7 +22618,7 @@
     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026020144 Project Ditto",
     "source_type": "primary_official",
     "fetched": "2026-12-01",
-    "id": "tx-2026-0266-c5"
+    "id": "tx-2026-0313-c5"
    },
    {
     "text": "TDLR lists the project's location county as Navarro.",
@@ -22478,7 +22627,7 @@
     "source_title": "Texas Department of Licensing and Regulation, TABS project TABS2026020144 Project Ditto",
     "source_type": "primary_official",
     "fetched": "2026-12-01",
-    "id": "tx-2026-0266-c6"
+    "id": "tx-2026-0313-c6"
    }
   ],
   "history": [
@@ -22487,7 +22636,7 @@
     "note": "Admitted from Riot Platforms' third quarter results and the state construction registration for the Corsicana campus."
    }
   ],
-  "id": "tx-2026-0266",
+  "id": "tx-2026-0313",
   "last_verified": "2026-12-01"
  },
  {

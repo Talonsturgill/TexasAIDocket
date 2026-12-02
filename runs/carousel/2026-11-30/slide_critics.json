@@ -1,0 +1,472 @@
+[
+ {
+  "slide": 9,
+  "score": 6.3,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 7,
+   "composed": 6,
+   "crafted": 5,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Build the room the brief promised. Right now the top half of the frame is a defocused purple-to-orange smear with horizontal streak banding, and the bench reads as streaky orange paint, not wood. Put in TXT.interior with a real window frame and mullions onto a bright v2wonder Houston sky behind the bench, plus a few out-of-focus steel lab instruments (an aluminium probe stand, a steel rule). Give the bench real wood grain and a warm albedo so the type sits over a window wall, not a blur. That turns a sensor-on-any-bench picture into this lab, still on the bench, for this close.",
+   "Push the camera in and down to eye height at the bench edge so the patch and its three clips fill at least a third of the frame. Today the patch and clips cover about a fifth, the dossier asks for a third, and the empty middle band from y 850 to 1150 is dead. Remodel the three alligator clips. They are box primitives with no teeth, no spring coil and no pivot, and dark-blue hook artifacts poke out at each jaw mouth. Bite each jaw visibly onto a gold contact pad on the film edge with a soft contact shadow, and bevel and knurl the grips."
+  ],
+  "verdict": "rework",
+  "render_sha256": "e9d05e4d208811571877e345a2f7f8c8d23cfb97a52219cc6a6062520ea1c200",
+  "round": 1
+ },
+ {
+  "slide": 1,
+  "score": 5.8,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 4,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Rebuild the finger so it stops reading as a primitive. Right now it is a capped peach cylinder with a hard-edged glassy wedge sliced into it for a nail, a straight seam line along its length, and machine-regular diagonal grooves on the underside that read as a corrugated hose, not a fingerprint. Taper the distal phalanx and flatten the pad. Seat the nail plate in a soft cuticle and lateral folds with a rounded free edge, not a cut facet. Replace the parallel striping with whorled ridge displacement only on the pad's contact face. Add subsurface warmth and a soft crease at the DIP joint, then frame the pad so ridges and nail are both legible at 432 px. This is also where the missing detail is (layout gate 0.21 against 0.25).",
+   "Make the press physical. The tip currently hovers over or clips into a rigid flat slab with no dimple and only a faint ring. Deform the elastomer into a visible well around the pad with a raised rim, and bend both planes of iridescent serpentines down into that well so they visibly arc under the pad, with the second plane parallaxed below the first. Add a contact-hardened violet occlusion where pad meets skin and under the patch edge on the sweep. Give the patch a thin translucent top layer with a refracted edge so it reads as soft skin, not a pink tile, and turn the leads into gold contacts rather than orange-ringed blue buttons."
+  ],
+  "verdict": "rework",
+  "render_sha256": "d310162ba99478f17c4ebed12d41980489b4d05616a0bedeac703ad81c36bf0c",
+  "round": 1
+ },
+ {
+  "slide": 3,
+  "score": 7.0,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 7,
+   "composed": 6,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Let the element field own the frame. Right now the patch covers about 55 to 60 percent and starts at a hard horizontal edge at y about 980 of 2700. The top 36 percent is a flat, textured navy band that reads as a type plate, not a sky or a room, and the brief asked for at least 70 percent. Run the elastomer up behind the kicker, headline and dek, so the type sits on a calm stretch of peach skin with a soft violet typeWash and no ribbons under it. Or drop the camera to a low three-quarter aerial so the field falls away under the type into the cobalt-to-peach sky2d gradient. Either way, remove the straight cut between the navy band and the patch.",
+   "Break the wallpaper tiling so the eye lands on one cell. At 432 px it is a uniform repeat of identical cells and every meander faces the same way, so it reads like a circuit pattern, not a story about directions. Scale one central cell up, about 1.5 times, nearest the camera. Rotate the ember meanders by 90 degrees from cell to cell so 'different directions' shows in the heat elements as well as the violet ribbons. Lower the key to a raking angle so the ribbons cast longer violet shadows onto the elastomer and get real height. Keep the three gold leads converging on the tab, because that part already works."
+  ],
+  "verdict": "rework",
+  "render_sha256": "46d378c7ac463e8582f2fed079dec722655cb052b9b6423f6c1d8886fdadc130",
+  "round": 1
+ },
+ {
+  "slide": 5,
+  "score": 6.8,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 5,
+   "crafted": 6,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "fixes": [
+   "Pull the camera down about 30 percent and tighten the ring. The eight items should be roughly twice their current size and sit close around the patch and radio board, so the felt shows only as narrow lanes between them. Bring the tray's far rim into the type band, or drop it, rather than leaving a wood stripe under the dek. Then make the fingertip the active test. Give it a knuckle and the start of a hand entering from the lower right corner, and have it pressing into the patch at the centre so its pad dimples the elastomer. As it stands it is a cut-off tube pointing at empty felt and running out through the footer and the bottom wood band. That turns a flat-lay of desk items into a test in progress, and it removes the 0.19 detail field.",
+   "Rebuild the two weakest props as the real objects. The nail clipper is two flat orange and violet strips and reads as a stapler or folded ruler. Model a chrome clipper with a curved lever arm, a rivet, the jaw lip and a nail file tongue. The sponge is a beveled box with orange blotches. Give it open cell pores with depth, displaced or normal mapped, and a darker scour layer of real thickness. Rake the honey key low across the felt so its fibre and each object's contact shadow carry detail. Hold the heated plate's ember glow as the only warm accent, and give the unheated plate brushed aluminium with a cool reflection rather than flat lilac stripes."
+  ],
+  "verdict": "rework",
+  "render_sha256": "902de2e7cdfee1c016c92c7e15767f54622f816c75cf464863e90746a39022b1",
+  "round": 1
+ },
+ {
+  "slide": 6,
+  "score": 7.6,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Make the racks read as machined objects rather than a straight-on isotype chart. Drop the key to a low raking angle from upper left so each seat's chamfer and the rack lip catch a hard highlight and throw a short violet shadow. Run visible tool marks across the lip. Give the proud chips real height: lift them clearly off their seats, give them longer shadows that land on the anodised face, and knock two or three half out of their pockets. The left rack should read at 432 px as chips that failed to seat, not as tiles drawn at an angle.",
+   "Tie the inputs into the count so the picture belongs to this sensor and no other accuracy story. Carry the slate cord and the three gold strands across the rack face as thin inlaid traces that branch to the rows, one muddy trace on the left and three clean gold ones on the right. Vary the chips slightly too, with small differences in the serpentine phase and the peach tone, so 200 identical sprites do not read as a stamped grid."
+  ],
+  "verdict": "rework",
+  "render_sha256": "9e81666f6d638dba81ad4a38f00e419b98b00efce599c2764b5a6f59cf10f6ee",
+  "round": 1
+ },
+ {
+  "slide": 7,
+  "score": 7.3,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Make the two misses read as two of the stack's own shims, and seat them. They render as large flat cobalt-violet plates with almost no shadow under them, so they look like small copies of the unheated plate floating on the sweep. Give them the same brushed steel albedo and rounded silver edge the stacked shims show. Tilt one so it rests on the other or leans against the stack foot, so they read as fallen from it. Ground both with a tight contact-hardening shadow (a dark violet line along each edge, softer falloff beyond).",
+   "Make the heated plate hot metal instead of an orange candy slab. Keep the ember accent but put it where heat lives: an aluminium top with an ember glow bleeding from the edges and underside, a faint warm heat-shimmer refraction above it, and an ember bounce on the sweep and the stack's near side. Pull the unheated plate forward so it shows clearly as a cool aluminium counterpart. At the moment it hides behind the heated plate and shares the strays' blue, which muddies who is who."
+  ],
+  "verdict": "rework",
+  "render_sha256": "bfcc5d2c4086e3d486044b08f9c9d5febf7e04945948a783517995a333db6c3f",
+  "round": 1
+ },
+ {
+  "slide": 2,
+  "score": 6.8,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 6,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Make each of the three causes readable at 432 px, and keep the accent to heat alone. Right now the bend rig is a straight pale strip hanging down the middle of a gantry with a blue tube on top. Wrap the strip over the top of the steel mandrel in a visible arc with both ends hanging, so it reads as bent. The hot plate top is a flat salmon pink and does not read as hot. Make it dusk ember #B4664F with an emissive glow, brightest at the centre and fading outward, plus a faint warm bloom on the strip lying on it. Re-material the pull jig and the mandrel gantry from amber clay blocks to machined steel and aluminium (CH.steelMat and CH.aluMat) with chamfers and a few screw heads, so the ember plate is the only warm accent and the rigs stop reading as rounded primitives.",
+   "Re-route the one cord so it stays clear of the type. It now crosses the dek ('rigs share', 'one moved') and runs straight through the texasaidocket.com site line. Bring the twist forward and drop the cord off the bench edge in the right third, beyond the right edge of the dek column, ending above the footer band or curling out of frame right. Give it a contact shadow on the bench face as it goes over the edge. Make it the brief's grey braid instead of a smooth lavender hose, so the twist where the three gold leads meet is the bright focal point of the lower third."
+  ],
+  "verdict": "rework",
+  "render_sha256": "7c28961a2859ddc2dcc076cba91fffebff5035bd1a162f57c28f1f797d4d2481",
+  "round": 1
+ },
+ {
+  "slide": 4,
+  "score": 7.2,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 6,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "fixes": [
+   "Make the two violet ribbon planes the only bright, sharp things in the stack. At 432 px a stranger counts three pink slabs with wavy lines on all three, because the serpentine shadows print on the top and bottom sheets as violet ghosts, and the lower plane hides behind the middle sheet. Push the elastomer toward clear and thin so it transmits rather than tints, cut the shadow opacity on the sheets to a faint violet tint, and drop the bottom ribbon plane's sheet lower and pull the camera rake up so the lower serpentines sit in open air below the middle sheet. Run the planes truly crosswise, as the code comment intends, so the eye reads two different layers rather than one pattern repeated.",
+   "Take out the four gold standoff posts and their washers, or remake them in clear elastomer or brushed steel. In this deck gold means a contact or a lead, and the posts turn the cutaway into a three tier PCB shelf, which reads as a rack rather than a skin pulled apart. Show the explosion with faint dashed alignment ticks or with the layers slightly offset in a staggered fan. Then let the stack and plate grow down and left into the dead purple quarter under the dek (design y 1000 to 1300, x 0 to 450), so the hero fills its half and no empty band is left at the foot."
+  ],
+  "verdict": "rework",
+  "render_sha256": "a59e6d679a6ccd1468f31553761c9a3721ab9bd5f8f6860754d8510031cfe718",
+  "round": 1
+ },
+ {
+  "slide": 8,
+  "score": 6.4,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 7,
+   "composed": 5,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "fixes": [
+   "Make the strip show that it was worked, not just that it was counted. Bend it under load: wrap the dimpled length over a machined steel mandrel or a second clamp-and-roller so the 50 blocks follow a curve and catch a raking honey key, which lets every cup and proud rib cast a shadow you can see at 432 px. As it stands it is a flat peach plate photographed from straight above, the cups read as a fine purple hatch, and nothing says wear or cycling. Also widen and raise the rib between blocks, and carry it across the three trace lanes, so the eye counts about 50 blocks. Right now the traces cut each block into four segments, so a stranger reads about 200 bars and the dek's 'blocks of 1,000' does not match what they see.",
+   "Clear the pegboard holes and the smudges out from under the type. A recessed hole sits right after 'THE WEAR', holes peek out between the headline's letterforms, and others sit behind '08 / 09', in the dek's third line and at the end of 'texasaidocket.com'. Pull the hole grid off every type zone or drop it altogether. Remove the dark violet blob washes behind 'c9', which leaves a dirty bruise on the peach elastomer, and behind the kicker and the counter. Move the counter off the strip's cut end beyond the clamp."
+  ],
+  "verdict": "rework",
+  "render_sha256": "2eb544825bd8c6ea279ed1b6562ef7dcad9619ce2488f7557417e28da0a860ac",
+  "round": 1
+ },
+ {
+  "slide": 3,
+  "score": 7.5,
+  "prior_fixes_landed": [
+   "partly",
+   "yes"
+  ],
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 6,
+   "crafted": 8,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "The element field still starts about 42 percent of the way down the frame (around y 1150 of 2700), so it covers roughly 55 to 60 percent of the frame, short of the brief's 70 percent. The top 40 percent is still a navy band holding the type. The hard horizontal cut is gone, replaced by a navy to violet to peach fade, which is why fix 1 only partly landed. Raise the whole relief, or lengthen the peach elastomer ground, so the top row of pads and serpentines sits just under the dek at about y 900. Make the field behind the headline and dek one continuous stretch of smooth peach skin with no ribbons, under a soft violet typeWash, so the type sits on the patch itself and not on a band above it.",
+   "The rework added a new fault at the bottom. Two flat, saturated navy rectangles with rounded inner corners flank the lead tab, and the footer is printed on them. At 432 px they read as two blank plates carrying type, not as the bench or the patch edge, and they take about 15 percent of the frame. Either run the peach elastomer to the bottom edge, with the three leads leaving through it under a light footWash, or make the blue a real surface such as an anodised aluminium bench with grain and a sheen gradient. In that case give the elastomer a visible thickness at its cut edge and have it cast a soft violet shadow onto that surface."
+  ],
+  "verdict": "rework",
+  "render_sha256": "a04503830fae8ad1bc07730e4ea38ab9eed603ba396ed3e99121c9b485925457",
+  "round": 2
+ },
+ {
+  "slide": 1,
+  "score": 6.0,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 5,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "prior_fixes_landed": [
+   "partly",
+   "partly"
+  ],
+  "fixes": [
+   "Finish the fingertip, because it still reads as a smooth orange sausage. The tip now tapers, but the pad has no fingerprint ridges at all, at 432 px or at 100 percent. The nail is a glassy dome with a straight cut free edge and a white sliced facet where it meets the pad, and there is no cuticle or lateral fold. Add whorled ridge displacement on the visible underside of the pad, strong enough to catch the raking honey key as fine light and dark lines. Seat the nail in a soft proximal fold with lateral folds, and give it a rounded, slightly translucent free edge that overhangs the pad, not a cut plane. Add a soft DIP crease and subsurface warmth so the skin stops reading as orange plastic. This is also where the layout gate's missing detail is (0.18 against the 0.25 floor). The ridges and nail edge sit exactly where the eye lands.",
+   "Make the press and the patch physical. There is now a faint ring in the elastomer around the pad, but no raised rim and no visible well. The serpentines are one flat plane of wavy blue lines that don't arc down under the pad, and there is no second parallaxed plane. Sink the elastomer into a dimple with a lit rim, bend both ribbon planes down into it so the lower plane sits visibly offset beneath the upper one, and darken a violet contact occlusion where the pad meets the skin and under the patch edge on the sweep. The leads are still orange-ringed violet buttons. Make them gold contact pads with gold traces running into the serpentines (CH.goldMat). Remove or resolve the brown slab behind the patch at the left edge, which reads as an unexplained block."
+  ],
+  "verdict": "rework",
+  "render_sha256": "fed0306ba4aefa94c77ac73a9879368a7e12924e40500495120594c7763d701a",
+  "round": 2
+ },
+ {
+  "slide": 6,
+  "score": 8.1,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 9,
+   "composed": 8,
+   "crafted": 8,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "prior_fixes_landed": [
+   "yes",
+   "partly"
+  ],
+  "fixes": [
+   "The ribbed tool marks on the anodised face are cut so fine and regular that at 432 px they shimmer into a moire of horizontal stripes behind the chips. Open the pitch to roughly three times as wide and lower its relief, or run it only along the rack lips, so the face reads as anodised metal and not corrugated card.",
+   "The violet field around the racks is a flat stipple with only a short drop shadow. Give the racks a bench to sit on: a soft violet contact shadow that is darker right under each rack's lower and right edges, and a faint honey warmth across the field toward the top where the cord and strands enter. Then the two plates rest on a surface rather than hanging over a background."
+  ],
+  "verdict": "ship",
+  "render_sha256": "72d3147ad22accdbb0d8adc815aa0eb51d6d35b380f3e452d4d00e53d770a0ed",
+  "round": 2
+ },
+ {
+  "slide": 2,
+  "score": 7.5,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "prior_fixes_landed": [
+   "partly",
+   "partly"
+  ],
+  "fixes": [
+   "Make the hot plate read as hot: an emissive ember top with a radial falloff brightest under the strip, a thin heat-shimmer bloom on the strip, a faint warm spill on the housing's top edge, and cool the mandrel's salmon end cap to brushed steel with a chamfered rim so the ember top is the only warm accent.",
+   "Finish the materials and fill the dead wall: jig and gantry as machined steel and aluminium (lower tint, higher metalness, anisotropic brushing, chamfer highlights), the dropping cord a grey braid with a contact shadow at the bench lip, and push the camera in about 10 percent so the rigs and gold twist own more of the frame, leaving the headline its quiet top right."
+  ],
+  "verdict": "rework",
+  "render_sha256": "ef04124c81e4aa174fb5237625ca135959fef9699b5fe2f5b8ac5153b93e17b0",
+  "round": 2
+ },
+ {
+  "slide": 7,
+  "score": 7.7,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "prior_fixes_landed": [
+   "partly",
+   "partly"
+  ],
+  "fixes": [
+   "Finish the two misses: the stack's exact steel material and edge profile, one corner of the top stray lifted onto the lower one so light falls under it, a contact-hardening violet shadow along each edge, and remove the small raised tab artifact on the front stray's near edge (full size x about 1300 to 1380, y about 2400).",
+   "Make the heated plate read as hot at 432 px: bring it forward or turn its glowing edge to the camera, let ember bleed into its top near the edges, add a faint heat shimmer, strengthen the ember bounce on the stack's near face, shorten the legs to low feet so the plates read as lab plates not stools, and stop cropping the unheated plate at the left edge."
+  ],
+  "verdict": "rework",
+  "render_sha256": "6339ec345101bca47e2c3912c00a964b24b000d58b4e02387ebaddd279082a75",
+  "round": 2
+ },
+ {
+  "slide": 9,
+  "score": 7.0,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "prior_fixes_landed": [
+   "partly",
+   "partly"
+  ],
+  "fixes": [
+   "Open the window for real: cut a mullioned window (two or three panes, thin aluminium frames) into the back wall onto the v2wonder sky with a cobalt zenith and bright peach horizon, and one or two soft out-of-focus steel lab instruments on the sill line.",
+   "Give the bench a real surface: warm maple or butcher-block albedo with visible grain and plank seams running toward the camera, violet only in the shadows. Seat the clip assemblies so each jaw closes on its gold pad with a tight contact shadow where it touches the bench."
+  ],
+  "verdict": "rework",
+  "render_sha256": "3897fa19d993167f4e1fd0bdc94d27f4da3f56ffe921d1ab0770a9d8b7ba4496",
+  "round": 2
+ },
+ {
+  "slide": 8,
+  "score": 7.0,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 7
+  },
+  "prior_fixes_landed": [
+   "partly",
+   "yes"
+  ],
+  "fixes": [
+   "Make the load visible in plan: pinch the strip's width where it crosses each rod and fan the dimple rows wider in that band, crest blocks lit and trough blocks in violet shade, slight burnish where it rides the rods, and the clamp's jaw biting and denting the strip's end.",
+   "Make the blocks add up to 50 at feed size: raise a continuous rib or smooth land where each trace crosses a block so each row reads as one unbroken bar the traces ride over, and optionally step every tenth gutter wider so the eye counts 5 groups of 10."
+  ],
+  "verdict": "rework",
+  "render_sha256": "a5da04867a4ef8ee890c6931e8923134beed4274eef3d05ed2907fed9df534a7",
+  "round": 2
+ },
+ {
+  "slide": 5,
+  "score": 6.9,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 6,
+   "crafted": 5,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "prior_fixes_landed": [
+   "partly",
+   "partly"
+  ],
+  "fixes": [
+   "The fingertip is still the frame's weakest and now largest thing, a smooth tapered tube with ring grooves widening into a forearm, no knuckle, no hand, no pad, and no press. Remodel it as a real index finger with the hand entering from the corner, the pad visibly dimpling the elastomer with a contact shadow and the serpentines distorting under it.",
+   "The clipper is still three flat lilac slabs (needs a curved chrome lever and jaw lip), the sponge is still a bevelled box with printed specks (needs displaced open pores and a scour pad of real thickness). Gather the eight closer around the patch and radio board, and give each object a tight contact shadow where it meets the felt."
+  ],
+  "verdict": "rework",
+  "render_sha256": "9c6d86e6d8f13e9e7634864e6a8c10bdf50eea1814989c363189a2e9dda6e37e",
+  "round": 2
+ },
+ {
+  "slide": 4,
+  "score": 7.6,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 7,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "prior_fixes_landed": [
+   "partly",
+   "yes"
+  ],
+  "fixes": [
+   "The elastomer still is not clear. The top sheet is a near-opaque flat magenta slab, the brightest, most saturated thing in the frame. Make every sheet thin, warm, clear peach with high transmission and a soft edge highlight, about 30 to 40 percent tint, so the violet ribbons are the only vivid, sharp things. At 432 px the eye still finds three wavy tiers. Seat each of the two ribbon planes on its own sheet with a faint violet contact shadow, stagger the exploded sheets further apart and offset right so the lower plane sits in open air. A stranger should count exactly two ribbon planes. Keep the crosswise change of direction.",
+   "Fill the dead purple band at the upper right (design x 560 to 1080, y 100 to 470): raise the stack and tilt the rake so the top sheet's far corner reaches into it, or carry the honey key there as a soft glow. Render the contact pads in true gold (CH.goldMat) instead of the orange rim, which reads as the dusk ember heat accent at feed size."
+  ],
+  "verdict": "rework",
+  "render_sha256": "c5c05bd5cf3b9225540cbba6626579d99b7c29a0872591468b59e60d3c172405",
+  "round": 2
+ },
+ {
+  "slide": 2,
+  "score": 7.8,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "prior_fixes_landed": [
+   "partly",
+   "partly"
+  ],
+  "fixes": [
+   "Make the hot plate read as hot rather than orange: dusk ember at the rim rising to an emissive hot core under the strip with a smooth radial falloff, a faint heat bloom on the strip, and close the visible break in the middle of that strip.",
+   "Take the warm cast off the instruments so the ember top is the only warm object: cool brushed steel and aluminium with lower albedo tint and higher metalness, reflecting the violet room and teal bench."
+  ],
+  "verdict": "rework",
+  "render_sha256": "77cad3726fea7eb3b360298a55097d343fca8c8c69c4b71f4a064e37879d12f6",
+  "round": 3
+ },
+ {
+  "slide": 5,
+  "score": 7.4,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "prior_fixes_landed": [
+   "partly",
+   "partly"
+  ],
+  "fixes": [
+   "Make the finger the active test: the fingertip on the patch from the lower right with a dimple and bent serpentines and a contact shadow, and scale the patch and board up about 1.5 times so the centre of the ring shows the test.",
+   "Finish the clipper as a real object (curved chrome lever, jaw lip, blade gap), and take the eraser's sleeve off flat cobalt so pen, clipper and eraser stop sharing one blue."
+  ],
+  "verdict": "rework",
+  "render_sha256": "1d7f5cfd18a085f4453b01cdaafd67d3c7fa8133afab341e302d8b2a504155c4",
+  "round": 3
+ },
+ {
+  "slide": 7,
+  "score": 7.8,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 9,
+   "honest": 8
+  },
+  "prior_fixes_landed": [
+   "partly",
+   "partly"
+  ],
+  "fixes": [
+   "Give the two strays the stack's exact warm silver steel, lift one corner of the back stray onto the front one, and add a contact-hardening shadow along each outer edge.",
+   "Make the heated plate hot metal: an emissive gradient band brightest at the steel top, darker toward the feet, a little bloom, and keep the heat shimmer only above the heated plate."
+  ],
+  "verdict": "rework",
+  "render_sha256": "cccdbf30c8fc6280287b0b2c70f7086578c59bdb926589346739522906b4d7dc",
+  "round": 3
+ },
+ {
+  "slide": 8,
+  "score": 7.4,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "prior_fixes_landed": [
+   "partly",
+   "partly"
+  ],
+  "fixes": [
+   "Make the wear legible at feed size: a polished, flattened stripe of 4 to 6 bars where the strip rides the rods, double the crest and trough contrast, rods about 1.5 times larger.",
+   "Let the clamp show the bite: a dark violet groove at the jaw's lip with a squeezed bead of elastomer and a scuff on the jaw, traces unbroken through it."
+  ],
+  "verdict": "rework",
+  "render_sha256": "b389c3adfacf585bb3c67dd9a18bffde0d42aab45bdfda1ca1d48b7990bb1a84",
+  "round": 3
+ }
+]

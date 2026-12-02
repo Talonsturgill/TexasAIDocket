@@ -1,0 +1,74 @@
+{
+ "lens": "integrity",
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.5,
+   "why": "Most frames are strong at full size. S6 is the best frame in the deck. I counted 28 proud chips in the left rack, which matches figures.json single_wrong_per100, and 5 frosted seats on the right, which matches acc_all_wrong_ceiling. Both racks are 10 by 10 and cast real shadows. S1 is bold, with two crossing serpentine planes inside a lit peach elastomer, but the lower tweezer tine is blown to a flat white slab and the glow under the rim clips to white. art_preflight's own review notes both. S7's shim stack has measured height, contact shadows and the ember heated plate. On S9 the window repair did not land. Behind the type is an even cobalt plane with a blurred jar, the clip handles are faceted blocks and the patch reads as a tinted pink slab rather than clear elastomer. S4 is closer to a diagram than a picture: three flat transparent planes over a blue slab, with the dek squeezed into a narrow 13-line column on the left. S5's eight objects are small in the frame and its hook is set small at the top."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 8.0,
+   "why": "One spine runs through the contact sheet: the cobalt-to-peach v2 wonder palette, one serif for hooks and one mono for kickers, counters and the site line, and the ember accent used only for heat (the hot plate on S2, the meanders on S3, the heated plate on S5 and S7). The patch motif changes state as the storyboard declares, from held up (1) to the element field (3), the section (4), the strip (8) and clipped on the bench (9). S4 is the deck's dark low point and is the declared value cut. The story runs in order."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 8.0,
+   "why": "I checked every printed numeral against claims.json and figures.json: 95% and 72% (c12, c13), 98 and 100 (c14), 2 (plates_wrong, computed), 50,000 (c9), and eight, three and two in words. Every claim quote appears verbatim in the fetched release text at out/2026-11-30/tmp/src/...50fcd04d.txt, including the Houston address behind the S1 kicker (c17, line 108). Hedges are kept: 'More than 95%' and 'approximately 72%'. The one source fetched is the university's own release. The Science Advances paper exists and was refused (403), so every figure rests on the release and none on the filing-equivalent. That is the 7-to-8 descriptor. Three drawings go a little past the text. S3 and S9 draw exactly three gold leads, tied to c12's 'three sensing channels', but the release never says the channels leave as three leads. S8 bends the strip over a steel mandrel, while c9 says only 'mechanical loading'. S6 seats exactly 72 chips for an approximate 72, though the dek says 'approximately'. S3 cites c12 but its copy never uses it. None of these changes what a reader believes about a printed fact."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 6.0,
+   "why": "What happened, who did it and where are clear: Rice and Sungkyunkwan, a Houston lab per the S1 kicker, Science Advances on S9. There is no decision, no body, no deadline and nothing a Texan can do. This is a research release, and the stake is Rice's own 'could help robots, prosthetics and wearables' (S9, c16). The caption's closing question stands in for a next step. Docket item tx-2026-0266 is tagged Harris County, but no slide carries that tie."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "The cover hook earns the swipe. S2 pays at once with the problem ('One reading, three possible causes'), and S3 and S4 turn it ('The first trick', 'The second trick'). S5 to S8 then run as four results in a row. S8 (50,000 cycles) could move without loss. The close on S9 is soft and honest ('Still on the bench') rather than a landing."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Clean and on house rules. I found no colons, semicolons, dashes, banned words or first person in the slides, caption or first comment. The register is a careful science explainer more than a Texan voice. Houston appears once, as a kicker, and the caption's 'A Rice team sorts signals in hardware.' is a flat opener."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 8.0,
+   "why": "art_preflight's distinct_from_recent lists recent decks of a creek, a watershed, racks and reams, a turboshaft, glass lungs and drone aerials. Nothing like a sensor macro, a seat rack, a shim stack or a dimpled strip appears among them. The wonder tone last ran November 24th. The S6 rack partly echoes the 'racks' of Nov 27, which is one familiar move."
+  }
+ ],
+ "weighted_score": 7.42,
+ "hard_fails": [],
+ "ship": true,
+ "one_sentence_fix": "Lead with the Texas stake the record can actually name, a Houston lab's result and who funds or uses it next, and stop drawing structure the release never describes, such as the three leads on S3 and S9 and the mandrel bend on S8, unless the paper is fetched and says so.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 9,
+   "problem": "The window behind the type is still a flat cobalt plane with a blurred jar. The clip handles are faceted blocks, and the patch reads as an opaque pink slab, so the close has no world and no clear elastomer.",
+   "fix": "Render a real v2wonder sky in the window, a cobalt-to-peach gradient with a bright horizon just above the bench line, and give the patch a transmissive clear-elastomer material with the serpentines showing through."
+  },
+  {
+   "slide": 4,
+   "problem": "Three flat transparent planes over a blue slab read as a diagram, not a modelled section. The dek is crammed into a 13-line column.",
+   "fix": "Give each elastomer layer real thickness and a rim-lit edge, drop the camera so the exploded stack fills the right two thirds and bleeds off the bottom, and widen the dek column by moving it under the hook."
+  },
+  {
+   "slide": 1,
+   "problem": "The lower tweezer tine clips to a flat white slab and the glow under the patch rim blows out, so the cover's focal grip loses its steel and gold.",
+   "fix": "Pull the back key down until the tine and the rim glow sit below clipping, and restore the gold albedo on the contact pads."
+  },
+  {
+   "slide": 5,
+   "problem": "The eight objects sit small on the felt, and the hook is set small at the top, so the frame has no dominant subject at feed size.",
+   "fix": "Push the camera in so the ring of objects bleeds off the right and bottom edges and fills at least 60 percent of the frame, with the heated plate largest in the foreground."
+  }
+ ],
+ "notes_for_panel": "I could not find the render QA report. I tried out/2026-11-30/render/qa_report.json, qa.json, report.json and qa_report.md, and out/2026-11-30/final/report.pdf, and none exists. I could not list final/ to find the real filenames, so I read the contact sheet and the full renders of slides 1, 4, 6, 7, 8 and 9. The 'machine QA failure' hard fail is therefore unverified by me, not cleared. Internal inconsistency: storyboard.md says 'The fact check carried 16 claims', but claims.json holds 17. This is not published. Files read: /home/user/TexasAIDocket/out/2026-11-30/claims.json, copy.json, figures.json, caption.txt, first_comment.txt, storyboard.md, art_preflight.json, final/contact_sheet.png, and /home/user/TexasAIDocket/out/2026-11-30/tmp/src/rice-researchers-develop-artificial-skin-can-distinguish-mov_50fcd04d.txt."
+}

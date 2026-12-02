@@ -1,0 +1,247 @@
+<!doctype html>
+<!-- 2026-11-30, frame 3 of 9, DIRECTION (c6 c12). BESPOKE, LOOK V2 wonder. A TXBENCH material relief in plan under the
+     chassis key: the skin patch seen straight down as a stretchable mesh. Gold island pads stand on a lattice; violet
+     silicon serpentines run east to west between some and north to south between others; compact ember meanders, the
+     temperature elements and the only accent on the frame, sit in alternate cells on short gold traces. The clear peach
+     elastomer bleeds off left and right and narrows into a tail at the bottom, and exactly FIG.channels gold leads run
+     down that tail and off the frame. Above the patch's rounded top edge lies the cobalt bench that carries the type.
+     No lead is labelled, no channel is mapped to an element, nothing legible is drawn. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:128px; width:920px; text-align:left">Silicon elements pointed in different directions</h1>
+<p class="dek" data-follow="22" style="left:80px; width:920px; font-size:30px">The team pointed tiny sensing elements in different directions. Some respond more to stretching and bending, others more to temperature.</p>
+<script>window.FIG = {"channels": 3};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txbench.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-11-30-skin-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script>
+window.renderReady = (async () => {
+  /* HONEST. The one count the art draws is the number of gold leads leaving the patch's tail, read from
+   * window.FIG.channels and checked twice below: once on the list of leads, once by walking a scanline across the tail
+   * and counting the gold runs it crosses. The lattice, the serpentines and the meanders are drawn to illustrate and
+   * stand for no figure, and no lead is joined to one kind of element. */
+  const CHN = window.FIG.channels;
+  if (!Number.isInteger(CHN) || CHN < 1) throw new Error("FIG.channels must be a positive integer");
+
+  const cx = await CH.bootFlat({ kicker: "The first trick", counter: "03 / 09", src: "c6 c12", fit: { min: 70, max: 92, maxLines: 2 } });
+  cx.scale(2, 2);
+  TX.reseed(CH.SEED + 3);
+  const L = TXLOOK.lin, F = (x, y, n) => TX.fbm2(x, y, { octaves: n || 2 });
+  const rng = CH.rng(CH.SEED + 303);
+  const smooth = (e0, e1, x) => { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+  const dekEl = document.querySelector(".dek"), dekR = dekEl.getBoundingClientRect(), TYPE_BOTTOM = dekR.top + dekR.height;
+
+  /* THE PATCH. The skin runs up behind the type (no bench edge under it): clear over the violet at the top, warming to
+   * peach where the element field sits. It bleeds off left, right and top, and its lower edge narrows to a tail. */
+  const PB = 1150, TAIL = [416, 664], ER = 16;           /* ER: the rounded edge, px */
+  if (TYPE_BOTTOM > 520) throw new Error("the type runs too low, the dek ends at " + TYPE_BOTTOM);
+  const sdBox = (x, y, x0, y0, x1, y1, r) => { const cxm = (x0 + x1) / 2, cym = (y0 + y1) / 2, hw = (x1 - x0) / 2 - r, hh = (y1 - y0) / 2 - r;
+    const qx = Math.abs(x - cxm) - hw, qy = Math.abs(y - cym) - hh; return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r; };
+  const smin = (a, b, k) => { const h = Math.max(0, Math.min(1, 0.5 + 0.5 * (b - a) / k)); return b + (a - b) * h - k * h * (1 - h); };
+  /* the skin runs past every edge of the frame: the whole frame is the patch, the type sits on its smooth upper margin */
+  const sdPatch = (x, y) => -999;
+
+  /* THE LATTICE, laid out evenly and then seen through a swell: the one cell at C is lifted toward the eye, about 1.5
+   * times its neighbours, and the field around it falls away. Nodes are gold islands; serpentines run east to west and
+   * north to south between them. The outer columns sit off the frame. */
+  const XS = [-195, 15, 225, 435, 645, 855, 1065, 1275], Y0 = Math.round(TYPE_BOTTOM + 62), YS = [Y0, Y0 + 262, Y0 + 524];
+  const C = [540, (YS[1] + YS[2]) / 2], KM = 0.6, SM = 190;
+  const gain = (x, y) => KM * Math.exp(-((x - C[0]) ** 2 + (y - C[1]) ** 2) / (SM * SM));
+  const warp = (x, y) => { const m = 1 + gain(x, y); return [C[0] + (x - C[0]) * m, C[1] + (y - C[1]) * m, m]; };
+  const magAt = (X, Y) => 1 + KM * Math.exp(-((X - C[0]) ** 2 + (Y - C[1]) ** 2) / Math.pow(SM * 1.42, 2));
+  const PAD = 24;                                       /* the island's half width before the swell */
+  const nodes = [];
+  const node = (x, y) => { const [wx, wy, m] = warp(x, y), n = { x, y, wx, wy, h: PAD * m, m }; nodes.push(n); return n; };
+  const grid = YS.map(y => XS.map(x => node(x, y)));
+  const tap = node(540, YS[2]);                          /* a mid tap on the bottom row, so the three leads sit even */
+
+  /* geometry buffers at device resolution; each holds distance over the local half width, so 1 is the element's edge */
+  const GW = 2160, GH = 2700, N = GW * GH;
+  const dSi = new Float32Array(N).fill(1e9), dEm = new Float32Array(N).fill(1e9), dAu = new Float32Array(N).fill(1e9), dLd = new Float32Array(N).fill(1e9);
+  const tSi = new Float32Array(N);                      /* position along a ribbon, for its iridescent drift */
+  const segD = (px, py, ax, ay, bx, by) => { const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy, t = l2 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l2)) : 0;
+    return [Math.hypot(px - ax - t * dx, py - ay - t * dy), t]; };
+  function stamp(buf, pts, tag, tagBuf) {
+    for (let k = 0; k < pts.length - 1; k++) {
+      const [ax, ay, ra] = pts[k], [bx, by, rb] = pts[k + 1], r = Math.max(ra, rb);
+      const i0 = Math.max(0, Math.floor((Math.min(ax, bx) - r) * 2)), i1 = Math.min(GW - 1, Math.ceil((Math.max(ax, bx) + r) * 2));
+      const j0 = Math.max(0, Math.floor((Math.min(ay, by) - r) * 2)), j1 = Math.min(GH - 1, Math.ceil((Math.max(ay, by) + r) * 2));
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+        const [d, t] = segD((i + 0.5) / 2, (j + 0.5) / 2, ax, ay, bx, by), q = j * GW + i, n = d / (ra + (rb - ra) * t);
+        if (n < buf[q]) { buf[q] = n; if (tagBuf) tagBuf[q] = tag + t * 0.01; }
+      }
+    }
+  }
+  /* lattice space points to screen points, each carrying its own half width */
+  const W = (pts, r) => pts.map(([x, y]) => { const [wx, wy, m] = warp(x, y); return [wx, wy, r * m]; });
+  /* a serpentine: a sine of amplitude A with `waves` full periods between two islands, eased in at both ends */
+  function serpentine(a, b, A, waves) {
+    const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
+    const s0 = PAD - 2, s1 = len - PAD + 2, pts = [], M = Math.round(len * 1.6);
+    for (let k = 0; k <= M; k++) {
+      const s = s0 + (s1 - s0) * k / M, f = (s - s0) / (s1 - s0), env = smooth(0, 0.08, f) * smooth(1, 0.92, f);
+      const o = A * env * Math.sin(f * waves * 2 * Math.PI);
+      pts.push([a.x + ux * s + nx * o, a.y + uy * s + ny * o]);
+    }
+    return pts;
+  }
+  const RIB = 6.2;                                       /* silicon ribbon half width before the swell */
+  const links = [];
+  for (let r = 0; r < YS.length; r++) for (let c = 0; c < XS.length - 1; c++) {
+    if (r === YS.length - 1 && XS[c] < 540 && XS[c + 1] > 540) { links.push([grid[r][c], tap, "h", 1.25], [tap, grid[r][c + 1], "h", 1.25]); continue; }
+    links.push([grid[r][c], grid[r][c + 1], "h", 2.5]);
+  }
+  for (let r = 0; r < YS.length - 1; r++) for (let c = 0; c < XS.length; c++) links.push([grid[r][c], grid[r + 1][c], "v", 2.5]);
+  links.forEach(([a, b, ax, wv], k) => stamp(dSi, W(serpentine(a, b, ax === "h" ? 24 : 26, wv), RIB), k + rng() * 0.5, tSi));
+  if (!links.some(l => l[2] === "h") || !links.some(l => l[2] === "v")) throw new Error("the field must carry elements on two axes");
+
+  /* THE TEMPERATURE ELEMENTS: compact ember meanders in alternate cells, turned a quarter turn from one to the next, each
+   * on short gold traces to two opposite corner islands. The lifted cell at C carries one. */
+  const ember = [];
+  for (let r = 0; r < YS.length - 1; r++) for (let c = 0; c < XS.length - 1; c++) if ((c + r) % 2 === 0) {
+    const mx = (XS[c] + XS[c + 1]) / 2, my = (YS[r] + YS[r + 1]) / 2, S = 84, rows = 7, step = S / (rows - 1), loc = [];
+    const turn = ((c + r) / 2) % 2 === 1;
+    for (let k = 0; k < rows; k++) {
+      const v = -S / 2 + k * step;
+      const seg = k % 2 === 0 ? [[-S / 2, v], [S / 2, v]] : [[S / 2, v], [-S / 2, v]];
+      loc.push(seg[0]);
+      for (let q = 1; q < 24; q++) loc.push([seg[0][0] + (seg[1][0] - seg[0][0]) * q / 24, v]);
+      loc.push(seg[1]);
+      if (k < rows - 1) { const rr = step / 2, dir = seg[1][0] > 0 ? 1 : -1; for (let q = 1; q < 12; q++) { const th = -Math.PI / 2 + Math.PI * q / 12; loc.push([seg[1][0] + dir * rr * Math.cos(th), v + rr + rr * Math.sin(th)]); } }
+    }
+    const lat = loc.map(([u, v]) => turn ? [mx - v, my + u] : [mx + u, my + v]);
+    stamp(dEm, W(lat, 4.2));
+    ember.push({ x: mx, y: my, turn, focal: mx === C[0] && my === C[1] });
+    const e0 = lat[0], e1 = lat[lat.length - 1];
+    const n0 = turn ? grid[r][c + 1] : grid[r][c], n1 = turn ? grid[r + 1][c] : grid[r + 1][c + 1];
+    const toward = (e, n) => { const dx = n.x - e[0], dy = n.y - e[1], l = Math.hypot(dx, dy); return [n.x - dx / l * PAD * 0.9, n.y - dy / l * PAD * 0.9]; };
+    const line = (a, b) => { const o = []; for (let q = 0; q <= 20; q++) o.push([a[0] + (b[0] - a[0]) * q / 20, a[1] + (b[1] - a[1]) * q / 20]); return o; };
+    stamp(dAu, W(line(e0, toward(e0, n0)), 3.2)); stamp(dAu, W(line(e1, toward(e1, n1)), 3.2));
+  }
+  if (!ember.some(e => e.focal)) throw new Error("the lifted cell must carry a temperature element");
+  if (!ember.some(e => e.turn) || !ember.some(e => !e.turn)) throw new Error("the meanders must turn from cell to cell");
+
+  /* THE LEADS: exactly FIG.channels flat gold leads, from the bottom row's middle islands, gathering into the tail and
+   * running off the frame. Spread evenly across the tail. */
+  const bottom = nodes.filter(n => n.y === YS[2]).sort((a, b) => Math.abs(a.x - 540) - Math.abs(b.x - 540)).slice(0, CHN).sort((a, b) => a.x - b.x);
+  const tailMid = (TAIL[0] + TAIL[1]) / 2, LSP = 62, LHW = 11;
+  const leads = bottom.map((n, k) => {
+    const lx = tailMid + (k - (CHN - 1) / 2) * LSP, y0 = n.wy + n.h - 4, yb = PB + 40;
+    const pts = [[n.wx, y0, LHW], [n.wx, y0 + 30, LHW]];
+    for (let q = 1; q <= 20; q++) { const t = q / 20, e = t * t * (3 - 2 * t); pts.push([n.wx + (lx - n.wx) * e, y0 + 30 + (yb - y0 - 30) * t, LHW]); }
+    pts.push([lx, 1400, LHW]);
+    stamp(dLd, pts);
+    return { x: lx, pts };
+  });
+  if (leads.length !== CHN) throw new Error("leads drawn " + leads.length + " differ from FIG.channels " + CHN);
+
+  /* nearest island: an SDF lookup on the warped lattice */
+  function padSd(x, y) {
+    let best = 1e9, bn = null;
+    for (const n of nodes) { if (Math.abs(x - n.wx) > n.h + 20 || Math.abs(y - n.wy) > n.h + 20) continue;
+      const d = sdBox(x, y, n.wx - n.h, n.wy - n.h, n.wx + n.h, n.wy + n.h, 9 * n.m); if (d < best) { best = d; bn = n; } }
+    return [best, bn];
+  }
+
+  /* HEIGHT AND MATERIAL, baked once. Heights in CSS px: bench 0, elastomer top 13, silicon and ember +15 on it and taller
+   * still in the lifted cell, islands +17, traces +4, leads +4, the skin swelling over every buried element. */
+  const HB = new Float32Array(N), MB = new Uint8Array(N);
+  const BENCH = 0, ELAST = 1, EDGE = 2, SI = 3, EM = 4, AU = 5, LEAD = 6, PADM = 7;
+  for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+    const X = (i + 0.5) / 2, Y = (j + 0.5) / 2, q = j * GW + i, sd = sdPatch(X, Y);
+    if (sd >= 0) {
+      HB[q] = 0.35 * F(X / 2.4, Y / 2.4, 2) + 0.25 * F(X / 30, Y / 30, 2);   /* cobalt silicone mat */
+      MB[q] = BENCH; continue;
+    }
+    const din = -sd, ET = 13, mg = magAt(X, Y);
+    let h = din < ER ? ET * Math.sqrt(1 - Math.pow((ER - din) / ER, 2)) : ET;
+    h += 0.22 * F(X / 60, Y / 60, 2) + 0.05 * F(X / 3, Y / 3, 1);
+    let m = din < ER * 0.8 ? EDGE : ELAST;
+    const ds = dSi[q], de = dEm[q], da = dAu[q], dl = dLd[q];
+    const swell = Math.min(ds, de, da);
+    if (swell < 3) h += 2.4 * mg * Math.pow(1 - swell / 3, 2);
+    const [pd, pn] = padSd(X, Y);
+    if (pd < 0) { const e = Math.min(1, -pd / 4); h = ET + 17 * pn.m * Math.sqrt(e * (2 - e)) - 0.6 * (1 - e) + 0.3 * F(X / 3, Y / 3, 1); m = PADM; }
+    else if (dl < 1 && din > 2) { const e = Math.min(1, (1 - dl) * LHW / 2.5); h = Math.max(h, ET + 4 * Math.sqrt(e * (2 - e))); m = LEAD; }
+    else if (ds < 1) { const e = 1 - ds * ds; h += 15 * mg * Math.pow(e, 0.45); m = SI; }
+    else if (de < 1) { const e = 1 - de * de; h += 13 * mg * Math.pow(e, 0.45); m = EM; }
+    else if (da < 1) { const e = 1 - da * da; h += 4 * Math.pow(e, 0.5); m = AU; }
+    else if (pd < 3) h += 2 * (1 - pd / 3);              /* a fillet of elastomer where the island meets the skin */
+    HB[q] = h; MB[q] = m;
+  }
+  const idx = (X, Y) => Math.min(GH - 1, Math.max(0, Math.floor(Y * 2))) * GW + Math.min(GW - 1, Math.max(0, Math.floor(X * 2)));
+
+  /* the second count: walk across the tail below the patch's body and count the gold runs */
+  { const yq = Math.round((PB + 1350) / 2 - 40) * 2; let runs = 0, inRun = false;
+    for (let i = 0; i < GW; i++) { const g = MB[yq * GW + i] === LEAD; if (g && !inRun) runs++; inRun = g; }
+    if (runs !== CHN) throw new Error("the tail carries " + runs + " gold leads but FIG.channels is " + CHN); }
+
+  /* COLOUR. Clear apricot elastomer, iridescent violet silicon, ember on heat alone, worn gold, cobalt mat. */
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const sc = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+  const MAT1 = L('#24338e'), MAT2 = L('#3b3fae'), MAT3 = L('#2f58c8');
+  const SKR = L('#c24a86'), SKV1 = L('#3a2c96'), SKV2 = L('#5a37a6'), EL1 = L('#fbd3b2'), EL2 = L('#f6bf98'), ELE = L('#ee9a78'), ELIN = L('#fff0dc');
+  const SI1 = L('#5b4bb0'), SI2 = L('#7d4fd6'), SI3 = L('#3d62d8'), SI4 = L('#b05ac6');
+  const EMB = L('#b4664f'), EMH = L('#c4583a');
+  const AU1 = L('#d4a24c'), AU2 = L('#f0c877'), AUW = L('#a8693a');
+  const albedo = (X, Y, m) => {
+    const q = idx(X, Y);
+    if (m === BENCH) {
+      /* the mat darkens toward the type at top left and the footer, lifts toward the patch */
+      const t = smooth(0, 1, (X / 1080) * 0.5 + (Y / 1350) * 0.6), k = 0.9 + 0.1 * F(X / 2.2, Y / 2.2, 1) + 0.06 * F(X / 90, Y / 90, 2);
+      const sd = sdPatch(X, Y), lip = Math.exp(-sd / 30);           /* warm light the patch throws onto the mat */
+      return sc(mix(mix(MAT1, MAT2, 0.5 + 0.5 * F(X / 400, Y / 300, 2)), MAT3, t * 0.55 + lip * 0.15), k);
+    }
+    if (m === ELAST || m === EDGE) {
+      const ds = Math.min(dSi[q], dEm[q], dAu[q]);
+      let c = mix(EL1, EL2, 0.5 + 0.5 * F(X / 220, Y / 220, 2));
+      c = mix(c, SKR, 0.8 * smooth(TYPE_BOTTOM + 40, TYPE_BOTTOM - 200, Y));   /* the skin deepens to rose where it is thickest, under the type */
+      c = mix(c, SKR, 0.4 * smooth(1150, 1350, Y));                              /* and again at its lower margin */
+      c = mix(c, ELIN, 0.22 * Math.exp(-(ds - 1) / 1.6));                 /* light scattering in the skin beside each element */
+      if (m === EDGE) c = mix(c, ELE, 0.55);
+      return sc(c, 0.97 + 0.04 * F(X / 3, Y / 3, 1));
+    }
+    if (m === SI) {
+      const t = tSi[q], h = 0.5 + 0.5 * Math.sin(t * 2.3 + X / 140 - Y / 170 + 1.4 * F(X / 160, Y / 160, 2));
+      let c = h < 0.5 ? mix(SI3, SI1, h * 2) : mix(SI1, SI2, (h - 0.5) * 2);
+      c = mix(c, SI4, 0.25 * Math.max(0, F(X / 70 + 3, Y / 70, 2)));
+      return sc(c, 1.0);
+    }
+    if (m === EM) return mix(EMB, EMH, 0.35 + 0.3 * F(X / 20, Y / 20, 1));
+    if (m === AU || m === LEAD) return mix(AU1, AU2, 0.3 + 0.4 * F(X / 8, Y / 40, 1));
+    if (m === PADM) {
+      const [pd] = padSd(X, Y), wear = smooth(-7, -1, pd) * (0.55 + 0.45 * Math.max(0, F(X / 6, Y / 6, 2) + 0.4));
+      return mix(mix(AU1, AU2, 0.45 + 0.35 * F(X / 5, Y / 5, 2)), AUW, Math.min(0.8, wear));
+    }
+    return EL1;
+  };
+
+  /* the stage behind the relief: the tone's sky, so nothing outside the bench is ever black */
+  TXLOOK.sky2d(cx, { tone: CH.TONE });
+  const RL = TXLOOK.reliefLight();
+  TXBENCH.relief(cx, { ...RL, x: 0, y: 0, w: 1080, h: 1350, scale: 2,
+    height: (X, Y) => HB[idx(X, Y)], material: (X, Y) => MB[idx(X, Y)], albedo,
+    spec: { [BENCH]: [0.08, 10], [ELAST]: [0.55, 70], [EDGE]: [0.7, 50], [SI]: [1.3, 44], [EM]: [0.6, 30], [AU]: [1.1, 26], [LEAD]: [1.2, 30], [PADM]: [1.4, 26] },
+    ambient: 0.55, diffuse: 1.15, keyMask: (X, Y) => 0.72 + 0.28 * Math.exp(-(Math.pow((X - C[0]) / 480, 2) + Math.pow((Y - C[1]) / 380, 2))), ao: 0.6, aoRadius: 8, shadow: 0.88, softness: 3.5, castLength: 240, dither: true, visBlur: 1 });
+
+  TXLOOK.typeWash(cx, { tone: CH.TONE, a: 0.56, to: TYPE_BOTTOM + 4, pad: 0, fade: 100 });
+  CH.seat(cx, { sel: '.dek', a: 0.35, fade: 90 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.6, height: 210 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

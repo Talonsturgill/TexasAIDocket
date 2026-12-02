@@ -1,0 +1,104 @@
+{
+ "_spec": {
+  "version": 1,
+  "purpose": "A standalone web edition of the archived visual story.",
+  "law": "Facts resolve to the original verified claim record. A layout rebuild does not reverify reporting.",
+  "written_by": "daily"
+ },
+ "section": "Research and science",
+ "dek": {
+  "text": "Rice University engineers built a stretchable skin sensor that separates stretching, bending and heat in its own silicon before a deep learning model reads it.",
+  "claims": [
+   "c1",
+   "c4",
+   "c8"
+  ]
+ },
+ "introduction": [
+  {
+   "text": "[Researchers at Rice University and Sungkyunkwan University in South Korea built a flexible electronic sensor aimed at giving machines a more humanlike sense of touch](c1). [It is made of extremely thin silicon layers in a soft stretchable material](c8). [The work appears in Science Advances](c2).",
+   "claims": [
+    "c1",
+    "c8",
+    "c2"
+   ]
+  },
+  {
+   "text": "[Raudel Avila is a Rice assistant professor of mechanical engineering and a corresponding author](c3). [He says the team separates the signals in the hardware itself](c4). [That happens before the information reaches an artificial intelligence system](c4).",
+   "claims": [
+    "c3",
+    "c4"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "heading": "The problem it is built around",
+   "paragraphs": [
+    {
+     "text": "[In a conventional flexible sensor one change in electrical resistance can mean the material was stretched, bent or heated](c5). A model reading that one signal has to guess which of the three happened.",
+     "claims": [
+      "c5"
+     ]
+    },
+    {
+     "text": "[The Rice design points tiny sensing elements in different directions](c6). [Some respond more to stretching and bending and others more to temperature](c6). [A second layer of elements sits above the first and lets the device tell stretching apart from bending](c7).",
+     "claims": [
+      "c6",
+      "c7"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What the tests showed",
+   "paragraphs": [
+    {
+     "text": "[The team paired the sensor with a wireless link and a deep learning model](c10). [It was tested on eight objects and stimuli, among them a finger, a sponge, an eraser, a pen, an earbud, a nail clipper and heated and unheated metal plates](c11).",
+     "claims": [
+      "c10",
+      "c11"
+     ]
+    },
+    {
+     "text": "[With all three sensing channels the system classified the objects correctly with more than {{number:c12}}% accuracy](c12). [A model given only one mixed signal reached approximately {{number:c13}}%](c13). The first figure is a floor and the second is approximate, so the release supports no exact difference between them.",
+     "claims": [
+      "c12",
+      "c13"
+     ]
+    },
+    {
+     "text": "[In a separate test it told heated plates from unheated ones in {{number:c14}} out of {{number:c14:1}} measurements](c14). [The sensor still worked after {{number:c9}} cycles of mechanical loading](c9).",
+     "claims": [
+      "c14",
+      "c9"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What it is not yet",
+   "paragraphs": [
+    {
+     "text": "[Rice says the technology could help robots, prosthetics and wearable devices](c16). [The release also says more work is still needed to expand its capabilities](c15). It describes a laboratory result and names no device built with the sensor.",
+     "claims": [
+      "c16",
+      "c15"
+     ]
+    },
+    {
+     "text": "Every figure here is the university's account. The paper itself was not reachable when this was checked, so its own numbers were not compared against the release.",
+     "claims": [
+      "c2"
+     ]
+    }
+   ]
+  }
+ ],
+ "related": [
+  {
+   "id": "tx-2026-0266",
+   "label": "Rice's skin sensor, in the record"
+  }
+ ]
+}

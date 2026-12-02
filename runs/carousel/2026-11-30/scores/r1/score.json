@@ -1,0 +1,215 @@
+{
+ "weighted_score": 7.266,
+ "judges": [
+  7.12,
+  7.4,
+  7.12
+ ],
+ "spread": 0.28,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.0,
+   "weight": 0.22,
+   "judges": [
+    7.5,
+    7.0,
+    7.0
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.8,
+   "weight": 0.12,
+   "judges": [
+    8.0,
+    7.8,
+    7.8
+   ]
+  },
+  "claim_integrity": {
+   "score": 8.0,
+   "weight": 0.2,
+   "judges": [
+    7.0,
+    8.0,
+    8.0
+   ]
+  },
+  "story_and_stakes": {
+   "score": 6.5,
+   "weight": 0.16,
+   "judges": [
+    6.0,
+    7.0,
+    6.5
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  "voice": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.0,
+    6.5
+   ]
+  },
+  "variety": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.5,
+    6.0
+   ]
+  }
+ },
+ "hard_fails": [
+  "The delivery artifacts do not match the rendered and checked deck. out/2026-11-30/final/carousel.pdf page 7 prints 'Each shim is one measurement.' and page 8 prints 'Each dimple in this strip is one cycle, in blocks of 1,000.' Neither sentence is in copy.json S7 or S8, and neither appears in the renders. final/contact_sheet.png shows the same old text and final/thumbs/slide-07.png does not exist. Rebuild the PDF, contact sheet and thumbs from the current renders."
+ ],
+ "hard_fails_by_judge": [
+  {
+   "judge": 1,
+   "fail": "The delivery artifacts do not match the rendered and checked deck. out/2026-11-30/final/carousel.pdf page 7 prints 'Each shim is one measurement.' and page 8 prints 'Each dimple in this strip is one cycle, in blocks of 1,000.' Neither sentence is in copy.json S7 or S8, and neither appears in the renders. final/contact_sheet.png shows the same old text and final/thumbs/slide-07.png does not exist. Rebuild the PDF, contact sheet and thumbs from the current renders."
+  }
+ ],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 2 refused on the threshold, not on a fault, and scored 7.4 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 7.12 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 2,
+   "score": 7.4,
+   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.4 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 3,
+   "score": 7.12,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.12 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "contested": [
+  "variety"
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 5,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Eight small objects scattered across a flat sweep and none owns the frame.",
+     "fix": "Make the patch and a pressing fingertip the hero in the foreground and line the other seven behind."
+    },
+    {
+     "judge": 2,
+     "problem": "A loose flat lay on empty felt, the patch and board tiny, the finger a severed tube, the clipper flat slabs.",
+     "fix": "Tighten the ring round a patch scaled about 1.5 times and bring a fingertip in pressing the patch."
+    },
+    {
+     "judge": 3,
+     "problem": "Eight small objects scattered with no dominant subject, the finger severed at the edge.",
+     "fix": "A 30 degree three-quarter view, a tighter overlapping ring round a larger patch, the finger pressing it."
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The patch fills only 30 to 40 percent and sits below a gradient void, the tweezer is one flat slab, no contact or transmitted light, the planes merge at 432 px.",
+     "fix": "Push the camera in so the patch fills half the frame, key it from behind, model both tweezer arms, add a warm contact glow."
+    },
+    {
+     "judge": 3,
+     "problem": "The subject sits in the bottom 40 percent under a five-line dek, floats with no contact, and the tweezers read as a flat wedge.",
+     "fix": "Camera in until the patch fills the lower 55 percent, two machined tines, backlight, a contact shadow, and a one-sentence dek."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Flat orange bench with an unexplained shadow, a blurred cobalt wall instead of the planned window, a dead band from y 850 to 1150.",
+     "fix": "Build the mullioned window onto the sky, maple grain, camera at bench-edge height."
+    },
+    {
+     "judge": 3,
+     "problem": "The patch is cropped at the left edge, the bench middle is empty, a large shadow from an unseen object.",
+     "fix": "Move the camera so the clipped patch sits whole in the lower centre and fills a third, and show or remove the shadow caster."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "At 432 px the strip reads as striped ribbing, and pegboard holes sit in type zones.",
+     "fix": "Wider ribs every block, every tenth wider, holes off the type."
+    },
+    {
+     "judge": 3,
+     "problem": "The relief reads as stripes and the dek no longer says a dimple is a cycle.",
+     "fix": "Lower raking light, wider gutters, restore the one-line key to the dek."
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The oriented elements read as a flat tiled plan pattern with almost no relief height and no single subject.",
+     "fix": "Raise one cell's two orthogonal elements as beveled islands with measurable height under a raking key and let neighbours fall away."
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The three rigs are small toy-like forms under a large empty headline area and the one cord is thin at feed size.",
+     "fix": "Bench-height camera so the rigs fill the lower two thirds and a thicker braided lead as the subject."
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The strays read as cobalt plates and the heated plate as an orange candy slab.",
+     "fix": "Strays in the stack's warm steel, heated plate steel with an edge glow."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 1,
+ "rounds": 1,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rung": 8.0,
+ "craft_floor": "waiting, because a hard fail is repaired first"
+}

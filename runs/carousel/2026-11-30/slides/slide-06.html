@@ -1,0 +1,312 @@
+<!doctype html>
+<!-- 2026-11-30, frame 6 of 9, THE RESULT (c12 c13). BESPOKE, LOOK V2 wonder. A TXBENCH material relief in plan under the
+     chassis key: two cerulean anodised aluminium die racks of ten by ten chamfered seats on a cobalt bench mat. The left
+     rack is fed by one slate braided cord into a steel port and holds peach elastomer chips, FIG.acc_single seated flush
+     and FIG.single_wrong_per100 left proud, turned on the lip, scattered by seed. The right rack is fed by three gold
+     strands soldered to three gold pads and holds FIG.acc_all_floor chips flush and FIG.acc_all_wrong_ceiling frosted
+     flush, never tilted. Each chip carries two violet silicon serpentines; a frosted chip shows none. No bracket, arrow,
+     rule or printed figure between the racks. No logo, no legible text. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:886px; width:920px; text-align:left">More than 95% accuracy with all three channels</h1>
+<p class="dek" data-follow="20" style="left:82px; width:918px; font-size:27px; line-height:1.36">A model fed only one mixed signal reached approximately 72% accuracy. Each seat stands for one in a hundred, and a chip left proud is a miss. The frosted seats are the share the release leaves unstated.</p>
+<div class="lab plain" id="labL" style="font-size:25px; padding:7px 18px 8px">One mixed signal</div>
+<div class="lab plain" id="labR" style="font-size:25px; padding:7px 18px 8px">All three channels</div>
+<script>window.FIG = {"acc_all_floor": 95, "acc_single": 72, "single_wrong_per100": 28, "acc_all_wrong_ceiling": 5, "rack_seats": 100};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txbench.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-11-30-skin-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script>
+window.renderReady = (async () => {
+  /* HONEST. Every count drawn is read from window.FIG and checked below: each rack holds FIG.rack_seats seats; the left
+   * seats FIG.acc_single chips flush and FIG.single_wrong_per100 proud, the right FIG.acc_all_floor flush and
+   * FIG.acc_all_wrong_ceiling frosted. The racks, the chips' serpentines, the cord and the strands are drawn to illustrate. */
+  const F0 = window.FIG, SEATS = F0.rack_seats;
+  if (SEATS !== 100) throw new Error("a ten by ten rack draws 100 seats, FIG.rack_seats is " + SEATS);
+  if (F0.acc_single + F0.single_wrong_per100 !== SEATS) throw new Error("left rack: flush plus proud must equal FIG.rack_seats");
+  if (F0.acc_all_floor + F0.acc_all_wrong_ceiling !== SEATS) throw new Error("right rack: flush plus frosted must equal FIG.rack_seats");
+
+  const cx = await CH.bootFlat({ kicker: "The result", counter: "06 / 09", src: "c12 c13", fit: { min: 70, max: 82, maxLines: 2 } });
+  cx.scale(2, 2);
+  TX.reseed(CH.SEED + 6);
+  const L = TXLOOK.lin, F = (x, y, n) => TX.fbm2(x, y, { octaves: n || 3 });
+  const smooth = (e0, e1, x) => { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+  const sdRect = (u, v, hw, hh, r) => { const qx = Math.abs(u) - (hw - r), qy = Math.abs(v) - (hh - r);
+    return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r; };
+  const sdHex = (x, y, r) => { x = Math.abs(x); y = Math.abs(y); const kx = -0.8660254, ky = 0.5, kz = 0.57735;
+    const dd = 2 * Math.min(kx * x + ky * y, 0); x -= dd * kx; y -= dd * ky; x -= Math.max(-kz * r, Math.min(kz * r, x)); y -= r;
+    return Math.hypot(x, y) * Math.sign(y); };
+
+  /* THE RACKS, in CSS px. Rack top stands HR px off the mat. */
+  const HR = 20, HDR = 86, MG = 22, CR = 16, COLS = 10, ROWS = SEATS / COLS;
+  const mkRack = (x0, x1, kind) => { const y0 = 132, y1 = 866;
+    const r = { x0, x1, y0, y1, kind, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, hw: (x1 - x0) / 2, hh: (y1 - y0) / 2,
+      gx0: x0 + MG, gx1: x1 - MG, gy0: y0 + HDR, gy1: y1 - MG };
+    r.px = (r.gx1 - r.gx0) / COLS; r.py = (r.gy1 - r.gy0) / ROWS; r.phw = r.px / 2 - 7; r.phh = r.py / 2 - 7; return r; };
+  const RACKS = [mkRack(34, 528, "single"), mkRack(552, 1046, "all")];
+  const CHW = 3, DEP = 8;
+
+  /* THE SEATS. A seeded scatter, checked against a block: no 2x2 all proud, no row with more than 5 proud, and no two
+   * frosted seats touching. */
+  function scatter(n, seed, ok) {
+    for (let tries = 0; tries < 400; tries++) {
+      const rng = CH.rng(seed + tries * 7919), idx = [...Array(SEATS).keys()];
+      for (let i = SEATS - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+      const set = new Set(idx.slice(0, n)); if (ok(set)) return set;
+    }
+    throw new Error("no scatter found");
+  }
+  const at = (s, i, j) => i >= 0 && j >= 0 && i < COLS && j < ROWS && s.has(j * COLS + i);
+  const proudSet = scatter(F0.single_wrong_per100, CH.SEED + 61, (s) => {
+    for (let j = 0; j < ROWS; j++) { let c = 0; for (let i = 0; i < COLS; i++) c += at(s, i, j) ? 1 : 0; if (c > 5 || c < 1) return false; }
+    for (let j = 0; j < ROWS - 1; j++) for (let i = 0; i < COLS - 1; i++) if (at(s, i, j) && at(s, i + 1, j) && at(s, i, j + 1) && at(s, i + 1, j + 1)) return false;
+    return true; });
+  const frostSet = scatter(F0.acc_all_wrong_ceiling, CH.SEED + 67, (s) => {
+    for (const k of s) { const i = k % COLS, j = Math.floor(k / COLS); for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if ((a || b) && at(s, i + a, j + b)) return false; }
+    const rows = new Set([...s].map(k => Math.floor(k / COLS))); return rows.size === s.size; });
+
+  /* each seat's state, then counted in code */
+  const state = RACKS.map((rk) => { const st = [];
+    for (let k = 0; k < SEATS; k++) st.push(rk.kind === "single" ? (proudSet.has(k) ? "proud" : "flush") : (frostSet.has(k) ? "frost" : "flush"));
+    return st; });
+  const count = (st, v) => st.filter(x => x === v).length;
+  if (state[0].length !== SEATS || state[1].length !== SEATS) throw new Error("each rack must hold FIG.rack_seats seats");
+  if (count(state[0], "flush") !== F0.acc_single) throw new Error("left flush " + count(state[0], "flush") + " differs from FIG.acc_single");
+  if (count(state[0], "proud") !== F0.single_wrong_per100) throw new Error("left proud differs from FIG.single_wrong_per100");
+  if (count(state[1], "flush") !== F0.acc_all_floor) throw new Error("right flush differs from FIG.acc_all_floor");
+  if (count(state[1], "frost") !== F0.acc_all_wrong_ceiling) throw new Error("right frosted differs from FIG.acc_all_wrong_ceiling");
+  if (RACKS.some(r => COLS * ROWS !== SEATS)) throw new Error("grid seats differ from FIG.rack_seats");
+  console.error("slide-06 seats", JSON.stringify(RACKS.map((r, q) => ({ kind: r.kind, seats: state[q].length, flush: count(state[q], "flush"), proud: count(state[q], "proud"), frost: count(state[q], "frost") }))));
+
+  /* proud chips: turned on the lip, lifted, a little off their seat */
+  const prng = CH.rng(CH.SEED + 606), proud = {};
+  for (const k of proudSet) { const sgn = prng() < 0.5 ? -1 : 1;
+    proud[k] = { th: sgn * (0.16 + prng() * 0.26), dx: (prng() - 0.5) * 9, dy: (prng() - 0.5) * 12, tilt: (prng() - 0.5) * 3.2, tv: (prng() - 0.5) * 2.4, ph: prng() * 9 }; }
+  const PT = 15;                                    /* how high a proud chip's top stands over the lip */
+  /* three proud chips knocked half out of their pockets: one end down on the pocket floor, the other up on the lip,
+   * each in its own row, its neighbour on the open side seated */
+  { const pk = [...proudSet].sort((a, b) => a - b), rowsUsed = new Set(); let n = 0;
+    for (const k of pk) { if (n >= 3) break; const i = k % COLS, j = Math.floor(k / COLS), sg = i < COLS / 2 ? 1 : -1;
+      if (rowsUsed.has(j) || j < 2 || proudSet.has(k + sg) || i + sg < 0 || i + sg >= COLS) continue;
+      if ([...rowsUsed].some(r => Math.abs(r - j) < 3)) continue;
+      rowsUsed.add(j); n++; Object.assign(proud[k], { half: sg, dx: sg * 10, dy: (prng() - 0.5) * 6, th: sg * (0.02 + prng() * 0.03) }); }
+    if (n !== 3) throw new Error("three half seated chips wanted, found " + n);
+    if (Object.keys(proud).length !== F0.single_wrong_per100) throw new Error("proud chips drawn differ from FIG.single_wrong_per100"); }
+  const hash = (k) => { const x = Math.sin(k * 12.9898 + 4.1) * 43758.5453; return x - Math.floor(x); };
+
+  /* THE CORD AND THE STRANDS as sampled cubic paths from the top edge */
+  function bez(p0, p1, p2, p3, n) { const out = []; let s = 0, px = p0[0], py = p0[1];
+    for (let i = 0; i <= n; i++) { const t = i / n, a = 1 - t;
+      const x = a * a * a * p0[0] + 3 * a * a * t * p1[0] + 3 * a * t * t * p2[0] + t * t * t * p3[0];
+      const y = a * a * a * p0[1] + 3 * a * a * t * p1[1] + 3 * a * t * t * p2[1] + t * t * t * p3[1];
+      s += Math.hypot(x - px, y - py); px = x; py = y; out.push([x, y, s]); }
+    return out; }
+  const R0 = RACKS[0], R1 = RACKS[1];
+  const PORT = [R0.x1 - 74, R0.y0 + HDR / 2];
+  const PADS = [0, 1, 2].map(i => [R1.x0 + 36 + i * 26, R1.y0 + HDR / 2]);
+  const inRackXY = (x, y) => RACKS.some(r => sdRect(x - r.cx, y - r.cy, r.hw, r.hh, CR) < 0);
+  const mkPath = (pts, rad, kind) => { const p = { pts, rad, kind, x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9 };
+    pts.forEach(q => { p.x0 = Math.min(p.x0, q[0]); p.x1 = Math.max(p.x1, q[0]); p.y0 = Math.min(p.y0, q[1]); p.y1 = Math.max(p.y1, q[1]); });
+    /* the base each sample drapes on: the rack top or the mat, smoothed so the cord bends over the rack's edge */
+    const raw = pts.map(q => inRackXY(q[0], q[1]) ? HR : 0); p.base = raw.map((_, i) => { let s = 0, n = 0; for (let k = -4; k <= 4; k++) { const v = raw[i + k]; if (v != null) { s += v; n++; } } return s / n; });
+    return p; };
+  const CORD = mkPath(bez([492, -30], [492, 70], [PORT[0], 64], PORT, 90), 13, "cord");
+  const STRANDS = PADS.map((pd, i) => mkPath(bez([562 + i * 22, -30], [562 + i * 22, 60 + i * 6], [pd[0], 70 + i * 4], pd, 80), 5.2, "gold"));
+  const PATHS = [CORD, ...STRANDS];
+  function pathHit(p, X, Y) {
+    const pad = p.rad + 2; if (X < p.x0 - pad || X > p.x1 + pad || Y < p.y0 - pad || Y > p.y1 + pad) return null;
+    let best = 1e9, bi = 0, bt = 0, bq = 0;
+    for (let i = 0; i < p.pts.length - 1; i++) { const a = p.pts[i], b = p.pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy;
+      const t = Math.max(0, Math.min(1, ((X - a[0]) * dx + (Y - a[1]) * dy) / l2)), ex = X - a[0] - t * dx, ey = Y - a[1] - t * dy, d = Math.hypot(ex, ey);
+      if (d < best) { best = d; bi = i; bt = t; bq = (dx * ey - dy * ex) / Math.sqrt(l2); } }
+    if (best >= p.rad) return null;
+    const s = p.pts[bi][2] + bt * (p.pts[bi + 1][2] - p.pts[bi][2]), base = p.base[bi] + bt * (p.base[bi + 1] - p.base[bi]);
+    return { d: best, s, q: bq, base };
+  }
+
+  /* INLAID TRACES. The slate cord's one trace runs from the port down the left rack's right margin and branches into
+   * every row's gutter. The three gold strands run on as three traces down the right rack's left margin, three
+   * abreast in every row's gutter. Drawn to illustrate the inputs; they carry no figure. */
+  const TR = [[], []];
+  { const xt = R0.x1 - 11; TR[0].push([PORT[0] + 22, PORT[1], xt, PORT[1], 1.7, 15], [xt, PORT[1], xt, R0.gy0 + 9 * R0.py, 1.7, 15]);
+    for (let j = 0; j < ROWS; j++) TR[0].push([R0.gx0 + 4, R0.gy0 + j * R0.py, xt, R0.gy0 + j * R0.py, 1.7, 15]);
+    PADS.forEach((pd, k) => { const xm = R1.x0 + 9 + k * 5, yk = 198 + k * 6;
+      TR[1].push([pd[0], pd[1] + 10, pd[0], yk, 0.9, 16], [xm, yk, pd[0], yk, 0.9, 16], [xm, yk, xm, R1.gy0 + 9 * R1.py + (k - 1) * 2.6, 0.9, 16]);
+      for (let j = 0; j < ROWS; j++) { const y = R1.gy0 + j * R1.py + (k - 1) * 2.6; TR[1].push([xm, y, R1.gx1 - 4, y, 0.9, 16]); } }); }
+  if (TR[1].filter(t => t[0] !== t[2] && t[2] === R1.gx1 - 4).length !== 3 * ROWS) throw new Error("each row must take three gold traces");
+  function traceAt(q, X, Y) {
+    for (const t of TR[q]) { const [ax, ay, bx, by, w, m] = t;
+      if (X < Math.min(ax, bx) - w || X > Math.max(ax, bx) + w || Y < Math.min(ay, by) - w || Y > Math.max(ay, by) + w) continue;
+      const cx0 = Math.max(Math.min(ax, bx), Math.min(Math.max(ax, bx), X)), cy0 = Math.max(Math.min(ay, by), Math.min(Math.max(ay, by), Y));
+      if (Math.hypot(X - cx0, Y - cy0) < w) return m; }
+    return 0;
+  }
+
+  /* globals the albedo reads back from the last geo call */
+  let gU = 0, gV = 0, gHW = 0, gHH = 0, gS = 0, gQ = 0, gK = 0, gPh = 0;
+  function rackTop(rk, X, Y, din) {
+    /* the rounded edge of the rack's top; fly-cut marks ride on it as a faint ripple */
+    let h = HR + 0.16 * Math.sin(Math.hypot(X - Math.round(X / 120) * 120, Y + 300) / 1.25);
+    if (din < 5) h = HR - 5 + Math.sqrt(Math.max(0, 25 - (5 - din) * (5 - din)));
+    return h;
+  }
+  function chipH(u, v, hw, hh, top) {
+    const dc = -sdRect(u, v, hw, hh, 4); if (dc < 0) return null;
+    let h = top + 1.1 * Math.min(1, dc / 7); if (dc < 2.4) h = top - 2.4 + Math.sqrt(Math.max(0, 5.76 - (2.4 - dc) * (2.4 - dc)));
+    return h;
+  }
+  function serpent(u, v, hw, hh, kk) {
+    const ph = hash(kk) * 6.28, tw = 2.6 + hash(kk + 7) * 0.9;
+    for (const s of [-1, 1]) { const u0 = s * hw * 0.42 + hw * 0.16 * Math.sin(v / hh * Math.PI * tw + ph + (s > 0 ? 1.4 : 0));
+      if (Math.abs(u - u0) < 0.85 && Math.abs(v) < hh - 6) return true; }
+    return false;
+  }
+
+  let lastX = NaN, lastY = NaN, lastG = null;
+  function geo(X, Y) {
+    if (X === lastX && Y === lastY) return lastG; lastX = X; lastY = Y;
+    let g = ground(X, Y);
+    for (let pi = 0; pi < PATHS.length; pi++) {
+      const p = PATHS[pi], hit = pathHit(p, X, Y); if (!hit) continue;
+      const r = p.rad, h = hit.base + r + Math.sqrt(r * r - hit.d * hit.d);
+      if (h > g[0]) { gS = hit.s; gQ = hit.q; const braid = p.kind === "cord" ? 0.5 * Math.sin((hit.s + hit.q * 1.4) / 2.3) * Math.sin((hit.s - hit.q * 1.4) / 2.3) : 0.12 * Math.sin(hit.s / 1.7);
+        g = [h + braid, p.kind === "cord" ? 9 : 10]; }
+    }
+    return (lastG = g);
+  }
+  function ground(X, Y) {
+    for (let q = 0; q < 2; q++) {
+      const rk = RACKS[q], din = -sdRect(X - rk.cx, Y - rk.cy, rk.hw, rk.hh, CR);
+      if (din < 0) continue;
+      const top = rackTop(rk, X, Y, din);
+      if (din < 5) return [top, 2];
+      /* corner screws, socket head cap screws sunk to the rack top */
+      for (const [sx, sy] of [[rk.x0 + 13, rk.y0 + 13], [rk.x1 - 13, rk.y0 + 13], [rk.x0 + 13, rk.y1 - 13], [rk.x1 - 13, rk.y1 - 13]]) {
+        const d = Math.hypot(X - sx, Y - sy); if (d < 7.5) {
+          if (d > 6.4) return [HR - 1, 3];
+          const hx = sdHex(X - sx, Y - sy, 2.6); if (hx < 0) return [HR - 1.6, 11];
+          return [HR + 1.4 * Math.sqrt(1 - (d / 6.4) * (d / 6.4)), 8]; } }
+      /* the port: a hex steel boss with the cord's slate boot in it */
+      if (rk.kind === "single") {
+        const dx = X - PORT[0], dy = Y - PORT[1], d = Math.hypot(dx, dy);
+        if (d < 12) return [HR + 7 + 9 * Math.sqrt(1 - (d / 12) * (d / 12)) + 0.3 * Math.sin(Math.atan2(dy, dx) * 18), 9];
+        const hx = sdHex(dx, dy, 22);
+        if (hx < 0) { const e = -hx; return [HR + 2 + Math.min(5, e * 1.6) - (d < 16 ? (16 - d) * 0.25 : 0), e < 3 ? 13 : 12]; }
+        if (hx < 2) return [HR - 0.8, 3];
+      } else {
+        for (const pd of PADS) { const d = Math.hypot(X - pd[0], Y - pd[1]);
+          if (d < 7.5) return [HR + 1.2 + 5.5 * Math.sqrt(1 - (d / 7.5) * (d / 7.5)), 10];
+          if (d < 11.5) return [HR + 1.2 - 0.5 * smooth(9.5, 11.5, d), 14]; }
+      }
+      /* the seat grid */
+      if (X > rk.gx0 && X < rk.gx1 && Y > rk.gy0 && Y < rk.gy1) {
+        const i = Math.floor((X - rk.gx0) / rk.px), j = Math.floor((Y - rk.gy0) / rk.py);
+        const st = state[q];
+        /* a proud chip, from this cell or a neighbour, sits on top of everything */
+        if (rk.kind === "single") {
+          for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) {
+            const ii = i + a, jj = j + b; if (ii < 0 || jj < 0 || ii >= COLS || jj >= ROWS) continue;
+            const k = jj * COLS + ii; if (st[k] !== "proud") continue;
+            const P = proud[k], ccx = rk.gx0 + (ii + 0.5) * rk.px + P.dx, ccy = rk.gy0 + (jj + 0.5) * rk.py + P.dy;
+            const c = Math.cos(P.th), s = Math.sin(P.th), u = (X - ccx) * c + (Y - ccy) * s, v = -(X - ccx) * s + (Y - ccy) * c;
+            const hw = rk.phw - 1.5, hh = rk.phh - 1.5;
+            const topH = P.half ? (HR - DEP + 6) + ((P.half * u + hw) / (2 * hw)) * (DEP + 7) : HR + PT + P.tilt * u / hw + P.tv * v / hh;
+            const h = chipH(u, v, hw, hh, topH);
+            if (h != null) { gU = u; gV = v; gHW = hw; gHH = hh; gK = k; gPh = P.ph;
+              if (serpent(u, v, hw, hh, k)) return [h + 0.2, 5];
+              return [h, 6]; }
+          }
+        }
+        const k = j * COLS + i, ccx = rk.gx0 + (i + 0.5) * rk.px, ccy = rk.gy0 + (j + 0.5) * rk.py, u = X - ccx, v = Y - ccy;
+        const d = sdRect(u, v, rk.phw, rk.phh, 5);
+        if (d > CHW) { const tr = traceAt(q, X, Y); return tr ? [top - 0.35, tr] : [top, 1]; }
+        if (d > 0) return [HR - (CHW - d), 2];
+        if (st[k] !== "proud") {
+          const hw = rk.phw - 1.5, hh = rk.phh - 1.5, frost = st[k] === "frost";
+          const h = chipH(u, v, hw, hh, HR - 0.3);
+          if (h != null) { gU = u; gV = v; gHW = hw; gHH = hh; gK = k + q * 100;
+            if (frost) return [h + 0.22 * F(X / 1.4, Y / 1.4, 2), 7];
+            if (serpent(u, v, hw, hh, k + q * 100)) return [h + 0.2, 5];
+            return [h, 4]; }
+        }
+        return [HR - DEP + 0.15 * F(X / 2, Y / 2, 1), 3];
+      }
+      { const tr = traceAt(q, X, Y); if (tr) return [top - 0.35, tr]; }
+      return [top, 1];
+    }
+    /* the bench mat: fine pebbled rubber */
+    return [0.35 * F(X / 2.4, Y / 2.4, 2) + 0.18 * F(X / 9, Y / 9, 2), 0];
+  }
+
+  const height = (X, Y) => geo(X, Y)[0], material = (X, Y) => geo(X, Y)[1];
+  const MAT_T = L('#3d63dc'), MAT_B = L('#1d2a86'), MAT_V = L('#3b2fa0');
+  const ANOD = L('#2f9be8'), ANOD2 = L('#46b6f2'), CHAMF = L('#bfe6ff'), POCKET = L('#1a4fae');
+  const PEACH = L('#ffad84'), PEACH2 = L('#ffcfae'), SI = L('#7a4ff0'), FROST = L('#eee8ff'), FROST2 = L('#c9c4f4');
+  const SLATE = L('#7e7aa6'), SLATE2 = L('#4c4880'), GOLD = L('#f0b44a'), GOLD2 = L('#b8761f'), STEEL = L('#c8d8ee'), STEEL2 = L('#6f86b4');
+  const mixc = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const sc3 = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+  const albedo = (X, Y, m) => {
+    if (m === 0) { const t = smooth(0, 1350, Y), c = mixc(mixc(MAT_T, MAT_B, t), MAT_V, 0.25 + 0.2 * F(X / 400, Y / 400, 2));
+      const pool = Math.exp(-Math.pow(Math.hypot(X - 160, Y - 120) / 700, 2));
+      return sc3(mixc(c, L('#7a6ae8'), 0.35 * pool), 0.92 + 0.06 * F(X / 2.4, Y / 2.4, 2)); }
+    geo(X, Y);
+    if (m === 1) { const marks = 0.5 + 0.5 * Math.sin(Math.hypot(X - Math.round(X / 120) * 120, Y + 300) / 1.25);
+      const kk = 1 - smooth(0, 1500, X * 0.6 + Y * 0.8);
+      return sc3(mixc(ANOD, ANOD2, 0.2 + 0.5 * kk + 0.2 * F(X / 160, Y / 160, 2)), 0.93 + 0.07 * marks + 0.02 * F(X / 1.5, Y / 1.5, 1)); }
+    if (m === 2) return sc3(CHAMF, 0.94 + 0.06 * F(X / 1.2, Y / 1.2, 1));
+    if (m === 3) return sc3(POCKET, 0.9 + 0.08 * F(X / 3, Y / 3, 1));
+    if (m === 4 || m === 6) { const e = Math.min(gHW - Math.abs(gU), gHH - Math.abs(gV));
+      let c = mixc(mixc(PEACH, L('#ff9a86'), 0.5 * hash(gK + 31)), PEACH2, 0.1 + 0.25 * hash(gK + 57) + 0.12 * F(gU / 6 + gK, gV / 6, 2));
+      c = mixc(c, m === 4 ? L('#e07a8c') : PEACH2, 0.5 * smooth(5, 0, e));
+      return sc3(c, 0.97 + 0.04 * F(X / 2, Y / 2, 1)); }
+    if (m === 5) return mixc(SI, L('#3fb4e8'), 0.5 + 0.5 * Math.sin(gV * 0.25 + gK));
+    if (m === 7) return sc3(mixc(FROST, FROST2, 0.35 + 0.35 * F(X / 3, Y / 3, 2)), 1);
+    if (m === 8) return STEEL;
+    if (m === 11) return sc3(STEEL2, 0.6);
+    if (m === 9) { const br = 0.5 + 0.5 * Math.sin((gS + gQ * 1.4) / 2.3) * Math.sin((gS - gQ * 1.4) / 2.3);
+      return mixc(SLATE2, SLATE, 0.35 + 0.65 * br); }
+    if (m === 10) return mixc(GOLD2, GOLD, 0.7 + 0.3 * Math.sin(gS / 1.7));
+    if (m === 12) return mixc(STEEL, STEEL2, 0.25);
+    if (m === 13) return STEEL;
+    if (m === 14) return sc3(GOLD, 0.9);
+    if (m === 15) return sc3(mixc(SLATE2, L('#6a5a78'), 0.5 + 0.5 * F(X / 5, Y / 5, 2)), 0.85);
+    if (m === 16) return mixc(GOLD2, GOLD, 0.75 + 0.25 * F(X / 2, Y / 2, 1));
+    return MAT_B;
+  };
+
+  const RL = TXLOOK.reliefLight();
+  TXBENCH.relief(cx, { ...RL, x: 0, y: 0, w: 1080, h: 1350, scale: 2, height, material, albedo,
+    spec: { 0: [0.05, 6], 1: [0.45, 26], 2: [1.6, 50], 3: [0.12, 10], 4: [1.3, 90], 5: [1.2, 50], 6: [1.4, 90], 7: [0.06, 6], 8: [1.5, 50], 9: [0.12, 8], 10: [1.5, 36], 11: [0.2, 10], 12: [1.3, 40], 13: [1.6, 60], 14: [1.3, 30], 15: [0.1, 8], 16: [1.5, 40] },
+    ambient: 0.47, diffuse: 1.3, ao: 0.8, aoRadius: 8, shadow: 0.88, softness: 3, castLength: 260, dither: true, visBlur: 1, visSharp: [4, 5, 6, 7, 15, 16] });
+
+  /* the labels, seated on each rack's header on its outer side */
+  { const lL = document.getElementById("labL"), lR = document.getElementById("labR");
+    lL.style.left = (R0.x0 + 46) + "px"; lL.style.top = (R0.y0 + HDR / 2 - lL.offsetHeight / 2) + "px";
+    lR.style.left = (R1.x1 - 46 - lR.offsetWidth) + "px"; lR.style.top = (R1.y0 + HDR / 2 - lR.offsetHeight / 2) + "px";
+    const a = lL.getBoundingClientRect(), b = lR.getBoundingClientRect();
+    if (a.right > PORT[0] - 26) throw new Error("left label runs into the port");
+    if (b.left < PADS[2][0] + 14) throw new Error("right label runs into the pads"); }
+  { const d = document.querySelector(".dek").getBoundingClientRect(); if (d.bottom > 1222) throw new Error("dek runs into the footer band, bottom " + d.bottom);
+    const h = document.getElementById("hook").getBoundingClientRect(); if (h.top < RACKS[0].y1 + 20) throw new Error("hook overlaps the racks"); }
+
+  CH.seat(cx, { a: 0.4, fade: 150 });
+  CH.seat(cx, { sel: '.kick, .count', a: 0.25, fade: 80 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.55, height: 220 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

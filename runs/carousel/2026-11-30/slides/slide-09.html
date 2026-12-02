@@ -1,0 +1,347 @@
+<!doctype html>
+<!-- BESPOKE, 2026-11-30, frame 9 of 9, STILL ON THE BENCH. A lit lab interior high in a Houston building, through
+     txthree.js at eye height on the bench edge: the peach skin patch lies on its clear handling film on a maple butcher
+     block bench, bitten by exactly FIG.channels gold clips whose gold leads loop across the wood into a small bare radio
+     board. Behind the bench the glazing opens onto a v2wonder sky over a hazed skyline. The far world is focused soft
+     from a depth pass, the bench and the patch stay sharp. No robot, prosthetic, glove or wearable. No numeral, no text,
+     no logo in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:90px; top:138px; width:900px; text-align:center; letter-spacing:0.012em">Rice says it could help robots, prosthetics and wearables</h1>
+<p class="dek" data-follow="20" style="left:150px; width:780px; font-size:30px; text-align:center">The study appeared in the journal Science Advances. The release says more work is still needed to expand what the technology can do.</p>
+
+<script>window.FIG = {"channels": 3};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-11-30-skin-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Still on the bench", counter: "09 / 09", src: "c16 c2 c15", fit: { min: 64, max: 92, maxLines: 3 } });
+
+  /* ---- HONEST: the lead count is read from FIG and checked against what is built ---- */
+  const FIG = window.FIG;
+  const NCH = FIG.channels;
+  if (!(Number.isInteger(NCH) && NCH > 0)) throw new Error('FIG.channels is not a count: ' + NCH);
+
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+  const rnd = CH.rng(CH.SEED + 9);
+
+  /* the lab sits high in a Houston building: the bench top stands BT metres over the street */
+  const BT = 90;
+  const R = CH.stage(TXT, gl, W, { fov: 60, near: 0.004, far: 4000, fog: 0.0005 });
+
+  /* ---- THE CAMERA: eye height at the bench edge, close on the patch ---- */
+  const FOV = 60;
+  const FROM = [-0.008, BT + 0.025, 0.074];
+  const PC = [0.008, BT + 0.001, 0.012];
+  const LOOK = CH.aim(THREE, R, TXT, FROM, PC, 560, 950, FOV);
+  TXT.frame(R, { fov: FOV, from: FROM, look: LOOK });
+
+  /* ---- THE WORLD: the wonder sky through the glass ---- */
+  TXT.sky(R, 'v2wonder');
+  R.scene.fog.density = 0.0026;
+
+  /* ---- THE CITY under the window: hazed towers and low blocks, no sign, no logo ---- */
+  const winTex = (hue) => CH.canvasTex(THREE, 128, 256, (g, w, h) => {
+    g.fillStyle = hue; g.fillRect(0, 0, w, h);
+    for (let y = 6; y < h; y += 10) for (let x = 4; x < w; x += 9) {
+      const k = rnd(); g.fillStyle = k > 0.82 ? 'rgba(255,214,160,0.75)' : 'rgba(180,205,255,' + (0.25 + k * 0.3).toFixed(2) + ')'; g.fillRect(x, y, 6, 6);
+    }
+  });
+  const towerMats = ['#7f8fd0', '#8f96d8', '#9a8cc8', '#7a98c8'].map((c, i) => { const m = new THREE.MeshStandardMaterial({ map: winTex(c), color: 0xffffff, metalness: 0.45, roughness: 0.3, name: 'tower-glass' }); m.userData.txSurface = false; return m; });
+  const city = new THREE.Group();
+  const tower = (th, dist, h, w, mi) => {
+    const t = new THREE.Mesh(new THREE.BoxGeometry(w, h, w * (0.7 + rnd() * 0.6)), towerMats[mi % towerMats.length]);
+    t.position.set(Math.sin(th) * dist, h / 2, -Math.cos(th) * dist); t.rotation.y = rnd() * 0.6 - 0.3; t.userData.txBevel = false; city.add(t);
+  };
+  {
+    const low = new THREE.MeshStandardMaterial({ color: 0xc9826a, roughness: 0.85, name: 'roof-membrane' }); low.userData.txSurface = false;
+    const geo = new THREE.BoxGeometry(1, 1, 1), n = 900, im = new THREE.InstancedMesh(geo, low, n), M = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
+    for (let i = 0; i < n; i++) {
+      const th = (rnd() - 0.5) * 1.6, dist = 160 + rnd() * 1600, h = 6 + rnd() * 22, w = 20 + rnd() * 40;
+      M.compose(V(Math.sin(th) * dist, h / 2, -Math.cos(th) * dist), q.setFromAxisAngle(V(0, 1, 0), rnd()), V(w, h, w * (0.6 + rnd())));
+      im.setMatrixAt(i, M); im.setColorAt(i, c.set([0xf0a878, 0xe89a8a, 0xd6a0c8, 0xf4bc88][i % 4]));
+    }
+    im.userData.txBevel = false; city.add(im);
+  }
+  const street = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshStandardMaterial({ color: 0xf2b48c, roughness: 0.95, name: 'street-asphalt' }));
+  street.material.userData.txSurface = false; street.rotation.x = -Math.PI / 2; city.add(street);
+  R.scene.add(city);
+
+  /* ---- THE LAB: the glazing behind the bench, a cobalt anodised frame, and the bench itself ---- */
+  const BZ0 = 0.07, BZ1 = -0.40;   /* the bench runs back to the window wall */              /* bench front and back edges, metres from the patch */
+  const frameMat = new THREE.MeshPhysicalMaterial({ color: 0xb8c0e8, metalness: 0.8, roughness: 0.3, clearcoat: 0.4, name: 'anodised-alu-frame' });
+
+  /* THE WINDOW WALL: a curtain wall right behind the bench, its mullions placed through the camera so they frame the
+     type at the edges of the frame, a deep sill under the glass and the jamb returns either side */
+  const rayAt = (sx, sy, z) => { R.camera.updateMatrixWorld(true); const o = R.camera.position.clone(), d = V(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0.5).unproject(R.camera).sub(o).normalize(); const t = (z - o.z) / d.z; return o.add(d.multiplyScalar(t)); };
+  const WZ = BZ1 - 0.03;
+  /* a three pane window: two thin aluminium mullions and the head placed through the camera, the sky past them */
+  const mullMat = new THREE.MeshPhysicalMaterial({ color: 0xd2d8ee, metalness: 0.8, roughness: 0.36, clearcoat: 0.3, name: 'anodised-alu-mullion' });
+  const mulls = [];
+  for (const sx of [64, 1060]) {
+    const at = rayAt(sx, 330, WZ);
+    const m = TXT.roundedBox(0.024, 3.0, 0.05, 0.004, mullMat); m.position.set(at.x, BT + 1.5, WZ); m.castShadow = false; R.scene.add(m); mulls.push(m);
+    const bead = TXT.roundedBox(0.008, 3.0, 0.008, 0.002, frameMat); bead.position.set(at.x, BT + 1.5, WZ - 0.03); R.scene.add(bead);
+  }
+  if (mulls.length !== 2) throw new Error('the window wants two mullions for three panes');
+  /* cloud lit by the low sun along the top of the pane, kept above the kicker so the type stands on clear cobalt */
+  { const ctex = CH.glowTex(THREE), crng = CH.rng(CH.SEED + 91); R.camera.updateMatrixWorld(true);
+    for (let k = 0; k < 16; k++) {
+      const sx = 100 + k * 60 + crng() * 30, sy = 8 + crng() * 26, dist = 700;
+      const d = V(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize();
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: ctex, color: k % 3 ? 0xffe4cc : 0xfff0e2, transparent: true, opacity: 0.5 + crng() * 0.2, depthWrite: false, fog: false }));
+      const sz = dist * (0.09 + crng() * 0.07); sp.scale.set(sz * 1.8, sz, 1); sp.position.copy(R.camera.position).add(d.multiplyScalar(dist)); R.scene.add(sp);
+    } }
+  /* the glass itself: two soft diagonal sheens on the pane between the mullions, so the opening reads as glazing */
+  { const shTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    const a0 = rayAt(64, 330, WZ), a1 = rayAt(1060, 330, WZ), pw = a1.x - a0.x;
+    for (const [fx, ww, op] of [[0.22, 0.09, 0.10], [0.36, 0.035, 0.08]]) {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(pw * ww, 1.6), new THREE.MeshBasicMaterial({ map: shTex, color: 0xfff4ea, transparent: true, opacity: op, depthWrite: false, blending: THREE.AdditiveBlending, name: 'window-glass-sheen' }));
+      m.material.userData.txSurface = false; m.position.set(a0.x + pw * fx, BT + 0.75, WZ - 0.012); m.rotation.z = -0.5; R.scene.add(m);
+    } }
+  const sill = TXT.roundedBox(2.4, 0.014, 0.07, 0.004, mullMat); sill.position.set(0, BT + 0.007, WZ + 0.005); R.scene.add(sill);
+  /* soft steel instruments on the sill: a stainless dewar and a ring stand rod */
+  const ss = new THREE.MeshPhysicalMaterial({ color: 0xdfe4f0, metalness: 0.85, roughness: 0.3, name: 'stainless-brushed' });
+  { const at = rayAt(175, 600, WZ + 0.01);
+    const prof = [[0, 0], [0.038, 0], [0.041, 0.004], [0.041, 0.11], [0.036, 0.118], [0.03, 0.12], [0.03, 0.13], [0, 0.13]];
+    const dw = TXT.lathe(prof, ss, { segments: 64 }); dw.position.set(at.x, BT + 0.014, WZ + 0.01); dw.castShadow = true; R.scene.add(dw); }
+  { const at = rayAt(905, 600, WZ + 0.01), st = new THREE.Group();
+    const base = TXT.roundedBox(0.09, 0.01, 0.05, 0.003, ss); base.position.y = 0.005; st.add(base);
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.17, 32), ss); rod.position.set(0.03, 0.095, 0); st.add(rod);
+    const boss = TXT.roundedBox(0.02, 0.024, 0.02, 0.003, ss); boss.position.set(0.03, 0.12, 0); st.add(boss);
+    st.position.set(at.x, BT + 0.014, WZ + 0.01); shadowAll(st); R.scene.add(st); }
+  /* lab instruments back on the bench, soft in the depth: an aluminium probe stand and a stainless rule */
+  const alu = CH.aluMat(K);
+
+  /* the bench: maple butcher block strips running toward the window, oiled */
+  /* the bench top: a matte maple laminate, planar mapped, its print a soft long grain across the bench with no strips to
+     converge, so the top reads as one calm warm surface that the clips and their shadows sit on */
+  const woodTex = CH.canvasTex(THREE, 2048, 2048, (g, w, h) => {
+    g.fillStyle = '#dca46c'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 70; i++) { const y = rnd() * h, hh = 40 + rnd() * 160, a = 0.025 + rnd() * 0.04; g.fillStyle = rnd() > 0.5 ? 'rgba(170,96,44,' + a + ')' : 'rgba(250,200,140,' + a + ')'; g.fillRect(0, y, w, hh); }
+    for (let l = 0; l < 900; l++) {
+      const y0 = rnd() * h, a = 0.02 + rnd() * 0.05, ph = rnd() * 6, amp = 2 + rnd() * 10, x0 = rnd() * w, len = 200 + rnd() * 900;
+      g.strokeStyle = 'rgba(140,72,30,' + a + ')'; g.lineWidth = 0.8 + rnd() * 1.6; g.beginPath(); g.moveTo(x0, y0);
+      for (let x = 0; x <= len; x += 24) g.lineTo(x0 + x, y0 + Math.sin((x0 + x) * 0.004 + ph) * amp); g.stroke();
+    }
+    for (let i = 0; i < 4000; i++) { g.fillStyle = 'rgba(120,64,28,' + (0.03 + rnd() * 0.05) + ')'; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2, 1); }
+  });
+  const benchMat = new THREE.MeshPhysicalMaterial({ map: woodTex, color: 0xffffff, roughness: 0.7, clearcoat: 0, name: 'maple-laminate-matte' });
+  benchMat.userData.txSurface = 'plastic';
+  const BW = 2.0, BD = BZ0 - BZ1;
+  const bench = TXT.roundedBox(BW, 0.04, BD, 0.004, benchMat);
+  woodTex.wrapS = woodTex.wrapT = THREE.RepeatWrapping; woodTex.repeat.set(3, 0.6);
+  bench.position.set(0, BT - 0.02, (BZ0 + BZ1) / 2); bench.receiveShadow = true; bench.castShadow = true; R.scene.add(bench);
+
+  /* ---- THE PATCH on its handling film ---- */
+  const patch = K.make('skin_patch', { leads: NCH });
+  /* the skin warmed: a clear peach elastomer drawn as a tinted glaze rather than a transmission pass, so it carries
+     its own peach over the cobalt liner instead of transmitting the room behind it */
+  const warm = new THREE.MeshPhysicalMaterial({ color: 0xffb890, metalness: 0, roughness: 0.3, transparent: true, opacity: 0.84, depthWrite: false,
+    clearcoat: 0.25, clearcoatRoughness: 0.2, sheen: 0.5, sheenColor: 0xffd6bc, specularIntensity: 0.5, emissive: 0xa05030, emissiveIntensity: 0.45, name: 'elastomer-clear' });
+  warm.userData.txSurface = false;
+  let pads = 0, slabs = 0, PADS = [];
+  patch.traverse((m) => {
+    if (!m.isMesh) return;
+    if (m.geometry && m.geometry.type === 'TubeGeometry' && Math.abs(m.rotation.y) > 0.1) m.scale.x = 0.78;   /* the cross ribbons stay inside the 20 mm slab */
+    if (m.geometry && m.geometry.type === 'BoxGeometry' && m.material && m.material.metalness < 0.5) { m.material = warm; m.castShadow = false; slabs++; }
+    if (m.material && m.material.metalness === 1 && Math.abs(m.position.z - (0.01 - 0.0016)) < 1e-6) { pads++; PADS.push(m.position.clone()); }
+  });
+  if (slabs < 2) throw new Error('the elastomer slabs were not found to warm: ' + slabs);
+  if (pads !== NCH) throw new Error('the patch carries ' + pads + ' contact pads, FIG.channels is ' + NCH);
+  const PW = 0.03, PD = 0.02, FILM_T = 0.00014;
+  const film = TXT.roundedBox(0.042, FILM_T, 0.036, 0.0006, new THREE.MeshPhysicalMaterial({ color: 0xc4d2f4, roughness: 0.5, metalness: 0, specularIntensity: 0.4, name: 'release-liner-film' }));
+  film.material.userData.txSurface = false;
+  film.position.set(0, BT + FILM_T / 2 + 0.00003, -0.002); film.receiveShadow = true; R.scene.add(film);
+  /* a peel tab lifted at the film's back left corner */
+  patch.position.set(0, BT + FILM_T, 0); R.scene.add(patch);
+  let PTOP = 0; { const bb = new THREE.Box3().setFromObject(patch); PTOP = bb.max.y; }
+
+  /* ---- THE CLIPS: gold micro alligator clips, one per channel, each biting a pad ---- */
+  const gold = new THREE.MeshPhysicalMaterial({ color: 0xd9a548, metalness: 1, roughness: 0.24, clearcoat: 0.2, name: 'gold-plated-brass' });
+  gold.userData.txSurface = 'metal';
+  /* flat gold (pads, tabs, knurl) in a satin plate, so a flat face shows gold rather than mirroring the cobalt sky */
+  const goldSatin = new THREE.MeshPhysicalMaterial({ color: 0xe8b04a, metalness: 0.5, roughness: 0.42, emissive: 0x4a2a06, emissiveIntensity: 0.5, name: 'gold-plate-satin' });
+  goldSatin.userData.txSurface = false;
+  patch.traverse((m) => { if (m.isMesh && m.material && m.material.metalness === 1) m.material = goldSatin; });
+  /* THE CLIPS, rebuilt: stainless bodies with rounded edges, tapered serrated gold jaws that close on the patch's gold
+     pad edge, a riveted pivot with its coil spring, and the insulated lead leaving the rear grip */
+  const clipSteel = new THREE.MeshPhysicalMaterial({ color: 0xe6e9f0, metalness: 0.78, roughness: 0.46, clearcoat: 0.15, name: 'stainless-clip-body' });
+  clipSteel.userData.txSurface = 'brushed';
+  const ext = (pts, depth, mat, taper) => {
+    const m = TXT.extrude(pts, depth, mat, { bevelThickness: 0.00034, bevelSize: 0.0003, bevelSegments: 5 });
+    m.geometry.translate(0, 0, -depth / 2); m.geometry.rotateY(-Math.PI / 2);
+    if (taper) { const P = m.geometry.attributes.position; for (let k = 0; k < P.count; k++) { const z = P.getZ(k); if (z < taper[0]) P.setX(k, P.getX(k) * (taper[1] + (1 - taper[1]) * Math.max(0, z) / taper[0])); } P.needsUpdate = true; m.geometry.computeVertexNormals(); }
+    return m;
+  };
+  const makeClip = (top) => {
+    const g = new THREE.Group(), wJ = 0.0024, JL = 0.006, tooth = 0.0003;
+    /* upper jaw, gold: serrated underside closing on the pad, tapered to the tip */
+    const uj = [[0, top]];
+    for (let k = 0; k < 6; k++) { uj.push([0.0005 + k * 0.001, top - tooth]); uj.push([0.001 + k * 0.001, top]); }
+    uj.push([JL + 0.0004, top + 0.0002], [JL + 0.0004, top + 0.0013], [0.0002, top + 0.0005]);
+    g.add(ext(uj, wJ, gold, [JL, 0.55]));
+    /* upper arm, steel: from the jaw root over the pivot to the rounded thumb grip */
+    g.add(ext([[JL, top + 0.0001], [0.009, top + 0.0011], [0.0168, top + 0.0027], [0.0178, top + 0.0036], [0.0170, top + 0.0045], [0.009, top + 0.0026], [JL, top + 0.0014]], wJ * 1.05, clipSteel));
+    /* lower jaw, gold: teeth up under the liner edge */
+    const lj = [[0, 0.00002], [JL + 0.0004, 0.00002], [JL + 0.0004, 0.0008]];
+    for (let k = 5; k >= 0; k--) { lj.push([0.001 + k * 0.001, 0.00055]); lj.push([0.0005 + k * 0.001, 0.00055 + tooth]); }
+    lj.push([0, 0.00045]);
+    g.add(ext(lj, wJ * 0.95, gold, [JL, 0.55]));
+    /* lower arm, steel, with the kick at the tail where the lead is crimped */
+    g.add(ext([[JL, 0.00002], [0.0168, 0.0009], [0.0178, 0.0017], [0.0168, 0.0022], [0.009, 0.0013], [JL, 0.0009]], wJ, clipSteel));
+    /* the pivot: a rivet with domed heads and the coil spring wound proud of the arms */
+    const pivY = (top + 0.0012 + 0.0013) / 2 + 0.0002, pivZ = 0.0095;
+    const piv = new THREE.Mesh(new THREE.CylinderGeometry(0.0005, 0.0005, wJ + 0.0018, 18), clipSteel); piv.rotation.z = Math.PI / 2; piv.position.set(0, pivY, pivZ); g.add(piv);
+    for (const sx of [-1, 1]) { const hd = new THREE.Mesh(new THREE.SphereGeometry(0.00075, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2), clipSteel); hd.rotation.z = -sx * Math.PI / 2; hd.position.set(sx * (wJ / 2 + 0.0009), pivY, pivZ); g.add(hd); }
+    const hel = []; for (let k = 0; k <= 120; k++) { const t = k / 120, a = t * Math.PI * 2 * 4.5; hel.push([-wJ * 0.72 + t * wJ * 1.44, pivY + Math.sin(a) * 0.00118, pivZ + Math.cos(a) * 0.00118]); }
+    g.add(TXT.tube(hel, 0.0002, clipSteel, { segments: 300, radial: 8 }));
+    /* grip ridges across the thumb lever */
+    for (let k = 0; k < 5; k++) { const x = 0.0118 + k * 0.0011, y = top + 0.0027 + (x - 0.009) / (0.017 - 0.009) * 0.0019 + 0.0001; const rb = TXT.roundedBox(wJ * 0.9, 0.00028, 0.00036, 0.0001, clipSteel); rb.position.set(0, y, x); rb.rotation.x = -0.24; g.add(rb); }
+    /* the crimp sleeve at the rear grip */
+    const barrel = TXT.lathe([[0, 0], [0.00085, 0], [0.0009, 0.0004], [0.0009, 0.0028], [0.0008, 0.0034], [0, 0.0034]], clipSteel, { segments: 24 });
+    barrel.rotation.x = Math.PI / 2; barrel.position.set(0, 0.0012, 0.0176); g.add(barrel);
+    g.userData.tail = V(0, 0.0012, 0.0212);
+    return shadowAll(g);
+  };
+  /* gold contact tabs: each pad carried out past the patch's front edge onto the liner, where a clip can bite it */
+  const TAB_T = 0.00012, tabs = [];
+  const clips = [], tails = [];
+  const yaws = [0.35, 0.35, 0.35];   /* parallel clips, angled to the right, so the leads leave toward the board */
+  if (yaws.length < NCH) throw new Error('no yaw planned for every channel');
+  PADS.sort((a, b) => a.x - b.x);
+  for (let i = 0; i < NCH; i++) {
+    const p = PADS[i];
+    const tab = TXT.roundedBox(0.0036, TAB_T, 0.0072, 0.0003, goldSatin); tab.position.set(p.x, BT + FILM_T + 0.00003 + TAB_T / 2, 0.0112); tab.receiveShadow = true; R.scene.add(tab); tabs.push(tab);
+    const CS = 0.82;   /* a micro clip about 15 mm long */
+    const c = makeClip((PTOP - BT + 0.00005) / CS); c.scale.setScalar(CS);
+    c.position.set(p.x, BT, 0.0079);   /* the tip reaches over the patch edge onto its gold pad */ c.rotation.y = yaws[i];
+    R.scene.add(c); clips.push(c);
+    c.updateMatrixWorld(true); tails.push(c.userData.tail.clone().applyMatrix4(c.matrixWorld));
+  }
+  if (tabs.length !== NCH) throw new Error('drew ' + tabs.length + ' contact tabs, FIG.channels is ' + NCH);
+  if (clips.length !== NCH) throw new Error('drew ' + clips.length + ' clips, FIG.channels is ' + NCH);
+
+  /* ---- THE RADIO BOARD, beside the patch, back right ---- */
+  const board = K.make('radio_board');
+  board.traverse((m) => { if (m.isMesh && m.material && m.material.name === '' && m.material.color && m.material.color.getHex() === CH.GREENPCB) {} });
+  const BX = 0.031, BZc = -0.024;
+  board.position.set(BX, BT, BZc); board.rotation.y = -0.12; R.scene.add(board);
+  /* a few parts on it: a crystal, two passives, a header strip of three pads the leads land on */
+  const steel = CH.steelMat(K);
+  const xtal = TXT.roundedBox(0.0032, 0.0008, 0.0014, 0.0003, steel); xtal.position.set(0.004, 0.002, -0.004); board.add(xtal);
+  const cer = K.mat('sk-cer', { color: 0xc9a27a, roughness: 0.5 }, true);
+  for (let i = 0; i < 4; i++) { const r = TXT.roundedBox(0.0016, 0.0006, 0.0008, 0.0002, cer); r.position.set(-0.009 + i * 0.0022, 0.0019, 0.0048); board.add(r); }
+  board.updateMatrixWorld(true);
+  const landing = [];
+  for (let i = 0; i < NCH; i++) {
+    const lp = V(-0.0095 + i * 0.0042, 0.0018, 0.0062);
+    const pad = TXT.roundedBox(0.0026, 0.0003, 0.0022, 0.0001, gold); pad.position.copy(lp); board.add(pad);
+    const blob = new THREE.Mesh(new THREE.SphereGeometry(0.0009, 16, 12), gold); blob.scale.y = 0.55; blob.position.set(lp.x, lp.y + 0.0003, lp.z); board.add(blob);
+    landing.push(lp.clone().applyMatrix4(board.matrixWorld));
+  }
+  shadowAll(board);
+
+  /* ---- THE LEADS: gold wires from each clip, nested loops round the front of the patch to the board ---- */
+  const leadMat = new THREE.MeshPhysicalMaterial({ color: 0xe0ad55, metalness: 1, roughness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.2, name: 'gold-enamel-wire' });
+  leadMat.userData.txSurface = 'metal';
+  const RW = 0.00042; let leads = 0;
+  /* the insulation: a clear silicone jacket over the gold conductor, stripped back where it lands on the board */
+  const sheathMat = new THREE.MeshPhysicalMaterial({ color: 0xf2f5ff, roughness: 0.18, metalness: 0, transparent: true, opacity: 0.42, clearcoat: 1, clearcoatRoughness: 0.1, depthWrite: false, name: 'silicone-jacket-clear' });
+  sheathMat.userData.txSurface = false;
+  for (let i = 0; i < NCH; i++) {
+    const t = tails[i], e = landing[NCH - 1 - i], k = NCH - 1 - i;
+    const r = NCH - 1 - i;                       /* loop rank: the leftmost clip takes the outermost loop */
+    const dir = V(Math.sin(yaws[i]), 0, Math.cos(yaws[i]));
+    const y0 = BT + RW;
+    const p2 = [t.x + dir.x * 0.005, t.z + dir.z * 0.005];
+    const pts = [
+      [t.x, t.y, t.z],
+      [t.x + dir.x * 0.0025, BT + 0.0007, t.z + dir.z * 0.0025],
+      [p2[0], y0, p2[1]],
+      [p2[0] + 0.012 + r * 0.0012, y0, p2[1] + 0.0055 + r * 0.0006],
+      [p2[0] + 0.026 + r * 0.0022, y0, p2[1] + 0.006 + r * 0.0008],
+      [e.x + 0.03 + r * 0.004, y0, e.z + 0.02 + r * 0.002],
+      [e.x + 0.012 + r * 0.002, y0, e.z + 0.006 + r * 0.0015],
+      [e.x + 0.0025, BT + 0.0011, e.z + 0.0025],
+      [e.x, e.y + 0.0002, e.z]
+    ];
+    const w = TXT.tube(pts, RW * 0.55, leadMat, { segments: 260, radial: 10, tension: 0.4 }); w.castShadow = true; w.receiveShadow = true; R.scene.add(w); leads++;
+    const sh = TXT.tube(pts.slice(0, -2), RW * 1.15, sheathMat, { segments: 260, radial: 14, tension: 0.4 }); sh.castShadow = true; R.scene.add(sh);
+  }
+  if (leads !== NCH) throw new Error('drew ' + leads + ' leads, FIG.channels is ' + NCH);
+
+  /* contact at true size: TXT.contact pads every footprint by 20 cm, which would bury a 30 mm patch, so the
+     bench gets its own soft occlusion decals, sized to each footprint in millimetres */
+  const aoTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.55, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const contactAt = (obj, pad, a) => {
+    obj.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(obj), c = bb.getCenter(V(0, 0, 0)), sz = bb.getSize(V(0, 0, 0));
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(sz.x + pad, sz.z + pad), new THREE.MeshBasicMaterial({ map: aoTex, color: 0x1a1240, transparent: true, opacity: a, depthWrite: false }));
+    m.rotation.x = -Math.PI / 2; m.position.set(c.x, BT + 0.00001, c.z); m.renderOrder = 1; m.userData.txSurface = false; R.scene.add(m); return m;
+  };
+  contactAt(film, 0.003, 0.4); contactAt(board, 0.005, 0.6);
+  clips.forEach((c) => contactAt(c, 0.003, 0.55));
+  /* where each jaw closes on its gold tab: a tight occlusion on the tab under the mouth */
+  tabs.forEach((t) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.0034, 0.0026), new THREE.MeshBasicMaterial({ map: aoTex, color: 0x24104a, transparent: true, opacity: 0.7, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set(t.position.x, t.position.y + TAB_T / 2 + 0.000006, t.position.z + 0.0005); R.scene.add(m); });
+  if (tabs.length !== NCH) throw new Error('tab count drifted from FIG.channels');
+
+  /* ---- THE KEY: late sun through the glass, behind and left, so shadows run toward the viewer ---- */
+  { const spec = CH.rigSpec(W, 0.32, 4096); TXT.deckRig(R, spec, Object.assign(CH.rigOpts([0.01, BT, -0.01], { distance: 4, shadowFar: 10, normalBias: 0.0009 }), { light: { az: 202, el: 26 } })); }
+  if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = 1.1;
+
+
+  /* ---- THE SHOT, then a depth pass: the bench and patch stay sharp, the world past the glass goes soft ---- */
+  const shot = await TXT.snapshot(R, {});
+  const WW = gl.width, HH = gl.height;
+  const sharp = document.createElement('canvas'); sharp.width = WW; sharp.height = HH; sharp.getContext('2d').drawImage(gl, 0, 0);
+  const depthMat = new THREE.ShaderMaterial({ toneMapped: false, fog: false,
+    vertexShader: 'varying float vD; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vD = -mv.z; gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'varying float vD; void main(){ float m = smoothstep(0.9, 4.0, vD); gl_FragColor = vec4(m, m, m, 1.0); }' });
+  const instDepth = new THREE.ShaderMaterial({ toneMapped: false, fog: false,
+    vertexShader: 'varying float vD; void main(){ vec4 mv = modelViewMatrix * instanceMatrix * vec4(position,1.0); vD = -mv.z; gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'void main(){ gl_FragColor = vec4(1.0); }' });
+  const saved = [];
+  R.scene.traverse((m) => { if ((m.isMesh || m.isInstancedMesh) && m.material) { saved.push([m, m.material, m.visible]); const tr = m.material.transparent || m.userData.txSky; m.material = m.isInstancedMesh ? instDepth : depthMat; if (tr) m.visible = false; } });
+  const bg = R.scene.background, fogS = R.scene.fog, tm = R.renderer.toneMapping;
+  R.scene.background = new THREE.Color(1, 1, 1); R.scene.fog = null; R.renderer.toneMapping = THREE.NoToneMapping;
+  R.renderer.render(R.scene, R.camera);
+  const mask = document.createElement('canvas'); mask.width = WW; mask.height = HH; mask.getContext('2d').drawImage(gl, 0, 0);
+  saved.forEach(([m, mat, v]) => { m.material = mat; m.visible = v; });
+  R.scene.background = bg; R.scene.fog = fogS; R.renderer.toneMapping = tm;
+  /* composite: the far world from a blurred copy, the near from the sharp one, blended by depth */
+  const comp = document.createElement('canvas'); comp.width = WW; comp.height = HH; const cc = comp.getContext('2d');
+  cc.filter = 'blur(28px)'; cc.drawImage(sharp, 0, 0); cc.filter = 'none';
+  const sd = sharp.getContext('2d').getImageData(0, 0, WW, HH), md = mask.getContext('2d').getImageData(0, 0, WW, HH);
+  for (let i = 0; i < sd.data.length; i += 4) sd.data[i + 3] = 255 - md.data[i];
+  const near = document.createElement('canvas'); near.width = WW; near.height = HH; near.getContext('2d').putImageData(sd, 0, 0);
+  cc.drawImage(near, 0, 0);
+  const cx = CH.develop(shot, comp);
+  /* the seat spans the whole window band, so its own falloff lands above the kicker line and below the dek, never across a line of type */
+  CH.seat(cx, { a: 0.38, fade: 200 });
+  CH.seat(cx, { sel: '.dek', a: 0.5, fade: 110 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.72, height: 280 });
+  CH.seat(cx, { sel: '.tx-site', a: 0.85, fade: 50 });
+  CH.seat(cx, { sel: '.src', a: 0.55, fade: 70 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>
