@@ -179,6 +179,67 @@ def describe(moment):
     return local.strftime('%a %b %d, %I:%M %p').replace(' 0', ' ') + ' Central'
 
 
+# X series (owner, December 2nd, 2026). X is built for volume, so each daily run adds up to
+# X_SERIES_MAX extra X posts (segment_index 1 and up) to its main X post: a text post and a
+# single image post written from a different angle of the same story. They take their own Central
+# slots, between the main X slots, and never the evening.
+# Sources (checked December 2nd, 2026):
+#   * Buffer, "The Best Time to Post on Twitter/X in 2026" (8.7M posts, March 2026): 9, 10 and
+#     11 AM local lead every day, 8 AM next, 6 to 11 PM significantly lower every day.
+#   * Buffer, "Best Content Format on Social Platforms in 2026" (March 2026): X median engagement
+#     rate text 3.56%, images 3.40%, video 2.96%, links 2.25%.
+#   * Buffer, "How the Twitter (Now X) Algorithm Works in 2026": replies are the strongest signal,
+#     three to five posts a day suggested, no more than one or two hashtags.
+#   * Upload-Post (December 1st, 2026, live refusals on this account): at most 10 X posts per
+#     profile in a ROLLING 24 hours, judged at the scheduled time, and refused or failed attempts
+#     count. So extras keep every rolling 24 hours at X_BUDGET or fewer, leaving room for the
+#     agency-find stories and anything breaking.
+X_EXTRA_WINDOWS = {'daily': [(8, 0), (11, 30), (13, 45), (16, 30)], 'confidence': 'moderate'}
+X_SERIES_MAX = 3
+X_ROLLING_CAP = 10
+X_BUDGET = 8
+X_EXTRA_SPACING_MINUTES = 60
+X_EXTRA_FRESH_HOURS = 36
+
+
+def x_window_ok(known, candidate, limit=X_BUDGET):
+    """True when adding `candidate` keeps every rolling 24 hours at `limit` X posts or fewer."""
+    day = timedelta(hours=24)
+    events = sorted(list(known) + [candidate])
+    for end in events:
+        if candidate <= end < candidate + day:
+            if sum(1 for moment in events if end - day < moment <= end) > limit:
+                return False
+    return True
+
+
+def plan_x_extra(now, known=(), limit=X_BUDGET):
+    """Return (slot, note) for one X extra, or (None, reason) when none fits the budget.
+
+    `known` holds every X post of the profile the budget must see: published or failed posts
+    from history and pending scheduled ones. An extra is only worth posting while the story is
+    fresh, so it never looks past X_EXTRA_FRESH_HOURS."""
+    now = now.astimezone(timezone.utc)
+    earliest = now + timedelta(minutes=LEAD_MINUTES)
+    latest = now + timedelta(hours=X_EXTRA_FRESH_HOURS)
+    spacing = timedelta(minutes=X_EXTRA_SPACING_MINUTES)
+    first_day = to_local(now).date()
+    known = list(known)
+    for offset in range(3):
+        day = first_day + timedelta(days=offset)
+        hours = X_EXTRA_WINDOWS.get('weekend', X_EXTRA_WINDOWS['daily']) if day.weekday() >= 5 else X_EXTRA_WINDOWS['daily']
+        for h, m in hours:
+            slot = to_utc(datetime.combine(day, time(h, m)))
+            if slot < earliest or slot > latest:
+                continue
+            if any(abs(slot - taken) < spacing for taken in known):
+                continue
+            if x_window_ok(known, slot, limit):
+                return slot, 'next X extra slot inside the budget of ' + str(limit) + ' a day'
+    return None, ('X budget full: no X extra slot in the next ' + str(X_EXTRA_FRESH_HOURS) +
+                  ' hours keeps every rolling 24 hours at ' + str(limit) + ' X posts or fewer')
+
+
 if __name__ == '__main__':
     import json
-    print(json.dumps({'zone': ZONE_NAME, 'feed': WINDOWS, 'story': STORY_WINDOWS}, indent=1))
+    print(json.dumps({'zone': ZONE_NAME, 'feed': WINDOWS, 'story': STORY_WINDOWS, 'x_extra': X_EXTRA_WINDOWS}, indent=1))

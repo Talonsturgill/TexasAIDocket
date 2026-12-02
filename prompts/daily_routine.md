@@ -226,6 +226,58 @@ Manifest example (shape only): `"platform": "x", "placement": "feed", "segment_i
 its `x.com` permalink when the provider returns them. Upload-Post's per-profile X cap on this
 plan is 10 posts in a rolling 24 hours; a cap refusal is X BLOCKED, never a retry loop.
 
+### X series, more X posts from each edition — OWNER UPDATE, DECEMBER 2ND, 2026
+
+The owner asked this routine to use more of X's daily volume, because X is built for volume and the
+goal is engagement: each edition now goes to X as a short series, not one post. After the main X
+post above (`segment_index` 0), write and submit TWO extra X posts from this same edition, in this
+same run, as X feed deliveries with `segment_index` 1 and 2. They are scheduled through Upload-Post
+like every other post and go out on their own through the day. No new routine and no review step.
+
+**What each extra is.** Each one is a native X post that stands alone, written from a different
+angle of the same story, never the main post again in other words.
+- **Extra 1, text only** (`media_type` `text`, `media` `[]`). Text posts draw the highest median
+  engagement on X. Say what the decision means for Texans, a business or an agency, or what happens
+  next and when (a vote, a deadline, a comment window), in two or three short lines.
+- **Extra 2, one image** (`media_type` `photos`, exactly one image). Pick the single released slide
+  that carries the edition's key number or its strongest visual (the same converted, legibility
+  checked JPEG or PNG under 5 MB used for the main X post) and write a new hook built on that
+  number or picture. Never the cover slide alone when another slide holds the number.
+  Set `made_with_ai` to `true` only where the main X post does.
+
+**Rules for both extras** (the helper refuses anything that breaks them, so rewrite and re-run the
+dry run rather than forcing it):
+- Every rule of the main X post above holds: at most 280 weighted characters (aim for 120 to 240),
+  a first line that stands alone, no link, URL, bare domain or "link in bio" pointer, zero or one
+  real hashtag, no em or en dash, semicolon or colon, never the word "pattern", never the
+  "it's not X, it's Y" construction, every fact already in the released edition, no `first_comment`.
+- Each extra opens with a different first line from the main X post and from the other extra, and
+  shares few of their words. The helper compares the X posts of an edition and refuses a repeat.
+- Lead with a fact. An extra may end on one short, specific question to Texans about the story,
+  because replies are the strongest signal on X, but never open with a question, never ask
+  "thoughts?", and never use "thread", "1/", "part 2", "ICYMI" or "in case you missed it".
+- Write as a sharp Texas reporter talks on X, plain and concrete, with the number in the first line
+  when the story has one.
+
+**Order, time and the daily cap.** Submit the extras after the main X post of this edition, segment
+1 then segment 2, through the same helper, claim, receipts and history reconciliation. Never pass
+`scheduled_date`, `add_to_queue` or `async_upload`. The helper picks each extra's time from its own
+Central slots (8 a.m., 11:30 a.m., 1:45 p.m., 4:30 p.m., at least an hour from any other X post)
+and schedules it only where every rolling 24 hours keeps 8 or fewer X posts on this profile, counting
+history (published, failed and refused alike) and pending scheduled posts. That keeps the profile
+under Upload-Post's 10 a day cap with room for the agency-find stories. When no slot fits, or the
+budget cannot be read, the helper sends nothing, prints state `SKIPPED` with the reason and exits
+4. Record that extra as X SKIPPED with the reason, never retry it and never post it unscheduled. An
+extra is not a required destination: SKIPPED, FAILED, BLOCKED or UNKNOWN on an extra never fails the
+edition, never retries and never touches the main X post or any other platform. Report each extra on
+its own line (X extra 1, X extra 2) with its state, scheduled Central time and, once published, its
+permalink.
+
+Manifest examples (shape only): `"platform": "x", "placement": "feed", "segment_index": 1,
+"media_type": "text", "media": [], "title": "<X extra 1>", "options": {}` and `"platform": "x",
+"placement": "feed", "segment_index": 2, "media_type": "photos", "media": [<one image>],
+"title": "<X extra 2>", "options": {}`.
+
 ### Threads, Bluesky, Pinterest, Telegram and Discord — OWNER UPDATE, DECEMBER 1ST, 2026
 
 The owner asked that every daily post also go to Threads, Bluesky, Pinterest, Telegram and

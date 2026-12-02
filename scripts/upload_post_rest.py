@@ -61,9 +61,11 @@ OPTIONS = {
         'x_thread_image_layout', 'made_with_ai',
     },
     'document': {'description', 'first_comment', 'target_linkedin_page_id', 'visibility'},
+    # X series text posts (owner, December 2nd, 2026) carry the post copy and nothing else.
+    'text': set(),
 }
 ENDPOINTS = {'video': ('/upload', 'video'), 'photos': ('/upload_photos', 'photos[]'),
-             'document': ('/upload_document', 'document')}
+             'document': ('/upload_document', 'document'), 'text': ('/upload_text', None)}
 
 
 # Public copy is separate from attachment paths, account options and first comments.
@@ -170,17 +172,27 @@ def x_video_seconds(path):
         raise ValueError('X video duration could not be probed') from None
 
 
-def x_contract(platform, placement, kind, media, title, options):
+def x_contract(platform, placement, kind, media, title, options, segment=0):
     """Validate an X post in place; refuse X-only options anywhere else."""
     if platform != 'x':
         require(not (options.keys() & X_OPTIONS), 'X options on another platform')
         return
     require(placement == 'feed', 'X has no Story placement')
-    require(kind in {'photos', 'video'}, 'X takes photos or one video, not a document')
+    if segment == 0:
+        require(kind in {'photos', 'video'}, 'X takes photos or one video, not a document')
+    else:
+        # An X series extra (owner, December 2nd, 2026) is a text post or one image, never the
+        # film or the deck again: the main X post (segment 0) already carries those.
+        require(kind in {'text', 'photos'}, 'an X extra is a text post or one image')
+        require(kind == 'text' or len(media) == 1, 'an X extra image post carries exactly one image')
+        require(not (options.keys() & X_OPTIONS - {'made_with_ai'}) and (kind == 'photos' or not options),
+                'an X extra takes no thread layout, and a text extra takes no options')
     problems = x_copy_problems(title)
     require(not problems, '; '.join(problems))
     # No reply is sent: a link-only reply is emptied by the provider, and a plain reply adds nothing.
     options.pop('first_comment', None)
+    if kind == 'text':
+        return
     if kind == 'photos':
         for item in media:
             require(Path(item['path']).suffix.lower() in {'.jpg', '.jpeg', '.png', '.webp'},
@@ -597,9 +609,18 @@ def build(manifest):
     require(platform not in NEW_PLATFORMS or user == NEW_PLATFORM_USER, 'new platforms are for the Texas profile only')
     require(placement in {'feed', 'story'}, 'unsupported placement')
     require(type(manifest['segment_index']) is int and manifest['segment_index'] >= 0, 'invalid segment index')
-    require(placement == 'story' or manifest['segment_index'] == 0, 'feed segment index must be zero')
+    # X series (owner, December 2nd, 2026): X feed segments 1 to X_SERIES_MAX are extra X posts.
+    x_extra = platform == 'x' and placement == 'feed' and manifest['segment_index'] >= 1
+    require(placement == 'story' or manifest['segment_index'] == 0 or
+            (x_extra and manifest['segment_index'] <= post_windows.X_SERIES_MAX),
+            'feed segment index must be zero (X extras 1 to ' + str(post_windows.X_SERIES_MAX) + ')')
     require(kind in ENDPOINTS, 'unsupported media type')
-    require(kind == 'video' if routine == 'video' else kind in {'document', 'photos', 'video'}, 'media does not match routine')
+    require(kind != 'text' or x_extra, 'a text post is an X extra only (X feed, segment 1 or more)')
+    if x_extra:
+        require(user == post_windows.PROFILE, 'X extras are for the Texas profile only')
+        require(kind in {'text', 'photos'}, 'an X extra is a text post or one image')
+    else:
+        require(kind == 'video' if routine == 'video' else kind in {'document', 'photos', 'video'}, 'media does not match routine')
     # The deck also ships as a short Reel (owner, November 30th, 2026): Instagram, Facebook and
     # YouTube feed. LinkedIn keeps the PDF and TikTok keeps the photo carousel. The new platforms
     # (December 1st, 2026) may take the Reel where their image cap would drop slides.
@@ -610,8 +631,11 @@ def build(manifest):
     require(routine != 'carousel' or platform != 'linkedin' or kind == 'document', 'LinkedIn carousel requires released PDF')
     require(placement != 'story' or platform in {'facebook', 'instagram'}, 'unsupported Story destination')
     media = manifest['media']
-    require(isinstance(media, list) and media, 'ordered media list required')
-    require((kind == 'photos' and placement == 'feed') or len(media) == 1, 'one media item required')
+    if kind == 'text':
+        require(media == [], 'a text post carries no media')
+    else:
+        require(isinstance(media, list) and media, 'ordered media list required')
+        require((kind == 'photos' and placement == 'feed') or len(media) == 1, 'one media item required')
     for item in media:
         require(isinstance(item, dict) and set(item) == {'path', 'sha256'}, 'media needs local path and sha256; remote URLs are not accepted')
         require(isinstance(item['sha256'], str) and re.fullmatch('[a-f0-9]{64}', item['sha256']), 'invalid media SHA256')
@@ -637,7 +661,7 @@ def build(manifest):
     if placement == 'story' or str(options.get('disable_comment', '')).lower() in {'true', '1'}:
         options.pop('first_comment', None)
 
-    x_contract(platform, placement, kind, media, manifest['title'], options)
+    x_contract(platform, placement, kind, media, manifest['title'], options, manifest['segment_index'])
     new_platform_contract(platform, placement, kind, media, manifest['title'], options, manifest.get('options', {}))
 
     def fixed(key, value):
@@ -882,6 +906,81 @@ def scheduled_slot(manifest, identity, receipt_dir, reader, now):
     return post_windows.plan(platform, placement, now, pending), 'next free slot'
 
 
+def x_series_known(reader, now):
+    """Every X post of the Texas profile the X budget must count, or None when unreadable.
+
+    Pending scheduled X posts from the schedule route, plus every X entry in history (published,
+    failed or refused alike, because Upload-Post counts attempts) from the last 24 hours."""
+    if reader is None:
+        return None
+    query = {'profile_username': post_windows.PROFILE, 'from': post_windows.iso(now),
+             'to': post_windows.iso(now + post_windows.timedelta(hours=post_windows.X_EXTRA_FRESH_HOURS + 24)),
+             'limit': '100'}
+    try:
+        code, response = read('schedule', query, reader)
+    except (RuntimeError, OSError, ValueError, subprocess.TimeoutExpired):
+        return None
+    if not 200 <= code < 300 or not isinstance(response, dict):
+        return None
+    known = post_windows.pending_times(response, 'x')
+    since = now - post_windows.timedelta(hours=24)
+    for page in range(1, 6):
+        try:
+            code, response = read('history', {'page': str(page), 'limit': '100'}, reader)
+        except (RuntimeError, OSError, ValueError, subprocess.TimeoutExpired):
+            return None
+        history = response.get('history') if isinstance(response, dict) else None
+        if not 200 <= code < 300 or not isinstance(history, list):
+            return None
+        oldest = None
+        for entry in history:
+            if not isinstance(entry, dict):
+                continue
+            moment = post_windows.parse(entry.get('upload_timestamp'))
+            if moment is None:
+                continue
+            oldest = moment if oldest is None else min(oldest, moment)
+            if (entry.get('platform') == 'x' and entry.get('profile_username') == post_windows.PROFILE
+                    and moment > since):
+                known.append(moment)
+        if not history or (oldest is not None and oldest <= since):
+            return known
+    return known
+
+
+def x_words(text):
+    return set(re.findall(r"[a-z0-9']+", (text or '').lower()))
+
+
+def x_series_duplicate(manifest, receipt_dir):
+    """Reason an X post repeats another X post of the same edition, or None.
+
+    Every X post of a series must read as its own post: X demotes repeats, and readers who saw
+    the first one scroll past."""
+    if manifest.get('platform') != 'x':
+        return None
+    mine = manifest['title']
+    first = mine.strip().split('\n', 1)[0].strip().lower()
+    words = x_words(mine)
+    for receipt in Path(receipt_dir).glob('upload-post-*.json'):
+        try:
+            info = json.loads(receipt.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            continue
+        identity = info.get('identity') if isinstance(info, dict) else None
+        other = info.get('x_text') if isinstance(info, dict) else None
+        if (not isinstance(identity, dict) or not isinstance(other, str) or identity.get('platform') != 'x'
+                or identity.get('edition_id') != manifest['edition_id']
+                or identity.get('segment_index') == manifest['segment_index']):
+            continue
+        if other.strip().split('\n', 1)[0].strip().lower() == first:
+            return 'X post opens with the same line as X post ' + str(identity.get('segment_index'))
+        union = words | x_words(other)
+        if union and len(words & x_words(other)) / len(union) >= 0.6:
+            return 'X post repeats most of the words of X post ' + str(identity.get('segment_index'))
+    return None
+
+
 def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=None, now=None,
            pending_reader=None):
     manifest, untagged = verify_mentions(manifest, send)
@@ -891,6 +990,8 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
         identity = {k: manifest.get(k) for k in ('repository', 'edition_id', 'user', 'platform', 'placement', 'segment_index')}
         return {'identity': identity, 'state': 'SKIPPED', 'skip_reason': skipped}
     path, fields, media, identity = build(manifest)
+    repeat = x_series_duplicate(manifest, receipt_dir)
+    require(repeat is None, str(repeat) + '; write this X post from another angle')
     receipt = Path(receipt_dir) / ('upload-post-' + digest(identity) + '.json')
     fingerprint = digest({'identity': identity, 'media_sha256': [m['sha256'] for m in media],
                           'media_type': manifest['media_type'], 'fields': fields})
@@ -899,7 +1000,30 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
             'started_at': datetime.now(timezone.utc).isoformat()}
     if untagged:
         info['untagged'] = untagged
-    if manifest['user'] == post_windows.PROFILE:
+    if manifest['platform'] == 'x':
+        info['x_text'] = manifest['title']  # local receipt only, for the series repeat check
+    x_extra = manifest['platform'] == 'x' and manifest['segment_index'] >= 1
+    if x_extra and manifest['user'] == post_windows.PROFILE:
+        # X series extra (owner, December 2nd, 2026): its own slots, and only inside the budget.
+        moment_now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+        if dry_run:
+            moment, note = post_windows.plan_x_extra(moment_now)
+            note = (note or '') + ' (dry run, budget not read)'
+        else:
+            reader = pending_reader or (transport if send is transport else None)
+            known = x_series_known(reader, moment_now)
+            if known is None:
+                moment, note = None, 'X budget unreadable (schedule or history read failed), extra skipped because refused attempts count against the cap'
+            else:
+                moment, note = post_windows.plan_x_extra(moment_now, known)
+        if moment is None:
+            # Nothing is claimed or sent; the main X post and every other platform are unaffected.
+            return {'identity': identity, 'state': 'SKIPPED', 'skip_reason': note}
+        fields = {k: v for k, v in fields.items() if k != 'async_upload'}
+        fields['scheduled_date'] = post_windows.iso(moment)
+        info.update(scheduled_for=post_windows.iso(moment), scheduled_local=post_windows.describe(moment),
+                    slot_rule=note, window_confidence=post_windows.X_EXTRA_WINDOWS['confidence'])
+    elif manifest['user'] == post_windows.PROFILE:
         # A dry run never reads the network; production reads pending posts with the real transport.
         reader = None if dry_run else (pending_reader or (transport if send is transport else None))
         moment, note = scheduled_slot(manifest, identity, receipt_dir, reader,
@@ -999,7 +1123,7 @@ def main():
         result = upload(json.loads(Path(args.manifest).read_text()), args.receipt_dir, args.dry_run)
         print(canonical(result))
         if result['state'] == 'SKIPPED':
-            return 4  # 4 = skipped (not connected or no Pinterest board), nothing claimed or sent
+            return 4  # 4 = skipped (not connected, no Pinterest board, or X budget full), nothing claimed or sent
         return 0 if result['state'] == 'DRY_RUN' else 3  # 3 = reconciliation required, not publication success
     except (ValueError, OSError, RuntimeError, subprocess.TimeoutExpired) as error:
         print('BLOCKED: ' + str(error), file=sys.stderr)
