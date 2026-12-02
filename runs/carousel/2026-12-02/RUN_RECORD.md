@@ -69,3 +69,27 @@ DEVIATION, stated: BESPOKE.md says a frame still under 8.0 after its rework is r
 ACCENT CHANGE, mid run: the spine first declared brand dusk gold #E0956A. Every critic in round 2 named the gold as salmon, coral or terracotta, and `layout_check` found the accent present on one frame because lit #E0956A renders far from its own hex. The accent moved to #E3A43A (brazos gold) in the chassis, accent.json, the storyboard, every brief and every slide, with its one meaning unchanged. After the rebuild round the accent reads on five frames (1, 3, 4, 5, 7).
 
 Gate repairs made during the art: frame 2 loaded geodata with `fetch()` at render time (craft_floor), then from a second deck module (deck_chassis); the geometry is now inlined in the slide. Frame 5's relief cast 0.077 of its area under print_ban's 0.100 floor; it was rebuilt as a txthree machined plate under an orthographic camera. Frame 9 carried a qa strikethrough hard fail on the dek line; a deeper dek seat cleared it. Frames 1 and 3 added their main meshes with `R.scene.add` and depth_floor could not see the placement; they now use `TXT.add`, which renders byte-identical. Frame 1's dek said "one year", which aggregate_check read as an undeclared duration; it now says "a tax year".
+
+## Gate status
+
+<!-- gate-status:begin -->
+| gate | status | detail |
+|---|---|---|
+| claims         | PASS   | 50 verified claim(s) |
+| render         | PASS   | 9 slide(s) |
+| qa             | WARN   | 0 fail(s), 4 warn(s) |
+| aggregates     | PASS   | 4 declaration(s), 4 numeric phrase(s) in the render, all re-derived |
+| assembly       | PASS   | 9 slide(s), 23.27 MB, vector |
+| score          | ABSENT | score.json not written yet |
+| labels         | ABSENT | label_report.json not written yet. Run scripts/carousel/label_guard.py <run-dir> |
+| quantifiers    | ABSENT | quantifier_report.json not written yet. Run scripts/carousel/quantifier_check.py <run-dir> |
+| verbatim       | ABSENT | verbatim_report.json not written yet. Run scripts/carousel/verbatim_check.py --date <date> |
+| dossiers       | PASS   | 32,997 chars planned |
+| caption        | PASS   | 155 words |
+| craft floor    | PASS   | 9 frame(s), median 1614, floor 291 |
+| plan vs render | WARN   | 0 of 57 acceptance item(s) checkable |
+| texan          | WARN   | places Brazos County, College Station, Station ISD / body yes / deadline yes / next step NO |
+| absences       | WARN   | 2 of 4 scoped to a named document, 2 unscoped |
+| numerals       | PASS   | 30 numeral(s) over 9 frame(s), every one reachable |
+| completion     | ABSENT | not scored yet |
+<!-- gate-status:end -->
