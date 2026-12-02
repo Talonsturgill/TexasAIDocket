@@ -1,0 +1,540 @@
+{
+  "_spec": {
+    "version": 1,
+    "purpose": "What each Dispatch film published before December 2nd, 2026 named, copied once from TexasAIDispatch ledger/dispatch_history.json so scripts/site/coverage.py can tell which tracker leads a film covered. Films published later carry entities in docs/videos/videos.json itself.",
+    "written_by": "human",
+    "read_by": "scripts/site/coverage.py"
+  },
+  "films": {
+    "2026-08-18-the-only-machine-you-can-check": {
+      "entities": [
+        "tacc",
+        "horizon",
+        "round rock",
+        "abilene",
+        "sabey",
+        "williamson",
+        "taylor"
+      ],
+      "topic": "Who actually gets to use the largest public supercomputer in Texas"
+    },
+    "2026-08-28-the-grade-the-machine-had-to-clear": {
+      "entities": [
+        "exxon",
+        "helmerich and payne",
+        "midland",
+        "permian basin",
+        "dallas fed"
+      ],
+      "topic": "Exxon's robotic drilling rigs in the Permian, and the grade the machine had to clear"
+    },
+    "2026-09-01-the-loop-begins-with-a-question": {
+      "entities": [
+        "texas a&m university",
+        "arm-mip",
+        "national science foundation",
+        "bryan",
+        "brazos county"
+      ],
+      "topic": "Texas A&M's autonomous materials laboratory begins as a build agreement"
+    },
+    "2026-09-03-what-the-ground-still-holds": {
+      "entities": [
+        "Texas Alliance for Water Conservation",
+        "Autonomous Pivot",
+        "Ralls",
+        "Crosby County",
+        "Lloyd Arthur"
+      ],
+      "topic": "What the ground still holds"
+    },
+    "2026-09-06-before-the-match": {
+      "entities": [
+        "dhs science and technology",
+        "customs and border protection",
+        "progreso international bridge",
+        "hidalgo county",
+        "facial biometrics"
+      ],
+      "topic": "Before the match"
+    },
+    "2026-09-08-the-clock-that-has-not-started": {
+      "entities": [
+        "brownsville",
+        "cameron county",
+        "data centers",
+        "moratorium"
+      ],
+      "topic": "Brownsville data-center moratorium process"
+    },
+    "2026-09-09-the-clock-that-has-not-started": {
+      "entities": [
+        "Houston Methodist",
+        "Texas A&M"
+      ],
+      "topic": "The clock that has not started"
+    },
+    "2026-09-10-the-seat-stays-empty": {
+      "entities": [
+        "Joby Aviation",
+        "Texas Department of Transportation",
+        "Federal Aviation Administration"
+      ],
+      "topic": "The seat stays empty"
+    },
+    "2026-09-11-the-warning-stays-local": {
+      "entities": [
+        "UT San Antonio",
+        "Chen Pan",
+        "TinyML",
+        "LoRa",
+        "flood warning prototype"
+      ],
+      "topic": "UT San Antonio off-grid flood warning prototype"
+    },
+    "2026-09-12-the-proof-decides": {
+      "entities": [
+        "Rice University",
+        "Hengrui Luo",
+        "Lean",
+        "LAAM"
+      ],
+      "topic": "Rice proof-gated AI algorithm research"
+    },
+    "2026-09-13-before-it-turns-the-fan": {
+      "entities": [
+        "University of Houston",
+        "GAMBIT",
+        "permanent magnets",
+        "Harris County"
+      ],
+      "topic": "University of Houston AI-guided permanent magnet research"
+    },
+    "2026-09-14-the-case-still-has-work": {
+      "entities": [
+        "Kodiak AI",
+        "Autonomy Readiness Measure",
+        "Roehl Transport"
+      ],
+      "topic": "Kodiak highway safety case readiness and Texas launch plan"
+    },
+    "2026-09-15-before-the-trouble-travels": {
+      "entities": [
+        "Texas A&M Engineering Experiment Station",
+        "freshwater digital twins",
+        "NSF 2640086"
+      ],
+      "topic": "Texas A&M freshwater digital twin research begins"
+    },
+    "2026-09-16-the-rock-goes-in": {
+      "entities": [
+        "smu",
+        "nov",
+        "navasota",
+        "well-to-mine",
+        "critical-minerals"
+      ],
+      "topic": "SMU proposed mineral testing and AI training at NOV Navasota"
+    },
+    "2026-09-17-after-the-fax-arrives": {
+      "entities": [
+        "UTHealth Houston",
+        "iDFAX",
+        "medical fax workflow"
+      ],
+      "topic": "After the fax arrives"
+    },
+    "2026-09-18-within-reach": {
+      "entities": [
+        "UT Austin",
+        "human and robot co-adaptation",
+        "Joydeep Biswas",
+        "NSF 2535195"
+      ],
+      "topic": "Within reach"
+    },
+    "2026-09-19-what-the-eye-misses": {
+      "entities": [
+        "Si-Ware Systems",
+        "contact spectral sensing",
+        "Austin physical AI lab"
+      ],
+      "topic": "What the eye misses: Si-Ware opens an Austin office and plans an application testing lab"
+    },
+    "2026-09-20-where-the-flies-land": {
+      "entities": [
+        "usda",
+        "ars",
+        "kerrville",
+        "screwworm",
+        "sterile insects"
+      ],
+      "topic": "Where the flies land"
+    },
+    "2026-09-24-the-empty-seat-is-an-invitation": {
+      "entities": [
+        "Aurora Innovation",
+        "McLane",
+        "Dallas",
+        "Houston"
+      ],
+      "topic": "Aurora offers driverless passenger rides on a Dallas to Houston freight route"
+    },
+    "2026-09-25-the-vote-that-did-not-come": {
+      "entities": [
+        "Denton",
+        "TCEQ",
+        "ERCOT",
+        "Greg Abbott"
+      ],
+      "topic": "The vote that did not come"
+    },
+    "2026-09-26-a-notice-changes-a-day": {
+      "entities": [
+        "Dallas",
+        "Sarrah Morrison"
+      ],
+      "topic": "Dallas camera notices and the yard work Sarrah Morrison reported."
+    },
+    "2026-09-28-the-lease-behind-the-well": {
+      "entities": [
+        "battalion",
+        "collide",
+        "monument draw",
+        "ward county"
+      ],
+      "topic": "The lease behind the well"
+    },
+    "2026-09-29-the-recording-is-still-a-test": {
+      "entities": [
+        "womb watch",
+        "ut austin",
+        "austin",
+        "houston",
+        "galveston"
+      ],
+      "topic": "The recording is still a test"
+    },
+    "2026-09-30-the-camera-count-is-not-the-fire-count": {
+      "entities": [
+        "Southwestern Public Service",
+        "Xcel Energy",
+        "PUCT",
+        "Texas Panhandle"
+      ],
+      "topic": "The camera count is not the fire count"
+    },
+    "2026-10-01-before-the-package-lands": {
+      "entities": [
+        "Zipline",
+        "Federal Aviation Administration",
+        "Austin"
+      ],
+      "topic": "Zipline's proposed Texas pod delivery and the unsuitable-target retreat path"
+    },
+    "2026-10-02-below-the-dark-mark": {
+      "entities": [
+        "texas state university",
+        "san marcos",
+        "hays county",
+        "pavement"
+      ],
+      "topic": "Below the dark mark"
+    },
+    "2026-10-02-second-before-the-valve-opens": {
+      "entities": [
+        "Rice",
+        "READINESS",
+        "NSF",
+        "Houston"
+      ],
+      "topic": "Rice READINESS rehearses planned laboratory trials with a digital twin"
+    },
+    "2026-10-03-the-second-point-of-contact": {
+      "entities": [
+        "contoro",
+        "austin",
+        "travis",
+        "carton-unloading"
+      ],
+      "topic": "The second point of contact"
+    },
+    "2026-10-05-before-the-next-watering": {
+      "entities": [
+        "texas tech",
+        "agrilife",
+        "slaton"
+      ],
+      "topic": "Texas Tech planned crop stress observations and irrigation recommendations"
+    },
+    "2026-10-06-before-the-robot-moves": {
+      "entities": [
+        "UT Austin",
+        "National Science Foundation",
+        "robot safety"
+      ],
+      "topic": "Before the robot moves"
+    },
+    "2026-10-07-the-warmer-unit": {
+      "entities": [
+        "facilityops ai",
+        "crsc",
+        "houston",
+        "harris",
+        "cooling units"
+      ],
+      "topic": "The warmer unit"
+    },
+    "2026-10-08-the-clue-had-to-move": {
+      "entities": [
+        "Texas Children's",
+        "Baylor",
+        "AI-MARRVEL"
+      ],
+      "topic": "The clue had to move"
+    },
+    "2026-10-09-claude-pilot-the-answer-arrives-with-its-sources": {
+      "entities": [
+        "utmb",
+        "openevidence",
+        "galveston",
+        "southeast texas"
+      ],
+      "topic": "The answer arrives with its sources"
+    },
+    "2026-10-09-freight-moves-the-observer-stays": {
+      "entities": [
+        "volvo",
+        "waabi",
+        "warp",
+        "dallas",
+        "houston"
+      ],
+      "topic": "Freight moves. The observer stays."
+    },
+    "2026-10-11-the-message-goes-to-the-utility": {
+      "entities": [
+        "AEP Texas",
+        "Pano AI",
+        "Public Utility Commission of Texas"
+      ],
+      "topic": "AEP Texas puts Pano AI wildfire cameras on west Texas towers and says an alert goes to its own team"
+    },
+    "2026-10-15-the-station-that-counts-the-water": {
+      "entities": [
+        "ut san antonio",
+        "chen pan",
+        "texas coastal management program",
+        "noaa"
+      ],
+      "topic": "UT San Antonio builds a solar powered flood station that runs its AI model on the chip rather than in the cloud"
+    },
+    "2026-10-19-the-ride-and-the-recall": {
+      "entities": [
+        "Waymo",
+        "NHTSA",
+        "San Antonio International Airport",
+        "Salado Creek"
+      ],
+      "topic": "Waymo opens San Antonio robotaxi rides to anyone with the app, the airport included, while the federal recall about driving into standing water still lists its remedy as under development"
+    },
+    "2026-10-21-who-calls-the-leak": {
+      "entities": [
+        "Chevron",
+        "Percepto",
+        "EPA",
+        "Permian Basin"
+      ],
+      "topic": "Who calls the leak"
+    },
+    "2026-11-11-the-empty-seat": {
+      "entities": [
+        "Kodiak AI",
+        "IKEA",
+        "Interstate 45"
+      ],
+      "topic": "Kodiak AI plans to haul IKEA freight on Interstate 45 with nobody in the cab, and its safety case readiness keeps climbing."
+    },
+    "2026-11-12-the-brush-hides-it": {
+      "entities": [
+        "USDA APHIS",
+        "Screwworm",
+        "Jim Wells County",
+        "Customs and Border Protection"
+      ],
+      "topic": "Federal agencies tested drones, cameras and AI on a Jim Wells County ranch to find screwworm in livestock, while officials say the sterile fly program is still the best weapon."
+    },
+    "2026-11-14-who-sets-it-down": {
+      "entities": [
+        "Terabase Energy",
+        "Matrix Renewables",
+        "SOLV Energy",
+        "Tormes Solar",
+        "Navarro County"
+      ],
+      "topic": "Robots and AI checks assemble solar tables on a factory line in the field at the 457 megawatt Tormes Solar project in Navarro County, and workers still set each table on its supports."
+    },
+    "2026-11-15-the-box-on-the-bottom": {
+      "entities": [
+        "Port Houston",
+        "Kaleris",
+        "ILA",
+        "Barbours Cut",
+        "Bayport"
+      ],
+      "topic": "At Port Houston's Barbours Cut and Bayport container terminals, Kaleris RTG Optimization software plans the order of yard crane moves to avoid blocked stacks, while ILA operators still run the cranes."
+    },
+    "2026-11-16-the-eighth-watcher": {
+      "entities": [
+        "Galveston County Consolidated Drainage District",
+        "Simplicity Integration",
+        "Axonis",
+        "Clear Creek",
+        "Dickinson Bayou",
+        "Friendswood",
+        "League City"
+      ],
+      "topic": "In Friendswood and League City, the Galveston County Consolidated Drainage District switched on seven radar flood sensors whose readings AI tools combine with rain, gauge, weather and soil data to help predict how floods could develop, on a colour-coded public map with text alerts."
+    },
+    "2026-11-17-out-of-the-red-zone": {
+      "entities": [
+        "ExxonMobil",
+        "Helmerich & Payne",
+        "FlexRobotics",
+        "Midland",
+        "Permian Basin"
+      ],
+      "topic": "On ExxonMobil's automated drilling rigs in Midland, three robot arms from Helmerich and Payne now move and connect heavy drill pipe on the rig floor, while the crew runs them from a small office on the rig."
+    },
+    "2026-11-18-the-bag-is-already-here": {
+      "entities": [
+        "NASA Johnson Space Center",
+        "Google Public Sector",
+        "Jet Propulsion Laboratory",
+        "Physical Intelligence",
+        "iMETRO",
+        "Houston"
+      ],
+      "topic": "At NASA's Johnson Space Center in Houston, Google Public Sector and NASA teams built a proof-of-concept AI robot that found and moved a medical bag 85 percent of the time in early lab tests, because on Mars a reply from Earth can take up to 44 minutes."
+    },
+    "2026-11-19-the-call-comes-first": {
+      "entities": [
+        "UT Health San Antonio",
+        "iRemedyACT",
+        "BEACON",
+        "UTSA",
+        "San Antonio"
+      ],
+      "topic": "In rural Texas emergency rooms with no trauma surgeon on call, the decision to transfer a badly hurt patient takes 15 to 30 minutes, and a UT Health San Antonio led team is building an AI tool that flags severe injury and prompts that call sooner, a tool still headed for a pilot."
+    },
+    "2026-11-20-the-window-stays-gold": {
+      "entities": [
+        "Mesquite ISD",
+        "Panorama Education",
+        "Solara",
+        "Dallas County",
+        "Amelia Vance"
+      ],
+      "topic": "At Mesquite ISD east of Dallas, special education teachers use an AI tool built with Panorama Education that pulls student data and lights up blank template boxes, and teachers reported IEP drafting fell from up to three hours to about 45 minutes per student, while privacy advocates ask that families be told."
+    },
+    "2026-11-21-the-camera-sees-the-curb": {
+      "entities": [
+        "City of Dallas",
+        "Dallas Code Compliance",
+        "City Detect",
+        "Dallas County"
+      ],
+      "topic": "Dallas puts AI cameras on 50 bulky trash trucks to photograph curbs for possible code problems, and the film follows one photo through blurring, scoring, an analyst's desk and a door to show where a person still decides."
+    },
+    "2026-11-22-the-satellite-points": {
+      "entities": [
+        "Arlington Water Utilities",
+        "ASTERRA",
+        "Paradigm Satellite Leak Detection",
+        "Arlington",
+        "Tarrant County"
+      ],
+      "topic": "Arlington Water Utilities in Tarrant County piloted satellite leak detection, where an algorithm turns a scan of the whole city into pins on a map, and a three-person crew with listening gear still has to find and fix each leak."
+    },
+    "2026-11-24-dinner-refuses-to-land": {
+      "entities": [
+        "Zipline",
+        "Uber Eats",
+        "Spring",
+        "Harris County",
+        "Round Rock",
+        "Stony Point High School"
+      ],
+      "topic": "In Spring, in Harris County north of Houston, Uber Eats customers became the first in the country to get food by Zipline drone, which hovers high over the yard and lowers the order in a pod on a tether while remote pilots can still override a flight."
+    },
+    "2026-11-25-two-eyes-on-the-smoke": {
+      "entities": [
+        "Xcel Energy",
+        "Pano AI",
+        "Smokehouse Creek fire",
+        "Hutchinson County",
+        "Stinnett",
+        "Texas Panhandle"
+      ],
+      "topic": "Across the Texas Panhandle, after the Smokehouse Creek fire, Xcel Energy and Pano AI put AI camera stations on communication towers that sweep for smoke every minute, a human analyst checks each flag, two cameras triangulate the spot and Pano calls 911, while many alerts turn out to be nothing."
+    },
+    "2026-11-26-the-screen-reads-next": {
+      "entities": [
+        "TotalEnergies",
+        "Honeywell",
+        "Experion Operations Assistant",
+        "Port Arthur",
+        "Jefferson County",
+        "delayed coker"
+      ],
+      "topic": "At TotalEnergies' Port Arthur refinery in Jefferson County, console operators on the delayed coker piloted a Honeywell AI tool whose models predicted steam pressure dips 10 to 18 minutes earlier than before, while one model was dropped and the alarm guide is still being evaluated."
+    },
+    "2026-11-27-the-scan-that-cuts-the-line": {
+      "entities": [
+        "Houston Methodist",
+        "Aidoc",
+        "Texas Medical Center",
+        "Houston",
+        "Harris County",
+        "Ginny Torno"
+      ],
+      "topic": "At Houston Methodist in the Texas Medical Center, a router and an AI tool called Aidoc flag a possible problem on a scan with a heat map and lift that exam to the top of a radiologist's worklist, while the radiologist still reads it and makes the call, and the tool is not perfect."
+    },
+    "2026-11-28-the-host-he-built": {
+      "entities": [
+        "Wok & Karahi",
+        "Haniya",
+        "Abbas Zoeb"
+      ],
+      "topic": "At Wok and Karahi in Spring, the only server walked off, so the owner, a former Google engineer, built an AI host called Haniya that seats guests, takes orders in seven languages and answers after closing, while the tips now go to the kitchen."
+    },
+    "2026-11-29-the-line-that-listens": {
+      "entities": [
+        "Brazos County 911 District",
+        "Prepared",
+        "Axon",
+        "Bryan",
+        "Brazos County"
+      ],
+      "topic": "At the Brazos County 911 District's dispatch center in Bryan, an AI assistant from Prepared is being tested on the non-emergency line, answering routine calls in English and Spanish while a human dispatcher listens in and takes over when emergency words are flagged."
+    },
+    "2026-11-30-the-draft-and-the-check": {
+      "entities": [
+        "Wise County",
+        "GovAI",
+        "Wise County Sheriff's Office",
+        "National Weather Service"
+      ],
+      "topic": "In Wise County, staff upload the National Weather Service forecast to GovAI, the county's internal AI platform, which drafts the weather briefing in the county's format in minutes, while staff verify every draft and a sheriff's captain checks its answers against the source after it sometimes cited outdated law."
+    },
+    "2026-12-01-june-or-july": {
+      "entities": [
+        "Texas A&M AgriLife",
+        "AgriLife Research and Extension Center at Corpus Christi",
+        "Coastal Bend",
+        "South Texas"
+      ],
+      "topic": "On a 200 acre South Texas farm, a Texas A&M AgriLife team turned more than 250,000 drone data points into an AI digital twin of the cotton crop, which called harvest prep as early as June 18th while the farmer said July, and the field proved the model right before rain and an approaching hurricane pushed harvest to late July at a cost of about $70 an acre."
+    }
+  }
+}

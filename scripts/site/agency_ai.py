@@ -390,8 +390,15 @@ def main() -> int:
     data = load()
     if a.fresh is not None:
         rows = fresh(data, a.fresh, a.today)
+        # EACH LEAD SAYS WHETHER A STORY ALREADY TOLD IT (owner, 2026-12-02). `covered` is not
+        # news again unless the row itself moved, and `related` is context, never a reason.
+        import coverage
+        cov = {r["id"]: coverage.row_status(r) for r in rows}
         print(json.dumps([{**r, "summary": summary(r, data.get("sources") or {}),
-                           "page": f"https://texasaidocket.com/agency-ai/{r['id']}/"}
+                           "page": f"https://texasaidocket.com/agency-ai/{r['id']}/",
+                           "coverage": (cov[r["id"]] or {}).get("status", "uncovered"),
+                           "covered_by": [{k: x[k] for k in ("kind", "date", "title", "url")}
+                                          for x in (cov[r["id"]] or {}).get("stories", [])]}
                           for r in rows], indent=2, ensure_ascii=False))
         return 0
     bad = problems(data)

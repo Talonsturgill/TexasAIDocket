@@ -1058,6 +1058,10 @@ feed:
    row's `/agency-ai/` page, and state no figure the register does not hold. A purchase is worth
    a deck when its size, its agency or its brand is news on its own, and the reported total is
    always "what vendors reported to DIR", never "what the agency paid".
+   **Each row carries `coverage` (owner, December 2nd, 2026).** `covered` means a deck, film or
+   agency story this site already published told that purchase, and `covered_by` names it. A
+   covered row is not a candidate again unless the row itself changed. `related` means a story
+   named the same agency and seller without this order, which is context and never the reason.
 8. **The AI bill tracker** — `python3 scripts/bills/moved.py --fresh 2 --today <today>`. No fetch.
    It prints every AI bill the `bills` collector found filed or moved in the last two days, read
    from the Legislature's own bill history files, each with its caption, status, authors,
@@ -1070,6 +1074,11 @@ feed:
    has covered. Filing is not passage and a referral is not a hearing, so say exactly what
    happened. Never state or imply whether a bill will pass. Admit one as a `pending` item whose
    decider is the Texas Legislature, through `seed/docket_seed.json` like anything else.
+   Each bill carries `coverage` the same way. A covered bill is news again only for what moved
+   since the story named in `covered_by`, and the deck says what moved rather than retelling it.
+   `python3 scripts/site/coverage.py leads --fresh 2 --today <today>` prints both trackers' leads
+   together, uncovered first. **A lead is one input among many and never the only one.** Most
+   days the strongest story comes from items 1 to 6 or the scouts, and that is fine.
 9. **County coverage (owner, December 1st, 2026)**. Run
    `python3 scripts/site/county_coverage.py --worklist 2 --today <today>`. No fetch. It prints two
    counties no admitted item names yet, metro counties first, rotated by date so a county with
@@ -1463,6 +1472,12 @@ a LIKELY REPEAT on words, means stop and read, never auto-reject.
 close, or two or more of its frames, cite claims from the docket item a deck in the window was
 built on. One frame of context is allowed. Material brought in after selection is how no. 41's
 frames 8 and 9 came to retell no. 34's close, and the repair is to replace that material.
+
+**A tracker lead that is already covered is a repeat.** When the candidate rests on an agency AI
+row or a bill, run `python3 scripts/site/coverage.py row <row id>` or
+`python3 scripts/site/coverage.py bill <slug>`. Exit 3 means a published deck, film or agency story
+already told it. Pick another story unless the lead itself moved since, and then the deck is about
+what moved.
 
 Say in writing why this story and not the others.
 
