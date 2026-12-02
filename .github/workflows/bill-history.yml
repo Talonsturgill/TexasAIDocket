@@ -5,8 +5,8 @@ name: Past sessions bill record
 # bill under ledger/bills/past/. See scripts/bills/past_sessions.py for why and for the shape.
 #
 # A past session never changes, so this runs by hand when a session ends, not on a schedule.
-# It writes to the branch bill-history-data and never to main, so the record lands on main only
-# through a pull request that passes every check.
+# It writes no git history. It leaves one artifact, past-sessions, holding the files it read, and
+# the record lands on main only through a pull request that passes every check.
 
 on:
   workflow_dispatch:
@@ -14,13 +14,9 @@ on:
       sessions:
         description: "Space separated session tags"
         default: "87R 88R 89R"
-  push:
-    branches: [bill-odds]
-    paths:
-      - ".github/workflows/bill-history.yml"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: bill-history
@@ -45,7 +41,7 @@ jobs:
       - name: Prove the reader can go red
         run: python3 scripts/bills/past_sessions.py --self-test
       - name: Read ${{ matrix.session }}
-        if: github.event_name == 'push' || contains(format(' {0} ', inputs.sessions), format(' {0} ', matrix.session))
+        if: contains(format(' {0} ', inputs.sessions), format(' {0} ', matrix.session))
         # A past session never changes, so a session already kept in the repository is not read again.
         run: |
           if [ -f "ledger/bills/past/${{ matrix.session }}.jsonl.gz" ]; then
@@ -64,23 +60,14 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
           path: ${{ runner.temp }}/past
           pattern: past-*
           merge-multiple: true
-      - name: Push the record to bill-history-data
-        run: |
-          ls -la "$RUNNER_TEMP/past" || { echo "::error::no session was read"; exit 1; }
-          git config user.name  "texas-ai-docket-bot"
-          git config user.email "bot@texasaidocket.com"
-          git checkout -B bill-history-data
-          mkdir -p ledger/bills/past
-          cp "$RUNNER_TEMP"/past/*.jsonl.gz ledger/bills/past/
-          git add ledger/bills/past
-          git diff --cached --quiet && echo "nothing new" && exit 0
-          git commit -m "bills: past regular sessions from the Legislature FTP"
-          git push --force origin HEAD:bill-history-data
+      - name: Check something was read
+        run: ls -la "$RUNNER_TEMP/past"/*.jsonl.gz || { echo "::error::no session was read"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: past-sessions
+          path: ${{ runner.temp }}/past/*.jsonl.gz
