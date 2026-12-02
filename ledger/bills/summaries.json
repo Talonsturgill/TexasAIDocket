@@ -6,5 +6,90 @@
   "writer": "the daily routine (prompts/daily_routine.md, Phase 4 item 8)",
   "note": "One plain-English summary per AI bill, written from the bill's own stored text. Each records the text version and its sha256, so a bill whose text changes is due again. Checked by scripts/bills/summaries.py --check."
  },
- "bills": {}
+ "bills": {
+  "hb-167": {
+   "text": "The bill would repeal the state sales and use tax exemptions for property used in data centers and large data center projects certified by the comptroller. It would also end the exemption for electricity those projects use. A data center already certified would keep its exemption until that exemption expires. An application still pending when the bill takes effect would be treated as denied.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "12c6e9f85ca8d281a3077654946069960219c770a3a707c4fe304595266baccf",
+   "written_at": "2026-12-02"
+  },
+  "hb-408": {
+   "text": "The bill would repeal the state sales and use tax exemptions for property used in data centers and large data center projects certified by the comptroller. It would also end the exemption for electricity those projects use. A data center already certified would keep its exemption until that exemption expires. An application still pending when the bill takes effect would be treated as denied.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "8800acd2b259e13b1d0e750b189fd92d40ac74d962c02b5d7ea91e2880e27839",
+   "written_at": "2026-12-02"
+  },
+  "hb-248": {
+   "text": "The bill would require a social media platform to attach provenance data to any photo, video or audio file made with its own generative AI tools. The data would say the file was made or changed with generative AI and name the tool and its provider. Platforms would also have to attach that data to posted files whose origin they can detect as AI made, keep it, and give users a way to read it.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "acfb466f8579bb944b240077aa01deea48a8ad0440afb0f1a99ef7ef2d1f5ee1",
+   "written_at": "2026-12-02"
+  },
+  "hb-268": {
+   "text": "The bill would require students in grade six to complete digital citizenship instruction as part of social studies. It would widen what that instruction covers to include media literacy, such as judging content created or modified by generative AI, along with digital ethics, safety and cyberbullying prevention. The requirement would apply beginning with the 2027 to 2028 school year.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "5f258e71444fb3dd2d5039adc39c71fa5121d3d01b5befb1d21aa81bdb157fd5",
+   "written_at": "2026-12-02"
+  },
+  "hb-273": {
+   "text": "The bill would direct the executive commissioner of the Health and Human Services Commission to write rules on how licensed health care providers use AI. The rules would set procedures for using AI responsibly in care and in reading health information. A provider using AI in care would have to send patients an automated message disclosing it and naming a provider who can answer questions.",
+   "from_text_dated": "2026-11-10",
+   "version": "I",
+   "sha256": "f54e51ebf610dea29d930d0b368ed29236781e697506123ece34b5b69fedf796",
+   "written_at": "2026-12-02"
+  },
+  "hb-280": {
+   "text": "The bill would bar retailers from setting a price with a dynamic pricing model that uses a customer's personal information as an input and produces a higher price unique to that customer. Personal information includes purchase history, browsing history, precise location and data broker records. It would cover stores with a physical premises and online retailers with at least $10 million in annual revenue. Prices that change with supply, costs, timing or loyalty programs would still be allowed.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "44e72cd3425a9a49b5a12cfc6ccb6044f376b7b8dce04bdc76ed9ce7cc9461c8",
+   "written_at": "2026-12-02"
+  },
+  "hb-374": {
+   "text": "The bill would let a state agency or local government sign an agreement keeping a data center project secret only under set conditions. A project counts when it needs at least 25 megawatts. The agreement would have to be approved by a public vote after notice and testimony and would expire within two years. A person could complain to the attorney general, who could sue to void the agreement and seek a civil penalty of up to $1,000 a day.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "cd0f1486583ee5b74960ca7f7781d0d6d4ade0c319ec2a6a414432bc307ac4e7",
+   "written_at": "2026-12-02"
+  },
+  "hb-405": {
+   "text": "The bill would require any retailer in Texas that uses a dynamic pricing model driven by an AI system to tell each customer. The disclosure would have to be clear, describe the model and how it uses AI, and appear at the point of sale or before an online purchase is completed. A violation would be a deceptive trade practice.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "ca8598ca03089f8b0b0bf33323a03db03c89b54b2e14f3d8c6f51dcdec859d2c",
+   "written_at": "2026-12-02"
+  },
+  "hb-416": {
+   "text": "The bill would bar state agencies from using an AI system to hire, fire, promote, demote or review the performance of an employee, or to make any other employment decision. It would also bar state agency employees from entering confidential information into an AI system.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "b1e2d04af97e07acd4c8e18c83b484f5f282c18d56ed0a7b5e20cf16f6b6b22c",
+   "written_at": "2026-12-02"
+  },
+  "hb-427": {
+   "text": "The bill would make it a crime to create AI generated or computer altered media meant to deceive and to publish or distribute it within 30 days of an election with intent to injure a candidate or influence the result. It covers images, audio, video, broadcasts and text. Satire, parody, paid political advertising run by a broadcaster or platform, and labeled news coverage would be exempt.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "10b81c44556f7b357a8a05fdba96f1ec100246fc03bcd12f4a20778a3c10dfd3",
+   "written_at": "2026-12-02"
+  },
+  "hb-474": {
+   "text": "The bill would require each state agency using an AI system to set policies ensuring meaningful human oversight of its decisions when they are consequential or risk harm to health, safety, property, critical infrastructure or confidential information. The reviewer would need training, enough information and authority to override or stop the system. The Department of Information Resources would write minimum standards for that oversight.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "ce1ce38bd8fd0aab6f44e9d0678afb74f761d519ba08233ecd940383cc61ae53",
+   "written_at": "2026-12-02"
+  },
+  "hb-487": {
+   "text": "The bill would let dispatchers, peace officers and first responders send a driverless vehicle operator an emergency message naming an area to avoid. Within two minutes the operator would have to order its vehicles to leave or stay out of that area. The message would set how long the avoidance lasts, and officials could extend it. Operators would have to give officials what they need to send these messages.",
+   "from_text_dated": "2026-11-09",
+   "version": "I",
+   "sha256": "1a113a497a1d8290921b085f618ec6a84b2380de6c91aa40989933d3ecb46612",
+   "written_at": "2026-12-02"
+  }
+ }
 }
