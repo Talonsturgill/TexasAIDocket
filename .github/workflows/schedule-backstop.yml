@@ -1,0 +1,108 @@
+name: schedule backstop
+
+# GITHUB'S CRON IS BEST EFFORT, AND FROM 2026-11-30 IT STOPPED BEING ANY EFFORT AT ALL.
+#
+# Every scheduled workflow in this repository thinned from about twelve runs a day to about one
+# that week. Nothing failed, so nothing reported. The headline collector went quiet first and the
+# homepage news bar went stale. Grid watch, the data center registry, the generator and queue
+# collectors, the agency purchase orders, the bills reading and the two hour Pages recovery all
+# ride the same timer, so all of them were starving the same way.
+#
+# So this rides on the events that do arrive. Every merge to main starts it, and merges happen
+# many times a day. Its own hourly cron is a second chance that costs nothing when it is skipped.
+# For each job below it looks at when that job last STARTED, from any trigger except a pull
+# request (those runs test a branch and collect nothing), and dispatches it once that is longer
+# ago than the job's own cadence allows and no run of it is queued or in flight. workflow_dispatch
+# is the one event a workflow token may start, so no stored credential is needed. The collectors
+# already rebase and retry their own pushes, so starting several at once is safe.
+#
+# Pages is the one with an extra condition. A blank dispatch is its recovery path, and an explicit
+# dispatch fails loudly when the current main commit's guards did not pass. So the backstop only
+# starts it when the guards check for main's head finished green, which is exactly the case where
+# a release should exist and the timer failed to deliver one. Red or unfinished guards are left to
+# the guards themselves, which dispatch their own release when they pass.
+#
+# It never touches main, the site, or any record. Every job keeps every rule it has.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  checks: read
+  contents: read
+
+concurrency:
+  group: schedule-backstop
+  cancel-in-progress: false
+
+jobs:
+  nudge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Start any scheduled job that has gone quiet
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          # workflow file, then the most hours it may go without starting. Each limit is its cron
+          # cadence plus slack, so a timer that is merely late is left alone.
+          JOBS: |
+            news.yml 6
+            pages.yml 4
+            livecheck.yml 7
+            gridwatch.yml 13
+            datacenters.yml 26
+            generators.yml 26
+            queuewatch.yml 26
+            agencyai.yml 26
+            bills.yml 26
+        run: |
+          set -uo pipefail
+          now=$(date -u +%s)
+          failed=0
+          while read -r wf limit; do
+            [ -n "$wf" ] || continue
+            if ! runs=$(gh api "repos/$REPO/actions/workflows/$wf/runs?per_page=30"); then
+              echo "::warning::$wf could not read its runs; leaving it alone"
+              failed=1
+              continue
+            fi
+            own=$(jq '[.workflow_runs[] | select(.event != "pull_request")]' <<<"$runs")
+            busy=$(jq '[.[] | select(.status != "completed")] | length' <<<"$own")
+            if [ "$busy" -gt 0 ]; then
+              echo "$wf has a run queued or in flight."
+              continue
+            fi
+            last=$(jq -r '.[0].run_started_at // .[0].created_at // empty' <<<"$own")
+            if [ -n "$last" ]; then
+              age=$(( (now - $(date -u -d "$last" +%s)) / 3600 ))
+              if [ "$age" -lt "$limit" ]; then
+                echo "$wf last started $last, $age hours ago, inside its $limit hours."
+                continue
+              fi
+              echo "$wf last started $last, $age hours ago, past its $limit hours."
+            else
+              echo "$wf has no run on record."
+            fi
+            if [ "$wf" = "pages.yml" ]; then
+              head=$(gh api "repos/$REPO/git/ref/heads/main" --jq '.object.sha') || { echo "::warning::could not read main; leaving Pages alone"; failed=1; continue; }
+              guards=$(gh api "repos/$REPO/commits/$head/check-runs?check_name=guards&filter=latest&per_page=1" \
+                --jq '"\(.check_runs[0].status // "none") \(.check_runs[0].conclusion // "none")"') \
+                || { echo "::warning::could not read the guards for $head; leaving Pages alone"; failed=1; continue; }
+              if [ "$guards" != "completed success" ]; then
+                echo "main $head guards are '$guards', so Pages waits for them to release it."
+                continue
+              fi
+            fi
+            if gh api -X POST "repos/$REPO/actions/workflows/$wf/dispatches" -f ref=main; then
+              echo "Dispatched $wf."
+            else
+              echo "::warning::could not dispatch $wf"
+              failed=1
+            fi
+          done <<<"$JOBS"
+          exit "$failed"
