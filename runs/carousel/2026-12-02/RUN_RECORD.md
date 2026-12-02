@@ -107,3 +107,13 @@ Panel, three judges a round, medians from `score.json`:
 Named and not repaired, for the next run: slide 9 still reads as a courtroom dais to two judges, slide 5 still reads as a chart plate, slides 6 and 8 seat type on visible washes, slide 7's lower third is flagged dead by machine QA, and the deck gives no time, place or comment route for the December 10th meeting because the district's own notice (csisd.org) returned 403.
 
 The same hard-fail shape appeared twice: a claim's TEXT asserted more than its QUOTE (c20's range, c27's "only"), and the copy inherited the paraphrase. `claims_check` passed both because it checks the quote against the source, not the text against the quote.
+
+## Retro
+
+**Prompt audit, interim reading (Phase 17; Phase 19 takes the one that counts).** `prompt_audit.py` exited 1. It measured 2065 tool calls and listed 73 with a permission wait, from 1.0 to 32.4 seconds, all Agent, SendMessage and Bash calls. The no-stall hook was armed at 05:07:31 UTC, judged the session unattended from session start (the host's `CLAUDE_CODE_SESSION_ATTENDED` was 0), and refused nothing. No wait was long enough to have been a person answering a dialog at that hour. The audit can't tell why these calls waited, and that is stated here rather than guessed.
+
+**Sources.** The field log carries the day's source findings: csisd.org 403, six county and city hosts 403 to reverify, the JETI packet read cleanly, Lubbock's postponement reachable only behind the crawl boundary.
+
+**Instincts.** Confirmed `a-paraphrase-can-outrun-its-quote` (both hard fails were this), `a-repair-lands-on-every-surface` (each rescope reached the slide, caption, claims, storyboard, record and article in one pass) and `a-gate-fix-can-create-an-editorial-defect` (round 1's copy repair created round 2's hard fail). Added `rewrite-a-repair-from-the-quote` and `change-the-form-not-the-shader`.
+
+**Machine queue.** Five new items: claim-text-outruns-its-quote-unchecked, levy-models-built-in-chassis, board-room-kit-reads-as-courtroom, seat-washes-read-as-plates-over-busy-ground, depth-floor-counts-only-txt-add. Five raised in place: art-preflight-blocks-panel-on-repair, accent-gold-drifts-per-frame-under-cool-tone, kit-person-reads-as-mannequin-within-two-metres, relief-plate-reads-as-a-tray, sweep-horizon-fails-ground-floor. `machine_due.py` exit 1: the weekly pass last ran November 29th and is not due, with 207 items queued.
