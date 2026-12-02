@@ -1106,5 +1106,148 @@ class ScheduleTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             rest.read('schedule', {'profile_username': 'someone_else'}, send=lambda *a: self.fail('network'))
 
+
+class XSeriesTests(unittest.TestCase):
+    """X series extras (owner, December 2nd, 2026). Offline; no provider calls."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        card = Path(self.dir.name) / 'card.jpg'
+        card.write_bytes(b'card')
+        self.card = [{'path': str(card), 'sha256': rest.file_hash(card)}]
+        self.w = rest.post_windows
+
+    @staticmethod
+    def at(*parts):
+        return rest.datetime(*parts, tzinfo=rest.timezone.utc)
+
+    def extra(self, segment=1, kind='text', title='Texas schools now get a say before a chip plant cuts its tax bill.', repo=None):
+        repo = repo or 'Talonsturgill/TexasAIDocket'
+        return {'repository': repo, 'edition_id': '2026-12-03', 'user': 'default', 'platform': 'x',
+                'placement': 'feed', 'segment_index': segment, 'media_type': kind,
+                'media': [] if kind == 'text' else self.card, 'title': title, 'options': {}}
+
+    def test_text_and_single_image_extras_build_for_both_routines(self):
+        for repo in ('Talonsturgill/TexasAIDispatch', 'Talonsturgill/TexasAIDocket'):
+            path, fields, media, identity = rest.build(self.extra(repo=repo))
+            self.assertEqual(path, '/upload_text')
+            self.assertEqual(media, [])
+            self.assertEqual(identity['segment_index'], 1)
+            path, _, media, _ = rest.build(self.extra(2, 'photos', repo=repo))
+            self.assertEqual(path, '/upload_photos')
+            self.assertEqual(len(media), 1)
+
+    def test_extras_are_bounded(self):
+        with self.assertRaises(ValueError):
+            rest.build(self.extra(rest.post_windows.X_SERIES_MAX + 1))
+        with self.assertRaises(ValueError):  # text only as an X extra
+            rest.build(dict(self.extra(), segment_index=0))
+        with self.assertRaises(ValueError):  # never the film again
+            rest.build(dict(self.extra(kind='video'), media=self.card))
+        with self.assertRaises(ValueError):  # one image only
+            rest.build(dict(self.extra(kind='photos'), media=self.card * 2))
+        with self.assertRaises(ValueError):  # a text post carries no media
+            rest.build(dict(self.extra(), media=self.card))
+        with self.assertRaises(ValueError):  # other platforms keep segment 0 on the feed
+            rest.build(dict(self.extra(kind='photos'), platform='threads'))
+        with self.assertRaises(ValueError):  # the owner's copy rules hold on extras
+            rest.build(self.extra(title='The plan is simple: cut the tax.'))
+
+    def test_budget_keeps_every_rolling_day_at_eight(self):
+        base = self.at(2026, 12, 3, 14, 0)
+        seven = [base + rest.post_windows.timedelta(hours=h) for h in range(7)]
+        self.assertTrue(self.w.x_window_ok(seven, base + rest.post_windows.timedelta(hours=8)))
+        eight = seven + [base + rest.post_windows.timedelta(hours=7, minutes=30)]
+        self.assertFalse(self.w.x_window_ok(eight, base + rest.post_windows.timedelta(hours=8)))
+        # A post 25 hours later sees a fresh window.
+        self.assertTrue(self.w.x_window_ok(eight, base + rest.post_windows.timedelta(hours=25)))
+        # Adding one earlier must not push a later window over the limit either.
+        later = [base + rest.post_windows.timedelta(hours=10 + h) for h in range(8)]
+        self.assertFalse(self.w.x_window_ok(later, base + rest.post_windows.timedelta(hours=9)))
+
+    def test_extra_slots_are_central_daytime_and_spaced(self):
+        now = self.at(2026, 12, 3, 5, 0)  # 11 PM Central, when the daily runs finish
+        slot, _ = self.w.plan_x_extra(now)
+        self.assertEqual(self.w.iso(slot), '2026-12-03T14:00:00Z')  # 8 AM Central
+        main = [self.at(2026, 12, 3, 15, 0), self.at(2026, 12, 3, 16, 15)]  # 9 and 10:15 AM
+        first, _ = self.w.plan_x_extra(now, main)
+        self.assertEqual(self.w.iso(first), '2026-12-03T14:00:00Z')
+        second, _ = self.w.plan_x_extra(now, main + [first])
+        self.assertEqual(self.w.iso(second), '2026-12-03T17:30:00Z')  # 11:30 AM
+        crowded = main + [self.at(2026, 12, 3, 14, 10)]
+        slot, _ = self.w.plan_x_extra(now, crowded)
+        self.assertEqual(self.w.iso(slot), '2026-12-03T17:30:00Z')  # 8 AM is under an hour from 8:10
+
+    def test_no_extra_when_the_budget_is_full(self):
+        now = self.at(2026, 12, 3, 5, 0)
+        full = [self.at(2026, 12, 3, 12, 0) + rest.post_windows.timedelta(minutes=90 * n) for n in range(8)]
+        full += [self.at(2026, 12, 4, 12, 0) + rest.post_windows.timedelta(minutes=90 * n) for n in range(8)]
+        slot, reason = self.w.plan_x_extra(now, full)
+        self.assertIsNone(slot)
+        self.assertIn('budget', reason)
+
+    def history(self, *moments, platform='x', profile='default'):
+        return {'history': [{'platform': platform, 'profile_username': profile,
+                             'upload_timestamp': self.w.iso(m)} for m in moments]}
+
+    def test_upload_counts_history_and_schedule_then_schedules(self):
+        now = self.at(2026, 12, 3, 5, 0)
+        def reader(path):
+            if path.startswith('/uploadposts/schedule'):
+                return 200, {'scheduled_posts': [
+                    {'profile_username': 'default', 'platforms': ['x'], 'scheduled_date': '2026-12-03T15:00:00Z'}]}
+            return 200, self.history(self.at(2026, 12, 2, 14, 0), self.at(2026, 12, 2, 20, 0),
+                                     self.at(2026, 12, 1, 9, 0))
+        sent = []
+        def send(path, fields=None, media=(), media_field=None):
+            sent.append((path, dict(fields)))
+            return 202, {'job_id': 'x1'}
+        with tempfile.TemporaryDirectory() as d:
+            result = rest.upload(self.extra(), d, send=send, state_store=MemoryState(), now=now,
+                                 pending_reader=reader)
+        self.assertEqual(result['state'], 'SCHEDULED')
+        self.assertEqual(sent[0][0], '/upload_text')
+        self.assertEqual(sent[0][1]['scheduled_date'], '2026-12-03T14:00:00Z')
+        self.assertNotIn('async_upload', sent[0][1])
+
+    def test_full_or_unreadable_budget_skips_without_sending(self):
+        now = self.at(2026, 12, 3, 5, 0)
+        busy = [self.at(2026, 12, 2, 18, 0) + rest.post_windows.timedelta(minutes=30 * n) for n in range(8)]
+        ahead = [{'profile_username': 'default', 'platforms': ['x'], 'scheduled_date': self.w.iso(
+            self.at(2026, 12, day, 12, 0) + rest.post_windows.timedelta(minutes=90 * n))} for day in (3, 4) for n in range(8)]
+        cases = [lambda path: (200, {'scheduled_posts': ahead}) if 'schedule' in path else (200, self.history(*busy)),
+                 lambda path: (500, {})]
+        for reader in cases:
+            with tempfile.TemporaryDirectory() as d:
+                result = rest.upload(self.extra(), d, send=lambda *a: self.fail('sent'),
+                                     state_store=MemoryState(), now=now, pending_reader=reader)
+                self.assertEqual(result['state'], 'SKIPPED')
+                self.assertEqual(list(Path(d).iterdir()), [])
+
+    def test_series_posts_must_not_repeat_each_other(self):
+        now = self.at(2026, 12, 3, 5, 0)
+        reader = lambda path: (200, {'scheduled_posts': []}) if 'schedule' in path else (200, {'history': []})
+        send = lambda *a, **k: (202, {'job_id': 'j'})
+        with tempfile.TemporaryDirectory() as d:
+            store = MemoryState()
+            first = rest.upload(self.extra(1, title='Texas schools now get a say before a chip plant cuts its tax bill.'),
+                                d, send=send, state_store=store, now=now, pending_reader=reader)
+            self.assertEqual(first['state'], 'SCHEDULED')
+            with self.assertRaises(ValueError):
+                rest.upload(self.extra(2, 'photos', title='Texas schools now get a say before a chip plant cuts its tax bill.\nBig.'),
+                            d, send=send, state_store=store, now=now, pending_reader=reader)
+            ok = rest.upload(self.extra(2, 'photos', title='$354 million in school taxes is on the table in Brazos County.'),
+                             d, send=send, state_store=store, now=now, pending_reader=reader)
+            self.assertEqual(ok['state'], 'SCHEDULED')
+
+    def test_dry_run_previews_an_extra_without_network(self):
+        with tempfile.TemporaryDirectory() as d:
+            result = rest.upload(self.extra(), d, True, send=lambda *a: self.fail('network'),
+                                 now=self.at(2026, 12, 3, 5, 0), pending_reader=lambda *a: self.fail('network'))
+        self.assertEqual(result['state'], 'DRY_RUN')
+        self.assertEqual(result['fields']['scheduled_date'], '2026-12-03T14:00:00Z')
+
+
 if __name__ == '__main__':
     unittest.main()
