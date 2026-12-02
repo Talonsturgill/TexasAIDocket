@@ -504,9 +504,12 @@ await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }
 await tp.waitForTimeout(700);
 check("a thumb dragged across the map names the counties it crosses",
       named.size >= 6, `${named.size} named`);
+// EVERY READOUT SAYS WHAT ITS COUNTY HOLDS, and at least one holds something. This used to
+// also demand a county with nothing on it somewhere along the line, which stopped being true
+// of the state once the record reached nearly every county, and coverage is the point.
 check("...and says what each one holds",
-      [...named].some((t) => /\d+ decisions? on the record/.test(t)) &&
-      [...named].some((t) => /Nothing on the record/.test(t)),
+      [...named].every((t) => /\d+ decisions? on the record|Nothing on the record/.test(t)) &&
+      [...named].some((t) => /\d+ decisions? on the record/.test(t)),
       [...named].slice(0, 2).join(" | "));
 check("...and releasing the drag does not navigate", tp.url() === urlBeforeRelease, tp.url());
 
