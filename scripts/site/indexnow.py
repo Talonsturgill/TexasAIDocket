@@ -78,6 +78,46 @@ def sitemap_urls(sitemap: Path | None = None, since: str | None = None) -> list:
     return out
 
 
+# A previous sitemap smaller than this is not trusted as "what was live". An empty or broken
+# fetch would otherwise make every url look new and send the whole site on every deploy, which
+# is the flood the `since` filter exists to prevent.
+MIN_PREVIOUS = 100
+
+
+def new_urls(current: list, previous: Path | None) -> list:
+    """Urls in the current sitemap that the previously published sitemap did not list.
+
+    WHY (2026-12-02). `since` only catches a url whose lastmod is today, and a page with no
+    honest date carries no lastmod. Every bill page and every agency AI page is in that set, so
+    the 119 of them published on 2026-12-01 were never sent to Bing at all, and no future bill
+    or purchase order would have been either. A brand new page is exactly what a crawler most
+    needs to hear about, so a url that was not in the live sitemap before this deploy is sent
+    whether or not it carries a date.
+    """
+    if not previous or not previous.exists():
+        return []
+    try:
+        before = set(sitemap_urls(previous))
+    except (OSError, UnicodeDecodeError):
+        return []
+    if len(before) < MIN_PREVIOUS:
+        print(f"indexnow: the previous sitemap listed {len(before)} url(s), too few to trust; "
+              f"sending only what changed", file=sys.stderr)
+        return []
+    return [u for u in current if u not in before]
+
+
+def merge(*lists: list) -> list:
+    """One list, first appearance wins, so the order a reader would recognise is kept."""
+    seen, out = set(), []
+    for lst in lists:
+        for u in lst:
+            if u not in seen:
+                seen.add(u)
+                out.append(u)
+    return out
+
+
 def payload(host: str, urls: list) -> dict:
     return {
         "host": host,
@@ -151,6 +191,23 @@ def self_test() -> int:
            str(sitemap_urls(sm, since="2026-08-05")))
         ok("...treating an entry with no lastmod as not known to have changed",
            "https://x/c/" not in sitemap_urls(sm, since="2026-08-05"))
+
+        with tempfile.NamedTemporaryFile("w", suffix=".xml", delete=False) as fh:
+            fh.write("<urlset>" + "".join(f"<url><loc>https://x/{i}/</loc></url>"
+                                          for i in range(MIN_PREVIOUS)) +
+                     "<url><loc>https://x/a/</loc></url></urlset>")
+        prev = Path(fh.name)
+        cur = ["https://x/a/", "https://x/c/", "https://x/0/"]
+        ok("a url the previous sitemap did not list is new, with or without a lastmod",
+           new_urls(cur, prev) == ["https://x/c/"], str(new_urls(cur, prev)))
+        prev.write_text("<urlset><url><loc>https://x/a/</loc></url></urlset>")
+        ok("...but a previous sitemap too small to trust adds nothing",
+           new_urls(cur, prev) == [], str(new_urls(cur, prev)))
+        ok("...nor does one that could not be fetched",
+           new_urls(cur, Path("/nonexistent/sitemap.xml")) == [])
+        prev.unlink()
+        ok("merging keeps each url once, in first-seen order",
+           merge(["a", "b"], ["b", "c"]) == ["a", "b", "c"])
     finally:
         sm.unlink()
 
@@ -173,6 +230,11 @@ def main() -> int:
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--since", metavar="YYYY-MM-DD")
+    ap.add_argument("--previous", metavar="SITEMAP", type=Path,
+                    help="the sitemap that was live before this deploy; urls absent from it "
+                         "are sent too")
+    ap.add_argument("--prefix", action="append", default=[], metavar="PATH",
+                    help="only urls under this path, such as bills/ (repeatable)")
     ap.add_argument("--host", default="texasaidocket.com")
     ap.add_argument("--strict", action="store_true",
                     help="fail the run if the submission does not go through")
@@ -181,6 +243,11 @@ def main() -> int:
         return self_test()
     try:
         urls = sitemap_urls(since=a.since)
+        if a.previous:
+            urls = merge(urls, new_urls(sitemap_urls(), a.previous))
+        if a.prefix:
+            urls = [u for u in urls
+                    if any(u.startswith(f"https://{a.host}/{p.lstrip('/')}") for p in a.prefix)]
     except OSError as exc:
         print(f"indexnow: cannot read the sitemap ({exc})", file=sys.stderr)
         return 2

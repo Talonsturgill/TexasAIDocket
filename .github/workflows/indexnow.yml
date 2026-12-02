@@ -1,0 +1,40 @@
+name: indexnow
+
+# Send published urls to IndexNow (Bing and the engines that share its pool) by hand.
+#
+# The deploy sends only what changed or is new on each publish. This is for the gap that leaves:
+# a section that went live before the deploy knew to send new pages (bills and agency AI on
+# 2026-12-01), or a reseed after a key or host change. Run it with a path such as `bills/`, or
+# blank for the whole sitemap. A whole-site send is a seed, so it is rare by design.
+#
+# It reads the sitemap committed on main, which is what Pages serves, and changes nothing.
+
+on:
+  workflow_dispatch:
+    inputs:
+      prefix:
+        description: Only urls under these paths, space separated (blank sends the whole sitemap)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Send to IndexNow
+        env:
+          PREFIX: ${{ inputs.prefix }}
+        run: |
+          args=()
+          for p in $PREFIX; do args+=(--prefix "$p"); done
+          python3 scripts/site/indexnow.py --strict "${args[@]}"
