@@ -167,6 +167,9 @@ jobs:
           python3 scripts/bills/ai_classify.py --self-test
           python3 scripts/bills/tlo_collect.py --self-test
           python3 scripts/bills/moved.py --self-test
+          python3 scripts/bills/tlo_text.py --self-test
+          python3 scripts/bills/summaries.py --self-test
+          python3 scripts/bills/summaries.py --check
 
       # The county coverage worklist the daily routine searches in Phase 4. Hermetic: it reads
       # the gazetteer and invented items, so it proves the order and the rotation with no network.

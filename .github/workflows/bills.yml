@@ -56,6 +56,7 @@ jobs:
         run: |
           python3 scripts/bills/ai_classify.py --self-test
           python3 scripts/bills/tlo_collect.py --self-test
+          python3 scripts/bills/tlo_text.py --self-test
 
       # Exit 2 is "nothing written": the FTP refused, the session folder is not there yet, or a
       # file had a shape the reader does not know. Only a crash fails the job.
@@ -69,6 +70,18 @@ jobs:
             echo "skip=1" >> "$GITHUB_OUTPUT"; exit 0
           fi
           exit "${rc:-0}"
+
+      - name: Read each AI bill's latest text from the same FTP
+        # The text is what the daily routine writes plain-English summaries from. A failure here
+        # never blocks the reading above: the tracker publishes without summaries rather than not
+        # at all, and the warning says why.
+        if: steps.read.outputs.skip != '1'
+        timeout-minutes: 30
+        run: |
+          python3 scripts/bills/tlo_text.py --collect || rc=$?
+          if [ "${rc:-0}" != 0 ]; then
+            echo "::warning::no bill text read today (exit ${rc}); the tracker still publishes"
+          fi
 
       - name: Rebuild the published site
         id: rebuild

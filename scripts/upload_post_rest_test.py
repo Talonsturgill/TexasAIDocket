@@ -286,7 +286,10 @@ class RestTests(unittest.TestCase):
         m['options']['description'] = '   '
         with self.assertRaises(ValueError): rest.build(m)
         m['options']['description'] = 'Standard tests can miss the struggle.'
-        self.assertEqual(rest.build(m)[1]['description'], 'Standard tests can miss the struggle.')
+        fields = rest.build(m)[1]
+        # Upload-Post ignores `description` on TikTok when a title is present, so it must ship as tiktok_description
+        self.assertEqual(fields['tiktok_description'], 'Standard tests can miss the struggle.')
+        self.assertNotIn('description', fields)
 
     def test_youtube_separate_description(self):
         m = manifest('youtube')
@@ -324,7 +327,10 @@ class RestTests(unittest.TestCase):
                     args = run.call_args.args[0]
                     fields = dict(args[i + 1].split('=', 1) for i, arg in enumerate(args) if arg == '--form-string')
                     self.assertEqual(fields['title'], 'What changed?')
-                    self.assertEqual(fields['description'], 'Read the public record.')
+                    if platform == 'tiktok' and kind == 'photos':
+                        self.assertNotIn('description', fields)  # the caption ships as tiktok_description
+                    else:
+                        self.assertEqual(fields['description'], 'Read the public record.')
                     self.assertTrue(any(arg.startswith(rest.ENDPOINTS[kind][1] + '=@') for arg in args))
                     for key in overrides:
                         self.assertEqual(fields[key], 'What happens next?')
@@ -629,6 +635,350 @@ class XTests(unittest.TestCase):
         receipt = rest.compact_receipt(info)
         self.assertEqual(receipt['post_url'], 'https://x.com/TexasAIDocket/status/1995000000000000000')
 
+
+class NewPlatformTests(unittest.TestCase):
+    """Threads, Bluesky, Pinterest, Telegram and Discord, added 2026-12-01. Offline; the probe is stubbed."""
+
+    COPY = 'Texas put an AI rule on the grid desk today. The board votes again in March.'
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.slides = [self.file('slide-%02d.jpg' % (n + 1), b'slide %d' % n) for n in range(21)]
+        self.film = [self.file('film.mp4', b'film')]
+        self.prober = patch.object(rest, 'video_seconds', return_value=120.0)
+        self.probe = self.prober.start()
+        self.addCleanup(self.prober.stop)
+        self.posts = []
+
+    def file(self, name, data=b'x', size=None):
+        path = Path(self.dir.name) / name
+        path.write_bytes(data)
+        if size is not None:
+            with path.open('r+b') as stream:
+                stream.truncate(size)
+        return {'path': str(path), 'sha256': rest.file_hash(path)}
+
+    def routes(self):
+        for repo, (user, _, routine) in rest.BRANDS.items():
+            if user == rest.NEW_PLATFORM_USER:
+                yield repo, user, routine
+
+    def options(self, platform):
+        return {'pinterest': {'pinterest_description': 'Texas grid regulators added an AI review step. Read the record on the site.',
+                              'pinterest_board_id': '555'},
+                'bluesky': {'bluesky_alt_text': 'Cover slide of the Texas AI Docket deck'}}.get(platform, {})
+
+    def new_manifest(self, repo, user, routine, platform, media=None, title=None, **options):
+        kind = 'video' if routine == 'video' else 'photos'
+        if media is None:
+            media = self.film if kind == 'video' else self.slides[:1 if platform == 'pinterest' else 4]
+        merged = {**self.options(platform), **options}
+        return {'repository': repo, 'edition_id': '2026-12-01', 'user': user, 'platform': platform,
+                'placement': 'feed', 'segment_index': 0,
+                'media_type': 'video' if Path(media[0]['path']).suffix in {'.mp4', '.mov', '.avi'} else kind,
+                'media': media, 'title': self.COPY[:60] if title is None and platform == 'pinterest' else (title or self.COPY),
+                'options': merged}
+
+    def users(self, **accounts):
+        social = {name: {'handle': 'texasaidocket', 'reauth_required': False} for name in accounts.get('connected', rest.NEW_PLATFORMS)}
+        social.update(accounts.get('extra', {}))
+        return {'success': True, 'profiles': [{'username': 'default', 'social_accounts': social},
+                                              {'username': 'another_brand', 'social_accounts': {}}]}
+
+    def sender(self, users=None, boards=None, users_status=200):
+        users = self.users() if users is None else users
+        boards = {'success': True, 'boards': [{'id': '555', 'name': 'Texas AI Docket'}, {'id': '9', 'name': 'Recipes'}]} if boards is None else boards
+
+        def send(path, fields=None, media=(), media_field=None):
+            if fields is None:
+                if path == '/uploadposts/users':
+                    return users_status, users
+                self.assertEqual(path, '/uploadposts/pinterest/boards?profile=default')
+                return 200, boards
+            self.posts.append((path, fields, media_field))
+            return 200, {'success': True, 'request_id': 'req-1'}
+        return send
+
+    def test_each_new_platform_builds_for_every_texas_route(self):
+        for repo, user, routine in self.routes():
+            for platform in rest.NEW_PLATFORMS:
+                m = self.new_manifest(repo, user, routine, platform, first_comment='More at https://texasaidocket.com/')
+                path, fields, _, identity = rest.build(m)
+                self.assertEqual(fields['platform[]'], platform)
+                self.assertEqual(fields['user'], 'default')
+                self.assertEqual(identity['platform'], platform)
+                self.assertNotIn('first_comment', fields)
+                self.assertEqual(path, '/upload' if routine == 'video' else '/upload_photos')
+
+    def test_copy_rules_on_every_new_platform(self):
+        bad = ['Read it at texasaidocket.com today',
+               'Read it at https://example.org now',
+               'A big day — for Texas',
+               'A big day – for Texas',
+               'Three things; all new',
+               'The verdict: yes',
+               'A new pattern in Austin',
+               "It's not a pilot, it's a rollout",
+               'Grid news #AI #Texas',
+               '   ']
+        for repo, user, routine in self.routes():
+            for platform in rest.NEW_PLATFORMS:
+                for title in bad:
+                    with self.assertRaises(ValueError, msg=(platform, title)):
+                        rest.build(self.new_manifest(repo, user, routine, platform, title=title))
+                rest.build(self.new_manifest(repo, user, routine, platform, title='Texas AI rules #TexasAI'))
+
+    def test_length_limits(self):
+        for repo, user, routine in self.routes():
+            for platform, limit in (('threads', 500), ('bluesky', 300), ('pinterest', 100),
+                                    ('telegram', 1024), ('discord', 2000)):
+                rest.build(self.new_manifest(repo, user, routine, platform, title='a' * limit))
+                with self.assertRaises(ValueError, msg=platform):
+                    rest.build(self.new_manifest(repo, user, routine, platform, title='a' * (limit + 1)))
+            long = 'b' * 801
+            with self.assertRaises(ValueError):
+                rest.build(self.new_manifest(repo, user, routine, 'pinterest', pinterest_description=long))
+
+    def test_text_options_obey_copy_rules(self):
+        for repo, user, routine in self.routes():
+            for platform, key in (('pinterest', 'pinterest_description'), ('pinterest', 'pinterest_alt_text'),
+                                  ('threads', 'threads_alt_text'), ('bluesky', 'bluesky_alt_text'),
+                                  ('discord', 'discord_alt_text')):
+                for text in ('Read it at https://texasaidocket.com/', 'The verdict: yes', 'A clear pattern'):
+                    with self.assertRaises(ValueError, msg=(key, text)):
+                        rest.build(self.new_manifest(repo, user, routine, platform, **{key: text}))
+
+    def test_image_counts(self):
+        for repo, user, routine in self.routes():
+            if routine == 'video':
+                continue
+            for platform, low, high in (('threads', 1, 20), ('bluesky', 1, 4), ('pinterest', 1, 5),
+                                        ('telegram', 1, 10), ('discord', 1, 10)):
+                rest.build(self.new_manifest(repo, user, routine, platform, media=self.slides[:high]))
+                rest.build(self.new_manifest(repo, user, routine, platform, media=self.slides[:low]))
+                with self.assertRaises(ValueError, msg=platform):
+                    rest.build(self.new_manifest(repo, user, routine, platform, media=self.slides[:high + 1]))
+
+    def test_image_format_and_size(self):
+        webp = [self.file('slide.webp', b'webp')]
+        for repo, user, routine in self.routes():
+            if routine == 'video':
+                continue
+            for platform in rest.NEW_PLATFORMS:
+                with self.assertRaises(ValueError, msg=platform):
+                    rest.build(self.new_manifest(repo, user, routine, platform, media=webp))
+            big = [self.file('big.png', size=8 * rest.MB + 1)]
+            with self.assertRaises(ValueError):
+                rest.build(self.new_manifest(repo, user, routine, 'threads', media=big))
+            rest.build(self.new_manifest(repo, user, routine, 'telegram', media=big))
+            heavy = [self.file('heavy-%d.png' % n, size=9 * rest.MB) for n in range(3)]
+            rest.build(self.new_manifest(repo, user, routine, 'telegram', media=heavy))
+            with self.assertRaises(ValueError):
+                rest.build(self.new_manifest(repo, user, routine, 'discord', media=heavy))
+
+    def test_video_limits(self):
+        for repo, user, routine in self.routes():
+            if routine != 'video':
+                continue
+            for platform, longest in (('threads', 300), ('bluesky', 600), ('pinterest', 900)):
+                self.probe.return_value = float(longest)
+                rest.build(self.new_manifest(repo, user, routine, platform, media=self.film))
+                self.probe.return_value = longest + 1.0
+                with self.assertRaises(ValueError, msg=platform):
+                    rest.build(self.new_manifest(repo, user, routine, platform, media=self.film))
+            self.probe.return_value = 3.0
+            with self.assertRaises(ValueError):
+                rest.build(self.new_manifest(repo, user, routine, 'pinterest', media=self.film))
+            self.probe.return_value = 120.0
+            large = [self.file('large.mp4', size=11 * rest.MB)]
+            rest.build(self.new_manifest(repo, user, routine, 'telegram', media=large))
+            with self.assertRaises(ValueError):
+                rest.build(self.new_manifest(repo, user, routine, 'discord', media=large))
+            huge = [self.file('huge.mp4', size=51 * rest.MB)]
+            with self.assertRaises(ValueError):
+                rest.build(self.new_manifest(repo, user, routine, 'telegram', media=huge))
+            avi = [self.file('film.avi', b'avi')]
+            with self.assertRaises(ValueError):
+                rest.build(self.new_manifest(repo, user, routine, 'threads', media=avi))
+
+    def test_video_probe_fails_closed(self):
+        self.prober.stop()
+        with patch.object(rest.subprocess, 'run', side_effect=FileNotFoundError('ffprobe')):
+            with self.assertRaises(ValueError): rest.video_seconds('clip.mp4')
+        for output in ('', 'N/A', 'nan', 'inf', '0', '-3'):
+            completed = subprocess.CompletedProcess([], 0, output + '\n', '')
+            with patch.object(rest.subprocess, 'run', return_value=completed):
+                with self.assertRaises(ValueError, msg=output): rest.video_seconds('clip.mp4')
+        self.probe = self.prober.start()
+
+    def test_options_stay_on_their_platform(self):
+        for repo, user, routine in self.routes():
+            m = self.new_manifest(repo, user, routine, 'bluesky', threads_topic_tag='TexasAI')
+            with self.assertRaises(ValueError):
+                rest.build(m)
+            for platform, option in (('x', 'bluesky_langs'), ('tiktok', 'telegram_disable_notification'),
+                                     ('threads', 'description'), ('discord', 'discord_max_file_mb'),
+                                     ('pinterest', 'pinterest_title'), ('bluesky', 'bluesky_thread_overflow')):
+                m = self.new_manifest(repo, user, routine, platform if platform in rest.NEW_PLATFORMS else 'threads')
+                m['platform'] = platform
+                m['options'][option] = 'en' if option == 'bluesky_langs' else True
+                with self.assertRaises(ValueError, msg=(platform, option)):
+                    rest.build(m)
+
+    def test_threads_topic_tag_and_bluesky_language(self):
+        for repo, user, routine in self.routes():
+            _, fields, _, _ = rest.build(self.new_manifest(repo, user, routine, 'threads', threads_topic_tag='Texas AI',
+                                                           threads_is_made_with_ai=True))
+            self.assertEqual(fields['threads_topic_tag'], 'Texas AI')
+            for tag in ('', 'a.b', 'A&B', 'x' * 51, '#tag'):
+                with self.assertRaises(ValueError, msg=tag):
+                    rest.build(self.new_manifest(repo, user, routine, 'threads', threads_topic_tag=tag))
+            _, fields, _, _ = rest.build(self.new_manifest(repo, user, routine, 'bluesky'))
+            self.assertEqual(fields['bluesky_langs'], 'en')
+            with self.assertRaises(ValueError):
+                rest.build(self.new_manifest(repo, user, routine, 'bluesky', bluesky_langs='english please'))
+
+    def test_no_story_or_document(self):
+        for repo, user, routine in self.routes():
+            for platform in rest.NEW_PLATFORMS:
+                m = self.new_manifest(repo, user, routine, platform)
+                m['placement'] = 'story'
+                with self.assertRaises(ValueError):
+                    rest.build(m)
+                m = self.new_manifest(repo, user, routine, platform)
+                m['media_type'] = 'document'
+                with self.assertRaises(ValueError):
+                    rest.build(m)
+
+    def test_pinterest_needs_description_board_and_brand_link(self):
+        for repo, user, routine in self.routes():
+            _, fields, _, _ = rest.build(self.new_manifest(repo, user, routine, 'pinterest'))
+            self.assertEqual(fields['pinterest_link'], 'https://texasaidocket.com/')
+            self.assertEqual(fields['pinterest_board_id'], '555')
+            m = self.new_manifest(repo, user, routine, 'pinterest')
+            del m['options']['pinterest_description']
+            with self.assertRaises(ValueError): rest.build(m)
+            m = self.new_manifest(repo, user, routine, 'pinterest')
+            del m['options']['pinterest_board_id']
+            with self.assertRaises(ValueError): rest.build(m)
+            with self.assertRaises(ValueError):
+                rest.build(self.new_manifest(repo, user, routine, 'pinterest', pinterest_link='https://example.org/'))
+            if routine == 'video':
+                rest.build(self.new_manifest(repo, user, routine, 'pinterest', pinterest_cover_image_key_frame_time=3))
+                with self.assertRaises(ValueError):
+                    rest.build(self.new_manifest(repo, user, routine, 'pinterest', pinterest_cover_image_key_frame_time='3'))
+
+    def test_new_platforms_are_texas_only(self):
+        with self.assertRaises(ValueError):
+            rest.read('pinterest-boards', {'profile': 'another_brand'}, self.sender())
+        for repo, (user, _, routine) in rest.BRANDS.items():
+            if user == rest.NEW_PLATFORM_USER:
+                continue
+            m = self.new_manifest(repo, user, routine, 'threads')
+            with self.assertRaises(ValueError):
+                rest.build(m)
+            with self.assertRaises(ValueError):
+                rest.upload(m, self.dir.name, send=self.sender(), state_store=MemoryState())
+
+    def test_not_connected_is_skipped_with_no_claim_or_post(self):
+        for repo, user, routine in self.routes():
+            for platform in rest.NEW_PLATFORMS:
+                store = MemoryState()
+                others = [p for p in rest.NEW_PLATFORMS if p != platform]
+                for users in (self.users(connected=others),
+                              self.users(connected=others, extra={platform: {'handle': 'h', 'reauth_required': True}}),
+                              self.users(connected=others, extra={platform: {'handle': 'h'}}),
+                              self.users(connected=others, extra={platform: {}})):
+                    result = rest.upload(self.new_manifest(repo, user, routine, platform), self.dir.name,
+                                         send=self.sender(users), state_store=store)
+                    self.assertEqual(result['state'], 'SKIPPED')
+                    self.assertEqual(result['skip_reason'], 'not connected')
+                self.assertEqual(store.entries, {})
+                self.assertEqual(self.posts, [])
+                self.assertEqual(list(Path(self.dir.name).glob('upload-post-*.json')), [])
+
+    def test_skip_needs_no_valid_copy_but_a_connected_post_does(self):
+        for repo, user, routine in self.routes():
+            m = self.new_manifest(repo, user, routine, 'discord', title='The verdict: yes')
+            result = rest.upload(m, self.dir.name, send=self.sender(self.users(connected=['threads'])), state_store=MemoryState())
+            self.assertEqual(result['state'], 'SKIPPED')
+            with self.assertRaises(ValueError):
+                rest.upload(m, self.dir.name, dry_run=True, send=self.sender(), state_store=MemoryState())
+
+    def test_connected_platform_posts_once_after_its_claim(self):
+        for repo, user, routine in self.routes():
+            with tempfile.TemporaryDirectory() as receipts:
+                for platform in rest.NEW_PLATFORMS:
+                    store = MemoryState()
+                    result = rest.upload(self.new_manifest(repo, user, routine, platform), receipts,
+                                         send=self.sender(), state_store=store)
+                    self.assertEqual(result['state'], 'ACCEPTED')
+                    self.assertEqual(len(store.entries), 1)
+                    path, fields, field = self.posts[-1]
+                    self.assertEqual(fields['platform[]'], platform)
+                    self.assertEqual(field, 'video' if routine == 'video' else 'photos[]')
+                    with self.assertRaises(ValueError):
+                        rest.upload(self.new_manifest(repo, user, routine, platform), receipts,
+                                    send=self.sender(), state_store=store)
+
+    def test_telegram_and_discord_accounts_keyed_by_name(self):
+        nested = self.users(connected=[], extra={'telegram': {'brand-bot': {'reauth_required': False}},
+                                                 'discord': {'news': {'reauth_required': True}}})
+        found = rest.connected_platforms('default', self.sender(nested))
+        self.assertTrue(found['telegram'])
+        self.assertFalse(found['discord'])
+        self.assertFalse(found['threads'])
+
+    def test_users_read_failure_blocks_only_that_call(self):
+        for repo, user, routine in self.routes():
+            m = self.new_manifest(repo, user, routine, 'threads')
+            with self.assertRaises(ValueError):
+                rest.upload(m, self.dir.name, send=self.sender(users_status=500), state_store=MemoryState())
+            with self.assertRaises(ValueError):
+                rest.upload(m, self.dir.name, send=self.sender(users={'success': True, 'profiles': []}),
+                            state_store=MemoryState())
+            self.assertEqual(self.posts, [])
+
+    def test_pinterest_board_is_the_brand_board_or_pinterest_is_skipped(self):
+        for repo, user, routine in self.routes():
+            m = self.new_manifest(repo, user, routine, 'pinterest')
+            del m['options']['pinterest_board_id']
+            boards = {'success': True, 'boards': [{'id': '77', 'name': 'Recipes'}, {'id': 1234, 'name': 'Texas AI'}]}
+            result = rest.upload(m, self.dir.name, dry_run=True, send=self.sender(boards=boards), state_store=MemoryState())
+            self.assertEqual(result['fields']['pinterest_board_id'], '1234')
+            result = rest.upload(m, self.dir.name, dry_run=True, send=self.sender(), state_store=MemoryState())
+            self.assertEqual(result['fields']['pinterest_board_id'], '555')
+            for boards, reason in (({'success': True, 'boards': [{'id': '77', 'name': 'Recipes'}]}, 'no board'),
+                                   ({'success': True, 'boards': []}, 'no board'),
+                                   ({'success': True, 'boards': [{'id': '1', 'name': 'Texas AI news'},
+                                                                 {'id': '2', 'name': 'Texas AI policy'}]}, 'more than one')):
+                result = rest.upload(m, self.dir.name, send=self.sender(boards=boards), state_store=MemoryState())
+                self.assertEqual(result['state'], 'SKIPPED')
+                self.assertTrue(result['skip_reason'].startswith(reason), result['skip_reason'])
+            wrong = self.new_manifest(repo, user, routine, 'pinterest', pinterest_board_id='9')
+            with self.assertRaises(ValueError):
+                rest.upload(wrong, self.dir.name, dry_run=True, send=self.sender(), state_store=MemoryState())
+            self.assertEqual(self.posts, [])
+
+    def test_deck_reel_may_go_to_new_platforms(self):
+        for repo, user, routine in self.routes():
+            if routine != 'carousel' or 'a deck Reel goes only' not in Path(rest.__file__).read_text():
+                continue  # only the Docket's helper ships the deck as a Reel
+            for platform in rest.NEW_PLATFORMS:
+                _, fields, _, _ = rest.build(self.new_manifest(repo, user, routine, platform, media=self.film))
+                self.assertEqual(fields['platform[]'], platform)
+
+    def test_receipts_keep_new_platform_permalinks_but_never_a_webhook(self):
+        for url in ('https://www.threads.com/@texasaidocket/post/DAbc123',
+                    'https://bsky.app/profile/texasaidocket.bsky.social/post/3lbq2xyzabc2k',
+                    'https://www.pinterest.com/pin/1234567890/',
+                    'https://t.me/texasaidocket/42',
+                    'https://discord.com/channels/1/2/3'):
+            info = {'state': 'ACCEPTED', 'response': {'results': {'any': {'post_url': url}}}}
+            self.assertEqual(rest.compact_receipt(info).get('post_url'), url)
+        info = {'state': 'ACCEPTED', 'response': {'post_url': 'https://discord.com/api/webhooks/1/secret'}}
+        self.assertNotIn('post_url', rest.compact_receipt(info))
 
 if __name__ == '__main__':
     unittest.main()

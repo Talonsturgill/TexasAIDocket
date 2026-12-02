@@ -483,6 +483,12 @@ rules:
   - path: "ledger/bills/changes.jsonl"
     owner: gridwatch
     append_only: true
+  # The plain-English summaries are WRITTEN, not read: the daily routine writes them from the
+  # bill text `tlo_text.py` stores under ledger/bills/text/. So this one file is the routine's,
+  # and the collector never touches it. Last match wins, so it sits after ledger/bills/**.
+  - path: "ledger/bills/summaries.json"
+    owner: daily
+    append_only: false
 
   # ---------------------------------------------------------------- the site: THE GATES
   # A routine that can edit the gate that judges it has no gate.
