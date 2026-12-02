@@ -1,0 +1,168 @@
+{
+  "_note": "Licensed music for the deck Reel. Each file is the named Kevin MacLeod track (incompetech.com) under CC BY 4.0, trimmed. The Reel credits the track, artist, source and licence on its end card, which is what the licence asks. Copied from the TexasAIDispatch film library (config/music/tracks.json), where each was fetched and checked.",
+  "tracks": [
+    {
+      "id": "deep_haze",
+      "title": "Deep Haze",
+      "artist": "Kevin MacLeod",
+      "licence": "cc-by-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1100886",
+      "moods": [
+        "measured",
+        "investigative",
+        "cinematic"
+      ],
+      "traits": [
+        "instrumental",
+        "slow-build",
+        "motion-forward",
+        "low-midrange"
+      ],
+      "energy": "medium",
+      "file": "assets/reel/music/deep_haze.m4a",
+      "source_offset_s": 0,
+      "cut": "first 95 s from the offset, 3 s fade at the end"
+    },
+    {
+      "id": "echoes_of_time_v2",
+      "title": "Echoes of Time v2",
+      "artist": "Kevin MacLeod",
+      "licence": "cc-by-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Echoes%20of%20Time%20v2.mp3",
+      "moods": [
+        "reflective",
+        "hopeful",
+        "cinematic",
+        "investigative",
+        "measured"
+      ],
+      "traits": [
+        "instrumental",
+        "cinematic",
+        "patient",
+        "melodic"
+      ],
+      "energy": "medium",
+      "file": "assets/reel/music/echoes_of_time_v2.m4a",
+      "source_offset_s": 9,
+      "cut": "first 95 s from the offset, 3 s fade at the end"
+    },
+    {
+      "id": "sincerely",
+      "title": "Sincerely",
+      "artist": "Kevin MacLeod",
+      "licence": "cc-by-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1900016",
+      "moods": [
+        "calm",
+        "reflective",
+        "measured"
+      ],
+      "traits": [
+        "instrumental",
+        "calm",
+        "grooving",
+        "restrained"
+      ],
+      "energy": "low",
+      "file": "assets/reel/music/sincerely.m4a",
+      "source_offset_s": 0,
+      "cut": "first 95 s from the offset, 3 s fade at the end"
+    },
+    {
+      "id": "thinking_music",
+      "title": "Thinking Music",
+      "artist": "Kevin MacLeod",
+      "licence": "cc-by-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Thinking%20Music.mp3",
+      "moods": [
+        "curious",
+        "wry",
+        "investigative"
+      ],
+      "traits": [
+        "instrumental",
+        "quirky",
+        "restrained",
+        "pizzicato"
+      ],
+      "energy": "low",
+      "file": "assets/reel/music/thinking_music.m4a",
+      "source_offset_s": 0,
+      "cut": "first 95 s from the offset, 3 s fade at the end"
+    },
+    {
+      "id": "immersed",
+      "title": "Immersed",
+      "artist": "Kevin MacLeod",
+      "licence": "cc-by-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1600010",
+      "moods": [
+        "calm",
+        "reflective",
+        "cinematic"
+      ],
+      "traits": [
+        "instrumental",
+        "minimal",
+        "calm",
+        "piano-strings"
+      ],
+      "energy": "low",
+      "file": "assets/reel/music/immersed.m4a",
+      "source_offset_s": 0,
+      "cut": "first 95 s from the offset, 3 s fade at the end"
+    },
+    {
+      "id": "amazing_plan",
+      "title": "Amazing Plan",
+      "artist": "Kevin MacLeod",
+      "licence": "cc-by-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Amazing%20Plan.mp3",
+      "moods": [
+        "wry",
+        "deadpan",
+        "curious"
+      ],
+      "traits": [
+        "instrumental",
+        "deadpan",
+        "caper",
+        "light"
+      ],
+      "energy": "medium",
+      "file": "assets/reel/music/amazing_plan.m4a",
+      "source_offset_s": 0,
+      "cut": "first 95 s from the offset, 3 s fade at the end"
+    },
+    {
+      "id": "wholesome",
+      "title": "Wholesome",
+      "artist": "Kevin MacLeod",
+      "licence": "cc-by-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wholesome.mp3",
+      "moods": [
+        "warm",
+        "gentle",
+        "hopeful"
+      ],
+      "traits": [
+        "instrumental",
+        "gentle",
+        "acoustic",
+        "restrained"
+      ],
+      "energy": "low",
+      "file": "assets/reel/music/wholesome.m4a",
+      "source_offset_s": 0,
+      "cut": "first 95 s from the offset, 3 s fade at the end"
+    }
+  ]
+}

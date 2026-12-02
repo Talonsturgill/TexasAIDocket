@@ -72,19 +72,32 @@ Use REST `POST /api/upload_document` for the released LinkedIn PDF with its docu
 Use REST `POST /api/upload_photos` for the same ordered final slides on TikTok, where the connected
 account supports that format.
 
-THE DECK REEL (owner, November 30th, 2026). Instagram, Facebook and YouTube receive the deck as a
-short vertical video, not as photos. Thirty days of analytics read that day: image decks reached 0
-to 10 people each on Instagram and Facebook, while Reels from the same accounts reached about 1,200.
-After the release gates pass, render it from the exact released slides, in order:
+THE DECK REEL (owner, November 30th, 2026; rebuilt December 2nd, 2026). Instagram, Facebook and
+YouTube receive the deck as a vertical video, not as photos. Thirty days of analytics read on
+November 30th: image decks reached 0 to 10 people each on Instagram and Facebook, while Reels from
+the same accounts reached about 1,200. On December 2nd the owner called the first version bad: no
+music anyone could hear, and text going by too fast to read. So the Reel now sets each slide's own
+kicker and headline in large type over that slide's art, holds each long enough to read, and runs a
+licensed music track under it. After the release gates pass, render clean art from the released
+slide sources, then the Reel from the exact released slides, in order:
 
 ```
-python3 scripts/deck_reel.py --out <edition-scratch>/deck_reel.mp4 --music assets/reel/texas_signal_bed.m4a <slide-01> <slide-02> ...
+python3 scripts/carousel/reel_plates.py --slides-dir <run>/slides --out-dir <edition-scratch>/plates
+python3 scripts/deck_reel.py --out <edition-scratch>/deck_reel.mp4 --copy <run>/copy.json --plates-dir <edition-scratch>/plates --date <edition date> <slide-01> <slide-02> ...
 ```
 
-It shows every slide whole over a blurred copy of itself on a 1080x1920 frame, adds a slow push and
-cross-fades, lays the brand's project-original music bed under it, and stays under 60 seconds. It
-changes no artwork and adds no words. Probe the file and look at one frame from each slide before
-upload. Publish it with REST `POST /api/upload` as `media_type` `video`: Instagram as a Reel,
+`reel_plates.py` renders each slide again with its words hidden, nothing else changed. `deck_reel.py`
+sets the kicker and headline word for word from `copy.json` (figures in the deck's accent colour)
+inside the part of the frame the apps leave clear, holds each slide for its headline at a relaxed
+reading pace (never under 4.2 s), pushes slowly into the art, and ends on a card with the brand,
+the site and the music credit. The track rotates by date through `assets/reel/music.json` (Kevin
+MacLeod, CC BY 4.0) and the end card's credit is what that licence requires, so never cut the end
+card or swap in unlicensed or unlisted music. The Reel stays under 88 seconds, inside Facebook's 90.
+The body copy is not in the Reel: it stays in the carousel and in the caption. If the plates fail,
+`deck_reel.py` falls back on its own to the whole released slides with the same pacing and music;
+record which mode its JSON line reports. Probe the file and look at one frame from each slide and
+the end card before upload: every headline whole and inside the frame, no slide's words doubled.
+Publish it with REST `POST /api/upload` as `media_type` `video`: Instagram as a Reel,
 Facebook as a Reel on the bound Page (the helper sets `facebook_media_type=REELS` for a deck), and
 YouTube as a Short with a plain, searchable title of about 60 characters, no colon, and the caption
 as `youtube_description`. LinkedIn keeps the PDF and TikTok keeps the photo carousel. If the Reel

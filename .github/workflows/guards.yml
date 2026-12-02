@@ -1576,6 +1576,43 @@ jobs:
           # found by the next scheduled run at frame 7.
           node tests/txlayout.mjs
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: The deck Reel is set from clean art, readable, and scored
+        timeout-minutes: 12
+        run: |
+          # Owner, December 2nd, 2026: the deck Reel flashed each slide by in about three seconds
+          # with no music anyone could hear. The Reel now sets each kicker and headline in large
+          # type over the slide's art with its words hidden, holds each long enough to read, and
+          # runs a licensed track under it. The art comes from Chromium, so this is the job that
+          # can prove it: it renders the plates for a released deck, builds the Reel from them,
+          # and fails if the Reel fell back to whole slides, ran long, or lost its music.
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          # Chromium is the one the step above installed from the lock; Python's Playwright 1.56
+          # drives the same build.
+          python -m pip install --quiet --no-deps --requirement requirements-ci.txt --requirement requirements-carousel.txt
+          python scripts/deck_reel.py --selftest
+          D=runs/carousel/2026-12-02
+          mkdir -p reel-sample/plates
+          python scripts/carousel/reel_plates.py --slides-dir $D/slides --out-dir reel-sample/plates
+          python scripts/deck_reel.py --out reel-sample/deck_reel.mp4 --copy $D/copy.json \
+            --plates-dir reel-sample/plates --date 2026-12-02 $(ls $D/slide-0*.png $D/slide-0*.webp | sort) \
+            | tee reel-sample/reel.json
+          python -c "import json,sys; r=json.loads(open('reel-sample/reel.json').read().strip().splitlines()[-1]); sys.exit(0 if r.get('mode')=='typeset' else 'the Reel fell back to whole slides')"
+          for t in 1 6 12 18 24 30 36 42; do ffmpeg -v error -ss $t -i reel-sample/deck_reel.mp4 -frames:v 1 -vf scale=540:-1 reel-sample/frame-$t.jpg; done
+          ffmpeg -v error -sseof -1 -i reel-sample/deck_reel.mp4 -frames:v 1 -vf scale=540:-1 reel-sample/frame-end.jpg
+
+      - name: Keep the sample Reel
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deck-reel-sample
+          path: reel-sample
+          if-no-files-found: ignore
+
   browser-layout:
     # Whether it fits the screen and can be read on it.
     runs-on: ubuntu-24.04  # Playwright 1.56 cannot install Chromium on ubuntu-latest (26.04)
