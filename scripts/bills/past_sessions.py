@@ -74,25 +74,39 @@ def record(xml_bytes: bytes, path: str) -> dict:
             "actions": actions}
 
 
+TRIES = 6
+
+
+def _patient(ftp, call, *args):
+    """The Legislature's FTP drops long sessions now and then. Every listing and every file read
+    gets a few tries on a fresh connection before the run gives up, so one stall does not cost a
+    whole session's reading."""
+    for attempt in range(TRIES):
+        try:
+            return call(*args)
+        except (ftplib.error_temp, EOFError, OSError):
+            if attempt == TRIES - 1:
+                raise
+            time.sleep(min(60, 5 * 2 ** attempt))
+            try:
+                ftp.reconnect()
+            except (ftplib.Error, EOFError, OSError):
+                pass
+
+
 def collect(ftp, session: str, log=print) -> list[dict]:
     root = f"bills/{session}/billhistory"
     out: list[dict] = []
     for kind in KINDS:
-        ranges = [n for n, is_dir, _ in tlo.parse_listing(ftp.list(f"{root}/{kind}")) if is_dir]
+        listing = _patient(ftp, lambda: ftp.list(f"{root}/{kind}"))
+        ranges = [n for n, is_dir, _ in tlo.parse_listing(listing) if is_dir]
         for rng in sorted(ranges):
-            names = [n for n, is_dir, _ in tlo.parse_listing(ftp.list(f"{root}/{kind}/{rng}"))
+            listing = _patient(ftp, lambda: ftp.list(f"{root}/{kind}/{rng}"))
+            names = [n for n, is_dir, _ in tlo.parse_listing(listing)
                      if not is_dir and n.lower().endswith(".xml")]
             for name in names:
                 path = f"{root}/{kind}/{rng}/{name}"
-                for attempt in range(4):
-                    try:
-                        out.append(record(ftp.get(path), path))
-                        break
-                    except (ftplib.error_temp, EOFError, OSError):
-                        if attempt == 3:
-                            raise
-                        time.sleep(2 * (attempt + 1))
-                        ftp.reconnect()
+                out.append(record(_patient(ftp, lambda: ftp.get(path)), path))
             log(f"{session} {kind}/{rng}: {len(out)} bills so far")
     if not out:
         raise tlo.ShapeError(f"no bill histories under {root}")
