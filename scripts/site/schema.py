@@ -276,6 +276,9 @@ def _spell(n: int) -> str:
 # to the person behind it. The URL is the same LinkedIn profile the Alaska AI about page links.
 BUILDER_NAME = "Talon Sturgill"
 BUILDER_URL = "https://www.linkedin.com/in/talonsturgill"
+# The visible credit reads exactly "Built by Talon", the owner's words on 2026-12-03. The full
+# name stays in the structured data, where it identifies the person.
+BUILDER_LINK_TEXT = "Talon"
 
 
 def builder_node(ctx: Ctx) -> dict:

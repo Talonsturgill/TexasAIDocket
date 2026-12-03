@@ -361,16 +361,6 @@ def contact_dialog() -> str:
         '</dialog>')
 
 
-# WHERE THIS WAS MADE. Austin sits on the Balcones Escarpment, the fault line where the Hill
-# Country drops to the coastal plain, which runs straight through the city.
-#
-# THE COORDINATE USED TO BE TYPED, and the comment that sat here granted it an exemption in
-# prose: the only numbers on the site not derived from the record, a fact about a place rather
-# than a measurement. That is a rationalisation rather than a rule, and the footer printed it
-# four words from the line "Every numeral computed from data". Worse, the typed pair named a
-# different point from anything this repository holds. It is read from the gazetteer's
-# area weighted centroid for Travis County now, so the sentence and the data cannot drift.
-MADE_AT_LEDE = "Built on the Balcones Escarpment"
 
 # The one script the shell carries, and the four things it does. All four are progressive:
 # with script off the page keeps its atmosphere, its content and its layout, and loses only the
@@ -755,8 +745,11 @@ def page(*, title: str, desc: str, body: str, depth: int, active: str,
     # kept, naming the build gate that fails on a figure tracing to nothing, which is the half
     # that makes it worth reading. A claim with its mechanism on one page beats a claim without
     # one on every page. It lived on `/data/` until that page came down with the download.
+    #
+    # THE PLACE TAGLINE AND ITS COORDINATE ARE GONE, 2026-12-03. The owner, in their words, "I
+    # hate that... It should just say built by Talon. Period." A "built on" place line reads as
+    # an AI tell. The strip is the page's revision date and the credit, nothing else.
     colophon = "".join(f"<span>{e(s)}</span>" for s in (
-        MADE_AT_LEDE,
         # THE PAGE'S OWN DATE, NOT THE BUILD'S. This printed the build date under every page
         # on the site, so the about page told a reader it was revised this morning when its last
         # real edit was days earlier. A reader cannot check that, which is what made it the
@@ -764,12 +757,12 @@ def page(*, title: str, desc: str, body: str, depth: int, active: str,
         # moved and substitutes it here at the end of the build, and the same date goes into
         # the sitemap, so the two surfaces cannot disagree.
         *([lastmod.TOKEN] if revised else []),
-        _made_at(),
     )) + (
-        # THE BUILDER CREDIT, the one part of the strip that is a link. The owner asked for it
-        # on 2026-12-02 so a reader can connect the publication to the person who builds it.
+        # THE BUILDER CREDIT. The owner asked for it on 2026-12-02 so a reader can connect the
+        # publication to the person who builds it, and on 2026-12-03 for exactly "Built by
+        # Talon", with no tagline beside it.
         f'<span>Built by <a href="{schema.BUILDER_URL}" target="_blank" rel="noopener author">'
-        f'{e(schema.BUILDER_NAME)}</a></span>')
+        f'{e(schema.BUILDER_LINK_TEXT)}</a></span>')
 
     # ONE ORGANIZATION NODE, REFERENCED BY `@id` EVERYWHERE ELSE. This used to repeat the whole
     # publisher object on all 148 pages, which states the same fact 148 times and builds no
