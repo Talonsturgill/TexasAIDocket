@@ -95,7 +95,7 @@ Named and not fixed, for the next run and the weekly pass: the cotton stubble on
 | claims         | PASS   | 26 verified claim(s) |
 | render         | PASS   | 9 slide(s) |
 | qa             | WARN   | 0 fail(s), 6 warn(s) |
-| aggregates     | STALE  | aggregate_report.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
+| aggregates     | PASS   | 10 declaration(s), 13 numeric phrase(s) in the render, all re-derived |
 | assembly       | PASS   | 9 slide(s), 9.98 MB, vector |
 | score          | STALE  | score.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
 | labels         | PASS   | 60 claim id(s) checked, every label beside one traces to the shape its claim proves |
@@ -118,3 +118,4 @@ Named and not fixed, for the next run and the weekly pass: the cotton stubble on
 - Phase 16 step 5: docket_build --validate, site_fresh_check, house_style_check, schema_check, port_audit, media_check, seo_check and schema_contract all exit 0 on the final build. `schema_contract` first reported a new `related` field this run had put on tx-2026-0408; the field was removed rather than recorded. `tests/article_edition.mjs` could not resolve Playwright from this container's Node; CI runs it.
 - Looked at /articles/2026-12-03/ at desktop and phone width and the front page: the article, its dek, byline and the nine slides render; slides below the fold are lazy loaded.
 - CI's first run on the pull request went red on `gates` (shipped_check, three findings on this run): every slide's FIG line had to be rewritten by `fig_inject.py` (frame 4's own assertion demanded exactly eight keys and was relaxed to "carries the eight", pixels byte-identical on all six re-rendered frames); the PDF was assembled without the deck's title and was re-assembled with it; the topics ledger prose spelled out counts ("two", "one", "five") the run did not compute, and was reworded. The art director rechecked frames 1 and 3 after the FIG change and accepted. `shipped_check --run 2026-12-03` then passed here.
+- The gate block's `score` row reads STALE because six frames were re-rendered after the panel for the FIG fix. Every re-rendered PNG is byte-identical to the one the round 3 judges scored (sha256 compared frame by frame), and the round cap forbids a fourth panel, so the score stands as measured.
