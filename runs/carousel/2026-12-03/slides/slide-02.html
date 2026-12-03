@@ -1,0 +1,176 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-03, frame 2 of 9, THE ROOM. A lit interior through txthree.js: a Lubbock council chamber seen from
+     the public side, low in the aisle behind the last row of stacking chairs. The deck's anonymous resident (seed 7, plum
+     jacket) stands at the public lectern with both hands on its reading desk, back to us, large and sharp. Across the
+     carpet the curved dais holds FIG.council_seats seats, each an anonymous official too far off for a face, in raking late
+     light from tall windows on the left wall. No seal, no flag, no legible plate, no numeral, no pink. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:800px; width:540px; text-align:left">Residents asked for wider setbacks</h1>
+<p class="dek" id="dek" data-follow="22" style="left:82px; width:540px; font-size:25px; line-height:1.36; text-align:left">They wanted neighbors protected from persistent noise. Councilman Tim Collins was very concerned about taking away the council's look at each project on its own.</p>
+
+<script>window.FIG = {"council_seats": 7};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-03-fenceline-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Public comment, Lubbock City Hall", counter: "02 / 09", src: "c12 c16", fit: { min: 68, max: 84, maxLines: 3 } });
+  const FIG = window.FIG;
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+  const phys = (key, p, cls) => { const m = K.mat(key, p, true); if (cls) m.userData.txSurface = cls; return m; };
+
+  /* ---- HONEST: the bench's seats are read from FIG and counted back off the built model ---- */
+  const SEATS = FIG.council_seats;
+  if (!Number.isInteger(SEATS) || SEATS < 3 || SEATS > 9) throw new Error('FIG.council_seats is not a dais the kit can build: ' + SEATS);
+
+  CH.KEY_SCALE = 1.35;
+  const R = CH.stage(TXT, gl, W, { fov: 30, near: 0.05, far: 120, fog: 0.012 });
+
+  /* ---- THE CHAMBER: periwinkle walls, an indigo carpet, a ceiling ---- */
+  const RW = 12.5, RD = 24, RH = 5.2;
+  TXT.sky(R, W);
+  TXT.interior(R, { w: RW, d: RD, h: RH, floor: 'concrete', wall: 0x5a72d6, trim: 0x2c2470, window: null, ceiling: true, light: 0.8 });
+  const BACKZ = -RD / 2;
+
+  const carpetTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    g.fillStyle = '#4a4cb8'; g.fillRect(0, 0, w, h); const r = CH.rng(61);
+    for (let i = 0; i < 70000; i++) { const k = r(); g.fillStyle = k < 0.5 ? 'rgba(20,14,70,0.16)' : 'rgba(150,150,240,0.09)'; g.fillRect(r() * w, r() * h, 2, 2); }
+    /* a small woven lozenge every 64 px, the commercial carpet tile's figure */
+    g.strokeStyle = 'rgba(120,110,220,0.22)'; g.lineWidth = 2;
+    for (let y = 0; y < h; y += 64) for (let x = 0; x < w; x += 64) { g.beginPath(); g.moveTo(x + 32, y + 18); g.lineTo(x + 46, y + 32); g.lineTo(x + 32, y + 46); g.lineTo(x + 18, y + 32); g.closePath(); g.stroke(); }
+    g.strokeStyle = 'rgba(16,10,60,0.35)'; g.lineWidth = 2; for (let x = 0; x <= w; x += 256) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); g.beginPath(); g.moveTo(0, x); g.lineTo(w, x); g.stroke(); }
+  }, [6, 7]);
+  const carpet = new THREE.Mesh(new THREE.PlaneGeometry(RW - 0.4, RD - 0.4), phys('chamber-carpet-wool', { color: 0xffffff, map: carpetTex, roughness: 1 }, 'fabric'));
+  carpet.rotation.x = -Math.PI / 2; carpet.position.set(0, 0.006, 0); carpet.receiveShadow = true; R.scene.add(carpet);
+
+  /* ---- THE WINDOW WALL: the left wall rebuilt with tall openings, so the key falls through it as shafts of late light ---- */
+  const wallM = phys('chamber-wall-plaster', { color: 0x5a72d6, roughness: 0.92 }, 'paint');
+  const WX = -RW / 2 + 0.35, WIN_W = 1.5, WIN_Y0 = 0.9, WIN_Y1 = 4.8;
+  {
+    const g = new THREE.Group(), zs = [];
+    for (let z = BACKZ + 2.5; z < RD / 2 - 1; z += 3.0) zs.push(z);
+    const T = 0.35;
+    /* below and above the openings */
+    const lo = TXT.roundedBox(T, WIN_Y0, RD, 0.02, wallM); lo.position.set(WX, WIN_Y0 / 2, 0); g.add(lo);
+    const hi = TXT.roundedBox(T, RH - WIN_Y1, RD, 0.02, wallM); hi.position.set(WX, (RH + WIN_Y1) / 2, 0); g.add(hi);
+    /* the piers between the openings */
+    let z0 = -RD / 2;
+    zs.forEach((z) => { const a = z - WIN_W / 2, L = a - z0; const p = TXT.roundedBox(T, WIN_Y1 - WIN_Y0, L, 0.02, wallM); p.position.set(WX, (WIN_Y0 + WIN_Y1) / 2, z0 + L / 2); g.add(p); z0 = z + WIN_W / 2; });
+    { const L = RD / 2 - z0; const p = TXT.roundedBox(T, WIN_Y1 - WIN_Y0, L, 0.02, wallM); p.position.set(WX, (WIN_Y0 + WIN_Y1) / 2, z0 + L / 2); g.add(p); }
+    /* mullions and a transom in each opening, bronze anodised, and a lit glazing plane that casts nothing */
+    const bronze = phys('window-frame-anodised-bronze', { color: 0x4a3426, metalness: 0.7, roughness: 0.4 }, 'metal');
+    const glow = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffd9a8).multiplyScalar(2.4) });
+    zs.forEach((z) => {
+      const m = TXT.roundedBox(0.08, WIN_Y1 - WIN_Y0, 0.06, 0.01, bronze); m.position.set(WX, (WIN_Y0 + WIN_Y1) / 2, z); g.add(m);
+      const tr = TXT.roundedBox(0.08, 0.07, WIN_W, 0.01, bronze); tr.position.set(WX, WIN_Y1 - 0.9, z); g.add(tr);
+      const sill = TXT.roundedBox(0.5, 0.06, WIN_W + 0.1, 0.01, phys('window-sill-limestone', { color: 0xe8d6b8, roughness: 0.7 }, 'concrete')); sill.position.set(WX + 0.1, WIN_Y0, z); g.add(sill);
+      const pane = new THREE.Mesh(new THREE.PlaneGeometry(WIN_W, WIN_Y1 - WIN_Y0), glow); pane.rotation.y = Math.PI / 2; pane.position.set(WX - 0.12, (WIN_Y0 + WIN_Y1) / 2, z); pane.userData.noShadow = true; g.add(pane);
+    });
+    g.traverse((m) => { if (m.isMesh) { m.castShadow = m.material !== glow; m.receiveShadow = true; } });
+    R.scene.add(g);
+  }
+
+  /* walnut wainscot along the back wall behind the dais, stopping well under the headline */
+  const grainTex = CH.canvasTex(THREE, 512, 1024, (g, w, h) => {
+    g.fillStyle = '#8a4e2c'; g.fillRect(0, 0, w, h); const r = CH.rng(77);
+    for (let i = 0; i < 260; i++) { let x = r() * w; const a = 0.05 + r() * 0.12, dk = r() < 0.6; g.strokeStyle = dk ? 'rgba(40,16,10,' + a + ')' : 'rgba(220,140,90,' + a * 0.8 + ')'; g.lineWidth = 0.8 + r() * 2.4; g.beginPath(); g.moveTo(x, 0);
+      for (let y = 0; y <= h; y += 16) { x += Math.sin(y * 0.01 + i) * 0.9 + (r() - 0.5) * 1.2; g.lineTo(x, y); } g.stroke(); }
+  }, [1, 1]);
+  const walnut = phys('walnut-veneer-wainscot', { color: 0xffffff, map: grainTex, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.35 }, 'wood');
+  {
+    const wain = new THREE.Group(), WH = 2.3;
+    const wb = TXT.roundedBox(RW - 0.8, WH, 0.06, 0.01, walnut); wb.position.set(0, WH / 2, BACKZ + 0.14); wain.add(wb);
+    const cap = TXT.roundedBox(RW - 0.8, 0.09, 0.14, 0.02, walnut); cap.position.set(0, WH + 0.045, BACKZ + 0.16); wain.add(cap);
+    for (let i = -3; i <= 3; i++) { const p = TXT.roundedBox(0.36, WH, 0.12, 0.04, walnut); p.position.set(i * 2.3, WH / 2, BACKZ + 0.2); wain.add(p); }
+    TXT.add(R, shadowAll(wain));
+  }
+
+  /* ---- THE DAIS: FIG.council_seats seats, concave toward the public ---- */
+  const DAISZ = BACKZ + 3.6;
+  const dais = K.make('hearing_dais', { seats: SEATS, curve: 4.5, wood: 0x8e5230, carpet: 0x3a2a78, chairs: true, mics: true, plates: true, steps: true, seed: 12 });
+  dais.position.set(0, 0, DAISZ);
+  TXT.add(R, shadowAll(dais)); TXT.contact(R, dais);
+  dais.updateMatrixWorld(true);
+  /* count the seats as built: one brass plate and one chair per seat */
+  const inner = dais.children[0];
+  const plates = []; dais.traverse((m) => { if (m.isMesh && m.material && m.material.metalness === 1 && m.material.color && m.material.color.getHex() === 0xc8a45e) plates.push(m); });
+  if (plates.length !== SEATS) throw new Error('the dais was built with ' + plates.length + ' plates, FIG.council_seats is ' + SEATS);
+  const chairGroups = new Set(); dais.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === 0x2a1e17) { let q = m; while (q.parent && q.parent !== inner) q = q.parent; chairGroups.add(q); } });
+  if (chairGroups.size !== SEATS) throw new Error('the dais was built with ' + chairGroups.size + ' chairs, FIG.council_seats is ' + SEATS);
+  /* plates turn to brushed brass with no text; the chairs to an oxblood leather */
+  const brass = phys('nameplate-brass-brushed', { color: 0xe8c888, metalness: 0.85, roughness: 0.34 }, 'brushed');
+  plates.forEach((m) => { m.material = brass; });
+  const ox = phys('chair-leather-oxblood', { color: 0x6a2430, roughness: 0.45, clearcoat: 0.3, clearcoatRoughness: 0.4 }, 'leather');
+  dais.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === 0x2a1e17) m.material = ox; });
+
+  /* one anonymous official in each seat, too far off for a face */
+  const officials = [];
+  Array.from(chairGroups).forEach((cg, i) => {
+    cg.updateMatrixWorld(true);
+    const wp = new THREE.Vector3(); cg.getWorldPosition(wp);
+    const q = new THREE.Quaternion(); cg.getWorldQuaternion(q);
+    const yaw = new THREE.Euler().setFromQuaternion(q, 'YXZ').y;
+    const p = K.make('person', { role: 'official', pose: 'sit_read', seed: 40 + i * 3, headPitch: 0.5, detail: 'low' });
+    p.position.set(wp.x, wp.y + 0.02, wp.z + 0.06 * Math.cos(yaw)); p.rotation.y = yaw;
+    TXT.add(R, shadowAll(p)); officials.push(p);
+  });
+  if (officials.length !== SEATS) throw new Error('seated ' + officials.length + ' officials, FIG.council_seats is ' + SEATS);
+  document.body.dataset.seats = String(chairGroups.size);
+
+  /* ---- THE PUBLIC SIDE: the lectern in the well, the resident at it, the rows behind ---- */
+  const PODZ = DAISZ + 13, PODX = 1.1;
+  const pod = K.make('podium', { wood: 0x8e5230, seal: false, mic: true, seed: 3 });
+  pod.rotation.y = Math.PI; pod.position.set(PODX, 0, PODZ);
+  TXT.add(R, shadowAll(pod)); TXT.contact(R, pod);
+  pod.updateMatrixWorld(true);
+  const pbb = new THREE.Box3().setFromObject(pod), PCX = (pbb.min.x + pbb.max.x) / 2, PBZ = pbb.max.z;
+  document.body.dataset.podium = [pbb.min.x, pbb.max.x, pbb.min.z, pbb.max.z, pbb.max.y].map((v) => v.toFixed(2)).join(',');
+  /* the resident faces the dais (-z) and holds both arms out as far as they go: the ask is "wider" */
+  const RES = K.make('person', { role: 'resident', seed: 7, pose: 'stand', shirt: 0x4a1d50, trousers: 0x2a2e4a, headPitch: -0.05,
+    hands: [[1.0, 1.42, 0.22], [-1.0, 1.42, 0.22]] });
+  RES.rotation.y = Math.PI; RES.position.set(PCX, 0, PBZ + 0.3);
+  TXT.add(R, shadowAll(RES)); TXT.contact(R, RES);
+
+
+  /* ---- CAMERA: low in the aisle behind the last row, long lens so the bench stands close behind the resident ---- */
+  const FOV = 54;
+  const FROM = [PCX - 0.45, 2.3, PBZ + 3.7];
+  const LOOK = CH.aim(THREE, R, TXT, FROM, [PCX, 1.1, PBZ + 0.3], 770, 800, FOV);
+  TXT.frame(R, { fov: FOV, from: FROM, look: LOOK });
+  /* every seat must be in the picture: each official's head projects inside the frame */
+  { const xs = officials.map((o) => { const b = new THREE.Box3().setFromObject(o); return CH.project(THREE, R, [(b.min.x + b.max.x) / 2, b.max.y, (b.min.z + b.max.z) / 2]); });
+    document.body.dataset.seatx = xs.map((q) => q[0].toFixed(0) + '/' + q[1].toFixed(0)).join(' ');
+    xs.forEach((q, i) => { if (q[0] < 40 || q[0] > CH.W - 40) throw new Error('seat ' + (i + 1) + ' of ' + SEATS + ' falls outside the frame: ' + document.body.dataset.seatx); }); }
+
+  /* ---- THE KEY: late sun through the left windows, low, from a little behind the bench, so it rakes toward the camera ---- */
+  TXT.deckRig(R, CH.rigSpec(W, 24, 4096), Object.assign(CH.rigOpts([0, 1, DAISZ + 4], { distance: 30, shadowFar: 80, normalBias: 0.01 }), { light: { az: -72, el: 19 } }));
+  CH.unacne(R, 0.01);
+
+  const cx = CH.develop(await TXT.snapshot(R, {}), gl);
+  CH.seat(cx, { sel: '.hook', a: 0.4, fade: 170 });
+  CH.seat(cx, { sel: '.dek', a: 0.45, fade: 150 });
+  CH.seat(cx, { sel: '.kick, .count', a: 0.5, fade: 70 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.5, height: 230 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!doctype html>
+<!-- 2026-12-03, frame 7 of 9, THE FEE (c2 c18 c19 c20 c21). BESPOKE, LOOK V2 people. A TXBENCH material relief in plan
+     under the chassis key: a drone's view straight down on a South Plains cotton field of red brown soil and stubble,
+     where a row of galvanized oval stock tanks stands on a trampled pad. The count of tanks is computed as 100 over
+     FIG.fee_share_pct. Exactly one tank holds water to just under its rolled rim; the rest are dry steel floors with red
+     dust drifted against their walls. MEASURED HEIGHTS, CSS px out of the field: field 0 to 3 with bed ridges of 3.5 and
+     stubble to 9, tank floor 3, rolled rim top 42 (wall 38 plus a 4 px tube), water surface 33. No pink: the accent
+     means the property line and this frame has none. No legible text, numeral or logo in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:850px; width:900px; text-align:left">$2,264 a month, kept without a permit</h1>
+<p class="dek" id="dek" data-follow="22" style="left:82px; width:860px; font-size:27px; line-height:1.36">That is the staff estimate at the threshold, based on 20% of estimated use at the Block 1 rate. About $27,168 a year, computed from the staff estimate. With no building permit within two years of filing, the city would keep it.</p>
+<div class="lab plain" id="lab-share" style="font-size:28px">20% at the Block 1 rate</div>
+<script>window.FIG = {"fee_share_pct": 20, "fee_month": 2264, "fee_year": 27168};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txbench.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-03-fenceline-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script>
+window.renderReady = (async () => {
+  /* HONEST. The art draws one count: the number of tanks, 100 over FIG.fee_share_pct, and the one tank of them that holds
+   * water, so the held share is one tank in that many. Both are computed and checked here. The dollar figures are in
+   * the copy only and the art draws no length for them. */
+  const FIG = window.FIG;
+  if (!FIG || FIG.fee_share_pct !== 20 || FIG.fee_month !== 2264 || FIG.fee_year !== 27168) throw new Error("window.FIG differs from the brief");
+  const NT = 100 / FIG.fee_share_pct;
+  if (!Number.isInteger(NT) || NT < 2) throw new Error("100 over the fee share is not a whole count of tanks: " + NT);
+    const nFull = 1;
+  if (Math.abs(nFull / NT * 100 - FIG.fee_share_pct) > 1e-9) throw new Error("one full tank in " + NT + " is not the fee share");
+
+  const cx = await CH.bootFlat({ kicker: "City Council, 7 to 0 on first reading", counter: "07 / 09", src: "c2 c18 c19 c20 c21", fit: { min: 62, max: 84, maxLines: 2 } });
+  cx.scale(2, 2);
+  TX.reseed(CH.SEED + 7);
+  const L = TXLOOK.lin, F = (x, y, n) => TX.fbm2(x, y, { octaves: n || 2 });
+  const smooth = (e0, e1, x) => { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const hash = (a, b) => { const h = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return h - Math.floor(h); };
+
+  /* THE CLUSTER. Round galvanized stock tanks, packed as a stock pen packs them: a row of three and a row of two in the
+   * gaps, so the count reads as tanks standing on ground and never as a row of bars. NT comes from FIG above. */
+  const hookR = document.getElementById("hook").getBoundingClientRect();
+  const X0 = 70, X1 = 1010, GAP = 30, TOP = 146;
+  const PER1 = Math.ceil(NT / 2), PER2 = NT - PER1;
+  const R = (X1 - X0 - GAP * (PER1 - 1)) / PER1 / 2, PITCH_T = 2 * R + GAP, DYR = Math.sqrt(PITCH_T * PITCH_T - (PITCH_T / 2) ** 2);
+  const tanks = [];
+  for (let k = 0; k < PER1; k++) tanks.push({ cx: X0 + R + k * PITCH_T, cy: TOP + R });
+  for (let k = 0; k < PER2; k++) tanks.push({ cx: X0 + R + PITCH_T / 2 + k * PITCH_T, cy: TOP + R + DYR });
+  const FULL = PER1;                                /* the one tank that holds water: the lower left, nearest the supply line */
+  tanks.forEach((t, k) => Object.assign(t, { full: k === FULL, seed: 31 * k + 5, dust: [1, 1.2, 0.75, 1, 1.35][k % 5], rot: [0.2, 1.9, 3.4, 0, 4.6][k % 5] }));
+  if (tanks.length !== NT) throw new Error("drew " + tanks.length + " tanks, the share needs " + NT);
+  if (tanks.filter(t => t.full).length !== nFull) throw new Error("exactly one tank must hold water");
+  const BOT = TOP + 2 * R + DYR;
+  if (BOT > hookR.top - 96) throw new Error("the tanks run into the headline");
+  const CY = (TOP + BOT) / 2, A = R, B = R;
+  const WALL = 54, RIM = 5, RIMW = 8, FLOOR = 3, WATER = 45;
+  const tankSD = (t, X, Y) => Math.hypot(X - t.cx, Y - t.cy) - R;
+
+  const GW = 2160, GH = 2700, N = GW * GH;
+  const HB = new Float32Array(N), MT = new Uint8Array(N), AUX = new Float32Array(N), TK = new Int8Array(N).fill(-1);
+  const SOIL = 0, BED = 1, STALK = 2, LINT = 3, PAD = 4, DAMP = 5, SCALE = 17, PIPE = 18, BRASS = 19, CHAIN = 20, TAG = 21, RIMM = 10, FLOORM = 11, DUST = 12, MUD = 13, BUNG = 14, WATERM = 15, FLOAT = 16;
+
+  /* field beds: cotton rows a few degrees off the row of tanks, 30 px apart, fading out on the bare turn row under the type */
+  const ROWA = -0.21, rc = Math.cos(ROWA), rs = Math.sin(ROWA), PITCH = 30;
+  const turnY = hookR.top - 40;
+  /* stubble: one stalk every ~11 px along each bed top, a few with a lint boll left on them */
+  const stalks = [];
+  for (let row = -60; row < 80; row++) for (let s = -20; s < 140; s++) {
+    const u = s * 11 + 6 * hash(row, s), v = row * PITCH + 4 * (hash(s, row) - 0.5);
+    const X = u * rc - v * rs, Y = u * rs + v * rc;
+    if (X < -10 || X > 1090 || Y < -10 || Y > 1360) continue;
+    if (hash(row * 3.1, s * 1.7) < 0.22) continue;
+    stalks.push([X, Y, 1.5 + 1.3 * hash(s, row * 2), 5 + 4 * hash(row, s * 3), hash(row * 7, s) < 0.035]);
+  }
+  /* hoofprints, thickest at the full tank */
+  const prints = [];
+  for (let k = 0; k < 150; k++) {
+    const dry = tanks.filter(x => !x.full), full = k < 90, t = full ? tanks[FULL] : dry[k % dry.length];
+    const ang = hash(k, 3) * Math.PI * 2, rr = A + 14 + 70 * Math.pow(hash(k, 9), 1.6);
+    const X = t.cx + Math.cos(ang) * rr, Y = t.cy + Math.sin(ang) * rr;
+    prints.push([X, Y, hash(k, 21) * Math.PI]);
+  }
+
+  for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+    const q = j * GW + i, X = (i + 0.5) / 2, Y = (j + 0.5) / 2;
+    /* nearest tank */
+    let bt = 0, bd = 1e9; for (let k = 0; k < NT; k++) { const d = tankSD(tanks[k], X, Y); if (d < bd) { bd = d; bt = k; } }
+    const t = tanks[bt];
+    if (bd < 0) {
+      TK[q] = bt;
+      if (bd > -RIMW) {                                                    /* the rolled rim: a tube on top of the wall */
+        const s = (bd + RIMW / 2) / (RIMW / 2);
+        HB[q] = WALL + RIM * Math.sqrt(Math.max(0, 1 - s * s)); MT[q] = RIMM; AUX[q] = s; continue;
+      }
+      const din = -bd - RIMW;
+      if (t.full) {
+        /* water to 9 px under the rim top, a faint wind ripple */
+        HB[q] = WATER + 0.18 * F(X / 9 + t.seed, Y / 5, 2) + 0.12 * Math.sin((X * 0.6 + Y * 0.9) * 0.55); MT[q] = WATERM; AUX[q] = din; continue;
+      }
+      /* dry floor: a zinc sheet, slightly dished, rising in a fillet where it is crimped into the wall (the chime), which
+       * catches the key as a hard bright arc on the far side; dust in that seam, drifted deepest on the lee */
+      const rr = Math.hypot(X - t.cx, Y - t.cy) / (R - RIMW);
+      let h = FLOOR - 1.6 * (1 - rr * rr) + 0.5 * F(X / 70 + t.seed, Y / 70, 2), m = FLOORM;
+      if (din < 12) h += 9 * Math.pow(1 - din / 12, 2.2);
+      const ang = Math.atan2(Y - t.cy, X - t.cx);
+      const leeK = 0.5 + 0.5 * Math.cos(ang - 0.52 - 0.3 * Math.sin(t.rot));      /* lee side: down and right */
+      const seam = Math.exp(-(((din - 5) / (3.5 + 6 * leeK * t.dust)) ** 2));
+      const drift = clamp(seam * (0.35 + 0.9 * leeK * t.dust) + 0.35 * F(X / 22 + t.seed, Y / 22, 3) - 0.3, 0, 1);
+      if (drift > 0.06) { h += 4 * drift + 0.3 * F(X / 3, Y / 3, 1) * drift; m = DUST; }
+      /* the drain bung, off centre, and a ring of rivets at the chime */
+      const bx = t.cx + Math.cos(t.rot) * R * 0.45, by = t.cy + Math.sin(t.rot) * R * 0.45, db = Math.hypot(X - bx, Y - by);
+      if (db < 11 && m !== DUST) { h += db < 8 ? 3.4 : 3.4 * (11 - db) / 3; m = BUNG; }
+      { const ph = (((ang + Math.PI) * R / 15) % 1 + 1) % 1, rd = Math.hypot((ph - 0.5) * 15, din - 15);
+        if (rd < 2.5 && m !== DUST) { h += 1.4 * Math.sqrt(1 - (rd / 2.5) ** 2); m = BUNG; } }
+      HB[q] = h; MT[q] = m; continue;
+    }
+    /* outside: the field */
+    const u = X * rc + Y * rs, v = -X * rs + Y * rc, ph = ((v / PITCH) % 1 + 1) % 1;
+    const bedK = 1 - 0.72 * smooth(turnY - 90, turnY, Y);                   /* beds run on, lower, under the type */
+    const padD = bd;                                                          /* trampled pad around the tanks */
+    const padK = smooth(64 + 26 * F(X / 30, Y / 30, 2), 18, padD) * (Y < BOT + 50 ? 1 : smooth(BOT + 110, BOT + 50, Y));
+    const bedH = 3.5 * Math.pow(Math.sin(ph * Math.PI), 2) * bedK * (1 - padK);
+    let h = 0.8 + bedH + 0.9 * F(X / 140, Y / 140, 3) + 0.45 * F(X / 6, Y / 6, 2) + 0.2 * F(X / 2, Y / 2, 1);
+    let m = bedH > 1.6 ? BED : SOIL;
+    if (padK > 0.3) { m = PAD; h = 0.8 + 0.5 * F(X / 50, Y / 50, 2) + 0.25 * F(X / 4, Y / 4, 1) + bedH; }
+    const fD = tankSD(tanks[FULL], X, Y);
+    if (fD < 90) { const damp = smooth(36 + 40 * smooth(tanks[FULL].cy, tanks[FULL].cy + R + 40, Y), 4, fD) * (0.55 + 0.45 * F(X / 26, Y / 26, 3)); if (damp > 0.1) { m = DAMP; AUX[q] = damp; } }
+    /* a mud lip at the tank's foot, where its weight pressed the soil up */
+    if (padD < 6) h += 1.2 * (1 - padD / 6);
+    HB[q] = h; MT[q] = m;
+  }
+  /* rasterize the stubble and the prints into the field */
+  const idx = (X, Y) => clamp(Math.floor(Y * 2), 0, GH - 1) * GW + clamp(Math.floor(X * 2), 0, GW - 1);
+  for (const [sx, sy, r, hgt, lint] of stalks) {
+    const R = lint ? r + 1.2 : r;
+    for (let j = Math.floor((sy - R) * 2); j <= Math.ceil((sy + R) * 2); j++) for (let i = Math.floor((sx - R) * 2); i <= Math.ceil((sx + R) * 2); i++) {
+      if (i < 0 || j < 0 || i >= GW || j >= GH) continue;
+      const q = j * GW + i; if (TK[q] >= 0 || MT[q] === PAD || MT[q] === DAMP) continue;
+      const X = (i + 0.5) / 2, Y = (j + 0.5) / 2, d = Math.hypot(X - sx, Y - sy); if (d > R) continue;
+      if (Y > turnY - 30 && (lint || hash(sx, sy) < 0.7)) continue;
+      const hh = HB[q] + hgt * Math.sqrt(1 - (d / R) ** 2);
+      if (hh > HB[q]) { HB[q] = hh; MT[q] = lint ? LINT : STALK; }
+    }
+  }
+  for (const [px, py, rot] of prints) {
+    const c = Math.cos(rot), s = Math.sin(rot);
+    for (let j = Math.floor((py - 9) * 2); j <= Math.ceil((py + 9) * 2); j++) for (let i = Math.floor((px - 9) * 2); i <= Math.ceil((px + 9) * 2); i++) {
+      if (i < 0 || j < 0 || i >= GW || j >= GH) continue;
+      const q = j * GW + i; if (TK[q] >= 0 || MT[q] === STALK || MT[q] === LINT) continue;
+      const X = (i + 0.5) / 2 - px, Y = (j + 0.5) / 2 - py, uu = X * c + Y * s, vv = -X * s + Y * c;
+      for (const side of [-1, 1]) { const e = ((uu - side * 3.2) / 2.8) ** 2 + (vv / 6.5) ** 2; if (e < 1) HB[q] -= 1.6 * Math.sqrt(1 - e); }
+    }
+  }
+
+  /* THE HELD TANK. Its supply line comes in from the frame's left edge along the ground, rises over the rim, and is shut
+   * at a brass gate valve whose handwheel is chained to the line and padlocked, with a blank tag wired to it. Drawn larger
+   * than true scale so it reads at feed size. Heights: pipe top 16, valve body 26, handwheel 44, the line over the rim 72. */
+  {
+    const tF = tanks[FULL], y0 = tF.cy, PR = 8, xr0 = tF.cx - R - 54, xr1 = tF.cx - R - 6, xEnd = tF.cx - R + 40, xv = Math.min(110, xr0 - 70);
+    if (xv < 60) throw new Error("no room left of the held tank for its valve");
+    const topH = WALL + RIM + PR + 4;
+    const pc = [xv + 6, y0 + 88];                               /* the padlock's body centre */
+    const strands = [
+      [[xv - 29, y0 - 14], [xv - 10, y0 - 35], [xv + 18, y0 - 29], [xv + 35, y0 - 2], [xv + 30, y0 + 30], [xv + 16, y0 + 56], [pc[0] + 3, pc[1] - 27]],
+      [[xv - 29, y0 - 14], [xv - 35, y0 + 18], [xv - 20, y0 + 50], [pc[0] - 5, pc[1] - 27]]
+    ];
+    const links = [];
+    strands.forEach(st => { let carry = 0; for (let k = 0; k + 1 < st.length; k++) { const [ax, ay] = st[k], [bx, by] = st[k + 1], len = Math.hypot(bx - ax, by - ay);
+      for (let d = carry; d < len; d += 9) links.push([ax + (bx - ax) * d / len, ay + (by - ay) * d / len, Math.atan2(by - ay, bx - ax)]); carry = 0; } });
+    const tag = [xv - 62, y0 + 78, -0.5];
+    const xa = 0, xb = Math.ceil(xEnd + 12), ya = Math.floor(y0 - 60), yb = Math.ceil(y0 + 110);
+    for (let j = ya * 2; j <= yb * 2; j++) for (let i = xa * 2; i <= xb * 2; i++) {
+      if (i < 0 || j < 0 || i >= GW || j >= GH) continue;
+      const q = j * GW + i, X = (i + 0.5) / 2, Y = (j + 0.5) / 2; let h = HB[q], m = MT[q];
+      const put = (hh, mm) => { if (hh > h) { h = hh; m = mm; } };
+      /* the pipe: ground run, riser, run over the rim, a round cap */
+      const dy = Y - y0;
+      if (Math.abs(dy) < PR && X <= xEnd) {
+        const c = X < xr0 ? PR : X < xr1 ? PR + (topH - PR) * smooth(xr0, xr1, X) : topH;
+        put(c + Math.sqrt(PR * PR - dy * dy), PIPE);
+      }
+      { const d = Math.hypot(X - xEnd, dy); if (d < PR + 1.5) put(topH + 1.5 * Math.sqrt(1 - (d / (PR + 1.5)) ** 2) + Math.sqrt(Math.max(0, PR * PR - dy * dy)) * 0.6, PIPE); }
+      /* couplings either side of the valve */
+      for (const xc of [xv - 34, xv + 34]) if (Math.abs(X - xc) < 6 && Math.abs(dy) < PR + 3) put(PR + Math.sqrt(Math.max(0, (PR + 3) ** 2 - dy * dy)), BRASS);
+      /* the valve body, a rounded brass block across the line */
+      { const u = Math.abs(X - xv) / 26, v = Math.abs(dy) / 17, e = u * u + v * v * 0.7 + Math.max(0, u - 0.6) * 2; if (e < 1) put(26 * Math.sqrt(1 - Math.min(1, u ** 4 + v ** 4)) , BRASS); }
+      /* the handwheel: a ring with four spokes and a hub, above the body */
+      { const r = Math.hypot(X - xv, dy), a = Math.atan2(dy, X - xv);
+        if (Math.abs(r - 30) < 5) put(40 + 4.5 * Math.sqrt(1 - ((r - 30) / 5) ** 2), BRASS);
+        const sp = Math.abs(Math.sin(2 * (a - 0.4))); if (r < 29 && r * sp < 3.4) put(38 + 2.5 * Math.sqrt(1 - Math.min(1, (r * sp / 3) ** 2)), BRASS);
+        if (r < 7) put(42 + 3 * Math.sqrt(1 - (r / 7) ** 2), BRASS); }
+      /* the padlock: a brass body lying on the ground and its steel shackle */
+      { const u = (X - pc[0]) / 20, v = (Y - pc[1]) / 16, e = Math.max(Math.abs(u), Math.abs(v)); if (e < 1) put(5 + 9 * Math.sqrt(1 - Math.min(1, u ** 6 + v ** 6)) - (Math.hypot(X - pc[0], Y - pc[1] - 3) < 2.2 ? 3 : 0), BRASS);
+        const sr = Math.hypot(X - pc[0], Y - (pc[1] - 16)); if (Y < pc[1] - 14 && Math.abs(sr - 11) < 3.2) put(13 + 3.2 * Math.sqrt(1 - ((sr - 11) / 3.2) ** 2), CHAIN); }
+      /* the blank tag and the wire to it */
+      { const c = Math.cos(tag[2]), sn = Math.sin(tag[2]), u = (X - tag[0]) * c + (Y - tag[1]) * sn, v = -(X - tag[0]) * sn + (Y - tag[1]) * c;
+        if (Math.abs(u) < 22 && Math.abs(v) < 12 && Math.abs(u) + Math.abs(v) < 30 && Math.hypot(u + 15, v) > 2.5) put(11 + 0.15 * F(X / 3, Y / 3, 1), TAG);
+        const wx0 = tag[0] + 17 * c, wy0 = tag[1] + 17 * sn, wx1 = xv - 29, wy1 = y0 - 14, L2 = (wx1 - wx0) ** 2 + (wy1 - wy0) ** 2, tt = clamp(((X - wx0) * (wx1 - wx0) + (Y - wy0) * (wy1 - wy0)) / L2, 0, 1);
+        if (Math.hypot(X - (wx0 + tt * (wx1 - wx0)), Y - (wy0 + tt * (wy1 - wy0))) < 0.9) put(HB[q] + 2 + 34 * tt * tt, CHAIN); }
+      HB[q] = h; MT[q] = m;
+    }
+    /* the chain, link by link, draped over whatever it lies on */
+    for (let n = 0; n < links.length; n++) {
+      const [lx, ly, la] = links[n], base = HB[idx(lx, ly)] + 1, c = Math.cos(la), sn = Math.sin(la), flat = n % 2 === 0;
+      for (let j = Math.floor((ly - 9) * 2); j <= Math.ceil((ly + 9) * 2); j++) for (let i = Math.floor((lx - 9) * 2); i <= Math.ceil((lx + 9) * 2); i++) {
+        const q = j * GW + i, X = (i + 0.5) / 2 - lx, Y = (j + 0.5) / 2 - ly, u = X * c + Y * sn, v = -X * sn + Y * c; let hh = -1;
+        if (flat) { const eo = (u / 7.5) ** 2 + (v / 4.6) ** 2, ei = (u / 4.2) ** 2 + (v / 1.6) ** 2; if (eo < 1 && ei > 1) hh = base + 2.2 * Math.sqrt(Math.min(1, (1 - eo) * 4) * Math.min(1, (ei - 1) * 2)); }
+        else if (Math.abs(u) < 7.5 && Math.abs(v) < 1.8) hh = base + 4.4 * Math.sqrt(1 - (v / 1.8) ** 2) * Math.min(1, (7.5 - Math.abs(u)) / 2);
+        if (hh > HB[q]) { HB[q] = hh; MT[q] = CHAIN; }
+      }
+    }
+  }
+
+  /* COLOUR. South Plains red brown soil, packed paler on the pad, dark where the full tank seeps; galvanized steel that
+   * takes the sky's blue; clear water reading the sky; cream lint. */
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const sc = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+  const SO1 = L('#a4502f'), SO2 = L('#c2683c'), SO3 = L('#7e3826'), SOD = L('#5a2a2a');
+  const PD1 = L('#b0603a'), PD2 = L('#c27048'), SCL = L('#eef0f6');
+  const ST1 = L('#6e4a3a'), ST2 = L('#9a7a5c'), LI1 = L('#fbf4e6');
+  const GV1 = L('#aeb4bf'), GV2 = L('#e6e8ec'), GV3 = L('#8f98ab'), GVZ = L('#f2f4f7'), BR1 = L('#d9a93e'), BR2 = L('#f0cf72'), CHS = L('#dfe3ea'), TG1 = L('#ecdcb4');
+  const DU1 = L('#c06a40'), DU2 = L('#d98455'), MU1 = L('#b7764e'), MU2 = L('#8e4a34');
+  const WA1 = L('#2ab3d6'), WA2 = L('#7fe0f0'), WA3 = L('#1a7fb8');
+  const albedo = (X, Y, m) => {
+    const q = idx(X, Y);
+    if (m === SOIL || m === BED) {
+      const big = 0.5 + 0.5 * F(X / 300 + 3, Y / 300, 3);
+      let c = mix(SO1, SO2, 0.65 * big); c = mix(c, SO3, 0.25 * smooth(-0.2, 0.5, F(X / 40, Y / 40, 2)));
+      if (m === BED) c = mix(c, SO2, 0.15);
+      return sc(c, 0.9 + 0.12 * F(X / 2.3, Y / 2.3, 1));
+    }
+    if (m === PAD) return sc(mix(PD1, PD2, 0.5 + 0.4 * F(X / 70, Y / 70, 2)), 0.92 + 0.08 * F(X / 2.5, Y / 2.5, 1));
+    if (m === DAMP) { const k = smooth(0.1, 0.8, AUX[q]); return sc(mix(mix(PD1, SO1, 0.5), mix(SO3, SOD, 0.55), k), 0.95 + 0.06 * F(X / 2.5, Y / 2.5, 1)); }
+    if (m === STALK) return sc(mix(ST1, ST2, hash(Math.floor(X), Math.floor(Y))), 1);
+    if (m === LINT) return LI1;
+    if (m === RIMM || m === FLOORM || m === BUNG) {
+      /* spangle: crystals of zinc about 12 px across, each a touch brighter or darker */
+      const gx = Math.floor(X / 14), gy = Math.floor(Y / 14); let d1 = 1e9, id = 0;
+      for (let a = -1; a <= 1; a++) for (let c = -1; c <= 1; c++) { const px = (gx + a + hash(gx + a, gy + c)) * 14, py = (gy + c + hash(gy + c, gx + a + 4)) * 14, d = Math.hypot(X - px, Y - py); if (d < d1) { d1 = d; id = hash(gx + a + 2, gy + c + 7); } }
+      const fe = 0.5 + 0.5 * Math.sin((X * Math.cos(id * 6.3) + Y * Math.sin(id * 6.3)) * 1.3);   /* the fern of each crystal */
+      let c = mix(GV3, GV2, 0.3 + 0.5 * id + 0.1 * fe); c = mix(c, GV1, 0.2 * smooth(0, 0.6, F(X / 90, Y / 90, 2)));
+      if (m === FLOORM) { const tk = TK[q] >= 0 ? tanks[TK[q]] : null;
+        if (tk) { const dd = ((X - tk.cx) * 0.6 - (Y - tk.cy) * 0.8 - R * 0.05); c = mix(c, GVZ, 0.8 * Math.exp(-((dd / 7) ** 2)) + 0.35 * Math.exp(-(((dd - 22) / 4) ** 2))); } }
+      if (m === RIMM) c = mix(c, GVZ, 0.35);
+      if (m === BUNG) c = sc(c, 0.8);
+      return sc(c, 0.96 + 0.05 * F(X / 2, Y / 2, 1));
+    }
+    if (m === DUST) return sc(mix(DU1, DU2, 0.5 + 0.4 * F(X / 20, Y / 20, 2)), 0.95 + 0.08 * F(X / 2, Y / 2, 1));
+    if (m === PIPE) return sc(mix(GV1, GV2, 0.5 + 0.3 * F(X / 5, Y / 30, 1)), 1);
+    if (m === BRASS) return sc(mix(BR1, BR2, 0.4 + 0.4 * F(X / 6, Y / 6, 1)), 1);
+    if (m === CHAIN) return CHS;
+    if (m === TAG) return sc(TG1, 0.97 + 0.05 * F(X / 2, Y / 2, 1));
+    if (m === SCALE) return sc(mix(SCL, GV2, 0.4 + 0.4 * F(X / 6, Y / 6, 1)), 1);
+    if (m === MUD) return AUX[q] > 0.5 ? sc(MU2, 0.55) : sc(mix(MU1, MU2, 0.3 + 0.3 * F(X / 12, Y / 12, 1)), 1);
+    if (m === WATERM || m === FLOAT) {
+      if (m === FLOAT) return LI1;
+      const t = tanks[FULL], din = AUX[q];
+      /* the sky in the water: brighter toward the key's side, deeper at the far wall, with the floor ghosting through */
+      const g = clamp(0.5 - (X - t.cx) / A * 0.3 - (Y - t.cy) / B * 0.35, 0, 1);
+      let c = mix(WA3, WA1, 0.5 + 0.5 * g); c = mix(c, WA2, 0.35 * smooth(0.55, 1, g) + 0.12 * F(X / 18, Y / 30, 2));
+      c = mix(c, WA3, 0.3 * Math.exp(-din / 10));
+      /* the bright sky off the water, a soft diagonal sheen across the upper half */
+      const sheen = Math.exp(-((((X - t.cx) * 0.7 + (Y - t.cy) * 0.7 + R * 0.25) / 34) ** 2));
+      c = mix(c, L('#c8f4ff'), 0.45 * sheen * (0.8 + 0.2 * F(X / 7, Y / 14, 1)));
+      return c;
+    }
+    return SO1;
+  };
+
+  TXLOOK.sky2d(cx, { tone: CH.TONE });
+  const RL = TXLOOK.reliefLight();
+  const tc = tanks[FULL].cx;
+  TXBENCH.relief(cx, { ...RL, x: 0, y: 0, w: 1080, h: 1350, scale: 2,
+    height: (X, Y) => HB[idx(X, Y)], material: (X, Y) => MT[idx(X, Y)], albedo,
+    spec: { [RIMM]: [1.5, 50], [FLOORM]: [1.1, 60], [DUST]: [0.05, 6], [PIPE]: [1.2, 40], [BRASS]: [1.6, 36], [CHAIN]: [1.6, 50], [TAG]: [0.05, 6], [BUNG]: [0.6, 30], [WATERM]: [1.6, 90], [FLOAT]: [0.1, 8], [DAMP]: [0.25, 30], [SOIL]: [0.04, 6], [PAD]: [0.05, 6] },
+    ambient: 0.5, diffuse: 1.3,
+    keyMask: (X, Y) => 0.78 + 0.22 * smooth(1300, 600, Y) * (0.85 + 0.15 * Math.exp(-(((X - tc) / 300) ** 2))),
+    ao: 0.75, aoRadius: 8, shadow: 0.88, softness: 3, castLength: 200, dither: true, visBlur: 1 });
+
+  { const lab = document.getElementById("lab-share"), lr = lab.getBoundingClientRect(); lab.style.left = "80px"; lab.style.top = Math.round(BOT + 18) + "px";
+    if (BOT + 18 + lr.height > hookR.top - 6) throw new Error("the label collides with the headline"); }
+  CH.seat(cx, { sel: ".hook, .dek", a: 0.34, fade: 140 });
+  CH.seat(cx, { sel: ".kick", a: 0.3, fade: 50 });
+  CH.seat(cx, { sel: ".count", a: 0.3, fade: 50 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.4, height: 170 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-03, frame 8 of 9, THE CALENDAR (c1 c3 c23 c24). LOOK V2 people. A raked studio macro, not a relief:
+     a heavy satin steel rule lies on an oiled walnut slab in the people sweep, one etched tick a day for FIG.rule_days
+     days from December 1st, its day 0 end nearest the lens so the scale runs away toward January. Brass pins stand at
+     day 0, FIG.days_to_hearing and FIG.days_to_zoning. A frosted acrylic bar cut to FIG.moratorium_days ticks of the
+     same pitch lies loose and skewed behind it, its near end lying beside the rule at no tick and its far end
+     running off past the end of the calendar: unseated. Off the rule, in the bare walnut in front of it, a drilled pin hole sits empty: on no day of the scale.
+     No numeral, no text, no logo in the art. The dates live in DOM pills. No accent on this frame. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+  .lab.cal { font-size:25px; padding:7px 18px 8px; letter-spacing:0.02em; }
+</style>
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:138px; width:900px; text-align:left">The moratorium is heard December 10th</h1>
+<p class="dek" data-follow="22" style="left:82px; width:860px; font-size:28px; line-height:1.36; text-align:left">The zoning rules return January 26th, 2027. The fee's second reading has no date. When the 90 day moratorium would take effect is still unclear.</p>
+<div class="lab plain cal" id="lab0">December 1st</div>
+<div class="lab plain cal" id="lab1">December 10th</div>
+<div class="lab plain cal" id="lab2">January 26th, 2027</div>
+<div class="lab plain cal" id="lab3">second reading, no date</div>
+
+<script>window.FIG = {"rule_days": 62, "days_to_hearing": 9, "days_to_zoning": 56, "moratorium_days": 90};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-03-fenceline-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Lubbock City Council calendar", counter: "08 / 09", src: "c1 c3 c23 c24", fit: { min: 76, max: 96, maxLines: 2 } });
+
+  /* ---- HONEST: every count and length is read from FIG ---- */
+  const FIG = window.FIG;
+  const DAYS = FIG.rule_days, D_HEAR = FIG.days_to_hearing, D_ZONE = FIG.days_to_zoning, D_MOR = FIG.moratorium_days;
+  if (!(Number.isInteger(DAYS) && DAYS > 0)) throw new Error('rule_days is not a whole count: ' + DAYS);
+  if (!(D_HEAR > 0 && D_HEAR < D_ZONE && D_ZONE < DAYS)) throw new Error('the pins do not fall inside the rule: ' + [D_HEAR, D_ZONE, DAYS]);
+  /* the day offsets against the calendar: day 0 is December 1st, 2026 */
+  {
+    const day = (n) => { const d = new Date(Date.UTC(2026, 11, 1) + n * 864e5); return [d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()]; };
+    if (day(D_HEAR).join('-') !== '2026-12-10') throw new Error('day ' + D_HEAR + ' from December 1st is ' + day(D_HEAR) + ', not December 10th');
+    if (day(D_ZONE).join('-') !== '2027-1-26') throw new Error('day ' + D_ZONE + ' from December 1st is ' + day(D_ZONE) + ', not January 26th, 2027');
+  }
+
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+
+  /* ---- MEASURES, metres. Walnut slab 1.6 x 0.62 x 0.045, top at y 0. Rule 8 mm thick steel, 64 mm wide. Ticks etched
+     0.3 mm proud of the face (a filled etch). Brass pins 26 mm tall above the rule. Frosted acrylic bar 24 x 11 mm. Pin hole
+     9 mm across, 22 mm deep in the walnut. One day is PITCH along the rule. ---- */
+  const PITCH = 0.0095, MARGIN = 0.024, RT = 0.008, RW = 0.064;
+  const RL = 2 * MARGIN + (DAYS - 1) * PITCH;            /* the rule's length: ticks from day 0 to day DAYS-1 and a margin each end */
+  const RX0 = -RL / 2;                                    /* the rule's day 0 end */
+  const tickX = (d) => RX0 + MARGIN + d * PITCH;
+  const TOP = RT;                                         /* the rule's face */
+
+  CH.KEY_SCALE = 1.5;
+  const R = CH.stage(TXT, gl, W, { fov: 30, near: 0.02, far: 40, fog: 0.0, exposure: 1.25 });
+
+  /* ---- THE STUDIO: the people sweep, the floor carried under the walnut, the wall climbing to blue behind the type ---- */
+  const sweep = TXT.studio(R, Object.assign(CH.studioOpts({ w: 3, d: 2.4 }), { w: 24, d: 10, h: 8, radius: 1.4, y: -0.045, env: 0.9, hemi: 0.6, floor: '#33489e', wall: '#24307e', top: '#171d5c' }));
+
+  /* ---- WALNUT: an oiled slab, the grain running along the rule, a little figure and ray fleck ---- */
+  /* black walnut, flat sawn: a chocolate ground, straight grain lines with a slow wave, two cathedral figures of nested
+     arches, open pores as short dark dashes along the grain, and a little sapwood warmth toward one edge */
+  const walTex = CH.canvasTex(THREE, 4096, 1600, (g, w, h) => {
+    g.fillStyle = '#563524'; g.fillRect(0, 0, w, h);
+    const r2 = CH.rng(8008);
+    /* broad tonal bands across the board */
+    for (let b = 0; b < 14; b++) { const y = r2() * h, t = 40 + r2() * 160, gr = g.createLinearGradient(0, y - t, 0, y + t), c = r2() > 0.5 ? '96,62,42' : '40,24,20';
+      gr.addColorStop(0, 'rgba(' + c + ',0)'); gr.addColorStop(0.5, 'rgba(' + c + ',' + (0.25 + r2() * 0.3) + ')'); gr.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = gr; g.fillRect(0, y - t, w, 2 * t); }
+    /* straight grain */
+    for (let l = 0; l < 520; l++) {
+      const y0 = r2() * h, a = 0.10 + r2() * 0.3, ph = r2() * 6, amp = 2 + r2() * 7, dark = r2() > 0.35;
+      g.strokeStyle = dark ? 'rgba(28,16,14,' + a + ')' : 'rgba(150,104,72,' + (a * 0.7) + ')';
+      g.lineWidth = 0.7 + r2() * 1.6; g.beginPath(); g.moveTo(0, y0);
+      for (let x = 0; x <= w; x += 32) g.lineTo(x, y0 + Math.sin(x * 0.0021 + ph) * amp);
+      g.stroke();
+    }
+    /* cathedral figure: nested arches pointing along the board */
+    for (const [cx0, cy0, n] of [[w * 0.28, h * 0.62, 16], [w * 0.74, h * 0.3, 13]]) {
+      for (let k = 0; k < n; k++) { const s = 30 + k * 26, L = 260 + k * 70;
+        g.strokeStyle = k % 2 ? 'rgba(30,17,14,0.42)' : 'rgba(140,96,66,0.28)'; g.lineWidth = 2 + (k % 3);
+        g.beginPath(); g.moveTo(cx0 - L, cy0 - s); g.bezierCurveTo(cx0 + L * 0.2, cy0 - s, cx0 + L * 0.35, cy0 - s * 0.2, cx0 + L * 0.35, cy0);
+        g.bezierCurveTo(cx0 + L * 0.35, cy0 + s * 0.2, cx0 + L * 0.2, cy0 + s, cx0 - L, cy0 + s); g.stroke(); }
+    }
+    /* pores */
+    for (let i = 0; i < 9000; i++) { g.fillStyle = 'rgba(20,10,8,' + (0.25 + r2() * 0.35) + ')'; g.fillRect(r2() * w, r2() * h, 3 + r2() * 9, 1.2); }
+    /* sapwood warmth along one edge */
+    const sg = g.createLinearGradient(0, 0, 0, h * 0.14); sg.addColorStop(0, 'rgba(176,120,78,0.35)'); sg.addColorStop(1, 'rgba(176,120,78,0)'); g.fillStyle = sg; g.fillRect(0, 0, w, h * 0.14);
+  });
+  walTex.repeat.set(1, 1); walTex.wrapS = walTex.wrapT = THREE.RepeatWrapping;
+  const walnut = new THREE.MeshPhysicalMaterial({ map: walTex, color: 0xffffff, roughness: 0.5, clearcoat: 0.45, clearcoatRoughness: 0.28, name: 'walnut-oiled' });
+  walnut.envMapIntensity = 0.6;
+  walnut.userData.txSurface = 'wood';
+  const slab = TXT.roundedBox(1.6, 0.045, 0.62, 0.008, walnut);
+  slab.position.set(0.05, -0.0225, -0.04); slab.receiveShadow = true; slab.castShadow = true; R.scene.add(slab);
+
+  /* ---- THE RULE: satin stainless, the day ticks etched along its near edge, a longer tick every seventh day ---- */
+  /* brushed stainless: the brush runs along the rule (anisotropic), its environment pull held down so it reads steel, not
+     the blue sweep; a warm white base so the key's highlight runs along the bevel */
+  const brushTex = CH.canvasTex(THREE, 2048, 256, (g, w, h) => {
+    g.fillStyle = '#b8b8b8'; g.fillRect(0, 0, w, h); const r3 = CH.rng(4242);
+    for (let i = 0; i < 2200; i++) { const y = r3() * h, v = 150 + Math.floor(r3() * 100); g.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',0.55)'; g.fillRect(r3() * w - 200, y, 200 + r3() * 900, 0.8 + r3()); }
+  });
+  const steel = new THREE.MeshPhysicalMaterial({ color: 0xd8d5cf, metalness: 0.8, roughness: 0.4, roughnessMap: brushTex, anisotropy: 0.7, anisotropyRotation: 0, clearcoat: 0.15, name: 'steel-rule-brushed' });
+  steel.envMapIntensity = 0.42;
+  steel.userData.txSurface = 'metal';
+  const rule = TXT.roundedBox(RL, RT, RW, 0.0028, steel);
+  rule.position.set(0, RT / 2, 0); rule.castShadow = true; rule.receiveShadow = true; R.scene.add(rule);
+  const etch = new THREE.MeshStandardMaterial({ color: 0x2a2060, metalness: 0.2, roughness: 0.55, name: 'etch-fill' });
+  etch.userData.txSurface = false;
+  const ticks = new THREE.Group(); ticks.name = 'day-ticks';
+  for (let d = 0; d < DAYS; d++) {
+    const len = d % 7 === 0 ? 0.024 : 0.014;
+    const t = new THREE.Mesh(new THREE.BoxGeometry(0.0011, 0.0003, len), etch);
+    t.position.set(tickX(d), TOP + 0.00015, RW / 2 - 0.003 - len / 2); t.userData.txBevel = false; t.receiveShadow = true;
+    ticks.add(t);
+  }
+  R.scene.add(ticks);
+  /* a fine edge rail etched along the tick roots */
+  { const rail = new THREE.Mesh(new THREE.BoxGeometry(tickX(DAYS - 1) - tickX(0) + 0.0009, 0.0003, 0.0009), etch);
+    rail.position.set((tickX(0) + tickX(DAYS - 1)) / 2, TOP + 0.00015, RW / 2 - 0.003); rail.userData.txBevel = false; R.scene.add(rail); }
+  if (ticks.children.length !== DAYS) throw new Error('the rule carries ' + ticks.children.length + ' ticks, FIG.rule_days is ' + DAYS);
+  if (Math.abs((ticks.children[DAYS - 1].position.x - ticks.children[0].position.x) / PITCH - (DAYS - 1)) > 1e-6) throw new Error('the ticks do not run a day apart');
+
+  /* ---- THE PINS: turned brass, a domed head on a waisted body, standing in holes drilled through the rule ---- */
+  const brass = new THREE.MeshPhysicalMaterial({ color: 0xe6d8b4, metalness: 1, roughness: 0.2, clearcoat: 0.6, clearcoatRoughness: 0.1, name: 'brass-polished' });
+  brass.envMapIntensity = 0.8;
+  brass.userData.txSurface = 'metal';
+  const PIN_Z = -0.004;
+  const pin = (d, tall) => {
+    const g = new THREE.Group(); g.name = 'pin-day-' + d;
+    const H = tall;
+    const pts = [V(0, 0, 0), V(0.0068, 0, 0), V(0.0074, 0.0015, 0), V(0.0056, 0.004, 0), V(0.0042, H * 0.45, 0), V(0.0048, H * 0.7, 0), V(0.0078, H * 0.78, 0), V(0.008, H * 0.8, 0)];
+    const prof = pts.map((p) => new THREE.Vector2(p.x, p.y));
+    const body = new THREE.Mesh(new THREE.LatheGeometry(prof, 48), brass); g.add(body);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.0105, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), brass);
+    head.scale.set(1, 0.85, 1); head.position.y = H * 0.8; g.add(head);
+    const cap = new THREE.Mesh(new THREE.CircleGeometry(0.0105, 48), brass); cap.rotation.x = Math.PI / 2; cap.position.y = H * 0.8; g.add(cap);
+    /* the drilled seat: a dark ring where the pin enters the steel */
+    const seat = new THREE.Mesh(new THREE.RingGeometry(0.0068, 0.0084, 48), new THREE.MeshStandardMaterial({ color: 0x3a2d66, roughness: 0.6, metalness: 0.4, name: 'drill-seat' }));
+    seat.material.userData.txSurface = false; seat.rotation.x = -Math.PI / 2; seat.position.y = 0.0002; g.add(seat);
+    g.position.set(tickX(d), TOP, PIN_Z);
+    return shadowAll(g);
+  };
+  const pins = [pin(0, 0.026), pin(D_HEAR, 0.04), pin(D_ZONE, 0.04)];
+  pins.forEach((p) => R.scene.add(p));
+  if (Math.abs(pins[1].position.x - tickX(FIG.days_to_hearing)) > 1e-9 || Math.abs(pins[2].position.x - tickX(FIG.days_to_zoning)) > 1e-9) throw new Error('a pin is off its day');
+
+  /* ---- THE EMPTY HOLE: drilled into the walnut off the rule, on no day of the scale, a pin's width, nothing in it ---- */
+  const HOLE = V(tickX(Math.round(DAYS / 2)) + 0.004, 0, RW / 2 + 0.085), HR = 0.0095, HD = 0.03;
+  {
+    const inner = new THREE.MeshStandardMaterial({ color: 0x3a1c18, roughness: 0.9, side: THREE.BackSide, name: 'walnut-bore' });
+    inner.userData.txSurface = false;
+    const bore = new THREE.Mesh(new THREE.CylinderGeometry(HR, HR, HD, 40, 1, true), inner);
+    bore.position.set(HOLE.x, -HD / 2 + 0.0002, HOLE.z); bore.userData.txBevel = false; R.scene.add(bore);
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(HR, 40), new THREE.MeshStandardMaterial({ color: 0x1c1030, roughness: 1, name: 'bore-floor' }));
+    floor.material.userData.txSurface = false; floor.rotation.x = -Math.PI / 2; floor.position.set(HOLE.x, -HD + 0.0003, HOLE.z); R.scene.add(floor);
+    /* the mouth reads as a hole, not a dot: the bore's shadow is painted as an opaque disc at the face, darkest to one side */
+    const mt = CH.canvasTex(THREE, 256, 256, (g, w, h) => {
+      g.clearRect(0, 0, w, h);
+      const gr = g.createRadialGradient(w * 0.44, h * 0.42, 4, w / 2, h / 2, w / 2);
+      gr.addColorStop(0, 'rgba(26,12,30,1)'); gr.addColorStop(0.72, 'rgba(48,20,26,1)'); gr.addColorStop(0.9, 'rgba(110,58,36,1)'); gr.addColorStop(1, 'rgba(200,128,78,1)');
+      g.fillStyle = gr; g.beginPath(); g.arc(w / 2, h / 2, w / 2, 0, Math.PI * 2); g.fill();
+    });
+    const mouth = new THREE.Mesh(new THREE.CircleGeometry(HR * 1.08, 48), new THREE.MeshStandardMaterial({ map: mt, transparent: true, roughness: 0.95, name: 'hole-mouth' }));
+    mouth.material.userData.txSurface = false; mouth.rotation.x = -Math.PI / 2; mouth.position.set(HOLE.x, 0.0004, HOLE.z); R.scene.add(mouth);
+    /* a pale chamfer and a little drill dust around the lip */
+    const lip = new THREE.Mesh(new THREE.RingGeometry(HR * 1.08, HR * 1.45, 48), new THREE.MeshStandardMaterial({ color: 0xc8895a, roughness: 0.85, transparent: true, opacity: 0.85, name: 'hole-chamfer' }));
+    lip.material.userData.txSurface = false; lip.rotation.x = -Math.PI / 2; lip.position.set(HOLE.x, 0.0003, HOLE.z); R.scene.add(lip);
+  }
+
+  /* ---- THE MORATORIUM: a frosted acrylic bar FIG.moratorium_days ticks long, loose and skewed behind the rule. Its near end
+     lies on the walnut beside the rule at no tick; its far end runs off past the end of the calendar. ---- */
+  const BAR_L = D_MOR * PITCH, BW = 0.024, BH = 0.011;
+  if (Math.abs(BAR_L / PITCH - FIG.moratorium_days) > 1e-9) throw new Error('the bar is not FIG.moratorium_days long');
+  const frost = new THREE.MeshPhysicalMaterial({ color: 0xf4f0ff, metalness: 0, roughness: 0.42, transmission: 0.85, thickness: 0.02, ior: 1.49, attenuationColor: 0xc8c0ff, attenuationDistance: 0.06, clearcoat: 0.4, clearcoatRoughness: 0.5, name: 'acrylic-frosted' });
+  frost.userData.txSurface = 'glass';
+  const bar = TXT.roundedBox(BAR_L, BH, BW, 0.0025, frost);
+  {
+    const SKEW = 0.09;                                    /* radians, turned off the rule's line */
+    const startX = tickX(D_HEAR) + PITCH * 14.6;          /* its near end lies on the walnut beside the rule, at no tick */
+    const dir = V(Math.cos(SKEW), 0, -Math.sin(SKEW));
+    const a = V(startX, BH / 2, -RW / 2 - 0.022);         /* flat on the walnut, behind the rule, on its own edge */
+    const bEnd = a.clone().addScaledVector(dir, BAR_L);
+    bar.position.copy(a).add(bEnd).multiplyScalar(0.5);
+    const along = bEnd.clone().sub(a).normalize();
+    bar.quaternion.setFromUnitVectors(V(1, 0, 0), along);
+    bar.castShadow = true; bar.receiveShadow = true; R.scene.add(bar);
+    /* CHECK the bar as built: its length is FIG.moratorium_days days, longer than the whole rule */
+    bar.geometry.computeBoundingBox(); const bb = bar.geometry.boundingBox; const built = (bb.max.x - bb.min.x) / PITCH;
+    if (Math.abs(built - FIG.moratorium_days) > 0.01) throw new Error('the frosted bar is ' + built.toFixed(2) + ' days long, FIG says ' + FIG.moratorium_days);
+    if (!(BAR_L > RL)) throw new Error('the moratorium bar should outrun the rule');
+  }
+
+  /* ---- CONTACT: the rule and the bar sit on their surfaces ---- */
+
+  /* ---- THE CAMERA: low at the day 0 end, the rule running away up to the right ---- */
+  const FOV = 32;
+  const MID = [tickX(D_HEAR), TOP + 0.03, PIN_Z];       /* the hearing pin's head is the hero */
+  /* low and close at the day 0 end, then backed off along one bearing just far enough that January's pin stands
+     inside the frame: the hearing pin as large as the frame allows with the whole scale still in it */
+  const BEAR = new THREE.Vector3(-0.62, 0.34, 0.52).normalize(), JAN = [tickX(D_ZONE), TOP + 0.03, PIN_Z], DEC1 = [tickX(0), 0, RW / 2];
+  let FROM, LOOK;
+  for (let k = 0.22; k < 1.6; k += 0.01) {
+    FROM = [MID[0] + BEAR.x * k, MID[1] + BEAR.y * k, MID[2] + BEAR.z * k];
+    LOOK = CH.aim(THREE, R, TXT, FROM, MID, 360, 960, FOV);
+    TXT.frame(R, { fov: FOV, from: FROM, look: LOOK });
+    const j = CH.project(THREE, R, JAN), d1 = CH.project(THREE, R, DEC1);
+    if (j[0] < 960 && j[1] > 620 && d1[0] > 30 && d1[1] < 1230) break;
+  }
+  TXT.frame(R, { fov: FOV, from: FROM, look: LOOK });
+
+  /* ---- THE KEY: the deck's afternoon key raking low across the slab, so every pin throws a long shadow ---- */
+  R.scene.traverse((l) => { if (l.isHemisphereLight) l.groundColor.set(0x3b1f5e); });
+  { const spec = CH.rigSpec(W, 1.6, 4096); TXT.deckRig(R, spec, Object.assign(CH.rigOpts([0, 0, 0], { distance: 4, shadowFar: 10, normalBias: 0.002 }), { light: { az: -60, el: 24 } })); }
+
+  /* ---- THE PILLS: dates in DOM, each set above its pin or the hole ---- */
+  /* each pill hangs off its pin: 'up' above it, 'left' beside it level with the head; clamped inside the safe margin,
+     and no two pills may touch */
+  const boxes = [];
+  /* the pins themselves are obstacles: no pill may sit on a pin */
+  [0, D_HEAR, D_ZONE].forEach((d) => { const h = CH.project(THREE, R, [tickX(d), TOP + 0.03, PIN_Z]), b = CH.project(THREE, R, [tickX(d), TOP, PIN_Z]); boxes.push([h[0] - 34, h[1] - 30, 68, b[1] - h[1] + 46]); });
+  const hits = (x, y, w, h) => boxes.some((o) => x < o[0] + o[2] + 8 && o[0] < x + w + 8 && y < o[1] + o[3] + 6 && o[1] < y + h + 6);
+  const place = (id, p, mode, d) => {
+    const q = CH.project(THREE, R, p), el = document.getElementById(id), r = el.getBoundingClientRect();
+    /* try the asked side first, then the others; a pill never touches another, the footer or the dek */
+    const cands = [];
+    for (const dd of [d, d + 40, d + 90]) for (const m of [mode, 'up', 'down', 'right', 'left']) cands.push([m, dd]);
+    const seats = cands.map(([m, d]) => {
+      let x = q[0] - r.width / 2, y = q[1] - r.height - d;
+      if (m === 'down') y = q[1] + d;
+      if (m === 'left') { x = q[0] - r.width - d; y = q[1] - r.height / 2; }
+      if (m === 'right') { x = q[0] + d; y = q[1] - r.height / 2; }
+      x = Math.max(72, Math.min(1080 - 72 - r.width, x));
+      return [x, y];
+    });
+    const dekB = document.querySelector('.dek').getBoundingClientRect().bottom + 16;
+    const ok = seats.find(([x, y]) => y > dekB && y + r.height < 1185 && !hits(x, y, r.width, r.height));
+    if (!ok) throw new Error('no clear seat for pill ' + id);
+    el.style.left = Math.round(ok[0]) + 'px'; el.style.top = Math.round(ok[1]) + 'px';
+    boxes.push([ok[0], ok[1], r.width, r.height]);
+    return q;
+  };
+  const q1 = place('lab1', [tickX(D_HEAR), TOP + 0.045, PIN_Z], 'up', 18);
+  const q2 = place('lab2', [tickX(D_ZONE), TOP + 0.045, PIN_Z], 'up', 18);
+  const q3 = place('lab3', [HOLE.x, 0.0, HOLE.z + HR], 'down', 24);
+  const q0 = place('lab0', [tickX(0), TOP + 0.03, PIN_Z], 'up', 18);
+  document.body.dataset.pins = JSON.stringify([q0, q1, q2, q3].map((q) => q.map(Math.round)));
+
+  const cx = CH.develop(await TXT.snapshot(R, {}), gl);
+  /* SOFT FOCUS: the plane of focus is the hearing pin; the rule rakes away out of it toward January */
+  {
+    const hero = CH.project(THREE, R, MID), C = cx.canvas, bl = document.createElement('canvas'); bl.width = C.width; bl.height = C.height;
+    const g = bl.getContext('2d'); g.filter = 'blur(9px)'; g.drawImage(C, 0, 0); g.filter = 'none';
+    g.globalCompositeOperation = 'destination-in';
+    const m = g.createRadialGradient(hero[0] * 2, hero[1] * 2, 300, hero[0] * 2, hero[1] * 2, 1500);
+    m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,0.95)'); g.fillStyle = m; g.fillRect(0, 0, bl.width, bl.height);
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(bl, 0, 0); cx.restore();
+  }
+  CH.seat(cx, { sel: '.hook, .dek', a: 0.18, fade: 220 });
+  CH.seat(cx, { sel: '.kick', a: 0.3, fade: 60 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.5, height: 200 });
+  CH.seat(cx, { sel: '.count', a: 0.25, fade: 50 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

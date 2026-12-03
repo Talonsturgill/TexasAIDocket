@@ -1,0 +1,216 @@
+{
+ "_note": "Every value is extracted from a claim quote by compute.py, or computed here from values so extracted.",
+ "vote_for": {
+  "value": 6,
+  "from": [
+   "c1"
+  ],
+  "basis": "council votes to postpone the zoning rules"
+ },
+ "vote_against": {
+  "value": 1,
+  "from": [
+   "c1"
+  ],
+  "basis": "council votes against postponing"
+ },
+ "fee_vote_for": {
+  "value": 7,
+  "from": [
+   "c2"
+  ],
+  "basis": "council votes to advance the water fee on first reading"
+ },
+ "fee_vote_against": {
+  "value": 0,
+  "from": [
+   "c2"
+  ],
+  "basis": "council votes against the water fee"
+ },
+ "noise_db": {
+  "value": 57,
+  "from": [
+   "c5"
+  ],
+  "basis": "noise cap at the property line, decibels"
+ },
+ "building_setback_ft": {
+  "value": 300,
+  "from": [
+   "c6"
+  ],
+  "basis": "setback for buildings bordering property outside the industrial districts, feet"
+ },
+ "gen_setback_ft": {
+  "value": 500,
+  "from": [
+   "c7"
+  ],
+  "basis": "setback for on-site power generation in the draft, feet"
+ },
+ "motion_gen_setback_ft": {
+  "value": 1000,
+  "from": [
+   "c10"
+  ],
+  "basis": "setback for on-site generation in the motion under discussion, feet"
+ },
+ "interconnect_years": {
+  "value": 5,
+  "from": [
+   "c11"
+  ],
+  "basis": "years an operator would have to secure a grid interconnection agreement under the motion"
+ },
+ "water_threshold_gpd": {
+  "value": 100000,
+  "from": [
+   "c17"
+  ],
+  "basis": "gallons of city water a day that brings a development under the fee"
+ },
+ "fee_share_pct": {
+  "value": 20,
+  "from": [
+   "c18"
+  ],
+  "basis": "share of estimated consumption the monthly fee is based on"
+ },
+ "fee_month": {
+  "value": 2264,
+  "from": [
+   "c19"
+  ],
+  "basis": "staff estimate of the monthly charge at the threshold, dollars"
+ },
+ "agreement_years": {
+  "value": 2,
+  "from": [
+   "c20"
+  ],
+  "basis": "minimum term of a reservation agreement, years"
+ },
+ "zoning_back": {
+  "value": "Jan. 26, 2027",
+  "from": [
+   "c1"
+  ],
+  "basis": "date the postponed zoning rules return, as printed"
+ },
+ "moratorium_hearing": {
+  "value": "Dec. 10",
+  "from": [
+   "c23"
+  ],
+  "basis": "second public hearing on the 90 day moratorium, as printed"
+ },
+ "moratorium_days": {
+  "value": 90,
+  "from": [
+   "c23"
+  ],
+  "basis": "length of the proposed moratorium, days"
+ },
+ "building_setback_m": {
+  "value": 91,
+  "from": [
+   "building_setback_ft"
+  ],
+  "basis": "the same setback in metres, a drawing value, 0.3048 m per foot, half up"
+ },
+ "gen_setback_m": {
+  "value": 152,
+  "from": [
+   "gen_setback_ft"
+  ],
+  "basis": "the same setback in metres, a drawing value, 0.3048 m per foot, half up"
+ },
+ "motion_gen_setback_m": {
+  "value": 305,
+  "from": [
+   "motion_gen_setback_ft"
+  ],
+  "basis": "the same setback in metres, a drawing value, 0.3048 m per foot, half up"
+ },
+ "building_setback_yd": {
+  "value": 100,
+  "from": [
+   "building_setback_ft"
+  ],
+  "basis": "the building setback in yards, feet over 3, exact"
+ },
+ "building_setback_fields": {
+  "value": 1.0,
+  "from": [
+   "building_setback_yd"
+  ],
+  "basis": "football fields of 100 yards between the goal lines"
+ },
+ "gen_over_building": {
+  "value": 1.7,
+  "from": [
+   "gen_setback_ft",
+   "building_setback_ft"
+  ],
+  "basis": "generation setback over building setback, one decimal"
+ },
+ "motion_gen_multiple": {
+  "value": 2,
+  "from": [
+   "motion_gen_setback_ft",
+   "gen_setback_ft"
+  ],
+  "basis": "the motion's generation setback over the draft's, a whole multiple"
+ },
+ "fee_year": {
+  "value": 27168,
+  "from": [
+   "fee_month"
+  ],
+  "basis": "the monthly estimate times twelve, dollars, computed"
+ },
+ "council_seats": {
+  "value": 7,
+  "from": [
+   "vote_for",
+   "vote_against"
+  ],
+  "basis": "members voting on the postponement"
+ },
+ "water_threshold_m3": {
+  "value": 378.54,
+  "from": [
+   "water_threshold_gpd"
+  ],
+  "basis": "the threshold day in cubic metres, a drawing value, 231 cubic inches a gallon"
+ },
+ "water_cube_side_m": {
+  "value": 7.23,
+  "from": [
+   "water_threshold_m3"
+  ],
+  "basis": "side of a cube holding that day, metres, a drawing value"
+ },
+ "days_to_hearing": {
+  "value": 9,
+  "from": [
+   "moratorium_hearing",
+   "c1"
+  ],
+  "basis": "days from the December 1st vote to the December 10th hearing"
+ },
+ "days_to_zoning": {
+  "value": 56,
+  "from": [
+   "zoning_back",
+   "c1"
+  ],
+  "basis": "days from the December 1st vote to January 26th, 2027"
+ },
+ "rule_days": {
+  "value": 62,
+  "from": [],
+  "basis": "December and January drawn on the rule, one tick a day, computed from the calendar"
+ }
+}

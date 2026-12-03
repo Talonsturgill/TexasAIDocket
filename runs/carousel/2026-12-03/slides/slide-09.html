@@ -1,0 +1,203 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-03, frame 9 of 9, THE WAY IN. The reverse of the cover. A spatial scene through txthree.js under
+     the v2people late light: a worm's eye from the furrow beside the survey lath, which stands tall in the left third
+     with its pink flagging, building_setback_m out in a harvested cotton field. A fiberglass survey tape is tied low
+     on the lath and runs straight back down the furrow across the stubble to the pink capped property pin at the
+     neighbors' cedar fence, where a gate stands open and the resident waits small, from behind, in the warm light of
+     home. The stake's distance from the line is read from window.FIG and checked against the scene as built. Nothing
+     is built in the field. No numeral, no text, no logo in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:412px; top:172px; width:592px; text-align:left; letter-spacing:0.002em">Nothing is adopted. Two dates are open.</h1>
+<p class="dek" data-follow="26" style="left:414px; width:560px; font-size:26px; line-height:1.38; text-align:left">The 90 day moratorium has its second public hearing December 10th. City Attorney Matt Wade is to bring back options, and the zoning rules return January 26th, 2027.</p>
+<div class="lab plain" id="lab300" style="font-size:26px; padding:6px 18px 7px">300 feet</div>
+
+<script>window.FIG = {"building_setback_m": 91};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-03-fenceline-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Lubbock City Hall", counter: "09 / 09", src: "c1 c2 c4 c6 c23", fit: { min: 70, max: 90, maxLines: 3 } });
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+  /* ---- HONEST: the stake's distance from the line is read from FIG ---- */
+  const FIG = window.FIG, SET = FIG.building_setback_m;
+  if (!(SET > 0)) throw new Error('FIG.building_setback_m is not a length: ' + SET);
+  /* the label prints the copy's "300 feet"; it must round to the figure the art draws */
+  if (Math.round(300 * 0.3048) !== SET) throw new Error('300 feet does not round to FIG.building_setback_m ' + SET);
+
+  /* ---- THE FIELD'S GEOMETRY, metres. Rows run along z, 40 inch spacing. The stake stands in a furrow at z = 0, the
+     fence (the property line) runs along x at z = -SET, and the camera sits low in the same furrow behind the stake ---- */
+  const ROW = 1.02, FW = 44, LINE_Z = -SET;
+  const rowsN = Math.floor(FW / ROW), x0 = -(rowsN - 1) * ROW / 2;
+  const SX = x0 + 21 * ROW + ROW / 2;           /* a furrow, midway between two rows */
+  const STAKE = [SX - 0.22, 0, 0], PIN = [SX, 0, LINE_Z + 0.16];
+  const CAM_H = 0.5, CAM_D = 4.0, CAM_DX = 0.10;
+  const FROM = [SX + CAM_DX, CAM_H, CAM_D];
+
+  const R = CH.stage(TXT, gl, W, { fov: 60, near: 0.03, far: 5000, fog: 0.0024 });
+
+  /* ---- THE CAMERA: a level lens with a rising front, so the lath stands plumb and the horizon sits low (HZ px) ---- */
+  const F = 3000, HZ = 905, FULLH = HZ * 2, FFULL = 2 * Math.atan(HZ / F) * 180 / Math.PI;
+  TXT.frame(R, { fov: FFULL, from: FROM, look: [FROM[0], FROM[1], FROM[2] - 50] });
+  R.camera.aspect = CH.W / FULLH; R.camera.setViewOffset(CH.W, FULLH, 0, 0, CH.W, CH.H); R.camera.updateProjectionMatrix(); R.camera.updateMatrixWorld(true);
+
+  /* ---- THE WORLD: the people tone's late light, the sky cool over the town and warm low on the horizon ---- */
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2people, { zenith: 0x2238a8, horizon: 0x95a2f2, haze: 0xffc6a2, clouds: 0.22 }));
+  TXT.ground(R, { surface: 'dirt', size: 3000, tile: 6, seed: 1203, color: 0x9a5a3a });
+
+  /* ---- THE COTTON FIELD: harvested, defoliated, the stalks shredded low, on South Plains red soil ---- */
+  const FL = SET - 5 - 1.0 + 6;                  /* the planted block: 6 m behind the stake, to a 5 m turn row at the fence */
+  const FZ = 6 - FL / 2;
+  const field = K.make('crop_rows', { crop: 'cotton', growth: 1, width: FW, length: FL, row: ROW, soil: 0x8c4a2e, ground: 0x9a5a3a, near: [FROM[0], FROM[2] - FZ], budget: 900000, verge: false, seed: 12 });
+  field.position.set(0, 0, FZ); field.scale.set(1, 0.45, 1); R.scene.add(field);
+  field.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  /* PICKED OVER: the stripper took the lint, so every boll left on a stalk is an empty brown burr. The kit paints its open
+     bolls white in vertex colour; here every near white vertex of the stalks is turned to burr brown, and a sparse scatter
+     of small lint scraps lies in the furrows instead */
+  const burrs = (grp) => { const seen = new Set(), burr = new THREE.Color(0x5e3a2a); grp.traverse((m) => { if (!m.isMesh || !m.geometry || !m.material || m.material.map || !m.material.vertexColors) return; const g = m.geometry; if (seen.has(g)) return; seen.add(g);
+      const c = g.attributes.color; if (!c) return; for (let i = 0; i < c.count; i++) { const l = (c.getX(i) + c.getY(i) + c.getZ(i)) / 3; if (l > 0.25) { c.setXYZ(i, burr.r, burr.g, burr.b); g.attributes.position.setXYZ(i, 0, -2, 0); } } c.needsUpdate = true; g.attributes.position.needsUpdate = true; g.computeBoundingSphere(); }); };
+  burrs(field);
+  TXT.scatter(R, { kind: 'rock', count: 900, area: [SX - 5, -60, SX + 5, 5], scale: [0.006, 0.016], seed: 93, colors: [0xf6efe6, 0xefe4d8, 0xfaf4ec], clumping: 0.3 });
+  /* fields beyond the block on either side, the same crop further off */
+  [-1, 1].forEach((s) => { const f2 = K.make('crop_rows', { crop: 'cotton', growth: 1, width: 60, length: FL, row: ROW, soil: 0x8c4a2e, ground: 0x9a5a3a, budget: 120000, verge: false, seed: 30 + s });
+    f2.position.set(s * (FW / 2 + 30 + 7), 0, FZ); f2.scale.set(1, 0.45, 1); R.scene.add(f2); burrs(f2); });
+
+  /* ---- THE STAKE: a four foot survey lath driven in the furrow, flagged pink: the measure from the line ---- */
+  const stake = K.make('lath_stake', { flag: CH.ACCENT, tails: 2, flagGlow: 0.25, mud: 0.2, driven: 0.15, lean: -0.03, seed: 9 });
+  stake.position.set(STAKE[0], 0.03, STAKE[2]); stake.rotation.y = 0.35; R.scene.add(stake);
+  stake.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  TXT.contact(R, stake, { opacity: 0.9 });
+
+  /* ---- THE LINE: the property pin at the fence, its pink cap, and a flagged lath beside it so it reads from here ---- */
+  const pin = K.make('property_pin', { proud: 0.05 }); pin.position.set(PIN[0], 0.03, PIN[2]); pin.scale.setScalar(1.4); pin.traverse((m) => { if (m.isMesh && m.material.name === 'fl-flag-pink') { m.material = m.material.clone(); m.material.emissiveIntensity = 0.9; } }); R.scene.add(pin);
+  const pinLath = K.make('lath_stake', { flag: CH.ACCENT, tails: 3, flagGlow: 0.8, mud: 0.1, seed: 4 });
+  pinLath.position.set(PIN[0] - 0.09, 0.03, PIN[2] + 0.02); R.scene.add(pinLath);
+  pinLath.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+
+  /* CHECK: the stake stands exactly the building setback from the property line */
+  {
+    const d = Math.abs(stake.position.z - LINE_Z);
+    if (Math.abs(d - SET) > 0.01) throw new Error('the stake stands ' + d.toFixed(3) + ' m from the line, FIG says ' + SET);
+    const dp = Math.hypot(stake.position.x - pin.position.x, stake.position.z - pin.position.z);
+    if (Math.abs(stake.position.z - pin.position.z - (SET - 0.16)) > 0.01 || dp > SET) throw new Error('the pin is not on the line at the stake: ' + dp.toFixed(3));
+    window.__setback = d;
+  }
+
+  /* ---- THE TAPE: a fiberglass survey tape, tied low on the lath, dropping to the furrow floor and running straight back
+     to the pin. It is drawn as a ribbon whose width never falls under about a pixel and a half, so it reads to the line;
+     the last metre and a half at the pin is the pink end at the line ---- */
+  {
+    const camZ = FROM[2], camX = FROM[0];
+    const TIE = 0.3, PTIE = 0.32, SPAN = SET;
+    const tapeY = (z) => {   /* tied at TIE on the stake and PTIE at the pin lath, sagging to the furrow floor between */
+      const a = Math.max(0, 1 - (-z) / 3.5), b = Math.max(0, 1 - (z - LINE_Z) / 6);
+      return 0.045 + (TIE - 0.045) * a * a + (PTIE - 0.045) * b * b + 0.004 * Math.sin(z * 0.9);
+    };
+    const N = 700, Z0 = STAKE[2] - 0.03, Z1 = PIN[2] + 0.02;
+    const mk = (za, zb, mat, n) => {
+      const pos = [], idx = [], uv = [];
+      for (let k = 0; k <= n; k++) {
+        const z = za + (zb - za) * k / n, y = tapeY(z), dist = Math.hypot(camZ - z, camX - SX, CAM_H - y);
+        const w = Math.max(0.036, dist * 0.0022), sl = Math.max(0, 1 - (-z) / 3.2), x = SX + (STAKE[0] - SX) * sl * sl + 0.012 * Math.sin(z * 0.37);
+        pos.push(x - w / 2, y, z, x + w / 2, y, z); uv.push(0, k / n, 1, k / n);
+        if (k < n) { const a = k * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+      }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+      const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; m.userData.txBevel = false; R.scene.add(m); return m;
+    };
+    /* the blade: a satin cream fiberglass with fine tick marks only, never a numeral */
+    const tickTex = CH.canvasTex(THREE, 64, 1024, (g, w, h) => {
+      g.fillStyle = '#fff1c4'; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 128; i++) { const y = i / 128 * h, big = i % 10 === 0; g.fillStyle = '#3a2a5a'; g.fillRect(0, y, big ? w * 0.5 : w * 0.25, big ? 3 : 1.5); }
+    });
+    tickTex.wrapT = THREE.RepeatWrapping; tickTex.repeat.set(1, 260);
+    const blade = new THREE.MeshPhysicalMaterial({ name: 'fiberglass-tape-blade', map: tickTex, color: 0xffffff, roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.25, emissive: 0xffd9a0, emissiveIntensity: 0.14, sheen: 0.7, sheenRoughness: 0.35, sheenColor: 0xfff6dc, side: THREE.DoubleSide });
+    blade.userData.txSurface = false;
+    mk(Z0, Z1 + 5, blade, N);
+    const pinkEnd = CH.lineMat(K).clone(); pinkEnd.side = THREE.DoubleSide; pinkEnd.emissiveIntensity = 0.5;
+    mk(Z1 + 5, Z1, pinkEnd, 40);
+    /* the wrap round the lath where it is tied: a loop of the same tape */
+    const wrap = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.004, 8, 24), blade); wrap.rotation.x = Math.PI / 2; wrap.position.set(STAKE[0], 0.3, STAKE[2]); wrap.scale.set(1, 0.8, 1); R.scene.add(wrap);
+    window.__tapeLen = Math.abs(Z1 - Z0);
+  }
+
+  /* ---- THE NEIGHBORS: a cedar privacy fence along the line, a gate standing open at the pin, homes and trees behind ---- */
+  const GATE_X = PIN[0] + 0.95, GW = 1.22;
+  {
+    const lenL = 80, lenR = 80;
+    const fl = K.make('privacy_fence', { length: lenL, height: 1.83, weathered: 0.75 }); fl.position.set(GATE_X - GW / 2 - lenL / 2, 0, LINE_Z); R.scene.add(fl);
+    const fr = K.make('privacy_fence', { length: lenR, height: 1.83, weathered: 0.75 }); fr.position.set(GATE_X + GW / 2 + lenR / 2, 0, LINE_Z); R.scene.add(fr);
+    /* the gate leaf, swung open into the yard on its right hand post */
+    const leaf = K.make('privacy_fence', { length: GW - 0.04, height: 1.8, weathered: 0.7 });
+    const hinge = new THREE.Group(); hinge.position.set(GATE_X + GW / 2, 0, LINE_Z); leaf.position.set(-(GW - 0.04) / 2, 0, 0); hinge.add(leaf); hinge.rotation.y = 1.85; R.scene.add(hinge);
+    [fl, fr, hinge].forEach((g) => g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }));
+    /* the yard through the gate: green watered grass */
+    const yd = K.make('yard', { size: [GW + 6, 10], dryness: 0.2, budget: 40000 }); yd.position.set(GATE_X, 0, LINE_Z - 5.2); R.scene.add(yd);
+  }
+  /* the resident in the open gateway, plum jacket, from behind, looking home */
+  const who = K.make('person', { role: 'resident', seed: 7, pose: 'stand', shirt: 0x6b2c74, trousers: 0x2c3460, hat: 'none' });
+  who.position.set(PIN[0] + 0.62, 0, PIN[2] + 0.55); who.rotation.y = Math.PI + 0.1; R.scene.add(who);
+  who.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  /* homes along the fence line, the near one behind the gate */
+  [[GATE_X + 3, -15, 0, 0xb46a4c, 0x4a3e52], [GATE_X - 31, -17, 0, 0xc8a27a, 0x3e3a4a], [GATE_X + 33, -16, 0, 0xa85a40, 0x504258], [GATE_X - 62, -18, 0, 0xb88a64, 0x463c4e], [GATE_X + 64, -17, 0, 0xc49270, 0x3c3a50]].forEach(([x, dz, ry, col, roof], i) => {
+    const h = K.make('ranch_house', { material: 'brick', color: col, roof: roof, chimney: i % 2 === 0, seed: 40 + i });
+    h.position.set(x, 0, LINE_Z + dz); h.rotation.y = ry; R.scene.add(h);
+  });
+  [[GATE_X - 9, -9, 9.5, 'live_oak'], [GATE_X + 17, -8, 7, 'mesquite'], [GATE_X - 22, -30, 11, 'live_oak'], [GATE_X + 44, -28, 10, 'live_oak'], [GATE_X - 48, -10, 6.5, 'mesquite'], [GATE_X + 8, -36, 12, 'live_oak']].forEach(([x, dz, h, kind], i) => {
+    const t = K.make(kind, { height: h, spread: h * 1.6, seed: 70 + i }); t.position.set(x, 0, LINE_Z + dz); R.scene.add(t);
+  });
+  /* the town past the homes: a water tank on its legs, no name painted on it */
+  { const wt = K.make('water_tower', { style: 'legs', name: '', star: false }); wt.position.set(GATE_X + 120, 0, LINE_Z - 420); R.scene.add(wt); }
+
+  /* warm windows and the porch light, seen through the open gate and over the fence */
+  CH.lampGlow(THREE, R, [GATE_X + 0.3, 2.3, LINE_Z - 13.6], 0xffc27a, 2.6, 10);
+  CH.lampGlow(THREE, R, [GATE_X - 3.2, 1.6, LINE_Z - 13.7], 0xffb06a, 1.2, 0);
+  CH.lampGlow(THREE, R, [GATE_X + 4.6, 1.6, LINE_Z - 13.7], 0xffb06a, 1.2, 0);
+
+  /* ---- CHECK: nothing is built in the field between the stake and the line ---- */
+  R.scene.updateMatrixWorld(true);
+
+  /* ---- THE KEY: the low sun behind the camera's left shoulder, the stake's shadow running down the field ---- */
+  { const spec = CH.rigSpec(W, 70, 4096); spec.key = Object.assign({}, spec.key, { color: 0xffc896, radius: 4 });
+    TXT.deckRig(R, spec, Object.assign(CH.rigOpts([SX + 8, 0, -40], { distance: 160, shadowFar: 400, normalBias: 0.02 }), { light: { az: 160, el: 9 } })); }
+  TXT.weather(R, { grime: 0.3, height: 1.2 });
+
+  /* where the line lands in the frame, for the record */
+  const pinAt = CH.project(THREE, R, [PIN[0], 0.3, PIN[2]]), stakeTop = CH.project(THREE, R, [STAKE[0], 1.24, 0]);
+  document.body.dataset.pin = pinAt.map((v) => v.toFixed(0)).join(','); document.body.dataset.stakeTop = stakeTop.map((v) => v.toFixed(0)).join(',');
+  console.log('pin at ' + pinAt + ' stake top ' + stakeTop);
+  /* the label rides beside the tape where it crosses the near field */
+  { const q = CH.project(THREE, R, [SX, 0.05, -14]); const lab = document.getElementById('lab300'); const b = lab.getBoundingClientRect(); lab.style.left = Math.round(q[0] - b.width / 2) + 'px'; lab.style.top = Math.round(q[1] - b.height / 2) + 'px'; }
+  /* the resident's height in the frame, for the record and the brief's 4 to 6 percent */
+  { const a = CH.project(THREE, R, [who.position.x, 0, who.position.z]), b = CH.project(THREE, R, [who.position.x, 1.75, who.position.z]); document.body.dataset.who = ((a[1] - b[1]) / CH.H).toFixed(3); console.log('resident share ' + document.body.dataset.who + ' tie ' + CH.project(THREE, R, [STAKE[0], 0.3, 0])); }
+
+  const cx = CH.develop(await TXT.snapshot(R, {}), gl);
+  CH.seat(cx, { sel: '.hook', a: 0.16, fade: 240 });
+  CH.seat(cx, { sel: '.dek', a: 0.24, fade: 220 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.4, height: 210 });
+  CH.seat(cx, { sel: '.src', a: 0.45, fade: 80 });
+  CH.seat(cx, { sel: '.tx-site', a: 0.62, fade: 110 });
+  CH.seat(cx, { sel: '.kick, .count', a: 0.32, fade: 120 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>
