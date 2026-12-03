@@ -2246,9 +2246,9 @@
    }
   ],
   "last_verified": "2026-08-20",
-  "confidence": "high",
+  "confidence": "medium",
   "notes_for_editor": "The city's own posting spells nonbinding as one word and that spelling is carried verbatim. Reporting on this vote gives a council count that the city's posting does not state, so no count is published here.",
-  "held_reason": "Duplicate of tx-2026-0048, which carries the same council action with the ordinance number and the vote history. Not admitted. The ballot wording it found was folded into tx-2026-0048 instead.",
+  "held_reason": "Duplicate of tx-2026-0048, which carries the same council action with the ordinance number and the vote history. Not admitted. The ballot wording it found was folded into tx-2026-0048 instead. Confidence set to medium on 2026-12-03 so promotion keeps holding it, because promotion does not read this reason.",
   "history": [
    {
     "date": "2026-08-20",
@@ -26160,7 +26160,7 @@
    "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027004544",
    "closes": null
   },
-  "confidence": "high",
+  "confidence": "medium",
   "notes_for_editor": "TABS2027004544 lists Project Name Clocktower - NWB 05, Facility Name Building 5 - Network, 4628 Four Corners Rd, Quanah, TX 79252, Location County Hardeman, owner 19000-200 Holdings, LLC, registered 10/27/2026, start 11/1/2026, completion 12/31/2028, New Construction, 288,355 square feet, design firm JHET Architects. The record also lists an estimated cost of $8,000,000,000 for this one building, which looks like it may cover the whole campus or be an entry error, so the cost is attributed to DCD in the summary and left out of the state claims. DCD reports the owner's listed address matches the data center builder Integra. Per the brief the decider is the named owner only. Other buildings of the Clocktower project (NWB 01 to 04 and others) were not found or opened. on_ercot left true by default for Quanah, confirm.",
   "claims": [
    {
@@ -26271,7 +26271,7 @@
   ],
   "id": "tx-2026-0303",
   "last_verified": "2026-12-02",
-  "held_reason": "The owner name 19000-200 Holdings, LLC reads as a range and as untraced figures to the house style and schema checks on built pages. Hold until the builders treat a decider name as an identifier."
+  "held_reason": "The owner name 19000-200 Holdings, LLC reads as a range and as untraced figures to the house style and schema checks on built pages. Hold until the builders treat a decider name as an identifier. Confidence set to medium on 2026-12-03 so promotion keeps holding it, because promotion does not read this reason."
  },
  {
   "title": "Cleburne ISD trustees approve TASB policy Update 126 with a local artificial intelligence policy",
@@ -27255,5 +27255,185 @@
    }
   ],
   "held_reason": "No primary source read yet. Read the staff request filed in Project No. 59999 on the PUCT Interchange, confirm the December 14th, 2026 deadline in its own words, and add that claim as primary_official."
+ },
+ {
+  "id": "tx-2026-0407",
+  "title": "Commerce puts license rules on overseas data centers that rent American AI chips to companies in countries of concern, and takes comment until January 19th",
+  "summary": "The Department of Commerce issued an interim final rule on November 19th, 2026 that took effect the same day. It sets new restrictions on overseas data centers that remotely supply large volumes of computing power to companies headquartered in countries the department names as of concern. Data centers, foreign chip foundries and chip exporters must check who owns and controls their customers. A license is also now needed to send advanced chips to Indonesia, Malaysia, Singapore, Thailand or Brazil, except to companies headquartered in the United States that meet reporting rules. The rule formally rescinds the earlier AI Diffusion Rule. The department takes public comment until January 19th, 2027.",
+  "topic": "defense-and-federal",
+  "decider": {
+   "name": "United States Department of Commerce",
+   "type": "federal"
+  },
+  "geography": {
+   "statewide": true,
+   "counties": [],
+   "metro": null,
+   "on_ercot": false
+  },
+  "status": "open",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-11-19",
+    "kind": "comment_opens",
+    "note": "Interim final rule published and in effect"
+   },
+   {
+    "date": "2027-01-19",
+    "kind": "comment_closes",
+    "note": "Public comment closes"
+   }
+  ],
+  "public_access": {
+   "room": "open_comment",
+   "how": "Anyone may comment on the interim rule through the federal rulemaking portal under the Commerce docket the notice names. The rule is already in force while comments are taken.",
+   "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors",
+   "closes": "2027-01-19"
+  },
+  "claims": [
+   {
+    "id": "tx-2026-0407-c1",
+    "text": "Commerce issued the rule as an interim final rule to stop certain foreign actors from using computing power built on American technology.",
+    "verbatim_quote": "In this interim final rule (IFR), the Department of Commerce is establishing new rules to prevent certain foreign actors from leveraging advanced computing power based on U.S. technology to threaten U.S. national security and foreign policy interests.",
+    "source_url": "https://www.federalregister.gov/api/v1/documents/2026-23529.json",
+    "source_title": "Federal Register API, document 2026-23529, Addressing Remote Access to Advanced Semiconductors",
+    "source_type": "primary_official",
+    "fetched": "2026-12-03"
+   },
+   {
+    "id": "tx-2026-0407-c2",
+    "text": "The rule restricts overseas data centers that remotely supply large volumes of compute to companies headquartered in countries of concern.",
+    "verbatim_quote": "First, this rule establishes new restrictions which will apply for exports, reexports, or transfers (in-country) to overseas data centers that remotely supply significant volumes of compute to companies headquartered in Country Group D:5 or Macau.",
+    "source_url": "https://www.federalregister.gov/api/v1/documents/2026-23529.json",
+    "source_title": "Federal Register API, document 2026-23529, Addressing Remote Access to Advanced Semiconductors",
+    "source_type": "primary_official",
+    "fetched": "2026-12-03"
+   },
+   {
+    "id": "tx-2026-0407-c3",
+    "text": "Data centers, foreign foundries and chip exporters must perform due diligence on who owns and controls their customers.",
+    "verbatim_quote": "Data centers, foreign foundries, and chip exporters are required to perform robust due diligence on their customers, including any direct or indirect ownership or control by persons in Country Group D:5 or Macau, as part of complying with this new control.",
+    "source_url": "https://www.federalregister.gov/api/v1/documents/2026-23529.json",
+    "source_title": "Federal Register API, document 2026-23529, Addressing Remote Access to Advanced Semiconductors",
+    "source_type": "primary_official",
+    "fetched": "2026-12-03"
+   },
+   {
+    "id": "tx-2026-0407-c4",
+    "text": "A license is now required to send advanced chips to Indonesia, Malaysia, Singapore, Thailand or Brazil.",
+    "verbatim_quote": "a license will be required to export, reexport, or transfer (in-country) advanced semiconductors to Indonesia, Malaysia, Singapore, Thailand, or Brazil",
+    "source_url": "https://www.federalregister.gov/api/v1/documents/2026-23529.json",
+    "source_title": "Federal Register API, document 2026-23529, Addressing Remote Access to Advanced Semiconductors",
+    "source_type": "primary_official",
+    "fetched": "2026-12-03"
+   },
+   {
+    "id": "tx-2026-0407-c5",
+    "text": "The rule formally rescinds the regulations that carried out the earlier AI Diffusion Rule.",
+    "verbatim_quote": "Finally, the IFR formally rescinds the regulations implementing the Biden-era AI Diffusion Rule.",
+    "source_url": "https://www.federalregister.gov/api/v1/documents/2026-23529.json",
+    "source_title": "Federal Register API, document 2026-23529, Addressing Remote Access to Advanced Semiconductors",
+    "source_type": "primary_official",
+    "fetched": "2026-12-03"
+   },
+   {
+    "id": "tx-2026-0407-c6",
+    "text": "The rule took effect on November 19th, 2026.",
+    "verbatim_quote": "Effective date: This rule is effective November 19, 2026.",
+    "source_url": "https://www.federalregister.gov/api/v1/documents/2026-23529.json",
+    "source_title": "Federal Register API, document 2026-23529, Addressing Remote Access to Advanced Semiconductors",
+    "source_type": "primary_official",
+    "fetched": "2026-12-03"
+   },
+   {
+    "id": "tx-2026-0407-c7",
+    "text": "The Federal Register API records January 19th, 2027 as the date comments close.",
+    "verbatim_quote": "\"comments_close_on\":\"2027-01-19\"",
+    "source_url": "https://www.federalregister.gov/api/v1/documents/2026-23529.json",
+    "source_title": "Federal Register API, document 2026-23529, Addressing Remote Access to Advanced Semiconductors",
+    "source_type": "primary_official",
+    "fetched": "2026-12-03"
+   }
+  ],
+  "last_verified": "2026-12-03",
+  "history": [
+   {
+    "date": "2026-12-03",
+    "note": "Admitted with its comment window open until January 19th, 2027. The rule is already in force."
+   }
+  ]
+ },
+ {
+  "id": "tx-2026-0408",
+  "title": "Labor sends the time use survey's new questions on artificial intelligence to budget office review, with comments taken until December 18th",
+  "summary": "The Department of Labor has asked the Office of Management and Budget to approve new American Time Use Survey questions that the Bureau of Labor Statistics sponsors, which the notice now calls Super Intelligence questions. It is the step after the bureau's own comment window on the questions closed on September 8th, 2026. The budget office takes written comments until December 18th, 2026. The survey is a main federal measure of how people spend their working time, so what it asks about artificial intelligence shapes what is later known about its use.",
+  "topic": "research-and-science",
+  "decider": {
+   "name": "United States Department of Labor",
+   "type": "federal"
+  },
+  "geography": {
+   "statewide": true,
+   "counties": [],
+   "metro": null,
+   "on_ercot": false
+  },
+  "status": "open",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-11-18",
+    "kind": "comment_opens",
+    "note": "Request for budget office review published in the Federal Register"
+   },
+   {
+    "date": "2026-12-18",
+    "kind": "comment_closes",
+    "note": "Budget office comment window closes"
+   }
+  ],
+  "public_access": {
+   "room": "open_comment",
+   "how": "Written comments go to the Office of Management and Budget on the information collection request, as the notice describes. The earlier comment window to the bureau itself is closed.",
+   "url": "https://www.federalregister.gov/documents/2026/11/18/2026-23506/agency-information-collection-activities-submission-for-omb-review-american-time-use-survey-atus",
+   "closes": "2026-12-18"
+  },
+  "claims": [
+   {
+    "id": "tx-2026-0408-c1",
+    "text": "Labor is submitting the bureau's information collection request to the budget office for review and invites comment.",
+    "verbatim_quote": "The Department of Labor (DOL) is submitting this Bureau of Labor Statistics (BLS)-sponsored information collection request (ICR) to the Office of Management and Budget (OMB) for review and approval in accordance with the Paperwork Reduction Act of 1995 (PRA). Public comments on the ICR are invited.",
+    "source_url": "https://www.federalregister.gov/api/v1/documents/2026-23506.json",
+    "source_title": "Federal Register API, document 2026-23506, ATUS Super Intelligence (SI) Questions",
+    "source_type": "primary_official",
+    "fetched": "2026-12-03"
+   },
+   {
+    "id": "tx-2026-0408-c2",
+    "text": "The budget office will consider comments received on or before December 18th, 2026.",
+    "verbatim_quote": "The OMB will consider all written comments that the agency receives on or before December 18, 2026.",
+    "source_url": "https://www.federalregister.gov/api/v1/documents/2026-23506.json",
+    "source_title": "Federal Register API, document 2026-23506, ATUS Super Intelligence (SI) Questions",
+    "source_type": "primary_official",
+    "fetched": "2026-12-03"
+   },
+   {
+    "id": "tx-2026-0408-c3",
+    "text": "The notice names the new questions Super Intelligence questions.",
+    "verbatim_quote": "American Time Use Survey (ATUS) Super Intelligence (SI) Questions",
+    "source_url": "https://www.federalregister.gov/api/v1/documents/2026-23506.json",
+    "source_title": "Federal Register API, document 2026-23506, ATUS Super Intelligence (SI) Questions",
+    "source_type": "primary_official",
+    "fetched": "2026-12-03"
+   }
+  ],
+  "last_verified": "2026-12-03",
+  "history": [
+   {
+    "date": "2026-12-03",
+    "note": "Admitted with the budget office's comment window open until December 18th, 2026."
+   }
+  ]
  }
 ]

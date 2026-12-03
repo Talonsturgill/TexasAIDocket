@@ -1,0 +1,72 @@
+{
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.0,
+   "why": "Bespoke frames that differ in world, camera and medium. Slide 3 (aerial football field cut into stubble with chalk lines, goalposts and the resident small at the pink line) and slide 5 (sound meter macro over the pink pin, shallow depth of field, gritty caliche) are magazine-grade. Slides 6 (water cube with caustics beside a brick ranch house) and 7 (five galvanized tanks, one full, locked valve) are strong. Three frames still lean on defaults. Slide 4 is a flat striped brown plane with white dot speckle under all three text blocks (machine_qa warns of busy art under each), the 500 and 1,000 ft lines are identical thin copper bands, the purple road band and a half-cut second roof row still sit under the footer, and nothing in the frame is power. Slide 1 keeps identical orange stick stubble and faceted white lint lumps that read as rocks, with no focal subject in the lower half. On slide 9 the stake is a flat brown plank and the stubble is pastel cylinders, though the house now reads far away. Slide 2's seven officials are faceless mannequins and the resident's hands are mitts."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.5,
+   "why": "The spine holds across the contact sheet: one periwinkle and apricot v2 people grade, one serif headline and mono kicker system, the counter, and the site line. Pink means the line on the ground on 1, 3, 4, 5 and 9, and it is absent on 2, 7 and 8 as the storyboard declares. The fence-out (1) to stake-back (9) camera move works. Slide 4's top-down striped plat is the frame that sits furthest outside the deck's sunlit spatial world, and the recurring resident is hard to find on the cover."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 6.5,
+   "why": "Every numeral traces to the source. 6/1, 7/0, 57, 300, 100, 500, 1.7, 1,000, 100,000, 20%, $2,264, $27,168, 90, December 10th and January 26th, 2027 each map to a claim quote or a compute.py value, and machine_qa shows 0 fails. Slide 4's FRAME04 log shows the plat at 2.984 px/m with ratios 2.007 and 1.670 against figures 2 and 1.7. The round 1 fixes landed: slide 4 now says 'the motion under discussion included' (c10's words) and slide 9 drops the c16 overreach. The leans, several of them: (a) Every claim is Lubbock Lights journalism where city filings exist. The robots.txt boundary is principled, but it does not meet the primary-source descriptor. (b) Slide 2 says Collins 'opposed' the limited use route. c12's only verbatim is 'I'm very concerned about taking that authority away from the council', so 'opposed' and 'limited use route' come from the claim paraphrase, not the quote. (c) Slide 6 ('It would reach developments projected to use...') and the caption ('It would cover developments...') drop c17's set, which is 'new industrial and manufacturing developments'. That is a universal with its set removed, and the caption's closing question about an existing business expanding depends on the word 'new', which the deck never prints. (d) The caption ties c22 to the fee ('does the fee reach it?'). c22's own text says only 'the ordinance' with medium confidence, and its quote opens with an unresolved 'It'. (e) Slide 8's frosted 90-day bar starts at the December 10th pin and runs past January 26th, which shows an effective date the dek (c24) says is unclear. (f) Slide 3 plants both goalposts on the goal lines, and posts stand on the end lines in Texas football. That is a small noun error on the frame that claims 'goal line to goal line'. None of these is a hard fail. Together they are more than the single loose phrasing the 7 descriptor allows."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 7.5,
+   "why": "A Texan learns that the Lubbock City Council postponed its data center zoning rules 6 to 1 to January 26th, 2027 and advanced the water fee 7 to 0 on first reading, with concrete stakes: 300, 500 and 1,000 ft, 57 dB at the line, 100,000 gallons a day, and $2,264 a month kept without a permit. Slide 8 names December 10th, but it says 'is heard' rather than the second public hearing that c23 states, so the one thing a reader could act on is not framed as a way in. The fee's second reading has no date."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "The cover's mayor line earns a swipe, slide 2 pays with the room, and slide 3's football field is the turn where 300 ft becomes legible. Slides 4 to 7 escalate through the measures, slide 8 gives the calendar and slide 9 closes on 'Nothing is adopted'. Slides 2 and 5 both carry resident noise complaints, so one of those beats could move without loss."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "Clean, specific and on register. 'Lubbock's 7 to 0 vote was about water' is a good opener, 'goal line to goal line' is local, and the copy has no colons, dashes or banned words. 'The questions are open' and 'The cube is one day of it, drawn to illustrate' read flat and procedural."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "A fresh people-tone fenceline concept. The football field, water cube and calendar rule are measured-scale moves this machine has used before, and the opening (official's quote headline over a landscape) is familiar."
+  }
+ ],
+ "weighted_score": 7.14,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Put c17's set back into slide 6 and the caption ('new industrial and manufacturing developments projected to use at least 100,000 gallons'), so the closing expansion question has the word 'new' it depends on, and reword the caption question to match which ordinance c22 actually names, rather than asserting it is the fee.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 4,
+   "problem": "A flat striped brown plat with white dot speckle under all three text blocks. The 500 ft draft line and the 1,000 ft motion line are identical thin copper bands, so nothing separates the draft from the postponed motion. Nothing in the frame is power, and a purple road band and a half-cut second roof row still sit under the footer.",
+   "fix": "Cut the 500 ft line as a broad copper channel with a lit lip and a shadowed wall, holding a modelled generator skid with a cast shadow. Render the 1,000 ft line as a dashed survey string on lath. Crop the bottom so one full roof row ends at the footer."
+  },
+  {
+   "slide": 1,
+   "problem": "The lower half is identical orange stick stubble and faceted white lint lumps that read as rocks, with no focal subject. The two stakes are thin, and the recurring resident cannot be found.",
+   "fix": "Drop the camera to about 0.5 m beside the nearest stake so its flagged lath and contact shadow fill the lower-left third, and replace the faceted lumps with soft fibrous lint bolls on varied, leaning stalks."
+  },
+  {
+   "slide": 9,
+   "problem": "The 300 ft stake is a flat brown plank with no grain, mud or contact at its foot, and the stubble is untextured pastel cylinders, so the close reads as a primitive at feed size.",
+   "fix": "Reuse slide 3's furrow and stubble geometry, give the lath rough-sawn pine grain with a mud collar and TXT.contact at its driven foot, and backlight the flagging."
+  },
+  {
+   "slide": 2,
+   "problem": "The seven dais officials are faceless mannequins and the resident's hands are clenched mitts held out level, which reads as a T-pose remnant.",
+   "fix": "Re-pose the resident with open hands resting on the lectern edges and throwing long shadows on the carpet, and drop the dais into soft focus so the blank faces stop reading."
+  }
+ ]
+}

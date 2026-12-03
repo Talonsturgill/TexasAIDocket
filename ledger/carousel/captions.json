@@ -19,12 +19,12 @@
   "recent_lists_note": "These three lists are the exclusions handed to the caption room and they were hand-kept. On 2026-08-20 the fourth panel found structures_recent reading [\"ledger\", \"pivot\", \"question and answer\"] when the last three shipped structures were [\"ledger\", \"two columns\", \"question and answer\"], so it dropped a structure that IS off the table and held one that is not. Wrong in both directions from one hand edit. They are now recomputed from entries and are ordered OLDEST FIRST, matching the entries list, and scripts/carousel/caption_check.py should derive them rather than read them. That is an upgrade-lane change and it is written into this run's proposals."
  },
  "opening_moves_recent": [
-  "the quiet decision",
   "the object",
   "the number that is wrong",
   "the plain question",
   "the before and after",
-  "the who"
+  "the who",
+  "the two things"
  ],
  "entries": [
   {
@@ -1700,15 +1700,34 @@
    ],
    "critic_note": "B won because its contrast between an estimated $354,128,128 ask and a single broker agreement is the deck's own argument. A stated Manufacturing Dive's medium confidence date as fact above the fold and closed on an order of approvals no claim carries. The one rewrite cut B from 1187 to 890 characters, removed the scaffold lines, replaced an uncounted 'One' with c27's 'only', and dropped the county's $22.6 billion and 2,099 jobs rather than carry them unattributed.",
    "move_note": "The two things sets the estimated levy loss beside the only signed agreement. Two columns runs what TSMC asks for against what it has committed, and the close puts the reported December 10th date inside the question."
+  },
+  {
+   "date": "2026-12-03",
+   "carousel_no": 93,
+   "opening_move": "the quiet decision",
+   "structure": "Pivot",
+   "closing_move": "ask the one question the decision leaves open",
+   "first_line": "Lubbock's 7 to 0 vote was about water.",
+   "words": 152,
+   "commas": 2,
+   "commas_per_100w": 1.32,
+   "chars": 894,
+   "hashtags": [
+    "#Lubbock",
+    "#LubbockCityCouncil",
+    "#WaterReservationFee"
+   ],
+   "critic_note": "B won because its first line puts the 7 to 0 fee vote, the decision that moved, ahead of the postponement everyone reported. A was out for stating the postponed draft in the present tense. Seven exact edits: a claim paraphrase that said industrial and manufacturing, a shortened two year condition, no Texas place in the first line, a line describing the deck, a hashtag no claim carries, an unattributed paraphrase of the mayor.",
+   "move_note": "The quiet decision leads with the water fee that advanced while the zoning rules were put off. Pivot turns from the postponed draft to the fee, and the close asks the expansion question c22 says the ordinance leaves open."
   }
  ],
  "structures_recent": [
-  "Question and answer",
   "Ledger",
-  "Ladder"
+  "Ladder",
+  "Two columns"
  ],
  "closing_moves_recent": [
-  "ask the one question the decision leaves open"
+  "name what happens next and when"
  ],
  "_derived_note": "opening_moves_recent, structures_recent and closing_moves_recent are DERIVED by out/<date>/update_ledgers.py every run, by ledger_check.windows() and ledger_check's own slice of the entries before the newest date. They were hand-maintained until 2026-09-10 and had drifted, which mis-briefed the caption room on that run: the list said Ledger was excluded when it was not, and never mentioned Two columns or the close no. 19 actually shipped."
 }

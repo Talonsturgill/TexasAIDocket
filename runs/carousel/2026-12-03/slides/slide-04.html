@@ -1,0 +1,292 @@
+<!doctype html>
+<!-- 2026-12-03, frame 4 of 9, THE PLAT (c6 c7 c9 c10 c11). BESPOKE, LOOK V2 people. A TXBENCH material relief in plan
+     under the chassis key: the edge of a ranch house neighbourhood at the bottom (hip roofs, back yards, live oaks, the
+     cedar back fence), the neighbor's property line as a raised flagging pink ridge, a pale caliche band out to the
+     300 foot line, then defoliated cotton stubble in corduroy rows cut by two inlaid copper grooves at the 500 and
+     1,000 foot lines. Every offset is computed in metres from window.FIG on one scale, so the far groove sits twice as
+     far from the pink ridge as the near one. The type sits between the two grooves, on the ground the motion added. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:420px; width:520px; text-align:left">On-site power would sit 500 feet back</h1>
+<p class="dek" id="dek" style="left:82px; top:690px; width:700px; font-size:24px; line-height:1.34">That is 1.7 times the building line. The motion under discussion included a 1,000 foot setback, twice the draft. It would have allowed data centers as a limited use and given up to five years to secure grid interconnection.</p>
+<div class="lab plain" id="lab300">300 feet</div>
+<div class="lab plain" id="lab500">500 feet</div>
+<div class="lab plain" id="lab1000">1,000 feet</div>
+<script>window.FIG = {"vote_for": 6, "vote_against": 1, "fee_vote_for": 7, "fee_vote_against": 0, "noise_db": 57, "building_setback_ft": 300, "gen_setback_ft": 500, "motion_gen_setback_ft": 1000, "interconnect_years": 5, "water_threshold_gpd": 100000, "fee_share_pct": 20, "fee_month": 2264, "agreement_years": 2, "zoning_back": "Jan. 26, 2027", "moratorium_hearing": "Dec. 10", "moratorium_days": 90, "building_setback_m": 91, "gen_setback_m": 152, "motion_gen_setback_m": 305, "building_setback_yd": 100, "building_setback_fields": 1.0, "gen_over_building": 1.7, "motion_gen_multiple": 2, "fee_year": 27168, "council_seats": 7, "water_threshold_m3": 378.54, "water_cube_side_m": 7.23, "days_to_hearing": 9, "days_to_zoning": 56, "rule_days": 62};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txbench.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-03-fenceline-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script>
+window.renderReady = (async () => {
+  const FIG = window.FIG;
+  /* HONEST. The three setbacks are read from FIG in metres and drawn on ONE scale, S css px per metre. The feet and
+   * metres in FIG are checked against each other, the two multiples are recomputed from the metres, and after the
+   * layout the drawn offsets are measured back and checked against FIG. Nothing else drawn is a figure: the lot widths,
+   * houses, trees and the 1.016 m cotton row pitch are drawn to look like a South Plains edge at the same scale. */
+  const need = ["building_setback_m", "gen_setback_m", "motion_gen_setback_m", "gen_over_building", "motion_gen_multiple", "building_setback_ft", "gen_setback_ft", "motion_gen_setback_ft"];
+  if (need.some(k => typeof FIG[k] !== "number")) throw new Error("frame 4 FIG must carry the eight setback figures");
+  [["building_setback_ft", "building_setback_m"], ["gen_setback_ft", "gen_setback_m"], ["motion_gen_setback_ft", "motion_gen_setback_m"]].forEach(([f, m]) => {
+    if (Math.round(FIG[f] * 0.3048) !== FIG[m]) throw new Error(f + " and " + m + " disagree");
+  });
+  if (Math.round(FIG.gen_setback_m / FIG.building_setback_m * 10) / 10 !== FIG.gen_over_building) throw new Error("gen_over_building does not follow from the metres");
+  if (Math.round(FIG.motion_gen_setback_m / FIG.gen_setback_m) !== FIG.motion_gen_multiple) throw new Error("motion_gen_multiple does not follow from the metres");
+
+  const cx = await CH.bootFlat({ kicker: "On-site power generation", counter: "04 / 09", src: "c6 c7 c9 c10 c11", fit: { min: 54, max: 74, maxLines: 3 } });
+  cx.scale(2, 2);
+
+  /* THE PLAT, one scale. The pink line at Y_L, the 1,000 foot line placed just under the top furniture band; S follows. */
+  const Y_L = 1110, Y_FAR = 200;
+  const S = (Y_L - Y_FAR) / FIG.motion_gen_setback_m;          /* css px per metre, about 2.92 */
+  const y300 = Y_L - FIG.building_setback_m * S, y500 = Y_L - FIG.gen_setback_m * S, y1000 = Y_L - FIG.motion_gen_setback_m * S;
+  const r2 = (Y_L - y1000) / (Y_L - y500), r17 = (Y_L - y500) / (Y_L - y300);
+  if (Math.abs(r2 - FIG.motion_gen_multiple) > 0.02) throw new Error("the 1,000 foot groove is not twice as far as the 500 foot groove: " + r2);
+  if (Math.round(r17 * 10) / 10 !== FIG.gen_over_building) throw new Error("the 500 foot groove is not 1.7 times the building line: " + r17);
+  console.error("FRAME04 S " + S.toFixed(3) + " px/m, y300 " + y300.toFixed(1) + " y500 " + y500.toFixed(1) + " y1000 " + y1000.toFixed(1) + " ratio " + r2.toFixed(3) + " " + r17.toFixed(3));
+
+  /* THE TYPE, a middle left column: the headline stands on the 500 foot line it names, the dek sits under that line in
+   * the band out to the 300 foot line, both in a passing cloud's shadow (light falloff, no plate) */
+  const hook = document.getElementById("hook"), dek = document.getElementById("dek");
+  hook.style.top = Math.round(y500 - 34 - hook.getBoundingClientRect().height) + "px";
+  dek.style.top = Math.round(y500 + 34) + "px";
+  /* the setback pills sit just above their own lines at the right edge, so no line runs through a label */
+  const pill = (id, y) => { const el = document.getElementById(id), r = el.getBoundingClientRect(); el.style.left = Math.round(1000 - r.width) + "px"; el.style.top = Math.round(y - r.height - 10) + "px"; return el; };
+  pill("lab300", y300); pill("lab500", y500); pill("lab1000", y1000);
+  const dekR = dek.getBoundingClientRect(), hookR = hook.getBoundingClientRect();
+  const hcx = hookR.left + hookR.width / 2, hcy = hookR.top + hookR.height / 2;
+  if (hcy < 450 || hcy > 900 || hcx > 360) throw new Error("the headline box must centre in the middle left: " + hcx + "," + hcy);
+  if (hookR.top < y1000 + 40) throw new Error("the hook rides over the 1,000 foot groove");
+  if (dekR.bottom > y300 - 10) throw new Error("the dek runs onto the 300 foot line: " + dekR.bottom);
+  Array.prototype.forEach.call(document.querySelectorAll("#dek, #hook"), (el) => { const rng = document.createRange(); rng.selectNodeContents(el);
+    Array.prototype.forEach.call(rng.getClientRects(), (b) => { if (b.bottom > y500 - 26 && b.top < y500 + 26) throw new Error("type runs into the 500 foot groove");
+      ["lab300", "lab500", "lab1000"].forEach((id) => { const p = document.getElementById(id).getBoundingClientRect(); if (b.right > p.left - 10 && b.left < p.right && b.bottom > p.top - 6 && b.top < p.bottom + 6) throw new Error("a line of type runs into the " + id + " pill"); }); }); });
+
+  /* ---- noise: a hashed value noise, cheap enough for every device pixel ---- */
+  const hash = (i, j) => { let h = Math.imul(i, 374761393) + Math.imul(j, 668265263) + CH.SEED * 7; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const vn = (x, y) => { const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+    const a = hash(i, j), b = hash(i + 1, j), c = hash(i, j + 1), d = hash(i + 1, j + 1); return (a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v) * 2 - 1; };
+  const F = (x, y, n) => { let s = 0, a = 1, t = 0; for (let k = 0; k < (n || 2); k++) { s += a * vn(x * (1 << k) + 17 * k, y * (1 << k) - 9 * k); t += a; a *= 0.5; } return s / t; };
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const smooth = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+  const rng = CH.rng(CH.SEED + 404);
+
+  /* ---- THE NEIGHBOURHOOD, in metres on the same scale. Lots back onto the line. ---- */
+  const LOT = 30 * S, M = (m) => m * S;
+  const FENCE0 = Y_L + 6.5, FENCE1 = FENCE0 + 2.6;
+  const houses = [], trees = [], patios = [], drives = [];
+  for (let k = -1; k * LOT < 1080 + LOT; k++) {
+    const x0 = 14 + k * LOT, w = M(19 + 6 * rng()), d = M(13 + 2.5 * rng()), back = Y_L + M(11 + 3 * rng()), hx = x0 + (LOT - w) * (0.3 + 0.4 * rng());
+    const roof = Math.floor(rng() * 3);
+    houses.push({ x: hx, y: back, w: w, h: d, roof: roof });
+    /* a garage wing toward the street, on one side */
+    const gw = M(7.5), gside = rng() < 0.5 ? 0 : 1, gx = gside ? hx + w - gw : hx;
+    houses.push({ x: gx, y: back + d - M(1), w: gw, h: M(7), roof: roof });
+    drives.push({ x: gx + M(0.6), y: back + d + M(5), w: gw - M(1.2), h: M(12) });
+    patios.push({ x: hx + M(2 + 4 * rng()), y: back - M(4.2), w: M(5 + 2 * rng()), h: M(4.2) });
+    const nt = rng() < 0.75 ? 1 + (rng() < 0.4 ? 1 : 0) : 0;
+    for (let t = 0; t < nt; t++) trees.push({ x: x0 + LOT * (0.15 + 0.7 * rng()), y: Y_L + M(4.5 + 4.5 * rng()), r: M(4 + 2.5 * rng()) });
+  }
+  /* across the street, mirrored, so the neighbourhood runs on under the footer */
+  const STREET0 = Y_L + M(42), STREET1 = STREET0 + M(10);
+  for (let k = -1; k * LOT < 1080 + LOT; k++) {
+    const x0 = 40 + k * LOT, w = M(19 + 6 * rng()), front = STREET1 + M(8 + 2 * rng()), hx = x0 + (LOT - w) * (0.3 + 0.4 * rng());
+    houses.push({ x: hx, y: front, w: w, h: M(14), roof: Math.floor(rng() * 3) });
+    if (rng() < 0.6) trees.push({ x: x0 + LOT * (0.2 + 0.6 * rng()), y: STREET1 + M(3.5), r: M(3.5 + 2 * rng()) });
+  }
+  /* the hip roof: eave height plus slope times the distance in from the nearest eave, capped at the ridge */
+  const roofAt = (X, Y) => { let best = -1, id = -1, dd = 0;
+    for (let n = 0; n < houses.length; n++) { const r = houses[n], dx = Math.min(X - r.x, r.x + r.w - X), dy = Math.min(Y - r.y, r.y + r.h - Y);
+      if (dx <= 0 || dy <= 0) continue; const din = Math.min(dx, dy), h = 9 + Math.min(din * 0.62, Math.min(r.w, r.h) * 0.31);
+      if (h > best) { best = h; id = n; dd = din; } }
+    return id < 0 ? null : [best, houses[id].roof, dd]; };
+  const inRect = (X, Y, r) => X > r.x && X < r.x + r.w && Y > r.y && Y < r.y + r.h;
+  const treeAt = (X, Y) => { let best = 0;
+    for (let n = 0; n < trees.length; n++) { const t = trees[n], q = ((X - t.x) ** 2 + (Y - t.y) ** 2) / (t.r * t.r); if (q >= 1.4) continue;
+      const lump = 0.18 * F(X / 3.2 + n * 13, Y / 3.2, 2); const e = 1 - q + lump; if (e > 0) best = Math.max(best, 15 * Math.sqrt(e) * (0.85 + 0.15 * vn(X / 1.4, Y / 1.4))); }
+    return best; };
+
+  /* ---- HEIGHT AND MATERIAL, css px out of the table. The plate is read as 432 mm wide, 0.4 mm per css px:
+   *   cotton row crests 2.2 px (0.9 mm) on 1.1 px swells, bolls 2.4 px, round modules 6.7 px (2.7 mm), caliche pad 2.6 px
+   *   (1.0 mm), the 500 foot rail 8.5 px (3.4 mm) proud in a 3.5 px channel, the 1,000 foot rail 4.6 px (1.8 mm), pink ridge 10 px (4.0 mm), cedar fence 6.5 px (2.6 mm), roofs 9 px at the eave to
+   *   about 18 px (7.2 mm) at the ridge, live oak canopies to 15 px (6.0 mm). ---- */
+  const ROWS = 1, LINT = 2, CAL = 3, COP = 4, PINK = 5, CEDAR = 6, LAWN = 7, ROOF0 = 8, TREE = 11, CONC = 12, ROAD = 13, STUB = 14, PEB = 15, TRUCK = 16, GLASS = 17, TARP = 18, SHRUB = 19, DISK = 20, LANE = 21, RMOD = 22, COPH = 23, COPD = 24;
+  const GW = 2160, GH = 2700, N = GW * GH, HB = new Float32Array(N), MT = new Uint8Array(N);
+  const P = 1.016 * S;                                     /* one 40 inch cotton row, at scale */
+  const grooves = [y500, y1000];
+  /* THINGS ON THE GROUND, at the same scale (drawn to look like the place, not figures): the two track, two 9.75 m cotton modules under tarps on the headland, mesquite along the fence. */
+  const yTrack = y300 + 0.52 * (Y_L - y300);
+  const sdBox = (u, v, hw, hh, r) => { const qx = Math.abs(u) - (hw - r), qy = Math.abs(v) - (hh - r); return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r; };
+  const truck = { x: 286, y: yTrack, L: M(5.6), W: M(2.0) };
+  /* a turn row: a packed dirt lane 6 m wide running out from the caliche, the rows west of it, a disked field east */
+  const LANE0 = 806, LANE1 = LANE0 + M(6);
+  /* round cotton modules in yellow wrap, 2.3 m by 2.4 m in plan, set out along the east side of the lane */
+  const modules = []; for (let k = 0; k < 7; k++) modules.push({ x: LANE1 + M(3.2), y: y1000 + 70 + k * M(13.5) + (k % 2) * M(1.2), L: M(2.3), W: M(2.4) });
+  const shrubs = [[70, Y_L - M(7)], [430, Y_L - M(9)], [470, Y_L - M(5.5)], [760, Y_L - M(8)], [1010, Y_L - M(10)], [600, y300 + M(14)]].map(([x, y], n) => ({ x, y, r: M(3 + 1.2 * ((n * 37) % 5) / 5) }));
+  const truckAt = (X, Y) => { const u = X - truck.x, v = Y - truck.y, sd = sdBox(u, v, truck.L / 2, truck.W / 2, 1.3); if (sd > 0) return null;
+    const t = (u + truck.L / 2) / truck.L, rim = -sd; let h, m = TRUCK;
+    if (t > 0.79) h = 4.4 + 0.6 * smooth(1, 0.85, t); else if (t > 0.5) { h = 6.6; if (t > 0.72 || t < 0.54) { m = GLASS; h = 6.0; } } else h = rim < 0.8 ? 4.6 : 3.0;
+    return [h * smooth(0, 1.2, rim) + 0.6, m]; };
+  /* a round module lies on its side: a cylinder whose axis runs north south, so its height is a half circle across x */
+  const moduleAt = (X, Y) => { for (const o of modules) { const u = X - o.x, v = Y - o.y; if (Math.abs(u) > o.L / 2 || Math.abs(v) > o.W / 2) continue;
+      const t = u / (o.L / 2), endz = smooth(o.W / 2, o.W / 2 - 0.5, Math.abs(v)); return [1 + 6.7 * Math.sqrt(1 - t * t) * (0.7 + 0.3 * endz), Math.abs(v) > o.W / 2 - 0.45 ? LINT : RMOD]; } return null; };
+  const shrubAt = (X, Y) => { let b = 0; for (let n = 0; n < shrubs.length; n++) { const o = shrubs[n], q = ((X - o.x) ** 2 + (Y - o.y) ** 2) / (o.r * o.r); if (q > 1.5) continue;
+      const e = 1 - q + 0.3 * F(X / 2 + n * 7, Y / 2, 2); if (e > 0) b = Math.max(b, 7.5 * Math.sqrt(e)); } return b; };
+  const TB = { x0: Math.min(hookR.left, dekR.left) - 30, y0: hookR.top - 30, x1: Math.max(hookR.right, dekR.right) + 30, y1: dekR.bottom + 30 };
+  const KB = document.querySelector(".kick").getBoundingClientRect();
+  const away = (B, X, Y, pad) => Math.hypot(Math.max(B.x0 - X, 0, X - B.x1), Math.max(B.y0 - Y, 0, Y - B.y1));
+  const KBB = { x0: KB.left - 20, y0: KB.top - 20, x1: KB.right + 20, y1: KB.bottom + 20 };
+  const BOLLKEEP = (X, Y) => smooth(0, 90, away(TB, X, Y)) * smooth(0, 50, away(KBB, X, Y));
+  for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+    const q = j * GW + i, X = (i + 0.5) / 2, Y = (j + 0.5) / 2;
+    let h, m;
+    if (Y < Y_L - 6) {
+      /* the field side of the line */
+      if (Y < y300 - 8) {
+        const und = 1.1 * F(X / 230, Y / 260, 3);                 /* the field's own long swells */
+        if (X > LANE0 && X < LANE1) {
+          /* the turn row: packed, wheel rutted, a hair below the rows */
+          h = und - 0.2 + 0.15 * vn(X / 2, Y / 2) - 0.5 * Math.exp(-(((X - LANE0 - M(1.4)) / 1.2) ** 2)) - 0.5 * Math.exp(-(((LANE1 - X - M(1.4)) / 1.2) ** 2)); m = LANE;
+        } else if (X >= LANE1) {
+          /* the neighbour's field east of the lane, disked: clods, no rows */
+          h = und + 0.9 * F(X / 3.5, Y / 3.5, 3) + 0.4 * vn(X / 1.4, Y / 1.4); m = DISK;
+        } else {
+          const ph = X / P, rowi = Math.floor(ph), f = ph - rowi, crest = 0.5 + 0.5 * Math.cos(2 * Math.PI * f);
+          h = und + 2.2 * Math.pow(crest, 1.8) + 0.3 * vn(X / 3, Y / 5);
+          m = ROWS;
+          /* bolls left on the stalks: cream lint puffs 3.4 px (1.4 mm) tall on the row crests, each throwing its own contact
+           * shadow, thinned to nothing in a soft band around the headline and dek */
+          /* a boll sits on a crest (cos peak at k * P), so test the crests and cells around this pixel, not just its own */
+          { const keep = BOLLKEEP(X, Y), c0 = Math.floor(Y / 6); let bz = 0;
+            if (keep > 0) for (let k = Math.round(ph) - 1; k <= Math.round(ph) + 1; k++) for (let c = c0 - 1; c <= c0 + 1; c++) {
+              if (hash(k * 7 + 3, c) >= 0.016 * keep) continue;
+              const cy = (c + 0.5) * 6, rr = 2.2 + 0.9 * hash(k, c * 3 + 1), dq = ((X - k * P) ** 2 + ((Y - cy) / 1.25) ** 2) / (rr * rr);
+              if (dq < 1) bz = Math.max(bz, 3.4 * Math.pow(1 - dq, 0.6) * (0.85 + 0.15 * vn(X * 1.5, Y * 1.5))); }
+            if (bz > 0) { h = Math.max(h, und + 1.2 + bz); m = LINT; } }
+        }
+        { const md = moduleAt(X, Y); if (md) { HB[q] = und + md[0]; MT[q] = md[1]; continue; } }
+        /* THE GROOVES. The 500 foot line is the hero, cut 10.1 px (4.0 mm) into the field, its floor dark oxidised copper: a steep north wall away from the
+         * key that falls into its own shadow, a copper floor, a long lit copper slope up to a polished copper kerb 6.4 px
+         * (2.6 mm) proud on the lit south side, whose shadow falls on the rows below. The 1,000 foot line is the small
+         * one: a 26 px channel 2.4 px deep with a 12 px rail 4.6 px proud. */
+        { const dd = (Y - y500) / 1.25, d = Math.abs(dd);   /* round 2: the 500 foot channel cut a quarter again as broad */
+          if (d < 40) { const flat = smooth(40, 30, d); h = h * (1 - flat) + 0.6 * flat; if (flat > 0.5) m = ROWS; }
+          if (dd > -25 && dd < -17) { h = 0.6 + 2.2 * Math.sin(Math.PI * (dd + 25) / 8); m = COP; }               /* the north lip */
+          if (dd >= -17 && dd < 15) {
+            const floor = -9.5, wall = smooth(-17, -15, dd), slope = smooth(3, 15, dd);
+            h = 0.6 + (floor - 0.6) * wall + (2.8 - floor) * slope * slope + 0.1 * vn(X / 3, dd); m = dd > 9 ? COPH : COPD;   /* round 3: the floor stays dark oxidised copper, only the slope's top catches the key, so the channel reads cut */
+          }
+          if (dd >= 15 && dd < 27) { h = 2.8 + 4.2 * Math.sqrt(Math.max(0, 1 - ((dd - 20) / 7) ** 2)); m = COPH; } }      /* the lit kerb */
+        { const d = Math.abs(Y - y1000);
+          if (d < 22) { const flat = smooth(22, 16, d); h = h * (1 - flat) + 0.6 * flat; if (flat > 0.5) m = ROWS; }
+          if (d < 13) { h = 0.6 - 2.4 * smooth(13, 10.5, d) + 0.1 * vn(X / 3, 2); m = ROWS; }
+          if (d < 6) { h = -1.8 + 6.4 * Math.sqrt(1 - (d / 6) ** 2); m = COP; } }
+      } else {
+        /* caliche, from the 300 foot line to the pink ridge, with a soft bevel at its far edge */
+        const e = smooth(y300 - 8, y300 + 8, Y);
+        h = 0.2 + 2.4 * e + 0.22 * F(X / 6, Y / 6, 2) + 0.3 * F(X / 70, Y / 70, 2);
+        /* a two track along the setback: ruts a pickup leaves in caliche */
+        const yt = y300 + 0.52 * (Y_L - y300);
+        for (const t of [yt - M(0.9), yt + M(0.9)]) { const d = Math.abs(Y - t - 0.6 * vn(X / 40, 3)); if (d < 2.4) h -= 1.1 * (1 - (d / 2.4) ** 2); }
+        { const sb = shrubAt(X, Y); if (sb > 0) { HB[q] = h + sb; MT[q] = SHRUB; continue; } }
+        /* gravel: round caliche pebbles on a jittered 3 px cell */
+        { const ci = Math.floor(X / 3), cj = Math.floor(Y / 3), r = hash(ci, cj);
+          if (r < 0.13) { const px = (ci + 0.2 + 0.6 * hash(cj, ci + 9)) * 3, py = (cj + 0.2 + 0.6 * hash(ci + 5, cj)) * 3, rr = 0.6 + 0.6 * hash(ci * 3, cj * 5), dq = ((X - px) ** 2 + (Y - py) ** 2) / (rr * rr);
+            if (dq < 1 && e > 0.5) { h += 0.55 * Math.sqrt(1 - dq); HB[q] = h; MT[q] = PEB; continue; } } }
+        m = CAL;
+      }
+    } else if (Y < FENCE0) {
+      h = 2.6; m = CAL;
+    } else if (Y < FENCE1) {
+      /* the cedar back fence, boards on 1.6 px, posts at the lot lines */
+      const bf = (X / 1.6) % 1; h = 6.5 - (bf < 0.12 ? 0.6 : 0); m = CEDAR;
+      const lx = ((X - 14) % LOT + LOT) % LOT; if (lx < 1.4 || lx > LOT - 1.4) h = 7.6;
+    } else {
+      /* the yards, houses and the street */
+      const lx = ((X - 14) % LOT + LOT) % LOT;
+      h = 0.9 + 0.35 * F(X / 9, Y / 9, 2) + 0.18 * vn(X / 1.1, Y / 1.1); m = LAWN;
+      if (Y < STREET0 && (lx < 0.9 || lx > LOT - 0.9) && Y < Y_L + M(30)) { h = 5.0; m = CEDAR; }
+      if (Y > STREET0 && Y < STREET1) { h = 0.4 + 0.1 * vn(X / 1.5, Y / 1.5); m = ROAD; }
+      for (const p of patios) if (inRect(X, Y, p)) { h = 1.4; m = CONC; }
+      for (const p of drives) if (inRect(X, Y, p)) { h = 1.0; m = CONC; }
+      const rf = roofAt(X, Y);
+      if (rf) { h = rf[0]; m = ROOF0 + rf[1];
+        /* shingle courses, stepped parallel to the nearest eave */
+        h -= 0.35 * ((rf[2] / 1.7) % 1); }
+      const th = treeAt(X, Y); if (th > 0 && th + 2 > h) { h = Math.max(h, th + 2); m = TREE; }
+    }
+    /* THE PROPERTY LINE: a raised rounded ridge in flagging pink, the one accent in the frame */
+    const dl = Math.abs(Y - Y_L);
+    if (dl < 9) { h = Math.max(h, 2.6 + 7.4 * Math.sqrt(1 - (dl / 9) ** 2)); m = PINK; }
+    HB[q] = h; MT[q] = m;
+  }
+  const idx = (X, Y) => clamp(Math.floor(Y * 2), 0, GH - 1) * GW + clamp(Math.floor(X * 2), 0, GW - 1);
+
+  /* ---- COLOUR, linear. South Plains red soil, cream lint, pale caliche, copper, Lubbock brick and plum slate roofs. ---- */
+  const L = TXLOOK.lin;
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const sc = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+  const SO1 = L('#b4502e'), SO2 = L('#c96a3a'), SOF = L('#7c2f2a'), LNT = L('#fbf3e6'), STB = L('#6b3b2a');
+  const CA1 = L('#f4ddb0'), CA2 = L('#e9c58c'), CAP = L('#fff4d8');
+  const CO1 = L('#ff9a4e'), CO2 = L('#ffc98a'), PK = L('#ff4fa3');
+  const CED = L('#b49c88'), LA1 = L('#c7a24e'), LA2 = L('#93a447'), TR1 = L('#3f6b3a'), TR2 = L('#6d8f3e');
+  const RF = [L('#a3482f'), L('#5f4c86'), L('#c08a58')], CON = L('#efe4d4'), RD = L('#4d4370');
+  const albedo = (X, Y, m) => {
+    if (m === ROWS) { const f = (X / P) % 1, crest = 0.5 + 0.5 * Math.cos(2 * Math.PI * f);
+      const c = mix(mix(SO1, SO2, 0.5 + 0.5 * F(X / 160, Y / 120, 2)), SOF, 0.32 * (1 - crest));
+      return sc(c, 0.96 + 0.04 * vn(X / 3, Y / 6)); }
+    if (m === COPD) return mix(L('#7a3320'), L('#9a4a2a'), 0.5 + 0.2 * vn(X / 2, Y * 3));
+    if (m === COPH) return mix(L('#ffb066'), L('#ffe0b0'), 0.4 + 0.15 * vn(X / 2, Y * 4));
+    if (m === LINT) return sc(L('#ffeccc'), 0.93 + 0.07 * vn(X * 1.5, Y * 1.5));
+    if (m === STUB) return STB;
+    if (m === TRUCK) return L('#f4f1ec');
+    if (m === GLASS) return L('#2a2f5a');
+    if (m === TARP) return sc(L('#2f63d6'), 0.95 + 0.05 * vn(X / 1.5, Y / 1.5));
+    if (m === SHRUB) return mix(L('#5b6b34'), L('#8a9246'), 0.5 + 0.5 * F(X / 2.5, Y / 2.5, 2));
+    if (m === PEB) return sc(CAP, 0.92 + 0.08 * vn(X * 2, Y * 2));
+    if (m === CAL) { const e = smooth(y300 - 8, y300 + 8, Y), c = sc(mix(CA1, CA2, 0.5 + 0.5 * F(X / 30, Y / 22, 2)), 0.96 + 0.04 * vn(X / 2, Y / 2));
+      return e >= 1 ? c : mix(mix(SO1, SO2, 0.5), c, e); }
+    if (m === DISK) return sc(mix(L('#93402a'), L('#b25834'), 0.5 + 0.5 * F(X / 4, Y / 4, 2)), 0.9 + 0.1 * vn(X / 1.3, Y / 1.3));
+    if (m === LANE) return sc(mix(L('#c9784a'), L('#d98f5c'), 0.5 + 0.5 * F(X / 8, Y / 30, 2)), 0.95 + 0.05 * vn(X / 1.5, Y / 1.5));
+    if (m === RMOD) return sc(L('#ffc928'), 0.94 + 0.06 * vn(X / 1, Y / 3));
+    if (m === COP) return mix(CO1, CO2, 0.45 + 0.15 * vn(X / 2, Y * 4));
+    if (m === PINK) return PK;
+    if (m === CEDAR) return sc(CED, 0.9 + 0.1 * vn(X / 0.8, Y / 4));
+    if (m === LAWN) return sc(mix(LA1, LA2, smooth(-0.2, 0.5, F(X / 22, Y / 22, 2))), 0.9 + 0.1 * vn(X / 1.2, Y / 1.2));
+    if (m >= ROOF0 && m < ROOF0 + 3) return sc(RF[m - ROOF0], 0.9 + 0.1 * vn(X / 1.5, Y / 0.9));
+    if (m === TREE) return mix(TR1, TR2, 0.5 + 0.5 * F(X / 3, Y / 3, 2));
+    if (m === CONC) return sc(CON, 0.95 + 0.05 * vn(X, Y));
+    if (m === ROAD) return sc(RD, 0.95 + 0.05 * vn(X / 1.5, Y / 1.5));
+    return SO1;
+  };
+
+  const CLX = 300, CLY = (hookR.top + dekR.bottom) / 2;
+  TXLOOK.sky2d(cx, { tone: CH.TONE });
+  const RL = TXLOOK.reliefLight();
+  const cut = TXBENCH.relief(cx, { ...RL, x: 0, y: 0, w: 1080, h: 1350, scale: 2,
+    height: (X, Y) => HB[idx(X, Y)], material: (X, Y) => MT[idx(X, Y)], albedo,
+    spec: { [ROWS]: [0.06, 8], [LINT]: [0.1, 10], [CAL]: [0.08, 10], [COP]: [2.2, 36], [PINK]: [0.6, 30], [CEDAR]: [0.06, 8], [LAWN]: [0.04, 6], 8: [0.12, 14], 9: [0.18, 18], 10: [0.1, 12], [TREE]: [0.05, 6], [CONC]: [0.08, 10], [ROAD]: [0.1, 12], [STUB]: [0.04, 6], [PEB]: [0.1, 12], [TRUCK]: [0.5, 30], [GLASS]: [1.4, 60], [TARP]: [0.35, 20], [SHRUB]: [0.04, 6], [DISK]: [0.05, 6], [LANE]: [0.06, 8], [RMOD]: [0.9, 40], [COPH]: [2.8, 30], [COPD]: [0.4, 20] },
+    /* the quiet for the type is a passing cloud's shadow over the middle left of the field, light falloff only */
+    keyMask: (X, Y) => { const cl = smooth(1.0, 0.62, Math.hypot((X - CLX) / 860, (Y - CLY) / 440) + 0.08 * F(X / 90, Y / 90, 3)); return (0.82 + 0.18 * Math.exp(-(((Y - 1030) / 560) ** 2))) * (1 - 0.3 * cl); },
+    ambient: 0.55, diffuse: 1.1, ao: 0.7, aoRadius: 8, shadow: 0.85, softness: 3, castLength: 90, dither: true, visBlur: 1, visSharp: [COP, COPH, COPD, PINK] });
+  if (!cut || cut.w !== 2160) throw new Error("the relief did not cover the frame");
+
+  CH.seat(cx, { sel: ".kick", a: 0.12, fade: 60 });
+  CH.seat(cx, { sel: ".count", a: 0.12, fade: 60 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.42, height: 190 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

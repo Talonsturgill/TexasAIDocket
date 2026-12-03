@@ -1,0 +1,178 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-03, frame 6 of 9, ONE DAY OF WATER. One cube of clear water, its side read from
+     FIG.water_cube_side_m and its volume checked against FIG.water_threshold_m3 (one day at the threshold), stands on a
+     caliche lot at the end of a Lubbock street beside a brick ranch house. The resident stands at its near corner looking
+     up. The late sun comes from behind and right, through the water, so the cube glows, its top face carries a bright
+     rippled line and a caustic web lies in its shadow on the ground toward the lens. A plain pedestal water tower with
+     no name and no star stands far behind. A 28 mm lens from a raised eye (a second storey window), three quarter on the cube's
+     corner and looking a little down, so a sliver of the rippled top face shows. No numeral, no text, no logo in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:146px; width:760px; text-align:left; letter-spacing:0.004em">The fee would start at 100,000 gallons a day</h1>
+<p class="dek" id="dek" style="left:82px; top:1066px; width:720px; font-size:25px; line-height:1.36; text-align:left">It would reach new industrial and manufacturing developments projected to use at least that much city water. The cube is one day of it, drawn to illustrate. The zoning draft would require cooling that avoids continuously drawing city water.</p>
+
+<script>window.FIG = {"water_threshold_gpd": 100000, "water_threshold_m3": 378.54, "water_cube_side_m": 7.23};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-03-fenceline-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "A separate fee, advanced 7 to 0", counter: "06 / 09", src: "c2 c17 c8", fit: { min: 70, max: 92, maxLines: 3 } });
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+  /* ---- HONEST: the cube's side is read from FIG and its volume is one day at the threshold ---- */
+  const FIG = window.FIG, SIDE = FIG.water_cube_side_m;
+  if (!(SIDE > 0)) throw new Error('FIG.water_cube_side_m is not a length: ' + SIDE);
+  const VOL = SIDE * SIDE * SIDE;
+  if (Math.abs(VOL - FIG.water_threshold_m3) > 0.01 * FIG.water_threshold_m3) throw new Error('the cube holds ' + VOL.toFixed(2) + ' m3, the threshold is ' + FIG.water_threshold_m3);
+  const GAL_M3 = 0.003785411784;   /* one US gallon in cubic metres, by definition */
+  if (Math.abs(FIG.water_threshold_m3 / GAL_M3 - FIG.water_threshold_gpd) > 0.001 * FIG.water_threshold_gpd) throw new Error('the threshold in m3 is not the threshold in gallons');
+
+  /* ---- THE LENS: 28 mm on a 36 mm tall portrait frame, from 9.5 m up, tilted down so the horizon sits under the headline ---- */
+  const PX = 28 / 36 * CH.H, HZ = 470, FOV = 2 * Math.atan(CH.H / 2 / PX) * 180 / Math.PI, EYE = 9.5, PITCH = Math.atan((HZ - CH.H / 2) / PX);
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.1, far: 5000, fog: 0.0012 });
+
+  /* local ground frame: the lens at the origin, v forward, u to the right. The sun stands behind and to the right */
+  const fb = CH.bearing(TXT, 14), F = V(fb[0], 0, fb[1]).normalize(), RT = V(-F.z, 0, F.x);
+  const P = (u, v, y) => V(0, y || 0, 0).addScaledVector(RT, u).addScaledVector(F, v);
+  const HEAD = Math.atan2(F.x, F.z);                    /* the rotation that turns a kit model's +z away from the lens */
+  const FROM = [0, EYE, 0];
+  TXT.frame(R, { fov: FOV, from: FROM, look: [F.x * 50, EYE + 50 * Math.tan(PITCH), F.z * 50] });
+
+  /* ---- THE WORLD: a clear South Plains late afternoon over caliche ---- */
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2people, { clouds: 0.22, zenith: 0x1c3494 }));
+  TXT.ground(R, { surface: 'caliche', size: 1800, tile: 7, seed: 1203, color: 0xf4d6a2 });
+
+  /* ---- THE WATER ---- */
+  const water = new THREE.MeshPhysicalMaterial({ name: 'water-clear', color: 0xffffff, vertexColors: true, metalness: 0, roughness: 0.02, transmission: 1, ior: 1.33, thickness: SIDE * 0.85,
+    attenuationColor: 0x3cbcc8, attenuationDistance: 11, specularIntensity: 1, envMapIntensity: 1.25 });
+  water.userData.txSurface = false;
+  const CUBE_U = 2.0, CUBE_V = 22.6, CUBE_ROT = HEAD + 38 * Math.PI / 180;
+  const cubeG = new THREE.Group();
+  /* the cube's own geometry: a finely divided box rounded to a 16 cm radius, its top a living surface with a ripple
+     that shows along the top edge, its normals written analytically so no seam shows in the reflections */
+  const RAD = Math.min(0.16, SIDE / 20), HS = SIDE / 2, IN = HS - RAD, AMP = 0.05;
+  const geoC = new THREE.BoxGeometry(SIDE, SIDE, SIDE, 96, 96, 96);
+  { const pos = geoC.attributes.position, nor = geoC.attributes.normal, p = V(0, 0, 0), q = V(0, 0, 0), n = V(0, 0, 0);
+    const wave = (x, z) => AMP * (0.55 * Math.sin(x * 1.9 + z * 0.9) + 0.3 * Math.sin(z * 3.1 - x * 1.3 + 1.1) + 0.15 * Math.sin(x * 5.3 + z * 4.1));
+    const dwx = (x, z) => AMP * (0.55 * 1.9 * Math.cos(x * 1.9 + z * 0.9) - 0.3 * 1.3 * Math.cos(z * 3.1 - x * 1.3 + 1.1) + 0.15 * 5.3 * Math.cos(x * 5.3 + z * 4.1));
+    const dwz = (x, z) => AMP * (0.55 * 0.9 * Math.cos(x * 1.9 + z * 0.9) + 0.3 * 3.1 * Math.cos(z * 3.1 - x * 1.3 + 1.1) + 0.15 * 4.1 * Math.cos(x * 5.3 + z * 4.1));
+    for (let i = 0; i < pos.count; i++) {
+      p.set(pos.getX(i), pos.getY(i), pos.getZ(i));
+      q.set(Math.max(-IN, Math.min(IN, p.x)), Math.max(-IN, Math.min(IN, p.y)), Math.max(-IN, Math.min(IN, p.z)));
+      n.copy(p).sub(q); if (n.lengthSq() < 1e-12) n.set(0, 1, 0); n.normalize();
+      p.copy(q).addScaledVector(n, RAD);
+      /* the ripple rides on the top: full on the flat top, easing out round the top edge */
+      const k = Math.max(0, n.y), w = wave(p.x, p.z);
+      p.y += w * k;
+      /* the walls are water, never ground glass: a slow wobble in their normals bends what stands behind them */
+      if (k < 0.5) { n.x += 0.07 * Math.sin(0.9 * p.y + 0.8 * (p.x + p.z)); n.z += 0.07 * Math.sin(1.1 * p.y - 0.7 * (p.x - p.z) + 1.3); n.y += 0.05 * Math.sin(1.3 * (p.x - p.z) + 0.6 * p.y); n.normalize(); }
+      if (k > 0) { const nn = V(-dwx(p.x, p.z) * k, 1, -dwz(p.x, p.z) * k).normalize(); n.lerp(nn, k).normalize(); }
+      pos.setXYZ(i, p.x, p.y, p.z); nor.setXYZ(i, n.x, n.y, n.z);
+    }
+    pos.needsUpdate = true; nor.needsUpdate = true; }
+  const cube = new THREE.Mesh(geoC, water);
+  cube.position.y = SIDE / 2; cube.castShadow = true; cube.receiveShadow = false; cube.userData.txBevel = false; cubeG.add(cube);
+  /* air in the water: a few rising strings of small bubbles, so it reads as liquid rather than glass */
+  { const bm = new THREE.MeshPhysicalMaterial({ name: 'air-bubble', color: 0xf4fbff, metalness: 0.0, roughness: 0.05, clearcoat: 1, emissive: 0xbfe8f2, emissiveIntensity: 0.35 });
+    bm.userData.txSurface = false; const rb = CH.rng(CH.SEED + 6), geo = new THREE.SphereGeometry(1, 12, 8);
+    for (let s = 0; s < 7; s++) { const bx = (rb() - 0.5) * SIDE * 0.7, bz = (rb() - 0.5) * SIDE * 0.7;
+      for (let k = 0; k < 14; k++) { const y = 0.3 + Math.pow(rb(), 0.8) * (SIDE - 0.6), r = 0.015 + rb() * 0.04;
+        const b = new THREE.Mesh(geo, bm); b.scale.setScalar(r); b.position.set(bx + (rb() - 0.5) * 0.25, y, bz + (rb() - 0.5) * 0.25); b.userData.txBevel = false; cubeG.add(b); } } }
+  cubeG.position.copy(P(CUBE_U, CUBE_V)); cubeG.rotation.y = CUBE_ROT; R.scene.add(cubeG);
+  /* the glint: the low sun drawn as a bright line along the two top edges that meet at the near corner and down
+     that corner, brightest where they meet and fading away from it */
+  { cubeG.updateMatrixWorld(true); const camL = cubeG.worldToLocal(V(0, EYE, 0)), sx = Math.sign(camL.x), sz = Math.sign(camL.z);
+    /* the body deepens to teal toward the far faces and the base: the light has crossed more water there */
+    { const pos = geoC.attributes.position, col = new Float32Array(pos.count * 3), cn = new THREE.Color(0xeefcff), cf = new THREE.Color(0x1f9fae), c = new THREE.Color();
+      for (let i = 0; i < pos.count; i++) { const near = (pos.getX(i) * sx + pos.getZ(i) * sz) / (2 * HS) + 0.5, base = 1 - (pos.getY(i) + HS) / SIDE;
+        const t = Math.max(0, Math.min(1, 0.5 * base + 0.6 * (1 - near))); c.copy(cn).lerp(cf, Math.pow(t, 0.85)); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
+      geoC.setAttribute('color', new THREE.BufferAttribute(col, 3)); }
+    const E = IN + RAD * 0.71, YT = SIDE - RAD * 0.29 + 0.01;
+    const piece = (a, b, r, op) => { const gm = new THREE.MeshBasicMaterial({ name: 'water-glint', color: 0xf2fcff, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false });
+      gm.userData.txSurface = false; const m = TXT.tube([a, b], r, gm); m.userData.txBevel = false; m.castShadow = false; m.receiveShadow = false; cubeG.add(m); };
+    const runs = [[[sx * E, YT, sz * E], [-sx * E, YT, sz * E]], [[sx * E, YT, sz * E], [sx * E, YT, -sz * E]], [[sx * E, SIDE - 0.2, sz * E], [sx * E, 0.15, sz * E]]];
+    runs.forEach(([a, b], ri) => { const N = 6; for (let k = 0; k < N; k++) { const t0 = k / N, t1 = (k + 1) / N, lerp = (t) => a.map((v, i) => v + (b[i] - v) * t);
+      const op = (ri === 2 ? 0.32 : 0.95) * Math.pow(1 - t0, 1.6); piece(lerp(t0), lerp(t1), ri === 2 ? 0.022 : 0.04, op); } }); }
+  /* CHECK the cube as built: its side is the figure's to the millimetre and it holds the threshold within 1 percent */
+  { cube.geometry.computeBoundingBox(); const b = cube.geometry.boundingBox, sx = b.max.x - b.min.x, sz = b.max.z - b.min.z, sy = SIDE;
+    if (Math.abs((b.max.y - b.min.y) - SIDE) > 2.2 * AMP) throw new Error('the cube stands ' + (b.max.y - b.min.y).toFixed(3) + ' m tall');
+    if (Math.abs(sx - SIDE) > 0.001 || Math.abs(sz - SIDE) > 0.001) throw new Error('the cube is drawn ' + sx.toFixed(3) + ' by ' + sz.toFixed(3) + ' m, the figure says ' + SIDE);
+    if (Math.abs(sx * sy * sz - FIG.water_threshold_m3) > 0.01 * FIG.water_threshold_m3) throw new Error('the drawn cube holds ' + (sx * sy * sz).toFixed(2) + ' m3'); }
+
+  /* ---- THE HOUSE: a brick ranch beside the lot, its right end behind the cube ---- */
+  const house = K.make('ranch_house', { material: 'brick', color: 0xa4523a, roof: 0x4a4458, trim: 0xf3eee4, garage: 'right', chimney: true, gable: true, seed: 12 });
+  house.position.copy(P(-9.5, 34)); house.rotation.y = HEAD + Math.PI + 0.18; R.scene.add(house); TXT.contact(R, house, { opacity: 0.7 });
+  /* ---- THE RESIDENT at the cube's near corner, from behind, looking up ---- */
+  const who = K.make('person', { seed: 7, role: 'resident', pose: 'look_up', hat: 'none', shirt: 0x6a2f6e, trousers: 0x2c2f4a });
+  who.position.copy(P(-3.3, 19.6)); who.rotation.y = HEAD + 0.45;
+  who.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); R.scene.add(who); TXT.contact(R, who, { opacity: 0.9 });
+  /* ---- THE WATER TOWER, far off, no name and no star ---- */
+  const tower = K.make('water_tower', { style: 'pedestal', name: '', star: false, color: 0xb8cce8, antennas: false });
+  tower.position.copy(P(120, 430)); tower.rotation.y = HEAD + Math.PI; R.scene.add(tower);
+  /* mesquite and a far tree line */
+  [[-27, 22, 5.5], [10, 42, 6.5], [-40, 70, 7], [28, 80, 6], [60, 140, 8], [-90, 160, 7]].forEach(([u, v, h], i) => {
+    const t = K.make('mesquite', { height: h, spread: h * 1.4, seed: 30 + i }); t.position.copy(P(u, v)); t.rotation.y = i * 1.3; R.scene.add(t); TXT.contact(R, t, { opacity: 0.6 }); });
+
+
+  { const C0 = P(CUBE_U, CUBE_V), hx = SIDE * 0.75, av = [[C0.x - hx, C0.z - hx, C0.x + hx, C0.z + hx], [-2.5, -2.5, 2.5, 2.5]];
+    TXT.scatter(R, { kind: 'rock', count: 5200, area: [-60, -60, 60, 60], seed: 61, scale: [0.02, 0.07], colors: [0xf2d2ac, 0xe0b58a, 0xfbe6c8, 0xc99a74], avoid: av });
+    TXT.scatter(R, { kind: 'scrub', count: 420, area: [-120, -120, 120, 120], seed: 62, scale: [0.2, 0.5], colors: [0x9a9a52, 0xb8a466, 0x7e8a48], avoid: [av[0], [-12, -12, 12, 12]] }); }
+
+  /* ---- THE KEY: the deck's late sun, behind the cube and right, so it shines through the water toward the lens ---- */
+  const C = P(CUBE_U, CUBE_V);
+  { const spec = CH.rigSpec(W, 70, 4096); TXT.deckRig(R, spec, Object.assign(CH.rigOpts([C.x, 0, C.z], { distance: 120, shadowFar: 300, normalBias: 0.03 }), { light: { az: -60, el: 16 } })); }
+
+  /* ---- THE CAUSTIC POOL: the light the water gathers, a bright web in the cube's shadow on the lens side ---- */
+  { const sd = TXT.sunDir(), sh = V(-sd.x, 0, -sd.z).normalize(), L = SIDE / Math.tan(16 * Math.PI / 180);
+    /* caustic filaments: where a sum of crossing ripples passes through zero the refracted light bunches into a
+       bright thread. Strongest just off the cube's foot, thinning toward the lens */
+    const tex = CH.canvasTex(THREE, 512, 1024, (g, w, h) => { const img = g.createImageData(w, h), d = img.data, r = CH.rng(909);
+      const waves = []; for (let i = 0; i < 5; i++) { const a = r() * Math.PI, f = 0.075 + r() * 0.05; waves.push([Math.cos(a) * f, Math.sin(a) * f * 0.55, r() * 6.28]); }
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        let v = 0, u = 0; for (const [fx, fy, ph] of waves) { v += Math.sin(x * fx + y * fy + ph); u += Math.sin(x * fy * 1.7 - y * fx * 0.9 + ph * 2); }
+        const line = Math.exp(-Math.abs(v + 0.35 * u) * 5.5), along = 1 - y / h, mask = (0.08 + 0.92 * Math.pow(along, 2.8)) * Math.pow(Math.sin(Math.PI * x / w), 0.7) * Math.min(1, (1 - along) * 12 + 0.2);
+        const a = Math.min(1, line * mask * 1.2), k = (y * w + x) * 4; d[k] = d[k + 1] = d[k + 2] = Math.round(255 * a); d[k + 3] = 255; }
+      g.putImageData(img, 0, 0);
+      const c2 = document.createElement('canvas'); c2.width = w; c2.height = h; const g2 = c2.getContext('2d'); g2.filter = 'blur(4px)'; g2.drawImage(g.canvas, 0, 0);
+      g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.8; g.drawImage(c2, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; });
+    const cm = new THREE.MeshBasicMaterial({ name: 'caustic-light', map: tex, color: 0xc4f8ff, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6 });
+    cm.userData.txSurface = false;
+    const pool = new THREE.Mesh(new THREE.PlaneGeometry(SIDE * 0.9, L * 0.85), cm); pool.userData.txBevel = false;
+    pool.rotation.x = -Math.PI / 2; const pg = new THREE.Group(); pg.add(pool); pg.rotation.y = Math.atan2(sh.x, sh.z);
+    pg.position.set(C.x + sh.x * (SIDE * 0.4 + L * 0.42), 0.03, C.z + sh.z * (SIDE * 0.4 + L * 0.42)); R.scene.add(pg); }
+  TXT.contact(R, cubeG, { opacity: 0.6 });
+  TXT.weather(R, { grime: 0.3, height: 1.0, skip: ['water-clear', 'air-bubble', 'caustic-light', 'water-glint'] });
+
+  /* the cube stands where it was composed: under the headline, clear of the dek */
+  { const top = CH.project(THREE, R, [C.x, SIDE, C.z]), r = CH.rectOf(THREE, R, cube, 0); console.log('cube rect ' + r.map((v) => v.toFixed(0)).join(',') + ' top ' + top.map((v) => v.toFixed(0)).join(','));
+    document.body.dataset.cube = r.map((v) => v.toFixed(0)).join(','); }
+
+  const cx = CH.develop(await TXT.snapshot(R, {}), gl);
+  CH.seat(cx, { sel: '.kick', a: 0.3, fade: 130 });
+  CH.seat(cx, { sel: '.count', a: 0.6, fade: 220 });
+  CH.seat(cx, { sel: '.hook', a: 0.68, fade: 190 });
+  CH.seat(cx, { sel: '.dek', a: 0.52, fade: 150 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.4, height: 200 });
+  CH.seat(cx, { sel: '.src, .tx-site', a: 0.45, fade: 60 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

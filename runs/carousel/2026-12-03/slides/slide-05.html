@@ -1,0 +1,357 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-03, frame 5 of 9, THE QUIET. A low macro from the field side of the line, 36 cm off the soil.
+     A short slim tripod stands a sound level meter straight over the pink capped property pin, a steel plumb bob hanging
+     from the tripod hub to a finger's width above the cap, so "measured at the property line" is a point you can see.
+     The field's red soil and cotton stubble stop at the pin and the yard's dormant grass begins. Behind, thrown soft by a
+     real depth of field pass (a circle of confusion rendered per pixel from the scene's own depths), the resident's
+     brick ranch house with one lit kitchen window and the resident small on the back step, from behind. The headline
+     takes the quiet periwinkle sky to the right of the meter. No numeral, no text, no logo, no legible display in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:520px; top:150px; width:480px; text-align:left; letter-spacing:0.002em">57 decibels, measured at the property line</h1>
+<p class="dek" data-follow="22" style="left:522px; width:478px; font-size:26px; line-height:1.38; text-align:left">The draft would cap noise from a large data center at that line. Resident Elise Brown told the council the noise is a quality of life issue.</p>
+
+<script>window.FIG = {"noise_db": 57};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-03-fenceline-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The property line", counter: "05 / 09", src: "c5 c15", fit: { min: 66, max: 84, maxLines: 3 } });
+
+  /* ---- HONEST: the one figure on this frame is the headline's, read from FIG; the art draws no count and no length ---- */
+  const FIG = window.FIG;
+  if (typeof FIG.noise_db !== 'number' || !(FIG.noise_db > 0)) throw new Error('FIG.noise_db is not a level: ' + FIG.noise_db);
+  {
+    const nums = (document.getElementById('hook').textContent + ' ' + document.querySelector('.dek').textContent).match(/\d[\d,.]*/g) || [];
+    if (nums.length !== 1 || +nums[0] !== FIG.noise_db) throw new Error('the copy prints ' + JSON.stringify(nums) + ', FIG.noise_db is ' + FIG.noise_db);
+  }
+
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const rnd = CH.rng(CH.SEED + 5);
+  const HERO = [];                                   /* every mesh in focus at the line: the meter, tripod, plumb and pin */
+  const hero = (o) => { o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; HERO.push(m); } }); return o; };
+  const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+  const strut = (p0, p1, r0, r1, mat, seg) => {
+    const d = p1.clone().sub(p0), L = d.length();
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, L, seg || 16), mat);
+    m.position.copy(p0).add(p1).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); return m;
+  };
+
+  /* ---- THE HEIGHTS, metres. A short tabletop tripod: hub, centre column, ball head, then the meter ---- */
+  const HUB = 0.26, COL = 0.34, HEAD = 0.37, BODY_L = 0.26, TILT = 0.2, FOOT_R = 0.3;
+  const PROUD = 0.03;                                /* the pin stands 3 cm out of the soil */
+  const CAP_TOP = PROUD + 0.024;
+
+  const R = CH.stage(TXT, gl, W, { fov: 62, near: 0.02, far: 900, fog: 0.0035, exposure: 1.0 });
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2people, { clouds: 0.2, horizonGlow: 1.0 }));
+
+  /* ---- THE LINE'S BEARING: from the pin away from the lens, passing just right of the lit house. Everything on the ground
+     is laid out in the line's own frame (local -z runs along the line, local -x is the yard, local +x the field) ---- */
+  const LINE_TO = [13.6, -62];
+  const LD = Math.hypot(LINE_TO[0], LINE_TO[1]), LDX = LINE_TO[0] / LD, LDZ = LINE_TO[1] / LD;
+  const PHI = -Math.asin(LDX);                     /* a group turned by PHI carries local (0,0,-1) onto the line */
+  const lineFrame = (o) => { o.rotation.y = PHI; return o; };
+
+  /* ---- THE GROUND: the field's red brown soil on the near side, the yard's dormant grass beyond the line ---- */
+  TXT.ground(R, { surface: 'dirt', color: 0x93512f, size: 400, tile: 1.6, seed: 20261205 });
+  {
+    const lawnTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+      g.fillStyle = '#a39a58'; g.fillRect(0, 0, w, h);
+      const r2 = CH.rng(441);
+      for (let i = 0; i < 26000; i++) { const x = r2() * w, y = r2() * h, l = 3 + r2() * 9, a = r2() * Math.PI;
+        const t = ['150,140,78', '196,172,110', '118,112,60', '214,190,138', '96,98,52'][Math.floor(r2() * 5)];
+        g.strokeStyle = 'rgba(' + t + ',0.55)'; g.lineWidth = 1 + r2(); g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+    }, [30, 60]);
+    const lawnM = new THREE.MeshStandardMaterial({ map: lawnTex, roughness: 0.97, name: 'lawn-dormant-grass' });
+    const lawn = new THREE.Mesh(new THREE.PlaneGeometry(60, 120), lawnM); lawn.rotation.x = -Math.PI / 2; lawn.position.set(-30 - 0.05, 0.004, -60 + 0.6);
+    lawn.receiveShadow = true;
+    const lg = lineFrame(new THREE.Group()); lg.add(lawn); R.scene.add(lg);
+  }
+  /* dormant grass on the yard side, laid out in the line's frame and turned onto it */
+  lineFrame(TXT.scatter(R, { kind: 'grass', count: 8000, area: [-2.4, -4, -0.07, 0.5], scale: [0.08, 0.2], seed: 20261251, colors: [0xc9a868, 0xa89650, 0xd8bc80, 0x8c8a46, 0xe0c890, 0x9aa05a], clumping: 0.15, nearRadius: 0.8 }));
+  lineFrame(TXT.scatter(R, { kind: 'grass', count: 9000, area: [-14, -30, -0.1, -3.9], scale: [0.14, 0.3], seed: 20261254, colors: [0xc9a868, 0xa89650, 0xd8bc80, 0x8c8a46, 0x9aa05a], clumping: 0.3, nearRadius: 4 }));
+  /* the field side: gritty caliche and red clods, many small and varied, a few larger */
+  const CAL = [0xa88a6c, 0x9a7656, 0xb09070, 0x8e6448, 0xa8623e, 0x8a4a2c, 0xc07a50, 0x9c5636, 0xb4805c, 0x7e4428];
+  lineFrame(TXT.scatter(R, { kind: 'rock', count: 2600, area: [0.02, -1.2, 1.6, 0.9], scale: [0.0015, 0.0065], seed: 20261252, colors: CAL, clumping: 0.05, nearRadius: 1 }));
+  lineFrame(TXT.scatter(R, { kind: 'rock', count: 380, area: [0.04, -1.2, 1.6, 0.9], scale: [0.006, 0.016], seed: 20261253, colors: [0xa46040, 0xb8724a, 0x7e4428, 0xc9b38c, 0x8a4a2c], clumping: 0.2, nearRadius: 1 }));
+  lineFrame(TXT.scatter(R, { kind: 'rock', count: 900, area: [-0.12, -0.25, 0.25, 0.3], scale: [0.001, 0.004], seed: 20261256, colors: CAL, clumping: 0.0, nearRadius: 1 }));
+
+  /* ---- COTTON STUBBLE: defoliated stalks in rows on the field side of the line, in the soft mid ground ---- */
+  {
+    const stalkM = new THREE.MeshStandardMaterial({ color: 0x6b5446, roughness: 0.85, name: 'cotton-stalk-wood' });
+    const lint = CH.lintMat(K);
+    const g = lineFrame(new THREE.Group());
+    const r2 = CH.rng(909);
+    for (const rx of [0.75, 1.25, 1.75, 2.25, 2.75]) {
+      for (let z = -1.8 - rx; z > -30; z -= 0.3 + r2() * 0.3) {
+        const x = rx + (r2() - 0.5) * 0.1, h = 0.2 + r2() * 0.25, lean = (r2() - 0.5) * 0.3;
+        const top = V(x + lean * h, h, z + (r2() - 0.5) * 0.05);
+        g.add(strut(V(x, 0, z), top, 0.007, 0.0035, stalkM, 5));
+        for (let b = 0; b < 2; b++) { const t = 0.4 + r2() * 0.5, p = V(x, 0, z).lerp(top, t), a = r2() * Math.PI * 2, l = 0.05 + r2() * 0.06;
+          g.add(strut(p, p.clone().add(V(Math.cos(a) * l, l * 0.7, Math.sin(a) * l)), 0.003, 0.002, stalkM, 4)); }
+        if (r2() < 0.3) { const tuft = new THREE.Mesh(new THREE.IcosahedronGeometry(0.02 + r2() * 0.012, 1), lint); tuft.scale.set(1.2, 0.8, 1); tuft.position.copy(top); g.add(tuft); }
+      }
+    }
+    shadowAll(g); R.scene.add(g);
+  }
+
+  /* ---- THE PINS: ribbed rebar driven into the soil, a domed pink plastic cap, a little soil collar where it went in ---- */
+  const rebarM = new THREE.MeshStandardMaterial({ color: 0x6b4434, metalness: 0.7, roughness: 0.75, name: 'rebar-rusted-steel' });
+  const capM = CH.lineMat(K);
+  const collarM = new THREE.MeshStandardMaterial({ color: 0x8e4c2c, roughness: 0.96, name: 'soil-collar-dirt' });
+  const capFar = capM.clone(); capFar.name = 'fl-flag-pink-far'; capFar.side = THREE.DoubleSide; capFar.emissiveIntensity = 0.35;
+  const makePin = (cm) => {
+    const pin = new THREE.Group();
+    const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, PROUD + 0.05, 14), rebarM); bar.position.y = (PROUD - 0.05) / 2; pin.add(bar);
+    for (let k = 0; k < 3; k++) { const rib = new THREE.Mesh(new THREE.TorusGeometry(0.0085, 0.0012, 6, 18), rebarM); rib.rotation.x = Math.PI / 2 + 0.25; rib.position.y = 0.004 + k * 0.007; pin.add(rib); }
+    const prof = [[0, 0], [0.021, 0], [0.0255, 0.003], [0.0262, 0.012], [0.025, 0.017], [0.02, 0.0215], [0.011, 0.0238], [0, 0.024]];
+    const cap = TXT.lathe(prof, cm, { segments: 48 }); cap.position.y = PROUD; pin.add(cap);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.0145, 0.0011, 8, 40), cm); ring.rotation.x = Math.PI / 2; ring.position.y = PROUD + 0.0228; pin.add(ring);
+    const collar = TXT.lathe([[0.009, 0.012], [0.03, 0.006], [0.06, 0.0015], [0.085, 0]], collarM, { segments: 40 }); pin.add(collar);
+    return pin;
+  };
+  const pin1 = makePin(capM); hero(pin1); R.scene.add(pin1);
+  /* the next pin down the line, soft in the mid ground, with a lath and pink flagging so it reads at distance */
+  const S2 = 6.5, P2 = [LDX * S2, 0, LDZ * S2];
+  {
+    const pin2 = makePin(capFar); pin2.position.set(P2[0], 0, P2[2]); shadowAll(pin2); R.scene.add(pin2);
+    const lathM = new THREE.MeshStandardMaterial({ color: 0xd9b88a, roughness: 0.8, name: 'pine-lath-wood' });
+    const lath = TXT.roundedBox(0.04, 1.0, 0.01, 0.003, lathM); lath.position.set(P2[0] + 0.12, 0.5, P2[2]); lath.rotation.z = 0.05; lath.castShadow = true; R.scene.add(lath);
+    const flagG = new THREE.Group();
+    for (let k = 0; k < 2; k++) { const fl = new THREE.Mesh(new THREE.PlaneGeometry(0.03, 0.34), capFar); fl.position.set(0.02 + k * 0.025, -0.15, 0.006); fl.rotation.z = 0.35 + k * 0.25; fl.rotation.y = 0.4 * k; flagG.add(fl); }
+    const knot = TXT.roundedBox(0.05, 0.03, 0.02, 0.006, capFar); flagG.add(knot);
+    flagG.position.set(P2[0] + 0.12, 0.97, P2[2]); flagG.traverse((m) => { if (m.isMesh) { m.material = capFar; m.castShadow = true; } }); R.scene.add(flagG);
+  }
+  /* the survey string, taut and low from cap to cap: the line itself */
+  {
+    const a = V(0, CAP_TOP - 0.004, 0), b = V(P2[0], CAP_TOP - 0.004, P2[2]);
+    const str = strut(a, b, 0.003, 0.003, capFar, 8); str.castShadow = true; str.receiveShadow = true; R.scene.add(str);
+    /* honest geometry: the string runs straight from the first pin to the second */
+    if (Math.abs(a.distanceTo(b) - S2) > 1e-6) throw new Error('the string is not pin to pin');
+  }
+
+  /* ---- THE TRIPOD: three two-section aluminium legs with flip locks and rubber feet, a cast hub, a centre column, a ball head ---- */
+  const legM = new THREE.MeshPhysicalMaterial({ color: 0x3a3848, metalness: 0.85, roughness: 0.34, clearcoat: 0.3, name: 'anodised-aluminium-leg' });
+  legM.userData.txSurface = 'metal';
+  const legLowM = new THREE.MeshPhysicalMaterial({ color: 0xb9c0ca, metalness: 0.95, roughness: 0.28, name: 'brushed-aluminium-leg' });
+  legLowM.userData.txSurface = 'metal';
+  const rubberM = new THREE.MeshStandardMaterial({ color: 0x24222c, roughness: 0.82, name: 'rubber-foot' });
+  const castM = new THREE.MeshPhysicalMaterial({ color: 0x2e2c38, metalness: 0.6, roughness: 0.45, name: 'cast-metal-hub' });
+  {
+    const tp = new THREE.Group();
+    const hubY = HUB;
+    const hub = TXT.roundedBox(0.07, 0.03, 0.07, 0.012, castM); hub.position.y = hubY; tp.add(hub);
+    const legAz = [Math.PI / 3, Math.PI, -Math.PI / 3];          /* front right, back, front left: no leg points at the lens */
+    legAz.forEach((a) => {
+      const top = V(Math.sin(a) * 0.032, hubY - 0.004, Math.cos(a) * 0.032), foot = V(Math.sin(a) * FOOT_R, 0.018, Math.cos(a) * FOOT_R);
+      const mid = top.clone().lerp(foot, 0.52);
+      tp.add(strut(top, mid, 0.0085, 0.0085, legM));
+      tp.add(strut(mid.clone().lerp(top, 0.05), foot, 0.0066, 0.0066, legLowM));
+      /* the flip lock at the section joint, and a hinge lug at the hub */
+      const lock = TXT.roundedBox(0.022, 0.03, 0.018, 0.005, rubberM); lock.position.copy(mid); lock.quaternion.setFromUnitVectors(V(0, 1, 0), foot.clone().sub(top).normalize()); tp.add(lock);
+      const lug = TXT.roundedBox(0.02, 0.02, 0.022, 0.005, castM); lug.position.copy(top).add(V(Math.sin(a) * 0.004, 0, Math.cos(a) * 0.004)); lug.rotation.y = a; tp.add(lug);
+      const ft = new THREE.Mesh(new THREE.SphereGeometry(0.012, 18, 12), rubberM); ft.scale.set(1, 0.8, 1); ft.position.set(foot.x, 0.009, foot.z); tp.add(ft);
+    });
+    tp.add(strut(V(0, hubY, 0), V(0, COL, 0), 0.009, 0.009, legLowM));
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.017, 28, 20), castM); ball.position.y = COL + 0.012; tp.add(ball);
+    const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.015, 0.016, 24), castM); cup.position.y = COL + 0.002; tp.add(cup);
+    const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.014, 16), rubberM); knob.rotation.z = Math.PI / 2; knob.position.set(0.024, COL + 0.004, 0); tp.add(knob);
+    const plate = TXT.roundedBox(0.04, 0.008, 0.04, 0.003, castM); plate.position.y = HEAD - 0.004; tp.add(plate);
+    /* the plumb cord from the hub's hook and a turned steel bob, its point a finger's width over the cap */
+    const cordM = new THREE.MeshStandardMaterial({ color: 0xf0ead8, roughness: 0.9, name: 'cotton-cord' });
+    const BOB_L = 0.055, bobTip = CAP_TOP + 0.012;
+    tp.add(strut(V(0, hubY - 0.016, 0), V(0, bobTip + BOB_L, 0), 0.0009, 0.0009, cordM, 6));
+    const bobProf = [[0, 0], [0.004, 0.006], [0.011, 0.024], [0.0125, 0.034], [0.0125, 0.044], [0.009, 0.05], [0.004, 0.052], [0.0035, BOB_L], [0, BOB_L]];
+    const bob = TXT.lathe(bobProf, CH.steelMat(K), { segments: 40 }); bob.position.y = bobTip; tp.add(bob);
+    hero(tp); R.scene.add(tp);
+  }
+
+  /* ---- THE METER: a dark polymer body, a recessed blank display, four buttons, a tapered nose and a plum foam windscreen ---- */
+  let wsCenter;
+  {
+    const m = new THREE.Group();
+    /* a satin clearcoated shell, so the low sun lays a soft specular down its edge */
+    const bodyM = new THREE.MeshPhysicalMaterial({ color: 0x1e1a28, metalness: 0.05, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.22, name: 'satin-plastic-housing' });
+    bodyM.userData.txSurface = 'plastic';
+    const body = TXT.roundedBox(0.076, BODY_L, 0.042, 0.016, bodyM); body.position.y = BODY_L / 2; m.add(body);
+    /* the chamfered front face: an inset panel a shade lighter, its edge catching the light */
+    const faceM = new THREE.MeshPhysicalMaterial({ color: 0x2a2438, metalness: 0.1, roughness: 0.34, clearcoat: 0.8, clearcoatRoughness: 0.15, name: 'satin-plastic-faceplate' });
+    const face = TXT.roundedBox(0.064, BODY_L - 0.03, 0.006, 0.0045, faceM); face.position.set(0, BODY_L / 2 + 0.01, 0.0195); m.add(face);
+    /* the parting line round the sides, a lighter grey seam */
+    const seamM = new THREE.MeshStandardMaterial({ color: 0x8a8698, metalness: 0.6, roughness: 0.35, name: 'brushed-metal-seam' });
+    const seam = TXT.roundedBox(0.0782, BODY_L - 0.02, 0.004, 0.0018, seamM); seam.position.set(0, BODY_L / 2, -0.004); m.add(seam);
+    /* a grip band in a knurled rubber on the lower half */
+    const knurl = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+      g.fillStyle = '#808080'; g.fillRect(0, 0, w, h); g.strokeStyle = '#1a1a1a'; g.lineWidth = 5;
+      for (let k = -h; k < w + h; k += 22) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k + h, h); g.stroke(); g.beginPath(); g.moveTo(k, h); g.lineTo(k + h, 0); g.stroke(); }
+    }, [3, 4]);
+    knurl.colorSpace = THREE.NoColorSpace;
+    const gripM = new THREE.MeshPhysicalMaterial({ color: 0x26222e, roughness: 0.78, bumpMap: knurl, bumpScale: 3, sheen: 0.3, sheenColor: new THREE.Color(0x8a70b0), name: 'rubber-grip-knurled' });
+    gripM.userData.txSurface = false;
+    const grip = TXT.roundedBox(0.0795, 0.1, 0.0455, 0.015, gripM); grip.position.y = 0.06; m.add(grip);
+    /* the display: dark glass, recessed, blank. It shows no digit at all */
+    const bezel = TXT.roundedBox(0.058, 0.064, 0.004, 0.006, new THREE.MeshStandardMaterial({ color: 0x18161f, roughness: 0.5, name: 'plastic-bezel' })); bezel.position.set(0, 0.185, 0.0215); m.add(bezel);
+    const glassM = new THREE.MeshPhysicalMaterial({ color: 0x1b2433, metalness: 0.1, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.04, name: 'display-glass' });
+    glassM.userData.txSurface = false;
+    const glass = TXT.roundedBox(0.048, 0.052, 0.002, 0.004, glassM); glass.position.set(0, 0.185, 0.0236); m.add(glass);
+    const btnM = new THREE.MeshStandardMaterial({ color: 0x4b4658, roughness: 0.6, name: 'rubber-button' });
+    [[-0.018, 0.135], [0.018, 0.135], [-0.018, 0.115], [0.018, 0.115]].forEach((p) => { const b = TXT.roundedBox(0.016, 0.009, 0.005, 0.0035, btnM); b.position.set(p[0], p[1], 0.022); m.add(b); });
+    const pwr = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.004, 20), btnM); pwr.rotation.x = Math.PI / 2; pwr.position.set(0, 0.098, 0.022); m.add(pwr);
+    /* the nose: a tapered turned collar up to the capsule */
+    const nose = TXT.lathe([[0, 0], [0.026, 0], [0.026, 0.006], [0.017, 0.03], [0.0075, 0.046], [0.0075, 0.06], [0, 0.06]], bodyM, { segments: 40 });
+    nose.position.y = BODY_L - 0.004; m.add(nose);
+    /* the microphone capsule's collar under the foam: a turned steel ring with a knurled band */
+    const capsM = CH.steelMat(K);
+    const coll = TXT.lathe([[0, 0], [0.0112, 0], [0.0118, 0.002], [0.0118, 0.012], [0.0105, 0.014], [0, 0.014]], capsM, { segments: 48 }); coll.position.y = BODY_L + 0.05; m.add(coll);
+    for (let k = 0; k < 4; k++) { const kr = new THREE.Mesh(new THREE.TorusGeometry(0.0119, 0.0006, 6, 48), capsM); kr.rotation.x = Math.PI / 2; kr.position.y = BODY_L + 0.054 + k * 0.0022; m.add(kr); }
+    /* the windscreen: open cell foam, a pore bump map and a plum sheen, so it reads as foam and not a ball */
+    const poreTex = CH.canvasTex(THREE, 1024, 512, (g, w, h) => {
+      g.fillStyle = '#9a9a9a'; g.fillRect(0, 0, w, h);
+      const r2 = CH.rng(313);
+      for (let i = 0; i < 52000; i++) { const x = r2() * w, y = r2() * h, rr = 0.8 + Math.pow(r2(), 2) * 3.2, v = r2() < 0.55 ? 40 : 200;
+        g.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',' + (0.35 + r2() * 0.4) + ')'; g.beginPath(); g.arc(x, y, rr, 0, Math.PI * 2); g.fill(); }
+    });
+    poreTex.colorSpace = THREE.NoColorSpace;
+    const foamM = new THREE.MeshPhysicalMaterial({ color: 0x5e3f74, roughness: 0.96, metalness: 0, sheen: 1.0, sheenRoughness: 0.32, sheenColor: new THREE.Color(0xf0d4ff),
+      bumpMap: poreTex, bumpScale: 2.2, roughnessMap: poreTex, name: 'foam-windscreen-fabric' });
+    foamM.userData.txSurface = 'fabric';
+    const WS_R = 0.05;
+    const ws = new THREE.Mesh(new THREE.SphereGeometry(WS_R, 64, 48), foamM); ws.scale.set(1, 0.97, 1); ws.position.y = BODY_L + 0.0625 + WS_R * 0.97; m.add(ws);
+    m.rotation.x = TILT;                                   /* leaning toward the field, the side the noise would come from */
+    m.position.y = HEAD;
+    hero(m); R.scene.add(m);
+    m.updateMatrixWorld(true);
+    wsCenter = ws.getWorldPosition(new THREE.Vector3());
+    /* the low sun's own rim on the foam: a small warm source on the key's side, just behind the windscreen */
+    const rim = new THREE.PointLight(0xffc896, 0.16, 0.5, 2); rim.position.set(wsCenter.x - 0.13, wsCenter.y + 0.05, wsCenter.z - 0.12); R.scene.add(rim);
+    /* CHECK the build: the meter stands over the pin, its windscreen within a hand of the pin's vertical */
+    if (Math.hypot(wsCenter.x, wsCenter.z) > 0.12) throw new Error('the windscreen is not over the pin: ' + wsCenter.x.toFixed(3) + ', ' + wsCenter.z.toFixed(3));
+  }
+
+  /* ---- BEHIND, SOFT: the resident's brick ranch house, its back to us, one lit kitchen window, the resident on the back step ---- */
+  const HZ = -62, HX = 5.6;
+  {
+    const house = K.make('ranch_house', { material: 'brick', color: CH.BRICK, garage: 'none', chimney: true, gable: false, roof: 0x4a3c48 });
+    house.rotation.y = Math.PI; house.position.set(HX, 0, HZ);
+    TXT.add(R, house); TXT.contact(R, house);
+    house.updateMatrixWorld(true);
+    const bb = new THREE.Box3().setFromObject(house);
+    const backZ = bb.max.z;
+    /* the kitchen window: warm lamplight behind glass, its sash bar dark */
+    const winM = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffb85c).multiplyScalar(2.2), name: 'lit-window-glass', toneMapped: true }); winM.userData.txSurface = false;
+    const win = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.15), winM); win.position.set(HX - 2.2, 1.55, backZ + 0.06); R.scene.add(win);
+    const sash = new THREE.Mesh(new THREE.PlaneGeometry(0.06, 1.05), new THREE.MeshBasicMaterial({ color: 0x3a2a22 })); sash.position.set(HX - 2.2, 1.55, backZ + 0.07); R.scene.add(sash);
+    const glow = new THREE.PointLight(0xffb060, 6, 6, 2); glow.position.set(HX - 2.2, 1.5, backZ + 0.8); R.scene.add(glow);
+    /* the back door stands open on the lit kitchen, so the resident is a silhouette against home */
+    const door = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 2.05), winM); door.position.set(HX - 0.4, 1.2, backZ + 0.05); R.scene.add(door);
+    const doorGlow = new THREE.PointLight(0xffb060, 5, 5, 2); doorGlow.position.set(HX - 0.4, 1.4, backZ + 1.2); R.scene.add(doorGlow);
+    /* the back door's step and its porch lamp */
+    const stepM = CH.chalkMat(K);
+    const step = TXT.roundedBox(1.6, 0.18, 0.9, 0.03, stepM); step.position.set(HX - 0.4, 0.09, backZ + 0.45); R.scene.add(step); TXT.contact(R, step);
+    const lampM = new THREE.MeshBasicMaterial({ color: 0xffe0a8, name: 'porch-lamp-glass' }); lampM.userData.txSurface = false;
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), lampM); lamp.position.set(HX + 0.55, 2.15, backZ + 0.12); R.scene.add(lamp);
+    const pl = new THREE.PointLight(0xffc888, 5, 5, 2); pl.position.set(HX + 0.55, 2.0, backZ + 0.5); R.scene.add(pl);
+    /* the resident: small, on the step, facing the door, from behind */
+    const p = K.make('person', { role: 'resident', seed: 7, pose: 'stand', shirt: 0x6a3f86, trousers: 0x2e2c40, hat: false });
+    p.rotation.y = Math.PI; p.position.set(HX - 0.4, 0.18, backZ + 0.55);
+    TXT.add(R, p); TXT.contact(R, p);
+    /* a mesquite at the yard's corner and a live oak over the far roof */
+    const mq = K.make('mesquite', {}); mq.position.set(-5.2, 0, -15); TXT.add(R, mq); TXT.contact(R, mq);
+    const oak = K.make('live_oak', {}); oak.position.set(HX + 9, 0, HZ - 9); TXT.add(R, oak); TXT.contact(R, oak);
+  }
+
+  /* ---- THE CAMERA: 36 cm off the soil, on the field side, a 62 degree lens; the meter stands in the left two fifths ---- */
+  const FOV = 60, FROM = [0.16, 0.42, 0.98];
+  const AIMPT = [0, 0.38, 0];
+  const LOOK = CH.aim(THREE, R, TXT, FROM, AIMPT, 330, 700, FOV);
+  TXT.frame(R, { fov: FOV, from: FROM, look: LOOK });
+  const pinAt = CH.project(THREE, R, [0, CAP_TOP, 0]), wsAt = CH.project(THREE, R, wsCenter.toArray());
+  document.body.dataset.pinAt = pinAt.map(Math.round).join(','); document.body.dataset.wsAt = wsAt.map(Math.round).join(',');
+  if (pinAt[1] > 1200 || pinAt[1] < 700) throw new Error('the pin left the frame: ' + pinAt);
+
+  /* ---- THE KEY: the low end of day sun from the left and a touch behind, so the foam takes a sheen rim and the legs throw long ---- */
+  R.scene.traverse((l) => { if (l.isHemisphereLight) l.groundColor.set(0x5a3a7a); });
+  { const spec = CH.rigSpec(W, 3.0, 4096); TXT.deckRig(R, spec, Object.assign(CH.rigOpts([0, 0.3, 0], { distance: 12, shadowFar: 40, normalBias: 0.003 }), { light: { az: -95, el: 15 } })); }
+
+  const shot = await TXT.snapshot(R, {});
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* ---- DEPTH OF FIELD: a circle of confusion from each pixel's own depth, focused on the meter. The background is blurred
+     from a render without the in-focus subject, so nothing bleeds a halo round the tripod ---- */
+  const GW = gl.width, GH = gl.height;
+  const grab = () => { const c = document.createElement('canvas'); c.width = GW; c.height = GH; c.getContext('2d').drawImage(gl, 0, 0); return c; };
+  const sharp = grab();
+  const heroMats = [];
+  HERO.forEach((m) => { (Array.isArray(m.material) ? m.material : [m.material]).forEach((mt) => { if (heroMats.indexOf(mt) < 0) heroMats.push(mt); }); });
+  heroMats.forEach((mt) => { mt.userData._cw = mt.colorWrite; mt.userData._dw = mt.depthWrite; mt.colorWrite = false; mt.depthWrite = false; });
+  R.renderer.render(R.scene, R.camera);
+  const bgOnly = grab();
+  heroMats.forEach((mt) => { mt.colorWrite = mt.userData._cw; mt.depthWrite = mt.userData._dw; });
+  const FOCUS = V(...FROM).distanceTo(V(0, 0.42, 0.04));
+  const cocMat = (isHero) => new THREE.ShaderMaterial({
+    uniforms: { uF: { value: FOCUS }, uH: { value: isHero ? 1 : 0 } },
+    vertexShader: '#include <common>\nvarying float vD;\nvoid main(){\n#include <begin_vertex>\n#include <project_vertex>\nvD = -mvPosition.z;\n}',
+    fragmentShader: 'uniform float uF; uniform float uH; varying float vD;\nvoid main(){ float c = abs(1.0 - uF / max(vD, 0.001)); gl_FragColor = vec4(clamp(c / 1.5, 0.0, 1.0), uH, 0.0, 1.0); }',
+    side: THREE.DoubleSide
+  });
+  const cocBg = cocMat(false), cocHero = cocMat(true), saved = [];
+  const hidden = [];
+  R.scene.traverse((o) => { if (o.userData && o.userData.txSky && o.visible) { hidden.push(o); return; } if (!(o.isMesh || o.isInstancedMesh)) return; saved.push([o, o.material]); o.material = HERO.indexOf(o) >= 0 ? cocHero : cocBg; });
+  const oldClear = new THREE.Color(); R.renderer.getClearColor(oldClear); const oldA = R.renderer.getClearAlpha(), oldFog = R.scene.fog, oldTM = R.renderer.toneMapping;
+  hidden.forEach((o) => { o.visible = false; }); R.renderer.setClearColor(0xff0000, 1); R.scene.fog = null; R.renderer.toneMapping = THREE.NoToneMapping;
+  R.renderer.render(R.scene, R.camera);
+  const cocC = grab();
+  saved.forEach(([o, m]) => { o.material = m; }); hidden.forEach((o) => { o.visible = true; });
+  R.renderer.setClearColor(oldClear, oldA); R.scene.fog = oldFog; R.renderer.toneMapping = oldTM;
+  R.renderer.render(R.scene, R.camera);              /* the gl buffer holds the true frame again */
+
+  const BLUR_MAX = 15;                                 /* gl pixels at c = 1 (the far house) */
+  const LEVELS = [0, 3, 7, 13, 21, 30, 46];
+  const blurOf = (src, px) => {
+    if (px === 0) return src.getContext('2d').getImageData(0, 0, GW, GH).data;
+    const m = Math.ceil(px * 3), c = document.createElement('canvas'); c.width = GW + 2 * m; c.height = GH + 2 * m; const x = c.getContext('2d');
+    x.drawImage(src, 0, 0, c.width, c.height); x.drawImage(src, m, m);
+    const o = document.createElement('canvas'); o.width = GW; o.height = GH; const ox = o.getContext('2d');
+    ox.filter = 'blur(' + px + 'px)'; ox.drawImage(c, -m, -m); ox.filter = 'none';
+    return ox.getImageData(0, 0, GW, GH).data;
+  };
+  const layers = LEVELS.map((px) => blurOf(bgOnly, px));
+  const S = sharp.getContext('2d').getImageData(0, 0, GW, GH).data, Cd = cocC.getContext('2d').getImageData(0, 0, GW, GH).data;
+  const outC = document.createElement('canvas'); outC.width = GW; outC.height = GH; const ox = outC.getContext('2d'); const out = ox.createImageData(GW, GH), O = out.data;
+  let heroPx = 0;
+  for (let i = 0; i < O.length; i += 4) {
+    const r = Cd[i] / 255 * 1.5 * BLUR_MAX, h = Cd[i + 1] / 255;
+    let k = 0; while (k < LEVELS.length - 2 && LEVELS[k + 1] < r) k++;
+    const t = Math.max(0, Math.min(1, (r - LEVELS[k]) / (LEVELS[k + 1] - LEVELS[k]))), A = layers[k], B = layers[k + 1];
+    for (let ch = 0; ch < 3; ch++) { const bg = A[i + ch] + (B[i + ch] - A[i + ch]) * t; O[i + ch] = S[i + ch] * h + bg * (1 - h); }
+    O[i + 3] = 255; if (h > 0.5) heroPx++;
+  }
+  ox.putImageData(out, 0, 0);
+  document.body.dataset.heroShare = (heroPx / (GW * GH)).toFixed(3);
+
+  const cx = CH.develop(shot, outC);
+  CH.seat(cx, { sel: '.hook, .dek', a: 0.58, fade: 330 });
+  CH.seat(cx, { sel: '.kick', a: 0.24, fade: 170 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.6, height: 240 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

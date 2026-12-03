@@ -12,7 +12,7 @@ A feasibility trial registered on the federal clinical trials registry is recrui
 - Public access: Write to the decider
 - Take part: https://clinicaltrials.gov/study/NCT07626112
 
-- Last checked: 2026-09-30
+- Last checked: 2026-12-03
 
 ## Dates
 
@@ -50,6 +50,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-08 · The three campus trial of a phone microphone for fetal movement has no fresh reading, because the federal trials registry still refuses this project.
 - 2026-11-14 · The three campus trial of a phone microphone for fetal movement has no newer reading. The federal trials registry still refuses this project.
 - 2026-11-21 · The three campus trial has no newer reading. The federal trials registry still refuses this project.
+- 2026-12-03 · Checked and unchanged. The trial's registry record reads as before.
 
 ## Evidence
 

@@ -5872,6 +5872,66 @@
     "hex": "#ffc68a",
     "note": "Explainer tone cerulean sky over Brazos red clay and pasture."
    }
+  },
+  {
+   "date": "2026-12-03",
+   "carousel_no": 93,
+   "written_from": "deck_coherence's median L* per frame at 432 px off the final renders, layout_check's accent share, by update_ledgers.py.",
+   "register": "BESPOKE, LOOK V2 people tone, nine slide artists. Flagged pine lath stakes on a pink string across harvested cotton stubble behind a brick ranch house (1), the council chamber from the public seats with a resident at the lectern (2), a football field drawn from a house roof across red soil to a property pin (3), a plan relief with 500 and 1,000 foot copper grooves from a row of roofs (4), a sound level meter on a tripod over a pink capped property pin at dusk (5), one day of water at the threshold as a glass cube on a caliche lot beside a person (6), five galvanized stock tanks in a plan relief with one held full (7), a steel calendar rule on walnut with brass pins at the hearing and the return date (8), the flagged stake seen back from the field to the fence with the resident at the gate (9).",
+   "structural_laws": [],
+   "techniques": [
+    "a staked survey line in a field behind a house",
+    "a civic interior from the public's seats",
+    "an aerial scale comparison drawn from a roof",
+    "a plan relief of measured grooves",
+    "a macro instrument over a survey pin",
+    "a volume made visible beside a person",
+    "a counted plan relief with one filled",
+    "a studio macro of a calendar rule with pins",
+    "the cover's line seen back from its far end under a long lens"
+   ],
+   "value": {
+    "per_frame_median_L": [
+     42.9,
+     25.6,
+     44.6,
+     30.9,
+     38.2,
+     50.4,
+     30.2,
+     39.3,
+     38.3
+    ],
+    "deck_median_L": 38.3,
+    "max_adjacent_delta": 20.2,
+    "mean_adjacent_delta": 12.47,
+    "note": "Measured by deck_coherence's median_lstar at 432 px off the final renders."
+   },
+   "accent": {
+    "hex": "#FF4FA3",
+    "name": "flagging_pink",
+    "frames_above_floor": [
+     3,
+     4,
+     9
+    ],
+    "share": [
+     0.0001,
+     0.0,
+     0.0033,
+     0.007,
+     0.0003,
+     0.0,
+     0.0,
+     0.0,
+     0.0046
+    ],
+    "note": "A line on the ground that the draft's limits are measured along, only."
+   },
+   "ground": {
+    "hex": "#ff9f62",
+    "note": "People tone periwinkle sky and apricot key over South Plains red soil."
+   }
   }
  ]
 }

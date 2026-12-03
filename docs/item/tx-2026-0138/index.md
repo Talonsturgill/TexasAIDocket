@@ -1,6 +1,6 @@
 # Lubbock starts the procedure for a 90 day data center moratorium after the 18 month petition fails
 
-The Lubbock City Council held a public hearing on September 8th, 2026 on a citizen petition brought under the city charter. The petition asked for an 18 month moratorium on high water use and high energy use data centers inside the city. The same agenda carried a separate resolution stating the council's desire that large scale data centers not be developed inside the municipal limits. On September 22nd, 2026 the council began the procedure to adopt a 90 day moratorium. It would cover rezoning, building permit and annexation requests tied to large scale data centers. The petition's 18 month version failed without a second. The moratorium is not in force yet. It needs two public hearings before it can be declared.
+The Lubbock City Council held a public hearing on September 8th, 2026 on a citizen petition brought under the city charter. The petition asked for an 18 month moratorium on high water use and high energy use data centers inside the city. The same agenda carried a separate resolution stating the council's desire that large scale data centers not be developed inside the municipal limits. On September 22nd, 2026 the council began the procedure to adopt a 90 day moratorium. It would cover rezoning, building permit and annexation requests tied to large scale data centers. The petition's 18 month version failed without a second. The moratorium is not in force yet. It needs two public hearings before it can be declared. Lubbock Lights reports that a second public hearing on the moratorium is scheduled for December 10th, 2026. On December 1st the council postponed a separate set of zoning rules for large data centers until January 26th, 2027. That draft would require cooling that avoids drawing city water continuously. Lubbock Lights reports the vote to postpone was 6 to 1. It reports that the draft would cap noise at 57 decibels at the property line. Buildings would sit 300 feet back from neighboring property outside the industrial districts, and on-site power generation 500 feet back. The same night the council advanced a water reservation fee on first reading, 7 to 0. It would cover new developments projected to use at least 100,000 gallons of city water a day. City staff estimated the charge at $2,264 a month at that threshold.
 
 - Topic: data-centers
 - Decided by: Lubbock City Council (city)
@@ -11,12 +11,14 @@ The Lubbock City Council held a public hearing on September 8th, 2026 on a citiz
 - Public access: Public meeting
 - Take part: https://www.mylubbock.us/AgendaCenter
 
-- Last checked: 2026-12-02
+- Last checked: 2026-12-03
 
 ## Dates
 
 - 2026-09-08 · hearing: Public hearing on the charter petition, and the resolution taken up beside it
 - 2026-09-22 · ordered: The council began the procedure for a 90 day moratorium, and the 18 month petition failed without a second
+- 2026-12-10 · hearing: Second public hearing on the 90 day moratorium, as Lubbock Lights reports it
+- 2027-01-26 · hearing: Council takes up the postponed data center zoning rules again
 
 ## How this decision moved
 
@@ -52,6 +54,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-14 · Lubbock's procedure toward a temporary data center moratorium stays as last read. The city's pages still refuse every reader.
 - 2026-11-27 · The public radio account of Lubbock starting a data center moratorium still stands. The city's page and one television account are closed to rereading.
 - 2026-12-02 · Lubbock's moratorium procedure still reads as reported, with no final council vote found. Some published accounts stay closed to rereading, so what they reported stands on its earlier reading.
+- 2026-12-03 · Still pending. Lubbock Lights reports a second hearing on the moratorium set for December 10th, and the council pushed its separate data center zoning rules to January 26th. The city's own agenda pages still turn every reader away.
 
 ## Evidence
 
@@ -92,4 +95,64 @@ Source (journalism): https://www.tpr.org/news/2026-09-23/lubbock-takes-first-ste
 > Before the moratorium can be officially declared, it needs to go through two public hearings and is expected to take another 90 days before officially kicking in.
 
 Source (journalism): https://www.tpr.org/news/2026-09-23/lubbock-takes-first-step-toward-data-center-moratorium-questions-remain-with-approaching-legislative-session
+
+### Lubbock Lights reports the council postponed its separate zoning rules for large data centers and will take them up again on January 26th, 2027.
+
+> Council will discuss those options Jan. 26 and could take a vote.
+
+Source (journalism): https://lubbocklights.com/lubbock-council-delays-data-center-rules-advances-water-reservation-fee/
+
+### Lubbock Lights reports that a second public hearing on the moratorium is scheduled for December 10th, 2026.
+
+> The Nov. 30 preview reports that a second public hearing on that proposal is scheduled for Dec. 10.
+
+Source (journalism): https://lubbocklights.com/lubbock-council-delays-data-center-rules-advances-water-reservation-fee/
+
+### The zoning draft would require cooling that avoids drawing city water continuously.
+
+> The proposal would require cooling technology that avoids continuously drawing city water to cool equipment.
+
+Source (journalism): https://lubbocklights.com/lubbock-council-delays-data-center-rules-advances-water-reservation-fee/
+
+### On December 1st, 2026, the Lubbock City Council voted 6 to 1 to postpone its proposed zoning rules for large data centers until January 26th, 2027.
+
+> The Lubbock City Council voted 6–1 Tuesday to postpone proposed zoning rules for large data centers until Jan. 26, 2027
+
+Source (journalism): https://lubbocklights.com/lubbock-council-delays-data-center-rules-advances-water-reservation-fee/
+
+### The same night the council voted 7 to 0 to advance a separate water reservation fee on first reading.
+
+> voted 7–0 to advance a separate water reservation fee on first reading
+
+Source (journalism): https://lubbocklights.com/lubbock-council-delays-data-center-rules-advances-water-reservation-fee/
+
+### The draft zoning rules cap noise from a large data center at 57 decibels, measured at the property line.
+
+> It proposes a 57-decibel cap at the property line
+
+Source (journalism): https://lubbocklights.com/lubbock-council-delays-data-center-rules-advances-water-reservation-fee/
+
+### Buildings would have to sit 300 feet back where a site borders property outside the light and general industrial districts.
+
+> a 300-foot setback for buildings and structures when a site borders property outside those zoning districts
+
+Source (journalism): https://lubbocklights.com/lubbock-council-delays-data-center-rules-advances-water-reservation-fee/
+
+### Power generated on site would need a 500 foot setback under the draft.
+
+> a 500-foot setback for on-site power generation infrastructure
+
+Source (journalism): https://lubbocklights.com/lubbock-council-delays-data-center-rules-advances-water-reservation-fee/
+
+### The water reservation fee would apply to new industrial and manufacturing developments projected to use at least 100,000 gallons of city water a day.
+
+> projected to use at least 100,000 gallons of city water a day
+
+Source (journalism): https://lubbocklights.com/lubbock-council-delays-data-center-rules-advances-water-reservation-fee/
+
+### City staff estimated the charge at $2,264 a month for a project at the 100,000 gallon a day threshold.
+
+> City staff estimated a $2,264 monthly charge at the threshold.
+
+Source (journalism): https://lubbocklights.com/lubbock-council-delays-data-center-rules-advances-water-reservation-fee/
 

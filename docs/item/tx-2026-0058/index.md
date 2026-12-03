@@ -57,6 +57,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-22 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-25 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-29 · The San Antonio hearing on the Vantage air permit still has no rescheduled date on the agency's notice.
+- 2026-12-03 · The commission's hearing pages did not load, so whether the canceled San Antonio hearing has been rescheduled is unconfirmed.
 
 ## Evidence
 

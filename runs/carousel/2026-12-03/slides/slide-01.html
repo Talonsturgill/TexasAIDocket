@@ -1,0 +1,149 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-03, frame 1 of 9, THE FENCE (the cover), round 3 rebuild. The camera stands low in the harvested
+     cotton field, just past a row of survey lath stakes in pink flagging with a taut pink string at their feet. The row
+     stands FIG.building_setback_m from the back fence of the last yard on Lubbock's edge, placed and checked in code. The
+     low sun behind the camera throws the stakes' long shadows across the stubble toward that silvered fence on the
+     horizon. The resident stands in the field just past the line with her back to us, looking home at her own fence and
+     its pink capped corner pin. Nothing is built past the fence line. No face, no legible text, numeral or logo. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:128px; width:860px; text-align:left">Lubbock's mayor wants rules before a data center comes</h1>
+<p class="dek" data-follow="24" style="left:74px; width:820px; font-size:26px; line-height:1.36; text-align:left">The council voted 6 to 1 on December 1st to postpone its large data center zoning rules to January 26th, 2027. The mayor says data centers can already locate in some districts.</p>
+
+<script>window.FIG = {"vote_for": 6, "vote_against": 1, "building_setback_m": 91};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-03-fenceline-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* LOCAL FRAME: the back fence runs along x at z 0, the yards are at -z, the field at +z. The camera stands in the field
+ * at +z past the stake row and looks back down -z at the fence (screen right is +x). YAW_FROM_SUN puts the low sun behind
+ * the camera's left shoulder, so every shadow in the field rakes away from us toward the fence. */
+const YAW_FROM_SUN = 128, KEY = { az: -60, el: 12 };
+const FOV = 18;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Lubbock City Council", counter: "01 / 09", src: "c1 c13 c14", fit: { min: 72, max: 92, maxLines: 3 } });
+
+  /* ---- HONEST: the setback is read from FIG, and the vote figures are only checked, never drawn ---- */
+  const FIG = window.FIG;
+  const SETBACK = FIG.building_setback_m;
+  if (!(SETBACK > 0 && SETBACK < 1000)) throw new Error('building_setback_m is not a length: ' + SETBACK);
+  if (FIG.vote_for + FIG.vote_against !== 7) throw new Error('the vote figures do not make a seven seat council');
+  const CAM = [5.0, 0.8, SETBACK + 7.8];   /* round 2: low and forward, the nearest flagged stake fills the lower third */
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.1, far: 5000 });
+  const f = CH.bearing(TXT, YAW_FROM_SUN), YAW = Math.atan2(f[0], f[1]) + Math.PI, cy = Math.cos(YAW), sy = Math.sin(YAW);
+  const wp = (x, y, z) => [x * cy + z * sy, y, -x * sy + z * cy];
+  const place = (obj, x, z, ry, y) => { const p = wp(x, y || 0, z); obj.position.set(p[0], p[1], p[2]); obj.rotation.y = (ry || 0) + YAW; return obj; };
+  const rng = CH.rng(CH.SEED + 1);
+  const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+
+  /* ---- THE FIELD: harvested cotton, bedded red soil with lint in it, rows running from us to the fence ---- */
+  const FL = 340, FW = 90, F0 = 1.5;
+  const field = K.make('crop_rows', { crop: 'cotton', growth: 1, width: FW, length: FL, soil: 0x8c4a2e, ground: 0x9a5a38, verge: false, budget: 60000, seed: 3 });
+  field.traverse((m) => { if (m.isMesh && !/crop-soil/.test((m.material && m.material.name) || '')) m.visible = false; });
+  place(field, 0, F0 + FL / 2, 0); TXT.add(R, field);
+  {
+    const SP = 1.02, rows = Math.floor(FW / SP), x0 = -(rows - 1) * SP / 2;
+    const stalkG = new THREE.CylinderGeometry(0.006, 0.011, 1, 5); stalkG.translate(0, 0.5, 0);
+    const stalkM = K.mat('cotton-stalk-wood', { color: 0x5b3423, roughness: 0.9 }, true);
+    const tuft = (k) => { const g = new THREE.IcosahedronGeometry(0.035, 5), P = g.attributes.position, v = new THREE.Vector3();
+      for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); const n = 1 + 0.22 * Math.sin(v.x * 60 + k) * Math.cos(v.z * 50 + 2 * k) + 0.1 * Math.sin(v.y * 90 + k * 3);   /* round 3: soft bolls, not faceted chips */
+        v.multiplyScalar(n); v.y *= 0.55; v.x *= 1.4; P.setXYZ(i, v.x, v.y, v.z); } g.computeVertexNormals(); return g; };
+    const lintM = K.mat('cotton-lint-fabric', { color: 0xf3eee4, roughness: 0.95, sheen: 0.7, sheenRoughness: 0.8, sheenColor: 0xfff4e6 }, true);
+    const items = [], lints = [[], [], []];
+    for (let i = 0; i < rows; i++) { const x = x0 + i * SP; if (Math.abs(x) > 18) continue;
+      for (let z = F0 + 0.6; z < SETBACK + 30; z += (z > SETBACK - 20 ? 0.09 : 0.14) + rng() * 0.07) { items.push([x + (rng() - 0.5) * 0.14, z, 0.08 + rng() * 0.22, (rng() - 0.5) * 0.8, (rng() - 0.5) * 0.8]);
+        if (rng() < 0.05) lints[Math.floor(rng() * 3)].push([x + (rng() - 0.5) * 0.7, z, 0.12 + rng() * 0.14, 0.5 + rng() * 0.9, rng() * 6]); } }
+    const im = new THREE.InstancedMesh(stalkG, stalkM, items.length), dm = new THREE.Object3D();
+    items.forEach((t, k) => { dm.position.set(...wp(t[0], 0.15, t[1])); dm.rotation.set(t[3], YAW + k, t[4]); dm.scale.set(1, t[2], 1); dm.updateMatrix(); im.setMatrixAt(k, dm.matrix); });
+    im.castShadow = true; im.receiveShadow = true; im.userData.txBevel = false; R.scene.add(im);
+    lints.forEach((L, j) => { const il = new THREE.InstancedMesh(tuft(j + 1), lintM, L.length);
+      L.forEach((t, k) => { dm.position.set(...wp(t[0], t[2], t[1])); dm.rotation.set(0.3 * Math.sin(k), t[4], 0.2 * Math.cos(k)); dm.scale.setScalar(t[3]); dm.updateMatrix(); il.setMatrixAt(k, dm.matrix); });
+      il.castShadow = true; il.userData.txBevel = false; R.scene.add(il); });
+  }
+
+  /* ---- THE FENCE LINE: silvered cedar, picket face to the field, the yards' trees behind it ---- */
+  const FH = 1.83;
+  const fence = K.make('privacy_fence', { length: 90, height: FH, weathered: 1, seed: 11 });
+  fence.traverse((m) => { if (m.isMesh && m.material && m.material.color) { m.material = m.material.clone(); m.material.color.multiply(new THREE.Color(0xb4b6c4)); m.material.roughness = 0.9; } });
+  place(fence, 0, 0, 0); TXT.add(R, fence); TXT.contact(R, fence);
+  /* the house the fence belongs to, so the line is somebody's back yard (art review, 2026-12-03) */
+  const home = K.make('ranch_house', { material: 'brick', seed: 3 }); place(home, -6, -16, 0); TXT.add(R, home); TXT.contact(R, home);
+  [[-14, -9, 'live_oak', { height: 4.6, spread: 10 }], [9, -14, 'live_oak', { height: 5, spread: 12 }], [-2.5, -6, 'mesquite', { height: 3.6, spread: 6 }], [22, -8, 'mesquite', { height: 3.4, spread: 5 }], [-30, -12, 'live_oak', { height: 4.8, spread: 11 }]]
+    .forEach(([x, z, kind, o], i) => { const t = K.make(kind, Object.assign({ seed: 70 + i }, o)); place(t, x, z, i); TXT.add(R, t); TXT.contact(R, t); });
+  const lawn = new THREE.Mesh(new THREE.PlaneGeometry(120, 40), K.mat('lawn-dormant-grass', { color: 0x8f7d4a, roughness: 0.95 }, true));
+  lawn.rotation.x = -Math.PI / 2; lawn.rotation.z = YAW; lawn.position.set(...wp(0, 0.01, -20.1)); lawn.receiveShadow = true; R.scene.add(lawn);
+
+  /* ---- HER CORNER: the pink capped property pin at the fence foot and a flagged witness lath beside it ---- */
+  const HX = -0.8;
+  const pin = K.make('property_pin', { proud: 0.05 }); pin.scale.setScalar(2); place(pin, HX - 0.3, 0.25, 0); TXT.add(R, pin); TXT.contact(R, pin);
+  const witness = K.make('lath_stake', { flag: CH.ACCENT, flagGlow: 0.5, tails: 3, mud: 0.1, driven: 0.15, lean: 0.04, seed: 90 });
+  place(witness, HX + 0.1, 0.3, 0.4); TXT.add(R, witness); TXT.contact(R, witness);
+
+  /* ---- THE LINE: lath stakes in pink flagging at FIG.building_setback_m from the fence, a taut string at their feet ---- */
+  const stakes = [], STEP = 1.05;
+  for (let x = -9; x <= 9.01; x += STEP) {
+    const s = K.make('lath_stake', { flag: CH.ACCENT, flagGlow: 0.8, tails: 3, mud: 0.14, driven: 0.15, lean: (rng() - 0.5) * 0.05, seed: 40 + stakes.length });
+    place(s, x, SETBACK, (rng() - 0.5) * 0.5); TXT.add(R, s); TXT.contact(R, s, { opacity: 0.8 });
+    stakes.push(s);
+  }
+  {
+    const strM = CH.lineMat(K), SY = 0.035;   /* the string runs through the stakes at their feet, just off the soil */
+    const str = TXT.tube([wp(-9.2, SY, SETBACK + 0.012), wp(9.2, SY, SETBACK + 0.012)], 0.011, strM, { segments: 8, tension: 0 });
+    str.castShadow = true; str.userData.txBevel = false; str.userData.accent = true; R.scene.add(str);
+  }
+  /* CHECK what was built: every stake's foot stands FIG.building_setback_m from the fence line, measured in the world */
+  {
+    const fo = new THREE.Vector3(...wp(0, 0, 0)), n = new THREE.Vector3(...wp(0, 0, 1)).sub(fo).normalize();
+    const fenceZ = new THREE.Vector3().copy(fence.position).sub(fo).dot(n);
+    stakes.forEach((s, i) => { const d = new THREE.Vector3().copy(s.position).sub(fo).dot(n) - fenceZ;
+      if (Math.abs(d - SETBACK) > 0.01) throw new Error('stake ' + i + ' stands ' + d.toFixed(3) + ' m from the fence, FIG.building_setback_m is ' + SETBACK); });
+    document.body.dataset.setback = SETBACK;
+  }
+
+  /* ---- THE RESIDENT: a few steps past the line, her back to us, looking home at her fence ---- */
+  const person = K.make('person', { role: 'resident', seed: 7, pose: 'stand', shirt: 0x3a1f4c, hat: 'none', headPitch: -0.03 });
+  place(person, 1.7, SETBACK - 5.5, Math.PI + 0.12); TXT.add(R, person); TXT.contact(R, person);
+
+  /* ---- CAMERA, SKY, GROUND, KEY ---- */
+  const from = wp(...CAM);
+  const look = CH.aim(THREE, R, TXT, from, wp(-3, 0, 0), 540, 800, FOV);
+  TXT.frame(R, { fov: FOV, from, look });
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2people, { clouds: 0.22, fogDensity: 0.0058 }));
+  TXT.ground(R, { surface: 'dirt', color: 0x9a5236, size: 5000, tile: 4, seed: 1203 });
+
+  if (R.scene.fog) R.scene.fog.density = 0.0052;
+  CH.KEY_SCALE = 1.9;
+  const spec = CH.rigSpec(W, 26, 4096); spec.key = Object.assign({}, spec.key, { radius: 2 });
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts(wp(0, 0, SETBACK - 4), { distance: 120, shadowFar: 400, normalBias: 0.02 }), { light: KEY }));
+  CH.unacne(R, 0.02);
+  R.scene.environmentIntensity = (R.scene.environmentIntensity || 0.95) * 0.72;
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.44, fade: 340 });
+  CH.seat(cx, { sel: '.dek, .kick', a: 0.3, fade: 180 });
+  CH.seat(cx, { sel: '.count', a: 0.3, fade: 160 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.55, height: 240 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 {
   "_spec": {
     "version": 1,
-    "generated": "2026-12-02",
+    "generated": "2026-12-03",
     "note": "One row per source url. ETag and Last-Modified drive the next conditional request, hash short circuits the text comparison, and proven records which claim quotes have been located here, which is what tells a real change apart from a page this check cannot read."
   },
   "sources": {
@@ -556,7 +556,7 @@
     "https://comptroller.texas.gov/about/media-center/news/20261118-comptroller-huffines-kills-tax-on-cloud-computing-internet-hosting-and-artificial-intelligence-1795032827663": {
       "etag": null,
       "last_modified": null,
-      "hash": "cd28f7714b81a4c6bce61311e7228884d2d830b7dc5aa36cd0eacb515a99fd73",
+      "hash": "dfaec5ab56d849b2a78284a588467c537c54143baadb55eaf57444376619600f",
       "proven": [
         "tx-2026-0255-c1",
         "tx-2026-0255-c2",
@@ -1798,7 +1798,7 @@
     "https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx": {
       "etag": null,
       "last_modified": null,
-      "hash": "c72e15b280fc8d37e51ed55650b4c34ad0560e121ecfea6ec6587dc5876b714d",
+      "hash": "5c69c052211b2871012ccb3c4101abb1537989d6d6678593032b6916d7f0454c",
       "proven": [
         "tx-2026-0002-c12",
         "tx-2026-0002-c4",
@@ -1932,8 +1932,8 @@
     },
     "https://senate.texas.gov/cmte.php?c=700": {
       "etag": null,
-      "last_modified": "Sun, 29 Nov 2026 12:00:00 GMT",
-      "hash": "dcbc3d66f943f31c1a127bb45badee278d271bf7265b7d2c737f767e574f5820",
+      "last_modified": "Wed, 02 Dec 2026 12:00:00 GMT",
+      "hash": "8f0d1c0ba4fe2f82ea71f163f5b564a48dc6c0094532abfeec4a674d3193998f",
       "proven": [
         "tx-2026-0096-c1",
         "tx-2026-0096-c2",
@@ -1943,7 +1943,7 @@
     "https://senate.texas.gov/videoplayer.php?vid=22662&lang=en": {
       "etag": null,
       "last_modified": null,
-      "hash": "a8c159d5c04fe3ef97a56de24fb8a08aae4d2e3fb2e7b662e8947895f47189b7",
+      "hash": "08f6343265a240aa30120f26c7dfd9066dce21abd9f44674c5e5782c7d5882de",
       "proven": [
         "tx-2026-0096-c8"
       ]
@@ -2664,9 +2664,9 @@
       ]
     },
     "https://www.austintexas.gov/council/2026/20260812-reg": {
-      "etag": "W/\"1796188485-gzip\"",
-      "last_modified": "Wed, 02 Dec 2026 05:14:45 GMT",
-      "hash": "a9530d23fd0ed069b5f6fd5b10a55e60c0beb03e4a750e19f28f0fbfc61764ae",
+      "etag": "W/\"1796274878-gzip\"",
+      "last_modified": "Thu, 03 Dec 2026 05:14:38 GMT",
+      "hash": "ef011eb95448c8d90474d602da217c2439fea9d942c38abe5753bca03f24b194",
       "proven": [
         "tx-2026-0129-c7"
       ]
@@ -2936,7 +2936,7 @@
     "https://www.ercot.com/services/comm/mkt_notices/M-B091426-01": {
       "etag": null,
       "last_modified": null,
-      "hash": "36e9ef363bc0d6c6136d0f72077e5c587957885ab5791a22ceaddc0f9508738d",
+      "hash": "d30a05d7ef3d5f7c41755ae5499a1a1f31036045851a99f561001462bd29774c",
       "proven": [
         "tx-2026-0172-c1",
         "tx-2026-0172-c10",
@@ -2953,7 +2953,7 @@
     "https://www.ercot.com/services/comm/mkt_notices/M-B112026-01": {
       "etag": null,
       "last_modified": null,
-      "hash": "af4df510cceeb136c5288a8d3a5161390ab616eddb37c1d24e3586d78e0e976a",
+      "hash": "50e9172ed1e8d672b309c35e031ba1793c4cbab8f5bbdf3b0f7be9c584897bad",
       "proven": [
         "tx-2026-0262-c1",
         "tx-2026-0262-c2",
@@ -2996,7 +2996,7 @@
     "https://www.federalregister.gov/api/v1/documents/2026-14341.json": {
       "etag": null,
       "last_modified": null,
-      "hash": "02c64fe234a0f58b3c198839f93715b3e336ccf2b45e942f6039903f7fba2bff",
+      "hash": "e336ebd5bbf944e8bab0a7437d11e9206da308df5f1df32b1e41479d1ecb1ec2",
       "proven": [
         "tx-2026-0015-c2",
         "tx-2026-0015-c9"
@@ -3755,8 +3755,8 @@
     },
     "https://www.solunacomputing.com/news/q3-2026-results/": {
       "etag": null,
-      "last_modified": "Sun, 29 Nov 2026 10:12:12 GMT",
-      "hash": "95661664ee25da9914ad39003c26311f35b76cc7581b4570957e4ca6b18fc869",
+      "last_modified": "Thu, 03 Dec 2026 02:06:20 GMT",
+      "hash": "ff85db4d276e961bc98d2998745c2b581e7da02eee527928e13afc5d9f6727ff",
       "proven": [
         "tx-2026-0233-c13",
         "tx-2026-0233-c14",
@@ -3765,8 +3765,8 @@
     },
     "https://www.solunacomputing.com/news/soluna-applied-digital-chronoscale/": {
       "etag": null,
-      "last_modified": "Sun, 29 Nov 2026 07:04:49 GMT",
-      "hash": "246558cba4150620b0b07c0df1ab61cac14e9d4c155ed192df5efe73150702ad",
+      "last_modified": "Thu, 03 Dec 2026 05:09:39 GMT",
+      "hash": "c48d12fc3a85a1beb966c637df835c589ac674316aae8c3ef5ea8c56e1538cd9",
       "proven": [
         "tx-2026-0233-c1",
         "tx-2026-0233-c2",
@@ -3780,8 +3780,8 @@
     },
     "https://www.solunacomputing.com/news/soluna-secures-conditional-base-load-position-for-project-dorothys-100-mw-in-ercot-batch-zero/": {
       "etag": null,
-      "last_modified": "Sun, 29 Nov 2026 10:06:46 GMT",
-      "hash": "e3c2922f3f241ce745a4387fa8ebc77eb564948966cdab64096ec651b146542b",
+      "last_modified": "Thu, 03 Dec 2026 04:15:58 GMT",
+      "hash": "d4a82a999fd3bcc391eca5320ae9ef107446edea0531b53be63eb8fd5d69c678",
       "proven": [
         "tx-2026-0233-c10",
         "tx-2026-0233-c11",
@@ -3790,9 +3790,9 @@
       ]
     },
     "https://www.sos.state.tx.us/texreg/archive/November202026/Proposed%20Rules/34.PUBLIC%20FINANCE.html": {
-      "etag": "\"2d518b6094ab970f7bfce7c17cc305c0\"",
-      "last_modified": "Fri, 20 Nov 2026 00:05:32 GMT",
-      "hash": "a6ca173a3d942b54456ebcf5d0860e054e9c28580b6d210f0ee99ffeadf08ca2",
+      "etag": null,
+      "last_modified": "Thu, 03 Dec 2026 03:54:04 GMT",
+      "hash": "ceb8e4f33c81f9975a148d172dedef6cbc0279387d293d289cf87698af7bac43",
       "proven": [
         "tx-2026-0255-c10",
         "tx-2026-0255-c11",
@@ -3808,9 +3808,9 @@
       ]
     },
     "https://www.sos.state.tx.us/texreg/archive/November202026/index.html": {
-      "etag": "\"9f8d9334e21f75a32792bc776bf9270e\"",
-      "last_modified": "Fri, 20 Nov 2026 00:05:32 GMT",
-      "hash": "35324c5baf322923d53017709f56d8fb032b1eebe75bd7c0b5763ea779d3ee6a",
+      "etag": null,
+      "last_modified": "Thu, 03 Dec 2026 03:54:04 GMT",
+      "hash": "ceb8e4f33c81f9975a148d172dedef6cbc0279387d293d289cf87698af7bac43",
       "proven": [
         "tx-2026-0255-c19"
       ]
@@ -4077,8 +4077,8 @@
     },
     "https://www.texastribune.org/2026/08/31/spacex-brownsville-deannex-land-water-projects/": {
       "etag": null,
-      "last_modified": "Mon, 30 Nov 2026 23:24:13 GMT",
-      "hash": "4cce607235d9941b0481ac01eeb4450a83957adf6e541807a0cd1dba69438510",
+      "last_modified": "Wed, 02 Dec 2026 05:08:51 GMT",
+      "hash": "554bcacb84134f6cad71f51c31eacaeed04e2fba2987dca11fd7e70494e8f960",
       "proven": [
         "tx-2026-0246-c14",
         "tx-2026-0246-c15",
@@ -4179,8 +4179,8 @@
     },
     "https://www.texastribune.org/2026/11/10/texas-spacex-data-center-power-plant/": {
       "etag": null,
-      "last_modified": "Mon, 30 Nov 2026 23:24:10 GMT",
-      "hash": "ac3e942698d40f6eb9334243165ba97d572c99438fa5594800fbd7b66389bbe3",
+      "last_modified": "Wed, 02 Dec 2026 04:15:00 GMT",
+      "hash": "7254d8fd5a9e8ac3de8d230243f8e358ae33098d015dfaa6a6d697b32f27fbc9",
       "proven": [
         "tx-2026-0128-c5",
         "tx-2026-0246-c10",

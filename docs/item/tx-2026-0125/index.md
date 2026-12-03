@@ -1,6 +1,6 @@
-# Frontera's queues close permanently on October 1st, 2026
+# Frontera's queues are closed for good and its successor Horizon opens to early users
 
-The Texas Advanced Computing Center's Frontera user guide carries a warning. The queues close permanently on October 1st, 2026 after seven years of running. Users will still reach Frontera's file systems to transfer data off. Frontera is funded by the National Science Foundation through award 1818253 and the guide calls it the largest cluster dedicated to open science in the United States. The successor is Horizon. It is funded through the Leadership Class Computing Facility award. Horizon's own guide carries a notice dated in July saying it is still limited only to internal users. That guide also says it is in progress. Horizon lists three ways in. They are the facility's own allocations and the National Artificial Intelligence Research Resource Pilot and the state's allocation system.
+The Texas Advanced Computing Center's Frontera user guide now says the machine's queues are permanently closed after seven years of running. Its login nodes and file systems stay up so users can move data off. TACC says Frontera was retired in October 2026 after more than eight million jobs. Frontera was funded by the National Science Foundation through award 1818253 and the guide calls it the largest cluster dedicated to open science in the United States. The successor is Horizon. It is funded through the Leadership Class Computing Facility award. Horizon's own guide says it is now open to early users and calls itself a draft in progress. Horizon lists three ways in. They are the facility's own allocations and the National Artificial Intelligence Research Resource Pilot and the state's allocation system.
 
 - Topic: research-and-science
 - Decided by: Texas Advanced Computing Center, The University of Texas at Austin (state-agency)
@@ -11,7 +11,7 @@ The Texas Advanced Computing Center's Frontera user guide carries a warning. The
 - Public access: Write to the decider
 - Take part: https://docs.tacc.utexas.edu/hpc/frontera/
 
-- Last checked: 2026-11-27
+- Last checked: 2026-12-03
 
 ## Dates
 
@@ -59,14 +59,15 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-12 · Frontera's queues closed as scheduled, and the account of the retirement still stands.
 - 2026-11-21 · Frontera's retirement still stands in the record. TACC's documentation pages stay closed to this project.
 - 2026-11-27 · The trade press account still says Frontera's queues closed for good on October 1st. The center's own user guide is closed to rereading.
+- 2026-12-03 · Frontera's guide now says its queues are permanently closed, where it used to announce the closing ahead of time. Horizon's guide has replaced its internal users notice with one saying the machine is open to early users.
 
 ## Evidence
 
 Every fact above rests on one of these. The words are the source's own.
 
-### The Frontera user guide states the date the queues close and what remains reachable afterward.
+### The Frontera user guide says the queues are permanently closed and the login nodes and file systems stay up for moving data off.
 
-> After seven years and billions of computing cycles, Frontera will be riding off into decommission sunset. On October 1, 2026, the Frontera queues will be closed permanently. You will still be able to access Frontera's file systems to transfer any data needed.
+> Frontera's queues are now permanently closed. Frontera's login nodes and file systems remain up for data transfer.
 
 Source (primary_official): https://docs.tacc.utexas.edu/hpc/frontera/
 
@@ -82,15 +83,15 @@ Source (primary_official): https://docs.tacc.utexas.edu/hpc/frontera/
 
 Source (primary_official): https://docs.tacc.utexas.edu/hpc/frontera/
 
-### The successor machine's guide states who may use it.
+### The successor machine's guide says it is now open to early users.
 
-> Horizon is still limited only to internal users. (07/24/2026)
+> Horizon is now open to early users
 
 Source (primary_official): https://docs.tacc.utexas.edu/hpc/horizon/
 
-### The successor machine's guide states its own completeness.
+### The successor machine's guide calls itself a draft.
 
-> This user guide is in progress
+> This user guide is a draft in progress.
 
 Source (primary_official): https://docs.tacc.utexas.edu/hpc/horizon/
 
