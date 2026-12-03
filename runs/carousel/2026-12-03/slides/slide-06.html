@@ -32,7 +32,7 @@ import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 window.renderReady = (async () => {
   const TXT = init(THREE);
-  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Lubbock water reservation fee", counter: "06 / 09", src: "c17 c8", fit: { min: 70, max: 92, maxLines: 3 } });
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "A separate fee, advanced 7 to 0", counter: "06 / 09", src: "c2 c17 c8", fit: { min: 70, max: 92, maxLines: 3 } });
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
   /* ---- HONEST: the cube's side is read from FIG and its volume is one day at the threshold ---- */
@@ -166,7 +166,7 @@ window.renderReady = (async () => {
   const cx = CH.develop(await TXT.snapshot(R, {}), gl);
   CH.seat(cx, { sel: '.kick', a: 0.3, fade: 130 });
   CH.seat(cx, { sel: '.count', a: 0.6, fade: 220 });
-  CH.seat(cx, { sel: '.hook', a: 0.52, fade: 190 });
+  CH.seat(cx, { sel: '.hook', a: 0.68, fade: 190 });
   CH.seat(cx, { sel: '.dek', a: 0.52, fade: 150 });
   TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.4, height: 200 });
   CH.seat(cx, { sel: '.src, .tx-site', a: 0.45, fade: 60 });

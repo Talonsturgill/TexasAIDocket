@@ -39,7 +39,7 @@ window.renderReady = (async () => {
     const nFull = 1;
   if (Math.abs(nFull / NT * 100 - FIG.fee_share_pct) > 1e-9) throw new Error("one full tank in " + NT + " is not the fee share");
 
-  const cx = await CH.bootFlat({ kicker: "City Council, 7 to 0 on first reading", counter: "07 / 09", src: "c2 c18 c19 c20 c21", fit: { min: 62, max: 84, maxLines: 2 } });
+  const cx = await CH.bootFlat({ kicker: "Lubbock water reservation fee, first reading", counter: "07 / 09", src: "c2 c18 c19 c20 c21", fit: { min: 62, max: 84, maxLines: 2 } });
   cx.scale(2, 2);
   TX.reseed(CH.SEED + 7);
   const L = TXLOOK.lin, F = (x, y, n) => TX.fbm2(x, y, { octaves: n || 2 });

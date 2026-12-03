@@ -69,7 +69,8 @@ window.renderReady = (async () => {
   const R = CH.stage(TXT, gl, W, { fov: 30, near: 0.02, far: 40, fog: 0.0, exposure: 1.25 });
 
   /* ---- THE STUDIO: the people sweep, the floor carried under the walnut, the wall climbing to blue behind the type ---- */
-  const sweep = TXT.studio(R, Object.assign(CH.studioOpts({ w: 3, d: 2.4 }), { w: 24, d: 10, h: 8, radius: 1.4, y: -0.045, env: 0.9, hemi: 0.6, floor: '#33489e', wall: '#24307e', top: '#171d5c' }));
+  const sweep = TXT.studio(R, Object.assign(CH.studioOpts({ w: 3, d: 2.4 }), { w: 60, d: 24, h: 30, radius: 1.4, y: -0.045, env: 0.9, hemi: 0.6, floor: '#33489e', wall: '#3346a6', top: '#222c78' }));
+  R.scene.background = new THREE.Color('#5f5cc4');   /* past the sweep's edge the camera sees the wall's own blue, never the studio's cobalt top */
 
   /* ---- WALNUT: an oiled slab, the grain running along the rule, a little figure and ray fleck ---- */
   /* black walnut, flat sawn: a chocolate ground, straight grain lines with a slow wave, two cathedral figures of nested

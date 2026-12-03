@@ -10,7 +10,7 @@ Technique planned: TXBENCH.relief over TXLOOK.sky2d, TXLOOK.reliefLight(), plan 
 Focal: the one filled trough.
 
 ## The copy (fixed)
-- kicker: `City Council, 7 to 0 on first reading`
+- kicker: `Lubbock water reservation fee, first reading`
 - counter: `07 / 09`
 - headline (verbatim): `$2,264 a month, kept without a permit`
 - dek (verbatim): `That is the staff estimate at the threshold, based on 20% of estimated use at the Block 1 rate. About $27,168 a year, computed from the staff estimate. With no building permit within two years of filing, the city would keep it.`

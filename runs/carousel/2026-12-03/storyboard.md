@@ -51,7 +51,7 @@ VALUE CUT: frame 8
 6. ONE DAY OF WATER. Size. Know: the fee applies to developments projected to use at least 100,000 gallons of city water a day, and the draft asks for cooling that does not continuously draw city water. c17 c8.
 7. THE FEE. A share held back. Know: 20% of estimated use at the Block 1 rate, $2,264 a month at the threshold by the staff estimate, about $27,168 a year computed, at least two years, kept by the city with no permit, advanced 7 to 0 on first reading. c2 c18 c19 c20 c21.
 8. THE CALENDAR. Time as a length. Know: the moratorium hearing December 10th, the zoning rules back January 26th, the fee's second reading undated, the moratorium's start unclear. c1 c3 c23 c24.
-9. THE WAY IN. Still open. Know: nothing is adopted, the city attorney brings options, December 10th and January 26th. c1 c4 c23.
+9. THE WAY IN. Still open. Know: nothing is adopted, the city attorney brings options, who pays if a facility shuts down, how an expansion is treated. c1 c4 c16 c22.
 
 ## CRAFT PLAN
 
@@ -428,7 +428,7 @@ primary_image:
   - top
   - bottom
 accent: none
-claims: [c17, c8]
+claims: [c2, c17, c8]
 job: ONE DAY OF WATER. Size. The fee would reach a development projected to use at least 100,000 gallons of city water a day, and here is that one day beside a house.
 numerals:
 - value: 100,000
@@ -471,7 +471,7 @@ data_in_art:
   figure: water_cube_side_m
   drives: side length of the cube of water, set to water_cube_side_m, its volume checked against water_threshold_m3
 type:
-  kicker: "Lubbock water reservation fee"
+  kicker: "A separate fee, advanced 7 to 0"
   hook: "The fee would start at 100,000 gallons a day"
   dek: "It would reach developments projected to use at least that much city water. The cube is one day of it, drawn to illustrate. The zoning draft would require cooling that avoids continuously drawing city water."
 ```
@@ -543,7 +543,7 @@ data_in_art:
   figure: fee_share_pct
   drives: the tank count is 100 over FIG.fee_share_pct with exactly one full, asserted
 type:
-  kicker: "City Council, 7 to 0 on first reading"
+  kicker: "Lubbock water reservation fee, first reading"
   hook: "$2,264 a month, kept without a permit"
   dek: "That is the staff estimate at the threshold, based on 20% of estimated use at the Block 1 rate. About $27,168 a year, computed from the staff estimate. With no building permit within two years of filing, the city would keep it."
 ```
@@ -628,13 +628,9 @@ primary_image:
   - right
   - bottom
 accent: '#FF4FA3'
-claims: [c1, c2, c4, c6, c23]
-job: THE WAY IN. Still open. Nothing is adopted, and the neighbors have two dates.
-numerals:
-- value: '90'
-  value_from: figures.moratorium_days
-- value: '2027'
-  value_from: c1
+claims: [c1, c4, c6, c16, c22]
+job: THE WAY IN. Still open. Nothing is adopted, and the questions residents raised are still open.
+numerals: []
 depth:
   eye: 1.4
   horizon: 0
@@ -655,7 +651,7 @@ composition:
 art:
   technique: txthree outdoor v2people, 24 mm at about 0.4 m beside the stake, looking back toward town. lath_stake, property_pin, a survey tape built in the frame (TXT.tube with a gentle sag), crop_rows,
     privacy_fence, ranch_house, person.
-  why_this_technique: THE WAY IN. Still open. Nothing is adopted, and the neighbors have two dates.
+  why_this_technique: THE WAY IN. Still open. Nothing is adopted, and the questions residents raised are still open.
   palette: people periwinkle sky, apricot key and plum shade over South Plains red soil, cotton lint, Lubbock brick and silvered cedar, flagging pink for a line on the ground only
   value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
 verbatim: []
@@ -675,7 +671,7 @@ data_in_art:
   drives: distance of the stake from the fence line, set to building_setback_m, the length of the tape run
 type:
   kicker: "Lubbock City Hall"
-  hook: "Nothing is adopted. Two dates are open."
-  dek: "The 90 day moratorium has its second public hearing December 10th. City Attorney Matt Wade is to bring back options, and the zoning rules return January 26th, 2027."
+  hook: "Nothing is adopted. The questions are open."
+  dek: "Residents asked who would pay if a facility shuts down. City Attorney Matt Wade is to bring back options. How an expansion at an existing business would be treated is still open."
 ```
 

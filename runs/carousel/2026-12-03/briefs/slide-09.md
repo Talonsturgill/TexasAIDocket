@@ -12,10 +12,10 @@ Focal: the tape converging on the pink pin at the fence.
 ## The copy (fixed)
 - kicker: `Lubbock City Hall`
 - counter: `09 / 09`
-- headline (verbatim): `Nothing is adopted. Two dates are open.`
-- dek (verbatim): `The 90 day moratorium has its second public hearing December 10th. City Attorney Matt Wade is to bring back options, and the zoning rules return January 26th, 2027.`
+- headline (verbatim): `Nothing is adopted. The questions are open.`
+- dek (verbatim): `Residents asked who would pay if a facility shuts down. City Attorney Matt Wade is to bring back options. How an expansion at an existing business would be treated is still open.`
 - labels (optional, keep any you use verbatim): ["300 feet"]
-- claim ids (the `src` furniture): `c1 c2 c4 c6 c23`
+- claim ids (the `src` furniture): `c1 c4 c6 c16 c22`
 
 A dek sentence that only describes the picture must describe YOUR picture truthfully. Rewrite only such a sentence, add no number, date, name or claim. "drawn to illustrate" is printed once in the deck, on slide 6 only. Do not add it here. Every other sentence stays word for word. The draft and the fee are NOT adopted, so never change a "would" into a statement of law.
 

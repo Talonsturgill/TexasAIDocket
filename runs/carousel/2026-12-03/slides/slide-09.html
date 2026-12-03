@@ -14,8 +14,8 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:412px; top:172px; width:592px; text-align:left; letter-spacing:0.002em">Nothing is adopted. Two dates are open.</h1>
-<p class="dek" data-follow="26" style="left:414px; width:560px; font-size:26px; line-height:1.38; text-align:left">The 90 day moratorium has its second public hearing December 10th. City Attorney Matt Wade is to bring back options, and the zoning rules return January 26th, 2027.</p>
+<h1 class="hook" id="hook" style="left:412px; top:172px; width:592px; text-align:left; letter-spacing:0.002em">Nothing is adopted. The questions are open.</h1>
+<p class="dek" data-follow="26" style="left:414px; width:560px; font-size:26px; line-height:1.38; text-align:left">Residents asked who would pay if a facility shuts down. City Attorney Matt Wade is to bring back options. How an expansion at an existing business would be treated is still open.</p>
 <div class="lab plain" id="lab300" style="font-size:26px; padding:6px 18px 7px">300 feet</div>
 
 <script>window.FIG = {"building_setback_m": 91};</script>
@@ -33,7 +33,7 @@ import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 window.renderReady = (async () => {
   const TXT = init(THREE);
-  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Lubbock City Hall", counter: "09 / 09", src: "c1 c2 c4 c6 c23", fit: { min: 70, max: 90, maxLines: 3 } });
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Lubbock City Hall", counter: "09 / 09", src: "c1 c4 c6 c16 c22", fit: { min: 70, max: 90, maxLines: 3 } });
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
   /* ---- HONEST: the stake's distance from the line is read from FIG ---- */
@@ -217,11 +217,11 @@ window.renderReady = (async () => {
   { const a = CH.project(THREE, R, [who.position.x, 0, who.position.z]), b = CH.project(THREE, R, [who.position.x, 1.75, who.position.z]); document.body.dataset.who = ((a[1] - b[1]) / CH.H).toFixed(3); console.log('resident share ' + document.body.dataset.who + ' tie ' + CH.project(THREE, R, [STAKE[0], 0.3, 0])); }
 
   const cx = CH.develop(await TXT.snapshot(R, {}), gl);
-  CH.seat(cx, { sel: '.hook, .dek', a: 0.4, fade: 230 });
+  CH.seat(cx, { sel: '.hook, .dek', a: 0.47, fade: 300 });
   TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.4, height: 210 });
   CH.seat(cx, { sel: '.src', a: 0.45, fade: 80 });
   CH.seat(cx, { sel: '.tx-site', a: 0.62, fade: 110 });
-  CH.seat(cx, { sel: '.kick, .count', a: 0.2, fade: 90 });
+  CH.seat(cx, { sel: '.kick, .count', a: 0.34, fade: 120 });
   TXDECK.finish(cx);
   return true;
 })();

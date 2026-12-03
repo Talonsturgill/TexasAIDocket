@@ -10,7 +10,7 @@ Technique planned: txthree outdoor v2people, 35 mm at eye height, three quarter 
 Focal: the cube of water beside the house.
 
 ## The copy (fixed)
-- kicker: `Lubbock water reservation fee`
+- kicker: `A separate fee, advanced 7 to 0`
 - counter: `06 / 09`
 - headline (verbatim): `The fee would start at 100,000 gallons a day`
 - dek (verbatim): `It would reach developments projected to use at least that much city water. The cube is one day of it, drawn to illustrate. The zoning draft would require cooling that avoids continuously drawing city water.`
