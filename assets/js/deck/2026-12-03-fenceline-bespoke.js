@@ -7,8 +7,8 @@
  * key (TXT.deckRig(..., { light })) and places its own type, seated with CH.seat. It mounts the type faces and the
  * furniture (CH.start), and hands a frame the helpers below. There is no drawFrame.
  *
- * THE ACCENT. Flagging pink #FF4FA3 means ONE thing: the neighbor's property line, where the draft measures every limit
- * from. Never on water, a date, a person, the sky, a building or a measure that is not the line itself.
+ * THE ACCENT. Flagging pink #FF4FA3 means ONE thing: a line on the ground that the draft's limits are measured along (the
+ * property line and the setback lines staked from it). Never on water, a date, a person, the sky, a building or a measure that is not the line itself.
  * THE MATERIAL CODE. South Plains red brown soil and defoliated cotton stubble are the field. Lubbock brick and silvered
  * cedar are the neighbor's side. Galvanized steel, chalk and survey lath are the measures. Clear water is the threshold.
  * Brass, steel and walnut are the calendar.
@@ -36,7 +36,7 @@
   var N = {};
   N.KEY_SCALE = 1;
   N.W = 1080; N.H = 1350; N.SEED = 20261203; N.TONE = "people"; N.P = TXLOOK.palette("people"); N.INK = N.P.ink;
-  N.ACCENT = 0xff4fa3;        /* flagging pink: the neighbor's property line, where the draft measures every limit from, and nothing else */
+  N.ACCENT = 0xff4fa3;        /* flagging pink: a line on the ground that the draft's limits are measured along, and nothing else */
   N.SOIL = 0x8c4a2e; N.LINT = 0xf3eee4; N.BRICK = 0x9a4a33; N.CEDAR = 0xa89a8a; N.GALV = 0xc4ccd4; N.BRASS = 0xc9a248; N.WALNUT = 0x5e3a24;
   N.canvasTex = function (THREE, w, h, paint, repeat) {
     var c = document.createElement("canvas"); c.width = w; c.height = h; var g = c.getContext("2d"); paint(g, w, h);
