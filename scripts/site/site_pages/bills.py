@@ -169,11 +169,11 @@ def _odds_section(b: dict, doc: dict, today: str, nums: Nums) -> str:
     paras = [f"This bill {e(now)}.",
              f"In {years}, {nums.n(est['n'])} {CHAMBER.get(chamber, chamber)} bills stood at the same point "
              f"{_when(nums, est['offset'])}.",
-             f"Of those, {nums.n(est['law'])} became law, {_share(nums, est['law'], est['n'])}."
+             f"In the end {nums.n(est['law'])} of them became law. That is {_share(nums, est['law'], est['n'])}."
              if est["law"] else "None of those became law."]
     if est["twin_law"]:
         paras.append(f"Another {nums.n(est['twin_law'])} were set aside for a matching bill from the other "
-                     f"chamber, and that bill became law.")
+                     f"chamber. That bill became law.")
     if est["ai_n"] >= mod.MIN_N:
         paras.append(f"Among the {nums.n(est['ai_n'])} AI bills in that group, {nums.n(est['ai_law'])} "
                      f"became law.")
