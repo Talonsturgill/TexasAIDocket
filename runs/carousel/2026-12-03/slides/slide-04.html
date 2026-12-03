@@ -18,7 +18,7 @@
 <div class="lab plain" id="lab300">300 feet</div>
 <div class="lab plain" id="lab500">500 feet</div>
 <div class="lab plain" id="lab1000">1,000 feet</div>
-<script>window.FIG = {"building_setback_m": 91, "gen_setback_m": 152, "motion_gen_setback_m": 305, "gen_over_building": 1.7, "motion_gen_multiple": 2, "building_setback_ft": 300, "gen_setback_ft": 500, "motion_gen_setback_ft": 1000};</script>
+<script>window.FIG = {"vote_for": 6, "vote_against": 1, "fee_vote_for": 7, "fee_vote_against": 0, "noise_db": 57, "building_setback_ft": 300, "gen_setback_ft": 500, "motion_gen_setback_ft": 1000, "interconnect_years": 5, "water_threshold_gpd": 100000, "fee_share_pct": 20, "fee_month": 2264, "agreement_years": 2, "zoning_back": "Jan. 26, 2027", "moratorium_hearing": "Dec. 10", "moratorium_days": 90, "building_setback_m": 91, "gen_setback_m": 152, "motion_gen_setback_m": 305, "building_setback_yd": 100, "building_setback_fields": 1.0, "gen_over_building": 1.7, "motion_gen_multiple": 2, "fee_year": 27168, "council_seats": 7, "water_threshold_m3": 378.54, "water_cube_side_m": 7.23, "days_to_hearing": 9, "days_to_zoning": 56, "rule_days": 62};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
 <script src="@@ASSETS@@/js/txcolor.js"></script>
@@ -36,7 +36,7 @@ window.renderReady = (async () => {
    * layout the drawn offsets are measured back and checked against FIG. Nothing else drawn is a figure: the lot widths,
    * houses, trees and the 1.016 m cotton row pitch are drawn to look like a South Plains edge at the same scale. */
   const need = ["building_setback_m", "gen_setback_m", "motion_gen_setback_m", "gen_over_building", "motion_gen_multiple", "building_setback_ft", "gen_setback_ft", "motion_gen_setback_ft"];
-  if (Object.keys(FIG).length !== need.length || need.some(k => typeof FIG[k] !== "number")) throw new Error("frame 4 FIG must carry exactly the eight setback figures");
+  if (need.some(k => typeof FIG[k] !== "number")) throw new Error("frame 4 FIG must carry the eight setback figures");
   [["building_setback_ft", "building_setback_m"], ["gen_setback_ft", "gen_setback_m"], ["motion_gen_setback_ft", "motion_gen_setback_m"]].forEach(([f, m]) => {
     if (Math.round(FIG[f] * 0.3048) !== FIG[m]) throw new Error(f + " and " + m + " disagree");
   });

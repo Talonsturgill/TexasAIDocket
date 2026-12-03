@@ -6,7 +6,7 @@
     9
   ],
   "inputs": {
-    "slides/slide-01.html": "57559185a3fee274d44de24cd795ab400fbef3e1a6fd06f809bcb8f33f529b7c",
+    "slides/slide-01.html": "9539d548c6b2001cda91cf023603d67d044b134b78487d7debf198937d3281bf",
     "render/slide-01.png": "439f3269275219ca28bf86aa617d979a1af3cf7e0598fa553150129c2eebdd62",
     "assets/js/deck/2026-12-03-fenceline-bespoke.js": "a3585c04462bd4cda1eb717a7c1cb7ffff73845b2bd6b42b083ee49ab2fc4952",
     "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
@@ -19,7 +19,7 @@
     "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
     "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
     "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-    "slides/slide-03.html": "81a91a1533b97e51ddf5a35ff50e0390795b9a191dc30fba59c2dd50db1f8eb5",
+    "slides/slide-03.html": "f156abcf5c4639c98126f27c6da4d5c3de63611f1c85c49eb14d44f00c043bb9",
     "render/slide-03.png": "448783743cd20a5a32919e5dd944e4a6e9853dc87f7bdf75c695f7b638ce05b7",
     "slides/slide-09.html": "5274e56855c52534d402389895600b5f298fe34a977de395e9c3aea75cfdb90f",
     "render/slide-09.png": "dc81dd719bd201b57d13ec48ccdb88f9c10144670731ecd0fecd3c3cdcef78ab"
@@ -56,7 +56,7 @@
   "review": {
     "decision": "accept",
     "inputs": {
-      "slides/slide-01.html": "57559185a3fee274d44de24cd795ab400fbef3e1a6fd06f809bcb8f33f529b7c",
+      "slides/slide-01.html": "9539d548c6b2001cda91cf023603d67d044b134b78487d7debf198937d3281bf",
       "render/slide-01.png": "439f3269275219ca28bf86aa617d979a1af3cf7e0598fa553150129c2eebdd62",
       "assets/js/deck/2026-12-03-fenceline-bespoke.js": "a3585c04462bd4cda1eb717a7c1cb7ffff73845b2bd6b42b083ee49ab2fc4952",
       "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
@@ -69,7 +69,7 @@
       "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
       "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
       "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-      "slides/slide-03.html": "81a91a1533b97e51ddf5a35ff50e0390795b9a191dc30fba59c2dd50db1f8eb5",
+      "slides/slide-03.html": "f156abcf5c4639c98126f27c6da4d5c3de63611f1c85c49eb14d44f00c043bb9",
       "render/slide-03.png": "448783743cd20a5a32919e5dd944e4a6e9853dc87f7bdf75c695f7b638ce05b7",
       "slides/slide-09.html": "5274e56855c52534d402389895600b5f298fe34a977de395e9c3aea75cfdb90f",
       "render/slide-09.png": "dc81dd719bd201b57d13ec48ccdb88f9c10144670731ecd0fecd3c3cdcef78ab"
@@ -78,15 +78,15 @@
       {
         "slide": 1,
         "role": "cover",
-        "subject": "Two rough sawn pine lath stakes with long pink flagging stand in furrowed red South Plains cotton stubble. A taut pink string runs across both stakes' feet. On the horizon are a silvered cedar privacy fence, a brick ranch house with a white gable, chimney and attic vent, and dark green yard trees. The loose lint on the soil is now smooth, rounded white bolls with soft highlights. The faceted chips are gone.",
-        "visual_consequence": "Without the headline, a reader sees a surveyed line staked out on empty harvested farmland right behind somebody's back fence. Nothing is built past the fence. The bolls now read as soft cotton at native size (crops r3c1, r3c2 and r2c2), so the field says harvested cotton rather than gravel. The stake row, pink string and house still read in one second at feed size.",
-        "weakness": "The new bolls are uniform, glossy, egg-shaped ovoids with a faint pale halo. The largest ones, in the foreground at r3c2 x 440 to 650 and y 270 to 360, read as pebbles or eggs rather than fibrous lint. Unchanged from before, and accepted then: the pink string is a flat, unshaded bar with no sag. The stakes meet the soil flat. The bottom-centre stubble is a cluster of large untextured dowel cylinders that rises into the site-line band.",
-        "repair": "None required for the audition. For the panel, break the bolls' silhouettes with a few lumpy lobes and lower their gloss so they read as fibre. Drop the bottom-centre dowel cluster below the frame.",
+        "subject": "Two rough sawn pine lath stakes with long pink flagging stand in furrowed red South Plains cotton stubble. A taut pink string runs across the stakes' feet. Behind a silvered cedar privacy fence are a brick ranch house with a white gable, chimney and attic vent, and dark green yard trees. Smooth, rounded white bolls lie on the soil.",
+        "visual_consequence": "Without the headline, a reader sees a surveyed line staked out on empty harvested farmland right behind somebody's back fence, with nothing built past the fence. The stake row, the pink string and the house read in one second at feed size. The rendered frame looks the same as the one accepted in the prior review, so the FIG line change made no visible difference.",
+        "weakness": "Unchanged from the accepted review. The bolls are uniform, glossy, egg-shaped ovoids. The largest ones, in the right foreground near display x 1130 to 1280 and y 1530 to 1600, read as pebbles or eggs rather than lint. The pink string is a flat, unshaded bar with no sag. The stakes meet the soil flat. A cluster of large untextured dowel cylinders at bottom centre rises into the site-line band.",
+        "repair": "None required for the audition. For the panel, give the bolls lumpy lobes and lower their gloss so they read as fibre. Drop the bottom-centre dowel cluster below the frame.",
         "encoding_reads": true,
         "dominant_subject_finished": true,
         "feed_legible": true,
         "inputs": {
-          "slides/slide-01.html": "57559185a3fee274d44de24cd795ab400fbef3e1a6fd06f809bcb8f33f529b7c",
+          "slides/slide-01.html": "9539d548c6b2001cda91cf023603d67d044b134b78487d7debf198937d3281bf",
           "render/slide-01.png": "439f3269275219ca28bf86aa617d979a1af3cf7e0598fa553150129c2eebdd62",
           "assets/js/deck/2026-12-03-fenceline-bespoke.js": "a3585c04462bd4cda1eb717a7c1cb7ffff73845b2bd6b42b083ee49ab2fc4952",
           "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
@@ -104,9 +104,9 @@
       {
         "slide": 3,
         "role": "evidence",
-        "subject": "One football field cut into harvested cotton, seen from above and behind the brick ranch house roof. White chalk yard lines ripple over the furrow ridges between white sidelines, with a yellow galvanized goalpost at each end. The near end meets the pink property line at a chain-link back fence, where the resident stands small, from behind. Empty striped cotton rows and a few mesquite run to a pink haze horizon.",
-        "visual_consequence": "At thumbnail size it reads as a football field in one second, from the yellow uprights and the repeated stripes. The field starts at the neighbor's pink line and ends at the far goalpost, with nothing beyond. That makes 300 feet a distance a reader can picture. The chalk breaking over each furrow ridge gives the surface real relief under the low sun. The tree and the near upright cast shadows across the stripes, and the resident gives human scale. This was the hardest planned frame. It is unchanged since the last review, and its native tiles still show a finished dominant subject.",
-        "weakness": "The near goalpost's foot stands a short way past the pink line rather than on it, so the near goal line is implied by the pink rather than shared with it. The far field's fine rows show faint line aliasing at the top right. The dark stubble fringe along the field's far edge reads as scattered black specks. The house roof at the bottom is a dark purple slab, readable only because the chimney is there.",
+        "subject": "One football field cut into harvested cotton, seen from above and behind the brick ranch house roof. White chalk yard lines ripple over the furrow ridges between white sidelines, with a yellow goalpost at each end. The near end meets the pink property line at a chain-link back fence, where the resident stands small, seen from behind. Empty striped cotton rows and a few mesquite run to a pink haze horizon.",
+        "visual_consequence": "At thumbnail size it reads as a football field in one second, from the yellow uprights and the repeated stripes. The field starts at the neighbor's pink line and ends at the far goalpost with nothing beyond, so 300 feet becomes a distance a reader can picture. The chalk breaking over each furrow ridge gives the surface relief. The tree and the near upright cast shadows across the stripes. The resident gives human scale. This is the hardest planned frame, and the rendered frame looks the same as the one accepted in the prior review. The FIG line change made no visible difference.",
+        "weakness": "Unchanged from the accepted review. The near goalpost's foot stands a short way past the pink line rather than on it. The far field's fine rows show faint line aliasing at the top right. The dark stubble fringe along the field's far edge reads as scattered black specks. The house roof at the bottom is a dark purple slab that reads as a roof only because the chimney is there.",
         "repair": "None required.",
         "encoding_reads": true,
         "dominant_subject_finished": true,
@@ -123,7 +123,7 @@
           "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
           "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
           "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-          "slides/slide-03.html": "81a91a1533b97e51ddf5a35ff50e0390795b9a191dc30fba59c2dd50db1f8eb5",
+          "slides/slide-03.html": "f156abcf5c4639c98126f27c6da4d5c3de63611f1c85c49eb14d44f00c043bb9",
           "render/slide-03.png": "448783743cd20a5a32919e5dd944e4a6e9853dc87f7bdf75c695f7b638ce05b7"
         }
       },
@@ -163,7 +163,7 @@
   },
   "frame_inputs": {
     "1": {
-      "slides/slide-01.html": "57559185a3fee274d44de24cd795ab400fbef3e1a6fd06f809bcb8f33f529b7c",
+      "slides/slide-01.html": "9539d548c6b2001cda91cf023603d67d044b134b78487d7debf198937d3281bf",
       "render/slide-01.png": "439f3269275219ca28bf86aa617d979a1af3cf7e0598fa553150129c2eebdd62",
       "assets/js/deck/2026-12-03-fenceline-bespoke.js": "a3585c04462bd4cda1eb717a7c1cb7ffff73845b2bd6b42b083ee49ab2fc4952",
       "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
@@ -189,7 +189,7 @@
       "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
       "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
       "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-      "slides/slide-03.html": "81a91a1533b97e51ddf5a35ff50e0390795b9a191dc30fba59c2dd50db1f8eb5",
+      "slides/slide-03.html": "f156abcf5c4639c98126f27c6da4d5c3de63611f1c85c49eb14d44f00c043bb9",
       "render/slide-03.png": "448783743cd20a5a32919e5dd944e4a6e9853dc87f7bdf75c695f7b638ce05b7"
     },
     "9": {
@@ -210,9 +210,9 @@
   },
   "needs_review": [],
   "shipped_inputs": {
-    "slides/slide-01.html": "57559185a3fee274d44de24cd795ab400fbef3e1a6fd06f809bcb8f33f529b7c",
+    "slides/slide-01.html": "9539d548c6b2001cda91cf023603d67d044b134b78487d7debf198937d3281bf",
     "slide-01.png": "439f3269275219ca28bf86aa617d979a1af3cf7e0598fa553150129c2eebdd62",
-    "slides/slide-03.html": "81a91a1533b97e51ddf5a35ff50e0390795b9a191dc30fba59c2dd50db1f8eb5",
+    "slides/slide-03.html": "f156abcf5c4639c98126f27c6da4d5c3de63611f1c85c49eb14d44f00c043bb9",
     "slide-03.png": "448783743cd20a5a32919e5dd944e4a6e9853dc87f7bdf75c695f7b638ce05b7",
     "slides/slide-09.html": "5274e56855c52534d402389895600b5f298fe34a977de395e9c3aea75cfdb90f",
     "slide-09.png": "dc81dd719bd201b57d13ec48ccdb88f9c10144670731ecd0fecd3c3cdcef78ab"

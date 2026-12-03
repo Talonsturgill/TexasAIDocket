@@ -44,7 +44,7 @@
       "fails": [],
       "warns": [
         "console error: FRAME04 S 2.984 px/m, y300 838.5 y500 656.5 y1000 200.0 ratio 2.007 1.670",
-        "console error: TXBENCH: RELIEF {\"height_range\":32.63118267059326,\"materials\":20,\"cast_fraction\":0.6160168038408779,\"area\":1,\"render_ms\":5048.4000000003725}",
+        "console error: TXBENCH: RELIEF {\"height_range\":32.63118267059326,\"materials\":20,\"cast_fraction\":0.6160168038408779,\"area\":1,\"render_ms\":5110.5}",
         "busy art under text (bg edge density 0.04) beneath 'On-site power would sit 500 feet back' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
         "busy art under text (bg edge density 0.05) beneath 'That is 1.7 times the building line. The' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
         "busy art under text (bg edge density 0.06) beneath 'On-site power generation' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
@@ -86,7 +86,7 @@
       "file": "slide-07.html",
       "fails": [],
       "warns": [
-        "console error: TXBENCH: RELIEF {\"height_range\":82.33881831169128,\"materials\":16,\"cast_fraction\":0.7603031550068587,\"area\":1,\"render_ms\":9265.899999999907}"
+        "console error: TXBENCH: RELIEF {\"height_range\":82.33881831169128,\"materials\":16,\"cast_fraction\":0.7603031550068587,\"area\":1,\"render_ms\":10000.89999999851}"
       ],
       "bands": [
         0.771,

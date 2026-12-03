@@ -95,9 +95,9 @@ Named and not fixed, for the next run and the weekly pass: the cotton stubble on
 | claims         | PASS   | 26 verified claim(s) |
 | render         | PASS   | 9 slide(s) |
 | qa             | WARN   | 0 fail(s), 6 warn(s) |
-| aggregates     | PASS   | 10 declaration(s), 13 numeric phrase(s) in the render, all re-derived |
+| aggregates     | STALE  | aggregate_report.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
 | assembly       | PASS   | 9 slide(s), 9.98 MB, vector |
-| score          | WARN   | 7.4 at the round cap after 3 round(s), the finished deck ships; 8.0 top rung, shortfall named |
+| score          | STALE  | score.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
 | labels         | PASS   | 60 claim id(s) checked, every label beside one traces to the shape its claim proves |
 | quantifiers    | PASS   | 79 published string(s) read from one list, every universal names its set |
 | verbatim       | WARN   | no dossier declares a `verbatim:` block, so no on-frame string was held to a quote |
@@ -117,3 +117,4 @@ Named and not fixed, for the next run and the weekly pass: the cotton stubble on
 - `ship_images.py` exit 0; six frames and the og image ship as PNG because their WebP fell under the 40 dB floor even at quality 96. `art_preflight.py --archive` bound the delivered images. `measure_shipped.py` wrote measurements.json.
 - Phase 16 step 5: docket_build --validate, site_fresh_check, house_style_check, schema_check, port_audit, media_check, seo_check and schema_contract all exit 0 on the final build. `schema_contract` first reported a new `related` field this run had put on tx-2026-0408; the field was removed rather than recorded. `tests/article_edition.mjs` could not resolve Playwright from this container's Node; CI runs it.
 - Looked at /articles/2026-12-03/ at desktop and phone width and the front page: the article, its dek, byline and the nine slides render; slides below the fold are lazy loaded.
+- CI's first run on the pull request went red on `gates` (shipped_check, three findings on this run): every slide's FIG line had to be rewritten by `fig_inject.py` (frame 4's own assertion demanded exactly eight keys and was relaxed to "carries the eight", pixels byte-identical on all six re-rendered frames); the PDF was assembled without the deck's title and was re-assembled with it; the topics ledger prose spelled out counts ("two", "one", "five") the run did not compute, and was reworded. The art director rechecked frames 1 and 3 after the FIG change and accepted. `shipped_check --run 2026-12-03` then passed here.
