@@ -270,6 +270,25 @@ def _spell(n: int) -> str:
 
 
 # ------------------------------------------------------------------ the nodes
+# THE PERSON WHO BUILDS THE PUBLICATION, defined once. The footer credit, the about page and the
+# Organization node all read these two values, so the name and the profile cannot drift apart.
+# The owner asked on 2026-12-02 for a "built by" credit so a reader can connect the publication
+# to the person behind it. The URL is the same LinkedIn profile the Alaska AI about page links.
+BUILDER_NAME = "Talon Sturgill"
+BUILDER_URL = "https://www.linkedin.com/in/talonsturgill"
+
+
+def builder_node(ctx: Ctx) -> dict:
+    """The founder as a Person, with `sameAs` tying this site to the builder's own profile."""
+    return {
+        "@type": "Person",
+        "@id": ctx.url("#founder"),
+        "name": BUILDER_NAME,
+        "url": BUILDER_URL,
+        "sameAs": [BUILDER_URL],
+    }
+
+
 def org_node(ctx: Ctx) -> dict:
     """The publisher, defined once. Everything else points at this by `@id`."""
     node = {
@@ -299,6 +318,7 @@ def org_node(ctx: Ctx) -> dict:
     # than a wrong one but it is still noise in the graph.
     if ctx.same_as:
         node["sameAs"] = list(ctx.same_as)
+    node["founder"] = builder_node(ctx)
     return node
 
 

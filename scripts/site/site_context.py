@@ -765,7 +765,11 @@ def page(*, title: str, desc: str, body: str, depth: int, active: str,
         # the sitemap, so the two surfaces cannot disagree.
         *([lastmod.TOKEN] if revised else []),
         _made_at(),
-    ))
+    )) + (
+        # THE BUILDER CREDIT, the one part of the strip that is a link. The owner asked for it
+        # on 2026-12-02 so a reader can connect the publication to the person who builds it.
+        f'<span>Built by <a href="{schema.BUILDER_URL}" target="_blank" rel="noopener author">'
+        f'{e(schema.BUILDER_NAME)}</a></span>')
 
     # ONE ORGANIZATION NODE, REFERENCED BY `@id` EVERYWHERE ELSE. This used to repeat the whole
     # publisher object on all 148 pages, which states the same fact 148 times and builds no
