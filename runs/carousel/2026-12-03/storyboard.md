@@ -202,9 +202,9 @@ data_in_art:
   figure: council_seats
   drives: count of dais seats, plates and seated officials, set to council_seats
 type:
-  kicker: "Public comment, Lubbock City Hall"
+  kicker: "Public comment, Lubbock City Council"
   hook: "Residents asked for wider setbacks"
-  dek: "They wanted neighbors protected from persistent noise. Councilman Tim Collins was very concerned about taking away the council's look at each project on its own."
+  dek: "They wanted neighbors protected from persistent noise. Councilman Tim Collins opposed a limited use route that would take case by case review away from the council."
 ```
 
 ```yaml
@@ -273,7 +273,7 @@ data_in_art:
 type:
   kicker: "Lubbock zoning draft"
   hook: "300 feet back, one football field"
-  dek: "The draft would set buildings 300 feet back where a site borders property outside the light and general industrial districts. That is 100 yards, goal line to goal line. Large data centers there would need project by project approval."
+  dek: "The draft would set buildings 300 feet back where a site borders property outside the light and general industrial districts. That is 100 yards, goal line to goal line. Large data centers inside those districts would need project by project approval."
 ```
 
 ```yaml
@@ -342,7 +342,7 @@ data_in_art:
 type:
   kicker: "On-site power generation"
   hook: "On-site power would sit 500 feet back"
-  dek: "That is 1.7 times the building line. Councilman Tim Green's motion carried 1,000 feet, twice the draft. It would have allowed data centers as a limited use and given up to five years to secure grid interconnection."
+  dek: "That is 1.7 times the building line. The motion under discussion included a 1,000 foot setback, twice the draft. It would have allowed data centers as a limited use and given up to five years to secure grid interconnection."
 ```
 
 ```yaml
@@ -628,7 +628,7 @@ primary_image:
   - right
   - bottom
 accent: '#FF4FA3'
-claims: [c1, c4, c6, c16, c22]
+claims: [c1, c4, c6, c22]
 job: THE WAY IN. Still open. Nothing is adopted, and the questions residents raised are still open.
 numerals: []
 depth:
@@ -670,8 +670,8 @@ data_in_art:
   figure: building_setback_m
   drives: distance of the stake from the fence line, set to building_setback_m, the length of the tape run
 type:
-  kicker: "Lubbock City Hall"
+  kicker: "Lubbock City Council"
   hook: "Nothing is adopted. The questions are open."
-  dek: "Residents asked who would pay if a facility shuts down. City Attorney Matt Wade is to bring back options. How an expansion at an existing business would be treated is still open."
+  dek: "City Attorney Matt Wade is to bring back options that reflect the amendments the council discussed. How an expansion at an existing business would be treated is still open."
 ```
 

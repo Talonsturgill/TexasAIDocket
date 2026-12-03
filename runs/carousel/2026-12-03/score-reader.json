@@ -1,0 +1,72 @@
+{
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.0,
+   "why": "Bespoke LOOK V2 deck, read frame by frame on the renders and the contact sheet. Three frames are strong. Slide 3 is the football field in cotton stubble, drawn to the 300 foot setback, with goalposts, pink goal line and a long cast shadow, and it reads as football in a second at feed size. Slide 6 is a clear cube of water with caustics beside a brick ranch house, and the person and house make the scale obvious. Slide 7's five galvanized tanks with one full show 20% physically, with cast shadows inside every wall and a chained brass valve. Slides 5 and 2 are sound. Four frames pull the score down. Slide 9 is the close, and it contradicts its own '300 feet' pill. The house, fence and resident read about 25 m away. An orange tape segment floats from the stake tie (around x 410 to 700, y 1560 to 1660 in the 1600 px view). The stake foot meets the soil with no mound or contact. The stubble is pastel cylinders. Slide 4's TXBENCH relief measures well (300/500/1,000 ft offsets ratio 1.68 and 1.96, logged as 2.007 and 1.670), but at feed size the largest area is flat striped brown. The 500 and 1,000 ft grooves read as thin lines rather than modelled channels, and a second half-cut roof row sits under the footer band. Slide 8 has one rule in a flat blue void, and the 'brushed steel' reads as white plastic. Slide 1's lower half is empty raked soil with identical stick stubble and faceted low-poly lint rocks. This fits the 7 descriptor (strong overall, with frames leaning on primitives), stretched across more than one frame."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.5,
+   "why": "Bespoke, so judged on the spine. It holds: periwinkle sky, apricot key, red South Plains soil, the serif headline over a sans dek, mono kicker and counter, and the site line on all nine. The pink accent keeps one meaning, a line limits are measured from: stakes (1), goal line (3), relief ridge (4), pin under the meter (5), flagging and pin (9). The plum-jacket resident recurs on 1, 2, 3, 6 and 9. Each picture is its own world and camera, as bespoke asks. Two things sit outside. Slide 8's saturated electric blue void is cooler and flatter than the other eight. The declared out-and-back camera move (1 to 9) does not read, because neither bookend shows the 91 m distance."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.0,
+   "why": "Every numeral traces. 6 to 1 and Jan 26th 2027 trace to c1, 7 to 0 to c2, 57 to c5, 300 to c6, 500 to c7, 1,000 to c10, five years to c11, 100,000 to c17, 20% and Block 1 to c18, $2,264 to c19, 90 and Dec 10th to c23. 1.7, 100 yards and $27,168 are computed and labelled ('computed from the staff estimate'). The city's agenda and PDFs were refused on robots.txt and the refusal is disclosed, so leaning on Lubbock Lights is honest. That is a primary that existed and was not used, which is the 7 descriptor. Three phrasings run looser than the source. (a) Slide 4 says 'Councilman Tim Green's motion carried 1,000 feet'. c10 says only 'the motion under discussion', so the join to Green is inferred. 'Carried' is also the parliamentary word for passed, and a reader will believe Green's motion passed when the item was postponed. (b) Slide 6, 'The fee would start at 100,000 gallons a day', drops c17's 'new industrial and manufacturing developments'. Inside a data center deck, a reader assumes a data center fee. (c) Slide 9's '300 feet' pill labels a visible distance of roughly 25 m. The showrunner says the scene is modelled at 91 m behind a long lens, but the picture tells the reader otherwise. None of these is a fabrication. They are not hard fails."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 7.5,
+   "why": "A Texan learns what happened (rules postponed 6 to 1, fee advanced 7 to 0), who (Lubbock City Council, Mayor McBrayer, councilmen Green and Collins, City Attorney Wade), where (Lubbock), and the dates (Dec 10th moratorium hearing, Jan 26th 2027 rules, fee second reading undated) on slide 8 and in the caption. The stakes are concrete: one football field of setback, 57 dB at the fence, a cube of water a day, $2,264 a month. What holds it under 10: no frame tells the reader what they can do. Slide 9 closes on 'The questions are open' rather than on the Dec 10th public hearing, the one dated way in. Slide 8 never says what the 90 day moratorium would pause. The county is never named on a frame."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Slide 3 is a real turn, from vote to a distance you can picture. Kickers on 6 and 7 now mark the water fee as a separate 7 to 0 measure, and 9 no longer repeats 8's dates. The cover is weaker. A paraphrased mayor line over a stubble field doesn't promise anything a swipe pays off. Slide 2 brings in Collins' objection to 'taking away the council's look at each project' two frames before slide 4 explains the limited-use motion he was objecting to, so a reader meets the rebuttal before the proposal. Slide 4 is the densest frame (three pills and a four-line dek) right after the deck's peak. The close lands on open questions without a next step."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "Specific and on register: 'That is 100 yards, goal line to goal line' (3) is a Texan's way of saying a distance, and 'Nothing is adopted' is honest without doom. The house rules hold in what I read: no colons or semicolons, ordinal dates, no year on December dates, no banned words. One flat, translated-sounding line: slide 2's 'Councilman Tim Collins was very concerned about taking away the council's look at each project on its own'. Slide 4's dek reads like minutes. The caption's opener, 'Lubbock's 7 to 0 vote was about water', is a good hook."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 6.5,
+   "why": "The topic is clear inside the 30 day window. I checked ledger/carousel/topics.json from no. 70 to no. 92, and no Lubbock zoning or fee deck appears. The people tone, the fence-line concept and the water cube are fresh. The opening move and key props echo no. 74 (2026-11-11, Starbase), three weeks ago. That deck was a local data center hearing with a 90 day moratorium, built on a pulled survey lath, flagged stakes run to the horizon, a hearing room and a lectern. This deck rebuilds flagged survey lath stakes (1, 9), a hearing room with a lectern (2) and a 90 day moratorium beat (8). Another local data center governance deck that close is a familiar move."
+  }
+ ],
+ "weighted_score": 7.14,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Rebuild slide 9 at the true 91 m, with the stake seated in a soil mound in the foreground, the tape lying flat in the furrow and the house small at the fence, and end its dek on the December 10th moratorium hearing (c23) as the reader's dated way in, so the close both proves the deck's own measurement and tells a Lubbock reader what comes next.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 9,
+   "problem": "The close contradicts its '300 feet' pill: the house, fence and resident read about 25 m away. An orange tape segment arcs in the air from the stake tie. The stake foot has no mound or contact shadow. The stubble is untextured pastel cylinders, and the lower third is a plum vignette smear.",
+   "fix": "Shorten the lens and set the camera at the stake so the house and resident sit small at 91 m on the horizon. Bury the stake foot in a soil mound with TXT.contact, lay the tape flat in the furrow from stake foot to pin with no aerial segment, and reuse slide 1's stubble geometry."
+  },
+  {
+   "slide": 4,
+   "problem": "The relief's largest region reads as flat striped brown at feed size. The 500 and 1,000 ft copper grooves are thin lines rather than measured channels, and a half-cut second roof row sits under the footer band.",
+   "fix": "Cut the 500 ft line as a broad copper channel with a lit lip and a shadowed inner wall, raise the cotton rows to cast real shadows, and crop so the roof row ends at the footer instead of repeating under it."
+  },
+  {
+   "slide": 8,
+   "problem": "One rule in a flat electric blue void across the upper half, out of the deck's periwinkle and apricot palette. The 'brushed steel' rule renders as white plastic.",
+   "fix": "Replace the flat wall with the v2people studio sweep under the apricot key, and give the rule an anisotropic brushed steel material so its edge catches the key."
+  },
+  {
+   "slide": 1,
+   "problem": "The lower half is empty raked soil with identical orange stick stubble, and the lint clumps are faceted low-poly rocks. The fence sits about 20 m behind the stakes, so the cover does not stage the distance the deck is about.",
+   "fix": "Drop the camera low and forward so the nearest flagged stake and its contact shadow fill the lower third, and swap the faceted rocks for soft lint bolls."
+  }
+ ]
+}

@@ -10,10 +10,10 @@ Technique planned: txthree TXT.interior, warm window key and plum fill, never da
 Focal: the resident's back at the lectern.
 
 ## The copy (fixed)
-- kicker: `Public comment, Lubbock City Hall`
+- kicker: `Public comment, Lubbock City Council`
 - counter: `02 / 09`
 - headline (verbatim): `Residents asked for wider setbacks`
-- dek (verbatim): `They wanted neighbors protected from persistent noise. Councilman Tim Collins was very concerned about taking away the council's look at each project on its own.`
+- dek (verbatim): `They wanted neighbors protected from persistent noise. Councilman Tim Collins opposed a limited use route that would take case by case review away from the council.`
 - labels (optional, keep any you use verbatim): []
 - claim ids (the `src` furniture): `c12 c16`
 

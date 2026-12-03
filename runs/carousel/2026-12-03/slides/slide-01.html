@@ -45,7 +45,7 @@ window.renderReady = (async () => {
   const SETBACK = FIG.building_setback_m;
   if (!(SETBACK > 0 && SETBACK < 1000)) throw new Error('building_setback_m is not a length: ' + SETBACK);
   if (FIG.vote_for + FIG.vote_against !== 7) throw new Error('the vote figures do not make a seven seat council');
-  const CAM = [3.2, 1.2, SETBACK + 18];
+  const CAM = [5.0, 0.8, SETBACK + 7.8];   /* round 2: low and forward, the nearest flagged stake fills the lower third */
 
   const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.1, far: 5000 });
   const f = CH.bearing(TXT, YAW_FROM_SUN), YAW = Math.atan2(f[0], f[1]) + Math.PI, cy = Math.cos(YAW), sy = Math.sin(YAW);
@@ -124,7 +124,7 @@ window.renderReady = (async () => {
 
   /* ---- CAMERA, SKY, GROUND, KEY ---- */
   const from = wp(...CAM);
-  const look = CH.aim(THREE, R, TXT, from, wp(-3, 0, 0), 540, 742, FOV);
+  const look = CH.aim(THREE, R, TXT, from, wp(-3, 0, 0), 540, 800, FOV);
   TXT.frame(R, { fov: FOV, from, look });
   TXT.sky(R, Object.assign({}, TXT.worlds.v2people, { clouds: 0.22, fogDensity: 0.0058 }));
   TXT.ground(R, { surface: 'dirt', color: 0x9a5236, size: 5000, tile: 4, seed: 1203 });

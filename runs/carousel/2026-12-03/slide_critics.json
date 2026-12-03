@@ -626,5 +626,47 @@
   "verdict": "rework",
   "render_sha256": "551f793b5a35c3dccab67a79c92426e967dd70fecb08af4a42a6116032a98ced",
   "round": 5
+ },
+ {
+  "slide": 1,
+  "score": 6.6,
+  "verdict": "rework",
+  "landed": [
+   "Camera low and aside landed: stakes and pink string fill the lower half, house behind. Resident and pin dropped from view."
+  ],
+  "fixes": [
+   "Rebuild the foreground stubble as tapered gnarled stalks with fibrous lint.",
+   "Separate fence pickets, cap rail, posts; lower key for long raking shadows."
+  ],
+  "render_sha256": "2b1668e4170a61f4e70bff4859637b8426e1a2e8775cc0e04cd8d1f1342d75fd",
+  "round": 6
+ },
+ {
+  "slide": 4,
+  "score": 7.6,
+  "verdict": "rework",
+  "landed": [
+   "The 500 ft channel now the heaviest horizontal; geometry honest; copy honest."
+  ],
+  "fixes": [
+   "Replace flat white speckle with raised bolls and clear them from behind the type.",
+   "Darken the channel floor so it reads cut, not raised."
+  ],
+  "render_sha256": "736102d8ebc0811bd3a6cdf8533e23ee54334d754066b6e3a9e1020c8bb393a2",
+  "round": 6
+ },
+ {
+  "slide": 9,
+  "score": 7.4,
+  "verdict": "rework",
+  "landed": [
+   "Scale fix landed: fence, houses and tower small on the horizon at 91 m."
+  ],
+  "fixes": [
+   "Join the tape to the stake foot with a visible wrap and a pink last run.",
+   "Bring the resident to 4 to 5 percent of frame height; vary the stubble."
+  ],
+  "render_sha256": "c17c7c37606f92f02ac1bd1f32e1990efac2b4e740cb80bffe9c39ba66b6ab02",
+  "round": 6
  }
 ]

@@ -13,7 +13,7 @@
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
 <h1 class="hook" id="hook" style="left:80px; top:800px; width:540px; text-align:left">Residents asked for wider setbacks</h1>
-<p class="dek" id="dek" data-follow="22" style="left:82px; width:540px; font-size:25px; line-height:1.36; text-align:left">They wanted neighbors protected from persistent noise. Councilman Tim Collins was very concerned about taking away the council's look at each project on its own.</p>
+<p class="dek" id="dek" data-follow="22" style="left:82px; width:540px; font-size:25px; line-height:1.36; text-align:left">They wanted neighbors protected from persistent noise. Councilman Tim Collins opposed a limited use route that would take case by case review away from the council.</p>
 
 <script>window.FIG = {"council_seats": 7};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
@@ -30,7 +30,7 @@ import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 window.renderReady = (async () => {
   const TXT = init(THREE);
-  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Public comment, Lubbock City Hall", counter: "02 / 09", src: "c12 c16", fit: { min: 68, max: 84, maxLines: 3 } });
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Public comment, Lubbock City Council", counter: "02 / 09", src: "c12 c16", fit: { min: 68, max: 84, maxLines: 3 } });
   const FIG = window.FIG;
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
@@ -128,7 +128,7 @@ window.renderReady = (async () => {
     const wp = new THREE.Vector3(); cg.getWorldPosition(wp);
     const q = new THREE.Quaternion(); cg.getWorldQuaternion(q);
     const yaw = new THREE.Euler().setFromQuaternion(q, 'YXZ').y;
-    const p = K.make('person', { role: 'official', pose: 'sit_read', seed: 40 + i * 3, headPitch: 0.5, detail: 'low' });
+    const p = K.make('person', { role: 'official', pose: 'sit_read', hat: 'none', seed: 40 + i * 3, headPitch: 0.5, detail: 'low' });
     p.position.set(wp.x, wp.y + 0.02, wp.z + 0.06 * Math.cos(yaw)); p.rotation.y = yaw;
     TXT.add(R, shadowAll(p)); officials.push(p);
   });
@@ -144,7 +144,7 @@ window.renderReady = (async () => {
   const pbb = new THREE.Box3().setFromObject(pod), PCX = (pbb.min.x + pbb.max.x) / 2, PBZ = pbb.max.z;
   document.body.dataset.podium = [pbb.min.x, pbb.max.x, pbb.min.z, pbb.max.z, pbb.max.y].map((v) => v.toFixed(2)).join(',');
   /* the resident faces the dais (-z) and holds both arms out as far as they go: the ask is "wider" */
-  const RES = K.make('person', { role: 'resident', seed: 7, pose: 'stand', shirt: 0x4a1d50, trousers: 0x2a2e4a, headPitch: -0.05,
+  const RES = K.make('person', { role: 'resident', seed: 7, pose: 'stand', hat: 'none', shirt: 0x4a1d50, trousers: 0x2a2e4a, headPitch: -0.05,
     hands: [[0.52, 1.2, 0.36], [-0.5, 1.15, 0.38]] });
   RES.rotation.y = Math.PI; RES.position.set(PCX, 0, PBZ + 0.17);
   TXT.add(R, shadowAll(RES)); TXT.contact(R, RES);

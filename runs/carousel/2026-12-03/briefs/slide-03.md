@@ -13,7 +13,7 @@ Focal: the field running away from the house to the far goalpost.
 - kicker: `Lubbock zoning draft`
 - counter: `03 / 09`
 - headline (verbatim): `300 feet back, one football field`
-- dek (verbatim): `The draft would set buildings 300 feet back where a site borders property outside the light and general industrial districts. That is 100 yards, goal line to goal line. Large data centers there would need project by project approval.`
+- dek (verbatim): `The draft would set buildings 300 feet back where a site borders property outside the light and general industrial districts. That is 100 yards, goal line to goal line. Large data centers inside those districts would need project by project approval.`
 - labels (optional, keep any you use verbatim): ["300 feet", "100 yards"]
 - claim ids (the `src` furniture): `c6 c26`
 

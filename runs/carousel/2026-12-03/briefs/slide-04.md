@@ -13,7 +13,7 @@ Focal: the two copper grooves, the far one exactly twice as far from the pink li
 - kicker: `On-site power generation`
 - counter: `04 / 09`
 - headline (verbatim): `On-site power would sit 500 feet back`
-- dek (verbatim): `That is 1.7 times the building line. Councilman Tim Green's motion carried 1,000 feet, twice the draft. It would have allowed data centers as a limited use and given up to five years to secure grid interconnection.`
+- dek (verbatim): `That is 1.7 times the building line. The motion under discussion included a 1,000 foot setback, twice the draft. It would have allowed data centers as a limited use and given up to five years to secure grid interconnection.`
 - labels (optional, keep any you use verbatim): ["300 feet", "500 feet", "1,000 feet"]
 - claim ids (the `src` furniture): `c6 c7 c9 c10 c11`
 

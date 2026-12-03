@@ -14,7 +14,7 @@
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
 <h1 class="hook" id="hook" style="left:80px; top:420px; width:520px; text-align:left">On-site power would sit 500 feet back</h1>
-<p class="dek" id="dek" style="left:82px; top:690px; width:700px; font-size:24px; line-height:1.34">That is 1.7 times the building line. Councilman Tim Green's motion carried 1,000 feet, twice the draft. It would have allowed data centers as a limited use and given up to five years to secure grid interconnection.</p>
+<p class="dek" id="dek" style="left:82px; top:690px; width:700px; font-size:24px; line-height:1.34">That is 1.7 times the building line. The motion under discussion included a 1,000 foot setback, twice the draft. It would have allowed data centers as a limited use and given up to five years to secure grid interconnection.</p>
 <div class="lab plain" id="lab300">300 feet</div>
 <div class="lab plain" id="lab500">500 feet</div>
 <div class="lab plain" id="lab1000">1,000 feet</div>
@@ -179,7 +179,7 @@ window.renderReady = (async () => {
          * key that falls into its own shadow, a copper floor, a long lit copper slope up to a polished copper kerb 6.4 px
          * (2.6 mm) proud on the lit south side, whose shadow falls on the rows below. The 1,000 foot line is the small
          * one: a 26 px channel 2.4 px deep with a 12 px rail 4.6 px proud. */
-        { const dd = Y - y500, d = Math.abs(dd);
+        { const dd = (Y - y500) / 1.25, d = Math.abs(dd);   /* round 2: the 500 foot channel cut a quarter again as broad */
           if (d < 40) { const flat = smooth(40, 30, d); h = h * (1 - flat) + 0.6 * flat; if (flat > 0.5) m = ROWS; }
           if (dd > -25 && dd < -17) { h = 0.6 + 2.2 * Math.sin(Math.PI * (dd + 25) / 8); m = COP; }               /* the north lip */
           if (dd >= -17 && dd < 15) {
