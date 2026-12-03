@@ -717,6 +717,13 @@ def about_page(today: str) -> str:
 </section>
 
 <section data-reveal>
+  <h2>Who builds it</h2>
+  <div class="prose">
+    <p>Built by __BUILDER_LINK__.</p>
+  </div>
+</section>
+
+<section data-reveal>
   <h2>Where to begin</h2>
   <ul class="plainlist">
     <li><a href="../record/">The docket</a> shows every tracked decision and whether a public
@@ -734,6 +741,9 @@ def about_page(today: str) -> str:
 </article>
 """
     body = body.replace("__BILLS_LINE__", _about_bills_line())
+    body = body.replace("__BUILDER_LINK__",
+                        f'<a href="{schema.BUILDER_URL}" target="_blank" rel="noopener author">'
+                        f'{schema.BUILDER_LINK_TEXT}</a>')
     return page(
         title=f"About {SITE_NAME}", depth=1, active=None,
         desc="How Texas AI Docket tracks artificial intelligence decisions across Texas and "
