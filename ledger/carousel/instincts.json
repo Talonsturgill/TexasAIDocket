@@ -239,7 +239,8 @@
         "2026-11-20",
         "2026-11-25",
         "2026-11-27",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
       "contradicted": []
     },
@@ -685,7 +686,8 @@
         "2026-11-22",
         "2026-11-25",
         "2026-11-29",
-        "2026-11-30"
+        "2026-11-30",
+        "2026-12-03"
       ],
       "contradicted": []
     },
@@ -792,7 +794,8 @@
         "2026-11-12",
         "2026-11-13",
         "2026-11-20",
-        "2026-11-30"
+        "2026-11-30",
+        "2026-12-03"
       ],
       "contradicted": []
     },
@@ -2071,6 +2074,14 @@
       "learned": "2026-12-02",
       "instinct": "When a surface reads as a flat slab after two material passes, give it geometry that catches the light, such as segments, joints or chamfers, instead of a third shader tweak.",
       "evidence": "No. 92 frame 1's gold crowns stayed a blank slab through a brushed shader and a hue restore. The art director accepted them on the pass that rebuilt each crown as one metre anodised segments with recessed joints.",
+      "confirmed": [],
+      "contradicted": []
+    },
+    {
+      "id": "rescore-judges-get-the-change-list-not-the-cards",
+      "learned": "2026-12-03",
+      "instinct": "Give a re-scoring judge the list of what changed since the last round and never the last round's cards, because a judge handed the old cards describes the old frames.",
+      "evidence": "No. 93 round 2: the reader judge, pointed at the round 1 cards, repeated their description of frames 1 and 9 (house 25 m away, tape floating) after both had been recomposed and accepted by the art director; the round 3 judges, told to judge cold, described the frames as rendered.",
       "confirmed": [],
       "contradicted": []
     }

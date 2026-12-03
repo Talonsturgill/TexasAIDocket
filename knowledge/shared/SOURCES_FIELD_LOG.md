@@ -2795,3 +2795,9 @@ read**: wilcotx.gov, brazoscountytx.gov, mylubbock.us, hayscountytx.gov, leander
 items behind them stay unconfirmed this run. **Lubbock's December 1st postponement is reported only by fox34.com**,
 which the crawl boundary refuses, and was not routed around. **The PUCT RSS feed returned raw XML** to the checker
 and was read through `fetch_doc.py`.
+
+## 2026-12-03 (daily run)
+
+- **tceq.texas.gov failed TLS certificate verification** from this container and answered 503 to WebFetch, so tx-2026-0057, 0058 and 0064 could not be re-verified and were left unstamped with a note. If it repeats, those items go rotten on schedule rather than being stamped from memory.
+- **The Texas Register moved off `sos.state.tx.us`.** Issue pages and rule text now sit under `https://www.sos.texas.gov/texas-register/previous-issue/<id>/html` and `https://www.sos.texas.gov/sites/default/files/register/issue-<id>-<date>/html/...`. The old paths in tx-2026-0255 no longer resolved and were replaced.
+- **Lubbock Lights carried the December 1st Lubbock City Council outcome** that only fox34.com carried yesterday, with a documents page. The city's own agenda and ordinance files on its meeting host are disallowed to this project by robots.txt and were not fetched.
