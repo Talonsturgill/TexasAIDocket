@@ -18,7 +18,7 @@
 | world presets | 13 |
 | kit models | 150 in 10 families |
 | asset libraries | 24 |
-| carousel and shared tools | 81 |
+| carousel and shared tools | 82 |
 | record and site tools the routine names | 22 |
 | agents | 13 |
 | knowledge files | 43 |
@@ -28,6 +28,7 @@
 
 | section | tools |
 |---|---|
+| daily | `reel_plates.py` |
 | costs | `render.py` |
 | nonnegotiables | `bespoke_check.py`, `caption_check.py`, `docket_build.py`, `gridwatch_page.py`, `house_style_check.py`, `shipped_check.py`, `waterwatch_page.py`, `word_ban.py` |
 | context | `arsenal.py`, `crawl_boundary.py`, `dossier_check.py`, `fetch_doc.py` |
@@ -500,6 +501,7 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 | `scripts/carousel/plan_render_check.py` | the plan has to describe the frame that shipped. | --date --self-test | CI self-test, gate table, shipped | 12b |
 | `scripts/carousel/print_ban.py` | the print screen is DELETED, and this is what keeps it deleted. | --assets --run-dir --date --self-test | CI, shipped | state, artwork, 10.5, 11, 12b, 14b, 15 |
 | `scripts/carousel/quantifier_check.py` | A quantifier is a claim about a set, and this deck's sets are measurements. | --self-test | gate table, shipped |  |
+| `scripts/carousel/reel_plates.py` | Render each released slide again with its words hidden, as clean art for the deck Reel. | --slides-dir --out-dir --scale --timeout-ms | CI | daily |
 | `scripts/carousel/run_complete.py` | the run is not done until the deck ships. | --date --run-dir --all --self-test | CI self-test, gate table, shipped | 15 |
 | `scripts/carousel/scene_bounds.py` | the subject the plan named, and whether the camera put it in the frame. | --date --run --all --self-test | shipped |  |
 | `scripts/carousel/ship_images.py` | make the shipped deck weigh what a phone can afford. | --run --all --dry-run --force --keep --self-test | CI self-test | 16 |
@@ -552,7 +554,7 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 | `scripts/site/favicon.py` | the mark in the browser tab, computed from the same statute as the wordmark. | --self-test --write | CI self-test | 7 |
 | `scripts/site/gridwatch_page.py` | the Texas Grid Watch, rendered from the record and nothing else. |  | CI | nonnegotiables, 7 |
 | `scripts/site/house_style_check.py` | the house rules, checked against the site that actually shipped. | --docs --self-test | CI | nonnegotiables, 16 |
-| `scripts/site/indexnow.py` | tell the engines a page changed, instead of waiting to be crawled. | --self-test --dry-run --since --host --strict | CI self-test | 7 |
+| `scripts/site/indexnow.py` | tell the engines a page changed, instead of waiting to be crawled. | --self-test --dry-run --since --previous --prefix --host --strict | CI self-test | 7 |
 | `scripts/site/media_check.py` | every image the published site points at actually exists. | --site --self-test | CI | 7, 16 |
 | `scripts/site/og.py` | the card a shared link becomes. | --self-test --write | CI self-test | 7 |
 | `scripts/site/reverify.py` | the re-check is a DIFF, and only the exceptions are worth a model. | --today --apply --check-notes --self-test | CI | 3 |
