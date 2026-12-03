@@ -157,7 +157,7 @@ def company_page(item: dict, data: dict, dossiers: dict, is_group: bool, today: 
         f"the Comptroller's certified list and nothing else.</p>"
         f'</article>')
     return page(
-        title=f"{name} · {SITE_NAME}",
+        title=f"{name} Texas data centers · {SITE_NAME}",
         desc=_facility_desc(f"Every Texas data center the certified registry puts "
                             f"{name} on, by role."),
         body=body, depth=2, active=None, today=today,
@@ -321,12 +321,27 @@ def datacenters_page(today: str) -> str:
         f'is doing, measured daily.</li>'
         f'</ul>'
         f'</article>')
+    # THE PHRASE PEOPLE SEARCH IS "DATA CENTERS IN TEXAS", and this page was ranked on the
+    # second page for it under a title that never said it. The title leads with the query and
+    # the structured data says what the page is, a collection of the facilities it links.
+    _fac = sorted(((d.get("name") or "", f'facility/{d["slug"]}/') for d in doss
+                   if d.get("slug") and d.get("name")), key=lambda x: x[0].casefold())
     return page(
-        title=f"Texas data centers · {SITE_NAME}",
-        desc="Every data center Texas has certified, the companies behind them, and what was "
-             "filed to build them. Counted from the state's own registers.",
+        title=f"Data centers in Texas, every certified site and who owns it · {SITE_NAME}",
+        desc="Every data center in Texas the state has certified, the companies that own and "
+             "run them, and what was filed to build them. Counted from the state's own "
+             "registers.",
         body=body, depth=1, active="datacenters/", today=today,
-        canonical="datacenters/", revised=False, extra_css="facility.css")
+        canonical="datacenters/", revised=False, extra_css="facility.css",
+        extra_ld=[
+            schema.collection_node(
+                SCHEMA_CTX, name="Data centers in Texas", path="datacenters/",
+                description="Every data center the State of Texas has certified, with the "
+                            "companies behind each one.",
+                count=len(_fac), elements=_fac),
+            schema.breadcrumbs(SCHEMA_CTX, [(SITE_NAME, ""),
+                                            ("Texas data centers", "datacenters/")]),
+        ])
 
 
 def construction_page(data: dict, reg: dict, today: str) -> str:

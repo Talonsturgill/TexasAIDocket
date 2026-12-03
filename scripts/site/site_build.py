@@ -678,7 +678,11 @@ def build(out: Path, today: str) -> dict:
     # A url with no honest date carries no `lastmod`. The element is optional and an absent one
     # reads as "no claim", which is true, where a wrong one costs the whole field its
     # credibility across every url on the site.
-    urls = [u for u in written if u.endswith("index.html")]
+    # A PAGE MARKED NOINDEX IS NOT OFFERED TO SEARCH. Listing it would ask a crawler to fetch a
+    # url and then refuse it, which spends crawl on a no and reads as a sitemap that disagrees
+    # with its own pages.
+    urls = [u for u in written if u.endswith("index.html")
+            and ROBOTS_NOINDEX.strip() not in (out / u).read_text(encoding="utf-8")[:6000]]
     locs = "".join(
         f"<url><loc>{SITE_URL}/{u[:-10]}</loc>"
         + (f"<lastmod>{revised[u]}</lastmod>" if u in revised else "")
