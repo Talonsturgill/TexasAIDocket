@@ -1,0 +1,72 @@
+{
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.0,
+   "why": "Look v2 colour holds on all nine frames: periwinkle sky, red South Plains soil, plum shadows, no black field. Several frames were plainly made for their own sentence. Slide 6 puts a refractive water cube beside a brick ranch house, with a person for scale, caustics and a long contact shadow. Slide 7 shows five tanks with one filled, so 20% is something you can see. Slide 8 has brass pins on a steel rule, with an empty drilled hole for the undated second reading. Slide 3's football field reads as football at feed size. machine_qa logs measured reliefs on 4 (height_range 32.6, 20 materials, cast 0.62) and 7 (82.3, 16, 0.76). The human and organic models hold the score down. Slide 2's resident and the seven officials are mannequins with stiff splayed hands, on a flat violet carpet. Slide 9's 300 ft stake is a plain brown box, and the cream tape runs into an empty middle distance where the resident is a few pixels high. Slide 1's cotton stubble is identical straight sticks and the bolls are white blobs. Its two stakes split the frame symmetrically, and there is no clear subject under the headline. Slide 4 is a strong plan, but machine_qa flags busy art under all three text lines (edge density 0.04 to 0.06)."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 8.0,
+   "why": "The spine is clear and holds. The pink accent means only a line on the ground, on frames 1, 3, 4, 5 and 9, and frames 2, 7 and 8 rightly leave it off. One serif and mono type system and one tone run throughout. The anonymous resident in the plum top recurs on 1, 2, 5, 6 and 9. The camera goes out and back, from the cover's view toward the fence to frame 9's reverse from the 300 ft stake. On the filmstrip the deck reads as one post. The cut to the indoor chamber on 2 and the saturated blue calendar on 8 sit a little outside the field world, but both cuts are declared in the storyboard."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.5,
+   "why": "Every slide numeral traces to the record. The votes 6 to 1 and 7 to 0 (c1, c2), 300, 500 and 1,000 ft (c6, c7, c10), 57 dB (c5), 100,000 gallons (c17) and $2,264 (c19) all match. 1.7 is 500/300 rounded, $27,168 is 2,264 x 12 and is labelled computed, and 100 yards equals 300 ft. The quotes match their claims. Three things lean. First, every fact rests on Lubbock Lights. The city's agenda and ordinance PDFs were refused on robots.txt, which is honest and stated, but it means journalism carries a story where a filing exists. Second, slide 8's headline 'The moratorium has a public hearing December 10th' and its dek line about the effective date rest on c23 and c24, both from a November 30th preview written before the December 1st meeting. c24 is medium confidence, and its quote ('The exact effective date and the timetable for any specific project') does not clearly name the moratorium as its subject. Third, slide 6's cube is hedged 'drawn to illustrate', which is fine. None of this changes what a reader believes enough to be a hard fail."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 7.5,
+   "why": "A Texan learns what happened (rules postponed 6 to 1, fee advanced 7 to 0), who decided (the Lubbock City Council, with the mayor, Collins, Wade and a resident named), where (Lubbock) and two dates (December 10th hearing, January 26th return). The stakes are concrete: one football field of setback, 57 dB at the fence, $2,264 a month kept without a permit. Two things are left unanswered for this reader. The deck never says whether a data center would pay the water fee. Slide 6 says 'industrial and manufacturing developments', yet the caption's opening ('Lubbock's 7 to 0 vote was about water') and the deck's placement imply it does. And the December 10th hearing is shown as a pin with no word that the public can speak there, and no place or time. 'Large data center' is also never sized, because no source defines it. The deck does not say that, so a reader can't tell whether any project they know about is covered."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "The cover headline earns the swipe, and frame 2 pays at once with people in the room. Frames 3 to 5 build the measures outward from the fence, 300 then 500 and 1,000 then 57 dB. The turn to water at 6 is labelled 'A separate fee', and 7 lands the money. Frame 8 gives the dates, and 9 closes on 'Nothing is adopted' with the reverse shot. Frame 2's Collins clause is about the limited-use motion that frame 4 explains, so it arrives before the reader can parse it. Frames 2 and 5 overlap on the noise complaint and could be merged without loss."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "The copy is specific to Lubbock: cotton stubble, a brick ranch house, the football field equivalence and named officials. It is honest about cost without doom ('Nothing is adopted. The questions are open.'). The caption's opening line is a real hook. Some lines read flat and procedural, such as 'That is 1.7 times the building line' on slide 4 and 'City Attorney Matt Wade is to bring back options that reflect the amendments the council discussed' on slide 9. The rest of the copy is clean on house rules: no colons or semicolons in copy, ordinals on dates, and no year on December dates."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "The topic is clear of the 30-day window. No Lubbock zoning deck appears there, and the November 14th Lubbock deck was Texas Tech semiconductor awards. The people tone, the cotton-field world and the water cube are fresh. One move is familiar. Carousel no. 74 on November 11th was also a local government data center decision built on survey lath and flagged stakes ('a pulled survey lath beside its hole, 90 flagged stakes'), with a moratorium beat. This deck's cover and close again rest on flagged lath in a field."
+  }
+ ],
+ "weighted_score": 7.4,
+ "hard_fails": [],
+ "ship": true,
+ "one_sentence_fix": "Make the deck say whether a data center would fall under the 100,000 gallon water fee and that December 10th is a public hearing a Lubbock resident can attend, or say plainly that the sources don't settle either, so the reader knows whether the 7 to 0 vote touches data centers and what they can do next.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "problem": "The resident and the seven officials are stiff mannequin models with splayed doll hands. The flat violet carpet takes up the lower half under the type, and at feed size the frame reads as a game engine.",
+   "fix": "Crop in tight over the resident's shoulder at the lectern edge with a 50 mm lens, so the dais and officials fall soft and small behind her, the hands and figures stop being the subject, and the window-light bars on the lectern carry the frame."
+  },
+  {
+   "slide": 9,
+   "problem": "The 300 ft stake is an untextured brown box and the closing image has no dominant subject. The tape runs into an empty middle distance, the resident at the gate is a few pixels high, and the '300 feet' pill floats in the field.",
+   "fix": "Model the lath as rough-sawn pine with grain, a driven muddy foot and a contact shadow. Drop the camera to about 0.2 m so the stake and its flagging fill the left third, and pull the tape's pink end and the pin up into the frame so the tape visibly runs from the stake to the fence."
+  },
+  {
+   "slide": 1,
+   "problem": "The cotton stubble is uniform straight sticks with white blob bolls. Two identical stakes split the frame symmetrically, so nothing owns the cover under the large headline.",
+   "fix": "Make one flagged stake the hero, large and off-centre in the foreground with raking side light and a long cast shadow along the pink string. Give the stubble branched, varied stems with lint tufts, and let the second stake fall soft behind."
+  },
+  {
+   "slide": 4,
+   "problem": "Headline and dek sit directly on finely furrowed rows that machine_qa flags as busy under all three text lines (edge density 0.04 to 0.06), and the empty caliche band in the lower middle carries no detail where the 300 ft measure lands.",
+   "fix": "Flatten the row relief to bare disked soil in the band behind the type block between the 500 and 1,000 ft grooves, and move the dek into the caliche band so the type sits in quiet the relief actually has."
+  }
+ ]
+}

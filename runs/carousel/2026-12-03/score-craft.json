@@ -4,74 +4,74 @@
    "name": "artwork_craft",
    "weight": 0.22,
    "score": 7.0,
-   "why": "Each picture was clearly made for its own sentence, and the frames differ in world, camera and medium. Four frames are strong at full size. 3 is the showstopper: chalk yard lines break over the furrows, the near goalpost sits on the pink property line and the resident at the gate gives the scale. 5 is a macro of the meter on its tripod with real depth of field and the plumb bob over the pink pin. On 6 the water cube refracts the house and throws caustics, with a person and the ranch house beside it for scale. 7 has five round tanks, one full, and a padlocked, chained valve that makes 'kept' visible. Five frames hold the score at the 7 descriptor rather than above it. 1, the cover, still has orange cylinder stubble in identical sticks, faceted white chips standing in for lint and a fence that is one flat slab. It shows two thin stakes, and they cast almost no raking shadow. On 9 the upper left 40 percent is empty sky, the tape stays cream to the end so the pink end never reads, the resident is about 1 percent of frame height, and the stubble is untextured cylinders. On 8 the top third is a flat cobalt void, the 'brass' pins read as orange pushpins with chrome heads and the 'steel' rule as lavender plastic. On 4, machine_qa flags busy art under all three text blocks (edge density 0.04 to 0.06). The 500 ft cut reads as a pale rail rather than a channel, and the footer sits on a purple road band that cuts the roofs. On 2 the officials are faceless mannequins and the resident's arms are level with mitt hands. More than one frame relies on a primitive, so the 7 descriptor ('one frame leans on a default') is generous rather than low."
+   "why": "Bespoke, and the frames really do differ in world, camera, scale and medium: a field from the ground (1), a chamber interior (2), an aerial over a roof (3), a plan relief (4), a low close shot (5), an object at true scale (6), a plan relief from above (7), a three quarter studio shot (8) and the reverse shot (9). Every frame is in v2 colour with no black field. Slide 7 is the best frame. Five zinc tanks with one full of rippled blue water, a chained brass valve, cast shadows inside each rim, and the type on the soil's plum falloff. Slides 5, 3 and 6 are strong. On 5 the windscreen, plumb bob and pink pin are in focus and the brick house is soft behind. On 3 the field runs from the roof eave to the far uprights. On 6 a cube of water stands beside a brick ranch with a person for scale. The ends of the deck are weaker. On 1 and 9 the cotton stubble is bare extruded sticks, the flagging is flat untextured ribbon strips and the lath is a plain box. On 9 the survey tape is a flat white stripe, and the upper left of the sky is empty with no picture in it. On 2 the resident is a stiff game mannequin with T-pose arms over the lectern, and the officials are identical rigs. On 4 the 500 ft line is two thin parallel orange strips at y\u2248930 and y\u22481000 of the 2000 px display. They don't read as one copper groove, so the 300, 500 and 1,000 ft steps don't read at a glance, and about 60 percent of the frame is a uniform row texture with scattered white dots. On 8 the brass pins read as orange plastic mushrooms, and there is a dead band between the headline and the dek (y\u2248430 to 580). Taken frame by frame this is strong overall, but more than one frame leans on a primitive, so it sits at the 7 descriptor and not above."
   },
   {
    "name": "deck_coherence",
    "weight": 0.12,
-   "score": 7.5,
-   "why": "Under the bespoke reading the spine holds. The periwinkle sky, apricot key and plum shadow run through every frame, and the serif headline, sans dek, mono kicker, counter and site line never change. The flagging pink #FF4FA3 means one thing, a line on the ground, on 1, 3, 4, 5 and 9, and stays off water, dates and people. The plum-topped resident recurs on 2, 3, 6 and a speck on 9. The declared out-and-back camera from 1 to 9 is weaker than claimed. The cover is shot from the field toward the fence, and 9 also looks back at the fence from a stake, so the reversal does not read. 8's studio rule sits slightly outside the deck's outdoor field world. The storyboard spine also lists pink on 6, and none appears there."
+   "score": 8.0,
+   "why": "The spine holds on all nine: a periwinkle-to-plum sky or wash, the same serif headline and mono kicker, counter and site line, and dark pills for labels. Flagging pink keeps one meaning, a line on the ground the limits are measured from. It is the stake row and string on 1, the fence line on 3, the ridge on 4, the pin and string on 5 and the stake and pin on 9, and it is correctly absent from 2, 6, 7 and 8. The camera out and back works: 1 looks at the fence from the field, and 9 is the reverse shot down the furrow to the same fence and houses. The recurring resident is visible on 2, 3 (at the gate), 6 and 9. On 1 the storyboard places her at the fence, but she isn't legible at feed size. Slide 4's flat aerial plan sits slightly outside the rest, though the storyboard declares it as a value cut."
   },
   {
    "name": "claim_integrity",
    "weight": 0.2,
-   "score": 7.0,
-   "why": "machine_qa reports 0 fails. Every slide numeral (300, 100, 500, 1.7, 1,000, 57, 100,000, $2,264, 20%, $27,168, 90, the dates) is mapped in the storyboard dossiers to a figure or a claim. Slide 6 labels the cube 'drawn to illustrate', and slide 7 marks $27,168 as computed from the staff estimate. Held at the 7 descriptor because the storyboard states that the city's agenda and ordinance PDFs were refused under robots.txt, so every draft detail (the setbacks, 57 dB, cooling) rests on Lubbock Lights journalism where a filing exists. Slide 1's headline 'Lubbock's mayor wants rules before a data center comes' compresses c14, 'the city wants restrictions first', into a personal want. The caption attributes it correctly ('Mayor Mark McBrayer said the city wants restrictions'). This is looser wording, not a fabrication. I found no hard fail on my lens."
+   "score": 7.5,
+   "why": "Every slide numeral maps to a claim or a computed figure in the dossiers: 6 to 1, 300 and 100, 500, 1.7 (500/300 rounded), 1,000, 57, 100,000, $2,264, 20%, $27,168 (labelled 'computed from the staff estimate'), 90, and the dates. Slide 6 labels the cube 'drawn to illustrate'. All 26 claims rest on Lubbock Lights journalism, while the city's agenda and ordinance PDFs exist. They were declined because the host's robots.txt disallows this project, which is a defensible reason, but it is the 7 descriptor's 'journalism where a filing existed'. The slide 1 headline 'mayor wants rules' compresses c14's 'trying to get some restrictions in place', a slightly looser wording that does not change what a reader takes away. I found no unsupported numeral."
   },
   {
    "name": "story_and_stakes",
    "weight": 0.16,
    "score": 8.0,
-   "why": "The deck names the body (Lubbock City Council), the votes (6 to 1 to postpone and 7 to 0 on the fee), the dates (December 1st, the moratorium hearing on December 10th and the zoning return on January 26th, 2027) and the concrete stakes (300 ft, 500 ft, 57 dB at the property line, $2,264 a month kept with no permit). A Texan learns there is a public hearing on December 10th but is never told how to take part. Slide 9 names the open expansion question but no action."
+   "why": "The deck names the body (the Lubbock City Council), the votes (6 to 1 to postpone, 7 to 0 on the fee), the date (December 1st), the return date (January 26th, 2027) and the next public hearing (December 10th on slide 8 and in the caption). The fee stake is concrete: $2,264 a month, kept with no permit within two years (slide 7). It never says how a resident can take part on December 10th, so the 'what they can do next' half is implied, not stated."
   },
   {
    "name": "sequence_and_momentum",
    "weight": 0.1,
    "score": 7.5,
-   "why": "The cover sets up the fence. 2 puts people in the room. 3 is the turn, where '300 feet back, one football field' changes understanding. 4 and 5 move closer, from plan to pin. 6's kicker 'A separate fee, advanced 7 to 0' now signals the switch to the fee. 8 gives the calendar, and 9 closes on 'Nothing is adopted. The questions are open.' 9's art repeats the field-and-fence idea of 1 rather than landing something new, and 2 could move without loss."
+   "why": "The cover is a tension line and slide 2 puts people in the room. Slides 3 to 5 then step out the distances and the noise, and the deck turns to water at slide 6, a turn the slide 6 kicker announces ('A separate fee, advanced 7 to 0'). The calendar comes at 8 and the reverse shot closes at 9. Slides 2 and 5 both spend their dek on a resident's concern, so one of them could move without loss. The close's headline 'The questions are open' lands softly."
   },
   {
    "name": "voice",
    "weight": 0.1,
    "score": 7.5,
-   "why": "'300 feet back, one football field' and 'goal line to goal line' sound like a Texan wrote them, and the costs are stated without doom. Some deks read as minutes. On 3, 'Large data centers inside those districts would need project by project approval' is one. On 9, 'City Attorney Matt Wade is to bring back options that reflect the amendments the council discussed' is another."
+   "why": "The copy is clean and in register, with no doom and no boosterism. 'That is 100 yards, goal line to goal line' (3) is the Texan line. Elsewhere it reads as a careful clerk: slide 4's dek ('The motion under discussion included...') and slide 8's ('When the 90 day moratorium would take effect is still unclear') are flat. None of the South Plains specificity that the art carries (cotton, caliche) reaches the words."
   },
   {
    "name": "variety",
    "weight": 0.1,
    "score": 7.5,
-   "why": "The deck mixes media and cameras: wide field, interior, aerial, plan relief, macro, glass cube, tank relief, studio rule and a reverse wide. It uses the people tone, which the storyboard says last ran before November 27th. The measured-scale cube beside a house and the football-field comparison are familiar moves in this product's playbook. I did not independently audit ledger/carousel against the last four decks."
+   "why": "Per the storyboard the people tone last ran before November 27th. The football field scale, the water cube and the stock tank relief are fresh vehicles. Two moves are familiar from the house kit: a steel rule calendar with pins (8) and the measured scale treatment in general. I did not do a full ledger diff of the last four decks under this lens."
   }
  ],
- "weighted_score": 7.37,
+ "weighted_score": 7.53,
  "hard_fails": [],
- "ship": false,
- "one_sentence_fix": "Rebuild the cover's field the way 3 and 5 were finished, with tapered branched cotton plants carrying fibrous lint in place of orange cylinder sticks and faceted chips, a key dropped to about 10 degrees so both flagged stakes throw long shadows across the pink string toward the lens, and a fence modelled as pickets with posts and a cap rail, because the frame a reader judges the deck by is now its least crafted.",
+ "ship": true,
+ "one_sentence_fix": "Rebuild the three ground-level field frames (1, 9, and the figures on 2) at the craft of slides 5 and 7. Give the stubble modelled bolls and bark, make the flagging and survey tape real cloth with thickness and texture, replace the mannequin resident with a properly posed figure, and the deck's weakest frames would match its best ones.",
  "artwork_weakest_frames": [
   {
-   "slide": 1,
-   "problem": "The cover is the least finished frame. The stubble is identical orange cylinders, the 'lint' is faceted white chips like crumpled paper, the fence is one flat slab, and the two thin stakes cast almost no shadow. At 432 px it reads as primitives under a headline.",
-   "fix": "Replace the stubble with tapered branched cotton plants carrying fibrous lint in the burrs, and drop the key to about 10 degrees so both flagged stakes throw long raking shadows across the pink string toward camera."
-  },
-  {
    "slide": 9,
-   "problem": "The close's line never lands. The tape stays cream all the way to the fence, so no pink end reads. The pin and resident are about 1 percent of frame height. The upper left 40 percent is empty sky, and the stubble is untextured pinkish cylinders.",
-   "fix": "Colour the last 10 to 15 m of the tape accent pink and give the pin a cap large enough to catch the rim light, so the run from the stake visibly ends on the property line."
-  },
-  {
-   "slide": 8,
-   "problem": "The top third is a flat cobalt void. The 'brass' pins read as orange pushpins with chrome heads, the 'brushed steel' rule as lavender plastic on a mauve, motion-smeared plank, and day 0 is the largest pin rather than December 10th.",
-   "fix": "Bring the camera low and close at the December 10th pin so it and its tick fill the lower left third in sharp focus, with the rule raking off in shallow depth of field toward January 26th."
-  },
-  {
-   "slide": 4,
-   "problem": "The headline and dek sit on striped furrow texture that machine_qa flags as busy (edge density 0.04 to 0.06). The 500 ft cut reads as a pale rail rather than a channel, nothing in the relief says 'on-site power', and the footer sits on a purple road band that cuts the roof row.",
-   "fix": "Set a generator skid footprint just past the 500 ft channel and darken the channel floor under a lit lip so it reads as cut, then flatten the furrow texture behind the dek."
+   "problem": "The close is built from primitives. The lath stake is a flat brown box, the flagging is two flat untextured strips, the stubble is bare sticks, and the survey tape is a flat white stripe in the furrow. The upper left half of the frame is empty sky, and the resident at the gate is under 15 px tall.",
+   "fix": "Drop the camera to about 0.25 m and push in so the stake fills the left third and runs off the bottom edge with mud on its foot. Make the tape a sagging, lit, slightly twisted ribbon with a visible edge, and move the type column down into the sky so the empty upper left goes."
   },
   {
    "slide": 2,
-   "problem": "The seven officials are faceless mannequins, and the resident's arms are held level with mitt hands, which reads as a posed kit figure rather than a person asking.",
-   "fix": "Re-pose the resident with open spread hands palms in, one arm higher and long hand shadows on the carpet, and turn the officials' heads down so their blank faces fall out of view."
+   "problem": "The resident is a stiff game-rig mannequin, arms held straight out over the lectern in a T-pose. The seven officials are identical rigs. At feed size the figure reads as a placeholder, not a person.",
+   "fix": "Re-pose the resident with hands resting on the lectern edge and shoulders turned slightly toward the dais. Crop tighter behind her so she runs off the bottom edge, and the officials fall into soft focus where their sameness doesn't show."
+  },
+  {
+   "slide": 1,
+   "problem": "The cover's foreground is bare extruded stubble sticks and white pill-shaped bolls. The flagging is flat pink strips with no fold or thickness, and the resident the storyboard places at the fence isn't legible.",
+   "fix": "Model the stubble with branching tips and open bolls, and give the flagging cloth thickness and a twist lit by the raking key. Pull the near stake forward so it fills the left third and runs off the frame, and put the resident visibly at the fence gap."
+  },
+  {
+   "slide": 4,
+   "problem": "The 500 ft line is two thin parallel orange strips (y\u2248930 and y\u22481000 of 2000), not one copper groove, so the 300, 500 and 1,000 ft steps don't read at feed size. The cotton above is a uniform row texture with scattered white dots, about 60 percent of the frame doing nothing.",
+   "fix": "Cut each setback as one deep copper groove with a lit lip and a shadowed inner wall, the 500 ft groove widest. Shift the plan so the pink ridge and roofs take the bottom quarter and the grooves sit in the middle half, and tone the cotton rows down so the grooves carry the frame."
+  },
+  {
+   "slide": 8,
+   "problem": "The 'brass' pins render as glossy orange plastic mushrooms. There is a dead band of plain sky between the headline and the dek, and the walnut reads as motion blur, not grain.",
+   "fix": "Give the pins a metallic brass with a darker body and a tight specular, and swap the mushroom cap for a knurled flat head. Raise the camera so the rule and slab fill the frame from y\u2248500 down, and close up the headline and dek."
   }
  ]
 }

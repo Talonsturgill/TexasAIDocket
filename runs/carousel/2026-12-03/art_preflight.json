@@ -1,0 +1,240 @@
+{
+  "version": 2,
+  "selected": [
+    1,
+    3,
+    9
+  ],
+  "inputs": {
+    "slides/slide-01.html": "57559185a3fee274d44de24cd795ab400fbef3e1a6fd06f809bcb8f33f529b7c",
+    "render/slide-01.png": "439f3269275219ca28bf86aa617d979a1af3cf7e0598fa553150129c2eebdd62",
+    "assets/js/deck/2026-12-03-fenceline-bespoke.js": "a3585c04462bd4cda1eb717a7c1cb7ffff73845b2bd6b42b083ee49ab2fc4952",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-03.html": "81a91a1533b97e51ddf5a35ff50e0390795b9a191dc30fba59c2dd50db1f8eb5",
+    "render/slide-03.png": "448783743cd20a5a32919e5dd944e4a6e9853dc87f7bdf75c695f7b638ce05b7",
+    "slides/slide-09.html": "5274e56855c52534d402389895600b5f298fe34a977de395e9c3aea75cfdb90f",
+    "render/slide-09.png": "dc81dd719bd201b57d13ec48ccdb88f9c10144670731ecd0fecd3c3cdcef78ab"
+  },
+  "value_measurements": [
+    {
+      "frame": "slide-01.png",
+      "median_L": 42.5,
+      "mid": 0.836,
+      "dark": 0.003,
+      "grey_mid": 0.049,
+      "vivid": 0.769,
+      "median_C": 39.0
+    },
+    {
+      "frame": "slide-03.png",
+      "median_L": 43.8,
+      "mid": 0.726,
+      "dark": 0.028,
+      "grey_mid": 0.007,
+      "vivid": 0.685,
+      "median_C": 43.4
+    },
+    {
+      "frame": "slide-09.png",
+      "median_L": 37.7,
+      "mid": 0.651,
+      "dark": 0.006,
+      "grey_mid": 0.004,
+      "vivid": 0.836,
+      "median_C": 43.7
+    }
+  ],
+  "review": {
+    "decision": "accept",
+    "inputs": {
+      "slides/slide-01.html": "57559185a3fee274d44de24cd795ab400fbef3e1a6fd06f809bcb8f33f529b7c",
+      "render/slide-01.png": "439f3269275219ca28bf86aa617d979a1af3cf7e0598fa553150129c2eebdd62",
+      "assets/js/deck/2026-12-03-fenceline-bespoke.js": "a3585c04462bd4cda1eb717a7c1cb7ffff73845b2bd6b42b083ee49ab2fc4952",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-03.html": "81a91a1533b97e51ddf5a35ff50e0390795b9a191dc30fba59c2dd50db1f8eb5",
+      "render/slide-03.png": "448783743cd20a5a32919e5dd944e4a6e9853dc87f7bdf75c695f7b638ce05b7",
+      "slides/slide-09.html": "5274e56855c52534d402389895600b5f298fe34a977de395e9c3aea75cfdb90f",
+      "render/slide-09.png": "dc81dd719bd201b57d13ec48ccdb88f9c10144670731ecd0fecd3c3cdcef78ab"
+    },
+    "frames": [
+      {
+        "slide": 1,
+        "role": "cover",
+        "subject": "Two rough sawn pine lath stakes with long pink flagging stand in furrowed red South Plains cotton stubble. A taut pink string runs across both stakes' feet. On the horizon are a silvered cedar privacy fence, a brick ranch house with a white gable, chimney and attic vent, and dark green yard trees. The loose lint on the soil is now smooth, rounded white bolls with soft highlights. The faceted chips are gone.",
+        "visual_consequence": "Without the headline, a reader sees a surveyed line staked out on empty harvested farmland right behind somebody's back fence. Nothing is built past the fence. The bolls now read as soft cotton at native size (crops r3c1, r3c2 and r2c2), so the field says harvested cotton rather than gravel. The stake row, pink string and house still read in one second at feed size.",
+        "weakness": "The new bolls are uniform, glossy, egg-shaped ovoids with a faint pale halo. The largest ones, in the foreground at r3c2 x 440 to 650 and y 270 to 360, read as pebbles or eggs rather than fibrous lint. Unchanged from before, and accepted then: the pink string is a flat, unshaded bar with no sag. The stakes meet the soil flat. The bottom-centre stubble is a cluster of large untextured dowel cylinders that rises into the site-line band.",
+        "repair": "None required for the audition. For the panel, break the bolls' silhouettes with a few lumpy lobes and lower their gloss so they read as fibre. Drop the bottom-centre dowel cluster below the frame.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "slides/slide-01.html": "57559185a3fee274d44de24cd795ab400fbef3e1a6fd06f809bcb8f33f529b7c",
+          "render/slide-01.png": "439f3269275219ca28bf86aa617d979a1af3cf7e0598fa553150129c2eebdd62",
+          "assets/js/deck/2026-12-03-fenceline-bespoke.js": "a3585c04462bd4cda1eb717a7c1cb7ffff73845b2bd6b42b083ee49ab2fc4952",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+        }
+      },
+      {
+        "slide": 3,
+        "role": "evidence",
+        "subject": "One football field cut into harvested cotton, seen from above and behind the brick ranch house roof. White chalk yard lines ripple over the furrow ridges between white sidelines, with a yellow galvanized goalpost at each end. The near end meets the pink property line at a chain-link back fence, where the resident stands small, from behind. Empty striped cotton rows and a few mesquite run to a pink haze horizon.",
+        "visual_consequence": "At thumbnail size it reads as a football field in one second, from the yellow uprights and the repeated stripes. The field starts at the neighbor's pink line and ends at the far goalpost, with nothing beyond. That makes 300 feet a distance a reader can picture. The chalk breaking over each furrow ridge gives the surface real relief under the low sun. The tree and the near upright cast shadows across the stripes, and the resident gives human scale. This was the hardest planned frame. It is unchanged since the last review, and its native tiles still show a finished dominant subject.",
+        "weakness": "The near goalpost's foot stands a short way past the pink line rather than on it, so the near goal line is implied by the pink rather than shared with it. The far field's fine rows show faint line aliasing at the top right. The dark stubble fringe along the field's far edge reads as scattered black specks. The house roof at the bottom is a dark purple slab, readable only because the chimney is there.",
+        "repair": "None required.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-03-fenceline-bespoke.js": "a3585c04462bd4cda1eb717a7c1cb7ffff73845b2bd6b42b083ee49ab2fc4952",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-03.html": "81a91a1533b97e51ddf5a35ff50e0390795b9a191dc30fba59c2dd50db1f8eb5",
+          "render/slide-03.png": "448783743cd20a5a32919e5dd944e4a6e9853dc87f7bdf75c695f7b638ce05b7"
+        }
+      },
+      {
+        "slide": 9,
+        "role": "close",
+        "subject": "The 300 foot lath stake, huge at ground height, sits in a small sunk soil collar, with a pink flagging tie and two magenta streamers. A pale tape runs from its foot down the furrow lane to the back fence, where the resident and a small pink pin stand at the gate. Behind them are brick ranch houses, yard trees and a pale water tower under a violet-to-blue sky. A '300 feet' pill sits over the far tape.",
+        "visual_consequence": "This is the cover reversed. The reader stands at the far end of the 300 feet and looks back at the houses, and the one tape line makes the distance readable. The open field and the lone stake carry the 'nothing is adopted' beat with no construction. Stake, tape and houses read at feed size.",
+        "weakness": "The new pink tape segment does not read. In the full frame and in crop r3c1, the tape stays pale lavender-white all the way into the '300 feet' pill. Past the pill, only a few pixels of pale tape reach the pin. The pill covers the far end of the tape and the junction with the pin, so the last stretch shows no visible accent pink at native or feed size. The change exists in the notes, not in the image. Unchanged from before, and accepted then: the stake casts no readable shadow toward the camera. The tape is a flat ribbon with no edge. The near-right stubble is pale banded pegs.",
+        "repair": "Move the '300 feet' pill left or up off the tape's far end, or lengthen the pink segment until it clears the pill, so the pink arrival at the pin is visible. This is not required for the audition, because the frame's argument reads without it.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-03-fenceline-bespoke.js": "a3585c04462bd4cda1eb717a7c1cb7ffff73845b2bd6b42b083ee49ab2fc4952",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-09.html": "5274e56855c52534d402389895600b5f298fe34a977de395e9c3aea75cfdb90f",
+          "render/slide-09.png": "dc81dd719bd201b57d13ec48ccdb88f9c10144670731ecd0fecd3c3cdcef78ab"
+        }
+      }
+    ]
+  },
+  "plan": {
+    "hardest_frame": 3,
+    "visual_argument": "Stand at a Lubbock back fence and measure outward. Every limit in the postponed draft is counted from one survey flagged property line, so the deck draws each one at true size in metres from that line in a place a Lubbock reader knows: a brick ranch house on the city's edge beside a harvested cotton field in December. 300 feet is one football field chalked across the stubble. One day of the water threshold stands as a cube beside the house. The calendar is a rule with one tick a day. Nothing is built past the line in any frame, because nothing is adopted and no site is named.",
+    "build_risk": "Frame 3 must make one football field, goal line on the pink property line and goal line at the 300 foot stakes, read as football at 432 px in one second, over harvested cotton rows, without moire, without a stadium and with both goalposts legible.",
+    "distinct_from_recent": "Dec 2 drew concrete levy pillars in Brazos pasture, a red loam county relief, brick piers and a board room seen from the podium. Nov 30 a peach elastomer patch in tweezers. Nov 29 a Hill Country flood crossing and a limestone watershed relief. Nov 27 a violet server rack and Register pages. None drew a back fence, survey flagging, a football field in cotton, a sound level meter, a cube of water at a house or a calendar rule."
+  },
+  "frame_inputs": {
+    "1": {
+      "slides/slide-01.html": "57559185a3fee274d44de24cd795ab400fbef3e1a6fd06f809bcb8f33f529b7c",
+      "render/slide-01.png": "439f3269275219ca28bf86aa617d979a1af3cf7e0598fa553150129c2eebdd62",
+      "assets/js/deck/2026-12-03-fenceline-bespoke.js": "a3585c04462bd4cda1eb717a7c1cb7ffff73845b2bd6b42b083ee49ab2fc4952",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+    },
+    "3": {
+      "assets/js/deck/2026-12-03-fenceline-bespoke.js": "a3585c04462bd4cda1eb717a7c1cb7ffff73845b2bd6b42b083ee49ab2fc4952",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-03.html": "81a91a1533b97e51ddf5a35ff50e0390795b9a191dc30fba59c2dd50db1f8eb5",
+      "render/slide-03.png": "448783743cd20a5a32919e5dd944e4a6e9853dc87f7bdf75c695f7b638ce05b7"
+    },
+    "9": {
+      "assets/js/deck/2026-12-03-fenceline-bespoke.js": "a3585c04462bd4cda1eb717a7c1cb7ffff73845b2bd6b42b083ee49ab2fc4952",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-09.html": "5274e56855c52534d402389895600b5f298fe34a977de395e9c3aea75cfdb90f",
+      "render/slide-09.png": "dc81dd719bd201b57d13ec48ccdb88f9c10144670731ecd0fecd3c3cdcef78ab"
+    }
+  },
+  "needs_review": [],
+  "shipped_inputs": {
+    "slides/slide-01.html": "57559185a3fee274d44de24cd795ab400fbef3e1a6fd06f809bcb8f33f529b7c",
+    "slide-01.png": "439f3269275219ca28bf86aa617d979a1af3cf7e0598fa553150129c2eebdd62",
+    "slides/slide-03.html": "81a91a1533b97e51ddf5a35ff50e0390795b9a191dc30fba59c2dd50db1f8eb5",
+    "slide-03.png": "448783743cd20a5a32919e5dd944e4a6e9853dc87f7bdf75c695f7b638ce05b7",
+    "slides/slide-09.html": "5274e56855c52534d402389895600b5f298fe34a977de395e9c3aea75cfdb90f",
+    "slide-09.png": "dc81dd719bd201b57d13ec48ccdb88f9c10144670731ecd0fecd3c3cdcef78ab"
+  },
+  "encodings": [
+    {
+      "to": "slide-01.png",
+      "to_sha256": "439f3269275219ca28bf86aa617d979a1af3cf7e0598fa553150129c2eebdd62",
+      "from_sha256": "439f3269275219ca28bf86aa617d979a1af3cf7e0598fa553150129c2eebdd62",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-03.png",
+      "to_sha256": "448783743cd20a5a32919e5dd944e4a6e9853dc87f7bdf75c695f7b638ce05b7",
+      "from_sha256": "448783743cd20a5a32919e5dd944e4a6e9853dc87f7bdf75c695f7b638ce05b7",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-09.png",
+      "to_sha256": "dc81dd719bd201b57d13ec48ccdb88f9c10144670731ecd0fecd3c3cdcef78ab",
+      "from_sha256": "dc81dd719bd201b57d13ec48ccdb88f9c10144670731ecd0fecd3c3cdcef78ab",
+      "psnr_db": 999.0
+    }
+  ]
+}
