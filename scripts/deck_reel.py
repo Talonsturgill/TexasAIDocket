@@ -27,6 +27,14 @@ What it makes (the TYPESET Reel, used whenever clean plates exist):
   card, as its licence asks.
 - An end card carries the brand, the site and the music credit.
 
+Owner, December 3rd, 2026: the Pinterest pin of the Lubbock deck Reel was muted for copyright.
+Pinterest's audio matcher ties widely used library tracks to third-party claims and does not read
+end cards. The owner wants the fix limited to Pinterest, and every other platform keeps the
+MacLeod track with its credit, and Pinterest gets no music at all. So with --pinterest-out the
+same frames are also written to a second file with no audio track and an end card with no music
+credit. A sidecar `<file>.music.json` records the file's SHA-256 and that it carries no music, and
+the Upload-Post helper refuses a Pinterest video without one.
+
 Without plates (the plate render failed), it falls back to the released slides whole, centred
 over a blurred copy of themselves, with the same reading-pace holds and the same music.
 It never edits the released artwork's content, never adds a claim, and never exceeds 88 seconds.
@@ -39,6 +47,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import re
@@ -154,6 +163,21 @@ def integrated_lufs(path: Path) -> float:
                           "-f", "null", "-"], capture_output=True, text=True).stderr
     m = re.findall(r"I:\s+(-?[\d.]+) LUFS", err)
     return float(m[-1]) if m else -70.0
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def write_music_sidecar(video: Path) -> Path:
+    """Record that this file carries no music, so the Pinterest upload can check it."""
+    side = video.with_name(video.name + ".music.json")
+    side.write_text(json.dumps({"video_sha256": sha256_file(video), "source": "none"}, indent=1))
+    return side
 
 
 def credit_lines(track: dict | None) -> list[str]:
@@ -343,7 +367,8 @@ def load_copy(path: Path | None, n: int) -> tuple[list[dict], str | None]:
 
 
 def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: Path | None = None,
-          day: Date | None = None, music: Path | None = None) -> dict:
+          day: Date | None = None, music: Path | None = None,
+          pinterest_out: Path | None = None) -> dict:
     if not slides:
         raise SystemExit("deck_reel: no slides given")
     for s in slides:
@@ -369,6 +394,8 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
         scenes.append(Scene(art, typeset, words, holds[i]))
     track = None if music else pick_track(day or Date.today(), seconds)
     card = end_card(Image.open(plates[-1] if typeset else slides[-1]), track)
+    # The Pinterest copy carries no music, so its end card credits none.
+    card_p = end_card(Image.open(plates[-1] if typeset else slides[-1]), None) if pinterest_out else None
     starts, t0 = [], 0.0
     for h in holds:
         starts.append(t0)
@@ -379,11 +406,16 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
         tmp = Path(tmpd)
         audio = tmp / "music.m4a"
         render_audio(REPO / track["file"] if track else music, seconds, audio, tmp)
+
+        def encoder(dest: Path) -> subprocess.Popen:
+            return subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                                     "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264",
+                                     "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", str(dest)],
+                                    stdin=subprocess.PIPE)
         video = tmp / "video.mp4"
-        enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-                                "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264",
-                                "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", str(video)],
-                               stdin=subprocess.PIPE)
+        video_p = tmp / "video_pinterest.mp4"
+        enc = encoder(video)
+        enc_p = encoder(video_p) if pinterest_out else None
         for k in range(frames):
             t = k / FPS
             frame = None
@@ -398,16 +430,26 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
                     a = ease(lt / FADE)
                     frame = frame * (1 - a) + f * a
             lt = t - end_start
+            frame_p = frame
             if lt >= 0:
                 a = ease(lt / FADE)
                 frame = card if frame is None else frame * (1 - a) + card * a
+                if enc_p:
+                    frame_p = card_p if frame_p is None else frame_p * (1 - a) + card_p * a
             enc.stdin.write(np.clip(frame, 0, 255).astype(np.uint8).tobytes())
-        enc.stdin.close()
-        if enc.wait() != 0:
-            raise SystemExit("deck_reel: the video encoder failed")
+            if enc_p:
+                enc_p.stdin.write(np.clip(frame_p, 0, 255).astype(np.uint8).tobytes())
+        for e in (enc, enc_p):
+            if e:
+                e.stdin.close()
+                if e.wait() != 0:
+                    raise SystemExit("deck_reel: the video encoder failed")
         run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-i", str(audio), "-map", "0:v",
              "-map", "1:a", "-c:v", "copy", "-c:a", "copy", "-shortest", "-movflags", "+faststart",
              str(out)])
+        if pinterest_out:
+            run(["ffmpeg", "-y", "-v", "error", "-i", str(video_p), "-map", "0:v", "-c:v", "copy",
+                 "-an", "-movflags", "+faststart", str(pinterest_out)])
     meta = probe(out)
     v = next(s for s in meta["streams"] if s["codec_type"] == "video")
     dur = float(meta["format"]["duration"])
@@ -426,6 +468,15 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
     facts["lufs"] = round(loud, 1)
     if loud < LUFS - 4:
         raise SystemExit(f"deck_reel: the music is too quiet to hear ({loud:.1f} LUFS)")
+    if pinterest_out:
+        pm = probe(pinterest_out)
+        if any(s["codec_type"] == "audio" for s in pm["streams"]):
+            raise SystemExit("deck_reel: the Pinterest copy has an audio track")
+        if abs(float(pm["format"]["duration"]) - dur) > 0.5:
+            raise SystemExit("deck_reel: the Pinterest copy runs a different length")
+        side = write_music_sidecar(pinterest_out)
+        facts["pinterest"] = {"path": str(pinterest_out), "sha256": sha256_file(pinterest_out),
+                              "sidecar": str(side), "music": {"source": "none"}}
     return facts
 
 
@@ -466,6 +517,14 @@ def selftest() -> int:
         a = build(slides, t / "reel.mp4", t / "copy.json", plates, Date(2026, 12, 3))
         check(f"three typeset slides render {W}x{H} with music at {a['lufs']} LUFS, {a['seconds']} s",
               a["mode"] == "typeset" and a["audio"] and (a["width"], a["height"]) == (W, H))
+        p = build(slides, t / "reel3.mp4", t / "copy.json", plates, Date(2026, 12, 3),
+                  pinterest_out=t / "reel3_pinterest.mp4")
+        side = json.loads(Path(p["pinterest"]["sidecar"]).read_text())
+        silent = not any(s["codec_type"] == "audio" for s in probe(t / "reel3_pinterest.mp4")["streams"])
+        check("the Pinterest copy has no audio and a sidecar that matches it",
+              silent and side["source"] == "none" and side["video_sha256"] == sha256_file(t / "reel3_pinterest.mp4"))
+        check("the main Reel still carries the licensed track and its credit",
+              bool(p["music"]["credit"]) and sha256_file(t / "reel3.mp4") != sha256_file(t / "reel3_pinterest.mp4"))
         b = build(slides, t / "reel2.mp4", t / "copy.json", t / "none", Date(2026, 12, 3))
         check("without plates it falls back to whole slides, still with music",
               b["mode"] == "whole-slides" and b["audio"])
@@ -481,6 +540,8 @@ def main() -> int:
     ap.add_argument("--plates-dir", type=Path, help="clean art from scripts/carousel/reel_plates.py")
     ap.add_argument("--date", help="edition date, which picks the music track (YYYY-MM-DD)")
     ap.add_argument("--music", type=Path, help="override the licensed rotation with one file")
+    ap.add_argument("--pinterest-out", type=Path,
+                    help="also write the Pinterest copy, same frames, no music, no credit")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -488,7 +549,7 @@ def main() -> int:
     if not a.out:
         ap.error("--out is required")
     day = Date.fromisoformat(a.date) if a.date else None
-    print(json.dumps(build(a.slides, a.out, a.copy, a.plates_dir, day, a.music)))
+    print(json.dumps(build(a.slides, a.out, a.copy, a.plates_dir, day, a.music, a.pinterest_out)))
     return 0
 
 
