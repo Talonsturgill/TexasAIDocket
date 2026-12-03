@@ -381,6 +381,25 @@ class RestTests(unittest.TestCase):
         doc['options'] = {'description': 'What comes next?'}
         self.assertNotIn('first_comment', rest.build(doc)[1])
 
+    def test_follow_for_daily_line_is_stripped(self):
+        # Owner, December 3rd, 2026: no "Follow for a new Texas AI story every day" line, anywhere.
+        body = 'Lubbock voted 6 to 1.\n\nWhat comes next?\n\n#Lubbock'
+        for line in ('Follow for a new Texas AI story every day.', 'Follow us for daily Texas AI news',
+                     'A new Texas AI story every day.', 'FOLLOW for a new story every day'):
+            m = manifest('tiktok')
+            m['title'] = body + '\n\n' + line
+            m['options'].update(description=body + '\n\n' + line, first_comment=line + '\nMore context.')
+            _, fields, _, _ = rest.build(m)
+            self.assertEqual(fields['title'], body)
+            self.assertEqual(fields['description'], body)
+            self.assertEqual(fields['first_comment'], 'More context.')
+        story = 'Follow the money. The district meets daily through the hearing and votes in January.'
+        self.assertEqual(rest.follow_line_free(story), story)
+        m = manifest()
+        m['title'] = 'Follow for a new Texas AI story every day.'
+        with self.assertRaisesRegex(ValueError, 'title/caption'):
+            rest.build(m)
+
     def test_plain_public_copy_is_unchanged(self):
         copy = 'The U.S. share rose by 0.5 percent.\n\nWhat comes next?'
         self.assertEqual(rest.url_free_copy(copy), copy)

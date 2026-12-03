@@ -102,9 +102,9 @@ Facebook as a Reel on the bound Page (the helper sets `facebook_media_type=REELS
 YouTube as a Short with a plain, searchable title of about 60 characters, no colon, and the caption
 as `youtube_description`. LinkedIn keeps the PDF and TikTok keeps the photo carousel. If the Reel
 fails to render, post the photo carousel to Instagram and Facebook as before and report the Reel
-as blocked. Every public caption except the YouTube title ends with one link-free follow line on
-its own, such as "Follow for a new Texas AI story every day." It obeys the copy rules and adds no
-claim. COMMENT BILLS (owner, December 2nd, 2026): on Tuesdays and Thursdays, Central time, the
+as blocked. No caption carries a follow line. Never close with "Follow for a new Texas AI story
+every day" or any line like it (owner, December 3rd, 2026, said it makes the publication read as an
+automation). The publish helper strips any such line. COMMENT BILLS (owner, December 2nd, 2026): on Tuesdays and Thursdays, Central time, the
 helper itself adds one last line to the Instagram feed caption asking readers to comment BILLS for
 the free daily email, and an Upload-Post account rule DMs each of them the newsletter signup.
 Write the caption as on any other day and never add a BILLS line, a comment-for-a-link ask or a DM
@@ -498,15 +498,15 @@ verified `facebook_page_id`, `target_linkedin_page_id`, TikTok's `description` a
 helper schedules each into that platform's next free hot slot after the daily edition's posts. Copy
 is fresh for each platform, from the spec's facts only, under every copy rule of this file: no
 link, URL or domain in the text, no em or en dash, semicolon or colon, never "pattern", never
-"it's not X, it's Y", zero or one real hashtag, and the follow line where the daily rules put one.
+"it's not X, it's Y", zero or one real hashtag, and no follow line.
 - **Instagram and Facebook**, the Reel. Reels are where these accounts reach people. The caption's
   first line names the week's single biggest move in plain words, then one short line per other
-  move, then the follow line.
+  move.
 - **YouTube**, the Reel as a Short. Title of about 60 characters a Texan would search, such as
   "What moved in Texas AI this week, Dec 4", no colon. The caption as `youtube_description`.
 - **LinkedIn**, the PDF as a document post. LinkedIn readers reward the one insight, so open with
   what the week means for Texas businesses, agencies or the Legislature in one or two sentences,
-  then one short line per move, then the follow line. No hashtag stack.
+  then one short line per move. No hashtag stack.
 - **TikTok**, the cards as a photo carousel, with a short caption that hooks on the biggest move.
 - **X**, ONE post with ONE image, the cover card (`media_type` `photos`). The first line is the
   week's biggest move with its number, then one line naming the rest, under 280 weighted
