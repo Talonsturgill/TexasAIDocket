@@ -479,8 +479,6 @@ def end_card(total, week, legislature, path: Path):
         days = legislature["days_out"]
         draw.text(((x + 40) * SS, (top + 200) * SS), f"{days} days", font=font("Fraunces-Var.ttf", 104, 800, 144),
                   fill=INK_BRIGHT, anchor="ls")
-    draw.text((x * SS, 1186 * SS), "Follow for a new Texas AI story every day.", font=font("Manrope-Var.ttf", 30, 600),
-              fill=ACCENT, anchor="ls")
     footer(draw, f"{total} / {total}")
     finish(img, path)
 

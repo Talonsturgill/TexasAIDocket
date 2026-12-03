@@ -88,6 +88,23 @@ def url_free_copy(value):
     return '\n'.join(line.rstrip() for line in value.split('\n')).strip()
 
 
+# No follow-for-daily line (owner, December 3rd, 2026). A closing line such as "Follow for a new
+# Texas AI story every day." makes the publication read as an automation. Older prompts asked for
+# it, so the last step before the network strips any such line from Texas copy, whatever a prompt
+# or a stale run supplies.
+FOLLOW_LINE = re.compile(
+    r'^\s*(?:(?:follow|subscribe)\b[^.!?]*\b(?:every\s*day|daily|each\s+day)\b'
+    r'|.*\b(?:story|stories)\s+(?:every\s*day|daily|each\s+day)\b).*$', re.IGNORECASE)
+
+
+def follow_line_free(value):
+    """Drop short standalone follow-for-daily lines. A long line is story copy and stays."""
+    lines = value.split('\n')
+    kept = [line for line in lines if not (len(line.strip()) <= 90 and FOLLOW_LINE.match(line))]
+    if len(kept) == len(lines):
+        return value
+    return re.sub(r'\n{3,}', '\n\n', '\n'.join(line.rstrip() for line in kept)).strip()
+
 def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=False)
 
@@ -690,13 +707,19 @@ def build(manifest):
     # Protect the final outbound multipart payload even if a stale prompt supplies a URL.
     # Never promote a discarded URL into a comment. Only the explicit first_comment may carry it.
     title = url_free_copy(plain_mentions(manifest['title']))
+    if user == 'default':
+        title = follow_line_free(title)
     require(title.strip(), 'title/caption must contain text besides a URL')
     for key, value in options.items():
         if key in {'title', 'description', 'caption'} or key.endswith(('_title', '_description', '_caption')):
             require(isinstance(value, str), 'post copy must be text')
             options[key] = url_free_copy(plain_mentions(value))
+            if user == 'default':
+                options[key] = follow_line_free(options[key])
     if isinstance(options.get('first_comment'), str):
         options['first_comment'] = plain_mentions(options['first_comment'])
+        if user == 'default':
+            options['first_comment'] = follow_line_free(options['first_comment'])
     # Upload-Post shows `description` as the Instagram caption whenever it is sent, and `title` only
     # when it is not. The December 3rd Reel sent its headline as `title` and its caption as
     # `description`, so an ask added to the title never showed. It goes where the caption is.
