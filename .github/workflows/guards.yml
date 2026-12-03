@@ -1604,9 +1604,12 @@ jobs:
           mkdir -p reel-sample/plates
           python scripts/carousel/reel_plates.py --slides-dir $D/slides --out-dir reel-sample/plates
           python scripts/deck_reel.py --out reel-sample/deck_reel.mp4 --copy $D/copy.json \
-            --plates-dir reel-sample/plates --date 2026-12-02 $(ls $D/slide-0*.png $D/slide-0*.webp | sort) \
-            | tee reel-sample/reel.json
+            --plates-dir reel-sample/plates --date 2026-12-02 --pinterest-out reel-sample/deck_reel_pinterest.mp4 \
+            $(ls $D/slide-0*.png $D/slide-0*.webp | sort) | tee reel-sample/reel.json
           python -c "import json,sys; r=json.loads(open('reel-sample/reel.json').read().strip().splitlines()[-1]); sys.exit(0 if r.get('mode')=='typeset' else 'the Reel fell back to whole slides')"
+          # Owner, December 3rd, 2026: Pinterest muted a deck Reel over its MacLeod track. Every other
+          # platform keeps that track and its credit; the Pinterest copy carries no music.
+          python -c "import json,sys; r=json.loads(open('reel-sample/reel.json').read().strip().splitlines()[-1]); m=r.get('music'); p=r.get('pinterest') or {}; sys.exit(0 if isinstance(m, dict) and m.get('credit') and (p.get('music') or {}).get('source')=='none' else 'the Reel lost its licensed track or the Pinterest copy carries music')"
           for t in 1 6 12 18 24 30 36 42; do ffmpeg -v error -ss $t -i reel-sample/deck_reel.mp4 -frames:v 1 -vf scale=540:-1 reel-sample/frame-$t.jpg; done
           ffmpeg -v error -sseof -1 -i reel-sample/deck_reel.mp4 -frames:v 1 -vf scale=540:-1 reel-sample/frame-end.jpg
 
