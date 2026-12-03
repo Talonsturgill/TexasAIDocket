@@ -9,7 +9,7 @@ The Senate Committee on Water, Agriculture and Rural Affairs carries an interim 
 - Public access: Write to the decider
 - Take part: https://senate.texas.gov/cmte.php?c=700
 
-- Last checked: 2026-11-30
+- Last checked: 2026-12-03
 
 ## Dates
 
@@ -57,6 +57,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-22 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-25 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-11-30 · The Senate committee's two sittings on data center cooling water still stand as the record of its interim work. Its report has not appeared on the cited page.
+- 2026-12-03 · Checked and unchanged. Still pending, with no dated movement. One published account of the decision is closed to rereading, so what it reported stands on its earlier reading.
 
 ## Evidence
 

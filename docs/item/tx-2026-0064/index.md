@@ -58,6 +58,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-22 · Checked and unchanged. Still open, with no dated movement.
 - 2026-11-25 · Checked and unchanged. Still open, with no dated movement.
 - 2026-11-29 · The Crusoe plant permit at the Abilene campus still sits at the preliminary decision, with no final permit shown.
+- 2026-12-03 · The commission's notice did not load, so the state of the comment window on the Crusoe permit is unconfirmed until it can be read again.
 
 ## Evidence
 

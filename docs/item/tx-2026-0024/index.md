@@ -1,6 +1,6 @@
 # PUCT open meeting calendar published as a live feed through mid 2027
 
-The Public Utility Commission publishes its open meetings and public comment deadlines as a machine readable feed. Every entry is marked open or closed to the public and names the room. The schedule runs into the summer of 2027, so a reader can see in advance when the commission will sit. An entry comes off the feed once its date has passed, and the October and early November listings have gone. The next open meeting the public may attend is Thursday, December 3rd, 2026 in the commissioners hearing room, with more on December 11th and 17th. A workshop on December 8th is listed in the same room. The feed carries public comment deadlines on December 14th, 2026 and January 11th, 2027. No feed entry names a docket number, so the agenda published for each meeting is where a reader finds out what will be taken up.
+The Public Utility Commission publishes its open meetings and public comment deadlines as a machine readable feed. Every entry is marked open or closed to the public and names the room. The schedule runs into the summer of 2027, so a reader can see in advance when the commission will sit. An entry comes off the feed once its date has passed, and the November listings have gone. The next open meeting the public may attend is Thursday, December 3rd, 2026 in the commissioners hearing room, with more on December 11th and 17th. ERCOT open meetings on December 7th are listed too, at ERCOT's offices on Metropolis Drive. A workshop on December 8th is listed in the same room. The feed carries public comment deadlines on December 14th, 2026 and January 11th, 2027. No feed entry names a docket number, so the agenda published for each meeting is where a reader finds out what will be taken up.
 
 - Topic: power-and-the-grid
 - Decided by: Public Utility Commission of Texas (state-agency)
@@ -9,7 +9,7 @@ The Public Utility Commission publishes its open meetings and public comment dea
 - Public access: Public meeting
 - Take part: https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
 
-- Last checked: 2026-12-02
+- Last checked: 2026-12-03
 
 ## Dates
 
@@ -93,6 +93,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-29 · The commission's meeting feed still publishes dates well into next year, and it still reads as a live calendar.
 - 2026-11-30 · The commission's open meeting feed still lists sittings well into next year, and the calendar reads as cited.
 - 2026-12-02 · The commission's meeting feed still runs into July of next year, with the December 3rd open meeting and the December 8th workshop on it as listed.
+- 2026-12-03 · The November 19th meeting and the November 26th closure have dropped off the feed now that their dates have passed. The December 3rd open meeting, the December 8th workshop and the December 14th comment deadline are still listed, and ERCOT open meetings on December 7th have been added.
 
 ## Evidence
 
@@ -118,7 +119,7 @@ Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.
 
 ### The feed carries office closures alongside its meetings and its deadlines.
 
-> Office Closed - Thursday, November 26, 2026 NA ( Closed To Public )
+> Office Closed - Thursday, December 24, 2026
 
 Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
 
@@ -158,9 +159,9 @@ Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.
 
 Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
 
-### The commission's next open meeting on the feed is Thursday, November 19th, in its hearing room, open to the public.
+### The feed also lists ERCOT open meetings on Monday, December 7th, at ERCOT's offices on Metropolis Drive, open to the public.
 
-> Open Meeting - Thursday, November 19, 2026 Commissioners Hearing Room 7-100 ( Open To Public )
+> Open Meeting ERCOT - Monday, December 7, 2026 8000 Metropolis Drive (Building E) ( Open To Public )
 
 Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
 

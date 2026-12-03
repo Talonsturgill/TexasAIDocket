@@ -110,3 +110,10 @@ Named and not fixed, for the next run and the weekly pass: the cotton stubble on
 | numerals       | PASS   | 26 numeral(s) over 9 frame(s), every one reachable |
 | completion     | PASS   | the deck shipped |
 <!-- gate-status:end -->
+
+## Package
+
+- Timing from wake (`studio_clock.py --report`, minutes): record 14.56, audition 34.88, art 52.19, review 118.9, panel 157.78, package 232.07. The package phase ran long because the site was rebuilt four times: each rebuild's `house_style_check` named one more over-length sentence (two in the Lubbock summary, one in tx-2026-0408's, one in a tx-2026-0255 history note), all written by this run.
+- `ship_images.py` exit 0; six frames and the og image ship as PNG because their WebP fell under the 40 dB floor even at quality 96. `art_preflight.py --archive` bound the delivered images. `measure_shipped.py` wrote measurements.json.
+- Phase 16 step 5: docket_build --validate, site_fresh_check, house_style_check, schema_check, port_audit, media_check, seo_check and schema_contract all exit 0 on the final build. `schema_contract` first reported a new `related` field this run had put on tx-2026-0408; the field was removed rather than recorded. `tests/article_edition.mjs` could not resolve Playwright from this container's Node; CI runs it.
+- Looked at /articles/2026-12-03/ at desktop and phone width and the front page: the article, its dek, byline and the nine slides render; slides below the fold are lazy loaded.

@@ -11,7 +11,7 @@ The University of Texas at Arlington College of Business announced on September 
 - Public access: Write to the decider
 - Take part: https://www.uta.edu/news/news-releases/2026/09/14/uta-launches-ai-degree-programs-for-business
 
-- Last checked: 2026-11-26
+- Last checked: 2026-12-03
 
 ## Dates
 
@@ -48,6 +48,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-21 · UT Arlington's AI degrees still replace its business analytics degrees, as the university's own release describes them. Its site answers this project again.
 - 2026-11-24 · UT Arlington's release still says its AI degrees take the place of the business analytics degrees.
 - 2026-11-26 · Checked and unchanged. The decision still stands as decided.
+- 2026-12-03 · Checked and unchanged. The university's account of the new degrees reads as before.
 
 ## Evidence
 
