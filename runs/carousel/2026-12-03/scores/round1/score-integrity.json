@@ -1,0 +1,72 @@
+{
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.0,
+   "why": "Read on the bespoke look v2 slide bar. Each frame was clearly made for its own sentence. Slide 3 is the showstopper: the chalked field in furrowed red soil, the yellow goalposts, the pink property line at the fence and the resident small at the gate read as football in one second. Slide 6's cube of water beside the brick ranch, with caustics and a long plum shadow, works at true scale (7.23 m side from compute.py). Slide 5's meter over the pink pin and slide 7's five galvanized tanks with one full are strong. Four frames hold the score down. Slide 9 prints a '300 feet' pill on the tape, but the house, fence and resident read about 25 m away. The tape lifts off the ground in an orange arc from the stake tie, the stake has no contact shadow and the stubble is pastel cylinders. Slide 4's largest region is a flat striped brown plane, the 500 and 1,000 ft 'grooves' read as thin lines, and a purple road band cuts the roof row under the footer with a half row of roofs below it. Slide 8 is one plastic-looking white rule on a mauve slab with a flat blue void across the upper half. Slide 1 has a stiff kit figure, faceted low-poly lint rocks and identical stick stubble across an empty lower third. Machine QA passed with 0 fails."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.5,
+   "why": "The spine holds. Periwinkle sky, apricot key and plum shade run through all nine frames, with the same serif headline and sans dek, counter and site line. Flagging pink means one thing (a line on the ground the limits are measured from) on slides 1, 3, 4, 5 and 9, and never on water or a date. The plum-shirted resident recurs on 1, 2, 3, 6 and 9. The declared camera move out and back between 1 and 9 does not read, because neither bookend shows the measured distance. On slide 2 the resident wears a white cowboy hat she wears nowhere else. The storyboard lists the pink line on 6, but the render carries none."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 6.5,
+   "why": "Every numeral traces. 6, 1, 7, 0, 57, 300, 500, 1,000, 100,000, $2,264, 20%, 90 and the dates all regex out of claim quotes in compute.py. 100 yards (300/3), 1.7 (500/300 half up), twice (1000/500) and $27,168 (2264 x 12) are computed and labelled as such on slide 7. No hard fail is established. Four places are looser than the record, though. (1) Slide 9 prints 'Residents asked who would pay if a facility shuts down' on c16. c16's text asserts it, but its verbatim quote only covers 'residents asked for wider setbacks to protect neighbors from persistent noise', so the printed half rests on no quoted span. (2) Slide 4 says 'Councilman Tim Green's motion carried 1,000 feet'. c10 says only 'The motion under discussion also included a proposed 1,000-foot setback', so tying it to Green's motion is an inference from c9. 'Carried' also reads as 'passed' to a council reader, and the motion did not pass. (3) Slide 3 says 'Large data centers there would need project by project approval' right after 'outside the light and general industrial districts', so 'there' reads as the bordering land. c26 places the approval IN the industrial districts. (4) The kicker 'Lubbock City Hall' on 2 and 9 names a venue no claim carries. Every source is Lubbock Lights journalism, and the city's own agenda and ordinance exist but are off limits by robots.txt (deliberate, and recorded in rejected). Slide 2's Collins line lifts 'very concerned about taking away' from c12's quote without quotation marks, and it never says he was objecting to the limited use route, so it reads as siding with the residents in the headline above it."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 7.5,
+   "why": "A Lubbock reader learns that the City Council postponed the data center zoning rules 6 to 1 on December 1st to January 26th, 2027. They also learn that a separate water reservation fee advanced 7 to 0 and how it is priced, that the city keeps the money with no permit in two years, and that a 90 day moratorium has a second public hearing on December 10th (slides 1, 6, 7 and 8). The body, the place, the decisions and the deadlines are named. Three things are missing. No frame tells a reader they can speak at the December 10th hearing. The dissenting vote is never named. 'Large data center' is never defined, which is honest because rejected says no page read states a threshold, but it leaves the stake general."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "The cover's mayor line earns the swipe. The turn lands on 3 (300 feet as one football field). Slides 4 and 5 tighten toward the pin, and 6 now flags the separate 7 to 0 fee in its kicker, so the zoning-to-fee switch reads. Slide 9 now closes on open questions rather than repeating 8's dates. Slide 4 is the densest frame (three pills and the longest dek) right after the peak, and the last third carries less drawing than the first."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Regionally specific and on register: 'goal line to goal line', cotton stubble, the caption's closing question about an existing Lubbock business. No boosterism and no doom, and no colons, dashes or banned words. A few lines are flat or machine-built. 'The cube is one day of it, drawn to illustrate' (6). 'Councilman Tim Collins was very concerned about taking away the council's look at each project on its own' (2). 'About $27,168 a year, computed from the staff estimate' (7) reads as a method note rather than a sentence a Texan would say."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 6.8,
+   "why": "The opening move (a mayor's line over a staked cotton field) and the football field, sound meter and water cube are new to the window. Three moves repeat. This is the third Lubbock deck in three weeks (no. 77 on November 14th already lists tx-2026-0138 as a related item, and no. 88 on November 26th is also Lubbock). It is a second local-government money story right after no. 92 on December 2nd. Slide 2's council dais follows no. 92's board room, and the red soil field follows its red loam Brazos field. I found no topic repeat inside 30 days in ledger/carousel/topics.json."
+  }
+ ],
+ "weighted_score": 7.07,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Make every printed sentence rest on a quoted span: extend c16's verbatim quote to the Lubbock Lights words about who would pay if a facility shuts down (or cut that clause from slide 9), and rewrite slide 4's 'Councilman Tim Green's motion carried 1,000 feet' to c10's own 'the motion under discussion included a proposed 1,000 foot setback'.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 9,
+   "problem": "The '300 feet' pill sits on a tape whose house, fence and resident read about 25 m away. The flow critic says the long lens compresses the true 91 m, so the frame contradicts its own label. An orange tape segment floats off the stake tie, the stake foot has no contact shadow or mud, and the stubble is untextured pastel cylinders.",
+   "fix": "Re-shoot at a normal lens from the stake at FIG.building_setback_m, so the house sits small on the horizon. Lay the tape flat in the furrow from a mud-collared stake foot with a contact shadow, and reuse slide 3's furrow and stubble geometry."
+  },
+  {
+   "slide": 4,
+   "problem": "The largest region is a flat striped brown plane. The 500 and 1,000 ft grooves read as thin lines rather than measured channels. A purple road band cuts the roof row under the footer, with a half-shown second row of roofs below. The 1,000 ft line is drawn on the same plat as the draft's lines with no visual cue that it belongs to the postponed motion.",
+   "fix": "Cut the 500 ft groove as a broad copper channel with a lit lip and a shadowed wall, and render the 1,000 ft line as a dashed survey string on lath rather than a groove (the motion, not the draft). Crop the bottom so the pink ridge and a single full roof row sit above the footer."
+  },
+  {
+   "slide": 8,
+   "problem": "One white-plastic rule on a mauve slab under a flat blue void filling the upper half. The 'brushed steel' and 'walnut' from the CRAFT PLAN don't read, and a sliver of the softbox panel remains at the top right corner.",
+   "fix": "Replace the flat wall with the people studio sweep under the apricot key, and give the rule an anisotropic brushed steel finish on visibly grained, oiled walnut, so the pins and the empty hole catch the light."
+  },
+  {
+   "slide": 1,
+   "problem": "The lower third is empty raked soil with identical orange stick stubble and faceted low-poly lint rocks. The fence sits only about 20 m behind the stakes, so the cover doesn't stage the 300 ft distance the deck is about.",
+   "fix": "Drop the camera low and forward so the nearest flagged stake and its contact shadow fill the lower third, and swap the faceted rocks for soft lint bolls on the stubble."
+  }
+ ]
+}

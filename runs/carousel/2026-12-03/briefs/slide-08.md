@@ -12,7 +12,7 @@ Focal: the two raised pins at December 10th and January 26th.
 ## The copy (fixed)
 - kicker: `Lubbock City Council calendar`
 - counter: `08 / 09`
-- headline (verbatim): `The moratorium is heard December 10th`
+- headline (verbatim): `The moratorium has a public hearing December 10th`
 - dek (verbatim): `The zoning rules return January 26th, 2027. The fee's second reading has no date. When the 90 day moratorium would take effect is still unclear.`
 - labels (optional, keep any you use verbatim): ["December 1st", "December 10th", "January 26th, 2027", "second reading, no date"]
 - claim ids (the `src` furniture): `c1 c3 c23 c24`

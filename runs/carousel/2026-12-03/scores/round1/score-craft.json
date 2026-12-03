@@ -1,0 +1,78 @@
+{
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.0,
+   "why": "Read at full size and on the contact sheet, the nine frames are genuinely bespoke. They are made in different ways: a field scene (1), a chamber interior (2), an aerial football field (3), a plan relief (4), a macro meter (5), a water cube (6), overhead tanks (7), a tabletop rule (8) and a stake in a field (9). The colour is vivid LOOK V2 with no black fields. Four frames reach the slide bar. 3 has a football field set inside cotton rows, the goalposts and the resident at the pink line make the scale checkable, and its last critic score was 8.2. 5 is a sound-level meter with a plumb bob on the pink pin, shallow depth of field and the type in clear sky. 6 has a teal water cube that refracts the brick house, with caustics and a person for scale. 7 has five tanks with one full and a chained, padlocked valve. Three frames hold the score down. The cover (1) uses a mannequin-grade figure from behind, identical orange stick stubble, faceted white lint lumps that read as rocks, and a flat fence slab. Its lower 40 percent is empty raked soil, and its last critic score was 6.2 with fixes still open. The close (9) uses pastel cylinder stubble, and a tape kinks up from the stake tie. Its 300 feet pill sits over a house that reads about 25 m away, so the frame contradicts its own measurement. The showrunner recorded this as a perception risk, not a fix. On 8, the upper half is an empty blue field, the walnut reads as magenta, the 'steel' rule reads as lavender plastic and the pins read as orange pushpins. Those material fixes failed to land in rounds 2 to 5. 4 is a measured relief, with groove ratios measured at 1.65 and 1.99, but no on-site generation object exists, the largest region is striped brown, and machine_qa flags busy art under all three text blocks. 2 is well lit with window bars, but the seven officials are faceless mannequins and the hands are mitts. That is strong overall with more than one frame on a default, so 7, not 8.",
+   "weighted": 1.54
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 8.0,
+   "why": "The spine holds across the filmstrip. The palette is periwinkle sky, red caliche and apricot throughout. The serif headline and sans dek, mono kicker, counter and site line are identical on all nine frames. The pink accent means only the property or setback line, on 1, 3, 4, 5 and 9. The plum-shirted resident recurs on 1, 3, 6 and 9 and is a real continuity device. The story runs in order. Deductions: on 2 the resident wears a white cowboy hat she wears nowhere else, which weakens her as the recurring figure. 6 drops the accent that the storyboard spine lists for it. The declared bookend camera move (1 out, 9 back) does not read, because neither frame stages the 300 feet."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.0,
+   "why": "Every slide string carries claim ids, and the derived figures check. 500/300 is 1.67, shown as 1.7. 1,000/500 is 2. $2,264 x 12 is $27,168, labelled 'computed'. 300 feet is 100 yards. All 26 claims rest on Lubbock Lights, which is secondary. The city agenda and ordinance PDFs were rejected because robots.txt disallows the host, and that is documented, so it does not count against the deck. Two phrasings are looser than their sources. On slide 4, 'Councilman Tim Green's motion carried 1,000 feet' can be read as the motion passing, while c10 says the motion 'included a proposed 1,000-foot setback' and nothing was adopted. On slide 2, Collins's concern about case-by-case review (c12, about the limited-use route) sits under 'Residents asked for wider setbacks', which implies he was answering the setback ask."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 7.5,
+   "why": "The deck names the body (Lubbock City Council), the decision (6 to 1 postponement, 7 to 0 fee on first reading), the dates (December 1st, December 10th, January 26th, 2027) and the concrete stakes in units a reader can picture (300 and 500 feet, 57 decibels at the line, 100,000 gallons a day, $2,264 a month kept without a permit). What a Texan can do next is never stated. The December 10th moratorium hearing appears on 8 as a date, not as an open public hearing a resident could attend."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "The cover sets up the mayor's line, 2 pays off with the hearing, and 3 is the turn: a vote becomes a distance you can see. The kicker on 6 ('A separate fee, advanced 7 to 0') now signals the switch to the water fee. Since the flow critic's note, 9 asks the open questions instead of repeating 8's dates. 4 is the densest frame (three pills and a long dek) right after the high point on 3. The last third still carries less drawing than the first, because 8 is one object in a void and 9 is thin."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.3,
+   "why": "The voice is clean and on register, with no house-rule breaks seen. '$2,264 a month, kept without a permit' and 'Nothing is adopted. The questions are open.' are strong. Slide 2's 'very concerned about taking away the council's look at each project on its own' is an awkward paraphrase that is neither quote nor plain prose. The opening line of the caption, 'Lubbock's 7 to 0 vote was about water.', is a good hook."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "The people tone, the scale-object approach (football field, water cube, tanks) and a plan relief beside spatial scenes give a fresh mix. The opening move is a person from behind at a fence line, which is a familiar documentary opener. I did not audit the last four decks' techniques line by line through the ledger, so I am not claiming full divergence."
+  }
+ ],
+ "weighted_score": 7.33,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Rebuild the cover (slide 1) and the close (slide 9) as true-distance shots: a long-lens camera behind a towering flagged stake seated in a soil mound with a hard contact shadow, the pink line taut on the furrow to a pin at a fence that reads 91 m away, finished stubble and lint instead of stick cylinders and faceted rocks, and a properly modelled resident. The two frames that bookend the deck's measurement argument are its two weakest renders, and on 9 the picture contradicts its own 300 feet label.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 1,
+   "problem": "The cover is the weakest render in the deck. The resident is a mannequin seen from behind, the stubble is identical orange sticks, the lint is faceted white lumps that read as rocks, and the fence is a flat slab. The lower 40 percent is empty raked soil, and nothing in the frame stages the setback the headline promises. The last slide-critic score was 6.2, with rework still open.",
+   "fix": "Move the camera into the yard over the resident's shoulder, with her forearms on a real cap rail of silvered cedar pickets. Look out over the field to a row of tall flagged lath stakes with long raking low-key shadows and a taut pink string on the soil at their feet. Replace the lumps with fibrous lint on thinner, varied stalks."
+  },
+  {
+   "slide": 9,
+   "problem": "The '300 feet' pill sits on a tape that ends at a house and resident who read about 20 to 30 m away, so the close contradicts its own measurement. The tape kinks up in an orange arc from the stake tie, the stake has no contact mud, and the stubble is untextured pastel cylinders.",
+   "fix": "Lay the tape flat in the furrow from the buried foot of the stake to a pink-capped pin. Shorten the lens so the house sits tiny on the horizon at the modelled 91 m, with the stake towering in the foreground. Reuse a rebuilt stubble field from slide 1 with varied height, lean and lint."
+  },
+  {
+   "slide": 8,
+   "problem": "The upper half is an empty blue field. The materials failed to land across four critic rounds: magenta-pink 'walnut', a lavender plastic rule and orange pushpins. December 10th, the headline date, is not the hero. The nearer December 1st pin is larger.",
+   "fix": "Drop the camera low and close at the December 10th tick so that brass pin fills the lower-left third, sharp, with the rule raking into soft focus toward January 26th. Re-shade the rule as brushed anisotropic steel with a lit chamfer and the table as dark figured walnut, under a lit people-studio sweep in place of the flat wall."
+  },
+  {
+   "slide": 4,
+   "problem": "The frame is about on-site power, but nothing in it is power. The largest region is a flat striped brown plane carrying white dot speckle, the headline and dek sit on that busy texture (machine_qa flags busy art under all three text blocks), and a purple road band with a half-cut second roof row runs under the footer.",
+   "fix": "Place a modelled generator skid or turbine pad with a cast shadow just beyond the 500 ft groove. Quiet the relief to plain furrow under the type, and crop or raise the bottom so the house row ends cleanly at the frame edge with no road band."
+  },
+  {
+   "slide": 2,
+   "problem": "The light is good, but the seven officials are faceless mannequins and the resident's hands are clenched mitts held level like a T-pose remnant. Her white cowboy hat appears on no other frame and breaks the recurring-resident device.",
+   "fix": "Re-pose her with open hands, palms facing, spread wider than the lectern, with long hand shadows on the carpet. Remove the hat so she matches 1, 3, 6 and 9, and push the dais officials into soft focus so their blank faces stop reading."
+  }
+ ]
+}

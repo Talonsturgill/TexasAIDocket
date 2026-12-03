@@ -184,7 +184,7 @@ window.renderReady = (async () => {
           if (dd > -25 && dd < -17) { h = 0.6 + 2.2 * Math.sin(Math.PI * (dd + 25) / 8); m = COP; }               /* the north lip */
           if (dd >= -17 && dd < 15) {
             const floor = -9.5, wall = smooth(-17, -15, dd), slope = smooth(3, 15, dd);
-            h = 0.6 + (floor - 0.6) * wall + (2.8 - floor) * slope * slope + 0.1 * vn(X / 3, dd); m = dd > 3 ? COPH : COPD;
+            h = 0.6 + (floor - 0.6) * wall + (2.8 - floor) * slope * slope + 0.1 * vn(X / 3, dd); m = dd > 9 ? COPH : COPD;   /* round 3: the floor stays dark oxidised copper, only the slope's top catches the key, so the channel reads cut */
           }
           if (dd >= 15 && dd < 27) { h = 2.8 + 4.2 * Math.sqrt(Math.max(0, 1 - ((dd - 20) / 7) ** 2)); m = COPH; } }      /* the lit kerb */
         { const d = Math.abs(Y - y1000);

@@ -1,0 +1,77 @@
+{
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.0,
+   "why": "Three frames carry real weight at feed size. On 3, the chalked field runs from the ranch roof to the far goalposts and you see '300 feet = one football field' in a second. On 6, the clear water cube sits beside a brick ranch house with the resident at its foot, so you can read its size against a person, and it has caustics and a long plum shadow. On 7, five galvanized tanks seen from above with one full of blue water makes 20 percent visible, with cast shadows inside every wall and a chained brass valve. The close is thinner than the open. On 4, the largest area is a flat striped brown plane. The 500 and 1,000 foot lines read as thin bands, not modelled grooves, and the roof row is cut by a purple road band under the footer with a half row below it. At 432 px it reads as stripes. On 8, the 'brushed steel' rule renders as white plastic on a mauve slab, and the top half is a flat blue wall. On 9, the stubble is untextured pastel cylinders, the lower third is a plum vignette smear, and the long lens squeezes the 300 foot distance so the house looks about 25 m away (the flow critic said so too, and the showrunner left it unfixed). On 2, the seven officials are faceless primitives at full size. On 1, the lower third is repeated stick stubble with faceted low-poly lint rocks. Strong overall, but more than one frame leans on a primitive or flat area, so this sits at 7 and not above."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.5,
+   "why": "The spine holds across the contact sheet: periwinkle sky, apricot key, red South Plains soil, serif headline over sans dek, the kicker and counter, and the site line. The pink property line keeps one meaning on 1, 3, 4, 5 and 9. The plum-shirted resident recurs on 1, 2, 3 and 6. The declared camera move out and back (1 to 9) does not read, because neither bookend shows the measured distance. Slide 8 sits slightly outside the deck: a studio still life on a blue wall, with no soil and no resident."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.5,
+   "why": "Every numeral traces back. 6 to 1, 7 to 0, January 26th, 2027, 57, 300, 500, 1,000, 100,000, $2,264, 20% and 90 trace to c1 to c23. 100 yards, 1.7 (500/300) and $27,168 (2,264 x 12) are computed and labelled as computed on 7. No hard fail found. Every claim rests on Lubbock Lights, which is journalism. The city's agenda item and ordinances were set aside because of robots.txt, which is stated and acceptable, but it keeps this at 7-level sourcing. Slide 7's headline '$2,264 a month, kept without a permit' is looser than c21, which says the money is kept only with no permit within two years of filing. The dek fixes it, but a reader who only sees the headline gets the strong version. On 6 the deck says 'developments', where c17 says 'new industrial and manufacturing developments'. That is a small narrowing lost."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 7.5,
+   "why": "A Texan learns who (Lubbock City Council, Mayor McBrayer, Collins, City Attorney Wade), what (zoning postponed 6 to 1, fee advanced 7 to 0), the concrete stakes (300 and 500 foot setbacks, 57 dB at the property line, a $2,264 a month fee at 100,000 gallons a day) and dates (December 10th, January 26th). Two things hurt the reader. The moratorium first appears in slide 8's headline ('The moratorium is heard December 10th') and is never introduced: what it would stop, who brought it, and that December 10th is a public hearing a resident can attend all go unsaid on the slides. The caption says 'public hearing', the deck does not. So the most actionable date in the story reads like an agenda note, not a way in. The fee's second reading has no date, which is honestly stated."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "The cover headline is a quote-led statement, not a hook. 2 pays at once with residents at the lectern. The turn lands on 3 (the football field). The handoff from 6 to 7 is now signalled by 6's kicker 'A separate fee, advanced 7 to 0'. On 4, three pills and a four-line dek right after the deck's biggest moment slow the swipe. 8 brings in a new item (the moratorium) one frame before the close. 9, 'Nothing is adopted. The questions are open.', closes cleanly but quietly and no longer repeats 8's dates."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "The copy is specific and local: Lubbock, Block 1 rate, a resident's 'quality of life issue', and a measure-from-the-fence frame a South Plains reader would recognise. It is honest about cost without doom, and no house rule broke anywhere I read. A few lines are flat procedure: 'The motion under discussion included a 1,000 foot setback, twice the draft' and 'reflect the amendments the council discussed'. The caption's opener, 'Lubbock's 7 to 0 vote was about water.', is the strongest line."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "The people tone and bespoke per-frame worlds (field, chamber, aerial field, plan relief, macro, water cube, tank relief, steel rule) give a fresh concept. The opening move is familiar: a headline over a wide outdoor scene with a small figure. I did not run a full four-deck technique comparison against the ledger. The storyboard reports the 30 day window cleared against 26 decks."
+  }
+ ],
+ "weighted_score": 7.39,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Make December 10th the reader's way in: introduce the 90 day moratorium before slide 8 and say on the slide that it is a public hearing at the Lubbock City Council, so the one actionable date reads as something a resident can attend.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 4,
+   "problem": "The largest region is a flat striped brown plane. The 500 and 1,000 foot lines are thin bands, not modelled channels, and the roof row is cut by a purple road band under the footer with a stray half row below. At 432 px the relief reads as stripes.",
+   "fix": "Cut the 500 ft line as a broad copper channel with a lit lip and a shadowed inner wall, at least 300 px wide at 432 px, and crop the plan so the full roof row sits above the footer with nothing below it."
+  },
+  {
+   "slide": 9,
+   "problem": "The long lens squeezes the 300 feet so the house reads about 25 m away. The stubble is untextured pastel cylinders, and the lower third is a plum vignette smear on flat soil.",
+   "fix": "Re-shoot at 24 mm from beside the stake at the true 91 m, so the stake towers in the foreground seated in a soil mound with a contact shadow and the house sits small on the horizon. Reuse slide 1's stubble geometry."
+  },
+  {
+   "slide": 8,
+   "problem": "The 'brushed steel' rule renders as white plastic on a mauve slab, and the upper half is a flat blue wall with no studio sweep. It is one object with nothing around it.",
+   "fix": "Give the rule an anisotropic brushed steel material that catches the apricot key, and light the back wall as the people studio sweep with a key gradient instead of flat blue."
+  },
+  {
+   "slide": 2,
+   "problem": "The seven officials on the dais are faceless low-poly primitives, and the empty violet carpet takes up the lower half.",
+   "fix": "Pull the camera in behind the resident so the lectern and her shoulders fill the lower half, and drop the dais into soft focus so the primitive officials read as background."
+  },
+  {
+   "slide": 1,
+   "problem": "The lower third is repeated orange stick stubble with faceted low-poly lint rocks. The fence sits only about 20 m behind the stakes, so the cover does not show the distance the deck is about.",
+   "fix": "Move the camera down and forward so the nearest flagged stake and its contact shadow fill the lower third, and replace the faceted rocks with soft lint bolls."
+  }
+ ]
+}

@@ -473,7 +473,7 @@ data_in_art:
 type:
   kicker: "A separate fee, advanced 7 to 0"
   hook: "The fee would start at 100,000 gallons a day"
-  dek: "It would reach developments projected to use at least that much city water. The cube is one day of it, drawn to illustrate. The zoning draft would require cooling that avoids continuously drawing city water."
+  dek: "It would reach new industrial and manufacturing developments projected to use at least that much city water. The cube is one day of it, drawn to illustrate. The zoning draft would require cooling that avoids continuously drawing city water."
 ```
 
 ```yaml
@@ -608,7 +608,7 @@ data_in_art:
   drives: tick count FIG.rule_days, pins at FIG.days_to_hearing and FIG.days_to_zoning, the bar FIG.moratorium_days long, asserted
 type:
   kicker: "Lubbock City Council calendar"
-  hook: "The moratorium is heard December 10th"
+  hook: "The moratorium has a public hearing December 10th"
   dek: "The zoning rules return January 26th, 2027. The fee's second reading has no date. When the 90 day moratorium would take effect is still unclear."
 ```
 

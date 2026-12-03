@@ -1,11 +1,11 @@
 {
- "weighted_score": 7.2,
+ "weighted_score": 7.29,
  "judges": [
-  7.07,
-  7.33,
-  7.14
+  7.14,
+  7.37,
+  7.39
  ],
- "spread": 0.26,
+ "spread": 0.25,
  "criteria": {
   "artwork_craft": {
    "score": 7.0,
@@ -21,7 +21,7 @@
    "weight": 0.12,
    "judges": [
     7.5,
-    8.0,
+    7.5,
     7.5
    ]
   },
@@ -31,7 +31,7 @@
    "judges": [
     6.5,
     7.0,
-    7.0
+    7.5
    ]
   },
   "story_and_stakes": {
@@ -39,7 +39,7 @@
    "weight": 0.16,
    "judges": [
     7.5,
-    7.5,
+    8.0,
     7.5
    ]
   },
@@ -49,25 +49,25 @@
    "judges": [
     7.5,
     7.5,
-    7.0
+    7.5
    ]
   },
   "voice": {
-   "score": 7.3,
+   "score": 7.5,
    "weight": 0.1,
    "judges": [
-    7.0,
-    7.3,
+    7.5,
+    7.5,
     7.5
    ]
   },
   "variety": {
-   "score": 6.8,
+   "score": 7.5,
    "weight": 0.1,
    "judges": [
-    6.8,
+    7.0,
     7.5,
-    6.5
+    7.5
    ]
   }
  },
@@ -78,25 +78,25 @@
  "over_threshold": false,
  "method": "per-criterion median across three judges, then weighted by the rubric",
  "threshold_dissents": [
-  "judge 1 refused on the threshold, not on a fault, and scored 7.07 against a 8.0 bar. That dissent is carried in the median",
-  "judge 2 refused on the threshold, not on a fault, and scored 7.33 against a 8.0 bar. That dissent is carried in the median",
-  "judge 3 refused on the threshold, not on a fault, and scored 7.14 against a 8.0 bar. That dissent is carried in the median"
+  "judge 1 refused on the threshold, not on a fault, and scored 7.14 against a 8.0 bar. That dissent is carried in the median",
+  "judge 2 refused on the threshold, not on a fault, and scored 7.37 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 7.39 against a 8.0 bar. That dissent is carried in the median"
  ],
  "threshold_dissents_by_judge": [
   {
    "judge": 1,
-   "score": 7.07,
-   "reason": "judge 1 refused on the threshold, not on a fault, and scored 7.07 against a 8.0 bar. That dissent is carried in the median"
+   "score": 7.14,
+   "reason": "judge 1 refused on the threshold, not on a fault, and scored 7.14 against a 8.0 bar. That dissent is carried in the median"
   },
   {
    "judge": 2,
-   "score": 7.33,
-   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.33 against a 8.0 bar. That dissent is carried in the median"
+   "score": 7.37,
+   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.37 against a 8.0 bar. That dissent is carried in the median"
   },
   {
    "judge": 3,
-   "score": 7.14,
-   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.14 against a 8.0 bar. That dissent is carried in the median"
+   "score": 7.39,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.39 against a 8.0 bar. That dissent is carried in the median"
   }
  ],
  "artwork_weakest_frames": [
@@ -106,39 +106,18 @@
    "notes": [
     {
      "judge": 1,
-     "problem": "The lower third is empty raked soil with identical orange stick stubble and faceted low-poly lint rocks. The fence sits only about 20 m behind the stakes, so the cover doesn't stage the 300 ft distance the deck is about.",
-     "fix": "Drop the camera low and forward so the nearest flagged stake and its contact shadow fill the lower third, and swap the faceted rocks for soft lint bolls on the stubble."
+     "problem": "The lower half is identical orange stick stubble and faceted white lint lumps that read as rocks, with no focal subject. The two stakes are thin, and the recurring resident cannot be found.",
+     "fix": "Drop the camera to about 0.5 m beside the nearest stake so its flagged lath and contact shadow fill the lower-left third, and replace the faceted lumps with soft fibrous lint bolls on varied, leaning stalks."
     },
     {
      "judge": 2,
-     "problem": "The cover is the weakest render in the deck. The resident is a mannequin seen from behind, the stubble is identical orange sticks, the lint is faceted white lumps that read as rocks, and the fence is a flat slab. The lower 40 percent is empty raked soil, and nothing in the frame stages the setback the headline promises. The last slide-critic score was 6.2, with rework still open.",
-     "fix": "Move the camera into the yard over the resident's shoulder, with her forearms on a real cap rail of silvered cedar pickets. Look out over the field to a row of tall flagged lath stakes with long raking low-key shadows and a taut pink string on the soil at their feet. Replace the lumps with fibrous lint on thinner, varied stalks."
+     "problem": "The cover is the least finished frame. The stubble is identical orange cylinders, the 'lint' is faceted white chips like crumpled paper, the fence is one flat slab, and the two thin stakes cast almost no shadow. At 432 px it reads as primitives under a headline.",
+     "fix": "Replace the stubble with tapered branched cotton plants carrying fibrous lint in the burrs, and drop the key to about 10 degrees so both flagged stakes throw long raking shadows across the pink string toward camera."
     },
     {
      "judge": 3,
-     "problem": "The lower half is empty raked soil with identical orange stick stubble, and the lint clumps are faceted low-poly rocks. The fence sits about 20 m behind the stakes, so the cover does not stage the distance the deck is about.",
-     "fix": "Drop the camera low and forward so the nearest flagged stake and its contact shadow fill the lower third, and swap the faceted rocks for soft lint bolls."
-    }
-   ]
-  },
-  {
-   "slide": 9,
-   "named_by": 3,
-   "notes": [
-    {
-     "judge": 1,
-     "problem": "The '300 feet' pill sits on a tape whose house, fence and resident read about 25 m away. The flow critic says the long lens compresses the true 91 m, so the frame contradicts its own label. An orange tape segment floats off the stake tie, the stake foot has no contact shadow or mud, and the stubble is untextured pastel cylinders.",
-     "fix": "Re-shoot at a normal lens from the stake at FIG.building_setback_m, so the house sits small on the horizon. Lay the tape flat in the furrow from a mud-collared stake foot with a contact shadow, and reuse slide 3's furrow and stubble geometry."
-    },
-    {
-     "judge": 2,
-     "problem": "The '300 feet' pill sits on a tape that ends at a house and resident who read about 20 to 30 m away, so the close contradicts its own measurement. The tape kinks up in an orange arc from the stake tie, the stake has no contact mud, and the stubble is untextured pastel cylinders.",
-     "fix": "Lay the tape flat in the furrow from the buried foot of the stake to a pink-capped pin. Shorten the lens so the house sits tiny on the horizon at the modelled 91 m, with the stake towering in the foreground. Reuse a rebuilt stubble field from slide 1 with varied height, lean and lint."
-    },
-    {
-     "judge": 3,
-     "problem": "The close contradicts its '300 feet' pill: the house, fence and resident read about 25 m away. An orange tape segment arcs in the air from the stake tie. The stake foot has no mound or contact shadow. The stubble is untextured pastel cylinders, and the lower third is a plum vignette smear.",
-     "fix": "Shorten the lens and set the camera at the stake so the house and resident sit small at 91 m on the horizon. Bury the stake foot in a soil mound with TXT.contact, lay the tape flat in the furrow from stake foot to pin with no aerial segment, and reuse slide 1's stubble geometry."
+     "problem": "The lower third is repeated orange stick stubble with faceted low-poly lint rocks. The fence sits only about 20 m behind the stakes, so the cover does not show the distance the deck is about.",
+     "fix": "Move the camera down and forward so the nearest flagged stake and its contact shadow fill the lower third, and replace the faceted rocks with soft lint bolls."
     }
    ]
   },
@@ -148,58 +127,84 @@
    "notes": [
     {
      "judge": 1,
-     "problem": "The largest region is a flat striped brown plane. The 500 and 1,000 ft grooves read as thin lines rather than measured channels. A purple road band cuts the roof row under the footer, with a half-shown second row of roofs below. The 1,000 ft line is drawn on the same plat as the draft's lines with no visual cue that it belongs to the postponed motion.",
-     "fix": "Cut the 500 ft groove as a broad copper channel with a lit lip and a shadowed wall, and render the 1,000 ft line as a dashed survey string on lath rather than a groove (the motion, not the draft). Crop the bottom so the pink ridge and a single full roof row sit above the footer."
+     "problem": "A flat striped brown plat with white dot speckle under all three text blocks. The 500 ft draft line and the 1,000 ft motion line are identical thin copper bands, so nothing separates the draft from the postponed motion. Nothing in the frame is power, and a purple road band and a half-cut second roof row still sit under the footer.",
+     "fix": "Cut the 500 ft line as a broad copper channel with a lit lip and a shadowed wall, holding a modelled generator skid with a cast shadow. Render the 1,000 ft line as a dashed survey string on lath. Crop the bottom so one full roof row ends at the footer."
     },
     {
      "judge": 2,
-     "problem": "The frame is about on-site power, but nothing in it is power. The largest region is a flat striped brown plane carrying white dot speckle, the headline and dek sit on that busy texture (machine_qa flags busy art under all three text blocks), and a purple road band with a half-cut second roof row runs under the footer.",
-     "fix": "Place a modelled generator skid or turbine pad with a cast shadow just beyond the 500 ft groove. Quiet the relief to plain furrow under the type, and crop or raise the bottom so the house row ends cleanly at the frame edge with no road band."
+     "problem": "The headline and dek sit on striped furrow texture that machine_qa flags as busy (edge density 0.04 to 0.06). The 500 ft cut reads as a pale rail rather than a channel, nothing in the relief says 'on-site power', and the footer sits on a purple road band that cuts the roof row.",
+     "fix": "Set a generator skid footprint just past the 500 ft channel and darken the channel floor under a lit lip so it reads as cut, then flatten the furrow texture behind the dek."
     },
     {
      "judge": 3,
-     "problem": "The relief's largest region reads as flat striped brown at feed size. The 500 and 1,000 ft copper grooves are thin lines rather than measured channels, and a half-cut second roof row sits under the footer band.",
-     "fix": "Cut the 500 ft line as a broad copper channel with a lit lip and a shadowed inner wall, raise the cotton rows to cast real shadows, and crop so the roof row ends at the footer instead of repeating under it."
+     "problem": "The largest region is a flat striped brown plane. The 500 and 1,000 foot lines are thin bands, not modelled channels, and the roof row is cut by a purple road band under the footer with a stray half row below. At 432 px the relief reads as stripes.",
+     "fix": "Cut the 500 ft line as a broad copper channel with a lit lip and a shadowed inner wall, at least 300 px wide at 432 px, and crop the plan so the full roof row sits above the footer with nothing below it."
     }
    ]
   },
   {
-   "slide": 8,
+   "slide": 9,
    "named_by": 3,
    "notes": [
     {
      "judge": 1,
-     "problem": "One white-plastic rule on a mauve slab under a flat blue void filling the upper half. The 'brushed steel' and 'walnut' from the CRAFT PLAN don't read, and a sliver of the softbox panel remains at the top right corner.",
-     "fix": "Replace the flat wall with the people studio sweep under the apricot key, and give the rule an anisotropic brushed steel finish on visibly grained, oiled walnut, so the pins and the empty hole catch the light."
+     "problem": "The 300 ft stake is a flat brown plank with no grain, mud or contact at its foot, and the stubble is untextured pastel cylinders, so the close reads as a primitive at feed size.",
+     "fix": "Reuse slide 3's furrow and stubble geometry, give the lath rough-sawn pine grain with a mud collar and TXT.contact at its driven foot, and backlight the flagging."
     },
     {
      "judge": 2,
-     "problem": "The upper half is an empty blue field. The materials failed to land across four critic rounds: magenta-pink 'walnut', a lavender plastic rule and orange pushpins. December 10th, the headline date, is not the hero. The nearer December 1st pin is larger.",
-     "fix": "Drop the camera low and close at the December 10th tick so that brass pin fills the lower-left third, sharp, with the rule raking into soft focus toward January 26th. Re-shade the rule as brushed anisotropic steel with a lit chamfer and the table as dark figured walnut, under a lit people-studio sweep in place of the flat wall."
+     "problem": "The close's line never lands. The tape stays cream all the way to the fence, so no pink end reads. The pin and resident are about 1 percent of frame height. The upper left 40 percent is empty sky, and the stubble is untextured pinkish cylinders.",
+     "fix": "Colour the last 10 to 15 m of the tape accent pink and give the pin a cap large enough to catch the rim light, so the run from the stake visibly ends on the property line."
     },
     {
      "judge": 3,
-     "problem": "One rule in a flat electric blue void across the upper half, out of the deck's periwinkle and apricot palette. The 'brushed steel' rule renders as white plastic.",
-     "fix": "Replace the flat wall with the v2people studio sweep under the apricot key, and give the rule an anisotropic brushed steel material so its edge catches the key."
+     "problem": "The long lens squeezes the 300 feet so the house reads about 25 m away. The stubble is untextured pastel cylinders, and the lower third is a plum vignette smear on flat soil.",
+     "fix": "Re-shoot at 24 mm from beside the stake at the true 91 m, so the stake towers in the foreground seated in a soil mound with a contact shadow and the house sits small on the horizon. Reuse slide 1's stubble geometry."
     }
    ]
   },
   {
    "slide": 2,
-   "named_by": 1,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The seven dais officials are faceless mannequins and the resident's hands are clenched mitts held out level, which reads as a T-pose remnant.",
+     "fix": "Re-pose the resident with open hands resting on the lectern edges and throwing long shadows on the carpet, and drop the dais into soft focus so the blank faces stop reading."
+    },
+    {
+     "judge": 2,
+     "problem": "The seven officials are faceless mannequins, and the resident's arms are held level with mitt hands, which reads as a posed kit figure rather than a person asking.",
+     "fix": "Re-pose the resident with open spread hands palms in, one arm higher and long hand shadows on the carpet, and turn the officials' heads down so their blank faces fall out of view."
+    },
+    {
+     "judge": 3,
+     "problem": "The seven officials on the dais are faceless low-poly primitives, and the empty violet carpet takes up the lower half.",
+     "fix": "Pull the camera in behind the resident so the lectern and her shoulders fill the lower half, and drop the dais into soft focus so the primitive officials read as background."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 2,
    "notes": [
     {
      "judge": 2,
-     "problem": "The light is good, but the seven officials are faceless mannequins and the resident's hands are clenched mitts held level like a T-pose remnant. Her white cowboy hat appears on no other frame and breaks the recurring-resident device.",
-     "fix": "Re-pose her with open hands, palms facing, spread wider than the lectern, with long hand shadows on the carpet. Remove the hat so she matches 1, 3, 6 and 9, and push the dais officials into soft focus so their blank faces stop reading."
+     "problem": "The top third is a flat cobalt void. The 'brass' pins read as orange pushpins with chrome heads, the 'brushed steel' rule as lavender plastic on a mauve, motion-smeared plank, and day 0 is the largest pin rather than December 10th.",
+     "fix": "Bring the camera low and close at the December 10th pin so it and its tick fill the lower left third in sharp focus, with the rule raking off in shallow depth of field toward January 26th."
+    },
+    {
+     "judge": 3,
+     "problem": "The 'brushed steel' rule renders as white plastic on a mauve slab, and the upper half is a flat blue wall with no studio sweep. It is one object with nothing around it.",
+     "fix": "Give the rule an anisotropic brushed steel material that catches the apricot key, and light the back wall as the people studio sweep with a key gradient instead of flat blue."
     }
    ]
   }
  ],
- "rounds_derived": 1,
- "rounds": 1,
+ "rounds_derived": 2,
+ "rounds": 2,
  "rounds_source": "this module's own log of cards it has scored",
- "rung": 8.0,
- "work_order": "no judge found a hard fail, and the median 7.2 is under this round's rung of 8.0. KEEP EDITING: fix the judges' named defects, re-render and re-score. At the round cap the finished deck ships whatever it scored. Start with the frames the judges charge the art for, in this order, slides 1, 9, 4, 8, 2 (`artwork_weakest_frames`), one concrete change each",
+ "rung": 7.7,
+ "work_order": "no judge found a hard fail, and the median 7.29 is under this round's rung of 7.7. KEEP EDITING: fix the judges' named defects, re-render and re-score. At the round cap the finished deck ships whatever it scored. Start with the frames the judges charge the art for, in this order, slides 1, 4, 9, 2, 8 (`artwork_weakest_frames`), one concrete change each",
  "craft_floor": "pending, because a deck under its rung is sent back by the work order first"
 }

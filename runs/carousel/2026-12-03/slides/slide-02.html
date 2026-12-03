@@ -128,7 +128,7 @@ window.renderReady = (async () => {
     const wp = new THREE.Vector3(); cg.getWorldPosition(wp);
     const q = new THREE.Quaternion(); cg.getWorldQuaternion(q);
     const yaw = new THREE.Euler().setFromQuaternion(q, 'YXZ').y;
-    const p = K.make('person', { role: 'official', pose: 'sit_read', hat: 'none', seed: 40 + i * 3, headPitch: 0.5, detail: 'low' });
+    const p = K.make('person', { role: 'official', pose: 'sit_read', hat: 'none', seed: 40 + i * 3, headPitch: 0.85, detail: 'low' });
     p.position.set(wp.x, wp.y + 0.02, wp.z + 0.06 * Math.cos(yaw)); p.rotation.y = yaw;
     TXT.add(R, shadowAll(p)); officials.push(p);
   });

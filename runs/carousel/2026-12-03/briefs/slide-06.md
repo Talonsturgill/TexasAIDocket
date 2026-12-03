@@ -13,7 +13,7 @@ Focal: the cube of water beside the house.
 - kicker: `A separate fee, advanced 7 to 0`
 - counter: `06 / 09`
 - headline (verbatim): `The fee would start at 100,000 gallons a day`
-- dek (verbatim): `It would reach developments projected to use at least that much city water. The cube is one day of it, drawn to illustrate. The zoning draft would require cooling that avoids continuously drawing city water.`
+- dek (verbatim): `It would reach new industrial and manufacturing developments projected to use at least that much city water. The cube is one day of it, drawn to illustrate. The zoning draft would require cooling that avoids continuously drawing city water.`
 - labels (optional, keep any you use verbatim): ["100,000 gallons", "one day"]
 - claim ids (the `src` furniture): `c17 c8`
 

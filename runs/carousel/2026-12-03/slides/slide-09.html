@@ -105,12 +105,12 @@ window.renderReady = (async () => {
   const stake = K.make('lath_stake', { flag: CH.ACCENT, tails: 2, flagGlow: 1.6, mud: 0.2, driven: 0.15, lean: -0.03, seed: 9 });
   /* the flagging is survey tape that glows in a low sun: drawn unlit, pre-compensated for the deck grade so it lands on the accent at feed size */
   stake.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === CH.ACCENT) { m.material = new THREE.MeshBasicMaterial({ color: 0xff74b4, side: THREE.DoubleSide, toneMapped: false }); } });
-  stake.position.set(STAKE[0], 0.03, STAKE[2]); stake.rotation.y = 0.35; R.scene.add(stake);
+  stake.position.set(STAKE[0], -0.13, STAKE[2]); stake.rotation.y = 0.35;   /* sunk to the furrow floor, its driven tip under the soil */ R.scene.add(stake);
   stake.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
   TXT.contact(R, stake, { opacity: 0.9 });
   { /* round 2: the lath is driven, so a little collar of loosened soil stands round its foot */
     const mound = new THREE.Mesh(new THREE.SphereGeometry(0.17, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), CH.soilMat(K));
-    mound.scale.set(1, 0.32, 1); mound.position.set(stake.position.x, -0.01, stake.position.z); mound.receiveShadow = true; mound.castShadow = true; R.scene.add(mound); }
+    mound.scale.set(1.25, 0.7, 1.25); mound.position.set(stake.position.x, -0.075, stake.position.z); mound.receiveShadow = true; mound.castShadow = true; R.scene.add(mound); }
   /* a warm fill from the camera side, on the key's own colour, so the backlit lath shows its sawn pine face (art review, 2026-12-03) */
   CH.flood(THREE, R, [STAKE[0] + 1.2, 1.6, STAKE[2] + 4.5], [STAKE[0], 0.55, STAKE[2]], { color: 0xffd2a8, i: 18, reach: 9, angle: 0.22 });
 
@@ -136,7 +136,7 @@ window.renderReady = (async () => {
      the last metre and a half at the pin is the pink end at the line ---- */
   {
     const camZ = FROM[2], camX = FROM[0];
-    const TIE = 0.1, PTIE = 0.32, SPAN = SET;   /* tied at the stake's foot so the tape lies in the furrow, with no aerial run */
+    const TIE = 0.055, PTIE = 0.32, SPAN = SET;   /* tied at the stake's foot so the tape lies in the furrow, with no aerial run */
     const tapeY = (z) => {   /* tied at TIE on the stake and PTIE at the pin lath, sagging to the furrow floor between */
       const a = Math.max(0, 1 - (-z) / 3.5), b = Math.max(0, 1 - (z - LINE_Z) / 6);
       return 0.075 + (TIE - 0.075) * a * a + (PTIE - 0.075) * b * b + 0.004 * Math.sin(z * 0.9);
@@ -161,11 +161,12 @@ window.renderReady = (async () => {
     tickTex.wrapT = THREE.RepeatWrapping; tickTex.repeat.set(1, 260);
     const blade = new THREE.MeshPhysicalMaterial({ name: 'fiberglass-tape-blade', map: tickTex, color: 0xffffff, roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.25, emissive: 0xffd9a0, emissiveIntensity: 0.14, sheen: 0.7, sheenRoughness: 0.35, sheenColor: 0xfff6dc, side: THREE.DoubleSide });
     blade.userData.txSurface = false;
-    mk(Z0, Z1 + 12, blade, N);
-    const pinkEnd = CH.lineMat(K).clone(); pinkEnd.side = THREE.DoubleSide; pinkEnd.emissiveIntensity = 0.5;
-    mk(Z1 + 12, Z1, pinkEnd, 80);
+    mk(Z0, Z1 + 15, blade, N);
+    /* round 3: the last 15 m arrive pink at the line, drawn unlit and pre-compensated for the grade like the flagging */
+    const pinkEnd = new THREE.MeshBasicMaterial({ color: 0xff74b4, side: THREE.DoubleSide, toneMapped: false });
+    mk(Z1 + 15, Z1, pinkEnd, 100);
     /* the wrap round the lath where it is tied: a loop of the same tape */
-    const wrap = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.004, 8, 24), blade); wrap.rotation.x = Math.PI / 2; wrap.position.set(STAKE[0], 0.1, STAKE[2]); wrap.scale.set(1, 0.8, 1); R.scene.add(wrap);
+    /* no wrap ring: the tape leaves from under the soil collar at the stake's foot (art review, round 2) */
     window.__tapeLen = Math.abs(Z1 - Z0);
   }
 

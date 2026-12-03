@@ -63,8 +63,8 @@ window.renderReady = (async () => {
     const SP = 1.02, rows = Math.floor(FW / SP), x0 = -(rows - 1) * SP / 2;
     const stalkG = new THREE.CylinderGeometry(0.006, 0.011, 1, 5); stalkG.translate(0, 0.5, 0);
     const stalkM = K.mat('cotton-stalk-wood', { color: 0x5b3423, roughness: 0.9 }, true);
-    const tuft = (k) => { const g = new THREE.IcosahedronGeometry(0.035, 2), P = g.attributes.position, v = new THREE.Vector3();
-      for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); const n = 1 + 0.45 * Math.sin(v.x * 90 + k) * Math.cos(v.z * 70 + 2 * k) + 0.25 * Math.sin(v.y * 140 + k * 3);
+    const tuft = (k) => { const g = new THREE.IcosahedronGeometry(0.035, 5), P = g.attributes.position, v = new THREE.Vector3();
+      for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); const n = 1 + 0.22 * Math.sin(v.x * 60 + k) * Math.cos(v.z * 50 + 2 * k) + 0.1 * Math.sin(v.y * 90 + k * 3);   /* round 3: soft bolls, not faceted chips */
         v.multiplyScalar(n); v.y *= 0.55; v.x *= 1.4; P.setXYZ(i, v.x, v.y, v.z); } g.computeVertexNormals(); return g; };
     const lintM = K.mat('cotton-lint-fabric', { color: 0xf3eee4, roughness: 0.95, sheen: 0.7, sheenRoughness: 0.8, sheenColor: 0xfff4e6 }, true);
     const items = [], lints = [[], [], []];
@@ -105,8 +105,8 @@ window.renderReady = (async () => {
     stakes.push(s);
   }
   {
-    const strM = CH.lineMat(K), SY = 0.07;
-    const str = TXT.tube([wp(-9.2, SY, SETBACK + 0.07), wp(9.2, SY, SETBACK + 0.07)], 0.011, strM, { segments: 8, tension: 0 });
+    const strM = CH.lineMat(K), SY = 0.035;   /* the string runs through the stakes at their feet, just off the soil */
+    const str = TXT.tube([wp(-9.2, SY, SETBACK + 0.012), wp(9.2, SY, SETBACK + 0.012)], 0.011, strM, { segments: 8, tension: 0 });
     str.castShadow = true; str.userData.txBevel = false; str.userData.accent = true; R.scene.add(str);
   }
   /* CHECK what was built: every stake's foot stands FIG.building_setback_m from the fence line, measured in the world */
