@@ -1,0 +1,114 @@
+{
+ "_spec": {
+  "version": 1,
+  "purpose": "A standalone web edition of the archived visual story.",
+  "law": "Facts resolve to the original verified claim record. A layout rebuild does not reverify reporting.",
+  "written_by": "daily"
+ },
+ "section": "Power and compute",
+ "dek": {
+  "text": "Lubbock postponed its data center zoning rules and advanced a water reservation fee the same night. Nothing is adopted yet, and two dates are set.",
+  "claims": [
+   "c1",
+   "c2",
+   "c23"
+  ]
+ },
+ "introduction": [
+  {
+   "text": "[On {{date:c1}} the Lubbock City Council voted {{number:c1}} to {{number:c1:1}} to postpone its proposed zoning rules for large data centers until January 26th, 2027](c1). [The same night it voted {{number:c2}} to {{number:c2:1}} to advance a separate water reservation fee on first reading](c2). [No date has been set for that fee's second reading](c3).",
+   "claims": [
+    "c1",
+    "c2",
+    "c3"
+   ]
+  },
+  {
+   "text": "[Mayor Mark McBrayer said data centers can already locate in some districts under the city's existing zoning](c13), [and that the city is trying to get restrictions in place before one comes](c14). Every detail of the draft below comes from Lubbock Lights' reporting. The city's own ordinance pages are scanned images, and the host that serves them refuses this project's reader.",
+   "claims": [
+    "c13",
+    "c14"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "heading": "What the draft would require",
+   "paragraphs": [
+    {
+     "text": "[The draft would require project by project approval for large data centers in light and general industrial districts](c26). [It proposes a {{number:c5}} decibel noise cap at the property line](c5). [Buildings would sit {{number:c6}} feet back where a site borders property outside those districts](c6), [and on-site power generation {{number:c7}} feet back](c7). [It would also require cooling that avoids continuously drawing city water](c8).",
+     "claims": [
+      "c26",
+      "c5",
+      "c6",
+      "c7",
+      "c8"
+     ]
+    },
+    {
+     "text": "[Councilman Tim Green moved to allow data centers as a limited use when they meet the code](c9). [That motion carried a {{number:c10}} foot setback for on-site generation](c10) [and up to five years to secure a grid interconnection agreement](c11). [Councilman Tim Collins opposed it because it would take case by case review away from the council](c12). The postponement ended the night's consideration of those changes, and [the city attorney is to bring back options](c4).",
+     "claims": [
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c4"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What the neighbors asked for",
+   "paragraphs": [
+    {
+     "text": "[Residents asked for wider setbacks to protect neighbors from persistent noise](c16). [One resident, Elise Brown, told the council the noise is a quality of life issue](c15).",
+     "claims": [
+      "c16",
+      "c15"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "The water reservation fee",
+   "paragraphs": [
+    {
+     "text": "[The fee would apply to developments projected to use at least {{number:c17}} gallons of city water a day](c17). [The monthly charge would be based on {{number:c18}}% of estimated consumption at the city's Block 1 rate](c18), [which city staff estimated at {{money:c19}} a month at the threshold](c19).",
+     "claims": [
+      "c17",
+      "c18",
+      "c19"
+     ]
+    },
+    {
+     "text": "[An agreement would run at least two years](c20), [and the city would keep the money if the developer has no building permit within two years of filing](c21). [Lubbock Lights reports the ordinance leaves open how an expansion at an existing business would be treated](c22).",
+     "claims": [
+      "c20",
+      "c21",
+      "c22"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What comes next",
+   "paragraphs": [
+    {
+     "text": "Nothing here is adopted. [A separate {{number:c23}} day moratorium on data centers is scheduled for a second public hearing on December 10th](c23), [and when it would take effect is still unclear](c24). The zoning rules return on January 26th, 2027, and the fee still needs a second reading. No company or site is named in any of the reporting.",
+     "claims": [
+      "c23",
+      "c24",
+      "c1",
+      "c3"
+     ]
+    }
+   ]
+  }
+ ],
+ "related": [
+  {
+   "id": "tx-2026-0138",
+   "label": "Lubbock's data center moratorium and zoning rules"
+  }
+ ]
+}
