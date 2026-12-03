@@ -202,6 +202,16 @@ X_EXTRA_SPACING_MINUTES = 60
 X_EXTRA_FRESH_HOURS = 36
 
 
+# The weekly roundup (owner, December 2nd, 2026) ships as its own edition, `weekly-<Friday>`. Its X
+# post is one more post on top of the daily series, so it takes an X extra slot and counts against
+# the same X_BUDGET: it is scheduled only where every rolling 24 hours stays inside the budget.
+WEEKLY_PREFIX = 'weekly-'
+
+
+def is_weekly(edition_id):
+    return isinstance(edition_id, str) and edition_id.startswith(WEEKLY_PREFIX)
+
+
 def x_window_ok(known, candidate, limit=X_BUDGET):
     """True when adding `candidate` keeps every rolling 24 hours at `limit` X posts or fewer."""
     day = timedelta(hours=24)
