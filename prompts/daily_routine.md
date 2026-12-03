@@ -104,7 +104,11 @@ as `youtube_description`. LinkedIn keeps the PDF and TikTok keeps the photo caro
 fails to render, post the photo carousel to Instagram and Facebook as before and report the Reel
 as blocked. Every public caption except the YouTube title ends with one link-free follow line on
 its own, such as "Follow for a new Texas AI story every day." It obeys the copy rules and adds no
-claim. Convert WebP to supported JPEG/PNG if needed,
+claim. COMMENT BILLS (owner, December 2nd, 2026): on Tuesdays and Thursdays, Central time, the
+helper itself adds one last line to the Instagram feed caption asking readers to comment BILLS for
+the free daily email, and an Upload-Post account rule DMs each of them the newsletter signup.
+Write the caption as on any other day and never add a BILLS line, a comment-for-a-link ask or a DM
+promise yourself, on any platform or any other day. Convert WebP to supported JPEG/PNG if needed,
 checking identical dimensions, full content and legibility; do not change the released artwork.
 YouTube does not accept an image carousel through this flow, so YouTube gets only the deck Reel.
 Never omit slides silently to fit a platform cap; report the unsupported format instead. Pass the LinkedIn document caption as `description`; any site CTA belongs only in
