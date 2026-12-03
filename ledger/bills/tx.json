@@ -1,7 +1,7 @@
 {
  "_spec": {
   "version": 1,
-  "generated": "2026-12-02",
+  "generated": "2026-12-03",
   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/",
   "writer": "scripts/bills/tlo_collect.py",
   "note": "Every AI bill in the session, one record per bill, copied from the Legislature's bill history files on its bulk FTP. Rewritten in full on each reading."
@@ -11,9 +11,9 @@
   "name": "90th Legislature Regular Session"
  },
  "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/",
- "read_at": "2026-12-02T15:46:10Z",
- "bills_in_session": 1733,
- "files_read_today": 0,
+ "read_at": "2026-12-03T15:17:13Z",
+ "bills_in_session": 1777,
+ "files_read_today": 45,
  "bills": {
   "hb-1139": {
    "number": "HB 1139",
@@ -559,6 +559,60 @@
    "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB01200_HB01299/HB%201273.xml",
    "last_update": "11/21/2026 2:00:07 AM",
    "fetched_at": "2026-12-01T02:39:21Z"
+  },
+  "hb-1363": {
+   "number": "HB 1363",
+   "slug": "hb-1363",
+   "type": "House Bill",
+   "chamber": "House",
+   "caption": "Relating to required disclosures on certain political advertising that contains altered media; creating a criminal offense.",
+   "status": "Filed",
+   "status_date": "2026-12-02",
+   "last_action": {
+    "date": "2026-12-02",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   },
+   "authors": [
+    {
+     "name": "Sethi"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-12-02",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "House",
+     "code": "H001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Elections--General (I0310)",
+    "ADVERTISING (S2680)",
+    "ETHICS COMMISSION, TEXAS (V9939)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence",
+     "altered media"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1363",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB01300_HB01399/HB%201363.xml",
+   "last_update": "12/3/2026 9:00:40 AM",
+   "fetched_at": "2026-12-03T15:17:13Z"
   },
   "hb-167": {
    "number": "HB 167",

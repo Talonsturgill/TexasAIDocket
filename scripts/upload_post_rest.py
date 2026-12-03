@@ -710,7 +710,6 @@ def build(manifest):
     if user == 'default':
         title = follow_line_free(title)
     require(title.strip(), 'title/caption must contain text besides a URL')
-    title = with_bills_ask(repo, platform, placement, title)
     for key, value in options.items():
         if key in {'title', 'description', 'caption'} or key.endswith(('_title', '_description', '_caption')):
             require(isinstance(value, str), 'post copy must be text')
@@ -721,6 +720,13 @@ def build(manifest):
         options['first_comment'] = plain_mentions(options['first_comment'])
         if user == 'default':
             options['first_comment'] = follow_line_free(options['first_comment'])
+    # Upload-Post shows `description` as the Instagram caption whenever it is sent, and `title` only
+    # when it is not. The December 3rd Reel sent its headline as `title` and its caption as
+    # `description`, so an ask added to the title never showed. It goes where the caption is.
+    if isinstance(options.get('description'), str) and options['description'].strip():
+        options['description'] = with_bills_ask(repo, platform, placement, options['description'])
+    else:
+        title = with_bills_ask(repo, platform, placement, title)
     if placement == 'story' or str(options.get('disable_comment', '')).lower() in {'true', '1'}:
         options.pop('first_comment', None)
 
