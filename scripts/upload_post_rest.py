@@ -384,6 +384,29 @@ def threads_native(options, reply, title):
     return problems
 
 
+# Owner, December 3rd, 2026: a Texas AI Docket deck Reel pinned to Pinterest was muted for
+# copyright. It ran a Kevin MacLeod library track under CC BY 4.0 with the credit on its end card.
+# Pinterest's audio matcher ties widely used library tracks to third-party claims and does not read
+# credits. The owner limited the fix to Pinterest: every other platform keeps the MacLeod track with
+# its credit, and Pinterest gets no music at all. So a Pinterest video must be the copy rendered for
+# Pinterest with no music, as its sidecar <file>.music.json records with the file's SHA-256.
+PINTEREST_MUSIC_SOURCES = {'none'}
+
+
+def pinterest_music_cleared(path):
+    side = path.with_name(path.name + '.music.json')
+    require(side.is_file(), 'a Pinterest video must be the Pinterest copy, rendered without library music '
+            '(its ' + side.name + ' is missing)')
+    try:
+        record = json.loads(side.read_text())
+    except (OSError, ValueError):
+        record = None
+    require(isinstance(record, dict), side.name + ' is not a JSON object')
+    require(record.get('video_sha256') == file_hash(path), side.name + ' does not match this video')
+    require(record.get('source') in PINTEREST_MUSIC_SOURCES,
+            'a Pinterest video must carry no music, not ' + repr(record.get('source')))
+
+
 def new_platform_contract(platform, placement, kind, media, title, options, raw_options):
     """Validate a Threads, Bluesky, Pinterest, Telegram or Discord post in place.
 
@@ -430,6 +453,8 @@ def new_platform_contract(platform, placement, kind, media, title, options, raw_
         shortest, longest = limits['seconds']
         require(seconds >= shortest, name + ' video under ' + str(shortest) + ' s')
         require(longest is None or seconds <= longest, name + ' video over ' + str(longest) + ' s')
+        if platform == 'pinterest':
+            pinterest_music_cleared(path)
     if platform == 'threads':
         tag = options.get('threads_topic_tag')
         if tag is not None:

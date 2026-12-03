@@ -83,7 +83,7 @@ slide sources, then the Reel from the exact released slides, in order:
 
 ```
 python3 scripts/carousel/reel_plates.py --slides-dir <run>/slides --out-dir <edition-scratch>/plates
-python3 scripts/deck_reel.py --out <edition-scratch>/deck_reel.mp4 --copy <run>/copy.json --plates-dir <edition-scratch>/plates --date <edition date> <slide-01> <slide-02> ...
+python3 scripts/deck_reel.py --out <edition-scratch>/deck_reel.mp4 --pinterest-out <edition-scratch>/deck_reel_pinterest.mp4 --copy <run>/copy.json --plates-dir <edition-scratch>/plates --date <edition date> <slide-01> <slide-02> ...
 ```
 
 `reel_plates.py` renders each slide again with its words hidden, nothing else changed. `deck_reel.py`
@@ -93,6 +93,13 @@ reading pace (never under 4.2 s), pushes slowly into the art, and ends on a card
 the site and the music credit. The track rotates by date through `assets/reel/music.json` (Kevin
 MacLeod, CC BY 4.0) and the end card's credit is what that licence requires, so never cut the end
 card or swap in unlicensed or unlisted music. The Reel stays under 88 seconds, inside Facebook's 90.
+**Pinterest gets its own copy (owner, December 3rd, 2026).** The Lubbock deck Reel pinned that day
+was muted for copyright: Pinterest's audio matcher ties the MacLeod library tracks to third-party
+claims and does not read the end card. The owner limited the fix to Pinterest and chose no music
+there. `--pinterest-out` writes the same frames a second time with no audio track and an end card
+with no music credit, plus `deck_reel_pinterest.mp4.music.json` recording its SHA-256. Pinterest
+gets only that copy. Every other platform gets `deck_reel.mp4` with the MacLeod track and its credit, as before.
+The helper refuses a Pinterest video without a matching `.music.json`, so never write one by hand.
 The body copy is not in the Reel: it stays in the carousel and in the caption. If the plates fail,
 `deck_reel.py` falls back on its own to the whole released slides with the same pacing and music;
 record which mode its JSON line reports. Probe the file and look at one frame from each slide and
@@ -406,9 +413,11 @@ Never drop slides to fit a platform's image cap.
 - **Bluesky**: the deck Reel. Bluesky shows at most 4 images, so photos would drop slides. If the
   Reel failed to render, send the slides only when the deck has 4 or fewer, otherwise report
   Bluesky BLOCKED with that reason.
-- **Pinterest**: the deck Reel as a video pin (vertical video is Pinterest's native format, 4 s to
-  15 min). If the Reel failed to render, a deck of 5 or fewer slides goes as one carousel pin,
-  otherwise report Pinterest BLOCKED with that reason.
+- **Pinterest**: the Pinterest copy of the deck Reel, `deck_reel_pinterest.mp4`, as a video pin
+  (vertical video is Pinterest's native format, 4 s to 15 min). Never pin `deck_reel.mp4`, whose
+  library track got a pin muted on December 3rd, 2026. If the Pinterest copy failed to render, a
+  deck of 5 or fewer slides goes as one carousel pin, otherwise report Pinterest BLOCKED with that
+  reason.
 - **Telegram**: every slide as one album (up to 10 images, each at most 10 MB). A deck of more than
   10 slides sends the deck Reel instead (at most 50 MB).
 - **Discord**: every slide as attachments on one message (up to 10, each at most 10 MB and 25 MB in
@@ -418,7 +427,7 @@ Never drop slides to fit a platform's image cap.
 Manifest example (shape only): `"platform": "threads", "placement": "feed", "segment_index": 0,
 "media_type": "photos", "media": [all slides in order], "title": "<Threads post>",
 "options": {"first_comment": "<one line> https://texasaidocket.com/<page>"}`, or for Pinterest `"media_type": "video",
-"media": [the deck Reel], "title": "<pin title>", "options": {"pinterest_description": "<...>"}`.
+"media": [the Pinterest copy of the deck Reel], "title": "<pin title>", "options": {"pinterest_description": "<...>"}`.
 
 **Evidence.** Poll the original request like any other platform and record each post ID and its
 permalink when the provider returns one (threads.com, bsky.app, pinterest.com, t.me,

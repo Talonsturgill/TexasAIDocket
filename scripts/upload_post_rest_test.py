@@ -709,6 +709,7 @@ class NewPlatformTests(unittest.TestCase):
         self.addCleanup(self.dir.cleanup)
         self.slides = [self.file('slide-%02d.jpg' % (n + 1), b'slide %d' % n) for n in range(21)]
         self.film = [self.file('film.mp4', b'film')]
+        self.cleared(self.film[0], source='none')
         self.prober = patch.object(rest, 'video_seconds', return_value=120.0)
         self.probe = self.prober.start()
         self.addCleanup(self.prober.stop)
@@ -721,6 +722,30 @@ class NewPlatformTests(unittest.TestCase):
             with path.open('r+b') as stream:
                 stream.truncate(size)
         return {'path': str(path), 'sha256': rest.file_hash(path)}
+
+    def cleared(self, item, source='none', sha=None):
+        side = Path(item['path'] + '.music.json')
+        side.write_text(json.dumps({'video_sha256': sha or item['sha256'], 'source': source}))
+        return side
+
+    def test_pinterest_video_must_be_the_copy_without_library_music(self):
+        # Owner, December 3rd, 2026: a deck Reel pin was muted for copyright over its library track.
+        for repo, user, routine in self.routes():
+            reel = [self.file('reel.mp4', b'reel with library music')]
+            Path(reel[0]['path'] + '.music.json').unlink(missing_ok=True)
+            with self.assertRaisesRegex(ValueError, 'Pinterest copy'):
+                rest.build(self.new_manifest(repo, user, routine, 'pinterest', media=reel))
+            # Every other platform takes the same file without a sidecar.
+            rest.build(self.new_manifest(repo, user, routine, 'bluesky', media=reel))
+            for source in ('kevin_macleod', 'original_score'):
+                self.cleared(reel[0], source=source)
+                with self.assertRaisesRegex(ValueError, 'no music'):
+                    rest.build(self.new_manifest(repo, user, routine, 'pinterest', media=reel))
+            self.cleared(reel[0], sha='0' * 64)
+            with self.assertRaisesRegex(ValueError, 'does not match'):
+                rest.build(self.new_manifest(repo, user, routine, 'pinterest', media=reel))
+            self.cleared(reel[0])
+            rest.build(self.new_manifest(repo, user, routine, 'pinterest', media=reel))
 
     def routes(self):
         for repo, (user, _, routine) in rest.BRANDS.items():
