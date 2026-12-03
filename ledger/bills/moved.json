@@ -1,11 +1,27 @@
 {
  "_spec": {
   "version": 1,
-  "generated": "2026-12-02",
+  "generated": "2026-12-03",
   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/",
   "writer": "scripts/bills/tlo_collect.py",
   "note": "The AI bills that were filed or moved on this reading, for the daily routine to cover."
  },
- "date": "2026-12-02",
- "moved": []
+ "date": "2026-12-03",
+ "moved": [
+  {
+   "date": "2026-12-03",
+   "slug": "hb-1363",
+   "number": "HB 1363",
+   "moved": [
+    "filed"
+   ],
+   "last_action": {
+    "date": "2026-12-02",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "House",
+    "code": "H001"
+   }
+  }
+ ]
 }
