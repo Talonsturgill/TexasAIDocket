@@ -227,7 +227,7 @@ window.renderReady = (async () => {
     }
     /* THE PROPERTY LINE: a raised rounded ridge in flagging pink, the one accent in the frame */
     const dl = Math.abs(Y - Y_L);
-    if (dl < 6) { h = Math.max(h, 2.6 + 7.4 * Math.sqrt(1 - (dl / 6) ** 2)); m = PINK; }
+    if (dl < 9) { h = Math.max(h, 2.6 + 7.4 * Math.sqrt(1 - (dl / 9) ** 2)); m = PINK; }
     HB[q] = h; MT[q] = m;
   }
   const idx = (X, Y) => clamp(Math.floor(Y * 2), 0, GH - 1) * GW + clamp(Math.floor(X * 2), 0, GW - 1);

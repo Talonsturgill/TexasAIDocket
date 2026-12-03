@@ -84,6 +84,8 @@ window.renderReady = (async () => {
   const fence = K.make('privacy_fence', { length: 90, height: FH, weathered: 1, seed: 11 });
   fence.traverse((m) => { if (m.isMesh && m.material && m.material.color) { m.material = m.material.clone(); m.material.color.multiply(new THREE.Color(0xb4b6c4)); m.material.roughness = 0.9; } });
   place(fence, 0, 0, 0); TXT.add(R, fence); TXT.contact(R, fence);
+  /* the house the fence belongs to, so the line is somebody's back yard (art review, 2026-12-03) */
+  const home = K.make('ranch_house', { material: 'brick', seed: 3 }); place(home, -6, -16, 0); TXT.add(R, home); TXT.contact(R, home);
   [[-14, -9, 'live_oak', { height: 4.6, spread: 10 }], [9, -14, 'live_oak', { height: 5, spread: 12 }], [-2.5, -6, 'mesquite', { height: 3.6, spread: 6 }], [22, -8, 'mesquite', { height: 3.4, spread: 5 }], [-30, -12, 'live_oak', { height: 4.8, spread: 11 }]]
     .forEach(([x, z, kind, o], i) => { const t = K.make(kind, Object.assign({ seed: 70 + i }, o)); place(t, x, z, i); TXT.add(R, t); TXT.contact(R, t); });
   const lawn = new THREE.Mesh(new THREE.PlaneGeometry(120, 40), K.mat('lawn-dormant-grass', { color: 0x8f7d4a, roughness: 0.95 }, true));
@@ -98,7 +100,7 @@ window.renderReady = (async () => {
   /* ---- THE LINE: lath stakes in pink flagging at FIG.building_setback_m from the fence, a taut string at their feet ---- */
   const stakes = [], STEP = 1.05;
   for (let x = -9; x <= 9.01; x += STEP) {
-    const s = K.make('lath_stake', { flag: CH.ACCENT, flagGlow: 0.35, tails: 3, mud: 0.14, driven: 0.15, lean: (rng() - 0.5) * 0.05, seed: 40 + stakes.length });
+    const s = K.make('lath_stake', { flag: CH.ACCENT, flagGlow: 0.8, tails: 3, mud: 0.14, driven: 0.15, lean: (rng() - 0.5) * 0.05, seed: 40 + stakes.length });
     place(s, x, SETBACK, (rng() - 0.5) * 0.5); TXT.add(R, s); TXT.contact(R, s, { opacity: 0.8 });
     stakes.push(s);
   }

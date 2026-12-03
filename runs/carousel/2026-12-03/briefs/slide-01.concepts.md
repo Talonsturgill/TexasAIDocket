@@ -13,3 +13,7 @@ Type: the headline sits high in the periwinkle sky, three lines, left aligned, w
 ## Round 2 rework (critic 5.8)
 
 Same concept, re-staged so the pin and the setback can be seen. The camera now stands just outside the lot's open side. The back fence ends at its corner post, with the pink capped property pin and a witness lath at its foot in the near foreground. The resident leans over the cap with her back to us, and the open stubble field runs out to the staked and taped line at FIG.building_setback_m.
+
+## Round 3 rebuild (critic 6.0)
+
+New staging. The camera is low (1.2 m) in the field, 18 m past the stake row, looking back at the fence. Tall lath stakes with pink flagging stand FIG.building_setback_m out from the silvered fence line, with a taut pink string at their feet. The resident stands just past the line with her back to us, looking home at her fence and the yards' trees. The horizon tape is gone.

@@ -102,10 +102,14 @@ window.renderReady = (async () => {
     f2.position.set(s * (FW / 2 + 30 + 7), 0, FZ); f2.scale.set(1, 1, 1); R.scene.add(f2); bedsOnly(f2); });
 
   /* ---- THE STAKE: a four foot survey lath driven in the furrow, flagged pink: the measure from the line ---- */
-  const stake = K.make('lath_stake', { flag: CH.ACCENT, tails: 2, flagGlow: 0.25, mud: 0.2, driven: 0.15, lean: -0.03, seed: 9 });
+  const stake = K.make('lath_stake', { flag: CH.ACCENT, tails: 2, flagGlow: 1.6, mud: 0.2, driven: 0.15, lean: -0.03, seed: 9 });
+  /* the flagging is survey tape that glows in a low sun: drawn unlit, pre-compensated for the deck grade so it lands on the accent at feed size */
+  stake.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === CH.ACCENT) { m.material = new THREE.MeshBasicMaterial({ color: 0xff74b4, side: THREE.DoubleSide, toneMapped: false }); } });
   stake.position.set(STAKE[0], 0.03, STAKE[2]); stake.rotation.y = 0.35; R.scene.add(stake);
   stake.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
   TXT.contact(R, stake, { opacity: 0.9 });
+  /* a warm fill from the camera side, on the key's own colour, so the backlit lath shows its sawn pine face (art review, 2026-12-03) */
+  CH.flood(THREE, R, [STAKE[0] + 1.2, 1.6, STAKE[2] + 4.5], [STAKE[0], 0.55, STAKE[2]], { color: 0xffd2a8, i: 18, reach: 9, angle: 0.22 });
 
   /* ---- THE LINE: the property pin at the fence, its pink cap, and a flagged lath beside it so it reads from here ---- */
   const pin = K.make('property_pin', { proud: 0.05 }); pin.position.set(PIN[0], 0.03, PIN[2]); pin.scale.setScalar(2); pin.traverse((m) => { if (m.isMesh && m.material.emissive && m.material.emissive.getHex() === CH.ACCENT) { m.material = m.material.clone(); m.material.emissiveIntensity = 1.2; } });

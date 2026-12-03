@@ -377,5 +377,143 @@
   "accent_check": "no pixel near #FF4FA3, a softer misreading risk from the rose ground",
   "render_sha256": "abb550acb0350956cd341d7bf32cbfc9f1d515396d9223051c38b5c33787fbac",
   "round": 2
+ },
+ {
+  "slide": 7,
+  "score": 7.9,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "landed": [
+   "Round 2 fix 1 zinc floors not landed: still violet discs with a near full crescent.",
+   "Round 2 fix 2 landed: the locked inlet, chain, padlock and blank tag on the type's left margin above the pill."
+  ],
+  "fixes": [
+   "Re-shade the dry floors as dull galvanized zinc with spangle, a narrow specular streak, red dust in the seam, a tide ring, the crescent at half brightness.",
+   "Make the full tank the brightest most saturated object with a cool caustic glint and a heavier contact shadow."
+  ],
+  "verdict": "rework",
+  "render_sha256": "d59f62bcd304e306702cd70378f8cfd9deba0335e975733516099b44223529e9",
+  "round": 3
+ },
+ {
+  "slide": 6,
+  "score": 8.0,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 9,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "landed": [
+   "Round 2 fix 1 landed: reads as a block of water at 432 px, teal depth, the house and eave bending through both faces, a sharp front break, a rippled top face.",
+   "Round 2 fix 2 partly: caustics white to pale cyan, ground peach cream, violet only in shadow; accent risk cleared; lit caliche still rose peach rather than ochre."
+  ],
+  "fixes": [
+   "Warm the lit caliche a step toward ochre and tan.",
+   "Give the left face the same absorption depth as the right."
+  ],
+  "verdict": "ship",
+  "render_sha256": "45b4f20582c88d0f387e5d1b6cd2ad51583e3e096ca20f7ec26a82bc4d2a824c",
+  "round": 3
+ },
+ {
+  "slide": 9,
+  "score": 7.6,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "landed": [
+   "Round 2 fix 1 mostly: leaf clumps gone, rows of short stalks lead to the fence; stalks identical untextured cylinders in pinkish tan.",
+   "Round 2 fix 2 partly: pin cap and a short pink segment at the fence, warm windows, resident beside the pin; resident 3 to 4 percent of frame height, the pink end a few pixels at 432 px."
+  ],
+  "fixes": [
+   "Run one continuous tape in one colour from the stake's base with a soft catenary lying on the furrow, pink for the last 10 to 15 percent.",
+   "Vary stalk height, lean and thickness with frayed tops and lint, a warmer straw albedo; a tighter lens so the resident and pin reach about 5 percent."
+  ],
+  "verdict": "rework",
+  "render_sha256": "62c62df800334f1e6ac56b2ad73f40acaddd24c16fb5e0f0f6b05d95598e6ddc",
+  "round": 3
+ },
+ {
+  "slide": 4,
+  "score": 8.1,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "landed": [
+   "Round 2 fix 1 landed: raised bolls with contact shadows thinned behind the type, the stray object gone.",
+   "Round 2 fix 2 mostly: the 500 ft groove widest and deepest with a dark wall under a lit lip; shadow soft at feed size. Measured 1.65 and 1.99 on one scale."
+  ],
+  "fixes": [
+   "Put a small generator pad or skid footprint just past the 500 ft groove so the cut says on-site generation.",
+   "Give the upper third relief variation and give the 1,000 ft groove the same lip and inner shadow at a narrower width."
+  ],
+  "verdict": "ship",
+  "render_sha256": "c132da4112d5e1d56d145bfd4bdc46357f4f18c202bee8cd09d9b19666541a41",
+  "round": 3
+ },
+ {
+  "slide": 2,
+  "score": 7.4,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "landed": [
+   "Round 2 fix 1 mostly: the T pose gone, elbows soft, arms open wide, squarely at the lectern; arms level and hands half clenched mitts.",
+   "Round 2 fix 2 landed: deep violet pile carpet, warm window bars, three short rows of empty public chairs, seven faceless officials."
+  ],
+  "fixes": [
+   "Open hands with spread fingers palms in, a hand past the lectern edges, the left arm a touch higher, long hand shadows on the carpet.",
+   "Mute the chairs to a darker rust plum and move them lower and further left; give the back wall a wainscot rail and a soft gradient."
+  ],
+  "verdict": "rework",
+  "render_sha256": "5d352f4091115cacf9cd55101f34032b8f001d6427b6b4066c802b3462ed6aa5",
+  "round": 3
+ },
+ {
+  "slide": 1,
+  "score": 6.2,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 5,
+   "unlike_neighbours": 5,
+   "honest": 8
+  },
+  "landed": [
+   "Round 2 fix 1 landed: the neon wire gone, a taut pink string on the soil at the stakes' feet, tall pink flagged stakes mid distance; stakes cast almost no shadow.",
+   "Round 2 fix 2 did not land: the resident moved into the field, still a short sleeved kit mannequin; the fence a flat slab; the type wash edge fixed."
+  ],
+  "fixes": [
+   "Put the camera back in the yard over her shoulder with forearms on a real cap rail and the stake row beyond, which also stops the cover matching the close.",
+   "Individual silvered pickets with posts and a cap rail, a plum jacket with folds and a shadow, thinner varied stalks, fibrous lint, long low key shadows."
+  ],
+  "verdict": "rework",
+  "render_sha256": "2bb542e0953d384b1b904b99028f4366ab85133b283781be4fd258f1751136e5",
+  "round": 3
  }
 ]
