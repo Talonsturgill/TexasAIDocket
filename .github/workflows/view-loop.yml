@@ -1,0 +1,24 @@
+name: View loop
+on:
+  pull_request:
+    paths:
+      - 'scripts/view_loop*.py'
+      - 'prompts/view_loop.md'
+      - '.github/workflows/view-loop.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/view_loop*.py'
+      - 'prompts/view_loop.md'
+      - '.github/workflows/view-loop.yml'
+permissions:
+  contents: read
+jobs:
+  offline-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python3 scripts/view_loop_test.py

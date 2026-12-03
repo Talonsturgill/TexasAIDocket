@@ -1009,6 +1009,8 @@ The clock never edits a shipped run or enforces a time cutoff. Archive its JSON 
    follows any missed day, and its fix is Phase 2's worklist and Phase 3's re-verification.
    Note it and go on to Phase 1. Any other red at wake is fixed here.
 8. Read the ledgers. Write down, explicitly, what is off the table today.
+9. The view loop, which never blocks the run. Follow "At wake" in `prompts/view_loop.md` with
+   brand `docket`.
 
 ## PHASE 1 — CRAFT REFRESH (timeboxed, about 10 searches)
 
@@ -1683,6 +1685,9 @@ close, or two or more of its frames, cite claims from the docket item a deck in 
 built on. One frame of context is allowed. Material brought in after selection is how no. 41's
 frames 8 and 9 came to retell no. 34's close, and the repair is to replace that material.
 
+Between candidates that pass every rule above, read `out/views/directive.json` and apply it
+exactly as `prompts/view_loop.md` says. It breaks a tie and never overrules a gate or the record.
+
 Say in writing why this story and not the others.
 
 ## PHASE 9 — DIRECTORS ROOM (the planning phase that earns the deck)
@@ -1921,6 +1926,11 @@ Take the exclusions from `ledger/carousel/captions.json` before anybody writes. 
 the last six runs are off the menu, structures from the last three. **Hand the room what is off
 the table before it writes, never after**, because a director told no afterwards just defends what
 they already wrote.
+
+When `out/views/directive.json` sets `lean_opening`, one of the two assigned opening moves takes
+that form if the exclusions leave one that does. When it names a platform in `hold_platforms`,
+the cover line opens the question the deck answers, and the answer waits for a later slide, as
+`prompts/view_loop.md` says.
 
 Spawn 2 `carousel-caption-director` agents with different assigned opening moves, then 1
 `carousel-caption-critic` to judge against the craft doctrine. One rewrite maximum. Then 1
