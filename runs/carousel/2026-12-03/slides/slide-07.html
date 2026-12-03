@@ -62,7 +62,7 @@ window.renderReady = (async () => {
   if (tanks.filter(t => t.full).length !== nFull) throw new Error("exactly one tank must hold water");
   const BOT = TOP + 2 * R + DYR;
   if (BOT > hookR.top - 96) throw new Error("the tanks run into the headline");
-  const CY = (TOP + BOT) / 2, A = R, B = R;
+  const CY = (TOP + BOT) / 2, A = R, B = R, LAB_TOP = BOT + 26;
   const WALL = 54, RIM = 5, RIMW = 8, FLOOR = 3, WATER = 45;
   const tankSD = (t, X, Y) => Math.hypot(X - t.cx, Y - t.cy) - R;
 
@@ -114,9 +114,11 @@ window.renderReady = (async () => {
       if (din < 12) h += 9 * Math.pow(1 - din / 12, 2.2);
       const ang = Math.atan2(Y - t.cy, X - t.cx);
       const leeK = 0.5 + 0.5 * Math.cos(ang - 0.52 - 0.3 * Math.sin(t.rot));      /* lee side: down and right */
-      const seam = Math.exp(-(((din - 5) / (3.5 + 6 * leeK * t.dust)) ** 2));
-      const drift = clamp(seam * (0.35 + 0.9 * leeK * t.dust) + 0.35 * F(X / 22 + t.seed, Y / 22, 3) - 0.3, 0, 1);
-      if (drift > 0.06) { h += 4 * drift + 0.3 * F(X / 3, Y / 3, 1) * drift; m = DUST; }
+      const seam = Math.exp(-(((din - 2.5) / (2 + 2.5 * leeK * t.dust)) ** 2));
+      const drift = clamp(seam * (0.7 + 0.5 * leeK * t.dust) + 0.25 * F(X / 9 + t.seed, Y / 9, 2) - 0.35, 0, 1);
+      if (drift > 0.08) { h += 2.2 * drift + 0.3 * F(X / 3, Y / 3, 1) * drift; m = DUST; }
+      /* the dry tide ring: a pale band of scale where the water stood, a little in from the wall */
+      else if (Math.abs(din - 17 - 1.5 * F(X / 30 + t.seed, Y / 30, 2)) < 1.8 + 0.8 * F(X / 6, Y / 6, 1)) { h += 0.3; m = SCALE; }
       /* the drain bung, off centre, and a ring of rivets at the chime */
       const bx = t.cx + Math.cos(t.rot) * R * 0.45, by = t.cy + Math.sin(t.rot) * R * 0.45, db = Math.hypot(X - bx, Y - by);
       if (db < 11 && m !== DUST) { h += db < 8 ? 3.4 : 3.4 * (11 - db) / 3; m = BUNG; }
@@ -166,19 +168,21 @@ window.renderReady = (async () => {
    * at a brass gate valve whose handwheel is chained to the line and padlocked, with a blank tag wired to it. Drawn larger
    * than true scale so it reads at feed size. Heights: pipe top 16, valve body 26, handwheel 44, the line over the rim 72. */
   {
-    const tF = tanks[FULL], y0 = tF.cy, PR = 8, xr0 = tF.cx - R - 54, xr1 = tF.cx - R - 6, xEnd = tF.cx - R + 40, xv = Math.min(110, xr0 - 70);
+    const tF = tanks[FULL], y0 = LAB_TOP - 60, PR = 8, sg = -1, entry = tF.cx - Math.sqrt(Math.max(0, R * R - (y0 - tF.cy) ** 2));
+    if (y0 - tF.cy > R - 22) throw new Error("the supply line misses the held tank");
+    const xr0 = entry - 54, xr1 = entry - 6, xEnd = entry + 40, xv = Math.min(118, xr0 - 70);
     if (xv < 60) throw new Error("no room left of the held tank for its valve");
     const topH = WALL + RIM + PR + 4;
-    const pc = [xv + 6, y0 + 88];                               /* the padlock's body centre */
+    const pc = [xv + 6, y0 + sg * 88];                               /* the padlock's body centre */
     const strands = [
-      [[xv - 29, y0 - 14], [xv - 10, y0 - 35], [xv + 18, y0 - 29], [xv + 35, y0 - 2], [xv + 30, y0 + 30], [xv + 16, y0 + 56], [pc[0] + 3, pc[1] - 27]],
-      [[xv - 29, y0 - 14], [xv - 35, y0 + 18], [xv - 20, y0 + 50], [pc[0] - 5, pc[1] - 27]]
+      [[xv - 29, y0 - sg * 14], [xv - 10, y0 - sg * 35], [xv + 18, y0 - sg * 29], [xv + 35, y0 - sg * 2], [xv + 30, y0 + sg * 30], [xv + 16, y0 + sg * 56], [pc[0] + 3, pc[1] - sg * 27]],
+      [[xv - 29, y0 - sg * 14], [xv - 35, y0 + sg * 18], [xv - 20, y0 + sg * 50], [pc[0] - 5, pc[1] - sg * 27]]
     ];
     const links = [];
     strands.forEach(st => { let carry = 0; for (let k = 0; k + 1 < st.length; k++) { const [ax, ay] = st[k], [bx, by] = st[k + 1], len = Math.hypot(bx - ax, by - ay);
       for (let d = carry; d < len; d += 9) links.push([ax + (bx - ax) * d / len, ay + (by - ay) * d / len, Math.atan2(by - ay, bx - ax)]); carry = 0; } });
-    const tag = [xv - 62, y0 + 78, -0.5];
-    const xa = 0, xb = Math.ceil(xEnd + 12), ya = Math.floor(y0 - 60), yb = Math.ceil(y0 + 110);
+    const tag = [xv - 60, y0 + sg * 74, 0.5];
+    const xa = 0, xb = Math.ceil(xEnd + 12), ya = Math.floor(y0 - 120), yb = Math.ceil(y0 + 60);
     for (let j = ya * 2; j <= yb * 2; j++) for (let i = xa * 2; i <= xb * 2; i++) {
       if (i < 0 || j < 0 || i >= GW || j >= GH) continue;
       const q = j * GW + i, X = (i + 0.5) / 2, Y = (j + 0.5) / 2; let h = HB[q], m = MT[q];
@@ -201,11 +205,11 @@ window.renderReady = (async () => {
         if (r < 7) put(42 + 3 * Math.sqrt(1 - (r / 7) ** 2), BRASS); }
       /* the padlock: a brass body lying on the ground and its steel shackle */
       { const u = (X - pc[0]) / 20, v = (Y - pc[1]) / 16, e = Math.max(Math.abs(u), Math.abs(v)); if (e < 1) put(5 + 9 * Math.sqrt(1 - Math.min(1, u ** 6 + v ** 6)) - (Math.hypot(X - pc[0], Y - pc[1] - 3) < 2.2 ? 3 : 0), BRASS);
-        const sr = Math.hypot(X - pc[0], Y - (pc[1] - 16)); if (Y < pc[1] - 14 && Math.abs(sr - 11) < 3.2) put(13 + 3.2 * Math.sqrt(1 - ((sr - 11) / 3.2) ** 2), CHAIN); }
+        const sr = Math.hypot(X - pc[0], Y - (pc[1] - sg * 16)); if (sg * (Y - pc[1]) < -14 && Math.abs(sr - 11) < 3.2) put(13 + 3.2 * Math.sqrt(1 - ((sr - 11) / 3.2) ** 2), CHAIN); }
       /* the blank tag and the wire to it */
       { const c = Math.cos(tag[2]), sn = Math.sin(tag[2]), u = (X - tag[0]) * c + (Y - tag[1]) * sn, v = -(X - tag[0]) * sn + (Y - tag[1]) * c;
         if (Math.abs(u) < 22 && Math.abs(v) < 12 && Math.abs(u) + Math.abs(v) < 30 && Math.hypot(u + 15, v) > 2.5) put(11 + 0.15 * F(X / 3, Y / 3, 1), TAG);
-        const wx0 = tag[0] + 17 * c, wy0 = tag[1] + 17 * sn, wx1 = xv - 29, wy1 = y0 - 14, L2 = (wx1 - wx0) ** 2 + (wy1 - wy0) ** 2, tt = clamp(((X - wx0) * (wx1 - wx0) + (Y - wy0) * (wy1 - wy0)) / L2, 0, 1);
+        const wx0 = tag[0] + 17 * c, wy0 = tag[1] + 17 * sn, wx1 = xv - 29, wy1 = y0 - sg * 14, L2 = (wx1 - wx0) ** 2 + (wy1 - wy0) ** 2, tt = clamp(((X - wx0) * (wx1 - wx0) + (Y - wy0) * (wy1 - wy0)) / L2, 0, 1);
         if (Math.hypot(X - (wx0 + tt * (wx1 - wx0)), Y - (wy0 + tt * (wy1 - wy0))) < 0.9) put(HB[q] + 2 + 34 * tt * tt, CHAIN); }
       HB[q] = h; MT[q] = m;
     }
@@ -228,7 +232,7 @@ window.renderReady = (async () => {
   const SO1 = L('#a4502f'), SO2 = L('#c2683c'), SO3 = L('#7e3826'), SOD = L('#5a2a2a');
   const PD1 = L('#b0603a'), PD2 = L('#c27048'), SCL = L('#eef0f6');
   const ST1 = L('#6e4a3a'), ST2 = L('#9a7a5c'), LI1 = L('#fbf4e6');
-  const GV1 = L('#aeb4bf'), GV2 = L('#e6e8ec'), GV3 = L('#8f98ab'), GVZ = L('#f2f4f7'), BR1 = L('#d9a93e'), BR2 = L('#f0cf72'), CHS = L('#dfe3ea'), TG1 = L('#ecdcb4');
+  const GV1 = L('#aeb4bf'), GV2 = L('#e6e8ec'), GV3 = L('#8f98ab'), GVZ = L('#f2f4f7'), ZN1 = L('#a6a49f'), ZN2 = L('#c9c6bf'), BR1 = L('#d9a93e'), BR2 = L('#f0cf72'), CHS = L('#dfe3ea'), TG1 = L('#ecdcb4');
   const DU1 = L('#c06a40'), DU2 = L('#d98455'), MU1 = L('#b7764e'), MU2 = L('#8e4a34');
   const WA1 = L('#2ab3d6'), WA2 = L('#7fe0f0'), WA3 = L('#1a7fb8');
   const albedo = (X, Y, m) => {
@@ -243,6 +247,15 @@ window.renderReady = (async () => {
     if (m === DAMP) { const k = smooth(0.1, 0.8, AUX[q]); return sc(mix(mix(PD1, SO1, 0.5), mix(SO3, SOD, 0.55), k), 0.95 + 0.06 * F(X / 2.5, Y / 2.5, 1)); }
     if (m === STALK) return sc(mix(ST1, ST2, hash(Math.floor(X), Math.floor(Y))), 1);
     if (m === LINT) return LI1;
+    if (m === FLOORM) {
+      /* dull galvanized zinc: fine, low contrast spangle a few mm across, one hard streak of sky across the sheet */
+      const gx = Math.floor(X / 7), gy = Math.floor(Y / 7); let d1 = 1e9, id = 0;
+      for (let a = -1; a <= 1; a++) for (let c = -1; c <= 1; c++) { const px = (gx + a + hash(gx + a, gy + c)) * 7, py = (gy + c + hash(gy + c, gx + a + 4)) * 7, d = Math.hypot(X - px, Y - py); if (d < d1) { d1 = d; id = hash(gx + a + 2, gy + c + 7); } }
+      let c = mix(ZN1, ZN2, 0.42 + 0.2 * id + 0.05 * F(X / 80, Y / 80, 2));
+      const tk = tanks[TK[q]] || tanks[0], dd = (X - tk.cx) * 0.6 - (Y - tk.cy) * 0.8 + R * 0.12;
+      c = mix(c, GVZ, 0.75 * Math.exp(-((dd / 5) ** 2)));
+      return sc(c, 0.97 + 0.04 * F(X / 2, Y / 2, 1));
+    }
     if (m === RIMM || m === FLOORM || m === BUNG) {
       /* spangle: crystals of zinc about 12 px across, each a touch brighter or darker */
       const gx = Math.floor(X / 14), gy = Math.floor(Y / 14); let d1 = 1e9, id = 0;
@@ -284,11 +297,11 @@ window.renderReady = (async () => {
     height: (X, Y) => HB[idx(X, Y)], material: (X, Y) => MT[idx(X, Y)], albedo,
     spec: { [RIMM]: [1.5, 50], [FLOORM]: [1.1, 60], [DUST]: [0.05, 6], [PIPE]: [1.2, 40], [BRASS]: [1.6, 36], [CHAIN]: [1.6, 50], [TAG]: [0.05, 6], [BUNG]: [0.6, 30], [WATERM]: [1.6, 90], [FLOAT]: [0.1, 8], [DAMP]: [0.25, 30], [SOIL]: [0.04, 6], [PAD]: [0.05, 6] },
     ambient: 0.5, diffuse: 1.3,
-    keyMask: (X, Y) => 0.78 + 0.22 * smooth(1300, 600, Y) * (0.85 + 0.15 * Math.exp(-(((X - tc) / 300) ** 2))),
+    keyMask: (X, Y) => { const q = idx(X, Y), m = MT[q]; if (TK[q] >= 0 && !tanks[TK[q]].full && (m === FLOORM || m === DUST || m === SCALE || m === BUNG)) return 0.5; return 0.78 + 0.22 * smooth(1300, 600, Y) * (0.85 + 0.15 * Math.exp(-(((X - tc) / 300) ** 2))); },
     ao: 0.75, aoRadius: 8, shadow: 0.88, softness: 3, castLength: 200, dither: true, visBlur: 1 });
 
-  { const lab = document.getElementById("lab-share"), lr = lab.getBoundingClientRect(); lab.style.left = "80px"; lab.style.top = Math.round(BOT + 18) + "px";
-    if (BOT + 18 + lr.height > hookR.top - 6) throw new Error("the label collides with the headline"); }
+  { const lab = document.getElementById("lab-share"), lr = lab.getBoundingClientRect(); lab.style.left = "80px"; lab.style.top = Math.round(LAB_TOP) + "px";
+    if (LAB_TOP + lr.height > hookR.top - 6) throw new Error("the label collides with the headline"); }
   CH.seat(cx, { sel: ".hook, .dek", a: 0.34, fade: 140 });
   CH.seat(cx, { sel: ".kick", a: 0.3, fade: 50 });
   CH.seat(cx, { sel: ".count", a: 0.3, fade: 50 });

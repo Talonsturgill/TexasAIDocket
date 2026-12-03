@@ -169,5 +169,213 @@
   ],
   "render_sha256": "4996873148b9f52d78b75dd994f4ea02c0ad61703749765dfd287d4e287ef47f",
   "round": 1
+ },
+ {
+  "slide": 8,
+  "score": 7.0,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "landed": [
+   "Fix 1 materials mostly did not land: walnut still a magenta pink plank with a motion blur smear, the rule lavender white plastic, the pins orange pushpins with chrome heads.",
+   "Fix 2 half landed: the frosted bar lies on its own beside the rule; the December 10th pin is still not the hero, day 0 nearer and larger, no soft focus rake."
+  ],
+  "fixes": [
+   "Make the December 10th pin the hero: camera low and close at about day 5 to 12 so the day 9 brass pin and its tick fill the lower left third, sharp and larger than day 0, the rule raking off toward January 26th in shallow depth of field.",
+   "Redo the three materials: dark warm brown walnut with figure, pores and a planed end grain edge; brushed stainless with anisotropic streaks, a bright chamfer highlight and a 2 to 3 mm visible edge with the ticks cut in; polished brass pins with brass heads seated in drilled steel collars with contact shadow."
+  ],
+  "verdict": "rework",
+  "render_sha256": "6b69a92b0bac202f6711dd3fa0dfdf3d95f5070c4b8251acaeacec2abff98732",
+  "round": 2
+ },
+ {
+  "slide": 3,
+  "score": 8.2,
+  "points": {
+   "only_this_sentence": 9,
+   "one_idea": 9,
+   "composed": 8,
+   "crafted": 8,
+   "unlike_neighbours": 9,
+   "honest": 8
+  },
+  "landed": [
+   "Fix 1 mostly landed: furrow relief and chalk that breaks over ridges; the cotton blocks still an even lavender carpet.",
+   "Fix 2 landed: roof a thin eave, the pink line, fence and resident in the lower third, plum jacket, tree crown lit."
+  ],
+  "fixes": [
+   "Seat the near goalpost's base exactly on the pink property line so the near goal line is plainly the property line.",
+   "Pull the near sidelines in so both meet the pink line inside the frame; thin the left tree crown."
+  ],
+  "verdict": "ship",
+  "render_sha256": "6c59bc3ebeffd0b7c0c10c9c1a4d45aa2ee7ec9d7af904fa28eecf7e7460cdc8",
+  "round": 2
+ },
+ {
+  "slide": 5,
+  "score": 8.1,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 9,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "landed": [
+   "Fix 1 landed: taut pink line pin to pin along the grass and soil edge, plumb bob onto the pin, the dead stick gone.",
+   "Fix 2 mostly landed: collar, chamfers, grille, grained foam with sheen, gritty caliche, feathered sky seat; the soil band still a smooth uniform red strip."
+  ],
+  "fixes": [
+   "Break up the soil strip with a ragged grass bitten edge, ruts, dust and lighter caliche patches, keeping the pink line the only straight edge.",
+   "Pull back so all three tripod feet land in frame or crop the leg on purpose; thicken the grass near the pin with curled backlit blades."
+  ],
+  "verdict": "ship",
+  "render_sha256": "0bcf8e1c3cc1c0e5d0fd0fd7a9ce12219228fb63dcdcae1fdd7845edf6a45379",
+  "round": 2
+ },
+ {
+  "slide": 1,
+  "score": 6.0,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 6,
+   "composed": 6,
+   "crafted": 5,
+   "unlike_neighbours": 8,
+   "honest": 7
+  },
+  "landed": [
+   "Fix 1 partly: the pink pin at the fence foot and a near flagged lath; the setback row still tiny stakes at the horizon, the pink tape reads as a neon wire in the sky behind her head.",
+   "Fix 2 partly: lint tufts and stalks; the resident still a mannequin, forearms floating, the fence a flat slab, the modules gone."
+  ],
+  "fixes": [
+   "Put the setback on the ground: delete the floating wavy pink wire, camera about 1.2 m and horizon toward mid frame or a longer lens, tall stakes rising mid distance with long raking shadows; if the line must read, a taut string or a painted line in the soil at the stakes' feet.",
+   "Finish the person and fence: forearms on a real cap rail, hands open over the far side, hair or a cap, jacket folds, her shadow on the boards; individual silvered cedar pickets with dog ears, a cap rail and a real post; soften the type wash's rounded edge."
+  ],
+  "verdict": "rework",
+  "render_sha256": "36de2770da104fdb1fcd0a1419df07811c83bee9ff69405213a039cc0616aea0",
+  "round": 2
+ },
+ {
+  "slide": 9,
+  "score": 7.3,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 8,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "landed": [
+   "Fix 1 partly: low camera, thicker tape sagging up the centre lane, pill on the tape; the pin and resident still 2 to 3 percent of frame height and the tape's end not read as pink.",
+   "Fix 2 half: the type seat landed on open sky framed by the stake; the field replaced bolls with blotchy aliased leaf card clumps."
+  ],
+  "fixes": [
+   "Re-craft the field as harvested stubble: low regular rows of short tan stalks with sparse lint parallel to the furrow, apricot key across the ridge tops with plum troughs, kill the alpha cut speckle and the dark mass on the right.",
+   "Make the end of the line read: the tape's last metres and the pin cap in the accent pink, a tighter lens or nearer fence so the resident stands about 5 percent of frame height beside the pin; keep the house windows warm."
+  ],
+  "verdict": "rework",
+  "render_sha256": "f9a48242a9b76c4f3b2f718fe33ade46d9b71b4a292bff48e2db2d86b6f87a42",
+  "round": 2
+ },
+ {
+  "slide": 7,
+  "score": 7.8,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "landed": [
+   "Fix 1 partly: round tanks with rolled rims, deep inner walls and contact shadows, no longer a bar chart; the floors still violet polygons that read as moons.",
+   "Fix 2 landed: the inlet shut at a chained padlocked brass hand wheel with a blank tag."
+  ],
+  "fixes": [
+   "Shade the dry floors as dull galvanized zinc: fine low contrast spangle, one hard specular streak, red dust in the seam, a dry tide ring below the rim, the crescent of floor light at half brightness.",
+   "Run the locked inlet pipe in from the left edge above the label pill so the chain, padlock and blank tag sit near the type's left margin and the held tank and the word kept read as one gesture."
+  ],
+  "verdict": "rework",
+  "render_sha256": "3dafbabca435dac961c746357ac8a8d112e255a57aae97ec104e8f380df0e2e2",
+  "round": 2
+ },
+ {
+  "slide": 2,
+  "score": 6.8,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "landed": [
+   "Fix 1 mostly: lower closer camera, the resident a third of the frame, arms apart act out wider; but a rigid T pose with clenched fists reads as a mannequin or a stop block.",
+   "Fix 2 landed: ceiling pucks gone, window shadow on the back wall, chair backs out, deep plum top, officials far and small; removing every public chair weakens the public side."
+  ],
+  "fixes": [
+   "Re-pose the gesture as a measured width: open hands palms facing, elbows soft, one arm a touch higher; seat her squarely at the lectern with hips against its back edge.",
+   "Pull the electric blue floor toward deep navy violet with visible pile and stronger warm window bars; add two or three short rows of empty public chairs low and soft to the left of and behind the type."
+  ],
+  "verdict": "rework",
+  "render_sha256": "6754c13631e14b807f7b16c1bd1b7cfd59f986c059e8fdeb80681a27c09cd311",
+  "round": 2
+ },
+ {
+  "slide": 4,
+  "score": 7.4,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "landed": [
+   "Fix 1 partly: the 500 ft groove the widest with a lit lip, the headline ending on it, pills above their lines; its cast shadow faint, reads as a pipe stripe. Measured 1.66 and 1.98 from the PNG.",
+   "Fix 2 half: the plum plate gone, rows with corduroy and a turn row; the white speckle still flat dots busiest behind the type; a small blue white object on the caliche track."
+  ],
+  "fixes": [
+   "Replace the white pixel speckle with raised cream bolls with contact shadows along the row crests, thinned to nothing behind the headline and dek; delete or scale up the object on the caliche track.",
+   "Cut the 500 ft groove deeper with a dark shadowed inner wall and a bright lit lip so it casts a clear shadow at 432 px."
+  ],
+  "verdict": "rework",
+  "render_sha256": "92f6bb0989baa996809c4ab2fa60390752d5cc282ea36683ec180f1affd90818",
+  "round": 2
+ },
+ {
+  "slide": 6,
+  "score": 7.6,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "landed": [
+   "Fix 1 partly: meniscus band gone, top edge specular, a sliver of refracted garage, bubbles; still reads as a cyan to white sky gradient panel, a vitrine, with the tree undistorted inside.",
+   "Fix 2 landed: the lot and caustic pool run to the bottom edge, the dek on lit ground."
+  ],
+  "fixes": [
+   "Finish the water: absorption deepening to teal toward the far faces and base, visible bending of the tree and horizon through the side faces, a sharp break at the front edge, a sliver of top face with a Fresnel sheen.",
+   "Re-grade the lot: the ground is mauve rose near the accent's hue with pinkish white caustics, a moderate risk of reading as the accent; pull the caliche to warm cream or ochre with violet only in shadow, keep caustics white cyan, and make the two dark wedges true cast shadows or remove them."
+  ],
+  "verdict": "rework",
+  "accent_check": "no pixel near #FF4FA3, a softer misreading risk from the rose ground",
+  "render_sha256": "abb550acb0350956cd341d7bf32cbfc9f1d515396d9223051c38b5c33787fbac",
+  "round": 2
  }
 ]

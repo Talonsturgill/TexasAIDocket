@@ -4,8 +4,8 @@
      caliche lot at the end of a Lubbock street beside a brick ranch house. The resident stands at its near corner looking
      up. The late sun comes from behind and right, through the water, so the cube glows, its top face carries a bright
      rippled line and a caustic web lies in its shadow on the ground toward the lens. A plain pedestal water tower with
-     no name and no star stands far behind. A 35 mm lens at eye height, three quarter on the cube's corner, held level so
-     the walls stand plumb. No numeral, no text, no logo in the art. -->
+     no name and no star stands far behind. A 28 mm lens from a raised eye (a second storey window), three quarter on the cube's
+     corner and looking a little down, so a sliver of the rippled top face shows. No numeral, no text, no logo in the art. -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -43,8 +43,8 @@ window.renderReady = (async () => {
   const GAL_M3 = 0.003785411784;   /* one US gallon in cubic metres, by definition */
   if (Math.abs(FIG.water_threshold_m3 / GAL_M3 - FIG.water_threshold_gpd) > 0.001 * FIG.water_threshold_gpd) throw new Error('the threshold in m3 is not the threshold in gallons');
 
-  /* ---- THE LENS: 35 mm on a 36 mm tall portrait frame, held level, the horizon set low by a rising front ---- */
-  const PX = 35 / 36 * CH.H, HZ = 790, FOV = 2 * Math.atan(CH.H / 2 / PX) * 180 / Math.PI, EYE = 1.55, PITCH = Math.atan((HZ - CH.H / 2) / PX);
+  /* ---- THE LENS: 28 mm on a 36 mm tall portrait frame, from 9.5 m up, tilted down so the horizon sits under the headline ---- */
+  const PX = 28 / 36 * CH.H, HZ = 470, FOV = 2 * Math.atan(CH.H / 2 / PX) * 180 / Math.PI, EYE = 9.5, PITCH = Math.atan((HZ - CH.H / 2) / PX);
   const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.1, far: 5000, fog: 0.0012 });
 
   /* local ground frame: the lens at the origin, v forward, u to the right. The sun stands behind and to the right */
@@ -56,13 +56,13 @@ window.renderReady = (async () => {
 
   /* ---- THE WORLD: a clear South Plains late afternoon over caliche ---- */
   TXT.sky(R, Object.assign({}, TXT.worlds.v2people, { clouds: 0.22, zenith: 0x1c3494 }));
-  TXT.ground(R, { surface: 'caliche', size: 1800, tile: 7, seed: 1203, color: 0xf0b98a });
+  TXT.ground(R, { surface: 'caliche', size: 1800, tile: 7, seed: 1203, color: 0xf4d6a2 });
 
   /* ---- THE WATER ---- */
-  const water = new THREE.MeshPhysicalMaterial({ name: 'water-clear', color: 0xffffff, metalness: 0, roughness: 0.02, transmission: 1, ior: 1.33, thickness: SIDE * 0.8,
-    attenuationColor: 0x62d2e2, attenuationDistance: 10, specularIntensity: 1, envMapIntensity: 1.25 });
+  const water = new THREE.MeshPhysicalMaterial({ name: 'water-clear', color: 0xffffff, vertexColors: true, metalness: 0, roughness: 0.02, transmission: 1, ior: 1.33, thickness: SIDE * 0.85,
+    attenuationColor: 0x3cbcc8, attenuationDistance: 11, specularIntensity: 1, envMapIntensity: 1.25 });
   water.userData.txSurface = false;
-  const CUBE_U = 2.4, CUBE_V = 22.8, CUBE_ROT = HEAD + 38 * Math.PI / 180;
+  const CUBE_U = 2.0, CUBE_V = 22.6, CUBE_ROT = HEAD + 38 * Math.PI / 180;
   const cubeG = new THREE.Group();
   /* the cube's own geometry: a finely divided box rounded to a 16 cm radius, its top a living surface with a ripple
      that shows along the top edge, its normals written analytically so no seam shows in the reflections */
@@ -80,6 +80,8 @@ window.renderReady = (async () => {
       /* the ripple rides on the top: full on the flat top, easing out round the top edge */
       const k = Math.max(0, n.y), w = wave(p.x, p.z);
       p.y += w * k;
+      /* the walls are water, never ground glass: a slow wobble in their normals bends what stands behind them */
+      if (k < 0.5) { n.x += 0.07 * Math.sin(0.9 * p.y + 0.8 * (p.x + p.z)); n.z += 0.07 * Math.sin(1.1 * p.y - 0.7 * (p.x - p.z) + 1.3); n.y += 0.05 * Math.sin(1.3 * (p.x - p.z) + 0.6 * p.y); n.normalize(); }
       if (k > 0) { const nn = V(-dwx(p.x, p.z) * k, 1, -dwz(p.x, p.z) * k).normalize(); n.lerp(nn, k).normalize(); }
       pos.setXYZ(i, p.x, p.y, p.z); nor.setXYZ(i, n.x, n.y, n.z);
     }
@@ -96,6 +98,11 @@ window.renderReady = (async () => {
   /* the glint: the low sun drawn as a bright line along the two top edges that meet at the near corner and down
      that corner, brightest where they meet and fading away from it */
   { cubeG.updateMatrixWorld(true); const camL = cubeG.worldToLocal(V(0, EYE, 0)), sx = Math.sign(camL.x), sz = Math.sign(camL.z);
+    /* the body deepens to teal toward the far faces and the base: the light has crossed more water there */
+    { const pos = geoC.attributes.position, col = new Float32Array(pos.count * 3), cn = new THREE.Color(0xeefcff), cf = new THREE.Color(0x1f9fae), c = new THREE.Color();
+      for (let i = 0; i < pos.count; i++) { const near = (pos.getX(i) * sx + pos.getZ(i) * sz) / (2 * HS) + 0.5, base = 1 - (pos.getY(i) + HS) / SIDE;
+        const t = Math.max(0, Math.min(1, 0.5 * base + 0.6 * (1 - near))); c.copy(cn).lerp(cf, Math.pow(t, 0.85)); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
+      geoC.setAttribute('color', new THREE.BufferAttribute(col, 3)); }
     const E = IN + RAD * 0.71, YT = SIDE - RAD * 0.29 + 0.01;
     const piece = (a, b, r, op) => { const gm = new THREE.MeshBasicMaterial({ name: 'water-glint', color: 0xf2fcff, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false });
       gm.userData.txSurface = false; const m = TXT.tube([a, b], r, gm); m.userData.txBevel = false; m.castShadow = false; m.receiveShadow = false; cubeG.add(m); };
@@ -117,7 +124,7 @@ window.renderReady = (async () => {
   who.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); R.scene.add(who); TXT.contact(R, who, { opacity: 0.9 });
   /* ---- THE WATER TOWER, far off, no name and no star ---- */
   const tower = K.make('water_tower', { style: 'pedestal', name: '', star: false, color: 0xb8cce8, antennas: false });
-  tower.position.copy(P(-34, 200)); tower.rotation.y = HEAD + Math.PI; R.scene.add(tower);
+  tower.position.copy(P(120, 430)); tower.rotation.y = HEAD + Math.PI; R.scene.add(tower);
   /* mesquite and a far tree line */
   [[-27, 22, 5.5], [10, 42, 6.5], [-40, 70, 7], [28, 80, 6], [60, 140, 8], [-90, 160, 7]].forEach(([u, v, h], i) => {
     const t = K.make('mesquite', { height: h, spread: h * 1.4, seed: 30 + i }); t.position.copy(P(u, v)); t.rotation.y = i * 1.3; R.scene.add(t); TXT.contact(R, t, { opacity: 0.6 }); });
@@ -139,12 +146,12 @@ window.renderReady = (async () => {
       const waves = []; for (let i = 0; i < 5; i++) { const a = r() * Math.PI, f = 0.075 + r() * 0.05; waves.push([Math.cos(a) * f, Math.sin(a) * f * 0.55, r() * 6.28]); }
       for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
         let v = 0, u = 0; for (const [fx, fy, ph] of waves) { v += Math.sin(x * fx + y * fy + ph); u += Math.sin(x * fy * 1.7 - y * fx * 0.9 + ph * 2); }
-        const line = Math.exp(-Math.abs(v + 0.35 * u) * 5.5), along = 1 - y / h, mask = (0.2 + 0.8 * Math.pow(along, 2.4)) * Math.pow(Math.sin(Math.PI * x / w), 0.7) * Math.min(1, (1 - along) * 12 + 0.2);
+        const line = Math.exp(-Math.abs(v + 0.35 * u) * 5.5), along = 1 - y / h, mask = (0.08 + 0.92 * Math.pow(along, 2.8)) * Math.pow(Math.sin(Math.PI * x / w), 0.7) * Math.min(1, (1 - along) * 12 + 0.2);
         const a = Math.min(1, line * mask * 1.2), k = (y * w + x) * 4; d[k] = d[k + 1] = d[k + 2] = Math.round(255 * a); d[k + 3] = 255; }
       g.putImageData(img, 0, 0);
       const c2 = document.createElement('canvas'); c2.width = w; c2.height = h; const g2 = c2.getContext('2d'); g2.filter = 'blur(4px)'; g2.drawImage(g.canvas, 0, 0);
       g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.8; g.drawImage(c2, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; });
-    const cm = new THREE.MeshBasicMaterial({ name: 'caustic-light', map: tex, color: 0xb4f2ff, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6 });
+    const cm = new THREE.MeshBasicMaterial({ name: 'caustic-light', map: tex, color: 0xc4f8ff, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6 });
     cm.userData.txSurface = false;
     const pool = new THREE.Mesh(new THREE.PlaneGeometry(SIDE * 0.9, L * 0.85), cm); pool.userData.txBevel = false;
     pool.rotation.x = -Math.PI / 2; const pg = new THREE.Group(); pg.add(pool); pg.rotation.y = Math.atan2(sh.x, sh.z);
@@ -157,9 +164,10 @@ window.renderReady = (async () => {
     document.body.dataset.cube = r.map((v) => v.toFixed(0)).join(','); }
 
   const cx = CH.develop(await TXT.snapshot(R, {}), gl);
-  CH.seat(cx, { sel: '.kick, .count', a: 0.3, fade: 130 });
-  CH.seat(cx, { sel: '.hook', a: 0.42, fade: 180 });
-  CH.seat(cx, { sel: '.dek', a: 0.4, fade: 140 });
+  CH.seat(cx, { sel: '.kick', a: 0.3, fade: 130 });
+  CH.seat(cx, { sel: '.count', a: 0.6, fade: 220 });
+  CH.seat(cx, { sel: '.hook', a: 0.52, fade: 190 });
+  CH.seat(cx, { sel: '.dek', a: 0.52, fade: 150 });
   TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.4, height: 200 });
   CH.seat(cx, { sel: '.src, .tx-site', a: 0.45, fade: 60 });
   TXDECK.finish(cx);

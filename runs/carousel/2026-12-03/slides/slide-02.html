@@ -40,29 +40,30 @@ window.renderReady = (async () => {
   const SEATS = FIG.council_seats;
   if (!Number.isInteger(SEATS) || SEATS < 3 || SEATS > 9) throw new Error('FIG.council_seats is not a dais the kit can build: ' + SEATS);
 
-  CH.KEY_SCALE = 1.35;
+  CH.KEY_SCALE = 1.4;
   const R = CH.stage(TXT, gl, W, { fov: 30, near: 0.05, far: 120, fog: 0.012 });
 
   /* ---- THE CHAMBER: periwinkle walls, an indigo carpet, a ceiling ---- */
   const RW = 12.5, RD = 24, RH = 5.2;
   TXT.sky(R, W);
-  TXT.interior(R, { w: RW, d: RD, h: RH, floor: 'concrete', wall: 0x5a72d6, trim: 0x2c2470, window: null, ceiling: true, light: 0.8 });
+  TXT.interior(R, { w: RW, d: RD, h: RH, floor: 'concrete', wall: 0x5a72d6, trim: 0x2c2470, window: null, ceiling: true, light: 0.6 });
   const BACKZ = -RD / 2;
 
   const carpetTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
-    g.fillStyle = '#4a4cb8'; g.fillRect(0, 0, w, h); const r = CH.rng(61);
-    for (let i = 0; i < 70000; i++) { const k = r(); g.fillStyle = k < 0.5 ? 'rgba(20,14,70,0.16)' : 'rgba(150,150,240,0.09)'; g.fillRect(r() * w, r() * h, 2, 2); }
+    g.fillStyle = '#2a1a5a'; g.fillRect(0, 0, w, h); const r = CH.rng(61);
+    /* cut pile: dense dark and light tufts, so the carpet carries tooth under the window bars */
+    for (let i = 0; i < 160000; i++) { const k = r(); g.fillStyle = k < 0.5 ? 'rgba(18,10,58,0.3)' : 'rgba(170,150,240,0.16)'; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
     /* a small woven lozenge every 64 px, the commercial carpet tile's figure */
     g.strokeStyle = 'rgba(120,110,220,0.22)'; g.lineWidth = 2;
     for (let y = 0; y < h; y += 64) for (let x = 0; x < w; x += 64) { g.beginPath(); g.moveTo(x + 32, y + 18); g.lineTo(x + 46, y + 32); g.lineTo(x + 32, y + 46); g.lineTo(x + 18, y + 32); g.closePath(); g.stroke(); }
     g.strokeStyle = 'rgba(16,10,60,0.35)'; g.lineWidth = 2; for (let x = 0; x <= w; x += 256) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); g.beginPath(); g.moveTo(0, x); g.lineTo(w, x); g.stroke(); }
   }, [6, 7]);
-  const carpet = new THREE.Mesh(new THREE.PlaneGeometry(RW - 0.4, RD - 0.4), phys('chamber-carpet-wool', { color: 0xffffff, map: carpetTex, roughness: 1 }, 'fabric'));
+  const carpet = new THREE.Mesh(new THREE.PlaneGeometry(RW - 0.4, RD - 0.4), phys('chamber-carpet-wool', { color: 0xffffff, map: carpetTex, bumpMap: carpetTex, bumpScale: 1.6, roughness: 1, sheen: 0.6, sheenRoughness: 0.7, sheenColor: 0xb8a0ff }, 'fabric'));
   carpet.rotation.x = -Math.PI / 2; carpet.position.set(0, 0.006, 0); carpet.receiveShadow = true; R.scene.add(carpet);
 
   /* ---- THE WINDOW WALL: the left wall rebuilt with tall openings, so the key falls through it as shafts of late light ---- */
   const wallM = phys('chamber-wall-plaster', { color: 0x5a72d6, roughness: 0.92 }, 'paint');
-  const WX = -RW / 2 + 0.35, WIN_W = 1.5, WIN_Y0 = 0.9, WIN_Y1 = 4.8;
+  const WX = -RW / 2 + 0.35, WIN_W = 2.1, WIN_Y0 = 0.9, WIN_Y1 = 4.8;
   {
     const g = new THREE.Group(), zs = [];
     for (let z = BACKZ + 2.5; z < RD / 2 - 1; z += 3.0) zs.push(z);
@@ -144,8 +145,8 @@ window.renderReady = (async () => {
   document.body.dataset.podium = [pbb.min.x, pbb.max.x, pbb.min.z, pbb.max.z, pbb.max.y].map((v) => v.toFixed(2)).join(',');
   /* the resident faces the dais (-z) and holds both arms out as far as they go: the ask is "wider" */
   const RES = K.make('person', { role: 'resident', seed: 7, pose: 'stand', shirt: 0x4a1d50, trousers: 0x2a2e4a, headPitch: -0.05,
-    hands: [[1.0, 1.42, 0.22], [-1.0, 1.42, 0.22]] });
-  RES.rotation.y = Math.PI; RES.position.set(PCX, 0, PBZ + 0.3);
+    hands: [[0.52, 1.2, 0.36], [-0.5, 1.15, 0.38]] });
+  RES.rotation.y = Math.PI; RES.position.set(PCX, 0, PBZ + 0.17);
   TXT.add(R, shadowAll(RES)); TXT.contact(R, RES);
 
 
@@ -159,12 +160,23 @@ window.renderReady = (async () => {
     document.body.dataset.seatx = xs.map((q) => q[0].toFixed(0) + '/' + q[1].toFixed(0)).join(' ');
     xs.forEach((q, i) => { if (q[0] < 40 || q[0] > CH.W - 40) throw new Error('seat ' + (i + 1) + ' of ' + SEATS + ' falls outside the frame: ' + document.body.dataset.seatx); }); }
 
+  /* a few short rows of empty public chairs off to the left of the well, low and soft, kept above the headline */
+  {
+    const rows = K.make('public_seating', { rows: 3, perRow: 6, aisle: false, type: 'chairs', color: 0xb8703a, frame: 'chrome', seed: 5 });
+    rows.rotation.y = Math.PI; rows.position.set(-3.1, 0, PODZ - 5.2);
+    TXT.add(R, shadowAll(rows));
+    const hook = document.getElementById('hook').getBoundingClientRect();
+    const rr = CH.rectOf(THREE, R, rows, 0);
+    document.body.dataset.rows = rr.map((v) => v.toFixed(0)).join(',');
+    if (rr[1] + rr[3] > hook.top - 12) throw new Error('the public rows reach the headline: rows bottom ' + (rr[1] + rr[3]).toFixed(0) + ', hook top ' + hook.top.toFixed(0));
+  }
+
   /* ---- THE KEY: late sun through the left windows, low, from a little behind the bench, so it rakes toward the camera ---- */
   TXT.deckRig(R, CH.rigSpec(W, 24, 4096), Object.assign(CH.rigOpts([0, 1, DAISZ + 4], { distance: 30, shadowFar: 80, normalBias: 0.01 }), { light: { az: -72, el: 19 } }));
   CH.unacne(R, 0.01);
 
   const cx = CH.develop(await TXT.snapshot(R, {}), gl);
-  CH.seat(cx, { sel: '.hook', a: 0.4, fade: 170 });
+  CH.seat(cx, { sel: '.hook', a: 0.62, fade: 220 });
   CH.seat(cx, { sel: '.dek', a: 0.45, fade: 150 });
   CH.seat(cx, { sel: '.kick, .count', a: 0.5, fade: 70 });
   TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.5, height: 230 });

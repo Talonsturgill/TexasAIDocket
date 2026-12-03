@@ -48,25 +48,25 @@ window.renderReady = (async () => {
   const rowsN = Math.floor(FW / ROW), x0 = -(rowsN - 1) * ROW / 2;
   const SX = x0 + 21 * ROW + ROW / 2;           /* a furrow, midway between two rows */
   const STAKE = [SX - 0.22, 0, 0], PIN = [SX, 0, LINE_Z + 0.16];
-  const CAM_H = 0.5, CAM_D = 4.0, CAM_DX = 0.10;
+  const CAM_H = 0.5, CAM_D = 5.5, CAM_DX = 0.095;
   const FROM = [SX + CAM_DX, CAM_H, CAM_D];
 
   const R = CH.stage(TXT, gl, W, { fov: 60, near: 0.03, far: 5000, fog: 0.0024 });
 
   /* ---- THE CAMERA: a level lens with a rising front, so the lath stands plumb and the horizon sits low (HZ px) ---- */
-  const F = 3000, HZ = 905, FULLH = HZ * 2, FFULL = 2 * Math.atan(HZ / F) * 180 / Math.PI;
+  const F = 4200, HZ = 905, FULLH = HZ * 2, FFULL = 2 * Math.atan(HZ / F) * 180 / Math.PI;
   TXT.frame(R, { fov: FFULL, from: FROM, look: [FROM[0], FROM[1], FROM[2] - 50] });
   R.camera.aspect = CH.W / FULLH; R.camera.setViewOffset(CH.W, FULLH, 0, 0, CH.W, CH.H); R.camera.updateProjectionMatrix(); R.camera.updateMatrixWorld(true);
 
   /* ---- THE WORLD: the people tone's late light, the sky cool over the town and warm low on the horizon ---- */
-  TXT.sky(R, Object.assign({}, TXT.worlds.v2people, { zenith: 0x2238a8, horizon: 0x95a2f2, haze: 0xffc6a2, clouds: 0.22 }));
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2people, { zenith: 0x1f32a0, horizon: 0x8a94e8, haze: 0xffc6a2, clouds: 0.22 }));
   TXT.ground(R, { surface: 'dirt', size: 3000, tile: 6, seed: 1203, color: 0x9a5a3a });
 
   /* ---- THE COTTON FIELD: harvested, defoliated, the stalks shredded low, on South Plains red soil ---- */
   const FL = SET - 5 - 1.0 + 6;                  /* the planted block: 6 m behind the stake, to a 5 m turn row at the fence */
   const FZ = 6 - FL / 2;
   const field = K.make('crop_rows', { crop: 'cotton', growth: 1, width: FW, length: FL, row: ROW, soil: 0x8c4a2e, ground: 0x9a5a3a, near: [FROM[0], FROM[2] - FZ], budget: 900000, verge: false, seed: 12 });
-  field.position.set(0, 0, FZ); field.scale.set(1, 0.45, 1); R.scene.add(field);
+  field.position.set(0, 0, FZ); field.scale.set(1, 1, 1); R.scene.add(field);
   field.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
   /* PICKED OVER: the stripper took the lint, so every boll left on a stalk is an empty brown burr. The kit paints its open
      bolls white in vertex colour; here every near white vertex of the stalks is turned to burr brown, and a sparse scatter
@@ -74,10 +74,32 @@ window.renderReady = (async () => {
   const burrs = (grp) => { const seen = new Set(), burr = new THREE.Color(0x5e3a2a); grp.traverse((m) => { if (!m.isMesh || !m.geometry || !m.material || m.material.map || !m.material.vertexColors) return; const g = m.geometry; if (seen.has(g)) return; seen.add(g);
       const c = g.attributes.color; if (!c) return; for (let i = 0; i < c.count; i++) { const l = (c.getX(i) + c.getY(i) + c.getZ(i)) / 3; if (l > 0.25) { c.setXYZ(i, burr.r, burr.g, burr.b); g.attributes.position.setXYZ(i, 0, -2, 0); } } c.needsUpdate = true; g.attributes.position.needsUpdate = true; g.computeBoundingSphere(); }); };
   burrs(field);
+  /* STRIPPED BEDS: the kit's plants go; only its bedded soil stays, and the stubble is built here as short tan stalks
+     on every bed top, rows parallel to the furrow so each converges on the pin */
+  const bedsOnly = (grp) => { const kids = grp.children.slice(); kids.forEach((m, i) => { if (i > 0 || m.isInstancedMesh) m.visible = false; }); };
+  bedsOnly(field);
+  {
+    const stalkGeo = new THREE.CylinderGeometry(0.0045, 0.007, 1, 6); stalkGeo.translate(0, 0.5, 0);
+    const stalkMat = new THREE.MeshStandardMaterial({ name: 'cotton-stalk-stubble-wood', color: 0xffffff, roughness: 0.78 });
+    const rs = CH.rng(CH.SEED + 9), list = [], camX = FROM[0], camZ = FROM[2];
+    for (let k = 0; k < rowsN; k++) {
+      const x = x0 + k * ROW; if (Math.abs(x - camX) > 26) continue;
+      for (let z = 6; z > LINE_Z + 5.5; ) {
+        const d = Math.hypot(x - camX, z - camZ); z -= 0.1 + rs() * 0.12 + Math.max(0, d - 20) * 0.004;
+        const n = 1 + Math.floor(rs() * 2);
+        for (let j = 0; j < n; j++) list.push([x + (rs() - 0.5) * 0.1, z + (rs() - 0.5) * 0.05, 0.02 + rs() * 0.06, (rs() - 0.5) * 0.5, (rs() - 0.5) * 0.5]);
+      }
+    }
+    const im = new THREE.InstancedMesh(stalkGeo, stalkMat, list.length), M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E3 = new THREE.Euler(), col = new THREE.Color();
+    const tones = [0xd9b47a, 0xc9a066, 0xe6c896, 0xb88c56, 0xd4ae74];
+    list.forEach(([x, z, h, ax, az], i) => { E3.set(ax, 0, az); Q.setFromEuler(E3); M4.compose(new THREE.Vector3(x, 0.15, z), Q, new THREE.Vector3(1, h + 0.04, 1)); im.setMatrixAt(i, M4); im.setColorAt(i, col.setHex(tones[i % tones.length])); });
+    im.castShadow = true; im.receiveShadow = true; im.userData.txBevel = false; R.scene.add(im);
+    window.__stalks = list.length;
+  }
   TXT.scatter(R, { kind: 'rock', count: 900, area: [SX - 5, -60, SX + 5, 5], scale: [0.006, 0.016], seed: 93, colors: [0xf6efe6, 0xefe4d8, 0xfaf4ec], clumping: 0.3 });
   /* fields beyond the block on either side, the same crop further off */
   [-1, 1].forEach((s) => { const f2 = K.make('crop_rows', { crop: 'cotton', growth: 1, width: 60, length: FL, row: ROW, soil: 0x8c4a2e, ground: 0x9a5a3a, budget: 120000, verge: false, seed: 30 + s });
-    f2.position.set(s * (FW / 2 + 30 + 7), 0, FZ); f2.scale.set(1, 0.45, 1); R.scene.add(f2); burrs(f2); });
+    f2.position.set(s * (FW / 2 + 30 + 7), 0, FZ); f2.scale.set(1, 1, 1); R.scene.add(f2); bedsOnly(f2); });
 
   /* ---- THE STAKE: a four foot survey lath driven in the furrow, flagged pink: the measure from the line ---- */
   const stake = K.make('lath_stake', { flag: CH.ACCENT, tails: 2, flagGlow: 0.25, mud: 0.2, driven: 0.15, lean: -0.03, seed: 9 });
@@ -86,7 +108,9 @@ window.renderReady = (async () => {
   TXT.contact(R, stake, { opacity: 0.9 });
 
   /* ---- THE LINE: the property pin at the fence, its pink cap, and a flagged lath beside it so it reads from here ---- */
-  const pin = K.make('property_pin', { proud: 0.05 }); pin.position.set(PIN[0], 0.03, PIN[2]); pin.scale.setScalar(1.4); pin.traverse((m) => { if (m.isMesh && m.material.name === 'fl-flag-pink') { m.material = m.material.clone(); m.material.emissiveIntensity = 0.9; } }); R.scene.add(pin);
+  const pin = K.make('property_pin', { proud: 0.05 }); pin.position.set(PIN[0], 0.03, PIN[2]); pin.scale.setScalar(2); pin.traverse((m) => { if (m.isMesh && m.material.emissive && m.material.emissive.getHex() === CH.ACCENT) { m.material = m.material.clone(); m.material.emissiveIntensity = 1.2; } });
+  /* the cap catches the low sun: a small pink bloom on the pin, so the line lands on a point */
+  CH.lampGlow(THREE, R, [PIN[0], 0.12, PIN[2] + 0.05], CH.ACCENT, 0.55, 0); R.scene.add(pin);
   const pinLath = K.make('lath_stake', { flag: CH.ACCENT, tails: 3, flagGlow: 0.8, mud: 0.1, seed: 4 });
   pinLath.position.set(PIN[0] - 0.09, 0.03, PIN[2] + 0.02); R.scene.add(pinLath);
   pinLath.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
@@ -108,14 +132,14 @@ window.renderReady = (async () => {
     const TIE = 0.3, PTIE = 0.32, SPAN = SET;
     const tapeY = (z) => {   /* tied at TIE on the stake and PTIE at the pin lath, sagging to the furrow floor between */
       const a = Math.max(0, 1 - (-z) / 3.5), b = Math.max(0, 1 - (z - LINE_Z) / 6);
-      return 0.045 + (TIE - 0.045) * a * a + (PTIE - 0.045) * b * b + 0.004 * Math.sin(z * 0.9);
+      return 0.075 + (TIE - 0.075) * a * a + (PTIE - 0.075) * b * b + 0.004 * Math.sin(z * 0.9);
     };
     const N = 700, Z0 = STAKE[2] - 0.03, Z1 = PIN[2] + 0.02;
     const mk = (za, zb, mat, n) => {
       const pos = [], idx = [], uv = [];
       for (let k = 0; k <= n; k++) {
         const z = za + (zb - za) * k / n, y = tapeY(z), dist = Math.hypot(camZ - z, camX - SX, CAM_H - y);
-        const w = Math.max(0.036, dist * 0.0022), sl = Math.max(0, 1 - (-z) / 3.2), x = SX + (STAKE[0] - SX) * sl * sl + 0.012 * Math.sin(z * 0.37);
+        const w = Math.max(0.036, dist * (z < Z1 + 12 ? 0.0034 : 0.0022)), sl = Math.max(0, 1 - (-z) / 3.2), x = SX + (STAKE[0] - SX) * sl * sl + 0.012 * Math.sin(z * 0.37);
         pos.push(x - w / 2, y, z, x + w / 2, y, z); uv.push(0, k / n, 1, k / n);
         if (k < n) { const a = k * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
       }
@@ -130,9 +154,9 @@ window.renderReady = (async () => {
     tickTex.wrapT = THREE.RepeatWrapping; tickTex.repeat.set(1, 260);
     const blade = new THREE.MeshPhysicalMaterial({ name: 'fiberglass-tape-blade', map: tickTex, color: 0xffffff, roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.25, emissive: 0xffd9a0, emissiveIntensity: 0.14, sheen: 0.7, sheenRoughness: 0.35, sheenColor: 0xfff6dc, side: THREE.DoubleSide });
     blade.userData.txSurface = false;
-    mk(Z0, Z1 + 5, blade, N);
+    mk(Z0, Z1 + 12, blade, N);
     const pinkEnd = CH.lineMat(K).clone(); pinkEnd.side = THREE.DoubleSide; pinkEnd.emissiveIntensity = 0.5;
-    mk(Z1 + 5, Z1, pinkEnd, 40);
+    mk(Z1 + 12, Z1, pinkEnd, 80);
     /* the wrap round the lath where it is tied: a loop of the same tape */
     const wrap = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.004, 8, 24), blade); wrap.rotation.x = Math.PI / 2; wrap.position.set(STAKE[0], 0.3, STAKE[2]); wrap.scale.set(1, 0.8, 1); R.scene.add(wrap);
     window.__tapeLen = Math.abs(Z1 - Z0);
@@ -160,16 +184,16 @@ window.renderReady = (async () => {
     const h = K.make('ranch_house', { material: 'brick', color: col, roof: roof, chimney: i % 2 === 0, seed: 40 + i });
     h.position.set(x, 0, LINE_Z + dz); h.rotation.y = ry; R.scene.add(h);
   });
-  [[GATE_X - 9, -9, 9.5, 'live_oak'], [GATE_X + 17, -8, 7, 'mesquite'], [GATE_X - 22, -30, 11, 'live_oak'], [GATE_X + 44, -28, 10, 'live_oak'], [GATE_X - 48, -10, 6.5, 'mesquite'], [GATE_X + 8, -36, 12, 'live_oak']].forEach(([x, dz, h, kind], i) => {
+  [[GATE_X - 9, -9, 5.6, 'live_oak'], [GATE_X + 17, -8, 5, 'mesquite'], [GATE_X - 22, -30, 7, 'live_oak'], [GATE_X + 44, -28, 7, 'live_oak'], [GATE_X - 48, -10, 5, 'mesquite'], [GATE_X + 8, -36, 7.2, 'live_oak']].forEach(([x, dz, h, kind], i) => {
     const t = K.make(kind, { height: h, spread: h * 1.6, seed: 70 + i }); t.position.set(x, 0, LINE_Z + dz); R.scene.add(t);
   });
   /* the town past the homes: a water tank on its legs, no name painted on it */
   { const wt = K.make('water_tower', { style: 'legs', name: '', star: false }); wt.position.set(GATE_X + 120, 0, LINE_Z - 420); R.scene.add(wt); }
 
   /* warm windows and the porch light, seen through the open gate and over the fence */
-  CH.lampGlow(THREE, R, [GATE_X + 0.3, 2.3, LINE_Z - 13.6], 0xffc27a, 2.6, 10);
-  CH.lampGlow(THREE, R, [GATE_X - 3.2, 1.6, LINE_Z - 13.7], 0xffb06a, 1.2, 0);
-  CH.lampGlow(THREE, R, [GATE_X + 4.6, 1.6, LINE_Z - 13.7], 0xffb06a, 1.2, 0);
+  CH.lampGlow(THREE, R, [GATE_X + 0.3, 2.3, LINE_Z - 13.6], 0xffc27a, 3.2, 10);
+  CH.lampGlow(THREE, R, [GATE_X - 3.2, 1.6, LINE_Z - 13.7], 0xffb06a, 2.0, 0);
+  CH.lampGlow(THREE, R, [GATE_X + 4.6, 1.6, LINE_Z - 13.7], 0xffb06a, 2.0, 0);
 
   /* ---- CHECK: nothing is built in the field between the stake and the line ---- */
   R.scene.updateMatrixWorld(true);
@@ -189,12 +213,11 @@ window.renderReady = (async () => {
   { const a = CH.project(THREE, R, [who.position.x, 0, who.position.z]), b = CH.project(THREE, R, [who.position.x, 1.75, who.position.z]); document.body.dataset.who = ((a[1] - b[1]) / CH.H).toFixed(3); console.log('resident share ' + document.body.dataset.who + ' tie ' + CH.project(THREE, R, [STAKE[0], 0.3, 0])); }
 
   const cx = CH.develop(await TXT.snapshot(R, {}), gl);
-  CH.seat(cx, { sel: '.hook', a: 0.16, fade: 240 });
-  CH.seat(cx, { sel: '.dek', a: 0.24, fade: 220 });
+  CH.seat(cx, { sel: '.hook, .dek', a: 0.4, fade: 230 });
   TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.4, height: 210 });
   CH.seat(cx, { sel: '.src', a: 0.45, fade: 80 });
   CH.seat(cx, { sel: '.tx-site', a: 0.62, fade: 110 });
-  CH.seat(cx, { sel: '.kick, .count', a: 0.32, fade: 120 });
+  CH.seat(cx, { sel: '.kick, .count', a: 0.2, fade: 90 });
   TXDECK.finish(cx);
   return true;
 })();
