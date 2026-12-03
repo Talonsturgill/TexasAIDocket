@@ -57,3 +57,56 @@ Round 1 critic scores 5.8, 5.5, 7.6, 6.8, 7.4, 7.0, 7.1, 7.0, 6.8. Frame 2 was r
 DEVIATION, stated: BESPOKE.md says a frame still under 8.0 after its rework is rebuilt from the artist's second concept. This run rebuilt frame 1 (its point 1 stuck at 6) and gave the other five a second targeted rework against the round 2 fixes, because their faults were craft, not concept. Named here as December 2nd's was.
 
 Gate repairs during the art: `distinct_check` failed round 1 with the headline in 3 places and a run of 4 at top centre; frame 2 moved its type low left and frame 4 middle left, and it passes. Frame 4's label pills carried an inline 0.88 alpha fill that `deck_chassis` reads as a plate; the pills now sit just above their lines on the default pill style, clearing both `deck_chassis` and qa's strikethrough check. The container restarted once during a full nine frame render (exit 137); renders now run in batches of three.
+
+Art review: the three-frame audition (cover 1, evidence 3, close 9) was revised once (frames 1 and 9 got a house and a fill flood) and accepted. Every later repair to 1 or 9 went back through a slide critic and the art director before the next panel, five reviews in all; the last is accepted and bound to the shipped images (`art_preflight.py --archive`).
+
+## Flow critic
+
+Verdict revise, four must fixes. Done: frames 6 and 7 now mark the water fee as a separate measure (6's kicker "A separate fee, advanced 7 to 0", 7's "Lubbock water reservation fee, first reading"); frame 9 stopped repeating frame 8's dates and names what is still open; frame 8's clipped cobalt disc was the bare scene background seen past the studio sweep and is now the wall's own blue. Refuted on measurement at first, then fixed in round 2: frame 9's house "reading 25 m away". The fence was always modelled at 91 m, but under a long lens (focal 4200 px) it read near, and three judges and the flow critic charged it the same way, so the frame was recomposed rather than argued. Contrast: four lines under the 4.5 floor (5 dek, 6 headline, 9 dek and kicker) were cleared by stronger seats; frame 9's seats were then softened when its critic read them as plates, still clearing the floor.
+
+## The panel, three rounds
+
+| round | integrity | craft | reader | median | rung |
+|---|---|---|---|---|---|
+| 1 | 7.07 | 7.33 | 7.14 | 7.2 | 8.0 |
+| 2 | 7.14 | 7.37 | 7.39 | 7.29 | 7.7 |
+| 3 | 7.34 | 7.53 | 7.40 | 7.4 | cap |
+
+No judge found a hard fail in any round. `score.json` carries the arithmetic. **The deck ships at the round cap at 7.4, under round 2's 7.7 rung by 0.3 and under round 1's 8.0 by 0.6.** The craft floor stood down at the cap: the art median is 7.0, under the 8.5 floor, so the art shipped as it is.
+
+Round 1 to 2 repairs, one change each: frame 9 recomposed with a shorter lens (focal 1750 px) 2.3 m behind the stake, so the fence and houses sit small at the true 91 m; frame 1's camera brought low and aside so the stakes and pink string fill the lower half; frame 4's 500 foot channel cut a quarter again as broad; frame 2's white hats removed; frame 8's camera turned square to the hearing pin, which made every pin smaller, so it was reverted. Copy, from the integrity judge: slide 4 no longer says Green's motion "carried" 1,000 feet (c10 says the motion "included" it); slide 9 dropped "who would pay if a facility shuts down", which c16's quote does not carry; slide 3's "there" became "inside those districts"; slide 2's Collins sentence follows c12; the "City Hall" kickers became the council. Between rounds 1 and 2 frame 9's tape was found buried in a bed ridge (the stake sat 0.22 m off the furrow centre); the stake moved to the centre and was sunk, and its cream wrap ring removed.
+
+Round 2 to 3 repairs: frame 9's last 15 m of tape drawn in the accent pink; frame 4's channel floor kept dark so it reads cut; frame 2's officials look down; frame 1's lint smoothed from faceted chips to bolls and the string lowered to the stake feet. Copy: slide 6 and the caption carry c17's set ("new industrial and manufacturing developments"), which the caption critic had removed because c17's quote does not carry it and the round 2 integrity judge asked back because the closing question depends on "new"; c17's claim text carries it. The caption's question now asks how "the ordinance" would treat an expansion, as c22 says, rather than naming the fee. Slide 8 says the moratorium "has a public hearing December 10th".
+
+Named and not fixed, for the next run and the weekly pass: the cotton stubble on 1 and 9 still reads as dowels (every judge, every round); the kit people on 2 read as mannequins; frame 8's brass and steel materials; frame 4's busy rows under the type. Round 2's reader card repeated round 1's description of frames 1 and 9 after both had been recomposed, because the round 2 prompt pointed every judge at the round 1 cards. Round 3's judges were told to judge cold. Queued.
+
+## Retro
+
+- Instincts confirmed: read-the-repair-at-feed-scale (frame 8's square camera and frame 1's too-close camera were each worse and reverted), a-paraphrase-can-outrun-its-quote (c16, c10), the-plan-is-not-the-product (every copy change regenerated the dossiers in the same pass). Added: rescore-judges-get-the-change-list-not-the-cards.
+- Machine queue: five new items (cotton stubble, the fenceline models built in the chassis, promote ignoring held_reason, a ground line off the furrow floor, rescoring judges anchored on old cards); kit-person-reads-as-mannequin raised to repeat 12; claim-text-outruns-its-quote raised to repeat 1. The weekly pass is not due (last 2026-11-29).
+- Source field log: TCEQ TLS failure, the Texas Register's move, Lubbock Lights carrying the December 1st outcome.
+- Prompt audit (interim, Phase 17): 2146 calls measured; `prompt_audit.py` exits 1 and lists 64 calls whose permission decision took between 1 and 30 seconds, the longest 29.8 s, all Agent, Bash, SendMessage and Skill dispatches. The no-stall hook was armed at 05:04:12 UTC, judged the session unattended (the host's CLAUDE_CODE_SESSION_ATTENDED was 0), and refused nothing. Nothing in this session's transcript shows a dialog, and those waits sit where this session's auto-mode classifier decides each call, so they read as classifier latency rather than a person; that is an inference, not a measurement, and the Phase 19 reading is the one that counts.
+
+## Gate status
+
+<!-- gate-status:begin -->
+| gate | status | detail |
+|---|---|---|
+| claims         | PASS   | 26 verified claim(s) |
+| render         | PASS   | 9 slide(s) |
+| qa             | WARN   | 0 fail(s), 6 warn(s) |
+| aggregates     | PASS   | 10 declaration(s), 13 numeric phrase(s) in the render, all re-derived |
+| assembly       | PASS   | 9 slide(s), 9.98 MB, vector |
+| score          | WARN   | 7.4 at the round cap after 3 round(s), the finished deck ships; 8.0 top rung, shortfall named |
+| labels         | PASS   | 60 claim id(s) checked, every label beside one traces to the shape its claim proves |
+| quantifiers    | PASS   | 79 published string(s) read from one list, every universal names its set |
+| verbatim       | WARN   | no dossier declares a `verbatim:` block, so no on-frame string was held to a quote |
+| dossiers       | PASS   | 37,438 chars planned |
+| caption        | PASS   | 152 words |
+| craft floor    | PASS   | 9 frame(s), median 1352, floor 243 |
+| plan vs render | WARN   | 0 of 72 acceptance item(s) checkable |
+| texan          | WARN   | places Lubbock / body yes / deadline yes / next step NO |
+| absences       | WARN   | 4 of 8 scoped to a named document, 4 unscoped |
+| numerals       | PASS   | 26 numeral(s) over 9 frame(s), every one reachable |
+| completion     | PASS   | the deck shipped |
+<!-- gate-status:end -->
