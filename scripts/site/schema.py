@@ -273,7 +273,7 @@ def _spell(n: int) -> str:
 # THE PERSON WHO BUILDS THE PUBLICATION, defined once. The footer credit, the about page and the
 # Organization node all read these two values, so the name and the profile cannot drift apart.
 # The owner asked on 2026-12-02 for a "built by" credit so a reader can connect the publication
-# to the person behind it. The URL is the same LinkedIn profile the Alaska AI about page links.
+# to the person behind it. The URL is the owner's own LinkedIn profile.
 BUILDER_NAME = "Talon Sturgill"
 BUILDER_URL = "https://www.linkedin.com/in/talonsturgill"
 # The visible credit reads exactly "Built by Talon", the owner's words on 2026-12-03. The full
