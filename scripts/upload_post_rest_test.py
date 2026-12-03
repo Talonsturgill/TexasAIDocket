@@ -72,6 +72,19 @@ class RestTests(unittest.TestCase):
             _, fields, _, _ = rest.build(manifest('instagram', 'photos', repo='TexasAIDocket'))
             self.assertTrue(fields['title'].endswith('daily Texas AI email, bills included.'))
 
+    def test_bills_ask_goes_in_the_description_when_it_carries_the_caption(self):
+        # December 3rd, 2026: the Reel sent a headline as title and the caption as description,
+        # Instagram showed the description, and the ask on the title never appeared.
+        with patch.object(rest, 'central_today', return_value=date(2026, 12, 3)):
+            m = manifest('instagram', 'video', repo='TexasAIDocket')
+            m['title'] = 'Lubbock headline'
+            m['options'] = {'description': 'Body of the caption.\n\nFollow for a new Texas AI story every day.'}
+            _, fields, _, _ = rest.build(m)
+            self.assertEqual(fields['title'], 'Lubbock headline')
+            self.assertTrue(fields['description'].startswith('Body of the caption.'))
+            self.assertIn('\n\nComment BILLS', fields['description'])
+            self.assertEqual(fields['description'].count('BILLS'), 1)
+
     def test_bills_ask_never_on_other_placements_brands_or_twice(self):
         with patch.object(rest, 'central_today', return_value=date(2026, 12, 8)):
             for m in (manifest('instagram', 'video', repo='TexasAIDispatch'),
