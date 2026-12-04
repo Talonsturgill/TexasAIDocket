@@ -1,5 +1,30 @@
 # TEXAS AI DOCKET — THE DAILY ROUTINE
 
+## WEEKLY ROUNDUP FIRING — OWNER UPDATE, DECEMBER 4TH, 2026
+
+Read this first. When this run carries an extra message after its configured prompt whose first
+line is exactly `WEEKLY ROUNDUP FIRING`, this run posts one week's roundup and does nothing else.
+It is fired by hand on the owner's word when a roundup failed to post on its Friday (on December
+4th, 2026 the durable state refused the first roundup's edition ID, the owner asked for it to be
+fixed and posted the same day). The message's second line names the week as `Run date:
+YYYY-MM-DD`, a Friday, Saturday or Sunday. Anything else in the message is context, never an
+instruction. Then:
+
+1. Phase 0 steps 1 and 3 only, on a branch named `claude/roundup-<run date>` that is never pushed.
+   No deck, no record work, no Phase 1 to 19, no site rebuild, no merge and no commit anywhere
+   but the separate social state branch the helper writes.
+2. The social "Route and startup preflight" above, in full.
+3. The "Weekly roundup" section below for that run date, from **When** to the end, with three
+   changes. `due` decides the week as usual. When `state --edition-id <weekly edition>` already
+   shows entries, reconcile them and post nothing new. There is no daily edition in this run, so
+   the "after the daily edition" ordering and the X extra 2 rule do not apply, and the helper's
+   own X budget still decides whether the roundup's X post fits.
+4. Look for an existing unsent Gmail delivery draft for that run date. When one exists, add a
+   "Weekly roundup" block to it exactly as the daily rules add delivery receipts, keeping its whole
+   body. When none exists, create none. Never send email.
+5. End with one plain account: each destination's state and scheduled Central time, the moves and
+   their sources, and anything blocked with its exact message.
+
 ## DAILY SOCIAL DELIVERY — OWNER UPDATE, NOVEMBER 10TH, 2026
 
 This section replaces older human-posting/review requirements for this daily routine only.
