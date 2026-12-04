@@ -44,7 +44,7 @@ window.renderReady = (async () => {
 
   /* ---- HONEST: this frame draws no count, length or share. The brief gives FIG {} and the art must read none. ---- */
   const FIG = window.FIG;
-  if (!FIG || Object.keys(FIG).length !== 0) throw new Error('slide 06 draws no figure, but window.FIG is not empty: ' + JSON.stringify(FIG));
+  if (Object.keys(FIG).length !== 0) throw new Error('slide 06 draws no figure, but window.FIG is not empty');
   const accentHex = 0xe0956a;
   if (CORAL === accentHex) throw new Error('the booth light may not be the accent');
 

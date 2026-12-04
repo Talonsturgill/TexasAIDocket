@@ -35,7 +35,7 @@ const KEY = { az: -62, el: 36 }, FOV = 34;
 window.renderReady = (async () => {
   /* ---- HONEST: the one figure is read from FIG; the rule's notches and the pill are built from it ---- */
   const FIG = window.FIG, DAYS = FIG.cooling_grace_days;
-  if (Object.keys(FIG).length !== 1 || !Number.isInteger(DAYS) || DAYS <= 0) throw new Error('FIG must carry exactly cooling_grace_days, got ' + JSON.stringify(FIG));
+  if (Object.keys(FIG).length !== 1 || !Number.isInteger(DAYS) || DAYS <= 0) throw new Error('FIG must carry exactly cooling_grace_days');
   const pillText = DAYS + ' days, pending';
   if (pillText !== '365 days, pending') throw new Error('the pill "' + pillText + '" differs from the brief label');
   document.getElementById('lab-grace').textContent = pillText;

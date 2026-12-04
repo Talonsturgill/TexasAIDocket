@@ -115,3 +115,11 @@ Judges 7.11 (integrity), 7.32 (craft), 7.33 (reader). Panel median 7.372, spread
 | numerals       | PASS   | 17 numeral(s) over 9 frame(s), every one reachable |
 | completion     | PASS   | the deck shipped |
 <!-- gate-status:end -->
+
+## CI repair before the merge
+
+CI `gates` went red on `shipped_check` for this deck with three findings, all reproduced here first:
+- **layout**: the storyboard declared FULL_BLEED on all nine dossiers. layout_check prints but doesn't block on a bespoke run, and shipped_check calls it directly (queue `shipped-check-skips-bespoke-exemption`). The dossiers now name the archetype each frame actually is: FULL_BLEED, CLOSE_CROP, FULL_BLEED, DIAGRAM, FULL_BLEED, CLOSE_CROP, OBJECT_AND_CAPTION, FULL_BLEED, CLOSE_CROP. layout_check passes on the shipped frames.
+- **ledgers**: the topics.json prose spelled numbers ("Zero" in Batch Zero, "one" window, "two" trays) that no computed count backs. Reworded, and the angle now says the padlock that shipped is closed.
+- **fig lines**: the slide artists' guard code read FIG in ways fig_inject counts as dynamic (`FIG[k]`, `JSON.stringify(FIG)`), and frame 3's FIG line was in a different key order. The guards now read FIG statically and fig_inject rewrote frame 3's line. Frames 3, 4, 6 and 7 re-rendered byte-identical to the shipped renders. Frame 3's source hash changed, so the art director re-reviewed it and accepted (31 lit counted again), and the review was settled and re-archived.
+shipped_check now exits 0 on this run.

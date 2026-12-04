@@ -19,7 +19,7 @@
     "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
     "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
     "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-    "slides/slide-03.html": "782f9768403746345196001179bfde1e150e8ff251ef63ec76b6b22daa025097",
+    "slides/slide-03.html": "0c5b338bf409c4fe3ae0bf18500ff568ab09b3a941e4cb015a429c9f5e19fcfd",
     "render/slide-03.png": "9f7afaafbe1f42b4505cc1ca2471bcb4432514ab719f3d31f4dacdb864396e83",
     "slides/slide-09.html": "389c785664b47fbbdabc60885d9e131bdc62d2fa70cf936112f764bf6a1be556",
     "render/slide-09.png": "d871cae693f202a2990099e67bc9c3cf3c2d6eceb76fea7751c4ccbc0440d8d9"
@@ -69,7 +69,7 @@
       "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
       "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
       "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-      "slides/slide-03.html": "782f9768403746345196001179bfde1e150e8ff251ef63ec76b6b22daa025097",
+      "slides/slide-03.html": "0c5b338bf409c4fe3ae0bf18500ff568ab09b3a941e4cb015a429c9f5e19fcfd",
       "render/slide-03.png": "9f7afaafbe1f42b4505cc1ca2471bcb4432514ab719f3d31f4dacdb864396e83",
       "slides/slide-09.html": "389c785664b47fbbdabc60885d9e131bdc62d2fa70cf936112f764bf6a1be556",
       "render/slide-09.png": "d871cae693f202a2990099e67bc9c3cf3c2d6eceb76fea7751c4ccbc0440d8d9"
@@ -104,10 +104,10 @@
       {
         "slide": 3,
         "role": "evidence",
-        "subject": "One data hall seen nearly straight on: a 10 by 10 facade of window bays with aluminium mullions, violet glass and peach lit bays, two rooftop chiller banks, a roller door, a service door, bollards and a worker in a hard hat at the foot of the wall. The shade-side wall now carries precast columns and spandrel bands.",
-        "visual_consequence": "At 432 px it reads at once as a building with about a third of its windows lit and the rest violet glass. That is the 31 in 100 proportion with no caption needed. Counting the rendered bays row by row gives 3, 4, 2, 2, 4, 3, 3, 3, 2 and 5 lit, which is 31, and no row or column holds more than 5. The art is unchanged from the accepted read. The headline now names the base of the 31% as tested large computational loads, which the lit windows illustrate directly.",
-        "weakness": "Remaining craft and layout notes for the panel and the record. The three-line headline pushes the type block down; the dek's last line sits about 30 px above the 'c4 c5' claim ids, legible with nothing overlapping. 'through' stands alone as a one-word last line. The side wall's grid runs to the ground while the front sits on a solid plinth; its panels read lighter and pinker than a shade face would. The lit bays are flat peach panels with no recessed interior or spill. The worker is about 20 px tall at feed size. A small shadow with nothing visible to cast it sits right of the roller door. No fact, numeral or legibility defect.",
-        "repair": "Raise the headline and dek block, or tighten the headline leading, to restore the footer gap above the claim ids.",
+        "subject": "One data hall seen nearly straight on and raked slightly to the right, a 10 by 10 wall of window bays with aluminium mullions, violet glass and peach-gold lit bays, two rooftop chiller banks, a plinth with a roller door, a service door and bollards, and a worker in a hard hat at the foot. A shade-side wall carries precast columns and spandrel bands.",
+        "visual_consequence": "At 432 px it reads in a second as a building with about a third of its windows lit. Counted on the native render row by row 3, 4, 2, 2, 4, 3, 3, 3, 2 and 5 lit, which makes 31, and column by column also 31, with no row or column over 5. The render is byte-identical to the one accepted earlier, so only the source hash changed (FIG key order).",
+        "weakness": "Craft notes, none failing the audition. The lit bays are flat panels with no recessed interior or spill. The side wall reads lighter and pinker than a shade face. A small shadow with no visible caster sits right of the roller door. The worker is about 20 px tall at feed size. 'through' stands alone on the third headline line.",
+        "repair": "Give the lit bays a recessed interior with a soft spill onto the sill and mullion, and darken the side wall to a true shade value.",
         "encoding_reads": true,
         "dominant_subject_finished": true,
         "feed_legible": true,
@@ -123,7 +123,7 @@
           "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
           "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
           "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-          "slides/slide-03.html": "782f9768403746345196001179bfde1e150e8ff251ef63ec76b6b22daa025097",
+          "slides/slide-03.html": "0c5b338bf409c4fe3ae0bf18500ff568ab09b3a941e4cb015a429c9f5e19fcfd",
           "render/slide-03.png": "9f7afaafbe1f42b4505cc1ca2471bcb4432514ab719f3d31f4dacdb864396e83"
         }
       },
@@ -189,7 +189,7 @@
       "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
       "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
       "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-      "slides/slide-03.html": "782f9768403746345196001179bfde1e150e8ff251ef63ec76b6b22daa025097",
+      "slides/slide-03.html": "0c5b338bf409c4fe3ae0bf18500ff568ab09b3a941e4cb015a429c9f5e19fcfd",
       "render/slide-03.png": "9f7afaafbe1f42b4505cc1ca2471bcb4432514ab719f3d31f4dacdb864396e83"
     },
     "9": {
@@ -212,7 +212,7 @@
   "shipped_inputs": {
     "slides/slide-01.html": "c0c9d4f55633761c36c157bd99d2709dd85517565e24b21f9db73aff449083b7",
     "slide-01.png": "c2dd79987f541aa85b92f7a1b01fa6560fe0027197cb9006ddb11011c8ef8692",
-    "slides/slide-03.html": "782f9768403746345196001179bfde1e150e8ff251ef63ec76b6b22daa025097",
+    "slides/slide-03.html": "0c5b338bf409c4fe3ae0bf18500ff568ab09b3a941e4cb015a429c9f5e19fcfd",
     "slide-03.png": "9f7afaafbe1f42b4505cc1ca2471bcb4432514ab719f3d31f4dacdb864396e83",
     "slides/slide-09.html": "389c785664b47fbbdabc60885d9e131bdc62d2fa70cf936112f764bf6a1be556",
     "slide-09.png": "d871cae693f202a2990099e67bc9c3cf3c2d6eceb76fea7751c4ccbc0440d8d9"

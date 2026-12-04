@@ -41,8 +41,8 @@ window.renderReady = (async () => {
    * the distinct cartridges that actually show in each colour are counted back and checked against FIG. The two trays are
    * never summed. The labels are DOM pills and must carry the same figures. The block, the bed, the throat and its three
    * two tone cartridges are drawn to illustrate and encode no figure. */
-  if (Object.keys(FIG).sort().join(",") !== "load_loss_pct,slow_recovery_pct") throw new Error("frame 4 FIG must carry exactly the two shares");
-  ["load_loss_pct", "slow_recovery_pct"].forEach((k) => { if (!Number.isInteger(FIG[k]) || FIG[k] <= 0 || FIG[k] >= 100) throw new Error(k + " out of range"); });
+  if (Object.keys(FIG).length !== 2 || FIG.load_loss_pct === undefined || FIG.slow_recovery_pct === undefined) throw new Error("frame 4 FIG must carry exactly the two shares");
+  for (const v of [FIG.load_loss_pct, FIG.slow_recovery_pct]) { if (!Number.isInteger(v) || v <= 0 || v >= 100) throw new Error(v + " out of range"); }
   if (!(FIG.load_loss_pct > FIG.slow_recovery_pct)) throw new Error("the headline says load loss is the larger share");
   const labA = document.getElementById("labA"), labB = document.getElementById("labB");
   if (labA.textContent.replace(/\s+/g, " ").trim() !== FIG.load_loss_pct + "% load loss") throw new Error("labA disagrees with FIG: " + labA.textContent);

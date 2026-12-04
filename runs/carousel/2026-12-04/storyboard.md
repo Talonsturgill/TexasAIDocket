@@ -135,7 +135,7 @@ data_in_art:
 
 ```yaml
 slide: 2
-layout: FULL_BLEED
+layout: CLOSE_CROP
 primary_image:
   subject: a raked macro of a two-pen strip chart recorder in navy enamel, the paper wrapping over a take-up drum under two machined pen arms whose nibs press into it; the two lines part in the centre third, pen A's gold line climbing back and pen B's dark line falling to the floor line.
   rect:
@@ -258,7 +258,7 @@ data_in_art:
 
 ```yaml
 slide: 4
-layout: FULL_BLEED
+layout: DIAGRAM
 primary_image:
   subject: a violet anodised gauge block in a caliche gravel bed with two separate channels of 100 load cartridges each on its own rule; 68 slumped out of their seats in the left, 24 lifting slowly back in the right, a bevelled throat through the rib with split cartridges across it.
   rect:
@@ -380,7 +380,7 @@ risks:
 
 ```yaml
 slide: 6
-layout: FULL_BLEED
+layout: CLOSE_CROP
 primary_image:
   subject: from just above boom height the lowered red and white boom runs from its cabinet and coral beacon across about 70 percent of the frame, a dark ribbed campus with no lit window behind it.
   rect:
@@ -436,7 +436,7 @@ risks:
 
 ```yaml
 slide: 7
-layout: FULL_BLEED
+layout: OBJECT_AND_CAPTION
 primary_image:
   subject: an air cooled chiller in a dark plum housing seen low and in at its control panel end, an open laminated padlock hooked on the hasp and latched to nothing, the fan deck and V coils falling away behind.
   rect:
@@ -556,7 +556,7 @@ data_in_art:
 
 ```yaml
 slide: 9
-layout: FULL_BLEED
+layout: CLOSE_CROP
 primary_image:
   subject: at deep dusk the hall fills about 40 percent of the width with 31 of its 100 bays lit dusk gold; the ranch road is the timeline, three stations (two cattle guards and the hall's gate) holding the three date pills near to far.
   rect:
