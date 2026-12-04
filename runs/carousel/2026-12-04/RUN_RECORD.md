@@ -91,3 +91,27 @@ Judges 7.11 (integrity), 7.32 (craft), 7.33 (reader). Panel median 7.372, spread
 - Deferred: the week's artwork themes (largest object unmodelled, 5 runs and 13 rounds; primitive model, 5 and 12; type on art, 5 and 12) have no single model fix. The mannequin person (queue repeat 12) is the next pass's first job.
 - 20 open items at repeat 2 or more were re-escalated with their 2026-11-29 reasons standing, so the pass is next due December 11th.
 - Proposals for a maintainer in UPGRADE_BACKLOG under 2026-12-04: a fact-checker brief rule (.claude/agents), a Phase 15 line in daily_routine.md, and a GATE_LESSONS entry.
+
+## Gate status
+
+<!-- gate-status:begin -->
+| gate | status | detail |
+|---|---|---|
+| claims         | PASS   | 19 verified claim(s) |
+| render         | PASS   | 9 slide(s) |
+| qa             | WARN   | 0 fail(s), 2 warn(s) |
+| aggregates     | PASS   | 9 declaration(s), 6 numeric phrase(s) in the render, all re-derived |
+| assembly       | PASS   | 9 slide(s), 8.82 MB, vector |
+| score          | WARN   | 6.92 at the round cap after 3 round(s), the finished deck ships; 8.0 top rung, shortfall named |
+| labels         | PASS   | 46 claim id(s) checked, every label beside one traces to the shape its claim proves |
+| quantifiers    | PASS   | 76 published string(s) read from one list, every universal names its set |
+| verbatim       | WARN   | no dossier declares a `verbatim:` block, so no on-frame string was held to a quote |
+| dossiers       | PASS   | 34,666 chars planned |
+| caption        | PASS   | 130 words |
+| craft floor    | PASS   | 9 frame(s), median 1617, floor 291 |
+| plan vs render | WARN   | 0 of 79 acceptance item(s) checkable |
+| texan          | WARN   | places NONE / body yes / deadline yes / next step NO |
+| absences       | WARN   | 0 of 5 scoped to a named document, 5 unscoped |
+| numerals       | PASS   | 17 numeral(s) over 9 frame(s), every one reachable |
+| completion     | PASS   | the deck shipped |
+<!-- gate-status:end -->

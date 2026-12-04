@@ -11,7 +11,7 @@ Austin City Council adopted Resolution No. 20260812-017 on August 12th, 2026. It
 - Public access: Public meeting
 - Take part: https://services.austintexas.gov/edims/document.cfm?id=479192
 
-- Last checked: 2026-12-03
+- Last checked: 2026-12-04
 
 ## Dates
 
@@ -50,6 +50,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-29 · Austin's bar on park cameras and drones that depend on AI still reads as the council resolved it.
 - 2026-12-02 · Austin's council record and the adopted document both still read as cited, with no later amendment posted.
 - 2026-12-03 · Checked and unchanged. The council resolution still bars the city manager from considering any camera or drone system that depends on artificial intelligence.
+- 2026-12-04 · Austin's council resolution still bars the City Manager from considering AI surveillance cameras or drones. The decision stands.
 
 ## Evidence
 

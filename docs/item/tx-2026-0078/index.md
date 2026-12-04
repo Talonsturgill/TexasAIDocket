@@ -9,7 +9,7 @@ The Texas House Committee on State Affairs met on August 19th, 2026 on two inter
 - Public access: Write to the decider
 - Take part: https://capitol.texas.gov/Committees/MeetingsByCmte.aspx?Leg=89&Chamber=H&CmteCode=C450
 
-- Last checked: 2026-12-01
+- Last checked: 2026-12-04
 
 ## Dates
 
@@ -52,6 +52,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-22 · The House State Affairs meeting list still carries the August 19th hearing and the two September sessions after it, with nothing newer on data centers.
 - 2026-11-26 · Checked and unchanged. Still pending, with no dated movement. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.
 - 2026-12-01 · The House State Affairs meeting list still carries the August 19th hearing and the two September sessions after it. The legislative library page that states its charges is closed to this project's reader and was not reread.
+- 2026-12-04 · Checked and unchanged. Still pending, with no dated movement. One published account of the decision is closed to rereading, so what it reported stands on its earlier reading.
 
 ## Evidence
 
