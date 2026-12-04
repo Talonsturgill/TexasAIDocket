@@ -1,8 +1,8 @@
 {
  "_spec": 1,
- "read": "2026-12-03",
+ "read": "2026-12-04",
  "source": "https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php",
- "digest": "63b27d53c8fd8e3a",
+ "digest": "14893afc9300141e",
  "facilities": [
   {
    "name": "NADC",
@@ -458,6 +458,19 @@
   },
   {
    "name": "NTT Global Data Centers Americas - Dallas TX3",
+   "effective": "2022-10-01",
+   "owners": [
+    "NTT Global Data Centers TX, LLC"
+   ],
+   "occupants": [
+    "Amazon Data Services, Inc."
+   ],
+   "operators": [
+    "NTT Global Data Centers Americas, Inc."
+   ]
+  },
+  {
+   "name": "NTT Global Data Centers Americas DALLASTX2/TX3/TX4",
    "effective": "2022-10-01",
    "owners": [
     "NTT Global Data Centers TX, LLC"
