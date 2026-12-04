@@ -1,0 +1,96 @@
+{
+ "_spec": {
+  "version": 1,
+  "purpose": "A standalone web edition of the archived visual story.",
+  "law": "Facts resolve to the original verified claim record. A layout rebuild does not reverify reporting.",
+  "written_by": "daily"
+ },
+ "section": "Power and compute",
+ "dek": {
+  "text": "ERCOT tested the models of about 260 large load projects against a voltage dip. Most failed, and a failing model can't move toward power until it passes.",
+  "claims": [
+   "c2",
+   "c4",
+   "c12"
+  ]
+ },
+ "introduction": [
+  {
+   "text": "[ERCOT ran voltage ride-through tests on about {{number:c2}} large load projects in Batch Zero](c2), [from September to November](c3). [By its preliminary count {{number:c4}}% of the tested large computational loads rode through the voltage disturbance](c4), and [its chart shows {{number:c5}}% failing](c5). [The grid operator took the results to its Large Load Working Group in November](c1).",
+   "claims": [
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c1"
+   ]
+  },
+  {
+   "text": "The tests ran on each project's computer model. [A project whose model doesn't show the required ride-through won't be eligible for the stability assessment ERCOT calls a QSA](c12), and [a project without a QSA won't be granted initial energization](c16). Nothing in the slides names a project, a company or a site.",
+   "claims": [
+    "c12",
+    "c16"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "heading": "Why the models failed",
+   "paragraphs": [
+    {
+     "text": "[ERCOT attributes {{number:c6}}% of the deficiencies to full or partial load loss](c6) [and {{number:c7}}% to slow recovery](c7). Those are shares of deficiencies, not of projects, and they don't add to a whole, because [some loads may have failed for more than one reason](c8).",
+     "claims": [
+      "c6",
+      "c7",
+      "c8"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What happens next",
+   "paragraphs": [
+    {
+     "text": "[ERCOT planned to give projects their results in early December](c10). [Each gets one update window, with updated models allowed by January 2027 to show a plan to improve ride-through](c11). [ERCOT's tentative timeline puts those models due on February 1st, 2027](c13), and [puts the first group's initial energization in Q4 2027](c14).",
+     "claims": [
+      "c10",
+      "c11",
+      "c13",
+      "c14"
+     ]
+    },
+    {
+     "text": "[A separate request, NOGRR 289, would give a large computational load {{number:c15}} days after its in-service date to meet ride-through where its cooling load can't comply on that date](c15). It is still pending.",
+     "claims": [
+      "c15"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What the slides can't establish",
+   "paragraphs": [
+    {
+     "text": "The count is preliminary and covers only the loads that were tested. [Large loads that missed the preliminary Base Load or Studied Load requirements may not have been tested](c9), so the share of all Batch Zero projects that would ride through is not known from these slides. The slides give no result for any single project, and they report a test of models, not an event on the grid.",
+     "claims": [
+      "c9"
+     ]
+    }
+   ]
+  }
+ ],
+ "related": [
+  {
+   "id": "tx-2026-0409",
+   "label": "The record entry for these tests"
+  },
+  {
+   "id": "tx-2026-0114",
+   "label": "The pending cooling load grace request"
+  },
+  {
+   "id": "tx-2026-0202",
+   "label": "ERCOT's pause on energizing new large loads"
+  }
+ ]
+}
