@@ -16,7 +16,7 @@
  },
  "introduction": [
   {
-   "text": "[ERCOT ran voltage ride-through tests on about {{number:c2}} large load projects in Batch Zero](c2), [from September to November](c3). [By its preliminary count {{number:c4}}% of the tested large computational loads rode through the voltage disturbance](c4), and [its chart shows {{number:c5}}% failing](c5). [The grid operator took the results to its Large Load Working Group in November](c1).",
+   "text": "[ERCOT ran voltage ride-through tests on about {{number:c2}} large load projects in Batch Zero](c2), [from September to November](c3). [By its preliminary count {{number:c4}} of the tested large computational loads rode through the voltage disturbance](c4), and [its chart shows {{number:c5}} failing](c5). [The grid operator took the results to its Large Load Working Group in November](c1).",
    "claims": [
     "c2",
     "c3",
@@ -26,7 +26,7 @@
    ]
   },
   {
-   "text": "The tests ran on each project's computer model. [A project whose model doesn't show the required ride-through won't be eligible for what ERCOT calls a QSA](c12), and [a project without a QSA won't be granted initial energization](c16). Nothing in the slides names a project, a company or a site.",
+   "text": "The tests ran on each project's computer model. [A project whose model doesn't show the required ride-through won't be eligible for what ERCOT calls a QSA](c12). [A project without a QSA won't be granted initial energization](c16). Nothing in the slides names a project, a company or a site.",
    "claims": [
     "c12",
     "c16"
@@ -38,7 +38,7 @@
    "heading": "Why the models failed",
    "paragraphs": [
     {
-     "text": "[ERCOT attributes {{number:c6}}% of the deficiencies to full or partial load loss](c6) [and {{number:c7}}% to slow recovery](c7). Those are shares of deficiencies, not of projects, and they don't add to a whole, because [some loads may have failed for more than one reason](c8).",
+     "text": "[ERCOT attributes {{number:c6}} of the deficiencies to full or partial load loss](c6) [and {{number:c7}} to slow recovery](c7). Those are shares of deficiencies, not of projects, and they don't add to a whole, because [some loads may have failed for more than one reason](c8).",
      "claims": [
       "c6",
       "c7",

@@ -70,3 +70,24 @@ Judges 7.11 (integrity), 7.32 (craft), 7.33 (reader). Panel median 7.372, spread
 - All deck gates re-ran clean after the repairs (qa 0 fails, print_ban, value_register, distinct_check, accent_spine, layout_check, plan_render_check, depth_floor, figure_bearing, copy_sync, aggregate), art preflight settled with needs_review empty, panel_ready ready.
 - Round 3 judges 6.87 (integrity), 7.07 (craft), 7.04 (reader), no hard fails. Panel median 6.92, spread 0.2. **The deck ships at the round cap at 6.92 against the 8.0 bar, shortfall 1.08.** The craft floor stood down at the cap with an art median of 7.0 under 8.5.
 - What the judges named, all three: QSA is never spelled out, the deck never states why a load dropping off in a voltage dip matters to anyone outside the queue (the only definition found was rejected for lack of a source sentence), and the cover leads with the process rather than the 31% result. Weakest frames: 7, 5, 4, 9 and 8. Two judges noted slide 6 and the caption drop c12's NOG Section 2.15 scope, and slide 8 prints February 1st without the source's own "by January 2027".
+
+## Ship notes
+
+- ship_images exited 0 after the reviewed PNGs were placed in the run folder (quality 38.7 to 40.3 dB measured against a 40.0 floor; the frames under the floor were kept lossless by its own rule). art_preflight --archive bound the delivered images. measure_shipped wrote measurements.json, deck median L* 36.1.
+- article_check failed once on a 35 word sentence in the web edition and once on a 31 word sentence, and house_style failed twice on the record summary of tx-2026-0409 after the QSA repair lengthened two sentences. Each was split and the site rebuilt.
+- **Reading the built article page found "31%%".** The number token prints the quoted figure with its own percent sign and the edition wrote a literal % after it. Neither article_check nor house_style caught it. Removed here. The 2026-12-03 edition shipped the same slip ("20%%"); that edition is not rewritten by this run and the defect is queued for the machine.
+
+## Retro (interim reading, Phase 17)
+
+- prompt_audit (interim): 1,922 tool calls measured, 57 over its threshold, the longest 22.0 s. Every one is an Agent, SendMessage or Bash dispatch, which is the auto mode classifier's own decision time rather than a person answering a dialog. The no-stall hook was armed at 05:03:43 UTC, judged the session unattended from session start (host CLAUDE_CODE_SESSION_ATTENDED=0) and refused nothing. Nothing waited on a person. Phase 19 takes the reading that counts.
+- Machine queue: raised `claim-text-outruns-its-quote-unchecked` to repeat 2 (the QSA gloss today), and added `kit-make-recentres-checkpoint-gate`, `artist-render-budget-spent-on-struck-text`, `hundredwindows-models-built-in-chassis`, `studio-object-frames-read-as-generic-cabinet` and `article-number-token-percent-doubled`.
+- machine_due: the weekly pass is due (one repeat offender, last pass 2026-11-29), so it runs today before the merge.
+- Instincts confirmed: `a-paraphrase-can-outrun-its-quote` and `text-is-not-evidence`.
+- Source field log: TCEQ TLS mismatch and 503 for the second day, jacksboronewspapers 404, businesswire 403, Texas Register index timeout.
+
+## Weekly machine pass (due early, run before the merge)
+
+- Shipped one change for `claim-text-outruns-its-quote-unchecked` (repeat 2): a new gate `scripts/carousel/claim_scope.py`, run by `claims_check --date` at Phase 6 and by `panel_ready` before every round, for runs dated after 2026-12-04. It refuses a claim text that adds a scope word, a year range, an unsourced acronym gloss (also read on the caption and slide copy) or an added clause its quote doesn't carry. Over 95 shipped decks it raises a median of one finding a deck. Every verify command the engineer returned was rerun here and behaved as stated (self-tests 0, today's claims_check 0, gate_wiring 0, the shipped 2026-12-03 probe exits 1 as it must).
+- Deferred: the week's artwork themes (largest object unmodelled, 5 runs and 13 rounds; primitive model, 5 and 12; type on art, 5 and 12) have no single model fix. The mannequin person (queue repeat 12) is the next pass's first job.
+- 20 open items at repeat 2 or more were re-escalated with their 2026-11-29 reasons standing, so the pass is next due December 11th.
+- Proposals for a maintainer in UPGRADE_BACKLOG under 2026-12-04: a fact-checker brief rule (.claude/agents), a Phase 15 line in daily_routine.md, and a GATE_LESSONS entry.
