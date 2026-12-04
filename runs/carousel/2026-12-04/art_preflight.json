@@ -1,0 +1,240 @@
+{
+  "version": 2,
+  "selected": [
+    1,
+    3,
+    9
+  ],
+  "inputs": {
+    "slides/slide-01.html": "c0c9d4f55633761c36c157bd99d2709dd85517565e24b21f9db73aff449083b7",
+    "render/slide-01.png": "c2dd79987f541aa85b92f7a1b01fa6560fe0027197cb9006ddb11011c8ef8692",
+    "assets/js/deck/2026-12-04-hundredwindows-bespoke.js": "1dc65d9dbe518884861239b36f5e495875ef5d057ed85a9ecb50afadde58c1dd",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-03.html": "782f9768403746345196001179bfde1e150e8ff251ef63ec76b6b22daa025097",
+    "render/slide-03.png": "9f7afaafbe1f42b4505cc1ca2471bcb4432514ab719f3d31f4dacdb864396e83",
+    "slides/slide-09.html": "389c785664b47fbbdabc60885d9e131bdc62d2fa70cf936112f764bf6a1be556",
+    "render/slide-09.png": "d871cae693f202a2990099e67bc9c3cf3c2d6eceb76fea7751c4ccbc0440d8d9"
+  },
+  "value_measurements": [
+    {
+      "frame": "slide-01.png",
+      "median_L": 26.6,
+      "mid": 0.317,
+      "dark": 0.152,
+      "grey_mid": 0.003,
+      "vivid": 0.91,
+      "median_C": 45.8
+    },
+    {
+      "frame": "slide-03.png",
+      "median_L": 45.8,
+      "mid": 0.743,
+      "dark": 0.002,
+      "grey_mid": 0.001,
+      "vivid": 0.923,
+      "median_C": 45.4
+    },
+    {
+      "frame": "slide-09.png",
+      "median_L": 38.7,
+      "mid": 0.659,
+      "dark": 0.023,
+      "grey_mid": 0.003,
+      "vivid": 0.903,
+      "median_C": 38.2
+    }
+  ],
+  "review": {
+    "decision": "accept",
+    "inputs": {
+      "slides/slide-01.html": "c0c9d4f55633761c36c157bd99d2709dd85517565e24b21f9db73aff449083b7",
+      "render/slide-01.png": "c2dd79987f541aa85b92f7a1b01fa6560fe0027197cb9006ddb11011c8ef8692",
+      "assets/js/deck/2026-12-04-hundredwindows-bespoke.js": "1dc65d9dbe518884861239b36f5e495875ef5d057ed85a9ecb50afadde58c1dd",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-03.html": "782f9768403746345196001179bfde1e150e8ff251ef63ec76b6b22daa025097",
+      "render/slide-03.png": "9f7afaafbe1f42b4505cc1ca2471bcb4432514ab719f3d31f4dacdb864396e83",
+      "slides/slide-09.html": "389c785664b47fbbdabc60885d9e131bdc62d2fa70cf936112f764bf6a1be556",
+      "render/slide-09.png": "d871cae693f202a2990099e67bc9c3cf3c2d6eceb76fea7751c4ccbc0440d8d9"
+    },
+    "frames": [
+      {
+        "slide": 1,
+        "role": "cover",
+        "subject": "A worm's eye view of a weathered galvanized 345 kV lattice tower. It fills most of the frame height, stands on a grouted concrete pier with a base plate and stud and nut anchors on caliche, and its conductors run right past further towers toward a low campus on the horizon.",
+        "visual_consequence": "Without the headline a reader sees a big high voltage line at dusk crossing empty country toward a cluster of low industrial buildings. That is the scale and setting of the large load story, and it opens the deck without spending the accent before the result on frames 2 and 3.",
+        "weakness": "Remaining craft notes for the panel and the record. The horizon ledge remains. Tile r2c1 (design y about 715 to 770) shows a dark rim line, then a lighter strip of rocks and grass, then a darker foreground plane, so the ground reads as a raised edge rather than falling off into haze. The upper right third is open violet sky. No glass insulator string is legible because the arms sit above the frame. No fact, numeral or legibility defect.",
+        "repair": "Blend the foreground ground plane into the rock strip with no rim.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "slides/slide-01.html": "c0c9d4f55633761c36c157bd99d2709dd85517565e24b21f9db73aff449083b7",
+          "render/slide-01.png": "c2dd79987f541aa85b92f7a1b01fa6560fe0027197cb9006ddb11011c8ef8692",
+          "assets/js/deck/2026-12-04-hundredwindows-bespoke.js": "1dc65d9dbe518884861239b36f5e495875ef5d057ed85a9ecb50afadde58c1dd",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+        }
+      },
+      {
+        "slide": 3,
+        "role": "evidence",
+        "subject": "One data hall seen nearly straight on: a 10 by 10 facade of window bays with aluminium mullions, violet glass and peach lit bays, two rooftop chiller banks, a roller door, a service door, bollards and a worker in a hard hat at the foot of the wall. The shade-side wall now carries precast columns and spandrel bands.",
+        "visual_consequence": "At 432 px it reads at once as a building with about a third of its windows lit and the rest violet glass. That is the 31 in 100 proportion with no caption needed. Counting the rendered bays row by row gives 3, 4, 2, 2, 4, 3, 3, 3, 2 and 5 lit, which is 31, and no row or column holds more than 5. The art is unchanged from the accepted read. The headline now names the base of the 31% as tested large computational loads, which the lit windows illustrate directly.",
+        "weakness": "Remaining craft and layout notes for the panel and the record. The three-line headline pushes the type block down; the dek's last line sits about 30 px above the 'c4 c5' claim ids, legible with nothing overlapping. 'through' stands alone as a one-word last line. The side wall's grid runs to the ground while the front sits on a solid plinth; its panels read lighter and pinker than a shade face would. The lit bays are flat peach panels with no recessed interior or spill. The worker is about 20 px tall at feed size. A small shadow with nothing visible to cast it sits right of the roller door. No fact, numeral or legibility defect.",
+        "repair": "Raise the headline and dek block, or tighten the headline leading, to restore the footer gap above the claim ids.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-04-hundredwindows-bespoke.js": "1dc65d9dbe518884861239b36f5e495875ef5d057ed85a9ecb50afadde58c1dd",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-03.html": "782f9768403746345196001179bfde1e150e8ff251ef63ec76b6b22daa025097",
+          "render/slide-03.png": "9f7afaafbe1f42b4505cc1ca2471bcb4432514ab719f3d31f4dacdb864396e83"
+        }
+      },
+      {
+        "slide": 9,
+        "role": "close",
+        "subject": "A low, close view of the data hall's glazed end. It fills the upper half of the frame as a 10 by 10 grid of discrete bays, peach lit among deep violet glass, with rooftop chillers. A caliche road with two cattle guards runs from the camera to a checkpoint gate and substation, a lattice tower stands at the right edge, and three date pills sit along the road.",
+        "visual_consequence": "The road reads as the wait: early December at the near cattle guard, then February 1st, 2027, then Q4 2027 at the hall. The lit windows say some loads are on at the end of it. Counting row by row gives 1, 4, 2, 3, 4, 2, 6, 2, 4 and 3 lit, which is 31, matching frame 3's encoding. Apart from the new counter seat the frame matches the previous read, and '09 / 09' now stands clear of the sky.",
+        "weakness": "Remaining craft notes for the panel and the record. The Q4 2027 and February 1st, 2027 leader strokes float detached. Each is a short white dash about 30 px clear of its pill's right edge, pointing at no object (r2c2, around x 400 to 500, y 245 and 515). The chillers are plain boxes, and two show a jagged white specular streak on their side faces (r1c1, around x 345 to 400 and 520 to 545, y 395 to 450). Spandrels and dark bays are flat colour fills, and the lit bays have no interior depth. No mesquite belt breaking the horizon is visible. No fact, numeral or legibility defect.",
+        "repair": "Attach each leader stroke to its pill edge and end it on the object it dates.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-04-hundredwindows-bespoke.js": "1dc65d9dbe518884861239b36f5e495875ef5d057ed85a9ecb50afadde58c1dd",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-09.html": "389c785664b47fbbdabc60885d9e131bdc62d2fa70cf936112f764bf6a1be556",
+          "render/slide-09.png": "d871cae693f202a2990099e67bc9c3cf3c2d6eceb76fea7751c4ccbc0440d8d9"
+        }
+      }
+    ]
+  },
+  "plan": {
+    "hardest_frame": 3,
+    "visual_argument": "A transmission line crosses open Texas country at dusk and ends at a campus of a hundred windows, and only the windows whose load stayed on through the dip stay lit. A lit window is how a reader already knows a thing is still on, so the deck shows ride-through without defining it, and every frame keeps the test honest as a test of each project's model rather than a building that went dark. No real site, company or county is drawn.",
+    "build_risk": "Frame 3 must make one data hall facade of 10 by 10 window bays read at 432 px as a building, not a spreadsheet, with 31 bays lit in dusk gold scattered by seed and 69 in violet glass that reflects the dusk and never reads near black, the counts read from window.FIG in code, a worker at the foot for scale and a raked orthographic camera.",
+    "distinct_from_recent": "Dec 3 drew a Lubbock back fence, survey flagging, a football field in cotton, a sound meter and a water cube. Dec 2 concrete levy pillars, a red loam relief, a board room. Nov 30 a skin patch. Nov 29 a flood crossing and a limestone relief. Nov 27 a violet server rack and Register pages. Nov 13 pads, cable reels, battery packs and a trench. None drew a transmission tower close up, a strip chart recorder, a facade of lit windows, a checkpoint gate or a chiller in a studio."
+  },
+  "frame_inputs": {
+    "1": {
+      "slides/slide-01.html": "c0c9d4f55633761c36c157bd99d2709dd85517565e24b21f9db73aff449083b7",
+      "render/slide-01.png": "c2dd79987f541aa85b92f7a1b01fa6560fe0027197cb9006ddb11011c8ef8692",
+      "assets/js/deck/2026-12-04-hundredwindows-bespoke.js": "1dc65d9dbe518884861239b36f5e495875ef5d057ed85a9ecb50afadde58c1dd",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+    },
+    "3": {
+      "assets/js/deck/2026-12-04-hundredwindows-bespoke.js": "1dc65d9dbe518884861239b36f5e495875ef5d057ed85a9ecb50afadde58c1dd",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-03.html": "782f9768403746345196001179bfde1e150e8ff251ef63ec76b6b22daa025097",
+      "render/slide-03.png": "9f7afaafbe1f42b4505cc1ca2471bcb4432514ab719f3d31f4dacdb864396e83"
+    },
+    "9": {
+      "assets/js/deck/2026-12-04-hundredwindows-bespoke.js": "1dc65d9dbe518884861239b36f5e495875ef5d057ed85a9ecb50afadde58c1dd",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-09.html": "389c785664b47fbbdabc60885d9e131bdc62d2fa70cf936112f764bf6a1be556",
+      "render/slide-09.png": "d871cae693f202a2990099e67bc9c3cf3c2d6eceb76fea7751c4ccbc0440d8d9"
+    }
+  },
+  "needs_review": [],
+  "shipped_inputs": {
+    "slides/slide-01.html": "c0c9d4f55633761c36c157bd99d2709dd85517565e24b21f9db73aff449083b7",
+    "slide-01.png": "c2dd79987f541aa85b92f7a1b01fa6560fe0027197cb9006ddb11011c8ef8692",
+    "slides/slide-03.html": "782f9768403746345196001179bfde1e150e8ff251ef63ec76b6b22daa025097",
+    "slide-03.png": "9f7afaafbe1f42b4505cc1ca2471bcb4432514ab719f3d31f4dacdb864396e83",
+    "slides/slide-09.html": "389c785664b47fbbdabc60885d9e131bdc62d2fa70cf936112f764bf6a1be556",
+    "slide-09.png": "d871cae693f202a2990099e67bc9c3cf3c2d6eceb76fea7751c4ccbc0440d8d9"
+  },
+  "encodings": [
+    {
+      "to": "slide-01.png",
+      "to_sha256": "c2dd79987f541aa85b92f7a1b01fa6560fe0027197cb9006ddb11011c8ef8692",
+      "from_sha256": "c2dd79987f541aa85b92f7a1b01fa6560fe0027197cb9006ddb11011c8ef8692",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-03.png",
+      "to_sha256": "9f7afaafbe1f42b4505cc1ca2471bcb4432514ab719f3d31f4dacdb864396e83",
+      "from_sha256": "9f7afaafbe1f42b4505cc1ca2471bcb4432514ab719f3d31f4dacdb864396e83",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-09.png",
+      "to_sha256": "d871cae693f202a2990099e67bc9c3cf3c2d6eceb76fea7751c4ccbc0440d8d9",
+      "from_sha256": "d871cae693f202a2990099e67bc9c3cf3c2d6eceb76fea7751c4ccbc0440d8d9",
+      "psnr_db": 999.0
+    }
+  ]
+}

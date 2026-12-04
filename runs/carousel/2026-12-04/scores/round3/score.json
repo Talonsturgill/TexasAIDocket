@@ -1,0 +1,196 @@
+{
+ "weighted_score": 6.92,
+ "judges": [
+  6.87,
+  7.07,
+  7.04
+ ],
+ "spread": 0.2,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.0,
+   "weight": 0.22,
+   "judges": [
+    7.0,
+    7.0,
+    7.5
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.0,
+   "weight": 0.12,
+   "judges": [
+    7.0,
+    7.0,
+    7.5
+   ]
+  },
+  "claim_integrity": {
+   "score": 7.5,
+   "weight": 0.2,
+   "judges": [
+    7.5,
+    8.0,
+    7.5
+   ]
+  },
+  "story_and_stakes": {
+   "score": 6.5,
+   "weight": 0.16,
+   "judges": [
+    6.5,
+    6.5,
+    6.5
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    6.5,
+    7.0,
+    7.0
+   ]
+  },
+  "voice": {
+   "score": 6.5,
+   "weight": 0.1,
+   "judges": [
+    6.5,
+    6.5,
+    6.5
+   ]
+  },
+  "variety": {
+   "score": 6.5,
+   "weight": 0.1,
+   "judges": [
+    6.5,
+    7.0,
+    6.0
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": true,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "artwork_weakest_frames": [
+  {
+   "slide": 5,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Primer frames on ochre off-palette, repeat no. 76, don't show untested.",
+     "fix": "Violet caliche, wire the fenced frames to a small recorder, leave the foreground unwired."
+    },
+    {
+     "judge": 2,
+     "problem": "No test lead reads at 432 px; reads as a construction site.",
+     "fix": "Heavy bright leads to the sister frames; unwired frame alone on its own pad."
+    },
+    {
+     "judge": 3,
+     "problem": "Bare steel frames read not yet built; foreground frame competes with the headline; ochre ground mid-grey.",
+     "fix": "A finished load building with dark windows and no test lead; crop the foreground frame."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Leaders float; bays flat; accent windows at the Q4 road imply who energizes.",
+     "fix": "Attach leaders; recessed bays; neutral work light rather than accent."
+    },
+    {
+     "judge": 2,
+     "problem": "Leaders float off their pills; plain rooftop boxes.",
+     "fix": "Attach leaders to pills and their objects."
+    },
+    {
+     "judge": 3,
+     "problem": "Callback building flat beside slide 3; pill leaders float.",
+     "fix": "Reuse slide 3's model; snap leaders to gate posts."
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Chiller floats in a flat gradient at about 40% of frame; ruler ticks and closed lock unreadable at feed size.",
+     "fix": "Camera low and in so the panel end and fan deck fill 60%; visible floor-to-wall bend; rule on the floor wide enough for 432 px."
+    },
+    {
+     "judge": 2,
+     "problem": "One pink albedo on a flat sweep; rule unreadable and unattached.",
+     "fix": "Painted steel, dark fins, contact shadow; rule from a bracket at the skid; lower camera."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Mannequin figure with a slab laptop; flat curtain field.",
+     "fix": "Over-the-shoulder silhouette crop; bound report toward the open bay."
+    },
+    {
+     "judge": 3,
+     "problem": "Primitive seated figure with malformed hands; flat field of identical curtain columns.",
+     "fix": "Remove the figure; push through the curtain gap so the tower and one lit window fill half the frame."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Top-down relief on terracotta off the spine; pill covers cartridges; three split cartridges for 'some'.",
+     "fix": "Violet ground, raked camera, pills in the margin, one straddling cartridge."
+    },
+    {
+     "judge": 2,
+     "problem": "Popped discs pile as red noise; pills label the wrong pieces.",
+     "fix": "One tilted disc beside each empty socket; move each pill onto its pieces."
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Horizon ledge; muddy ground under type; thin lattice silhouette at feed size.",
+     "fix": "Blend the foreground; lower camera so the pier sits larger."
+    },
+    {
+     "judge": 3,
+     "problem": "Headline outside the 80 px safe zone; muddy ground band under the type.",
+     "fix": "Rebreak the headline; lower the camera."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 3,
+ "rounds": 3,
+ "rounds_source": "this module's own log of cards it has scored",
+ "at_cap": true,
+ "rung": null,
+ "shortfall": "at the round cap the finished deck ships at 6.92, 1.08 under the 8.0 top rung. Name that in the email and the run record",
+ "craft_floor": "capped",
+ "craft_note": "at the round cap the craft floor stands down. The art median 7.0 is under 8.5 and the deck ships as it is. Name it in the run record"
+}

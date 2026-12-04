@@ -1,0 +1,15 @@
+{"criteria": [
+{"name": "artwork_craft", "weight": 0.22, "score": 6.8, "why": "Nine distinct pictures; 3, 9 and 2 magazine grade. Slide 7 shows a pink cabinet door with a toy-like padlock and a floating vent strip, no chiller; slide 6 a thin boom over an empty lower road and a stray object at the left edge; 8's tower reads as a radio mast; 4's terracotta leaves the violet over rose look."},
+{"name": "deck_coherence", "weight": 0.12, "score": 7.5, "why": "Spine holds: violet over rose, one type system, counter and site line, the accent with one meaning on 2, 3 and 9. Window motif works across 3, 8 and 9. Frames 4 and 5 sit outside the palette."},
+{"name": "claim_integrity", "weight": 0.20, "score": 7.0, "why": "Every figure traces. Slides 3 and 5 say '31% of tested loads' where c4 says tested LCLs, inviting 31% of 260; slide 2's 'computer model' is inferred from c12's dynamic models; c5's chart pairing is medium confidence."},
+{"name": "story_and_stakes", "weight": 0.16, "score": 6.5, "why": "What, who and next are clear; why a load dropping off matters is never said; no place; QSA, Batch Zero, LCL unexplained on the slides; no action open to the reader."},
+{"name": "sequence_and_momentum", "weight": 0.10, "score": 7.0, "why": "Flat cover; hook held to 3; turns at 3 and 6; the road timeline lands the close; 7 is an aside."},
+{"name": "voice", "weight": 0.10, "score": 6.5, "why": "Clean house style but institutional, ERCOT's language paraphrased; no Texas place or person."},
+{"name": "variety", "weight": 0.10, "score": 7.0, "why": "Fresh palette and concept, but the third data center or compute story in six decks; dusk gold repeats; counting out of 100 is familiar."}],
+"weighted_score": 6.886, "hard_fails": [], "ship": false,
+"one_sentence_fix": "Put the 31% result on the cover, and add one sourced sentence on what happens to the grid when a large load drops off in a voltage dip.",
+"artwork_weakest_frames": [
+{"slide": 7, "problem": "No chiller, fan deck or coils; a flat pink door with a toy-like padlock and a loose vent strip.", "fix": "Rebuild as the air-cooled chiller seen low from its control-panel end, fan deck and V coils filling the upper half, the open padlock on the panel hasp in the lower third."},
+{"slide": 6, "problem": "Thin boom mid-frame, empty lower 45 percent road, a grey object at the left edge at about y 620.", "fix": "Camera to about 0.5 m and in, cabinet and beacon filling the left third, boom across the lower middle band; remove the left-edge object."},
+{"slide": 4, "problem": "Terracotta gravel breaks the spine, a straight-down shot flattens heights, the middle throat confuses the two-channel reading.", "fix": "Rake about 35 degrees, re-tint the bed to rose and caliche, remove the throat."},
+{"slide": 5, "problem": "Near frame cropped and reads as scaffolding, leads invisible at feed size, ochre ground.", "fix": "Visible leads to the cabinet, pull back so the primed frame stands whole outside the fence, cool the ground toward violet."}]}

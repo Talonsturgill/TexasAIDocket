@@ -1,0 +1,216 @@
+<!doctype html>
+<!-- 2026-12-04, frame 4 of 9, WHY THEY FAILED (c6 c7 c8). BESPOKE, LOOK V2 watch. A TXBENCH material relief in plan under
+     the chassis key: a violet anodised socket block bedded in caliche gravel, holding two separate trays of 100 sockets,
+     ten by ten, one tray per scale, a raised land between them so they never read as one sum. In the upper tray the
+     first load_loss_pct cartridges, rust anodised, are knocked out of their sockets, lifted clear and tilted, each throwing
+     its own shadow. In the lower tray the first slow_recovery_pct, dusty blue, sit part way down their sockets in a gentle
+     ramp, each a little higher than the last. The rest sit home in pale aluminium. A bevelled throat cut through the land
+     between the trays holds three two tone cartridges (some loads may have failed for more than one reason). Every count is
+     read from window.FIG and counted back from the drawn buffer. No accent on this frame. The type stands in a column on
+     the gravel to the left of the block. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+  .lab.plain.gauge { font-size:26px; line-height:1.1; padding:9px 18px 10px; border-radius:24px; background:rgba(26,20,66,0.9); box-shadow:0 6px 18px rgba(26,20,66,0.45); }
+</style>
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:330px; width:388px; text-align:left">Most deficiencies came from load loss</h1>
+<p class="dek" id="dek" data-follow="34" style="left:82px; width:372px; font-size:24px; line-height:1.38">ERCOT puts 68% of deficiencies on full or partial load loss. It puts 24% on slow recovery, and some loads may have failed for more than one reason.</p>
+<div class="lab plain gauge" id="labA">68% load loss</div>
+<div class="lab plain gauge" id="labB">24% slow recovery</div>
+<script>window.FIG = {"load_loss_pct": 68, "slow_recovery_pct": 24};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txbench.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-04-hundredwindows-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script>
+window.renderReady = (async () => {
+  const FIG = window.FIG;
+  /* HONEST. Each share is drawn as a count on its OWN scale of 100: a tray of 100 sockets, ten by ten, one tray per share.
+   * The number of knocked out (rust) and part seated (blue) cartridges is read from FIG, and after the height buffer is built
+   * the distinct cartridges that actually show in each colour are counted back and checked against FIG. The two trays are
+   * never summed. The labels are DOM pills and must carry the same figures. The block, the bed, the throat and its three
+   * two tone cartridges are drawn to illustrate and encode no figure. */
+  if (Object.keys(FIG).sort().join(",") !== "load_loss_pct,slow_recovery_pct") throw new Error("frame 4 FIG must carry exactly the two shares");
+  ["load_loss_pct", "slow_recovery_pct"].forEach((k) => { if (!Number.isInteger(FIG[k]) || FIG[k] <= 0 || FIG[k] >= 100) throw new Error(k + " out of range"); });
+  if (!(FIG.load_loss_pct > FIG.slow_recovery_pct)) throw new Error("the headline says load loss is the larger share");
+  const labA = document.getElementById("labA"), labB = document.getElementById("labB");
+  if (labA.textContent.replace(/\s+/g, " ").trim() !== FIG.load_loss_pct + "% load loss") throw new Error("labA disagrees with FIG: " + labA.textContent);
+  if (labB.textContent.replace(/\s+/g, " ").trim() !== FIG.slow_recovery_pct + "% slow recovery") throw new Error("labB disagrees with FIG: " + labB.textContent);
+
+  const cx = await CH.bootFlat({ kicker: "Why loads failed", counter: "04 / 09", src: "c6 c7 c8", fit: { min: 56, max: 74, maxLines: 4 } });
+  cx.scale(2, 2);
+
+  /* ---- THE SOCKET BLOCK, in its own local frame (u across, v down, css px), set down in the bed turned TH clockwise ---- */
+  const TH = 2 * Math.PI / 180, CO = Math.cos(TH), SI = Math.sin(TH);
+  const BCX = 748, BCY = 680, BHW = 246, BHH = 508;
+  const toL = (X, Y) => { const dx = X - BCX, dy = Y - BCY; return [CO * dx + SI * dy, -SI * dx + CO * dy]; };
+  const toS = (u, v) => [BCX + u * CO - v * SI, BCY + u * SI + v * CO];
+  const PITCH = 44, NCOL = 10, NROW = 10, TW = PITCH * NCOL;
+  const TRAYS = [{ v0: -BHH + 24, n: FIG.load_loss_pct, mode: "out" }, { v0: BHH - 24 - TW, n: FIG.slow_recovery_pct, mode: "ramp" }];
+  if (NCOL * NROW !== 100) throw new Error("each tray must be a scale of 100");
+  const U0 = -TW / 2;
+  const cellC = (t, k) => [U0 + (k % NCOL + 0.5) * PITCH, TRAYS[t].v0 + (Math.floor(k / NCOL) + 0.5) * PITCH];
+  const H_TOP = 26, SOCK_R = 19.5, SOCK_FLOOR = 9, CART_R = 16.5, SEAT_TOP = 27.5;
+
+  /* ---- the type, the pills ---- */
+  const hook = document.getElementById("hook"), dek = document.getElementById("dek");
+  const hookR0 = hook.getBoundingClientRect();
+  const colH = (dek.getBoundingClientRect().bottom - hookR0.top);
+  hook.style.top = Math.round(BCY + 10 - colH / 2) + "px"; CH.follow();
+  const hookR = hook.getBoundingClientRect(), dekR = dek.getBoundingClientRect();
+  [[hookR.right, hookR.top], [hookR.right, hookR.bottom], [dekR.right, dekR.top], [dekR.right, dekR.bottom]].forEach(([x, y]) => {
+    if (toL(x, y)[0] > -BHW - 22) throw new Error("the type column runs onto the block at " + x + "," + y); });
+  if (hookR.top < 150 || dekR.bottom > 1190) throw new Error("the type column leaves its band");
+  /* each pill rides the last row of its own tray, right aligned, over cartridges that sit home; never over a failed one */
+  const pill = (el, t) => { const r = el.getBoundingClientRect(), uR = -U0 - 6, vc = TRAYS[t].v0 + (NROW - 0.5) * PITCH;
+    const c = toS(uR - r.width / 2, vc); el.style.left = Math.round(c[0] - r.width / 2) + "px"; el.style.top = Math.round(c[1] - r.height / 2) + "px";
+    el.style.transform = "rotate(" + (TH * 180 / Math.PI) + "deg)";
+    for (let k = 0; k < TRAYS[t].n; k++) { const [cu, cv] = cellC(t, k); if (cu + CART_R > uR - r.width && cv + CART_R > vc - r.height / 2 && cv - CART_R < vc + r.height / 2) throw new Error("pill " + el.id + " covers a failed cartridge"); }
+    return r; };
+  pill(labA, 0); pill(labB, 1);
+
+  /* ---- noise ---- */
+  const hash = (i, j) => { let h = Math.imul(i, 374761393) + Math.imul(j, 668265263) + CH.SEED * 7; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const vn = (x, y) => { const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+    const a = hash(i, j), b = hash(i + 1, j), c = hash(i, j + 1), d = hash(i + 1, j + 1); return (a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v) * 2 - 1; };
+  const F = (x, y, n) => { let s = 0, a = 1, t = 0; for (let k = 0; k < (n || 2); k++) { s += a * vn(x * (1 << k) + 17 * k, y * (1 << k) - 9 * k); t += a; a *= 0.5; } return s / t; };
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const smooth = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+  const sdBox = (u, v, hw, hh, r) => { const qx = Math.abs(u) - (hw - r), qy = Math.abs(v) - (hh - r); return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r; };
+  const sdRect = (u, v, u0, u1, v0, v1, r) => sdBox(u - (u0 + u1) / 2, v - (v0 + v1) / 2, (u1 - u0) / 2, (v1 - v0) / 2, r);
+  const shoulder = (di, lo, h, r) => di >= r ? h : di <= 0 ? lo : lo + (h - lo) * Math.sqrt(Math.max(0, 1 - ((r - di) / r) ** 2));
+
+  /* ---- materials ---- */
+  const BED = 1, BLK = 2, MILL = 3, SLA = 5, SLB = 6, SEAT = 11, PEB = 12, CAP = 13, TRAYF = 14;
+
+  /* THE CARTRIDGES. pose(t, k) -> [colour, centre offset du dv, top height, tilt along du dv]. A knocked out one is lifted
+   * clear of the block top and thrown off centre, tilted; a few lean half out against their socket rim. A slow one sits down
+   * its socket, each a little higher than the one before. The rest sit home. */
+  const pose = (t, k) => {
+    if (t === 0 && k < TRAYS[0].n) {
+      const a = 2 * Math.PI * hash(k, 11), lean = hash(k, 12) < 0.25;
+      const d = lean ? 6 + 3 * hash(k, 13) : 9 + 9 * hash(k, 13);
+      const top = lean ? 24 + 4 * hash(k, 14) : 34 + 12 * hash(k, 14), tilt = lean ? 0.42 : 0.12 + 0.2 * hash(k, 15);
+      return [SLA, d * Math.cos(a), d * Math.sin(a), top, tilt * Math.cos(a + 0.4), tilt * Math.sin(a + 0.4)];
+    }
+    if (t === 1 && k < TRAYS[1].n) { const r = (k + 1) / (TRAYS[1].n + 1); return [SLB, 0, 0, SOCK_FLOOR + 3 + (SEAT_TOP - 3 - SOCK_FLOOR - 3) * r, 0, 0]; }
+    return [SEAT, 0, 0, SEAT_TOP, 0, 0];
+  };
+  /* the throat through the land between the trays, at mid height, with three two tone cartridges lying in it */
+  const LAND0 = TRAYS[0].v0 + TW, LAND1 = TRAYS[1].v0, THW = 118, BEV = 12, THF = 10;
+  const BRIDGE = [-74, 0, 74];
+
+  const GW = 2160, GH = 2700, HB = new Float32Array(GW * GH), MT = new Uint8Array(GW * GH);
+  const seen = [new Set(), new Set()];
+  for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+    const q = j * GW + i, X = (i + 0.5) / 2, Y = (j + 0.5) / 2;
+    let h, m, hk = -1, ht = -1;
+    const [u, v] = toL(X, Y);
+    const sd = sdBox(u, v, BHW, BHH, 14);
+    if (sd > 0) {
+      /* THE CALICHE BED: packed caliche and pebbles, pushed up in a low berm where the block sank in */
+      h = 1.6 * F(X / 90, Y / 90, 3) + 0.35 * F(X / 6, Y / 6, 2) + 3.2 * Math.exp(-sd / 7) * (0.8 + 0.2 * vn(X / 5, Y / 5)); m = BED;
+      const cs = 7, ci = Math.floor(X / cs), cj = Math.floor(Y / cs);
+      for (let a = -1; a <= 1; a++) for (let b2 = -1; b2 <= 1; b2++) { const ii = ci + a, jj = cj + b2, r0 = hash(ii, jj + 77);
+        if (r0 > 0.18 + 0.16 * (0.5 + 0.5 * F(ii / 9, jj / 9, 2))) continue; const px = (ii + 0.2 + 0.6 * hash(jj, ii + 5)) * cs, py = (jj + 0.2 + 0.6 * hash(ii + 9, jj)) * cs, rr = 1.3 + 2.0 * hash(ii * 3, jj * 7) + (hash(jj * 5, ii) < 0.06 ? 2.2 : 0);
+        const dq = ((X - px) ** 2 + (Y - py) ** 2) / (rr * rr); if (dq < 1) { const ph = h * 0.6 + 2.4 * rr / 3.8 * Math.sqrt(1 - dq); if (ph > h) { h = ph; m = PEB; } } }
+    } else {
+      h = shoulder(-sd, 0.3, H_TOP, 6) + 0.06 * F(u / 3, v / 3, 2);
+      m = BLK;
+      /* the throat */
+      if (v > LAND0 - 2 && v < LAND1 + 2 && Math.abs(u) < THW + BEV) {
+        const e = THW + BEV - Math.abs(u), tz = clamp(e / BEV, 0, 1), ev = Math.min(v - LAND0, LAND1 - v);
+        h = Math.min(h, H_TOP + (THF - H_TOP) * tz * smooth(-2, 6, ev)); if (tz > 0.2 && ev > 0) m = MILL;
+        for (const bu of BRIDGE) { const r = Math.hypot(u - bu, v - (LAND0 + LAND1) / 2); if (r < CART_R) { const bh = shoulder(CART_R - r, THF, THF + 11 + 0.08 * (u - bu), 3); if (bh > h) { h = bh; m = (v < (LAND0 + LAND1) / 2) ? SLA : SLB; if (r < 7 && r > 5.6) h -= 0.8; } } }
+      }
+      /* the trays: a shallow pocket for each, the sockets drilled through it, the cartridges */
+      for (let t = 0; t < 2; t++) {
+        const T = TRAYS[t];
+        if (v < T.v0 - 60 || v > T.v0 + TW + 60) continue;
+        const sT = sdRect(u, v, U0 - 8, -U0 + 8, T.v0 - 8, T.v0 + TW + 8, 10);
+        if (sT < 0) { h = Math.min(h, shoulder(-sT, H_TOP, H_TOP - 3, 2)); if (-sT > 1.5) m = TRAYF; }
+        const ci = Math.floor((u - U0) / PITCH), cj = Math.floor((v - T.v0) / PITCH);
+        /* the socket this pixel is in */
+        if (ci >= 0 && ci < NCOL && cj >= 0 && cj < NROW) {
+          const [cu, cv] = cellC(t, cj * NCOL + ci), r = Math.hypot(u - cu, v - cv);
+          if (r < SOCK_R + 1.5) { h = shoulder(SOCK_R + 1.5 - r, H_TOP - 3, SOCK_FLOOR, 2.2); m = MILL; }
+        }
+        /* cartridges from this cell and its neighbours, since a knocked out one may lie across the next socket */
+        for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
+          const ii = ci + di, jj = cj + dj; if (ii < 0 || ii >= NCOL || jj < 0 || jj >= NROW) continue;
+          const k = jj * NCOL + ii, [cu, cv] = cellC(t, k), [col, du, dv, top, tu, tv] = pose(t, k);
+          const pu = u - cu - du, pv = v - cv - dv, r = Math.hypot(pu, pv);
+          if (r >= CART_R) continue;
+          const lo = col === SLA ? top - 10 : SOCK_FLOOR;
+          let ch = shoulder(CART_R - r, lo, top + tu * pu + tv * pv, 3.2);
+          /* a turned cap ring and a centre bore on every cartridge's face */
+          let cm = col;
+          if (r > 7.5 && r < 9) ch -= 0.6;
+          if (r < 4) { ch -= 1.2 * (1 - (r / 4) ** 2); cm = CAP; }
+          if (ch > h) { h = ch; m = cm; hk = col === SEAT ? -1 : k; ht = t; }
+        }
+      }
+    }
+    HB[q] = h; MT[q] = m;
+    if (hk >= 0 && (m === SLA || m === SLB || m === CAP)) seen[ht].add(hk);
+  }
+
+  /* COUNTED BACK: the distinct failed cartridges that actually show in the drawn buffer, tray by tray */
+  const want = [FIG.load_loss_pct, FIG.slow_recovery_pct];
+  [0, 1].forEach((t) => { const S = seen[t], mx = Math.max(...S);
+    if (S.size !== want[t] || mx !== want[t] - 1) throw new Error("tray " + t + " shows " + S.size + " failed cartridges, not " + want[t]); });
+  { const [X, Y] = toS(-BHW + 10, (LAND0 + LAND1) / 2); if (MT[Math.floor(Y * 2) * GW + Math.floor(X * 2)] !== BLK) throw new Error("the land between the trays is missing"); }
+  console.log("FRAME04 tray A " + seen[0].size + " knocked out of 100, tray B " + seen[1].size + " part seated of 100");
+
+  const idx = (X, Y) => clamp(Math.floor(Y * 2), 0, GH - 1) * GW + clamp(Math.floor(X * 2), 0, GW - 1);
+  const L = TXLOOK.lin;
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const sc = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+  const BD1 = L('#e7976c'), BD2 = L('#d47c5c'), PB1 = L('#f0c29a'), PB2 = L('#cf7a5e');
+  const BK1 = L('#5846c4'), BK2 = L('#4a39ae'), TF = L('#3e2f9c'), MI1 = L('#221d55'), MI2 = L('#2c2668');
+  const RU1 = L('#bf4529'), RU2 = L('#dc6238'), BL1 = L('#6288c8'), BL2 = L('#86a8de'), SE1 = L('#ece9f2'), SE2 = L('#d3d5e2'), CP = L('#2a2448');
+  const albedo = (X, Y, m) => {
+    if (m === BED) return sc(mix(BD1, BD2, 0.5 + 0.5 * F(X / 70, Y / 80, 3)), 0.92 + 0.08 * vn(X / 1.5, Y / 1.5));
+    if (m === PEB) return sc(mix(PB1, PB2, hash(Math.floor(X / 7), Math.floor(Y / 7) + 3)), 0.95 + 0.05 * vn(X, Y));
+    if (m === BLK) return sc(mix(BK1, BK2, 0.5 + 0.5 * F(X / 60, Y / 60, 2)), 0.96 + 0.04 * vn(X * 1.5, Y * 1.5));
+    if (m === TRAYF) return sc(TF, 0.96 + 0.04 * vn(X * 1.5, Y * 1.5));
+    if (m === MILL) return sc(mix(MI1, MI2, 0.5 + 0.5 * F(X / 30, Y / 60, 2)), 0.97 + 0.03 * vn(X * 2, Y * 2));
+    if (m === SLA) return sc(mix(RU1, RU2, 0.5 + 0.5 * vn(X / 9, Y / 9)), 0.95 + 0.05 * vn(X * 3, Y * 3));
+    if (m === SLB) return sc(mix(BL1, BL2, 0.5 + 0.5 * vn(X / 9, Y / 9)), 0.95 + 0.05 * vn(X * 3, Y * 3));
+    if (m === SEAT) return sc(mix(SE1, SE2, 0.5 + 0.5 * vn(X / 9, Y / 9)), 0.97 + 0.03 * vn(X * 3, Y * 3));
+    if (m === CAP) return CP;
+    return BD1;
+  };
+  const TCX = (hookR.left + dekR.right) / 2, TCY = (hookR.top + dekR.bottom) / 2;
+
+  TXLOOK.sky2d(cx, { tone: CH.TONE });
+  const RL = TXLOOK.reliefLight();
+  const cut = TXBENCH.relief(cx, { ...RL, x: 0, y: 0, w: 1080, h: 1350, scale: 2,
+    height: (X, Y) => HB[idx(X, Y)], material: (X, Y) => MT[idx(X, Y)], albedo,
+    spec: { [BED]: [0.05, 6], [PEB]: [0.15, 12], [BLK]: [0.9, 30], [TRAYF]: [0.6, 24], [MILL]: [0.5, 22], [SLA]: [1.9, 40], [SLB]: [1.9, 40], [SEAT]: [1.7, 44], [CAP]: [0.4, 20] },
+    /* the key rakes across the block and the bed beside it; the bed under the type lies in the block's long evening shade */
+    keyMask: (X, Y) => (0.55 + 0.45 * smooth(1.2, 0.3, Math.hypot((X - 780) / 560, (Y - 660) / 700))) * (1 - 0.3 * smooth(1.0, 0.2, Math.hypot((X - TCX) / 520, (Y - TCY) / 600) + 0.05 * F(X / 160, Y / 160, 2))),
+    ambient: 0.48, diffuse: 1.1, ao: 0.8, aoRadius: 8, shadow: 0.85, softness: 3, castLength: 130, dither: true, visBlur: 1, visSharp: [SLA, SLB, SEAT, CAP] });
+  if (!cut || cut.w !== 2160) throw new Error("the relief did not cover the frame");
+
+  CH.seat(cx, { a: 0.42, fade: 190 });
+  CH.seat(cx, { sel: ".kick", a: 0.12, fade: 60 });
+  CH.seat(cx, { sel: ".count", a: 0.12, fade: 60 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.42, height: 190 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

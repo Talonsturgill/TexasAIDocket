@@ -1,0 +1,72 @@
+{
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.5,
+   "why": "Slide 3 best (31 of 100 lit counted); slide 4 measured relief legible; slide 1 bold; 2 and 6 finished lit objects. Slides 5, 8 and 9 hold it down: 8's primitive figure with malformed hands over flat curtain columns; 5's bare frames read unbuilt not untested; 9 flat next to 3 with floating leaders."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.5,
+   "why": "One grade, one type system, accent windows 3 and 9, towers recur 1, 8, 9. Slide 4 terracotta leaves the violet world; slide 6's warm booth glow blurs the accent."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.5,
+   "why": "Every numeral traces to c2, c4 to c7, c13 to c15, c19. Slide 6 and caption drop c12's NOG 2.15 scope; slide 8's February 1st sits beside c11 and c17's 'by January 2027' without noting it."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 6.5,
+   "why": "What, who, deadline and consequence clear. QSA never expanded; no stake for anyone outside the queue; 'large computational loads' never tied to data centers; no place or reader action."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Real turn at 3; cover holds back the hook with a process fact; slide 5 caveat breaks the run."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 6.5,
+   "why": "Clean and on house rules but a careful paraphrase of ERCOT; 'large computational loads' four times; tentative hedged twice."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 6.0,
+   "why": "Second Batch Zero deck in 21 days (no. 76); dusk gold again as on 88 and 89; cover opens on a count. Windows tally and peg relief fresh."
+  }
+ ],
+ "weighted_score": 7.04,
+ "hard_fails": [],
+ "ship": true,
+ "one_sentence_fix": "Put the 31% result on the cover, state from a fetched ERCOT source why a load dropping off in a dip matters, and spell out QSA.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 8,
+   "problem": "Primitive seated figure with malformed hands; flat field of identical curtain columns.",
+   "fix": "Remove the figure; push through the curtain gap so the tower and one lit window fill half the frame."
+  },
+  {
+   "slide": 5,
+   "problem": "Bare steel frames read not yet built; foreground frame competes with the headline; ochre ground mid-grey.",
+   "fix": "A finished load building with dark windows and no test lead; crop the foreground frame."
+  },
+  {
+   "slide": 9,
+   "problem": "Callback building flat beside slide 3; pill leaders float.",
+   "fix": "Reuse slide 3's model; snap leaders to gate posts."
+  },
+  {
+   "slide": 1,
+   "problem": "Headline outside the 80 px safe zone; muddy ground band under the type.",
+   "fix": "Rebreak the headline; lower the camera."
+  }
+ ]
+}

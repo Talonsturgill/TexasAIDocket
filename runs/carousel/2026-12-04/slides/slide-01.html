@@ -1,0 +1,224 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-04, frame 1 of 9, THE LINE (the cover), rebuild. A true worm's eye: the lens sits 0.5 m off rutted
+     caliche a few metres from one footing of a 345 kV lattice tower, whose galvanised leg, pier and bolts hold the left edge
+     while the lattice rises out of frame against a low coral sun. The line runs tower after tower to the horizon, and along
+     both sides of it a crowd of separate low load sites, too many to count, waits on the one line at dusk. No accent on any
+     of them: which rode through is frame 2's. The type sits low on the darkened ground. No legible text, logo, numeral, real
+     site or company. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:900px; width:940px; text-align:left">ERCOT tested about 260 large load projects</h1>
+<p class="dek" data-follow="18" style="left:74px; width:820px; font-size:27px; line-height:1.36; text-align:left">Each was tested for whether it rides through a voltage disturbance. ERCOT took the results to its Large Load Working Group in November.</p>
+
+<script>window.FIG = {"projects_tested_approx": 260};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-04-hundredwindows-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* LOCAL FRAME: the camera stands at the origin, 0.5 m up, and looks down local -z (screen right is +x). The sky's glow sits
+ * on the deck's declared light, so the frame turns its camera rather than the sun: SUN_LEFT puts the low coral sun just
+ * left of the frame's axis, behind the hero tower's body, so its lattice and glass strings stand against the glow and its
+ * shadow runs back across the caliche toward the camera. */
+const SUN_LEFT = 28, FOV = 100, YAW_DEG = 4, PITCH_DEG = 14;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "ERCOT Batch Zero", counter: "01 / 09", src: "c1 c2", fit: { min: 64, max: 84, maxLines: 3 } });
+
+  /* ---- HONEST: the one figure is in the headline, read here and checked against the copy, and the crowd of load sites
+   * below is built from the same FIG value and checked against it after it is built. ---- */
+  const FIG = window.FIG;
+  const N_TESTED = FIG.projects_tested_approx;
+  if (!(Number.isInteger(N_TESTED) && N_TESTED > 0)) throw new Error('projects_tested_approx is not a count: ' + N_TESTED);
+  const hookNums = (document.getElementById('hook').textContent.match(/[0-9]+/g) || []).map(Number);
+  if (hookNums.length !== 1 || hookNums[0] !== N_TESTED) throw new Error('the headline numeral ' + hookNums + ' disagrees with FIG.projects_tested_approx ' + N_TESTED);
+  if (/[0-9]/.test(document.querySelector('.dek').textContent)) throw new Error('the dek prints a numeral this frame does not compute');
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 9000, fog: 0.0008 });
+  const f = CH.bearing(TXT, -SUN_LEFT), YAW = Math.atan2(f[0], f[1]) + Math.PI, cy = Math.cos(YAW), sy = Math.sin(YAW);
+  const wp = (x, y, z) => [x * cy + z * sy, y, -x * sy + z * cy];
+  const place = (obj, x, z, ry, y) => { const p = wp(x, y || 0, z); obj.position.set(p[0], p[1], p[2]); obj.rotation.y = (ry || 0) + YAW; obj.updateMatrix(); obj.updateMatrixWorld(true); return obj; };
+  const rng = CH.rng(CH.SEED + 101);
+
+  /* the kit's number plate is legible text in waiting: it comes off every tower */
+  const unplate = (t) => { const off = []; t.traverse((m) => { if (m.isMesh && m.material && m.material.color && [0xb42a22, 0xe8e4d8].includes(m.material.color.getHex())) off.push(m); }); off.forEach((m) => m.parent.remove(m)); return off.length; };
+
+  /* ---- THE LINE. The hero tower's nearest footing stands a few metres ahead-left of the lens; the line runs from it out to
+   * the horizon right of centre, tower after tower ---- */
+  const fd0 = [0.5, -0.866], fl = Math.hypot(fd0[0], fd0[1]), fd = [fd0[0] / fl, fd0[1] / fl];
+  const ryOf = (d) => Math.atan2(d[0], d[1]);
+  const RY = ryOf(fd), BASE = 4.6;                  /* the kit's 345 kV base half width, power.js TOWER[345].base */
+  const HERO = [-3.6, -10.3];                      /* the hero's centre, local metres: its far arm hangs its glass in the upper left */
+  const corners = [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) => { const x = a * BASE, z = b * BASE;
+    return [HERO[0] + x * Math.cos(RY) + z * Math.sin(RY), HERO[1] - x * Math.sin(RY) + z * Math.cos(RY)]; });
+  const LEG = corners.reduce((m, c) => (Math.hypot(c[0], c[1]) < Math.hypot(m[0], m[1]) ? c : m));
+  const legD = Math.hypot(LEG[0], LEG[1]);
+  if (legD < 2.5 || legD > 5) throw new Error('the near footing stands ' + legD.toFixed(2) + ' m from the lens, the frame wants about 3 to 4');
+  const towerAt = (x, z, ry, hero) => { const t = K.make('transmission_tower', { seed: 7, voltage: 345, insulator: 'glass', leads: 0 });
+    if (unplate(t) < 1 && hero) throw new Error('number plate not found to remove');
+    place(t, x, z, ry); TXT.add(R, t); return t; };
+  const hero = towerAt(HERO[0], HERO[1], RY, true); TXT.contact(R, hero, { opacity: 0.9 });
+  /* the hero's own steel gets its own weathered galvanising, cloned so the far towers keep theirs: low metalness and a
+   * rough spangle, so the sun-side face of each horizontal strut reads as dull steel rather than a white bar */
+  { const cache = new Map();
+    hero.traverse((m) => { if (!m.isMesh || !m.material || !(m.material.metalness > 0.3) || /insglass/.test(m.material.name || '')) return;
+      if (!cache.has(m.material)) { const c = m.material.clone(); c.name = 'galv-steel-weathered'; c.color.setHex(0x7a7f8a); c.metalness = 0.3; c.roughness = 0.78; c.envMapIntensity = 0.45; c.userData.txSurface = 'cast-metal'; cache.set(m.material, c); }
+      m.material = cache.get(m.material); }); }
+  const A0 = hero.userData.attach, S0 = hero.userData.shield;
+  if (!A0 || A0.length !== 6 || !S0 || S0.length !== 2) throw new Error('tower attach points are not 6 phases and 2 shields');
+  /* the near footing, built for the close crop: a galvanised base plate on the pier where the leg lands, four anchor bolts
+   * with their nuts, and a weathered grout skirt */
+  {
+    const galv = new THREE.MeshStandardMaterial({ name: 'galv-steel-base-plate', color: 0xa8acb6, metalness: 0.8, roughness: 0.55 });
+    const grout = new THREE.MeshStandardMaterial({ name: 'conc-grout-weathered', color: 0x9c8f8c, roughness: 0.95 });
+    const PY = 0.55, g = new THREE.Group();
+    const plate = TXT.roundedBox(0.62, 0.04, 0.62, 0.01, galv); plate.position.y = PY + 0.02; g.add(plate);
+    const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.7, 0.1, 32), grout); skirt.position.y = 0.03; g.add(skirt);
+    [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([a, b]) => { const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.07, 12), galv); bolt.position.set(a * 0.23, PY + 0.055, b * 0.23); g.add(bolt);
+      const nut = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.035, 6), galv); nut.position.set(a * 0.23, PY + 0.06, b * 0.23); g.add(nut); });
+    place(g, LEG[0], LEG[1], RY); TXT.add(R, g);
+  }
+  const SPAN = 340, NT = 11, chain = [hero];
+  /* the next tower stands close, a short span, so its glass disc strings read against the coral sky */
+  const posD = (k) => (k === 0 ? 0 : 150 + SPAN * (k - 1));
+  for (let k = 1; k < NT; k++) { const t = towerAt(HERO[0] + fd[0] * posD(k), HERO[1] + fd[1] * posD(k), RY); if (k < 3) TXT.contact(R, t, { opacity: 0.6 }); chain.push(t); }
+  const back = towerAt(HERO[0] - fd[0] * SPAN, HERO[1] - fd[1] * SPAN, RY);
+  /* galvanising weathers to a dull grey: the kit's fresh finish glinted white along every horizontal member at this sun */
+  const seen = new Set();
+  chain.concat([back]).forEach((t) => t.traverse((m) => { if (!m.isMesh || !m.material || seen.has(m.material)) return; const mt = m.material; seen.add(mt);
+    if (/insglass/.test(mt.name || '')) { mt.color.setHex(0x6fa496); mt.roughness = 0.06; mt.transmission = 0.35; mt.thickness = 0.02; mt.envMapIntensity = 1.6; mt.userData.txSurface = 'glass'; }
+    else if (mt.metalness > 0.5) { mt.color.multiplyScalar(0.72); mt.metalness = 0.45; mt.roughness = Math.max(mt.roughness, 0.66); mt.envMapIntensity = 0.55; } }));
+
+  const condM = new THREE.MeshStandardMaterial({ name: 'alu-conductor', color: 0xc8ccd6, metalness: 0.9, roughness: 0.34 });
+  const shieldM = new THREE.MeshStandardMaterial({ name: 'galv-steel-shield-wire', color: 0x9aa0ac, metalness: 0.85, roughness: 0.45 });
+  const wpt = (t, p, dx, dy) => new THREE.Vector3(p.x + (dx || 0), p.y + (dy || 0), p.z).applyMatrix4(t.matrixWorld);
+  const hang = (a, b, sagK, r, mat) => { const L = a.distanceTo(b), sag = L * sagK, n = Math.max(30, Math.round(L / 6)), pts = [];
+    for (let i = 0; i <= n; i++) { const t = i / n, p = a.clone().lerp(b, t); p.y -= sag * 4 * t * (1 - t); pts.push([p.x, p.y, p.z]); }
+    const tb = TXT.tube(pts, r, mat, { segments: n * 2, tension: 0 }); tb.castShadow = true; tb.userData.txBevel = false; R.scene.add(tb); return tb; };
+  const string = (ta, tb, sagK, r) => {
+    ta.userData.attach.forEach((pa, k) => { const pb = tb.userData.attach[k];
+      const n = pa.n || 1, s = pa.spacing || 0.45;
+      for (let j = 0; j < n; j++) { const dx = n > 1 ? (j - (n - 1) / 2) * s : 0; hang(wpt(ta, pa, dx), wpt(tb, pb, dx), sagK, r, condM); } });
+    ta.userData.shield.forEach((pa, k) => hang(wpt(ta, pa), wpt(tb, tb.userData.shield[k]), sagK * 0.85, r * 0.7, shieldM));
+  };
+  string(back, hero, 0.03, 0.03);
+  for (let k = 0; k < NT - 1; k++) string(chain[k], chain[k + 1], 0.032, 0.04 + 0.03 * k);
+
+  /* ---- THE CROWD: FIG.projects_tested_approx separate load sites, read from FIG and checked, strung along both sides of
+   * the line out to the horizon. ERCOT's figure is approximate and the headline says "about"; the crowd carries the same
+   * approximation and claims nothing more. The near sites are the kit's data_center, each on its own pad inside its own
+   * fence with rooftop coolers and a genset yard, fed by a short tap from the nearest tower to a steel H frame at its gate.
+   * The far sites, a few pixels each, are the same parts at a lower detail: pad, hall, roof coolers, instanced. No accent
+   * on any of them: which rode through is frame 2's to say. Drawn to illustrate. ---- */
+  const NEAR_M = 700, tint = [0xd6cfe0, 0xc9c2d8, 0xe0d8e6, 0xbfb8d0, 0xd2cad6];
+  const plan = [];
+  for (let k = 0; k < N_TESTED; k++) {
+    const t = (k + rng() * 0.6) / N_TESTED, d = 300 + Math.pow(t, 1.35) * (SPAN * (NT - 1) + 300);
+    const side = k % 2 ? 1 : -1, off = side * (170 + rng() * (160 + d * 0.22));
+    plan.push({ d, side, off, x: HERO[0] + fd[0] * d - fd[1] * off, z: HERO[1] + fd[1] * d + fd[0] * off, L: 60 + rng() * 70, D: 30 + rng() * 20, H: 11 + rng() * 7, c: tint[k % tint.length], k });
+  }
+  let nNear = 0;
+  const far = plan.filter((q) => Math.hypot(q.x, q.z) > NEAR_M);
+  plan.filter((q) => Math.hypot(q.x, q.z) <= NEAR_M).forEach((q) => {
+    const dc = K.make('data_center', { length: Math.max(100, Math.round(q.L + 40)), depth: Math.round(q.D + 10), height: Math.round(q.H), gensets: 2, fence: true, site: true, color: q.c, seed: 40 + q.k });
+    place(dc, q.x, q.z, RY + (q.side > 0 ? -Math.PI / 2 : Math.PI / 2)); TXT.add(R, dc); TXT.contact(R, dc, { opacity: 0.5 }); nNear++;
+    const ti = Math.min(NT - 1, Math.max(1, Math.round((q.d - 150) / SPAN) + 1)), tw = chain[ti];   /* never the hero: its taps would sweep the sky */
+    const gate = [HERO[0] + fd[0] * q.d - fd[1] * (q.off - q.side * 70), HERO[1] + fd[1] * q.d + fd[0] * (q.off - q.side * 70)];
+    const hf = K.make('h_frame', { material: 'steel', voltage: 138, seed: 60 + q.k }); place(hf, gate[0], gate[1], RY + Math.PI / 2); TXT.add(R, hf);
+    const lows = tw.userData.attach.filter((a) => (q.side > 0 ? a.x > 0 : a.x < 0)).sort((a, b) => a.y - b.y);
+    (hf.userData.attach || []).slice(0, 3).forEach((pb, j2) => { if (lows[0]) hang(wpt(tw, lows[0], (j2 - 1) * 0.5), wpt(hf, pb), 0.025, 0.06, condM); });
+  });
+  {
+    const padM = new THREE.MeshStandardMaterial({ name: 'conc-pad', color: 0xb8aca4, roughness: 0.9 });
+    const unitM = new THREE.MeshStandardMaterial({ name: 'galv-steel-dry-cooler', color: 0x8e8aa0, metalness: 0.6, roughness: 0.45 });
+    const hallMs = tint.map((c, i) => new THREE.MeshStandardMaterial({ name: 'imp-panel-paint-' + i, color: c, metalness: 0.2, roughness: 0.55 }));
+    const unit = (w, h, d) => TXT.roundedBox(w, h, d, Math.min(w, h, d) * 0.08, null).geometry;
+    const gHall = unit(1, 1, 1), gPad = new THREE.BoxGeometry(1, 1, 1), gCool = unit(1, 1, 1);
+    const byTint = tint.map(() => []); far.forEach((q) => byTint[q.k % tint.length].push(q));
+    const dm = new THREE.Object3D(), put = (im, i, x, y, z, sx, sy, sz, ry) => { dm.position.set(...wp(x, y, z)); dm.rotation.set(0, ry + YAW, 0); dm.scale.set(sx, sy, sz); dm.updateMatrix(); im.setMatrixAt(i, dm.matrix); };
+    let nFar = 0;
+    const pads = new THREE.InstancedMesh(gPad, padM, far.length), cools = new THREE.InstancedMesh(gCool, unitM, far.length * 3);
+    far.forEach((q, i) => { const ry = RY + (q.side > 0 ? -Math.PI / 2 : Math.PI / 2), ux = Math.cos(ry), uz = -Math.sin(ry);
+      put(pads, i, q.x, 0.05, q.z, q.L + 24, 0.1, q.D + 30, ry);
+      for (let u = 0; u < 3; u++) { const a = (u - 1) * q.L * 0.28; put(cools, i * 3 + u, q.x + ux * a, q.H + 1.2, q.z + uz * a, q.L * 0.18, 2.2, q.D * 0.6, ry); } });
+    byTint.forEach((list, ti) => { if (!list.length) return; const im = new THREE.InstancedMesh(gHall, hallMs[ti], list.length);
+      list.forEach((q, i) => { put(im, i, q.x, q.H / 2, q.z, q.L, q.H, q.D, RY + (q.side > 0 ? -Math.PI / 2 : Math.PI / 2)); nFar++; });
+      im.castShadow = true; im.receiveShadow = true; R.scene.add(im); });
+    /* the far pads stay in the plan but are not drawn: at the horizon their flat tops merged into one hard ledge */
+    [cools].forEach((im) => { im.castShadow = true; im.receiveShadow = true; R.scene.add(im); });
+    /* each site's yard lights, cool work lamps on its fence line, so the crowd reads at dusk even where the halls stack on
+     * the horizon. Cool white, never the accent. Sized by distance so each holds a couple of pixels. */
+    const lampM = new THREE.MeshBasicMaterial({ name: 'yard-lamp-lens-glass', color: 0xe8ecff, fog: false, toneMapped: false });
+    lampM.userData.txSurface = false;
+    const lamps = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), lampM, plan.length * 2);
+    plan.forEach((q, i) => { const ry = RY + (q.side > 0 ? -Math.PI / 2 : Math.PI / 2), ux = Math.cos(ry), uz = -Math.sin(ry), r = Math.max(0.25, Math.hypot(q.x, q.z) * 0.0019);
+      [-0.45, 0.4].forEach((a2, j) => put(lamps, i * 2 + j, q.x + ux * a2 * q.L, q.H + 3, q.z + uz * a2 * q.L, r, r, r, 0)); });
+    lamps.userData.txBevel = false; R.scene.add(lamps);
+    /* CHECK what was built: every site the plan laid was built, once, and the crowd is exactly FIG.projects_tested_approx */
+    if (nNear + nFar !== N_TESTED) throw new Error('built ' + (nNear + nFar) + ' load sites, FIG.projects_tested_approx is ' + N_TESTED);
+    document.body.dataset.sites = nNear + nFar;
+  }
+
+  /* ---- THE GROUND: caliche with the line's service track rutted past the footing, gravel and scrub up to the lens ---- */
+  {
+    const gnd = TXT.ground(R, { surface: 'caliche', color: 0xc8907a, size: 40000, tile: 6, seed: 1204 });
+  }
+  {
+    const r0 = [4.5, 2], r1 = [HERO[0] + fd[0] * 700 + 16, HERO[1] + fd[1] * 700], len = Math.hypot(r1[0] - r0[0], r1[1] - r0[1]);
+    const road = K.make('caliche_road', { length: len, width: 4.4, curve: 0.04, centerGrass: false, verge: false, seed: 4 });
+    place(road, (r0[0] + r1[0]) / 2, (r0[1] + r1[1]) / 2, Math.atan2(r1[0] - r0[0], r1[1] - r0[1])); TXT.add(R, road);
+  }
+  [[-40, -70, 4.4, 8], [-26, -130, 3.8, 6], [44, -90, 4.2, 7], [-70, -40, 3.6, 6], [-120, -250, 4.2, 7], [70, -190, 4, 7], [-60, -380, 4.4, 8]]
+    .forEach(([x, z, h, s], i) => { const t = K.make('mesquite', { height: h, spread: s, seed: 30 + i }); place(t, x, z, i * 1.3); TXT.add(R, t); TXT.contact(R, t, { opacity: 0.6 }); });
+  {
+    const box = (x0, z0, x1, z1) => { const a = wp(x0, 0, z0), b = wp(x1, 0, z1), c = wp(x0, 0, z1), d = wp(x1, 0, z0);
+      return [Math.min(a[0], b[0], c[0], d[0]), Math.min(a[2], b[2], c[2], d[2]), Math.max(a[0], b[0], c[0], d[0]), Math.max(a[2], b[2], c[2], d[2])]; };
+    const hp = wp(HERO[0], 0, HERO[1]);
+    const clear = [[hp[0] - 6, hp[2] - 6, hp[0] + 6, hp[2] + 6], [-0.6, -0.6, 0.6, 0.6]];
+    TXT.scatter(R, { kind: 'scrub', count: 900, area: box(-200, -600, 200, -30), avoid: clear.concat([[-28, -28, 28, 28]]), seed: 1204, scale: [0.25, 0.6], colors: [0x6f7a3c, 0x7c7a44, 0x5d6a36, 0x8a8a4c] });
+    TXT.scatter(R, { kind: 'grass', count: 1400, area: box(-30, -40, 30, -2), avoid: clear, seed: 1205, scale: [0.3, 0.6], colors: [0xc8a46a, 0xb38c5a, 0xd6b47c, 0x9c7a4e] });
+    TXT.scatter(R, { kind: 'grass', count: 400, area: box(-4, -6, 4, -0.8), avoid: clear, seed: 1207, scale: [0.12, 0.26], colors: [0xc8a46a, 0xb38c5a, 0x9c7a4e] });
+    TXT.scatter(R, { kind: 'rock', count: 1600, area: box(-8, -12, 8, -0.5), avoid: clear, seed: 1206, scale: [0.008, 0.035], colors: [0xd9c2a8, 0xb89c84, 0x9a7f6c, 0xe8d6c0] });
+    TXT.scatter(R, { kind: 'rock', count: 500, area: box(-30, -50, 30, -8), avoid: clear, seed: 1208, scale: [0.03, 0.1], colors: [0xc9a890, 0xa88a76, 0x8f7462] });
+  }
+
+  /* ---- CAMERA, SKY, KEY ---- */
+  const from = wp(0, 0.5, 0);
+  const yw = YAW_DEG * Math.PI / 180, pt = PITCH_DEG * Math.PI / 180;
+  const look = wp(Math.sin(yw) * Math.cos(pt) * 10, 0.5 + Math.sin(pt) * 10, -Math.cos(yw) * Math.cos(pt) * 10);
+  TXT.frame(R, { fov: FOV, from, look });
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2watch, { clouds: 0.2, fogDensity: 0.0008 }));
+  TXT.weather(R, { grime: 0.45, height: 2.6, mottle: 0.24 });
+
+  const sd = TXT.sunDir();
+  const KEY = { az: Math.atan2(sd.x, sd.z) * 180 / Math.PI, el: 7 };
+  const spec = CH.rigSpec(W, 60, 4096); spec.key = Object.assign({}, spec.key, { i: spec.key.i * 2.2, radius: 2 });
+  TXT.deckRig(R, spec, { light: KEY, target: wp(-2, 0, -12), distance: 200, shadowFar: 500, normalBias: 0.02 });
+  CH.unacne(R, 0.02);
+
+  const cx = CH.develop(await TXT.snapshot(R, {}), gl);
+  CH.seat(cx, { a: 0.7, fade: 320 });
+  CH.seat(cx, { sel: '.hook', a: 0.4, fade: 140 });
+  CH.seat(cx, { sel: '.dek', a: 0.45, fade: 90 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.55, height: 220 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

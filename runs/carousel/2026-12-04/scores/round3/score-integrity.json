@@ -1,0 +1,77 @@
+{
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.0,
+   "why": "All nine rendered, lit, none near black. Best: 02 recorder, 03 31 lit bays counted, 06 boom and beacon, 08 figure in the open bay. Held down by 07 (chiller in a flat gradient, ruler and lock unreadable at feed size), 04 off-spine terracotta with pill over cartridges, 05 frames not explaining untested, 09 floating leaders and flat bays, 01 horizon ledge."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.0,
+   "why": "One deck on the contact sheet; accent only on pen, 3 and 9 (31 lit verified on 9). Spine breaks on 04 and 05; 06 and 07 two pink boxes back to back."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.5,
+   "why": "Quotes verbatim on primary ERCOT text; every numeral traces; LL projects kept apart from tested LCLs. Looser: slide 6 and caption drop the NOG 2.15 scope; slide 9's 31 lit windows at the Q4 road suggest the passers energize then; slide 4 draws three split cartridges for 'some'; January vs February 1st inconsistency unmentioned."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 6.5,
+   "why": "What, who, when and the gate are clear. No stake for a Texan; QSA and Batch Zero unexplained; no place, nothing to act on."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 6.5,
+   "why": "Cover a process fact; slide 2 method; turn at 3 works; 8 and 9 both carry the timeline; 7 a side road; close lands a date not a consequence."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 6.5,
+   "why": "Clean and on house rules but in ERCOT's register; 'penciled in' the one human touch."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 6.5,
+   "why": "New objects, but no. 76 shared Batch Zero and primer steel frames three weeks ago, and dusk gold repeats nos. 88 and 89."
+  }
+ ],
+ "weighted_score": 6.87,
+ "hard_fails": [],
+ "ship": true,
+ "one_sentence_fix": "Open on the stake with the 31% on the cover and one sourced sentence on what a load dropping off in a dip does to the grid; spell out QSA; restore the NOG 2.15 scope on slide 6 and the caption.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 7,
+   "problem": "Chiller floats in a flat gradient at about 40% of frame; ruler ticks and closed lock unreadable at feed size.",
+   "fix": "Camera low and in so the panel end and fan deck fill 60%; visible floor-to-wall bend; rule on the floor wide enough for 432 px."
+  },
+  {
+   "slide": 4,
+   "problem": "Top-down relief on terracotta off the spine; pill covers cartridges; three split cartridges for 'some'.",
+   "fix": "Violet ground, raked camera, pills in the margin, one straddling cartridge."
+  },
+  {
+   "slide": 5,
+   "problem": "Primer frames on ochre off-palette, repeat no. 76, don't show untested.",
+   "fix": "Violet caliche, wire the fenced frames to a small recorder, leave the foreground unwired."
+  },
+  {
+   "slide": 9,
+   "problem": "Leaders float; bays flat; accent windows at the Q4 road imply who energizes.",
+   "fix": "Attach leaders; recessed bays; neutral work light rather than accent."
+  },
+  {
+   "slide": 1,
+   "problem": "Horizon ledge; muddy ground under type; thin lattice silhouette at feed size.",
+   "fix": "Blend the foreground; lower camera so the pier sits larger."
+  }
+ ]
+}

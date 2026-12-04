@@ -1,0 +1,186 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-04, frame 6 of 9, THE GATE. The camera stands at knee height on a caliche approach road, a few
+     metres short of a lowered red and white boom, so the arm's tip and rest post fill the right edge and the arm slices
+     the frame on its way back to a guard booth lit in the tone's coral. Beyond the shut gate the road runs on to a
+     campus on the rose horizon with no lit window. The beacon and booth light are the tone's coral, never the accent,
+     because nothing here rode through. No legible text, numeral, logo or real site. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:150px; width:900px; text-align:left">No ride-through in the model, no QSA</h1>
+<p class="dek" data-follow="26" style="left:74px; width:760px; font-size:28px; line-height:1.38; text-align:left">Without a QSA a project won't be granted initial energization.</p>
+
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-04-hundredwindows-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* LOCAL FRAME: the lane runs along z, the camera stands at +z on the approach and looks down -z through the gate.
+ * Screen right is +x. The gate's island sits at x 0, its boom swings out along +x across the lane at z -2.1.
+ * ROUND 2: the camera now stands on the -z side just above boom height and looks toward +z, past the lit booth and along
+ * the arm to its far rest post. LOOK_FROM_SUN puts the rose glow just left of the booth
+ * and the low key rakes across the road toward the camera. */
+const LOOK_FROM_SUN = 180 + 4, KEY = { az: -48, el: 9 };
+const FOV = 92;
+const CORAL = 0xff6a5e;      /* the tone's coral (TXLOOK watch), never the deck accent */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The QSA gate", counter: "06 / 09", src: "c12 c16", fit: { min: 84, max: 104, maxLines: 2 } });
+
+  /* ---- HONEST: this frame draws no count, length or share. The brief gives FIG {} and the art must read none. ---- */
+  const FIG = window.FIG;
+  if (!FIG || Object.keys(FIG).length !== 0) throw new Error('slide 06 draws no figure, but window.FIG is not empty: ' + JSON.stringify(FIG));
+  const accentHex = 0xe0956a;
+  if (CORAL === accentHex) throw new Error('the booth light may not be the accent');
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 6000 });
+  const f = CH.bearing(TXT, LOOK_FROM_SUN), fx = f[0], fz = f[1];
+  const YAW = Math.atan2(-fx, -fz);
+  /* ROUND 2: the whole scene is laid out in the gate's own coordinates and mirrored once (MIR), so from the camera on the
+   * -z side the booth stands at frame left and the arm runs right to its far post. MIR stays 1: the gate is turned half a
+   * turn instead, and g() maps a point in the gate's own coordinates into this layout */
+  const MIR = 1;
+  const wp = (x, y, z) => { x *= MIR; return [x * (-fz) - z * fx, y, x * fx - z * fz]; };
+  const place = (obj, x, z, ry, y) => { const p = wp(x, y || 0, z); obj.position.set(p[0], p[1], p[2]); obj.rotation.y = (ry || 0) + YAW; return obj; };
+  const rng = CH.rng(CH.SEED + 6);
+  const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+
+  /* ---- THE GATE: boom down, booth lit in coral, the beacon coral, the safety paint kept off the accent ---- */
+  const remat = new Map();
+  const byHex = { 0xd3a11e: 'yellow', 0xa82a20: 'red', 0xe4e5e2: 'white' };
+  const paint = (grp) => grp.traverse((m) => {
+    if (!m.isMesh || !m.material) return;
+    const mt = m.material, n = mt.name || '', hex = mt.color ? mt.color.getHex() : -1, eh = mt.emissive ? mt.emissive.getHex() : 0;
+    let key = null, nm = null;
+    if (eh === 0xffd9a8 || /ck-warm(?!off)/.test(n)) { key = 'warm'; nm = () => K.mat('booth-glow-coral', { color: 0x1a0d14, emissive: 0xff5a48, emissiveIntensity: 1.15, roughness: 0.6 }, true); }
+    else if (eh === 0xff8a1e || /ck-amber/.test(n)) { key = 'amber'; nm = () => K.mat('beacon-coral-glass', { color: 0x5a1010, roughness: 0.18, emissive: CORAL, emissiveIntensity: 2.6 }, true); }
+    else if (eh === 0xf2f6ff || /ck-lamp/.test(n)) { key = 'lamp'; nm = () => K.mat('wallpack-coral', { color: 0x140a0c, emissive: 0xff8a80, emissiveIntensity: 2.2 }, true); }
+    else if (byHex[hex] === 'yellow' || /ck-yellow/.test(n)) { key = 'yellow'; nm = () => K.mat('cabinet-enamel-paint', { color: 0xe9e2ee, roughness: 0.42, metalness: 0.05, clearcoat: 0.5, clearcoatRoughness: 0.3 }, true); }
+    else if (byHex[hex] === 'red' || /ck-red/.test(n)) { key = 'red'; nm = () => K.mat('boom-red-paint', { color: 0xd4283a, roughness: 0.35, clearcoat: 0.7, clearcoatRoughness: 0.15 }, true); }
+    else if (byHex[hex] === 'white' || /ck-white/.test(n)) { key = 'white'; nm = () => K.mat('boom-white-paint', { color: 0xf3eef2, roughness: 0.32, clearcoat: 0.7, clearcoatRoughness: 0.15 }, true); }
+    if (nm) { if (!remat.has(key)) remat.set(key, nm()); m.material = remat.get(key); }
+  });
+  /* ROUND 3: everything is placed in the gate kit's own coordinates through g(). The lane runs along z, the arriving
+   * side is +z, the campus is far down -z, the operator cabinet stands at (1.15, -2.1) and the arm runs out along +x. */
+  const g = (x, y, z) => wp(-x, y, -z);
+  const gate = K.make('checkpoint_gate', { boom: 0, lit: true, beacon: true, reader: 'dark', arm: 7.2 });
+  paint(gate);
+  gate.updateMatrixWorld(true);
+  const gb = new THREE.Box3().setFromObject(gate), GDX = gb.min.x + 1.45, GDZ = (gb.min.z + gb.max.z) / 2;
+  /* this gate's own booth would stand beside the camera: hide it, and the reader pedestal behind the lens.
+   * The booth is stood again further down the island (below) where the camera can see its lit window. */
+  { const c = new THREE.Vector3(), bb = new THREE.Box3();
+    gate.traverse((m) => { if (!m.isMesh) return; bb.setFromObject(m).getCenter(c); const kx = c.x - GDX, kz = c.z - GDZ;
+      if ((kx < 0.9 && c.y > 0.17) || (Math.hypot(kx - 1.15, kz - 1.5) < 0.4 && c.y > 0.15)) m.visible = false; }); }
+  place(gate, GDX, GDZ, Math.PI); TXT.add(R, gate); TXT.contact(R, gate);
+
+  /* the booth, the gate kit's own, with its operator and island hidden, stood on the exit side of the island */
+  const BOOTH = [-1.2, -7.4];              /* where the kit origin goes, in gate coordinates */
+  const booth = K.make('checkpoint_gate', { boom: 0, lit: true, beacon: false, reader: 'dark', arm: 6.4 });
+  paint(booth);
+  booth.updateMatrixWorld(true);
+  { const c = new THREE.Vector3(), bb = new THREE.Box3();
+    booth.traverse((m) => { if (!m.isMesh) return; bb.setFromObject(m).getCenter(c); const kx = c.x - GDX; if (kx > 0.9) m.visible = false; }); }
+  /* a half drawn blind and a monitor's back in the window, dark against the glow, so it reads as a lit room */
+  { const slat = K.mat('blind-slat-alu', { color: 0x2a1830, roughness: 0.5, metalness: 0.3 }, true), z0 = 0.83 + GDZ;
+    for (let i = 0; i < 8; i++) K.box(1.86, 0.022, 0.012, slat, -0.2 + GDX, 2.27 - i * 0.055, z0, 0, booth);
+    for (const sx of [0.79, -1.19]) { for (let i = 0; i < 5; i++) K.box(0.12, 0.024, 1.6, slat, sx + GDX, 2.27 - i * 0.055, GDZ, 0, booth);
+      K.box(0.14, 1.2, 0.05, slat, sx + GDX, 1.13, GDZ, 0, booth); }
+    for (let i = 0; i < 5; i++) K.box(1.86, 0.022, 0.014, slat, -0.2 + GDX, 2.27 - i * 0.055, -0.84 + GDZ, 0, booth);
+    K.box(0.5, 0.34, 0.06, slat, -0.55 + GDX, 1.2, 0.7 + GDZ, 0, booth);
+    K.box(0.06, 0.1, 0.06, slat, -0.55 + GDX, 1.13, 0.7 + GDZ, 0, booth);
+    K.box(1.9, 0.05, 0.4, slat, -0.2 + GDX, 1.12, 0.62 + GDZ, 0, booth); }
+  place(booth, GDX - BOOTH[0], GDZ - BOOTH[1], Math.PI); TXT.add(R, shadowAll(booth)); TXT.contact(R, booth);
+
+  const lensLocal = gate.userData.lens;
+  CH.lampGlow(THREE, R, g(lensLocal[0], lensLocal[1] + 0.03, lensLocal[2]), CORAL, 0.7, 0);
+  /* the booth spills its coral out of its window onto the island and the road toward the camera */
+  { const bx = -0.2 + BOOTH[0], bz = BOOTH[1];
+    const pl = new THREE.PointLight(CORAL, 14, 12, 2); pl.position.set(...g(bx, 1.7, bz + 1.2)); R.scene.add(pl);
+    const sp = new THREE.SpotLight(CORAL, 60, 20, 0.75, 0.8, 1.5); sp.position.set(...g(bx + 0.3, 1.8, bz + 0.9)); sp.target.position.set(...g(2.6, 0.3, -1.2));
+    sp.castShadow = true; sp.shadow.mapSize.set(2048, 2048); sp.shadow.bias = -0.0005; sp.shadow.normalBias = 0.02; R.scene.add(sp); R.scene.add(sp.target);
+    CH.lampGlow(THREE, R, g(bx, 1.75, bz + 0.95), CORAL, 2.6, 0); }
+
+  /* ---- THE ROAD: caliche, from behind the camera through the gate to the campus ---- */
+  const ROAD_X = -4.6, ROAD_L = 120;
+  const road = K.make('caliche_road', { length: ROAD_L, width: 6.4, curve: 0.0, centerGrass: false, verge: 1.6, ground: 0xb86a5a, seed: 6 });
+  road.traverse((m) => { if (m.isMesh && m.geometry && /Icosahedron|Dodecahedron|Octahedron|Polyhedron/.test(m.geometry.type)) m.visible = false; });
+  place(road, ROAD_X, 0, 0); TXT.add(R, road);
+
+  /* ---- THE FENCE either side of the gate, so the boom is the only way in ---- */
+  const fenceL = K.make('chain_link_fence', { length: 60, height: 2.4, color: 'galvanized' });
+  place(fenceL, 1.4 + 30, 2.4, 0); TXT.add(R, shadowAll(fenceL));
+  const fenceR = K.make('chain_link_fence', { length: 60, height: 2.4, color: 'galvanized' });
+  place(fenceR, -8.6 - 30, 2.4, 0); TXT.add(R, shadowAll(fenceR));
+
+  /* ---- THE CAMPUS beyond, unlit: every emissive killed, its walls and glazing a dusk violet, no lit window ---- */
+  const dc = K.make('data_center', { length: 260, depth: 80, height: 16, fence: true, color: 0x6a5c9a, site: true, seed: 4 });
+  { const seen = new Map(), violet = new THREE.Color(0x7a68b4);
+    dc.traverse((m) => { if (!m.isMesh || !m.material) return;
+      const one = (mm) => { if (seen.has(mm)) return seen.get(mm); const c = mm.clone(); if (c.color) { const l = c.color.r + c.color.g + c.color.b; if (l < 0.75) { c.color.setHex(0x5c4c9c); c.map = null; } else c.color.multiplyScalar(0.7).lerp(violet, 0.55); }
+        if (c.emissive) { c.emissive.setHex(0); c.emissiveIntensity = 0; } if ('metalness' in c) c.metalness = Math.min(c.metalness, 0.25);
+        if ('roughness' in c) c.roughness = Math.max(c.roughness, 0.45);
+        if (c.transparent || /glass|glaz|window|louv/i.test(mm.name || '')) { c.transparent = false; c.opacity = 1; if (c.color) c.color.setHex(0x6e5cae); c.roughness = 0.35; c.metalness = 0.1; if ('transmission' in c) c.transmission = 0; }
+        seen.set(mm, c); return c; };
+      m.material = Array.isArray(m.material) ? m.material.map(one) : one(m.material); }); }
+  place(dc, -24, 78, Math.PI); TXT.add(R, dc);
+  dc.traverse((m) => { if (m.isMesh && m.material && m.material.emissiveIntensity > 0) throw new Error('a campus window is lit'); });
+
+  /* ---- MESQUITE SCRUB on the verges ---- */
+  [[-26, 50, 4.6], [30, 55, 5.0], [-14, 30, 3.8], [14, 22, 3.4]].forEach((t, i) => {
+    const m = K.make('mesquite', { height: t[2], seed: 60 + i }); place(m, t[0], t[1], rng() * 6); TXT.add(R, shadowAll(m)); TXT.contact(R, m);
+  });
+
+  /* ---- CAMERA, SKY, GROUND, KEY ---- */
+  /* a 92 degree (vertical) lens a little above boom height, under two metres from the cabinet, turned left of the lane
+   * so the cabinet and beacon stand in the left third and the arm runs at the lens and out of the right edge */
+  const CAM = [3.05, 1.42, -1.25], YAWL = 44 * Math.PI / 180, PITCH = 0.5 * Math.PI / 180;
+  const from = g(CAM[0], CAM[1], CAM[2]);
+  const look = g(CAM[0] - 10 * Math.sin(YAWL), CAM[1] + 10 * Math.tan(PITCH), CAM[2] - 10 * Math.cos(YAWL));
+  TXT.frame(R, { fov: FOV, from, look });
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2watch, { clouds: 0.18, fogDensity: 0.0022, glow: 0.4, horizonGlow: 0.85 }));
+  TXT.ground(R, { surface: 'dirt', color: 0xb8705e, size: 5000, tile: 4, seed: 1206 });
+  if (R.scene.fog) R.scene.fog.density = 0.004;
+
+  const spec = CH.rigSpec(W, 30, 4096); spec.key = Object.assign({}, spec.key, { radius: 2 });
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts(g(2, 0, -2), { distance: 120, shadowFar: 400, normalBias: 0.02 }), { light: KEY }));
+  CH.unacne(R, 0.02);
+  TXT.weather(R, { grime: 0.25 });
+
+  /* ---- HONEST: the boom crosses at least half the frame width, measured from the projected arm ---- */
+  {
+    const hubX = 1.15 + 0.21 + 0.06, tipX = hubX + 0.15 + 7.2, inView = [];
+    R.camera.updateMatrixWorld(true);
+    for (let k = 0; k <= 80; k++) { const x = hubX + (tipX - hubX) * k / 80, w = g(x, 0.95, -2.1), v = new THREE.Vector3(...w).project(R.camera), p = CH.project(THREE, R, w);
+      if (v.z < 1 && p[0] >= 0 && p[0] <= 1080 && p[1] >= 0 && p[1] <= 1350) inView.push(p); }
+    const xs = inView.map((p) => p[0]);
+    const span = xs.length ? Math.max(...xs) - Math.min(...xs) : 0;
+    window.__boomSpan = span;
+    if (span < 540) throw new Error('the boom crosses only ' + Math.round(span) + ' px of the frame');
+  }
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.34, fade: 300 });
+  CH.seat(cx, { sel: '.kick, .count', a: 0.25, fade: 160 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.72, height: 280 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

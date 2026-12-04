@@ -1,0 +1,72 @@
+{
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.0,
+   "why": "All nine bespoke; frame 3 the showstopper (31 counted); frame 4 measured relief; frame 2 crafted to its edges. Two weak frames: 7 floats in a flat orange to violet gradient with no ground or contact shadow, shackle in front of the hasp, 365 notch strip unreadable; 6's boom about 30 px with 350 px of empty sky, hall a near black slab. Smaller: typeWash blots on 3 and 9, frame 9 leader dashes float clear of their pills, frame 2 lower 40 percent dead."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.0,
+   "why": "Spine holds and windows motif carries 3 to 9 at 31 lit. Frames 4 and 5 leave the palette; frame 5's back frames and frame 7's backdrop spend the accent on nothing."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 8.0,
+   "why": "Every numeral traces to c2, c4 to c7, c13 to c15. c14's 'first group' says more than the source line."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 6.8,
+   "why": "Who, what, consequence and deadlines clear; the stake for a non-developer Texan never stated; no place named."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "Frame 2 pays at once; turn at 3; close at 9. Cover earns the swipe on its headline more than its picture; frame 7 could move."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Clean and on house rules; 'large computational loads' repeats; close to ERCOT's register."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 8.0,
+   "why": "Tower, strip chart, facade, gate and chiller all new against recent decks; violet dusk world shared."
+  }
+ ],
+ "weighted_score": 7.32,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Rebuild frame 7 as a chiller on a lit pad with a contact shadow, shackle through the hasp, the 365 notch strip a full-width ruler, in a violet studio.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 7,
+   "problem": "Floats in a flat gradient, no ground or contact shadow; shackle in front of hasp; notch strip unreadable; peach backdrop spends the accent.",
+   "fix": "TXT.studio sweep in violet with contact shadow; shackle through the staple; full-width notch ruler."
+  },
+  {
+   "slide": 6,
+   "problem": "Boom a 30 px stick; empty sky; hall near black; booth window not visible.",
+   "fix": "Dolly forward and down so cabinet and boom fill lower half diagonally; booth window lit; hall glazing violet."
+  },
+  {
+   "slide": 9,
+   "problem": "Leader dashes float clear of pills; typeWash blots.",
+   "fix": "Attach leaders to pill edges ending on gate and cattle guard; even top-band gradient."
+  },
+  {
+   "slide": 2,
+   "problem": "Lower 40 percent dead wash.",
+   "fix": "Lower and tilt camera so the drum and trace run through the bottom third."
+  }
+ ]
+}

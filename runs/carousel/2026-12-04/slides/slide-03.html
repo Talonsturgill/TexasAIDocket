@@ -1,0 +1,196 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-04, frame 3 of 9, THE HUNDRED WINDOWS. One data hall facade at dusk, seen across its apron through a
+     long lens and raked a few degrees, carries exactly pass_per_100 + fail_per_100 window bays in a square grid. The bays
+     that stay lit in the accent are chosen by a seeded shuffle from window.FIG.pass_per_100 and held to no more than five
+     in any row or column, so they scatter and never stack into a bar. The rest are violet glass holding the dusk. A low
+     raking key from the right throws every mullion's shadow across the glass. One worker in a hard hat stands at the
+     foot of the wall, looking up, for scale. Drawn to illustrate: no real site, no legible text, numeral or logo, and
+     nothing dark is a blackout, the test ran on computer models. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:918px; width:860px; text-align:left">31% of tested large computational loads rode through</h1>
+<p class="dek" data-follow="20" style="left:74px; width:880px; font-size:26px; line-height:1.34; text-align:left">ERCOT's chart shows 69% fail. Each window here stands for one tested load in a hundred, and 31 stay lit.</p>
+
+<script>window.FIG = {"pass_per_100": 31, "fail_per_100": 69, "pass_pct": 31, "fail_pct_chart": 69};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-04-hundredwindows-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* LOCAL FRAME: the facade stands in the plane z 0 facing +z, centred on x 0, its foot on y 0. The hall runs back to -z.
+ * The camera stands far out on the apron at +z, a few degrees to the right, so the long lens keeps the grid near parallel.
+ * The key is a low dusk sun from the right that rakes along the wall. */
+const KEY = { az: 70, el: 9 };
+const RAKE = 12, DIST = 190, EYE = 9.5, FOV = 14;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Preliminary results", counter: "03 / 09", src: "c4 c5", fit: { min: 60, max: 78, maxLines: 3 } });
+
+  /* ---- HONEST: the grid and the lit bays are computed from FIG and checked ---- */
+  const FIG = window.FIG;
+  const PASS = FIG.pass_per_100, FAIL = FIG.fail_per_100, TOTAL = PASS + FAIL;
+  if (TOTAL !== 100) throw new Error('pass_per_100 + fail_per_100 is ' + TOTAL + ', not a hundred');
+  if (FIG.pass_pct !== PASS) throw new Error('pass_pct ' + FIG.pass_pct + ' disagrees with pass_per_100 ' + PASS);
+  if (FIG.fail_pct_chart !== FAIL) throw new Error('fail_pct_chart ' + FIG.fail_pct_chart + ' disagrees with fail_per_100 ' + FAIL);
+  const COLS = Math.round(Math.sqrt(TOTAL)), ROWS = TOTAL / COLS;
+  if (COLS * ROWS !== TOTAL || ROWS !== COLS) throw new Error('a hundred bays do not make a square grid');
+  const CAP = 5;   /* no row or column holds more than this many lit bays (acceptance: at most 6) */
+  let lit = null;
+  for (let s = 0; s < 4000 && !lit; s++) {
+    const rng = CH.rng(CH.SEED + 300 + s), idx = Array.from({ length: TOTAL }, (_, i) => i);
+    for (let i = TOTAL - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    const pick = idx.slice(0, PASS), set = new Set(pick);
+    const rc = new Array(ROWS).fill(0), cc = new Array(COLS).fill(0);
+    pick.forEach((i) => { rc[Math.floor(i / COLS)]++; cc[i % COLS]++; });
+    if (Math.max(...rc) > CAP || Math.max(...cc) > CAP) continue;
+    /* no three lit side by side in a row or a column, so nothing reads as a bar */
+    let run = false;
+    for (let r = 0; r < ROWS && !run; r++) for (let c = 0; c < COLS - 2; c++) { const a = r * COLS + c; if (set.has(a) && set.has(a + 1) && set.has(a + 2)) { run = true; break; } }
+    for (let c = 0; c < COLS && !run; c++) for (let r = 0; r < ROWS - 2; r++) { const a = r * COLS + c; if (set.has(a) && set.has(a + COLS) && set.has(a + 2 * COLS)) { run = true; break; } }
+    if (!run) lit = pick.sort((a, b) => a - b);
+  }
+  if (!lit) throw new Error('no scattered arrangement found');
+  const LIT = new Set(lit);
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 1, far: 6000 });
+  const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+
+  /* ---- MATERIALS ---- */
+  const ribTex = CH.canvasTex(THREE, 64, 64, (g, w, h) => {   /* the insulated metal panel's flutes, as bump */
+    g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 16) { const gr = g.createLinearGradient(x, 0, x + 16, 0); gr.addColorStop(0, '#5a5a5a'); gr.addColorStop(0.5, '#b0b0b0'); gr.addColorStop(1, '#5a5a5a'); g.fillStyle = gr; g.fillRect(x, 0, 16, h); }
+  }, [40, 1]);
+  ribTex.colorSpace = THREE.NoColorSpace;
+  const panelM = K.mat('hall-insulated-metal-panel-paint', { color: 0xd2b2d6, metalness: 0.3, roughness: 0.5, bumpMap: ribTex, bumpScale: 1.2 }, true);
+  const precastM = K.mat('hall-precast-concrete', { color: 0xd9c6c4, metalness: 0, roughness: 0.88 }, true);
+  const mullM = K.mat('hall-mullion-anodised-aluminium', { color: 0xcdd0dc, metalness: 0.9, roughness: 0.32 }, true);
+  const copingM = K.mat('hall-coping-brushed-aluminium', { color: 0xd8dbe4, metalness: 1, roughness: 0.28 }, true);
+  /* the dusk sky held in the glass: a soft diagonal sheen, lighter at the top, so each dark bay reads as glass and never as a hole */
+  const glassTex = CH.canvasTex(THREE, 128, 64, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, w * 0.6, h); gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.45, '#b9a8e8'); gr.addColorStop(1, '#7a68c0'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.moveTo(w * 0.55, 0); g.lineTo(w * 0.7, 0); g.lineTo(w * 0.38, h); g.lineTo(w * 0.23, h); g.closePath(); g.fill();
+  });
+  const darkGlass = K.mat('hall-glass-violet', { map: glassTex, color: 0x4a36a8, metalness: 0.1, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 0.45, emissive: 0x2a1c6e, emissiveIntensity: 0.7 }, true);
+  /* a lit bay: a warm room seen through glass, the ceiling strip bright, racks as soft darker columns, nothing legible */
+  const bayTex = CH.canvasTex(THREE, 256, 128, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#ffd9a8'); gr.addColorStop(0.2, '#f4b07a'); gr.addColorStop(0.7, '#e0956a'); gr.addColorStop(1, '#c4744e'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.fillStyle = 'rgba(255,236,200,0.9)'; g.fillRect(0, 8, w, 6);
+    for (let x = 14; x < w - 20; x += 42) { const rg = g.createLinearGradient(0, 30, 0, h); rg.addColorStop(0, 'rgba(140,60,50,0.10)'); rg.addColorStop(1, 'rgba(110,40,40,0.26)'); g.fillStyle = rg; g.fillRect(x, 30, 30, h - 30); }
+  });
+  const litM = K.mat('hall-window-lit-gold', { color: CH.ACCENT, emissive: CH.ACCENT, emissiveMap: bayTex, emissiveIntensity: 2.2, roughness: 0.12, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05 }, true);
+  litM.userData.txSurface = false;
+
+  /* ---- THE FACADE ---- */
+  const BW = 2.2, BH = 1.12, MU = 0.16, SP = 0.56, PIER = 1.1, PLINTH = 3.1, PARA = 1.15;
+  const PX = BW + MU, PY = BH + SP;
+  const GW = COLS * PX + MU, GH = ROWS * PY + SP;
+  const WW = GW + 2 * PIER, HT = PLINTH + GH + PARA, DEPTH = 44;
+  const hall = new THREE.Group();
+  /* the hall's body behind the wall, so the roof and the lit end have something to be */
+  const body = TXT.roundedBox(WW, HT - 0.1, DEPTH, 0.08, precastM); body.position.set(0, (HT - 0.1) / 2, -DEPTH / 2 - 0.3); hall.add(body);
+  /* the side wall: the facade's rhythm carried round the corner, precast columns every 4 m and spandrel bands at the
+   * facade's own row heights, in a cooler violet so the mass has a lit face and a shade face. No glazing on the side. */
+  const sideM = K.mat('hall-side-precast', { color: 0x8c7fc0, metalness: 0, roughness: 0.82 }, true);
+  const sideBand = K.mat('hall-side-band', { color: 0x6c5fa6, metalness: 0.1, roughness: 0.6 }, true);
+  for (let z = -0.3; z > -DEPTH - 0.3; z -= 4) { const col = TXT.roundedBox(0.36, HT - 0.2, 0.5, 0.05, sideM); col.position.set(WW / 2 + 0.1, (HT - 0.2) / 2, z - 0.25); hall.add(col); }
+  for (let r = 0; r <= ROWS; r++) { const y = PLINTH + GH - SP / 2 - r * PY; const band = TXT.roundedBox(0.14, SP * 0.8, DEPTH - 0.4, 0.03, sideBand); band.position.set(WW / 2 + 0.04, y, -DEPTH / 2 - 0.3); hall.add(band); }
+  for (let z = -2.3; z > -DEPTH; z -= 8) { const joint = TXT.roundedBox(0.06, HT - 0.4, 0.04, 0.01, sideBand); joint.position.set(WW / 2 + 0.05, (HT - 0.4) / 2, z); hall.add(joint); }
+  /* the wall field: fluted panel behind the glazing */
+  const field = TXT.roundedBox(GW, GH, 0.1, 0.03, panelM); field.position.set(0, PLINTH + GH / 2, -0.26); hall.add(field);
+  /* the piers and the plinth: precast, proud of the field */
+  [-1, 1].forEach((s) => { const p = TXT.roundedBox(PIER + 0.02, HT, 0.7, 0.06, precastM); p.position.set(s * (GW / 2 + PIER / 2), HT / 2, 0.0); hall.add(p); });
+  const plinth = TXT.roundedBox(WW, PLINTH, 0.7, 0.06, precastM); plinth.position.set(0, PLINTH / 2, 0.0); hall.add(plinth);
+  const para = TXT.roundedBox(WW, PARA, 0.7, 0.06, precastM); para.position.set(0, HT - PARA / 2, 0.0); hall.add(para);
+  const coping = TXT.roundedBox(WW + 0.16, 0.12, 0.86, 0.03, copingM); coping.position.set(0, HT + 0.05, 0.0); hall.add(coping);
+  /* reveals in the precast, a band at the plinth head and one under the parapet */
+  [PLINTH - 0.05, HT - PARA + 0.05].forEach((y) => { const b = TXT.roundedBox(WW + 0.02, 0.1, 0.74, 0.02, copingM); b.position.set(0, y, 0); hall.add(b); });
+
+  const bays = [];
+  const bayAt = (i) => { const r = Math.floor(i / COLS), c = i % COLS; return [-GW / 2 + MU + c * PX + BW / 2, PLINTH + SP + (ROWS - 1 - r) * PY + BH / 2]; };
+  for (let i = 0; i < TOTAL; i++) {
+    const [x, y] = bayAt(i);
+    const pane = new THREE.Mesh(new THREE.BoxGeometry(BW, BH, 0.04), LIT.has(i) ? litM : darkGlass);
+    pane.position.set(x, y, -0.08); pane.userData.txBevel = false; pane.userData.lit = LIT.has(i); hall.add(pane); bays.push(pane);
+    /* head and sill bars, deep enough to throw a shadow across the glass */
+    [y + BH / 2 + 0.05, y - BH / 2 - 0.06].forEach((yy, k) => { const b = TXT.roundedBox(BW + 0.02, k ? 0.12 : 0.1, k ? 0.34 : 0.28, 0.025, mullM); b.position.set(x, yy, 0.06 + (k ? 0.03 : 0)); hall.add(b); });
+  }
+  for (let c = 0; c <= COLS; c++) {   /* the vertical mullions run the full grid */
+    const m = TXT.roundedBox(MU, GH + 0.1, 0.42, 0.03, mullM); m.position.set(-GW / 2 + MU / 2 + c * PX, PLINTH + GH / 2, 0.1); hall.add(m);
+  }
+  /* the plinth's doors: a ribbed roll up door at the left, a personnel door with a canopy at the right */
+  const rollTex = CH.canvasTex(THREE, 32, 64, (g, w, h) => { for (let y = 0; y < h; y += 8) { const gr = g.createLinearGradient(0, y, 0, y + 8); gr.addColorStop(0, '#9a9aa6'); gr.addColorStop(0.5, '#e6e6ee'); gr.addColorStop(1, '#8a8a96'); g.fillStyle = gr; g.fillRect(0, y, w, 8); } }, [1, 10]);
+  const rollM = K.mat('hall-rollup-door-galv-steel', { color: 0xb9b2cc, metalness: 0.7, roughness: 0.38, map: rollTex }, true);
+  const roll = TXT.roundedBox(4.4, 2.75, 0.12, 0.02, rollM); roll.position.set(-6.8, 1.375, 0.33); hall.add(roll);
+  const rollHood = TXT.roundedBox(4.8, 0.3, 0.5, 0.06, copingM); rollHood.position.set(-6.8, 2.85, 0.5); hall.add(rollHood);
+  const doorM = K.mat('hall-door-paint', { color: 0x3b3570, metalness: 0.2, roughness: 0.45 }, true);
+  const DX = 7.4;
+  const door = TXT.roundedBox(1.0, 2.15, 0.1, 0.02, doorM); door.position.set(DX, 1.075, 0.36); hall.add(door);
+  const canopy = TXT.roundedBox(2.0, 0.12, 1.2, 0.04, copingM); canopy.position.set(DX, 2.55, 0.9); hall.add(canopy);
+  const louvM = K.mat('hall-louvre-aluminium', { color: 0xc4c6d4, metalness: 0.8, roughness: 0.35 }, true);
+  for (let k = 0; k < 6; k++) { const l = TXT.roundedBox(1.6, 0.06, 0.16, 0.02, louvM); l.position.set(DX + 2.4, 1.2 + k * 0.17, 0.38); l.rotation.x = -0.5; hall.add(l); }
+  /* the door lamp: a cool white wall pack, never the accent */
+  const lamp = TXT.roundedBox(0.34, 0.22, 0.2, 0.04, K.mat('hall-wallpack-lamp', { color: 0xf4f6ff, emissive: 0xe8eeff, emissiveIntensity: 1.4 }, true)); lamp.position.set(DX, 2.85, 0.45); hall.add(lamp);
+  shadowAll(hall); TXT.add(R, hall); TXT.contact(R, plinth);
+
+  /* the roof: two chillers set back from the parapet, their fans a skyline */
+  const ROOF = HT - 0.1;
+  [[-6.5, -9], [7.5, -9]].forEach(([x, z], i) => { const ch = K.make('chiller', { seed: 4 + i }); ch.position.set(x, ROOF, z); TXT.add(R, ch); });
+
+  /* CHECK what was built: exactly PASS panes carry the lit material and FAIL the glass */
+  { const nl = bays.filter((b) => b.material === litM).length, nd = bays.filter((b) => b.material === darkGlass).length;
+    if (nl !== PASS || nd !== FAIL || nl + nd !== TOTAL) throw new Error('built ' + nl + ' lit and ' + nd + ' dark bays, FIG says ' + PASS + ' and ' + FAIL);
+    document.body.dataset.lit = nl; document.body.dataset.dark = nd; }
+
+  /* ---- THE APRON: a curb line, bollards, and the worker at the foot of the wall ---- */
+  const curbM = K.mat('apron-curb-concrete', { color: 0xd6c4c0, roughness: 0.9 }, true);
+  const curb = TXT.roundedBox(WW + 10, 0.18, 0.35, 0.05, curbM); curb.position.set(0, 0.09, 5.5); TXT.add(R, curb);
+  const bolM = K.mat('apron-bollard-paint', { color: 0x4a3f86, metalness: 0.3, roughness: 0.4, clearcoat: 0.5 }, true);
+  [-11, -3.5, 3.5, 11].forEach((x) => { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 1.0, 28), bolM); b.position.set(x, 0.5, 6.6); TXT.add(R, b);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.16, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), bolM); cap.position.set(x, 1.0, 6.6); TXT.add(R, cap); TXT.contact(R, b); });
+  const worker = K.make('person', { role: 'worker', pose: 'look_up', vest: false, hat: 'hard', hatColor: 0xf3f1f6, shirt: 0x2c3f8a, trousers: 0x3a3550, seed: 12 });
+  worker.position.set(DX - 2.0, 0, 3.2); worker.rotation.y = Math.PI + 0.35; TXT.add(R, worker); TXT.contact(R, worker);
+  [[-21, -6, 4.2, 7], [19.5, -4, 3.6, 6], [-26, 10, 3.2, 5]].forEach(([x, z, h, s], i) => { const t = K.make('mesquite', { height: h, spread: s, seed: 40 + i }); t.position.set(x, 0, z); TXT.add(R, t); TXT.contact(R, t); });
+
+  /* ---- CAMERA, SKY, GROUND, KEY ---- */
+  const a = RAKE * Math.PI / 180, from = [DIST * Math.sin(a), EYE, DIST * Math.cos(a)];
+  const look = CH.aim(THREE, R, TXT, from, [0, 0, 0], 540, 872, FOV);
+  TXT.frame(R, { fov: FOV, from, look });
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2watch, { clouds: 0.18, fogDensity: 0.0011 }));
+  TXT.ground(R, { surface: 'concrete', color: 0xcbb6b6, size: 1400, tile: 6, seed: 1204 });
+  if (R.scene.fog) R.scene.fog.density = 0.0011;
+  const spec = CH.rigSpec(W, 40, 4096); spec.key = Object.assign({}, spec.key, { radius: 3, i: spec.key.i * 1.15 });
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts([0, 8, 0], { distance: 160, shadowFar: 400, normalBias: 0.02 }), { light: KEY }));
+  CH.unacne(R, 0.02);
+
+  /* the bays' own glow, a soft halo on each lit pane so they carry at feed size */
+  bays.forEach((b) => { if (!b.userData.lit) return; const p = b.position; const g = CH.lampGlow(THREE, R, [p.x, p.y, 0.5], CH.ACCENT, 3.2, 0); g.material.opacity = 0.32; });
+
+  /* where the type ends up in the art: the hook and dek must sit below the wall's foot */
+  { const foot = CH.project(THREE, R, [0, 0, 0])[1], hk = document.getElementById('hook').getBoundingClientRect().top;
+    document.body.dataset.foot = Math.round(foot); if (hk < foot - 10) console.warn('the hook rides over the wall foot', hk, foot); }
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.42, fade: 260 });
+  CH.seat(cx, { sel: '.kick, .count', a: 0.42, fade: 150 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.5, height: 220 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>
