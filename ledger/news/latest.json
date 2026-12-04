@@ -1,8 +1,8 @@
 {
   "_spec": 2,
-  "checked_at": "2026-12-04T04:46:27Z",
+  "checked_at": "2026-12-04T08:21:52Z",
   "provider": "Publisher RSS and Atom",
-  "response_sha256": "bd93b9162025f18f35bb7f524795bba29a7bff6fb538a5a46eac630e1de0f9bf",
+  "response_sha256": "b2d75bc6a4e0b3b964e37a63f2403b32667a772a67ad465c8106e1e40285c19d",
   "articles": [
     {
       "title": "AI 75 – Closes Jan. 29, 2027",
@@ -69,124 +69,20 @@
     }
   ],
   "selected": {
-    "title": "Data center growth is migrating to rural areas in the state. How it’s going so far.",
-    "url": "https://www.tpr.org/economy-and-labor/2026-11-29/data-center-growth-is-migrating-to-rural-areas-in-the-state-how-its-going-so-far",
-    "first_seen_at": "2026-11-29T17:35:39Z",
-    "summary": "Data center construction is ramping up in rural counties adjacent to San Antonio, where large swaths of farming and grazing land is ripe for the taking and regulations are scarce to none.",
-    "feed": "https://www.tpr.org/index.rss",
-    "publisher": "Texas Public Radio",
+    "title": "ERCOT wants data centers to publicly disclose project details",
+    "url": "https://feeds.texastribune.org/link/16799/17555900/texas-data-centers-water-electricty-noise-information",
+    "first_seen_at": "2026-12-03T23:41:34Z",
+    "summary": "The power grid operator wants to publish data centers’ water use, electricity demand and noise levels. Only six of more than 400 projects have agreed.",
+    "feed": "https://feeds.texastribune.org/feeds/main/",
+    "publisher": "The Texas Tribune",
     "coverage": 1,
-    "score": 0.045253,
-    "priority": 4
+    "score": 0.778452,
+    "priority": 1
   },
-  "expires_at": "2026-12-06T17:35:39Z",
+  "expires_at": "2026-12-10T23:41:34Z",
   "rotation_version": 1,
   "carousel_version": 1,
   "editions": [
-    {
-      "starts_at": "2026-12-04T01:23:00Z",
-      "selected": {
-        "title": "Data center growth is migrating to rural areas in the state. How it’s going so far.",
-        "url": "https://www.tpr.org/economy-and-labor/2026-11-29/data-center-growth-is-migrating-to-rural-areas-in-the-state-how-its-going-so-far",
-        "first_seen_at": "2026-11-29T17:35:39Z",
-        "summary": "Data center construction is ramping up in rural counties adjacent to San Antonio, where large swaths of farming and grazing land is ripe for the taking and regulations are scarce to none.",
-        "feed": "https://www.tpr.org/index.rss",
-        "publisher": "Texas Public Radio",
-        "coverage": 1,
-        "score": 0.045253,
-        "priority": 4
-      },
-      "stories": [
-        {
-          "title": "Data center growth is migrating to rural areas in the state. How it’s going so far.",
-          "url": "https://www.tpr.org/economy-and-labor/2026-11-29/data-center-growth-is-migrating-to-rural-areas-in-the-state-how-its-going-so-far",
-          "first_seen_at": "2026-11-29T17:35:39Z",
-          "summary": "Data center construction is ramping up in rural counties adjacent to San Antonio, where large swaths of farming and grazing land is ripe for the taking and regulations are scarce to none.",
-          "feed": "https://www.tpr.org/index.rss",
-          "publisher": "Texas Public Radio",
-          "coverage": 1,
-          "score": 0.045253,
-          "priority": 4
-        },
-        {
-          "title": "American Airlines inventors teach AI to forecast passenger demand, plus 197 more North Texas patents",
-          "url": "https://dallasinnovates.com/american-airlines-inventors-teach-ai-to-forecast-passenger-demand-plus-197-more-north-texas-patents/",
-          "first_seen_at": "2026-12-03T14:34:21Z",
-          "summary": "Dallas-Fort Worth ranked eighth among 250 U.S. metros for patents the week of Nov. 10.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.663544,
-          "priority": 0
-        },
-        {
-          "title": "Nominations open for the 2027 AI 75",
-          "url": "https://dallasinnovates.com/nominations-open-for-the-2027-ai-75/",
-          "first_seen_at": "2026-12-01T20:48:58Z",
-          "summary": "The Dallas Regional Chamber and Dallas Innovates seek nominations for the 2027 AI 75, honoring North Texas AI leaders. Nominations close Jan. 29.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.198666,
-          "priority": 0
-        },
-        {
-          "title": "ERCOT wants data centers to publicly disclose project details",
-          "url": "https://feeds.texastribune.org/link/16799/17555900/texas-data-centers-water-electricty-noise-information",
-          "first_seen_at": "2026-12-03T23:41:34Z",
-          "summary": "The power grid operator wants to publish data centers’ water use, electricity demand and noise levels. Only six of more than 400 projects have agreed.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.863504,
-          "priority": 1
-        },
-        {
-          "title": "Texas environmental agency, employee retirement system confirm “cyber incidents” but few details",
-          "url": "https://feeds.texastribune.org/link/16799/17549512/texas-tceq-technology-outage-cybersecurity",
-          "first_seen_at": "2026-12-02T23:24:47Z",
-          "summary": "The Texas Commission on Environmental Quality said the incident happened Wednesday morning and did not provide information on whether any sensitive information has been leaked.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.428278,
-          "priority": 1
-        },
-        {
-          "title": "Dallas tech unicorn Island tops 2026 Dallas 100 ranking of region’s fastest-growing startups",
-          "url": "https://dallasinnovates.com/dallas-tech-unicorn-island-tops-2026-dallas-100-ranking-of-regions-fastest-growing-startups/",
-          "first_seen_at": "2026-12-01T21:19:25Z",
-          "summary": "Island reached a $6.4 billion valuation after raising a $400 million Series F round in September.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.201599,
-          "priority": 1
-        },
-        {
-          "title": "Study: Data centers will generate $5.1B annually for Texas by 2028 after keeping billions in tax breaks",
-          "url": "https://feeds.texastribune.org/link/16799/17546586/texas-data-center-property-tax-revenue-abatements",
-          "first_seen_at": "2026-12-01T11:00:00Z",
-          "summary": "While the facilities have garnered widespread criticism, tax revenue they generate could help pay for more social services or reduce property tax bills, economists say.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.149624,
-          "priority": 1
-        },
-        {
-          "title": "Tech Titans Awards – Closes April 16, 2027",
-          "url": "https://dallasinnovates.com/tech-titans-awards-closes-april-16-2027/",
-          "first_seen_at": "2026-11-27T11:50:12Z",
-          "summary": "For 25 years, Tech Titans has been recognizing North Texas companies and individuals that leverage technology in extraordinary ways. Nominations are open to companies and individuals transforming the high-tech industry […]",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.00958,
-          "priority": 4
-        }
-      ]
-    },
     {
       "starts_at": "2026-12-04T07:23:00Z",
       "selected": {
@@ -197,7 +93,7 @@
         "feed": "https://feeds.texastribune.org/feeds/main/",
         "publisher": "The Texas Tribune",
         "coverage": 1,
-        "score": 0.800826,
+        "score": 0.778452,
         "priority": 1
       },
       "stories": [
@@ -209,7 +105,7 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.800826,
+          "score": 0.778452,
           "priority": 1
         },
         {
@@ -220,7 +116,7 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.61538,
+          "score": 0.598187,
           "priority": 0
         },
         {
@@ -231,7 +127,7 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.184245,
+          "score": 0.179098,
           "priority": 0
         },
         {
@@ -242,7 +138,7 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.397191,
+          "score": 0.386094,
           "priority": 1
         },
         {
@@ -253,7 +149,7 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.186966,
+          "score": 0.181742,
           "priority": 1
         },
         {
@@ -264,7 +160,7 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.138763,
+          "score": 0.134886,
           "priority": 1
         },
         {
@@ -275,7 +171,7 @@
           "feed": "https://www.tpr.org/index.rss",
           "publisher": "Texas Public Radio",
           "coverage": 1,
-          "score": 0.041969,
+          "score": 0.040796,
           "priority": 4
         },
         {
@@ -286,7 +182,7 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.008885,
+          "score": 0.008637,
           "priority": 4
         }
       ]
@@ -476,14 +372,102 @@
           "priority": 4
         }
       ]
+    },
+    {
+      "starts_at": "2026-12-05T01:23:00Z",
+      "selected": {
+        "title": "Nominations open for the 2027 AI 75",
+        "url": "https://dallasinnovates.com/nominations-open-for-the-2027-ai-75/",
+        "first_seen_at": "2026-12-01T20:48:58Z",
+        "summary": "The Dallas Regional Chamber and Dallas Innovates seek nominations for the 2027 AI 75, honoring North Texas AI leaders. Nominations close Jan. 29.",
+        "feed": "https://dallasinnovates.com/feed/",
+        "publisher": "Dallas Innovates",
+        "coverage": 1,
+        "score": 0.109553,
+        "priority": 3
+      },
+      "stories": [
+        {
+          "title": "Nominations open for the 2027 AI 75",
+          "url": "https://dallasinnovates.com/nominations-open-for-the-2027-ai-75/",
+          "first_seen_at": "2026-12-01T20:48:58Z",
+          "summary": "The Dallas Regional Chamber and Dallas Innovates seek nominations for the 2027 AI 75, honoring North Texas AI leaders. Nominations close Jan. 29.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.109553,
+          "priority": 3
+        },
+        {
+          "title": "American Airlines inventors teach AI to forecast passenger demand, plus 197 more North Texas patents",
+          "url": "https://dallasinnovates.com/american-airlines-inventors-teach-ai-to-forecast-passenger-demand-plus-197-more-north-texas-patents/",
+          "first_seen_at": "2026-12-03T14:34:21Z",
+          "summary": "Dallas-Fort Worth ranked eighth among 250 U.S. metros for patents the week of Nov. 10.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.365907,
+          "priority": 0
+        },
+        {
+          "title": "ERCOT wants data centers to publicly disclose project details",
+          "url": "https://feeds.texastribune.org/link/16799/17555900/texas-data-centers-water-electricty-noise-information",
+          "first_seen_at": "2026-12-03T23:41:34Z",
+          "summary": "The power grid operator wants to publish data centers’ water use, electricity demand and noise levels. Only six of more than 400 projects have agreed.",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.476174,
+          "priority": 1
+        },
+        {
+          "title": "Texas environmental agency, employee retirement system confirm “cyber incidents” but few details",
+          "url": "https://feeds.texastribune.org/link/16799/17549512/texas-tceq-technology-outage-cybersecurity",
+          "first_seen_at": "2026-12-02T23:24:47Z",
+          "summary": "The Texas Commission on Environmental Quality said the incident happened Wednesday morning and did not provide information on whether any sensitive information has been leaked.",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.236171,
+          "priority": 1
+        },
+        {
+          "title": "Dallas tech unicorn Island tops 2026 Dallas 100 ranking of region’s fastest-growing startups",
+          "url": "https://dallasinnovates.com/dallas-tech-unicorn-island-tops-2026-dallas-100-ranking-of-regions-fastest-growing-startups/",
+          "first_seen_at": "2026-12-01T21:19:25Z",
+          "summary": "Island reached a $6.4 billion valuation after raising a $400 million Series F round in September.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.11117,
+          "priority": 4
+        },
+        {
+          "title": "Study: Data centers will generate $5.1B annually for Texas by 2028 after keeping billions in tax breaks",
+          "url": "https://feeds.texastribune.org/link/16799/17546586/texas-data-center-property-tax-revenue-abatements",
+          "first_seen_at": "2026-12-01T11:00:00Z",
+          "summary": "While the facilities have garnered widespread criticism, tax revenue they generate could help pay for more social services or reduce property tax bills, economists say.",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.082509,
+          "priority": 4
+        },
+        {
+          "title": "Data center growth is migrating to rural areas in the state. How it’s going so far.",
+          "url": "https://www.tpr.org/economy-and-labor/2026-11-29/data-center-growth-is-migrating-to-rural-areas-in-the-state-how-its-going-so-far",
+          "first_seen_at": "2026-11-29T17:35:39Z",
+          "summary": "Data center construction is ramping up in rural counties adjacent to San Antonio, where large swaths of farming and grazing land is ripe for the taking and regulations are scarce to none.",
+          "feed": "https://www.tpr.org/index.rss",
+          "publisher": "Texas Public Radio",
+          "coverage": 1,
+          "score": 0.024955,
+          "priority": 4
+        }
+      ]
     }
   ],
   "history": [
-    {
-      "url": "https://dallasinnovates.com/dallas-jobtread-software-leads-group-of-10-north-texas-companies-ranked-in-deloittes-technology-fast-500/",
-      "title": "Dallas’ JobTread Software Leads Group of 10 North Texas Companies Ranked in Deloitte’s Technology Fast 500",
-      "shown_at": "2026-11-27T07:23:00Z"
-    },
     {
       "url": "https://feeds.texastribune.org/link/16799/17537271/texas-school-vouchers-alpha-sports-academy-ai",
       "title": "Texas Sports Academy, tied to AI-driven Alpha School, is Texas’ biggest voucher recipient so far",
@@ -613,6 +597,11 @@
       "url": "https://www.tpr.org/economy-and-labor/2026-11-29/data-center-growth-is-migrating-to-rural-areas-in-the-state-how-its-going-so-far",
       "title": "Data center growth is migrating to rural areas in the state. How it’s going so far.",
       "shown_at": "2026-12-04T01:23:00Z"
+    },
+    {
+      "url": "https://feeds.texastribune.org/link/16799/17555900/texas-data-centers-water-electricty-noise-information",
+      "title": "ERCOT wants data centers to publicly disclose project details",
+      "shown_at": "2026-12-04T07:23:00Z"
     }
   ],
   "feeds": [
@@ -641,13 +630,13 @@
       "url": "https://openai.com/news/rss.xml",
       "status": "ok",
       "items": 1444,
-      "sha256": "a87f2f41d0f647c9cda32d2fc0691ebfd3167eaab2f755ffcf7766587e38ff47"
+      "sha256": "f62d480963d455c5f5c1fa5d661388e35ba00384f4eb61d2600589d1451ca1b8"
     },
     {
       "url": "https://blogs.nvidia.com/feed/",
       "status": "ok",
       "items": 18,
-      "sha256": "76a424edecae70b4c3f8595bcec7fe22db718f9cdd06b534e65e252a0461111e"
+      "sha256": "f694672290c7ef99dbc76518950e10754fc4fb1978485f2d1e4779245f31b6e5"
     },
     {
       "url": "https://blog.google/technology/ai/rss/",
@@ -657,9 +646,7 @@
     },
     {
       "url": "https://siliconangle.com/feed/",
-      "status": "ok",
-      "items": 30,
-      "sha256": "3b4e5741fffb590eae7f5c9fe2809395150e455510f08d0c86fbd05534d7841f"
+      "status": "not_modified"
     },
     {
       "url": "https://www.artificialintelligence-news.com/feed/",
@@ -673,13 +660,13 @@
     },
     {
       "url": "https://www.techspot.com/backend.xml",
-      "status": "ok",
-      "items": 30,
-      "sha256": "a00854ba034fbcc7aff3e50ae3a1033be2a7d536ccbd5660ab94e2e2ca8e75c8"
+      "status": "not_modified"
     },
     {
       "url": "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml",
-      "status": "not_modified"
+      "status": "ok",
+      "items": 60,
+      "sha256": "d76ad60f12a7ed3110821f8b64ba7da7cc63fd24adb675c6697c83400f76724f"
     },
     {
       "url": "https://www.tpr.org/index.rss",
@@ -697,17 +684,17 @@
       "etag": "\"bb28711c547b5483760e2cf6f009e390\"",
       "last_modified": "Thu, 03 Dec 2026 21:38:08 GMT",
       "failures": 0,
-      "ok_at": "2026-12-04T04:46:25Z",
+      "ok_at": "2026-12-04T08:21:51Z",
       "sha256": "82d2bb02a780bb6a168387ff53370e4c4d77abf16d141efa71344ee6914aa587",
       "parser_version": 2
     },
     "https://feeds.texastribune.org/feeds/main/": {
-      "ok_at": "2026-12-04T04:46:25Z",
+      "ok_at": "2026-12-04T08:21:51Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "e3e35d6e1a019ce872ae1383555daf4e7e9db2df794e4c739b6df7ab47feb446",
-      "etag": "\"6b12343a-a0ec\"",
-      "last_modified": "Fri, 04 Dec 2026 03:32:10 GMT"
+      "etag": "\"6b1265c1-a0ec\"",
+      "last_modified": "Fri, 04 Dec 2026 07:03:29 GMT"
     },
     "https://www.datacenterdynamics.com/en/rss/": {
       "last_modified": "Sun, 08 Nov 2026 23:12:23 GMT",
@@ -718,40 +705,40 @@
       "parser_version": 2
     },
     "https://news.mit.edu/rss/topic/artificial-intelligence2": {
-      "ok_at": "2026-12-04T04:46:25Z",
+      "ok_at": "2026-12-04T08:21:51Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "429010b5b759326c9e50278cbf4c3bf0a6c456803ac66ee86c652012560a87ee",
-      "etag": "\"1796359113\"",
-      "last_modified": "Fri, 04 Dec 2026 04:38:33 GMT"
+      "etag": "\"1796371749\"",
+      "last_modified": "Fri, 04 Dec 2026 08:09:09 GMT"
     },
     "https://openai.com/news/rss.xml": {
-      "ok_at": "2026-12-04T04:46:25Z",
+      "ok_at": "2026-12-04T08:21:51Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "a87f2f41d0f647c9cda32d2fc0691ebfd3167eaab2f755ffcf7766587e38ff47"
+      "sha256": "f62d480963d455c5f5c1fa5d661388e35ba00384f4eb61d2600589d1451ca1b8"
     },
     "https://blogs.nvidia.com/feed/": {
-      "ok_at": "2026-12-04T04:46:25Z",
+      "ok_at": "2026-12-04T08:21:51Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "76a424edecae70b4c3f8595bcec7fe22db718f9cdd06b534e65e252a0461111e",
-      "etag": "\"a2efdb12d6a02861ada97ab41e27a236-gzip\"",
-      "last_modified": "Thu, 03 Dec 2026 23:53:06 GMT"
+      "sha256": "f694672290c7ef99dbc76518950e10754fc4fb1978485f2d1e4779245f31b6e5",
+      "etag": "\"badb41e77ec10e5577fd48373a2cb5d8-gzip\"",
+      "last_modified": "Fri, 04 Dec 2026 04:39:39 GMT"
     },
     "https://blog.google/technology/ai/rss/": {
-      "ok_at": "2026-12-04T04:46:25Z",
+      "ok_at": "2026-12-04T08:21:51Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "33edb408d5d87c49b98586c3e10ca22e3014c0e1c353c556baec8f653f258fda"
     },
     "https://siliconangle.com/feed/": {
-      "ok_at": "2026-12-04T04:46:25Z",
-      "failures": 0,
-      "parser_version": 2,
-      "sha256": "3b4e5741fffb590eae7f5c9fe2809395150e455510f08d0c86fbd05534d7841f",
       "etag": "\"0f36f02915338224821f2d57f9fffab7\"",
-      "last_modified": "Fri, 04 Dec 2026 03:35:03 GMT"
+      "last_modified": "Fri, 04 Dec 2026 03:35:03 GMT",
+      "failures": 0,
+      "ok_at": "2026-12-04T08:21:51Z",
+      "sha256": "3b4e5741fffb590eae7f5c9fe2809395150e455510f08d0c86fbd05534d7841f",
+      "parser_version": 2
     },
     "https://www.artificialintelligence-news.com/feed/": {
       "etag": "\"cd8cbe1fef0e10c2eef0af3ac2847598\"",
@@ -772,21 +759,21 @@
       "parser_version": 2
     },
     "https://www.techspot.com/backend.xml": {
-      "ok_at": "2026-12-04T04:46:25Z",
+      "etag": "W/\"7b9976f57292028e3bf0896a3e7300c5\"",
       "failures": 0,
-      "parser_version": 2,
+      "ok_at": "2026-12-04T08:21:51Z",
       "sha256": "a00854ba034fbcc7aff3e50ae3a1033be2a7d536ccbd5660ab94e2e2ca8e75c8",
-      "etag": "W/\"7b9976f57292028e3bf0896a3e7300c5\""
-    },
-    "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml": {
-      "last_modified": "Thu, 03 Dec 2026 10:58:17 GMT",
-      "failures": 0,
-      "ok_at": "2026-12-04T04:46:25Z",
-      "sha256": "b2d7d84828a71ad5eed65a57c4bd4b38ecd58b46e01383166c2465061f1add91",
       "parser_version": 2
     },
+    "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml": {
+      "ok_at": "2026-12-04T08:21:51Z",
+      "failures": 0,
+      "parser_version": 2,
+      "sha256": "d76ad60f12a7ed3110821f8b64ba7da7cc63fd24adb675c6697c83400f76724f",
+      "last_modified": "Fri, 04 Dec 2026 07:43:54 GMT"
+    },
     "https://www.tpr.org/index.rss": {
-      "ok_at": "2026-12-04T04:46:25Z",
+      "ok_at": "2026-12-04T08:21:51Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "466e52ee6930a6389e351ea51d36e0cd5571b250ef14303658acccd40d1ca461"
@@ -795,7 +782,7 @@
       "etag": "W/\"d56908cafa32986d1649fe6685a79c4a\"",
       "last_modified": "Thu, 03 Dec 2026 19:34:19 GMT",
       "failures": 0,
-      "ok_at": "2026-12-04T04:46:25Z",
+      "ok_at": "2026-12-04T08:21:51Z",
       "sha256": "4c0343da908e7756407add534564651c55115f652d87d8c613ba6e96fd4c96b3",
       "parser_version": 2
     }
