@@ -1586,6 +1586,31 @@ jobs:
           python-version: "3.11"
           cache: pip
 
+      # FFMPEG IS INSTALLED IN ITS OWN STEP, ON A SHORT CLOCK, AND RETRIED.
+      #
+      # On 2026-12-03 main's guard run sat silent for twelve minutes inside the Reel step and
+      # timed out. A good run of the same step prints apt's package lines seven seconds in, and
+      # this one printed nothing at all, so it hung in `apt-get update` against a slow mirror
+      # before any Reel was rendered. The step that hung was the release gate for the site, so
+      # one stuck mirror kept the next day's article off the homepage until someone re-ran it.
+      #
+      # So each apt call is bounded by `timeout`, apt itself gives up on a dead connection after
+      # thirty seconds, and the pair is tried three times before the step fails. A failure here
+      # names the install, not the Reel, which is the same lesson as the browser install above.
+      - name: Install ffmpeg for the deck Reel
+        timeout-minutes: 8
+        run: |
+          if command -v ffmpeg >/dev/null; then exit 0; fi
+          APT="-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30"
+          for attempt in 1 2 3; do
+            if timeout 120 sudo apt-get $APT update -qq && timeout 180 sudo apt-get $APT install -y -qq ffmpeg; then
+              break
+            fi
+            echo "ffmpeg install attempt $attempt did not finish, trying again"
+            sleep 5
+          done
+          command -v ffmpeg >/dev/null || { echo "ffmpeg could not be installed after three attempts"; exit 1; }
+
       - name: The deck Reel is set from clean art, readable, and scored
         timeout-minutes: 12
         run: |
@@ -1595,7 +1620,7 @@ jobs:
           # runs a licensed track under it. The art comes from Chromium, so this is the job that
           # can prove it: it renders the plates for a released deck, builds the Reel from them,
           # and fails if the Reel fell back to whole slides, ran long, or lost its music.
-          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          command -v ffmpeg >/dev/null || { echo "ffmpeg is missing, the install step above did not run"; exit 1; }
           # Chromium is the one the step above installed from the lock; Python's Playwright 1.56
           # drives the same build.
           python -m pip install --quiet --no-deps --requirement requirements-ci.txt --requirement requirements-carousel.txt
