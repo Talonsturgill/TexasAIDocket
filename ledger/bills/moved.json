@@ -1,26 +1,41 @@
 {
  "_spec": {
   "version": 1,
-  "generated": "2026-12-03",
+  "generated": "2026-12-04",
   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/",
   "writer": "scripts/bills/tlo_collect.py",
   "note": "The AI bills that were filed or moved on this reading, for the daily routine to cover."
  },
- "date": "2026-12-03",
+ "date": "2026-12-04",
  "moved": [
   {
-   "date": "2026-12-03",
-   "slug": "hb-1363",
-   "number": "HB 1363",
+   "date": "2026-12-04",
+   "slug": "sb-481",
+   "number": "SB 481",
    "moved": [
     "filed"
    ],
    "last_action": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "action": "Filed",
     "comment": "",
-    "chamber": "House",
-    "code": "H001"
+    "chamber": "Senate",
+    "code": "S001"
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "slug": "sb-485",
+   "number": "SB 485",
+   "moved": [
+    "filed"
+   ],
+   "last_action": {
+    "date": "2026-12-03",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "Senate",
+    "code": "S001"
    }
   }
  ]
