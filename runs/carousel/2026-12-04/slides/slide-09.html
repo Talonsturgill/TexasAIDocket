@@ -1,0 +1,197 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-04, frame 9 of 9, THE LONG WAIT (the close). The reverse of frame 1: the camera hangs 60 m over the
+     near end of the line at deep dusk and looks out along it. The 345 kV conductors run away from us, tower by tower, over
+     caliche and mesquite to the campus at the far end, where the glazed end of the data hall holds a wall of window bays
+     with FIG.pass_per_100 lit in dusk gold (computed and checked in code) and the substation waits beside it. The three
+     dates ride the line as plain pills, so the distance the line covers is the wait. No logo, no legible text, no numeral
+     in the art, no real site. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:860px; width:580px; text-align:left">First energization tentatively set for Q4 2027</h1>
+<p class="dek" data-follow="22" style="left:74px; width:560px; font-size:25px; line-height:1.36; text-align:left">The date sits on ERCOT's tentative timeline, after updated models come in.</p>
+<div class="lab plain" id="lab-dec" style="font-size:24px">early December</div>
+<div class="lab plain" id="lab-feb" style="font-size:24px; white-space:normal; width:290px; text-align:left">February 1st, 2027, tentative</div>
+<div class="lab plain" id="lab-q4" style="font-size:24px">Q4 2027, tentative</div>
+
+<script>window.FIG = {"pass_per_100": 31, "fail_per_100": 69};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-04-hundredwindows-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* LOCAL FRAME: the campus stands at the origin with its glazed end facing +z. The line runs along +z toward the camera,
+ * which hangs over it at +z and looks back down -z at the campus. YAW turns the local frame so the camera looks a few
+ * degrees off the sun's own bearing: the dusk glow sits behind the campus, the facade it faces is in the violet shade,
+ * and the gold windows read against it. The key is the declared az at a deep dusk elevation, so sky and shadow agree. */
+const YAW_FROM_SUN = 30, KEY = { az: -48, el: 6 };
+const FOV = 25;
+const CAM = [-8, 14, 177];
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "ERCOT tentative timeline", counter: "09 / 09", src: "c10 c13 c14", fit: { min: 66, max: 84, maxLines: 3 } });
+
+  /* ---- HONEST: the lit bays are read from FIG and checked after the wall is built ---- */
+  const FIG = window.FIG;
+  const LIT = FIG.pass_per_100, DARK = FIG.fail_per_100, COLS = 10, ROWS = 10;
+  if (LIT + DARK !== COLS * ROWS) throw new Error('pass_per_100 + fail_per_100 is ' + (LIT + DARK) + ', the wall has ' + COLS * ROWS + ' bays');
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.5, far: 6000 });
+  const f = CH.bearing(TXT, YAW_FROM_SUN), YAW = Math.atan2(f[0], f[1]) + Math.PI, cy = Math.cos(YAW), sy = Math.sin(YAW);
+  const wp = (x, y, z) => [x * cy + z * sy, y, -x * sy + z * cy];
+  const place = (obj, x, z, ry, y) => { const p = wp(x, y || 0, z); obj.position.set(p[0], p[1], p[2]); obj.rotation.y = (ry || 0) + YAW; return obj; };
+  const rng = CH.rng(CH.SEED + 9);
+  /* CAMERA FIRST, so the road's stations can be set where the type leaves room for them */
+  const from = wp(...CAM);
+  const look = CH.aim(THREE, R, TXT, from, wp(0, 10, -8), 450, 400, FOV);
+  TXT.frame(R, { fov: FOV, from, look });
+  R.camera.updateMatrixWorld(true);
+  const onGround = (sx, sy) => { const v = new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize();
+    const t = -R.camera.position.y / v.y; if (!(t > 0)) throw new Error('screen point ' + sx + ',' + sy + ' does not meet the ground'); return R.camera.position.clone().addScaledVector(v, t); };
+  const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+
+  /* ---- THE HALL: a long insulated metal panel hall, its glazed end a wall of COLS x ROWS bays facing the line ---- */
+  const lit = [];
+  { const order = Array.from({ length: COLS * ROWS }, (_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    for (let k = 0; k < LIT; k++) lit.push(order[k]); }
+  const SX = 1.7, SY = 1.0;
+  const wall = K.make('window_wall', { cols: COLS, rows: ROWS, lit });
+  wall.scale.set(SX, SY, 1);
+  const gold = K.mat('hw-gold-bay', { color: CH.ACCENT, emissive: CH.ACCENT, emissiveIntensity: 1.0, roughness: 0.5 }, true); gold.name = 'hw-gold';
+  const shadeGlass = K.mat('hw-glass-dusk', { color: 0x5a4a9a, metalness: 0.15, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.4 }, true);
+  wall.traverse((m) => { if (!m.isMesh) return; m.receiveShadow = false; m.castShadow = false;
+    if (m.material && m.material.name === 'hw-gold') m.material = gold; else if (m.material && m.material.name === 'hw-glass') m.material = shadeGlass;
+    const P = m.geometry && m.geometry.parameters; if (P && Math.abs(P.width - 2.4) < 1e-6 && Math.abs(P.depth - 0.04) < 1e-6) { m.scale.x = 0.74; m.scale.y = 0.86; m.position.z += 0.06; } });
+  const WW = 25.5 * SX, WH = 18.6 * SY, HD = 150;
+  const hall = new THREE.Group();
+  const imp = K.mat('hall-imp-panel-paint', { color: 0xb8a8d0, metalness: 0.25, roughness: 0.55 }, true);
+  const plinthM = K.mat('hall-plinth-conc', { color: 0xc9b9a6, roughness: 0.9 }, true);
+  const body = TXT.roundedBox(WW + 1.2, WH + 1.6, HD, 0.4, imp); body.position.set(0, (WH + 1.6) / 2, -HD / 2 - 0.25); hall.add(body);
+  const plinth = TXT.roundedBox(WW + 2.4, 0.9, HD + 1.2, 0.2, plinthM); plinth.position.set(0, 0.45, -HD / 2); hall.add(plinth);
+  wall.position.set(0, 0.4, 0.1);
+  /* pilasters down the long side, so the hall reads as panel bays and not a box */
+  const pil = K.mat('hall-pilaster-paint', { color: 0xbfb6cf, metalness: 0.3, roughness: 0.5 }, true);
+  for (let z = -6; z > -HD; z -= 7.5) { const p = TXT.roundedBox(0.5, WH + 1.6, 0.9, 0.1, pil); p.position.set(-(WW + 1.2) / 2 - 0.2, (WH + 1.6) / 2, z); hall.add(p);
+    const q = p.clone(); q.position.x = -q.position.x; hall.add(q); }
+  /* the roof: rows of dry coolers, each a rounded casing with its fan shrouds */
+  const coolM = K.mat('cooler-casing-paint', { color: 0x9aa3b8, metalness: 0.5, roughness: 0.45 }, true);
+  const fanM = K.mat('cooler-fan-shroud-plastic', { color: 0x2c2a44, metalness: 0.2, roughness: 0.6 }, true);
+  for (let cx0 = -WW / 2 + 4; cx0 <= WW / 2 - 3.9; cx0 += 5.2) for (let z = -10; z > -HD + 8; z -= 15) {
+    const u = TXT.roundedBox(2.6, 1.8, 12, 0.15, coolM); u.position.set(cx0, WH + 1.6 + 0.9, z); hall.add(u);
+    for (let k = 0; k < 4; k++) { const fan = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.12, 28), fanM); fan.position.set(cx0, WH + 1.6 + 1.85, z - 4.5 + k * 3); hall.add(fan); }
+  }
+  shadowAll(hall); hall.add(wall); place(hall, 0, 0, 0); TXT.add(R, hall); TXT.contact(R, hall);
+
+  /* CHECK what was built: count the bays that carry the accent and the bays that do not */
+  { let g = 0, d = 0; wall.traverse((m) => { if (!m.isMesh || !m.geometry || !m.geometry.parameters) return; const P = m.geometry.parameters;
+      if (Math.abs(P.width - 2.4) < 1e-6 && Math.abs(P.height - 1.2) < 1e-6 && Math.abs(P.depth - 0.04) < 1e-6) { if (m.material.name === 'hw-gold') g++; else d++; } });
+    if (g !== LIT || d !== DARK) throw new Error('the wall draws ' + g + ' lit and ' + d + ' dark bays, FIG says ' + LIT + ' and ' + DARK);
+    document.body.dataset.lit = g; }
+  /* a soft bloom on each lit bay, so the gold reads at feed size; one per lit bay, so it carries the same count */
+  { hall.updateMatrixWorld(true); let n = 0;
+    wall.traverse((m) => { if (!m.isMesh || m.material !== gold) return; const q = new THREE.Vector3(); m.getWorldPosition(q);
+      const sp = CH.lampGlow(THREE, R, [q.x, q.y, q.z], CH.ACCENT, 3.0, 0); sp.material.opacity = 0.38; sp.position.add(new THREE.Vector3(...wp(0, 0, 0.6))); n++; });
+    if (n !== LIT) throw new Error('bloom on ' + n + ' bays, FIG says ' + LIT); }
+
+  /* ---- THE SUBSTATION beside the hall, its line side facing the camera ---- */
+  const sub = K.make('substation', { size: 'small', kv: 345, leads: true, seed: 4 });
+  place(sub, 44, -120, Math.PI); TXT.add(R, sub); TXT.contact(R, sub);
+
+  /* ---- THE ROAD IS THE TIMELINE: from a cattle guard under us, past a second at mid distance, to the hall's gate ---- */
+  const GATE = new THREE.Vector3(...wp(WW / 2 - 5, 0, 18));
+  const NEAR = onGround(860, 1190);
+  const dir = new THREE.Vector3().subVectors(GATE, NEAR); dir.y = 0; const RL = dir.length(); dir.normalize();
+  const ROT = Math.atan2(dir.x, dir.z);
+  const MID = NEAR.clone().addScaledVector(dir, RL * 0.5);
+  const road = K.make('caliche_road', { length: RL + 260, width: 7, curve: 0, seed: 5 });
+  road.position.copy(NEAR).addScaledVector(dir, (RL - 260) / 2 + 0); road.position.y = 0; road.rotation.y = ROT; TXT.add(R, road);
+  const stations = [];
+  [NEAR, MID].forEach((P, i) => { const cg = K.make('cattle_guard', { finish: 'galvanized', wings: true, seed: 60 + i }); cg.position.set(P.x, 0, P.z); cg.rotation.y = ROT; TXT.add(R, cg); TXT.contact(R, cg); stations.push(cg); });
+  const gate = K.make('checkpoint_gate', { boom: 0, reader: 'dark', lit: false, beacon: false });
+  gate.position.set(GATE.x, 0, GATE.z); gate.rotation.y = ROT; gate.position.addScaledVector(new THREE.Vector3(dir.z, 0, -dir.x), -5); TXT.add(R, gate); TXT.contact(R, gate);
+
+  /* ---- THE LINE comes down the road corridor: from the substation's dead end gantry, conductors sag over the road to a
+   * near tower right of the road whose crossarms crop out of the top right, and on past the camera ---- */
+  const T2 = onGround(1150, 900);
+  const T3 = T2.clone().addScaledVector(dir, -360).add(new THREE.Vector3(dir.z, 0, -dir.x).multiplyScalar(-6));
+  const LR = ROT;
+  const line = K.make('power_line', { structure: 'transmission_tower', voltage: 345, insulator: 'glass', structures: [T2, T3].map((p) => [p.x, p.z, LR]), seed: 12 });
+  TXT.add(R, line); line.updateMatrixWorld(true); sub.updateMatrixWorld(true);
+  const near = line.children.find((c) => c.userData && c.userData.attach);
+  TXT.contact(R, near);
+  { const att = near.userData.attach.filter((q) => !q.neutral).map((q) => new THREE.Vector3(q.x, q.y, q.z));
+    att.sort((u, v) => u.x - v.x || v.y - u.y);
+    const tw = att.map((q) => q.clone().applyMatrix4(near.matrixWorld));
+    const gp = []; [-11, 11].forEach((xb) => { [-4.6, 0, 4.6].forEach((dx) => gp.push(new THREE.Vector3(xb + dx, 15.5, -30))); });
+    const gw = gp.map((q) => q.applyMatrix4(sub.matrixWorld));
+    /* pair each tower phase with the gantry phase nearest it across, so no conductor crosses another */
+    const tS = tw.map((q, i) => i).sort((i, j) => { const a = new THREE.Vector3().subVectors(tw[i], near.position), b = new THREE.Vector3().subVectors(tw[j], near.position); return (a.x * dir.z - a.z * dir.x) - (b.x * dir.z - b.z * dir.x); });
+    const gS = gw.map((q, i) => i).sort((i, j) => { const a = new THREE.Vector3().subVectors(gw[i], sub.position), b = new THREE.Vector3().subVectors(gw[j], sub.position); return (a.x * dir.z - a.z * dir.x) - (b.x * dir.z - b.z * dir.x); });
+    const cond = K.mat('acsr-conductor-alu', { color: 0x4a4660, metalness: 0.8, roughness: 0.5 }, true);
+    tS.slice(0, 6).forEach((ti, k) => { const A = tw[ti], B = gw[gS[k]]; if (!B) return; const L = A.distanceTo(B), sag = L * 0.035, pts = [];
+      for (let i = 0; i <= 24; i++) { const t = i / 24; pts.push([A.x + (B.x - A.x) * t, A.y + (B.y - A.y) * t - 4 * sag * t * (1 - t), A.z + (B.z - A.z) * t]); }
+      [-0.23, 0.23].forEach((o) => { const off = pts.map((q) => [q[0] + o * dir.z, q[1], q[2] - o * dir.x]); const w = TXT.tube(off, 0.06, cond, { segments: 96, tension: 0.5, radial: 6 }); w.castShadow = true; w.userData.txBevel = false; R.scene.add(w); }); });
+  }
+
+  /* ---- THE COUNTRY: caliche ground, a ranch road to the campus, mesquite and scrub ---- */
+  TXT.ground(R, { surface: 'caliche', color: 0xd9b48c, size: 5000, tile: 6, seed: 1204 });
+  for (let i = 0; i < 70; i++) {
+    const x = -220 + rng() * 420, z = -40 + rng() * 520;
+    if ((Math.abs(x) < 40 && z < 20) || (x > 30 && x < 95 && z < 50 && z > -35)) continue;
+    { const P = new THREE.Vector3(...wp(x, 0, z)), d = P.clone().sub(NEAR), al = d.dot(dir), perp = Math.abs(d.x * dir.z - d.z * dir.x); if (perp < 9 && al > -300 && al < RL + 20) continue; }
+    { const P = wp(x, 3, z), q = CH.project(THREE, R, P); if (q[0] > 20 && q[0] < 760 && q[1] > 700 && q[1] < 1220) continue; if (q[0] > -40 && q[0] < 960 && q[1] > 120 && q[1] < 700) continue; }
+    const t = K.make('mesquite', { height: 4 + rng() * 4, spread: 5 + rng() * 5, seed: 300 + i });
+    place(t, x, z, rng() * 6); TXT.add(R, t);
+  }
+  for (let i = 0; i < 90; i++) { const x = -520 + rng() * 1040, z = -260 - rng() * 600;
+    const t = K.make('mesquite', { height: 4 + rng() * 5, spread: 6 + rng() * 6, seed: 500 + i }); place(t, x, z, rng() * 6); TXT.add(R, t); }
+  /* caliche cobble in loose groups along the road's shoulders, never an even field */
+  for (let k = 0; k < 16; k++) { const al = 20 + rng() * (RL + 120), side = rng() < 0.5 ? -1 : 1, off = side * (7 + rng() * 10);
+    const P = NEAR.clone().addScaledVector(dir, al - 60).add(new THREE.Vector3(dir.z, 0, -dir.x).multiplyScalar(off)), r = 3 + rng() * 5;
+    { const q = CH.project(THREE, R, [P.x, 0, P.z]); if (q[0] < 760 && q[1] > 820) continue; }
+    TXT.scatter(R, { kind: 'rock', count: 6 + Math.floor(rng() * 14), area: [P.x - r, P.z - r, P.x + r, P.z + r], seed: 900 + k, scale: [0.12, 0.7], colors: [0xe6d2ae, 0xcdb48c, 0xb89c78, 0xf0e2c8, 0xa88a6a], clumping: 0.4 }); }
+
+  /* ---- SKY, KEY: deep dusk, the glow low and violet above it ---- */
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2watch, { zenith: 0x170f48, horizon: 0x3a2684, haze: 0x6a3c8e, span: 0.1, glow: 0.25, horizonGlow: 0.6, clouds: 0.55, stars: 0.35, fogDensity: 0.0007 }));
+  if (R.scene.fog) { R.scene.fog.density = 0.00035; R.scene.fog.color.set(0x4a3088); }
+  const spec = CH.rigSpec(W, 120, 4096);
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts(wp(20, 0, 120), { distance: 600, shadowFar: 1600, normalBias: 0.04 }), { light: KEY }));
+  CH.unacne(R, 0.06);
+
+  /* ---- THE DATES ON THE ROAD, near to far, each by a short leader to its station ---- */
+  const pinAt = (id, P, side, dy) => { const at = CH.project(THREE, R, [P.x, P.y, P.z]), el = document.getElementById(id);
+    const w = el.getBoundingClientRect().width, h = el.getBoundingClientRect().height;
+    let x = side === 'L' ? at[0] - 46 - w : at[0] + 46; x = Math.max(80, Math.min(1000 - w, x)); const y = at[1] + (dy || 0) - h / 2;
+    el.style.left = Math.round(x) + 'px'; el.style.top = Math.round(y) + 'px';
+    const ex = Math.max(x, Math.min(x + w, at[0])), ey = Math.max(y, Math.min(y + h, at[1]));
+    CH.leader(THREE, R, [ex, ey], [P.x, P.y, P.z], id); };
+  pinAt('lab-dec', new THREE.Vector3(NEAR.x, 1.2, NEAR.z), 'R', -70);
+  pinAt('lab-feb', new THREE.Vector3(MID.x, 1.2, MID.z), 'L', 44);
+  pinAt('lab-q4', new THREE.Vector3(GATE.x, 1.5, GATE.z), 'L', 30);
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.46, fade: 300 }); CH.seat(cx, { sel: '.count', a: 0.3, fade: 140 });
+  CH.seat(cx, { sel: '.kick', a: 0.3, fade: 70 });
+  CH.seat(cx, { sel: '.count', a: 0.3, fade: 70 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.5, height: 220 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

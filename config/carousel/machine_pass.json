@@ -1,41 +1,34 @@
 {
- "last_pass": "2026-11-29",
+ "last_pass": "2026-12-04",
  "themes": [
   {
-   "theme": "render artifact (banding, aliasing, facets, stripes), with round 3's top ranked defect, no. 90 frame 8's streak banded metal (queue procedural-metal-texture-aliases-to-moire)",
-   "runs": 4,
-   "rounds": 8,
-   "action": "fixed",
-   "what": "K.machinedFinish and machined_plate lifted into assets/js/kit/industry.js from no. 90 frame 5's cure, with a two pixel sampling floor and scratches at every angle; scripts/carousel/kit_machined_check.mjs checks them."
-  },
-  {
-   "theme": "accent meaning drifts across bespoke frames (queue, repeat 2: nos. 81, 85, 90)",
+   "theme": "claim text outruns its quote (queue claim-text-outruns-its-quote-unchecked, repeat 2: nos. 92, 93, 94; integrity hard fails no. 92 r1 and r2, no. 94 r2)",
    "runs": 3,
    "rounds": null,
-   "action": "fixed in part, escalated",
-   "what": "scripts/carousel/accent_spine.py, wired into panel_ready for runs after 2026-11-29, refuses a meaning joined by 'or' and a brief that does not carry it. It catches no. 90 and not nos. 81 or 85. The critic check is UPGRADE_BACKLOG 2026-11-29 item 2."
-  },
-  {
-   "theme": "stale needs_review misleads scorers (queue, no. 90)",
-   "runs": 1,
-   "rounds": 2,
    "action": "fixed",
-   "what": "art_preflight --settle recomputes needs_review from the record's bindings, and check fails a disagreeing list for runs after 2026-11-29."
+   "what": "scripts/carousel/claim_scope.py, run by claims_check --date at Phase 6 and by panel_ready before every round for runs after 2026-12-04. The fact-checker brief, the Phase 15 line and a GATE_LESSONS entry are UPGRADE_BACKLOG 2026-12-04 items 1 to 3."
   },
   {
-   "theme": "art preflight blocks the panel on repair (queue, repeat 2: nos. 88, 89, 90)",
-   "runs": 3,
-   "rounds": null,
-   "action": "escalated",
-   "what": "No. 90's four readings are the floor an exact-pixel binding allows. Lowering them is a ruling. UPGRADE_BACKLOG 2026-11-29 item 1."
-  },
-  {
-   "theme": "primitive or low-poly model where a kit model belongs; type sitting on or fighting the art",
+   "theme": "largest object unmodelled (slab, bare wall, clean clay)",
    "runs": 5,
-   "rounds": 15,
+   "rounds": 13,
    "action": "deferred",
-   "what": "The kit lift above answers the metal half of the first theme. The second spans a dozen frames with different fixes, and its helper (txlook.js typeSeat) is human."
+   "what": "A composition defect with a different fix on every frame. No judge named one model as the fix in two runs."
+  },
+  {
+   "theme": "primitive or low-poly model where a kit model belongs, with kit-person-reads-as-mannequin-within-two-metres (queue repeat 12)",
+   "runs": 5,
+   "rounds": 12,
+   "action": "deferred",
+   "what": "The mannequin person was worked by three passes in November and is still charged. Its face, hand and hair lift does not fit this pass's time box and is the next pass's first job."
+  },
+  {
+   "theme": "type sitting on or fighting the art",
+   "runs": 5,
+   "rounds": 12,
+   "action": "deferred",
+   "what": "Its seat helper (txlook.js) is human lane, as on 2026-11-29."
   }
  ],
- "note": "Written by the weekly machine pass (prompts/daily_routine.md Phase 17) when it ships. Read by scripts/carousel/machine_due.py. Theme counts are from out/2026-11-29/week_digest.md, five shipped runs. Queue themes' run counts are the distinct decks their queue lines name. Rounds were not counted for them, except stale needs_review, whose queue line names rounds 2 and 3."
+ "note": "Written by the weekly machine pass (prompts/daily_routine.md Phase 17) when it ships. Read by scripts/carousel/machine_due.py. Theme counts are from out/2026-12-04/week_digest.md, five shipped runs. The queue theme's run count is the distinct decks its queue line names; its rounds were not counted."
 }

@@ -1,0 +1,228 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-04, frame 7 of 9, THE COOLING EXCEPTION (c15). LOOK V2 watch. Panel repair, round 3. An air cooled
+     chiller, seen from a raised three quarter, stands on the deck's violet sweep: its fan deck of guarded circular fans and
+     its V coils fill the lower two thirds. A small closed padlock, shackle through the hasp staple, locks the control panel
+     at the near end: pending, nothing granted. Along the base runs a full width machined steel rule with one notch per day
+     of the grace period, read from FIG. No accent, no legible text, numeral or logo in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:150px; width:920px; text-align:left; text-wrap:balance">A pending rule would give cooling load 365 days</h1>
+<p class="dek" data-follow="26" style="left:82px; width:900px; font-size:27px; line-height:1.36; text-align:left">NOGRR 289 would allow that long after a large computational load's in-service date, when its cooling load can't meet ride-through. It is still pending.</p>
+<div class="lab plain" id="lab-grace" style="font-size:28px; padding:8px 20px 9px; left:600px; top:900px"></div>
+
+<script>window.FIG = {"cooling_grace_days": 365};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-04-hundredwindows-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const KEY = { az: -62, el: 36 }, FOV = 34;
+
+window.renderReady = (async () => {
+  /* ---- HONEST: the one figure is read from FIG; the rule's notches and the pill are built from it ---- */
+  const FIG = window.FIG, DAYS = FIG.cooling_grace_days;
+  if (Object.keys(FIG).length !== 1 || !Number.isInteger(DAYS) || DAYS <= 0) throw new Error('FIG must carry exactly cooling_grace_days');
+  const pillText = DAYS + ' days, pending';
+  if (pillText !== '365 days, pending') throw new Error('the pill "' + pillText + '" differs from the brief label');
+  document.getElementById('lab-grace').textContent = pillText;
+  if (document.getElementById('hook').textContent.indexOf(DAYS + ' days') < 0) throw new Error('the headline does not carry FIG.cooling_grace_days');
+
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "NOGRR 289, pending", counter: "07 / 09", src: "c15 c19", fit: { min: 64, max: 78, maxLines: 2 } });
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 400, fog: 0 });
+  /* the deck's violet sweep: violet floor and wall, no peach floor and no accent strip in the reflections */
+  TXT.studio(R, Object.assign(CH.studioOpts({ w: 30, d: 26 }), { w: 140, d: 70, h: 70, radius: 10, env: 0.95, hemi: 0.6, accentStrip: 0,
+    floor: '#7656d6', wall: '#4a3ab0', top: '#2a1f78' }));
+
+  /* ---- THE CHILLER: pale rose cream paint so it stands off the violet; fan guards in light steel so the circles read ---- */
+  const ch = K.make('chiller', { fans: 3, color: 0xa9b0cc, seed: 7 });
+  TXT.add(R, ch);
+  const bb0 = new THREE.Box3().setFromObject(ch), L = bb0.max.x - bb0.min.x;
+  /* THE V COILS: the fin pack's sub pixel fins are drawn instead as a fin face at a readable pitch (illustrative): bright
+   * lavender fin edges over deep violet tube rows, so the coil reads as finned at feed size */
+  const finTex = CH.canvasTex(THREE, 128, 128, (g, w, h) => {
+    g.fillStyle = '#2c1f5c'; g.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 32) { const gr = g.createLinearGradient(x, 0, x + 32, 0); gr.addColorStop(0, 'rgba(150,120,210,0)'); gr.addColorStop(0.35, 'rgba(236,212,250,0.95)'); gr.addColorStop(0.55, 'rgba(150,120,210,0.3)'); gr.addColorStop(1, 'rgba(150,120,210,0)'); g.fillStyle = gr; g.fillRect(x, 0, 32, h); }
+    for (let y = 0; y < h; y += 32) { g.fillStyle = 'rgba(30,14,60,0.7)'; g.fillRect(0, y + 13, w, 5); }
+  });
+  const coilFace = new THREE.MeshPhysicalMaterial({ name: 'coil-face-alu-fin', color: 0x3a3060, map: finTex, metalness: 0.4, roughness: 0.45, envMapIntensity: 0.7 });
+  coilFace.userData.txSurface = false;
+  let guards = 0, fins = 0;
+  ch.traverse((m) => { if (!m.isMesh || !m.material) return; const n = m.material.name || '';
+    if (/hmi-screen-glass|warning-label-sticker|rating-plate-stainless/.test(n)) m.visible = false;
+    else if (/fan-guard-wire/.test(n)) { m.material = m.material.clone(); m.material.color = new THREE.Color(0xd9d4e6); m.material.metalness = 0.85; m.material.roughness = 0.3; guards++; }
+    else if (/fan-blade/.test(n)) { m.material = m.material.clone(); m.material.color = new THREE.Color(0x3b2c70); }
+    else if (/coil-fin-alu/.test(n)) { m.visible = false; fins++; }
+    else if (/coil-core-copper-fin/.test(n)) { m.material = coilFace; }
+    else if (/coil-return-bend-copper/.test(n)) { m.material = m.material.clone(); m.material.color = new THREE.Color(0x9a6aa8); }
+    else if (/cabinet-latch/.test(n)) { m.material = m.material.clone(); m.material.color = new THREE.Color(0x3a2c66); } });
+  if (!guards || !fins) throw new Error('the chiller came back without fan guards or coil fins');
+  /* the fin bank rebuilt at a readable pitch (illustrative): bright aluminium fins edge on over the dark coil core, in the
+   * kit's own coil frame (3 bays, tilted 0.18 rad), on the +z side the lens sees */
+  { const n = 3, Lk = n * 1.9 + 0.7, Wk = 2.26, cy = 1.25, bayW = (Lk - 0.7) / n, x0 = -Lk / 2 + 0.35, tilt = 0.18, cl = (2.5 - cy - 0.1) / Math.cos(tilt), fd = 0.055, rec = 0.025, FP = 0.05;
+    const gs = new THREE.Group(); gs.position.set(0, cy + 0.02, Wk / 2 - 0.125); const gt = new THREE.Group(); gt.rotation.x = tilt; gs.add(gt); ch.add(gs);
+    const finM2 = new THREE.MeshPhysicalMaterial({ name: 'coil-fin-bank-alu', color: 0x7c86aa, metalness: 0.75, roughness: 0.34, envMapIntensity: 0.45 });
+    const xs = []; for (let i = 0; i < n; i++) { const bx = x0 + (i + 0.5) * bayW, fw = bayW - 0.08; for (let x = bx - fw / 2 + FP / 2; x < bx + fw / 2; x += FP) xs.push(x); }
+    const fb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.006, cl - 0.07, fd * 0.7), finM2, xs.length), o = new THREE.Object3D();
+    xs.forEach((x, i) => { o.position.set(x, cl / 2, -rec - fd / 2); o.updateMatrix(); fb.setMatrixAt(i, o.matrix); });
+    fb.instanceMatrix.needsUpdate = true; fb.userData.txBevel = false; fb.castShadow = true; fb.receiveShadow = true; gt.add(fb); }
+
+  /* ---- THE PADLOCK, CLOSED: shackle seated in both holes and run through the hasp staple's eye ---- */
+  const lockG = new THREE.Group();
+  const brushTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { g.fillStyle = '#d8d4e0'; g.fillRect(0, 0, w, h); const rn = CH.rng(707);
+    for (let y = 0; y < h; y++) { g.fillStyle = (rn() < 0.5 ? 'rgba(255,255,255,' : 'rgba(70,60,90,') + (0.04 + rn() * 0.12).toFixed(3) + ')'; g.fillRect(0, y, w, 1); } });
+  const castM = new THREE.MeshPhysicalMaterial({ name: 'padlock-body-cast-steel', color: 0x8d86b4, map: brushTex, metalness: 0.7, roughness: 0.34 });
+  const shackleM = new THREE.MeshPhysicalMaterial({ name: 'padlock-shackle-brushed-steel', color: 0xd6d0f0, metalness: 0.6, roughness: 0.28, envMapIntensity: 0.45 });
+  const plateM = new THREE.MeshPhysicalMaterial({ name: 'hasp-plate-galv-steel', color: 0x9c92c8, metalness: 0.5, roughness: 0.42, envMapIntensity: 0.5 });
+  const darkM = new THREE.MeshStandardMaterial({ name: 'keyway-shadow', color: 0x1a1236, roughness: 0.9 });
+  /* the hasp: a slotted plate across the door seam, and the staple standing out of the slot as an upright eye */
+  const SR = 0.012, ST = 0.008, SRAD = 0.038, stapleY = 0.05, SZ = SRAD * 0.55;   /* shackle plane z, inside the eye */
+  const hasp = TXT.roundedBox(0.08, 0.2, 0.008, 0.004, plateM); hasp.position.set(0, stapleY + 0.05, 0.004); lockG.add(hasp);
+  const staple = new THREE.Mesh(new THREE.TorusGeometry(SRAD, ST, 14, 40, Math.PI), plateM);
+  staple.rotation.set(0, -Math.PI / 2, 0); staple.position.set(0, stapleY, 0.008); lockG.add(staple);   /* an arc in the y z plane, bulging out of the door */
+  /* the body hangs below; its top is under the staple by the shackle's height */
+  const BW = 0.15, BH = 0.12, BD = 0.044, SW = 0.07, SH = 0.06;
+  const apexY = stapleY - SRAD * 0.15;                    /* the shackle's crown passes through the eye just under its centre */
+  const top = apexY - SW / 2 - SH, bodyY = top - BH / 2;
+  const body = TXT.roundedBox(BW, BH, BD, 0.018, castM, { segments: 6 }); body.position.set(0, bodyY, SZ); lockG.add(body);
+  const key = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.002, 24), darkM); key.position.set(0, bodyY - BH / 2 - 0.0008, SZ); lockG.add(key);
+  const pts = [];
+  for (let i = 0; i <= 6; i++) pts.push(new THREE.Vector3(-SW / 2, top - 0.02 + (SH + 0.02) * i / 6, SZ));
+  for (let i = 1; i < 16; i++) { const t = Math.PI - Math.PI * i / 16; pts.push(new THREE.Vector3(Math.cos(t) * SW / 2, top + SH + Math.sin(t) * SW / 2, SZ)); }
+  for (let i = 0; i <= 6; i++) pts.push(new THREE.Vector3(SW / 2, top + SH - (SH + 0.02) * i / 6, SZ));
+  const shackle = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'centripetal'), 120, SR, 20, false), shackleM);
+  shackle.userData.txBevel = false; lockG.add(shackle);
+  /* CLOSED, checked: both legs end inside the body, and the crown passes inside the staple's eye */
+  { const a = pts[0], b = pts[pts.length - 1], crown = new THREE.Vector3(0, top + SH + SW / 2, SZ);
+    if (a.y > top || b.y > top) throw new Error('a shackle leg is not seated in the body: the lock would read open');
+    const dz = crown.z - 0.008, dy = crown.y - stapleY, inEye = Math.hypot(dy, dz) + SR < SRAD - ST * 0.5 + 0.004 && dz > SR * 0.6;
+    if (!inEye) throw new Error('the shackle crown misses the staple eye (dy ' + dy.toFixed(3) + ', dz ' + dz.toFixed(3) + ')'); }
+  lockG.rotation.y = -Math.PI / 2;                     /* local front +z faces the panel's -x doors */
+  lockG.position.set(-L / 2 + 0.005 - 0.0, 1.32, 0);   /* placed on the door seam below, once the panel face is measured */
+  ch.add(lockG);
+
+  /* ---- CAMERA: a raised three quarter off the panel end and the long +z side ---- */
+  const ELEV = 25 * Math.PI / 180, YAW = 46 * Math.PI / 180;   /* yaw from +z toward -x */
+  const C = new THREE.Vector3(0, 1.05, 0);
+  const camDir = new THREE.Vector3(-Math.sin(YAW) * Math.cos(ELEV), Math.sin(ELEV), Math.cos(YAW) * Math.cos(ELEV));
+  let dist = 16, FROM, LOOK;
+  const shoot = () => { FROM = C.clone().addScaledVector(camDir, dist).toArray(); LOOK = CH.aim(THREE, R, TXT, FROM, C.toArray(), 555, 800, FOV); TXT.frame(R, { fov: FOV, from: FROM, look: LOOK }); };
+  const BOX = [-L / 2 - 0.5, L / 2 + 0.3, 0, 2.8, -1.2, 1.2];
+  const span = () => { const xs = [], ys = []; for (const x of BOX.slice(0, 2)) for (const y of BOX.slice(2, 4)) for (const z of BOX.slice(4, 6)) { const q = CH.project(THREE, R, [x, y, z]); xs.push(q[0]); ys.push(q[1]); }
+    const x0 = Math.min(...xs), y0 = Math.min(...ys); return [x0, y0, Math.max(...xs) - x0, Math.max(...ys) - y0]; };
+  let AY = 760;
+  const shoot2 = () => { FROM = C.clone().addScaledVector(camDir, dist).toArray(); LOOK = CH.aim(THREE, R, TXT, FROM, C.toArray(), 660, AY, FOV); TXT.frame(R, { fov: FOV, from: FROM, look: LOOK }); };
+  const TOP = document.querySelector('.dek').getBoundingClientRect().bottom + 28;
+  for (let it = 0; it < 12; it++) { shoot2(); const r = span(); dist *= Math.pow(r[2] / 720, 0.9); AY += (TOP - r[1]) * 0.8; }
+  shoot2();
+
+  /* the panel face: find it by its door material's world box, and seat the lock on the seam */
+  { let px = -(3 * 1.9 + 0.7) / 2 - 0.466; const pxKit = px; ch.updateMatrixWorld(true); lockG.visible = false;
+    const rc0 = new THREE.Raycaster(new THREE.Vector3(-20, 1.32, 0.2), new THREE.Vector3(1, 0, 0)), hits = rc0.intersectObject(ch, true).filter((h) => h.object.visible);
+    lockG.visible = true;
+    if (!hits.length) throw new Error('no panel door found for the lock'); px = hits[0].point.x - 0.002; document.body.dataset.doorX = px.toFixed(3) + '/' + pxKit.toFixed(3);
+    lockG.position.set(px, 1.32, 0); }
+  /* the lock reads as a small detail: about seventy px across, drawn a little oversized to illustrate */
+  const lockSpan = () => { lockG.updateMatrixWorld(true); const xs = [];
+    [[-BW / 2, bodyY], [BW / 2, bodyY], [0, apexY + SW / 2]].forEach(([x, y]) => xs.push(CH.project(THREE, R, new THREE.Vector3(x, y, SZ).applyMatrix4(lockG.matrixWorld).toArray())[0]));
+    return Math.max(...xs) - Math.min(...xs); };
+  for (let it = 0; it < 6; it++) lockG.scale.multiplyScalar(Math.min(4, 40 / Math.max(1, lockSpan())));
+  lockG.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+
+  /* ---- THE RULE: a thick brushed steel bar lying on the floor. Day zero is at the chiller's base rail, and the bar runs out
+   * across the floor toward the viewer to day 365. One notch per day read from FIG, cut across its top face, every seventh
+   * notch long and deep. No numeral is cut. The count is checked as built. ---- */
+  R.camera.updateMatrixWorld(true);
+  const rayFloor = (sx, sy) => { const v = new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize();
+    const t = -R.camera.position.y / v.y; return R.camera.position.clone().addScaledVector(v, t); };
+  const Wk = 2.26, Lk = 3 * 1.9 + 0.7;
+  const START = new THREE.Vector3(0.35, 0, Wk / 2 + 0.05);          /* day zero, against the base rail on the long side */
+  const END = rayFloor(200, 1168);                                   /* day 365, near the lens at the lower left */
+  const BAR = END.clone().sub(START), BLEN = BAR.length(), BW2 = 0.62, BH2 = 0.12;
+  const barG = new THREE.Group(); barG.position.copy(START); barG.rotation.y = Math.atan2(-BAR.z, BAR.x); TXT.add(R, barG);
+  const steelTex = CH.canvasTex(THREE, 1024, 64, (g, w, h) => { g.fillStyle = '#dcdbe6'; g.fillRect(0, 0, w, h); const rn = CH.rng(365);
+    for (let y = 0; y < h; y++) { g.fillStyle = (rn() < 0.5 ? 'rgba(255,255,255,' : 'rgba(60,56,90,') + (0.04 + rn() * 0.12).toFixed(3) + ')'; g.fillRect(0, y, w, 1); } }, [4, 1]);
+  const barM = new THREE.MeshPhysicalMaterial({ name: 'scale-bar-brushed-steel', color: 0xc6cbe0, map: steelTex, metalness: 0.8, roughness: 0.32, anisotropy: 0.8, envMapIntensity: 0.9 });
+  barM.userData.txSurface = false;
+  const bar = TXT.roundedBox(BLEN, BH2, BW2, 0.022, barM, { segments: 5 }); bar.position.set(BLEN / 2, BH2 / 2, 0); bar.castShadow = true; bar.receiveShadow = true; barG.add(bar);
+  const N = DAYS, m0 = 0.06, pitch = (BLEN - 2 * m0) / N;
+  const grooveM = new THREE.MeshStandardMaterial({ name: 'bar-notch-engraving', color: 0x160c34, roughness: 0.8 }); grooveM.userData.txSurface = false;
+  const lipM = new THREE.MeshStandardMaterial({ name: 'bar-notch-lip', color: 0xf4f2ff, roughness: 0.3, metalness: 0.4 }); lipM.userData.txSurface = false;
+  const tg = new THREE.BoxGeometry(1, 1, 1);
+  const ticks = new THREE.InstancedMesh(tg, grooveM, N), lips = new THREE.InstancedMesh(tg, lipM, N), o3 = new THREE.Object3D();
+  let weeks = 0;
+  for (let i = 0; i < N; i++) { const day = i + 1, wk = day % 7 === 0, last = day === N, x = m0 + pitch * day;
+    const across = last ? BW2 * 0.94 : wk ? BW2 * 0.8 : BW2 * 0.34, wid = wk || last ? pitch * 0.62 : pitch * 0.34, zc = BW2 / 2 - across / 2 - BW2 * 0.03;
+    if (wk) weeks++;
+    o3.position.set(x - (wk || last ? pitch * 0.2 : 0), BH2 + 0.0008, zc); o3.scale.set(wid, 0.004, across); o3.updateMatrix(); ticks.setMatrixAt(i, o3.matrix);
+    o3.position.set(x - (wk || last ? pitch * 0.2 : 0) + wid / 2 + 0.003, BH2 + 0.001, zc); o3.scale.set(wk || last ? 0.006 : 0.0001, 0.003, across); o3.updateMatrix(); lips.setMatrixAt(i, o3.matrix); }
+  [ticks, lips].forEach((t) => { t.instanceMatrix.needsUpdate = true; t.userData.txBevel = false; t.castShadow = false; barG.add(t); });
+  if (ticks.count !== DAYS) throw new Error('the bar carries ' + ticks.count + ' notches, FIG.cooling_grace_days is ' + DAYS);
+  if (weeks !== Math.floor(DAYS / 7)) throw new Error('long notches ' + weeks + ' differ from the weeks in FIG');
+  document.body.dataset.notches = ticks.count;
+  /* the bar must lie clear of the machine: every point from day zero outward sits outside the chiller's footprint */
+  for (let k = 1; k <= 20; k++) { const q = START.clone().addScaledVector(BAR, k / 20);
+    if (q.x > -Lk / 2 - 0.55 && q.x < Lk / 2 + 0.35 && Math.abs(q.z) < Wk / 2 + 0.03) throw new Error('the bar runs into the chiller at ' + k + '/20'); }
+
+  /* the plinth the control cabinet stands on, so nothing hangs under it, and a dark violet contact pool under the base rail */
+  { const pl = TXT.roundedBox(0.44, 0.25, Wk - 0.36, 0.012, new THREE.MeshPhysicalMaterial({ name: 'cabinet-plinth-steel-paint', color: 0x3a3258, roughness: 0.6, metalness: 0.2 }));
+    pl.position.set(-Lk / 2 - 0.22, 0.125, 0); pl.castShadow = true; pl.receiveShadow = true; ch.add(pl);
+    const pt = CH.canvasTex(THREE, 256, 128, (g, w, h) => { g.fillStyle = 'rgba(0,0,0,0)'; g.fillRect(0, 0, w, h); g.filter = 'blur(14px)'; g.fillStyle = 'rgba(22,10,56,0.92)'; g.fillRect(26, 26, w - 52, h - 52); });
+    const pool = new THREE.Mesh(new THREE.PlaneGeometry(Lk + 1.6, Wk + 0.9), new THREE.MeshBasicMaterial({ map: pt, transparent: true, depthWrite: false }));
+    pool.rotation.x = -Math.PI / 2; pool.position.set(-0.2, 0.004, 0); pool.userData.txBevel = false; pool.renderOrder = 1; ch.add(pool); }
+
+  TXT.contact(R, ch, { opacity: 1 });
+  TXT.weather(R, { grime: 0.18, height: 0.6, mottle: 0.14, skip: ['padlock-body-cast-steel', 'padlock-shackle-brushed-steel', 'scale-bar-brushed-steel', 'bar-notch-engraving', 'bar-notch-lip', 'cabinet-plinth-steel-paint'] });
+
+  /* ---- KEY: high front left, so the fan deck and the panel end take the light and the long side turns to rose ---- */
+  CH.KEY_SCALE = 1.0;
+  const spec = CH.rigSpec(W, 16, 4096); spec.key = Object.assign({}, spec.key, { radius: 3 });
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts(C.toArray(), { distance: 40, shadowFar: 100, normalBias: 0.01 }), { light: KEY }));
+  CH.unacne(R, 0.01);
+
+  /* ---- THE CHECKS ---- */
+  const rc = span(), db = document.querySelector('.dek').getBoundingClientRect();
+  document.body.dataset.chiller = rc.map(Math.round).join(',');
+  if (rc[2] < 540) throw new Error('the chiller spans ' + Math.round(rc[2]) + ' px, under half the frame');
+  if (rc[1] < db.bottom + 10) throw new Error('the chiller rises into the type at y ' + Math.round(rc[1]));
+  const lw = lockSpan(); document.body.dataset.lockWidth = Math.round(lw);
+  if (lw < 35 || lw > 110) throw new Error('the lock spans ' + Math.round(lw) + ' px, not a small detail');
+  const pS = CH.project(THREE, R, START.toArray()), pE = CH.project(THREE, R, END.toArray());
+  document.body.dataset.bar = [pS, pE].map((q) => q.map(Math.round).join(',')).join(' ');
+  if (pE[0] < 70 || pE[1] > 1200) throw new Error('the bar leaves the safe margin at ' + pE.map(Math.round));
+  if (Math.hypot(pE[0] - pS[0], pE[1] - pS[1]) < 520) throw new Error('the bar is too short on screen to read its weeks');
+
+  /* ---- THE PILL: above the bar's day 365 notch, its leader down to that notch ---- */
+  const lab = document.getElementById('lab-grace'), lb = lab.getBoundingClientRect();
+  barG.updateMatrixWorld(true);
+  const endW = new THREE.Vector3(m0 + pitch * N, BH2, 0).applyMatrix4(barG.matrixWorld), endS = CH.project(THREE, R, endW.toArray());
+  const lx = Math.round(endS[0] + 165), ly = Math.round(endS[1] - lb.height + 4);
+  if (lx + lb.width > 1000) throw new Error('the pill leaves the safe margin');
+  lab.style.left = lx + 'px'; lab.style.top = ly + 'px';
+  CH.leader(THREE, R, [lx + 6, ly + lb.height - 6], endW.toArray(), "the bar's day 365 notch");
+
+  const cx = CH.develop(await TXT.snapshot(R), gl);
+  CH.seat(cx, { a: 0.28, fade: 260 });
+  CH.seat(cx, { sel: '.kick, .count', a: 0.22, fade: 140 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.8, height: 200 });
+  CH.seat(cx, { sel: '.tx-site, .src', a: 0.5, fade: 120 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

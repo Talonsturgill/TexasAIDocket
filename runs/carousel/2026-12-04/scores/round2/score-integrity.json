@@ -1,0 +1,74 @@
+{
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.3,
+   "why": "Every frame a different world; frame 3 counts 31 lit bays and frame 9 also 31; frame 4 relief measured. Frame 7 reads as an electrical cabinet with an oversized padlock, fan deck a ghost; frame 6 lower 45 percent empty road, thin boom; frame 5 generic red frames, test leads unreadable; frame 1 horizon ledge."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.5,
+   "why": "Spine holds; accent means one thing on 2, 3 and 9; windows motif 3 to 8 to 9. Frames 4 and 5 drift into terracotta and ochre."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 6.0,
+   "why": "Round 1 repairs landed (c18, tested-LCL base, c15 and c19 verbatim, c12 scope). New defect: caption and c12 gloss QSA as a stability assessment, which neither fetched source defines; page 6 lists Stability Study and QSA as separate phases. Slide 6 drops NOG 2.15 scope; open padlock and 31 lit windows beside Q4 2027 lean toward outcomes."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 7.5,
+   "why": "Who, what, gate and dates clear; the stake for an ordinary Texan never said."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "Cover number earns the swipe; frame 3 the turn; frame 7 a side branch; 8 and 9 overlap on dates."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Clean and sober but regulator-shaped; 'large computational loads' repeats; caption opens on a flat date line."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "Subjects new against recent decks; violet palette familiar."
+  }
+ ],
+ "weighted_score": 7.11,
+ "hard_fails": [
+  "Unverified fact presented as verified: the caption's 'the stability assessment ERCOT calls a QSA' and claim c12's text gloss QSA, but no fetched source defines or expands QSA, and ERCOT's page 6 lists Stability Study and QSA as separate phases. Repair by sourcing the definition or cutting the gloss."
+ ],
+ "ship": false,
+ "one_sentence_fix": "Source or delete the QSA gloss, then rebuild frame 7 so the fan deck and V coils fill the frame with the padlock a small detail.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 7,
+   "problem": "Reads as a plum electrical cabinet with an oversized padlock; fan deck a ghost.",
+   "fix": "Three-quarter view from above, fan grilles and V-coil fins fill upper two thirds, padlock a small detail."
+  },
+  {
+   "slide": 6,
+   "problem": "Lower 45 percent empty road, boom a thin stick, campus near black.",
+   "fix": "Camera at boom height near the cabinet, boom runs off the right edge, crop road, lift campus to violet glass."
+  },
+  {
+   "slide": 5,
+   "problem": "Generic red frames; test leads unreadable.",
+   "fix": "Visible coloured leads, unwired frame clearly outside the fence, palette toward violet."
+  },
+  {
+   "slide": 1,
+   "problem": "Horizon ledge and empty upper-right sky.",
+   "fix": "Haze the horizon, swing camera so conductors cross the upper right."
+  }
+ ]
+}

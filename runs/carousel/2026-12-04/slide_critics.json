@@ -1,0 +1,420 @@
+[
+ {
+  "slide": 4,
+  "score": 5.8,
+  "points": {
+   "only_this_sentence": 4,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 6,
+   "honest": 9
+  },
+  "fixes": [
+   "Replace the plain bars with fills that show what failed: the left channel's 68 as tripped or slumped load cartridges dropped out of their seats, the right channel's 24 as cartridges lifting slowly back into place, counted from window.FIG.",
+   "Make the shared-failure notch a deliberate lit feature with a bevelled throat and a few cartridges bridging both channels, or cut it, and give the plate a caliche bed with a contact shadow and raking light so it is not a tray on flat violet paper."
+  ],
+  "verdict": "rebuild",
+  "render_sha256": "170bbd6a4ed0ec0bd1f231daac630c243377e4450389601a9c96f455419d83e6",
+  "round": 1
+ },
+ {
+  "slide": 6,
+  "score": 6.9,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 6,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Drop the camera to boom height and push in until the lowered boom fills the frame, the striped arm coming toward the lens from the lower left, the dark campus filling the middle band, so the bottom third is no longer empty caliche.",
+   "Finish the booth and the campus: a glazed booth window glowing in the tone's coral, a lit beacon, a roof overhang and light spilling onto road and boom; a dark ribbed campus facade with dark rooftop units, still with no lit window."
+  ],
+  "verdict": "rework",
+  "render_sha256": "c1789967f5f758a6458ea9c787743ff7bf0870efb27f31b120a902c2c5e8a39d",
+  "round": 1
+ },
+ {
+  "slide": 7,
+  "score": 6.4,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 7,
+   "composed": 6,
+   "crafted": 6,
+   "unlike_neighbours": 7,
+   "honest": 9
+  },
+  "fixes": [
+   "Make the open padlock carry the frame: camera down and in so the control panel and hasp sit in the lower third at about a quarter of the frame width, the lock modelled as one piece with a brushed steel shackle clearly unlatched and a real contact shadow, the fan deck falling away behind.",
+   "Give the V-coil faces dense aluminium fin striation with anisotropic sheen and a warmer darker housing so the unit separates from the pink sweep; let the sweep's falloff make the quiet instead of the dark cloud behind the dek, and keep the unit out of the c15 and footer band."
+  ],
+  "verdict": "rework",
+  "render_sha256": "a01e3a2cb20acf7f5791aaf8ebf001e906e14f7f14785e26caed0e4f8646de42",
+  "round": 1
+ },
+ {
+  "slide": 5,
+  "score": 5.8,
+  "points": {
+   "only_this_sentence": 5,
+   "one_idea": 7,
+   "composed": 6,
+   "crafted": 6,
+   "unlike_neighbours": 7,
+   "honest": 8
+  },
+  "fixes": [
+   "Point 1 fails: the picture says not connected, not never tested. Rebuild so the not-tested idea is visible, e.g. a lit test bay or fenced pad where two or three sister frames stand wired to test leads, and this primed frame outside the fence in dusk shadow with no lead on it.",
+   "Pull the camera in until the hero fills at least half the frame; remove the violet blobs behind kicker and counter; delete the tire arcs at the left edge; give base plates and slab edge proper contact shadow."
+  ],
+  "verdict": "rebuild",
+  "render_sha256": "fe039cbe9729280a177b3a9d624ba1a0a7551792bab8f9ab30f049e49a8a4a4b",
+  "round": 1
+ },
+ {
+  "slide": 3,
+  "score": 8.0,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 9,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Make the 31 lit bays glow like rooms lit from inside: an emissive recessed interior and warm spill on the mullion and sill below each lit bay; keep spandrels and dark bays unchanged.",
+   "Finish the blank right side wall with the spandrel and column rhythm and a cooler violet bounce; bring the worker forward about a metre and scale up about 1.3x."
+  ],
+  "verdict": "ship",
+  "render_sha256": "5591e7bfe025615d68cd50f1566209d4533271fe611cfa9fe463b386bac72997",
+  "round": 1
+ },
+ {
+  "slide": 2,
+  "score": 7.2,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Bring the pen carriage into focus as the hero detail: machined pen arms with pivots and ink cups, nibs pressed into the paper with tight dark contact shadow; replace the big soft shadow behind pen B, which reads as a glyph, with thin raking shadows.",
+   "Wrap the paper over a visible drum rolling into shadow with fibre and sheen; push closer so the parting sits in the centre third; fill the dead band between paper and headline with the enamel housing in soft focus (bezel lip, a screw, the paper exit slot)."
+  ],
+  "verdict": "rework",
+  "render_sha256": "dc5d17c7b2a77f2c22ab148410a4bed117b0a87d7ad446a9938c0d434e24b210",
+  "round": 1
+ },
+ {
+  "slide": 9,
+  "score": 6.6,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 6,
+   "composed": 6,
+   "crafted": 7,
+   "unlike_neighbours": 7,
+   "honest": 9
+  },
+  "fixes": [
+   "Turn the road into the timeline: three physical stations (a near tower foot or marker, a mid-distance one, the hall's gate) with the three date pills pinned by short leaders in date order, moving early December off the headline's edge.",
+   "Make it deep dusk and the hall the hero: lower the sky so the top fifth is not empty haze, seat kicker and counter in the sky's own violet, drive the 31 lit bays as the accent emissive with a little bloom, dolly in so the hall fills about 40 percent of the width, and fix the shadow acne on the dark bays."
+  ],
+  "verdict": "rework",
+  "render_sha256": "16924b2a29fbb1075e7fde82e116ced0248ade9f9730993983eb7517b74d67a6",
+  "round": 1
+ },
+ {
+  "slide": 1,
+  "score": 5.8,
+  "points": {
+   "only_this_sentence": 4,
+   "one_idea": 7,
+   "composed": 6,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "fixes": [
+   "Make the picture belong to 'tested about 260': keep the line but string many separate small load sites along it to the horizon at dusk so the plain reads as a crowd of projects waiting on one line; no accent on any of them, since results come on frame 2.",
+   "Shoot the true worm's eye: camera at 0.5 m a few metres from one footing so the galvanised leg, bolts and pad fill the left edge; low coral sun behind so the glass strings catch light; real caliche with ruts, gravel and scrub up to the camera carried through the bottom third so the type sits on darkened ground, not a soft violet blob."
+  ],
+  "verdict": "rebuild",
+  "render_sha256": "aba5e731fdc6246b2af1cccc908f26129da635de1a06e7ea6d41a2013ddd7922",
+  "round": 1
+ },
+ {
+  "slide": 8,
+  "score": 6.0,
+  "points": {
+   "only_this_sentence": 5,
+   "one_idea": 6,
+   "composed": 6,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "fixes": [
+   "Make the window the deadline: rebuild the glazing as a long wall of many bays, every bay closed and dark except exactly one lit bay open onto the violet dusk that frames the tower and the incoming conductor; have the person square up or slide a bound untitled document stack toward that one bay.",
+   "Remove the dead ceiling strip and the unlit blue radiator block by tilting and dollying the camera; a tighter three-quarter back view with re-surfaced hair, woven shirt fabric, real contact where she meets the chair and a warm lamp rim on her shoulder."
+  ],
+  "verdict": "rework",
+  "render_sha256": "e6266ed20f6ec03e04d299e7ec971be14325d57eeada1250dbcd3d484a1498d0",
+  "round": 1
+ },
+ {
+  "slide": 1,
+  "score": 5.9,
+  "points": {
+   "only_this_sentence": 5,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 5,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "The load sites merge into one flat purple wall on the horizon; model them as distinct small campuses spaced along the line, each with its own pad, fence, rooftop units and a short drop line, built from the kit's data_center or substation rather than extruded boxes.",
+   "Drop the camera to 0.5 m about 3 m from the nearest footing so a galvanised leg, its bolts and its weathered pad fill the left third, with hard contact shadow and the lattice shadow raking across rutted caliche; put visible glass insulator strings in the upper frame, backlit by the low sun."
+  ],
+  "verdict": "rebuild",
+  "render_sha256": "515cec7cf88eb1a70a2295c1d613fd5965ac266251ef3cbdcbdcf2276ce26a82",
+  "round": 2
+ },
+ {
+  "slide": 4,
+  "score": 6.0,
+  "points": {
+   "only_this_sentence": 5,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 6,
+   "unlike_neighbours": 6,
+   "honest": 9
+  },
+  "fixes": [
+   "Make each fill tell its failure physically: discrete rounded rust cartridges with contact shadows, most visibly unseated and tilted, for load loss; a gentle ramp of dusty blue cartridges each a little higher in its socket for slow recovery; throw out the torn slat texture that reads as render noise.",
+   "Bring the shared-failure notch up into the raking light as a bevelled throat at mid-height with three or four two-tone cartridges large enough to read at 432 px, or cut it."
+  ],
+  "verdict": "rebuild",
+  "render_sha256": "f99ec6910ba22fa0f8830d9797358d8cacc641d474df237685e35a736f9aa36f",
+  "round": 2
+ },
+ {
+  "slide": 6,
+  "score": 7.2,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Make the boom the hero: camera beside the booth at boom height, the arm running from the near lower left, large at its pivot, out across the road and the dark campus, grass framing it rather than outweighing it.",
+   "Finish the booth (glazed coral window, lit coral beacon, roof overhang, warm pool across road and boom) so it is the warm source rather than a sun flare; replace the faceted icosahedron stones with real gravel and ruts or delete them."
+  ],
+  "verdict": "rework",
+  "render_sha256": "f4c3b91471fc1f53ab582e68dd9523ad7c00c9f171d04aad3bd2c1d614bdba90",
+  "round": 2
+ },
+ {
+  "slide": 5,
+  "score": 6.8,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 6,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 7,
+   "honest": 9
+  },
+  "fixes": [
+   "Make the test visible at 432 px: heavy neutral coloured test leads from a test cart to a clamp on each sister frame, a floodlight pool on the fenced slab, and the hero frame unmistakably outside the fence with a clear stretch of grass and fence wire between, its pad in shadow.",
+   "Pull the camera in and lower so the hero fills at least half the frame, crop most of the empty sky, give the slab and pad edge thickness with contact shadow, clear the dark smudges at the left edge."
+  ],
+  "verdict": "rework",
+  "render_sha256": "cc2c06d2c53b9afb2a3e6f582f79af9a7b0c5493f1e2529f09a5b8cb9e1d2718",
+  "round": 2
+ },
+ {
+  "slide": 2,
+  "score": 7.6,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Finish the pen carriage: a machined slide with bezel and set screw, a visible pivot hinge and ink cup on each arm, and kill the wide lavender smear behind pen B so each arm casts only a thin raking shadow.",
+   "Keep the accent to pen A's trace only (no orange rail stripes or tinted sprocket holes) and slide the camera or drum about 5 percent up and right so the drum end clears the headline's first line."
+  ],
+  "verdict": "rework",
+  "render_sha256": "c20eb0c71ca07e02f5397d7a27c4bbc2cb759accbd865502f406d0b346d1c864",
+  "round": 2
+ },
+ {
+  "slide": 8,
+  "score": 6.7,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 5,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "fixes": [
+   "Split the violet wall into a visible run of many narrow closed bays (mullions, sill returns, faint glass sheen) so the single open lit bay is unmistakably the only one, and have her hands slide a bound untitled stack toward that bay.",
+   "Lose the dark ceiling beam row and the flat navy band below the sill, and re-surface the figure: woven shirt, strand shaded hair, relaxed hands, a warm lamp rim on shoulder and neck."
+  ],
+  "verdict": "rework",
+  "render_sha256": "ed7b841f778ded84159de863ea087a3b5aab558409150f08ab09c1b491e363b3",
+  "round": 2
+ },
+ {
+  "slide": 9,
+  "score": 7.3,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 7,
+   "honest": 9
+  },
+  "fixes": [
+   "String the transmission line down the road corridor toward camera: from the substation tower hang three sagging conductor bundles over the road to a nearer tower whose crossarm crops out of the top right, filling the dead top band with wire.",
+   "Finish deep dusk: upper half deep violet with a warm band at the horizon, the 31 lit bays the brightest value with a soft bloom, fewer varied caliche stones grouped near the road, the mesquite moved out from behind the headline."
+  ],
+  "verdict": "rework",
+  "render_sha256": "1078114c0645e24ad52a9b0444e9982b93b1475c08dff14cc7d02b19b0d6b61f",
+  "round": 2
+ },
+ {
+  "slide": 7,
+  "score": 6.1,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 5,
+   "unlike_neighbours": 7,
+   "honest": 8
+  },
+  "fixes": [
+   "Rebuild around the exception: the open padlock as hero, one cast steel body with a brushed steel shackle clearly swung open, a third of the frame width in the lower half on the control panel door shot close and low, the fan deck and coils soft behind; lock body in steel and rose, nothing near the peach accent; the pill's leader not crossing the shackle.",
+   "Replace the blown-out white coil panels with real V-coil faces: dense fin striation that survives 432 px, rose sheen, tube bends at the panel ends, no face lighter than the type; a soft contact shadow under the unit."
+  ],
+  "verdict": "rebuild",
+  "render_sha256": "87cf751238144a38c42d57617f5f301a0ae6bb28ee01a8d8c2e3593c6e09b5f9",
+  "round": 2
+ },
+ {
+  "slide": 6,
+  "score": 7.6,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Make the booth a real lit guardhouse with a framed window, glass and warm interior; keep its coral away from the accent.",
+   "Finish the cabinet and bollard hardware and add one cue tying the gate to the grid, such as an unenergized conductor line or dark switchgear past the boom."
+  ],
+  "verdict": "rework",
+  "round": "panel-r3",
+  "render_sha256": "5e50cd3c5153ac9bdda26188ece0a37eb5c7b892ffd54b935f1ead32428dce1b"
+ },
+ {
+  "slide": 7,
+  "score": 6.8,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 7,
+   "honest": 9
+  },
+  "fixes": [
+   "Re-material the chiller in lilac-grey painted steel with darker aluminium fins, on a sweep floor with a dark contact shadow; ground the hanging copper pins.",
+   "Join the 365-day rule to the machine as a thick brushed-steel bar on the floor starting at the chiller's foot, with deeper, wider weekly notches."
+  ],
+  "verdict": "rework",
+  "round": "panel-r3",
+  "render_sha256": "b3bc76ed0b256a60d037eb36f8c519dbb7ca84d8b27cd6e7d9918fbd3bc61256"
+ },
+ {
+  "slide": 2,
+  "score": 7.6,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 8,
+   "unlike_neighbours": 8,
+   "honest": 7
+  },
+  "fixes": [
+   "Redraw pen A's accent ribbon so after the notch it climbs back to exactly its earlier offset and runs level to its nib.",
+   "Give pen B's nib clear space from the headline's first line."
+  ],
+  "verdict": "rework",
+  "round": "panel-r3",
+  "render_sha256": "dbb3b7e279345909ba8a67a76efa5df2ca99a879b679ec2774d80db8e30fe96b"
+ },
+ {
+  "slide": 7,
+  "score": 7.0,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Break the single pink albedo into real materials with wear, rails in galvanised steel, a concrete pad.",
+   "Thicken the 365-day bar into a machined rule from a bracket at the skid with deeper weekly notches; the critic also asked for an open shackle, which the panel had named as reading granted."
+  ],
+  "verdict": "rework",
+  "round": "panel-r3b",
+  "render_sha256": "3984880d6dc036980a174cf93dfa9c62680e6d9cd29afdc245a656229999ab87"
+ },
+ {
+  "slide": 2,
+  "score": 8.2,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 8,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "fixes": [
+   "Take the accent off pen B's nib collar, the carriages and the top rail rim.",
+   "Drop the front rail's bright edge out from under the headline's first line."
+  ],
+  "verdict": "ship",
+  "round": "panel-r3b",
+  "render_sha256": "a4c67147678d447c0828641d020a1310853e632ffd43e52f648f34cedf7e0234"
+ }
+]

@@ -4423,4 +4423,42 @@
   }
  ]
 }
+,
+"2026-12-04 weekly": {
+ "date": "2026-12-04",
+ "run": "2026-12-04",
+ "actor": "upgrade",
+ "digest": "out/2026-12-04/week_digest.md, 5 shipped runs, 2026-11-29 to 2026-12-04",
+ "upgrades": [
+  {
+   "what": "scripts/carousel/claim_scope.py: a claim's text may not say more than its verbatim quote (a scope word or year range the quote lacks, an acronym gloss no quote carries on the claim, caption or slide copy, an added 'and' clause absent from the quote). Run by claims_check --date at Phase 6 and by panel_ready before every round, for runs dated after 2026-12-04.",
+   "why": "Queue claim-text-outruns-its-quote-unchecked, repeat 2. Integrity hard fails no. 92 round 1 (c20 'From 2042' over a one-year row), no. 92 round 2 (c27 'only' over 'simply with a broker'), no. 94 round 2 (c12 and the caption glossing QSA as 'the stability assessment'), and no. 93's round 1 finding (c16's added clause). claims_check checked quote against source and never text against quote.",
+   "files": [
+    "scripts/carousel/claim_scope.py",
+    "scripts/carousel/claims_check.py",
+    "scripts/carousel/panel_ready.py"
+   ],
+   "verification": "python3 scripts/carousel/claim_scope.py --self-test exits 0: the four shipped defects go red, their accepted repairs pass, no. 94's caption gloss goes red on a dated run, a deck before SINCE is not judged. python3 scripts/carousel/claims_check.py --self-test runs it in CI. python3 scripts/carousel/claim_scope.py --dir runs/carousel/2026-12-03 --force exits 1 on the shipped c16.",
+   "revert": "uncommitted at hand-back; the showrunner's upgrade commit for these three files",
+   "how_i_would_know_this_was_wrong": "Runs after 2026-12-04 spend more than one repair a run at Phase 6 on findings the integrity judge would not have charged, or an integrity judge still hard fails a claim text wider than its quote with this gate green. Measured over 95 shipped claims files: 39 decks none, median one."
+  }
+ ],
+ "proposals_out_of_lane": [
+  {
+   "what": "The fact-checker brief forbids a text wider than its quote",
+   "owner": "human (.claude/agents/carousel-fact-checker.md)",
+   "why": "UPGRADE_BACKLOG 2026-12-04 item 1."
+  },
+  {
+   "what": "Phase 15 names claims_check after a repair rewrites a claim",
+   "owner": "human (prompts/daily_routine.md)",
+   "why": "UPGRADE_BACKLOG 2026-12-04 item 2."
+  },
+  {
+   "what": "GATE_LESSONS entry, the sentence was never checked against the quote",
+   "owner": "human (knowledge/shared/GATE_LESSONS.md)",
+   "why": "UPGRADE_BACKLOG 2026-12-04 item 3."
+  }
+ ]
+}
 }

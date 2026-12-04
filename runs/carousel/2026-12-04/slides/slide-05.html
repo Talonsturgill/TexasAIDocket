@@ -1,0 +1,151 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-04, frame 5 of 9, NOT ALL TESTED (rebuild, round 2). Behind a chain link fence, a lit concrete test
+     pad holds sister steel frames, each wired by black test leads to one enamel instrument cabinet. In the foreground,
+     outside the fence and in the dusk shadow, a frame of the same make in red oxide primer stands on its own raw pad with
+     no lead on it. The set that was measured, and one that never entered it. No accent on this frame, no sign, logo,
+     numeral or legible text. Drawn to illustrate. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:826px; width:620px; text-align:left">Some loads may never have been tested</h1>
+<p class="dek" data-follow="22" style="left:74px; width:680px; font-size:25px; line-height:1.38; text-align:left">Large loads that missed the preliminary Base Load or Studied Load requirements may not have been tested. The 31% counts only tested large computational loads.</p>
+
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-04-hundredwindows-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* LOCAL FRAME: the camera stands at +z and looks down -z, screen right is +x. The fenced test pad is behind, the untested
+ * frame in front of it, outside the fence. The low key comes from the far left, so the near frame's faces and the ground
+ * at our feet sit in the dusk shadow while a pool of the same key lights the pad. */
+const YAW_FROM_SUN = 112, KEY = { az: -48, el: 30 };
+const FOV = 44;
+const SISTERS = 2;   /* illustrative: a few frames on the pad, not a count of anything */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Not all tested", counter: "05 / 09", src: "c9 c4", fit: { min: 66, max: 84, maxLines: 3 } });
+
+  /* ---- HONEST: this frame carries no figure, so it draws no count and no length that stands for one ---- */
+  const FIG = window.FIG;
+  if (Object.keys(FIG).length !== 0) throw new Error('slide 05 draws no figure, but FIG carries ' + Object.keys(FIG).join(','));
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.3, far: 4000, fog: 0.0022 });
+  const f = CH.bearing(TXT, YAW_FROM_SUN), YAW = Math.atan2(f[0], f[1]) + Math.PI, cy = Math.cos(YAW), sy = Math.sin(YAW);
+  const wp = (x, y, z) => [x * cy + z * sy, y, -x * sy + z * cy];
+  const place = (obj, x, z, ry, y) => { const p = wp(x, y || 0, z); obj.position.set(p[0], p[1], p[2]); obj.rotation.y = (ry || 0) + YAW; return obj; };
+  const FRAME_SPEC = { cols: 2, rows: 2, bay: 6, height: 9, joistBays: 1, girts: [3, 6], bracing: true };
+
+  /* ---- THE TEST PAD: a thick concrete slab inside a chain link fence, lit by its own flood pool ---- */
+  const PAD = { x: -6, z: -10, w: 32, d: 18 };
+  const slabM = K.mat('conc-pad-test', { color: 0xd8cfc4, roughness: 0.85 }, true);
+  const slab = TXT.roundedBox(PAD.w, 0.45, PAD.d, 0.12, slabM); place(slab, PAD.x, PAD.z, 0, 0.2); slab.castShadow = true; slab.receiveShadow = true;
+  TXT.add(R, slab); TXT.contact(R, slab, { opacity: 1 });
+  const FX = [PAD.x - PAD.w / 2 - 2, PAD.x + PAD.w / 2 + 2], FZ = [PAD.z - PAD.d / 2 - 2, PAD.z + PAD.d / 2 + 2];
+  const fenceRun = (x0, z0, x1, z1) => { const L = Math.hypot(x1 - x0, z1 - z0), fc = K.make('chain_link_fence', { length: L, height: 2.4, seed: 3 });
+    place(fc, (x0 + x1) / 2, (z0 + z1) / 2, -Math.atan2(z1 - z0, x1 - x0)); TXT.add(R, fc); return fc; };
+  fenceRun(FX[0], FZ[1], FX[1], FZ[1]); fenceRun(FX[0], FZ[0], FX[1], FZ[0]);
+  fenceRun(FX[0], FZ[0], FX[0], FZ[1]); fenceRun(FX[1], FZ[0], FX[1], FZ[1]);
+  /* two light masts on the near fence line, heads over the pad, lamps glowing */
+  [[FX[0] + 5, FZ[1] - 0.5], [FX[1] - 3, FZ[1] - 0.5]].forEach(([x, z], i) => {
+    const m = K.make('streetlight', { height: 10, reach: 2.4, seed: 40 + i }); place(m, x, z, Math.PI); TXT.add(R, m); TXT.contact(R, m);
+    CH.lampGlow(THREE, R, wp(x, 9.9, z - 2.5), 0xfff2e2, 3.4, 0); });
+
+  /* the test trailer: a navy enamel box on a single axle chassis with an A-frame hitch, louvres, a door, no text */
+  const enamel = CH.enamelMat(K), steel = CH.steelMat(K);
+  const darkM = K.mat('cast-steel-chassis', { color: 0x2c2836, metalness: 0.6, roughness: 0.5 }, true);
+  const tyreM = K.mat('rubber-tyre', { color: 0x1c1a22, roughness: 0.85 }, true);
+  const leadM = K.mat('rubber-test-lead', { color: 0x3a3f4e, roughness: 0.55 }, true);
+  const CAB = [-2, -2];
+  const tr = new THREE.Group();
+  const chassis = TXT.roundedBox(4.6, 0.2, 2.0, 0.04, darkM); chassis.position.y = 0.75; tr.add(chassis);
+  const box = TXT.roundedBox(4.4, 2.0, 2.1, 0.12, enamel); box.position.y = 1.85; tr.add(box);
+  const lid = TXT.roundedBox(4.5, 0.1, 2.2, 0.04, enamel); lid.position.y = 2.88; tr.add(lid);
+  for (let k = 0; k < 7; k++) { const l = TXT.roundedBox(1.1, 0.05, 0.04, 0.015, steel); l.position.set(1.2, 2.45 - k * 0.11, 1.06); tr.add(l); }
+  const door = TXT.roundedBox(1.0, 1.6, 0.03, 0.02, K.mat('enamel-door-panel', { color: 0x34405c, metalness: 0.1, roughness: 0.4 }, true)); door.position.set(-0.9, 1.85, 1.06); tr.add(door);
+  const hnd = TXT.roundedBox(0.05, 0.3, 0.06, 0.02, steel); hnd.position.set(-0.5, 1.85, 1.1); tr.add(hnd);
+  [-1, 1].forEach((sd) => { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.26, 32), tyreM); w.rotation.x = Math.PI / 2; w.position.set(0, 0.38, sd * 1.12); tr.add(w);
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.28, 24), steel); hub.rotation.x = Math.PI / 2; hub.position.copy(w.position); tr.add(hub); });
+  [-1, 1].forEach((sd) => { const a = TXT.roundedBox(1.8, 0.1, 0.1, 0.03, darkM); a.position.set(-2.9, 0.7, sd * 0.45); a.rotation.y = sd * 0.42; tr.add(a); });
+  const jack = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.7, 16), steel); jack.position.set(-3.6, 0.35, 0); tr.add(jack);
+  tr.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  place(tr, CAB[0], CAB[1], 0, 0.42); TXT.add(R, tr); TXT.contact(R, tr, { opacity: 1 });
+
+  /* sister frames on the pad, each wired by a heavy test lead from the trailer to a clamp on one column base */
+  const sisters = [], leads = [], SX = [-16, -6];
+  for (let i = 0; i < SISTERS; i++) {
+    const sx = SX[i], sz = PAD.z - 2.5;
+    const fr = K.make('structural_frame', Object.assign({ seed: 11 + i }, FRAME_SPEC)); place(fr, sx, sz, 0, 0.42); TXT.add(R, fr); TXT.contact(R, fr, { opacity: 0.9 });
+    sisters.push(fr);
+    const cols = fr.userData.columns || { x0: -3, z0: -3, bay: 6 };
+    const cx0 = i === 0 ? sx - cols.x0 : sx + cols.x0, cz0 = sz - cols.z0;   /* the front column nearest the trailer */
+    const clamp = TXT.roundedBox(0.55, 0.45, 0.4, 0.08, K.mat('clamp-cast-alu', { color: 0xc4c9d2, metalness: 0.9, roughness: 0.3 }, true));
+    place(clamp, cx0, cz0 + 0.3, 0, 0.7); clamp.castShadow = true; R.scene.add(clamp);
+    const a = [CAB[0] + 2.3, 1.2, CAB[1] + (i ? -0.5 : 0.4)], b = [cx0, 0.7, cz0 + 0.45], pts = [];
+    for (let k = 0; k <= 20; k++) { const t = k / 20, wob = Math.sin(t * Math.PI * 2 + i * 2) * 0.9 * Math.sin(t * Math.PI);
+      const y = t < 0.15 ? 1.2 - (t / 0.15) * 0.62 : t > 0.9 ? 0.58 + ((t - 0.9) / 0.1) * 0.12 : 0.58;
+      pts.push(wp(a[0] + (b[0] - a[0]) * t, y, a[2] + (b[2] - a[2]) * t + wob)); }
+    const lead = TXT.tube(pts, 0.16, leadM, { segments: 120, radial: 12 }); lead.castShadow = true; lead.receiveShadow = true; lead.userData.txBevel = false;
+    R.scene.add(lead); leads.push(lead);
+  }
+
+  /* ---- THE UNTESTED FRAME: same make, well outside the fence, on a raw caliche pad in the dusk shadow, no lead ---- */
+  const HERO = [24, 16];
+  const hero = K.make('structural_frame', Object.assign({ seed: 5 }, FRAME_SPEC)); place(hero, HERO[0], HERO[1], 0, 0.3); TXT.add(R, hero); TXT.contact(R, hero, { opacity: 1 });
+  const rawM = K.mat('conc-raw-caliche-pad', { color: 0xa88a6c, roughness: 0.98 }, true);
+  const raw = TXT.roundedBox(10, 0.3, 9, 0.08, rawM); place(raw, HERO[0], HERO[1], 0, 0.15); raw.castShadow = true; raw.receiveShadow = true; TXT.add(R, raw); TXT.contact(R, raw, { opacity: 1 });
+
+  /* ---- CHECKS: every sister has its lead, the hero has none and stands outside the fence ---- */
+  {
+    if (leads.length !== sisters.length) throw new Error('leads ' + leads.length + ' vs sisters ' + sisters.length);
+    hero.updateMatrixWorld(true); const hb = new THREE.Box3().setFromObject(hero).expandByScalar(1);
+    leads.forEach((l, i) => { if (new THREE.Box3().setFromObject(l).intersectsBox(hb)) throw new Error('lead ' + i + ' reaches the untested frame'); });
+    if (HERO[0] - 5 <= FX[1] && HERO[1] - 4.5 <= FZ[1]) throw new Error('the untested frame stands inside the fence');
+  }
+
+  /* ---- EMPTY COUNTRY ---- */
+  [[60, -170, 5], [130, -120, 3.6]]
+    .forEach(([x, z, h], i) => { const t = K.make('mesquite', { height: h, spread: h * 1.6, seed: 30 + i }); place(t, x, z, i); TXT.add(R, t); TXT.contact(R, t); });
+
+  /* ---- CAMERA, SKY, GROUND, KEY ---- */
+  const from = wp(36, 16, 36);
+  const look = CH.aim(THREE, R, TXT, from, wp(HERO[0], 4.5, HERO[1]), 880, 860, FOV);
+  TXT.frame(R, { fov: FOV, from, look });
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2watch, { fogDensity: 0.0022, clouds: 0.18 }));
+  TXT.ground(R, { surface: 'grass', color: 0x8c7a52, size: 4000, tile: 6, seed: 1204 });
+  const c0 = wp(0, 0, -10);
+  TXT.scatter(R, { kind: 'grass', count: 26000, area: [c0[0] - 90, c0[2] - 90, c0[0] + 90, c0[2] + 90], seed: 1205, scale: [0.7, 1.4],
+    avoid: [], colors: [0xc89a6a, 0xb8865c, 0xd4a878, 0xa8785a, 0x9a6e5c] });
+
+  if (R.scene.fog) R.scene.fog.density = 0.0022;
+  CH.KEY_SCALE = 0.45;
+  const spec = CH.rigSpec(W, 70, 4096); spec.key = Object.assign({}, spec.key, { radius: 2.5 });
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts(wp(0, 0, -14), { distance: 200, shadowFar: 500, normalBias: 0.02 }), { light: KEY }));
+  CH.unacne(R, 0.02);
+  CH.pool(THREE, TXT, R, wp(PAD.x, 0, PAD.z), { radius: 19, i: 9, color: 0xfff0e0 });
+  TXT.weather(R, { grime: 0.25, height: 2.0 });
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.42, fade: 300 });
+  CH.seat(cx, { sel: '.kick, .count', a: 0.55, fade: 200 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.5, height: 220 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

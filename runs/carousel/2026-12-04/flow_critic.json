@@ -1,0 +1,99 @@
+{
+ "verdict": "revise",
+ "the_turn": "Slide 3, 31 gold bays in a wall of 100; slide 6 a second, smaller turn.",
+ "must_fix": [
+  {
+   "slides": [
+    1
+   ],
+   "problem": "The cover's campus has no lit window, so the motif the storyboard promised is missing from the frame that earns the swipe.",
+   "disposition": "Storyboard corrected: the cover carries no accent by decision, the result arrives on 2 and 3."
+  },
+  {
+   "slides": [
+    7
+   ],
+   "problem": "No chiller in frame; a pink door with a lock and a floating vent strip.",
+   "disposition": "Kept as built after the rebuild round; the panel judges it."
+  },
+  {
+   "slides": [
+    8,
+    9
+   ],
+   "problem": "Both deks repeat early December and February 1st, 2027.",
+   "disposition": "Fixed: 9's dek cut to one sentence about the tentative timeline."
+  },
+  {
+   "slides": [
+    1,
+    5,
+    6,
+    9
+   ],
+   "problem": "EDGE_TEASE declared and absent on 5 and 6.",
+   "disposition": "Withdrawn from the storyboard; MOTIF_EVOLUTION and CAMERA_MOVE carry continuity."
+  },
+  {
+   "slides": [
+    6
+   ],
+   "problem": "Lower 45 percent an empty road, boom a thin stick.",
+   "disposition": "Dek cut to one line so the frame breathes; art kept after the rebuild round."
+  }
+ ],
+ "craft": {
+  "predicted_artwork_score": 6.8,
+  "weakest_frames": [
+   {
+    "slide": 7,
+    "score": 5.5,
+    "cause": "b",
+    "fix": "Rebuild as the chiller with the padlock through the hasp."
+   },
+   {
+    "slide": 6,
+    "score": 6.0,
+    "cause": "c",
+    "fix": "Camera down and in so boom and cabinet own the frame."
+   },
+   {
+    "slide": 4,
+    "score": 6.8,
+    "cause": "c",
+    "fix": "Rake the camera so relief heights read; give the 24 a clearer state."
+   },
+   {
+    "slide": 2,
+    "score": 7.0,
+    "cause": "c",
+    "fix": "Let the drum and paper fill the lower frame."
+   },
+   {
+    "slide": 1,
+    "score": 7.2,
+    "cause": "d",
+    "fix": "Blend the horizon seam; light the campus (declined by decision)."
+   }
+  ],
+  "cross_frame": [
+   {
+    "cause": "e",
+    "slides": [
+     4,
+     5
+    ],
+    "problem": "Terracotta and ochre break the violet over rose spine."
+   },
+   {
+    "cause": "b",
+    "slides": [
+     6,
+     7
+    ],
+    "problem": "Two consecutive frames whose largest object is a flat panel."
+   }
+  ],
+  "showstopper_frame": 3
+ }
+}

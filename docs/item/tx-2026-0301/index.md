@@ -9,7 +9,7 @@ C1 Freestone 1, LLC registered the DFW20B fit-out with the Texas Department of L
 - Public access: Write to the decider
 - Take part: https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026026905
 
-- Last checked: 2026-12-01
+- Last checked: 2026-12-04
 
 ## Dates
 
@@ -21,6 +21,7 @@ C1 Freestone 1, LLC registered the DFW20B fit-out with the Texas Department of L
 One dated line per check, oldest first. A line that says nothing changed means somebody looked and it had not.
 
 - 2026-12-01 · Admitted from the state construction registration, the Comptroller's list of qualifying large data center projects and CyrusOne's Freestone County page.
+- 2026-12-04 · Checked and unchanged. Still pending, with no dated movement.
 
 ## Evidence
 

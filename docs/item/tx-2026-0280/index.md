@@ -11,7 +11,7 @@ The Texas Comptroller recommended approval of a JETI application from Brother 1 
 - Public access: Public meeting
 - Take part: https://comptroller.texas.gov/economy/development/prop-tax/jeti/application-details.php?id=J0043
 
-- Last checked: 2026-12-01
+- Last checked: 2026-12-04
 
 ## Dates
 
@@ -23,6 +23,7 @@ The Texas Comptroller recommended approval of a JETI application from Brother 1 
 One dated line per check, oldest first. A line that says nothing changed means somebody looked and it had not.
 
 - 2026-12-01 · Admitted from the Comptroller's recommendation packet and Crusoe's account of the Victoria partnership. No school board vote is on record yet.
+- 2026-12-04 · The Comptroller's recommendation on the Brother school tax limit reads as before, and the application is still pending.
 
 ## Evidence
 

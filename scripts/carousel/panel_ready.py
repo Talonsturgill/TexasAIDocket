@@ -1176,6 +1176,15 @@ def check_accent_spine(base: Path) -> list[str]:
     return accent_spine.check(base)
 
 
+def check_claim_scope(base: Path) -> list[str]:
+    """A CLAIM'S TEXT MAY NOT SAY MORE THAN ITS QUOTE, read again before every round because a copy
+    repair often rewrites a claim (weekly pass 2026-12-04, queue claim-text-outruns-its-quote-
+    unchecked, nos. 92 to 94). scripts/carousel/claim_scope.py carries the account. Runs dated
+    after its SINCE only."""
+    import claim_scope
+    return claim_scope.check(base)
+
+
 def check_art_preflight(base: Path, assets: Path | None = None) -> list[str]:
     """New decks reach scoring only while their three-frame review is current."""
     import art_preflight
@@ -1219,6 +1228,8 @@ def run(date: str, out_root: Path | None = None, articles: Path | None = None,
         ("every figure the plan placed is inside its own frame", check_scene_bounds(base)),
         ("every bleed a dossier declares is one the frame draws", check_bleed_witness(base)),
         ("every published address traces to a claim", check_contacts(base)),
+        ("every claim's text says no more than its quote, and every acronym a surface explains is "
+         "explained by a quote", check_claim_scope(base)),
         ("every frame that stands somewhere shows it: its sky, its room, or the inside of "
          "something built", check_sky_in_frame(report, base)),
         ("every universal on every published surface, the web edition included, names its set",

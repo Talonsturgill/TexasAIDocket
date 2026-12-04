@@ -1,0 +1,80 @@
+{
+ "_note": "Every value is extracted from a claim quote by compute.py, or computed here from values so extracted.",
+ "projects_tested_approx": {
+  "value": 260,
+  "from": [
+   "c2"
+  ],
+  "basis": "large load projects tested, approximate, ERCOT's ~"
+ },
+ "pass_pct": {
+  "value": 31,
+  "from": [
+   "c4"
+  ],
+  "basis": "share of tested LCLs that rode through, preliminary"
+ },
+ "fail_pct_chart": {
+  "value": 69,
+  "from": [
+   "c5"
+  ],
+  "basis": "chart label for the fail share"
+ },
+ "load_loss_pct": {
+  "value": 68,
+  "from": [
+   "c6"
+  ],
+  "basis": "share of deficiencies from full or partial load loss"
+ },
+ "slow_recovery_pct": {
+  "value": 24,
+  "from": [
+   "c7"
+  ],
+  "basis": "share of deficiencies from slow recovery"
+ },
+ "pass_per_100": {
+  "value": 31,
+  "from": [
+   "pass_pct"
+  ],
+  "basis": "loads that ride through in a drawn field of 100"
+ },
+ "fail_per_100": {
+  "value": 69,
+  "from": [
+   "pass_pct"
+  ],
+  "basis": "loads that do not ride through in a drawn field of 100"
+ },
+ "cooling_grace_days": {
+  "value": 365,
+  "from": [
+   "c15"
+  ],
+  "basis": "days of grace NOGRR 289 would give cooling load, pending"
+ },
+ "models_due": {
+  "value": "February 1st, 2027",
+  "from": [
+   "c13"
+  ],
+  "basis": "tentative date updated models are due, from 2/1/2027"
+ },
+ "energize_first": {
+  "value": "Q4 2027",
+  "from": [
+   "c14"
+  ],
+  "basis": "tentative first initial energization, as printed"
+ },
+ "update_windows": {
+  "value": 1,
+  "from": [
+   "c17"
+  ],
+  "basis": "update windows ERCOT gives a project, from the slide heading"
+ }
+}

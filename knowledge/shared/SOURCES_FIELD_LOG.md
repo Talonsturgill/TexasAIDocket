@@ -2801,3 +2801,11 @@ and was read through `fetch_doc.py`.
 - **tceq.texas.gov failed TLS certificate verification** from this container and answered 503 to WebFetch, so tx-2026-0057, 0058 and 0064 could not be re-verified and were left unstamped with a note. If it repeats, those items go rotten on schedule rather than being stamped from memory.
 - **The Texas Register moved off `sos.state.tx.us`.** Issue pages and rule text now sit under `https://www.sos.texas.gov/texas-register/previous-issue/<id>/html` and `https://www.sos.texas.gov/sites/default/files/register/issue-<id>-<date>/html/...`. The old paths in tx-2026-0255 no longer resolved and were replaced.
 - **Lubbock Lights carried the December 1st Lubbock City Council outcome** that only fox34.com carried yesterday, with a documents page. The city's own agenda and ordinance files on its meeting host are disallowed to this project by robots.txt and were not fetched.
+
+## 2026-12-04 (daily run)
+
+- **tceq.texas.gov failed TLS verification again** (hostname mismatch on its certificate) and answered 503 to WebFetch, the second run in a row. tx-2026-0057, 0058 and 0064 were left unstamped with a dated line rather than stamped from memory.
+- **jacksboronewspapers.com answered 404** on the article path the record cites. The item kept its last verified date.
+- **businesswire.com refused this project's reader with 403.** Not routed around.
+- **The Texas Register issue index on sos.texas.gov gave no answer** within the fetch timeout. The record's citations were not changed.
+- **ERCOT's LLWG meeting materials (ercot.com/files/docs/2026/11/18/) fetched cleanly** as a PDF through `fetch_doc.py`, and the NOGRR 289 key document page carried its status block as plain text.

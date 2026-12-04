@@ -1,0 +1,215 @@
+{
+ "weighted_score": 7.372,
+ "judges": [
+  7.11,
+  7.32,
+  7.33
+ ],
+ "spread": 0.22,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.2,
+   "weight": 0.22,
+   "judges": [
+    7.3,
+    7.0,
+    7.2
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.5,
+   "weight": 0.12,
+   "judges": [
+    7.5,
+    7.0,
+    8.0
+   ]
+  },
+  "claim_integrity": {
+   "score": 8.0,
+   "weight": 0.2,
+   "judges": [
+    6.0,
+    8.0,
+    8.0
+   ]
+  },
+  "story_and_stakes": {
+   "score": 6.8,
+   "weight": 0.16,
+   "judges": [
+    7.5,
+    6.8,
+    6.6
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    6.9
+   ]
+  },
+  "voice": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.0,
+    6.8
+   ]
+  },
+  "variety": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    8.0,
+    7.5
+   ]
+  }
+ },
+ "hard_fails": [
+  "Unverified fact presented as verified: the caption's 'the stability assessment ERCOT calls a QSA' and claim c12's text gloss QSA, but no fetched source defines or expands QSA, and ERCOT's page 6 lists Stability Study and QSA as separate phases. Repair by sourcing the definition or cutting the gloss."
+ ],
+ "hard_fails_by_judge": [
+  {
+   "judge": 1,
+   "fail": "Unverified fact presented as verified: the caption's 'the stability assessment ERCOT calls a QSA' and claim c12's text gloss QSA, but no fetched source defines or expands QSA, and ERCOT's page 6 lists Stability Study and QSA as separate phases. Repair by sourcing the definition or cutting the gloss."
+  }
+ ],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 2 refused on the threshold, not on a fault, and scored 7.32 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 7.33 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 2,
+   "score": 7.32,
+   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.32 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 3,
+   "score": 7.33,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.33 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "contested": [
+  "claim_integrity"
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 7,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Reads as a plum electrical cabinet with an oversized padlock; fan deck a ghost.",
+     "fix": "Three-quarter view from above, fan grilles and V-coil fins fill upper two thirds, padlock a small detail."
+    },
+    {
+     "judge": 2,
+     "problem": "Floats in a flat gradient, no ground or contact shadow; shackle in front of hasp; notch strip unreadable; peach backdrop spends the accent.",
+     "fix": "TXT.studio sweep in violet with contact shadow; shackle through the staple; full-width notch ruler."
+    },
+    {
+     "judge": 3,
+     "problem": "No chiller; a flat pink door; an open padlock reads as granted; a loose vent strip.",
+     "fix": "Rebuild as a chiller filling the lower two thirds at a low three-quarter camera, the pill tethered to the hasp."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Lower 45 percent empty road, boom a thin stick, campus near black.",
+     "fix": "Camera at boom height near the cabinet, boom runs off the right edge, crop road, lift campus to violet glass."
+    },
+    {
+     "judge": 2,
+     "problem": "Boom a 30 px stick; empty sky; hall near black; booth window not visible.",
+     "fix": "Dolly forward and down so cabinet and boom fill lower half diagonally; booth window lit; hall glazing violet."
+    },
+    {
+     "judge": 3,
+     "problem": "Gate and boom small, about 45 percent empty road below and blank sky above.",
+     "fix": "Camera at boom height about 2 m from the cabinet, the boom across the full width in the foreground, crop the road."
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Lower 40 percent dead wash.",
+     "fix": "Lower and tilt camera so the drum and trace run through the bottom third."
+    },
+    {
+     "judge": 3,
+     "problem": "Top-loaded, a dead blue lower panel under the type.",
+     "fix": "Pull back and down so the drum and strip fill the lower frame, the trace running off the bottom edge."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 3,
+     "problem": "Top tray a jumbled heap at 432 px; three half-red discs unexplained.",
+     "fix": "Seat the 68 in rows proud of the tray, rake the camera about 35 degrees, remove or label the overlap discs."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Generic red frames; test leads unreadable.",
+     "fix": "Visible coloured leads, unwired frame clearly outside the fence, palette toward violet."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Leader dashes float clear of pills; typeWash blots.",
+     "fix": "Attach leaders to pill edges ending on gate and cattle guard; even top-band gradient."
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Horizon ledge and empty upper-right sky.",
+     "fix": "Haze the horizon, swing camera so conductors cross the upper right."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 2,
+ "rounds": 2,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rung": 7.7,
+ "craft_floor": "waiting, because a hard fail is repaired first"
+}
