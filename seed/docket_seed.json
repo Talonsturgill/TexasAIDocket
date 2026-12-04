@@ -27435,5 +27435,134 @@
     "note": "Admitted with the budget office's comment window open until December 18th, 2026."
    }
   ]
+ },
+ {
+  "id": "tx-2026-0409",
+  "title": "ERCOT finds most Batch Zero data centers fail its voltage ride-through test and bars them from energizing until their models pass",
+  "summary": "The Electric Reliability Council of Texas ran voltage ride-through tests on the dynamic models of about 260 large load projects in Batch Zero, the first group of big loads studied together for connection. Ride-through is what keeps a large load on the system through a voltage dip instead of dropping off all at once. By ERCOT's preliminary count only 31 percent of the tested large computational loads rode through the disturbance. Most deficiencies were the load dropping off in full or in part. ERCOT told its Large Load Working Group in November that a Batch Zero project whose model does not show the required ride-through is not eligible for the stability assessment that comes before initial energization. Developers get one window to send improved models, and ERCOT planned to hand each project its results in early December 2026. The results are preliminary, and projects that sent no model may not have been tested.",
+  "topic": "data-centers",
+  "decider": {
+   "name": "Electric Reliability Council of Texas",
+   "type": "state-agency"
+  },
+  "geography": {
+   "statewide": true,
+   "counties": [],
+   "on_ercot": true
+  },
+  "status": "pending",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2027-02-01",
+    "kind": "administrative_deadline",
+    "note": "Updated models due for ride-through improvements, on ERCOT's tentative timeline"
+   }
+  ],
+  "public_access": {
+   "room": "contact_only",
+   "how": "The test results go to each project's developer, not to the public. The Large Load Working Group posts its slides on the grid operator's site, and the slides name a Batch Zero mailbox for questions.",
+   "url": "https://www.ercot.com/files/docs/2026/11/18/4.-BZ-VRT-Review-and-Next-Steps_Nov2026-LLWG.pdf",
+   "closes": null
+  },
+  "claims": [
+   {
+    "id": "tx-2026-0409-c1",
+    "text": "ERCOT tested voltage ride-through for about 260 large load projects in Batch Zero.",
+    "verbatim_quote": "VRT Tests for ~260 LL projects were Performed",
+    "source_url": "https://www.ercot.com/files/docs/2026/11/18/4.-BZ-VRT-Review-and-Next-Steps_Nov2026-LLWG.pdf",
+    "source_title": "ERCOT, Update on Batch Zero voltage ride-through test results, Large Load Working Group, November 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-04"
+   },
+   {
+    "id": "tx-2026-0409-c2",
+    "text": "The tests judged ride-through from each project's own dynamic model against the operating guide's requirement.",
+    "verbatim_quote": "The testing assessed voltage ride-through capability based on the provided dynamic model and NOG 2.15 VRT requirements.",
+    "source_url": "https://www.ercot.com/files/docs/2026/11/18/4.-BZ-VRT-Review-and-Next-Steps_Nov2026-LLWG.pdf",
+    "source_title": "ERCOT, Update on Batch Zero voltage ride-through test results, Large Load Working Group, November 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-04"
+   },
+   {
+    "id": "tx-2026-0409-c3",
+    "text": "By ERCOT's preliminary count, 31 percent of the tested large computational loads rode through the voltage disturbance.",
+    "verbatim_quote": "Preliminary results indicate that 31% of the tested LCLs rode through the voltage disturbance.",
+    "source_url": "https://www.ercot.com/files/docs/2026/11/18/4.-BZ-VRT-Review-and-Next-Steps_Nov2026-LLWG.pdf",
+    "source_title": "ERCOT, Update on Batch Zero voltage ride-through test results, Large Load Working Group, November 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-04"
+   },
+   {
+    "id": "tx-2026-0409-c4",
+    "text": "Most of the deficiencies were the load dropping off in full or in part.",
+    "verbatim_quote": "68% of VRT deficiency are due to full or partial load loss",
+    "source_url": "https://www.ercot.com/files/docs/2026/11/18/4.-BZ-VRT-Review-and-Next-Steps_Nov2026-LLWG.pdf",
+    "source_title": "ERCOT, Update on Batch Zero voltage ride-through test results, Large Load Working Group, November 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-04"
+   },
+   {
+    "id": "tx-2026-0409-c5",
+    "text": "A smaller share of deficiencies came from slow recovery.",
+    "verbatim_quote": "24% of VRT deficiency are due to slow recovery",
+    "source_url": "https://www.ercot.com/files/docs/2026/11/18/4.-BZ-VRT-Review-and-Next-Steps_Nov2026-LLWG.pdf",
+    "source_title": "ERCOT, Update on Batch Zero voltage ride-through test results, Large Load Working Group, November 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-04"
+   },
+   {
+    "id": "tx-2026-0409-c6",
+    "text": "Projects that did not send dynamic model data may not have been tested.",
+    "verbatim_quote": "Large Loads that did not submit dynamic model data in accordance PG9.2.2(3) may not have been tested.",
+    "source_url": "https://www.ercot.com/files/docs/2026/11/18/4.-BZ-VRT-Review-and-Next-Steps_Nov2026-LLWG.pdf",
+    "source_title": "ERCOT, Update on Batch Zero voltage ride-through test results, Large Load Working Group, November 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-04"
+   },
+   {
+    "id": "tx-2026-0409-c7",
+    "text": "A Batch Zero project whose model does not show the required ride-through is not eligible for the quarterly stability assessment.",
+    "verbatim_quote": "Batch Zero projects subject to the NOG Section 2.15 VRT requirements will not be eligible for QSA if their dynamic models do not demonstrate the applicable ride-through performance.",
+    "source_url": "https://www.ercot.com/files/docs/2026/11/18/4.-BZ-VRT-Review-and-Next-Steps_Nov2026-LLWG.pdf",
+    "source_title": "ERCOT, Update on Batch Zero voltage ride-through test results, Large Load Working Group, November 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-04"
+   },
+   {
+    "id": "tx-2026-0409-c8",
+    "text": "A project without that assessment will not be granted initial energization.",
+    "verbatim_quote": "BZ projects without a QSA will not be granted an Initial Energization request as required in PG 9.6",
+    "source_url": "https://www.ercot.com/files/docs/2026/11/18/4.-BZ-VRT-Review-and-Next-Steps_Nov2026-LLWG.pdf",
+    "source_title": "ERCOT, Update on Batch Zero voltage ride-through test results, Large Load Working Group, November 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-04"
+   },
+   {
+    "id": "tx-2026-0409-c9",
+    "text": "Developers get one window to send updated models showing improved ride-through.",
+    "verbatim_quote": "ILLEs may provide updated models by January 2027, to demonstrate their plan to improve its ride-through capability and being included in the Batch-Zero allocation studies.",
+    "source_url": "https://www.ercot.com/files/docs/2026/11/18/4.-BZ-VRT-Review-and-Next-Steps_Nov2026-LLWG.pdf",
+    "source_title": "ERCOT, Update on Batch Zero voltage ride-through test results, Large Load Working Group, November 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-04"
+   },
+   {
+    "id": "tx-2026-0409-c10",
+    "text": "ERCOT planned to give each project its test results in early December 2026.",
+    "verbatim_quote": "ERCOT plans to provide the results in early December 2026.",
+    "source_url": "https://www.ercot.com/files/docs/2026/11/18/4.-BZ-VRT-Review-and-Next-Steps_Nov2026-LLWG.pdf",
+    "source_title": "ERCOT, Update on Batch Zero voltage ride-through test results, Large Load Working Group, November 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-04"
+   }
+  ],
+  "last_verified": "2026-12-04",
+  "history": [
+   {
+    "date": "2026-12-04",
+    "note": "Admitted on the grid operator's own slides to its Large Load Working Group. The results are preliminary, and each project's own result is not public."
+   }
+  ]
  }
 ]
