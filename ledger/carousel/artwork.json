@@ -5932,6 +5932,66 @@
     "hex": "#ff9f62",
     "note": "People tone periwinkle sky and apricot key over South Plains red soil."
    }
+  },
+  {
+   "date": "2026-12-04",
+   "carousel_no": 94,
+   "written_from": "deck_coherence's median L* per frame at 432 px off the final renders, layout_check's accent share, by update_ledgers.py.",
+   "register": "BESPOKE, LOOK V2 watch tone, nine slide artists. A worm's eye at a 345 kV lattice tower footing with a crowd of load sites along the line (1), a strip chart recorder macro with two pen traces parting at a notch (2), a data hall facade of a hundred window bays with 31 lit (3), a socket block with two trays of load cartridges, 68 knocked out and 24 half seated (4), a fenced test pad with wired sister frames and an unwired primed frame outside (5), a lowered checkpoint boom before a dark campus (6), an open padlock and a notched steel strip on a chiller panel door (7), an office window wall with one open bay framing a tower (8), the road to the hall as a timeline from the air (9).",
+   "structural_laws": [],
+   "techniques": [
+    "a worm's eye at a lattice tower footing",
+    "a studio macro of an instrument",
+    "a raked facade with a computed count lit",
+    "a plan relief of seated and knocked out parts",
+    "an aerial three quarter of a fenced pad",
+    "a low lens on a gate boom",
+    "a close studio shot of a lock on a panel",
+    "an interior with one open bay",
+    "an aerial road as a timeline"
+   ],
+   "value": {
+    "per_frame_median_L": [
+     27.1,
+     37.1,
+     46.6,
+     30.7,
+     36.7,
+     32.7,
+     42.2,
+     25.0,
+     39.6
+    ],
+    "deck_median_L": 36.7,
+    "max_adjacent_delta": 17.2,
+    "mean_adjacent_delta": 10.84,
+    "note": "Measured by deck_coherence's median_lstar at 432 px off the final renders."
+   },
+   "accent": {
+    "hex": "#E0956A",
+    "name": "dusk_gold",
+    "frames_above_floor": [
+     3,
+     5,
+     9
+    ],
+    "share": [
+     0.0,
+     0.0,
+     0.0106,
+     0.0002,
+     0.0628,
+     0.0,
+     0.0,
+     0.0,
+     0.0037
+    ],
+    "note": "A load whose model stayed on through the dip, only."
+   },
+   "ground": {
+    "hex": "#ff8a5a",
+    "note": "Watch tone violet over rose with a coral key over caliche."
+   }
   }
  ]
 }

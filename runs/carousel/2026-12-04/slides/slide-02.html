@@ -1,0 +1,306 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-04, frame 2 of 9, THE TEST. A 30 cm macro of a two pen strip chart recorder in navy enamel on the
+     coral studio sweep. The chart paper runs out over the supply drum on the right, under the two pens and off the case's
+     left edge onto the floor. On it two ink lines run level, drop into one notch together and part: pen A's line, in the
+     accent, climbs back to its level and runs on into its nib; pen B's line, in plain ink, falls to the printed floor line
+     and stays there. The trace shape is drawn to illustrate and carries no volts, milliseconds, numerals or labels. No
+     screen, no text, no logo. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:76px; top:790px; width:560px; text-align:left">The tests ran on each project's computer model</h1>
+<p class="dek" data-follow="22" style="left:78px; width:780px; font-size:27px; line-height:1.36; text-align:left">ERCOT ran them from September to November. A pass meant the model rode through the voltage disturbance. The chart is drawn to illustrate.</p>
+
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-04-hundredwindows-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* LOCAL FRAME, metres, y up. The recorder's case stands on the sweep with its front on +z. The chart paper runs along
+ * x: it leaves the supply drum at the right, passes under the pens, and spills off the case's left edge onto the floor,
+ * so the oldest ink is at the left and time reads left to right into the nibs. Across the paper, signal UP is -z (away
+ * from the camera, so higher on screen) and the printed floor line is near the front edge. */
+const KEY = { az: -72, el: 40 };
+const FOV = 22;   /* a longer lens: less convergence, so pen A's level before and after the notch reads as one offset */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Voltage ride-through tests", counter: "02 / 09", src: "c3 c4 c18", fit: { min: 66, max: 92, maxLines: 4 } });
+
+  /* ---- HONEST: this frame draws no count, length or share. The brief's figures are empty, and the trace shape is
+   * drawn to illustrate (the dek says so). Throw if a figure arrives that this drawing would then be failing to carry. */
+  const FIG = window.FIG;
+  if (Object.keys(FIG).length !== 0) throw new Error('slide 02 draws no figure, but window.FIG carries ' + Object.keys(FIG).join(', '));
+  if (!/drawn to illustrate/.test(document.querySelector('.dek').textContent)) throw new Error('the dek must say the chart is drawn to illustrate');
+
+  /* ---- THE TYPE SITS LOW: the dek ends above the footer band, the hook stands on it ---- */
+  {
+    const hook = document.getElementById('hook'), dek = document.querySelector('.dek');
+    const gap = +dek.dataset.follow, dh = dek.getBoundingClientRect().height, hh = hook.getBoundingClientRect().height;
+    hook.style.top = Math.round(1192 - dh - gap - hh) + 'px';
+    CH.follow();
+  }
+
+  const R = CH.stage(TXT, gl, W, { fog: 0, near: 0.01, far: 30, fov: FOV });
+  TXT.studio(R, { tone: CH.TONE, w: 3.2, d: 2.4, h: 1.6, radius: 0.45, env: 0.95, hemi: 0.7, softbox: 4.6, floor: '#6a48c8', wall: '#4a3cae', accentStrip: 0,
+    palette: Object.assign({}, TXLOOK.palette(CH.TONE), { key: '#ece4ff', accent: '#6a58d8', skyLow: '#b4a4f0', rim: '#d6ccff' }) });   /* no warm strips in the chrome: the accent stays on pen A's trace */
+  const rng = CH.rng(CH.SEED + 2);
+  const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+  const enamel = CH.enamelMat(K), steel = CH.steelMat(K), alu = CH.aluMat(K);
+  const rubber = K.mat('recorder-rubber-foot', { color: 0x1d1a2e, roughness: 0.85 }, true);
+
+  /* ---- THE CASE: a rounded enamel body, a raised pen gantry along the back, a lower drum bay on the right ---- */
+  const TOP = 0.12, PY = TOP + 0.0006;                          /* the case top, and the paper lying on it */
+  const PW = 0.12, Z0 = -0.06;                                  /* paper width across z, and its back edge */
+  const rec = new THREE.Group();
+  {
+    const body = TXT.roundedBox(0.34, TOP, 0.30, 0.014, enamel); body.position.set(0.05, TOP / 2, 0); rec.add(body);
+    /* the take-up bay on the left: lower, so the paper wraps over its drum and down into the slot in its top */
+    const lbay = TXT.roundedBox(0.22, 0.062, 0.30, 0.012, enamel); lbay.position.set(-0.23, 0.031, 0); rec.add(lbay);
+    const slot = TXT.roundedBox(0.012, 0.004, 0.136, 0.0018, K.mat('exit-slot-shadow-rubber', { color: 0x120e26, roughness: 0.9 }, true)); slot.position.set(-0.133, 0.0615, 0); rec.add(slot);
+    /* the bezel lip along the front of the top, a chrome edge the light runs along, and its four screws */
+    const lip = TXT.roundedBox(0.33, 0.006, 0.012, 0.0028, steel); lip.position.set(0.05, TOP + 0.002, 0.128); rec.add(lip);
+    const lipIn = TXT.roundedBox(0.33, 0.003, 0.03, 0.0012, K.mat('bezel-inlay-cast-metal', { color: 0x8a86b8, metalness: 0.85, roughness: 0.38 }, true)); lipIn.position.set(0.05, TOP + 0.0006, 0.1); rec.add(lipIn);
+    [-0.09, 0.01, 0.11, 0.2].forEach((x) => { const sc = new THREE.Mesh(new THREE.SphereGeometry(0.0042, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), steel); sc.scale.y = 0.45; sc.position.set(x, TOP + 0.002, 0.1); rec.add(sc);
+      const cut = TXT.roundedBox(0.0062, 0.0012, 0.0009, 0.0003, K.mat('screw-slot-dark-metal', { color: 0x2a2440, metalness: 0.6, roughness: 0.5 }, true)); cut.position.set(x, TOP + 0.0038, 0.1); cut.rotation.y = 0.6 + x * 7; rec.add(cut); });
+    const bay = TXT.roundedBox(0.13, 0.09, 0.30, 0.012, enamel); bay.position.set(0.282, 0.045, 0); rec.add(bay);
+    const gantry = TXT.roundedBox(0.60, 0.05, 0.07, 0.012, enamel); gantry.position.set(0.0, TOP + 0.022, -0.112); rec.add(gantry);
+    /* a brushed aluminium platen the paper lies on, set into the top */
+    const platen = TXT.roundedBox(0.32, 0.004, 0.15, 0.0018, alu); platen.position.set(0.05, TOP - 0.0024, 0.0); rec.add(platen);
+    /* the guide rail the pen carriages ride, chrome, along the gantry face */
+    const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.58, 24), steel); rail.rotation.z = Math.PI / 2; rail.position.set(0, TOP + 0.03, -0.074); rec.add(rail);
+    /* the front face: a recessed aluminium strip and three plain knobs, no markings */
+    const strip = TXT.roundedBox(0.36, 0.03, 0.006, 0.003, alu); strip.position.set(-0.07, 0.062, 0.151); /* no strip: the type sits over this face */
+    [0.17, 0.22].forEach((x, i) => {
+      const k = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.012, 0.016, 40), i === 0 ? steel : alu); k.rotation.x = Math.PI / 2; k.position.set(x, 0.062, 0.157); rec.add(k);
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.0085, 0.0085, 0.003, 32), K.mat('knob-cap-plastic', { color: 0x221c3c, roughness: 0.4 }, true)); cap.rotation.x = Math.PI / 2; cap.position.set(x, 0.062, 0.1665); rec.add(cap);
+    });
+    [[-0.31, -0.13], [-0.31, 0.13], [0.33, -0.13], [0.33, 0.13]].forEach(([x, z]) => { const f = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.016, 0.008, 28), rubber); f.position.set(x, -0.004, z); rec.add(f); });
+    rec.position.y = 0.008;
+  }
+  const LIFT = 0.008;   /* the feet */
+
+  /* ---- THE PAPER'S PATH: over the drum top, along the platen, off the left edge and down onto the floor ---- */
+  const DRUM_X = 0.262, DR = 0.028, DRUM_Y = PY + LIFT - DR;
+  const pts = [];
+  for (let k = 0; k <= 10; k++) { const a = Math.PI * 0.42 * (1 - k / 10); pts.push(new THREE.Vector3(DRUM_X + Math.sin(a) * DR, DRUM_Y + Math.cos(a) * DR, 0)); }
+  const XL = -0.155, DL = 0.032, CLY = PY + LIFT - DL;            /* the take-up drum on the left the paper wraps over */
+  [0.2, 0.1, 0.0, -0.08, -0.13, XL].forEach((x) => pts.push(new THREE.Vector3(x, PY + LIFT, 0)));
+  for (let k = 1; k <= 18; k++) { const a = Math.PI * 1.05 * k / 18; pts.push(new THREE.Vector3(XL - Math.sin(a) * DL, CLY + Math.cos(a) * DL, 0)); }
+  pts.push(new THREE.Vector3(XL + 0.02, CLY - DL - 0.004, 0), new THREE.Vector3(-0.133, 0.06 + LIFT, 0));
+  const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+  const NS = 900, path = curve.getSpacedPoints(NS), PL = curve.getLength();
+  const sAt = path.map((p, i) => i / NS * PL);
+  const upAt = path.map((p, i) => { const a = path[Math.max(0, i - 1)], b = path[Math.min(NS, i + 1)], t = new THREE.Vector3().subVectors(b, a).normalize(); return new THREE.Vector3(t.y, -t.x, 0).multiplyScalar(-1); });
+  /* the side of the paper that faces up on the platen is the one the ink lies on */
+  upAt.forEach((n, i) => { const p = path[i]; const out = p.x < XL ? new THREE.Vector3(p.x - XL, p.y - CLY, 0) : new THREE.Vector3(0, 1, 0); if (n.dot(out) < 0) n.multiplyScalar(-1); });
+  const iOfX = (x) => { let best = 0; for (let i = 0; i < path.length; i++) if (Math.abs(path[i].y - (PY + LIFT)) < 1e-4 && Math.abs(path[i].x - x) < Math.abs(path[best].x - x)) best = i; return best; };
+
+  /* ---- THE CHART PAPER: cream stock with fibre, faint violet rules, a printed floor line, real sprocket holes ---- */
+  const FLOOR_Z = 0.044;                                         /* the printed floor line, near the front edge */
+  const TW = 8192, TH = 512, mPx = TW / PL;
+  const vy = (z) => (1 - (z - Z0) / PW) * TH;                    /* canvas row for a z across the paper */
+  const ux = (s) => s / PL * TW;                                 /* canvas column for arc length s */
+  const paperTex = CH.canvasTex(THREE, TW, TH, (g, w, h) => {
+    g.fillStyle = '#f6ecd9'; g.fillRect(0, 0, w, h);
+    const r = CH.rng(77);
+    for (let i = 0; i < 90000; i++) { const x = r() * w, y = r() * h, a = 0.03 + r() * 0.06; g.fillStyle = r() < 0.5 ? 'rgba(120,96,70,' + a + ')' : 'rgba(255,255,255,' + a + ')'; g.fillRect(x, y, 1 + r() * 3, 1); }
+    for (let i = 0; i < 700; i++) { const x = r() * w, y = r() * h, l = 6 + r() * 16, an = r() * Math.PI; g.strokeStyle = 'rgba(150,120,95,0.10)'; g.lineWidth = 0.8; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(an) * l, y + Math.sin(an) * l); g.stroke(); }
+    /* rules: minor every 4 mm, a stronger one every 20 mm, both ways, in a faint violet; inside the margins only */
+    const m0 = vy(Z0 + 0.009), m1 = vy(Z0 + PW - 0.009);
+    for (let zz = Z0 + 0.009, k = 0; zz <= Z0 + PW - 0.009 + 1e-6; zz += 0.004, k++) { g.strokeStyle = k % 5 === 0 ? 'rgba(122,79,208,0.30)' : 'rgba(122,79,208,0.14)'; g.lineWidth = k % 5 === 0 ? 2.2 : 1.2; g.beginPath(); g.moveTo(0, vy(zz)); g.lineTo(w, vy(zz)); g.stroke(); }
+    for (let s = 0, k = 0; s < PL; s += 0.004, k++) { g.strokeStyle = k % 5 === 0 ? 'rgba(122,79,208,0.28)' : 'rgba(122,79,208,0.12)'; g.lineWidth = k % 5 === 0 ? 2.2 : 1.2; g.beginPath(); g.moveTo(ux(s), m1); g.lineTo(ux(s), m0); g.stroke(); }
+    /* the printed floor line, a firmer rule the failing trace will come to rest on */
+    /* (the floor line is printed as its own ribbon below, so it sits exactly where pen B comes to rest) */
+  });
+  const holeTex = CH.canvasTex(THREE, TW, TH, (g, w, h) => {
+    g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = '#000';
+    for (let s = 0.003; s < PL; s += 0.0095) [Z0 + 0.0045, Z0 + PW - 0.0045].forEach((z) => { g.beginPath(); g.ellipse(ux(s), vy(z), 0.0016 * mPx, 0.0016 * TH / PW, 0, 0, Math.PI * 2); g.fill(); });
+  });
+  holeTex.colorSpace = THREE.NoColorSpace;
+  const bumpTex = CH.canvasTex(THREE, 2048, 256, (g, w, h) => { const r = CH.rng(91); g.fillStyle = '#808080'; g.fillRect(0, 0, w, h); for (let i = 0; i < 60000; i++) { const v = 100 + Math.floor(r() * 60); g.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1); } }, [4, 2]);
+  bumpTex.colorSpace = THREE.NoColorSpace;
+  const paperMat = new THREE.MeshPhysicalMaterial({ name: 'chart-paper', color: 0xffffff, map: paperTex, alphaMap: holeTex, alphaTest: 0.5, bumpMap: bumpTex, bumpScale: 0.6, roughness: 0.9, sheen: 0.08, sheenColor: new THREE.Color(0xffffff), side: THREE.DoubleSide });
+  paperMat.userData.txSurface = false;
+
+  /* a ribbon over the path: (s, z) on the paper to a point in the world, lifted `off` along the paper's up side */
+  const onPaper = (i, z, off) => { const p = path[i], n = upAt[i]; return [p.x + n.x * off, p.y + n.y * off + LIFT * 0, z]; };
+  {
+    const NZ = 6, pos = [], uv = [], idx = [];
+    for (let i = 0; i <= NS; i++) for (let j = 0; j <= NZ; j++) { const z = Z0 + PW * j / NZ, q = onPaper(i, z, 0); pos.push(q[0], q[1], q[2]); uv.push(sAt[i] / PL, j / NZ); }
+    for (let i = 0; i < NS; i++) for (let j = 0; j < NZ; j++) { const a = i * (NZ + 1) + j, b = a + NZ + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+    const paper = new THREE.Mesh(g, paperMat); paper.castShadow = true; paper.receiveShadow = true; paper.userData.txBevel = false; R.scene.add(paper);
+  }
+
+  /* ---- THE SUPPLY DRUM: a roll of fresh paper in the bay, steel end caps on a spindle ---- */
+  {
+    const roll = new THREE.Mesh(new THREE.CylinderGeometry(DR - 0.0004, DR - 0.0004, PW, 64), K.mat('paper-roll-paper', { color: 0xf3e8d4, roughness: 0.9 }, true));
+    roll.rotation.x = Math.PI / 2; roll.position.set(DRUM_X, DRUM_Y, Z0 + PW / 2); rec.add(roll); roll.position.y -= LIFT;
+    [-1, 1].forEach((sd) => { const cap = new THREE.Mesh(new THREE.CylinderGeometry(DR + 0.004, DR + 0.004, 0.006, 64), steel); cap.rotation.x = Math.PI / 2; cap.position.set(DRUM_X, DRUM_Y - LIFT, sd * (PW / 2 + 0.004)); rec.add(cap);
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.012, 32), alu); hub.rotation.x = Math.PI / 2; hub.position.set(DRUM_X, DRUM_Y - LIFT, sd * (PW / 2 + 0.01)); rec.add(hub); });
+  }
+  {
+    const core = new THREE.Mesh(new THREE.CylinderGeometry(DL - 0.0006, DL - 0.0006, PW + 0.002, 72), K.mat('takeup-drum-dark-anodised-metal', { color: 0x221c48, metalness: 0.6, roughness: 0.5 }, true));
+    core.rotation.x = Math.PI / 2; core.position.set(XL, CLY - LIFT, Z0 + PW / 2); rec.add(core);
+    [-1, 1].forEach((sd) => { const fl = new THREE.Mesh(new THREE.CylinderGeometry(DL + 0.0035, DL + 0.0035, 0.004, 72), K.mat('drum-flange-dark-anodised-metal', { color: 0x2c2660, metalness: 0.7, roughness: 0.42 }, true)); fl.rotation.x = Math.PI / 2; fl.position.set(XL, CLY - LIFT, sd * (PW / 2 + 0.004)); rec.add(fl);
+      const hb = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.008, 32), K.mat('drum-hub-dark-cast-metal', { color: 0x3a3470, metalness: 0.8, roughness: 0.35 }, true)); hb.rotation.x = Math.PI / 2; hb.position.set(XL, CLY - LIFT, sd * (PW / 2 + 0.011)); rec.add(hb); });
+  }
+  TXT.add(R, shadowAll(rec)); TXT.contact(R, rec, { opacity: 0.85 });
+
+  /* ---- THE TWO TRACES. x is time (left is older), z is the signal (up is -z). Illustrative shape, no scale. ---- */
+  const LEVEL_A = -0.024, LEVEL_B = -0.012, DIP = 0.016;
+  const XA = 0.042, XB = 0.058;                                   /* where each nib writes */
+  const sm = (a, b, t) => { const u = Math.min(1, Math.max(0, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
+  /* the dip: a sharp fall at x0, a short floor, then each pen does what its model did */
+  const X_FALL = -0.075, X_HOLD = -0.052, X_REC = -0.032;
+  const sigA = (x) => {
+    let z = LEVEL_A + (DIP - LEVEL_A) * sm(X_FALL - 0.006, X_FALL + 0.004, x);
+    const r = sm(X_HOLD, X_REC, x); z = z + (LEVEL_A - z) * r;
+    /* no settling ring: from X_REC on, pen A runs dead level at exactly the offset it held before the notch */
+    return z;
+  };
+  const sigB = (x) => {
+    let z = LEVEL_B + (DIP + 0.002 - LEVEL_B) * sm(X_FALL - 0.006, X_FALL + 0.004, x);
+    z += -0.004 * Math.exp(-Math.pow((x - (X_HOLD + 0.004)) / 0.006, 2));           /* it tries */
+    z = z + (FLOOR_Z - z) * sm(X_HOLD + 0.008, X_REC + 0.022, x);                  /* and falls to the floor line */
+    return z;
+  };
+  /* a flat ink ribbon following a signal along the paper, its width taken perpendicular to the line in the paper's plane */
+  const traceMesh = (sig, xNib, mat, wid, lift) => {
+    const iNib = iOfX(xNib), pos = [], idx = [];
+    const zOf = (i) => sig(path[i].y > PY + LIFT - 1e-4 ? path[i].x : XL - (sAt[i] - sAt[iOfX(XL)]));
+    for (let i = iNib; i <= NS; i++) {
+      const i0 = Math.max(iNib, i - 1), i1 = Math.min(NS, i + 1);
+      const ds = sAt[i1] - sAt[i0], dz = zOf(i1) - zOf(i0), L = Math.hypot(ds, dz) || 1;
+      const ns = -dz / L * wid / 2, nz = ds / L * wid / 2;          /* perpendicular in (s, z), so the steep fall stays as wide as the flat */
+      [[-1], [1]].forEach(([k]) => {
+        const s = sAt[i] + k * ns, z = zOf(i) + k * nz;
+        let j = i; while (j > iNib && sAt[j] > s) j--; while (j < NS && sAt[j + 1] < s) j++;
+        const f = Math.min(1, Math.max(0, (s - sAt[j]) / ((sAt[Math.min(NS, j + 1)] - sAt[j]) || 1)));
+        const a = onPaper(j, z, lift), b = onPaper(Math.min(NS, j + 1), z, lift);
+        pos.push(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, z);
+      });
+    }
+    for (let i = 0; i < NS - iNib; i++) { const a = 2 * i; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, mat); m.receiveShadow = true; m.castShadow = false; m.userData.txBevel = false; R.scene.add(m); return m;
+  };
+  const goldInk = CH.lineMat(K).clone(); goldInk.side = THREE.DoubleSide; goldInk.polygonOffset = true; goldInk.polygonOffsetFactor = -4; goldInk.polygonOffsetUnits = -6; goldInk.emissiveIntensity = 0.12; goldInk.roughness = 0.3; goldInk.color.multiplyScalar(0.72);
+  const darkInk = CH.inkMat(K).clone(); darkInk.side = THREE.DoubleSide; darkInk.polygonOffset = true; darkInk.polygonOffsetFactor = -2; darkInk.polygonOffsetUnits = -2; darkInk.roughness = 0.35;
+  goldInk.userData.txSurface = false; darkInk.userData.txSurface = false;
+  const lineA = traceMesh(sigA, XA, goldInk, 0.0052, 0.0007); lineA.userData.accent = true;
+  const lineB = traceMesh(sigB, XB, darkInk, 0.0026, 0.00035);
+  /* the printed floor line: a firm violet rule across the whole strip, laid as its own ribbon at FLOOR_Z under the ink */
+  const floorInk = new THREE.MeshStandardMaterial({ name: 'chart-print-violet', color: 0x5a2fb0, roughness: 0.7, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+  floorInk.userData.txSurface = false;
+  traceMesh(() => FLOOR_Z, 0.236, floorInk, 0.0011, 0.0002);
+
+  /* CHECK the story the lines tell, read off the functions that drew them: both fall into one notch, A comes back to
+   * its level, B ends on the floor line and stays there to its nib. */
+  {
+    const xs = []; for (let x = -0.28; x <= XB; x += 0.001) xs.push(x);
+    const notchA = Math.max(...xs.filter((x) => x > X_FALL && x < X_HOLD).map(sigA)), notchB = Math.max(...xs.filter((x) => x > X_FALL && x < X_HOLD).map(sigB));
+    if (!(notchA - LEVEL_A > 0.03 && notchB - LEVEL_B > 0.02)) throw new Error('the two lines do not share a notch');
+    if (Math.abs(sigA(XA) - LEVEL_A) > 0.0005) throw new Error('pen A does not return to its level');
+    xs.filter((x) => x >= X_REC && x <= XA).forEach((x) => { if (Math.abs(sigA(x) - LEVEL_A) > 1e-9) throw new Error('pen A is not dead level after the notch at x ' + x.toFixed(3)); });
+    if (Math.abs(sigA(XA) - sigA(-0.2)) > 1e-12) throw new Error('pen A nib is not at its pre-notch offset');
+    xs.filter((x) => x > X_REC + 0.03).forEach((x) => { if (Math.abs(sigB(x) - FLOOR_Z) > 0.0005) throw new Error('pen B leaves the floor line at x ' + x.toFixed(3)); });
+    if (Math.abs(sigA(-0.2) - LEVEL_A) > 1e-6 || Math.abs(sigB(-0.2) - LEVEL_B) > 1e-6) throw new Error('the lines are not level before the dip');
+  }
+
+  /* ---- THE PENS: carriages on the rail, a chrome arm reaching forward, a V reservoir and a fine nib on the paper ---- */
+  const pen = (xNib, zNib, inkColor, seed) => {
+    const g = new THREE.Group(), yR = TOP + 0.03 + LIFT, zR = -0.074;
+    /* the carriage: a machined slide on the rail, a dark bezel plate on its nose, a set screw on top, a clevis hinge below */
+    const carM = K.mat('pen-carriage-machined-metal', { color: 0xc4c8dc, metalness: 0.92, roughness: 0.26 }, true);
+    const darkM = K.mat('carriage-bezel-anodised-metal', { color: 0x2a2458, metalness: 0.7, roughness: 0.38 }, true);
+    const car = TXT.roundedBox(0.015, 0.02, 0.022, 0.003, carM); car.position.set(xNib, yR, zR); g.add(car);
+    const bez = TXT.roundedBox(0.0125, 0.014, 0.003, 0.0012, darkM); bez.position.set(xNib, yR + 0.001, zR + 0.0118); g.add(bez);
+    const ss = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0022, 0.003, 6), darkM); ss.position.set(xNib, yR + 0.0112, zR); g.add(ss);
+    [-1, 1].forEach((sd) => { const ch = TXT.roundedBox(0.0018, 0.009, 0.012, 0.0007, carM); ch.position.set(xNib + sd * 0.0034, yR - 0.008, zR + 0.012); g.add(ch); });
+    const yArm = PY + LIFT + 0.014, zEnd = zNib - 0.004;
+    /* a pivot: a short steel axle through the carriage nose with a knurled cap, and a machined flat arm from it */
+    const ax = new THREE.Mesh(new THREE.CylinderGeometry(0.0024, 0.0024, 0.0095, 32), steel); ax.rotation.z = Math.PI / 2; ax.position.set(xNib, yR - 0.009, zR + 0.012); g.add(ax);
+    [-1, 1].forEach((sd) => { const kc = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.0012, 24), K.mat('pivot-cap-cast-metal', { color: 0x6c6890, metalness: 0.9, roughness: 0.3 }, true)); kc.rotation.z = Math.PI / 2; kc.position.set(xNib + sd * 0.0049, yR - 0.009, zR + 0.012); g.add(kc); });
+    const p0 = new THREE.Vector3(xNib, yR - 0.009, zR + 0.012), p1 = new THREE.Vector3(xNib, yArm + 0.0062, zNib), dl = p1.distanceTo(p0);
+    const arm = TXT.roundedBox(0.003, 0.0018, dl, 0.0008, steel); arm.position.copy(p0).add(p1).multiplyScalar(0.5); arm.lookAt(p1); g.add(arm);
+    const web = TXT.roundedBox(0.0016, 0.004, dl * 0.7, 0.0006, steel); web.position.copy(arm.position); web.quaternion.copy(arm.quaternion); web.translateY(0.0018); web.translateZ(-dl * 0.1); /* no web: a single flat arm, so its shadow stays a thin line */
+    const hold = new THREE.Mesh(new THREE.CylinderGeometry(0.0017, 0.0017, 0.006, 20), steel); hold.position.set(xNib, yArm + 0.0062, zNib); g.add(hold);
+    /* the reservoir: a small tapered cup at the arm's end, glass with the ink inside */
+    const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.0042, 0.0026, 0.010, 28), K.mat('pen-reservoir-glass', { color: 0xe8e6ff, metalness: 0, roughness: 0.08, transparent: true, opacity: 0.55 }, true)); cup.position.set(xNib, yArm + 0.001, zNib); g.add(cup);
+    const ink = new THREE.Mesh(new THREE.CylinderGeometry(0.0034, 0.0024, 0.006, 24), inkColor); ink.position.set(xNib, yArm - 0.001, zNib); g.add(ink);
+    /* the capillary nib: a fine steel needle meeting the paper */
+    const nibH = yArm - 0.006 - (PY + LIFT);
+    const nib = new THREE.Mesh(new THREE.CylinderGeometry(0.0012, 0.00035, nibH, 16), steel); nib.position.set(xNib, PY + LIFT + nibH / 2, zNib); g.add(nib);
+    /* the wet bead where the nib meets the paper, in that pen's own ink */
+    const bead = new THREE.Mesh(new THREE.SphereGeometry(0.0016, 20, 10), inkColor); bead.scale.y = 0.25; bead.position.set(xNib, PY + LIFT + 0.0003, zNib); g.add(bead);
+    const cs = new THREE.Mesh(new THREE.CircleGeometry(0.0042, 32), new THREE.MeshBasicMaterial({ map: CH.glowTex(THREE), color: 0x120a30, transparent: true, opacity: 0.85, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -8, polygonOffsetUnits: -8 }));
+    cs.rotation.x = -Math.PI / 2; cs.position.set(xNib + 0.0008, PY + LIFT + 0.0009, zNib + 0.0004); cs.userData.txSurface = false; R.scene.add(cs);
+    shadowAll(g); bead.castShadow = false; R.scene.add(g); return g;
+  };
+  pen(XA, sigA(XA), goldInk, 1);
+  pen(XB, sigB(XB), darkInk, 2);
+
+  /* ---- CAMERA: a 30 cm macro from the front right, raked down: the paper runs from the old ink at upper left, past the
+   * nibs, and on toward the supply side off the bottom right edge, so the strip carries the lower third ---- */
+  const NOTCH = [X_REC - 0.004, PY + LIFT, 0.012];
+  const from = [0.511, 0.862, 0.603];
+  const look = CH.aim(THREE, R, TXT, from, NOTCH, 525, 455, FOV);
+  TXT.frame(R, { fov: FOV, from, look });
+
+  /* ---- THE KEY: low and raking from the left, so the arms and nibs throw long shadows across the paper ---- */
+  CH.KEY_SCALE = 1.15;
+  const spec = CH.rigSpec(W, 0.9, 4096); spec.key = Object.assign({}, spec.key, { radius: 0.08, color: 0xf6ecff });
+  if (spec.rim) spec.rim = Object.assign({}, spec.rim, { color: 0xb8b0ff });   /* a cool rim: no warm stripes on the chrome, the accent stays on pen A's trace */
+  if (spec.fill) spec.fill = Object.assign({}, spec.fill, { color: 0x6a5ad8 });
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts([0, 0.1, 0], { distance: 3, shadowFar: 8, normalBias: 0.0004 }), { light: KEY }));
+  CH.unacne(R, 0.0004);
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+
+  /* ---- A MACRO'S DEPTH: the far sweep and the near floor go soft, the paper band stays sharp ---- */
+  {
+    const c2 = document.createElement('canvas'); c2.width = 2160; c2.height = 2700; const k = c2.getContext('2d');
+    k.filter = 'blur(10px)'; k.drawImage(cx.canvas, 0, 0); k.filter = 'none';
+    const m = k.createLinearGradient(0, 0, 0, 2700);
+    m.addColorStop(0, 'rgba(0,0,0,0.9)'); m.addColorStop(0.12, 'rgba(0,0,0,0)'); m.addColorStop(0.62, 'rgba(0,0,0,0)'); m.addColorStop(0.80, 'rgba(0,0,0,0.55)'); m.addColorStop(1, 'rgba(0,0,0,0.9)');
+    k.globalCompositeOperation = 'destination-in'; k.fillStyle = m; k.fillRect(0, 0, 2160, 2700);
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(c2, 0, 0); cx.restore();
+  }
+  /* the far gantry edge runs through the kicker's line: soften it out of focus behind the kicker only, feathered */
+  {
+    const kb = document.querySelector('.kick').getBoundingClientRect(), S = 2;
+    const c3 = document.createElement('canvas'); c3.width = 2160; c3.height = 2700; const k3 = c3.getContext('2d');
+    k3.filter = 'blur(34px)'; k3.drawImage(cx.canvas, 0, 0); k3.filter = 'none';
+    const x0 = (kb.left - 60) * S, x1 = (kb.right + 90) * S, cyk = (kb.top + kb.height / 2) * S, hh = (kb.height / 2 + 46) * S;
+    const mv = k3.createLinearGradient(0, cyk - hh, 0, cyk + hh); mv.addColorStop(0, 'rgba(0,0,0,0)'); mv.addColorStop(0.35, 'rgba(0,0,0,1)'); mv.addColorStop(0.65, 'rgba(0,0,0,1)'); mv.addColorStop(1, 'rgba(0,0,0,0)');
+    k3.globalCompositeOperation = 'destination-in'; k3.fillStyle = mv; k3.fillRect(0, 0, 2160, 2700);
+    const mh = k3.createLinearGradient(x0, 0, x1, 0); mh.addColorStop(0, 'rgba(0,0,0,0)'); mh.addColorStop(0.08, 'rgba(0,0,0,1)'); mh.addColorStop(0.88, 'rgba(0,0,0,1)'); mh.addColorStop(1, 'rgba(0,0,0,0)');
+    k3.fillStyle = mh; k3.fillRect(0, 0, 2160, 2700);
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(c3, 0, 0); cx.restore();
+  }
+  CH.seat(cx, { a: 0.56, fade: 240 });
+  CH.seat(cx, { sel: '.kick', a: 0.42, fade: 220 }); CH.seat(cx, { sel: '.count', a: 0.4, fade: 130 });
+  CH.seat(cx, { sel: '#site', a: 0.5, fade: 150 });   /* the near case edge runs behind the site line at this camera: seat it like the type */
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.5, height: 200 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

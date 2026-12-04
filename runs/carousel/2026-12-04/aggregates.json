@@ -1,0 +1,82 @@
+{
+ "date": "2026-12-04",
+ "_note": "Every count or duration the deck states, with the claim it was quoted from or the code that computed it.",
+ "aggregates": [
+  {
+   "phrase": "about 260",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 260,
+   "quoted_from": "c2",
+   "quote": "VRT Tests for ~260 LL projects were Performed"
+  },
+  {
+   "phrase": "260 large load projects",
+   "slide": "slide-01.html",
+   "kind": "count",
+   "value": 260,
+   "quoted_from": "c2",
+   "quote": "VRT Tests for ~260 LL projects were Performed"
+  },
+  {
+   "phrase": "260 large load projects",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 260,
+   "quoted_from": "c2",
+   "quote": "VRT Tests for ~260 LL projects were Performed"
+  },
+  {
+   "phrase": "Zero loads",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 0,
+   "computed_by": "not a count. Batch Zero is the name ERCOT gives the first group of large loads studied together, as c2 quotes it: VRT Tests for ~260 LL projects were Performed, under the heading Batch Zero"
+  },
+  {
+   "phrase": "two ERCOT documents",
+   "slide": "first_comment.txt",
+   "kind": "count",
+   "value": 2,
+   "computed_by": "the count of distinct source urls in claims.json, the ERCOT slides for c1 to c14, c16 and c17 and the NOGRR 289 page for c15"
+  },
+  {
+   "phrase": "365 days",
+   "slide": "slide-07.html",
+   "kind": "duration",
+   "value": 365,
+   "quoted_from": "c15",
+   "quote": "to achieve compliance with the applicable ride-through requirements within 365 days after its in-service date"
+  },
+  {
+   "phrase": "one window",
+   "slide": "slide-08.html",
+   "kind": "count",
+   "value": 1,
+   "quoted_from": "c17",
+   "quote": "One update window"
+  },
+  {
+   "phrase": "one update window",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 1,
+   "quoted_from": "c17",
+   "quote": "One update window"
+  },
+  {
+   "phrase": "31 stay lit",
+   "slide": "slide-03.html",
+   "kind": "count",
+   "value": 31,
+   "computed_by": "compute.py pass_per_100, the 31% share in c4 read as 31 of a drawn field of 100 windows"
+  },
+  {
+   "phrase": "one tested load in a hundred",
+   "slide": "slide-03.html",
+   "kind": "count",
+   "value": 1,
+   "computed_by": "compute.py drawing unit, one window per tested load in a field of 100, the base of pass_per_100 and fail_per_100 from c4 and c5"
+  }
+ ]
+}

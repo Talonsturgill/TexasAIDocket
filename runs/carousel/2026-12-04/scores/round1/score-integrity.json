@@ -1,0 +1,79 @@
+{
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 6.8,
+   "why": "Nine distinct commissions; 3 holds the 10 descriptor; slide 7 fails its own dossier line (no chiller); 6's thin boom and empty lower road; wash clouds behind kicker and counter on 3 and 9; detached leaders on 9; 1's horizon rim and flat strip of sites."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.3,
+   "why": "Spine holds; the accent keeps one meaning on 2, 3 and 9; window motif and camera move work; 4 and 5 sit outside the palette."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 5.5,
+   "why": "Slide 2's headline and the caption's 'The tests ran on each project's computer model' trace to no claim (page 3's 'based on the provided dynamic model' was never made one). Slides 3 and 5 and the document title drop the LCL base, inviting 31% of 260. Slide 8 cites c11 (January 2027) but prints February 1st, 2027. c15's 'still pending' is in its text, not its quote. Slide 6 drops c12's NOG 2.15 scope."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 7.3,
+   "why": "Body, decision, dates and consequence clear; statewide with no place; no way in for a reader on NOGRR 289."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.2,
+   "why": "Number cover, method, turn at 3, why, caveat, gate, way through; 7 a side branch; 9's pills repeat 8's dates."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Clean, house rules hold; close paraphrase of ERCOT bullets."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "New subjects and technique; the ERCOT Batch Zero family the second time in 21 days; dusk gold used before."
+  }
+ ],
+ "weighted_score": 6.76,
+ "hard_fails": [
+  "Slide 2 headline 'The tests ran on each project's computer model', repeated in the caption, traces to no claim. The fact is on page 3 of the ERCOT deck ('based on the provided dynamic model'); the repair is one new claim carrying that quote and a corrected cite line."
+ ],
+ "ship": false,
+ "one_sentence_fix": "Add a claim quoting page 3's 'based on the provided dynamic model' and cite it on slide 2, then restate slides 3 and 5 and the document title as tested large computational loads.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 7,
+   "problem": "No chiller; a flat pink plastic lock block; a vent strip floating off the door.",
+   "fix": "Pull back and down so the fan deck and V-coils fill the upper two thirds; brushed steel padlock at about a quarter of frame width on the hasp; delete the floating vent strip."
+  },
+  {
+   "slide": 6,
+   "problem": "Thin boom at about 30 percent height; empty lower 45 percent road.",
+   "fix": "Camera at boom height beside the booth, the arm large from the near lower left, the booth's coral window lighting the road."
+  },
+  {
+   "slide": 4,
+   "problem": "Terracotta ground breaks the spine; the plate reads as a tray on flat orange paper.",
+   "fix": "Re-albedo the bed into rose and violet and rake the key lower so slumped cartridges cast long shadows."
+  },
+  {
+   "slide": 9,
+   "problem": "Wash clouds behind kicker and counter; detached leader dashes; plain box chillers.",
+   "fix": "Attach each leader to its station; seat kicker and counter in the sky's own violet."
+  },
+  {
+   "slide": 1,
+   "problem": "Horizon rim ledge; the crowd reads as one low strip.",
+   "fix": "Blend the foreground into the rock strip; distinct small campuses along both sides of the line."
+  }
+ ]
+}

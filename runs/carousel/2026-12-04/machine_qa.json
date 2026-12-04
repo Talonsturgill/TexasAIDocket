@@ -1,0 +1,125 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "outside safe zone: 'ERCOT tested about 260 large load projec' at 72,900 940x164 (margin 80px)"
+      ],
+      "bands": [
+        0.4328,
+        0.6197,
+        0.4724
+      ],
+      "band_ratio": 0.9324
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.521,
+        0.6555,
+        0.5092
+      ],
+      "band_ratio": 0.9101
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.7269,
+        0.7416,
+        0.6691
+      ],
+      "band_ratio": 0.9417
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "console error: TXBENCH: RELIEF {\"height_range\":50.83431923389435,\"materials\":9,\"cast_fraction\":0.5455874485596708,\"area\":1,\"render_ms\":8793.400000000373}"
+      ],
+      "bands": [
+        0.9601,
+        0.7836,
+        0.9026
+      ],
+      "band_ratio": 1.0221
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.6849,
+        0.8508,
+        0.6801
+      ],
+      "band_ratio": 0.9242
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.2584,
+        0.7059,
+        0.7298
+      ],
+      "band_ratio": 1.2754
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.2878,
+        0.3487,
+        0.364
+      ],
+      "band_ratio": 1.0868
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.2878,
+        0.3971,
+        0.5092
+      ],
+      "band_ratio": 1.2633
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.7206,
+        0.8929,
+        0.7812
+      ],
+      "band_ratio": 0.9797
+    }
+  ],
+  "fails": 0,
+  "warns": 10,
+  "verdict": "WARN"
+}

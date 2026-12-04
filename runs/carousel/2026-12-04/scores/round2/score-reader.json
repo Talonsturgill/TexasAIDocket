@@ -1,0 +1,15 @@
+{"criteria": [
+{"name": "artwork_craft", "weight": 0.22, "score": 7.2, "why": "Every frame a different picture; five meet the showstopper test; 3 counted at exactly 31 gold of 100; 9 repeats it with the road as timeline. Slide 7 has no chiller and an open padlock that can read as granted; 6's gate and boom small over empty road; 4's top tray a heap of loose discs and unexplained half-red discs; 2 top-loaded with a dead lower panel."},
+{"name": "deck_coherence", "weight": 0.12, "score": 8.0, "why": "Spine holds across the sheet; the accent's one meaning holds on 3 and 9; the lit building bookends 3 to 9; pylon and gate recur; 4 and 5 step out on terracotta and ochre."},
+{"name": "claim_integrity", "weight": 0.20, "score": 8.0, "why": "Every numeral traces to a claim on primary ERCOT documents. Slide 8 cites c11 (January 2027) for February 1st, 2027 from c13 without noting the source contradicts itself; slide 6 drops c12's NOG 2.15 set; slide 4 draws three overlap discs where c8 says some."},
+{"name": "story_and_stakes", "weight": 0.16, "score": 6.6, "why": "Clear facts and dates; never says what a load dropping off does to the grid; QSA unexpanded on slide 6; no place; NOGRR 289 with no word on who decides it or when."},
+{"name": "sequence_and_momentum", "weight": 0.10, "score": 6.9, "why": "Clear turn at 3 and a close at 9; a process-fact cover holds back the result; slide 2 could fold into 1."},
+{"name": "voice", "weight": 0.10, "score": 6.8, "why": "Clean and on house rules but regulator-shaped; 'large computational loads' repeated; 'rode through' never put plainly."},
+{"name": "variety", "weight": 0.10, "score": 7.5, "why": "Topic and structure new in the window; dusk gold, count reliefs and the v2 violet are familiar."}],
+"weighted_score": 7.33, "hard_fails": [], "ship": false,
+"one_sentence_fix": "Lead the cover with the result and its consequence, and spend slide 2 on one sourced sentence on what a load dropping off in a voltage dip does to the grid.",
+"artwork_weakest_frames": [
+{"slide": 7, "problem": "No chiller; a flat pink door; an open padlock reads as granted; a loose vent strip.", "fix": "Rebuild as a chiller filling the lower two thirds at a low three-quarter camera, the pill tethered to the hasp."},
+{"slide": 6, "problem": "Gate and boom small, about 45 percent empty road below and blank sky above.", "fix": "Camera at boom height about 2 m from the cabinet, the boom across the full width in the foreground, crop the road."},
+{"slide": 4, "problem": "Top tray a jumbled heap at 432 px; three half-red discs unexplained.", "fix": "Seat the 68 in rows proud of the tray, rake the camera about 35 degrees, remove or label the overlap discs."},
+{"slide": 2, "problem": "Top-loaded, a dead blue lower panel under the type.", "fix": "Pull back and down so the drum and strip fill the lower frame, the trace running off the bottom edge."}]}

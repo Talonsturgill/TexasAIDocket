@@ -23,6 +23,7 @@ Oncor and LCRA Transmission Services Corporation filed a joint application with 
 One dated line per check, oldest first. A line that says nothing changed means somebody looked and it had not.
 
 - 2026-12-01 · Admitted from Oncor's and LCRA's accounts of the application. The case is still before the commission.
+- 2026-12-04 · Oncor's announcement would not load, so the current state of the 765 kV request rests on its earlier reading.
 
 ## Evidence
 

@@ -1,0 +1,77 @@
+{
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.0,
+   "why": "Bespoke, nine distinct rendered pictures. Strongest 3 (31 of 100 counted), 2 (pens parting, contact shadows) and 6 (boom into the lens). Held down by 5 (no test lead reads), 4 (popped discs red noise, pills on wrong pieces), 7 (one pink albedo, rule not attached), 8 (plasticky figure), 9 (floating leaders), 1 (horizon ledge, 72 px headline margin)."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.0,
+   "why": "Spine holds; window motif 3 to 8 to 9 (31 counted on 9); line recurs 1, 8, 9. Slides 4 and 5 step off the palette; slide 6 booth glow close to the accent."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 8.0,
+   "why": "Every figure traces to primary claims; careful hedges throughout. Looser: slide 6 and caption drop c12's NOG 2.15 scope; slide 8 omits 'by January 2027'; three two-tone discs infer past 'some'."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 6.5,
+   "why": "What, who and dates named. QSA unexplained though slide 6 rests on it; no stake for a Texan; no place; no reader action."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Real turn at 3 and second turn at 5; cover undersells; slide 2 pays only with method; 7 could move; close lands."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 6.5,
+   "why": "Clean and measured on house rules; ERCOT's vocabulary throughout; 'penciled in' the one human touch."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Watch palette diverges from the last four; recorder and facade count new. Worm's-eye tower, gate on caliche, data hall aerial, counted relief and the dusk gold accent are familiar moves."
+  }
+ ],
+ "weighted_score": 7.07,
+ "hard_fails": [],
+ "ship": true,
+ "one_sentence_fix": "Fetch a primary ERCOT sentence on what a QSA is and why a large load dropping off in a disturbance threatens the grid, and put it on slides 2 and 6.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 5,
+   "problem": "No test lead reads at 432 px; reads as a construction site.",
+   "fix": "Heavy bright leads to the sister frames; unwired frame alone on its own pad."
+  },
+  {
+   "slide": 4,
+   "problem": "Popped discs pile as red noise; pills label the wrong pieces.",
+   "fix": "One tilted disc beside each empty socket; move each pill onto its pieces."
+  },
+  {
+   "slide": 7,
+   "problem": "One pink albedo on a flat sweep; rule unreadable and unattached.",
+   "fix": "Painted steel, dark fins, contact shadow; rule from a bracket at the skid; lower camera."
+  },
+  {
+   "slide": 8,
+   "problem": "Mannequin figure with a slab laptop; flat curtain field.",
+   "fix": "Over-the-shoulder silhouette crop; bound report toward the open bay."
+  },
+  {
+   "slide": 9,
+   "problem": "Leaders float off their pills; plain rooftop boxes.",
+   "fix": "Attach leaders to pills and their objects."
+  }
+ ]
+}

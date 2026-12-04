@@ -7317,3 +7317,47 @@ writes an artifact, name the gate that reads it.
 
 Every other open repeat offender is carried with the reason it already gave. No frontier scan this pass: the
 kit lift and its four proof readings filled the time.
+
+## 2026-12-04, the twenty-eighth weekly machine pass (run 2026-12-04, carousel no. 94). One gate, three proposals
+
+Due early: `claim-text-outruns-its-quote-unchecked` reached repeat 2 today. Digest `out/2026-12-04/week_digest.md`,
+five shipped runs, 2026-11-29 to 2026-12-04. The digest's integrity hard fails name the class on three of the five
+decks (no. 92 rounds 1 and 2, no. 94 round 2), and the queue line adds no. 93's round 1 finding.
+
+### Shipped in lane
+
+1. **`scripts/carousel/claim_scope.py`**: a claim's text may not say more than its verbatim quote. It flags a
+   scope word the quote lacks (only, every, all, never, none and their kin), a year range ("From 2042") over a
+   quote that carries one year, an acronym explained by words no quote carries ("the stability assessment ERCOT
+   calls a QSA", on the claim and on the caption and slide copy), and an "and" clause whose words are all absent
+   from the quote (no. 93's c16). `claims_check.py --date` runs it at Phase 6, and `panel_ready` runs it before
+   every round, because a copy repair often rewrites a claim. Both judge runs dated after 2026-12-04 only. Its
+   self-test replays the four shipped defects red and their accepted repairs green, and `claims_check --self-test`,
+   which CI already runs, runs it. Measured over the 95 shipped claims files it would have raised a median of one
+   finding a deck, 39 decks none. Each finding is a ten second repair: lengthen the quote or cut the word.
+
+### Artwork, deferred with its counts
+
+The week's artwork themes are composition defects with a different fix on every frame: "largest object
+unmodelled" 5 runs and 13 rounds, "primitive or low-poly model where a kit model belongs" 5 and 12, "type sitting
+on or fighting the art" 5 and 12. No judge named one model as the fix in two runs. The one kit model that recurs is
+`kit-person-reads-as-mannequin-within-two-metres` (queue repeat 12, no. 93 frame 2 and no. 94 frame 8 this week).
+It was worked by passes on 2026-11-24, 2026-11-26 and 2026-11-27 and is still charged. It needs a face, hand and
+hair lift that does not fit this pass's time box. It stays open and is the next pass's first job.
+
+### 1. PROPOSAL, for a maintainer: the fact-checker's brief (`.claude/agents/carousel-fact-checker.md`, under `.claude/`)
+
+Add one rule. "A claim's text says no more than its quote. Never add a scope word (only, every, all, never), a year
+range or an expansion of an acronym the quote does not carry. Lengthen the quote instead. `claims_check` fails a
+text that does." The gate catches it at Phase 6, and the brief stops the agent writing it.
+
+### 2. PROPOSAL, for a maintainer: Phase 15 copy repairs (`prompts/daily_routine.md`, human)
+
+Where a panel repair rewrites a claim's text, run `python3 scripts/carousel/claims_check.py --date <date>` before
+the next round. `panel_ready` already refuses the round. This names the check at the step that makes the defect.
+
+### 3. PROPOSAL, for a maintainer: a GATE_LESSONS entry (`knowledge/shared/GATE_LESSONS.md`, human)
+
+Title: "The quote was checked against the source, and nothing checked the sentence against the quote". `claims_check`
+proved every quote was in a fetched page, so three decks shipped a text wider than its quote with that gate green.
+What to check instead: the text against the quote, the sentence a reader receives against the words that prove it.

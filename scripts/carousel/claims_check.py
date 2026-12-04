@@ -502,6 +502,14 @@ def run(path: Path) -> int:
         return 2
 
     problems = check(doc)
+    # A CLAIM'S TEXT MAY NOT SAY MORE THAN ITS QUOTE (weekly pass 2026-12-04, queue
+    # claim-text-outruns-its-quote-unchecked: nos. 92, 93, 94 each took an integrity hard fail for
+    # a claim text wider than its quote). Judged only for a run directory dated after
+    # claim_scope.SINCE, so --file and the shipped decks are read as before.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import claim_scope
+    if claim_scope.dated(path.parent) and isinstance(doc, dict):
+        problems += claim_scope.check_claims(doc)
     n = len(doc.get(CONTAINER) or []) if isinstance(doc.get(CONTAINER), list) else 0
     if problems:
         print(f"claims_check: {len(problems)} problem(s) in {path}\n")
@@ -792,6 +800,14 @@ def self_test() -> int:
 
     ok("a JSON dataset beside the prose snapshots is not swept as an instrument",
        ".json" not in SNAPSHOT_SUFFIXES)
+
+    # A CLAIM'S TEXT MAY NOT SAY MORE THAN ITS QUOTE (weekly pass 2026-12-04). The check lives in
+    # claim_scope.py and runs from run() below on a dated directory, so its replay of nos. 92 to
+    # 94 runs here, where CI already runs this self-test.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import claim_scope
+    ok("claim_scope's replay of nos. 92, 93 and 94 goes red where it must",
+       claim_scope.self_test() == 0)
 
     if failures:
         print(f"\nclaims_check self-test: {failures} FAILED", file=sys.stderr)

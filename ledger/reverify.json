@@ -1,7 +1,7 @@
 {
   "_spec": {
     "version": 1,
-    "generated": "2026-12-03",
+    "generated": "2026-12-04",
     "note": "One row per source url. ETag and Last-Modified drive the next conditional request, hash short circuits the text comparison, and proven records which claim quotes have been located here, which is what tells a real change apart from a page this check cannot read."
   },
   "sources": {
@@ -309,6 +309,12 @@
       "hash": "1e9ed2f3288c7f22343900a28e76c678063d60b237a15d3e5957619051288f19",
       "proven": []
     },
+    "https://assets.comptroller.texas.gov/open-data/jeti/J0043/J0043-brother1-bloomington-rec.pdf": {
+      "etag": "\"77a9875088f05e0e4962845b55209d75\"",
+      "last_modified": "Tue, 13 Oct 2026 14:40:24 GMT",
+      "hash": "af3397806ccdf5cea01e73e95b041dac3d7004a68f5425c144cd0e383b990df1",
+      "proven": []
+    },
     "https://assets.comptroller.texas.gov/open-data/jeti/J0055/J0055-tsmcarizona-collegestation-rec.pdf": {
       "etag": "\"b67cee7282a2bb3fd5586db892b404ef\"",
       "last_modified": "Tue, 24 Nov 2026 14:59:33 GMT",
@@ -521,8 +527,8 @@
     },
     "https://communityimpact.com/keller-roanoke-northeast-fort-worth/government/fort-worth-city-council-approves-steps-to-start-moratorium-process-on-data-centers/": {
       "etag": null,
-      "last_modified": "Tue, 01 Dec 2026 05:12:53 GMT",
-      "hash": "ccaeb4c349421c0b3fd3e88b3b2a5875cbd5449bc3f40eadb2c45219b52b74b9",
+      "last_modified": "Fri, 04 Dec 2026 05:08:09 GMT",
+      "hash": "3913cb78792dacaf48bc2bb9db8380f6e558353d31471253dcd12049075adb7f",
       "proven": [
         "tx-2026-0062-c1"
       ]
@@ -605,6 +611,15 @@
         "tx-2026-0069-c3"
       ]
     },
+    "https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php": {
+      "etag": null,
+      "last_modified": null,
+      "hash": "b822ce32f51bb01aac4ed4e1e4889f4194f3ce72354049a1286cc426adedbca0",
+      "proven": [
+        "tx-2026-0301-c8",
+        "tx-2026-0301-c9"
+      ]
+    },
     "https://content.govdelivery.com/accounts/TXCOMPT/bulletins/42ee787": {
       "etag": "W/\"f26410923692025584427589fc290527\"",
       "last_modified": null,
@@ -646,6 +661,27 @@
         "tx-2026-0242-c9"
       ]
     },
+    "https://coryellcountyclerk.com/wp-content/uploads/2026/04/CC-AGENDA-APRIL-28.pdf": {
+      "etag": "\"69e943c6-bc56\"",
+      "last_modified": "Wed, 22 Apr 2026 21:55:18 GMT",
+      "hash": "ef44625935063943146c25068f40896d84980fb8203ae5ba0002a13df2fccd88",
+      "proven": []
+    },
+    "https://coryellcountyclerk.com/wp-content/uploads/2026/05/April-28-2026-CC-Mins.pdf": {
+      "etag": "\"6a05d67e-f4de\"",
+      "last_modified": "Thu, 14 May 2026 14:04:46 GMT",
+      "hash": "32f8fbc6ff5d5dbe2e5d6bde27a968fa75fc8db67910d373101a88e758cb26ef",
+      "proven": []
+    },
+    "https://crusoe.ai/resources/newsroom/blue-energy-and-crusoe-partner-to-develop-nuclear-powered-ai-data-center": {
+      "etag": null,
+      "last_modified": "Fri, 04 Dec 2026 00:04:02 GMT",
+      "hash": "2a1c9368fca82db112f181e06f490afcbc7ce0fe297a883598ac7e988f64b44e",
+      "proven": [
+        "tx-2026-0280-c5",
+        "tx-2026-0280-c6"
+      ]
+    },
     "https://d1io3yog0oux5.cloudfront.net/_846a550cf4695dce9fa5578132c6e6a1/exxonmobil/db/2288/22725/webcast_transcript/Transcript_-_ExxonMobil_3Q_2026_Earnings_Call.pdf": {
       "etag": "\"298fcb52a93aa3a2f5834f5d4ad31fce\"",
       "last_modified": "Mon, 02 Nov 2026 20:40:12 GMT",
@@ -669,6 +705,14 @@
         "tx-2026-0179-c27",
         "tx-2026-0179-c28",
         "tx-2026-0179-c29"
+      ]
+    },
+    "https://datacenterdynamics.com/en/news/crusoe-files-for-48bn-data-center-campus-in-jayton-texas": {
+      "etag": null,
+      "last_modified": null,
+      "hash": "1d089100a6093ffb3b3d179a5e3bd33a487fbdf2dabd4938f998d5aaa3f29b53",
+      "proven": [
+        "tx-2026-0302-c9"
       ]
     },
     "https://denton-tx.legistar.com/LegislationDetail.aspx?ID=8169473&GUID=01691CB0-D683-4CB1-BBE2-9D9452063A32": {
@@ -1356,6 +1400,23 @@
         "tx-2026-0077-c7"
       ]
     },
+    "https://lubbocklights.com/lubbock-council-delays-data-center-rules-advances-water-reservation-fee/": {
+      "etag": null,
+      "last_modified": "Fri, 04 Dec 2026 05:08:17 GMT",
+      "hash": "f9616bb85b9ad154a4bed86ea3e0f87cfa5e3e9898e497cab173c0bcc2b84ba7",
+      "proven": [
+        "tx-2026-0138-c10",
+        "tx-2026-0138-c11",
+        "tx-2026-0138-c12",
+        "tx-2026-0138-c13",
+        "tx-2026-0138-c14",
+        "tx-2026-0138-c15",
+        "tx-2026-0138-c16",
+        "tx-2026-0138-c7",
+        "tx-2026-0138-c8",
+        "tx-2026-0138-c9"
+      ]
+    },
     "https://lufkindailynews.com/news/local/angelina-county-seeks-greater-authority-over-data-center-development/article_fd27c36a-51de-595b-9bf4-58e8634b6641.html": {
       "etag": "W/278ad5d4683663b10bba6dbe783abbaf",
       "last_modified": "Wed, 15 Jul 2026 05:27:01 GMT",
@@ -1798,7 +1859,7 @@
     "https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx": {
       "etag": null,
       "last_modified": null,
-      "hash": "5c69c052211b2871012ccb3c4101abb1537989d6d6678593032b6916d7f0454c",
+      "hash": "012fcaa00eacf60ad3c9428aa17af96a93cdb81a4e35ec4b83335bf26169f861",
       "proven": [
         "tx-2026-0002-c12",
         "tx-2026-0002-c4",
@@ -1922,8 +1983,8 @@
     },
     "https://senate.texas.gov/cmte.php?c=640": {
       "etag": null,
-      "last_modified": "Mon, 30 Nov 2026 12:00:00 GMT",
-      "hash": "d135b0943d037f1c37960cab5cc2c45abdbdf294ae016c7c17be768469f5ebb2",
+      "last_modified": "Thu, 03 Dec 2026 12:00:00 GMT",
+      "hash": "c2bb2ede15946ebb523efdc2d11ea2cbc2f213937e9fce1fb02d0d49a9c12c26",
       "proven": [
         "tx-2026-0077-c10",
         "tx-2026-0077-c11",
@@ -2664,9 +2725,9 @@
       ]
     },
     "https://www.austintexas.gov/council/2026/20260812-reg": {
-      "etag": "W/\"1796274878-gzip\"",
-      "last_modified": "Thu, 03 Dec 2026 05:14:38 GMT",
-      "hash": "ef011eb95448c8d90474d602da217c2439fea9d942c38abe5753bca03f24b194",
+      "etag": "W/\"1796360907-gzip\"",
+      "last_modified": "Fri, 04 Dec 2026 05:08:27 GMT",
+      "hash": "1c95a37e5e28e81be84fe2415c6bb9bca5c4c267068719ea3d00dfd1446050e4",
       "proven": [
         "tx-2026-0129-c7"
       ]
@@ -2758,6 +2819,26 @@
       "proven": [
         "tx-2026-0127-c6",
         "tx-2026-0127-c7"
+      ]
+    },
+    "https://www.cyrusone.com/data-centers/north-america/freestone-county-texas": {
+      "etag": null,
+      "last_modified": "Tue, 03 Nov 2026 20:55:08 GMT",
+      "hash": "302a676e6e58114b31e06d04ce6aa33c3c27a0091e4b12fddd6836dd8148f5d6",
+      "proven": [
+        "tx-2026-0301-c10",
+        "tx-2026-0301-c11"
+      ]
+    },
+    "https://www.cyrusone.com/data-centers/north-america/jack-county-tx": {
+      "etag": null,
+      "last_modified": "Tue, 03 Nov 2026 20:55:13 GMT",
+      "hash": "8fde4140ee2cd0f9775b4fa563940ace08a2d5a36a12d1522016d85a33078b12",
+      "proven": [
+        "tx-2026-0269-c1",
+        "tx-2026-0269-c2",
+        "tx-2026-0269-c3",
+        "tx-2026-0269-c4"
       ]
     },
     "https://www.darpa.mil/news/2026/triage-finals-winners": {
@@ -2936,7 +3017,7 @@
     "https://www.ercot.com/services/comm/mkt_notices/M-B091426-01": {
       "etag": null,
       "last_modified": null,
-      "hash": "d30a05d7ef3d5f7c41755ae5499a1a1f31036045851a99f561001462bd29774c",
+      "hash": "f4c87420530d7c2b83a28bd935d51ecad9048a113fdee8aaffd7e1b4e79d1a6e",
       "proven": [
         "tx-2026-0172-c1",
         "tx-2026-0172-c10",
@@ -2953,7 +3034,7 @@
     "https://www.ercot.com/services/comm/mkt_notices/M-B112026-01": {
       "etag": null,
       "last_modified": null,
-      "hash": "50e9172ed1e8d672b309c35e031ba1793c4cbab8f5bbdf3b0f7be9c584897bad",
+      "hash": "9e6c435eb7a8a3aca28bb421d2664ed83204a09771e3a9ed2d20329f3d3238b1",
       "proven": [
         "tx-2026-0262-c1",
         "tx-2026-0262-c2",
@@ -2988,7 +3069,7 @@
     "https://www.federalregister.gov/api/v1/documents/2026-13928.json": {
       "etag": null,
       "last_modified": null,
-      "hash": "2bb5b16e88601437f9e52329a1c170db3a9710841bb0066df3929ff57478497d",
+      "hash": "e9665a307dcfc4b606bb0e6d375069b34dfa75b076bb13f4d98dc22d7c06e52b",
       "proven": [
         "tx-2026-0016-c2"
       ]
@@ -3005,7 +3086,7 @@
     "https://www.federalregister.gov/documents/2026/07/10/2026-13928/proposed-information-collection-atus-artificial-intelligence-ai-questions": {
       "etag": null,
       "last_modified": null,
-      "hash": "62aa4d362c87acf9daf1ef0607ef1872e2513ec04cc77af4a74f8c3338ef4487",
+      "hash": "eda99b62d4489fbaedf10a7d6d031510b22a6072ca1e285ea096d53ea669b870",
       "proven": []
     },
     "https://www.federalregister.gov/documents/2026/07/16/2026-14341/modernizing-reactor-licensing-safety-oversight-and-siting-practices": {
@@ -3036,8 +3117,10 @@
     "https://www.fortworthtexas.gov/government/top-govt-topics/data-centers": {
       "etag": null,
       "last_modified": null,
-      "hash": "187f5222c743e01b40983346645aa7d2d405be3a5764c4e55772202b86d93980",
+      "hash": "13e4aa06acf48a7c7cc91e74c1dd8e6b86914228a199effa51d9d840792a7dcd",
       "proven": [
+        "tx-2026-0062-c10",
+        "tx-2026-0062-c11",
         "tx-2026-0062-c3",
         "tx-2026-0062-c4",
         "tx-2026-0062-c5",
@@ -3150,7 +3233,7 @@
     "https://www.govtech.com/artificial-intelligence/laredo-texas-moves-to-set-permanent-data-center-standards": {
       "etag": null,
       "last_modified": null,
-      "hash": "738af3662034abada9a96e9378df98a2a98f50c98e493f63a896cd14747759ed",
+      "hash": "37ac2866aadc428fc61f23b3016366518911d6e54d63ec715a99bdcea6e9e0d7",
       "proven": [
         "tx-2026-0037-c1",
         "tx-2026-0037-c2",
@@ -3339,6 +3422,26 @@
       "hash": "a0228071c8716bb133bb046beced0b94431436743b15a3ab735d1f041ef1080b",
       "proven": [
         "tx-2026-0032-c1"
+      ]
+    },
+    "https://www.kxxv.com/news/local-news/in-your-neighborhood/coryell-county/coryell-county-commissioners-vote-to-pause-proposed-ban-on-data-centers": {
+      "etag": null,
+      "last_modified": null,
+      "hash": "0ac67530ef34b722c4fbb0525fa9fefbe3aca5ab8d33be42ca5ee5e4d63a8928",
+      "proven": [
+        "tx-2026-0299-c3",
+        "tx-2026-0299-c4",
+        "tx-2026-0299-c5"
+      ]
+    },
+    "https://www.lcra.org/energy/electric-transmission/transmission-line-routing/big-hill-to-sand-lake-765-kv-transmission-project/": {
+      "etag": null,
+      "last_modified": null,
+      "hash": "00f547f9fc9b3a590085e31af4e60399a0c985874c7ff7ecd4cc46c256efc4f8",
+      "proven": [
+        "tx-2026-0293-c6",
+        "tx-2026-0293-c7",
+        "tx-2026-0293-c8"
       ]
     },
     "https://www.leaguecitytx.gov/m/newsflash/Home/Detail/6318": {
@@ -3980,6 +4083,102 @@
         "tx-2026-0225-c13"
       ]
     },
+    "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2026001239": {
+      "etag": null,
+      "last_modified": null,
+      "hash": "166f8dd858057cdd37cd3677977740129bb9c3dee888911ddb6f80c145d25df6",
+      "proven": [
+        "tx-2026-0295-c1",
+        "tx-2026-0295-c2",
+        "tx-2026-0295-c3",
+        "tx-2026-0295-c4",
+        "tx-2026-0295-c5",
+        "tx-2026-0295-c6",
+        "tx-2026-0295-c7"
+      ]
+    },
+    "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2027002499": {
+      "etag": null,
+      "last_modified": null,
+      "hash": "605f810bec75e2b5ae0845c4fb57b77ebdd2898f76b723a186174471161abda4",
+      "proven": [
+        "tx-2026-0302-c7",
+        "tx-2026-0302-c8"
+      ]
+    },
+    "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026025594": {
+      "etag": null,
+      "last_modified": null,
+      "hash": "ba35cc29126203dea69dd63d9db87ee4235ca44f889ddd6b2039f8e4663b2622",
+      "proven": [
+        "tx-2026-0296-c1",
+        "tx-2026-0296-c2",
+        "tx-2026-0296-c3",
+        "tx-2026-0296-c4",
+        "tx-2026-0296-c5",
+        "tx-2026-0296-c6",
+        "tx-2026-0296-c7"
+      ]
+    },
+    "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026026905": {
+      "etag": null,
+      "last_modified": null,
+      "hash": "33e26e56bf16f97fbc04a8d4f0c1f54b17e4ab306de249e7a21d48cc3de892d1",
+      "proven": [
+        "tx-2026-0301-c1",
+        "tx-2026-0301-c2",
+        "tx-2026-0301-c3",
+        "tx-2026-0301-c4",
+        "tx-2026-0301-c5",
+        "tx-2026-0301-c6",
+        "tx-2026-0301-c7"
+      ]
+    },
+    "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026027103": {
+      "etag": null,
+      "last_modified": null,
+      "hash": "a46f36c27e4ebcf2a6e1531f0578303631782dfbc8f1bc251b4f52dd3304c15c",
+      "proven": [
+        "tx-2026-0296-c10",
+        "tx-2026-0296-c11",
+        "tx-2026-0296-c8"
+      ]
+    },
+    "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026027106": {
+      "etag": null,
+      "last_modified": null,
+      "hash": "74ecb189eddac217ef685542900871c1301252437458d4e952d2f3e119f5a682",
+      "proven": [
+        "tx-2026-0296-c12",
+        "tx-2026-0296-c13",
+        "tx-2026-0296-c9"
+      ]
+    },
+    "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027002494": {
+      "etag": null,
+      "last_modified": null,
+      "hash": "c9182a8d40daaa87726c37458a9e9ec00666d5b1cde393a3ab937ce68a73bc91",
+      "proven": [
+        "tx-2026-0302-c1",
+        "tx-2026-0302-c2",
+        "tx-2026-0302-c3",
+        "tx-2026-0302-c4",
+        "tx-2026-0302-c5",
+        "tx-2026-0302-c6"
+      ]
+    },
+    "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027003019": {
+      "etag": null,
+      "last_modified": null,
+      "hash": "513d0f21dbbf240ab98ff499f5e4e1b17e16ff01b3a3dc7e9843cebe268eccd3",
+      "proven": [
+        "tx-2026-0283-c1",
+        "tx-2026-0283-c2",
+        "tx-2026-0283-c3",
+        "tx-2026-0283-c4",
+        "tx-2026-0283-c5"
+      ]
+    },
     "https://www.templetx.gov/datacenters": {
       "etag": null,
       "last_modified": null,
@@ -4077,8 +4276,8 @@
     },
     "https://www.texastribune.org/2026/08/31/spacex-brownsville-deannex-land-water-projects/": {
       "etag": null,
-      "last_modified": "Wed, 02 Dec 2026 05:08:51 GMT",
-      "hash": "554bcacb84134f6cad71f51c31eacaeed04e2fba2987dca11fd7e70494e8f960",
+      "last_modified": "Thu, 03 Dec 2026 04:56:57 GMT",
+      "hash": "8366bd0a091be0da0b7028a15707a260049654e2a1a1ec3e1b0fcffba5ed2187",
       "proven": [
         "tx-2026-0246-c14",
         "tx-2026-0246-c15",
@@ -4179,8 +4378,8 @@
     },
     "https://www.texastribune.org/2026/11/10/texas-spacex-data-center-power-plant/": {
       "etag": null,
-      "last_modified": "Wed, 02 Dec 2026 04:15:00 GMT",
-      "hash": "7254d8fd5a9e8ac3de8d230243f8e358ae33098d015dfaa6a6d697b32f27fbc9",
+      "last_modified": "Thu, 03 Dec 2026 04:38:24 GMT",
+      "hash": "3ebf34affa777f0c711317bf35679545dff8b2f1560650ebf59f57d13cd18828",
       "proven": [
         "tx-2026-0128-c5",
         "tx-2026-0246-c10",
@@ -4243,7 +4442,7 @@
     "https://www.tpr.org/news/2026-09-23/lubbock-takes-first-step-toward-data-center-moratorium-questions-remain-with-approaching-legislative-session": {
       "etag": null,
       "last_modified": null,
-      "hash": "016a032eb732665194fc6ec52c01c473b8f722b31ecbc8b93754232610182e69",
+      "hash": "a4b34488aa0d2ecad9a1b709fa40b99777ed5260794d16a4b2feacd5511be666",
       "proven": [
         "tx-2026-0138-c4",
         "tx-2026-0138-c5",
