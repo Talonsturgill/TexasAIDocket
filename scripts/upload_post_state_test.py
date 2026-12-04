@@ -245,7 +245,8 @@ class StateTests(unittest.TestCase):
     def test_identity_and_receipt_secrets_rejected(self):
         bad = identity(); bad['repository'] = 'Talonsturgill/other-brand'
         with self.assertRaises(state.StateBlocked): self.a.claim(bad, 'a' * 64)
-        for edition in ('private user note', 'person@example.com', '2026-11-10/path'):
+        for edition in ('private user note', 'person@example.com', '2026-11-10/path',
+                        'weekly-', 'weekly-note', 'weekly-2026-12-04/path', 'monthly-2026-12-04'):
             bad = identity(); bad['edition_id'] = edition
             with self.assertRaises(state.StateBlocked): self.a.claim(bad, 'a' * 64)
         for receipt in [{'state': 'ACCEPTED', 'access_token': 'secret'},
@@ -255,6 +256,19 @@ class StateTests(unittest.TestCase):
                         {'state': 'ACCEPTED', 'post_url': 'https://facebook.com/p?access_token=secret'},
                         {'state': 'ACCEPTED', 'post_url': 'https://storage.example/p'}]:
             with self.assertRaises(state.StateBlocked): state.validate_result(receipt)
+
+    def test_weekly_roundup_edition_is_accepted(self):
+        # December 4th, 2026: the state refused `weekly-2026-12-04`, so the first roundup never posted.
+        # Take the ID from the roundup's own code, so the two cannot drift apart again.
+        import datetime, importlib.util, pathlib
+        spec = importlib.util.spec_from_file_location(
+            'roundup', pathlib.Path(__file__).resolve().parent / 'weekly' / 'roundup.py')
+        roundup = importlib.util.module_from_spec(spec); spec.loader.exec_module(roundup)
+        edition = roundup.week_for(datetime.date(2026, 12, 4))['edition_id']
+        self.assertEqual(edition, 'weekly-2026-12-04')
+        weekly = identity(); weekly['edition_id'] = edition
+        self.assertEqual(self.a.claim(weekly, 'e' * 64)['state'], 'UNKNOWN')
+        self.assertEqual(self.a.claim(identity(), 'f' * 64)['state'], 'UNKNOWN')
 
     def test_new_platforms_and_their_permalinks_are_accepted(self):
         for index, platform in enumerate(('threads', 'bluesky', 'pinterest', 'telegram', 'discord')):
