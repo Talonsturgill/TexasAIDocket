@@ -981,7 +981,7 @@ def latest_article(runs: list, items: list) -> str:
 {heading}
       <p>{e(blurb)}</p>
       <div class="ctarow">
-        <a class="cta ghost" href="articles/{e(r["date"])}/">Read it</a>
+        <a class="cta solid" href="articles/{e(r["date"])}/">Read it</a>
         {story_link and f'<a class="cta ghost" href="item/{e(r["story"])}/">The record entry</a>'}
         <a class="cta ghost" href="articles/">Every article</a>
       </div>

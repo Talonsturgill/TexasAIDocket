@@ -41,9 +41,9 @@ COUNTIES_SRC = REPO_ROOT / "assets" / "geo" / "tx-counties.topo.json"
 LAT0, LON0 = 31.2, -99.9
 LAT1, LAT2 = 27.6, 35.0
 
-# Coordinate precision in the emitted path data. Two decimals on a 1000-unit viewBox is roughly
-# a tenth of a pixel at any size this renders at, and it cuts the file by more than half.
-PRECISION = 2
+# Coordinate precision in the emitted path data. One decimal on a 1000-unit viewBox is under a
+# tenth of a pixel at the largest size this renders at, and each county costs about a fifth less.
+PRECISION = 1
 VIEW_W, VIEW_H = 1000.0, 900.0
 MARGIN = 18.0                     # the neatline inset, and the fit padding. One number, one job.
 

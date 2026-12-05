@@ -417,8 +417,8 @@ def home_css() -> str:
   letter-spacing:.12em; text-transform:uppercase; }
 .home .news-chip .news-controls { display:flex; align-items:center; gap:.1rem; }
 .home .news-chip .news-controls[hidden] { display:none; }
-.home .news-chip .news-controls button { display:grid; place-items:center; width:24px; height:24px;
-  min-width:24px; min-height:24px; padding:0; margin:0; border:0; border-radius:.3rem;
+.home .news-chip .news-controls button { display:grid; place-items:center; width:32px; height:32px;
+  min-width:32px; min-height:32px; padding:0; margin:0; border:0; border-radius:.3rem;
   color:var(--ink-mute); background:transparent; cursor:pointer; box-shadow:none; }
 .home .news-chip .news-slides { display:grid; min-width:0; }
 .home .news-chip .news-slide { grid-area:1/1; min-width:0; }
