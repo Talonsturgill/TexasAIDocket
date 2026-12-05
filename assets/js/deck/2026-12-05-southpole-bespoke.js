@@ -27,14 +27,14 @@
     sky: { preset: "v2wonder" },
     ground: "#c9b8a4",
     material: "#f4ead8",
-    accent: "@@ACCENT@@",
+    accent: "#FFCC00",
     grade: TXLOOK.grade("wonder")
   });
 
   var N = {};
   N.KEY_SCALE = 1;
   N.W = 1080; N.H = 1350; N.SEED = 20261205; N.TONE = "wonder"; N.P = TXLOOK.palette("wonder"); N.INK = N.P.ink;
-  N.ACCENT = @@ACCENTHEX@@;
+  N.ACCENT = 0xffcc00;        /* wonder lemon: the ground a machine has judged safe to set down on, and nothing else */
   N.FOIL = 0xd9a441; N.SILVERFOIL = 0xc9cdd6; N.CELL = 0x1f2f6b; N.REGOLITH = 0x9a958f; N.WHITEPAINT = 0xeef0f2; N.ALU = 0xc9ced6; N.STEEL = 0xd7dde3; N.PAPER = 0xf4ead8; N.INKLINE = 0x2a2540;
   N.canvasTex = function (THREE, w, h, paint, repeat) {
     var c = document.createElement("canvas"); c.width = w; c.height = h; var g = c.getContext("2d"); paint(g, w, h);
