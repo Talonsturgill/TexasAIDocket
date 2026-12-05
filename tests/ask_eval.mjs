@@ -57,7 +57,8 @@ const CASES = GOLD.cases.filter((c) => (c.lane || "both") !== "written");
 const SKIPPED = GOLD.cases.length - CASES.length;
 
 const TYPES = { ".css": "text/css", ".png": "image/png", ".svg": "image/svg+xml",
-                ".woff2": "font/woff2", ".json": "application/json", ".xml": "application/xml" };
+                ".woff2": "font/woff2", ".json": "application/json", ".xml": "application/xml",
+                ".js": "text/javascript" };
 const server = http.createServer((rq, rs) => {
   let f = path.join(SITE, decodeURIComponent(rq.url.split("?")[0]));
   if (!f.startsWith(SITE)) { rs.writeHead(403).end(); return; }

@@ -95,7 +95,8 @@ def prepare(runs: list, out: Path) -> None:
             run["media"][name] = variants
 
 
-def image_attrs(run: dict, name: str, depth: int, *, cover: bool = False) -> str:
+def image_attrs(run: dict, name: str, depth: int, *, cover: bool = False,
+                lazy: bool = True) -> str:
     """The same responsive selection for article cards and full slides."""
     variants = run.get("media", {}).get(name, [])
     if not variants:
@@ -111,7 +112,9 @@ def image_attrs(run: dict, name: str, depth: int, *, cover: bool = False) -> str
     srcset = ", ".join(f"{prefix}{v['src']} {v['width']}w" for v in variants)
     sizes = ("(max-width: 640px) calc(100vw - 48px), (max-width: 980px) 45vw, 360px"
              if cover else "(max-width: 1128px) calc(100vw - 48px), 1080px")
-    # All callers lazy-load these images. Let supporting browsers use the actual grid cell
+    # Most callers lazy-load these images. Let supporting browsers use the actual grid cell
     # width; retain explicit fallback sizes for older engines. The dimensions reserve space.
-    return (f'src="{prefix}{chosen["src"]}" srcset="{srcset}" sizes="auto, {sizes}" '
+    # sizes="auto" is valid only on a lazy image, so an eager one keeps the explicit list.
+    auto = "auto, " if lazy else ""
+    return (f'src="{prefix}{chosen["src"]}" srcset="{srcset}" sizes="{auto}{sizes}" '
             f'width="{chosen["width"]}" height="{chosen["height"]}" decoding="async"')

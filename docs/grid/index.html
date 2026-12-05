@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-US">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-wXs3EpsAuSNofIU+zA+g1Lzrrsissmr0kxX7GqmABRs=' 'sha256-ky4a3clKm2Mc2Pd8DBKpFK/rfelKez3n2OYoozs+fI4=' https://challenges.cloudflare.com; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com; media-src 'self' https://raw.githubusercontent.com; font-src 'self'; connect-src 'self' https://formsubmit.co https://challenges.cloudflare.com https://texas-ask.talon-sturgill.workers.dev https://texas-scan.talon-sturgill.workers.dev https://buttondown.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formsubmit.co https://buttondown.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-wXs3EpsAuSNofIU+zA+g1Lzrrsissmr0kxX7GqmABRs=' 'sha256-9JvHDUF0WOaBPxh/o4Rh7gZ1Frw4T/rVjcacMuz/6lE=' 'sha256-ky4a3clKm2Mc2Pd8DBKpFK/rfelKez3n2OYoozs+fI4=' https://challenges.cloudflare.com; style-src 'self' 'sha256-mY1ZbT3PRrxentPz+Ku9dR6XkeX/jBU1uu9MkM31x+g='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com; media-src 'self' https://raw.githubusercontent.com; font-src 'self'; connect-src 'self' https://formsubmit.co https://challenges.cloudflare.com https://texas-ask.talon-sturgill.workers.dev https://texas-scan.talon-sturgill.workers.dev https://buttondown.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formsubmit.co https://buttondown.com">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Texas Grid Watch · Texas AI Docket</title>
@@ -23,11 +23,12 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#00205B">
-<link rel="stylesheet" href="../site.css?v=36e690b553">
+<link rel="stylesheet" href="../site.css?v=1265e4be8a">
 <link rel="stylesheet" href="../facility.css?v=a6c0381044">
 <link rel="stylesheet" href="../voice-input.css?v=df48e1143bba">
 <script defer src="../voice-input.js?v=df48e1143bba"></script>
 <link rel="preload" href="../fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/atom+xml" title="Texas AI Docket" href="../atom.xml">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://texasaidocket.com/#website","name":"Texas AI Docket","url":"https://texasaidocket.com","inLanguage":"en-US","publisher":{"@id":"https://texasaidocket.com/#org"}},{"@context":"https://schema.org","@type":"Organization","@id":"https://texasaidocket.com/#org","name":"Texas AI Docket","url":"https://texasaidocket.com/","description":"A public, fact-checked record of decisions about artificial intelligence in Texas.","logo":{"@type":"ImageObject","@id":"https://texasaidocket.com/#logo","url":"https://texasaidocket.com/apple-touch-icon.png","contentUrl":"https://texasaidocket.com/apple-touch-icon.png","width":180,"height":180},"sameAs":["https://www.linkedin.com/company/texasaidocket/","https://www.facebook.com/Texasaidocket","https://www.instagram.com/texasaidocket","https://www.youtube.com/@TexasAIDocket","https://x.com/TexasAIDocket","https://www.tiktok.com/@texas.ai.docket"],"founder":{"@type":"Person","@id":"https://texasaidocket.com/#founder","name":"Talon Sturgill","url":"https://www.linkedin.com/in/talonsturgill","sameAs":["https://www.linkedin.com/in/talonsturgill"]}},{"@context":"https://schema.org","@type":"Dataset","name":"Texas Grid Watch","description":"Daily settled ERCOT demand: measured hourly load, ERCOT's day ahead forecast, committed capacity, and generation by fuel. One record per day, append only.","url":"https://texasaidocket.com/grid/","license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"Texas AI Docket"},"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://texasaidocket.com/gridwatch.json"}],"isAccessibleForFree":true,"temporalCoverage":"2026-08-10/2026-12-03"}]</script>
 </head>
@@ -43,6 +44,82 @@
 </header>
 <main id="main" class="wrap">
 
+<style>
+.livebar{position:relative}
+.livebar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;opacity:0;
+  pointer-events:none;background:linear-gradient(90deg,transparent,
+  color-mix(in srgb,var(--accent) 70%,transparent),transparent) no-repeat;
+  background-size:20% 100%;background-position:-30% 0}
+.liveage{font-variant-numeric:tabular-nums}
+.daily.stale .livedot{animation:none;background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink-mute)}
+.hstrip{margin:0 0 1.4rem}
+.hstrip svg,.shape svg{touch-action:pan-y}
+.hstrip svg{width:100%;height:auto;display:block;overflow:visible;cursor:crosshair}
+.hstrip .hb{fill:none;stroke:var(--accent-deep);stroke-linecap:butt}
+.hstrip .hmiss{fill:none;stroke:var(--rule-strong);stroke-width:1;vector-effect:non-scaling-stroke}
+.hstrip .hg{stroke:var(--rule);stroke-width:1;vector-effect:non-scaling-stroke}
+.hstrip .hg.hc{stroke-dasharray:2 4}
+.hstrip .hnow{stroke:var(--accent);stroke-linecap:butt}
+.hstrip .hdot{fill:var(--accent);stroke:var(--bg);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.hstrip .hhalo{fill:none;stroke:var(--accent);stroke-width:1.5;vector-effect:non-scaling-stroke;
+  opacity:0;transform-box:fill-box;transform-origin:center}
+.hsx{display:flex;justify-content:space-between;gap:1rem;margin:.45rem 0 0;font-family:var(--mono);
+  font-size:var(--s-2);letter-spacing:.06em;color:var(--ink-mute);font-variant-numeric:tabular-nums}
+.loadshape{cursor:crosshair}
+.loadshape .sweep{stroke:var(--ink-bright);stroke-width:1;vector-effect:non-scaling-stroke;opacity:0}
+[data-scrub]{border-radius:var(--radius)}
+[data-scrub]:focus{outline:none}
+[data-scrub]:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+[data-scrub] .xh{stroke:var(--ink-bright);stroke-width:1;stroke-dasharray:2 3;
+  vector-effect:non-scaling-stroke;opacity:0;pointer-events:none}
+[data-scrub] .xd{fill:var(--ink-bright);stroke:var(--bg);stroke-width:1.5;
+  vector-effect:non-scaling-stroke;opacity:0;pointer-events:none}
+[data-scrub].scrubbing .xh{opacity:.6}
+[data-scrub].scrubbing .xd{opacity:1}
+.scrubout{margin:.5rem 0 0;font-family:var(--mono);font-size:var(--s-1);line-height:1.5;
+  color:var(--ink-mute);font-variant-numeric:tabular-nums;max-width:none}
+html.js .scrubout{min-height:3em}
+@media (min-width:48rem){html.js .scrubout{min-height:1.5em}}
+.scrubout:empty{margin:0}
+[data-scrub].scrubbing .scrubout{color:var(--ink-bright)}
+.scrubout:not(:empty)::before{content:"";display:inline-block;width:.42rem;height:.42rem;
+  border-radius:50%;background:var(--accent);margin-right:.6rem;vertical-align:.08em;opacity:.45}
+[data-scrub].scrubbing .scrubout::before{opacity:1}
+.bar .fill,.fseg{transform-origin:0 50%}
+@media (prefers-reduced-motion:no-preference){
+  .daily.in .loadshape .trace,.daily.in .loadshape .rtrace,.daily.in .hstrip .hdraw{
+    animation:gwwipe 1.6s cubic-bezier(.45,.05,.2,1) .15s backwards}
+  .daily.in .hstrip .hdraw{animation-duration:1.15s}
+  .daily.in .loadshape .rtrace{animation-delay:.4s}
+  .daily.in .loadshape .sweep{animation:gwsweep 1.6s cubic-bezier(.45,.05,.2,1) .15s backwards}
+  .daily.in .loadshape .mk,.daily.in .loadshape .mklab{animation:gwfade .5s ease-out 1.45s backwards}
+  .daily.in .hstrip .hnowg{animation:gwfade .45s ease-out 1.1s backwards}
+  .daily.in .hstrip .hhalo{animation:gwhalo 2.6s ease-out 1.6s 6}
+  .daily.in .livebar::after{animation:gwscan 7s linear 1s 3}
+  .daily.stale .hhalo,.daily.stale .livebar::after{animation:none}
+  .daily.in .stile{animation:gwrise .6s cubic-bezier(.2,.7,.2,1) .2s backwards}
+  .daily.in .stile:nth-child(2){animation-delay:.28s}
+  .daily.in .stile:nth-child(3){animation-delay:.36s}
+  .daily.in .stile:nth-child(4){animation-delay:.44s}
+  .daily.in .stile:nth-child(5){animation-delay:.52s}
+  .daily.in .stile:nth-child(6){animation-delay:.6s}
+  .daily.in .bar .fill{animation:gwgrow 1.1s cubic-bezier(.16,1,.3,1) .25s backwards}
+  .daily.in .fseg{animation:gwgrow .7s cubic-bezier(.16,1,.3,1) .3s backwards}
+  .daily.in .fseg:nth-child(2){animation-delay:.38s}
+  .daily.in .fseg:nth-child(3){animation-delay:.46s}
+  .daily.in .fseg:nth-child(4){animation-delay:.54s}
+  .daily.in .fseg:nth-child(5){animation-delay:.62s}
+  .daily.in .fseg:nth-child(n+6){animation-delay:.7s}
+}
+@keyframes gwwipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes gwsweep{0%{opacity:.75;transform:translateX(0)}88%{opacity:.75}
+  100%{opacity:0;transform:translateX(var(--sweep))}}
+@keyframes gwfade{from{opacity:0}}
+@keyframes gwhalo{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(3.4)}}
+@keyframes gwscan{0%{opacity:1;background-position:-30% 0}100%{opacity:1;background-position:130% 0}}
+@keyframes gwrise{from{opacity:0;transform:translateY(8px)}}
+@keyframes gwgrow{from{scale:0 1}}
+</style>
 <h1>Texas Grid Watch</h1>
 <div class="prose">
   <p class="lede">What large load has asked the Texas grid for, and what it is actually
@@ -105,16 +182,43 @@
 
 <section class="daily" data-reveal>
   <h2>Yesterday on the grid</h2>
-  <div class="livebar" data-prose="data">
+  <div class="livebar" data-prose="data" data-stale-after="2026-12-05T23:59:59-06:00">
   <span class="livedot" aria-hidden="true"></span>
   <span class="livenow"><strong>Settled</strong> December 3rd, 2026</span>
+  <span class="livesep" aria-hidden="true"></span>
+  <span>stamped by ERCOT <time class="liveage" datetime="2026-12-04T04:07:01-06:00" data-age>December 4th, 2026</time></span>
   <span class="livesep" aria-hidden="true"></span>
   <span><strong class="num">115</strong>
     days held</span>
   <span class="livesep" aria-hidden="true"></span>
   <span>next reading December 5th, 2026</span>
 </div>
-  <figure class="shape">
+  <figure class="hstrip" data-scrub="{&quot;x0&quot;:3.1,&quot;dx&quot;:6.2069,&quot;d0&quot;:&quot;2026-08-10&quot;,&quot;i0&quot;:115,&quot;y&quot;:[28.2,25.0,24.0,24.0,24.4,24.3,24.1,23.1,22.8,22.6,22.1,22.7,22.5,22.1,21.8,22.6,22.2,22.3,23.4,24.1,23.4,23.6,27.5,25.5,29.3,26.5,27.0,28.9,25.4,25.5,25.8,27.0,25.9,25.3,25.7,25.6,25.7,25.6,28.4,28.2,28.5,28.3,25.8,26.3,26.5,27.9,29.8,32.1,29.5,28.7,30.0,32.6,41.9,42.1,45.6,47.4,39.2,37.2,36.5,34.9,35.9,37.8,36.5,34.0,29.8,31.6,35.0,52.2,56.3,54.0,50.1,47.4,45.1,44.8,44.3,45.8,49.0,47.6,46.7,44.7,47.8,50.9,47.8,98.0,42.7,47.7,48.9,47.0,50.0,53.0,54.6,53.0,52.8,50.8,50.8,52.2,54.9,52.2,53.1,53.0,53.1,52.8,52.3,53.2,52.5,52.1,48.6,47.5,48.7,51.0,54.5,52.9,47.5,50.9,51.9,50.3],&quot;v&quot;:&quot;58.1 83.1|57.3 86.9|60.5 88.1|61.8 88.1|61.4 87.6|59.6 87.8|56.3 88.0|57.3 89.1|59.7 89.6|61.3 89.7|60.5 90.4|61.8 89.6|58.5 89.9|57.3 90.4|61.0 90.8|61.1 89.7|61.0 90.2|60.6 90.2|59.2 88.8|55.1 88.0|55.9 88.8|59.4 88.5|59.0 83.9|59.4 86.3|60.6 81.8|58.8 85.1|56.5 84.5|55.4 82.3|56.1 86.4|59.6 86.3|60.7 85.9|58.5 84.5|57.5 85.8|57.2 86.5|57.4 86.0|59.9 86.2|60.3 86.1|59.5 86.2|58.7 82.8|56.3 83.1|53.6 82.8|53.7 83.0|56.1 85.9|55.5 85.3|56.1 85.1|56.1 83.4|54.7 81.2|51.3 78.5|51.5 81.6|55.1 82.5|55.5 80.9|58.3 77.8|56.6 66.7|51.5 66.6|50.0 62.4|49.0 60.3|48.3 70.0|47.4 72.4|47.3 73.2|47.9 75.1|47.3 73.9|45.8 71.6|48.0 73.2|51.2 76.1|56.2 81.2|57.1 79.0|52.3 75.0|46.5 54.5|42.2 49.6|41.0 52.4|42.0 57.0|43.3 60.2|43.7 63.0|44.3 63.4|44.2 63.9|44.1 62.1|44.7 58.3|44.2 60.0|44.3 61.1|45.3 63.4|46.9 59.7|45.6 56.0|44.9 59.8||46.3 65.9|48.0 59.9|43.2 58.5|43.1 60.8|44.5 57.1|43.7 53.5|43.9 51.7|42.7 53.5|42.4 53.9|42.8 56.1|42.6 56.2|42.5 54.5|42.2 51.3|43.5 54.5|45.0 53.4|45.9 53.5|45.6 53.4|44.2 53.8|44.1 54.4|43.8 53.3|44.3 54.1|45.0 54.6|47.2 58.8|51.3 60.1|49.6 58.7|48.3 55.9|46.9 51.8|43.8 53.7|48.1 60.1|47.4 56.1|43.8 54.9|44.4 56.8&quot;}"
+     data-scrub-label="Every settled day held. Arrow keys step through the days.">
+<svg viewBox="0 0 720 102" role="img"
+     aria-label="Every settled day held, each drawn from its trough to its peak on a scale from
+     zero, newest at the right.">
+  <line class="hg hc" x1="0" x2="720" y1="14.0" y2="14.0"/>
+  <line class="hg" x1="0" x2="720" y1="98.0" y2="98.0"/>
+  <g class="hdraw">
+  <path class="hb" stroke-width="3.85" d="M3.1,28.2V49.2M9.3,25.0V49.9M15.5,24.0V47.2M21.7,24.0V46.1M27.9,24.4V46.4M34.1,24.3V47.9M40.3,24.1V50.7M46.6,23.1V49.9M52.8,22.8V47.8M59.0,22.6V46.5M65.2,22.1V47.1M71.4,22.7V46.1M77.6,22.5V48.8M83.8,22.1V49.8M90.0,21.8V46.7M96.2,22.6V46.6M102.4,22.2V46.7M108.6,22.3V47.1M114.8,23.4V48.3M121.0,24.1V51.8M127.2,23.4V51.0M133.4,23.6V48.1M139.7,27.5V48.4M145.9,25.5V48.1M152.1,29.3V47.1M158.3,26.5V48.6M164.5,27.0V50.6M170.7,28.9V51.5M176.9,25.4V50.9M183.1,25.5V47.9M189.3,25.8V47.0M195.5,27.0V48.9M201.7,25.9V49.7M207.9,25.3V50.0M214.1,25.7V49.8M220.3,25.6V47.7M226.6,25.7V47.3M232.8,25.6V48.0M239.0,28.4V48.7M245.2,28.2V50.7M251.4,28.5V53.0M257.6,28.3V52.9M263.8,25.8V50.9M270.0,26.3V51.4M276.2,26.5V50.9M282.4,27.9V50.9M288.6,29.8V52.1M294.8,32.1V54.9M301.0,29.5V54.7M307.2,28.7V51.7M313.4,30.0V51.4M319.7,32.6V49.0M325.9,41.9V50.5M332.1,42.1V54.7M338.3,45.6V56.0M344.5,47.4V56.9M350.7,39.2V57.4M356.9,37.2V58.2M363.1,36.5V58.3M369.3,34.9V57.8M375.5,35.9V58.3M381.7,37.8V59.5M387.9,36.5V57.7M394.1,34.0V55.0M400.3,29.8V50.8M406.6,31.6V50.0M412.8,35.0V54.0M419.0,52.2V58.9M425.2,56.3V62.6M431.4,54.0V63.6M437.6,50.1V62.7M443.8,47.4V61.6M450.0,45.1V61.3M456.2,44.8V60.8M462.4,44.3V60.8M468.6,45.8V60.9M474.8,49.0V60.5M481.0,47.6V60.9M487.2,46.7V60.8M493.4,44.7V59.9M499.7,47.8V58.6M505.9,50.9V59.7M512.1,47.8V60.3M524.5,42.7V59.1M530.7,47.7V57.7M536.9,48.9V61.7M543.1,47.0V61.8M549.3,50.0V60.6M555.5,53.0V61.3M561.7,54.6V61.1M567.9,53.0V62.2M574.1,52.8V62.4M580.3,50.8V62.1M586.6,50.8V62.2M592.8,52.2V62.3M599.0,54.9V62.5M605.2,52.2V61.5M611.4,53.1V60.2M617.6,53.0V59.5M623.8,53.1V59.7M630.0,52.8V60.9M636.2,52.3V61.0M642.4,53.2V61.2M648.6,52.5V60.8M654.8,52.1V60.2M661.0,48.6V58.3M667.2,47.5V54.9M673.4,48.7V56.3M679.7,51.0V57.4M685.9,54.5V58.6M692.1,52.9V61.2M698.3,47.5V57.6M704.5,50.9V58.2M710.7,51.9V61.2"/>
+  <path class="hmiss" d="M518.3,98.0V91.0"/>
+  </g>
+  <g class="hnowg">
+  <line class="hnow" stroke-width="3.85" x1="716.9" x2="716.9" y1="50.3" y2="60.7"/>
+  <circle class="hhalo" cx="716.9" cy="50.3" r="4"/>
+  <circle class="hdot" cx="716.9" cy="50.3" r="3"/>
+  </g>
+  <line class="xh" x1="3.1" x2="3.1" y1="14.0" y2="98.0"/>
+  <circle class="xd" cx="3.1" cy="98.0" r="3.5"/>
+</svg>
+<div class="hsx" data-prose="data"><time datetime="2026-08-10">August 10th, 2026</time>
+<time datetime="2026-12-03">December 3rd, 2026</time></div>
+<p class="scrubout" aria-live="off"></p>
+<figcaption>Each mark is one settled day, trough to peak, on a scale from zero to
+100 GW. The newest is lit. An empty slot at the baseline is a day with no settled reading.</figcaption></figure>
+  <figure class="shape" data-scrub="{&quot;x0&quot;:120.9,&quot;dx&quot;:25.5261,&quot;y&quot;:[91.21,95.26,98.35,98.55,96.75,91.22,81.43,77.07,75.07,70.92,66.83,65.18,63.3,61.92,60.48,59.1,59.36,57.29,55.16,56.63,59.4,63.14,70.14,78.91],&quot;t&quot;:[&quot;12am to 1am, measured 46.5 GW, ERCOT forecast 46.4 GW, low by 109 MW&quot;,&quot;1am to 2am, measured 45.4 GW, ERCOT forecast 45.4 GW, high by 58 MW&quot;,&quot;2am to 3am, measured 44.5 GW, ERCOT forecast 44.8 GW, high by 287 MW&quot;,&quot;3am to 4am, measured 44.4 GW, ERCOT forecast 44.7 GW, high by 248 MW&quot;,&quot;4am to 5am, measured 44.9 GW, ERCOT forecast 45.2 GW, high by 289 MW&quot;,&quot;5am to 6am, measured 46.5 GW, ERCOT forecast 46.9 GW, high by 405 MW&quot;,&quot;6am to 7am, measured 49.3 GW, ERCOT forecast 49.7 GW, high by 397 MW&quot;,&quot;7am to 8am, measured 50.6 GW, ERCOT forecast 51.3 GW, high by 702 MW&quot;,&quot;8am to 9am, measured 51.1 GW, ERCOT forecast 51.6 GW, high by 489 MW&quot;,&quot;9am to 10am, measured 52.3 GW, ERCOT forecast 52.7 GW, high by 414 MW&quot;,&quot;10am to 11am, measured 53.5 GW, ERCOT forecast 53.7 GW, high by 196 MW&quot;,&quot;11am to 12pm, measured 53.9 GW, ERCOT forecast 54.4 GW, high by 421 MW&quot;,&quot;12pm to 1pm, measured 54.5 GW, ERCOT forecast 55.0 GW, high by 518 MW&quot;,&quot;1pm to 2pm, measured 54.9 GW, ERCOT forecast 55.4 GW, high by 544 MW&quot;,&quot;2pm to 3pm, measured 55.3 GW, ERCOT forecast 55.7 GW, high by 441 MW&quot;,&quot;3pm to 4pm, measured 55.7 GW, ERCOT forecast 55.9 GW, high by 263 MW&quot;,&quot;4pm to 5pm, measured 55.6 GW, ERCOT forecast 55.9 GW, high by 332 MW&quot;,&quot;5pm to 6pm, measured 56.2 GW, ERCOT forecast 56.6 GW, high by 351 MW&quot;,&quot;6pm to 7pm, measured 56.8 GW, ERCOT forecast 56.7 GW, low by 73 MW&quot;,&quot;7pm to 8pm, measured 56.4 GW, ERCOT forecast 56.0 GW, low by 433 MW&quot;,&quot;8pm to 9pm, measured 55.6 GW, ERCOT forecast 55.0 GW, low by 620 MW&quot;,&quot;9pm to 10pm, measured 54.5 GW, ERCOT forecast 53.7 GW, low by 860 MW&quot;,&quot;10pm to 11pm, measured 52.5 GW, ERCOT forecast 51.4 GW, low by 1,117 MW&quot;,&quot;11pm to 12am, measured 50.0 GW, ERCOT forecast 49.1 GW, low by 943 MW&quot;],&quot;i0&quot;:18}"
+     data-scrub-label="Hour by hour readout of the day. Arrow keys step through the hours.">
 <svg viewBox="0 0 720 412" role="img" class="loadshape"
      aria-label="Measured ERCOT demand hour by hour against ERCOT's day ahead forecast, with
      the forecast error shown separately below.">
@@ -123,14 +227,19 @@
     <stop offset="1" stop-color="var(--accent-deep)" stop-opacity=".06"/>
   </linearGradient></defs>
   <line class="g" x1="120.9" x2="708.0" y1="254.0" y2="254.0"/><text class="ax" x="112.9" y="258.0" text-anchor="end">0</text><line class="g" x1="120.9" x2="708.0" y1="201.5" y2="201.5"/><text class="ax" x="112.9" y="205.5" text-anchor="end">15</text><line class="g" x1="120.9" x2="708.0" y1="149.0" y2="149.0"/><text class="ax" x="112.9" y="153.0" text-anchor="end">30</text><line class="g" x1="120.9" x2="708.0" y1="96.5" y2="96.5"/><text class="ax" x="112.9" y="100.5" text-anchor="end">45</text><line class="g" x1="120.9" x2="708.0" y1="44.0" y2="44.0"/><text class="ax" x="112.9" y="48.0" text-anchor="end">60</text>
+  <g class="trace">
   <path class="area" fill="url(#lsfill)" d="M120.9,254.0 L120.9,91.21 L146.43,95.26 L171.95,98.35 L197.48,98.55 L223.0,96.75 L248.53,91.22 L274.06,81.43 L299.58,77.07 L325.11,75.07 L350.63,70.92 L376.16,66.83 L401.69,65.18 L427.21,63.3 L452.74,61.92 L478.27,60.48 L503.79,59.1 L529.32,59.36 L554.84,57.29 L580.37,55.16 L605.9,56.63 L631.42,59.4 L656.95,63.14 L682.47,70.14 L708.0,78.91 L708.0,254.0 Z"/>
   <path class="fc" d="M120.9,91.59 L146.43,95.06 L171.95,97.34 L197.48,97.68 L223.0,95.74 L248.53,89.81 L274.06,80.04 L299.58,74.62 L325.11,73.36 L350.63,69.47 L376.16,66.15 L401.69,63.71 L427.21,61.49 L452.74,60.02 L478.27,58.94 L503.79,58.18 L529.32,58.19 L554.84,56.06 L580.37,55.41 L605.9,58.14 L631.42,61.57 L656.95,66.15 L682.47,74.05 L708.0,82.21"/>
   <path class="line" d="M120.9,91.21 L146.43,95.26 L171.95,98.35 L197.48,98.55 L223.0,96.75 L248.53,91.22 L274.06,81.43 L299.58,77.07 L325.11,75.07 L350.63,70.92 L376.16,66.83 L401.69,65.18 L427.21,63.3 L452.74,61.92 L478.27,60.48 L503.79,59.1 L529.32,59.36 L554.84,57.29 L580.37,55.16 L605.9,56.63 L631.42,59.4 L656.95,63.14 L682.47,70.14 L708.0,78.91"/>
+  </g>
+  <line class="sweep" x1="120.9" x2="120.9" y1="44.0" y2="254.0" style="--sweep:587.1px"/>
   <circle class="mk" cx="580.37" cy="55.16" r="3.5"/><text class="ax mklab" x="532.89" y="41.16" text-anchor="middle">56.8 GW at 6pm to 7pm</text><circle class="mk" cx="197.48" cy="98.55" r="3.5"/><text class="ax mklab" x="308.01" y="120.55" text-anchor="middle">44.4 GW at 3am to 4am</text>
   <text class="ax" x="120.9" y="269.0" text-anchor="start">midnight</text><text class="ax" x="427.21" y="269.0" text-anchor="middle">noon</text><text class="ax" x="708.0" y="269.0" text-anchor="end">midnight</text>
   <text class="ax unit" x="4" y="36.0" text-anchor="start">GW</text>
-  <line class="zero" x1="120.9" x2="708.0" y1="345.0" y2="345.0"/><line class="res" x1="120.9" x2="120.9" y1="345.0" y2="348.14"/><line class="res" x1="146.43" x2="146.43" y1="345.0" y2="343.32"/><line class="res" x1="171.95" x2="171.95" y1="345.0" y2="336.76"/><line class="res" x1="197.48" x2="197.48" y1="345.0" y2="337.88"/><line class="res" x1="223.0" x2="223.0" y1="345.0" y2="336.73"/><line class="res" x1="248.53" x2="248.53" y1="345.0" y2="333.4"/><line class="res" x1="274.06" x2="274.06" y1="345.0" y2="333.62"/><line class="res" x1="299.58" x2="299.58" y1="345.0" y2="324.88"/><line class="res" x1="325.11" x2="325.11" y1="345.0" y2="330.99"/><line class="res" x1="350.63" x2="350.63" y1="345.0" y2="333.14"/><line class="res" x1="376.16" x2="376.16" y1="345.0" y2="339.39"/><line class="res" x1="401.69" x2="401.69" y1="345.0" y2="332.94"/><line class="res" x1="427.21" x2="427.21" y1="345.0" y2="330.16"/><line class="res" x1="452.74" x2="452.74" y1="345.0" y2="329.4"/><line class="res" x1="478.27" x2="478.27" y1="345.0" y2="332.37"/><line class="res" x1="503.79" x2="503.79" y1="345.0" y2="337.46"/><line class="res" x1="529.32" x2="529.32" y1="345.0" y2="335.47"/><line class="res" x1="554.84" x2="554.84" y1="345.0" y2="334.94"/><line class="res" x1="580.37" x2="580.37" y1="345.0" y2="347.09"/><line class="res" x1="605.9" x2="605.9" y1="345.0" y2="357.43"/><line class="res" x1="631.42" x2="631.42" y1="345.0" y2="362.77"/><line class="res" x1="656.95" x2="656.95" y1="345.0" y2="369.65"/><line class="res" x1="682.47" x2="682.47" y1="345.0" y2="377.01"/><line class="res" x1="708.0" x2="708.0" y1="345.0" y2="372.02"/><text class="ax" x="112.9" y="306.0" text-anchor="end">1,500</text><text class="ax" x="112.9" y="392.0" text-anchor="end">-1,500</text><text class="ax unit" x="112.9" y="349.0" text-anchor="end">MW</text>
+  <g class="rtrace"><line class="zero" x1="120.9" x2="708.0" y1="345.0" y2="345.0"/><line class="res" x1="120.9" x2="120.9" y1="345.0" y2="348.14"/><line class="res" x1="146.43" x2="146.43" y1="345.0" y2="343.32"/><line class="res" x1="171.95" x2="171.95" y1="345.0" y2="336.76"/><line class="res" x1="197.48" x2="197.48" y1="345.0" y2="337.88"/><line class="res" x1="223.0" x2="223.0" y1="345.0" y2="336.73"/><line class="res" x1="248.53" x2="248.53" y1="345.0" y2="333.4"/><line class="res" x1="274.06" x2="274.06" y1="345.0" y2="333.62"/><line class="res" x1="299.58" x2="299.58" y1="345.0" y2="324.88"/><line class="res" x1="325.11" x2="325.11" y1="345.0" y2="330.99"/><line class="res" x1="350.63" x2="350.63" y1="345.0" y2="333.14"/><line class="res" x1="376.16" x2="376.16" y1="345.0" y2="339.39"/><line class="res" x1="401.69" x2="401.69" y1="345.0" y2="332.94"/><line class="res" x1="427.21" x2="427.21" y1="345.0" y2="330.16"/><line class="res" x1="452.74" x2="452.74" y1="345.0" y2="329.4"/><line class="res" x1="478.27" x2="478.27" y1="345.0" y2="332.37"/><line class="res" x1="503.79" x2="503.79" y1="345.0" y2="337.46"/><line class="res" x1="529.32" x2="529.32" y1="345.0" y2="335.47"/><line class="res" x1="554.84" x2="554.84" y1="345.0" y2="334.94"/><line class="res" x1="580.37" x2="580.37" y1="345.0" y2="347.09"/><line class="res" x1="605.9" x2="605.9" y1="345.0" y2="357.43"/><line class="res" x1="631.42" x2="631.42" y1="345.0" y2="362.77"/><line class="res" x1="656.95" x2="656.95" y1="345.0" y2="369.65"/><line class="res" x1="682.47" x2="682.47" y1="345.0" y2="377.01"/><line class="res" x1="708.0" x2="708.0" y1="345.0" y2="372.02"/><text class="ax" x="112.9" y="306.0" text-anchor="end">1,500</text><text class="ax" x="112.9" y="392.0" text-anchor="end">-1,500</text><text class="ax unit" x="112.9" y="349.0" text-anchor="end">MW</text></g>
+  <line class="xh" x1="120.9" x2="120.9" y1="44.0" y2="388.0"/><circle class="xd" cx="120.9" cy="44.0" r="4"/>
 </svg>
+<p class="scrubout" aria-live="off"></p>
 <figcaption>Measured demand, peak and trough marked. The dashed line is ERCOT's forecast.
 It sits close enough to overlap. The scale starts at zero, so the flatness is real. The strip
 below is forecast minus measured, scaled separately because a miss is one pixel up here.
@@ -154,7 +263,56 @@ measurement and not a judgement about whether the grid was comfortable.</p>
 <p class="funit" data-prose="data">Share of generation, then megawatt hours.</p>
 
 </section>
-
+<script>(function(){
+var MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function ord(n){var t=n%100;return n+((t>10&&t<14)?'th':({1:'st',2:'nd',3:'rd'})[n%10]||'th');}
+function day(iso,k){var p=iso.split('-'),d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+k));
+  return MO[d.getUTCMonth()]+' '+ord(d.getUTCDate())+', '+d.getUTCFullYear();}
+function many(n,a,b){return n+' '+(n===1?a:b)+' ago';}
+var bar=document.querySelector('.livebar[data-stale-after]');
+if(bar){
+  var sec=bar.closest('section'),tm=bar.querySelector('time[data-age]'),
+      due=Date.parse(bar.getAttribute('data-stale-after'));
+  if(tm)tm.title=tm.textContent;
+  var tick=function(){
+    var now=Date.now();
+    if(sec&&!isNaN(due))sec.classList.toggle('stale',now>due);
+    if(!tm)return;
+    var at=Date.parse(tm.getAttribute('datetime'));if(isNaN(at))return;
+    var m=Math.max(0,Math.floor((now-at)/60000));
+    tm.textContent=m<1?'moments ago':m<60?many(m,'minute','minutes'):
+      m<2880?many(Math.floor(m/60),'hour','hours'):many(Math.floor(m/1440),'day','days');
+  };
+  tick();setInterval(tick,60000);
+}
+Array.prototype.forEach.call(document.querySelectorAll('[data-scrub]'),function(fig){
+  var P;try{P=JSON.parse(fig.getAttribute('data-scrub'));}catch(e){return;}
+  var svg=fig.querySelector('svg'),out=fig.querySelector('.scrubout'),
+      xh=svg&&svg.querySelector('.xh'),xd=svg&&svg.querySelector('.xd');
+  if(!svg||!out||!xh||!xd||!P.y||!P.y.length)return;
+  var n=P.y.length,W=svg.viewBox.baseVal.width,cur=-1;
+  var V=P.t?null:String(P.v||'').split('|');
+  function text(i){if(P.t)return P.t[i];var v=V[i]?V[i].split(' '):null;
+    return day(P.d0,i)+(v?', trough '+v[0]+' GW, peak '+v[1]+' GW':', no settled reading');}
+  function show(i,spoken){i=Math.max(0,Math.min(n-1,i));if(i===cur&&!spoken)return;cur=i;
+    var x=P.x0+i*P.dx;xh.setAttribute('x1',x);xh.setAttribute('x2',x);xd.setAttribute('cx',x);
+    if(P.y[i]==null){xd.style.visibility='hidden';}else{xd.style.visibility='';xd.setAttribute('cy',P.y[i]);}
+    fig.classList.add('scrubbing');out.setAttribute('aria-live',spoken?'polite':'off');out.textContent=text(i);}
+  function rest(){fig.classList.remove('scrubbing');cur=-1;out.setAttribute('aria-live','off');out.textContent=text(P.i0);}
+  function at(e){var r=svg.getBoundingClientRect();return Math.round(((e.clientX-r.left)/r.width*W-P.x0)/P.dx);}
+  svg.addEventListener('pointermove',function(e){show(at(e),false);});
+  svg.addEventListener('pointerdown',function(e){show(at(e),false);});
+  svg.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&document.activeElement!==fig)rest();});
+  fig.tabIndex=0;fig.setAttribute('role','group');
+  fig.setAttribute('aria-label',fig.getAttribute('data-scrub-label')||'');
+  fig.addEventListener('keydown',function(e){var i=cur<0?P.i0:cur,k=e.key;
+    if(k==='ArrowLeft')i--;else if(k==='ArrowRight')i++;else if(k==='Home')i=0;else if(k==='End')i=n-1;else return;
+    e.preventDefault();show(i,true);});
+  fig.addEventListener('focus',function(){show(cur<0?P.i0:cur,false);});
+  fig.addEventListener('blur',rest);
+  rest();
+});
+})();</script>
 
 </main>
 <footer class="site">
