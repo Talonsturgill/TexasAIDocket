@@ -22,9 +22,13 @@ What it makes (the TYPESET Reel, used whenever clean plates exist):
   first frame, so the first frame works as the thumbnail.
 - The body copy stays in the carousel and the caption. Nine slides of body copy at a pace a
   person can follow run past the 90 s Facebook allows a Reel.
-- A licensed music track (assets/reel/music.json, Kevin MacLeod, CC BY 4.0) rotates by date, is
-  levelled to about -15 LUFS under a limiter, fades out at the end, and is credited on the end
-  card, as its licence asks.
+- A licensed music track (assets/reel/music.json, Kevin MacLeod, CC BY 4.0), levelled to about
+  -15 LUFS under a limiter, fades out at the end, and is credited on the end card, as its licence
+  asks. Which track is scripts/music_rotation.py's answer for the date and lane (owner, December
+  5th, 2026: "no two posts ever should use like the same track back to back"). The deck Reel and
+  the weekly roundup Reel each have their own lane, and the daily film in TexasAIDispatch asks the
+  same file, so no Texas post with music repeats the one before it. A track shorter than the Reel
+  loops rather than being skipped, because skipping is what used to shift the rotation.
 - An end card carries the brand, the site and the music credit.
 
 Owner, December 3rd, 2026: the Pinterest pin of the Lubbock deck Reel was muted for copyright.
@@ -62,6 +66,9 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import music_rotation  # noqa: E402
+
 FONTS = REPO / "assets" / "fonts"
 MUSIC = REPO / "assets" / "reel" / "music.json"
 
@@ -149,13 +156,13 @@ def probe_seconds(path: Path) -> float:
         return 0.0
 
 
-def pick_track(day: Date, seconds: float, registry: Path = MUSIC) -> dict:
-    """The day's licensed track, rotating so consecutive days differ."""
-    tracks = json.loads(registry.read_text())["tracks"]
-    usable = [t for t in tracks if probe_seconds(REPO / t["file"]) >= seconds + 0.5]
-    if not usable:
-        raise SystemExit("deck_reel: no licensed track is long enough")
-    return usable[day.toordinal() % len(usable)]
+def pick_track(day: Date, lane: str = "deck", registry: Path = MUSIC) -> dict:
+    """The lane's licensed track for the date, from the one Texas rotation (music_rotation.py)."""
+    tracks = {t["id"]: t for t in json.loads(registry.read_text())["tracks"]}
+    tid = music_rotation.slot(lane, day)
+    if tid not in tracks or not (REPO / tracks[tid]["file"]).is_file():
+        raise SystemExit(f"deck_reel: the rotation names {tid!r}, which assets/reel/music.json does not carry")
+    return tracks[tid]
 
 
 def integrated_lufs(path: Path) -> float:
@@ -191,7 +198,8 @@ def credit_lines(track: dict | None) -> list[str]:
 
 def render_audio(src: Path, seconds: float, out: Path, tmp: Path) -> None:
     raw = tmp / "music_raw.wav"
-    run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-t", f"{seconds:.3f}",
+    # -stream_loop: a track shorter than the Reel repeats under the fade instead of being skipped.
+    run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(src), "-t", f"{seconds:.3f}",
          "-af", f"afade=t=in:d=0.25,afade=t=out:st={max(0.0, seconds - 2.4):.3f}:d=2.4",
          "-ar", "48000", "-ac", "2", str(raw)])
     gain = LUFS - integrated_lufs(raw)
@@ -368,7 +376,7 @@ def load_copy(path: Path | None, n: int) -> tuple[list[dict], str | None]:
 
 def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: Path | None = None,
           day: Date | None = None, music: Path | None = None,
-          pinterest_out: Path | None = None) -> dict:
+          pinterest_out: Path | None = None, lane: str = "deck") -> dict:
     if not slides:
         raise SystemExit("deck_reel: no slides given")
     for s in slides:
@@ -392,7 +400,7 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
         art = Image.open(plates[i] if typeset else s)
         words = text_layers(r.get("kicker", ""), f"{i + 1:02d} / {n:02d}", r["headline"], accent) if typeset else None
         scenes.append(Scene(art, typeset, words, holds[i]))
-    track = None if music else pick_track(day or Date.today(), seconds)
+    track = None if music else pick_track(day or Date.today(), lane)
     card = end_card(Image.open(plates[-1] if typeset else slides[-1]), track)
     # The Pinterest copy carries no music, so its end card credits none.
     card_p = end_card(Image.open(plates[-1] if typeset else slides[-1]), None) if pinterest_out else None
@@ -457,7 +465,7 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
              "slides": n, "mode": "typeset" if typeset else "whole-slides",
              "holds": [round(h, 2) for h in holds],
              "audio": any(s["codec_type"] == "audio" for s in meta["streams"]),
-             "music": {"id": track["id"], "credit": credit_lines(track)} if track else str(music)}
+             "music": {"id": track["id"], "lane": lane, "credit": credit_lines(track)} if track else str(music)}
     if (v["width"], v["height"]) != (W, H):
         raise SystemExit(f"deck_reel: rendered {v['width']}x{v['height']}, not {W}x{H}")
     if dur > MAX_SECONDS + 0.3:
@@ -499,6 +507,15 @@ def selftest() -> int:
           total_seconds(plan(["word " * 30] * 20)) <= MAX_SECONDS + 0.01)
     check("every licensed track is on disk and CC BY 4.0",
           all((REPO / t["file"]).is_file() and t["licence"] == "cc-by-4.0" for t in tracks))
+    check("the rotation's own self-test passes", music_rotation.self_test() == 0)
+    check("every track the rotation names is in the registry",
+          set(music_rotation.ORDER) <= {t["id"] for t in tracks})
+    check("the deck Reel and the roundup Reel never share a track on a roundup day",
+          all(pick_track(d)["id"] != pick_track(d, "roundup")["id"]
+              for d in (Date(2026, 12, 11), Date(2026, 12, 12), Date(2026, 12, 13))))
+    check("two deck Reels in a row never share a track",
+          all(pick_track(Date.fromordinal(n))["id"] != pick_track(Date.fromordinal(n + 1))["id"]
+              for n in range(Date(2026, 12, 6).toordinal(), Date(2027, 12, 6).toordinal())))
     check("credits carry no colon or semicolon outside the link",
           all(";" not in l and ":" not in l for t in tracks for l in credit_lines(t)))
     with tempfile.TemporaryDirectory(prefix="deck_reel_test_") as tmpd:
@@ -539,6 +556,8 @@ def main() -> int:
     ap.add_argument("--copy", type=Path, help="the edition's copy.json (kicker and headline per slide)")
     ap.add_argument("--plates-dir", type=Path, help="clean art from scripts/carousel/reel_plates.py")
     ap.add_argument("--date", help="edition date, which picks the music track (YYYY-MM-DD)")
+    ap.add_argument("--lane", choices=["deck", "roundup"], default="deck",
+                    help="which rotation lane picks the track (scripts/music_rotation.py)")
     ap.add_argument("--music", type=Path, help="override the licensed rotation with one file")
     ap.add_argument("--pinterest-out", type=Path,
                     help="also write the Pinterest copy, same frames, no music, no credit")
@@ -549,7 +568,7 @@ def main() -> int:
     if not a.out:
         ap.error("--out is required")
     day = Date.fromisoformat(a.date) if a.date else None
-    print(json.dumps(build(a.slides, a.out, a.copy, a.plates_dir, day, a.music, a.pinterest_out)))
+    print(json.dumps(build(a.slides, a.out, a.copy, a.plates_dir, day, a.music, a.pinterest_out, a.lane)))
     return 0
 
 

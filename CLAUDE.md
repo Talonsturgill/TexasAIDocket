@@ -565,6 +565,17 @@ ONLY. Never write to them from a session working here. Their ledger memory must 
 copied into this repo: the dedupe and divergence gates compare against recent history, and
 Alaska's history would poison them.
 
+## One music rotation for every Texas post (AUTHORITATIVE, owner, December 5th, 2026)
+
+*"I do want you to start rotating fresh tracks and no two posts ever should use like the same track
+back to back."* Every Texas post that carries music takes its track from `scripts/music_rotation.py`,
+which TexasAIDispatch carries byte for byte. The deck Reel and the roundup Reel get theirs inside
+`deck_reel.py`. The daily film is checked in TexasAIDispatch. A one-off post (an announcement, a
+special Reel) runs `python3 scripts/music_rotation.py --date <posting date> --films-from <Dispatch
+checkout>`, uses a track from `oneoff_may_use`, and adds that date and track to `OTHER_USES` in both
+copies in the same change. Never pass `--music` to `deck_reel.py` to pick a favourite. Pinterest
+still gets no music (December 3rd rule).
+
 ## The public URL (AUTHORITATIVE)
 
 **The site is `texasaidocket.com`. That is the only URL this project publishes, on any surface.**
