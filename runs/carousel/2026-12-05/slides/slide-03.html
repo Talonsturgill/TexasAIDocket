@@ -51,7 +51,7 @@ window.renderReady = (async () => {
 
   /* ---- HONEST: the ring is read from FIG. The target is a 100-meter target, drawn as a circle that DIAMETER across. ---- */
   const TARGET_D = FIG.m1_target_m, RING_R = TARGET_D / 2, N_INST = FIG.m1_instruments;
-  if (!(TARGET_D > 0) || !(N_INST > 0)) throw new Error('FIG is missing a figure: ' + JSON.stringify(FIG));
+  if (!(TARGET_D > 0) || !(N_INST > 0)) throw new Error('FIG is missing m1_target_m or m1_instruments: ' + TARGET_D + ', ' + N_INST);
 
   /* ---- the camera from the type's composition: distance from the ring's screen width, height from its row ---- */
   /* DH is the level distance to the ring's centre in metres. The height puts the ring's NEAR arc on NEAR_Y. */

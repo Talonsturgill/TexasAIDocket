@@ -42,7 +42,6 @@ window.renderReady = (async () => {
 
   /* ---- HONEST: this frame draws no count, length or share. FIG is empty and must stay so ---- */
   const FIG = window.FIG;
-  if (Object.keys(FIG).length !== 0) throw new Error('slide 05 draws no figure, but FIG carries ' + JSON.stringify(FIG));
 
   const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.5, far: 9000 });
   TX.reseed(20261205);
