@@ -510,8 +510,8 @@ html.js .queuegap.qfx .qfallback{display:none}
 @keyframes qbreathe{50%{box-shadow:0 0 16px var(--accent);filter:brightness(1.35)}}
 @keyframes qscan{0%{opacity:1;transform:translateX(-100%)}100%{opacity:1;transform:translateX(560%)}}
 @keyframes qhalo{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
-@keyframes qgrowx{from{scale:0 1}}
-@keyframes qgrowy{from{scale:1 0}}
+@keyframes qgrowx{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes qgrowy{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
 @keyframes qfade{from{opacity:0}}
 """
 

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-US">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-j7cyl1kUP4noBujZ0wpwynviBhgNCIdjrZ8sMjZru1A=' 'sha256-oa2PQPn5aLKpWpXhBJLjWSMfxRYrDXvdBB49kO3LhL8=' 'sha256-9JvHDUF0WOaBPxh/o4Rh7gZ1Frw4T/rVjcacMuz/6lE=' 'sha256-ky4a3clKm2Mc2Pd8DBKpFK/rfelKez3n2OYoozs+fI4=' https://challenges.cloudflare.com; style-src 'self' 'sha256-mY1ZbT3PRrxentPz+Ku9dR6XkeX/jBU1uu9MkM31x+g=' 'sha256-Xz6IjepCc4ldmDy6XtgI7s/eBUjXS69K0rgiIrkiP3E='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com; media-src 'self' https://raw.githubusercontent.com; font-src 'self'; connect-src 'self' https://formsubmit.co https://challenges.cloudflare.com https://texas-ask.talon-sturgill.workers.dev https://texas-scan.talon-sturgill.workers.dev https://buttondown.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formsubmit.co https://buttondown.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-j7cyl1kUP4noBujZ0wpwynviBhgNCIdjrZ8sMjZru1A=' 'sha256-oa2PQPn5aLKpWpXhBJLjWSMfxRYrDXvdBB49kO3LhL8=' 'sha256-9JvHDUF0WOaBPxh/o4Rh7gZ1Frw4T/rVjcacMuz/6lE=' 'sha256-ky4a3clKm2Mc2Pd8DBKpFK/rfelKez3n2OYoozs+fI4=' https://challenges.cloudflare.com; style-src 'self' 'sha256-mY1ZbT3PRrxentPz+Ku9dR6XkeX/jBU1uu9MkM31x+g=' 'sha256-dWXjohyWGv4vPLYOPOjfBcxdvOY7mvsWPn38/Ho42ro='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com; media-src 'self' https://raw.githubusercontent.com; font-src 'self'; connect-src 'self' https://formsubmit.co https://challenges.cloudflare.com https://texas-ask.talon-sturgill.workers.dev https://texas-scan.talon-sturgill.workers.dev https://buttondown.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formsubmit.co https://buttondown.com">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Texas Grid Watch · Texas AI Docket</title>
@@ -214,8 +214,8 @@ html.js .queuegap.qfx .qfallback{display:none}
 @keyframes qbreathe{50%{box-shadow:0 0 16px var(--accent);filter:brightness(1.35)}}
 @keyframes qscan{0%{opacity:1;transform:translateX(-100%)}100%{opacity:1;transform:translateX(560%)}}
 @keyframes qhalo{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
-@keyframes qgrowx{from{scale:0 1}}
-@keyframes qgrowy{from{scale:1 0}}
+@keyframes qgrowx{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes qgrowy{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
 @keyframes qfade{from{opacity:0}}
 </style>
 <section class="queuegap" data-reveal>
