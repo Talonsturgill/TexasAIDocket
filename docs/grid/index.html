@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-US">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-j7cyl1kUP4noBujZ0wpwynviBhgNCIdjrZ8sMjZru1A=' 'sha256-9JvHDUF0WOaBPxh/o4Rh7gZ1Frw4T/rVjcacMuz/6lE=' 'sha256-ky4a3clKm2Mc2Pd8DBKpFK/rfelKez3n2OYoozs+fI4=' https://challenges.cloudflare.com; style-src 'self' 'sha256-mY1ZbT3PRrxentPz+Ku9dR6XkeX/jBU1uu9MkM31x+g='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com; media-src 'self' https://raw.githubusercontent.com; font-src 'self'; connect-src 'self' https://formsubmit.co https://challenges.cloudflare.com https://texas-ask.talon-sturgill.workers.dev https://texas-scan.talon-sturgill.workers.dev https://buttondown.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formsubmit.co https://buttondown.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-j7cyl1kUP4noBujZ0wpwynviBhgNCIdjrZ8sMjZru1A=' 'sha256-oa2PQPn5aLKpWpXhBJLjWSMfxRYrDXvdBB49kO3LhL8=' 'sha256-9JvHDUF0WOaBPxh/o4Rh7gZ1Frw4T/rVjcacMuz/6lE=' 'sha256-ky4a3clKm2Mc2Pd8DBKpFK/rfelKez3n2OYoozs+fI4=' https://challenges.cloudflare.com; style-src 'self' 'sha256-mY1ZbT3PRrxentPz+Ku9dR6XkeX/jBU1uu9MkM31x+g=' 'sha256-Xz6IjepCc4ldmDy6XtgI7s/eBUjXS69K0rgiIrkiP3E='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com; media-src 'self' https://raw.githubusercontent.com; font-src 'self'; connect-src 'self' https://formsubmit.co https://challenges.cloudflare.com https://texas-ask.talon-sturgill.workers.dev https://texas-scan.talon-sturgill.workers.dev https://buttondown.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://formsubmit.co https://buttondown.com">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Texas Grid Watch · Texas AI Docket</title>
@@ -128,12 +128,104 @@ html.js .scrubout{min-height:3em}
   Measured, never predicted.</p>
 </div>
 
+<style>
+.queuegap{position:relative;overflow:hidden;color:var(--ink);
+  background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 55%),
+  radial-gradient(90% 70% at 0% 100%,color-mix(in srgb,var(--accent-deep) 12%,transparent),transparent 60%),
+  linear-gradient(180deg,color-mix(in srgb,var(--surface) 92%,#fff 3%),var(--surface));
+  border:1px solid color-mix(in srgb,var(--accent) 28%,var(--rule));
+  box-shadow:0 0 0 1px rgba(255,255,255,.03) inset,0 30px 80px -40px color-mix(in srgb,var(--accent) 45%,transparent),
+  0 24px 60px -28px rgba(0,0,0,.85)}
+.queuegap::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(color-mix(in srgb,var(--ink-mute) 9%,transparent) 1px,transparent 1px),
+  linear-gradient(90deg,color-mix(in srgb,var(--ink-mute) 9%,transparent) 1px,transparent 1px);
+  background-size:28px 28px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 55%);
+  mask-image:linear-gradient(180deg,#000,transparent 55%)}
+.queuegap>*{position:relative}
+.queuegap h2,.queuegap h3,.queuegap .qlede,.queuegap .qv{color:var(--ink-bright)}
+.queuegap .qk,.queuegap .qnote,.queuegap .qstages .qs,.queuegap .qm,.queuegap .qlegend,
+.queuegap .qbv,.queuegap .qmisst{color:var(--ink-mute)}
+.queuegap .qnote a{color:var(--ink);text-decoration-color:var(--rule-strong)}
+.queuegap .qbar{background:color-mix(in srgb,var(--ink-mute) 14%,transparent);border-color:transparent}
+.queuegap .qfill{background:var(--accent)}
+.queuegap .qstages li{border-bottom-color:var(--rule)}
+.queuegap .qlede strong{color:var(--accent);font-weight:inherit;
+  text-shadow:0 0 28px color-mix(in srgb,var(--accent) 45%,transparent)}
+.queuegap .qlede strong:first-child{color:var(--ink-bright);text-shadow:none}
+.queuegap .qb.qa .qbf,.queuegap .qkey.qa{background:var(--accent)}
+.queuegap .qb.qd .qbf,.queuegap .qkey.qd{background:color-mix(in srgb,var(--accent) 38%,var(--surface))}
+.queuegap .qgrp:hover,.queuegap .qgrp:focus-visible{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.queuegap .qgrp:focus-visible{box-shadow:0 0 0 2px var(--accent)}
+.queuegap .qgrp:hover .qbv,.queuegap .qgrp:focus-visible .qbv{color:var(--ink-bright)}
+.queuegap .qmissr{border-top-color:var(--rule-strong)}
+.qlive{display:flex;align-items:center;gap:.55rem;margin:0 0 .9rem;font-family:var(--mono);
+  font-size:var(--s-2);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);
+  max-width:none;font-variant-numeric:tabular-nums}
+.qlive time{color:var(--ink)}
+.qpulse{position:relative;width:.5rem;height:.5rem;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 10px var(--accent);flex:none}
+.qpulse::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--accent);opacity:0}
+.queuegap.qstale .qpulse{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink-mute)}
+.qfieldwrap{margin:0 0 1rem;display:none}
+html.js .queuegap.qfx .qfieldwrap{display:block}
+html.js .queuegap.qfx .qfallback{display:none}
+.qfield{position:relative;display:grid;grid-template-columns:repeat(var(--cols,41),minmax(0,1fr));
+  gap:clamp(2px,.45vw,4px);padding:clamp(.5rem,1.6vw,.9rem);border-radius:var(--radius-lg);
+  background:color-mix(in srgb,var(--bg) 55%,transparent);border:1px solid var(--rule);overflow:hidden}
+.qfield i{display:block;aspect-ratio:1;border-radius:2px;
+  background:color-mix(in srgb,var(--ink-mute) 20%,transparent)}
+.qfield i.on{background:var(--accent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 70%,transparent)}
+.qfield i.part{background:linear-gradient(90deg,var(--accent) var(--p),
+  color-mix(in srgb,var(--ink-mute) 20%,transparent) var(--p))}
+.qfield::after{content:"";position:absolute;top:0;bottom:0;left:0;width:18%;opacity:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 22%,transparent),transparent)}
+.qcap{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;margin:.6rem 0 0;
+  font-family:var(--mono);font-size:var(--s-2);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-mute)}
+.qcap .qunit{margin-left:auto}
+.qkey.qon{background:var(--accent);box-shadow:0 0 6px var(--accent)}
+.qkey.qoff{background:color-mix(in srgb,var(--ink-mute) 35%,transparent)}
+.qstages li{grid-template-rows:auto auto}
+.qsbar{grid-column:1/-1;height:4px;border-radius:2px;overflow:hidden;
+  background:color-mix(in srgb,var(--ink-mute) 12%,transparent)}
+.qsbar span{display:block;height:100%;width:var(--w);min-width:3px;border-radius:2px;
+  background:var(--accent);box-shadow:0 0 8px var(--accent);transform-origin:0 50%}
+.qbf{transform-origin:50% 100%}
+@media (prefers-reduced-motion:no-preference){
+  .queuegap.in .qfield i{animation:qpop .42s cubic-bezier(.2,.8,.2,1) backwards;
+    animation-delay:calc(var(--c,0)*16ms + var(--r,0)*22ms)}
+  .queuegap.in .qfield i.on{animation:qpop .42s cubic-bezier(.2,.8,.2,1) backwards,
+    qbreathe 2.6s ease-in-out 1.2s 8;animation-delay:calc(var(--c,0)*16ms + var(--r,0)*22ms),1.2s}
+  .queuegap.in .qfield::after{animation:qscan 3.2s linear 1.1s 3}
+  .queuegap.in .qpulse::after{animation:qhalo 2.4s ease-out .4s 12}
+  .queuegap.qstale .qpulse::after,.queuegap.qstale .qfield i.on{animation:none}
+  .queuegap.in .qsbar span{animation:qgrowx 1.1s cubic-bezier(.16,1,.3,1) .35s backwards}
+  .queuegap.in .qstages li:nth-child(2) .qsbar span{animation-delay:.6s}
+  .queuegap.in .qstages li:nth-child(3) .qsbar span{animation-delay:.85s}
+  .queuegap.in .qbf{animation:qgrowy .9s cubic-bezier(.16,1,.3,1) .3s backwards}
+  .queuegap.in .qgrp:nth-child(2) .qbf{animation-delay:.38s}
+  .queuegap.in .qgrp:nth-child(3) .qbf{animation-delay:.46s}
+  .queuegap.in .qgrp:nth-child(4) .qbf{animation-delay:.54s}
+  .queuegap.in .qgrp:nth-child(5) .qbf{animation-delay:.62s}
+  .queuegap.in .qgrp:nth-child(6) .qbf{animation-delay:.7s}
+  .queuegap.in .qgrp:nth-child(n+7) .qbf{animation-delay:.78s}
+  .queuegap.in .qbv{animation:qfade .5s ease-out 1s backwards}
+}
+@keyframes qpop{from{opacity:0;transform:scale(.3)}}
+@keyframes qbreathe{50%{box-shadow:0 0 16px var(--accent);filter:brightness(1.35)}}
+@keyframes qscan{0%{opacity:1;transform:translateX(-100%)}100%{opacity:1;transform:translateX(560%)}}
+@keyframes qhalo{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+@keyframes qgrowx{from{scale:0 1}}
+@keyframes qgrowy{from{scale:1 0}}
+@keyframes qfade{from{opacity:0}}
+</style>
 <section class="queuegap" data-reveal>
   <h2>The Queue Gap</h2>
+  <p class="qlive" data-prose="data"><span class="qpulse" aria-hidden="true"></span>Watching ERCOT. Last look <time datetime="2026-12-05T22:39:26Z" data-qage>December 5th, 2026</time></p>
   <p class="qlede">Large load has asked ERCOT for <strong class="num">410 GW</strong>.
   <strong class="num">5.1 GW</strong> of it is drawing power.</p>
 
-  <div class="qgap">
+  <figure class="qfieldwrap"><div class="qfield" data-total="410" data-lit="5.1" role="img" aria-label="410 squares, one for each gigawatt asked for. 5.1 of them are lit, the gigawatts drawing power."></div><figcaption class="qcap" data-prose="data"><span class="qkey qon"></span>Drawing power <span class="qkey qoff"></span>Asked for, not drawing<span class="qunit">one square, one gigawatt</span></figcaption></figure>
+  <div class="qgap qfallback">
   <div class="qrow">
     <div class="qlab"><span class="qk">Asked for</span>
       <span class="qv num">410 GW</span></div>
@@ -167,7 +259,7 @@ html.js .scrubout{min-height:3em}
   times the record peak reported for October 2026.</p>
 
   <h3>Where it stands</h3>
-  <ol class="qstages" data-prose="data"><li><span class="qk">Asked for</span><span class="qv num">410 GW</span><span class="qs">100%</span></li><li><span class="qk">Cleared to switch on</span><span class="qv num">9.5 GW</span><span class="qs">2.3%</span></li><li><span class="qk">Actually drawing</span><span class="qv num">5.1 GW</span><span class="qs">1.2%</span></li></ol>
+  <ol class="qstages" data-prose="data"><li><span class="qk">Asked for</span><span class="qv num">410 GW</span><span class="qs">100%</span><span class="qsbar" aria-hidden="true"><span style="--w:100.00%"></span></span></li><li><span class="qk">Cleared to switch on</span><span class="qv num">9.5 GW</span><span class="qs">2.3%</span><span class="qsbar" aria-hidden="true"><span style="--w:2.31%"></span></span></li><li><span class="qk">Actually drawing</span><span class="qv num">5.1 GW</span><span class="qs">1.2%</span><span class="qsbar" aria-hidden="true"><span style="--w:1.25%"></span></span></li></ol>
   <h3>It has not moved all year</h3>
 <figure class="qchart">
   <ol class="qgroups" data-prose="data"><li class="qgrp" tabindex="0" aria-label="January 2026, cleared to switch on 8,787 megawatts, actually drawing 4,049 megawatts"><span class="qbars"><span class="qb qa" style="--h:70.62%"><span class="qbv num">8,787</span><span class="qbf"></span></span><span class="qb qd" style="--h:32.54%"><span class="qbv num">4,049</span><span class="qbf"></span></span></span><time class="qm" datetime="2026-01">Jan</time></li><li class="qgrp" tabindex="0" aria-label="February 2026, cleared to switch on 9,043 megawatts, actually drawing 4,037 megawatts"><span class="qbars"><span class="qb qa" style="--h:72.68%"><span class="qbv num">9,043</span><span class="qbf"></span></span><span class="qb qd" style="--h:32.45%"><span class="qbv num">4,037</span><span class="qbf"></span></span></span><time class="qm" datetime="2026-02">Feb</time></li><li class="qgrp" tabindex="0" aria-label="March 2026, cleared to switch on 9,042 megawatts, actually drawing 4,008 megawatts"><span class="qbars"><span class="qb qa" style="--h:72.67%"><span class="qbv num">9,042</span><span class="qbf"></span></span><span class="qb qd" style="--h:32.21%"><span class="qbv num">4,008</span><span class="qbf"></span></span></span><time class="qm" datetime="2026-03">Mar</time></li><li class="qgrp" tabindex="0" aria-label="April 2026, cleared to switch on 9,012 megawatts, actually drawing 4,006 megawatts"><span class="qbars"><span class="qb qa" style="--h:72.43%"><span class="qbv num">9,012</span><span class="qbf"></span></span><span class="qb qd" style="--h:32.20%"><span class="qbv num">4,006</span><span class="qbf"></span></span></span><time class="qm" datetime="2026-04">Apr</time></li><li class="qgrp qnone" tabindex="0" aria-label="May 2026, no monthly operational overview published, so nothing is plotted"><span class="qbars"><span class="qmiss" aria-hidden="true"><span class="qmissr"></span><span class="qmisst">none</span></span></span><time class="qm" datetime="2026-05">May</time></li><li class="qgrp" tabindex="0" aria-label="June 2026, cleared to switch on 8,926 megawatts, actually drawing 3,966 megawatts"><span class="qbars"><span class="qb qa" style="--h:71.74%"><span class="qbv num">8,926</span><span class="qbf"></span></span><span class="qb qd" style="--h:31.88%"><span class="qbv num">3,966</span><span class="qbf"></span></span></span><time class="qm" datetime="2026-06">Jun</time></li><li class="qgrp" tabindex="0" aria-label="July 2026, cleared to switch on 9,456 megawatts, actually drawing 4,370 megawatts"><span class="qbars"><span class="qb qa" style="--h:76.00%"><span class="qbv num">9,456</span><span class="qbf"></span></span><span class="qb qd" style="--h:35.12%"><span class="qbv num">4,370</span><span class="qbf"></span></span></span><time class="qm" datetime="2026-07">Jul</time></li><li class="qgrp" tabindex="0" aria-label="August 2026, cleared to switch on 9,456 megawatts, actually drawing 4,316 megawatts"><span class="qbars"><span class="qb qa" style="--h:76.00%"><span class="qbv num">9,456</span><span class="qbf"></span></span><span class="qb qd" style="--h:34.69%"><span class="qbv num">4,316</span><span class="qbf"></span></span></span><time class="qm" datetime="2026-08">Aug</time></li><li class="qgrp" tabindex="0" aria-label="September 2026, cleared to switch on 9,456 megawatts, actually drawing 4,132 megawatts"><span class="qbars"><span class="qb qa" style="--h:76.00%"><span class="qbv num">9,456</span><span class="qbf"></span></span><span class="qb qd" style="--h:33.21%"><span class="qbv num">4,132</span><span class="qbf"></span></span></span><time class="qm" datetime="2026-09">Sep</time></li><li class="qgrp" tabindex="0" aria-label="October 2026, cleared to switch on 9,456 megawatts, actually drawing 5,115 megawatts"><span class="qbars"><span class="qb qa" style="--h:76.00%"><span class="qbv num">9,456</span><span class="qbf"></span></span><span class="qb qd" style="--h:41.11%"><span class="qbv num">5,115</span><span class="qbf"></span></span></span><time class="qm" datetime="2026-10">Oct</time></li><li class="qgrp qnone" tabindex="0" aria-label="November 2026, no monthly operational overview published, so nothing is plotted"><span class="qbars"><span class="qmiss" aria-hidden="true"><span class="qmissr"></span><span class="qmisst">none</span></span></span><time class="qm" datetime="2026-11">Nov</time></li></ol>
@@ -179,6 +271,38 @@ html.js .scrubout{min-height:3em}
 <p class="qnote">Every figure ERCOT has published this year. The queue grew to
 410 GW over the same months.</p>
 </section>
+<script>(function(){
+var sec=document.querySelector('.queuegap');if(!sec)return;
+var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+var fl=sec.querySelector('.qfield');
+if(fl){var T=parseInt(fl.getAttribute('data-total'),10),L=parseFloat(fl.getAttribute('data-lit'));
+  if(T>0&&T<=2000&&L>=0&&L<=T){var C=T%41===0?41:Math.ceil(Math.sqrt(T*4));
+    fl.style.setProperty('--cols',C);var fr=document.createDocumentFragment(),full=Math.floor(L),part=L-full;
+    for(var i=0;i<T;i++){var c=document.createElement('i');
+      if(i<full)c.className='on';
+      else if(i===full&&part>0.05){c.className='part';c.style.setProperty('--p',Math.round(part*100)+'%');}
+      c.style.setProperty('--c',i%C);c.style.setProperty('--r',Math.floor(i/C));fr.appendChild(c);}
+    fl.appendChild(fr);sec.classList.add('qfx');}}
+var tm=sec.querySelector('time[data-qage]');
+if(tm){tm.title=tm.textContent;
+  var age=function(){var at=Date.parse(tm.getAttribute('datetime'));if(isNaN(at))return;
+    var m=Math.max(0,Math.floor((Date.now()-at)/60000)),w=function(n,a,b){return n+' '+(n===1?a:b)+' ago';};
+    tm.textContent=m<1?'moments ago':m<60?w(m,'minute','minutes'):m<2880?w(Math.floor(m/60),'hour','hours'):w(Math.floor(m/1440),'day','days');
+    sec.classList.toggle('qstale',m>4320);};
+  age();setInterval(age,30000);}
+if(still||!window.requestAnimationFrame)return;
+var nums=sec.querySelectorAll('.qlede strong.num');
+function count(el){var txt=el.textContent,mt=txt.match(/^([\d.,]+)(.*)$/);if(!mt)return;
+  var to=parseFloat(mt[1].replace(/,/g,'')),dp=(mt[1].split('.')[1]||'').length,t0=0;if(isNaN(to))return;
+  el.style.display='inline-block';el.style.minWidth=el.getBoundingClientRect().width+'px';
+  function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1500),e=1-Math.pow(1-k,4);
+    el.textContent=k<1?(to*e).toFixed(dp)+mt[2]:txt;if(k<1)requestAnimationFrame(f);}
+  requestAnimationFrame(f);}
+var go=function(){Array.prototype.forEach.call(nums,count);};
+if(sec.classList.contains('in')){go();}
+else if(window.MutationObserver){var mo=new MutationObserver(function(){if(sec.classList.contains('in')){mo.disconnect();go();}});
+  mo.observe(sec,{attributes:true,attributeFilter:['class']});}
+})();</script>
 
 <section class="daily" data-reveal>
   <h2>Yesterday on the grid</h2>
