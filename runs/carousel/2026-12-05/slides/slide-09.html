@@ -44,7 +44,7 @@ const BANK_X = -0.98, BANK_Z = -1.75;
 window.renderReady = (async () => {
   const TXT = init(THREE);
   const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Still ahead", counter: "09 / 09", src: "c15 c1 c17", fit: { min: 56, max: 70, maxLines: 4 } });
-  /* nothing counted is drawn on this frame, so window.FIG stays as given and no figure feeds the art */
+  /* the one figure this frame draws: FIG.missions_ahead sealed flight cases, a 2 by 2 cluster, no order, counted and checked below */
 
   const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.03, far: 60, fog: 0 });
   const P = TXLOOK.palette(CH.TONE);
@@ -82,7 +82,7 @@ window.renderReady = (async () => {
       g.strokeStyle = 'rgba(110,90,140,' + U(0.08, 0.18).toFixed(3) + ')'; g.lineWidth = U(1.5, 2.5);
       for (const o of [0, gp]) { g.beginPath(); g.arc(x, y, r + o, a0, a0 + sw); g.stroke(); } }
     for (let i = 0; i < 500; i++) { const x = U(0, w), y = U(0, h), l = U(8, 24), an = U(0, 6.3);
-      g.strokeStyle = 'rgba(' + (rr() < 0.6 ? '90,70,120' : '160,118,84') + ',' + U(0.1, 0.26).toFixed(3) + ')'; g.lineWidth = U(2, 3.5);
+      g.strokeStyle = 'rgba(' + '90,70,120' + ',' + U(0.1, 0.26).toFixed(3) + ')'; g.lineWidth = U(2, 3.5);
       g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(an) * l, y + Math.sin(an) * l); g.stroke(); }
     for (let i = 0; i < 7000; i++) { g.fillStyle = rr() < 0.5 ? 'rgba(100,80,130,0.18)' : 'rgba(255,255,255,0.32)'; g.fillRect(U(0, w), U(0, h), 2, 2); }
   }, [2, 2]);
@@ -197,8 +197,6 @@ window.renderReady = (async () => {
   leg.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
   TXT.add(R, leg);
   { const ghost = new THREE.Group(); const d = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.27, 0.03, 96), alu); d.position.y = 0.015; ghost.add(d); R.scene.add(ghost); TXT.contact(R, ghost, { opacity: 0.6 }); R.scene.remove(ghost); }
-  { const grit = K.mat('epoxy-grit', { color: 0xe8b07a, roughness: 0.9 }, true), r = CH.rng(CH.SEED + 919);
-    for (let k = 0; k < 30; k++) { const an = r() * Math.PI * 2, rr = 0.34 + r() * 0.5, s = 0.002 + r() * 0.003; const g = new THREE.Mesh(new THREE.SphereGeometry(s, 8, 6), grit); g.position.set(Math.cos(an) * rr, s * 0.6, Math.sin(an) * rr); R.scene.add(g); } }
 
   /* ---- THE CAMERA: two metres back, near the floor ---- */
   const look = CH.aim(THREE, R, TXT, CAM, [0, 0.05, 0], PAD_AT[0], PAD_AT[1], FOV);
@@ -210,6 +208,42 @@ window.renderReady = (async () => {
     const pts = []; for (let t = 0; t < 3.4; t += 0.05) pts.push(along(t));
     for (const d of [new THREE.Vector3(-1.0, 0.5, 0.3), new THREE.Vector3(-0.5, 0.55, -1.0)]) { d.normalize(); for (let t = 0; t < 2.6; t += 0.05) pts.push(KNEE.clone().addScaledVector(d, t)); }
     for (const p of pts) { const s = CH.project(THREE, R, p.toArray()); if (s[1] > 0 && s[1] < bottom && s[0] > left && s[0] < 1080) throw new Error('the leg crosses the type at ' + s.map(Math.round)); } }
+
+  /* ---- THE CASES: FIG.missions_ahead sealed flight hardware cases standing together, a 2 by 2 cluster turned on the
+   * floor, back right behind the leg. A cluster, never a row: nothing here reads as an order. Counted from window.FIG. ---- */
+  { const n = window.FIG.missions_ahead, COLS = 2, ROWS = Math.ceil(n / COLS);
+    if (!Number.isInteger(n) || n !== COLS * ROWS || ROWS !== 2) throw new Error('the cluster is laid out 2 by 2 and FIG.missions_ahead is ' + n);
+    const shellM = K.mat('flight-case-polymer-plastic', { color: 0xf2f1fa, roughness: 0.42, metalness: 0, clearcoat: 0.3 }, true);
+    const seamM = K.mat('case-gasket-rubber', { color: 0x3b3f8e, roughness: 0.7 }, true);
+    const latchM = K.mat('case-latch-steel', { color: 0xd4d7ea, metalness: 1, roughness: 0.3 }, true);
+    const footM = K.mat('case-foot-rubber', { color: 0x2b2550, roughness: 0.8 }, true);
+    const CW = 0.52, CD = 0.38, GAP = 0.05, HS = [0.3, 0.34, 0.4, 0.44];   /* the back pair stand taller so all four read from the floor */
+    const hb = document.getElementById('hook').getBoundingClientRect(), dk = document.querySelector('.dek').getBoundingClientRect();
+    const typeL = Math.min(hb.left, dk.left) - 20, typeB = dk.bottom + 24;
+    const build = (sc) => { const cl = new THREE.Group(); cl.name = 'case-cluster';
+      for (let k = 0; k < n; k++) { const c = k % COLS, r = Math.floor(k / COLS), h = HS[k] * sc;
+        const g = new THREE.Group(); g.name = 'flight-case';
+        const body = TXT.roundedBox(CW, h * 0.72, CD, 0.04, shellM); body.position.y = 0.02 + h * 0.36; g.add(body);
+        const lid = TXT.roundedBox(CW + 0.004, h * 0.26, CD + 0.004, 0.04, shellM); lid.position.y = 0.02 + h * 0.72 + h * 0.13 + 0.006; g.add(lid);
+        const gk = TXT.roundedBox(CW - 0.02, 0.008, CD - 0.02, 0.003, seamM); gk.position.y = 0.02 + h * 0.72 + 0.003; g.add(gk);
+        for (const sx of [-0.15, 0.15]) { const la = TXT.roundedBox(0.06, 0.07, 0.02, 0.008, latchM); la.position.set(sx, 0.02 + h * 0.72, CD / 2 + 0.01); g.add(la); }
+        g.add(TXT.tube([[-0.09, 0.02 + h + 0.006, 0], [-0.07, 0.02 + h + 0.04, 0], [0.07, 0.02 + h + 0.04, 0], [0.09, 0.02 + h + 0.006, 0]], 0.011, footM, { segments: 24, radial: 10 }));
+        for (const fx of [-0.2, 0.2]) for (const fz of [-0.14, 0.14]) { const f = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.02, 16), footM); f.position.set(fx, 0.01, fz); g.add(f); }
+        g.position.set((c - 0.5) * (CW + GAP) + (r ? 0.06 : 0), 0, (r - 0.5) * -(CD + GAP));
+        g.rotation.y = (k % 3 === 0 ? 0.05 : -0.04);
+        cl.add(g); }
+      cl.position.set(0.62, 0, -1.55); cl.rotation.y = -0.62; return cl; };
+    let sc = 1, cl = build(sc);
+    const clear = (grp) => { grp.updateMatrixWorld(true); const box = new THREE.Box3().setFromObject(grp), pts = [];
+      for (const x of [box.min.x, box.max.x]) for (const z of [box.min.z, box.max.z]) pts.push([x, box.max.y + 0.05, z]);
+      return pts.every((p) => { const q = CH.project(THREE, R, p); return q[1] > typeB || q[0] < typeL; }); };
+    while (!clear(cl) && sc > 0.6) { sc -= 0.05; cl = build(sc); }
+    if (!clear(cl)) throw new Error('the cases reach the type column');
+    cl.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    TXT.add(R, cl); TXT.contact(R, cl);
+    let drawn = 0; R.scene.traverse((o) => { if (o.name === 'flight-case') drawn++; });
+    if (drawn !== window.FIG.missions_ahead) throw new Error('drew ' + drawn + ' cases, FIG.missions_ahead is ' + window.FIG.missions_ahead);
+    document.body.dataset.casesDrawn = String(drawn); }
 
   /* ---- THE KEY: low and hard from the bank, one straight shadow across the epoxy; a tight map for a clean edge ---- */
   const spec = CH.rigSpec(W, 5, 4096); spec.key = Object.assign({}, spec.key, { color: 0xffcf98, radius: 0.012, i: (spec.key.i || 3) * 2.0 });

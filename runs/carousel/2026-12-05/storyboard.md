@@ -443,13 +443,14 @@ composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: the footpad's long shadow on the epoxy
 art:
-  technique: "txthree in TXT.interior, low camera, long lens, raking key at el 8 to 12 from a side light bank. A hand built leg, shock strut and footpad on a test stand clamp in a built cleanroom, a kit person in white at the edge. No tag rail and nothing counted, so no launch order is drawn."
+  technique: "txthree in TXT.interior, low camera, long lens, raking key at el 8 to 12 from a side light bank. A hand built leg, shock strut and footpad on a test stand clamp in a built cleanroom, a kit person in white at the edge. No tag rail. Four flight cases from FIG.missions_ahead stand as a cluster, so no launch order is drawn."
   why_this_technique: THE FOOTPAD. Consequence held honestly. Launch is targeted no earlier than 2029, Firefly has four more lunar missions under contract ahead of the south pole flight, and the release's plans are company projections.
   palette: wonder cobalt zenith, peach horizon, honey key, violet shade, never black, wonder lemon for the ground a machine has judged safe to set down on only
   value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
 verbatim: []
 acceptance:
 - no row of markers that implies a launch order
+- exactly FIG.missions_ahead sealed flight cases stand together as a cluster at the back of the room, counted in code
 - no accent on this frame
 - the footpad and strut fill at least half the frame
 - the type is seated with `CH.seat` where this picture made quiet for it, never on a plate
@@ -458,4 +459,7 @@ acceptance:
 - the footpad and its struts own at least half the frame width at 432px
 risks:
 - the subject reading as a primitive at 432 px
+data_in_art:
+  figure: missions_ahead
+  drives: number of sealed flight cases in a cluster, never a row
 ```
