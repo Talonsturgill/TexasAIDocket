@@ -10,7 +10,7 @@ The Administrative Conference of the United States asked the public on November 
 - Comment closes: 2027-01-19
 - Take part: https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23539.pdf
 
-- Last checked: 2026-12-02
+- Last checked: 2026-12-05
 
 ## Dates
 
@@ -22,6 +22,7 @@ The Administrative Conference of the United States asked the public on November 
 One dated line per check, oldest first. A line that says nothing changed means somebody looked and it had not.
 
 - 2026-12-02 · Admitted from the conference's request for comments in the Federal Register of November 19th. The window is open until January 19th, 2027.
+- 2026-12-05 · The Federal Register notice still reads as quoted, with its comment instructions unchanged.
 
 ## Evidence
 

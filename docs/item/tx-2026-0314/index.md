@@ -23,6 +23,7 @@ The TexAmericas Center board of directors put Resolution 20260224-04 on its Febr
 One dated line per check, oldest first. A line that says nothing changed means somebody looked and it had not.
 
 - 2026-12-02 · Admitted from TexAmericas Center records, with every quote checked against its source page.
+- 2026-12-05 · The TexAmericas Center's own board documents did not load, so whether the authorizations quoted here still stand is unconfirmed.
 
 ## Evidence
 

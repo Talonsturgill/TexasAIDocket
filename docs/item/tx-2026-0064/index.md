@@ -60,6 +60,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-29 · The Crusoe plant permit at the Abilene campus still sits at the preliminary decision, with no final permit shown.
 - 2026-12-03 · The commission's notice did not load, so the state of the comment window on the Crusoe permit is unconfirmed until it can be read again.
 - 2026-12-04 · The commission's notice still would not load, so the state of the comment window on the Crusoe permit stays unconfirmed.
+- 2026-12-05 · The commission's website is down after a cyber incident, so the state of the Crusoe permit and its comment window is unconfirmed until the notice can be read again.
 
 ## Evidence
 

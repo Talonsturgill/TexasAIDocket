@@ -11,7 +11,7 @@ In re Patrick Hughey is a mandamus proceeding filed May 29th, 2025. It began in 
 - Public access: Write to the decider
 - Take part: https://search.txcourts.gov/Case.aspx?cn=25-0463&coa=cossup
 
-- Last checked: 2026-12-02
+- Last checked: 2026-12-05
 
 ## Dates
 
@@ -53,6 +53,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-12 · The court's own record of the argument still stands as posted.
 - 2026-11-27 · The Supreme Court of Texas still lists the argued case on whether an AI made deposition transcript counts, with no opinion yet. The docket search page is closed to rereading.
 - 2026-12-02 · The court still has the AI deposition transcript case under argument with no opinion issued. One published account stays closed to rereading, so what it reported stands on its earlier reading.
+- 2026-12-05 · Checked and unchanged. Still pending, with no dated movement. One published account of the decision is closed to rereading, so what it reported stands on its earlier reading.
 
 ## Evidence
 
