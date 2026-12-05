@@ -21,8 +21,8 @@
     "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
     "slides/slide-07.html": "f4dd07c26718ebb15b56792f36a190b72c18ec22402965fc93689b22fe521130",
     "render/slide-07.png": "cba263592ec530e7680874e0474e5532988a1b464607bf55b0cb95792cd4edb1",
-    "slides/slide-09.html": "0de6d43c10c4c7379d5934cac92f1bb410c3a3cd73f5c0bbef2e23e1e369d375",
-    "render/slide-09.png": "8c8b7c5d39db528787c65142b9220af7e8f48b37c97d3e7147efca451a70146d"
+    "slides/slide-09.html": "b029ec166be934b441edf6c9f332b101e5fbed272ebeb9506328d2d25dd330fe",
+    "render/slide-09.png": "87b0309a1f3d20acc96ce3dbf95e04910d8524a6756549d37f7ecbf428c1160b"
   },
   "value_measurements": [
     {
@@ -45,12 +45,12 @@
     },
     {
       "frame": "slide-09.png",
-      "median_L": 53.8,
-      "mid": 0.74,
-      "dark": 0.021,
-      "grey_mid": 0.07,
-      "vivid": 0.615,
-      "median_C": 37.3
+      "median_L": 54.3,
+      "mid": 0.723,
+      "dark": 0.023,
+      "grey_mid": 0.078,
+      "vivid": 0.586,
+      "median_C": 35.6
     }
   ],
   "review": {
@@ -71,8 +71,8 @@
       "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
       "slides/slide-07.html": "f4dd07c26718ebb15b56792f36a190b72c18ec22402965fc93689b22fe521130",
       "render/slide-07.png": "cba263592ec530e7680874e0474e5532988a1b464607bf55b0cb95792cd4edb1",
-      "slides/slide-09.html": "0de6d43c10c4c7379d5934cac92f1bb410c3a3cd73f5c0bbef2e23e1e369d375",
-      "render/slide-09.png": "8c8b7c5d39db528787c65142b9220af7e8f48b37c97d3e7147efca451a70146d"
+      "slides/slide-09.html": "b029ec166be934b441edf6c9f332b101e5fbed272ebeb9506328d2d25dd330fe",
+      "render/slide-09.png": "87b0309a1f3d20acc96ce3dbf95e04910d8524a6756549d37f7ecbf428c1160b"
     },
     "frames": [
       {
@@ -130,10 +130,10 @@
       {
         "slide": 9,
         "role": "close",
-        "subject": "One lander leg seen low with a long lens: a gold foil shock strut with cobalt bands and collar from the top left down through a white cylinder and cobalt sleeve to a ball joint on a gold dished footpad with a silver rim, on warm white epoxy with a long attached violet shadow, before a cobalt test stand column, lavender wall panels on recessed seams, a glowing light bank and a technician in white at left.",
-        "visual_consequence": "The low raking light and long violet shadow from the Moon frames now fall on a cleanroom floor in Texas, so 'still ahead' reads from the picture. No counted tags and no accent, so no launch order is drawn. The strut and pad span more than half the frame width at 432 px.",
-        "weakness": "The darker type backing is a feathered navy violet wash with no edge, not a plate, though it dulls the strut's highlight at top left. With no lander body attached the leg can be misread as a floor buffer, the gold pad doesn't match slide 1's silver, brown floor grains read as dirt, and the headless technician looks like a mannequin.",
-        "repair": "None needed for the contrast change. If touched again, match slide 1's silver pad and show a sliver of the deck edge or fixture mount.",
+        "subject": "One lander leg seen low with a long lens, a gold foil shock strut from the top left down to a ball joint on a gold dished footpad with a silver rim, on warm white epoxy with a long violet shadow. Behind it at back right four sealed white cases stand in a 2 by 2 cluster with latches and handles and no text, before a cobalt test stand column, lavender wall panels, a light bank and a technician in white at left.",
+        "visual_consequence": "The footpad stands on a Texas cleanroom floor under the Moon frames' low raking light, so the flight is visibly not yet flown. Four packed cases wait behind it, countable at 432 px, matching four more lunar missions without a numeral. They form a staggered block with none set apart, so nothing implies sequence, and they clear the leg and the type.",
+        "weakness": "A hard stepped shadow-map edge on the front right case, the cases read as coolers or toolboxes more than flight hardware, and their white mass competes with the pad at feed size. The leg has no lander body attached, its gold doesn't match slide 1's silver, and the technician looks like a mannequin.",
+        "repair": "Soften the light bank's shadow on the front case; if touched again, recessed handles and corner guards so the cases read as flight cases.",
         "encoding_reads": true,
         "dominant_subject_finished": true,
         "feed_legible": true,
@@ -149,8 +149,8 @@
           "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
           "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
           "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-          "slides/slide-09.html": "0de6d43c10c4c7379d5934cac92f1bb410c3a3cd73f5c0bbef2e23e1e369d375",
-          "render/slide-09.png": "8c8b7c5d39db528787c65142b9220af7e8f48b37c97d3e7147efca451a70146d"
+          "slides/slide-09.html": "b029ec166be934b441edf6c9f332b101e5fbed272ebeb9506328d2d25dd330fe",
+          "render/slide-09.png": "87b0309a1f3d20acc96ce3dbf95e04910d8524a6756549d37f7ecbf428c1160b"
         }
       }
     ]
@@ -204,8 +204,8 @@
       "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
       "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
       "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-      "slides/slide-09.html": "0de6d43c10c4c7379d5934cac92f1bb410c3a3cd73f5c0bbef2e23e1e369d375",
-      "render/slide-09.png": "8c8b7c5d39db528787c65142b9220af7e8f48b37c97d3e7147efca451a70146d"
+      "slides/slide-09.html": "b029ec166be934b441edf6c9f332b101e5fbed272ebeb9506328d2d25dd330fe",
+      "render/slide-09.png": "87b0309a1f3d20acc96ce3dbf95e04910d8524a6756549d37f7ecbf428c1160b"
     }
   },
   "needs_review": [],
@@ -214,8 +214,8 @@
     "slide-01.png": "285f14daca94406db8019f3f8774bd69455199a1c6823657dd4cf2ff92d42729",
     "slides/slide-07.html": "f4dd07c26718ebb15b56792f36a190b72c18ec22402965fc93689b22fe521130",
     "slide-07.webp": "9f9742a5d2fedffe8122bc18a64ef9d744467fc618ee9bbc31818ea0f8afd979",
-    "slides/slide-09.html": "0de6d43c10c4c7379d5934cac92f1bb410c3a3cd73f5c0bbef2e23e1e369d375",
-    "slide-09.png": "8c8b7c5d39db528787c65142b9220af7e8f48b37c97d3e7147efca451a70146d"
+    "slides/slide-09.html": "b029ec166be934b441edf6c9f332b101e5fbed272ebeb9506328d2d25dd330fe",
+    "slide-09.png": "87b0309a1f3d20acc96ce3dbf95e04910d8524a6756549d37f7ecbf428c1160b"
   },
   "encodings": [
     {
@@ -232,8 +232,8 @@
     },
     {
       "to": "slide-09.png",
-      "to_sha256": "8c8b7c5d39db528787c65142b9220af7e8f48b37c97d3e7147efca451a70146d",
-      "from_sha256": "8c8b7c5d39db528787c65142b9220af7e8f48b37c97d3e7147efca451a70146d",
+      "to_sha256": "87b0309a1f3d20acc96ce3dbf95e04910d8524a6756549d37f7ecbf428c1160b",
+      "from_sha256": "87b0309a1f3d20acc96ce3dbf95e04910d8524a6756549d37f7ecbf428c1160b",
       "psnr_db": 999.0
     }
   ]

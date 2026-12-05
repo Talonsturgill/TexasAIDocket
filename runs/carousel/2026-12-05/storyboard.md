@@ -42,6 +42,8 @@ CONTINUITY: MOTIF_EVOLUTION, CAMERA_MOVE
 
 ## CRAFT PLAN
 
+VALUE CUT: frame 5. The deck turns from the first mission's lit mare to the south pole, and Haworth's shadowed bowl arrives darker on purpose: the pole is where the light is lowest.
+
 | slide | shot | largest object, and how it is modelled |
 |---|---|---|
 | 01 | WIDE | the lunar_lander from over its shoulder tens of metres up, foil body, legs out, a faint plume, over cratered regolith under a sun on the horizon, every rock throwing a violet shadow many times its length, one smooth patch ahead in lemon |

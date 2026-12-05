@@ -86,15 +86,15 @@ Art, recomposed rather than re-rendered where a defect was named twice: slide 9 
 | render         | PASS   | 9 slide(s) |
 | qa             | WARN   | 0 fail(s), 3 warn(s) |
 | aggregates     | PASS   | 8 declaration(s), 11 numeric phrase(s) in the render, all re-derived |
-| assembly       | PASS   | 9 slide(s), 7.95 MB, vector |
-| score          | WARN   | 7.33 at the round cap after 3 round(s), the finished deck ships; 8.0 top rung, shortfall named |
+| assembly       | PASS   | 9 slide(s), 7.97 MB, vector |
+| score          | STALE  | score.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
 | labels         | ABSENT | label_report.json not written yet. Run scripts/carousel/label_guard.py <run-dir> |
 | quantifiers    | ABSENT | quantifier_report.json not written yet. Run scripts/carousel/quantifier_check.py <run-dir> |
 | verbatim       | ABSENT | verbatim_report.json not written yet. Run scripts/carousel/verbatim_check.py --date <date> |
-| dossiers       | PASS   | 35,644 chars planned |
+| dossiers       | PASS   | 35,908 chars planned |
 | caption        | PASS   | 136 words |
-| craft floor    | PASS   | 9 frame(s), median 1892, floor 341 |
-| plan vs render | WARN   | 0 of 70 acceptance item(s) checkable |
+| craft floor    | PASS   | 9 frame(s), median 2161, floor 389 |
+| plan vs render | WARN   | 0 of 71 acceptance item(s) checkable |
 | texan          | WARN   | places NONE / body yes / deadline NO / next step NO |
 | absences       | WARN   | 2 of 4 scoped to a named document, 2 unscoped |
 | numerals       | PASS   | 6 numeral(s) over 9 frame(s), every one reachable |
@@ -125,3 +125,11 @@ Minutes from wake, from `studio_clock.py --report`: record 12.6, audition 39.9, 
 ## Retro
 
 Two instincts added: art-carries-the-refusals-too and rescope-the-record-with-the-deck. Four machine items queued in MACHINE_QUEUE.md (upgrade lane): art drawing a join the copy refuses, the record item escaping the fact check's refusals, the sentence backstop found one rebuild at a time, and one lander drawn as many models. The weekly pass is not due (last pass December 4th).
+
+## After the panel, for CI
+
+CI's `gates` job went red on the first PR head because `gmail_payload.json` had not been built before the merge, the carousel no. 7 lesson. The payload was built and committed, and `email_check --all` is green across 95 runs. Its first build caught a stale sources block still listing c3 and c8, which round 2 had taken off the frames, and `sources_block --build` rebuilt it.
+
+`shipped_check` then found three more on this deck. `fig_inject` called slides 3 and 5 dynamic readers of FIG (an error message stringified it, and slide 5 checked its emptiness), so both now name what they read and draw nothing new. `figure_bearing` counted 5 of 9 frames drawing a computed figure against a floor of 6, because round 2 cut slide 9's tag rail for honesty and left the frame with no figure. Slide 9 now draws FIG.missions_ahead (4) sealed flight cases as a 2 by 2 cluster behind the leg, with no fifth object and no row, so no launch order is drawn. The art director re-reviewed frame 9 and accepted it, noting a hard shadow edge on one case and that the cases read a little like coolers. The deck coherence sweep flagged an undeclared value cut at frame 5, the turn to the south pole, and the storyboard now declares it.
+
+**The panel's score was measured before slide 9's cases were added.** `gate_status` marks the score row STALE for that reason. The cases were added for a CI gate past the round cap and the deck was not re-scored, because a fourth round is not one the ladder allows. The 7.33 stands as the panel's reading of the deck before that change.
