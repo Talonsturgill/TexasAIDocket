@@ -215,6 +215,9 @@ def figures(records: list[dict], queue_data: dict | None = None) -> dict:
         "day_ahead_forecast_mw": last.get("day_ahead_forecast_mw") or [],
         "hour_ending": last.get("hour_ending") or [],
         "fuel_energy_mwh": last.get("fuel_energy_mwh") or {},
+        # ERCOT's own lastUpdated stamp on the document the reading came from. The page shows
+        # how old it is, counted in the reader's browser from this value and nothing else.
+        "ercot_stamp": last.get("ercot_stamp"),
     }
 
     # The reserve bar. Load as a share of the capacity ERCOT had committed at that hour. It is
@@ -442,7 +445,40 @@ def load_shape_svg(latest: dict) -> str:
                    f'text-anchor="end">MW</text>')
 
     fseg = (f'<path class="fc" d="{fline}"/>' if fline else "")
-    return f"""<figure class="shape">
+
+    # THE READOUT. Every string a reader can scrub to is built here, by the same formatters the
+    # rest of the page uses, and shipped as data. The browser only chooses which one to show,
+    # so the hour by hour readout can never print a figure this module did not compute.
+    texts = []
+    for i in range(n):
+        v = load[i]
+        if not isinstance(v, (int, float)):
+            texts.append(f"{hour(i + 1)}, no reading")
+            continue
+        t = f"{hour(i + 1)}, measured {gw(v)} GW"
+        fv = fc[i] if i < len(fc) else None
+        if isinstance(fv, (int, float)):
+            miss = n0(abs(fv - v))
+            t += (f", ERCOT forecast {gw(fv)} GW, "
+                  + ("on the mark" if miss == "0" else
+                     f"{'high' if fv > v else 'low'} by {miss} MW"))
+        texts.append(t)
+    hi_i = max(idx, key=lambda i: load[i]) if idx else 0
+    scrub = _scrub_attr({
+        "x0": x(0), "dx": round(plot_w / max(n - 1, 1), 4),
+        "y": [y(v) if isinstance(v, (int, float)) else None for v in load],
+        "t": texts, "i0": hi_i})
+    # The crosshair runs through BOTH panels, so the hour a reader lands on shows its miss in
+    # the strip below as well as its reading above. It is invisible until a reader asks for it.
+    xh_bottom = pad_t + main_h + gap + res_h if rceil is not None else pad_t + main_h
+    cross = (f'<line class="xh" x1="{x(0)}" x2="{x(0)}" y1="{pad_t}" y2="{xh_bottom}"/>'
+             f'<circle class="xd" cx="{x(0)}" cy="{pad_t}" r="4"/>')
+    # The replay. One pass of a playhead from midnight to midnight as the trace is drawn, so the
+    # chart arrives as a day being read rather than a picture being shown. It plays once.
+    sweep = (f'<line class="sweep" x1="{pad_l}" x2="{pad_l}" y1="{pad_t}" '
+             f'y2="{pad_t + main_h}" style="--sweep:{round(plot_w, 2)}px"/>')
+    return f"""<figure class="shape" data-scrub="{scrub}"
+     data-scrub-label="Hour by hour readout of the day. Arrow keys step through the hours.">
 <svg viewBox="0 0 {w:.0f} {h:.0f}" role="img" class="loadshape"
      aria-label="Measured ERCOT demand hour by hour against ERCOT's day ahead forecast, with
      the forecast error shown separately below.">
@@ -451,14 +487,19 @@ def load_shape_svg(latest: dict) -> str:
     <stop offset="1" stop-color="var(--accent-deep)" stop-opacity=".06"/>
   </linearGradient></defs>
   {grid}
+  <g class="trace">
   <path class="area" fill="url(#lsfill)" d="{area}"/>
   {fseg}
   <path class="line" d="{line}"/>
+  </g>
+  {sweep}
   {marks}
   {ticks}
   <text class="ax unit" x="4" y="{pad_t - 8}" text-anchor="start">GW</text>
-  {res}
+  <g class="rtrace">{res}</g>
+  {cross}
 </svg>
+<p class="scrubout" aria-live="off"></p>
 <figcaption>Measured demand, peak and trough marked. The dashed line is ERCOT's forecast.
 It sits close enough to overlap. The scale starts at zero, so the flatness is real. The strip
 below is forecast minus measured, scaled separately because a miss is one pixel up here.
@@ -493,6 +534,149 @@ def _esc(t) -> str:
     return _html.escape(str(t), quote=True)
 
 
+def _scrub_attr(obj) -> str:
+    """A readout's data, as an attribute. Escaped like any string that reaches markup."""
+    return _html.escape(json.dumps(obj, separators=(",", ":")), quote=True)
+
+
+def _stamp(raw) -> tuple[str, str] | None:
+    """ERCOT's lastUpdated stamp as (ISO 8601 instant, ISO date), or None if it will not parse.
+
+    ERCOT writes it as `2026-12-04 04:07:01-0600`. A browser parses the ISO form and not that
+    one, and a stamp that does not parse is left off the page rather than guessed at.
+    """
+    if not raw:
+        return None
+    for fmt in ("%Y-%m-%d %H:%M:%S%z", "%Y-%m-%dT%H:%M:%S%z"):
+        try:
+            t = _dt.datetime.strptime(str(raw).strip(), fmt)
+        except ValueError:
+            continue
+        return t.isoformat(), t.date().isoformat()
+    return None
+
+
+def _next_reading(L: dict) -> str:
+    """The date the next settled day is due, which the live strip prints and the gate
+    authorises. One function so the two can never compute it differently."""
+    return (_dt.date.fromisoformat(L["date"]) + _dt.timedelta(days=2)).isoformat()
+
+
+def _stale_after(L: dict) -> str:
+    """The instant after which the reading on this page is overdue: the end of the day the
+    next one is due, in Texas time. Past it, the page stops animating its live marks. The
+    page has no way to fetch a newer reading, so the honest thing a pulse can do is stop."""
+    nxt = _dt.date.fromisoformat(_next_reading(L))
+    try:
+        from zoneinfo import ZoneInfo                                # noqa: PLC0415
+        tz = ZoneInfo("America/Chicago")
+    except Exception:                                                # noqa: BLE001
+        tz = _dt.timezone(_dt.timedelta(hours=-6))
+    return _dt.datetime(nxt.year, nxt.month, nxt.day, 23, 59, 59, tzinfo=tz).isoformat()
+
+
+# THE RECORD STRIP'S WINDOW. A year of days is the longest span that still draws each day as a
+# distinct mark at phone width, and the strip names the first date it draws, so the window is
+# stated on the page rather than implied.
+STRIP_DAYS = 365
+# The same floor the trend uses, for the same reason: fewer days than this is a row of marks,
+# not a record a reader can see the shape of.
+STRIP_MIN_DAYS = 14
+
+
+def strip_frame(f: dict) -> dict | None:
+    """Everything the record strip draws and prints, computed once, for the renderer and the
+    numeral gate alike. None when the record is too short to earn the strip."""
+    series = f.get("series") or []
+    if len(series) < STRIP_MIN_DAYS:
+        return None
+    last = _dt.date.fromisoformat(series[-1]["date"])
+    first = max(_dt.date.fromisoformat(series[0]["date"]),
+                last - _dt.timedelta(days=STRIP_DAYS - 1))
+    by_date = {r["date"]: r for r in series}
+    days = [first + _dt.timedelta(days=k) for k in range((last - first).days + 1)]
+    held = [by_date.get(d.isoformat()) for d in days]
+    top = max(r["peak_mw"] for r in held if r)
+    # The same rounding rule as the day's chart: a ceiling a reader can hold, from zero.
+    ceil = (int(top / 20000) + 1) * 20000.0
+    return {"first": first.isoformat(), "last": last.isoformat(), "held": held,
+            "ceil": ceil, "ceil_gw": str(int(ceil / 1000)),
+            "missing": sum(1 for r in held if not r)}
+
+
+def record_strip(f: dict) -> str:
+    """EVERY SETTLED DAY HELD, AS ONE ROW OF MARKS, the newest lit at the right hand end.
+
+    The page published one day and held a hundred, and nothing on it showed the hundred. A
+    status page earns its sense of a living system from exactly this: a row of days, the latest
+    still warm, and a visible slot where a day is missing. So each settled day is one mark from
+    its trough to its peak, on a scale from ZERO, the same rule as the day's chart, because a
+    strip that started at the lowest trough would make an ordinary week look like a swing.
+
+    One hue for every day held, at one intensity. The newest is drawn brighter because it is
+    the newest, not because of its value. A day with no settled reading is an empty slot at
+    the baseline, placed by DATE rather than by count, so a missed day reads as missed instead
+    of the row quietly closing up around it.
+    """
+    fr = strip_frame(f)
+    if not fr:
+        return ""
+    held = fr["held"]
+    ndays = len(held)
+    w, pad_t, plot_h, pad_b = 720.0, 14.0, 84.0, 4.0
+    h = pad_t + plot_h + pad_b
+    slot = w / ndays
+    bw = round(max(min(slot * 0.62, 9.0), 1.0), 2)
+
+    # A TENTH OF A UNIT. The strip carries a mark per day for up to a year, so its bytes grow
+    # with the record, and a tenth of a unit is under a pixel at every width this renders at.
+    def x(k):
+        return round((k + 0.5) * slot, 1)
+
+    def y(v):
+        return round(pad_t + plot_h - (v / fr["ceil"]) * plot_h, 1)
+
+    base = y(0)
+    bars = "".join(f"M{x(k)},{y(r['peak_mw'])}V{y(r['min_mw'])}"
+                   for k, r in enumerate(held[:-1]) if r)
+    miss = "".join(f"M{x(k)},{base}V{round(base - 7, 2)}"
+                   for k, r in enumerate(held) if not r)
+    now = held[-1]
+    kx, py, ty = x(ndays - 1), y(now["peak_mw"]), y(now["min_mw"])
+    scrub = _scrub_attr({
+        "x0": x(0), "dx": round(slot, 4), "d0": fr["first"], "i0": ndays - 1,
+        "y": [y(r["peak_mw"]) if r else base for r in held],
+        # One string rather than a list of pairs. Every quote in an attribute ships as six
+        # bytes, and a pair of quoted figures per day was most of this strip's weight.
+        "v": "|".join(f'{gw(r["min_mw"])} {gw(r["peak_mw"])}' if r else "" for r in held)})
+    missnote = (" An empty slot at the baseline is a day with no settled reading."
+                if fr["missing"] else "")
+    return f"""<figure class="hstrip" data-scrub="{scrub}"
+     data-scrub-label="Every settled day held. Arrow keys step through the days.">
+<svg viewBox="0 0 {w:.0f} {h:.0f}" role="img"
+     aria-label="Every settled day held, each drawn from its trough to its peak on a scale from
+     zero, newest at the right.">
+  <line class="hg hc" x1="0" x2="{w:.0f}" y1="{pad_t}" y2="{pad_t}"/>
+  <line class="hg" x1="0" x2="{w:.0f}" y1="{base}" y2="{base}"/>
+  <g class="hdraw">
+  <path class="hb" stroke-width="{bw}" d="{bars}"/>
+  {f'<path class="hmiss" d="{miss}"/>' if miss else ''}
+  </g>
+  <g class="hnowg">
+  <line class="hnow" stroke-width="{bw}" x1="{kx}" x2="{kx}" y1="{py}" y2="{ty}"/>
+  <circle class="hhalo" cx="{kx}" cy="{py}" r="4"/>
+  <circle class="hdot" cx="{kx}" cy="{py}" r="3"/>
+  </g>
+  <line class="xh" x1="{x(0)}" x2="{x(0)}" y1="{pad_t}" y2="{base}"/>
+  <circle class="xd" cx="{x(0)}" cy="{base}" r="3.5"/>
+</svg>
+<div class="hsx" data-prose="data"><time datetime="{fr['first']}">{ordinal_date(fr['first'])}</time>
+<time datetime="{fr['last']}">{ordinal_date(fr['last'])}</time></div>
+<p class="scrubout" aria-live="off"></p>
+<figcaption>Each mark is one settled day, trough to peak, on a scale from zero to
+{fr['ceil_gw']} GW. The newest is lit.{missnote}</figcaption></figure>"""
+
+
 # ------------------------------------------------------------------ the instrument furniture
 def live_strip(f: dict, L: dict) -> str:
     """THE THING THAT SAYS THIS IS AN INSTRUMENT AND NOT AN ARTICLE.
@@ -506,11 +690,19 @@ def live_strip(f: dict, L: dict) -> str:
     The dot is decoration with a job. It carries no value and no verdict, it only says the
     collector ran, and it stops moving for anyone who asked their system not to animate.
     """
-    nxt = (_dt.date.fromisoformat(L["date"]) + _dt.timedelta(days=2)).isoformat()
-    return f"""<div class="livebar" data-prose="data">
+    nxt = _next_reading(L)
+    # HOW OLD THE READING IS, said honestly. The stamp is ERCOT's own, it ships in the page, and
+    # the reader's browser counts the hours since it. Nothing here claims an update the page
+    # does not get: the age grows until the next build replaces the reading, and once the next
+    # one is overdue the pulse stops rather than going on suggesting a feed that has gone quiet.
+    st = _stamp(L.get("ercot_stamp"))
+    stamp = (f'<span class="livesep" aria-hidden="true"></span>\n'
+             f'  <span>stamped by ERCOT <time class="liveage" datetime="{st[0]}" data-age>'
+             f'{ordinal_date(st[1])}</time></span>\n  ' if st else "")
+    return f"""<div class="livebar" data-prose="data" data-stale-after="{_stale_after(L)}">
   <span class="livedot" aria-hidden="true"></span>
   <span class="livenow"><strong>Settled</strong> {ordinal_date(L['date'])}</span>
-  <span class="livesep" aria-hidden="true"></span>
+  {stamp}<span class="livesep" aria-hidden="true"></span>
   <span><strong class="num">{n0(f['days_verified'])}</strong>
     {plural(f['days_verified'], 'day', 'days')} held</span>
   <span class="livesep" aria-hidden="true"></span>
@@ -585,6 +777,172 @@ def fuel_bar(L: dict) -> str:
 <p class="funit" data-prose="data">Share of generation, then megawatt hours.</p>"""
 
 
+# --------------------------------------------------------------------------- the live layer
+#
+# WHAT MAKES AN INSTRUMENT FEEL ALIVE, AND WHAT THIS PAGE IS ALLOWED TO BORROW OF IT.
+#
+# The status pages and operator consoles that read as live systems share a short list: a row of
+# recent intervals with the newest still warm, a freshness stamp that visibly ages, a cursor
+# that reads any point back to you, and drawings that arrive as if being written rather than
+# printed. Every one of those can be done honestly from data already on this page, so all of
+# them are here.
+#
+# THE TWO THAT ARE NOT, and why.
+#
+#   COUNT-UP NUMBERS. A figure that rolls from zero to 56.8 shows a reader fifty numbers this
+#   module never computed, on the one page whose promise is that every numeral was. The tiles
+#   arrive by fading in, and the figure is the figure from its first frame.
+#
+#   SPARKLINES IN THE TILES. A sparkline in a tile that size only shows anything when its axis
+#   is cut to the data's own range, and a cut axis is exactly what the load shape's docstring
+#   refuses: it turns an ordinary week into a swing. The record strip carries the series instead,
+#   from zero, at a width where zero still leaves the days legible.
+#
+# THE MOTION RULE IS THE STAGE'S RULE (see waterwatch_page). Every animation runs FROM a hidden
+# state TO the resting one, with `backwards` fill, keyed on the `.in` class the shell's observer
+# adds. Script off, observer dead or animation unsupported, and nothing is hidden. All of it,
+# the ambient pulses included, sits inside `prefers-reduced-motion: no-preference`, so a reader
+# who asked for stillness gets none of it rather than a faster version. The `scale` property is
+# used rather than `transform` wherever an element already carries a transform of its own.
+#
+# NO SEVERITY RAMP ANYWHERE IN IT. The capacity bar grows to its length at its one colour and
+# stops. Nothing changes hue or intensity with a value.
+LIVE_CSS = """
+.livebar{position:relative}
+.livebar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;opacity:0;
+  pointer-events:none;background:linear-gradient(90deg,transparent,
+  color-mix(in srgb,var(--accent) 70%,transparent),transparent) no-repeat;
+  background-size:20% 100%;background-position:-30% 0}
+.liveage{font-variant-numeric:tabular-nums}
+.daily.stale .livedot{animation:none;background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink-mute)}
+.hstrip{margin:0 0 1.4rem}
+.hstrip svg,.shape svg{touch-action:pan-y}
+.hstrip svg{width:100%;height:auto;display:block;overflow:visible;cursor:crosshair}
+.hstrip .hb{fill:none;stroke:var(--accent-deep);stroke-linecap:butt}
+.hstrip .hmiss{fill:none;stroke:var(--rule-strong);stroke-width:1;vector-effect:non-scaling-stroke}
+.hstrip .hg{stroke:var(--rule);stroke-width:1;vector-effect:non-scaling-stroke}
+.hstrip .hg.hc{stroke-dasharray:2 4}
+.hstrip .hnow{stroke:var(--accent);stroke-linecap:butt}
+.hstrip .hdot{fill:var(--accent);stroke:var(--bg);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.hstrip .hhalo{fill:none;stroke:var(--accent);stroke-width:1.5;vector-effect:non-scaling-stroke;
+  opacity:0;transform-box:fill-box;transform-origin:center}
+.hsx{display:flex;justify-content:space-between;gap:1rem;margin:.45rem 0 0;font-family:var(--mono);
+  font-size:var(--s-2);letter-spacing:.06em;color:var(--ink-mute);font-variant-numeric:tabular-nums}
+.loadshape{cursor:crosshair}
+.loadshape .sweep{stroke:var(--ink-bright);stroke-width:1;vector-effect:non-scaling-stroke;opacity:0}
+[data-scrub]{border-radius:var(--radius)}
+[data-scrub]:focus{outline:none}
+[data-scrub]:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+[data-scrub] .xh{stroke:var(--ink-bright);stroke-width:1;stroke-dasharray:2 3;
+  vector-effect:non-scaling-stroke;opacity:0;pointer-events:none}
+[data-scrub] .xd{fill:var(--ink-bright);stroke:var(--bg);stroke-width:1.5;
+  vector-effect:non-scaling-stroke;opacity:0;pointer-events:none}
+[data-scrub].scrubbing .xh{opacity:.6}
+[data-scrub].scrubbing .xd{opacity:1}
+.scrubout{margin:.5rem 0 0;font-family:var(--mono);font-size:var(--s-1);line-height:1.5;
+  color:var(--ink-mute);font-variant-numeric:tabular-nums;max-width:none}
+html.js .scrubout{min-height:3em}
+@media (min-width:48rem){html.js .scrubout{min-height:1.5em}}
+.scrubout:empty{margin:0}
+[data-scrub].scrubbing .scrubout{color:var(--ink-bright)}
+.scrubout:not(:empty)::before{content:"";display:inline-block;width:.42rem;height:.42rem;
+  border-radius:50%;background:var(--accent);margin-right:.6rem;vertical-align:.08em;opacity:.45}
+[data-scrub].scrubbing .scrubout::before{opacity:1}
+.bar .fill,.fseg{transform-origin:0 50%}
+@media (prefers-reduced-motion:no-preference){
+  .daily.in .loadshape .trace,.daily.in .loadshape .rtrace,.daily.in .hstrip .hdraw{
+    animation:gwwipe 1.6s cubic-bezier(.45,.05,.2,1) .15s backwards}
+  .daily.in .hstrip .hdraw{animation-duration:1.15s}
+  .daily.in .loadshape .rtrace{animation-delay:.4s}
+  .daily.in .loadshape .sweep{animation:gwsweep 1.6s cubic-bezier(.45,.05,.2,1) .15s backwards}
+  .daily.in .loadshape .mk,.daily.in .loadshape .mklab{animation:gwfade .5s ease-out 1.45s backwards}
+  .daily.in .hstrip .hnowg{animation:gwfade .45s ease-out 1.1s backwards}
+  .daily.in .hstrip .hhalo{animation:gwhalo 2.6s ease-out 1.6s 6}
+  .daily.in .livebar::after{animation:gwscan 7s linear 1s 3}
+  .daily.stale .hhalo,.daily.stale .livebar::after{animation:none}
+  .daily.in .stile{animation:gwrise .6s cubic-bezier(.2,.7,.2,1) .2s backwards}
+  .daily.in .stile:nth-child(2){animation-delay:.28s}
+  .daily.in .stile:nth-child(3){animation-delay:.36s}
+  .daily.in .stile:nth-child(4){animation-delay:.44s}
+  .daily.in .stile:nth-child(5){animation-delay:.52s}
+  .daily.in .stile:nth-child(6){animation-delay:.6s}
+  .daily.in .bar .fill{animation:gwgrow 1.1s cubic-bezier(.16,1,.3,1) .25s backwards}
+  .daily.in .fseg{animation:gwgrow .7s cubic-bezier(.16,1,.3,1) .3s backwards}
+  .daily.in .fseg:nth-child(2){animation-delay:.38s}
+  .daily.in .fseg:nth-child(3){animation-delay:.46s}
+  .daily.in .fseg:nth-child(4){animation-delay:.54s}
+  .daily.in .fseg:nth-child(5){animation-delay:.62s}
+  .daily.in .fseg:nth-child(n+6){animation-delay:.7s}
+}
+@keyframes gwwipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes gwsweep{0%{opacity:.75;transform:translateX(0)}88%{opacity:.75}
+  100%{opacity:0;transform:translateX(var(--sweep))}}
+@keyframes gwfade{from{opacity:0}}
+@keyframes gwhalo{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(3.4)}}
+@keyframes gwscan{0%{opacity:1;background-position:-30% 0}100%{opacity:1;background-position:130% 0}}
+@keyframes gwrise{from{opacity:0;transform:translateY(8px)}}
+@keyframes gwgrow{from{scale:0 1}}
+"""
+
+# THE SCRIPT IS PRESENTATION ONLY. It reads what the page already carries, a stamp in a
+# `datetime` and the readout strings in `data-scrub`, and it fetches nothing. It does three
+# things: ages the ERCOT stamp once a minute, stops the live marks once the next reading is
+# overdue, and moves a cursor across the two drawings by pointer or arrow key. Every figure it
+# prints was formatted by this module, except the stamp's age, which is counted from the stamp.
+# The one string it composes is the strip's date, from the strip's first date plus the day's
+# position, in the same house form `ordinal_date` writes.
+LIVE_JS = r"""(function(){
+var MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function ord(n){var t=n%100;return n+((t>10&&t<14)?'th':({1:'st',2:'nd',3:'rd'})[n%10]||'th');}
+function day(iso,k){var p=iso.split('-'),d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+k));
+  return MO[d.getUTCMonth()]+' '+ord(d.getUTCDate())+', '+d.getUTCFullYear();}
+function many(n,a,b){return n+' '+(n===1?a:b)+' ago';}
+var bar=document.querySelector('.livebar[data-stale-after]');
+if(bar){
+  var sec=bar.closest('section'),tm=bar.querySelector('time[data-age]'),
+      due=Date.parse(bar.getAttribute('data-stale-after'));
+  if(tm)tm.title=tm.textContent;
+  var tick=function(){
+    var now=Date.now();
+    if(sec&&!isNaN(due))sec.classList.toggle('stale',now>due);
+    if(!tm)return;
+    var at=Date.parse(tm.getAttribute('datetime'));if(isNaN(at))return;
+    var m=Math.max(0,Math.floor((now-at)/60000));
+    tm.textContent=m<1?'moments ago':m<60?many(m,'minute','minutes'):
+      m<2880?many(Math.floor(m/60),'hour','hours'):many(Math.floor(m/1440),'day','days');
+  };
+  tick();setInterval(tick,60000);
+}
+Array.prototype.forEach.call(document.querySelectorAll('[data-scrub]'),function(fig){
+  var P;try{P=JSON.parse(fig.getAttribute('data-scrub'));}catch(e){return;}
+  var svg=fig.querySelector('svg'),out=fig.querySelector('.scrubout'),
+      xh=svg&&svg.querySelector('.xh'),xd=svg&&svg.querySelector('.xd');
+  if(!svg||!out||!xh||!xd||!P.y||!P.y.length)return;
+  var n=P.y.length,W=svg.viewBox.baseVal.width,cur=-1;
+  var V=P.t?null:String(P.v||'').split('|');
+  function text(i){if(P.t)return P.t[i];var v=V[i]?V[i].split(' '):null;
+    return day(P.d0,i)+(v?', trough '+v[0]+' GW, peak '+v[1]+' GW':', no settled reading');}
+  function show(i,spoken){i=Math.max(0,Math.min(n-1,i));if(i===cur&&!spoken)return;cur=i;
+    var x=P.x0+i*P.dx;xh.setAttribute('x1',x);xh.setAttribute('x2',x);xd.setAttribute('cx',x);
+    if(P.y[i]==null){xd.style.visibility='hidden';}else{xd.style.visibility='';xd.setAttribute('cy',P.y[i]);}
+    fig.classList.add('scrubbing');out.setAttribute('aria-live',spoken?'polite':'off');out.textContent=text(i);}
+  function rest(){fig.classList.remove('scrubbing');cur=-1;out.setAttribute('aria-live','off');out.textContent=text(P.i0);}
+  function at(e){var r=svg.getBoundingClientRect();return Math.round(((e.clientX-r.left)/r.width*W-P.x0)/P.dx);}
+  svg.addEventListener('pointermove',function(e){show(at(e),false);});
+  svg.addEventListener('pointerdown',function(e){show(at(e),false);});
+  svg.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&document.activeElement!==fig)rest();});
+  fig.tabIndex=0;fig.setAttribute('role','group');
+  fig.setAttribute('aria-label',fig.getAttribute('data-scrub-label')||'');
+  fig.addEventListener('keydown',function(e){var i=cur<0?P.i0:cur,k=e.key;
+    if(k==='ArrowLeft')i--;else if(k==='ArrowRight')i++;else if(k==='Home')i=0;else if(k==='End')i=n-1;else return;
+    e.preventDefault();show(i,true);});
+  fig.addEventListener('focus',function(){show(cur<0?P.i0:cur,false);});
+  fig.addEventListener('blur',rest);
+  rest();
+});
+})();"""
+
+
 # --------------------------------------------------------------------------- the page body
 def body(records: list[dict], today: str, queue_data: dict | None = None) -> str:
     f = figures(records, queue_data)
@@ -634,6 +992,7 @@ def body(records: list[dict], today: str, queue_data: dict | None = None) -> str
         queue_data if queue_data is not None else queue_panel.load())
 
     return f"""
+<style>{LIVE_CSS}</style>
 <h1>Texas Grid Watch</h1>
 <div class="prose">
   <p class="lede">What large load has asked the Texas grid for, and what it is actually
@@ -647,6 +1006,7 @@ def body(records: list[dict], today: str, queue_data: dict | None = None) -> str
 <section class="daily" data-reveal>
   <h2>Yesterday on the grid</h2>
   {live_strip(f, L)}
+  {record_strip(f)}
   {load_shape_svg(L)}
   {stat_strip(L, lfpct, err_dir)}
 
@@ -657,7 +1017,7 @@ def body(records: list[dict], today: str, queue_data: dict | None = None) -> str
   {fuel_bar(L)}
 
 </section>
-
+<script>{LIVE_JS}</script>
 """
 
 
@@ -688,8 +1048,10 @@ def authorised(f: dict) -> set[str]:
         # The next reading's date is computed the same way live_strip computes it, from the
         # newest settled day. A figure the page prints has to be authorised where it is
         # derived, and this one is derived twice or it is not authorised at all.
-        add(ordinal_date((_dt.date.fromisoformat(L["date"])
-                          + _dt.timedelta(days=2)).isoformat()))
+        add(ordinal_date(_next_reading(L)))
+        st = _stamp(L.get("ercot_stamp"))
+        if st:
+            add(ordinal_date(st[1]))
         add(ordinal_date(L["date"]), gw(L["peak_mw"]), gw(L["min_mw"]), gw(L["mean_mw"]),
             gw(L["forecast_peak_mw"]), n0(L["energy_mwh"]), n0(L["peak_forecast_error_mw"]),
             hour(L["peak_hour_ending"]), hour(L["min_hour_ending"]),
@@ -707,6 +1069,10 @@ def authorised(f: dict) -> set[str]:
                 add(n0(v))
                 if served and v > 0:
                     add(share(v / served * 100.0))
+    # The record strip prints its two end dates and its ceiling, all from strip_frame().
+    fr = strip_frame(f)
+    if fr:
+        add(ordinal_date(fr["first"]), ordinal_date(fr["last"]), fr["ceil_gw"])
     # THE QUEUE PANEL AUTHORISES ITS OWN FIGURES, and the union is taken HERE rather than in
     # lint(), because site_build reads this function directly through `_watch_numerals` to
     # build the page's scoped set. A union that lived only in lint() would pass the page's own
@@ -764,6 +1130,7 @@ def self_test() -> int:
                 "capacity_at_peak_mw": cap, "reserve_at_peak_mw": cap - peak,
                 "forecast_peak_mw": peak + fcerr, "peak_forecast_error_mw": fcerr,
                 "generation_load_gap_pct": 0.1,
+                "ercot_stamp": f"{(_dt.date.fromisoformat(date) + _dt.timedelta(days=1)).isoformat()} 04:07:01-0600",
                 "fuel_energy_mwh": {"Natural Gas": 700000.0, "Wind": 380000.0,
                                     "Solar": 290000.0, "Power Storage": -15000.0}}
 
@@ -849,6 +1216,52 @@ def self_test() -> int:
             problems = problems + [rate]
         check(f"the copy at {label} keeps the house rules", not problems,
               "; ".join(problems)[:150])
+
+    # ---- the live layer --------------------------------------------------------
+    check("one day earns no record strip, which needs a record to draw",
+          'class="hstrip"' not in b and strip_frame(f) is None)
+    check("a long record earns the record strip", 'class="hstrip"' in bm)
+    holed = [r for r in many if r["date"] != "2026-07-15"]
+    bh = body(holed, "2026-08-11", NO_QUEUE)
+    fh = figures(holed, NO_QUEUE)
+    fr = strip_frame(fh)
+    check("a missing day keeps its slot in the strip, placed by date",
+          fr is not None and len(fr["held"]) == 28 and fr["held"][14] is None
+          and 'class="hmiss"' in bh and "no settled reading" in bh)
+    check("...and the holed record still passes the numeral gate", not lint(bh, fh),
+          str(lint(bh, fh)[:6]))
+    rendered = body(holed, holed[-1]["date"], NO_QUEUE)
+    probs = _hs.caption_check.check(_hs.our_prose(rendered))
+    check("...and its copy keeps the house rules", not probs, "; ".join(probs)[:150])
+    check("the strip scale starts at zero, the same rule as the day's chart",
+          fr["ceil"] > max(r["peak_mw"] for r in fr["held"] if r) and fr["ceil"] % 20000 == 0)
+
+    m = re.search(r'<figure class="shape" data-scrub="([^"]*)"', b)
+    sc = json.loads(_html.unescape(m.group(1))) if m else {}
+    check("the hour readout ships one computed string per hour",
+          len(sc.get("t") or []) == 24 and len(sc.get("y") or []) == 24, str(len(sc.get("t") or [])))
+    check("...each in house style, with no colon, semicolon or dash for punctuation",
+          all(not re.search(r"[:;\u2013\u2014]| - ", t) for t in sc.get("t") or []),
+          str((sc.get("t") or [""])[0]))
+    check("...and the readout opens on the peak hour",
+          sc.get("i0") == 16 and "measured 83.1 GW" in (sc.get("t") or [""] * 17)[16],
+          str(sc.get("i0")))
+    check("the ERCOT stamp ships as an ISO instant the browser can age",
+          'datetime="2026-08-11T04:07:01-06:00" data-age>August 11th, 2026<' in b)
+    check("...and a stamp that will not parse is left off rather than guessed",
+          _stamp("yesterday-ish") is None and _stamp(None) is None)
+    check("the live marks go quiet at the end of the day the next reading is due",
+          _stale_after(one[0]).startswith("2026-08-12T23:59:59"), _stale_after(one[0]))
+    css_still, css_moving = LIVE_CSS.split("@media (prefers-reduced-motion:no-preference){", 1)
+    check("every animation sits behind prefers-reduced-motion, and none loops forever",
+          not re.search(r"animation:(?!none)|transition", css_still)
+          and "animation:" in css_moving and "infinite" not in css_moving, str(re.findall(r"animation:(?!none)[^;}]*|transition[^;}]*", css_still)))
+    check("no live mark claims a real time feed",
+          not re.search(r"\b(real[ -]?time|streaming|live feed|updated every)\b", b, re.I))
+    check("the live script fetches nothing",
+          not re.search(r"fetch\(|XMLHttpRequest|https?://", LIVE_JS))
+    check("the capacity bar still carries one colour with no ramp in the live layer",
+          not re.search(r"\.fill[^{]*\{[^}]*(background|filter|opacity)", LIVE_CSS))
 
     dup = [rec("2026-08-10", 1.0, 1.0, verified=False), rec("2026-08-10", 83118.16, 58093.11)]
     import tempfile
