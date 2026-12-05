@@ -2809,3 +2809,12 @@ and was read through `fetch_doc.py`.
 - **businesswire.com refused this project's reader with 403.** Not routed around.
 - **The Texas Register issue index on sos.texas.gov gave no answer** within the fetch timeout. The record's citations were not changed.
 - **ERCOT's LLWG meeting materials (ercot.com/files/docs/2026/11/18/) fetched cleanly** as a PDF through `fetch_doc.py`, and the NOGRR 289 key document page carried its status block as plain text.
+
+## 2026-12-05 (carousel no. 95)
+
+- **tceq.texas.gov now serves a temporary homepage after a cyber incident**, saying the agency is working with the Texas Cyber Command and DIR and that some systems are unavailable. This is the third run without TCEQ pages. tx-2026-0057, 0058, 0063 and 0064 got a dated unconfirmed line and no stamp.
+- **jacksboronewspapers.com still answers 404** on the cited article path (tx-2026-0269 was stamped from CyrusOne's own page).
+- **businesswire.com and manufacturingdive.com answered 403**, and so did the TexAmericas Center documents behind tx-2026-0314. Not routed around.
+- **Conroe's ordinance PDF redirects to a revize host whose robots.txt refuses this project.** `fetch_doc.py` declined it and the item was admitted on the city's own announcement only, with no ordinance text quoted.
+- **PUCT's interchange PDFs answered `fetch_doc.py`** for Project 59999's request for comments, after a direct shell fetch was refused by the session's own command classifier. Use `fetch_doc.py` first for PUCT documents.
+- **TDLR's TABS project search returned the Firefly Hive cleanroom record in Williamson County** as plain text. It names a different site description from Firefly's Cedar Park release, so the two were not joined.

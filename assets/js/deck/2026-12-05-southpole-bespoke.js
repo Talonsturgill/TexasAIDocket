@@ -261,7 +261,11 @@
   };
   N.develop = function (shot, glCanvas) {
     if (!shot || !shot.ok) throw new Error("the GPU frame came back black: " + JSON.stringify(shot));
-    var cx = document.getElementById("art").getContext("2d"); cx.scale(2, 2); cx.drawImage(glCanvas, 0, 0, N.W, N.H); return cx;
+    var cx = document.getElementById("art").getContext("2d"); cx.scale(2, 2); cx.drawImage(glCanvas, 0, 0, N.W, N.H);
+    /* THE FURNITURE SEAT, the same on every frame: a darken-only seat in the tone's own deep hue behind the kicker, counter, site line,
+     * and claim ids, so the mono furniture clears the rubric's 4.5 contrast floor on whatever world a frame stands in. Never a plate. */
+    [".kick", ".count", ".tx-site", ".src"].forEach(function (s) { if (document.querySelector(s)) N.seat(cx, { sel: s, a: 0.52, fade: 90 }); });   /* one seat per element: a seat spans the union of its selection */
+    return cx;
   };
   N.pin = function (THREE, R, id, p, dx, dy) {
     var q = N.project(THREE, R, p), el = document.getElementById(id); if (!el) return q;
