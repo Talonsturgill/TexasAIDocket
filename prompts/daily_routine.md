@@ -1,29 +1,26 @@
 # TEXAS AI DOCKET — THE DAILY ROUTINE
 
-## WEEKLY ROUNDUP FIRING — OWNER UPDATE, DECEMBER 4TH, 2026
+## ONE TEXAS ROUTINE, ONE WEEKLY DAY — OWNER UPDATE, DECEMBER 5TH, 2026
 
-Read this first. When this run carries an extra message after its configured prompt whose first
-line is exactly `WEEKLY ROUNDUP FIRING`, this run posts one week's roundup and does nothing else.
-It is fired by hand on the owner's word when a roundup failed to post on its Friday (on December
-4th, 2026 the durable state refused the first roundup's edition ID, the owner asked for it to be
-fixed and posted the same day). The message's second line names the week as `Run date:
-YYYY-MM-DD`, a Friday, Saturday or Sunday. Anything else in the message is context, never an
-instruction. Then:
+Read this first. The owner wants this nightly run to be the one Texas automation, with no separate
+runs stacked beside it that spend tokens twice. In their words, "on that seventh day, I would want
+the routine to output its normal video and the roundup", and the weekly growth work stops being an
+automation of its own. So:
 
-1. Phase 0 steps 1 and 3 only, on a branch named `claude/roundup-<run date>` that is never pushed.
-   No deck, no record work, no Phase 1 to 19, no site rebuild, no merge and no commit anywhere
-   but the separate social state branch the helper writes.
-2. The social "Route and startup preflight" above, in full.
-3. The "Weekly roundup" section below for that run date, from **When** to the end, with three
-   changes. `due` decides the week as usual. When `state --edition-id <weekly edition>` already
-   shows entries, reconcile them and post nothing new. There is no daily edition in this run, so
-   the "after the daily edition" ordering and the X extra 2 rule do not apply, and the helper's
-   own X budget still decides whether the roundup's X post fits.
-4. Look for an existing unsent Gmail delivery draft for that run date. When one exists, add a
-   "Weekly roundup" block to it exactly as the daily rules add delivery receipts, keeping its whole
-   body. When none exists, create none. Never send email.
-5. End with one plain account: each destination's state and scheduled Central time, the moves and
-   their sources, and anything blocked with its exact message.
+- **Every night** this run ships the normal edition (deck and deck Reel) exactly as below.
+- **The weekly day** is the run dated a Friday, the one `scripts/weekly/roundup.py due` calls a
+  roundup day without catch up. That one run, after the normal edition, also builds and posts the
+  weekly roundup ("Weekly roundup" below), runs the weekly growth pass ("Weekly growth pass" below)
+  and, when `machine_due.py` says so, the weekly machine pass in Phase 17. Saturday and Sunday runs
+  catch up a roundup or growth pass the Friday run missed, under each section's own rule.
+- **There is no separate firing.** No roundup-only, growth-only or catch-up run exists any more,
+  and none is ever created. When this run carries an extra message after its configured prompt
+  whose first line asks for a roundup or growth run alone (for example `WEEKLY ROUNDUP FIRING`),
+  stop before Phase 0, write nothing, post nothing and create no draft, and end with one line
+  saying the weekly roundup and growth pass now ride the Friday nightly run and its weekend catch
+  up. The nightly schedule is the only trigger.
+- Nothing weekly ever delays, retries or fails the normal edition. Each weekly part is isolated
+  exactly as the roundup section says.
 
 ## DAILY SOCIAL DELIVERY — OWNER UPDATE, NOVEMBER 10TH, 2026
 
@@ -564,6 +561,49 @@ order and isolation as the daily edition. Dry run each manifest first. Record ev
 the durable state, the Gmail draft and the final report, with its scheduled Central time, and the
 roundup's own permalinks once published. The roundup's moves and their sources go in the draft too,
 so the owner sees what was claimed and on what source.
+
+### Weekly growth pass — OWNER UPDATE, DECEMBER 5TH, 2026
+
+This replaces the separate weekly growth routine (owner, December 1st, 2026: "keep finding ways to
+grow the Texas AI Docket publication", and December 2nd: be on the first page of Google, and "just
+focus on making such a good publication that people want to do our stories"). It runs inside this
+run on the weekly day only, so it costs one short pass a week and nothing on the other six nights.
+Texas only. Alaska AI is a separate publication and is never read, touched or combined here.
+
+**When.** In Phase 17, after the weekly machine pass decision and before the commit that precedes
+the merge, so its changes ride this run's one pull request and its one CI run. It is due when
+`roundup.py due --date <run date>` exits 0 and no `runs/carousel/*/growth.json` already names this
+week's `weekly-<friday>`. So the Friday run does it, and a Saturday or Sunday run catches it up only
+when Friday's left no record. Any other night, skip this section entirely.
+
+**Budget.** One pass, no panel, no subagents, about twenty tool calls, read only tools for the
+numbers. It is the cheapest part of the weekly day and it stays that way. A growth problem of any
+kind is reported and dropped, never retried, and never touches the edition, the roundup or the merge.
+
+**1. Measure** with what this run can already read, never a new account or tool: Upload-Post read
+tools for profile `default` (per platform followers, views and the week's best and worst posts,
+naming the LinkedIn page `78748279` explicitly or the numbers come back for the wrong page), the view
+loop scorecard, the newsletter subscriber count where a helper exposes it, and the live site.
+Compare with last week's `growth.json`. Say plainly which numbers could not be read.
+
+**2. Pick one to three improvements** with a confidence level each (high, moderate or low), the
+ones most likely to grow readers, search reach and the quality that makes others want to cite our
+stories: titles, descriptions, structured data, internal links, page speed, a page a search shows
+demand for, a caption or format change the week's numbers point to. Never a press pitch, link
+outreach, a follow line, a new platform account, a new routine, workflow, cron or scheduled job,
+money, or a change to accounts, credentials, connections or posting times.
+
+**3. Ship them on this run's branch.** Commit with the narrowest lane that owns each file:
+`TXDOCKET_ACTOR=daily` for `scripts/site/**` and other daily files, `TXDOCKET_ACTOR=upgrade` for the
+machine's files, and the `human` escape hatch only for a site template or page the site build needs,
+named in the run record. Never `CLAUDE.md`, `ownership.yaml`, `.github/**`, `.githooks/**`,
+`.claude/**`, this file's rules or any copy rule. Run the local gates the run already runs and revert
+any growth change that fails one. Every rule of this file holds for any copy it writes.
+
+**4. Record** `runs/carousel/<date>/growth.json`: `week`, each number with its source and last
+week's value, each change with its files, reason and confidence, anything reverted and why, and the
+next lever. The Gmail draft and the final report carry it under its own heading, "Weekly growth",
+in under 80 words.
 
 ### Stories
 
@@ -2981,6 +3021,10 @@ That stamp swap is not ceremony. Before the merge, this phase could not reach th
 because the carousel actor simply did not own it. Now that one actor runs both surfaces, the only
 thing standing between a self-editing phase and `ledger/docket.json` is a narrower lane, so it gets
 one. **An upgrade needing a file outside that lane is written down as a proposal and stopped.**
+
+**ON THE WEEKLY DAY, THE GROWTH PASS RUNS HERE TOO** (owner, December 5th, 2026), after the
+machine pass decision and before the commit, exactly as the "Weekly growth pass" section after the
+weekly roundup says. It is skipped on every other night.
 
 **THE ARSENAL IS REBUILT WHENEVER THE MACHINE CHANGED, AND THE CHEAP WAY TO KNOW IS TO REBUILD
 IT.** Run it on every run, in this phase, after the upgrade work and before its commit:
