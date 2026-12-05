@@ -2,6 +2,25 @@
   "media_base": "https://raw.githubusercontent.com/Talonsturgill/TexasAIDispatch/main",
   "videos": [
     {
+      "id": "2026-12-04-the-car-felt-the-pothole",
+      "date": "2026-12-04",
+      "title": "The car felt the pothole",
+      "caption": "Austin robotaxis log the dip when a wheel drops into a pothole and send the spot to city crews for free. By late June the cars had flagged several dozen, beside more than 1,800 potholes residents reported in 2025.",
+      "video": "/runs/2026-12-04/dispatch.mp4",
+      "poster": "/runs/2026-12-04/poster.png",
+      "video_mobile": "/runs/2026-12-04/dispatch-720.mp4",
+      "poster_thumb": "/runs/2026-12-04/poster-540.jpg",
+      "county": "Travis",
+      "beat": "the-road",
+      "entities": [
+        "Waymo",
+        "Waze",
+        "Austin Transportation and Public Works",
+        "Austin",
+        "Travis County"
+      ]
+    },
+    {
       "id": "2026-12-02-the-figure-called-image",
       "date": "2026-12-02",
       "title": "The figure called image",
