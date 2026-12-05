@@ -1,7 +1,7 @@
 {
  "_spec": {
   "version": 2,
-  "generated": "2026-12-04",
+  "generated": "2026-12-05",
   "gates": [
    "banned words",
    "claims",
@@ -19,7 +19,7 @@
   {
    "id": "tx-2026-0001",
    "title": "PUCT Project 58000, rulemaking to update ERCOT transmission cost recovery, comment deadline reached",
-   "summary": "The Public Utility Commission of Texas is amending its wholesale and investor owned utility retail transmission cost recovery rules for the ERCOT region. The commission published a proposal for publication amending Section 25.192 and Section 25.193 and adding a new Section 25.252, and set a comment deadline of August 11th, 2026. Utilities and data center developers filed comments on the deadline date. So did consumer advocates and ERCOT itself. Oncor filed an analysis of the residential rate impacts on November 19th, and commission staff filed a memo with proposed redline rule language on November 24th. The Office of Public Utility Counsel answered both with supplemental comments on December 1st. The project index now stands at 73 filings. The commission next considers the proposal at an open meeting before adopting a final rule.",
+   "summary": "The Public Utility Commission of Texas is amending its wholesale and investor owned utility retail transmission cost recovery rules for the ERCOT region. The commission published a proposal for publication amending Section 25.192 and Section 25.193 and adding a new Section 25.252, and set a comment deadline of August 11th, 2026. Utilities and data center developers filed comments on the deadline date. So did consumer advocates and ERCOT itself. Oncor filed an analysis of the residential rate impacts on November 19th, and commission staff filed a memo with proposed redline rule language on November 24th. The Office of Public Utility Counsel answered both with supplemental comments on December 1st. The project index now stands at 74 filings. The commission next considers the proposal at an open meeting before adopting a final rule.",
    "topic": "power-and-the-grid",
    "decider": {
     "name": "Public Utility Commission of Texas",
@@ -68,7 +68,7 @@
     {
      "id": "tx-2026-0001-c2",
      "text": "The filing index records the number of filings in the project.",
-     "verbatim_quote": "73 filing(s).",
+     "verbatim_quote": "74 filing(s).",
      "source_url": "https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=58000&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending",
      "source_title": "PUCT Interchange, Filings for 58000",
      "source_type": "primary_official",
@@ -165,7 +165,7 @@
      "source_type": "primary_official"
     }
    ],
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "confidence": "high",
    "notes_for_editor": "This is the rulemaking most directly downstream of SB 6 (89R). The docket record itself does not recite SB 6 in the case style, so the SB 6 linkage is asserted separately in the SB 6 item and should not be presented here as something the PUCT record states. The underlying proposal PDF is at https://interchange.puc.texas.gov/Documents/58000_9_1664204.PDF and was NOT parsed: no PDF text extractor was available in this environment. A follow up should read it and pull the four coincident peak allocation language directly. Party names are reproduced exactly as the Interchange spells them, including its truncation of long filing descriptions. Geography is statewide on the reading tx-2026-0024 established, that a statewide body acted under the Texas Administrative Code and the comment door is open to any Texan. `on_ercot` carries that the rule governs the ERCOT market. A review bot read the generated answer as telling non-ERCOT Texans the rule covers them, and it was right about the SENTENCE: it said 'It applies statewide.' flat. The flag was not the defect and could not be the fix, because gate_schema refuses an item that names no county and is not statewide, so there is no third value. schema.py now answers the applicability question with the ERCOT region when on_ercot is set.",
    "history": [
@@ -346,6 +346,11 @@
     {
      "date": "2026-12-02",
      "note": "The Office of Public Utility Counsel filed supplemental comments on December 1st answering the staff redline memo and the other parties' analyses. The rule is still before the commission with no final order posted."
+    },
+    {
+     "date": "2026-12-05",
+     "note": "A Texas Energy Buyers Alliance reply filed December 2nd is now the latest entry in Project 58000, and the rulemaking is still open with no adopted rule shown in its filings.",
+     "checked": true
     }
    ]
   },
@@ -575,7 +580,7 @@
      "fetched": "2026-09-07"
     }
    ],
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "confidence": "high",
    "notes_for_editor": "The proposed rule text is at https://interchange.puc.texas.gov/Documents/58482_30_1669532.PDF. A follow up should watch for the commission setting a reply comment deadline or moving the proposal to adoption, since the next dated event is the thing a reader would act on. Geography is statewide on the reading tx-2026-0024 established, that a statewide body acted under the Texas Administrative Code and the comment door is open to any Texan. `on_ercot` carries that the rule governs the ERCOT market. A review bot read the generated answer as telling non-ERCOT Texans the rule covers them, and it was right about the SENTENCE: it said 'It applies statewide.' flat. The flag was not the defect and could not be the fix, because gate_schema refuses an item that names no county and is not statewide, so there is no third value. schema.py now answers the applicability question with the ERCOT region when on_ercot is set.",
    "history": [
@@ -766,6 +771,11 @@
     {
      "date": "2026-12-02",
      "note": "The large load demand management rulemaking is still before the commission, its comment window shut and no final rule posted.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still open, with no dated movement.",
      "checked": true
     }
    ]
@@ -1812,7 +1822,7 @@
      "fetched": "2026-08-16"
     }
    ],
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "confidence": "high",
    "notes_for_editor": "Found by reading the code, not reported anywhere we saw, and it is the strongest original finding in this seed set. The conflict is real and is visible in the state's own published text. One caution for the write up: duplicate subchapter designations are a routine artefact of a busy session and are usually cleaned up in the next non substantive revision bill, so the honest framing is that the code currently carries a conflict, not that anyone did something wrong. Worth checking whether the 89th Legislature's later called sessions already fixed it.",
    "history": [
@@ -1991,6 +2001,11 @@
     {
      "date": "2026-12-02",
      "note": "Chapter 2054 still carries the three conflicting subchapters on AI. No cleanup bill has reached the code yet.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still open, with no dated movement.",
      "checked": true
     }
    ]
@@ -3025,7 +3040,7 @@
      "fetched": "2026-09-11"
     }
    ],
-   "last_verified": "2026-12-01",
+   "last_verified": "2026-12-05",
    "confidence": "high",
    "notes_for_editor": "This was the ONLY document with artificial intelligence in its title that had an open comment period on the query date. Worth stating plainly in any roundup: the federal AI comment docket is thin right now, and that is itself informative. Texas relevance is national, not specific.",
    "history": [
@@ -3195,6 +3210,11 @@
     {
      "date": "2026-12-01",
      "note": "The Federal Register notice on the proposed AI questions for the time use survey still reads as cited. Its record still shows the comment window as closed, with no final notice published since.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "The Federal Register's own record of the information collection still reads as quoted. Its web page is closed to rereading.",
      "checked": true
     }
    ]
@@ -3422,7 +3442,7 @@
      "fetched": "2026-11-25"
     }
    ],
-   "last_verified": "2026-12-04",
+   "last_verified": "2026-12-05",
    "confidence": "high",
    "notes_for_editor": "This is an infrastructure item rather than a decision, and the docket may prefer to use the feed as a collector and not publish it as an item. Keeping it has one strong argument: it tells a reader where the calendar actually lives, which is the single most useful thing this docket can hand someone who wants to participate. Its dates are the spine of the recurring collector.",
    "history": [
@@ -3710,6 +3730,11 @@
      "date": "2026-12-04",
      "note": "Checked and unchanged. Still open, with no dated movement.",
      "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still open, with no dated movement.",
+     "checked": true
     }
    ]
   },
@@ -3762,7 +3787,7 @@
      "fetched": "2026-08-16"
     }
    ],
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "confidence": "high",
    "notes_for_editor": "Statutory duty verified from the code. Whether DIR has published the form, and whether any agency is posting the notice, was NOT checked. This is the most checkable AI transparency duty in Texas law: a reader can look for the notice on any state agency site that uses a chatbot. That makes it a good candidate for a recurring audit rather than a one time item.",
    "history": [
@@ -3942,6 +3967,11 @@
      "date": "2026-12-02",
      "note": "The posting duty for agencies and local governments still reads in the statute as cited, with no rule or form published to carry it out.",
      "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
+     "checked": true
     }
    ]
   },
@@ -4023,7 +4053,7 @@
     }
    ],
    "id": "tx-2026-0026",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-08-19",
@@ -4200,6 +4230,11 @@
     {
      "date": "2026-12-02",
      "note": "Temple's proposed code amendment still stands as the commission took it up. The comment window closed on August 17th.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "The comment window closed on August 17th.",
      "checked": true
     }
    ]
@@ -5568,7 +5603,7 @@
     }
    ],
    "id": "tx-2026-0032",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-08-18",
@@ -5737,6 +5772,11 @@
     {
      "date": "2026-12-02",
      "note": "The Killeen agenda and the account of the commission's vote both read as cited. The television station's report stays closed to rereading by its own robots file.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "The Killeen agenda and the published account of the planning vote still read as quoted. The local television report is closed to rereading.",
      "checked": true
     }
    ],
@@ -11023,7 +11063,7 @@
     }
    ],
    "id": "tx-2026-0053",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-08-18",
@@ -11200,6 +11240,11 @@
     {
      "date": "2026-12-02",
      "note": "Houston ISD's AI board policy still reads as carried to its second reading, with no later revision posted.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -12159,6 +12204,10 @@
     {
      "date": "2026-12-04",
      "note": "The commission's hearing page still would not load, so whether the canceled Carson County meeting has a new date is unconfirmed."
+    },
+    {
+     "date": "2026-12-05",
+     "note": "The commission's website is down after a cyber incident, so whether the canceled Carson County meeting on Fermi's permits has a new date is unconfirmed."
     }
    ]
   },
@@ -12400,6 +12449,10 @@
     {
      "date": "2026-12-04",
      "note": "The commission's hearing page still would not load, so whether the canceled San Antonio hearing has a new date is unconfirmed."
+    },
+    {
+     "date": "2026-12-05",
+     "note": "The commission's website is down after a cyber incident, so the state of this hearing notice is unconfirmed until its pages return."
     }
    ]
   },
@@ -13694,6 +13747,10 @@
     {
      "date": "2026-12-04",
      "note": "The commission's list of pending air permit applications would not load, so whether the four data center applications are still pending is unconfirmed."
+    },
+    {
+     "date": "2026-12-05",
+     "note": "The commission's website is down after a cyber incident, so the pending permit listing behind this decision is unconfirmed until it returns."
     }
    ]
   },
@@ -13975,6 +14032,10 @@
     {
      "date": "2026-12-04",
      "note": "The commission's notice still would not load, so the state of the comment window on the Crusoe permit stays unconfirmed."
+    },
+    {
+     "date": "2026-12-05",
+     "note": "The commission's website is down after a cyber incident, so the state of the Crusoe permit and its comment window is unconfirmed until the notice can be read again."
     }
    ]
   },
@@ -14870,7 +14931,7 @@
     }
    ],
    "id": "tx-2026-0068",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-08-19",
@@ -15052,6 +15113,11 @@
     {
      "date": "2026-12-02",
      "note": "The Reeves County district's abatement for the gas plant still stands where the record left it, with no recorded vote since.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -16765,7 +16831,7 @@
      "fetched": "2026-11-13"
     }
    ],
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "confidence": "high",
    "notes_for_editor": "The quoted charter text carries semicolons and the abbreviation AI as the commission wrote them. It is quoted material and exempt from the house punctuation rules by design. The commission's report is a recommendation to the council. The ordinance submits the measures as listed in an exhibit that was not readable, so the record says the commission recommends this section and never that a ballot proposition carries this wording. The proposition letters are not published here for the same reason.",
    "history": [
@@ -16955,6 +17021,11 @@
     {
      "date": "2026-12-02",
      "note": "Pflugerville's charter amendment on AI still stands as ordered. The comment window closed on November 3rd. Some published accounts stay closed to rereading, so what they reported stands on its earlier reading.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "The comment window closed on November 3rd. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.",
      "checked": true
     }
    ],
@@ -19894,7 +19965,7 @@
      "fetched": "2026-08-23"
     }
    ],
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "confidence": "high",
    "notes_for_editor": "Status is pending because no minutes are posted for the August 12th and 13th meeting, so the Board's action on consent agenda item 65 is not on the public record. The agenda book is the source for every figure. The seven health related institutions are not enumerated in the item, so only Galveston, the institution the item names, is claimed as geography.",
    "history": [
@@ -20070,6 +20141,11 @@
     {
      "date": "2026-12-02",
      "note": "The UTMB platform's third amendment still reads at $9,850,000 in the Regents' record, with no fourth posted.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -23361,7 +23437,7 @@
      "fetched": "2026-08-27"
     }
    ],
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "confidence": "high",
    "notes_for_editor": "Rewritten on August 27th around the Speaker's published charge document. The claims this item was admitted with all cited hearing notices under a path that capitol.texas.gov robots.txt disallows for every agent, so this record can never re-fetch them and must not. The charge text itself is published in full on house.texas.gov, whose robots.txt disallows nothing, and every claim here is verified against that document.",
    "history": [
@@ -23537,6 +23613,11 @@
     {
      "date": "2026-12-02",
      "note": "The House efficiency committee's charge on state use of AI still reads as cited. No report has been posted.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -23835,7 +23916,7 @@
      "fetched": "2026-08-27"
     }
    ],
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "confidence": "high",
    "notes_for_editor": "The agenda was fetched on the morning of the meeting, so the record carries the item as posted and not as decided. A later run has to check whether it passed. The sponsors are not named on the posted item.",
    "history": [
@@ -24006,6 +24087,11 @@
     {
      "date": "2026-12-02",
      "note": "Austin's resolution to define data centers in the land code still reads as cited, and the code still carries no definition.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -24726,7 +24812,7 @@
      "fetched": "2026-09-23"
     }
    ],
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "confidence": "high",
    "notes_for_editor": "Geography is set statewide on the same reading the record already applies to tx-2026-0024. This is a project of a statewide agency under a rule of the Texas Administrative Code, and the door to comment is open to any Texan regardless of county. on_ercot is set because the caps govern the ERCOT market.",
    "history": [
@@ -24915,6 +25001,11 @@
     {
      "date": "2026-12-02",
      "note": "The five year review of the offer caps is still open at the commission with no order. The comment window closed on September 17th.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "The comment window closed on September 17th.",
      "checked": true
     }
    ]
@@ -25471,7 +25562,7 @@
     }
    ],
    "id": "tx-2026-0109",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-08-29",
@@ -25659,6 +25750,11 @@
     {
      "date": "2026-12-02",
      "note": "The Senate committee's hearing record on AI and the workforce still reads as cited, with no interim report posted.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -26439,7 +26535,7 @@
     }
    ],
    "id": "tx-2026-0114",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-08-30",
@@ -26605,6 +26701,11 @@
      "date": "2026-12-02",
      "note": "ERCOT's proposal to give data center cooling a grace year on ride-through still reads as cited and is not yet approved.",
      "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
+     "checked": true
     }
    ]
   },
@@ -26684,7 +26785,7 @@
    "confidence": "high",
    "notes_for_editor": "The city's Legistar record shows MatterPassedDate as null and the status as agenda ready, so this item deliberately does not say the council adopted anything. A local broadcaster reported the item adopted as amended without objection. That is worth chasing to the approved minutes on a later run rather than publishing as a vote now.",
    "id": "tx-2026-0115",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-09-03",
@@ -26829,6 +26930,11 @@
      "date": "2026-12-02",
      "note": "The council's land code resolution for data centers still reads as cited, with no adopted amendment yet.",
      "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
+     "checked": true
     }
    ]
   },
@@ -26908,7 +27014,7 @@
    "confidence": "high",
    "notes_for_editor": "Legistar histories returned an empty array for this city this run and the event action fields were null. This record carries the agenda and the date the city publishes and no vote, because none is published.",
    "id": "tx-2026-0116",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-09-03",
@@ -27068,6 +27174,11 @@
      "date": "2026-12-02",
      "note": "The Dallas committee's briefing on the Flock plate reader program still reads as cited, with no change to the program posted.",
      "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still open, with no dated movement.",
+     "checked": true
     }
    ]
   },
@@ -27135,7 +27246,7 @@
    "confidence": "high",
    "notes_for_editor": "Published as statewide on the same reading as the other federal comment windows in this record, which apply in Texas without naming a county. federalregister.gov HTML redirected this client to an unblock page, and govinfo served the identical document cleanly.",
    "id": "tx-2026-0118",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-09-03",
@@ -27298,6 +27409,11 @@
     {
      "date": "2026-12-02",
      "note": "The commodities regulator's proposal on compute derivatives is still pending with no final action. The comment window closed on October 20th.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "The comment window closed on October 20th.",
      "checked": true
     }
    ]
@@ -27974,7 +28090,7 @@
    "confidence": "high",
    "notes_for_editor": "The account carries superlatives and no measurement. Nothing in it states an accuracy rate, a count of images captured, a retention period, or whether either system will be deployed.",
    "id": "tx-2026-0120",
-   "last_verified": "2026-11-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-09-04",
@@ -28122,6 +28238,11 @@
     {
      "date": "2026-11-14",
      "note": "The face capture test at the Progreso crossing has no newer reading. The department's pages still turn away every reader.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. The decision still stands as decided.",
      "checked": true
     }
    ],
@@ -29166,7 +29287,7 @@
     }
    ],
    "id": "tx-2026-0127",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-09-07",
@@ -29310,6 +29431,11 @@
     {
      "date": "2026-12-02",
      "note": "The court still has the AI deposition transcript case under argument with no opinion issued. One published account stays closed to rereading, so what it reported stands on its earlier reading.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still pending, with no dated movement. One published account of the decision is closed to rereading, so what it reported stands on its earlier reading.",
      "checked": true
     }
    ],
@@ -29966,7 +30092,7 @@
     }
    ],
    "id": "tx-2026-0129",
-   "last_verified": "2026-12-04",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-09-08",
@@ -30109,6 +30235,11 @@
     {
      "date": "2026-12-04",
      "note": "Austin's council resolution still bars the City Manager from considering AI surveillance cameras or drones. The decision stands.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "The Austin council resolution still bars the City Manager from considering an AI camera or drone system, and the December 9th progress update to the parks committee still stands.",
      "checked": true
     }
    ],
@@ -30889,6 +31020,11 @@
      "date": "2026-12-02",
      "note": "The federal defect evaluation into the driverless system is still open, with no recall or closing report posted.",
      "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still unknown, with no dated movement.",
+     "checked": true
     }
    ],
    "claims": [
@@ -31038,7 +31174,7 @@
     }
    ],
    "id": "tx-2026-0136",
-   "last_verified": "2026-12-02"
+   "last_verified": "2026-12-05"
   },
   {
    "title": "Case managers beat Houston Methodist's discharge AI on the last day",
@@ -31483,7 +31619,7 @@
     }
    ],
    "id": "tx-2026-0138",
-   "last_verified": "2026-12-04",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-09-09",
@@ -31637,6 +31773,11 @@
      "date": "2026-12-04",
      "note": "Checked and unchanged. Still pending, with no dated movement. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.",
      "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still pending, with no dated movement. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.",
+     "checked": true
     }
    ],
    "unreachable": {
@@ -31719,7 +31860,7 @@
     }
    ],
    "id": "tx-2026-0139",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-09-09",
@@ -31883,6 +32024,11 @@
     {
      "date": "2026-12-02",
      "note": "ERCOT's record of the curtailment workshop under Senate Bill 6 still reads as cited, with no adopted procedure yet.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -32455,7 +32601,7 @@
     }
    ],
    "id": "tx-2026-0140",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-09-10",
@@ -32593,6 +32739,11 @@
     {
      "date": "2026-12-02",
      "note": "The federal audit of how Tesla certified the Cybercab is still open, with no finding posted.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still open, with no dated movement.",
      "checked": true
     }
    ]
@@ -32916,7 +33067,7 @@
    "confidence": "high",
    "notes_for_editor": "This is the Governor's August 3rd audit directive moving rather than a new decision. The count of entities that received an RFI is not published and the notice says only a majority.",
    "id": "tx-2026-0143",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-09-11",
@@ -33051,6 +33202,11 @@
      "date": "2026-12-02",
      "note": "ERCOT's Batch Zero questionnaire rule still reads as cited. A data center that does not answer still comes off the list.",
      "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
+     "checked": true
     }
    ]
   },
@@ -33115,7 +33271,7 @@
    "confidence": "high",
    "notes_for_editor": "The notice never says Texas or ERCOT. It is admitted as statewide because it is a federal comment window any Texan may file in, exactly like the other federal windows on this record, and no Texas specific claim rests on it.",
    "id": "tx-2026-0144",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-09-11",
@@ -33294,6 +33450,11 @@
      "date": "2026-12-02",
      "note": "The energy department's grid security request is still pending with no final action. The comment window closed on October 9th.",
      "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "The comment window closed on October 9th.",
+     "checked": true
     }
    ]
   },
@@ -33362,7 +33523,7 @@
    "confidence": "high",
    "notes_for_editor": "A different collection from the American Time Use Survey window the record already carries at tx-2026-0016, which closed September 8th.",
    "id": "tx-2026-0145",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-09-11",
@@ -33521,6 +33682,11 @@
     {
      "date": "2026-12-02",
      "note": "The survey office's question on measuring household AI use is still pending. The comment window closed on November 9th.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "The comment window closed on November 9th.",
      "checked": true
     }
    ]
@@ -35811,7 +35977,7 @@
     }
    ],
    "id": "tx-2026-0159",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-09-15",
@@ -35938,6 +36104,11 @@
      "date": "2026-12-02",
      "note": "ERCOT's interconnection update and the PGRR144 page both still read as cited, and the revision request still stands as recorded.",
      "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "ERCOT's interconnection update and the PGRR144 page both still carry every line quoted here, and the revision request reads as before.",
+     "checked": true
     }
    ]
   },
@@ -36003,7 +36174,7 @@
     }
    ],
    "id": "tx-2026-0160",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-09-15",
@@ -36132,6 +36303,11 @@
     {
      "date": "2026-12-02",
      "note": "The physician group's move from two ambient AI pilots toward one platform still reads as cited, with no contract announced.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -38702,7 +38878,7 @@
     }
    ],
    "id": "tx-2026-0172",
-   "last_verified": "2026-12-04",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-09-19",
@@ -38856,6 +39032,11 @@
     },
     {
      "date": "2026-12-04",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
      "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
@@ -39295,7 +39476,7 @@
     }
    ],
    "id": "tx-2026-0177",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-09-20",
@@ -39430,6 +39611,11 @@
     {
      "date": "2026-12-02",
      "note": "Richardson ISD's draft legislative ask still puts classroom AI guidance first, as cited.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -41203,7 +41389,7 @@
    ],
    "notes_for_editor": "Admitted on the FAA's own draft and its own review page. The environmental assessment is a draft prepared by the applicant under the agency's supervision, and the final decision on the operating approvals has not been made. The county list is the Section 106 letter's own list with two of its spellings, Atacosta and Roberston, read as Atascosa and Robertson. The letter's stated total and its list disagree, so no county count is published. The five metros straddle the ERCOT line, so on_ercot is null rather than either value. The letter states a county total its own list does not match, and that discrepancy is reported here rather than repaired.",
    "id": "tx-2026-0186",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-09-24",
@@ -41351,6 +41537,11 @@
     {
      "date": "2026-12-02",
      "note": "The account of Zipline's Austin and Round Rock launch reads as cited. The federal aviation pages behind the environmental review stay closed to this reader.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "The comment window closed on October 11th. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.",
      "checked": true
     }
    ],
@@ -42224,10 +42415,15 @@
      "date": "2026-12-02",
      "note": "The proposed judgment against the Frisco apartment manager still awaits the court's entry. The comment window closed on November 17th.",
      "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "The comment window closed on November 17th.",
+     "checked": true
     }
    ],
    "id": "tx-2026-0189",
-   "last_verified": "2026-12-02"
+   "last_verified": "2026-12-05"
   },
   {
    "title": "College Station City Council votes 4 to 2 to keep its Flock plate reader cameras on state and city roads",
@@ -43127,6 +43323,11 @@
      "date": "2026-12-02",
      "note": "The judges' recommendation on El Paso Electric's gas plant for Meta still awaits the commission's own order.",
      "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
+     "checked": true
     }
    ],
    "claims": [
@@ -43294,7 +43495,7 @@
     }
    ],
    "id": "tx-2026-0193",
-   "last_verified": "2026-12-02"
+   "last_verified": "2026-12-05"
   },
   {
    "id": "tx-2026-0194",
@@ -44681,7 +44882,7 @@
      "id": "tx-2026-0198-c17"
     }
    ],
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "confidence": "high",
    "notes_for_editor": "Admitted on three of the company's own pages. Counties are the two ends of the driver-out leg the company names, its Lancaster hub in Dallas County and Houston in Harris County. Frisco and Baytown are the ends of IKEA's longer route and are not counted as places the driverless leg runs. Filed under state-policy beside the state's authorization rule for the same vehicles, tx-2026-0188.",
    "history": [
@@ -44781,6 +44982,11 @@
     {
      "date": "2026-12-02",
      "note": "Kodiak's account of its Interstate 45 driverless lane still reads as cited, with no change posted.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -45840,7 +46046,7 @@
    ],
    "notes_for_editor": "Admitted on ERCOT's own board materials. Related to tx-2026-0072, the Governor's directive this pause answers.",
    "id": "tx-2026-0202",
-   "last_verified": "2026-12-04",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-10-05",
@@ -45938,6 +46144,11 @@
     {
      "date": "2026-12-04",
      "note": "ERCOT's Batch Zero update still says what the record quotes. The decision stands as described.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. The decision still stands as decided.",
      "checked": true
     }
    ]
@@ -47751,7 +47962,7 @@
     }
    ],
    "id": "tx-2026-0212",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-10-10",
@@ -47861,6 +48072,11 @@
     {
      "date": "2026-12-02",
      "note": "Austin Community College's draft AI policy still reads as opened to comment, with no adopted version posted.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -49452,7 +49668,7 @@
     }
    ],
    "id": "tx-2026-0219",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-10-18",
@@ -49527,6 +49743,11 @@
     {
      "date": "2026-12-02",
      "note": "The commission's suit against the Attorney General over the survey answers is still pending, with no ruling found.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -49607,7 +49828,7 @@
     }
    ],
    "id": "tx-2026-0220",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-10-18",
@@ -49702,6 +49923,11 @@
     {
      "date": "2026-12-02",
      "note": "San Antonio's two data center zoning proposals still read as cited, with no later council action posted.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -51999,7 +52225,7 @@
     }
    ],
    "id": "tx-2026-0232",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-10-26",
@@ -52063,6 +52289,11 @@
     {
      "date": "2026-12-02",
      "note": "Round Rock's statement that its zoning does not reach drone delivery hubs still reads as cited.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -53269,7 +53500,7 @@
      "id": "tx-2026-0239-c15"
     }
    ],
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-11-03",
@@ -53318,6 +53549,11 @@
     {
      "date": "2026-12-02",
      "note": "Aurora's account of driverless runs to customer sites still reads as its shareholder letter put it.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -54848,7 +55084,7 @@
     }
    ],
    "id": "tx-2026-0246",
-   "last_verified": "2026-12-04",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-11-11",
@@ -54896,6 +55132,11 @@
     },
     {
      "date": "2026-12-04",
+     "note": "The comment window is still open, closing December 9th.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
      "note": "The comment window is still open, closing December 9th.",
      "checked": true
     }
@@ -57316,7 +57557,7 @@
     "closes": null
    },
    "id": "tx-2026-0261",
-   "last_verified": "2026-12-04",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-11-25",
@@ -57339,6 +57580,11 @@
     {
      "date": "2026-12-04",
      "note": "The JETI application still waits on the College Station ISD board, which is set to meet December 10th. Nothing else has moved.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
+     "note": "The Comptroller's application page and the TSMC application documents still read as quoted. Nothing shows a board or governor decision yet.",
      "checked": true
     }
    ],
@@ -57537,7 +57783,7 @@
     "closes": null
    },
    "id": "tx-2026-0262",
-   "last_verified": "2026-12-04",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-11-25",
@@ -57570,6 +57816,11 @@
     },
     {
      "date": "2026-12-04",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-05",
      "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
@@ -58565,10 +58816,15 @@
     {
      "date": "2026-12-01",
      "note": "Admitted from CyrusOne's Jack County page and local reporting. No final abatement vote is on record."
+    },
+    {
+     "date": "2026-12-05",
+     "note": "CyrusOne's own Jack County page still describes the campus as quoted. The local newspaper story on the rescheduled hearing no longer loads, so the hearing date it carried is unconfirmed.",
+     "checked": true
     }
    ],
    "id": "tx-2026-0269",
-   "last_verified": "2026-12-01"
+   "last_verified": "2026-12-05"
   },
   {
    "title": "Denison City Council adopts an ordinance updating the zoning districts where data centers are allowed",
@@ -59795,10 +60051,15 @@
     {
      "date": "2026-12-01",
      "note": "Admitted from the state construction registrations for Project Kati II."
+    },
+    {
+     "date": "2026-12-05",
+     "note": "The state's building registration for Project Kati II still reads as quoted. The company release did not load, so its own wording is unconfirmed today.",
+     "checked": true
     }
    ],
    "id": "tx-2026-0283",
-   "last_verified": "2026-12-01"
+   "last_verified": "2026-12-05"
   },
   {
    "title": "U.S. and Korea back Project Star, a $22.3 billion gas plant in Encinal built to power co-located AI data centers",
@@ -60753,10 +61014,15 @@
     {
      "date": "2026-12-04",
      "note": "Oncor's announcement would not load, so the current state of the 765 kV request rests on its earlier reading."
+    },
+    {
+     "date": "2026-12-05",
+     "note": "LCRA's route page for the Big Hill to Sand Lake line still reads as quoted. Oncor's newsroom is closed to rereading.",
+     "checked": true
     }
    ],
    "id": "tx-2026-0293",
-   "last_verified": "2026-12-01"
+   "last_verified": "2026-12-05"
   },
   {
    "title": "Hill County commissioners order a one-year data center moratorium and then end it in favor of a review checklist",
@@ -62735,6 +63001,10 @@
     {
      "date": "2026-12-02",
      "note": "Admitted from TexAmericas Center records, with every quote checked against its source page."
+    },
+    {
+     "date": "2026-12-05",
+     "note": "The TexAmericas Center's own board documents did not load, so whether the authorizations quoted here still stand is unconfirmed."
     }
    ]
   },
@@ -70845,11 +71115,16 @@
      "fetched": "2026-12-02"
     }
    ],
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-05",
    "history": [
     {
      "date": "2026-12-02",
      "note": "Admitted from the conference's request for comments in the Federal Register of November 19th. The window is open until January 19th, 2027."
+    },
+    {
+     "date": "2026-12-05",
+     "note": "The Federal Register notice still reads as quoted, with its comment instructions unchanged.",
+     "checked": true
     }
    ]
   },
@@ -71159,6 +71434,299 @@
     {
      "date": "2026-12-04",
      "note": "Admitted on the grid operator's own slides to its Large Load Working Group. The results are preliminary, and each project's own result is not public."
+    }
+   ]
+  },
+  {
+   "id": "tx-2026-0406",
+   "title": "Utility commission staff propose one standard interconnection contract for data centers and other large loads on the ERCOT grid",
+   "summary": "Staff of the Public Utility Commission of Texas asked for comments on November 5th, 2026 on a proposed Standard Large Load Interconnection Agreement in Project No. 59999. The form would be the standard contract for large loads such as data centers and industrial facilities connecting in the ERCOT region. Interested parties have until December 14th, 2026 to comment or to ask for a public hearing.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Public Utility Commission of Texas",
+    "type": "state-agency"
+   },
+   "geography": {
+    "statewide": true,
+    "counties": [],
+    "metro": null,
+    "on_ercot": true
+   },
+   "status": "open",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-11-05",
+     "kind": "comment_opens",
+     "note": "Commission staff request comments on the proposed agreement in Project No. 59999"
+    },
+    {
+     "date": "2026-12-14",
+     "kind": "comment_closes",
+     "note": "Comments and requests for a public hearing are due"
+    }
+   ],
+   "public_access": {
+    "room": "open_comment",
+    "how": "Comments are filed with the commission under control number 59999 through its Interchange filer. A request for a public hearing is due by the same date.",
+    "url": "https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59999&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending",
+    "closes": "2026-12-14"
+   },
+   "claims": [
+    {
+     "id": "tx-2026-0406-c1",
+     "text": "Commission staff requested comments on a proposed standard agreement in Project No. 59999 on November 5th, 2026.",
+     "verbatim_quote": "On November 5, 2026, PUCT Staff requested comments on a proposed SLLIA in Project No. 59999.",
+     "source_url": "https://www.troutman.com/insights/puct-staff-proposes-a-standard-large-load-interconnection-agreement-what-data-center-developers-utilities-and-investors-need-to-know/",
+     "source_title": "Troutman Pepper Locke, PUCT Staff Proposes a Standard Large Load Interconnection Agreement",
+     "source_type": "journalism",
+     "fetched": "2026-12-02"
+    },
+    {
+     "id": "tx-2026-0406-c2",
+     "text": "The form would be the standard contract for large loads such as data centers and industrial facilities.",
+     "verbatim_quote": "The form would be the standard contract for large loads, such as data centers and industrial facilities,",
+     "source_url": "https://www.troutman.com/insights/puct-staff-proposes-a-standard-large-load-interconnection-agreement-what-data-center-developers-utilities-and-investors-need-to-know/",
+     "source_title": "Troutman Pepper Locke, PUCT Staff Proposes a Standard Large Load Interconnection Agreement",
+     "source_type": "journalism",
+     "fetched": "2026-12-02"
+    },
+    {
+     "id": "tx-2026-0406-c3",
+     "text": "Interested parties have until December 14th, 2026 to comment or request a public hearing.",
+     "verbatim_quote": "Interested parties have until December 14, 2026, to submit comments on the proposed SLLIA or request a public hearing.",
+     "source_url": "https://www.troutman.com/insights/puct-staff-proposes-a-standard-large-load-interconnection-agreement-what-data-center-developers-utilities-and-investors-need-to-know/",
+     "source_title": "Troutman Pepper Locke, PUCT Staff Proposes a Standard Large Load Interconnection Agreement",
+     "source_type": "journalism",
+     "fetched": "2026-12-02"
+    },
+    {
+     "id": "tx-2026-0406-c4",
+     "text": "The commission's own request says the agreement would be the standard contract for every large load connecting in the ERCOT region.",
+     "verbatim_quote": "The new form will serve as the standard agreement for all large loads interconnecting within the ERCOT region of Texas and continue the implementation of Senate Bill (SB) 6 enacted in the 89th Legislature (R. S.).",
+     "source_url": "https://interchange.puc.texas.gov/Documents/59999_4_1699922.PDF",
+     "source_title": "Public Utility Commission of Texas, Request for Comments on the Standardized Large Load Interconnection Agreement (SLLIA), Project No. 59999",
+     "source_type": "primary_official",
+     "fetched": "2026-12-05"
+    },
+    {
+     "id": "tx-2026-0406-c5",
+     "text": "The commission's request sets December 14th, 2026 as the deadline for a public hearing request.",
+     "verbatim_quote": "The request for a public hearing must be received by December 14, 2026.",
+     "source_url": "https://interchange.puc.texas.gov/Documents/59999_4_1699922.PDF",
+     "source_title": "Public Utility Commission of Texas, Request for Comments on the Standardized Large Load Interconnection Agreement (SLLIA), Project No. 59999",
+     "source_type": "primary_official",
+     "fetched": "2026-12-05"
+    },
+    {
+     "id": "tx-2026-0406-c6",
+     "text": "The agreement would carry disclosure duties on a large load's water and energy use.",
+     "verbatim_quote": "The SLLIA further imposes disclosure obligations including large load water and energy usage and specifies audit and verification requirements in the event an audit is required by the commission or ERCOT.",
+     "source_url": "https://interchange.puc.texas.gov/Documents/59999_4_1699922.PDF",
+     "source_title": "Public Utility Commission of Texas, Request for Comments on the Standardized Large Load Interconnection Agreement (SLLIA), Project No. 59999",
+     "source_type": "primary_official",
+     "fetched": "2026-12-05"
+    }
+   ],
+   "last_verified": "2026-12-05",
+   "history": [
+    {
+     "date": "2026-12-02",
+     "note": "Found through a law firm's report of the staff request. Held until the commission's own filing in Project No. 59999 is read and quoted."
+    },
+    {
+     "date": "2026-12-05",
+     "note": "The commission's own request for comments now confirms the December 14th, 2026 deadline for a hearing request and describes the water and energy disclosure the contract would require."
+    }
+   ]
+  },
+  {
+   "id": "tx-2026-0410",
+   "title": "Firefly finishes the design review for its Blue Ghost lander bound for the lunar south pole and moves it into production in Williamson County",
+   "summary": "Firefly Aerospace said on December 1st, 2026 that it completed the critical design review for its Blue Ghost mission to the Moon's south pole, held with its NASA customers and payload partners in late October. The company now moves into production, assembly, integration and testing of the lander and its Elytra orbital vehicle in a newly expanded cleanroom. A state building record places the cleanroom addition at Firefly's Hive facility in Williamson County. The mission is targeted to launch no earlier than 2029 under a NASA task order, and the lander will set down near Haworth Crater with two rovers and three NASA science instruments. Firefly says the autonomous vision navigation and hazard avoidance system flown on its first landing is being built into its other spacecraft.",
+   "topic": "research-and-science",
+   "decider": {
+    "name": "Firefly Aerospace",
+    "type": "company"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Williamson"
+    ],
+    "on_ercot": true
+   },
+   "status": "decided",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-12-01",
+     "kind": "decided",
+     "note": "Firefly announced the completed critical design review"
+    }
+   ],
+   "public_access": {
+    "room": "closed",
+    "how": "A company's design review and production decision carry no public participation step. NASA's lunar delivery program publishes its task orders, and the company publishes its own account of each mission milestone.",
+    "url": "https://fireflyspace.com/news/firefly-aerospace-completes-critical-design-review-for-blue-ghost-mission-to-the-moons-south-pole/",
+    "closes": null
+   },
+   "claims": [
+    {
+     "id": "tx-2026-0410-c1",
+     "text": "Firefly completed the critical design review for its south pole mission, targeted to launch no earlier than 2029.",
+     "verbatim_quote": "Firefly Aerospace (Nasdaq: FLY), a market leading space and defense technology company, today announced it completed the critical design review (CDR) for its Blue Ghost mission to the Moon’s south pole targeted to launch no earlier than 2029.",
+     "source_url": "https://fireflyspace.com/news/firefly-aerospace-completes-critical-design-review-for-blue-ghost-mission-to-the-moons-south-pole/",
+     "source_title": "Firefly Aerospace, Firefly Aerospace Completes Critical Design Review for Blue Ghost Mission to the Moon's South Pole",
+     "source_type": "primary_official",
+     "fetched": "2026-12-05"
+    },
+    {
+     "id": "tx-2026-0410-c2",
+     "text": "NASA awarded the task order for the mission.",
+     "verbatim_quote": "Firefly was awarded the $176.7 million NASA Commercial Lunar Payload Services (CLPS) task order for the mission just over a year ago.",
+     "source_url": "https://fireflyspace.com/news/firefly-aerospace-completes-critical-design-review-for-blue-ghost-mission-to-the-moons-south-pole/",
+     "source_title": "Firefly Aerospace, Firefly Aerospace Completes Critical Design Review for Blue Ghost Mission to the Moon's South Pole",
+     "source_type": "primary_official",
+     "fetched": "2026-12-05"
+    },
+    {
+     "id": "tx-2026-0410-c3",
+     "text": "With the review complete, the lander and orbital vehicle move into production in an expanded cleanroom.",
+     "verbatim_quote": "With the review complete, Firefly is now moving into full production, assembly, integration, and testing of its Blue Ghost lunar lander and Elytra orbital vehicle.",
+     "source_url": "https://fireflyspace.com/news/firefly-aerospace-completes-critical-design-review-for-blue-ghost-mission-to-the-moons-south-pole/",
+     "source_title": "Firefly Aerospace, Firefly Aerospace Completes Critical Design Review for Blue Ghost Mission to the Moon's South Pole",
+     "source_type": "primary_official",
+     "fetched": "2026-12-05"
+    },
+    {
+     "id": "tx-2026-0410-c4",
+     "text": "The cleanroom supports an assembly line of landers and orbital vehicles.",
+     "verbatim_quote": "The spacecraft will be integrated in Firefly’s newly expanded cleanroom that enables an assembly line of up to 12 lunar landers and orbital vehicles.",
+     "source_url": "https://fireflyspace.com/news/firefly-aerospace-completes-critical-design-review-for-blue-ghost-mission-to-the-moons-south-pole/",
+     "source_title": "Firefly Aerospace, Firefly Aerospace Completes Critical Design Review for Blue Ghost Mission to the Moon's South Pole",
+     "source_type": "primary_official",
+     "fetched": "2026-12-05"
+    },
+    {
+     "id": "tx-2026-0410-c5",
+     "text": "Firefly says its autonomous vision navigation and hazard avoidance system is being integrated across its spacecraft.",
+     "verbatim_quote": "Blue Ghost has already proven it can handle these conditions with our autonomous vision navigation and hazard avoidance system, which we’re now integrating across our spacecraft.",
+     "source_url": "https://fireflyspace.com/news/firefly-aerospace-completes-critical-design-review-for-blue-ghost-mission-to-the-moons-south-pole/",
+     "source_title": "Firefly Aerospace, Firefly Aerospace Completes Critical Design Review for Blue Ghost Mission to the Moon's South Pole",
+     "source_type": "primary_official",
+     "fetched": "2026-12-05"
+    },
+    {
+     "id": "tx-2026-0410-c6",
+     "text": "The lander will land near Haworth Crater, deploy two rovers and run the instruments for more than 12 days.",
+     "verbatim_quote": "Upon landing near the south pole’s Haworth Crater, Blue Ghost will deploy two rovers and enable operations for the science instruments for more than 12 days on the lunar surface.",
+     "source_url": "https://fireflyspace.com/news/firefly-aerospace-completes-critical-design-review-for-blue-ghost-mission-to-the-moons-south-pole/",
+     "source_title": "Firefly Aerospace, Firefly Aerospace Completes Critical Design Review for Blue Ghost Mission to the Moon's South Pole",
+     "source_type": "primary_official",
+     "fetched": "2026-12-05"
+    },
+    {
+     "id": "tx-2026-0410-c7",
+     "text": "The mission carries two rovers and three NASA science instruments.",
+     "verbatim_quote": "Milestone finalizes the design for Firefly's fourth lunar mission, which will deliver two rovers and three NASA science instruments to the lunar south pole",
+     "source_url": "https://fireflyspace.com/news/firefly-aerospace-completes-critical-design-review-for-blue-ghost-mission-to-the-moons-south-pole/",
+     "source_title": "Firefly Aerospace, Firefly Aerospace Completes Critical Design Review for Blue Ghost Mission to the Moon's South Pole",
+     "source_type": "primary_official",
+     "fetched": "2026-12-05"
+    },
+    {
+     "id": "tx-2026-0410-c8",
+     "text": "The south pole mission will land at sunrise with long shadows.",
+     "verbatim_quote": "Like our first mission, this south pole mission will land at sunrise with long shadows on the Moon’s surface.",
+     "source_url": "https://fireflyspace.com/news/firefly-aerospace-completes-critical-design-review-for-blue-ghost-mission-to-the-moons-south-pole/",
+     "source_title": "Firefly Aerospace, Firefly Aerospace Completes Critical Design Review for Blue Ghost Mission to the Moon's South Pole",
+     "source_type": "primary_official",
+     "fetched": "2026-12-05"
+    },
+    {
+     "id": "tx-2026-0410-c9",
+     "text": "A state building record places Firefly's Hive cleanroom addition in Williamson County.",
+     "verbatim_quote": "Location County: Williamson",
+     "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026008904",
+     "source_title": "Texas Department of Licensing and Regulation, Architectural Barriers Project TABS2026008904, Firefly Aerospace Hive Cleanroom 3",
+     "source_type": "primary_official",
+     "fetched": "2026-12-05"
+    }
+   ],
+   "last_verified": "2026-12-05",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "note": "Firefly announced the completed design review on December 1st, 2026. The launch is still years out, and the landing autonomy rests on the company's own account of its first mission."
+    }
+   ]
+  },
+  {
+   "id": "tx-2026-0411",
+   "title": "Conroe City Council sends a proposed ordinance limiting city mass surveillance and systematic tracking to the May 2027 ballot",
+   "summary": "On December 2nd, 2026 the Conroe City Council voted to place a proposed ordinance on the May 2027 ballot instead of adopting it. The city titles it an ordinance limiting city mass surveillance and systematic tracking and calls it the automated camera ordinance. It follows the council's August vote that kept its Flock camera contract off the November ballot. Voters, not the council, now decide whether it becomes city law.",
+   "topic": "surveillance-and-policing",
+   "decider": {
+    "name": "Conroe City Council",
+    "type": "city"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Montgomery"
+    ],
+    "on_ercot": false
+   },
+   "status": "pending",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-12-02",
+     "kind": "decided",
+     "note": "The council voted to place the proposed ordinance on the May 2027 ballot"
+    }
+   ],
+   "public_access": {
+    "room": "ballot",
+    "how": "Conroe voters decide the proposed ordinance at the May 2027 election. The city asks residents to read the full text of the proposed ordinance, which it posts with its announcement.",
+    "url": "https://www.cityofconroe.org/news_detail_T22_R186.php",
+    "closes": null
+   },
+   "claims": [
+    {
+     "id": "tx-2026-0411-c1",
+     "text": "The council voted on December 2nd, 2026 to put the proposed ordinance before voters in May 2027.",
+     "verbatim_quote": "On December 2, 2026, the Conroe City Council voted to place a proposed ordinance on the May 2027 ballot for consideration by voters.",
+     "source_url": "https://www.cityofconroe.org/news_detail_T22_R186.php",
+     "source_title": "City of Conroe, Council Sends Automated Camera Ordinance to May 2027 Ballot",
+     "source_type": "primary_official",
+     "fetched": "2026-12-05"
+    },
+    {
+     "id": "tx-2026-0411-c2",
+     "text": "The city's announcement names the measure an automated camera ordinance.",
+     "verbatim_quote": "Council Sends Automated Camera Ordinance to May 2027 Ballot",
+     "source_url": "https://www.cityofconroe.org/news_detail_T22_R186.php",
+     "source_title": "City of Conroe, Council Sends Automated Camera Ordinance to May 2027 Ballot",
+     "source_type": "primary_official",
+     "fetched": "2026-12-05"
+    },
+    {
+     "id": "tx-2026-0411-c3",
+     "text": "The city posts the ordinance under a title about mass surveillance and systematic tracking.",
+     "verbatim_quote": "Ordinance limiting City mass Surv. and Systematic Tracking",
+     "source_url": "https://www.cityofconroe.org/news_detail_T22_R186.php",
+     "source_title": "City of Conroe, Council Sends Automated Camera Ordinance to May 2027 Ballot",
+     "source_type": "primary_official",
+     "fetched": "2026-12-05"
+    }
+   ],
+   "last_verified": "2026-12-05",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "note": "The council sent the proposed ordinance to the May 2027 ballot on December 2nd, 2026. The election day itself is not yet named in the city's announcement."
     }
    ]
   }
