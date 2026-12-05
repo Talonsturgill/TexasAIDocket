@@ -1,0 +1,308 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-05, frame 3 of 9, THE FIRST LANDING. A raked aerial over a cratered mare plain at sunrise. A shallow
+     cream groove pressed into the regolith marks the target, a circle whose DIAMETER is FIG.m1_target_m metres (Firefly's
+     "100-meter target" read as a target 100 m across), built at true scale beside a lander about 3.5 m across the pads.
+     The landed lander sits inside it on a pale blast apron, its shadow running long across the honey ground, and its
+     deck carries FIG.m1_instruments instrument mounts, counted in code. The near foreground lies in the violet shadow of
+     a large crater bowl, which is where the type sits. No accent anywhere on this frame: the cream ring is the target,
+     never the ground a machine judged safe. No logo, no legible text, no numeral in the art. Drawn to illustrate. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:700px; width:700px; text-align:left">The first Blue Ghost landed within its 100-meter target</h1>
+<p class="dek" data-follow="20" style="left:74px; width:760px; font-size:27px; line-height:1.36; text-align:left">Firefly's landing release says it touched down in Mare Crisium carrying 10 NASA instruments.</p>
+<div class="lab plain" id="lab-ring" style="font-size:25px">100-meter target</div>
+<div class="lab plain" id="lab-inst" style="font-size:25px">10 NASA instruments</div>
+
+<script>window.FIG = {"m1_target_m": 100, "m1_instruments": 10};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-05-southpole-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* ---- THE SHOT. A shift lens: the camera looks level, and the frustum is shifted down so the horizon sits as a thin band at
+ * the top while the ring and the foreground fill the frame. F is the focal length in design px, HORIZON_Y the horizon's row,
+ * RING_W the ring's width on screen. The camera's height and distance follow from them, so the ring is never typed in px. */
+/* Round 2: the camera comes down about 30 m and pushes in, a wide lens, so the ring's near arc runs across the lower third
+ * behind the type and its far arc sits high, and the lander, off centre on the near side, doubles in size. */
+/* Round 3: a longer lens and a lower, closer camera. The lander, nearer the camera and nearer the frame's middle, fills
+ * about a tenth of the width, the ring's near arc runs low under the dek and its far arc high under the horizon. */
+const F = 900, HORIZON_Y = 112, NEAR_Y = 1222, DH = 62;
+const KEY = { az: -62, el: 8 };          /* the declared bearing, the sun eight degrees up: sunrise, long shadows */
+const SUN_LEFT = 58;                     /* the camera looks this many degrees right of the sun: the key from front left */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Mare Crisium", counter: "03 / 09", src: "c23 c22", fit: { min: 66, max: 86, maxLines: 3 } });
+  const FIG = window.FIG;
+
+  /* ---- HONEST: the ring is read from FIG. The target is a 100-meter target, drawn as a circle that DIAMETER across. ---- */
+  const TARGET_D = FIG.m1_target_m, RING_R = TARGET_D / 2, N_INST = FIG.m1_instruments;
+  if (!(TARGET_D > 0) || !(N_INST > 0)) throw new Error('FIG is missing a figure: ' + JSON.stringify(FIG));
+
+  /* ---- the camera from the type's composition: distance from the ring's screen width, height from its row ---- */
+  /* DH is the level distance to the ring's centre in metres. The height puts the ring's NEAR arc on NEAR_Y. */
+  const CAM_H = (NEAR_Y - HORIZON_Y) * (DH - RING_R) / F;
+
+  const R = CH.stage(TXT, gl, W, { fov: 40, near: 0.5, far: 30000 });
+  const f = CH.bearing(TXT, SUN_LEFT), YAW = Math.atan2(f[0], f[1]) + Math.PI, cy = Math.cos(YAW), sy = Math.sin(YAW);
+  const wp = (x, y, z) => [x * cy + z * sy, y, -x * sy + z * cy];
+  const rng = CH.rng(CH.SEED + 303);
+
+  /* LOCAL FRAME: the ring's centre at the origin, the camera on +z looking down -z. LOCAL is turned by YAW into the world. */
+  const LOCAL = new THREE.Group(); LOCAL.rotation.y = YAW; R.scene.add(LOCAL);
+  const CAM = [0, CAM_H, DH];
+
+  /* ---- a hashed value noise, for the plain's slow swell and the regolith's mottle ---- */
+  const hash = (x, y, s) => { let h = (x * 374761393 + y * 668265263 + s * 2147483647) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const vnoise = (x, y, s) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    const a = hash(xi, yi, s), b = hash(xi + 1, yi, s), c = hash(xi, yi + 1, s), d = hash(xi + 1, yi + 1, s); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
+  const fbm = (x, y, s, o) => { let t = 0, a = 0.5, k = 1; for (let i = 0; i < (o || 4); i++) { t += a * vnoise(x * k, y * k, s + i); a *= 0.5; k *= 2; } return t; };
+
+  /* ---- THE LANDER'S SPOT, inside the ring and a little to the camera's side of its centre ---- */
+  const LZ = [6, 32];    /* plainly off centre: about 33 m from the ring's centre toward the camera, inside the 50 m radius */
+  if (Math.hypot(LZ[0], LZ[1]) + 1.75 >= RING_R - 6) throw new Error('the lander must stand within the target, clear of its line');
+  if (Math.hypot(LZ[0], LZ[1]) < RING_R * 0.4) throw new Error('the lander must stand visibly off the ring centre, never a bullseye');
+
+  /* ---- THE TYPE'S CRATER: found on the ground under the hook's lower left, so its shadowed bowl is where the type sits ---- */
+
+  /* ---- CRATERS: a seeded power law field, the big ones far out, none on the ring's groove or the lander's apron ---- */
+  const craters = [];
+  const QUIET = (x, z) => x < 3 && x > -40 && z > 26 && z < 56;   /* the ground under the hook and dek: kept calm */
+  const okAt = (x, z, r) => {
+    const rho = Math.hypot(x, z);
+    if (QUIET(x, z) && r > 0.5) return false;
+    if (r >= 3.2 && Math.abs(rho - RING_R) < r * 1.25 + 2.5) return false;   /* only small pits cross the groove */
+    if (Math.hypot(x - LZ[0], z - LZ[1]) < r * 1.2 + 16) return false;        /* the apron is clean */
+    if (rho < RING_R && r > 5) return false;                                  /* the landing zone holds only small pits */
+    return true;
+  };
+  const addCraters = (n, r0, r1, area, pw) => { for (let i = 0; i < n; i++) { const u = rng(); const r = r0 * Math.pow(r1 / r0, Math.pow(u, pw));
+      const x = area[0] + rng() * (area[2] - area[0]), z = area[1] + rng() * (area[3] - area[1]);
+      if (okAt(x, z, r)) { const fresh = rng() < 0.18; craters.push({ x, z, r, depth: r * (0.16 + rng() * 0.08) * (fresh ? 1.25 : 1), rim: r * (0.035 + rng() * 0.02) * (fresh ? 1.7 : 1), fresh }); } } };
+  addCraters(70, 14, 70, [-2400, -6000, 2400, -200], 1.6);
+  addCraters(260, 5, 18, [-420, -900, 420, 100], 1.8);
+  addCraters(2600, 1.2, 5, [-220, -420, 220, 105], 2.2);
+  addCraters(45, 6, 16, [-160, -220, 160, 70], 1.2);
+  addCraters(900, 0.35, 2.6, [-60, 0, 60, 62], 2.3);   /* the near field under the type, pitted to the frame's edge */
+  /* young rayed pits in the near field, so the lower third carries rims and bright ejecta rays rather than a bare bowl */
+  for (let i = 0; i < 26; i++) { const r = 0.7 + rng() * 2.6, x = -40 + rng() * 80, z = 10 + rng() * 48;
+    if (QUIET(x, z) || Math.abs(Math.hypot(x, z) - RING_R) < r * 1.25 + 2.5 || Math.hypot(x - LZ[0], z - LZ[1]) < r * 1.2 + 16) continue;
+    craters.push({ x, z, r, depth: r * 0.26, rim: r * 0.08, fresh: true }); }
+  /* three young pits pressed across the groove's near arc, so the trench reads as cut into a cratered surface */
+  /* Round 2: none on the near arc, which now runs large across the lower third, so only far ones remain */
+  [[-1.05, 2.6], [-1.95, 3.4], [-2.55, 2.1]].forEach((q) => craters.push({ x: Math.cos(q[0]) * RING_R, z: Math.sin(q[0]) * RING_R, r: q[1], depth: q[1] * 0.24, rim: q[1] * 0.07, fresh: true }));
+  /* bucket them so each vertex reads only the craters that can touch it */
+  const BK = 20, bucket = new Map(), bkey = (i, j) => i * 100003 + j;
+  craters.forEach((c) => { const reach = c.r * 3; for (let i = Math.floor((c.x - reach) / BK); i <= Math.floor((c.x + reach) / BK); i++)
+    for (let j = Math.floor((c.z - reach) / BK); j <= Math.floor((c.z + reach) / BK); j++) { const k = bkey(i, j); if (!bucket.has(k)) bucket.set(k, []); bucket.get(k).push(c); } });
+
+  const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  /* the height of the plain at (x, z), and how much of it is a crater's floor and a fresh ejecta blanket, for the colour */
+  const sample = (x, z, minR, noDip) => {
+    let h = (fbm(x / 140, z / 140, 11, 3) - 0.5) * 3.2 + (fbm(x / 22, z / 22, 17, 3) - 0.5) * 0.5;
+    let floor = 0, ejecta = 0;
+    const cs = bucket.get(bkey(Math.floor(x / BK), Math.floor(z / BK))) || [];
+    for (let k = 0; k < cs.length; k++) { const c = cs[k]; if (c.r < (minR || 0)) continue; const d = Math.hypot(x - c.x, z - c.z) / c.r; if (d > 3) continue;
+      if (d < 1) { h += c.rim - c.depth * (1 - d * d); floor = Math.max(floor, 1 - d); }
+      else { h += c.rim * Math.pow(d, c.fresh ? -8 : -4) * smooth(3, 2.2, d); if (c.fresh) ejecta = Math.max(ejecta, Math.pow(Math.max(0, 1 - (d - 1) / 1.9), 1.4) * Math.pow(vnoise(Math.atan2(z - c.z, x - c.x) * 9, 0, 5), 0.7)); } }
+    /* the apron is level and the groove's band is near level, so a lander stands on its pads and the ring lies flat */
+    const dl = Math.hypot(x - LZ[0], z - LZ[1]);
+    h *= smooth(9, 18, dl);
+    /* THE BLAST STREAKS: the plume pushed the regolith out in low radial furrows and ridges a few centimetres high, real
+     * relief that takes the key's shadows, strongest 4 to 7 m out and gone by 13 m, broken and uneven */
+    if (dl > 2.5 && dl < 19) { const a = Math.atan2(z - LZ[1], x - LZ[0]); const st = (vnoise(a * 20, dl * 0.35, 43) - 0.5) * (0.35 + 0.65 * vnoise(a * 5, dl * 0.2, 47)), env = smooth(2.5, 4.5, dl) * smooth(13, 6.5, dl);
+      h += st * 0.07 * env; }
+    const dr = Math.abs(Math.hypot(x, z) - RING_R);
+    h *= 0.6 + 0.4 * smooth(1.5, 6, dr);
+    /* the ground under the groove's band drops below the trench the ring mesh draws, so the trench is never covered */
+    if (!noDip) h -= 1.2 * smooth(2.6, 1.6, dr);
+    return { h, floor, ejecta, dl };
+  };
+
+  /* ---- THE REGOLITH: honey under the key, its texture a fine speckle with a tooth for the bump ---- */
+  const grit = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    const im = g.createImageData(w, h), r2 = CH.rng(77);
+    for (let i = 0; i < w * h; i++) { const v = 205 + r2() * 50 - (r2() < 0.04 ? 24 : 0); im.data[i * 4] = v; im.data[i * 4 + 1] = v; im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; }
+    g.putImageData(im, 0, 0); g.globalAlpha = 0.22; for (let i = 0; i < 90; i++) { const x = r2() * w, y = r2() * h, rr = 1 + r2() * 5; g.fillStyle = r2() < 0.5 ? '#9a9a9a' : '#ffffff'; g.beginPath(); g.arc(x, y, rr, 0, 7); g.fill(); }
+  }, [1, 1]);
+  grit.colorSpace = THREE.SRGBColorSpace;
+  const bump = grit.clone(); bump.colorSpace = THREE.NoColorSpace; bump.needsUpdate = true;
+  const HONEY = new THREE.Color(0xd6ba84), DEEP = new THREE.Color(0xa8926c), PALE = new THREE.Color(0xf6eacc), BLAST = new THREE.Color(0xfff2d6), PADDUST = new THREE.Color(0x7c6c84);
+
+  const buildGround = (x0, z0, x1, z1, step, minR, tile, y, hole) => {
+    const nx = Math.round((x1 - x0) / step), nz = Math.round((z1 - z0) / step);
+    const geo = new THREE.PlaneGeometry(x1 - x0, z1 - z0, nx, nz); geo.rotateX(-Math.PI / 2); geo.translate((x0 + x1) / 2, 0, (z0 + z1) / 2);
+    const pos = geo.attributes.position, col = new Float32Array(pos.count * 3), uv = geo.attributes.uv, c = new THREE.Color();
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), z = pos.getZ(i), s = sample(x, z, minR);
+      /* the coarse far ground drops well under the fine one wherever the fine one lies, so it never pokes through it */
+      const under = hole && x > hole[0] + step && x < hole[2] - step && z > hole[1] + step && z < hole[3] - step;
+      pos.setY(i, (under ? -12 : s.h) + (y || 0)); uv.setXY(i, x / tile, z / tile);
+      groundColor(x, z, s, c);
+      col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.computeVertexNormals();
+    const mat = new THREE.MeshStandardMaterial({ map: grit, bumpMap: bump, bumpScale: 1.2, vertexColors: true, roughness: 0.97, metalness: 0, envMapIntensity: 0.7 });
+    mat.name = 'lunar-regolith-dirt'; mat.userData.txSurface = 'dirt';
+    const g = new THREE.Mesh(geo, mat); g.receiveShadow = true; g.castShadow = true; g.userData.txGround = true; g.userData.txBevel = false;
+    LOCAL.add(g); return g;
+  };
+  /* the regolith's colour at a point: honey mottle, crater floors, fresh ejecta, the blast apron and the dark dust at the pads */
+  function groundColor(x, z, s, c) {
+      const m = fbm(x / 60, z / 60, 31, 4);
+      c.copy(HONEY).lerp(DEEP, Math.max(0, (0.5 - m) * 1.6)).lerp(PALE, Math.max(0, (m - 0.55) * 1.4));
+      c.lerp(DEEP, s.floor * 0.35); c.lerp(PALE, Math.min(1, s.ejecta) * 0.85);
+      /* THE BLAST APRON: scoured paler ground around the lander, rayed, fading out by 15 m */
+      /* Round 3: no painted rays. A faint scoured paling, even all round, and the furrows in sample() carry the streaks */
+      if (s.dl < 16) { const k = Math.pow(1 - s.dl / 16, 1.2) * (0.8 + 0.2 * fbm(x / 3, z / 3, 41, 2)); c.lerp(BLAST, Math.min(1, k * 0.28)); }
+      /* darker disturbed dust right round the pads, so the lander stands on a dark ring inside the pale apron */
+      if (s.dl < 4.2) c.lerp(PADDUST, Math.pow(1 - s.dl / 4.2, 0.6) * 0.7);
+      return c;
+  }
+  /* finer facets near the camera, so a crater rim's long shadow has no saw teeth */
+  buildGround(-190, -360, 190, 0, 0.76, 0, 3.0, 0);
+  buildGround(-120, 0, 120, 70, 0.28, 0, 3.0, 0);
+  buildGround(-9000, -14000, 9000, 160, 40, 14, 3.0, -0.6, [-190, -360, 190, 70]);
+
+  /* ---- THE RING: a shallow groove pressed into the regolith, its floor cream, two low lips of displaced regolith. Its radius
+   * is RING_R = FIG.m1_target_m / 2 metres, the same metres the lander is built in. ---- */
+  const CREAM = new THREE.Color(0xf6ecd6), LIP = new THREE.Color(0xe6c994), WALL = new THREE.Color(0xd6ba86), EDGE = new THREE.Color(0xd2b47e);
+  /* the trench's cross section, metres from the centre line: low lips of thrown out regolith, two walls, a cream dusted floor */
+  /* out to 4 m either side the ring mesh IS the ground (a finely tessellated skirt in the ground's own colour), so no coarse
+   * ground facet meets the trench and nothing throws a stepped shadow into it */
+  const G = 'ground', FLOOR = -0.3;
+  const prof = [[-4.0, 0, G], [-3.4, 0, G], [-2.8, 0, G], [-2.2, 0, G], [-1.6, 0, G], [-1.0, 0.1, LIP], [-0.52, FLOOR + 0.05, WALL], [-0.36, FLOOR, CREAM],
+    [0.36, FLOOR, CREAM], [0.52, FLOOR + 0.05, WALL], [1.0, 0.1, LIP], [1.6, 0, G], [2.2, 0, G], [2.8, 0, G], [3.4, 0, G], [4.0, 0, G]];
+  const CI = prof.findIndex((p) => p[2] === CREAM);
+  const lipK = (a, side) => 0.45 + 1.1 * vnoise(a * 23 + side * 7, side, 61);
+  { const SEG = 1400, verts = [], cols = [], uvs = [], idx = [], gc = new THREE.Color();
+    for (let s = 0; s <= SEG; s++) { const a = s / SEG * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+      prof.forEach((p) => { const r = RING_R + p[0], x = ca * r, z = sa * r, sm = sample(x, z, 0, true), lip = p[2] === LIP ? lipK(a, p[0] > 0 ? 1 : 0) : 1;
+        verts.push(x, sm.h + p[1] * lip + (p[2] === G ? (Math.abs(p[0]) > 3.9 ? 0 : 0.015) : 0.02), z); uvs.push(x / 3.0, z / 3.0);
+        let cc; if (p[2] === G) cc = groundColor(x, z, sm, gc).clone(); else { cc = p[2].clone(); if (p[2] !== CREAM) { cc.lerp(PALE, Math.min(1, sm.ejecta) * 0.85); cc.lerp(DEEP, sm.floor * 0.3); } }
+        cols.push(cc.r, cc.g, cc.b); }); }
+    const P = prof.length; for (let s = 0; s < SEG; s++) for (let k = 0; k < P - 1; k++) { const a = s * P + k, b = a + 1, c2 = a + P, d = c2 + 1; idx.push(a, c2, b, b, c2, d); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); geo.setIndex(idx); geo.computeVertexNormals();
+    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.97, metalness: 0, map: grit, bumpMap: bump, bumpScale: 1.2, envMapIntensity: 0.7 });
+    mat.name = 'lunar-regolith-groove'; mat.userData.txSurface = 'dirt';
+    const ring = new THREE.Mesh(geo, mat); ring.receiveShadow = true; ring.castShadow = true; ring.userData.txBevel = false; ring.userData.txGround = true; ring.name = 'target-ring'; LOCAL.add(ring);
+    /* CHECK the ring drawn against the figure: the floor's centre line, measured off the geometry, is FIG.m1_target_m across */
+    let rmin = 1e9, rmax = -1e9; for (let i = 0; i < verts.length; i += 3 * P) { const k = i + 3 * CI; const a = Math.hypot(verts[k], verts[k + 2]), b = Math.hypot(verts[k + 3], verts[k + 5]); const mid = (a + b) / 2; rmin = Math.min(rmin, mid); rmax = Math.max(rmax, mid); }
+    if (Math.abs(rmin * 2 - TARGET_D) > 0.01 || Math.abs(rmax * 2 - TARGET_D) > 0.01) throw new Error('the ring is ' + (rmin * 2).toFixed(2) + ' to ' + (rmax * 2).toFixed(2) + ' m across, FIG says ' + TARGET_D);
+    document.body.dataset.ringDiameterM = (rmin * 2).toFixed(2);
+    /* the cream dust on the trench floor, a film a centimetre over it, so the floor holds cream where the wall shades it */
+    const band = new THREE.RingGeometry(RING_R - 0.36, RING_R + 0.36, 1400, 1); band.rotateX(-Math.PI / 2);
+    const bp = band.attributes.position; for (let i = 0; i < bp.count; i++) bp.setY(i, sample(bp.getX(i), bp.getZ(i), 0, true).h + FLOOR + 0.035);
+    band.computeVertexNormals();
+    const cm = new THREE.MeshStandardMaterial({ color: 0xf6ecd6, emissive: 0xf0dcb8, emissiveIntensity: 0.22, roughness: 0.92, metalness: 0, map: grit });
+    cm.name = 'target-groove-cream-dust'; cm.userData.txSurface = false;
+    const bm2 = new THREE.Mesh(band, cm); bm2.receiveShadow = true; bm2.userData.txBevel = false; bm2.userData.txGround = true; LOCAL.add(bm2); }
+
+  /* ---- THE LANDER, refined: the chassis model with FIG.m1_instruments instrument mounts on its deck, a dish and a mast ---- */
+  const lander = K.make('lunar_lander', { legs: 4, rovers: 0, lensGlow: false });
+  const INST = new THREE.Group(); INST.name = 'instruments';
+  { const white = CH.whiteMat(K), silver = CH.silverFoilMat(K), gold = CH.foilMat(K), alu = CH.aluMat(K), lens = CH.lensMat(K);
+    const mats = [white, silver, gold, white, alu, silver, white, gold, silver, white];
+    for (let i = 0; i < N_INST; i++) { const a = (i + 0.5) / N_INST * Math.PI * 2, m = mats[i % mats.length], kind = i % 3, g = new THREE.Group();
+      if (kind === 0) { const b = TXT.roundedBox(0.2, 0.16, 0.16, 0.025, m); b.position.y = 0.08; g.add(b); const l = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.03, 16), lens); l.rotation.x = Math.PI / 2; l.position.set(0, 0.1, 0.09); g.add(l); }
+      else if (kind === 1) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.22, 20), m); c.position.y = 0.11; g.add(c); const t = new THREE.Mesh(new THREE.SphereGeometry(0.07, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), alu); t.position.y = 0.22; g.add(t); }
+      else { const b = TXT.roundedBox(0.16, 0.1, 0.24, 0.02, m); b.position.y = 0.05; g.add(b); const p = TXT.roundedBox(0.04, 0.18, 0.04, 0.01, alu); p.position.set(0.04, 0.17, 0); g.add(p); }
+      g.position.set(Math.cos(a) * 0.74, 1.62, Math.sin(a) * 0.74); g.rotation.y = -a; g.userData.instrument = true; INST.add(g); }
+    lander.add(INST);
+    /* a high gain dish on a short mast and a low gain whip: not instruments, so not counted */
+    const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.5, 10), alu); mast.position.set(-0.2, 1.9, -0.25); lander.add(mast);
+    const dish = TXT.lathe([[0, 0], [0.12, 0.012], [0.24, 0.05], [0.3, 0.085], [0.3, 0.095], [0.24, 0.06], [0.12, 0.022], [0, 0.01]], white, { segments: 40 });
+    dish.rotation.set(-0.9, 0.4, 0); dish.position.set(-0.2, 2.15, -0.25); lander.add(dish);
+    const whip = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.7, 8), alu); whip.position.set(0.5, 1.95, 0.35); lander.add(whip); }
+  { let n = 0; INST.children.forEach((c) => { if (c.userData.instrument) n++; });
+    if (n !== N_INST) throw new Error('the deck carries ' + n + ' instrument mounts, FIG says ' + N_INST); document.body.dataset.instruments = n; }
+  lander.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  { const p = wp(LZ[0], 0, LZ[1]); lander.position.set(p[0], 0, p[2]); lander.rotation.y = YAW + 0.55; }
+  /* the foil brighter: more of the sky and the key in it, so the body reads gold at feed size */
+  lander.traverse((m) => { if (m.isMesh && m.material && m.material.name === 'sp-foil') { m.material = m.material.clone(); m.material.envMapIntensity = 2.2; m.material.roughness = 0.24; m.material.emissive = new THREE.Color(0x4a3010); m.material.emissiveIntensity = 0.5; } });
+  /* the top deck in bright silver foil, so the sun flashes off it */
+  const deckFoil = K.mat('lander-deck-silver-foil', { color: 0xfff6e6, metalness: 0.55, roughness: 0.22, envMapIntensity: 1.6, emissive: 0xffe6c0, emissiveIntensity: 0.55 }, true);
+  lander.traverse((m) => { if (m.isMesh && m.material && (m.material.name === 'sp-cell' || m.material.name === 'sp-silverfoil')) m.material = deckFoil; });
+  TXT.add(R, lander); TXT.contact(R, lander);
+  /* the far plain beyond the heightfield's edge: an engine ground laid well below both meshes, so it never fights them */
+  TXT.ground(R, { surface: 'dirt', color: 0xc9ad80, size: 40000, tile: 8, y: -3, seed: 1205 });
+  /* each footpad pressed into the regolith: a soft dark dimple under it */
+  { const dimTex = CH.canvasTex(THREE, 64, 64, (g, w, h) => { const gr = g.createRadialGradient(32, 32, 2, 32, 32, 32); gr.addColorStop(0, 'rgba(50,34,80,0.9)'); gr.addColorStop(0.5, 'rgba(50,34,80,0.5)'); gr.addColorStop(1, 'rgba(60,40,70,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    for (let l = 0; l < 4; l++) { const a = Math.PI / 4 + l * Math.PI / 2 - 0.55, q = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 1.25), new THREE.MeshBasicMaterial({ map: dimTex, transparent: true, depthWrite: false }));
+      q.rotation.x = -Math.PI / 2; const lx = LZ[0] + Math.cos(a) * 1.65, lz = LZ[1] + Math.sin(a) * 1.65; q.position.set(lx, 0.02, lz); q.material.userData.txSurface = false; q.name = 'pad-dimple'; LOCAL.add(q); } }
+
+  /* ---- BOULDERS: a few on the fresh craters' rims and one pair out on the plain, none in the ring's band ---- */
+  { let placed = 0; const fresh = craters.filter((c) => c.fresh && c.r > 3 && c.r < 16 && c.z > -260 && Math.abs(c.x) < 160);
+    fresh.slice(0, 14).forEach((c, i) => { const nb = 2 + Math.floor(rng() * 3); for (let k = 0; k < nb; k++) { const a = rng() * 6.283, d = c.r * (1.05 + rng() * 0.5), x = c.x + Math.cos(a) * d, z = c.z + Math.sin(a) * d;
+        if (Math.abs(Math.hypot(x, z) - RING_R) < 4 || Math.hypot(x - LZ[0], z - LZ[1]) < 14) continue;
+        const s = 0.5 + rng() * c.r * 0.12, b = K.make('regolith_boulder', { s, seed: 30 + i * 7 + k }); b.position.set(x, sample(x, z).h - s * 0.12, z); b.rotation.y = rng() * 6; LOCAL.add(b); placed++; } });
+    document.body.dataset.boulders = placed; }
+  /* small boulders beyond the blast apron, where the plume did not sweep */
+  { for (let k = 0; k < 11; k++) { const a = rng() * 6.283, d = 19 + rng() * 14, x = LZ[0] + Math.cos(a) * d, z = LZ[1] + Math.sin(a) * d;
+      if (QUIET(x, z) || Math.abs(Math.hypot(x, z) - RING_R) < 3) continue; const s2 = 0.3 + rng() * 0.6, b = K.make('regolith_boulder', { s: s2, seed: 300 + k }); b.position.set(x, sample(x, z).h - s2 * 0.1, z); b.rotation.y = rng() * 6; LOCAL.add(b); } }
+  const bm = K.mat('lunar-boulder-rock', { color: 0xc4a47a, roughness: 0.95, metalness: 0 }, true);
+  LOCAL.traverse((m) => { if (m.isMesh && m.material && m.material.name === 'sp-regolith') { m.material = bm; m.castShadow = true; m.receiveShadow = true; } });
+
+  /* ---- CAMERA: level, with the frustum shifted down so the horizon is a thin band at HORIZON_Y ---- */
+  { const from = wp(...CAM), ahead = wp(0, CAM_H, DH - 100);
+    TXT.frame(R, { from, look: ahead });
+    const fullH = 2 * (1350 - HORIZON_Y);
+    R.camera.fov = 2 * Math.atan((fullH / 2) / F) * 180 / Math.PI; R.camera.aspect = 1080 / fullH;
+    R.camera.setViewOffset(1080, fullH, 0, fullH / 2 - HORIZON_Y, 1080, 1350); R.camera.updateProjectionMatrix(); R.camera.updateMatrixWorld(true);
+    /* CHECK the shot: the ring's near arc lands on NEAR_Y, and the lander stands off the ring centre on screen */
+    const n = CH.project(THREE, R, wp(0, 0, RING_R)), c = CH.project(THREE, R, wp(0, 0, 0)), L = CH.project(THREE, R, wp(LZ[0], 0, LZ[1]));
+    if (Math.abs(n[1] - NEAR_Y) > 6) throw new Error('the shot missed: near arc at ' + Math.round(n[1]));
+    if (Math.hypot(L[0] - c[0], L[1] - c[1]) < 150) throw new Error('the lander reads as centred on the ring'); }
+
+  /* ---- SKY: a thin deep cobalt band, the sun's glow on the left, no stars in daylight ---- */
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2wonder, { zenith: 0x1a2c96, horizon: 0x3550c8, haze: 0x4f62d0, ground: 0x5a5aa8, sun: 0xffd2a0, sunDisc: 0, glow: 0.45, horizonGlow: 0.3, span: 0.35, clouds: 0, stars: 0, skyEl: KEY.el, fogDensity: 0.0004 }));
+  if (R.scene.fog) { R.scene.fog.density = 0.00042; R.scene.fog.color.set(0x5866c8); }
+  const spec = CH.rigSpec(W, 120, 4096);
+  spec.ambient = Object.assign({}, spec.ambient, { color: 0x7466e8, i: 0.6 });
+  spec.key = Object.assign({}, spec.key, { color: 0xffd9a4 });
+  spec.fill = Object.assign({}, spec.fill, { color: 0x6658e8, i: 0.95 });
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts(wp(6, 0, 20), { distance: 500, shadowFar: 1200, normalBias: 0.03 }), { light: KEY }));
+  CH.unacne(R, 0.04);
+  /* a crisp key: small penumbra and a tight map, so the legs throw clean streaks and the trench walls don't stair step */
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.mapSize.set(8192, 8192); if (l.shadow.map) { l.shadow.map.dispose(); l.shadow.map = null; } l.shadow.radius = 2; } });
+  /* the sun's flash off the silver deck */
+  /* Round 3: no additive glow on the deck; the foil's own specular carries the flash */
+  /* the key's pool on the lander and its apron, on the key's own bearing, so the subject is lit a step over the plain */
+  CH.pool(THREE, TXT, R, wp(LZ[0], 0, LZ[1]), { radius: 4.5, i: 1.1, color: 0xffe2b8 });
+
+  /* ---- LABELS: plain pills, each by a short leader to what it names ---- */
+  const pin = (id, P, dx, dy) => { const at = CH.project(THREE, R, P), el = document.getElementById(id), b = el.getBoundingClientRect();
+    let x = at[0] + dx - b.width / 2, y = at[1] + dy - b.height / 2; x = Math.max(80, Math.min(1000 - b.width, x));
+    el.style.left = Math.round(x) + 'px'; el.style.top = Math.round(y) + 'px';
+    const ex = Math.max(x + 18, Math.min(x + b.width - 18, at[0])), ey = dy < 0 ? y + b.height : y;
+    CH.leader(THREE, R, [ex, ey], P, id); };
+  { const a = 1.47, P = wp(Math.cos(a) * RING_R, 0.1, Math.sin(a) * RING_R); pin('lab-ring', P, 60, -44); }   /* named on the near arc, under the lander's side */
+  pin('lab-inst', wp(LZ[0], 2.9, LZ[1]), 40, -110);
+
+  TXT.add(R, LOCAL); LOCAL.traverse((m) => { if (m.name === 'pad-dimple') { m.castShadow = false; m.receiveShadow = false; } });
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.48, fade: 240 });
+  CH.seat(cx, { sel: '.kick', a: 0.32, fade: 80 });
+  CH.seat(cx, { sel: '.count', a: 0.45, fade: 80 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.42, height: 200 });
+  CH.seat(cx, { sel: '.tx-site', a: 0.4, fade: 70 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

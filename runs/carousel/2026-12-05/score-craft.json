@@ -1,0 +1,27 @@
+{"judge":"craft","run":"2026-12-05","carousel_no":95,
+"criteria":[
+{"name":"artwork_craft","weight":0.22,"score":7.0,"why":"Five frames hold up as bespoke work: the cover, the sunk-cell slab, the sundial fan of 14 shadows plus an open outline, the cobalt crater pool and the lens macro with the lemon cell. Three lean on defaults: on 08 the hall is cropped off the right and bottom so the 4x ratio its dossier promised can't be read and the frame is one lavender value. On 06 the rovers and housings hang in mid-air, and on 09 the technician is a headless mannequin and the leg reads as a floor buffer."},
+{"name":"deck_coherence","weight":0.12,"score":7.5,"why":"The spine holds across all nine and lemon keeps its one meaning on 01, 02 and 07. The warm Moon half cutting to the cool Texas half is declared as the turn. The first Blue Ghost is three different models on 01, 03 and 04."},
+{"name":"claim_integrity","weight":0.20,"score":8.0,"why":"Every slide numeral traces to figures.json and on to its claim, and the three refused joins stay apart. Every source is Firefly's own release. The 4x floor ratio on 08 and the 100 m ring on 03 can't be checked at feed size."},
+{"name":"story_and_stakes","weight":0.16,"score":7.0,"why":"What, who, where and when are all named. The Texas stake first appears on slide 8 with no amount or local consequence. A Texan has nothing to act on."},
+{"name":"sequence_and_momentum","weight":0.10,"score":7.5,"why":"The cover earns the swipe, 02 pays at once, the deck turns cleanly at 07. The close lands softly and 06 could move without loss."},
+{"name":"voice","weight":0.10,"score":7.5,"why":"Clean and on register; 'picked its own ground' and 'Each shadow marks a day' are good lines. The run of 'Firefly says' attributions reads like compliance and 'Design done for a sunrise landing' is clipped."},
+{"name":"variety","weight":0.10,"score":8.0,"why":"First space deck in the window, breaking three infrastructure decks, with lemon as chosen ground and the wonder palette new. The full-bleed scene with a low-left headline is familiar."}
+],
+"weighted_score":7.46,"hard_fails":[],"ship":true,
+"ship_note":"Round 3 is the cap, so the deck ships at its score with the shortfall named. No hard fail: machine_qa 0 fails, every numeral traces, the topic clears the 30 day window.",
+"defects_ranked":[
+"08: the hall runs off the right and bottom edges so the 4x comparison can't be checked, against its own acceptance line, and the frame is one flat value",
+"06: payloads float above the deck with no mounts or shadows; a faint rectangle edge shows behind the headline",
+"09: headless mannequin technician, a leg with no lander reads as a floor buffer, headline breaks the right safe margin",
+"01/03/04: the first Blue Ghost is three different models",
+"03: the 100 m ring shows only as a blurred near arc and a hairline far side"
+],
+"one_sentence_fix":"Rebuild slide 8 so both rooms sit whole side by side at a measured 1:4 floor area with a honey key pool on the hall floor.",
+"artwork_weakest_frames":[
+{"slide":8,"problem":"Hall cropped off right and bottom, 4x comparison unreadable, one lavender value under cool even light.","fix":"Pull the camera back about 30 percent so both rooms sit whole, add a honey key pool on the hall floor, darken the sweep around it."},
+{"slide":6,"problem":"Rovers and housings hover with no support; a ghost rectangle edge behind the headline.","fix":"Seat the payloads on the deck with contact shadows or draw thin leaders to mount points; remove the stray plane."},
+{"slide":9,"problem":"Headless mannequin technician and a leg with no lander attached.","fix":"Crop the technician out or reframe to gloved hands, bring the deck edge and foil body into the top-left corner, match slide 1's silver pad."},
+{"slide":3,"problem":"The ring is a blurred near arc and hairline far side.","fix":"Raise the camera or shorten the lens so the whole ring sits in frame as a lit trench."},
+{"slide":4,"problem":"A different lander model from slides 1 and 3.","fix":"Use the slide 1 model as the gnomon."}
+]}

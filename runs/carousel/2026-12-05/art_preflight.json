@@ -1,0 +1,240 @@
+{
+  "version": 2,
+  "selected": [
+    1,
+    7,
+    9
+  ],
+  "inputs": {
+    "slides/slide-01.html": "2e8d0d4a8d47d8be8d8fcb7efea45e1e170303fcd43194a6f395d66548b1ac55",
+    "render/slide-01.png": "285f14daca94406db8019f3f8774bd69455199a1c6823657dd4cf2ff92d42729",
+    "assets/js/deck/2026-12-05-southpole-bespoke.js": "3e9899a86f8281835fc864900928e3b493b565a16ce3ca7bddacccc6516498f7",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-07.html": "f4dd07c26718ebb15b56792f36a190b72c18ec22402965fc93689b22fe521130",
+    "render/slide-07.png": "cba263592ec530e7680874e0474e5532988a1b464607bf55b0cb95792cd4edb1",
+    "slides/slide-09.html": "0de6d43c10c4c7379d5934cac92f1bb410c3a3cd73f5c0bbef2e23e1e369d375",
+    "render/slide-09.png": "8c8b7c5d39db528787c65142b9220af7e8f48b37c97d3e7147efca451a70146d"
+  },
+  "value_measurements": [
+    {
+      "frame": "slide-01.png",
+      "median_L": 52.5,
+      "mid": 0.695,
+      "dark": 0.04,
+      "grey_mid": 0.021,
+      "vivid": 0.459,
+      "median_C": 29.2
+    },
+    {
+      "frame": "slide-07.png",
+      "median_L": 49.4,
+      "mid": 0.433,
+      "dark": 0.028,
+      "grey_mid": 0.006,
+      "vivid": 0.653,
+      "median_C": 45.8
+    },
+    {
+      "frame": "slide-09.png",
+      "median_L": 53.8,
+      "mid": 0.74,
+      "dark": 0.021,
+      "grey_mid": 0.07,
+      "vivid": 0.615,
+      "median_C": 37.3
+    }
+  ],
+  "review": {
+    "decision": "accept",
+    "inputs": {
+      "slides/slide-01.html": "2e8d0d4a8d47d8be8d8fcb7efea45e1e170303fcd43194a6f395d66548b1ac55",
+      "render/slide-01.png": "285f14daca94406db8019f3f8774bd69455199a1c6823657dd4cf2ff92d42729",
+      "assets/js/deck/2026-12-05-southpole-bespoke.js": "3e9899a86f8281835fc864900928e3b493b565a16ce3ca7bddacccc6516498f7",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-07.html": "f4dd07c26718ebb15b56792f36a190b72c18ec22402965fc93689b22fe521130",
+      "render/slide-07.png": "cba263592ec530e7680874e0474e5532988a1b464607bf55b0cb95792cd4edb1",
+      "slides/slide-09.html": "0de6d43c10c4c7379d5934cac92f1bb410c3a3cd73f5c0bbef2e23e1e369d375",
+      "render/slide-09.png": "8c8b7c5d39db528787c65142b9220af7e8f48b37c97d3e7147efca451a70146d"
+    },
+    "frames": [
+      {
+        "slide": 1,
+        "role": "cover",
+        "subject": "Firefly's lander seen from above and behind its shoulder on the right third over a honey cratered plain at sunrise: faceted orange foil body, white radiator panels, a deck of blue solar cells with two rover cylinders, a dish and masts, four silver legs with dished footpads, a faint plume. Craters filled with violet shade, dozens of rocks throwing long violet shadows, one lemon oval of ground ahead of the lander left of centre.",
+        "visual_consequence": "Without the headline a reader sees a machine over rough ground full of long hazard shadows and exactly one smooth yellow patch it is heading for, chosen safe ground. The accent appears nowhere else. The lander reads as a lander at 432 px.",
+        "weakness": "The lemon patch is a flat oval with a soft airbrushed edge that ignores the terrain's shading and holds a small white pebble near its left edge. The regolith under the type shows repeating blotches, the foil looks faceted, and the rover cylinders look like toys.",
+        "repair": "Remove the pebble inside the patch, give it a crisp edge and let the key and micro relief shade its lemon.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "slides/slide-01.html": "2e8d0d4a8d47d8be8d8fcb7efea45e1e170303fcd43194a6f395d66548b1ac55",
+          "render/slide-01.png": "285f14daca94406db8019f3f8774bd69455199a1c6823657dd4cf2ff92d42729",
+          "assets/js/deck/2026-12-05-southpole-bespoke.js": "3e9899a86f8281835fc864900928e3b493b565a16ce3ca7bddacccc6516498f7",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+        }
+      },
+      {
+        "slide": 7,
+        "role": "evidence",
+        "subject": "A generic white machined sensor housing on an integration stand: rounded square body, four recessed fasteners, white bezel, domed glass window, a knurled side connector and cable, over a cobalt mount block, aluminium clamp collar and bolted base disc. Two identical heads on cobalt stands recede out of focus to the right in a white and cobalt cleanroom.",
+        "visual_consequence": "The dome holds a sunrise crater field with exactly one lemon cell, ground the machine has picked, now inside a Texas built eye. The blurred row of identical heads reads as production of the same device, carrying 'across the spacecraft' without the text. No invented sensor detail.",
+        "weakness": "The lemon cell is a nearly flat quadrilateral that reads more as an overlay than a cell bent by the dome. The stand in the bottom third sits under the navy foot wash so its honey light and contact shadow are mostly lost.",
+        "repair": "Project the lemon cell through the dome distortion and lift the foot wash about 120 px so the collar and contact shadow stay in the honey key.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-05-southpole-bespoke.js": "3e9899a86f8281835fc864900928e3b493b565a16ce3ca7bddacccc6516498f7",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-07.html": "f4dd07c26718ebb15b56792f36a190b72c18ec22402965fc93689b22fe521130",
+          "render/slide-07.png": "cba263592ec530e7680874e0474e5532988a1b464607bf55b0cb95792cd4edb1"
+        }
+      },
+      {
+        "slide": 9,
+        "role": "close",
+        "subject": "One lander leg seen low with a long lens: a gold foil shock strut with cobalt bands and collar from the top left down through a white cylinder and cobalt sleeve to a ball joint on a gold dished footpad with a silver rim, on warm white epoxy with a long attached violet shadow, before a cobalt test stand column, lavender wall panels on recessed seams, a glowing light bank and a technician in white at left.",
+        "visual_consequence": "The low raking light and long violet shadow from the Moon frames now fall on a cleanroom floor in Texas, so 'still ahead' reads from the picture. No counted tags and no accent, so no launch order is drawn. The strut and pad span more than half the frame width at 432 px.",
+        "weakness": "The darker type backing is a feathered navy violet wash with no edge, not a plate, though it dulls the strut's highlight at top left. With no lander body attached the leg can be misread as a floor buffer, the gold pad doesn't match slide 1's silver, brown floor grains read as dirt, and the headless technician looks like a mannequin.",
+        "repair": "None needed for the contrast change. If touched again, match slide 1's silver pad and show a sliver of the deck edge or fixture mount.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-05-southpole-bespoke.js": "3e9899a86f8281835fc864900928e3b493b565a16ce3ca7bddacccc6516498f7",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-09.html": "0de6d43c10c4c7379d5934cac92f1bb410c3a3cd73f5c0bbef2e23e1e369d375",
+          "render/slide-09.png": "8c8b7c5d39db528787c65142b9220af7e8f48b37c97d3e7147efca451a70146d"
+        }
+      }
+    ]
+  },
+  "plan": {
+    "hardest_frame": 7,
+    "visual_argument": "The shadow is both the hazard and the evidence. A low sunrise sun hides a rock in a shadow many times its size, and that same shadow is what lets a lander's camera find the rock and choose a safe patch. The Moon frames descend toward a landing and an unchosen next site; the Texas frames pull back from the camera being built into more spacecraft to the room and the footpad on its floor.",
+    "build_risk": "Frame 7 must make a curved camera glass hold a readable reflected crater field with one lemon cell at 432 px, inside a white cleanroom that must not fall to grey mid tones. Fallback after one repair: render the crater field to an environment map for the glass; if that muddies, crop to the housing with the reflection as a lit disc in the glass.",
+    "distinct_from_recent": "Nine different lunar and Texas places, each built for its own beat, where the last four decks stood on Earth: December 4th a transmission line and a hundred lit windows, December 3rd a fence at Lubbock, December 2nd levy pillars. Lemon marks chosen ground, a use of the accent no recent deck has made."
+  },
+  "frame_inputs": {
+    "1": {
+      "slides/slide-01.html": "2e8d0d4a8d47d8be8d8fcb7efea45e1e170303fcd43194a6f395d66548b1ac55",
+      "render/slide-01.png": "285f14daca94406db8019f3f8774bd69455199a1c6823657dd4cf2ff92d42729",
+      "assets/js/deck/2026-12-05-southpole-bespoke.js": "3e9899a86f8281835fc864900928e3b493b565a16ce3ca7bddacccc6516498f7",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+    },
+    "7": {
+      "assets/js/deck/2026-12-05-southpole-bespoke.js": "3e9899a86f8281835fc864900928e3b493b565a16ce3ca7bddacccc6516498f7",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-07.html": "f4dd07c26718ebb15b56792f36a190b72c18ec22402965fc93689b22fe521130",
+      "render/slide-07.png": "cba263592ec530e7680874e0474e5532988a1b464607bf55b0cb95792cd4edb1"
+    },
+    "9": {
+      "assets/js/deck/2026-12-05-southpole-bespoke.js": "3e9899a86f8281835fc864900928e3b493b565a16ce3ca7bddacccc6516498f7",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-09.html": "0de6d43c10c4c7379d5934cac92f1bb410c3a3cd73f5c0bbef2e23e1e369d375",
+      "render/slide-09.png": "8c8b7c5d39db528787c65142b9220af7e8f48b37c97d3e7147efca451a70146d"
+    }
+  },
+  "needs_review": [],
+  "shipped_inputs": {
+    "slides/slide-01.html": "2e8d0d4a8d47d8be8d8fcb7efea45e1e170303fcd43194a6f395d66548b1ac55",
+    "slide-01.png": "285f14daca94406db8019f3f8774bd69455199a1c6823657dd4cf2ff92d42729",
+    "slides/slide-07.html": "f4dd07c26718ebb15b56792f36a190b72c18ec22402965fc93689b22fe521130",
+    "slide-07.webp": "9f9742a5d2fedffe8122bc18a64ef9d744467fc618ee9bbc31818ea0f8afd979",
+    "slides/slide-09.html": "0de6d43c10c4c7379d5934cac92f1bb410c3a3cd73f5c0bbef2e23e1e369d375",
+    "slide-09.png": "8c8b7c5d39db528787c65142b9220af7e8f48b37c97d3e7147efca451a70146d"
+  },
+  "encodings": [
+    {
+      "to": "slide-01.png",
+      "to_sha256": "285f14daca94406db8019f3f8774bd69455199a1c6823657dd4cf2ff92d42729",
+      "from_sha256": "285f14daca94406db8019f3f8774bd69455199a1c6823657dd4cf2ff92d42729",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-07.webp",
+      "to_sha256": "9f9742a5d2fedffe8122bc18a64ef9d744467fc618ee9bbc31818ea0f8afd979",
+      "from_sha256": "cba263592ec530e7680874e0474e5532988a1b464607bf55b0cb95792cd4edb1",
+      "psnr_db": 40.901
+    },
+    {
+      "to": "slide-09.png",
+      "to_sha256": "8c8b7c5d39db528787c65142b9220af7e8f48b37c97d3e7147efca451a70146d",
+      "from_sha256": "8c8b7c5d39db528787c65142b9220af7e8f48b37c97d3e7147efca451a70146d",
+      "psnr_db": 999.0
+    }
+  ]
+}

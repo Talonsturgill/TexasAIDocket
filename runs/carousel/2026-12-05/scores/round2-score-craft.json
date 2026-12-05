@@ -1,0 +1,27 @@
+{"judge":"craft","run":"2026-12-05","carousel_no":95,
+"criteria":[
+{"name":"artwork_craft","weight":0.22,"score":7.0,"why":"Each of the nine is plainly its own commission and 2, 4 and 7 are each a real idea. The showstopper test fails on 3, 8 and 9: 3's lander is about 4 percent of the frame in a starburst apron with blotchy shapes under the dek, 8 is a small model floating on flat cobalt with the lower 40 percent empty. 9 is a dish-like footpad in a primitive box room with a hard wall seam and type on a visible wash."},
+{"name":"deck_coherence","weight":0.12,"score":8.0,"why":"The spine holds on all nine, lemon only for safe ground on 1, 2 and 7. The Moon half descends and the Texas half pulls back, the declared camera move. 8's flat electric blue and 9's pale lavender box sit slightly outside the honey-lit world."},
+{"name":"claim_integrity","weight":0.20,"score":8.0,"why":"Every slide numeral traces to claims and the refused joins are kept apart. All sourcing is Firefly's own releases. The cover's present tense about a 2029 lander leans past c13 and c14."},
+{"name":"story_and_stakes","weight":0.16,"score":6.5,"why":"What happened and who said it are clear. The Texas stake is one frame. Nothing tells a Texan what they could do, so it reads as a space topic with a Texas stop."},
+{"name":"sequence_and_momentum","weight":0.10,"score":7.5,"why":"The cover earns the swipe, 2 pays at once, 7 is a real turn. 5 and 6 could swap. The close lands softly because its picture carries nothing of the missions ahead."},
+{"name":"voice","weight":0.10,"score":7.0,"why":"Clean and within house rules. 'That is Firefly's...' on 3 and 4 is an awkward attribution tic and 'Design done for a sunrise landing' is clipped. Nothing reads as a Texan's voice beyond place names."},
+{"name":"variety","weight":0.10,"score":8.0,"why":"First space deck in the window, a new wonder palette and new camera moves. The hero object over lit ground with a headline lower left is familiar."}
+],
+"weighted_score":7.39,"hard_fails":[],"ship":false,
+"ship_note":"No hard fail. machine_qa 0 fails. Threshold dissent only, under round 2's 7.7 rung.",
+"defects_ranked":[
+"Slide 8: cutaway floats small in a flat cobalt void, bottom 40 percent empty under the type",
+"Slide 9: art doesn't carry its sentence; primitive box room, hard wall seam, pie-dish footpad, type on a dark wash plate",
+"Slide 3: lander about 4 percent of frame in a starburst apron, blotchy shapes under the dek",
+"Slide 5: crater bowl one undifferentiated cobalt mass, rim reads cloth-like",
+"Slide 4: gnomon small, upper third a murky violet fog band",
+"Slide 6: rovers primitive boxes on wheels against a flat wall with a hard horizon stripe"
+],
+"one_sentence_fix":"Rebuild the Texas close, 8 and 9, to the standard of 2 and 4: the cleanroom on a lit sweep filling half the frame, and a close that carries the missions ahead.",
+"artwork_weakest_frames":[
+{"slide":8,"problem":"Small orthographic cutaway floats in a flat cobalt void with no ground plane, lower 40 percent empty.","fix":"Seat the rooms on a TXT.studio sweep with contact shadows, lower and push the camera until the hall spans the frame width and runs off the bottom, set the headline in the quiet by the ghost room at top."},
+{"slide":9,"problem":"Pie-dish footpad in a primitive box room with a hard wall seam, the type on a visible wash blob.","fix":"Replace the box room with cleanroom epoxy under the raking key and four footpads or legs receding in depth from FIG.missions_ahead with no launch order implied, the headline on real wall falloff."},
+{"slide":3,"problem":"Lander about 4 percent of frame, apron reads as a starburst glow, blotches under the dek.","fix":"Bring the camera in so lander and ring arc own the middle third, replace the additive ray texture with displaced streaks, calm the foreground under the type."},
+{"slide":5,"problem":"Bowl a single flat cobalt mass, rim soft and cloth-like, no subject.","fix":"Add a sunlit far inner wall catching the grazing key and crisp boulders on the near crest with long shadows."}
+]}

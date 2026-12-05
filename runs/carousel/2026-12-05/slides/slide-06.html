@@ -1,0 +1,267 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-05, frame 6 of 9, WHAT IT CARRIES. A low three quarter view in the wonder studio: the lander stands
+     on the seamless honey sweep with its contact shadow, filling the bottom half, its crinkled gold foil, dished pads and
+     thruster quads at the cover's fidelity. Its payload rises in a tight stack just off its deck, FIG.instruments foil wrapped
+     instrument housings in the low tier and FIG.rovers rocker suspension rovers above them, and Elytra, smaller and higher, with
+     its relay dish turned down. Every count is read from window.FIG and checked against what was built. No accent, no logo, no
+     legible text, no numeral in the art. Drawn to illustrate. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:200px; width:560px; text-align:left">Two rovers and three NASA instruments</h1>
+<p class="dek" data-follow="26" style="left:74px; width:470px; font-size:26px; line-height:1.38; text-align:left">Firefly plans to run the instruments for more than 12 days. Its Elytra vehicle is to place the lander in lunar orbit and relay its communications.</p>
+<div class="lab plain" id="lab-ely" style="font-size:24px">Elytra</div>
+
+<script>window.FIG = {"rovers": 2, "instruments": 3};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-05-southpole-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 24, CAM = [5.4, 2.9, 15.8], KEY = { az: -40, el: 46 };
+const DECK_AT = [600, 830];            /* where the deck's centre sits on the page: the lander owns the bottom half */
+const PS = 1.3;                        /* payloads drawn a size up so they read at feed size; drawn to illustrate */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "What it carries", counter: "06 / 09", src: "c4 c10 c11", fit: { min: 60, max: 76, maxLines: 4 } });
+  const FIG = window.FIG;
+  const NR = FIG.rovers, NI = FIG.instruments;
+  if (!(Number.isInteger(NR) && Number.isInteger(NI) && NR > 0 && NI > 0)) throw new Error('FIG rovers and instruments must be positive integers');
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 120, fog: 0 });
+  /* A SEAMLESS SWEEP: a deep cove (radius three metres) and a slow colour roll from honey floor through violet to cobalt over
+   * four metres of height, so no seam and no horizon stripe crosses the frame */
+  const sweep = TXT.studio(R, { tone: 'wonder', w: 60, d: 22, h: 16, radius: 3.2, env: 0.95, hemi: 0.6, accentStrip: 0 });
+  { const SY = Math.atan2(CAM[0], CAM[2]); sweep.rotation.y = SY; sweep.position.set(Math.sin(SY) * 4.0, 0, Math.cos(SY) * 4.0);
+    const P = sweep.geometry.attributes.position, C = sweep.geometry.attributes.color;
+    const fl = new THREE.Color(0xf2a25a), fb = new THREE.Color(0xe08a6a), vi = new THREE.Color(0x6a48c4), wl = new THREE.Color(0x2440b8), tp = new THREE.Color(0x14247a), c = new THREE.Color();
+    const sm = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+    for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i);
+      if (y < 0.002) { c.copy(fl).lerp(fb, sm((-z + 2) / 9)); }                 /* the floor warms to rose as it runs back */
+      else { c.copy(fb).lerp(vi, sm(y / 1.8)); c.lerp(wl, sm((y - 1.2) / 2.8)); c.lerp(tp, sm((y - 5) / 7)); }
+      const e = Math.abs(x) / 30; c.multiplyScalar(1 - 0.18 * e * e); C.setXYZ(i, c.r, c.g, c.b); }
+    C.needsUpdate = true; }
+
+  const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+  const cyl = (r0, r1, h, mat, seg) => new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, h, seg || 32), mat);
+  const strut = (A, B, r, mat) => { const a = new THREE.Vector3(...A), b = new THREE.Vector3(...B), m = cyl(r, r, a.distanceTo(b), mat, 10);
+    m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); return m; };
+
+  /* ---- materials ---- */
+  const sfoil = CH.silverFoilMat(K), white = CH.whiteMat(K), alu = CH.aluMat(K), steel = CH.steelMat(K), cellM = CH.cellMat(K), lens = CH.lensMat(K);
+  const darkAlu = K.mat('anodized-alu-dark', { color: 0x2c2f4a, metalness: 0.7, roughness: 0.35 }, true);
+  const fin = K.mat('radiator-fin-alu', { color: 0xdfe4ec, metalness: 0.9, roughness: 0.25 }, true);
+  const tyreM = K.mat('rover-wheel-mesh-alu', { color: 0xc4c8d2, metalness: 0.85, roughness: 0.34 }, true);
+  const hubM = K.mat('rover-hub-plastic', { color: 0x2a2848, roughness: 0.5 }, true);
+  /* CRINKLED FOIL, the cover's approach: a Voronoi of small planar facets each tilted its own way drives the bump, so the
+   * foil catches the key pane by pane; the albedo is a near even gold so the crinkle reads in the specular */
+  const voro = (() => { const N = 512, n = 340, r = CH.rng(57), S = []; for (let i = 0; i < n; i++) S.push([r() * N, r() * N, (r() - 0.5) * 2.2, (r() - 0.5) * 1.2, r()]);
+    const Hh = new Float32Array(N * N), Id = new Int16Array(N * N);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let bd = 1e9, bi = 0, bx = 0, by = 0;
+      for (let i = 0; i < n; i++) { let dx = x - S[i][0], dy = y - S[i][1]; dx -= Math.round(dx / N) * N; dy -= Math.round(dy / N) * N; const d = dx * dx + dy * dy; if (d < bd) { bd = d; bi = i; bx = dx; by = dy; } }
+      Id[y * N + x] = bi; Hh[y * N + x] = 128 + S[bi][2] * bx + S[bi][3] * by * 2.2; }
+    return { N, S, Hh, Id }; })();
+  const paint = (g, w, h, gold) => { const img = g.createImageData(voro.N, voro.N), D = img.data;
+    for (let k = 0; k < voro.N * voro.N; k++) { const st = voro.S[voro.Id[k]];
+      if (gold) { const v = 0.86 + 0.22 * st[4]; D[k * 4] = Math.min(255, 226 * v); D[k * 4 + 1] = Math.min(255, 172 * v); D[k * 4 + 2] = Math.min(255, 90 * v); }
+      else { const v = Math.max(0, Math.min(255, voro.Hh[k])); D[k * 4] = D[k * 4 + 1] = D[k * 4 + 2] = v; }
+      D[k * 4 + 3] = 255; }
+    const c2 = document.createElement('canvas'); c2.width = c2.height = voro.N; c2.getContext('2d').putImageData(img, 0, 0);
+    g.filter = gold ? 'none' : 'blur(0.8px)'; g.drawImage(c2, 0, 0, w, h); g.filter = 'none';
+    g.fillStyle = gold ? 'rgba(236,228,210,0.8)' : 'rgba(255,255,255,0.4)'; g.fillRect(0, 0.48 * h, w, 5); };
+  const fmap = CH.canvasTex(THREE, 512, 512, (g, w, h) => paint(g, w, h, true), [2, 1]), fbump = CH.canvasTex(THREE, 512, 512, (g, w, h) => paint(g, w, h, false), [2, 1]);
+  fbump.colorSpace = THREE.NoColorSpace;
+  const gold = new THREE.MeshPhysicalMaterial({ map: fmap, bumpMap: fbump, bumpScale: 2.6, color: 0xf4dca8, metalness: 0.85, roughness: 0.2, clearcoat: 0.4, clearcoatRoughness: 0.12, envMapIntensity: 0.9,
+    sheen: 1.0, sheenColor: new THREE.Color(0x6a5cf0), sheenRoughness: 0.45 });
+  gold.name = 'gold-foil-metal'; gold.userData.txSurface = false;
+  const gmapS = CH.canvasTex(THREE, 512, 512, (g, w, h) => paint(g, w, h, true), [1, 1]), gbumpS = CH.canvasTex(THREE, 512, 512, (g, w, h) => paint(g, w, h, false), [1, 1]); gbumpS.colorSpace = THREE.NoColorSpace;
+  const goldS = gold.clone(); goldS.map = gmapS; goldS.bumpMap = gbumpS; goldS.bumpScale = 1.6; goldS.name = 'gold-foil-metal-small'; goldS.userData.txSurface = false;
+  const sbump = CH.canvasTex(THREE, 512, 512, (g, w, h) => paint(g, w, h, false), [2, 2]); sbump.colorSpace = THREE.NoColorSpace;
+  const silverC = new THREE.MeshPhysicalMaterial({ color: 0xdfe3ea, metalness: 0.85, roughness: 0.28, bumpMap: sbump, bumpScale: 1.2, envMapIntensity: 1.6 }); silverC.name = 'silver-foil-metal'; silverC.userData.txSurface = false;
+  const bolt = (g, x, y, z, ax) => { const b = cyl(0.009, 0.009, 0.012, steel, 8); if (ax === 'z') b.rotation.x = Math.PI / 2; else if (ax === 'x') b.rotation.z = Math.PI / 2; b.position.set(x, y, z); b.userData.txBevel = false; g.add(b); };
+  const connector = (g, x, y, z) => { const c = cyl(0.018, 0.018, 0.035, darkAlu, 14); c.rotation.x = Math.PI / 2; c.position.set(x, y, z); g.add(c);
+    const ring = cyl(0.022, 0.022, 0.008, alu, 14); ring.rotation.x = Math.PI / 2; ring.position.set(x, y, z + 0.012); g.add(ring);
+    const cable = TXT.tube([[x, y, z + 0.02], [x, y - 0.03, z + 0.05], [x + 0.03, y - 0.08, z + 0.04]], 0.006, darkAlu, { segments: 16, radial: 6 }); cable.userData.txBevel = false; g.add(cable); };
+
+  /* ---- THE LANDER, refined to the cover's fidelity: a crinkled foil octagon, seam bands, thruster quads, radiators,
+   * A-frame legs with crush strokes and dished pads, and a deck of cradles where its solar cells were ---- */
+  const L = K.make('lunar_lander', { rovers: 0, lensGlow: false });
+  const DECK = 1.62;
+  { const kill = []; L.traverse((m) => { if (m.isMesh && m.material && m.material.name === 'sp-cell') kill.push(m); }); kill.forEach((m) => m.parent.remove(m)); }
+  const crinkle = (R0, R1, H) => { const g = new THREE.CylinderGeometry(R0, R1, H, 96, 28, true), P = g.attributes.position, rr = CH.rng(77);
+    const cell = new Float32Array(97 * 29).map(() => rr());
+    for (let v = 0; v < P.count; v++) { const x = P.getX(v), y = P.getY(v), z = P.getZ(v), th = Math.atan2(z, x), r = Math.hypot(x, z);
+      const oct = Math.cos(Math.PI / 8) / Math.cos(((th % (Math.PI / 4)) + Math.PI / 4) % (Math.PI / 4) - Math.PI / 8);
+      const iu = Math.round(((th + Math.PI) / (2 * Math.PI)) * 96) % 96, iv = Math.round((y / H + 0.5) * 28), seam = Math.abs(y) < H / 28 ? -0.006 : 0;
+      const k = r * oct + (cell[iv * 97 + iu] - 0.5) * 0.018 + seam; P.setXYZ(v, x / r * k, y, z / r * k); }
+    g.computeVertexNormals(); return g; };
+  L.traverse((m) => { if (m.isMesh && m.material && m.material.name === 'sp-foil' && m.geometry.parameters && m.geometry.parameters.radialSegments === 8) { m.geometry = crinkle(0.95, 1.0, 0.95); m.rotation.y = 0; } });
+  L.traverse((m) => { if (m.isMesh && m.material && m.material.name === 'sp-foil') m.material = gold; if (m.isMesh && m.material && m.material.name === 'sp-silverfoil') m.material = silverC; });
+  [0.66, 1.28].forEach((y) => { const band = new THREE.Mesh(new THREE.CylinderGeometry(1.012, 1.012, 0.03, 8), sfoil); band.position.y = y; band.rotation.y = Math.PI / 8; L.add(band); });
+  for (let q = 0; q < 4; q++) { const a = Math.PI / 4 + q * Math.PI / 2, rc = new THREE.Group();
+    rc.add(TXT.roundedBox(0.16, 0.12, 0.12, 0.02, white));
+    [[0, 0.09, 0], [0, -0.09, Math.PI], [0.09, 0, -Math.PI / 2]].forEach((n) => { const noz = cyl(0.018, 0.032, 0.06, steel, 12); noz.position.set(n[0], n[1], 0); noz.rotation.z = n[2]; rc.add(noz); });
+    rc.position.set(Math.cos(a) * 1.04, 1.38, Math.sin(a) * 1.04); rc.rotation.y = -a; L.add(rc); }
+  for (let s = 0; s < 2; s++) { const a = Math.PI * (0.25 + s * 0.5) + Math.PI / 8 * 0, rad = TXT.roundedBox(0.62, 0.46, 0.025, 0.01, white);
+    rad.position.set(Math.cos(a) * 1.0, 1.0, Math.sin(a) * 1.0); rad.rotation.y = -a + Math.PI / 2; L.add(rad);
+    for (let k = 0; k < 5; k++) { const f = TXT.roundedBox(0.56, 0.012, 0.03, 0.004, alu); f.position.set(0, -0.18 + k * 0.09, 0.02); rad.add(f); } }
+  for (let l = 0; l < 4; l++) { const a = Math.PI / 4 + l * Math.PI / 2, ca = Math.cos(a), sa = Math.sin(a), knee = [ca * 1.25, 0.65, sa * 1.25];
+    [-0.42, 0.42].forEach((d) => { const b0 = a + d; L.add(strut([Math.cos(b0) * 0.92, 0.95, Math.sin(b0) * 0.92], knee, 0.026, alu)); });
+    const stroke = cyl(0.075, 0.075, 0.2, silverC, 16); stroke.position.set(ca * 1.6, 0.26, sa * 1.6); L.add(stroke);
+    const P = [ca * 1.65, 0.0, sa * 1.65];
+    L.add(strut([ca * 1.6, 0.17, sa * 1.6], [P[0], 0.1, P[2]], 0.03, alu));
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.05, 18, 12), steel); ball.position.set(P[0], 0.1, P[2]); L.add(ball);
+    const prof = []; for (let k = 0; k <= 14; k++) { const u = k / 14, x = 0.04 + u * 0.26; prof.push(new THREE.Vector2(x, 0.012 + 0.07 * u * u)); }
+    prof.push(new THREE.Vector2(0.305, 0.088), new THREE.Vector2(0.31, 0.075));
+    const dishM = silverC.clone(); dishM.side = THREE.DoubleSide; dishM.name = 'pad-foil-metal';
+    const dish = new THREE.Mesh(new THREE.LatheGeometry(prof, 48), dishM); dish.position.set(P[0], 0.0, P[2]); dish.userData.txBevel = false; L.add(dish);
+    const hubP = cyl(0.06, 0.08, 0.05, alu, 20); hubP.position.set(P[0], 0.035, P[2]); L.add(hubP);
+    const lip = new THREE.Mesh(new THREE.TorusGeometry(0.305, 0.012, 8, 48), alu); lip.rotation.x = Math.PI / 2; lip.position.set(P[0], 0.085, P[2]); L.add(lip); }
+  L.traverse((m) => { if (m.isMesh && m.geometry.parameters && m.geometry.parameters.radiusTop === 0.26 && m.geometry.parameters.height === 0.08) m.visible = false; });
+  /* the deck: a silver foil trim round the white plate, a docking ring, and one cradle per payload, each with four studs */
+  const trim = TXT.roundedBox(1.74, 0.03, 1.74, 0.012, silverC); trim.position.y = 1.545; L.add(trim);
+  const slots = [];
+  for (let i = 0; i < NR; i++) slots.push({ kind: 'rover', x: (i - (NR - 1) / 2) * 1.12, z: -0.5, lift: 0.4 });
+  for (let i = 0; i < NI; i++) slots.push({ kind: 'instrument', x: (i - (NI - 1) / 2) * 0.54, z: 0.44, lift: 0.1 });
+  slots.forEach((s) => { const w = s.kind === 'rover' ? 0.56 : 0.36;
+    const pl = TXT.roundedBox(w, 0.025, w * 0.8, 0.008, alu); pl.position.set(s.x, DECK + 0.013, s.z); L.add(pl);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { const st = cyl(0.016, 0.016, 0.04, steel, 10); st.position.set(s.x + a * w * 0.4, DECK + 0.04, s.z + b * w * 0.32); L.add(st); }); });
+  shadowAll(L); TXT.add(R, L); TXT.contact(R, L);
+
+  /* ---- THE ROVER: a foil chassis under a solar deck, rocker bogie suspension each side, four spoked mesh wheels with
+   * grousers standing proud of the body, a camera mast and a whip ---- */
+  const makeRover = () => { const g = new THREE.Group();
+    const body = TXT.roundedBox(0.44, 0.14, 0.32, 0.03, silverC); body.position.y = 0.21; g.add(body);
+    const deck = TXT.roundedBox(0.5, 0.022, 0.4, 0.008, cellM); deck.position.y = 0.292; g.add(deck);
+    for (let k = 0; k < 3; k++) { const gr = TXT.roundedBox(0.005, 0.026, 0.38, 0.002, alu); gr.position.set(-0.13 + k * 0.13, 0.295, 0); g.add(gr); }
+    const wheel = (x, z) => { const wh = new THREE.Group();
+      const t = new THREE.Mesh(new THREE.TorusGeometry(0.068, 0.024, 12, 28), tyreM); t.rotation.y = Math.PI / 2; wh.add(t);
+      for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2, gr = TXT.roundedBox(0.05, 0.012, 0.016, 0.003, darkAlu); gr.position.set(0, Math.cos(a) * 0.092, Math.sin(a) * 0.092); gr.rotation.x = -a; wh.add(gr); }
+      const hub = cyl(0.026, 0.026, 0.056, hubM, 14); hub.rotation.z = Math.PI / 2; wh.add(hub);
+      for (let k = 0; k < 5; k++) { const sp = TXT.roundedBox(0.01, 0.13, 0.012, 0.003, tyreM); sp.rotation.x = k * Math.PI / 5; wh.add(sp); }
+      wh.position.set(x, 0.092, z); g.add(wh); };
+    [-1, 1].forEach((sx) => { const X = sx * 0.29, piv = [X, 0.24, 0.02], bog = [X, 0.17, -0.08];
+      wheel(sx * 0.3, 0.17); wheel(sx * 0.3, -0.17);
+      g.add(strut(piv, [X, 0.092, 0.17], 0.012, alu)); g.add(strut(piv, bog, 0.012, alu)); g.add(strut(bog, [X, 0.092, -0.17], 0.011, alu));
+      const pv = cyl(0.024, 0.024, 0.032, darkAlu, 14); pv.rotation.z = Math.PI / 2; pv.position.set(...piv); g.add(pv);
+      const bv = cyl(0.017, 0.017, 0.028, darkAlu, 12); bv.rotation.z = Math.PI / 2; bv.position.set(...bog); g.add(bv); });
+    const diff = cyl(0.008, 0.008, 0.58, alu, 8); diff.rotation.z = Math.PI / 2; diff.position.set(0, 0.24, 0.02); g.add(diff);
+    const mast = cyl(0.011, 0.013, 0.22, alu, 10); mast.position.set(0.13, 0.41, 0.13); g.add(mast);
+    const head = TXT.roundedBox(0.12, 0.05, 0.06, 0.012, white); head.position.set(0.13, 0.535, 0.135); g.add(head);
+    [-0.03, 0.03].forEach((dx) => { const l = cyl(0.012, 0.012, 0.014, lens, 14); l.rotation.x = Math.PI / 2; l.position.set(0.13 + dx, 0.535, 0.168); g.add(l); });
+    const whip = cyl(0.004, 0.004, 0.24, steel, 6); whip.position.set(-0.17, 0.42, -0.14); g.add(whip);
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.012, 10, 8), white); tip.position.set(-0.17, 0.545, -0.14); g.add(tip);
+    const rad = TXT.roundedBox(0.34, 0.07, 0.012, 0.004, fin); rad.position.set(-0.02, 0.2, -0.166); g.add(rad);
+    [[-0.19, 0.14], [0.19, 0.14], [-0.19, -0.14], [0.19, -0.14]].forEach(([x, z]) => bolt(g, x, 0.304, z));
+    g.userData.payload = 'rover'; g.scale.setScalar(PS); return shadowAll(g); };
+
+  /* ---- THE INSTRUMENT HOUSINGS, three different, each foil wrapped with its own hardware ---- */
+  const makeInstrument = (i) => { const g = new THREE.Group(), v = i % 3;
+    if (v === 0) {        /* a gold wrapped optical housing under a white lid, a sun hood and a dark aperture */
+      const b = TXT.roundedBox(0.3, 0.2, 0.26, 0.03, goldS); b.position.y = 0.1; g.add(b);
+      const lid = TXT.roundedBox(0.32, 0.03, 0.28, 0.01, white); lid.position.y = 0.215; g.add(lid);
+      connector(g, 0.1, 0.07, 0.13);
+      const hood = cyl(0.07, 0.085, 0.12, white, 28); hood.rotation.x = Math.PI / 2; hood.position.set(-0.03, 0.12, 0.18); g.add(hood);
+      const ap = cyl(0.058, 0.058, 0.01, lens, 28); ap.rotation.x = Math.PI / 2; ap.position.set(-0.03, 0.12, 0.236); g.add(ap);
+    } else if (v === 1) { /* a white drum with a gold band and a crown of radiator fins */
+      const d = cyl(0.14, 0.15, 0.22, white, 40); d.position.y = 0.11; g.add(d);
+      const band = cyl(0.153, 0.153, 0.08, goldS, 40); band.position.y = 0.06; g.add(band);
+      for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; bolt(g, Math.sin(a) * 0.156, 0.13, Math.cos(a) * 0.156, 'z'); }
+      connector(g, 0.06, 0.16, 0.14);
+      for (let k = 0; k < 7; k++) { const f = TXT.roundedBox(0.22, 0.06, 0.008, 0.003, fin); f.position.set(0, 0.25, -0.09 + k * 0.03); g.add(f); }
+    } else {              /* a silver foil box with a short mast and a sensor head */
+      const b = TXT.roundedBox(0.26, 0.16, 0.24, 0.025, silverC); b.position.y = 0.08; g.add(b);
+      const lid = TXT.roundedBox(0.28, 0.025, 0.26, 0.01, white); lid.position.y = 0.17; g.add(lid);
+      connector(g, -0.06, 0.08, 0.12);
+      const m = cyl(0.014, 0.018, 0.2, alu, 12); m.position.set(0.05, 0.28, 0); g.add(m);
+      const head = TXT.roundedBox(0.1, 0.07, 0.08, 0.015, white); head.position.set(0.05, 0.4, 0.01); g.add(head);
+      const l = cyl(0.022, 0.022, 0.01, lens, 18); l.rotation.x = Math.PI / 2; l.position.set(0.05, 0.4, 0.055); g.add(l);
+    }
+    g.userData.payload = 'instrument'; g.scale.setScalar(PS); return shadowAll(g); };
+
+  const payloads = []; let ii = 0;
+  slots.forEach((s) => { const p = s.kind === 'rover' ? makeRover() : makeInstrument(ii++);
+    p.position.set(s.x, DECK + 0.03 + s.lift, s.z); if (s.kind === 'rover') p.rotation.y = -0.62; TXT.add(R, p); payloads.push(p); });
+
+  /* ---- CAMERA, low three quarter: the deck centre placed on the page ---- */
+  const look = CH.aim(THREE, R, TXT, CAM, [0, DECK, 0], DECK_AT[0], DECK_AT[1], FOV);
+  TXT.frame(R, { fov: FOV, from: CAM, look }); R.camera.updateMatrixWorld(true);
+
+  /* ---- ELYTRA, built here: a hexagonal bus in white blanket, one solar wing on a boom, a relay dish turned down ---- */
+  const quilt = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    g.fillStyle = '#f3f1ec'; g.fillRect(0, 0, w, h); const r = CH.rng(61);
+    for (let i = 0; i < 900; i++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? '255,255,255' : '150,150,170') + ',' + (0.05 + r() * 0.1) + ')'; g.fillRect(r() * w, r() * h, 2 + r() * 24, 1 + r() * 3); }
+    g.strokeStyle = 'rgba(120,118,140,0.55)'; g.lineWidth = 2; g.setLineDash([6, 6]);
+    for (let k = 0; k <= 4; k++) { g.beginPath(); g.moveTo(0, k * h / 4); g.lineTo(w, k * h / 4); g.stroke(); g.beginPath(); g.moveTo(k * w / 4, 0); g.lineTo(k * w / 4, h); g.stroke(); } });
+  const blanket = K.mat('mli-blanket-fabric', { color: 0xffffff, map: quilt, roughness: 0.78, metalness: 0.02, sheen: 0.4, sheenColor: 0xdfe6ff }, true); blanket.userData.txSurface = 'fabric';
+  const cellTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => { g.fillStyle = '#c8cfe8'; g.fillRect(0, 0, w, h); const n = 8, m = 4, cw = w / n, ch = h / m;
+    for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const gr = g.createLinearGradient(i * cw, j * ch, (i + 1) * cw, (j + 1) * ch); gr.addColorStop(0, '#2a3f9e'); gr.addColorStop(0.5, '#1b2a78'); gr.addColorStop(1, '#3b2f8f');
+      g.fillStyle = gr; g.fillRect(i * cw + 3, j * ch + 3, cw - 6, ch - 6); } });
+  const wingCell = K.mat('solar-cell-glass', { color: 0xffffff, map: cellTex, metalness: 0.35, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05, iridescence: 0.7, iridescenceIOR: 1.6 }, true); wingCell.userData.txSurface = 'glass';
+  const ely = new THREE.Group();
+  { const bus = cyl(0.5, 0.5, 0.62, blanket, 6); bus.position.y = 0.31; ely.add(bus);
+    const cap = cyl(0.52, 0.52, 0.04, silverC, 6); cap.position.y = 0.64; ely.add(cap);
+    const base = cyl(0.52, 0.52, 0.04, silverC, 6); base.position.y = 0.0; ely.add(base);
+    const goldBand = cyl(0.505, 0.505, 0.14, gold, 6); goldBand.position.y = 0.12; ely.add(goldBand);
+    const adapter = cyl(0.3, 0.36, 0.12, alu, 32); adapter.position.y = -0.08; ely.add(adapter);
+    const noz = cyl(0.06, 0.14, 0.18, steel, 24); noz.position.y = -0.22; ely.add(noz);
+    for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + 0.4, t = TXT.roundedBox(0.05, 0.05, 0.05, 0.01, steel); t.position.set(Math.cos(a) * 0.5, 0.58, Math.sin(a) * 0.5); ely.add(t); }
+    const boom = cyl(0.02, 0.02, 0.4, alu, 10); boom.rotation.z = Math.PI / 2; boom.position.set(0.68, 0.34, 0); ely.add(boom);
+    for (let k = 0; k < 3; k++) { const fr = TXT.roundedBox(0.56, 0.6, 0.025, 0.01, alu); fr.position.set(1.18 + k * 0.6, 0.34, 0); ely.add(fr);
+      const c = TXT.roundedBox(0.52, 0.56, 0.03, 0.006, wingCell); c.position.set(1.18 + k * 0.6, 0.34, 0); ely.add(c); }
+    ely.userData.payload = 'elytra'; shadowAll(ely); }
+  const ELY_SCR = [850, 370], ELY_D = 16.5;
+  const EP = new THREE.Vector3(ELY_SCR[0] / CH.W * 2 - 1, 1 - ELY_SCR[1] / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize().multiplyScalar(ELY_D).add(R.camera.position);
+  ely.scale.setScalar(0.7); ely.position.copy(EP); ely.rotation.set(0.32, 2.7, -0.28); TXT.add(R, ely);
+  ely.updateMatrixWorld(true);
+  const DP = new THREE.Vector3(-0.55, 0.05, 0.25).applyMatrix4(ely.matrixWorld), TGT = new THREE.Vector3(0.3, DECK + 0.6, 0.1);
+  { const dishG = new THREE.Group(), prof = []; for (let k = 0; k <= 16; k++) { const r = k / 16 * 0.34; prof.push([r, r * r * 1.1]); }
+    const bowl = TXT.lathe(prof, white, { segments: 56 }); dishG.add(bowl);
+    const back = TXT.lathe(prof.map(([r, y]) => [r * 1.01, y - 0.012]), silverC, { segments: 56 }); dishG.add(back);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.012, 8, 48), alu); rim.rotation.x = Math.PI / 2; rim.position.y = 0.34 * 0.34 * 1.1; dishG.add(rim);
+    for (let k = 0; k < 3; k++) { const an = k * 2.094; dishG.add(strut([Math.cos(an) * 0.32, 0.11, Math.sin(an) * 0.32], [0, 0.24, 0], 0.005, alu)); }
+    const horn = cyl(0.03, 0.02, 0.05, silverC, 14); horn.position.y = 0.25; dishG.add(horn);
+    dishG.scale.setScalar(0.6); dishG.position.copy(DP); dishG.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), TGT.clone().sub(DP).normalize());
+    shadowAll(dishG); TXT.add(R, dishG); }
+
+  /* ---- HONEST: count what was built, against the figures ---- */
+  { let r = 0, i = 0, e = 0; R.scene.traverse((o) => { const p = o.userData && o.userData.payload; if (p === 'rover') r++; else if (p === 'instrument') i++; else if (p === 'elytra') e++; });
+    if (r !== NR) throw new Error('the frame draws ' + r + ' rovers, FIG says ' + NR);
+    if (i !== NI) throw new Error('the frame draws ' + i + ' instrument housings, FIG says ' + NI);
+    if (e !== 1) throw new Error('Elytra must be drawn once, drawn ' + e);
+    document.body.dataset.rovers = r; document.body.dataset.instruments = i; }
+  { const bl = new THREE.Box3().setFromObject(L), be = new THREE.Box3().setFromObject(ely), sl = bl.getSize(new THREE.Vector3()), se = be.getSize(new THREE.Vector3());
+    if (!(se.y < sl.y && Math.max(se.x, se.z) * 0.6 < Math.max(sl.x, sl.z) && be.min.y > bl.max.y)) throw new Error('Elytra must be smaller and higher than the lander'); }
+
+  TXT.deckRig(R, CH.rigSpec(W, 9, 4096), Object.assign(CH.rigOpts([0, 1.6, 0], { distance: 22, shadowFar: 60, normalBias: 0.02 }), { light: KEY }));
+  CH.unacne(R, 0.015);
+
+  /* ---- one plain pill, for the vehicle a stranger can't name from its shape ---- */
+  { const T = new THREE.Vector3(0, 0.62, 0).applyMatrix4(ely.matrixWorld), at = CH.project(THREE, R, [T.x, T.y, T.z]), el = document.getElementById('lab-ely'), b = el.getBoundingClientRect();
+    const x = Math.round(Math.max(660, Math.min(1008 - b.width, at[0] - b.width - 90))), y = Math.round(at[1] - 120);
+    el.style.left = x + 'px'; el.style.top = y + 'px'; CH.leader(THREE, R, [x + b.width, y + b.height / 2], [T.x, T.y, T.z], 'lab-ely'); }
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.24, fade: 240 });
+  CH.seat(cx, { sel: '.kick, .count', a: 0.2, fade: 90 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.55, height: 240 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

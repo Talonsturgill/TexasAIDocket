@@ -1,0 +1,24 @@
+{"judge":"reader","run":"2026-12-05","carousel_no":95,
+"criteria":[
+{"name":"artwork_craft","weight":0.22,"score":7.0,"why":"Slides 1, 2, 4, 6 and 7 are strong and each could only belong to its own sentence. Slide 9 reads at 432 px as a mop or metal detector next to a headless mannequin, and slide 3's lander is a speck in a ring the reader can't see as a ring. Slide 8's hall runs off the bottom and right edges, so the four to one comparison can't be checked, against its own acceptance line."},
+{"name":"deck_coherence","weight":0.12,"score":7.5,"why":"The spine holds and lemon means one thing on 1, 2 and 7 only. The declared Moon to Texas turn at 7 is a real cut. Slides 8 and 9 sit in flat cobalt and lilac interiors that feel like a different deck."},
+{"name":"claim_integrity","weight":0.20,"score":8.0,"why":"Every numeral traces to a claim and figures.json, every statement is attributed, and the three refused joins stay out. Placing slide 2's hazard tracking straight before slide 3's 100 m target invites the causal read the fact check rejected. The grant rests on Firefly's release rather than the commission's own award record."},
+{"name":"story_and_stakes","weight":0.16,"score":6.0,"why":"A Texan learns a Cedar Park company's lander picks its own spot and the system is going into its other spacecraft. The Texas stake is one frame with no amount, no county and nothing to watch for. It reads as a corporate milestone rather than a Texas decision."},
+{"name":"sequence_and_momentum","weight":0.10,"score":7.0,"why":"The cover earns the swipe, 2 pays at once, 7 is a real turn. The close is an anticlimax and its picture doesn't explain itself. Slide 5 or 6 could move."},
+{"name":"voice","weight":0.10,"score":6.5,"why":"Clean and within house rules. 'Firefly says' runs through nearly every slide, close to a press digest. Slide 7 names Ray Allensworth without saying who he is."},
+{"name":"variety","weight":0.10,"score":8.0,"why":"Breaks a run of three infrastructure decks with nothing in the window on space; the wonder tone, lunar worlds and sundial are new. The full-bleed cover is the familiar move."}],
+"weighted_score":7.15,"hard_fails":[],"ship":true,
+"ship_note":"Round 3 is the cap and no hard fail was found. machine_qa 0 fails, every numeral traces, the caption keeps the house rules. Ships under the 7.7 rung and the email should say so.",
+"defects_ranked":[
+"Slide 9: the close picture doesn't read; a strut on a disc next to a headless mannequin looks like a mop at feed size",
+"Thin Texas stake: slide 8 and the kicker only, no amount, no county, nothing to watch",
+"Slide 8: the hall is cropped off two edges so the four to one comparison can't be checked",
+"Slide 3: lander tiny, ring a band at the bottom, and its order after slide 2 invites crediting the vision system",
+"Slide 7: Ray Allensworth with no title",
+"Slide 1: the cover lander carries rover payloads like the south pole configuration while the headline says first lander"],
+"one_sentence_fix":"Give the Texas half a reader's stake from the commission's own award record and rebuild slide 9 as a close a Texan can watch for.",
+"artwork_weakest_frames":[
+{"slide":9,"problem":"Strut and footpad read as a mop or metal detector; the headless mannequin pulls the eye.","fix":"Pull back and lower so the whole leg with its foil body above fills the left half on the epoxy; drop the figure or show one whole, kneeling at the pad."},
+{"slide":8,"problem":"Hall runs off two edges, two rooms in a flat cobalt void, the four times not visible.","fix":"Widen the camera so both rooms sit whole side by side."},
+{"slide":3,"problem":"Lander a speck, ring a band along the bottom, busy texture under the headline.","fix":"Raise and tilt the camera so the whole ring sits around the lander at two thirds of the frame width, headline over smooth mare floor."},
+{"slide":5,"problem":"A generic polar crater panorama with no sense of where the landing goes.","fix":"Bring the near rim crest closer as a lit foreground and mark the landing side with a sunrise shadow streak."}]}

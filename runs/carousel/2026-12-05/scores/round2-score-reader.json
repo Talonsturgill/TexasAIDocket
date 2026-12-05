@@ -1,0 +1,26 @@
+{"judge":"reader","run":"2026-12-05","carousel_no":95,
+"criteria":[
+{"name":"artwork_craft","weight":0.22,"score":7.5,"why":"Slides 1, 2, 4, 6 and 7 are distinct, lit, rounded pictures that could only belong to their own sentence, and the sundial fan on 4 and the lemon cell in the lens on 7 carry the argument at 432 px. The close falls off: slide 9 is a toy-like footpad against a blank lavender wall with nothing to say Texas or cleanroom. Slide 8 is a small floating cutaway with a dead lower field."},
+{"name":"deck_coherence","weight":0.12,"score":8.0,"why":"The spine holds: one cobalt, peach and honey palette, one serif and mono pair, the counter, and lemon meaning only ground judged safe on 1, 2 and 7. The story runs in order from the Moon half to the Texas half. Slide 8's all-cobalt sweep sits slightly outside the warm family, and slide 9's lavender studio carries no visible tie to the long-shadow motif."},
+{"name":"claim_integrity","weight":0.20,"score":8.0,"why":"Every numeral on slides and caption traces to figures.json, the three rejected joins stay apart, and each claim is attributed. Every source is Firefly's own, disclosed. Slide 1's present tense 'the lander picks its own ground' about the south pole lander leans past what c24 and c14 say about the first descent and a system being integrated."},
+{"name":"story_and_stakes","weight":0.16,"score":6.5,"why":"A Texan learns the design review is done and the vision system is going into Firefly's spacecraft. Texas arrives only on slide 8; cover, headline and document title never say Firefly or Texas. Williamson County, the grant's size and any way to follow along are missing."},
+{"name":"sequence_and_momentum","weight":0.10,"score":7.0,"why":"The cover earns the swipe, slide 2 pays at once, slide 7 is a real turn. Slides 5 and 6 could swap without loss. The close doesn't land: 'ahead of this one' leaves 'this one' to resolve and the image shows neither the missions nor the wait."},
+{"name":"voice","weight":0.10,"score":6.5,"why":"Clean and within house rules but reads as a release paraphrase. 'That is Firefly's...' opens slides 3 and 4 and 'Firefly says' carries most slides. Cedar Park is the only regional detail."},
+{"name":"variety","weight":0.10,"score":8.5,"why":"First space deck in the window after three infrastructure decks, wonder tone, a lunar world new to the run, a fresh full-bleed landing opener. Type over scene on 3 and 5 is the one familiar move."}
+],
+"weighted_score":7.45,"hard_fails":[],"ship":false,
+"ship_note":"No hard fail. machine_qa 0 fails, every numeral traces, caption within house rules, topic new in the window, every first comment source is a fetched claim URL. The no is about the number only, under round 2's 7.7 rung.",
+"defects_ranked":[
+"Texas missing until slide 8; cover, document title and caption hook never name Firefly, Cedar Park or Texas",
+"Slide 9's close is a bare footpad in a featureless lavender studio, and 'ahead of this one' is ambiguous",
+"Slide 8's cutaway is small and floats in cobalt with a dead lower half; the ghost room reads as a detached box",
+"'That is Firefly's...' opener repeated on 3 and 4",
+"Slide 1's present tense headline for a 2029 lander leans past c14 and c24",
+"No reader action or follow-up named"
+],
+"one_sentence_fix":"Put Texas on the cover and in the close, naming Firefly and Cedar Park on slide 1, and stand slide 9's footpad in the recognisable Cedar Park cleanroom from slide 8 under the deck's low raking light.",
+"artwork_weakest_frames":[
+{"slide":9,"problem":"A single footpad on a blank lavender wall and flat floor, no room, no Texas cue, reads as a toy or lamp base at feed size.","fix":"Pull the camera back to about 2 m and stand the leg inside slide 8's white cleanroom with panel walls, a gantry edge and a technician at the frame's edge, keeping the low raking key."},
+{"slide":8,"problem":"The cutaway fills under half the frame and floats in an empty cobalt sweep, the ghost room a separate slab at top left, lower third dead.","fix":"Lower and enlarge the orthographic camera so the hall spans the full width, and seat the ghost room as a translucent outline against the hall's corner."},
+{"slide":5,"problem":"A generic crater rim landscape that could illustrate any Moon story.","fix":"Put the long lander shadow stretching into the bowl from off frame so the motif visibly waits for its landing site."}
+]}

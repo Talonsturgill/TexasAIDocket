@@ -1,0 +1,200 @@
+{
+ "weighted_score": 7.33,
+ "judges": [
+  6.98,
+  7.46,
+  7.15
+ ],
+ "spread": 0.48,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.0,
+   "weight": 0.22,
+   "judges": [
+    7.0,
+    7.0,
+    7.0
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.5,
+   "weight": 0.12,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  "claim_integrity": {
+   "score": 8.0,
+   "weight": 0.2,
+   "judges": [
+    6.0,
+    8.0,
+    8.0
+   ]
+  },
+  "story_and_stakes": {
+   "score": 6.5,
+   "weight": 0.16,
+   "judges": [
+    6.5,
+    7.0,
+    6.0
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    7.0
+   ]
+  },
+  "voice": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.5,
+    6.5
+   ]
+  },
+  "variety": {
+   "score": 8.0,
+   "weight": 0.1,
+   "judges": [
+    8.5,
+    8.0,
+    8.0
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": true,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "contested": [
+  "claim_integrity"
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 8,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Hall cropped off bottom and right, the four times ratio unreadable, the box reads as a diagram.",
+     "fix": "Widen the frustum so both rooms sit whole, give the hall a low honey key with long violet wall shadows."
+    },
+    {
+     "judge": 2,
+     "problem": "Hall cropped off right and bottom, 4x comparison unreadable, one lavender value under cool even light.",
+     "fix": "Pull the camera back about 30 percent so both rooms sit whole, add a honey key pool on the hall floor, darken the sweep around it."
+    },
+    {
+     "judge": 3,
+     "problem": "Hall runs off two edges, two rooms in a flat cobalt void, the four times not visible.",
+     "fix": "Widen the camera so both rooms sit whole side by side."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "A lone leg reads as a floor buffer, the technician a headless mannequin, floor grains read as dirt.",
+     "fix": "Pull back so the deck edge and two legs enter at top, swap the technician for a gloved hand on the clamp, clear the grains."
+    },
+    {
+     "judge": 2,
+     "problem": "Headless mannequin technician and a leg with no lander attached.",
+     "fix": "Crop the technician out or reframe to gloved hands, bring the deck edge and foil body into the top-left corner, match slide 1's silver pad."
+    },
+    {
+     "judge": 3,
+     "problem": "Strut and footpad read as a mop or metal detector; the headless mannequin pulls the eye.",
+     "fix": "Pull back and lower so the whole leg with its foil body above fills the left half on the epoxy; drop the figure or show one whole, kneeling at the pad."
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Lander about 150 px in an empty plain, ring only a band under the footer.",
+     "fix": "Lower to about 60 m oblique with a longer lens so the whole ring sits in the lower two thirds and the lander reaches a fifth of the frame height."
+    },
+    {
+     "judge": 2,
+     "problem": "The ring is a blurred near arc and hairline far side.",
+     "fix": "Raise the camera or shorten the lens so the whole ring sits in frame as a lit trench."
+    },
+    {
+     "judge": 3,
+     "problem": "Lander a speck, ring a band along the bottom, busy texture under the headline.",
+     "fix": "Raise and tilt the camera so the whole ring sits around the lander at two thirds of the frame width, headline over smooth mare floor."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Rovers and housings hover with no support; a ghost rectangle edge behind the headline.",
+     "fix": "Seat the payloads on the deck with contact shadows or draw thin leaders to mount points; remove the stray plane."
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Rover cylinders read as toys and come from the wrong mission; faceted foil; an airbrushed lemon oval with a pebble.",
+     "fix": "Remove the rovers, crisp terrain-shaded patch edge with no pebble, crinkle detail on the foil."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 3,
+     "problem": "A generic polar crater panorama with no sense of where the landing goes.",
+     "fix": "Bring the near rim crest closer as a lit foreground and mark the landing side with a sunrise shadow streak."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "A different lander model from slides 1 and 3.",
+     "fix": "Use the slide 1 model as the gnomon."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 3,
+ "rounds": 3,
+ "rounds_source": "this module's own log of cards it has scored",
+ "at_cap": true,
+ "rung": null,
+ "shortfall": "at the round cap the finished deck ships at 7.33, 0.67 under the 8.0 top rung. Name that in the email and the run record",
+ "craft_floor": "capped",
+ "craft_note": "at the round cap the craft floor stands down. The art median 7.0 is under 8.5 and the deck ships as it is. Name it in the run record"
+}

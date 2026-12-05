@@ -1,0 +1,444 @@
+[
+ {
+  "slide": 1,
+  "score": 7.0,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 7
+  },
+  "fixes": [
+   "Fix the lander's shadow and the plume: rock shadows run down-right but the big violet blob sits down-left under the lemon ring, so the ring reads as a hovering disc with an offset shadow. Recast the lander's shadow down-right parallel to the rock shadows, keep the ring flush and emissive with no dark pool. Replace the hard straight-sided light cone with a short faint exhaust kicking up dust; its warm yellow competes with the accent.",
+   "Take the lander past primitive: crinkled foil with seams, secondary struts and crushable pads, deck payloads readable at 432 px as two rovers and three instrument boxes. Move the camera up and behind so the deck faces the camera and the lander fills more of the upper right, bleeding off the top. Remove the violet smudge behind the kicker."
+  ],
+  "verdict": "rework",
+  "round": 1,
+  "render_sha256": "07ba8804d83a98e47d90799354cf94ebb874eb4178d9df6cc41d795bc590b389"
+ },
+ {
+  "slide": 2,
+  "score": 7.3,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 6,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Make the sort physical: sink every crater, slope and rock cell a few centimetres so violet-shaded walls show on the cut faces. Build the lemon cell from the same regolith heightfield with micro-texture, a rounded bevel and the key's falloff on its top, sides darker than the top. Today it is a flat unshaded yellow box.",
+   "Recompose so the slab makes the quiet: raise the ortho zoom or drop the camera so the slab's far edge climbs to about 40 percent of the height, seat the dek in the slab's shaded far side or clean sky, remove the blob wash behind the dek, re-aim the Slope leader onto the swell."
+  ],
+  "verdict": "rework",
+  "round": 1,
+  "render_sha256": "82ab2c18f3405662b281529350a05205c3827afbb3583f083018c7cf579594b2"
+ },
+ {
+  "slide": 3,
+  "score": 7.5,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Make the target ring a groove pressed into the ground, not a raised glowing tube: a shallow trench with a cream-dusted floor, a lit inner wall facing the key and a violet shadowed far wall, with craters and the dust apron running over it.",
+   "Make the lander and crater field read at feed size: brighter foil on the deck, crisp leg pads with contact shadow, a stronger radial dust apron. Vary crater size steeply, sharp young rims and ejecta on a few, small boulders near the lander. Push the regolith cooler honey with more violet in the shade so it reads as the Moon, not Mars."
+  ],
+  "verdict": "rework",
+  "round": 1,
+  "render_sha256": "b45a2fb231cfd21899f4c8bc9d8cbe4c4884dc387d78294f7b78f8c7500f4941"
+ },
+ {
+  "slide": 4,
+  "score": 6.7,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 6,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 7,
+   "honest": 8
+  },
+  "fixes": [
+   "Make the fan read as a sundial: spread the sun azimuths across a half circle so the shadows open about 180 degrees, lengths driven from elevation (dawn and dusk long to the edges, noon short stubs). Remove the pale filled union slab under the lander. Each day its own thin warm honey silhouette with a crisp edge; the open outline a clearly different stroke.",
+   "Bring the hero up from a primitive: pull the camera in so lander and fan fill at least half the frame; foil crinkle and specular, panel cell grid, rounded struts with footpad contact, a real dish on the mast. Differ from frame 3 in scale or viewpoint."
+  ],
+  "verdict": "rework",
+  "round": 1,
+  "render_sha256": "73c8a57f4a097ec52ff99ad8117c9cf5c1099f07db17889faf03339841eede7f"
+ },
+ {
+  "slide": 5,
+  "score": 6.8,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 7,
+   "composed": 8,
+   "crafted": 6,
+   "unlike_neighbours": 7,
+   "honest": 9
+  },
+  "fixes": [
+   "The picture never says sunrise. Lower the camera a few degrees and tilt it up so a thin band of deep cobalt horizon shows. Put a small hot honey-white sun disc on the far rim line, its grazing key raking toward the camera so the boulder shadows on the near rim point back at it. Crisp small-crater pocking and harder terminator edges on the near rim, because the soft rounded dune shapes read as sand.",
+   "Swap the low-poly boulders for proper regolith rocks, displaced, rounded-angular, with contact shadows. The faceted one at the right edge (about x 2090, y 2160 at full size) reads as a disco ball. Seat 5 to 8 along the lit rim crest, each with a long grazing shadow. Remove the two soft lavender smudges behind the kicker and the counter."
+  ],
+  "verdict": "rework",
+  "round": 1,
+  "render_sha256": "b0a47f835593cda5d6076602827080d0179c7924cd30680be6a25e8dbcb2c081"
+ },
+ {
+  "slide": 6,
+  "score": 7.3,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Take Elytra out of the exploded stack: move it up and off-axis into the cobalt band (upper left above the headline, or the top right corner), smaller, tilted on its own orbital heading, with a faint relay line or soft beam cone down to the lander. Give its solar wing real cell texture and a coloured sheen.",
+   "Clean up the leaders and refine the payload models: one dashed leader per payload from its own centre to its own mounting mark, the pill clear of the dashes and pointing at one housing. Bevel the rover bodies, grouser treads and a rocker-bogie stance, MLI foil wrap, fasteners and connectors on the three instrument housings."
+  ],
+  "verdict": "rework",
+  "round": 1,
+  "render_sha256": "e7bb986ff6f625d330e14b4ff085d6e29d34c9931ed93172e88cdc15bc4dab9f"
+ },
+ {
+  "slide": 7,
+  "score": 6.2,
+  "points": {
+   "only_this_sentence": 5,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 5,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Show the turn the headline names: fill the soft background with a real cleanroom (white epoxy floor, ceiling light panels) and a receding row of two or three identical sensor heads on their own integration stands, softly out of focus, with the gloved hand at the frame edge. The violet blur void fails an acceptance line.",
+   "Take the hero past a primitive: a machined bezel with a chamfered lip, visible cover-glass thickness, a coloured coating sheen on the dome, real fastener heads, a knurled connector, contact shading where head meets stand. In the reflection replace the faceted boulder blobs with smooth rounded regolith rocks with contact shadows."
+  ],
+  "verdict": "rework",
+  "round": 1,
+  "render_sha256": "622a23afe75b9ee29a491832ed72885944fbc95d12d314e0dbef261aff455eff"
+ },
+ {
+  "slide": 8,
+  "score": 7.3,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "The headline is about scale, a room four times the old one, and nothing in the picture carries that comparison. Add a ghost footprint of the existing room, about a quarter of this floor's area, as a faint inset outline or a quiet translucent slab at one end. Keep it unnumbered and leave the accent off it.",
+   "Bring the two occupied bays forward and give them more detail. Move the camera in and down by about 25 percent so the occupied pair lands nearer the frame's centre at roughly twice their current size. Add strut, tank and foil detail and real contact shadows under the stands. Crop away some of the long blank shadow band on the right."
+  ],
+  "verdict": "rework",
+  "round": 1,
+  "render_sha256": "d87cb9662d67bac8d034468b419bb0511714c38c35678e48086e1454cc31d124"
+ },
+ {
+  "slide": 9,
+  "score": 5.5,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 5,
+   "composed": 6,
+   "crafted": 4,
+   "unlike_neighbours": 7,
+   "honest": 8
+  },
+  "fixes": [
+   "Rebuild the footpad and strut so they read as lander hardware and not kitchenware: a shallow crushable honeycomb dish with a riveted rim, a ball joint in a clevis yoke, a second diagonal strut and a shock absorber with a visible rod, foil crinkle on the upper leg, bevels on every cylinder. Bring the camera closer so pad and strut fill at least half the frame.",
+   "Drop the key to 8 to 12 degrees so the footpad throws one long hard-edged shadow across the epoxy toward the type. Hang the five tags at even spacing with the fifth clearly set apart, out from behind the strut. Seat 'Under contract' over the four and 'South pole flight' over the fifth with short leaders. Add the planned gloved hand at the frame edge reaching for the fifth tag."
+  ],
+  "verdict": "rework",
+  "round": 1,
+  "render_sha256": "75539233f8f898e2631e8ff1203666e408dfe3e8039dc32615100d7d9546acac"
+ },
+ {
+  "slide": 1,
+  "score": 7.1,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 7
+  },
+  "fixes": [
+   "The payloads and dishes are still primitives: rovers readable from above and behind (four wheels, mast, solar deck), three distinct foil-wrapped instrument boxes with lids, concave dishes with rims and feeds on struts, crinkled faceted gold foil with seams instead of wood-grain veneer, shallow dished footpads.",
+   "Make the lander's light agree with the ground: the camera-facing side into violet shade, warm low sun rimming the left and top edges, no central hot stripe, and a long faint shadow streak from the lander running down and right parallel to the rock shadows."
+  ],
+  "verdict": "rework",
+  "fixes_landed": [
+   true,
+   false
+  ],
+  "round": 2,
+  "render_sha256": "c14137dee9cff0f1d9c212d48846b5f8944dfaf37e618d3527e419ab7d9d883b"
+ },
+ {
+  "slide": 2,
+  "score": 7.8,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Lift the lemon cell clearly proud of the violet ribs by about a rib's height, near side faces darker than its lit top, a short shadow onto the sunk cell in front. Close the curled seams where the heightfield tears at cell edges.",
+   "Thin the indigo rib grid to about half its width or drop it to the sunk-cell floor. Re-aim the Crater leader into a crater bowl."
+  ],
+  "verdict": "rework",
+  "fixes_landed": [
+   false,
+   true
+  ],
+  "round": 2,
+  "render_sha256": "4602519492af7fdbd6f804c7068d53c0cae9a53c7985cd6b53151200a83e6342"
+ },
+ {
+  "slide": 3,
+  "score": 7.7,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Make the lander the brightest sharpest thing on the plain without breaking its scale: sun on a silver foil top deck and dish flashing white against the violet apron, the apron darkened around the pads, one crisp dark streak of leg shadow.",
+   "Finish the groove and craters: fix the stair-stepped inner wall shadow (shadow resolution and bias), narrow the trench and vary the lip height, let two or three small craters and ejecta break over the lips, sharp young rims and bright ejecta in the mid-ground, regolith cooler so it stops reading as Mars peach."
+  ],
+  "verdict": "rework",
+  "fixes_landed": [
+   true,
+   false
+  ],
+  "round": 2,
+  "render_sha256": "5f9d56b8bbde8def73b3b7b9f59360f448b48b2be866cfec7844baf2e0abc9cb"
+ },
+ {
+  "slide": 4,
+  "score": 6.9,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 6,
+   "crafted": 6,
+   "unlike_neighbours": 7,
+   "honest": 8
+  },
+  "fixes": [
+   "The dashed 'more than' outline is traced around the real cast shadow and overlaps decals 14 and 15. Pull the real key off that axis so its shadow falls clear of the fan or under it, and draw the open outline as its own fifteenth silhouette at the next fan angle, same shape as its neighbours, cream stroke, empty inside.",
+   "Dolly in and drop the camera so lander and fan fill the frame edge to edge, up to about two thirds of the height, removing the empty band of craters. Model the lander past the chassis box (crinkled foil, bevelled deck edge, struts into footpads) and make the noon decals read as the lander's own footprint with four leg stubs."
+  ],
+  "verdict": "rework",
+  "fixes_landed": [
+   true,
+   false
+  ],
+  "round": 2,
+  "render_sha256": "e9047cf86136e2a43a810dc14c100374445bc76af82c84096dc18a1b84cb0229"
+ },
+ {
+  "slide": 5,
+  "score": 7.3,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "The mid-ground secondary craters (y 760 to 1050 at full size) read as flat pancake puddles with a cookie-cutter serrated lip. Rebuild them as real bowls: raised rounded ejecta rim lit honey on the far wall, near wall in violet shadow, interior cast shadow; vary sizes and overlap; firm up the dune-like ridges so they read as rock.",
+   "Move 5 to 8 boulders onto the sunlit crest of the near rim (honey band y 2050 to 2250), each with a long grazing shadow toward the camera, away from the sun disc."
+  ],
+  "verdict": "rework",
+  "fixes_landed": [
+   true,
+   true
+  ],
+  "round": 2,
+  "render_sha256": "366996e19cbbe88873c3e34a7d5c1a5c1360201a99a5fd864be554e075b93b65"
+ },
+ {
+  "slide": 6,
+  "score": 8.1,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 8,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "End the Elytra relay cone softly on the lander's top deck, or narrow it and let it fade before the payload row, so the relay plainly goes to the lander.",
+   "Bring a low boulder or two, or the edge of the lander's raking shadow, into the plain lower left corner, without putting anything behind the type."
+  ],
+  "verdict": "ship",
+  "fixes_landed": [
+   true,
+   true
+  ],
+  "round": 2,
+  "render_sha256": "dd3247600fe627b167dc2cc10c56034fbf99a8de03b18f81f86c641c843aa0a7"
+ },
+ {
+  "slide": 7,
+  "score": 7.4,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Make the room read as a cleanroom and not a cobalt blur void: a white epoxy floor catching soft reflections of the stands, a run of rectangular ceiling light panels as soft bright rectangles in the out-of-focus band and a clean specular strip across the hero's glass and bezel. Keep the honey key and cobalt fill. A gloved fingertip at the left edge on the knurled connector.",
+   "Take the housing past a rounded cube: a chamfered parting seam, a recessed rear cover line, a braided cable leaving the back into the blurred row, a machined clamp collar on the stand with contact shadow, and the same warm crater glint in each blurred head's glass so the row reads as the same eye repeated."
+  ],
+  "verdict": "rework",
+  "fixes_landed": [
+   false,
+   true
+  ],
+  "round": 2,
+  "render_sha256": "f195c514ec05f82b80618aad191d8c79353b0dbf9e20cc26f6887f3ec4939c7b"
+ },
+ {
+  "slide": 8,
+  "score": 7.8,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "fixes": [
+   "Push the ortho zoom in about 25 percent around the occupied bays so the lander reads at roughly twice its size; let the far end of the room run off the top edge (all 12 bays still drawn and code-checked). Split the pads under the frame and the lander so each occupied bay reads as its own taped square.",
+   "Cut the deep-blue shadow band down the right edge (swing the key or camera, or crop). Give the ghost room a faint footprint on the same ground plane so it reads as a room on the same site, not a hologram. Keep it unnumbered, no accent, and do not add the word area to the copy."
+  ],
+  "verdict": "rework",
+  "fixes_landed": [
+   true,
+   false
+  ],
+  "round": 2,
+  "render_sha256": "1f2c98b2d6552456ffad1b9a0dda56840653492e1a1889e454d5a1004affa6fd"
+ },
+ {
+  "slide": 9,
+  "score": 6.8,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 6,
+   "crafted": 6,
+   "unlike_neighbours": 7,
+   "honest": 9
+  },
+  "fixes": [
+   "Drop the key to 8 to 12 degrees from frame right and tighten the light so the pad and strut throw one long hard-edged shadow across the pale epoxy toward the headline. Add the planned gloved hand at the left edge reaching toward the fifth tag.",
+   "The pad still reads as a glazed blue dinner plate: make it a flatter shallower pad with a faceted conical underside, a matte or foil-wrapped crushable face, sparse fasteners instead of the bead rim. Push the camera in about 20 percent so pad and both struts fill more than half the frame."
+  ],
+  "verdict": "rework",
+  "fixes_landed": [
+   true,
+   false
+  ],
+  "round": 2,
+  "render_sha256": "2cc6a8d407a17d096c0b5e8adfb2e44ca7982f2d933bdb1a4458800c75d011e7"
+ },
+ {
+  "slide": 1,
+  "score": 7.4,
+  "round": 3,
+  "verdict": "rework",
+  "note": "final round, ships at its score",
+  "render_sha256": "4b3a0af9ed65c77ed3d01e010d4dc31f05880d9e52831991691676800d37de28"
+ },
+ {
+  "slide": 2,
+  "score": 7.9,
+  "round": 3,
+  "verdict": "rework",
+  "note": "final round, ships at its score; full hand-back in the run transcript",
+  "render_sha256": "624989f18ad73f81a80c09c45b89f50d7a0ba8c5b50b5768c8e7e9020256302f"
+ },
+ {
+  "slide": 3,
+  "score": 7.8,
+  "round": 3,
+  "verdict": "rework",
+  "note": "final round, ships at its score",
+  "render_sha256": "e291fd54ea329f44b6d10e4d04f90c4501d1cfe1feae396344d6a6c4109b6f20"
+ },
+ {
+  "slide": 4,
+  "score": 7.4,
+  "round": 3,
+  "verdict": "rework",
+  "note": "final round, ships at its score",
+  "render_sha256": "71c1eee1fa02411ea636533f8ba9724f64626d9433504fca5057b1317b703634"
+ },
+ {
+  "slide": 5,
+  "score": 7.5,
+  "round": 3,
+  "verdict": "rework",
+  "note": "final round, ships at its score; full hand-back in the run transcript",
+  "render_sha256": "41ebe4fa65b66e22a1edd5be583e1940972198fdea6c218ad8a2842be3e84a89"
+ },
+ {
+  "slide": 7,
+  "score": 7.3,
+  "round": 3,
+  "verdict": "rework",
+  "note": "final round, ships at its score; full hand-back in the run transcript",
+  "render_sha256": "9300d38792280cb0b6737ca62f1f62e1c14d8b5e158c016910066105ea83627f"
+ },
+ {
+  "slide": 8,
+  "score": 7.9,
+  "round": 3,
+  "verdict": "rework",
+  "note": "final round, ships at its score; full hand-back in the run transcript",
+  "render_sha256": "b2a0aa0e7d1067547ceda1945510c95b48365df7ede966e096bb08cf82099740"
+ },
+ {
+  "slide": 9,
+  "score": 7.0,
+  "round": 3,
+  "verdict": "rework",
+  "note": "final round, ships at its score; full hand-back in the run transcript",
+  "render_sha256": "884b6d3d36ea1e583880387297644018ce9f2fc085f46d672e6ba43eafaf47ac"
+ }
+]

@@ -1,0 +1,230 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-05, frame 9 of 9, THE FOOTPAD (the close, round 3 recompose). One lander leg standing in a white
+     cleanroom, seen from two metres back at near floor height: the foil-wrapped crushable pad planted on poured epoxy, its
+     ball joint, shock strut and knee, the primary strut climbing into a test stand's clamp, two secondary struts from the
+     knee. Behind it white wall panels on real seams, one strip of the raking light bank at the left edge, a technician in
+     white cropped at that edge for scale, a gantry column at the right. The low key from the bank throws one straight
+     violet shadow across the epoxy. Nothing is counted in the art. No accent. No logo, no legible text, no numeral in the
+     art. Drawn to illustrate, to no maker's design. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:556px; top:240px; width:462px; text-align:left">Firefly has four more lunar missions under contract ahead of this one</h1>
+<p class="dek" data-follow="24" style="left:558px; width:430px; font-size:25px; line-height:1.36; text-align:left">Firefly targets launch no earlier than 2029. Its release flags these plans as forward-looking statements.</p>
+
+<script>window.FIG = {"missions_ahead": 4};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-05-southpole-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE KEY: the light bank at the left of the room, low and a touch behind the leg, so the leg's shadow runs straight right
+ * across the epoxy. The wall faces the camera and the bank grazes it from the side, so the wall is lit by the bank's
+ * own falloff (a point lamp at the bank) and the room's bounce, brightest at the left and quiet at the right. */
+const KEY = { az: -100, el: 10 };
+const FOV = 36;
+const CAM = [0.3, 0.6, 3.1];
+const PAD_AT = [470, 1070];      /* css px: where the footpad's centre sits on screen */
+const WALL_Z = -2.9;
+const BANK_X = -0.98, BANK_Z = -1.75;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Still ahead", counter: "09 / 09", src: "c15 c1 c17", fit: { min: 56, max: 70, maxLines: 4 } });
+  /* nothing counted is drawn on this frame, so window.FIG stays as given and no figure feeds the art */
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.03, far: 60, fog: 0 });
+  const P = TXLOOK.palette(CH.TONE);
+
+  /* ---- THE ROOM'S LIGHT: a studio sweep for the frame's room, then an environment built to agree with this key ---- */
+  TXT.studio(R, Object.assign(CH.studioOpts({ w: 9, d: 8 }), { floor: 0xefe2d4, wall: 0x6f7fe0, accentStrip: 0 }));
+  { const env = new THREE.Scene();
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(30, 48, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
+      uniforms: { uTop: { value: new THREE.Color(P.skyTop) }, uMid: { value: new THREE.Color(P.skyMid) }, uLow: { value: new THREE.Color(P.skyLow) }, uFloor: { value: new THREE.Color(0xefd8c0) } },
+      vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: 'uniform vec3 uTop,uMid,uLow,uFloor; varying vec3 vP; void main(){ float y = vP.y; vec3 c = y > 0.0 ? mix(mix(uLow, uMid, smoothstep(0.0,0.35,y)), uTop, smoothstep(0.35,1.0,y)) : mix(uLow, uFloor*0.8, smoothstep(0.0,-0.4,y)); gl_FragColor = vec4(c, 1.0); }' }));
+    env.add(dome);
+    const a = KEY.az * Math.PI / 180, e = KEY.el * Math.PI / 180, sd = new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e));
+    const panel = (pw, ph, color, i, p) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }));
+      m.material.color.multiplyScalar(i); m.position.set(p[0], p[1], p[2]); m.lookAt(0, 0, 0); env.add(m); };
+    panel(3, 9, new THREE.Color(P.key), 4.2, [sd.x * 12, 2.5, sd.z * 12]);           /* the light bank, tall and low at the left */
+    panel(16, 0.8, new THREE.Color(0xf4f2ff), 2.0, [0, 9, -4]);                      /* the ceiling's filter strip */
+    panel(12, 6, new THREE.Color(P.fill), 1.6, [-sd.x * 11, 3, 6]);                  /* the cobalt bounce opposite */
+    panel(14, 6, new THREE.Color(0xe9e6ff), 1.1, [0, 3, -12]);                       /* the white wall behind */
+    const pm = new THREE.PMREMGenerator(R.renderer); R.scene.environment = pm.fromScene(env, 0.02).texture; pm.dispose();
+    R.scene.environmentIntensity = 0.45; }
+
+  /* ---- THE FLOOR: one poured epoxy, painted whole, mottled in the pour, a worn lane, caster arcs, scuffs, grit ---- */
+  const floorTex = CH.canvasTex(THREE, 2048, 2048, (g, w, h) => {
+    const rr = CH.rng(9105), U = (a, b) => a + (b - a) * rr();
+    g.fillStyle = '#f2e6da'; g.fillRect(0, 0, w, h);
+    g.filter = 'blur(22px)';
+    for (let i = 0; i < 220; i++) { const x = U(0, w), y = U(0, h), r = U(40, 170), warm = rr() < 0.55;
+      g.fillStyle = warm ? 'rgba(220,178,132,' + U(0.08, 0.2).toFixed(3) + ')' : 'rgba(150,128,210,' + U(0.06, 0.16).toFixed(3) + ')';
+      g.beginPath(); g.ellipse(x, y, r, r * U(0.5, 1), U(0, 3.1), 0, 6.3); g.fill(); }
+    g.filter = 'blur(30px)'; g.lineCap = 'round'; g.strokeStyle = 'rgba(160,128,178,0.22)'; g.lineWidth = 150;
+    g.beginPath(); g.moveTo(0, h * 0.72); g.quadraticCurveTo(w * 0.5, h * 0.6, w, h * 0.66); g.stroke();
+    g.filter = 'none';
+    for (let i = 0; i < 70; i++) { const x = U(0, w), y = U(0, h), r = U(60, 200), a0 = U(0, 6.3), sw = U(0.3, 0.9), gp = U(9, 13);
+      g.strokeStyle = 'rgba(110,90,140,' + U(0.08, 0.18).toFixed(3) + ')'; g.lineWidth = U(1.5, 2.5);
+      for (const o of [0, gp]) { g.beginPath(); g.arc(x, y, r + o, a0, a0 + sw); g.stroke(); } }
+    for (let i = 0; i < 500; i++) { const x = U(0, w), y = U(0, h), l = U(8, 24), an = U(0, 6.3);
+      g.strokeStyle = 'rgba(' + (rr() < 0.6 ? '90,70,120' : '160,118,84') + ',' + U(0.1, 0.26).toFixed(3) + ')'; g.lineWidth = U(2, 3.5);
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(an) * l, y + Math.sin(an) * l); g.stroke(); }
+    for (let i = 0; i < 7000; i++) { g.fillStyle = rr() < 0.5 ? 'rgba(100,80,130,0.18)' : 'rgba(255,255,255,0.32)'; g.fillRect(U(0, w), U(0, h), 2, 2); }
+  }, [2, 2]);
+  const epoxy = K.mat('epoxy-floor-poured', { color: 0xfbe2c6, map: floorTex, roughness: 0.34, metalness: 0, clearcoat: 0.4, clearcoatRoughness: 0.3, envMapIntensity: 0.5 }, true);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), epoxy); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0.0008, -0.6);
+  floor.userData.txBevel = false; TXT.add(R, floor, { cast: false });
+
+  /* ---- THE WALL: white cleanroom panels, 1.5 m wide, on real recessed seams, a horizontal seam above head height, a
+   * stainless kick plate, one return air grille low, a ceiling soffit. The panel joints are geometry, not paint. ---- */
+  const panelM = K.mat('cleanroom-wall-panel-paint', { color: 0xdad6f4, metalness: 0.06, roughness: 0.4, clearcoat: 0.45, clearcoatRoughness: 0.18, envMapIntensity: 0.05 }, true);
+  const backM = K.mat('panel-joint-backer-rubber', { color: 0x4a4aa8, roughness: 0.8 }, true);
+  const kickM = K.mat('kick-plate-brushed-steel', { color: 0xc6c9e4, metalness: 1, roughness: 0.38 }, true);
+  const grilleM = K.mat('return-air-grille-alu', { color: 0xb4b8dc, metalness: 0.7, roughness: 0.45 }, true);
+  const wall = new THREE.Group(); wall.name = 'cleanroom-wall';
+  { const back = new THREE.Mesh(new THREE.PlaneGeometry(14, 6), backM); back.position.set(0, 3, WALL_Z - 0.04); back.userData.txBevel = false; wall.add(back);
+    const PW = 1.5, GAP = 0.012, x0 = -0.89;                       /* a panel centred behind the type column */
+    for (let i = -5; i <= 5; i++) {
+      const cxp = x0 + i * PW;
+      const lower = TXT.roundedBox(PW - GAP, 2.6 - GAP, 0.06, 0.012, panelM); lower.position.set(cxp, 0.12 + 1.3, WALL_Z); wall.add(lower);
+      const upper = TXT.roundedBox(PW - GAP, 1.6 - GAP, 0.06, 0.012, panelM); upper.position.set(cxp, 0.12 + 2.6 + 0.8, WALL_Z); wall.add(upper);
+    }
+    const kick = TXT.roundedBox(14, 0.12, 0.03, 0.006, kickM); kick.position.set(0, 0.06, WALL_Z + 0.045); wall.add(kick);
+    const gr = TXT.roundedBox(0.9, 0.32, 0.03, 0.008, grilleM); gr.position.set(-2.0, 0.42, WALL_Z + 0.045); wall.add(gr);
+    for (let k = 0; k < 9; k++) { const s = TXT.roundedBox(0.84, 0.012, 0.012, 0.003, backM); s.position.set(-2.0, 0.3 + k * 0.03, WALL_Z + 0.064); wall.add(s); }
+    const cove = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 14, 12, 1, false, 0, Math.PI / 2), panelM); cove.rotation.z = Math.PI / 2; cove.position.set(0, 0.0, WALL_Z + 0.03); wall.add(cove);
+  }
+  TXT.add(R, wall, { cast: false });
+
+  /* ---- THE LIGHT BANK at the left edge: a tall luminaire of diffused tubes in a white housing, and the lamp it carries ---- */
+  const housingM = K.mat('luminaire-housing-paint', { color: 0xeeeef8, metalness: 0.2, roughness: 0.35 }, true);
+  const glowM = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xfff1dc).multiplyScalar(1.6) }); glowM.userData.txSurface = false;
+  { const bank = new THREE.Group(); bank.name = 'light-bank';
+    const box = TXT.roundedBox(0.36, 2.7, 0.14, 0.03, housingM); box.position.set(0, 1.45, 0); bank.add(box);
+    const lens = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 2.56), glowM); lens.position.set(0, 1.45, 0.072); lens.userData.txBevel = false; bank.add(lens);
+    const foot = TXT.roundedBox(0.5, 0.06, 0.4, 0.02, housingM); foot.position.y = 0.03; bank.add(foot);
+    bank.position.set(BANK_X, 0, BANK_Z); bank.rotation.y = 0.75;     /* turned toward the leg */
+    TXT.add(R, bank, { cast: false });
+    const lamp = new THREE.PointLight(0xffd9a8, 1.2, 0, 2); lamp.position.set(BANK_X + 0.3, 1.3, BANK_Z + 0.1); R.scene.add(lamp); }
+
+  /* ---- A GANTRY COLUMN at the right edge, its brace climbing toward the upper wall, cropped by the frame ---- */
+  { const gM = K.mat('gantry-crane-paint', { color: 0x3a46c8, metalness: 0.35, roughness: 0.4, clearcoat: 0.5 }, true);
+    const gc = new THREE.Group(); gc.name = 'gantry';
+    const col = TXT.roundedBox(0.2, 3.6, 0.2, 0.02, gM); col.position.y = 1.8; gc.add(col);
+    const base = TXT.roundedBox(0.5, 0.08, 0.7, 0.02, gM); base.position.y = 0.04; gc.add(base);
+    for (let k = 0; k < 4; k++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.06, 24), K.mat('caster-rubber', { color: 0x2b2550, roughness: 0.8 }, true)); c.position.set(k % 2 ? 0.18 : -0.18, 0.0, k < 2 ? 0.28 : -0.28); c.rotation.z = Math.PI / 2; gc.add(c); }
+    gc.position.set(1.27, 0, -1.7); TXT.add(R, gc); TXT.contact(R, gc); }
+
+  /* ---- THE TECHNICIAN in white coveralls and cap, beside the bank, turned toward the leg, cropped by the left edge ---- */
+  { const suit = 0xf6f7ff;
+    const p = K.make('person', { seed: 13, role: 'worker', pose: 'stand', hat: 'cap', hatColor: suit, vest: false, shirt: suit, trousers: suit });
+    p.position.set(-0.74, 0, -1.1); p.rotation.y = 1.1; TXT.add(R, p); TXT.contact(R, p); }
+
+  /* ---- THE LEG, built for this camera: the deck's own foil and aluminium (CH.foilMat, CH.aluMat) ---- */
+  const alu = CH.aluMat(K), steel = CH.steelMat(K), silver = CH.silverFoilMat(K), white = CH.whiteMat(K);
+  const foilBase = CH.foilMat(K);
+  const foilPad = foilBase.clone(); foilPad.name = 'mli-foil-pad-crinkle'; foilPad.side = THREE.DoubleSide; foilPad.roughness = 0.36;
+  const crTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const r = CH.rng(77); g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 520; k++) { const x = r() * w, y = r() * h, s = 14 + r() * 50, l = Math.round(60 + r() * 150);
+      g.fillStyle = 'rgba(' + l + ',' + l + ',' + l + ',0.55)'; g.beginPath(); g.moveTo(x, y); for (let q = 0; q < 3; q++) g.lineTo(x + (r() - 0.5) * s, y + (r() - 0.5) * s); g.closePath(); g.fill(); } }, [3, 2]);
+  crTex.colorSpace = THREE.NoColorSpace;
+  foilPad.bumpMap = crTex; foilPad.bumpScale = 2.4; foilPad.userData.txSurface = false;
+  const foilStrut = foilBase.clone(); foilStrut.name = 'mli-foil-strut-wrap'; foilStrut.bumpMap = crTex; foilStrut.bumpScale = 2.0; foilStrut.userData.txSurface = false;
+  const chrome = K.mat('shock-rod-chrome', { color: 0xeef1f6, metalness: 1, roughness: 0.1 }, true);
+  const anod = K.mat('fitting-anodised-alu', { color: 0x2f3a86, metalness: 0.85, roughness: 0.3 }, true);
+  const standM = K.mat('test-stand-powder-coat-paint', { color: 0x4d5fd6, metalness: 0.3, roughness: 0.42, clearcoat: 0.4 }, true);
+  const leg = new THREE.Group(); leg.name = 'lander-leg';
+  /* THE PAD: a crushable dish, convex underneath, dished in on top, under the gold blanket, a rolled alu rim */
+  { const prof = [[0, 0.002], [0.16, 0.003], [0.24, 0.008], [0.29, 0.03], [0.308, 0.056], [0.316, 0.082], [0.302, 0.094], [0.23, 0.078], [0.11, 0.068], [0, 0.066]];
+    const pad = new THREE.Mesh(new THREE.LatheGeometry(prof.map((q) => new THREE.Vector2(q[0], q[1])), 160), foilPad); pad.userData.txBevel = false; leg.add(pad);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.309, 0.011, 24, 160), alu); rim.rotation.x = Math.PI / 2; rim.position.y = 0.088; rim.userData.txBevel = false; leg.add(rim);
+    for (let k = 0; k < 8; k++) { const an = k * Math.PI / 4 + 0.2; const a0 = [Math.cos(an) * 0.1, 0.07, Math.sin(an) * 0.1], a1 = [Math.cos(an) * 0.29, 0.088, Math.sin(an) * 0.29];
+      leg.add(TXT.tube([a0, [(a0[0] + a1[0]) / 2, 0.077, (a0[2] + a1[2]) / 2], a1], 0.004, silver, { segments: 12, radial: 6 })); }
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.095, 0.05, 64), alu); hub.position.y = 0.088; leg.add(hub);
+    for (let k = 0; k < 6; k++) { const an = k * Math.PI / 3; const b = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.012, 6), steel); b.position.set(Math.cos(an) * 0.078, 0.118, Math.sin(an) * 0.078); leg.add(b); }
+    const cup = new THREE.Mesh(new THREE.SphereGeometry(0.062, 40, 20, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), anod); cup.position.y = 0.16; cup.rotation.x = Math.PI; leg.add(cup);
+  }
+  /* the primary strut leans up, to the left and back, toward a body off frame */
+  const BASE = new THREE.Vector3(0, 0.16, 0), DIR = new THREE.Vector3(-0.42, 1, -0.3).normalize();
+  const along = (t) => BASE.clone().addScaledVector(DIR, t);
+  const seg = (from, dir, r0, r1, t0, t1, mat, n) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, t1 - t0, n || 48), mat);
+    m.position.copy(from).addScaledVector(dir, (t0 + t1) / 2); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); return m; };
+  leg.add(new THREE.Mesh(new THREE.SphereGeometry(0.05, 40, 24), chrome).translateY(0.16));
+  leg.add(seg(BASE, DIR, 0.03, 0.03, 0.03, 0.09, anod));
+  leg.add(seg(BASE, DIR, 0.024, 0.024, 0.08, 0.46, chrome));
+  leg.add(seg(BASE, DIR, 0.052, 0.052, 0.45, 0.5, anod));
+  leg.add(seg(BASE, DIR, 0.06, 0.06, 0.5, 0.54, alu));
+  leg.add(seg(BASE, DIR, 0.057, 0.057, 0.54, 0.86, white));
+  leg.add(seg(BASE, DIR, 0.064, 0.064, 0.86, 0.94, anod));          /* the knee collar */
+  leg.add(seg(BASE, DIR, 0.072, 0.072, 0.94, 3.4, foilStrut));
+  for (let t = 1.06; t < 3.3; t += 0.22) leg.add(seg(BASE, DIR, 0.075, 0.075, t, t + 0.014, silver, 32));
+  { const off = new THREE.Vector3(0.5, 0, 0.5).normalize().multiplyScalar(0.07); const pts = [];
+    for (let t = 0.48; t <= 2.6; t += 0.25) { const q = along(t).add(off); pts.push([q.x, q.y, q.z]); }
+    leg.add(TXT.tube(pts, 0.009, K.mat('harness-sheath-rubber', { color: 0x2b2f62, roughness: 0.6 }), { segments: 60, radial: 10 })); }
+  /* SECONDARY STRUTS: two from the knee, inward and up toward the body */
+  const KNEE = along(0.9);
+  [new THREE.Vector3(-1.0, 0.5, 0.3), new THREE.Vector3(-0.5, 0.55, -1.0)].forEach((d) => { d.normalize();
+    const lug = TXT.roundedBox(0.06, 0.07, 0.06, 0.012, anod); lug.position.copy(KNEE).addScaledVector(d, 0.06); leg.add(lug);
+    leg.add(seg(KNEE, d, 0.017, 0.017, 0.08, 0.2, chrome));
+    leg.add(seg(KNEE, d, 0.03, 0.03, 0.2, 0.26, anod));
+    leg.add(seg(KNEE, d, 0.032, 0.032, 0.26, 2.6, alu));
+    for (let t = 0.8; t < 2.4; t += 0.8) leg.add(seg(KNEE, d, 0.036, 0.036, t, t + 0.025, anod, 32)); });
+  /* THE TEST STAND: a powder coated post on a foot plate behind the leg, its arm and split clamp holding the upper strut */
+  { const CL = along(1.55);
+    const postX = CL.x - 0.05, postZ = CL.z - 0.42;
+    const post = TXT.roundedBox(0.12, CL.y + 0.25, 0.12, 0.02, standM); post.position.set(postX, (CL.y + 0.25) / 2, postZ); leg.add(post);
+    const foot = TXT.roundedBox(0.6, 0.04, 0.6, 0.012, standM); foot.position.set(postX, 0.02, postZ); leg.add(foot);
+    for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.02, 12), steel); b.position.set(postX + (k % 2 ? 0.24 : -0.24), 0.05, postZ + (k < 2 ? 0.24 : -0.24)); leg.add(b); }
+    const armLen = Math.hypot(CL.x - postX, CL.z - postZ);
+    const arm = TXT.roundedBox(0.08, 0.08, armLen, 0.015, standM); arm.position.set((CL.x + postX) / 2, CL.y, (CL.z + postZ) / 2); arm.lookAt(CL.x, CL.y, CL.z); leg.add(arm);
+    leg.add(seg(BASE, DIR, 0.1, 0.1, 1.48, 1.62, anod));            /* the split clamp around the strut */
+  }
+  leg.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  TXT.add(R, leg);
+  { const ghost = new THREE.Group(); const d = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.27, 0.03, 96), alu); d.position.y = 0.015; ghost.add(d); R.scene.add(ghost); TXT.contact(R, ghost, { opacity: 0.6 }); R.scene.remove(ghost); }
+  { const grit = K.mat('epoxy-grit', { color: 0xe8b07a, roughness: 0.9 }, true), r = CH.rng(CH.SEED + 919);
+    for (let k = 0; k < 30; k++) { const an = r() * Math.PI * 2, rr = 0.34 + r() * 0.5, s = 0.002 + r() * 0.003; const g = new THREE.Mesh(new THREE.SphereGeometry(s, 8, 6), grit); g.position.set(Math.cos(an) * rr, s * 0.6, Math.sin(an) * rr); R.scene.add(g); } }
+
+  /* ---- THE CAMERA: two metres back, near the floor ---- */
+  const look = CH.aim(THREE, R, TXT, CAM, [0, 0.05, 0], PAD_AT[0], PAD_AT[1], FOV);
+  TXT.frame(R, { fov: FOV, from: CAM, look });
+  R.camera.updateMatrixWorld(true);
+  /* HONEST: the leg and its stand stay clear of the type column */
+  { const hb = document.getElementById('hook').getBoundingClientRect(); const dk = document.querySelector('.dek').getBoundingClientRect();
+    const left = Math.min(hb.left, dk.left) - 30, bottom = dk.bottom + 30;
+    const pts = []; for (let t = 0; t < 3.4; t += 0.05) pts.push(along(t));
+    for (const d of [new THREE.Vector3(-1.0, 0.5, 0.3), new THREE.Vector3(-0.5, 0.55, -1.0)]) { d.normalize(); for (let t = 0; t < 2.6; t += 0.05) pts.push(KNEE.clone().addScaledVector(d, t)); }
+    for (const p of pts) { const s = CH.project(THREE, R, p.toArray()); if (s[1] > 0 && s[1] < bottom && s[0] > left && s[0] < 1080) throw new Error('the leg crosses the type at ' + s.map(Math.round)); } }
+
+  /* ---- THE KEY: low and hard from the bank, one straight shadow across the epoxy; a tight map for a clean edge ---- */
+  const spec = CH.rigSpec(W, 5, 4096); spec.key = Object.assign({}, spec.key, { color: 0xffcf98, radius: 0.012, i: (spec.key.i || 3) * 2.0 });
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts([0.6, 0.3, -0.2], { distance: 12, shadowFar: 30, normalBias: 0.008 }), { light: KEY }));
+  CH.unacne(R, 0.008);
+  /* the room's bounce is turned down so the wall away from the bank falls into its own violet shade: the type's quiet is the light's falloff */
+  R.scene.traverse((l) => { if (l.isHemisphereLight || l.isAmbientLight) l.intensity *= 0.3; });
+
+  const cx = CH.develop(await TXT.snapshot(R), gl);
+  CH.seat(cx, { a: 0.52, fade: 240 });
+  CH.seat(cx, { sel: '.kick', a: 0.55, fade: 90 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.4, height: 200 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

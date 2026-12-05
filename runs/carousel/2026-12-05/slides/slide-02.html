@@ -1,0 +1,254 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-05, frame 2 of 9, THE SORT. A block of lunar ground lifted out of the landing zone and set on the
+     wonder studio sweep, seen through a parallel (orthographic) camera from the front right. It is cut into a grid like a
+     sheet cake. Every cell the code finds holding a crater, a steep slope or a rock is sunk into the violet shade; the one
+     cell it finds holding none stays proud, and only that cell carries the lemon accent (the ground a machine has judged
+     safe to set down on). The sort is computed from the terrain the frame builds and checked: exactly one safe cell, and
+     craters, slopes and rocks each present in sunk cells. A low raking key from the left makes every rim and rock cast.
+     Drawn to illustrate: no real map, no figure, no numeral, no legible text in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:110px; top:146px; width:860px; text-align:center">Craters, slopes and rocks, tracked on the way down</h1>
+<p class="dek" data-follow="20" style="left:170px; width:740px; font-size:27px; line-height:1.38; text-align:center">Firefly reported its vision navigation system selecting a hazard free parking spot within the landing zone.</p>
+<div class="lab plain" id="lab-crater" style="font-size:26px; padding:8px 22px; border-radius:28px">Crater</div>
+<div class="lab plain" id="lab-slope" style="font-size:26px; padding:8px 22px; border-radius:28px">Slope</div>
+<div class="lab plain" id="lab-rock" style="font-size:26px; padding:8px 22px; border-radius:28px">Rock</div>
+
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-05-southpole-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE SLAB, in metres, centred on the origin, standing on the sweep's floor. COLS x ROWS cells, each CELL wide, cut
+ * apart by GAP. TOP is the uncut surface height; a hazard cell drops by DROP. SAFE is the cell kept flat. The grid size is
+ * illustrative and no count from it is printed: FIG is empty and the check below holds the frame to that. */
+const COLS = 5, ROWS = 4, CELL = 1.0, GAP = 0.05, TOP = 0.78, DROP = 0.2, SAFE = [3, 2];
+const SW = COLS * CELL, SD = ROWS * CELL;
+const KEY = { az: -86, el: 31 };           /* a raking key from the left, its casts running right into each pocket */
+const CAM = { az: 38, el: 47 };            /* parallel camera from the front right; its span is fitted to the slab below */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The first descent", counter: "02 / 09", src: "c24", fit: { min: 70, max: 84, maxLines: 3 } });
+  const FIG = window.FIG;
+  if (Object.keys(FIG).length !== 0) throw new Error('slide 02 carries no figure, FIG has ' + Object.keys(FIG).join(','));
+
+  const R = CH.stage(TXT, gl, W, { fov: 30, fog: 0 });
+  const rng = CH.rng(CH.SEED + 2);
+
+  /* ---- THE TERRAIN: a seeded field of craters, one mound with a steep flank, and fine rubble noise ---- */
+  const cellOf = (x, z) => [Math.floor((x + SW / 2) / CELL), Math.floor((z + SD / 2) / CELL)];
+  const cellC = (i, j) => [-SW / 2 + (i + 0.5) * CELL, -SD / 2 + (j + 0.5) * CELL];
+  const isSafe = (i, j) => i === SAFE[0] && j === SAFE[1];
+  const craters = [];
+  const addCrater = (x, z, r) => craters.push({ x, z, r, dep: 0.34 * r, rim: 0.11 * r });
+  /* the big ones first, placed by hand in the composition, then a seeded spray of small ones */
+  addCrater(-1.96, 1.46, 0.31); craters[craters.length - 1].dep = 0.55 * 0.31; craters[craters.length - 1].rim = 0.17 * 0.31;   /* front left: the labelled crater, a deep fresh bowl */
+  addCrater(0.55, -0.35, 0.3);
+  addCrater(-0.6, 0.55, 0.22);
+  addCrater(2.05, -1.3, 0.26);
+  for (let k = 0; k < 70; k++) {
+    const x = -SW / 2 + rng() * SW, z = -SD / 2 + rng() * SD, c = cellOf(x, z);
+    if (isSafe(c[0], c[1])) continue;
+    const r = 0.03 + Math.pow(rng(), 2.4) * 0.2; addCrater(x, z, r);
+  }
+  /* THE SLOPE: a mound at the back left whose front flank is steep. Its tilt alone decides the slope hazard. */
+  const MOUND = { x: -1.3, z: -1.35, a: 0.4, sx: 0.66, sz: 0.58 };
+  const mound = (x, z) => MOUND.a * Math.exp(-(((x - MOUND.x) / MOUND.sx) ** 2 + ((z - MOUND.z) / MOUND.sz) ** 2));
+  const ridge = (x, z) => 0.16 * Math.exp(-(((x - 1.6) / 0.55) ** 2)) * (0.5 + 0.5 * Math.tanh((-z - 0.2) * 3)); /* a low ridge at the back right */
+  const large = (x, z) => mound(x, z) + ridge(x, z);
+  const craterH = (x, z) => { let h = 0; for (const c of craters) { const d = Math.hypot(x - c.x, z - c.z) / c.r;
+      if (d < 1) h += -c.dep * (1 - d * d) + c.rim * d ** 4; else if (d < 2.2) h += c.rim * Math.exp(-(((d - 1) / 0.32) ** 2)); } return h; };
+  const fine = (x, z) => 0.006 * Math.sin(x * 3.7 + Math.sin(z * 2.3) * 2) * Math.cos(z * 4.1 - x * 1.3);
+  const H = (x, z) => large(x, z) + craterH(x, z) + fine(x, z);
+
+  /* ---- THE ROCKS: kit boulders on cells, seeded, never on the safe cell ---- */
+  const rocks = [{ x: 1.3, z: 1.2, s: 0.46 }, { x: 0.25, z: 0.85, s: 0.28 }, { x: -0.3, z: -1.55, s: 0.3 }, { x: 2.15, z: 0.25, s: 0.24 }];
+  for (let k = 0; k < 16; k++) { const x = -SW / 2 + 0.1 + rng() * (SW - 0.2), z = -SD / 2 + 0.1 + rng() * (SD - 0.2), c = cellOf(x, z);
+    if (isSafe(c[0], c[1])) continue; rocks.push({ x, z, s: 0.05 + rng() * 0.1 }); }
+
+  /* ---- THE SORT, computed from what was built: crater (a crater wider than ROCK_MIN... in the cell), slope (the large
+   * relief tilts more than SLOPE_MAX somewhere in the cell), rock (a boulder over ROCK_MIN across in the cell) ---- */
+  const CRATER_MIN = 0.12, SLOPE_MAX = 0.32, ROCK_MIN = 0.15;
+  const sortCell = (i, j) => {
+    const x0 = -SW / 2 + i * CELL, z0 = -SD / 2 + j * CELL, f = { crater: false, slope: false, rock: false };
+    for (const c of craters) if (c.r >= CRATER_MIN && c.x >= x0 && c.x < x0 + CELL && c.z >= z0 && c.z < z0 + CELL) f.crater = true;
+    for (const r of rocks) if (r.s >= ROCK_MIN && r.x >= x0 && r.x < x0 + CELL && r.z >= z0 && r.z < z0 + CELL) f.rock = true;
+    const e = 0.01; for (let a = 0; a <= 10; a++) for (let b = 0; b <= 10; b++) { const x = x0 + a * CELL / 10, z = z0 + b * CELL / 10;
+      const g = Math.hypot((large(x + e, z) - large(x - e, z)) / (2 * e), (large(x, z + e) - large(x, z - e)) / (2 * e)); if (g > SLOPE_MAX) f.slope = true; }
+    return f;
+  };
+  /* any non-safe cell the seed left clean gets a crater of its own, so the sort is total, then re-sort */
+  for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) { if (isSafe(i, j)) continue; const f = sortCell(i, j);
+    if (!f.crater && !f.slope && !f.rock) { const c = cellC(i, j); addCrater(c[0] + (rng() - 0.5) * 0.3, c[1] + (rng() - 0.5) * 0.3, CRATER_MIN + 0.04 + rng() * 0.08); } }
+  const sort = [];
+  for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) sort.push({ i, j, f: sortCell(i, j) });
+  { const clean = sort.filter((s) => !s.f.crater && !s.f.slope && !s.f.rock);
+    if (clean.length !== 1 || !isSafe(clean[0].i, clean[0].j)) throw new Error('the sort finds ' + clean.length + ' hazard free cells, the frame draws exactly one');
+    ['crater', 'slope', 'rock'].forEach((k) => { if (!sort.some((s) => s.f[k] && !isSafe(s.i, s.j))) throw new Error('no sunk cell holds a ' + k); }); }
+  const sunk = (i, j) => !isSafe(i, j);
+
+  /* ---- MATERIALS: honey regolith on top, a strata cut on the sides, the accent on the safe top only ---- */
+  const regoTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => { g.fillStyle = '#d9a46a'; g.fillRect(0, 0, w, h); const r = CH.rng(77);
+    for (let i = 0; i < 2600; i++) { const v = r(); g.fillStyle = v < 0.5 ? 'rgba(120,70,50,' + (0.05 + r() * 0.12) + ')' : 'rgba(255,226,170,' + (0.05 + r() * 0.12) + ')';
+      const s = 1 + r() * (r() < 0.05 ? 9 : 3); g.beginPath(); g.arc(r() * w, r() * h, s, 0, 7); g.fill(); } }, [1, 1]);
+  const strataTex = CH.canvasTex(THREE, 64, 512, (g, w, h) => { const bands = ['#c98a58', '#b9764e', '#d8a06a', '#a8674a', '#c88e5e', '#9a5a46', '#bd7f55'];
+    let y = 0, r = CH.rng(31); while (y < h) { const bh = 18 + r() * 60; g.fillStyle = bands[Math.floor(r() * bands.length)]; g.fillRect(0, y, w, bh); y += bh; }
+    for (let i = 0; i < 900; i++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? '70,30,40' : '255,220,170') + ',' + (0.08 + r() * 0.18) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 3, 1 + r() * 2); } });
+  const topMat = K.mat('s02-regolith-dirt-top', { color: 0xffffff, map: regoTex, roughness: 0.96, metalness: 0 }, true);
+  const sideMat = K.mat('s02-regolith-strata-dirt', { color: 0xffffff, map: strataTex, roughness: 0.95, metalness: 0 }, true);
+  /* the safe ground is the same regolith, lemon: a mottled map, a low emissive so the key's falloff still models it */
+  const lemonTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => { g.fillStyle = '#f2a800'; g.fillRect(0, 0, w, h); const r = CH.rng(91);
+    for (let i = 0; i < 2600; i++) { g.fillStyle = r() < 0.55 ? 'rgba(190,120,0,' + (0.05 + r() * 0.14) + ')' : 'rgba(255,248,190,' + (0.06 + r() * 0.16) + ')';
+      const s = 1 + r() * (r() < 0.05 ? 8 : 3); g.beginPath(); g.arc(r() * w, r() * h, s, 0, 7); g.fill(); } }, [1, 1]);
+  const safeMat = K.mat('s02-safe-ground-sand', { color: 0xffffff, map: lemonTex, emissive: CH.ACCENT, emissiveIntensity: 0.3, roughness: 0.9, metalness: 0 }, true);
+  const safeSideTex = CH.canvasTex(THREE, 64, 512, (g, w, h) => { const bands = ['#8a5a00', '#7a4e00', '#9a6800', '#6e4400', '#855800'];
+    let y = 0, r = CH.rng(57); while (y < h) { const bh = 18 + r() * 60; g.fillStyle = bands[Math.floor(r() * bands.length)]; g.fillRect(0, y, w, bh); y += bh; }
+    for (let i = 0; i < 700; i++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? '90,50,0' : '255,236,150') + ',' + (0.08 + r() * 0.16) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 3, 1 + r() * 2); } });
+  const safeSideMat = K.mat('s02-safe-ground-cut-sand', { color: 0xffffff, map: safeSideTex, roughness: 0.92, metalness: 0 }, true);
+  const crackMat = K.mat('s02-regolith-crack-dirt', { color: 0x5a3c58, roughness: 0.95, metalness: 0 }, true);
+  const latticeMat = K.mat('s02-sort-grid-paint', { color: 0x40306f, roughness: 0.55, metalness: 0.1 }, true);
+  const rockMat = K.mat('s02-rock-stone', { color: 0xb58a6c, roughness: 0.9, metalness: 0 }, true);
+  const baseMat = K.mat('s02-plinth-stone', { color: 0x5a2c5e, roughness: 0.9, metalness: 0 }, true);
+
+  /* ---- ONE CELL: a heightfield top sampled from H, four cut faces down to the slab foot ---- */
+  const N = 44, FOOT = 0.06, SAFE_UP = 0.11;   /* the safe ground stands about a rib's height proud of the grid */
+  const cellMesh = (i, j) => {
+    const x0 = -SW / 2 + i * CELL + GAP / 2, z0 = -SD / 2 + j * CELL + GAP / 2, s = CELL - GAP, dy = sunk(i, j) ? -DROP : 0;
+    const safe = isSafe(i, j), BEV = 0.05;
+    const micro = (x, z) => 0.003 * Math.sin(x * 7.3 + z * 2.1) * Math.cos(z * 6.1 - x * 1.7);
+    const roll = (x, z) => { const e = Math.min(x - x0, x0 + s - x, z - z0, z0 + s - z); return e >= BEV ? 0 : -BEV * (1 - Math.sqrt(Math.max(0, 1 - ((BEV - e) / BEV) ** 2))); };
+    const hAt = (x, z) => TOP + dy + (safe ? SAFE_UP + micro(x, z) + roll(x, z) : H(x, z));
+    const top = new THREE.BufferGeometry(), P = [], UV = [], I = [];
+    for (let b = 0; b <= N; b++) for (let a = 0; a <= N; a++) { const x = x0 + s * a / N, z = z0 + s * b / N; P.push(x, hAt(x, z), z); UV.push(x / 2.2, z / 2.2); }
+    for (let b = 0; b < N; b++) for (let a = 0; a < N; a++) { const p = b * (N + 1) + a; I.push(p, p + N + 1, p + 1, p + 1, p + N + 1, p + N + 2); }
+    top.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); top.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); top.setIndex(I); top.computeVertexNormals();
+    const g = new THREE.Group();
+    const tm = new THREE.Mesh(top, safe ? safeMat : topMat); tm.userData.txBevel = false; g.add(tm);
+    /* the cut faces: a strip under each edge of the top, down to FOOT. Faces on the slab's outside show the strata; faces
+     * between two cells are a dark crack, so a seam reads as a cut and never as a curled orange edge */
+    const outer = [j === ROWS - 1, i === COLS - 1, j === 0, i === 0];
+    const edges = [[[x0, z0 + s], [x0 + s, z0 + s]], [[x0 + s, z0 + s], [x0 + s, z0]], [[x0 + s, z0], [x0, z0]], [[x0, z0], [x0, z0 + s]]];
+    const strip = (list) => { const side = new THREE.BufferGeometry(), SP = [], SU = [], SI = [];
+      list.forEach(([A, B]) => { const base = SP.length / 3;
+        for (let a = 0; a <= N; a++) { const t = a / N, x = A[0] + (B[0] - A[0]) * t, z = A[1] + (B[1] - A[1]) * t, u = (x + z) * 0.7;
+          SP.push(x, hAt(x, z), z); SU.push(u, hAt(x, z) / 1.1); SP.push(x, FOOT, z); SU.push(u, FOOT / 1.1); }
+        for (let a = 0; a < N; a++) { const p = base + a * 2; SI.push(p, p + 1, p + 2, p + 2, p + 1, p + 3); } });
+      side.setAttribute('position', new THREE.Float32BufferAttribute(SP, 3)); side.setAttribute('uv', new THREE.Float32BufferAttribute(SU, 2)); side.setIndex(SI); side.computeVertexNormals(); return side; };
+    if (safe) { const sm = new THREE.Mesh(strip(edges), safeSideMat); sm.userData.txBevel = false; g.add(sm); }
+    else {
+      const out = edges.filter((e, k) => outer[k]), inn = edges.filter((e, k) => !outer[k]);
+      if (out.length) { const sm = new THREE.Mesh(strip(out), sideMat); sm.userData.txBevel = false; g.add(sm); }
+      if (inn.length) { const cm = new THREE.Mesh(strip(inn), crackMat); cm.userData.txBevel = false; g.add(cm); }
+    }
+    g.userData.hAt = hAt; return g;
+  };
+  const slab = new THREE.Group(), cells = {};
+  for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) { const m = cellMesh(i, j); cells[i + ',' + j] = m; slab.add(m); }
+  /* a low violet tray the cells stand in, so the cut gaps fall to shade and the slab has a foot */
+  const tray = TXT.roundedBox(SW + 0.3, FOOT + 0.04, SD + 0.3, 0.04, baseMat); tray.position.y = (FOOT + 0.04) / 2; slab.add(tray);
+  /* THE SORT LATTICE: violet walls between the cells, their tops level with the safe ground, so every hazard cell sits
+   * down in its own pocket under violet shade and the one safe cell stands flush with the rim */
+  const LT = TOP - 0.04, LB = TOP - DROP - 0.07, LW = 0.03, RIM = 0.045, lattice = [];
+  const wall = (w, d, x, z) => { const b = TXT.roundedBox(w, LT - LB, d, 0.02, latticeMat); b.position.set(x, LB + (LT - LB) / 2, z); slab.add(b); lattice.push(b); };
+  for (let i = 1; i < COLS; i++) wall(LW, SD, -SW / 2 + i * CELL, 0);
+  for (let j = 1; j < ROWS; j++) wall(SW, LW, 0, -SD / 2 + j * CELL);
+  wall(RIM, SD + RIM, -SW / 2 + RIM / 2, 0); wall(RIM, SD + RIM, SW / 2 - RIM / 2, 0);
+  wall(SW + RIM, RIM, 0, -SD / 2 + RIM / 2); wall(SW + RIM, RIM, 0, SD / 2 - RIM / 2);
+  /* a boulder: a dense sphere pushed out by smooth seeded lobes and flattened, so it reads as weathered stone, not facets */
+  const rockMesh = (s, seed) => { const r = CH.rng(seed * 131), geo = new THREE.SphereGeometry(0.5, 72, 48), p = geo.attributes.position;
+    const L = Array.from({ length: 11 }, () => [r() * 2 - 1, r() * 2 - 1, r() * 2 - 1, 0.05 + r() * 0.14, 3 + r() * 6]);
+    const v = new THREE.Vector3();
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).normalize(); let k = 0.82;
+      for (const l of L) { const d = (v.x * l[0] + v.y * l[1] + v.z * l[2]) / Math.hypot(l[0], l[1], l[2]); k += l[3] * Math.max(0, d) ** l[4]; }
+      p.setXYZ(i, v.x * k * 0.5, v.y * k * 0.36 + 0.06, v.z * k * 0.5); }
+    geo.computeVertexNormals(); const m = new THREE.Mesh(geo, rockMat); m.userData.txBevel = false; m.scale.setScalar(s * 1.6); const g = new THREE.Group(); g.add(m); return g; };
+  /* the rocks, seated in their cell's own surface */
+  const rockMeshes = [];
+  rocks.forEach((r, k) => { const c = cellOf(r.x, r.z), cm = cells[c[0] + ',' + c[1]]; if (!cm) return;
+    const b = rockMesh(r.s, 11 + k);
+    b.position.set(r.x, cm.userData.hAt(r.x, r.z) - r.s * 0.1, r.z); b.rotation.y = rng() * 6; slab.add(b); rockMeshes.push({ r, b }); });
+  /* CHECK what was built: exactly one mesh carries the accent material, and it is the safe cell's top */
+  { let n = 0, out = 0; const sc = cells[SAFE[0] + ',' + SAFE[1]];
+    slab.traverse((m) => { if (m.isMesh && (m.material === safeMat || m.material === safeSideMat)) { n++; if (m.parent !== sc) out++; } });
+    if (n !== 2 || out !== 0) throw new Error('the accent is on ' + n + ' meshes, ' + out + ' outside the safe cell; the frame spends it on one cell'); }
+  slab.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  TXT.add(R, slab); TXT.contact(R, slab);
+
+  /* ---- THE STUDIO: the wonder sweep, no accent strip, so lemon appears only on the safe ground ---- */
+  const sweep = TXT.studio(R, { tone: 'wonder', w: 46, d: 22, h: 26, radius: 0.9, env: 0.85, hemi: 0.55, accentStrip: 0, wall: 0x3f2f9c, top: 0x2a2278 });
+  /* the sweep is turned square to the camera, so its floor-to-wall seam runs level across the frame and the wall behind the
+   * type is one even violet field; the floor runs far forward past the frame, the wall stands just behind the slab */
+  { const ya = CAM.az * Math.PI / 180, off = 7.6; sweep.rotation.y = ya; sweep.position.set(Math.sin(ya) * off, 0, Math.cos(ya) * off); }
+
+  /* ---- THE CAMERA: parallel, from the front right, the slab set low so the wall above is quiet for the type ---- */
+  const cam = CH.ortho(THREE, R, 8); cam.far = 200; cam.near = 0.1;
+  const ca = CAM.az * Math.PI / 180, ce = CAM.el * Math.PI / 180, D = 60;
+  const tgt = new THREE.Vector3(0, 0.4, 0);
+  cam.position.set(tgt.x + D * Math.sin(ca) * Math.cos(ce), tgt.y + D * Math.sin(ce), tgt.z + D * Math.cos(ca) * Math.cos(ce));
+  cam.lookAt(tgt); cam.updateMatrixWorld(true);
+  /* FIT: the slab's far edge climbs to FAR_Y (about 40 percent of the height), its near corner stops above NEAR_Y, and
+   * it stays inside the side margins; the span and the shift are solved from the slab's own corners */
+  const FAR_Y = 548, NEAR_Y = 1192, X0 = 70, X1 = 1010;
+  { const rt = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
+    const pts = []; [-1, 1].forEach((a) => [-1, 1].forEach((b) => [0, LT + 0.05].forEach((y) => pts.push(new THREE.Vector3(a * (SW / 2 + RIM), y, b * (SD / 2 + RIM))))));
+    pts.push(new THREE.Vector3(MOUND.x, TOP - DROP + MOUND.a + 0.02, MOUND.z));
+    const us = pts.map((p) => p.dot(rt)), vs = pts.map((p) => p.dot(up));
+    const uw = Math.max(...us) - Math.min(...us), vh = Math.max(...vs) - Math.min(...vs);
+    const span = Math.max(uw * CH.W / (X1 - X0), vh * CH.W / (NEAR_Y - FAR_Y));
+    const hw = span / 2, hh = hw * CH.H / CH.W; cam.left = -hw; cam.right = hw; cam.top = hh; cam.bottom = -hh; cam.updateProjectionMatrix();
+    const ppm = CH.W / span, uc = (Math.max(...us) + Math.min(...us)) / 2, vTop = Math.max(...vs);
+    /* screen x of centre = 540 + (uc - camU) * ppm, screen y of top = 675 - (vTop - camV) * ppm */
+    const camU = tgt.clone().add(cam.position.clone().sub(tgt)).dot(rt), camV = cam.position.dot(up);
+    const du = uc - camU, dv = (vTop - camV) - (675 - FAR_Y) / ppm;
+    cam.position.addScaledVector(rt, du).addScaledVector(up, dv); cam.updateMatrixWorld(true);
+    const q = CH.project(THREE, R, [0, 0, 0]); document.body.dataset.span = span.toFixed(3); }
+
+  /* ---- THE KEY: low and raking, from the left ---- */
+  TXT.deckRig(R, CH.rigSpec(W, 12, 4096), Object.assign(CH.rigOpts([0, 0.4, 0], { distance: 30, shadowFar: 80, normalBias: 0.01 }), { light: KEY }));
+  CH.unacne(R, 0.01);
+
+  /* ---- THE LABELS: plain pills outside the slab, each by a short leader to its hazard ---- */
+  const big = craters.slice().sort((a, b) => b.r - a.r).find((c) => { const cc = cellOf(c.x, c.z); return sort.find((s) => s.i === cc[0] && s.j === cc[1]).f.crater; });
+  const bigRock = rockMeshes.slice().sort((a, b) => b.r.s - a.r.s)[0].r;
+  const slopeAt = (() => { let best = null, bg = 0; for (let x = -SW / 2; x < SW / 2; x += 0.05) for (let z = -SD / 2; z < SD / 2; z += 0.05) { const e = 0.01;
+      const g = Math.hypot((large(x + e, z) - large(x - e, z)) / (2 * e), (large(x, z + e) - large(x, z - e)) / (2 * e)); const c = cellOf(x, z); if (!isSafe(c[0], c[1]) && g > bg && z > MOUND.z) { bg = g; best = [x, z]; } } return best; })();
+  const surf = (x, z) => { const c = cellOf(x, z); return cells[c[0] + ',' + c[1]].userData.hAt(x, z); };
+  const pin = (id, P, dx, dy) => { const at = CH.project(THREE, R, P), el = document.getElementById(id), w = el.getBoundingClientRect().width, h = el.getBoundingClientRect().height;
+    let x = at[0] + dx - (dx < 0 ? w : 0), y = Math.min(1165, at[1] + dy - h / 2); x = Math.max(86, Math.min(994 - w, x));
+    el.style.left = Math.round(x) + 'px'; el.style.top = Math.round(y) + 'px';
+    const ex = dx < 0 ? x + w : x, ey = y + h / 2; CH.leader(THREE, R, [ex + (dx < 0 ? 6 : -6), ey], P, id); };
+  /* the slope's pill points onto the swell itself: the crest's near flank, where the mound stands highest above its pocket */
+  const swell = [MOUND.x + 0.22, MOUND.z + 0.22];
+  { const c = cellOf(swell[0], swell[1]), f = sort.find((t) => t.i === c[0] && t.j === c[1]).f; if (!f.slope) throw new Error('the Slope leader lands on a cell the sort did not call a slope'); }
+  pin('lab-crater', [big.x, surf(big.x, big.z) + 0.01, big.z], -30, 170);
+  pin('lab-slope', [swell[0], surf(swell[0], swell[1]) + 0.02, swell[1]], -190, -95);
+  pin('lab-rock', [bigRock.x, surf(bigRock.x, bigRock.z) + bigRock.s * 0.5, bigRock.z], 150, 120);
+  /* leaders stop short of their target by a few px, and never reach the type */
+  document.querySelectorAll('#over polyline').forEach((l) => { const p = l.getAttribute('points').split(' ').map((s) => s.split(',').map(Number));
+    const [a, b] = p, L = Math.hypot(b[0] - a[0], b[1] - a[1]), t = (L - 14) / L; l.setAttribute('points', a[0] + ',' + a[1] + ' ' + (a[0] + (b[0] - a[0]) * t) + ',' + (a[1] + (b[1] - a[1]) * t)); });
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.3, fade: 240 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.5, height: 210 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

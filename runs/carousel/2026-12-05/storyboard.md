@@ -69,9 +69,9 @@ primary_image:
   rect: [0, 0, 1080, 1350]
   bleeds: [left, right, top, bottom]
 accent: '#FFCC00'
-claims: [c13, c14, c1, c3]
+claims: [c24, c13, c1, c26]
 type:
-  hook: "At sunrise, the lander picks its own ground"
+  hook: "At sunrise, Firefly's first lander picked its own ground"
   dek: "Firefly says its south pole mission will land in long shadows like its first. Launch is targeted no earlier than 2029."
 job: THE DESCENT. Stop. The last minutes of a Moon landing are flown by the machine itself, at sunrise, in long shadows, and Firefly's lander is bound for the south pole.
 numerals: []
@@ -160,7 +160,7 @@ accent: none
 claims: [c23, c22]
 type:
   hook: "The first Blue Ghost landed within its 100-meter target"
-  dek: "That is Firefly's landing release, which says it touched down in Mare Crisium carrying 10 NASA instruments."
+  dek: "Firefly's landing release says it touched down in Mare Crisium carrying 10 NASA instruments."
 job: THE FIRST LANDING. Proof. The first Blue Ghost touched down in Mare Crisium carrying 10 NASA instruments, within its 100 meter landing target. Never credit the target to the vision system.
 numerals:
 - value: '100'
@@ -209,7 +209,7 @@ accent: none
 claims: [c25]
 type:
   hook: "It kept working for more than 14 days"
-  dek: "That is Firefly's count of surface operations on its first mission. Each shadow marks a day."
+  dek: "Firefly counts the surface operations of its first mission. Each shadow marks a day."
 job: FOURTEEN DAYS OF SHADOW. It worked. Firefly says the first mission completed more than 14 days of surface operations.
 numerals:
 - value: '14'
@@ -224,7 +224,7 @@ composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: the fan of day shadows around the lander
 art:
-  technique: "txthree outdoor, lunar world from v2wonder, thin sky band. Compute each decal as the lander's silhouette projected along a sun direction you step across the sky; count them from FIG and throw if the count differs."
+  technique: "txthree outdoor, lunar world from v2wonder, thin sky band. Compute each day shadow as the lander's silhouette projected along a sun direction you step across the sky, drawn darker than the ground, the live key on the newest day; count them from FIG and throw if the count differs."
   why_this_technique: FOURTEEN DAYS OF SHADOW. It worked. Firefly says the first mission completed more than 14 days of surface operations.
   palette: wonder cobalt zenith, peach horizon, honey key, violet shade, never black, wonder lemon for the ground a machine has judged safe to set down on only
   value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
@@ -290,14 +290,14 @@ risks:
 slide: 6
 layout: OBJECT_AND_CAPTION
 primary_image:
-  subject: the lander exploded upward in the wonder studio, two rovers and three instrument housings lifted on dashed leaders, Elytra off-axis high in the cobalt with a relay beam to the lander
+  subject: the foil lander low in the wonder studio with its payload stacked tight above the deck, three instrument housings and two rocker suspension rovers, Elytra smaller and higher with its relay dish turned down
   rect: [430, 130, 650, 1130]
   bleeds: [right]
 accent: none
 claims: [c4, c10, c11]
 type:
   hook: "Two rovers and three NASA instruments"
-  dek: "Firefly plans to run the instruments for more than 12 days. Its Elytra vehicle places the lander in lunar orbit and relays its communications."
+  dek: "Firefly plans to run the instruments for more than 12 days. Its Elytra vehicle is to place the lander in lunar orbit and relay its communications."
 job: WHAT IT CARRIES. Stakes. Two rovers and three NASA science instruments, the instruments run more than 12 days, and Elytra places the lander in orbit and relays its communications.
 numerals:
 - value: '12'
@@ -308,11 +308,11 @@ depth:
   cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
   subject_at: {X: 0, Z: 0}
 composition:
-  bands: Top third, Elytra high in the cobalt with its solar wing and relay beam, the headline on the wall at left. Middle third, the two rovers and three instrument housings lifted on dashed leaders beside the dek. Bottom third, the foil lander on the honey floor with shaded legs and a contact shadow on the studio sweep.
+  bands: Top third, Elytra high in the cobalt with its solar wing and relay beam, the headline on the wall at left. Middle third, the two rovers and three instrument housings stacked just above the deck beside the dek. Bottom third, the foil lander on the honey floor with shaded legs and a contact shadow on the studio sweep.
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: the lifted payloads above the lander deck
 art:
-  technique: "txthree in TXT.studio(R, { tone: 'wonder' }), orthographic or long lens raking three quarter. Kit: lunar_lander, lunar_rover (chassis). Counts from FIG, checked in code."
+  technique: "txthree in TXT.studio(R, { tone: 'wonder' }), orthographic or long lens raking three quarter. Kit: lunar_lander (chassis) refined in the frame, rovers built in the frame. Counts from FIG, checked in code."
   why_this_technique: WHAT IT CARRIES. Stakes. Two rovers and three NASA science instruments, the instruments run more than 12 days, and Elytra places the lander in orbit and relays its communications.
   palette: wonder cobalt zenith, peach horizon, honey key, violet shade, never black, wonder lemon for the ground a machine has judged safe to set down on only
   value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
@@ -376,63 +376,60 @@ risks:
 
 ```yaml
 slide: 8
-layout: FULL_BLEED
+layout: OBJECT_AND_CAPTION
 primary_image:
-  subject: an orthographic cutaway of a long white cleanroom with twelve taped integration bays, two in use, beside a translucent ghost of the existing room on its own footprint
-  rect: [300, 0, 780, 1150]
-  bleeds: [top, right]
+  subject: an orthographic cutaway of the new white cleanroom with low walls, covered empty stands, benches, carts and technicians, beside a translucent ghost of the existing room at a quarter of its floor area
+  rect: [54, 383, 1026, 967]
+  bleeds: [right, bottom]
 accent: none
-claims: [c26, c27, c8]
+claims: [c26, c27]
 type:
   hook: "In Cedar Park, a cleanroom four times Firefly's existing one"
-  dek: "Firefly says a Texas Space Commission grant funded it. The company says its newly expanded cleanroom supports a line of up to 12 landers and orbital vehicles."
-job: THE ROOM. Scale. Firefly says its newly expanded cleanroom enables an assembly line of up to 12 lunar landers and orbital vehicles, and that its new Cedar Park cleanroom is four times the size of its existing one, funded by a Texas Space Commission grant.
-numerals:
-- value: '12'
-  value_from: figures.line_capacity
+  dek: "Firefly said in September that a Texas Space Commission grant funded the room. It is part of the company's campus in Cedar Park."
+job: THE ROOM. Scale. Firefly said in September that its new Cedar Park cleanroom is four times the size of its existing one, funded by a Texas Space Commission grant. Round 2 dropped the December release's line of up to 12, which no source ties to this room.
+numerals: []
 depth:
   eye: 1.5
   horizon: 0
   cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
   subject_at: {X: 0, Z: 0}
 composition:
-  bands: Top third, the far end of the cleanroom cutaway running off the top edge with its taped bays. Middle third, the two occupied bays with the gantry, the strut frame and the foil lander casting shadows, the ghost room on its footprint at left. Bottom third, the near bays and the hall's cut wall in shadow beside the type on the cobalt ground.
+  bands: Top third, the type over the quiet cobalt sweep above the translucent ghost of the existing room. Middle third, the ghost room against the hall's head wall and the hall's white floor with covered stands, benches and technicians casting shadows. Bottom third, the hall's near floor with worn epoxy lit by the honey pool, carts throwing contact shadows and the near cut wall in violet shade running off the bottom edge.
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  focal: the line of bays receding with two occupied
+  focal: the ghost room beside the hall four times its floor
 art:
-  technique: "txthree, OrthographicCamera raking three quarter, TXT.interior or a built cutaway room. Kit: machine_pad (taped bays), person, lunar_lander. Bay count from FIG, checked in code."
-  why_this_technique: THE ROOM. Scale. Firefly says its newly expanded cleanroom enables an assembly line of up to 12 lunar landers and orbital vehicles, and that its new Cedar Park cleanroom is four times the size of its existing one, funded by a Texas Space Commission grant.
+  technique: "txthree, OrthographicCamera raking three quarter on a TXT.studio sweep, two built cutaway rooms. Kit: person. Floor area ratio from FIG.cleanroom_times, checked in code."
+  why_this_technique: THE ROOM. Scale. Two rooms at true scale let the four times read without a number drawn.
   palette: wonder cobalt zenith, peach horizon, honey key, violet shade, never black, wonder lemon for the ground a machine has judged safe to set down on only
   value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
 verbatim: []
 acceptance:
-- exactly FIG.line_capacity bays, counted in code
-- most bays are empty
+- at 432 px the ghost room's floor reads as about a quarter of the hall's, side by side
 - no accent on this frame
 - people are under a fifth of the frame
 - the type is seated with `CH.seat` where this picture made quiet for it, never on a plate
 - no legible text, logo or numeral is drawn in the art
 - no numeral on this slide is absent from claims.json or figures.json
-- the cutaway hall shows exactly twelve taped bays with two vehicles on stands, or the frame fails
+- the ghost room sits whole beside the hall's head wall, and the hall runs off the right and bottom edges (round 3 recomposition; the judges charged the crop)
 - the cutaway hall stands at least half the frame height at 432px
 risks:
 - the subject reading as a primitive at 432 px
 data_in_art:
-  figure: line_capacity
-  drives: number of taped integration bays
+  figure: cleanroom_times
+  drives: the ghost room's floor area against the hall's
 ```
 
 ```yaml
 slide: 9
 layout: CLOSE_CROP
 primary_image:
-  subject: a lander footpad and two struts on cream cleanroom epoxy under a low raking key, five cream flight tags on the cobalt wall, four together and one apart
-  rect: [480, 0, 600, 1050]
-  bleeds: [top, right]
+  subject: one lander leg on its test stand clamp, shock strut, secondary struts and a foil crushable dished footpad on poured cleanroom epoxy under a low raking key, a technician in white cropped at left
+  rect: [0, 0, 725, 1125]
+  bleeds: [top, left]
 accent: none
 claims: [c15, c1, c17]
 type:
-  hook: "Four more Firefly missions come before the pole"
+  hook: "Firefly has four more lunar missions under contract ahead of this one"
   dek: "Firefly targets launch no earlier than 2029. Its release flags these plans as forward-looking statements."
 job: THE FOOTPAD. Consequence held honestly. Launch is targeted no earlier than 2029, Firefly has four more lunar missions under contract ahead of the south pole flight, and the release's plans are company projections.
 numerals: []
@@ -442,17 +439,17 @@ depth:
   cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
   subject_at: {X: 0, Z: 0}
 composition:
-  bands: Top third, the type and the pills over the cobalt panel wall, the struts entering at top right. Middle third, five cream flight tags on a rail and the footpad with its ball joint and clevis lit by the low honey key. Bottom third, the warm epoxy floor crossed by one long violet shadow from the pad and strut.
+  bands: Top third, the type over a seamless cleanroom wall panel in the light bank's falloff at right, the foil strut entering at top left beside the technician. Middle third, the shock body, rod and ball joint lit by the low honey key against white wall panels on recessed seams. Bottom third, the warm epoxy floor crossed by one long violet shadow from the pad and strut.
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: the footpad's long shadow on the epoxy
 art:
-  technique: "txthree in TXT.interior, low camera, long lens, raking key at el 8 to 12 from a side light bank. A hand built leg, shock strut and footpad, no gloved hand. Tag count from FIG, checked in code."
+  technique: "txthree in TXT.interior, low camera, long lens, raking key at el 8 to 12 from a side light bank. A hand built leg, shock strut and footpad on a test stand clamp in a built cleanroom, a kit person in white at the edge. No tag rail and nothing counted, so no launch order is drawn."
   why_this_technique: THE FOOTPAD. Consequence held honestly. Launch is targeted no earlier than 2029, Firefly has four more lunar missions under contract ahead of the south pole flight, and the release's plans are company projections.
   palette: wonder cobalt zenith, peach horizon, honey key, violet shade, never black, wonder lemon for the ground a machine has judged safe to set down on only
   value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
 verbatim: []
 acceptance:
-- exactly FIG.missions_ahead tags plus one for the south pole flight, counted in code
+- no row of markers that implies a launch order
 - no accent on this frame
 - the footpad and strut fill at least half the frame
 - the type is seated with `CH.seat` where this picture made quiet for it, never on a plate
@@ -461,7 +458,4 @@ acceptance:
 - the footpad and its struts own at least half the frame width at 432px
 risks:
 - the subject reading as a primitive at 432 px
-data_in_art:
-  figure: missions_ahead
-  drives: number of flight tags ahead of the south pole tag
 ```

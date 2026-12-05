@@ -1,0 +1,25 @@
+{"judge":"integrity","run":"2026-12-05","carousel_no":95,
+"criteria":[
+{"name":"artwork_craft","weight":0.22,"score":7.0,"why":"Nine distinct saturated v2 frames each made for its own beat, with 5, 6 and 7 strong. Slide 9's leg reads as a floor buffer beside a headless mannequin, slide 3's lander is about 150 px in an empty plain. Slide 8's hall runs off two edges so the drawn four times ratio can't be read, against its own acceptance line."},
+{"name":"deck_coherence","weight":0.12,"score":7.5,"why":"The spine holds and lemon means only ground judged safe on 1, 2 and 7. The story runs Moon to Texas with a declared turn at 7. The lander model changes between 1, 3, 4 and 6, and 9's gold pad doesn't match 1's silver."},
+{"name":"claim_integrity","weight":0.20,"score":6.0,"why":"Every printed numeral traces to a claim and the copy keeps the 100 m target, the TDLR record and the $8.2M grant apart. The art does not: slide 1's headline names Firefly's first lander, yet its deck carries two rovers drawn from FIG.payloads (c3, the south pole mission), contradicting slide 3's 10 instrument first lander (c22). Slide 2's 'selecting' reports a completed selection where c24 says tracking to select, and 7 to 9 picture south pole hardware in a cleanroom right after the Cedar Park room, a soft visual join."},
+{"name":"story_and_stakes","weight":0.16,"score":6.5,"why":"Who, what and when are clear. The Texas stake is one frame, a state funded Cedar Park cleanroom. The deck never says the decision is closed to the public and a Texan has nothing to act on."},
+{"name":"sequence_and_momentum","weight":0.10,"score":7.5,"why":"The cover earns the swipe, slide 2 pays at once, slide 7 turns the story home. The close lands softly. Slides 5 and 6 could swap."},
+{"name":"voice","weight":0.10,"score":7.0,"why":"Careful, attributed and within house rules. 'Firefly says' opens most deks like a release digest. Cedar Park is the only regional anchor."},
+{"name":"variety","weight":0.10,"score":8.5,"why":"The first space deck in the 30 day window after three infrastructure decks, with a new tone, lunar worlds and accent meaning. The subject over landscape cover is familiar."}],
+"weighted_score":6.98,"hard_fails":[],"ship":true,
+"ship_note":"Round 3 is the cap; ships at its score with no hard fail. machine_qa 0 fails, every numeral traces, no Firefly or space topic since November 5th, the first comment's five URLs are the five fetched sources. The slide 1 payload misdraw is the nearest thing to a hard fail, scored as a stretch because no numeral or sentence asserts it. tx-2026-0410 keeps the TDLR record and the Cedar Park room apart.",
+"defects_ranked":[
+"Slide 1 draws Firefly's first lander carrying two rovers counted from FIG.payloads (c3, the south pole mission); the first Blue Ghost's sourced payload is 10 NASA instruments (c22)",
+"Slides 7 to 9 in sequence picture south pole hardware in cleanrooms right after the Cedar Park room, a visual lead toward the c8/c26 join",
+"Slide 8 fails its own acceptance line: the hall is cropped off two edges",
+"Slide 2's 'selecting' reports a completed selection where c24 says tracking to select",
+"Web edition: the dek's 'the system that steered its first landing' overstates c24, and 'the light the vision system was built to read' is unsourced inference",
+"tx-2026-0410's Williamson County rests only on the TDLR record; its basis should be stated",
+"QA warns: slide 9 headline outside the safe margin, busy art under slide 3's text"],
+"one_sentence_fix":"Redraw slide 1's lander with no rovers and no c3 payload count, so the cover shows the first Blue Ghost only as its sources describe it.",
+"artwork_weakest_frames":[
+{"slide":9,"problem":"A lone leg reads as a floor buffer, the technician a headless mannequin, floor grains read as dirt.","fix":"Pull back so the deck edge and two legs enter at top, swap the technician for a gloved hand on the clamp, clear the grains."},
+{"slide":3,"problem":"Lander about 150 px in an empty plain, ring only a band under the footer.","fix":"Lower to about 60 m oblique with a longer lens so the whole ring sits in the lower two thirds and the lander reaches a fifth of the frame height."},
+{"slide":8,"problem":"Hall cropped off bottom and right, the four times ratio unreadable, the box reads as a diagram.","fix":"Widen the frustum so both rooms sit whole, give the hall a low honey key with long violet wall shadows."},
+{"slide":1,"problem":"Rover cylinders read as toys and come from the wrong mission; faceted foil; an airbrushed lemon oval with a pebble.","fix":"Remove the rovers, crisp terrain-shaded patch edge with no pebble, crinkle detail on the foil."}]}
