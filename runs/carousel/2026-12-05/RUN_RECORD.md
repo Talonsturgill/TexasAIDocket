@@ -50,3 +50,17 @@ Showrunner edits after the artists, each recorded: slide 2's safe cell retinted 
 Render budgets ran over on several frames (frame 1 thirteen before the rework, frame 3 sixteen in all), mostly on qa strike refusals and, on frame 1, a heightfield wound downward so nothing cast a shadow. Queued.
 
 Frame 8 draws the existing room as a ghost at a quarter of the new floor's area, from c26's "four times the size". The source does not name the measure; the critic judged floor area the natural reading and the copy never says area. Named here so the panel can judge it.
+
+## The panel, round 1
+
+Three judges, integrity 7.2, craft 7.07, reader 7.116. `panel.py` median 7.196, spread 0.13, under the 8.0 rung, no hard fail, contested on claim_integrity. Work order: slides 9, 3, 4, 1, 7, 8.
+
+The integrity judge found what the fact check had not. Slide 9's headline "Four more Firefly missions come before the pole" with four tags ahead of a south pole tag stated a launch order that c5 ("Firefly's fourth lunar mission") contradicts, the same device the storyboard had declined. Slide 8 joined the September cleanroom (c26, c27) to the December "newly expanded cleanroom" with its line of up to 12 (c8), and no source ties the two rooms.
+
+## Round 2 repairs
+
+Copy, by the showrunner: slide 9's headline now follows c15 ("Firefly has four more lunar missions under contract ahead of this one") and its tag rail and labels were cut. Slide 8 drops c8 and its line of up to 12, so its dek now carries only the September release. Slide 6's Elytra sentence moved from "places" to "is to place" (c11 is a plan). Slide 1's claim strip now names only c13 and c1, the claims it states. The web edition gained one sentence saying neither release ties the two cleanrooms together. Two aggregates no slide prints any more were removed from aggregates.json.
+
+Art, by six slide artists in parallel, each against the judges' named defect: slide 9 rebuilt as one full leg and foil footpad at floor height with its raking shadow, no partition line crossing the type. Slide 3's camera dropped and pushed in so the ring's near arc fills the lower third, the lander doubled in size and moved off centre so nothing reads as a bullseye crediting the vision system. Slide 4's cream decals replaced by real violet day shadows darker than the ground, the live key on the newest day. Slide 1's foil rebuilt as a crumple map with dished pads, regolith cooled away from Mars. Slide 7's blur replaced by a row of identical sensor heads on a white epoxy floor, the dek on its own deeper seat (worst point measured 6.29), the second window removed. Slide 8 now shows the new hall and a ghost of the existing room side by side at a quarter of its floor area, checked in code, and a second pass gave the floor modeled wear and fixtures after layout_check measured 0.23 detail.
+
+Every round 2 gate re-ran on the new renders and passed: qa, layout_check --require, plan_render_check, dossier_check, print_ban, value_register, distinct_check, coherence, claims, copy_sync, aggregate, figure_bearing, craft_floor, noun_trace, depth_floor (7 of 9 staged), deck_chassis. Frames 1, 7 and 9 changed, so the art review was rebuilt and sent to a fresh art director.
