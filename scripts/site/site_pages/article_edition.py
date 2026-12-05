@@ -66,15 +66,23 @@ CSS = """
 .edition-gallery.is-all .edition-track { display:grid; gap:.65rem; grid-template-columns:1fr 1fr;
   overflow:visible; border:0; background:transparent; }
 .edition-gallery.is-all .edition-slide { border:1px solid var(--rule-strong); }
-.edition-reading { max-width:43rem; margin:0 auto; }
+.edition-reading { max-width:40rem; margin:0 auto; }
 .edition-story { padding-top:clamp(2rem,4vw,3.5rem); scroll-margin-top:7rem; }
-.edition-story p { font:400 1.1rem/1.85 var(--body); margin:0 0 1.25rem;
-  color:var(--ink); overflow-wrap:break-word; }
+.edition-story p { font:400 1.125rem/1.75 var(--body); margin:0 0 1.4rem;
+  color:var(--ink); overflow-wrap:break-word; text-wrap:pretty; }
 .edition-story .edition-lead { font-size:1.22rem; line-height:1.75; color:var(--ink-bright); }
 .edition-story h2 { font:600 clamp(1.4rem,2.5vw,1.75rem)/1.3 var(--display);
   letter-spacing:-.02em; margin:2.8rem 0 1.1rem; text-wrap:balance; }
 .edition-story a,.edition-records a,.edition-sources a { text-decoration-thickness:1px;
   text-underline-offset:.2em; }
+.edition-story a[data-claim] { color:inherit; text-decoration-line:underline;
+  text-decoration-style:dotted; text-decoration-color:color-mix(in srgb,var(--ink) 42%,transparent);
+  text-underline-offset:.34em; transition:color .15s,text-decoration-color .15s; }
+.edition-story a[data-claim]:hover,.edition-story a[data-claim]:focus-visible {
+  color:var(--ink-bright); text-decoration-style:solid; text-decoration-color:var(--accent); }
+.edition-records a { color:var(--ink);
+  text-decoration-color:color-mix(in srgb,var(--accent) 60%,transparent); }
+.edition-records a:hover,.edition-source-list a:hover { color:var(--ink-bright); text-decoration-color:var(--accent); }
 .edition-records { margin:2.75rem 0; padding:1.5rem 0; border-block:1px solid var(--rule-strong); }
 .edition-records h2,.edition-sources h2 { font:500 .75rem/1.5 var(--mono);
   letter-spacing:.08em; text-transform:uppercase; margin:0 0 .8rem; color:var(--ink-mute); }
@@ -115,7 +123,7 @@ CSS = """
   .edition-controls { gap:.1rem; }
   .edition-controls .edition-view { padding-inline:.25rem; margin-left:0; }
   .edition-count { min-width:2.7rem; }
-  .edition-story p { font-size:1.02rem; line-height:1.8; }
+  .edition-story p { font-size:1.06rem; line-height:1.72; }
   .edition-story .edition-lead { font-size:1.12rem; }
   .edition-gallery.is-all .edition-track { grid-template-columns:1fr; }
 }

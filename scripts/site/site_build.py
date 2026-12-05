@@ -332,6 +332,10 @@ def build(out: Path, today: str) -> dict:
     # it, so the two sets are unioned rather than one silently standing in for the other.
     _rec_html, _rec_figs = docket_index(items, today)
     w("record/index.html", _rec_html, listed(items) | _rec_figs)
+    # The ask box's data, written once and cached, after both pages that carry the box.
+    import site_pages.watch as _watch_mod
+    assert _watch_mod.ASK_DATA_JS, "site_build: the ask box was not rendered before its data file"
+    w("ask-index.js", _watch_mod.ASK_DATA_JS)
     # THE HUB, THEN THE BEATS. Written above the loop so the family reads as a family, and
     # so a reader or a crawler arriving at /topic/ finds a page rather than a 404.
     _tfig, _thtml = topics_index(items, today)

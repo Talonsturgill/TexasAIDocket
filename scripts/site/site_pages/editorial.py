@@ -820,13 +820,17 @@ def articles_page(runs: list, today: str) -> str:
     sentence is what a reader sees if every run fails for a week, which is the point: the
     page reports the state of the work rather than a state somebody hoped for.
     """
+    # THE FIRST COVER LOADS EAGERLY. It is the largest paint on the page, and lazy loading it
+    # made the browser wait for layout before fetching the one image the reader sees first.
+    def _load(i: int) -> str:
+        return 'loading="eager" fetchpriority="high"' if i == 0 else 'loading="lazy"'
     cards = "".join(f"""<a class="deck" href="{e(r["date"])}/">
-  <img {article_media.image_attrs(r, r["cover"], 1, cover=True)}
-       loading="lazy" alt="Cover slide, {e(r["title"])}">
+  <img {article_media.image_attrs(r, r["cover"], 1, cover=True, lazy=i >= 1)}
+       {_load(i)} alt="Cover slide, {e(r["title"])}">
   <span class="meta" data-prose="data"><span class="tag">{e(ordinal(
     _dt.date.fromisoformat(r["date"])))}</span><span>{r["slides"]} slides</span></span>
-  <h3>{e(r["title"])}</h3>
-  {f'<p class="tease">{e(deck_preview(r))}</p>' if deck_preview(r) else ""}</a>""" for r in runs)
+  <h2>{e(r["title"])}</h2>
+  {f'<p class="tease">{e(deck_preview(r))}</p>' if deck_preview(r) else ""}</a>""" for i, r in enumerate(runs))
 
     body = f"""
 <h1>Articles</h1>
@@ -977,7 +981,7 @@ def latest_article(runs: list, items: list) -> str:
 {heading}
       <p>{e(blurb)}</p>
       <div class="ctarow">
-        <a class="cta ghost" href="articles/{e(r["date"])}/">Read it</a>
+        <a class="cta solid" href="articles/{e(r["date"])}/">Read it</a>
         {story_link and f'<a class="cta ghost" href="item/{e(r["story"])}/">The record entry</a>'}
         <a class="cta ghost" href="articles/">Every article</a>
       </div>

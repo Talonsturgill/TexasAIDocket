@@ -417,8 +417,8 @@ def home_css() -> str:
   letter-spacing:.12em; text-transform:uppercase; }
 .home .news-chip .news-controls { display:flex; align-items:center; gap:.1rem; }
 .home .news-chip .news-controls[hidden] { display:none; }
-.home .news-chip .news-controls button { display:grid; place-items:center; width:24px; height:24px;
-  min-width:24px; min-height:24px; padding:0; margin:0; border:0; border-radius:.3rem;
+.home .news-chip .news-controls button { display:grid; place-items:center; width:32px; height:32px;
+  min-width:32px; min-height:32px; padding:0; margin:0; border:0; border-radius:.3rem;
   color:var(--ink-mute); background:transparent; cursor:pointer; box-shadow:none; }
 .home .news-chip .news-slides { display:grid; min-width:0; }
 .home .news-chip .news-slide { grid-area:1/1; min-width:0; }
@@ -623,17 +623,15 @@ a.stat:hover { background:color-mix(in srgb,var(--accent) 8%,transparent);
 .open-now-more:hover::after { transform:translateX(3px); }
 .open-now.empty .open-now-intro { padding-bottom:1.1rem; }
 .open-now.empty .open-now-more { border-top:var(--hair) solid var(--rule); }
-@supports not (backdrop-filter:blur(1px)) { .open-now { background:var(--surface); } }
-/* THE REQUESTED INVITATION STAYS WHOLE ON A PHONE. It is longer because it names both the
-   subject and the place the agent covers. The field steps down with the viewport instead of
-   clipping the promise or abbreviating it into something less useful. This belongs in the
-   homepage sheet so one line does not invalidate the shared CSS hash on every generated page. */
+/* THE REQUESTED INVITATION STAYS WHOLE ON A PHONE. The placeholder steps down with the
+   viewport and the field itself never drops under 16px, because iOS zooms into a smaller one.
+   This lives in the homepage sheet so one line does not invalidate the shared CSS hash. */
 @media (max-width:430px) {
   .home .askbox .composer { padding-left:.7rem; gap:.35rem; }
   .home .askbox .composer input { font-size:var(--s0); }
 }
 @media (max-width:380px) {
-  .home .askbox .composer input { font-size:var(--s-1); }
+  .home .askbox .composer input::placeholder { font-size:var(--s-1); }
 }
 @media (max-width:34rem) {
   .open-now-head { padding:1rem .95rem .5rem; }
@@ -2009,7 +2007,7 @@ def record_css() -> str:
   .askbox .composer input {{ font-size:var(--s0); }}
 }}
 @media (max-width:380px) {{
-  .askbox .composer input {{ font-size:var(--s-1); }}
+  #askq::placeholder {{ font-size:var(--s-1); }}
 }}
 """)
 
@@ -2285,6 +2283,7 @@ main, .masthead, footer.site {{ position:relative; z-index:1; }}
 .sky .v5 {{ width:38vw; height:30vh; right:12vw; top:26vh; opacity:.64;
   background:radial-gradient(closest-side,color-mix(in srgb,var(--panel) 88%,transparent),
     transparent 70%); animation:drift5 21s ease-in-out infinite alternate; }}
+@media (max-width:42rem) {{ .sky .shimmer,.sky .veil,.sky .v4,.sky .v5 {{ animation:none; }} }}
 @keyframes drift4 {{ from {{ transform:translate(-20vw,-6vh) scale(1); }}
   to {{ transform:translate(24vw,10vh) scale(1.34); }} }}
 @keyframes drift5 {{ from {{ transform:translate(20vw,8vh) scale(1.26); }}
@@ -2664,12 +2663,6 @@ nav.main a[aria-current]::after {{ right:0; }}
   color:color-mix(in srgb,var(--accent) 55%,transparent); }}
 .tele > span:first-of-type::before {{ content:"\\00b7"; margin:0 .55em;
   color:color-mix(in srgb,var(--accent) 55%,transparent); }}
-.tele::after {{ content:""; position:absolute; inset:0; transform:translateX(-130%) skewX(-18deg);
-  background:linear-gradient(105deg,transparent 30%,
-    color-mix(in srgb,var(--accent) 20%,transparent) 50%,transparent 70%);
-  animation:sweep 9s ease-in-out infinite; }}
-@keyframes sweep {{ 0%,74% {{ transform:translateX(-130%) skewX(-18deg); }}
-  90%,100% {{ transform:translateX(130%) skewX(-18deg); }} }}
 /* THE PILL LOSES A LINE ON A PHONE BY GIVING UP TRACKING IT DOES NOT NEED. Three segments of
    mono caps at .13em wrapped onto a third line carrying one word. Measured at 390px: .13em is
    78px tall, .10em and below is 58px. Tracking is what makes small caps readable, so this
@@ -3954,7 +3947,7 @@ caption {{ caption-side:bottom; text-align:left; padding-top:.75rem; font-size:v
   background:var(--surface); }}
 .deckgrid .deck img {{ display:block; width:100%; height:auto;
   aspect-ratio:4/5; object-fit:cover; background:var(--panel); }}
-.deckgrid .deck h3 {{ margin:.35rem 0 0; font-size:var(--s0); line-height:1.25; }}
+.deckgrid .deck h2 {{ margin:.35rem 0 0; font-size:var(--s0); line-height:1.25; }}
 .deckgrid .deck .meta {{ margin:0; }}
 /* The one line under a card title that says what the article is about. A title names
    the piece and a name is not a summary, so the card carried only half its job. */

@@ -1,6 +1,8 @@
 """Search, watch, water, grid, scan, and services page renderers."""
 from __future__ import annotations
 
+import hashlib
+
 from site_context import (
     FORM_ACTION, SCHEMA_CTX, SITE_NAME, SITE_URL, _place_slug, all_places, ask_answers,
     ask_pack, ask_written, csp, dk, e, gridwatch_page, json, page, rel,
@@ -54,6 +56,9 @@ def grid_page(today: str) -> str:
                 }])
 
 
+ASK_DATA_JS = ""
+
+
 def ask_box(items: list, today: str, base: str = "") -> str:
     """The ask box, on the front page, with the essay taken off it.
 
@@ -68,8 +73,8 @@ def ask_box(items: list, today: str, base: str = "") -> str:
     ask. What is left is the thing a reader can act on, that the answers come from a model
     still being worked on and here is how to say when one is wrong.
 
-    The index and the catalogue still ship inline, so the box answers with no request. That is
-    still true and it is no longer advertised.
+    The index and the catalogue ship in one cached script beside the box, so the box answers
+    with no request once the page has loaded. That is still true and it is no longer advertised.
     """
     idx = ask_answers.index(items, today)
     cat = ask_answers.catalogue(idx)
@@ -99,6 +104,18 @@ def ask_box(items: list, today: str, base: str = "") -> str:
                [c["q"] for c in cat if c["route"]["view"] == "by_topic"][:1]
     chips = "".join(f'<button type="button" data-ask="{e(q)}">{e(q)}</button>'
                     for q in starters)
+    # THE INDEX SHIPS AS ONE CACHED FILE, NOT INLINE (design pass, 2026-12-05). Inline, the same
+    # 800 KB rode inside both the front page and the record page and could never be cached, so
+    # the front page weighed over a megabyte. It is still a plain blocking script placed exactly
+    # where the inline block was, so the engine below finds the data the moment it runs and the
+    # box still answers with no request after load. site_build writes the file.
+    global ASK_DATA_JS
+    ASK_DATA_JS = (
+        f'window.__ASK_INDEX__={json.dumps(idx, separators=(",", ":"))};\n'
+        f'window.__ASK_CATALOGUE__={json.dumps(cat, separators=(",", ":"))};\n'
+        f'window.__ASK_CITES__={json.dumps(cites, separators=(",", ":"))};\n'
+        f'window.__ASK_SOURCE__={json.dumps(ask_pack.SOURCE, separators=(",", ":"))};\n')
+    data_v = hashlib.sha256(ASK_DATA_JS.encode()).hexdigest()[:12]
     return f"""
 <section class="asksection" data-reveal>
   <div id="ask" class="askbox lean" data-base="{e(base)}"
@@ -135,10 +152,7 @@ def ask_box(items: list, today: str, base: str = "") -> str:
   {ask_written.dialog_html(FORM_ACTION.replace("formsubmit.co/", "formsubmit.co/ajax/"))}
 </section>
 
-<script>window.__ASK_INDEX__={json.dumps(idx, separators=(",", ":"))};
-window.__ASK_CATALOGUE__={json.dumps(cat, separators=(",", ":"))};
-window.__ASK_CITES__={json.dumps(cites, separators=(",", ":"))};
-window.__ASK_SOURCE__={json.dumps(ask_pack.SOURCE, separators=(",", ":"))};</script>
+<script src="{e(base)}ask-index.js?v={data_v}"></script>
 <script>{ask_answers.engine_js()}</script>
 <script>{ask_written.client_js()}</script>
 """
