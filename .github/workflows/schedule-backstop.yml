@@ -61,6 +61,7 @@ jobs:
             queuewatch.yml 26
             agencyai.yml 26
             bills.yml 26
+            dispatchfeed.yml 5
         run: |
           set -uo pipefail
           now=$(date -u +%s)
