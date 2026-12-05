@@ -332,6 +332,10 @@ def build(out: Path, today: str) -> dict:
     # it, so the two sets are unioned rather than one silently standing in for the other.
     _rec_html, _rec_figs = docket_index(items, today)
     w("record/index.html", _rec_html, listed(items) | _rec_figs)
+    # The ask box's data, written once and cached, after both pages that carry the box.
+    import site_pages.watch as _watch_mod
+    assert _watch_mod.ASK_DATA_JS, "site_build: the ask box was not rendered before its data file"
+    w("ask-index.js", _watch_mod.ASK_DATA_JS)
     # THE HUB, THEN THE BEATS. Written above the loop so the family reads as a family, and
     # so a reader or a crawler arriving at /topic/ finds a page rather than a 404.
     _tfig, _thtml = topics_index(items, today)
@@ -1022,7 +1026,7 @@ def self_test() -> int:
         # GATE_LESSONS keeps recording: the checks all observed the copy and not the ABSENCE of
         # it. So this counts the cards and reads what is under each title, on the BUILT page.
         arts = (Path(td) / "a" / "articles" / "index.html").read_text(encoding="utf-8")
-        cards = re.findall(r"<h3>(.*?)</h3>\s*(?:<p class=\"tease\">(.*?)</p>)?", arts, re.S)
+        cards = re.findall(r"<h2>(.*?)</h2>\s*(?:<p class=\"tease\">(.*?)</p>)?", arts, re.S)
         bare = [" ".join(re.sub(r"<[^>]+>", "", t).split()) for t, tease in cards
                 if len(re.sub(r"<[^>]+>", "", tease or "").split()) < 8]
         check(f"every article card carries a preview and not just a title ({len(cards)} card(s))",
