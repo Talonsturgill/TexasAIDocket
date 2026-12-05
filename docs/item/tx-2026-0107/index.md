@@ -10,7 +10,7 @@ The Public Utility Commission of Texas has opened Project 59550, the quinquennia
 - Comment closes: 2026-09-17
 - Take part: https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59550&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending
 
-- Last checked: 2026-12-02
+- Last checked: 2026-12-05
 
 ## Dates
 
@@ -60,6 +60,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-25 · The comment window closed on September 17th.
 - 2026-11-29 · The review of the grid's offer caps still has no commission order after comments closed. The comment window closed on September 17th.
 - 2026-12-02 · The five year review of the offer caps is still open at the commission with no order. The comment window closed on September 17th.
+- 2026-12-05 · The comment window closed on September 17th.
 
 ## Evidence
 

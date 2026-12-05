@@ -1,0 +1,77 @@
+{
+ "date": "2026-12-05",
+ "_note": "Every count or duration the deck states, with the claim it was quoted from or the code that computed it.",
+ "aggregates": [
+  {
+   "phrase": "four more lunar missions",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 4,
+   "quoted_from": "c15",
+   "quote": "Ahead of this south pole mission, Firefly has four additional lunar missions under contract"
+  },
+  {
+   "phrase": "four times",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 4,
+   "quoted_from": "c26",
+   "quote": "The new cleanroom is four times the size of Firefly’s existing cleanroom and part of the company’s 144,000-square-foot campus in Cedar Park, Texas."
+  },
+  {
+   "phrase": "10 NASA instruments",
+   "slide": "slide-03.html",
+   "kind": "count",
+   "value": 10,
+   "quoted_from": "c22",
+   "quote": "softly touched down in Mare Crisium carrying 10 NASA instruments"
+  },
+  {
+   "phrase": "14 days",
+   "slide": "slide-04.html",
+   "kind": "duration",
+   "value": 14,
+   "quoted_from": "c25",
+   "quote": "completing more than 14 days of surface operations (346 hours of daylight)"
+  },
+  {
+   "phrase": "12 days",
+   "slide": "slide-06.html",
+   "kind": "duration",
+   "value": 12,
+   "quoted_from": "c10",
+   "quote": "enable operations for the science instruments for more than 12 days on the lunar surface."
+  },
+  {
+   "phrase": "Two rovers",
+   "slide": "slide-06.html",
+   "kind": "count",
+   "value": 2,
+   "quoted_from": "c4",
+   "quote": "which will deliver two rovers and three NASA science instruments to the lunar south pole"
+  },
+  {
+   "phrase": "three NASA instruments",
+   "slide": "slide-06.html",
+   "kind": "count",
+   "value": 3,
+   "quoted_from": "c4",
+   "quote": "which will deliver two rovers and three NASA science instruments to the lunar south pole"
+  },
+  {
+   "phrase": "four times",
+   "slide": "slide-08.html",
+   "kind": "count",
+   "value": 4,
+   "quoted_from": "c26",
+   "quote": "The new cleanroom is four times the size of Firefly’s existing cleanroom and part of the company’s 144,000-square-foot campus in Cedar Park, Texas."
+  },
+  {
+   "phrase": "five first party accounts",
+   "slide": "first_comment.txt",
+   "kind": "count",
+   "value": 5,
+   "computed_by": "the count of distinct source documents sources_block.py groups the deck's claim ids under"
+  }
+ ]
+}

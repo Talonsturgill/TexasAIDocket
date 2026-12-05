@@ -22,7 +22,7 @@ The Federal Aviation Administration has published a draft environmental assessme
 - Comment closes: 2026-10-11
 - Take part: https://www.faa.gov/uas/advanced_operations/nepa_and_drones
 
-- Last checked: 2026-12-02
+- Last checked: 2026-12-05
 
 ## Dates
 
@@ -64,6 +64,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-27 · The account of the FAA's comment period on Zipline's drone deliveries still reads as before, and that window has closed. The agency's own pages refuse every reader.
 - 2026-12-02 · The comment window closed on October 11th. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.
 - 2026-12-02 · The account of Zipline's Austin and Round Rock launch reads as cited. The federal aviation pages behind the environmental review stay closed to this reader.
+- 2026-12-05 · The comment window closed on October 11th. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.
 
 ## Evidence
 

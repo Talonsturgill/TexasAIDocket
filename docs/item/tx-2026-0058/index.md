@@ -59,6 +59,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-29 · The San Antonio hearing on the Vantage air permit still has no rescheduled date on the agency's notice.
 - 2026-12-03 · The commission's hearing pages did not load, so whether the canceled San Antonio hearing has been rescheduled is unconfirmed.
 - 2026-12-04 · The commission's hearing page still would not load, so whether the canceled San Antonio hearing has a new date is unconfirmed.
+- 2026-12-05 · The commission's website is down after a cyber incident, so the state of this hearing notice is unconfirmed until its pages return.
 
 ## Evidence
 

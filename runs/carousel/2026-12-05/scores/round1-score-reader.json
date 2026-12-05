@@ -1,0 +1,32 @@
+{
+  "judge": "reader",
+  "run": "2026-12-05",
+  "carousel_no": 95,
+  "criteria": [
+    {"name": "artwork_craft", "weight": 0.22, "score": 7.3, "why": "Every frame is a rendered v2 picture made for its own sentence. At 432 px, 1, 2, 6 and 7 read at once. Slide 9's footpad reads as a telescope or metal detector and its five tags are small. Slide 4's day cards read as lollipops and the lander's real shadow contradicts them. Slide 8's hall runs off the top edge so the four times comparison can't be seen. Slide 3's lander is a speck and its bottom third is dead."},
+    {"name": "deck_coherence", "weight": 0.12, "score": 7.5, "why": "Spine holds: cobalt and honey palette under violet shade, same type, counter, footer, lemon meaning safe ground on 1, 2 and 7. The lander model changes between 1, 4, 6 and 8, which the flow critic declined to fix."},
+    {"name": "claim_integrity", "weight": 0.20, "score": 7.5, "why": "Every on-slide numeral is in figures.json from a quoted claim and the art counts match. Rejected joins respected. Slide 8 puts c26's new cleanroom four times the existing one and c8's newly expanded cleanroom with a line of up to 12 in one dek, and no source says they are the same room."},
+    {"name": "story_and_stakes", "weight": 0.16, "score": 6.0, "why": "What happened is clear. For a Texan the stake is one general slide (8), with no amount, no Commission decision and no date, and nothing tells a reader what to watch for. Slides 3 to 6 are a mission tour."},
+    {"name": "sequence_and_momentum", "weight": 0.10, "score": 7.0, "why": "Cover earns the swipe and slide 2 pays at once. Slide 7 is a real turn. The close is flat: slide 9's art doesn't read and its dek is a forward looking disclaimer, and the caption's best question is not on the slide."},
+    {"name": "voice", "weight": 0.10, "score": 6.5, "why": "Clean and within house rules, but it reads like Firefly's release. 'Firefly says' on nearly every slide, slides 3 and 4 open stiffly with 'That is Firefly's...'. Almost no Texas voice outside 'In Cedar Park'."},
+    {"name": "variety", "weight": 0.10, "score": 8.0, "why": "First space deck in the window after three infrastructure decks, wonder tone, a different medium per frame. The cover shape is a familiar one."}
+  ],
+  "weighted_score": 7.116,
+  "hard_fails": [],
+  "ship": false,
+  "ship_note": "Threshold dissent only. Under the 8.0 round one rung, no fault found. Slide 7's dek sits at 4.5 worst-point contrast, exactly at the line.",
+  "defects_ranked": [
+    {"slide": 9, "defect": "The close doesn't land. Footpad reads as a telescope at feed size, tags tiny, dek is a disclaimer, the real question sits only in the caption."},
+    {"slide": 8, "defect": "Generic Texas stake, four times comparison invisible because the hall runs off frame, dek joins c26 and c8 as one room without a source."},
+    {"slide": 4, "defect": "Day cards read as lollipops, not shadows, and the lander's real shadow points the other way."},
+    {"slide": 3, "defect": "Lander a speck, bottom third dead, stilted attribution in the dek."},
+    {"slide": 1, "defect": "Lander model differs from 4, 6 and 8."}
+  ],
+  "one_sentence_fix": "Rebuild slide 9 as the Texas close with an unmistakable lander leg and footpad and four plus one tags large enough to count, and move the caption's question onto the slide.",
+  "artwork_weakest_frames": [
+    {"slide": 9, "problem": "Subject doesn't read as a lander footpad at 432 px and the five tags are small and float on a thin rail.", "fix": "Model the full leg from the top edge in slide 6's foil and aluminium, crop low so the pad fills the lower half, enlarge the tags about twice on a rail seated against the wall."},
+    {"slide": 4, "problem": "The 14 day decals read as pale lollipops and the lander's real cast shadow contradicts them.", "fix": "Render each day shadow as the lander's projected silhouette in violet at falling opacity from one sun direction, and lower the live key so the current shadow is the last card in the fan."},
+    {"slide": 8, "problem": "Hall runs off the top edge so the four times ratio can't be compared, strip reads as a runway, label points at an empty bay.", "fix": "Pull the orthographic camera back until hall and ghost room sit side by side at true footprint scale, add low cutaway walls, point the label at an occupied bay."},
+    {"slide": 3, "problem": "Lander is a speck at the ring's centre and the bottom third is dead.", "fix": "Drop the camera to about 60 m oblique so the ring spans the frame width and the lander resolves, bring the near arc into the bottom third behind the type."}
+  ]
+}

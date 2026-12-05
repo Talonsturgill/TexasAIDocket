@@ -54,6 +54,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-26 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-12-01 · The environmental agency still lists the Longhorn and Goodnight data center air permit applications with published notice, and no decision is dated on either.
 - 2026-12-04 · The commission's list of pending air permit applications would not load, so whether the four data center applications are still pending is unconfirmed.
+- 2026-12-05 · The commission's website is down after a cyber incident, so the pending permit listing behind this decision is unconfirmed until it returns.
 
 ## Evidence
 

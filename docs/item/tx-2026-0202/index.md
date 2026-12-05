@@ -9,7 +9,7 @@ ERCOT told its board that it has paused the energization of new large load data 
 - Public access: Write to the decider
 - Take part: https://www.ercot.com/files/docs/2026/09/11/14-Batch-Zero-Update.pdf
 
-- Last checked: 2026-12-04
+- Last checked: 2026-12-05
 
 ## Dates
 
@@ -40,6 +40,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-29 · The grid operator's update still describes the pause on energizing new large data centers and crypto mines.
 - 2026-12-03 · Checked and unchanged. ERCOT's September Batch Zero presentation reads as before.
 - 2026-12-04 · ERCOT's Batch Zero update still says what the record quotes. The decision stands as described.
+- 2026-12-05 · Checked and unchanged. The decision still stands as decided.
 
 ## Evidence
 

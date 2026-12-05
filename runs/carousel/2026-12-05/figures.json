@@ -1,0 +1,115 @@
+{
+ "_note": "Every value is extracted from a claim quote by compute.py, or computed here from values so extracted.",
+ "launch_no_earlier": {
+  "value": 2029,
+  "from": [
+   "c1"
+  ],
+  "basis": "launch target year, a floor"
+ },
+ "payloads": {
+  "value": 5,
+  "from": [
+   "c3"
+  ],
+  "basis": "NASA CLPS payloads the design supports"
+ },
+ "rovers": {
+  "value": 2,
+  "from": [
+   "c4"
+  ],
+  "basis": "rovers aboard"
+ },
+ "instruments": {
+  "value": 3,
+  "from": [
+   "c4"
+  ],
+  "basis": "NASA science instruments aboard"
+ },
+ "lunar_mission_no": {
+  "value": 4,
+  "from": [
+   "c5"
+  ],
+  "basis": "Firefly's count of this lunar mission"
+ },
+ "task_order_musd": {
+  "value": 176.7,
+  "from": [
+   "c6"
+  ],
+  "basis": "NASA CLPS task order, millions of dollars"
+ },
+ "line_capacity": {
+  "value": 12,
+  "from": [
+   "c8"
+  ],
+  "basis": "landers and orbital vehicles the cleanroom line enables, a ceiling"
+ },
+ "surface_days_floor": {
+  "value": 12,
+  "from": [
+   "c10"
+  ],
+  "basis": "planned days of instrument operations, a floor"
+ },
+ "elytra_years": {
+  "value": 5,
+  "from": [
+   "c12"
+  ],
+  "basis": "years Elytra keeps operating in lunar orbit"
+ },
+ "missions_ahead": {
+  "value": 4,
+  "from": [
+   "c15"
+  ],
+  "basis": "additional lunar missions under contract ahead of this one"
+ },
+ "m1_instruments": {
+  "value": 10,
+  "from": [
+   "c22"
+  ],
+  "basis": "NASA instruments on the first mission"
+ },
+ "m1_target_m": {
+  "value": 100,
+  "from": [
+   "c23"
+  ],
+  "basis": "first mission landing target, metres"
+ },
+ "m1_days_floor": {
+  "value": 14,
+  "from": [
+   "c25"
+  ],
+  "basis": "first mission surface operations, a floor"
+ },
+ "m1_daylight_h": {
+  "value": 346,
+  "from": [
+   "c25"
+  ],
+  "basis": "first mission hours of daylight"
+ },
+ "cleanroom_times": {
+  "value": 4,
+  "from": [
+   "c26"
+  ],
+  "basis": "new cleanroom size against the existing one"
+ },
+ "grant_musd": {
+  "value": 8.2,
+  "from": [
+   "c28"
+  ],
+  "basis": "Texas Space Commission grant announced February 2025, millions"
+ }
+}

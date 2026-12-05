@@ -12,7 +12,7 @@ The Temple Planning and Zoning Commission has three data center items on its Aug
 - Comment closes: 2026-08-17
 - Take part: https://www.templetx.gov/datacenters
 
-- Last checked: 2026-12-02
+- Last checked: 2026-12-05
 
 ## Dates
 
@@ -58,6 +58,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-25 · The comment window closed on August 17th.
 - 2026-11-29 · Temple's code amendment on data centers has no recorded vote beyond what the record already holds. The comment window closed on August 17th.
 - 2026-12-02 · Temple's proposed code amendment still stands as the commission took it up. The comment window closed on August 17th.
+- 2026-12-05 · The comment window closed on August 17th.
 
 ## Evidence
 

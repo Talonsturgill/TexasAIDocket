@@ -60,6 +60,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-29 · The Carson County meeting on Fermi's air permits still has no new date posted.
 - 2026-12-03 · The commission's hearing pages did not load, so whether the canceled Carson County meeting has been rescheduled is unconfirmed.
 - 2026-12-04 · The commission's hearing page still would not load, so whether the canceled Carson County meeting has a new date is unconfirmed.
+- 2026-12-05 · The commission's website is down after a cyber incident, so whether the canceled Carson County meeting on Fermi's permits has a new date is unconfirmed.
 
 ## Evidence
 

@@ -1,0 +1,193 @@
+{
+ "weighted_score": 7.55,
+ "judges": [
+  7.25,
+  7.39,
+  7.45
+ ],
+ "spread": 0.2,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.5,
+   "weight": 0.22,
+   "judges": [
+    7.5,
+    7.0,
+    7.5
+   ]
+  },
+  "deck_coherence": {
+   "score": 8.0,
+   "weight": 0.12,
+   "judges": [
+    8.0,
+    8.0,
+    8.0
+   ]
+  },
+  "claim_integrity": {
+   "score": 8.0,
+   "weight": 0.2,
+   "judges": [
+    6.5,
+    8.0,
+    8.0
+   ]
+  },
+  "story_and_stakes": {
+   "score": 6.5,
+   "weight": 0.16,
+   "judges": [
+    6.5,
+    6.5,
+    6.5
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    7.0
+   ]
+  },
+  "voice": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.0,
+    6.5
+   ]
+  },
+  "variety": {
+   "score": 8.5,
+   "weight": 0.1,
+   "judges": [
+    8.5,
+    8.0,
+    8.5
+   ]
+  }
+ },
+ "hard_fails": [
+  "An unverified fact presented as verified, plus the rejected join, in the same run's public record item tx-2026-0410 in ledger/docket.json. Its summary called the TDLR Hive project a 'completed Firefly cleanroom addition' with no quote saying 'completed' or 'addition', beside 'newly expanded cleanroom', which is the join claims.json refuses by name, and the item's only geography rested on that record. Claim tx-2026-0410-c3's text added 'in an expanded cleanroom' beyond its quote, the title's 'production in Central Texas' is in no quote, and eight Firefly release claims were labelled primary_official rather than primary_corporate. The slides, caption and first comment carry none of this."
+ ],
+ "hard_fails_by_judge": [
+  {
+   "judge": 1,
+   "fail": "An unverified fact presented as verified, plus the rejected join, in the same run's public record item tx-2026-0410 in ledger/docket.json. Its summary called the TDLR Hive project a 'completed Firefly cleanroom addition' with no quote saying 'completed' or 'addition', beside 'newly expanded cleanroom', which is the join claims.json refuses by name, and the item's only geography rested on that record. Claim tx-2026-0410-c3's text added 'in an expanded cleanroom' beyond its quote, the title's 'production in Central Texas' is in no quote, and eight Firefly release claims were labelled primary_official rather than primary_corporate. The slides, caption and first comment carry none of this."
+  }
+ ],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 2 refused on the threshold, not on a fault, and scored 7.39 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 7.45 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 2,
+   "score": 7.39,
+   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.39 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 3,
+   "score": 7.45,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.45 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "contested": [
+  "claim_integrity"
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 8,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "An orthographic model on a flat cobalt void with no floor, dead lower third, and an integration scene that makes a factual join.",
+     "fix": "Seat both rooms on a lit studio floor with contact shadow, run the hall's shadow into the lower third, replace the lander and vehicle with empty bays and technicians."
+    },
+    {
+     "judge": 2,
+     "problem": "Small orthographic cutaway floats in a flat cobalt void with no ground plane, lower 40 percent empty.",
+     "fix": "Seat the rooms on a TXT.studio sweep with contact shadows, lower and push the camera until the hall spans the frame width and runs off the bottom, set the headline in the quiet by the ghost room at top."
+    },
+    {
+     "judge": 3,
+     "problem": "The cutaway fills under half the frame and floats in an empty cobalt sweep, the ghost room a separate slab at top left, lower third dead.",
+     "fix": "Lower and enlarge the orthographic camera so the hall spans the full width, and seat the ghost room as a translucent outline against the hall's corner."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "A single strut and dish on a bare lavender wall, reads as a mop or vacuum at 432 px, nothing says Texas or cleanroom.",
+     "fix": "Floor level camera pulled back so the full leg, pad and a stretch of cleanroom wall panel and floor fill the frame, the raking key throwing the pad's shadow across the type zone."
+    },
+    {
+     "judge": 2,
+     "problem": "Pie-dish footpad in a primitive box room with a hard wall seam, the type on a visible wash blob.",
+     "fix": "Replace the box room with cleanroom epoxy under the raking key and four footpads or legs receding in depth from FIG.missions_ahead with no launch order implied, the headline on real wall falloff."
+    },
+    {
+     "judge": 3,
+     "problem": "A single footpad on a blank lavender wall and flat floor, no room, no Texas cue, reads as a toy or lamp base at feed size.",
+     "fix": "Pull the camera back to about 2 m and stand the leg inside slide 8's white cleanroom with panel walls, a gantry edge and a technician at the frame's edge, keeping the low raking key."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Bowl a single flat cobalt mass, rim soft and cloth-like, no subject.",
+     "fix": "Add a sunlit far inner wall catching the grazing key and crisp boulders on the near crest with long shadows."
+    },
+    {
+     "judge": 3,
+     "problem": "A generic crater rim landscape that could illustrate any Moon story.",
+     "fix": "Put the long lander shadow stretching into the bowl from off frame so the motif visibly waits for its landing site."
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Lander about 4 percent of frame, apron reads as a starburst glow, blotches under the dek.",
+     "fix": "Bring the camera in so lander and ring arc own the middle third, replace the additive ray texture with displaced streaks, calm the foreground under the type."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "An exploded studio diagram with payloads floating on leaders over a primitive lander, the most template-like frame.",
+     "fix": "Model the lander at frame 1's fidelity, lower the camera so it owns the bottom half with a contact shadow, stack the payloads tight above its deck."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 2,
+ "rounds": 2,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rung": 7.7,
+ "craft_floor": "waiting, because a hard fail is repaired first"
+}

@@ -1,0 +1,366 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-05, frame 1 of 9, THE DESCENT (the cover). Over the lander's shoulder, about thirty metres up, as it
+     comes down over a honey cratered plain at sunrise. The sun sits on the horizon just off frame left, so every crater rim
+     and every rock throws a violet shadow many times its own height toward the camera. One smooth patch ahead carries the
+     accent, the ground the machine has judged safe to set down on, and nothing else in the frame does. The payload units on
+     the deck are read from FIG and counted after they are built. Drawn to illustrate, to no maker's exact design: no logo,
+     no legible text, no numeral in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:780px; width:620px; text-align:left">At sunrise, Firefly's first lander picked its own ground</h1>
+<p class="dek" data-follow="24" style="left:74px; width:600px; font-size:27px; line-height:1.36; text-align:left">Firefly says its south pole mission will land in long shadows like its first. Launch is targeted no earlier than 2029.</p>
+
+<script>window.FIG = {"payloads": 5, "rovers": 2, "instruments": 3};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-05-southpole-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* LOCAL FRAME. The camera looks along F, a few degrees right of the sun's bearing, so the sunrise sits at the left edge and
+ * every shadow runs back toward the camera and to the right. Local (a, y, b): a metres to the right, b metres ahead. */
+const KEY = { az: -120, el: 6 };       // the sun low on the left, just behind square to the view: the lander's back in shade, its left edges lit
+const FROM_SUN = -160, FOV = 40, PITCH = 15.5, CAM_H = 30;
+const LANDER_AT = [775, 330], LANDER_D = 12;      // screen point and distance of the lander's body
+const PATCH_AT = [590, 684], PATCH_R = 5.2;         // screen point of the chosen patch, its radius in metres
+const CRATER_AT = [330, 1030], CRATER_R = 10;       // the near crater whose shade seats the type
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Firefly, Cedar Park", counter: "01 / 09", src: "c24 c13 c1 c26", fit: { min: 72, max: 98, maxLines: 3 } });
+
+  /* ---- HONEST: the payload units are read from FIG ---- */
+  const FIG = window.FIG;
+  const NROV = FIG.rovers, NINS = FIG.instruments, NPAY = FIG.payloads;
+  if (NROV + NINS !== NPAY) throw new Error('rovers ' + NROV + ' + instruments ' + NINS + ' is not payloads ' + NPAY);
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.1, far: 6000, exposure: 1.0 });
+  const f = CH.bearing(TXT, FROM_SUN), F = new THREE.Vector3(f[0], 0, f[1]).normalize(), RT = new THREE.Vector3(-F.z, 0, F.x);
+  const wp = (a, y, b) => [a * RT.x + b * F.x, y, a * RT.z + b * F.z];
+  const toLocal = (x, z) => [x * RT.x + z * RT.z, x * F.x + z * F.z];
+  const YAW = Math.atan2(F.x, F.z);    // turns a model's +z onto F
+  const rng = CH.rng(CH.SEED + 1);
+
+  /* ---- CAMERA FIRST: everything else is placed through it ---- */
+  const from = wp(0, CAM_H, 0);
+  const pr = PITCH * Math.PI / 180;
+  const look = [from[0] + F.x * Math.cos(pr) * 10, from[1] - Math.sin(pr) * 10, from[2] + F.z * Math.cos(pr) * 10];
+  TXT.frame(R, { fov: FOV, from, look });
+  R.camera.updateMatrixWorld(true);
+  const ray = (sx, sy) => new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize();
+  const onPlane = (sx, sy, y) => { const v = ray(sx, sy), t = ((y || 0) - R.camera.position.y) / v.y; if (!(t > 0)) throw new Error('screen ' + sx + ',' + sy + ' misses the ground'); return R.camera.position.clone().addScaledVector(v, t); };
+
+  /* ---- THE PLAIN: a heightfield of craters, ejecta and roll, its rows packed near the camera ---- */
+  const P0 = onPlane(PATCH_AT[0], PATCH_AT[1], 0), PL = toLocal(P0.x, P0.z);
+  const C0 = onPlane(CRATER_AT[0], CRATER_AT[1], 0), CL = toLocal(C0.x, C0.z);
+  const craters = [];
+  // the type's ground stays a smooth swell: no bowl rim under the words
+  const underType = (a, b, r) => { for (const [da, db] of [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r], [r * 2.2, 0], [0, r * 2.2], [-r * 2.2, 0], [0, -r * 2.2]]) { const q = CH.project(THREE, R, wp(a + da, 0, b + db)); if (q[0] < 740 && q[1] > 730 && q[1] < 1270) return true; } return false; };
+  // the big ones, set by hand into the composition: a broad old bowl right of the patch, two behind it, one far left
+  [[PL[0] + 34, PL[1] + 6, 17], [PL[0] - 30, PL[1] + 55, 22], [PL[0] + 70, PL[1] + 110, 30], [PL[0] - 95, PL[1] + 160, 40],
+   [CL[0] + 40, CL[1] - 6, 6.5]].forEach((c) => { if (!underType(c[0], c[1], c[2])) craters.push({ a: c[0], b: c[1], r: c[2], d: 0.19, h: 0.06 }); });
+  // a power law of small ones, never on the patch
+  for (let i = 0; i < 260; i++) {
+    const r = 0.8 * Math.pow(1 - rng() * 0.985, -0.75), b = 30 + Math.pow(rng(), 1.35) * 420, a = (rng() - 0.5) * (b * 1.5 + 60);
+    if (Math.hypot(a - PL[0], b - PL[1]) < PATCH_R + r + 6) continue;
+    if (r > 9) continue;
+    if (underType(a, b, r)) continue;
+    { const q = CH.project(THREE, R, wp(a, 0, b)); if (q[0] > 520 && q[0] < 960 && q[1] > 470 && q[1] < 680) continue; }   // no bowl reads as a shadow under the lander
+    craters.push({ a, b, r, d: 0.16 + rng() * 0.08, h: 0.04 + rng() * 0.04 });
+  }
+  const NZ = (() => { const g = CH.rng(77), T = new Float32Array(256 * 256); for (let i = 0; i < T.length; i++) T[i] = g();
+    const at = (x, y) => T[((y & 255) << 8) | (x & 255)];
+    return (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi, sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+      return (at(xi, yi) * (1 - sx) + at(xi + 1, yi) * sx) * (1 - sy) + (at(xi, yi + 1) * (1 - sx) + at(xi + 1, yi + 1) * sx) * sy; }; })();
+  const fbm = (x, y) => { let s = 0, k = 1, w = 0.5; for (let o = 0; o < 5; o++) { s += w * NZ(x * k, y * k); k *= 2.03; w *= 0.5; } return s; };
+  const baseH = (a, b) => (fbm(a / 60 + 11, b / 60 + 7) - 0.48) * 7.0 + (fbm(a / 7 + 3, b / 7 + 9) - 0.48) * 0.5;
+  const H0 = baseH(PL[0], PL[1]);
+  const TP = onPlane(380, 1010, 0), TL = toLocal(TP.x, TP.z), HT = baseH(TL[0], TL[1]);
+  const heightRaw = (a, b) => {
+    let h = baseH(a, b);
+    for (let i = 0; i < craters.length; i++) { const c = craters[i], dx = a - c.a, dz = b - c.b; const r2 = dx * dx + dz * dz, R2 = (c.r * 3.2) * (c.r * 3.2);
+      if (r2 > R2) continue; const u = Math.sqrt(r2) / c.r, D = c.d * c.r, Hr = c.h * c.r;
+      h += u < 1 ? (-D * (1 - u * u) + Hr * Math.pow(u, 4)) : Hr * Math.exp(-(u - 1) * 3.2); }
+    // the type's ground: the roll eased to a gentle swell, so no ripple of shade runs through the words
+    { const q = CH.project(THREE, R, wp(a, 0, b)), ex = Math.max(40 - q[0], 0, q[0] - 770), ey = Math.max(760 - q[1], 0, q[1] - 1300), wt = 1 - THREE.MathUtils.smoothstep(Math.hypot(ex, ey), 0, 220);
+      if (wt > 0) h = h * (1 - 0.85 * wt) + HT * 0.85 * wt; }
+    return h;
+  };
+  // the patch: smoothed flat AT the plain's own height there, eased back over a wide margin, so it is flush and casts no lip
+  const HP = heightRaw(PL[0], PL[1]);
+  const heightLocal = (a, b) => { const h = heightRaw(a, b), dp = Math.hypot(a - PL[0], b - PL[1]), w = 1 - THREE.MathUtils.smoothstep(dp, PATCH_R + 1.5, PATCH_R + 16); return h * (1 - w) + HP * w; };
+  const heightAt = (x, z) => { const l = toLocal(x, z); return heightLocal(l[0], l[1]); };
+
+  const terrain = (() => {
+    const NB = 460, NA = 380, B0 = 24, B1 = 1100;
+    const pos = new Float32Array((NB + 1) * (NA + 1) * 3), uv = new Float32Array((NB + 1) * (NA + 1) * 2), col = new Float32Array((NB + 1) * (NA + 1) * 3);
+    let k = 0;
+    for (let j = 0; j <= NB; j++) { const b = B0 * Math.pow(B1 / B0, j / NB), wdt = b * 1.7 + 240;
+      for (let i = 0; i <= NA; i++) { const a = (i / NA - 0.5) * wdt - wdt * 0.12, h = heightLocal(a, b), p = wp(a, h, b);
+        pos[k * 3] = p[0]; pos[k * 3 + 1] = p[1]; pos[k * 3 + 2] = p[2]; uv[k * 2] = p[0] / 5; uv[k * 2 + 1] = p[2] / 5;
+        // macro albedo: darker old mare patches, brighter fresh ejecta near the rims
+        let m = 0.86 + 0.26 * fbm(a / 90 + 40, b / 90 + 2);
+        for (let c of craters) { if (c.r < 3) continue; const u = Math.hypot(a - c.a, b - c.b) / c.r; if (u > 0.85 && u < 2.2) m += 0.08 * Math.exp(-Math.abs(u - 1.15) * 3); }
+        col[k * 3] = m * 1.0; col[k * 3 + 1] = m * 0.98; col[k * 3 + 2] = m * 0.97; k++; } }
+    const idx = [];
+    for (let j = 0; j < NB; j++) for (let i = 0; i < NA; i++) { const q = j * (NA + 1) + i; idx.push(q, q + 1, q + NA + 1, q + 1, q + NA + 2, q + NA + 1); }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    geo.setIndex(idx); geo.computeVertexNormals();
+    // the regolith map: honey with fine dark grit and pale specks, tiled every five metres
+    const tex = CH.canvasTex(THREE, 512, 512, (g, w, h) => { g.fillStyle = '#bea686'; g.fillRect(0, 0, w, h); const r = CH.rng(5);
+      for (let i = 0; i < 9000; i++) { const d = r(); g.fillStyle = d < 0.55 ? 'rgba(92,80,92,' + (0.08 + r() * 0.2) + ')' : 'rgba(236,226,210,' + (0.08 + r() * 0.22) + ')'; const s = 0.6 + r() * 2.4; g.fillRect(r() * w, r() * h, s, s); }
+      for (let i = 0; i < 60; i++) { g.fillStyle = 'rgba(110,96,110,0.05)'; g.beginPath(); g.arc(r() * w, r() * h, 10 + r() * 50, 0, 7); g.fill(); } }, null);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    const mat = new THREE.MeshStandardMaterial({ map: tex, vertexColors: true, roughness: 0.97, metalness: 0, envMapIntensity: 0.55 });
+    mat.name = 'regolith-dirt';
+    const m = new THREE.Mesh(geo, mat); m.receiveShadow = true; m.castShadow = true;
+    m.userData.txGround = true; m.userData.heightAt = heightAt; m.userData.txBevel = false;
+    TXT.add(R, m); return m;
+  })();
+  // the far plain beyond the heightfield's edge, laid well under it so the two never fight
+  TXT.ground(R, { surface: 'dirt', color: 0xac9c88, size: 8000, tile: 8, y: -14, seed: 1205 });
+
+  /* ---- THE LANDER, refined where this camera sees it: its back, its deck and its payloads ---- */
+  const bodyAt = ray(LANDER_AT[0], LANDER_AT[1]).multiplyScalar(LANDER_D).add(R.camera.position);
+  const L = K.make('lunar_lander', { rovers: 0, lensGlow: false });
+  const foil = CH.foilMat(K), silver = CH.silverFoilMat(K), white = CH.whiteMat(K), alu = CH.aluMat(K), steel = CH.steelMat(K), cellM = CH.cellMat(K);
+  const DECK_Y = 1.655;
+  /* CRINKLED GOLD FOIL: a height map of crumpled sheet (long creases crossing at random, each a sharp ridge falling off both
+   * sides, over a soft dent field) drives the bump; the albedo is a near even gold so the crinkle reads in the specular, not in paint */
+  const crumple = (g, w, h, gold) => { const r = CH.rng(gold ? 41 : 41); g.fillStyle = gold ? '#d6a548' : '#808080'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 160; i++) { const x = r() * w, y = r() * h, rr = 20 + r() * 70, k = r() < 0.5;
+      const gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, gold ? (k ? 'rgba(240,196,110,0.18)' : 'rgba(150,100,40,0.16)') : (k ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.35)')); gr.addColorStop(1, 'rgba(128,128,128,0)');
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, rr, 0, 7); g.fill(); }
+    g.lineCap = 'round';
+    for (let i = 0; i < 300; i++) { let x = r() * w, y = r() * h, an = r() * 6.283; const n = 2 + Math.floor(r() * 4), len = 14 + r() * 46, lw = 1.5 + r() * 4;
+      g.beginPath(); g.moveTo(x, y); for (let v = 0; v < n; v++) { an += (r() - 0.5) * 1.6; x += Math.cos(an) * len; y += Math.sin(an) * len; g.lineTo(x, y); }
+      if (gold) continue;
+      g.filter = 'blur(3px)'; g.lineWidth = lw * 3; g.strokeStyle = 'rgba(0,0,0,0.22)'; g.stroke();
+      g.filter = 'blur(1.2px)'; g.lineWidth = lw * 0.8; g.strokeStyle = 'rgba(255,255,255,0.45)'; g.stroke(); g.filter = 'none'; }
+    g.fillStyle = gold ? 'rgba(236,228,210,0.8)' : 'rgba(255,255,255,0.4)'; g.fillRect(0, 0.48 * h, w, 5); };   // one taped seam
+  /* the crumple proper: a Voronoi of small planar facets, each tilted its own way, so the bump has flat panes meeting at
+   * sharp creases, the way crushed foil catches a low sun pane by pane */
+  const voro = (() => { const N = 512, n = 340, r = CH.rng(57), S = []; for (let i = 0; i < n; i++) S.push([r() * N, r() * N * 1, (r() - 0.5) * 2.2, (r() - 0.5) * 1.2, r()]);
+    const Hh = new Float32Array(N * N), Id = new Int16Array(N * N);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let bd = 1e9, bi = 0, bx = 0, by = 0;
+      for (let i = 0; i < n; i++) { let dx = x - S[i][0], dy = y - S[i][1]; dx -= Math.round(dx / N) * N; dy -= Math.round(dy / N) * N; const d = dx * dx + dy * dy; if (d < bd) { bd = d; bi = i; bx = dx; by = dy; } }
+      Id[y * N + x] = bi; Hh[y * N + x] = 128 + S[bi][2] * bx + S[bi][3] * by * 2.2; }
+    return { N, S, Hh, Id }; })();
+  const paint = (g, w, h, gold) => { const img = g.createImageData(voro.N, voro.N), D = img.data;
+    for (let k = 0; k < voro.N * voro.N; k++) { const st = voro.S[voro.Id[k]];
+      if (gold) { const v = 0.86 + 0.22 * st[4]; D[k * 4] = Math.min(255, 226 * v); D[k * 4 + 1] = Math.min(255, 178 * v); D[k * 4 + 2] = Math.min(255, 96 * v); }
+      else { const v = Math.max(0, Math.min(255, voro.Hh[k])); D[k * 4] = D[k * 4 + 1] = D[k * 4 + 2] = v; }
+      D[k * 4 + 3] = 255; }
+    const c2 = document.createElement('canvas'); c2.width = c2.height = voro.N; c2.getContext('2d').putImageData(img, 0, 0);
+    g.filter = gold ? 'none' : 'blur(0.8px)'; g.drawImage(c2, 0, 0, w, h); g.filter = 'none';
+    g.fillStyle = gold ? 'rgba(236,228,210,0.8)' : 'rgba(255,255,255,0.4)'; g.fillRect(0, 0.48 * h, w, 5); };
+  const fmap = CH.canvasTex(THREE, 512, 512, (g, w, h) => paint(g, w, h, true), [2, 1]), fbump = CH.canvasTex(THREE, 512, 512, (g, w, h) => paint(g, w, h, false), [2, 1]);
+  fbump.colorSpace = THREE.NoColorSpace;
+  const gold = new THREE.MeshPhysicalMaterial({ map: fmap, bumpMap: fbump, bumpScale: 2.6, color: 0xf4dca8, metalness: 0.85, roughness: 0.2, clearcoat: 0.4, clearcoatRoughness: 0.12, envMapIntensity: 0.6,
+    sheen: 1.0, sheenColor: new THREE.Color(0x6a5cf0), sheenRoughness: 0.45 });
+  const facets = (g, w, h) => crumple(g, w, h, false);
+  gold.name = 'gold-foil-metal'; gold.userData.txSurface = false;
+  const smap = CH.canvasTex(THREE, 256, 256, (g, w, h) => facets(g, w, h, false), [2, 2]); smap.colorSpace = THREE.NoColorSpace;
+  const silverC = new THREE.MeshPhysicalMaterial({ color: 0xdfe3ea, metalness: 0.85, roughness: 0.3, bumpMap: smap, bumpScale: 1.0, envMapIntensity: 1.6 }); silverC.name = 'silver-foil-metal'; silverC.userData.txSurface = false;
+  const tyre = K.mat('rover-wheel-alu', { color: 0xb8bcc4, metalness: 0.8, roughness: 0.4 }, true), dark = K.mat('rover-hub-plastic', { color: 0x2a2848, roughness: 0.5 }, true);
+  const payloads = new THREE.Group(); L.add(payloads);
+  /* A ROVER, built to read from above and behind: a foil chassis, a solar deck wider than it, four spoked wheels standing proud of the body, a mast and a camera head */
+  const rover = () => { const g = new THREE.Group();
+    const body = TXT.roundedBox(0.46, 0.14, 0.34, 0.03, silverC); body.position.y = 0.17; g.add(body);
+    const deck = TXT.roundedBox(0.52, 0.025, 0.4, 0.008, cellM); deck.position.y = 0.255; g.add(deck);
+    for (let k = 0; k < 3; k++) { const gr = TXT.roundedBox(0.005, 0.028, 0.38, 0.002, alu); gr.position.set(-0.13 + k * 0.13, 0.258, 0); g.add(gr); }
+    [[-0.27, 0.15], [0.27, 0.15], [-0.27, -0.15], [0.27, -0.15]].forEach((w) => { const wh = new THREE.Group();
+      const t = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.022, 10, 24), tyre); t.rotation.y = Math.PI / 2; wh.add(t);
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.05, 14), dark); hub.rotation.z = Math.PI / 2; wh.add(hub);
+      for (let k = 0; k < 4; k++) { const sp = TXT.roundedBox(0.012, 0.14, 0.012, 0.004, tyre); sp.rotation.x = k * Math.PI / 4; wh.add(sp); }
+      wh.position.set(w[0], 0.095, w[1]); g.add(wh); });
+    const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.012, 0.2, 8), alu); mast.position.set(0.12, 0.36, 0.12); g.add(mast);
+    const head = TXT.roundedBox(0.1, 0.05, 0.06, 0.012, white); head.position.set(0.12, 0.47, 0.13); g.add(head);
+    const eye = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.02, 12), dark); eye.rotation.x = Math.PI / 2; eye.position.set(0.12, 0.47, 0.165); g.add(eye);
+    return g; };
+  for (let r = 0; r < NROV; r++) { const rv = rover(); rv.scale.setScalar(1.25); rv.position.set(-0.4 + r * 0.8, DECK_Y, -0.38); rv.rotation.y = Math.PI; rv.userData.payload = 'rover'; payloads.add(rv); }
+  /* THREE INSTRUMENT BOXES, foil wrapped with lids: a gold box under a white lid, a silver box with a sensor head, a gold drum with a white cap */
+  const lidded = (w, h, d, wrap, lidM) => { const g = new THREE.Group(); const b = TXT.roundedBox(w, h, d, 0.025, wrap); b.position.y = h / 2; g.add(b);
+    const lid = TXT.roundedBox(w + 0.03, 0.03, d + 0.03, 0.01, lidM); lid.position.y = h + 0.015; g.add(lid); return g; };
+  const shapes = [
+    () => lidded(0.34, 0.24, 0.3, gold, white),
+    () => { const g = lidded(0.3, 0.2, 0.28, silverC, white); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.22, 8), alu); m.position.set(0.08, 0.34, -0.05); g.add(m);
+      const h = TXT.roundedBox(0.1, 0.06, 0.08, 0.012, white); h.position.set(0.08, 0.47, -0.05); g.add(h); return g; },
+    () => { const g = new THREE.Group(); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.3, 28), gold); c.position.y = 0.15; g.add(c);
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.165, 0.035, 28), white); cap.position.y = 0.317; g.add(cap); return g; },
+  ];
+  for (let i = 0; i < NINS; i++) { const g = shapes[i % shapes.length](); g.scale.setScalar(1.12); g.position.set(-0.55 + i * (1.1 / Math.max(1, NINS - 1)), DECK_Y, 0.38); g.userData.payload = 'instrument'; payloads.add(g); }
+  /* a CONCAVE DISH: a parabolic lathe, open to the sky, a rim and a feed held on three struts */
+  const dishOf = (rad) => { const g = new THREE.Group(), pts = [];
+    for (let k = 0; k <= 12; k++) { const x = rad * k / 12; pts.push(new THREE.Vector2(x, x * x / (rad * 2.2))); }
+    const d = new THREE.Mesh(new THREE.LatheGeometry(pts, 40), white); d.material = white.clone(); d.material.side = THREE.DoubleSide; g.add(d);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(rad, rad * 0.04, 8, 48), alu); rim.rotation.x = Math.PI / 2; rim.position.y = rad / 2.2; g.add(rim);
+    const fy = rad * 0.85; const feed = new THREE.Mesh(new THREE.CylinderGeometry(rad * 0.08, rad * 0.06, rad * 0.16, 12), dark); feed.position.y = fy; g.add(feed);
+    for (let k = 0; k < 3; k++) { const an = k * 2.094, A = new THREE.Vector3(Math.cos(an) * rad * 0.95, rad / 2.2, Math.sin(an) * rad * 0.95), B = new THREE.Vector3(0, fy, 0);
+      const st = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, A.distanceTo(B), 6), alu); st.position.copy(A).add(B).multiplyScalar(0.5); st.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize()); g.add(st); }
+    return g; };
+  // RCS thruster quads on the upper band
+  for (let q = 0; q < 4; q++) { const a = Math.PI / 4 + q * Math.PI / 2, rc = new THREE.Group();
+    const blk = TXT.roundedBox(0.16, 0.12, 0.12, 0.02, white); rc.add(blk);
+    [[0, 0.09, 0], [0, -0.09, Math.PI], [0.09, 0, -Math.PI / 2]].forEach((n) => { const noz = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.032, 0.06, 12), steel); noz.position.set(n[0], n[1], 0); noz.rotation.z = n[2]; rc.add(noz); });
+    rc.position.set(Math.cos(a) * 1.04, 1.38, Math.sin(a) * 1.04); rc.rotation.y = -a; L.add(rc); }
+  // the high gain antenna on its mast, its dish tipped toward the sky
+  { const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.6, 10), alu); mast.position.set(0.74, DECK_Y + 0.3, -0.74); L.add(mast);
+    const hg = dishOf(0.26); hg.position.set(0.74, DECK_Y + 0.6, -0.74); hg.rotation.set(-0.5, 0.3, 0.2); L.add(hg); }
+  for (let s = 0; s < 2; s++) { const a = Math.PI * (1.25 + s * 0.5), rad = TXT.roundedBox(0.62, 0.5, 0.025, 0.01, white);
+    rad.position.set(Math.cos(a) * 0.99, 1.05, Math.sin(a) * 0.99); rad.rotation.y = -a + Math.PI / 2; L.add(rad);
+    for (let k = 0; k < 5; k++) { const fin = TXT.roundedBox(0.56, 0.012, 0.03, 0.004, alu); fin.position.set(0, -0.2 + k * 0.1, 0.02); rad.add(fin); } }
+  L.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  // the foil and the white paint pick up the honey plain and the cobalt sky, so the machine reads bright against the ground
+  L.traverse((m) => { if (m.isMesh && m.material && m.material.isMeshStandardMaterial && m.material.name !== 'gold-foil-metal') m.material.envMapIntensity = m.material.metalness > 0.5 ? 2.0 : 0.9; });
+  {
+    /* CRINKLE RELIEF: the body is rebuilt as a finely divided octagon whose skin is pushed in and out in small facets, flat shaded, so the foil catches the key facet by facet */
+    const crinkle = (R0, R1, H) => { const g = new THREE.CylinderGeometry(R0, R1, H, 96, 28, true), P = g.attributes.position, rr = CH.rng(77);
+      const cell = new Float32Array(97 * 29).map(() => rr());
+      for (let v = 0; v < P.count; v++) { const x = P.getX(v), y = P.getY(v), z = P.getZ(v), th = Math.atan2(z, x), r = Math.hypot(x, z);
+        const oct = Math.cos(Math.PI / 8) / Math.cos(((th % (Math.PI / 4)) + Math.PI / 4) % (Math.PI / 4) - Math.PI / 8);
+        const iu = Math.round(((th + Math.PI) / (2 * Math.PI)) * 96) % 96, iv = Math.round((y / H + 0.5) * 28), seam = Math.abs(y - 0.0) < H / 28 ? -0.006 : 0;
+        const k = r * oct + (cell[iv * 97 + iu] - 0.5) * 0.016 + seam; P.setXYZ(v, x / r * k, y, z / r * k); }
+      g.computeVertexNormals(); return g; };
+    L.traverse((m) => { if (m.isMesh && m.material && m.material.name === 'sp-foil' && m.geometry.parameters && m.geometry.parameters.radialSegments === 8) { m.geometry = crinkle(0.95, 1.0, 0.95); m.rotation.y = 0; } });
+    L.traverse((m) => { if (m.isMesh && m.material && m.material.name === 'sp-foil') m.material = gold; if (m.isMesh && m.material && m.material.name === 'sp-silverfoil') m.material = silverC; });
+    const padM = K.mat('lander-pad-alu-matte', { color: 0xd6d0c6, metalness: 0.0, roughness: 0.62 }, true); padM.envMapIntensity = 0.5;
+    const padTop = K.mat('lander-pad-top-alu', { color: 0xf4efe6, metalness: 0.0, roughness: 0.5, emissive: 0x4a3c30, emissiveIntensity: 0.6 }, true); padM.userData.txSurface = false; padTop.userData.txSurface = false;   // matte on purpose: the surface pass reads 'alu' as brushed metal, which mirrored the zenith navy
+   // the pad's dished top catches the warm plain's bounce
+    // silver seam bands round the octagon
+    [0.66, 1.28].forEach((y) => { const band = new THREE.Mesh(new THREE.CylinderGeometry(1.012, 1.012, 0.03, 8), silver); band.position.y = y; band.rotation.y = Math.PI / 8; L.add(band); });
+    // each leg: an A-frame of secondary struts from the body to the knee, a crushable honeycomb stroke and a broad dish pad
+    const strut = (A, B, r, mat) => { const a = new THREE.Vector3(...A), b2 = new THREE.Vector3(...B), m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, a.distanceTo(b2), 10), mat);
+      m.position.copy(a).add(b2).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b2.clone().sub(a).normalize()); return m; };
+    for (let l = 0; l < 4; l++) { const a = Math.PI / 4 + l * Math.PI / 2, ca = Math.cos(a), sa = Math.sin(a), knee = [ca * 1.25, 0.65, sa * 1.25];
+      [-0.42, 0.42].forEach((d) => { const b0 = a + d; L.add(strut([Math.cos(b0) * 0.92, 0.95, Math.sin(b0) * 0.92], knee, 0.026, alu)); });
+      const stroke = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.2, 16), silverC); stroke.position.set(ca * 1.6, 0.26, sa * 1.6); L.add(stroke);
+      // the foot: a lower strut from the stroke to a ball joint, and a DISHED foil pad, a shallow saucer with a rolled lip, open to the sky
+      const P = [ca * 1.65, 0.0, sa * 1.65];
+      L.add(strut([ca * 1.6, 0.17, sa * 1.6], [P[0], 0.1, P[2]], 0.03, alu));
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(0.05, 18, 12), steel); ball.position.set(P[0], 0.1, P[2]); L.add(ball);
+      const prof = []; for (let k = 0; k <= 14; k++) { const u = k / 14, x = 0.04 + u * 0.26; prof.push(new THREE.Vector2(x, 0.012 + 0.07 * u * u)); }
+      prof.push(new THREE.Vector2(0.305, 0.088), new THREE.Vector2(0.31, 0.075));
+      const dishM = silverC.clone(); dishM.side = THREE.DoubleSide; dishM.name = 'pad-foil-metal';
+      const dish = new THREE.Mesh(new THREE.LatheGeometry(prof, 48), dishM); dish.position.set(P[0], 0.0, P[2]); dish.userData.txBevel = false; L.add(dish);
+      const hubP = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.05, 20), alu); hubP.position.set(P[0], 0.035, P[2]); L.add(hubP);
+      const lip = new THREE.Mesh(new THREE.TorusGeometry(0.305, 0.012, 8, 48), alu); lip.rotation.x = Math.PI / 2; lip.position.set(P[0], 0.085, P[2]); L.add(lip); }
+    // the chassis's flat disc pads go: the dished ones above replace them
+    L.traverse((m) => { if (m.isMesh && m.geometry.parameters && m.geometry.parameters.radiusTop === 0.26 && m.geometry.parameters.height === 0.08) m.visible = false; }); }
+  L.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  /* CHECK what was built: the payload units on the deck, against FIG */
+  { let nr = 0, ni = 0; payloads.children.forEach((c) => { if (c.userData.payload === 'rover') nr++; else if (c.userData.payload === 'instrument') ni++; });
+    if (nr !== NROV || ni !== NINS || nr + ni !== NPAY) throw new Error('the deck carries ' + nr + ' rovers and ' + ni + ' instruments, FIG says ' + NROV + ', ' + NINS + ', ' + NPAY);
+    document.body.dataset.payloads = nr + ni; }
+  // the exhaust: short, faint and cool under the bell, never the accent
+  { const tex = CH.canvasTex(THREE, 64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(235,242,255,0.9)'); gr.addColorStop(0.3, 'rgba(190,205,255,0.35)'); gr.addColorStop(1, 'rgba(170,170,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      const sd = g.createLinearGradient(0, 0, w, 0); sd.addColorStop(0, 'rgba(0,0,0,1)'); sd.addColorStop(0.5, 'rgba(0,0,0,0)'); sd.addColorStop(1, 'rgba(0,0,0,1)'); g.globalCompositeOperation = 'destination-out'; g.fillStyle = sd; g.fillRect(0, 0, w, h); });
+    const pm = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false, opacity: 0.11 });
+    pm.userData.txSurface = false;
+    for (let k = 0; k < 3; k++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.22 + k * 0.04, 0.34 + k * 0.1, 0.7 + k * 0.25, 32, 1, true), pm); c.position.y = 0.25 - (0.7 + k * 0.25) / 2; c.userData.txBevel = false; c.castShadow = false; c.receiveShadow = false; L.add(c); } }
+  L.position.copy(bodyAt).add(new THREE.Vector3(0, -1.05, 0));
+  // it flies toward the patch: yaw onto the patch's bearing, nose a few degrees down
+  { const dx = P0.x - L.position.x, dz = P0.z - L.position.z; L.rotation.set(0, 0, 0); L.rotation.order = 'YXZ'; L.rotation.y = Math.atan2(dx, dz); L.rotation.x = -0.22; L.rotation.z = -0.05; }
+  TXT.add(R, L);
+
+  /* ---- BOULDERS: honey rock, sunk into the regolith, never on the patch or under the type ---- */
+  const rockM = K.mat('regolith-boulder-rock', { color: 0xb2a08a, roughness: 0.94, metalness: 0 }, true);
+  rockM.userData.txSurface = false;   // smooth stone: the surface pass's crumple read as facets on the near rocks
+  const typeBox = (() => { const pts = [[60, 760], [700, 760], [60, 1230], [700, 1230]].map((p) => onPlane(p[0], p[1], 0));
+    return [Math.min(...pts.map((p) => p.x)), Math.min(...pts.map((p) => p.z)), Math.max(...pts.map((p) => p.x)), Math.max(...pts.map((p) => p.z))]; })();
+  const SD = TXT.sunDir({ sunAt: KEY }); const KA = KEY.az * Math.PI / 180, SH = [-Math.sin(KA), -Math.cos(KA)];   // the way a shadow runs on the ground
+  const keepOut = (q) => (q[0] < 740 && q[1] > 730 && q[1] < 1230) || q[1] > 1200;
+  // a rock is kept out of the type when it, or any of its long shadow, would land behind the words or the footer
+  const inType = (x, z, s) => { const n = Math.ceil(12 * (s || 0.6)); for (let k = 0; k <= n; k++) { const px = x + SH[0] * k, pz = z + SH[1] * k; if (keepOut(CH.project(THREE, R, [px, heightAt(px, pz), pz]))) return true; } return false; };
+  let nb = 0;
+  for (let i = 0; i < 400 && nb < 70; i++) {
+    const b = 34 + Math.pow(rng(), 1.5) * 200, a = (rng() - 0.5) * (b * 1.4 + 40), p = wp(a, 0, b);
+    if (Math.hypot(a - PL[0], b - PL[1]) < PATCH_R + 5) continue;
+    { const q = CH.project(THREE, R, p); if (q[0] < 70 || q[0] > 1010) continue; }
+    const s = 0.5 + Math.pow(rng(), 2.2) * 1.8;
+    if (inType(p[0], p[2], s)) continue;
+    const bo = new THREE.Group(), geo = new THREE.IcosahedronGeometry(0.5, 6), P = geo.attributes.position, sd = 13 + i * 7.3;
+    for (let v = 0; v < P.count; v++) { const x = P.getX(v), y = P.getY(v), z = P.getZ(v); const k = 0.78 + 0.42 * fbm(x * 2.2 + sd, z * 2.2 + y * 1.7 + sd) + 0.08 * fbm(x * 9 + sd, y * 9 - z * 3);
+      P.setXYZ(v, x * k, y * k * (0.55 + 0.2 * rng()), z * k); }
+    geo.computeVertexNormals(); const bm = new THREE.Mesh(geo, rockM); bm.scale.setScalar(s); bm.position.y = 0.2 * s; bm.castShadow = true; bm.receiveShadow = true; bm.userData.txBevel = false; bo.add(bm);
+    bo.position.set(p[0], heightAt(p[0], p[2]) - 0.12 * s, p[2]); bo.rotation.y = rng() * 6.28;
+    TXT.add(R, bo); nb++;
+  }
+
+  // weather the lander and the rocks before the patch is laid, so the accent's albedo is never grimed toward the ground
+  TXT.weather(R, { grime: 0.12, mottle: 0.12 });
+  /* ---- THE CHOSEN PATCH: the one place the accent goes ---- */
+  const PY = HP + 0.03, PC = wp(PL[0], PY, PL[1]);
+  /* The regolith itself, tinted lemon in its albedo and lit by the same key: no ring, no halo. A flush decal on the flattened patch,
+   * its edge feathered into the plain. A small emissive share keeps the low sun from muting it below the accent's own hex. */
+  { const lem = CH.canvasTex(THREE, 256, 256, (g, w, h) => { g.fillStyle = '#f2a400'; g.fillRect(0, 0, w, h); const r = CH.rng(9);
+        for (let i = 0; i < 2600; i++) { g.fillStyle = r() < 0.5 ? 'rgba(200,140,0,' + (0.06 + r() * 0.14) + ')' : 'rgba(255,240,150,' + (0.06 + r() * 0.16) + ')'; const z = 0.6 + r() * 2.2; g.fillRect(r() * w, r() * h, z, z); } }, [2, 2]);
+    // the plain's own tooth on the patch: fine grit and a few small pits, so the low key models it like the ground round it
+    const pits = (g, w, h, col) => { const r = CH.rng(19); g.fillStyle = col ? '#f2a400' : '#808080'; if (!col) g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 5000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(0,0,0,' + (0.1 + r() * 0.25) + ')' : 'rgba(255,255,255,' + (0.1 + r() * 0.25) + ')'; const z = 0.6 + r() * 2.4; g.fillRect(r() * w, r() * h, z, z); }
+      for (let i = 0; i < 14; i++) { const x = r() * w, y = r() * h, rr = 4 + r() * 10;
+        const gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, col ? 'rgba(150,90,0,0.45)' : 'rgba(0,0,0,0.8)'); gr.addColorStop(0.7, col ? 'rgba(150,90,0,0.2)' : 'rgba(0,0,0,0.3)'); gr.addColorStop(0.85, col ? 'rgba(255,236,140,0.35)' : 'rgba(255,255,255,0.7)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = gr; g.beginPath(); g.arc(x, y, rr, 0, 7); g.fill(); } };
+    const pb = CH.canvasTex(THREE, 512, 512, (g, w, h) => pits(g, w, h, false), [1, 1]); pb.colorSpace = THREE.NoColorSpace;
+    const lemPits = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const r = CH.rng(9); g.fillStyle = '#f2a400'; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 4000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(200,140,0,' + (0.06 + r() * 0.14) + ')' : 'rgba(255,240,150,' + (0.06 + r() * 0.16) + ')'; const z = 0.6 + r() * 2.2; g.fillRect(r() * w, r() * h, z, z); } pits(g, w, h, true); }, [1, 1]);
+    const fall = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, '#fff'); gr.addColorStop(0.8, '#fff'); gr.addColorStop(1, '#000'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    fall.colorSpace = THREE.NoColorSpace; fall.repeat.set(1, 1);
+    const pm = new THREE.MeshStandardMaterial({ map: lemPits, bumpMap: pb, bumpScale: 3.0, alphaMap: fall, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+      color: 0xffffff, roughness: 0.95, metalness: 0, emissive: 0xffb000, emissiveIntensity: 0.45, fog: false });
+    pm.name = 'lemon-regolith-accent'; pm.userData.txSurface = false;
+    const patch = new THREE.Mesh(new THREE.CircleGeometry(PATCH_R * 1.1, 72), pm); patch.rotation.x = -Math.PI / 2; patch.position.set(PC[0], HP + 0.03, PC[2]); patch.userData.txBevel = false;
+    TXT.add(R, patch, { cast: false, receive: true }); /* it takes the pebbles' shadows like the plain round it */ }
+
+  { const pr = CH.rng(606); for (let k = 0; k < 5; k++) { const an = pr() * 6.283, rr = PATCH_R * (0.8 + pr() * 0.35), a0 = PL[0] + Math.cos(an) * rr, b0 = PL[1] + Math.sin(an) * rr, p = wp(a0, 0, b0), sc = 0.18 + pr() * 0.22;
+      const geo = new THREE.IcosahedronGeometry(0.5, 4), P = geo.attributes.position; for (let v = 0; v < P.count; v++) { const kk = 0.8 + 0.35 * fbm(P.getX(v) * 3 + k * 7, P.getZ(v) * 3 + P.getY(v) * 2); P.setXYZ(v, P.getX(v) * kk, P.getY(v) * kk * 0.6, P.getZ(v) * kk); } geo.computeVertexNormals();
+      const m = new THREE.Mesh(geo, rockM); m.scale.setScalar(sc); m.position.set(p[0], HP + 0.08 * sc, p[2]); m.userData.txBevel = false; TXT.add(R, m); } }
+  /* ---- PEBBLES: the scatter, set down onto the heightfield, never on the patch or under the type ---- */
+  { const area = [Math.min(from[0], PC[0]) - 220, Math.min(from[2], PC[2]) - 220, Math.max(from[0], PC[0]) + 220, Math.max(from[2], PC[2]) + 220];
+    const pa = [PC[0] - PATCH_R * 0.5, PC[2] - PATCH_R * 0.5, PC[0] + PATCH_R * 0.5, PC[2] + PATCH_R * 0.5];
+    const g = TXT.scatter(R, { kind: 'rock', count: 2600, area, avoid: [pa], seed: 1205, scale: [0.12, 0.8], nearRadius: 60, clumping: 0.6, colors: [0xbcaa94, 0xa8977f, 0xcdbca4, 0x988872, 0xb4a28a] });
+    const list = g.isInstancedMesh ? [g] : g.children; const m4 = new THREE.Matrix4(), t = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3();
+    list.forEach((im) => { for (let i = 0; i < im.count; i++) { im.getMatrixAt(i, m4); m4.decompose(t, q, s);
+      const l = toLocal(t.x, t.z); if (l[1] < 26 || Math.hypot(l[0] - PL[0], l[1] - PL[1]) < PATCH_R * 0.55 || inType(t.x, t.z, s.x)) s.setScalar(0.0001);
+      t.y = heightAt(t.x, t.z) - s.y * 0.15; m4.compose(t, q, s); im.setMatrixAt(i, m4); } im.instanceMatrix.needsUpdate = true; im.castShadow = true; }); }
+
+  /* ---- SKY AND KEY: a lunar sunrise held to a thin cobalt band, the sun just off frame left ---- */
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2wonder, { zenith: 0x13228a, horizon: 0x3550d0, haze: 0xf08a68, ground: 0xb4a28c, skyEl: KEY.el,
+    sun: 0xffd2a0, sunDisc: 26, glow: 0.7, horizonGlow: 0.35, span: 0.2, envIntensity: 0.35, clouds: 0, stars: 0.12, fogDensity: 0.001 }));
+  if (R.scene.fog) R.scene.fog.density = 0.0007;
+  if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = 0.35;
+  const spec = CH.rigSpec(W, 120, 4096);
+  spec.key = Object.assign({}, spec.key, { color: 0xffd2a0, i: 17, radius: 3 });
+  spec.fill = Object.assign({}, spec.fill, { color: 0x6a58e0, i: 0.9, pos: [-F.x * 9, 4, -F.z * 9] });
+  spec.ambient = { color: 0x6a52e0, i: 0.42 };
+  spec.rim = Object.assign({}, spec.rim, { color: 0x9cc4ff, i: 1.2 });
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts([PC[0], PY, PC[2]], { distance: 400, shadowFar: 900, normalBias: 0.05 }), { light: KEY }));
+  CH.unacne(R, 0.08);
+  // the lander's own shadow: where the sun's ray through its body meets the plain, which must land inside the frame and clear of the words
+  { const ka = KEY.az * Math.PI / 180, ke = KEY.el * Math.PI / 180, sd = new THREE.Vector3(Math.sin(ka) * Math.cos(ke), Math.sin(ke), Math.cos(ka) * Math.cos(ke)); let P = L.position.clone().add(new THREE.Vector3(0, 1.0, 0)); for (let it = 0; it < 4; it++) { const t = (P.y - heightAt(P.x, P.z)) / sd.y; P = P.clone().addScaledVector(sd, -t); P.y = heightAt(P.x, P.z) + 0; }
+    const q = CH.project(THREE, R, [P.x, P.y, P.z]); document.body.dataset.landerShadow = Math.round(q[0]) + ',' + Math.round(q[1]); }
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  { const hb = document.getElementById('hook').getBoundingClientRect(), db = document.querySelector('.dek').getBoundingClientRect();
+    CH.seat(cx, { a: 0.44, fade: 130, box: { x: hb.left, y: hb.top + 18, w: Math.max(hb.width, db.width), h: db.bottom - hb.top - 18 } }); }   // held tight to the words so the patch above stays in clear light
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.6, height: 220 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

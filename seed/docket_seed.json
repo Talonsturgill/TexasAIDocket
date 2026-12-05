@@ -27245,16 +27245,46 @@
     "source_title": "Troutman Pepper Locke, PUCT Staff Proposes a Standard Large Load Interconnection Agreement",
     "source_type": "journalism",
     "fetched": "2026-12-02"
+   },
+   {
+    "id": "tx-2026-0406-c4",
+    "text": "The commission's own request says the agreement would be the standard contract for every large load connecting in the ERCOT region.",
+    "verbatim_quote": "The new form will serve as the standard agreement for all large loads interconnecting within the ERCOT region of Texas and continue the implementation of Senate Bill (SB) 6 enacted in the 89th Legislature (R. S.).",
+    "source_url": "https://interchange.puc.texas.gov/Documents/59999_4_1699922.PDF",
+    "source_title": "Public Utility Commission of Texas, Request for Comments on the Standardized Large Load Interconnection Agreement (SLLIA), Project No. 59999",
+    "source_type": "primary_official",
+    "fetched": "2026-12-05"
+   },
+   {
+    "id": "tx-2026-0406-c5",
+    "text": "The commission's request sets December 14th, 2026 as the deadline for a public hearing request.",
+    "verbatim_quote": "The request for a public hearing must be received by December 14, 2026.",
+    "source_url": "https://interchange.puc.texas.gov/Documents/59999_4_1699922.PDF",
+    "source_title": "Public Utility Commission of Texas, Request for Comments on the Standardized Large Load Interconnection Agreement (SLLIA), Project No. 59999",
+    "source_type": "primary_official",
+    "fetched": "2026-12-05"
+   },
+   {
+    "id": "tx-2026-0406-c6",
+    "text": "The agreement would carry disclosure duties on a large load's water and energy use.",
+    "verbatim_quote": "The SLLIA further imposes disclosure obligations including large load water and energy usage and specifies audit and verification requirements in the event an audit is required by the commission or ERCOT.",
+    "source_url": "https://interchange.puc.texas.gov/Documents/59999_4_1699922.PDF",
+    "source_title": "Public Utility Commission of Texas, Request for Comments on the Standardized Large Load Interconnection Agreement (SLLIA), Project No. 59999",
+    "source_type": "primary_official",
+    "fetched": "2026-12-05"
    }
   ],
-  "last_verified": "2026-12-02",
+  "last_verified": "2026-12-05",
   "history": [
    {
     "date": "2026-12-02",
     "note": "Found through a law firm's report of the staff request. Held until the commission's own filing in Project No. 59999 is read and quoted."
+   },
+   {
+    "date": "2026-12-05",
+    "note": "The commission's own request for comments now confirms the December 14th, 2026 deadline for a hearing request and describes the water and energy disclosure the contract would require."
    }
-  ],
-  "held_reason": "No primary source read yet. Read the staff request filed in Project No. 59999 on the PUCT Interchange, confirm the December 14th, 2026 deadline in its own words, and add that claim as primary_official."
+  ]
  },
  {
   "id": "tx-2026-0407",
@@ -27562,6 +27592,209 @@
    {
     "date": "2026-12-04",
     "note": "Admitted on the grid operator's own slides to its Large Load Working Group. The results are preliminary, and each project's own result is not public."
+   }
+  ]
+ },
+ {
+  "id": "tx-2026-0410",
+  "title": "Firefly finishes the design review for its Blue Ghost lander bound for the lunar south pole and moves it into production",
+  "summary": "Firefly Aerospace said on December 1st, 2026 that it completed the critical design review for its Blue Ghost mission to the Moon's south pole. It held the review with its NASA customers and payload partners in late October. The company says it is now moving into production, assembly, integration and testing of the lander and its Elytra orbital vehicle. It says both will be integrated in a newly expanded cleanroom. In September 2026 Firefly said its new cleanroom is part of its campus in Cedar Park. A separate state building record names a Firefly Hive cleanroom project in Williamson County, and no source here says either is the room the December release names. The mission is targeted to launch no earlier than 2029 under a NASA task order. The lander will set down near Haworth Crater with two rovers and three NASA science instruments. Firefly says the autonomous vision navigation and hazard avoidance system flown on its first landing is being built into its other spacecraft.",
+  "topic": "research-and-science",
+  "decider": {
+   "name": "Firefly Aerospace",
+   "type": "company"
+  },
+  "geography": {
+   "statewide": false,
+   "counties": [
+    "Williamson"
+   ],
+   "on_ercot": true
+  },
+  "status": "decided",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-12-01",
+    "kind": "decided",
+    "note": "Firefly announced the completed critical design review"
+   }
+  ],
+  "public_access": {
+   "room": "closed",
+   "how": "A company's design review and production decision carry no public participation step. NASA's lunar delivery program publishes its task orders, and the company publishes its own account of each mission milestone.",
+   "url": "https://fireflyspace.com/news/firefly-aerospace-completes-critical-design-review-for-blue-ghost-mission-to-the-moons-south-pole/",
+   "closes": null
+  },
+  "claims": [
+   {
+    "id": "tx-2026-0410-c1",
+    "text": "Firefly completed the critical design review for its south pole mission, targeted to launch no earlier than 2029.",
+    "verbatim_quote": "Firefly Aerospace (Nasdaq: FLY), a market leading space and defense technology company, today announced it completed the critical design review (CDR) for its Blue Ghost mission to the Moon’s south pole targeted to launch no earlier than 2029.",
+    "source_url": "https://fireflyspace.com/news/firefly-aerospace-completes-critical-design-review-for-blue-ghost-mission-to-the-moons-south-pole/",
+    "source_title": "Firefly Aerospace, Firefly Aerospace Completes Critical Design Review for Blue Ghost Mission to the Moon's South Pole",
+    "source_type": "primary_corporate",
+    "fetched": "2026-12-05"
+   },
+   {
+    "id": "tx-2026-0410-c2",
+    "text": "NASA awarded the task order for the mission.",
+    "verbatim_quote": "Firefly was awarded the $176.7 million NASA Commercial Lunar Payload Services (CLPS) task order for the mission just over a year ago.",
+    "source_url": "https://fireflyspace.com/news/firefly-aerospace-completes-critical-design-review-for-blue-ghost-mission-to-the-moons-south-pole/",
+    "source_title": "Firefly Aerospace, Firefly Aerospace Completes Critical Design Review for Blue Ghost Mission to the Moon's South Pole",
+    "source_type": "primary_corporate",
+    "fetched": "2026-12-05"
+   },
+   {
+    "id": "tx-2026-0410-c3",
+    "text": "With the review complete, Firefly says it is moving into full production, assembly, integration and testing of the lander and its Elytra orbital vehicle.",
+    "verbatim_quote": "With the review complete, Firefly is now moving into full production, assembly, integration, and testing of its Blue Ghost lunar lander and Elytra orbital vehicle.",
+    "source_url": "https://fireflyspace.com/news/firefly-aerospace-completes-critical-design-review-for-blue-ghost-mission-to-the-moons-south-pole/",
+    "source_title": "Firefly Aerospace, Firefly Aerospace Completes Critical Design Review for Blue Ghost Mission to the Moon's South Pole",
+    "source_type": "primary_corporate",
+    "fetched": "2026-12-05"
+   },
+   {
+    "id": "tx-2026-0410-c4",
+    "text": "Firefly says the spacecraft will be integrated in its newly expanded cleanroom, which supports an assembly line of landers and orbital vehicles.",
+    "verbatim_quote": "The spacecraft will be integrated in Firefly’s newly expanded cleanroom that enables an assembly line of up to 12 lunar landers and orbital vehicles.",
+    "source_url": "https://fireflyspace.com/news/firefly-aerospace-completes-critical-design-review-for-blue-ghost-mission-to-the-moons-south-pole/",
+    "source_title": "Firefly Aerospace, Firefly Aerospace Completes Critical Design Review for Blue Ghost Mission to the Moon's South Pole",
+    "source_type": "primary_corporate",
+    "fetched": "2026-12-05"
+   },
+   {
+    "id": "tx-2026-0410-c5",
+    "text": "Firefly says its autonomous vision navigation and hazard avoidance system is being integrated across its spacecraft.",
+    "verbatim_quote": "Blue Ghost has already proven it can handle these conditions with our autonomous vision navigation and hazard avoidance system, which we’re now integrating across our spacecraft.",
+    "source_url": "https://fireflyspace.com/news/firefly-aerospace-completes-critical-design-review-for-blue-ghost-mission-to-the-moons-south-pole/",
+    "source_title": "Firefly Aerospace, Firefly Aerospace Completes Critical Design Review for Blue Ghost Mission to the Moon's South Pole",
+    "source_type": "primary_corporate",
+    "fetched": "2026-12-05"
+   },
+   {
+    "id": "tx-2026-0410-c6",
+    "text": "The lander will land near Haworth Crater, deploy two rovers and run the instruments for more than 12 days.",
+    "verbatim_quote": "Upon landing near the south pole’s Haworth Crater, Blue Ghost will deploy two rovers and enable operations for the science instruments for more than 12 days on the lunar surface.",
+    "source_url": "https://fireflyspace.com/news/firefly-aerospace-completes-critical-design-review-for-blue-ghost-mission-to-the-moons-south-pole/",
+    "source_title": "Firefly Aerospace, Firefly Aerospace Completes Critical Design Review for Blue Ghost Mission to the Moon's South Pole",
+    "source_type": "primary_corporate",
+    "fetched": "2026-12-05"
+   },
+   {
+    "id": "tx-2026-0410-c7",
+    "text": "The mission carries two rovers and three NASA science instruments.",
+    "verbatim_quote": "Milestone finalizes the design for Firefly's fourth lunar mission, which will deliver two rovers and three NASA science instruments to the lunar south pole",
+    "source_url": "https://fireflyspace.com/news/firefly-aerospace-completes-critical-design-review-for-blue-ghost-mission-to-the-moons-south-pole/",
+    "source_title": "Firefly Aerospace, Firefly Aerospace Completes Critical Design Review for Blue Ghost Mission to the Moon's South Pole",
+    "source_type": "primary_corporate",
+    "fetched": "2026-12-05"
+   },
+   {
+    "id": "tx-2026-0410-c8",
+    "text": "The south pole mission will land at sunrise with long shadows.",
+    "verbatim_quote": "Like our first mission, this south pole mission will land at sunrise with long shadows on the Moon’s surface.",
+    "source_url": "https://fireflyspace.com/news/firefly-aerospace-completes-critical-design-review-for-blue-ghost-mission-to-the-moons-south-pole/",
+    "source_title": "Firefly Aerospace, Firefly Aerospace Completes Critical Design Review for Blue Ghost Mission to the Moon's South Pole",
+    "source_type": "primary_corporate",
+    "fetched": "2026-12-05"
+   },
+   {
+    "id": "tx-2026-0410-c9",
+    "text": "A state building record for a project titled Firefly Aerospace Hive Cleanroom 3 lists Williamson County.",
+    "verbatim_quote": "Location County: Williamson",
+    "source_url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026008904",
+    "source_title": "Texas Department of Licensing and Regulation, Architectural Barriers Project TABS2026008904, Firefly Aerospace Hive Cleanroom 3",
+    "source_type": "primary_official",
+    "fetched": "2026-12-05"
+   },
+   {
+    "id": "tx-2026-0410-c10",
+    "text": "In September 2026 Firefly said its new cleanroom is part of its campus in Cedar Park.",
+    "verbatim_quote": "The new cleanroom is four times the size of Firefly’s existing cleanroom and part of the company’s 144,000-square-foot campus in Cedar Park, Texas.",
+    "source_url": "https://fireflyspace.com/news/firefly-aerospace-completes-new-cleanroom-to-accelerate-spacecraft-production/",
+    "source_title": "Firefly Aerospace, Firefly Aerospace Completes New Cleanroom to Accelerate Spacecraft Production",
+    "source_type": "primary_corporate",
+    "fetched": "2026-12-05"
+   }
+  ],
+  "last_verified": "2026-12-05",
+  "history": [
+   {
+    "date": "2026-12-05",
+    "note": "Firefly announced the completed design review on December 1st, 2026. The launch is still years out, and the landing autonomy rests on the company's own account of its first mission."
+   },
+   {
+    "date": "2026-12-05",
+    "note": "Rescoped the same day after the scoring panel found the summary's wording about the state building record went past its quote. The record no longer calls the Hive project a completed addition, and the Cedar Park campus now rests on Firefly's own September release."
+   }
+  ]
+ },
+ {
+  "id": "tx-2026-0411",
+  "title": "Conroe City Council sends a proposed ordinance limiting city mass surveillance and systematic tracking to the May 2027 ballot",
+  "summary": "On December 2nd, 2026 the Conroe City Council voted to place a proposed ordinance on the May 2027 ballot instead of adopting it. The city titles it an ordinance limiting city mass surveillance and systematic tracking and calls it the automated camera ordinance. It follows the council's August vote that kept its Flock camera contract off the November ballot. Voters, not the council, now decide whether it becomes city law.",
+  "topic": "surveillance-and-policing",
+  "decider": {
+   "name": "Conroe City Council",
+   "type": "city"
+  },
+  "geography": {
+   "statewide": false,
+   "counties": [
+    "Montgomery"
+   ],
+   "on_ercot": false
+  },
+  "status": "pending",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-12-02",
+    "kind": "decided",
+    "note": "The council voted to place the proposed ordinance on the May 2027 ballot"
+   }
+  ],
+  "public_access": {
+   "room": "ballot",
+   "how": "Conroe voters decide the proposed ordinance at the May 2027 election. The city asks residents to read the full text of the proposed ordinance, which it posts with its announcement.",
+   "url": "https://www.cityofconroe.org/news_detail_T22_R186.php",
+   "closes": null
+  },
+  "claims": [
+   {
+    "id": "tx-2026-0411-c1",
+    "text": "The council voted on December 2nd, 2026 to put the proposed ordinance before voters in May 2027.",
+    "verbatim_quote": "On December 2, 2026, the Conroe City Council voted to place a proposed ordinance on the May 2027 ballot for consideration by voters.",
+    "source_url": "https://www.cityofconroe.org/news_detail_T22_R186.php",
+    "source_title": "City of Conroe, Council Sends Automated Camera Ordinance to May 2027 Ballot",
+    "source_type": "primary_official",
+    "fetched": "2026-12-05"
+   },
+   {
+    "id": "tx-2026-0411-c2",
+    "text": "The city's announcement names the measure an automated camera ordinance.",
+    "verbatim_quote": "Council Sends Automated Camera Ordinance to May 2027 Ballot",
+    "source_url": "https://www.cityofconroe.org/news_detail_T22_R186.php",
+    "source_title": "City of Conroe, Council Sends Automated Camera Ordinance to May 2027 Ballot",
+    "source_type": "primary_official",
+    "fetched": "2026-12-05"
+   },
+   {
+    "id": "tx-2026-0411-c3",
+    "text": "The city posts the ordinance under a title about mass surveillance and systematic tracking.",
+    "verbatim_quote": "Ordinance limiting City mass Surv. and Systematic Tracking",
+    "source_url": "https://www.cityofconroe.org/news_detail_T22_R186.php",
+    "source_title": "City of Conroe, Council Sends Automated Camera Ordinance to May 2027 Ballot",
+    "source_type": "primary_official",
+    "fetched": "2026-12-05"
+   }
+  ],
+  "last_verified": "2026-12-05",
+  "history": [
+   {
+    "date": "2026-12-05",
+    "note": "The council sent the proposed ordinance to the May 2027 ballot on December 2nd, 2026. The election day itself is not yet named in the city's announcement."
    }
   ]
  }

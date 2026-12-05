@@ -1,0 +1,217 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-05, frame 5 of 9, THE NEXT SITE. We stand high on the near rim of a south polar crater, drawn to
+     illustrate and NOT a map of Haworth, at sunrise: the sun sits half set on a far ridge at the left edge, a crescent of
+     the far inner wall burns honey, and the whole bowl lies in a cobalt pool of shadow. The near rim's boulders throw
+     shadows tens of metres long. Nothing has landed and nothing is marked: no lander, no accent, because no spot is chosen.
+     The headline rests in the empty bowl. No logo, no legible text, no numeral in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:170px; top:584px; width:740px; text-align:center">Design done for a sunrise landing near Haworth Crater</h1>
+<p class="dek" data-follow="22" style="left:240px; width:600px; font-size:25px; line-height:1.38; text-align:center">Firefly held the review in late October with NASA customers and payload partners. The rim is drawn to illustrate.</p>
+
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-05-southpole-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE KEY: the declared azimuth, held at a grazing sunrise elevation. The sky's disc sits on the same bearing, a touch
+ * lower, so it rests on the far ridge while the light that reaches the rim comes over it. */
+const KEY = { az: -62, el: 8 };
+const FOV = 56;
+const RC = 100, DEPTH = 34, RIM = 13;           /* the illustrative crater: radius, floor depth, rim lift, in metres */
+const CAM_D = 165, CAM_H = 62, LOOK_RIGHT = 10;  /* camera distance from the bowl's centre, height, bearing right of the sun */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The south pole", counter: "05 / 09", src: "c1 c2 c9 c13", fit: { min: 66, max: 82, maxLines: 3 } });
+
+  /* ---- HONEST: this frame draws no count, length or share. FIG is empty and must stay so ---- */
+  const FIG = window.FIG;
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.5, far: 9000 });
+  TX.reseed(20261205);
+  const rng = CH.rng(CH.SEED + 5);
+
+  /* ---- THE GROUND'S HEIGHT, one function for the mesh, the boulders and the camera ---- */
+  /* the camera's bearing first, so the near rim can be pocked where the eye lands */
+  const f = CH.bearing(TXT, LOOK_RIGHT);
+  const cxz = [-f[0] * CAM_D, -f[1] * CAM_D];
+  const small = [];                                  /* secondary craters: [x, z, radius, depth] */
+  for (let i = 0; i < 520; i++) {                    /* fresh pocking, small and crisp, over the near rim and its slopes */
+    const along = 10 + rng() * 150, side = (rng() - 0.5) * (40 + along * 1.1), r = 0.7 + Math.pow(rng(), 2.6) * 6;
+    small.push([cxz[0] + f[0] * along + f[1] * side, cxz[1] + f[1] * along - f[0] * side, r, r * (0.34 + rng() * 0.12)]);
+  }
+  for (let i = 0; i < 240; i++) {
+    const a = rng() * Math.PI * 2, d = RC * (0.15 + Math.sqrt(rng()) * 5.5), r = 2.5 + Math.pow(rng(), 2.4) * 30;
+    small.push([Math.cos(a) * d, Math.sin(a) * d, r, r * (0.34 + rng() * 0.14)]);
+  }
+  /* the mid ground beyond the bowl: overlapping bowls of every size, young ones cut into old ones */
+  for (let i = 0; i < 55; i++) {
+    const along = CAM_D + RC * 1.1 + rng() * 360, side = (rng() - 0.5) * (200 + along * 0.6), r = 3 + Math.pow(rng(), 2.2) * 26;
+    small.push([cxz[0] + f[0] * along + f[1] * side, cxz[1] + f[1] * along - f[0] * side, r, r * (0.4 + rng() * 0.14)]);
+  }
+  /* ridged noise: sharp crests and broken spurs, how massifs and rocky ridges read, never rounded dunes */
+  const ridged = (u, v) => { let t = 0, a = 1, q = 1; for (let o = 0; o < 5; o++) { t += a * Math.pow(1 - Math.abs(TX.simplex2(u * q, v * q)), 2); a *= 0.5; q *= 2.1; } return t / 1.94; };
+  const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const height = (x, z) => {
+    const r = Math.hypot(x, z), ang = Math.atan2(z, x);
+    const rc = RC * (1 + 0.06 * TX.simplex2(Math.cos(ang) * 1.6, Math.sin(ang) * 1.6) + 0.025 * TX.simplex2(Math.cos(ang) * 5, Math.sin(ang) * 5));
+    const s = r / rc;
+    let h;
+    if (s < 1) {
+      const t = ss(0.18, 1.0, s);
+      h = -DEPTH + (DEPTH + RIM) * Math.pow(t, 1.35);
+      h += 2.2 * TX.fbm2(x * 0.03, z * 0.03, { octaves: 3 }) * ss(0.4, 0.9, s);   /* slump terraces on the wall */
+    } else {
+      h = RIM * 0.8 * Math.exp(-(s - 1) * 1.7) + RIM * 0.2 * Math.exp(-(s - 1) * 0.7);
+    }
+    for (const c of small) {
+      if (Math.abs(x - c[0]) > c[2] * 2.1 || Math.abs(z - c[1]) > c[2] * 2.1) continue;
+      const q = Math.hypot(x - c[0], z - c[1]) / c[2];
+      if (q > 2.1) continue;
+      /* a real simple crater: a bowl with a rounded floor, and a raised rounded ejecta rim, smooth all the way so no lip serrates */
+      h += -c[3] * Math.exp(-Math.pow(q / 0.72, 4)) + 0.2 * c[3] * Math.exp(-Math.pow((q - 1) / 0.2, 2));
+    }
+    h += 0.45 * TX.fbm2(x * 0.012, z * 0.012, { octaves: 4 }) + 0.15 * TX.fbm2(x * 0.09, z * 0.09, { octaves: 3 });
+    h += ss(150, 500, r) * 1.1 * ridged(x * 0.004 + 9, z * 0.004);   /* rocky ridges on the plain, crests not dunes */
+    /* the far massifs, ridges beyond the crater that the sun rests on */
+    const far = ss(520, 1500, r);
+    if (far > 0) h += far * (40 + 70 * (0.5 + 0.5 * TX.fbm2(x * 0.0009 + 3, z * 0.0009, { octaves: 3 })) + 55 * Math.pow(ridged(x * 0.0007 + 5, z * 0.0007), 1.6));
+    return h;
+  };
+
+  /* ---- THE TERRAIN: a grid dense where the camera looks and sparse toward the horizon ---- */
+  const N = 1400, S1 = 800, S2 = 4600;
+  const geo = new THREE.PlaneGeometry(2, 2, N, N); geo.rotateX(-Math.PI / 2);
+  const P = geo.attributes.position, col = new Float32Array(P.count * 3);
+  const warp = (t) => Math.sign(t) * (S1 * Math.abs(t) + (S2 - S1) * Math.pow(Math.abs(t), 10));
+  const base = new THREE.Color(0xe8d4b8), dusty = new THREE.Color(0xd8c0a4), fresh = new THREE.Color(0xf4e6cc);
+  const cc = new THREE.Color();
+  for (let i = 0; i < P.count; i++) {
+    const x = warp(P.getX(i)), z = warp(P.getZ(i)), y = height(x, z);
+    P.setXYZ(i, x, y, z);
+    const r = Math.hypot(x, z) / RC, m = 0.5 + 0.5 * TX.fbm2(x * 0.02, z * 0.02, { octaves: 3 });
+    cc.copy(base).lerp(dusty, m * 0.7);
+    if (r > 0.92 && r < 1.5) cc.lerp(fresh, 0.45 * (1 - Math.abs(r - 1.12) / 0.4));   /* bright ejecta on the rim */
+    col[i * 3] = cc.r; col[i * 3 + 1] = cc.g; col[i * 3 + 2] = cc.b;
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  geo.computeVertexNormals();
+  const regMat = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.97, metalness: 0 });
+  regMat.name = 'regolith-dust';
+  const ground = new THREE.Mesh(geo, regMat); ground.receiveShadow = true; ground.castShadow = true; ground.userData.txBevel = false;
+  R.scene.add(ground);
+  /* the far plain beyond the heightfield's edge, laid well below the lowest floor so it never meets the crater */
+  TXT.ground(R, { surface: 'dirt', color: 0xcdb49a, size: 30000, tile: 12, y: -90, seed: 1205 });
+
+  /* ---- THE CAMERA, on the near rim, looking LOOK_RIGHT degrees right of the sun across the bowl ---- */
+  const from = [cxz[0], height(cxz[0], cxz[1]) + CAM_H, cxz[1]];
+  /* the horizon held as a thin band: the level point far down the bearing sits at y 250 */
+  const look = CH.aim(THREE, R, TXT, from, [from[0] + f[0] * 6000, from[1], from[2] + f[1] * 6000], 540, 250, FOV);
+  TXT.frame(R, { fov: FOV, from, look });
+  R.camera.updateMatrixWorld(true);
+
+  /* ---- BOULDERS on the near rim and its outer slope, a few spilled on the far wall: displaced, faceted, sunk in ---- */
+  /* rounded angular regolith rocks: an indexed sphere (smooth normals, no facets), cut by a few seeded planes into blunt
+   * faces, then pitted and roughened, its base flattened where it beds into the dust */
+  const rockMat = new THREE.MeshStandardMaterial({ color: 0xdcc8b0, roughness: 0.9, metalness: 0 }); rockMat.name = 'regolith-boulder-rock';
+  const rockGeo = (seed) => {
+    const g = new THREE.SphereGeometry(0.5, 64, 44), p = g.attributes.position, v = new THREE.Vector3(), rr = CH.rng(seed * 131);
+    const planes = Array.from({ length: 6 }, () => { const n = new THREE.Vector3(rr() - 0.5, (rr() - 0.3) * 0.9, rr() - 0.5).normalize(); return [n, 0.3 + rr() * 0.12]; });
+    const sx = 0.85 + rr() * 0.4, sz = 0.8 + rr() * 0.35;
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i);
+      for (const [n, o] of planes) { const d = v.dot(n); if (d > o) v.addScaledVector(n, -(d - o) * 0.88); }
+      const k = 1 + 0.07 * TX.fbm2(v.x * 5 + seed, v.z * 5 + v.y * 4, { octaves: 4 }) + 0.02 * TX.simplex2(v.x * 22 + seed, v.y * 22 - v.z * 9);
+      v.multiplyScalar(k); v.x *= sx; v.z *= sz; v.y *= 0.74; if (v.y < -0.16) v.y = -0.16 + (v.y + 0.16) * 0.25;
+      p.setXYZ(i, v.x, v.y, v.z);
+    }
+    g.computeVertexNormals(); return g;
+  };
+  const geos = Array.from({ length: 8 }, (_, i) => rockGeo(i + 1));
+  const rocks = new THREE.Group();
+  const toScreen = (x, y, z) => CH.project(THREE, R, [x, y, z]);
+  let placed = 0;
+  const putRock = (x, z, s) => {
+    const y = height(x, z), sq = toScreen(x, y + s * 0.4, z);
+    if (sq[1] > 1120 || sq[1] < 0 || sq[0] < -60 || sq[0] > 1140) return;
+    /* the chassis boulder, refined: its body swapped for the rounded angular rock above, then added and contacted */
+    const g = K.make('regolith_boulder', { s: 1, seed: placed + 1 });
+    g.clear();
+    const m = new THREE.Mesh(geos[Math.floor(rng() * geos.length)], rockMat);
+    m.castShadow = true; m.receiveShadow = true; m.userData.txBevel = false; g.add(m);
+    g.scale.setScalar(s); g.position.set(x, y + s * 0.06, z); g.rotation.y = rng() * Math.PI * 2;
+    TXT.add(R, g); TXT.contact(R, g, { y: y }); placed++;
+  };
+  /* clusters across the lit near ground, kept out of the type's bowl and off the footer */
+  for (let k = 0; k < 14; k++) {
+    const t = rng(), along = 0.25 + rng() * 0.75, side = (rng() - 0.5) * 2.2;
+    const px = cxz[0] + f[0] * CAM_D * along * 0.75 + f[1] * side * 70, pz = cxz[1] + f[1] * CAM_D * along * 0.75 - f[0] * side * 70;
+    const n = 3 + Math.floor(rng() * 7);
+    for (let i = 0; i < n; i++) {
+      const x = px + (rng() - 0.5) * 18, z = pz + (rng() - 0.5) * 18, s = 0.5 + Math.pow(rng(), 2.5) * (t < 0.3 ? 5 : 2.6);
+      const q = toScreen(x, height(x, z), z); if (q[1] < 0 || q[1] > 1360 || q[0] < -40 || q[0] > 1120) continue;
+      putRock(x, z, s);
+    }
+  }
+  /* eight big blocks along the lit near rim crest, where the eye lands first, each throwing its shadow back at us */
+  { const a0 = Math.atan2(cxz[1], cxz[0]);
+    for (let i = 0; i < 8; i++) { const a = a0 + (i - 3.5) * 0.105 + (rng() - 0.5) * 0.04;
+      let r = RC, best = -1e9; for (let t = 0.8; t < 1.35; t += 0.005) { const hh = height(Math.cos(a) * RC * t, Math.sin(a) * RC * t); if (hh > best) { best = hh; r = RC * t; } }
+      r -= 3.5;   /* just inside the crest, on the sunlit lip, so each shadow runs back over the crest toward us */
+      putRock(Math.cos(a) * r, Math.sin(a) * r, 4.0 + rng() * 2.2); } }
+  if (placed < 20) throw new Error('only ' + placed + ' boulders landed in view');
+
+  /* ---- SKY: a thin deep cobalt band, the sun's disc resting on the ridge, a honey glow along the horizon on its side ---- */
+  /* the ridge's own elevation on the sun's bearing, read off the heightfield, so the disc rests on the ridge line */
+  const sd = TXT.sunDir(), sh = Math.hypot(sd.x, sd.z), ux = sd.x / sh, uz = sd.z / sh;
+  let ridge = -90;
+  for (let d = 150; d < 4500; d += 15) { const e = Math.atan2(height(from[0] + ux * d, from[2] + uz * d) - from[1], d) * 180 / Math.PI; if (e > ridge) ridge = e; }
+  const SKY_EL = ridge + 0.25;
+  if (!(SKY_EL < KEY.el)) throw new Error('the ridge stands at ' + ridge.toFixed(2) + ' deg, above the key at ' + KEY.el);
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2wonder, {
+    skyEl: SKY_EL, zenith: 0x0c1660, horizon: 0x1c2c9c, haze: 0x2c34a0, ground: 0x4a3c90,
+    sun: 0xffd29a, sunDisc: 14, glow: 0.7, horizonGlow: 0.45, span: 0.22, clouds: 0, stars: 0.25,
+    envIntensity: 1.25, fogDensity: 0.0006 }));
+  if (R.scene.fog) { R.scene.fog.density = 0.00055; }
+  /* the sun itself: a hot honey white core and its bloom, on the same bearing at the same elevation, behind the ridge */
+  { const e = SKY_EL * Math.PI / 180, D = 8000, p = [from[0] + ux * Math.cos(e) * D, from[1] + Math.sin(e) * D, from[2] + uz * Math.cos(e) * D];
+    const bloom = CH.lampGlow(THREE, R, p, 0xffb860, D * 0.06, 0); bloom.material.opacity = 0.6;
+    const core = CH.lampGlow(THREE, R, p, 0xfff6e2, D * 0.016, 0); core.material.opacity = 1;
+    const q = CH.project(THREE, R, p); if (q[0] < 60 || q[0] > 1020) throw new Error('the sun falls out of frame at x ' + q[0].toFixed(0));
+    document.body.dataset.sun = q.map(Math.round).join(','); }
+
+  /* ---- THE RIG: a honey key at the grazing elevation, cobalt fill and ambient so every shadow keeps its colour ---- */
+  const spec = CH.rigSpec(W, 230, 4096);
+  spec.key = Object.assign({}, spec.key, { color: 0xffc274, i: 8.5, radius: 2 });
+  spec.fill = { color: 0x5a4ae8, i: 0.8, pos: [6, 5, -4] };
+  spec.ambient = { color: 0x4450e8, i: 0.55 };
+  spec.rim = { color: 0x9cb8ff, i: 0.6, pos: [-8, 4, -8] };
+  const made = TXT.deckRig(R, spec, Object.assign(CH.rigOpts([f[0] * 10, 0, f[1] * 10], { distance: 900, shadowFar: 1900, normalBias: 0.25 }), { light: KEY }));
+  { const sc = made[0].shadow.camera; sc.left = -260; sc.right = 260; sc.top = 90; sc.bottom = -90; sc.updateProjectionMatrix(); made[0].shadow.bias = -0.0002; }
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.4, fade: 300 });
+  CH.seat(cx, { sel: '.src', a: 0.3, fade: 90 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.55, height: 260 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

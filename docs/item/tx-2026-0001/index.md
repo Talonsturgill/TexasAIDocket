@@ -1,6 +1,6 @@
 # PUCT Project 58000, rulemaking to update ERCOT transmission cost recovery, comment deadline reached
 
-The Public Utility Commission of Texas is amending its wholesale and investor owned utility retail transmission cost recovery rules for the ERCOT region. The commission published a proposal for publication amending Section 25.192 and Section 25.193 and adding a new Section 25.252, and set a comment deadline of August 11th, 2026. Utilities and data center developers filed comments on the deadline date. So did consumer advocates and ERCOT itself. Oncor filed an analysis of the residential rate impacts on November 19th, and commission staff filed a memo with proposed redline rule language on November 24th. The Office of Public Utility Counsel answered both with supplemental comments on December 1st. The project index now stands at 73 filings. The commission next considers the proposal at an open meeting before adopting a final rule.
+The Public Utility Commission of Texas is amending its wholesale and investor owned utility retail transmission cost recovery rules for the ERCOT region. The commission published a proposal for publication amending Section 25.192 and Section 25.193 and adding a new Section 25.252, and set a comment deadline of August 11th, 2026. Utilities and data center developers filed comments on the deadline date. So did consumer advocates and ERCOT itself. Oncor filed an analysis of the residential rate impacts on November 19th, and commission staff filed a memo with proposed redline rule language on November 24th. The Office of Public Utility Counsel answered both with supplemental comments on December 1st. The project index now stands at 74 filings. The commission next considers the proposal at an open meeting before adopting a final rule.
 
 - Topic: power-and-the-grid
 - Decided by: Public Utility Commission of Texas (state-agency)
@@ -10,7 +10,7 @@ The Public Utility Commission of Texas is amending its wholesale and investor ow
 - Comment closes: 2026-08-11
 - Take part: https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=58000&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending
 
-- Last checked: 2026-12-02
+- Last checked: 2026-12-05
 
 ## Dates
 
@@ -59,6 +59,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-26 · The comment window closed on August 11th.
 - 2026-11-29 · The transmission cost recovery rulemaking is still before the commission with no final order posted. The comment window closed on August 11th.
 - 2026-12-02 · The Office of Public Utility Counsel filed supplemental comments on December 1st answering the staff redline memo and the other parties' analyses. The rule is still before the commission with no final order posted.
+- 2026-12-05 · A Texas Energy Buyers Alliance reply filed December 2nd is now the latest entry in Project 58000. The rulemaking is still open with no adopted rule shown in its filings.
 
 ## Evidence
 
@@ -72,7 +73,7 @@ Source (primary_official): https://interchange.puc.texas.gov/search/filings/?Uti
 
 ### The filing index records the number of filings in the project.
 
-> 73 filing(s).
+> 74 filing(s).
 
 Source (primary_official): https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=58000&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending
 

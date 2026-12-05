@@ -1,0 +1,357 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-05, frame 8 of 9, THE ROOM (round 3). An orthographic three quarter cutaway of two rooms on one site,
+     at one true scale: the new Cedar Park cleanroom hall, its walls cut low so the floor reads as a room, and beside it the
+     ghost of Firefly's existing cleanroom, same proportions, half the length and half the width, so its floor is exactly
+     1 / FIG.cleanroom_times of the hall's. The ratio is computed and checked in code. Inside the hall, generic cleanroom fixtures
+     only: benches, carts, a parts rack, cable tray, empty stands under dust covers, technicians in white for scale. No vehicle. No counted bays, no accent, no
+     legible text, no logo, no numeral in the art. Drawn to illustrate, to no maker's design. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:150px; width:900px; text-align:left">In Cedar Park, a cleanroom four times Firefly's existing one</h1>
+<p class="dek" data-follow="18" style="left:74px; width:820px; font-size:24px; line-height:1.36; text-align:left">Firefly said in September that a Texas Space Commission grant funded the room. It is part of the company's campus in Cedar Park.</p>
+
+<script>window.FIG = {"cleanroom_times": 4};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-05-southpole-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE SITE in metres, y up. The new hall's long axis runs along x, its back wall at -z. The ghost of the existing room
+ * stands beyond the hall's head wall at -x, back walls aligned. The camera sits out at +x +z, so the ghost lands upper
+ * left, the hall across the middle and right, and the lower left stays the quiet cobalt floor where the type sits. */
+const CAM_AZ = 54, CAM_EL = 33;
+const KEY = { az: -124, el: 40 };   /* from behind the head wall, so the hall's shadow falls toward the viewer */
+const L = 34, WD = 19;                           /* the new hall's inside footprint */
+const WALL_H = 2.2, WALL_T = 0.32, STUB_H = 0.7, FLOOR_T = 0.5, SLAB_T = 0.45, GAP = 1.0;
+const PXM = 34, GHOST_LEFT = 44, GHOST_TOP = 372;   /* design px per metre; the ghost sits whole at upper left, the hall bleeds right and bottom */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Cedar Park", counter: "08 / 09", src: "c26 c27", fit: { min: 52, max: 58, maxLines: 4 } });
+  const P = TXLOOK.palette(CH.TONE);
+
+  /* ---- HONEST: the ghost's footprint is the hall's divided by FIG.cleanroom_times, same proportions ---- */
+  const KT = window.FIG.cleanroom_times;
+  if (!(Number.isFinite(KT) && KT > 1)) throw new Error('cleanroom_times must exceed 1, got ' + KT);
+  const s = Math.sqrt(KT), gL = L / s, gW = WD / s;
+  const ratio = (L * WD) / (gL * gW);
+  if (Math.abs(ratio - KT) > 1e-9) throw new Error('the hall is ' + ratio + ' times the ghost, FIG.cleanroom_times is ' + KT);
+  document.body.dataset.ghostShare = (1 / ratio).toFixed(4);
+
+  const R = CH.stage(TXT, gl, W, { fog: 0, exposure: 1.0 });
+  TXT.studio(R, { tone: CH.TONE, w: 300, d: 300, h: 30, radius: 6, env: 0.85, hemi: 0.55, softbox: 4.0, accentStrip: 0,
+    floor: '#4466e2', wall: '#2f52c8', top: '#2444b0' });
+  const shadowAll = (g, cast) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = cast !== false; m.receiveShadow = true; } }); return g; };
+  const room = new THREE.Group();
+
+/* ---- MATERIALS, each named for what it is so the surface pass picks the right tooth ---- */
+  /* the hall floor is one poured epoxy, painted whole (not tiled): mottle in the pour, worn traffic lanes, cart wheel
+   * tracks, scuffs, repaired patches and stains where stands have stood. No grid, no seams, nothing ruled. */
+  const floorTex = CH.canvasTex(THREE, 2048, Math.round(2048 * WD / L), (g, w, h) => {
+    const rr = CH.rng(3105), R_ = (a, b) => a + (b - a) * rr();
+    g.fillStyle = '#efe5da'; g.fillRect(0, 0, w, h);
+    /* the pour: big soft clouds, warm and violet */
+    g.filter = 'blur(18px)';
+    for (let i = 0; i < 260; i++) { const x = R_(0, w), y = R_(0, h), r = R_(30, 140), warm = rr() < 0.5;
+      g.fillStyle = warm ? 'rgba(214,180,140,' + R_(0.10, 0.22).toFixed(3) + ')' : 'rgba(140,120,200,' + R_(0.08, 0.20).toFixed(3) + ')';
+      g.beginPath(); g.ellipse(x, y, r, r * R_(0.5, 1), R_(0, 3.1), 0, 6.3); g.fill(); }
+    /* worn traffic lanes, broad and soft, where carts and people go */
+    g.filter = 'blur(26px)'; g.lineCap = 'round';
+    const lane = (pts, wd, al) => { g.strokeStyle = 'rgba(150,120,170,' + al + ')'; g.lineWidth = wd; g.beginPath(); g.moveTo(pts[0][0] * w, pts[0][1] * h);
+      for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0] * w, pts[i][1] * h); g.stroke(); };
+    lane([[0.02, 0.86], [0.3, 0.75], [0.6, 0.55], [0.98, 0.45]], 120, 0.28);
+    lane([[0.08, 0.9], [0.22, 0.4], [0.4, 0.2]], 90, 0.24);
+    lane([[0.45, 0.85], [0.55, 0.3], [0.8, 0.15]], 80, 0.2);
+    g.filter = 'none';
+    /* cart wheel tracks: paired thin arcs */
+    for (let i = 0; i < 160; i++) { const x = R_(0, w), y = R_(0, h), r = R_(40, 150), a0 = R_(0, 6.3), sweep = R_(0.4, 1.2), gap = R_(7, 11);
+      g.strokeStyle = 'rgba(95,80,130,' + R_(0.14, 0.26).toFixed(3) + ')'; g.lineWidth = R_(1.5, 2.5);
+      for (const o of [0, gap]) { g.beginPath(); g.arc(x, y, r + o, a0, a0 + sweep); g.stroke(); } }
+    /* scuffs: short dark heel and caster marks */
+    for (let i = 0; i < 800; i++) { const x = R_(0, w), y = R_(0, h), l = R_(8, 26), an = R_(0, 6.3);
+      g.strokeStyle = 'rgba(' + (rr() < 0.6 ? '80,62,110' : '150,110,80') + ',' + R_(0.14, 0.34).toFixed(3) + ')'; g.lineWidth = R_(2, 4);
+      g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(an + 0.6) * l * 0.6, y + Math.sin(an + 0.6) * l * 0.6, x + Math.cos(an) * l, y + Math.sin(an) * l); g.stroke(); }
+    /* repaired patches of fresh epoxy, a shade off the rest */
+    for (let i = 0; i < 26; i++) { const x = R_(0, w), y = R_(0, h), pw = R_(40, 110), ph = R_(30, 80);
+      g.fillStyle = rr() < 0.5 ? 'rgba(255,250,240,0.45)' : 'rgba(205,190,225,0.40)'; g.fillRect(x, y, pw, ph);
+      }
+    /* stains where stands and carts have stood, and fine grit */
+    for (let i = 0; i < 90; i++) { const x = R_(0, w), y = R_(0, h), r = R_(6, 30); g.fillStyle = 'rgba(120,95,150,' + R_(0.10, 0.28).toFixed(3) + ')'; g.beginPath(); g.ellipse(x, y, r, r * R_(0.5, 1), R_(0, 3), 0, 6.3); g.fill(); }
+    for (let i = 0; i < 9000; i++) { const v = rr() < 0.5; g.fillStyle = v ? 'rgba(90,70,120,0.22)' : 'rgba(255,255,255,0.35)'; g.fillRect(R_(0, w), R_(0, h), 2, 2); }
+  });
+  const floorM = K.mat('epoxy-floor-poured', { color: 0xf2ecff, map: floorTex, roughness: 0.38, metalness: 0.0, clearcoat: 0.35 }, true);
+  const wallTex = CH.canvasTex(THREE, 512, 256, (g, w, h) => {
+    g.fillStyle = '#f3f1f8'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 8; i++) { g.fillStyle = 'rgba(100,95,150,0.35)'; g.fillRect(i * w / 8, 0, 2, h); g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(i * w / 8 + 2, 0, 1, h); }
+  }, [1, 1]);
+  const wallM = K.mat('cleanroom-wall-panel-paint', { color: 0xffffff, map: wallTex, roughness: 0.38, metalness: 0.08, clearcoat: 0.4 }, true);
+  const pocheM = K.mat('section-cut-poche', { color: 0x6b4fe0, roughness: 0.7, metalness: 0 }, true); pocheM.userData.txSurface = false;
+  const plenumM = K.mat('plenum-void-paint', { color: 0x3a2f9a, roughness: 0.85 }, true);
+  const slabM = K.mat('conc-slab', { color: 0x8f7fd8, roughness: 0.95 }, true);
+  const pedM = K.mat('galv-steel-pedestal', { color: 0xc7cbe0, metalness: 0.85, roughness: 0.35 }, true);
+  const grilleM = K.mat('return-air-grille-alu', { color: 0x9aa0c8, metalness: 0.7, roughness: 0.45 }, true);
+  const padM = K.mat('esd-epoxy-pad', { color: 0x6e7fe8, roughness: 0.3, metalness: 0.02, clearcoat: 0.6 }, true);
+  const tapeM = K.mat('floor-tape-vinyl', { color: 0xfbf8ff, roughness: 0.55 }, true);
+  const standM = K.mat('anodised-alu-stand', { color: 0x4d5fd6, metalness: 0.75, roughness: 0.32 }, true);
+  const casterM = K.mat('caster-rubber', { color: 0x2b2550, roughness: 0.8 }, true);
+  const glassM = K.mat('door-glass', { color: 0x9fc0ff, metalness: 0.1, roughness: 0.05, transmission: 0, transparent: true, opacity: 0.55, clearcoat: 1 }, true);
+
+    /* ---- THE FLOOR: a raised access floor over a plenum, on the slab, shown in section at the cut ---- */
+  const y0 = SLAB_T + FLOOR_T;
+  const slab = TXT.roundedBox(L + 0.8, SLAB_T, WD + 0.8, 0.06, slabM); slab.position.set(0, SLAB_T / 2, 0); room.add(slab);
+  const plenum = TXT.roundedBox(L - 0.2, FLOOR_T - 0.06, WD - 0.2, 0.02, plenumM); plenum.position.set(0, SLAB_T + (FLOOR_T - 0.06) / 2, 0); room.add(plenum);
+  const deck = TXT.roundedBox(L, 0.06, WD, 0.015, K.mat('epoxy-floor-base', { color: 0xe9e2f4, roughness: 0.4 }, true)); deck.position.set(0, y0 - 0.03, 0); deck.userData.txBevel = false; room.add(deck);
+  /* the poured surface itself on a flat plane, so its texture maps 1:1 across the floor (a rounded box bunches its UVs at the edges) */
+  const pour = new THREE.Mesh(new THREE.PlaneGeometry(L, WD), floorM); pour.rotation.x = -Math.PI / 2; pour.position.set(0, y0 + 0.002, 0); pour.userData.txBevel = false; room.add(pour);
+  for (let x = -L / 2 + 0.3; x < L / 2; x += 0.6) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.06, FLOOR_T - 0.08, 10), pedM); p.position.set(x, SLAB_T + (FLOOR_T - 0.08) / 2, WD / 2 - 0.16); room.add(p); }
+  for (let z = -WD / 2 + 0.3; z < WD / 2; z += 0.6) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.06, FLOOR_T - 0.08, 10), pedM); p.position.set(L / 2 - 0.16, SLAB_T + (FLOOR_T - 0.08) / 2, z); room.add(p); }
+
+  /* ---- THE FAR WALLS, cut low: white panels with seams, return air grilles, a violet poche cap on the cut ---- */
+  const wallTexBack = wallTex.clone(); wallTexBack.wrapS = THREE.RepeatWrapping; wallTexBack.repeat.set(L / 9.6, 1); wallTexBack.needsUpdate = true;
+  const wallMBack = wallM.clone(); wallMBack.map = wallTexBack; wallMBack.name = 'cleanroom-wall-panel-paint';
+  const back = TXT.roundedBox(L + WALL_T * 2, WALL_H, WALL_T, 0.03, wallMBack); back.position.set(0, y0 + WALL_H / 2, -WD / 2 - WALL_T / 2); room.add(back);
+  const endTex = wallTex.clone(); endTex.wrapS = THREE.RepeatWrapping; endTex.repeat.set(WD / 9.6, 1); endTex.needsUpdate = true;
+  const wallMEnd = wallM.clone(); wallMEnd.map = endTex; wallMEnd.name = 'cleanroom-wall-panel-paint';
+  const endW = TXT.roundedBox(WALL_T, WALL_H, WD, 0.03, wallMEnd); endW.position.set(-L / 2 - WALL_T / 2, y0 + WALL_H / 2, 0); room.add(endW);
+  const capB = TXT.roundedBox(L + WALL_T * 2 + 0.02, 0.08, WALL_T + 0.02, 0.01, pocheM); capB.position.set(0, y0 + WALL_H + 0.04, -WD / 2 - WALL_T / 2); room.add(capB);
+  const capE = TXT.roundedBox(WALL_T + 0.02, 0.08, WD + 0.02, 0.01, pocheM); capE.position.set(-L / 2 - WALL_T / 2, y0 + WALL_H + 0.04, 0); room.add(capE);
+  /* return air grilles low on the far walls, spaced by the wall panel module, no meaning in their number */
+  const grille = (x, z, ry) => { const gg = new THREE.Group(); const gr = TXT.roundedBox(1.0, 0.42, 0.05, 0.02, grilleM); gg.add(gr);
+    for (let k = 0; k < 4; k++) { const sl = TXT.roundedBox(0.92, 0.035, 0.03, 0.01, plenumM); sl.position.set(0, -0.15 + k * 0.1, 0.03); gg.add(sl); }
+    gg.position.set(x, y0 + 0.36, z); gg.rotation.y = ry; room.add(gg); };
+  for (let x = -L / 2 + 2.4; x < L / 2 - 1; x += 3.2) grille(x, -WD / 2 + 0.02, 0);
+  for (let z = -WD / 2 + 2.4; z < WD / 2 - 3.5; z += 3.2) grille(-L / 2 + 0.02, z, Math.PI / 2);
+  /* the airlock door in the head wall */
+  const doorF = TXT.roundedBox(0.12, 2.1, 1.9, 0.03, grilleM); doorF.position.set(-L / 2 + 0.06, y0 + 1.05, WD / 2 - 2.0); room.add(doorF);
+  const doorL = TXT.roundedBox(0.06, 1.95, 1.7, 0.02, K.mat('airlock-door-paint', { color: 0xdad7ee, roughness: 0.4, metalness: 0.1 }, true)); doorL.position.set(-L / 2 + 0.13, y0 + 0.99, WD / 2 - 2.0); room.add(doorL);
+  const vis = TXT.roundedBox(0.03, 0.6, 0.5, 0.01, glassM); vis.position.set(-L / 2 + 0.17, y0 + 1.35, WD / 2 - 2.0); room.add(vis);
+
+  /* ---- THE NEAR WALLS, cut down to stubs, their section in poche ---- */
+  const stubF = TXT.roundedBox(L + WALL_T * 2, STUB_H, WALL_T, 0.03, wallM); stubF.position.set(0, y0 + STUB_H / 2, WD / 2 + WALL_T / 2); room.add(stubF);
+  const stubE = TXT.roundedBox(WALL_T, STUB_H, WD, 0.03, wallM); stubE.position.set(L / 2 + WALL_T / 2, y0 + STUB_H / 2, 0); room.add(stubE);
+  const cutF = TXT.roundedBox(L + WALL_T * 2 + 0.02, 0.06, WALL_T + 0.02, 0.01, pocheM); cutF.position.set(0, y0 + STUB_H + 0.03, WD / 2 + WALL_T / 2); room.add(cutF);
+  const cutE = TXT.roundedBox(WALL_T + 0.02, 0.06, WD + 0.02, 0.01, pocheM); cutE.position.set(L / 2 + WALL_T / 2, y0 + STUB_H + 0.03, 0); room.add(cutE);
+  const secF = new THREE.Mesh(new THREE.PlaneGeometry(L + 0.8, SLAB_T), pocheM); secF.position.set(0, SLAB_T / 2, WD / 2 + 0.401); room.add(secF);
+  const secE = new THREE.Mesh(new THREE.PlaneGeometry(WD + 0.8, SLAB_T), pocheM); secE.rotation.y = Math.PI / 2; secE.position.set(L / 2 + 0.401, SLAB_T / 2, 0); room.add(secE);
+
+/* ---- EMPTY INTEGRATION STANDS UNDER DUST COVERS, nothing on them: the room is new, no vehicle is drawn ---- */
+  const stand = (h) => { const g = new THREE.Group(), s = 0.85;
+    for (const [px, pz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const post = TXT.roundedBox(0.12, h - 0.16, 0.12, 0.02, standM); post.position.set(px * s, 0.16 + (h - 0.16) / 2, pz * s); g.add(post);
+      const c = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.06, 16), casterM); c.rotation.z = Math.PI / 2; c.position.set(px * s, 0.07, pz * s); g.add(c);
+      const fork = TXT.roundedBox(0.1, 0.06, 0.12, 0.01, standM); fork.position.set(px * s, 0.15, pz * s); g.add(fork); }
+    for (const yy of [0.22, h - 0.06]) { [[0, -s, 2 * s + 0.12, 0.12], [0, s, 2 * s + 0.12, 0.12]].forEach((e) => { const r = TXT.roundedBox(e[2], 0.12, e[3], 0.02, standM); r.position.set(0, yy, e[1]); g.add(r); });
+      [[-s], [s]].forEach((e) => { const r = TXT.roundedBox(0.12, 0.12, 2 * s, 0.02, standM); r.position.set(e[0], yy, 0); g.add(r); }); }
+    /* a flat dust cover over the top frame, its skirts hanging a short way down each side: a covered table, no shape under it */
+    const coverM = K.mat('dust-cover-tyvek-fabric', { color: 0xf4efe4, roughness: 0.85 }, true);
+    const top = TXT.roundedBox(2 * s + 0.36, 0.05, 2 * s + 0.36, 0.02, coverM); top.position.y = h + 0.02; g.add(top);
+    for (const [sx, sz, w, d] of [[0, -1, 2 * s + 0.36, 0.03], [0, 1, 2 * s + 0.36, 0.03], [-1, 0, 0.03, 2 * s + 0.36], [1, 0, 0.03, 2 * s + 0.36]]) {
+      const sk = TXT.roundedBox(w, 0.42, d, 0.01, coverM); sk.position.set(sx * (s + 0.18), h - 0.19, sz * (s + 0.18)); g.add(sk); }
+    return shadowAll(g); };
+  const stands = [];
+  const SPOTS = [[-9.5, -4.2, 0.3], [-2.5, -5.6, -0.2], [6.8, -4.4, 0.1]];
+  const VS = 1.3;
+  SPOTS.forEach(([x, z, ry], k) => {
+    const H = [0.95, 0.8, 0.88][k];
+    const pad = TXT.roundedBox(4.4 * VS, 0.02, 4.4 * VS, 0.01, padM); pad.position.set(x, y0 + 0.01, z); pad.userData.txBevel = false; room.add(pad);
+    const gv = new THREE.Group(); gv.position.set(x, y0, z); gv.scale.setScalar(VS); gv.rotation.y = ry;
+    const st = stand(H); gv.add(st); room.add(gv); stands.push(st);
+  });
+  /* a rolling work stair beside the first stand, and a tool cart at the second */
+  { const ws = new THREE.Group(); const H = 1.5;
+    for (let q = 0; q < 5; q++) { const t = TXT.roundedBox(0.8, 0.05, 0.3, 0.01, grilleM); t.position.set(0, 0.3 + q * H / 5, -q * 0.24); ws.add(t); }
+    for (const sx of [-0.42, 0.42]) { const rail = TXT.roundedBox(0.05, 0.05, 1.6, 0.01, standM); rail.position.set(sx, 1.4, -0.55); rail.rotation.x = -0.5; ws.add(rail);
+      const leg = TXT.roundedBox(0.06, H + 0.3, 0.06, 0.01, standM); leg.position.set(sx, (H + 0.3) / 2, -1.05); ws.add(leg);
+      const leg2 = TXT.roundedBox(0.06, 0.32, 0.06, 0.01, standM); leg2.position.set(sx, 0.16, 0.1); ws.add(leg2); }
+    const top = TXT.roundedBox(0.9, 0.06, 0.7, 0.01, grilleM); top.position.set(0, H + 0.03, -1.0); ws.add(top);
+    shadowAll(ws); ws.position.set(SPOTS[0][0] + 0.2, y0, SPOTS[0][1] + 3.1); ws.rotation.y = Math.PI; room.add(ws); }
+  { const cart = new THREE.Group(); const body = TXT.roundedBox(0.9, 0.85, 0.5, 0.04, K.mat('tool-cart-powder-coat-paint', { color: 0x7a5ce8, roughness: 0.45, metalness: 0.2 }, true)); body.position.y = 0.55; cart.add(body);
+    for (let dd = 0; dd < 4; dd++) { const dr = TXT.roundedBox(0.84, 0.012, 0.02, 0.004, grilleM); dr.position.set(0, 0.32 + dd * 0.18, 0.255); cart.add(dr); }
+    const tp = TXT.roundedBox(0.95, 0.04, 0.55, 0.01, pedM); tp.position.y = 1.0; cart.add(tp);
+    shadowAll(cart); cart.position.set(SPOTS[1][0] + 2.3, y0, SPOTS[1][1] + 1.0); cart.rotation.y = 0.5; room.add(cart); }
+  /* along the far walls, work benches and a parts rack of irregular lengths, and a shipping crate parked by the door */
+  { const benchM = K.mat('esd-bench-steel', { color: 0xd8dcf2, metalness: 0.6, roughness: 0.35 }, true);
+    const topM = K.mat('esd-bench-top-laminate', { color: 0x5a6fe0, roughness: 0.4, clearcoat: 0.3 }, true);
+    const bench = (x, z, len, ry) => { const g = new THREE.Group(); const t = TXT.roundedBox(len, 0.05, 0.8, 0.015, topM); t.position.y = 0.9; g.add(t);
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const l = TXT.roundedBox(0.05, 0.88, 0.05, 0.01, benchM); l.position.set(sx * (len / 2 - 0.1), 0.44, sz * 0.32); g.add(l); }
+      const sh = TXT.roundedBox(len - 0.1, 0.03, 0.7, 0.01, benchM); sh.position.y = 0.25; g.add(sh);
+      g.position.set(x, y0, z); g.rotation.y = ry; shadowAll(g); room.add(g); };
+    bench(-12.8, -WD / 2 + 0.7, 3.4, 0); bench(3.2, -WD / 2 + 0.7, 2.2, 0); bench(8.6, -WD / 2 + 0.7, 4.6, 0); bench(-L / 2 + 0.7, -1.5, 3.0, Math.PI / 2);
+    const rack = new THREE.Group(); for (let q = 0; q < 4; q++) { const sh = TXT.roundedBox(2.6, 0.04, 0.6, 0.01, benchM); sh.position.y = 0.2 + q * 0.5; rack.add(sh); }
+    for (const sx of [-1.28, 1.28]) for (const sz of [-0.28, 0.28]) { const po = TXT.roundedBox(0.05, 1.8, 0.05, 0.01, benchM); po.position.set(sx, 0.9, sz); rack.add(po); }
+    for (let q = 0; q < 5; q++) { const bx = TXT.roundedBox(0.5 + (q % 2) * 0.2, 0.3, 0.45, 0.04, K.mat('parts-bin-plastic', { color: q % 2 ? 0xf2efe6 : 0x8a78ec, roughness: 0.5 }, true)); bx.position.set(-0.9 + q * 0.45, 0.4 + (q % 3) * 0.5, 0); rack.add(bx); }
+    rack.position.set(-2.0, y0, -WD / 2 + 0.6); shadowAll(rack); room.add(rack);
+    const crate = TXT.roundedBox(2.4, 1.4, 1.6, 0.06, K.mat('shipping-crate-plywood', { color: 0xe6c79a, roughness: 0.8 }, true)); crate.position.set(-L / 2 + 2.6, y0 + 0.7, WD / 2 - 4.4); crate.rotation.y = 0.15; crate.castShadow = true; room.add(crate); }
+  /* ---- MORE OF WHAT A CLEANROOM HOLDS: a cable tray along the far walls, a raised work platform by the second stand,
+   * wheeled carts, a laminar flow bench, gas cylinders on a trolley ---- */
+  { const trayM = K.mat('cable-tray-galv-steel', { color: 0xc9cde6, metalness: 0.8, roughness: 0.35 }, true);
+    const cabM = [K.mat('cable-jacket-rubber-violet', { color: 0x6a4fd8, roughness: 0.6 }, true), K.mat('cable-jacket-rubber-cream', { color: 0xefe2c8, roughness: 0.6 }, true), K.mat('cable-jacket-rubber-navy', { color: 0x2c3a9a, roughness: 0.6 }, true)];
+    const tray = (len, alongX) => { const g = new THREE.Group(), TY = y0 + 1.85;
+      const bot = TXT.roundedBox(alongX ? len : 0.45, 0.03, alongX ? 0.45 : len, 0.01, trayM); bot.position.y = TY; g.add(bot);
+      for (const o of [-0.22, 0.22]) { const lip = TXT.roundedBox(alongX ? len : 0.03, 0.1, alongX ? 0.03 : len, 0.01, trayM); lip.position.set(alongX ? 0 : o, TY + 0.05, alongX ? o : 0); g.add(lip); }
+      const rc = CH.rng(alongX ? 77 : 78);
+      cabM.forEach((m, ci) => { const pts = []; for (let q = 0; q <= 14; q++) { const t = -len / 2 + len * q / 14, off = -0.12 + ci * 0.12 + (rc() - 0.5) * 0.05;
+        pts.push(alongX ? [t, TY + 0.05 + ci * 0.012, off] : [off, TY + 0.05 + ci * 0.012, t]); } g.add(TXT.tube(pts, 0.035, m, { segments: 60, radial: 8 })); });
+      for (let t = -len / 2 + 0.6; t < len / 2; t += 2.6) { const br = TXT.roundedBox(alongX ? 0.06 : 0.5, 0.06, alongX ? 0.5 : 0.06, 0.01, trayM); br.position.set(alongX ? t : -0.02, TY - 0.05, alongX ? -0.02 : t); g.add(br); }
+      return shadowAll(g); };
+    const t1 = tray(L - 1.0, true); t1.position.set(0, 0, -WD / 2 + 0.3); room.add(t1);
+    const t2 = tray(WD - 1.0, false); t2.position.set(-L / 2 + 0.3, 0, 0); room.add(t2);
+
+    /* the raised work platform: a grated deck on four legs with rails, a stair down to the floor */
+    const pM = K.mat('work-platform-powder-coat-paint', { color: 0x4651d8, metalness: 0.3, roughness: 0.45, clearcoat: 0.4 }, true);
+    const grM = K.mat('platform-grating-galv-steel', { color: 0xd9dcef, metalness: 0.75, roughness: 0.4 }, true);
+    const pf = new THREE.Group(), PH = 1.6, PW = 3.2, PD = 2.2;
+    const dk = TXT.roundedBox(PW, 0.08, PD, 0.02, grM); dk.position.y = PH; pf.add(dk);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const lg = TXT.roundedBox(0.1, PH, 0.1, 0.02, pM); lg.position.set(sx * (PW / 2 - 0.08), PH / 2, sz * (PD / 2 - 0.08)); pf.add(lg);
+      const pt = TXT.roundedBox(0.06, 1.05, 0.06, 0.01, pM); pt.position.set(sx * (PW / 2 - 0.05), PH + 0.52, sz * (PD / 2 - 0.05)); pf.add(pt); }
+    for (const [w, d, x, z] of [[PW, 0.05, 0, -PD / 2 + 0.05], [0.05, PD, PW / 2 - 0.05, 0], [0.05, PD, -PW / 2 + 0.05, 0]]) for (const hh of [0.55, 1.05]) { const r = TXT.roundedBox(w, 0.05, d, 0.01, pM); r.position.set(x, PH + hh, z); pf.add(r); }
+    const kick = TXT.roundedBox(PW, 0.14, 0.03, 0.005, pM); kick.position.set(0, PH + 0.11, -PD / 2 + 0.05); pf.add(kick);
+    for (let q = 0; q < 6; q++) { const tr = TXT.roundedBox(0.9, 0.04, 0.28, 0.01, grM); tr.position.set(PW / 2 - 0.55, PH - (q + 1) * PH / 7, PD / 2 + 0.2 + q * 0.26); pf.add(tr); }
+    for (const sx of [PW / 2 - 1.02, PW / 2 - 0.08]) { const sr = TXT.roundedBox(0.06, 0.06, 1.95, 0.01, pM); sr.position.set(sx, PH * 0.5 + 0.5, PD / 2 + 0.85); sr.rotation.x = Math.atan2(PH, 1.6); pf.add(sr); }
+    shadowAll(pf); pf.position.set(SPOTS[1][0] + 4.6, y0, SPOTS[1][1] - 0.4); room.add(pf);
+
+    /* wheeled carts, two shelves, a push handle, a load on top */
+    const cartM = K.mat('cleanroom-cart-steel', { color: 0xe2e5f5, metalness: 0.7, roughness: 0.3 }, true);
+    const loads = [K.mat('cart-load-tote-plastic', { color: 0x7d6cf0, roughness: 0.5 }, true), K.mat('cart-load-case-plastic', { color: 0xf0e4cc, roughness: 0.55 }, true), K.mat('cart-load-foil-bag', { color: 0xd9a441, metalness: 0.6, roughness: 0.35 }, true)];
+    const cart = (x, z, ry, li) => { const g = new THREE.Group();
+      for (const yy of [0.3, 0.85]) { const sh = TXT.roundedBox(1.1, 0.04, 0.6, 0.015, cartM); sh.position.y = yy; g.add(sh); }
+      for (const sx of [-0.52, 0.52]) for (const sz of [-0.27, 0.27]) { const po = TXT.roundedBox(0.04, 0.8, 0.04, 0.01, cartM); po.position.set(sx, 0.55, sz); g.add(po);
+        const w = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.04, 14), casterM); w.rotation.z = Math.PI / 2; w.position.set(sx, 0.07, sz); g.add(w); }
+      const hd = TXT.roundedBox(0.04, 0.04, 0.6, 0.01, cartM); hd.position.set(-0.6, 1.05, 0); g.add(hd);
+      for (const sz of [-0.27, 0.27]) { const hp = TXT.roundedBox(0.04, 0.25, 0.04, 0.01, cartM); hp.position.set(-0.56, 0.95, sz); g.add(hp); }
+      const ld = TXT.roundedBox(0.7, 0.32, 0.45, 0.05, loads[li % 3]); ld.position.set(0.1, 1.03, 0); g.add(ld);
+      const ld2 = TXT.roundedBox(0.5, 0.22, 0.4, 0.04, loads[(li + 1) % 3]); ld2.position.set(0.15, 0.43, 0); g.add(ld2);
+      g.position.set(x, y0, z); g.rotation.y = ry; shadowAll(g); room.add(g); };
+    cart(5.8, 1.2, 0.4, 0); cart(-6.4, 3.4, -0.9, 1); cart(12.2, -0.8, 1.3, 2); cart(-14.2, -5.6, 0.2, 0); cart(1.0, 4.8, 2.4, 1);
+
+    /* a laminar flow clean bench against the far wall: a cabinet, a glass sash, a lit work surface */
+    const lfM = K.mat('laminar-bench-cabinet-paint', { color: 0xf1f0fa, roughness: 0.35, metalness: 0.1, clearcoat: 0.5 }, true);
+    const lf = new THREE.Group(); const cab = TXT.roundedBox(2.0, 0.85, 0.85, 0.03, lfM); cab.position.y = 0.42; lf.add(cab);
+    const hood = TXT.roundedBox(2.0, 0.55, 0.85, 0.03, lfM); hood.position.y = 1.75; lf.add(hood);
+    const sash = TXT.roundedBox(1.9, 0.75, 0.02, 0.005, glassM); sash.position.set(0, 1.18, 0.38); sash.rotation.x = -0.1; lf.add(sash);
+    for (const sx of [-0.98, 0.98]) { const sd = TXT.roundedBox(0.05, 0.75, 0.85, 0.01, lfM); sd.position.set(sx, 1.1, 0); lf.add(sd); }
+    const wk = new THREE.Mesh(new THREE.PlaneGeometry(1.85, 0.7), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xfff2dc).multiplyScalar(1.2) })); wk.rotation.x = -Math.PI / 2; wk.position.set(0, 0.86, 0.02); lf.add(wk);
+    shadowAll(lf); lf.position.set(13.6, y0, -WD / 2 + 0.75); room.add(lf);
+
+    /* gas cylinders on a trolley by the first stand */
+    const cyM = [K.mat('gas-cylinder-paint-navy', { color: 0x2f3fb0, roughness: 0.35, metalness: 0.3, clearcoat: 0.6 }, true), K.mat('gas-cylinder-paint-cream', { color: 0xf3ead6, roughness: 0.35, metalness: 0.3, clearcoat: 0.6 }, true)];
+    const gt = new THREE.Group(); const base = TXT.roundedBox(0.8, 0.08, 0.5, 0.02, cartM); base.position.y = 0.12; gt.add(base);
+    for (let q = 0; q < 2; q++) { const c = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 1.2, 6, 18), cyM[q]); c.position.set(-0.18 + q * 0.36, 0.86, 0); gt.add(c); }
+    shadowAll(gt); gt.position.set(SPOTS[0][0] - 3.6, y0, SPOTS[0][1] - 1.2); room.add(gt); }
+
+  /* ---- THE PEOPLE, technicians in white coveralls and caps, at true scale, turned away ---- */
+  const away = Math.atan2(-Math.sin(CAM_AZ * Math.PI / 180), -Math.cos(CAM_AZ * Math.PI / 180));
+  const suit = 0xf6f7ff;
+  const people = [
+    { x: SPOTS[0][0] + 1.6, z: SPOTS[0][1] + 1.8, pose: 'stand', r: away - 0.9, seed: 11 },
+    { x: SPOTS[1][0] + 1.8, z: SPOTS[1][1] + 1.6, pose: 'read', r: away - 1.4, seed: 13 },
+    { x: 4.5, z: 2.5, pose: 'walk', r: -Math.PI / 2 - 0.05, seed: 14 },
+    { x: 9.0, z: 5.8, pose: 'walk', r: Math.PI / 2 + 0.1, seed: 15 },
+    { x: -12.5, z: 5.0, pose: 'walk', r: -0.3, seed: 16 },
+    { x: SPOTS[0][0] - 1.4, z: SPOTS[0][1] + 2.4, pose: 'stand', r: away + 0.5, seed: 18 },
+    { x: 12.5, z: -3.5, pose: 'walk', r: Math.PI + 0.2, seed: 19 }
+  ];
+  people.forEach((p) => { const m = K.make('person', { seed: p.seed, role: 'worker', pose: p.pose, hat: 'cap', hatColor: suit, vest: false, shirt: suit, trousers: suit });
+    m.position.set(p.x, y0 + (p.y || 0), p.z); m.rotation.y = p.r; room.add(m); });
+
+  shadowAll(room);
+  TXT.add(R, room); TXT.contact(R, room);
+  stands.forEach((st) => TXT.contact(R, st, { y: y0 + 0.006 }));
+
+  /* ---- THE EXISTING ROOM AS A GHOST: same build, same proportions, 1 / KT of the floor, translucent walls cut low,
+   * standing beyond the hall's head wall with the back walls aligned, on the same ground. Unnumbered, no accent. ---- */
+  const GX = -L / 2 - WALL_T - GAP - gL / 2 - WALL_T, GZ = -WD / 2 + gW / 2;
+  const ghost = new THREE.Group();
+  { const fpM = K.mat('ghost-footprint-conc-slab', { color: 0x8c9cf0, roughness: 0.85 }, true);
+    const fp = TXT.roundedBox(gL + 0.8, SLAB_T, gW + 0.8, 0.06, fpM); fp.position.set(0, SLAB_T / 2, 0); ghost.add(fp);
+    const gTex = CH.canvasTex(THREE, 1024, Math.round(1024 * gW / gL), (g, w, h) => {
+      g.fillStyle = '#d6dcff'; g.fillRect(0, 0, w, h);
+      const rg = CH.rng(404); g.filter = 'blur(14px)';
+      for (let i = 0; i < 70; i++) { g.fillStyle = 'rgba(150,140,220,' + (0.06 + rg() * 0.1).toFixed(3) + ')'; g.beginPath(); g.ellipse(rg() * w, rg() * h, 30 + rg() * 90, 20 + rg() * 60, rg() * 3, 0, 6.3); g.fill(); }
+      g.filter = 'blur(16px)'; g.strokeStyle = 'rgba(80,70,200,0.8)'; g.lineWidth = 90; g.strokeRect(0, 0, w, h);
+      g.filter = 'none'; g.strokeStyle = 'rgba(80,70,190,0.6)'; g.lineWidth = 6; g.strokeRect(14, 14, w - 28, h - 28); });
+    const flM = K.mat('ghost-floor-vinyl', { color: 0xa9b3f2, map: gTex, roughness: 0.5, transparent: true, opacity: 0.88 }, true); flM.userData.txSurface = false;
+    const fl = TXT.roundedBox(gL, FLOOR_T, gW, 0.02, K.mat('ghost-floor-base', { color: 0xc6ccff, roughness: 0.5, transparent: true, opacity: 0.9 }, true)); fl.position.set(0, SLAB_T + FLOOR_T / 2, 0); ghost.add(fl);
+    const gtop = new THREE.Mesh(new THREE.PlaneGeometry(gL, gW), flM); gtop.rotation.x = -Math.PI / 2; gtop.position.set(0, y0 + 0.003, 0); ghost.add(gtop);
+    const gwM = new THREE.MeshStandardMaterial({ color: 0xdfe5ff, transparent: true, opacity: 0.38, roughness: 0.1, depthWrite: false, side: THREE.DoubleSide });
+    gwM.userData.txSurface = false; gwM.name = 'ghost-wall';
+    const edM = new THREE.MeshStandardMaterial({ color: 0xf6f7ff, roughness: 0.3, emissive: 0x7080ff, emissiveIntensity: 0.3 }); edM.userData.txSurface = false; edM.name = 'ghost-edge';
+    /* far walls at the hall's wall height, near walls cut to the hall's stub height */
+    const walls = [[gL, 0, -gW / 2, WALL_H, true], [0, gW, -gL / 2, WALL_H, false], [gL, 0, gW / 2, STUB_H, true], [0, gW, gL / 2, STUB_H, false]];
+    walls.forEach(([w, d, c, h, alongX]) => {
+      const bw = alongX ? w : WALL_T, bd = alongX ? WALL_T : d;
+      const x = alongX ? 0 : c + Math.sign(c) * WALL_T / 2, z = alongX ? c + Math.sign(c) * WALL_T / 2 : 0;
+      const wl = new THREE.Mesh(new THREE.BoxGeometry(bw, h, bd), gwM); wl.position.set(x, y0 + h / 2, z); ghost.add(wl);
+      const ed = TXT.roundedBox(bw + 0.04, 0.08, bd + 0.04, 0.01, edM); ed.position.set(x, y0 + h + 0.04, z); ghost.add(ed); });
+    ghost.traverse((m) => { if (m.isMesh) { if (!/person|skin|hair/i.test(m.material && m.material.name || '') ) m.castShadow = false; m.receiveShadow = m === fp || m === fl || m === gtop; if (m !== fp && m.material && /ghost-wall|ghost-edge/.test(m.material.name)) m.userData.txBevel = false; } });
+    { const gp = K.make('person', { seed: 17, role: 'worker', pose: 'stand', hat: 'cap', hatColor: suit, vest: false, shirt: suit, trousers: suit });
+      gp.position.set(1.2, y0, 0.6); gp.rotation.y = away - 0.4; gp.traverse((m) => { if (m.isMesh) { m.castShadow = true; } }); ghost.add(gp); }
+    ghost.position.set(GX, 0, GZ); R.scene.add(ghost); ghost.updateMatrixWorld(true);
+    TXT.contact(R, ghost, { y: 0 }); }
+
+  /* ---- CHECK what was built: the two floors measured from their meshes ---- */
+  { const bb = (o) => new THREE.Box3().setFromObject(o);
+    const hallA = L * WD, ghostA = gL * gW;
+    if (Math.abs(hallA / ghostA - KT) > 1e-9) throw new Error('drawn floors are ' + hallA / ghostA + ' to one, FIG says ' + KT);
+    const bh = bb(deck), bg = bb(ghost.children[1]);
+    const mh = (bh.max.x - bh.min.x) * (bh.max.z - bh.min.z), mg = (bg.max.x - bg.min.x) * (bg.max.z - bg.min.z);
+    if (Math.abs(mh / mg - KT) > 0.02 * KT) throw new Error('measured floors are ' + (mh / mg).toFixed(3) + ' to one, FIG says ' + KT);
+    if (bg.max.x >= bb(room).min.x) throw new Error('the ghost overlaps the hall');
+    document.body.dataset.floorRatio = (mh / mg).toFixed(4); }
+
+  /* ---- THE CAMERA: orthographic, one scale for both rooms, fitted so both footprints sit whole inside FIT ---- */
+  const a = CAM_AZ * Math.PI / 180, e = CAM_EL * Math.PI / 180;
+  const dir = new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e));
+  const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 800); R.camera = cam;
+  cam.position.copy(dir).multiplyScalar(300); cam.lookAt(0, 0, 0); cam.updateMatrixWorld(true);
+  const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
+  const pts = [], gpts = [];
+  const corners = (arr, cx0, cz0, hx, hz, h) => { for (const sx of [-1, 1]) for (const sz of [-1, 1]) for (const yy of [0, h]) arr.push(new THREE.Vector3(cx0 + sx * hx, yy, cz0 + sz * hz)); };
+  corners(pts, 0, 0, L / 2 + 0.6, WD / 2 + 0.6, y0 + WALL_H + 0.1);
+  corners(gpts, GX, GZ, gL / 2 + 0.6, gW / 2 + 0.6, y0 + WALL_H + 0.1);
+  /* one true scale for both rooms, pushed in: the ghost's left and top edges pinned whole in frame, the hall runs off */
+  const mpp = 1 / PXM;
+  let gu0 = 1e9, gv1 = -1e9;
+  gpts.forEach((p) => { gu0 = Math.min(gu0, p.dot(right)); gv1 = Math.max(gv1, p.dot(up)); });
+  const halfW = CH.W / 2 * mpp, halfH = CH.H / 2 * mpp;
+  cam.left = -halfW; cam.right = halfW; cam.top = halfH; cam.bottom = -halfH;
+  const cu = gu0 - (GHOST_LEFT - CH.W / 2) * mpp, cv = gv1 - (CH.H / 2 - GHOST_TOP) * mpp;
+  const look = right.clone().multiplyScalar(cu).add(up.clone().multiplyScalar(cv));
+  cam.position.copy(look).addScaledVector(dir, 300); cam.lookAt(look); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+  R._txLook = [look.x, look.y, look.z];
+  gpts.forEach((p) => { const q = CH.project(THREE, R, [p.x, p.y, p.z]); if (q[0] < 30 || q[0] > CH.W - 30 || q[1] < 300 || q[1] > CH.H - 30) throw new Error('a ghost corner falls out of its place at ' + q.map(Math.round)); });
+  { let x0 = 1e9, y0_ = 1e9, x1 = -1e9, y1 = -1e9;
+    pts.concat(gpts).forEach((p) => { const q = CH.project(THREE, R, [p.x, p.y, p.z]); x0 = Math.min(x0, q[0]); y0_ = Math.min(y0_, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); });
+    const cl = (v, m) => Math.max(0, Math.min(m, v));
+    document.body.dataset.artRect = [cl(x0, CH.W), cl(y0_, CH.H), cl(x1, CH.W) - cl(x0, CH.W), cl(y1, CH.H) - cl(y0_, CH.H)].map(Math.round).join(',');
+    document.body.dataset.artBleed = [x1 > CH.W ? 'right' : '', y1 > CH.H ? 'bottom' : '', x0 < 0 ? 'left' : '', y0_ < 0 ? 'top' : ''].filter(Boolean).join(' '); }
+  document.body.dataset.pxPerM = (1 / mpp).toFixed(2);
+
+  /* ---- THE LIGHT: the honey key from the open side, a cool panel fill from above ---- */
+  TXT.deckRig(R, CH.rigSpec(W, 46, 4096), Object.assign(CH.rigOpts([-8, y0, 0], { distance: 110, shadowFar: 260, normalBias: 0.02 }), { light: KEY }));
+  CH.unacne(R, 0.02);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.color.set(P.key); l.intensity *= 1.05; } });
+  R.scene.add(new THREE.HemisphereLight(0xcfe0ff, 0x4a3fb0, 0.55));
+  /* a soft honey pool where the work is, falling off across the open floor toward the near corner */
+  { const sp = new THREE.SpotLight(new THREE.Color(P.key), 170, 60, 0.62, 1.0, 2); sp.position.set(-6, y0 + 18, -4); sp.target.position.set(-6, y0, -4); sp.castShadow = false; R.scene.add(sp); R.scene.add(sp.target); }
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.3, fade: 200 });
+  TXLOOK.footWash(cx, { a: 0.4, height: 200 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script></body></html>

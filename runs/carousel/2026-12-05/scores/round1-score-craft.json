@@ -1,0 +1,35 @@
+{
+  "judge": "craft",
+  "run": "2026-12-05",
+  "carousel_no": 95,
+  "criteria": [
+    {"name": "artwork_craft", "weight": 0.22, "score": 6.5, "why": "Bespoke reading. All nine frames are separately commissioned and differ in world, camera and medium, with type composed into the art. 6, 5 and 2 come close to the LOOK V2 showstopper. Three frames lean on defaults. (1) Cover lander is a primitive: noisy orange triangle foil, flat dark disc pads, cast shadow disagreeing with the rocks, honey regolith reads as Mars. (4) The day fan is pale cream decals brighter than the ground while the lander's real dark shadow falls up and left, spokes tangle, 14 can't be counted at 432 px. (9) Thin partition edges at about x 255 and x 970 run through headline and dek, the footpad reads as a dish on a stand and the tags as shop tags. Also 3's lander is a speck with a dead lower third, and 7's background is a cobalt blur rather than a cleanroom."},
+    {"name": "deck_coherence", "weight": 0.12, "score": 7.5, "why": "Spine holds on every frame, lemon only for ground judged safe (1, 2, 7), story runs in order and the palette arc reads as intended. The lander is a different model on 1, 4, 6 and 8, so the recurring object does not recur."},
+    {"name": "claim_integrity", "weight": 0.20, "score": 8.0, "why": "Every numeral traces through figures.json and every source is Firefly's own primary release, with attribution throughout. Two leans: slide 1's footer cites c14 and c3, which slide 1 doesn't state, and slide 8 joins c26/c27's new cleanroom to c8's newly expanded cleanroom through 'it' and draws 12 bays inside the four times room without a source saying they are the same room."},
+    {"name": "story_and_stakes", "weight": 0.16, "score": 6.5, "why": "What, who and when are clear and the AI thread is carried by 2, 7 and the closing question. The Texas stake is one frame (8), without c28's grant amount or anything a Texan can do."},
+    {"name": "sequence_and_momentum", "weight": 0.10, "score": 7.0, "why": "Cover earns the swipe, 2 pays at once, 7 is the declared turn. 4 and 6 are mission trivia; either could be cut."},
+    {"name": "voice", "weight": 0.10, "score": 6.5, "why": "Clean and within house rules but close to a release. 'That is Firefly's landing release, which says...' (3) and 'That is Firefly's count of surface operations' (4) are stilted. Little Texas voice beyond 'In Cedar Park'."},
+    {"name": "variety", "weight": 0.10, "score": 7.5, "why": "Lunar subject on a wonder tone with nine render approaches, visibly new against the run of grid and policy decks. Artwork ledger not audited line by line."}
+  ],
+  "weighted_score": 7.07,
+  "hard_fails": [],
+  "ship": true,
+  "ship_note": "No hard fail found. Under the rung; judge assumed round 3 of 3, which panel.py decides, not this card.",
+  "defects_ranked": [
+    "Slide 4: the shadows are pale cream decals brighter than the ground, against a real dark cast shadow running the other way",
+    "Slide 1: primitive lander with noisy foil, flat pads, shadow disagreeing with rocks, regolith reads as Mars",
+    "Slide 9: partition edge lines cut through headline and dek, footpad reads as kitchenware, tags as shop tags",
+    "Slide 3: lander about 40 px, dead lower third",
+    "Lander model changes across 1, 4, 6 and 8",
+    "Slide 7: background a cobalt blur, dek worst contrast exactly 4.5",
+    "Slide 1 cite line lists c14 and c3 which the slide never states"
+  ],
+  "one_sentence_fix": "Model one true lander once, reuse it on 1, 4, 6 and 8 with its cast shadow parallel to the ground's, and let slide 4's fan become real shadows cast by it.",
+  "artwork_weakest_frames": [
+    {"slide": 4, "problem": "Day fan drawn as cream decals brighter than the ground, the lander's real dark shadow falls across them, spokes knot at the base.", "fix": "Delete the decals and render 14 real violet cast shadows darker than the regolith from 14 key azimuths, plus the one open outline. Remove the off-axis key shadow."},
+    {"slide": 1, "problem": "Primitive cover lander, flat pads, shadow not parallel to rock shadows, ground reads as Mars.", "fix": "Put the camera-facing side in violet shade with the sun rimming left and top, cast one long shadow parallel to the rocks, cool the regolith toward grey honey."},
+    {"slide": 9, "problem": "Two thin partition edges cut through headline and dek, footpad looks like a glazed dish, tags read as shop tags.", "fix": "Move the camera or delete the glass partition so no line crosses the type, rebuild the pad as a foil crushable cone on its strut, dolly in until pad and strut fill half the frame."},
+    {"slide": 3, "problem": "Lander a 40 px speck, dead lower third.", "fix": "Lower and push the camera so the ring's near arc runs through the lower third, make the lander deck the brightest specular with a crisp leg shadow."},
+    {"slide": 7, "problem": "Background a cobalt blur void, dek contrast exactly 4.5.", "fix": "Put two or three sensor heads on stands in the defocused background on white epoxy under ceiling panels, deepen the type wash behind the dek."}
+  ]
+}

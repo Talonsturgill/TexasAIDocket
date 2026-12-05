@@ -1,0 +1,222 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-05, frame 4 of 9, FOURTEEN DAYS OF SHADOW (round 2 repair). The lander is a sundial gnomon on honey
+     regolith. Around it lie FIG.m1_days_floor real shadows of its mast and dish, one per sun position stepped across the lunar
+     day, length set by that sun's elevation (long at both ends, short at noon), a violet that multiplies the ground so each is
+     darker than the regolith, faint for the oldest day and darkest for the newest. The live key IS the newest day's sun, so the
+     lander's own cast shadow is the fan's last day. One more is drawn open, an outline only, for "more than". Every shadow is
+     computed from the model's geometry and counted against window.FIG in code. Drawn to illustrate: no logo, no legible text,
+     no numeral in the art, no maker's exact design. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:90px; top:150px; width:900px; text-align:center">It kept working for more than 14 days</h1>
+<p class="dek" data-follow="20" style="left:170px; width:740px; font-size:27px; line-height:1.36; text-align:center">Firefly counts the surface operations of its first mission. Each shadow marks a day.</p>
+
+<script>window.FIG = {"m1_days_floor": 14};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-05-southpole-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE SUN'S PATH. Index 0 .. DAYS-1 are the filled day shadows, stepped evenly across a half circle of azimuth so the
+ * shadows open 180 degrees, long at dawn and dusk (low sun) and short stubs at noon (high sun). Index DAYS is the open one,
+ * one more step on, the same lander's shape drawn as an outline only. The real key comes from the camera side, so its own
+ * shadow falls on the bare far ground and never on the fan. */
+const AZ_END = -62, EL_END = 33, EL_NOON = 43, EL_OPEN = 30, FAN = 165;
+const A_OLD = 0.34, A_NEW = 0.82, A_OPEN = 0.9, SHADOW = 0x5a52b8;
+const FOV = 56;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Days on the surface", counter: "04 / 09", src: "c25", fit: { min: 72, max: 92, maxLines: 2 } });
+
+  /* ---- HONEST: the count of filled shadows and the one open outline are read from FIG ---- */
+  const FIG = window.FIG;
+  const DAYS = FIG.m1_days_floor;
+  if (!Number.isInteger(DAYS) || DAYS < 2) throw new Error('m1_days_floor must be a whole number of days, got ' + DAYS);
+  const STEP = FAN / (DAYS - 1);
+  const suns = [];
+  for (let i = 0; i <= DAYS; i++) {
+    const az = AZ_END - (DAYS - i) * STEP;
+    const el = i === DAYS ? EL_OPEN : EL_END + (EL_NOON - EL_END) * Math.sin(Math.PI * i / (DAYS - 1));
+    const a = az * Math.PI / 180, e = el * Math.PI / 180;
+    suns.push({ az, el, open: i === DAYS, dir: new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)) });
+  }
+  { const a0 = suns[0].az, a1 = suns[DAYS - 1].az; if (Math.abs(Math.abs(a1 - a0) - FAN) > 1e-6) throw new Error('the day fan opens ' + (a1 - a0) + ' degrees, not ' + FAN); }
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.2, far: 5000 });
+  const rng = CH.rng(CH.SEED + 4);
+
+  /* ---- THE LANDER, refined where the camera looks ---- */
+  const L = K.make('lunar_lander', { legs: 4, rovers: 0 });
+  /* crinkled gold MLI: the chassis foil with a crumple bump and a hot specular */
+  const crinkle = CH.canvasTex(THREE, 512, 512, (g, w, h) => { g.fillStyle = '#808080'; g.fillRect(0, 0, w, h); const r = CH.rng(77);
+    for (let i = 0; i < 900; i++) { const x = r() * w, y = r() * h, L2 = 10 + r() * 46, an = r() * Math.PI; const v = r() < 0.5 ? 200 : 40;
+      g.strokeStyle = 'rgba(' + v + ',' + v + ',' + v + ',' + (0.25 + r() * 0.4) + ')'; g.lineWidth = 1 + r() * 2.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(an) * L2, y + Math.sin(an) * L2); g.stroke(); } }, [3, 2]);
+  crinkle.colorSpace = THREE.NoColorSpace;
+  const foil = CH.foilMat(K).clone(); foil.name = 'lander-mli-foil-metal'; foil.bumpMap = crinkle; foil.bumpScale = 2.2; foil.roughness = 0.22; foil.metalness = 1; foil.envMapIntensity = 1.6;
+  /* solar panel with a real cell grid and bus bars */
+  const cellTex = CH.canvasTex(THREE, 512, 1024, (g, w, h) => { g.fillStyle = '#1b2a6e'; g.fillRect(0, 0, w, h);
+    const cw = w / 6, ch = h / 14; for (let i = 0; i < 6; i++) for (let j = 0; j < 14; j++) { const gr = g.createLinearGradient(i * cw, j * ch, (i + 1) * cw, (j + 1) * ch);
+      gr.addColorStop(0, '#24398f'); gr.addColorStop(1, '#162263'); g.fillStyle = gr; g.fillRect(i * cw + 3, j * ch + 3, cw - 6, ch - 6);
+      g.strokeStyle = 'rgba(200,210,235,0.35)'; g.lineWidth = 1.2; for (let k = 1; k < 4; k++) { g.beginPath(); g.moveTo(i * cw + 3, j * ch + k * ch / 4); g.lineTo((i + 1) * cw - 3, j * ch + k * ch / 4); g.stroke(); } } });
+  const cells = K.mat('lander-solar-cell-glass', { color: 0xffffff, map: cellTex, metalness: 0.35, roughness: 0.14, clearcoat: 1, clearcoatRoughness: 0.06 }, true);
+  let nFoil = 0, nCell = 0;
+  L.traverse((m) => { if (!m.isMesh || !m.material) return; if (m.material.name === 'sp-foil') { m.material = foil; nFoil++; } else if (m.material.name === 'sp-cell') { m.material = cells; nCell++; } });
+  if (!nFoil || !nCell) throw new Error('lander refinement found ' + nFoil + ' foil and ' + nCell + ' cell meshes');
+  const gnomon = new THREE.Group();
+  const mastM = K.mat('lander-mast-alu', { color: 0xd8dce4, metalness: 1, roughness: 0.28 }, true);
+  const dishM = K.mat('lander-dish-white-paint', { color: 0xf4f1ea, metalness: 0.05, roughness: 0.38, clearcoat: 0.5 }, true);
+  const MX = -0.35, MZ = -0.45, MTOP = 3.5;
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.075, MTOP - 1.62, 20), mastM); mast.position.set(MX, (MTOP + 1.62) / 2, MZ); gnomon.add(mast); mast.userData.tip = true;
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 0.12, 20), CH.aluMat(K)); collar.position.set(MX, 1.68, MZ); gnomon.add(collar);
+  const yoke = TXT.roundedBox(0.22, 0.18, 0.22, 0.04, CH.whiteMat(K)); yoke.position.set(MX, MTOP, MZ); gnomon.add(yoke); yoke.userData.tip = true;
+  { const pts = []; for (let k = 0; k <= 20; k++) { const t = k / 20, r = 0.44 * t; pts.push(new THREE.Vector2(r, 0.15 * t * t)); }
+    pts.push(new THREE.Vector2(0.455, 0.16)); pts.push(new THREE.Vector2(0.44, 0.17));
+    const dishG = new THREE.Group(); dishG.position.set(MX, MTOP + 0.1, MZ); dishG.rotation.set(-0.5, 0, 0.3); gnomon.add(dishG);
+    const dish = new THREE.Mesh(new THREE.LatheGeometry(pts, 56), dishM); dish.material.side = THREE.DoubleSide; dishG.add(dish); dish.userData.tip = true;
+    const feedP = [0, 0.4, 0];
+    for (let k = 0; k < 3; k++) { const an = k * 2 * Math.PI / 3, rim = new THREE.Vector3(Math.cos(an) * 0.43, 0.15, Math.sin(an) * 0.43), F = new THREE.Vector3(...feedP);
+      const len = rim.distanceTo(F), st = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, len, 8), mastM); st.position.copy(rim).add(F).multiplyScalar(0.5);
+      st.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), F.clone().sub(rim).normalize()); dishG.add(st); st.userData.tip = true; }
+    const feed = TXT.roundedBox(0.09, 0.1, 0.09, 0.02, CH.whiteMat(K)); feed.position.set(...feedP); dishG.add(feed); feed.userData.tip = true; }
+  const strapM = CH.silverFoilMat(K);
+  [0.72, 0.95, 1.22].forEach((y) => { const s = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 0.03, 8), strapM); s.position.y = y; s.rotation.y = Math.PI / 8; gnomon.add(s); });
+  for (let q = 0; q < 4; q++) { const a = q * Math.PI / 2 + Math.PI / 4; const pod = TXT.roundedBox(0.16, 0.12, 0.16, 0.03, CH.steelMat(K));
+    pod.position.set(Math.cos(a) * 1.02, 1.42, Math.sin(a) * 1.02); gnomon.add(pod); }
+  gnomon.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  /* joints where the struts meet the footpads and knees, and a machined trim round the deck edge */
+  for (let l = 0; l < 4; l++) { const a = Math.PI / 4 + l * Math.PI / 2, ca = Math.cos(a), sa = Math.sin(a);
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.07, 18, 12), CH.aluMat(K)); ball.position.set(ca * 1.64, 0.13, sa * 1.64); gnomon.add(ball);
+    const knee = new THREE.Mesh(new THREE.SphereGeometry(0.05, 14, 10), CH.aluMat(K)); knee.position.set(ca * 1.25, 0.65, sa * 1.25); gnomon.add(knee);
+    const top = new THREE.Mesh(new THREE.SphereGeometry(0.065, 14, 10), CH.steelMat(K)); top.position.set(ca * 0.86, 1.2, sa * 0.86); gnomon.add(top); }
+  const trim = TXT.roundedBox(1.8, 0.05, 1.8, 0.024, K.mat('lander-deck-trim-alu', { color: 0xc9ced6, metalness: 1, roughness: 0.3 }, true)); trim.position.y = 1.535; gnomon.add(trim);
+  L.add(gnomon);
+  L.rotation.y = 0.35;
+  TXT.add(R, L); TXT.contact(R, L);
+  L.updateMatrixWorld(true);
+
+  /* ---- THE DAY SHADOWS: every mesh projected to the ground along each sun direction, hull by hull ---- */
+  const SPAN = 44, PX = 4096, M = PX / SPAN;
+  const toPx = (x, z) => [(x + SPAN / 2) * M, (z + SPAN / 2) * M];
+  const hull = (P) => { P = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], up = []; for (const p of P) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+    for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+    lo.pop(); up.pop(); return lo.concat(up); };
+  const meshes = []; L.traverse((m) => { if (m.isMesh && m.geometry && m.geometry.attributes.position) meshes.push(m); });
+  const isTip = (m) => { for (let o = m; o; o = o.parent) if (o.userData && o.userData.tip) return true; return false; };
+  const silhouette = (s) => { const out = [], tip = [], hand = [], v = new THREE.Vector3();
+    for (const m of meshes) { const pos = m.geometry.attributes.position, pts = [], stride = Math.max(1, Math.floor(pos.count / 600));
+      for (let i = 0; i < pos.count; i += stride) { v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld); const t = Math.max(0, v.y) / s.dir.y; pts.push(toPx(v.x - s.dir.x * t, v.z - s.dir.z * t)); }
+      if (pts.length >= 3) { const h = hull(pts); out.push(h); if (isTip(m)) tip.push(h); if (isTip(m) || (m.material && m.material.name === 'sp-alu')) hand.push(h); } }
+    out.tip = tip; out.hand = hand; return out; };
+  const polyPath = (g, hulls) => { g.beginPath(); for (const h of hulls) { g.moveTo(h[0][0], h[0][1]); for (let k = 1; k < h.length; k++) g.lineTo(h[k][0], h[k][1]); g.closePath(); } };
+  const mk = () => { const c = document.createElement('canvas'); c.width = c.height = PX; return c; };
+  /* REAL SHADOWS, not decals: each day is the shadow the mast and dish cast at that day's sun, a violet that MULTIPLIES the
+   * honey ground (so it is always darker than the regolith and keeps its grain), faint for the oldest day and darkest for
+   * the newest, whose sun is the live key, so the lander's own cast shadow is the fan's last day. The mast's foot is 1.6 m
+   * up, so every shadow starts out from the base and none of them knot at the hub. */
+  const shade = mk(), sg = shade.getContext('2d');
+  const BLUR = Math.round(0.05 * M), EW = 0.08 * M;
+  const unionLayer = (hs, outline) => { const lay = mk(), lg = lay.getContext('2d'); lg.lineJoin = 'round'; lg.fillStyle = '#fff'; lg.strokeStyle = '#fff';
+    if (outline) { lg.lineWidth = 2 * EW; polyPath(lg, hs); lg.stroke(); lg.globalCompositeOperation = 'destination-out'; polyPath(lg, hs); lg.fill('nonzero'); }
+    else { polyPath(lg, hs); lg.fill('nonzero'); }
+    const soft = mk(), so = soft.getContext('2d'); so.filter = 'blur(' + BLUR + 'px)'; so.drawImage(lay, 0, 0); return soft; };
+  let filled = 0, open = 0;
+  const shapes = suns.map((sn) => { const hs = silhouette(sn); if (hs.tip.length < 4) throw new Error('a sun at el ' + sn.el + ' cast an incomplete shadow'); return hs; });
+  const alphaOf = (i) => A_OLD + (A_NEW - A_OLD) * i / (DAYS - 1);
+  shapes.forEach((hs, i) => { if (suns[i].open) { sg.globalAlpha = A_OPEN; sg.drawImage(unionLayer(hs.tip, true), 0, 0); open++; } });
+  for (let i = 0; i < DAYS; i++) { if (suns[i].open) continue; sg.globalAlpha = alphaOf(i); sg.drawImage(unionLayer(shapes[i].tip, false), 0, 0); filled++; }
+  sg.globalAlpha = 1;
+  if (filled !== DAYS || open !== 1) throw new Error('the dial draws ' + filled + ' filled day shadows and ' + open + ' open, FIG says ' + DAYS + ' and 1');
+  /* the fan is spread wide enough that the shadow tips (the dish ends) stand apart: their tip to tip spacing on the ground */
+  { const tipPt = (sn) => { const t = MTOP / sn.dir.y; return [-sn.dir.x * t, -sn.dir.z * t]; };
+    let minGap = 1e9; for (let i = 1; i <= DAYS; i++) { const p = tipPt(suns[i - 1]), q = tipPt(suns[i]); minGap = Math.min(minGap, Math.hypot(p[0] - q[0], p[1] - q[1])); }
+    document.body.dataset.minTipGapM = minGap.toFixed(2); if (minGap < 0.75) throw new Error('day shadow tips only ' + minGap.toFixed(2) + ' m apart, they will merge'); }
+  document.body.dataset.dayShadows = filled; document.body.dataset.openShadows = open;
+  const stex = new THREE.CanvasTexture(shade); stex.colorSpace = THREE.SRGBColorSpace; stex.anisotropy = 16;
+  const smat = new THREE.MeshBasicMaterial({ color: SHADOW, map: stex, transparent: true, premultipliedAlpha: true, depthWrite: false,
+    blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.DstColorFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
+    polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, fog: true });
+  smat.name = 'day-shadow-multiply'; smat.userData.txSurface = false;
+  const dplane = new THREE.Mesh(new THREE.PlaneGeometry(SPAN, SPAN), smat);
+  dplane.rotation.x = -Math.PI / 2; dplane.position.y = 0.012; dplane.userData.txBevel = false; dplane.renderOrder = 2;
+  R.scene.add(dplane);
+
+  /* ---- CAMERA: down the fan's own axis, pitched so a thin cobalt band of sky stays above the far ground ---- */
+  const mAz = (suns[0].az + suns[DAYS - 1].az) / 2 * Math.PI / 180, fanAz = Math.atan2(-Math.sin(mAz), -Math.cos(mAz));
+  const DH = 15.5, HGT = 11;
+  const from = [Math.sin(fanAz) * DH, HGT, Math.cos(fanAz) * DH];
+  const look = CH.aim(THREE, R, TXT, from, [0, 1.0, 0], 540, 880, FOV);
+  TXT.frame(R, { fov: FOV, from, look });
+  R.camera.updateMatrixWorld(true);
+  { const far = [from[0] - Math.sin(fanAz) * 3000, 0, from[2] - Math.cos(fanAz) * 3000], h = CH.project(THREE, R, far);
+    document.body.dataset.horizonY = Math.round(h[1]);
+    if (!(h[1] > 40 && h[1] < 300)) throw new Error('the horizon sits at y ' + Math.round(h[1]) + ', outside the thin band'); }
+
+  /* ---- THE GROUND: honey regolith, craters and ejecta kept off the dial ---- */
+  TXT.ground(R, { surface: 'dirt', color: 0xdcae74, size: 3000, tile: 5, seed: 1205, bumpScale: 0.9 });
+  const regM = K.mat('crater-rim-regolith-dirt', { color: 0xe0b47e, roughness: 0.97, metalness: 0 }, true);
+  const bowlM = K.mat('crater-bowl-regolith-dirt', { color: 0xb07a48, roughness: 0.98, metalness: 0 }, true);
+  const crater = (x, z, r) => { const g = new THREE.Group();
+    /* a raised rim with an ejecta apron and a dished floor, turned as one surface of revolution */
+    const prof = [[0, 0.01], [0.35, 0.013], [0.6, 0.03], [0.8, 0.06], [0.93, 0.1], [1.0, 0.11], [1.07, 0.085], [1.18, 0.04], [1.32, 0.012], [1.42, 0.0]].map(([u, h]) => new THREE.Vector2(u * r, h * r));
+    regM.side = THREE.DoubleSide; const rim = new THREE.Mesh(new THREE.LatheGeometry(prof, 64), regM); g.add(rim);
+    g.position.set(x, 0, z); g.traverse((m) => { if (m.isMesh) { m.castShadow = false; m.receiveShadow = false; m.userData.txBevel = false; } }); R.scene.add(g); return g; };
+  const openDir = new THREE.Vector2(-suns[DAYS].dir.x, -suns[DAYS].dir.z).normalize();
+  const onDial = (x, z, pad) => { const d = Math.hypot(x, z), a = Math.atan2(x, z) - fanAz, da = Math.abs(Math.atan2(Math.sin(a), Math.cos(a)));
+    if (d < 4 + pad) return true; if (d < 7.2 + pad && da < 1.65) return true;
+    const al = x * openDir.x + z * openDir.y, pr = Math.abs(x * openDir.y - z * openDir.x); return al > 0 && al < 20 && pr < 2.6 + pad * 1.85; };
+  const camF = new THREE.Vector2(Math.sin(fanAz), Math.cos(fanAz));
+  let nc = 0;
+  const placed = [];
+  for (let k = 0; k < 3000 && nc < 26; k++) {
+    const x = (rng() - 0.5) * 120, z = (rng() - 0.5) * 120, r = 0.3 + Math.pow(rng(), 2.2) * 1.7;
+    if (onDial(x, z, r * 1.85)) continue;
+    const q = CH.project(THREE, R, [x, 0, z]); if (q[0] < -200 || q[0] > 1280 || q[1] < 160 || q[1] > 1500) continue;
+    if (placed.some(([px, pz, pr]) => Math.hypot(px - x, pz - z) < (pr + r) * 1.9)) continue;
+    crater(x, z, r); placed.push([x, z, r]); nc++;
+  }
+  /* boulders, a few, set outside the dial */
+  [[-13, 6, 0.9, 3], [15, 9, 0.6, 7], [-8, 15, 0.45, 11], [19, -4, 1.3, 5], [-20, -6, 1.0, 9]].forEach(([dx, dz, s, sd]) => {
+    const b = K.make('regolith_boulder', { s, seed: sd }); b.position.set(dx, 0, dz); b.rotation.y = sd;
+    b.traverse((m) => { if (m.isMesh) m.material = K.mat('boulder-basalt-regolith', { color: 0x9c8064, roughness: 0.95 }, true); });
+    TXT.add(R, b); TXT.contact(R, b); });
+  /* loose ejecta and cobble, clumped, held off the dial disc */
+  const avoid = [[-7.5, -7.5, 7.5, 7.5]];
+  TXT.scatter(R, { kind: 'rock', count: 900, area: [-60, -60, 60, 60], avoid, seed: 41, scale: [0.04, 0.28], colors: [0xc4a27a, 0xa88a66, 0xdcbc90, 0x8e7458], clumping: 0.45 });
+
+  /* ---- SKY, FOG, KEY: a thin deep cobalt band, far ground going to violet, a low honey key on the open shadow's bearing ---- */
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2wonder, { zenith: 0x14287e, horizon: 0x3348b8, haze: 0x5a4cc0, span: 0.25, glow: 0.4, horizonGlow: 0.35, clouds: 0, stars: 0.35 }));
+  if (R.scene.fog) { R.scene.fog.color.set(0x5446b4); R.scene.fog.density = 0.006; }
+  const spec = CH.rigSpec(W, 40, 4096);
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts([0, 0, 0], { distance: 60, shadowFar: 160, normalBias: 0.03 }), { light: { az: suns[DAYS - 1].az, el: suns[DAYS - 1].el } }));
+  CH.unacne(R, 0.03);
+
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.46, fade: 220 });
+  CH.seat(cx, { sel: '.dek', a: 0.3, fade: 90 });
+  CH.seat(cx, { sel: '.kick', a: 0.16, fade: 70 });
+  CH.seat(cx, { sel: '.count', a: 0.16, fade: 70 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.62, height: 240 });
+  CH.seat(cx, { sel: ".src", a: 0.22, fade: 80 }); CH.seat(cx, { sel: ".tx-site", a: 0.22, fade: 80 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

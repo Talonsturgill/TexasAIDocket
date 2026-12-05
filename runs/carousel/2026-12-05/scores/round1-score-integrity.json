@@ -1,0 +1,34 @@
+{
+  "judge": "integrity",
+  "run": "2026-12-05",
+  "carousel_no": 95,
+  "criteria": [
+    {"name": "artwork_craft", "weight": 0.22, "score": 7.5, "why": "Bespoke: every frame its own picture, differing in world, camera and scale, Look V2 holds with saturated cobalt, honey and violet and no near black. Charged: slide 9's subject reads as a pen or robot arm rather than a footpad, tags tiny, lower half empty epoxy. Slide 1's foil is a low poly orange triangle texture at full size. Slide 7's background lander is a mushy blur and the dek is at 4.5 contrast. Slide 3 carries a top-loaded warning."},
+    {"name": "deck_coherence", "weight": 0.12, "score": 8.0, "why": "Spine holds across all nine; lemon on 1, 2 and 7 only as declared; story runs in order; motif follows the storyboard plan. Slide 9's lilac and peach room sits slightly outside the cobalt and honey run."},
+    {"name": "claim_integrity", "weight": 0.20, "score": 6.5, "why": "Every numeral traces and all sources are primary corporate. Defects: (1) slide 9's 'Four more Firefly missions come before the pole' over four tags ahead of a south pole tag, while c5 calls this flight Firefly's fourth lunar mission, a device the storyboard said it declined. (2) Slide 8 joins c26/c27's new cleanroom to c8's newly expanded cleanroom with no source tying them. (3) Slide 3 right after the vision sort with the lander dead centre of the 100 m ring leans a reader toward crediting the system. (4) Slide 7 draws a lens camera though no source describes the sensor. (5) Slide 6 'places' is present tense for c11's 'will first deploy'."},
+    {"name": "story_and_stakes", "weight": 0.16, "score": 6.5, "why": "What, where and who are clear. No public body decides anything, the Texas Space Commission is only the grant's name, nothing for a reader to do, Texas stake is one frame."},
+    {"name": "sequence_and_momentum", "weight": 0.10, "score": 7.5, "why": "Cover earns the swipe, slide 2 pays, the turn at 7 works, 8 lands the Texas room. Slide 4 could go. The close lands weakly."},
+    {"name": "voice", "weight": 0.10, "score": 7.0, "why": "Clean and on register. Attribution heavy, slide 8's dek repeats it twice, Texas texture thin."},
+    {"name": "variety", "weight": 0.10, "score": 8.0, "why": "Space after three infrastructure decks, wonder tone, a lunar sunrise opening. The axonometric slab and cutaway hall are familiar moves."}
+  ],
+  "weighted_score": 7.20,
+  "hard_fails": [],
+  "ship": false,
+  "ship_note": "Threshold dissent only: under the rung, no fault named.",
+  "defects_ranked": [
+    {"slide": 9, "severity": "high", "defect": "Headline and four tags ahead of a south pole tag state a launch order that c5 ('Firefly's fourth lunar mission') contradicts; the storyboard declined this device."},
+    {"slide": 8, "severity": "medium", "defect": "Joins c8's newly expanded cleanroom to c26/c27's new cleanroom as one room with no linking source."},
+    {"slide": 3, "severity": "medium", "defect": "Order and bullseye imply the vision system earned the 100 m accuracy."},
+    {"slide": 7, "severity": "low", "defect": "Art depicts an optical camera head; no source describes the sensor hardware."},
+    {"slide": 7, "severity": "low", "defect": "Dek worst-point contrast 4.5."},
+    {"slide": 6, "severity": "low", "defect": "'places the lander in lunar orbit' is present tense for a planned event."},
+    {"slide": 3, "severity": "low", "defect": "Top-loaded frame."}
+  ],
+  "one_sentence_fix": "Rewrite slide 9 to the source's own frame, four more lunar missions under contract ahead of this one, and replace the tag rail with an image that asserts no launch order.",
+  "artwork_weakest_frames": [
+    {"slide": 9, "problem": "Subject reads as a pen or robot arm, tags tiny, bottom half empty.", "fix": "Floor-height camera, one full leg, strut, shock and footpad filling the right two thirds with a long violet raking shadow across the lower third. Cut the tag rail."},
+    {"slide": 7, "problem": "Background lander a featureless blur, dek on busy mid blue at 4.5.", "fix": "Swap the blur for a row of identical sensor heads receding in focus steps, seat the dek on TXLOOK.typeWash in deep cobalt."},
+    {"slide": 1, "problem": "Foil body is a flat orange low poly triangle texture.", "fix": "Crinkled normal map, gold specular and a low sun rim so it reads as foil."},
+    {"slide": 3, "problem": "Lower third an undifferentiated bowl and the lander a dot.", "fix": "Lower the camera about 30 m and pull the ring's near arc into the lower third."}
+  ]
+}

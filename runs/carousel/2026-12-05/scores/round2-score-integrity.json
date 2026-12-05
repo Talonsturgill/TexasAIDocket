@@ -1,0 +1,28 @@
+{"judge":"integrity","run":"2026-12-05","carousel_no":95,
+"criteria":[
+{"name":"artwork_craft","weight":0.22,"score":7.5,"why":"A real bespoke deck, each frame built for its own beat, with 4's 14 filled shadows and an open 15th matching c25's 'more than'. Frame 9 is a lone strut and dish on a bare lavender wall, frame 6 an exploded studio diagram with payloads on leaders. Frame 8 is a model on a flat cobalt void with a dead lower zone."},
+{"name":"deck_coherence","weight":0.12,"score":8.0,"why":"The spine holds across all nine and lemon appears only on 1, 2 and 7. The Moon to Texas camera move reads on the filmstrip. 8 and 9 sit in flatter studio worlds than the lunar frames."},
+{"name":"claim_integrity","weight":0.20,"score":6.5,"why":"Every on-slide string and numeral traces, and the deck keeps c8 apart from c26/c27, the $8.2M off the slides and the 100 m away from the vision system. The art leans past the text: frame 8 draws a lander and orbital vehicle integrated in the September room right after frame 7's production line, and frame 7 invents a sensor head product line no source describes. The same run's record item tx-2026-0410 makes the TDLR join the fact check rejected."},
+{"name":"story_and_stakes","weight":0.16,"score":6.5,"why":"A Texan learns what happened, who decided and the Texas end. No county is named on any reader surface and the reader has nothing to do. The caption's closing question is a hook, not a stake."},
+{"name":"sequence_and_momentum","weight":0.10,"score":7.5,"why":"The cover earns the swipe, 2 pays at once, 7 is a real turn. 4 and 6 could each be cut or moved. 9 closes softly on a contract count over an abstract footpad."},
+{"name":"voice","weight":0.10,"score":7.0,"why":"Clean and within house rules. 'That is Firefly's landing release, which says...', 'Design done for a sunrise landing' and 'Its release flags these plans as forward-looking statements' read clunky or like a release."},
+{"name":"variety","weight":0.10,"score":8.5,"why":"The only space deck in the 30 day window, breaking a run of infrastructure decks, with no Firefly entity in topics.json. The studio sweep exploded object on 6 is the one familiar move."}
+],
+"weighted_score":7.25,
+"hard_fails":["An unverified fact presented as verified, plus the rejected join, in the same run's public record item tx-2026-0410 in ledger/docket.json. Its summary called the TDLR Hive project a 'completed Firefly cleanroom addition' with no quote saying 'completed' or 'addition', beside 'newly expanded cleanroom', which is the join claims.json refuses by name, and the item's only geography rested on that record. Claim tx-2026-0410-c3's text added 'in an expanded cleanroom' beyond its quote, the title's 'production in Central Texas' is in no quote, and eight Firefly release claims were labelled primary_official rather than primary_corporate. The slides, caption and first comment carry none of this."],
+"ship":false,
+"ship_note":"Hold only until record item tx-2026-0410 is repaired, a text edit. The deck surfaces have no hard fail. After the repair this deck is a 7.25 against round 2's 7.7 rung, a threshold shortfall.",
+"defects_ranked":[
+"Record tx-2026-0410: unquoted 'completed cleanroom addition' beside 'newly expanded cleanroom', c3 text past its quote, source_type mislabelled (hard fail)",
+"Slide 8 art: a lander and orbital vehicle on integration stands inside the c26 room makes the c8/c26 join the text refuses",
+"Slide 7 art: an invented sensor product with identical units presented as that vision system",
+"Slide 1: the autonomy headline cites only c13 and c1; it rests on c14",
+"Slide 3: follows the vision frame with the 100 m target and doesn't say the release gives the system no credit",
+"Storyboard slide 9 dossier: data_in_art still says missions_ahead drives flight tags"
+],
+"one_sentence_fix":"Write the record item and every frame's art from the fact check's refusals: drop the completed addition wording in tx-2026-0410 and redraw slide 8's hall without a lander being integrated in it.",
+"artwork_weakest_frames":[
+{"slide":9,"problem":"A single strut and dish on a bare lavender wall, reads as a mop or vacuum at 432 px, nothing says Texas or cleanroom.","fix":"Floor level camera pulled back so the full leg, pad and a stretch of cleanroom wall panel and floor fill the frame, the raking key throwing the pad's shadow across the type zone."},
+{"slide":8,"problem":"An orthographic model on a flat cobalt void with no floor, dead lower third, and an integration scene that makes a factual join.","fix":"Seat both rooms on a lit studio floor with contact shadow, run the hall's shadow into the lower third, replace the lander and vehicle with empty bays and technicians."},
+{"slide":6,"problem":"An exploded studio diagram with payloads floating on leaders over a primitive lander, the most template-like frame.","fix":"Model the lander at frame 1's fidelity, lower the camera so it owns the bottom half with a contact shadow, stack the payloads tight above its deck."}
+]}

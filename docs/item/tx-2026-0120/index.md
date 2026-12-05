@@ -11,7 +11,7 @@ The Department of Homeland Security Science and Technology Directorate brought i
 - Public access: Write to the decider
 - Take part: https://www.dhs.gov/science-and-technology/news/2026/09/01/feature-article-biometrics-border-making-exit-secure-and-efficient
 
-- Last checked: 2026-11-02
+- Last checked: 2026-12-05
 
 ## Dates
 
@@ -56,6 +56,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-07 · The face capture test at the Progreso bridge has no newer reading. The department's pages still turn away every reader.
 - 2026-11-08 · The face capture test at the Progreso crossing has no newer reading. The department's pages still turn away every reader.
 - 2026-11-14 · The face capture test at the Progreso crossing has no newer reading. The department's pages still turn away every reader.
+- 2026-12-05 · Checked and unchanged. The decision still stands as decided.
 
 ## Evidence
 
