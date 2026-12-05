@@ -1026,7 +1026,7 @@ def self_test() -> int:
         # GATE_LESSONS keeps recording: the checks all observed the copy and not the ABSENCE of
         # it. So this counts the cards and reads what is under each title, on the BUILT page.
         arts = (Path(td) / "a" / "articles" / "index.html").read_text(encoding="utf-8")
-        cards = re.findall(r"<h3>(.*?)</h3>\s*(?:<p class=\"tease\">(.*?)</p>)?", arts, re.S)
+        cards = re.findall(r"<h2>(.*?)</h2>\s*(?:<p class=\"tease\">(.*?)</p>)?", arts, re.S)
         bare = [" ".join(re.sub(r"<[^>]+>", "", t).split()) for t, tease in cards
                 if len(re.sub(r"<[^>]+>", "", tease or "").split()) < 8]
         check(f"every article card carries a preview and not just a title ({len(cards)} card(s))",
