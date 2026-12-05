@@ -1,0 +1,108 @@
+{
+ "_spec": {
+  "version": 1,
+  "purpose": "A standalone web edition of the archived visual story.",
+  "law": "Facts resolve to the original verified claim record. A layout rebuild does not reverify reporting.",
+  "written_by": "daily"
+ },
+ "section": "What Texas makes",
+ "dek": {
+  "text": "Firefly's Blue Ghost lander for the Moon's south pole cleared its design review. The company says the system that steered its first landing is going across its spacecraft.",
+  "claims": [
+   "c1",
+   "c14"
+  ]
+ },
+ "introduction": [
+  {
+   "text": "[Firefly Aerospace said on December 1st that it completed the critical design review for its Blue Ghost mission to the Moon's south pole, targeted to launch no earlier than {{number:c1}}](c1). [The review was held in late October with its NASA customers and payload partners](c2). [The lander is planned to touch down near Haworth Crater](c9).",
+   "claims": [
+    "c1",
+    "c2",
+    "c9"
+   ]
+  },
+  {
+   "text": "The part of the story that is already in use is the lander's sight. [During the first Blue Ghost descent Firefly reported its vision navigation system tracking craters, slopes and rocks to select a hazard free parking spot in the landing zone](c24). [Ray Allensworth, Firefly's vice president of spacecraft, says the company is now integrating its autonomous vision navigation and hazard avoidance system across its spacecraft](c14).",
+   "claims": [
+    "c24",
+    "c14"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "heading": "What the first lander did",
+   "paragraphs": [
+    {
+     "text": "[The first Blue Ghost touched down in Mare Crisium carrying {{number:c22}} NASA instruments](c22). [Firefly says it came down within its {{number:c23}}-meter landing target](c23), [and that the mission completed more than {{number:c25}} days of surface operations](c25). Firefly's landing release doesn't credit the vision system for the accuracy, and this account doesn't either.",
+     "claims": [
+      "c22",
+      "c23",
+      "c25"
+     ]
+    },
+    {
+     "text": "[Allensworth says the south pole mission will land at sunrise with long shadows on the surface, as the first one did](c13). A low sun stretches the shadow of every rock across the ground, which is the light the vision system was built to read.",
+     "claims": [
+      "c13"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What goes to the pole",
+   "paragraphs": [
+    {
+     "text": "[The mission is to deliver two rovers and three NASA science instruments](c4), [five NASA lunar payloads in all by Firefly's count](c3). [Firefly plans to run the instruments for more than {{number:c10}} days on the surface](c10). [Its Elytra orbital vehicle is to place Blue Ghost in lunar orbit and relay its communications](c11), [then keep operating in lunar orbit for five years](c12). [NASA awarded Firefly a {{money:c6}} task order for the mission, by the company's account](c6).",
+     "claims": [
+      "c4",
+      "c3",
+      "c10",
+      "c11",
+      "c12",
+      "c6"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "The Texas end",
+   "paragraphs": [
+    {
+     "text": "[With the review complete Firefly says it is moving into full production, assembly, integration and testing of the lander and Elytra](c7). [It says the spacecraft will be integrated in a newly expanded cleanroom that supports an assembly line of up to {{number:c8}} landers and orbital vehicles](c8).",
+     "claims": [
+      "c7",
+      "c8"
+     ]
+    },
+    {
+     "text": "[In September Firefly said its new cleanroom is four times the size of its existing one and part of its campus in Cedar Park](c26). [The company says a Texas Space Commission grant funded it](c27). [In February 2025 it announced a {{money:c28}} grant from that commission to expand its spacecraft facility](c28). No source read for this edition ties that February grant to the September cleanroom.",
+     "claims": [
+      "c26",
+      "c27",
+      "c28"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What this account can't establish",
+   "paragraphs": [
+    {
+     "text": "Every figure here is Firefly's own, and no NASA page was confirmed for any of them. [The release carries a forward looking statements notice](c17), so the dates and capacities are company projections. [Firefly says it has four additional lunar missions under contract ahead of the south pole flight](c15), and launch is years away. The release doesn't say which of those missions will carry the vision system.",
+     "claims": [
+      "c17",
+      "c15"
+     ]
+    }
+   ]
+  }
+ ],
+ "related": [
+  {
+   "id": "tx-2026-0410",
+   "label": "The record entry for the design review"
+  }
+ ]
+}
