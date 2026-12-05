@@ -28,6 +28,16 @@ CONTINUITY: MOTIF_EVOLUTION, CAMERA_MOVE
 1. MOTIF_EVOLUTION of the long sunrise shadow and the safe patch: the patch ahead (1), the patch chosen out of the sorted cells (2), landed with no accent (3), the shadows of the days (4), a pole with no patch yet (5), the patch inside a Texas lens (7), the same low shadow on cleanroom epoxy (9).
 2. CAMERA_MOVE: the Moon half descends in altitude (over the shoulder, the slab, 150 m oblique, the sundial), the Texas half pulls back from the lens (7) to the room (8) and comes to rest at the footpad (9).
 
+### Palette
+
+| token | hex | role |
+|---|---|---|
+| accent | #FFCC00 | wonder lemon, the ground a machine has judged safe to set down on, only |
+| regolith | #BEA686 | grey honey regolith in the key |
+| foil | #D9A441 | gold foil on the lander |
+| silver | #D2D6DA | silver foil and machined aluminium |
+| epoxy | #F4EAD8 | the Cedar Park cleanroom floor |
+
 ## THE NINE BEATS
 
 1. THE DESCENT. Stop. Know: the last minutes of a Moon landing are flown by the machine, at sunrise, in long shadows, and Firefly's next lander is bound for the south pole. c13 c14 c1. Figure: payloads on the deck (c3).
