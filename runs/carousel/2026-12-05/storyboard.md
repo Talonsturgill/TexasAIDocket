@@ -427,7 +427,7 @@ slide: 9
 layout: CLOSE_CROP
 primary_image:
   subject: a lander footpad and two struts on cream cleanroom epoxy under a low raking key, five cream flight tags on the cobalt wall, four together and one apart
-  rect: [200, 0, 880, 1200]
+  rect: [480, 0, 600, 1050]
   bleeds: [top, right]
 accent: none
 claims: [c15, c1, c17]
@@ -442,7 +442,7 @@ depth:
   cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
   subject_at: {X: 0, Z: 0}
 composition:
-  bands: Top third, the cobalt panel wall with five cream flight tags on a rail and their pills. Middle third, the footpad with its ball joint, clevis and shock strut modelled in the low raking key. Bottom third, the epoxy floor falling into violet shadow from the strut under the type.
+  bands: Top third, the type and the pills over the cobalt panel wall, the struts entering at top right. Middle third, five cream flight tags on a rail and the footpad with its ball joint and clevis lit by the low honey key. Bottom third, the warm epoxy floor crossed by one long violet shadow from the pad and strut.
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: the footpad's long shadow on the epoxy
 art:
