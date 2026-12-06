@@ -1,0 +1,16 @@
+{"lens":"reader","round":2,
+"criteria":[
+{"name":"artwork_craft","weight":0.22,"score":7.2,"why":"Every frame a rendered vivid v2 picture made for its own sentence, no two alike. Slide 1 showstopper, slide 3 a counted relief (72 and 36). Held down by slide 7's empty teal floor and tiny worker, slide 9's sky and concrete with flat oaks and a rear-only trailer, slide 6's stub low under a big type field, slide 3's crossed leaders."},
+{"name":"deck_coherence","weight":0.12,"score":7.8,"why":"Spine holds. The container changes state across 1, 2, 4, 7, 9. Slide 8 sits outside the motif and the story."},
+{"name":"claim_integrity","weight":0.20,"score":8.0,"why":"Every numeral traces to figures.json and a quoted claim. Absences scoped. The document title is looser than c1. All sources are the companies' own account."},
+{"name":"story_and_stakes","weight":0.16,"score":6.5,"why":"Who and where named, nothing below: no county, site, public body, deadline or action. Texas stake only on slide 6 and never tied to a Texas system. Close is a rhetorical question."},
+{"name":"sequence_and_momentum","weight":0.10,"score":6.8,"why":"Cover earns the swipe, 5 and 6 turn. Slide 8 is a detour. Close repeats 6 then asks a question."},
+{"name":"voice","weight":0.10,"score":6.5,"why":"Clean of house-rule faults, but attribution heavy and 'in the record' is in-house jargon. No local texture."},
+{"name":"variety","weight":0.10,"score":7.0,"why":"No topic repeat. Container cutaway opening is fresh. Semiconductor and compute manufacturing four decks after no. 92, and absence frames are a house habit."}],
+"weighted_score":7.19,"hard_fails":[],"ship":false,
+"one_sentence_fix":"Replace the slide 8 Wistron detour and the rhetorical close with a Texas stake from claims in hand (what a prepared site must supply, c13 to c16) and close on that requirement.",
+"artwork_weakest_frames":[
+{"slide":7,"problem":"Mostly empty teal floor, tiny worker, featureless tape box. 40 feet does not read.","fix":"Lower and tighten the camera along the long edge, model a real tape blade, full-size worker at the midpoint."},
+{"slide":9,"problem":"Sky and grey concrete dominate, flat oaks, trailer only from rear and cropped.","fix":"Push in, drop horizon so trailer, transformer pad and riser fill about 60 percent, model lit trees, warm the ground."},
+{"slide":6,"problem":"Stub sits low under a large empty type field, streak bands, unfilleted flanges.","fix":"Raise the camera so the stub fills half the frame, fillet flanges, saturated indigo underside, remove streaks."},
+{"slide":3,"problem":"CPU and GPU leaders cross, rack has no height cue.","fix":"Uncross leaders level with their dies, add a person or rack outline for scale."}]}

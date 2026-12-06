@@ -1,0 +1,167 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-06, frame 5 of 9, THE CLOCK (c20 c3). LOOK V2 explainer. Rework round: a txthree studio frame.
+     A low raking three quarter view, pushed in on the first month. A milled slab of anodised cobalt aluminium stands on the
+     explainer's warm peach sweep. The first month's tablet has been cut out of it along a machined kerf and slid toward the
+     camera, and from it exactly FIG.deploy_days_min peach enamel blocks stand tall in two week rows, throwing long warm
+     shadows across its empty day wells. The other months' tablets stay in the parent slab, receding lower and cooler behind.
+     FIG.deploy_months_before tablets and FIG.modeled_days_before day wells in all (the months as days at the mean month,
+     drawn only), every one counted in code. The fourteen are site days, so they are NOT the accent. No legible text, no
+     numeral in the art. The type sits high on the quiet of the sweep, above the slab. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:178px; width:720px; text-align:left">Six months, cut to as little as 14 days</h1>
+<p class="dek" id="dek" data-follow="26" style="left:74px; width:600px; font-size:25px; line-height:1.4; text-align:left">That is Foxconn's account. NVIDIA's 14 days assumes a site already prepared. The day wells are drawn to illustrate, not counted from a source.</p>
+<script>window.FIG = {"deploy_months_before": 6, "modeled_days_before": 183, "deploy_days_min": 14};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-06-houstonbox-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 21, CAM = [-3.2, 3.2, 7.6], KEY = { az: -52, el: 10 };
+const FOCUS_AT = [430, 950];          /* where the fourteen stand on the page: the lower left third */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  /* HONEST. Months, days and the fourteen are read from FIG. The day wells are the months laid out as days (the modeled
+   * figure, drawn only), split across the tablets as evenly as whole days allow. Each well is a hole cut in a tablet, each
+   * raised day a mesh; both are counted after the build and checked against FIG. */
+  if (Object.keys(FIG).length !== 3) throw new Error('frame 5 FIG must carry exactly three figures');
+  const NM = FIG.deploy_months_before, ND = FIG.modeled_days_before, NUP = FIG.deploy_days_min;
+  for (const v of [NM, ND, NUP]) if (!Number.isInteger(v) || v <= 0) throw new Error('FIG figures must be positive integers');
+  const base = Math.floor(ND / NM), rem = ND - base * NM, MONTH = [];
+  { const order = []; for (let k = 0; k < NM; k += 2) order.push(k); for (let k = 1; k < NM; k += 2) order.push(k);
+    for (let k = 0; k < NM; k++) MONTH.push(base); for (let k = 0; k < rem; k++) MONTH[order[k]]++; }
+  if (MONTH.reduce((a, b) => a + b, 0) !== ND) throw new Error('the months do not sum to the wells');
+  const COLS = 7, ROWS = Math.ceil(Math.max(...MONTH) / COLS);        /* a tablet: seven days across, weeks as rows */
+  if (NUP > MONTH[0]) throw new Error('the fourteen must stand inside the first month');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Foxconn's clock", counter: "05 / 09", src: "c20 c3", fit: { min: 64, max: 86, maxLines: 2 } });
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 80, fog: 0 });
+
+  /* THE SWEEP: the explainer's warm peach floor rolling up into its cerulean wall, set square to the camera */
+  const sweep = TXT.studio(R, { tone: 'explainer', w: 24, d: 16, h: 10, radius: 2.6, env: 0.9, hemi: 0.55, accentStrip: 0 });
+  { const SY = Math.atan2(CAM[0], CAM[2]); sweep.rotation.y = SY; sweep.position.set(Math.sin(SY) * -1.2, 0, Math.cos(SY) * -1.2);
+    const Pp = sweep.geometry.attributes.position, C = sweep.geometry.attributes.color;
+    const f0 = new THREE.Color(0xffa45e), f1 = new THREE.Color(0xff8f5a), wl = new THREE.Color(0x2a56cc), tp = new THREE.Color(0x172a86), vf = new THREE.Color(0x6a3cc8), c = new THREE.Color();
+    const sm = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+    for (let i = 0; i < Pp.count; i++) { const x = Pp.getX(i), y = Pp.getY(i), z = Pp.getZ(i);
+      if (y < 0.002) { c.copy(f0).lerp(f1, sm((-z + 2) / 5)); c.lerp(vf, sm((-z + 0.5) / 6)); }
+      else { c.copy(vf).lerp(wl, sm(y / 1.6)); c.lerp(tp, sm((y - 1.8) / 3.5)); }
+      const e = Math.abs(x) / 8; c.multiplyScalar(1 - 0.14 * e * e); C.setXYZ(i, c.r, c.g, c.b); }
+    C.needsUpdate = true; }
+
+  /* ---- materials ---- */
+  const slabM = K.mat('anodised-cobalt-alu-slab', { color: 0x1d4cc0, metalness: 0.5, roughness: 0.36, clearcoat: 0.35, clearcoatRoughness: 0.3 }, true);
+  const tabM = K.mat('brushed-anodised-cerulean-alu', { color: 0x2e78e6, metalness: 0.42, roughness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.12 }, true);
+  const wellM = K.mat('anodised-violet-alu-well', { color: 0x2a1670, metalness: 0.4, roughness: 0.6 }, true);
+  const sideM = K.mat('anodised-indigo-alu-wall', { color: 0x3a2fb0, metalness: 0.6, roughness: 0.4 }, true);
+  const enamM = K.mat('peach-enamel-plastic', { color: 0xff8c5e, metalness: 0, roughness: 0.34, clearcoat: 1, clearcoatRoughness: 0.12 }, true);
+  const screwM = K.mat('stainless-cap-screw', { color: 0xc4cbd8, metalness: 1, roughness: 0.25 }, true);
+  const ribM = K.mat('brushed-anodised-cobalt-alu-rib', { color: 0x2458d0, metalness: 0.45, roughness: 0.3 }, true);
+  const wearM = K.mat('worn-bright-alu-edge', { color: 0xc8dcff, metalness: 1, roughness: 0.2 }, true);
+  const sockM = K.mat('socket-dark', { color: 0x1c1640, metalness: 0.3, roughness: 0.7 }, true);
+  const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+
+  /* ---- dimensions (metres) ---- */
+  const P = 0.1, TM = 0.05, TW = COLS * P + 2 * TM, TD = ROWS * P + 2 * TM, PLATE = 0.05, SLAB = 0.1, BOR = 0.05, GUT = 0.05, KERF = 0.014;
+  const WELL = 0.074, WR = 0.016, RAISE = 0.34, RS = 0.08;
+  let holes = 0, raised = 0, tablets = 0;
+
+  /* a tablet: a brushed plate with every day of its month cut through as a rounded well, diamond cut on every edge, a violet
+   * anodised floor under the wells, four cap screws at the corners */
+  const rrect = (sh, x, y, w, h, r) => { sh.moveTo(x + r, y); sh.lineTo(x + w - r, y); sh.quadraticCurveTo(x + w, y, x + w, y + r); sh.lineTo(x + w, y + h - r);
+    sh.quadraticCurveTo(x + w, y + h, x + w - r, y + h); sh.lineTo(x + r, y + h); sh.quadraticCurveTo(x, y + h, x, y + h - r); sh.lineTo(x, y + r); sh.quadraticCurveTo(x, y, x + r, y); return sh; };
+  const dayAt = (d) => [-TW / 2 + TM + (d % COLS + 0.5) * P, TD / 2 - TM - (Math.floor(d / COLS) + 0.5) * P];   /* (x, z): row 0 nearest the camera */
+  function tablet(k) {
+    const g = new THREE.Group();
+    const sh = rrect(new THREE.Shape(), -TW / 2, -TD / 2, TW, TD, 0.03);
+    for (let d = 0; d < MONTH[k]; d++) { const [x, z] = dayAt(d), hp = rrect(new THREE.Path(), x - WELL / 2, -z - WELL / 2, WELL, WELL, WR); sh.holes.push(hp); holes++; }
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: PLATE - 0.008, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 2, curveSegments: 6 });
+    geo.rotateX(-Math.PI / 2); geo.translate(0, 0.004, 0);
+    const plate = new THREE.Mesh(geo, [tabM, sideM]); plate.userData.txBevel = false; g.add(plate);
+    const floor = TXT.roundedBox(TW - 0.02, 0.01, TD - 0.02, 0.004, wellM); floor.position.y = 0.006; g.add(floor);
+    for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+      const s = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.015, 0.008, 24), screwM); s.position.set(sx * (TW / 2 - 0.024), PLATE + 0.002, sz * (TD / 2 - 0.024)); g.add(s);
+      const so = new THREE.Mesh(new THREE.CylinderGeometry(0.0065, 0.0065, 0.004, 6), sockM); so.position.set(s.position.x, PLATE + 0.005, s.position.z); so.userData.txBevel = false; g.add(so); }
+    /* a raised rim between each week row, and the top edges worn bright where the anodise has rubbed through */
+    for (let r = 1; r < ROWS; r++) { const zr = TD / 2 - TM - r * P; const rib = TXT.roundedBox(COLS * P - 0.01, 0.007, 0.012, 0.003, ribM); rib.position.set(0, PLATE + 0.0035, zr); g.add(rib); }
+    for (const [w, d, x, z] of [[TW - 0.03, 0.005, 0, TD / 2 - 0.004], [TW - 0.03, 0.005, 0, -TD / 2 + 0.004], [0.005, TD - 0.03, TW / 2 - 0.004, 0], [0.005, TD - 0.03, -TW / 2 + 0.004, 0]]) {
+      const e = TXT.roundedBox(w, 0.003, d, 0.0012, wearM); e.position.set(x, PLATE + 0.0005, z); e.userData.txBevel = false; g.add(e); }
+    g.userData.tablet = k; tablets++;
+    return g;
+  }
+
+  /* ---- THE PARENT SLAB, holding every month but the first; the first month's corner is cut away along a kerf ---- */
+  const SW = 2 * TW + GUT + 2 * BOR, SD = 3 * TD + 2 * GUT + 2 * BOR;
+  const cellC = (k) => [-SW / 2 + BOR + (k % 2) * (TW + GUT) + TW / 2, SD / 2 - BOR - Math.floor(k / 2) * (TD + GUT) - TD / 2];
+  const parent = new THREE.Group();
+  const cutW = BOR + TW + GUT / 2, cutD = BOR + TD + GUT / 2;     /* the corner piece the first month was cut out with */
+  { const back = TXT.roundedBox(SW, SLAB, SD - cutD - KERF, 0.012, slabM); back.position.set(0, SLAB / 2, -SD / 2 + (SD - cutD - KERF) / 2); parent.add(back);
+    const right = TXT.roundedBox(SW - cutW - KERF, SLAB, cutD, 0.012, slabM); right.position.set(SW / 2 - (SW - cutW - KERF) / 2, SLAB / 2, SD / 2 - cutD / 2); parent.add(right); }
+  for (let k = 1; k < NM; k++) { const t = tablet(k), [x, z] = cellC(k); t.position.set(x, SLAB, z); parent.add(t); }
+  /* the empty bay the first month left: its seat ring and four drilled screw holes */
+  shadowAll(parent); TXT.add(R, parent);
+
+  /* ---- THE FIRST MONTH, cut free and slid toward the camera ---- */
+  const footTex = CH.canvasTex(THREE, 128, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, w * 0.18, w / 2, h / 2, w / 2);
+    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const footM = new THREE.MeshBasicMaterial({ color: 0x140a3a, alphaMap: footTex, transparent: true, opacity: 0.75, depthWrite: false, fog: false });
+  footM.userData.txSurface = false;
+  const first = new THREE.Group();
+  { const pc = TXT.roundedBox(cutW, SLAB, cutD, 0.012, slabM); first.add(pc);
+    const t = tablet(0); t.position.set(-cutW / 2 + BOR + TW / 2, SLAB / 2, cutD / 2 - BOR - TD / 2); first.add(t);
+    first.userData.tab = t;
+    for (let d = 0; d < NUP; d++) {
+      const [x, z] = dayAt(d), b = TXT.roundedBox(RS, RAISE, RS, 0.014, enamM);
+      b.position.set(t.position.x + x, SLAB / 2 + 0.011 + RAISE / 2, t.position.z + z); b.userData.raisedDay = d; first.add(b); raised++;
+      /* the dark seat at its foot, where the block stands in its well */
+      const cs = new THREE.Mesh(new THREE.PlaneGeometry(RS * 1.9, RS * 1.9), footM); cs.rotation.x = -Math.PI / 2;
+      cs.position.set(b.position.x + 0.006, SLAB / 2 + PLATE + 0.0015, b.position.z - 0.006); cs.renderOrder = 2; cs.userData.txSurface = false; cs.userData.txBevel = false; first.add(cs); } }
+  first.position.set(-SW / 2 + cutW / 2 - 0.1, SLAB / 2, SD / 2 - cutD / 2 + 0.32); first.rotation.y = 0.07;
+  shadowAll(first); TXT.add(R, first);
+  TXT.contact(R, parent); TXT.contact(R, first);
+
+  /* ---- COUNTED BACK ---- */
+  { let rd = 0, tb = 0; R.scene.traverse((o) => { if (o.userData.raisedDay != null) rd++; if (o.userData.tablet != null) tb++; });
+    if (tb !== NM || tablets !== NM) throw new Error('the frame draws ' + tb + ' month tablets, FIG says ' + NM);
+    if (holes !== ND) throw new Error('the frame cuts ' + holes + ' day wells, FIG says ' + ND);
+    if (rd !== NUP || raised !== NUP) throw new Error('the frame raises ' + rd + ' days, FIG says ' + NUP); }
+  console.log('FRAME05 tablets ' + tablets + ', wells ' + holes + ', raised ' + raised + ', months ' + MONTH.join(' '));
+
+  /* ---- camera: low, raking, pushed in on the fourteen ---- */
+  first.updateMatrixWorld(true);
+  const fc = new THREE.Vector3(first.userData.tab.position.x, SLAB / 2 + 0.12, first.userData.tab.position.z + 0.05).applyMatrix4(first.matrixWorld);
+  const look = CH.aim(THREE, R, TXT, CAM, [fc.x, fc.y, fc.z], FOCUS_AT[0], FOCUS_AT[1], FOV);
+  TXT.frame(R, { fov: FOV, from: CAM, look }); R.camera.updateMatrixWorld(true);
+  /* every raised day in the frame, clear of the type */
+  { const hb = document.getElementById('dek').getBoundingClientRect();
+    first.traverse((o) => { if (o.userData.raisedDay == null) return; const p = new THREE.Vector3(); o.getWorldPosition(p); const q = CH.project(THREE, R, [p.x, p.y + RAISE / 2, p.z]);
+      if (q[0] < 40 || q[0] > 1040 || q[1] < hb.bottom + 10 || q[1] > 1200) throw new Error('raised day ' + o.userData.raisedDay + ' leaves its place at ' + q.map(Math.round)); }); }
+
+  TXT.deckRig(R, CH.rigSpec(W, 3.2, 4096), Object.assign(CH.rigOpts([0, 0, 0], { distance: 14, shadowFar: 40, normalBias: 0.01 }), { light: KEY }));
+  CH.unacne(R, 0.008);
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.5, fade: 200 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 200 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+{
+ "_note": "Every value is extracted from a claim quote by compute.py.",
+ "deploy_days_min": {
+  "value": 14,
+  "from": [
+   "c3"
+  ],
+  "basis": "days to deploy at a prepared site, a company floor"
+ },
+ "deploy_months_before": {
+  "value": 6,
+  "from": [
+   "c20"
+  ],
+  "basis": "Foxconn's stated deployment time before DSX POD, months"
+ },
+ "expected_year": {
+  "value": 2027,
+  "from": [
+   "c4"
+  ],
+  "basis": "year NVIDIA expects DSX POD, early in it"
+ },
+ "wistron_jobs_floor": {
+  "value": 500,
+  "from": [
+   "c5"
+  ],
+  "basis": "jobs Wistron's Fort Worth factory has created, a floor"
+ },
+ "ti_invest_busd": {
+  "value": 60,
+  "from": [
+   "c6"
+  ],
+  "basis": "Texas Instruments investment, billions of dollars, a floor"
+ },
+ "ti_plants": {
+  "value": 7,
+  "from": [
+   "c7"
+  ],
+  "basis": "chip plants in Texas and Utah together"
+ },
+ "partners_busd": {
+  "value": 500,
+  "from": [
+   "c10"
+  ],
+  "basis": "NVIDIA and partners' planned US production, billions, a ceiling"
+ },
+ "vdc": {
+  "value": 800,
+  "from": [
+   "c14"
+  ],
+  "basis": "DSX POD power architecture, volts direct current"
+ },
+ "rack_gpus": {
+  "value": 72,
+  "from": [
+   "c17"
+  ],
+  "basis": "Rubin GPUs in one Vera Rubin NVL72 rack"
+ },
+ "rack_cpus": {
+  "value": 36,
+  "from": [
+   "c17"
+  ],
+  "basis": "Vera CPUs in one Vera Rubin NVL72 rack"
+ },
+ "concept_container_ft": {
+  "value": 40,
+  "from": [
+   "c21"
+  ],
+  "basis": "length of TECO's DSX POD concept container, feet, an exhibit"
+ },
+ "modeled_days_before": {
+  "value": 183,
+  "from": [
+   "c20"
+  ],
+  "basis": "MODELED: six months as day wells at the mean Gregorian month, drawn only, never printed"
+ },
+ "concept_container_m": {
+  "value": 12.19,
+  "from": [
+   "c21"
+  ],
+  "basis": "TECO's concept container length in metres, converted for drawing only, never printed"
+ }
+}

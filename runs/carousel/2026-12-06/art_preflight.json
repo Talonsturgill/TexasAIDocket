@@ -1,0 +1,241 @@
+{
+  "version": 2,
+  "selected": [
+    1,
+    5,
+    9
+  ],
+  "inputs": {
+    "slides/slide-01.html": "b99accc8ee79ad03402d6acd4ed7ed0fa280927018eb9699950b40562670b920",
+    "render/slide-01.png": "e07f0d165674f451133ba03be4d76d3d69396bf58afc4684d74600b9901ace40",
+    "assets/js/deck/2026-12-06-houstonbox-bespoke.js": "67380547bc880f76291dcbfc10ccca19ab742b3609144de40a334bb031c27671",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-05.html": "f4f41c4c3e7c0849a2b4960921be7bace8c585a7f06f4a21542f3f0018fe5b93",
+    "render/slide-05.png": "19f3e5d114499f276204d252e04abd09e11196a3633b734e2ec0b3d1b797c984",
+    "slides/slide-09.html": "c35f1c2d620d18df0697b1b2873f77ce7e8aa2d5ac40626f1bde63cd6e6da078",
+    "render/slide-09.png": "c3e3de6d8d41b4ef52620d01b07f1b38d2de29d557c7e2f3dd102ef44ae9b8e2"
+  },
+  "value_measurements": [
+    {
+      "frame": "slide-01.png",
+      "median_L": 48.2,
+      "mid": 0.622,
+      "dark": 0.012,
+      "grey_mid": 0.05,
+      "vivid": 0.774,
+      "median_C": 46.7
+    },
+    {
+      "frame": "slide-05.png",
+      "median_L": 50.8,
+      "mid": 0.712,
+      "dark": 0.001,
+      "grey_mid": 0.087,
+      "vivid": 0.619,
+      "median_C": 48.4
+    },
+    {
+      "frame": "slide-09.png",
+      "median_L": 48.5,
+      "mid": 0.804,
+      "dark": 0.009,
+      "grey_mid": 0.219,
+      "vivid": 0.551,
+      "median_C": 34.9
+    }
+  ],
+  "review": {
+    "decision": "accept",
+    "source": "assembled by the showrunner from the slide critics' hand-backs at the panel round 3 cap (frame 9 reworked, critic 6.8, ships at its score)",
+    "inputs": {
+      "slides/slide-01.html": "b99accc8ee79ad03402d6acd4ed7ed0fa280927018eb9699950b40562670b920",
+      "render/slide-01.png": "e07f0d165674f451133ba03be4d76d3d69396bf58afc4684d74600b9901ace40",
+      "assets/js/deck/2026-12-06-houstonbox-bespoke.js": "67380547bc880f76291dcbfc10ccca19ab742b3609144de40a334bb031c27671",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-05.html": "f4f41c4c3e7c0849a2b4960921be7bace8c585a7f06f4a21542f3f0018fe5b93",
+      "render/slide-05.png": "19f3e5d114499f276204d252e04abd09e11196a3633b734e2ec0b3d1b797c984",
+      "slides/slide-09.html": "c35f1c2d620d18df0697b1b2873f77ce7e8aa2d5ac40626f1bde63cd6e6da078",
+      "render/slide-09.png": "c3e3de6d8d41b4ef52620d01b07f1b38d2de29d557c7e2f3dd102ef44ae9b8e2"
+    },
+    "frames": [
+      {
+        "slide": 1,
+        "role": "cover",
+        "subject": "A factory new teal high cube container stands open on the explainer studio sweep in a low three quarter view, its racks lit inside with gold coolant manifolds and cable looms landing on a coolant distribution unit at the sill, a worker in a navy vest and hard hat pointing in.",
+        "visual_consequence": "Without the headline a reader sees a whole machine room finished inside a shipping box, the gold marking the work done on it before it ships. The container fills over half the frame and reads at 432 px.",
+        "weakness": "The floor between the worker and the box is a flat ramp and the corner castings sit clean; the kit worker reads slightly smooth.",
+        "repair": "None: the slide critic scored it 8.1 ship in round 2; only the chassis comment changed since.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "slides/slide-01.html": "b99accc8ee79ad03402d6acd4ed7ed0fa280927018eb9699950b40562670b920",
+          "render/slide-01.png": "e07f0d165674f451133ba03be4d76d3d69396bf58afc4684d74600b9901ace40",
+          "assets/js/deck/2026-12-06-houstonbox-bespoke.js": "67380547bc880f76291dcbfc10ccca19ab742b3609144de40a334bb031c27671",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+        }
+      },
+      {
+        "slide": 5,
+        "role": "evidence",
+        "subject": "A slab of anodised cobalt aluminium with six month tablets of sunken day wells in calendar rows, the first tablet cut free along a kerf and slid forward, exactly fourteen peach enamel blocks standing on it in two week rows, on a warm peach sweep.",
+        "visual_consequence": "Fourteen raised days read at 432 px against six months of sunken wells, the computed contrast of Foxconn's own account, with no modeled count printed.",
+        "weakness": "The fourteen throw no long cast shadow across the wells behind them, and the cobalt reads glossy rather than brushed (slide critic round 3, 7.8).",
+        "repair": "Shipped at the round cap with the shortfall named for the panel.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-06-houstonbox-bespoke.js": "67380547bc880f76291dcbfc10ccca19ab742b3609144de40a334bb031c27671",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-05.html": "f4f41c4c3e7c0849a2b4960921be7bace8c585a7f06f4a21542f3f0018fe5b93",
+          "render/slide-05.png": "19f3e5d114499f276204d252e04abd09e11196a3633b734e2ec0b3d1b797c984"
+        }
+      },
+      {
+        "slide": 9,
+        "role": "close",
+        "subject": "From just above the prepared site, the closed teal container with gold door seals and locking bars arrives on its trailer along a gravel lane beside an empty warm concrete pad edged by fourteen counted precast curbs, with raw power and water stub-ups and a padmount transformer, live oak mottes on the horizon.",
+        "visual_consequence": "The close shows the finished box arriving at a site that has to be ready first, which is the dek's point. Gold stays on the container doors and every site stub is raw.",
+        "weakness": "The slide critic scored it 6.8. The stub-ups read as toy blue primitives, the middle distance is a flat green band and the oaks are flat crowns. The tractor is hidden behind the box after the showrunner straightened its articulation.",
+        "repair": "Shipped at the panel round 3 cap with the shortfall named.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-06-houstonbox-bespoke.js": "67380547bc880f76291dcbfc10ccca19ab742b3609144de40a334bb031c27671",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-09.html": "c35f1c2d620d18df0697b1b2873f77ce7e8aa2d5ac40626f1bde63cd6e6da078",
+          "render/slide-09.png": "c3e3de6d8d41b4ef52620d01b07f1b38d2de29d557c7e2f3dd102ef44ae9b8e2"
+        }
+      }
+    ]
+  },
+  "plan": {
+    "hardest_frame": 5,
+    "visual_argument": "The data center becomes a product. The camera walks round one teal container the way a buyer would, and every frame splits what the Houston factory finished, in gold, from what the site still owes, in raw steel and concrete: the box, its cut section, one rack's counted chips, the bay where the cabling is dressed, the clock of six months against fourteen days, the raw stubs under the gold flanges, the empty outline of the only published size, the Fort Worth shift, and the box arriving at a pad still waiting.",
+    "build_risk": "Frame 5 must make fourteen raised cells read against six months of sunken day wells at 432 px without printing the modeled count. Fallback after one repair: a raking studio view of the cut-out first tablet with the other five receding, the route the frame took.",
+    "distinct_from_recent": "A manufactured object and its factory and site, where the last four decks drew a lunar lander and cleanroom (December 5th), a transmission line and a strip chart (December 4th), survey stakes in cotton (December 3rd) and levy pillars in a Brazos pasture (December 2nd). Gold marks finished factory work, a use of the accent no recent deck has made."
+  },
+  "frame_inputs": {
+    "1": {
+      "slides/slide-01.html": "b99accc8ee79ad03402d6acd4ed7ed0fa280927018eb9699950b40562670b920",
+      "render/slide-01.png": "e07f0d165674f451133ba03be4d76d3d69396bf58afc4684d74600b9901ace40",
+      "assets/js/deck/2026-12-06-houstonbox-bespoke.js": "67380547bc880f76291dcbfc10ccca19ab742b3609144de40a334bb031c27671",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+    },
+    "5": {
+      "assets/js/deck/2026-12-06-houstonbox-bespoke.js": "67380547bc880f76291dcbfc10ccca19ab742b3609144de40a334bb031c27671",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-05.html": "f4f41c4c3e7c0849a2b4960921be7bace8c585a7f06f4a21542f3f0018fe5b93",
+      "render/slide-05.png": "19f3e5d114499f276204d252e04abd09e11196a3633b734e2ec0b3d1b797c984"
+    },
+    "9": {
+      "assets/js/deck/2026-12-06-houstonbox-bespoke.js": "67380547bc880f76291dcbfc10ccca19ab742b3609144de40a334bb031c27671",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-09.html": "c35f1c2d620d18df0697b1b2873f77ce7e8aa2d5ac40626f1bde63cd6e6da078",
+      "render/slide-09.png": "c3e3de6d8d41b4ef52620d01b07f1b38d2de29d557c7e2f3dd102ef44ae9b8e2"
+    }
+  },
+  "needs_review": [],
+  "shipped_inputs": {
+    "slides/slide-01.html": "b99accc8ee79ad03402d6acd4ed7ed0fa280927018eb9699950b40562670b920",
+    "slide-01.png": "e07f0d165674f451133ba03be4d76d3d69396bf58afc4684d74600b9901ace40",
+    "slides/slide-05.html": "f4f41c4c3e7c0849a2b4960921be7bace8c585a7f06f4a21542f3f0018fe5b93",
+    "slide-05.png": "19f3e5d114499f276204d252e04abd09e11196a3633b734e2ec0b3d1b797c984",
+    "slides/slide-09.html": "c35f1c2d620d18df0697b1b2873f77ce7e8aa2d5ac40626f1bde63cd6e6da078",
+    "slide-09.png": "c3e3de6d8d41b4ef52620d01b07f1b38d2de29d557c7e2f3dd102ef44ae9b8e2"
+  },
+  "encodings": [
+    {
+      "to": "slide-01.png",
+      "to_sha256": "e07f0d165674f451133ba03be4d76d3d69396bf58afc4684d74600b9901ace40",
+      "from_sha256": "e07f0d165674f451133ba03be4d76d3d69396bf58afc4684d74600b9901ace40",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-05.png",
+      "to_sha256": "19f3e5d114499f276204d252e04abd09e11196a3633b734e2ec0b3d1b797c984",
+      "from_sha256": "19f3e5d114499f276204d252e04abd09e11196a3633b734e2ec0b3d1b797c984",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-09.png",
+      "to_sha256": "c3e3de6d8d41b4ef52620d01b07f1b38d2de29d557c7e2f3dd102ef44ae9b8e2",
+      "from_sha256": "c3e3de6d8d41b4ef52620d01b07f1b38d2de29d557c7e2f3dd102ef44ae9b8e2",
+      "psnr_db": 999.0
+    }
+  ]
+}

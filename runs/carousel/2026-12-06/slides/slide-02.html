@@ -1,0 +1,303 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-06, frame 2 of 9, CUT OPEN. The teal container from frame 1 at standing eye height through a long lens
+     in the explainer studio. On the left its corrugated long wall still stands, with a louvred intake, a gland box and
+     conduits to a grimy sill; then it is sawn off to the sill, and the roof is sawn along the wall line, so the cut faces show
+     the wall in section: the pressed steel skin with its corrugation, the foam behind it and the white liner. Inside, a lit
+     machine room: a cold aisle of perforated tiles, a row of racks set back against the far wall, gold coolant lines and a
+     gold-cabled ladder tray overhead, warm strips on the ceiling. Each rack face carries FIG.rack_gpus green lamps, one per
+     GPU, computed and checked in code. Both ends of the box and of the row run out of the frame, checked in code, so no
+     rack count can be read. Gold only on factory finished cabling and piping. No logo, no legible text, no numeral. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:196px; width:936px; text-align:left">It will arrive as a machine room, not a crate</h1>
+<p class="dek" data-follow="24" style="left:74px; width:880px; font-size:27px; line-height:1.38; text-align:left">NVIDIA says the containers will reach customers with Vera Rubin infrastructure already integrated and tested. Foxconn calls DSX POD a design for complete AI factories inside modular containers.</p>
+<div class="lab plain" id="lab-vr" data-note="indigo pill like slides 3, 6 and 7, the accent never sits on type" style="font-size:25px">Vera Rubin, integrated and tested</div>
+
+<script>window.FIG = {"rack_gpus": 72};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-06-houstonbox-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 40, YAW = 26, EYE = 2.05, DIST = 8.3, KEY = { az: -35, el: 32 }, XC_PX = 290;
+const AIM = [1.0, 1.15, 0.2], AIM_AT = [600, 950];   /* the middle of the room on the page: the box owns the lower half */
+/* the box, in metres, the kit's 40 ft ISO proportions (never labelled): length along x, width along z, height up */
+const L = 12.192, WB = 2.438, H = 2.591, Z0 = WB / 2;
+const FLOOR = 0.17, ZCUT = Z0 - 0.045;        /* finished floor; the roof is sawn along the near wall line, so its cut face looks at the reader */
+const SKIN = 0.008, RIB = 0.036, FOAM = 0.11, LINER = 0.014;
+const RW = 0.6, RD = 1.07, RH = 1.95, ROOF_FOAM = 0.14;   /* racks 1.07 m deep, so the cold aisle runs about a metre in front of them */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Cut open", counter: "02 / 09", src: "c2 c12 c17 c18", fit: { min: 70, max: 92, maxLines: 2 } });
+  const FIG = window.FIG;
+  const GPUS = FIG.rack_gpus;
+  if (!(Number.isInteger(GPUS) && GPUS > 0)) throw new Error('FIG.rack_gpus must be a positive integer');
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 200, fog: 0, exposure: 0.8 });
+  const sweep = TXT.studio(R, { tone: 'explainer', w: 60, d: 10, h: 22, radius: 1.2, env: 0.8, hemi: 0.45, accentStrip: 0, wall: 0x1d58b8, top: 0x10307a, floor: 0xf0b07c });
+  sweep.position.z = 3.0;   /* the wall stands just behind the box, so the field above the roof is the blue wall, not the cove */
+
+  const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+  const box = (w, h, d, mat, x, y, z, parent) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); (parent || root).add(m); return m; };
+  const rbox = (w, h, d, r, mat, x, y, z, parent) => { const m = TXT.roundedBox(w, h, d, r, mat); m.position.set(x, y, z); (parent || root).add(m); return m; };
+
+  /* ---- materials ---- */
+  const teal = K.mat('container-teal-paint', { color: 0x1f6f80, metalness: 0.3, roughness: 0.4, clearcoat: 0.45, clearcoatRoughness: 0.3 }, true);
+  const tealDeep = K.mat('container-frame-paint', { color: 0x175868, metalness: 0.3, roughness: 0.48, clearcoat: 0.3 }, true);
+  const cutSteel = K.mat('cut-steel-brushed-metal', { color: 0xe4ecf2, metalness: 1, roughness: 0.25 }, true);
+  const foamTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => { g.fillStyle = '#ee9c86'; g.fillRect(0, 0, w, h); const r = CH.rng(5);
+    for (let i = 0; i < 2600; i++) { const a = 0.05 + r() * 0.12; g.fillStyle = r() < 0.5 ? 'rgba(150,60,60,' + a + ')' : 'rgba(255,220,200,' + a + ')'; g.beginPath(); g.arc(r() * w, r() * h, 0.6 + r() * 2.4, 0, 6.283); g.fill(); } }, [6, 1]);
+  const foam = new THREE.MeshStandardMaterial({ color: 0xffffff, map: foamTex, roughness: 0.92, metalness: 0 }); foam.name = 'pir-foam-insulation'; foam.userData.txSurface = false;
+  const liner = K.mat('liner-white-paint', { color: 0xf1f4f6, metalness: 0.1, roughness: 0.5 }, true);
+  const epoxy = K.mat('floor-epoxy-paint', { color: 0x9fc2c4, metalness: 0.05, roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.2 }, true);
+  const under = K.mat('underframe-steel-paint', { color: 0x1c3a4a, metalness: 0.3, roughness: 0.7 }, true);
+  const rackM = K.mat('rack-powder-coat-paint', { color: 0x283253, metalness: 0.35, roughness: 0.5 }, true);
+  const rackDark = K.mat('rack-manager-plastic', { color: 0x1a2140, metalness: 0.1, roughness: 0.6 }, true);
+  const valveM = K.mat('valve-body-cast-metal', { color: 0x3b4566, metalness: 0.8, roughness: 0.35 }, true);
+  const galv = K.mat('tray-galv-steel', { color: 0xb8c4cf, metalness: 1, roughness: 0.4 }, true);
+  const gold = CH.accentMat(K);                 /* factory finished cabling and piping, and nothing else */
+  gold.emissiveIntensity = 0.32; gold.roughness = 0.3;   /* the same factory gold, lit a step lower so it reads amber, not a yellow glare */
+  const goldCord = K.mat('hb-accent-cord-plastic', { color: CH.ACCENT, emissive: CH.ACCENT, emissiveIntensity: 0.5, metalness: 0.1, roughness: 0.45 }, true);
+
+  /* ---- the trapezoid pressing: outer flat, slope, inner flat, slope ---- */
+  const press = (u, pitch, depth, flat) => { const p = ((u % pitch) + pitch) % pitch, s = (pitch - 2 * flat) / 2;
+    if (p < flat) return 0; if (p < flat + s) return -depth * (p - flat) / s; if (p < 2 * flat + s) return -depth; return -depth * (1 - (p - 2 * flat - s) / s); };
+  const breaks = (u0, u1, pitch, flat) => { const s = (pitch - 2 * flat) / 2, out = [u0]; for (let b = Math.floor(u0 / pitch) * pitch; b < u1; b += pitch)
+      [b, b + flat, b + flat + s, b + 2 * flat + s].forEach((k) => { if (k > u0 && k < u1) out.push(k); }); out.push(u1); return out; };
+  /* a section shape from two edge functions of u, extruded `len`: caps (group 0) are the cut, sides (group 1) the faces */
+  const section = (u0, u1, fa, fb, uB) => { const us = uB, sh = new THREE.Shape(); sh.moveTo(us[0], fa(us[0]));
+    for (let i = 1; i < us.length; i++) sh.lineTo(us[i], fa(us[i])); for (let i = us.length - 1; i >= 0; i--) sh.lineTo(us[i], fb(us[i])); sh.closePath(); return sh; };
+  const extrude = (sh, len, mats) => { const g = new THREE.ExtrudeGeometry(sh, { depth: len, steps: 1, bevelEnabled: false, curveSegments: 1 }); const m = new THREE.Mesh(g, mats); m.userData.txBevel = false; return m; };
+
+  const root = new THREE.Group();
+  const X0 = -L / 2, X1 = L / 2;
+
+  /* ---- THE CAMERA: a long lens at standing eye height, turned YAW degrees so the saw cut shows; floor deck below the eye, ceiling above ---- */
+  const ya = YAW * Math.PI / 180, FROM = [AIM[0] + DIST * Math.sin(ya), EYE, Z0 + DIST * Math.cos(ya)];
+  const LOOK = CH.aim(THREE, R, TXT, FROM, AIM, AIM_AT[0], AIM_AT[1], FOV);
+  TXT.frame(R, { fov: FOV, from: FROM, look: LOOK }); R.camera.updateMatrixWorld(true);
+  /* where the near wall is sawn: XC_PX from the left edge, solved through the camera by bisection along the wall line */
+  const XC = (() => { let a = -8, b = 8; for (let k = 0; k < 50; k++) { const m = (a + b) / 2; if (CH.project(THREE, R, [m, 1.3, Z0])[0] < XC_PX) a = m; else b = m; } return (a + b) / 2; })();
+
+  /* ---- THE NEAR WALL, cut at the knee: skin, foam and liner in section. Shape (x, -z), extruded up ---- */
+  { const P = 0.278, D = RIB, F = 0.07;
+    const zOut = (u) => Z0 + press(u, P, D, F), zIn = (u) => zOut(u) - SKIN, zFoam = Z0 - D - SKIN - FOAM;
+    const toY = (f) => (u) => -f(u);
+    const wall = (u0, u1, top) => { const ub = breaks(u0, u1, P, F);
+      const mk = (fa, fb, mats) => { const m = extrude(section(0, 0, toY(fa), toY(fb), ub), top - FLOOR, mats); m.rotation.x = -Math.PI / 2; m.position.y = FLOOR; root.add(m); return m; };
+      mk(zOut, zIn, [cutSteel, teal]); mk(zIn, () => zFoam, [foam, foam]); mk(() => zFoam, () => zFoam - LINER, [liner, liner]); };
+    wall(X0 + 0.2, XC, H - 0.11);            /* the wall still standing, full height, on the left; right of the cut it is gone to the sill */
+    /* THE SAW CUT: the vertical end of the standing wall in section, steel, foam and liner, on the face toward the room */
+    const cy0 = FLOOR, cy1 = H - 0.11, ch = cy1 - cy0, zo = zOut(XC);
+    /* the saw ran at 45 degrees through the wall, so its solid cut face turns toward the reader: steel skin, foam, liner */
+    { const t = Z0 - (zFoam - LINER), wcap = t * Math.SQRT2;
+      const ctex = CH.canvasTex(THREE, 256, 64, (g, w, h) => { const ks = SKIN * 1.6 / t, kl = LINER / t;
+        g.fillStyle = '#cfd9e2'; g.fillRect(0, 0, w * ks, h); g.drawImage(foamTex.image, w * ks, 0, w * (1 - ks - kl), h);
+        g.fillStyle = '#f4f6f8'; g.fillRect(w * (1 - kl), 0, w * kl, h); g.fillStyle = 'rgba(120,40,40,0.35)'; g.fillRect(w * ks, 0, 2, h); g.fillRect(w * (1 - kl) - 2, 0, 2, h); });
+      const cm = new THREE.MeshStandardMaterial({ map: ctex, roughness: 0.85 }); cm.name = 'saw-cut-section-foam'; cm.userData.txSurface = false;
+      const c = new THREE.Mesh(new THREE.PlaneGeometry(wcap, ch), cm); c.position.set(XC + t / 2, cy0 + ch / 2, Z0 - t / 2); c.rotation.y = Math.PI / 4; c.userData.txBevel = false; root.add(c);
+      /* the wall's layers carried on to the cut line, a short wedge behind the face */
+      const fw = new THREE.Mesh(new THREE.BoxGeometry(t, ch, t * 0.98), foam); fw.position.set(XC + t / 2 - 0.004, cy0 + ch / 2, Z0 - t / 2 - t * 0.25); fw.scale.set(0.5, 1, 0.5); root.add(fw); }
+    /* the corrugated panel's hardware: a louvred intake, a gland box with conduits to the sill, an earth lug */
+    { const lx = XC - 1.05, ly = 1.55, lz = Z0 + 0.03;
+      rbox(1.0, 0.72, 0.06, 0.02, galv, lx, ly, lz);
+      for (let k = 0; k < 9; k++) { const bl = rbox(0.92, 0.012, 0.07, 0.004, K.mat('louvre-blade-alu-metal', { color: 0x8c99a8, metalness: 0.9, roughness: 0.35 }, true), lx, ly - 0.3 + k * 0.075, lz + 0.02); bl.rotation.x = -0.6; }
+      rbox(1.0, 0.03, 0.09, 0.008, galv, lx, ly + 0.375, lz + 0.02);
+      const gx = XC - 0.42, gy = 0.78;
+      rbox(0.36, 0.28, 0.14, 0.02, galv, gx, gy, Z0 + 0.06);
+      [-0.1, 0, 0.1].forEach((dx) => { const c = TXT.tube([[gx + dx, gy - 0.14, Z0 + 0.08], [gx + dx, 0.4, Z0 + 0.09], [gx + dx * 1.4, FLOOR + 0.06, Z0 + 0.09]], 0.018, galv, { segments: 16, radial: 10 }); root.add(c);
+        rbox(0.05, 0.03, 0.05, 0.008, galv, gx + dx, gy - 0.155, Z0 + 0.08); });
+      rbox(0.06, 0.1, 0.03, 0.01, K.mat('earth-lug-copper-metal', { color: 0xb5774a, metalness: 1, roughness: 0.35 }, true), XC - 1.7, 0.42, Z0 + 0.02); }
+    /* the near top side rail over the standing wall, cut with it */
+    rbox(XC - X0 - 0.2, 0.1, 0.06, 0.01, tealDeep, (X0 + 0.2 + XC) / 2, H - 0.06, Z0 - 0.03);
+    /* the bottom side rail, a C channel the wall stands on */
+    { const xl = X0 + 0.2, wl = XC - xl;
+      rbox(wl, 0.16, 0.05, 0.008, tealDeep, xl + wl / 2, 0.09, Z0 - 0.012);
+      rbox(wl, 0.014, 0.1, 0.004, tealDeep, xl + wl / 2, 0.165, Z0 - 0.05);
+      rbox(wl, 0.014, 0.1, 0.004, tealDeep, xl + wl / 2, 0.014, Z0 - 0.05);
+      /* right of the cut the sill is sawn too: the C channel rail, the plywood deck and its epoxy coat, in section */
+      const wr = X1 - 0.2 - XC, stex = CH.canvasTex(THREE, 64, 128, (g, w, h) => { const yy = (m) => h * (1 - m / FLOOR);
+        g.drawImage(foamTex.image, 0, 0, w, h);                                   /* the cut steel of the rail web, in the section colour */
+        g.fillStyle = '#e6c9a0'; g.fillRect(0, yy(FLOOR - 0.004), w, yy(FLOOR - 0.032) - yy(FLOOR - 0.004));   /* plywood */
+        g.fillStyle = '#9fc2c4'; g.fillRect(0, 0, w, yy(FLOOR - 0.004));         /* epoxy coat */
+        g.fillStyle = 'rgba(90,30,30,0.35)'; g.fillRect(0, yy(0.02), w, 2); g.fillRect(0, yy(0.15), w, 2);   /* the rail's flanges */
+        g.fillStyle = 'rgba(90,30,30,0.4)'; g.fillRect(0, yy(FLOOR - 0.032), w, 2); }, [Math.round(wr * 4), 1]);
+      const sm = new THREE.MeshStandardMaterial({ map: stex, emissive: 0xffffff, emissiveMap: stex, emissiveIntensity: 0.35, roughness: 0.85 });   /* the section face, kept readable in the sill's shade */ sm.name = 'sill-section-foam'; sm.userData.txSurface = false;
+      const sp = new THREE.Mesh(new THREE.PlaneGeometry(wr, FLOOR - 0.006), sm); sp.position.set(XC + wr / 2, 0.006 + (FLOOR - 0.006) / 2, Z0 + 0.002); sp.userData.txBevel = false; root.add(sp);
+      const blk = new THREE.Mesh(new THREE.BoxGeometry(wr, FLOOR - 0.01, 0.06), under); blk.position.set(XC + wr / 2, FLOOR / 2, Z0 - 0.03); root.add(blk); } }
+  /* ---- THE FAR WALL: skin and foam behind a white liner ---- */
+  box(L - 0.4, H - FLOOR - 0.12, SKIN * 2, teal, 0, (H + FLOOR - 0.12) / 2, -Z0 + 0.005);
+  box(L - 0.4, H - FLOOR - 0.13, FOAM, foam, 0, (H + FLOOR - 0.13) / 2, -Z0 + RIB + FOAM / 2);
+  const zLinerFar = -Z0 + RIB + FOAM + LINER / 2;
+  box(L - 0.4, H - FLOOR - 0.13, LINER, liner, 0, (H + FLOOR - 0.13) / 2, zLinerFar);
+  /* ---- THE ROOF, cut back over the aisle: shallow transverse pressings, foam and the ceiling liner. Shape (x, y), extruded along z ---- */
+  { const P = 0.23, D = 0.032, F = 0.06, ub = breaks(X0 + 0.2, X1 - 0.2, P, F), len = ZCUT + Z0;
+    const yOut = (u) => H + press(u, P, D, F), yIn = (u) => yOut(u) - SKIN, yFoam = H - D - SKIN - ROOF_FOAM;
+    const mk = (fa, fb, mats) => { const m = extrude(section(0, 0, fa, fb, ub), len, mats); m.position.z = -Z0; root.add(m); return m; };
+    mk(yOut, yIn, [cutSteel, teal]);
+    mk(yIn, () => yFoam, [foam, foam]);
+    mk(() => yFoam, () => yFoam - LINER, [liner, liner]);
+    /* the far top side rail */
+    rbox(L - 0.4, 0.1, 0.06, 0.01, tealDeep, 0, H - 0.06, -Z0 + 0.03); }
+  const CEIL = H - 0.02 - SKIN - 0.09 - LINER;
+  /* ---- THE FLOOR: underframe and a finished epoxy deck ---- */
+  box(L - 0.4, 0.12, WB - 0.1, under, 0, 0.08, 0);
+  box(L - 0.4, 0.03, WB - 0.12, epoxy, 0, FLOOR - 0.015, 0);
+  /* the cold aisle: a run of perforated tiles in front of the rack faces, cool under the warm strips */
+  { const tex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { g.fillStyle = '#b9d6e6'; g.fillRect(0, 0, w, h); g.fillStyle = '#3d5c86';
+      for (let j = 18; j < h - 14; j += 11) for (let k = 18; k < w - 14; k += 11) g.fillRect(k, j, 6, 6); g.strokeStyle = '#7f98b4'; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6); }, [Math.round((L - 0.4) / 0.6), 1]);
+    const tile = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.45, metalness: 0.35 }); tile.name = 'cold-aisle-tile-metal'; tile.userData.txSurface = false;
+    const t = new THREE.Mesh(new THREE.BoxGeometry(L - 0.4, 0.012, 0.6), tile); t.position.set(0, FLOOR + 0.006, 0.7 - 0.25); t.userData.txBevel = false; root.add(t); }
+  /* grime at the sill: a dark, uneven band where the box meets the floor */
+  { const gt = CH.canvasTex(THREE, 1024, 64, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(255,255,255,1)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      const r = CH.rng(9); g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 260; i++) { g.fillStyle = 'rgba(0,0,0,' + (r() * 0.5) + ')'; g.fillRect(r() * w, 0, 2 + r() * 30, h * r()); } });
+    const gm = new THREE.MeshBasicMaterial({ color: 0x1a2a3a, alphaMap: gt, transparent: true, opacity: 0.75, depthWrite: false }); gm.name = 'sill-grime-dirt'; gm.userData.txSurface = false;
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(L - 0.4, 0.16), gm); sg.position.set(0, 0.09, Z0 + 0.016); sg.userData.txBevel = false; root.add(sg);
+    const fg = CH.canvasTex(THREE, 64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    const fm = new THREE.MeshBasicMaterial({ color: 0x3a1f6e, alphaMap: fg, transparent: true, opacity: 0.55, depthWrite: false }); fm.name = 'floor-contact-shadow'; fm.userData.txSurface = false;
+    const fs = new THREE.Mesh(new THREE.PlaneGeometry(L, 0.7), fm); fs.rotation.x = -Math.PI / 2; fs.position.set(0, 0.003, Z0 + 0.35); fs.userData.txBevel = false; R.scene.add(fs);
+    /* scuffs on the bay floor along the sill: tyre and pallet marks, drawn soft */
+    const sc = CH.canvasTex(THREE, 1024, 128, (g, w, h) => { const r = CH.rng(31); g.clearRect(0, 0, w, h);
+      for (let i = 0; i < 26; i++) { g.strokeStyle = 'rgba(255,255,255,' + (0.1 + r() * 0.25) + ')'; g.lineWidth = 3 + r() * 6; g.beginPath(); const x = r() * w, y = r() * h; g.moveTo(x, y); g.quadraticCurveTo(x + 20 + r() * 60, y + (r() - 0.5) * 30, x + 40 + r() * 140, y + (r() - 0.5) * 40); g.stroke(); } });
+    const scm = new THREE.MeshBasicMaterial({ color: 0x4a3060, alphaMap: sc, transparent: true, opacity: 0.22, depthWrite: false }); scm.name = 'floor-scuff-dirt'; scm.userData.txSurface = false;
+    const scp = new THREE.Mesh(new THREE.PlaneGeometry(L, 0.8), scm); scp.rotation.x = -Math.PI / 2; scp.position.set(0, 0.004, Z0 + 0.5); scp.userData.txBevel = false; R.scene.add(scp);
+    /* the bay floor itself: warm troweled epoxy over concrete, running out of the frame */
+    const bt = CH.canvasTex(THREE, 512, 512, (g, w, h) => { g.fillStyle = '#e9a979'; g.fillRect(0, 0, w, h); const r = CH.rng(77);
+      for (let i = 0; i < 900; i++) { g.fillStyle = r() < 0.5 ? 'rgba(170,90,70,0.03)' : 'rgba(255,225,190,0.04)'; g.beginPath(); g.arc(r() * w, r() * h, 0.6 + r() * 2, 0, 6.283); g.fill(); }
+      g.strokeStyle = 'rgba(140,70,60,0.35)'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, h * 0.5); g.lineTo(w, h * 0.5); g.stroke(); }, [10, 2]);
+    const bm = new THREE.MeshStandardMaterial({ map: bt, emissive: 0xffffff, emissiveMap: bt, emissiveIntensity: 0.28, roughness: 0.5, metalness: 0.0 });   /* warm bounce off the bay floor */ bm.name = 'bay-floor-epoxy-paint'; bm.userData.txSurface = false;
+    const bp = new THREE.Mesh(new THREE.PlaneGeometry(40, 9), bm); bp.rotation.x = -Math.PI / 2; bp.position.set(0, 0.006, Z0 + 4.4); bp.receiveShadow = true; bp.userData.txBevel = false; R.scene.add(bp); }
+
+  /* ---- THE RACK FACE, painted: power shelves, compute trays, a band of switch trays. Drawn to illustrate ---- */
+  const LAY = [];
+  { const push = (t, n) => { for (let i = 0; i < n; i++) LAY.push(t); };
+    push('tor', 1); push('pwr', 3); push('blank', 1); push('cmp', 9); push('nvs', 9); push('cmp', 9); push('blank', 1); push('pwr', 3); }
+  const NU = LAY.length, TRAYS = LAY.filter((t) => t === 'cmp').length, PER_TRAY = GPUS / TRAYS;
+  if (!Number.isInteger(PER_TRAY)) throw new Error('FIG.rack_gpus ' + GPUS + ' does not divide over ' + TRAYS + ' compute trays');
+  const lampsDrawn = [];
+  const paintFace = (g, w, h, emis, seed) => { const r = CH.rng(seed), uh = h / NU;
+    g.fillStyle = emis ? '#000' : '#161c33'; g.fillRect(0, 0, w, h);
+    const led = (x, y, c, s) => { if (!emis) { g.fillStyle = '#2b3350'; g.fillRect(x - s, y - s, 2 * s, 2 * s); return; }
+      const gr = g.createRadialGradient(x, y, 0, x, y, s * 3); gr.addColorStop(0, c); gr.addColorStop(0.35, c); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - s * 3, y - s * 3, s * 6, s * 6); };
+    LAY.forEach((t, i) => { const y = i * uh + 1.5, hh = uh - 3;
+      if (!emis) {
+        const face = { tor: '#3a4468', pwr: '#7d89a6', blank: '#202842', cmp: '#9fa9c2', nvs: '#323c62' }[t];
+        g.fillStyle = face; g.fillRect(8, y, w - 16, hh);
+        g.fillStyle = 'rgba(255,255,255,0.18)'; g.fillRect(8, y, w - 16, 1.5); g.fillStyle = 'rgba(0,0,30,0.45)'; g.fillRect(8, y + hh - 1.5, w - 16, 1.5);
+        g.fillStyle = '#4a5478'; g.fillRect(0, y, 8, hh); g.fillRect(w - 8, y, 8, hh);
+        if (t === 'cmp') { g.fillStyle = 'rgba(30,36,70,0.55)'; for (let k = 26; k < w * 0.7; k += 5) for (let j = y + 4; j < y + hh - 3; j += 4) g.fillRect(k + ((j / 4) % 2) * 2, j, 2.4, 2);
+          g.fillStyle = '#7d879f'; g.fillRect(12, y + 3, 8, hh - 6); g.fillRect(w - 20, y + 3, 8, hh - 6);
+          g.fillStyle = '#1b2240'; g.fillRect(w * 0.74, y + 4, w * 0.16, hh - 8); }
+        if (t === 'nvs') { g.fillStyle = '#10142a'; for (let k = 0; k < 18; k++) g.fillRect(22 + k * (w - 60) / 18, y + 4, (w - 60) / 18 - 3, hh - 8); }
+        if (t === 'tor') { g.fillStyle = '#10142a'; for (let k = 0; k < 24; k++) g.fillRect(20 + k * (w - 50) / 24, y + 3, (w - 50) / 24 - 2, hh - 6); }
+        if (t === 'pwr') { g.fillStyle = 'rgba(40,46,80,0.7)'; for (let k = 0; k < 6; k++) { g.beginPath(); g.arc(30 + k * (w - 60) / 5.4, y + hh / 2, hh * 0.36, 0, 6.283); g.fill(); } }
+      }
+      if (t === 'cmp') for (let q = 0; q < PER_TRAY; q++) { led(w * 0.42 + q * 14, y + hh / 2, '#5dff8a', 1.9); if (emis) lampsDrawn[seed] = (lampsDrawn[seed] || 0) + 1; }   /* one green lamp per GPU */
+      if (t === 'nvs') for (let k = 0; k < 18; k += 3) if (r() < 0.7) led(24 + k * (w - 60) / 18, y + 4, '#6fb6ff', 0.9);
+      if (t === 'pwr') led(w - 26, y + hh / 2, '#6fb6ff', 1.8);
+      if (t === 'tor') for (let k = 0; k < 24; k += 4) led(21 + k * (w - 50) / 24, y + 3, '#6fb6ff', 0.9);
+    }); };
+  const faces = [0, 1, 2].map((v) => { const map = CH.canvasTex(THREE, 256, 1024, (g, w, h) => paintFace(g, w, h, false, 11 + v)), em = CH.canvasTex(THREE, 256, 1024, (g, w, h) => paintFace(g, w, h, true, 11 + v));
+    const m = new THREE.MeshStandardMaterial({ map, emissive: 0xffffff, emissiveMap: em, emissiveIntensity: 2.2, metalness: 0.45, roughness: 0.4 }); m.name = 'rack-face-plastic'; m.userData.txSurface = false; return m; });
+  [11, 12, 13].forEach((sd) => { if (lampsDrawn[sd] !== GPUS) throw new Error('a rack face draws ' + lampsDrawn[sd] + ' GPU lamps, FIG.rack_gpus says ' + GPUS); });
+  document.body.dataset.rackGpus = GPUS;
+
+  /* ---- THE ROW, against the far liner, faces to the aisle; longer than the window so both ends leave the frame ---- */
+  const NR = 19, XOFF = 0.17, zBack = zLinerFar + LINER / 2 + 0.03, zc = zBack + RD / 2, zf = zBack + RD;
+  const FACE_H = 1.74, FACE_Y0 = FLOOR + 0.1, uMeters = FACE_H / NU;
+  const row = new THREE.Group(); root.add(row);
+  const bundleTops = [];
+  for (let i = 0; i < NR; i++) {
+    const x = (i - (NR - 1) / 2) * RW + XOFF, rk = new THREE.Group(); rk.position.set(x, 0, zc); row.add(rk); rk.userData.rack = true;
+    rbox(0.02, RH - 0.08, RD, 0.006, rackM, -RW / 2 + 0.01, FLOOR + 0.08 + (RH - 0.08) / 2, 0, rk);
+    rbox(RW, 0.04, RD, 0.01, rackM, 0, FLOOR + RH - 0.02, 0, rk);
+    rbox(RW - 0.02, 0.08, RD - 0.06, 0.01, rackDark, 0, FLOOR + 0.04, 0, rk);
+    for (const sx of [-1, 1]) rbox(0.035, RH - 0.12, 0.04, 0.008, rackM, sx * (RW / 2 - 0.03), FLOOR + 0.08 + (RH - 0.12) / 2, RD / 2 - 0.03, rk);
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(0.5, FACE_H), faces[i % 3]); face.position.set(-0.02, FACE_Y0 + FACE_H / 2, RD / 2 - 0.05); rk.add(face);
+    /* the vertical cable manager on the right, with its fingers */
+    const xm = RW / 2 - 0.045;
+    rbox(0.05, FACE_H, 0.06, 0.01, rackDark, xm, FACE_Y0 + FACE_H / 2, RD / 2 - 0.04, rk);
+    for (let k = 0; k < 14; k++) rbox(0.056, 0.012, 0.03, 0.004, rackM, xm, FACE_Y0 + 0.06 + k * (FACE_H - 0.12) / 13, RD / 2 - 0.005, rk);
+    /* gold patch cords: each compute tray to the manager, and one bundle up the manager to the top */
+    const zF = RD / 2 - 0.045;
+    LAY.forEach((t, k) => { if (t !== 'cmp' && t !== 'tor') return; const y = FACE_Y0 + FACE_H - (k + 0.5) * uMeters, xs = -0.02 - 0.25 + 0.5 * 0.82;
+      const c = TXT.tube([[xs, y, zF], [xs + 0.02, y - 0.004, zF + 0.035], [xm - 0.03, y - 0.03, zF + 0.04], [xm, y - 0.05, zF + 0.02]], 0.0045, goldCord, { segments: 16, radial: 6 }); c.userData.txBevel = false; rk.add(c); });
+    const yb0 = FACE_Y0 + 0.2, yb1 = FLOOR + RH + 0.01;
+    [-0.012, 0.012].forEach((dx) => { const b = TXT.tube([[xm + dx, yb0, zF + 0.012], [xm + dx, (yb0 + yb1) / 2, zF + 0.016], [xm + dx, yb1 - 0.05, zF + 0.012], [xm + dx * 0.5, yb1 + 0.06, zF - 0.08], [xm, yb1 + 0.08, zF - 0.3]], 0.011, gold, { segments: 40, radial: 10 }); b.userData.txBevel = false; rk.add(b); });
+    bundleTops.push([x + xm, FACE_Y0 + FACE_H * 0.93, zc + zF + 0.016]);
+  }
+  /* ---- THE COOLANT LINES along the rack tops, supply and return, each dropping into every rack through a coupling ---- */
+  const yTop = FLOOR + RH, xa = X0 + 0.3, xb = X1 - 0.3;
+  const CEIL0 = H - 0.032 - SKIN - ROOF_FOAM - LINER, pipes = [[CEIL0 - 0.07, zf + 0.06, 0.032], [CEIL0 - 0.07, zf - 0.12, 0.032]];
+  pipes.forEach(([y, z, r]) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(r, r, xb - xa, 28), gold); p.rotation.z = Math.PI / 2; p.position.set(0, y, z); p.name = 'coolant-line'; root.add(p);
+    for (let i = 0; i < NR; i++) { const x = (i - (NR - 1) / 2) * RW + XOFF - 0.12 + (z < zf - 0.3 ? 0.1 : 0);
+      const dl = y - yTop - 0.03, drop = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.55, r * 0.55, dl, 18), gold); drop.position.set(x, yTop + 0.03 + dl / 2, z); root.add(drop);
+      rbox(0.07, 0.035, 0.07, 0.01, valveM, x, yTop + 0.03, z, root);
+      const hdl = rbox(0.09, 0.012, 0.02, 0.005, valveM, x + 0.03, yTop + 0.06, z + 0.04, root); hdl.rotation.y = 0.5;
+      const sad = new THREE.Mesh(new THREE.TorusGeometry(r * 1.05, 0.006, 8, 24), galv); sad.position.set(x + 0.25, y, z); sad.rotation.y = Math.PI / 2; root.add(sad); } });
+  const trayGold = [];
+  /* a galvanised ladder tray for the bundles */
+  { const yt = CEIL0 - 0.17, zt = zf + 0.42;   /* hung over the cold aisle on rods from the ceiling */
+    for (let x = xa + 0.4; x < xb; x += 1.2) for (const dz of [-0.17, 0.17]) { const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, CEIL0 - yt, 8), galv); rod.position.set(x, (CEIL0 + yt) / 2, zt + dz); root.add(rod); } rbox(xb - xa, 0.05, 0.012, 0.004, galv, 0, yt + 0.025, zt - 0.15, root); rbox(xb - xa, 0.05, 0.012, 0.004, galv, 0, yt + 0.025, zt + 0.15, root);
+    for (let x = xa; x < xb; x += 0.3) rbox(0.02, 0.012, 0.3, 0.003, galv, x, yt, zt, root);
+    for (let k = 0; k < 4; k++) { const t = TXT.tube([[xa, yt + 0.02, zt - 0.09 + k * 0.06], [xb, yt + 0.02, zt - 0.09 + k * 0.06]], 0.016, k % 2 ? gold : K.mat('tray-cable-plastic', { color: 0x2c3a78, roughness: 0.55 }, true), { segments: 4, radial: 10 }); t.userData.txBevel = false; root.add(t); if (k % 2) trayGold.push([zt - 0.09 + k * 0.06, yt + 0.02]); } }
+
+  shadowAll(root); TXT.add(R, root); TXT.contact(R, root);
+
+  /* ---- interior light: warm white strips on the ceiling over the aisle, each with a lamp, so the room glows inside the teal shell ---- */
+  for (let x = -6; x <= 6; x += 0.9) { const pl = new THREE.PointLight(0xffe7c8, 0.8, 3.0, 2); pl.position.set(x, CEIL0 - 0.12, 0.55); R.scene.add(pl);
+    for (const zz of [0.25, 0.95]) { const strip = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.018, 0.07), new THREE.MeshBasicMaterial({ color: 0xfff1de })); strip.position.set(x, CEIL0 - 0.01, zz); strip.userData.txBevel = false; strip.material.name = 'led-strip-glass'; strip.material.userData.txSurface = false; R.scene.add(strip); } }
+
+  /* light pooling on the cold aisle from the ceiling strips */
+  for (let x = -5.4; x <= 6; x += 1.2) { const sp = new THREE.SpotLight(0xffe0b8, 9, 3.2, 0.62, 0.85, 2); sp.position.set(x, CEIL0 - 0.04, zf + 0.5); sp.target.position.set(x, FLOOR, zf + 0.55); R.scene.add(sp); R.scene.add(sp.target); }
+
+  /* the strips also wash the rack faces from above the aisle, so each face shades from warm at the top to cool at its foot */
+  for (let x = -5.7; x <= 6; x += 0.9) { const sp = new THREE.SpotLight(0xffd9ae, 10, 3.4, 0.75, 0.9, 2); sp.position.set(x, CEIL0 - 0.05, zf + 0.8); sp.target.position.set(x + 0.1, 1.0, zf); R.scene.add(sp); R.scene.add(sp.target); }
+
+  /* ---- HONEST: both ends of the box and of the row run out of the frame, so no rack count can be read ---- */
+  { const pts = [[X0, 1.2, 0], [X1, 1.2, 0], [(-(NR - 1) / 2) * RW + XOFF - RW / 2, 1.2, zf], [((NR - 1) / 2) * RW + XOFF + RW / 2, 1.2, zf]].map((p) => CH.project(THREE, R, p)[0]);
+    if (!(pts[0] < -40 && pts[2] < -40 && pts[1] > CH.W + 40 && pts[3] > CH.W + 40)) throw new Error('an end of the box or the row is in frame, so a rack count could be read: ' + pts.map((v) => v.toFixed(0)).join(','));
+    let n = 0; row.traverse((o) => { if (o.userData.rack) n++; }); if (n !== NR) throw new Error('row built ' + n + ' racks, meant ' + NR);
+    const shown = (CH.W / (CH.project(THREE, R, [RW, 0, zf])[0] - CH.project(THREE, R, [0, 0, zf])[0]));
+    if (shown >= NR - 2) throw new Error('the window shows nearly the whole row'); }
+
+  CH.KEY_SCALE = 0.8;   /* this frame's key a step down, so the ceiling strips model the rack faces */
+  TXT.deckRig(R, CH.rigSpec(W, 14, 4096), Object.assign(CH.rigOpts([0, 1.2, 0], { distance: 30, shadowFar: 80, normalBias: 0.012 }), { light: KEY }));
+  CH.unacne(R, 0.012);
+
+  /* ---- the one pill: the gold bundle it names, by a short leader ---- */
+  { const el = document.getElementById('lab-vr'), b = el.getBoundingClientRect();
+    /* the gold tray cable it names, at the point on the page under the pill */
+    const x = 1008 - Math.round(b.width), zT = trayGold[0][0], yT = trayGold[0][1];
+    const xw = (() => { let a = -6, c = 6; for (let k = 0; k < 50; k++) { const m = (a + c) / 2; if (CH.project(THREE, R, [m, yT, zT])[0] < x + b.width * 0.62) a = m; else c = m; } return (a + c) / 2; })();
+    const tgtW = [xw, yT, zT], tS = CH.project(THREE, R, tgtW), roofS = CH.project(THREE, R, [xw, H, Z0]);
+    const y = Math.round(roofS[1] - b.height - 30);
+    el.style.left = x + 'px'; el.style.top = y + 'px';
+    CH.leader(THREE, R, [tS[0], y + b.height], tgtW, 'lab-vr');
+    if (tS[1] - (y + b.height) > 260) throw new Error('the leader runs too long');
+    const dek = document.querySelector('.dek').getBoundingClientRect(); if (dek.bottom > y - 8 && dek.right > x) throw new Error('the pill collides with the dek'); }
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.5, fade: 220 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.42, height: 170 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

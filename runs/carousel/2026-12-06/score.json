@@ -1,0 +1,198 @@
+{
+ "weighted_score": 7.45,
+ "judges": [
+  7.45,
+  7.1,
+  7.6
+ ],
+ "spread": 0.5,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.5,
+   "weight": 0.22,
+   "judges": [
+    7.5,
+    6.6,
+    7.5
+   ]
+  },
+  "deck_coherence": {
+   "score": 8.0,
+   "weight": 0.12,
+   "judges": [
+    8.0,
+    7.5,
+    8.0
+   ]
+  },
+  "claim_integrity": {
+   "score": 8.0,
+   "weight": 0.2,
+   "judges": [
+    8.0,
+    7.5,
+    8.5
+   ]
+  },
+  "story_and_stakes": {
+   "score": 6.5,
+   "weight": 0.16,
+   "judges": [
+    6.5,
+    7.0,
+    6.5
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.0,
+    7.5
+   ]
+  },
+  "voice": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    6.8,
+    7.0
+   ]
+  },
+  "variety": {
+   "score": 8.0,
+   "weight": 0.1,
+   "judges": [
+    8.0,
+    7.5,
+    8.0
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": true,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "artwork_weakest_frames": [
+  {
+   "slide": 7,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Flat cobalt floor, blown bloom, hairline outline with no mass.",
+     "fix": "Low three-quarter camera, raised tape strip with edge shadow, raking bay light, worker at the far end."
+    },
+    {
+     "judge": 2,
+     "problem": "Bare floor, hotspot, faint outline, speck worker.",
+     "fix": "Raked low camera corner to corner, large tape case, worker at midpoint, soft key."
+    },
+    {
+     "judge": 3,
+     "problem": "No dominant subject, mannequin worker, mid floor hotspot, magenta case off palette.",
+     "fix": "Low long camera so the tape runs off the bottom edge, worker at the far end, broader softbox, recolour the case."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Flanges under an unexplained underside, empty pink floor, 800 VDC leader on a site stub.",
+     "fix": "Stub height camera, flanges above their stubs with even gaps, crop the floor, leader on the container's own power flange."
+    },
+    {
+     "judge": 3,
+     "problem": "Toy flanges at no legible scale, underside not identifiable.",
+     "fix": "Show a corner casting and corrugated end wall, boots and torque wrench, real flange proportions with bolt rings."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Flat lime prairie, low-poly oaks, container a quarter of the frame.",
+     "fix": "Push in and lower so doors and pad fill half the frame, warm key, long curb shadows."
+    },
+    {
+     "judge": 2,
+     "problem": "Game-asset grass, billboard oaks, flat noon light.",
+     "fix": "Lit dense grass, warm low key with long shadows, modelled oaks, push in to 60 percent."
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Thin section outline, flat ISO end, dead floor wedge.",
+     "fix": "Wall thickness and corrugation in section, contact shadow, raise camera."
+    },
+    {
+     "judge": 3,
+     "problem": "Cut section reads as flat elevation, tiled rack faces.",
+     "fix": "Rotate camera 20 to 25 degrees, show cut wall thickness, light interior from ceiling strips."
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Brackets read as one row's count, dead lower third.",
+     "fix": "Aim each pill at one package of its type, carry the board into the bottom third."
+    },
+    {
+     "judge": 3,
+     "problem": "Leaders end on brackets, not packages.",
+     "fix": "End each leader on one package with a dot."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Generic kit facade, uniform crowd carpet.",
+     "fix": "Lower oblique, two or three workers large in the foreground, panel joints and grime."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Flat brown interior, truss behind headline, cropped reel.",
+     "fix": "Lit rack faces, camera down and in so type sits on plain wall."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 3,
+ "rounds": 3,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 3,
+ "at_cap": true,
+ "rung": null,
+ "shortfall": "at the round cap the finished deck ships at 7.45, 0.55 under the 8.0 top rung. Name that in the email and the run record",
+ "craft_floor": "capped",
+ "craft_note": "at the round cap the craft floor stands down. The art median 7.5 is under 8.5 and the deck ships as it is. Name it in the run record"
+}

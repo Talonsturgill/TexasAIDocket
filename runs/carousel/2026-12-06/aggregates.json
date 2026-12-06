@@ -1,0 +1,77 @@
+{
+ "date": "2026-12-06",
+ "_note": "Every count or duration the deck states, with the claim it was quoted from or the code that computed it.",
+ "aggregates": [
+  {
+   "phrase": "14 days",
+   "slide": "caption.txt",
+   "kind": "duration",
+   "value": 14,
+   "quoted_from": "c3",
+   "quote": "enabling deployment at a prepared site in as little as 14 days."
+  },
+  {
+   "phrase": "six months",
+   "slide": "caption.txt",
+   "kind": "duration",
+   "value": 6,
+   "quoted_from": "c20",
+   "quote": "deployment time from six months to as little as 14 days"
+  },
+  {
+   "phrase": "72 Rubin GPUs",
+   "slide": "slide-03.html",
+   "kind": "count",
+   "value": 72,
+   "quoted_from": "c17",
+   "quote": "72 Rubin GPUs, 36 Vera CPUs"
+  },
+  {
+   "phrase": "36 Vera CPUs",
+   "slide": "slide-03.html",
+   "kind": "count",
+   "value": 36,
+   "quoted_from": "c17",
+   "quote": "72 Rubin GPUs, 36 Vera CPUs"
+  },
+  {
+   "phrase": "Six months",
+   "slide": "slide-05.html",
+   "kind": "duration",
+   "value": 6,
+   "quoted_from": "c20",
+   "quote": "deployment time from six months to as little as 14 days"
+  },
+  {
+   "phrase": "14 days",
+   "slide": "slide-05.html",
+   "kind": "duration",
+   "value": 14,
+   "quoted_from": "c20",
+   "quote": "deployment time from six months to as little as 14 days"
+  },
+  {
+   "phrase": "500 jobs",
+   "slide": "slide-08.html",
+   "kind": "count",
+   "value": 500,
+   "quoted_from": "c5",
+   "quote": "Wistron’s Fort Worth, Texas, factory has created more than 500 jobs building advanced computing systems."
+  },
+  {
+   "phrase": "six first party accounts",
+   "slide": "first_comment.txt",
+   "kind": "count",
+   "value": 6,
+   "computed_by": "the count of distinct source documents the first comment groups the deck's claim ids under"
+  },
+  {
+   "phrase": "14 day",
+   "slide": "slide-09.html",
+   "kind": "duration",
+   "value": 14,
+   "quoted_from": "c3",
+   "quote": "enabling deployment at a prepared site in as little as 14 days."
+  }
+ ]
+}

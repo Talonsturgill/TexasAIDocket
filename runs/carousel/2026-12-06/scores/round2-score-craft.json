@@ -1,0 +1,17 @@
+{"lens":"craft","round":2,
+"criteria":[
+{"name":"artwork_craft","weight":0.22,"score":6.8,"why":"Bespoke as briefed, LOOK V2 holds, three frames showstopper adjacent (1, 3, 8). More than one frame on a default: slide 9 cropped trailer, grey concrete band, riser into site line, corner ring, cloned trees. Slide 7 thin outline on empty teal, blocky tape case touching footer, navy smudge plate. Slide 6 underside merges with the type wash, billboard trees. Slide 4 flat brown rack slab, headline over red truss. Slide 2 blotchy low-res side textures."},
+{"name":"deck_coherence","weight":0.12,"score":7.8,"why":"Spine intact, container motif changes state across 1, 2, 4, 7, 9, gold means connection throughout. Slides 5 and 7 sit slightly outside the blue."},
+{"name":"claim_integrity","weight":0.20,"score":8.5,"why":"Every numeral traces to figures.json and a primary claim. Absences scoped. Modeled wells labelled. c21 is medium confidence but framed as a concept."},
+{"name":"story_and_stakes","weight":0.16,"score":7.0,"why":"What, who and when are clear. Texas stake stated generally, no site, utility or body, nothing to act on."},
+{"name":"sequence_and_momentum","weight":0.10,"score":7.3,"why":"Cover earns the swipe, 2 pays, 6 turns. Slide 8 a sidebar. Close ends on a question."},
+{"name":"voice","weight":0.10,"score":6.8,"why":"Clean. Attribution heavy on six of nine deks, slide 5 reads as a method note. Little Texas texture."},
+{"name":"variety","weight":0.10,"score":7.5,"why":"Bespoke mix and cutaway opening diverge. Explainer palette and container subject familiar."}],
+"weighted_score":7.41,"hard_fails":[],"ship":false,
+"one_sentence_fix":"Rebuild slide 9 as the arrival: a prepared pad with stub-ups and a lit transformer in the lower half, the whole trailer turning in at true scale, no grey band, footer zone clear.",
+"artwork_weakest_frames":[
+{"slide":9,"problem":"No subject owns the frame, container cropped, grey band, riser in site line, corner ring, cloned oaks.","fix":"Raise and push the camera, pad with stub-ups fills lower half, whole trailer mid frame, riser out of footer, delete the ring."},
+{"slide":7,"problem":"Thin outline on empty teal, primitive tape case touching footer, navy smudge under dek.","fix":"Low camera behind a modelled tape case, blade along the near edge to a hook, larger worker at midpoint, seat dek on open floor."},
+{"slide":6,"problem":"Underside merges with type wash, billboard trees.","fix":"Saturated indigo underside with lit rim, filleted flanges, type above the edge on open sky, crop the trees."},
+{"slide":4,"problem":"Flat brown rack slab, headline over busy truss.","fix":"Rack fronts with status lights, lower camera so headline sits on plain wall."},
+{"slide":2,"problem":"Blotchy low-res vent and junction textures, repeated rack module.","fix":"Modelled louvres, plain painted box, rack row set back on a lit aisle floor."}]}

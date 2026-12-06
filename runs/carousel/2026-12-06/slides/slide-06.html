@@ -1,0 +1,301 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-06, frame 6 of 9, THE PLUG (rework). The camera lies on the slab UNDER the container, between its steel
+     stands, looking out of the front end at a low raking sun. The underside crops the top of the frame. Out in the bright opening
+     three raw site stubs stand on a sawn, cure blotched pour (a galvanized conduit sweep with a coupling, a blue riser with a
+     gate valve, a galvanized fibre duct out of a polymer handhole), each under its own gold factory connection with one even
+     air gap, computed and checked. A worker's boots and a torque wrench stand beside them. Gold is the accent and means only
+     work finished in the Houston factory. The 800 VDC pill reads FIG.vdc. No logo, no legible text, no numeral in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:300px; width:430px; text-align:left">The site still supplies power, water and networking</h1>
+<p class="dek" data-follow="20" style="left:74px; width:410px; font-size:24px; line-height:1.38; text-align:left">NVIDIA says the units connect to a prepared site's power, water and networking. The design itself runs on an 800 VDC architecture. The first focus is large greenfield AI infrastructure that is liquid cooled.</p>
+<div class="lab plain" id="lab-vdc" style="font-size:28px"></div>
+
+<script>window.FIG = {"vdc": 800};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-06-houstonbox-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 42, CAM = [0.36, 0.42, -3.5], KEY = { az: -66, el: 11 };
+const GAP_AT = [822, 410];                 /* the air gap, a little above centre of the lower half */
+const SLAB = 0.18, PIER = 1.08, CB = SLAB + PIER;   /* slab top, stand height, container underside */
+const CL = 12.192, CW = 2.438;
+const ZS = [-1.3, -1.1, -0.9];           /* the services stagger in depth toward the front end, power nearest the camera */
+const SZ = ZS[1];
+const XS = [-0.14, -0.55, -0.9];          /* power, water, networking; +x is screen left, so power stands nearest the type column */
+const S = 1.3;                             /* stubs and connections drawn a size up so the meeting reads at feed size; drawn to illustrate */
+const AIR = 0.11;                          /* the one even air gap between every stub and its factory connection, metres */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Not plug and play", counter: "06 / 09", src: "c13 c16 c14 c15", fit: { min: 48, max: 64, maxLines: 4 } });
+  const FIG = window.FIG;
+  if (!(Number.isInteger(FIG.vdc) && FIG.vdc > 0)) throw new Error('FIG.vdc must be a positive integer');
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.03, far: 4000 });
+  const rng = CH.rng(20261206 + 6);
+  const cyl = (r0, r1, h, mat, seg) => new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, h, seg || 40), mat);
+  const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+  const box3 = (o) => new THREE.Box3().setFromObject(o);
+
+  /* ---- materials ---- */
+  const gold = K.mat('hb-accent-anodised-metal', { color: CH.ACCENT, emissive: CH.ACCENT, emissiveIntensity: 0.65, metalness: 0.45, roughness: 0.3 }, true);   /* the accent: factory work and nothing else */
+  gold.userData.txSurface = 'metal';
+  const spangle = (seed) => CH.canvasTex(THREE, 512, 512, (g, w, h) => { const r = CH.rng(seed); g.fillStyle = '#c6ccd2'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 900; i++) { const x = r() * w, y = r() * h, n = 5 + Math.floor(r() * 4), rad = 5 + r() * 14, v = 192 + Math.floor(r() * 34);
+      g.fillStyle = 'rgb(' + v + ',' + (v + 4) + ',' + (v + 10) + ')'; g.beginPath(); for (let k = 0; k < n; k++) { const a = k / n * 6.283 + r() * 0.6, d = rad * (0.6 + r() * 0.5); g.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d); } g.closePath(); g.fill(); }
+    for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(150,135,120,' + (0.08 + r() * 0.12) + ')'; g.fillRect(0, r() * h, w, 1 + r() * 4); }
+    const gr = g.createLinearGradient(0, h, 0, h * 0.8); gr.addColorStop(0, 'rgba(110,92,84,0.55)'); gr.addColorStop(1, 'rgba(110,92,84,0)'); g.fillStyle = gr; g.fillRect(0, h * 0.8, w, h * 0.2); }, [1, 1]);
+  const galv = K.mat('galv-steel-conduit', { color: 0xf2f4f6, map: spangle(31), metalness: 0.25, roughness: 0.66 }, true);
+  const galvDull = K.mat('galv-steel-flange', { color: 0xe4e8ec, map: spangle(47), metalness: 0.8, roughness: 0.55 }, true);
+  const standM = K.mat('galv-steel-stand', { color: 0xd6dce2, map: spangle(59), metalness: 0.6, roughness: 0.62 }, true);
+  const bluePipe = K.mat('blue-water-pipe-paint', { color: 0x2f6fd0, metalness: 0.15, roughness: 0.4, clearcoat: 0.45, clearcoatRoughness: 0.35 }, true);
+  const valveM = K.mat('valve-cast-iron-paint', { color: 0x234f9e, metalness: 0.3, roughness: 0.6 }, true);
+  const innerduct = K.mat('blue-hdpe-innerduct-plastic', { color: 0x3c86e8, metalness: 0, roughness: 0.42, clearcoat: 0.3 }, true);
+  const bushing = K.mat('conduit-bushing-plastic', { color: 0x3a3f6a, roughness: 0.55 }, true);
+  const boltM = K.mat('bolt-zinc-steel', { color: 0xd4d8de, metalness: 0.9, roughness: 0.3 }, true);
+  const plateM = K.mat('mount-plate-paint', { color: 0x6276d8, metalness: 0.3, roughness: 0.5 }, true);
+  const chrome = K.mat('torque-wrench-chrome-metal', { color: 0xe8ecf2, metalness: 1, roughness: 0.18 }, true);
+  const gripM = K.mat('wrench-grip-rubber', { color: 0x2a3060, roughness: 0.7 }, true);
+  const contPaint = K.mat('container-paint', { color: 0x168374, metalness: 0.05, roughness: 0.55 }, true); contPaint.userData.txSurface = 'paint';
+  const underPaint = K.mat('container-underframe-paint', { color: 0x4446c0, emissive: 0x23248a, emissiveIntensity: 0.4, metalness: 0.2, roughness: 0.6 }, true);
+  const hhTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { g.fillStyle = '#7d8a86'; g.fillRect(0, 0, w, h);
+    for (let y = 8; y < h; y += 16) for (let x = 8; x < w; x += 16) { g.fillStyle = 'rgba(40,52,60,0.35)'; g.fillRect(x - 3, y - 1, 6, 2); g.fillRect(x - 1, y - 3, 2, 6); }   /* non slip, no text */
+    for (let i = 0; i < 1200; i++) { g.fillStyle = 'rgba(' + (rng() < 0.5 ? '40,40,50' : '220,220,210') + ',0.15)'; g.fillRect(rng() * w, rng() * h, 2, 2); } });
+  const hhLid = K.mat('polymer-conc-handhole-lid', { color: 0xffffff, map: hhTex, roughness: 0.8 }, true); hhLid.userData.txSurface = 'concrete';
+  const hhRim = K.mat('polymer-conc-handhole-rim', { color: 0x5e6a70, roughness: 0.75 }, true);
+
+  /* ---- THE POUR: broom finish, wide saw cuts, cure blotching, chalk lines, grime rings at the stubs ---- */
+  const PW = 8.4, PD = 20, PX = 0, PZ = -7.2;          /* pad spans x -4.2..4.2, z -17.2..2.8 */
+  const uv = (x, z, ppm) => [(x - PX + PW / 2) * ppm, (PZ + PD / 2 - z) * ppm];
+  const padTex = CH.canvasTex(THREE, 1024, 2438, (g, w, h) => {
+    const ppm = w / PW;
+    g.fillStyle = '#f4c288'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 160; i++) { const x = rng() * w, y = rng() * h, r = (0.4 + rng() * 1.3) * ppm, gr = g.createRadialGradient(x, y, 0, x, y, r), c = rng() < 0.5 ? '252,224,196' : '168,118,100';   /* cure blotching */
+      gr.addColorStop(0, 'rgba(' + c + ',' + (0.26 + rng() * 0.24) + ')'); gr.addColorStop(0.7, 'rgba(' + c + ',0.08)'); gr.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+    for (let i = 0; i < 2600; i++) { const x = rng() * w, y = rng() * h, r = 4 + rng() * 26, gr = g.createRadialGradient(x, y, 0, x, y, r), c = rng() < 0.5 ? '240,220,198' : '160,132,122';
+      gr.addColorStop(0, 'rgba(' + c + ',' + (0.05 + rng() * 0.08) + ')'); gr.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+    for (let i = 0; i < 9000; i++) { g.fillStyle = 'rgba(' + (rng() < 0.5 ? '90,74,86' : '252,238,222') + ',' + (0.2 + rng() * 0.3) + ')'; g.fillRect(rng() * w, rng() * h, 1 + rng() * 2, 1 + rng() * 2); }
+    /* saw cuts: a dark kerf with a pale ravelled lip on each side */
+    const cut = (x0, y0, x1, y1) => { g.lineCap = 'round'; g.strokeStyle = 'rgba(246,230,212,0.55)'; g.lineWidth = 8; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+      g.strokeStyle = 'rgba(52,38,56,0.95)'; g.lineWidth = 4.5; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
+    for (let zz = 2.8 - 1.9; zz > -17.2; zz -= 3.6) { const y = uv(0, zz, ppm)[1]; cut(0, y, w, y + (rng() - 0.5) * 4); }
+    [-2.1, -0.95, 0.95, 2.1].forEach((xx) => { const x = uv(xx, 0, ppm)[0]; cut(x, 0, x + 3, h); });
+    /* grime rings where each stand enters the pour */
+    [-0.3, -CL / 2, -CL + 0.3].forEach((zz) => [-1, 1].forEach((sx) => { const [u, v] = uv(sx * (CW / 2 - 0.2), zz, ppm), r = 0.5 * ppm, gr = g.createRadialGradient(u, v, 0.2 * ppm, u, v, r); gr.addColorStop(0, 'rgba(96,72,78,0.6)'); gr.addColorStop(1, 'rgba(96,72,78,0)'); g.fillStyle = gr; g.fillRect(u - r, v - r, 2 * r, 2 * r); }));
+    /* blue chalk through the services row and square to it */
+    g.strokeStyle = 'rgba(70,120,235,0.65)'; g.lineWidth = 3; { const y = uv(0, SZ, ppm)[1]; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y + 2); g.stroke();
+      for (let i = 0; i < 900; i++) { g.fillStyle = 'rgba(80,130,240,' + (rng() * 0.25) + ')'; g.fillRect(rng() * w, y + (rng() - 0.5) * 10, 2, 2); } }
+    /* grime rings: a damp dark halo and a splash of fines round each stub */
+    XS.forEach((x, i) => { const [u, v] = uv(x, ZS[i], ppm), r = 0.55 * ppm, gr = g.createRadialGradient(u, v, 0.08 * ppm, u, v, r);
+      gr.addColorStop(0, 'rgba(92,70,78,0.7)'); gr.addColorStop(0.45, 'rgba(112,86,90,0.35)'); gr.addColorStop(1, 'rgba(112,86,90,0)'); g.fillStyle = gr; g.fillRect(u - r, v - r, 2 * r, 2 * r);
+      for (let i = 0; i < 300; i++) { const a = rng() * 6.283, d = (0.15 + rng() * 0.45) * ppm; g.fillStyle = 'rgba(80,62,64,' + (0.2 + rng() * 0.4) + ')'; g.fillRect(u + Math.cos(a) * d, v + Math.sin(a) * d, 1 + rng() * 3, 1 + rng() * 3); } });
+  });
+  padTex.wrapS = padTex.wrapT = THREE.ClampToEdgeWrapping;
+  const padBump = CH.canvasTex(THREE, 512, 1219, (g, w, h) => { g.fillStyle = '#808080'; g.fillRect(0, 0, w, h); const ppm = w / PW;
+    for (let i = 0; i < 3000; i++) { const x = rng() * w, y = rng() * h, r = 2 + rng() * 6; g.fillStyle = 'rgba(' + (rng() < 0.5 ? '255,255,255' : '0,0,0') + ',0.06)'; g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill(); }   /* trowel mottle, no broom streaks */
+    for (let i = 0; i < 6000; i++) { g.fillStyle = rng() < 0.5 ? 'rgba(0,0,0,0.3)' : 'rgba(255,255,255,0.25)'; g.fillRect(rng() * w, rng() * h, 1, 1); }
+    g.strokeStyle = '#000'; g.lineWidth = 2.5; for (let zz = 2.8 - 1.9; zz > -17.2; zz -= 3.6) { const y = uv(0, zz, ppm)[1]; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+    [-2.1, -0.95, 0.95, 2.1].forEach((xx) => { const x = uv(xx, 0, ppm)[0]; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }); });
+  padBump.colorSpace = THREE.NoColorSpace; padBump.wrapS = padBump.wrapT = THREE.ClampToEdgeWrapping;
+  const padTop = new THREE.MeshPhysicalMaterial({ map: padTex, bumpMap: padBump, bumpScale: 2.2, roughness: 0.88, metalness: 0 }); padTop.name = 'conc-pad-top'; padTop.userData.txSurface = 'concrete';
+  const padSide = K.mat('conc-pad-edge', { color: 0xd2ad8e, roughness: 0.95 }, true);
+  { const body = TXT.roundedBox(PW, SLAB, PD, 0.03, padSide); body.position.set(PX, SLAB / 2 - 0.004, PZ); body.receiveShadow = true; body.castShadow = true; TXT.add(R, body);
+    const top = new THREE.Mesh(new THREE.PlaneGeometry(PW - 0.04, PD - 0.04), padTop); top.rotation.x = -Math.PI / 2; top.position.set(PX, SLAB + 0.001, PZ); top.receiveShadow = true; top.userData.txBevel = false; TXT.add(R, top); }
+
+  /* ---- THE CONTAINER on galvanized steel stands; plain paint, no operator text, no speckle ---- */
+  const box = K.make('shipping_container', { color: 0x168374, rust: 0, seed: 6 });
+  box.traverse((m) => { if (!m.isMesh || !m.material) return; const n = m.material.name || '';
+    if (n === 'cont-corten-paint') m.material = contPaint;
+    if (n === 'cont-underframe-steel') m.material = underPaint;
+    if (/csc-plate/.test(n)) m.visible = false; });
+  box.rotation.y = Math.PI; box.position.set(0, CB, -CL / 2);
+  shadowAll(box); TXT.add(R, box);
+  /* THE UNDERSIDE: one saturated indigo paint, channel cross-members with a lit lower flange, and a sunlit front sill as its edge */
+  { const ut = CH.canvasTex(THREE, 256, 1024, (g, w, h) => { g.fillStyle = '#4a46d6'; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 40; i++) { const x = rng() * w, y = rng() * h, r = 30 + rng() * 90, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(' + (rng() < 0.5 ? '60,52,190' : '104,100,232') + ',0.22)'); gr.addColorStop(1, 'rgba(80,76,210,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); } });
+    const um = new THREE.MeshPhysicalMaterial({ map: ut, roughness: 0.55, metalness: 0.1, emissive: 0x3330a8, emissiveIntensity: 0.5 }); um.name = 'container-floor-underside-paint'; um.userData.txSurface = 'paint';
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(CW - 0.1, CL - 0.1), um); pl.rotation.x = Math.PI / 2; pl.position.set(0, CB + 0.15, -CL / 2); pl.receiveShadow = true; pl.userData.txBevel = false; TXT.add(R, pl);
+    const webM = K.mat('container-crossmember-web-paint', { color: 0x3d3ac4, emissive: 0x2a2796, emissiveIntensity: 0.45, metalness: 0.2, roughness: 0.55 }, true);
+    const lipM = K.mat('container-crossmember-flange-paint', { color: 0x6e6cf0, emissive: 0x4643c4, emissiveIntensity: 0.3, metalness: 0.25, roughness: 0.45 }, true);
+    for (let z = -0.25; z > -CL + 0.3; z -= 0.6) { const web = TXT.roundedBox(CW - 0.14, 0.12, 0.014, 0.005, webM); web.position.set(0, CB + 0.09, z); TXT.add(R, web);
+      const lip = TXT.roundedBox(CW - 0.14, 0.014, 0.07, 0.006, lipM); lip.position.set(0, CB + 0.032, z); TXT.add(R, lip); }
+    /* the front sill: the end's bottom rail, the low sun full on it, a pale lit chamfer along its lower edge */
+    const sillM = K.mat('container-end-sill-paint', { color: 0x7d7cff, emissive: 0x4c48d0, emissiveIntensity: 0.5, metalness: 0.2, roughness: 0.4 }, true);
+    const rimM = K.mat('container-sill-lit-edge-paint', { color: 0xd8d6ff, emissive: 0xb4b0ff, emissiveIntensity: 0.75, metalness: 0.1, roughness: 0.35 }, true);
+    const sill = TXT.roundedBox(CW + 0.02, 0.17, 0.16, 0.03, sillM); sill.position.set(0, CB + 0.085, -0.08); sill.castShadow = true; TXT.add(R, sill);
+    const edge = TXT.roundedBox(CW + 0.03, 0.03, 0.05, 0.014, rimM); edge.position.set(0, CB + 0.012, -0.16); TXT.add(R, edge); }
+  const stand = () => { const g = new THREE.Group();
+    const base = TXT.roundedBox(0.46, 0.025, 0.46, 0.006, standM); base.position.y = 0.0125; g.add(base);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { const n = cyl(0.016, 0.016, 0.03, boltM, 6); n.position.set(a * 0.17, 0.04, b * 0.17); g.add(n); const r = cyl(0.008, 0.008, 0.06, boltM, 8); r.position.set(a * 0.17, 0.055, b * 0.17); g.add(r); });
+    const col = TXT.roundedBox(0.18, PIER - 0.06, 0.18, 0.012, standM); col.position.y = PIER / 2; g.add(col);
+    const tp = TXT.roundedBox(0.36, 0.025, 0.36, 0.006, standM); tp.position.y = PIER - 0.0125; g.add(tp);
+    for (let k = 0; k < 4; k++) { const gu = TXT.extrude([[0, 0], [0.13, 0], [0, 0.22]], 0.012, standM, { bevel: false }); const q = new THREE.Group(); gu.position.set(0.09, 0.025, -0.006); q.add(gu); q.rotation.y = k * Math.PI / 2; g.add(q); }
+    const grout = TXT.roundedBox(0.52, 0.02, 0.52, 0.008, K.mat('grout-conc-pad', { color: 0xcfc0b0, roughness: 0.97 }, true)); grout.position.y = 0.005; g.add(grout);
+    return shadowAll(g); };
+  [-0.3, -CL / 2, -CL + 0.3].forEach((z) => [-1, 1].forEach((s) => { const st = stand(); st.position.set(s * (CW / 2 - 0.2), SLAB, z); TXT.add(R, st); TXT.contact(R, st, { opacity: 0.85 }); }));
+
+  /* ---- THREE FACTORY CONNECTIONS, gold, hanging from the underside (built about y = 0 at the underside) ---- */
+  /* every lathe profile has its corners rounded: each corner becomes a short arc of radius r, so no flange edge is a knife */
+  const fillet = (pts, r, n) => { const out = [pts[0]]; n = n || 5;
+    for (let i = 1; i < pts.length - 1; i++) { const P = pts[i], A = pts[i - 1], B = pts[i + 1];
+      const la = Math.hypot(A[0] - P[0], A[1] - P[1]), lb = Math.hypot(B[0] - P[0], B[1] - P[1]), ta = Math.min(r, la * 0.45) / la, tb = Math.min(r, lb * 0.45) / lb;
+      const p0 = [P[0] + (A[0] - P[0]) * ta, P[1] + (A[1] - P[1]) * ta], p2 = [P[0] + (B[0] - P[0]) * tb, P[1] + (B[1] - P[1]) * tb];
+      for (let k = 0; k <= n; k++) { const t = k / n, u = 1 - t; out.push([u * u * p0[0] + 2 * u * t * P[0] + t * t * p2[0], u * u * p0[1] + 2 * u * t * P[1] + t * t * p2[1]]); } }
+    out.push(pts[pts.length - 1]); return out; };
+  const turned = (pts, r, mat, seg) => { const m = TXT.lathe(fillet(pts, r), mat, { segments: seg || 72 }); m.userData.txBevel = false; return m; };
+  const dome = (mat) => turned([[0, 0], [0.016, 0], [0.016, -0.007], [0.008, -0.017], [0, -0.019]], 0.005, mat, 20);
+  const plate = (w, d) => { const p = TXT.roundedBox(w, 0.025, d, 0.011, plateM); p.position.y = -0.0125; return p; };
+  const weld = (rad) => { const t = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.009, 10, 64), gold); t.rotation.x = Math.PI / 2; t.position.y = -0.027; return t; };
+  const cPower = new THREE.Group(); {
+    cPower.add(plate(0.42, 0.34));
+    const hs = TXT.roundedBox(0.3, 0.12, 0.24, 0.045, gold); hs.position.y = -0.087; hs.userData.txBevel = false; cPower.add(hs);
+    cPower.add(turned([[0, -0.13], [0.112, -0.13], [0.112, -0.15], [0.09, -0.165], [0.09, -0.222], [0.102, -0.232], [0.102, -0.252], [0.064, -0.258], [0.05, -0.248], [0, -0.248]], 0.009, gold));
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { const bo = dome(boltM); bo.position.set(a * 0.155, -0.025, b * 0.13); cPower.add(bo); }); }
+  const cWater = new THREE.Group(); {
+    cWater.add(plate(0.44, 0.44));
+    cWater.add(turned([[0, -0.02], [0.135, -0.02], [0.135, -0.03], [0.1, -0.05], [0.1, -0.15], [0.168, -0.162], [0.168, -0.196], [0.118, -0.2], [0.112, -0.206], [0, -0.206]], 0.012, gold));
+    for (let k = 0; k < 8; k++) { const a = (k + 0.5) / 8 * Math.PI * 2, b = dome(boltM); b.position.set(Math.cos(a) * 0.138, -0.196, Math.sin(a) * 0.138); cWater.add(b); } }
+  const cFibre = new THREE.Group(); {
+    cFibre.add(plate(0.24, 0.24));
+    cFibre.add(turned([[0, -0.02], [0.075, -0.02], [0.075, -0.035], [0.05, -0.05], [0.055, -0.088], [0.072, -0.094], [0.072, -0.128], [0.036, -0.134], [0.031, -0.178], [0.022, -0.184], [0, -0.184]], 0.008, gold));
+    for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2, rib = TXT.roundedBox(0.008, 0.03, 0.01, 0.003, gold); rib.position.set(Math.cos(a) * 0.073, -0.111, Math.sin(a) * 0.073); rib.rotation.y = -a; cFibre.add(rib); } }
+  const conns = [cPower, cWater, cFibre];
+  conns.forEach((c, i) => { c.userData.factory = ['power', 'water', 'networking'][i]; c.position.set(XS[i], CB, ZS[i]); c.scale.setScalar(S); shadowAll(c); TXT.add(R, c); });
+
+  /* ---- THREE SITE STUBS, raw, each built to a length that leaves exactly AIR under its connection ---- */
+  const grimeSkirt = (r) => TXT.lathe([[0, 0.0], [r + 0.11, 0.0], [r + 0.085, 0.012], [r + 0.04, 0.03], [r + 0.012, 0.042], [r, 0.044]], K.mat('grout-conc-skirt', { color: 0xc9b6a4, roughness: 0.97 }, true), { segments: 48 });
+  const buildPower = (L) => { const g = new THREE.Group(), r = 0.07;
+    /* a conduit sweep: it leaves the slab heading toward the camera side and turns up through a long radius bend */
+    const pts = []; for (let k = 0; k <= 16; k++) { const a = k / 16 * Math.PI / 2; pts.push([0, -0.06 + 0.2 * Math.sin(a) * 1.0, -0.2 + 0.2 * (1 - Math.cos(a)) * 0 - 0.2 * Math.cos(a) + 0.2]); }
+    const sweep = TXT.tube([[0, -0.06, -0.24], [0, -0.04, -0.12], [0, 0.03, -0.035], [0, 0.12, 0], [0, 0.16, 0]], r, galv, { segments: 40, radial: 32 }); sweep.userData.txBevel = false; g.add(sweep);
+    const sk = grimeSkirt(r); sk.position.set(0, 0, -0.08); sk.scale.set(1, 1, 1.6); g.add(sk);
+    const t = cyl(r, r, L, galv, 48); t.position.y = 0.16 + L / 2; g.add(t);
+    const top = 0.16 + L;
+    const cpl = cyl(r + 0.014, r + 0.014, 0.09, galvDull, 48); cpl.position.y = top - 0.06; g.add(cpl);
+    for (let k = 0; k < 2; k++) { const rg = new THREE.Mesh(new THREE.TorusGeometry(r + 0.014, 0.004, 6, 40), galvDull); rg.rotation.x = Math.PI / 2; rg.position.y = top - 0.105 + k * 0.09; g.add(rg); }
+    const bu = cyl(r + 0.01, r - 0.008, 0.03, bushing, 40); bu.position.y = top + 0.0; g.add(bu);
+    const hole = cyl(r - 0.024, r - 0.024, 0.004, K.mat('conduit-bore-dark', { color: 0x1d2448, roughness: 0.9 }, true), 32); hole.position.y = top + 0.016; g.add(hole);
+    const lug = TXT.roundedBox(0.03, 0.04, 0.02, 0.006, galvDull); lug.position.set(r + 0.01, 0.3, 0); g.add(lug);
+    return g; };
+  const buildWater = (L) => { const g = new THREE.Group(), r = 0.1;
+    g.add(grimeSkirt(r));
+    const lo = cyl(r, r, 0.16, bluePipe, 56); lo.position.y = 0.08; g.add(lo);
+    /* a gate valve: flanged cast body, bonnet, stem and handwheel */
+    const vb = TXT.roundedBox(0.26, 0.16, 0.2, 0.04, valveM); vb.position.y = 0.24; g.add(vb);
+    [0.155, 0.325].forEach((y) => { const f = cyl(0.15, 0.15, 0.025, valveM, 48); f.position.y = y; g.add(f);
+      for (let k = 0; k < 8; k++) { const a = (k + 0.5) / 8 * Math.PI * 2, b = cyl(0.01, 0.01, 0.04, boltM, 6); b.position.set(Math.cos(a) * 0.125, y, Math.sin(a) * 0.125); g.add(b); } });
+    const bon = TXT.roundedBox(0.1, 0.1, 0.1, 0.02, valveM); bon.position.set(0, 0.24, -0.15); g.add(bon);
+    const stem = cyl(0.012, 0.012, 0.16, boltM, 12); stem.rotation.x = Math.PI / 2; stem.position.set(0, 0.24, -0.24); g.add(stem);
+    const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.009, 8, 40), galvDull); wheel.position.set(0, 0.24, -0.31); g.add(wheel);
+    for (let k = 0; k < 4; k++) { const sp = TXT.roundedBox(0.15, 0.012, 0.01, 0.003, galvDull); sp.rotation.z = k * Math.PI / 4; sp.position.set(0, 0.24, -0.31); g.add(sp); }
+    const hi = cyl(r, r, L, bluePipe, 56); hi.position.y = 0.34 + L / 2; g.add(hi);
+    const top = 0.34 + L;
+    const fl = cyl(0.165, 0.165, 0.03, galvDull, 56); fl.position.y = top - 0.015; g.add(fl);
+    const hub = cyl(r + 0.02, r + 0.008, 0.05, galvDull, 56); hub.position.y = top - 0.055; g.add(hub);
+    for (let k = 0; k < 8; k++) { const a = (k + 0.5) / 8 * Math.PI * 2, b = cyl(0.011, 0.011, 0.045, boltM, 6); b.position.set(Math.cos(a) * 0.135, top - 0.01, Math.sin(a) * 0.135); g.add(b); }
+    return g; };
+  const buildFibre = (L) => { const g = new THREE.Group(), r = 0.045;
+    /* a polymer concrete handhole set flush in the pour, the duct rising from its back edge */
+    const rim = TXT.roundedBox(0.5, 0.02, 0.36, 0.01, hhRim); rim.position.set(0, 0.002, -0.2); g.add(rim);
+    const lid = TXT.roundedBox(0.44, 0.012, 0.3, 0.006, hhLid); lid.position.set(0, 0.012, -0.2); g.add(lid);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { const n = cyl(0.01, 0.01, 0.01, boltM, 6); n.position.set(a * 0.19, 0.02, -0.2 + b * 0.12); g.add(n); });
+    const pick = TXT.roundedBox(0.05, 0.008, 0.016, 0.003, K.mat('handhole-pick-slot', { color: 0x2d3640, roughness: 0.8 }, true)); pick.position.set(0, 0.019, -0.32); g.add(pick);
+    const sk = grimeSkirt(r); g.add(sk);
+    const t = cyl(r, r, L, galv, 40); t.position.set(0, L / 2, 0); g.add(t);
+    const top = L;
+    const bu = cyl(r + 0.006, r - 0.006, 0.022, bushing, 32); bu.position.set(0, top, 0); g.add(bu);
+    const tail = TXT.tube([[0, top - 0.01, 0], [0.01, top + 0.04, 0.01], [0.07, top + 0.05, 0.04], [0.13, top + 0.02, 0.06], [0.16, top - 0.06, 0.02]], 0.016, innerduct, { segments: 40, radial: 12 }); g.add(tail);
+    const tape = cyl(r + 0.003, r + 0.003, 0.04, K.mat('duct-tape-wrap-fabric', { color: 0x3c4c8a, roughness: 0.6 }, true), 32); tape.position.set(0, top - 0.12, 0); g.add(tape);
+    return g; };
+  const builders = [buildPower, buildWater, buildFibre], names = ['power', 'water', 'networking'], services = [];
+  builders.forEach((make, i) => {
+    const target = box3(conns[i]).min.y - AIR;
+    let L = 0.2, g = null;
+    for (let it = 0; it < 4; it++) { if (g) TXT.add ? null : null; g = make(L); g.position.set(XS[i], SLAB, ZS[i]); g.scale.setScalar(S); g.updateMatrixWorld(true);
+      const d = target - box3(g).max.y; if (Math.abs(d) < 0.002) break; L += d / S; }
+    if (i === 2) g.rotation.y = Math.PI;   /* the handhole sits behind the duct, toward the front end */
+    g.userData.service = names[i]; shadowAll(g); TXT.add(R, g); TXT.contact(R, g, { opacity: 0.8 }); services.push(g); });
+
+  /* ---- the honest check: three services, each under its own gold connection, directly over it, one even air gap ---- */
+  { if (services.length !== 3 || conns.length !== 3) throw new Error('THE PLUG draws three site services and three factory connections');
+    services.forEach((sv, i) => { const bs = box3(sv), bc = box3(conns[i]), gap = bc.min.y - bs.max.y;
+      if (Math.abs(gap - AIR) > 0.006) throw new Error(sv.userData.service + ' air gap ' + gap.toFixed(3) + ' is not the even ' + AIR);
+      if (Math.abs(conns[i].position.x - sv.position.x) > 1e-6 || Math.abs(conns[i].position.z - sv.position.z) > 1e-6) throw new Error(sv.userData.service + ' connection is not directly over its stub');
+      let g2 = false; sv.traverse((m) => { if (m.isMesh && m.material === gold) g2 = true; }); if (g2) throw new Error('a site stub must never be gold'); }); }
+
+  /* ---- the worker's boots, just outside the front end, and the torque wrench beside the stubs ---- */
+  /* ---- the torque wrench, one tool: ratchet head with a square drive and reversing lever, chrome tube, scale window,
+   * knurled grip and end knob, lying drive up on the slab beside the stubs ---- */
+  const knurl = CH.canvasTex(THREE, 256, 256, (g, w, h) => { g.fillStyle = '#2b3466'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(150,165,220,0.55)'; g.lineWidth = 2;
+    for (let k = -h; k < w + h; k += 12) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k + h, h); g.stroke(); g.beginPath(); g.moveTo(k, h); g.lineTo(k + h, 0); g.stroke(); } }, [3, 1]);
+  const knurlB = CH.canvasTex(THREE, 256, 256, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.strokeStyle = '#000'; g.lineWidth = 3;
+    for (let k = -h; k < w + h; k += 12) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k + h, h); g.stroke(); g.beginPath(); g.moveTo(k, h); g.lineTo(k + h, 0); g.stroke(); } }, [3, 1]);
+  knurlB.colorSpace = THREE.NoColorSpace;
+  const gripK = new THREE.MeshPhysicalMaterial({ map: knurl, bumpMap: knurlB, bumpScale: 2.5, roughness: 0.6, metalness: 0.2 }); gripK.name = 'wrench-knurled-grip-metal'; gripK.userData.txSurface = false;
+  const glassM = K.mat('wrench-scale-window-glass', { color: 0x1c2a52, metalness: 0.2, roughness: 0.08, clearcoat: 1 }, true);
+  const wrench = new THREE.Group(); {
+    const tube = cyl(0.014, 0.014, 0.42, chrome, 32); tube.rotation.z = Math.PI / 2; tube.position.x = -0.02; wrench.add(tube);
+    const ferrule = cyl(0.018, 0.016, 0.03, chrome, 32); ferrule.rotation.z = Math.PI / 2; ferrule.position.x = 0.2; wrench.add(ferrule);
+    const grip = cyl(0.021, 0.021, 0.15, gripK, 40); grip.rotation.z = Math.PI / 2; grip.position.x = 0.29; grip.userData.txBevel = false; wrench.add(grip);
+    const knob = cyl(0.023, 0.019, 0.035, chrome, 32); knob.rotation.z = Math.PI / 2; knob.position.x = 0.382; wrench.add(knob);
+    const win = TXT.roundedBox(0.06, 0.008, 0.016, 0.003, glassM); win.position.set(0.12, 0.013, 0); wrench.add(win);
+    const neck = TXT.roundedBox(0.07, 0.022, 0.03, 0.009, chrome); neck.position.x = -0.25; wrench.add(neck);
+    const head = cyl(0.034, 0.034, 0.026, chrome, 48); head.position.x = -0.3; wrench.add(head);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.034, 0.003, 8, 48), chrome); rim.rotation.x = Math.PI / 2; rim.position.set(-0.3, 0.013, 0); wrench.add(rim);
+    const drive = TXT.roundedBox(0.0127, 0.016, 0.0127, 0.0015, chrome); drive.position.set(-0.3, 0.021, 0); wrench.add(drive);
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.002, 8, 6), chrome); ball.position.set(-0.3 + 0.0066, 0.024, 0); wrench.add(ball);
+    const lever = TXT.extrude([[-0.012, -0.004], [0.012, -0.004], [0.016, 0.004], [-0.016, 0.004]], 0.005, chrome, { bevel: false }); lever.rotation.x = -Math.PI / 2; lever.position.set(-0.318, 0.013, 0.0); lever.rotation.z = 0.5; wrench.add(lever);
+    wrench.position.set(-0.05, SLAB + 0.0215, -1.95); wrench.rotation.y = 0.3;
+    shadowAll(wrench); wrench.userData.tool = 'torque wrench'; TXT.add(R, wrench); TXT.contact(R, wrench, { opacity: 0.9 }); }
+
+  /* ---- the site beyond the front end ---- */
+  const xf = K.make('padmount_transformer', { xcolor: 0x3f8a5a }); xf.traverse((m) => { if (m.isMesh && m.material && /pmt-decal/.test(m.material.name || '')) m.visible = false; });
+  xf.position.set(-5.5, 0, 12); xf.rotation.y = Math.PI - 0.5; shadowAll(xf); TXT.add(R, xf); TXT.contact(R, xf);
+
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2explainer, { clouds: 0.1, fogDensity: 0.0012 }));
+  TXT.ground(R, { surface: 'caliche', size: 3000, tile: 5, seed: 1206 });
+
+  /* ---- CAMERA: on the slab under the box, looking out of the front end; the air gap placed on the page ---- */
+  const G = [XS[1], box3(services[1]).max.y + AIR / 2, ZS[1]];
+  const look = CH.aim(THREE, R, TXT, CAM, G, GAP_AT[0], GAP_AT[1], FOV);
+  TXT.frame(R, { fov: FOV, from: CAM, look }); R.camera.updateMatrixWorld(true);
+
+  /* THE TYPE SITS UNDER THE LIT SILL, on the open sky of the front opening: the hook's top is read off the sill's projected edge */
+  { const e = CH.project(THREE, R, [0.95, CB, -0.16]), hk = document.getElementById('hook'); hk.style.top = Math.round(Math.max(236, e[1] + 30)) + 'px'; CH.follow(); }
+  CH.KEY_SCALE = 2.2; const spec = CH.rigSpec(W, 12, 4096); spec.key = Object.assign({}, spec.key, { radius: 1.5, color: 0xffc48a });   /* a low warm sun */
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts([0, 0.6, -0.5], { distance: 40, shadowFar: 100, normalBias: 0.015 }), { light: KEY }));
+  CH.unacne(R, 0.012);
+  { const bounce = new THREE.HemisphereLight(0x101830, 0xf2b07c, 1.25); R.scene.add(bounce); }   /* the sunlit slab bounces warm light up into the underside */
+  TXT.weather(R, { grime: 0.3, height: 0.5, skip: ['hb-accent-anodised-metal'] });
+
+  /* ---- the 800 VDC pill, read from FIG, seated under the dek, never on a site stub ---- */
+  { const el = document.getElementById('lab-vdc'); el.textContent = FIG.vdc + ' VDC';
+    if (el.textContent.replace(/\D/g, '') !== String(FIG.vdc)) throw new Error('the pill must read FIG.vdc');
+    const bp = box3(services[0]), r0 = el.getBoundingClientRect(), dk = document.querySelector('.dek').getBoundingClientRect();
+    /* c14 is NVIDIA's architecture, not a site supply, so the pill sits under the dek with no leader to any site stub */
+    el.style.left = Math.round(dk.left) + 'px'; el.style.top = Math.round(dk.bottom + 26) + 'px'; }
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.6, fade: 220 }); CH.seat(cx, { sel: '.dek', a: 0.4, fade: 180 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.5, height: 220 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

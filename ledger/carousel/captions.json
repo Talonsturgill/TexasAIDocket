@@ -19,12 +19,12 @@
   "recent_lists_note": "These three lists are the exclusions handed to the caption room and they were hand-kept. On 2026-08-20 the fourth panel found structures_recent reading [\"ledger\", \"pivot\", \"question and answer\"] when the last three shipped structures were [\"ledger\", \"two columns\", \"question and answer\"], so it dropped a structure that IS off the table and held one that is not. Wrong in both directions from one hand edit. They are now recomputed from entries and are ordered OLDEST FIRST, matching the entries list, and scripts/carousel/caption_check.py should derive them rather than read them. That is an upgrade-lane change and it is written into this run's proposals."
  },
  "opening_moves_recent": [
-  "the plain question",
   "the before and after",
   "the who",
   "the two things",
   "the quiet decision",
-  "the deadline"
+  "the deadline",
+  "the object"
  ],
  "entries": [
   {
@@ -1757,15 +1757,34 @@
    ],
    "critic_note": "Two candidates, the object and Zoom out against the place and Ladder. The critic struck both, one for a county tag resting on the rejected Hive record, the other for stating a build as done in Cedar Park and running to 920 characters, and wrote the one rewrite.",
    "move_note": "Opens on the hazards the first lander tracked at sunrise, the vision system choosing ground, Allensworth's integration across the fleet, the December 1st design review, the Cedar Park cleanroom and its grant, and closes on how many of the four missions ahead will carry the system."
+  },
+  {
+   "date": "2026-12-06",
+   "carousel_no": 96,
+   "opening_move": "the number that is wrong",
+   "structure": "Ladder",
+   "closing_move": "name what happens next and when",
+   "first_line": "As little as 14 days at a prepared site.",
+   "words": 149,
+   "commas": 6,
+   "commas_per_100w": 4.03,
+   "chars": 887,
+   "hashtags": [
+    "#Houston",
+    "#Foxconn",
+    "#DSXPOD"
+   ],
+   "critic_note": "Two candidates, the place against the number. The critic took the number and wrote one rewrite. After round 2 the integrity judge found the opener dropped 'as little as' and the showrunner restored it. At ship ledger_check refused a second run closing on the open question, so the close was rewritten as what happens next and when.",
+   "move_note": "Opens on NVIDIA's 14 day floor at a prepared site, sets it against six months, names Foxconn in Houston, the work finished before shipment and early 2027, says what the site still owes, scopes what no page gives, and closes on whether the first Houston container box reaches a site in early 2027."
   }
  ],
  "structures_recent": [
-  "Two columns",
   "Pivot",
-  "Clock"
+  "Clock",
+  "Zoom out"
  ],
  "closing_moves_recent": [
-  "name what is still not public, and how big that is"
+  "ask the one question the decision leaves open"
  ],
  "_derived_note": "opening_moves_recent, structures_recent and closing_moves_recent are DERIVED by out/<date>/update_ledgers.py every run, by ledger_check.windows() and ledger_check's own slice of the entries before the newest date. They were hand-maintained until 2026-09-10 and had drifted, which mis-briefed the caption room on that run: the list said Ledger was excluded when it was not, and never mentioned Two columns or the close no. 19 actually shipped."
 }

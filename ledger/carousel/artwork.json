@@ -6051,6 +6051,65 @@
     "hex": "#bea686",
     "note": "Wonder tone cobalt over peach with a honey key over grey honey regolith, violet shade."
    }
+  },
+  {
+   "date": "2026-12-06",
+   "carousel_no": 96,
+   "written_from": "measure_shipped's median L* per frame at 432 px off the shipped renders, layout_check's accent share.",
+   "register": "BESPOKE, LOOK V2 explainer tone, nine slide artists, three panel rounds. A teal container open at a factory sill with gold looms and a worker (1), an orthographic cutaway of the box as a machine room (2), one rack laid on its back with 72 GPU and 36 CPU packages counted on a violet sweep (3), a truss factory bay with partners pulling gold cable into the box (4), a sand sweep relief of six tablets with fourteen raised day cells (5), a worm's-eye under the container where gold factory flanges stop short of raw site stubs (6), an empty 40 foot tape outline on a blue bay floor with a tape case and a worker (7), a counted crowd at a Fort Worth factory entry (8), the closed container arriving on its trailer beside a curbed pad with raw stub-ups and a transformer in prairie and live oak (9).",
+   "structural_laws": [],
+   "techniques": [
+    "a lit container open at a factory sill",
+    "an orthographic machine room cutaway",
+    "a plan view rack relief counted in code",
+    "a truss bay interior with cable being pulled",
+    "a sunken and raised calendar relief",
+    "a worm's-eye under a container at its unjoined connections",
+    "an empty taped footprint on a bay floor",
+    "a counted crowd at a facade",
+    "a rig arriving beside a prepared pad"
+   ],
+   "value": {
+    "per_frame_median_L": [
+     48.2,
+     44.8,
+     37.8,
+     26.5,
+     50.8,
+     44.2,
+     34.3,
+     49.6,
+     48.5
+    ],
+    "deck_median_L": 44.8,
+    "max_adjacent_delta": 24.3,
+    "note": "Measured by measure_shipped at 432 px off the shipped renders."
+   },
+   "accent": {
+    "hex": "#F7B83C",
+    "name": "factory_gold",
+    "frames_above_floor": [
+     1,
+     2,
+     6
+    ],
+    "share": [
+     0.0031,
+     0.0027,
+     0.0,
+     0.0002,
+     0.0,
+     0.0249,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "note": "Work Foxconn says is finished on the container before it ships, only."
+   },
+   "ground": {
+    "hex": "#3a4fc4",
+    "note": "Explainer tone cobalt to violet sweeps and bays, with peach sand on 5, a pink slab on 6 and prairie green on 9."
+   }
   }
  ]
 }
