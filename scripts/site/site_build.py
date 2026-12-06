@@ -487,6 +487,12 @@ def build(out: Path, today: str) -> dict:
         (out / "videos").mkdir(parents=True, exist_ok=True)
         shutil.copyfile(feed_src, out / "videos" / "videos.json")
         written.append("videos/videos.json")
+    # KEEP READING (owner, December 6th, 2026). Every article links three related stories,
+    # picked from the record by `related_stories`. Their titles are printed on this page, so
+    # each linked story's own numerals are authorised here too, exactly as the articles index
+    # authorises every run's: derived from that run's claims and computed.json, never typed.
+    import related_stories
+    _more = related_stories.pick_all(runs, items)
     for r in runs:
         # THE DECK'S OWN NUMERALS, AUTHORISED WHERE THEY WERE COMPUTED AND QUOTED.
         #
@@ -509,8 +515,10 @@ def build(out: Path, today: str) -> dict:
         # unrelated docket figure passed site wide. Carousel no. 25 verified 44 claims, 44
         # matched nothing, and the build stopped. It is authorised HERE, on this page and no
         # other, from the same list the page counts.
-        w(f'articles/{r["date"]}/index.html', article_page(r, today, items),
-          extra=_run_numerals(r) | {str(len(r.get("claims") or []))})
+        _also = _more.get(r["date"], [])
+        w(f'articles/{r["date"]}/index.html', article_page(r, today, items, more=_also),
+          extra=_run_numerals(r) | {str(len(r.get("claims") or []))}
+          | set().union(*(_run_numerals(o) for o in _also)))
     # PER PLACE. The index, then a page for every metro the record touches and every
     # touched county that is in no metro. Nothing falls between the two.
     #
