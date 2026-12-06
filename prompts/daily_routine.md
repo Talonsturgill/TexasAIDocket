@@ -112,9 +112,12 @@ python3 scripts/deck_reel.py --out <edition-scratch>/deck_reel.mp4 --pinterest-o
 sets the kicker and headline word for word from `copy.json` (figures in the deck's accent colour)
 inside the part of the frame the apps leave clear, holds each slide for its headline at a relaxed
 reading pace (never under 4.2 s), pushes slowly into the art, and ends on a card with the brand,
-the site and the music credit. The track rotates by date through `assets/reel/music.json` (Kevin
-MacLeod, CC BY 4.0) and the end card's credit is what that licence requires, so never cut the end
-card or swap in unlicensed or unlisted music. The Reel stays under 88 seconds, inside Facebook's 90.
+the site and the music credit. The track comes from `scripts/music_rotation.py`, the one rotation
+every Texas post with music shares (owner, December 5th, 2026: "no two posts ever should use like
+the same track back to back"), out of `assets/reel/music.json` (Kevin MacLeod, CC BY 4.0). Always
+pass `--date <edition date>`, so the deck lane lands on its own day's track, and never `--music`,
+which leaves the rotation. The end card's credit is what that licence requires, so never cut the
+end card or swap in unlicensed or unlisted music. The Reel stays under 88 seconds, inside Facebook's 90.
 **Pinterest gets its own copy (owner, December 3rd, 2026).** The Lubbock deck Reel pinned that day
 was muted for copyright: Pinterest's audio matcher ties the MacLeod library tracks to third-party
 claims and does not read the end card. The owner limited the fix to Pinterest and chose no music

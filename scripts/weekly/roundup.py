@@ -521,7 +521,8 @@ def render(spec: dict, led: dict, week: dict, out_dir: Path, reel: bool = False)
     if reel:
         import deck_reel
         day = dt.date.fromisoformat(week["week_end"])
-        facts = deck_reel.build(cards, out_dir / "roundup_reel.mp4", out_dir / "copy.json", None, day)
+        facts = deck_reel.build(cards, out_dir / "roundup_reel.mp4", out_dir / "copy.json", None, day,
+                                lane="roundup")
         result["reel"] = {"path": facts["path"], "sha256": sha(Path(facts["path"])), "seconds": facts["seconds"],
                           "mode": facts["mode"], "audio": facts["audio"], "music": facts["music"]}
     (out_dir / "render.json").write_text(json.dumps(result, indent=1, ensure_ascii=False), encoding="utf-8")
