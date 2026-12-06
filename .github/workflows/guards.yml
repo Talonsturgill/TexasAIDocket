@@ -1935,7 +1935,9 @@ jobs:
 
 
       - name: The deck Reel is set from clean art, readable, and scored
-        timeout-minutes: 12
+        # 16, not 12: on main this step already ran 7.5 to 10.9 minutes (Dec 6), and the Lyria
+        # self-tests add two more renders.
+        timeout-minutes: 16
         run: |
           # Owner, December 2nd, 2026: the deck Reel flashed each slide by in about three seconds
           # with no music anyone could hear. The Reel now sets each kicker and headline in large
@@ -1949,7 +1951,7 @@ jobs:
           python -m pip install --quiet --no-deps --requirement requirements-ci.txt --requirement requirements-carousel.txt
           python scripts/reel_voice.py --self-test
           python scripts/deck_reel.py --selftest
-          # The Facebook copy's bed, mix and helper check (owner, December 6th, 2026). Needs ffmpeg,
+          # Lyria beats and the Facebook copy (owner, December 6th, 2026). Needs ffmpeg,
           # which this job installs and the social delivery job does not.
           python scripts/facebook_music.py --self-test
           D=runs/carousel/2026-12-02
@@ -1962,9 +1964,10 @@ jobs:
           # Owner, December 3rd, 2026: Pinterest muted a deck Reel over its MacLeod track. Every other
           # platform keeps that track and its credit; the Pinterest copy carries no music.
           python -c "import json,sys; r=json.loads(open('reel-sample/reel.json').read().strip().splitlines()[-1]); m=r.get('music'); p=r.get('pinterest') or {}; sys.exit(0 if isinstance(m, dict) and m.get('credit') and (p.get('music') or {}).get('source')=='none' else 'the Reel lost its licensed track or the Pinterest copy carries music')"
-          # Owner, December 6th, 2026: Facebook Reels drew money claims on the MacLeod tracks. The
-          # Facebook copy sits beside the Reel with its own sidecar (no key here, so no bed is made).
+          # Owner, December 6th, 2026: Facebook gets music again. The Facebook copy is the Reel itself
+          # with a sidecar naming its music (Dec 2 is before Lyria turns, so a library track).
           python scripts/facebook_music.py check reel-sample/deck_reel_facebook.mp4
+          cmp reel-sample/deck_reel.mp4 reel-sample/deck_reel_facebook.mp4
           for t in 1 6 12 18 24 30 36 42; do ffmpeg -v error -ss $t -i reel-sample/deck_reel.mp4 -frames:v 1 -vf scale=540:-1 reel-sample/frame-$t.jpg; done
           ffmpeg -v error -sseof -1 -i reel-sample/deck_reel.mp4 -frames:v 1 -vf scale=540:-1 reel-sample/frame-end.jpg
 

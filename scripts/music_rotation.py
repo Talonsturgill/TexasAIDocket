@@ -25,6 +25,19 @@ the day after, the week's roundup when it is near, or the film the day before; a
 the least recently used comes first. Nothing here reads the network or a ledger, so two routines
 running at the same minute still agree.
 
+Lyria (owner, December 6th, 2026, on the first Lyria beat: "it's approved. I don't want to use it
+for every single post because... we don't do that"). A Lyria beat is generated fresh for one video
+by scripts/facebook_music.py and never played again, so it can never sit next to the same track.
+It takes some posts, never all of them, by date alone (lyria_turn below):
+
+    deck Reel       every third edition date (ordinal % 3 == 1), never two in a row
+    daily film      every third date too, a different day from the deck (ordinal % 3 == 2)
+    roundup Reel    every other week, by the week's Friday
+    velocity        one of the day's three posts, a different slot each day
+
+On a Lyria turn the lane's library track above is still its fallback: when no beat can be made the
+post carries that track and its credit, so a failure never changes who sits next to whom.
+
     python3 scripts/music_rotation.py --date 2026-12-06                 the day's plan
     python3 scripts/music_rotation.py --date 2026-12-06 --films-from ../TexasAIDispatch
     python3 scripts/music_rotation.py --self-test
@@ -46,6 +59,9 @@ STRIDE = 3
 FRIDAY = 4                      # date.weekday()
 ROUNDUP_NEAR = {3, 4, 5, 6, 0}  # Thursday to Monday: a roundup may post on Friday, Saturday or Sunday
 SWITCH = Date(2026, 12, 6)      # the first edition on this rotation; before it the deck took ORDER[day % 7]
+LYRIA = "lyria"                 # a fresh generated beat, made for one post (scripts/facebook_music.py)
+LYRIA_START = Date(2026, 12, 7)  # the first date a lane may take a Lyria turn
+LYRIA_LANES = ("deck", "film", "roundup", "velocity")
 
 # Tracks Texas posts used outside the scheduled lanes, by UTC posting date, oldest first within a
 # day. Before SWITCH the roundup took the deck Reel's track. Every one-off post with music (an
@@ -94,6 +110,27 @@ def slot(lane: str, day) -> str:
         return ORDER[(STRIDE * day.toordinal()) % len(ORDER)]
     if lane == "roundup":
         return ORDER[(STRIDE * week_friday(day).toordinal() + 1) % len(ORDER)]
+    raise ValueError(f"unknown lane {lane!r}")
+
+
+def lyria_turn(lane: str, day, n: int = 1) -> bool:
+    """Whether this lane's post on `day` (velocity: post n of the day) gets a fresh Lyria beat.
+
+    Never every post: the deck and the film each take one date in three, on different dates, the
+    roundup one week in two and velocity one post of its three. Pure date arithmetic, so the two
+    repositories and any two routines agree without reading anything."""
+    day = as_date(day)
+    if day < LYRIA_START:
+        return False
+    k = day.toordinal()
+    if lane == "deck":
+        return k % 3 == 1
+    if lane == "film":
+        return k % 3 == 2
+    if lane == "roundup":
+        return (week_friday(day).toordinal() // 7) % 2 == 0
+    if lane == "velocity":
+        return int(n) == (k % 3) + 1
     raise ValueError(f"unknown lane {lane!r}")
 
 
@@ -238,6 +275,25 @@ def self_test() -> int:
         ok(f"after the one-offs of {d} the film still has two tracks and skips the newest",
            len(free) >= 2 and newest not in free)
         ok(f"a one-off after those of {d} never repeats the newest", newest not in oneoff_choices(d))
+    span = [LYRIA_START + timedelta(days=i) for i in range(900)]
+    deck_l = [lyria_turn("deck", d) for d in span]
+    film_l = [lyria_turn("film", d) for d in span]
+    ok("Lyria never takes every post: a third of deck Reels and a third of films",
+       abs(sum(deck_l) / len(span) - 1 / 3) < 0.01 and abs(sum(film_l) / len(span) - 1 / 3) < 0.01)
+    ok("Lyria never takes two deck Reels or two films in a row",
+       not any(a and b for a, b in zip(deck_l, deck_l[1:])) and not any(a and b for a, b in zip(film_l, film_l[1:])))
+    ok("the deck and the film never take a Lyria turn on the same date",
+       not any(a and b for a, b in zip(deck_l, film_l)))
+    ok("velocity gives Lyria exactly one of its three posts a day",
+       all(sum(lyria_turn("velocity", d, n) for n in (1, 2, 3)) == 1 for d in span))
+    fridays = [d for d in span if d.weekday() == FRIDAY]
+    rl = [lyria_turn("roundup", d) for d in fridays]
+    ok("the roundup takes Lyria every other week, and its catch up days agree with its Friday",
+       all(a != b for a, b in zip(rl, rl[1:]))
+       and all(lyria_turn("roundup", d) == lyria_turn("roundup", d + timedelta(days=o)) for d in fridays for o in (1, 2)))
+    ok("no lane takes a Lyria turn before LYRIA_START",
+       not any(lyria_turn(l, LYRIA_START - timedelta(days=i), n) for l in LYRIA_LANES for i in range(1, 30)
+               for n in (1, 2, 3)))
     if fails:
         print(f"music_rotation: {len(fails)} failure(s)")
         return 1
@@ -258,7 +314,9 @@ def main() -> int:
     day = as_date(a.date)
     films = films_from(a.films_from) if a.films_from else {}
     allowed, blocked = film_choices(day, ORDER + ["lightless_dawn", "sallie_gooden_1923"], films)
-    print(json.dumps({"date": day.isoformat(), "deck_reel": slot("deck", day),
+    lyria = {lane: lyria_turn(lane, day) for lane in ("deck", "film", "roundup")}
+    lyria["velocity_post"] = next(n for n in (1, 2, 3) if lyria_turn("velocity", day, n)) if day >= LYRIA_START else None
+    print(json.dumps({"date": day.isoformat(), "lyria_turns": lyria, "deck_reel": slot("deck", day),
                       "roundup_reel": slot("roundup", day), "film_may_use": allowed,
                       "film_may_not_use": blocked, "oneoff_may_use": oneoff_choices(day, films)},
                      indent=1))

@@ -26,6 +26,12 @@ before any track comes round again. Because the pool is disjoint from every othe
 Reel can never sit next to another Texas post with the same track. When a pick will not download,
 the next pool track that the neighbouring posts are not using is tried, and only when none downloads
 does it fall back to a local track scripts/music_rotation.py allows for one-offs that day.
+
+Lyria (owner, December 6th, 2026, on the first beat: "it's approved. I don't want to use it for
+every single post"). One of the day's three posts, the one scripts/music_rotation.py
+`lyria_turn("velocity", day, n)` names, plays a fresh beat made for that video alone instead of its
+MacLeod track, in a lane LinkedIn suits (velocity videos go to LinkedIn), with no credit. Its track
+record still names the MacLeod track, which plays if no beat can be made.
 """
 from __future__ import annotations
 
@@ -218,21 +224,30 @@ def recent(days: int, reader=None) -> list[dict]:
 # ---------------------------------------------------------------- reel
 
 def reel(slides, out, copy, plates_dir, track: dict, pinterest_out=None) -> dict:
-    """Build the story video with deck_reel.py, crediting this post's own track."""
+    """Build the story video with deck_reel.py, crediting this post's own track (or, on the day's
+    Lyria turn, playing a fresh beat with no credit)."""
     import deck_reel
     record = dict(track)
     record.setdefault("licence", "CC BY 4.0")
     deck_reel.pick_track = lambda day, lane="deck", registry=None: record
     result = deck_reel.build([Path(s) for s in slides], Path(out), Path(copy) if copy else None,
                              Path(plates_dir) if plates_dir else None, None, None,
-                             Path(pinterest_out) if pinterest_out else None, "deck")
+                             Path(pinterest_out) if pinterest_out else None, "deck",
+                             lyria=bool(track.get("lyria")), lyria_platform="linkedin")
     music = result.get("music") if isinstance(result, dict) else None
+    if isinstance(music, dict) and music.get("source") == "lyria" and track.get("lyria"):
+        return result
     if not isinstance(music, dict) or music.get("id") != track["id"] or not music.get("credit"):
         raise SystemExit("velocity: the Reel did not carry this post's track and its credit")
     return result
 
 
 # ---------------------------------------------------------------- plan
+
+def lyria_turn(day: Date, n: int) -> bool:
+    import music_rotation
+    return music_rotation.lyria_turn("velocity", day, n)
+
 
 def plan(now: datetime, day: Date | None = None) -> dict:
     day = day or target_day(now)
@@ -247,6 +262,7 @@ def plan(now: datetime, day: Date | None = None) -> dict:
                       else post_windows.plan_velocity(p, eid, now))
             slots[p] = post_windows.describe(moment) if moment else "no slot"
         posts.append({"edition_id": eid, "track": first, "track_title": by_id[first]["title"],
+                      "lyria": lyria_turn(day, n),
                       "planned_slots_before_pending_posts": slots})
     return {"day": day.isoformat(), "posts": posts,
             "routing": {"video": list(VIDEO_PLATFORMS), "art": list(ART_PLATFORMS),
@@ -348,6 +364,8 @@ def self_test() -> int:
 
     p = plan(datetime(2026, 12, 7, 5, 30, tzinfo=timezone.utc))
     ok("the plan names three posts with three different tracks", len({x["track"] for x in p["posts"]}) == POSTS)
+    ok("exactly one of the day's three posts plays a fresh Lyria beat",
+       sum(x["lyria"] for x in p["posts"]) == 1)
     ok("the plan routes every platform but Threads", "threads" not in json.dumps(p["routing"])
        and all(p["posts"][0]["planned_slots_before_pending_posts"][k] != "no slot" for k in PLATFORMS))
 
@@ -388,6 +406,7 @@ def main() -> int:
             ap.error("--edition must be velocity-YYYY-MM-DD-N")
         track = resolve_track(parts[0], parts[1], a.cache)
         track["credit"] = credit(track)
+        track["lyria"] = lyria_turn(parts[0], parts[1])
         a.out.parent.mkdir(parents=True, exist_ok=True)
         a.out.write_text(json.dumps(track, indent=1))
         print(json.dumps(track))

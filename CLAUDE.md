@@ -584,7 +584,7 @@ still gets no music (December 3rd rule).
 is narrated through its own `lean.py voice`. The deck Reel and the roundup Reel are narrated inside
 `deck_reel.py` through `scripts/reel_voice.py`: Gemini TTS, the film's voice (Charon), headlines and
 body first sentences read word for word from `copy.json`, music ducked under the voice, Pinterest
-copy voice only with no music, and the Facebook copy keeps the voice (with no bed while beds are switched off). A
+copy voice only with no music, and the Facebook copy is the Reel itself, voice and music. A
 one-off Reel (an announcement, a special) is built with
 `deck_reel.py` too, so it is narrated the same way. Narration text obeys the outgoing-writing rules
 (no dashes, colons or semicolons, never "pattern", never "it's not X, it's Y", no follow lines).
@@ -592,27 +592,30 @@ The key is `GEMINI_API_KEY` in the routine's environment and is never printed or
 time-stretch a voice: a read that will not fit is cut to headlines. A voice failure ships the Reel
 with music and names the reason in the run record.
 
-## Facebook gets an original bed, never a library track (AUTHORITATIVE, owner, December 6th, 2026)
+## Lyria beats in the rotation, and Facebook gets music (AUTHORITATIVE, owner, December 6th, 2026)
 
-*"On those Facebook posts that you posted, I got blasted with people claiming monetary claims on the
-music."* Facebook's Rights Manager matches the audio of widely used library tracks, credit or not,
-so other parties' claims land on our MacLeod Reels and the owner disputes each by hand. Attribution
-licensed music does not fix that. So every Texas video Facebook gets (feed, Reel or Story) is a
-Facebook copy whose bed `scripts/facebook_music.py` generated for that one post with Google's Lyria
-(the `GEMINI_API_KEY` the voice uses, about $0.08 a song), or no music when the bed cannot be made.
-A bed nobody else has can match nobody's claim, and no two posts share one. Six lanes, as the owner
-set the taste ("not super hood", music a room can move to, five to seven types): pop dance (default,
-most posts), melodic hip hop, warm house, cinematic electronic (serious stories), disco pop (light
-stories), trapsoul (smooth R&B in the Bryson Tiller sense, never hard trap, a rare test judged by
-views). Prompts never name an artist and never ask for a real song. LinkedIn, if it ever takes these
-beds, gets only pop dance, warm house or cinematic electronic. The Facebook copy's caption credits
-no library track. Both repositories' Upload-Post helpers refuse a Texas Facebook video without a
-matching `.music.json` (`source` `lyria` or `none`) and a Facebook caption naming Kevin MacLeod.
-These beds are not the CC registry's tracks and never enter `music_rotation.py`. Every other
-platform keeps the MacLeod track and its credit (December 3rd rule), and Pinterest stays silent.
-TexasAIDispatch carries `facebook_music.py` byte for byte.
+*"I just listened to the beat. Yeah, it's approved. I don't want to use it for every single post
+because, as you're aware, we don't do that."* Lyria is one source in the Texas music rotation beside
+the rotating Kevin MacLeod tracks. `scripts/music_rotation.py` `lyria_turn` gives it about a third
+of deck Reels and a third of films (never two in a row, never the deck and the film the same day),
+the roundup every other week, and one velocity post a day, from December 7th, 2026. On that turn the
+video plays a fresh beat `scripts/facebook_music.py` generated for it alone with Google's Lyria (the
+`GEMINI_API_KEY` the voice uses, never printed or committed), so no beat is ever reused and none can
+sit next to itself, and it carries no credit. Six lanes, as the owner set the taste ("not super
+hood", music a room can move to, five to seven types): pop dance (default, most posts), melodic hip
+hop, warm house, cinematic electronic (serious stories), disco pop (light stories), trapsoul (smooth
+R&B in the Bryson Tiller sense, never hard trap, a rare test judged by views). Prompts never name an
+artist and never ask for a real song. A video that also goes to LinkedIn gets only pop dance, warm
+house or cinematic electronic. When no beat can be made the video plays its rotation track with its
+credit. Every other post plays its rotation track with its CC BY credit, as before.
 
-**SWITCHED OFF UNTIL THE OWNER APPROVES A SAMPLE (December 6th, 2026).** Nobody has heard a generated bed and each is a paid call, so `facebook_music.py` generates one only when `FACEBOOK_MUSIC_BEDS=1` is set, and no routine sets it. Until then every Texas Facebook copy carries the narration and sound effects it was built from, or silence, with `source` `none`, the same as Alaska. The library-track guard and the lane code stay. Turning it on is the owner's call.
+*Facebook gets music again.* That morning's copyright claims on Facebook were occasional, and voice
+only was an overreaction. Every Texas Facebook video is the Facebook copy, which is the finished
+video itself, music included, with a sidecar `.music.json` recording its SHA-256 and what it plays
+(`library`, `lyria` or `none`). Both repositories' Upload-Post helpers refuse a Texas Facebook video
+without a matching sidecar and refuse a library credit in the caption of a video that plays no
+library track. Pinterest stays silent (December 3rd rule). TexasAIDispatch carries
+`music_rotation.py` and `facebook_music.py` byte for byte.
 
 ## The public URL (AUTHORITATIVE)
 

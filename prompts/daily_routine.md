@@ -140,19 +140,24 @@ that never stops the edition, but put its `reason` word for word in the run reco
 draft so the owner sees it the next morning. Listen to the first five seconds of the file before
 upload as part of the probe below: a voice that is missing, clipped or buried under the music is a
 Reel defect to fix and re-render, not to post.
-**Facebook gets its own copy too (owner, December 6th, 2026: "I got blasted with people claiming
-monetary claims on the music").** Facebook's Rights Manager matches the audio of widely used library
-tracks, credit or not, so others' claims landed on our MacLeod Reels. Every `deck_reel.py` build also
-writes `deck_reel_facebook.mp4` beside the Reel (its JSON line's `facebook`): the same frames and the
-music-free end card, with no music while `FACEBOOK_MUSIC_BEDS` is unset (the default, so the copy carries the narration only), or once the owner switches it on an original bed `scripts/facebook_music.py` made for this post with Lyria
-(the `GEMINI_API_KEY` the voice uses), in one of six lanes picked by the story's mood (pop dance by
+**Lyria beats and Facebook music (owner, December 6th, 2026, on the first Lyria beat: "it's approved.
+I don't want to use it for every single post").** `scripts/music_rotation.py` gives Lyria about one
+deck Reel in three (`lyria_turn`, never two in a row, never the same day as the film's turn), and
+on that turn `deck_reel.py` plays a fresh beat Google's Lyria made for this Reel alone (the
+`GEMINI_API_KEY` the voice uses), in one of six lanes picked by the story's mood (pop dance by
 default, then melodic hip hop, warm house, cinematic electronic for serious stories, disco pop for
-light ones, trapsoul as a rare test). When no bed can be made the copy carries no music and says why
-in its sidecar; it never falls back to a library track. Facebook gets only that copy, as a Reel, and
-its caption credits no library track. The helper refuses a Facebook video without a matching
-`.music.json` and a Facebook caption that names Kevin MacLeod, so never write one by hand. Report the
-copy's `source` and `lane` per post. Every other platform keeps `deck_reel.mp4` with the MacLeod
-track and its credit.
+light ones, trapsoul as a rare test). A beat is never played twice. Its end card credits nothing,
+and its JSON line's `music` reads `source` `lyria` with `style`, `model` and `credit` `[]`. When no
+beat can be made the Reel plays the rotation track with its credit and `music.lyria_reason` says why;
+put that reason in the run record. Every other day is a library day, as above. **Credit the music in
+a caption only when the JSON line's `music.credit` is non-empty**, with exactly those words, and
+never credit a Lyria beat. **Facebook gets music again** (the morning's claims were occasional, and
+voice only was an overreaction): `deck_reel.py` also writes `deck_reel_facebook.mp4`, the Reel itself
+byte for byte with its music and end card, plus a sidecar naming what it plays (`library`, `lyria` or
+`none`). Facebook gets only that copy, as a Reel. The helper refuses a Facebook video without a
+matching `.music.json` and a Facebook caption naming Kevin MacLeod on a video that plays no library
+track, so never write a sidecar by hand. Report each post's music source (track or Lyria lane).
+Pinterest stays silent.
 The rest of the body copy stays in the carousel and in the caption. If the plates fail,
 `deck_reel.py` falls back on its own to the whole released slides with the same pacing and music;
 record which mode its JSON line reports. Probe the file and look at one frame from each slide and
@@ -619,7 +624,8 @@ checks the spec again and draws the brand cards (1080 by 1350, the flag-blue str
 night field, Fraunces and Manrope): a cover listing the week's headlines, one card per move with its
 source named, and an end card with the Legislature countdown. It writes JPEGs, a PDF for LinkedIn
 and the roundup Reel through `deck_reel.py` (whole-card mode, narrated with Gemini TTS exactly as
-the deck Reel is, licensed music under the voice, the credit end card, 88 seconds at most; record
+the deck Reel is, its rotation track and credit end card, or every other week a fresh Lyria beat with
+no credit, 88 seconds at most; record its `music` like the deck's and
 its `voice` block like the deck's), and `render.json` with every path and hash. Look at every card and one frame
 of each card in the Reel before upload, as for the deck. A Reel failure drops only the platforms
 that need it (below); report them BLOCKED.
@@ -631,8 +637,8 @@ helper schedules each into that platform's next free hot slot after the daily ed
 is fresh for each platform, from the spec's facts only, under every copy rule of this file: no
 link, URL or domain in the text, no em or en dash, semicolon or colon, never "pattern", never
 "it's not X, it's Y", zero or one real hashtag, and no follow line.
-- **Instagram and Facebook**, the Reel (Facebook gets `roundup_reel_facebook.mp4`, the copy with its
-  own original bed, as for the deck, and no music credit in its caption). Reels are where these accounts reach people. The caption's
+- **Instagram and Facebook**, the Reel (Facebook gets `roundup_reel_facebook.mp4`, the Reel itself
+  with its music and sidecar, as for the deck; credit the music only when `music.credit` is non-empty). Reels are where these accounts reach people. The caption's
   first line names the week's single biggest move in plain words, then one short line per other
   move.
 - **YouTube**, the Reel as a Short. Title of about 60 characters a Texan would search, such as
@@ -754,14 +760,17 @@ piece its own agent and brief, and review the frames at full size before you acc
   `slides`. Then `python3 scripts/velocity/velocity.py track --edition <id> --out out/velocity/<day>/<n>/track.json`
   and `python3 scripts/velocity/velocity.py reel out/velocity/<day>/<n>/scene-*.png --plates-dir out/velocity/<day>/<n> --copy out/velocity/<day>/<n>/copy.json --track-json out/velocity/<day>/<n>/track.json --out out/velocity/<day>/<n>/reel.mp4 --pinterest-out out/velocity/<day>/<n>/reel_pinterest.mp4`.
   That renders through `scripts/deck_reel.py`, so the Reel is readable, carries this post's own fresh
-  Kevin MacLeod track with its credit on the end card, carries the Gemini TTS voiceover wherever
-  deck_reel narrates, and writes the silent Pinterest cut with its sidecar.
+  Kevin MacLeod track with its credit on the end card (or, on the one post a day whose `track.json`
+  says `"lyria": true`, a fresh Lyria beat with no credit), carries the Gemini TTS voiceover wherever
+  deck_reel narrates, and writes the silent Pinterest cut and the Facebook copy with their sidecars.
 - The hero art: one 1080x1350 JPEG or PNG under 5 MB that stands alone with no caption.
 - **Music.** Every video gets a fresh track and never the same track as the post before it. The
   track command downloads it (exact size checked) and falls back on its own; never pick a track by
   hand, never reuse the deck's, the roundup's or the film's, and never pass `--music`. When
   `track.json` carries `fallback`, a local library track was used: name it in the report so the
-  rotation log in `scripts/music_rotation.py` gets it. Every track played goes in the report.
+  rotation log in `scripts/music_rotation.py` gets it. One post a day plays a fresh Lyria beat in a
+  LinkedIn lane instead (the reel's JSON `music.source` `lyria`), so its captions credit no music.
+  Every track or beat played goes in the report.
 
 **4. Copy, written for each platform.** Each platform gets its own words in its own native style,
 never the same text pasted: LinkedIn for builders and decision makers, Facebook and Instagram
@@ -785,8 +794,9 @@ slips through on LinkedIn or Facebook into the first comment.
 ID and segment 0, through `scripts/upload_post_rest.py` exactly as the daily edition's (dry run, then
 upload, durable claims, receipts, reconciliation):
 - video `reel.mp4` to LinkedIn, Instagram (Reel), TikTok and YouTube (with `youtube_title` and
-  `youtube_description`, the MacLeod credit in the description), and `reel_facebook.mp4`, the copy
-  `deck_reel.py` wrote beside it with its own original bed, to Facebook (Reel) with no music credit;
+  `youtube_description`, the reel JSON's `music.credit` in the description when it has one), and
+  `reel_facebook.mp4`, the Reel itself with its music and sidecar, to Facebook (Reel), crediting the
+  music only when `music.credit` is non-empty;
 - the hero art to X, Bluesky and Telegram;
 - a silent pin to Pinterest: the hero art, or `reel_pinterest.mp4` when the story is motion first,
   on the brand board, linked to the story's page on texasaidocket.com when one exists;
@@ -823,7 +833,7 @@ single Story slot. The deck posts no Story frames (owner, November 30th, 2026): 
 almost no one on either account and used up Facebook's 25 posts a day. Record the deck's Story
 placements as NOT_APPLICABLE. The deck Reel goes to the feed only. Any Facebook Story video is cut
 from the Facebook copy with `python3 scripts/facebook_music.py segment --from <copy> --out-dir <dir>`,
-never from a file carrying the MacLeod track (owner, December 6th, 2026).
+so each segment keeps the copy's sidecar and music.
 
 For each Instagram Story set `media_type=STORIES`; for each Facebook Story set
 `facebook_media_type=STORIES` and the verified `facebook_page_id`. Each request contains one
