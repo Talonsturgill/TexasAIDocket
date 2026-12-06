@@ -131,7 +131,7 @@ The helper refuses a Pinterest video without a matching `.music.json`, so never 
 monetary claims on the music").** Facebook's Rights Manager matches the audio of widely used library
 tracks, credit or not, so others' claims landed on our MacLeod Reels. Every `deck_reel.py` build also
 writes `deck_reel_facebook.mp4` beside the Reel (its JSON line's `facebook`): the same frames and the
-music-free end card, with an original bed `scripts/facebook_music.py` made for this post with Lyria
+music-free end card, with no music while `FACEBOOK_MUSIC_BEDS` is unset (the default, so the copy carries the narration only), or once the owner switches it on an original bed `scripts/facebook_music.py` made for this post with Lyria
 (the `GEMINI_API_KEY` the voice uses), in one of six lanes picked by the story's mood (pop dance by
 default, then melodic hip hop, warm house, cinematic electronic for serious stories, disco pop for
 light ones, trapsoul as a rare test). When no bed can be made the copy carries no music and says why

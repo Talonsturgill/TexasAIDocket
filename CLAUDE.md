@@ -596,6 +596,8 @@ These beds are not the CC registry's tracks and never enter `music_rotation.py`.
 platform keeps the MacLeod track and its credit (December 3rd rule), and Pinterest stays silent.
 TexasAIDispatch carries `facebook_music.py` byte for byte.
 
+**SWITCHED OFF UNTIL THE OWNER APPROVES A SAMPLE (December 6th, 2026).** Nobody has heard a generated bed and each is a paid call, so `facebook_music.py` generates one only when `FACEBOOK_MUSIC_BEDS=1` is set, and no routine sets it. Until then every Texas Facebook copy carries the narration and sound effects it was built from, or silence, with `source` `none`, the same as Alaska. The library-track guard and the lane code stay. Turning it on is the owner's call.
+
 ## The public URL (AUTHORITATIVE)
 
 **The site is `texasaidocket.com`. That is the only URL this project publishes, on any surface.**
