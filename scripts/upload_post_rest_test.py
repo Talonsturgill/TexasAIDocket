@@ -10,6 +10,15 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import upload_post_rest as rest
+import caption_gate
+
+# The tests below drive transport, scheduling and platform contracts with short placeholder copy, and
+# some still exercise the Threads route that Texas no longer posts to. The caption gate's post floors
+# and its Threads refusal are therefore switched off for them and tested on real copy in
+# CaptionGateTests, which puts both back. Every other caption rule stays on for every test.
+REAL_FLOOR, REAL_DROPPED = dict(caption_gate.FLOOR), dict(caption_gate.DROPPED)
+caption_gate.FLOOR.clear()
+caption_gate.DROPPED.clear()
 
 FIXTURES = tempfile.TemporaryDirectory()
 MEDIA = Path(FIXTURES.name) / 'released.mp4'
@@ -1683,6 +1692,62 @@ class VelocityTests(unittest.TestCase):
                                  pending_reader=pending)
         self.assertEqual(result['state'], 'SCHEDULED')
         self.assertEqual(sent[0]['scheduled_date'], '2026-12-07T21:45:00Z')  # 10 AM taken, so 3:45 PM
+
+
+class CaptionGateTests(unittest.TestCase):
+    """Owner, December 6th, 2026: every caption rule he gave is held in code at the moment of sending."""
+
+    BODY = ('Bryan ISD trustees have three AI items on the agenda for a December 7th special meeting, '
+            'and the district would name an AI risk officer who checks every tool before it reaches a '
+            'classroom.\n\nThe policy asks each campus to list the AI tools it already uses and to stop any '
+            'tool that cannot show where student data goes. Nothing is final until the vote, and the '
+            'board can change any of it before trustees take the final vote on the full policy package.')
+
+    def setUp(self):
+        for real, live in ((REAL_FLOOR, caption_gate.FLOOR), (REAL_DROPPED, caption_gate.DROPPED)):
+            restore = patch.dict(live, real)
+            restore.start()
+            self.addCleanup(restore.stop)
+
+    def linkedin(self, body, title='Bryan ISD trustees vote on AI rules'):
+        m = manifest('linkedin', 'video')
+        m['title'] = title
+        m['options'] = {'linkedin_description': body}
+        return m
+
+    def test_a_sources_line_moves_from_the_linkedin_post_to_the_first_comment(self):
+        _, fields, _, _ = rest.build(self.linkedin(self.BODY + '\n\nSources are the Bryan ISD board agenda and Community Impact.'))
+        self.assertNotIn('Sources are', fields['linkedin_description'])
+        self.assertTrue(fields['first_comment'].startswith('Sources are the Bryan ISD board agenda'))
+
+    def test_a_headline_alone_never_goes_to_linkedin_facebook_or_telegram(self):
+        for platform in ('linkedin', 'facebook', 'telegram'):
+            m = manifest(platform, 'photos', repo='TexasAIDocket')
+            m['title'] = m['options']['description'] = 'Tesla zone grows to 690 square miles'
+            with self.assertRaisesRegex(ValueError, 'headline rather than a post'):
+                caption_gate.gate_fields(platform, 'photos', 'feed', {'title': m['title'], 'description': m['title']})
+
+    def test_dashes_colons_and_semicolons_are_rewritten_before_sending(self):
+        _, fields, _, _ = rest.build(self.linkedin(self.BODY.replace('meeting, and', 'meeting; and') + ' Why it counts: money.'))
+        body = fields['linkedin_description']
+        self.assertNotIn(';', body)
+        self.assertIn('counts. Money.', body)
+
+    def test_the_linkedin_opening_runs_past_250_characters(self):
+        _, fields, _, _ = rest.build(self.linkedin('Three AI items.\n\n' + self.BODY))
+        first = fields['linkedin_description'].split('\n\n')[0]
+        self.assertGreaterEqual(len(first), 250)
+
+    def test_texas_posts_nothing_to_threads(self):
+        with self.assertRaisesRegex(ValueError, 'Threads'):
+            caption_gate.gate_fields('threads', 'video', 'feed', {'title': self.BODY})
+
+    def test_team_size_and_agent_setup_never_go_out(self):
+        with self.assertRaisesRegex(ValueError, 'team size or the agent setup'):
+            rest.build(self.linkedin(self.BODY + ' Our AI agents wrote this one.'))
+
+    def test_the_gate_self_test_passes(self):
+        self.assertEqual(caption_gate.self_test(), 0)
 
 
 if __name__ == '__main__':
