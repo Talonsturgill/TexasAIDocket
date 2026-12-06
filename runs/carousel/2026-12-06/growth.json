@@ -1,0 +1,19 @@
+{
+ "week": "weekly-2026-12-04",
+ "run_date": "2026-12-06",
+ "catch_up": true,
+ "numbers": [
+  {"metric": "followers", "platform": "facebook", "value": 169, "source": "Upload-Post get_analytics, profile default, Page 113073681274871, 2026-12-06", "last_week": null},
+  {"metric": "followers", "platform": "linkedin", "value": 72, "source": "Upload-Post get_analytics, profile default, organization 78748279, 2026-12-06", "last_week": null},
+  {"metric": "followers", "platform": "instagram", "value": 16, "source": "Upload-Post get_analytics, profile default, 2026-12-06", "last_week": null},
+  {"metric": "subscribers", "platform": "youtube", "value": 9, "source": "Upload-Post get_analytics, profile default, 2026-12-06 (views stale, quota)", "last_week": null},
+  {"metric": "followers", "platform": "tiktok", "value": 6, "source": "Upload-Post get_analytics, profile default, 2026-12-06", "last_week": null},
+  {"metric": "subscribers", "platform": "telegram", "value": 2, "source": "Upload-Post get_analytics, profile default, 2026-12-06", "last_week": null}
+ ],
+ "not_read": ["last week's values (no earlier growth.json exists, this is the first record)", "newsletter subscriber count (no helper exposes it)", "YouTube views (provider quota, stale)", "per-post view counts stay in the private scorecard and are not copied here"],
+ "finding": "Thirty days of Instagram reach came almost entirely from Reels shown to non-followers, and Facebook reach jumped on December 5th and 6th when the first velocity Reels went out. The image carousel formats reached almost nobody on either account, which the deck Reel change of November 30th already acts on.",
+ "changes": [],
+ "reverted": [],
+ "why_no_change": "No site or copy change shipped this week. The catch up pass ran inside a full edition run, and no change could be made and verified inside the gates in the time left without risking the edition's merge.",
+ "next_lever": "Search: give each record item page a question shaped title and description built from its decider and place, measured next week against the site's own search impressions if a read only source for them is connected. Confidence low."
+}

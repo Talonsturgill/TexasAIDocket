@@ -104,8 +104,12 @@ Minutes from wake, from `studio_clock.py --report`: record 13.5, audition 30.4, 
 
 ## Whether this run stopped for a human
 
-Filled in Phase 17 and Phase 19 from `prompt_audit.py`.
+`prompt_audit.py` (interim, Phase 17) exited 1: 2056 tool calls measured, 74 counted as waiting on a permission decision. The longest was 31.8 seconds, on a SendMessage call, and the rest were Agent, SendMessage and Bash calls between 1.0 and 22.7 seconds. None waited minutes. The no-stall hook was armed at 05:02:59 UTC, judged the session unattended at start (the host's CLAUDE_CODE_SESSION_ATTENDED was 0), and refused nothing. Phase 19 takes the reading that counts.
 
 ## Retro
 
-Filled in Phase 17.
+Instincts confirmed: read-the-repair-at-feed-scale (slide 9's straightened rig and slide 1's reverted dek were both caught at 432 px), the-records-own-prose-drifts-while-you-draw (three record and article sentences found by the length backstop at ship), art-carries-the-refusals-too (the ISO container and the 800 VDC leader). One added: carry-earlier-fixes-into-the-repair-brief. Five machine items queued in MACHINE_QUEUE.md in the upgrade lane (repair-brief-drops-earlier-fixes, qa-strike-reads-glyph-runs-as-a-rule, accent-hex-drifts-under-the-light, art-preflight-has-no-cap-route, worms-eye-connection-frame-reads-as-toy-plumbing), and art-draws-a-join-the-copy-refuses raised to repeat 1. The weekly pass is not due (last pass December 4th, 220 items queued). Field log appended.
+
+## Weekly growth
+
+Catch up pass for `weekly-2026-12-04`, recorded in `growth.json`. Followers on December 6th: Facebook 169, LinkedIn 72, Instagram 16, YouTube 9, TikTok 6, Telegram 2. There is no earlier record to compare. Reach on Instagram and Facebook came from Reels shown to non-followers, and the image formats reached almost nobody. No change shipped this week. The next lever is question shaped titles on record item pages, at low confidence.

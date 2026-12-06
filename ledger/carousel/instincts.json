@@ -688,7 +688,8 @@
         "2026-11-25",
         "2026-11-29",
         "2026-11-30",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-06"
       ],
       "contradicted": []
     },
@@ -921,7 +922,8 @@
         "2026-10-24",
         "2026-10-26",
         "2026-11-03",
-        "2026-11-05"
+        "2026-11-05",
+        "2026-12-06"
       ],
       "contradicted": []
     },
@@ -2092,7 +2094,9 @@
       "learned": "2026-12-05",
       "instinct": "Read every frame against claims.json's rejected joins as well as its copy, because a picture can assert a join the words refuse.",
       "evidence": "No. 95: slide 8 drew vehicles inside the September cleanroom and slide 1 drew south pole rovers on the first lander; the integrity judge charged both",
-      "confirmed": [],
+      "confirmed": [
+        "2026-12-06"
+      ],
       "contradicted": []
     },
     {
@@ -2100,6 +2104,14 @@
       "learned": "2026-12-05",
       "instinct": "When the fact check rejects a join, reread the admitted record item for the same join before the panel does.",
       "evidence": "No. 95: tx-2026-0410's summary kept the TDLR join the claims file rejected and drew a round 2 hard fail",
+      "confirmed": [],
+      "contradicted": []
+    },
+    {
+      "id": "carry-earlier-fixes-into-the-repair-brief",
+      "learned": "2026-12-06",
+      "instinct": "List every fix already made on a frame in its repair brief, because a fresh artist can rebuild a defect the run removed.",
+      "evidence": "2026-12-06 no. 96: slide 6's 800 VDC leader to the site stub was removed in round 1 as an integrity fix, the round 3 repair artist anchored the pill to the power stub again, and two cap judges found it.",
       "confirmed": [],
       "contradicted": []
     }
