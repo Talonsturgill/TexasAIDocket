@@ -91,6 +91,18 @@ NUMERAL = re.compile(r"\d(?:[\d,]*\d)?(?:\.\d+)?")
 _PHRASE_CHAR = re.compile(r"[^0-9,.]")
 
 
+_PHRASE_PATTERNS: dict[str, re.Pattern] = {}
+
+
+def _phrase_pattern(v: str) -> re.Pattern:
+    """The token-boundary pattern for one authorised phrase, compiled once per process."""
+    pattern = _PHRASE_PATTERNS.get(v)
+    if pattern is None:
+        pattern = re.compile(r"(?<![0-9.,])" + re.escape(v) + r"(?![0-9])")
+        _PHRASE_PATTERNS[v] = pattern
+    return pattern
+
+
 def scan(html_body: str, authorised: set[str]) -> list[str]:
     """Every numeral in the reader facing copy that traces to no computation."""
     # ENTITIES ARE DECODED, because the scanner has to read what the reader reads. An
@@ -116,8 +128,18 @@ def scan(html_body: str, authorised: set[str]) -> list[str]:
     #
     # The boundary is asserted on both sides: a phrase may not begin in the middle of a
     # number, and may not end immediately before more digits.
+    #
+    # SPEED, WITH THE SAME ANSWER. A full build scans about 3,200 pages against thousands of
+    # phrases each, and `re.sub` with a built string recompiled every pattern on every page
+    # because the phrase count overflows the `re` module's cache. That was 2.3 million
+    # compiles and the largest single cost in the build after images. Two changes, both exact.
+    # A phrase that is not a substring of the text cannot match, so it is skipped before any
+    # regex runs. A pattern that is needed is compiled once per process and reused. The order,
+    # the boundaries and the replacement are unchanged, so every page scans identically.
     for v in sorted(phrases, key=len, reverse=True):
-        text = re.sub(r"(?<![0-9.,])" + re.escape(v) + r"(?![0-9])", " ", text)
+        if v not in text:
+            continue
+        text = _phrase_pattern(v).sub(" ", text)
     return sorted({m.group(0) for m in NUMERAL.finditer(text)
                    if m.group(0) not in authorised})
 
