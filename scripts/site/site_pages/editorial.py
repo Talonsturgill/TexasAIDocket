@@ -847,10 +847,11 @@ def articles_page(runs: list, today: str) -> str:
                 body=body, today=today, canonical="articles/")
 
 
-def article_page(r: dict, today: str, items: list) -> str:
-    """A complete web story with its original visual edition and source record."""
+def article_page(r: dict, today: str, items: list, more: list | None = None) -> str:
+    """A complete web story with its original visual edition, source record and the three
+    related stories `related_stories.pick_all` chose for it."""
     from site_pages.article_edition import render
-    return render(r, today, items)
+    return render(r, today, items, more=more)
 
 
 

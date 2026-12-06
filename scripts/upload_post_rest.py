@@ -303,6 +303,62 @@ def brand_page(link, name):
     return link
 
 
+# SITE CLICK-THROUGH (owner, December 6th, 2026). The owner said yes to sending social readers back
+# to the full story on texasaidocket.com, so every Texas feed post names one page on the site.
+# The post body stays link free, as it always has. The link travels where each platform lets a
+# reader tap it: the first comment on LinkedIn, Facebook and YouTube, the pin's own link on
+# Pinterest and the closing line on Telegram. Instagram and TikTok comments do not make a link
+# tappable and X strips URLs, so those carry none.
+#
+# THE PAGE. A deck (edition ID is its run date) goes to its own article, articles/<date>/, once
+# this checkout has built it. Any post may name a better page as the manifest's `site_page`, which
+# must be a page this checkout's docs/ actually builds, so a post never sends readers to a 404.
+# With neither, the home page.
+LINK_COMMENT_PLATFORMS = {'linkedin', 'facebook', 'youtube'}
+RUN_DATE = re.compile(r'\d{4}-\d{2}-\d{2}')
+DOCS = Path(__file__).resolve().parents[1] / 'docs'
+
+
+def page_built(page, docs=None):
+    rest = page[len(BRAND_SITE):]
+    if not rest:
+        return True
+    target = (docs or DOCS) / rest
+    return (target / 'index.html').is_file() if rest.endswith('/') else target.is_file()
+
+
+def story_page(manifest, docs=None):
+    explicit = manifest.get('site_page')
+    if explicit is not None:
+        page = brand_page(explicit, 'site_page')
+        require(page_built(page, docs), 'site_page is not a page the site builds: ' + page)
+        return page
+    edition = manifest['edition_id']
+    if manifest['repository'] == 'Talonsturgill/TexasAIDocket' and RUN_DATE.fullmatch(edition):
+        page = BRAND_SITE + 'articles/' + edition + '/'
+        if page_built(page, docs):
+            return page
+    return BRAND_SITE
+
+
+def site_comment(page):
+    if '/articles/' in page:
+        return 'Read the full story with every source on the Texas AI Docket ' + page
+    if page == BRAND_SITE:
+        return 'Every Texas AI decision and its sources are on the Texas AI Docket ' + page
+    return 'The record behind this story is on the Texas AI Docket ' + page
+
+
+def with_site_link(comment, page):
+    """The routine's own first comment keeps its words. One without a site link gains the line."""
+    line = site_comment(page)
+    if not isinstance(comment, str) or not comment.strip():
+        return line
+    if BRAND_PAGE.search(comment):
+        return comment
+    return comment.rstrip() + '\n\n' + line
+
+
 def telegram_caption(text, link):
     """HTML caption: escaped copy, first line bold, then the edition link. Returns (caption, visible length)."""
     import html
@@ -715,7 +771,7 @@ def build(manifest):
     require(isinstance(manifest, dict), 'manifest must be an object')
     required = {'repository', 'edition_id', 'user', 'platform', 'placement',
                 'segment_index', 'media_type', 'media', 'title'}
-    require(required <= manifest.keys() <= required | {'options', 'mentions'}, 'invalid manifest fields')
+    require(required <= manifest.keys() <= required | {'options', 'mentions', 'site_page'}, 'invalid manifest fields')
     repo = manifest['repository']
     require(repo in BRANDS, 'repository is not an authorized daily routine')
     user, organization, routine = BRANDS[repo]
@@ -798,6 +854,14 @@ def build(manifest):
         options['first_comment'] = plain_mentions(options['first_comment'])
         if user == 'default':
             options['first_comment'] = follow_line_free(options['first_comment'])
+    page = story_page(manifest) if user == 'default' else None
+    if page and placement == 'feed' and not x_extra:
+        if platform in LINK_COMMENT_PLATFORMS:
+            options['first_comment'] = with_site_link(options.get('first_comment'), page)
+        elif platform == 'pinterest':
+            options.setdefault('pinterest_link', page)
+        elif platform == 'telegram':
+            options.setdefault('telegram_link', page)
     # Upload-Post shows `description` as the Instagram caption whenever it is sent, and `title` only
     # when it is not. The December 3rd Reel sent its headline as `title` and its caption as
     # `description`, so an ask added to the title never showed. It goes where the caption is.

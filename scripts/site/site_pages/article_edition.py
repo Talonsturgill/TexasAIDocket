@@ -89,6 +89,16 @@ CSS = """
 .edition-records ul { padding:0; margin:0; list-style:none; }
 .edition-records li { margin:.6rem 0; font-size:.95rem; }
 .edition-sources { padding-bottom:2rem; }
+.edition-more { margin:0 0 2.75rem; }
+.edition-more h2 { font:500 .75rem/1.5 var(--mono); letter-spacing:.08em; text-transform:uppercase;
+  margin:0 0 .4rem; color:var(--ink-mute); }
+.edition-more ul { padding:0; margin:0; list-style:none; }
+.edition-more li { border-bottom:1px solid var(--rule); }
+.edition-more a { display:block; padding:.9rem 0; min-height:44px; text-decoration:none; color:var(--ink); }
+.edition-more a:hover strong,.edition-more a:focus-visible strong { color:var(--ink-bright);
+  text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:.2em; }
+.edition-more strong { display:block; font:600 1.05rem/1.4 var(--display); letter-spacing:-.01em; text-wrap:balance; }
+.edition-more span { display:block; margin-top:.25rem; font:400 .7rem/1.5 var(--mono); color:var(--ink-mute); }
 .edition-source-list { list-style:none; padding:0; margin:0 0 1.5rem; }
 .edition-source-list li { padding:.85rem 0; border-bottom:1px solid var(--rule); }
 .edition-source-list a { font-size:.93rem; color:var(--ink); }
@@ -372,7 +382,30 @@ def _sources(run: dict, edition: dict) -> tuple[str, str]:
     return "".join(rows), "".join(verified)
 
 
-def render(run: dict, today: str, items: list, edition: dict | None = None) -> str:
+def more_stories(runs: list) -> str:
+    """The "Keep reading" list: related published stories, picked by `related_stories.pick_all`."""
+    rows = []
+    for other in runs:
+        date = dt.date.fromisoformat(other["date"])
+        try:
+            section = load_edition(other).get("section") or ""
+        except ValueError:
+            section = ""
+        # A card, not a sentence. The row is data, so three titles with no full stop are not read
+        # as one long sentence, and the date is a <time> that renders its own attribute.
+        when = (f'<time datetime="{date.isoformat()}">{html.escape(f"{ordinal(date)}, {date.year}")}</time>'
+                + (f" · {html.escape(section)}" if section else ""))
+        rows.append(f'<li data-prose="data"><a href="../{html.escape(other["date"], quote=True)}/">'
+                    f'<strong>{html.escape(other["title"])}</strong>'
+                    f'<span>{when}</span></a></li>')
+    if not rows:
+        return ""
+    return (f'<nav class="edition-more" aria-labelledby="edition-more-title">'
+            f'<h2 id="edition-more-title">Keep reading</h2><ul>{"".join(rows)}</ul></nav>')
+
+
+def render(run: dict, today: str, items: list, edition: dict | None = None,
+           more: list | None = None) -> str:
     if edition is None:
         edition = load_edition(run)
     validate(run, edition)
@@ -433,6 +466,7 @@ def render(run: dict, today: str, items: list, edition: dict | None = None) -> s
   <div class="edition-reading">
     <div class="edition-story prose" id="story" tabindex="-1">{paragraphs}</div>
     {related_html}
+    {more_stories(more or [])}
     <section class="edition-sources" aria-labelledby="edition-sources-title">
       <h2 id="edition-sources-title">Sources for this story</h2>
       <ul class="edition-source-list" data-prose="data">{source_rows}</ul>

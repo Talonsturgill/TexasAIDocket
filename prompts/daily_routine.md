@@ -207,6 +207,18 @@ descriptions, platform-specific overrides, bare domains, short links, and Markdo
 brand CTA may use `https://texasaidocket.com/` only in Upload-Post's optional `first_comment`
 on a feed placement that supports it. Omit the link if a first comment is unavailable, fails,
 or is disabled, including on Stories and on TikTok without the verified comments capability.
+
+**Every post sends readers back to the full story (owner, December 6th, 2026).** The helper does
+this itself, so never hand-write the link. On LinkedIn, Facebook and YouTube feed posts it adds a
+first comment linking the post's page on https://texasaidocket.com/ (or adds that line under a
+first comment you wrote that has no site link). It sets Pinterest's pin link and Telegram's closing
+link to the same page. Instagram, TikTok and X carry none, because a link there cannot be tapped
+or is stripped. The page is the edition's own article, `articles/<date>/`, once this checkout has
+built it, so the deck's manifests need nothing extra. Any other post (a velocity post, the
+roundup) should name its best page as the manifest's top-level `site_page`, which must be a page
+under `docs/` in this checkout (the helper refuses one the site does not build): the Docket record
+`item/<id>/` the story is about, its bill `bills/<id>/`, its agency purchase `agency-ai/<id>/`, the
+place or topic hub, or the article that covered it. With none, the helper uses the home page.
 Never move a failed or unsupported comment link into the post and never republish to retry a comment.
 Use the existing media or archive for source links and attribution; do not duplicate them in the
 post. Do not change account settings, captions' core editorial content, or attached media
@@ -770,6 +782,10 @@ upload, durable claims, receipts, reconciliation):
 - the hero art to X, Bluesky and Telegram;
 - a silent pin to Pinterest: the hero art, or `reel_pinterest.mp4` when the story is motion first,
   on the brand board, linked to the story's page on texasaidocket.com when one exists;
+- every manifest of the post names its best page on the site as `site_page` (the record, bill,
+  agency purchase, place or topic hub, or article that covers it, checked to exist under `docs/`),
+  so the helper's first comment, pin link and Telegram link send readers there (owner, December
+  6th, 2026). Leave it out only when nothing on the site covers the story;
 - Texas skips Threads for good (owner, December 5th, 2026) and Discord was dropped December 2nd.
 The helper puts each post in its own part of the day on every platform, in Central time, and moves it
 to the next free velocity slot when one is taken; never pass your own `scheduled_date`. For X it

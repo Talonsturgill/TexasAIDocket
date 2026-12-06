@@ -148,7 +148,19 @@ def slide_image(r: dict, index: int, docs: Path) -> str | None:
     return f"{SITE_URL}/media/articles/{r['date']}/{found[0].name}" if found else None
 
 
-def compose(r: dict, docs: Path | None = None) -> tuple[str, str]:
+def related(r: dict) -> list:
+    """The same three stories the article page links under "Keep reading"."""
+    sys.path.insert(0, str(REPO / "scripts" / "site"))
+    try:
+        import related_stories  # noqa: E402
+        from site_context import LEDGER as ITEMS, dk, load_runs  # noqa: E402
+        return related_stories.pick_all(load_runs(), dk.load(ITEMS)).get(r["date"], [])
+    except Exception as err:  # a missing list must never stop the story going out
+        print(f"WARN: no related stories for {r['date']}, {err}", file=sys.stderr)
+        return []
+
+
+def compose(r: dict, docs: Path | None = None, more: list | None = None) -> tuple[str, str]:
     """Subject and HTML body. Every word of the story is the published article's own.
 
     The style check here covers the words this script adds and the subject line. The story's
@@ -188,6 +200,13 @@ def compose(r: dict, docs: Path | None = None) -> tuple[str, str]:
     tail = "You are getting this because you joined the Texas AI Docket email list"
     own += [cta, tail]
     parts.append(f'<p><a href="{html.escape(url)}"><strong>{cta}</strong></a></p>')
+    more = [o for o in (more or []) if o.get("date") and o.get("title") and o["date"] != r["date"]][:3]
+    if more:
+        head = "Keep reading"
+        own.append(head)
+        links = "".join(f'<li><a href="{html.escape(article_url(o["date"]))}">{html.escape(o["title"])}</a></li>'
+                        for o in more)
+        parts.append(f"<p><strong>{head}</strong></p><ul>{links}</ul>")
     parts.append(f'<p style="font-size:13px;color:#666;">{tail} at '
                  f'<a href="{SITE_URL}/">texasaidocket.com</a>.</p>')
     lint(own)
@@ -258,7 +277,8 @@ def main() -> None:
         led["sent"] = [s for s in led["sent"] if s.get("date") != args.release]
         save_ledger(led)
         return
-    subject, body = compose(find(args.send))
+    story = find(args.send)
+    subject, body = compose(story, more=related(story))
     key = (os.environ.get("BUTTONDOWN_API_KEY") or "").strip()
     if args.dry_run:
         print(f"DRY RUN\nsubject {subject}\n---\n{body}")
@@ -299,6 +319,11 @@ def self_test() -> None:
     check("body links the article", "https://texasaidocket.com/articles/2026-12-02/" in body)
     check("body carries the prose", "<p>One.</p>" in body)
     check("the first picture is the share PNG", "/og/article-2026-12-02.png" in body)
+    check("no list when nothing is related", "Keep reading" not in body)
+    _, body = compose(r, more=[rs[1], rs[2], r, {"date": "2026-11-20", "title": "Fourth"},
+                               {"date": "2026-11-19", "title": "Fifth"}])
+    check("keep reading links three other stories",
+          body.count("<li>") == 3 and "/articles/2026-12-01/" in body and "<li><a href=\"https://texasaidocket.com/articles/2026-12-02/" not in body)
     quoted = {"date": "2026-12-02", "title": "Q", "prose": [[{"quote": False, "text": "Sec. 1. Use; transcription."}]]}
     try:
         compose(quoted)

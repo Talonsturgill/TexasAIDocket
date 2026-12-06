@@ -449,7 +449,60 @@ class RestTests(unittest.TestCase):
         self.assertNotIn('first_comment', fields)
         doc = manifest('linkedin', 'document', repo='TexasAIDocket')
         doc['options'] = {'description': 'What comes next?'}
-        self.assertNotIn('first_comment', rest.build(doc)[1])
+        # Owner, December 6th, 2026: a LinkedIn post with no comment still sends readers to the site.
+        self.assertIn('https://texasaidocket.com/', rest.build(doc)[1]['first_comment'])
+
+    def test_every_feed_post_points_back_to_the_site(self):
+        with tempfile.TemporaryDirectory() as d:
+            docs = Path(d)
+            (docs / 'articles' / '2026-11-10').mkdir(parents=True)
+            (docs / 'articles' / '2026-11-10' / 'index.html').write_text('story')
+            (docs / 'item' / 'tx-2026-0001').mkdir(parents=True)
+            (docs / 'item' / 'tx-2026-0001' / 'index.html').write_text('record')
+            with patch.object(rest, 'DOCS', docs):
+                story = 'https://texasaidocket.com/articles/2026-11-10/'
+                for platform, kind in (('linkedin', 'document'), ('facebook', 'video'), ('youtube', 'video')):
+                    with self.subTest(platform=platform):
+                        m = manifest(platform, kind, repo='TexasAIDocket')
+                        m['options'].pop('first_comment', None)
+                        if platform == 'youtube':
+                            m['options'].update(youtube_title='Released', youtube_description='Released daily edition')
+                        comment = rest.build(m)[1]['first_comment']
+                        self.assertEqual(comment, 'Read the full story with every source on the Texas AI Docket ' + story)
+                        self.assertNotIn('texasaidocket', rest.build(m)[1]['title'])
+                # A comment of the routine's own keeps its words and gains the link once.
+                m = manifest('linkedin', 'document', repo='TexasAIDocket')
+                m['options']['first_comment'] = 'Sources are in the PDF.'
+                self.assertEqual(rest.build(m)[1]['first_comment'],
+                                 'Sources are in the PDF.\n\nRead the full story with every source on the Texas AI Docket ' + story)
+                m['options']['first_comment'] = 'The record is at https://texasaidocket.com/item/tx-2026-0001/'
+                self.assertEqual(rest.build(m)[1]['first_comment'], m['options']['first_comment'])
+                # A named page is used, and only when the site builds it.
+                m = manifest('linkedin', 'document', repo='TexasAIDocket')
+                m['options'].pop('first_comment')
+                m['site_page'] = 'https://texasaidocket.com/item/tx-2026-0001/'
+                self.assertTrue(rest.build(m)[1]['first_comment'].endswith(m['site_page']))
+                m['site_page'] = 'https://texasaidocket.com/item/tx-2026-9999/'
+                with self.assertRaisesRegex(ValueError, 'site_page is not a page'):
+                    rest.build(m)
+                m['site_page'] = 'https://example.com/'
+                with self.assertRaisesRegex(ValueError, 'site_page'):
+                    rest.build(m)
+                # A deck with no built page yet, and a film, fall back to the home page.
+                m = manifest('linkedin', 'document', repo='TexasAIDocket')
+                m['options'].pop('first_comment')
+                m['edition_id'] = '2026-11-11'
+                self.assertTrue(rest.build(m)[1]['first_comment'].endswith(' https://texasaidocket.com/'))
+                # Instagram, TikTok and Stories carry no link, because no link there can be tapped.
+                for platform, placement, repo in (('instagram', 'feed', 'TexasAIDocket'), ('tiktok', 'feed', 'TexasAIDocket'),
+                                                  ('facebook', 'story', 'TexasAIDispatch')):
+                    m = manifest(platform, 'video', placement, repo=repo)
+                    m['segment_index'] = 1 if placement == 'story' else 0
+                    if platform == 'tiktok':
+                        m['media_type'], m['options'] = 'photos', {'description': 'Released daily edition'}
+                    self.assertNotIn('first_comment', rest.build(m)[1])
+                self.assertEqual(rest.story_page({'repository': 'Talonsturgill/TexasAIDocket',
+                                                  'edition_id': '2026-11-10'}), story)
 
     def test_follow_for_daily_line_is_stripped(self):
         # Owner, December 3rd, 2026: no "Follow for a new Texas AI story every day" line, anywhere.
