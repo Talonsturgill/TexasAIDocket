@@ -1,7 +1,7 @@
 {
   "_spec": {
     "version": 1,
-    "generated": "2026-12-05",
+    "generated": "2026-12-06",
     "note": "One row per source url. ETag and Last-Modified drive the next conditional request, hash short circuits the text comparison, and proven records which claim quotes have been located here, which is what tells a real change apart from a page this check cannot read."
   },
   "sources": {
@@ -1403,8 +1403,8 @@
     },
     "https://lubbocklights.com/lubbock-council-delays-data-center-rules-advances-water-reservation-fee/": {
       "etag": null,
-      "last_modified": "Sat, 05 Dec 2026 05:10:11 GMT",
-      "hash": "81300b50fb868f8bad80aac4315c56b6e2b970015659260f477585450e5cea1c",
+      "last_modified": "Sun, 06 Dec 2026 05:07:38 GMT",
+      "hash": "940adef3b74626ef0d4ca7787a4a2e90d682fae9de32c6147f96aa7e8afc5097",
       "proven": [
         "tx-2026-0138-c10",
         "tx-2026-0138-c11",
@@ -1994,8 +1994,8 @@
     },
     "https://senate.texas.gov/cmte.php?c=700": {
       "etag": null,
-      "last_modified": "Wed, 02 Dec 2026 12:00:00 GMT",
-      "hash": "8f0d1c0ba4fe2f82ea71f163f5b564a48dc6c0094532abfeec4a674d3193998f",
+      "last_modified": "Sat, 05 Dec 2026 12:00:00 GMT",
+      "hash": "6c33d1ecf824c83edca8d130c88bb44a17a58eaeb00fdef12507014e1a1e24ce",
       "proven": [
         "tx-2026-0096-c1",
         "tx-2026-0096-c2",
@@ -2005,7 +2005,7 @@
     "https://senate.texas.gov/videoplayer.php?vid=22662&lang=en": {
       "etag": null,
       "last_modified": null,
-      "hash": "08f6343265a240aa30120f26c7dfd9066dce21abd9f44674c5e5782c7d5882de",
+      "hash": "c61d1a46974d34bb1a3aef1f04021dddb5d3cebe15ae1739cf48c1292593830b",
       "proven": [
         "tx-2026-0096-c8"
       ]
@@ -2726,9 +2726,9 @@
       ]
     },
     "https://www.austintexas.gov/council/2026/20260812-reg": {
-      "etag": "W/\"1796447428-gzip\"",
-      "last_modified": "Sat, 05 Dec 2026 05:10:28 GMT",
-      "hash": "6833ee0c4e21daefda357e8193ca45a1e26ebce37c6569f301b332a3119a1e2c",
+      "etag": "W/\"1796533669-gzip\"",
+      "last_modified": "Sun, 06 Dec 2026 05:07:49 GMT",
+      "hash": "7e2a3d11bb657261f7f59671d8ba2d2c7af04afa02d2e4358305c1d84fb1d5e9",
       "proven": [
         "tx-2026-0129-c7"
       ]
@@ -3037,7 +3037,7 @@
     "https://www.ercot.com/services/comm/mkt_notices/M-B091426-01": {
       "etag": null,
       "last_modified": null,
-      "hash": "357351dc86a41eb4dc95fae5795e70d2cb0ca87e98a3604836c969e34f8363d7",
+      "hash": "7e0b3e280225b44cea8f2b4f814db66ac5f91065fe20c44a0bdf85e41c90e343",
       "proven": [
         "tx-2026-0172-c1",
         "tx-2026-0172-c10",
@@ -3054,7 +3054,7 @@
     "https://www.ercot.com/services/comm/mkt_notices/M-B112026-01": {
       "etag": null,
       "last_modified": null,
-      "hash": "eb3d312ff6d05da96eb86944fdd0620a2e928f0c1dafd575553c96c80028a145",
+      "hash": "5cdca4a9f1badac0356a8a2496adfa4d2f603ac79276640e7ac8fe9a7fc440cb",
       "proven": [
         "tx-2026-0262-c1",
         "tx-2026-0262-c2",
@@ -3087,9 +3087,9 @@
       ]
     },
     "https://www.expansionsolutionsmagazine.com/texamericas-center-and-potentia-development-project-big-pine-texas/": {
-      "etag": "\"131568-1796435669;;;\"",
+      "etag": "\"1137-1796484221;;;\"",
       "last_modified": null,
-      "hash": "772869270301be63b7b9ffa4c1145470840eb52de94e44893ad1db888efb0c04",
+      "hash": "1b031eae12bae94bccd25cea682a09b9d544c890192107db8445403554acb369",
       "proven": [
         "tx-2026-0314-c5",
         "tx-2026-0314-c7"
@@ -3106,10 +3106,34 @@
     "https://www.federalregister.gov/api/v1/documents/2026-14341.json": {
       "etag": null,
       "last_modified": null,
-      "hash": "e336ebd5bbf944e8bab0a7437d11e9206da308df5f1df32b1e41479d1ecb1ec2",
+      "hash": "ac88d8bfd4fa08f21e31dffcb69865dc6335fd3a2f14408a454b1d427482a876",
       "proven": [
         "tx-2026-0015-c2",
         "tx-2026-0015-c9"
+      ]
+    },
+    "https://www.federalregister.gov/api/v1/documents/2026-23506.json": {
+      "etag": null,
+      "last_modified": null,
+      "hash": "b2098067a014fa1ef326ede3f28d3eb00733d4e03d9bb2c4ac2aa653bbd5f545",
+      "proven": [
+        "tx-2026-0408-c1",
+        "tx-2026-0408-c2",
+        "tx-2026-0408-c3"
+      ]
+    },
+    "https://www.federalregister.gov/api/v1/documents/2026-23529.json": {
+      "etag": null,
+      "last_modified": null,
+      "hash": "2da00ce6e78e6b6e52e39d0e9b93f946ea7f62e196fc9e14c10acbf51171ae57",
+      "proven": [
+        "tx-2026-0407-c1",
+        "tx-2026-0407-c2",
+        "tx-2026-0407-c3",
+        "tx-2026-0407-c4",
+        "tx-2026-0407-c5",
+        "tx-2026-0407-c6",
+        "tx-2026-0407-c7"
       ]
     },
     "https://www.federalregister.gov/documents/2026/07/10/2026-13928/proposed-information-collection-atus-artificial-intelligence-ai-questions": {
@@ -3893,8 +3917,8 @@
     },
     "https://www.solunacomputing.com/news/q3-2026-results/": {
       "etag": null,
-      "last_modified": "Thu, 03 Dec 2026 02:06:20 GMT",
-      "hash": "ff85db4d276e961bc98d2998745c2b581e7da02eee527928e13afc5d9f6727ff",
+      "last_modified": "Sun, 06 Dec 2026 05:07:57 GMT",
+      "hash": "62b1ad7f783ad493dcd8cd9ba44c12d1619318566e4f548164ac680f72e345b7",
       "proven": [
         "tx-2026-0233-c13",
         "tx-2026-0233-c14",
@@ -3903,8 +3927,8 @@
     },
     "https://www.solunacomputing.com/news/soluna-applied-digital-chronoscale/": {
       "etag": null,
-      "last_modified": "Thu, 03 Dec 2026 05:09:39 GMT",
-      "hash": "c48d12fc3a85a1beb966c637df835c589ac674316aae8c3ef5ea8c56e1538cd9",
+      "last_modified": "Sun, 06 Dec 2026 05:07:57 GMT",
+      "hash": "d7ebba5f8aa5ff02e3a84f1c783f9e597b9e8538e92b3ea1c225b26e723a1611",
       "proven": [
         "tx-2026-0233-c1",
         "tx-2026-0233-c2",
@@ -3918,8 +3942,8 @@
     },
     "https://www.solunacomputing.com/news/soluna-secures-conditional-base-load-position-for-project-dorothys-100-mw-in-ercot-batch-zero/": {
       "etag": null,
-      "last_modified": "Thu, 03 Dec 2026 04:15:58 GMT",
-      "hash": "d4a82a999fd3bcc391eca5320ae9ef107446edea0531b53be63eb8fd5d69c678",
+      "last_modified": "Sun, 06 Dec 2026 05:07:58 GMT",
+      "hash": "94102f034172051c3128d59b041e78725e334a97e8b112d48f9c6d12791ca5fa",
       "proven": [
         "tx-2026-0233-c10",
         "tx-2026-0233-c11",
@@ -3949,6 +3973,32 @@
       "etag": null,
       "last_modified": "Thu, 03 Dec 2026 03:54:04 GMT",
       "hash": "ceb8e4f33c81f9975a148d172dedef6cbc0279387d293d289cf87698af7bac43",
+      "proven": [
+        "tx-2026-0255-c19"
+      ]
+    },
+    "https://www.sos.texas.gov/sites/default/files/register/issue-482795b1-2026-11-20/html/November202026/Proposed%20Rules/34.PUBLIC%20FINANCE.html": {
+      "etag": null,
+      "last_modified": "Thu, 19 Nov 2026 15:05:30 GMT",
+      "hash": "b0fead9da9fa8d68d9fda59d1ce0fda4b8b9566b384341de75d46bb6fe1be37e",
+      "proven": [
+        "tx-2026-0255-c10",
+        "tx-2026-0255-c11",
+        "tx-2026-0255-c12",
+        "tx-2026-0255-c13",
+        "tx-2026-0255-c14",
+        "tx-2026-0255-c15",
+        "tx-2026-0255-c16",
+        "tx-2026-0255-c17",
+        "tx-2026-0255-c18",
+        "tx-2026-0255-c20",
+        "tx-2026-0255-c9"
+      ]
+    },
+    "https://www.sos.texas.gov/texas-register/previous-issue/69486/html": {
+      "etag": null,
+      "last_modified": "Sun, 06 Dec 2026 01:58:09 GMT",
+      "hash": "f00d061ad7fd1476999b93538eb4d8ed95ca3430d40cf0890106f917704c9ec0",
       "proven": [
         "tx-2026-0255-c19"
       ]
@@ -4311,8 +4361,8 @@
     },
     "https://www.texastribune.org/2026/08/31/spacex-brownsville-deannex-land-water-projects/": {
       "etag": null,
-      "last_modified": "Fri, 04 Dec 2026 05:09:21 GMT",
-      "hash": "cbccdcafc08d87141ba3fe69d6e74d4fc88faddb23be6aad87e9d24d07731e18",
+      "last_modified": "Sat, 05 Dec 2026 04:55:18 GMT",
+      "hash": "0245a555559ac104a3f0cf59054b2e79220299854420014eeb84a68468e21848",
       "proven": [
         "tx-2026-0246-c14",
         "tx-2026-0246-c15",
@@ -4413,8 +4463,8 @@
     },
     "https://www.texastribune.org/2026/11/10/texas-spacex-data-center-power-plant/": {
       "etag": null,
-      "last_modified": "Fri, 04 Dec 2026 04:17:06 GMT",
-      "hash": "84cdcd14087a86f87d9e2e43ce0327cf393bba76351001ee5d37837574965643",
+      "last_modified": "Sat, 05 Dec 2026 04:53:23 GMT",
+      "hash": "a2aea9e51a5b4e2c62bbf545a4ab33704854ce1e050e28e930a88417e04576dc",
       "proven": [
         "tx-2026-0128-c5",
         "tx-2026-0246-c10",
@@ -4477,7 +4527,7 @@
     "https://www.tpr.org/news/2026-09-23/lubbock-takes-first-step-toward-data-center-moratorium-questions-remain-with-approaching-legislative-session": {
       "etag": null,
       "last_modified": null,
-      "hash": "e8b0abad7a521a4db852e2d5f28ba0e47f70c9940e23f3beba4ef23ba2bfe6f5",
+      "hash": "f5ab478723230339570ee2a384ad1b96a3ab49f6ec73fc5128bf224d7e3761b9",
       "proven": [
         "tx-2026-0138-c4",
         "tx-2026-0138-c5",

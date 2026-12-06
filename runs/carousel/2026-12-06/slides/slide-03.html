@@ -1,0 +1,286 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-06, frame 3 of 9, THE HEART. One rack laid flat: a tall anodised board the shape of the rack's own face lies
+     on a cobalt studio floor, seen near plan from a long lens. Its rows are compute trays, each carrying copper cold plates with a
+     GPU, a CPU and a GPU standing proud on each, so FIG.rack_gpus dark silicon GPU packages (two dies ringed by memory stacks) and
+     FIG.rack_cpus smaller nickel lidded CPUs. Coolant runs in grooves cut between the rows and up stainless manifolds on both sides.
+     Every count is read from window.FIG and checked against what was built. No accent (these are chips, not factory finishing
+     work), no logo, no legible text, no numeral in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:300px; width:380px; text-align:left">72 Rubin GPUs and 36 Vera CPUs in one rack</h1>
+<p class="dek" data-follow="-28" style="left:82px; width:350px; font-size:25px; line-height:1.4; text-align:left">That is NVIDIA's count for one Vera Rubin NVL72 rack. No NVIDIA page in the record gives a count of racks per container, so the box's total is unknown.</p>
+<div class="lab plain" id="lab-gpu" style="font-size:24px">72 Rubin GPUs</div>
+<div class="lab plain" id="lab-cpu" style="font-size:24px">36 Vera CPUs</div>
+<script>window.FIG = {"rack_gpus": 72, "rack_cpus": 36};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-06-houstonbox-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 11, EL = 40 * Math.PI / 180, KEY = { az: 228, el: 30 };   /* a warm key raked from the far left: upper left on the page, low, so every package throws a hard shadow down and right across the board */
+const PROUD = 0.72;               /* the near tray, slid out of its land toward the lens like a drawer */
+const BOARD_AT = [770, 640];      /* the board's centre on the page: the rack owns the right two thirds, top to footer */
+const BOARD_H = 925;              /* the board's height on the page, px */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "One rack, counted", counter: "03 / 09", src: "c17", fit: { min: 54, max: 70, maxLines: 5 } });
+  const FIG = window.FIG;
+  const NG = FIG.rack_gpus, NC = FIG.rack_cpus;
+  if (!(Number.isInteger(NG) && Number.isInteger(NC) && NG > 0 && NC > 0)) throw new Error('FIG rack_gpus and rack_cpus must be positive integers');
+  /* THE LAYOUT, computed from the figures: a superchip is one CPU and its GPUs (the ratio of the two figures), two superchips
+   * to a tray row. The row count follows from the CPU figure; nothing here is typed. */
+  const PER = NG / NC, PAIR = 2;
+  if (!Number.isInteger(PER) || PER < 1) throw new Error('GPUs per CPU must be a whole number, got ' + PER);
+  if (NC % PAIR !== 0) throw new Error('CPU figure does not split into rows of ' + PAIR);
+  const ROWS = NC / PAIR;
+
+  CH.KEY_SCALE = 2.0;
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 1, far: 400, fog: 0 });
+  const sweep = TXT.studio(R, { tone: 'explainer', w: 70, d: 30, h: 20, radius: 5, env: 0.6, hemi: 0.3, accentStrip: 0 });
+  sweep.position.set(0, 0, 2.5);
+  { /* THE VIOLET SWEEP: a violet floor with the key's warm pool off the board's near right, curving up behind the rack's far end
+     * into a cobalt violet wall, so the board stands in a studio rather than a void */
+    const P = sweep.geometry.attributes.position, C = sweep.geometry.attributes.color;
+    const deep = new THREE.Color(0x2a1f8e), mid = new THREE.Color(0x5a3cc8), warm = new THREE.Color(0xf08a7a), wall = new THREE.Color(0x3a2aa8), top = new THREE.Color(0x1f2a8a), c = new THREE.Color();
+    const sm = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+    for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i) + 2.5;
+      const r = Math.hypot((x - 6) / 10, (z - 7) / 9);
+      c.copy(warm).lerp(mid, sm(r / 1.0)); c.lerp(deep, sm((r - 1.0) / 1.4) * 0.8);
+      if (y > 0.01) { c.lerp(wall, sm(y / 3)); c.lerp(top, sm((y - 4) / 10)); }
+      C.setXYZ(i, c.r, c.g, c.b); }
+    C.needsUpdate = true; }
+
+  { /* THE LIGHT THE METAL SEES: from this high camera a polished lid mirrors the sky behind and above the board, so a big warm
+     * softbox hangs there, a cool strip on the far side and a peach card low on the key side, inside the tone's dome */
+    const P = TXLOOK.palette('explainer'), es = new THREE.Scene();
+    es.add(new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(P.skyMid).multiplyScalar(0.4), side: THREE.BackSide })));
+    const pan = (w, h, col, i, p) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(i), side: THREE.DoubleSide })); m.position.set(...p); m.lookAt(0, 0, 0); es.add(m); };
+    pan(12, 7, 0xfff1e0, 1.8, [1.5, 11, -5.5]);
+    pan(5, 14, 0x7fe3ff, 1.6, [13, 6, -2]);
+    pan(10, 5, 0xffb27a, 2.2, [-12, 3, 4]);
+    pan(30, 6, 0x5a62e6, 1.0, [0, 1, 14]);
+    const pm = new THREE.PMREMGenerator(R.renderer); R.scene.environment = pm.fromScene(es, 0.03).texture; pm.dispose();
+    R.scene.environmentIntensity = 0.5; }
+
+  /* ---- materials ---- */
+  const M = (k, p) => K.mat(k, p, true);
+  const boardM = M('anodised-alu-board', { color: 0x3550c8, metalness: 0.12, roughness: 0.55, clearcoat: 0.2, clearcoatRoughness: 0.4 });
+  const landM = M('anodised-alu-land', { color: 0x4ab4f4, metalness: 0.12, roughness: 0.5, clearcoat: 0.25 });
+  const slotM = M('anodised-alu-slot', { color: 0x161c5e, metalness: 0.5, roughness: 0.5 });
+  const trayM = M('anodised-alu-tray', { color: 0x5a44d0, metalness: 0.15, roughness: 0.45, clearcoat: 0.3 });
+  /* BRUSHED COPPER: streaks across the plate's long axis, rubbed bright spots and a little dark oxide where hands have been */
+  const brushPaint = (rough) => (g, w, h) => { const r = CH.rng(rough ? 811 : 523); g.fillStyle = rough ? '#7a7a7a' : '#efe6e0'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 900; k++) { const y = r() * h, a = 0.05 + r() * 0.16, l = w * (0.3 + r() * 0.7), x0 = r() * w - l * 0.3;
+      g.strokeStyle = (r() < 0.5) ? (rough ? 'rgba(40,40,40,' + a + ')' : 'rgba(255,250,244,' + a + ')') : (rough ? 'rgba(200,200,200,' + a + ')' : 'rgba(120,70,50,' + (a * 0.6) + ')');
+      g.lineWidth = 0.6 + r() * 1.4; g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + l, y + (r() - 0.5) * 2); g.stroke(); }
+    for (let k = 0; k < 14; k++) { const x = r() * w, y = r() * h, rr = 8 + r() * 30, gr = g.createRadialGradient(x, y, 0, x, y, rr);
+      const dark = r() < 0.45; gr.addColorStop(0, rough ? (dark ? 'rgba(230,230,230,0.5)' : 'rgba(30,30,30,0.5)') : (dark ? 'rgba(90,40,30,0.35)' : 'rgba(255,255,255,0.35)')); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); } };
+  const cuMap = CH.canvasTex(THREE, 512, 256, brushPaint(false)), cuRough = CH.canvasTex(THREE, 512, 256, brushPaint(true)); cuRough.colorSpace = THREE.NoColorSpace;
+  const copperM = M('copper-coldplate-brushed', { color: 0xe0703f, metalness: 0.7, roughness: 0.42, map: cuMap, roughnessMap: cuRough, clearcoat: 0.15 });
+  copperM.userData.txSurface = 'brushed';
+  const subM = M('fr4-substrate-plastic', { color: 0x2f8a4c, metalness: 0.05, roughness: 0.5, clearcoat: 0.6, clearcoatRoughness: 0.2 });
+  const gpuLidM = M('gpu-lid-satin-graphite', { color: 0x3a3a78, metalness: 0.35, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.08 });
+  const nickelM = M('nickel-lid', { color: 0xe4e8ee, metalness: 0.8, roughness: 0.28 });
+  const steelM = M('stainless-manifold', { color: 0xc9d2dc, metalness: 1, roughness: 0.26 });
+  const hoseM = M('rubber-hose', { color: 0x1d2a5e, metalness: 0, roughness: 0.6 });
+  const coolM = M('coolant-tube-clear', { color: 0x38e0f0, metalness: 0.1, roughness: 0.15, clearcoat: 1, emissive: 0x0a5a70, emissiveIntensity: 0.35 });
+  const capM = M('ceramic-cap', { color: 0xb88a5a, metalness: 0.2, roughness: 0.5 });
+  const screwM = M('stainless-screw', { color: 0xd0d6de, metalness: 1, roughness: 0.3 });
+
+  /* ---- dimensions (world units) ---- */
+  const GW = 0.92, GD = 0.56, CW = 0.46, GAP = 0.09;
+  const PLW = PER * GW + CW + (PER + 2) * GAP, PLD = 0.7;                 /* a superchip's cold plate */
+  const TW = PAIR * PLW + 0.16 + 0.22, TD = 0.78, CH_W = 0.16, PITCH = TD + CH_W;
+  const BL = ROWS * PITCH + 0.5, MAN = 0.62, BW = TW + 2 * MAN + 0.3;
+  const B0 = 0.08, LAND = 0.12, TRAY = 0.07, PLATE = 0.1;               /* heights */
+  const yBoard = B0, yLand = B0 + LAND, yTray = yLand + TRAY, yPlate = yTray + PLATE;
+
+  const rack = new THREE.Group();
+  const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+  let par = null;
+  const proudG = new THREE.Group(); proudG.position.set(0, 0.03, PROUD); rack.add(proudG);
+  const box = (w, h, d, r, mat, x, y, z, into) => { const m = TXT.roundedBox(w, h, d, r, mat); m.position.set(x, y, z); (into || rack).add(m); return m; };
+  const tube = (pts, r, mat) => { const t = TXT.tube(pts, r, mat, { segments: 24, radial: 10 }); rack.add(t); return t; };
+
+  /* the board, with rounded corners, and its corner screws */
+  box(BW, B0, BL, 0.12, boardM, 0, B0 / 2, 0);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const s = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.03, 24), screwM); s.position.set(sx * (BW / 2 - 0.2), B0 + 0.012, sz * (BL / 2 - 0.2)); rack.add(s);
+    const slot = TXT.roundedBox(0.13, 0.012, 0.025, 0.004, hoseM); slot.position.set(s.position.x, B0 + 0.03, s.position.z); slot.rotation.y = 0.6; rack.add(slot); }
+
+  /* manifolds up both long sides, stainless, with a tee at every row */
+  const mx = TW / 2 + MAN / 2 + 0.05, mY = yLand + 0.13;
+  for (const s of [-1, 1]) {
+    const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, BL - 0.5, 32), steelM); pipe.rotation.x = Math.PI / 2; pipe.position.set(s * mx, mY, 0); rack.add(pipe);
+    for (const ez of [-1, 1]) { const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.14, 32), steelM); cap.rotation.x = Math.PI / 2; cap.position.set(s * mx, mY, ez * (BL / 2 - 0.28)); rack.add(cap); }
+    for (let k = 0; k < 4; k++) { const cl = TXT.roundedBox(0.4, 0.05, 0.14, 0.02, steelM); cl.position.set(s * mx, B0 + 0.025, -BL / 2 + 1.2 + k * (BL - 2.4) / 3); rack.add(cl); }
+  }
+
+  const rng = CH.rng(3017);
+  const capGeo = TXT.roundedBox(0.05, 0.03, 0.025, 0.006, capM).geometry;
+  const caps = [];
+  let gpus = 0, cpus = 0;
+  const pkgCentres = { gpu: [], cpu: [] };
+  for (let r = 0; r < ROWS; r++) {
+    const z = -BL / 2 + 0.25 + PITCH / 2 + r * PITCH - CH_W / 2;
+    /* the land under the tray, so the groove between rows is cut, not painted */
+    /* the pulled tray leaves its bay empty: a dark slot between two slide rails */
+    if (r === ROWS - 1) { box(TW + 0.1, LAND * 0.5, TD, 0.02, slotM, 0, yBoard + LAND * 0.25, z);
+      for (const s of [-1, 1]) box(0.08, LAND, TD, 0.015, steelM, s * (TW / 2 - 0.02), yBoard + LAND / 2, z); }
+    else box(TW + 0.1, LAND, TD, 0.02, landM, 0, yBoard + LAND / 2, z);
+    par = r === ROWS - 1 ? proudG : rack; const dz = r === ROWS - 1 ? PROUD : 0, dy = r === ROWS - 1 ? 0.03 : 0;
+    box(TW, TRAY, TD - 0.06, 0.025, trayM, 0, yLand + TRAY / 2, z, par);
+    /* the coolant line lying in the groove after this row */
+    if (r < ROWS - 1) { const gz = z + TD / 2 + CH_W / 2; tube([[-mx, yBoard + 0.035, gz], [0, yBoard + 0.035, gz], [mx, yBoard + 0.035, gz]], 0.035, coolM); }
+    /* hoses from each tray end up to its manifold tee */
+    for (const s of [-1, 1]) {
+      if (par !== rack) break;
+      const tee = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.2, 20), steelM); tee.rotation.z = Math.PI / 2; tee.position.set(s * (mx - 0.16), mY, z); rack.add(tee);
+      tube([[s * (mx - 0.24), mY, z], [s * (TW / 2 + 0.06), yTray + 0.06, z + 0.04], [s * (TW / 2 - 0.12), yTray + 0.04, z]], 0.035, hoseM);
+    }
+    for (let p = 0; p < PAIR; p++) {
+      const px = (p - (PAIR - 1) / 2) * (PLW + 0.16);
+      box(PLW, PLATE, PLD, 0.03, copperM, px, yTray + PLATE / 2, z, par);
+      /* the plate's coolant barbs at its two ends */
+      for (const s of [-1, 1]) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.12, 16), steelM); b.position.set(px + s * (PLW / 2 - 0.06), yPlate + 0.05, z - PLD / 2 + 0.1); par.add(b); }
+      /* GPU, CPU, GPU ... : the CPU in the middle, its GPUs either side */
+      const order = []; for (let k = 0; k < PER; k++) order.push('gpu'); order.splice(Math.floor(PER / 2), 0, 'cpu');
+      let x = px - PLW / 2 + GAP;
+      for (const kind of order) {
+        const w = kind === 'gpu' ? GW : CW, cxp = x + w / 2; x += w + GAP;
+        const g = new THREE.Group(); g.position.set(cxp, yPlate, z); g.userData.pkg = kind;
+        if (kind === 'gpu') {
+          const sub = TXT.roundedBox(GW, 0.06, GD, 0.02, subM); sub.position.y = 0.03; g.add(sub);
+          /* ONE PACKAGE, ONE LID: both dies sit under a single bevelled lid, so the eye counts one GPU, not two squares */
+          const lid = TXT.roundedBox(0.78, 0.1, 0.44, 0.045, gpuLidM, { segments: 6 }); lid.position.y = 0.11; g.add(lid);
+          for (let k = 0; k < 7; k++) { const i = new THREE.Matrix4().makeTranslation(cxp - GW / 2 + 0.08 + k * 0.126, yPlate + 0.075 + dy, z + dz + GD / 2 - 0.035); caps.push(i); }
+          gpus++; pkgCentres.gpu.push([cxp, yPlate + 0.12 + dy, z + dz]);
+        } else {
+          const sub = TXT.roundedBox(CW, 0.06, CW, 0.02, subM); sub.position.y = 0.03; g.add(sub);
+          const lid = TXT.roundedBox(0.36, 0.15, 0.36, 0.04, nickelM); lid.position.y = 0.135; g.add(lid);
+          for (let k = 0; k < 3; k++) { const i = new THREE.Matrix4().makeTranslation(cxp - 0.12 + k * 0.12, yPlate + 0.075 + dy, z + dz + CW / 2 - 0.03); caps.push(i); }
+          cpus++; pkgCentres.cpu.push([cxp, yPlate + 0.15 + dy, z + dz]);
+        }
+        par.add(g);
+      }
+    }
+  }
+  /* THE RACK ITSELF, LYING ON ITS BACK: two punched mounting rails down the long sides, a vented top cap at the head and
+   * four casters at the foot pointing at the lens, so the board reads as one rack's frame rather than a loose plate */
+  const railX = BW / 2 + 0.2, RH = 0.42, RL = BL + 0.5;
+  const railM = M('powder-coat-rack-steel', { color: 0x6a70d8, metalness: 0.2, roughness: 0.45, clearcoat: 0.3 });
+  const holeM = M('rack-hole-shadow', { color: 0x10164a, metalness: 0.2, roughness: 0.8 });
+  for (const s of [-1, 1]) {
+    box(0.3, RH, RL, 0.05, railM, s * railX, RH / 2, 0);
+    const nH = Math.floor((RL - 0.6) / 0.24), hg = TXT.roundedBox(0.09, 0.02, 0.09, 0.012, holeM).geometry, im = new THREE.InstancedMesh(hg, holeM, nH);
+    for (let k = 0; k < nH; k++) im.setMatrixAt(k, new THREE.Matrix4().makeTranslation(s * railX, RH + 0.002, -RL / 2 + 0.3 + k * 0.24 + 0.12));
+    rack.add(im);
+  }
+  box(2 * railX + 0.3, RH, 0.34, 0.06, railM, 0, RH / 2, -RL / 2 - 0.12);
+  for (let k = 0; k < 9; k++) box(0.5, 0.02, 0.07, 0.02, holeM, -2 + k * 0.5, RH + 0.002, -RL / 2 - 0.12);
+  box(2 * railX + 0.3, RH, 0.3, 0.06, railM, 0, RH / 2, RL / 2 + 0.1);
+  const wheelM = M('rubber-caster-wheel', { color: 0x252a6a, metalness: 0, roughness: 0.7 });
+  for (const s of [-1, 1]) for (const k of [0.25, 0.75]) {
+    const x = s * (railX - (s > 0 ? 0 : 0)) * 1, xx = s * railX * (k === 0.25 ? 1 : 0.55);
+    box(0.34, 0.06, 0.34, 0.03, steelM, xx, RH * 0.5, RL / 2 + 0.28);
+    const fork = box(0.22, 0.26, 0.18, 0.03, steelM, xx, RH * 0.5, RL / 2 + 0.42);
+    const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.12, 32), wheelM); wh.rotation.z = Math.PI / 2; wh.position.set(xx, RH * 0.5, RL / 2 + 0.6); rack.add(wh);
+  }
+  { const im = new THREE.InstancedMesh(capGeo, capM, caps.length); caps.forEach((m, i) => im.setMatrixAt(i, m)); rack.add(im); }
+  shadowAll(rack); TXT.add(R, rack); TXT.contact(R, rack);
+
+  /* ---- HONEST: count what was built, against the figures ---- */
+  { let g = 0, c = 0; R.scene.traverse((o) => { if (o.userData && o.userData.pkg === 'gpu') g++; else if (o.userData && o.userData.pkg === 'cpu') c++; });
+    if (g !== NG || gpus !== NG) throw new Error('the frame draws ' + g + ' GPU packages, FIG says ' + NG);
+    if (c !== NC || cpus !== NC) throw new Error('the frame draws ' + c + ' CPU packages, FIG says ' + NC);
+    document.body.dataset.gpus = g; document.body.dataset.cpus = c; }
+
+  /* ---- the camera: a long lens high over the board's foot, sized so the board fills its column ---- */
+  /* a pure translation of the camera, never a yaw, so the board's long edges stay upright on the page */
+  let D = 80, ox = 0, oz = 0;
+  const place = () => { const from = [ox, D * Math.sin(EL), D * Math.cos(EL) + oz]; TXT.frame(R, { fov: FOV, from, look: [ox, yPlate, oz] }); R.camera.updateMatrixWorld(true); };
+  for (let it = 0; it < 30; it++) {
+    place();
+    const q = CH.project(THREE, R, [0, yPlate, 0]), k = 2 * D * Math.tan(FOV * Math.PI / 360) / CH.H;
+    ox += (q[0] - BOARD_AT[0]) * k; oz += (q[1] - BOARD_AT[1]) * k / Math.sin(EL);
+    if (it % 3 === 2) { const rc = CH.rectOf(THREE, R, rack, 0); D *= rc[3] / BOARD_H; }
+  }
+  place();
+
+  TXT.deckRig(R, CH.rigSpec(W, 12, 4096), Object.assign(CH.rigOpts([0, 0, 0], { distance: 40, shadowFar: 90, normalBias: 0.01 }), { light: KEY }));
+  CH.unacne(R, 0.01);
+  /* the key's pool, concentrated on the pulled tray so it sits in the light while the far rows fall back */
+  R.scene.traverse((o) => { if (o.isDirectionalLight && o.castShadow) { o.color.set(0xffc98e); o.intensity *= 2.6; o.shadow.radius = 1.2; } else if (o.isHemisphereLight || o.isAmbientLight) o.intensity *= 0.85; });
+  R.scene.environmentIntensity = 0.5;
+  { /* THE KEY'S POOL on the key's own bearing, aimed at the board's head, so light falls off toward the foot */
+    const a = KEY.az * Math.PI / 180, e = KEY.el * Math.PI / 180, d = 60, at = [-1.2, yPlate, -BL * 0.22];
+    const sp = new THREE.SpotLight(0xffd7a8, 4.5, 0, Math.atan(7.5 / d), 0.9, 0);
+    sp.position.set(at[0] + d * Math.sin(a) * Math.cos(e), at[1] + d * Math.sin(e), at[2] + d * Math.cos(a) * Math.cos(e)); sp.target.position.set(...at);
+    sp.castShadow = true; sp.shadow.mapSize.set(4096, 4096); sp.shadow.bias = -0.0004; sp.shadow.normalBias = 0.01; sp.shadow.camera.near = 30; sp.shadow.camera.far = 100;
+    R.scene.add(sp); R.scene.add(sp.target); }
+
+  /* ---- two pills, each level with one whole tray, led straight across to a bracket that spans that tray, with a tick
+   * at every package of the pill's kind. The leaders run parallel and never cross. ---- */
+  const zRow = (r) => -BL / 2 + 0.25 + PITCH / 2 + r * PITCH - CH_W / 2;
+  const svgEl = CH.svg(), ink = CH.P.ink;
+  const poly = (pts, w) => { const l = document.createElementNS('http://www.w3.org/2000/svg', 'polyline'); l.setAttribute('points', pts.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' '));
+    l.setAttribute('fill', 'none'); l.setAttribute('stroke', ink); l.setAttribute('stroke-width', w || 3); l.setAttribute('stroke-linecap', 'round'); l.setAttribute('stroke-linejoin', 'round'); svgEl.appendChild(l); };
+  const bracket = (id, row, kind, side, ticks) => {
+    const dz = row === ROWS - 1 ? PROUD : 0, z = zRow(row) + dz, edgeZ = z + side * (TD / 2), y = yTray;
+    const L = CH.project(THREE, R, [-TW / 2, y, edgeZ]), Rr = CH.project(THREE, R, [TW / 2, y, edgeZ]);
+    const off = side > 0 ? 16 : -10, by = (L[1] + Rr[1]) / 2 + off, tk = side > 0 ? -14 : 14;
+    poly([[L[0], by + tk], [L[0], by], [Rr[0], by], [Rr[0], by + tk]]);
+    const mine = pkgCentres[kind].filter((p) => Math.abs(p[2] - z) < 0.01);
+    if (mine.length !== ticks) throw new Error('bracket for ' + kind + ' ticks ' + mine.length + ' packages, the tray holds ' + ticks);
+    for (const p of mine) { const q = CH.project(THREE, R, [p[0], y, edgeZ]); poly([[q[0], by], [q[0], by + tk * 1.6]], 3); }
+    const el = document.getElementById(id), bb = el.getBoundingClientRect();
+    el.style.left = '80px'; el.style.top = Math.round(by - bb.height / 2) + 'px';
+    const x0 = 80 + bb.width + 10; poly([[x0, by], [L[0], by]]);
+    (window.__txLeaders = window.__txLeaders || []).push({ target: id, at: [L[0], by], to: [L[0], by] });
+    return by;
+  };
+  const gpuPerTray = PER * PAIR, cpuPerTray = PAIR;
+  const yG = bracket('lab-gpu', ROWS - 1, 'gpu', 1, gpuPerTray);
+  const yC = bracket('lab-cpu', ROWS - 2, 'cpu', 1, cpuPerTray);
+  if (yG - yC < 60) throw new Error('pills too close: ' + (yG - yC));
+  const rowY = CH.project(THREE, R, pkgCentres.cpu[PAIR * (ROWS - 1)])[1];
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  { /* A SHALLOW FOCUS: the long lens holds the pulled tray sharp and lets the far rows fall soft. The far rows sit higher on
+     * the page, so the blur is graded by height, from the top of the frame down to just above the pulled tray. */
+    const bc = document.createElement('canvas'); bc.width = CH.W * 2; bc.height = CH.H * 2; const b = bc.getContext('2d');
+    b.filter = 'blur(7px)'; b.drawImage(gl, 0, 0, bc.width, bc.height); b.filter = 'none';
+    const yF = (rowY - 170) * 2, g = b.createLinearGradient(0, 0, 0, yF);
+    g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.3, 'rgba(0,0,0,0.85)'); g.addColorStop(0.75, 'rgba(0,0,0,0.3)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    b.globalCompositeOperation = 'destination-in'; b.fillStyle = g; b.fillRect(0, 0, bc.width, bc.height);
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(bc, 0, 0); cx.restore();
+    ['.kick', '.count'].forEach((sel) => CH.seat(cx, { sel, a: 0.52, fade: 90 }));
+    /* FALLOFF: the key comes from the head, so the board's foot drops into the tone's deep violet, never black */
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalCompositeOperation = 'multiply';
+    const fg = cx.createLinearGradient(0, 0.42 * cx.canvas.height, 0, cx.canvas.height);
+    fg.addColorStop(0, 'rgba(255,255,255,1)'); fg.addColorStop(0.6, 'rgba(190,175,240,1)'); fg.addColorStop(1, 'rgba(160,140,235,1)');
+    cx.fillStyle = fg; cx.fillRect(0, 0, cx.canvas.width, cx.canvas.height); cx.restore(); }
+  CH.seat(cx, { a: 0.32, fade: 200 });
+  CH.seat(cx, { sel: '.kick, .count', a: 0.2, fade: 90 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.45, height: 220 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

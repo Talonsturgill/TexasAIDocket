@@ -2818,3 +2818,11 @@ and was read through `fetch_doc.py`.
 - **Conroe's ordinance PDF redirects to a revize host whose robots.txt refuses this project.** `fetch_doc.py` declined it and the item was admitted on the city's own announcement only, with no ordinance text quoted.
 - **PUCT's interchange PDFs answered `fetch_doc.py`** for Project 59999's request for comments, after a direct shell fetch was refused by the session's own command classifier. Use `fetch_doc.py` first for PUCT documents.
 - **TDLR's TABS project search returned the Firefly Hive cleanroom record in Williamson County** as plain text. It names a different site description from Firefly's Cedar Park release, so the two were not joined.
+
+## 2026-12-06 (carousel no. 96)
+
+- **tceq.texas.gov still serves its temporary homepage after the cyber incident.** Fourth run without TCEQ pages. tx-2026-0057, 0058, 0063 and 0064 got a dated unconfirmed line and no stamp.
+- **The Texas Register has moved to sos.texas.gov.** Issue 69491 (November 27th) was read there and carried nothing in scope.
+- **PUCT's RSS feed returned zero items unless redirects were followed.** `curl -sL` read it.
+- **manufacturingdive.com and the TexAmericas Center documents answered 403 again.** Not routed around.
+- **nvidianews.nvidia.com, nvidia.com and foxconn.com press pages fetched cleanly** and carried every quote the Foxconn Houston item rests on as plain text.

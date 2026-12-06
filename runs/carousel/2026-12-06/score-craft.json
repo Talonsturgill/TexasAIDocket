@@ -1,0 +1,17 @@
+{"lens":"craft","round":3,
+"criteria":[
+{"name":"artwork_craft","weight":0.22,"score":6.6,"why":"Bespoke met, v2 colour holds. Strong 1, 3, 5, 8. Four frames lean on defaults: 6 unexplained flanges and empty pink floor, 7 bare floor with hotspot and faint outline, 9 game-asset grass and billboard oaks, 2 thin section with no wall thickness, 4 flat brown interior and truss behind headline. Slide 3 brackets empty, tray 18 split. Stock-rig mannequins on 1, 4, 7, 8."},
+{"name":"deck_coherence","weight":0.12,"score":7.5,"why":"Spine holds, gold mostly keeps its meaning, story runs in order. Slide 8 outside the through-line, peach on 5 reads as a second accent."},
+{"name":"claim_integrity","weight":0.20,"score":7.5,"why":"Every numeral traces to primary pages. Slide 6 dek joins c13 to c14 and the 800 VDC pill's leader ends on the site stub again, implying the site supplies 800 VDC, a regression of a recorded fix."},
+{"name":"story_and_stakes","weight":0.16,"score":7.0,"why":"Who, where, what, when and limits clear. Stake general, jobs only via Wistron, nothing to act on."},
+{"name":"sequence_and_momentum","weight":0.10,"score":7.0,"why":"Cover earns the swipe, 2 and 3 pay, turn at 6, close links to the clock. Slide 8 a sidestep."},
+{"name":"voice","weight":0.10,"score":6.8,"why":"Honest, no boosterism. Attribution repeats, slide 5 disclaimer reads as a note."},
+{"name":"variety","weight":0.10,"score":7.5,"why":"No topic repeat, literal spatial scenes with people diverge. Palette familiar."}],
+"weighted_score":7.10,"hard_fails":[],"ship":true,
+"one_sentence_fix":"Rebuild 6 and 7 around a subject that fills the frame, and take the 800 VDC leader off the site stub.",
+"artwork_weakest_frames":[
+{"slide":6,"problem":"Flanges under an unexplained underside, empty pink floor, 800 VDC leader on a site stub.","fix":"Stub height camera, flanges above their stubs with even gaps, crop the floor, leader on the container's own power flange."},
+{"slide":7,"problem":"Bare floor, hotspot, faint outline, speck worker.","fix":"Raked low camera corner to corner, large tape case, worker at midpoint, soft key."},
+{"slide":9,"problem":"Game-asset grass, billboard oaks, flat noon light.","fix":"Lit dense grass, warm low key with long shadows, modelled oaks, push in to 60 percent."},
+{"slide":2,"problem":"Thin section outline, flat ISO end, dead floor wedge.","fix":"Wall thickness and corrugation in section, contact shadow, raise camera."},
+{"slide":4,"problem":"Flat brown interior, truss behind headline, cropped reel.","fix":"Lit rack faces, camera down and in so type sits on plain wall."}]}

@@ -1,0 +1,16 @@
+{"lens":"reader","round":3,
+"criteria":[
+{"name":"artwork_craft","weight":0.22,"score":7.5,"why":"LOOK V2 throughout. Five strong frames at feed size (1, 3, 5, 8, 9). Slide 7 thin outline, mannequin worker, blown hotspot, magenta tape case off palette. Slide 2 flat diagram. Slide 6 toy plumbing flanges. Slide 3 leaders end on brackets."},
+{"name":"deck_coherence","weight":0.12,"score":8.0,"why":"Spine holds, gold keeps one meaning, the camera walks around one container. Slides 8 and 9 step outdoors, slide 7's magenta reel is off spine."},
+{"name":"claim_integrity","weight":0.20,"score":8.5,"why":"Every numeral traces. Absences scoped. Slide 4 sets Foxconn's general partner cabling statement inside a drawn bay beside Houston, implying Houston does that work. c21 held to concept."},
+{"name":"story_and_stakes","weight":0.16,"score":6.5,"why":"What, who, how, when clear. Nothing to do next, no Harris County on a slide, slide 8 borrows Fort Worth jobs."},
+{"name":"sequence_and_momentum","weight":0.10,"score":7.5,"why":"Cover earns the swipe, 2 pays, 5 to 7 turn, close lands. Slide 8 a detour, 3 and 7 slow the middle."},
+{"name":"voice","weight":0.10,"score":7.0,"why":"Clean and house compliant. 'In the record' three times reads as a fact check log. Thin Texas texture."},
+{"name":"variety","weight":0.10,"score":8.0,"why":"Opening, palette and structure diverge from the last four decks. Compute hardware imagery recurs from no. 90."}],
+"weighted_score":7.60,"hard_fails":[],"ship":true,
+"one_sentence_fix":"Name Harris County on the cover and replace the Wistron detour with the local question of containers, Houston jobs and which Texas sites can supply power and water.",
+"artwork_weakest_frames":[
+{"slide":7,"problem":"No dominant subject, mannequin worker, mid floor hotspot, magenta case off palette.","fix":"Low long camera so the tape runs off the bottom edge, worker at the far end, broader softbox, recolour the case."},
+{"slide":6,"problem":"Toy flanges at no legible scale, underside not identifiable.","fix":"Show a corner casting and corrugated end wall, boots and torque wrench, real flange proportions with bolt rings."},
+{"slide":2,"problem":"Cut section reads as flat elevation, tiled rack faces.","fix":"Rotate camera 20 to 25 degrees, show cut wall thickness, light interior from ceiling strips."},
+{"slide":3,"problem":"Leaders end on brackets, not packages.","fix":"End each leader on one package with a dot."}]}

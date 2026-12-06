@@ -9,7 +9,7 @@ ERCOT issued Market Notice M-B091426-01 on September 14th, 2026, opening a Reque
 - Public access: Write to the decider
 - Take part: https://www.ercot.com/services/comm/mkt_notices/M-B091426-01
 
-- Last checked: 2026-12-05
+- Last checked: 2026-12-06
 
 ## Dates
 
@@ -53,6 +53,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-03 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-12-04 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-12-05 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-12-06 · The grid operator's request still carries the water board's questions as first posted, with no new filing on top of it.
 
 ## Evidence
 

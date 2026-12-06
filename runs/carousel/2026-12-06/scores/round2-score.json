@@ -1,0 +1,215 @@
+{
+ "weighted_score": 7.4,
+ "judges": [
+  7.21,
+  7.41,
+  7.19
+ ],
+ "spread": 0.22,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.2,
+   "weight": 0.22,
+   "judges": [
+    7.3,
+    6.8,
+    7.2
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.8,
+   "weight": 0.12,
+   "judges": [
+    7.6,
+    7.8,
+    7.8
+   ]
+  },
+  "claim_integrity": {
+   "score": 8.0,
+   "weight": 0.2,
+   "judges": [
+    6.8,
+    8.5,
+    8.0
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.0,
+   "weight": 0.16,
+   "judges": [
+    7.0,
+    7.0,
+    6.5
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.3,
+   "weight": 0.1,
+   "judges": [
+    7.4,
+    7.3,
+    6.8
+   ]
+  },
+  "voice": {
+   "score": 6.8,
+   "weight": 0.1,
+   "judges": [
+    7.2,
+    6.8,
+    6.5
+   ]
+  },
+  "variety": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    7.0
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 1 refused on the threshold, not on a fault, and scored 7.21 against a 8.0 bar. That dissent is carried in the median",
+  "judge 2 refused on the threshold, not on a fault, and scored 7.41 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 7.19 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 1,
+   "score": 7.21,
+   "reason": "judge 1 refused on the threshold, not on a fault, and scored 7.21 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 2,
+   "score": 7.41,
+   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.41 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 3,
+   "score": 7.19,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.19 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "contested": [
+  "claim_integrity"
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 7,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Thin decal outline on washed teal, speck worker, no mass or light pool.",
+     "fix": "Low three-quarter camera along the long edge, standing worker with tape at near corner, rake a bay lamp."
+    },
+    {
+     "judge": 2,
+     "problem": "Thin outline on empty teal, primitive tape case touching footer, navy smudge under dek.",
+     "fix": "Low camera behind a modelled tape case, blade along the near edge to a hook, larger worker at midpoint, seat dek on open floor."
+    },
+    {
+     "judge": 3,
+     "problem": "Mostly empty teal floor, tiny worker, featureless tape box. 40 feet does not read.",
+     "fix": "Lower and tighten the camera along the long edge, model a real tape blade, full-size worker at the midpoint."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Empty top sky, flat oaks, stub-ups cropped into footer, corner ring, curbs and seals do not read.",
+     "fix": "Lower camera and push in, pad and container fill middle and top, stub-ups mid-right, remove ring."
+    },
+    {
+     "judge": 2,
+     "problem": "No subject owns the frame, container cropped, grey band, riser in site line, corner ring, cloned oaks.",
+     "fix": "Raise and push the camera, pad with stub-ups fills lower half, whole trailer mid frame, riser out of footer, delete the ring."
+    },
+    {
+     "judge": 3,
+     "problem": "Sky and grey concrete dominate, flat oaks, trailer only from rear and cropped.",
+     "fix": "Push in, drop horizon so trailer, transformer pad and riser fill about 60 percent, model lit trees, warm the ground."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Toy-like stubs on bare sky, floating pill.",
+     "fix": "Tighter worm's-eye crop, underside fills top half, pill seated on the power stub."
+    },
+    {
+     "judge": 2,
+     "problem": "Underside merges with type wash, billboard trees.",
+     "fix": "Saturated indigo underside with lit rim, filleted flanges, type above the edge on open sky, crop the trees."
+    },
+    {
+     "judge": 3,
+     "problem": "Stub sits low under a large empty type field, streak bands, unfilleted flanges.",
+     "fix": "Raise the camera so the stub fills half the frame, fillet flanges, saturated indigo underside, remove streaks."
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Flat violet lighting, leaders at single chips.",
+     "fix": "Warm raking key with hard shadows, darker board foot, leaders to brackets spanning one tray."
+    },
+    {
+     "judge": 3,
+     "problem": "CPU and GPU leaders cross, rack has no height cue.",
+     "fix": "Uncross leaders level with their dies, add a person or rack outline for scale."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Flat brown rack slab, headline over busy truss.",
+     "fix": "Rack fronts with status lights, lower camera so headline sits on plain wall."
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Blotchy low-res vent and junction textures, repeated rack module.",
+     "fix": "Modelled louvres, plain painted box, rack row set back on a lit aisle floor."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 2,
+ "rounds": 2,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 2,
+ "rung": 7.7,
+ "work_order": "no judge found a hard fail, and the median 7.4 is under this round's rung of 7.7. KEEP EDITING: fix the judges' named defects, re-render and re-score. At the round cap the finished deck ships whatever it scored. Start with the frames the judges charge the art for, in this order, slides 7, 9, 6, 3, 4, 2 (`artwork_weakest_frames`), one concrete change each",
+ "craft_floor": "pending, because a deck under its rung is sent back by the work order first"
+}

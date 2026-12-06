@@ -9,7 +9,7 @@ Governor Greg Abbott issued a directive on August 3rd, 2026. It tells the Public
 - Public access: Public meeting
 - Take part: https://gov.texas.gov/uploads/files/press/Thomas_Gleeson_Pablo_Vegas_Data_Centers_Directive_Letter_to_PUCT_ERCOT_August_2026_.pdf
 
-- Last checked: 2026-12-04
+- Last checked: 2026-12-06
 
 ## Dates
 
@@ -67,6 +67,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-27 · The utility commission's filings on the audit of large loads still read as before. The governor's letter and two grid operator pages are closed to rereading this time.
 - 2026-12-03 · Checked and unchanged. ERCOT's November 5th updates to the commission on the verification survey and the community impact survey read as before. The governor's own pages stay closed to rereading.
 - 2026-12-04 · ERCOT's Batch Zero filing with the commission reads as before, slides and letter alike. The process is still pending, with no new dated step.
+- 2026-12-06 · ERCOT's update to the utility commission still targets a final community impact report on December 10th. The Governor's own pages are closed to rereading, so the directive stands on its earlier reading.
 
 ## Evidence
 

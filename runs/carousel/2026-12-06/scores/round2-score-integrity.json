@@ -1,0 +1,16 @@
+{"lens":"integrity","round":2,
+"criteria":[
+{"name":"artwork_craft","weight":0.22,"score":7.3,"why":"Slides 1, 4, 5 strong, slide 3 counts correct (72 and 36). Slide 3 lit flat violet, leaders at single chips. Slide 7 decal outline, speck worker, washed floor. Slide 9 blank top sky, flat oaks, stub-ups cropped at footer, stray ring. Slide 6 toy-like, 800 VDC pill floats."},
+{"name":"deck_coherence","weight":0.12,"score":7.6,"why":"Spine holds, gold keeps one meaning. Slide 8 and slide 7 sit apart. Gold door seals on 9 barely read."},
+{"name":"claim_integrity","weight":0.20,"score":6.8,"why":"Every numeral traces. Document title's 'first AI factories in a box' drops c1's set (first to manufacture containers using the DSX POD). Art on 1, 2, 4, 9 draws an ISO high-cube while slide 7 says form and size are unknown. Caption opens '14 days start at a prepared site.' before 'as little as'. Slide 6 'sites' where the quote says infrastructure. c21 medium confidence."},
+{"name":"story_and_stakes","weight":0.16,"score":7.0,"why":"What, who, where, when clear. Slide 6's caveat concrete. Stake general, no Harris County on a slide, nothing to act on, close is a question."},
+{"name":"sequence_and_momentum","weight":0.10,"score":7.4,"why":"Cover, 2, 5 and 7 turn. Slide 8 detour breaks the camera move. Close lands on a pad and a question."},
+{"name":"voice","weight":0.10,"score":7.2,"why":"Clean. 'No NVIDIA page in the record' recurs and reads as an auditor. Little Houston texture."},
+{"name":"variety","weight":0.10,"score":7.5,"why":"Topic new per dedupe, techniques fresh, palette familiar."}],
+"weighted_score":7.21,"hard_fails":[],"ship":false,
+"one_sentence_fix":"Scope every 'first' to its source (retitle 'Foxconn in Houston will build the first DSX POD containers') and stop the art asserting a form the copy denies, or say on slide 1 the box form is drawn.",
+"artwork_weakest_frames":[
+{"slide":9,"problem":"Empty top sky, flat oaks, stub-ups cropped into footer, corner ring, curbs and seals do not read.","fix":"Lower camera and push in, pad and container fill middle and top, stub-ups mid-right, remove ring."},
+{"slide":7,"problem":"Thin decal outline on washed teal, speck worker, no mass or light pool.","fix":"Low three-quarter camera along the long edge, standing worker with tape at near corner, rake a bay lamp."},
+{"slide":3,"problem":"Flat violet lighting, leaders at single chips.","fix":"Warm raking key with hard shadows, darker board foot, leaders to brackets spanning one tray."},
+{"slide":6,"problem":"Toy-like stubs on bare sky, floating pill.","fix":"Tighter worm's-eye crop, underside fills top half, pill seated on the power stub."}]}

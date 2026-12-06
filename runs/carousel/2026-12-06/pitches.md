@@ -1,0 +1,10 @@
+# Pitches, December 6th, 2026
+
+## B. THE CLOCK, where the six months went (tone explainer, accent dusk gold, "a day of deployment work")
+Cover: open container of glowing racks on 14 gold day tiles, six slabs for Foxconn's six months behind. 2 steel frame of six bays on Gulf clay. 3 relief calendar plate, 14 of the modeled day wells in gold. 4 container in a Houston factory bay. 5 macro of cabling and copper piping finished before shipment. 6 relief cold plate with 72 GPU and 36 CPU packages, rack count per container unknown. 7 empty prepared pad with power, water, fibre stubs, 14 unlaid tiles. 8 Texas relief, Tarrant and Harris raised, 500 pins at Fort Worth, seven TI plant blocks on an unplaced tray. 9 container on a chassis behind a semi toward Houston, early 2027.
+
+## A. THE BOX LEAVES HOUSTON FINISHED (tone explainer, accent dusk gold, "work finished in the Houston factory before shipment")
+1 teal container doors open in a studio, gold rack fronts, worker at the sill. 2 container cut open in elevation, cropped so no rack count is asserted. 3 relief of one NVL72 rack's trays, 72 gold GPU packages, 36 CPU. 4 Houston factory bay, workers at a gold cable tray. 5 relief of two milled tracks, six months against 14 days. 6 worm's eye at the container end, raw galvanized stubs below gold factory flanges. 7 orthographic size against people and a cab, labelled TECO concept. 8 crowd of 500 on a Fort Worth forecourt. 9 landed and connected on a Harris pad edged by 14 curb segments.
+
+## C. THE TEXAS LINE (tone win, accent dusk gold, "work done by hands on a Texas floor")
+1 worker throws a container locking bar in a Houston bay. 2 parts layout of 72 GPU and 36 CPU packages. 3 container aisle, coolant joint turning gold. 4 relief calendar slab, 14 raised cells over six months of sunken days. 5 bare pad, truck backing in the unit. 6 seven fabs in an arc, unmapped. 7 Texas relief with Harris and Tarrant raised. 8 empty epoxy floor with a taped outline of the 40 foot concept. 9 shift change of 500 at a Fort Worth forecourt.

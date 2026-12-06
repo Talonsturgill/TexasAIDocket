@@ -1,0 +1,350 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-06, frame 7 of 9, THE SIZE, HONESTLY (round 3 repair). A low three quarter camera beside the near corner of an
+     empty blue teal epoxy factory floor, sighting down the long edge of a cyan tape outline FIG.concept_container_m long (checked against
+     FIG.concept_container_ft in code). A round long tape, crank folded on its face, sits big in the lower left foreground; its blade
+     runs out the whole near edge to a hook over the far corner, one tick per foot counted from FIG. A worker stands full height at
+     the outline's midpoint so the length reads against a person, and one high bay lamp past the far end rakes the floor, so the tape
+     edges and the scuffs catch light. Nothing stands inside the outline. Width drawn to illustrate, asserted nowhere. No accent,
+     no logo, no legible text, no numeral in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:76px; top:150px; width:620px; text-align:left">The only container size on record is a concept</h1>
+<p class="dek" data-follow="18" style="left:78px; width:540px; font-size:25px; line-height:1.34; text-align:left">TECO and Foxconn showed a DSX POD concept inside a 40 foot container in October. No NVIDIA or Foxconn page in the record ties that size to Houston.</p>
+<div class="lab plain" id="lab-con" style="font-size:24px; background:rgba(15,31,92,0.5); text-shadow:0 0 3px rgba(8,14,52,0.95), 0 1px 10px rgba(8,14,52,0.8)">40 foot concept, October</div>
+
+<script>window.FIG = {"concept_container_ft": 40, "concept_container_m": 12.19};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-06-houstonbox-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* a low three quarter camera beside the near corner, sighting down the outline's near long edge toward the lamp at the far end */
+const FOV = 60, CAM = [-8.3, 1.2, 2.6], LOOK = [4, 0.3, -2], KEY = { az: 40, el: 30 };
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The size, honestly", counter: "07 / 09", src: "c21", fit: { min: 54, max: 68, maxLines: 3 } });
+  const FIG = window.FIG;
+  const FT = FIG.concept_container_ft, LM = FIG.concept_container_m;
+  if (!(Number.isInteger(FT) && FT > 0)) throw new Error('FIG.concept_container_ft must be a positive integer');
+  /* the metres are the feet converted, to the centimetre: the two figures must agree before either is drawn */
+  if (Math.abs(FT * 0.3048 - LM) > 0.006) throw new Error('FIG.concept_container_m ' + LM + ' is not ' + FT + ' ft in metres');
+  const L = FT * 0.3048;             /* the outline's length in scene metres, from the feet */
+  const WD = L / 5;                  /* the width: drawn to illustrate, asserted nowhere */
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.03, far: 200, fog: 0 });
+  const shadowAll = (g, cast) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = cast !== false; m.receiveShadow = true; } }); return g; };
+
+  /* ---- THE ROOM: a factory bay, cobalt insulated panel walls, the camera side open ---- */
+  const RW = 40, RD = 22, RH = 10;
+  TXT.interior(R, { w: RW, d: RD, h: RH, floor: 'concrete', wall: 0x3858b8, trim: 0x1d2f8a, window: null, ceiling: true, light: 0.7 });
+
+  /* ---- THE EPOXY FLOOR: a poured jade slab with saw cut joints, roller laps, forklift scuffs and chips ---- */
+  const FW = RW - 0.4, FD = RD + 10;
+  const floorTex = CH.canvasTex(THREE, 2048, 2048, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#187495'); gr.addColorStop(0.5, '#166e90'); gr.addColorStop(1, '#136688');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    const r = CH.rng(11);
+    for (let i = 0; i < 2600; i++) { const x = r() * w, y = r() * h, s = 20 + r() * 140; const c = r() < 0.5 ? '255,255,240' : '20,70,80';
+      const rg = g.createRadialGradient(x, y, 0, x, y, s); rg.addColorStop(0, 'rgba(' + c + ',' + (0.02 + r() * 0.035) + ')'); rg.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = rg; g.fillRect(x - s, y - s, 2 * s, 2 * s); }
+    for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? '255,255,255' : '10,60,70') + ',0.025)'; g.fillRect(0, r() * h, w, 18 + r() * 40); }
+    g.lineCap = 'round';
+    for (let i = 0; i < 90; i++) { const cx0 = r() * w, cy0 = r() * h, rad = 60 + r() * 420, a0 = r() * 6.28, a1 = a0 + 0.3 + r() * 1.1;
+      g.strokeStyle = 'rgba(24,46,52,' + (0.06 + r() * 0.1) + ')'; g.lineWidth = 3 + r() * 5;
+      g.beginPath(); g.arc(cx0, cy0, rad, a0, a1); g.stroke(); g.beginPath(); g.arc(cx0, cy0, rad + 9, a0, a1); g.stroke(); }
+    for (let i = 0; i < 1800; i++) { g.fillStyle = r() < 0.6 ? 'rgba(30,60,64,0.35)' : 'rgba(240,255,250,0.35)'; const s = 1 + r() * 3; g.fillRect(r() * w, r() * h, s, s); }
+    const step = w * 6 / FW; g.strokeStyle = 'rgba(14,50,56,0.22)'; g.lineWidth = 2;
+    for (let x = (w / 2) % step; x < w; x += step) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+    const stepY = h * 6 / FD; for (let y = (h / 2) % stepY; y < h; y += stepY) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+  });
+  const floorRough = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { g.fillStyle = '#5a5a5a'; g.fillRect(0, 0, w, h); const r = CH.rng(13);
+    for (let i = 0; i < 900; i++) { const x = r() * w, y = r() * h, s = 10 + r() * 90, v = r() < 0.5 ? 30 : 140; const rg = g.createRadialGradient(x, y, 0, x, y, s); rg.addColorStop(0, 'rgba(' + v + ',' + v + ',' + v + ',0.35)'); rg.addColorStop(1, 'rgba(' + v + ',' + v + ',' + v + ',0)'); g.fillStyle = rg; g.fillRect(x - s, y - s, 2 * s, 2 * s); } });
+  floorRough.colorSpace = THREE.NoColorSpace;
+  const epoxy = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: floorTex, roughness: 0.42, roughnessMap: floorRough, metalness: 0.0, clearcoat: 0.5, clearcoatRoughness: 0.34, envMapIntensity: 0.7 });
+  epoxy.name = 'epoxy-floor-paint'; epoxy.userData.txSurface = 'paint';
+  const slab = new THREE.Mesh(new THREE.PlaneGeometry(FW, FD), epoxy); slab.rotation.x = -Math.PI / 2; slab.position.set(0, 0.004, -RD / 2 + FD / 2 - 0.1); slab.receiveShadow = true; slab.userData.txBevel = false;
+  R.room.add(slab);
+
+  /* THE NEAR FLOOR, where the eye lands: a fine decal of scuffs, paired forklift tyre arcs, heel marks, chips and grit,
+   * at a few millimetres a pixel, laid over the slab in front of the camera */
+  const decal = (w, d, x, z, paint, res, y) => {
+    const t = CH.canvasTex(THREE, res || 2048, res || 2048, paint);
+    const m = new THREE.MeshStandardMaterial({ map: t, transparent: true, depthWrite: false, roughness: 0.6, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    m.name = 'floor-wear-decal'; m.userData.txSurface = false;
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, d), m); p.rotation.x = -Math.PI / 2; p.position.set(x, y || 0.0055, z); p.receiveShadow = true; p.userData.txBevel = false; R.room.add(p); return p;
+  };
+  decal(11, 8, -L / 2 + 4.0, 1.2, (g, w, h) => { const r = CH.rng(31); g.clearRect(0, 0, w, h); g.lineCap = 'round';
+    /* paired tyre arcs: two treads a fixed track apart, dark rubber laid down on a turn */
+    for (let i = 0; i < 9; i++) { const cx0 = r() * w, cy0 = r() * h, rad = 300 + r() * 1200, a0 = r() * 6.28, a1 = a0 + 0.25 + r() * 0.6, a = 0.16 + r() * 0.16;
+      for (const off of [0, 70]) { g.strokeStyle = 'rgba(18,34,40,' + a + ')'; g.lineWidth = 16 + r() * 6; g.beginPath(); g.arc(cx0, cy0, rad + off, a0, a1); g.stroke();
+        g.strokeStyle = 'rgba(18,34,40,' + (a * 0.6) + ')'; g.lineWidth = 3; for (let k = 0; k < 60; k++) { const t = a0 + (a1 - a0) * k / 60; const rr = rad + off; g.beginPath(); g.moveTo(cx0 + Math.cos(t) * (rr - 8), cy0 + Math.sin(t) * (rr - 8)); g.lineTo(cx0 + Math.cos(t) * (rr + 8), cy0 + Math.sin(t) * (rr + 8)); g.stroke(); } } }
+    /* scuffs and heel marks: short dark strokes */
+    for (let i = 0; i < 160; i++) { const x = r() * w, y = r() * h, l = 6 + r() * 40, a = r() * 6.28; g.strokeStyle = 'rgba(20,36,42,' + (0.12 + r() * 0.25) + ')'; g.lineWidth = 1.5 + r() * 4; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+    /* light scratches through the clear coat */
+    for (let i = 0; i < 260; i++) { const x = r() * w, y = r() * h, l = 20 + r() * 120, a = r() * 6.28; g.strokeStyle = 'rgba(225,255,245,' + (0.08 + r() * 0.14) + ')'; g.lineWidth = 0.8 + r() * 1.2; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a + 0.3) * l * 0.5, y + Math.sin(a + 0.3) * l * 0.5, x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+    /* chips where the coat broke to the grey slab, and grit */
+    for (let i = 0; i < 70; i++) { const x = r() * w, y = r() * h, s = 3 + r() * 9; g.fillStyle = 'rgba(150,160,150,0.8)'; g.beginPath(); for (let k = 0; k < 7; k++) { const t = k / 7 * 6.28, q = s * (0.6 + r() * 0.6); g.lineTo(x + Math.cos(t) * q, y + Math.sin(t) * q); } g.fill(); }
+    for (let i = 0; i < 2600; i++) { g.fillStyle = r() < 0.5 ? 'rgba(25,40,44,0.5)' : 'rgba(235,250,245,0.45)'; const s = 1 + r() * 2.5; g.fillRect(r() * w, r() * h, s, s); }
+  });
+
+  /* ---- THE FAR WALL, dressed: panel ribs, a galvanised roll up shutter with a kick plate and grime, columns, bollards ---- */
+  const ribM = K.mat('wall-rib-paint', { color: 0x4566c6, roughness: 0.45, metalness: 0.3 }, true);
+  const colM = K.mat('steel-column-paint', { color: 0xe9eef8, roughness: 0.4, metalness: 0.35 }, true);
+  const plateM = K.mat('base-plate-steel', { color: 0x9aa3b8, roughness: 0.5, metalness: 0.8 }, true);
+  const bollM = K.mat('bollard-paint', { color: 0x4b3fd8, roughness: 0.35, metalness: 0.2, clearcoat: 0.6 }, true);
+  const lineM = K.mat('walkway-line-paint', { color: 0xf6f8ff, roughness: 0.55, metalness: 0 }, true);
+  const XF = RW / 2 - 0.11, ZB = -RD / 2 + 0.11;
+  for (let z = -RD / 2 + 0.6; z < RD / 2; z += 0.6) { const rb = TXT.roundedBox(0.05, RH, 0.08, 0.02, ribM); rb.position.set(XF - 0.03, RH / 2, z); R.room.add(rb); }
+  for (let x = -RW / 2 + 0.6; x < RW / 2; x += 0.6) { const rb = TXT.roundedBox(0.08, RH, 0.05, 0.02, ribM); rb.position.set(x, RH / 2, ZB + 0.03); R.room.add(rb); }
+  { const dw = 5.6, dh = 5.4, dz = -0.6, n = 30, sh = new THREE.Group();
+    const galv = [0, 1, 2, 3].map((k) => K.mat('shutter-slat-galv-steel-' + k, { color: new THREE.Color(0xc4ccd4).multiplyScalar(1 - k * 0.13).getHex(), roughness: 0.38 + k * 0.08, metalness: 1 }, true));
+    for (let k = 0; k < n; k++) { const y = 0.42 + (k + 0.5) * (dh - 0.42) / n, gm = galv[Math.max(0, 3 - Math.floor(k / 3))];
+      const s = TXT.roundedBox(0.05, (dh - 0.42) / n * 0.72, dw, 0.012, gm); s.position.set(XF - 0.2, y, dz); sh.add(s);
+      const rib = TXT.roundedBox(0.03, (dh - 0.42) / n * 0.2, dw, 0.008, galv[k < 6 ? 2 : 0]); rib.position.set(XF - 0.235, y + (dh - 0.42) / n * 0.42, dz); sh.add(rib); }
+    const kick = TXT.roundedBox(0.07, 0.4, dw, 0.015, K.mat('kick-plate-steel', { color: 0x6c7488, roughness: 0.55, metalness: 0.9 }, true)); kick.position.set(XF - 0.2, 0.22, dz); sh.add(kick);
+    for (const sz of [-1, 1]) { const gd = TXT.roundedBox(0.22, dh + 0.3, 0.16, 0.03, colM); gd.position.set(XF - 0.15, (dh + 0.3) / 2, dz + sz * (dw / 2 + 0.08)); sh.add(gd);
+      const bo = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 1.1, 24), bollM); bo.position.set(XF - 0.9, 0.55, dz + sz * (dw / 2 + 0.6)); sh.add(bo);
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.11, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), bollM); cap.position.set(XF - 0.9, 1.1, dz + sz * (dw / 2 + 0.6)); sh.add(cap); }
+    const hood = TXT.roundedBox(0.7, 0.75, dw + 0.8, 0.08, colM); hood.position.set(XF - 0.35, dh + 0.7, dz); sh.add(hood);
+    shadowAll(sh); R.scene.add(sh);
+    /* grime: a dark tracked apron on the floor in front of the shutter */
+    decal(3.2, dw + 1.4, XF - 1.7, dz, (g, w, h) => { const r = CH.rng(41); const gr = g.createLinearGradient(w, 0, 0, 0); gr.addColorStop(0, 'rgba(22,36,40,0.55)'); gr.addColorStop(1, 'rgba(22,36,40,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 40; i++) { g.strokeStyle = 'rgba(18,30,34,0.25)'; g.lineWidth = 14; const y = r() * h; g.beginPath(); g.moveTo(w, y); g.lineTo(0, y + (r() - 0.5) * 200); g.stroke(); } }, 1024, 0.0058); }
+  for (let z = -9; z <= 9; z += 6) { if (Math.abs(z + 0.6) < 3.6 || z < -6) continue;
+    const col = new THREE.Group();
+    const web = TXT.roundedBox(0.36, RH, 0.04, 0.008, colM); web.position.y = RH / 2; col.add(web);
+    [-1, 1].forEach((s) => { const fl = TXT.roundedBox(0.04, RH, 0.32, 0.01, colM); fl.position.set(s * 0.18, RH / 2, 0); col.add(fl); });
+    const bp = TXT.roundedBox(0.6, 0.03, 0.6, 0.01, plateM); bp.position.y = 0.015; col.add(bp);
+    col.position.set(XF - 0.35, 0, z); shadowAll(col); R.scene.add(col); }
+  { const x1 = XF - 1.9; const a = TXT.roundedBox(0.1, 0.004, RD - 1, 0.002, lineM); a.position.set(x1, 0.008, 0); a.receiveShadow = true; R.room.add(a);
+    for (let z = -RD / 2 + 1; z < RD / 2 - 1; z += 1.6) { const d = TXT.roundedBox(0.1, 0.004, 0.9, 0.002, lineM); d.position.set(x1 - 1.2, 0.008, z + 0.45); d.receiveShadow = true; R.room.add(d); } }
+
+  /* ---- THE OUTLINE: container teal floor tape at the concept length, raised a hair with a sheen, the near corner lifting ---- */
+  const tapeTex = CH.canvasTex(THREE, 512, 64, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); const r = CH.rng(19);
+    for (let i = 0; i < 300; i++) { g.fillStyle = 'rgba(40,60,70,' + (0.03 + r() * 0.08) + ')'; g.fillRect(r() * w, r() * h, 2 + r() * 20, 1 + r() * 2); }
+    g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(0, 3, w, 3); g.fillRect(0, h - 6, w, 3); }, [6, 1]);
+  const tapeM = new THREE.MeshPhysicalMaterial({ color: 0x12b8d4, map: tapeTex, roughness: 0.26, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.1, side: THREE.DoubleSide });
+  tapeM.name = 'floor-tape-vinyl'; tapeM.userData.txSurface = 'plastic';
+  const TW = 0.11, TT = 0.004, outline = new THREE.Group(), LIFT = 0.4;
+  /* each run's outer edge lies on the outline: the long runs are exactly L long end to end. The far long run (the tape side)
+   * stops LIFT short of the near corner, where its last stretch peels up off the floor */
+  /* the near run on the open side stops LIFT short of its near corner, the empty lower right of the frame, where it peels */
+  const runs = [[L - LIFT, TW, LIFT / 2, -WD / 2 + TW / 2], [L, TW, 0, WD / 2 - TW / 2], [TW, WD, -L / 2 + TW / 2, 0], [TW, WD, L / 2 - TW / 2, 0]];
+  const edgeM = K.mat('floor-tape-edge-sheen', { color: 0xa8f4f8, roughness: 0.15, metalness: 0, clearcoat: 1, emissive: 0x3ac8d8, emissiveIntensity: 0.45 }, true); edgeM.userData.txSurface = false;
+  runs.forEach(([sx, sz, x, z], i) => { const t = TXT.roundedBox(sx, TT, sz, 0.0015, tapeM); t.position.set(x, 0.006 + TT / 2 + i * 0.0003, z); t.receiveShadow = true; t.castShadow = true; t.userData.txBevel = false; outline.add(t);
+    /* a bright rolled edge on both sides of the run, where the raised tape catches the lamps */
+    const along = sx > sz; for (const e of [-1, 1]) { const ed = TXT.roundedBox(along ? sx : 0.01, 0.0012, along ? 0.01 : sz, 0.0005, edgeM); ed.position.set(x + (along ? 0 : e * (sx / 2 - 0.005)), 0.006 + TT + 0.0004 + i * 0.0003, z + (along ? e * (sz / 2 - 0.005) : 0)); ed.userData.txBevel = false; outline.add(ed); } });
+  { /* the peeled end: it lifts from the floor in a curl, with a frayed, torn free end and a slight twist */
+    const seg = 24, g = new THREE.PlaneGeometry(LIFT, TW, seg, 6), P = g.attributes.position, fr = CH.rng(5);
+    for (let v = 0; v < P.count; v++) { const px = P.getX(v), pz = P.getY(v), u = 0.5 - px / LIFT;   /* u 0 where it is still stuck, 1 at the free end */
+      const lift = 0.2 * Math.pow(u, 2.0), curlBack = 0.08 * Math.pow(u, 3), tw = (pz / TW) * 0.02 * u;
+      const fray = u > 0.95 ? (fr() - 0.5) * 0.035 : 0;
+      P.setXYZ(v, px + curlBack + fray, lift + tw, pz); }
+    g.computeVertexNormals();
+    const peel = new THREE.Mesh(g, tapeM); peel.position.set(-L / 2 + LIFT / 2, 0.0085, -WD / 2 + TW / 2); peel.rotation.x = 0; peel.userData.txBevel = false;
+    /* plane geometry lies in x/y: turn it so its y (the tape's width) runs along z and its lift is up */
+    peel.geometry.applyMatrix4(new THREE.Matrix4().set(1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1));
+    { const Q = peel.geometry.attributes.position; for (let v = 0; v < Q.count; v++) { const y = Q.getY(v), z = Q.getZ(v); Q.setXYZ(v, Q.getX(v), z, y); } peel.geometry.computeVertexNormals(); }
+    peel.castShadow = true; peel.receiveShadow = true; outline.add(peel);
+    /* the adhesive ghost left on the floor where it peeled */
+    const ghost = TXT.roundedBox(LIFT * 0.85, 0.0006, TW, 0.0003, K.mat('tape-adhesive-ghost', { color: 0x4c8f86, roughness: 0.9 }, true)); ghost.position.set(-L / 2 + LIFT * 0.52, 0.0062, -WD / 2 + TW / 2); ghost.userData.txBevel = false; outline.add(ghost); }
+  TXT.add(R, outline);
+  /* the dust line: grit settled along the tape's edges */
+  const dustTex = CH.canvasTex(THREE, 1024, 32, (g, w, h) => { const r = CH.rng(23); const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(210,225,215,0)'); gr.addColorStop(0.5, 'rgba(210,225,215,0.4)'); gr.addColorStop(1, 'rgba(210,225,215,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 1400; i++) { g.fillStyle = r() < 0.5 ? 'rgba(235,245,238,0.55)' : 'rgba(40,58,60,0.4)'; g.fillRect(r() * w, h * (0.3 + r() * 0.4), 1 + r() * 2, 1 + r() * 1.5); } }, [8, 1]);
+  const dustM = new THREE.MeshStandardMaterial({ map: dustTex, transparent: true, depthWrite: false, roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }); dustM.name = 'dust-line-decal'; dustM.userData.txSurface = false;
+  [[L, WD / 2 + 0.012, 0, 0], [L, WD / 2 - TW - 0.012, 0, 0], [L, -WD / 2 - 0.012, 0, 0], [L, -WD / 2 + TW + 0.012, 0, 0], [WD, -L / 2 - 0.012, 0, 1], [WD, L / 2 + 0.012, 0, 1]].forEach(([len, o, _, rot]) => {
+    const d = new THREE.Mesh(new THREE.PlaneGeometry(len, 0.03), dustM); d.rotation.x = -Math.PI / 2; if (rot) { d.rotation.z = Math.PI / 2; d.position.set(o, 0.0058, 0); } else d.position.set(0, 0.0058, o); d.receiveShadow = true; d.userData.txBevel = false; R.room.add(d); });
+  { R.scene.updateMatrixWorld(true); const bb = new THREE.Box3(); outline.children.forEach((c) => { if (c.geometry && c.geometry.type !== 'PlaneGeometry') bb.union(new THREE.Box3().setFromObject(c)); });
+    const s = bb.getSize(new THREE.Vector3());
+    if (Math.abs(s.x - LM) > 0.01) throw new Error('the taped outline runs ' + s.x.toFixed(3) + ' m, FIG.concept_container_m says ' + LM);
+    document.body.dataset.outlineM = s.x.toFixed(2); }
+
+  /* ---- THE TAPE MEASURE, the hero: an overmoulded case at the near corner, its cupped blade run the whole length along the
+   * far run of tape, one tick per foot from the hook and a fine inch scale between them, the hook over the far corner ---- */
+  const caseM = K.mat('tape-case-abs-plastic', { color: 0xe0446a, roughness: 0.32, metalness: 0.05, clearcoat: 0.6, clearcoatRoughness: 0.2 }, true);
+  const rubM = K.mat('tape-overmould-rubber', { color: 0x1b1f5c, roughness: 0.82, metalness: 0 }, true);
+  const chrome = K.mat('tape-chrome-metal', { color: 0xe8edf6, roughness: 0.14, metalness: 1 }, true);
+  const steelD = K.mat('tape-clip-spring-steel', { color: 0xaeb6c8, roughness: 0.3, metalness: 1 }, true);
+  const BW = 0.04, BZ = WD / 2 + BW / 2 + 0.006, xHook = L / 2, xZero = -L / 2;
+  const inchTex = CH.canvasTex(THREE, 1024, 64, (g, w, h) => { g.fillStyle = '#f7f4ea'; g.fillRect(0, 0, w, h); g.fillStyle = '#1a1f5a';
+    for (let k = 1; k < 12; k++) { const x = k / 12 * w, half = k === 6; g.fillRect(x - 2, 0, 4, h * (half ? 0.5 : 0.3)); }
+    for (let k = 0; k < 48; k++) { const x = (k + 0.5) / 48 * w; g.fillRect(x - 1, 0, 2, h * 0.14); } });
+  inchTex.wrapS = THREE.RepeatWrapping; inchTex.repeat.set(FT, 1);   /* one repeat of the inch scale per foot: FT feet along the blade */
+  const bladeM = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: inchTex, roughness: 0.3, metalness: 0.1, clearcoat: 0.8, clearcoatRoughness: 0.1, side: THREE.DoubleSide });
+  bladeM.name = 'tape-blade-coated-steel'; bladeM.userData.txSurface = false;
+  const tickM = K.mat('tape-tick-ink', { color: 0x1a1f5a, roughness: 0.5, metalness: 0 }, true); tickM.userData.txSurface = false;
+  const tape = new THREE.Group();
+  const CUP = 0.004, cupY = (t) => CUP * (1 - t * t);    /* the blade's concave cross section, t from -1 to 1 across its width */
+  { /* the blade: a cupped strip from the hook to the case mouth, exactly L long */
+    const NX = 400, NZ = 8, g = new THREE.PlaneGeometry(L, BW, NX, NZ), P = g.attributes.position;
+    for (let v = 0; v < P.count; v++) { const x = P.getX(v), y = P.getY(v), t = y / (BW / 2); P.setXYZ(v, x, CUP - cupY(t), -y); }
+    g.computeVertexNormals();
+    const bl = new THREE.Mesh(g, bladeM); bl.position.set((xHook + xZero) / 2, 0.0095, BZ); bl.userData.txBevel = false; bl.userData.blade = true; tape.add(bl);
+    const blLen = new THREE.Box3().setFromObject(bl).getSize(new THREE.Vector3()).x;
+    if (Math.abs(blLen - LM) > 0.01) throw new Error('the blade runs ' + blLen.toFixed(3) + ' m, FIG.concept_container_m says ' + LM);
+    /* one foot tick per foot from the hook, full width, every fifth a double */
+    let ticks = 0, last = null;
+    for (let f = 1; f <= FT; f++) { const x = xHook - f * 0.3048, five = f % 5 === 0;
+      const t = new THREE.Mesh(new THREE.BoxGeometry(five ? 0.006 : 0.0035, 0.0006, BW * 0.92), tickM); t.position.set(x, 0.0098 + CUP * 0.05, BZ); t.userData.txBevel = false; tape.add(t); ticks++; last = x;
+      if (five) { const t2 = t.clone(); t2.position.x = x + 0.012; tape.add(t2); } }
+    if (ticks !== FT) throw new Error('the blade carries ' + ticks + ' foot ticks, FIG says ' + FT);
+    if (Math.abs((xHook - last) - LM) > 0.006) throw new Error('the last foot tick sits ' + (xHook - last).toFixed(3) + ' m from the hook, FIG says ' + LM);
+    document.body.dataset.ticks = ticks;
+    /* the hook: a riveted chrome end hook folded down over the far corner of the outline */
+    /* bent steel: a flat tab riveted to the blade, a radiused bend, and a lip that drops over the far corner's tape edge */
+    const tab = TXT.roundedBox(0.05, 0.002, BW * 1.2, 0.0008, chrome); tab.position.set(xHook - 0.02, 0.0115, BZ); tape.add(tab);
+    const bend = new THREE.Mesh(new THREE.TorusGeometry(0.006, 0.001, 8, 16, Math.PI / 2), chrome); bend.scale.z = BW * 1.2 / 0.002; bend.position.set(xHook + 0.004, 0.0065, BZ); tape.add(bend);
+    const lip = TXT.roundedBox(0.002, 0.024, BW * 1.2, 0.0008, chrome); lip.position.set(xHook + 0.011, 0.0, BZ); tape.add(lip);
+    for (const dz of [-0.008, 0.008]) { const rv = new THREE.Mesh(new THREE.CylinderGeometry(0.0025, 0.0025, 0.003, 12), chrome); rv.position.set(xHook - 0.018, 0.0125, BZ + dz); tape.add(rv); } }
+  /* THE CASE: a round long tape, the kind a site crew winds back by hand. A lathed ABS puck in a rubber rim bumper, a pale inset
+   * face disc, a chrome hub with a folding crank and knob, a rubber nose round the blade mouth at the bottom, a foot to stand on */
+  const kase = new THREE.Group(), RC = 0.09, CT = 0.062, KS = 1.85, KR = -0.05, CW = RC * 2, CH2 = RC * 2;
+  const faceM = K.mat('tape-face-disc-plastic', { color: 0xc9d4ff, roughness: 0.4, metalness: 0, clearcoat: 0.5 }, true);
+  let mouthL;
+  { const prof = [], q = 0.016, n = 10;
+    prof.push(new THREE.Vector2(0.0005, -CT / 2 + 0.003)); prof.push(new THREE.Vector2(RC - q, -CT / 2));
+    for (let i = 1; i <= n; i++) { const t = -Math.PI / 2 + (i / n) * Math.PI / 2; prof.push(new THREE.Vector2(RC - q + Math.cos(t) * q, -CT / 2 + q + Math.sin(t) * q)); }
+    prof.push(new THREE.Vector2(RC, CT / 2 - q));
+    for (let i = 1; i <= n; i++) { const t = (i / n) * Math.PI / 2; prof.push(new THREE.Vector2(RC - q + Math.cos(t) * q, CT / 2 - q + Math.sin(t) * q)); }
+    prof.push(new THREE.Vector2(0.0005, CT / 2 - 0.003));
+    const g = new THREE.LatheGeometry(prof, 72); g.rotateX(Math.PI / 2);
+    const shell = new THREE.Mesh(g, caseM); shell.userData.txBevel = false; kase.add(shell);
+    /* the rubber rim bumper, a fat torus hugging the edge, flattened across the thickness */
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(RC - 0.004, 0.011, 20, 96), rubM); rim.scale.z = (CT * 0.8) / 0.022; rim.userData.txBevel = false; kase.add(rim);
+    /* grip ribs moulded round the bumper */
+    for (let k = 0; k < 0; k++) { const t = k / 36 * Math.PI * 2; const rb = TXT.roundedBox(0.004, 0.006, CT * 0.82, 0.0018, rubM); rb.position.set(Math.cos(t) * (RC + 0.0055), Math.sin(t) * (RC + 0.0055), 0); rb.rotation.z = t; rb.userData.txBevel = false; kase.add(rb); }
+    for (const sd of [-1, 1]) {
+      /* the inset face disc and a chrome ring round it */
+      const fd = new THREE.Mesh(new THREE.CylinderGeometry(RC * 0.66, RC * 0.66, 0.003, 64), faceM); fd.rotation.x = Math.PI / 2; fd.position.z = sd * (CT / 2 - 0.0005); kase.add(fd);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(RC * 0.66, 0.0025, 10, 64), chrome); ring.position.z = sd * (CT / 2 + 0.0005); kase.add(ring);
+      const boss = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.018, 0.008, 40), chrome); boss.rotation.x = Math.PI / 2; boss.position.z = sd * (CT / 2 + 0.004); kase.add(boss);
+      for (let k = 0; k < 3; k++) { const t = k / 3 * Math.PI * 2 + 0.5; const sc = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, 0.003, 16), steelD); sc.rotation.x = Math.PI / 2; sc.position.set(Math.cos(t) * RC * 0.76, Math.sin(t) * RC * 0.76, sd * (CT / 2 + 0.0)); kase.add(sc); } }
+    /* the folding crank on the camera face: an arm from the hub, a knob standing off its end */
+    { const ang = 2.3, al = RC * 0.62, arm = TXT.roundedBox(al, 0.016, 0.006, 0.005, chrome);
+      arm.position.set(Math.cos(ang) * al / 2, Math.sin(ang) * al / 2, CT / 2 + 0.010); arm.rotation.z = ang; kase.add(arm);
+      const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.0095, 0.028, 28), K.mat('tape-crank-knob-rubber', { color: 0x1b1f5c, roughness: 0.7 }, true));
+      knob.rotation.x = Math.PI / 2; knob.position.set(Math.cos(ang) * al, Math.sin(ang) * al, CT / 2 + 0.026); kase.add(knob);
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.0095, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), knob.material); cap.rotation.x = Math.PI / 2; cap.position.set(Math.cos(ang) * al, Math.sin(ang) * al, CT / 2 + 0.040); kase.add(cap);
+      const piv = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.01, 24), steelD); piv.rotation.x = Math.PI / 2; piv.position.z = CT / 2 + 0.012; kase.add(piv); }
+    /* the nose: a rubber housing round the blade mouth low on the front, a chrome guide at its lip */
+    const nx = RC * 0.78, ny = -RC * 0.66;
+    const nose = TXT.roundedBox(0.05, 0.03, CT * 0.78, 0.012, rubM); nose.position.set(nx, ny, 0); kase.add(nose);
+    const guide = TXT.roundedBox(0.006, 0.016, BW + 0.012, 0.002, chrome); guide.position.set(nx + 0.026, ny - 0.002, 0); kase.add(guide);
+    mouthL = new THREE.Vector3(nx + 0.03, ny - 0.006, 0);
+    /* the foot it stands on */
+    const foot = TXT.roundedBox(0.08, 0.012, CT * 0.9, 0.005, rubM); foot.position.set(-0.01, -RC - 0.002, 0); kase.add(foot);
+    kase.scale.setScalar(KS); kase.rotation.y = KR;
+    /* the mouth stands a hand's width short of the near corner, so the blade curls out before it lies down */
+    const off = mouthL.clone().multiplyScalar(KS).applyAxisAngle(new THREE.Vector3(0, 1, 0), KR);
+    kase.position.set(xZero - 0.16 - off.x, (RC + 0.008) * KS, BZ + 0.04 - off.z); }
+  shadowAll(kase); TXT.add(R, kase); TXT.contact(R, kase, { opacity: 0.6 });
+  { /* the blade curling out of the slot: a cupped strip on a curve from the mouth down to the floor at the near corner, a bright
+     * highlight running down its cup */
+    kase.updateMatrixWorld(true);
+    const A = mouthL.clone().applyMatrix4(kase.matrixWorld), B = new THREE.Vector3(xZero, 0.0095, BZ);
+    const M = new THREE.Vector3((A.x + B.x) / 2 + 0.02, 0.0095, (A.z + B.z) / 2);
+    const NU = 24, NV = 8, pos = [], idx = [], uv = [];
+    const dir = (u) => { const a = A.clone().multiplyScalar(-2 * (1 - u)).add(M.clone().multiplyScalar(2 - 4 * u)).add(B.clone().multiplyScalar(2 * u)); return a.normalize(); };
+    for (let i = 0; i <= NU; i++) { const u = i / NU, p = A.clone().multiplyScalar((1 - u) * (1 - u)).add(M.clone().multiplyScalar(2 * u * (1 - u))).add(B.clone().multiplyScalar(u * u));
+      const d = dir(u), side = new THREE.Vector3(-d.z, 0, d.x).normalize(), up = new THREE.Vector3().crossVectors(side, d).normalize();
+      for (let j = 0; j <= NV; j++) { const t = j / NV * 2 - 1, q = p.clone().addScaledVector(side, t * BW / 2).addScaledVector(up, CUP * t * t); pos.push(q.x, q.y, q.z); uv.push(u, j / NV); } }
+    for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) { const a = i * (NV + 1) + j, b = a + NV + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+    const curlM = new THREE.MeshPhysicalMaterial({ color: 0xf7f4ea, roughness: 0.18, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.05, side: THREE.DoubleSide }); curlM.name = 'tape-blade-curl-coated-steel'; curlM.userData.txSurface = false;
+    const curl = new THREE.Mesh(g, curlM); curl.castShadow = true; curl.receiveShadow = true; curl.userData.txBevel = false; TXT.add(R, curl); }
+  shadowAll(tape); TXT.add(R, tape);
+
+  /* ---- THE WORKER, standing full height at the outline's midpoint just beyond its far long edge, looking back at the tape ---- */
+  const XMID = 0;
+  const wk = K.make('person', { seed: 26, role: 'worker', pose: 'hands_on_hips', hat: 'hard', hatColor: 0xf3f6fb, vest: false, shirt: 0x3f56e0, trousers: 0x23285c, headPitch: 0.25 });
+  const WZ = -WD / 2 - 0.45; wk.position.set(XMID, 0, WZ); wk.rotation.y = -0.35;
+  shadowAll(wk); TXT.add(R, wk); TXT.contact(R, wk, { opacity: 0.6 });
+  { R.scene.updateMatrixWorld(true); const hb = new THREE.Box3().setFromObject(wk), hh = hb.max.y - hb.min.y;
+    if (hh < 1.55 || hh > 2.0) throw new Error('the worker stands ' + hh.toFixed(2) + ' m; a person reads the length only at full height');
+    if (Math.abs((hb.min.x + hb.max.x) / 2 - XMID) > 0.4) throw new Error('the worker is not at the outline midpoint');
+    document.body.dataset.workerM = hh.toFixed(2); }
+
+  /* ---- two spare rolls of the same floor tape, set down on the open floor in the lamp's light, a cardboard core in each ---- */
+  { const core = K.mat('tape-roll-cardboard-core', { color: 0xc8a27a, roughness: 0.9 }, true);
+    [[-4.6, 2.6, 0, 0.3], [-4.48, 2.5, 1, 1.1]].forEach(([x, z, k, ry]) => { const g = new THREE.Group();
+      const prof = [new THREE.Vector2(0.038, -0.024), new THREE.Vector2(0.056, -0.024), new THREE.Vector2(0.06, -0.02), new THREE.Vector2(0.06, 0.02), new THREE.Vector2(0.056, 0.024), new THREE.Vector2(0.038, 0.024)];
+      const roll = new THREE.Mesh(new THREE.LatheGeometry(prof, 48), tapeM); g.add(roll);
+      const cr = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.05, 40, 1, true), core); cr.material.side = THREE.DoubleSide; g.add(cr);
+      g.position.set(x, 0.024 + k * 0.048, z); g.rotation.y = ry; shadowAll(g); TXT.add(R, g); if (!k) TXT.contact(R, g, { opacity: 0.5 }); }); }
+
+  /* ---- HONEST: nothing stands inside the outline ---- */
+  { const inner = new THREE.Box3(new THREE.Vector3(-L / 2 + TW, 0.02, -WD / 2 + TW), new THREE.Vector3(L / 2 - TW, 5, WD / 2 - TW)); let hit = 0; R.scene.updateMatrixWorld(true);
+    R.scene.traverse((m) => { if (!m.isMesh || m === slab || (m.parent && m.parent === outline)) return; if (R.room && (m.parent === R.room)) return;
+      const b = new THREE.Box3().setFromObject(m); if (!b.isEmpty() && b.intersectsBox(inner) && b.max.y > 0.02 && b.getSize(new THREE.Vector3()).x < 30) hit++; });
+    if (hit) throw new Error(hit + ' meshes stand inside the outline; the frame shows it empty'); }
+
+  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK }); R.camera.updateMatrixWorld(true);
+  /* the bay's general light turned down, so the floor beyond the taped line falls to a deep teal the type can sit on */
+  CH.KEY_SCALE = 0.45;
+  TXT.deckRig(R, CH.rigSpec(W, 26, 4096), Object.assign(CH.rigOpts([0, 0, -0.5], { distance: 40, shadowFar: 100, normalBias: 0.01 }), { light: KEY }));
+  CH.unacne(R, 0.008);
+  R.scene.add(new THREE.HemisphereLight(0x6f8cff, 0x2a1e78, 0.22));
+  /* THE ONE BAY LAMP: a high bay dome hung past the far end of the outline, low enough in the sky of the room that its light rakes
+   * down the whole length, so the tape's raised edges, the scuffs and the glossy coat catch it and the open floor falls off to blue */
+  const LAMP = [L / 2 + 5.5, 6.2, -1.6];
+  { const fx = new THREE.Group(), alu = K.mat('lamp-dome-spun-aluminium-metal', { color: 0xd6deea, roughness: 0.3, metalness: 1 }, true);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(0.42, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2), alu); dome.material.side = THREE.DoubleSide; fx.add(dome);
+    const lens = new THREE.Mesh(new THREE.CircleGeometry(0.4, 40), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xfff2de).multiplyScalar(3) })); lens.rotation.x = Math.PI / 2; lens.position.y = 0.002; lens.userData.txSurface = false; fx.add(lens);
+    const hous = TXT.roundedBox(0.3, 0.22, 0.3, 0.06, alu); hous.position.y = 0.5; fx.add(hous);
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, RH - LAMP[1] - 0.6, 10), steelD); rod.position.y = 0.6 + (RH - LAMP[1] - 0.6) / 2; fx.add(rod);
+    fx.position.set(...LAMP); R.scene.add(fx);
+    CH.lampGlow(THREE, R, [LAMP[0], LAMP[1] - 0.05, LAMP[2]], 0xfff2de, 2.2, 0);
+    const sp = new THREE.SpotLight(0xfff0dc, 0.45, 0, 0.6, 0.9, 0); sp.position.set(LAMP[0], LAMP[1] - 0.1, LAMP[2]); sp.target.position.set(-1.5, 0, 1.2);
+    sp.castShadow = true; sp.shadow.mapSize.set(4096, 4096); sp.shadow.bias = -0.0003; sp.shadow.normalBias = 0.006; R.scene.add(sp); R.scene.add(sp.target); }
+  /* a soft cool lamp on the case from the key's side, so the hero carries its modelling up close */
+  { kase.updateMatrixWorld(true); const kp = new THREE.Vector3().setFromMatrixPosition(kase.matrixWorld);
+    const sp = new THREE.SpotLight(0xeef4ff, 4.0, 5, 0.4, 0.85, 2); sp.position.set(kp.x + 0.9, 1.5, kp.z + 1.3); sp.target.position.copy(kp); sp.castShadow = true; sp.shadow.mapSize.set(2048, 2048); sp.shadow.bias = -0.0004; sp.shadow.normalBias = 0.004; R.scene.add(sp); R.scene.add(sp.target);
+  /* and a faint fill on the worker so he is a person, not a silhouette */
+    const sw = new THREE.SpotLight(0xdfe8ff, 2.2, 9, 0.3, 0.9, 1.2); sw.position.set(XMID - 3, 3.2, WZ + 5); sw.target.position.set(XMID, 1.0, WZ); R.scene.add(sw); R.scene.add(sw.target); }
+
+  { const env = new THREE.Scene();
+    env.add(new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide,
+      vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: 'varying vec3 vP; void main(){ vec3 lo = vec3(0.22,0.20,0.62), mid = vec3(0.22,0.45,0.95), hi = vec3(0.55,0.75,1.0); vec3 c = vP.y > 0.0 ? mix(mid, hi, smoothstep(0.0, 0.8, vP.y)) : mix(mid, lo, smoothstep(0.0, -0.5, vP.y)); gl_FragColor = vec4(c, 1.0); }' })));
+    const pan = (w, h, c, i, p) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(i), side: THREE.DoubleSide })); m.position.set(...p); m.lookAt(0, 0, 0); env.add(m); };
+    for (let i = -2; i <= 2; i++) for (let j = -1; j <= 1; j++) pan(2.4, 0.6, 0xf2f8ff, 4.0, [i * 4.5, 12, j * 5]);
+    pan(20, 3, 0xd8ecff, 1.2, [14, 4, 0]);
+    pan(10, 6, 0xfff4ea, 3.0, [10, 8, 8]);
+    pan(3, 2, 0xfff0dc, 0.8, [23, 9, -2.4]);   /* the bay lamp, so the clear coat carries its streak */
+    const pm = new THREE.PMREMGenerator(R.renderer); R.scene.environment = pm.fromScene(env, 0.02).texture; pm.dispose();
+    if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = 0.32; }
+
+  /* ---- the one label, level, sitting inside the empty outline ---- */
+  { const at = CH.project(THREE, R, [-3.2, 0, 0]), el = document.getElementById('lab-con'), w = el.offsetWidth, h = el.offsetHeight;
+    el.style.left = Math.round(at[0] - w / 2) + 'px'; el.style.top = Math.round(at[1] - h / 2) + 'px'; document.body.dataset.labAt = at.map(Math.round).join(','); }
+  /* the dek follows the hook's last inked line */
+  { const h = document.getElementById('hook'), rg = document.createRange(); rg.selectNodeContents(h); let bot = 0; for (const r of rg.getClientRects()) if (r.width > 8) bot = Math.max(bot, r.bottom);
+    document.querySelector('.dek').style.top = Math.round(bot + 20) + 'px'; }
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  /* the type sits high on the bay's back wall: a soft wash from the top in the tone's deep hue, then a wide feathered seat */
+  TXLOOK.typeWash(cx, { tone: CH.TONE, a: 0.34, pad: 40, fade: 260 });
+  CH.seat(cx, { a: 0.26, fade: 260 });
+  CH.seat(cx, { sel: '#lab-con', a: 0.4, fade: 80 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.45, height: 220 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

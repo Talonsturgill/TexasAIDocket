@@ -1,0 +1,303 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-06, frame 4 of 9, HOUSTON FINISHES IT. A wide raked view from the bay door into one lit factory bay:
+     cobalt wall panels, red oxide roof trusses under a deep roof deck, a clerestory band on the left wall throwing the key
+     across a grey green epoxy floor. The teal container stands on timber cribbing with its doors open and its rack row lit
+     inside. A gold ladder tray runs out over the sill and along the floor, and one worker kneels laying gold cable into it
+     while the other checks a tablet at the doors. Gold is only the tray and the cable being finished. One bay, no plant size,
+     no headcount, no rack count, no legible text, no logo, no numeral in the art. Drawn to illustrate. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:440px; top:196px; width:560px; text-align:right">Foxconn says the wiring is finished before shipment</h1>
+<p class="dek" data-follow="24" style="left:550px; width:450px; font-size:25px; line-height:1.38; text-align:right">Partners finish the rack to rack cabling, wiring, piping and functional checks first, Foxconn says. NVIDIA named Foxconn in Houston among its Texas plants in April 2025.</p>
+
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-06-houstonbox-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const P = TXLOOK.palette('explainer');
+const FOV = 40, CAM = [-5.5, 1.45, 11.8];
+const KEY = { az: -150, el: 38 };          /* the clerestory's light, high on the left wall and a little behind the box */
+const BAY = { w: 20, d: 32, h: 9.2 };      /* one bay, drawn to illustrate; no plant size is implied */
+const SITE = { at: [1.8, -3.2], ry: -0.55 }; /* the container's footprint in the bay, doors turned toward the camera's left */
+const DOORS_AT = [410, 835];               /* where the open doors' sill centre lands on the page */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Finished before shipping", counter: "04 / 09", src: "c19 c22", fit: { min: 58, max: 72, maxLines: 4 } });
+  const FIG = window.FIG;
+  if (Object.keys(FIG).length !== 0) throw new Error('frame 4 carries no figure; FIG must be empty');
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 200, fog: 0, exposure: 1.18 });
+  const rnd = CH.rng(CH.SEED + 4);
+  const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+  const cyl = (r0, r1, h, mat, seg) => new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, h, seg || 24), mat);
+  const strut = (A, B, r, mat, seg) => { const a = new THREE.Vector3(...A), b = new THREE.Vector3(...B), m = cyl(r, r, a.distanceTo(b), mat, seg || 10);
+    m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); return m; };
+  /* a box laid from A to B, its width across and its height up */
+  const beam = (A, B, w, h, mat, r) => { const a = new THREE.Vector3(...A), b = new THREE.Vector3(...B), L = a.distanceTo(b);
+    const m = TXT.roundedBox(w, h, L, r == null ? Math.min(w, h) * 0.2 : r, mat); m.position.copy(a).add(b).multiplyScalar(0.5); m.lookAt(b.clone().add(m.position.clone().sub(a))); return m; };
+
+  /* ---- THE BAY: TXT.interior's floor, walls and ceiling, then dressed as a factory ---- */
+  const room = TXT.interior(R, { w: BAY.w, d: BAY.d, h: BAY.h, floor: 'concrete', wall: 0x2c78d0, trim: 0x1b2f6a, window: null, ceiling: true, light: 0.6, tile: 9 });
+  /* the epoxy floor: the concrete's tooth and wear kept, its albedo turned to the Houston grey green and given a gloss */
+  R.scene.traverse((m) => { if (m.isMesh && m.userData && m.userData.txGround && m.material && m.material.map) {
+    m.material.color = new THREE.Color(0x8fa89a).multiplyScalar(1.05); m.material.roughness = 0.62; m.material.envMapIntensity = 0.9; m.material.name = 'epoxy-floor-coat'; } });
+  /* the walls as insulated metal panels: a ribbed panel texture in the tone's blue, a deeper band up high where the type sits */
+  const panelTex = (base, deep, plain) => CH.canvasTex(THREE, 512, 1024, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, deep); gr.addColorStop(0.42, deep); gr.addColorStop(0.62, base); gr.addColorStop(1, base);
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 32) { g.fillStyle = 'rgba(255,255,255,0.07)'; g.fillRect(x, 0, 3, h); g.fillStyle = 'rgba(10,20,70,0.16)'; g.fillRect(x + 4, 0, 5, h); }
+    if (!plain) for (let y = 0; y < h; y += 256) { g.fillStyle = 'rgba(8,16,60,0.28)'; g.fillRect(0, y, w, 4); }
+    const r = CH.rng(9); for (let i = 0; i < 260; i++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? '255,255,255' : '10,20,60') + ',' + (0.02 + r() * 0.05) + ')'; g.fillRect(r() * w, r() * h, 2 + r() * 20, 2 + r() * 40); }
+    const fg = g.createLinearGradient(0, h * 0.86, 0, h); fg.addColorStop(0, 'rgba(30,24,40,0)'); fg.addColorStop(1, 'rgba(30,24,40,0.35)'); g.fillStyle = fg; g.fillRect(0, h * 0.86, w, h * 0.14);
+  });
+  room.children.forEach((m) => { if (!m.isMesh || !m.geometry.parameters) return;
+    const bb = new THREE.Box3().setFromObject(m), s = bb.getSize(new THREE.Vector3());
+    if (s.y > BAY.h * 0.9 && s.x > BAY.w * 0.9) {
+      const paintBack = (g, w, h, bump) => {
+        const rib = 14;
+        if (!bump) { const gr = g.createLinearGradient(0, h, 0, 0); gr.addColorStop(0, '#173c9e'); gr.addColorStop(0.45, '#2a62c8'); gr.addColorStop(0.68, '#4f9cf0'); gr.addColorStop(0.9, '#2c5cc4'); gr.addColorStop(1, '#1d3c9c');
+          g.fillStyle = gr; g.fillRect(0, 0, w, h);
+          const hz = g.createLinearGradient(0, 0, w, 0); hz.addColorStop(0, 'rgba(10,20,70,0)'); hz.addColorStop(0.55, 'rgba(10,20,70,0)'); hz.addColorStop(0.75, 'rgba(10,20,70,0.45)'); hz.addColorStop(1, 'rgba(10,20,70,0.55)');
+          g.fillStyle = hz; g.fillRect(0, 0, w, h); }
+        else { g.fillStyle = '#808080'; g.fillRect(0, 0, w, h); }
+        for (let x = 0; x < w; x += rib) { const gx = g.createLinearGradient(x, 0, x + rib, 0);
+          gx.addColorStop(0, bump ? 'rgba(0,0,0,0.6)' : 'rgba(8,16,60,0.28)'); gx.addColorStop(0.35, bump ? 'rgba(255,255,255,0.6)' : 'rgba(255,255,255,0.14)'); gx.addColorStop(0.6, bump ? 'rgba(255,255,255,0.6)' : 'rgba(255,255,255,0.05)'); gx.addColorStop(1, bump ? 'rgba(0,0,0,0.6)' : 'rgba(8,16,60,0.3)');
+          g.fillStyle = gx; g.fillRect(x, 0, rib, h); }
+        if (!bump) { for (let y = h * 0.14; y < h; y += h * 0.28) { g.fillStyle = 'rgba(8,16,60,0.35)'; g.fillRect(0, y, w, 3); }
+          const r = CH.rng(5); for (let i = 0; i < 400; i++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? '255,255,255' : '10,20,60') + ',' + (0.02 + r() * 0.05) + ')'; g.fillRect(r() * w, r() * h, 2 + r() * 14, 4 + r() * 50); }
+          const fg = g.createLinearGradient(0, h * 0.88, 0, h); fg.addColorStop(0, 'rgba(30,24,40,0)'); fg.addColorStop(1, 'rgba(30,24,40,0.4)'); g.fillStyle = fg; g.fillRect(0, h * 0.88, w, h * 0.12); } };
+      const bm = CH.canvasTex(THREE, 2048, 1024, (g, w, h) => paintBack(g, w, h, false)), bb2 = CH.canvasTex(THREE, 2048, 1024, (g, w, h) => paintBack(g, w, h, true)); bb2.colorSpace = THREE.NoColorSpace;
+      m.material = new THREE.MeshStandardMaterial({ map: bm, bumpMap: bb2, bumpScale: 3, roughness: 0.5, metalness: 0.3, name: 'wall-cladding-paint' }); m.material.userData.txSurface = false; return; }
+    if (s.y > BAY.h * 0.9) { const right = bb.min.x > 0; const t = right ? panelTex('#1d3fa4', '#1d3fa4', true) : panelTex('#2f86de', '#2446b4'); t.wrapS = THREE.RepeatWrapping; t.repeat.set(Math.max(s.x, s.z) / 3, 1);
+      m.material = new THREE.MeshStandardMaterial({ map: t, roughness: 0.55, metalness: 0.25, name: 'wall-panel-paint' }); }
+    else if (s.y < 0.5 && s.x > BAY.w * 0.9) { m.material = new THREE.MeshStandardMaterial({ color: 0x2a48c0, emissive: 0x1a2a80, emissiveIntensity: 0.5, roughness: 0.8, metalness: 0.1, name: 'roof-deck-paint' }); } });
+
+  /* THE CLERESTORY: a band of lit panes high on the left wall, mullioned, the light the key stands for */
+  const skyTex = CH.canvasTex(THREE, 256, 192, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#5fb4ff'); gr.addColorStop(0.7, '#bfe6ff'); gr.addColorStop(1, '#fff4dc'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.fillStyle = 'rgba(20,40,110,0.85)'; g.fillRect(w / 2 - 3, 0, 6, h); g.fillRect(0, h / 2 - 3, w, 6); g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.moveTo(w * 0.1, h); g.lineTo(w * 0.35, 0); g.lineTo(w * 0.45, 0); g.lineTo(w * 0.2, h); g.fill(); });
+  const glow = new THREE.MeshBasicMaterial({ map: skyTex, color: new THREE.Color(0xffffff).multiplyScalar(1.6) }); glow.name = 'clerestory-glass'; glow.userData.txSurface = false;
+  const mull = K.mat('mullion-alu-anodised', { color: 0x1a2a66, metalness: 0.7, roughness: 0.4 }, true);
+  for (let z = -BAY.d / 2 + 1.2; z < BAY.d / 2 - 1; z += 2.4) {
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 1.5), glow); pane.rotation.y = Math.PI / 2; pane.position.set(-BAY.w / 2 + 0.11, 7.2, z + 1.2); R.scene.add(pane);
+    const mu = TXT.roundedBox(0.12, 1.7, 0.14, 0.02, mull); mu.position.set(-BAY.w / 2 + 0.16, 7.2, z); R.scene.add(mu); }
+  for (let x = -BAY.w / 2 + 1.4; x < 2.0; x += 2.4) {
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 1.5), glow); pane.position.set(x + 1.2, 7.2, -BAY.d / 2 + 0.11); R.scene.add(pane);
+    const mu = TXT.roundedBox(0.12, 1.7, 0.14, 0.02, mull); mu.position.set(x, 7.2, -BAY.d / 2 + 0.16); R.scene.add(mu); }
+  [6.4, 8.0].forEach((y) => { const sill = TXT.roundedBox(12.8, 0.12, 0.16, 0.02, mull); sill.position.set(-BAY.w / 2 + 6.8, y, -BAY.d / 2 + 0.16); R.scene.add(sill); });
+  [6.4, 8.0].forEach((y) => { const sill = TXT.roundedBox(0.16, 0.12, BAY.d - 1, 0.02, mull); sill.position.set(-BAY.w / 2 + 0.16, y, 0); R.scene.add(sill); });
+
+  /* the clerestory's warm light raking across the corrugated back wall, brightest under the windows */
+  { const rk = new THREE.SpotLight(0xffc98a, 650, 26, 0.5, 0.85, 1.2); rk.position.set(-BAY.w / 2 + 0.8, 8.4, -BAY.d / 2 + 2.0); rk.target.position.set(-4.5, 4.2, -BAY.d / 2); R.scene.add(rk); R.scene.add(rk.target);
+    const pane = new THREE.PointLight(0xffd7a0, 40, 9, 1.5); pane.position.set(-5, 6.8, -BAY.d / 2 + 0.8); R.scene.add(pane); }
+  /* THE ROOF STEEL: open web trusses in red oxide primer across the bay, wall columns on base plates */
+  const primer = K.mat('red-oxide-primer-paint', { color: 0xb5482c, metalness: 0.15, roughness: 0.55 }, true);
+  const TOP = BAY.h - 0.15, BOT = BAY.h - 1.25;
+  for (let z = -BAY.d / 2 + 2; z <= BAY.d / 2 - 1; z += 3.2) {
+    const tr = new THREE.Group();
+    tr.add(beam([-BAY.w / 2, TOP, 0], [BAY.w / 2, TOP, 0], 0.16, 0.14, primer));
+    tr.add(beam([-BAY.w / 2 + 0.6, BOT, 0], [BAY.w / 2 - 0.6, BOT, 0], 0.14, 0.12, primer));
+    const n = 16;
+    for (let i = 0; i < n; i++) { const x0 = -BAY.w / 2 + 0.6 + i * (BAY.w - 1.2) / n, x1 = x0 + (BAY.w - 1.2) / n;
+      tr.add(strut([x0, BOT, 0], [(x0 + x1) / 2, TOP, 0], 0.035, primer)); tr.add(strut([(x0 + x1) / 2, TOP, 0], [x1, BOT, 0], 0.035, primer)); }
+    tr.position.z = z; shadowAll(tr); R.scene.add(tr);
+  }
+  for (const sx of [-1, 1]) for (let z = -BAY.d / 2 + 2; z <= BAY.d / 2 - 1; z += 6.4) {
+    const col = new THREE.Group();
+    col.add(TXT.roundedBox(0.36, BAY.h, 0.03, 0.01, primer));
+    [-0.16, 0.16].forEach((dz) => { const f = TXT.roundedBox(0.36, BAY.h, 0.03, 0.01, primer); f.position.z = dz; col.add(f); });
+    const web = TXT.roundedBox(0.03, BAY.h, 0.32, 0.01, primer); col.add(web);
+    col.position.set(sx * (BAY.w / 2 - 0.3), BAY.h / 2, z); shadowAll(col); R.scene.add(col);
+  }
+  /* high bay lamps: glowing lenses under the trusses */
+  const lamps = [];
+  for (let z = -BAY.d / 2 + 3.6; z < BAY.d / 2 - 2; z += 6.4) for (const x of [-4.5, 4.5]) {
+    const hb = new THREE.Group(), hood = cyl(0.05, 0.42, 0.34, K.mat('lamp-housing-alu', { color: 0xd8dde4, metalness: 0.9, roughness: 0.3 }, true), 28); hb.add(hood);
+    const lens = new THREE.Mesh(new THREE.CircleGeometry(0.38, 28), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xf4f8ff).multiplyScalar(3) })); lens.rotation.x = Math.PI / 2; lens.position.y = -0.172; lens.material.userData.txSurface = false; hb.add(lens);
+    const rod = cyl(0.012, 0.012, 1.0, primer, 6); rod.position.y = 0.67; hb.add(rod);
+    hb.position.set(x, BOT - 0.9, z); R.scene.add(hb); lamps.push(hb);
+  }
+
+  /* ---- THE SITE GROUP: everything about the container in its own frame, floor at y = 0, doors at +z ---- */
+  const G = new THREE.Group(); G.position.set(SITE.at[0], 0, SITE.at[1]); G.rotation.y = SITE.ry; R.scene.add(G);
+  const CRIB = 0.45;
+  const box = K.make('shipping_container', { color: CH.TEAL, highCube: true, doorsOpen: true, rust: 0.04, seed: 6 });
+  /* factory new: the operator lettering painted out, so no legible text is drawn; the dark hole the kit hangs in the doorway
+   * comes out, because this box is lit inside */
+  const tealTex = (rs) => CH.canvasTex(THREE, 1024, 512, (g, w, h) => {
+    g.fillStyle = '#1f5e6e'; g.fillRect(0, 0, w, h); const r = CH.rng(rs);
+    for (let i = 0; i < 600; i++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? '255,255,255' : '6,24,30') + ',' + (0.02 + r() * 0.05) + ')'; g.fillRect(r() * w, r() * h, 2 + r() * 30, 1 + r() * 6); }
+    const gr = g.createLinearGradient(0, h * 0.8, 0, h); gr.addColorStop(0, 'rgba(10,20,26,0)'); gr.addColorStop(1, 'rgba(10,20,26,0.25)'); g.fillStyle = gr; g.fillRect(0, h * 0.8, w, h * 0.2); });
+  const holes = [];
+  box.traverse((m) => { if (!m.isMesh || !m.material) return;
+    const n = m.material.name || '';
+    if (m.material.color && m.material.color.getHex() === 0x070808) holes.push(m);
+    if (/cont-corten-paint|cont-frame-paint|cont-casting/.test(n) || (m.material.map && /cont/.test(n))) {
+      const mm = m.material.clone(); mm.map = tealTex(n.length + 3); mm.color = new THREE.Color(0xffffff).multiplyScalar(1.25); mm.roughness = 0.4; mm.name = 'container-paint-new'; m.material = mm; } });
+  holes.forEach((m) => m.parent.remove(m));
+  if (holes.length < 1) throw new Error('the container kit hung no doorway hole to remove; check the kit');
+  box.position.y = CRIB; shadowAll(box); G.add(box);
+  const CW = 2.438, CH_ = 2.896, CL = 12.192;
+
+  /* the lining: a pale insulated interior, a plywood floor, two LED strips, so the open doors show a lit machine room */
+  const lining = new THREE.Mesh(new THREE.BoxGeometry(CW - 0.12, CH_ - 0.36, CL - 0.5), new THREE.MeshStandardMaterial({ color: 0xf3e6d2, roughness: 0.6, side: THREE.BackSide, name: 'liner-panel-paint' }));
+  lining.position.set(0, CRIB + 0.16 + (CH_ - 0.36) / 2, -0.15); lining.receiveShadow = true; G.add(lining);
+  const ply = TXT.roundedBox(CW - 0.14, 0.03, CL - 0.52, 0.01, K.mat('plywood-floor-wood', { color: 0x9a6a3e, roughness: 0.7 }, true)); ply.position.set(0, CRIB + 0.17, -0.15); ply.receiveShadow = true; G.add(ply);
+  /* WARM CEILING STRIPS: two diffuser strips down the box, each with a row of warm lights under it, so the rack fronts
+   * and the gold tray stand lit against the liner rather than as a dark slab */
+  const led = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffe4bf).multiplyScalar(2.4) }); led.userData.txSurface = false;
+  [-0.05, 0.6].forEach((x) => { const s = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.025, CL - 1.0), led); s.position.set(x, CRIB + CH_ - 0.21, -0.2); G.add(s); });
+  for (let z = 5.2; z > -5.5; z -= 1.3) { const wl = new THREE.PointLight(0xffd6a0, 22, 4.2, 1.3); wl.position.set(0.35, CRIB + CH_ - 0.45, z); G.add(wl); }
+  { const ws = new THREE.SpotLight(0xffd9a8, 90, 10, 0.75, 0.6, 1.1); ws.position.set(0.7, CRIB + CH_ - 0.3, 5.6); ws.target.position.set(-0.7, CRIB + 1.2, 1.0); G.add(ws); G.add(ws.target);
+    /* the end rack's side, facing the doors: a warm wash from the threshold so it reads as steel, not a hole */
+    const es = new THREE.SpotLight(0xffd2a0, 60, 6, 0.55, 0.7, 1.2); es.position.set(0.3, CRIB + 2.4, 6.6); es.target.position.set(-(CW / 2 - 0.08 - 0.535), CRIB + 1.2, 5.3); G.add(es); G.add(es.target); }
+  const inLight = new THREE.PointLight(0xe6f0ff, 6, 9, 1.6); inLight.position.set(-0.2, CRIB + 2.3, 4.2); G.add(inLight);
+  const inLight2 = new THREE.PointLight(0xe6f0ff, 4, 9, 1.6); inLight2.position.set(-0.2, CRIB + 2.3, 0.2); G.add(inLight2);
+
+  /* the rack row along the box's +x wall, fronts to the aisle, running the whole length so no count reads from the door */
+  const rackFloor = CRIB + 0.185, rackX = -(CW / 2 - 0.08 - 0.535);
+  for (let z = CL / 2 - 1.0, i = 0; z > -CL / 2 + 0.6; z -= 0.62, i++) {
+    const rk = K.make('server_rack', { door: false, leds: true, fill: 0.9, seed: 40 + i });
+    rk.rotation.y = Math.PI / 2; rk.position.set(rackX, rackFloor, z); shadowAll(rk); G.add(rk);
+  }
+
+  /* THE GOLD: the overhead ladder tray over the aisle, its drops into the rack tops, and the floor tray out over the sill */
+  const gold = CH.accentMat(K).clone(); gold.name = 'hb-accent-tray'; gold.emissiveIntensity = 1.5; gold.metalness = 0.3; gold.roughness = 0.4;   /* the accent, lifted so the tray reads gold from below the rack tops */
+  const goldCable = K.mat('hb-accent-cable', { color: CH.ACCENT, emissive: CH.ACCENT, emissiveIntensity: 0.75, metalness: 0.2, roughness: 0.45 }, true); goldCable.userData.txSurface = 'rubber';
+  const tray = new THREE.Group(); tray.name = 'gold-tray';
+  const ladder = (A, B, w) => { const a = new THREE.Vector3(...A), b = new THREE.Vector3(...B), d = b.clone().sub(a), L = d.length(), g = new THREE.Group();
+    [-1, 1].forEach((s) => { const rail = TXT.roundedBox(0.03, 0.12, L + 0.02, 0.008, gold); rail.position.set(s * w / 2, 0.06, 0); g.add(rail);
+      const lip = TXT.roundedBox(0.05, 0.012, L + 0.02, 0.004, gold); lip.position.set(s * (w / 2 - 0.02), 0.006, 0); g.add(lip); });
+    for (let t = 0.12; t < L - 0.05; t += 0.25) { const rung = TXT.roundedBox(w, 0.02, 0.04, 0.006, gold); rung.position.set(0, 0.012, -L / 2 + t); g.add(rung); }
+    g.position.copy(a).add(b).multiplyScalar(0.5); g.lookAt(b.clone().add(g.position.clone().sub(a))); return g; };
+  const TW = 0.36, TY = CRIB + CH_ - 0.62, TX = 0.42;
+  const floorY = 0.012, sillY = CRIB + 0.2;
+  /* one flat ladder tray laid along the rack tops, running back from its open end at the threshold */
+  const OX = rackX + 0.34, OY = rackFloor + 2.24, OPEN = 5.85;
+  tray.add(ladder([OX, OY, OPEN], [OX, OY, -5.6], TW));
+  /* hangers for the overhead run */
+  for (let z = 5.5; z > -5.6; z -= 1.6) [-1, 1].forEach((s) => tray.add(strut([OX + s * (TW / 2 + 0.02), OY + 0.09, z], [OX + s * (TW / 2 + 0.02), CRIB + CH_ - 0.3, z], 0.008, CH.galvMat(K), 6)));
+  shadowAll(tray); G.add(tray);
+
+  /* the cable: a loom laid in the overhead tray with drops into each rack top, and a fat bundle on the floor tray */
+  const loom = new THREE.Group(); loom.name = 'gold-cable';
+  for (let k = 0; k < 7; k++) { const dx = -0.12 + (k % 4) * 0.08, dy = 0.03 + Math.floor(k / 4) * 0.035;
+    loom.add(TXT.tube([[OX + dx, OY + dy, OPEN - 0.05], [OX + dx * 1.02, OY + dy, 0], [OX + dx, OY + dy, -5.5]], 0.016, goldCable, { segments: 40, radial: 8 })); }
+  for (let z = CL / 2 - 1.0; z > -CL / 2 + 0.6; z -= 0.62) {
+    loom.add(TXT.tube([[OX + 0.1, OY + 0.05, z + 0.08], [OX + 0.2, OY + 0.0, z], [OX + 0.24, OY - 0.12, z - 0.04], [OX + 0.2, rackFloor + 2.0, z - 0.06]], 0.013, goldCable, { segments: 18, radial: 6 })); }
+  shadowAll(loom); G.add(loom);
+
+  /* the cable drum the run is paid off: plywood flanges, a timber barrel, gold cable wound on it */
+  const drum = new THREE.Group();
+  const plyM = K.mat('drum-plywood-wood', { color: 0xb07a46, roughness: 0.75 }, true);
+  [-0.36, 0.36].forEach((x) => { const f = cyl(0.62, 0.62, 0.05, plyM, 48); f.rotation.z = Math.PI / 2; f.position.x = x; drum.add(f);
+    for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2, bolt = cyl(0.02, 0.02, 0.07, CH.galvMat(K), 8); bolt.rotation.z = Math.PI / 2; bolt.position.set(x, Math.cos(a) * 0.2, Math.sin(a) * 0.2); drum.add(bolt); } });
+  const wound = cyl(0.42, 0.42, 0.66, goldCable, 48); wound.rotation.z = Math.PI / 2; drum.add(wound);
+  for (let k = 0; k < 12; k++) { const t = new THREE.Mesh(new THREE.TorusGeometry(0.425, 0.022, 8, 48), goldCable); t.rotation.y = Math.PI / 2; t.position.x = -0.3 + k * 0.055; drum.add(t); }
+  const axle = cyl(0.05, 0.05, 1.1, CH.galvMat(K), 16); axle.rotation.z = Math.PI / 2; drum.add(axle);
+  [-0.5, 0.5].forEach((x) => { const st = new THREE.Group(); st.add(strut([x, 0, -0.35], [x, 0.66, 0], 0.03, primer)); st.add(strut([x, 0, 0.35], [x, 0.66, 0], 0.03, primer)); drum.add(st); });
+  drum.children.forEach((c) => { if (c !== drum.children[drum.children.length - 1] && c !== drum.children[drum.children.length - 2]) c.position.y += 0.66; });
+  drum.scale.setScalar(0.75); drum.position.set(-1.1, 0, 7.4); drum.rotation.y = Math.PI / 2; shadowAll(drum); G.add(drum);
+  const KN = [-0.38, 6.85], HL = [KN[0] + 0.5, 0.95, KN[1] - 0.38], HR = [KN[0] + 0.48, 0.72, KN[1] - 0.18];
+  loom.add(TXT.tube([[-1.1, 0.83, 7.4], [-0.75, 0.82, 7.15], [HR[0] - 0.25, 0.66, HR[2] + 0.05], HR, HL, [HL[0] - 0.02, 1.5, 6.25], [OX + 0.1, 2.35, 6.0], [OX + 0.02, OY + 0.07, OPEN - 0.1], [OX, OY + 0.07, OPEN - 0.6]], 0.022, goldCable, { segments: 120, radial: 10 }));
+
+  /* timber cribbing under the box: crossed oak beams stacked at four points along each side */
+  const oak = K.mat('crib-oak-timber-wood', { color: 0x8a5a32, roughness: 0.82 }, true);
+  for (const z of [-CL / 2 + 0.6, -2.0, 2.0, CL / 2 - 0.6]) {
+    const st = new THREE.Group();
+    for (let l = 0; l < 3; l++) { const along = l % 2 === 0, y = 0.075 + l * 0.15;
+      for (const o of [-0.35, 0.35]) { const b = TXT.roundedBox(along ? 0.15 : 2.9, 0.15, along ? 1.0 : 0.15, 0.015, oak);
+        if (along) b.position.set(o * 3.6, y, 0); else b.position.set(0, y, o); st.add(b); } }
+    st.position.z = z; shadowAll(st); G.add(st);
+  }
+
+  /* the walkway: painted white lane lines on the epoxy, and a pallet of wrapped cartons waiting at the lane's edge */
+  const laneM = K.mat('lane-line-paint', { color: 0xf2f4f6, roughness: 0.5 }, true);
+    const wornTex = CH.canvasTex(THREE, 64, 2048, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = '#f2f0e8'; g.fillRect(0, 0, w, h); const r = CH.rng(33);
+    g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 160; i++) { g.fillStyle = 'rgba(0,0,0,' + (0.2 + r() * 0.5) + ')'; g.fillRect(r() * w, r() * h, 3 + r() * 16, 2 + r() * 14); }
+    for (let i = 0; i < 3; i++) { g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(0, r() * h, w, 10 + r() * 40); } });
+  const laneW = new THREE.MeshStandardMaterial({ map: wornTex, transparent: true, depthWrite: false, roughness: 0.55, polygonOffset: true, polygonOffsetFactor: -4, name: 'lane-line-paint-worn' }); laneW.userData.txSurface = false;
+  for (const x of [3.3, 3.46, -2.6, -2.44]) { const ln = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 22), laneW); ln.rotation.x = -Math.PI / 2; ln.position.set(x, 0.004, 6); ln.receiveShadow = true; G.add(ln); }
+
+  /* the floor's traffic: tyre arcs and scuffs worn into the epoxy in front of the doors */
+  { const sc = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { g.clearRect(0, 0, w, h); const r = CH.rng(77);
+      for (let i = 0; i < 46; i++) { g.strokeStyle = 'rgba(28,34,44,' + (0.1 + r() * 0.18) + ')'; g.lineWidth = 6 + r() * 14; g.beginPath();
+        const cx0 = r() * w, cy0 = r() * h, rr = 200 + r() * 600, a0 = r() * 6.28; g.arc(cx0, cy0, rr, a0, a0 + 0.4 + r() * 0.9); g.stroke(); }
+      for (let i = 0; i < 260; i++) { g.fillStyle = 'rgba(30,36,46,' + (0.05 + r() * 0.12) + ')'; g.save(); g.translate(r() * w, r() * h); g.rotate(r() * 6.28); g.fillRect(0, 0, 8 + r() * 40, 2 + r() * 4); g.restore(); } });
+    const sm = new THREE.MeshStandardMaterial({ map: sc, transparent: true, depthWrite: false, roughness: 0.8, polygonOffset: true, polygonOffsetFactor: -3, name: 'floor-scuff-decal' }); sm.userData.txSurface = false;
+    const dec = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), sm); dec.rotation.x = -Math.PI / 2; dec.scale.set(1.6, 1.6, 1); dec.position.set(0.5, 0.003, 10); dec.receiveShadow = true; G.add(dec); }
+  /* the racks' status lights: green, cyan and blue white pips on every front, so the interior reads as a working machine room */
+  { const pip = new THREE.BoxGeometry(0.004, 0.012, 0.022), pm = new THREE.MeshBasicMaterial({ color: 0xffffff }); pm.userData.txSurface = false;
+    const cols = [0x3cff8a, 0x4fd8ff, 0xdfe8ff, 0x3cff8a, 0x6a8cff], places = [], r = CH.rng(91);
+    for (let z = CL / 2 - 1.0; z > -CL / 2 + 0.6; z -= 0.62) for (let k = 0; k < 26; k++) places.push([rackX + 0.545, rackFloor + 0.15 + r() * 1.8, z - 0.24 + r() * 0.48, cols[Math.floor(r() * cols.length)]]);
+    const im = new THREE.InstancedMesh(pip, pm, places.length), M = new THREE.Matrix4(), c = new THREE.Color();
+    places.forEach((p, i) => { M.makeTranslation(p[0], p[1], p[2]); im.setMatrixAt(i, M); im.setColorAt(i, c.set(p[3]).multiplyScalar(2.2)); });
+    im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; G.add(im);
+    const aisle = new THREE.PointLight(0x7fd8ff, 3.5, 7, 1.6); aisle.position.set(0.7, CRIB + 1.3, 3.6); G.add(aisle);
+    [4.6, 2.2, -0.4].forEach((z) => { const sp = new THREE.SpotLight(0xcfeaff, 18, 5, 0.9, 0.7, 1.4); sp.position.set(0.95, CRIB + 2.5, z); sp.target.position.set(rackX + 0.5, CRIB + 1.1, z - 0.6); G.add(sp); G.add(sp.target); }); }
+
+  /* ---- THE TWO WORKERS ---- */
+  const vestCol = 0x86e04a;
+  const dressWorker = (p) => { p.traverse((m) => { if (m.isMesh && m.material && /hivis/.test(m.material.name || '')) { m.material = m.material.clone(); m.material.color = new THREE.Color(vestCol); } }); return shadowAll(p); };
+  /* the kneeler, across the tray from the camera, facing it, laying the lifted strand into the rungs */
+  const kneel = dressWorker(K.make('person', { role: 'worker', pose: 'kneel', vest: true, hat: 'hard', hatColor: 0xf3f5f8, seed: 31, shirt: 0x2b3f8f, trousers: 0x2a2f52, headPitch: 0.6, detail: 'full', hands: [[0.38, 0.95, 0.5], [0.18, 0.72, 0.48]] }));
+  kneel.position.set(KN[0], 0, KN[1]); kneel.rotation.y = Math.PI / 2; G.add(kneel); kneel.userData.worker = 'kneel';
+  /* the checker, at the door post, a tablet in both hands, head down to it */
+  const tabletAt = [0, 1.12, 0.32];
+  const check = dressWorker(K.make('person', { role: 'worker', pose: 'stand', vest: true, hat: 'hard', hatColor: 0x2d5fe0, seed: 12, detail: 'full', shirt: 0xe9e4da, trousers: 0x1e2b5a, headPitch: 0.6,
+    hands: [[0.17, tabletAt[1], tabletAt[2] - 0.02], [-0.17, tabletAt[1] - 0.02, tabletAt[2] - 0.02]] }));
+  const tab = new THREE.Group();
+  tab.add(TXT.roundedBox(0.3, 0.012, 0.21, 0.012, K.mat('tablet-case-rubber', { color: 0x1c2240, roughness: 0.6 }, true)));
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.17), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x7fd8ff).multiplyScalar(1.4) })); scr.material.userData.txSurface = false;
+  scr.rotation.x = -Math.PI / 2; scr.position.y = 0.007; tab.add(scr);
+  tab.position.set(tabletAt[0], tabletAt[1] + 0.03, tabletAt[2]); tab.rotation.x = 0.55; check.add(tab);
+  check.position.set(1.55, 0, 7.0); check.rotation.y = -0.85; G.add(check); check.userData.worker = 'check';
+
+  /* ---- CAMERA: from the bay door, raked, the sill centre placed on the page ---- */
+  G.updateMatrixWorld(true);
+  const sill = new THREE.Vector3(0, CRIB + 1.2, CL / 2).applyMatrix4(G.matrixWorld);
+  const look = CH.aim(THREE, R, TXT, CAM, [sill.x, sill.y, sill.z], DOORS_AT[0], DOORS_AT[1], FOV);
+  TXT.frame(R, { fov: FOV, from: CAM, look }); R.camera.updateMatrixWorld(true);
+
+  /* the type's quiet: no lamp hangs behind the headline or the dek */
+  { const tr = [document.getElementById('hook'), document.querySelector('.dek')].map((e) => e.getBoundingClientRect());
+    lamps.forEach((l) => { const q = CH.project(THREE, R, [l.position.x, l.position.y, l.position.z]);
+      if (tr.some((b) => q[0] > b.left - 90 && q[0] < b.right + 90 && q[1] > b.top - 60 && q[1] < b.bottom + 60)) l.visible = false; }); }
+  /* a coloured fill so no shade goes black: the tone's sky blue from above, the floor's green and peach from below */
+  const hemi = new THREE.HemisphereLight(new THREE.Color(P.skyMid).lerp(new THREE.Color(0xffffff), 0.3), new THREE.Color(0xc9b08a), 0.75); R.scene.add(hemi);
+  TXT.deckRig(R, CH.rigSpec(W, 34, 4096), Object.assign(CH.rigOpts([0, 1, 0], { distance: 40, shadowFar: 110, normalBias: 0.02 }), { light: KEY }));
+  CH.unacne(R, 0.02);
+  TXT.contact(R, box, { opacity: 0.5 });
+  [kneel, check].forEach((o) => TXT.contact(R, o));
+
+  /* ---- HONEST: the frame draws two workers, one bay, and gold only on the tray and the cable ---- */
+  { let w = 0; R.scene.traverse((o) => { if (o.userData && o.userData.worker) w++; }); if (w !== 2) throw new Error('the bay draws ' + w + ' workers, the beat has two');
+    R.scene.traverse((o) => { if (!o.isMesh || !o.material) return; const n = o.material.name || '';
+      if (/hb-accent/.test(n)) { let p = o, ok = false; while (p) { if (p === tray || p === loom || p === drum) ok = true; p = p.parent; } if (!ok) throw new Error('gold off the tray and cable: ' + n); } }); }
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.55, fade: 420 });
+  CH.seat(cx, { sel: '.dek', a: 0.42, fade: 360 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.62, height: 340 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

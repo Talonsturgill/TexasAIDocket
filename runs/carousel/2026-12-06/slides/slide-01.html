@@ -1,0 +1,270 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-06, frame 1 of 9, THE BOX. A factory new teal high cube container stands on the explainer sweep, seen
+     from a low three quarter at about 1.2 m, its cargo doors swung wide. Inside, a lit machine room: racks with live LEDs
+     down one wall, and along their fronts the coolant manifolds, drops and cable looms in the accent gold, the only gold in
+     the frame (work finished in the Houston factory before the container ships). A worker stands at the door sill for
+     scale. The box owns the upper two thirds; the floor falls from the lit honey pool under it into the tone's violet near
+     the lens, and the type sits bottom left on that floor. FIG is empty and the frame asserts no count: the racks recede
+     into the box, none is labelled. No logo, no legible text, no numeral in the art. Drawn to illustrate. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:860px; width:880px; text-align:left">Foxconn in Houston will build the first DSX POD containers</h1>
+<p class="dek" data-follow="22" style="left:74px; width:800px; font-size:27px; line-height:1.38; text-align:left">NVIDIA said on December 1st that Foxconn will make them to its DSX POD design for modular AI factories. They will reach customers integrated and tested.</p>
+
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-06-houstonbox-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE CAMERA: low (1.2 m), a three quarter off the door axis from the container's -x side, so the long side recedes to
+ * the left and the open doors face the lens at the right. DOOR_AT is where the door opening's centre lands on the page. */
+const PHI = -24 * Math.PI / 180, DIST = 9.4, CAM_Y = 1.15, FOV = 40;
+const DOOR_AT = [700, 512];
+const KEY = { az: 22, el: 40 };            /* the key from the right of the lens: the door end lit full, the long side in soft shade */
+const TYPE_BOTTOM = 1212;                  /* the dek's last line ends here, clear of the claim ids */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Made in Houston", counter: "01 / 09", src: "c1 c11 c2", fit: { min: 70, max: 90, maxLines: 3 } });
+  const FIG = window.FIG;
+  if (Object.keys(FIG).length !== 0) throw new Error('slide 01 carries no figure, FIG has ' + Object.keys(FIG).join(','));
+
+  /* THE TYPE, bottom left on the violet floor: the block is stood on TYPE_BOTTOM whatever size the fit chose */
+  { const h = document.getElementById('hook'), d = document.querySelector('.dek');
+    const hh = h.getBoundingClientRect().height, dh = d.getBoundingClientRect().height;
+    h.style.top = Math.round(TYPE_BOTTOM - dh - 22 - hh) + 'px'; CH.follow(); }
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 200, fog: 0 });
+  const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+
+  /* ---- THE CONTAINER: the kit's high cube, factory new teal, doors open ---- */
+  const C = K.make('shipping_container', { color: CH.TEAL, highCube: true, doorsOpen: true, rust: 0, seed: 96 });
+  const CS = C.userData.size || [2.44, 2.9, 12.3];
+  const CL = 12.192, CW = 2.438, CHT = 2.896;
+  /* the kit seals an open box with a black card a little inside the doors; this box is open, so the card comes out */
+  { const kill = []; C.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === 0x070808) kill.push(m); }); kill.forEach((m) => m.parent.remove(m)); if (!kill.length) throw new Error('the black card inside the doors was not found'); }
+  /* FACTORY NEW PAINT, NO MARKINGS: the kit paints an operator name, serial and weight table on the skin; this box carries no
+   * legible text, so the skin is repainted a clean gloss teal with a faint orange peel mottle and a dust line at the foot */
+  const paintTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    g.fillStyle = '#1f5e6e'; g.fillRect(0, 0, w, h); const r = CH.rng(961);
+    for (let i = 0; i < 2600; i++) { const v = r(); g.fillStyle = v < 0.5 ? 'rgba(255,255,255,' + (0.012 + r() * 0.025) + ')' : 'rgba(6,30,40,' + (0.015 + r() * 0.03) + ')';
+      g.beginPath(); g.ellipse(r() * w, r() * h, 3 + r() * 22, 2 + r() * 14, r() * 3, 0, 6.283); g.fill(); }
+    for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(40,120,136,0.18)'; g.fillRect(r() * w, r() * h, 6 + r() * 30, 2 + r() * 5); }   /* touch up dabs, a shade fresher */
+    /* EDGE WEAR from the factory floor: chips to grey primer, a few to bright steel, and fork and strap scuffs */
+    for (let i = 0; i < 140; i++) { const x = r() * w, y = r() * h, rr = 0.5 + r() * 1.2; g.fillStyle = r() < 0.75 ? 'rgba(120,140,148,0.4)' : 'rgba(180,192,198,0.45)';
+      g.beginPath(); g.ellipse(x, y, rr * (1 + r()), rr, r() * 3, 0, 6.283); g.fill(); }
+    for (let i = 0; i < 26; i++) { const x = r() * w, y = r() * h; g.strokeStyle = 'rgba(150,170,178,' + (0.08 + r() * 0.12) + ')'; g.lineWidth = 0.6 + r();
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + 30 + r() * 120, y + (r() - 0.5) * 8); g.stroke(); }
+  });
+  const tealPaint = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: paintTex, roughness: 0.56, metalness: 0.12, clearcoat: 0.12, clearcoatRoughness: 0.5 });   /* semi matte steel paint, not a lacquer */
+  tealPaint.name = 'cont-teal-paint';
+  C.traverse((m) => { if (m.isMesh && m.material && /^cont-corten-paint/.test(m.material.name || '')) m.material = tealPaint; });
+  shadowAll(C); TXT.add(R, C);
+
+  /* ---- THE MACHINE ROOM INSIDE: a lined shell, an epoxy floor, a ceiling of LED strips ---- */
+  const XI = CW / 2 - 0.095, Y0 = 0.168, Y1 = CHT - 0.135, Z0 = -CL / 2 + 0.2, Z1 = CL / 2 - 0.13;
+  const LI = Z1 - Z0, WI = 2 * XI, HI = Y1 - Y0;
+  const panelTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    g.fillStyle = '#b9c6de'; g.fillRect(0, 0, w, h); const r = CH.rng(962);
+    for (let i = 0; i < 500; i++) { g.fillStyle = 'rgba(120,130,160,' + (0.02 + r() * 0.04) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 8, 1 + r() * 8); }
+    g.fillStyle = 'rgba(90,100,130,0.45)'; for (let k = 0; k < 4; k++) g.fillRect(k * w / 4, 0, 3, h);       /* panel seams */
+  }, [LI / 1.2, 1]);
+  const lining = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: panelTex, roughness: 0.5, metalness: 0.05, side: THREE.DoubleSide, emissive: 0x8fa8e0, emissiveIntensity: 0.06 }); lining.name = 'liner-panel-paint';
+  const floorTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    g.fillStyle = '#8c9cb8'; g.fillRect(0, 0, w, h); const r = CH.rng(963);
+    for (let i = 0; i < 900; i++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? '255,255,255' : '40,50,80') + ',' + (0.03 + r() * 0.05) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 3, 1 + r() * 3); }
+    g.fillStyle = 'rgba(40,48,80,0.5)'; g.fillRect(0, 0, w, 3); g.fillRect(0, 0, 3, h);                  /* tile joints */
+  }, [WI / 0.6, LI / 0.6]);
+  const floorM = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: floorTex, roughness: 0.32, metalness: 0.0, clearcoat: 0.5, clearcoatRoughness: 0.2 }); floorM.name = 'conc-epoxy-floor';
+  const shell = new THREE.Group();
+  const plane = (w, h, mat, pos, rot) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); p.position.set(...pos); p.rotation.set(...rot); p.receiveShadow = true; p.userData.txBevel = false; shell.add(p); return p; };
+  plane(WI, LI, floorM, [0, Y0, (Z0 + Z1) / 2], [-Math.PI / 2, 0, 0]);
+  plane(WI, LI, lining, [0, Y1, (Z0 + Z1) / 2], [Math.PI / 2, 0, 0]);
+  plane(LI, HI, lining, [XI, (Y0 + Y1) / 2, (Z0 + Z1) / 2], [0, -Math.PI / 2, 0]);
+  plane(LI, HI, lining, [-XI, (Y0 + Y1) / 2, (Z0 + Z1) / 2], [0, Math.PI / 2, 0]);
+  plane(WI, HI, lining, [0, (Y0 + Y1) / 2, Z0], [0, 0, 0]);
+  /* LED strips down the ceiling, emissive, with a few small lights inside so the room lights itself and spills out the door */
+  const ledM = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xeaf4ff, emissiveIntensity: 1.8, roughness: 0.4 }); ledM.name = 'led-strip-plastic'; ledM.userData.txSurface = false;
+  [-0.45, 0.45].forEach((x) => { const s = TXT.roundedBox(0.07, 0.025, LI - 0.4, 0.01, ledM); s.position.set(x, Y1 - 0.02, (Z0 + Z1) / 2); shell.add(s); });
+  for (let z = Z1 - 0.9; z > Z0 + 0.5; z -= 2.6) { const pl = new THREE.PointLight(0xdce8ff, 7, 6.5, 2); pl.position.set(-0.2, Y1 - 0.25, z); shell.add(pl); }
+  TXT.add(R, shell);
+
+  /* ---- THE RACKS down the +x wall, fronts to the aisle, LEDs live. They recede into the box and none is counted or labelled. ---- */
+  const RACK_D = 1.07, RX = XI - RACK_D / 2 - 0.02, RACK_FRONT = RX - RACK_D / 2;
+  const racks = [];
+  for (let z = Z1 - 1.05, k = 0; z > Z0 + 0.4; z -= 0.6, k++) {
+    const rk = K.make('server_rack', { seed: 960 + k, leds: true, door: false, fill: 0.9, blink: false });
+    rk.rotation.y = -Math.PI / 2; rk.position.set(RX, Y0, z); shadowAll(rk); TXT.add(R, rk); racks.push(rk);
+  }
+  /* ---- THE GOLD: what the factory finished before the box ships. Two coolant manifolds along the rack fronts with a pair of
+   * drops into every rack, and a cable loom swagged rack to rack under them, with a vertical loom down each front post. ---- */
+  const gold = CH.accentMat(K).clone(); gold.emissiveIntensity = 0.38; gold.roughness = 0.3;   /* the deck's accent, its glow held down so the bright room keeps it factory gold rather than lemon */
+  const goldParts = [];
+  const tube = (pts, r) => { const t = TXT.tube(pts, r, gold, { segments: Math.max(16, pts.length * 8), radial: 12 }); t.castShadow = true; t.userData.accent = 'finished'; TXT.add(R, t); goldParts.push(t); return t; };
+  const MZ0 = Z0 + 0.3, MZ1 = Z1 - 0.35, MX = RACK_FRONT - 0.12;
+  [[2.2, 0.04], [2.34, 0.04]].forEach(([y, r]) => tube([[MX, y, MZ1], [MX, y, MZ0]], r));
+  const brkM = CH.galvMat(K);
+  racks.forEach((rk, i) => {
+    const z = rk.position.z;
+    [[2.2, -0.12], [2.34, 0.12]].forEach(([y, dz]) => {          /* supply and return drops, each a soft bend into the rack head */
+      tube([[MX, y, z + dz], [MX + 0.05, y - 0.06, z + dz], [RACK_FRONT + 0.05, Y0 + 2.08, z + dz], [RACK_FRONT + 0.18, Y0 + 2.0, z + dz]], 0.022);
+    });
+    /* the loom, a catenary of three cords from this rack's top corner to the next */
+    if (i < racks.length - 1) { const z2 = racks[i + 1].position.z;
+      for (let c = 0; c < 3; c++) { const pts = []; for (let s = 0; s <= 10; s++) { const t = s / 10, sag = 0.12 + c * 0.025; pts.push([RACK_FRONT - 0.03 - c * 0.012, Y0 + 2.0 - sag * Math.sin(Math.PI * t), z + (z2 - z) * t]); } tube(pts, 0.011); } }
+    /* a vertical loom down the front post, tied every half metre */
+    tube([[RACK_FRONT - 0.02, Y0 + 2.0, z + 0.27], [RACK_FRONT - 0.03, Y0 + 1.2, z + 0.27], [RACK_FRONT - 0.02, Y0 + 0.35, z + 0.27]], 0.016);
+    /* manifold brackets to the ceiling */
+    const b = TXT.roundedBox(0.03, Y1 - 2.2, 0.05, 0.006, brkM); b.position.set(MX, (Y1 + 2.2) / 2, z); b.castShadow = true; TXT.add(R, b);
+  });
+  /* THE ROW'S END, toward the doors: a pale end panel, and the manifolds turn down it as risers to the coolant unit on the
+   * floor, so the gold work meets the eye at the sill */
+  { const zE = racks[0].position.z + 0.31, endTex = CH.canvasTex(THREE, 1024, 2048, (g, w, h) => { g.fillStyle = '#93a2bb'; g.fillRect(0, 0, w, h);
+      g.fillStyle = 'rgba(30,38,60,0.4)'; for (let y = 80; y < h * 0.55; y += 7) for (let x = 60; x < w - 60; x += 7) { g.beginPath(); g.arc(x + (y / 7 % 2) * 3.5, y, 1.3, 0, 6.283); g.fill(); }   /* the perforated upper door */
+      g.fillStyle = 'rgba(30,38,60,0.6)'; [h * 0.58, h * 0.8].forEach((y) => g.fillRect(0, y, w, 4)); g.fillRect(w * 0.5, h * 0.58, 4, h * 0.42);
+      const r = CH.rng(964); for (let i = 0; i < 300; i++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? '255,255,255' : '20,26,44') + ',0.05)'; g.fillRect(r() * w, r() * h, 2 + r() * 10, 1 + r() * 3); } });
+    const endM = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: endTex, roughness: 0.55, metalness: 0.35 }); endM.name = 'row-end-steel-paint';
+    const ep = TXT.roundedBox(0.03, 2.03, RACK_D, 0.01, endM); ep.rotation.y = 0; ep.geometry.dispose(); ep.geometry = TXT.roundedBox(RACK_D, 2.03, 0.03, 0.01, endM).geometry; ep.position.set(RX, Y0 + 1.015, zE + 0.016); shadowAll(ep); TXT.add(R, ep);
+    /* THE COOLANT DISTRIBUTION UNIT on the floor at the row's end: a steel cabinet on a dark plinth with a louvred face and a
+     * service door, a header across its top with a ball valve and a quick disconnect where each gold riser lands, and a gauge */
+    const cduM = new THREE.MeshPhysicalMaterial({ color: 0x6f7f9c, roughness: 0.52, metalness: 0.4 }); cduM.name = 'cdu-cabinet-steel-paint';
+    const plinthM = K.mat('cdu-plinth-rubber', { color: 0x1f2638, roughness: 0.85 }, true);
+    const navyM = K.mat('valve-lever-paint', { color: 0x22336a, roughness: 0.45, metalness: 0.2 }, true);
+    const ssM = K.mat('qd-coupling-stainless', { color: 0xd4dae2, metalness: 1, roughness: 0.22 }, true);
+    const CW_ = RACK_D * 0.9, CZ = zE + 0.33;
+    const plinth = TXT.roundedBox(CW_ - 0.04, 0.06, 0.46, 0.01, plinthM); plinth.position.set(RX, Y0 + 0.03, CZ); TXT.add(R, plinth);
+    const cdu = TXT.roundedBox(CW_, 0.4, 0.5, 0.03, cduM); cdu.position.set(RX, Y0 + 0.26, CZ); TXT.add(R, cdu);
+    const door = TXT.roundedBox(CW_ * 0.44, 0.3, 0.012, 0.008, cduM); door.position.set(RX + CW_ * 0.24, Y0 + 0.26, CZ + 0.255); TXT.add(R, door);
+    const hdl = TXT.roundedBox(0.012, 0.09, 0.02, 0.005, ssM); hdl.position.set(RX + 0.06, Y0 + 0.27, CZ + 0.268); TXT.add(R, hdl);
+    for (let k = 0; k < 7; k++) { const lv = TXT.roundedBox(CW_ * 0.4, 0.012, 0.016, 0.004, plinthM); lv.position.set(RX - CW_ * 0.24, Y0 + 0.14 + k * 0.035, CZ + 0.258); lv.rotation.x = -0.4; TXT.add(R, lv); }
+    const header = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, CW_ * 0.86, 24), CH.galvMat(K)); header.rotation.z = Math.PI / 2; header.position.set(RX, Y0 + 0.5, CZ - 0.05); TXT.add(R, header);
+    [-0.2, 0.2].forEach((dx) => {
+      const x = RX + dx;
+      const stub = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.06, 16), CH.galvMat(K)); stub.position.set(x, Y0 + 0.47, CZ - 0.05); TXT.add(R, stub);
+      const vb = TXT.roundedBox(0.09, 0.075, 0.08, 0.018, CH.galvMat(K)); vb.position.set(x, Y0 + 0.56, CZ - 0.05); TXT.add(R, vb);
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.05, 10), ssM); stem.position.set(x, Y0 + 0.62, CZ - 0.05); TXT.add(R, stem);
+      const lever = TXT.roundedBox(0.16, 0.014, 0.03, 0.006, navyM); lever.position.set(x + 0.07, Y0 + 0.645, CZ - 0.05); TXT.add(R, lever);
+      const qd = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.03, 0.07, 20), ssM); qd.position.set(x, Y0 + 0.635, CZ - 0.01 + 0.06); TXT.add(R, qd);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.037, 0.006, 8, 24), ssM); ring.rotation.x = Math.PI / 2; ring.position.set(x, Y0 + 0.655, CZ + 0.05); TXT.add(R, ring);
+      const hose = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.05, 12), plinthM); hose.position.set(x, Y0 + 0.585, CZ + 0.05); TXT.add(R, hose);
+    });
+    const gauge = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.018, 24), ssM); gauge.rotation.x = Math.PI / 2; gauge.position.set(RX - 0.02, Y0 + 0.4, CZ + 0.255); TXT.add(R, gauge);
+    const face = new THREE.Mesh(new THREE.CircleGeometry(0.029, 24), K.mat('gauge-face-plastic', { color: 0xeef2f6, roughness: 0.4 }, true)); face.position.set(RX - 0.02, Y0 + 0.4, CZ + 0.265); TXT.add(R, face);
+    const needle = TXT.roundedBox(0.004, 0.022, 0.002, 0.001, navyM); needle.position.set(RX - 0.024, Y0 + 0.405, CZ + 0.267); needle.rotation.z = 0.6; TXT.add(R, needle);
+    [cdu, door, plinth, header].forEach(shadowAll);
+    [[2.2, -0.2], [2.34, 0.2]].forEach(([y, dx]) => tube([[MX, y, MZ1], [MX, y, zE + 0.12], [RX + dx, y - 0.05, zE + 0.12], [RX + dx, Y0 + 0.95, zE + 0.12], [RX + dx, Y0 + 0.78, zE + 0.32], [RX + dx, Y0 + 0.67, CZ + 0.05]], 0.034));
+    /* the end panel and the coolant unit carry their hardware: a recessed seam, a latch, louvres and a pair of valve bodies */
+    const darkM = K.mat('row-trim-plastic', { color: 0x2b3448, roughness: 0.5 }, true);
+    const seam = TXT.roundedBox(0.012, 1.7, 0.006, 0.002, darkM); seam.position.set(RX + 0.18, Y0 + 1.15, zE + 0.034); TXT.add(R, seam);
+    const latch = TXT.roundedBox(0.03, 0.16, 0.02, 0.006, brkM); latch.position.set(RX + 0.26, Y0 + 1.1, zE + 0.04); TXT.add(R, latch);
+    /* THE WALL BY THE DOORS: a ladder tray at the ceiling down the rack wall, a breaker panel and its conduit, panel seams */
+    const tray = new THREE.Group(), TX_ = XI - 0.22, TY = Y1 - 0.16;
+    [-0.13, 0.13].forEach((dx) => { const rl = TXT.roundedBox(0.014, 0.07, LI - 0.6, 0.004, brkM); rl.position.set(TX_ + dx, TY, (Z0 + Z1) / 2 - 0.1); tray.add(rl); });
+    for (let z = Z1 - 0.3; z > Z0 + 0.3; z -= 0.3) { const rg = TXT.roundedBox(0.26, 0.012, 0.02, 0.004, brkM); rg.position.set(TX_, TY - 0.03, z); tray.add(rg); }
+    const bundle = TXT.roundedBox(0.2, 0.035, LI - 0.7, 0.015, darkM); bundle.position.set(TX_, TY - 0.007, (Z0 + Z1) / 2 - 0.1); tray.add(bundle);
+    shadowAll(tray); TXT.add(R, tray);
+    const bp = TXT.roundedBox(0.08, 0.62, 0.42, 0.02, cduM); bp.position.set(XI - 0.04, Y0 + 1.45, (zE + Z1) / 2 + 0.05); shadowAll(bp); TXT.add(R, bp);
+    const bpd = TXT.roundedBox(0.01, 0.5, 0.005, 0.002, darkM); bpd.position.set(XI - 0.085, Y0 + 1.45, (zE + Z1) / 2 + 0.05); TXT.add(R, bpd);
+    const cond = TXT.tube([[XI - 0.05, Y0 + 1.76, (zE + Z1) / 2 + 0.05], [XI - 0.05, TY - 0.05, (zE + Z1) / 2 + 0.05]], 0.016, brkM, { segments: 8, radial: 10 }); TXT.add(R, cond);
+    for (let k = 0; k < 3; k++) { const sm_ = TXT.roundedBox(0.006, HI - 0.1, 0.012, 0.002, darkM); sm_.position.set(XI - 0.004, (Y0 + Y1) / 2, zE + 0.12 + k * 0.22); TXT.add(R, sm_); }
+    for (let c = 0; c < 4; c++) tube([[RX - 0.4 + c * 0.05, Y0 + 2.0, zE + 0.07], [RX - 0.42 + c * 0.05, Y0 + 1.1, zE + 0.08], [RX - 0.4 + c * 0.05, Y0 + 0.42, zE + 0.2]], 0.012); }
+  if (goldParts.some((m) => m.material !== gold)) throw new Error('the accent must sit on the finished cabling and piping only');
+
+  /* ---- THE WORKER at the sill, beside the open right leaf, turned to look into the box ---- */
+  const P = K.make('person', { seed: 96, role: 'worker', vest: true, pose: 'point', toward: 1, hat: 'hard', hatColor: 0xe9eef3, shirt: 0x5c7b94, trousers: 0x26324f, headPitch: 0.05 });
+  /* a navy vest with its silver strips, so the gold cabling stays the only warm thing that draws the eye */
+  { const navyVest = new THREE.MeshPhysicalMaterial({ color: 0x1d2f5e, roughness: 0.8, sheen: 0.3, sheenColor: 0x4a5f9a }); navyVest.name = 'vest-fabric';
+    let n = 0; P.traverse((m) => { if (m.isMesh && m.material && /hivis/.test(m.material.name || '')) { const nm = navyVest.clone(); if (m.material.normalMap) { nm.normalMap = m.material.normalMap; nm.normalScale = m.material.normalScale; } m.material = nm; n++; } });
+    if (!n) throw new Error('the worker vest was not found to recolour'); }
+  P.position.set(-1.86, 0, CL / 2 + 0.12); P.rotation.y = 0.8;   /* three quarter to the lens, pointing in at the doorway with the left hand */
+  shadowAll(P); TXT.add(R, P);
+
+  /* ---- CAMERA: the door opening's centre placed on the page ---- */
+  const DOOR = [0, 1.45, CL / 2];
+  const CAM = [DOOR[0] + DIST * Math.sin(PHI), CAM_Y, DOOR[2] + DIST * Math.cos(PHI)];
+  const look = CH.aim(THREE, R, TXT, CAM, DOOR, DOOR_AT[0], DOOR_AT[1], FOV);
+  TXT.frame(R, { fov: FOV, from: CAM, look }); R.camera.updateMatrixWorld(true);
+
+  /* ---- THE STUDIO: a sweep turned square to the lens; the floor is a lit honey pool under the box that falls to the
+   * tone's violet toward the lens and the far wall, so the type below the box sits on colour, never on black ---- */
+  const sweep = TXT.studio(R, CH.studioOpts ? Object.assign(CH.studioOpts(), { w: 90, d: 40, h: 26, radius: 5, accentStrip: 0 }) : { tone: 'explainer' });
+  { const SY = Math.atan2(CAM[0] - 0, CAM[2] - 0); sweep.rotation.y = SY; sweep.position.set(Math.sin(SY) * 6, 0, Math.cos(SY) * 6);
+    sweep.updateMatrixWorld(true);
+    const Pp = sweep.geometry.attributes.position, Cc = sweep.geometry.attributes.color, v = new THREE.Vector3();
+    const honey = new THREE.Color(0xffb468), rose = new THREE.Color(0xff6a4a), mag = new THREE.Color(0xa82e80), vio = new THREE.Color(0x5a36c8), deep = new THREE.Color(0x30227e);
+    const wallLo = new THREE.Color(0x4a46c8), wall = new THREE.Color(0x2a7fd6), top = new THREE.Color(0x123d8f), c = new THREE.Color();
+    const sm = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+    for (let i = 0; i < Pp.count; i++) { v.set(Pp.getX(i), Pp.getY(i), Pp.getZ(i)).applyMatrix4(sweep.matrixWorld);
+      if (v.y < 0.01) { const dx = Math.max(0, Math.abs(v.x) - CW / 2), dz = Math.max(0, Math.abs(v.z - 0.6) - CL / 2), d = Math.hypot(dx, dz);
+        c.copy(honey).lerp(rose, sm((d - 0.4) / 1.6)).lerp(mag, sm((d - 1.3) / 1.6)).lerp(vio, sm((d - 3.2) / 2.8)).lerp(deep, sm((d - 6) / 8)); }
+      else { c.copy(deep).lerp(wallLo, sm(v.y / 3)).lerp(wall, sm((v.y - 2) / 6)).lerp(top, sm((v.y - 9) / 12)); }
+      Cc.setXYZ(i, c.r, c.g, c.b); }
+    Cc.needsUpdate = true;
+    /* THE FLOOR ITSELF, painted per texel: the sweep's floor carries one colour per vertex row a metre and a half apart, and
+     * the steep ramp creased at each row into a line a reader takes for a rule through the headline. A smooth floor laid on
+     * top carries the same ramp with no crease; past its edge the sweep is the same deep violet. */
+    const S = 36, N = 1024, ZC = 0.6;
+    const ftex = CH.canvasTex(THREE, N, N, (g, w, h) => { const img = g.createImageData(N, N), D = img.data, cc = new THREE.Color();
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x = -S / 2 + (i + 0.5) / N * S, z = ZC - S / 2 + (j + 0.5) / N * S;
+        const dx = Math.max(0, Math.abs(x) - CW / 2), dz = Math.max(0, Math.abs(z - 0.6) - CL / 2), d = Math.hypot(dx, dz);
+        cc.copy(honey).lerp(rose, sm((d - 0.4) / 1.6)).lerp(mag, sm((d - 1.3) / 1.6)).lerp(vio, sm((d - 3.2) / 2.8)).lerp(deep, sm((d - 6) / 8));
+        const k = (j * N + i) * 4; D[k] = Math.round(cc.r * 255); D[k + 1] = Math.round(cc.g * 255); D[k + 2] = Math.round(cc.b * 255); D[k + 3] = 255; }
+      g.putImageData(img, 0, 0); });
+    ftex.colorSpace = THREE.LinearSRGBColorSpace;
+    const fmat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: ftex, roughness: 0.92, metalness: 0 }); fmat.name = 'studio-floor-paint'; fmat.userData.txSurface = 'paint';
+    const fpl = new THREE.Mesh(new THREE.PlaneGeometry(S, S), fmat); fpl.rotation.x = -Math.PI / 2; fpl.position.set(0, 0.0015, ZC); fpl.receiveShadow = true; fpl.userData.txBevel = false; fpl.userData.txGround = true; R.scene.add(fpl); }
+
+  /* ---- light, contact, wear ---- */
+  TXT.deckRig(R, CH.rigSpec(W, 11, 4096), Object.assign(CH.rigOpts([0, 1.4, 1.5], { distance: 30, shadowFar: 80, normalBias: 0.02 }), { light: KEY }));
+  CH.unacne(R, 0.02);
+  TXT.contact(R, C); TXT.contact(R, P);
+  /* THE STUDIO FLOOR IS USED: faint tyre arcs from the pallet truck, scuffs and a fine tooth across the foreground */
+  { const ft = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { const r = CH.rng(965);
+      for (let i = 0; i < 1800; i++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? '255,236,250' : '24,10,52') + ',' + (0.03 + r() * 0.05) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 4, 1 + r() * 3); }
+      for (let i = 0; i < 22; i++) { const cx0 = r() * w, cy0 = r() * h, rad = 120 + r() * 380, a0 = r() * 6.28; g.strokeStyle = 'rgba(24,10,52,' + (0.05 + r() * 0.06) + ')'; g.lineWidth = 6 + r() * 8;
+        g.beginPath(); g.arc(cx0, cy0, rad, a0, a0 + 0.4 + r() * 0.9); g.stroke(); }
+      for (let i = 0; i < 70; i++) { const x = r() * w, y = r() * h; g.strokeStyle = 'rgba(' + (r() < 0.6 ? '20,8,46' : '255,236,250') + ',' + (0.05 + r() * 0.07) + ')'; g.lineWidth = 1 + r() * 2;
+        g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 90, y + (r() - 0.5) * 30); g.stroke(); } });
+    const fm = new THREE.MeshBasicMaterial({ map: ft, transparent: true, depthWrite: false }); fm.name = 'floor-scuff-decal'; fm.userData.txSurface = false;
+    const fq = new THREE.Mesh(new THREE.PlaneGeometry(16, 12), fm); fq.rotation.x = -Math.PI / 2; fq.position.set(CAM[0] * 0.55, 0.003, (CL / 2 + CAM[2]) / 2 + 0.6); fq.userData.txBevel = false; R.scene.add(fq); }
+  /* THE CONTACT LINE: a tight dark falloff hugging the bottom rails and the sill, and a smudge of grime under each corner casting */
+  { const ct = CH.canvasTex(THREE, 512, 1024, (g, w, h) => { const m = 34; for (let k = m; k > 0; k--) { const a = 0.05 * (1 - k / m) ** 1.6; g.fillStyle = 'rgba(28,14,48,' + a.toFixed(3) + ')'; g.fillRect(m - k, m - k, w - 2 * (m - k), h - 2 * (m - k)); }
+      g.fillStyle = 'rgba(28,14,48,0.9)'; g.fillRect(m, m, w - 2 * m, h - 2 * m); });
+    const cm = new THREE.MeshBasicMaterial({ map: ct, transparent: true, depthWrite: false, opacity: 0.85 }); cm.name = 'contact-line'; cm.userData.txSurface = false;
+    const cp = new THREE.Mesh(new THREE.PlaneGeometry(CW + 0.34, CL + 0.34), cm); cp.rotation.x = -Math.PI / 2; cp.position.set(0, 0.004, 0); cp.userData.txBevel = false; R.scene.add(cp);
+    const st = CH.canvasTex(THREE, 128, 128, (g, w, h) => { const gr = g.createRadialGradient(64, 64, 4, 64, 64, 62); gr.addColorStop(0, 'rgba(40,22,30,0.75)'); gr.addColorStop(1, 'rgba(40,22,30,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    const sm2 = new THREE.MeshBasicMaterial({ map: st, transparent: true, depthWrite: false }); sm2.name = 'grime-smudge'; sm2.userData.txSurface = false;
+    [-1, 1].forEach((sx) => [-1, 1].forEach((sz) => { const q = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.55), sm2); q.rotation.x = -Math.PI / 2; q.position.set(sx * (CW / 2 - 0.05), 0.005, sz * (CL / 2 - 0.05)); q.userData.txBevel = false; R.scene.add(q); })); }
+  TXT.weather(R, { grime: 0.36, height: 0.45, mottle: 0.14, skip: ['hb-accent', 'led-strip-plastic', 'liner-panel-paint'] });
+
+  /* ---- HONEST: no count is drawn as a figure, no rack is labelled, and the gold is on the finished work alone ---- */
+  if (document.querySelectorAll('.lab').length !== 0) throw new Error('slide 01 labels nothing');
+  { let bad = 0; R.scene.traverse((o) => { if (o.isMesh && o.material === gold && o.userData.accent !== 'finished') bad++; });
+    if (bad) throw new Error(bad + ' meshes carry the accent without being finished work'); }
+  document.body.dataset.racksDrawnNotCounted = 'true';
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.48, fade: 230 });
+  CH.seat(cx, { sel: '.kick, .count', a: 0.2, fade: 90 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.5, height: 220 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

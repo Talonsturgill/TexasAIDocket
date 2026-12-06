@@ -1,7 +1,7 @@
 {
  "_spec": {
   "version": 2,
-  "generated": "2026-12-05",
+  "generated": "2026-12-06",
   "gates": [
    "banned words",
    "claims",
@@ -2091,7 +2091,7 @@
      "fetched": "2026-08-11"
     }
    ],
-   "last_verified": "2026-12-03",
+   "last_verified": "2026-12-06",
    "confidence": "high",
    "notes_for_editor": "CORRECTION TO A COMMON BELIEF, please keep it in the published item. The regulatory sandbox is widely attributed to TRAIGA. It is not in TRAIGA. It is Section 2054.706, added by SB 1964, and it took effect September 1st, 2025, four months before TRAIGA did. Whether DIR has actually stood the program up was NOT verified: no DIR page was fetched. That is the obvious follow up and the honest hook is the November 30th, 2026 report.",
    "history": [
@@ -2290,6 +2290,11 @@
     {
      "date": "2026-12-03",
      "note": "Checked and unchanged. Still pending, with no dated movement.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-06",
+     "note": "The statute still tells the state technology agency to run an AI sandbox for agencies, and no participant has been named since the last reading.",
      "checked": true
     }
    ]
@@ -2802,7 +2807,7 @@
      "fetched": "2026-09-02"
     }
    ],
-   "last_verified": "2026-12-03",
+   "last_verified": "2026-12-06",
    "confidence": "high",
    "notes_for_editor": "Included because it is actionable and time limited, which is the highest value class of item for readers. The Texas relevance is real but INDIRECT and the item should say so plainly: this is a national rulemaking, not a Texas proceeding. The regulations_dot_gov_info comment_url came back null from the API, so the Federal Register document page is given as the participation URL instead of a direct regulations.gov deep link.",
    "history": [
@@ -2983,6 +2988,11 @@
     {
      "date": "2026-12-03",
      "note": "Checked and unchanged. The federal proposed rule still reads as published, with its comment period closed on August 31st."
+    },
+    {
+     "date": "2026-12-06",
+     "note": "The Federal Register entry still shows the NRC proposal on reactor licensing and siting with its comment period closed. No final rule has been published.",
+     "checked": true
     }
    ]
   },
@@ -3442,7 +3452,7 @@
      "fetched": "2026-11-25"
     }
    ],
-   "last_verified": "2026-12-05",
+   "last_verified": "2026-12-06",
    "confidence": "high",
    "notes_for_editor": "This is an infrastructure item rather than a decision, and the docket may prefer to use the feed as a collector and not publish it as an item. Keeping it has one strong argument: it tells a reader where the calendar actually lives, which is the single most useful thing this docket can hand someone who wants to participate. Its dates are the spine of the recurring collector.",
    "history": [
@@ -3734,6 +3744,11 @@
     {
      "date": "2026-12-05",
      "note": "Checked and unchanged. Still open, with no dated movement.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-06",
+     "note": "The utility commission's meeting feed still carries the same published calendar. No meeting on it has been added or dropped.",
      "checked": true
     }
    ]
@@ -12208,6 +12223,11 @@
     {
      "date": "2026-12-05",
      "note": "The commission's website is down after a cyber incident, so whether the canceled Carson County meeting on Fermi's permits has a new date is unconfirmed."
+    },
+    {
+     "date": "2026-12-06",
+     "note": "The commission's website is still on a temporary page after its cyber incident, so a new date for the Carson County meeting on Fermi's permits is unconfirmed.",
+     "checked": true
     }
    ]
   },
@@ -12453,6 +12473,11 @@
     {
      "date": "2026-12-05",
      "note": "The commission's website is down after a cyber incident, so the state of this hearing notice is unconfirmed until its pages return."
+    },
+    {
+     "date": "2026-12-06",
+     "note": "The commission's website is still on a temporary page after its cyber incident, so whether the Vantage hearing has a new date is unconfirmed.",
+     "checked": true
     }
    ]
   },
@@ -13751,6 +13776,11 @@
     {
      "date": "2026-12-05",
      "note": "The commission's website is down after a cyber incident, so the pending permit listing behind this decision is unconfirmed until it returns."
+    },
+    {
+     "date": "2026-12-06",
+     "note": "The commission's pending permit listing is still offline after its cyber incident, so the four data center applications on it are unconfirmed until it returns.",
+     "checked": true
     }
    ]
   },
@@ -14036,6 +14066,11 @@
     {
      "date": "2026-12-05",
      "note": "The commission's website is down after a cyber incident, so the state of the Crusoe permit and its comment window is unconfirmed until the notice can be read again."
+    },
+    {
+     "date": "2026-12-06",
+     "note": "The Crusoe permit notice is still offline after the commission's cyber incident, so the permit's current stage is unconfirmed until the notice can be read again.",
+     "checked": true
     }
    ]
   },
@@ -16195,7 +16230,7 @@
      "fetched": "2026-11-10"
     }
    ],
-   "last_verified": "2026-12-04",
+   "last_verified": "2026-12-06",
    "confidence": "high",
    "notes_for_editor": "Raw HTML fetched with a browser User-Agent, quotes checked character for character.",
    "history": [
@@ -16399,6 +16434,11 @@
     {
      "date": "2026-12-04",
      "note": "ERCOT's Batch Zero filing with the commission reads as before, slides and letter alike. The process is still pending, with no new dated step.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-06",
+     "note": "ERCOT's update to the utility commission still targets a final community impact report on December 10th. The Governor's own pages are closed to rereading, so the directive stands on its earlier reading.",
      "checked": true
     }
    ],
@@ -18043,7 +18083,7 @@
     }
    ],
    "id": "tx-2026-0079",
-   "last_verified": "2026-12-03",
+   "last_verified": "2026-12-06",
    "history": [
     {
      "date": "2026-08-21",
@@ -18201,6 +18241,11 @@
     {
      "date": "2026-12-03",
      "note": "Checked and unchanged. The House committee's meeting list still carries the interim hearing as posted."
+    },
+    {
+     "date": "2026-12-06",
+     "note": "The House Public Health committee still lists its interim hearing on AI in health care as the latest word. A news account of that hearing is closed to rereading, so what it reported stands on its earlier reading.",
+     "checked": true
     }
    ],
    "unreachable": {
@@ -20508,7 +20553,7 @@
     }
    ],
    "id": "tx-2026-0096",
-   "last_verified": "2026-12-03",
+   "last_verified": "2026-12-06",
    "history": [
     {
      "date": "2026-08-26",
@@ -20693,6 +20738,11 @@
     {
      "date": "2026-12-03",
      "note": "Checked and unchanged. Still pending, with no dated movement. One published account of the decision is closed to rereading, so what it reported stands on its earlier reading.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-06",
+     "note": "The Senate committee still shows two sittings on data center cooling water and no recommendation. One news account of the sittings is closed to rereading and stands on its earlier reading.",
      "checked": true
     }
    ]
@@ -30092,7 +30142,7 @@
     }
    ],
    "id": "tx-2026-0129",
-   "last_verified": "2026-12-05",
+   "last_verified": "2026-12-06",
    "history": [
     {
      "date": "2026-09-08",
@@ -30240,6 +30290,11 @@
     {
      "date": "2026-12-05",
      "note": "The Austin council resolution still bars the City Manager from considering an AI camera or drone system, and the December 9th progress update to the parks committee still stands.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-06",
+     "note": "The signed resolution still bars the city manager from buying park cameras or drones that depend on AI. It still asks for a progress update to the parks committee by December 9th.",
      "checked": true
     }
    ],
@@ -31619,7 +31674,7 @@
     }
    ],
    "id": "tx-2026-0138",
-   "last_verified": "2026-12-05",
+   "last_verified": "2026-12-06",
    "history": [
     {
      "date": "2026-09-09",
@@ -31777,6 +31832,11 @@
     {
      "date": "2026-12-05",
      "note": "Checked and unchanged. Still pending, with no dated movement. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-06",
+     "note": "Lubbock's moratorium procedure reads as before on the city's own pages. Some news accounts of it are closed to rereading, so what they reported stands on its earlier reading.",
      "checked": true
     }
    ],
@@ -32136,7 +32196,7 @@
     }
    ],
    "id": "tx-2026-0126",
-   "last_verified": "2026-12-03",
+   "last_verified": "2026-12-06",
    "history": [
     {
      "date": "2026-09-07",
@@ -32264,6 +32324,11 @@
     {
      "date": "2026-12-03",
      "note": "Checked and unchanged. The Senate committee's posted hearing notice and its meeting list read as before."
+    },
+    {
+     "date": "2026-12-06",
+     "note": "The Senate committee's hearing notice on data center cooling water reads as posted. One outside account of it is closed to rereading and stands on its earlier reading.",
+     "checked": true
     }
    ]
   },
@@ -38878,7 +38943,7 @@
     }
    ],
    "id": "tx-2026-0172",
-   "last_verified": "2026-12-05",
+   "last_verified": "2026-12-06",
    "history": [
     {
      "date": "2026-09-19",
@@ -39038,6 +39103,11 @@
     {
      "date": "2026-12-05",
      "note": "Checked and unchanged. Still pending, with no dated movement.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-06",
+     "note": "The grid operator's request still carries the water board's questions as first posted, with no new filing on top of it.",
      "checked": true
     }
    ]
@@ -46046,7 +46116,7 @@
    ],
    "notes_for_editor": "Admitted on ERCOT's own board materials. Related to tx-2026-0072, the Governor's directive this pause answers.",
    "id": "tx-2026-0202",
-   "last_verified": "2026-12-05",
+   "last_verified": "2026-12-06",
    "history": [
     {
      "date": "2026-10-05",
@@ -46149,6 +46219,11 @@
     {
      "date": "2026-12-05",
      "note": "Checked and unchanged. The decision still stands as decided.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-06",
+     "note": "ERCOT's board update still describes the pause on energizing new data centers and crypto mines, with both reports due at the utility commission by December 10th.",
      "checked": true
     }
    ]
@@ -52472,7 +52547,7 @@
     }
    ],
    "id": "tx-2026-0233",
-   "last_verified": "2026-12-03",
+   "last_verified": "2026-12-06",
    "history": [
     {
      "date": "2026-10-29",
@@ -52534,6 +52609,11 @@
     {
      "date": "2026-12-03",
      "note": "Checked and unchanged. Still pending, with no dated movement.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-06",
+     "note": "Soluna's account of the Briscoe County project and its tax abatement reads as before, with no construction or financing news since.",
      "checked": true
     }
    ]
@@ -54898,7 +54978,7 @@
   },
   {
    "title": "SpaceX asks Starbase for a tax abatement on a $24 billion gas-fired power plant and super-compute facility beside Brownsville, with a hearing December 9th",
-   "summary": "The City of Starbase gave notice that its City Commission will meet on December 9th, 2026. It will consider a property tax abatement agreement and a related economic development agreement with Space Exploration Technologies Corp. SpaceX proposes to build, own and operate a gas-fired power plant and super-compute facility. The notice puts the capital investment for the initial phases at approximately $24 billion and says the project may grow in later phases. The site is an approximately 444-acre tract in Cameron County, just east of Brownsville between Boca Chica Boulevard and the Port of Brownsville, now inside Starbase's city limits. The Texas Tribune reports Brownsville commissioners voted unanimously in August to take the land out of the city at SpaceX's request. In exchange SpaceX agreed to give up to $220 million for water and wastewater projects, and Starbase later annexed the land. The Tribune reported on November 10th that Brownsville's 90-day moratorium on data center applications had taken effect the week before, and the site sits outside it. The Tribune reports the gas plant could power the data center without a connection to the state grid. SpaceX did not answer the Tribune's questions.",
+   "summary": "The City of Starbase gave notice that its City Commission will meet on December 9th, 2026. It will consider a property tax abatement agreement and a related economic development agreement with Space Exploration Technologies Corp. SpaceX proposes to build, own and operate a gas-fired power plant and super-compute facility. The notice puts the capital investment for the initial phases at approximately $24 billion and says the project may grow in later phases. The site is an approximately 444-acre tract in Cameron County, just east of Brownsville between Boca Chica Boulevard and the Port of Brownsville. It now sits inside Starbase's city limits. The Texas Tribune reports Brownsville commissioners voted unanimously in August to take the land out of the city at SpaceX's request. In exchange SpaceX agreed to give up to $220 million for water and wastewater projects, and Starbase later annexed the land. The Tribune reported on November 10th that Brownsville's 90-day moratorium on data center applications had taken effect the week before, and the site sits outside it. The Tribune reports the gas plant could power the data center without a connection to the state grid. SpaceX did not answer the Tribune's questions.",
    "topic": "data-centers",
    "decider": {
     "name": "City Commission of the City of Starbase",
@@ -55084,7 +55164,7 @@
     }
    ],
    "id": "tx-2026-0246",
-   "last_verified": "2026-12-05",
+   "last_verified": "2026-12-06",
    "history": [
     {
      "date": "2026-11-11",
@@ -55138,6 +55218,11 @@
     {
      "date": "2026-12-05",
      "note": "The comment window is still open, closing December 9th.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-06",
+     "note": "Starbase's notice on the SpaceX abatement still stands. The comment window still closes December 9th.",
      "checked": true
     }
    ]
@@ -56887,7 +56972,7 @@
      "fetched": "2026-12-03"
     }
    ],
-   "last_verified": "2026-12-03",
+   "last_verified": "2026-12-06",
    "history": [
     {
      "date": "2026-11-21",
@@ -56915,6 +57000,11 @@
     {
      "date": "2026-12-03",
      "note": "Unchanged. The proposal still reads as published in the Texas Register of November 20th, now at the Secretary of State's new address for the Register. The comment window is still open and closes December 20th."
+    },
+    {
+     "date": "2026-12-06",
+     "note": "The comptroller's proposal still reads as published, and its comment window still closes December 20th.",
+     "checked": true
     }
    ],
    "id": "tx-2026-0255"
@@ -57586,6 +57676,11 @@
      "date": "2026-12-05",
      "note": "The Comptroller's application page and the TSMC application documents still read as quoted. Nothing shows a board or governor decision yet.",
      "checked": true
+    },
+    {
+     "date": "2026-12-06",
+     "note": "The Comptroller's posting of the TSMC application reads as before. The news account giving the school board's meeting date did not answer, so that date is unconfirmed.",
+     "checked": true
     }
    ],
    "claims": [
@@ -57783,7 +57878,7 @@
     "closes": null
    },
    "id": "tx-2026-0262",
-   "last_verified": "2026-12-05",
+   "last_verified": "2026-12-06",
    "history": [
     {
      "date": "2026-11-25",
@@ -57822,6 +57917,11 @@
     {
      "date": "2026-12-05",
      "note": "Checked and unchanged. Still pending, with no dated movement.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-06",
+     "note": "ERCOT's notice on publishing water and noise answers reads as before. No list of developers who opted in has appeared on the page.",
      "checked": true
     }
    ],
@@ -63005,6 +63105,11 @@
     {
      "date": "2026-12-05",
      "note": "The TexAmericas Center's own board documents did not load, so whether the authorizations quoted here still stand is unconfirmed."
+    },
+    {
+     "date": "2026-12-06",
+     "note": "The TexAmericas Center's own board documents did not answer, so whether the Potentia land sale closed is unconfirmed. The trade press account of the project reads as before.",
+     "checked": true
     }
    ]
   },
@@ -71228,11 +71333,16 @@
      "fetched": "2026-12-03"
     }
    ],
-   "last_verified": "2026-12-03",
+   "last_verified": "2026-12-06",
    "history": [
     {
      "date": "2026-12-03",
      "note": "Admitted with its comment window open until January 19th, 2027. The rule is already in force."
+    },
+    {
+     "date": "2026-12-06",
+     "note": "The Commerce rule is still in force as published, and its comment window still closes January 19th.",
+     "checked": true
     }
    ]
   },
@@ -71300,11 +71410,16 @@
      "fetched": "2026-12-03"
     }
    ],
-   "last_verified": "2026-12-03",
+   "last_verified": "2026-12-06",
    "history": [
     {
      "date": "2026-12-03",
      "note": "Admitted with the budget office's comment window open until December 18th, 2026."
+    },
+    {
+     "date": "2026-12-06",
+     "note": "The survey's new AI questions are still under budget office review, with comments taken until December 18th.",
+     "checked": true
     }
    ]
   },
@@ -71740,6 +71855,173 @@
     {
      "date": "2026-12-05",
      "note": "The council sent the proposed ordinance to the May 2027 ballot on December 2nd, 2026. The election day itself is not yet named in the city's announcement."
+    }
+   ]
+  },
+  {
+   "id": "tx-2026-0412",
+   "title": "The Energy Information Administration proposes a survey of every American data center of at least one megawatt, with comments taken until January 26th",
+   "summary": "The federal Energy Information Administration has proposed a new Data Center Energy Consumption Survey on Form EIA-872. It would collect facility-level data on energy use and on the physical and operational traits behind it. Every data center in the country with a design capacity of at least 1 megawatt would report. The agency says the survey would produce national statistics on data center energy use and electricity demand. Data centers in Texas would answer it like any other. Comments on the proposal are due by January 26th, 2027.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "U.S. Energy Information Administration",
+    "type": "federal"
+   },
+   "geography": {
+    "statewide": true,
+    "counties": [],
+    "on_ercot": false
+   },
+   "status": "open",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-11-27",
+     "kind": "comment_opens",
+     "note": "Proposed survey published in the Federal Register"
+    },
+    {
+     "date": "2027-01-26",
+     "kind": "comment_closes",
+     "note": "Comment window on the proposed survey closes"
+    }
+   ],
+   "public_access": {
+    "room": "open_comment",
+    "how": "Written comments go to the Energy Information Administration on the proposed information collection, as the notice's addresses section describes.",
+    "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24077/agency-information-collection-proposed-new-survey",
+    "closes": "2027-01-26"
+   },
+   "claims": [
+    {
+     "id": "tx-2026-0412-c1",
+     "text": "The Energy Information Administration invites comment on a proposed Data Center Energy Consumption Survey.",
+     "verbatim_quote": "EIA invites public comment on the proposed collection of information, Data Center Energy Consumption Survey (DCECS), as required under the Paperwork Reduction Act of 1995.",
+     "source_url": "https://www.federalregister.gov/api/v1/documents/2026-24077.json",
+     "source_title": "Federal Register API, document 2026-24077, Data Center Energy Consumption Survey",
+     "source_type": "primary_official",
+     "fetched": "2026-12-06"
+    },
+    {
+     "id": "tx-2026-0412-c2",
+     "text": "Form EIA-872 would collect facility-level energy data from every U.S. data center with a design capacity of at least 1 megawatt.",
+     "verbatim_quote": "Form EIA-872 will collect facility-level data on energy consumption and energy-related physical and operational characteristics from all U.S. data centers with a design capacity of at least 1 megawatt (MW).",
+     "source_url": "https://www.federalregister.gov/api/v1/documents/2026-24077.json",
+     "source_title": "Federal Register API, document 2026-24077, Data Center Energy Consumption Survey",
+     "source_type": "primary_official",
+     "fetched": "2026-12-06"
+    },
+    {
+     "id": "tx-2026-0412-c3",
+     "text": "The survey would produce national statistics on data center energy use and electricity demand.",
+     "verbatim_quote": "DCECS will be used to produce national statistics on data center energy consumption and electricity demand.",
+     "source_url": "https://www.federalregister.gov/api/v1/documents/2026-24077.json",
+     "source_title": "Federal Register API, document 2026-24077, Data Center Energy Consumption Survey",
+     "source_type": "primary_official",
+     "fetched": "2026-12-06"
+    },
+    {
+     "id": "tx-2026-0412-c4",
+     "text": "Comments are due no later than January 26th, 2027.",
+     "verbatim_quote": "EIA must receive all comments on this proposed information collection no later than January 26, 2027.",
+     "source_url": "https://www.federalregister.gov/api/v1/documents/2026-24077.json",
+     "source_title": "Federal Register API, document 2026-24077, Data Center Energy Consumption Survey",
+     "source_type": "primary_official",
+     "fetched": "2026-12-06"
+    }
+   ],
+   "last_verified": "2026-12-06",
+   "history": [
+    {
+     "date": "2026-12-06",
+     "note": "Admitted with the agency's comment window open until January 26th, 2027."
+    }
+   ]
+  },
+  {
+   "id": "tx-2026-0413",
+   "title": "NVIDIA names Foxconn's Houston plant the first to build its DSX POD containers for modular AI factories, with Wistron's Fort Worth plant already building systems",
+   "summary": "NVIDIA said on December 1st, 2026 that Foxconn will be the first to manufacture containers built to its DSX POD reference design for modular AI factories, in Houston. The containers are to arrive with NVIDIA Vera Rubin based computing installed and tested, so a prepared site can bring one online in as little as 14 days. NVIDIA expects the product in early 2027. The same announcement says Wistron's Fort Worth factory has created more than 500 jobs building advanced computing systems. The release names no Houston address, no production volume and no first customer.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Foxconn, with NVIDIA",
+    "type": "company"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Harris",
+     "Tarrant"
+    ],
+    "on_ercot": true
+   },
+   "status": "decided",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-12-01",
+     "kind": "filed",
+     "note": "Date of NVIDIA's announcement"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "A company announcement of a manufacturing plan carries no comment window and no public docket. NVIDIA, Foxconn and Wistron answer press questions through their own newsrooms.",
+    "url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers",
+    "closes": null
+   },
+   "claims": [
+    {
+     "id": "tx-2026-0413-c1",
+     "text": "NVIDIA says Foxconn will be the first to manufacture DSX POD containers for modular AI factories, in Houston.",
+     "verbatim_quote": "In Houston, Texas, Foxconn will be the first to manufacture containers using the NVIDIA DSX™ POD reference design for modular AI factories .",
+     "source_url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers",
+     "source_title": "NVIDIA Newsroom, NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-06"
+    },
+    {
+     "id": "tx-2026-0413-c2",
+     "text": "The containers arrive with NVIDIA Vera Rubin based infrastructure integrated and tested, and can be deployed at a prepared site in as little as 14 days.",
+     "verbatim_quote": "The containers will arrive to customers with NVIDIA Vera Rubin-based infrastructure integrated and tested, reducing onsite work and enabling deployment at a prepared site in as little as 14 days.",
+     "source_url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers",
+     "source_title": "NVIDIA Newsroom, NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-06"
+    },
+    {
+     "id": "tx-2026-0413-c3",
+     "text": "NVIDIA expects DSX POD in early 2027.",
+     "verbatim_quote": "Expected in early 2027, DSX POD helps customers bring compute capacity online and generate revenue sooner.",
+     "source_url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers",
+     "source_title": "NVIDIA Newsroom, NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-06"
+    },
+    {
+     "id": "tx-2026-0413-c4",
+     "text": "NVIDIA says Wistron's Fort Worth factory has created more than 500 jobs building advanced computing systems.",
+     "verbatim_quote": "Wistron’s Fort Worth, Texas, factory has created more than 500 jobs building advanced computing systems.",
+     "source_url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers",
+     "source_title": "NVIDIA Newsroom, NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-06"
+    },
+    {
+     "id": "tx-2026-0413-c5",
+     "text": "Foxconn's chairman says the company is ready to bring DSX POD to market at scale.",
+     "verbatim_quote": "“Foxconn is ready to bring NVIDIA DSX POD to market at scale,” said Young Liu, chairman of Foxconn.",
+     "source_url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers",
+     "source_title": "NVIDIA Newsroom, NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-06"
+    }
+   ],
+   "last_verified": "2026-12-06",
+   "history": [
+    {
+     "date": "2026-12-06",
+     "note": "Admitted on NVIDIA's own announcement of December 1st."
     }
    ]
   }

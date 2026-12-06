@@ -9,7 +9,7 @@ The Public Utility Commission publishes its open meetings and public comment dea
 - Public access: Public meeting
 - Take part: https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
 
-- Last checked: 2026-12-05
+- Last checked: 2026-12-06
 
 ## Dates
 
@@ -96,6 +96,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-03 · The November 19th meeting and the November 26th closure have dropped off the feed now that their dates have passed. The December 3rd open meeting, the December 8th workshop and the December 14th comment deadline are still listed, and ERCOT open meetings on December 7th have been added.
 - 2026-12-04 · Checked and unchanged. Still open, with no dated movement.
 - 2026-12-05 · Checked and unchanged. Still open, with no dated movement.
+- 2026-12-06 · The utility commission's meeting feed still carries the same published calendar. No meeting on it has been added or dropped.
 
 ## Evidence
 

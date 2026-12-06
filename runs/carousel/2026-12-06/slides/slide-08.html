@@ -1,0 +1,229 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-06, frame 8 of 9, NOT ALONE. Shift change at a long tilt wall factory on a clear cerulean morning, seen in three quarter from the lot:
+     a glazed entry hall glows warm with rack frames being assembled behind the glass, and the
+     whole workforce the sentence counts, exactly FIG.wistron_jobs_floor people (counted in code, foreground figures included),
+     streams out of the glazed entry and spreads over the forecourt in clumps and streams, the nearest few at full detail.
+     The headline is centred high in the clear sky over the roofline. No accent (the accent means Houston factory work, and this
+     is Fort Worth), no logo, no sign, no legible text, no numeral in the art. Drawn to illustrate. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:90px; top:150px; width:900px; text-align:center; text-wrap:balance">Wistron's Fort Worth factory has created more than 500 jobs</h1>
+<p class="dek" data-follow="22" style="left:150px; width:780px; font-size:26px; line-height:1.36; text-align:center">The same NVIDIA release says those jobs build advanced computing systems. It names Foxconn in Houston to build the containers.</p>
+
+<script>window.FIG = {"wistron_jobs_floor": 500};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-06-houstonbox-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* LOCAL FRAME: the factory face runs along x at z 0 and faces +z; a glazed entry hall stands proud of it at x 0. The camera
+ * stands low in the lot at front left, so the long panel face recedes to the entry and the crowd pours from its doors back
+ * toward us. The key comes from the camera's left, a morning sun, so the walkers' shadows rake right toward the building. */
+const FOV = 38, KEY = { az: -62, el: 28 };
+const L = 130, D = 70, HH = 12.8;
+const ENTRY_X = 0;                 /* the building is shifted so its entry canopy sits on x 0 */
+const CAM = [-46.7, 13, 52.3];
+const HALL = { w: 14, d: 7, h: 6.4 };
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Not alone in Texas", counter: "08 / 09", src: "c5 c1", fit: { min: 60, max: 74, maxLines: 3 } });
+
+  /* ---- HONEST: the number of people drawn is read from FIG and checked against what was built ---- */
+  const FIG = window.FIG, NP = FIG.wistron_jobs_floor;
+  if (!(Number.isInteger(NP) && NP > 0 && NP < 5000)) throw new Error('wistron_jobs_floor is not a headcount: ' + NP);
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.3, far: 6000 });
+  const rng = CH.rng(CH.SEED + 8);
+  /* the camera first, so the crowd can be kept inside the frame and off the footer */
+  const from = CAM.slice();
+  const look = CH.aim(THREE, R, TXT, from, [ENTRY_X, 13, HALL.d], 430, 560, FOV);
+  TXT.frame(R, { fov: FOV, from, look });
+  const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+  const add = (m, x, y, z) => { m.position.set(x, y, z); shadowAll(m); R.scene.add(m); return m; };
+
+  /* ---- THE FACTORY: a long tilt wall plant, no trailers, no gold anywhere ---- */
+  const fac = K.make('warehouse', { length: L, depth: D, height: HH, docks: 14, trucks: false, color: 0xdcbc94, seed: 6 });
+  const court = 40, zb0 = -(D + court) / 2, zb1 = zb0 + D;
+  const bb0 = new THREE.Box3().setFromObject(fac);
+  const offX = bb0.min.x - (-(L + 6) / 2), offZ = bb0.min.z - (zb0 - 3);
+  const ow = 22, ox = L / 2 - ow / 2 - 1, entryLocal = ox - 4;
+  fac.position.set(ENTRY_X - (entryLocal + offX), 0, -(zb1 + offZ));
+  const X0 = ENTRY_X - entryLocal - L / 2, X1 = ENTRY_X - entryLocal + L / 2;     /* the body's ends in the world */
+  { const hsl = {}; const seen = new Set();
+    fac.traverse((m) => { if (!m.isMesh) return; [].concat(m.material).forEach((mt) => { if (!mt || !mt.color || seen.has(mt)) return; seen.add(mt);
+      mt.color.getHSL(hsl); if (hsl.h > 0.06 && hsl.h < 0.19 && hsl.s > 0.3) mt.color.setHex(CH.TEAL); }); }); }
+  shadowAll(fac); TXT.add(R, fac);
+
+  /* ---- THE FACE, MODELLED: deep tilt up joints, a metal coping on the parapet, rooftop units over it, a splash band ---- */
+  const revealM = K.mat('tilt-reveal-paint', { color: 0x7d6650, roughness: 0.95 }, true);
+  const copingM = K.mat('coping-galv-steel', { color: 0x8fa2b0, metalness: 0.85, roughness: 0.38 }, true);
+  const plinthM = K.mat('plinth-conc', { color: 0x9c8068, roughness: 0.95 }, true);
+  const lipM = K.mat('tilt-lip-paint', { color: 0xe2c4a0, roughness: 0.9 }, true);
+  /* RECESSED REVEALS: a dark inset channel between two proud panel lips, so the key casts a shadow into each joint */
+  const reveal = (x, y, len, vert) => { const ch = vert ? TXT.roundedBox(0.34, len, 0.04, 0.01, revealM) : TXT.roundedBox(len, 0.3, 0.04, 0.01, revealM); ch.userData.txBevel = false; add(ch, x, y, 0.03);
+    for (const s of [-1, 1]) { const lp = vert ? TXT.roundedBox(0.07, len, 0.16, 0.02, lipM) : TXT.roundedBox(len, 0.06, 0.16, 0.02, lipM); add(lp, x + (vert ? s * 0.2 : 0), y + (vert ? 0 : s * 0.18), 0.08); } };
+  for (let x = X0 + 9.1; x < -7.2; x += 9.1) reveal(x, HH / 2, HH - 0.2, true);
+  for (const y of [4.6, HH - 2.2]) reveal((X0 - 7.4) / 2, y, -7.4 - X0, false);
+  /* downspouts with scupper heads and boots, between the joints */
+  const dsM = K.mat('downspout-galv-steel', { color: 0x9fb3c2, metalness: 0.8, roughness: 0.4 }, true);
+  for (let x = X0 + 4.55 + 9.1 * 6; x < -8; x += 18.2) { const pp = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, HH - 1.0, 18), dsM); add(pp, x, (HH - 1.0) / 2 + 0.3, 0.32);
+    const hd = TXT.roundedBox(0.5, 0.55, 0.42, 0.06, dsM); add(hd, x, HH - 0.6, 0.3); const bt = TXT.roundedBox(0.34, 0.18, 0.6, 0.05, dsM); add(bt, x, 0.2, 0.5); }
+  /* rain streaks under the coping, darkest at the top */
+  { const rt = CH.canvasTex(THREE, 16, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(70,52,44,0.62)'); gr.addColorStop(1, 'rgba(70,52,44,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    const rm = new THREE.MeshStandardMaterial({ map: rt, transparent: true, depthWrite: false, roughness: 1 }); rm.userData.txSurface = false;
+    for (let i = 0; i < 110; i++) { const ln = 1.5 + rng() * 4.5, sw = 0.12 + rng() * 0.5, st = new THREE.Mesh(new THREE.PlaneGeometry(sw, ln), rm); st.position.set(X0 + 2 + rng() * (-9.5 - X0 - 2), HH - 0.1 - ln / 2, 0.13); st.userData.txBevel = false; R.scene.add(st); } }
+  { const c = TXT.roundedBox(X1 - X0 + 0.6, 0.42, 0.6, 0.08, copingM); add(c, (X0 + X1) / 2, HH + 0.12, 0.05); }
+  { const pl = TXT.roundedBox(-7.2 - X0, 0.55, 0.18, 0.04, plinthM); add(pl, (X0 - 7.2) / 2, 0.27, 0.1); }
+  const rtuM = K.mat('rtu-galv-steel', { color: 0xc3cdd6, metalness: 0.7, roughness: 0.4 }, true), fanM = K.mat('rtu-fan-plastic', { color: 0x34405a, roughness: 0.5 }, true);
+  [-22, -12, 4].forEach((x, i) => { const u = new THREE.Group();
+    u.add(TXT.roundedBox(4.2, 1.5, 2.4, 0.12, rtuM)); const f = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.2, 28), fanM); f.position.set(0.9, 0.8, 0); u.add(f);
+    const f2 = f.clone(); f2.position.x = -0.9; u.add(f2); add(u, x, HH + 0.75, -2.2 - (i % 2) * 0.6); });
+  /* grime at the base: a soft dark splash band, darkest at the foot */
+  { const tex = CH.canvasTex(THREE, 8, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(60,40,30,0)'); gr.addColorStop(0.6, 'rgba(60,40,30,0.22)'); gr.addColorStop(1, 'rgba(50,32,24,0.55)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    const gm = new THREE.MeshStandardMaterial({ map: tex, transparent: true, depthWrite: false, roughness: 1 }); gm.userData.txSurface = false;
+    const band = new THREE.Mesh(new THREE.PlaneGeometry(-7.4 - X0, 2.2), gm); band.position.set((X0 - 7.4) / 2, 1.1, 0.12); band.userData.txBevel = false; R.scene.add(band);
+    const dirt = TXT.roundedBox(-7.4 - X0, 0.32, 0.05, 0.01, K.mat('wall-foot-dirt', { color: 0x3a281e, roughness: 1 }, true)); dirt.userData.txBevel = false; add(dirt, (X0 - 7.4) / 2, 0.26, 0.2); }
+
+  /* ---- THE ENTRY HALL: glass on a dark anodised frame, warm inside, rack frames on the assembly floor, the doors open ---- */
+  const hall = new THREE.Group(); hall.position.set(ENTRY_X, 0, 0);
+  const mulM = K.mat('hall-mullion-anodized-alu', { color: 0x283046, metalness: 0.8, roughness: 0.32 }, true);
+  const roofM = K.mat('hall-roof-paint', { color: CH.TEAL, metalness: 0.3, roughness: 0.45 }, true);
+  const glassM = new THREE.MeshPhysicalMaterial({ color: 0xcfeaff, metalness: 0, roughness: 0.04, transparent: true, opacity: 0.05, depthWrite: false, clearcoat: 1, envMapIntensity: 1.4 });
+  glassM.name = 'hall-glass'; glassM.userData.txSurface = false;
+  const floorM = K.mat('hall-floor-epoxy', { color: 0x8fa89a, roughness: 0.3, clearcoat: 0.6 }, true);
+  const backM = new THREE.MeshStandardMaterial({ color: 0xffe2bc, emissive: 0xffb06e, emissiveIntensity: 2.1, roughness: 0.9 }); backM.name = 'hall-back-wall'; backM.userData.txSurface = false;
+  const stripM = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff0d8, emissiveIntensity: 2.2 }); stripM.userData.txSurface = false;
+  { const { w, d, h } = HALL;
+    { const fl = new THREE.Mesh(new THREE.BoxGeometry(w, 0.12, d), floorM); fl.position.set(0, 0.06, d / 2); hall.add(fl); }
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(w, h), backM); back.position.set(0, h / 2, 0.2); hall.add(back);
+    const roof = TXT.roundedBox(w + 1.4, 0.7, d + 1.2, 0.18, roofM); roof.position.set(0, h + 0.35, d / 2 + 0.3); hall.add(roof);
+    for (let x = -w / 2 + 1.5; x < w / 2 - 1; x += 2.2) for (const z of [1.8, 4.2]) { const st = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.05, 0.22), stripM); st.position.set(x, h - 0.05, z); hall.add(st); }
+    /* the frame: posts on 2.33 m centres front and sides, a transom at door height */
+    const post = (x, z) => { const p = TXT.roundedBox(0.08, h, 0.1, 0.02, mulM); p.position.set(x, h / 2, z); hall.add(p); };
+    for (let i = 0; i <= 6; i++) post(-w / 2 + i * w / 6, d);
+    for (let i = 1; i <= 3; i++) { post(-w / 2, i * d / 3); post(w / 2, i * d / 3); }
+    for (const y of [2.6, h - 0.1]) { const t = TXT.roundedBox(w, y < 3 ? 0.07 : 0.14, 0.1, 0.02, mulM); t.position.set(0, y, d); hall.add(t);
+      for (const s of [-1, 1]) { const t2 = TXT.roundedBox(0.14, 0.14, d, 0.03, mulM); t2.position.set(s * w / 2, y, d / 2); hall.add(t2); } }
+    /* glass everywhere but the two open bays at the centre of the front */
+    for (let i = 0; i < 6; i++) { if (i === 2 || i === 3) { const up = new THREE.Mesh(new THREE.PlaneGeometry(w / 6 - 0.16, h - 2.8), glassM); up.position.set(-w / 2 + (i + 0.5) * w / 6, 2.6 + (h - 2.6) / 2, d); hall.add(up); continue; }
+      const gp = new THREE.Mesh(new THREE.PlaneGeometry(w / 6 - 0.16, h - 0.2), glassM); gp.position.set(-w / 2 + (i + 0.5) * w / 6, h / 2, d); hall.add(gp); }
+    for (const s of [-1, 1]) { const sp = new THREE.Mesh(new THREE.PlaneGeometry(d, h - 0.2), glassM); sp.rotation.y = Math.PI / 2; sp.position.set(s * w / 2, h / 2, d / 2); hall.add(sp); }
+    /* the assembly floor: open rack frames down the left and right of the hall, some still empty, a parts cart */
+    const racks = [[-5.6, 1.3], [-4.9, 1.3], [-4.2, 1.3], [3.5, 1.3], [4.2, 1.3], [4.9, 1.3], [5.6, 1.3]];
+    /* two server rows pulled up to the front glazing, half dressed, so the work shows as a silhouette against the glow */
+    [[-4.6, 4.9], [4.6, 4.9]].forEach(([x, z], i) => { const row = K.make('server_row', { racks: 4, doors: false, containment: false, tray: false, floor: false, seed: 410 + i }); row.position.set(x, 0.12, z); hall.add(row); });
+    racks.forEach(([x, z], i) => { const rk = K.make('server_rack', { door: false, fill: i % 3 === 0 ? 0.25 : i % 3 === 1 ? 0.6 : 1, leds: true, seed: 300 + i }); rk.position.set(x, 0.12, z); rk.rotation.y = z > 2 ? (x < 0 ? Math.PI / 2 : -Math.PI / 2) : 0; hall.add(rk); });
+    const cart = TXT.roundedBox(1.2, 0.9, 0.7, 0.06, K.mat('cart-steel', { color: 0x5a6a8a, metalness: 0.6, roughness: 0.4 }, true)); cart.position.set(-1.4, 0.57, 2.4); hall.add(cart); }
+  shadowAll(hall); hall.traverse((m) => { if (m.isMesh && m.material === glassM) { m.castShadow = false; } }); R.scene.add(hall);
+  { const warm = new THREE.PointLight(0xffc48c, 650, 20, 2); warm.position.set(0, HALL.h - 0.8, 3.6); R.scene.add(warm);
+    for (const sx of [-4.4, 4.4]) { const wl = new THREE.PointLight(0xffc48c, 260, 9, 2); wl.position.set(sx, 4.2, 5.8); R.scene.add(wl); }
+    const spill = new THREE.PointLight(0xffc896, 90, 12, 2); spill.position.set(0, 2.2, HALL.d + 0.6); R.scene.add(spill); }
+
+  /* ---- THE FORECOURT EDGE: a planted strip along the face, live oaks at the lot edge ---- */
+  const curbM = K.mat('conc-curb', { color: 0xd9cdb8, roughness: 0.9 }, true);
+  const planter = TXT.roundedBox(34, 0.45, 2.2, 0.12, curbM); add(planter, -26, 0.3, 2.2);
+  const mulch = new THREE.Mesh(new THREE.BoxGeometry(33.4, 0.1, 1.7), K.mat('mulch-bark', { color: 0x6a3f2c, roughness: 1 }, true));
+  mulch.position.set(-26, 0.55, 2.2); mulch.receiveShadow = true; R.scene.add(mulch);
+  TXT.scatter(R, { kind: 'scrub', count: 160, area: [-42.5, 1.5, -9.5, 2.9], seed: 61, scale: [0.25, 0.5], colors: [0x3f7a4a, 0x56904e, 0x2f6a52] });
+  [[42, -8, 0], [56, -22, 1], [34, -34, 2], [70, -4, 3], [30, 14, 4]].forEach(([x, z, i]) => { const t = K.make('live_oak', { height: 8 + i * 0.6, spread: 11, seed: 80 + i }); t.position.set(x, 0, z); shadowAll(t); TXT.add(R, t); TXT.contact(R, t); });
+  /* a raised kerb island in the near lot, with its own shadow line */
+  { const isl = TXT.roundedBox(14, 0.2, 2.6, 0.08, curbM); add(isl, -22, 0.19, 33.5);
+    const turf = TXT.roundedBox(13.4, 0.08, 2.0, 0.04, K.mat('island-lawn-grass', { color: 0x4f8a48, roughness: 1 }, true)); add(turf, -22, 0.31, 33.5); }
+
+  /* the forecourt: a warm broom finished pad with saw cut joints, oil stains and tyre marks */
+  { const pad = new THREE.Mesh(new THREE.PlaneGeometry(220, 64, 1, 1), K.mat('conc-pad', { color: 0xc4925f, roughness: 0.92 }, true));
+    pad.rotation.x = -Math.PI / 2; pad.position.set(0, 0.092, 32); pad.receiveShadow = true; R.scene.add(pad);
+    const jm = K.mat('conc-joint', { color: 0x7e5a40, roughness: 1 }, true);
+    for (let x = -60; x <= 60; x += 6) { const j = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 64), jm); j.rotation.x = -Math.PI / 2; j.position.set(x + 1, 0.094, 32); j.userData.txBevel = false; R.scene.add(j); }
+    for (let z = 3; z < 64; z += 6) { const j = new THREE.Mesh(new THREE.PlaneGeometry(120, 0.05), jm); j.rotation.x = -Math.PI / 2; j.position.set(0, 0.094, z); j.userData.txBevel = false; R.scene.add(j); }
+    const stainT = CH.canvasTex(THREE, 128, 128, (g, w, h) => { const gr = g.createRadialGradient(64, 64, 4, 64, 64, 62); gr.addColorStop(0, 'rgba(46,30,26,0.55)'); gr.addColorStop(0.5, 'rgba(56,38,30,0.3)'); gr.addColorStop(1, 'rgba(60,40,30,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    const sm = new THREE.MeshStandardMaterial({ map: stainT, transparent: true, depthWrite: false, roughness: 0.6 }); sm.userData.txSurface = false;
+    for (let i = 0; i < 48; i++) { const st = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), sm); st.rotation.x = -Math.PI / 2; st.rotation.z = rng() * 6.28;
+      const sc = 0.8 + rng() * 2.2; st.scale.set(sc * (1 + rng()), sc, 1); st.position.set(-40 + rng() * 34, 0.096, 6 + rng() * 34); st.userData.txBevel = false; R.scene.add(st); }
+    const tyreT = CH.canvasTex(THREE, 16, 128, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, 'rgba(40,28,24,0)'); gr.addColorStop(0.5, 'rgba(40,28,24,0.32)'); gr.addColorStop(1, 'rgba(40,28,24,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    const tm = new THREE.MeshStandardMaterial({ map: tyreT, transparent: true, depthWrite: false, roughness: 0.7 }); tm.userData.txSurface = false;
+    [[-30, 14, 18, 0.5], [-14, 22, 14, -0.3], [8, 16, 16, 0.8]].forEach(([cx0, cz0, rad, a0]) => { for (const off of [0, 1.7]) for (let k = 0; k < 14; k++) {
+      const a = a0 + k * 0.06, x = cx0 + Math.cos(a) * (rad + off), z = cz0 + Math.sin(a) * (rad + off) * 0.6;
+      const seg = new THREE.Mesh(new THREE.PlaneGeometry(0.28, rad * 0.075), tm); seg.rotation.x = -Math.PI / 2; seg.rotation.z = -a; seg.position.set(x, 0.097, z); seg.userData.txBevel = false; R.scene.add(seg); } }); }
+
+  /* painted walkway and bay lines on the forecourt, white traffic paint */
+  { const pm = K.mat('bay-line-paint', { color: 0xf2f0e8, roughness: 0.55 }, true);
+    for (const z of [8.4, 10.6]) { const ln = TXT.roundedBox(32, 0.012, 0.16, 0.004, pm); ln.userData.txBevel = false; add(ln, -24, 0.1, z); }
+    for (let x = -38; x <= -12; x += 3.2) { const ln = TXT.roundedBox(0.16, 0.012, 5.4, 0.004, pm); ln.userData.txBevel = false; add(ln, x, 0.1, 13.7); } }
+
+  /* ---- THE PEOPLE: exactly FIG.wistron_jobs_floor, pouring out of the open bays and fanning across the forecourt ----
+   * Narrow at the doors, widening with distance, in walking groups of two to six; positions are rejected closer than
+   * 0.62 m. Never a grid. */
+  const SHIRTS = [0x1f3a7a, 0x2459c8, 0x1f6e7a, 0x2a8a8a, 0xeef1f4, 0xdfe6ee, 0x5a3f9a, 0x34405a, 0x6d7f8f, 0x8a2f4a, 0x3b7f5a, 0xc7d2e8];
+  const TROUS = [0x1e2a44, 0x2b3550, 0x3a3f4a, 0x24324e, 0x5a5f6a, 0x2c2f3c];
+  const DOOR = [ENTRY_X, HALL.d + 0.6], placed = [];
+  /* every worker stands in the shot, feet and head, and none stands in the bottom 200 px under the footer */
+  const inShot = (x, z) => { const f = CH.project(THREE, R, [x, 0, z]), h = CH.project(THREE, R, [x, 1.8, z]); return f[1] < 1130 && f[0] > 16 && f[0] < 1064 && h[1] > 0; };
+  const inIsland = (x, z) => x > -29.6 && x < -14.4 && z > 31.9 && z < 35.1;
+  const ok = (x, z) => ((z > HALL.d + 0.4 && z < 45) || (Math.abs(x - ENTRY_X) < 2.1 && z > 4.2 && z <= HALL.d + 0.4))
+    && !(x < -8.5 && z < 3.6) && !inIsland(x, z) && inShot(x, z) && placed.every((p) => Math.hypot(p[0] - x, p[1] - z) > 0.62);
+  /* a fan from the doors toward the lot where we stand: narrow at the bays, widening with distance, in walking groups */
+  const FAN = Math.atan2(CAM[0] - DOOR[0], CAM[2] - DOOR[1]);
+  const NFULL = 6, NLOW = NP - NFULL;
+  let guard = 0;
+  while (placed.length < NP && guard++ < 900000) {
+    const r = 0.8 + 26 * Math.pow(rng(), 0.75), a = FAN + (rng() + rng() + rng() - 1.5) * 1.5;
+    const gx = DOOR[0] + Math.sin(a) * r, gz = DOOR[1] + Math.cos(a) * r, gn = 2 + Math.floor(rng() * 5), w = 0.7 + r * 0.05;
+    for (let k = 0; k < gn && placed.length < NP; k++) {
+      const x = gx + (rng() - 0.5) * w * 1.6, z = gz + (rng() - 0.5) * w;
+      if (ok(x, z)) placed.push([x, z]);
+    }
+    if (rng() < 0.05) { const x = ENTRY_X + (rng() - 0.5) * 3.8, z = 4.4 + rng() * 3.4; if (ok(x, z)) placed.push([x, z]); }
+  }
+  if (placed.length !== NP) throw new Error('placed ' + placed.length + ' people, FIG.wistron_jobs_floor is ' + NP);
+  /* the six nearest to us are built at full detail */
+  placed.sort((a, b) => b[1] - a[1]);
+  const crowd = new THREE.Group(); crowd.name = 'shift-change';
+  placed.forEach((p, i) => {
+    const full = i < NFULL, x = p[0], z = p[1];
+    const dx = x - DOOR[0], dz = z - DOOR[1] + 3, stand = !full && z > 14 && rng() < 0.14;
+    const head = Math.atan2(dx, dz) + (rng() - 0.5) * (stand ? 3.2 : 0.45);
+    const man = K.make('person', { detail: full ? 'full' : 'low', seed: 5000 + i * 13, role: 'resident', pose: stand ? (rng() < 0.5 ? 'stand' : 'hands_on_hips') : 'walk',
+      toward: rng() < 0.5 ? 1 : -1, hat: 'none', vest: false, shirt: SHIRTS[Math.floor(rng() * SHIRTS.length)], trousers: TROUS[Math.floor(rng() * TROUS.length)] });
+    man.position.set(x, z < HALL.d ? 0.12 : 0.094, z); man.rotation.y = head;
+    man.userData.isWorker = true; crowd.add(man);
+  });
+  shadowAll(crowd); R.scene.add(crowd);
+  /* CHECK what was built: the people in the scene are exactly FIG.wistron_jobs_floor */
+  { let n = 0; crowd.children.forEach((c) => { if (c.userData.isWorker) n++; });
+    if (n !== NP) throw new Error('built ' + n + ' people, FIG.wistron_jobs_floor is ' + NP);
+    document.body.dataset.people = n; }
+
+  /* ---- CAMERA, SKY, GROUND, KEY ---- */
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2explainer, { clouds: 0.22, fogDensity: 0.0018 }));
+  TXT.ground(R, { surface: 'concrete', color: 0xc9a27a, size: 3000, tile: 6, seed: 1206 });
+  const spec = CH.rigSpec(W, 80, 4096);
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts([-10, 0, 16], { distance: 160, shadowFar: 420, normalBias: 0.02 }), { light: KEY }));
+  CH.unacne(R, 0.02);
+  TXT.weather(R, { grime: 0.36, height: 2.4, skip: [] });
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.48, fade: 280 });
+  CH.seat(cx, { sel: '.dek', a: 0.36, fade: 150 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.6, height: 230 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

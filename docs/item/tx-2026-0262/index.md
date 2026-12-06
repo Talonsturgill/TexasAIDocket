@@ -9,7 +9,7 @@ ERCOT asked data center developers in a September 14th, 2026 survey about their 
 - Public access: Write to the decider
 - Take part: https://www.ercot.com/services/comm/mkt_notices/M-B112026-01
 
-- Last checked: 2026-12-05
+- Last checked: 2026-12-06
 
 ## Dates
 
@@ -29,6 +29,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-03 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-12-04 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-12-05 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-12-06 · ERCOT's notice on publishing water and noise answers reads as before. No list of developers who opted in has appeared on the page.
 
 ## Evidence
 

@@ -1,0 +1,16 @@
+{"lens":"integrity","round":3,
+"criteria":[
+{"name":"artwork_craft","weight":0.22,"score":7.5,"why":"LOOK V2 holds, qa 0 fails. Strong 1, 5, 6, counted 3. Slide 7 flat cobalt floor with blown bloom, hairline subject. Slide 9 flat lime prairie, trailer a quarter of the frame. Slide 3 brackets read as one row. Slide 8 generic kit warehouse."},
+{"name":"deck_coherence","weight":0.12,"score":8.0,"why":"Spine holds, gold keeps its stated meaning and is absent where declared, camera circles the box. 8 and 9 slightly outside the studio frames."},
+{"name":"claim_integrity","weight":0.20,"score":8.0,"why":"Every numeral traces, modeled wells unprinted, absences scoped. Soft spots: slide 1 kicker 'Made in Houston' is present tense for a future claim; slide 6 dek welds c13 to c14 so 800 VDC reads as the site connection; 'modular AI factories' rests on paraphrase; all sources are company pages."},
+{"name":"story_and_stakes","weight":0.16,"score":6.5,"why":"What, who, when clear. No public body, no county on a frame, nothing to act on. The concrete Texas stake belongs to Wistron in Fort Worth."},
+{"name":"sequence_and_momentum","weight":0.10,"score":7.0,"why":"Cover earns the swipe, 2 pays, turn at 6, 9 lands. Slide 8 a detour, slide 4's April 2025 line filler."},
+{"name":"voice","weight":0.10,"score":7.0,"why":"House rules clean. Attribution heavy wire register. Caption's 'Nor do they give' has no clear antecedent."},
+{"name":"variety","weight":0.10,"score":8.0,"why":"No topic repeat in the window, container as recurring object is new. Counted objects relief move familiar."}],
+"weighted_score":7.45,"hard_fails":[],"ship":true,
+"one_sentence_fix":"Name Harris County and give the deck a Texas stake of its own, and split slide 6's dek so 800 VDC is not read as the site connection.",
+"artwork_weakest_frames":[
+{"slide":7,"problem":"Flat cobalt floor, blown bloom, hairline outline with no mass.","fix":"Low three-quarter camera, raised tape strip with edge shadow, raking bay light, worker at the far end."},
+{"slide":9,"problem":"Flat lime prairie, low-poly oaks, container a quarter of the frame.","fix":"Push in and lower so doors and pad fill half the frame, warm key, long curb shadows."},
+{"slide":3,"problem":"Brackets read as one row's count, dead lower third.","fix":"Aim each pill at one package of its type, carry the board into the bottom third."},
+{"slide":8,"problem":"Generic kit facade, uniform crowd carpet.","fix":"Lower oblique, two or three workers large in the foreground, panel joints and grime."}]}
