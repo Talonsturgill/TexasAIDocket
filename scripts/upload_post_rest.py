@@ -19,6 +19,7 @@ import sys
 from datetime import datetime, timezone
 from upload_post_state import GitState
 import post_windows
+import caption_gate
 from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
 
 BASE = 'https://api.upload-post.com/api'
@@ -35,6 +36,7 @@ ROUTES = {
     'media': ('/uploadposts/media', {'user', 'platform', 'page_urn', 'limit', 'cursor'}),
     'pinterest-boards': ('/uploadposts/pinterest/boards', {'profile'}),
     'schedule': ('/uploadposts/schedule', {'profile_username', 'from', 'to', 'limit', 'offset'}),
+    'comments': ('/uploadposts/comments', {'platform', 'user', 'post_id', 'post_url', 'limit', 'after'}),
 }
 BRANDS = {
     'Talonsturgill/TexasAIDispatch': ('default', '78748279', 'video'),
@@ -941,6 +943,15 @@ def build(manifest):
         require(bool(options.get('youtube_description')), 'YouTube needs separate description')
     elif 'privacyStatus' in options:
         raise ValueError('YouTube privacy on another platform')
+    if user == 'default':
+        # One caption gate holds every Texas post to the owner's caption rules (December 6th, 2026).
+        # It repairs what it can without changing what the post says and refuses the rest.
+        gated = {'title': title, **options}
+        comment_ok = placement == 'feed' and not x_extra and str(options.get('disable_comment', '')).lower() not in {'true', '1'}
+        for line in caption_gate.gate_fields(platform, kind, placement, gated, user=user,
+                                             allowed_comment=comment_ok, x_text=manifest.get('x_text', '')):
+            print('caption gate fixed ' + platform + ' ' + line, file=sys.stderr)
+        title, options = gated.pop('title'), gated
     fields = {'user': user, 'platform[]': platform, 'title': title, **options}
     if kind != 'document':
         fields['async_upload'] = True
@@ -948,12 +959,15 @@ def build(manifest):
     return ENDPOINTS[kind][0], fields, media, identity
 
 
-def transport(path, fields=None, media=(), media_field=None):
+def transport(path, fields=None, media=(), media_field=None, json_body=None):
     """One curl invocation. Never follow redirects, read curlrc, or retry writes."""
+    posting = fields is not None or json_body is not None
     args = ['curl', '--disable', '--silent', '--show-error', '--retry', '0',
             '--connect-timeout', '30', '--max-time', '180', '--proto', '=https',
-            '--request', 'POST' if fields is not None else 'GET',
+            '--request', 'POST' if posting else 'GET',
             '--header', 'Accept: application/json', '--write-out', '\n%{http_code}']
+    if json_body is not None:  # the caption read-back's edit and sources comment (December 6th, 2026)
+        args += ['--header', 'Content-Type: application/json', '--data-binary', json.dumps(json_body)]
     if fields is not None:
         for key, value in fields.items():
             value = str(value).lower() if isinstance(value, bool) else str(value)
@@ -1009,6 +1023,8 @@ def read(route, query, send=transport):
         require(query.get('profile') == NEW_PLATFORM_USER, 'Pinterest boards are read for the Texas profile only')
     if route == 'schedule':
         require(query.get('profile_username') == post_windows.PROFILE, 'scheduled posts are read for the Texas profile only')
+    if route == 'comments':
+        require(query.get('user') == 'default', 'comments are read for the Texas profile only')
     if route == 'tiktok-settings':
         require(bool(query.get('profile')), 'TikTok profile required')
     if route == 'media':
