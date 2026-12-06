@@ -26,14 +26,14 @@
     sky: { preset: "v2explainer" },
     ground: "#c9c2b6",
     material: "#1f5e6e",
-    accent: "#FFA81E",
+    accent: "#F7B83C",
     grade: TXLOOK.grade("explainer")
   });
 
   var N = {};
   N.KEY_SCALE = 1;
   N.W = 1080; N.H = 1350; N.SEED = 20261206; N.TONE = "explainer"; N.P = TXLOOK.palette("explainer"); N.INK = N.P.ink;
-  N.ACCENT = 0xffa81e;        /* factory gold: work finished in the Houston factory before the container ships, and nothing else */
+  N.ACCENT = 0xffa81e;        /* factory gold (the base material; lit and graded it reads #F7B83C, the declared accent): work finished in the Houston factory before the container ships, and nothing else */
   N.TEAL = 0x1f5e6e; N.GALV = 0xb8c2ca; N.CONCRETE = 0xc9c2b6; N.EPOXY = 0x8fa89a; N.COPPER = 0xb87333; N.WATERPIPE = 0x2f6fd0; N.INKLINE = 0x1a1f45; N.PAPER = 0xf4ead8;
   N.canvasTex = function (THREE, w, h, paint, repeat) {
     var c = document.createElement("canvas"); c.width = w; c.height = h; var g = c.getContext("2d"); paint(g, w, h);
@@ -177,7 +177,7 @@
       ".dek { position:absolute; left:82px; width:820px; font-size:31px; font-weight:600; line-height:1.38; color:" + dek + "; z-index:10; }",
       '.tx-site { position:absolute; right:80px; bottom:80px; font-family:"JetBrains Mono", monospace; font-size:24px; letter-spacing:0.07em; line-height:1.5; color:' + ink + '; white-space:nowrap; z-index:20; }',
       '.lab { position:absolute; font-family:"JetBrains Mono", monospace; font-size:34px; font-weight:500; letter-spacing:0.04em; line-height:1.2; text-align:center; color:' + ink + '; white-space:nowrap; z-index:12; }',
-      ".lab.gold { color:#FFA81E; }",
+      ".lab.gold { color:#F7B83C; }",
       ".hook, .dek, .lab, .kick, .count, .src { font-feature-settings:\"calt\" 0; }",
       ".hook, .dek, .kick, .count, .lab { text-shadow:0 0 2px " + halo + ", 0 1px 14px " + halo2 + "; }",
       ".tx-site, .src { text-shadow:0 0 2px " + halo + ", 0 1px 4px " + halo2 + "; }"
