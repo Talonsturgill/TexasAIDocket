@@ -47,16 +47,33 @@ FRIDAY = 4                      # date.weekday()
 ROUNDUP_NEAR = {3, 4, 5, 6, 0}  # Thursday to Monday: a roundup may post on Friday, Saturday or Sunday
 SWITCH = Date(2026, 12, 6)      # the first edition on this rotation; before it the deck took ORDER[day % 7]
 
-# Tracks Texas posts used outside the scheduled lanes, by posting date, so the posts next to them
-# stay clear. Before SWITCH the roundup took the deck Reel's track. Every one-off post with music
-# (an announcement, a story Reel posted outside the daily runs) picks from `--date <posting date>`
-# oneoff_may_use and logs its track here, by its UTC posting date, in both repos' copies.
+# Tracks Texas posts used outside the scheduled lanes, by UTC posting date, oldest first within a
+# day. Before SWITCH the roundup took the deck Reel's track. Every one-off post with music (an
+# announcement, a story Reel posted outside the daily runs) picks from `--date <posting date>`
+# oneoff_may_use and logs its track here, in both repos' copies. The newest one-off is a hard block
+# for the next film and one-off, since it may be the post right before them. Older one-offs within a
+# day are skipped for freshness while at least two tracks stay free.
 OTHER_USES = {
     "2026-12-05": ["wholesome",           # the deck Reel and the catch up roundup Reel, old rotation
                    "echoes_of_time_v2",   # the Bitcoin reserve announcement Reel
                    "deep_haze"],          # the Midland power plant Reel, about 23:54 UTC
-    "2026-12-06": ["sincerely"],          # the Abilene rent Reel, about 00:03 UTC
+    "2026-12-06": ["sincerely",           # the Abilene rent Reel, about 00:03 UTC
+                   "lightless_dawn",      # the TCEQ outage Reel, about 02:04 UTC
+                   "immersed"],           # the Gemini school lawsuit Reel, about 02:06 UTC
 }
+
+
+def oneoffs_through(day) -> list[tuple[Date, str]]:
+    """Every logged one-off posted on or before `day`, oldest first."""
+    day = as_date(day)
+    return [(as_date(d), t) for d in sorted(OTHER_USES) if as_date(d) <= day for t in OTHER_USES[d]]
+
+
+def nearby_oneoffs(day) -> list[str]:
+    """One-off tracks posted the day before, the same day or the day after, newest first."""
+    day = as_date(day)
+    near = [t for d in sorted(OTHER_USES) if abs((as_date(d) - day).days) <= 1 for t in OTHER_USES[d]]
+    return list(dict.fromkeys(reversed(near)))
 
 
 def as_date(value) -> Date:
@@ -88,9 +105,9 @@ def promised(day) -> dict[str, str]:
         out.setdefault(slot("deck", day + timedelta(days=off)), f"the deck Reel {name}")
     if day.weekday() in ROUNDUP_NEAR and week_friday(day) >= SWITCH:
         out.setdefault(slot("roundup", day), "the weekly roundup Reel")
-    for off in (-1, 0, 1):
-        for track in OTHER_USES.get((day + timedelta(days=off)).isoformat(), []):
-            out.setdefault(track, "another Texas post next to it")
+    logged = oneoffs_through(day)
+    if logged and logged[-1][0] >= day - timedelta(days=1):
+        out.setdefault(logged[-1][1], "the newest one-off Reel, which may post right before it")
     return out
 
 
@@ -118,6 +135,11 @@ def film_choices(day, library: list[str], films: dict[str, str]) -> tuple[list[s
     if past and past[-1][1] in library:
         blocked.setdefault(past[-1][1], "the film before it")
     allowed = [t for t in library if t not in blocked]
+    # Freshness, soft: skip other one-offs near this date, newest first, while more than two remain.
+    for track in nearby_oneoffs(day):
+        if track in allowed and len(allowed) > 2:
+            allowed.remove(track)
+            blocked[track] = "another Texas post near it (freshness)"
     # Freshness, soft: skip the film two days back too, unless that would leave fewer than two.
     if len(past) >= 2:
         older = past[-2][1]
@@ -130,6 +152,7 @@ def film_choices(day, library: list[str], films: dict[str, str]) -> tuple[list[s
         sched = last_scheduled_use(track, day)
         if sched:
             dates.append(sched)
+        dates += [d for d, t in oneoffs_through(day) if t == track]
         return max(dates) if dates else Date.min
 
     allowed.sort(key=lambda t: (last_used(t), library.index(t)))
@@ -142,8 +165,14 @@ def oneoff_choices(day, films: dict[str, str] | None = None) -> list[str]:
     films = films or {}
     taken = set(promised(day)) | {slot("roundup", day)}
     taken |= {t for d, t in films.items() if t and abs((as_date(d) - day).days) <= 1}
-    return [t for t in sorted(ORDER, key=lambda t: last_scheduled_use(t, day) or Date.min)
-            if t not in taken]
+    free = [t for t in ORDER if t not in taken]
+    near = nearby_oneoffs(day)
+
+    def freshness(t: str):
+        used = [d for d, x in oneoffs_through(day) if x == t] + [last_scheduled_use(t, day) or Date.min]
+        return (t in near, max(used))
+
+    return sorted(free, key=freshness)
 
 
 def films_from(dispatch: Path) -> dict[str, str]:
@@ -202,6 +231,13 @@ def self_test() -> int:
     one = oneoff_choices(Date(2026, 12, 5), films)
     ok("a one-off gets a track that no scheduled post near it owns",
        bool(one) and not set(one) & (set(promised(Date(2026, 12, 5))) | {slot("roundup", Date(2026, 12, 5))}))
+    busy = sorted(set(ORDER) | {"lightless_dawn", "sallie_gooden_1923"})
+    for d in sorted(OTHER_USES):
+        newest = OTHER_USES[d][-1]
+        free, _ = film_choices(d, busy, {})
+        ok(f"after the one-offs of {d} the film still has two tracks and skips the newest",
+           len(free) >= 2 and newest not in free)
+        ok(f"a one-off after those of {d} never repeats the newest", newest not in oneoff_choices(d))
     if fails:
         print(f"music_rotation: {len(fails)} failure(s)")
         return 1
