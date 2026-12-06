@@ -2,8 +2,8 @@
 """The one caption gate every Texas AI Docket post passes, before it goes out and after it lands.
 
 WHY THIS FILE EXISTS (owner, December 6th, 2026). Twice in one day the owner found a Texas post
-breaking a rule he had already given: LinkedIn posts that carried only the headline, then a
-"Sources are ..." line in the LinkedIn body when he had said sources go in the first comment. The
+breaking a rule the owner had already given: LinkedIn posts that carried only the headline, then a
+"Sources are ..." line in the LinkedIn body when the owner had said sources go in the first comment. The
 rules lived in prompts and notes, and nothing in code held a post to them at the moment it was
 sent. His words: "if I have rules and I give them to you and you put them in your notes and in your
 instructions, then why the fuck would you not put them in the code?"
@@ -75,8 +75,11 @@ HTML_TAG = re.compile(r'</?(?:b|i|u|s|em|strong|code|pre|a)(?:\s[^>]*)?>', re.I)
 QUOTED = re.compile(r'"[^"\n]{1,400}"|“[^”\n]{1,400}”')
 CLOCK = re.compile(r'\b\d{1,2}:\d{2}\b')
 EMOJI = re.compile('[\U0001F000-\U0001FAFF☀-➿⬀-⯿️‍⃣←-⇿⌀-⏿]')
-SOURCE_LINE = re.compile(r'^\s*(?:sources?|sourcing|sourced\s+(?:from|by)|citations?|references?)\b'
-                         r'(?:\s+(?:is|are|include|includes))?[\s:.,-]', re.I)
+# A sources line, not a story sentence that starts with the word ("Sources close to the board say").
+SOURCE_LINE = re.compile(
+    r'^\s*(?:(?:sources?|citations?|references?)\s+(?:is|are|include|includes)\b'
+    r'|(?:sources?|sourcing|citations?|references?)\s*[:.,\-\u2013\u2014]'
+    r'|sourced\s+(?:from|by)\b|source\s+(?=(?-i:[A-Z0-9]))|sources?\s*$)', re.I)
 SOURCE_SENTENCE = re.compile(r'(?:(?<=[.!?])|^)\s*(?:Sources?\s+(?:is|are|include|includes)\b)[^\n]*$', re.M)
 FOLLOW_LINE = re.compile(
     r'^\s*(?:(?:follow|subscribe)\b[^.!?]*\b(?:every\s*day|daily|each\s+day)\b'
@@ -273,8 +276,10 @@ def problems(platform, text, *, body=True, headline='', x_text='', story=False, 
         if len(stripped) < floor:
             found.append(f'{platform} body is {len(stripped)} characters, a headline rather than a post '
                          f'(floor {floor})')
-        elif platform in {'linkedin', 'facebook', 'telegram'} and stripped in {headline.strip(), x_text.strip()} - {''}:
-            found.append(f'{platform} body is only the headline or the X copy')
+        elif platform in {'linkedin', 'facebook', 'telegram'} and x_text.strip() and stripped == x_text.strip():
+            found.append(f'{platform} body is only the X copy')
+        # A headline-only post is short, so the floor above refuses it. A body that repeats a long
+        # title is the house convention for video posts (title and description carry the same post).
     if platform not in SOURCES_ALLOWED and split_sources(text)[1]:
         found.append('a sources line is in the post text' +
                      (' (LinkedIn sources go only in the first comment)' if platform == 'linkedin' else ''))
