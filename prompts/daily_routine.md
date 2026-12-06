@@ -127,6 +127,19 @@ there. `--pinterest-out` writes the same frames a second time with no audio trac
 with no music credit, plus `deck_reel_pinterest.mp4.music.json` recording its SHA-256. Pinterest
 gets only that copy. Every other platform gets `deck_reel.mp4` with the MacLeod track and its credit, as before.
 The helper refuses a Pinterest video without a matching `.music.json`, so never write one by hand.
+**Facebook gets its own copy too (owner, December 6th, 2026: "I got blasted with people claiming
+monetary claims on the music").** Facebook's Rights Manager matches the audio of widely used library
+tracks, credit or not, so others' claims landed on our MacLeod Reels. Every `deck_reel.py` build also
+writes `deck_reel_facebook.mp4` beside the Reel (its JSON line's `facebook`): the same frames and the
+music-free end card, with an original bed `scripts/facebook_music.py` made for this post with Lyria
+(the `GEMINI_API_KEY` the voice uses), in one of six lanes picked by the story's mood (pop dance by
+default, then melodic hip hop, warm house, cinematic electronic for serious stories, disco pop for
+light ones, trapsoul as a rare test). When no bed can be made the copy carries no music and says why
+in its sidecar; it never falls back to a library track. Facebook gets only that copy, as a Reel, and
+its caption credits no library track. The helper refuses a Facebook video without a matching
+`.music.json` and a Facebook caption that names Kevin MacLeod, so never write one by hand. Report the
+copy's `source` and `lane` per post. Every other platform keeps `deck_reel.mp4` with the MacLeod
+track and its credit.
 The body copy is not in the Reel: it stays in the carousel and in the caption. If the plates fail,
 `deck_reel.py` falls back on its own to the whole released slides with the same pacing and music;
 record which mode its JSON line reports. Probe the file and look at one frame from each slide and
@@ -537,7 +550,8 @@ helper schedules each into that platform's next free hot slot after the daily ed
 is fresh for each platform, from the spec's facts only, under every copy rule of this file: no
 link, URL or domain in the text, no em or en dash, semicolon or colon, never "pattern", never
 "it's not X, it's Y", zero or one real hashtag, and no follow line.
-- **Instagram and Facebook**, the Reel. Reels are where these accounts reach people. The caption's
+- **Instagram and Facebook**, the Reel (Facebook gets `roundup_reel_facebook.mp4`, the copy with its
+  own original bed, as for the deck, and no music credit in its caption). Reels are where these accounts reach people. The caption's
   first line names the week's single biggest move in plain words, then one short line per other
   move.
 - **YouTube**, the Reel as a Short. Title of about 60 characters a Texan would search, such as
@@ -681,8 +695,9 @@ or story-every-day line, no link in the post body. Every caption names the sourc
 **5. Route and schedule through the helper.** One upload per platform, each with the post's edition
 ID and segment 0, through `scripts/upload_post_rest.py` exactly as the daily edition's (dry run, then
 upload, durable claims, receipts, reconciliation):
-- video `reel.mp4` to LinkedIn, Facebook (Reel), Instagram (Reel), TikTok and YouTube (with
-  `youtube_title` and `youtube_description`, the MacLeod credit in the description);
+- video `reel.mp4` to LinkedIn, Instagram (Reel), TikTok and YouTube (with `youtube_title` and
+  `youtube_description`, the MacLeod credit in the description), and `reel_facebook.mp4`, the copy
+  `deck_reel.py` wrote beside it with its own original bed, to Facebook (Reel) with no music credit;
 - the hero art to X, Bluesky and Telegram;
 - a silent pin to Pinterest: the hero art, or `reel_pinterest.mp4` when the story is motion first,
   on the brand board, linked to the story's page on texasaidocket.com when one exists;
@@ -713,7 +728,9 @@ segments in order and verify each before continuing. Facebook's full-length feed
 VIDEO, not REELS, so a long film is not silently truncated. Never put the full long film into a
 single Story slot. The deck posts no Story frames (owner, November 30th, 2026): the nine-slide Story sets reached
 almost no one on either account and used up Facebook's 25 posts a day. Record the deck's Story
-placements as NOT_APPLICABLE. The deck Reel goes to the feed only.
+placements as NOT_APPLICABLE. The deck Reel goes to the feed only. Any Facebook Story video is cut
+from the Facebook copy with `python3 scripts/facebook_music.py segment --from <copy> --out-dir <dir>`,
+never from a file carrying the MacLeod track (owner, December 6th, 2026).
 
 For each Instagram Story set `media_type=STORIES`; for each Facebook Story set
 `facebook_media_type=STORIES` and the verified `facebook_page_id`. Each request contains one
