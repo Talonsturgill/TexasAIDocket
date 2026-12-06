@@ -338,7 +338,8 @@ def questions_hub(items: list, today: str) -> tuple:
 <ul class="deck">{cards}</ul>
 </article>
 """
-    return figures, page(title=f"Questions · {SITE_NAME}", depth=1, active="record/",
+    return figures, page(title=f"Questions about AI in Texas, answered from the record · {SITE_NAME}",
+                         depth=1, active="record/",
                 desc="Every question this record can answer about AI decisions in Texas, "
                      "answered from the record itself.",
                 body=body, today=today, canonical="questions/",
@@ -491,6 +492,12 @@ def source_pages(items: list, today: str) -> list:
             desc=f"The {len(docs)} document(s) from {h} that the Texas AI Docket has checked a "
                  f"claim against, and the {len(ent)} decision(s) that rest on them.",
             body=body, today=today, canonical=f"sources/{slug}/",
+            # ONE PAGE PER PUBLISHER IS A READER'S PATH AND NOT A SEARCH RESULT. Each lists a
+            # few documents and the decisions that rest on them, which the decision pages
+            # already carry in full, and two hundred and fifty of them told search the site is
+            # mostly short lists. `follow` keeps every link on them counted, and the hub at
+            # /sources/ stays in the index.
+            noindex=True,
             extra_ld=[
                 schema.collection_node(
                     SCHEMA_CTX, name=h, path=f"sources/{slug}/",

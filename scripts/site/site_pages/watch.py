@@ -34,7 +34,8 @@ def grid_page(today: str) -> str:
         raise SystemExit(
             "site_build: the grid watch page carries numerals that trace to no computation: "
             + ", ".join(stray[:12]))
-    return page(title=f"Texas Grid Watch · {SITE_NAME}", depth=1, active="grid/",
+    return page(title=f"Texas Grid Watch, data center load on the ERCOT grid measured daily · {SITE_NAME}",
+                depth=1, active="grid/",
                 desc="A daily numeric record of how the ERCOT grid is absorbing large "
                      "constant load. Measured, computed, never estimated.",
                 body=body, today=today, canonical="grid/", extra_css="facility.css",

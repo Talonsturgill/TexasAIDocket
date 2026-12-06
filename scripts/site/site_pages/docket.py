@@ -100,7 +100,8 @@ def docket_index(items: list, today: str) -> tuple:
 {docket_calendar_section(items, today, 1, a, rows)}
 
 """
-    return page(title=f"The record · {SITE_NAME}", depth=1, active="record/",
+    return page(title=f"Texas AI decisions, every vote, permit and law on the record · {SITE_NAME}",
+                depth=1, active="record/",
                 extra_css="record.css",
                 desc="Every AI decision on the Texas record, ordered by how soon you can act.",
                 body=body, today=today, canonical="record/",
@@ -578,7 +579,7 @@ def topic_page(topic: str, items: list, today: str) -> str:
 <a href="../">All beats</a></p>
 """
     return page(
-        title=f"{topic_label(topic)} · {SITE_NAME}", depth=2, active="record/",
+        title=f"{topic_search_title(topic)} · {SITE_NAME}", depth=2, active="record/",
         # THE DESCRIPTION SAYS WHAT THE BEAT IS, not what the URL is. It read "Texas AI
         # decisions filed under data centers", which is the slug with spaces in it and tells a
         # reader in a result list nothing they did not already know from the title. The blurb
@@ -635,6 +636,26 @@ TOPIC_BLURBS = {
         "Cameras and plate readers in the hands of Texas agencies. The predictive tools "
         "beside them and the oversight attached to each.",
 }
+
+
+# THE TITLE A BEAT SENDS TO SEARCH. The heading on the page stays the beat's short name, which
+# reads well beside the other beats. A result list shows the title alone, and "State policy"
+# there says nothing about Texas or AI, so each beat's title carries the words a person looking
+# for it would type. A beat with no entry here falls back to its label.
+TOPIC_SEARCH_TITLES = {
+    "data-centers": "Texas data center decisions, zoning, tax breaks and moratoriums",
+    "power-and-the-grid": "Data centers and the Texas grid, every ERCOT load decision",
+    "state-policy": "Texas AI law and policy, bills and agency rules tracked",
+    "land-water-and-permitting": "Texas data center water, land and permit decisions",
+    "surveillance-and-policing": "AI surveillance and policing in Texas, city by city",
+    "health-and-education": "AI in Texas schools and health care, every decision",
+    "defense-and-federal": "Federal and defense AI in Texas, contracts and decisions",
+    "research-and-science": "AI research in Texas universities and labs, decisions tracked",
+}
+
+
+def topic_search_title(topic: str) -> str:
+    return TOPIC_SEARCH_TITLES.get(topic) or f"{topic_label(topic)} in Texas AI"
 
 
 def topic_blurb(topic: str) -> str:
@@ -724,7 +745,8 @@ a way in.</p>
 <a href="../place/">Browse by place</a></p>
 """
     html = page(
-        title=f"The beats · {SITE_NAME}", depth=1, active="record/",
+        title=f"Texas AI news by topic, data centers, the grid and state policy · {SITE_NAME}",
+        depth=1, active="record/",
         desc=("The beats the Texas AI Docket tracks, from data centers and the ERCOT grid to "
               "land, water and permitting. Every AI decision in Texas, filed and sourced."),
         body=body, today=today, canonical="topic/",
@@ -901,6 +923,27 @@ def item_timeline(it: dict, today: str) -> str:
             + "".join(rows) + "</ol></section>")
 
 
+def search_title(full: str, limit: int = 75) -> str:
+    """The item's headline cut to what a search result shows.
+
+    THE HEADLINE IS A SENTENCE AND THE RESULT SHOWS ABOUT SIXTY CHARACTERS OF IT. Item titles
+    ran to a median of one hundred and thirty eight, so the part a searcher saw was cut mid
+    clause and Google rewrote most of them itself. The page keeps the whole sentence as its
+    heading. The title keeps the first clause, which names who decided what, and drops the
+    clauses after it, which carry status and detail the page states anyway. Text is only ever
+    removed, so no figure appears here that the headline does not hold.
+    """
+    if len(full) <= limit:
+        return full
+    kept = ""
+    for clause in full.replace(", and ", ", ").split(", "):
+        nxt = f"{kept}, {clause}" if kept else clause
+        if len(nxt) > limit:
+            break
+        kept = nxt
+    return kept if len(kept) >= 25 else full
+
+
 def item_page(it: dict, today: str) -> str:
     timeline = item_timeline(it, today)
     # HOW THIS DECISION MOVED. One dated line per check, oldest first, including the checks
@@ -1030,7 +1073,8 @@ def item_page(it: dict, today: str) -> str:
 <p class="meta" data-prose="data"><span class="num">Last checked {e(it["last_verified"])}</span></p>
 </article>
 """
-    return page(title=f'{it["title"]} · {SITE_NAME}', depth=2, active="record/",
+    return page(title=f'{search_title(it["title"])} · {SITE_NAME}', depth=2,
+                active="record/",
                 desc=_clip_desc(it["summary"]), body=body, today=today,
                 canonical=f'item/{it["id"]}/',
                 # ITS OWN CARD, carrying its own headline. A shared decision link now shows
@@ -1106,9 +1150,22 @@ def place_page(place: dict, items: list, today: str) -> str:
 <p class="prose"><a href="../../record/">The whole record</a> ·
 <a href="../">Every place</a></p>
 """
+    # THE TITLE IS THE SEARCH PEOPLE RUN. Nobody types "Anderson County" and hopes for a civic
+    # record. They type the county with the words data center or AI, so the title says both, and
+    # the state, because two hundred of these names exist in other states too.
+    where = head if place["kind"] == "metro" else f"{head}, Texas"
     return page(
-        title=f"{head} · {SITE_NAME}", depth=2, active="record/",
-        desc=f"What the record of Texas AI decisions says about {head}.",
+        title=f"{where} AI and data center decisions · {SITE_NAME}", depth=2,
+        active="record/",
+        desc=(f"Every artificial intelligence and data center decision on the record for "
+              f"{where}, from council votes and school AI policies to state filings, each "
+              f"checked against its source." if mine else
+              f"What the record of Texas AI and data center decisions says about {where}. "
+              f"Nothing has been found here yet."),
+        # A PLACE WITH NOTHING ON THE RECORD STAYS A PAGE AND LEAVES THE INDEX. It still
+        # answers a reader who follows the map here, and it stops telling search that the site
+        # is a hundred empty counties. It returns to the index the day an item names it.
+        noindex=not mine,
         body=body, today=today, canonical=f"place/{place['id']}/",
         # A PLACE PAGE IS A COLLECTION AND IT SAID SO NOWHERE. These 73 pages carried the
         # boilerplate site node and nothing else, so the most locally searched question this
@@ -1182,7 +1239,8 @@ in yet.</p></div>
 <a href="../topic/">Browse by beat</a></p>
 """
     html = page(
-        title=f"By place · {SITE_NAME}", depth=1, active="record/",
+        title=f"Texas AI and data center decisions by county and city · {SITE_NAME}",
+        depth=1, active="record/",
         desc=("Texas AI decisions by county and metro area. Every county this record touches "
               "keeps its own page of who decided, by when, and whether the public still has "
               "a way in."),

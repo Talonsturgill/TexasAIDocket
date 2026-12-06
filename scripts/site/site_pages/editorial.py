@@ -840,7 +840,8 @@ def articles_page(runs: list, today: str) -> str:
 {f'<div class="deckgrid">{cards}</div>' if runs else
  '<p class="gap">No article has shipped yet. The first one appears here the day it does.</p>'}
 """
-    return page(title=f"Articles · {SITE_NAME}", depth=1, active="articles/",
+    return page(title=f"Texas AI news, verified stories from the public record · {SITE_NAME}",
+                depth=1, active="articles/",
                 desc="Every article Texas AI Docket has published. One verified Texas and AI "
                      "story at a time.",
                 body=body, today=today, canonical="articles/")

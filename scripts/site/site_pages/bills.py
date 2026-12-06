@@ -578,11 +578,17 @@ def bills_index_page(doc: dict, today: str) -> tuple[str, set]:
                      f'{e(TIER_SHORT.get(key, label))} <span>{count}</span></button>')
     total = nums.n(len(bills))
     opens = ""
+    year = ""
     mod, _rec = _odds()
     if mod is not None:
         tag = (doc.get("session") or {}).get("tag") or "90R"
         try:
-            opens = nums.date(mod.session_start(tag).isoformat())
+            start = mod.session_start(tag)
+            opens = nums.date(start.isoformat())
+            # THE YEAR PEOPLE SEARCH WITH. A reader looking for these bills types the year the
+            # session meets, "Texas AI bills 2027", and never the Legislature's ordinal. It is
+            # read off the same start date the tile prints, so the two can't disagree.
+            year = nums.text(str(start.year))
         except Exception:  # noqa: BLE001  a missing date drops a tile, never the page
             opens = ""
     tiles = [("Bills", total), ("House", nums.n(house)), ("Senate", nums.n(senate))]
@@ -619,7 +625,8 @@ def bills_index_page(doc: dict, today: str) -> tuple[str, set]:
 </section>
 {_bills_filter()}
 """
-    html = page(title=f"Texas AI bills, {leg} · {SITE_NAME}",
+    html = page(title=(f"Texas AI bills {year}, all {total} filed for the {leg} · {SITE_NAME}"
+                       if year else f"Texas AI bills, all {total} filed for the {leg} · {SITE_NAME}"),
                 desc=f"Every AI bill filed for the {leg}, with each bill's status, authors, history and next hearing.",
                 body=body, depth=1, active=None, today=today, canonical="bills/", extra_css="bills.css",
                 extra_ld=[schema.breadcrumbs(SCHEMA_CTX, [(SITE_NAME, ""), ("Texas AI bills", "bills/")]),

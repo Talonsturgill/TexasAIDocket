@@ -49,6 +49,7 @@ H1 = re.compile(r"<h1[^>]*>(.*?)</h1>", re.S)
 HEADER = re.compile(r"<header\b[^>]*>(.*?)</header>", re.S)
 LOC = re.compile(r"<loc>(.*?)</loc>")
 LASTMOD = re.compile(r"<lastmod>(.*?)</lastmod>")
+NOINDEX = '<meta name="robots" content="noindex'
 VERIFY = re.compile(r'<meta name="(google-site-verification|msvalidate\.01)" content="(.*?)">')
 
 # A description short enough to be useless and long enough to be truncated. Google renders
@@ -94,12 +95,19 @@ def findings(site: Path) -> list[str]:
                        "which is a build date rather than a revision date")
         # Sitemap paths are URL paths, never host filesystem paths. Keeping them POSIX-shaped
         # also makes planted article fixtures exercise the intended checks on Windows.
-        built = {"" if p.parent == site else p.parent.relative_to(site).as_posix() + "/"
-                 for p in pages}
+        # A page that tells search not to index it is left out of the map on purpose, and one
+        # that is listed anyway is a sitemap arguing with its own page.
+        def _rel(p):
+            return "" if p.parent == site else p.parent.relative_to(site).as_posix() + "/"
+        hidden = {_rel(p) for p in pages
+                  if NOINDEX in p.read_text(encoding="utf-8", errors="ignore")[:6000]}
+        built = {_rel(p) for p in pages} - hidden
         listed = {u.split("/", 3)[3] if u.count("/") > 2 else "" for u in locs}
         for missing in sorted(built - listed):
             bad.append(f"sitemap.xml: does not list /{missing}")
-        for ghost in sorted(listed - built):
+        for shy in sorted(listed & hidden):
+            bad.append(f"sitemap.xml: lists /{shy}, which asks not to be indexed")
+        for ghost in sorted(listed - built - hidden):
             bad.append(f"sitemap.xml: lists /{ghost}, which was not built")
 
     # ---------------------------------------------------------------- robots
@@ -322,6 +330,12 @@ def self_test() -> int:
               run(mods=["", ""])), "")
     check("a sitemap that misses a built page",
           any("does not list" in f for f in run(listed=[""])), str(run(listed=[""])))
+    shy = pg(title="Shy", head='<meta name="robots" content="noindex,follow">')
+    got = run({"": good_home, "a/": pg(title="A"), "s/": shy}, listed=["", "a/", "about/"])
+    check("a noindex page may stay out of the sitemap", got == [], str(got))
+    got = run({"": good_home, "a/": pg(title="A"), "s/": shy})
+    check("a noindex page listed in the sitemap",
+          any("asks not to be indexed" in f for f in got), str(got))
     got = run({"": pg(), "a/": pg(desc="August 7th came and went.")})
     check("a description too short to sell the page",
           any("description is 25 characters" in f for f in got), str(got))
