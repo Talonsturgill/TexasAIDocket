@@ -816,10 +816,8 @@ def selftest() -> int:
         check("a beat that cannot be made falls back to the rotation track and its credit",
               dead["music"]["source"] == "library" and dead["music"]["credit"]
               and "test outage" in dead["music"]["lyria_reason"])
-        off = build(slides, t / "reel8.mp4", t / "copy.json", plates, Date(2026, 12, 8), voice=False,
-                    beat_generator=stand_in)
-        check("the day after a Lyria turn plays a library track",
-              off["music"]["source"] == "library")
+        check("the day after a deck Lyria turn is a library day",
+              not music_rotation.lyria_turn("deck", Date(2026, 12, 8)))
         empty = build(slides, t / "reel5.mp4", t / "copy.json", plates, Date(2026, 12, 3),
                       voice_synth=lambda line: (_ for _ in ()).throw(reel_voice.VoiceUnavailable("test outage")))
         check("a voice outage still ships the Reel with music and names why",

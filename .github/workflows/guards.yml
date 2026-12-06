@@ -1935,7 +1935,9 @@ jobs:
 
 
       - name: The deck Reel is set from clean art, readable, and scored
-        timeout-minutes: 12
+        # 16, not 12: on main this step already ran 7.5 to 10.9 minutes (Dec 6), and the Lyria
+        # self-tests add two more renders.
+        timeout-minutes: 16
         run: |
           # Owner, December 2nd, 2026: the deck Reel flashed each slide by in about three seconds
           # with no music anyone could hear. The Reel now sets each kicker and headline in large
