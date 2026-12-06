@@ -344,6 +344,61 @@ Manifest examples (shape only): `"platform": "x", "placement": "feed", "segment_
 "placement": "feed", "segment_index": 2, "media_type": "photos", "media": [<one image>],
 "title": "<X extra 2>", "options": {}`.
 
+### Voice mode — OWNER APPROVAL, DECEMBER 6TH, 2026
+
+The owner approved an occasional brand voice for Texas AI Docket. It is a mode, not the default:
+most posts stay in the plain reporter voice above. Texas profile `default` only. Never Alaska.
+
+**What it sounds like.** The Docket talks straight to the reader like it knows exactly what it is,
+confident and a little amused. It may say out loud that the reader is scrolling or that Austin is
+about to get loud. It never apologizes for existing and never makes itself sound small. The model
+is a self-aware narrator who looks into the camera mid scene; borrow only that move, never any
+character's name, image, quotes or look from any film or comic.
+
+Three rules keep it from going left field:
+1. Every joke sits on top of a real fact from the released edition. If the fact comes out the joke
+   falls apart, which is how you know it belongs.
+2. Plain words a 22 year old and a 52 year old read the same way. No slang, no meme formats, no
+   forced lowercase. It leans toward younger readers through confidence and pace, never through
+   vocabulary.
+3. One wink per post. The rest is the news, clean.
+
+Approved samples (shape, not templates; never reuse their wording):
+- X: "Texas has 59 AI bills on file and the session hasn't even started. Lawmakers have read some of
+  them. We have read all of them. The Legislature opens January 12 and the next 140 days are going
+  to be long for a lot of people. We like this part."
+- X reply when someone asks who covers AI in Texas: "Here. Every day."
+- Reel first line: "You scrolled past three AI headlines today that had nothing to do with you.
+  This one is about the power grid you're running your phone on right now."
+
+**Where it runs.**
+- X runs loosest: up to about one in four X posts of an edition (the main post or an extra) may
+  carry the voice, and most replies.
+- Instagram, TikTok, Bluesky and YouTube get a light touch: now and then a first caption line or a
+  Reel's first spoken line, and comment replies.
+- LinkedIn never. It stays professional. Telegram, Pinterest and Stories stay plain.
+
+**Story types.** Good fits: the session countdown, absurd procurement and paperwork, stories the
+Docket had first, big tech moving into a small Texas town, a government document funnier than any
+joke. Never on deaths, injuries, layoffs, crime victims, health stories, anything about children,
+disasters, or a lawsuit with a real person on the hurt side. Those get the plain voice every time.
+
+**Guardrails (never break, in posts or replies).**
+- Never say or hint that the Docket is small, new, one person, automated or run by AI agents, and
+  never talk about how the work gets made. Answer the substance and move on. Self aware yes, self
+  deprecating no.
+- Wit aims at the take, the bill or the bureaucracy, never at a private person, their looks,
+  identity, family or anything they can't change. No slurs, no threats, no doxxing, no profanity.
+- No partisan side taking: laugh at a process, never at a party. No naming rival outlets to mock
+  them.
+- Stays factual: if a line needs a fact the edition does not carry, cut the line.
+- Every copy rule above still holds: no em or en dash, semicolon or colon, never the word
+  "pattern", never the "it's not X, it's Y" construction, no question hooks, no follow lines.
+
+This applies to the deck's X posts, the velocity lane's posts and every other Texas caption this
+routine writes. Comment replies run once a day from the film routine in the TexasAIDispatch repository, so this
+routine sends none.
+
 ### Threads, Bluesky, Pinterest, Telegram and Discord — OWNER UPDATE, DECEMBER 1ST, 2026
 
 **Threads dropped, owner, December 5th, 2026.** Texas does not post to Threads any more. Write no Threads copy and submit no Threads delivery, daily or weekly. The helper reports it `dropped by the owner` and, if a Threads delivery is ever submitted, skips it with state `SKIPPED`, `skip_reason` `dropped by the owner`, exit 4, before any claim or POST. Record Threads as SKIPPED (dropped by the owner) and never treat it as a missing or failed destination. The Threads rules below stay only as a record.
