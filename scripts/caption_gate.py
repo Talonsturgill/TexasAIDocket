@@ -552,6 +552,19 @@ def rest_comment(platform, post_id, message):
     return _post('/uploadposts/comments/create', body)
 
 
+LITTLE_HASHTAG = re.compile(r'\{hashtag\|\\?#\|([^}]+)\}')
+LITTLE_ESCAPE = re.compile(r'\\([\\|{}@\[\]()<>#*_~])')
+
+
+def plain_little_text(text):
+    """LinkedIn returns commentary in its "little text" markup: write it back the way we post it."""
+    text = LITTLE_HASHTAG.sub(lambda m: '#' + m.group(1), text)
+    keep = []
+    for piece in re.split(r'(@\[[^\]\n]+\]\(urn:li:[a-z]+:\d+\))', text):
+        keep.append(piece if MENTION.fullmatch(piece) else LITTLE_ESCAPE.sub(r'\1', piece))
+    return ''.join(keep)
+
+
 def rest_live(platform, post_id):
     """The text a post carries now, read from the platform through Upload-Post, when it can be."""
     rest = _rest()
@@ -569,7 +582,8 @@ def rest_live(platform, post_id):
     for item in (response.get('media') or response.get('data') or []) if isinstance(response, dict) else []:
         ids = {str(item.get(k)) for k in ('id', 'post_id', 'platform_post_id', 'urn')}
         if str(post_id) in ids:
-            return item.get('caption') or item.get('text') or item.get('commentary') or item.get('message')
+            text = item.get('caption') or item.get('text') or item.get('commentary') or item.get('message')
+            return plain_little_text(text) if platform == 'linkedin' and isinstance(text, str) else text
     return None
 
 
@@ -661,6 +675,11 @@ def self_test():
     expect('audit edits the LinkedIn post', calls and calls[0]['commentary'] and 'Sources are' not in calls[0]['commentary'])
     expect('audit never judges the personal profile', all(e['post_id'] != 'me' for e in report))
     expect('audit reports what it cannot edit', any(e['platform'] == 'instagram' and 'cannot edit' in e['action'] for e in report))
+
+    little = ('Line \\(incompetech.com\\) here @[NVIDIA](urn:li:organization:3608)\n\n'
+              '{hashtag|\\#|Houston} {hashtag|\\#|DSXPOD}')
+    expect('LinkedIn little text reads back as posted',
+           plain_little_text(little) == 'Line (incompetech.com) here @[NVIDIA](urn:li:organization:3608)\n\n#Houston #DSXPOD')
 
     for name in failures:
         print('FAIL', name)
