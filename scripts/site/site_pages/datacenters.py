@@ -327,9 +327,9 @@ def datacenters_page(today: str) -> str:
     _fac = sorted(((d.get("name") or "", f'facility/{d["slug"]}/') for d in doss
                    if d.get("slug") and d.get("name")), key=lambda x: x[0].casefold())
     return page(
-        # The count is `len()` of the list the structured data carries, so the title and the
-        # CollectionPage can't name different numbers.
-        title=f"Data centers in Texas, all {len(_fac)} certified sites and who owns them · {SITE_NAME}",
+        # The count in the title is the certification records, the same figure the first tile
+        # shows. The dossier list is a researched subset, so calling it "all" overclaimed.
+        title=f"Data centers in Texas, {entities.n0(len(data['facilities']))} state certifications and who owns them · {SITE_NAME}",
         desc="Every data center in Texas the state has certified, the companies that own and "
              "run them, and what was filed to build them. Counted from the state's own "
              "registers.",
