@@ -19,6 +19,7 @@ import sys
 from datetime import datetime, timezone
 from upload_post_state import GitState
 import post_windows
+import caption_gate
 from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
 
 BASE = 'https://api.upload-post.com/api'
@@ -35,6 +36,7 @@ ROUTES = {
     'media': ('/uploadposts/media', {'user', 'platform', 'page_urn', 'limit', 'cursor'}),
     'pinterest-boards': ('/uploadposts/pinterest/boards', {'profile'}),
     'schedule': ('/uploadposts/schedule', {'profile_username', 'from', 'to', 'limit', 'offset'}),
+    'comments': ('/uploadposts/comments', {'platform', 'user', 'post_id', 'post_url', 'limit', 'after'}),
 }
 BRANDS = {
     'Talonsturgill/TexasAIDispatch': ('default', '78748279', 'video'),
@@ -104,6 +106,55 @@ def follow_line_free(value):
     if len(kept) == len(lines):
         return value
     return re.sub(r'\n{3,}', '\n\n', '\n'.join(line.rstrip() for line in kept)).strip()
+
+# SOURCES GO IN THE FIRST COMMENT (owner, December 6th, 2026). On reading a LinkedIn post that
+# ended "Sources are the Bryan ISD board agenda...": "I previously told you to put the sources in
+# as the first comment on the post. You're like adding this weird line that's definitely gonna draw
+# down our engagement." So a trailing sources line never reaches a LinkedIn or Facebook post body.
+# Whatever a prompt or a stale run supplies, the last step before the network moves any such line
+# out of the copy and into the head of the first comment, where the site link follows it.
+SOURCE_LINE = re.compile(
+    r'^\s*(?:sources?\s+(?:are|is|include|includes)\b|sources?\s*[.,]|source\s+(?=(?-i:[A-Z0-9]))'
+    r'|(?:sources|source)\s*$)', re.IGNORECASE)
+SOURCE_SENTENCE = re.compile(r'(?:(?<=[.!?])\s+)(Sources?\s+(?:are|is|include|includes)\b[^\n]*)$')
+SOURCE_COMMENT_PLATFORMS = {'linkedin', 'facebook'}
+
+
+def split_sources(value):
+    """(copy without any sources line, [the sources lines]). Story sentences stay where they are."""
+    if not isinstance(value, str):
+        return value, []
+    kept, found = [], []
+    for line in value.split('\n'):
+        if SOURCE_LINE.match(line) and len(line.strip()) <= 300:
+            found.append(line.strip())
+            continue
+        tail = SOURCE_SENTENCE.search(line)
+        if tail:
+            found.append(tail.group(1).strip())
+            line = line[:tail.start()].rstrip()
+        kept.append(line)
+    if not found:
+        return value, []
+    copy = re.sub(r'\n{3,}', '\n\n', '\n'.join(l.rstrip() for l in kept)).strip()
+    return copy, found
+
+
+def sources_to_comment(title, options):
+    """Move sources lines out of every copy field into the head of the first comment."""
+    found = []
+    title, moved = split_sources(title)
+    found += moved
+    for key in list(options):
+        if key in {'title', 'description', 'caption'} or key.endswith(('_title', '_description', '_caption')):
+            options[key], moved = split_sources(options[key])
+            found += [line for line in moved if line not in found]
+    if found:
+        head = '\n'.join(dict.fromkeys(found))
+        comment = options.get('first_comment')
+        options['first_comment'] = head if not (isinstance(comment, str) and comment.strip()) else head + '\n\n' + comment
+    return title, options
+
 
 def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=False)
@@ -862,6 +913,9 @@ def build(manifest):
         options['first_comment'] = plain_mentions(options['first_comment'])
         if user == 'default':
             options['first_comment'] = follow_line_free(options['first_comment'])
+    if user == 'default' and placement == 'feed' and platform in SOURCE_COMMENT_PLATFORMS:
+        title, options = sources_to_comment(title, options)
+        require(title.strip(), 'title/caption must contain text besides a sources line')
     page = story_page(manifest) if user == 'default' else None
     if page and placement == 'feed' and not x_extra:
         if platform in LINK_COMMENT_PLATFORMS:
@@ -947,6 +1001,15 @@ def build(manifest):
         require(bool(options.get('youtube_description')), 'YouTube needs separate description')
     elif 'privacyStatus' in options:
         raise ValueError('YouTube privacy on another platform')
+    if user == 'default':
+        # One caption gate holds every Texas post to the owner's caption rules (December 6th, 2026).
+        # It repairs what it can without changing what the post says and refuses the rest.
+        gated = {'title': title, **options}
+        comment_ok = placement == 'feed' and not x_extra and str(options.get('disable_comment', '')).lower() not in {'true', '1'}
+        for line in caption_gate.gate_fields(platform, kind, placement, gated, user=user,
+                                             allowed_comment=comment_ok, x_text=manifest.get('x_text', '')):
+            print('caption gate fixed ' + platform + ' ' + line, file=sys.stderr)
+        title, options = gated.pop('title'), gated
     fields = {'user': user, 'platform[]': platform, 'title': title, **options}
     if kind != 'document':
         fields['async_upload'] = True
@@ -954,12 +1017,15 @@ def build(manifest):
     return ENDPOINTS[kind][0], fields, media, identity
 
 
-def transport(path, fields=None, media=(), media_field=None):
+def transport(path, fields=None, media=(), media_field=None, json_body=None):
     """One curl invocation. Never follow redirects, read curlrc, or retry writes."""
+    posting = fields is not None or json_body is not None
     args = ['curl', '--disable', '--silent', '--show-error', '--retry', '0',
             '--connect-timeout', '30', '--max-time', '180', '--proto', '=https',
-            '--request', 'POST' if fields is not None else 'GET',
+            '--request', 'POST' if posting else 'GET',
             '--header', 'Accept: application/json', '--write-out', '\n%{http_code}']
+    if json_body is not None:  # the caption read-back's edit and sources comment (December 6th, 2026)
+        args += ['--header', 'Content-Type: application/json', '--data-binary', json.dumps(json_body)]
     if fields is not None:
         for key, value in fields.items():
             value = str(value).lower() if isinstance(value, bool) else str(value)
@@ -1015,6 +1081,8 @@ def read(route, query, send=transport):
         require(query.get('profile') == NEW_PLATFORM_USER, 'Pinterest boards are read for the Texas profile only')
     if route == 'schedule':
         require(query.get('profile_username') == post_windows.PROFILE, 'scheduled posts are read for the Texas profile only')
+    if route == 'comments':
+        require(query.get('user') == 'default', 'comments are read for the Texas profile only')
     if route == 'tiktok-settings':
         require(bool(query.get('profile')), 'TikTok profile required')
     if route == 'media':

@@ -9,7 +9,9 @@ the email gates posting, including older phase documents. Preserve all existing 
 quality, merge, archive and Gmail draft checks. Never send email. No credentials or permissions
 are created by this update; missing authorized secure REST access is a reported social blocker.
 Only the three daily media-upload endpoints are writable. Do not use comment, DM, account
-management, feedback, edit or deletion endpoints. Other routines and unrelated external
+management, feedback, edit or deletion endpoints, except the caption read-back's edit of an
+already published Texas post and the one sources comment it adds (`scripts/caption_gate.py audit --fix`,
+owner, December 6th, 2026). Other routines and unrelated external
 communications retain their existing restrictions.
 
 

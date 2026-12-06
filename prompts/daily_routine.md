@@ -780,7 +780,15 @@ description. Write them in `out/velocity/<day>/<n>/copy_platforms.json` as `{"pl
 run `python3 scripts/velocity/velocity.py check-copy` on it; it must exit 0 before anything uploads.
 The owner's rules, enforced there and here: no em dashes, colons or semicolons, about 10% fewer
 commas than you would use, never the word "pattern", never "it's not X, it's Y", no follow-for-more
-or story-every-day line, no link in the post body. Every caption names the source it rests on.
+or story-every-day line, no link in the post body. No sources line in any post body (owner,
+December 6th, 2026, on a LinkedIn post that ended "Sources are...": "I previously told you to put the
+sources in as the first comment on the post... that's definitely gonna draw down our engagement").
+The sources go in the first comment: put one plain line, "Sources are ...", as `first_comment` in the
+LinkedIn, Facebook and YouTube manifests' options, and the helper adds the site link under it. YouTube
+may also list them at the end of its description. Every other platform carries no sources line;
+attribute inside a sentence only where the claim needs it ("the district's posted agenda lists...").
+`check-copy` refuses a sources line on every platform but YouTube, and the helper moves any that
+slips through on LinkedIn or Facebook into the first comment.
 
 **5. Route and schedule through the helper.** One upload per platform, each with the post's edition
 ID and segment 0, through `scripts/upload_post_rest.py` exactly as the daily edition's (dry run, then
@@ -891,6 +899,40 @@ one platform/placement per upload so a partial failure cannot republish successe
 report the exact failed request and use only a separately supported request-bound recovery; this
 helper deliberately has no force/retry flag. Do not create a new identity to evade this guard. Do not delete a live post
 or rewrite previously shipped artifacts to recover.
+
+### Caption gate and read-back — OWNER UPDATE, DECEMBER 6TH, 2026
+
+The owner, December 6th, 2026, after twice finding a Texas post that broke a rule he had already
+given: "if I have rules and I give them to you and you put them in your notes and in your
+instructions, then why the fuck would you not put them in the code?" and "We do things 100%." So
+every caption rule lives in `scripts/caption_gate.py`, the one copy this repository and
+TexasAIDispatch share byte for byte, and two steps of this run hold every Texas post to it.
+
+**Before sending.** `scripts/upload_post_rest.py` runs the gate on the exact fields of every Texas
+post it builds: the deck, the deck Reel, the weekly roundup, the velocity posts and every X post.
+The gate repairs what it can without changing what the post says (a sources line moves to the
+first comment, a link or emoji leaves the text, a dash, colon or semicolon becomes a full stop, a
+short LinkedIn opening joins the paragraph after it) and prints each repair. Anything else, such as
+a LinkedIn post that is only the headline, a body under its floor or a line about how the
+publication is made, makes the helper exit 2 with `BLOCKED: caption gate refused ...` and send
+nothing. Rewrite that copy so it keeps every rule and send it again; never route around the gate.
+A one-off post outside this helper is checked first with
+`python3 scripts/caption_gate.py args <upload-arguments.json> --write`.
+
+**After sending.** At wake, right after "Scheduled posts from earlier runs", and again as the last
+social step of the run, read every Texas post back:
+`python3 scripts/caption_gate.py audit --hours 30 --fix --log out/<date>/caption_audit.jsonl`.
+It reads Upload-Post history, judges the text that actually went out (the brand page only, never
+the owner's own LinkedIn profile), and edits each LinkedIn, Facebook, YouTube or Telegram post that
+breaks a rule through `POST /api/uploadposts/posts/edit`. That edit, of a Texas post this routine
+already published, to bring its text in line with these rules, is the one edit endpoint this
+routine may call. Instagram, TikTok, Bluesky, Pinterest and free-plan X can't be edited, so the
+gate before sending is what holds them; the audit logs any it finds. When the audit takes a
+sources line out of a LinkedIn or Facebook post it puts the sources in a comment on that post
+(`POST /api/uploadposts/comments/create`), once, after reading the comments to be sure they are not
+there already. List
+every fix and every post it could not fix in the Gmail draft and the final report under "Caption
+read-back".
 
 ### Completion and evidence
 
