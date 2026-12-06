@@ -252,6 +252,11 @@ def x_contract(platform, placement, kind, media, title, options, segment=0):
 # hashtag, no em or en dash, semicolon or colon, never "pattern", never "it's not X, it's Y".
 NEW_PLATFORMS = ('threads', 'bluesky', 'pinterest', 'telegram', 'discord')
 NEW_PLATFORM_USER = 'default'
+# Dropped by the owner on December 5th, 2026: Texas no longer posts to Threads at all (Threads asked
+# for repeated picture checks and a selfie to reconnect, and the owner said not to post there).
+# A dropped platform is skipped like an unconnected one, before any read, claim or POST, even if
+# the account shows connected again later. Only the owner can bring it back.
+DROPPED_PLATFORMS = {'threads': 'dropped by the owner'}
 BRAND_SITE = 'https://texasaidocket.com/'
 NEW_LABEL = {'threads': 'Threads', 'bluesky': 'Bluesky', 'pinterest': 'Pinterest',
              'telegram': 'Telegram', 'discord': 'Discord'}
@@ -539,6 +544,8 @@ def gate_new_platform(manifest, send):
     require(manifest.get('repository') in BRANDS, 'repository is not an authorized daily routine')
     user = BRANDS[manifest['repository']][0]
     require(manifest.get('user') == user == NEW_PLATFORM_USER, 'new platforms are for the Texas profile only')
+    if platform in DROPPED_PLATFORMS:
+        return manifest, DROPPED_PLATFORMS[platform]
     if not connected_platforms(user, send)[platform]:
         return manifest, 'not connected'
     if platform == 'pinterest':
@@ -1202,7 +1209,7 @@ def main():
             return 0
         if args.command == 'connected':
             user = BRANDS[args.repository][0]
-            report = {platform: ('connected' if ok else 'not connected')
+            report = {platform: (DROPPED_PLATFORMS.get(platform) or ('connected' if ok else 'not connected'))
                       for platform, ok in connected_platforms(user, transport).items()}
             if report['pinterest'] == 'connected':
                 board, name, reason = brand_board(user, transport)
