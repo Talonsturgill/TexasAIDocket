@@ -270,6 +270,14 @@ class StateTests(unittest.TestCase):
         self.assertEqual(self.a.claim(weekly, 'e' * 64)['state'], 'UNKNOWN')
         self.assertEqual(self.a.claim(identity(), 'f' * 64)['state'], 'UNKNOWN')
 
+    def test_velocity_edition_is_accepted(self):
+        # December 6th, 2026: three velocity posts a day, `velocity-<date>-<1..3>`.
+        velocity = identity(); velocity['edition_id'] = 'velocity-2026-12-07-2'
+        self.assertEqual(self.a.claim(velocity, 'c' * 64)['state'], 'UNKNOWN')
+        for edition in ('velocity-', 'velocity-note', 'velocity-2026-12-07/path'):
+            bad = identity(); bad['edition_id'] = edition
+            with self.assertRaises(state.StateBlocked): self.a.claim(bad, 'a' * 64)
+
     def test_new_platforms_and_their_permalinks_are_accepted(self):
         for index, platform in enumerate(('threads', 'bluesky', 'pinterest', 'telegram', 'discord')):
             new = identity(index); new['platform'] = platform; new['placement'] = 'feed'

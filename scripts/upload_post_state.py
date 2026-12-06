@@ -128,7 +128,8 @@ class GitState:
                 # The weekly roundup (owner, December 2nd, 2026) is its own edition, `weekly-<Friday>`.
                 # The first one, December 4th, 2026, was refused here because only a date could open
                 # an edition ID, so it never posted.
-                and re.fullmatch(r'(?:weekly-)?\d{4}-\d{2}-\d{2}(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?', identity['edition_id']),
+                # The velocity lane (owner, December 6th, 2026) posts `velocity-<date>-<1..3>`.
+                and re.fullmatch(r'(?:weekly-|velocity-)?\d{4}-\d{2}-\d{2}(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?', identity['edition_id']),
                 'invalid edition identity')
         require(identity['user'] == 'default',
                 'delivery profile mismatch')

@@ -703,6 +703,23 @@ def build(manifest):
             (x_extra and manifest['segment_index'] <= post_windows.X_SERIES_MAX),
             'feed segment index must be zero (X extras 1 to ' + str(post_windows.X_SERIES_MAX) + ')')
     require(kind in ENDPOINTS, 'unsupported media type')
+    # Velocity lane (owner, December 6th, 2026): three fresh-story posts a day from the nightly
+    # Docket run, `velocity-<date>-<1..3>`. Video to LinkedIn, Facebook, Instagram, TikTok and
+    # YouTube; one piece of art to X, Bluesky and Telegram; a silent pin (art or the silent cut)
+    # to Pinterest. Feed only, segment 0, Texas Docket profile only.
+    velocity = post_windows.is_velocity(manifest['edition_id'])
+    if velocity:
+        require(repo == 'Talonsturgill/TexasAIDocket', 'velocity posts come from the Texas AI Docket run only')
+        require(post_windows.velocity_parts(manifest['edition_id']) is not None,
+                'velocity edition ID must be velocity-YYYY-MM-DD-N with N 1 to ' + str(post_windows.VELOCITY_POSTS))
+        require(placement == 'feed' and manifest['segment_index'] == 0, 'a velocity post is one feed post, segment 0')
+        require(platform in post_windows.VELOCITY_WINDOWS, 'no velocity window for ' + platform)
+        if platform in {'linkedin', 'facebook', 'instagram', 'tiktok', 'youtube'}:
+            require(kind == 'video', 'a velocity post is the story video on ' + platform)
+        elif platform in {'x', 'bluesky', 'telegram'}:
+            require(kind == 'photos' and len(manifest['media']) == 1, 'a velocity post is one piece of art on ' + platform)
+        elif platform == 'pinterest':
+            require(kind in {'photos', 'video'} and len(manifest['media']) == 1, 'a velocity pin is one image or the silent cut')
     require(kind != 'text' or x_extra, 'a text post is an X extra only (X feed, segment 1 or more)')
     if x_extra:
         require(user == post_windows.PROFILE, 'X extras are for the Texas profile only')
@@ -712,11 +729,11 @@ def build(manifest):
     # The deck also ships as a short Reel (owner, November 30th, 2026): Instagram, Facebook and
     # YouTube feed. LinkedIn keeps the PDF and TikTok keeps the photo carousel. The new platforms
     # (December 1st, 2026) may take the Reel where their image cap would drop slides.
-    require(routine != 'carousel' or kind != 'video' or (placement == 'feed' and platform in {'instagram', 'facebook', 'youtube', *NEW_PLATFORMS}),
+    require(velocity or routine != 'carousel' or kind != 'video' or (placement == 'feed' and platform in {'instagram', 'facebook', 'youtube', *NEW_PLATFORMS}),
             'a deck Reel goes only to the Instagram, Facebook, YouTube or a new platform feed')
     require(kind != 'document' or (platform == 'linkedin' and placement == 'feed'), 'documents require LinkedIn feed')
     require(kind != 'photos' or platform != 'youtube', 'YouTube cannot publish a photo carousel')
-    require(routine != 'carousel' or platform != 'linkedin' or kind == 'document', 'LinkedIn carousel requires released PDF')
+    require(velocity or routine != 'carousel' or platform != 'linkedin' or kind == 'document', 'LinkedIn carousel requires released PDF')
     require(placement != 'story' or platform in {'facebook', 'instagram'}, 'unsupported Story destination')
     media = manifest['media']
     if kind == 'text':
@@ -755,7 +772,9 @@ def build(manifest):
     # Upload-Post shows `description` as the Instagram caption whenever it is sent, and `title` only
     # when it is not. The December 3rd Reel sent its headline as `title` and its caption as
     # `description`, so an ask added to the title never showed. It goes where the caption is.
-    if isinstance(options.get('description'), str) and options['description'].strip():
+    if velocity:
+        pass  # the BILLS ask belongs to the deck's own Reel, not to three more posts a day
+    elif isinstance(options.get('description'), str) and options['description'].strip():
         options['description'] = with_bills_ask(repo, platform, placement, options['description'])
     else:
         title = with_bills_ask(repo, platform, placement, title)
@@ -991,8 +1010,15 @@ def scheduled_slot(manifest, identity, receipt_dir, reader, now):
             moment = earlier + post_windows.timedelta(minutes=segment)
             if moment >= now + post_windows.timedelta(minutes=2):
                 return moment, 'follows Story segment 0'
+    velocity = post_windows.is_velocity(manifest['edition_id'])
+
+    def pick(pending=()):
+        if velocity:
+            return post_windows.plan_velocity(platform, manifest['edition_id'], now, pending)
+        return post_windows.plan(platform, placement, now, pending)
+
     if reader is None:
-        return post_windows.plan(platform, placement, now), 'next slot, pending posts not read'
+        return pick(), 'next slot, pending posts not read'
     query = {'profile_username': post_windows.PROFILE, 'from': post_windows.iso(now),
              'to': post_windows.iso(now + post_windows.timedelta(days=post_windows.LOOKAHEAD_DAYS + 1)),
              'limit': '100'}
@@ -1002,9 +1028,9 @@ def scheduled_slot(manifest, identity, receipt_dir, reader, now):
         code, response = 0, None
     if not 200 <= code < 300 or not isinstance(response, dict):
         # Never drop a post because the pending list is unreadable: take the next slot.
-        return post_windows.plan(platform, placement, now), 'pending posts unreadable, next slot taken'
+        return pick(), 'pending posts unreadable, next slot taken'
     pending = post_windows.pending_times(response, platform)
-    return post_windows.plan(platform, placement, now, pending), 'next free slot'
+    return pick(pending), 'next free velocity slot' if velocity else 'next free slot'
 
 
 def x_series_known(reader, now):
@@ -1106,7 +1132,28 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
     # The weekly roundup's X post (owner, December 2nd, 2026) is budgeted like an X series extra.
     x_extra = manifest['platform'] == 'x' and (manifest['segment_index'] >= 1
                                                or post_windows.is_weekly(manifest['edition_id']))
-    if x_extra and manifest['user'] == post_windows.PROFILE:
+    x_velocity = manifest['platform'] == 'x' and post_windows.is_velocity(manifest['edition_id'])
+    if x_velocity:
+        # Velocity X post (owner, December 6th, 2026): the live count every time, the real cap of
+        # X_ROLLING_CAP in any rolling 24 hours, and the next free quarter hour rather than a drop.
+        moment_now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+        if dry_run:
+            moment, note = post_windows.plan_velocity_x(manifest['edition_id'], moment_now)
+            note = (note or '') + ' (dry run, X count not read)'
+        else:
+            reader = pending_reader or (transport if send is transport else None)
+            known = x_series_known(reader, moment_now)
+            if known is None:
+                moment, note = None, 'X count unreadable (schedule or history read failed); refused attempts count against the cap, so this X post waits for the next run'
+            else:
+                moment, note = post_windows.plan_velocity_x(manifest['edition_id'], moment_now, known)
+        if moment is None:
+            return {'identity': identity, 'state': 'SKIPPED', 'skip_reason': note}
+        fields = {k: v for k, v in fields.items() if k != 'async_upload'}
+        fields['scheduled_date'] = post_windows.iso(moment)
+        info.update(scheduled_for=post_windows.iso(moment), scheduled_local=post_windows.describe(moment),
+                    slot_rule=note, window_confidence=post_windows.VELOCITY_WINDOWS['x']['confidence'])
+    elif x_extra and manifest['user'] == post_windows.PROFILE:
         # X series extra (owner, December 2nd, 2026): its own slots, and only inside the budget.
         moment_now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
         if dry_run:
@@ -1135,7 +1182,9 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
         fields = {k: v for k, v in fields.items() if k != 'async_upload'}
         fields['scheduled_date'] = post_windows.iso(moment)
         info.update(scheduled_for=post_windows.iso(moment), scheduled_local=post_windows.describe(moment),
-                    slot_rule=note, window_confidence=post_windows.table(manifest['platform'], manifest['placement'])['confidence'])
+                    slot_rule=note, window_confidence=(post_windows.VELOCITY_WINDOWS[manifest['platform']]
+                                                       if post_windows.is_velocity(manifest['edition_id'])
+                                                       else post_windows.table(manifest['platform'], manifest['placement']))['confidence'])
     if dry_run:
         return {**info, 'state': 'DRY_RUN', 'fields': fields, 'media': media}
     require(receipt.parent.is_dir(), 'existing edition scratch directory required')

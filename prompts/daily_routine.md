@@ -21,6 +21,8 @@ automation of its own. So:
   up. The nightly schedule is the only trigger.
 - Nothing weekly ever delays, retries or fails the normal edition. Each weekly part is isolated
   exactly as the roundup section says.
+- **Every night**, after the edition's delivery, this run also builds and schedules three velocity
+  posts on fresh stories ("Velocity lane" below, owner, December 6th, 2026), isolated the same way.
 
 ## DAILY SOCIAL DELIVERY — OWNER UPDATE, NOVEMBER 10TH, 2026
 
@@ -607,6 +609,98 @@ any growth change that fails one. Every rule of this file holds for any copy it 
 week's value, each change with its files, reason and confidence, anything reverted and why, and the
 next lever. The Gmail draft and the final report carry it under its own heading, "Weekly growth",
 in under 80 words.
+
+### Velocity lane, three fresh-story posts a day — OWNER UPDATE, DECEMBER 6TH, 2026
+
+The owner, December 6th, 2026: "may as well have an automation that puts 3 posts per day on each
+brand". They loved the hand-built velocity posts of December 5th (Midland, Abilene, the TCEQ outage,
+the Gemini school suit), especially the Texas visuals, and said of format, "I don't know if, like,
+the slideshow is really the way to go... you could just make, like, a really good video or just
+really good, like, artwork... your call." So every nightly run, after the edition's own delivery,
+builds and schedules three more posts, each about a fresh Texas AI story the day's deck and film did
+not cover. It is part of this run (no new routine, workflow, cron or scheduled job), fully
+autonomous with no review step, and Texas only. Alaska AI is never read, touched or combined here.
+
+**Isolation.** The lane starts after every delivery of the daily edition (and on a roundup day the
+roundup) has been submitted. Nothing in it ever delays, retries or fails the edition, the roundup,
+the merge or the Gmail draft. A lane problem of any kind is reported and dropped for that post only;
+the other posts go on. When the edition did not ship, still run the lane if the social preflight
+passed, because it rests on fresh reporting and not on the day's deck. Nothing here commits to the
+repository: all of it lives in `out/velocity/<day>/` and the durable social state.
+
+**Plan.** `python3 scripts/velocity/velocity.py plan` prints the Central date the posts go out
+(tomorrow for this evening run), the three edition IDs `velocity-<day>-1` to `-3`, each post's
+fresh track and its planned slots. Post 1 is the morning post, 2 midday, 3 evening, on every
+platform (`VELOCITY_WINDOWS` in `scripts/post_windows.py`). Read
+`python3 scripts/upload_post_rest.py state --repository Talonsturgill/TexasAIDocket --edition-id <id>`
+for each first: a post that already has entries is reconciled only, never built or posted again.
+
+**1. One research pass serves all three posts.** Keep tokens lean: one scout pass, about fifteen
+searches and reads, no panel. Find the freshest, most relevant Texas AI stories of the last 72 hours
+(news, filings, votes, money, launches, lawsuits, outages, people) from primary sources first, then
+strong outlets. Dedupe before you pick: `python3 scripts/velocity/velocity.py recent --days 7` lists
+what the brand posted lately on every platform, and today's deck `copy.json`, today's film title and
+the record's own coverage are off limits too. Drop anything those already told, even from another
+angle. Pick the three that a Texan who follows this would forward, varied in place and kind. When
+fewer than three qualify, post fewer and say so; never pad with a weak or stale story.
+
+**2. Fast fact check, every claim.** Each number, name, date and quote is read in its source today,
+two independent sources for anything contested, and each claim's source kept in
+`out/velocity/<day>/<n>/claims.json`. A claim that cannot be confirmed is cut, never softened. This
+file's existing rights rules hold for every image and quote.
+
+**3. Best format per story, one agent per visual.** Decide per story whether it wins as a produced
+motion video or as one piece of standalone hero art, and build both deliverables the routing needs:
+the video for the video platforms and the hero art for the art platforms. Slides only when they truly
+win. Use the deck's craft standards and brand colours, never a template look; give each scene or
+piece its own agent and brief, and review the frames at full size before you accept them.
+- The video: scene art at 1080x1350 as `scene-NN.png` with its words, plus `scene-NN-plate.png`, the
+  same art with no words, and `copy.json` with one `{n, kicker, headline, body}` per scene in
+  `slides`. Then `python3 scripts/velocity/velocity.py track --edition <id> --out out/velocity/<day>/<n>/track.json`
+  and `python3 scripts/velocity/velocity.py reel out/velocity/<day>/<n>/scene-*.png --plates-dir out/velocity/<day>/<n> --copy out/velocity/<day>/<n>/copy.json --track-json out/velocity/<day>/<n>/track.json --out out/velocity/<day>/<n>/reel.mp4 --pinterest-out out/velocity/<day>/<n>/reel_pinterest.mp4`.
+  That renders through `scripts/deck_reel.py`, so the Reel is readable, carries this post's own fresh
+  Kevin MacLeod track with its credit on the end card, carries the Gemini TTS voiceover wherever
+  deck_reel narrates, and writes the silent Pinterest cut with its sidecar.
+- The hero art: one 1080x1350 JPEG or PNG under 5 MB that stands alone with no caption.
+- **Music.** Every video gets a fresh track and never the same track as the post before it. The
+  track command downloads it (exact size checked) and falls back on its own; never pick a track by
+  hand, never reuse the deck's, the roundup's or the film's, and never pass `--music`. When
+  `track.json` carries `fallback`, a local library track was used: name it in the report so the
+  rotation log in `scripts/music_rotation.py` gets it. Every track played goes in the report.
+
+**4. Copy, written for each platform.** Each platform gets its own words in its own native style,
+never the same text pasted: LinkedIn for builders and decision makers, Facebook and Instagram
+conversational, TikTok short and spoken, YouTube a title plus a description, X one sharp line,
+Bluesky plain and direct, Telegram a bold headline and two lines, Pinterest a searchable title and
+description. Write them in `out/velocity/<day>/<n>/copy_platforms.json` as `{"platforms": {...}}` and
+run `python3 scripts/velocity/velocity.py check-copy` on it; it must exit 0 before anything uploads.
+The owner's rules, enforced there and here: no em dashes, colons or semicolons, about 10% fewer
+commas than you would use, never the word "pattern", never "it's not X, it's Y", no follow-for-more
+or story-every-day line, no link in the post body. Every caption names the source it rests on.
+
+**5. Route and schedule through the helper.** One upload per platform, each with the post's edition
+ID and segment 0, through `scripts/upload_post_rest.py` exactly as the daily edition's (dry run, then
+upload, durable claims, receipts, reconciliation):
+- video `reel.mp4` to LinkedIn, Facebook (Reel), Instagram (Reel), TikTok and YouTube (with
+  `youtube_title` and `youtube_description`, the MacLeod credit in the description);
+- the hero art to X, Bluesky and Telegram;
+- a silent pin to Pinterest: the hero art, or `reel_pinterest.mp4` when the story is motion first,
+  on the brand board, linked to the story's page on texasaidocket.com when one exists;
+- Texas skips Threads for good (owner, December 5th, 2026) and Discord was dropped December 2nd.
+The helper puts each post in its own part of the day on every platform, in Central time, and moves it
+to the next free velocity slot when one is taken; never pass your own `scheduled_date`. For X it
+reads the live count every time (schedule plus history, failed and refused attempts included) and
+schedules into the next quarter hour that keeps every rolling 24 hours at the real cap of 10, so a
+full window delays the X post rather than dropping it. It skips only when the count cannot be read.
+
+**6. Report.** The Gmail draft and the final report carry "Velocity posts" under its own heading:
+per post its story, sources, format and track, then one line per destination with the same states
+as the daily edition (SCHEDULED with job ID and slot, PUBLISHED, FAILED, SKIPPED with its reason).
+At wake the next night, the velocity posts of the night before are reconciled with the other
+"Earlier scheduled posts" exactly as the edition's are, and any FAILED one is reported with its
+provider error. A failed or refused destination is never reposted under a new identity; the cause
+is named in the report so the Texas daily check can fix it in the lane's code or copy for the next
+night, and the story is never posted twice.
 
 ### Stories
 
