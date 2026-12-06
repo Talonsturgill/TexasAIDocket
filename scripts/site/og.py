@@ -283,12 +283,34 @@ def files(items: list | None = None, runs: list | None = None) -> dict:
     posted anywhere looked like a link to the front page. Same drawing, same rasteriser, the
     article's own headline on it.
     """
-    out = {"og.png": card("The Texas AI Docket"), cover_path(): png()}
+    names = ["og.png"]
+    headlines = ["The Texas AI Docket"]
     for it in items or []:
-        out[f"og/{it['id']}.png"] = card(it["title"])
+        names.append(f"og/{it['id']}.png")
+        headlines.append(it["title"])
     for r in runs or []:
-        out[f"og/article-{r['date']}.png"] = card(r["title"])
+        names.append(f"og/article-{r['date']}.png")
+        headlines.append(r["title"])
+    cards = _cards(headlines)
+    out = {names[0]: cards[0], cover_path(): png()}
+    out.update(zip(names[1:], cards[1:]))
     return out
+
+
+def _cards(headlines: list[str]) -> list[bytes]:
+    """Every card, drawn across the machine's cores, in the order asked for.
+
+    A card is a pure function of its headline, so drawing them in parallel changes nothing
+    but the wall clock. About 480 cards at maximum PNG compression were a third of a warm build
+    on one core. Small batches and machines with one core keep the plain loop.
+    """
+    import os
+    workers = min(len(headlines), os.cpu_count() or 1)
+    if workers < 2 or len(headlines) < 16:
+        return [card(h) for h in headlines]
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        return list(pool.map(card, headlines, chunksize=8))
 
 
 ALT = ("The Texas AI Docket. The Lone Star on the flag's blue hoist, beside the record's own "

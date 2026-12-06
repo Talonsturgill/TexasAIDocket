@@ -1026,6 +1026,8 @@ class NewPlatformTests(unittest.TestCase):
     def test_not_connected_is_skipped_with_no_claim_or_post(self):
         for repo, user, routine in self.routes():
             for platform in rest.NEW_PLATFORMS:
+                if platform in rest.DROPPED_PLATFORMS:
+                    continue
                 store = MemoryState()
                 others = [p for p in rest.NEW_PLATFORMS if p != platform]
                 for users in (self.users(connected=others),
@@ -1052,6 +1054,8 @@ class NewPlatformTests(unittest.TestCase):
         for repo, user, routine in self.routes():
             with tempfile.TemporaryDirectory() as receipts:
                 for platform in rest.NEW_PLATFORMS:
+                    if platform in rest.DROPPED_PLATFORMS:
+                        continue
                     store = MemoryState()
                     result = rest.upload(self.new_manifest(repo, user, routine, platform), receipts,
                                          send=self.sender(), state_store=store)
@@ -1064,6 +1068,16 @@ class NewPlatformTests(unittest.TestCase):
                         rest.upload(self.new_manifest(repo, user, routine, platform), receipts,
                                     send=self.sender(), state_store=store)
 
+    def test_threads_is_dropped_even_when_connected(self):
+        for repo, user, routine in self.routes():
+            store = MemoryState()
+            result = rest.upload(self.new_manifest(repo, user, routine, 'threads'), self.dir.name,
+                                 send=self.sender(self.users(connected=list(rest.NEW_PLATFORMS))), state_store=store)
+            self.assertEqual(result['state'], 'SKIPPED')
+            self.assertEqual(result['skip_reason'], 'dropped by the owner')
+            self.assertEqual(store.entries, {})
+            self.assertEqual(self.posts, [])
+
     def test_telegram_and_discord_accounts_keyed_by_name(self):
         nested = self.users(connected=[], extra={'telegram': {'brand-bot': {'reauth_required': False}},
                                                  'discord': {'news': {'reauth_required': True}}})
@@ -1074,7 +1088,7 @@ class NewPlatformTests(unittest.TestCase):
 
     def test_users_read_failure_blocks_only_that_call(self):
         for repo, user, routine in self.routes():
-            m = self.new_manifest(repo, user, routine, 'threads')
+            m = self.new_manifest(repo, user, routine, 'bluesky')
             with self.assertRaises(ValueError):
                 rest.upload(m, self.dir.name, send=self.sender(users_status=500), state_store=MemoryState())
             with self.assertRaises(ValueError):
@@ -1412,6 +1426,134 @@ class XSeriesTests(unittest.TestCase):
                                  now=self.at(2026, 12, 3, 5, 0), pending_reader=lambda *a: self.fail('network'))
         self.assertEqual(result['state'], 'DRY_RUN')
         self.assertEqual(result['fields']['scheduled_date'], '2026-12-03T14:00:00Z')
+
+
+class VelocityTests(unittest.TestCase):
+    """Velocity lane (owner, December 6th, 2026): three fresh-story posts a day. Offline."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        art = Path(self.dir.name) / 'hero.jpg'
+        art.write_bytes(b'hero')
+        self.art = [{'path': str(art), 'sha256': rest.file_hash(art)}]
+        self.video = [{'path': str(MEDIA), 'sha256': SHA}]
+        self.w = rest.post_windows
+        day = patch.object(rest, 'central_today', return_value=date(2026, 12, 8))  # a Tuesday
+        day.start()
+        self.addCleanup(day.stop)
+
+    @staticmethod
+    def at(*parts):
+        return rest.datetime(*parts, tzinfo=rest.timezone.utc)
+
+    def post(self, platform='linkedin', n=1, kind=None, repo='TexasAIDocket', day='2026-12-07'):
+        kind = kind or ('video' if platform in {'linkedin', 'facebook', 'instagram', 'tiktok', 'youtube'} else 'photos')
+        options = {}
+        if platform == 'facebook':
+            options['facebook_page_id'] = '113073681274871'
+        if platform == 'youtube':
+            options['youtube_description'] = 'Austin just put an AI model on its permit desk.'
+        return {'repository': 'Talonsturgill/' + repo, 'edition_id': 'velocity-' + day + '-' + str(n),
+                'user': 'default', 'platform': platform, 'placement': 'feed', 'segment_index': 0,
+                'media_type': kind, 'media': self.video if kind == 'video' else self.art,
+                'title': 'Austin just put an AI model on its permit desk.', 'options': options}
+
+    def test_ids_parse_and_refuse_bad_shapes(self):
+        self.assertEqual(self.w.velocity_parts('velocity-2026-12-07-3'), (date(2026, 12, 7), 3))
+        for bad in ('velocity-2026-12-07', 'velocity-2026-12-07-4', 'velocity-2026-13-07-1', '2026-12-07', None):
+            self.assertIsNone(self.w.velocity_parts(bad))
+        with self.assertRaises(ValueError):
+            rest.build(dict(self.post(), edition_id='velocity-2026-12-07-9'))
+
+    def test_video_goes_to_the_five_video_platforms_from_the_docket(self):
+        for platform in ('linkedin', 'facebook', 'instagram', 'tiktok', 'youtube'):
+            path, fields, _, identity = rest.build(self.post(platform))
+            self.assertEqual(path, '/upload')
+            self.assertEqual(identity['edition_id'], 'velocity-2026-12-07-1')
+        _, fields, _, _ = rest.build(self.post('facebook'))
+        self.assertEqual(fields['facebook_media_type'], 'REELS')
+        _, fields, _, _ = rest.build(self.post('instagram'))
+        self.assertEqual(fields['media_type'], 'REELS')
+
+    def test_art_goes_to_x_bluesky_telegram_and_a_silent_pin(self):
+        for platform in ('x', 'bluesky', 'telegram'):
+            path, _, media, _ = rest.build(self.post(platform))
+            self.assertEqual((path, len(media)), ('/upload_photos', 1))
+        pin = self.post('pinterest')
+        pin['options'] = {'pinterest_board_id': '243335254805931709', 'pinterest_description': 'Austin permits meet AI.'}
+        path, fields, _, _ = rest.build(pin)
+        self.assertEqual(fields['pinterest_link'], 'https://texasaidocket.com/')
+
+    def test_wrong_media_wrong_brand_and_stories_refused(self):
+        with self.assertRaises(ValueError): rest.build(self.post('linkedin', kind='photos'))
+        with self.assertRaises(ValueError): rest.build(self.post('x', kind='video'))
+        with self.assertRaises(ValueError): rest.build(self.post('linkedin', repo='TexasAIDispatch'))
+        story = self.post('instagram'); story['placement'] = 'story'
+        with self.assertRaises(ValueError): rest.build(story)
+
+    def test_no_bills_ask_on_velocity_posts(self):
+        m = self.post('instagram')
+        m['options'] = {'description': 'Austin just put an AI model on its permit desk.'}
+        _, fields, _, _ = rest.build(m)
+        self.assertNotIn('BILLS', fields['description'])
+
+    def test_three_posts_take_three_parts_of_the_day(self):
+        now = self.at(2026, 12, 7, 5, 30)  # the nightly run, 11:30 PM Central Dec 6
+        got = [self.w.describe(self.w.plan_velocity('instagram', 'velocity-2026-12-07-%d' % n, now)) for n in (1, 2, 3)]
+        self.assertEqual(got, ['Mon Dec 7, 9:00 AM Central', 'Mon Dec 7, 12:30 PM Central', 'Mon Dec 7, 6:45 PM Central'])
+        taken = [self.w.plan_velocity('instagram', 'velocity-2026-12-07-1', now)]
+        moved = self.w.plan_velocity('instagram', 'velocity-2026-12-07-1', now, taken)
+        self.assertEqual(self.w.describe(moved), 'Mon Dec 7, 12:30 PM Central')
+        for platform in self.w.VELOCITY_WINDOWS:
+            for n in (1, 2, 3):
+                self.assertIsNotNone(self.w.plan_velocity(platform, 'velocity-2026-12-07-%d' % n, now))
+
+    def test_x_uses_the_real_cap_and_waits_instead_of_dropping(self):
+        now = self.at(2026, 12, 7, 5, 30)
+        slot, _ = self.w.plan_velocity_x('velocity-2026-12-07-1', now)
+        self.assertEqual(self.w.describe(slot), 'Mon Dec 7, 9:30 AM Central')
+        nine = [self.at(2026, 12, 6, 16, 0) + rest.post_windows.timedelta(minutes=40 * k) for k in range(9)]
+        slot, _ = self.w.plan_velocity_x('velocity-2026-12-07-1', now, nine)
+        self.assertIsNotNone(slot)  # nine in the window leaves the tenth
+        ten = nine + [self.at(2026, 12, 7, 3, 0)]
+        slot, note = self.w.plan_velocity_x('velocity-2026-12-07-1', now, ten)
+        self.assertIsNotNone(slot)
+        self.assertTrue(self.w.x_window_ok(ten, slot, self.w.X_ROLLING_CAP))
+        self.assertEqual(slot, self.at(2026, 12, 7, 16, 0))  # 10 AM, when the oldest ages out, not dropped
+        self.assertIn('real cap of 10', note)
+
+    def test_upload_reads_the_live_x_count_and_schedules(self):
+        now = self.at(2026, 12, 7, 5, 30)
+        reader = lambda path: (200, {'scheduled_posts': []}) if 'schedule' in path else (200, {'history': []})
+        sent = []
+        def send(path, fields=None, media=(), media_field=None):
+            sent.append((path, dict(fields)))
+            return 202, {'job_id': 'v1'}
+        with tempfile.TemporaryDirectory() as d:
+            result = rest.upload(self.post('x', 2), d, send=send, state_store=MemoryState(), now=now,
+                                 pending_reader=reader)
+        self.assertEqual(result['state'], 'SCHEDULED')
+        self.assertEqual(sent[0][1]['scheduled_date'], '2026-12-07T18:15:00Z')  # 12:15 PM Central
+        with tempfile.TemporaryDirectory() as d:
+            skipped = rest.upload(self.post('x', 3), d, send=lambda *a: self.fail('sent'),
+                                  state_store=MemoryState(), now=now, pending_reader=lambda path: (500, {}))
+            self.assertEqual(skipped['state'], 'SKIPPED')
+            self.assertEqual(list(Path(d).iterdir()), [])
+
+    def test_upload_schedules_other_platforms_in_velocity_slots(self):
+        now = self.at(2026, 12, 7, 5, 30)
+        pending = lambda path: (200, {'scheduled_posts': [
+            {'profile_username': 'default', 'platforms': ['tiktok'], 'scheduled_date': '2026-12-07T16:00:00Z'}]})
+        sent = []
+        def send(path, fields=None, media=(), media_field=None):
+            sent.append(dict(fields))
+            return 202, {'job_id': 'v2'}
+        with tempfile.TemporaryDirectory() as d:
+            result = rest.upload(self.post('tiktok', 1), d, send=send, state_store=MemoryState(), now=now,
+                                 pending_reader=pending)
+        self.assertEqual(result['state'], 'SCHEDULED')
+        self.assertEqual(sent[0]['scheduled_date'], '2026-12-07T21:45:00Z')  # 10 AM taken, so 3:45 PM
 
 
 if __name__ == '__main__':

@@ -53,29 +53,91 @@ def encode(source: Path, width: int) -> bytes:
         return stream.getvalue()
 
 
+def cache_dir() -> Path:
+    """Where encodes are kept between builds.
+
+    ARTICLE_MEDIA_CACHE lets every checkout on one machine share a single cache. The guard
+    suite builds the site from fresh clones and temporary copies, and each one used to start
+    from an empty cache inside itself and re-encode every image, which made one guard run cost
+    close to an hour. The key is the source bytes plus the encoder and width, so an entry is
+    valid for any checkout that holds the same source, and sharing it cannot change an output.
+    """
+    import os
+    override = os.environ.get("ARTICLE_MEDIA_CACHE")
+    return Path(override) if override else CACHE
+
+
+def _cache_path(raw: bytes, width: int) -> Path:
+    key = hashlib.sha256(raw + f"{ENCODER}:{width}".encode()).hexdigest()
+    return cache_dir() / f"{key}.webp"
+
+
+def _store(cached: Path, data: bytes) -> None:
+    cached.parent.mkdir(parents=True, exist_ok=True)
+    # Separate build processes may share this cache. An atomic rename prevents readers
+    # from treating a partially written image as a completed encode.
+    import tempfile
+    with tempfile.NamedTemporaryFile(dir=cached.parent, suffix=".webp", delete=False) as temp:
+        temp.write(data)
+        temp_path = Path(temp.name)
+    temp_path.replace(cached)
+
+
+def _encode_job(job: tuple[str, int]) -> tuple[str, int, bytes]:
+    source, width = job
+    return source, width, encode(Path(source), width)
+
+
+def warm(jobs: list[tuple[Path, int]]) -> None:
+    """Encode every missing derivative across the machine's cores before the build reads them.
+
+    The encode is deterministic for a given source, width and encoder, so doing the misses in
+    parallel ahead of time changes only the wall clock. A warm cache makes this a no-op.
+    """
+    import os
+    missing = []
+    for source, width in jobs:
+        cached = _cache_path(source.read_bytes(), width)
+        if not cached.exists():
+            missing.append((str(source), width, cached))
+    if not missing:
+        return
+    workers = min(len(missing), os.cpu_count() or 1)
+    if workers < 2:
+        for source, width, cached in missing:
+            _store(cached, encode(Path(source), width))
+        return
+    from concurrent.futures import ProcessPoolExecutor
+    where = {(source, width): cached for source, width, cached in missing}
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        for source, width, data in pool.map(_encode_job,
+                                            [(m[0], m[1]) for m in missing], chunksize=4):
+            _store(where[(source, width)], data)
+
+
 def derivative(source: Path, width: int) -> tuple[bytes, int, int]:
     raw = source.read_bytes()
-    key = hashlib.sha256(raw + f"{ENCODER}:{width}".encode()).hexdigest()
-    cached = CACHE / f"{key}.webp"
+    cached = _cache_path(raw, width)
     if cached.exists():
         data = cached.read_bytes()
     else:
         data = encode(source, width)
-        CACHE.mkdir(parents=True, exist_ok=True)
-        # Separate build processes may share this cache. An atomic rename prevents readers
-        # from treating a partially written image as a completed encode.
-        import tempfile
-        with tempfile.NamedTemporaryFile(dir=CACHE, suffix=".webp", delete=False) as temp:
-            temp.write(data)
-            temp_path = Path(temp.name)
-        temp_path.replace(cached)
+        _store(cached, data)
+    # The dimensions are in the WebP header. Decoding every pixel to read them was about a
+    # tenth of a warm build, and the header and the decoded frame always agree on size.
     with Image.open(io.BytesIO(data)) as image:
-        image.load()
         return data, image.width, image.height
 
 
 def prepare(runs: list, out: Path) -> None:
     """Write the public derivatives before any page refers to them."""
+    jobs = []
+    for run in runs:
+        for name in run["files"]:
+            source = ROOT / "runs" / "carousel" / run["date"] / name
+            widths = sorted(set(WIDTHS + (COVER_WIDTHS if name == run["cover"] else ())))
+            jobs.extend((source, width) for width in widths)
+    warm(jobs)
     for run in runs:
         run["media"] = {}
         for name in run["files"]:
