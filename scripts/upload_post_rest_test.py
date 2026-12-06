@@ -1026,6 +1026,8 @@ class NewPlatformTests(unittest.TestCase):
     def test_not_connected_is_skipped_with_no_claim_or_post(self):
         for repo, user, routine in self.routes():
             for platform in rest.NEW_PLATFORMS:
+                if platform in rest.DROPPED_PLATFORMS:
+                    continue
                 store = MemoryState()
                 others = [p for p in rest.NEW_PLATFORMS if p != platform]
                 for users in (self.users(connected=others),
@@ -1052,6 +1054,8 @@ class NewPlatformTests(unittest.TestCase):
         for repo, user, routine in self.routes():
             with tempfile.TemporaryDirectory() as receipts:
                 for platform in rest.NEW_PLATFORMS:
+                    if platform in rest.DROPPED_PLATFORMS:
+                        continue
                     store = MemoryState()
                     result = rest.upload(self.new_manifest(repo, user, routine, platform), receipts,
                                          send=self.sender(), state_store=store)
@@ -1064,6 +1068,16 @@ class NewPlatformTests(unittest.TestCase):
                         rest.upload(self.new_manifest(repo, user, routine, platform), receipts,
                                     send=self.sender(), state_store=store)
 
+    def test_threads_is_dropped_even_when_connected(self):
+        for repo, user, routine in self.routes():
+            store = MemoryState()
+            result = rest.upload(self.new_manifest(repo, user, routine, 'threads'), self.dir.name,
+                                 send=self.sender(self.users(connected=list(rest.NEW_PLATFORMS))), state_store=store)
+            self.assertEqual(result['state'], 'SKIPPED')
+            self.assertEqual(result['skip_reason'], 'dropped by the owner')
+            self.assertEqual(store.entries, {})
+            self.assertEqual(self.posts, [])
+
     def test_telegram_and_discord_accounts_keyed_by_name(self):
         nested = self.users(connected=[], extra={'telegram': {'brand-bot': {'reauth_required': False}},
                                                  'discord': {'news': {'reauth_required': True}}})
@@ -1074,7 +1088,7 @@ class NewPlatformTests(unittest.TestCase):
 
     def test_users_read_failure_blocks_only_that_call(self):
         for repo, user, routine in self.routes():
-            m = self.new_manifest(repo, user, routine, 'threads')
+            m = self.new_manifest(repo, user, routine, 'bluesky')
             with self.assertRaises(ValueError):
                 rest.upload(m, self.dir.name, send=self.sender(users_status=500), state_store=MemoryState())
             with self.assertRaises(ValueError):

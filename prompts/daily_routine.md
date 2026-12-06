@@ -331,6 +331,8 @@ Manifest examples (shape only): `"platform": "x", "placement": "feed", "segment_
 
 ### Threads, Bluesky, Pinterest, Telegram and Discord — OWNER UPDATE, DECEMBER 1ST, 2026
 
+**Threads dropped, owner, December 5th, 2026.** Texas does not post to Threads any more. Write no Threads copy and submit no Threads delivery, daily or weekly. The helper reports it `dropped by the owner` and, if a Threads delivery is ever submitted, skips it with state `SKIPPED`, `skip_reason` `dropped by the owner`, exit 4, before any claim or POST. Record Threads as SKIPPED (dropped by the owner) and never treat it as a missing or failed destination. The Threads rules below stay only as a record.
+
 The owner asked that every daily post also go to Threads, Bluesky, Pinterest, Telegram and
 Discord, each written for that platform, fully autonomously with no human review step. Each is one
 more authorized destination, one logical delivery (`platform` `threads`, `bluesky`, `pinterest`,
@@ -548,9 +550,7 @@ link, URL or domain in the text, no em or en dash, semicolon or colon, never "pa
   so on a roundup day submit only X extra 1 for the daily edition and skip extra 2 (reported X
   extra 2 NOT_APPLICABLE, "roundup day"). When the budget is full the helper skips the roundup's X
   post with exit 4: report it SKIPPED and carry on.
-- **Threads**, the cards as one carousel, conversational, the biggest move first, ending on one
-  short question to Texans if it fits. `first_comment` with exactly one https://texasaidocket.com/
-  link, the biggest move's item page.
+- **Threads**, SKIPPED (dropped by the owner December 5th, 2026).
 - **Bluesky**, the Reel, two sentences, the biggest move and the count of the rest,
   `bluesky_alt_text` describing the cards. #TxLege only when a move is a bill.
 - **Telegram**, the cards as one album, the title line "What moved in Texas AI this week" then one
@@ -559,7 +559,7 @@ link, URL or domain in the text, no em or en dash, semicolon or colon, never "pa
   dated weekly news list goes stale before it would be found.
 - **Discord**, SKIPPED (dropped by the owner).
 
-Order: Instagram, Facebook, YouTube, LinkedIn, TikTok, Threads, Bluesky, Telegram, X last, the same
+Order: Instagram, Facebook, YouTube, LinkedIn, TikTok, Bluesky, Telegram, X last, the same
 order and isolation as the daily edition. Dry run each manifest first. Record every destination in
 the durable state, the Gmail draft and the final report, with its scheduled Central time, and the
 roundup's own permalinks once published. The roundup's moves and their sources go in the draft too,
