@@ -525,7 +525,8 @@ def render(spec: dict, led: dict, week: dict, out_dir: Path, reel: bool = False)
                                 lane="roundup")
         result["reel"] = {"path": facts["path"], "sha256": sha(Path(facts["path"])), "seconds": facts["seconds"],
                           "mode": facts["mode"], "audio": facts["audio"], "music": facts["music"],
-                          "voice": {k: v for k, v in facts.get("voice", {}).items() if k != "lines"}}
+                          "voice": {k: v for k, v in facts.get("voice", {}).items() if k != "lines"},
+                          "facebook": facts.get("facebook")}
     (out_dir / "render.json").write_text(json.dumps(result, indent=1, ensure_ascii=False), encoding="utf-8")
     return result
 

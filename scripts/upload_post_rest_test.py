@@ -17,6 +17,9 @@ MEDIA.write_bytes(b'released')
 SECOND = Path(FIXTURES.name) / 'second.jpg'
 SECOND.write_bytes(b'second')
 SHA = rest.file_hash(MEDIA)
+# The Texas Facebook copy (owner, December 6th, 2026): its bed was made for this post, so Pinterest,
+# which takes only a copy with no music, still refuses this file.
+Path(str(MEDIA) + '.music.json').write_text(json.dumps({'video_sha256': SHA, 'source': 'lyria'}))
 SECOND_SHA = rest.file_hash(SECOND)
 
 
@@ -28,6 +31,60 @@ def manifest(platform='facebook', kind='video', placement='feed', repo='TexasAID
             'title': 'Released daily edition',
             'options': ({'facebook_page_id': '113073681274871'} if platform == 'facebook' else
                         {'first_comment': 'The record is at https://texasaidocket.com/'} if kind == 'document' else {})}
+
+
+class FacebookMusicTests(unittest.TestCase):
+    # Owner, December 6th, 2026: Facebook Reels drew copyright money claims on the MacLeod tracks.
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+
+    def video(self, name, source=None, sha=None):
+        path = Path(self.dir.name) / name
+        path.write_bytes(name.encode())
+        digest = rest.file_hash(path)
+        if source:
+            Path(str(path) + '.music.json').write_text(json.dumps({'video_sha256': sha or digest, 'source': source}))
+        return {'path': str(path), 'sha256': digest}
+
+    def facebook(self, item, title='Released daily edition', placement='feed', **options):
+        m = manifest('facebook', 'video', placement)
+        m['media'], m['title'] = [item], title
+        if placement == 'story':
+            m['segment_index'] = 1
+        m['options'].update(options)
+        return m
+
+    def test_the_master_with_its_library_track_is_refused(self):
+        for placement in ('feed', 'story'):
+            with self.assertRaisesRegex(ValueError, 'Facebook copy'):
+                rest.build(self.facebook(self.video('master.mp4'), placement=placement))
+
+    def test_the_facebook_copy_goes_with_an_original_bed_or_none(self):
+        for source in ('lyria', 'none'):
+            rest.build(self.facebook(self.video(source + '.mp4', source)))
+
+    def test_a_library_or_changed_sidecar_is_refused(self):
+        for source in ('kevin_macleod', 'cc-by-4.0'):
+            with self.assertRaisesRegex(ValueError, 'original bed or no music'):
+                rest.build(self.facebook(self.video(source + '.mp4', source)))
+        with self.assertRaisesRegex(ValueError, 'does not match'):
+            rest.build(self.facebook(self.video('stale.mp4', 'lyria', sha='0' * 64)))
+
+    def test_the_caption_credits_no_library_track(self):
+        item = self.video('fb.mp4', 'lyria')
+        for title in ('Music "Immersed" by Kevin MacLeod (incompetech.com)', 'Score from incompetech'):
+            with self.assertRaisesRegex(ValueError, 'credits no library track'):
+                rest.build(self.facebook(item, title=title))
+        with self.assertRaisesRegex(ValueError, 'credits no library track'):
+            rest.build(self.facebook(item, description='Music by Kevin  MacLeod'))
+
+    def test_other_platforms_keep_the_master_and_its_credit(self):
+        item = self.video('master.mp4')
+        for platform in ('instagram', 'tiktok'):
+            m = manifest(platform, 'video')
+            m['media'], m['title'] = [item], 'Music "Immersed" by Kevin MacLeod (incompetech.com)'
+            rest.build(m)
 
 
 class MemoryState:
@@ -430,7 +487,7 @@ class RestTests(unittest.TestCase):
     def test_local_hash_verified_before_send(self):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / 'a.mp4'; path.write_bytes(b'video')
-            m = manifest(); m['media'] = [{'path': str(path), 'sha256': hashlib.sha256(b'video').hexdigest()}]
+            m = manifest('instagram'); m['media'] = [{'path': str(path), 'sha256': hashlib.sha256(b'video').hexdigest()}]
             rest.build(m)
             path.write_bytes(b'changed')
             with self.assertRaises(ValueError): rest.build(m)
