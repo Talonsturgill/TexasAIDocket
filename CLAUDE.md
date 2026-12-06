@@ -582,7 +582,7 @@ still gets no music (December 3rd rule).
 is narrated through its own `lean.py voice`. The deck Reel and the roundup Reel are narrated inside
 `deck_reel.py` through `scripts/reel_voice.py`: Gemini TTS, the film's voice (Charon), headlines and
 body first sentences read word for word from `copy.json`, music ducked under the voice, Pinterest
-copy voice only with no music, and the Facebook copy keeps the voice under its own Lyria bed. A
+copy voice only with no music, and the Facebook copy keeps the voice (with no bed while beds are switched off). A
 one-off Reel (an announcement, a special) is built with
 `deck_reel.py` too, so it is narrated the same way. Narration text obeys the outgoing-writing rules
 (no dashes, colons or semicolons, never "pattern", never "it's not X, it's Y", no follow lines).
@@ -609,6 +609,8 @@ matching `.music.json` (`source` `lyria` or `none`) and a Facebook caption namin
 These beds are not the CC registry's tracks and never enter `music_rotation.py`. Every other
 platform keeps the MacLeod track and its credit (December 3rd rule), and Pinterest stays silent.
 TexasAIDispatch carries `facebook_music.py` byte for byte.
+
+**SWITCHED OFF UNTIL THE OWNER APPROVES A SAMPLE (December 6th, 2026).** Nobody has heard a generated bed and each is a paid call, so `facebook_music.py` generates one only when `FACEBOOK_MUSIC_BEDS=1` is set, and no routine sets it. Until then every Texas Facebook copy carries the narration and sound effects it was built from, or silence, with `source` `none`, the same as Alaska. The library-track guard and the lane code stay. Turning it on is the owner's call.
 
 ## The public URL (AUTHORITATIVE)
 
