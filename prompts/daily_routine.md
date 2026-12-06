@@ -123,10 +123,23 @@ end card or swap in unlicensed or unlisted music. The Reel stays under 88 second
 **Pinterest gets its own copy (owner, December 3rd, 2026).** The Lubbock deck Reel pinned that day
 was muted for copyright: Pinterest's audio matcher ties the MacLeod library tracks to third-party
 claims and does not read the end card. The owner limited the fix to Pinterest and chose no music
-there. `--pinterest-out` writes the same frames a second time with no audio track and an end card
+there. `--pinterest-out` writes the same frames a second time with no music (only the voice, when the
+Reel is narrated) and an end card
 with no music credit, plus `deck_reel_pinterest.mp4.music.json` recording its SHA-256. Pinterest
 gets only that copy. Every other platform gets `deck_reel.mp4` with the MacLeod track and its credit, as before.
 The helper refuses a Pinterest video without a matching `.music.json`, so never write one by hand.
+**Every Reel is narrated (owner, December 6th, 2026: "idk why ur not using gemini tts and giving
+voice to the videos").** `deck_reel.py` voices each slide with Gemini TTS through
+`scripts/reel_voice.py`, in the daily film's voice, reading each headline and, while the Reel stays
+near 70 seconds, the first sentence of its body, word for word from `copy.json`. The music dips under
+the voice and returns between lines and on the end card. The Pinterest copy keeps the voice and has
+no music. The key is `GEMINI_API_KEY` in this routine's environment: never print it, pass it on a
+command line or write it anywhere. Read the JSON line's `voice` block. `used: true` with an
+`accuracy` at or above 0.85 is a clean read. `used: false` means the Reel shipped with music only;
+that never stops the edition, but put its `reason` word for word in the run record and the delivery
+draft so the owner sees it the next morning. Listen to the first five seconds of the file before
+upload as part of the probe below: a voice that is missing, clipped or buried under the music is a
+Reel defect to fix and re-render, not to post.
 **Facebook gets its own copy too (owner, December 6th, 2026: "I got blasted with people claiming
 monetary claims on the music").** Facebook's Rights Manager matches the audio of widely used library
 tracks, credit or not, so others' claims landed on our MacLeod Reels. Every `deck_reel.py` build also
@@ -140,7 +153,7 @@ its caption credits no library track. The helper refuses a Facebook video withou
 `.music.json` and a Facebook caption that names Kevin MacLeod, so never write one by hand. Report the
 copy's `source` and `lane` per post. Every other platform keeps `deck_reel.mp4` with the MacLeod
 track and its credit.
-The body copy is not in the Reel: it stays in the carousel and in the caption. If the plates fail,
+The rest of the body copy stays in the carousel and in the caption. If the plates fail,
 `deck_reel.py` falls back on its own to the whole released slides with the same pacing and music;
 record which mode its JSON line reports. Probe the file and look at one frame from each slide and
 the end card before upload: every headline whole and inside the frame, no slide's words doubled.
@@ -593,8 +606,9 @@ and constructions. Fix the words, never the check.
 checks the spec again and draws the brand cards (1080 by 1350, the flag-blue strip and star, the
 night field, Fraunces and Manrope): a cover listing the week's headlines, one card per move with its
 source named, and an end card with the Legislature countdown. It writes JPEGs, a PDF for LinkedIn
-and the roundup Reel through `deck_reel.py` (whole-card mode, licensed music, the credit end card,
-88 seconds at most), and `render.json` with every path and hash. Look at every card and one frame
+and the roundup Reel through `deck_reel.py` (whole-card mode, narrated with Gemini TTS exactly as
+the deck Reel is, licensed music under the voice, the credit end card, 88 seconds at most; record
+its `voice` block like the deck's), and `render.json` with every path and hash. Look at every card and one frame
 of each card in the Reel before upload, as for the deck. A Reel failure drops only the platforms
 that need it (below); report them BLOCKED.
 

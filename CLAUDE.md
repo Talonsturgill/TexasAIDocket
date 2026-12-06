@@ -576,6 +576,20 @@ checkout>`, uses a track from `oneoff_may_use`, and adds that date and track to 
 copies in the same change. Never pass `--music` to `deck_reel.py` to pick a favourite. Pinterest
 still gets no music (December 3rd rule).
 
+## Every Texas video is voiced (AUTHORITATIVE, owner, December 6th, 2026)
+
+*"idk why ur not using gemini tts and giving voice to the videos"*. The daily film in TexasAIDispatch
+is narrated through its own `lean.py voice`. The deck Reel and the roundup Reel are narrated inside
+`deck_reel.py` through `scripts/reel_voice.py`: Gemini TTS, the film's voice (Charon), headlines and
+body first sentences read word for word from `copy.json`, music ducked under the voice, Pinterest
+copy voice only with no music, and the Facebook copy keeps the voice (with no bed while beds are switched off). A
+one-off Reel (an announcement, a special) is built with
+`deck_reel.py` too, so it is narrated the same way. Narration text obeys the outgoing-writing rules
+(no dashes, colons or semicolons, never "pattern", never "it's not X, it's Y", no follow lines).
+The key is `GEMINI_API_KEY` in the routine's environment and is never printed or committed. Never
+time-stretch a voice: a read that will not fit is cut to headlines. A voice failure ships the Reel
+with music and names the reason in the run record.
+
 ## Facebook gets an original bed, never a library track (AUTHORITATIVE, owner, December 6th, 2026)
 
 *"On those Facebook posts that you posted, I got blasted with people claiming monetary claims on the

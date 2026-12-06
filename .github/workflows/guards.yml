@@ -1947,6 +1947,7 @@ jobs:
           # Chromium is the one the step above installed from the lock; Python's Playwright 1.56
           # drives the same build.
           python -m pip install --quiet --no-deps --requirement requirements-ci.txt --requirement requirements-carousel.txt
+          python scripts/reel_voice.py --self-test
           python scripts/deck_reel.py --selftest
           # The Facebook copy's bed, mix and helper check (owner, December 6th, 2026). Needs ffmpeg,
           # which this job installs and the social delivery job does not.
