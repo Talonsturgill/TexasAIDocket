@@ -123,11 +123,37 @@ end card or swap in unlicensed or unlisted music. The Reel stays under 88 second
 **Pinterest gets its own copy (owner, December 3rd, 2026).** The Lubbock deck Reel pinned that day
 was muted for copyright: Pinterest's audio matcher ties the MacLeod library tracks to third-party
 claims and does not read the end card. The owner limited the fix to Pinterest and chose no music
-there. `--pinterest-out` writes the same frames a second time with no audio track and an end card
+there. `--pinterest-out` writes the same frames a second time with no music (only the voice, when the
+Reel is narrated) and an end card
 with no music credit, plus `deck_reel_pinterest.mp4.music.json` recording its SHA-256. Pinterest
 gets only that copy. Every other platform gets `deck_reel.mp4` with the MacLeod track and its credit, as before.
 The helper refuses a Pinterest video without a matching `.music.json`, so never write one by hand.
-The body copy is not in the Reel: it stays in the carousel and in the caption. If the plates fail,
+**Every Reel is narrated (owner, December 6th, 2026: "idk why ur not using gemini tts and giving
+voice to the videos").** `deck_reel.py` voices each slide with Gemini TTS through
+`scripts/reel_voice.py`, in the daily film's voice, reading each headline and, while the Reel stays
+near 70 seconds, the first sentence of its body, word for word from `copy.json`. The music dips under
+the voice and returns between lines and on the end card. The Pinterest copy keeps the voice and has
+no music. The key is `GEMINI_API_KEY` in this routine's environment: never print it, pass it on a
+command line or write it anywhere. Read the JSON line's `voice` block. `used: true` with an
+`accuracy` at or above 0.85 is a clean read. `used: false` means the Reel shipped with music only;
+that never stops the edition, but put its `reason` word for word in the run record and the delivery
+draft so the owner sees it the next morning. Listen to the first five seconds of the file before
+upload as part of the probe below: a voice that is missing, clipped or buried under the music is a
+Reel defect to fix and re-render, not to post.
+**Facebook gets its own copy too (owner, December 6th, 2026: "I got blasted with people claiming
+monetary claims on the music").** Facebook's Rights Manager matches the audio of widely used library
+tracks, credit or not, so others' claims landed on our MacLeod Reels. Every `deck_reel.py` build also
+writes `deck_reel_facebook.mp4` beside the Reel (its JSON line's `facebook`): the same frames and the
+music-free end card, with no music while `FACEBOOK_MUSIC_BEDS` is unset (the default, so the copy carries the narration only), or once the owner switches it on an original bed `scripts/facebook_music.py` made for this post with Lyria
+(the `GEMINI_API_KEY` the voice uses), in one of six lanes picked by the story's mood (pop dance by
+default, then melodic hip hop, warm house, cinematic electronic for serious stories, disco pop for
+light ones, trapsoul as a rare test). When no bed can be made the copy carries no music and says why
+in its sidecar; it never falls back to a library track. Facebook gets only that copy, as a Reel, and
+its caption credits no library track. The helper refuses a Facebook video without a matching
+`.music.json` and a Facebook caption that names Kevin MacLeod, so never write one by hand. Report the
+copy's `source` and `lane` per post. Every other platform keeps `deck_reel.mp4` with the MacLeod
+track and its credit.
+The rest of the body copy stays in the carousel and in the caption. If the plates fail,
 `deck_reel.py` falls back on its own to the whole released slides with the same pacing and music;
 record which mode its JSON line reports. Probe the file and look at one frame from each slide and
 the end card before upload: every headline whole and inside the frame, no slide's words doubled.
@@ -331,6 +357,61 @@ Manifest examples (shape only): `"platform": "x", "placement": "feed", "segment_
 "placement": "feed", "segment_index": 2, "media_type": "photos", "media": [<one image>],
 "title": "<X extra 2>", "options": {}`.
 
+### Voice mode — OWNER APPROVAL, DECEMBER 6TH, 2026
+
+The owner approved an occasional brand voice for Texas AI Docket. It is a mode, not the default:
+most posts stay in the plain reporter voice above. Texas profile `default` only. Never Alaska.
+
+**What it sounds like.** The Docket talks straight to the reader like it knows exactly what it is,
+confident and a little amused. It may say out loud that the reader is scrolling or that Austin is
+about to get loud. It never apologizes for existing and never makes itself sound small. The model
+is a self-aware narrator who looks into the camera mid scene; borrow only that move, never any
+character's name, image, quotes or look from any film or comic.
+
+Three rules keep it from going left field:
+1. Every joke sits on top of a real fact from the released edition. If the fact comes out the joke
+   falls apart, which is how you know it belongs.
+2. Plain words a 22 year old and a 52 year old read the same way. No slang, no meme formats, no
+   forced lowercase. It leans toward younger readers through confidence and pace, never through
+   vocabulary.
+3. One wink per post. The rest is the news, clean.
+
+Approved samples (shape, not templates; never reuse their wording):
+- X: "Texas has 59 AI bills on file and the session hasn't even started. Lawmakers have read some of
+  them. We have read all of them. The Legislature opens January 12 and the next 140 days are going
+  to be long for a lot of people. We like this part."
+- X reply when someone asks who covers AI in Texas: "Here. Every day."
+- Reel first line: "You scrolled past three AI headlines today that had nothing to do with you.
+  This one is about the power grid you're running your phone on right now."
+
+**Where it runs.**
+- X runs loosest: up to about one in four X posts of an edition (the main post or an extra) may
+  carry the voice, and most replies.
+- Instagram, TikTok, Bluesky and YouTube get a light touch: now and then a first caption line or a
+  Reel's first spoken line, and comment replies.
+- LinkedIn never. It stays professional. Telegram, Pinterest and Stories stay plain.
+
+**Story types.** Good fits: the session countdown, absurd procurement and paperwork, stories the
+Docket had first, big tech moving into a small Texas town, a government document funnier than any
+joke. Never on deaths, injuries, layoffs, crime victims, health stories, anything about children,
+disasters, or a lawsuit with a real person on the hurt side. Those get the plain voice every time.
+
+**Guardrails (never break, in posts or replies).**
+- Never say or hint that the Docket is small, new, one person, automated or run by AI agents, and
+  never talk about how the work gets made. Answer the substance and move on. Self aware yes, self
+  deprecating no.
+- Wit aims at the take, the bill or the bureaucracy, never at a private person, their looks,
+  identity, family or anything they can't change. No slurs, no threats, no doxxing, no profanity.
+- No partisan side taking: laugh at a process, never at a party. No naming rival outlets to mock
+  them.
+- Stays factual: if a line needs a fact the edition does not carry, cut the line.
+- Every copy rule above still holds: no em or en dash, semicolon or colon, never the word
+  "pattern", never the "it's not X, it's Y" construction, no question hooks, no follow lines.
+
+This applies to the deck's X posts, the velocity lane's posts and every other Texas caption this
+routine writes. Comment replies run once a day from the film routine in the TexasAIDispatch repository, so this
+routine sends none.
+
 ### Threads, Bluesky, Pinterest, Telegram and Discord — OWNER UPDATE, DECEMBER 1ST, 2026
 
 **Threads dropped, owner, December 5th, 2026.** Texas does not post to Threads any more. Write no Threads copy and submit no Threads delivery, daily or weekly. The helper reports it `dropped by the owner` and, if a Threads delivery is ever submitted, skips it with state `SKIPPED`, `skip_reason` `dropped by the owner`, exit 4, before any claim or POST. Record Threads as SKIPPED (dropped by the owner) and never treat it as a missing or failed destination. The Threads rules below stay only as a record.
@@ -525,8 +606,9 @@ and constructions. Fix the words, never the check.
 checks the spec again and draws the brand cards (1080 by 1350, the flag-blue strip and star, the
 night field, Fraunces and Manrope): a cover listing the week's headlines, one card per move with its
 source named, and an end card with the Legislature countdown. It writes JPEGs, a PDF for LinkedIn
-and the roundup Reel through `deck_reel.py` (whole-card mode, licensed music, the credit end card,
-88 seconds at most), and `render.json` with every path and hash. Look at every card and one frame
+and the roundup Reel through `deck_reel.py` (whole-card mode, narrated with Gemini TTS exactly as
+the deck Reel is, licensed music under the voice, the credit end card, 88 seconds at most; record
+its `voice` block like the deck's), and `render.json` with every path and hash. Look at every card and one frame
 of each card in the Reel before upload, as for the deck. A Reel failure drops only the platforms
 that need it (below); report them BLOCKED.
 
@@ -537,7 +619,8 @@ helper schedules each into that platform's next free hot slot after the daily ed
 is fresh for each platform, from the spec's facts only, under every copy rule of this file: no
 link, URL or domain in the text, no em or en dash, semicolon or colon, never "pattern", never
 "it's not X, it's Y", zero or one real hashtag, and no follow line.
-- **Instagram and Facebook**, the Reel. Reels are where these accounts reach people. The caption's
+- **Instagram and Facebook**, the Reel (Facebook gets `roundup_reel_facebook.mp4`, the copy with its
+  own original bed, as for the deck, and no music credit in its caption). Reels are where these accounts reach people. The caption's
   first line names the week's single biggest move in plain words, then one short line per other
   move.
 - **YouTube**, the Reel as a Short. Title of about 60 characters a Texan would search, such as
@@ -681,8 +764,9 @@ or story-every-day line, no link in the post body. Every caption names the sourc
 **5. Route and schedule through the helper.** One upload per platform, each with the post's edition
 ID and segment 0, through `scripts/upload_post_rest.py` exactly as the daily edition's (dry run, then
 upload, durable claims, receipts, reconciliation):
-- video `reel.mp4` to LinkedIn, Facebook (Reel), Instagram (Reel), TikTok and YouTube (with
-  `youtube_title` and `youtube_description`, the MacLeod credit in the description);
+- video `reel.mp4` to LinkedIn, Instagram (Reel), TikTok and YouTube (with `youtube_title` and
+  `youtube_description`, the MacLeod credit in the description), and `reel_facebook.mp4`, the copy
+  `deck_reel.py` wrote beside it with its own original bed, to Facebook (Reel) with no music credit;
 - the hero art to X, Bluesky and Telegram;
 - a silent pin to Pinterest: the hero art, or `reel_pinterest.mp4` when the story is motion first,
   on the brand board, linked to the story's page on texasaidocket.com when one exists;
@@ -713,7 +797,9 @@ segments in order and verify each before continuing. Facebook's full-length feed
 VIDEO, not REELS, so a long film is not silently truncated. Never put the full long film into a
 single Story slot. The deck posts no Story frames (owner, November 30th, 2026): the nine-slide Story sets reached
 almost no one on either account and used up Facebook's 25 posts a day. Record the deck's Story
-placements as NOT_APPLICABLE. The deck Reel goes to the feed only.
+placements as NOT_APPLICABLE. The deck Reel goes to the feed only. Any Facebook Story video is cut
+from the Facebook copy with `python3 scripts/facebook_music.py segment --from <copy> --out-dir <dir>`,
+never from a file carrying the MacLeod track (owner, December 6th, 2026).
 
 For each Instagram Story set `media_type=STORIES`; for each Facebook Story set
 `facebook_media_type=STORIES` and the verified `facebook_page_id`. Each request contains one

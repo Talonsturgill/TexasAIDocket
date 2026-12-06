@@ -39,6 +39,21 @@ same frames are also written to a second file with no audio track and an end car
 credit. A sidecar `<file>.music.json` records the file's SHA-256 and that it carries no music, and
 the Upload-Post helper refuses a Pinterest video without one.
 
+Owner, December 6th, 2026: "idk why ur not using gemini tts and giving voice to the videos". Every
+Reel this file makes is now narrated with Gemini TTS (scripts/reel_voice.py), in the daily film's
+voice. Each slide's headline is read, plus its body's first sentence while the Reel stays near
+VOICE_TARGET_SECONDS, word for word from copy.json. A slide holds until its line is done, the music
+dips under the voice and comes back up between lines and on the end card, and the Pinterest copy
+keeps the voice with no music (speech is not what Pinterest muted). If no voice can be made (no
+GEMINI_API_KEY, the API down, a soundcheck that heard the wrong words twice), the Reel ships with
+music only and the JSON line's `voice.reason` says why, so the run reports it.
+
+Owner, December 6th, 2026: Facebook Reels drew copyright money claims on the MacLeod tracks, which
+the owner had to dispute by hand. Every build also writes `<out stem>_facebook.mp4` (or
+--facebook-out): the same frames and music-free end card, with an original bed made for this post
+by scripts/facebook_music.py and its own sidecar. Facebook takes only that copy; every other
+platform keeps the MacLeod track and its credit.
+
 Without plates (the plate render failed), it falls back to the released slides whole, centred
 over a blurred copy of themselves, with the same reading-pace holds and the same music.
 It never edits the released artwork's content, never adds a claim, and never exceeds 88 seconds.
@@ -67,7 +82,9 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import facebook_music  # noqa: E402
 import music_rotation  # noqa: E402
+import reel_voice  # noqa: E402
 
 FONTS = REPO / "assets" / "fonts"
 MUSIC = REPO / "assets" / "reel" / "music.json"
@@ -81,6 +98,11 @@ WORDS_PER_SECOND = 3.0      # relaxed reading pace for display type
 LOOK_SECONDS = 1.8          # plus time to take in the art
 COVER_EXTRA = 0.8
 LUFS = -15.0
+VOICE_TARGET_SECONDS = 70.0   # a narrated Reel aims here; MAX_SECONDS is the hard platform cap
+VOICE_LEAD = 0.3            # the line starts this long after its slide begins to fade up
+VOICE_ROOM = 0.9            # a slide holds at least its line plus this (the gap and the fade)
+DUCK_UNDER_VOICE_DB = -14.0  # music under speech, relative to the voice
+MUSIC_BETWEEN_DB = -4.0      # music between lines and on the end card, relative to the voice
 
 # Layout, in frame pixels. Instagram and Facebook draw their own chrome over the top ~200 px, the
 # bottom ~450 px and down the right edge, so every word sits between y 230 and 700 and x 70 and
@@ -180,10 +202,11 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def write_music_sidecar(video: Path) -> Path:
+def write_music_sidecar(video: Path, voice: bool = False) -> Path:
     """Record that this file carries no music, so the Pinterest upload can check it."""
     side = video.with_name(video.name + ".music.json")
-    side.write_text(json.dumps({"video_sha256": sha256_file(video), "source": "none"}, indent=1))
+    side.write_text(json.dumps({"video_sha256": sha256_file(video), "source": "none", "voice": voice},
+                               indent=1))
     return side
 
 
@@ -206,6 +229,125 @@ def render_audio(src: Path, seconds: float, out: Path, tmp: Path) -> None:
     run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af",
          f"volume={gain:.2f}dB,alimiter=limit=0.84:level=false", "-c:a", "aac", "-b:a", "192k",
          str(out)])
+
+
+def read_wav(path: Path) -> tuple[np.ndarray, int]:
+    import wave
+    with wave.open(str(path), "rb") as w:
+        rate, ch = w.getframerate(), w.getnchannels()
+        x = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype(np.float64) / 32768.0
+    return x.reshape(-1, ch), rate
+
+
+def write_wav(path: Path, x: np.ndarray, rate: int) -> None:
+    import wave
+    x = x if x.ndim == 2 else x[:, None]
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(x.shape[1])
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
+
+
+def lufs_of(x: np.ndarray, rate: int, tmp: Path) -> float:
+    probe_wav = tmp / "lufs_probe.wav"
+    write_wav(probe_wav, x, rate)
+    return integrated_lufs(probe_wav)
+
+
+def voice_activity(v: np.ndarray, rate: int) -> np.ndarray:
+    """A smooth 0 to 1 curve that is 1 while the narrator speaks, for ducking the music."""
+    win = int(rate * 0.02)
+    n = len(v) // win + 1
+    pad = np.zeros(n * win)
+    pad[:len(v)] = v
+    rms = np.sqrt(np.mean(pad.reshape(n, win) ** 2, axis=1) + 1e-12)
+    on = (20 * np.log10(rms) > -42).astype(float)
+    hold = int(0.3 / 0.02)                       # bridge the short breaths inside a line
+    on = np.convolve(on, np.ones(2 * hold + 1), mode="same") > 0
+    curve = np.zeros(n)
+    level = 0.0
+    for i, target in enumerate(on.astype(float)):
+        k = 0.35 if target > level else 0.06     # quick dip, slow return
+        level += (target - level) * k
+        curve[i] = level
+    return np.repeat(curve, win)[:len(v)]
+
+
+def mix_voice(music_raw: Path, voice: np.ndarray, out: Path, tmp: Path,
+              pinterest_out: Path | None = None) -> dict:
+    """Voice on top, music ducked under it, mastered to LUFS behind a limiter."""
+    music, rate = read_wav(music_raw)
+    if rate != reel_voice.RATE:
+        raise SystemExit("deck_reel: the music bed was not rendered at 48 kHz")
+    n = min(len(music), len(voice))
+    music, voice = music[:n], voice[:n]
+    v_lufs = lufs_of(voice, rate, tmp)
+    m_lufs = lufs_of(music, rate, tmp)
+    duck = voice_activity(voice, rate)
+    rel_db = MUSIC_BETWEEN_DB + (DUCK_UNDER_VOICE_DB - MUSIC_BETWEEN_DB) * duck
+    gain = 10 ** ((v_lufs - m_lufs + rel_db) / 20)
+    mixed = music * gain[:, None] + voice[:, None]
+    master = LUFS - lufs_of(mixed, rate, tmp)
+    wav = tmp / "mix.wav"
+    write_wav(wav, mixed * 10 ** (master / 20) * 0.9, rate)
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-af", "alimiter=limit=0.84:level=false",
+         "-c:a", "aac", "-b:a", "192k", str(out)])
+    if pinterest_out:
+        vo = np.repeat(voice[:, None], 2, axis=1)
+        g = LUFS - lufs_of(vo, rate, tmp)
+        wav_p = tmp / "voice_only.wav"
+        write_wav(wav_p, vo * 10 ** (g / 20) * 0.9, rate)
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(wav_p), "-af", "alimiter=limit=0.84:level=false",
+             "-c:a", "aac", "-b:a", "192k", str(pinterest_out)])
+    return {"music_under_voice_db": DUCK_UNDER_VOICE_DB, "music_between_lines_db": MUSIC_BETWEEN_DB}
+
+
+def narrate(rows: list[dict], read_holds: list[float], synth=None, transcribe=None) -> tuple[dict | None, list[float], str]:
+    """Voice every slide and stretch the holds to fit each line. Returns (voice, holds, reason)."""
+    n = len(rows)
+    budget = VOICE_TARGET_SECONDS - END_CARD + FADE * n - VOICE_ROOM * n
+    lines = reel_voice.plan_lines(rows, max(0.0, budget))
+    heads = reel_voice.plan_lines(rows, 0.0)
+    reason = ""
+    for attempt in range(2):
+        try:
+            v = reel_voice.voice_lines(lines, synth, transcribe)
+        except reel_voice.VoiceUnavailable as e:
+            return None, read_holds, str(e)
+        acc = v.get("accuracy")
+        if acc is not None and acc < reel_voice.ACCURACY_FLOOR:
+            reason = f"the soundcheck heard {acc:.0%} of the words, under {reel_voice.ACCURACY_FLOOR:.0%}"
+            continue
+        # Never speed a read up. A Reel that would run past the cap reads headlines on its
+        # longest slides instead, one slide at a time, measured again each time.
+        for _ in range(n + 1):
+            holds = [max(h, s + VOICE_ROOM) if s else h for h, s in zip(read_holds, v["seconds"])]
+            if total_seconds(holds) <= MAX_SECONDS:
+                return v, holds, ""
+            longer = [i for i in range(n) if v["lines"][i] != heads[i]]
+            if not longer:
+                return None, read_holds, "even the headlines alone read longer than the Reel can run"
+            i = max(longer, key=lambda k: v["seconds"][k])
+            lines = list(v["lines"])
+            lines[i] = heads[i]
+            try:
+                one = reel_voice.voice_lines([lines[i]], synth, None)
+            except reel_voice.VoiceUnavailable as e:
+                return None, read_holds, str(e)
+            v["takes"][i], v["seconds"][i], v["lines"] = one["takes"][0], one["seconds"][0], lines
+        return None, read_holds, "the narrated Reel would not fit under the cap"
+    return None, read_holds, reason
+
+
+def voice_track(v: dict, starts: list[float], seconds: float) -> np.ndarray:
+    rate = reel_voice.RATE
+    track = np.zeros(int(round(seconds * rate)) + rate)
+    for take, st in zip(v["takes"], starts):
+        if len(take):
+            a = int(round((st + VOICE_LEAD) * rate))
+            track[a:a + len(take)] += take[:max(0, len(track) - a)]
+    return track[:int(round(seconds * rate))]
 
 
 # ---------------------------------------------------------------- pictures
@@ -376,7 +518,8 @@ def load_copy(path: Path | None, n: int) -> tuple[list[dict], str | None]:
 
 def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: Path | None = None,
           day: Date | None = None, music: Path | None = None,
-          pinterest_out: Path | None = None, lane: str = "deck") -> dict:
+          pinterest_out: Path | None = None, lane: str = "deck", facebook_out: Path | None = None,
+          voice: bool = True, voice_synth=None, voice_transcribe=None) -> dict:
     if not slides:
         raise SystemExit("deck_reel: no slides given")
     for s in slides:
@@ -393,6 +536,11 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
     typeset = bool(plates) and all(plates)
     accent = readable_accent(accent_hex)
     holds = plan([r["headline"] for r in rows]) if copy else [5.0] * len(slides)
+    spoken, voice_reason = None, "turned off for this render"
+    if voice and copy:
+        spoken, holds, voice_reason = narrate(rows, holds, voice_synth, voice_transcribe)
+    elif voice:
+        voice_reason = "no copy.json, so there are no checked words to read"
     seconds = total_seconds(holds)
     n = len(slides)
     scenes = []
@@ -403,7 +551,9 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
     track = None if music else pick_track(day or Date.today(), lane)
     card = end_card(Image.open(plates[-1] if typeset else slides[-1]), track)
     # The Pinterest copy carries no music, so its end card credits none.
-    card_p = end_card(Image.open(plates[-1] if typeset else slides[-1]), None) if pinterest_out else None
+    # So does the Facebook copy, which gets an original bed made for this post (scripts/facebook_music.py).
+    facebook_out = facebook_out or out.with_name(out.stem + "_facebook.mp4")
+    card_p = end_card(Image.open(plates[-1] if typeset else slides[-1]), None)
     starts, t0 = [], 0.0
     for h in holds:
         starts.append(t0)
@@ -414,6 +564,13 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
         tmp = Path(tmpd)
         audio = tmp / "music.m4a"
         render_audio(REPO / track["file"] if track else music, seconds, audio, tmp)
+        audio_p = None
+        mix_facts = {}
+        if spoken:
+            audio = tmp / "mix.m4a"
+            audio_p = tmp / "voice.m4a"   # Pinterest takes it alone, Facebook under its own bed
+            mix_facts = mix_voice(tmp / "music_raw.wav", voice_track(spoken, starts, seconds), audio,
+                                  tmp, audio_p)
 
         def encoder(dest: Path) -> subprocess.Popen:
             return subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
@@ -423,7 +580,7 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
         video = tmp / "video.mp4"
         video_p = tmp / "video_pinterest.mp4"
         enc = encoder(video)
-        enc_p = encoder(video_p) if pinterest_out else None
+        enc_p = encoder(video_p)
         for k in range(frames):
             t = k / FPS
             frame = None
@@ -455,9 +612,19 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
         run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-i", str(audio), "-map", "0:v",
              "-map", "1:a", "-c:v", "copy", "-c:a", "copy", "-shortest", "-movflags", "+faststart",
              str(out)])
-        if pinterest_out:
+        # The music-free copy: the voice alone when the Reel is narrated, silence when it is not.
+        # Pinterest takes it as is, and the Facebook copy lays its own original bed under it.
+        no_music = pinterest_out or tmp / "no_music.mp4"
+        if audio_p:
+            run(["ffmpeg", "-y", "-v", "error", "-i", str(video_p), "-i", str(audio_p), "-map", "0:v",
+                 "-map", "1:a", "-c:v", "copy", "-c:a", "copy", "-shortest", "-movflags", "+faststart",
+                 str(no_music)])
+        else:
             run(["ffmpeg", "-y", "-v", "error", "-i", str(video_p), "-map", "0:v", "-c:v", "copy",
-                 "-an", "-movflags", "+faststart", str(pinterest_out)])
+                 "-an", "-movflags", "+faststart", str(no_music)])
+        headlines = " ".join(r["headline"] for r in rows)
+        fb = facebook_music.make_copy(no_music, facebook_out, headlines,
+                                      f"{lane}:{day or Date.today()}:{out.name}:{headlines}")
     meta = probe(out)
     v = next(s for s in meta["streams"] if s["codec_type"] == "video")
     dur = float(meta["format"]["duration"])
@@ -465,7 +632,12 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
              "slides": n, "mode": "typeset" if typeset else "whole-slides",
              "holds": [round(h, 2) for h in holds],
              "audio": any(s["codec_type"] == "audio" for s in meta["streams"]),
-             "music": {"id": track["id"], "lane": lane, "credit": credit_lines(track)} if track else str(music)}
+             "music": {"id": track["id"], "lane": lane, "credit": credit_lines(track)} if track else str(music),
+             "voice": ({"used": True, "voice": spoken["voice"], "lines": spoken["lines"],
+                        "seconds": spoken["seconds"], "accuracy": spoken.get("accuracy"),
+                        **({"soundcheck": spoken["soundcheck"]} if spoken.get("soundcheck") else {}),
+                        **mix_facts}
+                       if spoken else {"used": False, "reason": voice_reason})}
     if (v["width"], v["height"]) != (W, H):
         raise SystemExit(f"deck_reel: rendered {v['width']}x{v['height']}, not {W}x{H}")
     if dur > MAX_SECONDS + 0.3:
@@ -478,14 +650,32 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
         raise SystemExit(f"deck_reel: the music is too quiet to hear ({loud:.1f} LUFS)")
     if pinterest_out:
         pm = probe(pinterest_out)
-        if any(s["codec_type"] == "audio" for s in pm["streams"]):
-            raise SystemExit("deck_reel: the Pinterest copy has an audio track")
+        has_audio = any(s["codec_type"] == "audio" for s in pm["streams"])
+        if has_audio != bool(spoken):
+            raise SystemExit("deck_reel: the Pinterest copy should carry the voice and nothing else"
+                             if spoken else "deck_reel: the Pinterest copy has an audio track")
         if abs(float(pm["format"]["duration"]) - dur) > 0.5:
             raise SystemExit("deck_reel: the Pinterest copy runs a different length")
-        side = write_music_sidecar(pinterest_out)
+        side = write_music_sidecar(pinterest_out, voice=bool(spoken))
         facts["pinterest"] = {"path": str(pinterest_out), "sha256": sha256_file(pinterest_out),
-                              "sidecar": str(side), "music": {"source": "none"}}
+                              "sidecar": str(side), "music": {"source": "none"}, "voice": bool(spoken)}
+    if abs(fb["music"]["seconds"] - dur) > 0.5:
+        raise SystemExit("deck_reel: the Facebook copy runs a different length")
+    facts["facebook"] = {k: fb[k] for k in ("path", "sha256", "sidecar")}
+    facts["facebook"]["music"] = {k: fb["music"].get(k) for k in ("source", "lane", "reason")}
+    facts["facebook"]["voice"] = bool(spoken)
     return facts
+
+
+def read_wav_from(video: Path, tmp: Path) -> tuple[np.ndarray, int]:
+    wav = tmp / (video.stem + "_probe.wav")
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-vn", "-ac", "1", "-ar", "48000", str(wav)])
+    x, rate = read_wav(wav)
+    return x[:, 0], rate
+
+
+def rms_db(x: np.ndarray) -> float:
+    return float(20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-12))
 
 
 def selftest() -> int:
@@ -531,20 +721,56 @@ def selftest() -> int:
             rows[f"S{i + 1}"] = {"n": i + 1, "kicker": "Test kicker",
                                  "headline": f"Headline number {i + 1} costs $1,234,567"}
         (t / "copy.json").write_text(json.dumps({"slides": rows}))
-        a = build(slides, t / "reel.mp4", t / "copy.json", plates, Date(2026, 12, 3))
+        a = build(slides, t / "reel.mp4", t / "copy.json", plates, Date(2026, 12, 3), voice=False)
         check(f"three typeset slides render {W}x{H} with music at {a['lufs']} LUFS, {a['seconds']} s",
               a["mode"] == "typeset" and a["audio"] and (a["width"], a["height"]) == (W, H))
         p = build(slides, t / "reel3.mp4", t / "copy.json", plates, Date(2026, 12, 3),
-                  pinterest_out=t / "reel3_pinterest.mp4")
+                  pinterest_out=t / "reel3_pinterest.mp4", voice=False)
         side = json.loads(Path(p["pinterest"]["sidecar"]).read_text())
         silent = not any(s["codec_type"] == "audio" for s in probe(t / "reel3_pinterest.mp4")["streams"])
         check("the Pinterest copy has no audio and a sidecar that matches it",
               silent and side["source"] == "none" and side["video_sha256"] == sha256_file(t / "reel3_pinterest.mp4"))
+        check("the Facebook copy sits beside the Reel and clears the Facebook check",
+              Path(p["facebook"]["path"]) == t / "reel3_facebook.mp4"
+              and facebook_music.cleared(t / "reel3_facebook.mp4") == []
+              and p["facebook"]["music"]["source"] in facebook_music.SOURCES)
         check("the main Reel still carries the licensed track and its credit",
               bool(p["music"]["credit"]) and sha256_file(t / "reel3.mp4") != sha256_file(t / "reel3_pinterest.mp4"))
-        b = build(slides, t / "reel2.mp4", t / "copy.json", t / "none", Date(2026, 12, 3))
+        b = build(slides, t / "reel2.mp4", t / "copy.json", t / "none", Date(2026, 12, 3), voice=False)
         check("without plates it falls back to whole slides, still with music",
               b["mode"] == "whole-slides" and b["audio"])
+        # The narrated Reel, with a speech-shaped stand-in so the test never calls the API.
+        for k in rows:
+            rows[k]["body"] = "The agency says the system went live in October. It flags every case."
+        (t / "copy.json").write_text(json.dumps({"slides": rows}))
+        nv = build(slides, t / "reel4.mp4", t / "copy.json", plates, Date(2026, 12, 3),
+                   pinterest_out=t / "reel4_pinterest.mp4", voice_synth=reel_voice.stub_synth)
+        vo = nv["voice"]
+        check(f"the narrated Reel carries a voice on every slide ({nv['seconds']} s, {nv['lufs']} LUFS)",
+              vo["used"] and len(vo["lines"]) == 3 and all(vo["seconds"]))
+        check("every slide holds until its line is done",
+              all(h >= s + VOICE_ROOM - 0.01 for h, s in zip(nv["holds"], vo["seconds"])))
+        check("the narrated Reel stays loud enough and under the cap",
+              nv["lufs"] >= LUFS - 2 and nv["seconds"] <= MAX_SECONDS + 0.3)
+        pv = probe(t / "reel4_pinterest.mp4")
+        side = json.loads((t / "reel4_pinterest.mp4.music.json").read_text())
+        check("the Pinterest copy keeps the voice, with no music, and its sidecar says so",
+              any(s["codec_type"] == "audio" for s in pv["streams"]) and side["source"] == "none"
+              and side["voice"] is True)
+        fv = probe(t / "reel4_facebook.mp4")
+        check("the Facebook copy keeps the voice too, with no library track",
+              any(s["codec_type"] == "audio" for s in fv["streams"]) and nv["facebook"]["voice"] is True
+              and facebook_music.cleared(t / "reel4_facebook.mp4") == [])
+        # Music under speech sits well below music on the end card, where nobody is talking.
+        mixed, rate = read_wav_from(t / "reel4.mp4", t)
+        under = rms_db(mixed[int(rate * 1.0):int(rate * 2.0)])
+        card = rms_db(mixed[-int(rate * 2.5):-int(rate * 1.0)])
+        check(f"the voice sits well above the music as the end card fades ({under:.1f} vs {card:.1f} dBFS)",
+              under > card)
+        empty = build(slides, t / "reel5.mp4", t / "copy.json", plates, Date(2026, 12, 3),
+                      voice_synth=lambda line: (_ for _ in ()).throw(reel_voice.VoiceUnavailable("test outage")))
+        check("a voice outage still ships the Reel with music and names why",
+              empty["audio"] and not empty["voice"]["used"] and "test outage" in empty["voice"]["reason"])
     print("deck_reel selftest: " + ("clean" if good else "FAILED"))
     return 0 if good else 1
 
@@ -561,6 +787,11 @@ def main() -> int:
     ap.add_argument("--music", type=Path, help="override the licensed rotation with one file")
     ap.add_argument("--pinterest-out", type=Path,
                     help="also write the Pinterest copy, same frames, no music, no credit")
+    ap.add_argument("--no-voice", action="store_true",
+                    help="render without narration (tests only; production Reels are narrated)")
+    ap.add_argument("--facebook-out", type=Path,
+                    help="where the Facebook copy goes (default <out stem>_facebook.mp4): same frames, "
+                         "no library track, an original bed made for this post")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -568,7 +799,8 @@ def main() -> int:
     if not a.out:
         ap.error("--out is required")
     day = Date.fromisoformat(a.date) if a.date else None
-    print(json.dumps(build(a.slides, a.out, a.copy, a.plates_dir, day, a.music, a.pinterest_out, a.lane)))
+    print(json.dumps(build(a.slides, a.out, a.copy, a.plates_dir, day, a.music, a.pinterest_out, a.lane,
+                           a.facebook_out, voice=not a.no_voice)))
     return 0
 
 

@@ -412,6 +412,35 @@ def pinterest_music_cleared(path):
             'a Pinterest video must carry no music, not ' + repr(record.get('source')))
 
 
+
+# Facebook (owner, December 6th, 2026): "I got blasted with people claiming monetary claims on the
+# music". Rights Manager matches the audio of widely used library tracks, credit or not, so a Texas
+# Facebook video must be the Facebook copy, whose bed scripts/facebook_music.py made for that one
+# post (or none), as its sidecar <file>.music.json records with the file's SHA-256. Every other
+# platform keeps the MacLeod track and its credit, so the Facebook caption must not credit it.
+FACEBOOK_MUSIC_SOURCES = {'lyria', 'none'}
+LIBRARY_CREDIT = re.compile(r'kevin\s+macleod|incompetech', re.I)
+
+
+def facebook_music_cleared(path):
+    side = path.with_name(path.name + '.music.json')
+    require(side.is_file(), 'a Texas Facebook video must be the Facebook copy with its own music '
+            '(its ' + side.name + ' is missing)')
+    try:
+        record = json.loads(side.read_text())
+    except (OSError, ValueError):
+        record = None
+    require(isinstance(record, dict), side.name + ' is not a JSON object')
+    require(record.get('video_sha256') == file_hash(path), side.name + ' does not match this video')
+    require(record.get('source') in FACEBOOK_MUSIC_SOURCES,
+            'a Texas Facebook video must carry an original bed or no music, not ' + repr(record.get('source')))
+
+
+def facebook_copy_cleared(title, options):
+    for text in [title, *(v for v in options.values() if isinstance(v, str))]:
+        require(not LIBRARY_CREDIT.search(text or ''),
+                'a Texas Facebook caption credits no library track (the Facebook copy carries none)')
+
 def new_platform_contract(platform, placement, kind, media, title, options, raw_options):
     """Validate a Threads, Bluesky, Pinterest, Telegram or Discord post in place.
 
@@ -814,6 +843,11 @@ def build(manifest):
     if platform == 'facebook':
         expected_page = '113073681274871'
         require(str(options.get('facebook_page_id', '')) == expected_page, 'verified bound Facebook Page ID required')
+        if user == 'default':
+            facebook_copy_cleared(manifest['title'], options)
+            if kind == 'video':
+                for item in media:
+                    facebook_music_cleared(Path(item['path']))
         reel = 'REELS' if routine == 'carousel' else 'VIDEO'  # the deck Reel is capped at 88 s, inside the 90 s Facebook takes as a Reel
         fixed('facebook_media_type', 'STORIES' if placement == 'story' else (reel if kind == 'video' else 'POSTS'))
         if kind == 'video':
