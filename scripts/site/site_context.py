@@ -268,6 +268,18 @@ SOCIALS = [
      "2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"),
 ]
 SAME_AS = [url for _name, url, _path in SOCIALS]
+# PROFILES WITH NO ICON IN THE ROW YET. Each is the brand's own account, opened December 2nd,
+# 2026. `sameAs` is the entity claim Google reads to tie the brand's profiles to the site, so a
+# profile belongs here the day it exists, whether or not the footer has a drawing for it yet.
+SAME_AS += ["https://bsky.app/profile/texasaidocket.bsky.social",
+            "https://www.pinterest.com/texasaidocket/"]
+
+# A PAGE THAT EXISTS FOR READERS AND NOT FOR SEARCH. A county with nothing on the record is a
+# page with a map and the sentence that nothing was found, and three hundred of them tell a
+# crawler the site is mostly empty. `follow` keeps the links on it counted. The sitemap leaves
+# such a page out, and `seo_check.py` holds the two to the same rule.
+ROBOTS_NOINDEX = '\n<meta name="robots" content="noindex,follow">'
+
 
 # THE CONTACT CONTROL IS NOT A PROFILE, AND IS DELIBERATELY NOT IN `SOCIALS`.
 #
@@ -717,7 +729,8 @@ def page(*, title: str, desc: str, body: str, depth: int, active: str,
          today: str, canonical: str, extra_ld: list | None = None,
          home_page: bool = False, body_class: str = "", og_image: str = "og.png",
          og_alt: str | None = None, revised: bool = True,
-         og_type: str = "website", extra_css: str = "") -> str:
+         og_type: str = "website", extra_css: str = "",
+         noindex: bool = False) -> str:
     p = rel(depth)
     # `""` USED TO MEAN TWO THINGS AND ONE OF THEM WAS A LIE. It is Home's own href, and it
     # was also what a page with no nav entry passed to mean "none of these". So every item
@@ -786,7 +799,7 @@ def page(*, title: str, desc: str, body: str, depth: int, active: str,
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{SITE_URL}/{_canonical(canonical)}">{_verification()}
+<link rel="canonical" href="{SITE_URL}/{_canonical(canonical)}">{_verification()}{ROBOTS_NOINDEX if noindex else ""}
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="{og_type}">

@@ -98,7 +98,9 @@ def agency_ai_index(data: dict, today: str) -> str:
     return page(
         # THE TITLE SAYS WHAT A SEARCHER TYPES. The heading asks the reader's question, and
         # the title carries the words someone looking for this register would use.
-        title=f"Texas state agency AI purchases and contracts · {SITE_NAME}",
+        title=(f"Texas state agency AI purchases and contracts, {ag.n0(len(buys))} orders "
+               f"tracked · {SITE_NAME}" if buys else
+               f"Texas state agency AI purchases and contracts · {SITE_NAME}"),
         desc="Texas state agency AI purchases and contracts, read every morning from the "
              "sales reports vendors file with the Department of Information Resources.",
         body=body, depth=1, active=None, today=today,
