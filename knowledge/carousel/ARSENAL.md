@@ -28,6 +28,7 @@
 
 | section | tools |
 |---|---|
+| one | `machine_due.py` |
 | daily | `reel_plates.py` |
 | costs | `render.py` |
 | nonnegotiables | `bespoke_check.py`, `caption_check.py`, `docket_build.py`, `gridwatch_page.py`, `house_style_check.py`, `shipped_check.py`, `waterwatch_page.py`, `word_ban.py` |
@@ -492,7 +493,7 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 | `scripts/carousel/layout_check.py` | Is there an IMAGE on this frame, and did the deck turn the page? | --run-dir --date --require --self-test --prose | CI, shipped | 9, artwork, bespoke, 11, 12, 12b |
 | `scripts/carousel/ledger_check.py` | the variety ledgers are DERIVED, so they are re-derived and compared. | --date --ledger-dir --self-test --exclusions --derive | shipped |  |
 | `scripts/carousel/locator_trace.py` | where in a document a frame says something is, is itself a claim. | --date --run --all --self-test | shipped |  |
-| `scripts/carousel/machine_due.py` | is the weekly machine pass due today? | --date --self-test | CI self-test | 17 |
+| `scripts/carousel/machine_due.py` | is the weekly machine pass due today? | --date --self-test | CI self-test | one, 17 |
 | `scripts/carousel/measure_shipped.py` | write a run's measurements.json from the frames it SHIPPED. | --run --check --self-test | CI, shipped | 16 |
 | `scripts/carousel/native_crops.py` | Cut and verify native-size review tiles without changing the full-frame pixels. |  |  |  |
 | `scripts/carousel/noun_trace.py` | a named thing on a slide has to come from a source. | --date --run --all --self-test | CI self-test, shipped | 12b |
@@ -596,11 +597,11 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 | service | how the routine uses it | sections |
 |---|---|---|
 | Subagents (Task/Agent tool) | the fixed fan-out in NON-NEGOTIABLES 11; agents are leaf workers | nonnegotiables, 2, 6, artwork, 10, bespoke, 12, 14b, 15, 17 |
-| WebSearch | scouts and the craft refresh | 1, 4 |
+| WebSearch | scouts and the craft refresh | daily, 1, 4 |
 | WebFetch / HTTP fetch | primary sources; robots.txt re-checked per host | nonnegotiables, context, 0, 3, 4, 6, 9, 16, 17 |
-| Gmail connector | create_draft with htmlBody, then get_draft; DRAFT ONLY | weekly, daily, 16, 17, 19, success |
+| Gmail connector | create_draft with htmlBody, then get_draft; DRAFT ONLY | daily, 16, 17, 19, success |
 | Supabase connector | the scanner's daily ceiling query, read only | 7 |
-| GitHub (git, PR, checks) | push via scripts/shared/push.sh, PR ready, merge on green head SHA | role, 0, 16, 17, 18 |
+| GitHub (git, PR, checks) | push via scripts/shared/push.sh, PR ready, merge on green head SHA | daily, role, 0, 16, 17, 18 |
 | Headless browser (render.py) | Chromium via the carousel-engine skill | costs, 10.5, 11, 12, 14b, 15 |
 | Node | TXLAYOUT.check before dossiers; the article edition suite | artwork, 14b, 16 |
 
