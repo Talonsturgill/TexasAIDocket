@@ -9,7 +9,7 @@
  * (CH.start), and hands a frame the helpers below. There is no drawFrame.
  *
  * THE ACCENT. Factory gold, set in N.ACCENT below, with its ONE meaning written in out/2026-12-06/accent.json and copied word for
- * word into every brief: work finished in the Houston factory before the container ships.
+ * word into every brief: work Foxconn says is finished on the container before it ships.
  *
  * THE MODELS. Every thing in this deck is in the kit (shipping_container, server_rack, server_row, person, crowd, warehouse,
  * padmount_transformer, structural_frame, machine_pad, semi_truck, pickup, live_oak, chain_link_fence). The chassis builds none.
@@ -33,7 +33,7 @@
   var N = {};
   N.KEY_SCALE = 1;
   N.W = 1080; N.H = 1350; N.SEED = 20261206; N.TONE = "explainer"; N.P = TXLOOK.palette("explainer"); N.INK = N.P.ink;
-  N.ACCENT = 0xffa81e;        /* factory gold (the base material; lit and graded it reads #F7B83C, the declared accent): work finished in the Houston factory before the container ships, and nothing else */
+  N.ACCENT = 0xffa81e;        /* factory gold (the base material; lit and graded it reads #F7B83C, the declared accent): work Foxconn says is finished on the container before it ships, and nothing else */
   N.TEAL = 0x1f5e6e; N.GALV = 0xb8c2ca; N.CONCRETE = 0xc9c2b6; N.EPOXY = 0x8fa89a; N.COPPER = 0xb87333; N.WATERPIPE = 0x2f6fd0; N.INKLINE = 0x1a1f45; N.PAPER = 0xf4ead8;
   N.canvasTex = function (THREE, w, h, paint, repeat) {
     var c = document.createElement("canvas"); c.width = w; c.height = h; var g = c.getContext("2d"); paint(g, w, h);
