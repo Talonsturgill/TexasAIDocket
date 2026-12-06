@@ -305,7 +305,11 @@ def head_html(prefix: str, site_url: str, site_name: str, title: str, desc: str,
     silently fails: every scraper resolves it against its own base and most simply give up.
     """
     img = f"{site_url.rstrip('/')}/{image}"
-    return (f'<meta property="og:image" content="{img}">\n'
+    # LARGE PREVIEWS IN SEARCH AND DISCOVER. Without `max-image-preview:large` Google may show
+    # only a small thumbnail beside a result and in Discover, where large images are the
+    # documented entry condition. Every card is 1200 px wide, which is Google's minimum.
+    return ('<meta name="robots" content="max-image-preview:large">\n'
+            f'<meta property="og:image" content="{img}">\n'
             f'<meta property="og:image:width" content="{W}">\n'
             f'<meta property="og:image:height" content="{H}">\n'
             f'<meta property="og:image:alt" content="{alt or ALT}">\n'
@@ -394,6 +398,8 @@ def self_test() -> int:
        f'content="{W}"' in h and f'content="{H}"' in h)
     ok("the card is announced as a large summary", 'summary_large_image' in h)
     ok("...and carries alt text", 'og:image:alt' in h)
+    ok("search and Discover may show the card large",
+       '<meta name="robots" content="max-image-preview:large">' in h and W >= 1200)
 
     ok("two builds agree byte for byte", png() == png())
     ok("...and so does a decision's card", card("A title") == card("A title"))
