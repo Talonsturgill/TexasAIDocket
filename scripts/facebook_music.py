@@ -302,11 +302,13 @@ def make_beat(text: str, seed: str, seconds: float, out: Path, under_voice: bool
             "made_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
 
 
-def lay_under(voice: Path | None, beat: Path, seconds: float, out: Path) -> dict:
+def lay_under(voice: Path | None, beat: Path, seconds: float, out: Path,
+              gap_db: float = BED_UNDER_VOICE_DB) -> dict:
     """A beat under a voice and sound effects track (or alone), as a 48 kHz WAV at `out`.
 
-    The beat sits about 11 dB under the voice between lines and ducks about 6 dB more under speech,
-    then the mix returns to the voice's own loudness, so the film plays as loud as before."""
+    The beat sits `gap_db` under the voice's loudness (about 11 dB for a Reel, the film's own bed gap
+    of about 19 dB for the daily film) and ducks further under speech, then the mix returns to the
+    voice's own loudness, so the video plays as loud as before."""
     with tempfile.TemporaryDirectory(prefix="lyria_mix_") as td:
         tmp = Path(td)
         fit_bed(Path(beat), seconds, tmp / "bed.wav")
@@ -318,7 +320,7 @@ def lay_under(voice: Path | None, beat: Path, seconds: float, out: Path) -> dict
             return {"mode": "music only", "bed_lufs": round(b_lufs, 1)}
         run(["ffmpeg", "-v", "error", "-y", "-i", voice, "-t", f"{seconds:.3f}", "-ac", "2", "-ar", str(RATE),
              "-af", f"apad=whole_dur={seconds:.3f}", "-c:a", "pcm_s16le", tmp / "voice.wav"])
-        gain = (v_lufs - BED_UNDER_VOICE_DB) - b_lufs
+        gain = (v_lufs - float(gap_db)) - b_lufs
         graph = (f"[1:a]volume={gain:.2f}dB[b];[0:a]asplit=2[v][key];"
                  f"[b][key]sidechaincompress=threshold=0.04:ratio=4:attack=25:release=450:makeup=1[d];"
                  f"[v][d]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89:level=false[m]")
@@ -328,7 +330,8 @@ def lay_under(voice: Path | None, beat: Path, seconds: float, out: Path) -> dict
         trim = (v_lufs - m_lufs) if m_lufs is not None else 0.0
         run(["ffmpeg", "-v", "error", "-y", "-i", tmp / "mixed.wav", "-af",
              f"volume={trim:.2f}dB,alimiter=limit=0.89:level=false", "-c:a", "pcm_s16le", out])
-        return {"mode": "under voice", "voice_lufs": round(v_lufs, 1), "bed_lufs": round(b_lufs, 1)}
+        return {"mode": "under voice", "voice_lufs": round(v_lufs, 1), "bed_lufs": round(b_lufs, 1),
+                "gap_db": float(gap_db)}
 
 
 def write_sidecar(video: Path, record: dict) -> Path:
@@ -473,6 +476,9 @@ def self_test() -> int:
         ok("a beat under a voice keeps the voice's loudness and loops to the full length",
            under["mode"] == "under voice" and abs((lufs(t / "mixed.wav") or -99) - under["voice_lufs"]) < 1.5
            and abs(seconds_of(t / "mixed.wav") - 6.2) < 0.1, under)
+        deep = lay_under(voice, Path(beat["file"]), 6.2, t / "deep.wav", gap_db=19)
+        ok("a film's deeper gap keeps the voice's loudness too",
+           deep["gap_db"] == 19 and abs((lufs(t / "deep.wav") or -99) - deep["voice_lufs"]) < 1.5, deep)
         alone = lay_under(None, Path(beat["file"]), 5.0, t / "alone.wav")
         ok("a beat alone is levelled near -15 LUFS", abs((lufs(t / "alone.wav") or -99) + 15) < 2.5, alone)
 
