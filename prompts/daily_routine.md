@@ -771,7 +771,15 @@ description. Write them in `out/velocity/<day>/<n>/copy_platforms.json` as `{"pl
 run `python3 scripts/velocity/velocity.py check-copy` on it; it must exit 0 before anything uploads.
 The owner's rules, enforced there and here: no em dashes, colons or semicolons, about 10% fewer
 commas than you would use, never the word "pattern", never "it's not X, it's Y", no follow-for-more
-or story-every-day line, no link in the post body. Every caption names the source it rests on.
+or story-every-day line, no link in the post body. No sources line in any post body (owner,
+December 6th, 2026, on a LinkedIn post that ended "Sources are...": "I previously told you to put the
+sources in as the first comment on the post... that's definitely gonna draw down our engagement").
+The sources go in the first comment: put one plain line, "Sources are ...", as `first_comment` in the
+LinkedIn, Facebook and YouTube manifests' options, and the helper adds the site link under it. YouTube
+may also list them at the end of its description. Every other platform carries no sources line;
+attribute inside a sentence only where the claim needs it ("the district's posted agenda lists...").
+`check-copy` refuses a sources line on every platform but YouTube, and the helper moves any that
+slips through on LinkedIn or Facebook into the first comment.
 
 **5. Route and schedule through the helper.** One upload per platform, each with the post's edition
 ID and segment 0, through `scripts/upload_post_rest.py` exactly as the daily edition's (dry run, then
