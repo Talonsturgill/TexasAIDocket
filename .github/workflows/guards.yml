@@ -112,6 +112,7 @@ jobs:
           python3 scripts/upload_post_rest_test.py
           python3 scripts/upload_post_state_test.py
           python3 scripts/velocity/velocity.py --self-test
+          python3 scripts/facebook_music.py --self-test
 
       - name: Ownership self-test (prove the gate can go red)
         run: python3 scripts/shared/ownership_check.py --self-test
@@ -1958,6 +1959,9 @@ jobs:
           # Owner, December 3rd, 2026: Pinterest muted a deck Reel over its MacLeod track. Every other
           # platform keeps that track and its credit; the Pinterest copy carries no music.
           python -c "import json,sys; r=json.loads(open('reel-sample/reel.json').read().strip().splitlines()[-1]); m=r.get('music'); p=r.get('pinterest') or {}; sys.exit(0 if isinstance(m, dict) and m.get('credit') and (p.get('music') or {}).get('source')=='none' else 'the Reel lost its licensed track or the Pinterest copy carries music')"
+          # Owner, December 6th, 2026: Facebook Reels drew money claims on the MacLeod tracks. The
+          # Facebook copy sits beside the Reel with its own sidecar (no key here, so no bed is made).
+          python scripts/facebook_music.py check reel-sample/deck_reel_facebook.mp4
           for t in 1 6 12 18 24 30 36 42; do ffmpeg -v error -ss $t -i reel-sample/deck_reel.mp4 -frames:v 1 -vf scale=540:-1 reel-sample/frame-$t.jpg; done
           ffmpeg -v error -sseof -1 -i reel-sample/deck_reel.mp4 -frames:v 1 -vf scale=540:-1 reel-sample/frame-end.jpg
 
