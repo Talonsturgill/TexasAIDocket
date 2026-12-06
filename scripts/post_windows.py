@@ -250,6 +250,126 @@ def plan_x_extra(now, known=(), limit=X_BUDGET):
                   ' hours keeps every rolling 24 hours at ' + str(limit) + ' X posts or fewer')
 
 
+
+# Velocity lane (owner, December 6th, 2026): "may as well have an automation that puts 3 posts per
+# day on each brand". Three fresh-story posts a day, `velocity-<Central date>-<1..3>`, built by the
+# nightly Texas AI Docket run after its normal delivery. Each post takes its own part of the day
+# (morning, midday, evening) on every platform, so the three never stack and never take the film's,
+# the deck's or a story's slot. Times are read from the same sources as WINDOWS above, moved off
+# the WINDOWS slots so the 25 minute spacing rarely bites. When a velocity slot is taken it moves
+# to that day's next velocity slot, then the next days; nothing is dropped.
+VELOCITY_PREFIX = 'velocity-'
+VELOCITY_POSTS = 3
+VELOCITY_WINDOWS = {
+    'instagram': {'daily': [(9, 0), (12, 30), (18, 45)], 'confidence': 'high'},
+    'facebook': {'daily': [(9, 45), (12, 0), (18, 30)], 'confidence': 'high'},
+    'youtube': {'daily': [(8, 15), (12, 15), (17, 30)], 'confidence': 'moderate'},
+    'tiktok': {'daily': [(10, 0), (15, 45), (19, 30)], 'confidence': 'high'},
+    'linkedin': {'daily': [(8, 30), (12, 45), (17, 30)],
+                 'weekend': [(10, 15), (13, 0), (19, 15)], 'confidence': 'moderate'},
+    'x': {'daily': [(9, 30), (12, 15), (17, 15)], 'confidence': 'moderate'},
+    'threads': {'daily': [(8, 45), (11, 15), (13, 30)], 'confidence': 'moderate'},
+    'bluesky': {'daily': [(8, 15), (13, 0), (20, 30)],
+                'weekend': [(11, 0), (14, 0), (18, 15)], 'confidence': 'moderate'},
+    'pinterest': {'daily': [(10, 30), (13, 30), (20, 0)], 'confidence': 'moderate'},
+    'telegram': {'daily': [(8, 45), (13, 15), (19, 45)], 'confidence': 'low'},
+    'discord': {'daily': [(8, 45), (13, 15), (19, 45)], 'confidence': 'low'},
+}
+# X is checked against the real cap, never a lower self-made budget (owner, December 5th, 2026:
+# "create an outstanding rule to not create limits for yourself"). The live count is read every
+# time (x_series_known in upload_post_rest.py) and the post goes in the next quarter hour that keeps
+# every rolling 24 hours at X_ROLLING_CAP or fewer, between 8 AM and 9 PM Central.
+X_VELOCITY_SPACING_MINUTES = 30
+X_VELOCITY_DAY = ((8, 0), (21, 0))
+
+
+def is_velocity(edition_id):
+    return isinstance(edition_id, str) and edition_id.startswith(VELOCITY_PREFIX)
+
+
+def velocity_parts(edition_id):
+    """(Central date, post number 1 to 3) of a velocity edition ID, or None."""
+    import re
+    m = re.fullmatch(r'velocity-(\d{4}-\d{2}-\d{2})-([1-9])', edition_id or '') if isinstance(edition_id, str) else None
+    if not m:
+        return None
+    n = int(m.group(2))
+    if n > VELOCITY_POSTS:
+        return None
+    try:
+        return date.fromisoformat(m.group(1)), n
+    except ValueError:
+        return None
+
+
+def velocity_candidates(platform, edition_id, now, lookahead=LOOKAHEAD_DAYS):
+    """Velocity slots for this post, best first: its own part of its day, then that day's other
+    velocity slots after it, then the next days in the same order. Every one starts LEAD_MINUTES out."""
+    parts = velocity_parts(edition_id)
+    if parts is None:
+        raise ValueError('not a velocity edition ID: ' + str(edition_id))
+    if platform not in VELOCITY_WINDOWS:
+        raise ValueError('no velocity window for ' + platform)
+    day, n = parts
+    now = now.astimezone(timezone.utc)
+    earliest = now + timedelta(minutes=LEAD_MINUTES)
+    first = max(day, to_local(now).date())
+    out = []
+    for offset in range(lookahead + 1):
+        d = first + timedelta(days=offset)
+        entry = VELOCITY_WINDOWS[platform]
+        hours = entry.get('weekend', entry['daily']) if d.weekday() >= 5 else entry['daily']
+        for h, m in hours[n - 1:] + hours[:n - 1]:
+            slot = to_utc(datetime.combine(d, time(h, m)))
+            if slot >= earliest:
+                out.append(slot)
+    return out
+
+
+def plan_velocity(platform, edition_id, now, pending=()):
+    """UTC slot for one velocity post on one platform; never None (the last candidate if all are taken)."""
+    spacing = timedelta(minutes=SPACING_MINUTES)
+    candidates = velocity_candidates(platform, edition_id, now)
+    for slot in candidates:
+        if all(abs(slot - taken) >= spacing for taken in pending):
+            return slot
+    return candidates[-1]
+
+
+def plan_velocity_x(edition_id, now, known=(), limit=X_ROLLING_CAP):
+    """Return (slot, note) for a velocity X post inside the real rolling cap, or (None, reason).
+
+    Starts at the post's own X velocity slot and walks forward a quarter hour at a time, inside
+    8 AM to 9 PM Central, for up to LOOKAHEAD_DAYS days, so a full window delays the post rather than
+    dropping it."""
+    parts = velocity_parts(edition_id)
+    if parts is None:
+        raise ValueError('not a velocity edition ID: ' + str(edition_id))
+    day, n = parts
+    now = now.astimezone(timezone.utc)
+    earliest = now + timedelta(minutes=LEAD_MINUTES)
+    spacing = timedelta(minutes=X_VELOCITY_SPACING_MINUTES)
+    known = list(known)
+    (oh, om), (ch, cm) = X_VELOCITY_DAY
+    own = VELOCITY_WINDOWS['x']
+    first = max(day, to_local(now).date())
+    for offset in range(LOOKAHEAD_DAYS + 1):
+        d = first + timedelta(days=offset)
+        hours = own.get('weekend', own['daily']) if d.weekday() >= 5 else own['daily']
+        h, m = hours[n - 1] if d == day else (oh, om)
+        local = datetime.combine(d, time(h, m))
+        close = datetime.combine(d, time(ch, cm))
+        while local <= close:
+            slot = to_utc(local)
+            local += timedelta(minutes=15)
+            if slot < earliest or any(abs(slot - taken) < spacing for taken in known):
+                continue
+            if x_window_ok(known, slot, limit):
+                return slot, 'next X slot inside the real cap of ' + str(limit) + ' in any rolling 24 hours'
+    return None, ('no X slot in the next ' + str(LOOKAHEAD_DAYS) + ' days keeps every rolling 24 hours at '
+                  + str(limit) + ' X posts or fewer')
+
 if __name__ == '__main__':
     import json
-    print(json.dumps({'zone': ZONE_NAME, 'feed': WINDOWS, 'story': STORY_WINDOWS, 'x_extra': X_EXTRA_WINDOWS}, indent=1))
+    print(json.dumps({'zone': ZONE_NAME, 'feed': WINDOWS, 'story': STORY_WINDOWS, 'x_extra': X_EXTRA_WINDOWS,
+                      'velocity': VELOCITY_WINDOWS}, indent=1))
