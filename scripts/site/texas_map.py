@@ -26,6 +26,7 @@ import json
 import math
 import re
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -79,7 +80,18 @@ def albers(lon: float, lat: float) -> tuple[float, float]:
 
 
 def county_rings() -> list[tuple[str, str, list]]:
-    """[(fips, name, [ring, ...]), ...] in projected units, straight from the TopoJSON."""
+    """[(fips, name, [ring, ...]), ...] in projected units, straight from the TopoJSON.
+
+    CACHED PER PROCESS. Every place page draws the state, and re-reading and re-projecting the
+    atlas for each one was about a fifth of a full build. The atlas is a committed file and
+    this is a pure function of it, so the answer cannot change inside one build. Callers get
+    their own outer list; nothing mutates the rings.
+    """
+    return list(_county_rings())
+
+
+@lru_cache(maxsize=1)
+def _county_rings() -> tuple:
     topo = json.loads(COUNTIES_SRC.read_text(encoding="utf-8"))
     arcs = _places.decode_arcs(topo)
     out = []
@@ -93,7 +105,7 @@ def county_rings() -> list[tuple[str, str, list]]:
                  for ring in _places.geometry_rings(geom, arcs)]
         out.append((fips, name, rings))
     out.sort(key=lambda r: r[0])                      # deterministic, so rebuilds are byte-equal
-    return out
+    return tuple(out)
 
 
 def fit(rings_by_county: list) -> tuple[float, float, float]:
@@ -152,9 +164,15 @@ def state_outline() -> list[list[tuple[float, float]]]:
     the arcs already meet end to end at shared vertices, and stitching them into rings would be
     work whose only visible effect is a join the stroke already makes.
     """
+    return list(_state_outline())
+
+
+@lru_cache(maxsize=1)
+def _state_outline() -> tuple:
+    # Cached per process for the same reason as county_rings: a pure function of a committed file.
     topo = json.loads(COUNTIES_SRC.read_text(encoding="utf-8"))
     arcs = _places.decode_arcs(topo)
-    return [[albers(x, y) for x, y in arcs[i]] for i in sorted(boundary_arc_ids(topo))]
+    return tuple([albers(x, y) for x, y in arcs[i]] for i in sorted(boundary_arc_ids(topo)))
 
 
 def county_arc_ids(geom: dict) -> list[int]:
