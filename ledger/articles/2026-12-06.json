@@ -1,0 +1,98 @@
+{
+ "_spec": {
+  "version": 1,
+  "purpose": "A standalone web edition of the archived visual story.",
+  "law": "Facts resolve to the original verified claim record. A layout rebuild does not reverify reporting.",
+  "written_by": "daily"
+ },
+ "section": "What Texas makes",
+ "dek": {
+  "text": "Foxconn in Houston will be the first to build NVIDIA's DSX POD containers, AI factories meant to ship finished. The site they plug into still has to be built first.",
+  "claims": [
+   "c1",
+   "c16"
+  ]
+ },
+ "introduction": [
+  {
+   "text": "[NVIDIA said on December 1st that Foxconn in Houston will be the first to manufacture containers built to its DSX POD reference design for modular AI factories](c1). [NVIDIA's own product page puts the work at Foxconn's Houston facility](c11). [NVIDIA expects DSX POD in early {{number:c4}}](c4).",
+   "claims": [
+    "c1",
+    "c11",
+    "c4"
+   ]
+  },
+  {
+   "text": "The idea is that a data center stops being something built on site and becomes something shipped. [NVIDIA says the containers will arrive to customers with Vera Rubin based infrastructure integrated and tested, so a prepared site can bring one online in as little as {{number:c3}} days](c2). [Foxconn sets that against six months](c20).",
+   "claims": [
+    "c2",
+    "c3",
+    "c20"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "heading": "What leaves the factory",
+   "paragraphs": [
+    {
+     "text": "[Foxconn describes DSX POD as a reference design for complete Vera Rubin AI factories inside modular containers](c18). [It says partners finish the rack to rack cabling, wiring, piping and functional checks before a container ships](c19). [NVIDIA says the design is built for its Vera Rubin platform](c12) [and uses an {{number:c14}} VDC power architecture](c14).",
+     "claims": [
+      "c18",
+      "c19",
+      "c12",
+      "c14"
+     ]
+    },
+    {
+     "text": "[One Vera Rubin NVL72 rack combines {{number:c17}} Rubin GPUs and {{number:c17:1}} Vera CPUs, by NVIDIA's count](c17). No NVIDIA or Foxconn page in the record says how many racks go in one container, so the computing inside a box can't be totalled from what is published.",
+     "claims": [
+      "c17"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What the site still owes",
+   "paragraphs": [
+    {
+     "text": "[NVIDIA says the units connect to a prepared site's power, water and networking](c13). [Its own product page says customers still need a prepared site and connections to site power, facility water and cooling](c16). [The initial focus is large greenfield AI infrastructure that is liquid cooled](c15). The 14 day figure counts from that prepared ground. It doesn't include building it.",
+     "claims": [
+      "c13",
+      "c16",
+      "c15"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "The Texas end",
+   "paragraphs": [
+    {
+     "text": "[NVIDIA first named Foxconn in Houston among the Texas plants where it was building supercomputer manufacturing, in April 2025](c22). [The December release also says Wistron's Fort Worth factory has created more than {{number:c5}} jobs building advanced computing systems](c5).",
+     "claims": [
+      "c22",
+      "c5"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What this account can't establish",
+   "paragraphs": [
+    {
+     "text": "No NVIDIA or Foxconn page in the record gives the Houston facility's size, headcount or address, how many containers it will build, or for whom. None gives a rack count, a power rating or dimensions for the Houston containers. [The only container size found is a DSX POD concept TECO and Foxconn showed inside a {{number:c21}} foot container in October](c21), and no page ties that size to Houston. Every figure here is a company's own.",
+     "claims": [
+      "c21"
+     ]
+    }
+   ]
+  }
+ ],
+ "related": [
+  {
+   "id": "tx-2026-0413",
+   "label": "The record entry for the Houston DSX POD announcement"
+  }
+ ]
+}
