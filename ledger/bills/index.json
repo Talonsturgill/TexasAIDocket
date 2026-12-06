@@ -1,7 +1,7 @@
 {
 "_spec": {
 "version": 1,
-"generated": "2026-12-05",
+"generated": "2026-12-06",
 "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/",
 "writer": "scripts/bills/tlo_collect.py",
 "note": "Every bill history file in the session and its listing line, which is how a file is read again only when it changed. slug is set for the AI bills kept in tx.json."
