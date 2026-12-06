@@ -163,6 +163,10 @@ def copy_problems(platform: str, text: str) -> list[str]:
         problems.append(label + " carries a follow-for-more line")
     if re.search(r"\bfollow (?:us|for more)\b|\bstay tuned\b", text, re.I):
         problems.append(label + " asks for a follow")
+    # Owner, December 6th, 2026: sources go in the first comment, never as a line in the post.
+    # YouTube's description is the one place a sources line belongs.
+    if platform != "youtube" and rest.split_sources(text)[1]:
+        problems.append(label + " carries a sources line (sources go in the first comment)")
     return problems
 
 
@@ -334,6 +338,13 @@ def self_test() -> int:
     ok("a follow line is refused", bool(res["bluesky"]))
     ok("the same words on two platforms are refused", bool(res["telegram"]))
     ok("a missing platform is refused", bool(res["tiktok"]))
+    srcd = json.loads(json.dumps(clean))
+    srcd["platforms"]["linkedin"] += "\n\nSources are the Bryan ISD board agenda and Community Impact."
+    srcd["platforms"]["instagram"] += " Source is the district agenda."
+    srcd["platforms"]["youtube"] += "\n\nSources are the Bryan ISD board agenda and Community Impact."
+    res = check_copy(srcd)
+    ok("a sources line in a LinkedIn or Instagram post is refused", bool(res["linkedin"]) and bool(res["instagram"]))
+    ok("a sources line in the YouTube description passes", not res["youtube"])
 
     p = plan(datetime(2026, 12, 7, 5, 30, tzinfo=timezone.utc))
     ok("the plan names three posts with three different tracks", len({x["track"] for x in p["posts"]}) == POSTS)

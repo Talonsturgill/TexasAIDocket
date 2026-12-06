@@ -461,6 +461,25 @@ class RestTests(unittest.TestCase):
         # Owner, December 6th, 2026: a LinkedIn post with no comment still sends readers to the site.
         self.assertIn('https://texasaidocket.com/', rest.build(doc)[1]['first_comment'])
 
+    def test_sources_line_moves_to_the_first_comment_on_linkedin_and_facebook(self):
+        # Owner, December 6th, 2026: sources go in the first comment, never in the post body.
+        body = 'Bryan ISD votes on three AI items.\n\nSources are the board agenda and Community Impact.'
+        for platform in ('linkedin', 'facebook'):
+            with self.subTest(platform=platform):
+                m = manifest(platform, 'video', repo='TexasAIDispatch')
+                m['title'] = body
+                m['options']['description'] = body
+                fields = rest.build(m)[1]
+                self.assertNotIn('Sources are', fields['title'])
+                self.assertNotIn('Sources are', fields['description'])
+                self.assertTrue(fields['first_comment'].startswith('Sources are the board agenda and Community Impact.'))
+                self.assertIn('texasaidocket.com', fields['first_comment'])
+        # A story sentence that only mentions sources stays, and other platforms are untouched here.
+        m = manifest('linkedin', 'video', repo='TexasAIDispatch')
+        m['title'] = 'Sources close to the board say the vote is set.'
+        self.assertEqual(rest.build(m)[1]['title'], m['title'])
+        self.assertEqual(rest.split_sources('Body.\n\nSource. Alston & Bird, December 1, 2026')[0], 'Body.')
+
     def test_every_feed_post_points_back_to_the_site(self):
         with tempfile.TemporaryDirectory() as d:
             docs = Path(d)

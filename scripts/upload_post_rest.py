@@ -107,6 +107,55 @@ def follow_line_free(value):
         return value
     return re.sub(r'\n{3,}', '\n\n', '\n'.join(line.rstrip() for line in kept)).strip()
 
+# SOURCES GO IN THE FIRST COMMENT (owner, December 6th, 2026). On reading a LinkedIn post that
+# ended "Sources are the Bryan ISD board agenda...": "I previously told you to put the sources in
+# as the first comment on the post. You're like adding this weird line that's definitely gonna draw
+# down our engagement." So a trailing sources line never reaches a LinkedIn or Facebook post body.
+# Whatever a prompt or a stale run supplies, the last step before the network moves any such line
+# out of the copy and into the head of the first comment, where the site link follows it.
+SOURCE_LINE = re.compile(
+    r'^\s*(?:sources?\s+(?:are|is|include|includes)\b|sources?\s*[.,]|source\s+(?=(?-i:[A-Z0-9]))'
+    r'|(?:sources|source)\s*$)', re.IGNORECASE)
+SOURCE_SENTENCE = re.compile(r'(?:(?<=[.!?])\s+)(Sources?\s+(?:are|is|include|includes)\b[^\n]*)$')
+SOURCE_COMMENT_PLATFORMS = {'linkedin', 'facebook'}
+
+
+def split_sources(value):
+    """(copy without any sources line, [the sources lines]). Story sentences stay where they are."""
+    if not isinstance(value, str):
+        return value, []
+    kept, found = [], []
+    for line in value.split('\n'):
+        if SOURCE_LINE.match(line) and len(line.strip()) <= 300:
+            found.append(line.strip())
+            continue
+        tail = SOURCE_SENTENCE.search(line)
+        if tail:
+            found.append(tail.group(1).strip())
+            line = line[:tail.start()].rstrip()
+        kept.append(line)
+    if not found:
+        return value, []
+    copy = re.sub(r'\n{3,}', '\n\n', '\n'.join(l.rstrip() for l in kept)).strip()
+    return copy, found
+
+
+def sources_to_comment(title, options):
+    """Move sources lines out of every copy field into the head of the first comment."""
+    found = []
+    title, moved = split_sources(title)
+    found += moved
+    for key in list(options):
+        if key in {'title', 'description', 'caption'} or key.endswith(('_title', '_description', '_caption')):
+            options[key], moved = split_sources(options[key])
+            found += [line for line in moved if line not in found]
+    if found:
+        head = '\n'.join(dict.fromkeys(found))
+        comment = options.get('first_comment')
+        options['first_comment'] = head if not (isinstance(comment, str) and comment.strip()) else head + '\n\n' + comment
+    return title, options
+
+
 def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=False)
 
@@ -856,6 +905,9 @@ def build(manifest):
         options['first_comment'] = plain_mentions(options['first_comment'])
         if user == 'default':
             options['first_comment'] = follow_line_free(options['first_comment'])
+    if user == 'default' and placement == 'feed' and platform in SOURCE_COMMENT_PLATFORMS:
+        title, options = sources_to_comment(title, options)
+        require(title.strip(), 'title/caption must contain text besides a sources line')
     page = story_page(manifest) if user == 'default' else None
     if page and placement == 'feed' and not x_extra:
         if platform in LINK_COMMENT_PLATFORMS:
