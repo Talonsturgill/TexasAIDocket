@@ -643,7 +643,7 @@ def self_test():
     tg = '<b>Bryan ISD sets a vote</b>\n\n' + 'y' * 200 + '\n\nFull record on the Texas AI Docket https://texasaidocket.com/item/x/'
     expect('Telegram link line allowed', not problems('telegram', tg))
     expect('YouTube keeps its sources', not problems('youtube', 'Body.\n\nSources are the Crusoe release.'))
-    expect('Alaska is not judged here', not problems('linkedin', 'x', profile='alaska_ai'))
+    expect('another profile is not judged here', not problems('linkedin', 'x', profile='other_brand'))
     args = {'user': 'default', 'platforms': ['linkedin', 'facebook'], 'title': 'Headline',
             'description': 'Headline'}
     _, _, blockers = check_args(args)
