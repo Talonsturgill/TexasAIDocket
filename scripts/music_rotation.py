@@ -48,11 +48,14 @@ ROUNDUP_NEAR = {3, 4, 5, 6, 0}  # Thursday to Monday: a roundup may post on Frid
 SWITCH = Date(2026, 12, 6)      # the first edition on this rotation; before it the deck took ORDER[day % 7]
 
 # Tracks Texas posts used outside the scheduled lanes, by posting date, so the posts next to them
-# stay clear. Before SWITCH the roundup took the deck Reel's track. A one-off post adds its line here
-# in the same change that uses the track.
+# stay clear. Before SWITCH the roundup took the deck Reel's track. Every one-off post with music
+# (an announcement, a story Reel posted outside the daily runs) picks from `--date <posting date>`
+# oneoff_may_use and logs its track here, by its UTC posting date, in both repos' copies.
 OTHER_USES = {
     "2026-12-05": ["wholesome",           # the deck Reel and the catch up roundup Reel, old rotation
-                   "echoes_of_time_v2"],  # the Bitcoin reserve announcement Reel
+                   "echoes_of_time_v2",   # the Bitcoin reserve announcement Reel
+                   "deep_haze"],          # the Midland power plant Reel, about 23:54 UTC
+    "2026-12-06": ["sincerely"],          # the Abilene rent Reel, about 00:03 UTC
 }
 
 
