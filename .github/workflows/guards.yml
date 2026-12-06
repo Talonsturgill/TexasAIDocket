@@ -1892,6 +1892,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      # The Reel renders its plates in Chromium, so this job installs the same cached,
+      # pinned browser as the other browser jobs (see the note in browser-render).
+      - name: Cache the browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Browser for the read-time checks
+        timeout-minutes: 8
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx --no-install playwright install chromium
+          node -e "require('playwright').chromium.launch().then(b=>b.close()).then(
+            ()=>console.log('chromium launches'), e=>{console.error(e); process.exit(1)})"
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
