@@ -383,8 +383,8 @@ disasters, or a lawsuit with a real person on the hurt side. Those get the plain
   "pattern", never the "it's not X, it's Y" construction, no question hooks, no follow lines.
 
 This applies to the deck's X posts, the velocity lane's posts and every other Texas caption this
-routine writes. Comment replies run once a day from the film routine (TexasAIDispatch
-`prompts/social_delivery.md`), so this routine sends none.
+routine writes. Comment replies run once a day from the film routine in the TexasAIDispatch repository, so this
+routine sends none.
 
 ### Threads, Bluesky, Pinterest, Telegram and Discord — OWNER UPDATE, DECEMBER 1ST, 2026
 
