@@ -100,6 +100,11 @@ def figures(data: dict) -> dict:
         "requested": None,
         "months_held": len(data["records"]),
         "months_verified": len(live),
+        # THE COLLECTOR'S LAST LOOK, verified or not. It is the one moving thing this panel
+        # holds: ERCOT publishes monthly, but the collector checks every day, and a reader who
+        # sees when it last looked knows the figure is watched rather than pasted in once.
+        "last_look": max((str(r.get("read_at")) for r in data["records"] if r.get("read_at")),
+                         default=None),
     }
     if ask.get("requested_gw"):
         f["requested"] = {
@@ -203,7 +208,7 @@ def gap_bar(f: dict) -> str:
     if not (L and R):
         return ""
     share = L["drawing_mw"] / R["mw"] * 100.0
-    return f"""<div class="qgap">
+    return f"""<div class="qgap qfallback">
   <div class="qrow">
     <div class="qlab"><span class="qk">Asked for</span>
       <span class="qv num">{gw(R['mw'])} GW</span></div>
@@ -258,9 +263,13 @@ def stages(f: dict) -> str:
     for label, mw, share in rows:
         pctlab = f'<span class="qs">{pct(share)}%</span>' if share is not None else \
                  '<span class="qs">100%</span>'
+        # THE STAGE'S OWN LENGTH, on the same scale as the queue, so the funnel narrows the way
+        # the numbers do. Decoration carries no figure, so it is hidden from assistive tech.
+        w = mw / R["mw"] * 100.0
         out.append(
             f'<li><span class="qk">{label}</span>'
-            f'<span class="qv num">{gw(mw)} GW</span>{pctlab}</li>')
+            f'<span class="qv num">{gw(mw)} GW</span>{pctlab}'
+            f'<span class="qsbar" aria-hidden="true"><span style="--w:{w:.2f}%"></span></span></li>')
     return f'<ol class="qstages" data-prose="data">{"".join(out)}</ol>'
 
 
@@ -364,6 +373,185 @@ def flatline(f: dict) -> str:
 </figure>"""
 
 
+# --------------------------------------------------------------------------- the live layer
+def field(f: dict) -> str:
+    """THE QUEUE AS A FIELD OF SQUARES, one per gigawatt asked for, the drawing ones lit.
+
+    The two bars said the same thing and read as a static widget, which the owner called out.
+    A field of every gigawatt the queue holds, with the handful drawing power glowing in one
+    corner, is the same measurement on the same linear scale, and it is felt rather than read.
+
+    BUILT BY THE SCRIPT, from two attributes this module formatted. Shipping the squares as
+    markup would put hundreds of empty elements in the page for every reader. Without a script
+    the field stays empty and hidden and the two bars above it stand in, so nothing is lost.
+    One hue, two states, no ramp: a square is asking or drawing, and the length of the run is
+    the message, as with every gauge on this page.
+    """
+    L, R = f.get("latest"), f.get("requested")
+    if not (L and R):
+        return ""
+    total = int(round(R["mw"] / 1000.0))
+    if total <= 0 or total > 2000 or str(total) != gw(R["mw"]):
+        return ""
+    return (f'<figure class="qfieldwrap">'
+            f'<div class="qfield" data-total="{total}" data-lit="{gw(L["drawing_mw"])}" '
+            f'role="img" aria-label="{gw(R["mw"])} squares, one for each gigawatt asked for. '
+            f'{gw(L["drawing_mw"])} of them are lit, the gigawatts drawing power."></div>'
+            f'<figcaption class="qcap" data-prose="data"><span class="qkey qon"></span>'
+            f'Drawing power <span class="qkey qoff"></span>Asked for, not drawing'
+            f'<span class="qunit">one square, one gigawatt</span></figcaption></figure>')
+
+
+def live_chip(f: dict) -> str:
+    """When the collector last looked at ERCOT, aged in the browser.
+
+    The stamp is the collector's own read time from the ledger. The page prints it in the house
+    form and the script turns it into minutes or hours ago. It says the figure is being watched.
+    It does not claim the figure changed, because a monthly report does not change daily.
+    """
+    at = f.get("last_look")
+    if not at:
+        return ""
+    try:
+        date = ordinal_date(at[:10])
+    except (ValueError, IndexError):
+        return ""
+    return (f'<p class="qlive" data-prose="data"><span class="qpulse" aria-hidden="true"></span>'
+            f'Watching ERCOT. Last look '
+            f'<time datetime="{at}" data-qage>{date}</time></p>')
+
+
+# EVERY ANIMATION RUNS FROM HIDDEN TO RESTING, keyed on the reveal observer's `.in`, and all of
+# it sits behind prefers-reduced-motion. Ambient motion is capped by iteration count and none of
+# it loops forever, the same rule the rest of this page keeps.
+QUEUE_CSS = """
+.queuegap{position:relative;overflow:hidden;color:var(--ink);
+  background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 55%),
+  radial-gradient(90% 70% at 0% 100%,color-mix(in srgb,var(--accent-deep) 12%,transparent),transparent 60%),
+  linear-gradient(180deg,color-mix(in srgb,var(--surface) 92%,#fff 3%),var(--surface));
+  border:1px solid color-mix(in srgb,var(--accent) 28%,var(--rule));
+  box-shadow:0 0 0 1px rgba(255,255,255,.03) inset,0 30px 80px -40px color-mix(in srgb,var(--accent) 45%,transparent),
+  0 24px 60px -28px rgba(0,0,0,.85)}
+.queuegap::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(color-mix(in srgb,var(--ink-mute) 9%,transparent) 1px,transparent 1px),
+  linear-gradient(90deg,color-mix(in srgb,var(--ink-mute) 9%,transparent) 1px,transparent 1px);
+  background-size:28px 28px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 55%);
+  mask-image:linear-gradient(180deg,#000,transparent 55%)}
+.queuegap>*{position:relative}
+.queuegap h2,.queuegap h3,.queuegap .qlede,.queuegap .qv{color:var(--ink-bright)}
+.queuegap .qk,.queuegap .qnote,.queuegap .qstages .qs,.queuegap .qm,.queuegap .qlegend,
+.queuegap .qbv,.queuegap .qmisst{color:var(--ink-mute)}
+.queuegap .qnote a{color:var(--ink);text-decoration-color:var(--rule-strong)}
+.queuegap .qbar{background:color-mix(in srgb,var(--ink-mute) 14%,transparent);border-color:transparent}
+.queuegap .qfill{background:var(--accent)}
+.queuegap .qstages li{border-bottom-color:var(--rule)}
+.queuegap .qlede strong{color:var(--accent);font-weight:inherit;
+  text-shadow:0 0 28px color-mix(in srgb,var(--accent) 45%,transparent)}
+.queuegap .qlede strong:first-child{color:var(--ink-bright);text-shadow:none}
+.queuegap .qb.qa .qbf,.queuegap .qkey.qa{background:var(--accent)}
+.queuegap .qb.qd .qbf,.queuegap .qkey.qd{background:color-mix(in srgb,var(--accent) 38%,var(--surface))}
+.queuegap .qgrp:hover,.queuegap .qgrp:focus-visible{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.queuegap .qgrp:focus-visible{box-shadow:0 0 0 2px var(--accent)}
+.queuegap .qgrp:hover .qbv,.queuegap .qgrp:focus-visible .qbv{color:var(--ink-bright)}
+.queuegap .qmissr{border-top-color:var(--rule-strong)}
+.qlive{display:flex;align-items:center;gap:.55rem;margin:0 0 .9rem;font-family:var(--mono);
+  font-size:var(--s-2);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);
+  max-width:none;font-variant-numeric:tabular-nums}
+.qlive time{color:var(--ink)}
+.qpulse{position:relative;width:.5rem;height:.5rem;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 10px var(--accent);flex:none}
+.qpulse::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--accent);opacity:0}
+.queuegap.qstale .qpulse{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink-mute)}
+.qfieldwrap{margin:0 0 1rem;display:none}
+html.js .queuegap.qfx .qfieldwrap{display:block}
+html.js .queuegap.qfx .qfallback{display:none}
+.qfield{position:relative;display:grid;grid-template-columns:repeat(var(--cols,41),minmax(0,1fr));
+  gap:clamp(2px,.45vw,4px);padding:clamp(.5rem,1.6vw,.9rem);border-radius:var(--radius-lg);
+  background:color-mix(in srgb,var(--bg) 55%,transparent);border:1px solid var(--rule);overflow:hidden}
+.qfield i{display:block;aspect-ratio:1;border-radius:2px;
+  background:color-mix(in srgb,var(--ink-mute) 20%,transparent)}
+.qfield i.on{background:var(--accent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 70%,transparent)}
+.qfield i.part{background:linear-gradient(90deg,var(--accent) var(--p),
+  color-mix(in srgb,var(--ink-mute) 20%,transparent) var(--p))}
+.qfield::after{content:"";position:absolute;top:0;bottom:0;left:0;width:18%;opacity:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 22%,transparent),transparent)}
+.qcap{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;margin:.6rem 0 0;
+  font-family:var(--mono);font-size:var(--s-2);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-mute)}
+.qcap .qunit{margin-left:auto}
+.qkey.qon{background:var(--accent);box-shadow:0 0 6px var(--accent)}
+.qkey.qoff{background:color-mix(in srgb,var(--ink-mute) 35%,transparent)}
+.qstages li{grid-template-rows:auto auto}
+.qsbar{grid-column:1/-1;height:4px;border-radius:2px;overflow:hidden;
+  background:color-mix(in srgb,var(--ink-mute) 12%,transparent)}
+.qsbar span{display:block;height:100%;width:var(--w);min-width:3px;border-radius:2px;
+  background:var(--accent);box-shadow:0 0 8px var(--accent);transform-origin:0 50%}
+.qbf{transform-origin:50% 100%}
+@media (prefers-reduced-motion:no-preference){
+  .queuegap.in .qfield i{animation:qpop .42s cubic-bezier(.2,.8,.2,1) backwards;
+    animation-delay:calc(var(--c,0)*16ms + var(--r,0)*22ms)}
+  .queuegap.in .qfield i.on{animation:qpop .42s cubic-bezier(.2,.8,.2,1) backwards,
+    qbreathe 2.6s ease-in-out 1.2s 8;animation-delay:calc(var(--c,0)*16ms + var(--r,0)*22ms),1.2s}
+  .queuegap.in .qfield::after{animation:qscan 3.2s linear 1.1s 3}
+  .queuegap.in .qpulse::after{animation:qhalo 2.4s ease-out .4s 12}
+  .queuegap.qstale .qpulse::after,.queuegap.qstale .qfield i.on{animation:none}
+  .queuegap.in .qsbar span{animation:qgrowx 1.1s cubic-bezier(.16,1,.3,1) .35s backwards}
+  .queuegap.in .qstages li:nth-child(2) .qsbar span{animation-delay:.6s}
+  .queuegap.in .qstages li:nth-child(3) .qsbar span{animation-delay:.85s}
+  .queuegap.in .qbf{animation:qgrowy .9s cubic-bezier(.16,1,.3,1) .3s backwards}
+  .queuegap.in .qgrp:nth-child(2) .qbf{animation-delay:.38s}
+  .queuegap.in .qgrp:nth-child(3) .qbf{animation-delay:.46s}
+  .queuegap.in .qgrp:nth-child(4) .qbf{animation-delay:.54s}
+  .queuegap.in .qgrp:nth-child(5) .qbf{animation-delay:.62s}
+  .queuegap.in .qgrp:nth-child(6) .qbf{animation-delay:.7s}
+  .queuegap.in .qgrp:nth-child(n+7) .qbf{animation-delay:.78s}
+  .queuegap.in .qbv{animation:qfade .5s ease-out 1s backwards}
+}
+@keyframes qpop{from{opacity:0;transform:scale(.3)}}
+@keyframes qbreathe{50%{box-shadow:0 0 16px var(--accent);filter:brightness(1.35)}}
+@keyframes qscan{0%{opacity:1;transform:translateX(-100%)}100%{opacity:1;transform:translateX(560%)}}
+@keyframes qhalo{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+@keyframes qgrowx{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes qgrowy{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes qfade{from{opacity:0}}
+"""
+
+# PRESENTATION ONLY. It fetches nothing. It builds the field from the two attributes this module
+# wrote, ages the collector's stamp, and counts the two headline figures up from zero to the
+# exact strings already in the page, which it restores when it finishes.
+QUEUE_JS = r"""(function(){
+var sec=document.querySelector('.queuegap');if(!sec)return;
+var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+var fl=sec.querySelector('.qfield');
+if(fl){var T=parseInt(fl.getAttribute('data-total'),10),L=parseFloat(fl.getAttribute('data-lit'));
+  if(T>0&&T<=2000&&L>=0&&L<=T){var C=T%41===0?41:Math.ceil(Math.sqrt(T*4));
+    fl.style.setProperty('--cols',C);var fr=document.createDocumentFragment(),full=Math.floor(L),part=L-full;
+    for(var i=0;i<T;i++){var c=document.createElement('i');
+      if(i<full)c.className='on';
+      else if(i===full&&part>0.05){c.className='part';c.style.setProperty('--p',Math.round(part*100)+'%');}
+      c.style.setProperty('--c',i%C);c.style.setProperty('--r',Math.floor(i/C));fr.appendChild(c);}
+    fl.appendChild(fr);sec.classList.add('qfx');}}
+var tm=sec.querySelector('time[data-qage]');
+if(tm){tm.title=tm.textContent;
+  var age=function(){var at=Date.parse(tm.getAttribute('datetime'));if(isNaN(at))return;
+    var m=Math.max(0,Math.floor((Date.now()-at)/60000)),w=function(n,a,b){return n+' '+(n===1?a:b)+' ago';};
+    tm.textContent=m<1?'moments ago':m<60?w(m,'minute','minutes'):m<2880?w(Math.floor(m/60),'hour','hours'):w(Math.floor(m/1440),'day','days');
+    sec.classList.toggle('qstale',m>4320);};
+  age();setInterval(age,30000);}
+if(still||!window.requestAnimationFrame)return;
+var nums=sec.querySelectorAll('.qlede strong.num');
+function count(el){var txt=el.textContent,mt=txt.match(/^([\d.,]+)(.*)$/);if(!mt)return;
+  var to=parseFloat(mt[1].replace(/,/g,'')),dp=(mt[1].split('.')[1]||'').length,t0=0;if(isNaN(to))return;
+  el.style.display='inline-block';el.style.minWidth=el.getBoundingClientRect().width+'px';
+  function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1500),e=1-Math.pow(1-k,4);
+    el.textContent=k<1?(to*e).toFixed(dp)+mt[2]:txt;if(k<1)requestAnimationFrame(f);}
+  requestAnimationFrame(f);}
+var go=function(){Array.prototype.forEach.call(nums,count);};
+if(sec.classList.contains('in')){go();}
+else if(window.MutationObserver){var mo=new MutationObserver(function(){if(sec.classList.contains('in')){mo.disconnect();go();}});
+  mo.observe(sec,{attributes:true,attributeFilter:['class']});}
+})();"""
+
+
 # --------------------------------------------------------------------------- the panel
 def panel(data: dict) -> str:
     """The whole thing, in as few words as it can be said in.
@@ -383,11 +571,14 @@ def panel(data: dict) -> str:
 <p class="qnote">Every figure ERCOT has published this year. The queue grew to
 {gw(R['mw'])} GW over the same months.</p>"""
 
-    return f"""<section class="queuegap" data-reveal>
+    return f"""<style>{QUEUE_CSS}</style>
+<section class="queuegap" data-reveal>
   <h2>The Queue Gap</h2>
+  {live_chip(f)}
   <p class="qlede">Large load has asked ERCOT for <strong class="num">{gw(R['mw'])} GW</strong>.
   <strong class="num">{gw(L['drawing_mw'])} GW</strong> of it is drawing power.</p>
 
+  {field(f)}
   {gap_bar(f)}
 
   <p class="qnote"><span class="num">{pct(R['dc_share_pct'])}%</span> of the queue is data
@@ -402,7 +593,8 @@ def panel(data: dict) -> str:
   <h3>Where it stands</h3>
   {stages(f)}
   {trend}
-</section>"""
+</section>
+<script>{QUEUE_JS}</script>"""
 
 
 # --------------------------------------------------------------------------- the gate
@@ -413,6 +605,8 @@ def authorised(f: dict) -> set[str]:
     R, L, ch = f.get("requested"), f.get("latest"), f.get("change")
     if R:
         add(gw(R["mw"]), pct(R["dc_share_pct"]), ordinal_date(R["as_of"]))
+    if f.get("last_look"):
+        add(ordinal_date(f["last_look"][:10]))
     if L:
         add(gw(L["approved_mw"]), gw(L["drawing_mw"]), month_label(L["month"]),
             pct(L.get("drawing_share_of_approved_pct")),
@@ -577,7 +771,28 @@ def self_test() -> int:
     check("...and no bar is drawn past the room left for the labels",
           all(h <= PLOT_MAX + 1e-9 for h in hs), f"max {max(hs) if hs else 0:.2f}%")
 
-    check("no dial, no severity ramp", "dial" not in html and "severity" not in html)
+    # READ ON THE MARKUP, NOT THE STYLESHEET. The card's glow is a CSS `radial-gradient`, which
+    # contains the letters of "dial" and is not one. The rule is about the instrument a reader
+    # sees, so the inline sheet is set aside before the words are looked for.
+    markup = re.sub(r"<style>.*?</style>", "", html, flags=re.S)
+    check("no dial, no severity ramp", "dial" not in markup and "severity" not in markup)
+
+    # THE LIVE LAYER. Built from the page's own figures, still for a reader who asked for
+    # stillness, and nothing in it loops forever or fetches anything.
+    check("the field carries the queue and the drawing figure",
+          f'data-total="{gw(f["requested"]["mw"])}"' in html
+          and f'data-lit="{gw(f["latest"]["drawing_mw"])}"' in html)
+    check("...and the bars stay as the no-script stand in", 'class="qgap qfallback"' in html)
+    still, moving = QUEUE_CSS.split("@media (prefers-reduced-motion:no-preference){", 1)
+    check("every animation sits behind prefers-reduced-motion, and none loops forever",
+          not re.search(r"animation:(?!none)", still) and "infinite" not in QUEUE_CSS
+          and "animation:" in moving)
+    check("the live script fetches nothing",
+          not re.search(r"fetch\(|XMLHttpRequest|https?://", QUEUE_JS))
+    check("the collector's last look is stamped for the browser to age",
+          not f.get("last_look") or f'datetime="{f["last_look"]}" data-qage>' in html)
+    check("no live mark claims a real time feed",
+          not re.search(r"\b(real[ -]?time|streaming|live feed|updated every)\b", markup, re.I))
     print("\nqueue_panel self-test " + ("clean" if not failures else f"{failures} FAILED"))
     return 1 if failures else 0
 
