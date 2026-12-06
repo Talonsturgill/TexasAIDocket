@@ -48,11 +48,13 @@ keeps the voice with no music (speech is not what Pinterest muted). If no voice 
 GEMINI_API_KEY, the API down, a soundcheck that heard the wrong words twice), the Reel ships with
 music only and the JSON line's `voice.reason` says why, so the run reports it.
 
-Owner, December 6th, 2026: Facebook Reels drew copyright money claims on the MacLeod tracks, which
-the owner had to dispute by hand. Every build also writes `<out stem>_facebook.mp4` (or
---facebook-out): the same frames and music-free end card, with an original bed made for this post
-by scripts/facebook_music.py and its own sidecar. Facebook takes only that copy; every other
-platform keeps the MacLeod track and its credit.
+Owner, December 6th, 2026, on the first Lyria beat: "it's approved. I don't want to use it for
+every single post". On a Lyria turn (scripts/music_rotation.py `lyria_turn`, about one deck Reel in
+three, never two in a row) the Reel plays a fresh beat made for it alone by scripts/facebook_music.py,
+and its end card credits nothing. Every other Reel plays its rotation track with the CC BY credit,
+and a beat that cannot be made falls back to that track. Every build also writes
+`<out stem>_facebook.mp4` (or --facebook-out), which is the Reel itself with a sidecar saying what
+it plays, so Facebook gets the same music as every other platform. Pinterest stays silent.
 
 Without plates (the plate render failed), it falls back to the released slides whole, centred
 over a blurred copy of themselves, with the same reading-pace holds and the same music.
@@ -519,7 +521,8 @@ def load_copy(path: Path | None, n: int) -> tuple[list[dict], str | None]:
 def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: Path | None = None,
           day: Date | None = None, music: Path | None = None,
           pinterest_out: Path | None = None, lane: str = "deck", facebook_out: Path | None = None,
-          voice: bool = True, voice_synth=None, voice_transcribe=None) -> dict:
+          voice: bool = True, voice_synth=None, voice_transcribe=None,
+          lyria: bool | None = None, lyria_platform: str = "facebook", beat_generator=None) -> dict:
     if not slides:
         raise SystemExit("deck_reel: no slides given")
     for s in slides:
@@ -549,9 +552,22 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
         words = text_layers(r.get("kicker", ""), f"{i + 1:02d} / {n:02d}", r["headline"], accent) if typeset else None
         scenes.append(Scene(art, typeset, words, holds[i]))
     track = None if music else pick_track(day or Date.today(), lane)
+    headlines = " ".join(r["headline"] for r in rows)
+    if lyria is None:
+        lyria = music is None and music_rotation.lyria_turn(lane, day or Date.today())
+    beat_dir = tempfile.TemporaryDirectory(prefix="deck_reel_beat_")
+    beat, lyria_reason = None, None
+    if lyria and music is None:
+        try:   # one fresh beat for this Reel alone, never played again
+            beat = facebook_music.make_beat(headlines, f"{lane}:{day or Date.today()}:{out.name}", seconds,
+                                            Path(beat_dir.name) / "beat.mp3", under_voice=bool(spoken),
+                                            platform=lyria_platform, generator=beat_generator)
+        except (RuntimeError, OSError, subprocess.CalledProcessError) as exc:
+            lyria_reason = f"no beat could be made, so the rotation track plays ({str(exc)[:160]})"
+    if beat:
+        track = None   # a Lyria beat needs no credit
     card = end_card(Image.open(plates[-1] if typeset else slides[-1]), track)
     # The Pinterest copy carries no music, so its end card credits none.
-    # So does the Facebook copy, which gets an original bed made for this post (scripts/facebook_music.py).
     facebook_out = facebook_out or out.with_name(out.stem + "_facebook.mp4")
     card_p = end_card(Image.open(plates[-1] if typeset else slides[-1]), None)
     starts, t0 = [], 0.0
@@ -563,7 +579,7 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
     with tempfile.TemporaryDirectory(prefix="deck_reel_") as tmpd:
         tmp = Path(tmpd)
         audio = tmp / "music.m4a"
-        render_audio(REPO / track["file"] if track else music, seconds, audio, tmp)
+        render_audio(Path(beat["file"]) if beat else REPO / track["file"] if track else music, seconds, audio, tmp)
         audio_p = None
         mix_facts = {}
         if spoken:
@@ -613,7 +629,7 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
              "-map", "1:a", "-c:v", "copy", "-c:a", "copy", "-shortest", "-movflags", "+faststart",
              str(out)])
         # The music-free copy: the voice alone when the Reel is narrated, silence when it is not.
-        # Pinterest takes it as is, and the Facebook copy lays its own original bed under it.
+        # Pinterest takes it as is.
         no_music = pinterest_out or tmp / "no_music.mp4"
         if audio_p:
             run(["ffmpeg", "-y", "-v", "error", "-i", str(video_p), "-i", str(audio_p), "-map", "0:v",
@@ -622,9 +638,6 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
         else:
             run(["ffmpeg", "-y", "-v", "error", "-i", str(video_p), "-map", "0:v", "-c:v", "copy",
                  "-an", "-movflags", "+faststart", str(no_music)])
-        headlines = " ".join(r["headline"] for r in rows)
-        fb = facebook_music.make_copy(no_music, facebook_out, headlines,
-                                      f"{lane}:{day or Date.today()}:{out.name}:{headlines}")
     meta = probe(out)
     v = next(s for s in meta["streams"] if s["codec_type"] == "video")
     dur = float(meta["format"]["duration"])
@@ -632,7 +645,13 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
              "slides": n, "mode": "typeset" if typeset else "whole-slides",
              "holds": [round(h, 2) for h in holds],
              "audio": any(s["codec_type"] == "audio" for s in meta["streams"]),
-             "music": {"id": track["id"], "lane": lane, "credit": credit_lines(track)} if track else str(music),
+             "music": ({"source": "lyria", "id": "lyria", "lane": lane, "style": beat["lane"],
+                        "model": beat["model"], "prompt": beat["prompt"], "beat_sha256": beat["beat_sha256"],
+                        "fallback_track": pick_track(day or Date.today(), lane)["id"], "credit": []}
+                       if beat else
+                       {"source": "library", "id": track["id"], "lane": lane, "credit": credit_lines(track),
+                        **({"lyria_reason": lyria_reason} if lyria_reason else {})}
+                       if track else str(music)),
              "voice": ({"used": True, "voice": spoken["voice"], "lines": spoken["lines"],
                         "seconds": spoken["seconds"], "accuracy": spoken.get("accuracy"),
                         **({"soundcheck": spoken["soundcheck"]} if spoken.get("soundcheck") else {}),
@@ -659,10 +678,16 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
         side = write_music_sidecar(pinterest_out, voice=bool(spoken))
         facts["pinterest"] = {"path": str(pinterest_out), "sha256": sha256_file(pinterest_out),
                               "sidecar": str(side), "music": {"source": "none"}, "voice": bool(spoken)}
+    beat_dir.cleanup()
+    # Facebook takes the Reel itself, music and end card included, with a sidecar naming the music.
+    fb_music = ({"source": "lyria", "lane": beat["lane"], "model": beat["model"]} if beat else
+                {"source": "library", "track": track["id"]} if track else
+                {"source": "none", "reason": "a one-off music file was given"})
+    fb = facebook_music.facebook_copy(out, facebook_out, fb_music)
     if abs(fb["music"]["seconds"] - dur) > 0.5:
         raise SystemExit("deck_reel: the Facebook copy runs a different length")
     facts["facebook"] = {k: fb[k] for k in ("path", "sha256", "sidecar")}
-    facts["facebook"]["music"] = {k: fb["music"].get(k) for k in ("source", "lane", "reason")}
+    facts["facebook"]["music"] = {k: fb["music"].get(k) for k in ("source", "track", "lane", "reason")}
     facts["facebook"]["voice"] = bool(spoken)
     return facts
 
@@ -730,10 +755,12 @@ def selftest() -> int:
         silent = not any(s["codec_type"] == "audio" for s in probe(t / "reel3_pinterest.mp4")["streams"])
         check("the Pinterest copy has no audio and a sidecar that matches it",
               silent and side["source"] == "none" and side["video_sha256"] == sha256_file(t / "reel3_pinterest.mp4"))
-        check("the Facebook copy sits beside the Reel and clears the Facebook check",
+        check("the Facebook copy is the Reel itself, its library track included, and clears the check",
               Path(p["facebook"]["path"]) == t / "reel3_facebook.mp4"
               and facebook_music.cleared(t / "reel3_facebook.mp4") == []
-              and p["facebook"]["music"]["source"] in facebook_music.SOURCES)
+              and sha256_file(t / "reel3_facebook.mp4") == sha256_file(t / "reel3.mp4")
+              and p["facebook"]["music"] == {"source": "library", "track": p["music"]["id"], "lane": None,
+                                             "reason": None})
         check("the main Reel still carries the licensed track and its credit",
               bool(p["music"]["credit"]) and sha256_file(t / "reel3.mp4") != sha256_file(t / "reel3_pinterest.mp4"))
         b = build(slides, t / "reel2.mp4", t / "copy.json", t / "none", Date(2026, 12, 3), voice=False)
@@ -758,15 +785,41 @@ def selftest() -> int:
               any(s["codec_type"] == "audio" for s in pv["streams"]) and side["source"] == "none"
               and side["voice"] is True)
         fv = probe(t / "reel4_facebook.mp4")
-        check("the Facebook copy keeps the voice too, with no library track",
+        check("the Facebook copy keeps the voice and the music",
               any(s["codec_type"] == "audio" for s in fv["streams"]) and nv["facebook"]["voice"] is True
-              and facebook_music.cleared(t / "reel4_facebook.mp4") == [])
+              and facebook_music.cleared(t / "reel4_facebook.mp4") == []
+              and sha256_file(t / "reel4_facebook.mp4") == sha256_file(t / "reel4.mp4"))
         # Music under speech sits well below music on the end card, where nobody is talking.
         mixed, rate = read_wav_from(t / "reel4.mp4", t)
         under = rms_db(mixed[int(rate * 1.0):int(rate * 2.0)])
         card = rms_db(mixed[-int(rate * 2.5):-int(rate * 1.0)])
         check(f"the voice sits well above the music as the end card fades ({under:.1f} vs {card:.1f} dBFS)",
               under > card)
+        def stand_in(prompt, dest):
+            wav = Path(dest).with_suffix(".wav")
+            run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
+                 "sine=frequency=330:sample_rate=44100:duration=8", "-ac", "2", str(wav)])
+            return wav
+        ly = build(slides, t / "reel6.mp4", t / "copy.json", plates, Date(2026, 12, 7),
+                   pinterest_out=t / "reel6_pinterest.mp4", voice_synth=reel_voice.stub_synth,
+                   beat_generator=stand_in)
+        side = json.loads((t / "reel6_facebook.mp4.music.json").read_text())
+        check("a Lyria turn plays a fresh beat with no credit, and Facebook gets the same Reel",
+              music_rotation.lyria_turn("deck", Date(2026, 12, 7)) and ly["music"]["source"] == "lyria"
+              and ly["music"]["credit"] == [] and ly["music"]["style"] in facebook_music.LANES
+              and side["source"] == "lyria" and facebook_music.cleared(t / "reel6_facebook.mp4") == []
+              and sha256_file(t / "reel6_facebook.mp4") == sha256_file(t / "reel6.mp4"))
+        check("a Lyria turn's Pinterest copy is still the voice alone",
+              json.loads((t / "reel6_pinterest.mp4.music.json").read_text())["source"] == "none")
+        dead = build(slides, t / "reel7.mp4", t / "copy.json", plates, Date(2026, 12, 7), voice=False,
+                     beat_generator=lambda prompt, dest: (_ for _ in ()).throw(RuntimeError("test outage")))
+        check("a beat that cannot be made falls back to the rotation track and its credit",
+              dead["music"]["source"] == "library" and dead["music"]["credit"]
+              and "test outage" in dead["music"]["lyria_reason"])
+        off = build(slides, t / "reel8.mp4", t / "copy.json", plates, Date(2026, 12, 8), voice=False,
+                    beat_generator=stand_in)
+        check("the day after a Lyria turn plays a library track",
+              off["music"]["source"] == "library")
         empty = build(slides, t / "reel5.mp4", t / "copy.json", plates, Date(2026, 12, 3),
                       voice_synth=lambda line: (_ for _ in ()).throw(reel_voice.VoiceUnavailable("test outage")))
         check("a voice outage still ships the Reel with music and names why",
@@ -790,8 +843,12 @@ def main() -> int:
     ap.add_argument("--no-voice", action="store_true",
                     help="render without narration (tests only; production Reels are narrated)")
     ap.add_argument("--facebook-out", type=Path,
-                    help="where the Facebook copy goes (default <out stem>_facebook.mp4): same frames, "
-                         "no library track, an original bed made for this post")
+                    help="where the Facebook copy goes (default <out stem>_facebook.mp4): the Reel itself, "
+                         "with a sidecar naming its music")
+    ap.add_argument("--lyria", choices=["auto", "yes", "no"], default="auto",
+                    help="play a fresh Lyria beat: auto follows music_rotation.lyria_turn")
+    ap.add_argument("--lyria-platform", default="facebook",
+                    help="linkedin when the Reel also goes to LinkedIn (narrower lanes)")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -800,7 +857,9 @@ def main() -> int:
         ap.error("--out is required")
     day = Date.fromisoformat(a.date) if a.date else None
     print(json.dumps(build(a.slides, a.out, a.copy, a.plates_dir, day, a.music, a.pinterest_out, a.lane,
-                           a.facebook_out, voice=not a.no_voice)))
+                           a.facebook_out, voice=not a.no_voice,
+                           lyria={"auto": None, "yes": True, "no": False}[a.lyria],
+                           lyria_platform=a.lyria_platform)))
     return 0
 
 

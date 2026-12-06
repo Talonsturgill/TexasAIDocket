@@ -17,8 +17,8 @@ MEDIA.write_bytes(b'released')
 SECOND = Path(FIXTURES.name) / 'second.jpg'
 SECOND.write_bytes(b'second')
 SHA = rest.file_hash(MEDIA)
-# The Texas Facebook copy (owner, December 6th, 2026): its bed was made for this post, so Pinterest,
-# which takes only a copy with no music, still refuses this file.
+# The Texas Facebook copy (owner, December 6th, 2026): it plays a Lyria beat, so Pinterest, which
+# takes only a copy with no music, still refuses this file.
 Path(str(MEDIA) + '.music.json').write_text(json.dumps({'video_sha256': SHA, 'source': 'lyria'}))
 SECOND_SHA = rest.file_hash(SECOND)
 
@@ -34,7 +34,7 @@ def manifest(platform='facebook', kind='video', placement='feed', repo='TexasAID
 
 
 class FacebookMusicTests(unittest.TestCase):
-    # Owner, December 6th, 2026: Facebook Reels drew copyright money claims on the MacLeod tracks.
+    # Owner, December 6th, 2026: Facebook takes the Facebook copy, with the music its sidecar names.
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
         self.addCleanup(self.dir.cleanup)
@@ -55,29 +55,34 @@ class FacebookMusicTests(unittest.TestCase):
         m['options'].update(options)
         return m
 
-    def test_the_master_with_its_library_track_is_refused(self):
+    def test_a_video_without_its_sidecar_is_refused(self):
         for placement in ('feed', 'story'):
             with self.assertRaisesRegex(ValueError, 'Facebook copy'):
                 rest.build(self.facebook(self.video('master.mp4'), placement=placement))
 
-    def test_the_facebook_copy_goes_with_an_original_bed_or_none(self):
-        for source in ('lyria', 'none'):
+    def test_the_facebook_copy_goes_with_its_music(self):
+        # Owner, December 6th, 2026: Facebook gets music again, the rotation track or a Lyria beat.
+        for source in ('library', 'lyria', 'none'):
             rest.build(self.facebook(self.video(source + '.mp4', source)))
 
-    def test_a_library_or_changed_sidecar_is_refused(self):
+    def test_an_unknown_or_changed_sidecar_is_refused(self):
         for source in ('kevin_macleod', 'cc-by-4.0'):
-            with self.assertRaisesRegex(ValueError, 'original bed or no music'):
+            with self.assertRaisesRegex(ValueError, 'library track, a Lyria beat or no music'):
                 rest.build(self.facebook(self.video(source + '.mp4', source)))
         with self.assertRaisesRegex(ValueError, 'does not match'):
             rest.build(self.facebook(self.video('stale.mp4', 'lyria', sha='0' * 64)))
 
-    def test_the_caption_credits_no_library_track(self):
+    def test_a_library_credit_goes_only_with_a_library_track(self):
+        credit = 'Music "Immersed" by Kevin MacLeod, incompetech.com'
+        rest.build(self.facebook(self.video('lib.mp4', 'library'), title=credit))
         item = self.video('fb.mp4', 'lyria')
-        for title in ('Music "Immersed" by Kevin MacLeod (incompetech.com)', 'Score from incompetech'):
+        for title in (credit, 'Score from incompetech'):
             with self.assertRaisesRegex(ValueError, 'credits no library track'):
                 rest.build(self.facebook(item, title=title))
         with self.assertRaisesRegex(ValueError, 'credits no library track'):
             rest.build(self.facebook(item, description='Music by Kevin  MacLeod'))
+        with self.assertRaisesRegex(ValueError, 'credits no library track'):
+            rest.build(self.facebook(self.video('quiet.mp4', 'none'), title=credit))
 
     def test_other_platforms_keep_the_master_and_its_credit(self):
         item = self.video('master.mp4')

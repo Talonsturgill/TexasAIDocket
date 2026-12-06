@@ -469,18 +469,21 @@ def pinterest_music_cleared(path):
 
 
 
-# Facebook (owner, December 6th, 2026): "I got blasted with people claiming monetary claims on the
-# music". Rights Manager matches the audio of widely used library tracks, credit or not, so a Texas
-# Facebook video must be the Facebook copy, whose bed scripts/facebook_music.py made for that one
-# post (or none), as its sidecar <file>.music.json records with the file's SHA-256. Every other
-# platform keeps the MacLeod track and its credit, so the Facebook caption must not credit it.
-FACEBOOK_MUSIC_SOURCES = {'lyria', 'none'}
+# Facebook (owner, December 6th, 2026). The morning's copyright claims took Facebook down to the voice
+# alone; that evening the owner approved the Lyria beat and the claims were judged occasional, so
+# Facebook gets music again. A Texas Facebook video is still the Facebook copy that
+# scripts/facebook_music.py wrote, whose sidecar <file>.music.json records the file's SHA-256 and what
+# it plays: `library` (a rotation track, credited), `lyria` (a fresh beat made for that one video, no
+# credit) or `none`. A caption may credit a library track only on a video that plays one, so a credit
+# never names music the video does not carry.
+FACEBOOK_MUSIC_SOURCES = {'library', 'lyria', 'none'}
 LIBRARY_CREDIT = re.compile(r'kevin\s+macleod|incompetech', re.I)
 
 
 def facebook_music_cleared(path):
+    """The source the Facebook copy's sidecar names, after checking it matches the file."""
     side = path.with_name(path.name + '.music.json')
-    require(side.is_file(), 'a Texas Facebook video must be the Facebook copy with its own music '
+    require(side.is_file(), 'a Texas Facebook video must be the Facebook copy with its music sidecar '
             '(its ' + side.name + ' is missing)')
     try:
         record = json.loads(side.read_text())
@@ -489,13 +492,18 @@ def facebook_music_cleared(path):
     require(isinstance(record, dict), side.name + ' is not a JSON object')
     require(record.get('video_sha256') == file_hash(path), side.name + ' does not match this video')
     require(record.get('source') in FACEBOOK_MUSIC_SOURCES,
-            'a Texas Facebook video must carry an original bed or no music, not ' + repr(record.get('source')))
+            'a Texas Facebook video plays a library track, a Lyria beat or no music, not '
+            + repr(record.get('source')))
+    return record['source']
 
 
-def facebook_copy_cleared(title, options):
+def facebook_copy_cleared(title, options, sources=()):
+    """A library credit only on a Facebook video that plays a library track."""
+    if sources and all(s == 'library' for s in sources):
+        return
     for text in [title, *(v for v in options.values() if isinstance(v, str))]:
         require(not LIBRARY_CREDIT.search(text or ''),
-                'a Texas Facebook caption credits no library track (the Facebook copy carries none)')
+                'a Texas Facebook caption credits no library track unless the video plays one')
 
 def new_platform_contract(platform, placement, kind, media, title, options, raw_options):
     """Validate a Threads, Bluesky, Pinterest, Telegram or Discord post in place.
@@ -908,10 +916,8 @@ def build(manifest):
         expected_page = '113073681274871'
         require(str(options.get('facebook_page_id', '')) == expected_page, 'verified bound Facebook Page ID required')
         if user == 'default':
-            facebook_copy_cleared(manifest['title'], options)
-            if kind == 'video':
-                for item in media:
-                    facebook_music_cleared(Path(item['path']))
+            sources = [facebook_music_cleared(Path(item['path'])) for item in media] if kind == 'video' else []
+            facebook_copy_cleared(manifest['title'], options, sources)
         reel = 'REELS' if routine == 'carousel' else 'VIDEO'  # the deck Reel is capped at 88 s, inside the 90 s Facebook takes as a Reel
         fixed('facebook_media_type', 'STORIES' if placement == 'story' else (reel if kind == 'video' else 'POSTS'))
         if kind == 'video':
