@@ -21,6 +21,11 @@ made, in which case it carries only the voice and sound effects it was built fro
 Both repositories' Upload-Post helpers refuse a Facebook video without a matching sidecar, and
 refuse a Facebook caption that credits Kevin MacLeod.
 
+SWITCHED OFF BY DEFAULT (December 6th, 2026). Nobody has heard a generated bed yet and each one is
+a paid call, so generation runs only when `FACEBOOK_MUSIC_BEDS=1` is set in the environment. With
+the switch off every Facebook copy carries the narration and sound effects it was built from, or
+silence, with `source` `none` and no API call. The library-track guard stays on either way.
+
 The sound (owner, same call, as the leader of the taste): music that sounds current, that a room
 can move to, "not super hood", with variety from post to post and "five to seven types". So the
 bed comes from one of six lanes, picked by the story's mood:
@@ -68,6 +73,7 @@ ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions"
 MODEL = "lyria-3.5"                     # full songs, about two minutes; the clip model stops at 30 s
 SOURCES = {"lyria", "none"}             # what a Facebook video's sidecar may say it carries
 RATE = 48000
+BEDS_SWITCH = "FACEBOOK_MUSIC_BEDS"  # generation runs only when this is "1"; off by default
 LUFS_ALONE = -15.0                      # a bed with no voice over it, like the deck Reel's music
 BED_UNDER_VOICE_DB = 11.0               # the bed between lines, below the voice's loudness
 LIBRARY_CREDIT = re.compile(r"kevin\s+macleod|incompetech", re.I)
@@ -306,6 +312,11 @@ def write_sidecar(video: Path, record: dict) -> Path:
 
 # ------------------------------------------------------------------------------- the copy
 
+def beds_on() -> bool:
+    """Whether paid bed generation is switched on. Off unless the environment says exactly 1."""
+    return os.environ.get(BEDS_SWITCH, "").strip() == "1"
+
+
 def make_copy(base: Path, out: Path, text: str, seed: str, key: str | None = None,
               generator=None, platform: str = "facebook") -> dict:
     """Write the Facebook copy of a video from its no-music copy.
@@ -327,6 +338,8 @@ def make_copy(base: Path, out: Path, text: str, seed: str, key: str | None = Non
         tmp = Path(td)
         bed = None
         try:
+            if generator is None and not beds_on():
+                raise RuntimeError(f"bed generation is switched off ({BEDS_SWITCH} is not 1), so no bed was made")
             if generator is None and not key:
                 raise RuntimeError("GEMINI_API_KEY is not set, so no bed was made")
             raw = (generator or (lambda p, o: generate(p, o, key)))(prompt, tmp / "bed_raw.mp3")
@@ -454,8 +467,29 @@ def self_test() -> int:
         ok("a voiced copy keeps the voice's loudness with the bed under it",
            b["music"]["mode"] == "under voice" and abs(b["music"]["lufs"] - b["music"]["voice_lufs"]) < 1.5, b["music"])
         ok("the helper check clears a matching copy", cleared(t / "voiced_fb.mp4") == [])
-        c = make_copy(voiced, t / "nokey_fb.mp4", "x", "s3", key="")
-        ok("with no key the copy keeps the voice, no music, and says why",
+        saved = os.environ.pop(BEDS_SWITCH, None)
+        calls = []
+
+        def must_not_run(prompt, out):
+            calls.append(prompt)
+            raise AssertionError("generate ran with the switch off")
+        real_generate = globals()["generate"]
+        globals()["generate"] = must_not_run
+        try:
+            off = make_copy(voiced, t / "off_fb.mp4", "Robots deliver dinner", "s0", key="a-key")
+        finally:
+            globals()["generate"] = real_generate
+        ok("with the switch off no bed is generated, even with a key, and the voice stays",
+           off["music"]["source"] == "none" and not calls and has_audio(t / "off_fb.mp4")
+           and BEDS_SWITCH in off["music"]["reason"] and cleared(t / "off_fb.mp4") == [], off["music"])
+        os.environ[BEDS_SWITCH] = "1"
+        try:
+            c = make_copy(voiced, t / "nokey_fb.mp4", "x", "s3", key="")
+        finally:
+            os.environ.pop(BEDS_SWITCH, None)
+            if saved is not None:
+                os.environ[BEDS_SWITCH] = saved
+        ok("switched on with no key the copy keeps the voice, no music, and says why",
            c["music"]["source"] == "none" and has_audio(t / "nokey_fb.mp4") and "GEMINI_API_KEY" in c["music"]["reason"])
 
         def broken(prompt, out):
