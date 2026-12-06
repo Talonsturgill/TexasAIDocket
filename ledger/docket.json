@@ -1,7 +1,7 @@
 {
  "_spec": {
   "version": 2,
-  "generated": "2026-12-05",
+  "generated": "2026-12-06",
   "gates": [
    "banned words",
    "claims",
@@ -71855,6 +71855,173 @@
     {
      "date": "2026-12-05",
      "note": "The council sent the proposed ordinance to the May 2027 ballot on December 2nd, 2026. The election day itself is not yet named in the city's announcement."
+    }
+   ]
+  },
+  {
+   "id": "tx-2026-0412",
+   "title": "The Energy Information Administration proposes a survey of every American data center of at least one megawatt, with comments taken until January 26th",
+   "summary": "The federal Energy Information Administration has proposed a new Data Center Energy Consumption Survey on Form EIA-872. It would collect facility-level data on energy use and on the physical and operational traits behind it from every data center in the country with a design capacity of at least 1 megawatt. The agency says the survey would produce national statistics on data center energy use and electricity demand. Data centers in Texas would answer it like any other. Comments on the proposal are due by January 26th, 2027.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "U.S. Energy Information Administration",
+    "type": "federal"
+   },
+   "geography": {
+    "statewide": true,
+    "counties": [],
+    "on_ercot": false
+   },
+   "status": "open",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-11-27",
+     "kind": "comment_opens",
+     "note": "Proposed survey published in the Federal Register"
+    },
+    {
+     "date": "2027-01-26",
+     "kind": "comment_closes",
+     "note": "Comment window on the proposed survey closes"
+    }
+   ],
+   "public_access": {
+    "room": "open_comment",
+    "how": "Written comments go to the Energy Information Administration on the proposed information collection, as the notice's addresses section describes.",
+    "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24077/agency-information-collection-proposed-new-survey",
+    "closes": "2027-01-26"
+   },
+   "claims": [
+    {
+     "id": "tx-2026-0412-c1",
+     "text": "The Energy Information Administration invites comment on a proposed Data Center Energy Consumption Survey.",
+     "verbatim_quote": "EIA invites public comment on the proposed collection of information, Data Center Energy Consumption Survey (DCECS), as required under the Paperwork Reduction Act of 1995.",
+     "source_url": "https://www.federalregister.gov/api/v1/documents/2026-24077.json",
+     "source_title": "Federal Register API, document 2026-24077, Data Center Energy Consumption Survey",
+     "source_type": "primary_official",
+     "fetched": "2026-12-06"
+    },
+    {
+     "id": "tx-2026-0412-c2",
+     "text": "Form EIA-872 would collect facility-level energy data from every U.S. data center with a design capacity of at least 1 megawatt.",
+     "verbatim_quote": "Form EIA-872 will collect facility-level data on energy consumption and energy-related physical and operational characteristics from all U.S. data centers with a design capacity of at least 1 megawatt (MW).",
+     "source_url": "https://www.federalregister.gov/api/v1/documents/2026-24077.json",
+     "source_title": "Federal Register API, document 2026-24077, Data Center Energy Consumption Survey",
+     "source_type": "primary_official",
+     "fetched": "2026-12-06"
+    },
+    {
+     "id": "tx-2026-0412-c3",
+     "text": "The survey would produce national statistics on data center energy use and electricity demand.",
+     "verbatim_quote": "DCECS will be used to produce national statistics on data center energy consumption and electricity demand.",
+     "source_url": "https://www.federalregister.gov/api/v1/documents/2026-24077.json",
+     "source_title": "Federal Register API, document 2026-24077, Data Center Energy Consumption Survey",
+     "source_type": "primary_official",
+     "fetched": "2026-12-06"
+    },
+    {
+     "id": "tx-2026-0412-c4",
+     "text": "Comments are due no later than January 26th, 2027.",
+     "verbatim_quote": "EIA must receive all comments on this proposed information collection no later than January 26, 2027.",
+     "source_url": "https://www.federalregister.gov/api/v1/documents/2026-24077.json",
+     "source_title": "Federal Register API, document 2026-24077, Data Center Energy Consumption Survey",
+     "source_type": "primary_official",
+     "fetched": "2026-12-06"
+    }
+   ],
+   "last_verified": "2026-12-06",
+   "history": [
+    {
+     "date": "2026-12-06",
+     "note": "Admitted with the agency's comment window open until January 26th, 2027."
+    }
+   ]
+  },
+  {
+   "id": "tx-2026-0413",
+   "title": "NVIDIA names Foxconn's Houston plant the first to build its DSX POD containers for modular AI factories, with Wistron's Fort Worth plant already building systems",
+   "summary": "NVIDIA said on December 1st, 2026 that Foxconn will be the first to manufacture containers built to its DSX POD reference design for modular AI factories, in Houston. The containers are to arrive with NVIDIA Vera Rubin based computing installed and tested, so a prepared site can bring one online in as little as 14 days. NVIDIA expects the product in early 2027. The same announcement says Wistron's Fort Worth factory has created more than 500 jobs building advanced computing systems. The release names no Houston address, no production volume and no first customer.",
+   "topic": "data-centers",
+   "decider": {
+    "name": "Foxconn, with NVIDIA",
+    "type": "company"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Harris",
+     "Tarrant"
+    ],
+    "on_ercot": true
+   },
+   "status": "decided",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-12-01",
+     "kind": "filed",
+     "note": "Date of NVIDIA's announcement"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "A company announcement of a manufacturing plan carries no comment window and no public docket. NVIDIA, Foxconn and Wistron answer press questions through their own newsrooms.",
+    "url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers",
+    "closes": null
+   },
+   "claims": [
+    {
+     "id": "tx-2026-0413-c1",
+     "text": "NVIDIA says Foxconn will be the first to manufacture DSX POD containers for modular AI factories, in Houston.",
+     "verbatim_quote": "In Houston, Texas, Foxconn will be the first to manufacture containers using the NVIDIA DSX™ POD reference design for modular AI factories .",
+     "source_url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers",
+     "source_title": "NVIDIA Newsroom, NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-06"
+    },
+    {
+     "id": "tx-2026-0413-c2",
+     "text": "The containers arrive with NVIDIA Vera Rubin based infrastructure integrated and tested, and can be deployed at a prepared site in as little as 14 days.",
+     "verbatim_quote": "The containers will arrive to customers with NVIDIA Vera Rubin-based infrastructure integrated and tested, reducing onsite work and enabling deployment at a prepared site in as little as 14 days.",
+     "source_url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers",
+     "source_title": "NVIDIA Newsroom, NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-06"
+    },
+    {
+     "id": "tx-2026-0413-c3",
+     "text": "NVIDIA expects DSX POD in early 2027.",
+     "verbatim_quote": "Expected in early 2027, DSX POD helps customers bring compute capacity online and generate revenue sooner.",
+     "source_url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers",
+     "source_title": "NVIDIA Newsroom, NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-06"
+    },
+    {
+     "id": "tx-2026-0413-c4",
+     "text": "NVIDIA says Wistron's Fort Worth factory has created more than 500 jobs building advanced computing systems.",
+     "verbatim_quote": "Wistron’s Fort Worth, Texas, factory has created more than 500 jobs building advanced computing systems.",
+     "source_url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers",
+     "source_title": "NVIDIA Newsroom, NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-06"
+    },
+    {
+     "id": "tx-2026-0413-c5",
+     "text": "Foxconn's chairman says the company is ready to bring DSX POD to market at scale.",
+     "verbatim_quote": "“Foxconn is ready to bring NVIDIA DSX POD to market at scale,” said Young Liu, chairman of Foxconn.",
+     "source_url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers",
+     "source_title": "NVIDIA Newsroom, NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-06"
+    }
+   ],
+   "last_verified": "2026-12-06",
+   "history": [
+    {
+     "date": "2026-12-06",
+     "note": "Admitted on NVIDIA's own announcement of December 1st."
     }
    ]
   }
