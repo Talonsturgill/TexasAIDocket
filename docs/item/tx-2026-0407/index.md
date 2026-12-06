@@ -10,7 +10,7 @@ The Department of Commerce issued an interim final rule on November 19th, 2026 t
 - Comment closes: 2027-01-19
 - Take part: https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors
 
-- Last checked: 2026-12-03
+- Last checked: 2026-12-06
 
 ## Dates
 
@@ -22,6 +22,7 @@ The Department of Commerce issued an interim final rule on November 19th, 2026 t
 One dated line per check, oldest first. A line that says nothing changed means somebody looked and it had not.
 
 - 2026-12-03 · Admitted with its comment window open until January 19th, 2027. The rule is already in force.
+- 2026-12-06 · The Commerce rule is still in force as published, and its comment window still closes January 19th.
 
 ## Evidence
 

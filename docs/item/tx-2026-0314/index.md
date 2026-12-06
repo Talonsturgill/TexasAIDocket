@@ -24,6 +24,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 
 - 2026-12-02 · Admitted from TexAmericas Center records, with every quote checked against its source page.
 - 2026-12-05 · The TexAmericas Center's own board documents did not load, so whether the authorizations quoted here still stand is unconfirmed.
+- 2026-12-06 · The TexAmericas Center's own board documents did not answer, so whether the Potentia land sale closed is unconfirmed. The trade press account of the project reads as before.
 
 ## Evidence
 

@@ -29,6 +29,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-02 · The Comptroller's packet was read in full. It puts the estimated levy at $759,302,247 without the limitation and $405,174,120 with it, and counts $123,575,386 of the loss by 2031. Manufacturing Dive reports a board public meeting on December 10th.
 - 2026-12-04 · The JETI application still waits on the College Station ISD board, which is set to meet December 10th. Nothing else has moved.
 - 2026-12-05 · The Comptroller's application page and the TSMC application documents still read as quoted. Nothing shows a board or governor decision yet.
+- 2026-12-06 · The Comptroller's posting of the TSMC application reads as before. The news account giving the school board's meeting date did not answer, so that date is unconfirmed.
 
 ## Evidence
 
