@@ -16,6 +16,8 @@ AI in use by a Texas police department on its oldest unsolved cases, with the de
 
 Base: THE COUNT. Four of roughly a hundred is the one measurement the story has, and the deck draws it at changing scales without ever drawing a result. Grafted from THE ISLAND: the tone (people), the bluebonnet accent (complementary on kraft and cream card under the people tone's apricot key, where gold would vanish), the seawall as the place frame, and the night desk lit by a lamp. Grafted from THE EVIDENCE ROOM: the vendor's sentence under a loupe set over its own caveat, the tools diagram with task pills in the tone's ink (never the accent), and the sealed evidence envelope for what solves cases. Declined: a county map relief (a map of one dot), a tide staff metaphor, a Strand street scene, a pen indent on a blotter.
 
+VALUE CUT: frame 8. The deck turns back from the night desk to the daylight evidence envelope, from the department checking a lead to the custody record.
+
 ## The spine
 
 `assets/js/deck/2026-12-07-coldcase-bespoke.js`. LOOK V2, tone PEOPLE (`TXT.V2_WORLD.people`, v2people), bespoke. Apricot key, plum fill, periwinkle sky, shadows to the tone's plum, never black.
@@ -93,7 +95,7 @@ depth:
   cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
   subject_at: {X: 0, Z: 0}
 composition:
-  bands: "Top third, the apricot sweep holding the headline and dek on tight seats. Middle third, the navy steel drawer running diagonally in with the four lifted bluebonnet cards casting across the flush run. Bottom third, the drawer's front and rolled lip leaving the frame left of the site line over a violet contact pool."
+  bands: "Top third, the apricot sweep holding the headline and dek on tight seats. Middle third, the navy steel drawer running diagonally in with the four lifted bluebonnet cards casting across the flush run. Bottom third, the drawer's front and rolled lip leaving the frame left of the site line over a violet contact pool, lit by the key with its cast shadow on the sweep."
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: "the four lifted bluebonnet tabs"
 art:
@@ -178,7 +180,7 @@ depth:
   cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
   subject_at: {X: 0, Z: 0}
 composition:
-  bands: "Top third, the violet ceiling and the far wall holding the headline and dek at right. Middle third, teal shelving receding down the aisle with the emptied top deck on the near unit. Bottom third, the cart with four bluebonnet banded cartons, the investigator's hand on its bar, and the window shaft across the floor."
+  bands: "Top third, the violet ceiling and the far wall holding the headline and dek at right. Middle third, teal shelving receding down the aisle with the emptied top deck on the near unit. Bottom third, the cart with four bluebonnet banded cartons, the investigator's hand on its bar, and the window shaft across the floor, lit by the window shaft, the cart casting its shadow on the tiles."
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: "the four banded boxes on the cart against the full shelves"
 art:
@@ -222,7 +224,7 @@ depth:
   cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
   subject_at: {X: 0, Z: 0}
 composition:
-  bands: "Top third, the open kraft tray's pages and the lifted lid at upper right. Middle third, the VHS and the prints in the tray with their pills. Bottom third, the microcassette on the tray floor and the headline and dek on the open violet laminate at right."
+  bands: "Top third, the open kraft tray's pages and the lifted lid at upper right. Middle third, the VHS and the prints in the tray with their pills. Bottom third, the microcassette on the tray floor and the headline and dek on the open violet laminate at right, each object casting its contact shadow on the kraft."
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: "the four objects of four kinds"
 art:
@@ -266,7 +268,7 @@ depth:
   cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
   subject_at: {X: 0, Z: 0}
 composition:
-  bands: "Top third, the violet sweep wall curving down behind the two back easels and their pills. Middle third, the laptop hub with four cables to four paper outputs. Bottom third, the plum near floor holding the headline and dek."
+  bands: "Top third, the violet sweep wall curving down behind the two back easels and their pills. Middle third, the laptop hub with four cables to four paper outputs. Bottom third, the plum near floor holding the headline and dek, a graded plum wash with the outputs' shadows reaching into it."
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: "the laptop and its four outputs"
 art:
@@ -310,7 +312,7 @@ depth:
   cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
   subject_at: {X: 0, Z: 0}
 composition:
-  bands: "Top third, the walnut desk and the headline column at left. Middle third, the release's pull quote in shade and the dek. Bottom third, the narrow shaft on the caveat block and the loupe standing on it over the leather blotter."
+  bands: "Top third, the walnut desk and the headline column at left. Middle third, the release's pull quote in shade and the dek. Bottom third, the narrow shaft on the caveat block and the loupe standing on it over the leather blotter, the loupe lit beside the window pool and casting on the page."
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: "the loupe on the caveat block"
 art:
@@ -351,7 +353,7 @@ depth:
   cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
   subject_at: {X: 0, Z: 0}
 composition:
-  bands: "Top third, the plum wall holding the headline and dek. Middle third, the lamp arm and the stacked files with their bluebonnet tabs. Bottom third, the investigator's hands on the open file and the lead slip under the lamp's pool, the laptop pushed away at right."
+  bands: "Top third, the plum wall holding the headline and dek. Middle third, the lamp arm and the stacked files with their bluebonnet tabs. Bottom third, the investigator's hands on the open file and the lead slip under the lamp's pool, the laptop pushed away at right, lit by the lamp pool with the hands' shadows on the page."
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: "the hands and the page under the lamp"
 art:
@@ -395,7 +397,7 @@ depth:
   cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
   subject_at: {X: 0, Z: 0}
 composition:
-  bands: "Top third, the raised flap fold and the headline column at right. Middle third, the teal seal tape with its torn end and the figure eight string. Bottom third, the manila tag with its brass eyelet and the greeked custody grid."
+  bands: "Top third, the raised flap fold and the headline column at right. Middle third, the teal seal tape with its torn end and the figure eight string. Bottom third, the manila tag with its brass eyelet and the greeked custody grid, the tag casting its shadow on the kraft fibre."
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: "the seal tape and the tag"
 art:
@@ -436,7 +438,7 @@ depth:
   cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
   subject_at: {X: 0, Z: 0}
 composition:
-  bands: "Top third, the far run of cards receding into soft focus on the sweep. Middle third, the four lifted bluebonnet cards and the drawer's navy front on its runners. Bottom third, the plum near floor holding the headline and dek."
+  bands: "Top third, the far run of cards receding into soft focus on the sweep. Middle third, the four lifted bluebonnet cards and the drawer's navy front on its runners. Bottom third, the plum near floor holding the headline and dek, a graded plum wash under the drawer's cast shadow."
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: "the four lifted cards in front of the long run"
 art:
