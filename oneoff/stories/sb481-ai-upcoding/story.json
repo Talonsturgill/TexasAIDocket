@@ -1,0 +1,58 @@
+{
+ "id": "sb481-ai-upcoding",
+ "date": "2026-12-07",
+ "accent": "#EE8A2E",
+ "kicker": "Texas Senate Bill 481",
+ "scenes": [
+  {
+   "plate": "scene-01-plate.png",
+   "kicker": "Texas Senate Bill 481",
+   "headline": "What if the software writing your medical bill was built to charge for more care than you got?",
+   "body": "A bill filed in the Texas Senate on December 3rd would bar providers from billing with it. Sen. Taylor Rehmet of Tarrant County wrote it."
+  },
+  {
+   "plate": "scene-02-plate.png",
+   "kicker": "How upcoding works",
+   "headline": "One routine visit, billed as a harder case",
+   "body": "Billing codes rank how much care a visit took and a higher code pays more. Moving a bill up a level the care does not support is called upcoding."
+  },
+  {
+   "plate": "scene-03-plate.png",
+   "kicker": "What SB 481 bans",
+   "headline": "AI designed to push codes above the care",
+   "body": "The bill names systems designed to generate fraudulent codes showing more service, worse symptoms or higher patient risk than the care supports. Its test is what the system was designed to do."
+  },
+  {
+   "plate": "scene-04-plate.png",
+   "kicker": "The penalty",
+   "headline": "Breaking the rule would count as a deceptive trade practice",
+   "body": "That puts violations under the Texas Deceptive Trade Practices Act, the state's consumer protection law. The bill adds it to the practices that law already lists."
+  },
+  {
+   "plate": "scene-05-plate.png",
+   "kicker": "Every January 31st",
+   "headline": "Every provider would sign a yearly attestation to HHSC",
+   "body": "A provider that skips it could not take part in Texas Medicaid or be paid by it, managed care included. The first one would be due January 31st, 2028."
+  },
+  {
+   "plate": "scene-06-plate.png",
+   "kicker": "Filed, not decided",
+   "headline": "SB 481 is only filed and the session opens January 12th",
+   "body": "It has no committee and no vote yet. If it passes it takes effect September 1st, 2027 and HHSC would write the rules for the attestation."
+  }
+ ],
+ "hero": "hero.png",
+ "pin": {
+  "title": "Texas SB 481 and AI upcoding on medical bills",
+  "subtitle": "A filed bill would bar AI built to inflate billing codes"
+ },
+ "card": {
+  "kicker": "Texas Senate Bill 481",
+  "headline": "A Texas bill takes aim at AI built to upcode medical bills"
+ },
+ "end": {
+  "headline": "Your bill should match the care you got",
+  "body": "SB 481 would make every Texas provider put that in writing each year."
+ },
+ "copy_platforms": "copy_platforms.json"
+}

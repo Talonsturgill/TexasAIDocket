@@ -1,0 +1,52 @@
+{
+ "id": "1-hughey-ai-transcripts",
+ "date": "2026-12-07",
+ "accent": "#E8A84A",
+ "kicker": "Supreme Court of Texas",
+ "scenes": [
+  {
+   "plate": "scene-01-plate.png",
+   "kicker": "Supreme Court of Texas",
+   "headline": "Who should write down what a witness says under oath?",
+   "body": "On December 4th the Supreme Court of Texas said that job does not always belong to a certified court reporter. Lawyers may turn a recorded deposition into a transcript by any reliable means they choose."
+  },
+  {
+   "plate": "scene-02-plate.png",
+   "kicker": "Montgomery County",
+   "headline": "It began in a wrongful termination suit in Montgomery County",
+   "body": "Patrick Hughey's side used Skribe to transcribe a recorded deposition, and the trial court struck that transcript. The same order quashed the depositions he noticed next."
+  },
+  {
+   "plate": "scene-03-plate.png",
+   "kicker": "How the method works",
+   "headline": "A video recording, speech to text software and a person checking it",
+   "body": "Skribe records over Zoom, software turns speech into text and a transcriptionist who is not a certified reporter helps finish it. That is how the Court described the service."
+  },
+  {
+   "plate": "scene-04-plate.png",
+   "kicker": "What the Court left open",
+   "headline": "The Court did not say this method is reliable",
+   "body": "It also declined to say whether calling it A.I. is accurate or just a buzzy way to market speech to text. Questions about this transcript go back to the trial court."
+  },
+  {
+   "plate": "scene-05-plate.png",
+   "kicker": "Who has to prove what",
+   "headline": "Now the side that objects has to show the transcript is unreliable",
+   "body": "Using software is not good cause by itself to demand a certified reporter's transcript. The trial court must vacate its order, and a blanket ban on these transcripts is off the table."
+  }
+ ],
+ "hero": "hero-plate.png",
+ "pin": {
+  "title": "AI deposition transcripts in Texas, what the Supreme Court decided",
+  "subtitle": "In re Hughey from Montgomery County, decided December 4th, 2026"
+ },
+ "card": {
+  "kicker": "Supreme Court of Texas",
+  "headline": "Texas judges can't ban software-made deposition transcripts outright"
+ },
+ "end": {
+  "headline": "Software can make the transcript now. The other side can still test it.",
+  "body": "In re Hughey, No. 25-0463, decided December 4th, 2026."
+ },
+ "copy_platforms": "copy_platforms.json"
+}

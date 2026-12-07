@@ -1,0 +1,58 @@
+{
+ "id": "conroe-flock-ballot",
+ "date": "2026-12-07",
+ "accent": "#F2B45A",
+ "kicker": "Conroe, Montgomery County",
+ "scenes": [
+  {
+   "plate": "scene-01-plate.png",
+   "kicker": "Conroe, Montgomery County",
+   "headline": "Would you vote to keep the cameras that read plates on Highway 105?",
+   "body": "Conroe voters decide on May 1st, 2027, after the City Council sent a camera ordinance to the ballot on December 2nd. The council could have passed it outright and chose to let voters settle it."
+  },
+  {
+   "plate": "scene-02-plate.png",
+   "kicker": "What the cameras do",
+   "headline": "Conroe runs 51 Flock cameras, most of them along Highway 105",
+   "body": "Each one logs passing plates along with the make, color and body type of the car. A plate that matches a police hot list sends officers an alert, and Conroe police said in June the data is kept for 30 days."
+  },
+  {
+   "plate": "scene-03-plate.png",
+   "kicker": "Where the AI is",
+   "headline": "The AI is in the search",
+   "body": "Flock markets a tool that finds vehicles from a typed description, though Conroe's police chief says the system here is not AI surveillance. Flock's own example is a dark SUV with rear bumper damage, and coverage of the vote does not say whether Conroe uses that tool. Flock says its plate cameras do no facial recognition."
+  },
+  {
+   "plate": "scene-04-plate.png",
+   "kicker": "The case for the cameras",
+   "headline": "Police tie Flock to 84 of 202 arrests by one unit",
+   "body": "Alerts between January and June 10th also flagged 553 warrants, 166 stolen vehicles and 38 missing persons, police said. Council member Kristin Hoisington worries the ordinance could make police miss alerts from neighboring cities about crime sprees."
+  },
+  {
+   "plate": "scene-05-plate.png",
+   "kicker": "The case against",
+   "headline": "The measure targets cameras that track drivers not under investigation",
+   "body": "More than 2,000 signatures backed a measure that ends the city's Flock plate readers once the law and the contract allow. It bars a lookalike vendor and routine access to neighbors' camera networks, while officers could still ask another agency for data on a specific case."
+  },
+  {
+   "plate": "scene-06-plate.png",
+   "kicker": "A divided council",
+   "headline": "Every council member voted for the election, and some doubted the text",
+   "body": "Council member Ken Blevins called it misleading and said it goes far beyond Flock. Organizer James Fletes said it was written broadly on purpose so another vendor cannot simply take over the contract, and Mayor Duke Coon urged residents to read all 14 pages."
+  }
+ ],
+ "hero": "hero.png",
+ "pin": {
+  "title": "Conroe votes on its Flock cameras May 1st, 2027",
+  "subtitle": "What the plate readers record, where the AI comes in and what the ballot measure would change"
+ },
+ "card": {
+  "kicker": "Conroe ballot",
+  "headline": "Conroe voters will decide the future of 51 Flock cameras"
+ },
+ "end": {
+  "headline": "Conroe decides on May 1st, 2027",
+  "body": "The full 14 page ordinance is posted with the city's announcement. Read it before you vote."
+ },
+ "copy_platforms": "copy_platforms.json"
+}
