@@ -117,3 +117,22 @@ Each round's three cards are under `scores/round1/`, `scores/round2/` and `score
 ## Timing
 
 Minutes from wake, from `studio_clock.py --report`: record 15.3, audition 25.3, art 39.5, review 80.8, panel 113.6, package 124.3.
+
+## Whether this run stopped for a human
+
+`prompt_audit.py` (interim, Phase 17) exited 1: 1869 tool calls measured, 46 counted as waiting on a permission decision. The longest was 26.0 seconds, on a SendMessage call, and the rest were Agent, SendMessage and Bash calls under 20 seconds. None waited minutes. The no-stall hook was armed at 05:03:10 UTC, judged the session unattended at start (the host's CLAUDE_CODE_SESSION_ATTENDED was 0), and refused nothing. The worker process restarted once, during the site rebuild, and the rebuild was run again. Phase 19 takes the reading that counts.
+
+## Retro
+
+Instincts confirmed:
+- the-plan-is-not-the-product: slide 4's dossier hook kept the old "in one place" after the headline changed, and frame 2's dossier described the riprap picture after the rebuild.
+- the-records-own-prose-drifts-while-you-draw: house_style found a 31 word reverify note on tx-2026-0129 at ship.
+- read-the-repair-at-feed-scale: frame 9's repair read short at 432 px to all three judges.
+
+One instinct added, bind-reviews-to-the-records-inputs, because the art director echoed the previous renders' hashes back.
+
+Machine queue, in the upgrade lane:
+- New items: chassis-seawall-face-mirrored, txt-contact-darkens-open-tray-floor, civic-block-reads-as-post-and-slab-lattice, drawer-cabinet-reads-short-on-posts.
+- Raised: accent-gold-drifts-per-frame-under-cool-tone, accent-hex-drifts-under-the-light, artist-render-budget-spent-on-struck-text and art-preflight-has-no-cap-route.
+
+The weekly pass is not due (last pass December 4th, 3 days ago, 220 items queued, no repeat offender). Field log appended. The arsenal was rebuilt.

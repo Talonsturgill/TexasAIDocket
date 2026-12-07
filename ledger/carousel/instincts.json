@@ -689,7 +689,8 @@
         "2026-11-29",
         "2026-11-30",
         "2026-12-03",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-07"
       ],
       "contradicted": []
     },
@@ -798,7 +799,8 @@
         "2026-11-13",
         "2026-11-20",
         "2026-11-30",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-07"
       ],
       "contradicted": []
     },
@@ -923,7 +925,8 @@
         "2026-10-26",
         "2026-11-03",
         "2026-11-05",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-07"
       ],
       "contradicted": []
     },
@@ -2112,6 +2115,14 @@
       "learned": "2026-12-06",
       "instinct": "List every fix already made on a frame in its repair brief, because a fresh artist can rebuild a defect the run removed.",
       "evidence": "2026-12-06 no. 96: slide 6's 800 VDC leader to the site stub was removed in round 1 as an integrity fix, the round 3 repair artist anchored the pill to the power stub again, and two cap judges found it.",
+      "confirmed": [],
+      "contradicted": []
+    },
+    {
+      "id": "bind-reviews-to-the-records-inputs",
+      "learned": "2026-12-07",
+      "instinct": "Bind a stored review to the input hashes the record computes now, never to the hashes a reviewer echoes back, because a reviewer copies the hashes it was shown and they can be a render old.",
+      "evidence": "2026-12-07 no. 97, the art director accepted the repaired frames 1 and 9 and returned the previous renders' hashes, which would have bound the acceptance to frames that no longer existed.",
       "confirmed": [],
       "contradicted": []
     }
