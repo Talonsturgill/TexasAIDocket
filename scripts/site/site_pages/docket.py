@@ -8,6 +8,7 @@ from site_context import (
     numeral_lint, ordinal, page, rel, schema, short_date, texas_map, topic_label,
 )
 from site_pages.watch import ask_box, county_links
+import bill_links
 
 def docket_index(items: list, today: str) -> tuple:
     """The record, twice: by when you can act, and by when it happens.
@@ -575,7 +576,10 @@ def topic_page(topic: str, items: list, today: str) -> str:
 <span class="num">{len(items)}</span> decisions on the record.</p></div>
 {topic_chips(items, depth=2, current=topic)}
 <ul class="items" data-prose="data">{rows}</ul>
-<p class="meta" data-prose="data"><a href="../../record/">All decisions</a> ·
+{bill_links.section_html(
+    "Bills on this beat",
+    "Every bill tracked in the Legislature's current session whose subject headings put it "
+    "on this beat.", bill_links.topic_bills(topic), "../../")}<p class="meta" data-prose="data"><a href="../../record/">All decisions</a> ·
 <a href="../">All beats</a></p>
 """
     return page(
@@ -944,6 +948,13 @@ def search_title(full: str, limit: int = 75) -> str:
     return kept if len(kept) >= 25 else full
 
 
+def _first_date(it: dict) -> str:
+    """The earliest date an entry holds, which dates its prose for `bill_links`. The earliest
+    rather than the latest, so an old decision re-checked today is never read as new."""
+    ds = sorted(k["date"] for k in it.get("key_dates") or [] if k.get("date"))
+    return ds[0] if ds else (it.get("last_verified") or "")
+
+
 def item_page(it: dict, today: str) -> str:
     timeline = item_timeline(it, today)
     # HOW THIS DECISION MOVED. One dated line per check, oldest first, including the checks
@@ -1037,6 +1048,15 @@ def item_page(it: dict, today: str) -> str:
             f'<a href="../../topic/{e(it["topic"])}/">{e(topic_label(it["topic"]))}</a>, '
             f'with every other decision on that beat.</p></div></section>')
 
+    # THE BILLS THAT WOULD TOUCH THIS, computed by `bill_links` from the bill's own caption and
+    # the Legislature's subject headings against this entry's beat and words. The reverse link
+    # is on each bill's page, so the pair is always reciprocal.
+    bills_block = bill_links.section_html(
+        "In the Legislature",
+        "Bills tracked in the Legislature's current session that share this decision's "
+        "subject, matched from each bill's own caption and subject headings.",
+        bill_links.for_item(it["id"]), "../../")
+
     pa = it.get("public_access") or {}
     how = pa.get("how") or ""
     url = pa.get("url")
@@ -1052,7 +1072,7 @@ def item_page(it: dict, today: str) -> str:
 <h1>{e(it["title"])}</h1>
 {item_meta(it, today)}
 {clock(it, today)}
-<div class="prose"><p>{e(it["summary"])}</p></div>
+<div class="prose"><p>{bill_links.mention_links(e(it["summary"]), _first_date(it), "../../")}</p></div>
 
 <section><h2>How to take part</h2><div class="prose">{act}</div></section>
 
@@ -1068,7 +1088,7 @@ def item_page(it: dict, today: str) -> str:
 
 {qa_block}{cite}
 
-{beat}
+{bills_block}{beat}
 
 <p class="meta" data-prose="data"><span class="num">Last checked {e(it["last_verified"])}</span></p>
 </article>

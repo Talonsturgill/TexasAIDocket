@@ -725,7 +725,7 @@ font-size:12px;line-height:2;color:var(--mute)}
         "description": desc, "inLanguage": "en-US",
         "isPartOf": {"@id": f"{SITE_URL}/#website"},
         "publisher": {"@id": f"{SITE_URL}/#org"},
-    }]
+    }, schema.breadcrumbs(SCHEMA_CTX, [(SITE_NAME, ""), ("Videos", "videos/")])]
     for v in videos:
         if not (v.get("id") and v.get("title") and v.get("poster") and v.get("date")):
             continue
@@ -847,11 +847,13 @@ def articles_page(runs: list, today: str) -> str:
                 body=body, today=today, canonical="articles/")
 
 
-def article_page(r: dict, today: str, items: list, more: list | None = None) -> str:
-    """A complete web story with its original visual edition, source record and the three
-    related stories `related_stories.pick_all` chose for it."""
+def article_page(r: dict, today: str, items: list, more: list | None = None,
+                 bills_html: str = "") -> str:
+    """A complete web story with its original visual edition, source record, the three
+    related stories `related_stories.pick_all` chose for it, and the bills its record entries
+    link to."""
     from site_pages.article_edition import render
-    return render(r, today, items, more=more)
+    return render(r, today, items, more=more, bills_html=bills_html)
 
 
 

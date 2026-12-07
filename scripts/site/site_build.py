@@ -34,6 +34,7 @@ import time
 # chrome and write-time gates live in site_context; renderer bodies live by page family. The
 # wildcard imports are deliberate here only: schema checks and maintenance scripts historically
 # import renderer helpers from site_build, so the façade re-exports that stable surface.
+import bill_links
 import connection_explorer
 import facility_explorer
 import document_demo
@@ -49,6 +50,15 @@ from site_pages.datacenters import *
 from site_pages.agency_ai import *
 from site_pages.bills import *
 
+
+
+def _related_ids(run: dict) -> list:
+    """The record entries a published story names in its edition's `related`, or none."""
+    from site_pages.article_edition import load_edition
+    try:
+        return [str(x.get("id")) for x in load_edition(run).get("related") or [] if x.get("id")]
+    except (ValueError, OSError):
+        return []
 
 def _remove_output_tree(out: Path) -> None:
     """Remove a generated tree even when a sync client briefly repopulates it."""
@@ -271,8 +281,12 @@ def build(out: Path, today: str) -> dict:
     # The instrument series stay open. They are derived from ERCOT, USGS and NOAA, anyone can
     # rebuild them from the same public sources, and they are what backs the promise that a
     # figure on this site can be recomputed rather than taken on trust.
+    # THE LINKS INTO THE BILL PAGES, computed once from the record and the bill ledger so the
+    # entry, beat, story and bill pages all read the same picks. See `bill_links.py`.
+    bill_links.prepare(items, bills_ledger())
     for it in items:
-        w(f'item/{it["id"]}/index.html', item_page(it, today), by_item[it["id"]])
+        w(f'item/{it["id"]}/index.html', item_page(it, today),
+          by_item[it["id"]] | bill_links.numerals(bill_links.for_item(it["id"])))
         # The Markdown twin. A crawler that fetches this gets the record without parsing HTML,
         # and a model quoting from it is far less likely to mangle a figure.
         w(f'item/{it["id"]}/index.md', item_markdown(it, today))
@@ -342,7 +356,8 @@ def build(out: Path, today: str) -> dict:
     w("topic/index.html", _thtml, extra=_tfig)
     for t in sorted({i["topic"] for i in items}):
         w(f"topic/{t}/index.html", topic_page(t, items, today),
-          listed([i for i in items if i["topic"] == t]))
+          listed([i for i in items if i["topic"] == t])
+          | bill_links.numerals(bill_links.topic_bills(t)))
 
     # A PAGE PER RESEARCHED FACILITY. The registry names 151 data centers and gives five
     # fields each. These are the ones somebody actually researched, and each gets a real url
@@ -516,9 +531,15 @@ def build(out: Path, today: str) -> dict:
         # matched nothing, and the build stopped. It is authorised HERE, on this page and no
         # other, from the same list the page counts.
         _also = _more.get(r["date"], [])
-        w(f'articles/{r["date"]}/index.html', article_page(r, today, items, more=_also),
+        _abills = bill_links.for_items(_related_ids(r))
+        _ahtml = bill_links.section_html(
+            "In the Legislature",
+            "Bills tracked in the Legislature's current session that share the subject of the "
+            "decisions this story rests on.", _abills, "../../")
+        w(f'articles/{r["date"]}/index.html',
+          article_page(r, today, items, more=_also, bills_html=_ahtml),
           extra=_run_numerals(r) | {str(len(r.get("claims") or []))}
-          | set().union(*(_run_numerals(o) for o in _also)))
+          | set().union(*(_run_numerals(o) for o in _also)) | bill_links.numerals(_abills))
     # PER PLACE. The index, then a page for every metro the record touches and every
     # touched county that is in no metro. Nothing falls between the two.
     #
@@ -614,9 +635,15 @@ def build(out: Path, today: str) -> dict:
         _bhtml, _bn = bills_index_page(_bills, today)
         w("bills/index.html", _bhtml, _bn)
         _bnotes = bills_summaries()
+        _by_date = {r["date"]: r for r in runs}
         for _b in _bills["bills"].values():
-            _bhtml, _bn = bill_page(_b, _bills, today, _bnotes.get(_b["slug"]))
-            w(f"bills/{_b['slug']}/index.html", _bhtml, _bn)
+            _stories = bill_links.stories_for(_b, runs, _related_ids)
+            _extra, _shown = bill_links.bill_extras(_b, topic_label, _stories)
+            _bhtml, _bn = bill_page(_b, _bills, today, _bnotes.get(_b["slug"]), extra=_extra)
+            w(f"bills/{_b['slug']}/index.html", _bhtml,
+              _bn | bill_links.numerals(bill_links.related_bills(_b, bill_links.tracked()))
+              | set().union(*(by_item[_i["id"]] for _i in _shown))
+              | set().union(*(_run_numerals(_by_date[_d]) for _d, _t in _stories)))
         _bodds = bills_odds_page(today, (_bills.get("session") or {}).get("tag") or "90R")
         if _bodds:
             w("bills/odds/index.html", *_bodds)
@@ -1268,6 +1295,9 @@ def self_test() -> int:
                                      "note": "since canceled"}]),
                     "2026-08-16") == "2026-09-04",
           "the flag is the truth; gate_schema is what refuses this item at build time")
+
+    # THE BILL LINKS' OWN CASES, run here so the build's CI step proves them every time.
+    check("bill_links self-test passes", bill_links._self_test() == 0)
 
     if failures:
         print(f"\nsite_build self-test: {failures} FAILED", file=sys.stderr)

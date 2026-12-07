@@ -467,11 +467,71 @@ def _bill_ld(b: dict, leg: str) -> list:
     }
     if b.get("official_url"):
         node["sameAs"] = b["official_url"]
-    if b.get("authors"):
-        node["author"] = [{"@type": "Person", "name": p["name"]}
-                          for p in b["authors"] if isinstance(p, dict) and p.get("name")]
+    node.update(_bill_ld_people_and_dates(b))
     return [node, schema.breadcrumbs(SCHEMA_CTX, [(SITE_NAME, ""), ("Texas AI bills", "bills/"),
                                                   (b["number"], f"bills/{b['slug']}/")])]
+
+
+CHAMBER_BODY = {"House": "Texas House of Representatives", "Senate": "Texas Senate"}
+OTHER_CHAMBER = {"House": "Senate", "Senate": "House"}
+# The history actions that make a bill law. `legislationDate` is schema.org's "date of adoption
+# or signature", so a bill that is only filed carries `dateCreated` (its filing day) and no
+# `legislationDate`, rather than a filing date passed off as an adoption.
+_ADOPTED = re.compile(r"^(Signed by the Governor|Filed without the Governor's signature)", re.I)
+_SUBJECT_CODE = re.compile(r"\s*\([A-Z0-9]{4,6}\)\s*$")
+
+
+def _ld_name(raw: str) -> str:
+    """The Legislature writes "Last, First" when two members share a surname. Schema.org reads
+    a name in reading order, so the pair is turned round. A lone surname stays as written,
+    because a first name the ledger does not hold would be invented."""
+    parts = [x.strip() for x in raw.split(",")]
+    return f"{parts[1]} {parts[0]}" if len(parts) == 2 and all(parts) else raw.strip()
+
+
+def _ld_people(ps: list, chamber: str | None) -> list:
+    out = []
+    for p in ps or []:
+        if not (isinstance(p, dict) and p.get("name")):
+            continue
+        person = {"@type": "Person", "name": _ld_name(p["name"])}
+        if chamber in CHAMBER_BODY:
+            person["memberOf"] = {"@type": "GovernmentOrganization",
+                                  "name": CHAMBER_BODY[chamber]}
+        out.append(person)
+    return out
+
+
+def _bill_ld_people_and_dates(b: dict) -> dict:
+    """Who filed it, who carries it in the other chamber, and the dates the ledger holds.
+
+    Authors and coauthors sit in the chamber the bill was filed in. Sponsors and cosponsors
+    carry it in the other one, which is how the Legislature uses the two words."""
+    out = {}
+    home = b.get("chamber")
+    other = OTHER_CHAMBER.get(home)
+    if b.get("authors"):
+        out["author"] = _ld_people(b["authors"], home)
+    if b.get("coauthors"):
+        out["contributor"] = _ld_people(b["coauthors"], home)
+    sponsors = _ld_people(b.get("sponsors"), other) + _ld_people(b.get("cosponsors"), other)
+    if sponsors:
+        out["sponsor"] = sponsors
+    hist = [h for h in b.get("history") or [] if isinstance(h, dict) and h.get("date")]
+    filed = next((h["date"] for h in hist if str(h.get("action", "")).startswith("Filed")),
+                 None)
+    if filed:
+        out["dateCreated"] = filed
+    adopted = next((h["date"] for h in hist if _ADOPTED.match(str(h.get("action", "")))), None)
+    if adopted:
+        out["legislationDate"] = adopted
+    last = (b.get("last_action") or {}).get("date")
+    if last:
+        out["dateModified"] = last
+    subjects = [_SUBJECT_CODE.sub("", s).strip() for s in b.get("subjects") or []]
+    if subjects:
+        out["keywords"] = [s for s in subjects if s]
+    return out
 
 
 TIER_SHORT = {"core": "AI", "synthetic_media": "Deepfakes", "adjacent": "Data centers and more"}
@@ -638,7 +698,11 @@ def bills_index_page(doc: dict, today: str) -> tuple[str, set]:
     return html, nums.allowed
 
 
-def bill_page(b: dict, doc: dict, today: str, summary: dict | None = None) -> tuple[str, set]:
+def bill_page(b: dict, doc: dict, today: str, summary: dict | None = None,
+              extra: str = "") -> tuple[str, set]:
+    """One bill. `extra` is the block of links out to the rest of the site that
+    `bill_links.bill_extras` computes, so a reader arriving from a search for the bill number
+    can reach the decisions, stories and beats it touches."""
     nums = Nums()
     leg = nums.text(_session_label(doc))
     number = nums.text(b["number"])
@@ -684,7 +748,7 @@ def bill_page(b: dict, doc: dict, today: str, summary: dict | None = None) -> tu
 <div class="prose"><p>{_why(b)}</p></div>
 {_odds_section(b, doc, today, nums)}
 {f'<h2>History</h2><table class="rtable" data-prose="data"><thead><tr><th scope="col">Date</th><th scope="col">Action</th></tr></thead><tbody>{hist}</tbody></table>' if hist else ""}
-<h2>Sources</h2>
+{extra}<h2>Sources</h2>
 <div class="prose">
   <p>The official record for {e(number)} is its <a href="{e(b["official_url"])}">page at Texas Legislature Online</a>.</p>
   <p>The details above are copied from the bill's history file on the Legislature's download server, read {read}.</p>

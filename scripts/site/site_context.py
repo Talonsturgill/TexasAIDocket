@@ -272,7 +272,10 @@ SAME_AS = [url for _name, url, _path in SOCIALS]
 # 2026. `sameAs` is the entity claim Google reads to tie the brand's profiles to the site, so a
 # profile belongs here the day it exists, whether or not the footer has a drawing for it yet.
 SAME_AS += ["https://bsky.app/profile/texasaidocket.bsky.social",
-            "https://www.pinterest.com/texasaidocket/"]
+            "https://www.pinterest.com/texasaidocket/",
+            # The brand's Telegram channel, @texas_ai_docket. A row icon may follow, and the
+            # list is deduplicated in `schema.Ctx`, so adding one then cannot double the claim.
+            "https://t.me/texas_ai_docket"]
 
 # A PAGE THAT EXISTS FOR READERS AND NOT FOR SEARCH. A county with nothing on the record is a
 # page with a map and the sentence that nothing was found, and three hundred of them tell a
@@ -725,12 +728,43 @@ def _canonical(path: str) -> str:
     return path.lstrip("/")
 
 
+def _auto_breadcrumbs(title: str, canonical: str, extra_ld: list) -> list:
+    """A trail for every page that did not bring its own.
+
+    THE TRAIL WAS PER FAMILY, AND TEN FAMILIES HAD NONE. Grid Watch, every Water Watch page,
+    the articles and company hubs, services, subscribe and privacy shipped no BreadcrumbList,
+    so search showed a bare URL under them and an answer engine had no stated place for them
+    in the site. A family that writes its own trail keeps it. Every other indexable page gets
+    one from its canonical path: Home, then each parent that is a section the site names in its
+    navigation, then the page. A parent the site has no page for is left out rather than linked.
+    """
+    def is_trail(n) -> bool:
+        return isinstance(n, dict) and (n.get("@type") == "BreadcrumbList"
+                                        or any(is_trail(x) for x in n.get("@graph") or []))
+    if any(is_trail(n) for n in extra_ld):
+        return []
+    path = _canonical(canonical).split("#")[0]
+    if not path or path.endswith(".html") and not path.endswith("index.html"):
+        return []
+    labels = {h: t for h, t in NAV + FOOTNAV if h}
+    segs = [x for x in path.strip("/").split("/") if x]
+    trail = [(SITE_NAME, "")]
+    for i in range(1, len(segs)):
+        parent = "/".join(segs[:i]) + "/"
+        if parent in labels:
+            trail.append((labels[parent], parent))
+    own = path if path.endswith("/") else path + "/"
+    name = labels.get(own) or title.removesuffix(f" · {SITE_NAME}").strip()
+    trail.append((name, own))
+    return [schema.breadcrumbs(SCHEMA_CTX, trail)]
+
+
 def page(*, title: str, desc: str, body: str, depth: int, active: str,
          today: str, canonical: str, extra_ld: list | None = None,
          home_page: bool = False, body_class: str = "", og_image: str = "og.png",
          og_alt: str | None = None, revised: bool = True,
          og_type: str = "website", extra_css: str = "",
-         noindex: bool = False) -> str:
+         noindex: bool = False, breadcrumb: bool = True) -> str:
     p = rel(depth)
     # `""` USED TO MEAN TWO THINGS AND ONE OF THEM WAS A LIE. It is Home's own href, and it
     # was also what a page with no nav entry passed to mean "none of these". So every item
@@ -788,6 +822,8 @@ def page(*, title: str, desc: str, body: str, depth: int, active: str,
         "name": SITE_NAME, "url": SITE_URL, "inLanguage": "en-US",
         "publisher": {"@id": f"{SITE_URL}/#org"},
     }, {"@context": "https://schema.org", **schema.org_node(SCHEMA_CTX)}] + (extra_ld or [])
+    if breadcrumb and not home_page and not noindex:
+        ld += _auto_breadcrumbs(title, canonical, extra_ld or [])
 
     # THE POLICY IS COMPUTED FROM THE FINISHED PAGE, which is why this is a variable and not a
     # return. `csp.apply` hashes every inline block in the exact bytes that ship, so the thing
@@ -1608,7 +1644,8 @@ def topic_label(topic: str) -> str:
 # rather than letting that module reimplement them: each label is a house rule with a written
 # reason, and a second copy is how a URL and a heading drift apart.
 SCHEMA_CTX = schema.Ctx(site_url=SITE_URL, site_name=SITE_NAME, topic_label=topic_label,
-                        room_label=room_label, ordinal=ordinal, same_as=SAME_AS)
+                        room_label=room_label, ordinal=ordinal, same_as=SAME_AS,
+                        linked_pages=[h for h, _t in FOOTNAV])
 
 def _place_slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
