@@ -65,6 +65,27 @@ FLOOR = {'linkedin': 400, 'facebook': 150, 'telegram': 150, 'instagram': 150, 'b
          'tiktok': 60}
 LINKEDIN_OPENING = 250  # the first 250+ characters read as one paragraph, above the fold
 
+# Owner and growth rules added December 7th, 2026 (growth review, findings 08-marketing section 1.5).
+#
+# Instagram cuts a feed caption off at about 125 characters behind "more", so the opening sentence
+# has to finish inside them or the hook reads as a fragment.
+INSTAGRAM_OPENING = 125
+# Hashtags per post. X, Bluesky and Telegram are the routine's "zero or one hashtag, never a tag
+# stack" and Pinterest is its "No hashtags". LinkedIn is config/brand.yaml
+# `linkedin_post.hashtags_exactly` (3, "at the very end"), which the self-test holds this number to
+# so the two never disagree. Instagram, TikTok and YouTube take a short, specific set, and Facebook
+# does not surface posts by hashtag, so one is plenty there. Extra tags on a tag-only line are
+# dropped and extra inline tags lose their # sign, which changes no word of the post. Anything
+# still over the cap is refused.
+HASHTAG_CAP = {'x': 1, 'bluesky': 1, 'telegram': 1, 'pinterest': 0, 'threads': 0, 'linkedin': 3,
+               'instagram': 3, 'tiktok': 3, 'youtube': 3, 'facebook': 1}
+# LinkedIn's tags go at the very end (brand.yaml), never inside a sentence.
+TAGS_AT_END = {'linkedin'}
+# "No question as a hook" on X, Bluesky, Pinterest and Telegram (prompts/daily_routine.md, the X
+# rules and the rules for all five). Meta, TikTok and YouTube may open on the film's own question.
+NO_QUESTION_HOOK = {'x', 'bluesky', 'telegram', 'pinterest'}
+HASHTAG = re.compile(r'(?<![\w&#/])#[A-Za-z][A-Za-z0-9_]*')
+
 DASHES = re.compile(r'\s*[—–‒―]\s*')
 SEMICOLON = re.compile(r'\s*;\s*')
 COLON = re.compile(r'(?<!\d)\s*:(?!\d)\s*')
@@ -203,6 +224,64 @@ def linkedin_opening(text):
     return '\n\n'.join(paras)
 
 
+def opening_type(text):
+    """'question' or 'statement' for a caption's first line.
+
+    The same rule scripts/view_loop.py `tags_of` uses to score openings, so a caption the gate
+    records as a question is the one the view loop counts as one."""
+    first = (text or '').strip().split('\n')[0].strip()
+    return 'question' if first.endswith('?') or re.search(r'\?\s', first[:120] + ' ') else 'statement'
+
+
+def opening_sentence(text):
+    """The caption's first sentence on its first line, with any markup taken out."""
+    first = HTML_TAG.sub('', (text or '').strip().split('\n')[0]).strip()
+    m = re.search(r'[.!?](?=["”’)]*\s|["”’)]*$)', first)
+    return first[:m.end()] if m else first
+
+
+def hashtags(text):
+    """The hashtags a reader sees, never a link's fragment, an HTML entity or a credit line."""
+    return HASHTAG.findall(MENTION.sub(' ', URL.sub(' ', without_credit(text or ''))))
+
+
+def _is_tag_line(line):
+    return bool(line.strip()) and not HASHTAG.sub('', line).strip()
+
+
+def trim_hashtags(platform, text):
+    """Hold the text to its platform's hashtag cap without changing a word of it."""
+    cap = HASHTAG_CAP.get(platform)
+    if cap is None or not HASHTAG.search(text):
+        return text
+    lines = text.split('\n')
+    last_tag_line = max((i for i, line in enumerate(lines) if _is_tag_line(line)), default=-1)
+    kept = 0
+    out = []
+    for i, line in enumerate(lines):
+        tag_line = _is_tag_line(line)
+        inline_banned = platform in TAGS_AT_END and not (tag_line and i == last_tag_line)
+
+        def one(m, tag_line=tag_line, inline_banned=inline_banned):
+            nonlocal kept
+            if not inline_banned and kept < cap:
+                kept += 1
+                return m.group(0)
+            return '' if tag_line else m.group(0)[1:]
+        new = HASHTAG.sub(one, line) if '#' in line else line
+        if tag_line and not new.strip():
+            continue
+        out.append(re.sub(r'[ \t]{2,}', ' ', new).rstrip() if tag_line else new)
+    return '\n'.join(out)
+
+
+def gate_record(platform, text):
+    """What the gate records about a caption, for the view loop to score: its opening type,
+    the length of its opening sentence and its hashtag count."""
+    return {'platform': platform, 'opening': opening_type(text),
+            'opening_chars': len(opening_sentence(text)), 'hashtags': len(hashtags(text))}
+
+
 def repair(platform, text, *, body=True):
     """Fix what can be fixed without changing what the post says. Returns text, sources, fixes."""
     fixes, sources = [], []
@@ -230,6 +309,11 @@ def repair(platform, text, *, body=True):
     if EMOJI.search(text):
         text = EMOJI.sub('', text)
         fixes.append('dropped emoji')
+    trimmed = trim_hashtags(platform, text)
+    if trimmed != text:
+        text = trimmed
+        fixes.append('held the hashtags to ' + str(HASHTAG_CAP[platform]) + ' on ' + platform +
+                     (', tags only at the end' if platform in TAGS_AT_END else ''))
     for rx, name in ((DASHES, 'dash'), (SEMICOLON, 'semicolon'), (COLON, 'colon')):
         if rx.search(prose(text)):
             text = _outside_quotes(lambda s, rx=rx: _full_stops(rx, s), text)
@@ -305,6 +389,23 @@ def problems(platform, text, *, body=True, headline='', x_text='', story=False, 
     hit = DISCLOSURE.search(words)
     if hit:
         found.append('the text tells readers about team size or the agent setup: ' + repr(hit.group(0)))
+    tags = hashtags(text)
+    cap = HASHTAG_CAP.get(platform)
+    if cap is not None and len(tags) > cap:
+        found.append(f'{platform} allows {cap} hashtag{"" if cap == 1 else "s"} and the text carries '
+                     f'{len(tags)} ({" ".join(tags)})')
+    if platform in TAGS_AT_END and tags:
+        lines = without_credit(text).split('\n')
+        last = max((i for i, line in enumerate(lines) if _is_tag_line(line)), default=-1)
+        if any(HASHTAG.search(MENTION.sub(' ', URL.sub(' ', line))) for i, line in enumerate(lines) if i != last):
+            found.append(f'{platform} hashtags go together at the very end, never inside the post')
+    if platform in NO_QUESTION_HOOK and opening_type(text) == 'question':
+        found.append(f'{platform} copy opens on a question, and the hook there is the most concrete fact')
+    if body and platform == 'instagram' and not story:
+        opening = opening_sentence(text)
+        if len(opening) > INSTAGRAM_OPENING:
+            found.append(f'the Instagram opening sentence runs {len(opening)} characters, past the '
+                         f'{INSTAGRAM_OPENING} Instagram shows before "more"')
     if body and platform == 'linkedin' and not story:
         paras = re.split(r'\n\s*\n', text.strip())
         if len(paras) > 1 and len(paras[0].replace('\n', ' ')) < LINKEDIN_OPENING:
@@ -327,8 +428,12 @@ TEXT_FIELD = re.compile(r'^(?:title|description|caption|[a-z]+_(?:title|descript
 
 
 def gate_fields(platform, kind, placement, fields, *, user=PROFILE, allowed_comment=True,
-                x_text=''):
-    """Repair and check the outbound fields in place. Returns fixes; raises ValueError if blocked."""
+                x_text='', record=None):
+    """Repair and check the outbound fields in place. Returns fixes; raises ValueError if blocked.
+
+    Pass a dict as `record` to get the gate's record of the body that goes out (its opening type,
+    question or statement, its opening sentence's length and its hashtag count), which the caller
+    keeps with the delivery so the view loop can score caption openings."""
     if user != PROFILE:
         return []
     if platform in DROPPED:
@@ -360,6 +465,8 @@ def gate_fields(platform, kind, placement, fields, *, user=PROFILE, allowed_comm
         for p in problems(platform, fields[name], body=is_body, headline=headline,
                           x_text=x_text if is_body else '', story=story):
             blockers.append(name + ': ' + p)
+    if isinstance(record, dict):
+        record.update(gate_record(platform, fields.get(key) or ''))
     if blockers:
         raise ValueError('caption gate refused the ' + platform + ' post. ' + '; '.join(blockers) +
                          '. Rewrite that copy and send it again')
@@ -463,8 +570,11 @@ def edit_fields(platform, user, post_id, text, media_type):
     return body
 
 
-def audit(read, edit, since, fix=False, live=None, log=None, comment=None):
-    """Judge every Texas post since `since`; with fix, edit those that can be repaired in place."""
+def audit(read, edit, since, fix=False, live=None, log=None, comment=None, openings=None):
+    """Judge every Texas post since `since`; with fix, edit those that can be repaired in place.
+
+    With a list as `openings`, every judged post's gate record lands in it, keyed by the same
+    request_id and platform the view loop keys posts by."""
     report = []
     for item in history_rows(read, since):
         if not judged(item):
@@ -477,6 +587,9 @@ def audit(read, edit, since, fix=False, live=None, log=None, comment=None):
                 text = current
         story = is_story(item)
         body = platform not in {'tiktok'} or bool(text)
+        if isinstance(openings, list):
+            openings.append({'request_id': item.get('request_id'), 'post_id': item.get('platform_post_id'),
+                             'at': item.get('upload_timestamp'), **gate_record(platform, text)})
         found = problems(platform, text, story=story, body=body)
         if not found:
             continue
@@ -681,6 +794,64 @@ def self_test():
     expect('audit never judges the personal profile', all(e['post_id'] != 'me' for e in report))
     expect('audit reports what it cannot edit', any(e['platform'] == 'instagram' and 'cannot edit' in e['action'] for e in report))
 
+    # December 7th, 2026: hashtag caps, Instagram's opening, question hooks and the gate's record.
+    caption = ('As little as 14 days at a prepared site.\n\n' + ('Foxconn in Houston will build the containers. ' * 4).strip() +
+               '\n\n#Houston #Foxconn #DSXPOD')
+    expect('the shared deck caption passes Instagram as written',
+           not problems('instagram', caption) and repair('instagram', caption)[0] == caption)
+    fb, _, done = repair('facebook', caption)
+    expect('Facebook keeps one hashtag and every word', hashtags(fb) == ['#Houston'] and not problems('facebook', fb)
+           and fb.replace('\n\n#Houston', '') == caption.replace('\n\n#Houston #Foxconn #DSXPOD', '')
+           and any('hashtags' in d for d in done))
+    expect('Facebook refuses a tag stack before repair', any('hashtag' in p for p in problems('facebook', caption)))
+    li = 'x' * 420 + ' and #Houston gets the boxes.\n\n#Houston #Foxconn #DSXPOD #NVIDIA'
+    expect('LinkedIn refuses an inline tag and a fourth tag',
+           sum('hashtag' in p for p in problems('linkedin', li)) == 2)
+    li_fixed, _, _ = repair('linkedin', li)
+    expect('LinkedIn repair keeps three tags at the end and the word inline',
+           li_fixed.endswith('#Houston #Foxconn #DSXPOD') and 'and Houston gets' in li_fixed
+           and not problems('linkedin', li_fixed))
+    expect('Pinterest takes no hashtag', problems('pinterest', 'How ERCOT forecasts demand #TexasGrid')
+           and repair('pinterest', 'How ERCOT forecasts demand #TexasGrid')[0] == 'How ERCOT forecasts demand TexasGrid')
+    expect('an HTML entity, a link fragment and a number are not hashtags',
+           hashtags('It&#39;s on https://texasaidocket.com/bills/#hb149 and ranks #1') == [])
+    brand = Path(__file__).resolve().parents[1] / 'config' / 'brand.yaml'
+    if brand.is_file():
+        m = re.search(r'hashtags_exactly:\s*(\d+)', brand.read_text())
+        expect('the LinkedIn cap is brand.yaml hashtags_exactly', m and int(m.group(1)) == HASHTAG_CAP['linkedin'])
+    long_open = ('An estimated $354,128,128 off the school levy on the Brazos County plant is what the '
+                 'appraisal district now puts on the table for the trustees to weigh')
+    expect('Instagram refuses an opening sentence past 125 characters',
+           any('Instagram opening' in p for p in problems('instagram', long_open + '.\n\n' + 'y' * 200)))
+    expect('Instagram counts the opening sentence, not the whole first line',
+           not problems('instagram', 'Houston gets the first boxes. ' + 'y' * 150 + '.\n\n' + 'z' * 100))
+    expect('Instagram story copy is not held to the opening rule',
+           not problems('instagram', long_open, story=True))
+    for platform in ('x', 'bluesky', 'telegram', 'pinterest'):
+        expect(platform + ' refuses a question hook',
+               any('opens on a question' in p for p in problems(platform, 'Who builds AI factories in a box? ' + 'y' * 160)))
+    expect('X may end on a question', not problems('x', 'Foxconn in Houston builds the boxes.\nWould your town say yes?'))
+    expect('Instagram may open on the film question',
+           not problems('instagram', 'Who builds an AI factory in a box? A plant in Houston. ' + 'y' * 120))
+    rec = {}
+    gate_fields('instagram', 'video', 'feed', {'title': 'Boxes', 'description': 'Who builds it? ' + 'y' * 160 +
+                                               '\n\n#Houston'}, record=rec)
+    expect('the gate records the caption opening for the view loop',
+           rec == {'platform': 'instagram', 'opening': 'question', 'opening_chars': 14, 'hashtags': 1})
+    expect('opening type reads a statement', opening_type(caption) == 'statement')
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import view_loop
+        for sample in ('Who builds it? A plant.', 'A plant builds it.', 'Is it?', 'Texas wins? No.\nMore?'):
+            expect('the gate and the view loop agree on ' + repr(sample),
+                   view_loop.tags_of({'title': sample, 'format': 'deck'})['opening'] == opening_type(sample))
+    except ImportError:
+        pass
+    opened = []
+    audit(fake_read, lambda f: (True, ''), '2026-12-05T00:00:00Z', openings=opened)
+    expect('audit records every judged post with its opening',
+           len(opened) == 2 and all(o['opening'] == 'statement' and 'request_id' in o for o in opened))
+
     little = ('Line \\(incompetech.com\\) here @[NVIDIA](urn:li:organization:3608)\n\n'
               '{hashtag|\\#|Houston} {hashtag|\\#|DSXPOD}')
     expect('LinkedIn little text reads back as posted',
@@ -723,6 +894,7 @@ def main():
                 print('SOURCES ' + line, file=sys.stderr)
             text = new
         found = problems(args.platform, text, story=args.story)
+        print('RECORD ' + json.dumps(gate_record(args.platform, text)), file=sys.stderr)
         for p in found:
             print('REFUSE ' + p, file=sys.stderr)
         return 1 if found else 0
@@ -736,15 +908,23 @@ def main():
         if args.write:
             Path(args.path).write_text(json.dumps(data, ensure_ascii=False, indent=2))
             _, _, blockers = check_args(data)
+        po = data.get('platformOptions') or {}
+        for platform in data.get('platforms', []):
+            keys = MCP_KEYS.get(platform, ('title',))
+            text = next(((po.get(k) or data.get(k)) for k in keys
+                         if isinstance(po.get(k) or data.get(k), str) and (po.get(k) or data.get(k)).strip()), '')
+            print('RECORD ' + json.dumps(gate_record(platform, text)))
         print('OK' if not blockers else 'REFUSED')
         return 1 if blockers else 0
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import upload_post_rest as rest
     since = args.since or (datetime.now(timezone.utc) - timedelta(hours=args.hours)).strftime('%Y-%m-%dT%H:%M:%S')
-    report = audit(rest.read, rest_edit, since, fix=args.fix, live=rest_live, log=args.log, comment=rest_comment)
+    openings = []
+    report = audit(rest.read, rest_edit, since, fix=args.fix, live=rest_live, log=args.log, comment=rest_comment,
+                   openings=openings)
     print(json.dumps({'since': since, 'findings': len(report),
                       'edited': sum(e.get('action') == 'edited' for e in report),
-                      'items': report}, ensure_ascii=False))
+                      'items': report, 'openings': openings}, ensure_ascii=False))
     return 0 if all(e.get('action') in {'edited'} or 'cannot edit' in e.get('action', '') for e in report) else 1
 
 

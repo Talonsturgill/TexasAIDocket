@@ -57,6 +57,8 @@ SPEC = {"version": 1, "writer": "scripts/newsletter/story_email.py",
         "note": "Every story emailed to the Texas AI Docket list. date is the article's date, "
                 "claimed before the send so no story is ever mailed twice."}
 UA = "TexasAIDocket-newsletter/1.0 (+https://texasaidocket.com/subscribe/)"
+TELEGRAM = "https://t.me/texas_ai_docket"
+RUNS = REPO / "runs" / "carousel"
 
 
 def fail(msg: str) -> None:
@@ -148,6 +150,74 @@ def slide_image(r: dict, index: int, docs: Path) -> str | None:
     return f"{SITE_URL}/media/articles/{r['date']}/{found[0].name}" if found else None
 
 
+def slide_rows(date: str, runs_dir: Path | None = None) -> list[dict]:
+    """Each slide's kicker, headline and body from the run's copy.json, in slide order.
+
+    The deck's headlines carry its numbers ("72 Rubin GPUs and 36 Vera CPUs in one rack"), and the
+    body under each one points back at them ("That is NVIDIA's count"). An email that prints only
+    the bodies points at numbers the reader never sees, so the headlines travel with them."""
+    path = (runs_dir or RUNS) / date / "copy.json"
+    try:
+        slides = json.loads(path.read_text(encoding="utf-8")).get("slides")
+    except (OSError, ValueError):
+        return []
+    rows = list(slides.values()) if isinstance(slides, dict) else list(slides or [])
+    out = []
+    for i, row in enumerate(rows, start=1):
+        if not isinstance(row, dict):
+            continue
+        out.append({"n": int(row.get("n") or i),
+                    "kicker": " ".join(str(row.get("kicker") or "").split()),
+                    "headline": " ".join(str(row.get("headline") or "").split()),
+                    "body": " ".join(str(row.get("body") or "").split())})
+    return sorted(out, key=lambda x: x["n"])
+
+
+def caption_hook(date: str, runs_dir: Path | None = None) -> str:
+    """The first line of the run's social caption, the line that already passed the caption checks."""
+    try:
+        text = json.loads(((runs_dir or RUNS) / date / "copy.json").read_text(encoding="utf-8")).get("caption")
+    except (OSError, ValueError):
+        return ""
+    for line in str(text or "").split("\n"):
+        line = " ".join(line.split())
+        if line and not re.fullmatch(r"(?:#\w+\s*)+", line):
+            return line
+    return ""
+
+
+def _squash(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", text.lower())
+
+
+def prose_by_slide(r: dict, rows: list[dict]) -> dict[int, list]:
+    """Which slide each paragraph of the published prose came from.
+
+    `load_runs` keeps only the slides that carry prose, so the paragraph list is shorter than the
+    deck whenever a slide is a chart or a label. Each paragraph is matched back to the slide whose
+    own words hold it. If any paragraph cannot be placed, the old order (paragraph i under slide
+    i) is kept, because a wrong pairing is worse than none."""
+    prose = list(r.get("prose") or [])
+    keyed = {row["n"]: _squash(" ".join((row["headline"], row["body"]))) for row in rows}
+    out: dict[int, list] = {}
+    for block in prose:
+        first = next((_squash(str((b or {}).get("text") or "")) for b in block or [] if (b or {}).get("text")), "")
+        probe = first[:48]
+        hit = next((n for n, words in keyed.items() if probe and probe in words and n not in out), None)
+        if hit is None:
+            return {i + 1: block for i, block in enumerate(prose)}
+        out[hit] = block
+    return out
+
+
+def preheader(r: dict, runs_dir: Path | None = None) -> str:
+    """The inbox preview line: the caption's hook, else the deck's tease, held to house style."""
+    for text in (caption_hook(r["date"], runs_dir), r.get("tease") or ""):
+        if text and not _STYLE.search(_QUOTED.sub("", text)) and len(text) <= 200:
+            return text
+    return ""
+
+
 def related(r: dict) -> list:
     """The same three stories the article page links under "Keep reading"."""
     sys.path.insert(0, str(REPO / "scripts" / "site"))
@@ -160,7 +230,8 @@ def related(r: dict) -> list:
         return []
 
 
-def compose(r: dict, docs: Path | None = None, more: list | None = None) -> tuple[str, str]:
+def compose(r: dict, docs: Path | None = None, more: list | None = None,
+            runs_dir: Path | None = None) -> tuple[str, str]:
     """Subject and HTML body. Every word of the story is the published article's own.
 
     The style check here covers the words this script adds and the subject line. The story's
@@ -170,24 +241,51 @@ def compose(r: dict, docs: Path | None = None, more: list | None = None) -> tupl
     Each paragraph sits under its own slide, as it does on the article page, because the prose
     was written to the picture ("each pillar stands for a tax year"). The first picture is the
     share image, a PNG, so the top of the email renders in every client. The rest are the
-    site's own WebP files, and a client that cannot show one shows the slide's caption instead.
+    site's own WebP files, and a client that cannot show one shows the slide's alt text instead.
+
+    December 7th, 2026. Each slide's headline is printed above its paragraph and is the image's alt
+    text with its kicker, so the email reads whole with images off. A hidden preheader carries the
+    caption's hook into the inbox preview, and the footer points to the Telegram channel.
     """
     docs = docs or (REPO / "docs")
     url = article_url(r["date"])
     own = [r["title"]]
     parts = ["<!-- buttondown-editor-mode: fancy -->"]
+    pre = preheader(r, runs_dir)
+    if pre:
+        parts.append('<div style="display:none;max-height:0;max-width:0;overflow:hidden;opacity:0;'
+                     f'mso-hide:all;font-size:1px;line-height:1px;">{html.escape(pre)}</div>')
 
     def img(src: str, alt: str) -> str:
         return (f'<p><a href="{html.escape(url)}"><img src="{html.escape(src)}" alt="{html.escape(alt)}" '
                 f'width="540" style="max-width:100%;height:auto;"></a></p>')
 
-    slides = list(r.get("prose") or [])
-    if not any(slides) and r.get("tease"):
-        slides = [[{"quote": False, "text": r["tease"]}]]
-    for i, slide in enumerate(slides):
-        src = f"{SITE_URL}/og/article-{r['date']}.png" if i == 0 else slide_image(r, i, docs)
+    rows = slide_rows(r["date"], runs_dir)
+    if rows:
+        placed = prose_by_slide(r, rows)
+        slides = [(row, placed.get(row["n"]) or []) for row in rows]
+    else:
+        prose = list(r.get("prose") or [])
+        if not any(prose) and r.get("tease"):
+            prose = [[{"quote": False, "text": r["tease"]}]]
+        slides = [(None, block) for block in prose]
+    files = list(r.get("files") or [])
+    for i, (row, slide) in enumerate(slides):
+        index = i
+        if row is not None:
+            stem = f"slide-{row['n']:02d}"
+            index = next((k for k, f in enumerate(files) if Path(f).stem == stem), None)
+        if i == 0:
+            src = f"{SITE_URL}/og/article-{r['date']}.png"
+        else:
+            src = slide_image(r, index, docs) if index is not None else None
+        headline = (row or {}).get("headline") or ""
+        kicker = (row or {}).get("kicker") or ""
         if src:
-            parts.append(img(src, f"{r['title']}, slide {i + 1}"))
+            alt = ". ".join(x.rstrip(".") for x in (kicker, headline) if x) or f"{r['title']}, slide {i + 1}"
+            parts.append(img(src, alt))
+        if headline:
+            parts.append(f"<p><strong>{html.escape(headline)}</strong></p>")
         words = []
         for b in slide or []:
             text = " ".join(str((b or {}).get("text") or "").split())
@@ -198,7 +296,8 @@ def compose(r: dict, docs: Path | None = None, more: list | None = None) -> tupl
             parts.append(f"<p>{' '.join(words)}</p>")
     cta = "Read the story with every source and claim checked"
     tail = "You are getting this because you joined the Texas AI Docket email list"
-    own += [cta, tail]
+    channel = "Get each new record the moment it lands on the Texas AI Docket channel on Telegram"
+    own += [cta, tail, channel]
     parts.append(f'<p><a href="{html.escape(url)}"><strong>{cta}</strong></a></p>')
     more = [o for o in (more or []) if o.get("date") and o.get("title") and o["date"] != r["date"]][:3]
     if more:
@@ -207,6 +306,7 @@ def compose(r: dict, docs: Path | None = None, more: list | None = None) -> tupl
         links = "".join(f'<li><a href="{html.escape(article_url(o["date"]))}">{html.escape(o["title"])}</a></li>'
                         for o in more)
         parts.append(f"<p><strong>{head}</strong></p><ul>{links}</ul>")
+    parts.append(f'<p><a href="{TELEGRAM}">{channel}</a></p>')
     parts.append(f'<p style="font-size:13px;color:#666;">{tail} at '
                  f'<a href="{SITE_URL}/">texasaidocket.com</a>.</p>')
     lint(own)
@@ -292,7 +392,10 @@ def main() -> None:
 
 def self_test() -> None:
     import tempfile
+    global RUNS
     failures = []
+    empty = tempfile.TemporaryDirectory()
+    RUNS = Path(empty.name)   # the fixtures below never read a real run's copy.json
 
     def check(label, cond):
         print(("ok   " if cond else "FAIL ") + label)
@@ -344,6 +447,50 @@ def self_test() -> None:
         save_ledger({"sent": [{"date": "2026-12-02"}]}, p)
         back = json.loads(p.read_text())
         check("ledger carries its spec", back.get("_spec") == SPEC and back["sent"][0]["date"] == "2026-12-02")
+
+    # December 7th, 2026: headlines, alt text, preheader and the Telegram line.
+    with tempfile.TemporaryDirectory() as td:
+        base = Path(td)
+        run_dir = base / "runs" / "2026-12-02"
+        run_dir.mkdir(parents=True)
+        (run_dir / "copy.json").write_text(json.dumps({
+            "caption": "As little as 14 days at a prepared site.\n\nMore words here.\n\n#Houston #Foxconn",
+            "slides": {"S1": {"n": 1, "kicker": "Made in Houston", "headline": "Foxconn will build the boxes",
+                              "body": "NVIDIA said so on December 1st."},
+                       "S2": {"n": 2, "kicker": "The rack", "headline": "72 GPUs in one rack", "body": ""},
+                       "S3": {"n": 3, "kicker": "Fort Worth", "headline": "500 jobs at Wistron",
+                              "body": "Those jobs came first."}}}))
+        media = base / "docs" / "media" / "articles" / "2026-12-02"
+        media.mkdir(parents=True)
+        for n in (2, 3):
+            (media / f"slide-0{n}-540-abc.webp").write_bytes(b"x")
+        run = {"date": "2026-12-02", "title": "Foxconn will build the boxes", "tease": "NVIDIA said so.",
+               "files": ["slide-01.webp", "slide-02.webp", "slide-03.webp"],
+               "prose": [[{"quote": False, "text": "NVIDIA said so on December 1st."}],
+                         [{"quote": False, "text": "Those jobs came first."}]]}
+        _, body = compose(run, docs=base / "docs", runs_dir=base / "runs")
+        check("every slide headline is in the email", all(f"<strong>{h}</strong>" in body for h in
+              ("Foxconn will build the boxes", "72 GPUs in one rack", "500 jobs at Wistron")))
+        check("a paragraph sits under the headline it points at",
+              body.index("500 jobs at Wistron") < body.index("Those jobs came first.")
+              and body.index("72 GPUs in one rack") < body.index("500 jobs at Wistron"))
+        check("alt text is the slide's kicker and headline, never a slide number",
+              'alt="The rack. 72 GPUs in one rack"' in body and ", slide " not in body)
+        check("each image is its own slide's file", body.index("slide-02-540") < body.index("72 GPUs")
+              < body.index("slide-03-540") < body.index("500 jobs"))
+        check("the preheader is the caption's hook, hidden, first",
+              body.split("\n")[1].startswith('<div style="display:none')
+              and "As little as 14 days at a prepared site.</div>" in body)
+        check("the footer links the Telegram channel", f'<a href="{TELEGRAM}">' in body
+              and "on Telegram" in body)
+        bad = dict(run, date="2026-12-02")
+        (run_dir / "copy.json").write_text(json.dumps({"caption": "Why it counts: a vote.", "slides": {}}))
+        check("a preheader that breaks house style falls back to the tease",
+              preheader(bad, base / "runs") == "NVIDIA said so.")
+        moved = {"date": "2026-12-02", "prose": [[{"text": "Nowhere in the deck."}], [{"text": "Two."}]]}
+        check("an unplaced paragraph keeps the old order",
+              prose_by_slide(moved, [{"n": 1, "headline": "A", "body": "B"}]) == {1: moved["prose"][0],
+                                                                                    2: moved["prose"][1]})
 
     class Resp:
         status = 201
