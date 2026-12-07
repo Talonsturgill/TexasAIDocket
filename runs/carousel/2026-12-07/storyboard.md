@@ -20,7 +20,7 @@ Base: THE COUNT. Four of roughly a hundred is the one measurement the story has,
 
 `assets/js/deck/2026-12-07-coldcase-bespoke.js`. LOOK V2, tone PEOPLE (`TXT.V2_WORLD.people`, v2people), bespoke. Apricot key, plum fill, periwinkle sky, shadows to the tone's plum, never black.
 
-THE ACCENT is bluebonnet, base material #4E5FA8, which renders and is declared #5446C0, and means ONE thing: a cold case homicide uploaded to the platform. Four lifted card tabs (1, 9), four banded boxes on the cart (3), four banded files at the desk (7). Never on a pill, a task, a leader, a vendor page, the seawall, a person, the sky or the type.
+THE ACCENT is bluebonnet, base material #4E5FA8, which renders and is declared #4A3CC2, and means ONE thing: a cold case homicide uploaded to the platform. Four lifted card tabs (1, 9), four banded boxes on the cart (3), four banded files at the desk (7). Never on a pill, a task, a leader, a vendor page, the seawall, a person, the sky or the type.
 
 THE MATERIAL CODE: Gulf blue powder coated steel (drawer, shelving), cream card stock, kraft corrugated board, walnut and lamp brass for the desk, salt stained seawall concrete and pink grey granite riprap for the island, black ABS and smoke polycarbonate for tapes, bond paper.
 
@@ -32,7 +32,7 @@ CONTINUITY: MOTIF_EVOLUTION, CAMERA_MOVE
 
 | token | hex | role |
 |---|---|---|
-| accent | #5446C0 | bluebonnet (base material #4E5FA8, renders #5446C0), a cold case homicide uploaded to the platform, only |
+| accent | #4A3CC2 | bluebonnet (base material #4E5FA8, renders #4A3CC2), a cold case homicide uploaded to the platform, only |
 | steel | #2F5F86 | Gulf blue powder coat, drawer and shelving |
 | kraft | #C49A6C | records cartons and the evidence envelope |
 | card | #F3EAD8 | index cards, paper |
@@ -80,7 +80,7 @@ primary_image:
   subject: "the four lifted bluebonnet tabs, A Gulf blue steel 3 by 5 index card drawer, the kit's index_card_drawer, at a low three quarter macro on the people studio sweep, filling at least half the fram"
   rect: [0, 0, 1080, 1350]
   bleeds: [left, right, top, bottom]
-accent: '#5446C0'
+accent: '#4A3CC2'
 claims: [c7, c8, c9]
 type:
   hook: "Galveston police are testing AI on their cold case homicides"
@@ -124,7 +124,7 @@ primary_image:
   subject: "the curve of the seawall against the Gulf, The Galveston seawall from the beach at late afternoon under TXT.sky(R, 'v2people'): the chassis seawall model's concave face filling one side and curving away "
   rect: [0, 0, 1080, 1350]
   bleeds: [left, right, top, bottom]
-accent: '#5446C0'
+accent: '#4A3CC2'
 claims: [c1, c2]
 type:
   hook: "Galveston police selected Veritone Investigate, the vendor announced"
@@ -165,7 +165,7 @@ primary_image:
   subject: "the four banded boxes on the cart against the full shelves, A police records room built with TXT.interior: chassis records_shelf units holding FIG.unsolved_rough minus FIG.uploaded chassis records_box cartons, with FIG.u"
   rect: [0, 0, 1080, 1350]
   bleeds: [left, right, top, bottom]
-accent: '#5446C0'
+accent: '#4A3CC2'
 claims: [c8, c9, c10]
 type:
   hook: "Roughly 100 unsolved homicides, and four uploaded so far"
@@ -338,7 +338,7 @@ primary_image:
   subject: "the hands and the page under the lamp, Night in a detective's office (TXT.interior, window dark periwinkle): the kit desk lit by a desk lamp, a kit person seated reading a page, seen over the shoulde"
   rect: [0, 700, 820, 650]
   bleeds: [left, bottom]
-accent: '#5446C0'
+accent: '#4A3CC2'
 claims: [c11, c12]
 type:
   hook: "Every lead the platform flags must still be checked by an investigator"
@@ -423,7 +423,7 @@ primary_image:
   subject: "the four lifted cards in front of the long run, The same kit index_card_drawer as frame 1, pulled fully open on the people sweep, seen on a long lens straight down its length: the FIG.uploaded lifted bluebonn"
   rect: [280, 0, 520, 1030]
   bleeds: [top]
-accent: '#5446C0'
+accent: '#4A3CC2'
 claims: [c14, c9, c10]
 type:
   hook: "Police plan to eventually run all their cold cases through it"
