@@ -741,9 +741,11 @@ searches and reads, no panel. Find the freshest, most relevant Texas AI stories 
 (news, filings, votes, money, launches, lawsuits, outages, people) from primary sources first, then
 strong outlets. Dedupe before you pick: `python3 scripts/velocity/velocity.py recent --days 7` lists
 what the brand posted lately on every platform, and today's deck `copy.json`, today's film title and
-the record's own coverage are off limits too. Drop anything those already told, even from another
-angle. Pick the three that a Texan who follows this would forward, varied in place and kind. When
-fewer than three qualify, post fewer and say so; never pad with a weak or stale story.
+the record's own coverage are off limits too, and so are the stories `config/oneoff_reserved.json`
+holds for one-off posts until its `expires` date (`recent` prints them as `reserved_for_oneoffs`, and
+`check-copy` refuses a post on one). Drop anything those already told, even from another angle.
+Pick the three that a Texan who follows this would forward, varied in place and kind. When fewer
+than three qualify, post fewer and say so; never pad with a weak or stale story.
 
 **2. Fast fact check, every claim.** Each number, name, date and quote is read in its source today,
 two independent sources for anything contested, and each claim's source kept in
@@ -819,6 +821,23 @@ At wake the next night, the velocity posts of the night before are reconciled wi
 provider error. A failed or refused destination is never reposted under a new identity; the cause
 is named in the report so the Texas daily check can fix it in the lane's code or copy for the next
 night, and the story is never posted twice.
+
+### One-off voice queue — OWNER UPDATE, DECEMBER 6TH, 2026
+
+The owner wants every Texas video voiced with Gemini TTS (December 5th, "idk why ur not using gemini
+tts and giving voice to the videos"), and the key lives only in this run's environment. So after the
+velocity lane, isolated exactly like it (nothing here ever delays, retries or fails the edition, the
+roundup, the velocity posts, the merge or the Gmail draft), run `git ls-remote --heads origin
+'oneoff/voice-*'`. For each branch it shows, fetch it and check it out in a separate worktree
+outside this checkout (`git fetch origin <branch>` then `git worktree add -B <branch>
+/tmp/oneoff-voice FETCH_HEAD`), and from that worktree run `KIT_REPO=<this checkout's root> python3
+oneoff/run.py`, so the kit narrates through this checkout's own `reel_voice.py` and `deck_reel.py`.
+Remove the worktree after. It voices every queued story that has no voice yet, gives each its own
+music, and commits and pushes its outputs to that same branch itself. Never merge that branch, never
+open a PR for it, never post anything from it, and never touch `main` or this run's branch from it.
+The queue is done when every story on it has a voice manifest; a branch with nothing left to voice
+exits 0 and writes nothing. The Gmail draft and the final report carry one line under "Velocity
+posts": the branch, then per story voiced, skipped or failed with its reason.
 
 ### Stories
 
