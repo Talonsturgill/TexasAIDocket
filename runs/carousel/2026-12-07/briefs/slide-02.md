@@ -7,7 +7,7 @@ THE ISLAND. Place. The Galveston Police Department picked Veritone Investigate, 
 
 Planned picture (the directors room's plan, yours to improve, not to abandon without a stronger concept): The Galveston seawall from the beach at late afternoon under TXT.sky(R, 'v2people'): the chassis seawall model's concave face filling one side and curving away toward the low sun, the kit riprap_bank at its toe with wet granite, wet sand, silty jade Gulf surf (never Caribbean blue), palms and a streetlight on the crest walk, one kit person walking the crest small for scale. No police vehicle, no tape, no crime scene.
 Technique planned: txthree outdoor world, TXT.sky(R, 'v2people'), TXT.ground, K.make('seawall') from the chassis, K.make('riprap_bank'), K.make('palm'), K.make('streetlight'), K.make('person', { role: 'resident', pose: 'walk' }), a water plane, TXT.contact, TXT.weather.
-Focal: the curve of the seawall against the Gulf
+Focal: the one lit window and its banded records box
 Shot: WIDE. Type place suggested: in the sky, away from frame 1's top band (yours to decide; the deck needs type in at least four distinct places and no more than two neighbours in the same spot).
 
 ## The copy (fixed)
@@ -28,9 +28,9 @@ LOOK V2: vivid colour, never black; studio sweeps for objects, round lit forms, 
 What the art must carry: every count you draw is computed from window.FIG in your code with a check that throws on a mismatch. Never type a figure into the art.
 
 ## Acceptance (the critic grades against these)
-- the seawall reads as a curved concrete sea wall on a beach at 432 px
-- the water reads as Gulf water, silty jade, with surf at the riprap
-- a person on the crest gives the wall its scale with feet in contact
+- the place reads as the Galveston seawall walk on the Gulf at blue hour at 432 px
+- the one lit window reads as the subject, with every other window dark
+- a person on the crest walk gives the building its scale with feet in contact
 - the bluebonnet appears only on the one records box in the lit window, standing for the first uploaded case
 - the type is seated with `CH.seat` where this picture made quiet for it, never on a plate
 - no legible text, logo or numeral is drawn in the art

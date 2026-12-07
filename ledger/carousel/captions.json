@@ -19,12 +19,12 @@
   "recent_lists_note": "These three lists are the exclusions handed to the caption room and they were hand-kept. On 2026-08-20 the fourth panel found structures_recent reading [\"ledger\", \"pivot\", \"question and answer\"] when the last three shipped structures were [\"ledger\", \"two columns\", \"question and answer\"], so it dropped a structure that IS off the table and held one that is not. Wrong in both directions from one hand edit. They are now recomputed from entries and are ordered OLDEST FIRST, matching the entries list, and scripts/carousel/caption_check.py should derive them rather than read them. That is an upgrade-lane change and it is written into this run's proposals."
  },
  "opening_moves_recent": [
-  "the before and after",
   "the who",
   "the two things",
   "the quiet decision",
   "the deadline",
-  "the object"
+  "the object",
+  "the number that is wrong"
  ],
  "entries": [
   {
@@ -1776,15 +1776,34 @@
    ],
    "critic_note": "Two candidates, the place against the number. The critic took the number and wrote one rewrite. After round 2 the integrity judge found the opener dropped 'as little as' and the showrunner restored it. At ship ledger_check refused a second run closing on the open question, so the close was rewritten as what happens next and when.",
    "move_note": "Opens on NVIDIA's 14 day floor at a prepared site, sets it against six months, names Foxconn in Houston, the work finished before shipment and early 2027, says what the site still owes, scopes what no page gives, and closes on whether the first Houston container box reaches a site in early 2027."
+  },
+  {
+   "date": "2026-12-07",
+   "carousel_no": 97,
+   "opening_move": "the place",
+   "structure": "Pivot",
+   "closing_move": "ask the one question the decision leaves open",
+   "first_line": "Some Galveston cold case homicides are going into software.",
+   "words": 135,
+   "commas": 9,
+   "commas_per_100w": 6.67,
+   "chars": 884,
+   "hashtags": [
+    "#Galveston",
+    "#ColdCase",
+    "#GalvestonPolice"
+   ],
+   "critic_note": "Two candidates, the place against the number. The critic took the place. After round 1 the integrity judge asked that leads 'must still be checked' be carried from the reporting and that the opener be scoped to some cases, and both were made.",
+   "move_note": "Opens on the island, gives the count of unsolved homicides and the four uploaded, says what the vendor says the platform does, holds the manhours line as the vendor's claim, pivots to the department's smaller account, and closes on whether Galveston will hear what the software did if a lead holds up."
   }
  ],
  "structures_recent": [
-  "Pivot",
   "Clock",
-  "Zoom out"
+  "Zoom out",
+  "Ladder"
  ],
  "closing_moves_recent": [
-  "ask the one question the decision leaves open"
+  "name what happens next and when"
  ],
  "_derived_note": "opening_moves_recent, structures_recent and closing_moves_recent are DERIVED by out/<date>/update_ledgers.py every run, by ledger_check.windows() and ledger_check's own slice of the entries before the newest date. They were hand-maintained until 2026-09-10 and had drifted, which mis-briefed the caption room on that run: the list said Ledger was excluded when it was not, and never mentioned Two columns or the close no. 19 actually shipped."
 }

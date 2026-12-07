@@ -57,7 +57,7 @@ VALUE CUT: frame 7. The deck turns from day and studio light into a night office
 | slide | shot | largest object, and how it is modelled |
 |---|---|---|
 | 01 | CLOSE | the index_card_drawer kit model in Gulf blue powder coat, cream cards with oleander guide tabs, lit by the studio key with a cool rim, a contact shadow on the sweep, four bluebonnet tabs lifted and casting across the flush cards |
-| 02 | WIDE | the seawall chassis model, board formed concrete with a tide stain, lit by a low late afternoon key, riprap_bank at its toe with wet stone, palm and person kit models on the crest, TXT.weather grime at the toe |
+| 02 | WIDE | a pale stucco civic block over the seawall walk at blue hour, every window dark but one warm lit room holding a records box with the bluebonnet band on a file cabinet, a resident on the crest walk turned toward it, the Gulf horizon at left |
 | 03 | MEDIUM | records_shelf units of records_box cartons, kraft with flute edges and hand holes, lit through a high window, contact under every caster and post, four banded boxes on the records_cart, a person kit model from behind |
 | 04 | MACRO | the kraft evidence tray relief, fibre bump on kraft, black ABS cassettes with window recesses, face down print backs, bond pages under a nickel clip, every object casting |
 | 05 | MEDIUM | the laptop kit model at the hub of a studio sweep with tapes and a page tipped up around it, satin tube leaders to paper outputs, contact shadows on the sweep |
@@ -78,8 +78,8 @@ slide: 1
 layout: CLOSE_CROP
 primary_image:
   subject: "the four lifted bluebonnet tabs, A Gulf blue steel 3 by 5 index card drawer, the kit's index_card_drawer, at a low three quarter macro on the people studio sweep, filling at least half the fram"
-  rect: [0, 0, 1080, 1350]
-  bleeds: [left, right, top, bottom]
+  rect: [0, 500, 760, 850]
+  bleeds: [left, bottom]
 accent: '#4A3CC2'
 claims: [c7, c8, c9]
 type:
@@ -121,9 +121,9 @@ data_in_art:
 slide: 2
 layout: FULL_BLEED
 primary_image:
-  subject: "the curve of the seawall against the Gulf, The Galveston seawall from the beach at late afternoon under TXT.sky(R, 'v2people'): the chassis seawall model's concave face filling one side and curving away "
-  rect: [0, 0, 1080, 1350]
-  bleeds: [left, right, top, bottom]
+  subject: "the one lit window and its banded records box, a pale stucco civic block over the seawall walk at blue hour with every other window dark and a resident on the crest turned toward it"
+  rect: [560, 0, 520, 1200]
+  bleeds: [top, right]
 accent: '#4A3CC2'
 claims: [c1, c2]
 type:
@@ -137,9 +137,9 @@ depth:
   cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
   subject_at: {X: 0, Z: 0}
 composition:
-  bands: "Top third, the blue hour sky holding the type at right and the lit civic block at left. Middle third, the concave seawall crest with the resident turned toward the one lit window. Bottom third, wet granite riprap with foam and the jade shallows filling to the frame edge."
+  bands: "Top third, the blue hour sky holding the type at left and the civic block cropped at right. Middle third, the one lit window with its banded records box and the Gulf horizon. Bottom third, the seawall crest walk with the resident turned toward the lit window and the dark Gulf to the frame edge."
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  focal: "the curve of the seawall against the Gulf"
+  focal: "the one lit window and its banded records box"
 art:
   technique: "txthree outdoor world, TXT.sky(R, 'v2people'), TXT.ground, K.make('seawall') from the chassis, K.make('riprap_bank'), K.make('palm'), K.make('streetlight'), K.make('person', { role: 'resident', pose: 'walk' }), a water plane, TXT.contact, TXT.weather."
   why_this_technique: "THE ISLAND. Place. The Galveston Police Department picked Veritone Investigate, the vendor announced on November 19th, for active and long running cold cases."
@@ -147,9 +147,9 @@ art:
   value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
 verbatim: []
 acceptance:
-- "the seawall reads as a curved concrete sea wall on a beach at 432 px"
-- "the water reads as Gulf water, silty jade, with surf at the riprap"
-- "a person on the crest gives the wall its scale with feet in contact"
+- "the place reads as the Galveston seawall walk on the Gulf at blue hour at 432 px"
+- "the one lit window reads as the subject, with every other window dark"
+- "a person on the crest walk gives the building its scale with feet in contact"
 - "the bluebonnet appears only on the one records box in the lit window, standing for the first uploaded case"
 - "the type is seated with `CH.seat` where this picture made quiet for it, never on a plate"
 - "no legible text, logo or numeral is drawn in the art"
