@@ -7,7 +7,8 @@ from zoneinfo import ZoneInfo
 
 from site_context import (
     HOIST, NAV, RAW, SCHEMA_CTX, SITE_NAME, SITE_URL, _dt, article_media, csp, dk, e, favicon,
-    js_feed_date, json, load_runs, og, ordinal, page, re, schema, short_date,
+    js_feed_date, json, load_runs, og, ordinal, page, re, schema, short_date, fit_title,
+    PINTEREST_DOMAIN_VERIFY, telegram_link,
     telemetry, texas_map, theme, video_count, video_description, video_feed, video_media_url,
 )
 from site_pages.docket import _place_facts, covers_section
@@ -127,16 +128,20 @@ def videos_page(today: str) -> str:
     videos = [v for v in (manifest.get("videos") or [])
               if isinstance(v, dict) and v.get("video")]
 
+    # EACH ROW OPENS THE FILM'S OWN PAGE (December 7th, 2026). The rows linked `#<id>`, a
+    # fragment that exists only after the script builds the feed, so a crawler saw sixty one
+    # links to nothing and one url for every film. Each film now has a watch page of its own.
     def archive_row(v: dict) -> str:
         caption = f'<p>{e(video_description(v))}</p>'
-        return (f'<li><a href="#{e(v.get("id") or "")}">'
+        return (f'<li><a href="{e(v.get("id") or "")}/">'
                 f'<h3>{e(v.get("title") or "Texas AI film")}</h3>'
                 f'{caption}</a></li>')
 
     archive_rows = "".join(archive_row(v) for v in videos if v.get("id"))
     archive = (f'<section class="archive" id="archive" aria-labelledby="archive-title">'
                f'<div class="archive-inner"><p class="archive-kicker">Texas AI Docket</p>'
-               f'<h2 id="archive-title">Every film</h2><ol>{archive_rows}</ol></div></section>'
+               f'<h2 id="archive-title">Every film</h2><ol>{archive_rows}</ol>'
+               f'<p>{telegram_link()}</p></div></section>'
                if archive_rows else "")
 
     # THE MEDIA HOST, READ OUT OF THE FEED RATHER THAN TYPED. The films are served from
@@ -732,13 +737,13 @@ font-size:12px;line-height:2;color:var(--mute)}
         ld.append({
             "@context": "https://schema.org",
             "@type": "VideoObject",
-            "@id": f'{SITE_URL}/videos/#{v["id"]}',
+            "@id": f'{SITE_URL}/videos/{v["id"]}/#video',
             "name": str(v["title"]),
             "description": video_description(v),
             "thumbnailUrl": video_media_url(manifest, v["poster"]),
             "uploadDate": upload_datetime(v["date"]),
             "contentUrl": video_media_url(manifest, v["video"]),
-            "url": f'{SITE_URL}/videos/#{v["id"]}',
+            "url": f'{SITE_URL}/videos/{v["id"]}/',
             "inLanguage": "en-US",
             "publisher": {"@id": f"{SITE_URL}/#org"},
         })
@@ -754,6 +759,7 @@ font-size:12px;line-height:2;color:var(--mute)}
 <title>Videos · {e(SITE_NAME)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{SITE_URL}/videos/">
+<meta name="p:domain_verify" content="{PINTEREST_DOMAIN_VERIFY}">
 <meta property="og:title" content="Videos · {e(SITE_NAME)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
@@ -810,6 +816,66 @@ font-weight:400 600;font-display:swap}}
 """
     return csp.apply(_doc)
 
+
+
+def video_watch_films(feed: dict | None = None) -> list:
+    """The films that get a watch page, the same complete entries the video sitemap lists."""
+    feed = feed if feed is not None else video_feed()
+    return [v for v in (feed.get("videos") or []) if isinstance(v, dict)
+            and re.fullmatch(r"[a-z0-9][a-z0-9-]*", str(v.get("id") or ""))
+            and all(v.get(k) for k in ("title", "video", "poster", "date"))]
+
+
+def video_watch_page(v: dict, feed: dict, today: str) -> tuple[str, set]:
+    """One film on a page of its own, so each film is one url a search engine can index.
+
+    THE HUB IS A FEED BUILT BY SCRIPT, and the video sitemap pointed all sixty one films at it.
+    A watch page is the page a video result needs: the film in a server rendered `<video>`,
+    its title as the heading, its description beside it and its own VideoObject. The words are
+    the same sentence the hub and the sitemap use, so no second account of a film is written.
+    Returns the page and the numerals it prints, which are its title's and its date's.
+    """
+    title = " ".join(str(v["title"]).split())
+    day = _dt.date.fromisoformat(str(v["date"])[:10])
+    when = f"{ordinal(day)}, {day.year}"
+    county = " ".join(str(v.get("county") or "").split())
+    url = f'{SITE_URL}/videos/{v["id"]}/'
+    poster = video_media_url(feed, v.get("poster_thumb") or v["poster"])
+    src = video_media_url(feed, v.get("video_mobile") or v["video"])
+    body = f"""
+<article class="prose video-watch">
+<p class="meta" data-prose="data"><a href="../">Videos</a></p>
+<h1>{e(title)}</h1>
+<video controls playsinline preload="none" poster="{e(poster)}" aria-label="{e(title)}"
+  style="display:block;width:100%;max-width:420px;height:auto;aspect-ratio:9/16;background:#000">
+  <source src="{e(src)}" type="video/mp4"></video>
+<p>{e(video_description(v))}</p>
+<p class="meta" data-prose="data"><time datetime="{e(upload_datetime(v["date"]))}">{e(when)}</time>{f" · {e(county)} County" if county else ""}</p>
+<p><a href="../">Every film</a> · <a href="../../articles/">Every article</a></p>
+</article>
+"""
+    where = f" from {county} County" if county else ""
+    desc = (f"Watch {title}, a short sourced film about artificial intelligence in Texas{where}, "
+            f"from the Texas AI Docket.")
+    node = {
+        "@context": "https://schema.org", "@type": "VideoObject",
+        "@id": url + "#video", "name": title, "description": video_description(v),
+        "thumbnailUrl": video_media_url(feed, v["poster"]),
+        "uploadDate": upload_datetime(v["date"]),
+        "contentUrl": video_media_url(feed, v["video"]),
+        "url": url, "inLanguage": "en-US",
+        "publisher": {"@id": f"{SITE_URL}/#org"},
+    }
+    # A film recut on another day keeps its title, so its page carries the day as well, or a
+    # search engine would see two pages under one name and keep only one of them.
+    twins = sum(" ".join(str(f["title"]).split()) == title for f in video_watch_films(feed))
+    html = page(title=fit_title(f"{title}, {when}" if twins > 1 else title), desc=desc,
+                body=body, depth=2, active="videos/",
+                today=today, canonical=f'videos/{v["id"]}/', og_type="video.other",
+                extra_ld=[node, schema.breadcrumbs(SCHEMA_CTX, [
+                    (SITE_NAME, ""), ("Videos", "videos/"), (title, f'videos/{v["id"]}/')])])
+    figures = set(re.findall(r"\d+", title)) | {str(day.day), str(day.year)}
+    return html, figures
 
 
 def articles_page(runs: list, today: str) -> str:
@@ -1323,4 +1389,4 @@ def home(items: list, today: str, runs: list | None = None) -> str:
 
 
 
-__all__ = ['videos_page', 'articles_page', 'article_page', 'deck_preview', 'latest_article', 'latest_video', 'scan_teaser', 'home']
+__all__ = ['video_watch_films', 'video_watch_page', 'videos_page', 'articles_page', 'article_page', 'deck_preview', 'latest_article', 'latest_video', 'scan_teaser', 'home']

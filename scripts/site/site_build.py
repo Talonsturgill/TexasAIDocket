@@ -284,8 +284,9 @@ def build(out: Path, today: str) -> dict:
     # THE LINKS INTO THE BILL PAGES, computed once from the record and the bill ledger so the
     # entry, beat, story and bill pages all read the same picks. See `bill_links.py`.
     bill_links.prepare(items, bills_ledger())
+    item_titles = distinct_titles({it["id"]: it["title"] for it in items})
     for it in items:
-        w(f'item/{it["id"]}/index.html', item_page(it, today),
+        w(f'item/{it["id"]}/index.html', item_page(it, today, item_titles[it["id"]]),
           by_item[it["id"]] | bill_links.numerals(bill_links.for_item(it["id"])))
         # The Markdown twin. A crawler that fetches this gets the record without parsing HTML,
         # and a model quoting from it is far less likely to mangle a figure.
@@ -494,6 +495,12 @@ def build(out: Path, today: str) -> dict:
     w("articles/index.html", articles_page(runs, today),
       extra=set().union(*(_run_numerals(r) for r in runs)) if runs else set())
     w("videos/index.html", videos_page(today))
+    # ONE WATCH PAGE PER COMPLETE FILM, from the same manifest the hub and the video sitemap
+    # read, so a film in the sitemap always has the page its entry points at.
+    _feed = video_feed()
+    for _v in video_watch_films(_feed):
+        _vhtml, _vfig = video_watch_page(_v, _feed, today)
+        w(f'videos/{_v["id"]}/index.html', _vhtml, _vfig)
     # THE FEED ITSELF IS EXTERNAL DATA and is copied through byte for byte. It is written by
     # `TexasAIDispatch` and `ownership.yaml` gives it to that actor, so no build here may
     # write it, reformat it, or invent one when it is missing.
@@ -566,6 +573,8 @@ def build(out: Path, today: str) -> dict:
     w("services/document-demo/index.html", demo_html, demo_numerals)
     w("services/thanks/index.html", services_thanks_page(today))
     w("privacy/index.html", privacy_page(today))
+    w("standards/index.html", standards_page(today))
+    w("corrections/index.html", corrections_page(today))
     w("subscribe/index.html", subscribe_page(today))
     w("about/index.html", about_page(today))
     w("water/index.html", water_page(today), _watch_numerals(waterwatch_page))
@@ -808,6 +817,31 @@ def self_test() -> int:
           and _css_cache.misses == 1 and _css_cache.hits == 1,
           repr(_css_cache))
 
+    # TITLES AND DESCRIPTIONS A RESULT PRINTS WHOLE (December 7th, 2026). Sixty characters for
+    # a title with the subject first, one hundred sixty for a description cut on a sentence.
+    _long = ("Texas lawmakers file a bill that would require every state agency to disclose "
+             "its use of artificial intelligence to the public")
+    _t = fit_title(_long)
+    check("a long headline becomes a title of at most sixty characters",
+          len(_t) <= 60 and _long.startswith(_t) and not _t.endswith((" a", " the", " to")), _t)
+    check("...and a short one keeps the brand", fit_title("Short") == "Short · Texas AI Docket")
+    _d = fit_desc("A first sentence that says what happened in plain words. " * 4)
+    check("a description is cut to whole sentences within one hundred sixty",
+          len(_d) <= 160 and _d.endswith("."), _d)
+    _twins = distinct_titles({
+        "a": "UT San Antonio builds a solar powered flood sensor that runs its model on the chip",
+        "b": "UT San Antonio builds a solar powered flood sensor that runs its model on a server"})
+    check("two headlines that share their opening words get two different titles",
+          _twins["a"] != _twins["b"] and all(len(x) <= 60 for x in _twins.values()), str(_twins))
+    _stamp = published_at({"date": "1999-01-01"})
+    check("an edition with no studio clock is dated noon Central with its offset",
+          _stamp == "1999-01-01T12:00:00-06:00", _stamp)
+    from site_pages.bills import bill_title
+    _bill = bill_title({"number": "HB 1", "caption": "Relating to a very long caption " * 5},
+                       {"title": "banning secret data center agreements"})
+    check("a bill page title is plain English and fits sixty characters",
+          _bill == "Texas HB 1, banning secret data center agreements", _bill)
+
     # THE SPECIALIST SITEMAPS ARE FILTERS, not merely files with namespaces. Plant one recent
     # article, one old one and one future one so the rolling news window has to discriminate.
     _news = news_sitemap([
@@ -830,6 +864,9 @@ def self_test() -> int:
           and "https://media.example/base/poster.png" in _video, _video)
     check("...and carries one complete video entry",
           _video.count("<video:video>") == 1, _video)
+    check("...on the film's own watch page, never the shared hub",
+          f"<loc>{SITE_URL}/videos/one/</loc>" in _video
+          and f"<loc>{SITE_URL}/videos/</loc>" not in _video, _video)
 
     # A FAILED RUN KEEPS ITS EVIDENCE AND MUST NOT BECOME AN ARTICLE. Carousel no. 17 was held
     # on a standing hard fail after five rounds, yet its run directory carried the same copy and
