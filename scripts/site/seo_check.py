@@ -170,7 +170,7 @@ def findings(site: Path) -> list[str]:
         if len(descs) != 1:
             bad.append(f"{rel}: {len(descs)} meta descriptions, want exactly 1")
         else:
-            d = descs[0]
+            d = plain(descs[0])
             if not DESC_MIN <= len(d) <= DESC_MAX:
                 bad.append(f"{rel}: description is {len(d)} characters, want "
                            f"{DESC_MIN} to {DESC_MAX} ({d[:48]!r})")

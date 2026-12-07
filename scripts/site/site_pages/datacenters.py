@@ -5,25 +5,21 @@ import connection_explorer
 import facility_explorer
 
 from site_context import (
-    SCHEMA_CTX, SITE_NAME, beyond_panel, schema, e, entities, facility_dossier, page, re,
+    DESC_MAX, SCHEMA_CTX, SITE_NAME, beyond_panel, schema, e, entities, facility_dossier,
+    fit_desc, page, re,
     registry_changes, tdlr_projects,
 )
 
-def _facility_desc(summary: str, limit: int = 180) -> str:
+def _facility_desc(summary: str, limit: int = DESC_MAX) -> str:
     """A meta description, cut at a sentence and never mid word.
 
     `summary[:180]` sliced the word "in" down to "i", and a bare "i" is a first person pronoun
     to the house style checker, which was right to flag it. A truncation that can invent a word
-    is a truncation that can invent a claim.
+    is a truncation that can invent a claim. The cut is `fit_desc`'s, the one every page uses,
+    which also refuses to stop at a first sentence too short to sell the page ("Yondr's planned
+    Dallas area campus in Lancaster." was forty eight characters).
     """
-    s = " ".join(str(summary).split())
-    if len(s) <= limit:
-        return s
-    cut = s[:limit]
-    for stop in (". ", "? ", "! "):
-        if stop in cut:
-            return cut[:cut.rindex(stop) + 1].strip()
-    return cut[:cut.rindex(" ")].strip() if " " in cut else cut
+    return fit_desc(summary, limit)
 
 
 def facility_filings(reg: dict, projects: dict) -> dict:

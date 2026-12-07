@@ -955,7 +955,7 @@ def _first_date(it: dict) -> str:
     return ds[0] if ds else (it.get("last_verified") or "")
 
 
-def item_page(it: dict, today: str) -> str:
+def item_page(it: dict, today: str, title: str | None = None) -> str:
     timeline = item_timeline(it, today)
     # HOW THIS DECISION MOVED. One dated line per check, oldest first, including the checks
     # where nothing moved. Added 2026-08-18 on the owner's call: the field already existed, the
@@ -1093,7 +1093,7 @@ def item_page(it: dict, today: str) -> str:
 <p class="meta" data-prose="data"><span class="num">Last checked {e(it["last_verified"])}</span></p>
 </article>
 """
-    return page(title=fit_title(it["title"]), depth=2,
+    return page(title=title or fit_title(it["title"]), depth=2,
                 active="record/",
                 desc=_clip_desc(it["summary"]), body=body, today=today,
                 canonical=f'item/{it["id"]}/',

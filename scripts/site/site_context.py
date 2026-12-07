@@ -719,6 +719,40 @@ def fit_title(head: str, limit: int = TITLE_MAX, brand: str = SITE_NAME) -> str:
     return _cut_words(first, limit)
 
 
+def distinct_titles(heads: dict) -> dict:
+    """`fit_title` for every headline in `heads`, keyed the same, with no two titles alike.
+
+    Two headlines that share their opening words cut to the same sixty characters, and a search
+    engine shown two pages under one title picks one and drops the other. Where that happens,
+    each title keeps its leading words and adds, after an ellipsis, the closing words where its
+    headline parts from the others. Words are only removed, as in `fit_title`. Headlines that
+    are identical word for word stay identical, since nothing in them tells the pages apart.
+    """
+    titles = {k: fit_title(h) for k, h in heads.items()}
+    groups: dict[str, list] = {}
+    for k, t in titles.items():
+        groups.setdefault(t, []).append(k)
+    for keys in (g for g in groups.values() if len(g) > 1):
+        for k in keys:
+            words = " ".join(str(heads[k] or "").split()).split()
+            parts = []
+            for other in keys:
+                if other == k:
+                    continue
+                theirs = " ".join(str(heads[other] or "").split()).split()
+                n = 0
+                while n < min(len(words), len(theirs)) and words[n] == theirs[n]:
+                    n += 1
+                parts.append(n)
+            split = max(parts)
+            if split >= len(words):
+                continue
+            tail = _cut_words(" ".join(words[max(split - 2, 0):]), TITLE_MAX // 2 + 10)
+            lead = _cut_words(" ".join(words), TITLE_MAX - len(tail) - 3)
+            titles[k] = f"{lead} … {tail}" if lead else tail
+    return titles
+
+
 def fit_desc(desc: str, limit: int = DESC_MAX) -> str:
     """A meta description a search result prints whole, at most `limit` characters.
 

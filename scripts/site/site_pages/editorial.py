@@ -866,7 +866,11 @@ def video_watch_page(v: dict, feed: dict, today: str) -> tuple[str, set]:
         "url": url, "inLanguage": "en-US",
         "publisher": {"@id": f"{SITE_URL}/#org"},
     }
-    html = page(title=fit_title(title), desc=desc, body=body, depth=2, active="videos/",
+    # A film recut on another day keeps its title, so its page carries the day as well, or a
+    # search engine would see two pages under one name and keep only one of them.
+    twins = sum(" ".join(str(f["title"]).split()) == title for f in video_watch_films(feed))
+    html = page(title=fit_title(f"{title}, {when}" if twins > 1 else title), desc=desc,
+                body=body, depth=2, active="videos/",
                 today=today, canonical=f'videos/{v["id"]}/', og_type="video.other",
                 extra_ld=[node, schema.breadcrumbs(SCHEMA_CTX, [
                     (SITE_NAME, ""), ("Videos", "videos/"), (title, f'videos/{v["id"]}/')])])

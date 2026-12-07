@@ -29,14 +29,18 @@ COVER_WIDTHS = (320, 640, 1080)
 # at q96 while tripling in size.
 #
 # So the first quality whose encode fits the budget ships, and the floor is q70, where type on a
-# slide stays clean. A typical 1080 slide lands near 100 to 160 KB at q82 or q76. The few heavily
-# grained ones stop at q70, near 300 KB, which is still a third of what they were.
+# slide stays clean. A typical 1080 slide lands near 100 to 160 KB at q82 or q76 (median 90 KB,
+# ninetieth percentile 155 KB across the 860 built on December 7th, 2026). The dozen heavily
+# grained ones stop at q70, between 300 and 490 KB, still a third of what they were. Going lower
+# does not help them: the heaviest is 491 KB at q70 and 385 KB at q40, because the grain is the
+# cost, and only blurring it away gets under the budget, which softens the type.
 QUALITY_LADDER = (82, 76, 70)
 # The budget for a 1080 wide derivative, scaled by area for the narrower ones.
 BUDGET_BYTES_1080 = 160_000
 # The heaviest derivative a page may ship. `media_check.py` fails a build that publishes one
-# over it, so a future encoder change cannot quietly put the megabyte images back.
-MAX_DERIVATIVE_BYTES = 350_000
+# over it, so a future encoder change cannot quietly put the megabyte images back. It sits above
+# the heaviest grained slide at q70 and far below a lossless one.
+MAX_DERIVATIVE_BYTES = 512_000
 ENCODER = f"v2-budget{BUDGET_BYTES_1080}-pillow{PILLOW_VERSION}-webp{features.version('webp')}"
 
 
