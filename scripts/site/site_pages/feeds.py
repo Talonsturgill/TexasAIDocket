@@ -4,7 +4,7 @@ from __future__ import annotations
 from site_context import (
     LICENCE, REPO_ROOT, SCHEMA_CTX, SITE_NAME, SITE_URL, _dt, _host_slug,
     _made_at_numerals, _place_facts, dk, e, json, load_runs,
-    next_door, numeral_lint, ordinal, page, room_label, schema, topic_label,
+    next_door, numeral_lint, ordinal, page, published_at, room_label, schema, topic_label,
     video_count, video_description, video_feed, video_media_url,
 )
 from site_pages.docket import _item_metros
@@ -829,7 +829,7 @@ def news_sitemap(runs: list, today: str) -> str:
         f"<url><loc>{SITE_URL}/articles/{e(run['date'])}/</loc>"
         f"<news:news><news:publication><news:name>{e(SITE_NAME)}</news:name>"
         f"<news:language>en</news:language></news:publication>"
-        f"<news:publication_date>{e(run['date'])}</news:publication_date>"
+        f"<news:publication_date>{e(published_at(run))}</news:publication_date>"
         f"<news:title>{e(run['title'])}</news:title></news:news></url>"
         for run in recent)
     return ('<?xml version="1.0" encoding="UTF-8"?>'
@@ -839,26 +839,30 @@ def news_sitemap(runs: list, today: str) -> str:
 
 
 def video_sitemap(feed: dict | None = None) -> str:
-    """Every complete film in the Dispatch manifest, on its one playback page."""
+    """Every complete film in the Dispatch manifest, each on its own watch page.
+
+    ONE `<url>` PER FILM. This put all sixty one films under one `<url>` for the script built
+    hub, which tells a crawler every film lives at one address and lets at most one of them be
+    a video result. Each entry now points at the film's own page, which the build writes from
+    the same list (`editorial.video_watch_films`).
+    """
+    from site_pages.editorial import upload_datetime, video_watch_films
     feed = feed if feed is not None else video_feed()
-    videos = [v for v in (feed.get("videos") or []) if isinstance(v, dict)]
-    blocks = []
-    for v in videos:
-        if not all(v.get(k) for k in ("title", "video", "poster", "date")):
-            continue
-        blocks.append(
+    rows = []
+    for v in video_watch_films(feed):
+        rows.append(
+            f"<url><loc>{SITE_URL}/videos/{e(v['id'])}/</loc>"
             "<video:video>"
             f"<video:thumbnail_loc>{e(video_media_url(feed, v['poster']))}</video:thumbnail_loc>"
             f"<video:title>{e(v['title'])}</video:title>"
             f"<video:description>{e(video_description(v))}</video:description>"
             f"<video:content_loc>{e(video_media_url(feed, v['video']))}</video:content_loc>"
-            f"<video:publication_date>{e(v['date'])}</video:publication_date>"
-            "</video:video>")
-    row = f"<url><loc>{SITE_URL}/videos/</loc>{''.join(blocks)}</url>" if blocks else ""
+            f"<video:publication_date>{e(upload_datetime(v['date']))}</video:publication_date>"
+            "</video:video></url>")
     return ('<?xml version="1.0" encoding="UTF-8"?>'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">'
-            f'{row}</urlset>')
+            f'{"".join(rows)}</urlset>')
 
 
 def docket_dataset_ld(items: list, today: str) -> dict:

@@ -14,7 +14,8 @@ from decimal import Decimal
 from urllib.parse import urlsplit
 
 from site_context import (
-    REPO_ROOT, SCHEMA_CTX, SITE_NAME, SITE_URL, article_media, ordinal, page, schema,
+    REPO_ROOT, SCHEMA_CTX, SITE_NAME, SITE_URL, article_media, fit_title, ordinal, page,
+    published_at, schema, telegram_link,
 )
 
 
@@ -435,6 +436,8 @@ def render(run: dict, today: str, items: list, edition: dict | None = None,
                       f'<img {attrs} {loading} alt="{html.escape(text, quote=True)}"></figure>')
     date = dt.date.fromisoformat(run["date"])
     published = f"{ordinal(date)}, {date.year}"
+    # THE MOMENT, NOT ONLY THE DAY, in the time element, the head and the schema alike.
+    stamp = published_at(run)
     related_html = (f'<aside class="edition-records" aria-labelledby="edition-records-title">'
                     f'<h2 id="edition-records-title">Follow the record</h2>'
                     f'<ul data-prose="data">{"".join(related)}</ul></aside>') if related else ""
@@ -447,7 +450,7 @@ def render(run: dict, today: str, items: list, edition: dict | None = None,
       <h1 id="edition-title"{(' class="edition-title-long"' if len(run['title']) > 48 else '')}>{html.escape(run['title'])}</h1>
       {_block(edition['dek'], claims, css='edition-dek')}
       <p class="edition-byline" data-prose="data"><span>By <a href="../../about/">{SITE_NAME}</a></span>
-        <time datetime="{run['date']}">{published}</time></p>
+        <time datetime="{stamp}">{published}</time></p>
       <a class="edition-read" href="#story">Read the story <span aria-hidden="true">↓</span></a>
     </header>
     <figure class="edition-gallery" aria-label="Visual edition">
@@ -475,7 +478,8 @@ def render(run: dict, today: str, items: list, edition: dict | None = None,
         <ol class="claims">{verified_rows}</ol>
       </details>
       <div class="edition-end"><a href="../">Every article</a>
-        <a href="../../services/#start" data-correction>Suggest a correction</a></div>
+        <a href="../../corrections/" data-correction>Suggest a correction</a>
+        {telegram_link("edition-telegram")}</div>
     </section>
   </div>
 </article>
@@ -484,14 +488,17 @@ def render(run: dict, today: str, items: list, edition: dict | None = None,
     card = f'og/article-{run["date"]}.png'
     desc = LINK.sub(r"\1", _expand(edition["dek"]["text"], claims))
     article = schema.article_node(SCHEMA_CTX, run, desc, f"{SITE_URL}/{card}", None)
+    article["datePublished"] = article["dateModified"] = stamp
     article["articleSection"] = edition["section"]
     article["keywords"] = ["Texas", edition["section"], "artificial intelligence"]
     reach = reachable(run, edition)
     article["citation"] = list(dict.fromkeys(_url(claim) for claim in run["claims"] if claim["id"] in reach))
     article["about"] = [{"@id": f'{SITE_URL}/item/{record["id"]}/#report'} for record in edition["related"]]
-    return page(title=f'{run["title"]} · {SITE_NAME}', desc=desc, body=body, depth=2,
+    return page(title=fit_title(run["title"]), desc=desc, body=body, depth=2,
                 active="articles/", today=today, canonical=f'articles/{run["date"]}/',
                 og_image=card, og_alt=run["title"], og_type="article",
+                extra_head=(f'\n<meta property="article:published_time" content="{stamp}">'
+                            f'\n<meta property="article:modified_time" content="{stamp}">'),
                 extra_ld=[article, schema.breadcrumbs(SCHEMA_CTX, [
                     (SITE_NAME, ""), ("Articles", "articles/"),
                     (run["title"], f'articles/{run["date"]}/')])])

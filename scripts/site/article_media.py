@@ -18,9 +18,26 @@ ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / "out" / "article-media" / "tmp"
 WIDTHS = (540, 1080)
 COVER_WIDTHS = (320, 640, 1080)
-QUALITY_LADDER = (82, 88, 92, 96)
-QUALITY_FLOOR_DB = 40
-ENCODER = f"v1-pillow{PILLOW_VERSION}-webp{features.version('webp')}"
+# THE LADDER RUNS DOWN, AND IT STOPS AT A BYTE BUDGET RATHER THAN A PSNR FLOOR.
+#
+# It used to run up from q82 until the decode cleared 40 dB against the resized source, and fall
+# back to LOSSLESS when nothing did. The film grain every slide carries is noise by design, noise
+# is exactly what a lossy encoder spends its loss on, and no quality on that ladder ever reached
+# 40 dB: every slide fell through to lossless at about a megabyte per 1080 wide image, fifteen
+# megabytes for one article (measured December 6th, 2026). PSNR against grain says nothing about
+# what a reader sees either. The heaviest grained slide on the site scores 25.9 dB at q82 and 26.5
+# at q96 while tripling in size.
+#
+# So the first quality whose encode fits the budget ships, and the floor is q70, where type on a
+# slide stays clean. A typical 1080 slide lands near 100 to 160 KB at q82 or q76. The few heavily
+# grained ones stop at q70, near 300 KB, which is still a third of what they were.
+QUALITY_LADDER = (82, 76, 70)
+# The budget for a 1080 wide derivative, scaled by area for the narrower ones.
+BUDGET_BYTES_1080 = 160_000
+# The heaviest derivative a page may ship. `media_check.py` fails a build that publishes one
+# over it, so a future encoder change cannot quietly put the megabyte images back.
+MAX_DERIVATIVE_BYTES = 350_000
+ENCODER = f"v2-budget{BUDGET_BYTES_1080}-pillow{PILLOW_VERSION}-webp{features.version('webp')}"
 
 
 def psnr(source: Image.Image, result: Image.Image) -> float:
@@ -29,28 +46,30 @@ def psnr(source: Image.Image, result: Image.Image) -> float:
     return math.inf if mse == 0 else 20 * math.log10(255) - 10 * math.log10(mse)
 
 
-def encode(source: Path, width: int) -> bytes:
-    """Keep the existing shipping quality floor against the resized source.
+def budget(width: int) -> int:
+    """The byte budget for one derivative, by area against the 1080 wide budget."""
+    return max(24_000, round(BUDGET_BYTES_1080 * (width / 1080) ** 2))
 
-    Lossless is the fallback when texture or fine type cannot clear that floor. Resizing is
-    the intended change; comparing the decode against the resized source measures only the
-    additional loss introduced by encoding.
+
+def encode(source: Path, width: int) -> bytes:
+    """The highest quality on the ladder whose encode fits the width's byte budget.
+
+    Dimensions never change here beyond the intended resize. When no rung fits, the last rung
+    ships, which bounds the cost of a heavily grained slide without dropping below q70.
     """
     with Image.open(source) as opened:
         image = opened.convert("RGB")
         width = min(width, image.width)
         height = round(image.height * width / image.width)
         image = image.resize((width, height), Image.Resampling.LANCZOS)
+        data = b""
         for quality in QUALITY_LADDER:
             stream = io.BytesIO()
             image.save(stream, "WEBP", quality=quality, method=6)
             data = stream.getvalue()
-            with Image.open(io.BytesIO(data)) as decoded:
-                if psnr(image, decoded.convert("RGB")) >= QUALITY_FLOOR_DB:
-                    return data
-        stream = io.BytesIO()
-        image.save(stream, "WEBP", lossless=True, method=6)
-        return stream.getvalue()
+            if len(data) <= budget(width):
+                return data
+        return data
 
 
 def cache_dir() -> Path:

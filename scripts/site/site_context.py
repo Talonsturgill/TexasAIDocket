@@ -89,6 +89,24 @@ SITE_URL = "https://texasaidocket.com"
 # because an empty verification tag is worse than none: it looks done.
 GOOGLE_SITE_VERIFICATION = ""     # the content= value from Search Console's HTML tag method
 BING_SITE_VERIFICATION = ""       # the content= value from Bing Webmaster Tools
+# PINTEREST'S CLAIM TAG, set December 7th, 2026. Pinterest's API returned this code for
+# texasaidocket.com with three accepted methods (the tag, a DNS TXT record, or a root file whose
+# contents Pinterest supplies). The tag is the one this build can carry on its own, so it goes in
+# the head of every page and `seo_check.py` fails a page that drops it.
+PINTEREST_DOMAIN_VERIFY = "d15732c46492ce7e1c83a0ce71300e94"
+
+# THE TELEGRAM CHANNEL. The join link was on no page, in no email and in no `sameAs` entry, so
+# the channel had two subscribers and no way to gain a third from the site. It now rides beside
+# every email signup, at the end of every article, in the footer icon row and in `sameAs`, and
+# `seo_check.py` fails a page that loses it. The words are plain and carry no colon or dash.
+TELEGRAM_URL = "https://t.me/texas_ai_docket"
+TELEGRAM_LINE = "Get breaking Texas AI alerts on Telegram"
+
+# WHAT A SEARCH RESULT SHOWS. Google prints about sixty characters of a title and about one
+# hundred and sixty of a description, and rewrites or cuts the rest. `fit_title` and `fit_desc`
+# hold the generator to those, and `seo_check.py` holds the built site to the same numbers.
+TITLE_MAX = 60
+DESC_MAX = 160
 # THE LICENCE, AS ONE STRING. Named here because it is printed in three places and its
 # version number is a numeral, so the string and the authorisation that lets it through
 # the numeral gate have to come from the same constant. Written out at each call site
@@ -150,7 +168,8 @@ NAV = [("", "Home"), ("record/", "Docket"), ("datacenters/", "Data centers"),
 # with nothing on the site linking to it. It was in the sitemap and reachable by URL, which is
 # exactly enough to look fine and to be unread. `link_check.py` is what found it.
 FOOTNAV = NAV[1:] + [("about/", "About"), ("topic/", "Beats"), ("place/", "Places"), ("sources/", "Sources"),
-                     ("agency-ai/", "Agency AI"), ("questions/", "Questions"), ("scan/", "Scan"), ("subscribe/", "Email list"), ("privacy/", "Privacy")]
+                     ("agency-ai/", "Agency AI"), ("questions/", "Questions"), ("scan/", "Scan"), ("subscribe/", "Email list"), ("standards/", "Standards"),
+                     ("corrections/", "Corrections"), ("privacy/", "Privacy")]
 
 
 def _bills_published() -> bool:
@@ -173,8 +192,18 @@ if _bills_published():
 NEWSLETTER_ACTION = "https://buttondown.com/api/emails/embed-subscribe/TexasAIDocket"
 
 
+def telegram_link(cls: str = "telegram-link") -> str:
+    """The channel's join link in plain words. One string, so every placement says the same."""
+    return (f'<a class="{cls}" href="{TELEGRAM_URL}" target="_blank" rel="noopener">'
+            f'{e(TELEGRAM_LINE)}</a>')
+
+
 def subscribe_form(slot: str = "foot") -> str:
-    """One email field and one button. `slot` keeps ids unique when a page holds two forms."""
+    """One email field and one button. `slot` keeps ids unique when a page holds two forms.
+
+    THE TELEGRAM LINE SITS INSIDE EVERY SIGNUP FORM. A reader who reached the email box has
+    already said they want to hear from the record, and the channel is the faster way to hear,
+    so the offer goes exactly there and nowhere it would read as a follow-us line."""
     return (f'<form class="signup" action="{NEWSLETTER_ACTION}" method="post" target="_blank">\n'
             f'  <label class="signup-head" for="signup-{slot}">Get Texas AI Docket by email</label>\n'
             f'  <div class="signup-row"><input type="email" name="email" id="signup-{slot}" required '
@@ -182,6 +211,7 @@ def subscribe_form(slot: str = "foot") -> str:
             f'<button class="cta solid" type="submit">Subscribe</button></div>\n'
             f'  <p class="signup-note">New Texas AI stories from the public record. Confirm from the '
             f'email that arrives, and unsubscribe any time.</p>\n'
+            f'  <p class="signup-note signup-telegram">{telegram_link()}</p>\n'
             f'</form>')
 
 
@@ -266,6 +296,17 @@ SOCIALS = [
      "3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 "
      "1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 "
      "2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"),
+    # THE TELEGRAM CHANNEL, December 7th, 2026. In the row and therefore in `sameAs`, so the
+    # channel is tied to the publication the same way every other profile is.
+    ("Telegram", TELEGRAM_URL,
+     "M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 "
+     "0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306"
+     ".02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9"
+     "-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 "
+     "3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 "
+     "3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297"
+     "-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025"
+     "-1.627 4.476-1.635z"),
 ]
 SAME_AS = [url for _name, url, _path in SOCIALS]
 # PROFILES WITH NO ICON IN THE ROW YET. Each is the brand's own account, opened December 2nd,
@@ -621,6 +662,81 @@ def e(s) -> str:
     return html.escape(str(s if s is not None else ""), quote=True)
 
 
+# A CUT THAT ENDS ON ONE OF THESE READS AS A BROKEN SENTENCE in a search result, so a shortened
+# title or description walks back to the last word that carries meaning.
+_DANGLING = frozenset({
+    "a", "an", "and", "as", "at", "be", "but", "by", "for", "from", "has", "have", "in",
+    "into", "is", "its", "it", "of", "on", "or", "than", "that", "the", "their", "these",
+    "this", "those", "to", "under", "was", "were", "which", "who", "whose", "will", "with",
+    "would", "after", "before", "about", "over", "are", "can", "could", "so", "if", "not",
+    "no", "nor", "while", "when", "where", "his", "her", "our", "your", "then", "also",
+    "more", "most", "less", "each", "every", "any", "all", "such", "only", "via",
+})
+
+
+def _cut_words(text: str, room: int) -> str:
+    """`text` cut to at most `room` characters at a whole word, never ending on a filler word."""
+    text = " ".join(str(text or "").split())
+    if len(text) <= room:
+        return text
+    words = text[:room + 1].split()
+    if text[room:room + 1] not in (" ", ""):
+        words = words[:-1]
+    while words and (words[-1].lower().strip(",.;:") in _DANGLING or not words[-1].strip(",.;:")):
+        words.pop()
+    return " ".join(words).rstrip(" ,;:")
+
+
+def fit_title(head: str, limit: int = TITLE_MAX, brand: str = SITE_NAME) -> str:
+    """A page title a search result prints whole, at most `limit` characters.
+
+    MEANINGFUL WORDS FIRST AND THE BRAND ONLY WHEN IT FITS. Google prints the site's name on
+    its own line, so a brand suffix that pushes the subject past the cut is spent twice. The
+    order of preference is the whole headline with the brand, the whole headline, its first
+    sentence, its leading clauses, and last a cut at a whole word. Text is only removed, so no
+    word or figure appears here that the headline does not hold.
+    """
+    head = " ".join(str(head or "").split())
+    branded = f"{head} · {brand}" if brand else head
+    if len(branded) <= limit:
+        return branded
+    if len(head) <= limit:
+        return head
+    first = re.split(r"(?<=[.!?])\s+", head)[0].rstrip(".!? ")
+    if 25 <= len(first) <= limit:
+        return first
+    kept = ""
+    for clause in first.replace(", and ", ", ").split(", "):
+        nxt = f"{kept}, {clause}" if kept else clause
+        if len(nxt) > limit:
+            break
+        kept = nxt
+    if len(kept) >= 25:
+        return kept.rstrip(" ,")
+    return _cut_words(first, limit)
+
+
+def fit_desc(desc: str, limit: int = DESC_MAX) -> str:
+    """A meta description a search result prints whole, at most `limit` characters.
+
+    Whole sentences first, so the cut lands on a full stop wherever the opening sentences fit.
+    A first sentence that is itself too long is cut at a whole word and marked with an
+    ellipsis, which says honestly that the line goes on.
+    """
+    desc = " ".join(str(desc or "").split())
+    if len(desc) <= limit:
+        return desc
+    kept = ""
+    for sentence in re.split(r"(?<=[.!?])\s+", desc):
+        nxt = f"{kept} {sentence}" if kept else sentence
+        if len(nxt) > limit:
+            break
+        kept = nxt
+    if len(kept) >= 50:
+        return kept
+    return _cut_words(desc, limit - 1).rstrip(" .") + "\u2026"
+
+
 def short_date(iso: str) -> str:
     """"AUG 19", for a deadline set at display size. The long form stays in the prose."""
     d = _dt.date.fromisoformat(iso)
@@ -653,6 +769,8 @@ def _body_class(home_page: bool, extra: str) -> str:
 def _verification() -> str:
     """The ownership tags, and nothing when there is nothing to say."""
     out = ""
+    if PINTEREST_DOMAIN_VERIFY:
+        out += f'\n<meta name="p:domain_verify" content="{PINTEREST_DOMAIN_VERIFY}">'
     if GOOGLE_SITE_VERIFICATION:
         out += f'\n<meta name="google-site-verification" content="{GOOGLE_SITE_VERIFICATION}">'
     if BING_SITE_VERIFICATION:
@@ -730,8 +848,11 @@ def page(*, title: str, desc: str, body: str, depth: int, active: str,
          home_page: bool = False, body_class: str = "", og_image: str = "og.png",
          og_alt: str | None = None, revised: bool = True,
          og_type: str = "website", extra_css: str = "",
-         noindex: bool = False) -> str:
+         noindex: bool = False, extra_head: str = "") -> str:
     p = rel(depth)
+    # EVERY DESCRIPTION IS HELD TO WHAT A RESULT PRINTS, here and not at forty call sites, so a
+    # page family added tomorrow cannot ship a description Google cuts mid word.
+    desc = fit_desc(desc)
     # `""` USED TO MEAN TWO THINGS AND ONE OF THEM WAS A LIE. It is Home's own href, and it
     # was also what a page with no nav entry passed to mean "none of these". So every item
     # page and every topic page shipped `aria-current="page"` on Home, telling a screen
@@ -803,7 +924,7 @@ def page(*, title: str, desc: str, body: str, depth: int, active: str,
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="{og_type}">
-<meta property="og:url" content="{SITE_URL}/{_canonical(canonical)}">
+<meta property="og:url" content="{SITE_URL}/{_canonical(canonical)}">{extra_head}
 {og.head_html(p, SITE_URL, SITE_NAME, title, desc, og_image, og_alt)}
 {favicon.head_html(p)}
 <link rel="stylesheet" href="{p}site.css?v={_css_version()}">{_extra_sheet(extra_css, p)}
@@ -1039,6 +1160,33 @@ def _scored_from() -> str:
         return ""
     scored = [x.name for x in base.iterdir() if x.is_dir() and (x / "score.json").exists()]
     return min(scored) if scored else ""
+
+
+def published_at(run: dict) -> str:
+    """When an article was published, as a full ISO 8601 datetime with its UTC offset.
+
+    Google reads `datePublished` and the news sitemap's publication date as a moment, and a bare
+    day is a moment with no time and no zone. The run's own studio clock records when the
+    edition was packaged (`package_done`), which is the deterministic moment the story was
+    finished. It is used when it falls on the run's own day in Austin. Otherwise, and for the
+    older runs that kept no clock, the stamp is noon in Austin on that day, the same rule the
+    video schema uses, so a stamp never moves a story to another day.
+    """
+    from zoneinfo import ZoneInfo
+    central = ZoneInfo("America/Chicago")
+    day = _dt.date.fromisoformat(str(run["date"])[:10])
+    clock_file = REPO_ROOT / "runs" / "carousel" / run["date"] / "studio_clock.json"
+    try:
+        stamp = json.loads(clock_file.read_text(encoding="utf-8"))["checkpoints"]["package_done"]
+        moment = _dt.datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+        if moment.tzinfo is None:
+            moment = moment.replace(tzinfo=_dt.timezone.utc)
+        local = moment.astimezone(central).replace(microsecond=0)
+        if local.date() == day:
+            return local.isoformat()
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return _dt.datetime(day.year, day.month, day.day, 12, tzinfo=central).isoformat()
 
 
 def load_runs() -> list:
