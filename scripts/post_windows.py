@@ -43,6 +43,13 @@ Sources and confidence (checked December 2nd, 2026):
     and distribution builds over weeks, so timing matters least here.
     Telegram, low. Channels show posts in time order and readers see them when notified. No US
     study exists. Morning for news (Postmypost 2025), then lunch and the early evening.
+  * TELEGRAM FIRST (owner, December 6th, 2026: "Push it hard", Telegram gets breaking alerts
+    first). Telegram's first daily slot, 6 AM, comes before every other platform's earliest slot
+    (Instagram 6:15 AM), and each velocity part's Telegram slot comes before that part's earliest
+    slot anywhere (8 AM, 11:45 AM, 5 PM against 8:15 AM, noon and 5:15 PM). A channel lists posts in
+    time order, so Telegram posts only need TELEGRAM_SPACING_MINUTES apart. New record items and
+    moved bills (`alert-` edition IDs) go at release inside ALERT_DAY, and an overnight alert waits
+    for ALERT_DAWN, ahead of the day's first Telegram slot, so nobody is woken at midnight.
   * Discord was dropped by the owner on December 2nd, 2026. Its row stays for the unconnected case.
 """
 from datetime import date, datetime, time, timedelta, timezone
@@ -52,6 +59,8 @@ PROFILE = 'default'
 LEAD_MINUTES = 20
 SPACING_MINUTES = 25
 LOOKAHEAD_DAYS = 4
+TELEGRAM_SPACING_MINUTES = 3
+PLATFORM_SPACING_MINUTES = {'telegram': TELEGRAM_SPACING_MINUTES}
 
 # Slots are local Central times (hour, minute). 'weekend' falls back to 'daily'.
 # Every platform has four slots a day: the film, the deck and up to two agency-find stories.
@@ -69,7 +78,7 @@ WINDOWS = {
     'bluesky': {'daily': [(19, 30), (9, 0), (17, 30), (12, 0)],
                 'weekend': [(17, 0), (19, 30), (10, 0), (13, 0)], 'confidence': 'moderate'},
     'pinterest': {'daily': [(11, 0), (14, 0), (10, 0), (12, 30)], 'confidence': 'moderate'},
-    'telegram': {'daily': [(7, 30), (12, 15), (18, 30), (21, 0)], 'confidence': 'low'},
+    'telegram': {'daily': [(6, 0), (12, 15), (18, 30), (21, 0)], 'confidence': 'low'},
     'discord': {'daily': [(8, 0), (12, 0), (17, 0), (19, 0)], 'confidence': 'low'},
 }
 # Instagram and Facebook Stories keep their own slots, clear of the feed slots.
@@ -160,7 +169,7 @@ def plan(platform, placement, now, pending=(), lookahead=LOOKAHEAD_DAYS):
     """Return the UTC datetime of the next free hot slot for this destination."""
     now = now.astimezone(timezone.utc)
     earliest = now + timedelta(minutes=LEAD_MINUTES)
-    spacing = timedelta(minutes=SPACING_MINUTES)
+    spacing = timedelta(minutes=PLATFORM_SPACING_MINUTES.get(platform, SPACING_MINUTES))
     first_day = to_local(now).date()
     candidates = []
     for offset in range(lookahead + 1):
@@ -272,7 +281,7 @@ VELOCITY_WINDOWS = {
     'bluesky': {'daily': [(8, 15), (13, 0), (20, 30)],
                 'weekend': [(11, 0), (14, 0), (18, 15)], 'confidence': 'moderate'},
     'pinterest': {'daily': [(10, 30), (13, 30), (20, 0)], 'confidence': 'moderate'},
-    'telegram': {'daily': [(8, 45), (13, 15), (19, 45)], 'confidence': 'low'},
+    'telegram': {'daily': [(8, 0), (11, 45), (17, 0)], 'confidence': 'low'},
     'discord': {'daily': [(8, 45), (13, 15), (19, 45)], 'confidence': 'low'},
 }
 # X is checked against the real cap, never a lower self-made budget (owner, December 5th, 2026:
@@ -328,7 +337,7 @@ def velocity_candidates(platform, edition_id, now, lookahead=LOOKAHEAD_DAYS):
 
 def plan_velocity(platform, edition_id, now, pending=()):
     """UTC slot for one velocity post on one platform; never None (the last candidate if all are taken)."""
-    spacing = timedelta(minutes=SPACING_MINUTES)
+    spacing = timedelta(minutes=PLATFORM_SPACING_MINUTES.get(platform, SPACING_MINUTES))
     candidates = velocity_candidates(platform, edition_id, now)
     for slot in candidates:
         if all(abs(slot - taken) >= spacing for taken in pending):
@@ -368,6 +377,42 @@ def plan_velocity_x(edition_id, now, known=(), limit=X_ROLLING_CAP):
                 return slot, 'next X slot inside the real cap of ' + str(limit) + ' in any rolling 24 hours'
     return None, ('no X slot in the next ' + str(LOOKAHEAD_DAYS) + ' days keeps every rolling 24 hours at '
                   + str(limit) + ' X posts or fewer')
+
+ALERT_PREFIX = 'alert-'
+ALERT_DAY = ((6, 0), (22, 0))   # Central hours an alert goes at release
+ALERT_DAWN = (5, 30)            # an overnight alert waits for this, ahead of the 6 AM Telegram slot
+
+
+def is_alert(edition_id):
+    return isinstance(edition_id, str) and edition_id.startswith(ALERT_PREFIX)
+
+
+def alert_key(edition_id):
+    """The record item ID or bill move key of an `alert-` edition ID, or None."""
+    import re
+    m = re.fullmatch(r'alert-([a-z0-9][a-z0-9-]{2,90})', edition_id) if isinstance(edition_id, str) else None
+    return m.group(1) if m else None
+
+
+def plan_alert(now, pending=()):
+    """UTC slot for a Telegram alert: at release inside ALERT_DAY, otherwise at ALERT_DAWN, then the
+    next TELEGRAM_SPACING_MINUTES step clear of every pending Telegram post."""
+    now = now.astimezone(timezone.utc)
+    earliest = now + timedelta(minutes=LEAD_MINUTES)
+    local = to_local(earliest)
+    (oh, om), (ch, cm) = ALERT_DAY
+    if time(oh, om) <= local.time() < time(ch, cm):
+        slot = earliest
+    else:
+        day = local.date() if local.time() < time(*ALERT_DAWN) else local.date() + timedelta(days=1)
+        slot = max(earliest, to_utc(datetime.combine(day, time(*ALERT_DAWN))))
+    spacing = timedelta(minutes=TELEGRAM_SPACING_MINUTES)
+    for _ in range(24 * 60 // TELEGRAM_SPACING_MINUTES):
+        if all(abs(slot - taken) >= spacing for taken in pending):
+            return slot
+        slot += spacing
+    return slot
+
 
 if __name__ == '__main__':
     import json

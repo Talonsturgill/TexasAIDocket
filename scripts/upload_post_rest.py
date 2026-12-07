@@ -354,6 +354,252 @@ def brand_page(link, name):
     return link
 
 
+# PINTEREST MADE FOR SEARCH (owner, December 6th, 2026: "why don't you make our Pinterest actually
+# nice?"). Pinterest read 0 impressions in 30 days on 19 pins: silent 9:16 deck videos and 4:5 slides on
+# one board with an empty description, 13 of them linking the home page. The standard the owner set
+# that day, held here so no prompt or stale run can post under it:
+#   * every pin links its OWN story page on the site, never the home page, an index page or /videos/
+#     (Pinterest's help counts the URL toward relevance, and a fresh URL keeps its distribution);
+#   * a pin image is the tall 2:3 pin scripts/pinterest_pin.py builds over the story's own art,
+#     1000x1500 with a measured title, never a reused square or slide; a pin video is the silent cut;
+#   * the title and description are written for Pinterest search: lengths, Texas and topic keywords,
+#     no banned characters (pinterest_copy_problems below);
+#   * each pin goes to the topic board in config/pinterest_boards.json whose keywords best match it,
+#     and the brand board when none does. No board outside that file is ever used.
+REPO_ROOT = Path(__file__).resolve().parents[1]
+PINTEREST_BOARDS_FILE = REPO_ROOT / 'config' / 'pinterest_boards.json'
+PIN_SIZE = (1000, 1500)
+PIN_MIN_CONTRAST = 4.5
+PIN_MIN_TITLE_PX = 64
+PIN_BUILDER = 'scripts/pinterest_pin.py'
+PIN_TITLE_LENGTH = (40, 100)
+PIN_DESCRIPTION_LENGTH = (150, 800)
+PIN_LEAD = 40  # Pinterest often shows only the first 40 characters of a title
+PIN_DESCRIPTION_KEYWORDS = 3
+PIN_HYPE = re.compile(r'\b(?:breaking|just in|you won.?t believe|click|must see|link in bio)\b', re.I)
+PIN_EMOJI = re.compile('[\U0001F000-\U0001FAFF☀-➿⬀-⯿️‍⃣]')
+NOT_A_STORY_PAGE = re.compile(r'videos(?:/.*)?')
+PINTEREST_BOARDS = None  # read from PINTEREST_BOARDS_FILE on first use; a bad file blocks Pinterest only
+
+
+def load_pinterest_boards(path=None):
+    """The brand board and the topic boards, validated. A malformed file refuses every pin."""
+    path = Path(path or PINTEREST_BOARDS_FILE)
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        raise ValueError('config/pinterest_boards.json is missing or not JSON') from None
+    require(isinstance(data, dict) and data.get('profile') == NEW_PLATFORM_USER,
+            'config/pinterest_boards.json is not for the Texas profile')
+    brand = data.get('brand_board')
+    topics = data.get('topic_boards')
+    require(isinstance(brand, dict) and isinstance(topics, list) and topics, 'config/pinterest_boards.json needs a brand board and topic boards')
+    seen = set()
+    for board in [brand, *topics]:
+        require(isinstance(board, dict) and isinstance(board.get('id'), str) and BOARD_ID.fullmatch(board['id'])
+                and isinstance(board.get('name'), str) and board['name'].strip(), 'every Pinterest board needs an id and a name')
+        require(board['id'] not in seen, 'duplicate Pinterest board id in config/pinterest_boards.json')
+        seen.add(board['id'])
+    for board in topics:
+        require('texasai' not in board_key(board['name']), 'a topic board name must not read like the brand board')
+        words = board.get('routing_keywords')
+        require(isinstance(words, list) and words and all(isinstance(w, str) and w.strip() for w in words),
+                board['name'] + ' needs routing keywords')
+    return data
+
+
+def boards_config():
+    global PINTEREST_BOARDS
+    if PINTEREST_BOARDS is None:
+        PINTEREST_BOARDS = load_pinterest_boards()
+    return PINTEREST_BOARDS
+
+
+def keyword_hits(text, keywords):
+    """The keywords found in `text` as whole words or phrases, case ignored, a plural counted."""
+    found = set()
+    low = (text or '').lower()
+    for word in keywords:
+        word = word.strip().lower()
+        if word and re.search(r'(?<![a-z0-9])' + re.escape(word) + r'(?:s|es)?(?![a-z0-9])', low):
+            found.add(word)
+    return found
+
+
+def pinterest_route(title, description, boards=None):
+    """(board id, board name, matched keywords): the topic board with the most keyword matches in the
+    pin's title and description, ties to the earlier board, the brand board when none matches."""
+    boards = boards or boards_config()
+    text = (title or '') + '\n' + (description or '')
+    best, hits = None, set()
+    for board in boards['topic_boards']:
+        found = keyword_hits(text, board['routing_keywords'])
+        if len(found) > len(hits):
+            best, hits = board, found
+    best = best or boards['brand_board']
+    return best['id'], best['name'], sorted(hits)
+
+
+def pinterest_board_ids(boards=None):
+    boards = boards or boards_config()
+    return {boards['brand_board']['id'], *(b['id'] for b in boards['topic_boards'])}
+
+
+_PLACES = []
+
+
+def texas_places():
+    """Texas place names a searcher types: every county ("Lubbock County") and every metro's cities."""
+    if not _PLACES:
+        names = {'texas', 'west texas', 'east texas', 'south texas', 'north texas', 'central texas',
+                 'permian basin', 'rio grande valley', 'hill country', 'gulf coast', 'panhandle', 'dfw'}
+        try:
+            places = json.loads((REPO_ROOT / 'assets' / 'geo' / 'tx-places.json').read_text(encoding='utf-8'))['places']
+        except (OSError, ValueError, KeyError, TypeError):
+            places = []
+        for place in places:
+            if not isinstance(place, dict):
+                continue
+            if place.get('full_name'):
+                names.add(str(place['full_name']).lower())
+            metro = place.get('metro') or {}
+            for key in ('cbsa_name', 'csa_name'):
+                name = metro.get(key) if isinstance(metro, dict) else None
+                if isinstance(name, str):
+                    for city in re.split(r'[-,]', name.replace(', TX', '')):
+                        if city.strip() and city.strip() not in {'TX', 'OK', 'LA', 'NM', 'AR'}:
+                            names.add(city.strip().lower())
+        _PLACES.extend(sorted(names))
+    return _PLACES
+
+
+def pinterest_topics(boards=None):
+    boards = boards or boards_config()
+    words = {'ai', 'artificial intelligence', 'machine learning', 'chatgpt', 'gemini', 'openai'}
+    for board in boards['topic_boards']:
+        words.update(w.strip().lower() for w in board['routing_keywords'])
+    return words
+
+
+def pinterest_copy_problems(title, description, boards=None):
+    """The Pinterest search copy check, on top of the copy rules every platform shares."""
+    problems = []
+    title = title if isinstance(title, str) else ''
+    description = description if isinstance(description, str) else ''
+    lo, hi = PIN_TITLE_LENGTH
+    if not lo <= len(title.strip()) <= hi:
+        problems.append('Pinterest title is ' + str(len(title.strip())) + ' characters (write ' + str(lo) + ' to ' + str(hi) + ')')
+    lo, hi = PIN_DESCRIPTION_LENGTH
+    if not lo <= len(description.strip()) <= hi:
+        problems.append('Pinterest description is ' + str(len(description.strip())) + ' characters (write ' + str(lo) + ' to ' + str(hi) + ')')
+    places, topics = texas_places(), pinterest_topics(boards)
+    title_places, title_topics = keyword_hits(title, places), keyword_hits(title, topics)
+    if not title_places:
+        problems.append('Pinterest title names no Texas place (Texas, a city or a county) a searcher would type')
+    if not title_topics:
+        problems.append('Pinterest title names no topic a searcher would type (data centers, ERCOT, robotaxis, AI ...)')
+    if not keyword_hits(title[:PIN_LEAD], set(places) | set(topics)):
+        problems.append('Pinterest title holds no search keyword in its first ' + str(PIN_LEAD) + ' characters')
+    if 'texas' not in keyword_hits(description, ['texas']):
+        problems.append('Pinterest description never says Texas')
+    found = keyword_hits(description, places) | keyword_hits(description, topics)
+    if len(found) < PIN_DESCRIPTION_KEYWORDS:
+        problems.append('Pinterest description carries ' + str(len(found)) + ' search keywords (at least '
+                        + str(PIN_DESCRIPTION_KEYWORDS) + ', places and topics)')
+    for label, text in (('title', title), ('description', description)):
+        if '#' in text:
+            problems.append('Pinterest ' + label + ' carries a hashtag (Pinterest search reads words)')
+        if PIN_EMOJI.search(text):
+            problems.append('Pinterest ' + label + ' carries an emoji')
+        if '|' in text:
+            problems.append('Pinterest ' + label + ' carries a pipe')
+        if PIN_HYPE.search(text):
+            problems.append('Pinterest ' + label + ' reads as hype (' + PIN_HYPE.search(text).group(0) + ')')
+    if re.search(r'[?!]', title):
+        problems.append('Pinterest title is an explainer, never a question or an exclamation')
+    letters = re.sub(r'[^A-Za-z]', '', title)
+    if letters and letters.isupper():
+        problems.append('Pinterest title is all capitals')
+    return problems
+
+
+def pinterest_story_link(link, docs=None):
+    """The pin's link: one built story page on the site, never the home page, an index or /videos/."""
+    page = brand_page(link, 'Pinterest')
+    rest = page[len(BRAND_SITE):]
+    require(rest and not NOT_A_STORY_PAGE.fullmatch(rest) and len([p for p in rest.split('/') if p]) >= 2,
+            'a pin links its own story page on https://texasaidocket.com/ (an article, record item, bill or '
+            'hub page), never the home page, an index page or /videos/: ' + page)
+    require(page_built(page, docs), 'the pin link is not a page the site builds: ' + page)
+    return page
+
+
+def image_size(path):
+    """(width, height) read from a PNG or JPEG header, or None."""
+    with open(path, 'rb') as stream:
+        head = stream.read(32)
+        if head[:8] == b'\x89PNG\r\n\x1a\n' and head[12:16] == b'IHDR':
+            return int.from_bytes(head[16:20], 'big'), int.from_bytes(head[20:24], 'big')
+        if head[:2] != b'\xff\xd8':
+            return None
+        stream.seek(2)
+        while True:
+            marker = stream.read(2)
+            if len(marker) < 2 or marker[0] != 0xFF:
+                return None
+            while marker[1] == 0xFF:
+                marker = marker[:1] + stream.read(1)
+            kind = marker[1]
+            if kind in (0xD8, 0x01) or 0xD0 <= kind <= 0xD7:
+                continue
+            length = int.from_bytes(stream.read(2), 'big')
+            if 0xC0 <= kind <= 0xCF and kind not in (0xC4, 0xC8, 0xCC):
+                body = stream.read(5)
+                return int.from_bytes(body[3:5], 'big'), int.from_bytes(body[1:3], 'big')
+            if length < 2:
+                return None
+            stream.seek(length - 2, 1)
+
+
+def pinterest_pin_cleared(path):
+    """A Pinterest image is the builder's 2:3 pin, its record matching these bytes and its measures."""
+    path = Path(path)
+    size = image_size(path)
+    require(size == PIN_SIZE, 'a Pinterest image is the 1000x1500 (2:3) pin from ' + PIN_BUILDER +
+            ', never a square, a slide or other art (this one is ' + ('x'.join(map(str, size)) if size else 'unreadable') + ')')
+    side = path.with_name(path.name + '.pin.json')
+    require(side.is_file(), 'a Pinterest image must be built by ' + PIN_BUILDER + ' (its ' + side.name + ' is missing)')
+    try:
+        record = json.loads(side.read_text())
+    except (OSError, ValueError):
+        record = None
+    require(isinstance(record, dict) and record.get('builder') == PIN_BUILDER and record.get('kind') == 'pin',
+            side.name + ' is not a pin record from ' + PIN_BUILDER)
+    require(record.get('image_sha256') == file_hash(path), side.name + ' does not match this image')
+    require((record.get('width'), record.get('height')) == PIN_SIZE, side.name + ' does not record a 1000x1500 pin')
+    contrast = record.get('title_contrast')
+    require(isinstance(contrast, (int, float)) and contrast >= PIN_MIN_CONTRAST,
+            'the pin title contrast is under ' + str(PIN_MIN_CONTRAST) + ' to 1')
+    px = record.get('title_px')
+    require(isinstance(px, int) and px >= PIN_MIN_TITLE_PX, 'the pin title is set under ' + str(PIN_MIN_TITLE_PX) + ' px')
+
+
+# TELEGRAM FIRST (owner, December 6th, 2026: "Push it hard", and Telegram gets breaking alerts first).
+# The channel is the one place a Texas AI decision reaches readers the minute it lands, so the join
+# line rides in YouTube descriptions, the one feed whose body may carry a link. It carries no follow
+# or daily wording, so the follow-line rule never strips it.
+TELEGRAM_CHANNEL = 'https://t.me/texas_ai_docket'
+TELEGRAM_JOIN = 'New records as they land, on Telegram ' + TELEGRAM_CHANNEL
+YOUTUBE_DESCRIPTION_LIMIT = 5000
+
+
+def with_telegram_join(description):
+    if not isinstance(description, str) or not description.strip() or TELEGRAM_CHANNEL in description:
+        return description
+    out = description.rstrip() + '\n\n' + TELEGRAM_JOIN
+    return out if len(out) <= YOUTUBE_DESCRIPTION_LIMIT else description
+
+
 # SITE CLICK-THROUGH (owner, December 6th, 2026). The owner said yes to sending social readers back
 # to the full story on texasaidocket.com, so every Texas feed post names one page on the site.
 # The post body stays link free, as it always has. The link travels where each platform lets a
@@ -579,6 +825,8 @@ def new_platform_contract(platform, placement, kind, media, title, options, raw_
     for key, limit in NEW_TEXT_OPTIONS.items():
         if key in options:
             problems += public_copy_problems(name + ' ' + key, raw_options.get(key), limit)
+    if platform == 'pinterest':
+        problems += pinterest_copy_problems(title, raw_options.get('pinterest_description'))
     require(not problems, '; '.join(problems))
     if kind == 'photos':
         low, high = limits['photos']
@@ -593,6 +841,9 @@ def new_platform_contract(platform, placement, kind, media, title, options, raw_
         if platform == 'discord':
             require(total <= DISCORD_MAX_TOTAL_BYTES, 'Discord attachments over 25 MB in all')
         require('pinterest_cover_image_key_frame_time' not in options, 'a Pinterest cover frame is for video')
+        if platform == 'pinterest':
+            require(len(media) == 1, 'a pin is one 2:3 image, never a carousel of slides')
+            pinterest_pin_cleared(media[0]['path'])
     else:
         path = Path(media[0]['path'])
         require(path.suffix.lower() in NEW_VIDEO_SUFFIXES, name + ' video must be MP4 or MOV')
@@ -620,8 +871,9 @@ def new_platform_contract(platform, placement, kind, media, title, options, raw_
         description = options.get('pinterest_description')
         require(isinstance(description, str) and description.strip(), 'Pinterest needs pinterest_description')
         board = options.get('pinterest_board_id')
-        require(isinstance(board, str) and BOARD_ID.fullmatch(board), 'Pinterest needs the brand board ID')
-        options['pinterest_link'] = brand_page(options.get('pinterest_link', BRAND_SITE), 'Pinterest')
+        require(isinstance(board, str) and BOARD_ID.fullmatch(board) and board in pinterest_board_ids(),
+                'Pinterest needs a board from config/pinterest_boards.json')
+        options['pinterest_link'] = pinterest_story_link(options.get('pinterest_link', BRAND_SITE))
         frame = options.get('pinterest_cover_image_key_frame_time')
         require(frame is None or (type(frame) is int and frame >= 0), 'pinterest_cover_image_key_frame_time must be whole seconds')
     if platform == 'telegram':
@@ -662,13 +914,18 @@ def board_key(name):
     return re.sub(r'[^a-z0-9]', '', name.lower()) if isinstance(name, str) else ''
 
 
-def brand_board(user, send):
-    """Return (board_id, board_name, None) for the board named like the brand, or (None, None, reason)."""
+def live_boards(user, send):
+    """The profile's Pinterest boards as the provider lists them now."""
     code, response = read('pinterest-boards', {'profile': user}, send)
     require(200 <= code < 300 and isinstance(response, dict) and isinstance(response.get('boards'), list),
             'Upload-Post Pinterest boards read failed; HTTP ' + str(code))
-    boards = [b for b in response['boards'] if isinstance(b, dict) and isinstance(b.get('id'), (str, int))
-              and BOARD_ID.fullmatch(str(b['id'])) and isinstance(b.get('name'), str)]
+    return [b for b in response['boards'] if isinstance(b, dict) and isinstance(b.get('id'), (str, int))
+            and BOARD_ID.fullmatch(str(b['id'])) and isinstance(b.get('name'), str)]
+
+
+def brand_board(user, send, boards=None):
+    """Return (board_id, board_name, None) for the board named like the brand, or (None, None, reason)."""
+    boards = live_boards(user, send) if boards is None else boards
     for test in (lambda key: key == 'texasaidocket', lambda key: 'texasai' in key):
         found = [b for b in boards if test(board_key(b['name']))]
         if len(found) == 1:
@@ -679,7 +936,7 @@ def brand_board(user, send):
 
 
 def gate_new_platform(manifest, send):
-    """Skip a new platform that is not connected, and bind Pinterest to the brand board.
+    """Skip a new platform that is not connected, and bind Pinterest to its topic board.
 
     Returns (manifest, skip_reason). A read failure raises, which blocks this platform only."""
     platform = manifest.get('platform')
@@ -693,12 +950,25 @@ def gate_new_platform(manifest, send):
     if not connected_platforms(user, send)[platform]:
         return manifest, 'not connected'
     if platform == 'pinterest':
-        board, _, reason = brand_board(user, send)
-        if board is None:
+        boards = live_boards(user, send)
+        brand, _, reason = brand_board(user, send, boards)
+        if brand is None:
             return manifest, reason
+        config = boards_config()
+        if brand != config['brand_board']['id']:
+            return manifest, ('no board: the brand board on Pinterest (' + brand + ') is not the one in '
+                              'config/pinterest_boards.json (' + config['brand_board']['id'] + ')')
         options = dict(manifest.get('options', {}))
-        require(options.get('pinterest_board_id', board) == board, 'pinterest_board_id is not the brand board')
-        options['pinterest_board_id'] = board
+        # The best topic board for this pin (owner, December 6th, 2026), the brand board when no topic
+        # matches or the topic board is gone from the account. Only boards in the config file.
+        chosen = options.get('pinterest_board_id')
+        if chosen is None:
+            chosen, _, _ = pinterest_route(manifest.get('title'), options.get('pinterest_description'))
+        require(isinstance(chosen, str) and chosen in pinterest_board_ids(),
+                'pinterest_board_id is not a board in config/pinterest_boards.json')
+        if chosen not in {str(b['id']) for b in boards}:
+            chosen = brand
+        options['pinterest_board_id'] = chosen
         manifest = {**manifest, 'options': options}
     return manifest, None
 
@@ -864,6 +1134,18 @@ def build(manifest):
             require(kind == 'photos' and len(manifest['media']) == 1, 'a velocity post is one piece of art on ' + platform)
         elif platform == 'pinterest':
             require(kind in {'photos', 'video'} and len(manifest['media']) == 1, 'a velocity pin is one image or the silent cut')
+    # Telegram alerts (owner, December 6th, 2026: "Push it hard", Telegram gets breaking alerts first).
+    # A new record item or a moved bill gets one short Telegram post from the nightly run, its edition
+    # ID `alert-<item or bill move>` (scripts/telegram_alerts.py). Telegram only, one image, and the
+    # page that covers it, so the durable claim on that ID is what stops it ever alerting twice.
+    if post_windows.is_alert(manifest['edition_id']):
+        require(repo == 'Talonsturgill/TexasAIDocket', 'Telegram alerts come from the Texas AI Docket run only')
+        require(post_windows.alert_key(manifest['edition_id']) is not None,
+                'alert edition ID must be alert-<record item ID or bill move key>')
+        require(platform == 'telegram', 'an alert goes to Telegram only')
+        require(placement == 'feed' and manifest['segment_index'] == 0, 'an alert is one feed post, segment 0')
+        require(kind == 'photos' and len(manifest['media']) == 1, 'an alert carries exactly one image')
+        require(isinstance(manifest.get('site_page'), str), 'an alert names the page that covers it as site_page')
     require(kind != 'text' or x_extra, 'a text post is an X extra only (X feed, segment 1 or more)')
     if x_extra:
         require(user == post_windows.PROFILE, 'X extras are for the Texas profile only')
@@ -924,6 +1206,8 @@ def build(manifest):
             options.setdefault('pinterest_link', page)
         elif platform == 'telegram':
             options.setdefault('telegram_link', page)
+    if user == 'default' and platform == 'youtube' and placement == 'feed':
+        options['youtube_description'] = with_telegram_join(options.get('youtube_description'))
     # Upload-Post shows `description` as the Instagram caption whenever it is sent, and `title` only
     # when it is not. The December 3rd Reel sent its headline as `title` and its caption as
     # `description`, so an ask added to the title never showed. It goes where the caption is.
@@ -1184,9 +1468,13 @@ def scheduled_slot(manifest, identity, receipt_dir, reader, now):
                 return moment, 'follows Story segment 0'
     velocity = post_windows.is_velocity(manifest['edition_id'])
 
+    alert = post_windows.is_alert(manifest['edition_id'])
+
     def pick(pending=()):
         if velocity:
             return post_windows.plan_velocity(platform, manifest['edition_id'], now, pending)
+        if alert:
+            return post_windows.plan_alert(now, pending)
         return post_windows.plan(platform, placement, now, pending)
 
     if reader is None:
@@ -1202,7 +1490,7 @@ def scheduled_slot(manifest, identity, receipt_dir, reader, now):
         # Never drop a post because the pending list is unreadable: take the next slot.
         return pick(), 'pending posts unreadable, next slot taken'
     pending = post_windows.pending_times(response, platform)
-    return pick(pending), 'next free velocity slot' if velocity else 'next free slot'
+    return pick(pending), 'next free velocity slot' if velocity else 'next free alert slot' if alert else 'next free slot'
 
 
 def x_series_known(reader, now):
@@ -1433,8 +1721,12 @@ def main():
             report = {platform: (DROPPED_PLATFORMS.get(platform) or ('connected' if ok else 'not connected'))
                       for platform, ok in connected_platforms(user, transport).items()}
             if report['pinterest'] == 'connected':
-                board, name, reason = brand_board(user, transport)
+                boards = live_boards(user, transport)
+                board, name, reason = brand_board(user, transport, boards)
                 report['pinterest_board'] = {'id': board, 'name': name} if board else reason
+                live = {str(b['id']) for b in boards}
+                report['pinterest_topic_boards'] = {b['name']: 'live' if b['id'] in live else 'missing'
+                                                    for b in boards_config()['topic_boards']}
             print(canonical({'profile': user, 'platforms': report}))
             return 0
         if args.command == 'read':

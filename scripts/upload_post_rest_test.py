@@ -32,6 +32,34 @@ Path(str(MEDIA) + '.music.json').write_text(json.dumps({'video_sha256': SHA, 'so
 SECOND_SHA = rest.file_hash(SECOND)
 
 
+# Pinterest made for search (owner, December 6th, 2026). Tests pin the builder's real 2:3 pin, to a
+# board config of their own, linking story pages that exist in a docs tree of their own.
+import pinterest_pin
+PIN_DIR = Path(FIXTURES.name) / 'pin'
+PIN_ART = Path(FIXTURES.name) / 'plate.png'
+pinterest_pin.Image.new('RGB', (2160, 2700), (90, 70, 110)).save(PIN_ART)
+PIN = pinterest_pin.build_pin(PIN_ART, 'How ERCOT uses AI to forecast Texas power demand', 'The grid desk', PIN_DIR / 'pin.png')
+TEST_BOARDS = {'profile': 'default',
+               'brand_board': {'id': '555', 'name': 'Texas AI Docket'},
+               'topic_boards': [{'id': '556', 'name': 'Texas Power Grid and ERCOT',
+                                 'routing_keywords': ['ercot', 'grid', 'power grid', 'megawatt']},
+                                {'id': '557', 'name': 'Texas Data Centers',
+                                 'routing_keywords': ['data center', 'abilene', 'zoning', 'megawatt']}]}
+rest.PINTEREST_BOARDS = TEST_BOARDS
+DOCS = Path(FIXTURES.name) / 'docs'
+STORY_PAGES = ('decisions/2026-12-01-ercot-ai-forecast/', 'decisions/2026-12-01-rrc/',
+               'item/tx-2026-0412/', 'bills/sb-481/')
+for _page in STORY_PAGES + ('videos/', 'videos/clip/', 'record/'):
+    (DOCS / _page).mkdir(parents=True, exist_ok=True)
+    (DOCS / _page / 'index.html').write_text('<html></html>')
+rest.DOCS = DOCS
+PIN_TITLE = 'How ERCOT uses AI to forecast Texas power grid demand'
+PIN_DESCRIPTION = ('ERCOT, the Texas power grid operator, uses AI models to forecast electric demand as new data '
+                   'centers come online in Abilene and across West Texas. What the forecast changes for grid '
+                   'reliability and electric bills.')
+PIN_PAGE = 'https://texasaidocket.com/decisions/2026-12-01-ercot-ai-forecast/'
+
+
 def manifest(platform='facebook', kind='video', placement='feed', repo='TexasAIDispatch'):
     return {'repository': 'Talonsturgill/' + repo, 'edition_id': '2026-11-10',
             'user': 'default', 'platform': platform,
@@ -448,7 +476,10 @@ class RestTests(unittest.TestCase):
                         self.assertEqual(fields['description'], 'Read the public record.')
                     self.assertTrue(any(arg.startswith(rest.ENDPOINTS[kind][1] + '=@') for arg in args))
                     for key in overrides:
-                        self.assertEqual(fields[key], 'What happens next?')
+                        # The one link a Texas YouTube description gains is the Telegram join line
+                        # (owner, December 6th, 2026), added after every URL is stripped.
+                        self.assertEqual(fields[key], 'What happens next?' + (
+                            '\n\n' + rest.TELEGRAM_JOIN if key == 'youtube_description' else ''))
                     if placement == 'story':
                         self.assertNotIn('first_comment', fields)
                     else:
@@ -896,19 +927,20 @@ class NewPlatformTests(unittest.TestCase):
                 yield repo, user, routine
 
     def options(self, platform):
-        return {'pinterest': {'pinterest_description': 'Texas grid regulators added an AI review step. Read the record on the site.',
-                              'pinterest_board_id': '555'},
+        return {'pinterest': {'pinterest_description': PIN_DESCRIPTION, 'pinterest_board_id': '555',
+                              'pinterest_link': PIN_PAGE},
                 'bluesky': {'bluesky_alt_text': 'Cover slide of the Texas AI Docket deck'}}.get(platform, {})
 
     def new_manifest(self, repo, user, routine, platform, media=None, title=None, **options):
         kind = 'video' if routine == 'video' else 'photos'
         if media is None:
-            media = self.film if kind == 'video' else self.slides[:1 if platform == 'pinterest' else 4]
+            media = self.film if kind == 'video' else ([{'path': PIN['path'], 'sha256': PIN['sha256']}]
+                                                       if platform == 'pinterest' else self.slides[:4])
         merged = {**self.options(platform), **options}
         return {'repository': repo, 'edition_id': '2026-12-01', 'user': user, 'platform': platform,
                 'placement': 'feed', 'segment_index': 0,
                 'media_type': 'video' if Path(media[0]['path']).suffix in {'.mp4', '.mov', '.avi'} else kind,
-                'media': media, 'title': self.COPY[:60] if title is None and platform == 'pinterest' else (title or self.COPY),
+                'media': media, 'title': PIN_TITLE if title is None and platform == 'pinterest' else (title or self.COPY),
                 'options': merged}
 
     def users(self, **accounts):
@@ -961,17 +993,23 @@ class NewPlatformTests(unittest.TestCase):
                 for title in bad:
                     with self.assertRaises(ValueError, msg=(platform, title)):
                         rest.build(self.new_manifest(repo, user, routine, platform, title=title))
-                # Threads takes its topic through the API and refuses a hashtag in the text.
-                tag = '' if platform == 'threads' else ' #TexasAI'
-                rest.build(self.new_manifest(repo, user, routine, platform, title='Texas AI rules' + tag))
+                # Threads takes its topic through the API and refuses a hashtag in the text, and
+                # Pinterest search reads words, so a pin carries none.
+                tag = '' if platform in {'threads', 'pinterest'} else ' #TexasAI'
+                rest.build(self.new_manifest(repo, user, routine, platform,
+                                             title=(PIN_TITLE if platform == 'pinterest' else 'Texas AI rules') + tag))
+                if platform == 'pinterest':
+                    with self.assertRaises(ValueError):
+                        rest.build(self.new_manifest(repo, user, routine, platform, title=PIN_TITLE + ' #TexasAI'))
 
     def test_length_limits(self):
         for repo, user, routine in self.routes():
             for platform, limit in (('threads', 500), ('bluesky', 300), ('pinterest', 100),
                                     ('telegram', 988), ('discord', 2000)):
-                rest.build(self.new_manifest(repo, user, routine, platform, title='a' * limit))
+                base = PIN_TITLE + ' ' if platform == 'pinterest' else ''
+                rest.build(self.new_manifest(repo, user, routine, platform, title=base + 'a' * (limit - len(base))))
                 with self.assertRaises(ValueError, msg=platform):
-                    rest.build(self.new_manifest(repo, user, routine, platform, title='a' * (limit + 1)))
+                    rest.build(self.new_manifest(repo, user, routine, platform, title=base + 'a' * (limit + 1 - len(base))))
             long = 'b' * 801
             with self.assertRaises(ValueError):
                 rest.build(self.new_manifest(repo, user, routine, 'pinterest', pinterest_description=long))
@@ -989,7 +1027,12 @@ class NewPlatformTests(unittest.TestCase):
         for repo, user, routine in self.routes():
             if routine == 'video':
                 continue
-            for platform, low, high in (('threads', 1, 20), ('bluesky', 1, 4), ('pinterest', 1, 5),
+            # A pin is one 2:3 image (owner, December 6th, 2026), never a carousel of slides.
+            pin = [{'path': PIN['path'], 'sha256': PIN['sha256']}]
+            rest.build(self.new_manifest(repo, user, routine, 'pinterest', media=pin))
+            with self.assertRaises(ValueError):
+                rest.build(self.new_manifest(repo, user, routine, 'pinterest', media=pin * 2))
+            for platform, low, high in (('threads', 1, 20), ('bluesky', 1, 4),
                                         ('telegram', 1, 10), ('discord', 1, 10)):
                 rest.build(self.new_manifest(repo, user, routine, platform, media=self.slides[:high]))
                 rest.build(self.new_manifest(repo, user, routine, platform, media=self.slides[:low]))
@@ -1109,8 +1152,12 @@ class NewPlatformTests(unittest.TestCase):
     def test_pinterest_needs_description_board_and_brand_link(self):
         for repo, user, routine in self.routes():
             _, fields, _, _ = rest.build(self.new_manifest(repo, user, routine, 'pinterest'))
-            self.assertEqual(fields['pinterest_link'], 'https://texasaidocket.com/')
+            self.assertEqual(fields['pinterest_link'], PIN_PAGE)
             self.assertEqual(fields['pinterest_board_id'], '555')
+            # Only boards from config/pinterest_boards.json.
+            rest.build(self.new_manifest(repo, user, routine, 'pinterest', pinterest_board_id='556'))
+            with self.assertRaises(ValueError):
+                rest.build(self.new_manifest(repo, user, routine, 'pinterest', pinterest_board_id='9'))
             m = self.new_manifest(repo, user, routine, 'pinterest')
             del m['options']['pinterest_description']
             with self.assertRaises(ValueError): rest.build(m)
@@ -1239,25 +1286,43 @@ class NewPlatformTests(unittest.TestCase):
                             state_store=MemoryState())
             self.assertEqual(self.posts, [])
 
-    def test_pinterest_board_is_the_brand_board_or_pinterest_is_skipped(self):
+    def test_pinterest_board_is_the_best_topic_board_or_pinterest_is_skipped(self):
         for repo, user, routine in self.routes():
             m = self.new_manifest(repo, user, routine, 'pinterest')
             del m['options']['pinterest_board_id']
-            boards = {'success': True, 'boards': [{'id': '77', 'name': 'Recipes'}, {'id': 1234, 'name': 'Texas AI'}]}
-            result = rest.upload(m, self.dir.name, dry_run=True, send=self.sender(boards=boards), state_store=MemoryState())
-            self.assertEqual(result['fields']['pinterest_board_id'], '1234')
+            live = {'success': True, 'boards': [{'id': '555', 'name': 'Texas AI Docket'}, {'id': 556, 'name': 'Texas Power Grid and ERCOT'},
+                                                {'id': '557', 'name': 'Texas Data Centers'}, {'id': '9', 'name': 'Recipes'}]}
+            # The ERCOT pin names ercot, grid and power grid (3) against data center and abilene (2).
+            result = rest.upload(m, self.dir.name, dry_run=True, send=self.sender(boards=live), state_store=MemoryState())
+            self.assertEqual(result['fields']['pinterest_board_id'], '556')
+            data = dict(m, title='Abilene data center zoning rules and the 1,200 megawatt Texas campus',
+                        options=dict(m['options'], pinterest_description=(
+                            'Abilene data center zoning rules for the Stargate AI campus in West Texas, what the '
+                            'city council set for noise, water and setbacks, and the megawatts the site needs.')))
+            result = rest.upload(data, self.dir.name, dry_run=True, send=self.sender(boards=live), state_store=MemoryState())
+            self.assertEqual(result['fields']['pinterest_board_id'], '557')
+            # A topic board gone from the account falls back to the brand board.
             result = rest.upload(m, self.dir.name, dry_run=True, send=self.sender(), state_store=MemoryState())
+            self.assertEqual(result['fields']['pinterest_board_id'], '555')
+            # No topic keyword at all: the brand board.
+            plain = dict(m, title='Houston AI rules for Texas state agencies explained',
+                         options=dict(m['options'], pinterest_description=(
+                             'What Houston and Texas state agencies must do before they use AI, from the state code '
+                             'of ethics to agency reports, explained in plain English for Texans and Houston readers.')))
+            result = rest.upload(plain, self.dir.name, dry_run=True, send=self.sender(boards=live), state_store=MemoryState())
             self.assertEqual(result['fields']['pinterest_board_id'], '555')
             for boards, reason in (({'success': True, 'boards': [{'id': '77', 'name': 'Recipes'}]}, 'no board'),
                                    ({'success': True, 'boards': []}, 'no board'),
                                    ({'success': True, 'boards': [{'id': '1', 'name': 'Texas AI news'},
-                                                                 {'id': '2', 'name': 'Texas AI policy'}]}, 'more than one')):
+                                                                 {'id': '2', 'name': 'Texas AI policy'}]}, 'more than one'),
+                                   # The brand board on the account must be the one in the config file.
+                                   ({'success': True, 'boards': [{'id': '1234', 'name': 'Texas AI Docket'}]}, 'no board')):
                 result = rest.upload(m, self.dir.name, send=self.sender(boards=boards), state_store=MemoryState())
                 self.assertEqual(result['state'], 'SKIPPED')
                 self.assertTrue(result['skip_reason'].startswith(reason), result['skip_reason'])
             wrong = self.new_manifest(repo, user, routine, 'pinterest', pinterest_board_id='9')
             with self.assertRaises(ValueError):
-                rest.upload(wrong, self.dir.name, dry_run=True, send=self.sender(), state_store=MemoryState())
+                rest.upload(wrong, self.dir.name, dry_run=True, send=self.sender(boards=live), state_store=MemoryState())
             self.assertEqual(self.posts, [])
 
     def test_deck_reel_may_go_to_new_platforms(self):
@@ -1313,7 +1378,7 @@ class ScheduleTests(unittest.TestCase):
         second = self.w.plan('bluesky', 'feed', now, pending=[first])
         self.assertEqual(self.w.describe(second), 'Thu Dec 3, 9:00 AM Central')
         self.assertEqual(self.w.describe(self.w.plan('pinterest', 'feed', now)), 'Thu Dec 3, 11:00 AM Central')
-        self.assertEqual(self.w.describe(self.w.plan('telegram', 'feed', now)), 'Thu Dec 3, 7:30 AM Central')
+        self.assertEqual(self.w.describe(self.w.plan('telegram', 'feed', now)), 'Thu Dec 3, 6:00 AM Central')
 
     def test_next_slot_is_central_time_including_weekends(self):
         # 3:30 AM Central on a winter Wednesday: Instagram's first slot is 6:15 AM CST.
@@ -1623,10 +1688,18 @@ class VelocityTests(unittest.TestCase):
         for platform in ('x', 'bluesky', 'telegram'):
             path, _, media, _ = rest.build(self.post(platform))
             self.assertEqual((path, len(media)), ('/upload_photos', 1))
+        # The velocity pin is the 2:3 pin built over the post's own art, linking its story page.
         pin = self.post('pinterest')
-        pin['options'] = {'pinterest_board_id': '243335254805931709', 'pinterest_description': 'Austin permits meet AI.'}
+        pin['media'] = [{'path': PIN['path'], 'sha256': PIN['sha256']}]
+        pin['title'] = PIN_TITLE
+        pin['site_page'] = 'https://texasaidocket.com/item/tx-2026-0412/'
+        pin['options'] = {'pinterest_board_id': '556', 'pinterest_description': PIN_DESCRIPTION}
         path, fields, _, _ = rest.build(pin)
-        self.assertEqual(fields['pinterest_link'], 'https://texasaidocket.com/')
+        self.assertEqual(fields['pinterest_link'], 'https://texasaidocket.com/item/tx-2026-0412/')
+        # The hero art itself (a 4:5 image, not the builder's pin) never goes to Pinterest.
+        pin['media'] = self.art
+        with self.assertRaises(ValueError):
+            rest.build(pin)
 
     def test_wrong_media_wrong_brand_and_stories_refused(self):
         with self.assertRaises(ValueError): rest.build(self.post('linkedin', kind='photos'))
@@ -1753,6 +1826,242 @@ class CaptionGateTests(unittest.TestCase):
 
     def test_the_gate_self_test_passes(self):
         self.assertEqual(caption_gate.self_test(), 0)
+
+
+class PinterestSearchTests(unittest.TestCase):
+    """Owner, December 6th, 2026: "why don't you make our Pinterest actually nice?" Tall 2:3 art per
+    story with a readable title, search copy, topic boards, a link to the story's own page."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.prober = patch.object(rest, 'video_seconds', return_value=60.0)
+        self.prober.start()
+        self.addCleanup(self.prober.stop)
+
+    def pin(self, **options):
+        merged = {'pinterest_description': PIN_DESCRIPTION, 'pinterest_board_id': '556', 'pinterest_link': PIN_PAGE, **options}
+        return {'repository': 'Talonsturgill/TexasAIDocket', 'edition_id': '2026-12-01', 'user': 'default',
+                'platform': 'pinterest', 'placement': 'feed', 'segment_index': 0, 'media_type': 'photos',
+                'media': [{'path': PIN['path'], 'sha256': PIN['sha256']}], 'title': PIN_TITLE, 'options': merged}
+
+    def image(self, name, size, record=None):
+        path = Path(self.dir.name) / name
+        pinterest_pin.Image.new('RGB', size, (30, 20, 40)).save(path)
+        if record is not None:
+            Path(str(path) + '.pin.json').write_text(json.dumps(record))
+        return [{'path': str(path), 'sha256': rest.file_hash(path)}]
+
+    def test_the_link_is_the_story_page_never_home_videos_or_an_index(self):
+        for page in ('https://texasaidocket.com/item/tx-2026-0412/', 'https://texasaidocket.com/bills/sb-481/', PIN_PAGE):
+            self.assertEqual(rest.build(self.pin(pinterest_link=page))[1]['pinterest_link'], page)
+        for page in ('https://texasaidocket.com/', 'https://texasaidocket.com/videos/', 'https://texasaidocket.com/videos/clip/',
+                     'https://texasaidocket.com/record/', 'https://texasaidocket.com/item/tx-2026-9999/'):
+            with self.assertRaises(ValueError, msg=page):
+                rest.build(self.pin(pinterest_link=page))
+        # With no link and no story page of its own, the home page default is refused too.
+        m = self.pin()
+        del m['options']['pinterest_link']
+        with self.assertRaises(ValueError):
+            rest.build(m)
+        m['site_page'] = 'https://texasaidocket.com/item/tx-2026-0412/'
+        self.assertEqual(rest.build(m)[1]['pinterest_link'], m['site_page'])
+
+    def test_search_copy_check(self):
+        self.assertEqual(rest.pinterest_copy_problems(PIN_TITLE, PIN_DESCRIPTION), [])
+        bad_titles = {'ERCOT AI forecast': 'characters',
+                      'How a new AI model forecasts electric demand for the grid': 'Texas place',
+                      'Why Austin and Houston readers keep reading this every week': 'topic',
+                      'A long careful look at how the people of Lubbock see ERCOT': 'first 40',
+                      'Is ERCOT using AI to forecast Texas power demand now?': 'question',
+                      'HOW ERCOT USES AI TO FORECAST TEXAS POWER DEMAND': 'capitals',
+                      'Breaking news on ERCOT and AI forecasts for Texas power': 'hype',
+                      'How ERCOT uses AI to forecast Texas power demand \U0001F50C': 'emoji',
+                      'How ERCOT uses AI | Texas power demand forecasting': 'pipe'}
+        for title, why in bad_titles.items():
+            problems = ' '.join(rest.pinterest_copy_problems(title, PIN_DESCRIPTION))
+            self.assertIn(why, problems, title)
+        self.assertIn('characters', ' '.join(rest.pinterest_copy_problems(PIN_TITLE, 'Texas ERCOT grid AI.')))
+        no_texas = PIN_DESCRIPTION.replace('Texas', 'state').replace('West ', '')
+        self.assertIn('never says Texas', ' '.join(rest.pinterest_copy_problems(PIN_TITLE, no_texas)))
+        thin = 'Texas readers asked us to explain this one in detail, so here it is in full with every step, ' * 2
+        self.assertIn('search keywords', ' '.join(rest.pinterest_copy_problems(PIN_TITLE, thin)))
+        self.assertIn('hashtag', ' '.join(rest.pinterest_copy_problems(PIN_TITLE, PIN_DESCRIPTION + ' #TexasAI')))
+        # The helper refuses the same at upload, before any claim or POST.
+        with self.assertRaises(ValueError):
+            rest.build(self.pin(pinterest_description=thin))
+        m = self.pin()
+        m['title'] = 'How a new AI model forecasts electric demand for the grid'
+        with self.assertRaises(ValueError):
+            rest.build(m)
+
+    def test_an_image_pin_is_the_builders_two_by_three_pin(self):
+        rest.build(self.pin())
+        record = json.loads(Path(PIN['record']).read_text())
+        for media, why in ((self.image('slide.png', (1080, 1350)), '1000x1500'),
+                           (self.image('square.png', (1080, 1080)), '1000x1500'),
+                           (self.image('bare.png', (1000, 1500)), 'missing'),
+                           (self.image('stale.png', (1000, 1500), record), 'does not match'),
+                           (self.image('slide.jpg', (1080, 1350)), '1000x1500')):
+            m = self.pin()
+            m['media'] = media
+            with self.assertRaisesRegex(ValueError, why):
+                rest.build(m)
+        for field, value, why in (('title_contrast', 3.2, 'contrast'), ('title_px', 40, 'px'),
+                                  ('builder', 'hand', 'not a pin record')):
+            path = Path(self.dir.name) / ('weak-' + field + '.png')
+            path.write_bytes(Path(PIN['path']).read_bytes())
+            Path(str(path) + '.pin.json').write_text(json.dumps(dict(record, **{field: value})))
+            m = self.pin()
+            m['media'] = [{'path': str(path), 'sha256': rest.file_hash(path)}]
+            with self.assertRaisesRegex(ValueError, why):
+                rest.build(m)
+        jpg = pinterest_pin.build_pin(PIN_ART, 'Abilene data center rules explained', '', Path(self.dir.name) / 'pin.jpg')
+        self.assertEqual(rest.image_size(jpg['path']), (1000, 1500))
+        m = self.pin()
+        m['media'] = [{'path': jpg['path'], 'sha256': jpg['sha256']}]
+        rest.build(m)
+
+    def test_a_video_pin_stays_silent(self):
+        film = Path(self.dir.name) / 'pin.mp4'
+        film.write_bytes(b'pin film')
+        m = self.pin()
+        m['media_type'], m['media'] = 'video', [{'path': str(film), 'sha256': rest.file_hash(film)}]
+        with self.assertRaisesRegex(ValueError, 'Pinterest copy'):
+            rest.build(m)
+        Path(str(film) + '.music.json').write_text(json.dumps({'video_sha256': rest.file_hash(film), 'source': 'lyria'}))
+        with self.assertRaisesRegex(ValueError, 'no music'):
+            rest.build(m)
+        Path(str(film) + '.music.json').write_text(json.dumps({'video_sha256': rest.file_hash(film), 'source': 'none'}))
+        rest.build(m)
+
+    def test_the_committed_board_config_routes_real_stories(self):
+        boards = rest.load_pinterest_boards(rest.PINTEREST_BOARDS_FILE)
+        self.assertEqual(boards['brand_board']['id'], '243335254805931709')
+        self.assertEqual(len(boards['topic_boards']), 8)
+        names = {b['name'] for b in boards['topic_boards']}
+        self.assertFalse(any('texasai' in rest.board_key(n) for n in names))
+        cases = {('How ERCOT large load rules and Batch Zero change the Texas power grid',
+                  'ERCOT interconnection studies and ride-through tests for new gigawatt loads on the Texas grid.'):
+                     'Texas Power Grid and ERCOT',
+                 ('Waymo and Tesla robotaxi service in Austin explained',
+                  'Driverless robotaxis on Austin streets, how Waymo and Tesla operate in Texas.'):
+                     'Self Driving Trucks and Robotaxis in Texas',
+                 ('Stargate data center in Abilene and its water use',
+                  'The Abilene data center campus, its reclaimed water plan and TCEQ permits in Texas.'):
+                     'Texas Data Centers',
+                 ('Firefly lunar lander built in Cedar Park Texas',
+                  'Firefly Aerospace and its Blue Ghost moon lander, built near Austin.'):
+                     'Texas Space and Aerospace',
+                 ('A quiet week in Texas', 'Nothing here names a board topic at all, just Texas.'):
+                     'Texas AI Docket'}
+        for (title, description), expected in cases.items():
+            self.assertEqual(rest.pinterest_route(title, description, boards)[1], expected, title)
+        for name in ('The Bitcoin reserve',):
+            self.assertEqual(rest.pinterest_route(name, '', boards)[0], boards['brand_board']['id'])
+        bad = Path(self.dir.name) / 'boards.json'
+        for broken in ({}, {'profile': 'other'}, dict(boards, topic_boards=[dict(boards['topic_boards'][0], name='Texas AI Laws')]),
+                       dict(boards, topic_boards=boards['topic_boards'] + [boards['topic_boards'][0]])):
+            bad.write_text(json.dumps(broken))
+            with self.assertRaises(ValueError):
+                rest.load_pinterest_boards(bad)
+
+    def test_the_pin_builder_and_its_self_test(self):
+        self.assertEqual(pinterest_pin.self_test(), 0)
+        with self.assertRaises(pinterest_pin.Refused):
+            pinterest_pin.build_pin(PIN_ART, 'Texas grid rules: explained', '', Path(self.dir.name) / 'x.png')
+
+
+class TelegramFirstTests(unittest.TestCase):
+    """Owner, December 6th, 2026: "Push it hard", and Telegram gets breaking alerts first."""
+
+    def setUp(self):
+        import post_windows
+        self.w = post_windows
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+
+    @staticmethod
+    def at(*parts):
+        return rest.datetime(*parts, tzinfo=rest.timezone.utc)
+
+    def test_telegram_is_first_for_the_daily_edition_every_day_of_the_week(self):
+        others = ('instagram', 'facebook', 'youtube', 'tiktok', 'linkedin', 'x', 'bluesky', 'pinterest')
+        for day in range(7):
+            now = self.at(2026, 12, 7 + day, 5, 0)  # the nightly run, 11 PM Central
+            telegram = self.w.plan('telegram', 'feed', now)
+            for platform in others:
+                self.assertLess(telegram, self.w.plan(platform, 'feed', now), (day, platform))
+
+    def test_telegram_is_first_for_every_velocity_post(self):
+        others = ('instagram', 'facebook', 'youtube', 'tiktok', 'linkedin', 'bluesky', 'pinterest')
+        for day in ('2026-12-07', '2026-12-12', '2026-12-13'):  # a Monday, a Saturday, a Sunday
+            now = self.at(2026, 12, int(day[-2:]) - 1, 5, 30)
+            for n in (1, 2, 3):
+                eid = 'velocity-%s-%d' % (day, n)
+                telegram = self.w.plan_velocity('telegram', eid, now)
+                for platform in others:
+                    self.assertLess(telegram, self.w.plan_velocity(platform, eid, now), (eid, platform))
+                self.assertLess(telegram, self.w.plan_velocity_x(eid, now)[0], eid)
+
+    def test_telegram_posts_only_need_a_few_minutes_apart(self):
+        now = self.at(2026, 12, 8, 5, 0)
+        first = self.w.plan('telegram', 'feed', now)
+        alerts = [self.w.plan_alert(now)]
+        alerts.append(self.w.plan_alert(now, alerts))
+        self.assertEqual([self.w.describe(a) for a in alerts], ['Tue Dec 8, 5:30 AM Central', 'Tue Dec 8, 5:33 AM Central'])
+        self.assertEqual(self.w.plan('telegram', 'feed', now, alerts), first)
+        # Inside the day an alert goes at release, twenty minutes out.
+        self.assertEqual(self.w.plan_alert(self.at(2026, 12, 8, 16, 0)), self.at(2026, 12, 8, 16, 20))
+
+    def alert(self, **change):
+        art = Path(self.dir.name) / 'card.png'
+        art.write_bytes(b'card')
+        m = {'repository': 'Talonsturgill/TexasAIDocket', 'edition_id': 'alert-tx-2026-0412', 'user': 'default',
+             'platform': 'telegram', 'placement': 'feed', 'segment_index': 0, 'media_type': 'photos',
+             'media': [{'path': str(art), 'sha256': rest.file_hash(art)}],
+             'title': ('EIA proposes a survey of every large US data center, Texas sites included\nComments on the '
+                       'survey are open to January 26th, 2027. The form would ask each site for its power and water use.'),
+             'site_page': 'https://texasaidocket.com/item/tx-2026-0412/', 'options': {}}
+        m.update(change)
+        return m
+
+    def test_an_alert_is_one_telegram_image_linking_its_page(self):
+        _, fields, _, identity = rest.build(self.alert())
+        self.assertIn('https://texasaidocket.com/item/tx-2026-0412/', fields['telegram_title'])
+        self.assertEqual(identity['edition_id'], 'alert-tx-2026-0412')
+        for change in ({'platform': 'bluesky'}, {'repository': 'Talonsturgill/TexasAIDispatch'},
+                       {'edition_id': 'alert-'}, {'segment_index': 1}, {'site_page': None}):
+            m = self.alert(**change)
+            if m.get('site_page') is None:
+                del m['site_page']
+            with self.assertRaises(ValueError, msg=change):
+                rest.build(m)
+        two = self.alert()
+        two['media'] = two['media'] * 2
+        with self.assertRaises(ValueError):
+            rest.build(two)
+
+    def test_an_alert_is_scheduled_on_the_alert_clock(self):
+        users = {'success': True, 'profiles': [{'username': 'default', 'social_accounts': {
+            'telegram': {'handle': 'texas_ai_docket', 'reauth_required': False}}}]}
+        send = lambda path, *rest_: (200, users)  # noqa: E731 - the users read only; a dry run posts nothing
+        result = rest.upload(self.alert(), self.dir.name, dry_run=True, send=send, now=self.at(2026, 12, 8, 5, 0))
+        self.assertEqual(result['scheduled_local'], 'Tue Dec 8, 5:30 AM Central')
+
+    def test_alerts_build_dedupe_and_pass_the_helper(self):
+        import telegram_alerts
+        self.assertEqual(telegram_alerts.self_test(), 0)
+
+    def test_youtube_descriptions_carry_the_telegram_join_line(self):
+        m = manifest('youtube')
+        m['options'].update(youtube_title='ERCOT forecast', youtube_description='The grid desk explained.')
+        fields = rest.build(m)[1]
+        self.assertEqual(fields['youtube_description'], 'The grid desk explained.\n\n' + rest.TELEGRAM_JOIN)
+        self.assertNotRegex(rest.TELEGRAM_JOIN, rest.FOLLOW_LINE)
+        self.assertEqual(rest.with_telegram_join(fields['youtube_description']), fields['youtube_description'])
+        self.assertEqual(rest.with_telegram_join('x' * 4990), 'x' * 4990)
+        self.assertEqual(caption_gate.problems('youtube', fields['youtube_description'], body=False), [])
 
 
 if __name__ == '__main__':
