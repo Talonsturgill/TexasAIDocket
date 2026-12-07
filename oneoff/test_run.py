@@ -143,6 +143,7 @@ def main() -> int:
         g = t / "g"
         subprocess.run(["git", "init", "-q", "-b", "oneoff/voice-test", str(g)], check=True)
         (g / "oneoff" / "out" / "x").mkdir(parents=True)
+        (g / ".gitignore").write_text("out/\n")                     # as the Docket's own .gitignore does
         (g / "oneoff" / "out" / "x" / "f.txt").write_text("x")
         run.ROOT = g
         msg = run.commit_and_push(["x: done"], push=False)

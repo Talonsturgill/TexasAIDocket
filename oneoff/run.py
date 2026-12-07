@@ -287,7 +287,7 @@ def branch() -> str:
 
 
 def commit_and_push(lines: list[str], push: bool) -> str:
-    git("add", "--", "oneoff/out")
+    git("add", "-f", "--", "oneoff/out")                     # the repo's .gitignore ignores out/
     if not git("diff", "--cached", "--name-only"):
         return "nothing new to commit"
     env = dict(os.environ, GIT_AUTHOR_NAME=AUTHOR[0], GIT_AUTHOR_EMAIL=AUTHOR[1],
@@ -321,8 +321,12 @@ def run(push: bool = True, commit: bool = True, now: datetime | None = None) -> 
     if not todo:
         print(f"one-off voice queue: {len(queue)} stor{'y' if len(queue) == 1 else 'ies'}, nothing left to do")
         return 0
-    repo = kit_repo()
-    m = load_modules(repo)
+    try:
+        repo = kit_repo()
+        m = load_modules(repo)
+    except (SystemExit, ImportError) as exc:
+        print(f"run.py: cannot start: {exc}")
+        return 2
     now = now or datetime.now(timezone.utc)
     plan = json.loads(PLAN.read_text())
     where = slots(queue)
@@ -352,7 +356,12 @@ def run(push: bool = True, commit: bool = True, now: datetime | None = None) -> 
         if slug not in todo:
             print(f"{slug}: done earlier, skipped")
     if commit:
-        print(commit_and_push(lines, push))
+        try:
+            print(commit_and_push(lines, push))
+        except (subprocess.CalledProcessError, SystemExit) as exc:
+            detail = getattr(exc, "stderr", None) or str(exc)
+            print(f"one-off voice queue: outputs NOT committed or pushed: {str(detail)[:300]}")
+            return 1
     print(f"one-off voice queue: {len(todo) - failed} done, {failed} failed, {len(queue) - len(todo)} already done")
     return 1 if failed else 0
 
