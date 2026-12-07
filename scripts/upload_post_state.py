@@ -20,8 +20,12 @@ FILE = 'state.json'
 SCHEMA = 'upload-post-social-state/1'
 REPOSITORIES = {'Talonsturgill/TexasAIDispatch', 'Talonsturgill/TexasAIDocket'}
 IDENTITY_KEYS = {'repository', 'edition_id', 'user', 'platform', 'placement', 'segment_index'}
+# A scheduled upload (owner, December 2nd, 2026) is accepted into the provider's scheduler. Its
+# receipt carries the slot and the state SCHEDULED. Both must be durable: when this validator
+# refused them, every Texas post from December 3rd, 2026 kept a claim with no request ID.
 RESULT_KEYS = {'state', 'request_id', 'job_id', 'http_status', 'platform_post_id',
-               'post_url', 'error_code', 'failure_stage'}
+               'post_url', 'error_code', 'failure_stage', 'scheduled_for', 'provider_scheduled_date'}
+RESULT_STATES = {'UNKNOWN', 'ACCEPTED', 'SCHEDULED', 'PUBLISHED', 'FAILED', 'BLOCKED'}
 
 
 class StateBlocked(RuntimeError):
@@ -61,7 +65,7 @@ def valid_remote(url, repository):
 
 def validate_result(result):
     require(isinstance(result, dict) and set(result) <= RESULT_KEYS, 'unsupported durable receipt fields')
-    require(result.get('state') in {'UNKNOWN', 'ACCEPTED', 'PUBLISHED', 'FAILED', 'BLOCKED'}, 'invalid durable receipt state')
+    require(result.get('state') in RESULT_STATES, 'invalid durable receipt state')
     for key, value in result.items():
         require(type(value) in {str, int}, 'durable receipt values must be strings or integers')
         require(len(str(value)) <= 2000, 'durable receipt value too long')

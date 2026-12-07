@@ -62,6 +62,13 @@ class StateTests(unittest.TestCase):
         self.assertEqual(self.b.records('2026-11-10'), [claim])
         self.assertEqual(self.b.records('other'), [])
 
+    def test_scheduled_receipt_is_durable(self):
+        claim = self.a.claim(identity(), 'a' * 64)
+        receipt = {'state': 'SCHEDULED', 'http_status': 202, 'request_id': 'r1', 'job_id': 'job1',
+                   'scheduled_for': '2026-12-08T13:30:00Z', 'provider_scheduled_date': '2026-12-08T13:30:00Z'}
+        self.assertEqual(self.a.save_result(claim, receipt)['result'], receipt)
+        self.assertEqual(self.b.lookup(identity())['result']['request_id'], 'r1')
+
     def test_receipt_is_durable_idempotent_and_preserves_other_destinations(self):
         first = self.a.claim(identity(), 'a' * 64)
         second = self.b.claim(identity(1), 'b' * 64)
