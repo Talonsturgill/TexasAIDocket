@@ -1354,6 +1354,10 @@ def redact(value):
 def read(route, query, send=transport):
     path, allowed = ROUTES[route]
     require(query.keys() <= allowed, 'unsupported read query')
+    # X bills every read (post stats, media lists, comments) against the Upload-Post plan's shared
+    # daily X allowance, the same one that pays for publishing. On December 7th, 2026 live X reads
+    # used it up and X posts failed with x_daily_budget_reached. Never read X live.
+    require(str(query.get('platform', '')).lower() != 'x', 'X is never read live: reads spend the daily X posting budget')
     if route == 'status':
         require(len(query) == 1 and bool(next(iter(query.values()), '')), 'supply one request_id or job_id')
     if route == 'history':

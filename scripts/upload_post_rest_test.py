@@ -71,6 +71,14 @@ def manifest(platform='facebook', kind='video', placement='feed', repo='TexasAID
 
 
 class FacebookMusicTests(unittest.TestCase):
+    def test_x_is_never_read_live(self):
+        # Dec 7th, 2026: live X reads spent the shared daily X budget and X posts failed.
+        def send(path, *a, **k): raise AssertionError('no X read may reach Upload-Post')
+        for route, query in (('media', {'user': 'default', 'platform': 'x'}),
+                             ('media', {'user': 'default', 'platform': 'X'})):
+            with self.assertRaisesRegex(ValueError, 'X is never read live'):
+                rest.read(route, query, send)
+
     # Owner, December 6th, 2026: Facebook takes the Facebook copy, with the music its sidecar names.
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
