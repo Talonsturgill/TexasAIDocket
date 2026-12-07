@@ -1,0 +1,240 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-07, frame 9 of 9, THE CLOSE: ALL OF THEM, EVENTUALLY. The Gulf blue index card drawer of frame 1, pulled
+     fully open on the people sweep and seen from a long lens high over its front, straight down its length. FIG.uploaded cards
+     stand lifted at the near end with bluebonnet tabs, sharp; the rest of FIG.unsolved_rough recede in one compressed run into
+     soft focus, still to go. Every count is read from window.FIG and checked against what was built. The bluebonnet is on the
+     lifted tabs only. No legible text, no logo, no numeral in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:880px; width:920px; text-align:left">Police plan to eventually run all their cold cases through it</h1>
+<p class="dek" data-follow="22" style="left:82px; width:860px; font-size:28px; line-height:1.38; text-align:left">Four are in so far. The department's use of the software is still in its early stages.</p>
+<script>window.FIG = {"unsolved_rough": 100, "uploaded": 4};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-07-coldcase-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 16, KEY = { az: -22, el: 56 };   /* a true long lens, the eye low over the front lip, looking down the drawer's length */
+const FRONT_Y = 762;              /* the drawer's front lip on the page: under it is the near sweep floor for the type */
+const LEN = 1.6;                  /* a long card file: the hundred recede down it */
+const TOP_Y = 205;               /* the carcass's top edge on the page, under the kicker band */
+const FW_ = 0.127 + 0.008 + 0.0024 + 0.01;
+const DEK_BOTTOM = 1196;          /* the dek ends here, clear of the claim ids and the site line */
+const CARD_H = 0.0762;
+const LIFT = CARD_H / 3;          /* a lifted card stands a third of a card height proud of the run */
+const RISE = 0.032;               /* the drawer rides its runners this far over the floor */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "What happens next", counter: "09 / 09", src: "c14 c9 c10", fit: { min: 60, max: 82, maxLines: 3 } });
+  /* the type block is set from the bottom: the dek ends at DEK_BOTTOM whatever size the hook fitted to */
+  { const hook = document.getElementById('hook'), dek = document.querySelector('.dek');
+    const hh = hook.getBoundingClientRect().height, dh = dek.getBoundingClientRect().height;
+    hook.style.top = Math.round(DEK_BOTTOM - dh - (+dek.dataset.follow) - hh) + 'px'; CH.follow(); }
+
+  const FIG = window.FIG, NALL = FIG.unsolved_rough, NUP = FIG.uploaded;
+  if (!(Number.isInteger(NALL) && Number.isInteger(NUP) && NALL > 0 && NUP > 0 && NUP < NALL)) throw new Error('FIG unsolved_rough and uploaded must be positive integers, uploaded the smaller');
+  /* blocks of `per` behind guide cards, derived from the figure: the squarest whole split */
+  let per = Math.round(Math.sqrt(NALL)); while (NALL % per !== 0) per--;
+  const BLOCKS = NALL / per;
+  if (BLOCKS * per !== NALL) throw new Error('blocks x per ' + BLOCKS * per + ' != FIG.unsolved_rough ' + NALL);
+  if (NUP > per) throw new Error('the lifted cards must all fall in the front block');
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.2, far: 60, fog: 0 });
+  const sweep = TXT.studio(R, { tone: 'people', w: 16, d: 20, h: 6, radius: 0.9, env: 0.8, hemi: 0.55, accentStrip: 0 });
+  sweep.position.set(0, 0, -4);
+  { /* THE FLOOR: the key's peach pool round the drawer, coral beyond, deepening to a plum violet at the near edge where
+     * the type stands, and up the far curve into the people blue */
+    const P = sweep.geometry.attributes.position, C = sweep.geometry.attributes.color;
+    const pool = new THREE.Color(0xff9e6c), mid = new THREE.Color(0xe8605e), foot = new THREE.Color(0x62276e), wall = new THREE.Color(0x4a62c8), top = new THREE.Color(0x2b3fa0), c = new THREE.Color();
+    const sm = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+    for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i) - 4;
+      const r = Math.hypot((x + 0.03) / 0.55, (z + 0.1) / 1.3);
+      c.copy(pool).lerp(mid, sm(r / 1.3));
+      c.lerp(foot, sm((z - LEN / 2 + 0.01) / 0.12) * 0.93); c.lerp(foot, sm((Math.abs(x) - 0.3) / 0.8) * 0.5);
+      if (y > 0.01) { c.lerp(wall, sm(y / 0.7)); c.lerp(top, sm((y - 0.8) / 2)); }
+      C.setXYZ(i, c.r, c.g, c.b); }
+    C.needsUpdate = true; }
+
+  const M = (k, p, s) => K.mat(k, p, s === undefined ? true : s);
+  const steelBlue = M('cc-gulf-powdercoat-paint', { color: 0x24456f, metalness: 0.2, roughness: 0.62, clearcoat: 0.1 }); steelBlue.userData.txSurface = 'paint';
+  const nickel = M('cc-nickel-runner', { color: 0xc4c8cc, metalness: 0.9, roughness: 0.28 });
+  const rub = M('cc-rubber-foot', { color: 0x2a1e3e, metalness: 0, roughness: 0.8 });
+
+  /* ---- THE DRAWER, the kit's index_card_drawer, Gulf blue as on frame 1, no flagged block: the lift is drawn here ---- */
+  const dr = K.make('index_card_drawer', { length: LEN, blocks: BLOCKS, per, flagged: 0, fill: 0.9, color: 0x2F5F86, divider: 0x9a8288 });
+  dr.position.set(0, RISE, 0);
+  /* the card run is the one InstancedMesh holding every card */
+  let run = null; dr.traverse((o) => { if (o.isInstancedMesh && o.count === NALL) run = o; });
+  if (!run) throw new Error('the drawer did not build one run of ' + NALL + ' cards');
+  /* CLEAN RULED STOCK: a cream card with a red head rule and pale blue rules, no speckle, and no surface pass mottling it */
+  const faceTex = CH.canvasTex(THREE, 512, 308, (g, w, h) => {
+    g.fillStyle = '#f6efe0'; g.fillRect(0, 0, w, h);
+    g.fillStyle = 'rgba(196,72,64,0.75)'; g.fillRect(w * 0.04, h * 0.2, w * 0.92, 3);
+    g.fillStyle = 'rgba(84,118,170,0.38)'; for (let k = 1; k <= 8; k++) g.fillRect(w * 0.04, h * (0.2 + k * 0.088), w * 0.92, 2);
+    /* the shade of the card in front: a bright top edge, falling to a dusk violet down the face, so each card in the run
+     * shows its own lit top over a dark gap */
+    const sh = g.createLinearGradient(0, 0, 0, h); sh.addColorStop(0, 'rgba(70,40,110,0)'); sh.addColorStop(0.035, 'rgba(70,40,110,0)'); sh.addColorStop(0.07, 'rgba(56,34,104,0.42)'); sh.addColorStop(0.4, 'rgba(48,28,96,0.5)'); sh.addColorStop(1, 'rgba(40,22,86,0.58)');
+    g.fillStyle = sh; g.fillRect(0, 0, w, h); });
+  const faceM = M('cc-card-face-paper', { color: 0xffffff, map: faceTex, roughness: 0.88 }); faceM.userData.txSurface = false;
+  const stockM = M('cc-card-edge-paper', { color: 0xefe6d2, roughness: 0.9 }); stockM.userData.txSurface = false;
+  run.material = [stockM, stockM, stockM, stockM, faceM, stockM];
+  /* the cup pull's half cylinder read as a blurred second plate under the label holder: a bar pull replaces it */
+  const drop = []; dr.traverse((o) => { if (o.isMesh && o.geometry && o.geometry.parameters && o.geometry.parameters.thetaLength && Math.abs(o.geometry.parameters.thetaLength - Math.PI) < 1e-6) drop.push(o); });
+  if (drop.length !== 1) throw new Error('expected one cup pull to replace, found ' + drop.length);
+  drop.forEach((o) => o.parent.remove(o));
+  const FH = 0.06 + 0.022, fz = LEN / 2 + 0.006;
+  { const bar = TXT.roundedBox(0.056, 0.011, 0.012, 0.005, nickel); bar.position.set(0, FH * 0.3, fz + 0.016); dr.add(bar);
+    for (const s of [-1, 1]) { const post = TXT.roundedBox(0.008, 0.009, 0.012, 0.003, nickel); post.position.set(s * 0.024, FH * 0.3, fz + 0.009); dr.add(post); } }
+
+  /* the front NUP cards are the nearest: each is raised LIFT and tipped toward the lens, the front one furthest, so its
+   * ruled face and its bluebonnet tab catch the key and throw a shadow onto the card behind */
+  const accent = CH.accentMat(K);
+  /* a bevelled tab: a rounded-top celluloid tab with a real edge, not a flat slip */
+  const tabGeo = (() => { const w = 0.03, h = 0.02, r = 0.005, sh = new THREE.Shape();
+    sh.moveTo(-w / 2, -h / 2); sh.lineTo(w / 2, -h / 2); sh.lineTo(w / 2, h / 2 - r); sh.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2);
+    sh.lineTo(-w / 2 + r, h / 2); sh.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r); sh.lineTo(-w / 2, -h / 2);
+    const gg = new THREE.ExtrudeGeometry(sh, { depth: 0.0012, bevelEnabled: true, bevelThickness: 0.0006, bevelSize: 0.0007, bevelSegments: 3, curveSegments: 10 }); gg.center(); return gg; })();
+  const tabs = new THREE.InstancedMesh(tabGeo, accent, NUP);
+  const m4 = new THREE.Matrix4(), tm = new THREE.Matrix4(), pos = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), e = new THREE.Euler();
+  const CW = 0.127;
+  let lifted = 0;
+  /* FOUR SEPARATE CARDS spaced through the first blocks: one per block, stepped back a few cards each time */
+  const upIdx = []; for (let i = 0; i < NUP; i++) upIdx.push(i * per + (i * 3) % per);
+  if (new Set(upIdx).size !== NUP || upIdx.some((j) => j >= NALL)) throw new Error('lifted card indices collide or overrun the run');
+  for (let i = 0; i < NUP; i++) {
+    run.getMatrixAt(upIdx[i], m4); m4.decompose(pos, q, sc); e.setFromQuaternion(q);
+    const tip = 0.17;   /* radians toward +z */
+    /* pivot on the card's foot so the tip swings the top toward the lens */
+    const foot = new THREE.Vector3(pos.x, pos.y - CARD_H / 2, pos.z);
+    e.x += tip; e.y -= 0.14; q.setFromEuler(e);   /* tipped toward the lens and turned a touch toward the key on the left */
+    const up = new THREE.Vector3(0, CARD_H / 2, 0).applyQuaternion(q);
+    pos.copy(foot).add(up); pos.y += LIFT;
+    m4.compose(pos, q, sc); run.setMatrixAt(upIdx[i], m4); lifted++;
+    const fx = -CW / 2 + 0.022 + (CW - 0.044) * (NUP > 1 ? i / (NUP - 1) : 0.5);
+    tm.makeTranslation(fx, CARD_H / 2 + 0.009, 0); tabs.setMatrixAt(i, m4.clone().multiply(tm));
+  }
+  /* A HANDLED FILE: every card that was not lifted sits a hair higher or lower and leans a hair more or less than its
+   * neighbours, so from a low eye each top edge reads on its own instead of fusing into a slab */
+  { const jr = CH.rng(77), up = new Set(upIdx), mm = new THREE.Matrix4(), pp = new THREE.Vector3(), qq = new THREE.Quaternion(), ss = new THREE.Vector3(), ee = new THREE.Euler();
+    for (let j = 0; j < NALL; j++) { if (up.has(j)) continue; run.getMatrixAt(j, mm); mm.decompose(pp, qq, ss); ee.setFromQuaternion(qq);
+      ee.x += (jr() - 0.5) * 0.09; qq.setFromEuler(ee); pp.y += (jr() - 0.5) * 0.007; mm.compose(pp, qq, ss); run.setMatrixAt(j, mm); } }
+  run.instanceMatrix.needsUpdate = true; tabs.instanceMatrix.needsUpdate = true; run.computeBoundingSphere && run.computeBoundingSphere();
+  dr.add(tabs);
+
+  /* ---- THE CABINET IT CAME OUT OF, at the far end: a Gulf blue single bay carcass on a plinth (sides, a lipped top, a back,
+   * a nickel edge round its mouth), the drawer's back still in its mouth, pulled out toward the lens on nickel runners
+   * whose outer channels run from inside the carcass to two drop legs under the drawer's front ---- */
+  const legs = new THREE.Group();
+  const lb = (w, h, d, r, mat, x, y, z) => { const m = TXT.roundedBox(w, h, d, r, mat); m.position.set(x, y + h / 2, z); legs.add(m); return m; };
+  const iw = 0.127 + 0.008 + 0.0024;
+  const CAB_W = 0.2, CAB_D = 0.46, OPEN_H = 0.094, SKIN = 0.008, mouthZ = -LEN / 2 + 0.05, cz = mouthZ - CAB_D / 2 + 0.004;
+  const cab = new THREE.Group();
+  const cb = (w, h, d, r, mat, x, y, z) => { const m = TXT.roundedBox(w, h, d, r, mat); m.position.set(x, y + h / 2, z); cab.add(m); return m; };
+  cb(CAB_W, RISE - 0.006, CAB_D, 0.003, steelBlue, 0, 0.0, cz);                                      /* solid base, down to the sweep */
+  cb(CAB_W - 0.004, RISE - 0.01, 0.006, 0.002, steelBlue, 0, 0.002, mouthZ - 0.002);                  /* kick plate under the mouth */
+  cb(CAB_W, 0.006, CAB_D, 0.002, steelBlue, 0, RISE - 0.006, cz);                                   /* bay floor */
+  for (const sx of [-1, 1]) cb(0.014, RISE + OPEN_H, CAB_D, 0.004, steelBlue, sx * (CAB_W / 2 - 0.007), 0, cz);   /* solid sides, sweep to top */
+  cb(CAB_W + 0.008, 0.012, CAB_D + 0.008, 0.005, steelBlue, 0, RISE + OPEN_H, cz);                  /* lipped top */
+  cb(CAB_W, RISE + OPEN_H, 0.012, 0.003, steelBlue, 0, 0, cz - CAB_D / 2 + 0.006);                     /* back */
+  cb(CAB_W + 0.004, 0.006, 0.006, 0.0025, nickel, 0, RISE + OPEN_H - 0.006, mouthZ + 0.003);         /* mouth edge */
+  for (const sx of [-1, 1]) cb(0.006, OPEN_H, 0.006, 0.0025, nickel, sx * (CAB_W / 2 - 0.001), RISE - 0.006, mouthZ + 0.003);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) cb(0.022, 0.004, 0.022, 0.002, rub, sx * (CAB_W / 2 - 0.02), 0, cz + sz * (CAB_D / 2 - 0.02));
+  for (const sx of [-1, 1]) {
+    const x = sx * (iw / 2 + 0.007), zb = cz - CAB_D / 2 + 0.03, zf = LEN / 2 - 0.02;
+    lb(0.009, 0.013, zf - zb, 0.003, nickel, x, RISE - 0.006, (zf + zb) / 2);                     /* outer channel, carcass to front */
+    lb(0.006, 0.009, LEN - 0.02, 0.002, nickel, x + sx * 0.003, RISE - 0.001, 0.01);              /* inner slide */
+    lb(0.009, RISE - 0.004, 0.011, 0.003, nickel, x, 0.004, LEN / 2 - 0.04);                       /* front drop leg */
+    lb(0.024, 0.005, 0.024, 0.002, rub, x, 0, LEN / 2 - 0.04);
+  }
+  cab.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); TXT.add(R, cab);
+  [dr, legs].forEach((o) => { o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); TXT.add(R, o); });
+  /* the runners take light but cast none: their thin channels broke into a comb in the key's shadow map */
+  legs.traverse((m) => { if (m.isMesh) m.castShadow = false; });
+
+  /* THE LABEL HOLDER: the kit's blank card swapped for a ruled one with a pencilled smudge of graphite (no characters), and
+   * two rivets fixing the nickel frame to the front */
+  { let lab = null; dr.traverse((o) => { if (o.isMesh && o.material && o.material.color && o.material.color.getHex() === 0xf0ebe0) lab = o; });
+    if (lab) { const lt = CH.canvasTex(THREE, 256, 96, (g, w, h) => { g.fillStyle = '#f3ead6'; g.fillRect(0, 0, w, h);
+        g.fillStyle = 'rgba(196,72,64,0.7)'; g.fillRect(8, 30, w - 16, 2); g.fillStyle = 'rgba(84,118,170,0.35)'; g.fillRect(8, 56, w - 16, 1); g.fillRect(8, 78, w - 16, 1);
+        const r = CH.rng(909); g.strokeStyle = 'rgba(70,64,82,0.35)'; g.lineWidth = 3; g.beginPath(); g.moveTo(24, 46); for (let k = 0; k < 9; k++) g.lineTo(24 + k * 18, 42 + r() * 8); g.stroke(); });
+      lab.material = M('cc-label-ruled-paper', { color: 0xffffff, map: lt, roughness: 0.85 }); lab.material.userData.txSurface = false; }
+    for (const sx of [-1, 1]) { const rv = new THREE.Mesh(new THREE.SphereGeometry(0.0022, 14, 10), nickel); rv.scale.z = 0.5; rv.position.set(sx * 0.0355, RISE + FH * 0.64 - 0.013, fz + 0.0075); R.scene.add(rv); } }
+
+  { /* CONTACT: soft plum occlusion pads, feathered on every edge, under the run and darkest at each foot */
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+    const gr = g.createRadialGradient(128, 128, 6, 128, 128, 128); gr.addColorStop(0, 'rgba(46,20,84,0.8)'); gr.addColorStop(0.5, 'rgba(46,20,84,0.42)'); gr.addColorStop(1, 'rgba(46,20,84,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    const t = new THREE.CanvasTexture(c);
+    const pad = (w, d, x, z, op) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: op, depthWrite: false }));
+      m.material.userData.txSurface = false; m.rotation.x = -Math.PI / 2; m.position.set(x, 0.0006, z); R.scene.add(m); };
+    pad(0.26, LEN + 0.12, 0, 0, 0.7);
+    pad(CAB_W + 0.1, CAB_D + 0.1, 0, cz, 1);
+    for (const sx of [-1, 1]) pad(0.05, 0.05, sx * (iw / 2 + 0.007), LEN / 2 - 0.04, 0.9); }
+
+  /* ---- HONEST: count what was built, against the figures ---- */
+  { let cards = 0, accentTabs = 0, accentOther = 0;
+    R.scene.traverse((o) => { if (o.isInstancedMesh && o !== tabs) cards += o.count;
+      if (o.isMesh) { const ms = Array.isArray(o.material) ? o.material : [o.material]; if (ms.indexOf(accent) >= 0) { if (o === tabs) accentTabs += o.count; else accentOther++; } } });
+    if (cards !== NALL) throw new Error('the frame draws ' + cards + ' cards, FIG says ' + NALL);
+    if (lifted !== NUP || tabs.count !== NUP || accentTabs !== NUP) throw new Error('the frame lifts ' + lifted + ' cards with ' + accentTabs + ' bluebonnet tabs, FIG says ' + NUP);
+    if (accentOther) throw new Error('the bluebonnet appears on ' + accentOther + ' meshes that are not the lifted tabs');
+    if (!(dr.userData.blocks && dr.userData.blocks.length === BLOCKS)) throw new Error('the drawer built ' + (dr.userData.blocks || []).length + ' blocks, expected ' + BLOCKS);
+    document.body.dataset.cards = cards; document.body.dataset.lifted = lifted; }
+
+  /* ---- THE CAMERA: the eye just over the lifted cards' tops, a pure dolly down the drawer's axis, never a yaw. The distance
+   * sets the front panel's width on the page and the pitch puts the front lip at FRONT_Y ---- */
+  const EYE_EL = 8 * Math.PI / 180, YAW = 3.2 * Math.PI / 180;   /* the eye a hand over the lip: about ten degrees up from it, so the run's tops stack and recede */
+  let D = 1.2;
+  const lip = [0, RISE, LEN / 2 + 0.012], capTop = [0, RISE + OPEN_H + 0.012, mouthZ];
+  for (let it = 0; it < 60; it++) {
+    CH.aim(THREE, R, TXT, [-D * Math.sin(YAW), RISE + FH + D * Math.tan(EYE_EL), LEN / 2 + D * Math.cos(YAW)], lip, CH.W / 2, FRONT_Y, FOV);
+    const span = CH.project(THREE, R, lip)[1] - CH.project(THREE, R, capTop)[1];
+    D *= Math.pow(span / (FRONT_Y - TOP_Y), 0.7);
+  }
+  CH.aim(THREE, R, TXT, [-D * Math.sin(YAW), RISE + FH + D * Math.tan(EYE_EL), LEN / 2 + D * Math.cos(YAW)], lip, CH.W / 2, FRONT_Y, FOV);
+  { const f = CH.project(THREE, R, lip), t = CH.project(THREE, R, capTop);
+    if (Math.abs(f[1] - FRONT_Y) > 6 || Math.abs(t[1] - TOP_Y) > 8) throw new Error('camera fit missed: lip ' + f[1].toFixed(0) + ' carcass top ' + t[1].toFixed(0)); }
+
+  /* the key's shadow camera held tight to the cabinet and drawer, so the card tops cast a clean edge, not stair steps */
+  TXT.deckRig(R, CH.rigSpec(W, 1.0, 4096), Object.assign(CH.rigOpts([0, 0.05, 0], { distance: 4, shadowFar: 8, normalBias: 0.0015 }), { light: KEY }));
+  CH.unacne(R, 0.0015);
+  R.scene.traverse((o) => { if (o.isDirectionalLight && o.castShadow) { o.color.set(0xffd2a4); o.intensity *= 1.6; o.shadow.radius = 10; o.shadow.mapSize.set(4096, 4096); o.shadow.camera.updateProjectionMatrix(); } });
+  R.scene.environmentIntensity = 0.75;
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  { /* A SHALLOW FOCUS: the long lens holds the four lifted cards sharp and lets the run fall soft as it goes up the page */
+    const liftY = CH.project(THREE, R, [0, RISE + CARD_H, -0.05])[1];
+    const bc = document.createElement('canvas'); bc.width = CH.W * 2; bc.height = CH.H * 2; const b = bc.getContext('2d');
+    b.filter = 'blur(4px)'; b.drawImage(gl, 0, 0, bc.width, bc.height); b.filter = 'none';
+    const yF = (liftY + 10) * 2, g = b.createLinearGradient(0, 0, 0, yF);
+    g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.45, 'rgba(0,0,0,0.8)'); g.addColorStop(0.85, 'rgba(0,0,0,0.25)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    b.globalCompositeOperation = 'destination-in'; b.fillStyle = g; b.fillRect(0, 0, bc.width, bc.height);
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(bc, 0, 0); cx.restore();
+    ['.kick', '.count'].forEach((sel) => CH.seat(cx, { sel, a: 0.6, fade: 90 })); }
+  CH.seat(cx, { sel: '.hook', a: 0.46, fade: 170 });
+  { /* the headline's first line sits where the lit floor meets the drawer's shadow: a second soft seat on that line alone */
+    const hb = document.getElementById('hook').getBoundingClientRect(), lh = parseFloat(getComputedStyle(document.getElementById('hook')).fontSize);
+    CH.seat(cx, { box: { x: hb.left, y: hb.top, w: hb.width, h: lh * 1.05 }, a: 0.34, fade: 120 }); }
+  CH.seat(cx, { sel: '.dek', a: 0.34, fade: 120 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 170 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

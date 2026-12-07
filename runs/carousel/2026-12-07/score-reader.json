@@ -1,0 +1,79 @@
+{
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.0,
+   "why": "Vivid, lit and bespoke: every frame is its own picture in the people palette with no near black or grey middle. Frames 7 and 8 are magazine grade, frame 3 reads at feed size. Frame 9's cabinet reads as a small box with a long drawer out on stilts and a plum band low; frame 2's building reads as a skeleton and the resident faces the sea; frame 6 keeps a bloom hotspot beside the loupe; frame 4 has a dead violet field and a floating orange slab; frame 5 is generic product art."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.5,
+   "why": "The spine holds on all nine and the bluebonnet keeps one meaning. Frame 6's teal on red wood and frame 8's saturated kraft sit furthest from the plum family; frame 4's violet shadow competes with the accent hue; frame 9 restates frame 1."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.5,
+   "why": "Every numeral traces (100 c8, 4 c9), vendor statements are attributed every time, KRIV is credited. The department's side rests on one TV report, and slide 3's 'each box stands for one case' can't be checked against a frame where no count near 100 is visible."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 6.5,
+   "why": "The reader learns what, where, the scale and the caveat. No vote, contract, policy, meeting or deadline is named, so the reader is given nothing to act on beyond the caption's closing question."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "The cover earns the swipe, frame 3 lands the size of the job, 4 and 5 are two vendor feature lists in a row, the turn at 6 into 7 is real, the close lands quietly."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Clean and on register. Slide 6's headline is stiff; little island texture."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "The tone and the mix of scenes and reliefs read fresh; the four-pill label diagram appears twice."
+  }
+ ],
+ "weighted_score": 7.13,
+ "hard_fails": [],
+ "ship": true,
+ "one_sentence_fix": "Open a primary local record (council agenda, contract or GPD policy) so the deck can name who decided, the cost and a date a resident can act on.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 9,
+   "problem": "The cabinet reads small against a long drawer on stilts; plum type band low.",
+   "fix": "A full-height cabinet as deep as the drawer, an eye-level camera over the lip, type on lit sweep."
+  },
+  {
+   "slide": 2,
+   "problem": "The building reads as a skeleton with no walls; the resident faces the sea.",
+   "fix": "Solid stucco with dark glazing round the lit window, the resident turned three quarters toward it."
+  },
+  {
+   "slide": 6,
+   "problem": "A bloom hotspot beside the loupe; the page has no thickness.",
+   "fix": "Kill the bloom outside the lens, give the sheet thickness and a corner lift."
+  },
+  {
+   "slide": 4,
+   "problem": "Dead violet field right and a floating orange slab.",
+   "fix": "Delete the slab, push in so the tray fills two thirds, plum cast shadow."
+  },
+  {
+   "slide": 5,
+   "problem": "Generic product art, small in frame.",
+   "fix": "Push in so the laptop and its outputs fill two thirds."
+  }
+ ],
+ "lens": "reader",
+ "round": 3
+}

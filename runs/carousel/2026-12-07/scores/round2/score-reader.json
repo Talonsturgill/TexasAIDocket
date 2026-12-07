@@ -1,0 +1,71 @@
+{
+ "lens": "reader",
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.2
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.5
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.5
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 7.0
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.0
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.0
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.5
+  }
+ ],
+ "weighted_score": 7.25,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Give frame 9 the caption's accountability question and merge frame 4 into frame 5.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "problem": "A flat box of window holes; the lit window about 8 percent of the frame.",
+   "fix": "Push in and lower so the lit window with its banded box fills about a quarter of the frame."
+  },
+  {
+   "slide": 9,
+   "problem": "Dead-on symmetrical shot, a lid on thin posts, a short evenly lit run.",
+   "fix": "Eye just over the front lip at fov 14 to 18, a longer drawer receding into soft focus, solid carcass sides and back, the four tabs as the sharp nearest plane."
+  },
+  {
+   "slide": 1,
+   "problem": "Smeared violet washes behind the type act as plates; blotchy card shadows.",
+   "fix": "A tight soft wash hugging the headline lines; a tighter key."
+  },
+  {
+   "slide": 6,
+   "problem": "The loupe reads as a glowing blob with a detached dark ring.",
+   "fix": "A clear skirt with a bevelled rim and contact shadow, one specular arc, the dashes magnified about 2x, no bloom."
+  },
+  {
+   "slide": 3,
+   "problem": "The shelves blur and can't be counted; the four empty slots are soft.",
+   "fix": "A raking three-quarter down one aisle with countable rows and a sharp four-slot gap behind the cart."
+  }
+ ]
+}

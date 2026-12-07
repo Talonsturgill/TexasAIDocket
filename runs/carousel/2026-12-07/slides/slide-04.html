@@ -1,0 +1,257 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-07, frame 4 of 9, WHAT GOES IN. One kraft evidence tray, raked from the front at macro distance on a
+     cobalt counter, holding one of each kind the release names: a smoke shelled microcassette (audio), a black VHS cassette
+     (video), a stack of 4 by 6 prints lying face down (images) and typed pages under a binder clip (text documents). Each is
+     built at true size and thickness and casts under a low warm key from the upper left. The number of kinds is read from
+     window.FIG and checked against what was built. No accent (nothing here is a case uploaded), no logo, no legible text, no
+     image content on any print, no numeral in the art. Drawn to illustrate. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:644px; top:700px; width:356px; text-align:left">Veritone says audio, video, images and text sit in a central hub</h1>
+<p class="dek" data-follow="26" style="left:646px; width:350px; font-size:25px; line-height:1.4; text-align:left">The release describes one central place to manage and analyze digital evidence.</p>
+<div class="lab plain" id="lab-audio" style="color:#24164e; background:rgba(255,246,236,0.5); font-size:24px">audio</div>
+<div class="lab plain" id="lab-video" style="color:#24164e; background:rgba(255,246,236,0.5); font-size:24px">video</div>
+<div class="lab plain" id="lab-images" style="color:#24164e; background:rgba(255,246,236,0.5); font-size:24px">images</div>
+<div class="lab plain" id="lab-text" style="color:#24164e; background:rgba(255,246,236,0.5); font-size:24px">text documents</div>
+<script>window.FIG = {"evidence_kinds": 4};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-07-coldcase-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 15, EL = 50 * Math.PI / 180, AZ = 1 * Math.PI / 180;
+const KEY = { az: 140, el: 36 };     /* a warm key low from behind right: upper right on the page, so every object throws its shadow down and left, and the counter under the type column stays one clean field */
+const TRAY_AT = [288, 712];          /* the tray's centre on the page: it owns the left of the frame, top to footer */
+const TRAY_H = 1010;                 /* the tray's height on the page, px */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "What goes in", counter: "04 / 09", src: "c3", fit: { min: 50, max: 60, maxLines: 5 } });
+  const FIG = window.FIG, NK = FIG.evidence_kinds;
+  if (!(Number.isInteger(NK) && NK > 0)) throw new Error('FIG.evidence_kinds must be a positive integer');
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.02, far: 40, fog: 0 });
+  /* THE COUNTER: the tone's studio, its floor painted a cobalt laminate, a warm pool where the key lands on the tray */
+  const sweep = TXT.studio(R, { tone: 'people', w: 6, d: 5, h: 3, radius: 0.8, env: 0.7, hemi: 0.45, accentStrip: 0, floor: 0x3557c8 });
+  { const P = sweep.geometry.attributes.position, C = sweep.geometry.attributes.color;
+    const deep = new THREE.Color(0x24308e), mid = new THREE.Color(0x3c62d8), warm = new THREE.Color(0x7d7ee8), wall = new THREE.Color(0x4673d8), c = new THREE.Color();
+    const sm = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+    for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i);
+      const r = Math.hypot((x - 0.1) / 0.9, (z + 0.1) / 1.0);
+      c.copy(warm).lerp(mid, sm(r)); c.lerp(deep, sm((r - 1) / 1.6) * 0.7);
+      if (y > 0.01) c.lerp(wall, sm(y / 0.6));
+      C.setXYZ(i, c.r, c.g, c.b); }
+    C.needsUpdate = true;
+    /* the laminate's own fine speckle, so the counter is a surface and not a void */
+    const uv = []; for (let i = 0; i < P.count; i++) uv.push(P.getX(i) * 3.2, P.getZ(i) * 3.2 + P.getY(i) * 3.2);
+    sweep.geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    const lam = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { const r = CH.rng(1207); g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+      for (let k = 0; k < 60000; k++) { const v = 225 + r() * 30, x = r() * w, y = r() * h; g.fillStyle = 'rgba(' + (v - 18) + ',' + (v - 14) + ',' + v + ',' + (0.25 + r() * 0.3) + ')'; g.fillRect(x, y, 0.8 + r(), 0.8 + r()); }
+    }, [1, 1]);
+    sweep.material.map = lam; sweep.material.roughness = 0.6; sweep.material.needsUpdate = true; }
+
+  /* ---- textures ---- */
+  const fibre = (base, seed, dark) => (g, w, h) => { const r = CH.rng(seed); g.fillStyle = base; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 2600; k++) { const x = r() * w, y = r() * h, l = 2 + r() * 9, a = r() * Math.PI;
+      g.strokeStyle = r() < 0.5 ? 'rgba(90,52,20,' + (0.05 + r() * 0.12) + ')' : 'rgba(255,226,180,' + (0.05 + r() * 0.12) + ')';
+      g.lineWidth = 0.6 + r() * 0.8; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+    for (let k = 0; k < 40; k++) { const x = r() * w, y = r() * h, rr = 10 + r() * 50, gr = g.createRadialGradient(x, y, 0, x, y, rr);
+      gr.addColorStop(0, dark ? 'rgba(80,45,20,0.10)' : 'rgba(255,235,200,0.08)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); } };
+  const kraftTex = CH.canvasTex(THREE, 1024, 1024, fibre('#c99a62', 41, true), [1, 1]);
+  /* the corrugated board's cut edge: flutes as alternating light and dark arches */
+  const fluteTex = CH.canvasTex(THREE, 512, 32, (g, w, h) => { g.fillStyle = '#b5844e'; g.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 8) { const gr = g.createLinearGradient(x, 0, x + 8, 0); gr.addColorStop(0, '#6e4422'); gr.addColorStop(0.5, '#e2b27a'); gr.addColorStop(1, '#6e4422'); g.fillStyle = gr; g.fillRect(x, 6, 8, h - 12); }
+    g.fillStyle = '#d9ab72'; g.fillRect(0, 0, w, 5); g.fillRect(0, h - 5, w, 5); }, [10, 1]);
+  /* a typed page: grey bars at type size, blurred so nothing is legible */
+  const pageTex = CH.canvasTex(THREE, 512, 662, (g, w, h) => { const r = CH.rng(77); g.fillStyle = '#f7f2e8'; g.fillRect(0, 0, w, h);
+    g.filter = 'blur(1.6px)'; g.fillStyle = 'rgba(52,44,70,0.42)';
+    let y = 70; for (let ln = 0; ln < 34 && y < h - 130; ln++) { if (r() < 0.12) { y += 14; continue; }
+      let x = 54 + (ln === 0 || r() < 0.08 ? 30 : 0); const end = w - 54 - (r() < 0.18 ? r() * 200 : r() * 18);
+      while (x < end) { const wl = 10 + r() * 34; g.fillRect(x, y, Math.min(wl, end - x), 6); x += wl + 6; } y += 15; }
+    g.filter = 'none'; });
+  const absTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const r = CH.rng(9); g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 9000; k++) { const v = 100 + r() * 60; g.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; g.fillRect(r() * w, r() * h, 1.5, 1.5); } }, [3, 3]);
+  absTex.colorSpace = THREE.NoColorSpace;
+
+  /* ---- materials ---- */
+  const M = (k, p) => K.mat(k, p, true);
+  const kraftM = M('kraft-corrugated-tray', { color: 0xffffff, map: kraftTex, bumpMap: kraftTex, bumpScale: 2.5, roughness: 0.9, sheen: 0.4, sheenColor: 0xffd9a8 });
+  const kraftIn = M('kraft-corrugated-tray-inner', { color: 0xf4e4cc, map: kraftTex, roughness: 0.92, sheen: 0.3, sheenColor: 0xffd9a8 });
+  const fluteM = M('kraft-corrugated-flute', { color: 0xffffff, map: fluteTex, roughness: 0.95 });
+  const absM = M('black-abs-plastic-vhs', { color: 0x262038, roughness: 0.55, roughnessMap: absTex, metalness: 0, clearcoat: 0.25, clearcoatRoughness: 0.5 });
+  const absEdge = M('black-abs-plastic-vhs-door', { color: 0x1d1830, roughness: 0.4, metalness: 0, clearcoat: 0.5, clearcoatRoughness: 0.25 });
+  const smokeM = M('smoke-polycarbonate-window', { color: 0x7c84c8, roughness: 0.06, metalness: 0, clearcoat: 1, transparent: true, opacity: 0.26, depthWrite: false });
+  const shellM = M('smoke-polycarbonate-shell', { color: 0x9aa4e6, roughness: 0.06, metalness: 0, clearcoat: 1, transparent: true, opacity: 0.4, depthWrite: false });
+  const tapeM = M('oxide-tape-pack', { color: 0x2c160c, roughness: 0.32, metalness: 0.15, clearcoat: 0.6 });
+  const hubM = M('white-acetal-hub-plastic', { color: 0xf2efe8, roughness: 0.4 });
+  const baseM = M('black-abs-plastic-base', { color: 0x221c33, roughness: 0.6 });
+  const printM = M('photo-paper-back', { color: 0xfbf7ee, roughness: 0.5, clearcoat: 0.1, sheen: 0.2, sheenColor: 0xffffff });
+  printM.userData.txSurface = 'paper';
+  const printEdge = M('photo-paper-edge', { color: 0xeae4d8, roughness: 0.6 });
+  const bondM = M('bond-paper-stack', { color: 0xf3eee4, roughness: 0.85 });
+  const pageM = M('bond-paper-typed', { color: 0xffffff, map: pageTex, roughness: 0.85 });
+  pageM.userData.txSurface = 'paper';
+  const clipM = M('binder-clip-steel-paint', { color: 0x231c3a, metalness: 0.5, roughness: 0.32, clearcoat: 0.7, clearcoatRoughness: 0.15 });
+  const nickelM = M('nickel-wire-handle', { color: 0xe6e9ef, metalness: 1, roughness: 0.2 });
+  const screwM = M('steel-screw-head', { color: 0x8c8fa0, metalness: 1, roughness: 0.35 });
+
+  const rb = (w, h, d, r, mat, x, y, z, into, ry) => { const m = TXT.roundedBox(w, h, d, r, mat); m.position.set(x, y, z); if (ry) m.rotation.y = ry; into.add(m); return m; };
+  const disc = (rad, h, mat, x, y, z, into, seg) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, h, seg || 48), mat); m.position.set(x, y, z); into.add(m); return m; };
+
+  /* ---- THE TRAY: a kraft corrugated evidence tray, folded walls with the cut flute edge on top ---- */
+  const TW = 0.31, TD = 0.56, TH = 0.052, WT = 0.0055, FL = 0.004;
+  const tray = new THREE.Group();
+  rb(TW, FL, TD, 0.0015, kraftIn, 0, FL / 2, 0, tray);
+  for (const s of [-1, 1]) {
+    rb(WT, TH, TD, 0.0018, kraftM, s * (TW / 2 - WT / 2), TH / 2, 0, tray);
+    rb(TW - 2 * WT, TH, WT, 0.0018, kraftM, 0, TH / 2, s * (TD / 2 - WT / 2), tray);
+    const f1 = new THREE.Mesh(new THREE.PlaneGeometry(TD, WT * 0.9), fluteM); f1.rotation.set(-Math.PI / 2, 0, Math.PI / 2); f1.position.set(s * (TW / 2 - WT / 2), TH + 0.0003, 0); tray.add(f1);
+    const f2 = new THREE.Mesh(new THREE.PlaneGeometry(TW - 2 * WT, WT * 0.9), fluteM); f2.rotation.x = -Math.PI / 2; f2.position.set(0, TH + 0.0003, s * (TD / 2 - WT / 2)); tray.add(f2);
+    /* the folded corner tabs, glued to the outside of the end walls */
+    for (const t of [-1, 1]) rb(0.05, TH * 0.92, 0.003, 0.001, kraftM, t * (TW / 2 - 0.03), TH * 0.46, s * (TD / 2 + 0.0015), tray);
+  }
+  /* the outer corner seams where the board folds, and a slightly crushed top edge: a few soft dents along each wall's lip */
+  { const seamM = M('kraft-fold-seam', { color: 0x8a5a30, roughness: 0.95 }), dentM = M('kraft-crushed-edge', { color: 0xd9b48a, map: kraftTex, roughness: 0.95 }), rr = CH.rng(5150);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) rb(0.0016, TH * 0.98, 0.0016, 0.0006, seamM, sx * (TW / 2 + 0.0002), TH * 0.49, sz * (TD / 2 + 0.0002), tray);
+    for (let k = 0; k < 9; k++) { const side = k % 4, t = (rr() - 0.5) * 0.8, w = 0.012 + rr() * 0.02;
+      if (side < 2) rb(WT + 0.0008, 0.0016, w, 0.0008, dentM, (side ? 1 : -1) * (TW / 2 - WT / 2), TH - 0.0006, t * TD, tray);
+      else rb(w, 0.0016, WT + 0.0008, 0.0008, dentM, t * TW, TH - 0.0006, (side === 2 ? 1 : -1) * (TD / 2 - WT / 2), tray); } }
+  /* a thumb notch cut in the front wall, so the board's thickness shows */
+  rb(0.07, 0.016, WT + 0.002, 0.006, M('kraft-notch-shadow', { color: 0x7a4f2a, roughness: 0.95 }), 0, TH - 0.006, TD / 2 - WT / 2, tray);
+
+  const kinds = [];
+  const lie = (g, x, z, ry, kind) => { g.position.set(x, FL, z); g.rotation.y = ry; g.userData.kind = kind; tray.add(g); kinds.push(g); return g; };
+
+  /* TEXT DOCUMENTS: letter pages at true size, a few sheets fanned, the top one typed, a binder clip on the head */
+  { const g = new THREE.Group(), PW = 0.216, PD = 0.279;
+    rb(PW, 0.0024, PD, 0.0008, bondM, 0, 0.0012, 0, g);
+    const s2 = rb(PW, 0.0004, PD, 0.0002, bondM, 0.004, 0.0026, 0.003, g, -0.035);
+    const top = new THREE.Mesh(new THREE.BoxGeometry(PW, 0.0004, PD), [bondM, bondM, pageM, bondM, bondM, bondM]); top.position.set(-0.002, 0.0031, -0.001); top.rotation.y = 0.012; g.add(top);
+    /* the binder clip, a folded steel throat across the head of the stack, its two nickel handles folded down over the page */
+    const CW = 0.041, sh = new THREE.Shape();
+    sh.moveTo(-0.013, 0); sh.lineTo(0.013, 0); sh.quadraticCurveTo(0.014, 0.0012, 0.006, 0.0135); sh.lineTo(-0.006, 0.0135); sh.quadraticCurveTo(-0.014, 0.0012, -0.013, 0);
+    const cg = new THREE.ExtrudeGeometry(sh, { depth: CW, bevelEnabled: true, bevelThickness: 0.0008, bevelSize: 0.0008, bevelSegments: 3, curveSegments: 12 });
+    cg.translate(0, 0, -CW / 2); cg.rotateY(Math.PI / 2);
+    const clip = new THREE.Mesh(cg, clipM); clip.position.set(0, 0.0005, -PD / 2 + 0.008); g.add(clip);
+    { const z0 = -PD / 2 + 0.008, yT = 0.0136;
+      for (const s of [1, -1]) { const yF = s > 0 ? 0.0046 : -0.0012, L = s > 0 ? 0.036 : 0.017;
+        g.add(TXT.tube([[-0.0145, yT, z0], [-0.016, (yT + yF) / 2 + 0.002, z0 + s * L * 0.5], [-0.016, yF, z0 + s * L * 0.92], [-0.012, yF, z0 + s * L], [0.012, yF, z0 + s * L], [0.016, yF, z0 + s * L * 0.92], [0.016, (yT + yF) / 2 + 0.002, z0 + s * L * 0.5], [0.0145, yT, z0]], 0.0011, nickelM, { segments: 48, radial: 8 })); } }
+    lie(g, -0.004, -0.125, 0.04, 'text');
+    g.userData.labelAt = [0, 0.0035, 0.114]; }
+
+  /* VIDEO: a VHS cassette at true size, the reel side up, its two tape packs seen through the smoke window */
+  { const g = new THREE.Group(), VW = 0.187, VH = 0.025, VD = 0.103;
+    { const b = TXT.roundedBox(VW, VH, VD, 0.0042, absM, { segments: 6 }); b.position.set(0, VH / 2, 0); g.add(b); }
+    /* the spine on the near long face: a recessed label well with a blank cream label, no text */
+    rb(0.15, 0.017, 0.0016, 0.0008, absEdge, -0.006, VH * 0.5, VD / 2 + 0.0002, g);
+    rb(0.142, 0.0128, 0.0012, 0.0005, M('blank-paper-label', { color: 0xf3ead8, roughness: 0.8 }), -0.006, VH * 0.5, VD / 2 + 0.0008, g);
+    /* the face's label recess beside the window, a shallow well the key's edge catches */
+    rb(0.15, 0.0012, 0.036, 0.002, absEdge, 0, VH - 0.0003, 0.031, g);
+    rb(0.142, 0.0008, 0.03, 0.0015, M('blank-paper-label', { color: 0xf3ead8, roughness: 0.8 }), 0, VH + 0.0001, 0.031, g);
+    rb(0.106, 0.0016, 0.05, 0.004, absEdge, 0, VH + 0.0004, -0.012, g);   /* the raised rim round the window */
+    rb(0.1, 0.0012, 0.044, 0.004, baseM, 0, VH + 0.0008, -0.012, g);                   /* the window's recess */
+    for (const [sx, rad] of [[-0.026, 0.0215], [0.026, 0.0155]]) {
+      disc(Math.min(rad, 0.0205), 0.0008, tapeM, sx, VH + 0.0012, -0.012, g, 64);
+      disc(0.0105, 0.001, hubM, sx, VH + 0.0015, -0.012, g, 36);
+      disc(0.0045, 0.0013, baseM, sx, VH + 0.0016, -0.012, g, 6);
+    }
+    rb(0.1, 0.0012, 0.044, 0.004, smokeM, 0, VH + 0.0022, -0.012, g);
+    for (const [x, z] of [[-0.084, -0.042], [0.084, -0.042], [-0.084, 0.04], [0.084, 0.04]]) disc(0.0028, 0.0006, screwM, x, VH + 0.0002, z, g, 20);
+    for (let k = 0; k < 7; k++) for (const s of [-1, 1]) rb(0.0016, 0.0009, 0.03, 0.0004, absEdge, s * (0.07 + k * 0.0034), VH + 0.0003, -0.02, g);   /* grip ribs at the ends */
+    lie(g, -0.03, 0.075, -0.1, 'video');
+    g.userData.labelAt = [0, 0.025, 0.031]; }
+
+  /* IMAGES: 4 by 6 prints at true size, a short stack lying face down so only their white backs show */
+  { const g = new THREE.Group(), PW = 0.152, PD = 0.102, r = CH.rng(406);
+    for (let k = 0; k < 7; k++) { const p = rb(PW, 0.0007, PD, 0.0003, k === 6 ? printM : (k % 2 ? printEdge : printM), (r() - 0.5) * 0.016 + k * 0.0012, 0.00035 + k * 0.00072, (r() - 0.5) * 0.012 - k * 0.001, g, (r() - 0.5) * 0.12); }
+    lie(g, -0.048, 0.206, 0.12, 'images');
+    g.userData.labelAt = [0.01, 0.006, -0.01]; }
+
+  /* AUDIO: a microcassette at true size, a smoke shell over two hubs and a tape pack */
+  { const g = new THREE.Group(), MW = 0.05, MH = 0.0075, MD = 0.033;
+    rb(MW, 0.0012, MD, 0.0008, baseM, 0, 0.0006, 0, g);
+    disc(0.0105, MH * 0.62, tapeM, -0.0118, 0.0012 + MH * 0.31, 0.001, g, 48);
+    disc(0.0065, MH * 0.62, tapeM, 0.0118, 0.0012 + MH * 0.31, 0.001, g, 48);
+    for (const sx of [-0.0118, 0.0118]) { disc(0.0042, MH * 0.8, hubM, sx, 0.0012 + MH * 0.4, 0.001, g, 24); disc(0.0016, MH * 0.82, baseM, sx, 0.0012 + MH * 0.41, 0.001, g, 6); }
+    rb(MW - 0.006, 0.0016, 0.006, 0.0006, baseM, 0, 0.0012 + 0.0008, MD / 2 - 0.004, g);   /* the head window at the front edge */
+    rb(MW, MH, MD, 0.0018, shellM, 0, MH / 2, 0, g);
+    for (const [x, z] of [[-0.021, -0.013], [0.021, -0.013], [0, 0.012]]) disc(0.0014, 0.0004, screwM, x, MH + 0.0001, z, g, 16);
+    g.scale.setScalar(1.5);   /* drawn a half again larger than true so it reads at feed size; illustrative */
+    lie(g, 0.09, 0.216, -0.22, 'audio');
+    g.userData.labelAt = [0, 0.008, 0]; }
+
+  /* ---- CONTACT: a soft occlusion under every object where it meets the tray floor, and under the tray on the counter ---- */
+  { const aoTex = CH.canvasTex(THREE, 128, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.55, 'rgba(255,255,255,0.75)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    const ao = (w, d, x, y, z, ry, col, op, into) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: aoTex, color: col, transparent: true, opacity: op, depthWrite: false }));
+      m.material.userData.txSurface = false; m.userData.txBevel = false; m.rotation.set(-Math.PI / 2, 0, ry); m.position.set(x, y, z); m.castShadow = false; m.receiveShadow = false; m.renderOrder = 1; into.add(m); return m; };
+    const sz = { text: [0.25, 0.31], video: [0.23, 0.15], images: [0.18, 0.13], audio: [0.1, 0.075] };
+    for (const k of kinds) { const s = sz[k.userData.kind]; ao(s[0], s[1], k.position.x, FL + 0.00015, k.position.z, k.rotation.y, 0x4a2410, 0.55, tray); }
+    ao(TW * 1.06, TD * 1.04, 0, 0.0004, 0, 0, 0x140a3c, 0.85, tray); }
+
+  /* ---- HONEST: count the kinds built, against the figure ---- */
+  { const seen = new Set(); tray.traverse((o) => { if (o.userData && o.userData.kind) seen.add(o.userData.kind); });
+    if (seen.size !== NK || kinds.length !== NK) throw new Error('the tray holds ' + seen.size + ' kinds in ' + kinds.length + ' objects, FIG.evidence_kinds says ' + NK);
+    const labs = document.querySelectorAll('.lab'); if (labs.length !== NK) throw new Error('labels ' + labs.length + ' != FIG.evidence_kinds ' + NK);
+    document.body.dataset.kinds = seen.size; }
+
+  tray.rotation.y = 0.035;
+  /* THE LID, lifted off and set down on the counter at the upper right, top up: a kraft slab with its skirt, a blank label panel */
+  const lid = new THREE.Group();
+  { const LW = TW + 0.012, LD = TD + 0.012, LH = 0.034;
+    rb(LW, 0.005, LD, 0.002, kraftM, 0, LH - 0.0025, 0, lid);
+    for (const sd of [-1, 1]) { rb(0.005, LH, LD, 0.0018, kraftM, sd * (LW / 2 - 0.0025), LH / 2, 0, lid); rb(LW, LH, 0.005, 0.0018, kraftM, 0, LH / 2, sd * (LD / 2 - 0.0025), lid);
+      for (const sz of [-1, 1]) rb(0.0016, LH * 0.98, 0.0016, 0.0006, M('kraft-fold-seam', { color: 0x8a5a30, roughness: 0.95 }), sd * (LW / 2 + 0.0002), LH * 0.49, sz * (LD / 2 + 0.0002), lid); }
+    rb(0.11, 0.0006, 0.07, 0.003, M('blank-paper-label', { color: 0xf3ead8, roughness: 0.8 }), 0.04, LH + 0.0003, 0.12, lid);
+    lid.position.set(TW * 0.5 + 0.35, 0, -TD * 0.5 - 0.075); lid.rotation.y = -0.5;
+    lid.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    TXT.add(R, lid); }
+  tray.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  shellM.depthWrite = false;
+  TXT.add(R, tray);
+
+  /* ---- the camera: a long macro lens raked over the tray's foot, sized so the tray fills the left column ---- */
+  let D = 1.6, ox = 0, oz = 0;
+  const place = () => { const from = [ox + D * Math.cos(EL) * Math.sin(AZ), D * Math.sin(EL), oz + D * Math.cos(EL) * Math.cos(AZ)]; TXT.frame(R, { fov: FOV, from, look: [ox, 0.02, oz] }); R.camera.updateMatrixWorld(true); };
+  for (let it = 0; it < 36; it++) {
+    place();
+    const q = CH.project(THREE, R, [0, 0.02, 0]), k = 2 * D * Math.tan(FOV * Math.PI / 360) / CH.H;
+    ox += (q[0] - TRAY_AT[0]) * k; oz += (q[1] - TRAY_AT[1]) * k / Math.sin(EL);
+    if (it % 3 === 2) { const rc = CH.rectOf(THREE, R, tray, 0); D *= rc[3] / TRAY_H; }
+  }
+  place();
+
+  TXT.deckRig(R, CH.rigSpec(W, 1.1, 4096), Object.assign(CH.rigOpts([0, 0, 0], { distance: 4, shadowFar: 10, normalBias: 0.002 }), { light: KEY }));
+  CH.unacne(R, 0.002);
+  R.scene.traverse((o) => { if (o.isDirectionalLight && o.castShadow) { o.color.set(0xffd2a0); o.intensity *= 1.25; o.shadow.bias = -0.0002; o.shadow.camera.near = 0.5; o.shadow.camera.updateProjectionMatrix(); } else if (o.isHemisphereLight || o.isAmbientLight) o.intensity *= 0.8; });
+
+  { const a = KEY.az * Math.PI / 180, e = KEY.el * Math.PI / 180, fl = new THREE.DirectionalLight(0xb294ff, 0.9);
+    fl.position.set(4 * Math.sin(a) * Math.cos(e), 4 * Math.sin(e) + 1.5, 4 * Math.cos(a) * Math.cos(e)); fl.castShadow = false; R.scene.add(fl); }
+  /* ---- the four pills, each pinned beside its object on the tray floor ---- */
+  const pin = (id, kind, dx, dy) => { const g = kinds.find((k) => k.userData.kind === kind); g.updateMatrixWorld(true);
+    const p = new THREE.Vector3(...g.userData.labelAt).applyMatrix4(g.matrixWorld); const q = CH.project(THREE, R, [p.x, p.y, p.z]);
+    const el = document.getElementById(id), bb = el.getBoundingClientRect(); el.style.left = Math.round(q[0] - bb.width / 2 + (dx || 0)) + 'px'; el.style.top = Math.round(q[1] - bb.height / 2 + (dy || 0)) + 'px'; return q; };
+  pin('lab-text', 'text', 0, 0); pin('lab-video', 'video', 0, 0); pin('lab-images', 'images', 0, 0); pin('lab-audio', 'audio', 0, -72);
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.56, fade: 190 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.4, height: 200 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

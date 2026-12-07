@@ -1,0 +1,231 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-07, frame 3 of 9, THE ROOM. A low close camera on a records cart in an aisle of plum steel records shelving:
+     the cart carries the FIG.uploaded cartons banded in bluebonnet, two to a tray, the only blue in the frame (a cold case homicide
+     uploaded to the platform). Directly behind it the nearest deck of the unit stands empty, FIG.uploaded slots in a row against a
+     dark back panel, while the rest of the FIG.unsolved_rough minus FIG.uploaded cartons fill the shelving falling soft behind. An
+     investigator holds the push bar at the frame's edge with his back to the lens. A warm window shaft lies across the floor.
+     Every count is read from window.FIG and checked against what was built. No legible text, no logo, no numeral, no face. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:150px; width:640px; text-align:left">Roughly 100 unsolved homicides, and four uploaded so far</h1>
+<p class="dek" data-follow="14" style="left:82px; width:600px; font-size:24px; line-height:1.38; text-align:left">Each box stands for one case, drawn to the rough count KRIV reported. The department is still in the early stages.</p>
+<div class="lab plain" id="lab-up" style="font-size:25px; background:rgba(36,22,78,0.45); color:#fff6ec">four uploaded</div>
+<div class="lab plain" id="lab-all" style="font-size:25px; background:rgba(36,22,78,0.45); color:#fff6ec">roughly 100 unsolved</div>
+<script>window.FIG = {"unsolved_rough": 100, "uploaded": 4};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-07-coldcase-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 48;
+const KEY = { az: 100, el: 24 };            /* late sun through the right wall's window, low and a little from behind, across the aisle onto the carton ends */
+const ROOM = { w: 5.2, d: 17.0, h: 3.0 };
+const WIN = { z0: -1.9, z1: 1.3, y0: 0.5, y1: 2.7 };   /* the window opening in the right wall */
+const PER = 4, LEVELS = 5;                  /* cartons per deck and loaded decks per unit: the chassis shelf's 1.22 m deck takes four */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The size of the job", counter: "03 / 09", src: "c8 c9 c10", fit: { min: 56, max: 66, maxLines: 3 } });
+  const FIG = window.FIG;
+  const ALL = FIG.unsolved_rough, UP = FIG.uploaded;
+  if (!(Number.isInteger(ALL) && Number.isInteger(UP) && ALL > UP && UP > 0)) throw new Error('FIG unsolved_rough and uploaded must be integers with unsolved_rough > uploaded > 0');
+  const SHELVED = ALL - UP;
+  /* THE SHELVING, computed: every case has a slot, so the slots are the rough count, in whole units */
+  const SLOTS_PER_UNIT = PER * LEVELS;
+  if (ALL % SLOTS_PER_UNIT !== 0) throw new Error('the rough count ' + ALL + ' does not fill whole shelving units of ' + SLOTS_PER_UNIT);
+  const UNITS = ALL / SLOTS_PER_UNIT;
+  if (UP > PER) throw new Error('the uploaded cartons must fit one emptied deck of ' + PER);
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 80, fog: 0, exposure: 1.25 });
+  const room = TXT.interior(R, { w: ROOM.w, d: ROOM.d, h: ROOM.h, floor: 'concrete', wall: 0xf0a06c, trim: 0x5a2f6a, window: null, ceiling: true, light: 0.6, tile: 3 });
+
+  /* ---- materials ---- */
+  const M = (k, p) => K.mat(k, p, true);
+  /* the floor: sealed concrete coated in a plum epoxy, its tooth and wear kept */
+  R.scene.traverse((m) => { if (m.isMesh && m.userData && m.userData.txGround && m.material) {
+    m.material.color = new THREE.Color(0xa070dc); m.material.roughness = 0.55; m.material.name = 'epoxy-floor-coat'; } });
+  /* the walls: painted block, apricot on the back wall, a deeper coral on the side walls */
+  const blockTex = (base, bump, plain) => CH.canvasTex(THREE, 1024, 512, (g, w, h) => {
+    g.fillStyle = bump ? '#909090' : base; g.fillRect(0, 0, w, h);
+    const r = CH.rng(bump ? 41 : 42), ch = h / 8, bw = w / 6;
+    if (!plain) for (let row = 0; row < 8; row++) { const y = row * ch;
+      g.fillStyle = bump ? '#3a3a3a' : 'rgba(90,40,60,0.28)'; g.fillRect(0, y, w, 3);
+      for (let x = (row % 2) * bw / 2; x < w + bw; x += bw) g.fillRect(x, y, 3, ch); }
+    for (let i = 0; i < 900; i++) { g.fillStyle = bump ? 'rgba(' + (r() < 0.5 ? '255,255,255' : '0,0,0') + ',0.25)' : 'rgba(' + (r() < 0.5 ? '255,240,220' : '120,50,60') + ',' + (0.03 + r() * 0.05) + ')';
+      const s = 1 + r() * 3; g.fillRect(r() * w, r() * h, s, s); }
+    if (!bump && plain) { const tg = g.createLinearGradient(0, 0, 0, h * 0.45); tg.addColorStop(0, 'rgba(150,110,215,0.85)'); tg.addColorStop(1, 'rgba(150,110,215,0)'); g.fillStyle = tg; g.fillRect(0, 0, w, h * 0.45); }
+    if (!bump) { const fg = g.createLinearGradient(0, h * 0.8, 0, h); fg.addColorStop(0, 'rgba(80,30,60,0)'); fg.addColorStop(1, 'rgba(80,30,60,0.18)'); g.fillStyle = fg; g.fillRect(0, h * 0.8, w, h * 0.2); } });
+  room.children.forEach((m) => { if (!m.isMesh) return;
+    const bb = new THREE.Box3().setFromObject(m), s = bb.getSize(new THREE.Vector3());
+    if (s.y < 0.5 && s.x > ROOM.w * 0.9) { m.material = new THREE.MeshStandardMaterial({ color: 0xc07090, roughness: 0.9, name: 'ceiling-paint' }); m.castShadow = true; return; }
+    if (s.y < ROOM.h * 0.9) return;
+    if (bb.min.x > 0 && s.z > ROOM.d * 0.9) { m.visible = false; return; }   /* replaced below by a wall with a window in it */
+    const back = s.x > ROOM.w * 0.9, t = blockTex(back ? '#f4a571' : '#e8805e', false, back), bt = blockTex('', true, back);   /* the far wall is skim coated, so no coursing runs through the dek */
+    bt.colorSpace = THREE.NoColorSpace;
+    [t, bt].forEach((x) => { x.wrapS = x.wrapT = THREE.RepeatWrapping; x.repeat.set((back ? s.x : s.z) / 2.4, back ? 1 : ROOM.h / 1.6); });
+    m.material = new THREE.MeshStandardMaterial({ map: t, bumpMap: bt, bumpScale: 1.5, roughness: 0.88, metalness: 0, name: 'painted-block-wall' });
+    m.material.userData.txSurface = 'paint'; });
+  { /* THE RIGHT WALL, rebuilt with an opening, CASTING: the only way the key enters the room is through the window, so its
+     * shaft lands where a window's would */
+    const t = 0.2, X = ROOM.w / 2, H = ROOM.h, D = ROOM.d, wt = blockTex('#e8805e', false), wb = blockTex('', true); wb.colorSpace = THREE.NoColorSpace;
+    const wm = new THREE.MeshStandardMaterial({ map: wt, bumpMap: wb, bumpScale: 1.5, roughness: 0.88, name: 'painted-block-wall' }); wm.userData.txSurface = 'paint';
+    const seg = (y0, y1, z0, z1) => { const m = TXT.roundedBox(t, y1 - y0, z1 - z0, 0.01, wm); m.position.set(X, (y0 + y1) / 2, (z0 + z1) / 2); m.castShadow = true; m.receiveShadow = true; R.scene.add(m); };
+    seg(0, WIN.y0, -D / 2, D / 2); seg(WIN.y1, H + 0.2, -D / 2, D / 2); seg(WIN.y0, WIN.y1, -D / 2, WIN.z0); seg(WIN.y0, WIN.y1, WIN.z1, D / 2);
+    const mull = K.mat('window-frame-alu-paint', { color: 0xf3ead8, metalness: 0.3, roughness: 0.45 }, true);
+    const bar = (w, h, d, y, z) => { const m = TXT.roundedBox(w, h, d, 0.01, mull); m.position.set(X - 0.02, y, z); m.castShadow = true; R.scene.add(m); };
+    for (let k = 0; k <= 3; k++) bar(0.14, WIN.y1 - WIN.y0, 0.06, (WIN.y0 + WIN.y1) / 2, WIN.z0 + k * (WIN.z1 - WIN.z0) / 3);
+    [WIN.y0, (WIN.y0 + WIN.y1) / 2, WIN.y1].forEach((y) => bar(0.16, 0.06, WIN.z1 - WIN.z0, y, (WIN.z0 + WIN.z1) / 2));
+  }
+
+  /* ---- THE SHELVING: UNITS boltless units, three on the back wall and the rest on the right, every slot one case ---- */
+  const shelfColor = 0xcdbfae;   /* warm galvanised steel: the only blue in the frame is the accent */
+  /* the unit behind the cart gives up the deck that shows just over the cart's load from this low lens */
+  const deckY = (k) => 0.1 + k * ((2.13 - 0.25) / LEVELS);
+  const emptyDeck = LEVELS - 2;
+  const emptySlots = []; for (let j = 0; j < UP; j++) emptySlots.push(emptyDeck * PER + j);
+  const EMPTY_UNIT = Math.min(2, UNITS - 1);
+  const units = [];
+  for (let u = 0; u < UNITS; u++) {
+    const sh = K.make('records_shelf', { decks: LEVELS + 1, boxes: PER, empty: u === EMPTY_UNIT ? emptySlots : [], bands: [], color: shelfColor, seed: 11 + u * 5 });
+    sh.rotation.y = Math.PI / 2; sh.position.set(-ROOM.w / 2 + 0.1 + 0.26, 0, 2.2 - u * 1.25);
+    sh.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    TXT.add(R, sh); TXT.contact(R, sh); units.push(sh);
+  }
+  { /* the emptied deck's back: a painted hardboard back panel in shadow, so the run of empty slots reads as a hole, not as wall */
+    const bpm = K.mat('hardboard-back-panel-paint', { color: 0x5a2638, roughness: 0.85 }, true);
+    const bp = TXT.roundedBox(1.14, deckY(emptyDeck + 1) - deckY(emptyDeck) - 0.03, 0.012, 0.004, bpm);
+    bp.position.set(0, (deckY(emptyDeck) + deckY(emptyDeck + 1)) / 2 - 0.02, -0.205); bp.receiveShadow = true; units[EMPTY_UNIT].add(bp);
+    /* the deck's slot dividers: galvanised file dividers between the FIG.uploaded empty positions, so the run reads as slots */
+    const dm = K.mat('galv-steel-slot-divider', { color: 0xd8ccbc, metalness: 0.6, roughness: 0.42 }, true);
+    const h = deckY(emptyDeck + 1) - deckY(emptyDeck) - 0.05, pitch = (1.22 - 0.06) / PER;
+    let nDiv = 0;
+    for (let k = 1; k < UP; k++) { const d = TXT.roundedBox(0.012, h, 0.42, 0.004, dm); d.position.set(-0.58 + k * pitch, deckY(emptyDeck) + h / 2, 0); d.castShadow = true; d.receiveShadow = true; units[EMPTY_UNIT].add(d); nDiv++; }
+    if (nDiv + 1 !== UP) throw new Error('the dividers mark ' + (nDiv + 1) + ' slots, FIG says ' + UP); }
+
+  /* ---- THE CART, square in front of the emptied deck, long side to the lens, push bar at the far end ---- */
+  const cart = K.make('records_cart', { color: 0xf1e6d2, seed: 3 });
+  const eu = units[EMPTY_UNIT].position;
+  const CX = eu.x + 0.23 + 0.45 + 0.25, CZ = eu.z;
+  cart.rotation.y = -Math.PI / 2; cart.position.set(CX, 0, CZ);
+  cart.traverse((o) => { if (!o.isMesh) return; o.castShadow = true; o.receiveShadow = true;
+    const n = (o.material && o.material.name) || '';
+    if (n === 'rubber') o.material = K.mat('caster-rubber-warm', { color: 0x2c1c24, roughness: 0.8 }, true);
+    else if (n === 'chrome') o.material = K.mat('galv-steel-caster-fork', { color: 0xd4c8ba, metalness: 0.85, roughness: 0.38 }, true); });
+  TXT.add(R, cart); TXT.contact(R, cart);
+  /* the cartons, two to a tray, each seated inside the tray's lips: FIG.uploaded of them */
+  const PER_TRAY = 2, TRAYS = [0.842, 0.322];
+  if (UP > PER_TRAY * TRAYS.length) throw new Error('FIG.uploaded ' + UP + ' cartons do not fit the cart two to a tray');
+  const onCart = [];
+  for (let i = 0; i < UP; i++) {
+    const b = K.make('records_box', { band: CH.ACCENT, lid: 'on', seed: 90 + i });
+    const col = i % PER_TRAY, tier = Math.floor(i / PER_TRAY);
+    b.position.set(CX + (CH.rng(31 + i)() - 0.5) * 0.02, TRAYS[tier], CZ + (col - (PER_TRAY - 1) / 2) * 0.5);   /* a hand's width between lids, so each band ends on its own carton */
+    b.rotation.y = Math.PI / 2 + (CH.rng(7 + i)() - 0.5) * 0.05;
+    b.userData.uploaded = true;
+    b.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    TXT.add(R, b); onCart.push(b);
+  }
+  { /* seated: every carton's footprint inside the tray it stands on */
+    cart.updateMatrixWorld(true);
+    onCart.forEach((b) => { b.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(b);
+      if (bb.min.z < CZ - 0.463 || bb.max.z > CZ + 0.463 || bb.min.x < CX - 0.238 || bb.max.x > CX + 0.238) throw new Error('a carton overhangs the tray'); }); }
+
+  /* ---- THE INVESTIGATOR at the push bar, on the frame's edge, his back to the lens ---- */
+  const cb = new THREE.Box3().setFromObject(cart);
+  const grip = [CX + 0.17, 1.0, cb.min.z + 0.014];
+  const mx = CX + 0.5, mz = cb.min.z - 0.36, yaw = Math.PI;
+  const pose = new THREE.Object3D(); pose.position.set(mx, 0, mz); pose.rotation.y = yaw; pose.updateMatrixWorld(true);
+  const gl0 = pose.worldToLocal(new THREE.Vector3(grip[0], grip[1], grip[2]));
+  const hand = [gl0.x, gl0.y, gl0.z], hands = gl0.x > 0 ? [hand, null] : [null, hand];
+  const man = K.make('person', { role: 'resident', pose: 'stand', seed: 23, shirt: 0xf3e4c8, trousers: 0x2a2440, hat: 'none', detail: 'full', headPitch: 0.05, hands });
+  man.position.set(mx, 0, mz); man.rotation.y = yaw;
+  const pant = new THREE.Color(0x2a2440);
+  man.traverse((o) => { if (!o.isMesh) return; o.castShadow = true; o.receiveShadow = true;
+    if (o.material && o.material.color && o.material.color.clone().sub(pant).r ** 2 + o.material.color.clone().sub(pant).g ** 2 + o.material.color.clone().sub(pant).b ** 2 < 0.01) {
+      const m = o.material.clone(); m.roughness = 1; m.metalness = 0; if ('clearcoat' in m) m.clearcoat = 0; if ('sheen' in m) { m.sheen = 0.6; m.sheenRoughness = 0.9; m.sheenColor = new THREE.Color(0x6a5a8a); }
+      m.name = 'trouser-wool-twill-fabric'; m.userData.txSurface = 'fabric'; o.material = m; } });
+  TXT.add(R, man); TXT.contact(R, man);
+
+  /* ---- HONEST: count what was built, against the figures ---- */
+  { let shelved = 0, banded = 0, cartN = 0;
+    units.forEach((u) => u.traverse((o) => { if (o.userData && o.userData.kit === 'records_box') shelved++; }));
+    onCart.forEach((b) => { if (b.userData.kit === 'records_box') cartN++; });
+    R.scene.traverse((o) => { if (o.userData && o.userData.kit === 'records_box') { let band = false; o.traverse((m) => { if (m.material && /cc-band/.test(m.material.name || '')) band = true; }); if (band) banded++; } });
+    const slots = units.reduce((a, u) => a + u.userData.slots, 0);
+    if (shelved !== SHELVED) throw new Error('the shelves hold ' + shelved + ' cartons, FIG says ' + SHELVED);
+    if (cartN !== UP || banded !== UP) throw new Error('the cart carries ' + cartN + ' cartons with ' + banded + ' banded, FIG says ' + UP);
+    if (slots !== ALL || slots - shelved !== UP) throw new Error('slots ' + slots + ', empty ' + (slots - shelved) + ', FIG says ' + ALL + ' and ' + UP);
+    document.body.dataset.shelved = shelved; document.body.dataset.cart = cartN; document.body.dataset.empty = slots - shelved; }
+
+  /* ---- the camera ---- */
+  /* low and close: 4.3 m off the shelf face on a 25 degree rake, the lens at 1.25 m, so the emptied deck shows just over the load */
+  const FACE = eu.x + 0.23, RAKE = 22 * Math.PI / 180;
+  const CAM = [FACE + 4.3 * Math.cos(RAKE), 1.32, eu.z + 4.3 * Math.sin(RAKE)], LOOK = [FACE + 0.45, 0.98, eu.z - 0.25];
+  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
+  R.camera.updateMatrixWorld(true);
+
+  /* ---- the light: the window's low warm key, a plum room fill, and a coloured environment for the enamel ---- */
+  TXT.deckRig(R, CH.rigSpec(W, 8, 4096), Object.assign(CH.rigOpts([-0.3, 1.0, -0.3], { distance: 22, shadowFar: 60, normalBias: 0.01 }), { light: KEY }));
+  CH.unacne(R, 0.01);
+  R.scene.traverse((o) => { if (o.isDirectionalLight && o.castShadow) { o.color.set(0xffc690); o.intensity *= 1.9; } });
+  { const es = new THREE.Scene();
+    es.add(new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x6a4ab0).multiplyScalar(0.55), side: THREE.BackSide })));
+    const pan = (w, h, col, i, p) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(i), side: THREE.DoubleSide })); m.position.set(...p); m.lookAt(0, 0, 0); es.add(m); };
+    pan(8, 6, 0xffd2a0, 3.0, [-12, 4, 3]);
+    pan(10, 6, 0xf4a571, 1.0, [0, 3, -12]);
+    pan(12, 4, 0x7a54b8, 1.1, [0, -6, 0]);
+    pan(6, 8, 0x9fb8ff, 0.9, [12, 4, 6]);
+    const pm = new THREE.PMREMGenerator(R.renderer); R.scene.environment = pm.fromScene(es, 0.03).texture; pm.dispose();
+    R.scene.environmentIntensity = 0.95; }
+  { const h = new THREE.HemisphereLight(0xffc9b0, 0x8a5ac0, 1.05); R.scene.add(h); }
+  { /* the window's light reaching the emptied deck: a warm spot on the key's own bearing from inside the room */
+    const a = KEY.az * Math.PI / 180, e = KEY.el * Math.PI / 180, at = [FACE - 0.2, (deckY(emptyDeck) + deckY(emptyDeck + 1)) / 2, eu.z], d = 3.4;
+    const sp = new THREE.SpotLight(0xffc690, 9, 0, 0.32, 0.7, 0); sp.position.set(at[0] + d * Math.sin(a) * Math.cos(e), at[1] + d * Math.sin(e), at[2] + d * Math.cos(a) * Math.cos(e));
+    sp.target.position.set(...at); sp.castShadow = true; sp.shadow.mapSize.set(2048, 2048); sp.shadow.bias = -0.0005; sp.shadow.normalBias = 0.01; R.scene.add(sp); R.scene.add(sp.target); }
+
+  /* ---- labels ---- */
+  const topUp = new THREE.Box3().setFromObject(cart);
+  CH.pin(THREE, R, 'lab-up', [CX + 0.14, 1.2, CZ - 0.22], -70, -58);   /* on the right-hand top carton's lid */
+  CH.pin(THREE, R, 'lab-all', [eu.x + 0.23, 2.12, eu.z - 1.5], -188, -60);   /* on the shelving's top run, right of the headline */
+  { const la = document.getElementById('lab-all'), r = la.getBoundingClientRect();
+    la.style.left = Math.round(Math.min(1000 - r.width, Math.max(600, parseFloat(la.style.left)))) + 'px'; la.style.top = Math.round(Math.max(280, Math.min(300, parseFloat(la.style.top)))) + 'px'; }
+  /* the sharp zone: the cart, its cartons, the man and the emptied deck; everything else falls soft */
+  const sharp = [CH.rectOf(THREE, R, cart, 30), CH.rectOf(THREE, R, man, 30)];
+  { const q = [[FACE, deckY(emptyDeck), eu.z - 0.6], [FACE, deckY(emptyDeck + 1), eu.z + 0.6], [FACE - 0.44, deckY(emptyDeck), eu.z + 0.6], [FACE - 0.44, deckY(emptyDeck + 1), eu.z - 0.6]].map((p) => CH.project(THREE, R, p));
+    const xs = q.map((p) => p[0]), ys = q.map((p) => p[1]); sharp.push([Math.min(...xs) - 30, Math.min(...ys) - 30, Math.max(...xs) - Math.min(...xs) + 60, Math.max(...ys) - Math.min(...ys) + 60]); }
+  onCart.forEach((b) => sharp.push(CH.rectOf(THREE, R, b, 20)));
+
+  TXT.weather(R, { grime: 0.4, height: 0.5, skip: [] });
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  { /* A SHORT DEPTH OF FIELD: the shelving behind falls soft, the cart, the man and the gap stay sharp */
+    const bc = document.createElement('canvas'); bc.width = CH.W * 2; bc.height = CH.H * 2; const b = bc.getContext('2d');
+    b.filter = 'blur(13px)'; b.drawImage(gl, 0, 0, bc.width, bc.height); b.filter = 'blur(28px)';
+    b.globalCompositeOperation = 'destination-out'; b.fillStyle = '#000';
+    sharp.forEach((r) => b.fillRect(r[0] * 2, r[1] * 2, r[2] * 2, r[3] * 2));
+    b.filter = 'none'; cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(bc, 0, 0); cx.restore();
+    ['.kick', '.count', '.tx-site', '.src'].forEach((sel) => CH.seat(cx, { sel, a: 0.52, fade: 90 })); }
+  CH.seat(cx, { a: 0.42, fade: 180 });
+  CH.seat(cx, { sel: '.hook', a: 0.68, fade: 120 });
+  CH.seat(cx, { sel: '.dek', a: 0.5, fade: 110 });
+  CH.seat(cx, { sel: '#lab-up', a: 0.45, fade: 50 }); CH.seat(cx, { sel: '#lab-all', a: 0.5, fade: 50 });   /* the dek sits over the lit far wall: a deeper seat so its halo reads as paper, not a rule */
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.45, height: 220 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

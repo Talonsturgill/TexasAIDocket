@@ -1,0 +1,216 @@
+{
+ "weighted_score": 7.31,
+ "judges": [
+  7.41,
+  7.39,
+  7.25
+ ],
+ "spread": 0.16,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.0,
+   "weight": 0.22,
+   "judges": [
+    7.0,
+    6.9,
+    7.2
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.5,
+   "weight": 0.12,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  "claim_integrity": {
+   "score": 7.5,
+   "weight": 0.2,
+   "judges": [
+    7.5,
+    8.0,
+    7.5
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.0,
+   "weight": 0.16,
+   "judges": [
+    7.3,
+    7.0,
+    7.0
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.0,
+    7.0
+   ]
+  },
+  "voice": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    7.0
+   ]
+  },
+  "variety": {
+   "score": 8.0,
+   "weight": 0.1,
+   "judges": [
+    8.0,
+    8.0,
+    7.5
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 1 refused on the threshold, not on a fault, and scored 7.41 against a 8.0 bar. That dissent is carried in the median",
+  "judge 2 refused on the threshold, not on a fault, and scored 7.39 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 7.25 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 1,
+   "score": 7.41,
+   "reason": "judge 1 refused on the threshold, not on a fault, and scored 7.41 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 2,
+   "score": 7.39,
+   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.39 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 3,
+   "score": 7.25,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.25 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "An extruded box building, a streaked wall face, and an accent-blue lid in the window on a frame declared accent-free.",
+     "fix": "Set the building back with contact and cornices, board-formed joints, and the window box's lid kraft or plum."
+    },
+    {
+     "judge": 2,
+     "problem": "A primitive box building, the lit window about 5 percent of the frame, a streaked seawall face, flat water with no foam.",
+     "fix": "Push in so the building fills the left half, board-formed concrete at the right UV scale, a foam line wrapping the rocks."
+    },
+    {
+     "judge": 3,
+     "problem": "A flat box of window holes; the lit window about 8 percent of the frame.",
+     "fix": "Push in and lower so the lit window with its banded box fills about a quarter of the frame."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The drawer reads as 4 of about 12 cards, a floating lid, under half the frame above a heavy plum band.",
+     "fix": "Lengthen the drawer for all the cards, eye level over the front lip at fov 14 to 18, the drawer filling the upper two thirds."
+    },
+    {
+     "judge": 2,
+     "problem": "A lid on two posts, tabs midway down the run, a high frontal camera.",
+     "fix": "A full single-bay cabinet, eye level over the front lip at fov 14 to 18, the four tabs nearest."
+    },
+    {
+     "judge": 3,
+     "problem": "Dead-on symmetrical shot, a lid on thin posts, a short evenly lit run.",
+     "fix": "Eye just over the front lip at fov 14 to 18, a longer drawer receding into soft focus, solid carcass sides and back, the four tabs as the sharp nearest plane."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The loupe reads as a bloom with a ring.",
+     "fix": "A domed clear lens, one specular arc, the dashes refracted about 2x, a contact shadow at the skirt."
+    },
+    {
+     "judge": 2,
+     "problem": "The loupe renders as a blown bloom with an offset dark ring; the dashes are not magnified.",
+     "fix": "A clear skirt and domed lens, one specular arc and no bloom, the dashes refracted about 2x, a contact ring under the foot."
+    },
+    {
+     "judge": 3,
+     "problem": "The loupe reads as a glowing blob with a detached dark ring.",
+     "fix": "A clear skirt with a bevelled rim and contact shadow, one specular arc, the dashes magnified about 2x, no bloom."
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Type on dark blurred plates; grainy card shadows.",
+     "fix": "A tight typeWash seat behind the lines only; more soft shadow samples."
+    },
+    {
+     "judge": 2,
+     "problem": "Blotchy violet washes behind the type read as smudged plates; the drawer bottom sinks under the site line.",
+     "fix": "A tight wash behind the headline only; raise the drawer about 8 percent."
+    },
+    {
+     "judge": 3,
+     "problem": "Smeared violet washes behind the type act as plates; blotchy card shadows.",
+     "fix": "A tight soft wash hugging the headline lines; a tighter key."
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 3,
+     "problem": "The shelves blur and can't be counted; the four empty slots are soft.",
+     "fix": "A raking three-quarter down one aisle with countable rows and a sharp four-slot gap behind the cart."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "A cropped orange lid slab top right; the VHS shows hub reels like an audio cassette.",
+     "fix": "Pull the lid fully into frame or remove it; give the VHS its real face."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 2,
+ "rounds": 2,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rung": 7.7,
+ "work_order": "no judge found a hard fail, and the median 7.31 is under this round's rung of 7.7. KEEP EDITING: fix the judges' named defects, re-render and re-score. At the round cap the finished deck ships whatever it scored. Start with the frames the judges charge the art for, in this order, slides 2, 9, 6, 1, 3, 4 (`artwork_weakest_frames`), one concrete change each",
+ "craft_floor": "pending, because a deck under its rung is sent back by the work order first"
+}

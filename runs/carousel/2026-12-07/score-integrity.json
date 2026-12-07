@@ -1,0 +1,74 @@
+{
+ "lens": "integrity",
+ "round": 3,
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.4,
+   "why": "Frames 8, 1 and 7 meet the bar; frame 3 holds at true scale. Frame 2's building reads as a pink post and beam lattice with no wall or glazing; frame 9's cabinet floats with no contact and the left runners stand off the drawer; frame 6 keeps a bloom halo left of the loupe; frame 4 crops the tray and gives the top right to a blank slab; stipple on the cover's card shadows. Landed: frame 1's plum field and drawer, frame 6's clear glass and darker magnified dashes, frame 2's lit window with its banded box and the resident."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.5,
+   "why": "The spine holds on all nine, bluebonnet rides the uploaded cases on 1, 3, 7 and 9, and the drawer bookends. The banded box in frame 2's window stretches the accent's one meaning to the selection; frame 6's teal on red wood sits outside the family."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 8.0,
+   "why": "Every numeral traces (100 c8, 4 c9, dates c1 and c7) and the vendor's material is attributed every time, with the manhours line held as a claim. Leaning: the department's account is KRIV journalism; c13 at medium confidence printed plainly; slide 5's 'transcribes, translates' firmer than c4's 'can'; slide 4's 'digital evidence' dek over analog cassettes; slide 3's count can't be verified in the frame. No hard fail."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 7.5,
+   "why": "What, who, where and the scale land, and the turn from 7 to 8 gives the stakes. No council action, cost, policy or date gives the reader a handle."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "The cover earns the swipe, the turn at 6 to 7 is real, the close returns to the drawer. Frames 4 and 5 both list four vendor items; frame 2 restates the cover's news."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "Clean and on the house rules. 'Veritone says' recurs four times and gives a release-summary register; little local texture."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "New subject and materials against the week. The marked subset of roughly 100 echoes December 4th's lit windows; Galveston was November 25th's place. No topic repeat."
+  }
+ ],
+ "weighted_score": 7.58,
+ "hard_fails": [],
+ "ship": true,
+ "one_sentence_fix": "Rebuild frame 2's building as a solid walled civic block and strip the accent off its box, and stand frame 9's cabinet on feet with contact and mate the runners to the drawer.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "problem": "An open beam lattice with no wall, glass or roof reads as scaffold; the accent band borrows the uploaded-case meaning.",
+   "fix": "A solid stucco block with dark glazing and a parapet, one warm window, a plain kraft lid on the box."
+  },
+  {
+   "slide": 9,
+   "problem": "The cabinet floats with no contact, the left runners stand off, top-loaded.",
+   "fix": "Legs and a contact shadow, runners mated to the drawer, a lower camera."
+  },
+  {
+   "slide": 6,
+   "problem": "A bloom halo left of the loupe; the skirt reads as a flat ring.",
+   "fix": "Clamp the paper's specular, a bevelled skirt with one arc and a dense contact."
+  },
+  {
+   "slide": 4,
+   "problem": "The tray cropped off the left and a blank slab top right; analog media under a 'digital evidence' dek.",
+   "fix": "Whole tray on a diagonal, its cast filling the slab's space."
+  }
+ ]
+}

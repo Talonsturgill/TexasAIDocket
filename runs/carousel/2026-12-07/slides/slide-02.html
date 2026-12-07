@@ -1,0 +1,319 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-07, frame 2 of 9, THE ISLAND, panel round 2 repair. Blue hour on the crest walk of Galveston's seawall,
+     the Gulf to the west under a periwinkle sky going apricot at the horizon. A pale stucco civic block, unsigned, stands over
+     the boulevard with every window dark but one. In that warm lit room, on a file cabinet, a records box carries the bluebonnet
+     band: the first case uploaded to the platform, the deck accent's one meaning and the only accent in the frame. A resident on
+     the crest walk has stopped and turned to look up at it, seen from behind. Drawn to illustrate, to no city's or maker's exact
+     design (the box is drawn at twice its carton size so it reads at feed size): no sign, no logo, no badge, no flag, no legible
+     text, no numeral, no face. FIG is empty and the frame draws no count. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:205px; width:400px; text-align:left">Galveston police selected Veritone Investigate, the vendor announced</h1>
+<p class="dek" data-follow="22" style="left:74px; width:390px; font-size:24px; line-height:1.4; text-align:left">Veritone announced the choice on November 19th. Its release says the platform will support active investigations and long running cold cases.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-07-coldcase-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE KEY: the deck's own bearing, az -55 (behind the lens on the Gulf side), dropped to a dusk sun 7 degrees up, so the
+ * concave face takes a last apricot rake and the island behind it is going blue, where one window can carry. */
+const KEY = { az: -55, el: 6 };
+const RC = 170;              /* the wall's plan radius, metres: the arc bends seaward as it runs away */
+const H = 5.2, WALK = 4.9;   /* the chassis seawall's height and crest walk */
+const SEA = 0.28;            /* the Gulf's level on the toe, metres above the sand */
+const FOV = 40;
+const HALL_S = 4, HALL_D = -10;   /* where the civic block stands: along the wall, and landward of its face */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The vendor's announcement", counter: "02 / 09", src: "c1 c2", fit: { min: 50, max: 64, maxLines: 4 } });
+  const FIG = window.FIG;
+  if (Object.keys(FIG).length !== 0) throw new Error('this frame draws no figure; FIG must be empty, got ' + JSON.stringify(FIG));
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.1, far: 4000, fog: 0.0024 });
+  const rng = CH.rng(20261207 + 2);
+  const M = (k, p) => K.mat(k, p, true);
+
+  /* ---- the arc: a point `s` metres along the wall line and `d` metres seaward of the face line, and the yaw there ---- */
+  const arc = (s, d) => { const th = s / RC, rr = RC - d; return [rr * Math.sin(th), RC - rr * Math.cos(th)]; };
+  const yawAt = (s) => -s / RC;
+  const placeOn = (obj, s, d, y) => { const p = arc(s, d); obj.position.set(p[0], y || 0, p[1]); obj.rotation.y += yawAt(s); return obj; };
+  const ribbon = (s0, s1, d0, d1, y, mat, uvLen) => { const pos = [], uv = [], idx = []; let n = 0;
+    for (let s = s0; s <= s1; s += 1.5) { const a = arc(s, d0), b = arc(s, d1); pos.push(a[0], y, a[1], b[0], y, b[1]); uv.push(s / uvLen, 0, s / uvLen, 1); if (n) idx.push(n - 2, n - 1, n, n - 1, n + 1, n); n += 2; }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, mat); m.userData.txWear = false; m.receiveShadow = true; R.scene.add(m); return m; };
+
+  /* ---- THE SEAWALL, the chassis model laid in 8 m pours round the arc, each pour a joint on the face ---- */
+  const wall = new THREE.Group();
+  const POUR = 8;
+  for (let s = -160; s <= 360; s += POUR) {
+    const seg = K.make('seawall', { length: POUR + 0.04, height: H, walk: WALK, stain: 1.5, seed: 11 + s });
+    placeOn(seg, s, 0, 0); wall.add(seg);
+  }
+  /* salt and sand: the concrete warmed a step toward the island's shell sand, the stain toward wet algae green */
+  /* THE FACE: board formed concrete, a seam every 0.3 m, salt bloom, rust and algae drips from the crest */
+  const facePaint = (bump) => (g, w, h) => { const r = CH.rng(bump ? 61 : 61);
+    g.fillStyle = bump ? '#b0b0b0' : '#eadcc8'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 90; k++) { const x = r() * w, y = r() * h, rr = 60 + r() * 220, gr = g.createRadialGradient(x, y, 0, x, y, rr);
+      gr.addColorStop(0, bump ? 'rgba(150,150,150,0.4)' : (r() < 0.5 ? 'rgba(255,246,232,0.22)' : 'rgba(190,168,140,0.16)')); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, 2 * rr, 2 * rr); }
+    for (let b = 0; b < 33; b++) { const x = b * w / 33;   /* vertical board-formed joints, one board 0.3 m wide */
+      g.fillStyle = bump ? 'rgba(40,40,40,0.9)' : 'rgba(120,98,80,0.5)'; g.fillRect(x, 0, 3, h);
+      g.fillStyle = bump ? 'rgba(220,220,220,0.5)' : 'rgba(255,250,240,0.3)'; g.fillRect(x + 3, 0, 2, h);
+      for (let k = 0; k < 60; k++) { const xx = x + 6 + r() * (w / 33 - 10), y = r() * h, l = 40 + r() * 200;
+        g.strokeStyle = bump ? 'rgba(90,90,90,0.25)' : 'rgba(150,126,100,' + (0.08 + r() * 0.12) + ')'; g.lineWidth = 1 + r() * 2; g.beginPath(); g.moveTo(xx, y); g.lineTo(xx + (r() - 0.5) * 2, y + l); g.stroke(); } }
+    if (!bump) for (let k = 0; k < 40; k++) { const x = r() * w, l = 120 + r() * 420, ww = 4 + r() * 14, gr = g.createLinearGradient(0, 0, 0, l);
+      const c = r() < 0.5 ? '140,96,70' : '96,104,80'; gr.addColorStop(0, 'rgba(' + c + ',0.22)'); gr.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = gr; g.fillRect(x, 0, ww, l); } };
+  const faceMap = CH.canvasTex(THREE, 1024, 1024, facePaint(false), [0.3, 0.3]); faceMap.wrapS = faceMap.wrapT = THREE.RepeatWrapping; faceMap.flipY = false;
+  const faceBump = CH.canvasTex(THREE, 1024, 1024, facePaint(true), [0.3, 0.3]); faceBump.colorSpace = THREE.NoColorSpace; faceBump.wrapS = faceBump.wrapT = THREE.RepeatWrapping; faceBump.flipY = false;
+  const faceM = M('seawall-board-formed-concrete', { color: 0xffffff, map: faceMap, bumpMap: faceBump, bumpScale: 1.2, roughness: 0.88 });
+  const stainM = M('seawall-tide-stain-concrete', { color: 0x8a8a6a, map: faceMap, bumpMap: faceBump, bumpScale: 1.2, roughness: 0.7 });
+  wall.traverse((o) => { if (!o.isMesh) return; const n = o.material && o.material.name || '';
+    /* the chassis extrudes its profile through rotateY(+90deg), which mirrors the profile in z: the curved face lands on the
+     * landward side and the walk on the beach side, against its own toe and curb. Mirrored back here, per mesh, so the
+     * concave face looks at the Gulf as the model's note says. The form line posts it stands off the face are hidden: the
+     * board seams and pour joints are in the face's own texture. */
+    if (o.geometry.type === 'ExtrudeGeometry') { o.scale.z = -1;
+      /* REAL METRES ON THE FACE: the chassis's box projection picks the top plane for the curved lower face and smears the map
+       * along it. Here u runs along the wall and v up it, both in metres over the texture's own 10 m tile, so every board is
+       * 0.3 m and no joint stretches. */
+      const P = o.geometry.attributes.position, uv = new Float32Array(P.count * 2);
+      for (let i = 0; i < P.count; i++) { uv[i * 2] = P.getX(i) / 3; uv[i * 2 + 1] = P.getY(i) / 3; }
+      o.geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }
+    if (/stain/.test(n) && o.geometry.type === 'ExtrudeGeometry') o.material = stainM; else if (/stain/.test(n)) o.visible = false;
+    /* the stepped toe boxes read as a tan plinth above the stones: the riprap is the toe here */
+    else if (/seawall/.test(n) && o.geometry.type !== 'ExtrudeGeometry' && o.position.y < 1) o.visible = false; else if (/seawall/.test(n)) o.material = faceM;
+    o.castShadow = true; o.receiveShadow = true; });
+  TXT.add(R, wall);
+
+  /* ---- THE RIPRAP: the kit bank's textured face under rounded, wet granite boulders laid on it round the arc ---- */
+  const rip = new THREE.Group();
+  for (let s = -160; s <= 360; s += POUR) {
+    const b = K.make('riprap_bank', { length: POUR + 0.3, top: 1.2, toe: -0.9, run: 5.4, stones: 0, seed: 300 + s });
+    placeOn(b, s, 3.3, 0); rip.add(b);
+  }
+  rip.traverse((o) => { if (o.isMesh && /rip-face/.test(o.material.name || '')) { o.material = o.material.clone(); o.material.color.set(0xd6b48a); } });   /* sand packed in the gaps */
+  TXT.add(R, rip);
+  /* a boulder: an icosphere pushed out of round by low noise, so every stone is rounded by the sea and none is a primitive */
+  const boulderGeo = (seed) => { const g = new THREE.IcosahedronGeometry(1, 3), p = g.attributes.position, r = CH.rng(seed), v = new THREE.Vector3();
+    const w = [0, 1, 2, 3, 4, 5].map(() => [r() * 6.28, r() * 6.28, r() * 6.28, 1.2 + r() * 1.6]);
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); let k = 1;
+      for (const [a, b, c, f] of w) k += 0.07 * Math.sin(f * v.x + a) * Math.sin(f * v.y + b) * Math.sin(f * v.z + c) * 1.6;
+      k += 0.12 * Math.max(0, v.x) - 0.08 * Math.max(0, -v.z);
+      v.multiplyScalar(k); v.y *= 0.62; p.setXYZ(i, v.x, v.y, v.z); }
+    g.computeVertexNormals(); return g; };
+  const graniteMap = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const r = CH.rng(808); g.fillStyle = '#d9cfcb'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 9000; k++) { const x = r() * w, y = r() * h, s = 1 + r() * 3.5, t = r();
+      g.fillStyle = t < 0.35 ? 'rgba(70,62,72,0.7)' : t < 0.6 ? 'rgba(232,170,160,0.6)' : t < 0.8 ? 'rgba(250,246,240,0.7)' : 'rgba(150,120,118,0.5)'; g.fillRect(x, y, s, s); } }, [2, 2]);
+  const wetGranite = M('granite-riprap-wet', { color: 0x7a6e64, map: graniteMap, roughness: 0.34, clearcoat: 0.08, clearcoatRoughness: 0.4 });
+  const dryGranite = M('granite-riprap-dry', { color: 0xb0a496, map: graniteMap, roughness: 0.72 });
+  const geos = [0, 1, 2, 3].map((k) => boulderGeo(41 + k * 13));
+  const lists = { wet: geos.map(() => []), dry: geos.map(() => []) };
+  const r2 = CH.rng(5150), wl = [];
+  for (let s = -150; s <= 350; s += 0.42) for (let row = 0; row < 9; row++) {
+    if (r2() < 0.25) continue;
+    const f = (row + r2() * 0.9) / 9, d = 3.4 + f * 5.4, y = 1.2 - f * 2.1 + 0.18, sc = 0.3 + r2() * 0.34;
+    if (y < SEA - 0.55) continue;
+    const p = arc(s + (r2() - 0.5) * 0.4, d), m = new THREE.Matrix4().compose(new THREE.Vector3(p[0], y, p[1]),
+      new THREE.Quaternion().setFromEuler(new THREE.Euler((r2() - 0.5) * 0.5, r2() * 6.28, (r2() - 0.5) * 0.5)), new THREE.Vector3(sc * (0.9 + r2() * 0.5), sc, sc * (0.8 + r2() * 0.4)));
+    (y < SEA + 0.75 ? lists.wet : lists.dry)[Math.floor(r2() * 4)].push(m);
+    if (Math.abs(y - SEA) < 0.35) wl.push([p[0], p[1], sc]);
+  }
+  const stones = new THREE.Group();
+  for (const [key, mat] of [['wet', wetGranite], ['dry', dryGranite]]) geos.forEach((g, i) => { const L = lists[key][i]; if (!L.length) return;
+    const im = new THREE.InstancedMesh(g, mat, L.length); const c = new THREE.Color();
+    L.forEach((m, j) => { im.setMatrixAt(j, m); im.setColorAt(j, c.setHSL(0.02 + r2() * 0.05, 0.05 + r2() * 0.08, 0.5 + r2() * 0.3)); });
+    im.castShadow = true; im.receiveShadow = true; stones.add(im); });
+  TXT.add(R, stones);
+
+  /* ---- THE ISLAND BEHIND THE CREST: the boulevard's ground at crest height, cut to the wall's own arc ---- */
+  { const sh = new THREE.Shape(), back = -WALK + 0.05;
+    for (let s = -160; s <= 200; s += 4) { const p = arc(s, back); if (s === -160) sh.moveTo(p[0], -p[1]); else sh.lineTo(p[0], -p[1]); }
+    for (let s = 200; s >= -160; s -= 8) { const q = arc(s, -260); sh.lineTo(q[0], -q[1]); } sh.closePath();
+    const g = new THREE.ShapeGeometry(sh, 4); g.rotateX(-Math.PI / 2);
+    const land = new THREE.Mesh(g, M('boulevard-asphalt', { color: 0x6a6070, roughness: 0.85 }));
+    land.position.y = H - 0.01; land.receiveShadow = true; TXT.add(R, land); }
+
+
+  /* ---- palms on the boulevard, kept left of the civic block so the sky over the Gulf stays open for the type ---- */
+  const crest = new THREE.Group();
+  for (let s = -90, k = 0; s <= -40; s += 11 + rng() * 4, k++) {   /* kept west of the type: a frond behind the headline reads as a strike through it */
+    const p = K.make('palm', { height: 7 + rng() * 3, skirt: false, seed: 40 + k });
+    placeOn(p, s, -WALK - 2.4 - rng() * 1.5, H); crest.add(p);
+  }
+  /* cobra head lamps along the crest, the arm over the walk, each coming on at dusk */
+  const lamps = [];
+  for (let s = -100, k = 0; s <= -10; s += 30, k++) {
+    const l = K.make('streetlight', { height: 8.2, reach: 2.0, seed: 90 + k });
+    l.rotation.y = Math.PI; placeOn(l, s, -0.9, H); crest.add(l); lamps.push(l);
+  }
+  crest.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  TXT.add(R, crest);
+
+  /* ---- THE CIVIC BLOCK: a modest two storey limestone block on the boulevard, unsigned, its front to the Gulf. Built the kit's
+   * way (metres, front +z, base on y 0): limestone piers and bands around deep window bays, bronze sunshades and mullions, dark
+   * dusk glass in every bay but one. ---- */
+  const hall = new THREE.Group();
+  const BW = 12.8, NBAY = 4, BAYW = BW / NBAY, FL = 3.8, HB = 3 * FL + 1.2, BD = 12, OW = BAYW - 0.7, SILL = 0.35, WH = 3.0, REC = 2.1;
+  /* WEATHERED PALE STUCCO: a cool cream with soft salt bloom, grey streaks run down from every sill and the cornice, a darker
+   * splash band at the foot */
+  const stuccoPaint = (bump) => (g, w, h) => { const r = CH.rng(bump ? 4242 : 4242);
+    g.fillStyle = bump ? '#808080' : '#ece6da'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 2600; k++) { const x = r() * w, y = r() * h, rr = 1 + r() * 3; g.fillStyle = bump ? 'rgba(' + (r() < 0.5 ? '40,40,40' : '220,220,220') + ',0.5)' : 'rgba(' + (r() < 0.5 ? '160,150,140' : '255,252,246') + ',0.25)'; g.fillRect(x, y, rr, rr); }
+    if (!bump) { for (let k = 0; k < 30; k++) { const x = r() * w, y = r() * h, rr = 40 + r() * 160, gr = g.createRadialGradient(x, y, 0, x, y, rr);
+        gr.addColorStop(0, r() < 0.5 ? 'rgba(200,192,178,0.18)' : 'rgba(255,255,250,0.2)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, 2 * rr, 2 * rr); }
+      for (let k = 0; k < 26; k++) { const x = r() * w, y0 = r() * h * 0.8, l = 60 + r() * 200, gr = g.createLinearGradient(0, y0, 0, y0 + l);
+        gr.addColorStop(0, 'rgba(110,104,100,0.22)'); gr.addColorStop(1, 'rgba(110,104,100,0)'); g.fillStyle = gr; g.fillRect(x, y0, 3 + r() * 10, l); } } };
+  const stMap = CH.canvasTex(THREE, 1024, 1024, stuccoPaint(false)), stBump = CH.canvasTex(THREE, 1024, 1024, stuccoPaint(true)); stBump.colorSpace = THREE.NoColorSpace;
+  const limeM = M('stucco-weathered-civic', { color: 0xf4efe6, map: stMap, bumpMap: stBump, bumpScale: 0.6, roughness: 0.92 });
+  const trimM = M('stucco-trim-shadowed', { color: 0xd8d0c4, map: stMap, roughness: 0.9 });
+  const bronzeM = M('bronze-anodised-mullion', { color: 0x4a3c34, metalness: 0.6, roughness: 0.4 });
+  const glassM = M('glass-dark-dusk', { color: 0x1a1f4e, metalness: 0.3, roughness: 0.07, clearcoat: 1, clearcoatRoughness: 0.05 }); glassM.userData.txSurface = false;
+  const hb = (w, h, d, mat, x, y, z, r) => { const m = TXT.roundedBox(w, h, d, r == null ? 0.04 : r, mat); m.position.set(x, y + h / 2, z); hall.add(m); return m; };
+  hb(BW, HB, BD - REC, limeM, 0, 0, -REC - (BD - REC) / 2, 0.08);                               /* the mass behind the bays */
+  for (let i = 0; i <= NBAY; i++) hb(0.7, HB, REC + 0.05, limeM, -BW / 2 + i * BAYW, 0, -REC / 2 + 0.02);   /* piers */
+  for (const [y0, y1] of [[0, SILL], [WH + SILL, FL + SILL], [FL + WH + SILL, 2 * FL + SILL], [2 * FL + SILL + WH, HB]]) hb(BW + 0.1, y1 - y0, REC + 0.1, limeM, 0, y0, -REC / 2, 0.03);
+  hb(BW + 0.7, 0.35, REC + 0.9, trimM, 0, HB, -REC / 2 + 0.1, 0.05);
+  for (let k = 1; k < 3; k++) hb(BW + 0.4, 0.16, REC + 0.45, trimM, 0, k * FL + SILL - 0.4, -REC / 2 + 0.15, 0.03);   /* floor line trims, each throwing a shadow line */                                  /* the cornice */
+  hb(3.2, 1.2, 2.2, M('galv-rooftop-unit', { color: 0xb8bec4, metalness: 0.5, roughness: 0.45 }), -4, HB + 0.35, -7);
+  const LIT = { k: 1, j: 0 };   /* the west end bay, so the block runs off to the east and the sky over the Gulf stays clear for the type */
+  const bayX = (j) => -BW / 2 + BAYW * (j + 0.5), sillY = (k) => k * FL + SILL;
+  for (let k = 0; k < 3; k++) for (let j = 0; j < NBAY; j++) {
+    const x = bayX(j), y = sillY(k);
+    hb(OW + 0.2, 0.07, 0.8, bronzeM, x, y + WH + 0.15, 0.25, 0.015);                                    /* sunshade */
+    if (k === LIT.k && j === LIT.j) continue;
+    const g = new THREE.Mesh(new THREE.PlaneGeometry(OW, WH), glassM); g.position.set(x, y + WH / 2, -0.4); hall.add(g);
+    hb(0.07, WH, 0.08, bronzeM, x, y, -0.36, 0.01);
+  }
+  /* THE LIT BAY: open to a warm room, a desk under the window and on it one records box with the bluebonnet band, the first
+   * case uploaded to the platform. The deck's accent appears here and nowhere else in the frame. */
+  const lx = bayX(LIT.j), floorY = LIT.k * FL, ly = sillY(LIT.k);
+  const roomM = new THREE.MeshStandardMaterial({ name: 'room-wall-lamplit', color: 0xffd6a0, emissive: 0xff9f50, emissiveIntensity: 1.1, roughness: 0.9 });
+  roomM.userData.txSurface = false;
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(OW + 0.1, WH + 0.2), roomM); back.position.set(lx, ly + WH / 2, -REC + 0.01); hall.add(back);
+  const floorM = M('room-floor-carpet', { color: 0x6a4a3a, roughness: 0.95 });
+  hb(OW, 0.05, REC, floorM, lx, floorY + 0.3, -REC / 2, 0.01);
+  /* a lateral file cabinet standing in the window, so the box on it sits in the middle of the light and reads against it */
+  const cab = new THREE.Group(); const steel = M('charcoal-powder-coat-cabinet', { color: 0x3a3542, metalness: 0.35, roughness: 0.5 }), CABH = 1.0;
+  { const body = TXT.roundedBox(1.0, CABH, 0.5, 0.02, steel); body.position.y = CABH / 2; cab.add(body);
+    for (let k = 0; k < 3; k++) { const pull = TXT.roundedBox(0.3, 0.025, 0.03, 0.008, CH.galvMat(K)); pull.position.set(0, CABH * (k + 0.75) / 3.2, 0.26); cab.add(pull); } }
+  cab.position.set(lx + 0.15, floorY + 0.32, -0.75); hall.add(cab);
+  const rbox = K.make('records_box', { band: CH.ACCENT, lid: 'on', seed: 3 });
+  /* the box drawn at twice its carton size so it reads in the window at feed size; drawn to illustrate */
+  rbox.scale.setScalar(2.0); rbox.rotation.y = 0.12; rbox.position.set(lx + 0.15, floorY + 0.32 + CABH, -0.75); hall.add(rbox);
+  const boxFill = new THREE.PointLight(0xffc890, 6, 2.2, 2); boxFill.position.set(lx + 0.6, floorY + 0.32 + CABH + 0.5, -0.1); hall.add(boxFill);
+  let accentCount = 0; rbox.traverse((o) => { if (o.isMesh && /cc-band-/.test(o.material.name || '')) accentCount++; });
+  if (accentCount !== 1) throw new Error('the frame carries exactly one accent band, the first uploaded case; found ' + accentCount);
+  const lampIn = new THREE.PointLight(0xffb468, 18, 5, 2); lampIn.position.set(lx - 0.6, floorY + 2.2, -0.6); hall.add(lampIn);
+  hall.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  back.castShadow = false;
+  placeOn(hall, HALL_S, HALL_D, H);
+  TXT.add(R, hall);
+  hall.updateMatrixWorld(true);
+  const winWorld = new THREE.Vector3(lx, ly + WH / 2, 0).applyMatrix4(hall.matrixWorld);
+
+  /* ---- ONE RESIDENT on the crest, stopped and turned toward the lit window, seen from behind ---- */
+  const walker = K.make('person', { role: 'resident', pose: 'look_up', seed: 7, hat: 'cap', hatColor: 0xf2e6d0, shirt: 0xff9f62, trousers: 0x3a4a8a });
+  placeOn(walker, HALL_S + bayX(LIT.j) + 3.4, -4.0, H);
+  walker.rotation.y = Math.atan2(winWorld.x - walker.position.x, winWorld.z - walker.position.z);
+  walker.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  TXT.add(R, walker);
+
+  /* ---- THE SAND under the Gulf, and THE GULF on the toe: silty jade with a rippled surface ---- */
+  TXT.ground(R, { surface: 'dirt', color: 0xb89470, size: 2400, tile: 5, seed: 31 });
+  const ripple = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    const hf = new Float32Array(w * h), r = CH.rng(77), waves = [];
+    for (let k = 0; k < 14; k++) waves.push([1 + Math.floor(r() * 4), Math.floor(r() * 14) + 4, r() * 6.28, 0.4 + r()]);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let v = 0;
+      for (const [a, b, ph, amp] of waves) v += amp * Math.sin(2 * Math.PI * (a * x / w + b * y / h) + ph) / (a + b * 0.3);
+      hf[y * w + x] = v; }
+    const img = g.createImageData(w, h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const dx = hf[y * w + (x + 1) % w] - hf[y * w + (x - 1 + w) % w], dy = hf[((y + 1) % h) * w + x] - hf[((y - 1 + h) % h) * w + x];
+      const nx = -dx * 3, ny = -dy * 3, nz = 1, l = Math.hypot(nx, ny, nz), i = (y * w + x) * 4;
+      img.data[i] = (nx / l * 0.5 + 0.5) * 255; img.data[i + 1] = (ny / l * 0.5 + 0.5) * 255; img.data[i + 2] = (nz / l * 0.5 + 0.5) * 255; img.data[i + 3] = 255; }
+    g.putImageData(img, 0, 0);
+  });
+  ripple.colorSpace = THREE.NoColorSpace; ripple.wrapS = ripple.wrapT = THREE.RepeatWrapping; ripple.repeat.set(1400, 1400);
+  const gulfM = new THREE.MeshPhysicalMaterial({ name: 'gulf-water', color: 0x4f8c66, emissive: 0x245e40, emissiveIntensity: 0.9, roughness: 0.55, metalness: 0, normalMap: ripple, normalScale: new THREE.Vector2(0.2, 0.2), envMapIntensity: 0.05, clearcoat: 0, specularIntensity: 0.25 });
+  /* silty Gulf water is opaque: at the long lens's grazing angle a mirror would show only the horizon, so the jade body is kept and the sheen is cut */
+  gulfM.userData.txSurface = false;
+  const gulf = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000, 1, 1), gulfM);
+  gulf.rotation.x = -Math.PI / 2; gulf.position.set(0, SEA, 0); gulf.userData.txWear = false; gulf.receiveShadow = true; R.scene.add(gulf);
+
+  /* SURF: white water where the swell breaks on the stones, and broken lines of foam running in parallel to the wall */
+  const foamTex = (seed, dens) => { const t = CH.canvasTex(THREE, 2048, 128, (g, w, h) => {
+      const r = CH.rng(seed); g.clearRect(0, 0, w, h);
+      for (let k = 0; k < 1700 * dens; k++) { const x = r() * w, y = h * (0.5 + (r() - 0.5) * (0.3 + 0.5 * r() * r())), rr = 3 + r() * 14 * (1 - Math.abs(y / h - 0.5) * 1.5);
+        const gr = g.createRadialGradient(x, y, 0, x, y, rr); const a = 0.35 + r() * 0.6;
+        gr.addColorStop(0, 'rgba(255,255,255,' + a + ')'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+      g.globalCompositeOperation = 'destination-out';
+      for (let k = 0; k < 16 * dens; k++) { const x = r() * w, ww = 30 + r() * 140, gr = g.createLinearGradient(x - ww, 0, x + ww, 0);
+        gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.5, 'rgba(0,0,0,' + (0.5 + r() * 0.5) + ')'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - ww, 0, ww * 2, h); }
+    }); t.wrapS = THREE.RepeatWrapping; return t; };
+  const foamMat = (seed, dens) => { const m = new THREE.MeshStandardMaterial({ name: 'gulf-foam-' + seed, color: 0xfffaf2, emissive: 0xfff4ea, emissiveIntensity: 0.5, map: foamTex(seed, dens), alphaTest: 0.2, roughness: 0.7, side: THREE.DoubleSide });
+    m.userData.txSurface = false; return m; };
+  /* LACE: a white field holed by many small round cells, so what is left is the net of foam a broken wave leaves on the water */
+  const laceTex = (seed, holes, fade) => { const t = CH.canvasTex(THREE, 1024, 256, (g, w, h) => { const r = CH.rng(seed);
+      g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'destination-out';
+      for (let k = 0; k < holes; k++) { const x = r() * w, y = r() * h, rr = 3 + r() * r() * 22; g.fillStyle = 'rgba(0,0,0,1)'; g.beginPath(); g.ellipse(x, y, rr * 1.6, rr, 0, 0, 6.283); g.fill(); }
+      const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(fade, 'rgba(0,0,0,0.15)'); gr.addColorStop(1, 'rgba(0,0,0,1)');
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      for (let k = 0; k < 60; k++) { const x = r() * w, ww = 10 + r() * 60; g.fillStyle = 'rgba(0,0,0,' + (0.4 + r() * 0.6) + ')'; g.fillRect(x, h * (0.3 + r() * 0.7), ww, h); } });
+    t.wrapS = THREE.RepeatWrapping; return t; };
+  const laceMat = (seed, holes, fade) => { const m = new THREE.MeshStandardMaterial({ name: 'gulf-foam-lace-' + seed, color: 0xfdfbf6, emissive: 0xfff8ef, emissiveIntensity: 0.35, map: laceTex(seed, holes, fade), alphaTest: 0.3, roughness: 0.6, side: THREE.DoubleSide });
+    m.userData.txSurface = false; return m; };
+  ribbon(-150, 350, 4.4, 8.6, SEA + 0.03, laceMat(21, 1700, 0.55), 18);    /* the wash wrapping the toe stones, lacing out to sea */
+  ribbon(-150, 350, 10.5, 12.5, SEA + 0.02, laceMat(22, 2200, 0.6), 30);   /* the last wave's lace running back */
+  /* a collar of lace round each stone the water reaches, so the foam wraps the rock and doesn't lie beside it */
+  { const ringTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const r = CH.rng(31); const gr = g.createRadialGradient(w / 2, h / 2, w * 0.28, w / 2, h / 2, w / 2);
+      gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.6, 'rgba(255,255,255,0.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      g.globalCompositeOperation = 'destination-out'; for (let k = 0; k < 160; k++) { const x = r() * w, y = r() * h, rr = 2 + r() * 7; g.beginPath(); g.arc(x, y, rr, 0, 6.283); g.fill(); } });
+    const rm = new THREE.MeshStandardMaterial({ name: 'gulf-foam-collar', color: 0xfdfbf6, emissive: 0xfff8ef, emissiveIntensity: 0.35, map: ringTex, alphaTest: 0.4, roughness: 0.6, side: THREE.DoubleSide }); rm.userData.txSurface = false;
+    const geo = new THREE.PlaneGeometry(1, 1); geo.rotateX(-Math.PI / 2);
+    const im = new THREE.InstancedMesh(geo, rm, Math.max(1, wl.length));
+    wl.forEach((q, i) => im.setMatrixAt(i, new THREE.Matrix4().compose(new THREE.Vector3(q[0], SEA + 0.04, q[1]), new THREE.Quaternion(), new THREE.Vector3(q[2] * 4.2, 1, q[2] * 3.4))));
+    im.userData.txWear = false; R.scene.add(im); }
+
+  /* ---- the camera: standing in the shallows off the toe, looking back up the wall's arc to the block above the crest ---- */
+  const CAM = arc(HALL_S + bayX(LIT.j) + 10.4, 1.2), FROM = [CAM[0], H + 1.7, CAM[1]];
+  const hallC = new THREE.Vector3(0, HB * 0.5, -1).applyMatrix4(hall.matrixWorld);
+  const LOOK = CH.aim(THREE, R, TXT, FROM, [winWorld.x, winWorld.y, winWorld.z], 735, 470, FOV);
+  TXT.frame(R, { fov: FOV, from: FROM, look: LOOK });
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2people, { skyEl: 2, sunDisc: 0, glow: 0.7, zenith: 0x3a5ad0, horizon: 0xffbe9c, haze: 0xffc7a8, horizonGlow: 1.1 }));
+
+  TXT.deckRig(R, CH.rigSpec(W, 70, 4096), Object.assign(CH.rigOpts([0, 0, 0], { distance: 160, shadowFar: 360, normalBias: 0.03 }), { light: KEY }));
+  CH.unacne(R, 0.03);
+  R.scene.traverse((o) => { if (o.isDirectionalLight && o.castShadow) { o.color.set(0xffc49a); o.intensity *= 0.5; } });
+  R.scene.environmentIntensity = 1.15;
+  /* the lamps come on: a warm lens and a pool on the walk under each cobra head */
+  if (!(winWorld.y > H + 4)) throw new Error('the lit window must stand above the crest, got y ' + winWorld.y.toFixed(2));
+
+  TXT.contact(R, walker);
+  TXT.weather(R, { grime: 0.35, height: 1.6, mottle: 0.28, skip: [gulf] });
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.24, fade: 240 });
+  CH.seat(cx, { sel: '.dek', a: 0.44, fade: 130 });
+  CH.seat(cx, { sel: '.hook', a: 0.24, fade: 140 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.45, height: 220 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>
