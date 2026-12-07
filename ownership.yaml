@@ -351,6 +351,11 @@ rules:
   - path: "ledger/alerts.json"
     owner: daily
     note: The no-repeat ledger for subscriber emails. Never reused by the grid watch.
+  - path: "ledger/story_guard/**"
+    owner: daily
+    note: >-
+      The seven day story rule's override log (owner, December 7th, 2026). Each line is a repeat a
+      run let through as a major new development, with its written reason. Append only.
 
   # ---------------------------------------------------------------- what the RUN writes
   # Split from the machine's own files below, by the plain test of who actually writes it.

@@ -112,6 +112,8 @@ jobs:
           python3 scripts/upload_post_rest_test.py
           python3 scripts/upload_post_state_test.py
           python3 scripts/velocity/velocity.py --self-test
+          # The seven day story rule (owner, December 7th, 2026) replays the repeats of Nov 30 to Dec 7.
+          python3 scripts/story_guard.py self-test
 
       - name: Ownership self-test (prove the gate can go red)
         run: python3 scripts/shared/ownership_check.py --self-test

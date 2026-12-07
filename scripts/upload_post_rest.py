@@ -20,6 +20,7 @@ from datetime import datetime, timezone
 from upload_post_state import GitState
 import post_windows
 import caption_gate
+import story_guard
 from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
 
 BASE = 'https://api.upload-post.com/api'
@@ -1100,7 +1101,9 @@ def build(manifest):
     require(isinstance(manifest, dict), 'manifest must be an object')
     required = {'repository', 'edition_id', 'user', 'platform', 'placement',
                 'segment_index', 'media_type', 'media', 'title'}
-    require(required <= manifest.keys() <= required | {'options', 'mentions', 'site_page'}, 'invalid manifest fields')
+    require(required <= manifest.keys() <= required | {'options', 'mentions', 'site_page', 'story_major'}, 'invalid manifest fields')
+    require(not isinstance(manifest.get('story_major'), (dict, list)) and (manifest.get('story_major') is None or isinstance(manifest['story_major'], str)),
+            'story_major must be one sentence saying what changed')
     repo = manifest['repository']
     require(repo in BRANDS, 'repository is not an authorized daily routine')
     user, organization, routine = BRANDS[repo]
@@ -1572,6 +1575,129 @@ def x_series_duplicate(manifest, receipt_dir):
     return None
 
 
+STORY_CACHE = 'story-guard-coverage.json'
+STORY_CACHE_MINUTES = 15
+
+
+def story_coverage(receipt_dir, reader, now):
+    """Seven days of Texas posts, read once per edition run and kept beside its receipts.
+
+    Returns (items, note). A failed read never drops a post here: the pick-time check already ran,
+    so the ledger is compared and the receipt says the live read failed."""
+    cache = Path(receipt_dir) / STORY_CACHE
+    try:
+        saved = json.loads(cache.read_text(encoding='utf-8'))
+        read_at = post_windows.parse(saved.get('read_at'))
+        if read_at is not None and timedelta_minutes(now - read_at) < STORY_CACHE_MINUTES:
+            return [dict(i, at=post_windows.parse(i['at']), ids=set(i['ids'])) for i in saved['items']], 'coverage read this run'
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        pass
+    if reader is None:
+        return [], 'live coverage not read (dry run or offline); deck ledger only'
+    try:
+        items = story_guard.coverage(lambda route, query: read(route, query, reader), now)
+    except (RuntimeError, OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as error:
+        return [], 'live coverage unreadable (' + str(error)[:80] + '); deck ledger only, pick-time check stands'
+    try:
+        if Path(receipt_dir).is_dir():
+            cache.write_text(json.dumps({'read_at': post_windows.iso(now), 'items': [
+                dict(i, at=post_windows.iso(i['at']), ids=sorted(i['ids'])) for i in items]}), encoding='utf-8')
+    except OSError:
+        pass
+    return items, 'coverage read live'
+
+
+def timedelta_minutes(delta):
+    return delta.total_seconds() / 60
+
+
+def own_deliveries(manifest, receipt_dir, store):
+    """(request and job IDs, scheduled times) of this edition's other deliveries."""
+    ids, times = set(), []
+    for receipt in Path(receipt_dir).glob('upload-post-*.json'):
+        try:
+            info = json.loads(receipt.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            continue
+        identity = info.get('identity') if isinstance(info, dict) else None
+        if not isinstance(identity, dict) or identity.get('edition_id') != manifest['edition_id']:
+            continue
+        ids.update(v for v in (info.get('request_id'), info.get('job_id')) if isinstance(v, str) and v)
+        moment = post_windows.parse(info.get('provider_scheduled_date') or info.get('scheduled_for'))
+        if moment is not None and info.get('state') in {'SCHEDULED', 'ACCEPTED', 'UNKNOWN', 'PUBLISHED'}:
+            times.append(moment)
+    records = getattr(store, 'records', None)
+    if callable(records):
+        try:
+            for entry in records(manifest['edition_id']) or []:
+                result = entry.get('result') or {}
+                ids.update(v for v in (result.get('request_id'), result.get('job_id')) if isinstance(v, str) and v)
+        except (RuntimeError, OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired):
+            pass
+    return ids, times
+
+
+def story_text(manifest):
+    options = manifest.get('options') or {}
+    parts = [manifest.get('title') or '']
+    parts += [str(options.get(k) or '') for k in ('description', 'linkedin_description', 'facebook_description',
+                                                  'youtube_title', 'youtube_description', 'tiktok_description')]
+    return '\n'.join(p for p in parts if p)
+
+
+def story_gate(manifest, receipt_dir, landing, reader, store, now, can_pull=False):
+    """The owner's seven day rule (December 7th, 2026) at publish: no story or topic told in the last
+    seven days on any platform, and no copy of an edition on a later Central day than its first post.
+
+    A copy whose hot slot falls on the next day is pulled into the edition's own day when it still
+    can be (`can_pull`, every platform but the budgeted X extras and velocity X posts): it posts in
+    a few minutes rather than tomorrow. Returns the record kept in the receipt; 'allowed' False
+    means nothing is claimed or sent, and 'pull_in_to' is the new slot when one was pulled in."""
+    now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    edition = manifest['edition_id']
+    major = manifest.get('story_major')
+    major = major.strip() if isinstance(major, str) else None
+    ids, times = own_deliveries(manifest, receipt_dir, store)
+    record = {'edition_id': edition}
+    late = None
+    if landing is not None and times:
+        late = story_guard.spill(min(times), landing)
+    items, note = story_coverage(receipt_dir, reader, now)
+    record['coverage'] = note
+    # This edition's own posts, found live, also fix the day it first ran.
+    first_live = [i['at'] for i in items if i['ids'] & ids]
+    if landing is not None and first_live and late is None:
+        late = story_guard.spill(min(first_live + times), landing)
+    deck_date = edition if (manifest.get('repository') == 'Talonsturgill/TexasAIDocket'
+                            and re.fullmatch(r'\d{4}-\d{2}-\d{2}', edition or '')) else None
+    items = items + story_guard.ledger_items(story_guard.central_day(landing or now))
+    result = story_guard.check(story_text(manifest), items, landing or now, exclude_ids=ids,
+                               exclude_deck_date=deck_date)
+    allowed, reason = story_guard.decide(result, edition, major)
+    if late and not story_guard.exempt(edition):
+        first_day = min(first_live + times) if first_live else min(times)
+        soon = now + post_windows.timedelta(minutes=5)
+        if major and len(major) >= 20:
+            reason = 'major new development, late copy allowed: ' + major
+        elif can_pull and allowed and story_guard.central_day(soon) == story_guard.central_day(first_day):
+            record['pull_in_to'] = post_windows.iso(soon)
+            late = None
+        else:
+            allowed, reason = False, late
+    record.update(allowed=allowed, verdict=result['verdict'], reason=reason,
+                  matches=[m['verdict'] + ' ' + m['day'] + ' ' + m['why'][:80] + ': ' + m['headline'][:70]
+                           for m in result['matches'][:3]])
+    if allowed and major and (result['verdict'] != 'CLEAR' or late) and not story_guard.exempt(edition):
+        record['override'] = major
+        try:
+            story_guard.log_override({'at': post_windows.iso(now), 'edition_id': edition,
+                                      'platform': manifest.get('platform'), 'verdict': result['verdict'],
+                                      'late_copy': bool(late), 'reason': major, 'matches': record['matches']})
+        except OSError:
+            pass
+    return record
+
+
 def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=None, now=None,
            pending_reader=None):
     manifest, untagged = verify_mentions(manifest, send)
@@ -1649,6 +1775,22 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
                     slot_rule=note, window_confidence=(post_windows.VELOCITY_WINDOWS[manifest['platform']]
                                                        if post_windows.is_velocity(manifest['edition_id'])
                                                        else post_windows.table(manifest['platform'], manifest['placement']))['confidence'])
+    # The seven day story rule (owner, December 7th, 2026), before anything is claimed or sent.
+    landing = post_windows.parse(info.get('scheduled_for'))
+    story_reader = None if dry_run else (pending_reader or (transport if send is transport else None))
+    store = None if dry_run else (state_store or GitState(Path(__file__).resolve().parents[1], manifest['repository']))
+    gate = story_gate(manifest, receipt_dir, landing, story_reader, store, now,
+                      can_pull=not (x_extra or x_velocity))
+    info['story_check'] = gate
+    if not gate['allowed']:
+        return {'identity': identity, 'state': 'SKIPPED', 'skip_reason': 'story rule: ' + gate['reason'],
+                'story_check': gate}
+    if gate.get('pull_in_to'):
+        # The hot slot was tomorrow; the story runs today with the rest of its edition.
+        moment = post_windows.parse(gate['pull_in_to'])
+        fields['scheduled_date'] = gate['pull_in_to']
+        info.update(scheduled_for=gate['pull_in_to'], scheduled_local=post_windows.describe(moment),
+                    slot_rule='pulled into the edition\'s own day (seven day story rule); the hot slot was tomorrow')
     if dry_run:
         return {**info, 'state': 'DRY_RUN', 'fields': fields, 'media': media}
     require(receipt.parent.is_dir(), 'existing edition scratch directory required')
@@ -1657,7 +1799,6 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
     # local network-attempt marker; no POST is possible without that durable claim.
     require(not receipt.exists() and not receipt.is_symlink(),
             'delivery already attempted; reconcile existing receipt/history, never resubmit')
-    store = state_store or GitState(Path(__file__).resolve().parents[1], manifest['repository'])
     claim = store.claim(identity, fingerprint)
     info['social_claim'] = claim
     # A crash or local-write failure here leaves the remote UNKNOWN intent intact.
@@ -1743,7 +1884,7 @@ def main():
         result = upload(json.loads(Path(args.manifest).read_text()), args.receipt_dir, args.dry_run)
         print(canonical(result))
         if result['state'] == 'SKIPPED':
-            return 4  # 4 = skipped (not connected, no Pinterest board, or X budget full), nothing claimed or sent
+            return 4  # 4 = skipped (not connected, no Pinterest board, X budget full, or the seven day story rule), nothing claimed or sent
         return 0 if result['state'] == 'DRY_RUN' else 3  # 3 = reconciliation required, not publication success
     except (ValueError, OSError, RuntimeError, subprocess.TimeoutExpired) as error:
         print('BLOCKED: ' + str(error), file=sys.stderr)

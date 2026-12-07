@@ -253,7 +253,8 @@ Prepare one JSON manifest per logical destination in the existing ignored run sc
 `repository` (the full owner/repo above), `edition_id`, `user`, `platform`, `placement` (`feed` or
 `story`), `segment_index` (zero-based; 0 for feed), `media_type` (`video`, `photos` or `document`),
 `media` (ordered objects with local `path` and released `sha256`), `title`, and `options`
-containing the official REST fields. Keep YouTube title/description separate. Never include keys,
+containing the official REST fields, and `story_major` only when the seven day story rule let a
+repeat through as a major new development (the same reason given at the pick). Keep YouTube title/description separate. Never include keys,
 headers, signed upload URLs or credentials in a manifest. Only use documented REST field names
 (such as `target_linkedin_page_id` and YouTube `privacyStatus`), not MCP aliases such as platformOptions.
 
@@ -266,7 +267,9 @@ Exit 0 is a dry-run/read success. Every real upload exits 3, including an accept
 this means reconciliation is required, not a failed command or permission to retry. Read its
 receipt and poll the original request. Exit 2 is a blocker; preserve any existing receipt.
 Exit 4 means the helper skipped one of the five December 1st platforms (not connected, or no
-Pinterest board) and sent nothing. Record it as SKIPPED with its reason.
+Pinterest board), or skipped a post under the seven day story rule (`skip_reason` starts `story rule:`,
+a repeat of a story or beat told this week, or a copy that would land on a later Central day than the
+edition's first post), and sent nothing. Record it as SKIPPED with its reason; never post it by hand.
 
 ### X (Twitter) — OWNER UPDATE, NOVEMBER 30TH, 2026
 
@@ -767,10 +770,13 @@ for each first: a post that already has entries is reconciled only, never built 
 searches and reads, no panel. Find the freshest, most relevant Texas AI stories of the last 72 hours
 (news, filings, votes, money, launches, lawsuits, outages, people) from primary sources first, then
 strong outlets. Dedupe before you pick: `python3 scripts/velocity/velocity.py recent --days 7` lists
-what the brand posted lately on every platform, and today's deck `copy.json`, today's film title and
-the record's own coverage are off limits too, and so are the stories `config/oneoff_reserved.json`
+each story the brand told in the last seven days on every platform, published or queued, with the
+names, places and beats the seven day story rule matches on (owner, December 7th, 2026: no story and
+no topic twice in a week, "unless something is massive"). Today's deck `copy.json`, today's film title
+and the record's own coverage are off limits too, and so are the stories `config/oneoff_reserved.json`
 holds for one-off posts until its `expires` date (`recent` prints them as `reserved_for_oneoffs`, and
-`check-copy` refuses a post on one). Drop anything those already told, even from another angle.
+`check-copy` refuses a post on one). Drop anything those already told, even from another angle, and
+any story on a beat told this week.
 Pick the three that a Texan who follows this would forward, varied in place and kind. When fewer
 than three qualify, post fewer and say so; never pad with a weak or stale story.
 
@@ -807,7 +813,11 @@ conversational, TikTok short and spoken, YouTube a title plus a description, X o
 Bluesky plain and direct, Telegram a bold headline and two lines, Pinterest a searchable title and
 description (`"pinterest": {"title": ..., "description": ...}`, held to the helper's Pinterest search
 check). Write them in `out/velocity/<day>/<n>/copy_platforms.json` as `{"platforms": {...}}` and
-run `python3 scripts/velocity/velocity.py check-copy` on it; it must exit 0 before anything uploads.
+run `python3 scripts/velocity/velocity.py check-copy <copy_platforms.json> --edition <velocity id>` on it;
+it must exit 0 before anything uploads. Its `story` line is the seven day story rule: a story or beat
+told in the last seven days, including by this run's earlier velocity post, is refused; pick another
+story. Only a major new development passes, with `--major "<reason>"` (logged), and the same reason
+goes in each of the post's manifests as `story_major`.
 The owner's rules, enforced there and here: no em dashes, colons or semicolons, about 10% fewer
 commas than you would use, never the word "pattern", never "it's not X, it's Y", no follow-for-more
 or story-every-day line, no link in the post body. No sources line in any post body (owner,
@@ -2040,6 +2050,25 @@ python3 scripts/carousel/dedupe_check.py --item tx-2026-0125 \
 
 **`--item` is required**, the candidate's own docket item. Without it the thirty day rule can't
 run and the gate exits 2.
+
+**THE SEVEN DAY STORY RULE IS BINDING TOO (owner, December 7th, 2026: "We should not be covering
+the same story two days in a row ever... we shouldn't even talk about the same thing in a week...
+unless something is massive").** Before you decide, also run
+
+```
+python3 scripts/story_guard.py check --edition-id <date> --text "<candidate headline and its lead sentence>"
+```
+
+It reads every Texas post of the last seven days on every platform, published or queued (the film,
+the velocity posts, one-offs and X copies included, not only decks) and the deck ledger. Exit 3 is
+a repeat of a story or of its beat (robotaxis, autonomous trucks, ERCOT large loads and the like):
+pick another story and say in writing which candidate it refused. Only a major new development may
+pass, with `--major "<what is new and why it is major, 20 characters or more>"`; the reason is logged
+to `ledger/story_guard/overrides.jsonl`, and the same reason goes in every manifest of the edition
+as `story_major` or the publish helper refuses each post again. Exit 2 means the week of posts could
+not be read: run it again, never pick on an unchecked story. The publish helper runs the same check
+before every post and skips (exit 4) any post that repeats a story or would land on a later Central
+day than the edition's first post.
 
 **EXIT 3 IS THE THIRTY DAY RULE, AND IT IS BINDING (owner, 2026-10-03). Pick another story.** It
 fires when a deck in the window was built on the same docket item, when the candidate item's
@@ -3637,6 +3666,14 @@ The checklist:
     `python3 scripts/caption_gate.py audit --hours 30 --fix --log out/<date>/check_caption_audit.jsonl`
     and read live captions where the audit can't. If a post broke a rule, find why the gate or the
     read-back let it through and fix that.
+18. **Seven day story rule** (owner, December 7th, 2026: no story, and no topic, twice inside
+    seven days on any platform, unless something is massive). Run
+    `python3 scripts/story_guard.py recent` and read it for any story or beat that ran on two
+    different days this week, across the deck, the film, velocity posts and one-offs. Every Texas
+    publish receipt of the last 24 hours carries a `story_check`, every `story rule:` skip is
+    listed in the report with what it matched, and every `story_major` pass is in
+    `ledger/story_guard/overrides.jsonl` with its reason. If a repeat got out, find why the check
+    missed it and fix the check, not the post.
 
 **Fixing.** Anything broken gets fixed tonight, at its cause. Cut a fresh branch from the latest
 `main` named `claude/daily-check-<date>`, change only what the fix needs, commit under the lane
