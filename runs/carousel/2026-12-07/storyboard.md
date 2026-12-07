@@ -20,7 +20,7 @@ Base: THE COUNT. Four of roughly a hundred is the one measurement the story has,
 
 `assets/js/deck/2026-12-07-coldcase-bespoke.js`. LOOK V2, tone PEOPLE (`TXT.V2_WORLD.people`, v2people), bespoke. Apricot key, plum fill, periwinkle sky, shadows to the tone's plum, never black.
 
-THE ACCENT is bluebonnet #4E5FA8 and means ONE thing: a cold case homicide uploaded to the platform. Four lifted card tabs (1, 9), four banded boxes on the cart (3), four banded files at the desk (7). Never on a pill, a task, a leader, a vendor page, the seawall, a person, the sky or the type.
+THE ACCENT is bluebonnet, base material #4E5FA8, which renders and is declared #9282D2, and means ONE thing: a cold case homicide uploaded to the platform. Four lifted card tabs (1, 9), four banded boxes on the cart (3), four banded files at the desk (7). Never on a pill, a task, a leader, a vendor page, the seawall, a person, the sky or the type.
 
 THE MATERIAL CODE: Gulf blue powder coated steel (drawer, shelving), cream card stock, kraft corrugated board, walnut and lamp brass for the desk, salt stained seawall concrete and pink grey granite riprap for the island, black ABS and smoke polycarbonate for tapes, bond paper.
 
@@ -32,7 +32,7 @@ CONTINUITY: MOTIF_EVOLUTION, CAMERA_MOVE
 
 | token | hex | role |
 |---|---|---|
-| accent | #4E5FA8 | bluebonnet, a cold case homicide uploaded to the platform, only |
+| accent | #9282D2 | bluebonnet (base material #4E5FA8, renders #9282D2), a cold case homicide uploaded to the platform, only |
 | steel | #2F5F86 | Gulf blue powder coat, drawer and shelving |
 | kraft | #C49A6C | records cartons and the evidence envelope |
 | card | #F3EAD8 | index cards, paper |
@@ -80,7 +80,7 @@ primary_image:
   subject: "the four lifted bluebonnet tabs, A Gulf blue steel 3 by 5 index card drawer, the kit's index_card_drawer, at a low three quarter macro on the people studio sweep, filling at least half the fram"
   rect: [0, 0, 1080, 1350]
   bleeds: [left, right, top, bottom]
-accent: '#4E5FA8'
+accent: '#9282D2'
 claims: [c7, c8, c9]
 type:
   hook: "Galveston police are testing AI on their cold case homicides"
@@ -93,7 +93,7 @@ depth:
   cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
   subject_at: {X: 0, Z: 0}
 composition:
-  bands: "The artist places the type where this picture leaves quiet (top, over the sweep's quiet upper wall); the subject owns the rest of the frame with contact and shadow where it meets its ground."
+  bands: "Top third, the apricot sweep holding the headline and dek on tight seats. Middle third, the navy steel drawer running diagonally in with the four lifted bluebonnet cards casting across the flush run. Bottom third, the drawer's front and rolled lip leaving the frame left of the site line over a violet contact pool."
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: "the four lifted bluebonnet tabs"
 art:
@@ -124,7 +124,7 @@ primary_image:
   subject: "the curve of the seawall against the Gulf, The Galveston seawall from the beach at late afternoon under TXT.sky(R, 'v2people'): the chassis seawall model's concave face filling one side and curving away "
   rect: [0, 0, 1080, 1350]
   bleeds: [left, right, top, bottom]
-accent: '#4E5FA8'
+accent: '#9282D2'
 claims: [c1, c2]
 type:
   hook: "Galveston police selected Veritone Investigate, the vendor announced"
@@ -137,7 +137,7 @@ depth:
   cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
   subject_at: {X: 0, Z: 0}
 composition:
-  bands: "The artist places the type where this picture leaves quiet (in the sky, away from frame 1's top band); the subject owns the rest of the frame with contact and shadow where it meets its ground."
+  bands: "Top third, the blue hour sky holding the type at right and the lit civic block at left. Middle third, the concave seawall crest with the resident turned toward the one lit window. Bottom third, wet granite riprap with foam and the jade shallows filling to the frame edge."
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: "the curve of the seawall against the Gulf"
 art:
@@ -165,7 +165,7 @@ primary_image:
   subject: "the four banded boxes on the cart against the full shelves, A police records room built with TXT.interior: chassis records_shelf units holding FIG.unsolved_rough minus FIG.uploaded chassis records_box cartons, with FIG.u"
   rect: [0, 0, 1080, 1350]
   bleeds: [left, right, top, bottom]
-accent: '#4E5FA8'
+accent: '#9282D2'
 claims: [c8, c9, c10]
 type:
   hook: "Roughly 100 unsolved homicides, and four uploaded so far"
@@ -178,7 +178,7 @@ depth:
   cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
   subject_at: {X: 0, Z: 0}
 composition:
-  bands: "The artist places the type where this picture leaves quiet (top left over the back wall); the subject owns the rest of the frame with contact and shadow where it meets its ground."
+  bands: "Top third, the violet ceiling and the far wall holding the headline and dek at right. Middle third, teal shelving receding down the aisle with the emptied top deck on the near unit. Bottom third, the cart with four bluebonnet banded cartons, the investigator's hand on its bar, and the window shaft across the floor."
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: "the four banded boxes on the cart against the full shelves"
 art:
@@ -209,7 +209,7 @@ primary_image:
   subject: "the four objects of four kinds, A kraft evidence tray in plan as a material relief: a microcassette, a VHS cassette, a stack of 4 by 6 prints lying FACE DOWN, and typed pages under a binder cl"
   rect: [0, 0, 1080, 1350]
   bleeds: [left, right, top, bottom]
-accent: '#4E5FA8'
+accent: '#9282D2'
 claims: [c3]
 type:
   hook: "Veritone says audio, video, images and text sit in one place"
@@ -222,7 +222,7 @@ depth:
   cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
   subject_at: {X: 0, Z: 0}
 composition:
-  bands: "The artist places the type where this picture leaves quiet (a right or left column, over bare kraft); the subject owns the rest of the frame with contact and shadow where it meets its ground."
+  bands: "Top third, the open kraft tray's pages and the lifted lid at upper right. Middle third, the VHS and the prints in the tray with their pills. Bottom third, the microcassette on the tray floor and the headline and dek on the open violet laminate at right."
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: "the four objects of four kinds"
 art:
@@ -251,9 +251,9 @@ slide: 5
 layout: DIAGRAM
 primary_image:
   subject: "the laptop and its four outputs, A studio diagram on the people sweep: the kit laptop at the hub, a cassette, a VHS tape and a page tipped up around it, four satin tube leaders to four paper ou"
-  rect: [0, 0, 1080, 1350]
-  bleeds: [left, right, top, bottom]
-accent: '#4E5FA8'
+  rect: [40, 220, 1000, 680]
+  bleeds: [left, right]
+accent: '#9282D2'
 claims: [c4, c1]
 type:
   hook: "Veritone says its AI transcribes, translates, recognizes text and detects objects"
@@ -266,7 +266,7 @@ depth:
   cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
   subject_at: {X: 0, Z: 0}
 composition:
-  bands: "The artist places the type where this picture leaves quiet (bottom band, away from frame 4's column); the subject owns the rest of the frame with contact and shadow where it meets its ground."
+  bands: "Top third, the violet sweep wall curving down behind the two back easels and their pills. Middle third, the laptop hub with four cables to four paper outputs. Bottom third, the plum near floor holding the headline and dek."
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: "the laptop and its four outputs"
 art:
@@ -297,7 +297,7 @@ primary_image:
   subject: "the loupe on the caveat block, A close crop of a printed letter page on a walnut desk under raking window light. Greeked lines, nothing legible, the page's lower block where a caveat would si"
   rect: [0, 0, 1080, 1350]
   bleeds: [left, right, top, bottom]
-accent: '#4E5FA8'
+accent: '#9282D2'
 claims: [c5, c6]
 type:
   hook: "The manhours line is the vendor's claim, not a measurement"
@@ -310,7 +310,7 @@ depth:
   cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
   subject_at: {X: 0, Z: 0}
 composition:
-  bands: "The artist places the type where this picture leaves quiet (a left column over the desk's grain); the subject owns the rest of the frame with contact and shadow where it meets its ground."
+  bands: "Top third, the walnut desk and the headline column at left. Middle third, the release's pull quote in shade and the dek. Bottom third, the narrow shaft on the caveat block and the loupe standing on it over the leather blotter."
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: "the loupe on the caveat block"
 art:
@@ -336,9 +336,9 @@ slide: 7
 layout: FULL_BLEED
 primary_image:
   subject: "the hands and the page under the lamp, Night in a detective's office (TXT.interior, window dark periwinkle): the kit desk lit by a desk lamp, a kit person seated reading a page, seen over the shoulde"
-  rect: [0, 0, 1080, 1350]
-  bleeds: [left, right, top, bottom]
-accent: '#4E5FA8'
+  rect: [0, 700, 820, 650]
+  bleeds: [left, bottom]
+accent: '#9282D2'
 claims: [c11, c12]
 type:
   hook: "Every lead the platform flags gets checked by an investigator"
@@ -351,7 +351,7 @@ depth:
   cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
   subject_at: {X: 0, Z: 0}
 composition:
-  bands: "The artist places the type where this picture leaves quiet (upper left on the dark wall); the subject owns the rest of the frame with contact and shadow where it meets its ground."
+  bands: "Top third, the plum wall holding the headline and dek. Middle third, the lamp arm and the stacked files with their bluebonnet tabs. Bottom third, the investigator's hands on the open file and the lead slip under the lamp's pool, the laptop pushed away at right."
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: "the hands and the page under the lamp"
 art:
@@ -382,7 +382,7 @@ primary_image:
   subject: "the seal tape and the tag, A sealed kraft evidence envelope at macro as a material relief: the flap fold raised, a satin seal tape strip (never red) with a torn fibre end, a looped cotton"
   rect: [0, 0, 1080, 1350]
   bleeds: [left, right, top, bottom]
-accent: '#4E5FA8'
+accent: '#9282D2'
 claims: [c13]
 type:
   hook: "Evidence, corroboration and police work solve cases, the liaison says"
@@ -395,7 +395,7 @@ depth:
   cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
   subject_at: {X: 0, Z: 0}
 composition:
-  bands: "The artist places the type where this picture leaves quiet (lower left on bare kraft); the subject owns the rest of the frame with contact and shadow where it meets its ground."
+  bands: "Top third, the raised flap fold and the headline column at right. Middle third, the teal seal tape with its torn end and the figure eight string. Bottom third, the manila tag with its brass eyelet and the greeked custody grid."
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: "the seal tape and the tag"
 art:
@@ -421,9 +421,9 @@ slide: 9
 layout: FIGURE_SCALE
 primary_image:
   subject: "the four lifted cards in front of the long run, The same kit index_card_drawer as frame 1, pulled fully open on the people sweep, seen on a long lens straight down its length: the FIG.uploaded lifted bluebonn"
-  rect: [0, 0, 1080, 1350]
-  bleeds: [left, right, top, bottom]
-accent: '#4E5FA8'
+  rect: [280, 0, 520, 1030]
+  bleeds: [top]
+accent: '#9282D2'
 claims: [c14, c9, c10]
 type:
   hook: "Police plan to eventually run all their cold cases through it"
@@ -436,7 +436,7 @@ depth:
   cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
   subject_at: {X: 0, Z: 0}
 composition:
-  bands: "The artist places the type where this picture leaves quiet (bottom, on the sweep floor, a different place from frame 8); the subject owns the rest of the frame with contact and shadow where it meets its ground."
+  bands: "Top third, the far run of cards receding into soft focus on the sweep. Middle third, the four lifted bluebonnet cards and the drawer's navy front on its runners. Bottom third, the plum near floor holding the headline and dek."
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: "the four lifted cards in front of the long run"
 art:

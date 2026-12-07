@@ -25,14 +25,14 @@
     sky: { preset: "v2people" },
     ground: "#c8a77c",
     material: "#2f5f86",
-    accent: "#4E5FA8",
+    accent: "#9282D2",
     grade: TXLOOK.grade("people")
   });
 
   var N = {};
   N.KEY_SCALE = 1;
   N.W = 1080; N.H = 1350; N.SEED = 20261207; N.TONE = "people"; N.P = TXLOOK.palette("people"); N.INK = N.P.ink;
-  N.ACCENT = 0x4e5fa8;        /* bluebonnet: a cold case homicide uploaded to the platform, and nothing else */
+  N.ACCENT = 0x4e5fa8;        /* bluebonnet (the base material; lit and graded it reads #9282D2, the declared accent): a cold case homicide uploaded to the platform, and nothing else */
   N.KRAFT = 0xc49a6c; N.STEEL = 0x2f5f86; N.GALV = 0xb8c2ca; N.CONCRETE = 0xcfc6b8; N.CARD = 0xf3ead8; N.WALNUT = 0x6b4a33; N.GULF = 0x4f7f6e; N.INKLINE = 0x2a1e3e; N.PAPER = 0xf4ead8;
   N.canvasTex = function (THREE, w, h, paint, repeat) {
     var c = document.createElement("canvas"); c.width = w; c.height = h; var g = c.getContext("2d"); paint(g, w, h);
@@ -42,7 +42,7 @@
   };
   N.rng = function (seed) { var t = seed >>> 0; return function () { t = (t + 0x6D2B79F5) >>> 0; var r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; };
   /* the accent, emissive so the grade can't mute it. Use it only for what accent.json says it means. */
-  N.accentMat = function (K) { return K.mat("cc-accent", { color: N.ACCENT, emissive: N.ACCENT, emissiveIntensity: 0.15, metalness: 0.05, roughness: 0.5 }, true); };
+  N.accentMat = function (K) { return K.mat("cc-accent", { color: 0x2c3a96, emissive: 0x1c2470, emissiveIntensity: 0.12, metalness: 0.0, roughness: 0.62 }, true); };
   N.kraftMat = function (K) { return K.mat("cc-kraft", { color: N.KRAFT, metalness: 0, roughness: 0.88, sheen: 0.3, sheenColor: 0xe8c9a0 }, true); };
   N.steelMat = function (K) { return K.mat("cc-steel", { color: N.STEEL, metalness: 0.45, roughness: 0.42, clearcoat: 0.3 }, true); };
   N.galvMat = function (K) { return K.mat("cc-galv", { color: N.GALV, metalness: 1, roughness: 0.42 }, true); };
@@ -78,7 +78,7 @@
         var lid = new THREE.Group();
         K.box(W + 0.012, 0.05, D + 0.012, k, 0, 0, 0, 0.004, lid);
         K.box(W + 0.014, 0.004, D + 0.014, kraftDark, 0, 0.0, 0, 0, lid);
-        if (o.band != null) K.box(W + 0.015, 0.04, D + 0.015, K.mat("cc-band-" + o.band, { color: o.band, emissive: o.band, emissiveIntensity: 0.15, roughness: 0.55 }, true), 0, 0.006, 0, 0.003, lid);
+        if (o.band != null) K.box(W + 0.015, 0.04, D + 0.015, K.mat("cc-band-" + o.band, { color: 0x2c3a96, emissive: 0x1c2470, emissiveIntensity: 0.12, roughness: 0.62 }, true), 0, 0.006, 0, 0.003, lid);
         if (o.lid === "ajar") { lid.position.set(0.02, H - 0.012, 0.03); lid.rotation.set(-0.12, (r() - 0.5) * 0.2, 0.08); g.add(lid); }
         else if (o.lid !== "off") { lid.position.set((r() - 0.5) * 0.006, H - 0.03, (r() - 0.5) * 0.006); lid.rotation.y = (r() - 0.5) * 0.03; g.add(lid); }
         g.userData.lid = lid;
