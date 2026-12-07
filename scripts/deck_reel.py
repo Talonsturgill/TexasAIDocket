@@ -21,7 +21,8 @@ What it makes (the TYPESET Reel, used whenever clean plates exist):
   plus time to look at the art), never under 4.2 s. The cover holds longer and is fully set on the
   first frame, so the first frame works as the thumbnail.
 - The body copy stays in the carousel and the caption. Nine slides of body copy at a pace a
-  person can follow run past the 90 s Facebook allows a Reel.
+  person can follow run past the 90 s Facebook allows a Reel. What the voice reads is shown,
+  though, in the caption band below (December 7th, 2026).
 - A licensed music track (assets/reel/music.json, Kevin MacLeod, CC BY 4.0), levelled to about
   -15 LUFS under a limiter, fades out at the end, and is credited on the end card, as its licence
   asks. Which track is scripts/music_rotation.py's answer for the date and lane (owner, December
@@ -56,6 +57,19 @@ and a beat that cannot be made falls back to that track. Every build also writes
 `<out stem>_facebook.mp4` (or --facebook-out), which is the Reel itself with a sidecar saying what
 it plays, so Facebook gets the same music as every other platform. Pinterest stays silent.
 
+December 7th, 2026, growth review (findings 04-remotion move 1, 06-buildkit): the voice reads each
+headline and often the body's first sentence, and a muted viewer saw only the headline, so the
+body sentence was heard and never shown. A caption band now shows every spoken word, page by page,
+in pages of at most two lines, with the word being spoken in the accent colour. Type is 50 px
+Manrope, never under 44 px. The band stays inside the feed safe area measured in TexasAIDispatch
+video-engine/src/lib/safearea.ts (bottom 26 percent and right 15 percent reserved), so it lives in
+x 70 to 918 with its bottom edge at 1396 on the 1080x1920 frame, and a geometry check refuses the
+build before a frame renders if any page would leave it. Timing comes from the measured takes:
+inside each take the band finds the speech runs (pauses of 0.12 s or more) and spreads the words
+over speech time by letters, so page breaks land on real pauses; word times inside a run are
+modelled, not force aligned. The band is off on the end card and off when the Reel has no voice.
+Every lane that renders through build() gets it: the deck Reel, the velocity lane and the roundup.
+
 Without plates (the plate render failed), it falls back to the released slides whole, centred
 over a blurred copy of themselves, with the same reading-pace holds and the same music.
 It never edits the released artwork's content, never adds a claim, and never exceeds 88 seconds.
@@ -76,6 +90,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from dataclasses import dataclass
 from datetime import date as Date
 from pathlib import Path
 
@@ -117,6 +132,20 @@ HEAD_W = 930
 HEAD_MAX_H = 380
 ART_TOP = 700
 ART_FADE = 240
+
+# The caption band (December 7th, 2026). Feed safe area from TexasAIDispatch safearea.ts: nothing
+# below 74 percent of the height and nothing right of 85 percent of the width.
+SAFE_BOTTOM = int(H * (1 - 0.26))      # 1420, the feed's caption block starts below this
+SAFE_RIGHT = int(W * (1 - 0.15))       # 918, the button rail starts right of this
+CAP_LEFT = MARGIN_X
+CAP_BOTTOM = SAFE_BOTTOM - 24          # 1396, breathing room above the reserve
+CAP_PAD_X, CAP_PAD_Y = 26, 20
+CAP_SIZE = 50
+CAP_MIN_SIZE = 44
+CAP_LINE_H = 1.24
+CAP_MAX_LINES = 2
+CAP_MAX_WORDS = 9
+CAP_HOLD = 0.6                         # a page stays this long after its last word
 
 
 def font(name: str, size: int, axes: dict | None = None) -> ImageFont.FreeTypeFont:
@@ -453,6 +482,194 @@ def end_card(art: Image.Image, track: dict | None) -> np.ndarray:
     return np.asarray(base).astype(np.float32)
 
 
+# ---------------------------------------------------------------- caption band
+
+@dataclass
+class Word:
+    text: str
+    t0: float
+    t1: float
+
+
+@dataclass
+class Page:
+    words: list
+    lines: list            # word indices per line
+    t0: float
+    t1: float
+    size: int = CAP_SIZE
+
+
+def cap_font(size: int = CAP_SIZE) -> ImageFont.FreeTypeFont:
+    return font("Manrope-Var.ttf", size, {"Weight": 760})
+
+
+def speech_runs(take: np.ndarray, rate: int, floor_db: float = -40.0, gap: float = 0.12) -> list:
+    """(start, end) seconds of speech inside one take; a pause of `gap` or more splits runs."""
+    win = max(1, int(rate * 0.01))
+    n = len(take) // win
+    if n == 0:
+        return []
+    rms = np.sqrt(np.mean(take[:n * win].reshape(n, win) ** 2, axis=1) + 1e-12)
+    on = 20 * np.log10(rms) > floor_db
+    runs, start, quiet = [], None, 0
+    need = int(gap / 0.01)
+    for i, v in enumerate(on):
+        if v:
+            if start is None:
+                start = i
+            quiet = 0
+        elif start is not None:
+            quiet += 1
+            if quiet >= need:
+                runs.append((start * 0.01, (i - quiet + 1) * 0.01))
+                start, quiet = None, 0
+    if start is not None:
+        runs.append((start * 0.01, (n - quiet) * 0.01))
+    return [r for r in runs if r[1] - r[0] >= 0.05]
+
+
+def time_words(line: str, take: np.ndarray, rate: int, offset: float) -> list:
+    """Spread a line's words over the take's speech time, weighted by letters, skipping pauses."""
+    words = line.split()
+    if not words:
+        return []
+    runs = speech_runs(take, rate) or [(0.0, len(take) / rate)]
+    total = sum(b - a for a, b in runs)
+    weights = np.array([len(re.sub(r"\W", "", w)) + 1.5 + (1.2 if re.search(r"[.!?,]$", w) else 0)
+                        for w in words])
+    edges = np.concatenate([[0], np.cumsum(weights)]) / weights.sum() * total
+
+    def at(sp: float) -> float:
+        for a, b in runs:
+            if sp <= b - a + 1e-9:
+                return a + sp
+            sp -= b - a
+        return runs[-1][1]
+
+    return [Word(w, offset + at(edges[i]), offset + at(edges[i + 1])) for i, w in enumerate(words)]
+
+
+def cap_lines(texts: list, f: ImageFont.FreeTypeFont) -> list:
+    """Greedy line breaks for one page, as word indices per line."""
+    width = SAFE_RIGHT - CAP_LEFT - 2 * CAP_PAD_X
+    out, row = [], []
+    for i, t in enumerate(texts):
+        trial = " ".join(texts[j] for j in row + [i])
+        if row and f.getlength(trial) > width:
+            out.append(row)
+            row = [i]
+        else:
+            row.append(i)
+    if row:
+        out.append(row)
+    return out
+
+
+def paginate(words: list) -> list:
+    f = cap_font()
+    pages, cur = [], []
+
+    def flush():
+        if cur:
+            ws = [words[i] for i in cur]
+            pages.append(Page(ws, cap_lines([w.text for w in ws], f), ws[0].t0, ws[-1].t1))
+            cur.clear()
+
+    for i, w in enumerate(words):
+        if cur and (len(cap_lines([words[j].text for j in cur + [i]], f)) > CAP_MAX_LINES
+                    or len(cur) >= CAP_MAX_WORDS):
+            flush()
+        cur.append(i)
+        if re.search(r"[.!?]$", w.text) or (re.search(r",$", w.text) and len(cur) >= 4):
+            flush()
+    flush()
+    # A word too wide for the band at 50 px steps the page down, never under the 44 px floor.
+    width = SAFE_RIGHT - CAP_LEFT - 2 * CAP_PAD_X
+    for p in pages:
+        for size in range(CAP_SIZE, CAP_MIN_SIZE - 1, -2):
+            fs = cap_font(size)
+            lines = cap_lines([w.text for w in p.words], fs)
+            if len(lines) <= CAP_MAX_LINES and all(
+                    fs.getlength(" ".join(p.words[i].text for i in r)) <= width for r in lines):
+                p.size, p.lines = size, lines
+                break
+        else:
+            p.size = CAP_MIN_SIZE - 1    # flagged by caption_problems, which refuses the build
+    return pages
+
+
+def caption_pages(spoken: dict | None, starts: list, end_start: float) -> list:
+    """Every spoken word, paged, timed to its measured take. None spoken, no pages."""
+    if not spoken:
+        return []
+    rate = reel_voice.RATE
+    pages = []
+    for line, take, st in zip(spoken["lines"], spoken["takes"], starts):
+        if not line or take is None or not len(take):
+            continue
+        pages += paginate(time_words(line, np.asarray(take), rate, st + VOICE_LEAD))
+    # Hold each page until the next starts (no flicker in short pauses), at most CAP_HOLD after its
+    # last word, and never onto the end card.
+    for a, b in zip(pages, pages[1:]):
+        a.t1 = min(b.t0, a.t1 + CAP_HOLD)
+    if pages:
+        pages[-1].t1 += CAP_HOLD
+    for p in pages:
+        p.t1 = min(p.t1, end_start)
+    return [p for p in pages if p.t1 > p.t0]
+
+
+def render_band(page: Page, active: int, accent) -> tuple:
+    """(rgb float array, alpha float array, x0, y0) of one page with word `active` lit."""
+    f = cap_font(page.size)
+    lh = int(page.size * CAP_LINE_H)
+    rows = [" ".join(page.words[i].text for i in r) for r in page.lines]
+    text_w = max(f.getlength(r) for r in rows)
+    bw = int(min(SAFE_RIGHT - CAP_LEFT, text_w + 2 * CAP_PAD_X))
+    bh = int(lh * len(rows) + 2 * CAP_PAD_Y)
+    im = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, bw - 1, bh - 1), radius=18, fill=(8, 6, 15, 214))
+    d.rectangle((0, 12, 5, bh - 13), fill=tuple(accent) + (255,))
+    for li, r in enumerate(page.lines):
+        x = (bw - f.getlength(rows[li])) / 2
+        y = CAP_PAD_Y + li * lh
+        for j in r:
+            word = page.words[j].text
+            col = (tuple(accent) + (255,) if j == active else
+                   (246, 248, 252, 255) if j < active else (214, 220, 236, 255))
+            d.text((x, y), word, font=f, fill=col)
+            x += f.getlength(word + " ")
+    x0 = CAP_LEFT + (SAFE_RIGHT - CAP_LEFT - bw) // 2
+    y0 = CAP_BOTTOM - bh
+    arr = np.asarray(im).astype(np.float32)
+    return arr[..., :3], arr[..., 3:] / 255.0, x0, y0
+
+
+def caption_problems(pages: list) -> list:
+    """Every way a page would break the band's rules. Empty means the band may render."""
+    probs = []
+    if CAP_SIZE < CAP_MIN_SIZE:
+        probs.append(f"caption type {CAP_SIZE}px is under the {CAP_MIN_SIZE}px floor")
+    width = SAFE_RIGHT - CAP_LEFT - 2 * CAP_PAD_X
+    for p in pages:
+        words = " ".join(w.text for w in p.words)[:40]
+        if p.size < CAP_MIN_SIZE:
+            probs.append(f"the page {words!r} only fits under {CAP_MIN_SIZE}px")
+            continue
+        if len(p.lines) > CAP_MAX_LINES:
+            probs.append(f"the page {words!r} runs {len(p.lines)} lines")
+        f = cap_font(p.size)
+        if any(f.getlength(" ".join(p.words[i].text for i in r)) > width for r in p.lines):
+            probs.append(f"the page {words!r} is wider than the band")
+        rgb, _, x0, y0 = render_band(p, -1, (224, 149, 106))
+        h, w = rgb.shape[:2]
+        if x0 < CAP_LEFT or x0 + w > SAFE_RIGHT or y0 + h > SAFE_BOTTOM or y0 < ART_TOP:
+            probs.append(f"the band for {words!r} leaves the feed safe area at {x0},{y0} {w}x{h}")
+    return probs
+
+
 class Scene:
     """One slide: its backdrop, its art, its words, and how they move."""
 
@@ -575,6 +792,13 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
         starts.append(t0)
         t0 += h - FADE
     end_start = t0
+    pages = caption_pages(spoken, starts, end_start)
+    bad = caption_problems(pages)
+    if bad:
+        raise SystemExit("deck_reel: the caption band breaks its rules, so nothing was rendered. " +
+                         "; ".join(bad[:6]))
+    band_cache: dict = {}
+    band_frames = 0
     frames = int(round(seconds * FPS))
     with tempfile.TemporaryDirectory(prefix="deck_reel_") as tmpd:
         tmp = Path(tmpd)
@@ -610,6 +834,20 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
                 else:   # the incoming slide fades up over the outgoing one
                     a = ease(lt / FADE)
                     frame = frame * (1 - a) + f * a
+            page_i = (next((j for j, p in enumerate(pages) if p.t0 - 0.05 <= t < p.t1), None)
+                      if pages and t < end_start and frame is not None else None)
+            if page_i is not None:
+                pg = pages[page_i]
+                active = max([j for j, wd in enumerate(pg.words) if wd.t0 <= t] or [0])
+                if t > pg.words[-1].t1:
+                    active = len(pg.words)    # all spoken, none lit
+                key = (page_i, active)
+                if key not in band_cache:
+                    band_cache[key] = render_band(pg, active, accent)
+                rgb, alpha, bx, by = band_cache[key]
+                region = frame[by:by + rgb.shape[0], bx:bx + rgb.shape[1]]
+                frame[by:by + rgb.shape[0], bx:bx + rgb.shape[1]] = region * (1 - alpha) + rgb * alpha
+                band_frames += 1
             lt = t - end_start
             frame_p = frame
             if lt >= 0:
@@ -656,7 +894,14 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
                         "seconds": spoken["seconds"], "accuracy": spoken.get("accuracy"),
                         **({"soundcheck": spoken["soundcheck"]} if spoken.get("soundcheck") else {}),
                         **mix_facts}
-                       if spoken else {"used": False, "reason": voice_reason})}
+                       if spoken else {"used": False, "reason": voice_reason}),
+             "captions": ({"used": True, "pages": len(pages), "frames_with_band": band_frames,
+                           "size": CAP_SIZE, "smallest": min(p.size for p in pages),
+                           "band": {"left": CAP_LEFT, "right": SAFE_RIGHT, "bottom": CAP_BOTTOM},
+                           "last_cue_end": round(max(p.t1 for p in pages), 2),
+                           "end_card_starts": round(end_start, 2), "timing": "modelled within measured takes"}
+                          if pages else {"used": False,
+                                         "reason": "no voice track, so nothing is spoken to caption"})}
     if (v["width"], v["height"]) != (W, H):
         raise SystemExit(f"deck_reel: rendered {v['width']}x{v['height']}, not {W}x{H}")
     if dur > MAX_SECONDS + 0.3:
@@ -704,6 +949,7 @@ def rms_db(x: np.ndarray) -> float:
 
 
 def selftest() -> int:
+    global CAP_BOTTOM
     if not shutil.which("ffmpeg"):
         print("deck_reel selftest: ffmpeg missing")
         return 1
@@ -749,6 +995,8 @@ def selftest() -> int:
         a = build(slides, t / "reel.mp4", t / "copy.json", plates, Date(2026, 12, 3), voice=False)
         check(f"three typeset slides render {W}x{H} with music at {a['lufs']} LUFS, {a['seconds']} s",
               a["mode"] == "typeset" and a["audio"] and (a["width"], a["height"]) == (W, H))
+        check("a Reel with no voice track carries no caption band",
+              a["captions"]["used"] is False and "no voice" in a["captions"]["reason"])
         p = build(slides, t / "reel3.mp4", t / "copy.json", plates, Date(2026, 12, 3),
                   pinterest_out=t / "reel3_pinterest.mp4", voice=False)
         side = json.loads(Path(p["pinterest"]["sidecar"]).read_text())
@@ -775,6 +1023,39 @@ def selftest() -> int:
         vo = nv["voice"]
         check(f"the narrated Reel carries a voice on every slide ({nv['seconds']} s, {nv['lufs']} LUFS)",
               vo["used"] and len(vo["lines"]) == 3 and all(vo["seconds"]))
+        cap = nv["captions"]
+        spoken_words = sum(len(l.split()) for l in vo["lines"])
+        check(f"the caption band shows the voice ({cap.get('pages')} pages on {cap.get('frames_with_band')} frames)",
+              cap["used"] and cap["pages"] >= 3 and cap["frames_with_band"] > 0 and cap["smallest"] >= CAP_MIN_SIZE)
+        check("the band is off on the end card", cap["last_cue_end"] <= cap["end_card_starts"] + 1e-6)
+        check("the band sits in the feed safe area x 70 to 918, bottom 1396 at 1080x1920",
+              (CAP_LEFT, SAFE_RIGHT, CAP_BOTTOM, SAFE_BOTTOM) == (70, 918, 1396, 1420) and CAP_SIZE >= CAP_MIN_SIZE == 44)
+        # Every spoken word is on a page, in order.
+        starts_t = [sum(h - FADE for h in nv["holds"][:i]) for i in range(len(nv["holds"]))]
+        vo_full = {"lines": vo["lines"],
+                   "takes": [reel_voice.trim(reel_voice.resample(*reel_voice.stub_synth(l)), reel_voice.RATE)
+                             for l in vo["lines"]]}
+        pg = caption_pages(vo_full, starts_t, 999.0)
+        check("every spoken word is on screen, in order, at most two lines a page",
+              [w.text for p in pg for w in p.words] == " ".join(vo["lines"]).split()
+              and len([w for p in pg for w in p.words]) == spoken_words and all(len(p.lines) <= 2 for p in pg))
+        # Read a frame while the first line is spoken: the band's dark box is drawn in the band area.
+        mid = t / "mid.png"
+        run(["ffmpeg", "-y", "-v", "error", "-ss", f"{pg[0].t0 + 0.2:.2f}", "-i", str(t / "reel4.mp4"),
+             "-frames:v", "1", str(mid)])
+        px = np.asarray(Image.open(mid).convert("RGB")).astype(float)
+        band_area = px[CAP_BOTTOM - 60:CAP_BOTTOM - 10, 300:780].mean()
+        above = px[ART_TOP + 200:ART_TOP + 250, 300:780].mean()
+        check(f"the band is drawn on the frame (band {band_area:.0f} vs art {above:.0f})", band_area < above - 25)
+        wide = Page([Word("W" * 40, 0.0, 1.0)], [[0]], 0.0, 1.0, CAP_MIN_SIZE)
+        check("a page wider than the band is refused", any("wider" in p for p in caption_problems([wide])))
+        keep = CAP_BOTTOM
+        CAP_BOTTOM = SAFE_BOTTOM + 40
+        try:
+            check("a band below the feed reserve is refused",
+                  any("safe area" in p for p in caption_problems(pg[:1])))
+        finally:
+            CAP_BOTTOM = keep
         check("every slide holds until its line is done",
               all(h >= s + VOICE_ROOM - 0.01 for h, s in zip(nv["holds"], vo["seconds"])))
         check("the narrated Reel stays loud enough and under the cap",
