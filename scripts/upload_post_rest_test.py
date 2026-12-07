@@ -74,7 +74,7 @@ class FacebookMusicTests(unittest.TestCase):
     def test_x_is_never_read_live(self):
         # Dec 7th, 2026: live X reads spent the shared daily X budget and X posts failed.
         def send(path, *a, **k): raise AssertionError('no X read may reach Upload-Post')
-        for route, query in (('media', {'user': 'alaska_ai', 'platform': 'x'}),
+        for route, query in (('media', {'user': 'default', 'platform': 'x'}),
                              ('media', {'user': 'default', 'platform': 'X'})):
             with self.assertRaisesRegex(ValueError, 'X is never read live'):
                 rest.read(route, query, send)
