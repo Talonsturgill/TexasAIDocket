@@ -25,14 +25,14 @@
     sky: { preset: "v2people" },
     ground: "#c8a77c",
     material: "#2f5f86",
-    accent: "#9282D2",
+    accent: "#5446C0",
     grade: TXLOOK.grade("people")
   });
 
   var N = {};
   N.KEY_SCALE = 1;
   N.W = 1080; N.H = 1350; N.SEED = 20261207; N.TONE = "people"; N.P = TXLOOK.palette("people"); N.INK = N.P.ink;
-  N.ACCENT = 0x4e5fa8;        /* bluebonnet (the base material; lit and graded it reads #9282D2, the declared accent): a cold case homicide uploaded to the platform, and nothing else */
+  N.ACCENT = 0x4e5fa8;        /* bluebonnet (the base material; lit and graded it reads #5446C0, the declared accent): a cold case homicide uploaded to the platform, and nothing else */
   N.KRAFT = 0xc49a6c; N.STEEL = 0x2f5f86; N.GALV = 0xb8c2ca; N.CONCRETE = 0xcfc6b8; N.CARD = 0xf3ead8; N.WALNUT = 0x6b4a33; N.GULF = 0x4f7f6e; N.INKLINE = 0x2a1e3e; N.PAPER = 0xf4ead8;
   N.canvasTex = function (THREE, w, h, paint, repeat) {
     var c = document.createElement("canvas"); c.width = w; c.height = h; var g = c.getContext("2d"); paint(g, w, h);

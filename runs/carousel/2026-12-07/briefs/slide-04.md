@@ -13,7 +13,7 @@ Shot: MACRO. Type place suggested: a right or left column, over bare kraft (your
 ## The copy (fixed)
 - kicker: `What goes in`
 - counter: `04 / 09`
-- headline (verbatim): `Veritone says audio, video, images and text sit in one place`
+- headline (verbatim): `Veritone says audio, video, images and text sit in a central hub`
 - dek (verbatim): `The release describes one central place to manage and analyze digital evidence.`
 - labels (optional, keep any you use verbatim): ["audio", "video", "images", "text documents"]
 - claim ids (the `src` furniture): `c3`
