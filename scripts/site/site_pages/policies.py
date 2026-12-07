@@ -67,3 +67,58 @@ def subscribe_page(today: str) -> str:
     return page(title=f"Email list · {SITE_NAME}",
                 desc="Get Texas AI Docket by email. New Texas AI stories from the public record, with an unsubscribe link in every email.",
                 body=body, depth=1, active=None, today=today, canonical="subscribe/")
+
+
+# THE TRUST PAGES, December 7th, 2026. A news reader and a search engine both look for how a
+# publisher checks what it prints, how to report an error, and who owns it. The record already
+# did all three and said so nowhere a reader would look. These pages state only what the daily
+# routine (`prompts/daily_routine.md`) and the build actually do. They invent no policy, no
+# staff and no promise the machinery does not keep.
+def standards_page(today: str) -> str:
+    body = """
+<article class="prose">
+<h1>Editorial standards</h1>
+<p>Texas AI Docket is a public record of decisions about artificial intelligence in Texas. These are the rules every entry and every article is held to before it is published.</p>
+<h2>What goes on the record</h2>
+<p>An entry is a decision by a public body or a document in the public record. Agency rules and local votes qualify. So do court filings, public contracts, permits and bills. Each entry names the counties it touches or is marked statewide.</p>
+<h2>Every fact has a source</h2>
+<p>Every claim carries the exact words of a source and the address it was read from. A fact with no quoted source is not published.</p>
+<p>At least one source behind every entry is primary. That means the filing, the statute, the docket or the agency's own page. News reports help find a decision and confirm it. An entry that rests on news reports alone is held until a primary source turns up.</p>
+<h2>How a story is checked</h2>
+<p>Before a story is published every source is fetched again. Each quote is compared with its source word for word. Each figure is checked against the source too. A claim that can't be confirmed is dropped.</p>
+<h2>Numbers</h2>
+<p>A figure on this site is quoted from a source or computed by code from the record. The build stops when a page prints a number that traces to neither.</p>
+<h2>Keeping the record current</h2>
+<p>Entries are checked again on a schedule. The check confirms that each quoted passage is still on its source page. When a decision moves, the change is logged with its date on the entry's own page.</p>
+<p>Entries are never deleted. A decision that is settled or abandoned changes status and keeps its history.</p>
+<h2>What the record leaves out</h2>
+<p>When a fact is not public the page names what is missing instead of filling it with an estimate. The record respects each site's robots.txt and does not route around it.</p>
+<p>To report an error, see <a href="../corrections/">corrections</a>.</p>
+</article>
+"""
+    return page(title=f"Editorial standards · {SITE_NAME}",
+                desc="How Texas AI Docket sources and checks every entry and story, from quoted primary sources to computed figures and scheduled rechecks.",
+                body=body, depth=1, active=None, today=today, canonical="standards/",
+                extra_ld=[schema.breadcrumbs(SCHEMA_CTX, [(SITE_NAME, ""),
+                                                           ("Editorial standards", "standards/")])])
+
+
+def corrections_page(today: str) -> str:
+    body = """
+<article class="prose">
+<h1>Corrections</h1>
+<p>Texas AI Docket wants to know when something on it is wrong.</p>
+<h2>How to report an error</h2>
+<p>Use the <a href="../services/#start">contact form</a>. Name the page and what is wrong. A link to a source that shows the right fact helps most.</p>
+<p>Every article also ends with a link to suggest a correction. A report reaches the same desk that publishes the record.</p>
+<h2>What a change looks like</h2>
+<p>When an entry in the record changes, its page logs the change with its date under How this decision moved. Entries are never deleted, so the earlier state stays on the record.</p>
+<p>The rules every entry is held to are on the <a href="../standards/">editorial standards</a> page.</p>
+</article>
+"""
+    return page(title=f"Corrections · {SITE_NAME}",
+                desc="How to report an error on Texas AI Docket and how a change to an entry in the record is logged with its date.",
+                body=body, depth=1, active=None, today=today, canonical="corrections/",
+                extra_ld=[schema.breadcrumbs(SCHEMA_CTX, [(SITE_NAME, ""),
+                                                           ("Corrections", "corrections/")])])
+

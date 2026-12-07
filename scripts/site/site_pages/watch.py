@@ -116,9 +116,14 @@ def ask_box(items: list, today: str, base: str = "") -> str:
                     for q in starters)
     # THE INDEX SHIPS AS ONE CACHED FILE, NOT INLINE (design pass, 2026-12-05). Inline, the same
     # 800 KB rode inside both the front page and the record page and could never be cached, so
-    # the front page weighed over a megabyte. It is still a plain blocking script placed exactly
-    # where the inline block was, so the engine below finds the data the moment it runs and the
-    # box still answers with no request after load. site_build writes the file.
+    # the front page weighed over a megabyte. site_build writes the file.
+    #
+    # AND IT NO LONGER BLOCKS THE PAGE (December 7th, 2026). As a plain script mid body it held
+    # the parser for about 150 KB gzipped before anything below it rendered. It is `defer` now,
+    # and the two engines that read it wait for DOMContentLoaded, which a browser fires only
+    # after every deferred script has run, so they still find the data the moment they start
+    # and the box still answers with no request after load. `seo_check.py` fails a page that
+    # loads it any other way.
     global ASK_DATA_JS
     ASK_DATA_JS = (
         f'window.__ASK_INDEX__={json.dumps(idx, separators=(",", ":"))};\n'
@@ -162,9 +167,9 @@ def ask_box(items: list, today: str, base: str = "") -> str:
   {ask_written.dialog_html(FORM_ACTION.replace("formsubmit.co/", "formsubmit.co/ajax/"))}
 </section>
 
-<script src="{e(base)}ask-index.js?v={data_v}"></script>
-<script>{ask_answers.engine_js()}</script>
-<script>{ask_written.client_js()}</script>
+<script src="{e(base)}ask-index.js?v={data_v}" defer></script>
+<script>document.addEventListener("DOMContentLoaded",function(){{{ask_answers.engine_js()}}});</script>
+<script>document.addEventListener("DOMContentLoaded",function(){{{ask_written.client_js()}}});</script>
 """
 
 
@@ -747,6 +752,9 @@ def about_page(today: str) -> str:
   <h2>Who builds it</h2>
   <div class="prose">
     <p>Built by __BUILDER_LINK__.</p>
+    <p>Talon owns and runs Texas AI Docket. The <a href="../standards/">editorial standards</a>
+    say how every entry is sourced and checked, and <a href="../corrections/">corrections</a>
+    says how to report an error.</p>
   </div>
 </section>
 

@@ -17,7 +17,12 @@ read as a summary of the bill the House passed.
 THE SHAPE, one record per slug:
 
     {"text": "...", "from_text_dated": "2026-11-10", "version": "I", "sha256": "<text hash>",
-     "written_at": "2026-12-02"}
+     "written_at": "2026-12-02", "title": "repealing data center sales tax breaks"}
+
+`title` is optional. It is the plain-English subject the bill page's title carries after the
+number ("Texas HB 1139, repealing data center sales tax breaks"), so the whole title has to fit
+in the sixty characters a search result prints. Without it the page falls back to the first
+sentence of `text`, cut at a whole word.
 
 `sha256` is the hash of the stored text the summary was written from. When the text changes,
 the bill is due again.
@@ -42,6 +47,8 @@ MIN_WORDS, MAX_WORDS = 25, 140
 NUMERAL = re.compile(r"\d(?:[\d,]*\d)?(?:\.\d+)?")
 # Outgoing copy on this site never carries these, and a summary is outgoing copy.
 BANNED_CHARS = {"—": "an em dash", ";": "a semicolon", ":": "a colon"}
+# The whole bill page title, "Texas HB 1139, <title>", is held to what a search result prints.
+TITLE_MAX = 60
 # A summary describes, it does not forecast or judge.
 BANNED_WORDS = re.compile(r"\b(will pass|likely to pass|expected to pass|unlikely|odds|chance of|"
                           r"supporters|opponents|controversial|landmark|sweeping|groundbreaking)\b", re.I)
@@ -112,6 +119,30 @@ def problems(summaries: dict, bills: dict, texts: dict) -> list[str]:
         for num in sorted(set(NUMERAL.findall(text))):
             if not re.search(r"(?<![0-9.,])" + re.escape(num) + r"(?![0-9])", body):
                 bad.append(f"{where}: the figure {num} is not in the bill text")
+        bad.extend(title_problems(slug, s, bills[slug]))
+    return bad
+
+
+def title_problems(slug: str, s: dict, bill: dict) -> list[str]:
+    """The optional short title is outgoing copy too, and it has to fit a search result."""
+    if "title" not in s:
+        return []
+    title = " ".join(str(s.get("title") or "").split())
+    if not title:
+        return [f"{slug}: title is empty"]
+    bad = []
+    whole = f"Texas {bill.get('number') or slug.upper()}, {title}"
+    if len(whole) > TITLE_MAX:
+        bad.append(f"{slug}: the page title {whole!r} is {len(whole)} characters, "
+                   f"keep it to {TITLE_MAX}")
+    for ch, name in BANNED_CHARS.items():
+        if ch in title:
+            bad.append(f"{slug}: title contains {name}")
+    if NUMERAL.search(title):
+        bad.append(f"{slug}: title carries a figure, which the bill number already supplies")
+    m = BANNED_WORDS.search(title)
+    if m:
+        bad.append(f"{slug}: title says {m.group(0)!r}, which forecasts or judges")
     return bad
 
 
@@ -182,6 +213,17 @@ def self_test() -> int:
     expect("a figure the bill never states is refused",
            any("45" in p for p in problems({"hb-1": made_up}, bills, texts)))
     expect("an unknown bill is refused", problems({"hb-7": sums["hb-1"]}, bills, texts) != [])
+    titled = dict(sums["hb-1"], title="state notice before AI benefit decisions")
+    expect("a short plain title passes", problems({"hb-1": titled}, bills, texts) == [])
+    long_title = dict(sums["hb-1"], title="a very long plain English title that runs past the cut")
+    expect("a title past sixty characters is refused",
+           any("characters" in p for p in problems({"hb-1": long_title}, bills, texts)))
+    expect("a title with a colon is refused",
+           any("colon" in p for p in problems({"hb-1": dict(titled, title="AI: notices")},
+                                               bills, texts)))
+    expect("a title with a figure is refused",
+           any("figure" in p for p in problems({"hb-1": dict(titled, title="notice in 30 days")},
+                                                bills, texts)))
     print(f"summaries self-test: {'all passed' if not fails else f'{fails} failure(s)'}")
     return 1 if fails else 0
 

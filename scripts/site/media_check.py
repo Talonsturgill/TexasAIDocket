@@ -124,6 +124,19 @@ def findings(site: Path, repo: Path = REPO_ROOT) -> list[str]:
                     out.append(f"runs/carousel/{d.name}: slide-{i:02d} is planned in copy.json "
                                f"and has no webp and no png")
 
+    # NO ARTICLE IMAGE SHIPS AT A MEGABYTE AGAIN. Until December 7th, 2026 every 1080 wide slide
+    # derivative was lossless at about a megabyte, because the encoder's floor was unreachable
+    # for grained art. The budget lives in `article_media.py` beside the encoder it bounds.
+    import article_media
+    media = site / "media" / "articles"
+    if media.is_dir():
+        for image in sorted(media.rglob("*.webp")):
+            size = image.stat().st_size
+            if size > article_media.MAX_DERIVATIVE_BYTES:
+                out.append(f"{image.relative_to(site)}: {size} bytes, over the "
+                           f"{article_media.MAX_DERIVATIVE_BYTES} byte ceiling for an article "
+                           f"image. A reader on a phone downloads every byte of it")
+
     # AN ARTICLE PAGE PUBLISHES ITS WORDS. Images carry no text to a search engine, a screen
     # reader, or a reader on a slow connection with images off.
     for page in sorted(site.glob("articles/*/index.html")):
@@ -160,9 +173,10 @@ def self_test() -> int:
         encoded = article_media.encode(original, 120)
         with Image.open(io.BytesIO(encoded)) as decoded:
             ok("responsive artwork preserves aspect ratio", decoded.size == (120, 150))
-            reference = art.resize((120, 150), Image.Resampling.LANCZOS)
-            ok("the decode meets the shipping quality floor",
-               article_media.psnr(reference, decoded.convert("RGB")) >= article_media.QUALITY_FLOOR_DB)
+        ok("the encode fits the width's byte budget",
+           len(encoded) <= article_media.budget(120), str(len(encoded)))
+        ok("the encode is lossy rather than the old lossless fallback",
+           b"VP8L" not in encoded[:64], encoded[:40].hex())
         ok("responsive artwork leaves the shipped original untouched",
            hashlib.sha256(original.read_bytes()).hexdigest() == before)
         ok("the same source and settings produce identical bytes",
@@ -199,6 +213,14 @@ def self_test() -> int:
         ok("...and so is one served from this project's own repository",
            any("slide-03.webp" in x for x in f), str(f))
         (site / "index.html").write_text('<img src="img/there.png">', encoding="utf-8")
+
+        heavy = site / "media" / "articles" / "2026-01-01" / "slide-01-1080-abc.webp"
+        heavy.parent.mkdir(parents=True)
+        heavy.write_bytes(b"x" * (article_media.MAX_DERIVATIVE_BYTES + 1))
+        f = findings(site)
+        ok("an article image over the byte ceiling is CAUGHT",
+           any("byte ceiling" in x for x in f), str(f))
+        heavy.unlink()
 
         thin = '<html><body><img src="../../img/there.png"><h1>A title</h1></body></html>'
         (site / "articles" / "2026-01-01" / "index.html").write_text(thin, encoding="utf-8")

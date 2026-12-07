@@ -25,7 +25,7 @@ import sys
 import unicodedata
 from pathlib import Path
 
-from site_context import SCHEMA_CTX, SITE_NAME, e, ordinal, page, schema
+from site_context import SCHEMA_CTX, SITE_NAME, TITLE_MAX, _cut_words, e, ordinal, page, schema
 
 __all__ = ["bills_index_page", "bill_page", "bills_ledger", "bills_summaries", "bills_odds_page"]
 
@@ -444,6 +444,33 @@ def _title_caption(cap: str, room: int = 72) -> str:
     return " ".join(words).rstrip(",")
 
 
+def bill_title(b: dict, summary: dict | None = None) -> str:
+    """The bill page's title in plain English, at most `TITLE_MAX` characters.
+
+    A Legislature caption cut to fit ("prohibiting certain governmental entities from entering
+    into") left six bill pages sharing one broken phrase. The title now comes, in order, from the
+    plain-English reading's own short `title`, from the first sentence of that reading ("Texas
+    HB 1139 would repeal the state sales and use tax..."), and only when neither exists from the
+    caption. Every source is text the reading or the Legislature already holds, cut at a whole
+    word, so the title says nothing the page does not.
+    """
+    number = " ".join(str(b.get("number") or "").split())
+    summary = summary or {}
+    short = " ".join(str(summary.get("title") or "").split())
+    if short and len(f"Texas {number}, {short}") <= TITLE_MAX:
+        return f"Texas {number}, {short}"
+    text = " ".join(str(summary.get("text") or "").split())
+    first = re.split(r"(?<=[.!?])\s+", text)[0].rstrip(".") if text else ""
+    if first.startswith("This bill would "):
+        lead = f"Texas {number} would "
+        phrase = _cut_words(first.removeprefix("This bill would "), TITLE_MAX - len(lead))
+        if len(phrase) >= 12:
+            return lead + phrase
+    lead = f"Texas {number}, "
+    about = _title_caption(b.get("caption") or "", room=TITLE_MAX - len(lead))
+    return lead + about if about else f"Texas {number}, Texas AI bills"
+
+
 def _bill_ld(b: dict, leg: str) -> list:
     """The bill as a `Legislation` node and the trail back to the tracker.
 
@@ -757,9 +784,7 @@ def bill_page(b: dict, doc: dict, today: str, summary: dict | None = None,
     desc = f"{number}, {leg}. {_desc_caption(b['caption'])}"
     if len(desc) > 155:
         desc = desc[:152].rsplit(" ", 1)[0] + "..."
-    about = _title_caption(b["caption"])
-    html = page(title=(f"Texas {number}, {about} · {SITE_NAME}" if about
-                       else f"Texas {number} · Texas AI bills · {SITE_NAME}"),
+    html = page(title=bill_title(b, summary),
                 desc=desc, body=body, depth=2, active=None, today=today,
                 canonical=f"bills/{b['slug']}/", extra_ld=_bill_ld(b, leg))
     return html, nums.allowed

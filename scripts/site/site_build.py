@@ -494,6 +494,12 @@ def build(out: Path, today: str) -> dict:
     w("articles/index.html", articles_page(runs, today),
       extra=set().union(*(_run_numerals(r) for r in runs)) if runs else set())
     w("videos/index.html", videos_page(today))
+    # ONE WATCH PAGE PER COMPLETE FILM, from the same manifest the hub and the video sitemap
+    # read, so a film in the sitemap always has the page its entry points at.
+    _feed = video_feed()
+    for _v in video_watch_films(_feed):
+        _vhtml, _vfig = video_watch_page(_v, _feed, today)
+        w(f'videos/{_v["id"]}/index.html', _vhtml, _vfig)
     # THE FEED ITSELF IS EXTERNAL DATA and is copied through byte for byte. It is written by
     # `TexasAIDispatch` and `ownership.yaml` gives it to that actor, so no build here may
     # write it, reformat it, or invent one when it is missing.
@@ -566,6 +572,8 @@ def build(out: Path, today: str) -> dict:
     w("services/document-demo/index.html", demo_html, demo_numerals)
     w("services/thanks/index.html", services_thanks_page(today))
     w("privacy/index.html", privacy_page(today))
+    w("standards/index.html", standards_page(today))
+    w("corrections/index.html", corrections_page(today))
     w("subscribe/index.html", subscribe_page(today))
     w("about/index.html", about_page(today))
     w("water/index.html", water_page(today), _watch_numerals(waterwatch_page))
@@ -830,6 +838,9 @@ def self_test() -> int:
           and "https://media.example/base/poster.png" in _video, _video)
     check("...and carries one complete video entry",
           _video.count("<video:video>") == 1, _video)
+    check("...on the film's own watch page, never the shared hub",
+          f"<loc>{SITE_URL}/videos/one/</loc>" in _video
+          and f"<loc>{SITE_URL}/videos/</loc>" not in _video, _video)
 
     # A FAILED RUN KEEPS ITS EVIDENCE AND MUST NOT BECOME AN ARTICLE. Carousel no. 17 was held
     # on a standing hard fail after five rounds, yet its run directory carried the same copy and

@@ -53,10 +53,30 @@ NOINDEX = '<meta name="robots" content="noindex'
 VERIFY = re.compile(r'<meta name="(google-site-verification|msvalidate\.01)" content="(.*?)">')
 
 # A description short enough to be useless and long enough to be truncated. Google renders
-# roughly 155 characters and has no minimum, but a description under 50 is not a sentence
-# that sells a page, and one over 200 is one nobody will read the end of.
-DESC_MIN, DESC_MAX = 50, 200
+# roughly 155 to 160 characters and has no minimum, but a description under 50 is not a
+# sentence that sells a page. The ceiling was 200 until December 7th, 2026, and 550 pages sat
+# between 160 and 200 with their last words cut in every result.
+DESC_MIN, DESC_MAX = 50, 160
 BRAND = "Texas AI Docket"
+
+# THE TITLES THE GENERATOR BUILDS FROM A HEADLINE, held to the sixty characters a result prints.
+# Record entries, editions, bills and films are the families whose title is a sentence from the
+# ledger. The hubs carry titles written by hand and are left to review.
+TITLE_MAX = 60
+TITLE_FAMILIES = re.compile(r"^/(item|articles|bills|videos)/[^/]+/$")
+
+# OWNERSHIP AND REACH, on every page. Pinterest reads its claim tag from whichever page it
+# fetches, and the Telegram channel is offered beside every signup, so a page that drops either
+# is a page that stopped doing a job it was given.
+PINTEREST = re.compile(r'<meta name="p:domain_verify" content="([0-9a-f]{32})">')
+TELEGRAM = "https://t.me/texas_ai_docket"
+# A publication moment, not a day. Google asks for the time and the zone.
+ISO_MOMENT = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?([+-]\d{2}:\d{2}|Z)$")
+DATE_PUBLISHED = re.compile(r'"datePublished":"([^"]*)"')
+PUBLISHED_META = re.compile(r'<meta property="article:published_time" content="([^"]*)">')
+ASK_SCRIPT = re.compile(r'<script\b[^>]*\bsrc="[^"]*ask-index\.js[^"]*"[^>]*>')
+# The pages a news reader and a search engine look for to judge a publisher.
+TRUST_PAGES = ("about", "standards", "corrections")
 
 
 def plain(value: str) -> str:
@@ -158,6 +178,16 @@ def findings(site: Path) -> list[str]:
         # than one and there is no single subject to rank.
         if len(H1.findall(html)) != 1:
             bad.append(f"{rel}: {len(H1.findall(html))} h1 headings, want exactly 1")
+        if titles and TITLE_FAMILIES.match(rel) and len(plain(titles[0])) > TITLE_MAX:
+            bad.append(f"{rel}: title is {len(plain(titles[0]))} characters, want at most "
+                       f"{TITLE_MAX} ({plain(titles[0])[:48]!r})")
+        if not PINTEREST.search(html.split("</head>", 1)[0]):
+            bad.append(f"{rel}: no Pinterest p:domain_verify tag in the head")
+        if TELEGRAM not in html:
+            bad.append(f"{rel}: no link to the Telegram channel")
+        for tag in ASK_SCRIPT.findall(html):
+            if not re.search(r"\b(defer|async)\b", tag):
+                bad.append(f"{rel}: ask-index.js loads as a blocking script")
         if OGIMG.findall(html) and not OGIMG.findall(html)[0].startswith("http"):
             bad.append(f"{rel}: og:image is not absolute, so most scrapers drop it")
 
@@ -172,6 +202,16 @@ def findings(site: Path) -> list[str]:
                 bad.append(f"{rel}: an article with no NewsArticle schema")
             if '"@type":"BreadcrumbList"' not in html.replace(" ", ""):
                 bad.append(f"{rel}: an article with no breadcrumb trail")
+            stamps = DATE_PUBLISHED.findall(html.replace('": "', '":"'))
+            if not stamps or not all(ISO_MOMENT.match(x) for x in stamps):
+                bad.append(f"{rel}: datePublished {stamps[:1]} is not a full ISO 8601 moment "
+                           f"with a time zone")
+            meta = PUBLISHED_META.findall(html)
+            if not meta or not ISO_MOMENT.match(meta[0]):
+                bad.append(f"{rel}: no article:published_time with a time and a time zone")
+            main = html.split("<main", 1)[-1]
+            if TELEGRAM not in main.split("</main>", 1)[0]:
+                bad.append(f"{rel}: the article does not offer the Telegram channel at its end")
             got = (OGTYPE.findall(html) or [""])[0]
             if got != "article":
                 bad.append(f"{rel}: og:type is {got!r}, want 'article'")
@@ -206,6 +246,17 @@ def findings(site: Path) -> list[str]:
         bad.append("/: the Organization graph carries no logo")
     if not (site / "about" / "index.html").exists():
         bad.append("/about/: missing, leaving the publication with no stable entity page")
+    for trust in TRUST_PAGES[1:]:
+        if not (site / trust / "index.html").exists():
+            bad.append(f"/{trust}/: missing, so a reader can't see how the record is kept")
+    if TELEGRAM not in "".join(re.findall(r'"sameAs":\[[^\]]*\]', home_html)):
+        bad.append("/: the Organization sameAs does not claim the Telegram channel")
+    news = site / "sitemap-news.xml"
+    if news.exists():
+        for stamp in re.findall(r"<news:publication_date>(.*?)</news:publication_date>",
+                                news.read_text(encoding="utf-8")):
+            if not ISO_MOMENT.match(stamp):
+                bad.append(f"sitemap-news.xml: publication date {stamp!r} has no time and zone")
 
     # The Dispatch manifest is external input, but once it exists the delivered page must carry
     # the same titles without requiring a fetch and must describe each complete film as video.
@@ -231,6 +282,16 @@ def findings(site: Path) -> list[str]:
                          if (site / "sitemap-video.xml").exists() else "")
             if video_xml.count("<video:video>") < len(films):
                 bad.append(f"sitemap-video.xml: {len(films)} complete film(s) but fewer entries")
+            # ONE URL PER FILM, AND IT IS THE FILM'S OWN PAGE. All sixty one films once sat
+            # under the hub's single url, which lets at most one of them be a video result.
+            for entry in re.findall(r"<url>(.*?)</url>", video_xml, re.S):
+                loc = (LOC.findall(entry) or [""])[0]
+                path = loc.split("/", 3)[3] if loc.count("/") > 2 else ""
+                if entry.count("<video:video>") != 1:
+                    bad.append(f"sitemap-video.xml: {loc} carries "
+                               f"{entry.count('<video:video>')} films, want one per url")
+                if path in ("", "videos/") or not (site / path / "index.html").exists():
+                    bad.append(f"sitemap-video.xml: {loc} is not a built watch page")
 
     # ---------------------------------------------------------------- ownership tags
     for kind, value in (VERIFY.findall(home.read_text(encoding="utf-8"))
@@ -271,14 +332,18 @@ def self_test() -> int:
         if not cond:
             failures += 1
 
+    pin = '<meta name="p:domain_verify" content="d15732c46492ce7e1c83a0ce71300e94">'
+    tg = f'<a href="{TELEGRAM}">Telegram</a>'
+
     def pg(desc="d" * 90, h1="<h1>H</h1>", head="", title="T",
-           masthead=f'<header><a href="/">{BRAND}</a></header>'):
+           masthead=f'<header><a href="/">{BRAND}</a></header>', main="", foot=tg, claim=pin):
         return (f'<html><head><title>{title}</title>'
                 f'<meta name="description" content="{desc}">'
-                f'<link rel="canonical" href="https://x/">{head}</head>'
-                f"<body>{masthead}{h1}</body></html>")
+                f'<link rel="canonical" href="https://x/">{claim}{head}</head>'
+                f"<body>{masthead}<main>{h1}{main}</main>{foot}</body></html>")
 
-    logo = '<script type="application/ld+json">{"@type":"Organization","logo":"x"}</script>'
+    logo = ('<script type="application/ld+json">{"@type":"Organization","logo":"x",'
+            f'"sameAs":["{TELEGRAM}"]}}</script>')
     good_home = pg(h1="<h1>AI is coming South.</h1>", head=logo, title=BRAND)
     good_robots = ("User-agent: *\nAllow: /\n"
                    "Sitemap: https://x/sitemap.xml\n"
@@ -291,6 +356,8 @@ def self_test() -> int:
             "": good_home, "a/": pg(title="A")}
         if add_about:
             pages.setdefault("about/", pg(title="About"))
+            pages.setdefault("standards/", pg(title="Standards"))
+            pages.setdefault("corrections/", pg(title="Corrections"))
         with tempfile.TemporaryDirectory() as t:
             tmp = Path(t)
             for rel, html in pages.items():
@@ -307,7 +374,8 @@ def self_test() -> int:
                 (tmp / "sitemap-news.xml").write_text(
                     '<urlset xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"></urlset>')
                 videos = [v for v in ((feed or {}).get("videos") or []) if isinstance(v, dict)]
-                blocks = "".join("<video:video></video:video>" for _ in videos)
+                blocks = "".join(f"<url><loc>https://x/videos/{v.get('id', '')}/</loc>"
+                                 "<video:video></video:video></url>" for v in videos)
                 (tmp / "sitemap-video.xml").write_text(
                     '<urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">'
                     f'{blocks}</urlset>')
@@ -320,6 +388,37 @@ def self_test() -> int:
     print("a clean build is called clean")
     check("no findings on a good site", run() == [], str(run()))
 
+    print("\nand the December 7th, 2026 rules go red")
+    got = run({"": good_home, "a/": pg(title="A", desc="d" * 161)})
+    check("a description past 160 characters",
+          any("description is 161 characters" in f for f in got), str(got))
+    got = run({"": good_home, "item/tx-1/": pg(title="t" * 61)})
+    check("a record entry title past 60 characters",
+          any("title is 61 characters" in f for f in got), str(got))
+    got = run({"": good_home, "place/x/": pg(title="t" * 61)})
+    check("...while a hub's hand written title is left to review",
+          not any("title is 61" in f for f in got), str(got))
+    got = run({"": good_home, "a/": pg(title="A", claim="")})
+    check("a page without the Pinterest claim tag",
+          any("p:domain_verify" in f for f in got), str(got))
+    got = run({"": good_home, "a/": pg(title="A", foot="")})
+    check("a page without the Telegram link",
+          any("Telegram channel" in f for f in got), str(got))
+    got = run({"": pg(h1="<h1>AI is coming South.</h1>", title=BRAND,
+                      head='<script type="application/ld+json">{"logo":"x","sameAs":[]}</script>'),
+               "a/": pg(title="A")})
+    check("an Organization sameAs that forgets Telegram",
+          any("does not claim the Telegram" in f for f in got), str(got))
+    got = run({"": good_home, "a/": pg(title="A", main='<script src="ask-index.js?v=1"></script>')})
+    check("a blocking ask-index.js",
+          any("blocking script" in f for f in got), str(got))
+    got = run({"": good_home, "a/": pg(title="A",
+                                     main='<script src="ask-index.js?v=1" defer></script>')})
+    check("...and a deferred one is clean", got == [], str(got))
+    got = run(add_about=True)
+    check("the trust pages are required",
+          not any("/standards/" in f for f in got), str(got))
+
     print("\nand each defect that actually shipped is caught")
     ten = {f"p{i}/": pg() for i in range(10)} | {"": pg()}
     check("every url sharing one lastmod",
@@ -331,7 +430,7 @@ def self_test() -> int:
     check("a sitemap that misses a built page",
           any("does not list" in f for f in run(listed=[""])), str(run(listed=[""])))
     shy = pg(title="Shy", head='<meta name="robots" content="noindex,follow">')
-    got = run({"": good_home, "a/": pg(title="A"), "s/": shy}, listed=["", "a/", "about/"])
+    got = run({"": good_home, "a/": pg(title="A"), "s/": shy}, listed=["", "a/", "about/", "standards/", "corrections/"])
     check("a noindex page may stay out of the sitemap", got == [], str(got))
     got = run({"": good_home, "a/": pg(title="A"), "s/": shy})
     check("a noindex page listed in the sitemap",
@@ -363,6 +462,22 @@ def self_test() -> int:
              '<script>{"@type":"NewsArticle"}{"@type":"BreadcrumbList"}</script>')})
     check("an article naming a card the build never wrote",
           any("which was not built" in f for f in got), str(got))
+    art_ok = ('<meta property="og:type" content="article">'
+              '<meta property="article:published_time" content="2026-08-19T02:00:30-05:00">'
+              '<script>{"@type":"NewsArticle","datePublished":"__D__"}'
+              '{"@type":"BreadcrumbList"}</script>')
+    got = run({"": good_home, "articles/2026-08-19/": pg(
+        title="A story", main=tg, head=art_ok.replace("__D__", "2026-08-19"))})
+    check("an article dated by day alone",
+          any("full ISO 8601 moment" in f for f in got), str(got))
+    got = run({"": good_home, "articles/2026-08-19/": pg(
+        title="A story", main=tg, head=art_ok.replace("__D__", "2026-08-19T02:00:30-05:00"))})
+    check("...and a full moment with its zone passes the date rules",
+          not any("ISO 8601" in f or "published_time" in f for f in got), str(got))
+    got = run({"": good_home, "articles/2026-08-19/": pg(
+        title="A story", head=art_ok.replace("__D__", "2026-08-19T02:00:30-05:00"))})
+    check("an article that never offers the Telegram channel in its own body",
+          any("at its end" in f for f in got), str(got))
 
     check("a page with two h1 headings",
           any("2 h1 headings" in f for f in run({"": pg(), "a/": pg(h1="<h1>A</h1><h1>B</h1>")})))
@@ -407,6 +522,8 @@ def self_test() -> int:
           any("absent from delivered HTML" in f for f in video_bad), str(video_bad))
     check("every complete film needs a VideoObject",
           any("fewer VideoObject" in f for f in video_bad), str(video_bad))
+    check("...and every video sitemap url has to be a built watch page",
+          any("is not a built watch page" in f for f in video_bad), str(video_bad))
 
     print("\nseo_check self-test: " + ("all passed" if not failures else f"{failures} FAILED"))
     return 1 if failures else 0

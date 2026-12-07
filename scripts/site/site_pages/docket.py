@@ -4,7 +4,7 @@ import re
 
 from site_context import (
     LICENCE, SCHEMA_CTX, SITE_NAME, SITE_URL, _dt, _place_facts, _place_slug,
-    all_places, calendar, claims_html, clock, dcal, dk, e, item_meta,
+    all_places, calendar, claims_html, clock, dcal, dk, e, fit_title, item_meta,
     numeral_lint, ordinal, page, rel, schema, short_date, texas_map, topic_label,
 )
 from site_pages.watch import ask_box, county_links
@@ -1093,7 +1093,7 @@ def item_page(it: dict, today: str) -> str:
 <p class="meta" data-prose="data"><span class="num">Last checked {e(it["last_verified"])}</span></p>
 </article>
 """
-    return page(title=f'{search_title(it["title"])} · {SITE_NAME}', depth=2,
+    return page(title=fit_title(it["title"]), depth=2,
                 active="record/",
                 desc=_clip_desc(it["summary"]), body=body, today=today,
                 canonical=f'item/{it["id"]}/',
