@@ -3594,14 +3594,15 @@ The checklist:
 3. **Scheduling.** Each post published within about 30 minutes of its slot, nothing failed or stuck.
 4. **X @TexasAIDocket.** Posts near their slots, none failed or duplicated, never over the cap
    by the live count.
-5. **Bluesky, Pinterest, Telegram.** Each daily post landed. Telegram shows the bold headline and
+5. **Bluesky, Pinterest, Telegram.** Each daily post landed on time. Telegram shows the bold headline and
    story link, and each pin links to its story.
 6. **BILLS.** On Tuesday and Thursday the Instagram caption ends with the comment BILLS ask, and on
    no other day. The BILLS auto-DM rule is active, and any BILLS comment got its DM in the logs.
 7. **Weekly roundup** (Friday, or its weekend catch up). Posted on Instagram, Facebook, YouTube,
    Bluesky, LinkedIn, TikTok, Telegram and X with no failures, with three to five sourced moves.
 8. **Coverage record** on texasaidocket.com updated today, with no covered lead presented as new.
-9. **Homepage "Open now" panel** shows only verified deadlines that are still open.
+9. **Homepage "Open now" panel** shows only verified deadlines that are still open, the federal
+   comment window that runs until January 19 among them while it is open.
 10. **View tracker.** The daily view scorecard refreshed in the last 26 hours with real per-post
     views, and last night's film and deck runs read its directive.
 11. **Pinterest silence.** Every Texas video pin used the silent copy, every other platform's copy
@@ -3622,7 +3623,8 @@ The checklist:
     silent pin on Pinterest, in morning, midday and evening slots, on stories that repeat neither
     the deck, the film nor an earlier post. If a run listed a local fallback track, add it to
     `scripts/music_rotation.py` OTHER_USES.
-15. **Facebook music.** Each new Facebook video carries its music. Search Upload-Post Facebook data
+15. **Facebook music.** Each new Facebook video carries its music, Lyria played only on its turns
+    with no credit, and a beat that failed fell back to its MacLeod track rather than posting silent. Search Upload-Post Facebook data
     and the owner's mail for any new copyright claim or Rights Manager notice. If one came in,
     report which video and track, and leave the music setup as it is for the owner to decide.
 16. **Reel voice.** The newest run's record shows the Gemini voice was made (no fallback to music
