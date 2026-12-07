@@ -1,7 +1,7 @@
 {
  "_spec": {
   "version": 1,
-  "generated": "2026-12-06",
+  "generated": "2026-12-07",
   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/",
   "writer": "scripts/bills/tlo_collect.py",
   "note": "Every AI bill in the session, one record per bill, copied from the Legislature's bill history files on its bulk FTP. Rewritten in full on each reading."
@@ -11,9 +11,9 @@
   "name": "90th Legislature Regular Session"
  },
  "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/",
- "read_at": "2026-12-06T20:51:58Z",
- "bills_in_session": 1808,
- "files_read_today": 0,
+ "read_at": "2026-12-07T22:55:51Z",
+ "bills_in_session": 1826,
+ "files_read_today": 39,
  "bills": {
   "hb-1139": {
    "number": "HB 1139",
@@ -172,8 +172,8 @@
    },
    "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1225",
    "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB01200_HB01299/HB%201225.xml",
-   "last_update": "11/19/2026 2:00:10 AM",
-   "fetched_at": "2026-12-01T02:39:21Z"
+   "last_update": "12/7/2026 12:00:39 PM",
+   "fetched_at": "2026-12-07T22:55:51Z"
   },
   "hb-1245": {
    "number": "HB 1245",
@@ -2053,7 +2053,7 @@
    },
    "authors": [
     {
-     "name": "Ochoa"
+     "name": "Ochoa, Jr."
     }
    ],
    "coauthors": [],
@@ -2083,8 +2083,8 @@
    },
    "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB696",
    "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00600_HB00699/HB%20696.xml",
-   "last_update": "11/11/2026 2:00:23 AM",
-   "fetched_at": "2026-12-01T02:39:21Z"
+   "last_update": "12/7/2026 1:00:42 PM",
+   "fetched_at": "2026-12-07T22:55:51Z"
   },
   "hb-706": {
    "number": "HB 706",
@@ -2103,7 +2103,7 @@
    },
    "authors": [
     {
-     "name": "Ochoa"
+     "name": "Ochoa, Jr."
     }
    ],
    "coauthors": [],
@@ -2134,8 +2134,8 @@
    },
    "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB706",
    "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB00700_HB00799/HB%20706.xml",
-   "last_update": "11/11/2026 2:00:24 AM",
-   "fetched_at": "2026-12-01T02:39:21Z"
+   "last_update": "12/7/2026 1:00:42 PM",
+   "fetched_at": "2026-12-07T22:55:51Z"
   },
   "hb-732": {
    "number": "HB 732",
