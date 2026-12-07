@@ -13,7 +13,7 @@ Shot: MEDIUM. Type place suggested: upper left on the dark wall (yours to decide
 ## The copy (fixed)
 - kicker: `Checked by hand`
 - counter: `07 / 09`
-- headline (verbatim): `Every lead the platform flags gets checked by an investigator`
+- headline (verbatim): `Every lead the platform flags must still be checked by an investigator`
 - dek (verbatim): `Investigators double check and verify each one independently, KRIV reported. The AI makes no arrests and replaces no detectives.`
 - labels (optional, keep any you use verbatim): []
 - claim ids (the `src` furniture): `c11 c12`

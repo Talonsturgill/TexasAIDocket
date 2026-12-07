@@ -13,7 +13,7 @@ Shot: MACRO. Type place suggested: a left column over the desk's grain (yours to
 ## The copy (fixed)
 - kicker: `The vendor's sentence`
 - counter: `06 / 09`
-- headline (verbatim): `The manhours line is the vendor's claim, not a measurement`
+- headline (verbatim): `The chief's manhours line comes from the vendor's release, not a measurement`
 - dek (verbatim): `Veritone's release quotes Chief Doug Balli saying one case entered saves hundreds of manhours. It adds that results may vary. Drawn to illustrate.`
 - labels (optional, keep any you use verbatim): []
 - claim ids (the `src` furniture): `c5 c6`

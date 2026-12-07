@@ -300,7 +300,7 @@ primary_image:
 accent: none
 claims: [c5, c6]
 type:
-  hook: "The manhours line is the vendor's claim, not a measurement"
+  hook: "The chief's manhours line comes from the vendor's release, not a measurement"
   dek: "Veritone's release quotes Chief Doug Balli saying one case entered saves hundreds of manhours. It adds that results may vary. Drawn to illustrate."
 job: "THE VENDOR'S SENTENCE. 'Hundreds of manhours' is the chief's line in the vendor's release, and the release says results may vary."
 numerals: []
@@ -341,7 +341,7 @@ primary_image:
 accent: '#5446C0'
 claims: [c11, c12]
 type:
-  hook: "Every lead the platform flags gets checked by an investigator"
+  hook: "Every lead the platform flags must still be checked by an investigator"
   dek: "Investigators double check and verify each one independently, KRIV reported. The AI makes no arrests and replaces no detectives."
 job: "A LEAD CHECKED BY HAND. Investigators double check and independently verify every lead the platform flags, and the AI makes no arrests and replaces no detectives."
 numerals: []
