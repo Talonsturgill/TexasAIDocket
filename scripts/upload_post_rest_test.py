@@ -10,6 +10,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import upload_post_rest as rest
+import upload_post_state
 import caption_gate
 
 # The tests below drive transport, scheduling and platform contracts with short placeholder copy, and
@@ -143,7 +144,9 @@ class MemoryState:
         return claim
 
     def save_result(self, claim, receipt):
-        self.results[claim['key']] = receipt
+        # The real store validates before it writes. This stand-in once did not, so a receipt the
+        # real validator refused (SCHEDULED, December 2026) passed every test and saved nothing.
+        self.results[claim['key']] = upload_post_state.validate_result(receipt)
 
 
 class RestTests(unittest.TestCase):
@@ -1419,6 +1422,9 @@ class ScheduleTests(unittest.TestCase):
         self.assertEqual(sent[0]['scheduled_date'], '2026-12-02T14:30:00Z')  # 7:15 taken, so 8:30 AM
         self.assertNotIn('async_upload', sent[0])
         self.assertEqual(rest.compact_receipt(result)['scheduled_for'], '2026-12-02T14:30:00Z')
+        # The durable state must take the scheduled receipt whole, or the post keeps a bare claim.
+        self.assertTrue(result['remote_receipt_saved'])
+        self.assertEqual(upload_post_state.validate_result(rest.compact_receipt(result))['state'], 'SCHEDULED')
 
     def test_unreadable_pending_list_still_schedules(self):
         def broken(path):
