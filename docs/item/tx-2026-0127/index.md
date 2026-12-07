@@ -1,23 +1,24 @@
-# The Supreme Court of Texas heard argument on whether a deposition transcript made with AI can stand without a certified court reporter
+# The Supreme Court of Texas rules a deposition transcript does not have to come from a certified shorthand reporter, in the case over a transcript made with AI
 
-In re Patrick Hughey is a mandamus proceeding filed May 29th, 2025. It began in a Montgomery County wrongful termination suit, where Courthouse News reports the trial court struck a deposition transcript generated with AI because no certified shorthand reporter prepared it. The Supreme Court of Texas heard argument on October 6th, 2026, with the Texas Deposition Reporters Association given time as amicus. The court's rules already let a written transcription of a non-stenographic recording be used to the same extent as a stenographic deposition. They also let a court require a certified reporter's transcript for good cause. The docket also shows amicus filings from the Texas Court Reporters Association and the Texas Trial Lawyers Association. The court's orders pronounced through October 9th, 2026 carry no ruling in the case. What it decides reaches every trial court in the state.
+In re Patrick Hughey began in a Montgomery County wrongful termination suit. Courthouse News reports the trial court struck a deposition transcript generated with AI because no certified shorthand reporter prepared it. The Supreme Court of Texas heard argument on October 6th, 2026 and decided the case on December 4th, 2026, in an opinion by Chief Justice Blacklock. The court held that parties may turn an audiovisual recording into a written deposition transcript by any reliable means of their choosing. It conditionally granted mandamus and directed the trial court to vacate its order. A trial court may still require a certified reporter's transcript for good cause. It may not issue a blanket prohibition on non-stenographic depositions and transcripts. A party objecting to a transcript has to show that the method or the transcript itself is unreliable. The court did not decide whether the method used in this case is reliable. The ruling reaches every trial court in the state.
 
 - Topic: state-policy
 - Decided by: Supreme Court of Texas (state-agency)
 - Where: Statewide
 - Statistical areas:
   - Houston-Pasadena-The Woodlands, TX
-- Status: pending
-- Public access: Write to the decider
+- Status: decided
+- Public access: Closed
 - Take part: https://search.txcourts.gov/Case.aspx?cn=25-0463&coa=cossup
 
-- Last checked: 2026-12-05
+- Last checked: 2026-12-07
 
 ## Dates
 
 - 2025-05-29 · filed: Mandamus petition filed
 - 2026-06-04 · filed: Amicus brief from the Texas Court Reporters Association
 - 2026-10-06 · hearing: Oral argument before the Supreme Court of Texas
+- 2026-12-04 · decided: The Supreme Court of Texas conditionally grants mandamus in an opinion by Chief Justice Blacklock
 
 ## How this decision moved
 
@@ -54,6 +55,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-27 · The Supreme Court of Texas still lists the argued case on whether an AI made deposition transcript counts, with no opinion yet. The docket search page is closed to rereading.
 - 2026-12-02 · The court still has the AI deposition transcript case under argument with no opinion issued. One published account stays closed to rereading, so what it reported stands on its earlier reading.
 - 2026-12-05 · Checked and unchanged. Still pending, with no dated movement. One published account of the decision is closed to rereading, so what it reported stands on its earlier reading.
+- 2026-12-07 · The Supreme Court of Texas decided the case on December 4th, 2026. It conditionally granted mandamus and held that a deposition transcript does not have to come from a certified shorthand reporter.
 
 ## Evidence
 
@@ -118,4 +120,52 @@ Source (primary_official): https://www.txcourts.gov/media/1463419/10-06-submissi
 > Orders Pronounced October 9, 2026
 
 Source (primary_official): https://www.txcourts.gov/media/1463460/supreme-court-of-texas-orders-10-09-2026.pdf
+
+### The court delivered its opinion on December 4th, 2026.
+
+> OPINION DELIVERED: December 4, 2026
+
+Source (primary_official): https://www.txcourts.gov/media/1463765/250463.pdf
+
+### Chief Justice Blacklock wrote the opinion of the court.
+
+> CHIEF JUSTICE BLACKLOCK delivered the opinion of the Court.
+
+Source (primary_official): https://www.txcourts.gov/media/1463765/250463.pdf
+
+### The court conditionally granted mandamus and directed the trial court to vacate its order.
+
+> For these reasons, we conditionally grant mandamus relief directing the trial court to vacate the Order.
+
+Source (primary_official): https://www.txcourts.gov/media/1463765/250463.pdf
+
+### Parties may turn an audiovisual recording into a written deposition transcript by any reliable means.
+
+> use audiovisual recordings to generate a written deposition transcript using any reliable means of their choosing.
+
+Source (primary_official): https://www.txcourts.gov/media/1463765/250463.pdf
+
+### A trial court may require re-transcription by a certified shorthand reporter for good cause.
+
+> by a certified shorthand reporter if there is good cause to do so.
+
+Source (primary_official): https://www.txcourts.gov/media/1463765/250463.pdf
+
+### A trial court may not ban non-stenographic depositions and transcripts outright.
+
+> It may not, however, issue a blanket prohibition on the use of non-stenographic depositions and nonstenographic transcripts.
+
+Source (primary_official): https://www.txcourts.gov/media/1463765/250463.pdf
+
+### The objecting party has to show the method or the transcript is unreliable.
+
+> the party objecting to a deposition transcript must demonstrate the unreliability of the transcription method
+
+Source (primary_official): https://www.txcourts.gov/media/1463765/250463.pdf
+
+### The court did not decide whether the method used in this case is reliable.
+
+> We do not address today whether the technological method of deposition transcription employed in this case is reliable.
+
+Source (primary_official): https://www.txcourts.gov/media/1463765/250463.pdf
 
