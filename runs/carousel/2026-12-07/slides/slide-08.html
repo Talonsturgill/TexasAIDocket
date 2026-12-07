@@ -1,0 +1,332 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-07, frame 8 of 9, WHAT SOLVES CASES. A sealed kraft evidence envelope at macro, edge to edge: the flap
+     down under a teal satin seal tape (never red) with a torn, curling fibre end and a scrawl of initials running off the tape
+     onto the paper, a cotton string in a figure eight between two riveted fibre buttons, its tail looped through the brass
+     eyelet of a manila property tag, and a chain of custody grid printed below, greeked, with illegible initials in its rows.
+     Raked from a long lens, a low warm key from the top of the page so the tape's curl, the string, the buttons and the tag each
+     throw a shadow down the page, and the raised flap fold running from the upper left toward the seal shows a lit crest over a shadowed fall. The headline sits in the plum falloff of the flap's upper right.
+     FIG is empty: this frame draws no count, and the code throws if a figure arrives for it to carry. No accent (nothing here is
+     a cold case homicide uploaded to the platform), no logo, no legible text, no numeral in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:556px; top:146px; width:444px; text-align:left">Evidence, corroboration and police work solve cases, the liaison says</h1>
+<p class="dek" data-follow="22" style="left:558px; width:430px; font-size:26px; line-height:1.4; text-align:left">The department's cold case liaison told KRIV the software doesn't solve cases.</p>
+<script>window.FIG = {"unsolved_rough": 100, "uploaded": 4, "evidence_kinds": 4, "ai_tasks": 4};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-07-coldcase-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const KEY = { az: 204, el: 30 };     /* a low warm key from the top of the page, a little left: every raised thing throws down, the fold's far face falls to shadow */
+const FOV = 22, CAM_EL = 63 * Math.PI / 180, ROLL = -0.045;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "What solves cases", counter: "08 / 09", src: "c13", fit: { min: 50, max: 66, maxLines: 5 } });
+  /* HONEST: this frame carries no figure. It draws one envelope, one tag, one string, and no count of anything. */
+  const FIG = window.FIG;
+  if (!FIG || typeof FIG !== 'object' || Object.keys(FIG).length !== 0) throw new Error('frame 8 draws no figure, so window.FIG must be empty, got ' + JSON.stringify(FIG));
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 20, fog: 0 });
+  TXT.studio(R, { tone: 'people', w: 2.4, d: 2.0, h: 1.2, radius: 0.35, env: 0.8, hemi: 0.55, accentStrip: 0 });
+
+  /* ---------- THE PAPER: one height field for the envelope's back, the flap and the tape ---------- */
+  const rnd = CH.rng(80812);
+  const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const ZE = 0.010;                       /* the flap's free edge, local z (page down is +z) */
+  const TZ0 = ZE - 0.017, TZ1 = ZE + 0.021, TX0 = -0.215, XT = 0.088;   /* the tape: 38 mm wide, torn at XT */
+  const PAPER = 0.0006, FLAP = 0.0008;
+  const creases = [[-0.16, -0.12, 0.05, -0.20, 0.0005], [0.03, 0.05, 0.16, 0.16, 0.0004], [-0.13, 0.03, -0.02, 0.20, 0.00035]];
+  const segD = (x, z, c) => { const ax = c[0], az = c[1], bx = c[2], bz = c[3], dx = bx - ax, dz = bz - az; const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz))); return Math.hypot(x - ax - t * dx, z - az - t * dz); };
+  const body = (x, z) => {
+    let y = PAPER + 0.0032 * Math.cos(x / 0.2 * 1.4) * Math.cos((z - 0.02) / 0.25 * 1.3);    /* the contents push the paper up */
+    for (const c of creases) { const d = segD(x, z, c); y += c[4] * Math.exp(-((d / 0.0035) ** 2)) - c[4] * 0.35 * Math.exp(-(((d - 0.006) / 0.004) ** 2)); }
+    return y;
+  };
+  /* the flap lies on the back, one sheet up, and its free edge lifts where no tape holds it */
+  const edgeLift = (x, z) => 0.0019 * sm(XT - 0.002, XT + 0.03, x) * sm(ZE - 0.012, ZE, z);
+  /* THE FLAP FOLD: the flap was folded down hard along a diagonal and the kraft won't lie flat there. A raised fold runs from
+   * the upper left toward the seal: a long gentle rise on the key's side (its lit crest) and a steep fall on the far side, which
+   * the key leaves in shadow and which throws its own cast down the page. It tapers out where the tape holds the flap. */
+  const FOLD = [-0.15, -0.106, 0.016, -0.014], FOLDH = 0.0058;
+  const fold = (x, z) => {
+    const dx = FOLD[2] - FOLD[0], dz = FOLD[3] - FOLD[1], L2 = dx * dx + dz * dz, t = ((x - FOLD[0]) * dx + (z - FOLD[1]) * dz) / L2;
+    if (t < -0.1 || t > 1.05) return 0;
+    const n = ((x - FOLD[0]) * dz - (z - FOLD[1]) * dx) / Math.sqrt(L2);    /* signed distance: + is the side toward the top of the page */
+    const prof = n > 0 ? Math.exp(-((n / 0.0105) ** 2)) : Math.exp(-((n / 0.0026) ** 2));   /* plus (upper side): the long lit rise; minus: the steep shadowed fall */
+    return FOLDH * prof * (1 - sm(0.72, 1.02, t)) * sm(-0.1, 0.05, t);
+  };
+  const flap = (x, z) => body(x, z) + FLAP + edgeLift(x, z) + fold(x, z);
+  const under = (x, z) => body(x, z) + FLAP * (1 - sm(ZE - 0.0015, ZE + 0.0025, z));   /* what the tape lies on: it bridges the step */
+  const tornX = (z) => XT + 0.0045 * Math.sin(z * 900) * 0.5 + 0.0022 * Math.sin(z * 2900 + 1.3) + 0.0011 * Math.sin(z * 7100 + 0.4) - 0.006 * ((z - TZ0) / (TZ1 - TZ0));
+  /* the torn end curls up off the paper at its upper corner, so it throws a real shadow onto the flap */
+  const curl = (x, z) => 0.0062 * Math.pow(sm(XT - 0.024, XT + 0.004, x), 2) * (0.35 + 0.65 * sm(TZ1, TZ0, z));
+  const TLIFT = 0.0011;    /* the satin seal stands a millimetre proud of the kraft: a slab, with walls, that casts along its lower edge */
+  const tapeY = (x, z) => under(x, z) + TLIFT + curl(x, z);
+  const surf = (x, z) => {
+    if (z >= TZ0 && z <= TZ1 && x <= tornX(z)) return tapeY(x, z);
+    return z < ZE ? flap(x, z) : body(x, z);
+  };
+
+  /* ---------- KRAFT: fibre, flecks, mottle, and the print, in local metres ---------- */
+  const KX0 = -0.18, KZ0 = -0.23, KWm = 0.36, KDm = 0.46, KW = 3072, KH = Math.round(3072 * KDm / KWm);
+  const kp = (x, z) => [(x - KX0) / KWm * KW, (z - KZ0) / KDm * KH], kpx = KW / KWm;
+  const INK = '#241a4a';
+  const greek = (g, x, z, len, h, map, r, col) => {        /* a row of rounded bars the length of words, never letters */
+    let cx = x; g.fillStyle = col;
+    while (cx < x + len) { const w = (0.0012 + r() * 0.0042); if (cx + w > x + len) break; const a = map(cx, z), b = map(cx + w, z + h);
+      const rr = Math.min(b[1] - a[1], b[0] - a[0]) / 2; g.beginPath(); g.roundRect(a[0], a[1], b[0] - a[0], b[1] - a[1], rr); g.fill(); cx += w + 0.0009 + (r() < 0.25 ? 0.0012 : 0); }
+  };
+  /* initials nobody can read: a cursive coil with a varying loop, a few strokes, never a letterform */
+  const scrawl = (g, x, z, len, amp, map, r, col, lw, slope) => {
+    g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.lineJoin = 'round';
+    const n = 3 + Math.floor(r() * 2); let px = x;
+    for (let s = 0; s < n; s++) {
+      g.beginPath(); const L = len / n * (0.7 + r() * 0.6), loops = 1 + Math.floor(r() * 3), a = amp * (0.6 + r() * 0.8);
+      for (let i = 0; i <= 80; i++) { const t = i / 80, th = t * loops * Math.PI * 2;
+        const ka = a * (0.7 + 0.5 * Math.sin(th * 0.5 + s * 2.1));
+        const xx = px + t * L - ka * 0.75 * Math.sin(th), zz = z + slope * (px + t * L - x) - ka * (1 - Math.cos(th)) * (0.8 + 0.4 * Math.sin(t * 5 + s)) - (s === 0 ? a * 1.6 * Math.exp(-(((t - 0.12) / 0.1) ** 2)) : 0);
+        const p = map(xx, zz); if (i === 0) g.moveTo(p[0], p[1]); else g.lineTo(p[0], p[1]); }
+      g.stroke(); px += L + amp * 0.4;
+    }
+  };
+  const SCRAWLS = [[0.022, ZE + 0.013, 0.042, 0.0034, 0.3], [-0.128, ZE - 0.022, 0.036, 0.003, 0.32]];
+  const kraftPaint = (g, w, h) => {
+    const r = CH.rng(4401);
+    g.fillStyle = '#cd8a4a'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 260; k++) { const x = r() * w, y = r() * h, rr = 60 + r() * 380, gr = g.createRadialGradient(x, y, 0, x, y, rr), dark = r() < 0.5;
+      gr.addColorStop(0, dark ? 'rgba(120,62,28,0.10)' : 'rgba(242,182,112,0.10)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+    for (let k = 0; k < 90000; k++) { const x = r() * w, y = r() * h, l = 3 + r() * 14, a = (r() - 0.5) * 0.9, dark = r() < 0.55;
+      g.strokeStyle = dark ? 'rgba(98,52,22,' + (0.05 + r() * 0.13) + ')' : 'rgba(246,196,134,' + (0.05 + r() * 0.14) + ')'; g.lineWidth = 0.6 + r() * 1.1;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+    for (let k = 0; k < 2600; k++) { g.fillStyle = r() < 0.7 ? 'rgba(70,36,18,' + (0.2 + r() * 0.4) + ')' : 'rgba(250,214,160,0.5)'; g.beginPath(); g.arc(r() * w, r() * h, 0.6 + r() * 1.8, 0, 7); g.fill(); }
+    /* THE CHAIN OF CUSTODY GRID, greeked: a title line, a filled header, ruled rows, initials in the first three */
+    const gx0 = 0.021, gx1 = 0.106, gz0 = 0.046, head = 0.009, row = 0.0118, rows = 5, cols = [0.24, 0.27, 0.27, 0.22];
+    g.globalAlpha = 0.9; greek(g, gx0, gz0 - 0.0075, 0.06, 0.0022, kp, CH.rng(77), INK); g.globalAlpha = 1;
+    const a0 = kp(gx0, gz0), a1 = kp(gx1, gz0 + head + rows * row);
+    g.fillStyle = INK; g.globalAlpha = 0.88; const hb = kp(gx1, gz0 + head); g.fillRect(a0[0], a0[1], hb[0] - a0[0], hb[1] - a0[1]); g.globalAlpha = 1;
+    let cxm = gx0; const rh = CH.rng(91);
+    for (const c of cols) { const cw = (gx1 - gx0) * c; greek(g, cxm + 0.0018, gz0 + head * 0.36, cw - 0.006, head * 0.3, kp, rh, 'rgba(232,170,104,0.95)'); cxm += cw; }
+    g.strokeStyle = INK; g.globalAlpha = 0.85; g.lineWidth = 0.00045 * kpx; g.strokeRect(a0[0], a0[1], a1[0] - a0[0], a1[1] - a0[1]);
+    g.lineWidth = 0.0003 * kpx;
+    for (let i = 1; i <= rows; i++) { const p = kp(gx0, gz0 + head + i * row), q = kp(gx1, gz0 + head + i * row); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); }
+    cxm = gx0; for (let j = 0; j < cols.length - 1; j++) { cxm += (gx1 - gx0) * cols[j]; const p = kp(cxm, gz0), q = kp(cxm, gz0 + head + rows * row); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); }
+    g.globalAlpha = 1;
+    const rs = CH.rng(311);
+    for (let i = 0; i < 3; i++) { const zr = gz0 + head + (i + 0.62) * row; let x = gx0;
+      for (let j = 0; j < cols.length; j++) { const cw = (gx1 - gx0) * cols[j];
+        if (j === 0) { g.globalAlpha = 0.85; greek(g, x + 0.002, zr - 0.0016, cw * 0.62, 0.0016, kp, rs, '#2a1640'); g.globalAlpha = 1; }
+        else if (j < 3) scrawl(g, x + 0.003, zr, cw * 0.62, 0.0022, kp, rs, j === 1 ? '#3a2c2a' : '#2a1640', 0.00042 * kpx, -0.05);
+        x += cw; } }
+    /* the initials that seal it, written across the tape's edge onto the paper */
+    SCRAWLS.forEach((s, i) => scrawl(g, s[0], s[1], s[2], s[3], kp, CH.rng(500 + i), '#1b1446', 0.0005 * kpx, s[4]));
+  };
+  const kraftTex = CH.canvasTex(THREE, KW, KH, kraftPaint);
+  const kraftM = K.mat('kraft-paper-envelope', { color: 0xeedac6, map: kraftTex, roughness: 0.86, metalness: 0, sheen: 0.35, sheenColor: 0xffd2a0, sheenRoughness: 0.7 }, true);
+  kraftM.userData.txSurface = 'mapped'; kraftM.userData.txRelief = 0.22;
+
+  const gridMesh = (x0, x1, z0, z1, nx, nz, yf, uvf) => {
+    const pos = [], uv = [], idx = [];
+    for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const x = x0 + (x1 - x0) * i / nx, z = z0 + (z1 - z0) * j / nz, p = yf(x, z, i / nx, j / nz);
+      pos.push(p[0], p[1], p[2]); const t = uvf(p[0], p[2]); uv.push(t[0], t[1]); }
+    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, b = a + nx + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    g.setIndex(idx); g.computeVertexNormals(); return g;
+  };
+  const kUV = (x, z) => [(x - KX0) / KWm, 1 - (z - KZ0) / KDm];
+  const env = new THREE.Group();
+  const add = (m, cast) => { m.castShadow = cast !== false; m.receiveShadow = true; env.add(m); return m; };
+  const backM = add(new THREE.Mesh(gridMesh(-0.18, 0.18, -0.23, 0.23, 260, 330, (x, z) => [x, body(x, z), z], kUV), kraftM), false);
+  const flapM = K.mat('kraft-paper-flap', { color: 0xfff4e6, map: kraftTex, roughness: 0.84, metalness: 0, sheen: 0.35, sheenColor: 0xffd2a0, sheenRoughness: 0.7 }, true);
+  flapM.userData.txSurface = 'mapped'; flapM.userData.txRelief = 0.22;
+  add(new THREE.Mesh(gridMesh(-0.18, 0.18, -0.23, ZE, 260, 200, (x, z) => [x, flap(x, z), z], kUV), flapM), true);
+  { /* the flap's cut edge, one sheet thick, so the lifted end catches a hairline of light */
+    const pos = [], idx = [], uv = [], n = 260;
+    for (let i = 0; i <= n; i++) { const x = -0.18 + 0.36 * i / n; pos.push(x, body(x, ZE) + 0.0001, ZE, x, flap(x, ZE), ZE); const t = kUV(x, ZE); uv.push(t[0], t[1], t[0], t[1]); }
+    for (let i = 0; i < n; i++) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, K.mat('kraft-paper-cut-edge', { color: 0xe7b47a, roughness: 0.9, side: THREE.DoubleSide })); add(m, true); }
+
+  /* ---------- THE SEAL TAPE: teal satin, a printed border and greeked repeats, torn by hand ---------- */
+  const TL = 0.31, TWm = TZ1 - TZ0, TPW = 4096, TPH = Math.round(4096 * TWm / TL);
+  const tp = (x, z) => [(x - TX0) / TL * TPW, (z - TZ0) / TWm * TPH], tpx = TPW / TL;
+  const tapeTex = CH.canvasTex(THREE, TPW, TPH, (g, w, h) => {
+    const r = CH.rng(2207);
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#17a99a'); gr.addColorStop(0.5, '#1fb8a6'); gr.addColorStop(1, '#14998d'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 9000; k++) { g.strokeStyle = 'rgba(' + (r() < 0.5 ? '6,70,70' : '160,240,226') + ',' + (0.03 + r() * 0.05) + ')'; g.lineWidth = 0.8; const y = r() * h, x = r() * w; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 30 + r() * 120, y + (r() - 0.5) * 1.5); g.stroke(); }
+    g.fillStyle = 'rgba(244,236,214,0.88)';
+    const b0 = tp(TX0, TZ0 + 0.0028), b1 = tp(TX0 + TL, TZ0 + 0.0034), b2 = tp(TX0, TZ1 - 0.0034), b3 = tp(TX0 + TL, TZ1 - 0.0028);
+    g.fillRect(0, b0[1], w, b1[1] - b0[1]); g.fillRect(0, b2[1], w, b3[1] - b2[1]);
+    /* the repeat: a block of greeked words, then a small diamond, every 64 mm, tilted the way security print runs */
+    for (let x = TX0 + 0.004; x < TX0 + TL; x += 0.064) {
+      g.globalAlpha = 0.9; greek(g, x, TZ0 + 0.0135, 0.044, 0.0036, tp, CH.rng(Math.round(x * 1e4) + 99), 'rgba(246,238,216,0.92)');
+      greek(g, x + 0.006, TZ0 + 0.0215, 0.030, 0.0022, tp, CH.rng(Math.round(x * 1e4) + 7), 'rgba(246,238,216,0.7)');
+      const d = tp(x + 0.054, TZ0 + 0.019); g.save(); g.translate(d[0], d[1]); g.rotate(Math.PI / 4); g.fillStyle = 'rgba(246,238,216,0.9)'; const s = 0.0026 * tpx; g.fillRect(-s / 2, -s / 2, s, s); g.restore(); g.globalAlpha = 1; }
+    SCRAWLS.forEach((s, i) => scrawl(g, s[0], s[1], s[2], s[3], tp, CH.rng(500 + i), '#120c36', 0.0005 * tpx, s[4]));
+  });
+  const tapeM = K.mat('satin-tape-plastic', { color: 0xffffff, map: tapeTex, roughness: 0.34, metalness: 0, clearcoat: 0.55, clearcoatRoughness: 0.32, sheen: 0.4, sheenColor: 0xbff5ec, side: THREE.DoubleSide }, true);
+  tapeM.userData.txSurface = 'plastic';
+  const tapeGeo = gridMesh(0, 1, TZ0, TZ1, 420, 90, (u, z) => { const x = TX0 + u * (tornX(z) - TX0); return [x, tapeY(x, z), z]; }, (x, z) => [(x - TX0) / TL, 1 - (z - TZ0) / TWm]);
+  add(new THREE.Mesh(tapeGeo, tapeM), true);
+  { /* the tape's walls: both long edges and the torn end, from its face down to the paper */
+    const wallM = K.mat('satin-tape-edge-plastic', { color: 0x0f7f76, roughness: 0.45, clearcoat: 0.3, side: THREE.DoubleSide }, true);
+    const wall = (pts) => { const pos = [], idx = []; pts.forEach((p) => { pos.push(p[0], tapeY(p[0], p[1]), p[1], p[0], under(p[0], p[1]) + 0.00005, p[1]); });
+      for (let i = 0; i < pts.length - 1; i++) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); add(new THREE.Mesh(g, wallM), true); };
+    for (const z of [TZ0, TZ1]) { const pts = []; for (let i = 0; i <= 400; i++) pts.push([TX0 + (tornX(z) - TX0) * i / 400, z]); wall(pts); }
+    { const pts = []; for (let j = 0; j <= 90; j++) { const z = TZ0 + (TZ1 - TZ0) * j / 90; pts.push([tornX(z), z]); } wall(pts); } }
+  { /* the fibres at the torn end: the satin's woven backing pulled loose, catching the key */
+    const fm = K.mat('tape-fibre-fabric', { color: 0xd8f4ec, roughness: 0.55 });
+    const r = CH.rng(66);
+    for (let k = 0; k < 46; k++) { const z = TZ0 + 0.0008 + r() * (TWm - 0.0016), x = tornX(z) - 0.0003, y = tapeY(x, z) - 0.00005;
+      const L = 0.0008 + r() * 0.0032, a = (r() - 0.5) * 0.9, lift = r() * 0.0012;
+      const t = TXT.tube([[x, y, z], [x + L * 0.5 * Math.cos(a), y + lift * 0.5, z + L * 0.5 * Math.sin(a)], [x + L * Math.cos(a), y + lift * (0.3 + r() * 0.9) - 0.0002, z + L * Math.sin(a) + (r() - 0.5) * 0.001]], 0.00007 + r() * 0.00006, fm, { segments: 10, radial: 5 });
+      add(t, true); } }
+
+  /* ---------- THE BUTTONS AND STRING: a figure eight between two riveted fibre discs, the tail to the tag ---------- */
+  const U = [-0.071, -0.041], Lw = [-0.071, 0.058], BR = 0.0135, SH = 0.0019, SR = 0.00105;
+  const discM = K.mat('fibre-board-button-plastic', { color: 0x6a3a5e, roughness: 0.62, metalness: 0, clearcoat: 0.25, clearcoatRoughness: 0.5 });
+  const brassM = K.mat('brass-eyelet', { color: 0xe0a94a, metalness: 1, roughness: 0.26 }, true); brassM.userData.txSurface = 'cast';
+  const stringTex = CH.canvasTex(THREE, 64, 256, (g, w, h) => { g.fillStyle = '#efe4cf'; g.fillRect(0, 0, w, h);
+    for (let k = -8; k < 16; k++) { g.strokeStyle = 'rgba(150,120,96,0.55)'; g.lineWidth = 3.5; g.beginPath(); g.moveTo(0, k * 32); g.lineTo(w, k * 32 + 48); g.stroke(); g.strokeStyle = 'rgba(255,252,240,0.6)'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, k * 32 + 12); g.lineTo(w, k * 32 + 60); g.stroke(); } }, [1, 1]);
+  const strM = K.mat('cotton-string-fabric', { color: 0xffffff, map: stringTex, roughness: 0.78, sheen: 0.6, sheenColor: 0xfff3e0 }, true);
+  const strand = (pts, lift) => {    /* a string laid over whatever is under it, from a list of xz points */
+    const P = []; const n = pts.length;
+    const curve = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(p[0], 0, p[1])), false, 'catmullrom', 0.5);
+    const m = Math.max(24, Math.round(curve.getLength() / 0.0012));
+    for (let i = 0; i <= m; i++) { const q = curve.getPoint(i / m), extra = lift ? lift(i / m, q) : 0; P.push([q.x, surf(q.x, q.z) + SR * 1.15 + extra, q.z]); }
+    const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P.map((p) => new THREE.Vector3(p[0], p[1], p[2]))), m * 2, SR, 10, false);
+    const tex = stringTex.clone(); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(1, Math.max(4, curve.getLength() / 0.0016)); tex.needsUpdate = true;
+    /* the twist runs along the length: TubeGeometry's u is the length, so the stripes are rotated onto it */
+    tex.rotation = Math.PI / 2;
+    return add(new THREE.Mesh(geo, K.mat('cotton-string-fabric-' + Math.round(curve.getLength() * 1e4), { color: 0xffffff, map: tex, roughness: 0.8, sheen: 0.6, sheenColor: 0xfff3e0 }, true)), true);
+  };
+  const rim = (c, deg, r) => [c[0] + (r || BR * 0.9) * Math.cos(deg * Math.PI / 180), c[1] + (r || BR * 0.9) * Math.sin(deg * Math.PI / 180)];
+  const button = (c) => {
+    const y0 = surf(c[0], c[1]);
+    /* the wound coil under the disc, peeking out round its rim */
+    for (let k = 0; k < 3; k++) { const t = new THREE.Mesh(new THREE.TorusGeometry(BR * (0.86 + k * 0.07), SR, 10, 72), strM); t.rotation.x = Math.PI / 2; t.position.set(c[0], y0 + SR * (1 + k * 0.6), c[1]); t.rotation.z = k; add(t, true); }
+    const prof = [[0, 0], [BR - 0.0006, 0], [BR, 0.0003], [BR, 0.0009], [BR - 0.0006, 0.0012], [0, 0.0012]];
+    const d = TXT.lathe(prof, discM, { segments: 72 }); d.position.set(c[0], y0 + SH, c[1]); add(d, true);
+    /* the rivet: a domed brass head and a crimped ring */
+    const head = TXT.lathe([[0, 0], [0.0036, 0], [0.0035, 0.0005], [0.0026, 0.0012], [0.0012, 0.0016], [0, 0.0017]], brassM, { segments: 48 }); head.position.set(c[0], y0 + SH + 0.0012, c[1]); add(head, true);
+    return y0;
+  };
+  button(U); button(Lw);
+  /* the figure eight: two strands crossing over the tape, the second lying on the first where they cross */
+  const s1 = [rim(U, 112), [-0.075, -0.012], [-0.063, 0.024], rim(Lw, -62)];
+  const s2 = [rim(U, 68), [-0.064, -0.014], [-0.077, 0.026], rim(Lw, -118)];
+  strand(s1);
+  const cross = 0.006;
+  strand(s2, (t, q) => 2 * SR * 0.9 * Math.exp(-(((q.z - cross) / 0.004) ** 2)));
+  /* ---------- THE PROPERTY TAG: manila, a reinforcing patch, a brass eyelet, ruled and greeked ---------- */
+  const EY = [-0.016, 0.068], PHI = 112 * Math.PI / 180, A = [Math.cos(PHI), Math.sin(PHI)], Pp = [A[1], -A[0]];
+  const TAGL = 0.12, TAGW = 0.06, EYS = 0.0145, CUT = 0.0085, TT = 0.00045;
+  const E0 = [EY[0] - A[0] * EYS, EY[1] - A[1] * EYS];              /* the tag's eyelet end */
+  const toW = (s, t) => [E0[0] + A[0] * s + Pp[0] * t, E0[1] + A[1] * s + Pp[1] * t];
+  const tagLift = (s) => 0.0026 * (1 - sm(0, 0.075, s)) + 0.0012 * sm(0.09, TAGL, s);
+  /* the tag's underside never dips into the paper: its height is the highest the paper gets under its width */
+  const tagBase = (s) => { let m = -1; for (let t = -TAGW / 2; t <= TAGW / 2; t += 0.004) { const p = toW(s, t); m = Math.max(m, body(p[0], p[1])); } return m; };
+  const tagPaint = (g, w, h) => {
+    const r = CH.rng(1207), sx = w / TAGL, sy = h / TAGW, tpt = (s, t) => [s * sx, (TAGW / 2 - t) * sy];
+    g.fillStyle = '#efc56c'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 14000; k++) { g.strokeStyle = r() < 0.5 ? 'rgba(150,100,30,0.08)' : 'rgba(255,236,180,0.12)'; g.lineWidth = 0.8; const x = r() * w, y = r() * h, a = (r() - 0.5) * 0.6, l = 3 + r() * 9; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+    const map = (s, t) => tpt(s, t);
+    g.globalAlpha = 0.9; greek(g, 0.03, -0.019, 0.05, 0.0034, (s, t) => tpt(s, -t), CH.rng(19), '#5a3418'); g.globalAlpha = 1;
+    g.strokeStyle = 'rgba(110,64,30,0.7)'; g.lineWidth = 0.00035 * sx;
+    for (let i = 0; i < 5; i++) { const t = -0.009 + i * 0.0085, a = tpt(0.028, t), b = tpt(0.112, t); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+      g.globalAlpha = 0.85; greek(g, 0.029, -t - 0.0026, 0.012, 0.0016, (s, tt) => tpt(s, -tt), CH.rng(40 + i), '#5a3418'); g.globalAlpha = 1;
+      if (i < 4) scrawl(g, 0.046, -t - 0.0018, 0.03 + r() * 0.03, 0.0019, (s, tt) => tpt(s, -tt), CH.rng(60 + i), i % 2 ? '#3a2c2a' : '#2a1638', 0.00045 * sx, -0.02); }
+    /* the tear line of the stub */
+    g.strokeStyle = 'rgba(80,60,40,0.6)'; g.setLineDash([0.0012 * sx, 0.0011 * sx]); g.lineWidth = 0.0005 * sx; { const a = tpt(0.1, TAGW / 2), b = tpt(0.1, -TAGW / 2); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); } g.setLineDash([]);
+  };
+  const tagTex = CH.canvasTex(THREE, 2400, 1200, tagPaint);
+  tagTex.wrapS = tagTex.wrapT = THREE.ClampToEdgeWrapping; tagTex.repeat.set(1 / TAGL, 1 / TAGW); tagTex.offset.set(0, 0.5);
+  const tagM = K.mat('manila-tag-card-mapped', { color: 0xffffff, map: tagTex, roughness: 0.8, sheen: 0.25, sheenColor: 0xfff0c0, side: THREE.DoubleSide }, true);
+  { const sh = new THREE.Shape(), H2 = TAGW / 2, steps = 40;
+    sh.moveTo(CUT, -H2); for (let i = 1; i <= steps; i++) sh.lineTo(CUT + (TAGL - CUT) * i / steps, -H2);
+    for (let i = 1; i <= 12; i++) sh.lineTo(TAGL, -H2 + TAGW * i / 12);
+    for (let i = steps - 1; i >= 0; i--) sh.lineTo(CUT + (TAGL - CUT) * i / steps, H2);
+    sh.lineTo(0, H2 - CUT); sh.lineTo(0, -H2 + CUT); sh.lineTo(CUT, -H2);
+    const hole = new THREE.Path(); hole.absarc(EYS, 0, 0.0029, 0, Math.PI * 2, true); sh.holes.push(hole);
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: TT, bevelEnabled: false, curveSegments: 32 });
+    const P = geo.attributes.position, bases = {};
+    for (let i = 0; i < P.count; i++) { const s = P.getX(i), t = P.getY(i), d = P.getZ(i), w = toW(s, t), k = Math.round(s * 2000);
+      if (bases[k] == null) bases[k] = tagBase(s);
+      P.setXYZ(i, w[0], bases[k] + 0.0002 + tagLift(s) + d, w[1]); }
+    geo.computeVertexNormals();
+    add(new THREE.Mesh(geo, tagM), true);
+    const topY = (s) => { const k = Math.round(s * 2000); return (bases[k] != null ? bases[k] : tagBase(s)) + 0.0002 + tagLift(s) + TT; };
+    /* the reinforcing patch and the brass eyelet */
+    const patch = TXT.lathe([[0.0029, 0], [0.0088, 0], [0.0089, 0.00012], [0.0029, 0.00012]], K.mat('manila-patch-card', { color: 0xd9a24e, roughness: 0.85 }), { segments: 64 });
+    const ew = toW(EYS, 0); patch.position.set(ew[0], topY(EYS), ew[1]); add(patch, true);
+    const ring = TXT.lathe([[0.0029, -0.0005], [0.0031, 0.0006], [0.0040, 0.0010], [0.0051, 0.0009], [0.0054, 0.0004], [0.0050, 0.0001], [0.0031, 0.0001]], brassM, { segments: 64 });
+    ring.position.set(ew[0], topY(EYS) + 0.00012, ew[1]); add(ring, true);
+    /* THE TAIL: from under the lower button, across the paper, down through the eyelet, under the tag and round its end */
+    /* it leaves the button's upper right, runs round above the tag's end, climbs over the end edge and in to the eyelet */
+    const tagTop = (x, z) => { const d = [x - E0[0], z - E0[1]], ss = d[0] * A[0] + d[1] * A[1], tt = d[0] * Pp[0] + d[1] * Pp[1];
+      return (ss >= -0.0012 && ss <= TAGL && Math.abs(tt) <= TAGW / 2 + 0.0012) ? topY(Math.max(0, ss)) : -1; };
+    const tail = [rim(Lw, -25), [-0.046, 0.041], [-0.027, 0.0435], [ew[0] - A[0] * 0.0068, ew[1] - A[1] * 0.0068]];
+    const T = []; { const c = new THREE.CatmullRomCurve3(tail.map((p) => new THREE.Vector3(p[0], 0, p[1]))); const m = 70;
+      for (let i = 0; i <= m; i++) { const q = c.getPoint(i / m); T.push([q.x, Math.max(surf(q.x, q.z), tagTop(q.x, q.z)) + SR * 1.15, q.z]); } }
+    const ey = topY(EYS), under_ = ey - TT - SR - 0.0002, endW = toW(-0.003, 0.0015), endW2 = toW(-0.003, -0.0015), back = toW(EYS * 0.55, -0.0024);
+    T.push([ew[0], ey + SR * 0.4, ew[1]], [ew[0] + A[0] * 0.0005, under_, ew[1] + A[1] * 0.0005]);
+    const u1 = toW(EYS * 0.4, 0.0012); T.push([u1[0], under_, u1[1]], [endW[0], ey - TT * 0.5, endW[1]], [endW2[0], ey + SR * 1.4, endW2[1]], [back[0], ey + SR * 1.0, back[1]]);
+    const loose = toW(EYS * 0.9, -0.0062); T.push([loose[0], ey + SR * 1.1, loose[1]]);
+    const geo2 = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(T.map((p) => new THREE.Vector3(p[0], p[1], p[2])), false, 'catmullrom', 0.4), 260, SR, 10, false);
+    const tex = stringTex.clone(); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(1, 50); tex.rotation = Math.PI / 2; tex.needsUpdate = true;
+    add(new THREE.Mesh(geo2, K.mat('cotton-string-fabric-tail', { color: 0xffffff, map: tex, roughness: 0.8, sheen: 0.6, sheenColor: 0xfff3e0 }, true)), true);
+  }
+
+  env.rotation.y = ROLL;
+  TXT.add(R, env);
+
+  /* ---------- THE CAMERA: a long lens raked over the envelope, the seal and the tag in the middle of the frame ---------- */
+  const look = [0.004, 0.002, 0.012], D = 0.74;
+  TXT.frame(R, { fov: FOV, from: [look[0], look[1] + D * Math.sin(CAM_EL), look[2] + D * Math.cos(CAM_EL)], look });
+  R.camera.near = 0.2; R.camera.far = 4; R.camera.updateProjectionMatrix();
+
+  CH.KEY_SCALE = 1.05;
+  TXT.deckRig(R, CH.rigSpec(W, 0.2, 4096), Object.assign(CH.rigOpts([0, 0, 0.01], { distance: 1.4, shadowFar: 3, normalBias: 0.00015 }), { light: KEY }));
+  R.scene.traverse((o) => { if (o.isDirectionalLight && o.castShadow) { o.color.set(0xffcf9a); o.shadow.radius = 0.9; o.shadow.bias = -0.0002; o.shadow.normalBias = 0.00012; o.shadow.camera.near = 0.2; o.shadow.camera.updateProjectionMatrix(); }
+    else if (o.isAmbientLight) o.intensity *= 0.6; });
+  R.scene.environmentIntensity = 0.55;
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  { /* A MACRO'S FOCUS: the seal and the tag sharp, the flap's top and the frame's lower edge falling soft */
+    const bc = document.createElement('canvas'); bc.width = CH.W * 2; bc.height = CH.H * 2; const b = bc.getContext('2d');
+    b.filter = 'blur(9px)'; b.drawImage(gl, 0, 0, bc.width, bc.height); b.filter = 'none';
+    const g = b.createLinearGradient(0, 0, 0, bc.height);
+    g.addColorStop(0, 'rgba(0,0,0,0.8)'); g.addColorStop(0.14, 'rgba(0,0,0,0.45)'); g.addColorStop(0.3, 'rgba(0,0,0,0.05)'); g.addColorStop(0.5, 'rgba(0,0,0,0)');
+    g.addColorStop(0.86, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.55)');
+    b.globalCompositeOperation = 'destination-in'; b.fillStyle = g; b.fillRect(0, 0, bc.width, bc.height);
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(bc, 0, 0); cx.restore(); }
+  { /* THE KEY'S POOL: the light lands on the seal and the tag; the flap's upper right falls to plum, never black */
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalCompositeOperation = 'multiply';
+    const Wd = cx.canvas.width, Hd = cx.canvas.height;
+    const g = cx.createRadialGradient(0.34 * Wd, 0.62 * Hd, 0.1 * Wd, 0.4 * Wd, 0.6 * Hd, 0.95 * Wd);
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.45, 'rgba(236,220,250,1)'); g.addColorStop(0.8, 'rgba(160,128,214,1)'); g.addColorStop(1, 'rgba(120,96,196,1)');
+    cx.fillStyle = g; cx.fillRect(0, 0, Wd, Hd); cx.restore(); }
+  CH.seat(cx, { a: 0.5, fade: 150 });
+  ['.kick', '.count', '.src', '.tx-site'].forEach((sel) => CH.seat(cx, { sel, a: 0.14, fade: 110 }));
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 200 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+{
+ "weighted_score": 7.2,
+ "judges": [
+  6.92,
+  7.38,
+  7.18
+ ],
+ "spread": 0.46,
+ "criteria": {
+  "artwork_craft": {
+   "score": 6.8,
+   "weight": 0.22,
+   "judges": [
+    6.8,
+    6.8,
+    6.8
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.3,
+   "weight": 0.12,
+   "judges": [
+    7.0,
+    7.5,
+    7.3
+   ]
+  },
+  "claim_integrity": {
+   "score": 7.6,
+   "weight": 0.2,
+   "judges": [
+    7.0,
+    8.0,
+    7.6
+   ]
+  },
+  "story_and_stakes": {
+   "score": 6.8,
+   "weight": 0.16,
+   "judges": [
+    6.8,
+    7.0,
+    6.8
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.3,
+    7.0
+   ]
+  },
+  "voice": {
+   "score": 7.2,
+   "weight": 0.1,
+   "judges": [
+    7.2,
+    7.3,
+    7.0
+   ]
+  },
+  "variety": {
+   "score": 8.0,
+   "weight": 0.1,
+   "judges": [
+    6.8,
+    8.0,
+    8.0
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 1 refused on the threshold, not on a fault, and scored 6.92 against a 8.0 bar. That dissent is carried in the median",
+  "judge 2 refused on the threshold, not on a fault, and scored 7.38 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 7.18 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 1,
+   "score": 6.92,
+   "reason": "judge 1 refused on the threshold, not on a fault, and scored 6.92 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 2,
+   "score": 7.38,
+   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.38 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 3,
+   "score": 7.18,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.18 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Decal foam, an untextured box building, a tiny lit window that doesn't carry 'selected'.",
+     "fix": "Blue hour, the building about twice its size centre left with one warm lit window holding a records box, lacy foam on wet riprap."
+    },
+    {
+     "judge": 2,
+     "problem": "The beat 'selected' rides on one tiny lit window in a mottled pink block cropped at the left edge; flat foam.",
+     "fix": "Building centre left at about twice its size at blue hour, every window dark but one warm lit window with its interior visible, weathered stucco, lacy foam at the riprap toe."
+    },
+    {
+     "judge": 3,
+     "problem": "The civic building is a blocky box at the left edge and the lit window is the size of a stamp.",
+     "fix": "Re-camera so the building is centre-left at about twice its size with its lit window holding a records box owning a quarter of the frame."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The loupe is an opaque blob that magnifies nothing and the page floats.",
+     "fix": "A clear domed lens on a bevelled acrylic skirt refracting the caveat dashes about 2x, one specular arc, a dense contact shadow."
+    },
+    {
+     "judge": 2,
+     "problem": "The loupe reads as a white blob with stray white light patches and a green sliver; the caveat dashes are not magnified.",
+     "fix": "A lathed acrylic skirt with a domed glass lens refracting the caveat dashes about 2x; delete the stray quads and the green sliver; a page contact shadow."
+    },
+    {
+     "judge": 3,
+     "problem": "The loupe does not read as a magnifier and hard white and green shards sit around it.",
+     "fix": "A lathed clear acrylic skirt with a domed glass lens and one specular arc, the caveat dashes refracted about 2x, delete the stray white rhombus and green triangle."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "A floating drawer slab, a stepped cast, cards smeared into bars, a heavy plum band.",
+     "fix": "A carcass, eye level over the front lip at fov 14 to 18, the type on lit sweep."
+    },
+    {
+     "judge": 2,
+     "problem": "A flat chunky drawer front on legs with no carcass, flat tabs, a heavy plum foot band.",
+     "fix": "Eye level over the front lip at fov 14 to 18, a carcass and runners, bevelled tipped tabs, the headline seated on lit sweep."
+    },
+    {
+     "judge": 3,
+     "problem": "A flat rounded drawer front with no carcass, tabs stair-stepping in the air, a dark type band over the bottom 40 percent.",
+     "fix": "A long lens at eye level just over the front lip down a full carcass, four bluebonnet cards tipped to the key."
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The top cartons share one band, the emptied deck reads as one gap, a pill past the safe margin.",
+     "fix": "Split the top band, partition four lit empty slots, pull the pill inside the margin."
+    },
+    {
+     "judge": 3,
+     "problem": "Both pills float far from what they label and sit outside the safe zone; the shelves are cropped and defocused.",
+     "fix": "Pull back so a countable run of shelved cartons and the four-slot gap both show, and anchor each pill to its subject."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "A generic laptop and easels diagram with hard wedge shadows.",
+     "fix": "Feed the laptop with frame 4's own evidence objects each cabled to its output; contact-hardening shadows."
+    },
+    {
+     "judge": 3,
+     "problem": "A generic laptop and easels diagram doing the same four-pill job as frame 4.",
+     "fix": "Push in and lower so the outputs fill two thirds with contact-hardening shadows, or fold this beat into frame 4."
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Type seats read as smudged dark plates and the drawer covers a third of the frame.",
+     "fix": "Rotate the drawer 10 degrees clockwise and push in so it owns the right half; cut the kicker and counter seats and tighten the headline seat."
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Only three tabs visible; the act of checking a lead doesn't read.",
+     "fix": "All four banded files visible, one open under the lamp with the pencil beside a loose lead slip."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 1,
+ "rounds": 1,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rung": 8.0,
+ "work_order": "no judge found a hard fail, and the median 7.2 is under this round's rung of 8.0. KEEP EDITING: fix the judges' named defects, re-render and re-score. At the round cap the finished deck ships whatever it scored. Start with the frames the judges charge the art for, in this order, slides 2, 6, 9, 3, 5, 1, 7 (`artwork_weakest_frames`), one concrete change each",
+ "craft_floor": "pending, because a deck under its rung is sent back by the work order first"
+}

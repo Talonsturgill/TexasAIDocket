@@ -1,0 +1,197 @@
+{
+ "weighted_score": 7.322,
+ "judges": [
+  7.58,
+  7.37,
+  7.13
+ ],
+ "spread": 0.45,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.1,
+   "weight": 0.22,
+   "judges": [
+    7.4,
+    7.1,
+    7.0
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.5,
+   "weight": 0.12,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  "claim_integrity": {
+   "score": 7.8,
+   "weight": 0.2,
+   "judges": [
+    8.0,
+    7.8,
+    7.5
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.0,
+   "weight": 0.16,
+   "judges": [
+    7.5,
+    7.0,
+    6.5
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.0,
+    7.0
+   ]
+  },
+  "voice": {
+   "score": 7.3,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.3,
+    7.0
+   ]
+  },
+  "variety": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    8.0,
+    7.5
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": true,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "An open beam lattice with no wall, glass or roof reads as scaffold; the accent band borrows the uploaded-case meaning.",
+     "fix": "A solid stucco block with dark glazing and a parapet, one warm window, a plain kraft lid on the box."
+    },
+    {
+     "judge": 2,
+     "problem": "A pillar and slab grid, the lit window about 8 percent, a plank deck for the crest, type on a violet cloud plate.",
+     "fix": "Push in so the window fills a quarter, stucco walls with cornices and sills, a concrete crest and riprap, type in open sky."
+    },
+    {
+     "judge": 3,
+     "problem": "The building reads as a skeleton with no walls; the resident faces the sea.",
+     "fix": "Solid stucco with dark glazing round the lit window, the resident turned three quarters toward it."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The cabinet floats with no contact, the left runners stand off, top-loaded.",
+     "fix": "Legs and a contact shadow, runners mated to the drawer, a lower camera."
+    },
+    {
+     "judge": 2,
+     "problem": "A short drawer on posts from a raised camera, about a dozen card tops, a plum band and smudge seats, top-loaded.",
+     "fix": "Eye-level camera over the lip at fov 14 to 18, a full-height carcass on the sweep, a long drawer, type on lit sweep."
+    },
+    {
+     "judge": 3,
+     "problem": "The cabinet reads small against a long drawer on stilts; plum type band low.",
+     "fix": "A full-height cabinet as deep as the drawer, an eye-level camera over the lip, type on lit sweep."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "A bloom halo left of the loupe; the skirt reads as a flat ring.",
+     "fix": "Clamp the paper's specular, a bevelled skirt with one arc and a dense contact."
+    },
+    {
+     "judge": 2,
+     "problem": "The loupe reads as a dish with a bloom at its upper left; streaky walnut grain.",
+     "fix": "A taller lathed loupe with a domed lens and one arc, clamp the spill, sharp walnut grain."
+    },
+    {
+     "judge": 3,
+     "problem": "A bloom hotspot beside the loupe; the page has no thickness.",
+     "fix": "Kill the bloom outside the lens, give the sheet thickness and a corner lift."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The tray cropped off the left and a blank slab top right; analog media under a 'digital evidence' dek.",
+     "fix": "Whole tray on a diagonal, its cast filling the slab's space."
+    },
+    {
+     "judge": 3,
+     "problem": "Dead violet field right and a floating orange slab.",
+     "fix": "Delete the slab, push in so the tray fills two thirds, plum cast shadow."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "A generic laptop hub feeding tablet-like stands; empty top third.",
+     "fix": "Push in, curled paper outputs with thickness, the sweep curve filling the top."
+    },
+    {
+     "judge": 3,
+     "problem": "Generic product art, small in frame.",
+     "fix": "Push in so the laptop and its outputs fill two thirds."
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "A dead red ceiling band and a floating pill.",
+     "fix": "Pull the ceiling into the violet tone, anchor the pill on the cartons."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 3,
+ "rounds": 3,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 3,
+ "at_cap": true,
+ "rung": null,
+ "shortfall": "at the round cap the finished deck ships at 7.322, 0.678 under the 8.0 top rung. Name that in the email and the run record",
+ "craft_floor": "capped",
+ "craft_note": "at the round cap the craft floor stands down. The art median 7.1 is under 8.5 and the deck ships as it is. Name it in the run record"
+}

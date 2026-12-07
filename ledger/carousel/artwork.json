@@ -6110,6 +6110,65 @@
     "hex": "#3a4fc4",
     "note": "Explainer tone cobalt to violet sweeps and bays, with peach sand on 5, a pink slab on 6 and prairie green on 9."
    }
+  },
+  {
+   "date": "2026-12-07",
+   "carousel_no": 97,
+   "written_from": "measure_shipped's median L* per frame at 432 px off the shipped renders, layout_check's accent share.",
+   "register": "BESPOKE, LOOK V2 people tone, nine slide artists, three panel rounds. A Gulf blue card drawer climbing out of the bottom left with four lifted bluebonnet tabs under a plum field (1), a civic block at blue hour over the seawall walk with one lit window holding a banded records box and a resident turned toward it (2), a records room cart of four banded cartons in front of four emptied slots (3), a kraft evidence tray relief of tapes, prints and pages (4), a laptop hub feeding four outputs on a studio sweep (5), a release page on a walnut desk with a glass loupe over the caveat line (6), an investigator at a desk under a lamp at night checking a lead slip (7), a sealed evidence envelope relief with a torn seal tape and a custody tag (8), the drawer pulled from its cabinet on a long lens with the four tabs nearest (9).",
+   "structural_laws": [],
+   "techniques": [
+    "a raised card drawer macro on a studio sweep",
+    "a blue hour exterior with one lit window",
+    "a records room interior with a cart",
+    "a plan view evidence tray relief",
+    "a studio hub diagram",
+    "a document macro under a glass loupe",
+    "a night desk interior under a lamp pool",
+    "an evidence envelope material relief",
+    "a long lens down a pulled drawer"
+   ],
+   "value": {
+    "per_frame_median_L": [
+     47.6,
+     48.1,
+     38.0,
+     61.1,
+     56.9,
+     36.5,
+     21.2,
+     50.9,
+     62.2
+    ],
+    "deck_median_L": 48.1,
+    "max_adjacent_delta": 29.7,
+    "note": "Measured by measure_shipped at 432 px off the shipped renders."
+   },
+   "accent": {
+    "hex": "#4A3CC2",
+    "name": "bluebonnet",
+    "frames_above_floor": [
+     1,
+     4,
+     9
+    ],
+    "share": [
+     0.0038,
+     0.0,
+     0.0004,
+     0.021,
+     0.0,
+     0.0,
+     0.0008,
+     0.0,
+     0.0071
+    ],
+    "note": "A cold case homicide uploaded to the platform, only. Frame 4's share is its violet cast shadow near the accent hue, which the judges named."
+   },
+   "ground": {
+    "hex": "#c8a77c",
+    "note": "People tone apricot to plum sweeps, a periwinkle blue hour on 2, walnut and teal leather on 6, kraft on 4 and 8."
+   }
   }
  ]
 }

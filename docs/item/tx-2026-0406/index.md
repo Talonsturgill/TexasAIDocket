@@ -10,7 +10,7 @@ Staff of the Public Utility Commission of Texas asked for comments on November 5
 - Comment closes: 2026-12-14
 - Take part: https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59999&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending
 
-- Last checked: 2026-12-05
+- Last checked: 2026-12-07
 
 ## Dates
 
@@ -23,6 +23,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 
 - 2026-12-02 · Found through a law firm's report of the staff request. Held until the commission's own filing in Project No. 59999 is read and quoted.
 - 2026-12-05 · The commission's own request for comments now confirms the December 14th, 2026 deadline for a hearing request and describes the water and energy disclosure the contract would require.
+- 2026-12-07 · The staff proposal for one standard large load contract still sits in Project No. 59999, and the request for comments still sets December 14th, 2026 for a hearing request.
 
 ## Evidence
 

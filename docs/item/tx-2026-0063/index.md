@@ -56,6 +56,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-04 · The commission's list of pending air permit applications would not load, so whether the four data center applications are still pending is unconfirmed.
 - 2026-12-05 · The commission's website is down after a cyber incident, so the pending permit listing behind this decision is unconfirmed until it returns.
 - 2026-12-06 · The commission's pending permit listing is still offline after its cyber incident, so the four data center applications on it are unconfirmed until it returns.
+- 2026-12-07 · The commission's pending permit listing is still offline after its cyber incident, so the four posted data center applications stay unconfirmed until it returns.
 
 ## Evidence
 

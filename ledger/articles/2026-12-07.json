@@ -1,0 +1,63 @@
+{
+ "_spec": {
+  "version": 1,
+  "purpose": "A standalone web edition of the archived visual story.",
+  "law": "Facts resolve to the original verified claim record. A layout rebuild does not reverify reporting.",
+  "written_by": "daily"
+ },
+ "section": "Surveillance and policing",
+ "dek": {
+  "text": "Galveston police are testing an AI evidence platform on cold case homicides. Four cases had gone in by late November, and every lead it flags still goes to an investigator.",
+  "claims": ["c7", "c9", "c11"]
+ },
+ "introduction": [
+  {
+   "text": "[Veritone announced on November 19th that the Galveston Police Department had selected its Veritone Investigate platform](c1). [The release says the department will use it on active investigations and on long running cold cases](c2). [KRIV in Houston reported on November 23rd that police are testing it on cold cases](c7).",
+   "claims": ["c1", "c2", "c7"]
+  },
+  {
+   "text": "[The department has roughly {{number:c8}} unsolved homicides, the station reported](c8). [Four cold case homicides had been uploaded to the platform by then](c9). [The station described the department's use of the software as still in its early stages](c10).",
+   "claims": ["c8", "c9", "c10"]
+  }
+ ],
+ "sections": [
+  {
+   "heading": "What the platform does, by the vendor's account",
+   "paragraphs": [
+    {
+     "text": "[Veritone describes Investigate as one central place to manage and analyze digital evidence, covering audio, video, images and text documents](c3). [It says the platform's AI tools transcribe and translate recordings, recognize text and detect objects](c4). Those are descriptions in the company's own release. Neither the release nor the station's report gives a measure of how well the tools work on Galveston's files.",
+     "claims": ["c3", "c4"]
+    },
+    {
+     "text": "[The release quotes Galveston Police Chief Doug Balli saying one case entered in Veritone saves the average investigator hundreds of manhours](c5). That is a claim published by the vendor, not a measured result. [The same release says the effect on investigator time may vary with configuration, data quality, use case and implementation](c6).",
+     "claims": ["c5", "c6"]
+    }
+   ]
+  },
+  {
+   "heading": "What the department says stays human",
+   "paragraphs": [
+    {
+     "text": "[Investigators still double check and independently verify every lead the platform flags, the station reported](c11). [Police said the AI does not make arrests and does not replace detectives](c12).",
+     "claims": ["c11", "c12"]
+    },
+    {
+     "text": "[The department's cold case liaison put it more plainly. The software does not solve cases. Physical evidence, corroboration and police work do](c13). [Police plan to eventually run all of their cold cases through the system](c14).",
+     "claims": ["c13", "c14"]
+    }
+   ]
+  },
+  {
+   "heading": "What this account can't establish",
+   "paragraphs": [
+    {
+     "text": "The record holds the vendor's announcement and one station's report of the trial. It holds no city document approving the purchase, no price and no account of what the platform has turned up in the four uploaded cases. [Four of roughly {{number:c8}} is where the work stood](c9) [on {{date:c7}}](c7).",
+     "claims": ["c9", "c8", "c7"]
+    }
+   ]
+  }
+ ],
+ "related": [
+  {"id": "tx-2026-0414", "label": "The record entry for Galveston's cold case AI trial"}
+ ]
+}

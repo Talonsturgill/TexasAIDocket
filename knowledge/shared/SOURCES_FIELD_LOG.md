@@ -2826,3 +2826,11 @@ and was read through `fetch_doc.py`.
 - **PUCT's RSS feed returned zero items unless redirects were followed.** `curl -sL` read it.
 - **manufacturingdive.com and the TexAmericas Center documents answered 403 again.** Not routed around.
 - **nvidianews.nvidia.com, nvidia.com and foxconn.com press pages fetched cleanly** and carried every quote the Foxconn Houston item rests on as plain text.
+
+## 2026-12-07 (carousel no. 97)
+
+- **tceq.texas.gov still serves its temporary homepage after the cyber incident.** Fifth run without TCEQ pages. tx-2026-0057, 0058, 0063 and 0064 got a dated unconfirmed line and no stamp.
+- **The Texas Register's index on sos.texas.gov did not answer this run.** Nothing was read from it.
+- **Laredo's Legistar API answered 500** for tx-2026-0037, and **TexAmericas Center's board documents answered 403** for tx-2026-0314. Neither was routed around.
+- **Galveston's agenda center search answered 500 and its Legistar 503**, so no city approval record for the Veritone purchase could be opened. No price or date was published.
+- **veritone.com's press release fetched cleanly as plain text**, and KRIV's Houston report (fox26houston.com) carried the department's count and its cold case liaison's quotes.

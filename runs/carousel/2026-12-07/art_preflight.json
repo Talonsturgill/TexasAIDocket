@@ -1,0 +1,240 @@
+{
+  "version": 2,
+  "selected": [
+    1,
+    3,
+    9
+  ],
+  "inputs": {
+    "slides/slide-01.html": "e66d3e6c20aec6c3e8fb71527a36fd023fa3ffacc4686275de1f5d8eaf5852a6",
+    "render/slide-01.png": "080dfd5a2b05e57a7bc3f033dd8aa756b191b6816b155acd0470de3c21abdf11",
+    "assets/js/deck/2026-12-07-coldcase-bespoke.js": "a55f6e49b26177273a4b2c431d70e51caf40ecc7aedddf63cee7519a1a223f15",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-03.html": "cc50607e7b916d38a9dc56adbf4080874e8452e4972808f87e8d467812ec9424",
+    "render/slide-03.png": "c4b50574a131176628f305d68d12c2450cb783afe9611ff705a40075c17439c0",
+    "slides/slide-09.html": "feda00654aebe84c79f617c57a1c8f42f052911d90ee878b1be7d6df64979677",
+    "render/slide-09.png": "22d82158f76c82d05ee0122dfc13e1118140f032c01ad9d26e24b6a8315affa6"
+  },
+  "value_measurements": [
+    {
+      "frame": "slide-01.png",
+      "median_L": 47.5,
+      "mid": 0.436,
+      "dark": 0.037,
+      "grey_mid": 0.003,
+      "vivid": 0.76,
+      "median_C": 47.3
+    },
+    {
+      "frame": "slide-03.png",
+      "median_L": 37.9,
+      "mid": 0.529,
+      "dark": 0.078,
+      "grey_mid": 0.012,
+      "vivid": 0.804,
+      "median_C": 43.9
+    },
+    {
+      "frame": "slide-09.png",
+      "median_L": 62.2,
+      "mid": 0.444,
+      "dark": 0.002,
+      "grey_mid": 0.002,
+      "vivid": 0.876,
+      "median_C": 38.7
+    }
+  ],
+  "review": {
+    "decision": "accept",
+    "inputs": {
+      "slides/slide-01.html": "e66d3e6c20aec6c3e8fb71527a36fd023fa3ffacc4686275de1f5d8eaf5852a6",
+      "render/slide-01.png": "080dfd5a2b05e57a7bc3f033dd8aa756b191b6816b155acd0470de3c21abdf11",
+      "assets/js/deck/2026-12-07-coldcase-bespoke.js": "a55f6e49b26177273a4b2c431d70e51caf40ecc7aedddf63cee7519a1a223f15",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-03.html": "cc50607e7b916d38a9dc56adbf4080874e8452e4972808f87e8d467812ec9424",
+      "render/slide-03.png": "c4b50574a131176628f305d68d12c2450cb783afe9611ff705a40075c17439c0",
+      "slides/slide-09.html": "feda00654aebe84c79f617c57a1c8f42f052911d90ee878b1be7d6df64979677",
+      "render/slide-09.png": "22d82158f76c82d05ee0122dfc13e1118140f032c01ad9d26e24b6a8315affa6"
+    },
+    "frames": [
+      {
+        "slide": 1,
+        "role": "cover",
+        "subject": "A steel card drawer raised into the frame and seen from above, its navy front with a copper label holder and rolled lip leaving the bottom left, running up and right toward the type. Cream ruled cards stand in four blocks and four lifted cards carry bluebonnet tabs casting clear shadows onto the flush cards behind, on a peach floor rising into one plum field that holds the kicker, headline and dek.",
+        "visual_consequence": "Four blue tabs above a long file of plain flush cards in one drawer: four cases out of a full drawer that have been marked.",
+        "weakness": "The rework landed: type on one plum field made by the art with no plate, the drawer larger and leaving the frame bottom left. Polish open: fine stipple on the soft card shadow edges and an open warm sweep at design x 780 to 1080, y 1000 to 1250.",
+        "repair": "None required for the panel. Raise the soft shadow sample count if there is time.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "slides/slide-01.html": "e66d3e6c20aec6c3e8fb71527a36fd023fa3ffacc4686275de1f5d8eaf5852a6",
+          "render/slide-01.png": "080dfd5a2b05e57a7bc3f033dd8aa756b191b6816b155acd0470de3c21abdf11",
+          "assets/js/deck/2026-12-07-coldcase-bespoke.js": "a55f6e49b26177273a4b2c431d70e51caf40ecc7aedddf63cee7519a1a223f15",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+        }
+      },
+      {
+        "slide": 3,
+        "role": "evidence",
+        "subject": "A low close camera on a white two-tier records cart carrying four separate kraft cartons with deep bluebonnet lid bands, the investigator gripping the push bar from behind, a galvanised deck emptied into four lit compartments among soft shelving full of unmarked cartons, a warm window shaft.",
+        "visual_consequence": "Four marked boxes on a cart in front of four matching empty slots in a wall of unmarked boxes: four of many, pulled out, without the headline or pills.",
+        "weakness": "Unchanged since the last accepted review. Polish open: stipple in the shaft's soft shadow edges, a sheen streak on the trousers, plain divider boards.",
+        "repair": "None required for the panel.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-07-coldcase-bespoke.js": "a55f6e49b26177273a4b2c431d70e51caf40ecc7aedddf63cee7519a1a223f15",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-03.html": "cc50607e7b916d38a9dc56adbf4080874e8452e4972808f87e8d467812ec9424",
+          "render/slide-03.png": "c4b50574a131176628f305d68d12c2450cb783afe9611ff705a40075c17439c0"
+        }
+      },
+      {
+        "slide": 9,
+        "role": "close",
+        "subject": "A long card drawer pulled out of a solid single-bay Gulf blue cabinet, seen from a low long-lens eye slightly off axis, the near front with a copper label holder, rivets and a polished pull, four lifted cards with rounded bluebonnet tabs nearest and the unmarked cards running back into the cabinet's bay, on runners and plum feet over a plum near floor holding the type.",
+        "visual_consequence": "Four marked cards at the front of a long drawer of unmarked ones still running into the cabinet: four in with the rest still to come, a clear change of shot from the cover.",
+        "weakness": "The rework landed: a solid carcass, the tabs nearest, a clean runner cast, type without a plate. Polish open: the left runner rails stand apart from the drawer wall, only about a dozen card tops show so the count leans on the headline, and the cabinet's contact shadow is faint.",
+        "repair": "None required for the panel.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-07-coldcase-bespoke.js": "a55f6e49b26177273a4b2c431d70e51caf40ecc7aedddf63cee7519a1a223f15",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-09.html": "feda00654aebe84c79f617c57a1c8f42f052911d90ee878b1be7d6df64979677",
+          "render/slide-09.png": "22d82158f76c82d05ee0122dfc13e1118140f032c01ad9d26e24b6a8315affa6"
+        }
+      }
+    ]
+  },
+  "plan": {
+    "hardest_frame": 3,
+    "visual_argument": "Four of roughly a hundred. The one measurement the story has is drawn at changing scales, a card drawer, a records room, a desk, and the drawer again down its length, with the four uploaded cold cases in bluebonnet and everything else waiting. The frames between say where (the island), what goes in and what the vendor says the tools do, the vendor's own sentence under a loupe over its caveat, and what the department says still solves cases.",
+    "build_risk": "Frame 3 must make roughly a hundred cartons on shelving read as a room with four boxes pulled onto a cart at 432 px, without echoing December 4th's hundred window facade as a grid. Fallback after one repair: a lower, closer camera on the cart with the shelving falling soft behind and its four empty slots lit.",
+    "distinct_from_recent": "Police records, a card drawer and an island seawall, where the last four decks drew a factory container on a pad (December 6th), a lunar lander (December 5th), a transmission tower and a window wall (December 4th) and survey stakes in cotton (December 3rd). Bluebonnet marks an uploaded case, a use of the accent no recent deck has made."
+  },
+  "frame_inputs": {
+    "1": {
+      "slides/slide-01.html": "e66d3e6c20aec6c3e8fb71527a36fd023fa3ffacc4686275de1f5d8eaf5852a6",
+      "render/slide-01.png": "080dfd5a2b05e57a7bc3f033dd8aa756b191b6816b155acd0470de3c21abdf11",
+      "assets/js/deck/2026-12-07-coldcase-bespoke.js": "a55f6e49b26177273a4b2c431d70e51caf40ecc7aedddf63cee7519a1a223f15",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+    },
+    "3": {
+      "assets/js/deck/2026-12-07-coldcase-bespoke.js": "a55f6e49b26177273a4b2c431d70e51caf40ecc7aedddf63cee7519a1a223f15",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-03.html": "cc50607e7b916d38a9dc56adbf4080874e8452e4972808f87e8d467812ec9424",
+      "render/slide-03.png": "c4b50574a131176628f305d68d12c2450cb783afe9611ff705a40075c17439c0"
+    },
+    "9": {
+      "assets/js/deck/2026-12-07-coldcase-bespoke.js": "a55f6e49b26177273a4b2c431d70e51caf40ecc7aedddf63cee7519a1a223f15",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-09.html": "feda00654aebe84c79f617c57a1c8f42f052911d90ee878b1be7d6df64979677",
+      "render/slide-09.png": "22d82158f76c82d05ee0122dfc13e1118140f032c01ad9d26e24b6a8315affa6"
+    }
+  },
+  "needs_review": [],
+  "shipped_inputs": {
+    "slides/slide-01.html": "e66d3e6c20aec6c3e8fb71527a36fd023fa3ffacc4686275de1f5d8eaf5852a6",
+    "slide-01.webp": "83c4e335a9a2b4c005297ab99f9b7f42edeffc59e26ab30e038fed1b9488d03a",
+    "slides/slide-03.html": "cc50607e7b916d38a9dc56adbf4080874e8452e4972808f87e8d467812ec9424",
+    "slide-03.webp": "eb936b8d7417afaf1790e5daa4807dcc17e73bf95f8884de9769bc9d8c74769a",
+    "slides/slide-09.html": "feda00654aebe84c79f617c57a1c8f42f052911d90ee878b1be7d6df64979677",
+    "slide-09.webp": "5f25c3b407b99900db1436303e58662d2056f41a172a9705c5214d961b1779ff"
+  },
+  "encodings": [
+    {
+      "to": "slide-01.webp",
+      "to_sha256": "83c4e335a9a2b4c005297ab99f9b7f42edeffc59e26ab30e038fed1b9488d03a",
+      "from_sha256": "080dfd5a2b05e57a7bc3f033dd8aa756b191b6816b155acd0470de3c21abdf11",
+      "psnr_db": 41.001
+    },
+    {
+      "to": "slide-03.webp",
+      "to_sha256": "eb936b8d7417afaf1790e5daa4807dcc17e73bf95f8884de9769bc9d8c74769a",
+      "from_sha256": "c4b50574a131176628f305d68d12c2450cb783afe9611ff705a40075c17439c0",
+      "psnr_db": 40.229
+    },
+    {
+      "to": "slide-09.webp",
+      "to_sha256": "5f25c3b407b99900db1436303e58662d2056f41a172a9705c5214d961b1779ff",
+      "from_sha256": "22d82158f76c82d05ee0122dfc13e1118140f032c01ad9d26e24b6a8315affa6",
+      "psnr_db": 40.885
+    }
+  ]
+}

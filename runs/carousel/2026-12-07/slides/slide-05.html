@@ -1,0 +1,282 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-07, frame 5 of 9, WHAT THE TOOLS DO. One open laptop stands at the hub of an apricot studio sweep, and
+     FIG.ai_tasks plum satin cables run out of its sides across the floor to as many paper outputs on raspberry powder coat easels,
+     two behind it and two nearer the lens, one per verb in Veritone's own list: a transcript strip under a waveform, a sheet set in two scripts, a typed
+     block with every word boxed, and a print of an empty parked car held in corner brackets. Every count is read from window.FIG
+     and checked against what was built. Pills in the tone's ink, never the accent (the accent means a cold case homicide
+     uploaded to the platform and none is drawn here). No legible text, no logo, no face, no person, nothing marked as found. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:915px; width:920px; text-align:left">Veritone says its AI transcribes, translates, recognizes text and detects objects</h1>
+<p class="dek" data-follow="22" style="left:82px; width:860px; font-size:27px; line-height:1.38; text-align:left">That list is Veritone's own account of its tools, from its release on the Galveston selection.</p>
+<style>.lab.plain { background:rgba(40,22,86,0.86) !important; box-shadow:0 8px 22px rgba(36,22,78,0.35) !important; }</style>
+<div class="lab plain" id="lab-0" style="font-size:24px">transcribe</div>
+<div class="lab plain" id="lab-1" style="font-size:24px">translate</div>
+<div class="lab plain" id="lab-2" style="font-size:24px">recognize text</div>
+<div class="lab plain" id="lab-3" style="font-size:24px">detect objects</div>
+<script>window.FIG = {"ai_tasks": 4};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-07-coldcase-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 34;
+const KEY = { az: -24, el: 64 };
+const LABELS = ['transcribe', 'translate', 'recognize text', 'detect objects'];
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "What the tools do", counter: "05 / 09", src: "c4 c1", fit: { min: 52, max: 64, maxLines: 3 } });
+  const FIG = window.FIG, N = FIG.ai_tasks;
+  if (!(Number.isInteger(N) && N > 0)) throw new Error('FIG.ai_tasks must be a positive integer');
+  if (LABELS.length !== N) throw new Error('the copy names ' + LABELS.length + ' tasks, FIG.ai_tasks says ' + N);
+  if (document.querySelectorAll('.lab').length !== N) throw new Error('pill count differs from FIG.ai_tasks');
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 60, fog: 0 });
+  const sweep = TXT.studio(R, CH.studioOpts({ w: 5.5, d: 6.0 }));
+  /* the sweep slid forward so its floor-to-wall curve stands just behind the back pair, with a faint gloss on the floor */
+  sweep.position.z = 1.7; sweep.material.roughness = 0.5; sweep.material.userData.txSurface = false;
+  { /* the floor warm under the key around the hub, the curve rising into a violet wall behind the back pair */
+    const P = sweep.geometry.attributes.position, C = sweep.geometry.attributes.color, c = new THREE.Color();
+    const warm = new THREE.Color(0xffb070), edge = new THREE.Color(0xf2876e), curve = new THREE.Color(0xd86a9a), wall = new THREE.Color(0x8a52cc), top = new THREE.Color(0x5a36b0);
+    const sm = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+    for (let k = 0; k < P.count; k++) { const x = P.getX(k), y = P.getY(k), z = P.getZ(k) + 1.7;
+      c.copy(warm).lerp(edge, sm(Math.hypot(x / 2.2, (z + 0.2) / 2.4)));
+      if (y > 0.002) { c.lerp(curve, sm(y / 0.35)); c.lerp(wall, sm((y - 0.3) / 0.7)); c.lerp(top, sm((y - 1.2) / 1.6)); }
+      C.setXYZ(k, c.r, c.g, c.b); }
+    C.needsUpdate = true; }
+
+  const M = (k, p) => K.mat(k, p, true);
+  const rng = CH.rng(5051);
+
+  /* ---- THE PAPER: four outputs, each a picture of its own verb, greeked so nothing reads ---- */
+  const INKC = '#3a2f58', SOFT = 'rgba(58,47,88,0.55)';
+  const paperBase = (g, w, h, tint) => { g.fillStyle = tint || '#fbf6ec'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 2600; k++) { g.fillStyle = 'rgba(120,100,80,' + (rng() * 0.05) + ')'; g.fillRect(rng() * w, rng() * h, 1.5, 1.5); } };
+  const greek = (g, x, y, wMax, hgt, col) => { let cx0 = x; const end = x + wMax * (0.6 + rng() * 0.4);
+    while (cx0 < end) { const ww = hgt * (1.2 + rng() * 4.2); if (cx0 + ww > end) break; g.fillStyle = col || INKC; g.fillRect(cx0, y, ww, hgt); cx0 += ww + hgt * 0.9; } };
+  const painters = [
+    /* transcribe: a waveform across the head, then speaker turns, each a small tag and greeked lines */
+    (g, w, h) => { paperBase(g, w, h);
+      g.strokeStyle = 'rgba(58,47,88,0.25)'; g.lineWidth = 2; g.beginPath(); g.moveTo(30, 152); g.lineTo(w - 30, 152); g.stroke();
+      for (let x = 34; x < w - 34; x += 6) { const a = (Math.sin(x * 0.05) * 0.5 + 0.5) * (0.3 + rng() * 0.7) * 46 + 4; g.fillStyle = '#4a3478'; g.fillRect(x, 84 - a, 3.5, a * 2); }
+      let y = 180; let turn = 0;
+      while (y < h - 50) { g.fillStyle = turn % 2 ? '#7a52c8' : '#ff8a4c'; g.beginPath(); g.roundRect(26, y - 2, 46, 20, 8); g.fill();
+        const n = 2 + Math.floor(rng() * 3); for (let k = 0; k < n && y < h - 40; k++) { greek(g, 86, y, w - 112, 13); y += 30; } y += 22; turn++; } },
+    /* translate: the same lines set twice, a Latin column and a column of another script's marks */
+    (g, w, h) => { paperBase(g, w, h);
+      g.fillStyle = 'rgba(122,82,200,0.35)'; g.fillRect(w / 2 - 1.5, 36, 3, h - 72);
+      for (let y = 50; y < h - 44; y += 34) { greek(g, 30, y, w / 2 - 60, 12);
+        let x = w / 2 + 26; const end = w - 30 - rng() * 60;
+        while (x < end - 22) { g.strokeStyle = INKC; g.lineWidth = 3; g.beginPath();
+          const s = 18; g.moveTo(x + rng() * 4, y - 3 + rng() * 6); g.lineTo(x + s * (0.5 + rng() * 0.5), y - 4 + rng() * 4);
+          g.moveTo(x + s * 0.5, y - 6); g.lineTo(x + s * 0.4 + rng() * 4, y + 14);
+          if (rng() < 0.6) { g.moveTo(x + 2, y + 8); g.quadraticCurveTo(x + s * 0.6, y + 4 + rng() * 10, x + s, y + 10); }
+          g.stroke(); x += s + 7 + (rng() < 0.2 ? 12 : 0); } } },
+    /* recognize text: a clean typed block, every word held in a fine box the way text recognition marks it */
+    (g, w, h) => { paperBase(g, w, h);
+      for (let y = 60; y < h - 60; y += 40) { if (rng() < 0.12) { y += 20; continue; } let x = 36; const end = w - 40 - (rng() < 0.25 ? rng() * 150 : 0);
+        while (x < end) { const ww = 20 + rng() * 70; if (x + ww > end) break; g.fillStyle = INKC; g.fillRect(x, y, ww, 13);
+          g.strokeStyle = '#7a52c8'; g.lineWidth = 2.5; g.strokeRect(x - 5, y - 6, ww + 10, 25); x += ww + 18; } } },
+    /* detect objects: a glossy photographic print of an empty parked car on a lot, held in four corner brackets, nothing else marked */
+    (g, w, h) => { g.fillStyle = '#fbf6ec'; g.fillRect(0, 0, w, h); const b = 24, iw = w - 2 * b, ih = h - 2 * b;
+      g.save(); g.beginPath(); g.rect(b, b, iw, ih); g.clip();
+      const hz = b + ih * 0.5;
+      const sky = g.createLinearGradient(0, b, 0, hz); sky.addColorStop(0, '#86a9e0'); sky.addColorStop(0.7, '#d9c3dc'); sky.addColorStop(1, '#f7cfb2'); g.fillStyle = sky; g.fillRect(b, b, iw, ih);
+      g.filter = 'blur(5px)'; for (let k = 0; k < 26; k++) { const x = b + rng() * iw, r = 18 + rng() * 34; g.fillStyle = k % 3 ? '#6f7d8e' : '#5f6b84'; g.beginPath(); g.ellipse(x, hz - 18 - rng() * 14, r, r * 0.8, 0, 0, Math.PI * 2); g.fill(); }
+      g.filter = 'blur(1.2px)'; g.fillStyle = '#d8b6b8'; g.fillRect(b, hz - 30, iw * 0.55, 34); g.fillStyle = '#b78f9c'; g.fillRect(b, hz - 2, iw * 0.55, 6);
+      for (let k = 0; k < 6; k++) { g.fillStyle = '#8c7b9a'; g.fillRect(b + 16 + k * iw * 0.085, hz - 22, iw * 0.045, 14); }
+      g.filter = 'none';
+      const lot = g.createLinearGradient(0, hz, 0, b + ih); lot.addColorStop(0, '#a493a6'); lot.addColorStop(1, '#5c5072'); g.fillStyle = lot; g.fillRect(b, hz, iw, ih * 0.5);
+      for (let k = 0; k < 9000; k++) { g.fillStyle = 'rgba(' + (rng() < 0.5 ? '30,20,40' : '255,240,230') + ',' + (rng() * 0.08) + ')'; g.fillRect(b + rng() * iw, hz + rng() * ih * 0.5, 2, 2); }
+      g.filter = 'blur(1px)'; g.strokeStyle = 'rgba(250,240,228,0.75)'; g.lineWidth = 6;
+      [[0.12, -0.1], [0.88, 0.1]].forEach(([t, d]) => { g.beginPath(); g.moveTo(b + iw * t, hz + 14); g.lineTo(b + iw * (t + d), b + ih); g.stroke(); }); g.filter = 'none';
+      /* the car, a parked jade sedan, empty, three quarter side on */
+      const cx0 = b + iw * 0.5, gy = b + ih * 0.8, L = iw * 0.56;
+      g.filter = 'blur(10px)'; g.fillStyle = 'rgba(30,20,50,0.6)'; g.beginPath(); g.ellipse(cx0, gy + 4, L * 0.55, 16, 0, 0, Math.PI * 2); g.fill(); g.filter = 'none';
+      const body = g.createLinearGradient(0, gy - 120, 0, gy); body.addColorStop(0, '#8cc4b6'); body.addColorStop(0.45, '#3f8a80'); body.addColorStop(1, '#1f4a4a');
+      g.fillStyle = body; g.beginPath();
+      g.moveTo(cx0 - L / 2, gy - 22); g.quadraticCurveTo(cx0 - L / 2 - 4, gy - 58, cx0 - L / 2 + 14, gy - 64); g.lineTo(cx0 - L * 0.25, gy - 72);
+      g.quadraticCurveTo(cx0 - L * 0.16, gy - 120, cx0 - L * 0.08, gy - 122); g.lineTo(cx0 + L * 0.16, gy - 122);
+      g.quadraticCurveTo(cx0 + L * 0.26, gy - 112, cx0 + L * 0.33, gy - 74); g.lineTo(cx0 + L / 2 - 8, gy - 66); g.quadraticCurveTo(cx0 + L / 2 + 4, gy - 58, cx0 + L / 2, gy - 22); g.closePath(); g.fill();
+      const glass = g.createLinearGradient(0, gy - 118, 0, gy - 74); glass.addColorStop(0, '#c9d8ee'); glass.addColorStop(0.5, '#56648a'); glass.addColorStop(1, '#2b3150');
+      g.fillStyle = glass; g.beginPath(); g.moveTo(cx0 - L * 0.21, gy - 76); g.quadraticCurveTo(cx0 - L * 0.13, gy - 112, cx0 - L * 0.07, gy - 114); g.lineTo(cx0 + 0.03 * L, gy - 114); g.lineTo(cx0 + 0.03 * L, gy - 76); g.closePath(); g.fill();
+      g.beginPath(); g.moveTo(cx0 + 0.07 * L, gy - 76); g.lineTo(cx0 + 0.07 * L, gy - 114); g.lineTo(cx0 + L * 0.15, gy - 114); g.quadraticCurveTo(cx0 + L * 0.23, gy - 106, cx0 + L * 0.29, gy - 76); g.closePath(); g.fill();
+      g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx0 - L / 2 + 16, gy - 56); g.lineTo(cx0 + L / 2 - 10, gy - 58); g.stroke();
+      g.fillStyle = 'rgba(255,250,235,0.9)'; g.beginPath(); g.ellipse(cx0 + L / 2 - 10, gy - 48, 7, 5, 0, 0, Math.PI * 2); g.fill();
+      [-0.29, 0.3].forEach((t) => { const wx = cx0 + L * t; g.fillStyle = '#1c1830'; g.beginPath(); g.arc(wx, gy - 18, 25, 0, Math.PI * 2); g.fill();
+        const rim = g.createRadialGradient(wx - 3, gy - 21, 2, wx, gy - 18, 13); rim.addColorStop(0, '#f0eef6'); rim.addColorStop(1, '#8a86a0'); g.fillStyle = rim; g.beginPath(); g.arc(wx, gy - 18, 12, 0, Math.PI * 2); g.fill(); });
+      /* the four corner brackets around the car */
+      const bx0 = cx0 - L / 2 - 22, bx1 = cx0 + L / 2 + 22, by0 = gy - 144, by1 = gy + 18, t = 32;
+      g.strokeStyle = '#fff6ec'; g.lineWidth = 6; g.lineCap = 'round'; g.shadowColor = 'rgba(30,20,50,0.5)'; g.shadowBlur = 4;
+      [[bx0, by0, 1, 1], [bx1, by0, -1, 1], [bx0, by1, 1, -1], [bx1, by1, -1, -1]].forEach(([x, y, sx, sy]) => { g.beginPath(); g.moveTo(x + sx * t, y); g.lineTo(x, y); g.lineTo(x, y + sy * t); g.stroke(); });
+      g.shadowBlur = 0;
+      const vg = g.createRadialGradient(w / 2, h / 2, ih * 0.3, w / 2, h / 2, iw * 0.75); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(40,20,60,0.3)'); g.fillStyle = vg; g.fillRect(b, b, iw, ih);
+      for (let k = 0; k < 14000; k++) { g.fillStyle = 'rgba(' + (rng() < 0.5 ? '20,10,30' : '255,250,240') + ',' + (rng() * 0.05) + ')'; g.fillRect(b + rng() * iw, b + rng() * ih, 1.5, 1.5); }
+      { const kr = g.createLinearGradient(b, b, b + iw, b + ih); kr.addColorStop(0.08, 'rgba(255,255,255,0)'); kr.addColorStop(0.22, 'rgba(255,250,240,0.26)'); kr.addColorStop(0.4, 'rgba(255,250,240,0.1)'); kr.addColorStop(0.52, 'rgba(255,255,255,0)'); g.fillStyle = kr; g.fillRect(b, b, iw, ih); }
+      g.restore(); }
+  ];
+  /* sizes in metres: strip, sheet, sheet, landscape print */
+  const SIZES = [[0.16, 0.46], [0.29, 0.39], [0.29, 0.39], [0.38, 0.27]];
+  const PX = 1400;
+  if (painters.length !== N || SIZES.length !== N) throw new Error('the outputs built differ from FIG.ai_tasks');
+
+  /* raspberry powder coat, well away from the accent's bluebonnet */
+  const easelM = M('powder-coat-steel-easel', { color: 0xc8406a, metalness: 0.3, roughness: 0.4, clearcoat: 0.55, clearcoatRoughness: 0.28 });
+  const easelDk = M('powder-coat-steel-easel-base', { color: 0x8e2450, metalness: 0.3, roughness: 0.45, clearcoat: 0.35 });
+  const cableM = M('satin-rubber-cable', { color: 0x5a35a8, metalness: 0.05, roughness: 0.38, clearcoat: 0.6, clearcoatRoughness: 0.3 });
+  const plugM = M('plastic-plug-satin', { color: 0x3d2a7a, metalness: 0.1, roughness: 0.35, clearcoat: 0.6 });
+  const chromeM = M('chrome-socket-bezel', { color: 0xdfe3ea, metalness: 1, roughness: 0.16 });
+  const holeM = M('rubber-socket-well', { color: 0x1e1236, metalness: 0, roughness: 0.7 });
+
+  /* THE OCCLUSION POOL: a soft plum darkening on the sweep where a foot or a base meets it */
+  const poolTex = CH.canvasTex(THREE, 128, 128, (g, w, h) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.45, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const lineTex = CH.canvasTex(THREE, 128, 128, (g, w, h) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.7, 'rgba(255,255,255,0.9)'); gr.addColorStop(0.86, 'rgba(255,255,255,0.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const poolAt = (x, z, sx, sz, ry, a, tex) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex || poolTex, color: 0x3b1f5e, transparent: true, opacity: a, depthWrite: false }));
+    m.material.userData.txSurface = false; m.userData.txBevel = false; m.rotation.order = 'YXZ'; m.rotation.set(-Math.PI / 2, ry, 0); m.scale.set(sx, sz, 1); m.position.set(x, 0.0012, z); m.renderOrder = 2; R.scene.add(m); return m; };
+
+  /* the laptop at the hub, the frame's hero */
+  const lap = K.make('laptop', { open: 106, finish: 'silver', screen: 'doc' });
+  const LS = 1.9; lap.scale.setScalar(LS);
+  lap.position.set(0, 0, 0.02);
+  TXT.add(R, lap); TXT.contact(R, lap);
+  lap.updateMatrixWorld(true);
+  const lb = new THREE.Box3().setFromObject(lap);
+  poolAt(0, (lb.min.z + lb.max.z) / 2 + 0.04, (lb.max.x - lb.min.x) * 1.12, 0.42 * LS, 0, 0.55);
+
+  /* two outputs behind the laptop and two nearer the lens, the near pair larger and overlapping the far */
+  const SLOT = [[-0.66, 0.34], [-0.42, -0.6], [0.42, -0.6], [0.68, 0.36]];
+  if (SLOT.length !== N) throw new Error('slots differ from FIG.ai_tasks');
+  const outputs = [], camFrom = [0, 1.12, 3.0];
+  for (let i = 0; i < N; i++) {
+    const x = SLOT[i][0], z = SLOT[i][1];
+    const [pw, ph] = SIZES[i];
+    const e = new THREE.Group(); e.userData.output = i;
+    const TILT = 0.3;
+    const bw = pw + 0.045, bh = ph + 0.045, PD = 0.14, face = PD / 2;
+    /* the weighted plinth the plate stands in, bevelled */
+    const plinth = TXT.roundedBox(bw + 0.05, 0.04, PD, 0.014, easelDk, { segments: 4 }); plinth.position.set(0, 0.02, 0); e.add(plinth);
+    const plate = new THREE.Group(); plate.position.set(0, 0.034, -0.012); plate.rotation.x = -TILT; e.add(plate);
+    const back = TXT.roundedBox(bw, bh, 0.018, 0.009, easelM, { segments: 4 }); back.position.set(0, bh / 2, 0); plate.add(back);
+    const lip = TXT.roundedBox(bw + 0.014, 0.026, 0.046, 0.011, easelM, { segments: 4 }); lip.position.set(0, 0.016, 0.03); plate.add(lip);
+    /* the paper: a curled sheet with a sheet edge behind it, and on the strip a short stack */
+    const tex = CH.canvasTex(THREE, Math.round(PX * pw), Math.round(PX * ph), painters[i]);
+    const curl = (geo, ww, hh, lift) => { const P = geo.attributes.position; for (let k = 0; k < P.count; k++) { const u = P.getX(k) / ww + 0.5, v = P.getY(k) / hh + 0.5;
+      P.setZ(k, lift * (0.018 * Math.pow(Math.max(0, v - 0.55) / 0.45, 2.2) * (0.5 + 0.8 * u) + 0.012 * Math.pow(Math.max(0, u - 0.7) / 0.3, 2) * Math.pow(1 - v, 3) + 0.003 * Math.sin(u * Math.PI))); } geo.computeVertexNormals(); return geo; };
+    const sheets = i === 0 ? 3 : 1;
+    for (let k = sheets - 1; k >= 0; k--) {
+      /* the sheet's 1 mm edge: a cream underside a touch larger, 1 mm behind and below the face */
+      const edge = new THREE.Mesh(curl(new THREE.PlaneGeometry(pw + 0.003, ph + 0.003, 14, 18), pw, ph, 1 - k * 0.3), M('bond-paper-edge', { color: 0xd9c7ae, roughness: 0.9, side: THREE.DoubleSide }));
+      edge.position.set(k * 0.004, ph / 2 + 0.032 - 0.0009 - k * 0.002, 0.0115 + (sheets - 1 - k) * 0.0022); plate.add(edge);
+    }
+    const paper = new THREE.Mesh(curl(new THREE.PlaneGeometry(pw, ph, 14, 18), pw, ph, 1), M(i === 3 ? 'glossy-photo-print' : 'bond-paper-' + i, i === 3 ? { color: 0xffffff, map: tex, roughness: 0.14, clearcoat: 1, clearcoatRoughness: 0.04, side: THREE.DoubleSide } : { color: 0xffffff, map: tex, roughness: i === 0 ? 0.95 : 0.7, sheen: i === 0 ? 0 : 0.35, sheenColor: 0xfff0dc, side: THREE.DoubleSide }));
+    paper.position.set(0, ph / 2 + 0.032, 0.0125 + (sheets - 1) * 0.0022); plate.add(paper);
+    /* the kickstand */
+    { const h1 = bh * 0.6, ty = 0.034 + h1 * Math.cos(TILT), tz = -0.012 - h1 * Math.sin(TILT) - 0.012;
+      e.add(TXT.tube([[0, ty, tz], [0, ty * 0.5, tz - 0.08], [0, 0.01, tz - 0.16]], 0.009, easelDk, { segments: 24, radial: 12 }));
+      const shoe = TXT.roundedBox(0.06, 0.016, 0.035, 0.007, easelDk, { segments: 3 }); shoe.position.set(0, 0.008, tz - 0.16); e.add(shoe); }
+    /* the socket in the plinth's front face, on the side toward the laptop */
+    /* the socket in the plinth's end, on the side toward the laptop, with the plug seated in it */
+    const sg = x < 0 ? 1 : -1, ex = sg * ((bw + 0.05) / 2);
+    const bez = TXT.roundedBox(0.006, 0.024, 0.03, 0.004, chromeM, { segments: 2 }); bez.position.set(ex + sg * 0.001, 0.02, 0.01); e.add(bez);
+    const well = TXT.roundedBox(0.004, 0.012, 0.018, 0.003, holeM, { segments: 2 }); well.position.set(ex + sg * 0.0035, 0.02, 0.01); e.add(well);
+    const plug = TXT.roundedBox(0.03, 0.017, 0.024, 0.006, plugM, { segments: 3 }); plug.position.set(ex + sg * 0.02, 0.02, 0.01); e.add(plug);
+    const relief = new THREE.Mesh(new THREE.CylinderGeometry(0.0095, 0.011, 0.02, 20), plugM); relief.rotation.z = Math.PI / 2; relief.position.set(ex + sg * 0.044, 0.02, 0.01); e.add(relief);
+    e.position.set(x, 0, z);
+    e.lookAt(x * 0.35, 0, camFrom[2]);
+    TXT.add(R, e);
+    e.updateMatrixWorld(true);
+    const wpt = (p) => new THREE.Vector3(p[0], p[1], p[2]).applyMatrix4(e.matrixWorld);
+    /* the base's occlusion: a soft pool and a thin tight line where the plinth meets the sweep, turned with the stand */
+    const fw = new THREE.Vector3(0, 0, 1).transformDirection(e.matrixWorld), ry = Math.atan2(fw.x, fw.z);
+    poolAt(x, z, bw + 0.1, PD + 0.09, ry, 0.38);
+    poolAt(x, z, bw + 0.08, PD + 0.034, ry, 0.82, lineTex);
+    { const sp = wpt([0, 0, -0.012 - bh * 0.6 * Math.sin(TILT) - 0.184]); poolAt(sp.x, sp.z, 0.085, 0.05, ry, 0.55, lineTex); }
+    outputs.push({ g: e, top: wpt([0, 0.034 + (bh + 0.012) * Math.cos(TILT), -0.012 - (bh + 0.012) * Math.sin(TILT)]),
+      s0: wpt([ex + sg * 0.054, 0.02, 0.01]), s1: wpt([ex + sg * 0.1, 0.0095, 0.01]) });
+  }
+
+  /* the cables: a plug in a port on each side of the laptop, along the floor, into a plug seated in each easel's socket */
+  const cables = [];
+  const sideX = lb.max.x, yPort = 0.011;
+  for (let i = 0; i < N; i++) {
+    const s = SLOT[i][0] < 0 ? -1 : 1, back = i === 1 || i === 2, zP = back ? -0.1 : 0.03;
+    const plug = TXT.roundedBox(0.03, 0.012, 0.02, 0.005, plugM, { segments: 3 }); plug.position.set(s * (sideX + 0.014), yPort, zP); TXT.add(R, plug);
+    const rel = new THREE.Mesh(new THREE.CylinderGeometry(0.0095, 0.0095, 0.016, 18), plugM); rel.rotation.z = Math.PI / 2; rel.position.set(s * (sideX + 0.036), yPort, zP); TXT.add(R, rel);
+    const o = outputs[i], p0 = [s * (sideX + 0.042), yPort, zP], p1 = [s * (sideX + 0.09), 0.0095, zP];
+    const p3 = [o.s1.x, 0.0095, o.s1.z], mid = [(p1[0] + p3[0]) / 2, 0.0095, (p1[2] + p3[2]) / 2 + (back ? 0.06 : 0.05)];
+    const t = TXT.tube([[o.s0.x, o.s0.y, o.s0.z], p3, mid, p1, p0], 0.0085, cableM, { segments: 200, radial: 14 });
+    t.userData.cable = i; TXT.add(R, t); cables.push(t);
+  }
+
+  /* ---- HONEST: count outputs, cables and pills against the figure ---- */
+  { let o = 0, c = 0; R.scene.traverse((m) => { if (m.userData && m.userData.output != null) o++; if (m.userData && m.userData.cable != null) c++; });
+    if (o !== N) throw new Error('the frame draws ' + o + ' outputs, FIG.ai_tasks says ' + N);
+    if (c !== N) throw new Error('the frame draws ' + c + ' cables, FIG.ai_tasks says ' + N);
+    document.body.dataset.outputs = o; document.body.dataset.cables = c; }
+
+  /* ---- the camera: high three quarter from the front, the arc above the quiet floor ---- */
+  /* ---- the camera: low and pushed in; dolly until the laptop and its four outputs fill the frame's width ---- */
+  const grp = new THREE.Group(); [lap].concat(outputs.map((o) => o.g)).forEach((o) => { const b = new THREE.Box3().setFromObject(o); const m = new THREE.Mesh(new THREE.BoxGeometry(b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z)); m.position.set((b.min.x + b.max.x) / 2, (b.min.y + b.max.y) / 2, (b.min.z + b.max.z) / 2); grp.add(m); });
+  let from = camFrom.slice(); const at = [0, 0.16, -0.12];
+  for (let it = 0; it < 8; it++) {
+    CH.aim(THREE, R, TXT, from, at, 540, 560, FOV);
+    const rc = CH.rectOf(THREE, R, grp, 0), k = Math.max(rc[2] / 1010, rc[3] / 760);
+    from = from.map((v, j) => at[j] + (v - at[j]) * k);
+  }
+  const look = CH.aim(THREE, R, TXT, from, at, 540, 560, FOV);
+  { const rc = CH.rectOf(THREE, R, grp, 0); document.body.dataset.artRect = rc.map(Math.round).join(','); }
+  TXT.deckRig(R, CH.rigSpec(W, 6, 4096), Object.assign(CH.rigOpts([0, 0, -0.1], { distance: 14, shadowFar: 34, normalBias: 0.004 }), { light: KEY }));
+  CH.unacne(R, 0.004);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.shadow.radius = 14; });
+
+  /* pills over each output, in the tone's ink on its deep wash */
+  let placed = 0;
+  /* each pill sits over its own output and clear of every other easel and pill */
+  const rects = outputs.map((o) => CH.rectOf(THREE, R, o.g, 4)), taken = [];
+  const hit = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
+  outputs.forEach((o, i) => {
+    const q = CH.project(THREE, R, [o.top.x, o.top.y, o.top.z]), el = document.getElementById('lab-' + i), bb = el.getBoundingClientRect();
+    const out = SLOT[i][0] < 0 ? -1 : 1, cands = [], near = i === 0 || i === N - 1;
+    if (near) cands.push([rects[i][0] + rects[i][2] / 2 - bb.width / 2, rects[i][1] + rects[i][3] + 4]);
+    for (const dy of [-bb.height - 12, -bb.height - 40, -bb.height * 0.5]) for (const dx of [0, out * 50, out * 100, out * 150]) cands.push([q[0] - bb.width / 2 + dx, q[1] + dy]);
+    let best = null;
+    for (const c of cands) { const l = Math.max(84, Math.min(1080 - 84 - bb.width, c[0])), r = [l, c[1], bb.width, bb.height];
+      if (r[1] < 150) continue;
+      if (rects.some((rr, j) => j !== i && hit(r, rr)) || taken.some((t) => hit(r, t))) continue; best = r; break; }
+    if (!best) { const l = Math.max(84, Math.min(1080 - 84 - bb.width, q[0] - bb.width / 2)); best = [l, q[1] - bb.height - 12, bb.width, bb.height]; }
+    taken.push([best[0] - 8, best[1] - 8, best[2] + 16, best[3] + 16]);
+    el.style.left = Math.round(best[0]) + 'px'; el.style.top = Math.round(best[1]) + 'px'; placed++;
+  });
+  if (placed !== N) throw new Error('pills placed ' + placed + ', FIG.ai_tasks says ' + N);
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  { /* the floor nearest the lens falls off into the tone's plum, so the type sits on colour, never on a grey wash */
+    cx.save(); cx.globalCompositeOperation = 'multiply';
+    const fg = cx.createLinearGradient(0, 820, 0, 1350); fg.addColorStop(0, 'rgba(255,255,255,1)'); fg.addColorStop(0.25, 'rgb(205,140,196)'); fg.addColorStop(1, 'rgb(150,96,190)');
+    cx.fillStyle = fg; cx.fillRect(0, 0, 1080, 1350);
+    /* and the far sweep above the arc deepens to periwinkle and violet, so the furniture reads on colour */
+    const tg = cx.createLinearGradient(0, 0, 0, 330); tg.addColorStop(0, 'rgb(120,104,214)'); tg.addColorStop(0.55, 'rgb(196,170,236)'); tg.addColorStop(1, 'rgba(255,255,255,1)');
+    cx.fillStyle = tg; cx.fillRect(0, 0, 1080, 330); cx.restore(); }
+  CH.seat(cx, { a: 0.3, fade: 200 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.4, height: 200 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

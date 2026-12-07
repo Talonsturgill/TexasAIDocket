@@ -1,0 +1,67 @@
+{
+ "lens": "integrity",
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.0
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.5
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.5
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 7.3
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.5
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.5
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 8.0
+  }
+ ],
+ "weighted_score": 7.41,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Rebuild slide 9 so the open drawer visibly holds roughly 100 cards and change slide 6's headline to 'a claim in the vendor's release'.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 9,
+   "problem": "The drawer reads as 4 of about 12 cards, a floating lid, under half the frame above a heavy plum band.",
+   "fix": "Lengthen the drawer for all the cards, eye level over the front lip at fov 14 to 18, the drawer filling the upper two thirds."
+  },
+  {
+   "slide": 2,
+   "problem": "An extruded box building, a streaked wall face, and an accent-blue lid in the window on a frame declared accent-free.",
+   "fix": "Set the building back with contact and cornices, board-formed joints, and the window box's lid kraft or plum."
+  },
+  {
+   "slide": 1,
+   "problem": "Type on dark blurred plates; grainy card shadows.",
+   "fix": "A tight typeWash seat behind the lines only; more soft shadow samples."
+  },
+  {
+   "slide": 6,
+   "problem": "The loupe reads as a bloom with a ring.",
+   "fix": "A domed clear lens, one specular arc, the dashes refracted about 2x, a contact shadow at the skirt."
+  }
+ ],
+ "notes": "Slide 6's 'not a measurement' is the deck's inference; slide 4's 'central hub' is looser than c3's 'one central place'; c13 medium."
+}

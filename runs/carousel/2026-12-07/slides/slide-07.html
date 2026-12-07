@@ -1,0 +1,281 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-07, frame 7 of 9, A LEAD CHECKED BY HAND. Night in a detective's office, through txthree.js and a room built
+     by TXT.interior: an investigator seen from behind and above the right shoulder, seated at a walnut desk against a plum wall,
+     holds one of the case files open, a blank lead slip beside it under the left index finger, the right hand gripping the file's bluebonnet tab with a pencil ticking a line in the margin. One desk lamp is the warm source; the room falls
+     to plum and violet, the window behind the blinds is a dark periwinkle night. FIG.uploaded bound case files, each with one
+     bluebonnet tab (the accent: a cold case homicide uploaded to the platform): one open in the hands, the rest stacked at the left
+     under kraft covers, counted in code. A laptop sits at the right elbow, lid half closed, pushed away, screen off. No window. No face, no legible text, no logo, no numeral in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:150px; width:900px; text-align:left">Every lead the platform flags must still be checked by an investigator</h1>
+<p class="dek" id="dek" data-follow="22" style="left:82px; width:760px; font-size:27px; line-height:1.38; text-align:left">Investigators double check and verify each one independently, KRIV reported. The AI makes no arrests and replaces no detectives.</p>
+
+<script>window.FIG = {"uploaded": 4};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-07-coldcase-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Checked by hand", counter: "07 / 09", src: "c11 c12", fit: { min: 72, max: 88, maxLines: 3 } });
+  const FIG = window.FIG;
+  const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+  const phys = (key, p, cls) => { const m = K.mat(key, p, true); if (cls) m.userData.txSurface = cls; return m; };
+
+  /* ---- HONEST: the files at the elbow are FIG.uploaded, counted back off the built scene ---- */
+  const N_FILES = FIG.uploaded;
+  if (!Number.isInteger(N_FILES) || N_FILES < 1 || N_FILES > 8) throw new Error('FIG.uploaded is not a stack the desk can carry: ' + N_FILES);
+
+  const R = CH.stage(TXT, gl, W, { fov: 40, near: 0.03, far: 40, fog: 0, exposure: 1.3 });
+
+  /* ---- THE ROOM: plum walls, a worn oak floor, no ceiling in view ---- */
+  const RW = 4.6, RD = 4.4, RH = 4.2, BACKZ = -RD / 2;
+  const PLUM = 0x7e3c94;
+  TXT.interior(R, { w: RW, d: RD, h: RH, floor: 'wood', wall: PLUM, trim: 0x2a1438, window: null, ceiling: false, light: 0.75 });
+
+  /* the plum wall gets a soft plaster tooth so the lamp's wash reads on a surface, not a flat colour */
+  const plasterTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); const r = CH.rng(907);
+    for (let i = 0; i < 90000; i++) { const k = r(); g.fillStyle = k < 0.5 ? 'rgba(80,40,90,0.05)' : 'rgba(255,240,255,0.05)'; g.fillRect(r() * w, r() * h, 1 + r() * 3, 1 + r() * 3); }
+  }, [3, 3]);
+  R.room.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === PLUM) {
+    m.material = phys('office-wall-plaster-plum', { color: PLUM, map: plasterTex, bumpMap: plasterTex, bumpScale: 0.6, roughness: 0.9 }, 'paint'); } });
+
+  /* ---- THE WINDOW: a night behind half drawn blinds, on the back wall, right of the desk ---- */
+  const WIN = null && { x: 1.2, y0: 0.95, y1: 2.0, w: 1.25 };
+  if (WIN) {
+    const g = new THREE.Group();
+    const nightTex = CH.canvasTex(THREE, 512, 640, (c, w, h) => {
+      const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#1d2a7a'); gr.addColorStop(0.6, '#3d55b8'); gr.addColorStop(1, '#8a7ad8');
+      c.fillStyle = gr; c.fillRect(0, 0, w, h); const r = CH.rng(311);
+      /* a far skyline of soft windows, low and out of focus, nothing legible */
+      c.fillStyle = 'rgba(30,26,90,0.85)'; for (let x = 0; x < w; x += 18 + r() * 40) { const bh = 80 + r() * 160; c.fillRect(x, h - bh, 16 + r() * 40, bh); }
+      for (let i = 0; i < 70; i++) { c.fillStyle = r() < 0.6 ? 'rgba(255,200,140,0.55)' : 'rgba(190,210,255,0.5)'; c.beginPath(); c.arc(r() * w, h - r() * 200, 1.5 + r() * 2.5, 0, Math.PI * 2); c.fill(); }
+    });
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry(WIN.w, WIN.y1 - WIN.y0), new THREE.MeshBasicMaterial({ map: nightTex, toneMapped: true }));
+    pane.material.color.multiplyScalar(1.15);
+    pane.position.set(WIN.x, (WIN.y0 + WIN.y1) / 2, BACKZ + 0.105); g.add(pane);
+    const frameM = phys('window-frame-aluminium', { color: 0xb8b2c8, metalness: 0.8, roughness: 0.38 }, 'metal');
+    const fT = 0.05;
+    [[WIN.w + 2 * fT, fT, WIN.x, WIN.y1 + fT / 2], [WIN.w + 2 * fT, fT, WIN.x, WIN.y0 - fT / 2]].forEach((b) => { const m = TXT.roundedBox(b[0], b[1], 0.07, 0.01, frameM); m.position.set(b[2], b[3], BACKZ + 0.13); g.add(m); });
+    [-1, 1].forEach((s) => { const m = TXT.roundedBox(fT, WIN.y1 - WIN.y0, 0.07, 0.01, frameM); m.position.set(WIN.x + s * (WIN.w / 2 + fT / 2), (WIN.y0 + WIN.y1) / 2, BACKZ + 0.13); g.add(m); });
+    const mul = TXT.roundedBox(0.035, WIN.y1 - WIN.y0, 0.05, 0.008, frameM); mul.position.set(WIN.x, (WIN.y0 + WIN.y1) / 2, BACKZ + 0.13); g.add(mul);
+    const sill = TXT.roundedBox(WIN.w + 0.2, 0.035, 0.16, 0.01, phys('window-sill-painted-wood', { color: 0xd8c8e0, roughness: 0.6 }, 'paint')); sill.position.set(WIN.x, WIN.y0 - 0.06, BACKZ + 0.18); g.add(sill);
+    /* venetian blinds: the top half drawn down, slats tilted so the night shows between them */
+    const slatM = phys('blind-slat-aluminium-painted', { color: 0xe8dcef, metalness: 0.3, roughness: 0.45 }, 'paint');
+    const BL0 = WIN.y0 + (WIN.y1 - WIN.y0) * 0.42;
+    for (let y = WIN.y1 - 0.03; y > BL0; y -= 0.034) { const s = TXT.roundedBox(WIN.w + 0.04, 0.004, 0.028, 0.0018, slatM); s.position.set(WIN.x, y, BACKZ + 0.19); s.rotation.x = 0.55; g.add(s); }
+    const rail = TXT.roundedBox(WIN.w + 0.06, 0.03, 0.04, 0.008, slatM); rail.position.set(WIN.x, BL0 - 0.01, BACKZ + 0.19); g.add(rail);
+    const head = TXT.roundedBox(WIN.w + 0.08, 0.05, 0.06, 0.01, slatM); head.position.set(WIN.x, WIN.y1 + 0.02, BACKZ + 0.2); g.add(head);
+    g.traverse((m) => { if (m.isMesh) { m.castShadow = m !== pane; m.receiveShadow = m !== pane; } });
+    R.scene.add(g);
+  }
+
+  /* ---- THE DESK against the back wall, the sitter on +z ---- */
+  const DESKZ = BACKZ + 0.12 + 0.38, DESK_H = 0.76;
+  const desk = K.make('desk', { w: 1.6, d: 0.76, h: DESK_H, pedestal: 'right', wood: 0x6b3a22, pulls: 'brushed', seed: 4 });
+  desk.position.set(0, 0, DESKZ); TXT.add(R, shadowAll(desk)); TXT.contact(R, desk);
+  desk.updateMatrixWorld(true);
+  const TOP = new THREE.Box3().setFromObject(desk).max.y;
+  const deskTop = (x, z) => [x, TOP, z];
+
+  /* ---- THE FILES: FIG.uploaded bound case files, each with one bluebonnet tab. One lies open in the investigator's hands, the
+   * rest stand stacked at the left, kraft and walnut covers so the bluebonnet reads against them ---- */
+  const accent = CH.accentMat(K);
+  const files = [], tabs = [];
+  const kraftCover = phys('case-file-cover-kraft-pressboard', { color: 0x9a6a3c, roughness: 0.86, sheen: 0.3, sheenColor: 0xe8c9a0 }, 'paper');
+  /* case one, open in front of the sitter, foot toward the sitter (+z) */
+  const OPEN = { x: -0.05, z: DESKZ + 0.15, yaw: 0.08 };
+  const open = K.make('bound_transcript', { open: 1, leaves: 0.03, tabs: 0, back: 0x5a3420, seed: 41 });
+  open.rotation.y = OPEN.yaw; open.position.set(OPEN.x, TOP, OPEN.z);
+  TXT.add(R, shadowAll(open)); TXT.contact(R, open);
+  const PG = open.userData.page;              /* the right page's centre, in the book's frame */
+  const BW = 0.216, TILT = 0.05;
+  const pageY = (lx) => PG[1] + (lx - PG[0]) * Math.sin(TILT);
+  {
+    /* its tab: proud of the right page's outer edge near the sitter, where the right hand holds it */
+    /* a standing index tab at the outer edge, its face toward the sitter and away from the lamp, so it holds its deep blue */
+    const t = TXT.roundedBox(0.06, 0.003, 0.045, 0.0014, accent);
+    t.position.set(BW + 0.022, pageY(BW + 0.022) - 0.004, 0.11); t.rotation.z = TILT;
+    /* the right forearm's shade over the tab, an invisible caster, so the lamp does not bleach the bluebonnet to lavender */
+    const occ = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.002, 0.12), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
+    occ.material.userData.txSurface = false; occ.userData.txBevel = false;
+    occ.position.set(BW + 0.03, pageY(BW) + 0.03, 0.11); occ.castShadow = true; occ.receiveShadow = false; open.add(occ);
+    open.add(t); t.castShadow = true; t.receiveShadow = true;
+    tabs.push(t); files.push(open);
+    /* pencil checks down the right page's outer margin, greeked, no legible mark */
+    const markTex = CH.canvasTex(THREE, 64, 512, (c, w, h) => {
+      c.clearRect(0, 0, w, h); c.strokeStyle = 'rgba(40,30,60,0.95)'; c.lineWidth = 8; c.lineCap = 'round'; c.lineJoin = 'round';
+      [60, 150, 230, 340, 430].forEach((ty, k) => { c.beginPath(); c.moveTo(14, ty); c.lineTo(26, ty + 14); c.lineTo(48, ty - 16); c.stroke(); if (k === 2) { c.beginPath(); c.moveTo(8, ty - 30); c.lineTo(8, ty + 40); c.stroke(); } });
+    });
+    const marks = new THREE.Mesh(new THREE.PlaneGeometry(0.03, 0.22), new THREE.MeshStandardMaterial({ map: markTex, transparent: true, roughness: 0.9, depthWrite: false }));
+    marks.material.userData.txSurface = false;
+    marks.rotation.x = -Math.PI / 2; marks.rotation.y = 0; marks.position.set(BW - 0.03, pageY(BW - 0.03) + 0.0022, 0.03);
+    marks.rotateOnWorldAxis(new THREE.Vector3(0, 0, 1), TILT); open.add(marks);
+  }
+  /* the others, stacked at the left back of the desk, a kraft front cover on each */
+  {
+    const SX = -0.5, SZ = DESKZ - 0.08; let y = TOP;
+    for (let i = 1; i < N_FILES; i++) {
+      const f = K.make('bound_transcript', { leaves: 0.03 + (i % 2) * 0.008, curl: 0.05, tabs: 0, back: [0x5a3420, 0x6b4a33, 0x4e2e1c][i % 3], seed: 20 + i });
+      f.rotation.y = Math.PI / 2 + (i % 2 ? 0.06 : -0.05);
+      f.position.set(SX + (i % 2 ? 0.012 : -0.008), y, SZ + (i % 2 ? -0.01 : 0.008));
+      TXT.add(R, shadowAll(f)); f.updateMatrixWorld(true);
+      const bb = new THREE.Box3().setFromObject(f), hgt = bb.max.y - bb.min.y;
+      const holder = new THREE.Group();
+      const cov = TXT.roundedBox(0.288, 0.0022, 0.222, 0.001, kraftCover); cov.position.set(0, hgt + 0.0011, 0); holder.add(cov);
+      const t = TXT.roundedBox(0.05, 0.003, 0.045, 0.0012, accent);
+      t.position.set(0.152, hgt * 0.6, -0.05 + (i - 1) * 0.055); holder.add(t);
+      holder.position.copy(f.position); holder.position.y = y; holder.rotation.y = f.rotation.y - Math.PI / 2;
+      shadowAll(holder); R.scene.add(holder);
+      tabs.push(t); files.push(f);
+      y += hgt + 0.0035;
+    }
+  }
+  /* count them back: one file and one bluebonnet tab per uploaded case, and nothing else wears the accent */
+  {
+    let accentCount = 0; R.scene.traverse((m) => { if (m.isMesh && m.material === accent) accentCount++; });
+    if (files.length !== N_FILES) throw new Error('built ' + files.length + ' case files, FIG.uploaded is ' + N_FILES);
+    if (tabs.length !== N_FILES || accentCount !== N_FILES) throw new Error('bluebonnet tabs ' + tabs.length + ' / accent meshes ' + accentCount + ', FIG.uploaded is ' + N_FILES);
+    document.body.dataset.files = String(files.length);
+  }
+  open.updateMatrixWorld(true);
+  const W_ = (lx, ly, lz) => { const v = new THREE.Vector3(lx, ly, lz); open.localToWorld(v); return [v.x, v.y, v.z]; };
+  /* THE LEAD SLIP: one blank loose slip beside the open file, under the left index finger. No text, no accent:
+   * it is the lead being checked, the file is the uploaded case it is checked against */
+  const SLIP = W_(-0.12, PG[1] + (0.12 - PG[0]) * Math.sin(TILT) + 0.0016, -0.035);   /* laid on the left page, where the camera sees it past the shoulder */
+  {
+    const slipM = phys('lead-slip-bond-paper-cream', { color: 0xe6c27a, roughness: 0.9, sheen: 0.2 }, 'paper');
+    const slip = TXT.roundedBox(0.105, 0.0012, 0.075, 0.0004, slipM);
+    slip.position.set(SLIP[0], SLIP[1], SLIP[2]); slip.rotation.y = OPEN.yaw - 0.22; slip.rotation.z = -TILT;
+    slip.castShadow = true; slip.receiveShadow = true; R.scene.add(slip);
+    if (slip.material === accent) throw new Error('the lead slip must not wear the accent');
+  }
+  const LPAGE = [SLIP[0] - 0.01, SLIP[1] + 0.0016, SLIP[2] + 0.012];   /* the left index fingertip on the slip */
+  /* the right hand closes on the bluebonnet tab at the right page's edge */
+  const TABW = W_(BW - 0.005, pageY(BW) + 0.01, -0.02);
+  const PAGE = { x: OPEN.x, z: OPEN.z };
+
+  /* ---- THE INVESTIGATOR, from behind: seated, head down over the open file, the left hand flat on the left page,
+   * the right hand holding the right page at its bluebonnet tab ---- */
+  const CHAIR_Z = DESKZ + 0.38 + 0.42;
+  const P_OPTS = { role: 'resident', pose: 'sit_read', hat: 'none', vest: false, seed: 12, shirt: 0xb5532a, trousers: 0x2a2440, headPitch: 0.75 };
+  /* hands in the person's own frame: the person faces -z in the world (rotation PI), so its +z is the world's -z */
+  const toLocal = (p) => [-p[0], p[1], -(p[2] - CHAIR_Z)];
+  const person = K.make('person', Object.assign({}, P_OPTS, { hands: [toLocal(LPAGE), toLocal(TABW)], handShape: ['press', 'grip'] }));
+  person.rotation.y = Math.PI; person.position.set(0, 0, CHAIR_Z);
+  TXT.add(R, shadowAll(person)); person.updateMatrixWorld(true);
+  const A = person.userData.attach || {};
+  document.body.dataset.attach = JSON.stringify({ seat: A.seat, short: A.hands && A.hands.map((h) => h && h.short) });
+  const chair = K.make('office_chair', { style: 'task', color: 0x3a2a5a, arms: true, seed: 2 });
+  chair.rotation.y = Math.PI; chair.position.set(0, 0, CHAIR_Z + 0.06);
+  TXT.add(R, shadowAll(chair)); TXT.contact(R, chair);
+
+  /* the pencil, from the right hand's grip down to a tick in the margin */
+  {
+    const penM = phys('pencil-cedar-lacquer-plum', { color: 0x3a2050, metalness: 0.1, roughness: 0.35, clearcoat: 0.7 }, 'wood');
+    /* held in the right hand, its point on the tick that matches the slip's line */
+    const a = W_(BW - 0.03, pageY(BW - 0.03) + 0.0035, 0.02), b = W_(BW + 0.0, pageY(BW) + 0.09, -0.06);
+    K.bar(a, b, 0.0038, penM, 6, R.scene);
+    R.scene.children[R.scene.children.length - 1].castShadow = true;
+  }
+
+  /* ---- THE LAPTOP, at the right elbow, lid half closed and pushed away, screen off, showing nothing ---- */
+  const laptop = K.make('laptop', { open: 42, finish: 'space', screen: 'off', seed: 5 });
+  laptop.rotation.y = -0.65; laptop.position.set(0.36, TOP, DESKZ + 0.04);
+  TXT.add(R, shadowAll(laptop)); TXT.contact(R, laptop);
+
+  /* a mug of cold coffee by the files, and a filing cabinet in plum shadow at the left */
+  {
+    const mugM = phys('mug-glazed-stoneware', { color: 0xe8d8c8, roughness: 0.25, clearcoat: 0.6 }, 'ceramic');
+    const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.038, 0.1, 32), mugM);
+    mug.position.set(0.14, TOP + 0.05, DESKZ - 0.27); TXT.add(R, mug);
+    const handle = new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.008, 12, 24), mugM); handle.position.set(0.185, TOP + 0.055, DESKZ - 0.27); TXT.add(R, handle);
+    const coffee = new THREE.Mesh(new THREE.CircleGeometry(0.037, 32), phys('coffee-surface', { color: 0x2a140a, roughness: 0.1, clearcoat: 1 }, false));
+    coffee.rotation.x = -Math.PI / 2; coffee.position.set(0.14, TOP + 0.09, DESKZ - 0.27); TXT.add(R, coffee);
+  }
+  const cab = K.make('filing_cabinet', { drawers: 4, color: 0x6e5a9a, seed: 3 });
+  cab.rotation.y = 0.3; cab.position.set(-1.08, 0, BACKZ + 0.5); TXT.add(R, shadowAll(cab)); TXT.contact(R, cab);
+  {
+    /* a thin plum rim on the cabinet's drawer fronts and pulls, from behind and to its left */
+    const rim = new THREE.SpotLight(0xd890ff, 12, 3.5, 0.5, 0.6, 2);
+    rim.position.set(-2.0, 1.9, BACKZ + 0.3); rim.target.position.set(-1.0, 0.7, BACKZ + 0.75); R.scene.add(rim); R.scene.add(rim.target);
+    /* a low violet bounce under the desk front, so the bottom left keeps form rather than a dead block */
+    const low = new THREE.PointLight(0x9a62e0, 0.7, 2.2, 2); low.position.set(-0.55, 0.35, DESKZ + 0.75); R.scene.add(low);
+  }
+
+  /* ---- THE LAMP: a brass banker's style desk lamp at the back right, its shade down over the open file ---- */
+  const LAMP = { x: 0.52, z: DESKZ - 0.27 };
+  const shadeY = TOP + 0.42;
+  {
+    const g = new THREE.Group();
+    const brass = phys('lamp-brass-brushed', { color: 0xd8a85a, metalness: 0.9, roughness: 0.32 }, 'brushed');
+    const shadeM = phys('lamp-shade-enamel-green', { color: 0x2f7a5a, metalness: 0.2, roughness: 0.3, clearcoat: 0.8, side: THREE.DoubleSide }, 'paint');
+    const base = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0, 0), new THREE.Vector2(0.085, 0), new THREE.Vector2(0.09, 0.01), new THREE.Vector2(0.07, 0.03), new THREE.Vector2(0.02, 0.04), new THREE.Vector2(0, 0.04)], 40), brass);
+    base.position.set(LAMP.x, TOP, LAMP.z); g.add(base);
+    const TIP = [LAMP.x - 0.2, shadeY, LAMP.z + 0.17];
+    K.bar([LAMP.x, TOP + 0.03, LAMP.z], [LAMP.x, shadeY + 0.04, LAMP.z], 0.009, brass, 16, g);
+    K.bar([LAMP.x, shadeY + 0.04, LAMP.z], TIP, 0.008, brass, 16, g);
+    const knuckle = new THREE.Mesh(new THREE.SphereGeometry(0.016, 20, 14), brass); knuckle.position.set(LAMP.x, shadeY + 0.04, LAMP.z); g.add(knuckle);
+    const shade = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0.012, 0.012), new THREE.Vector2(0.035, 0), new THREE.Vector2(0.065, -0.025), new THREE.Vector2(0.11, -0.075), new THREE.Vector2(0.125, -0.088), new THREE.Vector2(0.127, -0.092)], 48), shadeM);
+    /* the shade's axis swung to point down at the open file */
+    const AIMV = new THREE.Vector3(OPEN.x + 0.05 - TIP[0], TOP - TIP[1], OPEN.z - TIP[2]).normalize();
+    const QS = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, -1, 0), AIMV);
+    shade.position.set(TIP[0], TIP[1], TIP[2]); shade.quaternion.copy(QS); g.add(shade);
+    var lining = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0.03, -0.004), new THREE.Vector2(0.06, -0.028), new THREE.Vector2(0.105, -0.076), new THREE.Vector2(0.12, -0.088)], 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffe2b0).multiplyScalar(1.4), side: THREE.DoubleSide }));
+    lining.position.copy(shade.position); lining.quaternion.copy(QS);
+    /* the lit inner rim */
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.123, 0.0035, 10, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xfff0d0).multiplyScalar(2.0) }));
+    ring.rotation.x = Math.PI / 2; ring.position.y = -0.089; const rg = new THREE.Group(); rg.add(ring); rg.position.copy(shade.position); rg.quaternion.copy(QS); g.add(rg);
+    ring.castShadow = false; lining.material.userData.txSurface = false; g.add(lining);
+    shadowAll(g); lining.castShadow = false; ring.castShadow = false; R.scene.add(g); TXT.contact(R, base);
+    /* the bulb glow under the shade, and the lamp's warm cone onto the page */
+    const bv = AIMV.clone().multiplyScalar(0.06), bulbP = [TIP[0] + bv.x, TIP[1] + bv.y, TIP[2] + bv.z];
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.022, 20, 14), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xfff2d8).multiplyScalar(2.4) })); bulb.position.set(bulbP[0], bulbP[1], bulbP[2]); R.scene.add(bulb);
+    const sp = new THREE.SpotLight(0xffc27e, 4.2, 4, 0.78, 0.55, 2);
+    const sb = AIMV.clone().multiplyScalar(0.095); sp.position.set(TIP[0] + sb.x, TIP[1] + sb.y, TIP[2] + sb.z); sp.target.position.set(OPEN.x + 0.05, TOP, OPEN.z);
+    sp.castShadow = true; sp.shadow.mapSize.set(2048, 2048); sp.shadow.bias = -0.0004; sp.shadow.normalBias = 0.01; sp.shadow.radius = 4;
+    R.scene.add(sp); R.scene.add(sp.target);
+    /* the shade's bounce up the wall, warm and wide, so the plum wall glows rather than goes black */
+    const pool = new THREE.PointLight(0xffa070, 0.3, 0.9, 2); pool.position.set(PAGE.x - 0.12, TOP + 0.12, PAGE.z - 0.14); R.scene.add(pool);
+  }
+
+  /* ---- THE NIGHT KEY: cool periwinkle through the window, low, a rim on the investigator's shoulders ---- */
+  TXT.deckRig(R, {
+    key: { color: 0x8aa0ff, i: 0.9, radius: 10, shadowSize: 4, mapSize: 2048 },
+    rim: { color: 0xb08aff, i: 0.6, pos: [3, 3, -4] },
+    fill: { color: 0x9a6ae0, i: 1.6, pos: [-3, 2, 5] },
+    ambient: { color: 0x8050c8, i: 1.8 }
+  }, Object.assign(CH.rigOpts([0, 0.8, DESKZ], { distance: 8, shadowFar: 20, normalBias: 0.01 }), { light: { az: 160, el: 30 } }));
+  CH.unacne(R, 0.01);
+
+  /* ---- CAMERA: behind and above the right shoulder, looking down onto the page; the wall above stays quiet for the type ---- */
+  const FOV = 42;
+  const FROM = [1.0, 1.78, CHAIR_Z + 1.15];
+  const LOOK = CH.aim(THREE, R, TXT, FROM, [PAGE.x, TOP, PAGE.z], 470, 1010, FOV);
+  TXT.frame(R, { fov: FOV, from: FROM, look: LOOK });
+
+  TXT.weather(R, { grime: 0.2, height: 0.5 });
+  const cx = CH.develop(await TXT.snapshot(R, {}), gl);
+  CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 200 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.45, height: 230 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

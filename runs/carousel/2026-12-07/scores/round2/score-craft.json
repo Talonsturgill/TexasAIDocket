@@ -1,0 +1,71 @@
+{
+ "lens": "craft",
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 6.9
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.5
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 8.0
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 7.0
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.0
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.5
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 8.0
+  }
+ ],
+ "weighted_score": 7.39,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Rebuild frame 2 so the lit window is the subject, with board-formed concrete and surf at the riprap.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "problem": "A primitive box building, the lit window about 5 percent of the frame, a streaked seawall face, flat water with no foam.",
+   "fix": "Push in so the building fills the left half, board-formed concrete at the right UV scale, a foam line wrapping the rocks."
+  },
+  {
+   "slide": 6,
+   "problem": "The loupe renders as a blown bloom with an offset dark ring; the dashes are not magnified.",
+   "fix": "A clear skirt and domed lens, one specular arc and no bloom, the dashes refracted about 2x, a contact ring under the foot."
+  },
+  {
+   "slide": 9,
+   "problem": "A lid on two posts, tabs midway down the run, a high frontal camera.",
+   "fix": "A full single-bay cabinet, eye level over the front lip at fov 14 to 18, the four tabs nearest."
+  },
+  {
+   "slide": 1,
+   "problem": "Blotchy violet washes behind the type read as smudged plates; the drawer bottom sinks under the site line.",
+   "fix": "A tight wash behind the headline only; raise the drawer about 8 percent."
+  },
+  {
+   "slide": 4,
+   "problem": "A cropped orange lid slab top right; the VHS shows hub reels like an audio cassette.",
+   "fix": "Pull the lid fully into frame or remove it; give the VHS its real face."
+  }
+ ]
+}

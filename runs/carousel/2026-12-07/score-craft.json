@@ -1,0 +1,79 @@
+{
+ "lens": "craft",
+ "round": 3,
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.1,
+   "why": "Per frame 1 7.8, 2 6.8, 3 7.2, 4 7.3, 5 7.0, 6 7.0, 7 7.5, 8 8.2, 9 6.6. Vivid throughout with no grey middle. Frame 8 is the showstopper, frame 7 lands the night value cut, frame 1 is a bold cover with blotchy stepped card shadows. Frame 9 is a short drawer on posts from a raised camera with a plum band and smudge seats; frame 2's building is a pillar and slab grid with the lit window about 8 percent of the frame and the type on a violet cloud; frame 6's loupe reads as a dish with a bloom at its upper left; frame 5 is a generic laptop hub; frame 4 keeps the cropped orange slab; frame 3 has a dead red ceiling band and a floating pill."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.5,
+   "why": "The spine holds, the people tone runs through 1 to 5, 7 and 9, bluebonnet keeps one meaning and the drawer bookends. Frames 6 and 8 sit outside the palette; frame 7's lavender slip sits near the accent hue."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.8,
+   "why": "Every numeral traces and aggregates cover every count. Vendor claims attributed on the slides. Counts lean on KRIV, c13 is medium confidence, slide 4's 'central hub' is a little looser than c3, slide 5's object brackets picture a result the vendor describes only as a task."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 7.0,
+   "why": "What, who, where and how far land, and 7 and 8 carry the department's limits. No decision body, vote, contract or point of public action is named."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "The cover earns the swipe, 3 pays the count, the turn at 6 to 7 is clear. Frame 2 is slow, 4 and 5 are two vendor lists of four, 9 restates 1."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.3,
+   "why": "Clean and on register; the run of attributions reads careful rather than local."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 8.0,
+   "why": "The first policing subject in the window with new motifs, accent meaning and tone; the laptop hub on 5 is familiar."
+  }
+ ],
+ "weighted_score": 7.37,
+ "hard_fails": [],
+ "ship": true,
+ "one_sentence_fix": "Rebuild frame 9 as planned: an eye-level camera over the front lip at fov 14 to 18, a long drawer from a full-height cabinet on the sweep so about a hundred card tops recede, type on lit sweep.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 9,
+   "problem": "A short drawer on posts from a raised camera, about a dozen card tops, a plum band and smudge seats, top-loaded.",
+   "fix": "Eye-level camera over the lip at fov 14 to 18, a full-height carcass on the sweep, a long drawer, type on lit sweep."
+  },
+  {
+   "slide": 2,
+   "problem": "A pillar and slab grid, the lit window about 8 percent, a plank deck for the crest, type on a violet cloud plate.",
+   "fix": "Push in so the window fills a quarter, stucco walls with cornices and sills, a concrete crest and riprap, type in open sky."
+  },
+  {
+   "slide": 6,
+   "problem": "The loupe reads as a dish with a bloom at its upper left; streaky walnut grain.",
+   "fix": "A taller lathed loupe with a domed lens and one arc, clamp the spill, sharp walnut grain."
+  },
+  {
+   "slide": 5,
+   "problem": "A generic laptop hub feeding tablet-like stands; empty top third.",
+   "fix": "Push in, curled paper outputs with thickness, the sweep curve filling the top."
+  },
+  {
+   "slide": 3,
+   "problem": "A dead red ceiling band and a floating pill.",
+   "fix": "Pull the ceiling into the violet tone, anchor the pill on the cartons."
+  }
+ ]
+}
