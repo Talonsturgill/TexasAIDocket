@@ -1,0 +1,54 @@
+{
+ "about": "Texas stories held for hand-built one-off posts (owner, December 6th, 2026). The velocity lane's step 1 dedupe treats every story here as off limits until `expires` (UTC date, inclusive). A story matches when its headline, sources or reporting carry the primary URL or most of a keyword set. `python3 scripts/velocity/velocity.py recent` prints the live list.",
+ "expires": "2026-12-14",
+ "stories": [
+  {
+   "slug": "tx-supreme-court-ai-deposition-transcripts",
+   "headline": "Texas Supreme Court opens the door to AI deposition transcripts",
+   "keywords": ["Texas Supreme Court", "deposition", "transcript", "court reporter", "Skribe", "Hughey", "Reddico"],
+   "primary_url": "https://www.txcourts.gov/media/1463765/250463.pdf"
+  },
+  {
+   "slug": "sb-481-ai-upcoding-medicaid-attestation",
+   "headline": "A Texas bill takes aim at AI that bills for more care than you got",
+   "keywords": ["SB 481", "upcoding", "Medicaid", "medical billing", "Rehmet", "billing codes"],
+   "primary_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB481"
+  },
+  {
+   "slug": "austin-parks-ai-camera-trailers",
+   "headline": "Austin parks are getting AI camera trailers, with the AI switched off",
+   "keywords": ["Austin", "parks", "camera trailers", "LiveView Technologies", "park surveillance", "city council"],
+   "primary_url": "https://www.austintexas.gov/council/2026/20261203-reg"
+  },
+  {
+   "slug": "conroe-flock-ban-may-ballot",
+   "headline": "Conroe puts its license plate cameras on the ballot",
+   "keywords": ["Conroe", "Flock", "license plate cameras", "DeFlock", "May election", "ballot"],
+   "primary_url": "https://www.cityofconroe.org/news_detail_T22_R186.php"
+  },
+  {
+   "slug": "puc-el-paso-meta-mccloud-plant",
+   "headline": "El Paso gets a power plant built for one AI data center",
+   "keywords": ["El Paso Electric", "McCloud", "Meta", "data center", "Public Utility Commission", "gas plant"],
+   "primary_url": "https://www.utilitydive.com/news/texas-puc-approves-el-paso-electrics-500m-gas-plant-to-serve-meta-data-ce/876401/"
+  },
+  {
+   "slug": "saronic-port-alpha-pemamek",
+   "headline": "The Brownsville shipyard that will build ships with no crew",
+   "keywords": ["Saronic", "Port Alpha", "Pemamek", "Brownsville", "autonomous ships", "shipyard"],
+   "primary_url": "https://news.cision.com/pemamek/r/pemamek-awarded--60-million-contract-for-saronic-s-next-generation-u-s--shipyard,c4432533"
+  },
+  {
+   "slug": "ector-county-oxy-facial-recognition",
+   "headline": "An oil company paid for an Odessa-area sheriff's facial recognition",
+   "keywords": ["Ector County", "Odessa", "facial recognition", "Occidental", "sheriff", "Griffis"],
+   "primary_url": "https://www.firstalert7.com/2026/12/01/resident-sheriff-weigh-ai-facial-recognition-software-before-ector-county-commissioner-vote/"
+  },
+  {
+   "slug": "williams-project-argo",
+   "headline": "Williams adds a 2.5 GW Texas gas to power project for a hyperscaler",
+   "keywords": ["Williams", "Project Argo", "gas to power", "hyperscaler", "2.5 GW", "data center power"],
+   "primary_url": "https://www.ogj.com/general-interest/companies/news/55423214/williams-adds-to-gas-to-power-strategy-with-25-gw-texas-project"
+  }
+ ]
+}

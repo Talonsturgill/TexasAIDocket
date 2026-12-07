@@ -15,7 +15,8 @@ delivery, and this file holds the mechanical parts the run should never improvis
   reel       build the story video with scripts/deck_reel.py, crediting this post's own track
              (deck_reel's own rotation is for the deck and the roundup)
   check-copy every platform's copy against the owner's rules, before anything is uploaded
-  recent     what the brand posted lately, for the dedupe check (Upload-Post history, read only)
+  recent     what the brand posted lately, for the dedupe check (Upload-Post history, read only),
+             with the stories config/oneoff_reserved.json holds for one-off posts
   --self-test prove the rules above can go red
 
 Tracks. assets/velocity/tracks.json lists fresh Kevin MacLeod tracks that no other Texas lane uses
@@ -52,6 +53,7 @@ sys.path.insert(0, str(REPO / "scripts"))
 import post_windows  # noqa: E402
 
 POOL_FILE = REPO / "assets" / "velocity" / "tracks.json"
+RESERVED_FILE = REPO / "config" / "oneoff_reserved.json"
 LOCAL_MUSIC = REPO / "assets" / "reel" / "music.json"
 POSTS = post_windows.VELOCITY_POSTS
 VIDEO_PLATFORMS = ("linkedin", "facebook", "instagram", "tiktok", "youtube")
@@ -189,6 +191,45 @@ def check_copy(copy: dict) -> dict[str, list[str]]:
         if key and key in seen:
             out.setdefault(platform, []).append(f"{platform} copy is word for word the {seen[key]} copy")
         seen.setdefault(key, platform)
+    return out
+
+
+# ---------------------------------------------------------------- reserved one-off stories
+
+def reserved(today: Date | None = None, path: Path | None = None) -> list[dict]:
+    """Stories config/oneoff_reserved.json holds for one-off posts, while it has not expired.
+    Owner, December 6th, 2026: these are built and posted by hand, so the lane never takes them."""
+    path = path or RESERVED_FILE
+    if not path.is_file():
+        return []
+    data = json.loads(path.read_text())
+    today = today or datetime.now(timezone.utc).date()
+    if today > Date.fromisoformat(data["expires"]):
+        return []
+    return [dict(s, expires=data["expires"]) for s in data["stories"]]
+
+
+def reserved_hits(copy: dict, today: Date | None = None, path: Path | None = None) -> list[str]:
+    """A post whose words or first comment name a reserved story: its primary URL, or at least three
+    of its keywords (all of them when it has fewer)."""
+    text = " ".join(str(v) for v in copy.get("platforms", {}).values() if v)
+    text += " " + " ".join(str(copy.get(k) or "") for k in ("first_comment", "site_page", "sources"))
+    hits = []
+    for story in reserved(today, path):
+        words = [k for k in story["keywords"] if re.search(r"(?<!\w)" + re.escape(k) + r"(?!\w)", text, re.I)]
+        if story["primary_url"] in text or len(words) >= min(3, len(story["keywords"])):
+            hits.append(f"reserved for a one-off post until {story['expires']}: {story['slug']} "
+                        f"({', '.join(words) or story['primary_url']})")
+    return hits
+
+
+def lane_copy_check(copy: dict, today: Date | None = None) -> dict[str, list[str]]:
+    """check-copy for a velocity post: the copy rules plus the reserved one-off stories. The one-off
+    posts themselves run check_copy alone (the story kit), since they are the stories held."""
+    out = check_copy(copy)
+    held = reserved_hits(copy, today)
+    if held:
+        out["reserved"] = held
     return out
 
 
@@ -369,6 +410,23 @@ def self_test() -> int:
     ok("the plan routes every platform but Threads", "threads" not in json.dumps(p["routing"])
        and all(p["posts"][0]["planned_slots_before_pending_posts"][k] != "no slot" for k in PLATFORMS))
 
+    live = json.loads(RESERVED_FILE.read_text())
+    ok("the reserved list names a slug, keywords and a primary URL for every story, with an expiry",
+       bool(live["stories"]) and Date.fromisoformat(live["expires"]) > Date(2026, 12, 6)
+       and all(x.get("slug") and len(x.get("keywords", [])) >= 3 and x.get("primary_url", "").startswith("https://")
+               for x in live["stories"]))
+    ok("a reserved story is listed before it expires and dropped after",
+       len(reserved(Date(2026, 12, 7))) == len(live["stories"])
+       and reserved(Date.fromisoformat(live["expires"]) + timedelta(days=1)) == [])
+    conroe = json.loads(json.dumps(clean))
+    conroe["platforms"]["x"] = "Conroe voters get the last word on Flock license plate cameras in May."
+    ok("a velocity post on a reserved story is refused by check-copy",
+       bool(lane_copy_check(conroe, Date(2026, 12, 7)).get("reserved")))
+    ok("the same copy passes the plain copy rules a one-off post runs", not any(check_copy(conroe).values()))
+    ok("a reserved story is matched by its primary URL alone",
+       bool(reserved_hits({"platforms": {}, "first_comment": live["stories"][0]["primary_url"]}, Date(2026, 12, 7))))
+    ok("an unrelated story is not held", not reserved_hits(clean, Date(2026, 12, 7)))
+
     print(f"{'FAILED' if fails else 'passed'}: {len(fails)} failure(s)")
     return 1 if fails else 0
 
@@ -414,11 +472,17 @@ def main() -> int:
         print(json.dumps(reel(a.slides, a.out, a.copy, a.plates_dir, json.loads(a.track_json.read_text()),
                               a.pinterest_out)))
     elif a.cmd == "check-copy":
-        res = check_copy(json.loads(a.copy.read_text()))
+        res = lane_copy_check(json.loads(a.copy.read_text()))
         print(json.dumps(res, indent=1))
         return 1 if any(res.values()) else 0
     elif a.cmd == "recent":
-        print(json.dumps(recent(a.days), indent=1))
+        held = reserved(now.date())
+        try:
+            posts = recent(a.days)
+        except SystemExit:
+            print(json.dumps({"reserved_for_oneoffs": held}, indent=1))
+            raise
+        print(json.dumps({"reserved_for_oneoffs": held, "recent": posts}, indent=1))
     else:
         ap.print_help()
         return 2
