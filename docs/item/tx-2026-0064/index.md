@@ -62,6 +62,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-04 · The commission's notice still would not load, so the state of the comment window on the Crusoe permit stays unconfirmed.
 - 2026-12-05 · The commission's website is down after a cyber incident, so the state of the Crusoe permit and its comment window is unconfirmed until the notice can be read again.
 - 2026-12-06 · The Crusoe permit notice is still offline after the commission's cyber incident, so the permit's current stage is unconfirmed until the notice can be read again.
+- 2026-12-07 · The Crusoe permit notice is still offline after the commission's cyber incident, so whether the comment period has moved on is unconfirmed.
 
 ## Evidence
 

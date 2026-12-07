@@ -12,7 +12,7 @@ The City of Starbase gave notice that its City Commission will meet on December 
 - Comment closes: 2026-12-09
 - Take part: https://cdn.prod.website-files.com/67fcab04e05680343de9ea4e/6aee00848f7bbe0cdee604da_6aee005cf2854ef8fc7713ed_Public_Hearing_Notice_Tax_Abatement_Dec9_2026.pdf
 
-- Last checked: 2026-12-06
+- Last checked: 2026-12-07
 
 ## Dates
 
@@ -34,6 +34,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-04 · The comment window is still open, closing December 9th.
 - 2026-12-05 · The comment window is still open, closing December 9th.
 - 2026-12-06 · Starbase's notice on the SpaceX abatement still stands. The comment window still closes December 9th.
+- 2026-12-07 · The comment window is still open, closing December 9th.
 
 ## Evidence
 

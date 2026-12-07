@@ -9,7 +9,7 @@ CyrusOne registered a tenant fit out at its DFW10 facility with the Texas Depart
 - Public access: Write to the decider
 - Take part: https://www.tdlr.texas.gov/TABS/Search/Print/TABS2026001239
 
-- Last checked: 2026-12-04
+- Last checked: 2026-12-07
 
 ## Dates
 
@@ -21,6 +21,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 
 - 2026-12-01 · Admitted from the state construction registration for CyrusOne's DFW10 data hall.
 - 2026-12-04 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-12-07 · Checked and unchanged. Still pending, with no dated movement.
 
 ## Evidence
 

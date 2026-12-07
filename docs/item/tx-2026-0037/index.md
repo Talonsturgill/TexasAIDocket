@@ -59,6 +59,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-26 · Checked and unchanged. Still open, with no dated movement. One published account of the decision is closed to rereading, so what it reported stands on its earlier reading.
 - 2026-12-01 · Laredo's own council records still show the moratorium item filed with no action taken, as the record has it. The news reports cited here refuse this project's reader under their robots rules and were not reread, so what they reported stands on its earlier reading.
 - 2026-12-04 · Checked and unchanged. Still open, with no dated movement. One published account of the decision is closed to rereading, so what it reported stands on its earlier reading.
+- 2026-12-07 · The city's own legislative record for the moratorium item did not answer, so whether the council has scheduled the permanent rules it asked for is unconfirmed.
 
 ## Evidence
 

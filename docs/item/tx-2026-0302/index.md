@@ -9,7 +9,7 @@ Two Project Hyper data center buildings were registered with the Texas Departmen
 - Public access: Write to the decider
 - Take part: https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027002494
 
-- Last checked: 2026-12-04
+- Last checked: 2026-12-07
 
 ## Dates
 
@@ -21,6 +21,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 
 - 2026-12-01 · Admitted from the two state construction registrations for Project Hyper.
 - 2026-12-04 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-12-07 · Checked and unchanged. Still pending, with no dated movement.
 
 ## Evidence
 
