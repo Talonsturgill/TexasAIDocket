@@ -83,4 +83,37 @@ Each round's three cards are under `scores/round1/`, `scores/round2/` and `score
 ## Gate status
 
 <!-- gate-status:begin -->
+| gate | status | detail |
+|---|---|---|
+| claims         | PASS   | 14 verified claim(s) |
+| render         | PASS   | 9 slide(s) |
+| qa             | WARN   | 0 fail(s), 1 warn(s) |
+| aggregates     | PASS   | 11 declaration(s), 6 numeric phrase(s) in the render, all re-derived |
+| assembly       | PASS   | 9 slide(s), 6.37 MB, vector |
+| score          | WARN   | 7.322 at the round cap after 3 round(s), the finished deck ships; 8.0 top rung, shortfall named |
+| labels         | ABSENT | label_report.json not written yet. Run scripts/carousel/label_guard.py <run-dir> |
+| quantifiers    | ABSENT | quantifier_report.json not written yet. Run scripts/carousel/quantifier_check.py <run-dir> |
+| verbatim       | WARN   | no dossier declares a `verbatim:` block, so no on-frame string was held to a quote |
+| dossiers       | PASS   | 33,519 chars planned |
+| caption        | PASS   | 138 words |
+| craft floor    | PASS   | 9 frame(s), median 2541, floor 457 |
+| plan vs render | WARN   | 0 of 62 acceptance item(s) checkable |
+| texan          | WARN   | places NONE / body yes / deadline yes / next step NO |
+| absences       | WARN   | 0 of 2 scoped to a named document, 2 unscoped |
+| numerals       | PASS   | 3 numeral(s) over 9 frame(s), every one reachable |
+| completion     | PASS   | the deck shipped |
 <!-- gate-status:end -->
+
+## Discoverability signoff
+
+- og card `docs/og/tx-2026-0414.png`, opened as an image: "Galveston police test an AI evidence search platform on cold case homicides" on four lines, whole, with no ellipsis. Reads clean.
+- `/questions/`: opened the hub. Its four sections (what each decision is, who decides, how the public can take part, where a comment window is open) read as a reader would ask them.
+- `llms.txt` `Open right now`: the Commerce overseas data center rule (to January 19th) and the ACUS super intelligence request come first. No window that closed today is listed.
+- `/sources/`: 2505 of 2793 claims rest on a primary document, across 682 documents from 254 publishers. tx-2026-0414 rests on one primary corporate page (Veritone's release) and one station's report, and the article says so.
+- `/topic/`: NOT LOOKED AT this run.
+- `/place/county-galveston/` lists tx-2026-0414.
+- The article page `/articles/2026-12-07/` carries all nine slides as WebP and reads as text with the images off.
+
+## Timing
+
+Minutes from wake, from `studio_clock.py --report`: record 15.3, audition 25.3, art 39.5, review 80.8, panel 113.6, package 124.3.

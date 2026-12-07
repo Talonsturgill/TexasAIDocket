@@ -212,7 +212,7 @@ primary_image:
 accent: none
 claims: [c3]
 type:
-  hook: "Veritone says audio, video, images and text sit in one place"
+  hook: "Veritone says audio, video, images and text sit in a central hub"
   dek: "The release describes one central place to manage and analyze digital evidence."
 job: "WHAT GOES IN. Veritone describes one place for audio, video, images and text documents."
 numerals: []
