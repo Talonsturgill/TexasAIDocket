@@ -133,6 +133,7 @@ One instinct added, bind-reviews-to-the-records-inputs, because the art director
 
 Machine queue, in the upgrade lane:
 - New items: chassis-seawall-face-mirrored, txt-contact-darkens-open-tray-floor, civic-block-reads-as-post-and-slab-lattice, drawer-cabinet-reads-short-on-posts.
+- Also new: music-mood-misses-homicide (the deck Reel played a melodic hip hop Lyria beat because the picker read this story as neutral).
 - Raised: accent-gold-drifts-per-frame-under-cool-tone, accent-hex-drifts-under-the-light, artist-render-budget-spent-on-struck-text and art-preflight-has-no-cap-route.
 
 The weekly pass is not due (last pass December 4th, 3 days ago, 220 items queued, no repeat offender). Field log appended. The arsenal was rebuilt.
