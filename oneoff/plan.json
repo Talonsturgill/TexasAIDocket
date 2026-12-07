@@ -1,0 +1,47 @@
+{
+ "about": "One-off Texas stories queued for a Gemini TTS voice and their own music. oneoff/run.py reads this. Fill each slot's slug with the folder name under oneoff/stories/. lyria true means a fresh Lyria beat (scripts/facebook_music.py bed) instead of a Kevin MacLeod track.",
+ "velocity_first_day": "2026-12-06",
+ "recent_days": 3,
+ "slots": [
+  {
+   "slot": 1,
+   "slug": null,
+   "lyria": false
+  },
+  {
+   "slot": 2,
+   "slug": null,
+   "lyria": false
+  },
+  {
+   "slot": 3,
+   "slug": null,
+   "lyria": true
+  },
+  {
+   "slot": 4,
+   "slug": null,
+   "lyria": false
+  },
+  {
+   "slot": 5,
+   "slug": null,
+   "lyria": false
+  },
+  {
+   "slot": 6,
+   "slug": null,
+   "lyria": false
+  },
+  {
+   "slot": 7,
+   "slug": null,
+   "lyria": true
+  },
+  {
+   "slot": 8,
+   "slug": null,
+   "lyria": false
+  }
+ ]
+}
