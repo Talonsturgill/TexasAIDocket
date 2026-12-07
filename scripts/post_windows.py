@@ -221,9 +221,19 @@ def is_weekly(edition_id):
     return isinstance(edition_id, str) and edition_id.startswith(WEEKLY_PREFIX)
 
 
+# A post scheduled for 9:00:00 publishes some seconds later (9:00:32 on December 6th, 2026), and
+# Upload-Post judges the cap at that real moment. So a slot exactly 24 hours after another post
+# would still see it and be refused. Every window is read X_EDGE_MARGIN_MINUTES wider than 24 hours,
+# which keeps any X post at least that far from the 24 hour edge of another.
+X_EDGE_MARGIN_MINUTES = 10
+
+
 def x_window_ok(known, candidate, limit=X_BUDGET):
-    """True when adding `candidate` keeps every rolling 24 hours at `limit` X posts or fewer."""
-    day = timedelta(hours=24)
+    """True when adding `candidate` keeps every rolling 24 hours at `limit` X posts or fewer.
+
+    Each window is widened by X_EDGE_MARGIN_MINUTES so a post never lands within seconds of
+    the moment an earlier post leaves the window."""
+    day = timedelta(hours=24) + timedelta(minutes=X_EDGE_MARGIN_MINUTES)
     events = sorted(list(known) + [candidate])
     for end in events:
         if candidate <= end < candidate + day:
