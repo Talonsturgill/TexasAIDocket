@@ -405,7 +405,7 @@ def more_stories(runs: list) -> str:
 
 
 def render(run: dict, today: str, items: list, edition: dict | None = None,
-           more: list | None = None) -> str:
+           more: list | None = None, bills_html: str = "") -> str:
     if edition is None:
         edition = load_edition(run)
     validate(run, edition)
@@ -422,6 +422,10 @@ def render(run: dict, today: str, items: list, edition: dict | None = None,
     for section in edition["sections"]:
         paragraphs += f'<h2>{html.escape(section["heading"])}</h2>'
         paragraphs += "".join(_block(block, claims) for block in section["paragraphs"])
+    # A bill number in the story links to its page when `bill_links` can tell it means the
+    # tracked session. Text only, never inside a claim link or an attribute.
+    import bill_links
+    paragraphs = bill_links.mention_links(paragraphs, run["date"], "../../")
     source_rows, verified_rows = _sources(run, edition)
     slides = []
     for index, filename in enumerate(run["files"]):
@@ -466,6 +470,7 @@ def render(run: dict, today: str, items: list, edition: dict | None = None,
   <div class="edition-reading">
     <div class="edition-story prose" id="story" tabindex="-1">{paragraphs}</div>
     {related_html}
+    {bills_html}
     {more_stories(more or [])}
     <section class="edition-sources" aria-labelledby="edition-sources-title">
       <h2 id="edition-sources-title">Sources for this story</h2>

@@ -26,6 +26,7 @@ pass its content policy and have no reference anywhere else in the published out
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import sys
 from pathlib import Path
@@ -124,6 +125,41 @@ def orphan_problems(docs: Path, preview_source: Path = unlisted_previews.SOURCE)
     return out
 
 
+def _targets(docs: Path, rel: str) -> set[str]:
+    """The pages one page links to, as paths relative to the site root."""
+    out = set()
+    base = Path(rel).parent
+    for href in HREF.findall((docs / rel).read_text(encoding="utf-8", errors="replace")):
+        if "://" in href or href.startswith("mailto:"):
+            continue
+        t = os.path.normpath((base / href).as_posix()).lstrip("./")
+        if href.endswith("/") or not Path(t).suffix:
+            t = (t.rstrip("/") + "/index.html").lstrip("/")
+        out.add(t)
+    return out
+
+
+def bill_inlink_problems(docs: Path) -> list[str]:
+    """Every bill page is linked from at least one page outside the tracker.
+
+    NOTHING LINKED INTO THE BILL PAGES (December 7th, 2026). All 62 were reachable only from
+    `/bills/` itself, so they passed the orphan rule above while carrying no internal weight
+    from the record, the beats or the stories. `bill_links.py` computes those links now, and
+    this is the check that keeps them: a bill page whose only inlinks are tracker pages fails."""
+    pages = sorted(f.relative_to(docs).as_posix() for f in docs.rglob("index.html"))
+    bills = [p for p in pages if p.startswith("bills/") and p.count("/") == 2
+             and p != "bills/odds/index.html"]
+    if not bills:
+        return []
+    linked = set()
+    for rel in pages:
+        if rel.startswith("bills/"):
+            continue
+        linked |= _targets(docs, rel)
+    return [f"{b} is linked only from the bill tracker. Every bill page needs a link from "
+            f"the record, a beat or a story" for b in bills if b not in linked]
+
+
 def self_test() -> int:
     import tempfile
     checks = []
@@ -177,6 +213,20 @@ def self_test() -> int:
                "b/index.html": pg(f"{SITE}/b/")})
     ok("reachability follows a link two hops deep", orphans(d6) == [], orphans(d6))
 
+    # THE BILL INLINK RULE, red and green.
+    d7 = site({"index.html": pg(f"{SITE}/", '<a href="bills/">b</a>'),
+               "bills/index.html": pg(f"{SITE}/bills/", '<a href="hb-1/">1</a>'),
+               "bills/hb-1/index.html": pg(f"{SITE}/bills/hb-1/")})
+    ok("a bill page linked only from the tracker fails",
+       "bills/hb-1/index.html" in " ".join(bill_inlink_problems(d7)), bill_inlink_problems(d7))
+    d8 = site({"index.html": pg(f"{SITE}/", '<a href="bills/">b</a><a href="topic/x/">t</a>'),
+               "topic/x/index.html": pg(f"{SITE}/topic/x/", '<a href="../../bills/hb-1/">1</a>'),
+               "bills/index.html": pg(f"{SITE}/bills/", '<a href="hb-1/">1</a>'),
+               "bills/odds/index.html": pg(f"{SITE}/bills/odds/"),
+               "bills/hb-1/index.html": pg(f"{SITE}/bills/hb-1/")})
+    ok("a bill page linked from a beat passes, and the odds page is not a bill",
+       bill_inlink_problems(d8) == [], bill_inlink_problems(d8))
+
     passed = sum(checks)
     print(f"\nlink_check self-test: {passed}/{len(checks)} passed")
     return 0 if passed == len(checks) else 1
@@ -193,7 +243,7 @@ def main() -> int:
     if not docs.exists():
         print("link_check: no docs/ built yet, nothing to check")
         return 0
-    found = canonical_problems(docs) + orphan_problems(docs)
+    found = canonical_problems(docs) + orphan_problems(docs) + bill_inlink_problems(docs)
     if not found:
         n = sum(1 for _ in docs.rglob("*.html"))
         print(f"links: canonical and discovery contracts pass across {n} page(s)")

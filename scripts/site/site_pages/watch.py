@@ -41,13 +41,22 @@ def grid_page(today: str) -> str:
                 body=body, today=today, canonical="grid/", extra_css="facility.css",
                 extra_ld=[{
                     "@context": "https://schema.org", "@type": "Dataset",
+                    # ONE NODE WITH AN ADDRESS, published by the one publisher node, so Dataset
+                    # Search and answer engines tie the series to the publication by `@id`
+                    # rather than by a name that happens to match.
+                    "@id": f"{SITE_URL}/grid/#dataset",
                     "name": "Texas Grid Watch",
                     "description": "Daily settled ERCOT demand: measured hourly load, ERCOT's "
                                    "day ahead forecast, committed capacity, and generation by "
                                    "fuel. One record per day, append only.",
                     "url": f"{SITE_URL}/grid/",
                     "license": "https://creativecommons.org/licenses/by/4.0/",
-                    "creator": {"@type": "Organization", "name": SITE_NAME},
+                    "creator": {"@id": f"{SITE_URL}/#org"},
+                    "publisher": {"@id": f"{SITE_URL}/#org"},
+                    "inLanguage": "en-US",
+                    "keywords": ["ERCOT", "Texas grid", "electricity demand",
+                                 "data centers", "large load"],
+                    "spatialCoverage": {"@type": "Place", "name": "Texas, United States"},
                     "distribution": [{"@type": "DataDownload",
                                       "encodingFormat": "application/json",
                                       "contentUrl": f"{SITE_URL}/gridwatch.json"}],
@@ -179,6 +188,7 @@ def water_page(today: str) -> str:
                 body=body, today=today, canonical="water/",
                 extra_ld=[{
                     "@context": "https://schema.org", "@type": "Dataset",
+                    "@id": f"{SITE_URL}/water/#dataset",
                     "name": "Texas Water Watch",
                     "description": "Daily conservation storage for every monitored Texas "
                                    "reservoir, rolled up statewide and by metro. Out of state "
@@ -186,7 +196,9 @@ def water_page(today: str) -> str:
                                    "exclusions are recorded.",
                     "url": f"{SITE_URL}/water/",
                     "license": "https://creativecommons.org/licenses/by/4.0/",
-                    "creator": {"@type": "Organization", "name": SITE_NAME},
+                    "creator": {"@id": f"{SITE_URL}/#org"},
+                    "publisher": {"@id": f"{SITE_URL}/#org"},
+                    "spatialCoverage": {"@type": "Place", "name": "Texas, United States"},
                     "distribution": [{"@type": "DataDownload",
                                       "encodingFormat": "application/json",
                                       "contentUrl": f"{SITE_URL}/waterwatch.json"}],

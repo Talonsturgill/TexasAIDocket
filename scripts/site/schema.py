@@ -103,7 +103,7 @@ class Ctx:
     """
 
     def __init__(self, *, site_url, site_name, topic_label, room_label, ordinal,
-                 same_as=()):
+                 same_as=(), linked_pages=()):
         self.site_url = site_url.rstrip("/")
         self.site_name = site_name
         self.topic_label = topic_label
@@ -111,7 +111,11 @@ class Ctx:
         self.ordinal = ordinal
         # The profiles this record keeps elsewhere. Passed in for the same reason the label
         # functions are: `site_build` owns the list, and this file importing it back is a cycle.
-        self.same_as = list(same_as)
+        # One profile named twice is still one claim, so the list is deduplicated in order.
+        self.same_as = list(dict.fromkeys(same_as))
+        # The paths every page links to in its footer. A trust page counts as published when
+        # it is in this list, because the footer link is what `link_check` proves resolves.
+        self.linked_pages = list(linked_pages)
 
     def url(self, path: str = "") -> str:
         return f"{self.site_url}/{path.lstrip('/')}" if path else f"{self.site_url}/"
@@ -292,10 +296,44 @@ def builder_node(ctx: Ctx) -> dict:
     }
 
 
+# THE TRUST PAGES, AS THE NEWS VOCABULARY NAMES THEM. Google's news systems and answer engines
+# read these properties on a `NewsMediaOrganization` as the publisher's own statement of how it
+# works. Each property lists the paths that can honestly answer it, best first, and is emitted
+# only when one of them is a page this site links in its footer. So a standards or corrections
+# page starts being claimed the day it ships and never a day before, and no property points at
+# a page that does not say what the property promises. `about/` answers only the two questions
+# it actually covers, how this publication checks a fact and what it is.
+TRUST_PROPERTIES = [
+    ("publishingPrinciples", ("standards/", "editorial-standards/", "about/")),
+    ("verificationFactCheckingPolicy", ("standards/", "editorial-standards/", "about/")),
+    ("correctionsPolicy", ("corrections/",)),
+    ("actionableFeedbackPolicy", ("corrections/",)),
+    ("ethicsPolicy", ("ethics/", "standards/", "editorial-standards/")),
+    ("ownershipFundingInfo", ("ownership/", "funding/")),
+    ("masthead", ("masthead/",)),
+]
+
+
+def trust_links(ctx: Ctx) -> dict:
+    """Each trust property this site can back with a published page, and that page's URL."""
+    have = set(ctx.linked_pages)
+    out = {}
+    for prop, paths in TRUST_PROPERTIES:
+        hit = next((p for p in paths if p in have), None)
+        if hit:
+            out[prop] = ctx.url(hit)
+    return out
+
+
 def org_node(ctx: Ctx) -> dict:
-    """The publisher, defined once. Everything else points at this by `@id`."""
+    """The publisher, defined once. Everything else points at this by `@id`.
+
+    `NewsMediaOrganization`, because that is what this is: a publication with a byline, an
+    archive of dated stories and a corrections practice. Plain `Organization` told a news
+    reader nothing a business card would not. It is a subtype, so every reader of the old type
+    still reads it."""
     node = {
-        "@type": "Organization",
+        "@type": "NewsMediaOrganization",
         "@id": ctx.url("#org"),
         "name": ctx.site_name,
         "url": ctx.url(),
@@ -321,6 +359,7 @@ def org_node(ctx: Ctx) -> dict:
     # than a wrong one but it is still noise in the graph.
     if ctx.same_as:
         node["sameAs"] = list(ctx.same_as)
+    node.update(trust_links(ctx))
     node["founder"] = builder_node(ctx)
     return node
 

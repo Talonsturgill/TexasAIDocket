@@ -151,7 +151,10 @@ def not_found_page(today: str, items: list) -> str:
     return page(title=f"Not found · {SITE_NAME}", depth=0, active=None,
                 desc="That page is not here. The record and every tracked decision in it are "
                      "one link away.",
-                body=body, today=today, canonical="record/")
+                body=body, today=today, canonical="record/",
+                # The not found page is served at any unknown path, so a trail would name
+                # a place in the site it is not.
+                breadcrumb=False)
 
 
 def _cite_titles(text: str, titles: set) -> str:
@@ -678,6 +681,19 @@ def llms_txt(items: list, today: str) -> str:
         f"- [About the Texas AI Docket and how it checks a fact]({SITE_URL}/about/)",
         "",
     ]
+
+    # THE BEATS, NAMED, with the line that says what each one covers. A model asked about Texas
+    # data center votes or AI in Texas schools gets the hub URL for that subject from this file,
+    # and each hub lists the decisions and the bills on it. Read from the same blurbs the beat
+    # pages print, so the two can't disagree.
+    from site_pages.docket import topic_blurb as _tblurb
+    _topics = sorted({i["topic"] for i in items})
+    if _topics:
+        parts += ["## Beats", "",
+                  "Each beat page lists every decision on the record filed under it and every "
+                  "tracked bill whose subject headings put it there.", ""]
+        parts += [f"- [{topic_label(t)}]({SITE_URL}/topic/{t}/): {_tblurb(t)}" for t in _topics]
+        parts += [f"- [Every Texas county and metro on the record]({SITE_URL}/place/)", ""]
 
     # THE BILLS, NAMED, because "is HB 1201 tracked here" is a question a model should be able
     # to answer from this file without crawling the tracker. The caption is the Legislature's

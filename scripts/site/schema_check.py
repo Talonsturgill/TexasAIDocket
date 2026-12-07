@@ -29,6 +29,9 @@ WHAT IT CHECKS
   TRUTH         every citation URL and every source name in an answer appears in the ledger.
                 A citation the record does not hold is the worst failure available here,
                 because structured data is believed more readily than prose.
+  VOCABULARY    every type, property and nested value is schema.org's own, read from the
+                vendored release in `config/schemaorg_vocab.json` by `schema_vocab.py`. A
+                statement a machine drops in silence is a statement the site never made.
   TYPE          nothing wears `NewsArticle`. These pages are a record, not news stories, and
                 the type is itself a claim.
 
@@ -68,6 +71,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import schema                                                          # noqa: E402
+import schema_vocab                                                    # noqa: E402
 import site_build as _sb                                               # noqa: E402
 
 CTX = _sb.SCHEMA_CTX
@@ -171,6 +175,7 @@ def check(verbose: bool = True) -> list:
         return [f"no HTML under {DOCS}, so this checker read nothing at all"]
 
     defined, referenced, n_blocks, n_prose = set(), {}, 0, 0
+    VOCAB = schema_vocab.Vocab.load()
 
     for path in pages:
         rel = path.relative_to(DOCS)
@@ -186,6 +191,8 @@ def check(verbose: bool = True) -> list:
         n_blocks += sum(len(b) if isinstance(b, list) else 1 for b in bs)
 
         for b in bs:
+            bad.extend(VOCAB.problems(b, f"{rel}: "))
+
             def note(n, rel=rel):
                 if set(n) == {"@id"}:
                     referenced.setdefault(n["@id"], set()).add(str(rel))
@@ -321,6 +328,16 @@ def self_test() -> int:
     ok("and the carve-out is one type, not three",
        not article_type_ok("articles/2026-08-19/index.html",
                            {"@type": "BlogPosting", "datePublished": "2026-08-19"}))
+
+    _v = schema_vocab.Vocab.load()
+    ok("a property schema.org does not have is refused",
+       bool(_v.problems({"@type": "Legislation", "legislationJurisdication": "Texas"})))
+    ok("a schema.org property on a type that does not carry it is refused",
+       bool(_v.problems({"@type": "WebSite", "legislationIdentifier": "HB 1"})))
+    ok("the org node schema.py emits is valid vocabulary",
+       not _v.problems(schema.org_node(CTX)), _v.problems(schema.org_node(CTX)))
+
+    ok("schema_vocab's own planted cases all go red", schema_vocab.self_test() == 0)
 
     real = check(verbose=False)
     ok("the built site is clean", not real, "\n      " + "\n      ".join(real[:6]))
