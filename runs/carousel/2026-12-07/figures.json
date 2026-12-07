@@ -1,0 +1,31 @@
+{
+ "_note": "Every value is extracted from a claim quote by compute.py.",
+ "unsolved_rough": {
+  "value": 100,
+  "from": [
+   "c8"
+  ],
+  "basis": "unsolved homicides at the Galveston Police Department, a rough count reported by the station"
+ },
+ "uploaded": {
+  "value": 4,
+  "from": [
+   "c9"
+  ],
+  "basis": "cold case homicides uploaded to the platform as of the November 23rd report"
+ },
+ "evidence_kinds": {
+  "value": 4,
+  "from": [
+   "c3"
+  ],
+  "basis": "kinds of evidence the release lists: audio, video, images and text documents"
+ },
+ "ai_tasks": {
+  "value": 4,
+  "from": [
+   "c4"
+  ],
+  "basis": "AI tasks the release lists: transcribe, translate, recognize text, detect objects"
+ }
+}

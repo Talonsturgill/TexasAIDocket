@@ -150,7 +150,7 @@ acceptance:
 - "the seawall reads as a curved concrete sea wall on a beach at 432 px"
 - "the water reads as Gulf water, silty jade, with surf at the riprap"
 - "a person on the crest gives the wall its scale with feet in contact"
-- "no bluebonnet accent in this frame"
+- "the bluebonnet appears only on the one records box in the lit window, standing for the first uploaded case"
 - "the type is seated with `CH.seat` where this picture made quiet for it, never on a plate"
 - "no legible text, logo or numeral is drawn in the art"
 - "no numeral on this slide is absent from claims.json or figures.json"
@@ -235,7 +235,7 @@ acceptance:
 - "exactly FIG.evidence_kinds object kinds, counted in code with a check that throws"
 - "no image content visible on any print, all face down"
 - "real height and cast shadows on every object, at least four materials"
-- "no bluebonnet accent in this frame"
+- "the bluebonnet appears only on the one records box in the lit window, standing for the first uploaded case"
 - "the type is seated with `CH.seat` where this picture made quiet for it, never on a plate"
 - "no legible text, logo or numeral is drawn in the art"
 - "no numeral on this slide is absent from claims.json or figures.json"
@@ -300,7 +300,7 @@ primary_image:
 accent: none
 claims: [c5, c6]
 type:
-  hook: "The chief's manhours line comes from the vendor's release, not a measurement"
+  hook: "The chief's manhours line is a claim in the vendor's release"
   dek: "Veritone's release quotes Chief Doug Balli saying one case entered saves hundreds of manhours. It adds that results may vary. Drawn to illustrate."
 job: "THE VENDOR'S SENTENCE. 'Hundreds of manhours' is the chief's line in the vendor's release, and the release says results may vary."
 numerals: []
@@ -322,7 +322,7 @@ verbatim: []
 acceptance:
 - "no legible text anywhere on the page"
 - "the loupe reads as a magnifier standing on the page's lower lines"
-- "no bluebonnet accent in this frame"
+- "the bluebonnet appears only on the one records box in the lit window, standing for the first uploaded case"
 - "the dek names the manhours line as a claim in the vendor's release"
 - "the type is seated with `CH.seat` where this picture made quiet for it, never on a plate"
 - "no legible text, logo or numeral is drawn in the art"
