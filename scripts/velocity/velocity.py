@@ -15,7 +15,8 @@ delivery, and this file holds the mechanical parts the run should never improvis
   reel       build the story video with scripts/deck_reel.py, crediting this post's own track
              (deck_reel's own rotation is for the deck and the roundup)
   check-copy every platform's copy against the owner's rules, before anything is uploaded
-  recent     what the brand posted lately, for the dedupe check (Upload-Post history, read only),
+  recent     each story told in the last seven days on any platform, published or queued, with the
+             names, places and beats the seven day story rule (scripts/story_guard.py) matches on,
              with the stories config/oneoff_reserved.json holds for one-off posts
   --self-test prove the rules above can go red
 
@@ -284,6 +285,40 @@ def recent(days: int, reader=None) -> list[dict]:
     return out
 
 
+def story_check(copy: dict, edition: str | None = None, major: str | None = None, reader=None,
+                now: datetime | None = None) -> list[str]:
+    """The seven day story rule (owner, December 7th, 2026) for a velocity post, before it is built:
+    the story and its topic must not appear in the last seven days on any platform, published or
+    queued. Returns the reasons it is refused (empty when it may run). See scripts/story_guard.py."""
+    import story_guard
+    import upload_post_rest as rest
+    texts = [str(v) for v in copy.get("platforms", {}).values() if v]
+    text = max(texts, key=len) if texts else ""
+    now = now or datetime.now(timezone.utc)
+    reader = reader or rest.transport
+    try:
+        items = story_guard.coverage(lambda route, query: rest.read(route, query, reader), now)
+    except (RuntimeError, OSError, ValueError) as error:
+        return ["story: seven days of posts unreadable (" + str(error) + "), so this story is unchecked; run again"]
+    items += story_guard.ledger_items(story_guard.central_day(now))
+    own = set()
+    if edition:
+        try:
+            from upload_post_state import GitState
+            for entry in GitState(REPO, "Talonsturgill/TexasAIDocket").records(edition):
+                result = entry.get("result") or {}
+                own.update(v for v in (result.get("request_id"), result.get("job_id")) if v)
+        except Exception:  # noqa: BLE001 - no state means nothing of this edition was sent yet
+            pass
+    result = story_guard.check(text, items, now, exclude_ids=own)
+    allowed, reason = story_guard.decide(result, edition, major)
+    if allowed and major and result["verdict"] != "CLEAR":
+        story_guard.log_override({"at": now.isoformat(), "edition_id": edition, "verdict": result["verdict"],
+                                  "reason": major.strip(), "matches": [m["day"] + " " + m["headline"][:80]
+                                                                       for m in result["matches"][:5]]})
+    return [] if allowed else ["story: " + reason]
+
+
 # ---------------------------------------------------------------- reel
 
 def reel(slides, out, copy, plates_dir, track: dict, pinterest_out=None) -> dict:
@@ -465,6 +500,32 @@ def self_test() -> int:
     conroe["platforms"]["x"] = "Conroe voters get the last word on Flock license plate cameras in May."
     ok("a velocity post on a reserved story is refused by check-copy",
        bool(lane_copy_check(conroe, Date(2026, 12, 7)).get("reserved")))
+    # The seven day story rule (owner, December 7th, 2026): yesterday's story, or its beat, is refused.
+    told = [{"profile_username": "default", "platform": "linkedin", "success": True,
+             "upload_timestamp": "2026-12-07T15:00:00Z", "request_id": "r1",
+             "post_title": "Kodiak sand trucks with nobody in the cab haul frac sand on Permian Basin roads."}]
+    def told_reader(path):
+        if path.startswith("/uploadposts/schedule"):
+            return 200, {"scheduled_posts": []}
+        return 200, {"history": told if "page=1" in path else []}
+    at = datetime(2026, 12, 8, 13, tzinfo=timezone.utc)
+    import story_guard
+    ledger, story_guard.TOPICS = story_guard.TOPICS, Path(tempfile.mkdtemp()) / "none.json"
+    try:
+        again = story_check({"platforms": {"linkedin": "Kodiak trucks with nobody in the cab now run Permian Basin sand at night."}},
+                            reader=told_reader, now=at)
+        beat = story_check({"platforms": {"linkedin": "Waabi's autonomous trucks now haul cement to a West Texas campus."}},
+                           reader=told_reader, now=at)
+        fresh = story_check({"platforms": {"linkedin": "Galveston police test AI on cold case homicides."}},
+                            reader=told_reader, now=at)
+        blind = story_check({"platforms": {"linkedin": "Galveston police test AI on cold case homicides."}},
+                            reader=lambda path: (500, {}), now=at)
+    finally:
+        story_guard.TOPICS = ledger
+    ok("yesterday's story is refused by check-copy", bool(again) and "story told on 2026-12-07" in again[0])
+    ok("yesterday's beat (autonomous trucks) is refused too", bool(beat) and "topic told" in beat[0])
+    ok("a new story passes the story rule", fresh == [])
+    ok("an unreadable week of posts refuses the pick rather than guessing", bool(blind))
     ok("the same copy passes the plain copy rules a one-off post runs", not any(check_copy(conroe).values()))
     ok("a reserved story is matched by its primary URL alone",
        bool(reserved_hits({"platforms": {}, "first_comment": live["stories"][0]["primary_url"]}, Date(2026, 12, 7))))
@@ -493,6 +554,8 @@ def main() -> int:
     rl.add_argument("--pinterest-out", type=Path, required=True)
     cc = sub.add_parser("check-copy")
     cc.add_argument("copy", type=Path)
+    cc.add_argument("--edition", help="velocity-YYYY-MM-DD-N, so its own earlier deliveries never count against it")
+    cc.add_argument("--major", help="why this repeat is a major new development (logged); 20 characters or more")
     rc = sub.add_parser("recent")
     rc.add_argument("--days", type=int, default=7)
     a = ap.parse_args()
@@ -515,17 +578,27 @@ def main() -> int:
         print(json.dumps(reel(a.slides, a.out, a.copy, a.plates_dir, json.loads(a.track_json.read_text()),
                               a.pinterest_out)))
     elif a.cmd == "check-copy":
-        res = lane_copy_check(json.loads(a.copy.read_text()))
+        copy = json.loads(a.copy.read_text())
+        res = lane_copy_check(copy)
+        story = story_check(copy, a.edition, a.major)
+        if story:
+            res["story"] = story
         print(json.dumps(res, indent=1))
         return 1 if any(res.values()) else 0
     elif a.cmd == "recent":
+        # One line per story told (any platform, published or queued) with the names, places and beats
+        # the seven day story rule matches on, so the pick reads what check-copy will refuse.
+        import story_guard
+        import upload_post_rest as rest
         held = reserved(now.date())
         try:
-            posts = recent(a.days)
-        except SystemExit:
+            items = story_guard.coverage(lambda route, query: rest.read(route, query, rest.transport), now)
+        except (RuntimeError, OSError, ValueError):
             print(json.dumps({"reserved_for_oneoffs": held}, indent=1))
-            raise
-        print(json.dumps({"reserved_for_oneoffs": held, "recent": posts}, indent=1))
+            raise SystemExit("velocity: history unreadable, so recent posts are unknown")
+        items += story_guard.ledger_items(story_guard.central_day(now))
+        stories = story_guard.recent([i for i in items if i["at"] >= now - timedelta(days=a.days)])
+        print(json.dumps({"reserved_for_oneoffs": held, "told": stories}, indent=1))
     else:
         ap.print_help()
         return 2

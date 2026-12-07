@@ -21,6 +21,12 @@ caption_gate.FLOOR.clear()
 caption_gate.DROPPED.clear()
 
 FIXTURES = tempfile.TemporaryDirectory()
+# The seven day story rule reads the live deck ledger; tests read an empty one (StoryRuleTests writes its own)
+# and log overrides to scratch, so no test depends on, or writes to, what the routine committed.
+import story_guard
+story_guard.TOPICS = Path(FIXTURES.name) / 'topics.json'
+story_guard.TOPICS.write_text('{"entries": []}')
+story_guard.OVERRIDES = Path(FIXTURES.name) / 'overrides.jsonl'
 MEDIA = Path(FIXTURES.name) / 'released.mp4'
 MEDIA.write_bytes(b'released')
 SECOND = Path(FIXTURES.name) / 'second.jpg'
@@ -2078,6 +2084,153 @@ class TelegramFirstTests(unittest.TestCase):
         self.assertEqual(rest.with_telegram_join(fields['youtube_description']), fields['youtube_description'])
         self.assertEqual(rest.with_telegram_join('x' * 4990), 'x' * 4990)
         self.assertEqual(caption_gate.problems('youtube', fields['youtube_description'], body=False), [])
+
+
+class StoryRuleTests(unittest.TestCase):
+    """The seven day story rule at publish (owner, December 7th, 2026). Offline; no provider calls."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        card = Path(self.dir.name) / 'card.jpg'
+        card.write_bytes(b'card')
+        self.card = [{'path': str(card), 'sha256': rest.file_hash(card)}]
+        self.ledger = story_guard.TOPICS.read_text()
+        self.addCleanup(story_guard.TOPICS.write_text, self.ledger)
+
+    @staticmethod
+    def at(*parts):
+        return rest.datetime(*parts, tzinfo=rest.timezone.utc)
+
+    def post(self, title, edition='2026-12-08', segment=1, repo='Talonsturgill/TexasAIDocket', major=None):
+        m = {'repository': repo, 'edition_id': edition, 'user': 'default', 'platform': 'x',
+             'placement': 'feed', 'segment_index': segment, 'media_type': 'text', 'media': [],
+             'title': title, 'options': {}}
+        if major:
+            m['story_major'] = major
+        return m
+
+    def reader(self, *posts, scheduled=()):
+        history = [{'profile_username': 'default', 'platform': p, 'success': True, 'upload_timestamp': when,
+                    'post_title': text, 'request_id': rid, 'job_id': rid + '-job'} for when, p, text, rid in posts]
+        def read(path):
+            if path.startswith('/uploadposts/schedule'):
+                return 200, {'scheduled_posts': list(scheduled)}
+            if 'page=1' in path:
+                return 200, {'history': history}
+            return 200, {'history': []}
+        return read
+
+    def receipt(self, edition, platform, when, request_id, segment=0):
+        identity = {'repository': 'Talonsturgill/TexasAIDocket', 'edition_id': edition, 'user': 'default',
+                    'platform': platform, 'placement': 'feed', 'segment_index': segment}
+        (Path(self.dir.name) / ('upload-post-' + rest.digest(identity) + '.json')).write_text(json.dumps(
+            {'identity': identity, 'state': 'SCHEDULED', 'scheduled_for': when, 'request_id': request_id}))
+
+    KODIAK = ('2026-12-07T15:00:00Z', 'linkedin',
+              'Kodiak sand trucks with nobody in the cab already haul frac sand on Permian Basin lease roads.', 'r-kodiak')
+
+    def test_yesterdays_story_is_refused_before_any_claim_or_send(self):
+        result = rest.upload(self.post('Kodiak trucks with nobody in the cab now run Permian Basin sand loads at night.'),
+                             self.dir.name, send=lambda *a: self.fail('sent'), state_store=MemoryState(),
+                             now=self.at(2026, 12, 8, 13, 0), pending_reader=self.reader(self.KODIAK))
+        self.assertEqual(result['state'], 'SKIPPED')
+        self.assertTrue(result['skip_reason'].startswith('story rule: repeat of a story told on 2026-12-07'))
+        self.assertEqual(list(Path(self.dir.name).glob('upload-post-*.json')), [])
+
+    def test_same_beat_other_company_is_a_topic_repeat(self):
+        gate = rest.story_gate(self.post("Waabi's autonomous trucks now haul cement from Dallas to a West Texas campus."),
+                               self.dir.name, None, self.reader(self.KODIAK), MemoryState(), self.at(2026, 12, 8, 13, 0))
+        self.assertFalse(gate['allowed'])
+        self.assertEqual(gate['verdict'], 'TOPIC')
+
+    def test_a_new_story_posts_and_its_check_is_kept_in_the_receipt(self):
+        result = rest.upload(self.post('Galveston police test AI on cold case homicides with a genealogy tool.'),
+                             self.dir.name, send=lambda *a, **k: (202, {'job_id': 'j1'}), state_store=MemoryState(),
+                             now=self.at(2026, 12, 8, 13, 0), pending_reader=self.reader(self.KODIAK))
+        self.assertEqual(result['state'], 'SCHEDULED')
+        self.assertEqual(result['story_check']['verdict'], 'CLEAR')
+        self.assertEqual(result['story_check']['coverage'], 'coverage read live')
+
+    def test_own_edition_on_other_platforms_never_counts(self):
+        self.receipt('2026-12-07', 'linkedin', '2026-12-07T15:00:00Z', 'r-kodiak')
+        gate = rest.story_gate(self.post('Kodiak sand trucks with nobody in the cab haul Permian Basin frac sand.',
+                                         edition='2026-12-07'),
+                               self.dir.name, self.at(2026, 12, 7, 20, 0), self.reader(self.KODIAK), MemoryState(),
+                               self.at(2026, 12, 7, 18, 0))
+        self.assertTrue(gate['allowed'], gate)
+
+    def test_a_late_x_copy_is_dropped_and_a_late_feed_copy_is_pulled_into_the_day(self):
+        self.receipt('2026-12-07', 'linkedin', '2026-12-07T15:00:00Z', 'r-kodiak')
+        reader = self.reader(self.KODIAK)
+        title = 'Kodiak sand trucks with nobody in the cab haul Permian Basin frac sand.'
+        tomorrow = self.at(2026, 12, 8, 14, 0)     # 8 AM Central the next day
+        evening = self.at(2026, 12, 8, 1, 0)       # 7 PM Central, still December 7th
+        gate = rest.story_gate(self.post(title, edition='2026-12-07'), self.dir.name, tomorrow, reader,
+                               MemoryState(), evening, can_pull=False)
+        self.assertFalse(gate['allowed'])
+        self.assertIn('would land on 2026-12-08', gate['reason'])
+        gate = rest.story_gate(self.post(title, edition='2026-12-07', segment=0), self.dir.name, tomorrow, reader,
+                               MemoryState(), evening, can_pull=True)
+        self.assertTrue(gate['allowed'])
+        self.assertEqual(gate['pull_in_to'], '2026-12-08T01:05:00Z')
+        # Once the edition's day is over, a late copy cannot be pulled in, so it is dropped.
+        gate = rest.story_gate(self.post(title, edition='2026-12-07', segment=0), self.dir.name, tomorrow, reader,
+                               MemoryState(), self.at(2026, 12, 8, 7, 0), can_pull=True)
+        self.assertFalse(gate['allowed'])
+
+    def test_only_a_written_major_reason_passes_and_it_is_logged(self):
+        title = 'Kodiak trucks with nobody in the cab now run Permian Basin sand loads at night.'
+        story_guard.OVERRIDES.write_text('')
+        for reason, allowed in ((None, False), ('huge', False),
+                                ('Kodiak trucks were pulled off Texas roads by the state on Dec 8', True)):
+            gate = rest.story_gate(self.post(title, major=reason), self.dir.name, None, self.reader(self.KODIAK),
+                                   MemoryState(), self.at(2026, 12, 8, 13, 0))
+            self.assertEqual(gate['allowed'], allowed, reason)
+        logged = [json.loads(line) for line in story_guard.OVERRIDES.read_text().splitlines()]
+        self.assertEqual(len(logged), 1)
+        self.assertIn('pulled off Texas roads', logged[0]['reason'])
+
+    def test_a_major_reason_in_the_manifest_posts_through_upload_and_is_never_sent(self):
+        sent = []
+        major = 'Kodiak trucks were pulled off Texas roads by the state on Dec 8'
+        result = rest.upload(self.post('Kodiak trucks with nobody in the cab now run Permian Basin sand loads at night.', major=major),
+                             self.dir.name, send=lambda *a, **k: sent.append(a) or (202, {'job_id': 'j1'}),
+                             state_store=MemoryState(), now=self.at(2026, 12, 8, 13, 0), pending_reader=self.reader(self.KODIAK))
+        self.assertEqual(result['state'], 'SCHEDULED', result)
+        self.assertEqual(result['story_check']['override'], major)
+        self.assertEqual(len(sent), 1)
+        self.assertNotIn(major, json.dumps(sent[0][1]))
+
+    def test_the_weekly_roundup_is_checked_but_never_blocked(self):
+        gate = rest.story_gate(self.post('Kodiak sand trucks with nobody in the cab, Permian Basin.', edition='weekly-2026-12-11'),
+                               self.dir.name, None, self.reader(self.KODIAK), MemoryState(), self.at(2026, 12, 8, 13, 0))
+        self.assertTrue(gate['allowed'])
+        self.assertEqual(gate['verdict'], 'STORY')
+
+    def test_scheduled_posts_count_as_told(self):
+        queued = {'profile_username': 'default', 'platforms': ['x'], 'scheduled_date': '2026-12-08T20:00:00Z',
+                  'title': 'Tesla expanded its Robotaxi service area in Austin to 690 square miles.', 'job_id': 'q1'}
+        gate = rest.story_gate(self.post('Waymo robotaxis now cover the Austin airport.'), self.dir.name, None,
+                               self.reader(scheduled=[queued]), MemoryState(), self.at(2026, 12, 8, 13, 0))
+        self.assertFalse(gate['allowed'])
+        self.assertEqual(gate['verdict'], 'TOPIC')
+
+    def test_unreadable_coverage_still_checks_the_deck_ledger(self):
+        story_guard.TOPICS.write_text(json.dumps({'entries': [{'date': '2026-12-07', 'entities': ['Kodiak'],
+                                                               'places': ['Permian Basin'], 'topic': 'Kodiak sand trucks'}]}))
+        gate = rest.story_gate(self.post('Kodiak trucks with nobody in the cab run Permian Basin sand loads.'),
+                               self.dir.name, None, lambda path: (500, {}), MemoryState(), self.at(2026, 12, 8, 13, 0))
+        self.assertIn('unreadable', gate['coverage'])
+        self.assertFalse(gate['allowed'])
+        # The deck's own ledger entry never counts against its own posts.
+        gate = rest.story_gate(self.post('Kodiak trucks with nobody in the cab run Permian Basin sand loads.',
+                                         edition='2026-12-07'),
+                               self.dir.name, None, lambda path: (500, {}), MemoryState(), self.at(2026, 12, 7, 13, 0))
+        self.assertTrue(gate['allowed'], gate)
+
+    def test_story_check_self_test(self):
+        self.assertEqual(story_guard.self_test(), 0)
 
 
 if __name__ == '__main__':
