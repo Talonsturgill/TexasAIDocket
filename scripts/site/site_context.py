@@ -445,6 +445,25 @@ addEventListener('scroll',function(){
   edge();
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(edge);
 })();
+// THE SKY'S PAUSE CONTROL (WCAG 2.2.2). One class on the root stops every sky layer, and the
+// choice is remembered, so a reader who stopped it once is not asked again on the next page.
+(function(){
+  var b=document.querySelector('.skyhold'), root=document.documentElement, KEY='tad-still-sky';
+  if(!b) return;
+  b.hidden=false;
+  // Pausing holds each layer where it is, and playing resumes it from there. The label names
+  // what a press will do, so it needs no pressed state.
+  function set(on){ root.classList.toggle('stillsky',on);
+    b.textContent=on?'Play the sky':'Pause the sky';
+    document.querySelectorAll('.sky, .sky *').forEach(function(el){
+      el.style.animationPlayState=on?'paused':''; }); }
+  var saved=false; try{ saved=localStorage.getItem(KEY)==='1'; }catch(err){}
+  set(saved);
+  b.addEventListener('click',function(){
+    var on=!root.classList.contains('stillsky'); set(on);
+    try{ localStorage.setItem(KEY,on?'1':'0'); }catch(err){}
+  });
+})();
 if('IntersectionObserver' in window){
   var els=document.querySelectorAll('[data-reveal]');
   var io=new IntersectionObserver(function(es){
@@ -911,6 +930,12 @@ def _auto_breadcrumbs(title: str, canonical: str, extra_ld: list) -> list:
     return [schema.breadcrumbs(SCHEMA_CTX, trail)]
 
 
+# THE PAGE CARDS' ADDRESSES, named once so the page that declares a card and the build that
+# draws it cannot spell the path two ways. See `og.page_card` and `site_build.share_cards`.
+RECORD_CARD = "og/record.png"
+SERVICES_CARD = "og/services.png"
+
+
 def page(*, title: str, desc: str, body: str, depth: int, active: str,
          today: str, canonical: str, extra_ld: list | None = None,
          home_page: bool = False, body_class: str = "", og_image: str = "og.png",
@@ -1025,6 +1050,7 @@ def page(*, title: str, desc: str, body: str, depth: int, active: str,
       <ul class="footnav" data-prose="data">{footnav}</ul>
       <ul class="socials" data-prose="data">{socials(depth)}</ul>
       <p class="colophon-line" data-prose="data">{colophon}</p>
+      <button class="skyhold" type="button" hidden>Pause the sky</button>
     </div>
   </div>
   {contact_dialog()}

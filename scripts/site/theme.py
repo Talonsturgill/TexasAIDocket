@@ -956,7 +956,7 @@ def facility_css() -> str:
 .ghead .gmobileintro { display:none; }
 .gcontrols { display:grid; grid-template-columns:minmax(16rem,1.3fr) minmax(12rem,.75fr) auto;
   gap:.55rem; align-items:end; margin:0 0 .65rem; }
-.gcontrols label { display:grid; gap:.3rem; font-family:var(--mono); font-size:var(--s-2);
+.gcontrols label { display:grid; gap:.3rem; font-family:var(--mono); font-size:var(--s-1);
   color:var(--ink-mute); }
 .gcontrols input, .gcontrols select, .gcontrols button { width:100%; min-height:2.75rem;
   padding:.55rem .7rem; border:var(--hair) solid var(--rule); border-radius:.28rem;
@@ -1683,6 +1683,35 @@ def bills_css() -> str:
   background:var(--raised); border:var(--hair) solid var(--rule); border-radius:var(--radius-lg); }
 .bempty[hidden] { display:none; }
 .babout { margin-top:2.6rem; }
+
+/* FILED THIS EARLY. A table drawn as bars (dataviz skill): one series, so no legend and the
+   value printed at each bar's tip; bars at most 18 pixels thick with a 4 pixel rounded data end
+   and a square baseline; past sessions in --accent-deep and this one in --accent, the ordinal
+   pair the palette validator passes on this ground. Text stays in text inks, never the bar's
+   colour. Rows answer the pointer, so hovering one picks it out. */
+.bpace { margin:2rem 0 1.6rem; }
+.bpace h2 { margin-bottom:.4rem; }
+.plede { margin:0 0 1rem; max-width:52ch; color:var(--ink); }
+.ptable { width:100%; border-collapse:collapse; table-layout:fixed; }
+.ptable thead th { padding:.4rem .5rem; }
+.ptable th[scope=row] { width:12.5rem; padding:.55rem .75rem .55rem 0; font:600 var(--s0)/1.3 var(--body);
+  color:var(--ink-bright); text-transform:none; letter-spacing:0; border-bottom:var(--hair) solid var(--rule); }
+.ptable th[scope=row] span { display:block; font:400 var(--s-1)/1.4 var(--mono); color:var(--ink-mute); }
+.ptable td { padding:.55rem .5rem; border-bottom:var(--hair) solid var(--rule); vertical-align:middle; }
+.ptable .ptrack { padding-inline:0; }
+.ptable .pn { width:4.5rem; text-align:right; font:600 var(--s1)/1 var(--mono);
+  font-variant-numeric:tabular-nums; color:var(--ink-bright); }
+.ptable thead .pn { font:600 var(--s-1)/1.3 var(--mono); color:var(--ink-mute); }
+.pbar { display:block; height:18px; min-width:2px; background:var(--accent-deep);
+  border-radius:0 4px 4px 0; }
+.pbar.pnow { background:var(--accent); }
+.ptable tbody tr:hover { background:color-mix(in srgb,var(--accent) 6%,transparent); }
+.pnote { margin:.8rem 0 0; max-width:64ch; }
+@media (max-width:34rem) {
+  .ptable { display:table; }
+  .ptable th[scope=row] { width:8.5rem; }
+  .ptable .pn { width:3.2rem; }
+}
 @media (prefers-reduced-motion:reduce) {
   .bcard { transition:none; }
   .bcard:hover { transform:none; }
@@ -2049,6 +2078,9 @@ def annotated() -> str:
      caliche paper. See theme.py --contrast. */
 
   /* A fifth-based scale. Enough steps to build hierarchy, few enough to stay consistent. */
+  /* THE READING FLOOR (2026-12-07). `--s-2` is 11.2 pixels and was carrying words a reader
+     must read: form labels, table headers and table figures. Those now take `--s-1`, 12.6
+     pixels, and `--s-2` stays for furniture. */
   --s-2:.7rem; --s-1:.79rem; --s0:1rem; --s1:1.27rem; --s2:1.6rem; --s3:2.04rem; --s4:2.59rem;
   /* THE DISPLAY SIZE IS ITS OWN SCALE, and this is most of the difference between a page that
      reads as designed and one that reads as a document with a slightly bigger first line. The
@@ -2473,6 +2505,11 @@ nav.main a[aria-current]::after {{ right:0; }}
   .masthead::before {{ display:none; }}
   .masthead .wrap {{ gap:.6rem; }}
   nav.main {{ margin-left:0; gap:.5rem .9rem; font-size:var(--s-2); }}
+  /* A THUMB NEEDS 44 BY 44 (WCAG 2.5.5, 2026-12-07). The links were about 26 pixels tall, so
+     a thumb aimed at one section landed on its neighbour. Every bar below the desktop layout
+     gets the full height. The row is 17.7 pixels deeper for it, which is why the small sky
+     mark below moved down by the same amount. */
+  nav.main a {{ min-height:44px; display:inline-flex; align-items:center; padding-block:0; }}
 }}
 
 /* ---- ON A PHONE THE NAV IS ONE ROW THAT SCROLLS ------------------------- */
@@ -2507,14 +2544,17 @@ nav.main a[aria-current]::after {{ right:0; }}
   .masthead .wrap {{ position:relative; }}
   nav.main {{ flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain;
     -webkit-overflow-scrolling:touch; scrollbar-width:none; -ms-overflow-style:none;
-    margin-inline:calc(var(--gap) * -1); padding-inline:var(--gap); column-gap:.55rem; }}
+    margin-inline:calc(var(--gap) * -1); padding-inline:var(--gap);
+    /* READABLE ON A PHONE (2026-12-07). The strip scrolls, so the labels can be set at body
+       size rather than squeezed to 11 pixels to fit a row that never had to fit. */
+    font-size:var(--s0); column-gap:1.1rem; }}
 /* THE EDGE CUE ANSWERS THE GAP. Usually the next label is visibly cut by the phone edge. At a
    handful of exact widths that edge lands in the blank column gap instead, and the row looks
    finished even though three sections remain. Script gives the cue actual scroll state, so it
    disappears at the end rather than dimming a fully visible final link. Without script the
    clipped-label affordance remains the progressive fallback. */
   .navcue:not([hidden]) {{ position:absolute; right:calc(var(--gap) * -1); bottom:.9rem; z-index:2;
-    display:grid; place-items:center; width:1.65rem; height:1.65rem; padding:0; cursor:pointer;
+    display:grid; place-items:center; width:44px; height:44px; padding:0; cursor:pointer;
     color:var(--accent); border:var(--hair) solid var(--rule-strong); border-radius:50%;
     background:color-mix(in srgb,var(--surface) 96%,transparent);
     box-shadow:-.65rem 0 .9rem .1rem var(--bg);
@@ -2581,8 +2621,11 @@ nav.main a[aria-current]::after {{ right:0; }}
    link box compared, the collision band is 602 to 658. Before the label changed the mark's
    left edge sat at 480 against a last link ending at 478, which is to say this cleared by two
    pixels and nothing said so. 42rem is 672, which clears 658 by fourteen. */
+/* 6.6rem, NOT 5.5rem, since the phone nav's links went to 44 pixels tall (2026-12-07). The row
+   is 17.7 pixels deeper (44 against 26.3), the hero moved down with it, and the band the mark
+   sits in moved by exactly that much, so the mark keeps the gaps measured above. */
 @media (max-width:42rem) {{
-  .home .sky .lonestar {{ top:5.5rem; right:5vw; width:min(16vw,54px); }}
+  .home .sky .lonestar {{ top:6.6rem; right:5vw; width:min(16vw,54px); }}
 }}
 /* AND THE TELEMETRY PILL STOPS RUNNING UNDER IT. Measured with the mark forced on and its box
    compared against the hero's, the mark never touches the headline at any width down to 360px.
@@ -3341,7 +3384,7 @@ table {{ border-collapse:collapse; width:100%; font-size:var(--s-1);
 th,td {{ text-align:left; padding:.5em .75em; border-bottom:var(--hair) solid var(--rule);
   vertical-align:top; }}
 tr:last-child td {{ border-bottom:0; }}
-th {{ font-weight:600; color:var(--ink-mute); font-size:var(--s-2); letter-spacing:.04em;
+th {{ font-weight:600; color:var(--ink-mute); font-size:var(--s-1); letter-spacing:.04em;
   text-transform:uppercase; border-bottom:var(--hair) solid var(--rule-strong); }}
 td.n,th.n {{ text-align:right; }}
 /* A NUMBER COLUMN IS AS WIDE AS THE NUMBER, and no wider. A two column table at full page
@@ -3569,9 +3612,9 @@ figcaption {{ font-size:var(--s-1); color:var(--ink-mute); margin-top:.5rem;
 .rtable th, .rtable td {{ text-align:left; padding:.45rem .7rem; vertical-align:top;
   border-bottom:var(--hair) solid var(--rule); }}
 .rtable th {{ position:sticky; top:0; background:var(--panel); font-family:var(--mono);
-  font-size:var(--s-2); letter-spacing:.06em; text-transform:uppercase;
+  font-size:var(--s-1); letter-spacing:.06em; text-transform:uppercase;
   color:var(--dust); z-index:1; }}
-.rtable td.num {{ font-family:var(--mono); font-size:var(--s-2); white-space:nowrap;
+.rtable td.num {{ font-family:var(--mono); font-size:var(--s-1); white-space:nowrap;
   color:var(--dust); }}
 .rtable tbody tr:hover {{ background:color-mix(in srgb, var(--dust) 8%, transparent); }}
 .rtable tr[hidden] {{ display:none !important; }}
@@ -3894,7 +3937,7 @@ caption {{ caption-side:bottom; text-align:left; padding-top:.75rem; font-size:v
    old form looked like a queue. */
 .row2 {{ display:grid; gap:1.4rem; grid-template-columns:minmax(0,1fr); }}
 @media (min-width:34rem) {{ .row2 {{ grid-template-columns:1fr 1fr; }} }}
-.field label {{ display:block; font-family:var(--mono); font-size:var(--s-2);
+.field label {{ display:block; font-family:var(--mono); font-size:var(--s-1);
   letter-spacing:.14em; text-transform:uppercase; color:var(--ink-mute); margin:0 0 .45rem; }}
 /* "optional" is an aside, so it is set as one. Lowercase against the uppercase label carries
    the distinction at the SAME colour, because a dimmer grey is how a legible label becomes an
@@ -4123,10 +4166,10 @@ caption {{ caption-side:bottom; text-align:left; padding-top:.75rem; font-size:v
    this section's business. */
 .scanform {{ margin:1.5rem 0 0; }}
 .askbox .chips {{ display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.9rem; }}
-.askbox .chips button {{ font:400 var(--s-1)/1 var(--body); padding:.5em .85em;
+.askbox .chips button, .skyhold {{ font:400 var(--s-1)/1 var(--body); padding:.5em .85em;
   background:transparent; color:var(--ink-mute);
   border:var(--hair) solid var(--rule-strong); border-radius:999px; cursor:pointer; }}
-.askbox .chips button:hover {{ color:var(--ink-bright); border-color:var(--accent); }}
+.askbox .chips button:hover, .skyhold:hover {{ color:var(--ink-bright); border-color:var(--accent); }}
 
 /* ---- the written lane --------------------------------------------------- */
 /* Typing is answered here in the browser and sends nothing. Pressing enter sends the question
@@ -4452,6 +4495,14 @@ footer.site .colophon {{ width:4rem; height:4rem; fill:var(--ink); opacity:.28; 
 .colophon-line span {{ white-space:normal; }}
 .colophon-line span + span::before {{ content:"\\00b7"; color:var(--rule-strong);
   margin-right:.9rem; }}
+
+/* THE SKY CAN BE STOPPED (WCAG 2.2.2, 2026-12-07). Its layers loop for as long as the page is
+   open, and reduced motion stopped them only for a reader who had found that system setting.
+   This control stops them for anyone, and the choice is kept for the next page. It ships
+   `hidden` and the script that runs it unhides it, so it is never a button that does nothing.
+   Focus takes the site's own ring. The main sheet sits at the edge of its byte budget, so the
+   button wears the ask chips' pill (see `.askbox .chips button`) and adds only its height. */
+.skyhold {{ min-height:44px; margin-top:.6rem; }}
 
 @media print {{
   .masthead,nav.main,.txmap,.askbox {{ display:none; }}

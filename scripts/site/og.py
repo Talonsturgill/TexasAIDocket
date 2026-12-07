@@ -13,19 +13,18 @@ WHAT IT DRAWS, AND WHAT IT DELIBERATELY DOES NOT
 The flag's hoist on the record's own ground: the dusk field this site is set on, a band of flag
 blue, and the Lone Star. Geometry only.
 
-**THE HEADLINE IS ON THE CARD**, set in the record's own display face, and it got there without
-a dependency. The first version of this file shipped a card with no text and said plainly that
-one with the decision's headline would be better but needed either a font rasteriser or the
-dependency `grain.py` had already refused. `truetype.py` is that rasteriser: the fonts are
-committed, they are OFL licensed, and a glyph is quadratic contours the scanline filler here
-already knew how to fill.
+**THE HEADLINE IS ON THE CARD**, set in the record's own display face. It was first drawn by
+`truetype.py`, a dependency-free glyph reader, and that reader could not do two things the face
+needs: fill overlapping contours by the nonzero rule, and apply the variable axes. Every card
+therefore shipped with holes at the letter joints, set at weight 900 with Wonky on. Since
+2026-12-07 the text is drawn by FreeType through the site's pinned Pillow, the same route the
+cover already took, at the brand's display instance. See `HEAD_AXES`.
 
-Every decision and article keeps its own headline card. The publication itself has
-a separately composed cover: a sculpted Texas county map on stacked record sheets,
-with a masthead large enough to read on a phone. `og_cover.py` renders the real
-county geometry without a browser, network access or a new imaging dependency.
-The cover uses the site's pinned Pillow for true variable-font weights; the
-existing story-card rasteriser remains dependency-free.
+Every decision and article keeps its own headline card. The bill tracker, each bill, the record
+and services have page cards (`page_card`), so a shared bill no longer looks like the front page.
+The publication itself has a separately composed cover: a sculpted Texas county map on stacked
+record sheets, with a masthead large enough to read on a phone. `og_cover.py` renders the real
+county geometry without a browser or network access.
 
 THE BACKGROUND IS COMPUTED ONCE. A card is 756,000 pixels and 58 of them in a Python loop would
 add minutes to a build that already takes forty seconds, twice over because `site_fresh_check`
@@ -55,7 +54,6 @@ import grain                                                           # noqa: E
 import mark                                                            # noqa: E402
 import og_cover                                                        # noqa: E402
 import theme                                                           # noqa: E402
-import truetype                                                        # noqa: E402
 
 W, H = 1200, 630
 
@@ -125,108 +123,148 @@ def _background() -> bytearray:
     return bytearray(_BG)
 
 
-_GLYPH: dict = {}
+# THE HEADLINE FACE, AT THE INSTANCE THE BRAND NAMES. Until 2026-12-07 every story card was
+# drawn by `truetype.py`'s own scanline filler, and it had two faults that showed on all ~480
+# cards at once. It filled glyphs EVEN-ODD, and Fraunces is a variable font whose letters are
+# built from OVERLAPPING contours, so every joint (the bar of an H, the crossing of an x, the
+# bowl of a d or b) cancelled itself into a hole. And it read only the `glyf` table, which holds
+# the DEFAULT instance, so every headline was set at weight 900 with the Wonky axis on: the
+# loudest cut of the face, which the art direction never asks for.
+#
+# FreeType through the site's pinned Pillow fixes both: it fills with the nonzero winding rule
+# TrueType specifies and it applies `gvar` at the axes asked for. The axes are the art
+# direction's for a display hook (weight 620, Softness 0, Wonky 0) with the optical size set to
+# the size drawn, capped at the face's 144, which is what `deck_reel.head_font` does. At opsz
+# 144 a 58 pixel headline would get the poster cut, whose hairlines vanish at that size. The
+# cover (`og_cover.py`) already renders through Pillow.
+# THE LAYOUT ENGINE IS PINNED TO BASIC for the cover's reason: optional RAQM changes glyph
+# placement on otherwise identical installs, and every byte in docs/ must rebuild exactly.
+HEAD_AXES = {b"Weight": 620, b"Softness": 0, b"Wonky": 0}
+OPSZ_MAX = 144
+SANS_AXES = {b"Weight": 500}
+FONT_DIR = Path(__file__).resolve().parents[2] / "assets" / "fonts"
 
 
-def _glyph_cov(face, ch: str, size: float):
-    """One character's antialiased coverage, rasterised once and kept.
-
-    THE WIN THIS EXISTS FOR. 58 headlines are about 3,000 glyph instances drawn from roughly
-    sixty distinct characters, and the first version rasterised every instance. That put seven
-    minutes on CI, where the build already runs twice under `site_fresh_check`. A letter is the
-    same shape everywhere it appears, so it is filled once and stamped after that.
-
-    Returned as (width, height, x offset, y offset, coverage counts) with the offsets relative
-    to the pen position on the baseline.
-    """
-    key = (id(face), ch, size)
-    hit = _GLYPH.get(key)
-    if hit is not None:
-        return hit
-    gid = face.cmap.get(ord(ch))
-    polys = truetype.flatten(face.contours(gid)) if gid is not None else []
-    scale = size / face.units
-    polys = [[(x * scale, -y * scale) for x, y in poly] for poly in polys]
-    if not polys:
-        out = (0, 0, 0, 0, [])
-        _GLYPH[key] = out
-        return out
-    xs = [x for p in polys for x, _ in p]
-    ys = [y for p in polys for _, y in p]
-    ox, oy = int(min(xs)) - 1, int(min(ys)) - 1
-    bw, bh = int(max(xs)) - ox + 2, int(max(ys)) - oy + 2
-    ss = favicon.SS
-    counts = [0] * (bw * bh)
-    edges = [[(x - ox, y - oy) for x, y in poly] for poly in polys]
-    for sy in range(bh * ss):
-        y = (sy + 0.5) / ss
-        hits = []
-        for poly in edges:
-            n = len(poly)
-            for i in range(n):
-                ax, ay = poly[i]
-                bx, by = poly[(i + 1) % n]
-                if (ay <= y < by) or (by <= y < ay):
-                    hits.append(ax + (y - ay) / (by - ay) * (bx - ax))
-        if not hits:
-            continue
-        hits.sort()
-        row = (sy // ss) * bw
-        for k in range(0, len(hits) - 1, 2):
-            xa, xb = hits[k], hits[k + 1]
-            sa, sb = max(0, int(xa * ss)), min(bw * ss, int(xb * ss) + 1)
-            for sx in range(sa, sb):
-                if xa <= (sx + 0.5) / ss < xb:
-                    counts[row + sx // ss] += 1
-    out = (bw, bh, ox, oy, counts)
-    _GLYPH[key] = out
-    return out
+@lru_cache(maxsize=None)
+def _font(filename: str, size: int, axes: tuple = ()):
+    from PIL import ImageFont
+    face = ImageFont.truetype(str(FONT_DIR / filename), size,
+                              layout_engine=ImageFont.Layout.BASIC)
+    if axes:
+        want = dict(axes)
+        face.set_variation_by_axes([want.get(a["name"], a["default"])
+                                    for a in face.get_variation_axes()])
+    return face
 
 
-def _draw_text(buf: bytearray, face, text: str, size: float, left: float, baseline: float,
-               colour) -> None:
-    """Stamp a line of cached glyphs onto the card.
+def head_font(size: int):
+    """Fraunces at the brand's display instance, never the font's default one."""
+    axes = {**HEAD_AXES, b"Optical Size": min(OPSZ_MAX, size)}
+    return _font("Fraunces-Var.ttf", size, tuple(sorted(axes.items())))
 
-    THE PEN LANDS ON A WHOLE PIXEL. A cached glyph carries no sub-pixel phase, so the advance is
-    rounded when it is stamped. At display size that is a spacing difference nobody can see, and
-    it is deterministic, which `site_fresh_check` requires of every byte in `docs/`.
-    """
-    full = favicon.SS * favicon.SS
-    pen = left
-    scale = size / face.units
-    for ch in text:
-        gid = face.cmap.get(ord(ch))
-        bw, bh, ox, oy, counts = _glyph_cov(face, ch, size)
-        if bw:
-            gx, gy = int(pen) + ox, int(baseline) + oy
-            for yy in range(bh):
-                py = gy + yy
-                if not 0 <= py < H:
-                    continue
-                row = yy * bw
-                base = py * W
-                for xx in range(bw):
-                    c = counts[row + xx]
-                    if not c:
-                        continue
-                    px = gx + xx
-                    if not 0 <= px < W:
-                        continue
-                    i = (base + px) * 3
-                    for k in range(3):
-                        buf[i + k] += (colour[k] - buf[i + k]) * min(c, full) // full
-        pen += (face.advance(gid) if gid is not None
-                else face.advance(face.cmap.get(32, 0))) * scale
+
+def sans_font(size: int):
+    return _font("Manrope-Var.ttf", size, tuple(sorted(SANS_AXES.items())))
+
+
+def mono_font(size: int):
+    return _font("JetBrainsMono-Medium.ttf", size)
+
+
+def wrap(face, text: str, max_w: float, max_lines: int = 4) -> list:
+    """Break a line of copy to a width, on spaces, with an ellipsis if it will not fit.
+
+    Measured with the face that draws it, so what is measured is what appears. The old wrap
+    measured the default (weight 900) advances, which are wider than the instance drawn."""
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        trial = f"{cur} {w}".strip()
+        if face.getlength(trial) <= max_w or not cur:
+            cur = trial
+        else:
+            lines.append(cur)
+            cur = w
+            if len(lines) == max_lines:
+                break
+    if cur and len(lines) < max_lines:
+        lines.append(cur)
+    if len(lines) == max_lines and len(" ".join(lines).split()) < len(words):
+        while lines[-1] and face.getlength(lines[-1] + "...") > max_w:
+            lines[-1] = lines[-1].rsplit(" ", 1)[0] if " " in lines[-1] else lines[-1][:-1]
+        lines[-1] += "..."
+    return lines
+
+
+def _image(buf):
+    from PIL import Image
+    return Image.frombytes("RGB", (W, H), bytes(buf))
 
 
 def card(headline: str) -> bytes:
     """One card, with a headline set in the record's display face."""
-    buf = _background()
-    face = truetype.load("Fraunces-Var.ttf")
-    lines = truetype.wrap(face, headline, TITLE_SIZE, TEXT_W, max_lines=4)
-    for i, line in enumerate(lines):
-        _draw_text(buf, face, line, TITLE_SIZE, TEXT_LEFT, TEXT_TOP + i * LINE, WHITE)
-    return _encode(bytes(buf))
+    from PIL import ImageDraw
+    img = _image(_background())
+    draw = ImageDraw.Draw(img)
+    face = head_font(TITLE_SIZE)
+    for i, line in enumerate(wrap(face, headline, TEXT_W, max_lines=4)):
+        draw.text((TEXT_LEFT, TEXT_TOP + i * LINE), line, font=face, fill=WHITE, anchor="ls")
+    return _encode(img.tobytes())
+
+
+# THE PAGE CARDS. The bill tracker, each bill, the record and services all shared `og.png`,
+# a flag block with two thirds of the field empty, so a shared bill looked like a shared front
+# page (07-design S14). Same ground, same hoist and star, and the page's own words on it: a
+# small mono kicker, a large title, a plain line under it and, where the page has one, a chip
+# for state (a bill's stage). Every figure on a card is passed in by the build, which computed
+# it from the ledgers; nothing here types a number.
+KICK_SIZE, SUB_SIZE, SUB_LINE, CHIP_SIZE = 21, 31, 42, 20
+KICK_Y = 118
+CHIP_BOTTOM = H - 64
+
+
+def _colour(name: str):
+    return og_cover.colours()[name]
+
+
+def page_card(title: str, kicker: str = "", sub: str = "", chip: str = "") -> bytes:
+    """A share card for a page that is not one story: kicker, title, a plain line, a chip."""
+    from PIL import ImageDraw
+    img = _image(_background())
+    draw = ImageDraw.Draw(img)
+    y = KICK_Y
+    if kicker:
+        draw.text((TEXT_LEFT, y), kicker.upper(), font=mono_font(KICK_SIZE),
+                  fill=_colour("dust"), anchor="ls")
+    # The title takes the largest size at which it fits in two lines. A bill number is short
+    # and set big, a page name is longer and steps down.
+    for size in (112, 96, 84, 72, 64, 58):
+        face = head_font(size)
+        lines = wrap(face, title, TEXT_W, max_lines=2)
+        if not lines[-1].endswith("...") and all(face.getlength(l) <= TEXT_W for l in lines):
+            break
+    lead = int(size * 1.08)
+    y += int(size * 1.12)
+    for line in lines:
+        draw.text((TEXT_LEFT, y), line, font=face, fill=WHITE, anchor="ls")
+        y += lead
+    y += SUB_LINE - lead + 18
+    floor = CHIP_BOTTOM - (CHIP_SIZE + 44 if chip else 0)
+    if sub:
+        sface = sans_font(SUB_SIZE)
+        room = max(1, (floor - y) // SUB_LINE + 1)
+        for line in wrap(sface, sub, TEXT_W, max_lines=min(4, room)):
+            draw.text((TEXT_LEFT, y), line, font=sface, fill=_colour("caliche"), anchor="ls")
+            y += SUB_LINE
+    if chip:
+        cface = mono_font(CHIP_SIZE)
+        text = chip.upper()
+        tw = cface.getlength(text)
+        x0, y1 = TEXT_LEFT, CHIP_BOTTOM
+        y0 = y1 - CHIP_SIZE - 24
+        draw.rounded_rectangle((x0, y0, x0 + tw + 36, y1), radius=(y1 - y0) // 2,
+                               outline=_colour("dusk_gold"), width=2)
+        draw.text((x0 + 18, y1 - 15), text, font=cface, fill=_colour("dusk_gold"), anchor="ls")
+    return _encode(img.tobytes())
 
 
 def _encode(rgb: bytes) -> bytes:
@@ -275,13 +313,15 @@ def cover_path() -> str:
     return f"og/site-{hashlib.sha256(png()).hexdigest()[:16]}.png"
 
 
-def files(items: list | None = None, runs: list | None = None) -> dict:
-    """The site card, plus one per decision and one per article.
+def files(items: list | None = None, runs: list | None = None,
+          pages: dict | None = None) -> dict:
+    """The site card, plus one per decision, one per article and one per page card.
 
     THE ARTICLES USED TO SHARE THE SITE CARD. Every decision got its own headline on a card
     and the three pages carrying actual writing got the generic one, so a link to an article
     posted anywhere looked like a link to the front page. Same drawing, same rasteriser, the
-    article's own headline on it.
+    article's own headline on it. `pages` maps a card's path to `page_card` arguments, for the
+    pages whose share was the generic card until 2026-12-07.
     """
     names = ["og.png"]
     headlines = ["The Texas AI Docket"]
@@ -294,6 +334,8 @@ def files(items: list | None = None, runs: list | None = None) -> dict:
     cards = _cards(headlines)
     out = {names[0]: cards[0], cover_path(): png()}
     out.update(zip(names[1:], cards[1:]))
+    for name, spec in (pages or {}).items():
+        out[name] = page_card(**spec)
     return out
 
 
@@ -387,9 +429,12 @@ def self_test() -> int:
     import zlib as _z
     ok("a headline card differs from the empty one", lit != _encode(bytes(blank)))
 
-    buf = _background()
-    face = truetype.load("Fraunces-Var.ttf")
-    _draw_text(buf, face, "Texas", TITLE_SIZE, TEXT_LEFT, TEXT_TOP, WHITE)
+    from PIL import ImageDraw
+    img = _image(_background())
+    ImageDraw.Draw(img).text((TEXT_LEFT, TEXT_TOP), "Texas", font=head_font(TITLE_SIZE),
+                             fill=WHITE, anchor="ls")
+    buf = img.tobytes()
+    face = head_font(TITLE_SIZE)
 
     def px(b, x, y):
         i = (y * W + x) * 3
@@ -405,10 +450,82 @@ def self_test() -> int:
     ok("...and the ink is antialiased rather than a hard stencil",
        len({px(buf, x, TEXT_TOP - 30) for x in range(TEXT_LEFT, TEXT_LEFT + 300)}) > 8)
 
+    # THE TWO FAULTS THIS FILE SHIPPED ON ~480 CARDS, each asserted on rendered pixels.
+    # 1. Overlapping contours. An even-odd fill cancels where Fraunces' stems and bars overlap,
+    #    which punched a hole at the joint of every H. The joint is ink or this fails.
+    from PIL import Image as _I
+    probe = _I.new("L", (260, 260), 0)
+    ImageDraw.Draw(probe).text((20, 220), "H", font=head_font(200), fill=255, anchor="ls")
+    box = probe.getbbox()
+    cols = [x for x in range(box[0], box[2])
+            if all(probe.getpixel((x, y)) > 200 for y in range(box[1] + 8, box[3] - 8))]
+    stems = (min(cols), max(cols)) if cols else (0, 0)
+    bar = [y for y in range(box[1], box[3])
+           if all(probe.getpixel((x, y)) > 200 for x in range(stems[0], stems[1] + 1))]
+    left = [x for x in cols if x < (box[0] + box[2]) / 2]
+    right = [x for x in cols if x > (box[0] + box[2]) / 2]
+    ok("the H's stems are solid through the joint and its crossbar spans both",
+       len(left) >= 8 and len(right) >= 8 and len(bar) >= 1,
+       f"{len(left)}/{len(right)} solid stem columns, {len(bar)} solid bar rows")
+    # 2. The default instance. Weight 900 stems are measurably thicker than weight 620.
+    def stem(font):
+        im = _I.new("L", (200, 240), 0)
+        ImageDraw.Draw(im).text((20, 210), "l", font=font, fill=255, anchor="ls")
+        return sum(1 for x in range(200) if im.getpixel((x, 120)) > 128)
+    default = _font("Fraunces-Var.ttf", 200)
+    ok("headlines are set at the display instance, not the face's default weight 900",
+       0 < stem(head_font(200)) < stem(default) * 0.85,
+       f"{stem(head_font(200))} vs default {stem(default)}")
+    ok("...with the Wonky and Softness axes off", HEAD_AXES[b"Wonky"] == 0
+       and HEAD_AXES[b"Softness"] == 0 and 600 <= HEAD_AXES[b"Weight"] <= 700)
+
     ok("a long headline wraps instead of running off the card",
-       len(truetype.wrap(face, "The Public Utility Commission of Texas has proposed a new "
-                               "rule governing demand management for large loads",
-                         TITLE_SIZE, TEXT_W, 4)) > 1)
+       len(wrap(face, "The Public Utility Commission of Texas has proposed a new "
+                      "rule governing demand management for large loads", TEXT_W, 4)) > 1)
+    ok("...and every wrapped line fits the text column",
+       all(face.getlength(l) <= TEXT_W for l in
+           wrap(face, "The Public Utility Commission of Texas has proposed a new rule "
+                      "governing demand management for large loads in the ERCOT region "
+                      "and the transmission planning that follows it", TEXT_W, 4)))
+
+    # THE PAGE CARDS. A bill card carries its number, its plain line and its stage, and is not
+    # the generic card. Ink is checked where each part sits.
+    pc = page_card("HB 1139", kicker="Texas AI bills, 90th Legislature",
+                   sub="Repeal the sales tax exemption for data centers and large data "
+                       "center projects.", chip="Filed")
+    ok("a page card is a full size png", pc.startswith(b"\x89PNG")
+       and struct.unpack(">II", pc[16:24]) == (W, H))
+    ok("...and is not the generic card", pc != png() and pc != card("The Texas AI Docket"))
+    ok("...and two builds agree byte for byte", pc == page_card(
+        "HB 1139", kicker="Texas AI bills, 90th Legislature",
+        sub="Repeal the sales tax exemption for data centers and large data "
+            "center projects.", chip="Filed"))
+    ok("a different stage makes a different card",
+       pc != page_card("HB 1139", kicker="Texas AI bills, 90th Legislature",
+                       sub="Repeal the sales tax exemption for data centers and large data "
+                           "center projects.", chip="In committee"))
+    raw = zlib.decompress(pc[pc.index(b"IDAT") + 4:pc.index(b"IEND") - 8])
+    rows = [raw[y * (W * 3 + 1) + 1:(y + 1) * (W * 3 + 1)] for y in range(H)]
+    ink = lambda y0, y1: sum(1 for y in range(y0, y1)
+                             for x in range(TEXT_LEFT, W - 40, 3) if rows[y][x * 3] > 150)
+    ok("...with the kicker, the title, the plain line and the chip all inked",
+       ink(95, 122) > 40 and ink(140, 240) > 400 and ink(260, 420) > 200
+       and ink(CHIP_BOTTOM - 44, CHIP_BOTTOM) > 20,
+       f"{ink(95, 122)} {ink(140, 240)} {ink(260, 420)} {ink(CHIP_BOTTOM - 44, CHIP_BOTTOM)}")
+    long_pc = page_card("Texas AI decisions, every vote, permit and law on the record",
+                        kicker="The record", sub=" ".join(["Every decision"] * 40), chip="X")
+    lraw = zlib.decompress(long_pc[long_pc.index(b"IDAT") + 4:long_pc.index(b"IEND") - 8])
+    ok("...and long copy never reaches the card's right margin or bottom edge",
+       all(lraw[y * (W * 3 + 1) + 1 + x * 3] == blank[(y * W + x) * 3]
+           for y in range(0, H, 3) for x in range(W - 60, W))
+       and all(lraw[y * (W * 3 + 1) + 1 + x * 3] == blank[(y * W + x) * 3]
+               for y in range(H - 40, H) for x in range(TEXT_LEFT, W, 5)))
+    ok("every card colour clears normal-text contrast on the card's ground",
+       all(theme.contrast(theme._hex(_colour(n)), theme._hex(GROUND)) >= 4.5
+           for n in ("dust", "caliche", "dusk_gold")))
+    files_out = files(pages={"og/x.png": {"title": "Texas AI bills", "chip": "62 filed"}})
+    ok("page cards are exported under the path the page declares",
+       files_out["og/x.png"] == page_card(title="Texas AI bills", chip="62 filed"))
 
     ok("every card is the same size whatever the headline",
        len(_encode(bytes(_background()))) > 0

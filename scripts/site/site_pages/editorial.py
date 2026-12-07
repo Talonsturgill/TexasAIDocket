@@ -1345,6 +1345,7 @@ def home(items: list, today: str, runs: list | None = None) -> str:
   {svg}
   <p class="mapread" id="mapread" role="status" aria-live="polite" data-prose="data"></p>
   <button type="button" class="mapreset" id="mapreset" hidden>Show all of Texas</button>
+  {texas_map.list_link()}
 </section>
 
 <section class="deadline-section" data-reveal>

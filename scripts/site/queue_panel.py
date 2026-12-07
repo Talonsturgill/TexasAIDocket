@@ -449,7 +449,7 @@ QUEUE_CSS = """
   text-shadow:0 0 28px color-mix(in srgb,var(--accent) 45%,transparent)}
 .queuegap .qlede strong:first-child{color:var(--ink-bright);text-shadow:none}
 .queuegap .qb.qa .qbf,.queuegap .qkey.qa{background:var(--accent)}
-.queuegap .qb.qd .qbf,.queuegap .qkey.qd{background:color-mix(in srgb,var(--accent) 38%,var(--surface))}
+.queuegap .qb.qd .qbf,.queuegap .qkey.qd{background:var(--accent-deep)}
 .queuegap .qgrp:hover,.queuegap .qgrp:focus-visible{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .queuegap .qgrp:focus-visible{box-shadow:0 0 0 2px var(--accent)}
 .queuegap .qgrp:hover .qbv,.queuegap .qgrp:focus-visible .qbv{color:var(--ink-bright)}
@@ -647,6 +647,21 @@ def self_test() -> int:
 
     html = panel(data)
     check("the panel renders", bool(html.strip()))
+
+    # THE SERIES THAT CARRIES THE STORY HAS TO BE SEEN (2026-12-07). "Actually drawing" was a
+    # 38 percent mix of the accent into the surface, about #5E4039, which measured 2.08 to 1
+    # against the panel and read as grey: the faintest mark on the page carried its point.
+    # Non-text that carries meaning needs 3 to 1 (WCAG 1.4.11). The brand ember clears it.
+    import theme
+    pal = theme.palette()["dark"]
+    rule = re.search(r"\.qkey\.qd\{background:([^}]+)\}", QUEUE_CSS)
+    token = rule.group(1).strip() if rule else ""
+    m = re.fullmatch(r"var\(--([a-z-]+)\)", token)
+    check("the drawing bars are a plain brand token, not a mix that can drift",
+          bool(m and m.group(1) in pal), token)
+    if m and m.group(1) in pal:
+        ratio = theme.contrast(pal[m.group(1)], pal["surface"])
+        check("...that clears 3 to 1 against the panel's surface", ratio >= 3.0, f"{ratio:.2f}")
     check("the gap bar is present", 'class="qgap"' in html)
     check("the funnel is present", 'class="qstages"' in html)
 

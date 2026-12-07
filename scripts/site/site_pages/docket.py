@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 
 from site_context import (
-    LICENCE, SCHEMA_CTX, SITE_NAME, SITE_URL, _dt, _place_facts, _place_slug,
+    LICENCE, RECORD_CARD, SCHEMA_CTX, SITE_NAME, SITE_URL, _dt, _place_facts, _place_slug,
     all_places, calendar, claims_html, clock, dcal, dk, e, fit_title, item_meta,
     numeral_lint, ordinal, page, rel, schema, short_date, texas_map, topic_label,
 )
@@ -82,6 +82,7 @@ def docket_index(items: list, today: str) -> tuple:
                   counts=proj["by_county"])}
 <p class="mapread" id="mapread" role="status" aria-live="polite" data-prose="data"></p>
   <button type="button" class="mapreset" id="mapreset" hidden>Show all of Texas</button>
+{texas_map.list_link("../")}
 <p class="meta" data-prose="data">Click a lit county to see what it holds.
   <span class="num">{len(lit)}</span> of <span class="num">{tx["counties"]}</span> counties
   are named, and <span class="num">{n_state}</span> decisions apply statewide.</p>
@@ -106,6 +107,8 @@ def docket_index(items: list, today: str) -> tuple:
                 extra_css="record.css",
                 desc="Every AI decision on the Texas record, ordered by how soon you can act.",
                 body=body, today=today, canonical="record/",
+                og_image=RECORD_CARD,
+                og_alt=e(f"The record. {len(items)} Texas AI decisions, each with its source."),
                 # The page that IS the dataset carries its node, which is where a crawler
                 # following `isPartOf` from any decision expects to arrive.
                 extra_ld=[{"@context": "https://schema.org",
