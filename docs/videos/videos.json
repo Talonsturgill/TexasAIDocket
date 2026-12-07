@@ -2,6 +2,24 @@
   "media_base": "https://raw.githubusercontent.com/Talonsturgill/TexasAIDispatch/main",
   "videos": [
     {
+      "id": "2026-12-07-twenty-five-times-what",
+      "date": "2026-12-07",
+      "title": "Twenty-five times what",
+      "caption": "At an Expeditors warehouse in Dallas, a 14.1 foot robot reads racks up to 38 feet and flags empty bins, damaged pallets and bad labels for the crew. The 25x gain in its maker's release comes with no baseline method or sample size.",
+      "video": "/runs/2026-12-07/dispatch.mp4",
+      "poster": "/runs/2026-12-07/poster.png",
+      "video_mobile": "/runs/2026-12-07/dispatch-720.mp4",
+      "poster_thumb": "/runs/2026-12-07/poster-540.jpg",
+      "county": "Dallas",
+      "beat": "plant-floor",
+      "entities": [
+        "Expeditors",
+        "Dane Technologies",
+        "NVIDIA",
+        "Dallas"
+      ]
+    },
+    {
       "id": "2026-12-06-nobody-in-the-cab",
       "date": "2026-12-06",
       "title": "Nobody in the cab",
