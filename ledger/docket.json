@@ -1,7 +1,7 @@
 {
  "_spec": {
   "version": 2,
-  "generated": "2026-12-06",
+  "generated": "2026-12-07",
   "gates": [
    "banned words",
    "claims",
@@ -72147,6 +72147,147 @@
     {
      "date": "2026-12-06",
      "note": "Admitted on NVIDIA's own announcement of December 1st."
+    }
+   ]
+  },
+  {
+   "id": "tx-2026-0414",
+   "title": "Galveston police test an AI evidence search platform on cold case homicides",
+   "summary": "Veritone announced on November 19th, 2026 that the Galveston Police Department selected its Veritone Investigate platform for active investigations and long running cold cases. The platform holds audio, video, images and documents in one place, and its AI tools transcribe recordings, recognize text and detect objects. Houston television station KRIV reported on November 23rd that the department has roughly 100 unsolved homicides and had uploaded four of them so far. Investigators still verify every lead the platform flags. The department's cold case liaison said the software does not solve cases. No city approval record for the purchase has been read.",
+   "topic": "surveillance-and-policing",
+   "decider": {
+    "name": "Galveston Police Department",
+    "type": "city"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Galveston"
+    ],
+    "on_ercot": false
+   },
+   "status": "decided",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-11-19",
+     "kind": "filed",
+     "note": "Date of Veritone's announcement that the department selected the platform"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "The department's choice of an evidence platform carries no comment window. Questions about its use in cases go to the Galveston Police Department, and a contract item would appear on a Galveston City Council agenda.",
+    "url": "https://investors.veritone.com/news-events/press-releases/detail/446/galveston-police-department-taps-veritone-to-supercharge-investigations",
+    "closes": null
+   },
+   "claims": [
+    {
+     "id": "tx-2026-0414-c1",
+     "text": "Veritone announced on November 19th, 2026 that the Galveston Police Department had selected its Veritone Investigate platform.",
+     "verbatim_quote": "the Galveston Police Department (GPD) has selected Veritone Investigate",
+     "source_url": "https://investors.veritone.com/news-events/press-releases/detail/446/galveston-police-department-taps-veritone-to-supercharge-investigations",
+     "source_title": "Veritone press release, Galveston Police Department Taps Veritone to Supercharge Investigations",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-07"
+    },
+    {
+     "id": "tx-2026-0414-c2",
+     "text": "The Veritone release says the department will use the platform on active investigations and on long running cold cases.",
+     "verbatim_quote": "to support investigations spanning active cases and long-running cold cases.",
+     "source_url": "https://investors.veritone.com/news-events/press-releases/detail/446/galveston-police-department-taps-veritone-to-supercharge-investigations",
+     "source_title": "Veritone press release, Galveston Police Department Taps Veritone to Supercharge Investigations",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-07"
+    },
+    {
+     "id": "tx-2026-0414-c3",
+     "text": "Veritone describes Investigate as one central place to manage and analyze digital evidence, covering audio, video, images and text documents.",
+     "verbatim_quote": "including audio, video, images and text documents.",
+     "source_url": "https://investors.veritone.com/news-events/press-releases/detail/446/galveston-police-department-taps-veritone-to-supercharge-investigations",
+     "source_title": "Veritone press release, Galveston Police Department Taps Veritone to Supercharge Investigations",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-07"
+    },
+    {
+     "id": "tx-2026-0414-c4",
+     "text": "According to Veritone, the platform's AI tools transcribe and translate recordings, recognize text and detect objects.",
+     "verbatim_quote": "AI tools can transcribe and translate recordings, recognize text and detect objects,",
+     "source_url": "https://investors.veritone.com/news-events/press-releases/detail/446/galveston-police-department-taps-veritone-to-supercharge-investigations",
+     "source_title": "Veritone press release, Galveston Police Department Taps Veritone to Supercharge Investigations",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-07"
+    },
+    {
+     "id": "tx-2026-0414-c5",
+     "text": "Galveston Police Chief Doug Balli is quoted in the vendor's release saying one case entered in Veritone saves the average investigator hundreds of manhours. It is a claim the vendor published, not a measured result.",
+     "verbatim_quote": "Just one case entered in Veritone saves the average investigator hundreds of manhours",
+     "source_url": "https://investors.veritone.com/news-events/press-releases/detail/446/galveston-police-department-taps-veritone-to-supercharge-investigations",
+     "source_title": "Veritone press release, Galveston Police Department Taps Veritone to Supercharge Investigations",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-07"
+    },
+    {
+     "id": "tx-2026-0414-c6",
+     "text": "KRIV in Houston reported on November 23rd, 2026 that Galveston police are testing Veritone Investigate on cold cases.",
+     "verbatim_quote": "Galveston police are testing a platform called Veritone Investigate",
+     "source_url": "https://www.fox26houston.com/news/galveston-police-turn-ai-help-crack-decades-old-cold-cases",
+     "source_title": "Fox 26 Houston, Galveston police turn to AI to help crack decades-old cold cases",
+     "source_type": "journalism",
+     "fetched": "2026-12-07"
+    },
+    {
+     "id": "tx-2026-0414-c7",
+     "text": "KRIV in Houston reported that the Galveston Police Department has roughly 100 unsolved homicides.",
+     "verbatim_quote": "Galveston PD has roughly 100 unsolved homicides",
+     "source_url": "https://www.fox26houston.com/news/galveston-police-turn-ai-help-crack-decades-old-cold-cases",
+     "source_title": "Fox 26 Houston, Galveston police turn to AI to help crack decades-old cold cases",
+     "source_type": "journalism",
+     "fetched": "2026-12-07"
+    },
+    {
+     "id": "tx-2026-0414-c8",
+     "text": "Police had uploaded four cold case homicides to the platform so far, according to KRIV in Houston.",
+     "verbatim_quote": "having uploaded four cold-case homicides so far",
+     "source_url": "https://www.fox26houston.com/news/galveston-police-turn-ai-help-crack-decades-old-cold-cases",
+     "source_title": "Fox 26 Houston, Galveston police turn to AI to help crack decades-old cold cases",
+     "source_type": "journalism",
+     "fetched": "2026-12-07"
+    },
+    {
+     "id": "tx-2026-0414-c9",
+     "text": "Investigators still have to double check and independently verify every lead the platform flags, KRIV in Houston reported.",
+     "verbatim_quote": "Investigators must still double-check and independently verify every lead that the platform flags.",
+     "source_url": "https://www.fox26houston.com/news/galveston-police-turn-ai-help-crack-decades-old-cold-cases",
+     "source_title": "Fox 26 Houston, Galveston police turn to AI to help crack decades-old cold cases",
+     "source_type": "journalism",
+     "fetched": "2026-12-07"
+    },
+    {
+     "id": "tx-2026-0414-c10",
+     "text": "Police told KRIV in Houston the AI does not make arrests and does not replace detectives.",
+     "verbatim_quote": "the AI is not making arrests or replacing detectives",
+     "source_url": "https://www.fox26houston.com/news/galveston-police-turn-ai-help-crack-decades-old-cold-cases",
+     "source_title": "Fox 26 Houston, Galveston police turn to AI to help crack decades-old cold cases",
+     "source_type": "journalism",
+     "fetched": "2026-12-07"
+    },
+    {
+     "id": "tx-2026-0414-c11",
+     "text": "The department's cold case liaison told KRIV in Houston the software does not solve cases. Physical evidence, corroboration and police work do.",
+     "verbatim_quote": "But this doesn’t solve cases — physical evidence, corroboration, and good old-fashioned police work is what solves cases.",
+     "source_url": "https://www.fox26houston.com/news/galveston-police-turn-ai-help-crack-decades-old-cold-cases",
+     "source_title": "Fox 26 Houston, Galveston police turn to AI to help crack decades-old cold cases",
+     "source_type": "journalism",
+     "fetched": "2026-12-07"
+    }
+   ],
+   "notes_for_editor": "",
+   "last_verified": "2026-12-07",
+   "history": [
+    {
+     "date": "2026-12-07",
+     "note": "Admitted on the vendor's own announcement and a Houston television report report of the trial. The purchase's city approval has not been read."
     }
    ]
   }
