@@ -76,6 +76,12 @@ OTHER_USES = {
     "2026-12-06": ["sincerely",           # the Abilene rent Reel, about 00:03 UTC
                    "lightless_dawn",      # the TCEQ outage Reel, about 02:04 UTC
                    "immersed"],           # the Gemini school lawsuit Reel, about 02:06 UTC
+    "2026-12-07": ["backed_vibes_clean",  # the Hughey AI transcripts Reel, about 21:20 UTC
+                   "as_i_figure",         # the SB 481 upcoding Reel
+                   "calmant",             # the Austin park cameras Reel
+                   "cattails",            # the Conroe Flock ballot Reel
+                   "cipher2",             # the Saronic Brownsville Reel
+                   "at_launch"],          # the Ector facial recognition Reel
 }
 
 
