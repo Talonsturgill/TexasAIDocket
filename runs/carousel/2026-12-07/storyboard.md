@@ -68,3 +68,393 @@ VALUE CUT: frame 7. The deck turns from day and studio light into a night office
 
 Showstopper frame: 01. Hardest frame: 03.
 Tonal arc: the apricot studio (1), late afternoon on the island (2), the window lit records room (3), the warm kraft tray (4), the bright sweep (5), the raking desk light (6), the night lamp (7), the warm kraft macro (8), the long apricot sweep (9).
+
+## SLIDE DOSSIERS
+
+Bespoke: the artist composed each picture and placed its type; rects are the full frame. Written from the plan and updated from each frame as built.
+
+```yaml
+slide: 1
+layout: CLOSE_CROP
+primary_image:
+  subject: "the four lifted bluebonnet tabs, A Gulf blue steel 3 by 5 index card drawer, the kit's index_card_drawer, at a low three quarter macro on the people studio sweep, filling at least half the fram"
+  rect: [0, 0, 1080, 1350]
+  bleeds: [left, right, top, bottom]
+accent: '#4E5FA8'
+claims: [c7, c8, c9]
+type:
+  hook: "Galveston police are testing AI on their cold case homicides"
+  dek: "Four of roughly 100 unsolved homicides have gone into Veritone Investigate so far, KRIV reported."
+job: "THE DRAWER. Stop. Galveston police are testing an AI evidence search on cold case homicides, and four of roughly 100 have gone in."
+numerals: []
+depth:
+  eye: 1.5
+  horizon: 0
+  cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
+  subject_at: {X: 0, Z: 0}
+composition:
+  bands: "The artist places the type where this picture leaves quiet (top, over the sweep's quiet upper wall); the subject owns the rest of the frame with contact and shadow where it meets its ground."
+  structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  focal: "the four lifted bluebonnet tabs"
+art:
+  technique: "txthree, TXT.studio(R, { tone: 'people' }), K.make('index_card_drawer', { blocks, per, flagged, flag: '#4E5FA8', flagFront: true, color: 0x2F5F86 }) (read its options in ARSENAL.md; derive blocks x per from FIG.unsolved_rough with a check that throws), TXT.contact, TXT.weather."
+  why_this_technique: "THE DRAWER. Stop. Galveston police are testing an AI evidence search on cold case homicides, and four of roughly 100 have gone in."
+  palette: people tone apricot key, plum fill, periwinkle sky, plum shade never black, bluebonnet for a cold case homicide uploaded to the platform only
+  value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
+verbatim: []
+acceptance:
+- "exactly FIG.unsolved_rough cards and exactly FIG.uploaded lifted with bluebonnet tabs, counted in code with a check that throws"
+- "the drawer owns at least half the frame at 432 px and reads as a card drawer in one second"
+- "the lifted cards cast visible shadows on the flush ones"
+- "the bluebonnet appears only on the four lifted tabs"
+- "the type is seated with `CH.seat` where this picture made quiet for it, never on a plate"
+- "no legible text, logo or numeral is drawn in the art"
+- "no numeral on this slide is absent from claims.json or figures.json"
+risks:
+- the subject reading as a primitive at 432 px
+data_in_art:
+  figure: unsolved_rough
+  drives: "number of cards drawn in the drawer, with uploaded of them lifted on bluebonnet tabs"
+```
+
+```yaml
+slide: 2
+layout: FULL_BLEED
+primary_image:
+  subject: "the curve of the seawall against the Gulf, The Galveston seawall from the beach at late afternoon under TXT.sky(R, 'v2people'): the chassis seawall model's concave face filling one side and curving away "
+  rect: [0, 0, 1080, 1350]
+  bleeds: [left, right, top, bottom]
+accent: '#4E5FA8'
+claims: [c1, c2]
+type:
+  hook: "Galveston police selected Veritone Investigate, the vendor announced"
+  dek: "Veritone announced the choice on November 19th. Its release says the platform will support active investigations and long running cold cases."
+job: "THE ISLAND. Place. The Galveston Police Department picked Veritone Investigate, the vendor announced on November 19th, for active and long running cold cases."
+numerals: []
+depth:
+  eye: 1.5
+  horizon: 0
+  cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
+  subject_at: {X: 0, Z: 0}
+composition:
+  bands: "The artist places the type where this picture leaves quiet (in the sky, away from frame 1's top band); the subject owns the rest of the frame with contact and shadow where it meets its ground."
+  structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  focal: "the curve of the seawall against the Gulf"
+art:
+  technique: "txthree outdoor world, TXT.sky(R, 'v2people'), TXT.ground, K.make('seawall') from the chassis, K.make('riprap_bank'), K.make('palm'), K.make('streetlight'), K.make('person', { role: 'resident', pose: 'walk' }), a water plane, TXT.contact, TXT.weather."
+  why_this_technique: "THE ISLAND. Place. The Galveston Police Department picked Veritone Investigate, the vendor announced on November 19th, for active and long running cold cases."
+  palette: people tone apricot key, plum fill, periwinkle sky, plum shade never black, bluebonnet for a cold case homicide uploaded to the platform only
+  value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
+verbatim: []
+acceptance:
+- "the seawall reads as a curved concrete sea wall on a beach at 432 px"
+- "the water reads as Gulf water, silty jade, with surf at the riprap"
+- "a person on the crest gives the wall its scale with feet in contact"
+- "no bluebonnet accent in this frame"
+- "the type is seated with `CH.seat` where this picture made quiet for it, never on a plate"
+- "no legible text, logo or numeral is drawn in the art"
+- "no numeral on this slide is absent from claims.json or figures.json"
+risks:
+- the subject reading as a primitive at 432 px
+```
+
+```yaml
+slide: 3
+layout: FIGURE_SCALE
+primary_image:
+  subject: "the four banded boxes on the cart against the full shelves, A police records room built with TXT.interior: chassis records_shelf units holding FIG.unsolved_rough minus FIG.uploaded chassis records_box cartons, with FIG.u"
+  rect: [0, 0, 1080, 1350]
+  bleeds: [left, right, top, bottom]
+accent: '#4E5FA8'
+claims: [c8, c9, c10]
+type:
+  hook: "Roughly 100 unsolved homicides, and four uploaded so far"
+  dek: "Each box stands for one case, drawn to the rough count KRIV reported. The department is still in the early stages."
+job: "THE ROOM. The size of the job. Roughly 100 unsolved homicides, four uploaded so far, each box standing for one case."
+numerals: []
+depth:
+  eye: 1.5
+  horizon: 0
+  cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
+  subject_at: {X: 0, Z: 0}
+composition:
+  bands: "The artist places the type where this picture leaves quiet (top left over the back wall); the subject owns the rest of the frame with contact and shadow where it meets its ground."
+  structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  focal: "the four banded boxes on the cart against the full shelves"
+art:
+  technique: "txthree, TXT.interior({ ... window }), K.make('records_shelf', { decks, boxes, empty, bands: [] }), K.make('records_cart'), K.make('records_box', { band: CH.ACCENT }), K.make('person', { pose: 'stand' }), TXT.contact on every post and caster. Count the boxes in code and throw on a mismatch."
+  why_this_technique: "THE ROOM. The size of the job. Roughly 100 unsolved homicides, four uploaded so far, each box standing for one case."
+  palette: people tone apricot key, plum fill, periwinkle sky, plum shade never black, bluebonnet for a cold case homicide uploaded to the platform only
+  value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
+verbatim: []
+acceptance:
+- "exactly FIG.unsolved_rough minus FIG.uploaded boxes on the shelves and FIG.uploaded banded boxes on the cart, counted in code with a check that throws"
+- "exactly FIG.uploaded empty slots are visible on the shelves"
+- "it reads as a room with depth, light and contact, never as a flat grid"
+- "the person is seen from behind with no face"
+- "the type is seated with `CH.seat` where this picture made quiet for it, never on a plate"
+- "no legible text, logo or numeral is drawn in the art"
+- "no numeral on this slide is absent from claims.json or figures.json"
+risks:
+- the subject reading as a primitive at 432 px
+data_in_art:
+  figure: unsolved_rough
+  drives: "number of record box slots drawn on the shelves, with uploaded boxes moved to the cart"
+```
+
+```yaml
+slide: 4
+layout: OBJECT_AND_CAPTION
+primary_image:
+  subject: "the four objects of four kinds, A kraft evidence tray in plan as a material relief: a microcassette, a VHS cassette, a stack of 4 by 6 prints lying FACE DOWN, and typed pages under a binder cl"
+  rect: [0, 0, 1080, 1350]
+  bleeds: [left, right, top, bottom]
+accent: '#4E5FA8'
+claims: [c3]
+type:
+  hook: "Veritone says audio, video, images and text sit in one place"
+  dek: "The release describes one central place to manage and analyze digital evidence."
+job: "WHAT GOES IN. Veritone describes one place for audio, video, images and text documents."
+numerals: []
+depth:
+  eye: 1.5
+  horizon: 0
+  cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
+  subject_at: {X: 0, Z: 0}
+composition:
+  bands: "The artist places the type where this picture leaves quiet (a right or left column, over bare kraft); the subject owns the rest of the frame with contact and shadow where it meets its ground."
+  structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  focal: "the four objects of four kinds"
+art:
+  technique: "TXBENCH.relief (plan view, the chassis key) from TXLOOK.sky2d where needed and TXLOOK.reliefLight(), at least four materials (kraft, black ABS, smoke polycarbonate, photo paper, bond, nickel). Or txthree with an OrthographicCamera if you want a raked view."
+  why_this_technique: "WHAT GOES IN. Veritone describes one place for audio, video, images and text documents."
+  palette: people tone apricot key, plum fill, periwinkle sky, plum shade never black, bluebonnet for a cold case homicide uploaded to the platform only
+  value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
+verbatim: []
+acceptance:
+- "exactly FIG.evidence_kinds object kinds, counted in code with a check that throws"
+- "no image content visible on any print, all face down"
+- "real height and cast shadows on every object, at least four materials"
+- "no bluebonnet accent in this frame"
+- "the type is seated with `CH.seat` where this picture made quiet for it, never on a plate"
+- "no legible text, logo or numeral is drawn in the art"
+- "no numeral on this slide is absent from claims.json or figures.json"
+risks:
+- the subject reading as a primitive at 432 px
+data_in_art:
+  figure: evidence_kinds
+  drives: "number of distinct evidence object kinds laid in the tray"
+```
+
+```yaml
+slide: 5
+layout: DIAGRAM
+primary_image:
+  subject: "the laptop and its four outputs, A studio diagram on the people sweep: the kit laptop at the hub, a cassette, a VHS tape and a page tipped up around it, four satin tube leaders to four paper ou"
+  rect: [0, 0, 1080, 1350]
+  bleeds: [left, right, top, bottom]
+accent: '#4E5FA8'
+claims: [c4, c1]
+type:
+  hook: "Veritone says its AI transcribes, translates, recognizes text and detects objects"
+  dek: "That list is Veritone's own account of its tools, from its release on the Galveston selection."
+job: "WHAT THE TOOLS DO, by the vendor's account. Veritone says its AI tools transcribe, translate, recognize text and detect objects."
+numerals: []
+depth:
+  eye: 1.5
+  horizon: 0
+  cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
+  subject_at: {X: 0, Z: 0}
+composition:
+  bands: "The artist places the type where this picture leaves quiet (bottom band, away from frame 4's column); the subject owns the rest of the frame with contact and shadow where it meets its ground."
+  structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  focal: "the laptop and its four outputs"
+art:
+  technique: "txthree, TXT.studio(R, { tone: 'people' }), K.make('laptop', { screen: 'doc' }), paper outputs as TXT.roundedBox sheets with greeked lines, TXT.tube leaders, TXLOOK.css pills overridden to ink, TXT.contact."
+  why_this_technique: "WHAT THE TOOLS DO, by the vendor's account. Veritone says its AI tools transcribe, translate, recognize text and detect objects."
+  palette: people tone apricot key, plum fill, periwinkle sky, plum shade never black, bluebonnet for a cold case homicide uploaded to the platform only
+  value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
+verbatim: []
+acceptance:
+- "exactly FIG.ai_tasks leaders, outputs and pills, counted in code with a check that throws"
+- "no screen or output shows a face, a name, a match or a result"
+- "pills are in the tone's ink, never bluebonnet"
+- "the dek attributes the tasks to Veritone"
+- "the type is seated with `CH.seat` where this picture made quiet for it, never on a plate"
+- "no legible text, logo or numeral is drawn in the art"
+- "no numeral on this slide is absent from claims.json or figures.json"
+risks:
+- the subject reading as a primitive at 432 px
+data_in_art:
+  figure: ai_tasks
+  drives: "number of cable leaders and paper outputs drawn around the laptop"
+```
+
+```yaml
+slide: 6
+layout: DOCUMENT
+primary_image:
+  subject: "the loupe on the caveat block, A close crop of a printed letter page on a walnut desk under raking window light. Greeked lines, nothing legible, the page's lower block where a caveat would si"
+  rect: [0, 0, 1080, 1350]
+  bleeds: [left, right, top, bottom]
+accent: '#4E5FA8'
+claims: [c5, c6]
+type:
+  hook: "The manhours line is the vendor's claim, not a measurement"
+  dek: "Veritone's release quotes Chief Doug Balli saying one case entered saves hundreds of manhours. It adds that results may vary. Drawn to illustrate."
+job: "THE VENDOR'S SENTENCE. 'Hundreds of manhours' is the chief's line in the vendor's release, and the release says results may vary."
+numerals: []
+depth:
+  eye: 1.5
+  horizon: 0
+  cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
+  subject_at: {X: 0, Z: 0}
+composition:
+  bands: "The artist places the type where this picture leaves quiet (a left column over the desk's grain); the subject owns the rest of the frame with contact and shadow where it meets its ground."
+  structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  focal: "the loupe on the caveat block"
+art:
+  technique: "txthree, TXT.interior or a desk close, K.make('desk', { wood: 'walnut' }), the page as a canvas texture of greeked lines, a lathed loupe (acrylic skirt, glass lens with a specular rim), a raking key."
+  why_this_technique: "THE VENDOR'S SENTENCE. 'Hundreds of manhours' is the chief's line in the vendor's release, and the release says results may vary."
+  palette: people tone apricot key, plum fill, periwinkle sky, plum shade never black, bluebonnet for a cold case homicide uploaded to the platform only
+  value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
+verbatim: []
+acceptance:
+- "no legible text anywhere on the page"
+- "the loupe reads as a magnifier standing on the page's lower lines"
+- "no bluebonnet accent in this frame"
+- "the dek names the manhours line as a claim in the vendor's release"
+- "the type is seated with `CH.seat` where this picture made quiet for it, never on a plate"
+- "no legible text, logo or numeral is drawn in the art"
+- "no numeral on this slide is absent from claims.json or figures.json"
+risks:
+- the subject reading as a primitive at 432 px
+```
+
+```yaml
+slide: 7
+layout: FULL_BLEED
+primary_image:
+  subject: "the hands and the page under the lamp, Night in a detective's office (TXT.interior, window dark periwinkle): the kit desk lit by a desk lamp, a kit person seated reading a page, seen over the shoulde"
+  rect: [0, 0, 1080, 1350]
+  bleeds: [left, right, top, bottom]
+accent: '#4E5FA8'
+claims: [c11, c12]
+type:
+  hook: "Every lead the platform flags gets checked by an investigator"
+  dek: "Investigators double check and verify each one independently, KRIV reported. The AI makes no arrests and replaces no detectives."
+job: "A LEAD CHECKED BY HAND. Investigators double check and independently verify every lead the platform flags, and the AI makes no arrests and replaces no detectives."
+numerals: []
+depth:
+  eye: 1.5
+  horizon: 0
+  cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
+  subject_at: {X: 0, Z: 0}
+composition:
+  bands: "The artist places the type where this picture leaves quiet (upper left on the dark wall); the subject owns the rest of the frame with contact and shadow where it meets its ground."
+  structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  focal: "the hands and the page under the lamp"
+art:
+  technique: "txthree, TXT.interior({ window }), K.make('desk'), K.make('office_chair'), K.make('person', { pose: 'sit_read' }), K.make('bound_transcript', { tabColor: '#4E5FA8' }) x FIG.uploaded, K.make('laptop', { screen: 'off' }), K.make('filing_cabinet'), a desk lamp built in the frame or a lamp glow from CH.lampGlow."
+  why_this_technique: "A LEAD CHECKED BY HAND. Investigators double check and independently verify every lead the platform flags, and the AI makes no arrests and replaces no detectives."
+  palette: people tone apricot key, plum fill, periwinkle sky, plum shade never black, bluebonnet for a cold case homicide uploaded to the platform only
+  value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
+verbatim: []
+acceptance:
+- "exactly FIG.uploaded bound files with bluebonnet tabs, counted in code with a check that throws"
+- "no face is shown"
+- "the room reads as night, lit by a lamp, with plum shadows and no near black field over the cap"
+- "the laptop is secondary and shows no result"
+- "the type is seated with `CH.seat` where this picture made quiet for it, never on a plate"
+- "no legible text, logo or numeral is drawn in the art"
+- "no numeral on this slide is absent from claims.json or figures.json"
+risks:
+- the subject reading as a primitive at 432 px
+data_in_art:
+  figure: uploaded
+  drives: "number of bound case files drawn with bluebonnet tabs at the desk"
+```
+
+```yaml
+slide: 8
+layout: CLOSE_CROP
+primary_image:
+  subject: "the seal tape and the tag, A sealed kraft evidence envelope at macro as a material relief: the flap fold raised, a satin seal tape strip (never red) with a torn fibre end, a looped cotton"
+  rect: [0, 0, 1080, 1350]
+  bleeds: [left, right, top, bottom]
+accent: '#4E5FA8'
+claims: [c13]
+type:
+  hook: "Evidence, corroboration and police work solve cases, the liaison says"
+  dek: "The department's cold case liaison told KRIV the software doesn't solve cases."
+job: "WHAT SOLVES CASES. The cold case liaison says the software doesn't solve cases. Physical evidence, corroboration and police work do."
+numerals: []
+depth:
+  eye: 1.5
+  horizon: 0
+  cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
+  subject_at: {X: 0, Z: 0}
+composition:
+  bands: "The artist places the type where this picture leaves quiet (lower left on bare kraft); the subject owns the rest of the frame with contact and shadow where it meets its ground."
+  structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  focal: "the seal tape and the tag"
+art:
+  technique: "TXBENCH.relief (plan, chassis key) with kraft fibre height, tape, string, tag and brass eyelet as distinct materials and heights, every raised thing casting. Or txthree with an OrthographicCamera."
+  why_this_technique: "WHAT SOLVES CASES. The cold case liaison says the software doesn't solve cases. Physical evidence, corroboration and police work do."
+  palette: people tone apricot key, plum fill, periwinkle sky, plum shade never black, bluebonnet for a cold case homicide uploaded to the platform only
+  value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
+verbatim: []
+acceptance:
+- "the envelope reads as a sealed evidence envelope at 432 px"
+- "no legible text, the custody grid greeked"
+- "the tape is not red and no bluebonnet appears"
+- "real height and cast shadows on tape, string and tag"
+- "the type is seated with `CH.seat` where this picture made quiet for it, never on a plate"
+- "no legible text, logo or numeral is drawn in the art"
+- "no numeral on this slide is absent from claims.json or figures.json"
+risks:
+- the subject reading as a primitive at 432 px
+```
+
+```yaml
+slide: 9
+layout: FIGURE_SCALE
+primary_image:
+  subject: "the four lifted cards in front of the long run, The same kit index_card_drawer as frame 1, pulled fully open on the people sweep, seen on a long lens straight down its length: the FIG.uploaded lifted bluebonn"
+  rect: [0, 0, 1080, 1350]
+  bleeds: [left, right, top, bottom]
+accent: '#4E5FA8'
+claims: [c14, c9, c10]
+type:
+  hook: "Police plan to eventually run all their cold cases through it"
+  dek: "Four are in so far. The department's use of the software is still in its early stages."
+job: "ALL OF THEM, EVENTUALLY. The use is early, and police plan to eventually run all their cold cases through it."
+numerals: []
+depth:
+  eye: 1.5
+  horizon: 0
+  cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, LINEAR_PERSPECTIVE]
+  subject_at: {X: 0, Z: 0}
+composition:
+  bands: "The artist places the type where this picture leaves quiet (bottom, on the sweep floor, a different place from frame 8); the subject owns the rest of the frame with contact and shadow where it meets its ground."
+  structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  focal: "the four lifted cards in front of the long run"
+art:
+  technique: "txthree, TXT.studio(R, { tone: 'people' }), K.make('index_card_drawer', ...) with the same counts as frame 1 from FIG, a long lens (fov about 14 to 20), a graded shallow focus if you want one."
+  why_this_technique: "ALL OF THEM, EVENTUALLY. The use is early, and police plan to eventually run all their cold cases through it."
+  palette: people tone apricot key, plum fill, periwinkle sky, plum shade never black, bluebonnet for a cold case homicide uploaded to the platform only
+  value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
+verbatim: []
+acceptance:
+- "exactly FIG.unsolved_rough cards and FIG.uploaded lifted with bluebonnet tabs, counted in code with a check that throws"
+- "the camera looks down the drawer's length and reads as a different shot from frame 1"
+- "the bluebonnet appears only on the four lifted tabs"
+- "the type is seated with `CH.seat` where this picture made quiet for it, never on a plate"
+- "no legible text, logo or numeral is drawn in the art"
+- "no numeral on this slide is absent from claims.json or figures.json"
+risks:
+- the subject reading as a primitive at 432 px
+data_in_art:
+  figure: unsolved_rough
+  drives: "number of cards drawn down the open drawer, with uploaded lifted nearest"
+```

@@ -42,7 +42,7 @@
   };
   N.rng = function (seed) { var t = seed >>> 0; return function () { t = (t + 0x6D2B79F5) >>> 0; var r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; };
   /* the accent, emissive so the grade can't mute it. Use it only for what accent.json says it means. */
-  N.accentMat = function (K) { return K.mat("cc-accent", { color: N.ACCENT, emissive: N.ACCENT, emissiveIntensity: 0.35, metalness: 0.1, roughness: 0.45 }, true); };
+  N.accentMat = function (K) { return K.mat("cc-accent", { color: N.ACCENT, emissive: N.ACCENT, emissiveIntensity: 0.15, metalness: 0.05, roughness: 0.5 }, true); };
   N.kraftMat = function (K) { return K.mat("cc-kraft", { color: N.KRAFT, metalness: 0, roughness: 0.88, sheen: 0.3, sheenColor: 0xe8c9a0 }, true); };
   N.steelMat = function (K) { return K.mat("cc-steel", { color: N.STEEL, metalness: 0.45, roughness: 0.42, clearcoat: 0.3 }, true); };
   N.galvMat = function (K) { return K.mat("cc-galv", { color: N.GALV, metalness: 1, roughness: 0.42 }, true); };
@@ -78,7 +78,7 @@
         var lid = new THREE.Group();
         K.box(W + 0.012, 0.05, D + 0.012, k, 0, 0, 0, 0.004, lid);
         K.box(W + 0.014, 0.004, D + 0.014, kraftDark, 0, 0.0, 0, 0, lid);
-        if (o.band != null) K.box(W + 0.015, 0.04, D + 0.015, K.mat("cc-band-" + o.band, { color: o.band, emissive: o.band, emissiveIntensity: 0.3, roughness: 0.5 }, true), 0, 0.006, 0, 0.003, lid);
+        if (o.band != null) K.box(W + 0.015, 0.04, D + 0.015, K.mat("cc-band-" + o.band, { color: o.band, emissive: o.band, emissiveIntensity: 0.15, roughness: 0.55 }, true), 0, 0.006, 0, 0.003, lid);
         if (o.lid === "ajar") { lid.position.set(0.02, H - 0.012, 0.03); lid.rotation.set(-0.12, (r() - 0.5) * 0.2, 0.08); g.add(lid); }
         else if (o.lid !== "off") { lid.position.set((r() - 0.5) * 0.006, H - 0.03, (r() - 0.5) * 0.006); lid.rotation.y = (r() - 0.5) * 0.03; g.add(lid); }
         g.userData.lid = lid;
