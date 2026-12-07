@@ -3,7 +3,7 @@
     "version": 1,
     "note": "Texas state agency AI purchases and contracts, read daily from official registers. Rows are never deleted. See scripts/agencyai/collect.py."
   },
-  "checked_at": "2026-12-06",
+  "checked_at": "2026-12-07",
   "baseline": "2026-12-01",
   "sources": {
     "dir_sales": {
@@ -519,7 +519,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-07",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -561,7 +561,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-07",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -603,7 +603,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-07",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -738,7 +738,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-07",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -1013,7 +1013,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-07",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -1055,7 +1055,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-07",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -1097,7 +1097,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-07",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -1232,7 +1232,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-07",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -1362,7 +1362,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06"
+      "last_seen": "2026-12-07"
     },
     {
       "id": "dir-contract-cpo-5132",
@@ -1393,7 +1393,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06"
+      "last_seen": "2026-12-07"
     },
     {
       "id": "dir-contract-cpo-5134",
@@ -1424,7 +1424,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06"
+      "last_seen": "2026-12-07"
     },
     {
       "id": "dir-contract-cpo-5138",
@@ -1455,7 +1455,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06"
+      "last_seen": "2026-12-07"
     },
     {
       "id": "dir-contract-cpo-5139",
@@ -1486,7 +1486,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06"
+      "last_seen": "2026-12-07"
     },
     {
       "id": "dir-contract-cpo-5140",
@@ -1517,7 +1517,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06"
+      "last_seen": "2026-12-07"
     },
     {
       "id": "dir-contract-cpo-5149",
@@ -1548,7 +1548,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06"
+      "last_seen": "2026-12-07"
     },
     {
       "id": "dir-contract-cpo-5150",
@@ -1579,7 +1579,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06"
+      "last_seen": "2026-12-07"
     },
     {
       "id": "dir-contract-cpo-5153",
@@ -1610,7 +1610,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06"
+      "last_seen": "2026-12-07"
     },
     {
       "id": "dir-contract-cpo-5155",
@@ -1641,7 +1641,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06"
+      "last_seen": "2026-12-07"
     },
     {
       "id": "dir-contract-cpo-5156",
@@ -1672,7 +1672,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06"
+      "last_seen": "2026-12-07"
     },
     {
       "id": "dir-contract-cpo-5160",
@@ -1703,7 +1703,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06"
+      "last_seen": "2026-12-07"
     },
     {
       "id": "dir-contract-cpo-5163",
@@ -1734,7 +1734,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06"
+      "last_seen": "2026-12-07"
     },
     {
       "id": "dir-contract-cpo-5165",
@@ -1765,7 +1765,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06"
+      "last_seen": "2026-12-07"
     },
     {
       "id": "dir-contract-cpo-5168",
@@ -1796,7 +1796,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06"
+      "last_seen": "2026-12-07"
     },
     {
       "id": "dir-po-0004510-f1c605",
@@ -1925,7 +1925,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-07",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -1967,7 +1967,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-07",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -2009,7 +2009,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-07",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -2051,7 +2051,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-07",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -2389,12 +2389,10 @@
     }
   ],
   "status": {
-    "checked_at": "2026-12-06",
+    "checked_at": "2026-12-07",
     "dir_sales:a743-wj72": {
-      "ok": true,
-      "lines_read": 64711,
-      "rows": 31,
-      "span": "fiscal 2026 on"
+      "ok": false,
+      "error": "Remote end closed connection without response"
     },
     "dir_sales:w64c-ndf7": {
       "ok": true,
