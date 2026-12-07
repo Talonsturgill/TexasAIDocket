@@ -23,6 +23,9 @@ automation of its own. So:
   exactly as the roundup section says.
 - **Every night**, after the edition's delivery, this run also builds and schedules three velocity
   posts on fresh stories ("Velocity lane" below, owner, December 6th, 2026), isolated the same way.
+- **Every night**, last of all, this run checks the last 24 hours of Texas output and fixes what
+  it finds ("Phase 20" below, owner, December 7th, 2026), isolated the same way. It replaces the
+  separate Texas daily check watch.
 
 ## DAILY SOCIAL DELIVERY — OWNER UPDATE, NOVEMBER 10TH, 2026
 
@@ -3460,7 +3463,8 @@ not a run hiding: the pull request is open, ready, and carries everything.
 ## PHASE 19 — GMAIL DRAFT
 
 The existing email touchpoint, now a delivery copy rather than a social posting gate. **The merge already happened in Phase 18**,
-which is why this phase writes nothing to the repository and is the last thing the run does. If
+which is why this phase writes nothing to the repository and is the last thing the edition does.
+Phase 20's nightly check follows it, on its own branch. If
 the merge did NOT happen, say so at the top of the email, pass the run branch to `--ref` so the
 image links resolve, and tell the reader in one line what single action clears it. The reader has about ninety
 seconds and a phone, and the one thing they must be able to do from this email is **post the
@@ -3543,6 +3547,108 @@ admitted, held, deferred) belongs in the notes file. Everything a reader acts on
 places.
 
 **DRAFT ONLY. NEVER SEND.**
+
+---
+
+## PHASE 20 · NIGHTLY CHECK AND FIX (OWNER UPDATE, DECEMBER 7TH, 2026)
+
+The owner's separate "Texas daily check" watch could not open the repositories, so it found
+problems and fixed none of them. Their rule is that a check fixes what it finds ("if they find
+something broken, then I want it fixed"), and that no second automation spends tokens beside this
+one. So the check now lives here, as the last thing this run does, after the Gmail draft.
+
+**Isolation, the same as the velocity lane.** Nothing in this phase delays, retries or fails the
+edition. The edition merged in Phase 18 and its draft exists from Phase 19, so by the time this
+phase starts the night's work is already shipped. If this phase errors, say so in the final report
+and stop. Never touch the edition branch here.
+
+**Scope.** Texas only, never Alaska AI. Look at the 24 hours before this run woke. Work cheaply:
+one look per item at Upload-Post history and the scheduled list for profile `default`
+(`scripts/upload_post_rest.py read` or the Upload-Post tools), the repositories' recent workflow
+runs, or the live page, and dig deeper only where something looks wrong. Talonsturgill/TexasAIDispatch
+makes the nightly film. Attach it with `add_repo` when an item needs its files or runs.
+
+Standing rules the check judges against (supersede anything older):
+- **Music.** Lyria beats play on about one deck Reel in three, one film in three, the weekly
+  roundup every other week and one velocity post a day, fresh for that video, with no credit, and
+  never two Lyria turns back to back. Every other video plays its rotating Kevin MacLeod track with
+  its credit. Facebook gets the same video and music as every other platform. Pinterest copies are
+  silent. A beat that can't be made falls back to its MacLeod track, never to silence.
+- **No two posts in a row use the same track** (owner, December 5th, 2026), across the deck Reel,
+  roundup, velocity posts and film, which share one rotation and play log.
+- **Threads is dropped for Texas** (owner, December 5th, 2026). Never flag it as missing or failed
+  and never reconnect it. Report Threads only if a Texas post actually went there.
+- **X's real cap is 10 posts in any 24 hours.** Never hold a post back for a smaller limit, and
+  state a count only after pulling it live.
+- **Caption rules are enforced in code.** Sources only in the LinkedIn first comment. LinkedIn
+  opens with one full paragraph, never a one-line headline or an X copy. No links in post text, no
+  follow lines, no em dashes, colons or semicolons, nothing about team size or how the brand is
+  built.
+
+The checklist:
+1. **Film.** Last night's film shipped with its own art direction, posted on every Texas platform
+   with no failures, and its captions carry the closing viewer question.
+2. **Deck Reels** on Instagram, Facebook and YouTube posted at about 40 to 80 seconds, with the
+   voice clear over ducked music, large readable headlines, and the credit card at the end on a
+   MacLeod turn.
+3. **Scheduling.** Each post published within about 30 minutes of its slot, nothing failed or stuck.
+4. **X @TexasAIDocket.** Posts near their slots, none failed or duplicated, never over the cap
+   by the live count.
+5. **Bluesky, Pinterest, Telegram.** Each daily post landed. Telegram shows the bold headline and
+   story link, and each pin links to its story.
+6. **BILLS.** On Tuesday and Thursday the Instagram caption ends with the comment BILLS ask, and on
+   no other day. The BILLS auto-DM rule is active, and any BILLS comment got its DM in the logs.
+7. **Weekly roundup** (Friday, or its weekend catch up). Posted on Instagram, Facebook, YouTube,
+   Bluesky, LinkedIn, TikTok, Telegram and X with no failures, with three to five sourced moves.
+8. **Coverage record** on texasaidocket.com updated today, with no covered lead presented as new.
+9. **Homepage "Open now" panel** shows only verified deadlines that are still open.
+10. **View tracker.** The daily view scorecard refreshed in the last 26 hours with real per-post
+    views, and last night's film and deck runs read its directive.
+11. **Pinterest silence.** Every Texas video pin used the silent copy, every other platform's copy
+    has its music, and nothing was muted or flagged for copyright.
+12. **Homepage freshness.** Fetch https://texasaidocket.com/index.html (the bare address can be a
+    cached copy hours old). The newest folder under /articles/ is the homepage's "Our latest
+    article" and the footer "Revised" date is today or that story's date. If the live page is
+    behind but main's `docs/index.html` is current, the deploy did not run: re-run the failed jobs
+    of the latest `guards` run on main's head, or dispatch `pages` with `guarded_sha` set to main's
+    head once guards are green. If main's `docs/index.html` is behind, fix the build. Confirm on the
+    live page afterwards.
+13. **Fresh tracks.** List the last 24 hours of Texas video posts in posting order with each one's
+    track (from the credit, or "Lyria"), and confirm no back to back repeats, every credit names the
+    track actually used, and Lyria posts carry no credit. If the order broke, find why the rotation
+    allowed it.
+14. **Velocity lane.** The three `velocity-<date>-1` to `-3` posts each landed as a video on
+    LinkedIn, Facebook, Instagram, TikTok and YouTube, one image on X, Bluesky and Telegram, and a
+    silent pin on Pinterest, in morning, midday and evening slots, on stories that repeat neither
+    the deck, the film nor an earlier post. If a run listed a local fallback track, add it to
+    `scripts/music_rotation.py` OTHER_USES.
+15. **Facebook music.** Each new Facebook video carries its music. Search Upload-Post Facebook data
+    and the owner's mail for any new copyright claim or Rights Manager notice. If one came in,
+    report which video and track, and leave the music setup as it is for the owner to decide.
+16. **Reel voice.** The newest run's record shows the Gemini voice was made (no fallback to music
+    only), sits clearly over the music, says Texas names right, and is on the Instagram, Pinterest
+    (no music) and Facebook (with music) copies. If it fell back, read why and fix it, whether
+    `GEMINI_API_KEY` didn't reach the script, a name needs its pronunciation, or the call itself
+    failed.
+17. **Caption gate.** Every Texas post of the last 24 hours, on every platform, went through the
+    gate and its read-back and follows the caption rules above. Run
+    `python3 scripts/caption_gate.py audit --hours 30 --fix --log out/<date>/check_caption_audit.jsonl`
+    and read live captions where the audit can't. If a post broke a rule, find why the gate or the
+    read-back let it through and fix that.
+
+**Fixing.** Anything broken gets fixed tonight, at its cause. Cut a fresh branch from the latest
+`main` named `claude/daily-check-<date>`, change only what the fix needs, commit under the lane
+`ownership.yaml` gives those files, push with `scripts/shared/push.sh`, open a ready pull request,
+and merge it once CI is green on its head commit, exactly as CLAUDE.md's merge policy says. A fix
+in TexasAIDispatch follows that repository's own CLAUDE.md the same way. A re-run of a failed
+workflow is a fix too. A fix this prompt's own file would need is written as a proposal in the
+report, because this file is the owner's. Never publish, delete or re-post social posts by hand,
+never send DMs, never change accounts, credentials, connections or posting schedules, never spend
+money, never bypass branch protection or skip checks.
+
+**Report.** The run's final message carries one short line starting "Nightly check:". If all was
+clean, "Nightly check: clean." Otherwise say what broke and that it is fixed, with the pull request
+number, or exactly what is still broken and what was tried.
 
 ---
 
