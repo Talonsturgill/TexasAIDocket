@@ -57,9 +57,13 @@ RESERVED_FILE = REPO / "config" / "oneoff_reserved.json"
 LOCAL_MUSIC = REPO / "assets" / "reel" / "music.json"
 POSTS = post_windows.VELOCITY_POSTS
 VIDEO_PLATFORMS = ("linkedin", "facebook", "instagram", "tiktok", "youtube")
-ART_PLATFORMS = ("x", "bluesky", "telegram")
+ART_PLATFORMS = ("telegram", "x", "bluesky")
 PIN_PLATFORMS = ("pinterest",)
 PLATFORMS = VIDEO_PLATFORMS + ART_PLATFORMS + PIN_PLATFORMS   # Texas skips Threads for good (owner, Dec 5)
+# TELEGRAM FIRST (owner, December 6th, 2026: "Push it hard", Telegram gets breaking alerts first).
+# Each post submits Telegram before any other platform, and its Telegram slot is that part of the
+# day's earliest anywhere (scripts/post_windows.py VELOCITY_WINDOWS).
+ORDER = ("telegram",) + tuple(p for p in PLATFORMS if p != "telegram")
 LIMITS = {"x": 280, "bluesky": 300, "telegram": 900, "pinterest": 800, "linkedin": 3000,
           "facebook": 2200, "instagram": 2200, "tiktok": 2200, "youtube": 5000}
 
@@ -163,9 +167,26 @@ def credit(track: dict) -> str:
 
 # ---------------------------------------------------------------- copy
 
-def copy_problems(platform: str, text: str) -> list[str]:
+def copy_problems(platform: str, text) -> list[str]:
     import upload_post_rest as rest
     label = platform + " copy"
+    if platform == "pinterest":
+        # A pin is written for Pinterest search (owner, December 6th, 2026): its own title and
+        # description, checked here exactly as the helper checks them at upload.
+        if not isinstance(text, dict) or set(text) != {"title", "description"}:
+            return ["pinterest copy must be {\"title\": ..., \"description\": ...}"]
+        problems = []
+        for key in ("title", "description"):
+            problems += [p.replace(label, "pinterest " + key) for p in copy_problems_text(platform, text[key])]
+        return problems + rest.pinterest_copy_problems(text["title"], text["description"])
+    return copy_problems_text(platform, text)
+
+
+def copy_problems_text(platform: str, text: str) -> list[str]:
+    import upload_post_rest as rest
+    label = platform + " copy"
+    if not isinstance(text, str):
+        return [label + " must be text"]
     problems = rest.public_copy_problems(label, text, LIMITS[platform])
     if rest.follow_line_free(text) != text:
         problems.append(label + " carries a follow-for-more line")
@@ -187,6 +208,7 @@ def check_copy(copy: dict) -> dict[str, list[str]]:
         out[platform] = ["missing " + platform + " copy"] if not text else copy_problems(platform, text)
     seen = {}
     for platform, text in texts.items():
+        text = " ".join(text.values()) if isinstance(text, dict) else text
         key = re.sub(r"\W+", " ", (text or "").lower()).strip()
         if key and key in seen:
             out.setdefault(platform, []).append(f"{platform} copy is word for word the {seen[key]} copy")
@@ -305,9 +327,9 @@ def plan(now: datetime, day: Date | None = None) -> dict:
         posts.append({"edition_id": eid, "track": first, "track_title": by_id[first]["title"],
                       "lyria": lyria_turn(day, n),
                       "planned_slots_before_pending_posts": slots})
-    return {"day": day.isoformat(), "posts": posts,
+    return {"day": day.isoformat(), "posts": posts, "submit_order": list(ORDER),
             "routing": {"video": list(VIDEO_PLATFORMS), "art": list(ART_PLATFORMS),
-                        "silent_pin": list(PIN_PLATFORMS)}}
+                        "pin_2x3": list(PIN_PLATFORMS)}}
 
 
 # ---------------------------------------------------------------- self-test
@@ -384,6 +406,11 @@ def self_test() -> int:
 
     clean = {"platforms": {p: f"Austin put an AI model on its permit desk this week, and {p} readers get it first."
                            for p in PLATFORMS}}
+    clean["platforms"]["pinterest"] = {
+        "title": "How Austin uses AI to review Texas building permits",
+        "description": ("Austin put an AI model on its permit desk to sort building permits faster. What the "
+                        "city of Austin tool checks, who reviews its calls and what Texas homeowners and "
+                        "builders should know before they file.")}
     ok("clean copy passes", not any(check_copy(clean).values()))
     bad = json.loads(json.dumps(clean))
     bad["platforms"]["x"] = "Austin's permit desk — now with AI: a pattern emerges"
@@ -395,6 +422,12 @@ def self_test() -> int:
     ok("a follow line is refused", bool(res["bluesky"]))
     ok("the same words on two platforms are refused", bool(res["telegram"]))
     ok("a missing platform is refused", bool(res["tiktok"]))
+    pin = json.loads(json.dumps(clean))
+    pin["platforms"]["pinterest"] = "Austin permits meet AI."
+    ok("Pinterest copy must be a title and a description", bool(check_copy(pin)["pinterest"]))
+    pin["platforms"]["pinterest"] = {"title": "AI permits", "description": "Short."}
+    ok("a Pinterest title and description that miss the search check are refused",
+       len(check_copy(pin)["pinterest"]) >= 2)
     srcd = json.loads(json.dumps(clean))
     srcd["platforms"]["linkedin"] += "\n\nSources are the Bryan ISD board agenda and Community Impact."
     srcd["platforms"]["instagram"] += " Source is the district agenda."
@@ -409,6 +442,16 @@ def self_test() -> int:
        sum(x["lyria"] for x in p["posts"]) == 1)
     ok("the plan routes every platform but Threads", "threads" not in json.dumps(p["routing"])
        and all(p["posts"][0]["planned_slots_before_pending_posts"][k] != "no slot" for k in PLATFORMS))
+    ok("Telegram is submitted first", p["submit_order"][0] == "telegram" and sorted(p["submit_order"]) == sorted(PLATFORMS))
+    now = datetime(2026, 12, 7, 5, 30, tzinfo=timezone.utc)
+    first = True
+    for x in p["posts"]:
+        eid = x["edition_id"]
+        tg = post_windows.plan_velocity("telegram", eid, now)
+        rest_ = [post_windows.plan_velocity_x(eid, now)[0]] + [post_windows.plan_velocity(k, eid, now)
+                                                             for k in PLATFORMS if k not in {"telegram", "x"}]
+        first = first and all(tg < moment for moment in rest_)
+    ok("each velocity post reaches Telegram before any other platform", first)
 
     live = json.loads(RESERVED_FILE.read_text())
     ok("the reserved list names a slug, keywords and a primary URL for every story, with an expiry",

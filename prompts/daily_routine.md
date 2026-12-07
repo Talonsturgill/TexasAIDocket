@@ -126,7 +126,7 @@ claims and does not read the end card. The owner limited the fix to Pinterest an
 there. `--pinterest-out` writes the same frames a second time with no music (only the voice, when the
 Reel is narrated) and an end card
 with no music credit, plus `deck_reel_pinterest.mp4.music.json` recording its SHA-256. Pinterest
-gets only that copy. Every other platform gets `deck_reel.mp4` with the MacLeod track and its credit, as before.
+gets that copy only when its 2:3 pin cannot be built (the Pinterest media step below). Every other platform gets `deck_reel.mp4` with the MacLeod track and its credit, as before.
 The helper refuses a Pinterest video without a matching `.music.json`, so never write one by hand.
 **Every Reel is narrated (owner, December 6th, 2026: "idk why ur not using gemini tts and giving
 voice to the videos").** `deck_reel.py` voices each slide with Gemini TTS through
@@ -450,16 +450,23 @@ an error and not a retry. Record that platform as SKIPPED (not connected) in `ou
 Gmail draft and the final report, and carry on. A SKIPPED platform is not a required destination
 that day, so it never makes the run's social delivery incomplete.
 
-**Pinterest board.** The helper reads `read pinterest-boards --query profile=default` and pins to
-the one board named like the brand (exactly "Texas AI Docket" first, otherwise the only board whose
-name contains "Texas AI"). Do not pass `pinterest_board_id` yourself. With no such board, or more
-than one, the helper skips Pinterest (exit 4) with a `no board` or `more than one` reason: report
-Pinterest as SKIPPED with that reason. Never create a board during a run. The pin links to
-`pinterest_link` (below), which the helper accepts only as a page on https://texasaidocket.com/ and
-sets to the home page when you send none.
+**Pinterest boards (owner, December 6th, 2026: "why don't you make our Pinterest actually nice?").**
+The helper pins each pin to the topic board in `config/pinterest_boards.json` whose keywords best
+match its title and description (data centers, AI laws and bills, the grid and ERCOT, robotaxis,
+schools, space, health and science, cities), and to the brand board "Texas AI Docket" when none
+matches or the topic board is gone. It refuses any board outside that file. Do not pass
+`pinterest_board_id` yourself. With no brand board, more than one, or a brand board that is not the
+one in the file, the helper skips Pinterest (exit 4) with a `no board` or `more than one` reason:
+report Pinterest as SKIPPED with that reason. Never create a board during a run. The pin links to
+`pinterest_link` (below), which the helper accepts only as this story's own built page on
+https://texasaidocket.com/ (an article, record item, bill or hub page), never the home page, an
+index page or `/videos/`. With no such page the helper refuses the pin: report Pinterest BLOCKED.
 
-**Order and isolation.** Publish these five AFTER every existing feed placement, Story and X post of
-this edition has been submitted, in this order: Threads, Bluesky, Pinterest, Telegram, Discord.
+**Order and isolation.** TELEGRAM FIRST (owner, December 6th, 2026: "Push it hard"). Submit the
+Telegram delivery (and tonight's alerts, below) before any other platform of this edition; the
+helper schedules Telegram at 6 AM Central, ahead of every other platform's first slot. Publish the
+other four AFTER every existing feed placement, Story and X post of this edition has been submitted,
+in this order: Threads, Bluesky, Pinterest, Discord.
 A problem on one of them (copy refused by the helper, a media limit, a provider error, a rate cap, a
 pending or unknown result) never delays, skips or retries another platform, and never fails the
 edition. Report it on its own line as FAILED, BLOCKED or UNKNOWN with the exact helper or provider
@@ -513,15 +520,17 @@ best Central-time window, so write for the reader who sees it then.
   hashtag, at the end, and only one a real Bluesky feed follows (#TxLege for a Legislature item,
   otherwise none). Set `bluesky_alt_text` (at most 2,000) describing what the media shows. Language
   defaults to English.
-- **Pinterest**, the `title` at most 100, aim for 40 to 90, with the search words (the agency, the
-  place, the topic) in the first 40 characters, because Pinterest often shows only those. Pinterest
-  is a search engine where a pin earns its reach over weeks, so write the pin as an explainer that is
-  still true next month ("How ERCOT uses AI to forecast Texas power demand"), never as breaking news.
-  Required `pinterest_description` at most 800, aim for 200 to 350: two or three plain sentences
-  carrying at most five phrases a Texan would type into search, what the pin explains and why it
-  matters. No hashtags. Set `pinterest_alt_text` (at most 500). Set `pinterest_link` to this
-  edition's own page on https://texasaidocket.com/ (the same page as the Threads reply) where one
-  exists, because a fresh page link keeps far more distribution than the home page every day.
+- **Pinterest**, the `title` 40 to 100 characters, aim for 40 to 90, with the search words (the
+  agency, the place, the topic) in the first 40 characters, because Pinterest often shows only those.
+  Pinterest is a search engine where a pin earns its reach over weeks, so write the pin as an
+  explainer that is still true next month ("How ERCOT uses AI to forecast Texas power demand"), never
+  as breaking news, a question or an exclamation. Required `pinterest_description` 150 to 800, aim
+  for 200 to 350: two or three plain sentences that say Texas and carry three to five phrases a Texan
+  would type into search (places and topics), what the pin explains and why it counts. No hashtags,
+  emoji or pipes. The helper's Pinterest search check refuses a title with no Texas place or no topic,
+  or a description short of those keywords. Set `pinterest_alt_text` (at most 500). Set
+  `pinterest_link` to this edition's own page (the same page as the Threads reply), or leave it out
+  and the helper uses the edition's article.
 - **Telegram**, at most 988 (the helper adds the link line to reach Telegram's 1,024), aim for 300
   to 700. A channel brief readers take in from the notification. The first line is the headline as
   one plain sentence (the helper sets it in bold), then two to four short lines of the key facts,
@@ -529,6 +538,18 @@ best Central-time window, so write for the reader who sees it then.
   the text and ends every post with "Full record on the Texas AI Docket" linked to `telegram_link`.
   Set `telegram_link` to this edition's page on https://texasaidocket.com/ where one exists (the
   home page otherwise). Leave `telegram_disable_notification` unset so subscribers are notified.
+- **Telegram alerts** (owner, December 6th, 2026: Telegram gets breaking alerts first). Every item
+  this run admits to the record and every AI bill in `ledger/bills/moved.json` gets one short
+  Telegram post. After the site is rebuilt and before any delivery, run
+  `python3 scripts/telegram_alerts.py build --out-dir <edition-scratch>/alerts`. It reads the durable
+  social state and drops every alert already claimed (so nothing alerts twice, across re-fired runs),
+  writes the copy from the record's own words, and writes one manifest per alert (`alert-<id>`
+  edition IDs, the item's record card or a rendered bill card, the item or bill page as `site_page`).
+  Upload each `ready` manifest through the helper (dry run, then upload) first of everything. An
+  alert under `held` broke a copy rule or lacks its page or card: rewrite its copy in a JSON
+  `{edition_id: copy}` and run again with `--copy`, or report it. The helper sends an overnight alert
+  at 5:30 AM Central. The helper also ends every Texas YouTube description with the channel's join
+  line; never write a Telegram join line anywhere yourself.
 - **Discord** (dropped by the owner December 2nd, 2026, so it stays unconnected and SKIPPED), at most 2,000 (aim for 300 to 900). A community update: the hook line, a few short
   lines of the facts and what happens next, and a short brand sign-off. Optional
   `discord_alt_text` (at most 1,024, one per attachment, separated by `|`).
@@ -540,11 +561,14 @@ Never drop slides to fit a platform's image cap.
 - **Bluesky**: the deck Reel. Bluesky shows at most 4 images, so photos would drop slides. If the
   Reel failed to render, send the slides only when the deck has 4 or fewer, otherwise report
   Bluesky BLOCKED with that reason.
-- **Pinterest**: the Pinterest copy of the deck Reel, `deck_reel_pinterest.mp4`, as a video pin
-  (vertical video is Pinterest's native format, 4 s to 15 min). Never pin `deck_reel.mp4`, whose
-  library track got a pin muted on December 3rd, 2026. If the Pinterest copy failed to render, a
-  deck of 5 or fewer slides goes as one carousel pin, otherwise report Pinterest BLOCKED with that
-  reason.
+- **Pinterest**: the tall 2:3 pin (1000x1500) built over this edition's own cover art,
+  `python3 scripts/pinterest_pin.py pin --art <edition-scratch>/plates/slide-01-plate.png --title "<on-pin hook>" --subtitle "<one short dek>" --accent "<deck accent>" --out <edition-scratch>/pin.png`.
+  The hook is a short explainer line set large (it refuses a hook that only fits under 64 px, and
+  deepens the wash until the title measures 4.5 to 1), and the pin goes as one image. The helper
+  refuses any other Pinterest image, a slide or a square included, because only the builder writes
+  the `.pin.json` record it checks. If the plate or the pin fails, pin the silent
+  `deck_reel_pinterest.mp4` instead. Never pin `deck_reel.mp4`, whose library track got a pin muted
+  on December 3rd, 2026.
 - **Telegram**: every slide as one album (up to 10 images, each at most 10 MB). A deck of more than
   10 slides sends the deck Reel instead (at most 50 MB).
 - **Discord**: every slide as attachments on one message (up to 10, each at most 10 MB and 25 MB in
@@ -553,8 +577,8 @@ Never drop slides to fit a platform's image cap.
 
 Manifest example (shape only): `"platform": "threads", "placement": "feed", "segment_index": 0,
 "media_type": "photos", "media": [all slides in order], "title": "<Threads post>",
-"options": {"first_comment": "<one line> https://texasaidocket.com/<page>"}`, or for Pinterest `"media_type": "video",
-"media": [the Pinterest copy of the deck Reel], "title": "<pin title>", "options": {"pinterest_description": "<...>"}`.
+"options": {"first_comment": "<one line> https://texasaidocket.com/<page>"}`, or for Pinterest `"media_type": "photos",
+"media": [pin.png], "title": "<pin title>", "options": {"pinterest_description": "<...>"}`.
 
 **Evidence.** Poll the original request like any other platform and record each post ID and its
 permalink when the provider returns one (threads.com, bsky.app, pinterest.com, t.me,
@@ -778,7 +802,8 @@ piece its own agent and brief, and review the frames at full size before you acc
 never the same text pasted: LinkedIn for builders and decision makers, Facebook and Instagram
 conversational, TikTok short and spoken, YouTube a title plus a description, X one sharp line,
 Bluesky plain and direct, Telegram a bold headline and two lines, Pinterest a searchable title and
-description. Write them in `out/velocity/<day>/<n>/copy_platforms.json` as `{"platforms": {...}}` and
+description (`"pinterest": {"title": ..., "description": ...}`, held to the helper's Pinterest search
+check). Write them in `out/velocity/<day>/<n>/copy_platforms.json` as `{"platforms": {...}}` and
 run `python3 scripts/velocity/velocity.py check-copy` on it; it must exit 0 before anything uploads.
 The owner's rules, enforced there and here: no em dashes, colons or semicolons, about 10% fewer
 commas than you would use, never the word "pattern", never "it's not X, it's Y", no follow-for-more
@@ -799,9 +824,14 @@ upload, durable claims, receipts, reconciliation):
   `youtube_description`, the reel JSON's `music.credit` in the description when it has one), and
   `reel_facebook.mp4`, the Reel itself with its music and sidecar, to Facebook (Reel), crediting the
   music only when `music.credit` is non-empty;
-- the hero art to X, Bluesky and Telegram;
-- a silent pin to Pinterest: the hero art, or `reel_pinterest.mp4` when the story is motion first,
-  on the brand board, linked to the story's page on texasaidocket.com when one exists;
+- Telegram first (owner, December 6th, 2026): submit the Telegram post before every other platform
+  of the post (the plan's `submit_order`); the helper gives it that part of the day's earliest slot;
+- the hero art to Telegram, X and Bluesky;
+- the 2:3 pin to Pinterest, built over the post's own word-free plate with
+  `python3 scripts/pinterest_pin.py pin --art out/velocity/<day>/<n>/scene-01-plate.png --title ... --subtitle ... --accent ... --out out/velocity/<day>/<n>/pin.png`,
+  never the hero art or a scene as it is, and `reel_pinterest.mp4` only when the pin cannot be built.
+  The helper picks its topic board and refuses a pin without a story page, so a post nothing on the
+  site covers goes everywhere but Pinterest;
 - every manifest of the post names its best page on the site as `site_page` (the record, bill,
   agency purchase, place or topic hub, or article that covers it, checked to exist under `docs/`),
   so the helper's first comment, pin link and Telegram link send readers there (owner, December
