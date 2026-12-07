@@ -1736,8 +1736,24 @@ class VelocityTests(unittest.TestCase):
         slot, note = self.w.plan_velocity_x('velocity-2026-12-07-1', now, ten)
         self.assertIsNotNone(slot)
         self.assertTrue(self.w.x_window_ok(ten, slot, self.w.X_ROLLING_CAP))
-        self.assertEqual(slot, self.at(2026, 12, 7, 16, 0))  # 10 AM, when the oldest ages out, not dropped
+        # 10:15 AM, the first quarter hour once the oldest has aged out with the edge margin, not dropped
+        self.assertEqual(slot, self.at(2026, 12, 7, 16, 15))
         self.assertIn('real cap of 10', note)
+
+    def test_x_slot_never_sits_on_the_24_hour_edge(self):
+        # December 7th, 2026: yesterday's 9:00 AM post went out at 9:00:32, and a post at 9:00:00
+        # today would have been the 11th inside Upload-Post's rolling 24 hours.
+        known = [self.at(2026, 12, 6, 15, 0) + rest.post_windows.timedelta(seconds=32)]
+        known += [self.at(2026, 12, 6, 16, 15) + rest.post_windows.timedelta(minutes=50 * k) for k in range(8)]
+        known.append(self.at(2026, 12, 7, 14, 0))
+        self.assertFalse(self.w.x_window_ok(known, self.at(2026, 12, 7, 15, 0), self.w.X_ROLLING_CAP))
+        self.assertFalse(self.w.x_window_ok(known, self.at(2026, 12, 7, 15, 5), self.w.X_ROLLING_CAP))
+        self.assertTrue(self.w.x_window_ok(known, self.at(2026, 12, 7, 15, 15), self.w.X_ROLLING_CAP))
+        # A pending post scheduled at exactly 9:00:00 yesterday counts too, though it reads as 24 hours old.
+        pending = [self.at(2026, 12, 6, 15, 0)] + known[1:]
+        self.assertFalse(self.w.x_window_ok(pending, self.at(2026, 12, 7, 15, 0), self.w.X_ROLLING_CAP))
+        slot, _ = self.w.plan_velocity_x('velocity-2026-12-07-1', self.at(2026, 12, 7, 13, 0), pending)
+        self.assertGreaterEqual(slot - pending[0], rest.post_windows.timedelta(hours=24, minutes=10))
 
     def test_upload_reads_the_live_x_count_and_schedules(self):
         now = self.at(2026, 12, 7, 5, 30)
