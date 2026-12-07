@@ -69,6 +69,141 @@ LIMITS = {"x": 280, "bluesky": 300, "telegram": 900, "pinterest": 800, "linkedin
           "facebook": 2200, "instagram": 2200, "tiktok": 2200, "youtube": 5000}
 
 
+# HERO-POST DEPTH ON EVERY POST (owner, December 7th, 2026, on the three a day: "when I give you tasks
+# that include doing multiple posts... your quality drops like 50%", and "every single post that you do,
+# I don't care if it's big or small... it has to be just brilliantly polished, it can't just be slop").
+# LinkedIn is the hero platform: an Alaska LinkedIn commenter the day before said people cover data
+# centers "without just doing AI videos", which the owner read as a video with AI tells. So each
+# velocity post is held to the daily film's standard (story-specific illustration, a new picture
+# every few seconds, no text-card slideshow), and the checks below make that the floor in code:
+#   * DEPTH: the reporting depth of the caption on the platforms people read (LinkedIn most);
+#   * SCENES: enough pictures for the video, short words on them, and no picture used twice;
+#   * REVIEW: an independent reviewer passed every scene and the hero art at full size, naming no
+#     AI tell from AI_TELLS. `approve` writes approved.json with each file's SHA-256, and the upload
+#     helper refuses any velocity media that file does not name.
+DEPTH = {"linkedin": (900, 3), "facebook": (300, 2), "instagram": (250, 2)}
+SCENES = (6, 10)
+HEADLINE_WORDS = 8
+KICKER_WORDS = 4
+NEAR_DUPLICATE = 6.0  # mean absolute difference, 0 to 255, of two 48x60 greyscale thumbnails
+AI_TELLS = ("warped_or_garbled_text", "generic_ai_face", "broken_anatomy_or_hands", "uncanny_motion",
+            "filler_visual", "stock_or_template_look", "text_card_slide", "real_likeness_or_brand_mark",
+            "wrong_fact_on_screen")
+
+
+def depth_problems(platform: str, text) -> list[str]:
+    if platform not in DEPTH or not isinstance(text, str):
+        return []
+    chars, paras = DEPTH[platform]
+    found = []
+    body = text.strip()
+    if len(body) < chars:
+        found.append(f"{platform} copy is {len(body)} characters; a velocity post carries hero-post "
+                     f"reporting depth there ({chars} or more)")
+    count = len([p for p in re.split(r"\n\s*\n", body) if p.strip()])
+    if count < paras:
+        found.append(f"{platform} copy has {count} paragraph{'s' if count != 1 else ''}; it needs {paras} or more")
+    return found
+
+
+def scene_files(folder: Path) -> list[Path]:
+    return sorted(p for p in Path(folder).glob("scene-*.png") if not p.stem.endswith("-plate"))
+
+
+def thumb(path: Path):
+    from PIL import Image
+    import numpy as np
+    with Image.open(path) as im:
+        return np.asarray(im.convert("L").resize((48, 60)), dtype=float)
+
+
+def scene_problems(scenes: list[Path], copy: dict, plates_dir: Path | None) -> list[str]:
+    """The video's floor before it renders: scene count, short words on each picture, no repeat."""
+    found = []
+    low, high = SCENES
+    if not low <= len(scenes) <= high:
+        found.append(f"the video has {len(scenes)} scenes; a velocity video has {low} to {high}, a new picture every few seconds")
+    rows = copy.get("slides", []) if isinstance(copy, dict) else []
+    if len(rows) != len(scenes):
+        found.append(f"copy.json has {len(rows)} scene rows for {len(scenes)} scenes")
+    for row in rows:
+        n = row.get("n", "?")
+        if len(str(row.get("headline", "")).split()) > HEADLINE_WORDS:
+            found.append(f"scene {n} sets more than {HEADLINE_WORDS} words on the picture; the picture "
+                         "tells it and the voice carries the rest")
+        if len(str(row.get("kicker", "")).split()) > KICKER_WORDS:
+            found.append(f"scene {n} kicker is over {KICKER_WORDS} words")
+    pics = [(p, (Path(plates_dir) / (p.stem + "-plate.png")) if plates_dir else p) for p in scenes]
+    missing = [str(plate.name) for _, plate in pics if not plate.is_file()]
+    if missing:
+        found.append("word-free plate missing for " + ", ".join(missing))
+        return found
+    thumbs = [(p.name, thumb(plate)) for p, plate in pics]
+    for i in range(len(thumbs)):
+        for j in range(i + 1, len(thumbs)):
+            diff = float(abs(thumbs[i][1] - thumbs[j][1]).mean())
+            if diff < NEAR_DUPLICATE:
+                found.append(f"{thumbs[j][0]} is the same picture as {thumbs[i][0]} (difference {diff:.1f}); "
+                             "every scene is its own drawing")
+    return found
+
+
+def review_problems(review: dict, scene_count: int) -> list[str]:
+    """An independent reviewer's verdict on every scene and the hero art, at full size."""
+    found = []
+    if not isinstance(review, dict) or not str(review.get("reviewer", "")).strip():
+        return ["review.json must name its reviewer, an agent that did not draw the post"]
+    entries = list(review.get("scenes") or [])
+    seen = {e.get("n") for e in entries if isinstance(e, dict)}
+    if seen != set(range(1, scene_count + 1)):
+        found.append(f"review.json covers scenes {sorted(x for x in seen if isinstance(x, int))}, not 1 to {scene_count}")
+    hero = review.get("hero")
+    if not isinstance(hero, dict):
+        found.append("review.json has no verdict on the hero art")
+    for label, entry in [(f"scene {e.get('n')}", e) for e in entries if isinstance(e, dict)] + \
+                        ([("hero art", hero)] if isinstance(hero, dict) else []):
+        if entry.get("verdict") != "pass":
+            found.append(f"{label} did not pass review: {entry.get('note', 'no note')}")
+        tells = entry.get("ai_tells")
+        if not isinstance(tells, list):
+            found.append(f"{label} review lists no ai_tells (an empty list means none seen)")
+        elif tells:
+            found.append(f"{label} shows AI tells: " + ", ".join(map(str, tells)))
+        if entry.get("story_specific") is not True:
+            found.append(f"{label} is not drawn for this story")
+    unknown = {t for e in entries + ([hero] if isinstance(hero, dict) else []) if isinstance(e, dict)
+               for t in (e.get("ai_tells") or []) if t not in AI_TELLS}
+    if unknown:
+        found.append("unknown AI tells " + ", ".join(sorted(map(str, unknown))) + "; use the names in AI_TELLS")
+    return found
+
+
+APPROVED = "approved.json"
+APPROVED_MEDIA = ("reel.mp4", "reel_facebook.mp4", "reel_pinterest.mp4", "pin.png")
+
+
+def approve(folder: Path, edition_id: str) -> dict:
+    """Check the post's scenes and its review, then record the SHA-256 of every file it may upload."""
+    folder = Path(folder)
+    copy = json.loads((folder / "copy.json").read_text())
+    scenes = scene_files(folder)
+    problems = scene_problems(scenes, copy, folder)
+    review_path = folder / "review.json"
+    problems += review_problems(json.loads(review_path.read_text()) if review_path.is_file() else {}, len(scenes))
+    heroes = sorted(p for p in folder.glob("hero.*") if p.suffix.lower() in {".png", ".jpg", ".jpeg"})
+    if len(heroes) != 1:
+        problems.append(f"the post needs exactly one hero.png or hero.jpg, found {len(heroes)}")
+    if not (folder / "reel.mp4").is_file():
+        problems.append("reel.mp4 is missing")
+    if problems:
+        raise SystemExit("velocity: not approved\n- " + "\n- ".join(problems))
+    files = {p.name: sha256(p) for p in [*(folder / n for n in APPROVED_MEDIA), *heroes] if p.is_file()}
+    record = {"edition_id": edition_id, "approved_at": datetime.now(timezone.utc).isoformat(),
+              "reviewer": json.loads(review_path.read_text())["reviewer"], "files": files}
+    (folder / APPROVED).write_text(json.dumps(record, indent=1))
+    return record
+
+
 def pool() -> list[dict]:
     return json.loads(POOL_FILE.read_text())["tracks"]
 
@@ -189,6 +324,7 @@ def copy_problems_text(platform: str, text: str) -> list[str]:
     if not isinstance(text, str):
         return [label + " must be text"]
     problems = rest.public_copy_problems(label, text, LIMITS[platform])
+    problems += depth_problems(platform, text)
     if rest.follow_line_free(text) != text:
         problems.append(label + " carries a follow-for-more line")
     if re.search(r"\bfollow (?:us|for more)\b|\bstay tuned\b", text, re.I):
@@ -325,6 +461,10 @@ def reel(slides, out, copy, plates_dir, track: dict, pinterest_out=None) -> dict
     """Build the story video with deck_reel.py, crediting this post's own track (or, on the day's
     Lyria turn, playing a fresh beat with no credit)."""
     import deck_reel
+    problems = scene_problems([Path(x) for x in slides], json.loads(Path(copy).read_text()) if copy else {},
+                              Path(plates_dir) if plates_dir else None)
+    if problems:
+        raise SystemExit("velocity: the video is under the hero-post bar\n- " + "\n- ".join(problems))
     record = dict(track)
     record.setdefault("licence", "CC BY 4.0")
     deck_reel.pick_track = lambda day, lane="deck", registry=None: record
@@ -441,12 +581,62 @@ def self_test() -> int:
 
     clean = {"platforms": {p: f"Austin put an AI model on its permit desk this week, and {p} readers get it first."
                            for p in PLATFORMS}}
+    # Hero-post depth (owner, December 7th, 2026): the feed bodies carry real reporting.
+    para = ("Austin put an AI model on its permit desk this week. The city says the tool reads every residential "
+            "site plan before a reviewer opens it and flags what is missing, so the first call to a builder "
+            "comes with a full list instead of three rounds of corrections spread over six weeks.")
+    why = ("For Texas builders that matters because a permit that sits is a crew that waits. The city says a "
+           "person still signs every approval and the model only sorts and flags.")
+    fair = ("The fair question is what happens when the flag is wrong. Austin says reviewers can overrule it "
+            "and that it will publish error rates after the first quarter.")
+    numbers = ("The city reviewed about 9,000 residential plans last year, and the model was trained on the "
+               "rejection notes from those files rather than on anything a builder submitted for this one.")
+    for p, extra in (("linkedin", f"\n\n{why}\n\n{numbers}\n\n{fair}\n\nWhat would you want a city to publish before you "
+                                   "trusted a model with your permit?\n\n#TexasBuilders"),
+                     ("facebook", f"\n\n{why}"), ("instagram", f"\n\n{why}")):
+        clean["platforms"][p] = para.replace("this week", f"this week ({p})") + extra
     clean["platforms"]["pinterest"] = {
         "title": "How Austin uses AI to review Texas building permits",
         "description": ("Austin put an AI model on its permit desk to sort building permits faster. What the "
                         "city of Austin tool checks, who reviews its calls and what Texas homeowners and "
                         "builders should know before they file.")}
     ok("clean copy passes", not any(check_copy(clean).values()))
+    thin = json.loads(json.dumps(clean))
+    thin["platforms"]["linkedin"] = "Austin put an AI model on its permit desk this week."
+    ok("a one-line LinkedIn caption is refused for depth", any("paragraph" in x or "characters" in x
+                                                               for x in check_copy(thin)["linkedin"]))
+    with tempfile.TemporaryDirectory() as tmp:
+        from PIL import Image
+        folder = Path(tmp)
+        rows = []
+        for i in range(6):
+            art = Image.new("L", (48, 60), 0)
+            art.paste(255, (i * 8, 0, i * 8 + 8, 60))  # each scene a different drawing
+            art.save(folder / f"scene-{i + 1}-plate.png")
+            (folder / f"scene-{i + 1}.png").write_bytes(b"x")
+            rows.append({"n": i + 1, "kicker": "Austin permits", "headline": "The model reads every plan first"})
+        ok("six distinct scenes with short words pass", scene_problems(scene_files(folder), {"slides": rows}, folder) == [])
+        long = [dict(r) for r in rows]
+        long[0]["headline"] = "The city of Austin now uses an AI model to read every single residential site plan"
+        ok("a headline over eight words is refused", bool(scene_problems(scene_files(folder), {"slides": long}, folder)))
+        (folder / "scene-3-plate.png").write_bytes((folder / "scene-2-plate.png").read_bytes())
+        ok("two near-identical scenes are refused", any("duplicate" in x or "same" in x
+                                                        for x in scene_problems(scene_files(folder), {"slides": rows}, folder)))
+        ok("fewer than six scenes are refused", bool(scene_problems(scene_files(folder)[:4], {"slides": rows[:4]}, folder)))
+        good = {"reviewer": "independent review agent",
+                "scenes": [{"n": i + 1, "verdict": "pass", "ai_tells": [], "story_specific": True}
+                           for i in range(6)],
+                "hero": {"verdict": "pass", "ai_tells": [], "story_specific": True}}
+        ok("a clean independent review passes", review_problems(good, 6) == [])
+        tell = json.loads(json.dumps(good))
+        tell["scenes"][2]["ai_tells"] = ["warped_or_garbled_text"]
+        ok("a review that names an AI tell is refused", bool(review_problems(tell, 6)))
+        unnamed = json.loads(json.dumps(good))
+        unnamed["reviewer"] = ""
+        ok("a review with no reviewer is refused", bool(review_problems(unnamed, 6)))
+        missing = json.loads(json.dumps(good))
+        del missing["hero"]
+        ok("a review that skips the hero art is refused", bool(review_problems(missing, 6)))
     bad = json.loads(json.dumps(clean))
     bad["platforms"]["x"] = "Austin's permit desk — now with AI: a pattern emerges"
     bad["platforms"]["bluesky"] = "Follow for a new Texas AI story every day."
@@ -556,6 +746,9 @@ def main() -> int:
     cc.add_argument("copy", type=Path)
     cc.add_argument("--edition", help="velocity-YYYY-MM-DD-N, so its own earlier deliveries never count against it")
     cc.add_argument("--major", help="why this repeat is a major new development (logged); 20 characters or more")
+    ap_ = sub.add_parser("approve", help="check the scenes and review.json, then record approved.json")
+    ap_.add_argument("folder", type=Path)
+    ap_.add_argument("--edition", required=True)
     rc = sub.add_parser("recent")
     rc.add_argument("--days", type=int, default=7)
     a = ap.parse_args()
@@ -577,6 +770,10 @@ def main() -> int:
     elif a.cmd == "reel":
         print(json.dumps(reel(a.slides, a.out, a.copy, a.plates_dir, json.loads(a.track_json.read_text()),
                               a.pinterest_out)))
+    elif a.cmd == "approve":
+        if not post_windows.velocity_parts(a.edition):
+            ap.error("--edition must be velocity-YYYY-MM-DD-N")
+        print(json.dumps(approve(a.folder, a.edition), indent=1))
     elif a.cmd == "check-copy":
         copy = json.loads(a.copy.read_text())
         res = lane_copy_check(copy)

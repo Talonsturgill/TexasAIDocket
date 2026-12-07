@@ -1096,6 +1096,19 @@ def with_bills_ask(repo, platform, placement, title, day=None):
     return out if len(out) <= INSTAGRAM_CAPTION_LIMIT else title
 
 
+VELOCITY_DEPTH = {'linkedin': 900, 'facebook': 300, 'instagram': 250}  # scripts/velocity/velocity.py DEPTH
+
+
+def velocity_media_approved(path, edition_id, digest):
+    record = path.parent / 'approved.json'
+    try:
+        data = json.loads(record.read_text())
+    except (OSError, ValueError):
+        return False
+    return (isinstance(data, dict) and data.get('edition_id') == edition_id
+            and isinstance(data.get('files'), dict) and data['files'].get(path.name) == digest)
+
+
 def build(manifest):
     """Validate a single bound destination and return path, fields, media, identity."""
     require(isinstance(manifest, dict), 'manifest must be an object')
@@ -1176,6 +1189,14 @@ def build(manifest):
         path = Path(item['path'])
         require(path.is_file(), 'media file missing')
         require(file_hash(path) == item['sha256'], 'local media hash mismatch')
+    if velocity:
+        # Hero-post depth on every velocity post (owner, December 7th, 2026: "it has to be just
+        # brilliantly polished, it can't just be slop"). Its media goes out only when
+        # `velocity.py approve` recorded it after an independent review of every scene and the hero art.
+        for item in media:
+            require(velocity_media_approved(Path(item['path']), manifest['edition_id'], item['sha256']),
+                    'velocity media ' + Path(item['path']).name + ' is not in its approved.json '
+                    '(run velocity.py approve after the review)')
     require(isinstance(manifest['title'], str) and manifest['title'].strip(), 'title/caption required')
     options = dict(manifest.get('options', {}))
     allowed = NEW_OPTIONS[platform] | {'first_comment'} if platform in NEW_PLATFORMS else OPTIONS[kind]
@@ -1297,6 +1318,12 @@ def build(manifest):
                                              allowed_comment=comment_ok, x_text=manifest.get('x_text', '')):
             print('caption gate fixed ' + platform + ' ' + line, file=sys.stderr)
         title, options = gated.pop('title'), gated
+        if velocity and platform in VELOCITY_DEPTH and placement == 'feed':
+            body = {'title': title, **options}
+            text = body[caption_gate.body_key(platform, body)].strip()
+            require(len(text) >= VELOCITY_DEPTH[platform],
+                    'a velocity ' + platform + ' post carries hero-post reporting depth (' +
+                    str(VELOCITY_DEPTH[platform]) + ' characters or more, this one is ' + str(len(text)) + ')')
     fields = {'user': user, 'platform[]': platform, 'title': title, **options}
     if kind != 'document':
         fields['async_upload'] = True

@@ -1650,6 +1650,48 @@ class XSeriesTests(unittest.TestCase):
         self.assertEqual(result['fields']['scheduled_date'], '2026-12-03T14:00:00Z')
 
 
+class VelocityApprovalTests(unittest.TestCase):
+    """Hero-post depth (owner, December 7th, 2026): velocity media goes out only when approved."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.hero = Path(self.dir.name) / 'hero.png'
+        self.hero.write_bytes(b'hero art')
+
+    def write(self, files, edition='velocity-2026-12-08-1'):
+        (Path(self.dir.name) / 'approved.json').write_text(json.dumps({'edition_id': edition, 'files': files}))
+
+    def test_media_is_approved_only_by_its_own_record(self):
+        digest = rest.file_hash(self.hero)
+        self.assertFalse(rest.velocity_media_approved(self.hero, 'velocity-2026-12-08-1', digest))
+        self.write({'hero.png': digest})
+        self.assertTrue(rest.velocity_media_approved(self.hero, 'velocity-2026-12-08-1', digest))
+        self.assertFalse(rest.velocity_media_approved(self.hero, 'velocity-2026-12-08-2', digest))
+        self.write({'hero.png': '0' * 64})
+        self.assertFalse(rest.velocity_media_approved(self.hero, 'velocity-2026-12-08-1', digest))
+
+    def test_unapproved_velocity_art_is_refused_before_any_send(self):
+        m = {'repository': 'Talonsturgill/TexasAIDocket', 'edition_id': 'velocity-2026-12-08-1',
+             'user': 'default', 'platform': 'x', 'placement': 'feed', 'segment_index': 0,
+             'media_type': 'photos', 'media': [{'path': str(self.hero), 'sha256': rest.file_hash(self.hero)}],
+             'title': 'Austin just put an AI model on its permit desk.'}
+        with self.assertRaisesRegex(ValueError, 'approved.json'):
+            rest.build(m)
+
+    def test_a_one_line_velocity_linkedin_caption_is_refused(self):
+        with patch.object(rest, 'velocity_media_approved', return_value=True):
+            m = {'repository': 'Talonsturgill/TexasAIDocket', 'edition_id': 'velocity-2026-12-08-1',
+                 'user': 'default', 'platform': 'linkedin', 'placement': 'feed', 'segment_index': 0,
+                 'media_type': 'video', 'media': [{'path': str(MEDIA), 'sha256': SHA}],
+                 'title': ('Austin just put an AI model on its permit desk, and the city says it reads every site '
+                           'plan first so reviewers start with a list of what is missing. That is the whole '
+                           'post, one paragraph of headline with no reporting behind it at all, which is what '
+                           'the owner called slop on December 7th, 2026.')}
+            with self.assertRaisesRegex(ValueError, 'hero-post reporting depth'):
+                rest.build(m)
+
+
 class VelocityTests(unittest.TestCase):
     """Velocity lane (owner, December 6th, 2026): three fresh-story posts a day. Offline."""
 
@@ -1664,10 +1706,26 @@ class VelocityTests(unittest.TestCase):
         day = patch.object(rest, 'central_today', return_value=date(2026, 12, 8))  # a Tuesday
         day.start()
         self.addCleanup(day.stop)
+        approved = patch.object(rest, 'velocity_media_approved', return_value=True)  # VelocityApprovalTests holds it
+        approved.start()
+        self.addCleanup(approved.stop)
 
     @staticmethod
     def at(*parts):
         return rest.datetime(*parts, tzinfo=rest.timezone.utc)
+
+    DEEP = ('Austin just put an AI model on its permit desk. The city says the tool reads each site plan '
+            'before a reviewer opens it and flags the missing pages that send most applications back. '
+            'Builders in the city waited a median of 41 days for a first review this fall, by the '
+            'city\'s own dashboard.\n\n'
+            'The model does not approve anything. It sorts plans into complete and incomplete piles and '
+            'writes a short list of what is missing, and a reviewer reads that list before the plan '
+            'moves on. The city plans to publish how often reviewers overrule it.\n\n'
+            'For a small builder a returned plan costs weeks and a resubmission fee. If the flags are '
+            'right most of the time the first review gets shorter for everyone in the line. If they '
+            'are wrong the line gets longer and nobody can see why, which is the harder problem for a '
+            'city that sells the tool as a time saver to the people paying the fees.\n\n'
+            'Which number would you want the city to publish first? #Texas #AI #Permits')
 
     def post(self, platform='linkedin', n=1, kind=None, repo='TexasAIDocket', day='2026-12-07'):
         kind = kind or ('video' if platform in {'linkedin', 'facebook', 'instagram', 'tiktok', 'youtube'} else 'photos')
@@ -1679,7 +1737,8 @@ class VelocityTests(unittest.TestCase):
         return {'repository': 'Talonsturgill/' + repo, 'edition_id': 'velocity-' + day + '-' + str(n),
                 'user': 'default', 'platform': platform, 'placement': 'feed', 'segment_index': 0,
                 'media_type': kind, 'media': self.video if kind == 'video' else self.art,
-                'title': 'Austin just put an AI model on its permit desk.', 'options': options}
+                'title': self.DEEP if platform in rest.VELOCITY_DEPTH else 'Austin just put an AI model on its permit desk.',
+                'options': options}
 
     def test_ids_parse_and_refuse_bad_shapes(self):
         self.assertEqual(self.w.velocity_parts('velocity-2026-12-07-3'), (date(2026, 12, 7), 3))
@@ -1724,7 +1783,7 @@ class VelocityTests(unittest.TestCase):
 
     def test_no_bills_ask_on_velocity_posts(self):
         m = self.post('instagram')
-        m['options'] = {'description': 'Austin just put an AI model on its permit desk.'}
+        m['options'] = {'description': self.DEEP}
         _, fields, _, _ = rest.build(m)
         self.assertNotIn('BILLS', fields['description'])
 

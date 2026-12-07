@@ -16,6 +16,20 @@ communications retain their existing restrictions.
 
 
 
+## Every Texas post passes the caption gate, one-offs included (owner, December 7th, 2026)
+
+Any session in this repository that posts for Texas AI Docket, a one-off or a hand-built post
+included, sends through `scripts/upload_post_rest.py`, which runs `scripts/caption_gate.py` on every
+field before anything leaves. A post that cannot go through the helper is checked first with
+`python3 scripts/caption_gate.py args <upload-arguments.json> --write` and sent only on exit 0,
+with the fields that command wrote. Never call Upload-Post's upload tools directly with copy the
+gate has not seen. The nightly `caption_gate.py audit --hours 30 --fix` reads every published Texas
+post back and fixes what slipped, but that is the net, not the gate. The owner, the same day:
+"every single post that you do, I don't care if it's big or small... it has to be just brilliantly
+polished". A one-off is held to the velocity lane's hero depth in `prompts/daily_routine.md`
+(LinkedIn 900 characters or more in three paragraphs, story illustration reviewed before it posts).
+
+
 ## Physical render routes, effective October 17th, 2026
 
 Read `prompts/carousel_studio.md`. It replaces the single hero object and GPU-only quotas in
