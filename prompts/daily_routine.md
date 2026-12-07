@@ -3602,7 +3602,7 @@ The checklist:
    Bluesky, LinkedIn, TikTok, Telegram and X with no failures, with three to five sourced moves.
 8. **Coverage record** on texasaidocket.com updated today, with no covered lead presented as new.
 9. **Homepage "Open now" panel** shows only verified deadlines that are still open, the federal
-   comment window that runs until January 19th, 2027 among them while it is open.
+   comment window that runs until January 19 among them while it is open.
 10. **View tracker.** The daily view scorecard refreshed in the last 26 hours with real per-post
     views, and last night's film and deck runs read its directive.
 11. **Pinterest silence.** Every Texas video pin used the silent copy, every other platform's copy
