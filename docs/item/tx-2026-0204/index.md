@@ -1,6 +1,6 @@
-# Saronic breaks ground at the Port of Brownsville on Port Alpha, a shipyard built to make autonomous and crewed ships, on a Cameron County abatement
+# Saronic signs a $60 million steel automation contract for Port Alpha, its Brownsville shipyard for autonomous and crewed ships
 
-Saronic Technologies broke ground on September 30th on Port Alpha. It is a shipyard at the Port of Brownsville that the company says will build autonomous and crewed ships. Navy landing craft are among the first. The company calls the yard itself software defined. Its release states the size of the site and the investment. It also gives the first phase's quay and build positions and the longest vessel the yard can build. In June the Cameron County Commissioners Court approved a property tax abatement for the project. The Texas Tribune reported it at 95 percent over 20 years. The agreement carries a local hiring requirement and shrinks if the jobs fall short. Opponents told the court it would take money from public schools. The county's own agenda for that vote is a scanned file, so the abatement's terms here rest on the Tribune's account.
+On December 3rd, 2026 Pemamek, a welding and production automation company headquartered in Finland, announced a $60 million contract with Saronic Technologies. Pemamek will supply fully automated steel fabrication lines for Port Alpha, the shipyard Saronic is building at the Port of Brownsville. The lines will make steel panels and subassemblies for ship hulls and decks. They automate material handling, cutting and welding, and ship design data will feed directly into the fabrication equipment. The agreement was signed at the International WorkBoat Show in New Orleans. The lines form the first stage of the yard's automation plans. Saronic broke ground on Port Alpha on September 30th, 2026 and says the yard will build autonomous and crewed ships. Navy landing craft are among the first. The company calls the yard itself software defined. Its release states the size of the site and the investment. It also gives the longest vessel the yard can build. In June the Cameron County Commissioners Court approved a property tax abatement for the project. The Texas Tribune reported it at 95 percent over 20 years. The agreement carries a local hiring requirement and shrinks if the jobs fall short. Opponents told the court it would take money from public schools. The county's own agenda for that vote is a scanned file, so the abatement's terms here rest on the Tribune's account.
 
 - Topic: defense-and-federal
 - Decided by: Cameron County Commissioners Court (county)
@@ -11,11 +11,12 @@ Saronic Technologies broke ground on September 30th on Port Alpha. It is a shipy
 - Public access: Write to the decider
 - Take part: https://www.cameroncountytx.gov/commissioners-court-agendas/
 
-- Last checked: 2026-11-29
+- Last checked: 2026-12-07
 
 ## Dates
 
 - 2026-09-30 · effective: Groundbreaking at the Port of Brownsville, the date of Saronic's release
+- 2026-12-03 · signed: Pemamek announces its contract to supply automated steel fabrication lines for Port Alpha
 
 ## How this decision moved
 
@@ -38,6 +39,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-22 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-25 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · Saronic's Port Alpha shipyard at the Port of Brownsville still reads as under way.
+- 2026-12-07 · Pemamek announced on December 3rd, 2026 a contract to supply automated steel fabrication lines for Saronic's Port Alpha shipyard in Brownsville.
 
 ## Evidence
 
@@ -132,4 +134,64 @@ Source (journalism): https://www.texastribune.org/2026/06/18/tax-abatement-saron
 > Opponents also said the abatement would take away money from public schools.
 
 Source (journalism): https://www.texastribune.org/2026/06/18/tax-abatement-saronic-brownsville-texas/
+
+### Pemamek signed a $60 million contract with Saronic.
+
+> has signed a $60 million contract with U.S.-based Saronic
+
+Source (primary_corporate): https://news.cision.com/pemamek/r/pemamek-awarded--60-million-contract-for-saronic-s-next-generation-u-s--shipyard,c4432533
+
+### The contract covers fully automated steel fabrication lines for Port Alpha.
+
+> to supply fully automated steel fabrication lines for Port Alpha,
+
+Source (primary_corporate): https://news.cision.com/pemamek/r/pemamek-awarded--60-million-contract-for-saronic-s-next-generation-u-s--shipyard,c4432533
+
+### Port Alpha is under construction in Brownsville.
+
+> next-generation shipyard under construction in Brownsville, Texas.
+
+Source (primary_corporate): https://news.cision.com/pemamek/r/pemamek-awarded--60-million-contract-for-saronic-s-next-generation-u-s--shipyard,c4432533
+
+### Pemamek is headquartered in Finland.
+
+> operates through its headquarters in Finland,
+
+Source (primary_corporate): https://news.cision.com/pemamek/r/pemamek-awarded--60-million-contract-for-saronic-s-next-generation-u-s--shipyard,c4432533
+
+### Pemamek describes itself as a welding and production automation company.
+
+> is a global leader in welding and production automation for heavy industries.
+
+Source (primary_corporate): https://news.cision.com/pemamek/r/pemamek-awarded--60-million-contract-for-saronic-s-next-generation-u-s--shipyard,c4432533
+
+### The lines will make steel panels and subassemblies for hulls and decks.
+
+> The production lines will manufacture steel panels and subassemblies for ship hulls and decks.
+
+Source (primary_corporate): https://news.cision.com/pemamek/r/pemamek-awarded--60-million-contract-for-saronic-s-next-generation-u-s--shipyard,c4432533
+
+### The lines automate material handling, cutting and welding.
+
+> will automate key stages including material handling, cutting and welding.
+
+Source (primary_corporate): https://news.cision.com/pemamek/r/pemamek-awarded--60-million-contract-for-saronic-s-next-generation-u-s--shipyard,c4432533
+
+### Ship design data will feed directly into the fabrication equipment.
+
+> Ship design data will feed directly into automated fabrication equipment,
+
+Source (primary_corporate): https://news.cision.com/pemamek/r/pemamek-awarded--60-million-contract-for-saronic-s-next-generation-u-s--shipyard,c4432533
+
+### The agreement was signed at the International WorkBoat Show in New Orleans.
+
+> The agreement was signed at the International WorkBoat Show in New Orleans.
+
+Source (primary_corporate): https://news.cision.com/pemamek/r/pemamek-awarded--60-million-contract-for-saronic-s-next-generation-u-s--shipyard,c4432533
+
+### The lines form the first stage of the yard's automation plans.
+
+> They will form the first stage of Port Alpha
+
+Source (primary_corporate): https://news.cision.com/pemamek/r/pemamek-awarded--60-million-contract-for-saronic-s-next-generation-u-s--shipyard,c4432533
 

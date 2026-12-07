@@ -1,6 +1,6 @@
-# Austin bars its city manager from buying any park camera or drone that depends on artificial intelligence
+# Austin approves a contract for park camera trailers after barring park cameras and drones that depend on artificial intelligence
 
-Austin City Council adopted Resolution No. 20260812-017 on August 12th, 2026. It directs the City Manager to write a Parks Security Implementation Plan. It also directs the manager to acquire and deploy security equipment for city parks and recreation lands. The resolution lists the kinds of equipment contemplated. Security cameras are on that list. So are non-recording drones as first responders. So are lighting and access control and signage and radio. The resolution then forbids the City Manager from considering any camera or drone system that depends on artificial intelligence to conduct surveillance or analysis. Anything acquired has to comply with the surveillance technology ordinance the council adopted in April. Parks with a history of violent crime are prioritized for the first deployment. The City Manager owes a progress update to the Council Climate, Water, Environment, and Parks Committee no later than December 9th, 2026. The resolution sets the date by which the update is owed and does not set a date for a meeting. The April ordinance the resolution points at is City Code Chapter 2-19. It already lists artificial intelligence or machine learning tools among what is not permitted. The exception is whatever the city's own policy allows.
+On December 3rd, 2026 the Austin City Council approved a contract with LiveView Technologies for mobile security cameras and monitoring to curb property crime in city parks. The council's action notes list the item as approved on consent, with a total not to exceed $2,000,000. A November 4th, 2026 memo from the parks director says the department plans to deploy up to 10 solar powered trailers. The memo says the system does not use license plate readers or facial recognition or biometric tracking. It also rules out generative AI talk-downs and agentic AI decision making. Video is deleted after a rolling 60 day period unless exported for an active investigation, and law enforcement has no direct system access. The contract follows Resolution No. 20260812-017, which the council adopted on August 12th, 2026. That resolution directs the City Manager to write a Parks Security Implementation Plan and to acquire security equipment for city parks. Security cameras and non-recording drones are on its list. It forbids the City Manager from considering any camera or drone system that depends on artificial intelligence to conduct surveillance or analysis. Anything acquired has to comply with City Code Chapter 2-19, the surveillance technology ordinance the council adopted in April. Parks with a history of violent crime are prioritized. The City Manager owes a progress update to the Council Climate, Water, Environment, and Parks Committee no later than December 9th, 2026. The resolution sets that date and does not set a meeting.
 
 - Topic: surveillance-and-policing
 - Decided by: Austin City Council (city)
@@ -16,6 +16,7 @@ Austin City Council adopted Resolution No. 20260812-017 on August 12th, 2026. It
 ## Dates
 
 - 2026-08-12 · decided: Resolution No. 20260812-017 adopted and attested by the City Clerk
+- 2026-12-03 · decided: Council approves the LiveView Technologies contract for mobile security cameras in parks on consent
 - 2026-12-09 · ordered: the date by which the resolution orders the City Manager to give the Council Climate, Water, Environment, and Parks Committee a progress update. No meeting is set for it
 
 ## How this decision moved
@@ -54,6 +55,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-05 · The Austin council resolution still bars the City Manager from considering an AI camera or drone system, and the December 9th progress update to the parks committee still stands.
 - 2026-12-06 · The signed resolution still bars the city manager from buying park cameras or drones that depend on AI. It still asks for a progress update to the parks committee by December 9th.
 - 2026-12-07 · The executed resolution still bars the city manager from buying any park camera or drone that depends on AI. The parks committee update is still due by December 9th.
+- 2026-12-07 · On December 3rd, 2026 the council approved a contract with LiveView Technologies for mobile security camera trailers in parks, with a total not to exceed $2,000,000.
 
 ## Evidence
 
@@ -106,4 +108,64 @@ Source (primary_official): https://www.austintexas.gov/council/2026/20260812-reg
 > (B) artificial intelligence or machine learning tools, except as consistent with City policy
 
 Source (primary_official): https://services.austintexas.gov/edims/document.cfm?id=473428
+
+### The council acted on a contract for mobile security cameras and monitoring in parks.
+
+> Authorize a contract for mobile security cameras and monitoring to mitigate property crimes in parks
+
+Source (primary_official): https://services.austintexas.gov/council_meetings/action_notes.cfm?mid=1534
+
+### The contractor is LiveView Technologies.
+
+> for Austin Parks and Recreation with LiveView Technologies d/b/a LVT, for an initial term of three years
+
+Source (primary_official): https://services.austintexas.gov/council_meetings/action_notes.cfm?mid=1534
+
+### The total contract amount may not exceed $2,000,000.
+
+> for a total contract amount not to exceed $2,000,000.
+
+Source (primary_official): https://services.austintexas.gov/council_meetings/action_notes.cfm?mid=1534
+
+### The action notes record the item as approved on consent.
+
+> Approved on Consent
+
+Source (primary_official): https://services.austintexas.gov/council_meetings/action_notes.cfm?mid=1534
+
+### The memo plans up to 10 mobile trailers.
+
+> to deploy up to 10 mobile trailers based on operational need.
+
+Source (primary_official): https://services.austintexas.gov/edims/document.cfm?id=486564
+
+### The trailers are solar powered.
+
+> APR seeks to contract for mobile, solar-powered security trailers.
+
+Source (primary_official): https://services.austintexas.gov/edims/document.cfm?id=486564
+
+### The memo says the system does not use plate readers, facial recognition or biometric tracking.
+
+> The system does not utilize Automated License Plate Readers (ALPR), facial recognition, biometric tracking,
+
+Source (primary_official): https://services.austintexas.gov/edims/document.cfm?id=486564
+
+### The memo also rules out generative AI talk-downs and agentic AI decision making.
+
+> generative AI talk-downs, or agentic AI decision-making.
+
+Source (primary_official): https://services.austintexas.gov/edims/document.cfm?id=486564
+
+### Video is deleted after a rolling 60 day period unless exported for an investigation.
+
+> is automatically deleted after a rolling 60-day period
+
+Source (primary_official): https://services.austintexas.gov/edims/document.cfm?id=486564
+
+### Law enforcement has no direct access to the system.
+
+> Law Enforcement has no direct system access.
+
+Source (primary_official): https://services.austintexas.gov/edims/document.cfm?id=486564
 

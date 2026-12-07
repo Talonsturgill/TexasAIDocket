@@ -1,23 +1,24 @@
-# Judges back El Paso Electric's gas plant for Meta only if other customers don't pay
+# Texas utility regulators approve El Paso Electric's McCloud gas plant for Meta's data center, with other customers held harmless
 
-El Paso Electric asked the Public Utility Commission of Texas to amend its certificate so it can build and own the McCloud facility. It is a 366 MW natural gas plant in northeast El Paso County made of 813 modular gas generators. It would primarily serve a data center being developed by Wurldwide LLC, which the case record says is owned by Meta Platforms. Meta calls the El Paso site an AI data center that can scale to one gigawatt. On September 23rd, 2026 two administrative law judges issued their proposal for decision. They found a need for capacity to serve the data center. They also found the utility did not show the plant is a cost-effective and reliable resource, and did not show it adequately considered alternatives. They recommend approval only if the utility's other retail customers are held harmless from the plant's capital and operating costs, and denial without that condition. The commission decides at an open meeting. El Paso City Council has since authorized a counteroffer seeking a full hold harmless for ratepayers. The utility serves outside the ERCOT region, so no ERCOT large load rule decides who pays here.
+On December 3rd, 2026 the Public Utility Commission of Texas approved El Paso Electric's 366 MW McCloud Generation Facility. It is a natural gas plant in northeast El Paso County made of 813 modular gas generators. It primarily serves a data center being developed by Wurldwide LLC, which the case record says is owned by Meta Platforms. Meta calls the El Paso site an AI data center that can scale to one gigawatt. El Paso Electric says Meta is responsible for the full cost of the plant and the infrastructure needed to serve its data center. It says existing customers will not pay to build or run it. Utility Dive puts the project at about $500 million and reports a hold harmless provision that keeps the utility from recovering its costs from other ratepayers. The utility could later propose adding the plant to its rates, and regulators stressed that doing so would require a full contested proceeding. Utility Dive also reports the plant is slated to start in 2027 as an islanded resource that runs apart from the grid for a bridge period. In September two administrative law judges had recommended approval only if other customers were held harmless. The utility serves outside the ERCOT region, so no ERCOT large load rule decides who pays here.
 
 - Topic: data-centers
 - Decided by: Public Utility Commission of Texas (state-agency)
 - Where: El Paso
 - Statistical areas:
   - El Paso, TX
-- Status: pending
-- Public access: Public meeting
+- Status: decided
+- Public access: Closed
 - Take part: https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59076&ItemMatch=Equal&DocumentType=ALL&SortBy=ItemNumber&SortOrder=Descending
 
-- Last checked: 2026-12-05
+- Last checked: 2026-12-07
 
 ## Dates
 
 - 2025-12-08 · filed: El Paso Electric files its application to amend its certificate for the McCloud facility
 - 2026-07-08 · hearing: Hearing on the merits before two administrative law judges
 - 2026-09-23 · filed: The judges file their proposal for decision with the commission
+- 2026-12-03 · decided: The commission approves the McCloud Generation Facility
 
 ## How this decision moved
 
@@ -45,6 +46,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-29 · The judges' conditional backing of El Paso Electric's gas plant for Meta still awaits a commission order.
 - 2026-12-02 · The judges' recommendation on El Paso Electric's gas plant for Meta still awaits the commission's own order.
 - 2026-12-05 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-12-07 · The Public Utility Commission of Texas approved the McCloud plant on December 3rd, 2026. El Paso Electric says Meta pays its full cost and existing customers will not.
 
 ## Evidence
 
@@ -157,4 +159,52 @@ Source (journalism): https://kvia.com/news/2026/09/28/city-council-authorizes-on
 > El Paso, Texas, will be home to our newest AI-focused data center, which can scale to 1GW and will support our growing AI workload.
 
 Source (primary_corporate): https://about.fb.com/news/2025/10/metas-new-ai-optimized-data-center-el-paso/
+
+### El Paso Electric says the commission approved the 366 megawatt McCloud plant.
+
+> has received approval from the Public Utility Commission of Texas to build the 366-megawatt McCloud Generation Facility
+
+Source (primary_corporate): https://www.einpresswire.com/article/960549398/texas-regulators-approve-el-paso-electric-s-mccloud-generation-facility
+
+### El Paso Electric says Meta is responsible for the full cost of the plant and its serving infrastructure.
+
+> with Meta responsible for the full cost of the plant and the infrastructure needed to serve its data center
+
+Source (primary_corporate): https://www.einpresswire.com/article/960549398/texas-regulators-approve-el-paso-electric-s-mccloud-generation-facility
+
+### El Paso Electric says existing customers will not pay to build or run the plant.
+
+> Existing customers will not pay the costs of building or operating McCloud.
+
+Source (primary_corporate): https://www.einpresswire.com/article/960549398/texas-regulators-approve-el-paso-electric-s-mccloud-generation-facility
+
+### Utility Dive puts the approved project at about $500 million.
+
+> Regulators approved the approximately $500 million project, called the McCloud Generation Facility,
+
+Source (journalism): https://www.utilitydive.com/news/texas-puc-approves-el-paso-electrics-500m-gas-plant-to-serve-meta-data-ce/876401/
+
+### Utility Dive reports a hold harmless provision that keeps the costs off other ratepayers.
+
+> provision preventing the utility from recovering costs for the project from other ratepayers.
+
+Source (journalism): https://www.utilitydive.com/news/texas-puc-approves-el-paso-electrics-500m-gas-plant-to-serve-meta-data-ce/876401/
+
+### Adding the plant to rates later would require a full contested proceeding.
+
+> But regulators stressed that doing so would require a full contested proceeding
+
+Source (journalism): https://www.utilitydive.com/news/texas-puc-approves-el-paso-electrics-500m-gas-plant-to-serve-meta-data-ce/876401/
+
+### The plant is slated to start in 2027 as an islanded resource.
+
+> The plant is slated to begin operation as an islanded generation resource in 2027
+
+Source (journalism): https://www.utilitydive.com/news/texas-puc-approves-el-paso-electrics-500m-gas-plant-to-serve-meta-data-ce/876401/
+
+### El Paso Electric plans to run the plant apart from the grid for a bridge period.
+
+> El Paso Electric plans to operate the McCloud facility separately from the grid
+
+Source (journalism): https://www.utilitydive.com/news/texas-puc-approves-el-paso-electrics-500m-gas-plant-to-serve-meta-data-ce/876401/
 
