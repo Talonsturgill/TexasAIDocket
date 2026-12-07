@@ -73,6 +73,29 @@ def _remove_output_tree(out: Path) -> None:
             time.sleep(delay)
             delay *= 2
 
+def share_cards(items: list, today: str) -> dict:
+    """The page cards, keyed by the path each page declares as its `og:image`.
+
+    The bill tracker, every bill, the record and services all shared the generic flag card
+    until 2026-12-07. Every figure here is counted from the same ledgers the pages print."""
+    n_open = sum(1 for i in items if dk.window_state(i, today) == "open")
+    cards = {
+        RECORD_CARD: {
+            "title": "Texas AI decisions", "kicker": "The record",
+            "sub": (f"{len(items)} votes, permits and laws, each with its source, "
+                    f"ordered by how soon you can act."),
+            "chip": f"{n_open} open to comment now" if n_open else ""},
+        SERVICES_CARD: {
+            "title": "Texas is where it gets built.", "kicker": "Services",
+            "sub": ("AI agents, automations and assistants for Texas, built by the desk "
+                    "behind the Texas AI Docket.")},
+    }
+    bills = bills_ledger()
+    if bills:
+        cards.update(bill_share_cards(bills))
+    return cards
+
+
 def build(out: Path, today: str) -> dict:
     items = dk.load(LEDGER)
     runs = load_runs()
@@ -245,7 +268,7 @@ def build(out: Path, today: str) -> dict:
     # rather than committed by hand and hoped for.
     w(indexnow.KEY_FILE, indexnow.key_file_contents())
 
-    for name, blob in og.files(items, runs).items():
+    for name, blob in og.files(items, runs, share_cards(items, today)).items():
         # The per-decision cards live in their own directory, which has to exist first. The
         # site card sits at the root beside the favicon.
         (out / name).parent.mkdir(parents=True, exist_ok=True)
@@ -566,7 +589,8 @@ def build(out: Path, today: str) -> dict:
 
     w("scan/index.html", scan_page(today))
     w("scan/watch/index.html", watch_page(today))
-    w("services/index.html", services_page(items, today))
+    w("services/index.html", services_page(items, today),
+          {n for n, _ in services_counts()})
     demo_html, demo_numerals = document_demo.render(today)
     w("document-demo.css", document_demo.CSS.read_text(encoding="utf-8"))
     w("document-demo.js", document_demo.JS.read_text(encoding="utf-8"))
@@ -804,6 +828,12 @@ def self_test() -> int:
         str(REPO_ROOT / "tests"), pattern="test_article_edition.py")
     article_result = unittest.TextTestRunner(verbosity=1).run(article_tests)
     check("authored article regression tests", article_result.wasSuccessful())
+    # The 2026-12-07 design and access pass (share cards, the /bills pace chart, the services
+    # counts, nav tap sizes, the sky pause) is held by its own file, run from the same entry.
+    design_tests = unittest.defaultTestLoader.discover(
+        str(REPO_ROOT / "tests"), pattern="test_design_a11y.py")
+    design_result = unittest.TextTestRunner(verbosity=1).run(design_tests)
+    check("design and access regression tests", design_result.wasSuccessful())
 
     # EVERY PAGE WEARS THE SAME STYLESHEET HASH. A 510 page profile found that page() rebuilt
     # the generated theme 510 times only to produce the same ten characters. This assertion

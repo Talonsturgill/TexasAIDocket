@@ -393,13 +393,22 @@ def render(lit: set | None = None, *, title: str = "Texas counties in the record
         # bolted onto a `<path>` does not. The map keeps working with script switched off.
         href = (links or {}).get(name)
         if on and href:
-            node = (f'<a href="{href}" class="cl" aria-label="{name} County, what the record '
-                    f'holds">{node}</a>')
+            # OUT OF THE TAB ORDER, NOT OUT OF REACH (2026-12-07). Up to 246 of these sat in the
+            # tab order inside an SVG marked `role="img"`, which makes its children presentational,
+            # so a keyboard reader pressed Tab 246 times through silence to get past the map. Each
+            # link keeps its name for a screen reader browsing the group, and the page gives the
+            # keyboard one link to the same counties as a list (`LIST_LINK`).
+            node = (f'<a href="{href}" class="cl" tabindex="-1" aria-label="{name} County, '
+                    f'what the record holds">{node}</a>')
         paths.append(node)
 
     bar, miles = scale_bar(scale, dx, dy)
+    linked = any(p.startswith("<a ") for p in paths)
     return (
-        f'<svg class="txmap{" inset" if inset else ""}" viewBox="0 0 {VIEW_W:g} {VIEW_H:g}" role="img" '
+        # A MAP OF LINKS IS A GROUP, NOT AN IMAGE. `role="img"` hides every child from assistive
+        # technology, which is right for a drawing and wrong for 246 destinations.
+        f'<svg class="txmap{" inset" if inset else ""}" viewBox="0 0 {VIEW_W:g} {VIEW_H:g}" '
+        f'role="{"group" if linked else "img"}" '
         f'aria-labelledby="{idprefix}-t" preserveAspectRatio="xMidYMid meet">'
         f'<title id="{idprefix}-t">{title}. '
         # The projection is a property of the drawing and is always true. The SCALE BAR is not
@@ -420,6 +429,18 @@ def render(lit: set | None = None, *, title: str = "Texas counties in the record
         # so the whole survey layer can be hidden in print with one selector.
         f'<g class="survey">{graticule(scale, dx, dy)}{bar}</g></svg>'
     )
+
+
+def list_link(up: str = "") -> str:
+    """The keyboard's way to the map's counties: one link to the same places as a list.
+
+    The county links inside the map are out of the tab order (see `render`), so every page that
+    draws a linked map puts this right after it. `up` is the path back to the site root."""
+    return (f'<p class="maplist" data-prose="data"><a href="{up}place/">'
+            f'{LIST_LINK}</a></p>')
+
+
+LIST_LINK = "Every county on the record, as a list"
 
 
 def lit_from_docket(ledger: Path) -> set:
@@ -485,6 +506,21 @@ def self_test() -> int:
 
     # Determinism is what lets the site claim a byte-equal rebuild.
     check("two renders are byte identical", render(lit={"Hood"}) == render(lit={"Hood"}))
+
+    # THE KEYBOARD TRAP, asserted (2026-12-07). A linked map is a group whose county links sit
+    # outside the tab order, and an unlinked drawing stays an image.
+    linked = render(lit={"Hood", "Ector"}, links={"Hood": "place/county-hood/",
+                                                  "Ector": "place/county-ector/"})
+    anchors = re.findall(r"<a [^>]*>", linked)
+    check("a map of links is a group, not an image",
+          'role="group"' in linked.split(">", 1)[0] and 'role="img"' not in linked.split(">", 1)[0])
+    check("...and none of its county links is a tab stop",
+          len(anchors) == 2 and all('tabindex="-1"' in a for a in anchors), str(anchors))
+    check("...while each keeps the name a screen reader announces",
+          all('aria-label="' in a for a in anchors))
+    check("a map with no links is still an image", 'role="img"' in svg.split(">", 1)[0])
+    check("the keyboard gets one link to the same counties as a list",
+          list_link("../").count("<a ") == 1 and 'href="../place/"' in list_link("../"))
 
     # Matching by FIPS must work as well as by name, since the ledger may carry either.
     check("FIPS lights the same county as its name",

@@ -4,7 +4,8 @@ from __future__ import annotations
 import hashlib
 
 from site_context import (
-    FORM_ACTION, SCHEMA_CTX, SITE_NAME, SITE_URL, _place_slug, all_places, ask_answers,
+    FORM_ACTION, SCHEMA_CTX, SERVICES_CARD, SITE_NAME, SITE_URL, _place_slug, all_places,
+    ask_answers,
     ask_pack, ask_written, csp, dk, e, gridwatch_page, json, page, rel,
     schema, watch_stage, waterwatch_page,
 )
@@ -512,6 +513,24 @@ def watch_page(today: str) -> str:
                 body=watch_stage.body_html(SCAN_RESULT_URL), today=today,
                 canonical="scan/watch/", body_class="stage")
 
+def services_counts() -> list:
+    """The two live counts the services page adds to its proof row, as (figure, label).
+
+    Counted at build time from the bill tracker's ledger and the agency AI ledger, the same
+    files those pages are built from, so the services page can never claim more than they
+    show. A ledger that has not landed yet drops its count rather than printing a zero."""
+    out = []
+    from site_pages.bills import bills_ledger
+    import agency_ai as ag
+    bills = bills_ledger()
+    if bills:
+        out.append((ag.n0(len(bills["bills"])), "AI bills tracked"))
+    buys = [r for r in ag.published(ag.load()) if r.get("kind") == "purchase"]
+    if buys:
+        out.append((ag.n0(len(buys)), "Agency AI purchases read"))
+    return out
+
+
 def services_page(items: list, today: str) -> str:
     """The commercial wing, argued from the record rather than from adjectives.
 
@@ -540,6 +559,11 @@ def services_page(items: list, today: str) -> str:
     finding it about ten times too long: "too many letters on the screen". Each block is now a
     heading and one plain line. The method prose lives on the About page, the facts each offer
     makes are unchanged, and a new sentence here has to earn its place against that bar.
+
+    ONE CARD AND TWO COUNTS ADDED on 2026-12-07, and nothing else, inside that bar. The card
+    speaks to Texas cities, counties and school districts, which already carry AI notice and
+    training duties the record tracks. The counts (`services_counts`) are computed from the
+    bill and agency AI ledgers at build time, like the four beside them.
     """
     proj = dk.project(items, today)
     c = proj["counts"]
@@ -552,6 +576,7 @@ def services_page(items: list, today: str) -> str:
             (c["claims"], "Sources quoted", False),
             (c["counties_touched"], "Counties covered", False),
             (n_topics, "Beats watched daily", True),
+            *((n, label, False) for n, label in services_counts()),
         ))
 
     caps = "".join(
@@ -631,6 +656,12 @@ def services_page(items: list, today: str) -> str:
     <div class="hold"><h3>Measured results</h3><p>Tested against your team's baseline. Then
       expand, revise or stop.</p></div>
   </div>
+  <div class="offers">
+    <div class="offer" id="public-bodies"><span class="tag">For Texas public bodies</span>
+      <h3>The AI notice and training check</h3>
+      <p>A Field Study on the AI duties your city, county or school district already carries,
+      with every duty sourced to the statute.</p></div>
+  </div>
   <div class="ctarow"><a class="cta solid" href="document-demo/">Try the public-source example</a>
     <a class="cta ghost" href="#start">Discuss one workflow</a></div>
 </section>
@@ -698,7 +729,10 @@ def services_page(items: list, today: str) -> str:
     return page(title=f"Services · {SITE_NAME}", depth=1, active="services/",
                 desc="AI systems built for Texas businesses by the desk that publishes the "
                      "Texas AI Docket. Three ways in, priced on a call.",
-                body=body, today=today, canonical="services/", extra_css="finishing.css")
+                body=body, today=today, canonical="services/", extra_css="finishing.css",
+                og_image=SERVICES_CARD,
+                og_alt="Services. Texas is where it gets built. AI agents, automations and "
+                       "assistants built by the desk behind the Texas AI Docket.")
 
 
 
@@ -798,4 +832,4 @@ def _about_bills_line() -> str:
             'with its status and next hearing.</li>\n    ')
 
 
-__all__ = ['county_links', 'grid_page', 'ask_box', 'water_page', 'reservoir_page', 'BOOKING_URL', 'SCAN_WORKER', 'SCAN_ENDPOINT', 'TURNSTILE_SITE_KEY', '_SCAN_JS', 'field', 'scan_page', 'SCAN_RESULT_URL', 'watch_page', 'services_page', 'about_page']
+__all__ = ['county_links', 'grid_page', 'ask_box', 'water_page', 'reservoir_page', 'BOOKING_URL', 'SCAN_WORKER', 'SCAN_ENDPOINT', 'TURNSTILE_SITE_KEY', '_SCAN_JS', 'field', 'scan_page', 'SCAN_RESULT_URL', 'watch_page', 'services_page', 'about_page', 'services_counts']

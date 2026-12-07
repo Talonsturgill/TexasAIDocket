@@ -27,7 +27,8 @@ from pathlib import Path
 
 from site_context import SCHEMA_CTX, SITE_NAME, TITLE_MAX, _cut_words, e, ordinal, page, schema
 
-__all__ = ["bills_index_page", "bill_page", "bills_ledger", "bills_summaries", "bills_odds_page"]
+__all__ = ["bills_index_page", "bill_page", "bills_ledger", "bills_summaries", "bills_odds_page",
+           "bill_share_cards"]
 
 LEDGER = Path(__file__).resolve().parents[3] / "ledger" / "bills" / "tx.json"
 SUMMARIES = LEDGER.parent / "summaries.json"
@@ -639,6 +640,121 @@ _SEARCH_ICON = ('<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><
                 '4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>')
 
 
+def _nth(n: int) -> str:
+    return f"{n}{'th' if 11 <= n % 100 <= 13 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def prefiled_pace(doc: dict, today: str) -> list[dict] | None:
+    """AI bills filed by this point, this session against each past one, counted at build time.
+
+    THE POINT IS THE SAME DISTANCE FROM OPENING DAY. Today's offset from this session's start
+    is applied to each past session's start, and a past bill counts when its first filing date
+    falls on or before that day. The past bills are judged AI by the same caption and subject
+    test (`ai_classify`) that put each bill on this list, run by `odds.Record`. Nothing here is
+    typed: every figure is a `len` of a ledger, and the chart prints only what this returns.
+    None when the past record or the date arithmetic is missing, and then no chart is drawn."""
+    mod, rec = _odds()
+    if mod is None or rec is None:
+        return None
+    tag = (doc.get("session") or {}).get("tag") or "90R"
+    try:
+        offset = mod.offset_of(tag, today)
+    except Exception:  # noqa: BLE001  a bad date drops the chart, never the page
+        return None
+    rows = []
+    for past in rec.sessions:
+        cut = (mod.session_start(past) + _dt.timedelta(days=offset)).isoformat()
+        n = sum(1 for b in rec.bills if b["session"] == past and b["ai"]
+                and b["first"].get("filed") and b["first"]["filed"] <= cut)
+        rows.append({"tag": past, "year": mod.year_of(past), "n": n, "now": False})
+    live = 0
+    for b in (doc.get("bills") or {}).values():
+        filed = mod.stage_dates([(h.get("date") or "", h.get("action") or "")
+                                 for h in b.get("history") or []]).get("filed")
+        if not filed or filed <= today:
+            live += 1
+    rows.append({"tag": tag, "year": mod.year_of(tag), "n": live, "now": True})
+    return {"rows": rows, "offset": offset}
+
+
+def _pace_section(doc: dict, today: str, nums: Nums) -> str:
+    """The headline chart above the list. A table, drawn as bars.
+
+    ONE SERIES, SO ONE HUE. The dataviz rule for a single series is no legend and direct
+    labels, and the current session is set apart by lightness within the brand ember (the
+    validated ordinal pair `--accent-deep` then `--accent`, 4.75 to 1 at the light end on the
+    page ground). THE CHART IS THE TABLE: the figures are real cells a screen reader reads as a
+    table, and the bars are decoration beside them, so there is no second copy to drift."""
+    pace = prefiled_pace(doc, today)
+    if not pace or not any(r["n"] for r in pace["rows"]):
+        return ""
+    rows, offset = pace["rows"], pace["offset"]
+    top = max(r["n"] for r in rows) or 1
+    now = rows[-1]
+    leg = _session_label(doc)
+    days = abs(offset)
+    if offset < 0:
+        when = f"{nums.n(days)} {'day' if days == 1 else 'days'} before the session opens"
+        point = "the same point before each earlier session"
+    else:
+        when = f"{nums.n(days + 1)} {'day' if days == 0 else 'days'} into the session"
+        point = "the same day of each earlier session"
+    body = []
+    for r in rows:
+        label = f"{_nth(int(r['tag'][:-1]))} Legislature"
+        pct = round(100 * r["n"] / top, 2)
+        bar = (f'<span class="pbar{" pnow" if r["now"] else ""}" style="width:{pct}%"></span>'
+               if r["n"] else "")
+        row_cls = ' class="pnowrow"' if r["now"] else ""
+        body.append(
+            f'<tr{row_cls}>'
+            f'<th scope="row">{e(nums.text(str(r["year"])))} <span>{e(nums.text(label))}</span></th>'
+            f'<td class="ptrack" aria-hidden="true">{bar}</td>'
+            f'<td class="pn">{nums.n(r["n"])}</td></tr>')
+    prev = rows[-2] if len(rows) > 1 else None
+    lede = (f"{nums.n(now['n'])} AI bills are filed for the {e(leg)}, {when}. "
+            + (f"At the same point before the {nums.text(str(prev['year']))} session there were "
+               f"{nums.n(prev['n'])}." if prev else ""))
+    return f"""
+<section class="bpace" aria-labelledby="g-pace">
+<h2 id="g-pace">Filed this early</h2>
+<p class="plede">{lede}</p>
+<table class="ptable">
+<caption class="vh">AI bills filed by {when}, this session and at {point}</caption>
+<thead><tr><th scope="col">Session</th><th scope="col"><span class="vh">Bar</span></th><th scope="col" class="pn">AI bills filed</th></tr></thead>
+<tbody>{"".join(body)}</tbody>
+</table>
+<p class="meta pnote" data-prose="data">Counted at each build from the Legislature's own bill files for every session, with the same caption and subject test that puts a bill on this list. A bill that touches AI without naming it there is not counted.</p>
+</section>
+"""
+
+
+def _card_line(b: dict, summary: dict | None) -> str:
+    """The plain line a bill's share card and its card alt text carry."""
+    return _plain_title(summary, Nums()) or _desc_caption(b.get("caption") or "")
+
+
+def bill_share_cards(doc: dict) -> dict:
+    """The share cards for the tracker and every bill, keyed by the path each page declares.
+
+    Until 2026-12-07 all of these pages shared the generic flag card, so a bill posted anywhere
+    looked like a link to the front page. Each bill's card carries its number, its plain line
+    and its stage, all read from the ledger the page itself is built from."""
+    leg = _session_label(doc)
+    summaries = bills_summaries()
+    bills = doc.get("bills") or {}
+    out = {"og/bills.png": {
+        "title": "Texas AI bills", "kicker": f"Texas AI Docket \u00b7 {leg}",
+        "sub": f"Every AI bill filed for the {leg}, in plain English.",
+        "chip": f"{len(bills)} {'bill' if len(bills) == 1 else 'bills'} tracked"}}
+    for b in bills.values():
+        out[f"og/bill-{b['slug']}.png"] = {
+            "title": b["number"], "kicker": f"Texas AI bills \u00b7 {leg}",
+            "sub": _card_line(b, summaries.get(b["slug"])),
+            "chip": b.get("status") or ""}
+    return out
+
+
 def bills_index_page(doc: dict, today: str) -> tuple[str, set]:
     nums = Nums()
     summaries = bills_summaries()
@@ -688,6 +804,7 @@ def bills_index_page(doc: dict, today: str) -> tuple[str, set]:
 <p class="blede">Every AI bill filed for the {e(leg)}, in plain English. Open any bill for its history, its authors and its odds from past sessions.</p>
 <dl class="bstats" data-prose="data">{stats}</dl>
 </header>
+{_pace_section(doc, today, nums)}
 <div class="btools" id="btools" role="search">
   <label class="bfind" for="bsearch"><span class="vh">Find a bill</span>{_SEARCH_ICON}
     <input id="bsearch" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search by bill, topic or author"></label>
@@ -716,6 +833,8 @@ def bills_index_page(doc: dict, today: str) -> tuple[str, set]:
                        if year else f"Texas AI bills, all {total} filed for the {leg} · {SITE_NAME}"),
                 desc=f"Every AI bill filed for the {leg}, with each bill's status, authors, history and next hearing.",
                 body=body, depth=1, active=None, today=today, canonical="bills/", extra_css="bills.css",
+                og_image="og/bills.png",
+                og_alt=e(f"Texas AI bills. Every AI bill filed for the {leg}, {total} in all."),
                 extra_ld=[schema.breadcrumbs(SCHEMA_CTX, [(SITE_NAME, ""), ("Texas AI bills", "bills/")]),
                           schema.collection_node(
                               SCHEMA_CTX, name=f"Texas AI bills, {leg}", path="bills/",
@@ -786,6 +905,9 @@ def bill_page(b: dict, doc: dict, today: str, summary: dict | None = None,
         desc = desc[:152].rsplit(" ", 1)[0] + "..."
     html = page(title=bill_title(b, summary),
                 desc=desc, body=body, depth=2, active=None, today=today,
-                canonical=f"bills/{b['slug']}/", extra_ld=_bill_ld(b, leg))
+                canonical=f"bills/{b['slug']}/", extra_ld=_bill_ld(b, leg),
+                og_image=f"og/bill-{b['slug']}.png",
+                og_alt=e(" ".join(x for x in (f"{number}. {b.get('status') or 'Filed'}.",
+                                              _card_line(b, summary)) if x)))
     return html, nums.allowed
 

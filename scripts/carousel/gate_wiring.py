@@ -104,6 +104,12 @@ NOT_A_GATE = {
                    "--self-test exercises the parser and its --build goes to the network, so "
                    "wiring it into CI would fetch a state register on every pull request. What "
                    "IS checked is its output, through the data center dossiers that read it."),
+    "truetype": ("A glyph reader library, not a checker, and since 2026-12-07 nothing imports "
+                 "it. og.py drew the link card text with it, and its even-odd fill punched "
+                 "the counters out and it could not apply the face's variation axes, so the "
+                 "cards now render through Pillow and FreeType. The file stays because the "
+                 "routine's prompt still runs its self-test, and guards.yml runs it too, so the "
+                 "reader stays correct for any later caller. Retire it with that prompt line."),
 }
 WORKFLOW = REPO_ROOT / ".github" / "workflows" / "guards.yml"
 
@@ -384,11 +390,13 @@ def self_test() -> int:
     # THE IMPORT ROUTE, which is what let `scripts/site` into the census at all.
     ok("the census reaches scripts/site", "site_build" in gates(),
        "the census does not see scripts/site")
+    # The library named here was `truetype` until 2026-12-07, when og.py stopped importing it
+    # (see NOT_A_GATE). `texas_map` is the same shape: a library site_build imports.
     ok("a library reached only by an import is not an orphan",
-       not check(set(), census=["truetype"]),
-       "truetype is imported by site_build and nothing calls it as python3 truetype.py, so "
+       not check(set(), census=["texas_map"]),
+       "texas_map is imported by site_build and nothing calls it as python3 texas_map.py, so "
        "without the import route it reports as an orphan and 21 others report with it")
-    ok("...and the import reader finds that edge", "truetype" in reached({"site_build"}),
+    ok("...and the import reader finds that edge", "texas_map" in reached({"site_build"}),
        f"reached from site_build: {sorted(reached({'site_build'}))[:6]}")
     ok("an unreachable checker is still reported",
        bool(check(set(), workflow="", routine="", census=["site_build"])),
