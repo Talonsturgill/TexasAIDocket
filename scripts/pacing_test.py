@@ -82,7 +82,7 @@ class Pacing(unittest.TestCase):
         clears = pacing.lock_until(refusal, 'youtube')
         self.assertEqual(clears, at('2026-12-09T08:15:00Z'))   # midnight PST plus the margin
         self.assertIsNone(pacing.lock_until(refusal, 'tiktok'))
-        self.assertIsNone(pacing.lock_until(refusal, 'youtube', profile='alaska_ai'))
+        self.assertIsNone(pacing.lock_until(refusal, 'youtube', profile='other_brand'))
         moment, note = pacing.pace('youtube', at('2026-12-08T22:00:00Z'), [], not_before=clears)
         self.assertGreaterEqual(moment, clears)
         self.assertTrue(pacing.in_day(moment), moment)          # 4 PM Central slot stays in the day
@@ -106,7 +106,7 @@ class Pacing(unittest.TestCase):
     def test_schedule_shapes(self):
         tool = {'result': {'scheduled_posts': [{'profile_username': 'default', 'platforms': ['youtube'],
                                                 'scheduled_date': '2026-12-09T13:30:00'},
-                                               {'profile_username': 'alaska_ai', 'platforms': ['youtube'],
+                                               {'profile_username': 'other_brand', 'platforms': ['youtube'],
                                                 'scheduled_date': '2026-12-09T13:40:00'}]}}
         self.assertEqual(pacing.schedule_times(tool, 'youtube'), [at('2026-12-09T13:30:00Z')])
         self.assertEqual(pacing.schedule_times(tool['result'], 'x'), [])
