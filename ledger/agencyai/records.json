@@ -3,7 +3,7 @@
     "version": 1,
     "note": "Texas state agency AI purchases and contracts, read daily from official registers. Rows are never deleted. See scripts/agencyai/collect.py."
   },
-  "checked_at": "2026-12-07",
+  "checked_at": "2026-12-08",
   "baseline": "2026-12-01",
   "sources": {
     "dir_sales": {
@@ -59,7 +59,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -105,7 +105,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -152,7 +152,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -198,7 +198,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -244,11 +244,58 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
           "amount": 4939.2
+        }
+      ]
+    },
+    {
+      "id": "dir-10361-800762",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas Department of Information Resources",
+      "vendor": "PMCS Services, Inc.",
+      "resellers": [],
+      "brands": [
+        "Vulcan Technologies, Inc."
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "Vulcan Technologies, Inc.",
+      "description": "Artificial Intelligence (AI) Products and Services",
+      "contract": "DIR-CPO-5132",
+      "solicitation": "DIR-CPO-TMP-441",
+      "ref": "10361",
+      "amount": 25800.0,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 1,
+      "date": "2026-07-30",
+      "last_order": "2026-07-30",
+      "months": [
+        "202610",
+        "202610"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=10361&contract_number=DIR-CPO-5132",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Artificial Intelligence",
+          "AI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "amount_history": [
+        {
+          "seen": "2026-12-08",
+          "amount": 25800.0
         }
       ]
     },
@@ -291,7 +338,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -338,7 +385,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -385,7 +432,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -431,7 +478,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -477,11 +524,57 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
           "amount": 16843.4
+        }
+      ]
+    },
+    {
+      "id": "dir-26-041-f2fbee",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas Racing Commission",
+      "vendor": "Carahsoft Technology Corporation",
+      "resellers": [],
+      "brands": [
+        "Anthropic"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "Anthropic",
+      "description": "Software, Commercial Off-the-Shelf (COTS) and Related Services",
+      "contract": "DIR-CPO-5687",
+      "solicitation": "DIR-CPO-TMP-570",
+      "ref": "26-041",
+      "amount": 14504.0,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 2,
+      "date": "2026-08-27",
+      "last_order": "2026-08-27",
+      "months": [
+        "202610",
+        "202610"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=26-041&contract_number=DIR-CPO-5687",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Anthropic"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "amount_history": [
+        {
+          "seen": "2026-12-08",
+          "amount": 14504.0
         }
       ]
     },
@@ -519,7 +612,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -561,7 +654,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -603,7 +696,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -650,7 +743,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -696,7 +789,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -738,7 +831,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -785,7 +878,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -831,7 +924,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -877,7 +970,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -924,7 +1017,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -971,7 +1064,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -1013,7 +1106,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -1055,7 +1148,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -1097,7 +1190,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -1144,7 +1237,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -1190,7 +1283,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -1232,7 +1325,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -1279,11 +1372,57 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
           "amount": 25500000.03
+        }
+      ]
+    },
+    {
+      "id": "dir-76-0000532-9adc47",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas Permanent School Fund",
+      "vendor": "Carahsoft Technology Corporation",
+      "resellers": [],
+      "brands": [
+        "Anthropic"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "Anthropic",
+      "description": "Software, Commercial Off-the-Shelf (COTS) and Related Services",
+      "contract": "DIR-CPO-5687",
+      "solicitation": "DIR-CPO-TMP-570",
+      "ref": "76-0000532",
+      "amount": 98000.0,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 1,
+      "date": "2026-09-03",
+      "last_order": "2026-09-03",
+      "months": [
+        "202610",
+        "202610"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=76-0000532&contract_number=DIR-CPO-5687",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "Anthropic"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "amount_history": [
+        {
+          "seen": "2026-12-08",
+          "amount": 98000.0
         }
       ]
     },
@@ -1325,7 +1464,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -1362,7 +1501,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-08"
     },
     {
       "id": "dir-contract-cpo-5132",
@@ -1393,7 +1532,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-08"
     },
     {
       "id": "dir-contract-cpo-5134",
@@ -1424,7 +1563,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-08"
     },
     {
       "id": "dir-contract-cpo-5138",
@@ -1455,7 +1594,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-08"
     },
     {
       "id": "dir-contract-cpo-5139",
@@ -1486,7 +1625,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-08"
     },
     {
       "id": "dir-contract-cpo-5140",
@@ -1517,7 +1656,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-08"
     },
     {
       "id": "dir-contract-cpo-5149",
@@ -1548,7 +1687,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-08"
     },
     {
       "id": "dir-contract-cpo-5150",
@@ -1579,7 +1718,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-08"
     },
     {
       "id": "dir-contract-cpo-5153",
@@ -1610,7 +1749,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-08"
     },
     {
       "id": "dir-contract-cpo-5155",
@@ -1641,7 +1780,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-08"
     },
     {
       "id": "dir-contract-cpo-5156",
@@ -1672,7 +1811,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-08"
     },
     {
       "id": "dir-contract-cpo-5160",
@@ -1703,7 +1842,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-08"
     },
     {
       "id": "dir-contract-cpo-5163",
@@ -1734,7 +1873,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-08"
     },
     {
       "id": "dir-contract-cpo-5165",
@@ -1765,7 +1904,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-08"
     },
     {
       "id": "dir-contract-cpo-5168",
@@ -1796,7 +1935,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-08"
     },
     {
       "id": "dir-po-0004510-f1c605",
@@ -1836,7 +1975,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -1883,11 +2022,57 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
           "amount": 169595.0
+        }
+      ]
+    },
+    {
+      "id": "dir-po-0006639-a6c6f7",
+      "source": "dir_sales",
+      "kind": "purchase",
+      "agency": "Texas General Land Office",
+      "vendor": "Carahsoft Technology Corporation",
+      "resellers": [],
+      "brands": [
+        "OpenAI"
+      ],
+      "products": [
+        "Software / General"
+      ],
+      "title": "OpenAI",
+      "description": "Education Information Technology (I.T.) Products and Related Services",
+      "contract": "DIR-CPO-5683",
+      "solicitation": "DIR-CPO-TMP-588",
+      "ref": "PO-0006639",
+      "amount": 94080.0,
+      "amount_label": "total of the sales vendors reported",
+      "lines": 2,
+      "date": "2026-08-28",
+      "last_order": "2026-08-28",
+      "months": [
+        "202610",
+        "202610"
+      ],
+      "dataset": "a743-wj72",
+      "url": "https://data.texas.gov/d/a743-wj72",
+      "rows_url": "https://data.texas.gov/resource/a743-wj72.json?po_number=PO-0006639&contract_number=DIR-CPO-5683",
+      "ai": {
+        "tier": "publish",
+        "matched": [
+          "OpenAI"
+        ],
+        "rule_version": 1
+      },
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "amount_history": [
+        {
+          "seen": "2026-12-08",
+          "amount": 94080.0
         }
       ]
     },
@@ -1925,7 +2110,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -1967,7 +2152,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -2009,7 +2194,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -2051,7 +2236,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -2098,7 +2283,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -2145,7 +2330,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -2192,7 +2377,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -2239,7 +2424,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -2285,7 +2470,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -2332,7 +2517,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -2379,7 +2564,7 @@
         "rule_version": 1
       },
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "amount_history": [
         {
           "seen": "2026-12-01",
@@ -2389,10 +2574,12 @@
     }
   ],
   "status": {
-    "checked_at": "2026-12-07",
+    "checked_at": "2026-12-08",
     "dir_sales:a743-wj72": {
-      "ok": false,
-      "error": "Remote end closed connection without response"
+      "ok": true,
+      "lines_read": 68973,
+      "rows": 35,
+      "span": "fiscal 2026 on"
     },
     "dir_sales:w64c-ndf7": {
       "ok": true,
