@@ -1,0 +1,117 @@
+{
+ "_spec": {
+  "version": 1,
+  "purpose": "A standalone web edition of the archived visual story.",
+  "law": "Facts resolve to the original verified claim record. A layout rebuild does not reverify reporting.",
+  "written_by": "daily"
+ },
+ "section": "Research and science",
+ "dek": {
+  "text": "A robot model co-advised at UT Austin carries about five minutes of its own seeing and doing. It was a Best Paper finalist when the robot learning field met in Austin.",
+  "claims": [
+   "c4",
+   "c16",
+   "c7",
+   "c1"
+  ]
+ },
+ "introduction": [
+  {
+   "text": "[The Conference on Robot Learning came to Austin for the first time in 2026](c1), and [it drew nearly {{number:c2}} attendees](c2). [A record {{number:c3}} papers were submitted and {{number:c3:1}} accepted](c3). [One of just {{number:c6}} picked for an oral presentation](c6) and [one of six Best Paper finalists](c7) was RoboTTT. It was [a collaboration among NVIDIA, Stanford and UT Austin](c5) that [UT Austin's Yuke Zhu co-advised](c4).",
+   "claims": [
+    "c1",
+    "c2",
+    "c3",
+    "c6",
+    "c7",
+    "c5",
+    "c4"
+   ]
+  },
+  {
+   "text": "Its idea is about memory. Most robot models act on what their cameras see right now, or a short stretch before it. [RoboTTT carries {{number:c9}}K timesteps of what it has seen and done](c9), which [the paper puts at about five minutes at {{number:c16:1}} Hz control](c16).",
+   "claims": [
+    "c9",
+    "c16"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "heading": "How it keeps that much",
+   "paragraphs": [
+    {
+     "text": "[The authors describe the context length as three orders of magnitude beyond state-of-the-art policies](c11), and [they say it comes without making the robot slower to respond](c10). [Part of the model keeps learning while it works, with some parameters updated by gradient descent during the run as well as in training](c15). [The model is built on NVIDIA's GR00T N1.7](c28).",
+     "claims": [
+      "c11",
+      "c10",
+      "c15",
+      "c28"
+     ]
+    },
+    {
+     "text": "[The tests ran on a bimanual tabletop robot called YAM. Cameras watched it from the top, the bottom and each wrist](c17). [One workstation with an NVIDIA RTX {{number:c18}} GPU ran it at {{number:c18:1}} Hz](c18).",
+     "claims": [
+      "c17",
+      "c18"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What the authors report",
+   "paragraphs": [
+    {
+     "text": "[On their real robot tasks the authors report a {{number:c12}}% gain in overall performance over the same model with a single step of context](c12). [Trained with the longer context it beat the same model pretrained with {{number:c13}}K timesteps by {{number:c13:1}}%](c13).",
+     "claims": [
+      "c12",
+      "c13"
+     ]
+    },
+    {
+     "text": "[Gear Bot is the longest task. It is a ten stage assembly that takes five minutes](c19). [RoboTTT fully completed it, and no baseline model ever did](c14). [In one shot imitation it succeeded in {{number:c22}} of {{number:c22:1}} trials](c22). [The paper measures that result on its Circuit task](c29). [Pushed or disturbed mid task it succeeded in {{number:c24}}% of trials, against {{number:c24:1}}% for the best baseline with a short memory](c24).",
+     "claims": [
+      "c19",
+      "c14",
+      "c22",
+      "c29",
+      "c24"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What this account can't establish",
+   "paragraphs": [
+    {
+     "text": "Every result here is the authors' own, measured on their own assembly tasks in a lab and posted as a preprint. [The training data was {{number:c21}}, {{number:c21:1}} and {{number:c21:2}} hours of real robot recordings for the three tasks](c21). [The authors say a longer training context costs more to train](c26) and [that the robot does not handle every failure mode it would meet in deployment](c27).",
+     "claims": [
+      "c21",
+      "c26",
+      "c27"
+     ]
+    },
+    {
+     "text": "The record holds no Texas factory, warehouse or job site using RoboTTT. The paper was a finalist for the award rather than its winner. What reached Austin was a lab result co-advised here. It came to a conference [the city hosted for the first time](c1).",
+     "claims": [
+      "c1"
+     ]
+    }
+   ]
+  }
+ ],
+ "related": [
+  {
+   "id": "tx-2026-0417",
+   "label": "RoboTTT, the Best Paper finalist co-advised at UT Austin"
+  },
+  {
+   "id": "tx-2026-0256",
+   "label": "TACC's Horizon opens to early users"
+  },
+  {
+   "id": "tx-2026-0418",
+   "label": "Harmattan AI's Austin factory for autonomous defense systems"
+  }
+ ]
+}

@@ -1,0 +1,237 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-08, frame 7 of 9, THE SHOVE. A person's forearm comes in from the left edge, close to the lens, and the hand
+     closes on the robot's forearm link just behind the wrist, shoving the arm off its working line; the gripper swings clear, the
+     half built toy robot is tipped onto two wheels with a skid on the mat, and the lime memory tape keeps feeding off its reel
+     across the bench past it all (the accent means RoboTTT's own remembered history and is on the tape alone). Flat on the bench's
+     front edge lies a machined steel rule of 100 units with two dark slate channels inlaid with butter enamel, filled to FIG.perturb_robottt_pct and FIG.perturb_baseline_pct, one hue at one intensity, a bar never a dial.
+     Every fill length is read from window.FIG and checked against what was built and what the camera projects. No face, no
+     legible text, no logo, no numeral in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:100px; top:990px; width:900px; text-align:left">Pushed mid task, it succeeded in 83% of trials</h1>
+<p class="dek" data-follow="24" style="left:102px; width:880px; font-size:26px; line-height:1.38; text-align:left">The best baseline with a short memory succeeded in 53%.</p>
+<style>.lab.pill { font-size:24px; padding:5px 14px; border-radius:999px; background:rgba(11,58,68,0.86); color:#fbfff0; box-shadow:0 6px 18px rgba(11,40,60,0.35); }</style>
+<div class="lab plain pill" id="lab-r">RoboTTT</div>
+<div class="lab plain pill" id="lab-b">best baseline</div>
+<script>window.FIG = {"perturb_robottt_pct": 83, "perturb_baseline_pct": 53};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-08-longmemory-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 38;
+const KEY = { az: -30, el: 50 };
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The shove", counter: "07 / 09", src: "c24", fit: { min: 56, max: 70, maxLines: 2 } });
+  const FIG = window.FIG, A = FIG.perturb_robottt_pct, B = FIG.perturb_baseline_pct, UNITS = 100;
+  if (!(Number.isFinite(A) && Number.isFinite(B) && A > 0 && A <= UNITS && B > 0 && B <= UNITS)) throw new Error('FIG percentages out of range');
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.02, far: 60, fog: 0 });
+  /* the sweep behind the bench in the tone's own deep blues, so the kicker and counter read on colour with no seat behind them */
+  const sweep = TXT.studio(R, Object.assign(CH.studioOpts({ w: 4.4, d: 3.4 }), { floor: 0x1c72b8, wall: 0x0f5fa8, top: 0x0b3a74 }));
+  sweep.position.z = -0.6;
+  const M = (k, p) => K.mat(k, p, true);
+  const rng = CH.rng(707);
+
+  /* ---- THE BENCH: a shallow two arm cell on a closed petrol cabinet. The left arm is the one being shoved: turret swung toward
+   * +x, the wrist rolled and tilted out of square, the gripper open and clear of the toy it was holding. ---- */
+  const TH = 0.74, BD = 0.82;
+  const cell = K.make('bimanual_cell', { w: 1.3, d: BD, tableH: TH, mast: false, bottomCam: false,
+    poseL: [1.5, 0.42, 1.75, 0.85, 0.7], gripL: 0.95, poseR: [-0.35, 0.2, 2.0, 1.0, 0], gripR: 0.4 });
+  TXT.add(R, cell); TXT.contact(R, cell);
+  const TOP = cell.userData.top, FRONT = BD / 2;
+  cell.traverse((m) => { if (!m.isMesh) return;
+    if (Math.abs(m.position.y - (TH - 0.015)) < 1e-6) m.material = M('powder-coat-bench-top', { color: 0x14606a, metalness: 0.15, roughness: 0.42, clearcoat: 0.4 });
+    if (Math.abs(m.position.y - (TH + 0.002)) < 1e-6) m.material = M('rubber-work-mat', { color: 0x234a8c, metalness: 0, roughness: 0.88 }); });
+  { const CBH = TH - 0.034, cabM = M('painted-steel-cabinet', { color: 0x0c4a63, metalness: 0.15, roughness: 0.5, clearcoat: 0.3 }); cabM.userData.txSurface = 'paint';
+    const cab = TXT.roundedBox(1.36, CBH, BD + 0.05, 0.02, cabM, { segments: 4 }); cab.position.set(0, CBH / 2, 0); TXT.add(R, cab); TXT.contact(R, cab); }
+
+  /* THE OCCLUSION POOL: a soft deep navy darkening where a foot, a wheel or a plate meets the bench */
+  const poolTex = CH.canvasTex(THREE, 128, 128, (g, w, h) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.55, 'rgba(255,255,255,0.7)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const pool = (x, y, z, sx, sz, ry, a) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: poolTex, color: 0x08163a, transparent: true, opacity: a, depthWrite: false }));
+    m.material.userData.txSurface = false; m.userData.txBevel = false; m.rotation.order = 'YXZ'; m.rotation.set(-Math.PI / 2, ry || 0, 0); m.scale.set(sx, sz, 1); m.position.set(x, y + 0.0009, z); m.renderOrder = 2; R.scene.add(m); return m; };
+
+  /* the shoved arm's base bolted down: a machined plate under the disc, four cap screws, the arm stood on the plate */
+  const tipL = cell.userData.tipL, elbowL = tipL.parent.parent.parent, fore = 0.25, armL = elbowL.parent.parent.parent;
+  { const PT = 0.008, bx = armL.position.x, bz = armL.position.z, plate = TXT.roundedBox(0.19, PT, 0.19, 0.006, M('machined-alu-base-plate', { color: 0x9aa3ae, metalness: 1, roughness: 0.34 }), { segments: 3 });
+    plate.position.set(bx, TOP + PT / 2, bz); TXT.add(R, plate);
+    const screw = M('black-oxide-cap-screw', { color: 0x22252e, metalness: 0.8, roughness: 0.35 });
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([i, j]) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.006, 20), screw); c.position.set(bx + i * 0.075, TOP + PT + 0.003, bz + j * 0.075); TXT.add(R, c); });
+    armL.position.y = TOP + PT;
+    pool(bx, TOP, bz, 0.26, 0.26, 0, 0.75); pool(bx, TOP + PT, bz, 0.17, 0.17, 0, 0.5); }
+  cell.updateMatrixWorld(true);
+  const G = elbowL.localToWorld(new THREE.Vector3(0, fore * 0.8, 0));
+  /* the push point: the side of the link facing the person, so the open hand lands flat on its flank */
+  const GP = G.clone().add(new THREE.Vector3(-0.04, 0.0, 0.01));
+  const tipW = tipL.getWorldPosition(new THREE.Vector3());
+  document.body.dataset.tip = tipW.toArray().map((v) => v.toFixed(3)).join(',');
+
+  /* ---- THE PERSON, cropped by the lens at the forearm: the right hand closed on the link, the left on the bench off frame ---- */
+  /* placed where the right hand actually closes on the link: the first stance, nearest first, whose grip falls short by under 1.5 cm */
+  let shover = null, PX = 0, PZ = 0, short = 1;
+  for (const dx of [0.42, 0.38, 0.34, 0.3, 0.26]) { for (const dz of [-0.2, -0.26, -0.15, -0.1]) {
+    PX = G.x - dx; PZ = G.z + dz;
+    const F0 = new THREE.Group(); F0.position.set(PX, 0, PZ); F0.rotation.y = Math.PI / 2; F0.updateMatrixWorld(true);
+    const loc = (w) => F0.worldToLocal(w.clone()).toArray(), leftOn = new THREE.Vector3(PX + 0.08, 0.95, PZ - 0.3);
+    const p = K.make('person', { seed: 12, role: 'resident', pose: 'stand', build: 'male', height: 1.8, hat: 'none', shirt: 0xe8762c, trousers: 0x23305a,
+      skin: 0x8c6450, headPitch: 0.5, hands: [loc(leftOn), loc(GP)] });
+    const h = p.userData.attach && p.userData.attach.hands && p.userData.attach.hands[1];
+    short = h ? +h.short : 1;
+    if (short < 0.02) { shover = p; break; } }
+    if (shover) break; }
+  if (!shover) throw new Error('no stance closes the hand on the link, last short ' + short.toFixed(3));
+  shover.position.set(PX, 0, PZ); shover.rotation.y = Math.PI / 2; TXT.add(R, shover); TXT.contact(R, shover);
+  document.body.dataset.gripShort = short.toFixed(3);
+
+  /* ---- THE TOY, tipped onto two wheels where the gripper left it, with a short rubber skid on the mat behind it ---- */
+  const toy = K.make('gear_bot', { stage: 6, stages: 10, colors: [0xff8a6b, 0x2f8fd8, 0xe8553f, 0xff8a6b] });
+  toy.scale.setScalar(1.1); toy.rotation.set(0, -0.35, 0.36);
+  const TOYX = tipW.x - 0.12, TOYZ = tipW.z - 0.07;
+  if (TOYZ > FRONT - 0.2) throw new Error('the toy would sit on the rule: tip z ' + tipW.z.toFixed(3));
+  toy.position.set(TOYX, TOP, TOYZ); toy.updateMatrixWorld(true);
+  { const b = new THREE.Box3().setFromObject(toy); toy.position.y += TOP - b.min.y; }
+  { const brass = M('brass-toy-gear', { color: 0xe0a630, metalness: 0.75, roughness: 0.3, clearcoat: 0.5 }); brass.userData.txSurface = 'metal';
+    [4, 5].forEach((i) => toy.userData.parts[i].traverse((m) => { if (!m.isMesh) return; m.material = brass;
+      if (m.geometry.type === 'CylinderGeometry') m.scale.y = 3.2; else m.scale.z = 3.2; })); }
+  /* no green near the lime on the toy: every toy part is checked */
+  toy.traverse((m) => { if (m.isMesh && m.material && m.material.color) { const c = m.material.color, hsl = {}; c.getHSL(hsl);
+    if (hsl.h > 0.17 && hsl.h < 0.45 && hsl.s > 0.3) m.material = M('rb-toy-coral', { color: 0xff8a6b, metalness: 0, roughness: 0.42, clearcoat: 0.6 }); } });
+  TXT.add(R, toy); TXT.contact(R, toy);
+  pool(TOYX, TOP, TOYZ, 0.2, 0.14, -0.35, 0.7);
+  { const skidT = CH.canvasTex(THREE, 512, 128, (g, w, h) => { g.clearRect(0, 0, w, h);
+      [[34, 14], [94, 12]].forEach(([y, t]) => { for (let k = 0; k < 140; k++) { const x = k / 140 * w, a = 0.55 * Math.pow(x / w, 1.6);
+        g.fillStyle = 'rgba(16,18,40,' + (a * (0.6 + rng() * 0.4)).toFixed(3) + ')'; g.fillRect(x, y - t / 2 + (rng() - 0.5) * 3, w / 140 + 1, t * (0.7 + rng() * 0.5)); } }); });
+    const skid = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.05), new THREE.MeshBasicMaterial({ map: skidT, transparent: true, depthWrite: false }));
+    skid.material.userData.txSurface = false; skid.userData.txBevel = false;
+    skid.rotation.order = 'YXZ'; skid.rotation.set(-Math.PI / 2, -0.35, 0); skid.position.set(TOYX - 0.1, TOP + 0.0015, TOYZ + 0.03); skid.renderOrder = 3; R.scene.add(skid); }
+
+  /* ---- THE MEMORY TAPE, still feeding: off a lime reel at the back left, one flat run across the bench past the toy ---- */
+  const lime = CH.accentMat(K).clone(); lime.emissiveIntensity = 0.15; lime.clearcoat = 0; lime.roughness = 0.78; lime.metalness = 0; lime.specularIntensity = 0.25; /* matte, so the grazing sky does not wash it khaki */ /* same lime, lit out of the bench's shade */
+  const reel = K.make('memory_tape', { frames: 2000, pitch: 0.012, width: 0.05, thick: 0.0006, hub: 0.05, layout: 'reel', mat: lime });
+  /* round 3: the tape runs behind the shoved arm's base, well back from the rule, so only one rule lies along the bench */
+  const RR = reel.userData.radius, RUNZ = armL.position.z - 0.15, REELX = -0.5;
+  if (RUNZ - 0.03 < -BD / 2) throw new Error('the tape would run off the back of the bench');
+  if (!(RUNZ < armL.position.z - 0.08)) throw new Error('the tape would not clear behind the arm base: ' + RUNZ.toFixed(3));
+  document.body.dataset.tape = [RUNZ, RR, armL.position.z].map((v) => v.toFixed(3)).join(',');
+  reel.position.set(REELX, TOP, RUNZ + RR); /* the reel in front of the run, the tape leaving it tangent along the bench's back strip */ TXT.add(R, reel); TXT.contact(R, reel);
+  const RUNF = 66, run = K.make('memory_tape', { frames: RUNF, pitch: 0.012, width: 0.05, thick: 0.0006, layout: 'run', mat: lime });
+  run.rotation.y = Math.PI / 2; run.position.set(REELX + run.userData.runLength / 2, TOP + 0.0012, RUNZ);
+  run.rotation.set(0, 0, 0); run.position.set(REELX + run.userData.runLength / 2, TOP + 0.007, RUNZ); TXT.add(R, run);
+
+  /* ---- THE CAMERA: low and close on the grip. Searched, not guessed: the nearest position whose frame keeps the person's torso
+   * off the left edge, the bench's front edge above the cabinet face that seats the type, and the toy in frame ---- */
+  const torsoR = [PX, 1.15, PZ + 0.2], torsoR2 = [PX + 0.08, 0.9, PZ + 0.18];
+  /* the bench depth (z) where the ray through screen row y meets the bench top */
+  const zAt = (y) => { R.camera.updateMatrixWorld(true); const v = new THREE.Vector3(0, 1 - y / 1350 * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize(); const t = (TOP - R.camera.position.y) / v.y; return t > 0 ? R.camera.position.z + v.z * t : 99; };
+  let best = null;
+  for (let ax = 0.2; ax <= 0.7001; ax += 0.1) for (let ay = 0.12; ay <= 0.3601; ay += 0.04) for (let D = 0.5; D <= 1.6; D += 0.03) {
+    const dir = new THREE.Vector3(ax, ay, 1).normalize(), from = [G.x + dir.x * D, G.y + dir.y * D, G.z + dir.z * D];
+    CH.aim(THREE, R, TXT, from, G.toArray(), 470, 360, FOV);
+    const e = zAt(860), t1 = CH.project(THREE, R, torsoR)[0], t2 = CH.project(THREE, R, torsoR2)[0], ty = CH.project(THREE, R, [TOYX, TOP, TOYZ]);
+    const pen = Math.max(0, t1 + 10) + Math.max(0, t2 + 10) + 3000 * Math.max(0, e - (FRONT - 0.065)) + 3000 * Math.max(0, TOYZ + 0.2 - e) + Math.max(0, 120 - ty[0]) + Math.max(0, ty[0] - 960) + Math.max(0, ty[1] - 760) + Math.max(0, 140 - ty[1]) + D * 40 + 120 * Math.max(0, 0.5 - ax) + 120 * Math.max(0, ay - 0.24);
+    if (!best || pen < best.pen) best = { D, from, pen, t1, t2, e, ty, ax, ay };
+  }
+  if (window.__dbgCam) throw new Error('CAM ' + JSON.stringify(best));
+  document.body.dataset.cam = JSON.stringify(best);
+  CH.aim(THREE, R, TXT, best.from, G.toArray(), 470, 360, FOV);
+  R.camera.updateMatrixWorld(true);
+  document.body.dataset.camD = best.D.toFixed(2);
+  /* the rule's length: the span that projects to about 860 px on the bench's front edge at this distance (a 100 unit scale has
+   * no fixed physical size; the two fills are fractions of it) */
+  const RT = new THREE.Vector3(1, 0, 0); /* the rule lies along the bench, parallel to the lime tape run */
+  const RLfit = (() => { const zr = Math.min(FRONT - 0.065, zAt(860)), P0 = new THREE.Vector3(G.x, TOP, zr), p0 = CH.project(THREE, R, P0.clone().addScaledVector(RT, -0.5).toArray()), p1 = CH.project(THREE, R, P0.clone().addScaledVector(RT, 0.5).toArray()); return Math.min(0.6, 640 / Math.hypot(p1[0] - p0[0], p1[1] - p0[1])); })();
+  document.body.dataset.ruleLen = RLfit.toFixed(3);
+  /* ---- THE RULE, flat on the bench at its front edge: a steel plate with a graduated far rail and two channels milled between
+   * rails, each holding a cobalt enamel fill set below the steel face. One hue, one intensity, no ramp. ---- */
+  const steel = M('machined-steel-rule', { color: 0xc9d0d8, metalness: 1, roughness: 0.24 });
+  const steelDk = M('slate-channel-floor', { color: 0x151c2e, metalness: 0, roughness: 0.95, specularIntensity: 0.2 }); steelDk.userData.txSurface = 'paint';
+  const engr = M('engraved-steel-tick', { color: 0x1b2233, metalness: 0.5, roughness: 0.5 });
+  const enamel = M('butter-enamel-fill', { color: 0xffbe2e, metalness: 0, roughness: 0.62, specularIntensity: 0.3, emissive: 0xf2a400, emissiveIntensity: 0.12 }); enamel.userData.txSurface = 'paint';
+  const RL = RLfit, RW = 0.124, BASE = 0.007, RAIL = 0.0032, FAR = 0.03, CW = 0.04, MID = 0.006, NEAR = 0.008;
+  if (Math.abs(FAR + CW + MID + CW + NEAR - RW) > 1e-9) throw new Error('rule section does not close');
+  const rule = new THREE.Group(), PAD = 0.016;
+  const slab = TXT.roundedBox(RL + 2 * PAD, BASE, RW, 0.003, steel, { segments: 5 }); slab.position.set(RL / 2, BASE / 2, 0); rule.add(slab);
+  const z0 = -RW / 2;
+  const rail = (z, w) => { const r = TXT.roundedBox(RL + 2 * PAD, RAIL, w, Math.min(0.0014, w / 2 - 1e-4), steel, { segments: 3 }); r.position.set(RL / 2, BASE + RAIL / 2, z + w / 2); rule.add(r); };
+  rail(z0, FAR); rail(z0 + FAR + CW, MID); rail(z0 + FAR + CW + MID + CW, NEAR);
+  const unit = RL / UNITS;
+  for (let u = 0; u <= UNITS; u++) { const h = u % 10 === 0 ? 0.02 : u % 5 === 0 ? 0.013 : 0.008;
+    const t = new THREE.Mesh(new THREE.BoxGeometry(0.0011, 0.0004, h), engr); t.position.set(u * unit, BASE + RAIL + 0.0001, z0 + FAR - 0.003 - h / 2); t.userData.txBevel = false; rule.add(t); }
+  const chans = [{ v: A, z: z0 + FAR + CW / 2, id: 'lab-r' }, { v: B, z: z0 + FAR + CW + MID + CW / 2, id: 'lab-b' }], fills = [];
+  chans.forEach((c) => {
+    const floor = TXT.roundedBox(RL + 2 * PAD, 0.0004, CW, 0.0002, steelDk, { segments: 1 }); floor.position.set(RL / 2, BASE + 0.0002, c.z); rule.add(floor);
+    const len = c.v / UNITS * RL, FT = RAIL - 0.0004;
+    const f = TXT.roundedBox(len, FT, CW, 0.0012, enamel, { segments: 3 }); f.position.set(len / 2, BASE + FT / 2, c.z); rule.add(f);
+    fills.push({ len, c });
+  });
+  fills.forEach((F) => { const got = Math.round(F.len / unit * 1000) / 1000; if (Math.abs(got - F.c.v) > 1e-6) throw new Error('fill drawn ' + got + ' units, FIG says ' + F.c.v); });
+  if (fills.length !== 2) throw new Error('two bars expected');
+  const RULEZ = Math.min(FRONT - RW / 2 - 0.015, zAt(860));
+  rule.position.set(0, TOP + 0.0005, RULEZ); rule.rotation.y = 0; TXT.add(R, rule); TXT.contact(R, rule);
+  const rulePool = pool(0, TOP, RULEZ, RL + 0.08, RW + 0.04, 0, 0.6);
+
+  /* the rule laid along the camera's own right vector, so its length is parallel to the picture plane and the two fills compare */
+  rule.rotation.y = 0; rule.updateMatrixWorld(true); /* flat on the bench, parallel to the tape: the bench's own perspective */
+  /* centre the rule on the frame, sliding it along its own length */
+  for (let it = 0; it < 12; it++) { rule.updateMatrixWorld(true);
+    const p0 = CH.project(THREE, R, rule.localToWorld(new THREE.Vector3(0, 0, 0)).toArray()), p1 = CH.project(THREE, R, rule.localToWorld(new THREE.Vector3(RL, 0, 0)).toArray());
+    const ppm = (p1[0] - p0[0]) / RL, shift = (610 - (p0[0] + p1[0]) / 2) / ppm; if (Math.abs(shift * ppm) < 0.5) break; rule.position.addScaledVector(RT, shift); }
+  rule.updateMatrixWorld(true);
+  { const c = rule.localToWorld(new THREE.Vector3(RL / 2, 0, 0)); rulePool.position.x = c.x; rulePool.position.z = c.z + 0.006; rulePool.rotation.y = rule.rotation.y; }
+
+  /* the projected bars agree with the figures: each fill's projected end lands on the projected graduation of its own figure
+   * (the rule recedes in perspective, so the check is against the rule's own ticks, not a screen fraction). Before the snapshot. */
+  { const P = (x, F) => CH.project(THREE, R, rule.localToWorld(new THREE.Vector3(x, BASE + RAIL, F.c.z)).toArray());
+    const ends = fills.map((F) => [P(0, F), P(F.len, F)]);
+    fills.forEach((F, i) => { const tick = P(F.c.v * unit, F), e = ends[i][1], d = Math.hypot(tick[0] - e[0], tick[1] - e[1]);
+      if (!Number.isFinite(d)) throw new Error('bar projection failed');
+      if (d > 0.5) throw new Error('bar ' + i + ' ends ' + d.toFixed(2) + ' px off the ' + F.c.v + ' graduation'); });
+    const z1 = P(RL, fills[0]), z2 = P(RL, fills[1]);
+    if (ends[0][0][0] < 64 || z1[0] > 1016 || z2[0] > 1016) throw new Error('rule runs out of frame ' + JSON.stringify(ends) + ' ' + z1);
+    if (Math.max(z1[1], z2[1], ends[1][0][1]) > 960) throw new Error('rule runs into the headline band ' + JSON.stringify([z1, z2]));
+    /* both pills at the LEFT START of the rule, clear of both fill ends: RoboTTT's above the far rail, the baseline's below the near one */
+    const farTop = CH.project(THREE, R, rule.localToWorld(new THREE.Vector3(0, BASE + RAIL, z0 + FAR - 0.002)).toArray()); /* the top channel's own far lip: the pill rests on the graduated rail, just above its bar's start */
+    const nearBot = CH.project(THREE, R, rule.localToWorld(new THREE.Vector3(0, 0, -z0)).toArray());
+    const er = document.getElementById('lab-r'), eb = document.getElementById('lab-b'), br = er.getBoundingClientRect(), bb = eb.getBoundingClientRect();
+    er.style.left = Math.round(farTop[0] + 6) + 'px'; er.style.top = Math.round(farTop[1] - br.height + 2) + 'px';
+    eb.style.left = Math.round(nearBot[0] + 6) + 'px'; eb.style.top = Math.round(nearBot[1] + 4) + 'px';
+    if (farTop[0] + br.width + 12 > Math.min(ends[0][1][0], ends[1][1][0]) && farTop[1] > ends[1][1][1]) throw new Error('a pill would cover a fill end');
+    if (nearBot[1] + 8 + bb.height > 975) throw new Error('the baseline pill runs into the headline');
+    document.body.dataset.rule = JSON.stringify([ends, z1, z2, farTop, nearBot].flat(3).map(Math.round)); }
+
+  TXT.deckRig(R, CH.rigSpec(W, 2.6, 4096), Object.assign(CH.rigOpts([G.x, TOP, 0], { distance: 10, shadowFar: 24, normalBias: 0.002 }), { light: KEY }));
+  CH.unacne(R, 0.002);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.shadow.radius = 8; });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+  /* developed here rather than through CH.develop, so the kicker and counter get one soft band in the tone's deep hue across the
+   * top instead of two seats behind them */
+  const cx = document.getElementById('art').getContext('2d'); cx.scale(2, 2); cx.drawImage(gl, 0, 0, 1080, 1350);
+  { const P = TXLOOK.palette(CH.TONE), g = cx.createLinearGradient(0, 0, 0, 290);
+    for (let k = 0; k <= 6; k++) { const t = k / 6, e = 1 - t * t * (3 - 2 * t); g.addColorStop(t, TXLOOK.rgba(P.low, (0.72 * e).toFixed(4))); }
+    cx.fillStyle = g; cx.fillRect(0, 0, 1080, 290); }
+  CH.seat(cx, { a: 0.4, fade: 170 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.45, height: 210 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

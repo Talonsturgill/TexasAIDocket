@@ -19,12 +19,12 @@
   "recent_lists_note": "These three lists are the exclusions handed to the caption room and they were hand-kept. On 2026-08-20 the fourth panel found structures_recent reading [\"ledger\", \"pivot\", \"question and answer\"] when the last three shipped structures were [\"ledger\", \"two columns\", \"question and answer\"], so it dropped a structure that IS off the table and held one that is not. Wrong in both directions from one hand edit. They are now recomputed from entries and are ordered OLDEST FIRST, matching the entries list, and scripts/carousel/caption_check.py should derive them rather than read them. That is an upgrade-lane change and it is written into this run's proposals."
  },
  "opening_moves_recent": [
-  "the who",
   "the two things",
   "the quiet decision",
   "the deadline",
   "the object",
-  "the number that is wrong"
+  "the number that is wrong",
+  "the place"
  ],
  "entries": [
   {
@@ -1795,15 +1795,34 @@
    ],
    "critic_note": "Two candidates, the place against the number. The critic took the place. After round 1 the integrity judge asked that leads 'must still be checked' be carried from the reporting and that the opener be scoped to some cases, and both were made.",
    "move_note": "Opens on the island, gives the count of unsolved homicides and the four uploaded, says what the vendor says the platform does, holds the manhours line as the vendor's claim, pivots to the department's smaller account, and closes on whether Galveston will hear what the software did if a lead holds up."
+  },
+  {
+   "date": "2026-12-08",
+   "carousel_no": 98,
+   "opening_move": "the plain question",
+   "structure": "Question and answer",
+   "closing_move": "point at the record, plainly, without a call to action",
+   "first_line": "How long does a robot remember?",
+   "words": 155,
+   "commas": 4,
+   "commas_per_100w": 2.58,
+   "chars": 900,
+   "hashtags": [
+    "#UTAustin",
+    "#CoRL2026",
+    "#RobotLearning"
+   ],
+   "critic_note": "Two candidates, the plain question against the number. The critic took the question. After round 1 the integrity judge asked that c11 keep the paper's state-of-the-art policies and that Gear Bot be called an assembly, and both were made.",
+   "move_note": "Opens on the question, answers it with the paper's five minutes at 30 Hz, names who built it and the Austin finalist, gives the ten stage assembly and the 83 against 53, states the authors' limits, says plainly nothing shows it at work in Texas, and closes on what five minutes of memory does on an unrecorded job."
   }
  ],
  "structures_recent": [
-  "Clock",
   "Zoom out",
-  "Ladder"
+  "Ladder",
+  "Pivot"
  ],
  "closing_moves_recent": [
-  "name what happens next and when"
+  "ask the one question the decision leaves open"
  ],
  "_derived_note": "opening_moves_recent, structures_recent and closing_moves_recent are DERIVED by out/<date>/update_ledgers.py every run, by ledger_check.windows() and ledger_check's own slice of the entries before the newest date. They were hand-maintained until 2026-09-10 and had drifted, which mis-briefed the caption room on that run: the list said Ledger was excluded when it was not, and never mentioned Two columns or the close no. 19 actually shipped."
 }

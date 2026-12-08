@@ -1,0 +1,17 @@
+{"lens":"craft","round":3,"criteria":[
+{"name":"artwork_craft","weight":0.22,"score":6.8,"why":"Slides 1, 5 and 9 hold; 9's reel radii barely show at feed size. 3 floats in a teal void with a wash over the runs and cells that do not resolve. 2 a grey card on a post against flat bands with the pads reading as one block. 4 a cluttered wide shot instead of the planned close with a primitive workstation box. 6 a flat diagram on a glowing grid. 7 crude hands, a clipped sliver at the rule's end, tape shifting to yellow."},
+{"name":"deck_coherence","weight":0.12,"score":7.5,"why":"Spine holds; Gear Bot evolves; tape recurs. Slide 7's pale yellow bars sit near the lime; slide 6's glowing grid sits outside the bench world."},
+{"name":"claim_integrity","weight":0.20,"score":8.0,"why":"Every numeral cited; results the authors'; finalist never winner. Slide 3's 'each lime cell is one timestep' cannot be checked by eye."},
+{"name":"story_and_stakes","weight":0.16,"score":6.5,"why":"Clear what and who; thin Texas stake."},
+{"name":"sequence_and_momentum","weight":0.10,"score":7.0,"why":"Cover earns the swipe, 3 the turn, 4 and 6 could move or merge, 9 lands."},
+{"name":"voice","weight":0.10,"score":7.0,"why":"Clean; slide 9 headline clunky, slide 6 dek inert, slide 2 pronoun unclear."},
+{"name":"variety","weight":0.10,"score":7.5,"why":"Diverges from the last four decks; research family familiar."}],
+"weighted_score":7.19,"hard_fails":[],"ship":true,
+"one_sentence_fix":"Rebuild slide 4 as the planned close on the wrist camera and give slide 2 real ground under its gripper.",
+"artwork_weakest_frames":[
+{"slide":4,"problem":"Planned close rendered as a cluttered wide shot; primitive workstation box; muddy teal lower wash.","fix":"Camera 0.4 m off the right wrist so the depth camera and gripper fill two thirds; drop the monitor and box out of frame."},
+{"slide":2,"problem":"Card on a post against flat bands, no ground; pads read as one block; dark blob wash.","fix":"Both fingers biting the cell with ribbed pads, a lit sweep with contact shadow under the gripper body."},
+{"slide":6,"problem":"Flat top down diagram on an emissive grid; empty lower 40 percent.","fix":"Rake the camera over a matte mat under the key and push the rows down."},
+{"slide":7,"problem":"Crude hands; clipped black sliver at the rule's end; tape shifts to yellow.","fix":"Tapered jointed hand, close the rule's end cap, keep the tape lime its whole length."},
+{"slide":3,"problem":"Plinth floats under a heavy vignette; wash smears the runs; cells do not resolve.","fix":"Lit sweep with contact shadow, end the wash before the tape, deepen the cell deboss."}],
+"top_defects":["slide 4 wide shot instead of the planned close","slide 2 no ground, pads read as one block","slide 6 flat diagram","slide 7 hands, clipped sliver, tape colour shift","slide 9 reel radii subtle","dark blob type washes on 1, 2, 3 and 5"]}

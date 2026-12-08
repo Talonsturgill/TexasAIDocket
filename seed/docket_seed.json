@@ -28340,5 +28340,168 @@
     "note": "Admitted on the county's own December 1st agenda and two broadcast accounts of the vote to accept the donation."
    }
   ]
+ },
+ {
+  "id": "tx-2026-0417",
+  "title": "A robot model co-advised at UT Austin remembers five minutes of its own work and finishes a ten stage assembly, a Best Paper finalist at CoRL in Austin",
+  "summary": "RoboTTT is a robot model from NVIDIA, Stanford University and The University of Texas at Austin. It carries up to 8K timesteps of what its cameras saw and its arms did, which the paper puts at about five minutes of control. In the authors' tests on a two armed tabletop robot it fully completed a five minute, ten stage toy robot assembly that no baseline finished. UT Austin's Yuke Zhu co-advised the work. It was one of six finalists for the Best Paper Awards at the Conference on Robot Learning, held in Austin for the first time in November 2026. The results are the authors' own lab benchmarks, and no Texas factory deployment is reported.",
+  "topic": "research-and-science",
+  "decider": {
+   "name": "The University of Texas at Austin, Department of Computer Science",
+   "type": "state-agency"
+  },
+  "geography": {
+   "statewide": false,
+   "counties": [
+    "Travis"
+   ],
+   "on_ercot": true
+  },
+  "status": "decided",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-12-01",
+    "kind": "filed",
+    "note": "UT Computer Science reports the paper as a Best Paper finalist at CoRL 2026 in Austin"
+   }
+  ],
+  "public_access": {
+   "room": "contact_only",
+   "how": "The paper and its videos are public on arXiv and NVIDIA's project page. A research result is not a public proceeding and has no window for comment.",
+   "url": "https://arxiv.org/abs/2607.15275",
+   "closes": null
+  },
+  "claims": [
+   {
+    "id": "tx-2026-0417-c1",
+    "text": "The Conference on Robot Learning was hosted in Austin for the first time in November 2026 and drew nearly 5,000 attendees.",
+    "verbatim_quote": "The 10th Conference on Robot Learning ( CoRL 2026) , hosted in Austin for the first time, drew nearly 5,000 attendees from across the globe",
+    "source_url": "https://www.cs.utexas.edu/news/2026/ut-computer-science-puts-austin-center-global-robotics-corl-2026",
+    "source_title": "UT Computer Science News, UT Computer Science Puts Austin at the Center of Global Robotics at CoRL 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-08"
+   },
+   {
+    "id": "tx-2026-0417-c2",
+    "text": "UT Austin's Yuke Zhu co-advised RoboTTT, a collaboration among NVIDIA, Stanford and UT Austin, one of six finalists for the conference's Best Paper Awards.",
+    "verbatim_quote": "Zhu co-advised RoboTTT: Context Scaling for Robot Policies, a collaboration among NVIDIA, Stanford and UT Austin that was one of just 21 papers selected for an oral presentation and one of six finalists for the conference’s Best Paper Awards.",
+    "source_url": "https://www.cs.utexas.edu/news/2026/ut-computer-science-puts-austin-center-global-robotics-corl-2026",
+    "source_title": "UT Computer Science News, UT Computer Science Puts Austin at the Center of Global Robotics at CoRL 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-08"
+   },
+   {
+    "id": "tx-2026-0417-c3",
+    "text": "RoboTTT scales a robot's visuomotor context to 8K timesteps, three orders of magnitude beyond state of the art policies, without growing inference latency.",
+    "verbatim_quote": "scale visuomotor context to 8K timesteps, three orders of magnitude beyond state-of-the-art policies, without growing inference latency",
+    "source_url": "https://arxiv.org/abs/2607.15275",
+    "source_title": "arXiv, RoboTTT: Context Scaling for Robot Policies",
+    "source_type": "primary_official",
+    "fetched": "2026-12-08"
+   },
+   {
+    "id": "tx-2026-0417-c4",
+    "text": "The paper puts 8K timesteps at about five minutes of control at 30 Hz.",
+    "verbatim_quote": "8K timesteps (about five minutes at 30 Hz control)",
+    "source_url": "https://arxiv.org/pdf/2607.15275",
+    "source_title": "arXiv, RoboTTT: Context Scaling for Robot Policies",
+    "source_type": "primary_official",
+    "fetched": "2026-12-08"
+   },
+   {
+    "id": "tx-2026-0417-c5",
+    "text": "RoboTTT fully completes a five minute, ten stage assembly task that no baseline completes.",
+    "verbatim_quote": "fully completes a five-minute, ten-stage assembly task, which no baseline ever does",
+    "source_url": "https://arxiv.org/abs/2607.15275",
+    "source_title": "arXiv, RoboTTT: Context Scaling for Robot Policies",
+    "source_type": "primary_official",
+    "fetched": "2026-12-08"
+   },
+   {
+    "id": "tx-2026-0417-c6",
+    "text": "RoboTTT improves overall performance by 87% over the single step context baseline on the authors' real robot manipulation tasks.",
+    "verbatim_quote": "RoboTTT improves overall performance by 87% over the single-step context baseline",
+    "source_url": "https://arxiv.org/abs/2607.15275",
+    "source_title": "arXiv, RoboTTT: Context Scaling for Robot Policies",
+    "source_type": "primary_official",
+    "fetched": "2026-12-08"
+   }
+  ],
+  "last_verified": "2026-12-08",
+  "history": [
+   {
+    "date": "2026-12-08",
+    "note": "Admitted on the paper's own abstract and UT Computer Science's account of the conference. The results are the authors' lab benchmarks."
+   }
+  ]
+ },
+ {
+  "id": "tx-2026-0418",
+  "title": "Harmattan AI signs for a 100,000 square foot Austin site to build its autonomous defense systems",
+  "summary": "Harmattan AI, a defense company headquartered in Austin that builds autonomous defense systems, announced on December 3rd, 2026 that it signed an agreement for a new advanced manufacturing facility called DUNE Austin. The company says it will move to a 100,000 square foot location in Austin that combines its offices with the factory, and that this will lead to more than 300 additional jobs in the Austin area by the end of 2027. The announcement names no address, no opening date and no investment figure, and no city or state incentive record has been read.",
+  "topic": "defense-and-federal",
+  "decider": {
+   "name": "Harmattan AI",
+   "type": "company"
+  },
+  "geography": {
+   "statewide": false,
+   "counties": [
+    "Travis"
+   ],
+   "on_ercot": true
+  },
+  "status": "decided",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-12-03",
+    "kind": "decided",
+    "note": "Harmattan AI announces it signed an agreement for DUNE Austin"
+   }
+  ],
+  "public_access": {
+   "room": "contact_only",
+   "how": "A company's choice of a factory site carries no comment window. Any city or state incentive for it would appear on an Austin City Council agenda or a state economic development record.",
+   "url": "https://us.harmattan.ai/blog/harmattan-ai-announces-new-advanced-manufacturing-facility-in-texas/",
+   "closes": null
+  },
+  "claims": [
+   {
+    "id": "tx-2026-0418-c1",
+    "text": "Harmattan AI announced it signed an agreement to stand up DUNE Austin, a manufacturing facility for its autonomous defense systems.",
+    "verbatim_quote": "today announced it has signed an agreement to stand up a new advanced manufacturing facility, DUNE Austin, to manufacture its autonomous defense systems",
+    "source_url": "https://us.harmattan.ai/blog/harmattan-ai-announces-new-advanced-manufacturing-facility-in-texas/",
+    "source_title": "Harmattan AI, Harmattan AI announces new advanced manufacturing facility in Texas",
+    "source_type": "primary_corporate",
+    "fetched": "2026-12-08"
+   },
+   {
+    "id": "tx-2026-0418-c2",
+    "text": "The company will move to a 100,000 square foot Austin location that combines its offices and the factory.",
+    "verbatim_quote": "Harmattan AI will move to a new, 100,000 square foot location in Austin, combining corporate offices with their new DUNE advanced manufacturing facility into one single footprint.",
+    "source_url": "https://us.harmattan.ai/blog/harmattan-ai-announces-new-advanced-manufacturing-facility-in-texas/",
+    "source_title": "Harmattan AI, Harmattan AI announces new advanced manufacturing facility in Texas",
+    "source_type": "primary_corporate",
+    "fetched": "2026-12-08"
+   },
+   {
+    "id": "tx-2026-0418-c3",
+    "text": "The company says the move will create more than 300 additional jobs in the Austin area by the end of 2027.",
+    "verbatim_quote": "This will lead to the creation of more than 300 additional jobs in the Austin area by the end of 2027.",
+    "source_url": "https://us.harmattan.ai/blog/harmattan-ai-announces-new-advanced-manufacturing-facility-in-texas/",
+    "source_title": "Harmattan AI, Harmattan AI announces new advanced manufacturing facility in Texas",
+    "source_type": "primary_corporate",
+    "fetched": "2026-12-08"
+   }
+  ],
+  "last_verified": "2026-12-08",
+  "history": [
+   {
+    "date": "2026-12-08",
+    "note": "Admitted on the company's own announcement. No address, opening date or incentive record is published yet."
+   }
+  ]
  }
 ]

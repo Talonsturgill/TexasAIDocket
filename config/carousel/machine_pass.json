@@ -1,34 +1,48 @@
 {
- "last_pass": "2026-12-04",
+ "last_pass": "2026-12-08",
  "themes": [
   {
-   "theme": "claim text outruns its quote (queue claim-text-outruns-its-quote-unchecked, repeat 2: nos. 92, 93, 94; integrity hard fails no. 92 r1 and r2, no. 94 r2)",
+   "theme": "primitive or low-poly model where a kit model belongs, with kit-person-reads-as-mannequin-within-two-metres (queue repeat 12)",
+   "runs": 7,
+   "rounds": 16,
+   "action": "fixed",
+   "what": "handShape 'rest' in assets/js/kit/people.js at no. 93's named fix, measured by scripts/carousel/kit_hand_check.mjs. Face, hair and close knuckles stay open."
+  },
+  {
+   "theme": "concurrent-renders-race-render-report (queue repeat 2, nos. 89, 90, 98)",
    "runs": 3,
    "rounds": null,
    "action": "fixed",
-   "what": "scripts/carousel/claim_scope.py, run by claims_check --date at Phase 6 and by panel_ready before every round for runs after 2026-12-04. The fact-checker brief, the Phase 15 line and a GATE_LESSONS entry are UPGRADE_BACKLOG 2026-12-04 items 1 to 3."
+   "what": "scripts/carousel/render_one.py and BESPOKE.md step 2. The render.py fix stays UPGRADE_BACKLOG 2026-11-27 item 1."
   },
   {
-   "theme": "largest object unmodelled (slab, bare wall, clean clay)",
-   "runs": 5,
-   "rounds": 13,
-   "action": "deferred",
-   "what": "A composition defect with a different fix on every frame. No judge named one model as the fix in two runs."
+   "theme": "artist-render-budget-spent-on-struck-text (queue repeat 2, nos. 94, 97, 98)",
+   "runs": 3,
+   "rounds": null,
+   "action": "escalated",
+   "what": "The repair no. 98 found is BESPOKE.md step 2's first move; the qa.py root fix is UPGRADE_BACKLOG 2026-12-08 item 2."
   },
   {
-   "theme": "primitive or low-poly model where a kit model belongs, with kit-person-reads-as-mannequin-within-two-metres (queue repeat 12)",
-   "runs": 5,
-   "rounds": 12,
+   "theme": "story_and_stakes lowest criterion",
+   "runs": 6,
+   "rounds": null,
    "action": "deferred",
-   "what": "The mannequin person was worked by three passes in November and is still charged. Its face, hand and hair lift does not fit this pass's time box and is the next pass's first job."
+   "what": "A selection and copy defect, queued today as research-story-texas-stake-thin; its fix is the routine prompt and selection brief."
+  },
+  {
+   "theme": "no contact, dirt or grime where things meet the ground",
+   "runs": 7,
+   "rounds": 16,
+   "action": "deferred",
+   "what": "Composition, a different fix per frame; the contact helper is assets/js/txthree.js, human."
   },
   {
    "theme": "type sitting on or fighting the art",
-   "runs": 5,
-   "rounds": 12,
+   "runs": 7,
+   "rounds": 14,
    "action": "deferred",
-   "what": "Its seat helper (txlook.js) is human lane, as on 2026-11-29."
+   "what": "Its seat helper is assets/js/txlook.js, human; the strike half is item 2 above."
   }
  ],
- "note": "Written by the weekly machine pass (prompts/daily_routine.md Phase 17) when it ships. Read by scripts/carousel/machine_due.py. Theme counts are from out/2026-12-04/week_digest.md, five shipped runs. The queue theme's run count is the distinct decks its queue line names; its rounds were not counted."
+ "note": "Written by the weekly machine pass (prompts/daily_routine.md Phase 17) when it ships. Read by scripts/carousel/machine_due.py. Theme counts are from out/2026-12-08/week_digest.md, seven shipped runs. A queue theme's run count is the distinct decks its queue line names; its rounds were not counted."
 }

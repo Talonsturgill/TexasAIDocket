@@ -1,0 +1,546 @@
+[
+ {
+  "slide": 1,
+  "score": 6.8,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 6,
+   "crafted": 6,
+   "unlike_neighbours": 9,
+   "honest": 7
+  },
+  "fixes": [
+   "Bring the camera in and down to a low three-quarter MEDIUM so the two arms, the stage 3 Gear Bot and the lime reel fill the lower two thirds and rise into the type. Right now an empty textured blue wall fills the band from the dek down to the mast, around a fifth of the frame, and the headline floats on a dark wash over nothing. Build the planned left window wall so the v2win light rakes across the bench, and seat the type in the quiet that window makes, not on a wash band across the top.",
+   "Make the memory tape the thread of the action. Run the lime tape off the reel, under BOTH grippers and through the Gear Bot's work zone, so each gripper visibly works over it. Today it is a flat strip along the mat and the left arm holds a green cube in the air above nothing. Swap the plain cylinder arm segments for kit-grade link castings with joint seams, cable runs and wrist cameras that read as cameras. Give all four camera bodies (mast top, bottom, two wrist) a visible lens so FIG.cameras can be counted at 432 px. Only the mast camera reads now. Add contact shadows and a little grime where the reel stand, the arm bases and the toy wheels meet the mat."
+  ],
+  "verdict": "rework",
+  "round": 1,
+  "render_sha256": "7f85949b0869fc21146090e547d9bf74cc0d61c3a3e3c2613bf1d06044179542"
+ },
+ {
+  "slide": 2,
+  "score": 5.8,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 7,
+   "composed": 6,
+   "crafted": 4,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "fixes": [
+   "Replace the gripper. It is currently a flat blue slab with two holes and one orange comb on one side. Build a real two-finger parallel jaw from desk_arm's gripper, close enough for macro: a machined wrist, two fingers with rubber pads on both faces of the cell's lower right corner, the pads squashed slightly where they bite, and a soft contact shadow and occlusion where the rubber meets the grey stock. As it stands the brief's 'two rubber pads pinching' does not read, the cell looks propped on a stick, and the largest hard object is left as a primitive. That caps the frame at 6.",
+   "Bring the camera in and down so the cell and the jaws fill at least half the frame at 432 px. They fill about a third now, with dead teal sea to the right and below. Give the cell a cut edge: square sprocket stubs and a clean shear line on the side where it was cut free from a tape, so it reads as one frame taken from a strip and the 'one moment' turn lands without the headline. Let the sweep's floor take a soft shadow of the cell, so the cell is not floating in the sky band."
+  ],
+  "verdict": "rework",
+  "round": 1,
+  "render_sha256": "55702b1d5ad8a7c67792a1bbe8a10c0610773561e67e00495ea4033a030758ad"
+ },
+ {
+  "slide": 3,
+  "score": 5.5,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 6,
+   "composed": 5,
+   "crafted": 4,
+   "unlike_neighbours": 8,
+   "honest": 7
+  },
+  "fixes": [
+   "Give the tape a world and a body. Lay the eight lime runs and the grey run on a real surface, such as a pale tone-coloured studio sweep or a matte mat, with soft contact shadows under every run and the U-turn caps. Make the tape thick enough to cast a visible shadow edge, and score each cell as a slightly domed tile with a groove between tiles so the cells read as countable texture at 432 px. Make the fold caps rounded loops of the same tape, not flat bevelled triangle primitives. Then the slabs stop floating in a blue void and stop reading as UI bars.",
+   "Make 'one' visible as an object. At true pitch the lone grey cell is a hairline speck at about (1010, 1680) and the 'one' pill labels empty blue. Lift that cell onto a small lit plinth or tray in the foreground, with its own contact shadow and a rim highlight, and keep the pitch so the scale stays honest. Seat the pill against it. Also pull the type wash off the upper-left lime runs, where it currently muddies the tape into olive, or slide the folds right so the wash lands only on clear field."
+  ],
+  "verdict": "rework",
+  "round": 1,
+  "render_sha256": "a089d376c0bfbd33da7b9dbb4ce883e5fe373a3e713e3e8db428774ca929e8c7"
+ },
+ {
+  "slide": 4,
+  "score": 6.2,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 6,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 9,
+   "honest": 6
+  },
+  "fixes": [
+   "Pull the camera back and drop it about 20 degrees so all four camera bodies read at 432 px. Show the top camera on its mast bar, both wrist cameras, and the bottom camera under the table with its cyan lamp glow. Keep the right wrist camera biggest in the foreground and its gripper big in frame. Right now only the top and right wrist cameras read: the left wrist is cut off at the left edge and the bottom camera can't be seen. The sentence is 'four cameras', and the brief's acceptance asks for at least three to read. Give each camera body a small rim-lit lens glint so the eye can count them the way it counts the gripper.",
+   "Finish the lower third and the background. The stage 5 Gear Bot reads as a flat yellow cog plate and a yellow strip sliced in the gripper, not a half-built toy robot. Seat the bot whole on the mat under the gripper with a contact shadow, and clear the cropped dark cylinders and plates in the bottom band. The flat stucco blue wall needs depth: add a window key or desk edge behind the monitor. The arm's plain cylinders need bevelled joint caps, seam lines and a cable run, so the arm stops reading as primitives."
+  ],
+  "verdict": "rework",
+  "round": 1,
+  "render_sha256": "5c06e85fbac760660c8cea62f30129f730006cb2c066e7fb54539a1410b9633b"
+ },
+ {
+  "slide": 5,
+  "score": 7.2,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 6
+  },
+  "fixes": [
+   "Remove the ruler-like tick row printed along both edges of the memory tape, since it reads as a measured timeline and the brief bans time ticks on any tape. Make the tape a saturated lime band instead of the current pale cream-green, so the accent reads as RoboTTT's remembered history. Then give the near end of the row a single grey baseline tape that stops short, so 'no baseline ever finished' is drawn as well as written.",
+   "Make every step read at 432 px. Stages 2 and 3 are both empty wheeled plates, so give each a clearly different visible part. Take the two dark dots off the finished bot's yellow head, because they read as eyes and the brief forbids a face on any machine. Use a seam, a lamp or a sensor window there instead. Enlarge the gears on stages 5 to 7 so the middle of the row reads as mechanism and not as confetti."
+  ],
+  "verdict": "rework",
+  "round": 1,
+  "render_sha256": "f7e7d4292d8ec1b1b040b4e712f581848c5066294d3093f0c91d1427583bf840"
+ },
+ {
+  "slide": 6,
+  "score": 6.0,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 7,
+   "composed": 4,
+   "crafted": 5,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Kill the split layout. The left 44 percent of the frame is a flat blue field, and a hard vertical seam at about x 705 marks where the cyan mat begins, so the type sits on a plate beside the picture instead of in a quiet the picture made. Bring the cutting mat full bleed under the whole frame, push the camera in so the two by five grid fills at least half the frame (it holds about a third now), and seat the headline in a deliberate open stretch of mat. One way is to stagger or rake the grid so it leaves a clear lane, with CH.seat on the mat's own tone rather than a separate panel.",
+   "Model the boards and modules as objects, not cards. Right now the boards are flat white rectangles with dots and the modules look like flat stickers. Give each board real thickness, a rounded edge and a soft contact shadow on the mat. Give the modules raised snap bodies with metal studs that cast small shadows, and let the loose ones on the four unseated boards tumble at different heights with contact shadows. Make the six seated boards' lamps actual domed bulbs that throw a warm pool onto the mat, so lit against unlit reads at 432 px. Seat the grey film strip on the surface too, with a curl and a shadow, so it rests over the grid instead of floating across the seam."
+  ],
+  "verdict": "rework",
+  "round": 1,
+  "render_sha256": "74f2d12014aab4e4de2e4504f7c9e4209d4f86317c0125ced22239adc2dfbd7f"
+ },
+ {
+  "slide": 7,
+  "score": 5.6,
+  "points": {
+   "only_this_sentence": 5,
+   "one_idea": 5,
+   "composed": 6,
+   "crafted": 5,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "fixes": [
+   "Make the shove the picture. Bring the camera in and down so the person's forearm and open palm take up at least half the frame, pressed flat against the robot's wrist link with visible contact and the skin compressed. Bend the arm out of its working line so the gripper swings off the toy, and tip the gear_bot onto two wheels with a contact shadow and a short skid mark on the mat. Pull the lime memory_tape out of its reel and run it through the scene as a flat strip still feeding past the disturbance. At the moment the hand floats beside the upper link, never touches it, and nothing in the frame has moved, so the picture reads as somebody reaching for a robot and not as a robot that held its task through a push. Pose the second hand that dangles at the left or crop it out, and fix the mannequin's flat skin.",
+   "Seat the steel rule as a real object on the bench. Lay it at the bench's front edge with perspective that matches the camera, a machined bevel, inlaid fills recessed below the steel surface, and a contact shadow on the teal top. At the moment it is a flat, frontal band floating over the scene that reads as an overlay plate. Drop the two dark navy blobs behind the kicker and counter. On the cream sky they look like smudges, so seat the kicker and counter in a wash in the sky's own warm tone, or set the counter where the art has already made quiet."
+  ],
+  "verdict": "rework",
+  "round": 1,
+  "render_sha256": "9ce07876be43d856c22667336fa7600ce7d59335b6ea49048da75808d410c314"
+ },
+ {
+  "slide": 8,
+  "score": 6.3,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 5,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Make the four steps legible as four, and make the six the hero. Pull the camera down to pile height and in, then spread the four piles out in a clear diagonal that steps down toward the lens: tower, ream, shingled 21, fanned 6. Leave a visible stretch of sweep between each pile. Right now the 21 shingle and the 6 fan pile into one overexposed heap of pages, so at 432 px the frame reads as two ream stacks and some scattered paper. Give the six fanned first pages their own spot nearest the lens, sharp and fully lit, each with its own contact shadow, so a stranger can count six. The piles should also fill at least half the frame. They hold about a third now, and the top quarter is empty gradient.",
+   "Fix the light pool. The yellow key on the floor is a flat, hard-edged trapezoid with a glow around it, and it blows out the loose sheets so they lose their edges and seem to float. Use a broad, soft-edged key that falls off over the sweep, bring exposure on the white pages down until their paper edges and curl read, and add contact darkening under every loose sheet and the pencil. The tower's cast shadow is crisp and dark blue while the right side is lit as if by a different lamp. Make those agree as one light."
+  ],
+  "verdict": "rework",
+  "round": 1,
+  "render_sha256": "9b2732935d931417e3a71b0cad8020ccd7432173c3205253a8fb75601ba2ac8b"
+ },
+ {
+  "slide": 9,
+  "score": 6.8,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 6.5,
+   "composed": 6,
+   "crafted": 6,
+   "unlike_neighbours": 7,
+   "honest": 8
+  },
+  "fixes": [
+   "Push the camera in and down so the toy, the arms and the reel rack fill the lower three fifths and rise to just under the dek. Right now about 250 px of flat, unlit blue wall sits between the dek and the arm tops, and the 'late window light' only exists as bars on the tabletop. Throw the window light across the back wall too, as a warm parallelogram of sun with soft mullion shadows, so the quiet the type sits in is a lit lab wall at end of day rather than an empty sweep. Bring the lime memory reel fully into frame, front left near the toy, not cut off by the left edge. It is the deck's one accent and it currently reads as a cropped scrap.",
+   "Make the parked state and the reels read as crafted objects. Fold both arms into a real rest pose, elbows bent and grippers lowered toward the bench, not standing upright as if mid-task. Replace the bare black cylinder joints with bevelled housings that have seams and a satin finish. Give the three recording reels visible wound tape: a spiral edge and a satin sheen on the pack, set on a clear flange. Pull the first reel out from behind the toy's front wheel so all three sizes can be compared side by side at 432 px. Add contact shadows and a little wear where the reel stands, the toy's wheels and the arm bases meet the mat."
+  ],
+  "verdict": "rework",
+  "round": 1,
+  "render_sha256": "7fe3e529e8a0cdf62adc75f8144165a973b0fb165004f211f44861b5fafe5d52"
+ },
+ {
+  "slide": 1,
+  "score": 7.4,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 9,
+   "honest": 7
+  },
+  "fixes": [
+   "Round 1 fix 2 has only partly landed, so finish it. The lime tape is still a flat strip lying on the mat. Lift a free length off the top of the reel in a shallow arc that passes through the right gripper's jaws, then lay it back down under the Gear Bot so one arm is plainly feeding the memory into the job. Give both wrists a small camera body with a lens that shows at 432 px. Only the mast and bottom cameras can be counted now, so FIG.cameras (4) can't be checked by eye. Replace the plain white cylinder links with cast link shells that show joint seams. The black cable runs that were added are a good start.",
+   "Round 1 fix 1 mostly landed. The camera is closer, the subject fills the lower 60 percent and the window wall is built. The top 35 percent is still a mottled blue wall under a wash, and the window reads as a white railing. Raise the window so its bright opening sits behind the headline and dek, and let its light fall across the bench so the type sits in quiet the picture made. Then crop or rebuild the red and yellow rounded blocks cut off at the bottom left. Make them recognisable kit parts, such as a parts tray and a bin, with contact shadows on the mat. As they stand they are unnamed primitives at the frame edge, where the eye drifts after the reel."
+  ],
+  "verdict": "rework",
+  "round": 2,
+  "render_sha256": "4c6ad69f90e7a58d71c8f3122d5847c30c5fd927af4029fd8e8dd324365fcc7d"
+ },
+ {
+  "slide": 2,
+  "score": 6.3,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 6,
+   "composed": 7,
+   "crafted": 5,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "fixes": [
+   "Round 1 fix 1 (replace the gripper) half landed. The jaw now has bevelled, brushed parts with screws, so it is no longer a flat slab. It still does not pinch. Only the left finger carries an orange pad, the cell rests on top of that pad, and the right finger stands clear of the cell. With the two blue foot blocks under it, the whole jaw reads at 432 px as a pair of walking legs holding up a sign, which comes close to the brief's no humanoid rule. Turn the jaw so both fingers come in from the sides and close on the cell's lower edge. Put a rubber pad on each inner face, squashed where it bites the grey stock, with an occlusion line on both faces. Cut the foot blocks and give the jaw one round machined wrist rising out of frame, so it is plainly a tool and never a body.",
+   "Round 1 fix 2 (camera in, cut edge, floor shadow) mostly landed. The cell and jaw now fill about half the frame. The cell has notched sprocket stubs on its top edge and a ragged shear line, and the four blurred camera panes read well. The floor shadow did not land. There is still no floor, and the rig hangs in a sky gradient with the base cut off at the footer. Drop the sweep's horizon line below the jaw, set the wrist base on the sweep floor with a soft contact shadow, and let the cell throw a faint shadow onto the jaw, so the one moment is held somewhere rather than floating in a void."
+  ],
+  "verdict": "rework",
+  "round": 2,
+  "render_sha256": "32b38192a64be4dd7ac2b61d4e3f5345dad3616f723238eb86a1d7acd6051960"
+ },
+ {
+  "slide": 3,
+  "score": 6.8,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 7,
+   "composed": 6,
+   "crafted": 5,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "fixes": [
+   "Round 1 fix 1 only half landed, so finish it. The runs now sit on a royal blue mat, but the mat is a hard edged flat slab floating in a blurred cyan void. It has no ground under it, no thickness edge and no contact shadow, so it still reads as a UI card tilted in space. Set the mat on a tone coloured studio sweep floor. Give it a visible rounded edge thickness and a soft contact shadow where it meets the floor. The U turn caps at both ends are still flat half disc fans, the shaded wedge primitive round 1 named. Rebuild each one as a bent loop of the same tape, with the same cell texture, the same raised edge and the same thickness as the runs, so the tape reads as one continuous folded strip. Deepen the contact shadow under every run so the tape visibly stands proud of the mat.",
+   "Round 1 fix 2 landed. The lone cell now stands on a lit lacquer plinth with its own shadow, and the 'one' pill is seated beside it. Two things remain. First, the lime run at upper left still passes under the headline and dek wash between y 800 and 900, at full size, where it goes pale and olive. Slide the whole mat about 120 px right and down so the wash lands only on clear field. That also frees the left column, so the type sits in quiet the picture made rather than over the tape. Second, the plinth's violet lacquer pulls the eye harder than the grey cell it carries. Make the plinth a quieter mat blue or brushed aluminium so the hairline grey cell is the thing seen, and bring the small glow up under it."
+  ],
+  "verdict": "rework",
+  "round": 2,
+  "render_sha256": "33294da0b8a010632ce557a3f8fcd880297b4b5b0abeca0dfd3aa501073503cd"
+ },
+ {
+  "slide": 4,
+  "score": 6.0,
+  "points": {
+   "only_this_sentence": 5,
+   "one_idea": 6,
+   "composed": 6,
+   "crafted": 6,
+   "unlike_neighbours": 9,
+   "honest": 5
+  },
+  "fixes": [
+   "Round 1 fix 1 only half landed, so this is still the main fault. Both wrist cameras now read (the near one with blue lens glints, the far one as a small dark bar at the left elbow), but there is no top camera on a mast and no bottom camera. The dark cylinders in the hole in the table do not read as a camera. So two of the four bodies read, against the brief's 'at least three'. The headline is 'Four cameras', yet at 432 px this is a white two-armed robot that could sit on any robotics story. Pull the camera back and lower it so the frame shows the overhead mast bar with its top camera, lens glint toward the lens, in the empty white upper left. Move the bottom camera out from under the type wash into a clear gap under the table edge, with its lamp glow. Keep the near wrist camera the biggest thing in the frame, and give each of the four bodies the same rim-lit lens glint so a stranger counts four.",
+   "Round 1 fix 2 landed on the arm only. The arm now has bevelled joint caps and a cable run, so it no longer reads as primitives. The rest is still open. The stage 5 Gear Bot is still a loose yellow cog stuck through the gripper fingers and a green block cut off by the type wash, not a half-built toy held in the jaws. The back wall is still flat blue stucco with a blank white plane above it, and there is still no window key and no monitor or desk. Close the fingers on the bot's chassis and seat the whole bot above the wash line. Then replace the white plane with a window key and a dark-screened monitor on the desk behind, so the 'one workstation' half of the headline has a picture too."
+  ],
+  "verdict": "rework",
+  "round": 2,
+  "render_sha256": "a960ccd3d08d3c6d9f6160d6f9a29a7a87d00ef4d8db4f36ec9c9b9db369cf32"
+ },
+ {
+  "slide": 5,
+  "score": 8.0,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 9,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 9,
+   "honest": 8
+  },
+  "fixes": [
+   "Round 1 fix 1 mostly landed. The tick row is gone and the tape is now a saturated lime band, so the accent reads. The grey baseline stub is the part that missed. It is a small pale tile placed end on at the tape's start, half under the 'c14 c19' furniture, and at 432 px it reads as a label and not as a tape that stopped. Lay it as its own grey run parallel to the lime one along the bench front, about a fifth of the row long, clear of the footer and ending in a visible cut or curled end. Then 'no baseline ever finished' is drawn as well as written.",
+   "Round 1 fix 2 landed. Stages 2 and 3 now differ (one axle, then four wheels), the gears on stages 5 to 7 read as mechanism, and the finished head has no eyes, only a lamp and an antenna. Nothing new is as bad as either round 1 fault. Two small things are left. The bench stands in empty blue with its legs fading into nothing, so give it a sweep floor and contact shadows under the legs. Also lighten the dark brown band behind the row, where each state casts a muddy slot onto the back edge of the bench."
+  ],
+  "verdict": "ship",
+  "round": 2,
+  "render_sha256": "839fbd72b32f5d169431a8dfa6d9aa58657b6312dd7e7b1339fcbd36fed77018"
+ },
+ {
+  "slide": 6,
+  "score": 6.8,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 7,
+   "composed": 6,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Round 1 fix 1 partly landed. The split plate and the seam at x 705 are gone, the mat now runs full bleed, and the headline sits in open mat at the bottom. The grid still holds only about a third of the frame, not half. There are also two dead zones: the empty mat across the top fifth above the film strip, and a wide empty band between the two rows (y 760 to 930 at 1600 px). Close the row gap to roughly one board's margin and push the camera in or enlarge the boards so the ten boards run from about y 330 to y 1300. Let the film strip lie across the top edge, where the empty band is now. Keep the bottom type stretch as it is. Also soften or remove the dark smudge washes behind the kicker, the counter and the footer. They read as dirty patches on the mat, not as shade the picture made.",
+   "Round 1 fix 2 partly landed. The lamps now glow with a warm pool, lit against unlit reads at 432 px, and the loose modules and the curled film end carry small contact shadows. The boards themselves are still white cards with no visible thickness, because the camera looks straight down. Rake the orthographic camera about 15 to 20 degrees off vertical, or add a visible board edge with a rounded bevel and a darker underside lip, so each board reads as a moulded plastic slab sitting on the mat. Give the seated modules raised bodies with metal snap studs that catch a highlight, so the six finished boards read as built and the four unfinished ones as unbuilt objects."
+  ],
+  "verdict": "rework",
+  "round": 2,
+  "render_sha256": "6bdba1f6875a62f1a2a2aa0a9564e8c5fe8620f8fbbaa324a99cf2588404ae16"
+ },
+ {
+  "slide": 7,
+  "score": 6.1,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 6,
+   "composed": 6,
+   "crafted": 5,
+   "unlike_neighbours": 8,
+   "honest": 7
+  },
+  "fixes": [
+   "Round 1 fix 1 partly landed. The hand now presses on the upper link, the toy is tipped, the lime tape runs out of its reel as a flat strip, and the dangling second hand is gone. The shove still does not read as a shove, and the rework added a fault that is worse than any round 1 named: the robot's whole base disc hovers well above the bench with no contact (its shadow lands far to the right), and the gear_bot floats too. Seat the base flat on the mat with a tight contact shadow and bolt plates. Then make the disturbance visible in the arm. Swing the upper links 15 to 20 degrees off vertical, away from the palm, so the gripper is pulled off the toy, and put a short skid mark under the toy's wheels. Bring the camera lower and closer so the forearm and palm on the link are the largest thing in the frame. At the moment the orange torso and jeans take the left third and the push is a small detail near the middle.",
+   "Round 1 fix 2 partly landed. The navy blobs are gone, and the kicker and counter now sit cleanly in the sky. The rule now has rails, ticks and a metal edge, but it is still a frontal band floating over the bench's front edge with no perspective, no contact shadow and no bevel catching the key, so it still reads as an overlay. Lay it on the teal top in the camera's perspective, with a contact shadow and the fills recessed below the steel. Also label the bars on the rule itself. The RoboTTT pill sits on the lime tape, not on the 83 bar, so a reader can't tell which fill is RoboTTT's. Put a RoboTTT pill at the end of the top fill and the best baseline pill at the end of the lower fill."
+  ],
+  "verdict": "rework",
+  "round": 2,
+  "render_sha256": "90739353e3ca07969b49f5166d03a152d74e08d6d1ba79aad11c47f138ffc27a"
+ },
+ {
+  "slide": 8,
+  "score": 7.2,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Round 1 fix 1 mostly landed. There are now four separate piles with sweep between them, and the six fanned first pages sit nearest the lens. Two parts of it did not land. The camera is still high and looking down, not at pile height, so the step down reads as a scatter more than a staircase, and the piles still hold only about 40 percent of the frame, with the top fifth left as empty cyan gradient. Drop the camera to just above the floor, push in until the tower's top nearly reaches the counter line, and set the four piles on one diagonal that steps toward the lens. Then make the six countable. Right now the left three leaves of the fan run under the type wash and go grey, and the leaves overlap so tightly that a stranger can't count six at 432 px. Open the fan wider, slide it right and up out of the wash, and give each leaf a clear gap and its own lit edge.",
+   "Round 1 fix 2 landed. The hard trapezoid key is gone, the light now falls off softly across the sweep, the paper edges and the torn ream tops read, and the tower's blue shadow now sits opposite the warm key, so it reads as one light. What is left: the shingled 21 stack and the fan still float. Their left and upper edges have no contact darkening, and only the bottom right of the fan casts a shadow. Add a soft occlusion line under every sheet edge and under the pencil, where it touches the paper and where it touches the floor."
+  ],
+  "verdict": "rework",
+  "round": 2,
+  "render_sha256": "713d10f99c09709b2db3f992e0f83160369b77ff331560395d97757c633e10fa"
+ },
+ {
+  "slide": 9,
+  "score": 7.4,
+  "points": {
+   "only_this_sentence": 7.5,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8.5,
+   "honest": 7
+  },
+  "fixes": [
+   "Round 1 fix 1 mostly landed. The window light now falls across the back wall as warm panes with mullion shadows, so the quiet under the dek is a lit wall and no longer an empty sweep. The lime memory reel now sits fully in frame, front left. What did not land is the camera move. The bench still fills only about 45 percent of the frame, and the bottom fifth is table legs, an apron rail and floor tiles behind the site line. Drop and tighten the camera so the tabletop's front edge runs off the bottom of the frame and the arm tops rise to about 150 px under the dek. Then the arms, the toy and the reels fill the lower three fifths. While you reframe, move the sun angle or the mullion so the dark shadow bar no longer cuts across the middle (6 h) reel. At 432 px that bar breaks the wound copper disc, and comparing the three sizes is the whole figure.",
+   "Round 1 fix 2 partly landed. The reels now show wound copper tape with a spiral and sheen on clear flanges, set on stands. The first reel is out from behind the toy, so the 8, 6 and 5 sizes compare side by side. The left arm is lowered toward the bench. The right arm still stands as an upright A frame as if mid task, and the joints are still plain dark cylinders. Fold the right arm into the same rest pose as the left, elbow bent and gripper down near its base. New fault, and a brief breach: the Gear Bot's yellow head carries two black dots that read as eyes at 432 px, which makes a face on a machine. Replace them with flush bolts in the head's own colour, or turn the head so they leave the silhouette. Add contact shadows under the toy's wheels and the reel stands, which still float slightly on the mat."
+  ],
+  "verdict": "rework",
+  "round": 2,
+  "render_sha256": "0ae7c77c0fb052ad50d7bb0cb88bf8b68fc0bb0e8d889a627d67ea8f726c9911"
+ },
+ {
+  "slide": 1,
+  "score": 8.0,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 8,
+   "unlike_neighbours": 9,
+   "honest": 8
+  },
+  "fixes": [
+   "Both round 2 fixes mostly landed. The lime tape now lifts off the reel in a tall arc up to the right gripper and comes back down under the Gear Bot, so the memory is plainly feeding the job. Both wrists now carry a small camera body, and with the mast and under-bench cameras the four can be counted at 432 px. The links are cast shells with seams and cable runs. The red and yellow blocks now sit as parts in a tray with contact on the bench. The one soft spot left is the band of plain mottled blue wall on the left and middle, from the sill down to the bench, about 15 percent of the frame. The window still reads as a sill rail and not as an opening that lights the bench. A visible window light pool or a mullion shadow raking across that wall and onto the mat would give it a job.",
+   "Small risk to the accent rule. The cube in the left gripper is a saturated green and the sill stripe at the top is green, both close to the lime. Shift the cube to an orange or a blue toy part and cool the sill stripe so lime reads only on the memory tape. Neither is a blocker for this final round."
+  ],
+  "verdict": "ship",
+  "round": 3,
+  "render_sha256": "3fca0a4d5eea3e78ccf76dd42428c561cb7c9bd225183d4768e0cf6f08c9fbf4"
+ },
+ {
+  "slide": 3,
+  "score": 7.2,
+  "verdict": "rework",
+  "final": true,
+  "fixes": [
+   "mat still floats with no floor or contact shadow; plinth reads as gadget; dead lower left"
+  ],
+  "round": 3,
+  "render_sha256": "686b078b126b36523a71eb126ba78fa93ae1765fa69626de56693d506835b418"
+ },
+ {
+  "slide": 6,
+  "score": 8.0,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Earlier fixes, checked first. Round 2 fix 1 landed. The film strip now lies across the top band. The gap between the rows is down to about one board's margin. The strip and the two by five grid together run from about y 220 to y 1240 at 1600 px, roughly half the frame. The dirty washes behind the kicker, counter and footer are gone, and the headline sits in open mat that the picture leaves at the bottom. Round 2 fix 2 landed. The camera is raked, so each board shows a cream edge, a thickness and a soft navy contact pool. Seated modules have raised bodies with studs, and the lamps throw warm pools that make lit against unlit read at 432 px. Round 1's split plate and seam are still gone. What remains is softer than anything named before. The grey film strip is the dullest object in the frame, a flat grey with tiny pale frames. Give it a glossy acetate sheen and a cool rim highlight along the sprocket edges so it reads as celluloid rather than a grey band. Keep it grey stock, never lime.",
+   "The board faces are flat cream with a uniform dot grid, so detail stops where the eye lands. Add a faint moulded texture or a slight specular falloff across each board face. Give the loose modules on the four unbuilt boards one or two longer drop shadows, so they tumble at clearly different heights. Close the empty mat strip between y 1250 and y 1400 a little, either by nudging the grid down about 60 px or by letting one loose module roll toward the type."
+  ],
+  "verdict": "ship",
+  "round": 3,
+  "render_sha256": "2e2ffb0c14732c64050374f1d3b73c32531efbfeadc6cf9ac8737313de4699c0"
+ },
+ {
+  "slide": 7,
+  "score": 6.9,
+  "verdict": "rework",
+  "final": true,
+  "fixes": [
+   "hand grips, not shoves; tape strip olive not lime; rule near frontal, pill covers rule end"
+  ],
+  "round": 3,
+  "render_sha256": "72d6986dab17fce17801bbf1a845e1142d47294d5ffbc8a5badf375fedd1c730"
+ },
+ {
+  "slide": 8,
+  "score": 7.4,
+  "verdict": "rework",
+  "final": true,
+  "fixes": [
+   "camera still high so no staircase; fan merges with the 21 at 432 px; shingle and pencil lack contact"
+  ],
+  "round": 3,
+  "render_sha256": "5b0e58eb13ca27f099b3e8b067a99e15b3f1454e93584503ef05da85cfbd84b4"
+ },
+ {
+  "slide": 9,
+  "score": 7.8,
+  "verdict": "rework",
+  "final": true,
+  "fixes": [
+   "eyes removed; apron and legs still under site line; arm joints plain cylinders"
+  ],
+  "round": 3,
+  "render_sha256": "ab7ea0c7385c6fb3de53e5215b7b4771be80efa38f83ac9bce69165c9adf1b73"
+ },
+ {
+  "slide": 1,
+  "score": 8.0,
+  "verdict": "ship",
+  "final": true,
+  "fixes": [
+   "Wall band from sill to bench still idle; rake a window light pool across it.",
+   "Reel stand post and flat reel face read bare beside the cast arms."
+  ],
+  "round": 4,
+  "render_sha256": "91b32855d62850bb2e0ea2d62a13f21871500cf9f22019fc922ef65204fc88e6"
+ },
+ {
+  "slide": 2,
+  "score": 6.2,
+  "verdict": "rework",
+  "final": true,
+  "fixes": [
+   "Grip still balances rather than pinches; only one finger carries a pad.",
+   "No floor under the rig; a hard seam in the type wash at y 437."
+  ],
+  "round": 4,
+  "render_sha256": "7a2115cdd5552d28ced2ade294e101b232c93c55df43f7d4da6a88866928d58e"
+ },
+ {
+  "slide": 3,
+  "score": 7.0,
+  "verdict": "rework",
+  "final": true,
+  "fixes": [
+   "Board still floats with no floor or contact shadow.",
+   "The lone grey cell reads as a slot at 432 px; first lime run passes under the dek wash."
+  ],
+  "round": 4,
+  "render_sha256": "fb3c3b8ea02b7d64ebcf142348297cc150e57d9bcb2542f2ede2ba8db57be3bf"
+ },
+ {
+  "slide": 4,
+  "score": 7.2,
+  "verdict": "rework",
+  "final": true,
+  "fixes": [
+   "Bottom camera reads as a spare camera lying on the mat; workstation has no picture.",
+   "Upper left window is a flat yellow rectangle with no frame."
+  ],
+  "round": 4,
+  "render_sha256": "e35bc13c618a2d68370f90aa27997882e5a1d3475d3b2ed5ab88af47f7fc41e7"
+ },
+ {
+  "slide": 5,
+  "score": 7.4,
+  "verdict": "rework",
+  "final": true,
+  "fixes": [
+   "Bench floats in flat cyan with no floor; maple reads as streaky plastic.",
+   "Heavy type washes; grey leader box at the tape start reads as a stray rectangle."
+  ],
+  "round": 4,
+  "render_sha256": "98f5583bda4c0bf8e0f30c4f10d1c5615a7d9c77592808621087fd63379ff1c5"
+ },
+ {
+  "slide": 7,
+  "score": 7.0,
+  "verdict": "rework",
+  "final": true,
+  "fixes": [
+   "Hand still holds rather than pushes.",
+   "The rule hangs frontal in the dark foreground with nothing under it."
+  ],
+  "round": 4,
+  "render_sha256": "43b8971b79e267ce90c12370a8623f1b0ee92b7af6b1b7070cfd62a174472de7"
+ },
+ {
+  "slide": 8,
+  "score": 7.5,
+  "verdict": "rework",
+  "final": true,
+  "fixes": [
+   "Camera still high, no staircase; the 21 pile reads as one page.",
+   "The 687 ream overhangs the 21 sheet and looks afloat."
+  ],
+  "round": 4,
+  "render_sha256": "301ff57606bedba0adde3bf6e0a7283cd7cc23dafb0401e54857da823d566f97"
+ },
+ {
+  "slide": 9,
+  "score": 7.8,
+  "verdict": "rework",
+  "final": true,
+  "fixes": [
+   "Reels now read 8, 6 and 5 inside one flange; apron and legs still fill the bottom sixth.",
+   "Arms still stand upright rather than parked."
+  ],
+  "round": 4,
+  "render_sha256": "00abc7a3b16f7f7a522125b7b63aed3f08412048aa32a885d024adb5b86cbd4e"
+ },
+ {
+  "slide": 6,
+  "score": 8.1,
+  "verdict": "ship",
+  "final": true,
+  "fixes": [
+   "Widen the board contact occlusion; loose modules and bulbs need their own pools.",
+   "Empty mat band between the grid and the headline; board faces flat cream."
+  ],
+  "round": 4,
+  "render_sha256": "4b84f47308a8924ea1bb091484a2dc355ece39cf2fd793b573918a0733290290"
+ },
+ {
+  "slide": 1,
+  "score": 7.6,
+  "verdict": "rework",
+  "final": true,
+  "fixes": [
+   "Tape drapes over the right arm rather than passing through the grippers.",
+   "Empty blue wall band between dek seat and arm tops."
+  ],
+  "round": 5,
+  "render_sha256": "c9b19453e352c30c75516f5359c13f6a3ca65a0d63084afc2aff6bfcb8601b6d"
+ }
+]

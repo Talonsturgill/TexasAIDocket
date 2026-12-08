@@ -1,0 +1,17 @@
+{"lens":"reader","round":3,"criteria":[
+{"name":"artwork_craft","weight":0.22,"score":7.0,"why":"Rendered vivid frames; 1, 3, 5, 6 and 9 hold at feed size. 2 reads as a picture on an easel; 7 primitive hand and dead lower third; 8 piles float with halo blobs behind kicker and counter; 4 cluttered with box props; 5 a stray empty slot at the belt end."},
+{"name":"deck_coherence","weight":0.12,"score":7.5,"why":"Spine holds; lime only the tape; Gear Bot changes state; slide 8 reads as another deck."},
+{"name":"claim_integrity","weight":0.20,"score":8.5,"why":"Every numeral traces to a quoted primary claim; results attributed; finalist never winner. 'remembers' is an anthropomorphic gloss."},
+{"name":"story_and_stakes","weight":0.16,"score":5.5,"why":"No decision, body, county or deadline; slide 6 drops what one shot imitation means; the close headlines training hours."},
+{"name":"sequence_and_momentum","weight":0.10,"score":6.5,"why":"Cover earns the swipe, 3 the turn; 4 cuttable, 6 confuses, 8 late, the close flat."},
+{"name":"voice","weight":0.10,"score":6.5,"why":"Clean and honest, paper register, jargon unglossed."},
+{"name":"variety","weight":0.10,"score":6.0,"why":"Research and robotics again; lime repeats nos. 84 and 90; slide 8's sheet per unit repeats no. 89."}],
+"weighted_score":6.92,"hard_fails":[],"ship":true,
+"one_sentence_fix":"Put the stake on a slide: define one shot imitation on 6 and close 9 on still a lab result.",
+"artwork_weakest_frames":[
+{"slide":2,"problem":"A flat plate on a stand reads as a picture on an easel.","fix":"Use the cream and graphite jaw from slides 1 and 7 on the slide 1 bench."},
+{"slide":7,"problem":"Primitive hand as focal; dead lower third.","fix":"A sleeve and gloved palm; raise the camera so the bench fills the lower third."},
+{"slide":8,"problem":"Piles float; halo blobs behind kicker and counter.","fix":"Set the piles on the bench mat in raking light."},
+{"slide":4,"problem":"Cluttered with box props; wrist camera does not own the frame.","fix":"Push in on the right wrist camera."},
+{"slide":5,"problem":"Stray empty slot at the belt end beside the claim ids.","fix":"Remove the slot or crop the belt end."}],
+"top_defects":["Slide 6 never defines one shot imitation","Slide 9 headlines training hours","No Texas stake on any slide","Slide 2 weakest frame","Slide 8 repeats no. 89's device; lime repeats","Unglossed jargon"]}

@@ -1,0 +1,291 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-08, frame 2 of 9, ONE MOMENT. A macro: one machined gripper rises out of the lower right and pinches a
+     single grey tape cell cut free by its corner between two orange urethane pads, holding it a hand's width over the slate mat of
+     the deck's teal phenolic lab bench, the cobalt lab wall falling off soft behind. The cell is the deck's tape stock (one slot each side, as frame 3's cells carry), and its picture area is
+     split into FIG.cameras panes, each a blurred view from one of the cell's cameras (a top view of the mat, a view up through
+     the clear panel, two wrist views). FIG.single_step cells are drawn and counted, FIG.cameras panes are drawn and counted,
+     and either mismatch throws. Grey stock, never the accent: the accent means RoboTTT's own remembered history and none is
+     drawn here, so the studio's accent strip is off. No legible text, no logo, no face, no person, no maker's design. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:136px; width:900px; text-align:left">Its baseline acts on one moment. RoboTTT keeps 8K timesteps</h1>
+<p class="dek" style="left:82px; top:300px; width:880px; font-size:27px; line-height:1.38; text-align:left">The authors call 8K three orders of magnitude beyond state-of-the-art policies. Against the same model with a single step of context they report 87% better overall performance.</p>
+<script>window.FIG = {"cameras": 4, "single_step": 1};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-08-longmemory-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 30;
+const KEY = { az: -38, el: 34 };
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "One moment", counter: "02 / 09", src: "c12 c11 c9", fit: { min: 54, max: 66, maxLines: 3 } });
+  CH.follow();  /* the dek re-seated under the hook once the hook has taken its fitted size */
+  const FIG = window.FIG, CELLS = FIG.single_step, CAMS = FIG.cameras;
+  if (!(Number.isInteger(CELLS) && CELLS > 0)) throw new Error('FIG.single_step must be a positive integer');
+  if (!(Number.isInteger(CAMS) && CAMS > 0)) throw new Error('FIG.cameras must be a positive integer');
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.01, far: 20, fog: 0 });
+  const sweep = TXT.studio(R, { tone: 'win', w: 3.2, d: 1.6, h: 2.4, radius: 0.4, env: 0.7, hemi: 0.5, accentStrip: 0 });
+  sweep.material.userData.txSurface = false;
+  { /* the sweep is the lab's cobalt wall, all of it: a deep cobalt high up behind the type, a brighter cobalt low behind the
+       bench where the key spills, nothing pastel and nothing yellow anywhere */
+    const P = sweep.geometry.attributes.position, C = sweep.geometry.attributes.color, c = new THREE.Color();
+    const low = new THREE.Color(0x2a78d8), mid = new THREE.Color(0x1c5cc0), high = new THREE.Color(0x123f9a), top = new THREE.Color(0x0e2f7e);
+    const sm = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+    for (let k = 0; k < P.count; k++) { const x = P.getX(k), y = P.getY(k);
+      c.copy(low); c.lerp(mid, sm((y - 0.7) / 0.4)); c.lerp(high, sm((y - 1.0) / 0.4)); c.lerp(top, sm((y - 1.3) / 0.6));
+      const e = Math.abs(x) / 1.6; c.multiplyScalar(1 - 0.1 * e * e);
+      C.setXYZ(k, c.r, c.g, c.b); }
+    C.needsUpdate = true; }
+
+  /* ---- THE BENCH: the deck's lab bench, a teal phenolic top on an aluminium frame with a slate work mat, as frames 1 and 4 ---- */
+  const BENCH_Y = 0.74;
+  { const topM = K.mat('phenolic-bench-top-teal', { color: 0x0d5f6e, metalness: 0.1, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.3 }, true);
+    const top = TXT.roundedBox(1.5, 0.028, 0.9, 0.006, topM, { segments: 4 }); top.position.set(0, BENCH_Y - 0.014, -0.2); top.castShadow = top.receiveShadow = true; TXT.add(R, top);
+    const frameM = K.mat('anodised-bench-rail', { color: 0x6f7782, metalness: 0.8, roughness: 0.4 }, true);
+    const rail = TXT.roundedBox(1.44, 0.04, 0.04, 0.004, frameM, { segments: 3 }); rail.position.set(0, BENCH_Y - 0.05, -0.62); TXT.add(R, rail);
+    [-0.7, 0.7].forEach((x) => { const leg = TXT.roundedBox(0.04, BENCH_Y - 0.03, 0.04, 0.004, frameM, { segments: 3 }); leg.position.set(x, (BENCH_Y - 0.03) / 2, -0.6); TXT.add(R, leg); });
+    const matM = K.mat('slate-rubber-work-mat', { color: 0x3b4a66, metalness: 0, roughness: 0.88 }, true); matM.color.set(0x24456e); matM.userData.txSurface = 'rubber';
+    const mat = TXT.roundedBox(0.8, 0.004, 0.56, 0.002, matM, { segments: 3 }); mat.position.set(0.02, BENCH_Y + 0.002, -0.12); mat.receiveShadow = true; TXT.add(R, mat); }
+  const MAT_Y = BENCH_Y + 0.004;
+
+  const M = (k, p) => K.mat(k, p, true);
+  const rng = CH.rng(20261208 + 2);
+
+  /* ---- THE CELL: the deck's grey tape stock, one cell cut free ---- */
+  const FW = 0.1, FH = 0.088, FT = 0.0006;            // across the tape, along the tape (one pitch), thickness
+  const SLOT = [0.09 * FW, 0.28 * FH], SLOTX = 0.4 * FW; // one slot each side, as the chassis tape cuts them
+  const AREA = [0.62 * FW, 0.86 * FH];                 // the proud picture area, as the chassis tape sizes it
+  const COLS = Math.ceil(Math.sqrt(CAMS)), ROWS = Math.ceil(CAMS / COLS), GUT = 0.0022;
+  const PW = (AREA[0] - GUT * (COLS - 1)) / COLS, PH = (AREA[1] - GUT * (ROWS - 1)) / ROWS;
+  const BEND = 0;                                    // the film's gentle curl, metres of lift per metre squared of x
+  const bendZ = (x, y) => BEND * x * x + 0.25 * BEND * y * x;
+  const bend = (geo, ox, oy) => { const P = geo.attributes.position; for (let k = 0; k < P.count; k++) { const x = P.getX(k) + (ox || 0), y = P.getY(k) + (oy || 0); P.setZ(k, P.getZ(k) + bendZ(x, y)); } geo.computeVertexNormals(); return geo; };
+
+  const held = new THREE.Group(), cellG = new THREE.Group(); held.add(cellG);
+  const stockM = M('acetate-film-stock-grey', { color: 0x939ca4, metalness: 0.05, roughness: 0.42, clearcoat: 0.45, clearcoatRoughness: 0.2 });
+  stockM.userData.txSurface = 'plastic';
+  const cellsDrawn = [];
+  for (let n = 0; n < CELLS; n++) {
+    const sh = new THREE.Shape(), r0 = 0.0012, hw = FW / 2, hh = FH / 2, skew = 0.0016; // the cut ends a hair off square
+    sh.moveTo(-hw + r0, -hh - skew); sh.lineTo(hw - r0, -hh + skew); sh.quadraticCurveTo(hw, -hh + skew, hw, -hh + skew + r0);
+    /* THE CUT END: the shear ran a little past the cell boundary, so a sliver of the next cell's stock stands above it with
+       the bottoms of its two sprocket slots left as open square stubs, and the shear line itself is a hair ragged */
+    const STUB = 0.0065, NOTCH = 0.0042, topY = (x) => hh + STUB - skew * 1.4 * (x / hw), a0 = SLOT[0] / 2;
+    sh.lineTo(hw, topY(hw));
+    const marks = [];
+    for (const nx of [SLOTX, -SLOTX]) { marks.push([nx + a0, 'down']); marks.push([nx - a0, 'up']); }
+    let xPrev = hw; const jag = CH.rng(77);
+    for (const [mx, kind] of marks) {
+      if (kind === 'down') for (let x = xPrev - 0.004; x > mx + 0.001; x -= 0.004) sh.lineTo(x, topY(x) + (jag() - 0.5) * 0.0005);
+      if (kind === 'down') { sh.lineTo(mx, topY(mx)); sh.lineTo(mx, topY(mx) - NOTCH); xPrev = mx; continue; }
+      sh.lineTo(mx, topY(mx) - NOTCH); sh.lineTo(mx, topY(mx)); xPrev = mx; }
+    for (let x = xPrev - 0.004; x > -hw + 0.001; x -= 0.004) sh.lineTo(x, topY(x) + (jag() - 0.5) * 0.0005);
+    sh.lineTo(-hw, topY(-hw));
+    sh.lineTo(-hw, -hh - skew + r0); sh.quadraticCurveTo(-hw, -hh - skew, -hw + r0, -hh - skew);
+    [-1, 1].forEach((s) => { const p = new THREE.Path(), sx = s * SLOTX, a = SLOT[0] / 2, b = SLOT[1] / 2, rr = 0.0012;
+      p.moveTo(sx - a + rr, -b); p.lineTo(sx + a - rr, -b); p.quadraticCurveTo(sx + a, -b, sx + a, -b + rr); p.lineTo(sx + a, b - rr); p.quadraticCurveTo(sx + a, b, sx + a - rr, b);
+      p.lineTo(sx - a + rr, b); p.quadraticCurveTo(sx - a, b, sx - a, b - rr); p.lineTo(sx - a, -b + rr); p.quadraticCurveTo(sx - a, -b, sx - a + rr, -b); sh.holes.push(p); });
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: FT, bevelEnabled: true, bevelThickness: 0.00012, bevelSize: 0.00018, bevelSegments: 2, curveSegments: 10, steps: 1 });
+    geo.translate(0, 0, -FT / 2);
+    { const tess = geo; bend(tess); }
+    const film = new THREE.Mesh(geo, stockM); film.userData.cell = n; film.userData.txBevel = false; cellG.add(film); cellsDrawn.push(film);
+  }
+
+  /* ---- THE PANES: one blurred view per camera, painted so nothing reads ---- */
+  const MATC = '#3b4a66', TOY = ['#f2c14e', '#2f8fd8', '#e8553f', '#ff8a6b'], PAINTC = '#ece8df';
+  const blob = (g, x, y, w, h, col, rot, rad) => { g.save(); g.translate(x, y); g.rotate(rot || 0); g.fillStyle = col; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, rad == null ? Math.min(w, h) * 0.25 : rad); g.fill(); g.restore(); };
+  const gear = (g, x, y, r, col) => { g.fillStyle = col; g.beginPath(); const t = 10; for (let i = 0; i < t * 2; i++) { const a = i / (t * 2) * Math.PI * 2, rr = i % 2 ? r * 0.8 : r; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.closePath(); g.fill(); g.fillStyle = 'rgba(20,24,40,0.55)'; g.beginPath(); g.arc(x, y, r * 0.28, 0, Math.PI * 2); g.fill(); };
+  const finish = (g, w, h, blurPx) => { /* the frame's own softness: lens vignette and grain, then the whole pane blurred */
+    const v = g.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.25, w / 2, h / 2, Math.max(w, h) * 0.72); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(14,26,52,0.55)'); g.fillStyle = v; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 3000; k++) { g.fillStyle = 'rgba(' + (rng() < 0.5 ? '10,14,30' : '255,250,235') + ',' + (rng() * 0.07) + ')'; g.fillRect(rng() * w, rng() * h, 2, 2); }
+    const c2 = document.createElement('canvas'); c2.width = w; c2.height = h; const g2 = c2.getContext('2d'); g2.filter = 'blur(' + blurPx + 'px)'; g2.drawImage(g.canvas, 0, 0); g.clearRect(0, 0, w, h); g.drawImage(c2, 0, 0); };
+  const painters = [
+    /* the top camera, off axis: the mat in steep perspective, a plate askew to one side, loose parts scattered, one white
+       arm reaching in from the right edge. Nothing paired, nothing symmetric, so no pane can read as a face */
+    (g, w, h) => { g.fillStyle = '#6a7aa0'; g.fillRect(0, 0, w, h);
+      g.fillStyle = MATC; g.beginPath(); g.moveTo(w * 0.1, h * 0.3); g.lineTo(w * 1.05, h * 0.18); g.lineTo(w * 1.1, h * 1.05); g.lineTo(-w * 0.25, h * 1.05); g.closePath(); g.fill();
+      g.fillStyle = '#56688c'; g.beginPath(); g.moveTo(w * 0.12, h * 0.52); g.lineTo(w * 0.56, h * 0.44); g.lineTo(w * 0.66, h * 0.7); g.lineTo(w * 0.08, h * 0.84); g.closePath(); g.fill();
+      blob(g, w * 0.3, h * 0.66, w * 0.2, h * 0.07, TOY[0], -0.32, 8); gear(g, w * 0.52, h * 0.58, w * 0.045, '#c99a2e');
+      gear(g, w * 0.8, h * 0.84, w * 0.075, TOY[1]); blob(g, w * 0.14, h * 0.93, w * 0.12, h * 0.05, TOY[2], 0.5); blob(g, w * 0.62, h * 0.94, w * 0.09, h * 0.06, TOY[3], -0.7);
+      g.fillStyle = PAINTC; g.beginPath(); g.moveTo(w, h * 0.04); g.lineTo(w * 0.7, h * 0.36); g.lineTo(w * 0.76, h * 0.44); g.lineTo(w, h * 0.2); g.closePath(); g.fill();
+      blob(g, w * 0.7, h * 0.42, w * 0.07, h * 0.05, '#9aa3b0', 0.8);
+      finish(g, w, h, 6); },
+    /* the bottom camera: up through the clear panel, a warm bright ceiling, a part's dark underside sitting on the glass */
+    (g, w, h) => { const s = g.createRadialGradient(w * 0.55, h * 0.4, 10, w * 0.5, h * 0.5, w * 0.8); s.addColorStop(0, '#fff3cf'); s.addColorStop(0.5, '#ffd98a'); s.addColorStop(1, '#d98a4a'); g.fillStyle = s; g.fillRect(0, 0, w, h);
+      g.fillStyle = 'rgba(46,58,92,0.85)'; g.fillRect(0, 0, w, h * 0.1); g.fillRect(0, h * 0.9, w, h * 0.1); g.fillRect(0, 0, w * 0.08, h); g.fillRect(w * 0.92, 0, w * 0.08, h);
+      blob(g, w * 0.48, h * 0.55, w * 0.5, h * 0.3, '#3a3f66', 0.1, 20); blob(g, w * 0.48, h * 0.55, w * 0.38, h * 0.18, '#5a5e8c', 0.1, 14);
+      gear(g, w * 0.7, h * 0.3, w * 0.08, '#b0743a'); blob(g, w * 0.25, h * 0.3, w * 0.16, h * 0.08, 'rgba(236,232,223,0.8)', -0.6);
+      finish(g, w, h, 7); },
+    /* the left wrist camera: its own finger tips framing the bottom, a yellow plate and a blue gear close and soft */
+    (g, w, h) => { g.fillStyle = '#4b5b80'; g.fillRect(0, 0, w, h); blob(g, w * 0.55, h * 0.42, w * 0.9, h * 0.42, TOY[0], -0.12, 16);
+      gear(g, w * 0.4, h * 0.42, w * 0.16, TOY[1]); gear(g, w * 0.72, h * 0.36, w * 0.1, '#d6a53a');
+      g.fillStyle = '#c8ced6'; g.beginPath(); g.moveTo(0, h); g.lineTo(w * 0.12, h * 0.68); g.lineTo(w * 0.3, h * 0.7); g.lineTo(w * 0.34, h); g.closePath(); g.fill();
+      g.beginPath(); g.moveTo(w, h); g.lineTo(w * 0.88, h * 0.68); g.lineTo(w * 0.7, h * 0.7); g.lineTo(w * 0.66, h); g.closePath(); g.fill();
+      blob(g, w * 0.21, h * 0.7, w * 0.16, h * 0.04, '#e8643c', 0.05); blob(g, w * 0.79, h * 0.7, w * 0.16, h * 0.04, '#e8643c', -0.05);
+      finish(g, w, h, 6); },
+    /* the right wrist camera: a red part held between its fingers, the mat and a white arm far behind */
+    (g, w, h) => { g.fillStyle = MATC; g.fillRect(0, 0, w, h); g.fillStyle = '#6a7aa0'; g.fillRect(0, 0, w, h * 0.35);
+      blob(g, w * 0.2, h * 0.22, w * 0.5, h * 0.12, PAINTC, -0.4, 20); blob(g, w * 0.72, h * 0.28, w * 0.2, h * 0.1, TOY[3], 0.3);
+      blob(g, w * 0.5, h * 0.6, w * 0.34, h * 0.24, TOY[2], 0.15, 18); gear(g, w * 0.5, h * 0.6, w * 0.07, '#a83a2a');
+      g.fillStyle = '#c8ced6'; g.fillRect(w * 0.08, h * 0.5, w * 0.18, h * 0.5); g.fillRect(w * 0.74, h * 0.5, w * 0.18, h * 0.5);
+      blob(g, w * 0.3, h * 0.66, w * 0.05, h * 0.2, '#e8643c', 0, 4); blob(g, w * 0.7, h * 0.66, w * 0.05, h * 0.2, '#e8643c', 0, 4);
+      finish(g, w, h, 6); }
+  ];
+  if (painters.length !== CAMS) throw new Error('the views painted (' + painters.length + ') differ from FIG.cameras (' + CAMS + ')');
+  const panes = [];
+  for (let i = 0; i < CAMS; i++) {
+    const col = i % COLS, row = Math.floor(i / COLS);
+    const cx0 = -AREA[0] / 2 + PW / 2 + col * (PW + GUT), cy0 = AREA[1] / 2 - PH / 2 - row * (PH + GUT);
+    const tex = CH.canvasTex(THREE, 384, Math.round(384 * PH / PW), painters[i]);
+    const mat = M('film-emulsion-pane-' + i, { color: 0xffffff, map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.32, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.05, metalness: 0 });
+    mat.userData.txSurface = false;
+    const geo = new THREE.PlaneGeometry(PW, PH, 12, 12); geo.translate(cx0, cy0, FT / 2 + 0.00016); bend(geo);
+    const p = new THREE.Mesh(geo, mat); p.userData.pane = i; p.userData.txBevel = false; cellG.add(p); panes.push(p);
+  }
+
+  /* ---- THE GRIPPER: built in its own frame, closing on z, the pinch at the origin on the cell's lower edge.
+       Two fingers come in from either face and close on the edge, a squashed urethane pad on each inner face. Both rise
+       from one round wrist, which turns on an upright white column down to a round base standing on the floor ---- */
+  const paint = M('robot-paint-white', { color: 0xeeebe3, metalness: 0.05, roughness: 0.36, clearcoat: 0.6, clearcoatRoughness: 0.22 });
+  const alu = M('brushed-aluminium-finger', { color: 0xa4b0c2, metalness: 0.9, roughness: 0.36 });
+  const aluD = M('anodised-aluminium-rail', { color: 0x5d6f94, metalness: 0.85, roughness: 0.34 });
+  const anod = M('anodised-joint-housing-navy', { color: 0x2a3a6e, metalness: 0.6, roughness: 0.36, clearcoat: 0.4 });
+  const steel = M('black-oxide-steel-screw', { color: 0x3a4058, metalness: 0.9, roughness: 0.35 });
+  const ure = M('urethane-rubber-pad', { color: 0xe8643c, metalness: 0, roughness: 0.72, sheen: 0.4, sheenColor: 0xffb090 });
+  ure.userData.txSurface = 'rubber';
+  const cableM = M('satin-rubber-cable', { color: 0x2b3c78, metalness: 0.05, roughness: 0.42, clearcoat: 0.5 });
+  const rb = (w, h, d, r, m, x, y, z, parent) => { const b = TXT.roundedBox(w, h, d, r, m, { segments: 4 }); b.position.set(x, y, z); parent.add(b); return b; };
+  const screw = (parent, x, y, z, rad, axis) => { const s = new THREE.Group();
+    const head = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, rad * 0.9, 24), steel); s.add(head);
+    const hex = new THREE.Mesh(new THREE.CylinderGeometry(rad * 0.48, rad * 0.48, rad * 0.95, 6), M('screw-hex-socket', { color: 0x161a2c, metalness: 0.5, roughness: 0.6 })); hex.position.y = 0.02 * rad; s.add(hex);
+    if (axis === 'z') s.rotation.x = Math.PI / 2; s.position.set(x, y, z); parent.add(s); return s; };
+  const cyl = (r0, r1, h, m, x, y, z, parent, seg) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, h, seg || 48), m); c.position.set(x, y, z); parent.add(c); return c; };
+
+  const occTex = CH.canvasTex(THREE, 128, 128, (g, w, h) => { const gr = g.createRadialGradient(64, 64, 6, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.7)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const H = 0.185;                                       // the held cell's centre above the work mat
+  const pinch = [0.004, -FH / 2 - 0.0016];              // the middle of the cell's lower edge
+  const TILT = 0.13;                                    // the wrist turned a little, the cell with it
+  const grip = new THREE.Group(), head = new THREE.Group(); grip.add(head); head.rotation.z = TILT;
+  const PAD = { w: 0.034, l: 0.024, t: 0.012 }, padY = -0.0035;
+  const ROOTZ = 0.02;                                   // where each finger leaves the wrist face, either side
+  const pads = [];
+  const tipY = padY + PAD.l / 2 + 0.0015, TIPL = 0.03, WEB = 0.026;
+  [-1, 1].forEach((s) => {
+    /* the pad: ribbed urethane squashed against the edge, the rubber bulged into a lip where it bites */
+    const pad = new THREE.Group(); const ribs = 5, rl = PAD.l / ribs;
+    rb(PAD.w, PAD.l, PAD.t * 0.5, 0.0012, ure, 0, padY, s * (FT / 2 + PAD.t * 0.75), pad);
+    for (let i = 0; i < ribs; i++) rb(PAD.w * 1.08, rl * 0.92, PAD.t * 0.5, Math.min(rl * 0.42, 0.0016), ure, 0, padY - PAD.l / 2 + rl * (i + 0.5), s * (FT / 2 + PAD.t * 0.25), pad);
+    rb(PAD.w * 1.16, PAD.l * 1.06, 0.0011, 0.0005, ure, 0, padY, s * (FT / 2 + 0.00056), pad);
+    { const om = new THREE.MeshBasicMaterial({ map: occTex, color: 0x0b1e3a, transparent: true, opacity: 0.6, depthWrite: false }); om.userData.txSurface = false;
+      const oc = new THREE.Mesh(new THREE.PlaneGeometry(PAD.w * 1.6, PAD.l * 1.5), om); oc.userData.txBevel = false; oc.position.set(0, padY, s * (FT / 2 + 0.0003)); if (s < 0) oc.rotation.y = Math.PI; oc.renderOrder = 3; head.add(oc); }
+    pad.userData.pad = s; head.add(pad); pads.push(pad);
+    /* the finger: a machined tip plate carrying the pad, then a web angled out to its root on the wrist face */
+    const fz = s * (FT / 2 + PAD.t + 0.0035);
+    const shp = new THREE.Shape(); const bw = 0.0165, tw = 0.0135;
+    shp.moveTo(-bw, tipY - TIPL); shp.lineTo(bw, tipY - TIPL); shp.lineTo(tw, tipY - 0.004); shp.quadraticCurveTo(tw, tipY, tw - 0.004, tipY);
+    shp.lineTo(-tw + 0.004, tipY); shp.quadraticCurveTo(-tw, tipY, -tw, tipY - 0.004); shp.closePath();
+    const fg = new THREE.ExtrudeGeometry(shp, { depth: 0.0065, bevelEnabled: true, bevelThickness: 0.0009, bevelSize: 0.0009, bevelSegments: 3, curveSegments: 8 });
+    fg.translate(0, 0, -0.00325); const finger = new THREE.Mesh(fg, alu); finger.position.z = fz; finger.userData.txBevel = false; finger.userData.finger = s; head.add(finger);
+    screw(head, 0.007, tipY - 0.021, fz + s * 0.0043, 0.002, 'z');
+    const y0 = tipY - TIPL + 0.003, y1 = y0 - WEB, zr = s * ROOTZ;
+    { const Lw = Math.hypot(WEB, zr - fz), w = rb(0.031, Lw + 0.007, 0.0075, 0.0022, alu, 0, (y0 + y1) / 2, (fz + zr) / 2, head); w.rotation.x = Math.atan2(fz - zr, WEB); }
+    rb(0.033, 0.014, 0.0095, 0.003, alu, 0, y1 - 0.003, zr, head);            // the finger root, in its slide
+  });
+  /* the wrist: a round aluminium face the two roots slide in, a navy housing below, a seam and a ring of screws */
+  const yF = tipY - TIPL + 0.003 - WEB - 0.012;
+  cyl(0.03, 0.031, 0.008, alu, 0, yF, 0, head, 64);
+  rb(0.012, 0.004, 0.06, 0.0015, aluD, 0, yF + 0.005, 0, head);               // the slide the roots ride in
+  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + 0.5; screw(head, Math.cos(a) * 0.026, yF + 0.0045, Math.sin(a) * 0.026, 0.0016); }
+  cyl(0.031, 0.031, 0.026, anod, 0, yF - 0.017, 0, head, 64);
+  cyl(0.0315, 0.0315, 0.0018, aluD, 0, yF - 0.02, 0, head, 64);
+  const yJ = yF - 0.032;                                 // the wrist joint, where the head turns on the column
+  cyl(0.028, 0.03, 0.008, alu, 0, yJ, 0, grip, 64);
+  /* the column: upright white paint down to the floor, a navy seam ring, and a round base standing on the floor */
+  const floorY = -(H + pinch[1]);
+  const colTop = yJ - 0.004, baseH = 0.016, colBot = floorY + baseH;
+  if (!(colTop - colBot > 0.02)) throw new Error('the stand column has no length');
+  cyl(0.021, 0.023, colTop - colBot, paint, 0, (colTop + colBot) / 2, 0, grip, 64);
+  cyl(0.0235, 0.0235, 0.003, anod, 0, colBot + (colTop - colBot) * 0.6, 0, grip, 64);
+  { const base = cyl(0.056, 0.06, baseH, paint, 0, floorY + baseH / 2, 0, grip, 96); base.userData.txBevel = true;
+    cyl(0.061, 0.062, 0.003, anod, 0, floorY + 0.0015, 0, grip, 96);
+    for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2 + 0.35; screw(grip, Math.cos(a) * 0.044, floorY + baseH + 0.0008, Math.sin(a) * 0.052, 0.0024); } }
+  /* the cable: out of the housing's side, a loose loop, down the column to the base */
+  { const x0 = 0.033; grip.add(TXT.tube([[x0 - 0.004, yF - 0.02, 0.01], [x0 + 0.014, yF - 0.03, 0.016], [x0 + 0.012, yJ - 0.03, 0.022], [0.025, colBot + 0.02, 0.018], [0.042, floorY + baseH + 0.004, 0.03]], 0.0038, cableM, { segments: 140, radial: 14 })); }
+
+  grip.position.set(pinch[0], pinch[1], 0);
+  held.add(grip);
+  /* the cell turns with the wrist about the pinch, so the edge stays square in the pads */
+  cellG.children.forEach((c) => { c.position.x -= pinch[0]; c.position.y -= pinch[1]; });
+  cellG.position.set(pinch[0], pinch[1], 0); cellG.rotation.z = TILT;
+
+  /* the whole thing stands on the floor, turned a little to the key */
+  held.position.set(-0.02, MAT_Y + H, 0);
+  held.rotation.set(0, 0.78, 0);
+  TXT.add(R, held);
+
+  /* ---- HONEST: count the cells and panes drawn against the figures ---- */
+  { let c = 0, p = 0, pd = 0; held.traverse((m) => { if (m.userData && m.userData.cell != null) c++; if (m.userData && m.userData.pane != null) p++; if (m.userData && m.userData.pad != null) pd++; });
+    if (c !== CELLS) throw new Error('the frame draws ' + c + ' tape cells, FIG.single_step says ' + CELLS);
+    if (p !== CAMS) throw new Error('the cell carries ' + p + ' panes, FIG.cameras says ' + CAMS);
+    if (pd !== 2) throw new Error('a gripper pinches with two pads, drew ' + pd);
+    { let f = 0; held.traverse((m) => { if (m.userData && m.userData.finger != null) f++; }); if (f !== 2) throw new Error('a two finger jaw, drew ' + f + ' fingers'); }
+    document.body.dataset.cells = c; document.body.dataset.panes = p; }
+
+  /* ---- the camera: a macro at jaw height, pushed in, close to edge on to the cell, so both aluminium fingers and both ribbed
+       pads read either side of the cell's lower edge, the cell stands above them in the centre third and the round base sits on
+       the butter floor below, its contact shadow in frame ---- */
+  held.updateMatrixWorld(true);
+  const cellC = new THREE.Vector3(-pinch[0], -pinch[1], 0).applyMatrix4(cellG.matrixWorld);
+  const jawW = new THREE.Vector3(0, 0, 0).applyMatrix4(grip.matrixWorld);
+  const aimP = [cellC.x, cellC.y, cellC.z], DIST = 0.37;
+  const from = [aimP[0] + 0.03, aimP[1] + 0.15, aimP[2] + DIST];
+  CH.aim(THREE, R, TXT, from, aimP, 560, 880, FOV);
+  { const rc = CH.rectOf(THREE, R, held, 0); document.body.dataset.artRect = rc.map(Math.round).join(','); }
+
+  TXT.deckRig(R, CH.rigSpec(W, 2.2, 4096), Object.assign(CH.rigOpts([cellC.x, cellC.y, cellC.z], { distance: 3, shadowFar: 8, normalBias: 0.0006 }), { light: KEY }));
+  CH.unacne(R, 0.0006);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.radius = 6; l.shadow.bias = -0.00005; } });
+  /* a cool rim from behind on the key's far side, so the cell's cut edge and the finger tips catch a line of light */
+  { const rim = new THREE.DirectionalLight(0xc8f4ff, 1.6); rim.position.set(cellC.x + 0.8, cellC.y + 0.6, cellC.z - 1.2); rim.target.position.copy(cellC); R.scene.add(rim); R.scene.add(rim.target); }
+
+  /* THE STAND'S CONTACT on the butter floor: the kit's soft contact under the round base, plus the sun's own shadow */
+  TXT.contact(R, held);
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+
+  { /* a macro lens: everything behind the plane of focus (the mat, the bench edge, the wall) falls off soft. The cell's own
+       outline and the jaw below it are cut out of the blur, so they stay sharp */
+    const art = document.getElementById('art'), c = document.createElement('canvas'); c.width = art.width; c.height = art.height; const k = c.getContext('2d');
+    k.filter = 'blur(16px)'; k.drawImage(art, 0, 0); k.filter = 'none';
+    k.globalCompositeOperation = 'destination-out'; k.filter = 'blur(3px)'; k.fillStyle = '#000';
+    cellsDrawn.forEach((f) => { f.geometry.computeBoundingBox(); const bb = f.geometry.boundingBox; k.beginPath();
+      [[bb.min.x, bb.min.y], [bb.max.x, bb.min.y], [bb.max.x, bb.max.y + 0.002], [bb.min.x, bb.max.y + 0.002]].forEach((q, i) => {
+        const w = new THREE.Vector3(q[0], q[1], 0).applyMatrix4(f.matrixWorld), sp = CH.project(THREE, R, [w.x, w.y, w.z]); i ? k.lineTo(sp[0] * 2, sp[1] * 2) : k.moveTo(sp[0] * 2, sp[1] * 2); });
+      k.closePath(); k.fill(); });
+    { const rc = CH.rectOf(THREE, R, grip, 6); k.fillRect(rc[0] * 2, rc[1] * 2, (rc[2] - rc[0]) * 2, (rc[3] - rc[1]) * 2 + 400); }
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(c, 0, 0); cx.restore(); }
+  CH.seat(cx, { a: 0.62, fade: 150 });
+  CH.footWash(cx, { a: 0.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+{
+ "weighted_score": 7.23,
+ "judges": [
+  7.456,
+  7.19,
+  6.92
+ ],
+ "spread": 0.536,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.0,
+   "weight": 0.22,
+   "judges": [
+    7.3,
+    6.8,
+    7.0
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.5,
+   "weight": 0.12,
+   "judges": [
+    8.0,
+    7.5,
+    7.5
+   ]
+  },
+  "claim_integrity": {
+   "score": 8.0,
+   "weight": 0.2,
+   "judges": [
+    8.0,
+    8.0,
+    8.5
+   ]
+  },
+  "story_and_stakes": {
+   "score": 6.5,
+   "weight": 0.16,
+   "judges": [
+    6.5,
+    6.5,
+    5.5
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.0,
+    6.5
+   ]
+  },
+  "voice": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.0,
+    6.5
+   ]
+  },
+  "variety": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    8.0,
+    7.5,
+    6.0
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": true,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "contested": [
+  "variety"
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Flat grey plate held by an ambiguous gripper reads as a muddy sign.",
+     "fix": "One grey cell cut from the tape held under a hard key."
+    },
+    {
+     "judge": 2,
+     "problem": "Card on a post against flat bands, no ground; pads read as one block; dark blob wash.",
+     "fix": "Both fingers biting the cell with ribbed pads, a lit sweep with contact shadow under the gripper body."
+    },
+    {
+     "judge": 3,
+     "problem": "A flat plate on a stand reads as a picture on an easel.",
+     "fix": "Use the cream and graphite jaw from slides 1 and 7 on the slide 1 bench."
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Black notch at the RoboTTT bar's end; no 0 or 100 anchor; rubbery hand dominates.",
+     "fix": "Remove the notch, mark the ruler ends, crop the hand to the edge."
+    },
+    {
+     "judge": 2,
+     "problem": "Crude hands; clipped black sliver at the rule's end; tape shifts to yellow.",
+     "fix": "Tapered jointed hand, close the rule's end cap, keep the tape lime its whole length."
+    },
+    {
+     "judge": 3,
+     "problem": "Primitive hand as focal; dead lower third.",
+     "fix": "A sleeve and gloved palm; raise the camera so the bench fills the lower third."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Planned close rendered as a cluttered wide shot; primitive workstation box; muddy teal lower wash.",
+     "fix": "Camera 0.4 m off the right wrist so the depth camera and gripper fill two thirds; drop the monitor and box out of frame."
+    },
+    {
+     "judge": 3,
+     "problem": "Cluttered with box props; wrist camera does not own the frame.",
+     "fix": "Push in on the right wrist camera."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Tower cut at the top left; empty upper right; 21 stack near the 687.",
+     "fix": "Pull back and shift right; give the 21 its own patch with a shadow."
+    },
+    {
+     "judge": 3,
+     "problem": "Piles float; halo blobs behind kicker and counter.",
+     "fix": "Set the piles on the bench mat in raking light."
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Reads as a flat diagram with a dead teal field.",
+     "fix": "Lower the camera and rake the key across the lanes."
+    },
+    {
+     "judge": 2,
+     "problem": "Plinth floats under a heavy vignette; wash smears the runs; cells do not resolve.",
+     "fix": "Lit sweep with contact shadow, end the wash before the tape, deepen the cell deboss."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Reels recede so perspective cancels the size steps.",
+     "fix": "Square the row to the camera so the diameters step at 432 px."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Flat top down diagram on an emissive grid; empty lower 40 percent.",
+     "fix": "Rake the camera over a matte mat under the key and push the rows down."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 3,
+     "problem": "Stray empty slot at the belt end beside the claim ids.",
+     "fix": "Remove the slot or crop the belt end."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 3,
+ "rounds": 3,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 3,
+ "at_cap": true,
+ "rung": null,
+ "shortfall": "at the round cap the finished deck ships at 7.23, 0.77 under the 8.0 top rung. Name that in the email and the run record",
+ "craft_floor": "capped",
+ "craft_note": "at the round cap the craft floor stands down. The art median 7.0 is under 8.5 and the deck ships as it is. Name it in the run record"
+}

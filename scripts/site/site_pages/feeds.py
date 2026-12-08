@@ -468,7 +468,7 @@ def source_pages(items: list, today: str) -> list:
             for i, t in sorted(ent.items(), key=lambda kv: kv[1]))
         slug = _host_slug(h)
         body = f"""
-<h1>{e(h)}</h1>
+<h1 data-proper-name="{e(h)}">{e(h)}</h1>
 <div class="prose">
   <p>What the Texas AI Docket has checked against documents published at {e(h)}, and which
   decisions rest on them. Every quote in the record is the source's own words, fetched rather
@@ -570,7 +570,7 @@ def sources_page(items: list, today: str) -> str:
         st = tally[h]
         stat = _src_stat(st["claims"], st["primary"], st["docs"], st["items"])
         blocks.append(
-            f'<li><h2><a href="{e(_host_slug(h))}/">{e(h)}</a></h2>'
+            f'<li><h2><a href="{e(_host_slug(h))}/" data-proper-name="{e(h)}">{e(h)}</a></h2>'
             f'<p class="srcstat" data-prose="data">{stat}</p></li>')
 
     n_docs = sum(len(v) for v in hosts.values())

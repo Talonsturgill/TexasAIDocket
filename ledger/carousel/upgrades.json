@@ -4461,4 +4461,69 @@
   }
  ]
 }
+,
+"2026-12-08 weekly": {
+ "date": "2026-12-08",
+ "run": "2026-12-08",
+ "actor": "upgrade",
+ "digest": "out/2026-12-08/week_digest.md, 7 shipped runs, 2026-12-02 to 2026-12-08",
+ "upgrades": [
+  {
+   "what": "assets/js/kit/people.js: handShape 'rest' for the kit person, an open hand laid palm down with its palm centre on the point and its lowest skin settled to the point's height, with flat fingers, the thumb at the side and low knuckles. scripts/carousel/kit_hand_check.mjs measures it.",
+   "why": "Queue kit-person-reads-as-mannequin-within-two-metres at repeat 12, deferred by the last pass as this pass's first job. No. 93 frame 2 put the resident's hands on a lectern through `hands`; the only shapes were grip (a fist) and press, and every judge in all three rounds read clenched mitts. The round 3 craft judge's named fix was hands resting on the lectern edge. The digest's 'primitive or low-poly model' theme: 7 runs, 16 rounds.",
+   "files": [
+    "assets/js/kit/people.js",
+    "scripts/carousel/kit_hand_check.mjs",
+    "knowledge/carousel/ARSENAL.md"
+   ],
+   "verification": "node scripts/carousel/kit_hand_check.mjs --against-head exits 0 (36 resting hands over six seeds and three reaches pass CONTACT within a quarter of the palm's thickness, FLAT under the hand's breadth, PLACED; default, read, grip and press people build identical geometry to HEAD). node scripts/carousel/kit_hand_check.mjs --self-test exits 0: no. 93's grip at the same points is refused, a rest hand built as a fist is refused, the settle and thumb fix removed is refused, and a mutated default hand is seen. Render proof out/2026-12-08/tmp/kit-hand/render, read at full size. python3 examples/kit/sizes.py: 150 of 150 within tolerance.",
+   "revert": "pending-commit. To revert: git checkout the previous assets/js/kit/people.js, delete scripts/carousel/kit_hand_check.mjs, rerun scripts/carousel/arsenal.py.",
+   "how_i_would_know_this_was_wrong": "A deck that uses handShape 'rest' is still charged for mannequin hands at a near crop, or for hands floating over or sunk into the surface, or the knuckle beads are named. Or a deck that never asked for 'rest' shows a moved person, which kit_hand_check --against-head says cannot happen."
+  },
+  {
+   "what": "scripts/carousel/render_one.py renders one slide through render.py, unchanged, into a private folder, and merges its PNG, native crops and its one render_report.json entry into the deck folder under an exclusive flock by atomic rename. BESPOKE.md step 2 sends every artist through it.",
+   "why": "Queue concurrent-renders-race-render-report at repeat 2 (nos. 89, 90, 98) and render-report-clobbered-by-parallel-renders (nos. 80, 82). Nine artists rendering --only into one folder lost entries and kept stale page errors, and qa failed no. 98 frame 9 on a frame that rendered clean. The render.py fix is a protected path and has waited since 2026-11-27; nos. 90 and 98 worked round it by hand the way this tool does.",
+   "files": [
+    "scripts/carousel/render_one.py",
+    "knowledge/carousel/BESPOKE.md",
+    "knowledge/carousel/ARSENAL.md"
+   ],
+   "verification": "python3 scripts/carousel/render_one.py --self-test exits 0: nine unlocked merges with render.py's read-modify-write lose entries (the defect, red), the same nine locked keep all nine with their files, a stale failed entry is replaced by the clean re-render, a different scale is refused, no temporary file is left. A real pair of concurrent render_one calls on out/2026-12-08/tmp/r1 kept all four entries.",
+   "revert": "pending-commit. To revert: delete scripts/carousel/render_one.py and restore the render.py --only sentence in BESPOKE.md step 2.",
+   "how_i_would_know_this_was_wrong": "A bespoke run still finds a stale or missing entry in render_report.json after parallel artists, or a merged frame whose crops manifest hash disagrees with its PNG, or the leftover .render_report.lock file trips a check that globs the render folder."
+  },
+  {
+   "what": "knowledge/carousel/BESPOKE.md step 2: a qa 'text struck by a drawn rule' refusal is answered by CH.seat on the struck element or by moving the edge out of the glyph band before the next render.",
+   "why": "Queue artist-render-budget-spent-on-struck-text at repeat 2 (nos. 94, 97, 98): artists spent 13 to 17 renders against a cap of 6 on no. 94; no. 98 ended its flow pass with 14 and 6 strike fails cleared afterwards by exactly these two repairs. The root fix is qa.py, protected (UPGRADE_BACKLOG 2026-12-08 item 2).",
+   "files": [
+    "knowledge/carousel/BESPOKE.md"
+   ],
+   "verification": "Doctrine, no check: grep -n 'text struck by a drawn rule' knowledge/carousel/BESPOKE.md. The measure is the next week's artist render counts in the run records against the cap of 6.",
+   "revert": "pending-commit. To revert: remove the bold sentence from BESPOKE.md step 2.",
+   "how_i_would_know_this_was_wrong": "Artists still spend more than two renders a frame on strike refusals, or seat a block so heavily that the panel charges a dark plate behind the type (the 'type on a smudge' theme rises)."
+  }
+ ],
+ "proposals_out_of_lane": [
+  {
+   "what": "The slide artist's render line uses render_one.py",
+   "owner": "human (.claude/agents/carousel-slide-artist.md)",
+   "why": "UPGRADE_BACKLOG 2026-12-08 item 1."
+  },
+  {
+   "what": "qa's strike test tells a lighting edge under a seat from a drawn rule",
+   "owner": "human (.claude/skills/carousel-engine/qa.py)",
+   "why": "UPGRADE_BACKLOG 2026-12-08 item 2, queue repeat 2."
+  },
+  {
+   "what": "Wire render_one --self-test and kit_hand_check --self-test into CI",
+   "owner": "human (.github/workflows/guards.yml)",
+   "why": "UPGRADE_BACKLOG 2026-12-08 item 3."
+  },
+  {
+   "what": "GATE_LESSONS entry, the report was the last writer's",
+   "owner": "human (knowledge/shared/GATE_LESSONS.md)",
+   "why": "UPGRADE_BACKLOG 2026-12-08 item 4."
+  }
+ ]
+}
 }

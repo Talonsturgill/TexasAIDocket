@@ -11,7 +11,7 @@ On December 3rd, 2026 the Austin City Council approved a contract with LiveView 
 - Public access: Public meeting
 - Take part: https://services.austintexas.gov/edims/document.cfm?id=479192
 
-- Last checked: 2026-12-07
+- Last checked: 2026-12-08
 
 ## Dates
 
@@ -56,6 +56,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-06 · The signed resolution still bars the city manager from buying park cameras or drones that depend on AI. It still asks for a progress update to the parks committee by December 9th.
 - 2026-12-07 · The executed resolution still bars the city manager from buying any park camera or drone that depends on AI. The parks committee update is still due by December 9th.
 - 2026-12-07 · On December 3rd, 2026 the council approved a contract with LiveView Technologies for mobile security camera trailers in parks, with a total not to exceed $2,000,000.
+- 2026-12-08 · The council's resolution still bars cameras that depend on artificial intelligence and still asks the City Manager for a progress update to the parks committee by December 9th, 2026.
 
 ## Evidence
 

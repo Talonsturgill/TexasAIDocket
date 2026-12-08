@@ -18,7 +18,7 @@
 | world presets | 13 |
 | kit models | 150 in 10 families |
 | asset libraries | 24 |
-| carousel and shared tools | 83 |
+| carousel and shared tools | 84 |
 | record and site tools the routine names | 22 |
 | agents | 13 |
 | knowledge files | 43 |
@@ -59,6 +59,7 @@
 | 17 | `arsenal.py`, `instincts.py`, `machine_due.py`, `prompt_audit.py`, `push.sh`, `week_digest.py` |
 | 18 | `guards_local.py`, `merge_ready.py`, `push.sh` |
 | 19 | `email_check.py`, `gate_status.py`, `gmail_draft.py`, `prompt_audit.py` |
+| 20 | `push.sh` |
 | failure | `push.sh` |
 
 ## THE ENGINE, `assets/js/txthree.js`
@@ -440,7 +441,7 @@ Classic scripts expose a global. The engine and the kit are ES modules and are a
 
 **The 2.5D object catalogue** (`TXOBJ.sprite(name)` on the `TXSCENE` bench, canvas only, for the rare frame that is not rendered; a rendered frame takes the kit): `ambulance` 6.7 x 2.7, `battery_container` 12.2 x 2.9, `billboard` 14.6 x 12.0, `camera_pole` 1.2 x 4.5, `capitol` 100.0 x 95.0, `cattle` 2.5 x 1.5, `civic_facade` 30.0 x 20.0, `cooling_tower` 90.0 x 130.0, `dais` 9.0 x 1.3, `data_center` 130.0 x 16.0, `desk` 1.6 x 1.2, `drone` 1.0 x 0.3, `fence_post` 0.2 x 1.4, `filing_box` 0.4 x 0.28, `helicopter` 13.0 x 3.8, `hospital` 60.0 x 30.0, `hospital_bed` 2.2 x 1.3, `house` 16.0 x 6.0, `live_oak` 16.0 x 11.0, `mesquite` 8.0 x 6.0, `office_chair` 0.7 x 1.2, `pallet_boxes` 1.2 x 1.7, `pickup` 5.9 x 1.95, `pine` 7.0 x 26.0, `podium` 0.7 x 1.25, `power_plant` 70.0 x 62.0, `pump_jack` 7.5 x 5.2, `road_sign` 2.0 x 3.0, `school` 60.0 x 8.0, `school_bus` 12.0 x 3.1, `sedan` 4.7 x 1.45, `server_rack` 0.6 x 2.1, `solar_panel` 4.2 x 2.6, `stock_tank` 8.0 x 1.0, `streetlight` 3.0 x 10.0, `strip_mall` 40.0 x 6.0, `student_desk` 0.9 x 0.85, `substation` 22.0 x 12.0, `traffic_signal` 8.0 x 6.5, `transmission_tower` 12.0 x 42.0, `truck_semi` 17.0 x 4.1, `utility_pole` 2.4 x 12.0, `voting_booth` 0.9 x 1.6, `warehouse` 90.0 x 12.0, `water_tower` 12.0 x 38.0, `wind_turbine` 8.0 x 150.0, `windmill` 3.0 x 11.0.
 
-**Earlier deck chassis** (`assets/js/deck/`, read how a `TXDECK.declare` is written, never copy a world): `2026-09-16-lamp.js`, `2026-09-17-nightdraft.js`, `2026-09-18-minutebook.js`, `2026-09-19-firstlight.js`, `2026-09-20-waterworks.js`, `2026-09-21-oakcliff.js`, `2026-09-23-gensetyard.js`, `2026-09-24-droneline.js`, `2026-09-26-fortyfive.js`, `2026-09-27-nightrent.js`, `2026-09-28-watchtower.js`, `2026-09-29-mccloud.js`, `2026-09-30-firstreader.js`, `2026-10-01-plates.js`, `2026-10-02-vials.js`, `2026-10-03-norther.js`, `2026-10-04-noonbell.js`, `2026-10-05-wards.js`, `2026-10-06-prairie.js`, `2026-10-07-portalpha.js`, `2026-10-08-nexus.js`, `2026-10-09-chart.js`, `2026-10-10-lastlawn.js`, `2026-10-11-feedyard.js`, `2026-10-12-crossing.js`, `2026-10-15-transcript.js`, `2026-10-16-curb.js`, `2026-10-16-studio-proof.js`, `2026-10-17-section.js`, `2026-10-18-brush.js`, `2026-10-20-suite.js`, `2026-10-21-cell.js`, `2026-10-22-stair.js`, `2026-10-23-ledger.js`, `2026-10-24-apron.js`, `2026-10-25-returnplate.js`, `2026-10-26-tether.js`, `2026-10-29-caprock.js`, `2026-10-30-balance.js`, `2026-10-31-roadpaint.js`, `2026-11-01-foundry.js`, `2026-11-02-sightline.js`, `2026-11-03-scalelane.js`, `2026-11-04-wellpad.js`, `2026-11-05-dockdoor.js`, `2026-11-06-rigfloor.js`, `2026-11-07-curbside.js`, `2026-11-08-plate.js`, `2026-11-10-tray.js`, `2026-11-11-cityline.js`, `2026-11-12-roster.js`, `2026-11-13-coolingyard.js`, `2026-11-14-waferbench-bespoke.js`, `2026-11-14-waferbench-v2.js`, `2026-11-14-waferbench.js`, `2026-11-15-ruleroom-bespoke.js`, `2026-11-16-voicebench-bespoke.js`, `2026-11-17-scorebench-bespoke.js`, `2026-11-18-landbench-bespoke.js`, `2026-11-19-sortglass-bespoke.js`, `2026-11-20-truetrack-bespoke.js`, `2026-11-21-handoff-bespoke.js`, `2026-11-22-fairtest-bespoke.js`, `2026-11-24-roofread-bespoke.js`, `2026-11-25-secondfind-bespoke.js`, `2026-11-26-flightrecord-bespoke.js`, `2026-11-27-onesheet-bespoke.js`, `2026-11-29-horizon-bespoke.js`, `2026-11-30-skin-bespoke.js`, `2026-12-02-levy-bespoke.js`, `2026-12-03-fenceline-bespoke.js`, `2026-12-04-hundredwindows-bespoke.js`, `2026-12-05-southpole-bespoke.js`, `2026-12-06-houstonbox-bespoke.js`, `2026-12-07-coldcase-bespoke.js`, `proof-port-art-direction.js`.
+**Earlier deck chassis** (`assets/js/deck/`, read how a `TXDECK.declare` is written, never copy a world): `2026-09-16-lamp.js`, `2026-09-17-nightdraft.js`, `2026-09-18-minutebook.js`, `2026-09-19-firstlight.js`, `2026-09-20-waterworks.js`, `2026-09-21-oakcliff.js`, `2026-09-23-gensetyard.js`, `2026-09-24-droneline.js`, `2026-09-26-fortyfive.js`, `2026-09-27-nightrent.js`, `2026-09-28-watchtower.js`, `2026-09-29-mccloud.js`, `2026-09-30-firstreader.js`, `2026-10-01-plates.js`, `2026-10-02-vials.js`, `2026-10-03-norther.js`, `2026-10-04-noonbell.js`, `2026-10-05-wards.js`, `2026-10-06-prairie.js`, `2026-10-07-portalpha.js`, `2026-10-08-nexus.js`, `2026-10-09-chart.js`, `2026-10-10-lastlawn.js`, `2026-10-11-feedyard.js`, `2026-10-12-crossing.js`, `2026-10-15-transcript.js`, `2026-10-16-curb.js`, `2026-10-16-studio-proof.js`, `2026-10-17-section.js`, `2026-10-18-brush.js`, `2026-10-20-suite.js`, `2026-10-21-cell.js`, `2026-10-22-stair.js`, `2026-10-23-ledger.js`, `2026-10-24-apron.js`, `2026-10-25-returnplate.js`, `2026-10-26-tether.js`, `2026-10-29-caprock.js`, `2026-10-30-balance.js`, `2026-10-31-roadpaint.js`, `2026-11-01-foundry.js`, `2026-11-02-sightline.js`, `2026-11-03-scalelane.js`, `2026-11-04-wellpad.js`, `2026-11-05-dockdoor.js`, `2026-11-06-rigfloor.js`, `2026-11-07-curbside.js`, `2026-11-08-plate.js`, `2026-11-10-tray.js`, `2026-11-11-cityline.js`, `2026-11-12-roster.js`, `2026-11-13-coolingyard.js`, `2026-11-14-waferbench-bespoke.js`, `2026-11-14-waferbench-v2.js`, `2026-11-14-waferbench.js`, `2026-11-15-ruleroom-bespoke.js`, `2026-11-16-voicebench-bespoke.js`, `2026-11-17-scorebench-bespoke.js`, `2026-11-18-landbench-bespoke.js`, `2026-11-19-sortglass-bespoke.js`, `2026-11-20-truetrack-bespoke.js`, `2026-11-21-handoff-bespoke.js`, `2026-11-22-fairtest-bespoke.js`, `2026-11-24-roofread-bespoke.js`, `2026-11-25-secondfind-bespoke.js`, `2026-11-26-flightrecord-bespoke.js`, `2026-11-27-onesheet-bespoke.js`, `2026-11-29-horizon-bespoke.js`, `2026-11-30-skin-bespoke.js`, `2026-12-02-levy-bespoke.js`, `2026-12-03-fenceline-bespoke.js`, `2026-12-04-hundredwindows-bespoke.js`, `2026-12-05-southpole-bespoke.js`, `2026-12-06-houstonbox-bespoke.js`, `2026-12-07-coldcase-bespoke.js`, `2026-12-08-longmemory-bespoke.js`, `proof-port-art-direction.js`.
 
 **Geodata** (`assets/geo/`):
 
@@ -504,6 +505,7 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 | `scripts/carousel/print_ban.py` | the print screen is DELETED, and this is what keeps it deleted. | --assets --run-dir --date --self-test | CI, shipped | state, artwork, 10.5, 11, 12b, 14b, 15 |
 | `scripts/carousel/quantifier_check.py` | A quantifier is a claim about a set, and this deck's sets are measurements. | --self-test | gate table, shipped |  |
 | `scripts/carousel/reel_plates.py` | Render each released slide again with its words hidden, as clean art for the deck Reel. | --slides-dir --out-dir --scale --timeout-ms | CI | daily |
+| `scripts/carousel/render_one.py` | render ONE slide privately, then merge it into the deck's render directory under a lock. | --slides-dir --out-dir --only --self-test |  |  |
 | `scripts/carousel/run_complete.py` | the run is not done until the deck ships. | --date --run-dir --all --self-test | CI self-test, gate table, shipped | 15 |
 | `scripts/carousel/scene_bounds.py` | the subject the plan named, and whether the camera put it in the frame. | --date --run --all --self-test | shipped |  |
 | `scripts/carousel/ship_images.py` | make the shipped deck weigh what a phone can afford. | --run --all --dry-run --force --keep --self-test | CI self-test | 16 |
@@ -533,7 +535,7 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 | `scripts/shared/places.py` | the canonical Texas place record, and the resolver that reads it. | --from --out <text> --self-test | CI | 3 |
 | `scripts/shared/port_audit.py` | is the port actually done, and is what we moved actually wired up? | --root --only --summary --reconcile --self-test | CI | 16 |
 | `scripts/shared/prompt_audit.py` | did this run stop and wait for a human, and on exactly which call. | --json --self-test | CI self-test | 0, 17, 19 |
-| `scripts/shared/push.sh` | push a branch and answer, once, whether the remote now has it. |  |  | 0, 16, 17, 18, failure |
+| `scripts/shared/push.sh` | push a branch and answer, once, whether the remote now has it. |  |  | 0, 16, 17, 18, 20, failure |
 | `scripts/shared/release_shape.py` | prove every deployment reaches Pages through full guards. | --self-test | CI |  |
 | `scripts/shared/reservoirs.py` | where each Texas reservoir actually is, committed once and never guessed. | <command> --self-test | CI |  |
 | `scripts/shared/routine_claims.py` | the routine's claims about published copy, checked against the copy. | --self-test | CI | 7 |
@@ -596,12 +598,12 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 
 | service | how the routine uses it | sections |
 |---|---|---|
-| Subagents (Task/Agent tool) | the fixed fan-out in NON-NEGOTIABLES 11; agents are leaf workers | nonnegotiables, 2, 6, artwork, 10, bespoke, 12, 14b, 15, 17 |
+| Subagents (Task/Agent tool) | the fixed fan-out in NON-NEGOTIABLES 11; agents are leaf workers | daily, nonnegotiables, 2, 6, artwork, 10, bespoke, 12, 14b, 15, 17 |
 | WebSearch | scouts and the craft refresh | daily, 1, 4 |
 | WebFetch / HTTP fetch | primary sources; robots.txt re-checked per host | daily, nonnegotiables, context, 0, 3, 4, 6, 9, 16, 17 |
-| Gmail connector | create_draft with htmlBody, then get_draft; DRAFT ONLY | daily, 16, 17, 19, success |
+| Gmail connector | create_draft with htmlBody, then get_draft; DRAFT ONLY | daily, 16, 17, 19, 20, success |
 | Supabase connector | the scanner's daily ceiling query, read only | 7 |
-| GitHub (git, PR, checks) | push via scripts/shared/push.sh, PR ready, merge on green head SHA | daily, role, 0, 16, 17, 18 |
+| GitHub (git, PR, checks) | push via scripts/shared/push.sh, PR ready, merge on green head SHA | daily, role, 0, 16, 17, 18, 20 |
 | Headless browser (render.py) | Chromium via the carousel-engine skill | costs, 10.5, 11, 12, 14b, 15 |
 | Node | TXLAYOUT.check before dossiers; the article edition suite | artwork, 14b, 16 |
 

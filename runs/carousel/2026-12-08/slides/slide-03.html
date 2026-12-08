@@ -1,0 +1,218 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-08, frame 3 of 9, THE LENGTH. The whole lime memory tape lies flat on a blue studio floor in
+     switchback lanes of FIG.short_context_steps cells each, as many lanes as FIG.context_steps holds, receding from the
+     lens like runway lanes and joined by flat U turns. Beside it one grey lane of FIG.short_context_steps cells, and in
+     the foreground FIG.single_step grey cell cut free, at the same pitch. Every count and length is read from window.FIG
+     and checked against what was built. The accent is on the lime tape only (RoboTTT's own remembered history). No
+     legible text, no logo, no numeral in the art, no minute or second ticks on any tape. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:76px; top:164px; width:520px; text-align:left">8K timesteps against 1K and against one</h1>
+<p class="dek" data-follow="22" style="left:78px; width:372px; font-size:26px; line-height:1.38; text-align:left">Each lime cell is one timestep the robot keeps. Trained with 8K, the authors report it beat the same model pretrained with 1K by 62%.</p>
+<style>.lab.plain { background:rgba(11,58,68,0.84) !important; }</style>
+<div class="lab plain" id="lab-1k" style="font-size:30px">1K</div>
+<div class="lab plain" id="lab-one" style="font-size:30px">one</div>
+<script>window.FIG = {"context_steps": 8000, "short_context_steps": 1000, "single_step": 1};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-08-longmemory-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 50;
+const KEY = { az: -40, el: 24 };
+const CAMYAW = 15, CAMEL = 46, BOX = [150, 330, 1036, 1212];
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The length", counter: "03 / 09", src: "c9 c16 c13 c11", fit: { min: 66, max: 72, maxLines: 3 } });
+  const FIG = window.FIG;
+  const PER = FIG.short_context_steps, TOTAL = FIG.context_steps, ONE = FIG.single_step;
+  if (!(Number.isInteger(PER) && PER > 0 && Number.isInteger(TOTAL) && TOTAL > 0 && ONE === 1)) throw new Error('FIG values malformed');
+  const LANES = TOTAL / PER;
+  if (!Number.isInteger(LANES)) throw new Error('FIG.context_steps ' + TOTAL + ' does not split into runs of ' + PER);
+
+  /* ---- THE TAPE'S MEASURES. One continuous tape of TOTAL cells at PITCH: LANES straights joined by LANES-1 half loops.
+   * The straight length is COMPUTED so the whole path holds exactly TOTAL cells; run k is cells k*PER to (k+1)*PER-1,
+   * so each run's boundary falls at the middle of a loop and every run holds PER cells, loops included. ---- */
+  const PITCH = 0.0055, LW = 0.15, GAP = 0.11, SP = LW + GAP, RM = SP / 2, TH = 0.009, HB = 0.022;
+  const LEN = TOTAL * PITCH, STRAIGHT = (LEN - (LANES - 1) * Math.PI * RM) / LANES;
+  if (!(STRAIGHT > 0)) throw new Error('loops longer than the tape');
+  const GREYLEN = PER * PITCH;
+  const fieldZ0 = RM + LW / 2, fieldZ1 = -STRAIGHT - RM - LW / 2, fieldMid = (fieldZ0 + fieldZ1) / 2;
+  const GREYX = LANES * SP;             // the grey run sits at the lime lanes' own pitch
+  const ONEX = -SP;                      // the one cell's own short run, one lane left of the first lime run
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 80, fog: 0, exposure: 0.74 });
+  /* the win tone's own sweep: a golden floor curving up into the blue wall */
+  const sweep = TXT.studio(R, CH.studioOpts({ w: 18, d: 14 }));
+  sweep.position.set(0.8, 0, -1.6);
+  sweep.material.roughness = 0.7; sweep.material.userData.txSurface = 'paint';
+  { /* the floor in the tone's cerulean, lit in the middle, deeper toward the lens, rising into the brighter blue wall */
+    const Pp = sweep.geometry.attributes.position, C = sweep.geometry.attributes.color, c = new THREE.Color();
+    const mid = new THREE.Color(0x13808c), near = new THREE.Color(0x0b5470), wall = new THREE.Color(0x3a4fb8), top = new THREE.Color(0x2a2f8a);
+    const sm = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+    for (let k = 0; k < Pp.count; k++) { const x = Pp.getX(k) + 0.8, y = Pp.getY(k), z = Pp.getZ(k) - 1.6;
+      c.copy(mid).lerp(near, sm((z + 0.2) / 3.0) * 0.6 + sm(Math.abs(x - 0.9) / 3.2) * 0.4);
+      if (y > 0.002) { c.lerp(wall, sm(y / 0.8)); c.lerp(top, sm((y - 1.0) / 2.0)); }
+      C.setXYZ(k, c.r, c.g, c.b); }
+    C.needsUpdate = true; }
+
+  const M = (k, p) => K.mat(k, p, true);
+  const paneLime = CH.accentMat(K);                                        // RoboTTT's remembered history, the cells
+  const baseLime = M('lime-film-base-polyester', { color: 0x86c822, emissive: 0x4d8a0c, emissiveIntensity: 0.32, metalness: 0.05, roughness: 0.55, clearcoat: 0.4, side: THREE.DoubleSide });
+  baseLime.userData.txSurface = 'plastic';
+  const paneGrey = M('grey-film-stock-cell', { color: 0xe4ebe8, metalness: 0.05, roughness: 0.42, clearcoat: 0.4 });
+  const baseGrey = M('grey-film-stock-base', { color: 0xc4cdcf, metalness: 0.05, roughness: 0.55, clearcoat: 0.3, side: THREE.DoubleSide });
+  paneGrey.userData.txSurface = 'plastic'; baseGrey.userData.txSurface = 'plastic';
+  const holeM = M('sprocket-hole-shadow', { color: 0x15304a, metalness: 0, roughness: 0.8 }); holeM.userData.txSurface = false;
+
+  /* ---- THE MAT: a thick rounded rubber runway mat standing on the sweep floor ---- */
+  const FT = 0.05, MT = 0.04, Y0 = FT + MT;
+  const matX0 = ONEX - LW / 2 - 0.16, matX1 = GREYX + LW / 2 + 0.16, matZ0 = fieldZ0 + 0.3, matZ1 = fieldZ1 - 0.26;
+  const matM = M('rubber-mat-navy', { color: 0x223c86, metalness: 0, roughness: 0.84 }); matM.userData.txSurface = 'rubber';
+  const mat = TXT.roundedBox(matX1 - matX0, MT, matZ0 - matZ1, MT * 0.48, matM, { segments: 4 });
+  mat.position.set((matX0 + matX1) / 2, FT + MT / 2, (matZ0 + matZ1) / 2); mat.castShadow = mat.receiveShadow = true; TXT.add(R, mat);
+  /* the floor it lies on: a wide oak deck on the sweep, with its own contact */
+  const OM = 0.2, deckM = CH.oakMat(K); deckM.userData.txSurface = 'wood';
+  const deck = TXT.roundedBox(matX1 - matX0 + 2 * OM, FT, matZ0 - matZ1 + 2 * OM, FT * 0.4, deckM, { segments: 4 });
+  deck.position.set((matX0 + matX1) / 2, FT / 2, (matZ0 + matZ1) / 2); deck.castShadow = deck.receiveShadow = true; TXT.add(R, deck); TXT.contact(R, deck);
+  const DX0 = matX0 - OM, DX1 = matX1 + OM, DZ0 = matZ0 + OM, DZ1 = matZ1 - OM;
+
+  const poolTex = CH.canvasTex(THREE, 128, 512, (g, w, h) => { g.filter = 'blur(10px)'; g.fillStyle = '#fff'; g.fillRect(18, 18, w - 36, h - 36); });
+  const pool = (x, z, wid, len, y, a, col) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: poolTex, color: col || 0x061a34, transparent: true, opacity: a, depthWrite: false }));
+    m.material.userData.txSurface = false; m.userData.txBevel = false; m.rotation.x = -Math.PI / 2; m.scale.set(wid, len, 1); m.position.set(x, y, z); m.renderOrder = 2; R.scene.add(m); return m; };
+  /* the mat's own soft shadow on the golden floor */
+  /* a wide soft cast shadow falling down and right with the key, onto the teal sweep */
+  pool((DX0 + DX1) / 2 + 0.42, (DZ0 + DZ1) / 2 + 0.34, (DX1 - DX0) + 1.4, (DZ0 - DZ1) + 1.2, 0.0010, 0.55, 0x0a1a48);
+  pool((DX0 + DX1) / 2 + 0.22, (DZ0 + DZ1) / 2 + 0.16, (DX1 - DX0) + 0.5, (DZ0 - DZ1) + 0.45, 0.0011, 0.7, 0x0a1a48);
+  pool((DX0 + DX1) / 2 + 0.06, (DZ0 + DZ1) / 2 + 0.03, (DX1 - DX0) + 0.12, (DZ0 - DZ1) + 0.12, 0.0012, 0.8, 0x1a1040);
+  /* the mat's contact on the oak: a tight dark rim of occlusion */
+  pool((matX0 + matX1) / 2 + 0.03, (matZ0 + matZ1) / 2 - 0.02, (matX1 - matX0) + 0.1, (matZ0 - matZ1) + 0.1, FT + 0.0008, 0.7, 0x1a1030);
+
+  /* ---- a path in the floor plane: straights and half loops, with arc length, tangent and a bow on each loop ---- */
+  function makePath(segs) {
+    let acc = 0; segs.forEach((g) => { g.s0 = acc; acc += g.len; }); const total = acc;
+    const at = (s) => { let g = segs[segs.length - 1]; for (const q of segs) if (s <= q.s0 + q.len) { g = q; break; }
+      const u = Math.max(0, Math.min(g.len, s - g.s0));
+      if (g.line) return { p: [g.p[0] + g.d[0] * u, 0, g.p[1] + g.d[1] * u], t: [g.d[0], 0, g.d[1]], lift: 0, dl: 0 };
+      const a = g.a0 + g.sg * u / g.r, f = u / g.len;
+      return { p: [g.c[0] + g.r * Math.cos(a), 0, g.c[1] + g.r * Math.sin(a)], t: [-Math.sin(a) * g.sg, 0, Math.cos(a) * g.sg], lift: HB * Math.sin(Math.PI * f), dl: HB * Math.PI / g.len * Math.cos(Math.PI * f) }; };
+    return { segs, total, at };
+  }
+  const limeSegs = [];
+  for (let i = 0; i < LANES; i++) {
+    const x = i * SP, up = i % 2 === 0;   // even runs travel away from the lens
+    limeSegs.push({ line: true, p: [x, up ? 0 : -STRAIGHT], d: [0, up ? -1 : 1], len: STRAIGHT });
+    if (i < LANES - 1) limeSegs.push(up ? { c: [x + RM, -STRAIGHT], r: RM, a0: Math.PI, sg: 1, len: Math.PI * RM } : { c: [x + RM, 0], r: RM, a0: Math.PI, sg: -1, len: Math.PI * RM });
+  }
+  const limePath = makePath(limeSegs);
+  if (Math.abs(limePath.total - TOTAL * PITCH) > 1e-6) throw new Error('lime path length ' + limePath.total + ' is not FIG.context_steps x pitch');
+
+  /* the frame at arc length s: tangent T (with the loop's bow), side B, normal N */
+  const V = (a) => new THREE.Vector3(a[0], a[1], a[2]);
+  function frameAt(path, s, ox, oy, oz) {
+    const q = path.at(s), T = V(q.t).add(new THREE.Vector3(0, q.dl, 0)).normalize(), B = new THREE.Vector3().crossVectors(T, new THREE.Vector3(0, 1, 0)).normalize(), N = new THREE.Vector3().crossVectors(B, T).normalize();
+    return { P: new THREE.Vector3(q.p[0] + ox, oy + q.lift, q.p[2] + oz), T, B, N };
+  }
+  /* ---- the tape body swept along the path, and its cells: domed tiles at PITCH with a groove between, two sprocket holes each ---- */
+  const cellH = TH * 0.4, baseH = TH * 0.6;
+  const paneG = TXT.roundedBox(LW * 0.76, cellH, PITCH * 0.97, PITCH * 0.3, paneLime, { segments: 2 }).geometry;
+  const holeG = new THREE.BoxGeometry(LW * 0.06, TH * 0.15, PITCH * 0.34);
+  function tape(path, cells, base, pane, ox, oy, oz) {
+    const g = new THREE.Group(), n = Math.max(2, Math.ceil(path.total / 0.01)), pos = [], idx = [];
+    const sec = [[-0.5, 0.12], [-0.47, 1], [0.47, 1], [0.5, 0.12], [0.47, 0], [-0.47, 0]];   // a rounded edged section
+    for (let i = 0; i <= n; i++) { const f = frameAt(path, path.total * i / n, ox, oy, oz);
+      sec.forEach(([u, v]) => { const p = f.P.clone().addScaledVector(f.B, u * LW).addScaledVector(f.N, v * baseH); pos.push(p.x, p.y, p.z); }); }
+    const k = sec.length;
+    for (let i = 0; i < n; i++) for (let j = 0; j < k; j++) { const a0 = i * k + j, a1 = i * k + (j + 1) % k, b0 = a0 + k, b1 = a1 + k; idx.push(a0, b0, a1, a1, b0, b1); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+    const body = new THREE.Mesh(geo, base); body.userData.txBevel = false; g.add(body);
+    const im = new THREE.InstancedMesh(paneG, pane, cells), ih = new THREE.InstancedMesh(holeG, holeM, cells * 2), m4 = new THREE.Matrix4();
+    for (let c = 0; c < cells; c++) { const f = frameAt(path, (c + 0.5) * PITCH, ox, oy, oz);
+      m4.makeBasis(f.B, f.N, f.T); m4.setPosition(f.P.clone().addScaledVector(f.N, baseH + cellH * 0.35)); im.setMatrixAt(c, m4);
+      [-1, 1].forEach((sd, h) => { m4.makeBasis(f.B, f.N, f.T); m4.setPosition(f.P.clone().addScaledVector(f.N, baseH + 0.0001).addScaledVector(f.B, sd * LW * 0.44)); ih.setMatrixAt(2 * c + h, m4); }); }
+    im.userData.txBevel = false; g.add(im);   /* no sprocket holes: at feed size they beat into stripes */
+    g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); 
+    g.userData.cells = cells; TXT.add(R, g); return g;
+  }
+  const limeTape = tape(limePath, TOTAL, baseLime, paneLime, 0, Y0, 0);
+  /* deep occlusion under every straight and every loop, so the tape stands proud of the mat */
+  for (let i = 0; i < LANES; i++) { pool(i * SP + 0.012, -STRAIGHT / 2 - 0.01, LW + 0.05, STRAIGHT + 0.03, Y0 + 0.0006, 0.62); pool(i * SP + 0.006, -STRAIGHT / 2, LW + 0.012, STRAIGHT + 0.004, Y0 + 0.0007, 0.5); }
+  for (let i = 0; i < LANES - 1; i++) { const far = i % 2 === 0; pool(i * SP + RM + 0.01, far ? -STRAIGHT - RM * 0.5 : RM * 0.5, SP + LW + 0.04, RM + LW / 2 + 0.03, Y0 + 0.0006, 0.5); }
+  /* the grey run: PER cells in one straight, centred on the lime field */
+  const greyPath = makePath([{ line: true, p: [0, 0], d: [0, -1], len: GREYLEN }]);
+  const greyTape = tape(greyPath, PER, baseGrey, paneGrey, GREYX, Y0, fieldMid + GREYLEN / 2);
+  pool(GREYX + 0.012, fieldMid - 0.01, LW + 0.05, GREYLEN + 0.03, Y0 + 0.0006, 0.62);
+
+  /* ---- HONEST: every count drawn read back against the figures ---- */
+  const runs = []; for (let c = 0; c < TOTAL; c++) runs[Math.floor(c / PER)] = (runs[Math.floor(c / PER)] || 0) + 1;
+  if (limeTape.userData.cells !== TOTAL) throw new Error('lime cells drawn ' + limeTape.userData.cells + ', FIG.context_steps says ' + TOTAL);
+  if (runs.length !== LANES || runs.some((n) => n !== PER)) throw new Error('lime runs do not each hold FIG.short_context_steps');
+  /* runs are cut by cell index along the one continuous path, so each holds PER cells; the lime path's length is checked above */
+  if (greyTape.userData.cells !== PER || Math.abs(greyPath.total - PER * PITCH) > 1e-9) throw new Error('grey run differs from FIG.short_context_steps');
+
+  /* ---- the camera: high, from the near right, the field receding to the upper right; dolly to fit the field in BOX ---- */
+  const target = [0.9, 0, fieldMid], YAW = CAMYAW * Math.PI / 180, ELV = CAMEL * Math.PI / 180;
+  const dir = [Math.sin(YAW) * Math.cos(ELV), Math.sin(ELV), Math.cos(YAW) * Math.cos(ELV)];
+  const keyPts = [[DX0, 0, DZ0], [DX1, 0, DZ0], [DX1, 0, DZ1], [DX0, 0, DZ1]];
+  let dist = 6, sx = 640, sy = 700;
+  for (let it = 0; it < 20; it++) {
+    const from = target.map((v, j) => v + dir[j] * dist);
+    CH.aim(THREE, R, TXT, from, target, sx, sy, FOV);
+    const q = keyPts.map((p) => CH.project(THREE, R, p)), xs = q.map((a) => a[0]), ys = q.map((a) => a[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    dist *= Math.max((x1 - x0) / (BOX[2] - BOX[0]), (y1 - y0) / (BOX[3] - BOX[1]));
+    sx += ((BOX[0] + BOX[2]) - (x0 + x1)) * 0.4; sy += ((BOX[1] + BOX[3]) - (y0 + y1)) * 0.4;
+  }
+  { const from = target.map((v, j) => v + dir[j] * dist); CH.aim(THREE, R, TXT, from, target, sx, sy, FOV); }
+
+  /* ---- THE ONE: FIG.single_step grey cell at the start of its own short run, on the mat, one lane left of the lime tape,
+   * same width and pitch; the rest of its lane is an empty pressed channel in the rubber ---- */
+  const chM = M('rubber-channel-navy', { color: 0x182c6a, metalness: 0, roughness: 0.9 }); chM.userData.txSurface = 'rubber';
+  const chan = TXT.roundedBox(LW + 0.012, 0.0016, STRAIGHT, 0.0008, chM, { segments: 2 }); chan.userData.txBevel = false;
+  chan.position.set(ONEX, Y0 + 0.0008, -STRAIGHT / 2); chan.receiveShadow = true; TXT.add(R, chan);
+  const onePath = makePath([{ line: true, p: [0, 0], d: [0, -1], len: ONE * PITCH }]);
+  /* the one cell stands on its own small lit brushed aluminium tile, with its own contact */
+  const TT = 0.014, TW = LW * 1.35, TD = LW * 0.9, alu = CH.aluMat(K); alu.userData.txSurface = 'brushed';
+  const tile = TXT.roundedBox(TW, TT, TD, TT * 0.4, alu, { segments: 4 });
+  tile.position.set(ONEX, Y0 + TT / 2, -PITCH / 2); tile.castShadow = tile.receiveShadow = true; TXT.add(R, tile);
+  pool(ONEX + 0.03, -PITCH / 2 + 0.025, TW + 0.07, TD + 0.07, Y0 + 0.0009, 0.75, 0x0a1030);
+  const lone = tape(onePath, ONE, baseGrey, paneGrey, ONEX, Y0 + TT, PITCH * 0.5 - PITCH / 2 + PITCH / 2);
+  if (lone.userData.cells !== ONE) throw new Error('lone cell count differs from FIG.single_step');
+  if (Math.abs(onePath.total - ONE * PITCH) > 1e-12) throw new Error('lone cell length differs from FIG.single_step x pitch');
+  pool(ONEX, -PITCH * 4, LW * 1.6, PITCH * 30, Y0 + 0.0004, 0.5, 0xfff2c0).material.blending = THREE.AdditiveBlending;
+  const at1 = { x: ONEX - TW / 2 + LW / 2, z: -PITCH / 2 }, PLW = LW, PLH = Y0 + TT;
+  document.body.dataset.limeCells = TOTAL; document.body.dataset.greyCells = PER; document.body.dataset.oneCell = ONE; document.body.dataset.lanes = LANES;
+
+  { const q = CH.project(THREE, R, [at1.x - PLW / 2, PLH, at1.z]);
+    const one = document.getElementById('lab-one'), ob = one.getBoundingClientRect();
+    one.style.left = Math.round(q[0] - ob.width - 18) + 'px'; one.style.top = Math.round(q[1] - ob.height / 2) + 'px';
+    const g = CH.project(THREE, R, [GREYX, Y0 + TH, fieldMid + GREYLEN * 0.2]), gk = document.getElementById('lab-1k'), gb = gk.getBoundingClientRect();
+    gk.style.left = Math.round(Math.min(1080 - 72 - gb.width, g[0] - gb.width / 2)) + 'px'; gk.style.top = Math.round(g[1] - gb.height / 2) + 'px'; }
+
+  TXT.deckRig(R, CH.rigSpec(W, 8, 4096), Object.assign(CH.rigOpts([0.9, 0, fieldMid], { distance: 16, shadowFar: 40, normalBias: 0.002 }), { light: KEY }));
+  CH.unacne(R, 0.002);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.shadow.radius = 5; });
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.5, fade: 90 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.36, height: 200 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

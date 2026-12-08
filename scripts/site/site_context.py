@@ -1223,10 +1223,13 @@ def claims_html(it: dict) -> str:
         # carrying here and how much rests on it, and until the archive had a page per
         # publisher there was nowhere to send them.
         host = urlparse(c.get("source_url") or "").netloc.removeprefix("www.")
+        # THE HOST IS DECLARED A PROPER NAME. us.harmattan.ai is a publisher's address and the
+        # first person check read its 'us' as the pronoun (2026-12-08).
         # THE SEPARATOR IS LOAD BEARING. Set straight after the kind, "PRIMARY SOURCE, OFFICIAL
         # INTERCHANGE.PUC.TEXAS.GOV" reads as one label with the host swallowed into it. The
         # middot is what the rest of the site uses to divide two facts on one line.
-        via = (f' · <a class="via" href="../../sources/{e(_host_slug(host))}/">{e(host)}</a>'
+        via = (f' · <a class="via" href="../../sources/{e(_host_slug(host))}/" '
+               f'data-proper-name="{e(host)}">{e(host)}</a>'
                if host else "")
         out.append(
             f'<div class="claim">'

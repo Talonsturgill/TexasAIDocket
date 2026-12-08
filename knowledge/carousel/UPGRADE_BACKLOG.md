@@ -7361,3 +7361,58 @@ the next round. `panel_ready` already refuses the round. This names the check at
 Title: "The quote was checked against the source, and nothing checked the sentence against the quote". `claims_check`
 proved every quote was in a fetched page, so three decks shipped a text wider than its quote with that gate green.
 What to check instead: the text against the quote, the sentence a reader receives against the words that prove it.
+
+## 2026-12-08, the twenty-ninth weekly machine pass (run 2026-12-08, carousel no. 98). Two tools, one kit lift, four proposals
+
+Digest: 7 shipped runs, 2026-12-02 to 2026-12-08. `story_and_stakes` was the lowest criterion on 6 of 7 decks (week
+mean 6.81); `artwork_craft` on 1 (mean 7.13). Due early on two queue items at repeat 2.
+
+### Shipped in lane
+
+- **The kit person's open resting hand**, `handShape: 'rest'` in `assets/js/kit/people.js`, at the round 3 craft
+  judge's named fix for no. 93 frame 2 ("hands resting on the lectern edge"). The queue item it answers is at repeat
+  12; this week no. 93 frame 2 (all three rounds), no. 92 frames 6 and 9 and no. 94 frame 8 charged the person. The
+  default person is unchanged, byte for byte, which `node scripts/carousel/kit_hand_check.mjs --against-head` proves,
+  so no accepted review moves. Proof: `out/2026-12-08/tmp/kit-hand/render/` (rest against grip, close and at
+  lectern range). Residual at full size: the knuckles on a close flat hand still read as four beads.
+- **`scripts/carousel/render_one.py`**, the parallel render workaround nos. 90 and 98 ran by hand, as a tool, and
+  BESPOKE.md step 2 sends every artist through it. Queue `concurrent-renders-race-render-report` (repeat 2) and
+  `render-report-clobbered-by-parallel-renders`.
+- **BESPOKE.md step 2, the strike refusal repair**: seat the struck block or move the edge before rendering again.
+
+### 1. PROPOSAL, for a maintainer: the slide artist's render line (`.claude/agents/carousel-slide-artist.md`, under `.claude/`)
+
+Line 78 tells the artist to run `render.py ... --only NN` into the render folder. Change it to
+`python3 scripts/carousel/render_one.py --slides-dir <slides dir> --out-dir <render dir> --only NN --timeout 300000`,
+which takes the same flags and passes the rest to render.py. BESPOKE.md already says so; the agent file is what the
+artist reads first. The in-place render.py fix (2026-11-27 item 1) stays the better answer and would make this tool a
+thin wrapper.
+
+### 2. PROPOSAL, for a maintainer: qa's strike test reads lighting edges as drawn rules (`.claude/skills/carousel-engine/qa.py`, protected)
+
+Queue `artist-render-budget-spent-on-struck-text`, repeat 2 (nos. 94, 97, 98). `canvas_rules` reports any unbroken
+luminance run through a glyph band. A cast shadow edge or a lit table edge under a seated wash is one, so artists spent
+13 to 17 renders against a cap of 6 on no. 94. Proposed: when the run sits inside an element's declared seat (the
+CH.seat rect render.py can record beside `rules`) and its contrast against the seat's own median is under the 3.0 to 1
+non-text contrast bar, report a warn rather than a fail. Its self-test keeps the 2026-08-18 captured strike red.
+
+### 3. PROPOSAL, for a maintainer: wire two self-tests into CI (`.github/workflows/guards.yml`, human)
+
+`python3 scripts/carousel/render_one.py --self-test` and `node scripts/carousel/kit_hand_check.mjs --self-test`,
+beside `kit_hot_check.mjs` (2026-11-26 item 2 and 2026-11-29 item 4 are still open for the other kit checks). Each
+runs in seconds with no browser.
+
+### 4. PROPOSAL, for a maintainer: a GATE_LESSONS entry (`knowledge/shared/GATE_LESSONS.md`, human)
+
+Title: "Every artist's render passed, and the report was the last writer's". render.py was right for one invocation
+and wrong for nine at once, because its read-merge-write had no lock. What to check instead: a shared artifact's
+writers, counted, before trusting what it says about any one of them.
+
+### Deferred, with the digest's counts
+
+- `story_and_stakes` lowest on 6 of 7 runs. The fix is selection and the copy chamber (`research-story-texas-stake-thin`,
+  queued today at repeat 0), which is the routine's prompt and the selection brief, not a machine file this pass owns.
+  Carried for a week to see whether it recurs as a queue item.
+- "no contact, dirt or grime where things meet the ground" 7 runs, 16 rounds; "type sitting on or fighting the art"
+  7 and 14; "largest object unmodelled" 6 and 13. Composition defects with a different fix on every frame, and the
+  contact and type seat helpers are `assets/js/txthree.js` and `assets/js/txlook.js`, both human.

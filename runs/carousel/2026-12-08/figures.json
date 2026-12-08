@@ -1,0 +1,164 @@
+{
+ "_note": "Every value is extracted from a claim quote by compute.py, or computed from them by a stated rule.",
+ "context_steps": {
+  "value": 8000,
+  "from": [
+   "c16"
+  ],
+  "basis": "visuomotor context, the paper's 8K timesteps"
+ },
+ "hz": {
+  "value": 30,
+  "from": [
+   "c16",
+   "c18"
+  ],
+  "basis": "control frequency"
+ },
+ "context_minutes": {
+  "value": 5,
+  "from": [
+   "c16"
+  ],
+  "basis": "the paper's own approximation of 8K timesteps at 30 Hz"
+ },
+ "stages": {
+  "value": 10,
+  "from": [
+   "c14",
+   "c19"
+  ],
+  "basis": "stages in the Gear Bot assembly"
+ },
+ "task_minutes": {
+  "value": 5,
+  "from": [
+   "c14",
+   "c19"
+  ],
+  "basis": "length of the Gear Bot assembly"
+ },
+ "cameras": {
+  "value": 4,
+  "from": [
+   "c17"
+  ],
+  "basis": "cameras on the robot: top, bottom, left wrist, right wrist"
+ },
+ "arms": {
+  "value": 2,
+  "from": [
+   "c17"
+  ],
+  "basis": "bimanual means two arms; the robot is drawn with two"
+ },
+ "imitation_success": {
+  "value": 6,
+  "from": [
+   "c22"
+  ],
+  "basis": "one-shot imitation trials that succeeded"
+ },
+ "imitation_trials": {
+  "value": 10,
+  "from": [
+   "c22"
+  ],
+  "basis": "one-shot imitation trials run"
+ },
+ "perturb_robottt_pct": {
+  "value": 83,
+  "from": [
+   "c24"
+  ],
+  "basis": "trials succeeded under external perturbations"
+ },
+ "perturb_baseline_pct": {
+  "value": 53,
+  "from": [
+   "c24"
+  ],
+  "basis": "best short-context baseline under perturbations"
+ },
+ "short_context_steps": {
+  "value": 1000,
+  "from": [
+   "c13"
+  ],
+  "basis": "the shorter pretraining context the paper compares, 1K timesteps"
+ },
+ "single_step": {
+  "value": 1,
+  "from": [
+   "c12"
+  ],
+  "basis": "the single-step context baseline, one timestep"
+ },
+ "overall_gain_pct": {
+  "value": 87,
+  "from": [
+   "c12"
+  ],
+  "basis": "overall performance gain over single-step context"
+ },
+ "context_gain_pct": {
+  "value": 62,
+  "from": [
+   "c13"
+  ],
+  "basis": "8K over 1K pretrained"
+ },
+ "finalists": {
+  "value": 6,
+  "from": [
+   "c7"
+  ],
+  "basis": "Best Paper finalists"
+ },
+ "orals": {
+  "value": 21,
+  "from": [
+   "c6"
+  ],
+  "basis": "papers selected for oral presentation"
+ },
+ "submitted": {
+  "value": 2094,
+  "from": [
+   "c3"
+  ],
+  "basis": "papers submitted"
+ },
+ "accepted": {
+  "value": 687,
+  "from": [
+   "c3"
+  ],
+  "basis": "papers accepted"
+ },
+ "attendees_floor": {
+  "value": 5000,
+  "from": [
+   "c2"
+  ],
+  "basis": "nearly this many attendees, never more"
+ },
+ "data_hours": {
+  "value": [
+   8,
+   6,
+   5
+  ],
+  "from": [
+   "c21"
+  ],
+  "basis": "hours of real robot data for the three tasks"
+ },
+ "data_hours_longest": {
+  "value": 8,
+  "from": [
+   "c21"
+  ],
+  "basis": "the longest of the per task recordings, by max, which sizes the shared reel flange"
+ }
+}

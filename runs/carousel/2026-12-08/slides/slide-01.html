@@ -1,0 +1,264 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-08, frame 1 of 9, THE BENCH AT WORK. A two armed tabletop robot in a sunlit lab, mid job: the left gripper
+     lowers a motor block onto a toy robot kit at its third stage while the right gripper steadies the base plate. A lime memory
+     reel stands on edge at the front of the bench and pays its tape out flat along the mat, under the toy and both grippers. The
+     reel's wound radius and the paid out run are computed from window.FIG.context_steps and their cells sum to it; the arms and
+     the camera bodies are counted against FIG.arms and FIG.cameras. Lime is the tape only. No text, logo, face or maker's design. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:84px; top:142px; width:912px; text-align:center">A robot model from NVIDIA, Stanford and UT Austin remembers about five minutes</h1>
+<p class="dek" data-follow="20" style="left:120px; width:840px; font-size:28px; line-height:1.36; text-align:center">RoboTTT carries 8K timesteps of what its cameras saw and its arms did. The paper puts that at about five minutes at 30 Hz.</p>
+<script>window.FIG = {"context_steps": 8000, "hz": 30, "context_minutes": 5, "stages": 10, "task_minutes": 5, "cameras": 4, "arms": 2, "imitation_success": 6, "imitation_trials": 10, "perturb_robottt_pct": 83, "perturb_baseline_pct": 53, "short_context_steps": 1000, "single_step": 1, "overall_gain_pct": 87, "context_gain_pct": 62, "finalists": 6, "orals": 21, "submitted": 2094, "accepted": 687, "attendees_floor": 5000, "data_hours": [8, 6, 5], "data_hours_longest": 8};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-08-longmemory-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 30;
+const KEY = { az: -112, el: 26 };         /* the window's afternoon sun, low from the back left, raking across the bench */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "About five minutes of memory", counter: "01 / 09", src: "c9 c16 c17 c4 c5", fit: { min: 58, max: 76, maxLines: 3 } });
+  const FIG = window.FIG;
+  ['context_steps', 'arms', 'cameras', 'stages'].forEach((k) => { if (!(Number.isInteger(FIG[k]) && FIG[k] > 0)) throw new Error('FIG.' + k + ' must be a positive integer'); });
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.03, far: 60, fog: 0, exposure: 1.1 });
+  TXT.sky(R, W);
+  const ROOM = { w: 5, d: 6, h: 2.7 };
+  TXT.interior(R, { w: ROOM.w, d: ROOM.d, h: ROOM.h, floor: 'concrete', wall: 0x1f80c8, trim: 0x0f4d5a, window: null, ceiling: true, light: 0.7, tile: 3 });
+  /* the room stands with its back wall 1.1 m behind the bench */
+  R.room.position.z = -1.1 + ROOM.d / 2;
+  const WALLZ = -1.1 + 0.1;
+
+  /* ---- THE BENCH: the two armed cell, its table in a deep teal powder coat, the mat a blue green rubber ---- */
+  const CELL = { w: 1.2, d: 0.8, tableH: 0.74 };
+  const H = CELL.tableH, TOP = H + 0.004;
+  const ARM_BASE = { L: [-CELL.w * 0.3, H, -CELL.d * 0.22], R: [CELL.w * 0.3, H, -CELL.d * 0.22] };
+  /* the work runs on a clear acrylic bridge over the mat, so the bottom camera can look up through it at the toy */
+  const BR = { h: 0.05, t: 0.006, z: 0, d: 0.24 };
+  const ST = TOP + BR.h + BR.t / 2;              /* the bridge's top face */
+  const TAPE = { pitch: 0.015, width: 0.16, thick: 0.0006, hub: 0.05 };
+  const TOY_S = 1.3, TOY = [0, ST + TAPE.thick, BR.z];
+
+  /* ---- the arms are posed by a small two link solve so each gripper meets its job, pointing down ---- */
+  const L1 = 0.27, L2 = 0.25, TIPLEN = 0.1, SH = 0.12;
+  const solve = (base, tip, lean) => {
+    const dx = tip[0] - base[0], dz = tip[2] - base[2], t = Math.atan2(dx, dz), d = Math.hypot(dx, dz);
+    const down = Math.PI - (lean || 0);
+    const wf = d - Math.sin(down) * TIPLEN, wu = tip[1] - Math.cos(down) * TIPLEN - (base[1] + SH);
+    const r = Math.hypot(wf, wu);
+    if (r > L1 + L2 - 0.005) throw new Error('arm target out of reach: ' + r.toFixed(3));
+    const e = Math.acos((r * r - L1 * L1 - L2 * L2) / (2 * L1 * L2));
+    const phi = Math.atan2(wf, wu), beta = Math.atan2(L2 * Math.sin(e), L1 + L2 * Math.cos(e));
+    const s = phi - beta, w = down - s - e;
+    return [t, s, e, w, 0];
+  };
+  /* ---- THE MEMORY'S PATH, solved before the arms: FIG.context_steps cells in three parts. Most are wound on a reel stood on
+   *      edge at the bridge's right end; a free length lifts off the reel's top in an arc through the right gripper's jaws and
+   *      lands on the bridge; the rest runs flat under the toy. The arc's length sets how many cells leave the reel, and the
+   *      reel's radius sets where the arc starts, so the two are solved together until they agree. ---- */
+  const REEL_X = 0.42, RUN_X0 = -0.44, X_LAND = 0.15, APEX_X = 0.255;
+  const Rof = (n) => Math.sqrt(n * TAPE.pitch * TAPE.thick / Math.PI + TAPE.hub * TAPE.hub);
+  const runCells = Math.round((X_LAND - RUN_X0) / TAPE.pitch);
+  const V = (x, y) => new THREE.Vector3(x, y, BR.z);
+  let arcCells = 0, reelCells = FIG.context_steps - runCells, R1 = Rof(reelCells), reelY = 0, apexY = 0, arc = null;
+  for (let it = 0; it < 12; it++) {
+    reelY = ST + R1 + 0.004;
+    const top = reelY + R1 + TAPE.thick / 2; apexY = top + 0.045;
+    arc = new THREE.CatmullRomCurve3([V(REEL_X, top), V(REEL_X - 0.07, top + 0.03), V(APEX_X, apexY), V((APEX_X + X_LAND) / 2 - 0.01, ST + 0.12), V(X_LAND + 0.03, ST + 0.014), V(X_LAND, ST + TAPE.thick / 2)], false, 'centripetal');
+    arcCells = Math.round(arc.getLength() / TAPE.pitch);
+    reelCells = FIG.context_steps - runCells - arcCells; R1 = Rof(reelCells);
+  }
+  if (runCells + arcCells + reelCells !== FIG.context_steps) throw new Error('tape parts do not sum to FIG.context_steps');
+
+  /* the left gripper lowers the motor block onto the toy; the right holds the free length of tape at the top of its arc, feeding it to the job */
+  const TIP_L = [TOY[0] - 0.01, ST + 0.115, TOY[2]];
+  const TIP_R = [APEX_X, apexY + TAPE.thick + 0.006, BR.z];
+  const cell = K.make('bimanual_cell', { w: CELL.w, d: CELL.d, tableH: H, poseL: solve(ARM_BASE.L, TIP_L, 0.1), poseR: solve(ARM_BASE.R, TIP_R, 0), gripL: 1, gripR: 0.3 });
+  TXT.add(R, cell);
+  /* the cell's own table top and mat, recoloured, and the joints a satin slate with a clear coat */
+  { const top = K.mat('rb-aludark', { color: 0x6f7782, metalness: 1, roughness: 0.4 }, true); top.color.set(0x0d5f6e); top.metalness = 0.25; top.roughness = 0.42;
+    const mat = K.mat('rb-mat', { color: 0x3b4a66, metalness: 0, roughness: 0.92 }, true); mat.color.set(0x123f6a); mat.roughness = 0.88;
+    const jm = K.mat('rb-joint', { color: 0x2b2d3a, metalness: 0.25, roughness: 0.45 }, true); jm.color.set(0x2c3a58); jm.roughness = 0.32; jm.clearcoat = 0.7; jm.clearcoatRoughness = 0.2; }
+  /* ---- HONEST: arms and camera bodies, counted ---- */
+  const camBodies = [];
+  { let arms = 0; cell.traverse((m) => { if (m.userData.kit === 'desk_arm') arms++; if (m.userData.kit === 'depth_camera') camBodies.push(m); });
+    if (arms !== FIG.arms) throw new Error('the bench draws ' + arms + ' arms, FIG.arms says ' + FIG.arms);
+    if (camBodies.length !== FIG.cameras) throw new Error('the bench draws ' + camBodies.length + ' camera bodies, FIG.cameras says ' + FIG.cameras);
+    document.body.dataset.arms = arms; document.body.dataset.cameras = camBodies.length; }
+
+  /* ---- the arms made castings: a seam at each link end, a cable run down the back, a machined cap on each joint ---- */
+  const aluM = CH.aluMat(K), seamM = K.mat('cast-link-seam', { color: 0x22304a, metalness: 0.3, roughness: 0.5 }, true);
+  const shellM = K.mat('rb-paint', { color: 0xe9e6df, metalness: 0.05, roughness: 0.38, clearcoat: 0.5, clearcoatRoughness: 0.3 }, true);
+  const cableM = K.mat('rubber-cable-sheath', { color: 0x1d2c48, metalness: 0, roughness: 0.55, clearcoat: 0.3 }, true);
+  cell.traverse((arm) => { if (arm.userData.kit !== 'desk_arm') return;
+    const gs = (o) => o.children.filter((c) => c.isGroup);
+    const turret = gs(arm)[0], shoulder = gs(turret)[0], elbow = gs(shoulder)[0], wrist = gs(elbow)[0];
+    [[shoulder, 0.27, 0.06, 0.065], [elbow, 0.25, 0.045, 0.05]].forEach(([g, L, w, d]) => {
+      [0.04, L - 0.035].forEach((y) => { const sm = TXT.roundedBox(w + 0.004, 0.006, d + 0.004, 0.0025, seamM); sm.position.y = y; sm.castShadow = true; g.add(sm); });
+      const c = TXT.tube([[0, 0.025, -d / 2 - 0.004], [0, L * 0.5, -d / 2 - 0.013], [0, L - 0.02, -d / 2 - 0.004]], 0.0048, cableM, { segments: 24, radial: 10 }); c.castShadow = true; g.add(c);
+      [-1, 1].forEach((sx) => { const clip = TXT.roundedBox(0.016, 0.008, 0.012, 0.003, seamM); clip.position.set(0, L * (0.5 + sx * 0.22), -d / 2 - 0.006); g.add(clip); });
+      /* the cast shell: a flared collar at each end and a parting line down both sides */
+      [0.018, L - 0.016].forEach((y) => { const col = TXT.roundedBox(w + 0.016, 0.03, d + 0.016, 0.012, shellM); col.position.y = y; col.castShadow = true; g.add(col); });
+      [-1, 1].forEach((sx) => { const pl = TXT.roundedBox(0.003, L - 0.08, 0.004, 0.0012, seamM); pl.position.set(sx * (w / 2 + 0.0008), L / 2, 0); g.add(pl); }); });
+    [[shoulder, 0.04, 0.11], [elbow, 0.032, 0.085], [wrist, 0.024, 0.055]].forEach(([g, r, len]) => {
+      [-1, 1].forEach((sx) => { const cap = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.66, r * 0.7, 0.005, 32), aluM); cap.rotation.z = Math.PI / 2; cap.position.x = sx * (len / 2 + 0.002); cap.castShadow = true; g.add(cap);
+        const bolt = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.2, r * 0.2, 0.004, 16), seamM); bolt.rotation.z = Math.PI / 2; bolt.position.x = sx * (len / 2 + 0.005); g.add(bolt); }); });
+  });
+  /* the wrist cameras a size up, so they read as cameras */
+  const wristBody = K.mat('anodised-camera-housing', { color: 0x8fb6d8, metalness: 0.7, roughness: 0.3, clearcoat: 0.5 }, true);
+  [cell.userData.wristL, cell.userData.wristR].forEach((c) => { c.scale.setScalar(1.1); c.position.set(0, 0.05, 0.045); c.rotation.x = -0.15; c.children[0].material = wristBody; });
+  /* the bottom camera out of the table, on the mat under the bridge, looking up through it */
+  { const bc = cell.userData.bottomCam; bc.position.set(0.09, TOP + 0.016, BR.z + 0.07); bc.rotation.x = -Math.PI / 2 + 0.75; }
+  { const tc = cell.userData.topCam; tc.rotation.x = 0.95; }
+  /* every camera body gets a glass lens in a machined ring, so all FIG.cameras of them read at feed size */
+  { const glass = K.mat('lens-glass-coated', { color: 0x0e2a5c, emissive: 0x2a7fd8, emissiveIntensity: 0.55, metalness: 0.4, roughness: 0.05, clearcoat: 1 }, true);
+    glass.userData.txSurface = false;
+    camBodies.forEach((cam) => { let n = 0; cam.children.slice().forEach((m) => { if (m.isMesh && m.geometry.parameters && m.geometry.parameters.radiusTop === 0.0045) {
+      m.material = glass; m.scale.set(1.25, 1.6, 1.25);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.0062, 0.0014, 10, 32), aluM); ring.position.copy(m.position); ring.position.z += 0.0012; cam.add(ring); n++; } });
+      if (n !== 2) throw new Error('a camera body has ' + n + ' lenses'); }); }
+  cell.updateMatrixWorld(true);
+  { const v = new THREE.Vector3(); cell.userData.tipL.getWorldPosition(v); const eL = v.distanceTo(new THREE.Vector3(...TIP_L)); cell.userData.tipR.getWorldPosition(v); const eR = v.distanceTo(new THREE.Vector3(...TIP_R));
+    document.body.dataset.ik = eL.toFixed(4) + ',' + eR.toFixed(4); if (eL > 0.02 || eR > 0.02) console.warn('ik error', eL, eR); }
+
+  /* the top camera's stem: the chassis hangs the body under the boom's end, so a short bracket joins them */
+  { const v = new THREE.Vector3(); cell.userData.topCam.getWorldPosition(v);
+    const boomY = H + 0.5, h = boomY - v.y + 0.01;
+    const stem = TXT.roundedBox(0.018, h, 0.018, 0.004, aluM); stem.position.set(v.x, v.y + h / 2, v.z); stem.castShadow = true; TXT.add(R, stem); }
+
+  /* ---- THE MEMORY, built on the path solved above ---- */
+  const lime = CH.accentMat(K);
+  const reel = K.make('memory_tape', Object.assign({ frames: reelCells, layout: 'reel', mat: lime }, TAPE));
+  const run = K.make('memory_tape', Object.assign({ frames: runCells, layout: 'run', mat: lime }, TAPE));
+  if (Math.abs(reel.userData.radius - R1) > 1e-9) throw new Error('reel radius differs from the wound length');
+  /* the free length: a ribbon along the arc with one cell and two sprocket holes per pitch, counted */
+  const arcG = new THREE.Group();
+  { const N = 160, pos = [], idx = []; for (let i = 0; i <= N; i++) { const p = arc.getPointAt(i / N); pos.push(p.x, p.y, p.z - TAPE.width / 2, p.x, p.y, p.z + TAPE.width / 2); if (i < N) { const a0 = 2 * i; idx.push(a0, a0 + 1, a0 + 2, a0 + 1, a0 + 3, a0 + 2); } }
+    const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); gg.setIndex(idx); gg.computeVertexNormals();
+    const strip = new THREE.Mesh(gg, lime.clone()); strip.material.side = THREE.DoubleSide; strip.castShadow = true; strip.receiveShadow = true; strip.userData.txBevel = false; arcG.add(strip);
+    const hole = K.mat('rb-joint', { color: 0x2b2d3a, metalness: 0.25, roughness: 0.45 }, true);
+    const cells = new THREE.InstancedMesh(new THREE.BoxGeometry(TAPE.pitch * 0.86, TAPE.thick * 1.6, TAPE.width * 0.62), lime, arcCells);
+    const holes = new THREE.InstancedMesh(new THREE.BoxGeometry(TAPE.pitch * 0.28, TAPE.thick * 2.4, TAPE.width * 0.09), hole, arcCells * 2);
+    const m4 = new THREE.Matrix4(), zA = new THREE.Vector3(0, 0, 1), up = new THREE.Vector3();
+    for (let i = 0; i < arcCells; i++) { const t = (i + 0.5) / arcCells, p = arc.getPointAt(t), tg = arc.getTangentAt(t); up.crossVectors(zA, tg).normalize();
+      m4.makeBasis(tg, up, zA); m4.setPosition(p.x + up.x * TAPE.thick * 0.5, p.y + up.y * TAPE.thick * 0.5, p.z); cells.setMatrixAt(i, m4);
+      [-0.4, 0.4].forEach((f, j) => { m4.makeBasis(tg, up, zA); m4.setPosition(p.x, p.y, p.z + f * TAPE.width); holes.setMatrixAt(2 * i + j, m4); }); }
+    cells.castShadow = true; arcG.add(cells, holes); arcG.userData.cells = arcCells; }
+  TXT.add(R, arcG);
+  { const drawn = reel.userData.cells + run.userData.cells + arcG.userData.cells;
+    if (drawn !== FIG.context_steps) throw new Error('the tape holds ' + drawn + ' cells, FIG.context_steps says ' + FIG.context_steps); }
+  document.body.dataset.reelRadius = R1.toFixed(4); document.body.dataset.cells = reelCells + '+' + arcCells + '+' + runCells;
+  const castM = K.mat('cast-aluminium-reel-stand', { color: 0x8fa3b4, metalness: 0.85, roughness: 0.38 }, true);
+  { const g = new THREE.Group(); g.add(reel); reel.position.y = -TAPE.width / 2; g.rotation.x = Math.PI / 2;   /* axis along z: the face to the lens, the tape leaving its foot along x */
+    g.position.set(REEL_X, reelY, BR.z); TXT.add(R, g);
+    const foot = TXT.roundedBox(0.2, 0.014, TAPE.width + 0.09, 0.006, castM); foot.position.set(REEL_X + 0.06, TOP + 0.007, BR.z); TXT.add(R, foot);
+    [-1, 1].forEach((s) => { const hh = reelY - TOP + 0.014, up = TXT.roundedBox(0.03, hh, 0.012, 0.005, castM); up.position.set(REEL_X, TOP + hh / 2, BR.z + s * (TAPE.width / 2 + 0.018)); TXT.add(R, up); });
+    const axle = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, TAPE.width + 0.06, 20), aluM); axle.rotation.x = Math.PI / 2; axle.position.set(REEL_X, reelY, BR.z); TXT.add(R, axle); }
+  /* the clear bridge on six turned posts */
+  { const acr = K.mat('clear-acrylic-bridge', { color: 0xe6f6ff, metalness: 0, roughness: 0.06, transmission: 0.9, thickness: 0.006, transparent: true, opacity: 0.32, clearcoat: 1 }, true);
+    const x0 = RUN_X0 - 0.03, x1 = REEL_X + 0.02, br = TXT.roundedBox(x1 - x0, BR.t, BR.d, 0.0025, acr); br.position.set((x0 + x1) / 2, TOP + BR.h, BR.z); br.castShadow = false; TXT.add(R, br);
+    [x0 + 0.03, (x0 + x1) / 2 - 0.12, x1 - 0.03].forEach((x) => [-1, 1].forEach((s) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.01, BR.h - BR.t / 2, 18), aluM); p.position.set(x, TOP + (BR.h - BR.t / 2) / 2, BR.z + s * (BR.d / 2 - 0.02)); p.castShadow = true; TXT.add(R, p); })); }
+  { run.position.set((RUN_X0 + X_LAND) / 2, ST, BR.z); TXT.add(R, run); }
+
+  /* ---- THE TOY at stage 3 of FIG.stages on the tape, and the stage 4 motor block in the left gripper ---- */
+  const toy = K.make('gear_bot', { stage: 3, stages: FIG.stages });
+  toy.scale.setScalar(TOY_S); toy.position.set(TOY[0], TOY[1] + 0.0004, TOY[2]); TXT.add(R, toy);
+  const next = K.make('gear_bot', { stage: 4, stages: FIG.stages });
+  const block = next.userData.parts[3]; next.remove(block); block.visible = true;
+  { const holder = new THREE.Group(); holder.add(block); holder.scale.setScalar(TOY_S);
+    block.position.set(0, -0.032, 0.015); holder.rotation.y = Math.PI / 2;
+    holder.position.set(TIP_L[0], TIP_L[1] - 0.006, TIP_L[2]); TXT.add(R, holder); }
+
+  /* the parts still to come, in a moulded parts tray on the mat in front of the bridge: the gear pair, the shell and the head */
+  const TRAY = { x: -0.25, z: 0.215, w: 0.32, d: 0.15, h: 0.03 };
+  { const trayM = K.mat('moulded-abs-parts-tray', { color: 0x2fa58a, metalness: 0, roughness: 0.45, clearcoat: 0.3 }, true);
+    const g = new THREE.Group(), t = 0.008;
+    const base = TXT.roundedBox(TRAY.w, 0.006, TRAY.d, 0.003, trayM); base.position.y = 0.003; g.add(base);
+    [[TRAY.w, TRAY.h, t, 0, -TRAY.d / 2 + t / 2], [TRAY.w, TRAY.h, t, 0, TRAY.d / 2 - t / 2], [t, TRAY.h, TRAY.d, -TRAY.w / 2 + t / 2, 0], [t, TRAY.h, TRAY.d, TRAY.w / 2 - t / 2, 0], [t * 0.8, TRAY.h * 0.8, TRAY.d - 2 * t, -0.04, 0], [t * 0.8, TRAY.h * 0.8, TRAY.d - 2 * t, 0.06, 0]].forEach(([w, h, d, x, z]) => {
+      const wl = TXT.roundedBox(w, h, d, 0.003, trayM); wl.position.set(x, h / 2, z); g.add(wl); });
+    g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    g.position.set(TRAY.x, TOP + 0.001, TRAY.z); g.rotation.y = 0.12; TXT.add(R, g); }
+  { const kit = K.make('gear_bot', { stage: FIG.stages, stages: FIG.stages }), P = kit.userData.parts;
+    const lay = [[7, -0.35, 0.215, 0.12, false, 0.85], [8, -0.17, 0.215, 0.5, false, 1], [4, -0.24, 0.185, 0.4, true, 1], [5, -0.24, 0.245, -0.3, true, 1]];
+    lay.forEach(([i, x, z, ry, flat, sc]) => { const part = P[i]; kit.remove(part); part.visible = true;
+      const h = new THREE.Group(); h.add(part); h.scale.setScalar(TOY_S * sc); if (flat) h.rotation.x = -Math.PI / 2; h.rotation.y = ry;
+      R.scene.add(h); h.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(h), c = b.getCenter(new THREE.Vector3());
+      h.position.set(x - c.x, TOP + 0.008 - b.min.y, z - c.z); h.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); }); }
+
+  /* ---- THE CAMERA: low three quarter from the front right; the arms rise to just under the dek, the bench runs off the foot ---- */
+  const at = [0, ST + 0.1, -0.02];
+  /* the lens keeps one bearing and rake; it dollies until the reel and the tray sit inside the frame, and lifts until the
+   * bench's top (the mast or an arm) meets the line under the dek */
+  let from = [0.66, 1.42, 1.15];
+  const dekB = document.querySelector('.dek').getBoundingClientRect(), ART_TOP = dekB.bottom + 60;
+  const REELR = [REEL_X + R1 + 0.01, reelY, BR.z + TAPE.width / 2], TRAYL = [TRAY.x - TRAY.w / 2 - 0.02, TOP, TRAY.z + TRAY.d / 2];
+  const above = new THREE.Group(); { const b = new THREE.Box3(); cell.updateMatrixWorld(true); cell.traverse((m) => { if (m.isMesh) { const bb = new THREE.Box3().setFromObject(m); if (bb.min.y > TOP - 0.01) b.union(bb); } });
+    const m = new THREE.Mesh(new THREE.BoxGeometry(b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z)); b.getCenter(m.position); above.add(m); }
+  let sy = 900;
+  for (let it = 0; it < 30; it++) {
+    CH.aim(THREE, R, TXT, from, at, 540, sy, FOV);
+    const qr = CH.project(THREE, R, REELR), ql = CH.project(THREE, R, TRAYL), top = CH.rectOf(THREE, R, above, 0)[1];
+    const k = Math.max((qr[0] - 540) / (1005 - 540), (540 - ql[0]) / (540 - 70));
+    from = from.map((v, j) => at[j] + (v - at[j]) * Math.pow(k, 0.7));
+    sy += (ART_TOP - top) * 0.6;
+  }
+  CH.aim(THREE, R, TXT, from, at, 540, sy, FOV);
+  { const qr = CH.project(THREE, R, REELR), ql = CH.project(THREE, R, TRAYL); document.body.dataset.artRect = [ql[0], qr[0], CH.rectOf(THREE, R, above, 0)[1]].map(Math.round).join(','); }
+
+  /* ---- THE WINDOW WALL: a wide window whose sill runs just under the dek, so the headline and dek sit in its sky ---- */
+  { R.camera.updateMatrixWorld(true);
+    const wallY = (sx, sy2) => { const v = new THREE.Vector3(sx / 1080 * 2 - 1, 1 - sy2 / 1350 * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize();
+      const t = (WALLZ - R.camera.position.z) / v.z; return R.camera.position.y + v.y * t; };
+    const yS = Math.min(wallY(100, dekB.bottom + 34), wallY(980, dekB.bottom + 34), wallY(540, dekB.bottom + 34));
+    const yT = ROOM.h - 0.06, WW = ROOM.w - 0.1;
+    const skyTex = CH.canvasTex(THREE, 1024, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(0, '#07386f'); gr.addColorStop(0.55, '#0f5aa6'); gr.addColorStop(0.86, '#2a8fd8'); gr.addColorStop(0.975, '#a8e6ff'); gr.addColorStop(0.978, '#3a9fb0'); gr.addColorStop(1, '#1f7a8c');
+      g.fillStyle = gr; g.fillRect(0, 0, w, h); g.filter = 'blur(14px)';
+      for (let k = 0; k < 7; k++) { g.fillStyle = 'rgba(200,232,255,0.16)'; g.beginPath(); g.ellipse(80 + k * 150, h * (0.7 + (k % 3) * 0.05), 90, 14, 0, 0, Math.PI * 2); g.fill(); }
+      g.fillStyle = '#2b8a9c'; for (let k = 0; k < 16; k++) { g.beginPath(); g.ellipse(k * 70 + 10, h * 0.985, 46, 7, 0, 0, Math.PI * 2); g.fill(); } g.filter = 'none'; });
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry(WW, yT - yS), new THREE.MeshBasicMaterial({ map: skyTex })); pane.material.userData.txSurface = false;
+    pane.position.set(0, (yS + yT) / 2, WALLZ + 0.004); R.scene.add(pane);
+    const frM = K.mat('painted-window-sill', { color: 0xf4f1e6, metalness: 0, roughness: 0.5 }, true);
+    const sill = TXT.roundedBox(WW, 0.045, 0.14, 0.01, frM); sill.position.set(0, yS - 0.0225, WALLZ + 0.06); sill.receiveShadow = true; R.scene.add(sill);
+    document.body.dataset.sill = yS.toFixed(3); }
+
+  TXT.deckRig(R, CH.rigSpec(W, 4, 4096), Object.assign(CH.rigOpts([0, TOP, 0], { distance: 12, shadowFar: 30, normalBias: 0.004 }), { light: KEY }));
+  CH.unacne(R, 0.004);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.radius = 6; l.color.set(0xffe9b8); } });
+
+  /* ---- CONTACT: a soft navy pool where each foot meets what it stands on ---- */
+  { const tex = CH.canvasTex(THREE, 128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
+    const pool = (x, y, z, sx, sz, a) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex, color: 0x061a30, transparent: true, opacity: a, depthWrite: false }));
+      m.material.userData.txSurface = false; m.userData.txBevel = false; m.rotation.x = -Math.PI / 2; m.scale.set(sx, sz, 1); m.position.set(x, y + 0.0009, z); m.renderOrder = 2; R.scene.add(m); };
+    pool(ARM_BASE.L[0], TOP, ARM_BASE.L[2], 0.22, 0.22, 0.7); pool(ARM_BASE.R[0], TOP, ARM_BASE.R[2], 0.22, 0.22, 0.7);
+    pool(REEL_X + 0.06, TOP, BR.z, 0.3, 0.3, 0.6); pool(TRAY.x, TOP, TRAY.z, TRAY.w + 0.08, TRAY.d + 0.07, 0.65); pool(X_LAND, ST + TAPE.thick, BR.z, 0.08, 0.2, 0.4);
+    pool(TOY[0], ST + TAPE.thick, TOY[2], 0.24, 0.16, 0.6); pool((RUN_X0 + REEL_X) / 2, TOP, BR.z, 0.95, 0.3, 0.3); [[RUN_X0 - 0.03 + 0.03], [0]].forEach(() => {}); }
+
+  TXT.contact(R, cell);
+  TXT.weather(R, { grime: 0.34, height: 0.45 });
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.58, fade: 190 });
+  CH.seat(cx, { sel: '.dek', a: 0.55, fade: 50 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.4, height: 200 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

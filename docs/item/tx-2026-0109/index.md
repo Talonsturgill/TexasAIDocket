@@ -9,7 +9,7 @@ The Senate Committee on Economic Development carries an interim charge on prepar
 - Public access: Public meeting
 - Take part: https://capitol.texas.gov/Committees/MeetingsUpcoming.aspx?Chamber=S
 
-- Last checked: 2026-12-05
+- Last checked: 2026-12-08
 
 ## Dates
 
@@ -60,6 +60,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-29 · The Senate committee's hearing on AI and the workforce still has no published report following it.
 - 2026-12-02 · The Senate committee's hearing record on AI and the workforce still reads as cited, with no interim report posted.
 - 2026-12-05 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-12-08 · The Senate committee's hearing record on AI and the Texas workforce still reads as quoted, with no committee report posted.
 
 ## Evidence
 

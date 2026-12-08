@@ -1,0 +1,208 @@
+{
+ "date": "2026-12-08",
+ "carousel_no": 98,
+ "document_title": "A CoRL finalist robot that remembers about five minutes",
+ "_note": "Slide strings from the copywriter. Updated from each slide's own HTML after the art.",
+ "caption": "How long does a robot remember?\n\nAbout five minutes, if it runs RoboTTT. That is the paper's reading of 8K timesteps at 30 Hz, which the authors call three orders of magnitude beyond state-of-the-art policies. The deck lays that memory out as a length of tape.\n\nNVIDIA, Stanford and UT Austin built it. UT's Yuke Zhu co-advised the paper. It was one of six Best Paper finalists when the Conference on Robot Learning came to Austin for the first time.\n\nIn the authors' lab it finished a ten stage assembly that no baseline ever completed. Pushed mid task, it succeeded in 83% of trials against 53% for the best short memory baseline.\n\nThe authors say longer memory costs more to train and the robot doesn't handle every failure mode in deployment. Nothing in the record shows it at work in Texas. What does five minutes of memory do on a job nobody recorded for it?\n\n#UTAustin #CoRL2026 #RobotLearning\n",
+ "slides": {
+  "S1": {
+   "n": 1,
+   "kicker": "About five minutes of memory",
+   "headline": "A robot model from NVIDIA, Stanford and UT Austin remembers about five minutes",
+   "body": "RoboTTT carries 8K timesteps of what its cameras saw and its arms did. The paper puts that at about five minutes at 30 Hz.",
+   "claims": [
+    "c9",
+    "c16",
+    "c17",
+    "c4",
+    "c5"
+   ],
+   "labels": [],
+   "file": "slide-01.html",
+   "cite": "c9 c16 c17 c4 c5",
+   "strings": [
+    "texasaidocket.com",
+    "A robot model from NVIDIA, Stanford and UT Austin remembers about five minutes",
+    "RoboTTT carries 8K timesteps of what its cameras saw and its arms did. The paper puts that at about five minutes at 30 Hz.",
+    "About five minutes of memory",
+    "01 / 09",
+    "c9 c16 c17 c4 c5"
+   ]
+  },
+  "S2": {
+   "n": 2,
+   "kicker": "One moment",
+   "headline": "Its baseline acts on one moment. RoboTTT keeps 8K timesteps",
+   "body": "The authors call 8K three orders of magnitude beyond state-of-the-art policies. Against the same model with a single step of context they report 87% better overall performance.",
+   "claims": [
+    "c12",
+    "c11",
+    "c9"
+   ],
+   "labels": [],
+   "file": "slide-02.html",
+   "cite": "c12 c11 c9",
+   "strings": [
+    "texasaidocket.com",
+    "Its baseline acts on one moment. RoboTTT keeps 8K timesteps",
+    "The authors call 8K three orders of magnitude beyond state-of-the-art policies. Against the same model with a single step of context they report 87% better overall performance.",
+    "One moment",
+    "02 / 09",
+    "c12 c11 c9"
+   ]
+  },
+  "S3": {
+   "n": 3,
+   "kicker": "The length",
+   "headline": "8K timesteps against 1K and against one",
+   "body": "Each lime cell is one timestep the robot keeps. Trained with 8K, the authors report it beat the same model pretrained with 1K by 62%.",
+   "claims": [
+    "c9",
+    "c16",
+    "c13",
+    "c11"
+   ],
+   "labels": [],
+   "file": "slide-03.html",
+   "cite": "c9 c16 c13 c11",
+   "strings": [
+    "texasaidocket.com",
+    "8K timesteps against 1K and against one",
+    "Each lime cell is one timestep the robot keeps. Trained with 8K, the authors report it beat the same model pretrained with 1K by 62%.",
+    "The length",
+    "03 / 09",
+    "c9 c16 c13 c11"
+   ]
+  },
+  "S4": {
+   "n": 4,
+   "kicker": "The eyes",
+   "headline": "Four cameras feed it, and one workstation runs it",
+   "body": "A top camera, a bottom camera and one on each wrist watch a two armed tabletop robot. A single workstation with an NVIDIA RTX 5090 GPU controls it at 30 Hz.",
+   "claims": [
+    "c17",
+    "c18"
+   ],
+   "labels": [],
+   "file": "slide-04.html",
+   "cite": "c17 c18",
+   "strings": [
+    "texasaidocket.com",
+    "Four cameras feed it, and one workstation runs it",
+    "A top camera, a bottom camera and one on each wrist watch a two armed tabletop robot. A single workstation with an NVIDIA RTX 5090 GPU controls it at 30 Hz.",
+    "The eyes",
+    "04 / 09",
+    "c17 c18"
+   ]
+  },
+  "S5": {
+   "n": 5,
+   "kicker": "The job",
+   "headline": "Ten stages, five minutes, and no baseline ever finished",
+   "body": "RoboTTT fully completed the Gear Bot assembly, the paper's longest horizon task. The stages are drawn evenly and say nothing about how long each one took.",
+   "claims": [
+    "c14",
+    "c19"
+   ],
+   "labels": [],
+   "file": "slide-05.html",
+   "cite": "c14 c19",
+   "strings": [
+    "texasaidocket.com",
+    "Ten stages, five minutes, and no baseline ever finished",
+    "RoboTTT fully completed the Gear Bot assembly, the paper's longest horizon task. The stages are drawn evenly and say nothing about how long each one took.",
+    "The job",
+    "05 / 09",
+    "c14 c19"
+   ]
+  },
+  "S6": {
+   "n": 6,
+   "kicker": "One shot",
+   "headline": "On the Circuit task, one shot imitation succeeded in 6 of 10 trials",
+   "body": "Every Circuit run used the same prompt.",
+   "claims": [
+    "c22",
+    "c29",
+    "c23"
+   ],
+   "labels": [],
+   "file": "slide-06.html",
+   "cite": "c22 c29 c23",
+   "strings": [
+    "texasaidocket.com",
+    "On the Circuit task, one shot imitation succeeded in 6 of 10 trials",
+    "Every Circuit run used the same prompt.",
+    "One shot",
+    "06 / 09",
+    "c22 c29 c23"
+   ]
+  },
+  "S7": {
+   "n": 7,
+   "kicker": "The shove",
+   "headline": "Pushed mid task, it succeeded in 83% of trials",
+   "body": "The best baseline with a short memory succeeded in 53%.",
+   "claims": [
+    "c24"
+   ],
+   "labels": [],
+   "file": "slide-07.html",
+   "cite": "c24",
+   "strings": [
+    "texasaidocket.com",
+    "Pushed mid task, it succeeded in 83% of trials",
+    "The best baseline with a short memory succeeded in 53%.",
+    "The shove",
+    "07 / 09",
+    "c24"
+   ]
+  },
+  "S8": {
+   "n": 8,
+   "kicker": "Austin",
+   "headline": "One of six Best Paper finalists from a record 2,094 papers",
+   "body": "The Conference on Robot Learning came to Austin for the first time. It accepted 687 papers and picked 21 for orals, RoboTTT among them. Each pile holds one sheet per paper.",
+   "claims": [
+    "c1",
+    "c3",
+    "c6",
+    "c7"
+   ],
+   "labels": [],
+   "file": "slide-08.html",
+   "cite": "c1 c3 c6 c7",
+   "strings": [
+    "texasaidocket.com",
+    "One of six Best Paper finalists from a record 2,094 papers",
+    "The Conference on Robot Learning came to Austin for the first time. It accepted 687 papers and picked 21 for orals, RoboTTT among them. Each pile holds one sheet per paper.",
+    "Austin",
+    "08 / 09",
+    "c1 c3 c6 c7"
+   ]
+  },
+  "S9": {
+   "n": 9,
+   "kicker": "Still a lab result",
+   "headline": "An NVIDIA base model, then 8, 6 and 5 hours of robot recordings, one amount per task",
+   "body": "The authors say longer context costs more to train and that RoboTTT doesn't handle every failure mode in deployment. These are their own lab results on assembly tasks.",
+   "claims": [
+    "c21",
+    "c26",
+    "c27",
+    "c28"
+   ],
+   "labels": [],
+   "file": "slide-09.html",
+   "cite": "c21 c28 c26 c27",
+   "strings": [
+    "texasaidocket.com",
+    "An NVIDIA base model, then 8, 6 and 5 hours of robot recordings, one amount per task",
+    "The authors say longer context costs more to train and that RoboTTT doesn't handle every failure mode in deployment. These are their own lab results on assembly tasks.",
+    "Still a lab result",
+    "09 / 09",
+    "c21 c28 c26 c27"
+   ]
+  }
+ }
+}

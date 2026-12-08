@@ -1,0 +1,260 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-08, frame 9 of 9, THE END OF THE DAY. The two armed tabletop robot is parked: both arms folded down
+     over the finished ten stage Gear Bot on the cell's mat, the lime memory reel lying flat at rest beside the toy, and three
+     recording reels standing in a rack at the front whose wound area is read from FIG.data_hours (radius computed, checked).
+     A low gold window patch with its mullion shadows rakes across the table from the left, cast by a real window frame
+     outside the camera, while the upper wall stays in blue shade for the type. Lime only on the memory reel. No legible text,
+     no logo, no task label on any reel, no tick marks, no face on any machine. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:138px; width:900px; text-align:left">An NVIDIA base model, then 8, 6 and 5 hours of robot recordings, one amount per task</h1>
+<p class="dek" data-follow="24" style="left:82px; width:840px; font-size:28px; line-height:1.4; text-align:left">The authors say longer context costs more to train and that RoboTTT doesn't handle every failure mode in deployment. These are their own lab results on assembly tasks.</p>
+<script>window.FIG = {"stages": 10, "data_hours": [8, 6, 5], "data_hours_longest": 8};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-08-longmemory-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 30;
+const KEY = { az: -62, el: 21 };          /* the late window light, low and from the left */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Still a lab result", counter: "09 / 09", src: "c21 c28 c26 c27", fit: { min: 58, max: 72, maxLines: 3 } });
+  const FIG = window.FIG, HRS = FIG.data_hours, STG = FIG.stages;
+  if (!Array.isArray(HRS) || HRS.length !== 3 || !HRS.every((h) => typeof h === 'number' && h > 0)) throw new Error('FIG.data_hours must be three positive hours');
+  if (!(Number.isInteger(STG) && STG > 0)) throw new Error('FIG.stages must be a positive integer');
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.03, far: 60, fog: 0 });
+  const M = (k, p) => K.mat(k, p, true);
+  const rng = CH.rng(90901);
+
+  /* ---- THE ROOM: a small robot lab, deep cobalt plaster walls, the camera side open ---- */
+  const RW = 4.4, RD = 2.6, RH = 3.0;
+  TXT.interior(R, { w: RW, d: RD, h: RH, floor: 'concrete', wall: 0x3a64c8, trim: 0x1f3a86, window: null, ceiling: false, light: 0.6 });
+  const WALLZ = -RD / 2 + 0.1;
+
+  /* ---- THE CELL, parked: both arms folded down and in, grippers closed, the session over ---- */
+  const cell = K.make('bimanual_cell', { w: 1.0, d: 0.62, tableH: 0.74,
+    poseL: [-0.55, -0.2, 2.75, 0.6, 0], poseR: [0.55, -0.2, 2.75, 0.6, 0], gripL: 0, gripR: 0, mast: false, bottomCam: false, legs: true });
+  cell.position.set(0, 0, -0.1);
+  TXT.add(R, cell);
+  const TOP = cell.userData.top;
+  /* a warm phenolic lab top instead of grey aluminium, so the table carries colour */
+  cell.traverse((m) => { if (!m.isMesh || !m.material || !m.material.color) return;
+    if (m.material.color.getHex() === 0x6f7782) m.material = M('phenolic-lab-top', { color: 0x2f9e8a, metalness: 0.05, roughness: 0.48, clearcoat: 0.35, clearcoatRoughness: 0.4 });
+    else if (m.material.color.getHex() === 0x3b4a66) m.material = M('rubber-work-mat', { color: 0x1f3f8a, metalness: 0, roughness: 0.9 }); });
+  /* the joint housings: satin cast graphite blue with a bright machined seam ring at each end, never a bare black can */
+  { const housM = M('satin-cast-aluminium-joint-housing', { color: 0x2c3c66, metalness: 0.55, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.22 });
+    const seamM = M('machined-aluminium-seam-ring', { color: 0xd8e2ee, metalness: 1, roughness: 0.22 });
+    const cans = []; cell.traverse((m) => { if (m.isMesh && m.geometry && m.geometry.type === 'CylinderGeometry' && m.material && m.material.color && m.material.color.getHex() === 0x2b2d3a) cans.push(m); });
+    cans.forEach((m) => { m.material = housM; const P = m.geometry.parameters, r = Math.max(P.radiusTop, P.radiusBottom), hh = P.height / 2;
+      [-1, 1].forEach((sg) => { const t = new THREE.Mesh(new THREE.TorusGeometry(r * 0.97, Math.max(0.0018, r * 0.06), 10, 48), seamM); t.rotation.x = Math.PI / 2; t.position.y = sg * hh * 0.86; t.castShadow = true; m.add(t); }); });
+    document.body.dataset.housings = cans.length; }
+
+  /* the arms made castings, as on the cover: a seam at each link end, a cable run down the back, a flared collar, a machined cap on each joint */
+  { const aluM = CH.aluMat(K), seamM = K.mat('cast-link-seam', { color: 0x22304a, metalness: 0.3, roughness: 0.5 }, true);
+    const shellM = K.mat('rb-paint', { color: 0xe9e6df, metalness: 0.05, roughness: 0.38, clearcoat: 0.5, clearcoatRoughness: 0.3 }, true);
+    const cableM = K.mat('rubber-cable-sheath', { color: 0x1d2c48, metalness: 0, roughness: 0.55, clearcoat: 0.3 }, true);
+    cell.traverse((arm) => { if (arm.userData.kit !== 'desk_arm') return;
+      const gs = (o) => o.children.filter((c) => c.isGroup);
+      const turret = gs(arm)[0], shoulder = gs(turret)[0], elbow = gs(shoulder)[0], wrist = gs(elbow)[0];
+      [[shoulder, 0.27, 0.06, 0.065], [elbow, 0.25, 0.045, 0.05]].forEach(([g, L, w, d]) => {
+        [0.04, L - 0.035].forEach((y) => { const sm = TXT.roundedBox(w + 0.004, 0.006, d + 0.004, 0.0025, seamM); sm.position.y = y; sm.castShadow = true; g.add(sm); });
+        const c = TXT.tube([[0, 0.025, -d / 2 - 0.004], [0, L * 0.5, -d / 2 - 0.013], [0, L - 0.02, -d / 2 - 0.004]], 0.0048, cableM, { segments: 24, radial: 10 }); c.castShadow = true; g.add(c);
+        [-1, 1].forEach((sx) => { const clip = TXT.roundedBox(0.016, 0.008, 0.012, 0.003, seamM); clip.position.set(0, L * (0.5 + sx * 0.22), -d / 2 - 0.006); g.add(clip); });
+        [0.018, L - 0.016].forEach((y) => { const col = TXT.roundedBox(w + 0.016, 0.03, d + 0.016, 0.012, shellM); col.position.y = y; col.castShadow = true; g.add(col); });
+        [-1, 1].forEach((sx) => { const pl = TXT.roundedBox(0.003, L - 0.08, 0.004, 0.0012, seamM); pl.position.set(sx * (w / 2 + 0.0008), L / 2, 0); g.add(pl); }); });
+      [[shoulder, 0.04, 0.11], [elbow, 0.032, 0.085], [wrist, 0.024, 0.055]].forEach(([g, r, len]) => {
+        [-1, 1].forEach((sx) => { const cap = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.66, r * 0.7, 0.005, 32), aluM); cap.rotation.z = Math.PI / 2; cap.position.x = sx * (len / 2 + 0.002); cap.castShadow = true; g.add(cap);
+          const bolt = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.2, r * 0.2, 0.004, 16), seamM); bolt.rotation.z = Math.PI / 2; bolt.position.x = sx * (len / 2 + 0.005); g.add(bolt); }); }); });
+    const wristBody = K.mat('anodised-camera-housing', { color: 0x8fb6d8, metalness: 0.7, roughness: 0.3, clearcoat: 0.5 }, true);
+    [cell.userData.wristL, cell.userData.wristR].forEach((c) => { c.scale.setScalar(1.1); c.position.set(0, 0.05, 0.045); c.rotation.x = -0.15; c.children[0].material = wristBody; }); }
+
+  /* ---- THE FINISHED GEAR BOT on the mat, built to its last stage ---- */
+  const BS = 1.65;
+  const bot = K.make('gear_bot', { stage: STG, stages: STG });
+  bot.scale.setScalar(BS); bot.position.set(-0.13, TOP, -0.04);
+  bot.rotation.y = -1.05;   /* turned side on: the head's two lamps never read as a face */
+  TXT.add(R, bot);
+  /* NO FACE ON ANY MACHINE: the head's two lamp lenses become flush bolts in the head's own yellow, sunk almost level */
+  { const headMesh = []; bot.userData.parts[8].traverse((m) => { if (m.isMesh) headMesh.push(m); });
+    const headM = headMesh[0].material; let n = 0;
+    bot.userData.parts[9].traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === 0x0b0c14) { m.material = headM; m.scale.set(0.7, 0.35, 0.7); n++; } });
+    document.body.dataset.boltsFromLamps = n; }
+  { const shown = bot.userData.parts.filter((p) => p.visible).length;
+    if (bot.userData.parts.length !== STG || shown !== STG) throw new Error('gear_bot shows ' + shown + ' of ' + bot.userData.parts.length + ' stages, FIG.stages says ' + STG); }
+
+  /* ---- THE LIME MEMORY REEL, lying flat at rest beside the toy (illustrative length, no figure) ---- */
+  const mem = K.make('memory_tape', { layout: 'reel', frames: 900, pitch: 0.012, width: 0.03, thick: 0.0006, hub: 0.03, mat: CH.accentMat(K) });
+  mem.position.set(-0.36, TOP + 0.001, 0.1);
+  TXT.add(R, mem);
+  /* its free end lying out across the mat toward the toy, a short lime lead */
+  { const r1 = mem.userData.radius, y = TOP + 0.0016;
+    const lead = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.0012, 0.03), CH.accentMat(K));
+    lead.position.set(-0.36 + r1 + 0.045, y, 0.1 - 0.008); lead.rotation.y = 0.18; TXT.add(R, lead); }
+
+  /* ---- THE THREE RECORDING REELS, wound area read from FIG.data_hours ---- */
+  const AREA = 0.0018, HUB = 0.018, WID = 0.034;
+  const reels = [];
+  const cradleM = M('anodised-aluminium-cradle', { color: 0xf2c14e, metalness: 0.6, roughness: 0.35 });
+  const rimM = M('polycarbonate-flange-rim', { color: 0xe9f4ff, metalness: 0, roughness: 0.18, clearcoat: 1 });
+  HRS.forEach((h, i) => {
+    const r = K.make('tape_reel', { hours: h, areaPerHour: AREA, hub: HUB, width: WID });
+    const want = Math.sqrt(h * AREA / Math.PI + HUB * HUB);
+    if (Math.abs(r.userData.radius - want) > 1e-9) throw new Error('reel ' + i + ' radius ' + r.userData.radius + ' is not the one computed from ' + h + ' hours');
+    /* ONE SHARED FLANGE, sized to the largest reel: every reel stands in the same clear ring at the same axle height, so a
+       shorter recording shows as an unfilled annulus inside the ring rather than as a few pixels of radius */
+    const LONG = FIG.data_hours_longest;
+    if (LONG !== Math.max(...HRS)) throw new Error('FIG.data_hours_longest ' + LONG + ' is not the longest of FIG.data_hours');
+    const F = (() => { const rw = Math.sqrt(LONG * AREA / Math.PI + HUB * HUB); return Math.max(rw * 1.08, rw + 0.01); })();
+    { const F1 = r.userData.flange; r.children.forEach((c) => { c.position.y = F; if (c.material === r.children[1].material && c !== r.children[0] && c.geometry.parameters.radiusTop === F1) c.scale.set(F / F1, 1, F / F1); }); r.userData.flange = F; }
+    [-1, 1].forEach((s) => { const t = new THREE.Mesh(new THREE.TorusGeometry(F, 0.0035, 10, 96), rimM); t.position.set(0, F, s * WID / 2); r.add(t); });
+    /* the wound pack: a satin oxide side and a face of fine concentric wraps from the hub out, with a sheen band */
+    const rr = r.userData.radius, hubF = HUB / rr;
+    const faceTex = CH.canvasTex(THREE, 512, 512, (g, w, hh) => { const c = w / 2;
+      g.fillStyle = '#3a1a10'; g.fillRect(0, 0, w, hh);
+      for (let q = Math.floor(hubF * c); q < c; q += 1.6) { g.strokeStyle = 'rgba(' + (rng() < 0.5 ? '255,214,170,' + (0.05 + rng() * 0.12) : '30,12,8,' + (0.08 + rng() * 0.16)) + ')'; g.lineWidth = 1.2; g.beginPath(); g.arc(c, c, q, 0, Math.PI * 2); g.stroke(); }
+      const sh = g.createLinearGradient(0, 0, w, hh); sh.addColorStop(0.25, 'rgba(255,220,180,0)'); sh.addColorStop(0.42, 'rgba(255,220,180,0.28)'); sh.addColorStop(0.55, 'rgba(255,220,180,0)'); g.fillStyle = sh; g.beginPath(); g.arc(c, c, c, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = 'rgba(20,8,4,0.7)'; g.lineWidth = 5; g.beginPath(); g.arc(c, c, c - 3, 0, Math.PI * 2); g.stroke(); });
+    const faceM = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: faceTex, metalness: 0.2, roughness: 0.34, clearcoat: 0.6, clearcoatRoughness: 0.25 }); faceM.name = 'oxide-tape-pack-face';
+    const sideM = M('oxide-recording-tape', { color: 0x3e1e12, metalness: 0.25, roughness: 0.32, clearcoat: 0.5 });
+    r.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === 0x2a2a38) m.material = [sideM, faceM, faceM]; });
+    r.userData.reel = i; r.userData.hours = h; reels.push(r);
+  });
+  /* the wound areas must stand in the ratio of the hours */
+  reels.forEach((r, i) => { const a = Math.PI * (r.userData.radius ** 2 - HUB * HUB);
+    if (Math.abs(a / (Math.PI * (reels[0].userData.radius ** 2 - HUB * HUB)) - HRS[i] / HRS[0]) > 1e-9) throw new Error('reel ' + i + ' wound area is off the hours ratio'); });
+  /* stand them in a row at the front right of the table, each in a small cradle */
+  /* each reel and its cradle are one stand, all at one depth; the stands are turned square to the camera once it is placed */
+  const stands = [];
+  { let x = -0.03; const z = 0.06;
+    reels.forEach((r) => { const F = r.userData.flange; x += F; const st = new THREE.Group(); st.position.set(x, 0, z);
+      r.position.set(0, TOP + 0.012, 0); st.add(r);
+      const cr = TXT.roundedBox(F * 1.1, 0.014, WID + 0.03, 0.006, cradleM, { segments: 3 }); cr.position.set(0, TOP + 0.007, 0); st.add(cr);
+      [-1, 1].forEach((s) => { const ch = TXT.roundedBox(0.026, 0.03, WID + 0.03, 0.008, cradleM, { segments: 3 }); ch.position.set(s * F * 0.48, TOP + 0.022, 0); st.add(ch); });
+      TXT.add(R, st); stands.push(st); x += F + 0.008; });
+    if (x > 0.5) throw new Error('the reels run off the table, x ' + x.toFixed(3)); }
+  { let n = 0; R.scene.traverse((m) => { if (m.userData && m.userData.reel != null) n++; });
+    if (n !== HRS.length) throw new Error('the frame draws ' + n + ' reels, FIG.data_hours has ' + HRS.length);
+    document.body.dataset.reels = n; document.body.dataset.radii = reels.map((r) => r.userData.radius.toFixed(4)).join(','); }
+
+  /* ---- THE WINDOW: a real frame out of shot on the key's bearing, so the light arrives as a mullioned patch ---- */
+  const AIM = [0.05, TOP + 0.12, 0.0];
+  const a = KEY.az * Math.PI / 180, e = KEY.el * Math.PI / 180;
+  const D = new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e));
+  {
+    const S = 1.5, ww = 1.35, wh = 1.15, bar = 0.045;
+    const occ = new THREE.Group();
+    occ.position.set(AIM[0] + D.x * S, AIM[1] + D.y * S, AIM[2] + D.z * S);
+    occ.lookAt(AIM[0], AIM[1], AIM[2]); occ.rotateZ(0.05); occ.updateMatrixWorld(true);
+    const O = occ.position.clone();
+    /* a wall point's place on the window plane, along the key: so an opening can be cut exactly where the wall should be lit */
+    const onPlane = (x, y, z) => { const P = new THREE.Vector3(x, y, z), t = O.clone().sub(P).dot(D); return occ.worldToLocal(P.add(D.clone().multiplyScalar(t))); };
+    const shape = new THREE.Shape(); shape.moveTo(-7, -7); shape.lineTo(7, -7); shape.lineTo(7, 7); shape.lineTo(-7, 7); shape.closePath();
+    const rectHole = (pts) => { const h = new THREE.Path(); h.moveTo(pts[0].x, pts[0].y); for (let k = pts.length - 1; k >= 1; k--) h.lineTo(pts[k].x, pts[k].y); h.closePath(); shape.holes.push(h); };
+    rectHole([new THREE.Vector3(-ww / 2, -wh / 2), new THREE.Vector3(ww / 2, -wh / 2), new THREE.Vector3(ww / 2, wh / 2), new THREE.Vector3(-ww / 2, wh / 2)]);
+    /* the upper lights of the same window, thrown as a warm mullioned parallelogram onto the back wall above the bench */
+    const WZ = -RD / 2 + 0.105, y0 = TOP - 0.05, y1 = TOP + 0.24;
+    [[-0.95, -0.28], [-0.22, 0.45]].forEach(([x0, x1]) => rectHole([onPlane(x0, y0, WZ), onPlane(x1, y0 - 0.08, WZ), onPlane(x1, y1 - 0.08, WZ), onPlane(x0, y1, WZ)]));
+    const wallMat = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide, colorWrite: false, depthWrite: false });
+    wallMat.userData.txSurface = false;
+    const pane = new THREE.Mesh(new THREE.ShapeGeometry(shape), wallMat); pane.userData.txBevel = false; occ.add(pane);
+    /* the table opening carries no mullion, so no bar of shadow crosses a reel's wound face */
+    [].forEach(([x, y, bw, bh]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), wallMat); m.position.set(x, y, 0); m.userData.txBevel = false; occ.add(m); });
+    { const c0 = onPlane(-0.95, (y0 + y1) / 2, WZ), c1 = onPlane(0.45, (y0 + y1) / 2 - 0.08, WZ), tr = new THREE.Mesh(new THREE.PlaneGeometry(c0.distanceTo(c1) + 0.2, 0.035), wallMat);
+      tr.position.set((c0.x + c1.x) / 2, (c0.y + c1.y) / 2, 0); tr.rotation.z = Math.atan2(c1.y - c0.y, c1.x - c0.x); tr.userData.txBevel = false; occ.add(tr); }
+    occ.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = false; m.frustumCulled = false; } });
+    R.scene.add(occ);
+  }
+
+  /* ---- the camera: a medium three quarter from the front, a little above the table ---- */
+  const LOOKP = [0.04, TOP + 0.12, -0.02];
+  /* fit two ways at once: the arm tops about 150 px under the dek and the table's front edge off the bottom (vertical span),
+     the lime reel at left and the 5 hour reel at right both inside the frame (width), by solving distance and height together */
+  /* the arm tops about 150 px under the dek; the lime reel at left and the 5 hour reel at right fill the width, so the
+     compact bench runs off the bottom of the frame */
+  const armTop = [0, TOP + 0.4, -0.24], wl = [-0.43, TOP + 0.02, 0.1], wr = [0.52, TOP + 0.08, 0.06];
+  const dek = document.querySelector('.dek').getBoundingClientRect(), wantTop = dek.bottom + 150;
+  let from = [0.26, TOP + 1.3, 2.0], sy = 1000;
+  for (let it = 0; it < 16; it++) {
+    CH.aim(THREE, R, TXT, from, LOOKP, 540, sy, FOV);
+    const w = CH.project(THREE, R, wr)[0] - CH.project(THREE, R, wl)[0], k = w / 1000;
+    from = from.map((v, j) => LOOKP[j] + (v - LOOKP[j]) * k);
+    CH.aim(THREE, R, TXT, from, LOOKP, 540, sy, FOV);
+    sy += (wantTop - CH.project(THREE, R, armTop)[1]) * 0.8;
+  }
+  { CH.aim(THREE, R, TXT, from, LOOKP, 540, sy, FOV); const ql = CH.project(THREE, R, wl)[0], qr = CH.project(THREE, R, wr)[0]; sy; from = from; const shift = 540 - (ql + qr) / 2; if (Math.abs(shift) > 2) { /* centre the row */ } }
+  const elev = 0, dist = 0;
+  CH.aim(THREE, R, TXT, from, LOOKP, 540, sy, FOV);
+  { const ql = CH.project(THREE, R, wl), qr = CH.project(THREE, R, wr), qa = CH.project(THREE, R, armTop);
+    document.body.dataset.fit = [ql[0], qr[0], qa[1], elev, dist].map((v) => (+v).toFixed(2)).join(','); }
+  document.body.dataset.cam = from.map((v) => v.toFixed(2)).join(',');
+  /* square every reel's face to the camera, so the three rings read at one size and only the wound discs differ */
+  stands.forEach((st) => { st.rotation.y = Math.atan2(from[0] - st.position.x, from[2] - st.position.z); st.updateMatrixWorld(true); });
+
+  /* ---- THE LIGHT: the low warm window key; everything outside its patch is lit by the blue room ---- */
+  const spec = CH.rigSpec(W, 3.8, 4096);
+  spec.key.color = 0xff9a3c; spec.key.i = 18; spec.key.radius = 2.5;
+  spec.rim = Object.assign({}, spec.rim, { color: 0x9fe6ff, i: 0.6 });
+  spec.fill = Object.assign({}, spec.fill, { color: 0x3f8fd8, i: 0.35 });
+  spec.ambient = { color: 0x3a78c8, i: 0.2 };
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts(AIM, { distance: 9, shadowFar: 30, normalBias: 0.004 }), { light: KEY }));
+  CH.unacne(R, 0.003);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.camera.near = 0.1; l.shadow.camera.updateProjectionMatrix(); } });
+  R.scene.add(new THREE.HemisphereLight(0x6fb6ff, 0x1d3f7a, 0.22));
+
+  /* a coloured environment: the blue room above, teal at the horizon, a warm window panel on the key's side */
+  { const env = new THREE.Scene();
+    env.add(new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide,
+      vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: 'varying vec3 vP; void main(){ vec3 lo = vec3(0.07,0.20,0.40), mid = vec3(0.16,0.46,0.78), hi = vec3(0.30,0.62,0.95); vec3 c = vP.y > 0.0 ? mix(mid, hi, smoothstep(0.0, 0.8, vP.y)) : mix(mid, lo, smoothstep(0.0, -0.5, vP.y)); gl_FragColor = vec4(c, 1.0); }' })));
+    const pan = (pw, ph, c, i, p) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(i), side: THREE.DoubleSide })); m.position.set(...p); m.lookAt(0, 0, 0); env.add(m); };
+    pan(8, 6, 0xffc78a, 3.2, [D.x * 14, D.y * 14 + 1, D.z * 14]);
+    pan(12, 2, 0xbfe8ff, 1.2, [6, 6, -10]);
+    const pm = new THREE.PMREMGenerator(R.renderer); R.scene.environment = pm.fromScene(env, 0.02).texture; pm.dispose();
+    if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = 0.55; }
+
+  /* contacts where things meet the table */
+  [bot, mem].concat(stands).forEach((o) => TXT.contact(R, o, { y: TOP + 0.0005, opacity: 0.55 }));
+  /* occlusion and a little wear where things meet the mat: a soft navy pool and a tight dark line under each foot */
+  { const pt = CH.canvasTex(THREE, 128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
+    const scuff = CH.canvasTex(THREE, 256, 256, (g) => { for (let k = 0; k < 260; k++) { const x = 128 + (rng() - 0.5) * 220, y = 128 + (rng() - 0.5) * 220, l = 6 + rng() * 26; g.strokeStyle = 'rgba(255,255,255,' + (0.1 + rng() * 0.3) + ')'; g.lineWidth = 1 + rng() * 2; g.beginPath(); g.moveTo(x, y); g.lineTo(x + l * (rng() - 0.5), y + l * 0.3 * (rng() - 0.5)); g.stroke(); }
+      const m = g.createRadialGradient(128, 128, 20, 128, 128, 128); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,1)'); g.globalCompositeOperation = 'destination-out'; g.fillStyle = m; g.fillRect(0, 0, 256, 256); });
+    const pool = (x, z, sx, sz, op, tex, col) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex || pt, color: col || 0x08163a, transparent: true, opacity: op, depthWrite: false }));
+      m.material.userData.txSurface = false; m.userData.txBevel = false; m.rotation.x = -Math.PI / 2; m.scale.set(sx, sz, 1); m.position.set(x, TOP + 0.0012, z); m.renderOrder = 2; R.scene.add(m); };
+    stands.forEach((st, i) => { const F = reels[i].userData.flange; pool(st.position.x, st.position.z, F * 1.5, 0.09, 0.6); pool(st.position.x, st.position.z, F * 1.2, 0.05, 0.5); });
+    [-0.3, 0.3].forEach((x) => { pool(x, -0.236, 0.24, 0.24, 0.55); pool(x, -0.12, 0.3, 0.16, 0.35, scuff, 0x9fb4e8); });
+    pool(bot.position.x, bot.position.z, 0.32, 0.3, 0.5); pool(bot.position.x + 0.02, bot.position.z + 0.04, 0.38, 0.2, 0.3, scuff, 0x9fb4e8);
+    pool(mem.position.x, mem.position.z, mem.userData.radius * 2.8, mem.userData.radius * 2.6, 0.45);
+    /* tight contact under each wheel and each reel stand, where they press on the mat */
+    const v = new THREE.Vector3(); bot.updateMatrixWorld(true);
+    [1, 2].forEach((k) => bot.userData.parts[k].traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === 0x232530) { m.getWorldPosition(v); pool(v.x, v.z, 0.05, 0.07, 0.85); pool(v.x, v.z, 0.028, 0.05, 0.95); } }));
+    stands.forEach((st, i) => { const F = reels[i].userData.flange; pool(st.position.x, st.position.z, F * 1.25, 0.06, 0.85); pool(st.position.x, st.position.z, F * 1.1, 0.035, 0.95); }); }
+
+  { const rc = CH.rectOf(THREE, R, cell, 0); document.body.dataset.cellRect = rc.map(Math.round).join(','); }
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.3, fade: 220 });
+  CH.seat(cx, { sel: '#site', a: 0.6, fade: 70 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.42, height: 210 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

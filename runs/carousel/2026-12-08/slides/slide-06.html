@@ -1,0 +1,248 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-08, frame 6 of 9, ONE VIDEO (round 2). A raked aerial over a sky blue cutting mat that runs to every edge:
+     FIG.imitation_trials toy snap circuit boards in a grid five across and two deep, FIG.imitation_success of them square with
+     every module seated and a domed lamp glowing a warm pool onto its board, the rest set down askew with their modules tumbled
+     on and beside them. One short grey film strip of a pair of hands building the same board rests on the mat behind the grid,
+     its end curling up, the one human video. The near mat is left open for the type. Every count is read from window.FIG and
+     checked against what was built. No lime (the accent means RoboTTT's own remembered history and none of it is drawn), no
+     legible text, no numeral, no face. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:968px; width:936px; text-align:left">On the Circuit task, one shot imitation succeeded in 6 of 10 trials</h1>
+<p class="dek" data-follow="18" style="left:74px; width:900px; font-size:26px; line-height:1.38; text-align:left">Every Circuit run used the same prompt.</p>
+<script>window.FIG = {"imitation_success": 6, "imitation_trials": 10};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-08-longmemory-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 30;
+const KEY = { az: -35, el: 46 };
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "One shot", counter: "06 / 09", src: "c22 c29 c23", fit: { min: 52, max: 64, maxLines: 2 } });
+  const FIG = window.FIG, NT = FIG.imitation_trials, NS = FIG.imitation_success;
+  if (!(Number.isInteger(NT) && NT > 0 && Number.isInteger(NS) && NS >= 0 && NS <= NT)) throw new Error('FIG.imitation_trials and imitation_success must be integers with success <= trials');
+  const ROWS = 2, COLS = NT / ROWS;
+  if (!Number.isInteger(COLS)) throw new Error('FIG.imitation_trials ' + NT + ' does not fill a grid two deep');
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 60, fog: 0, exposure: 0.8 });
+  const M = (k, p) => K.mat(k, p, true);
+  const rng = CH.rng(60606);
+
+  /* the studio sweep is the frame's room; the mat covers every part of it the camera sees */
+  const sweep = TXT.studio(R, CH.studioOpts({ w: 6, d: 6 }));
+  sweep.material.roughness = 0.9;
+
+  /* ---- THE GRID, in metres: five across along x, two deep along z ---- */
+  const BW = 0.25, BD = 0.18, PX = BD + 0.06, PZ = BW + 0.12;   /* each board turned a quarter, its long side running away from the lens */
+  const cell = (i) => [(i % COLS - (COLS - 1) / 2) * PX, (Math.floor(i / COLS) - (ROWS - 1) / 2) * PZ];
+
+  /* THE MAT, full bleed: a self healing cutting mat in sky blue with a fine lighter grid, no numerals, worn where boards slid */
+  const mw = 6, md = 6;
+  const matTex = CH.canvasTex(THREE, 4096, 4096, (g, w, h) => {
+    const s = w / mw;
+    const bg = g.createRadialGradient(w / 2, h / 2 - 0.1 * s, 0.2 * s, w / 2, h / 2, 2.6 * s); bg.addColorStop(0, '#3a8ae0'); bg.addColorStop(0.5, '#3685da'); bg.addColorStop(1, '#307ed2'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 90000; k++) { g.fillStyle = 'rgba(' + (rng() < 0.5 ? '10,40,90' : '200,235,255') + ',' + (rng() * 0.06) + ')'; g.fillRect(rng() * w, rng() * h, 1.5, 1.5); }
+    for (let m = 0; m < mw; m += 0.02) { const major = Math.round(m / 0.02) % 5 === 0; g.strokeStyle = major ? 'rgba(210,240,255,0.2)' : 'rgba(210,240,255,0.07)'; g.lineWidth = major ? 2.2 : 1;
+      g.beginPath(); g.moveTo(m * s, 0); g.lineTo(m * s, h); g.stroke(); g.beginPath(); g.moveTo(0, m * s); g.lineTo(w, m * s); g.stroke(); }
+    for (let k = 0; k < 260; k++) { const x = w / 2 + (rng() - 0.5) * 2.4 * s, y = h / 2 + (rng() - 0.5) * 1.6 * s, a = rng() * Math.PI, l = 10 + rng() * 70; g.strokeStyle = 'rgba(170,220,255,' + (0.06 + rng() * 0.1) + ')'; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+  });
+  matTex.anisotropy = 16;
+  const mat = TXT.roundedBox(mw, 0.004, md, 0.0018, M('self-healing-pvc-cutting-mat', { color: 0xffffff, map: matTex, roughness: 0.86, metalness: 0 }), { segments: 2 });
+  mat.position.set(0, 0.002, 0); mat.userData.txBevel = false;
+  TXT.add(R, mat);
+  /* the mat reads as one even cobalt field, so the ten boards stand apart from it at feed size; the boards keep their own contact pools */
+  mat.traverse((m) => { if (m.isMesh) { const b = new THREE.MeshBasicMaterial({ map: matTex, color: 0xffffff }); b.userData.txSurface = false; m.material = b; } });
+  const Y0 = 0.004;   /* the mat's top */
+
+  /* ---- WHICH TRIALS SUCCEEDED: FIG.imitation_success of FIG.imitation_trials, spread by a fixed seed, never typed ---- */
+  const order = Array.from({ length: NT }, (_, i) => i);
+  for (let i = NT - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const ok = new Set(order.slice(0, NS));
+  if (ok.size !== NS) throw new Error('seated set ' + ok.size + ' differs from FIG.imitation_success ' + NS);
+
+  const snapM = M('nickel-plated-snap', { color: 0xeef1f5, metalness: 1, roughness: 0.14 });
+  const lipM = M('moulded-abs-baseboard-lip', { color: 0xb59c74, roughness: 0.55 });
+  const traceM = M('printed-ink-trace', { color: 0x1b2a4a, roughness: 0.5 });
+  const socketM = M('black-abs-lamp-socket', { color: 0x1d2333, roughness: 0.45, clearcoat: 0.4 });
+  const baseM = M('moulded-abs-baseboard', { color: 0xf1e9d8, roughness: 0.48, clearcoat: 0.35, clearcoatRoughness: 0.3 });
+  const bulbLit = M('lit-glass-bulb', { color: 0xfff2c0, emissive: 0xffc23a, emissiveIntensity: 3.4, roughness: 0.15, clearcoat: 1 });
+  const bulbOff = M('clear-glass-bulb-off', { color: 0xe9eef5, roughness: 0.08, metalness: 0, clearcoat: 1, transparent: true, opacity: 0.7 });
+  const TOP = 0.022;   /* the baseboard's moulded thickness */
+  const boards = [], lamps = [];
+  for (let i = 0; i < NT; i++) {
+    const seated = ok.has(i);
+    const b = K.make('snap_board', { seated, lit: seated, n: 6, seed: i + 3 });
+    b.userData.trial = i; b.userData.seated = seated;
+    /* a thick moulded baseboard in place of the chassis card, everything on it lifted to its top */
+    const base = b.children[0];
+    const nb = TXT.roundedBox(BW, TOP - 0.006, BD, 0.006, baseM, { segments: 4 }); nb.position.y = 0.006 + (TOP - 0.006) / 2;
+    const lip = TXT.roundedBox(BW + 0.008, 0.008, BD + 0.008, 0.003, lipM, { segments: 3 }); lip.position.y = 0.004;
+    b.remove(base); b.children.forEach((m) => { m.position.y += TOP - 0.008; }); b.add(nb); b.add(lip);
+    const mods = [];
+    b.children.forEach((m) => {
+      if (!m.isMesh || m === nb || m === lip) return;
+      m.geometry.computeBoundingBox(); const sz = new THREE.Vector3(); m.geometry.boundingBox.getSize(sz);
+      if (!(sz.y > 0.008 && sz.y < 0.03 && sz.x > 0.04)) return;
+      mods.push(m);
+    });
+    if (mods.length !== 6) throw new Error('board ' + i + ' shows ' + mods.length + ' modules, expected 6');
+    mods.forEach((m) => {
+      m.scale.y = 1.6; if (seated) m.position.y = TOP + 0.0096;
+      m.geometry.computeBoundingBox(); const w = m.geometry.boundingBox.max.x - m.geometry.boundingBox.min.x;
+      [-1, 1].forEach((s) => { const sn = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.006, 0.0045, 20), snapM); sn.position.set(s * (w / 2 - 0.009), 0.0075, 0); m.add(sn); });
+      const tr = TXT.roundedBox(w - 0.03, 0.0008, 0.004, 0.0003, traceM, { segments: 1 }); tr.position.set(0, 0.0062, 0); tr.userData.txBevel = false; m.add(tr);
+    });
+    /* the lamp: a domed bulb in a socket when seated, a dull bulb rolled onto the mat when not */
+    const old = b.children.find((m) => m.isMesh && m.geometry.type === 'SphereGeometry');
+    const dp = old.position.clone(); b.remove(old);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.017, 32, 20), seated ? bulbLit : bulbOff);
+    if (seated) {
+      const so = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.021, 0.012, 28), socketM); so.position.set(dp.x, TOP + 0.006, dp.z); b.add(so);
+      bulb.scale.set(1, 0.9, 1); bulb.position.set(dp.x, TOP + 0.016, dp.z); b.add(bulb);
+    } else {
+      /* THE LOOSE PARTS: tumbled on the board and on the mat beside it, at their own heights */
+      const r = CH.rng(i * 131 + 7), H = 0.0096, FX = -(BW / 2);   /* local -x faces the lens once the board is turned */
+      const slots = [
+        () => [-0.06 + r() * 0.04, TOP + H, -0.04 + r() * 0.03, 0, r() * 2, 0],                 /* lying on the board */
+        () => [0.02 + r() * 0.04, TOP + H, 0.02 + r() * 0.03, 0, r() * 2, 0],                   /* lying on the board */
+        () => [FX - 0.02, 0.018, -0.03 + r() * 0.03, 0, Math.PI / 2 + (r() - 0.5) * 0.3, -0.42],      /* leaning on the near edge */
+        () => [FX - 0.045, H / 2, -0.05 + r() * 0.03, 0, r() * 3, 0],                                 /* on the mat in front */
+        () => [FX - 0.043, H * 1.5, -0.045 + r() * 0.03, 0, r() * 3, 0.1],                           /* stacked on that one */
+        () => [FX - 0.05, 0.011, 0.04 + r() * 0.02, Math.PI / 2, 0.3 + r(), 0]                        /* on its side in front */
+      ];
+      mods.forEach((m, k) => { const [x, y, z, rx, ry, rz] = slots[k](); m.position.set(x, y, z); m.rotation.set(0, 0, 0); m.rotation.order = 'YXZ'; m.rotation.set(rx, ry, rz); });
+      bulb.position.set(FX - 0.03, 0.017, 0.085); b.add(bulb);
+    }
+    const [x, z] = cell(i);
+    b.position.set(x, Y0, z);
+    b.rotation.y = Math.PI / 2;
+    if (!seated) { b.rotation.y += (rng() - 0.5) * 0.3; b.position.x += (rng() - 0.5) * 0.015; b.position.z += (rng() - 0.5) * 0.015; }
+    /* a tight cobalt contact under the baseboard, so it sits on the mat while the field between boards stays one even blue */
+    [[0.254, 0.184, 0.85]].forEach(([cw, cd, op]) => { const sh = new THREE.Mesh(new THREE.PlaneGeometry(cw, cd), new THREE.MeshBasicMaterial({ color: 0x041a4a, transparent: true, opacity: op, depthWrite: false }));
+      sh.material.userData.txSurface = false; sh.userData.txBevel = false; sh.rotation.x = -Math.PI / 2; sh.position.set(0.004, 0.0004, 0.004); sh.renderOrder = 2; b.add(sh); });
+    TXT.add(R, b); TXT.contact(R, b, { dirt: false, opacity: 0.12 });
+    boards.push(b);
+    if (seated) { b.updateMatrixWorld(true); const p = new THREE.Vector3(); bulb.getWorldPosition(p); lamps.push([p.x, p.y, p.z]); }
+  }
+
+  /* ---- HONEST: count boards and lit lamps against the figures ---- */
+  { let nb = 0, ns = 0; R.scene.traverse((m) => { if (m.userData && m.userData.trial != null) { nb++; if (m.userData.seated) ns++; } });
+    if (nb !== NT) throw new Error('the frame draws ' + nb + ' boards, FIG.imitation_trials says ' + NT);
+    if (ns !== NS || lamps.length !== NS) throw new Error('the frame seats ' + ns + ' boards and lights ' + lamps.length + ', FIG.imitation_success says ' + NS);
+    document.body.dataset.boards = nb; document.body.dataset.seated = ns; }
+
+  /* ---- THE ONE HUMAN VIDEO: a single grey film strip resting on the mat behind the grid, its end curling up ---- */
+  const FW = 0.15, FH = 0.105, NFR = 14, SL = FW * NFR, SH = 0.15;
+  const filmTex = CH.canvasTex(THREE, 4096, Math.round(4096 * SH / SL), (g, w, h) => {
+    const s = w / SL, fy = (SH - FH) / 2 * s;
+    g.fillStyle = '#7c8088'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 30000; k++) { g.fillStyle = 'rgba(' + (rng() < 0.5 ? '40,44,54' : '220,224,230') + ',' + (rng() * 0.06) + ')'; g.fillRect(rng() * w, rng() * h, 2, 2); }
+    for (let f = 0; f < NFR; f++) {
+      const x0 = f * FW * s + 0.01 * s, fw = (FW - 0.02) * s, fh = FH * s;
+      g.save(); g.beginPath(); g.roundRect(x0, fy, fw, fh, 6); g.clip();
+      const bgr = g.createLinearGradient(0, fy, 0, fy + fh); bgr.addColorStop(0, '#a4a8ae'); bgr.addColorStop(1, '#6e737c'); g.fillStyle = bgr; g.fillRect(x0, fy, fw, fh);
+      const bx = x0 + fw * 0.2, by = fy + fh * 0.2, bw = fw * 0.6, bh = fh * 0.48;
+      g.fillStyle = '#d8d6d0'; g.fillRect(bx, by, bw, bh);
+      g.fillStyle = 'rgba(90,94,100,0.6)'; for (let a = 0; a < 7; a++) for (let c2 = 0; c2 < 5; c2++) g.fillRect(bx + 6 + a * (bw - 12) / 6 - 2, by + 6 + c2 * (bh - 12) / 4 - 2, 4, 4);
+      const placed = Math.min(6, Math.floor(f * 6 / (NFR - 3)));
+      const tones = ['#5c6068', '#9a9ea4', '#6c7078', '#8a8e96'];
+      for (let k = 0; k < placed; k++) { g.fillStyle = tones[k % 4]; g.fillRect(bx + 8 + (k % 3) * bw * 0.31, by + 10 + Math.floor(k / 3) * bh * 0.42, bw * (0.2 + (k % 2) * 0.08), bh * 0.18); }
+      /* a pair of hands, anonymous, reaching up from the bottom edge: a cuff, a back of hand, four fingers and a thumb */
+      [[-1, 0.3], [1, 0.7]].forEach(([sd, px]) => {
+        const hx = x0 + fw * (px + Math.sin(f * 1.3 + sd) * 0.07), hy = fy + fh * (0.7 - 0.08 * Math.abs(Math.sin(f * 0.9 + sd)));
+        g.fillStyle = '#55595f'; g.fillRect(hx - fw * 0.06, hy + fh * 0.2, fw * 0.12, fh * 0.2);
+        g.filter = 'blur(1.4px)'; g.fillStyle = '#c4c0ba';
+        g.beginPath(); g.ellipse(hx, hy + fh * 0.1, fw * 0.055, fh * 0.12, 0, 0, Math.PI * 2); g.fill();
+        for (let d = 0; d < 4; d++) { g.beginPath(); g.ellipse(hx + (d - 1.5) * fw * 0.024, hy - fh * 0.04 - (d === 1 || d === 2 ? fh * 0.02 : 0), fw * 0.01, fh * 0.07, 0, 0, Math.PI * 2); g.fill(); }
+        g.beginPath(); g.ellipse(hx - sd * fw * 0.06, hy + fh * 0.06, fw * 0.03, fh * 0.03, sd * 0.8, 0, Math.PI * 2); g.fill();
+        g.filter = 'none';
+      });
+      const vg = g.createRadialGradient(x0 + fw / 2, fy + fh / 2, fh * 0.2, x0 + fw / 2, fy + fh / 2, fw * 0.7); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(30,34,44,0.35)'); g.fillStyle = vg; g.fillRect(x0, fy, fw, fh);
+      g.restore();
+    }
+  });
+  const holeTex = CH.canvasTex(THREE, 4096, Math.round(4096 * SH / SL), (g, w, h) => {
+    const s = w / SL, fy = (SH - FH) / 2 * s; g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = '#000';
+    for (let f = 0; f < NFR; f++) { const x0 = f * FW * s + 0.01 * s, fw = (FW - 0.02) * s;
+      for (let q = 0; q < 4; q++) { const hx = x0 + (q + 0.5) * fw / 4 - 7; g.beginPath(); g.roundRect(hx, fy * 0.3, 16, fy * 0.42, 4); g.fill(); g.beginPath(); g.roundRect(hx, h - fy * 0.72, 16, fy * 0.42, 4); g.fill(); } } });
+  holeTex.colorSpace = THREE.NoColorSpace;
+  const filmM = M('acetate-film-stock-grey', { color: 0xffffff, map: filmTex, alphaMap: holeTex, alphaTest: 0.5, roughness: 0.22, clearcoat: 0.8, clearcoatRoughness: 0.12, side: THREE.DoubleSide });
+  /* built directly in world space: flat on the mat with a soft wave, then the right end rolling up into a loose curl */
+  const fg = new THREE.PlaneGeometry(SL, SH, 240, 4);
+  { const P = fg.attributes.position, xs = SL / 2 - 0.3, rc = 0.045;
+    for (let k = 0; k < P.count; k++) { const u = P.getX(k), v = P.getY(k);
+      let X = u, Y = 0.0012 + 0.003 * Math.pow(Math.max(0, Math.sin((u + 0.3) * 3.1)), 3);
+      if (u > xs) { const t = (u - xs) / rc; X = xs + rc * Math.sin(t); Y = 0.0012 + rc * (1 - Math.cos(t)) * (1 - Math.exp(-t * 0.25)) * 1.0; if (t > Math.PI * 1.5) { X = xs + rc * Math.sin(t) * Math.exp(-(t - 4.7) * 0.25); } }
+      P.setXYZ(k, X, Y, -v); }
+    fg.computeVertexNormals(); }
+  const film = new THREE.Mesh(fg, filmM); film.rotation.y = 0.04;
+  film.position.set(-0.12, Y0, -PZ / 2 - BW / 2 - 0.1);
+  film.castShadow = true; film.receiveShadow = true;
+  film.userData.txBevel = false; film.userData.video = 1;
+  R.scene.add(film);
+  { let nv = 0; R.scene.traverse((m) => { if (m.userData && m.userData.video) nv++; }); if (nv !== 1) throw new Error('one video, drawn ' + nv); }
+
+  /* ---- THE CAMERA: a raked aerial from the front, the grid filling the frame's width, the near mat open for the type ---- */
+  const grid = new THREE.Group();
+  boards.forEach((b) => { const bb = new THREE.Box3().setFromObject(b); const m = new THREE.Mesh(new THREE.BoxGeometry(bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z)); m.position.set((bb.min.x + bb.max.x) / 2, (bb.min.y + bb.max.y) / 2, (bb.min.z + bb.max.z) / 2); grid.add(m); });
+  const gbx = new THREE.Box3().setFromObject(grid), gc = [(gbx.min.x + gbx.max.x) / 2, 0, (gbx.min.z + gbx.max.z) / 2];
+  let from = [gc[0], 2.0, gc[2] + 1.0];
+  const TX = 540, TY = 560;
+  for (let it = 0; it < 10; it++) {
+    CH.aim(THREE, R, TXT, from, gc, TX, TY, FOV);
+    const rc = CH.rectOf(THREE, R, grid, 0), k = Math.max(rc[2] / 1040, rc[3] / 660);
+    from = from.map((v, j) => gc[j] + (v - gc[j]) * k);
+  }
+  CH.aim(THREE, R, TXT, from, gc, TX, TY, FOV);
+  const grc = CH.rectOf(THREE, R, grid, 0); document.body.dataset.artRect = grc.map(Math.round).join(',');
+  { const hk = document.getElementById('hook').getBoundingClientRect(); if (hk.top < grc[1] + grc[3] - 10) throw new Error('the hook at ' + Math.round(hk.top) + ' overlaps the grid ending at ' + Math.round(grc[1] + grc[3])); }
+
+  TXT.deckRig(R, CH.rigSpec(W, 4, 4096), Object.assign(CH.rigOpts([gc[0], 0, gc[2]], { distance: 12, shadowFar: 30, normalBias: 0.003 }), { light: KEY }));
+  CH.unacne(R, 0.003);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.shadow.radius = 5; });
+  /* each lit bulb throws a warm pool onto its own board */
+  lamps.forEach((p) => { CH.lampGlow(THREE, R, [p[0], p[1] + 0.004, p[2]], 0xffd860, 0.11, 0);
+    const pl = new THREE.PointLight(0xffb84a, 0.09, 0.45, 2); pl.position.set(p[0], p[1] + 0.03, p[2]); R.scene.add(pl); });
+
+  /* developed here rather than through CH.develop, whose furniture seats drew dark patches on the mat: the mat is deep
+     enough that the furniture clears contrast on its own tone */
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+  const cx = document.getElementById('art').getContext('2d'); cx.scale(2, 2); cx.drawImage(gl, 0, 0, 1080, 1350);
+  { /* each lit lamp blooms on its own board: one warm halo per seated trial, at the lamp's projected point */
+    const pts = lamps.map((p) => CH.project(THREE, R, p));
+    if (pts.length !== NS) throw new Error('halos ' + pts.length + ' differ from FIG.imitation_success');
+    cx.save(); cx.globalCompositeOperation = 'screen';
+    pts.forEach(([x, y]) => { const g = cx.createRadialGradient(x, y, 0, x, y, 70); g.addColorStop(0, 'rgba(255,250,220,1)'); g.addColorStop(0.12, 'rgba(255,226,110,0.9)'); g.addColorStop(0.4, 'rgba(255,190,60,0.35)'); g.addColorStop(1, 'rgba(255,170,60,0)');
+      cx.fillStyle = g; cx.fillRect(x - 70, y - 70, 140, 140); });
+    cx.restore(); }
+  { /* the near mat deepens a step toward the lens, in the mat's own blue, so the type sits on it */
+    const g = cx.createLinearGradient(0, 900, 0, 1350); g.addColorStop(0, 'rgba(10,46,110,0)'); g.addColorStop(0.3, 'rgba(10,46,110,0.46)'); g.addColorStop(1, 'rgba(10,46,110,0.56)');
+    cx.fillStyle = g; cx.fillRect(0, 900, 1080, 450);
+    /* and the far mat behind the strip falls off into the same blue, so the kicker and counter sit on it */
+    const t = cx.createLinearGradient(0, 0, 0, 170); t.addColorStop(0, 'rgba(10,46,110,0.62)'); t.addColorStop(0.6, 'rgba(10,46,110,0.45)'); t.addColorStop(1, 'rgba(10,46,110,0)');
+    cx.fillStyle = t; cx.fillRect(0, 0, 1080, 170); }
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

@@ -110,6 +110,12 @@ NOT_A_GATE = {
                  "cards now render through Pillow and FreeType. The file stays because the "
                  "routine's prompt still runs its self-test, and guards.yml runs it too, so the "
                  "reader stays correct for any later caller. Retire it with that prompt line."),
+    "render_one": ("A render wrapper, not a checker. Slide artists call it in place of "
+                   "render.py --only so parallel renders merge one slide's PNG, crops and "
+                   "report entry under a lock (weekly pass 2026-12-08, queue item "
+                   "concurrent-renders-race-render-report). knowledge/carousel/BESPOKE.md step 2 "
+                   "names it, and putting its --self-test in guards.yml is proposed in "
+                   "UPGRADE_BACKLOG 2026-12-08 item 3, a human lane file."),
 }
 WORKFLOW = REPO_ROOT / ".github" / "workflows" / "guards.yml"
 

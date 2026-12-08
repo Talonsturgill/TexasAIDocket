@@ -230,6 +230,42 @@ def _static_bench_names(src: str) -> set[str]:
     return out
 
 
+
+# A CAMERA PLACED THROUGH A CHASSIS HELPER IS A CAMERA PLACED (2026-12-08). Bespoke frames aim their
+# perspective camera with the deck chassis's CH.aim, whose body iterates TXT.frame until the target
+# lands on a chosen screen point. Read by name only, the gate saw no `TXT.frame(` in the slide and
+# called six frames of no. 98 "never places through the camera" while every one of them did. Like the
+# interior and studio ground exceptions above, this reads the helper it is credited for: CH.aim counts
+# only when the chassis the slide loads defines N.aim with a TXT.frame call in its body. A frame that
+# builds its own OrthographicCamera and points it with lookAt is placed too, which is how a counted row
+# is kept parallel (no. 98 frame 5).
+CHASSIS_SRC = re.compile(r"@@ASSETS@@/js/(deck/[\w.-]+\.js)")
+
+
+def _chassis_text(src: str) -> str:
+    m = CHASSIS_SRC.search(src)
+    if not m:
+        return ""
+    f = REPO / "assets" / "js" / m.group(1)
+    try:
+        return f.read_text(encoding="utf-8")
+    except OSError:
+        return ""
+
+
+def aims_through_chassis(src: str, chassis: str | None = None) -> bool:
+    if not re.search(r"\bCH\.aim\s*\(", src):
+        return False
+    text = _chassis_text(src) if chassis is None else chassis
+    m = re.search(r"N\.aim\s*=\s*function\s*\([^)]*\)\s*\{(.*?)\n  \};", text, re.S)
+    return bool(m and re.search(r"\bTXT\.frame\s*\(", m.group(1)))
+
+
+def places_ortho(src: str) -> bool:
+    return bool(re.search(r"new\s+THREE\.OrthographicCamera\s*\(", src)
+                and re.search(r"\.lookAt\s*\(", src) and re.search(r"\bR\.camera\s*=", src))
+
+
 def gpu_report(src: str) -> dict | None:
     """Staging for a frame rendered through txthree.js, or None if it does not use it."""
     names = {m.group(1) for m in GPU_BIND.finditer(src)} | _static_bench_names(src)
@@ -253,7 +289,7 @@ def gpu_report(src: str) -> dict | None:
     shot = re.search(r"\.snapshot\s*\(", src) is not None
     if rigged and added:
         cues.add("CAST_SHADOW")
-    placed = has("frame") and added
+    placed = (has("frame") or aims_through_chassis(src) or places_ortho(src)) and added
     # A ROOM IS A GROUND. TXT.interior lays its floor by calling TXT.ground itself, as a top level
     # statement of its body, so a frame built in a room stands on a ground plane without writing a
     # second one. Until 2026-10-21 this read the call by name only and refused every room frame,
@@ -541,6 +577,17 @@ def self_test() -> int:
     ok("placed with no cast shadow is not staged", bool(probs))
     ok("...and the message names the shadow",
        any("casts no shadow" in p for p in probs), str(probs[:1]))
+
+
+    # A CAMERA PLACED THROUGH THE CHASSIS (2026-12-08, no. 98).
+    AIMS = "N.aim = function (THREE, R, TXT, from, point) {\n    TXT.frame(R, { from: from });\n  };"
+    NOAIM = "N.aim = function (THREE, R, TXT, from, point) {\n    R.camera.lookAt(0, 0, 0);\n  };"
+    ok("CH.aim counts when the chassis aim calls TXT.frame", aims_through_chassis("CH.aim(THREE, R, TXT, a, b)", AIMS))
+    ok("...and does NOT when the chassis aim never calls it", not aims_through_chassis("CH.aim(THREE, R, TXT, a, b)", NOAIM))
+    ok("...and a slide with no CH.aim call earns nothing from the chassis", not aims_through_chassis("CH.stage(TXT)", AIMS))
+    ORTHO = "const cam = new THREE.OrthographicCamera(-1,1,1,-1); R.camera = cam; cam.lookAt(t);"
+    ok("an orthographic camera pointed with lookAt is placed", places_ortho(ORTHO))
+    ok("...and one never pointed is not", not places_ortho("const cam = new THREE.OrthographicCamera(-1,1,1,-1); R.camera = cam;"))
 
     # THE CUE COUNT. One strong cue repeated is not depth.
     onecue = ("<script>var S = TXSCENE.create(cx, {eye:1.4, horizon:640, light:{az:-40,el:38}});"

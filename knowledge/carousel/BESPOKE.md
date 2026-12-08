@@ -92,7 +92,14 @@ a page."* The chassis answered "flow together" and lost "custom". This page rest
 2. **Nine slide artists, in parallel.** One `carousel-slide-artist` per frame, all spawned in one
    message. Each reads only its brief, this page, CLAUDE.md LOOK V2 and the ARSENAL. Each pitches three
    different concepts to itself, picks the strongest, builds `slides/slide-NN.html`, renders it with
-   `render.py --only NN`, opens its own PNG, judges it against THE SLIDE BAR below, and reworks it. It
+   `python3 scripts/carousel/render_one.py --slides-dir <slides> --out-dir <render> --only NN`, never
+   `render.py --only NN` straight into the shared render folder (weekly pass 2026-12-08: nos. 80, 82, 89
+   and 98 lost or kept stale report entries when artists rendered at once; render_one renders privately
+   and merges one entry under a lock), opens its own PNG, judges it against THE SLIDE BAR below, and
+   reworks it. **A qa "text struck by a drawn rule" refusal costs one fix, never a render spent on the
+   light:** seat the struck block (`CH.seat` on that element) or move the edge out of its glyph band, the
+   two repairs that cleared no. 98's 20 such refusals after nos. 94 and 97 spent renders on them, before
+   rendering again. It
    iterates until it scores itself 8.5 or better or it has spent its six renders, and hands back the
    slide, its concept in two sentences, its self score and its weakest point.
 3. **One slide critic per slide.** A `carousel-slide-critic` (session model) scores each finished frame

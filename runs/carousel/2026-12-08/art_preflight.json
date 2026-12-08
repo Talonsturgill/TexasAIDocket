@@ -1,0 +1,240 @@
+{
+  "version": 2,
+  "selected": [
+    1,
+    5,
+    9
+  ],
+  "inputs": {
+    "slides/slide-01.html": "8bbf2f2a1c4102dfa95062e0b225f6a70a8779b42b51c54fde87ecde15807af1",
+    "render/slide-01.png": "c9b19453e352c30c75516f5359c13f6a3ca65a0d63084afc2aff6bfcb8601b6d",
+    "assets/js/deck/2026-12-08-longmemory-bespoke.js": "dc02e134d8dd3b0ebea03b923dc594eab4ac0af5b8f6f362fa7d71f828e5153e",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-05.html": "151f740af673817dfa84c56f081e7ce759b5f4c5643bf8b8cc7e53f6f7eda498",
+    "render/slide-05.png": "3e1e243c19739f2562bb06a389f1d9813fdb7a3c420dc0df52a6ac7ca62e3aff",
+    "slides/slide-09.html": "ae2b2db034dbb0d421352d789f908a570e0eeb7fcf022c61ba167f2b21908a01",
+    "render/slide-09.png": "9a93d1395f61de86737e514871fa7e163903b12b6434f46b6731503763a156f6"
+  },
+  "value_measurements": [
+    {
+      "frame": "slide-01.png",
+      "median_L": 46.5,
+      "mid": 0.733,
+      "dark": 0.005,
+      "grey_mid": 0.069,
+      "vivid": 0.503,
+      "median_C": 30.1
+    },
+    {
+      "frame": "slide-05.png",
+      "median_L": 59.9,
+      "mid": 0.663,
+      "dark": 0.011,
+      "grey_mid": 0.006,
+      "vivid": 0.732,
+      "median_C": 35.5
+    },
+    {
+      "frame": "slide-09.png",
+      "median_L": 22.6,
+      "mid": 0.336,
+      "dark": 0.027,
+      "grey_mid": 0.022,
+      "vivid": 0.741,
+      "median_C": 52.5
+    }
+  ],
+  "review": {
+    "decision": "accept",
+    "inputs": {
+      "slides/slide-01.html": "8bbf2f2a1c4102dfa95062e0b225f6a70a8779b42b51c54fde87ecde15807af1",
+      "render/slide-01.png": "c9b19453e352c30c75516f5359c13f6a3ca65a0d63084afc2aff6bfcb8601b6d",
+      "assets/js/deck/2026-12-08-longmemory-bespoke.js": "dc02e134d8dd3b0ebea03b923dc594eab4ac0af5b8f6f362fa7d71f828e5153e",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-05.html": "151f740af673817dfa84c56f081e7ce759b5f4c5643bf8b8cc7e53f6f7eda498",
+      "render/slide-05.png": "3e1e243c19739f2562bb06a389f1d9813fdb7a3c420dc0df52a6ac7ca62e3aff",
+      "slides/slide-09.html": "ae2b2db034dbb0d421352d789f908a570e0eeb7fcf022c61ba167f2b21908a01",
+      "render/slide-09.png": "9a93d1395f61de86737e514871fa7e163903b12b6434f46b6731503763a156f6"
+    },
+    "frames": [
+      {
+        "slide": 1,
+        "role": "cover",
+        "subject": "Two cream clearcoat robot arms with graphite joint caps on a teal bench under an aluminium gantry with an overhead camera bar. The left arm sets an orange block onto a blue pegboard chassis on black wheels. The right arm's wrist carries a lime sprocketed memory tape that unwinds from a large lime spool on a post stand, loops down and runs flat across the bench under the chassis. A green parts tray holds a coral block, a butter block and loose gears.",
+        "visual_consequence": "At 432 px the large lime spool is the brightest and largest mass and its single strip feeds back to the arms, which reads without the headline as a robot drawing on a long reel of its own recent record, with the toy build showing the job that record serves.",
+        "weakness": "The new dek seat is a soft feathered wash with no hard edge, and the dek reads cleanly at native size and 432 px. Polish only: the tape drapes over the right arm's wrist rather than feeding through the fingers (r2c2), the cobalt wall left of the gantry is an empty field (r2c1), and the spool's post crosses its hub (r3c2).",
+        "repair": "None required. Optional polish: route the tape between the right gripper's fingers and put a soft window light shape on the empty wall.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "slides/slide-01.html": "8bbf2f2a1c4102dfa95062e0b225f6a70a8779b42b51c54fde87ecde15807af1",
+          "render/slide-01.png": "c9b19453e352c30c75516f5359c13f6a3ca65a0d63084afc2aff6bfcb8601b6d",
+          "assets/js/deck/2026-12-08-longmemory-bespoke.js": "dc02e134d8dd3b0ebea03b923dc594eab4ac0af5b8f6f362fa7d71f828e5153e",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+        }
+      },
+      {
+        "slide": 5,
+        "role": "evidence",
+        "subject": "Ten Gear Bot build states on a maple bench running diagonally from lower left to upper right, over a lime and navy strip along its front edge, from a bare pegboard plate to a finished robot with a butter head and an antenna.",
+        "visual_consequence": "At 432 px the row reads with no headline as one toy being built step by step, the parts growing taller toward the upper right and the antenna marking the finished job. The dek says plainly the stages are not drawn to time.",
+        "weakness": "None blocking. Glossy plastic with real gear teeth, rounded edges and attached shadows (r2c2, r3c1); the changed dek is clean (r2c1). Polish only: a grey tab at the low end of the lime strip (r3c1) and a plain orange shelf (r3c2).",
+        "repair": "None required. Optional polish: remove the grey tab at the low end of the lime strip.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-08-longmemory-bespoke.js": "dc02e134d8dd3b0ebea03b923dc594eab4ac0af5b8f6f362fa7d71f828e5153e",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-05.html": "151f740af673817dfa84c56f081e7ce759b5f4c5643bf8b8cc7e53f6f7eda498",
+          "render/slide-05.png": "3e1e243c19739f2562bb06a389f1d9813fdb7a3c420dc0df52a6ac7ca62e3aff"
+        }
+      },
+      {
+        "slide": 9,
+        "role": "close",
+        "subject": "Two cream arms parked upright on a teal bench before a cobalt wall crossed by a low amber window light; the finished Gear Bot between them; three tape reels of dark wound tape in clear flanges on butter cradles in a row; a small lime roll at the front left.",
+        "visual_consequence": "At 432 px the frame reads without the headline as the job finished and the machine stopped for the day. The wound diameters measure about 230, 200 and 180 px at display scale, tracking the square roots of 8, 6 and 5 hours, so the headline's three amounts point at three visible objects.",
+        "weakness": "None blocking. The new three line headline and dek sit on the clean cobalt field, crisp at native size (r1c1, r1c2) and at 432 px. Polish only: the reel steps are subtle at feed size and run the same way as the perspective; the lime tail is a flat strip (r3c1). The source now sizes the shared flange from FIG.data_hours_longest with a check that it is the maximum of FIG.data_hours; the image is byte identical.",
+        "repair": "None required. Optional polish: lift and curl the lime tail.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-08-longmemory-bespoke.js": "dc02e134d8dd3b0ebea03b923dc594eab4ac0af5b8f6f362fa7d71f828e5153e",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-09.html": "ae2b2db034dbb0d421352d789f908a570e0eeb7fcf022c61ba167f2b21908a01",
+          "render/slide-09.png": "9a93d1395f61de86737e514871fa7e163903b12b6434f46b6731503763a156f6"
+        }
+      }
+    ]
+  },
+  "plan": {
+    "hardest_frame": 5,
+    "visual_argument": "A robot that keeps its last five minutes. The lime memory tape is the measured carrier: one grey frame is what a single step policy keeps, eight folds of a thousand lime cells is what RoboTTT keeps, and the Gear Bot toy grows on the bench stage by stage until the tenth, the five minute job no baseline finished. Between them, the four cameras that feed the tape, one human video learned six times in ten, a shove survived 83 times in a hundred against 53, the Austin conference's cut from 2,094 papers to six finalists, and the end of the day with the training reels and the authors' own limits.",
+    "build_risk": "Frame 5 must read ten distinct Gear Bot states as a sequence at 432 px, on an orthographic oblique row with the lime tape spanning it, without turning into a chart or ten similar lumps. Fallback after one repair: five states in a closer arc (the odd stages) with the others as parts trays, which still carries FIG.stages in the trays.",
+    "distinct_from_recent": "A bright win tone robotics bench with a lime tape, where the last four decks drew an index card drawer and a seawall (December 7th, people), a teal container in a studio and a factory bay (December 6th, explainer), a lunar lander on regolith (December 5th, wonder) and a transmission footing with a window facade (December 4th, watch). Nov 1's foundry arm over a crucible was dark and hot; this arm pair is small, tabletop and in daylight."
+  },
+  "frame_inputs": {
+    "1": {
+      "slides/slide-01.html": "8bbf2f2a1c4102dfa95062e0b225f6a70a8779b42b51c54fde87ecde15807af1",
+      "render/slide-01.png": "c9b19453e352c30c75516f5359c13f6a3ca65a0d63084afc2aff6bfcb8601b6d",
+      "assets/js/deck/2026-12-08-longmemory-bespoke.js": "dc02e134d8dd3b0ebea03b923dc594eab4ac0af5b8f6f362fa7d71f828e5153e",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+    },
+    "5": {
+      "assets/js/deck/2026-12-08-longmemory-bespoke.js": "dc02e134d8dd3b0ebea03b923dc594eab4ac0af5b8f6f362fa7d71f828e5153e",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-05.html": "151f740af673817dfa84c56f081e7ce759b5f4c5643bf8b8cc7e53f6f7eda498",
+      "render/slide-05.png": "3e1e243c19739f2562bb06a389f1d9813fdb7a3c420dc0df52a6ac7ca62e3aff"
+    },
+    "9": {
+      "assets/js/deck/2026-12-08-longmemory-bespoke.js": "dc02e134d8dd3b0ebea03b923dc594eab4ac0af5b8f6f362fa7d71f828e5153e",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-09.html": "ae2b2db034dbb0d421352d789f908a570e0eeb7fcf022c61ba167f2b21908a01",
+      "render/slide-09.png": "9a93d1395f61de86737e514871fa7e163903b12b6434f46b6731503763a156f6"
+    }
+  },
+  "needs_review": [],
+  "shipped_inputs": {
+    "slides/slide-01.html": "8bbf2f2a1c4102dfa95062e0b225f6a70a8779b42b51c54fde87ecde15807af1",
+    "slide-01.png": "c9b19453e352c30c75516f5359c13f6a3ca65a0d63084afc2aff6bfcb8601b6d",
+    "slides/slide-05.html": "151f740af673817dfa84c56f081e7ce759b5f4c5643bf8b8cc7e53f6f7eda498",
+    "slide-05.png": "3e1e243c19739f2562bb06a389f1d9813fdb7a3c420dc0df52a6ac7ca62e3aff",
+    "slides/slide-09.html": "ae2b2db034dbb0d421352d789f908a570e0eeb7fcf022c61ba167f2b21908a01",
+    "slide-09.png": "9a93d1395f61de86737e514871fa7e163903b12b6434f46b6731503763a156f6"
+  },
+  "encodings": [
+    {
+      "to": "slide-01.png",
+      "to_sha256": "c9b19453e352c30c75516f5359c13f6a3ca65a0d63084afc2aff6bfcb8601b6d",
+      "from_sha256": "c9b19453e352c30c75516f5359c13f6a3ca65a0d63084afc2aff6bfcb8601b6d",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-05.png",
+      "to_sha256": "3e1e243c19739f2562bb06a389f1d9813fdb7a3c420dc0df52a6ac7ca62e3aff",
+      "from_sha256": "3e1e243c19739f2562bb06a389f1d9813fdb7a3c420dc0df52a6ac7ca62e3aff",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-09.png",
+      "to_sha256": "9a93d1395f61de86737e514871fa7e163903b12b6434f46b6731503763a156f6",
+      "from_sha256": "9a93d1395f61de86737e514871fa7e163903b12b6434f46b6731503763a156f6",
+      "psnr_db": 999.0
+    }
+  ]
+}
