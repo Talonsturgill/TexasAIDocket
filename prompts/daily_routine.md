@@ -750,7 +750,7 @@ the slideshow is really the way to go... you could just make, like, a really goo
 really good, like, artwork... your call." So every nightly run, after the edition's own delivery,
 builds and schedules three more posts, each about a fresh Texas AI story the day's deck and film did
 not cover. It is part of this run (no new routine, workflow, cron or scheduled job), fully
-autonomous with no review step, and Texas only. Alaska AI is never read, touched or combined here.
+autonomous with no human review step, and Texas only. Alaska AI is never read, touched or combined here.
 
 **Isolation.** The lane starts after every delivery of the daily edition (and on a roundup day the
 roundup) has been submitted. Nothing in it ever delays, retries or fails the edition, the roundup,
@@ -777,28 +777,86 @@ and the record's own coverage are off limits too, and so are the stories `config
 holds for one-off posts until its `expires` date (`recent` prints them as `reserved_for_oneoffs`, and
 `check-copy` refuses a post on one). Drop anything those already told, even from another angle, and
 any story on a beat told this week.
-Pick the three that a Texan who follows this would forward, varied in place and kind. When fewer
-than three qualify, post fewer and say so; never pad with a weak or stale story.
+Pick the three that a Texan who follows this would forward, varied in place and kind, and that can
+be shown in pictures (a person, a place, a thing that happened). When fewer than three qualify,
+post fewer and say so; never pad with a weak or stale story. The scout's research is shared; the
+depth that follows is per post.
 
-**2. Fast fact check, every claim.** Each number, name, date and quote is read in its source today,
-two independent sources for anything contested, and each claim's source kept in
-`out/velocity/<day>/<n>/claims.json`. A claim that cannot be confirmed is cut, never softened. This
-file's existing rights rules hold for every image and quote.
+**Hero-post depth on every velocity post — OWNER UPDATE, DECEMBER 7TH, 2026.** The owner, on the
+velocity posts: "I feel like you could put more effort into just all of it... it seems like your
+quality drops like 50%" when a task has several posts, and "I want every single post that you do, I
+don't care if it's big or small... it has to be just brilliantly polished, it can't just be slop."
+A LinkedIn commenter on the Alaska page told them other people cover data centers "without just
+doing AI videos", and the owner's read is that the video was not good enough to make the question
+irrelevant: "if you just encapsulate people and you just make the quality crazy good, people will
+not care that it's AI... if you make videos that just have like AI tells... people will fall back on
+saying, oh, this is AI slop." LinkedIn is the hero platform: "that's where I want you to do better
+work." So each velocity post is made as if it were the only post of the night, to the standard of
+the daily film, and three posts never share one agent's attention. Cost per task stays low by
+spending tokens on the post and not on process: the scout is shared, the reviewer reads only files,
+and nobody rereads a long doctrine file.
 
-**3. Best format per story, one agent per visual.** Decide per story whether it wins as a produced
-motion video or as one piece of standalone hero art, and build both deliverables the routing needs:
-the video for the video platforms and the hero art for the art platforms. Slides only when they truly
-win. Use the deck's craft standards and brand colours, never a template look; give each scene or
-piece its own agent and brief, and review the frames at full size before you accept them.
-- The video: scene art at 1080x1350 as `scene-NN.png` with its words, plus `scene-NN-plate.png`, the
-  same art with no words, and `copy.json` with one `{n, kicker, headline, body}` per scene in
-  `slides`. Then `python3 scripts/velocity/velocity.py track --edition <id> --out out/velocity/<day>/<n>/track.json`
-  and `python3 scripts/velocity/velocity.py reel out/velocity/<day>/<n>/scene-*.png --plates-dir out/velocity/<day>/<n> --copy out/velocity/<day>/<n>/copy.json --track-json out/velocity/<day>/<n>/track.json --out out/velocity/<day>/<n>/reel.mp4 --pinterest-out out/velocity/<day>/<n>/reel_pinterest.mp4`.
-  That renders through `scripts/deck_reel.py`, so the Reel is readable, carries this post's own fresh
-  Kevin MacLeod track with its credit on the end card (or, on the one post a day whose `track.json`
-  says `"lyria": true`, a fresh Lyria beat with no credit), carries the Gemini TTS voiceover wherever
-  deck_reel narrates, and writes the silent Pinterest cut and the Facebook copy with their sidecars.
-- The hero art: one 1080x1350 JPEG or PNG under 5 MB that stands alone with no caption.
+**2. One agent per post.** After the scout picks, spawn one agent per story (in parallel, up to
+three). It owns that post end to end: its fact check, its art direction, every scene, the hero art,
+the reel and every platform's copy. Hand it the story, its sources, this whole Velocity lane
+section, the post's folder `out/velocity/<day>/<n>/`, its edition ID and the stories the other
+posts took (so no two posts share a place, a person or a picture). It reports back the folder, the
+format it chose and why, and any claim it cut.
+- **Fact check, every claim.** Each number, name, date and quote is read in its source today, two
+  independent sources for anything contested, and each claim's source kept in `claims.json`. A
+  claim that cannot be confirmed is cut, never softened. A number that goes on a picture or in a
+  caption comes from `claims.json` and nowhere else. This file's rights rules hold for every image
+  and quote.
+- **The take.** Before drawing, write one sentence a Texan did not know this morning ("Austin's
+  permit desk now reads every site plan before a reviewer opens it" is a take, "AI comes to
+  permits" is a topic). Every scene and every caption serves it.
+
+**3. The pictures, to the daily film's standard.** Velocity art is story illustration, never a
+slideshow, a text card or a template. The idiom is the daily film's look v3, from the
+TexasAIDispatch repository's craft notes, summarized here so nobody rereads them:
+- **Art direction first**, in `art.json` before any scene: the world in one sentence (where and
+  when, which decides the light and props), seven colours taken from that world with one accent
+  spent only on what matters, the lettering voice, the light, and the one real object the post is
+  remembered for. Never the brand palette pasted on, never the last post's palette or world.
+- **Flat, printed, deliberate**, like a page of a well made illustrated magazine: flat fills with
+  one shade, ink line work, no gradients, glass, glow, bokeh, lens flare or rim light.
+- **Only people have faces.** A drone, model, robot, chart or screen never gets eyes or a mouth. The
+  AI is shown by what it does: what goes in, what it compares or counts, what comes out. A person
+  reacts. Each person is this story's person (a new face, adult proportions, hands holding what
+  they hold, a contact shadow under everything that stands), never a stock or generic face and never
+  a real person's likeness or a brand's logo.
+- **Every scene is a beat, "X does Y"**, and the picture tells it with the sound off: a person acting,
+  a number made physical (the stack of 9,000 site plans, the dial at 72%), a comparison side by
+  side, and one **mechanism scene**, a drawn cutaway in three steps (what goes in, what the AI does,
+  what comes out). At least two scenes carry a sourced label, `CLAIM · PER SOURCE` (the claim at most
+  30 characters, the source at most 24).
+- **Image before type.** The picture carries the scene. The words set on it are short: a kicker of
+  at most four words and a headline of at most eight. The voiceover and caption band carry the rest.
+- **The subject fills a third to two thirds of the frame**, and faces, type and the point of the
+  action stay clear of the caption band.
+- **First frame already moving**, a short hook question about that picture (at most eight words),
+  and the last scene ends on the post's specific question for the reader, never "what do you think"
+  and never the hedge "a person still checks".
+- **The AI tells that get a post called slop** and that the review refuses: warped or garbled text,
+  a generic AI face, broken hands or anatomy, uncanny motion, a filler picture that does not show
+  this story, a stock or template look, a text card standing in for a scene, a real likeness or
+  brand mark, and a wrong fact on screen. Draw scenes as code (HTML, SVG or canvas rendered at 1080
+  by 1350, as the deck does) so lettering is set by the computer and never painted by a model.
+
+The video has **six to ten scenes**, each its own drawing, as `scene-NN.png` with its words,
+`scene-NN-plate.png` the same art with no words, and `copy.json` with one `{n, kicker, headline,
+body}` per scene in `slides` (the `body` is the narrated line). `velocity.py reel` refuses fewer than
+six or more than ten scenes, a kicker or headline over its word count, a missing plate and any two
+plates that are the same picture. The hero art (`hero.png` or `hero.jpg`, 1080 by 1350, under 5 MB)
+is its own drawing of the signature moment, standing alone with no caption, not a scene reused.
+Then `python3 scripts/velocity/velocity.py track --edition <id> --out out/velocity/<day>/<n>/track.json`
+and `python3 scripts/velocity/velocity.py reel out/velocity/<day>/<n>/scene-*.png --plates-dir out/velocity/<day>/<n> --copy out/velocity/<day>/<n>/copy.json --track-json out/velocity/<day>/<n>/track.json --out out/velocity/<day>/<n>/reel.mp4 --pinterest-out out/velocity/<day>/<n>/reel_pinterest.mp4`.
+That renders through `scripts/deck_reel.py`, so the Reel is readable, carries this post's own fresh
+Kevin MacLeod track with its credit on the end card (or, on the one post a day whose `track.json`
+says `"lyria": true`, a fresh Lyria beat with no credit), carries the Gemini TTS voiceover wherever
+deck_reel narrates, and writes the silent Pinterest cut and the Facebook copy with their sidecars.
+Watch the finished reel's frames (one every second) before you hand it to review: a frame you would
+not put on LinkedIn is redrawn, not explained.
 - **Music.** Every video gets a fresh track and never the same track as the post before it. The
   track command downloads it (exact size checked) and falls back on its own; never pick a track by
   hand, never reuse the deck's, the roundup's or the film's, and never pass `--music`. When
@@ -807,12 +865,35 @@ piece its own agent and brief, and review the frames at full size before you acc
   LinkedIn lane instead (the reel's JSON `music.source` `lyria`), so its captions credit no music.
   Every track or beat played goes in the report.
 
-**4. Copy, written for each platform.** Each platform gets its own words in its own native style,
-never the same text pasted: LinkedIn for builders and decision makers, Facebook and Instagram
-conversational, TikTok short and spoken, YouTube a title plus a description, X one sharp line,
-Bluesky plain and direct, Telegram a bold headline and two lines, Pinterest a searchable title and
-description (`"pinterest": {"title": ..., "description": ...}`, held to the helper's Pinterest search
-check). Write them in `out/velocity/<day>/<n>/copy_platforms.json` as `{"platforms": {...}}` and
+**Independent review, then approve.** One more agent per post, one that did not draw it, opens every
+`scene-NN.png`, `hero.*` and a frame of the reel per scene at full size, with `claims.json` and
+`art.json` and nothing else (no research, no history, so its context stays small), and writes
+`review.json`: `{"reviewer": "<who>", "scenes": [{"n": 1, "verdict": "pass" or "redo", "ai_tells":
+[...], "story_specific": true, "note": "..."}, ...], "hero": {same fields}}`, naming tells only from
+`AI_TELLS` in `scripts/velocity/velocity.py`. Any redo goes back to the post's agent, which redraws
+that scene and renders again, and the reviewer looks again. Then
+`python3 scripts/velocity/velocity.py approve out/velocity/<day>/<n> --edition <velocity id>` checks
+the scenes and the review and writes `approved.json` with every file's SHA-256. **The upload helper
+refuses any velocity media that `approved.json` does not name at that exact hash**, so art changed
+after review, or never reviewed, cannot go out.
+
+**4. Copy, written for each platform, at hero depth.** Each platform gets its own words in its own
+native style, never the same text pasted and never a headline standing in for a post. The helper
+and `check-copy` refuse a velocity post whose body is short of these floors:
+- **LinkedIn, the hero platform: 900 characters or more in three or more short paragraphs**, written
+  for Texas builders, operators and public officials. The opening paragraph (250 characters or
+  more, the caption gate's rule) says what happened in one concrete scene. Then the sourced numbers
+  inside the sentences, why it matters to someone running a business, a city or a crew in Texas, and
+  the strongest fair point against it at full strength. It ends on one specific question a reader
+  can answer from their own work, then at most one hashtag. Professional, confident, no hype.
+- **Facebook 300 characters or more in two or more paragraphs**, conversational, with the same
+  reporting.
+- **Instagram 250 characters or more in two or more paragraphs**, the caption a Reel viewer reads
+  after watching.
+- TikTok short and spoken, YouTube a title plus a description, X one sharp line, Bluesky plain and
+  direct, Telegram a bold headline and two lines, Pinterest a searchable title and description
+  (`"pinterest": {"title": ..., "description": ...}`, held to the helper's Pinterest search check).
+Write them in `out/velocity/<day>/<n>/copy_platforms.json` as `{"platforms": {...}}` and
 run `python3 scripts/velocity/velocity.py check-copy <copy_platforms.json> --edition <velocity id>` on it;
 it must exit 0 before anything uploads. Its `story` line is the seven day story rule: a story or beat
 told in the last seven days, including by this run's earlier velocity post, is refused; pick another
