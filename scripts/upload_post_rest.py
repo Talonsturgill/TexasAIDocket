@@ -2118,6 +2118,15 @@ def main():
         if args.operator:
             manifest['operator_request'] = args.operator
         result = upload(manifest, args.receipt_dir, args.dry_run)
+        if not args.dry_run and result.get('state') in ('ACCEPTED', 'SCHEDULED'):
+            # Owner, December 8th, 2026: a run that paid Gemini must publish. An accepted upload marks
+            # this run's kept paid outputs published, so the end of run check passes and the next run
+            # does not carry them. Never fails the upload.
+            try:
+                import paid_outputs
+                paid_outputs.mark_published()
+            except Exception as error:  # noqa: BLE001
+                print('paid_outputs: not marked published (' + str(error)[:200] + ')', file=sys.stderr)
         print(canonical(result))
         if result['state'] == 'SKIPPED':
             return 4  # 4 = skipped (not connected, no Pinterest board, X budget full, or the seven day story rule), nothing claimed or sent

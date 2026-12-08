@@ -27,6 +27,7 @@ music only and the JSON line says exactly why, so the run reports it.
 from __future__ import annotations
 
 import base64
+import hashlib
 import io
 import json
 import os
@@ -40,6 +41,10 @@ from pathlib import Path
 
 import numpy as np
 
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "scripts"))
+import paid_outputs  # noqa: E402  no video model; every paid take is kept before the next paid call
+
 VOICE = "Charon"
 MODEL_PRIMARY = "gemini-3.1-flash-tts-preview"
 MODEL_FAILOVER = "gemini-2.5-pro-preview-tts"
@@ -48,6 +53,7 @@ ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:gene
 RATE = 48000
 WORDS_PER_SECOND = 2.6          # planning estimate only; the real length is measured
 ACCURACY_FLOOR = 0.85
+TAKES = REPO / "out" / "paid" / "voice"   # every paid take, written and kept the moment it returns
 
 # TexasAIDispatch config/voices.yaml, the names the model reliably gets wrong. Miami and Bowie are
 # left out here because a deck can mean the Florida city or the singer.
@@ -144,7 +150,14 @@ def prompt_for(line: str) -> str:
 # ---------------------------------------------------------------- the API
 
 def _post(model: str, payload: dict, key: str, timeout: int = 180) -> dict:
-    req = urllib.request.Request(ENDPOINT.format(model=model), data=json.dumps(payload).encode(),
+    url = ENDPOINT.format(model=model)
+    # Owner, December 8th, 2026: no video model, ever, and nothing paid may be left unkept.
+    paid_outputs.refuse_request(url, payload)
+    try:
+        paid_outputs.may_spend(model)
+    except paid_outputs.NotSaved as exc:
+        raise VoiceUnavailable(f"spending stopped: {exc}") from exc
+    req = urllib.request.Request(url, data=json.dumps(payload).encode(),
                                  headers={"Content-Type": "application/json", "x-goog-api-key": key},
                                  method="POST")
     with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -162,8 +175,10 @@ def _retry_after(err: urllib.error.HTTPError) -> float:
     return 20.0
 
 
-def call(models: list[str], payload: dict, key: str, attempts: int = 6) -> dict:
-    """Primary model, then failover on repeated server errors. Rate limits wait and retry."""
+def call(models: list[str], payload: dict, key: str, attempts: int = 3) -> dict:
+    """Primary model, then failover on repeated server errors. Rate limits wait and retry, at most
+    `attempts` requests a model. Billing, quota and key refusals (402, 403) stop at once: a retry
+    could only be another paid attempt."""
     last = ""
     for model in models:
         server_errors = 0
@@ -183,6 +198,8 @@ def call(models: list[str], payload: dict, key: str, attempts: int = 6) -> dict:
                     continue
                 if e.code == 404:
                     break
+                if e.code in (402, 403):
+                    raise VoiceUnavailable(f"{last}: billing, quota or key refused, no retry") from e
                 raise VoiceUnavailable(f"{last}: the request was refused") from e
             except (urllib.error.URLError, TimeoutError) as e:
                 last = f"{model} unreachable ({e})"
@@ -209,7 +226,36 @@ def gemini_synth(line: str, key: str) -> tuple[np.ndarray, int]:
         part = js["candidates"][0]["content"]["parts"][0]["inlineData"]
     except (KeyError, IndexError) as exc:
         raise VoiceUnavailable(f"no audio in the response: {json.dumps(js)[:200]}") from exc
-    return parse_pcm(base64.b64decode(part["data"]), part.get("mimeType", ""))
+    raw = base64.b64decode(part["data"])
+    model = js.get("modelVersion") or MODEL_PRIMARY
+    paid_outputs.paid(model)        # paid audio is in hand: it is kept before the next paid call
+    return keep_take(line, raw, part.get("mimeType", ""), model)
+
+
+def keep_take(line: str, raw: bytes, mime: str, model: str) -> tuple[np.ndarray, int]:
+    """Owner, December 8th, 2026: "Don't you ever burn money and receive no output." The paid take
+    is written to out/paid/voice/ and kept on the paid-assets branch before anything else is spent,
+    as a WAV, or as the raw bytes when they can't be read as one."""
+    TAKES.mkdir(parents=True, exist_ok=True)
+    name = hashlib.sha256((VOICE + "\n" + prompt_for(line)).encode()).hexdigest()[:16]
+    try:
+        x, rate = parse_pcm(raw, mime)
+        path = TAKES / f"{name}.wav"
+        path.write_bytes(wav_bytes(x, rate))
+    except VoiceUnavailable:
+        path = TAKES / f"{name}.bin"
+        path.write_bytes(raw)
+        _keep(path, model)
+        raise
+    _keep(path, model)
+    return x, rate
+
+
+def _keep(path: Path, model: str) -> None:
+    try:
+        paid_outputs.keep(path, "voice", model)
+    except paid_outputs.NotSaved as exc:
+        raise VoiceUnavailable(f"spending stopped: {exc}") from exc
 
 
 def wav_bytes(x: np.ndarray, rate: int) -> bytes:
@@ -361,6 +407,39 @@ def self_test() -> int:
     v = voice_lines(lines, synth=stub_synth, transcribe=lambda x, r: " ".join(lines))
     check("each take is trimmed and measured at 48 kHz",
           all(s > 0.5 for s in v["seconds"]) and v["accuracy"] == 1.0)
+    global TAKES
+    import tempfile
+    saved = {k: os.environ.get(k) for k in ("PAID_OUTPUTS_OFFLINE", "PAID_LEDGER")}
+    old_takes = TAKES
+    with tempfile.TemporaryDirectory() as tmp:
+        os.environ["PAID_OUTPUTS_OFFLINE"] = "1"
+        os.environ["PAID_LEDGER"] = str(Path(tmp) / "ledger.jsonl")
+        TAKES = Path(tmp) / "voice"
+        try:
+            x, rate = stub_synth("Hello.")
+            raw = (np.clip(x, -1, 1) * 32767).astype("<i2").tobytes()
+            paid_outputs.paid(MODEL_PRIMARY)
+            try:
+                _post(MODEL_PRIMARY, {}, "no-key")
+                check("no paid call while a paid take is unkept", False)
+            except VoiceUnavailable as e:
+                check("no paid call while a paid take is unkept", "spending stopped" in str(e))
+            y, r = keep_take("Hello.", raw, f"audio/L16;codec=pcm;rate={rate}", MODEL_PRIMARY)
+            kept = paid_outputs.read_ledger()
+            check("a paid take is written and kept before anything else is spent",
+                  r == rate and len(y) == len(x) and paid_outputs.unkept() == 0 and len(kept) == 1
+                  and len(list(TAKES.glob("*.wav"))) == 1)
+            try:
+                _post(paid_outputs.VIDEO_PROBE, {}, "no-key")
+                check("a video model is refused before any request", False)
+            except paid_outputs.Refused:
+                check("a video model is refused before any request", True)
+        finally:
+            TAKES = old_takes
+            for k, v in saved.items():
+                os.environ.pop(k, None)
+                if v is not None:
+                    os.environ[k] = v
     print("reel_voice self-test: " + ("clean" if good else "FAILED"))
     return 0 if good else 1
 

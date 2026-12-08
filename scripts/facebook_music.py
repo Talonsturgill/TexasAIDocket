@@ -66,6 +66,9 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paid_outputs  # noqa: E402
+
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions"
 MODELS = ("lyria-3.5", "lyria-3-clip-preview")   # full song first; the 30 s clip model loops
 SOURCES = {"library", "lyria", "none"}           # what a Facebook video's sidecar may say it plays
@@ -192,11 +195,24 @@ def find_audio(js) -> str | None:
     return None
 
 
+class StopSpending(RuntimeError):
+    """Billing, quota or key refusal (402, 403), or a paid beat that could not be kept. No retry and
+    no other model: either would be another paid attempt."""
+
+
 def call(prompt: str, out: Path, key: str, model: str, attempts: int = 2) -> Path:
-    """One Lyria model, with a short wait and retry on 429 and 5xx. Writes the MP3 to out."""
-    body = json.dumps({"model": model, "input": prompt}).encode("utf-8")
+    """One Lyria model, with a short wait and retry on 429 and 5xx. Writes the MP3 to out.
+
+    Owner, December 8th, 2026: no video model, and "Don't you ever burn money and receive no
+    output." Every request passes paid_outputs first, and the paid beat is kept on the paid-assets
+    branch the moment it is written. A beat that can't be kept stops spending: NotSaved is never
+    retried, because a retry would be another paid call on top of an unsaved one."""
+    payload = {"model": model, "input": prompt}
+    body = json.dumps(payload).encode("utf-8")
+    paid_outputs.refuse_request(ENDPOINT, payload)
     last = ""
     for attempt in range(1, attempts + 1):
+        paid_outputs.may_spend(model)      # before every paid request, the retry's included
         req = urllib.request.Request(ENDPOINT, data=body, method="POST",
                                      headers={"Content-Type": "application/json", "x-goog-api-key": key})
         try:
@@ -205,10 +221,16 @@ def call(prompt: str, out: Path, key: str, model: str, attempts: int = 2) -> Pat
             data = find_audio(js)
             if not data:
                 raise RuntimeError("the response carried no audio: " + json.dumps(js)[:300])
+            paid_outputs.paid(model)
             out.write_bytes(base64.b64decode(data))
+            paid_outputs.keep(out, "music", model)   # on GitHub before the next paid call
             return out
+        except paid_outputs.NotSaved as exc:
+            raise StopSpending(str(exc)) from exc
         except urllib.error.HTTPError as exc:
             last = f"HTTP {exc.code}: {exc.read().decode('utf-8', 'replace')[:300]}"
+            if exc.code in (402, 403):
+                raise StopSpending(f"{model}: {last} (billing, quota or key refused, no retry)") from exc
             if exc.code != 429 and exc.code < 500:
                 break
         except (urllib.error.URLError, TimeoutError, OSError, ValueError, RuntimeError) as exc:
@@ -223,6 +245,8 @@ def generate(prompt: str, out: Path, key: str) -> tuple[Path, str]:
     for model in MODELS:
         try:
             return call(prompt, out, key, model), model
+        except (StopSpending, paid_outputs.NotSaved):
+            raise
         except RuntimeError as exc:
             errors.append(str(exc)[:200])
     raise RuntimeError("Lyria made no beat: " + " | ".join(errors))
@@ -450,6 +474,39 @@ def self_test() -> int:
        find_audio({"candidates": [{"content": {"parts": [{"inlineData": {"mimeType": "audio/mp3", "data": "WFla"}}]}}]}) == "WFla")
     ok("library credits are caught", bool(LIBRARY_CREDIT.search('Music "Immersed" by Kevin MacLeod (incompetech.com)')))
     ok("the full-song model is tried first, the approved clip model second", MODELS == ("lyria-3.5", "lyria-3-clip-preview"))
+
+    # Owner, December 8th, 2026. The network is stubbed: these prove spending stops, and send nothing.
+    tries: list = []
+
+    def refuse_402(req, timeout=0):
+        tries.append(req.full_url)
+        raise urllib.error.HTTPError(req.full_url, 402, "Payment Required", None, None)
+
+    real_urlopen = urllib.request.urlopen
+    urllib.request.urlopen = refuse_402
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                generate("a beat", Path(tmp) / "beat.mp3", "no-key")
+                ok("a 402 stops spending: no retry and no other model", False)
+            except StopSpending:
+                ok("a 402 stops spending: no retry and no other model", len(tries) == 1, tries)
+            tries.clear()
+            paid_outputs.paid("lyria-3-clip-preview")
+            try:
+                generate("a beat", Path(tmp) / "beat.mp3", "no-key")
+                ok("no Lyria call while a paid output is unkept", False)
+            except paid_outputs.NotSaved:
+                ok("no Lyria call while a paid output is unkept", tries == [], tries)
+            finally:
+                paid_outputs._pending.clear()
+            try:
+                call("a beat", Path(tmp) / "clip.mp4", "no-key", paid_outputs.VIDEO_PROBE)
+                ok("a video model is refused before any request", False)
+            except paid_outputs.Refused:
+                ok("a video model is refused before any request", tries == [], tries)
+    finally:
+        urllib.request.urlopen = real_urlopen
 
     with tempfile.TemporaryDirectory() as td:
         t = Path(td)

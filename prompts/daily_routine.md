@@ -140,7 +140,9 @@ no music. The key is `GEMINI_API_KEY` in this routine's environment: never print
 command line or write it anywhere. Read the JSON line's `voice` block. `used: true` with an
 `accuracy` at or above 0.85 is a clean read. `used: false` means the Reel shipped with music only;
 that never stops the edition, but put its `reason` word for word in the run record and the delivery
-draft so the owner sees it the next morning. Listen to the first five seconds of the file before
+draft so the owner sees it the next morning. Every paid take is written to `out/paid/voice/` and
+kept on the `paid-assets` branch before the next paid call, and so is every Lyria beat; a reason that
+starts `spending stopped` means one could not be kept, so nothing more was paid for this run. Listen to the first five seconds of the file before
 upload as part of the probe below: a voice that is missing, clipped or buried under the music is a
 Reel defect to fix and re-render, not to post.
 **Lyria beats and Facebook music (owner, December 6th, 2026, on the first Lyria beat: "it's approved.
@@ -1420,6 +1422,14 @@ Stamp the run's first real checkpoint before setup, then record `record_done`, `
 `art_done`, `review_done`, `panel_done` and `package_done` when each finishes:
 `python3 scripts/carousel/studio_clock.py --date <date> --checkpoint wake`.
 The clock never edits a shipped run or enforces a time cutoff. Archive its JSON with the deck.
+
+**Paid outputs (owner, December 8th, 2026: "Don't you ever burn money and receive no output").**
+The wake checkpoint also names this run `docket-<date>` for `scripts/paid_outputs.py`, which every
+Gemini call in this repository passes through, and brings back what an earlier run paid for and
+never published. When it prints `PAID OUTPUTS CARRIED`, those voice takes and beats are in
+`out/paid/carried/` with their ledger: reuse what fits tonight's work before paying for anything new,
+and say in the run record what was reused. No run reaches a video model, ever: the guard refuses
+Veo, Omni and every other video model or video output in code, and CI fails any change that names one.
 
 1. Point git at the hooks, which a fresh clone does not do for you and without which nothing
    below enforces anything: `git config core.hooksPath .githooks`. Confirm with
@@ -3787,6 +3797,13 @@ workflow is a fix too. A fix this prompt's own file would need is written as a p
 report, because this file is the owner's. Never publish, delete or re-post social posts by hand,
 never send DMs, never change accounts, credentials, connections or posting schedules, never spend
 money, never bypass branch protection or skip checks.
+
+**Paid outputs, the last command of the run (owner, December 8th, 2026).** Run
+`python3 scripts/paid_outputs.py verify`. Every upload `scripts/upload_post_rest.py` gets accepted
+marks this run's paid outputs published. Exit 3 means this run paid Gemini and published nothing:
+that is never clean. Put its `PAID AND PUBLISHED NOTHING` line, the count and the `paid-assets`
+folder in the final report and in the run record. The outputs stay kept, and the next run's wake
+brings them back.
 
 **Report.** The run's final message carries one short line starting "Nightly check:". If all was
 clean, "Nightly check: clean." Otherwise say what broke and that it is fixed, with the pull request

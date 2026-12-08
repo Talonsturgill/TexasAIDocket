@@ -116,6 +116,19 @@ jobs:
           # The seven day story rule (owner, December 7th, 2026) replays the repeats of Nov 30 to Dec 7.
           python3 scripts/story_guard.py self-test
 
+      - name: No paid video, and no paid output thrown away
+        env:
+          PAID_OUTPUTS_OFFLINE: "1"
+        run: |
+          # The owner, December 8th, 2026: one nightly film in TexasAIDispatch paid $17.73 for 13
+          # video clips and $3.41 for paintings, published nothing and lost the files with its
+          # machine. "Don't you ever burn money and receive no output", and no daily run may reach
+          # a video model again. The self-test proves the refusal, the keep-before-next-call rule and
+          # the carry into the next run (against a throwaway local remote); the scan fails any change
+          # that names a video model or calls Gemini without going through the guard.
+          python3 scripts/paid_outputs.py --self-test
+          python3 scripts/paid_outputs.py scan
+
       - name: Ownership self-test (prove the gate can go red)
         run: python3 scripts/shared/ownership_check.py --self-test
 
