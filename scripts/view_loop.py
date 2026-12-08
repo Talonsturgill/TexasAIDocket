@@ -11,6 +11,13 @@ Every night the brand's own routine runs two steps:
              read stores a dated snapshot in Upload-Post's own cache, which is the history
              the next night's scorecard compares ages against.
 
+December 8th, 2026 analytics review: the loop also watches each Reel format's opening. Instagram
+reports a 3-second skip rate per Reel, the share of viewers who swipe away in the first three
+seconds, and it widens a Reel past its first test audience only when few people skip. The
+scorecard shows every Reel format's skip rate and the follows each format earned, and the
+directive's `opening_watch` names the formats this brand makes whose openings sit above the line.
+It reads nothing new: the skip rate and follows come in the same cached reads as the views.
+
 Privacy: this repository is public. Account numbers stay in out/ (gitignored) and in the
 provider's cache. Never commit the scorecard or copy its numbers into records, prompts,
 pull requests, captions or worker packets. The directive holds only labels and dates.
@@ -72,6 +79,15 @@ TOPICS = {
 OPENINGS = ('question', 'statement')
 LENGTH_WATCH = ('not_enough_yet', 'short_band_trailing', 'short_band_leading', 'even')
 CONFIDENCE = ('none', 'low', 'medium')
+# Openings (December 8th, 2026). Instagram's 3-second skip rate, as a percentage. The review that
+# day found Texas Reels at or under this line reaching many times the people of the Reels above
+# it, in every format, so the line is a pass mark for the first three seconds. The scorecard keeps
+# checking it: its "line check" row shows reach on each side of the line every night.
+SKIP_LINE = 30.0
+OPENING_DAYS = 21
+OPENING_MIN_AGE = 1.0   # days; the skip rate is settled once the first test audience has seen it
+REEL_FORMATS = ('film', 'deck_reel', 'velocity', 'roundup', 'oneoff')
+MAKES = {'dispatch': ('film',), 'docket': ('deck_reel', 'velocity', 'roundup')}
 
 
 # ---------------------------------------------------------------- provider reads
@@ -159,10 +175,14 @@ def read_state():
 def state_map(state, brand):
     out = {}
     for item in (state.get('deliveries') or {}).values():
-        rid = ((item.get('result') or {}).get('request_id'))
+        result = item.get('result') or {}
         identity = item.get('identity') or {}
-        if rid and identity.get('placement', 'feed') == 'feed':
-            out[rid] = {'brand': brand, 'edition': identity.get('edition_id')}
+        if identity.get('placement', 'feed') != 'feed':
+            continue
+        # A scheduled post's receipt can carry its job_id, and history rows carry both IDs.
+        for key in (result.get('request_id'), result.get('job_id')):
+            if key:
+                out[key] = {'brand': brand, 'edition': identity.get('edition_id')}
     return out
 
 
@@ -197,7 +217,7 @@ def texas_posts(history, state):
         if (row.get('profile_username') != PROFILE or not row.get('success') or not rid
                 or platform not in VIEW_FIELDS or is_story(row)):
             continue
-        known = state.get(rid)
+        known = state.get(rid) or state.get(row.get('job_id'))
         target = str(row.get('target_linkedin_page_id') or '')
         if platform == 'linkedin' and not known and TEXAS_LINKEDIN not in target:
             continue  # the owner's personal LinkedIn posts share this profile
@@ -211,6 +231,7 @@ def texas_posts(history, state):
             'posted': posted, 'title': title, 'caption': row.get('post_caption') or '',
             'duration': meta.get('duration'), 'brand': known['brand'] if known else None,
             'edition': known['edition'] if known else None, 'url': row.get('post_url'),
+            'client': str(row.get('client') or ''), 'known': bool(known),
         }
     # Without state, a deck is any image or document post, and a video whose first line
     # matches a deck posted within a day is that deck's Reel. Everything else is a film.
@@ -218,6 +239,12 @@ def texas_posts(history, state):
                    if p['brand'] == 'docket' or p['media_type'] in ('photo', 'photos', 'image', 'document')]
     for p in posts.values():
         if p['brand']:
+            continue
+        if p['client'] not in ('', 'None', 'curl'):
+            # Both routines publish through scripts/upload_post_rest.py, which uses curl. A post
+            # sent any other way (a hand-built one-off) is neither a film nor a deck, and its
+            # numbers would skew both baselines.
+            p['brand'] = 'oneoff'
             continue
         if p['media_type'] in ('photo', 'photos', 'image', 'document', 'text'):
             p['brand'] = 'docket' if p['media_type'] != 'text' else 'unknown'
@@ -234,10 +261,16 @@ def texas_posts(history, state):
 
 
 def format_of(p):
+    if p['brand'] == 'oneoff':
+        return 'oneoff'
     if p['brand'] == 'dispatch':
         return 'film'
     if p['brand'] == 'docket':
-        return 'deck_reel' if p['media_type'] == 'video' else ('document' if p['media_type'] == 'document' else 'deck')
+        if p['media_type'] == 'video':
+            edition = p.get('edition') or ''
+            return ('velocity' if edition.startswith('velocity-') else
+                    'roundup' if edition.startswith('weekly-') else 'deck_reel')
+        return 'document' if p['media_type'] == 'document' else 'deck'
     return 'other'
 
 
@@ -283,6 +316,69 @@ def tags_of(p):
     if p['format'] == 'film' and isinstance(duration, (int, float)):
         length = 'under_60s' if duration < 60 else ('60_to_100s' if duration < 100 else 'over_100s')
     return {'topics': topics or ['other'], 'opening': opening, 'length': length}
+
+
+# ---------------------------------------------------------------- openings and follows
+
+def skip_of(p):
+    value = ((p.get('latest') or {}).get('metrics') or {}).get('reels_skip_rate')
+    return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else None
+
+
+def openings(posts, today):
+    """Instagram 3-second skip rate by Reel format, and reach on each side of SKIP_LINE.
+
+    Formats count only posts the delivery state names (or one-offs), because a guessed format
+    would mix a format's openings with another's. The line check uses every mature Reel."""
+    cutoff = today - dt.timedelta(days=OPENING_DAYS)
+    reels = [p for p in posts.values() if p['platform'] == 'instagram' and p.get('latest')
+             and skip_of(p) is not None and p['latest']['age'] >= OPENING_MIN_AGE
+             and p['posted'].astimezone(CENTRAL).date() >= cutoff]
+    by_format = {}
+    for p in reels:
+        if p.get('known') or p['format'] == 'oneoff':
+            by_format.setdefault(p['format'], []).append(p)
+    stats = {}
+    for fmt, members in sorted(by_format.items()):
+        skips = [skip_of(p) for p in members]
+        stats[fmt] = {'n': len(members), 'median_skip': statistics.median(skips),
+                      'passing': sum(x <= SKIP_LINE for x in skips),
+                      'median_views': statistics.median(p['latest']['views'] for p in members)}
+    under = [p['latest']['views'] for p in reels if skip_of(p) <= SKIP_LINE]
+    over = [p['latest']['views'] for p in reels if skip_of(p) > SKIP_LINE]
+    check = {'under_n': len(under), 'under_median_views': statistics.median(under) if under else None,
+             'over_n': len(over), 'over_median_views': statistics.median(over) if over else None}
+    return stats, check
+
+
+# The per-post follow count each platform reports, where it reports one.
+FOLLOW_FIELDS = {'tiktok': 'new_followers', 'youtube': 'subscribers_gained', 'instagram': 'follows'}
+
+
+def follows(posts, today):
+    """Follows each format earned per platform over the window, with views for the rate."""
+    out = {}
+    for p in posts.values():
+        field = FOLLOW_FIELDS.get(p['platform'])
+        metrics = (p.get('latest') or {}).get('metrics') or {}
+        value = metrics.get(field) if field else None
+        if not isinstance(value, (int, float)) or isinstance(value, bool):
+            continue
+        row = out.setdefault((p['platform'], p['format']), {'posts': 0, 'views': 0.0, 'follows': 0.0,
+                                                            'profile_views': 0.0})
+        row['posts'] += 1
+        row['views'] += p['latest']['views']
+        row['follows'] += value
+        pv = metrics.get('profile_views')
+        if isinstance(pv, (int, float)) and not isinstance(pv, bool):
+            row['profile_views'] += pv
+    return out
+
+
+def opening_watch(posts, brand, today):
+    stats, _ = openings(posts, today)
+    return sorted(f for f in MAKES[brand] if f in stats and stats[f]['n'] >= MIN_N
+                  and stats[f]['median_skip'] > SKIP_LINE)
 
 
 # ---------------------------------------------------------------- scoring
@@ -344,7 +440,7 @@ def tag_effects(rows, brand):
     return out, len(mine)
 
 
-def build_directive(groups, rows, brand, today):
+def build_directive(groups, rows, brand, today, posts=None):
     effects, n = tag_effects(rows, brand)
     explore = int(hashlib.sha256((today.isoformat() + ':' + brand).encode()).hexdigest(), 16) % 4 == 0
     lean = sorted(t for t, e in effects['topics'].items() if t != 'other' and e['n'] >= MIN_N
@@ -366,13 +462,14 @@ def build_directive(groups, rows, brand, today):
             length = 'short_band_trailing' if ratio <= 1 / LIFT else ('short_band_leading' if ratio >= LIFT else 'even')
     hold = sorted(p for p, f, top, bottom, n in retention_split(groups)
                   if (brand == 'dispatch') == (f == 'film') and n >= 8 and top >= 1.4 * bottom)
-    signals = bool(lean or avoid or opening or hold)
+    watch = opening_watch(posts, brand, today) if posts else []
+    signals = bool(lean or avoid or opening or hold or watch)
     confidence = 'none' if not signals else ('medium' if n >= 12 else 'low')
     return validate({
         'schema': 'texas-view-directive/1', 'brand': brand, 'created_on': today.isoformat(),
         'expires_on': (today + dt.timedelta(days=3)).isoformat(), 'explore_today': explore,
         'lean_topics': lean, 'avoid_topics': avoid, 'lean_opening': opening,
-        'length_watch': length, 'hold_platforms': hold, 'confidence': confidence,
+        'length_watch': length, 'hold_platforms': hold, 'opening_watch': watch, 'confidence': confidence,
     })
 
 
@@ -380,13 +477,14 @@ def empty_directive(brand, today):
     return validate({'schema': 'texas-view-directive/1', 'brand': brand, 'created_on': today.isoformat(),
                      'expires_on': (today + dt.timedelta(days=3)).isoformat(), 'explore_today': False,
                      'lean_topics': [], 'avoid_topics': [], 'lean_opening': None,
-                     'length_watch': 'not_enough_yet', 'hold_platforms': [], 'confidence': 'none'})
+                     'length_watch': 'not_enough_yet', 'hold_platforms': [], 'opening_watch': [],
+                     'confidence': 'none'})
 
 
 def validate(d):
     """Labels and dates only. A number or free text in the directive is a bug."""
     keys = {'schema', 'brand', 'created_on', 'expires_on', 'explore_today', 'lean_topics', 'avoid_topics',
-            'lean_opening', 'length_watch', 'hold_platforms', 'confidence'}
+            'lean_opening', 'length_watch', 'hold_platforms', 'opening_watch', 'confidence'}
     if set(d) != keys or d['schema'] != 'texas-view-directive/1' or d['brand'] not in LEAD:
         raise ValueError('directive shape')
     dt.date.fromisoformat(d['created_on']), dt.date.fromisoformat(d['expires_on'])
@@ -397,6 +495,8 @@ def validate(d):
             raise ValueError(field)
     if not isinstance(d['hold_platforms'], list) or any(p not in VIEW_FIELDS for p in d['hold_platforms']):
         raise ValueError('hold_platforms')
+    if not isinstance(d['opening_watch'], list) or any(f not in REEL_FORMATS for f in d['opening_watch']):
+        raise ValueError('opening_watch')
     if set(d['lean_topics']) & set(d['avoid_topics']):
         raise ValueError('topic both lean and avoid')
     if d['lean_opening'] not in (None,) + OPENINGS or d['length_watch'] not in LENGTH_WATCH \
@@ -407,7 +507,7 @@ def validate(d):
 
 # ---------------------------------------------------------------- scorecard
 
-def scorecard(groups, rows, today, brand):
+def scorecard(groups, rows, today, brand, posts=None):
     lines = ['# Texas view scorecard, ' + today.isoformat(), '',
              'Private. Numbers never go into this public repository, its records, PRs or captions.',
              'Index 1.0 is the median post of the same platform and format at a comparable age.', '']
@@ -452,6 +552,31 @@ def scorecard(groups, rows, today, brand):
         lines += ['- %s %s: average watch %.1fs in the top half by views, %.1fs in the bottom half (n=%d)'
                   % h for h in hold]
         payload['hold'] = [dict(zip(('platform', 'format', 'top_avg_watch', 'bottom_avg_watch', 'n'), h)) for h in hold]
+    if posts:
+        stats, check = openings(posts, today)
+        if stats or check['under_n'] or check['over_n']:
+            lines += ['', '## Openings: Instagram 3-second skip rate, last %d days' % OPENING_DAYS, '',
+                      'The pass mark is %g%% or less. Only formats the delivery state names are counted.' % SKIP_LINE, '',
+                      '| format | Reels | median skip % | at or under the line | median views |', '|---|---|---|---|---|']
+            for fmt, e in stats.items():
+                lines.append('| %s | %d | %.1f | %d | %g |' % (fmt, e['n'], e['median_skip'], e['passing'],
+                                                                e['median_views']))
+            fmt_views = lambda v: '-' if v is None else '%g' % v
+            lines.append('')
+            lines.append('Line check, every Reel a day old or more: %d at or under the line, median views %s; %d above it, '
+                         'median views %s.' % (check['under_n'], fmt_views(check['under_median_views']),
+                                               check['over_n'], fmt_views(check['over_median_views'])))
+            payload['openings'] = {'line': SKIP_LINE, 'formats': stats, 'line_check': check}
+        earned = follows(posts, today)
+        if earned:
+            lines += ['', '## Follows each format earned (platforms that report them per post)', '',
+                      '| platform | format | posts | views | follows | follows per 1,000 views | profile views |',
+                      '|---|---|---|---|---|---|---|']
+            for (platform, fmt), e in sorted(earned.items()):
+                rate = 1000 * e['follows'] / e['views'] if e['views'] else 0.0
+                lines.append('| %s | %s | %d | %g | %g | %.2f | %g |' % (platform, fmt, e['posts'], e['views'],
+                                                                          e['follows'], rate, e['profile_views']))
+            payload['follows'] = [{'platform': k[0], 'format': k[1], **v} for k, v in sorted(earned.items())]
     return '\n'.join(lines) + '\n', payload
 
 
@@ -475,8 +600,8 @@ def compute(history, cached, state, brand, today, out):
     posts = texas_posts(history, state)
     attach_snapshots(posts, cached)
     groups, rows = score(posts, today)
-    directive = build_directive(groups, rows, brand, today)
-    text, payload = scorecard(groups, rows, today, brand)
+    directive = build_directive(groups, rows, brand, today, posts)
+    text, payload = scorecard(groups, rows, today, brand, posts)
     out.mkdir(parents=True, exist_ok=True)
     (out / 'scorecard.md').write_text(text)
     (out / 'scorecard.json').write_text(json.dumps(payload, indent=1, default=str))

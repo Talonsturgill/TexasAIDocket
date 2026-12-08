@@ -270,6 +270,25 @@ class StateTests(unittest.TestCase):
         self.assertEqual(self.a.claim(weekly, 'e' * 64)['state'], 'UNKNOWN')
         self.assertEqual(self.a.claim(identity(), 'f' * 64)['state'], 'UNKNOWN')
 
+    def test_scheduled_receipt_is_durable(self):
+        # December 8th, 2026: every post sent into a hot window came back SCHEDULED, the state
+        # refused that word, and no scheduled post had a durable receipt for six days.
+        claim = self.a.claim(identity(), 'a' * 64)
+        receipt = {'state': 'SCHEDULED', 'http_status': 200, 'job_id': 'j1',
+                   'scheduled_for': '2026-12-08T13:15:00-06:00'}
+        self.a.save_result(claim, receipt)
+        self.assertEqual(self.b.lookup(identity())['result']['job_id'], 'j1')
+        with self.assertRaises(state.StateBlocked):
+            state.validate_result({'state': 'QUEUED'})
+        with self.assertRaises(state.StateBlocked):
+            state.validate_result({'state': 'SCHEDULED', 'scheduled_for': 'tomorrow morning'})
+        # The publish helper's own compact receipt for a scheduled post must pass as it is.
+        import upload_post_rest
+        compact = upload_post_rest.compact_receipt({'state': 'SCHEDULED', 'http_status': 200, 'job_id': 'j2',
+                                                    'scheduled_for': '2026-12-08T13:15:00-06:00',
+                                                    'provider_scheduled_date': '2026-12-08T19:15:00Z'})
+        self.assertEqual(state.validate_result(compact), compact)
+
     def test_velocity_edition_is_accepted(self):
         # December 6th, 2026: three velocity posts a day, `velocity-<date>-<1..3>`.
         velocity = identity(); velocity['edition_id'] = 'velocity-2026-12-07-2'

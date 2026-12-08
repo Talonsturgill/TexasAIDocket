@@ -133,5 +133,71 @@ class ViewLoopTest(unittest.TestCase):
         self.assertEqual(vl.state_map(state, 'docket'), {'r1': {'brand': 'docket', 'edition': '2030-01-01'}})
 
 
+class OpeningTest(unittest.TestCase):
+    """December 8th, 2026: Instagram's 3-second skip rate by Reel format, read from the same cache."""
+
+    def reels(self):
+        history, cached, state = [], [], {'deliveries': {}}
+        for i in range(6):
+            for kind, skip, views in (('film', 22.0, 1100), ('velocity', 70.0, 110)):
+                rid, job = '%s%d' % (kind, i), 'job-%s%d' % (kind, i)
+                row = hist(rid, 'instagram', 10 + i, 'Synthetic %s %d' % (kind, i))
+                row.update(client='curl', job_id=job)
+                history.append(row)
+                cached.append(cache(rid, 'instagram', 10 + i, views, reels_skip_rate=skip,
+                                    new_followers=0))
+                edition = '2030-01-%02d' % (10 + i) if kind == 'film' else 'velocity-2030-01-%02d-1' % (10 + i)
+                brand = 'dispatch' if kind == 'film' else 'docket'
+                # Scheduled posts carry a job_id receipt, not a request_id.
+                state['deliveries'][rid] = {'identity': {'placement': 'feed', 'edition_id': edition},
+                                            'result': {'state': 'SCHEDULED', 'job_id': job}, 'brand': brand}
+        tt = hist('film0', 'tiktok', 10, 'Synthetic film 0')
+        tt.update(client='curl', job_id='job-film0-tt')
+        history.append(tt)
+        cached.append(cache('film0', 'tiktok', 10, 900, new_followers=2, profile_views=5))
+        one = hist('hand', 'instagram', 15, 'Synthetic hand-built Reel')
+        one['client'] = 'sdk_node'
+        history.append(one)
+        cached.append(cache('hand', 'instagram', 15, 90, reels_skip_rate=80.0))
+        mapped = {}
+        for brand in ('dispatch', 'docket'):
+            mapped.update(vl.state_map({'deliveries': {k: v for k, v in state['deliveries'].items()
+                                                       if v['brand'] == brand}}, brand))
+        return history, cached, mapped
+
+    def test_formats_from_job_id_and_client(self):
+        history, cached, state = self.reels()
+        posts = vl.texas_posts(history, state)
+        self.assertEqual(posts[('film1', 'instagram')]['format'], 'film')
+        self.assertEqual(posts[('velocity1', 'instagram')]['format'], 'velocity')
+        self.assertEqual(posts[('hand', 'instagram')]['format'], 'oneoff')
+
+    def test_opening_watch_names_only_this_brands_formats_above_the_line(self):
+        history, cached, state = self.reels()
+        with tempfile.TemporaryDirectory() as tmp:
+            _, docket = vl.compute(history, cached, state, 'docket', TODAY, Path(tmp))
+            _, dispatch = vl.compute(history, cached, state, 'dispatch', TODAY, Path(tmp))
+            text = (Path(tmp) / 'scorecard.md').read_text()
+        self.assertEqual(docket['opening_watch'], ['velocity'])
+        self.assertEqual(dispatch['opening_watch'], [])
+        self.assertIn('Openings', text)
+        self.assertIn('Line check', text)
+        self.assertIn('| tiktok | film | 1 | 900 | 2 | 2.22 | 5 |', text)
+
+    def test_opening_watch_needs_enough_reels(self):
+        history, cached, state = self.reels()
+        keep = {'velocity0', 'velocity1', 'film0'}
+        with tempfile.TemporaryDirectory() as tmp:
+            _, d = vl.compute([r for r in history if r['request_id'] in keep],
+                              [c for c in cached if c['request_id'] in keep], state, 'docket', TODAY, Path(tmp))
+        self.assertEqual(d['opening_watch'], [])
+
+    def test_opening_watch_holds_labels_only(self):
+        d = vl.empty_directive('docket', TODAY)
+        self.assertEqual(d['opening_watch'], [])
+        with self.assertRaises(ValueError):
+            vl.validate(dict(d, opening_watch=['velocity 70%']))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

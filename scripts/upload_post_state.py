@@ -21,7 +21,8 @@ SCHEMA = 'upload-post-social-state/1'
 REPOSITORIES = {'Talonsturgill/TexasAIDispatch', 'Talonsturgill/TexasAIDocket'}
 IDENTITY_KEYS = {'repository', 'edition_id', 'user', 'platform', 'placement', 'segment_index'}
 RESULT_KEYS = {'state', 'request_id', 'job_id', 'http_status', 'platform_post_id',
-               'post_url', 'error_code', 'failure_stage'}
+               'post_url', 'error_code', 'failure_stage', 'scheduled_for', 'provider_scheduled_date'}
+SCHEDULE_TIME = r'\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:\d\d)?'
 
 
 class StateBlocked(RuntimeError):
@@ -61,7 +62,12 @@ def valid_remote(url, repository):
 
 def validate_result(result):
     require(isinstance(result, dict) and set(result) <= RESULT_KEYS, 'unsupported durable receipt fields')
-    require(result.get('state') in {'UNKNOWN', 'ACCEPTED', 'PUBLISHED', 'FAILED', 'BLOCKED'}, 'invalid durable receipt state')
+    # SCHEDULED is what scripts/upload_post_rest.py records for a post accepted into the provider's
+    # scheduler. Refusing it (December 2nd to 8th, 2026) left every scheduled post with no durable
+    # receipt, so the story rule could not recognise a run's own posts and the view loop could not
+    # tell which edition a post belonged to.
+    require(result.get('state') in {'UNKNOWN', 'ACCEPTED', 'SCHEDULED', 'PUBLISHED', 'FAILED', 'BLOCKED'},
+            'invalid durable receipt state')
     for key, value in result.items():
         require(type(value) in {str, int}, 'durable receipt values must be strings or integers')
         require(len(str(value)) <= 2000, 'durable receipt value too long')
@@ -70,6 +76,8 @@ def validate_result(result):
                 'account email is not durable metadata')
         require(not re.search(r'(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_\-]{20,}|AIza[A-Za-z0-9_\-]{20,}|Bearer\s+|Apikey\s+|BEGIN [A-Z ]*PRIVATE KEY)', text, re.I),
                 'credential-like text is not durable metadata')
+        if key in ('scheduled_for', 'provider_scheduled_date'):
+            require(isinstance(value, str) and re.fullmatch(SCHEDULE_TIME, value), 'durable schedule time must be ISO 8601')
         if key == 'post_url':
             parsed = urlsplit(value)
             require(parsed.scheme == 'https' and parsed.hostname and not parsed.username
