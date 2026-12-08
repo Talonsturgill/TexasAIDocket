@@ -570,6 +570,12 @@ best Central-time window, so write for the reader who sees it then.
   `{edition_id: copy}` and run again with `--copy`, or report it. The helper sends an overnight alert
   at 5:30 AM Central. The helper also ends every Texas YouTube description with the channel's join
   line; never write a Telegram join line anywhere yourself.
+  A record-item alert (`alert-tx-...`) is a story, not a status (owner, December 8th, 2026, after the
+  alerts retold Galveston and Ector County on Telegram the day after they ran there): the seven day
+  rule checks it on Telegram like any post, and the helper refuses it when Telegram already told that
+  story this week. Only the weekly roundup and moved-bill alerts stay exempt. An alert puts a story on
+  Telegram alone, so the story is still owed to every other Texas platform: the velocity lane counts
+  it as a candidate there, and the coverage check below queues what is missing.
 - **Discord** (dropped by the owner December 2nd, 2026, so it stays unconnected and SKIPPED), at most 2,000 (aim for 300 to 900). A community update: the hook line, a few short
   lines of the facts and what happens next, and a short brand sign-off. Optional
   `discord_alt_text` (at most 1,024, one per attachment, separated by `|`).
@@ -787,14 +793,25 @@ strong outlets. Dedupe before you pick: `python3 scripts/velocity/velocity.py re
 each story the brand told in the last seven days, published or queued, with the platform it ran on and
 the names, places and beats the seven day story rule matches on, per platform (owner, December 8th,
 2026) (owner, December 7th, 2026: no story and
-no topic twice in a week, "unless something is massive"). Today's deck `copy.json`, today's film title
-and the record's own coverage are off limits too, and so are the stories `config/oneoff_reserved.json`
-holds for one-off posts until its `expires` date (`recent` prints them as `reserved_for_oneoffs`, and
+no topic twice in a week, "unless something is massive"). Today's deck `copy.json` and today's film
+title are off limits too; a story the record or a Telegram alert told on fewer than every Texas
+platform is a candidate on the platforms it has not reached (owner, December 8th, 2026: "No post
+should ever skip platforms"), and `recent` shows which those are. The stories `config/oneoff_reserved.json`
+holds for one-off posts stay off limits until its `expires` date (`recent` prints them as `reserved_for_oneoffs`, and
 `check-copy` refuses a post on one). Drop anything those already told, even from another angle, and
 any story on a beat told this week.
 Pick the three that a Texan who follows this would forward, varied in place and kind, and that can
-be shown in pictures (a person, a place, a thing that happened). When fewer than three qualify,
-post fewer and say so; never pad with a weak or stale story. The scout's research is shared; the
+be shown in pictures (a person, a place, a thing that happened). The lane ships three every night
+(owner, December 8th, 2026: "If it has a goal and it's supposed to output 3 stories per day, and it
+did not, you need to figure out what the gap is, and why."). When the first pass finds fewer than
+three, widen it before anything else: the last seven days instead of 72 hours, the record's items
+and alerts that have not reached every platform, and stories that ran on one platform and not the
+rest. Never pad with a weak or stale story and never break the seven day rule; when the widened pass
+still finds fewer than three, post the ones that qualify and fail loudly: the run's report and the
+Gmail draft open with `velocity short: N of 3` and, for each missing post, the stories considered
+and the exact reason each was refused, so the Texas daily check can fix the cause the next day.
+Every velocity post is a coded, voiced video from the painted library by default (owner, December
+8th, 2026: "I want, like, video first"); a still is the exception, and the report says why. The scout's research is shared; the
 depth that follows is per post.
 
 **Hero-post depth on every velocity post — OWNER UPDATE, DECEMBER 7TH, 2026.** The owner, on the
@@ -960,7 +977,26 @@ At wake the next night, the velocity posts of the night before are reconciled wi
 "Earlier scheduled posts" exactly as the edition's are, and any FAILED one is reported with its
 provider error. A failed or refused destination is never reposted under a new identity; the cause
 is named in the report so the Texas daily check can fix it in the lane's code or copy for the next
-night, and the story is never posted twice.
+night, and the story is never posted twice. A destination that failed on a cap that has since
+reset (`x_daily_budget_reached`, YouTube's daily upload limit) is not a new post: retry that same
+job once the cap resets, through the helper's paced slot, so the story still reaches that platform.
+
+**7. Every story on every platform — OWNER UPDATE, DECEMBER 8TH, 2026.** The owner: "When did I ever
+tell you to put stories on only 1 platform and not across all platforms?", "No post should ever skip
+platforms" and "if it finds that, it should fix it and make sure the post is going to all
+platforms... they don't all have to get posted at the same time, but they at least all have to be
+queued." After every upload of the night (edition, alerts, velocity, roundup), run
+`python3 scripts/platform_coverage.py --hours 24`. It groups every Texas post told or queued in the
+last 24 hours into stories and lists, per story, the Texas platforms it has not reached (`missing`)
+and those where its beat already ran this week (`blocked`, the seven day rule's own verdict). For
+each `missing` platform, open the story's posts, confirm it is the same story and not told there,
+and queue that platform's own copy through the helper exactly as step 5 does (the post's media,
+copy written for that platform at hero depth, `check-copy`, the helper's paced slot, never your own
+`scheduled_date`). A failed destination goes back through retry as above, not as a new post. Then
+run the check again. It exits 1 while any story still misses a platform; when the second run still
+does, the run fails loudly: the report and the Gmail draft open with `platforms short:` and each
+story with its missing platforms and the reason, so the Texas daily check fixes it the next day.
+A `blocked` platform is listed in the report, never posted.
 
 ### One-off voice queue — OWNER UPDATE, DECEMBER 6TH, 2026
 

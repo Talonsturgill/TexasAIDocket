@@ -39,7 +39,9 @@ deliveries. What does: a copy of the same edition that would land on a LATER Cen
 edition's first post ON THE SAME PLATFORM (an X series extra a day after the edition's main X post).
 A copy on a platform the edition has not reached yet is that platform's first telling, any day.
 The weekly roundup ("what moved this week") and moved-bill alerts are recap and status formats by
-definition. They are checked and their matches printed, never blocked.
+definition. They are checked and their matches printed, never blocked. A record-item alert
+(`alert-tx-...`) is news, not a status: it is checked like any post (owner, December 8th, 2026, after
+the Telegram alerts retold the Galveston and Ector County stories a day after they ran there).
 """
 import argparse
 import json
@@ -325,7 +327,8 @@ def scheduled_items(response):
     for row in rows if isinstance(rows, list) else []:
         if not isinstance(row, dict):
             continue
-        if row.get('profile_username') not in (None, PROFILE) and row.get('user') not in (None, PROFILE):
+        owner = row.get('profile_username') or row.get('user')
+        if owner not in (None, PROFILE):       # an Alaska row names its profile in profile_username alone
             continue
         moment = parse_time(row.get('scheduled_date') or row.get('scheduledDate') or row.get('scheduled_for'))
         text = '\n'.join(str(row.get(k) or '') for k in ('title', 'post_title', 'description', 'caption', 'post_caption'))
@@ -398,6 +401,8 @@ def history_file_items(paths, now=None):
     items = []
     for path in paths:
         data = json.loads(Path(path).read_text(encoding='utf-8'))
+        if isinstance(data, dict) and isinstance(data.get('result'), (dict, list)):
+            data = data['result']           # the MCP wraps both tools' pages in {"result": ...}
         rows = data.get('history') if isinstance(data, dict) and 'history' in data else data
         if isinstance(rows, list) and rows and isinstance(rows[0], dict) and 'upload_timestamp' in rows[0]:
             items.extend(i for i in map(history_item, rows) if i and i['at'] >= since)
@@ -474,9 +479,15 @@ def check(text, items, now=None, exclude_ids=(), exclude_deck_date=None, platfor
             'window': [central_day(since).isoformat(), central_day(now).isoformat()], 'compared': len(pool)}
 
 
+ITEM_ALERT = re.compile(r'alert-tx-\d{4}-\d+')
+
+
 def exempt(edition_id):
-    """Recap and status formats: checked and printed, never blocked."""
+    """Recap and status formats: checked and printed, never blocked. A weekly roundup and a moved-bill
+    alert are; a record-item alert (`alert-tx-2026-0418`) is a story and is not (December 8th, 2026)."""
     edition_id = edition_id or ''
+    if ITEM_ALERT.fullmatch(edition_id):
+        return False
     return edition_id.startswith('weekly-') or edition_id.startswith('alert-')
 
 
@@ -731,6 +742,13 @@ def self_test():
     good = not blocked[0] and weekly[0] and major[0] and not terse[0]
     failed += not good
     print('ok ' if good else 'FAIL', 'blocks, recap exempt, major passes with a reason, terse reason refused')
+    # A record-item alert is a story (December 8th, 2026): it repeats like any post. A moved-bill alert
+    # stays a status format.
+    item_alert = decide(check('ERCOT large loads queue passes 400 projects.', week, now), 'alert-tx-2026-0418')
+    bill_alert = decide(check('Texas HB 1201 moved in committee.', week, now), 'alert-hb-1201-2026-12-07-referred')
+    good = not item_alert[0] and bill_alert[0]
+    failed += not good
+    print('ok ' if good else 'FAIL', 'a record-item alert is blocked on a repeat, a bill-move alert is not')
     # Per platform (owner, December 8th, 2026): the Foxconn story ran on X on Dec 6th, so it is a
     # repeat on X and clear on LinkedIn and every other platform.
     fox = 'Foxconn Houston builds the first NVIDIA DSX POD units, arriving with Vera Rubin inside.'
