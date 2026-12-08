@@ -1,0 +1,87 @@
+{
+ "judge": "reader",
+ "round": 1,
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.0,
+   "why": "LOOK V2 win tone with real colour and lit studio and interior frames. Slide 1 strongest. Slide 2 reads as a stand holding a sign, slide 7 primitive hand and two parallel rulers, slide 4 cameras tiny at 432 px and a flat yellow window, slide 9 reels look near equal at feed size."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.5,
+   "why": "Spine holds across nine, lime only on RoboTTT's memory, Gear Bot motif changes state as planned. Slide 8 sits outside the deck with no bench, robot or tape and a heavy teal wash."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.5,
+   "why": "Every numeral traces to a claim and results are attributed. Two phrasings run looser than sources: 'toy assemblies' for Gear Bot rests on c20 and a rejected note, and 'beyond current robot policies' where c11 says state-of-the-art policies."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 5.5,
+   "why": "No Texas decision, body, deadline or action; the Austin hook arrives on slide 8; the stake stays a capability number."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Cover earns the swipe, the turn on slide 3 lands, slide 4 could be cut, the Texas hook is buried at 8, the close is honest but flat."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 6.0,
+   "why": "Clean and honest, but three deks read like audit notes (5, 7, 8) and 'colour' is a British spelling. Little Texas specificity."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 6.5,
+   "why": "Fresh subject and carrier, but another research result after nos. 90, 91 and 95, lime again, UT Austin angle repeats no. 90."
+  }
+ ],
+ "weighted_score": 6.77,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Move the Austin and UT beat earlier, close on what a Texas reader can watch for, and replace the three drawn-to-illustrate deks with sentences that tell the reader something.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 7,
+   "problem": "Primitive hand with sausage fingers, ambiguous links, lime tape parallel to the steel rule so the frame reads as two rulers, headline outside the safe zone.",
+   "fix": "Press an articulated hand flat on the wrist link's flank and route the lime tape up into the gripper so only one rule lies parallel to the frame."
+  },
+  {
+   "slide": 2,
+   "problem": "The pinch reads as a beige stand holding a sign; dark navy blob at the bottom edge.",
+   "fix": "Drop the camera to jaw height and push in so two ribbed pads clamp the grey cell edge on, and replace the dark bottom mass with the lit butter floor carrying the jaw's contact shadow."
+  },
+  {
+   "slide": 4,
+   "problem": "Four cameras a few pixels each at 432 px, flat yellow window rectangle dead, heavy wash plate behind the type.",
+   "fix": "Move the camera to the right wrist so its depth camera fills a quarter of the frame with the top and bottom cameras visible behind it."
+  },
+  {
+   "slide": 9,
+   "problem": "The three reels look near the same size at feed size.",
+   "fix": "Lay the reels flat in plan so the wound radius step reads as three stepped discs."
+  },
+  {
+   "slide": 8,
+   "problem": "Only two piles read and the type sits on a large dark teal wash.",
+   "fix": "Lower the camera to pile height and line the four piles stepping down toward the lens."
+  }
+ ],
+ "top_defects": [
+  "No Texas decision, deadline or action; the Austin hook arrives on slide 8",
+  "Slide 7 primitive hand and two parallel rulers",
+  "Slide 2 gripper reads as a sign on a stand",
+  "Meta drawn-to-illustrate deks on 5, 7 and 8 and the British 'colour'",
+  "'toy assemblies' supported for Gear Bot only by a rejected note"
+ ],
+ "lens": "reader"
+}

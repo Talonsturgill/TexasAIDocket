@@ -3406,6 +3406,44 @@
     "object detection",
     "investigators"
    ]
+  },
+  {
+   "date": "2026-12-08",
+   "carousel_no": 98,
+   "docket_item": "tx-2026-0417",
+   "related_items": [
+    "tx-2026-0256",
+    "tx-2026-0418"
+   ],
+   "instrument": "The RoboTTT preprint on arXiv (abstract and full HTML, Table 2), NVIDIA GEAR's RoboTTT project page and UTCS News on CoRL 2026 in Austin, read in full on December 8th, 2026.",
+   "topic": "RoboTTT, a robot policy from NVIDIA, Stanford and UT Austin co-advised by UT's Yuke Zhu, carries 8K timesteps of visuomotor context, about 5 minutes at 30 Hz, and was a Best Paper finalist at CoRL 2026, the conference's first Austin edition. The authors report lab results on assembly tasks and state its limits.",
+   "angle": "Lime marks RoboTTT's own remembered history, and the deck walks from the bench cell feeding off a lime reel to a single moment against 8K, the measured switchback of 8K against 1K, the cameras and the workstation, the Gear Bot stages, the circuit boards, the shove, the paper piles of Austin, and the parked bench with its reels in a shared flange.",
+   "angle_note": "Every result is the authors' own, finalist never winner, and nothing in the record shows it at work in Texas. The context length is the paper's description against state-of-the-art policies, attributed.",
+   "entities": [
+    "NVIDIA",
+    "Stanford",
+    "UT Austin",
+    "Yuke Zhu",
+    "Conference on Robot Learning"
+   ],
+   "places": [
+    "Austin",
+    "Travis County",
+    "Texas"
+   ],
+   "what_was_refused": "A Best Paper win (it was a finalist). Any Texas deployment. Toy for Gear Bot, which the paper calls an assembly. The one shot result as copying a person, beyond the quoted one shot imitation. Exact attendance beyond nearly 5,000.",
+   "keywords": [
+    "RoboTTT",
+    "robot memory",
+    "context length",
+    "robot learning",
+    "CoRL 2026",
+    "test time training",
+    "GR00T",
+    "UT Austin",
+    "imitation",
+    "assembly"
+   ]
   }
  ]
 }

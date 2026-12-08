@@ -1,0 +1,17 @@
+{"lens":"integrity","round":3,"criteria":[
+{"name":"artwork_craft","weight":0.22,"score":7.3,"why":"Bespoke lit frames; 5, 6 and 3 read. Frame 2 a flat plate, subject unclear at 432 px; frame 9 reels read as one size; frame 7 dark notch at the RoboTTT bar's end and no 0 or 100 anchor; frame 8 tower cropped and empty upper right."},
+{"name":"deck_coherence","weight":0.12,"score":8.0,"why":"One spine; lime means RoboTTT's history; story runs in order."},
+{"name":"claim_integrity","weight":0.20,"score":8.0,"why":"Every numeral parsed from a quote; drawn counts asserted in code. Looser: 'Pushed mid task' and the hand rest on c24's paraphrase where the quote says 'under external perturbations'; the title credits the robot as finalist; finalists against submissions; 8K drawn as 8000, stated in compute.py."},
+{"name":"story_and_stakes","weight":0.16,"score":6.5,"why":"Clear what, who and where; thin Texas stake; frame 6 never says what one shot imitation means."},
+{"name":"sequence_and_momentum","weight":0.10,"score":7.0,"why":"Cover earns the swipe; 2 and 3 pay off; the close leads with hours rather than limits; 4 movable."},
+{"name":"voice","weight":0.10,"score":7.5,"why":"Clean and attributed; caption's tape line is self referential."},
+{"name":"variety","weight":0.10,"score":8.0,"why":"Fresh technique and palette; no topic repeat; bar pair and NVIDIA familiar."}],
+"weighted_score":7.456,"hard_fails":[],"ship":true,
+"one_sentence_fix":"State only what c24 quotes on frame 7 and say on frame 6 what one shot imitation means.",
+"artwork_weakest_frames":[
+{"slide":9,"problem":"Reels recede so perspective cancels the size steps.","fix":"Square the row to the camera so the diameters step at 432 px."},
+{"slide":2,"problem":"Flat grey plate held by an ambiguous gripper reads as a muddy sign.","fix":"One grey cell cut from the tape held under a hard key."},
+{"slide":7,"problem":"Black notch at the RoboTTT bar's end; no 0 or 100 anchor; rubbery hand dominates.","fix":"Remove the notch, mark the ruler ends, crop the hand to the edge."},
+{"slide":8,"problem":"Tower cut at the top left; empty upper right; 21 stack near the 687.","fix":"Pull back and shift right; give the 21 its own patch with a shadow."},
+{"slide":3,"problem":"Reads as a flat diagram with a dead teal field.","fix":"Lower the camera and rake the key across the lanes."}],
+"top_defects":["Frame 7 'Pushed' and the hand rest on paraphrase","Title credits the robot as finalist","Frame 6 never explains one shot imitation","Frame 9 reels cancelled by perspective","Frame 7 black notch","Thin Texas stake"]}

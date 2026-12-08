@@ -1,0 +1,181 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-08, frame 5 of 9, THE JOB. A long butcher block maple workbench rises across a sky blue studio sweep on
+     a diagonal, seen through a parallel (orthographic) high three quarter camera so every step is the same size. On it stand
+     FIG.stages Gear Bot states on as many teal felt pads at one even pitch, stage k built to k: a bare plate at the lower left,
+     the finished toy at the upper right. The lime memory tape (RoboTTT's own remembered history, the only lime in the frame)
+     runs the whole row along the bench's front. Every count is read from window.FIG and checked against what was built.
+     No legible text, no logo, no numeral, no face, no maker's design. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:160px; width:600px; text-align:left">Ten stages, five minutes, and no baseline ever finished</h1>
+<p class="dek" id="dek" data-follow="26" style="left:82px; width:500px; font-size:25px; line-height:1.4; text-align:left">RoboTTT fully completed the Gear Bot assembly, the paper's longest horizon task. The stages are drawn evenly and say nothing about how long each one took.</p>
+<script>window.FIG = {"stages": 10, "task_minutes": 5};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-08-longmemory-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* where the first and the last state stand on the page, in design px; the row rises between them */
+const S_FIRST = [176, 1150], S_LAST = [962, 470];
+const ELEV = 35;                 /* the camera's elevation, degrees; its azimuth is solved so the row lands on that line */
+const KEY = { az: 58, el: 40 };
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The job", counter: "05 / 09", src: "c14 c19", fit: { min: 60, max: 76, maxLines: 4 } });
+  const FIG = window.FIG, NS = FIG.stages;
+  if (!(Number.isInteger(NS) && NS >= 2)) throw new Error('FIG.stages must be an integer of at least 2');
+  if (!(FIG.task_minutes > 0)) throw new Error('FIG.task_minutes missing');
+
+  const R = CH.stage(TXT, gl, W, { fov: 30, near: 0.05, far: 80, fog: 0 });
+  const M = (k, p) => K.mat(k, p, true);
+  const rng = CH.rng(5205);
+
+  /* ---- the studio: a sky blue sweep, deeper toward the wall, so the warm maple and the toy colours stand off it ---- */
+  const sweep = TXT.studio(R, Object.assign(CH.studioOpts({ w: 7, d: 7 }), { h: 5, radius: 1.2 }));
+  { const P = sweep.geometry.attributes.position, C = sweep.geometry.attributes.color, c = new THREE.Color();
+    const near = new THREE.Color(0x3aa6ea), mid = new THREE.Color(0x2a86d2), far = new THREE.Color(0x1a62b4), wall = new THREE.Color(0x155fae), top = new THREE.Color(0x0f4f96);
+    const sm = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+    for (let k = 0; k < P.count; k++) { const x = P.getX(k), y = P.getY(k), z = P.getZ(k);
+      c.copy(near).lerp(mid, sm((1.2 - z) / 1.6)).lerp(far, sm((-0.6 - z) / 2.2));
+      c.lerp(new THREE.Color(0x55b8f0), 0.35 * (1 - sm(Math.hypot(x / 2.4, (z - 0.6) / 2.0))));
+      if (y > 0.002) { c.lerp(wall, sm(y / 0.8)); c.lerp(top, sm((y - 1) / 2.5)); }
+      C.setXYZ(k, c.r, c.g, c.b); }
+    C.needsUpdate = true; sweep.material.roughness = 0.82; }
+
+  /* ---- THE BENCH: a butcher block maple top, laminated strips along its length, on maple legs with an apron and a low shelf ---- */
+  const H = 0.78, TOP_T = 0.075, DEPTH = 0.56, PITCH = 0.3, BOT_S = 1.62;
+  const ROW = NS * PITCH, BL = ROW + 2.6;
+  const mapleTex = CH.canvasTex(THREE, 2048, 512, (g, w, h) => {
+    const strips = 17; let y = 0;
+    for (let s = 0; s < strips; s++) { const sh = h / strips;
+      const base = [[240, 206, 150], [222, 180, 120], [246, 220, 170], [210, 164, 104], [232, 196, 138]][Math.floor(rng() * 5)];
+      g.fillStyle = 'rgb(' + base.join(',') + ')'; g.fillRect(0, y, w, sh + 1);
+      for (let k = 0; k < 26; k++) { const yy = y + rng() * sh, a = 0.05 + rng() * 0.1; g.strokeStyle = 'rgba(140,86,40,' + (a * 1.6) + ')'; g.lineWidth = 0.6 + rng() * 1.4;
+        g.beginPath(); g.moveTo(0, yy); for (let x = 0; x <= w; x += 64) g.lineTo(x, yy + Math.sin(x * 0.004 + k) * 2.4 * rng()); g.stroke(); }
+      for (let k = 0; k < 4; k++) { if (rng() < 0.5) continue; const x = rng() * w, yy = y + rng() * sh; g.fillStyle = 'rgba(160,110,60,0.18)'; g.beginPath(); g.ellipse(x, yy, 10 + rng() * 20, 2 + rng() * 2, 0, 0, Math.PI * 2); g.fill(); }
+      g.fillStyle = 'rgba(120,80,40,0.35)'; g.fillRect(0, y, w, 1.4);
+      y += sh; }
+    /* honest wear: faint tool scuffs and a few darker rings where things sat */
+    for (let k = 0; k < 400; k++) { g.strokeStyle = 'rgba(110,70,35,' + (rng() * 0.08) + ')'; g.lineWidth = 0.8; const x = rng() * w, yy = rng() * h, l = 8 + rng() * 40, a = rng() * 0.4 - 0.2;
+      g.beginPath(); g.moveTo(x, yy); g.lineTo(x + Math.cos(a) * l, yy + Math.sin(a) * l); g.stroke(); }
+  }, [BL / 1.6, 1]);
+  const maple = M('hard-maple-butcher-block', { color: 0xf2c590, map: mapleTex, roughness: 0.46, clearcoat: 0.35, clearcoatRoughness: 0.35, metalness: 0 });
+  maple.userData.txSurface = 'wood';
+  const legTex = mapleTex.clone(); legTex.needsUpdate = true; legTex.repeat.set(1, 1); legTex.rotation = Math.PI / 2;
+  const mapleLeg = M('hard-maple-leg', { color: 0xc98a4c, map: legTex, roughness: 0.5, clearcoat: 0.25, metalness: 0 });
+  mapleLeg.userData.txSurface = 'wood';
+  const bench = new THREE.Group();
+  const top = TXT.roundedBox(BL, TOP_T, DEPTH, 0.014, maple, { segments: 4 }); top.position.y = H - TOP_T / 2; bench.add(top);
+  const legX = []; for (let x = -BL / 2 + 0.35; x <= BL / 2 - 0.3; x += 1.25) legX.push(x);
+  legX.forEach((x) => [-1, 1].forEach((s) => { const leg = TXT.roundedBox(0.085, H - TOP_T, 0.085, 0.012, mapleLeg, { segments: 3 }); leg.position.set(x, (H - TOP_T) / 2, s * (DEPTH / 2 - 0.08)); bench.add(leg); }));
+  [-1, 1].forEach((s) => { const ap = TXT.roundedBox(BL - 0.5, 0.11, 0.03, 0.008, mapleLeg, { segments: 3 }); ap.position.set(0, H - TOP_T - 0.055, s * (DEPTH / 2 - 0.06)); bench.add(ap); });
+  const shelf = TXT.roundedBox(BL - 0.5, 0.03, DEPTH - 0.14, 0.008, mapleLeg, { segments: 3 }); shelf.position.set(0, 0.16, 0); bench.add(shelf);
+  TXT.add(R, bench);
+
+  /* ---- THE STATES: FIG.stages Gear Bots, stage k built to k, each on its own felt pad, at one even pitch ---- */
+  const felt = M('wool-felt-pad', { color: 0x137a74, roughness: 0.95, metalness: 0, sheen: 0.6, sheenColor: 0x7fe0d0 });
+  felt.userData.txSurface = 'fabric';
+  const rowZ = -0.05, PAD = [0.235, 0.006, 0.215];
+  const camAz0 = -52;
+  const gearRed = M('rb-toy-gear-red', { color: 0xe8553f, metalness: 0, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.2 });
+  const tyreGreen = M('rubber-tyre-green', { color: 0x2fae5a, metalness: 0, roughness: 0.7 });
+  const seamM = M('moulded-seam-ochre', { color: 0xb8801c, metalness: 0.05, roughness: 0.45 });
+  /* gear enlargement: the big gear's radius goes from 0.02 to 0.02 x GEAR_S, and the small one is slid out so the two mesh */
+  const GEAR_S = 1.6, GEAR_DX = (0.02 + 0.013) * GEAR_S + 0.002 - 0.03;
+  const bots = [];
+  for (let k = 1; k <= NS; k++) {
+    const x = -ROW / 2 + (k - 0.5) * PITCH;
+    const pad = TXT.roundedBox(PAD[0], PAD[1], PAD[2], 0.003, felt, { segments: 3 }); pad.position.set(x, H + PAD[1] / 2, rowZ); pad.userData.pad = k; TXT.add(R, pad);
+    const b = K.make('gear_bot', { stage: k, stages: NS });
+    const shown = b.userData.parts.filter((p) => p.visible).length;
+    if (shown !== k) throw new Error('gear_bot state ' + k + ' shows ' + shown + ' parts');
+    if (b.userData.parts.length !== NS) throw new Error('gear_bot has ' + b.userData.parts.length + ' stages, FIG.stages says ' + NS);
+    /* stage 6's small gear in the kit's red, so the two gear stages read apart at feed size */
+    b.userData.parts[5].traverse((m) => { if (m.isMesh) m.material = gearRed; });
+    /* stage 3's pair of wheels on green tyres, so stage 2 (two black tyres) and stage 3 (a green pair added) read apart */
+    b.userData.parts[2].traverse((m) => { if (m.isMesh && m.material && m.material.name !== undefined && m.geometry.parameters && m.geometry.parameters.radiusTop === 0.022) m.material = tyreGreen; });
+    /* the gear train enlarged and stood just proud of the plate's front edge, so stages 5 to 10 read as mechanism */
+    [[4, [-0.035, 0.052, 0.03], 0], [5, [-0.005, 0.052, 0.03], GEAR_DX]].forEach(([i, c, dx]) => { const g = b.userData.parts[i];
+      g.scale.setScalar(GEAR_S); g.position.set(c[0] * (1 - GEAR_S) + dx, c[1] * (1 - GEAR_S) + 0.007, c[2] * (1 - GEAR_S) + 0.022); });
+    /* no face on a machine: the two dark lamps on the finished head are taken off and a dark seam rings the head instead */
+    { const p10 = b.userData.parts[9], drop = [];
+      p10.traverse((m) => { if (m.isMesh && m.geometry.parameters && m.geometry.parameters.radiusTop === 0.007) drop.push(m); });
+      if (drop.length !== 2) throw new Error('expected the two head lamps, found ' + drop.length);
+      drop.forEach((m) => m.parent.remove(m));
+      const seam = TXT.roundedBox(0.0726, 0.003, 0.0626, 0.0014, seamM, { segments: 2 }); seam.position.y = 0.012 + 0.131; p10.add(seam); }
+    b.scale.setScalar(BOT_S); b.position.set(x, H + PAD[1], rowZ); b.rotation.y = camAz0 * Math.PI / 180 * 0.55;
+    b.userData.state = k; TXT.add(R, b); TXT.contact(R, b);
+    bots.push(b);
+  }
+  { let n = 0, pads = 0; R.scene.traverse((m) => { if (m.userData && m.userData.state != null) n++; if (m.userData && m.userData.pad != null) pads++; });
+    if (n !== NS || pads !== NS) throw new Error('the frame draws ' + n + ' states and ' + pads + ' pads, FIG.stages says ' + NS);
+    document.body.dataset.states = n; }
+  /* even spacing, checked: every gap between neighbours is the same pitch */
+  for (let k = 1; k < NS; k++) { const d = bots[k].position.x - bots[k - 1].position.x; if (Math.abs(d - PITCH) > 1e-9) throw new Error('uneven pitch at ' + k); }
+
+  /* ---- THE TAPE: RoboTTT's own remembered history, one lime run the length of the whole row, in front of the pads ---- */
+  const CELL = 0.0095, frames = Math.round(ROW / CELL);
+  /* the accent stock as the chassis makes it, its hue unchanged: diffuse dimmed and the emissive carrying it, past the tone curve, so the lime stays saturated under the warm key */
+  const lime = CH.accentMat(K); lime.clearcoat = 0; lime.roughness = 0.8; lime.envMapIntensity = 0.1; if ('specularIntensity' in lime) lime.specularIntensity = 0.1;
+  lime.userData.txSurface = false; lime.color.setHex(CH.ACCENT).multiplyScalar(0.35); lime.emissive.setHex(CH.ACCENT); lime.emissiveIntensity = 0.72; lime.toneMapped = false;
+  const tape = K.make('memory_tape', { frames, pitch: ROW / frames, width: 0.085, thick: 0.002, layout: 'run', mat: lime });
+  if (Math.abs(tape.userData.runLength - ROW) > 1e-9) throw new Error('the tape does not span the row');
+  /* no sprocket row: a row of marks along the edge reads as time ticks, so the hole rows are taken off */
+  { const holes = tape.children.filter((m) => m.isInstancedMesh && m.material !== lime); if (holes.length !== 1) throw new Error('tape hole rows: ' + holes.length); holes.forEach((m) => tape.remove(m)); }
+  /* the baseline's memory: a short grey stub in the lane in front, from the near end, stopping short of the job. Its length is drawn to illustrate a short memory and encodes no figure. */
+  const Z0 = rowZ + PAD[2] / 2 + 0.07, STUB = 0.6 * PITCH, stubFrames = Math.round(STUB / (ROW / frames));
+  const stub = K.make('memory_tape', { frames: stubFrames, pitch: ROW / frames, width: 0.07, thick: 0.002, layout: 'run' });
+  { const holes = stub.children.filter((m) => m.isInstancedMesh && m.count === stubFrames * 2); holes.forEach((m) => stub.remove(m)); }
+  if (!(stub.userData.runLength < ROW / 2)) throw new Error('the baseline stub must stop short');
+  /* the tapes ride a navy rubber runner, so the lime reads against the honey maple */
+  const runnerM = M('rubber-runner-navy', { color: 0x1f2f5c, roughness: 0.8, metalness: 0 }); runnerM.userData.txSurface = 'rubber';
+  const runner = TXT.roundedBox(ROW + 0.05, 0.003, 0.12, 0.0012, runnerM, { segments: 2 }); runner.position.set(0, H + 0.0015, Z0); TXT.add(R, runner);
+  tape.position.set(0, H + 0.0031, Z0); TXT.add(R, tape);
+  { const sr = TXT.roundedBox(stub.userData.runLength + 0.03, 0.003, 0.1, 0.0012, runnerM, { segments: 2 }); sr.position.set(-ROW / 2 + stub.userData.runLength / 2, H + 0.0015, Z0 + 0.105); TXT.add(R, sr); }
+  stub.position.set(-ROW / 2 + stub.userData.runLength / 2, H + 0.0031, Z0 + 0.105); TXT.add(R, stub);
+
+  /* ---- THE CAMERA: parallel, high three quarter from the front left, solved so the first and last states land on S_FIRST and S_LAST ---- */
+  const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 60); R.camera = cam;
+  const tgt = new THREE.Vector3(0, H, 0), mid = (k) => new THREE.Vector3(bots[k].position.x, H + 0.085 * BOT_S, rowZ);
+  const place = (az) => { const a = az * Math.PI / 180, e = ELEV * Math.PI / 180;
+    cam.position.set(tgt.x + 20 * Math.sin(a) * Math.cos(e), tgt.y + 20 * Math.sin(e), tgt.z + 20 * Math.cos(a) * Math.cos(e)); cam.up.set(0, 1, 0); cam.lookAt(tgt); cam.updateMatrixWorld(true); };
+  const view = (p) => p.clone().applyMatrix4(cam.matrixWorldInverse);
+  const want = (S_FIRST[1] - S_LAST[1]) / (S_LAST[0] - S_FIRST[0]);
+  let lo = -85, hi = -5, az = camAz0;
+  for (let it = 0; it < 60; it++) { az = (lo + hi) / 2; place(az); const a = view(mid(0)), b = view(mid(NS - 1)), s = (b.y - a.y) / (b.x - a.x);
+    if (s < want) hi = az; else lo = az; }
+  place(az);
+  { const a = view(mid(0)), b = view(mid(NS - 1)), k = (S_LAST[0] - S_FIRST[0]) / (b.x - a.x);
+    cam.left = a.x - S_FIRST[0] / k; cam.right = cam.left + CH.W / k; cam.top = a.y + S_FIRST[1] / k; cam.bottom = cam.top - CH.H / k; cam.updateProjectionMatrix();
+    document.body.dataset.camAz = az.toFixed(2); document.body.dataset.pxPerM = k.toFixed(1); }
+  bots.forEach((b) => { b.rotation.y = az * Math.PI / 180 * 0.85; });
+
+  TXT.deckRig(R, CH.rigSpec(W, 3.4, 4096), Object.assign(CH.rigOpts([0, H, 0], { distance: 14, shadowFar: 40, normalBias: 0.004 }), { light: KEY }));
+  CH.unacne(R, 0.004);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.shadow.radius = 8; });
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.42, fade: 200 });
+  CH.seat(cx, { sel: '.dek', a: 0.4, fade: 140 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.36, height: 190 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

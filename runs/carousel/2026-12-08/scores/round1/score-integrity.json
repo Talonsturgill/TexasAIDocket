@@ -1,0 +1,83 @@
+{
+ "judge": "integrity",
+ "round": 1,
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.0,
+   "why": "Saturated lit bespoke frames. 1, 3, 5, 6 and 9 read. Frame 2 a primitive block in a yellow void with a hard wash edge; frame 7 primitive hand and pills over bar ends; frame 8 piles not the four planned; frame 4 dead yellow upper left and no workstation."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.5,
+   "why": "Spine holds; lime only for RoboTTT's history; Gear Bot changes state. Frame 8 sits outside the bench world."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.5,
+   "why": "Every numeral traces to a claim and compute.py. Looser than sources: slide 6 'assemble circuit' and 'single human video' rest on claim text not quotes; 'toy' attached to Gear Bot; 'current robot policies' broadens c11's 'state-of-the-art policies'. None a hard fail."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 6.0,
+   "why": "What, who and where named; no Texas decision, deadline or action."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Cover earns the swipe; frame 4 cuttable; frame 8 interrupts before the close."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Clean and attributed; slide 7 and 8 method notes."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "No topic repeat; research-and-science heavy; close repeats no. 91's shape."
+  }
+ ],
+ "weighted_score": 7.0,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Make c22, c23 and c29 quotes carry the prompt and the single human video or cut those phrases, and give the deck a Texas stake.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "problem": "Primitive block in a yellow void with no contact; hard rectangular wash edge upper right.",
+   "fix": "Seat a real parallel jaw over the slate mat with a contact shadow and feather the wash."
+  },
+  {
+   "slide": 7,
+   "problem": "Primitive hand clasping the link; arm base cropped; pills over bar ends.",
+   "fix": "Open palm flat on the link, pull back 15 percent, move the pills to the bars' left starts."
+  },
+  {
+   "slide": 8,
+   "problem": "Two reams and a fan where four counted piles were planned; torn tops read as a default.",
+   "fix": "Build the four stepped piles with the six nearest the lens and clean cut edges."
+  },
+  {
+   "slide": 4,
+   "problem": "Flat butter upper left third; the workstation is not drawn.",
+   "fix": "Swing the camera so window light falls on the cell and put a lit tower workstation cabled to the arm base in frame."
+  }
+ ],
+ "top_defects": [
+  "Slide 6 prompt and single video phrases rest on claim text",
+  "'toy' attached to Gear Bot",
+  "'current robot policies' broadens c11",
+  "No Texas stake",
+  "Slide 8 piles not as planned",
+  "Slide 2 hard wash edge"
+ ],
+ "lens": "integrity"
+}

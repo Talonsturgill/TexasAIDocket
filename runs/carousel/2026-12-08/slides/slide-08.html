@@ -1,0 +1,206 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-08, frame 8 of 9, AUSTIN. A close still life of paper on the win studio sweep: four piles step down
+     toward the lens, a tower of wrapped reams holding FIG.submitted sheets, a ream pile of FIG.accepted, a shingled stack
+     of FIG.orals loose sheets and FIG.finalists first pages fanned like a hand of cards nearest the lens, a pencil beside
+     them for scale. One sheet per paper, every count read from window.FIG and checked against what was built. Greeked
+     pages only: no legible text, no logo, no mark, nothing that names or crowns a winner, no lime (the accent means
+     RoboTTT's own remembered history, and none is drawn here). -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:740px; width:520px; text-align:left">One of six Best Paper finalists from a record 2,094 papers</h1>
+<p class="dek" data-follow="22" style="left:82px; width:520px; font-size:25px; line-height:1.38; text-align:left">The Conference on Robot Learning came to Austin for the first time. It accepted 687 papers and picked 21 for orals, RoboTTT among them. Each pile holds one sheet per paper.</p>
+<script>window.FIG = {"submitted": 2094, "accepted": 687, "orals": 21, "finalists": 6};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-08-longmemory-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 22, CAM_RISE = 0.3, TOWER_TOP_Y = 250;
+const KEY = { az: 48, el: 46 };
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Austin", counter: "08 / 09", src: "c1 c3 c6 c7", fit: { min: 50, max: 66, maxLines: 5 } });
+  const FIG = window.FIG;
+  const COUNTS = [FIG.submitted, FIG.accepted, FIG.orals, FIG.finalists];
+  COUNTS.forEach((n, i) => { if (!(Number.isInteger(n) && n > 0)) throw new Error('figure ' + i + ' is not a positive integer: ' + n); });
+  for (let i = 1; i < 4; i++) if (!(COUNTS[i] < COUNTS[i - 1])) throw new Error('the piles must step down: ' + COUNTS.join(' > '));
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.01, far: 40, fog: 0 });
+  const ZS = 1.25;
+  /* THE CAMERA FIRST: a close three quarter from the front, a little above pile height, so every pile is placed by where it
+     lands on the frame (a ray from the lens to the floor) and the staircase is composed rather than guessed */
+  const LOOK = [0.0, 0.05, -0.3], DIRN = new THREE.Vector3(-0.12, CAM_RISE, 0.95).normalize();
+  const setCam = (dist) => { TXT.frame(R, { fov: FOV, from: [LOOK[0] + DIRN.x * dist, LOOK[1] + DIRN.y * dist, LOOK[2] + DIRN.z * dist], look: LOOK }); R.camera.updateMatrixWorld(true); R.camera.updateProjectionMatrix(); };
+  const ray = new THREE.Raycaster(), floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  const floorAt = (sx, sy) => { ray.setFromCamera(new THREE.Vector2(sx / 540 - 1, 1 - sy / 675), R.camera); const v = new THREE.Vector3(); if (!ray.ray.intersectPlane(floorPlane, v)) throw new Error('no floor under ' + sx + ',' + sy); return v; };
+  /* the four footprints on the frame: one diagonal from the back left down to the lens at the right, clear of the type */
+  const SPOT_PX = [[245, 525], [610, 655], [830, 820], [905, 1150]], PENCIL_PX = [985, 690];
+  /* push in until the tower's own top (its sheets x 0.1 mm, read from the figure) stands just under the counter line */
+  const TOWER_H = FIG.submitted * 0.0001;
+  { let lo = 0.5, hi = 20;
+    for (let it = 0; it < 40; it++) { const mid = (lo + hi) / 2; setCam(mid); const b = floorAt(SPOT_PX[0][0], SPOT_PX[0][1]);
+      const y = CH.project(THREE, R, [b.x, TOWER_H, b.z])[1]; if (y < TOWER_TOP_Y) lo = mid; else hi = mid; }
+    setCam((lo + hi) / 2); }
+  const SPOT = SPOT_PX.map((q) => floorAt(q[0], q[1]));
+  const FLX = (SPOT[1].x + SPOT[2].x) / 2 + 0.12, FLZ = (SPOT[1].z + SPOT[2].z) / 2;
+  const sweep = TXT.studio(R, Object.assign(CH.studioOpts({ w: 2.4, d: 3.0 }), { radius: 0.32 }));
+  sweep.position.z = ZS; sweep.material.roughness = 0.62; sweep.material.userData.txSurface = false;
+  { /* the floor lit warm under the piles, falling to cobalt toward the lens and the sides, the curve rising into the win blue */
+    const P = sweep.geometry.attributes.position, C = sweep.geometry.attributes.color, c = new THREE.Color();
+    const sun = new THREE.Color(0xffd36a), amber = new THREE.Color(0xffc23e), coral = new THREE.Color(0x7fd08a), violet = new THREE.Color(0x14b4a4), near = new THREE.Color(0x0d93a0), deep = new THREE.Color(0x0b6a80), wall = new THREE.Color(0x2f97df), top = new THREE.Color(0x0f6fb8);   /* the deck's win world: butter under the piles to teal at the lens and the sides, the curve rising into the win blue */
+    const sm = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+    for (let k = 0; k < P.count; k++) { const x = P.getX(k), y = P.getY(k), z = P.getZ(k) + ZS;
+      const d = Math.hypot((x - FLX) / (x < FLX ? 0.5 : 1.1), (z - FLZ) / (z > FLZ ? 0.55 : 1.0));   /* one broad soft falloff around the staircase, no edge */
+      c.copy(sun).lerp(amber, sm(d / 0.5)).lerp(coral, sm((d - 0.35) / 0.4)).lerp(violet, sm((d - 0.6) / 0.35)).lerp(near, sm((d - 0.85) / 0.35)).lerp(deep, sm((d - 1.15) / 0.5));
+      if (y > 0.001) { c.lerp(wall, sm(y / 0.2)); c.lerp(top, sm((y - 0.15) / 0.5)); }
+      C.setXYZ(k, c.r, c.g, c.b); }
+    C.needsUpdate = true; }
+  /* soft occlusion where paper meets the sweep, in the tone's deep navy */
+  const poolTex = CH.canvasTex(THREE, 128, 128, (g, w, h) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const rectTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { g.filter = 'blur(7px)'; g.fillStyle = '#fff'; g.fillRect(14, 14, w - 28, h - 28); g.filter = 'none'; });
+  const poolAt = (x, z, sx, sz, ry, a) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: poolTex, color: 0x063a44, transparent: true, opacity: a, depthWrite: false }));
+    m.material.userData.txSurface = false; m.userData.txBevel = false; m.rotation.order = 'YXZ'; m.rotation.set(-Math.PI / 2, ry, 0); m.scale.set(sx, sz, 1); m.position.set(x, 0.0004, z); m.renderOrder = 2; R.scene.add(m); return m; };
+  const M = (k, p) => K.mat(k, p, true);
+  const rng = CH.rng(80812);
+  const noSurf = (m) => { m.userData.txSurface = false; return m; };
+  const SHEET_W = 0.216, SHEET_D = 0.279;
+
+  /* ---- a paper's first page, greeked: a title bar, an author line, an abstract block, two columns and a figure ---- */
+  const page = (seed) => (g, w, h) => {
+    const r = CH.rng(seed);
+    g.fillStyle = '#fbf7ee'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 3000; k++) { g.fillStyle = 'rgba(120,100,80,' + (r() * 0.05) + ')'; g.fillRect(r() * w, r() * h, 1.5, 1.5); }
+    const INK = '#2a3550', m = w * 0.09;
+    const bars = (x, y, ww, hh, col) => { let cx = x; const end = x + ww; while (cx < end) { const bw = hh * (1.4 + r() * 4.5); if (cx + bw > end) break; g.fillStyle = col || INK; g.fillRect(cx, y, bw, hh); cx += bw + hh * 0.8; } };
+    /* title, two lines, centred */
+    for (let l = 0; l < 2; l++) { const tw = w * (0.7 - l * 0.18 - r() * 0.1); bars((w - tw) / 2, h * 0.07 + l * h * 0.034, tw, h * 0.02, '#1c2440'); }
+    bars(w * 0.22, h * 0.15, w * 0.56, h * 0.008, 'rgba(42,53,80,0.6)');
+    /* abstract */
+    for (let y = h * 0.19; y < h * 0.29; y += h * 0.016) bars(w * 0.16, y, w * 0.68, h * 0.006, 'rgba(42,53,80,0.75)');
+    /* two columns with a figure in one */
+    const colW = (w - 2 * m - w * 0.04) / 2, figCol = r() < 0.5 ? 0 : 1, figY = h * (0.33 + r() * 0.2), figH = h * 0.17;
+    for (let c = 0; c < 2; c++) {
+      const x0 = m + c * (colW + w * 0.04);
+      for (let y = h * 0.32; y < h * 0.93; y += h * 0.0145) {
+        if (c === figCol && y > figY - h * 0.01 && y < figY + figH + h * 0.03) continue;
+        if (r() < 0.04) { y += h * 0.012; bars(x0, y, colW * 0.5, h * 0.008, '#1c2440'); continue; }
+        bars(x0, y, colW * (r() < 0.12 ? 0.5 : 1), h * 0.0055, 'rgba(42,53,80,0.7)');
+      }
+      if (c === figCol) {
+        g.fillStyle = '#eef2f6'; g.fillRect(x0, figY, colW, figH);
+        g.strokeStyle = 'rgba(42,53,80,0.5)'; g.lineWidth = 1.5; g.strokeRect(x0, figY, colW, figH);
+        const kind = Math.floor(r() * 3), cols = ['#2f8fd8', '#e8553f', '#f2a93b', '#7a52c8'];
+        if (kind === 0) { for (let s = 0; s < 3; s++) { g.strokeStyle = cols[s]; g.lineWidth = 3; g.beginPath(); let y = figY + figH * (0.8 - s * 0.1);
+          for (let x = x0 + 8; x < x0 + colW - 8; x += 6) { y = Math.max(figY + 8, Math.min(figY + figH - 8, y - (r() - 0.35 - s * 0.05) * 6)); x === x0 + 8 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke(); } }
+        else if (kind === 1) { const n = 6; for (let b = 0; b < n; b++) { const bh = figH * (0.2 + r() * 0.65); g.fillStyle = cols[b % 4]; g.fillRect(x0 + 10 + b * (colW - 20) / n, figY + figH - 6 - bh, (colW - 20) / n * 0.7, bh); } }
+        else { const n = 4; for (let b = 0; b < n; b++) { g.fillStyle = ['#9cc4e8', '#c9b28f', '#a8d0b8', '#e6b8a0'][b]; g.fillRect(x0 + 6 + b * (colW - 12) / n, figY + 6, (colW - 12) / n - 4, figH - 12);
+          g.fillStyle = 'rgba(40,40,60,0.35)'; g.beginPath(); g.ellipse(x0 + 6 + (b + 0.5) * (colW - 12) / n, figY + figH * 0.6, 10, 8, 0, 0, Math.PI * 2); g.fill(); } }
+        for (let y = figY + figH + h * 0.008; y < figY + figH + h * 0.022; y += h * 0.0095) bars(x0, y, colW, h * 0.004, 'rgba(42,53,80,0.5)');
+      }
+    }
+  };
+  const pageMat = (i) => noSurf(M('bond-paper-first-page-' + i, { color: 0xd8d0c2, map: CH.canvasTex(THREE, 860, 1110, page(8100 + i * 37)), roughness: 0.82, sheen: 0.3, sheenColor: 0xfff0dc, side: THREE.DoubleSide }));
+  const edgeMat = noSurf(M('bond-paper-edge-cream', { color: 0xd8c8ac, roughness: 0.9 }));
+  const sheetMesh = (mat, curl) => {
+    const geo = new THREE.PlaneGeometry(SHEET_W, SHEET_D, 12, 16), P = geo.attributes.position;
+    for (let k = 0; k < P.count; k++) { const u = P.getX(k) / SHEET_W + 0.5, v = P.getY(k) / SHEET_D + 0.5;
+      P.setZ(k, curl * (0.006 * Math.pow(Math.max(0, u - 0.75) / 0.25, 2) * Math.pow(v, 2) + 0.002 * Math.sin(v * Math.PI))); }
+    geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, mat); m.rotation.x = -Math.PI / 2; m.userData.txBevel = false; m.castShadow = true; m.receiveShadow = true; return m;
+  };
+
+  const built = [];
+  /* ---- PILE 1, the record: FIG.submitted sheets as wrapped reams with the remainder torn open on top ---- */
+  const p1 = K.make('ream_pile', { sheets: FIG.submitted, top: 'block', jitter: 0.002, band: 0x2f6fb8, seed: 3 });
+  p1.position.set(SPOT[0].x, 0, SPOT[0].z); p1.rotation.y = 0.42; TXT.add(R, p1); poolAt(SPOT[0].x, SPOT[0].z, 0.34, 0.4, 0.5, 0.5);
+  built.push(p1.userData.sheets);
+  /* ---- PILE 2, accepted: FIG.accepted sheets ---- */
+  const p2 = K.make('ream_pile', { sheets: FIG.accepted, top: 'block', jitter: 0.0015, band: 0x2f6fb8, seed: 5 });
+  p2.position.set(SPOT[1].x, 0, SPOT[1].z); p2.rotation.y = 0.42; TXT.add(R, p2); poolAt(SPOT[1].x, SPOT[1].z, 0.32, 0.38, 0.42, 0.45);
+  built.push(p2.userData.sheets);
+  /* ---- PILE 3, orals: FIG.orals loose sheets squared into a neat stack, each set back a few mm so every cut edge can be counted ---- */
+  const p3 = new THREE.Group(); let n3 = 0;
+  const edge3Mat = noSurf(M('bond-paper-cut-edge', { color: 0x9c8e78, roughness: 0.9 }));
+  const top3Mat = [noSurf(M('bond-paper-top-a', { color: 0xf2ecdf, roughness: 0.85 })), noSurf(M('bond-paper-top-b', { color: 0xe6dfcf, roughness: 0.85 }))];
+  for (let i = 0; i < FIG.orals; i++) {
+    const s = new THREE.Mesh(new THREE.BoxGeometry(SHEET_W, 0.0007, SHEET_D), [edge3Mat, edge3Mat, i === FIG.orals - 1 ? pageMat(20) : top3Mat[i % 2], edge3Mat, edge3Mat, edge3Mat]);
+    s.position.set(-i * 0.0016 + 0.016, 0.00035 + i * 0.0007, -i * 0.0042 + 0.042);
+    s.rotation.y = (rng() - 0.5) * 0.004; s.userData.txBevel = false; s.castShadow = true; s.receiveShadow = true; s.userData.sheet = 3;
+    p3.add(s); n3++;
+  }
+  p3.position.set(SPOT[2].x, 0, SPOT[2].z); p3.rotation.y = 0.42; TXT.add(R, p3); poolAt(SPOT[2].x, SPOT[2].z, 0.36, 0.4, 0.42, 0.4);
+  { const card = new THREE.Mesh(new THREE.PlaneGeometry(SHEET_W + 0.1, SHEET_D + 0.07), new THREE.MeshBasicMaterial({ map: rectTex, color: 0x063a44, transparent: true, opacity: 0.8, depthWrite: false }));
+    card.material.userData.txSurface = false; card.userData.txBevel = false; card.rotation.x = -Math.PI / 2; card.position.set(0, 0.0003, 0); card.renderOrder = 2; p3.add(card); }
+  poolAt(SPOT[2].x, SPOT[2].z, 0.3, 0.36, 0.42, 0.55);   /* the shingle's own contact: a tight occlusion under its footprint */
+  built.push(n3);
+  /* ---- PILE 4, finalists: FIG.finalists first pages fanned like a hand of cards, nearest the lens ---- */
+  const p4 = new THREE.Group(); let n4 = 0;
+  const spread = 0.12;
+  for (let i = 0; i < FIG.finalists; i++) {
+    const a = (i - (FIG.finalists - 1) / 2) * spread;
+    const holder = new THREE.Group(); holder.rotation.y = -a; holder.position.y = 0.0012 + i * 0.0018;
+    const sh = sheetMesh(pageMat(i), 1); sh.position.set(0, 0, -SHEET_D / 2 + 0.03); sh.userData.sheet = 4; holder.add(sh);
+    /* the leaf's own occlusion: a soft navy card a few mm wider, just under it, so its edge darkens the leaf or floor below */
+    const card = new THREE.Mesh(new THREE.PlaneGeometry(SHEET_W + 0.014, SHEET_D + 0.014), new THREE.MeshBasicMaterial({ map: rectTex, color: 0x063a44, transparent: true, opacity: 0.55, depthWrite: false }));
+    card.material.userData.txSurface = false; card.userData.txBevel = false; card.rotation.x = -Math.PI / 2; card.position.set(0.002, -0.0008, -SHEET_D / 2 + 0.03 + 0.003); card.renderOrder = 3; holder.add(card);
+    p4.add(holder); n4++;
+  }
+  p4.position.set(SPOT[3].x, 0, SPOT[3].z); p4.rotation.y = -0.95; TXT.add(R, p4);
+  /* contact under the hand: a broad soft pool and one tight pool under each fanned page */
+  poolAt(SPOT[3].x + 0.06, SPOT[3].z - 0.07, 0.5, 0.4, -0.95, 0.45);
+  p4.updateMatrixWorld(true);
+  p4.children.forEach((h) => { const c = new THREE.Vector3(0, 0, -SHEET_D / 2 + 0.03).applyMatrix4(h.matrixWorld); const e = new THREE.Euler().setFromRotationMatrix(h.matrixWorld, 'YXZ'); poolAt(c.x, c.z, SHEET_W * 1.05, SHEET_D * 1.04, e.y, 0.3); });
+  built.push(n4);
+  /* ---- the pencil for scale, a teal lacquered hexagonal body ---- */
+  const pencil = new THREE.Group();
+  { const L = 0.175, r0 = 0.0037;
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(r0, r0, L, 6), M('lacquer-paint-pencil', { color: 0x1f7f9a, roughness: 0.32, clearcoat: 0.8, metalness: 0 })); body.rotation.z = Math.PI / 2; pencil.add(body);
+    const fer = new THREE.Mesh(new THREE.CylinderGeometry(r0 * 1.02, r0 * 1.02, 0.012, 20), M('brushed-alu-ferrule', { color: 0xd7dbe0, metalness: 1, roughness: 0.3 })); fer.rotation.z = Math.PI / 2; fer.position.x = -L / 2 - 0.006; pencil.add(fer);
+    const er = new THREE.Mesh(new THREE.CylinderGeometry(r0 * 0.98, r0 * 0.98, 0.008, 20), M('rubber-eraser', { color: 0xf08a8a, roughness: 0.85 })); er.rotation.z = Math.PI / 2; er.position.x = -L / 2 - 0.016; pencil.add(er);
+    const wood = new THREE.Mesh(new THREE.CylinderGeometry(0.0012, r0, 0.022, 6), M('wood-cedar-pencil', { color: 0xe2b98a, roughness: 0.75 })); wood.rotation.z = -Math.PI / 2; wood.position.x = L / 2 + 0.011; pencil.add(wood);
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.0012, 0.005, 12), M('graphite-tip', { color: 0x30333d, metalness: 0.4, roughness: 0.4 })); tip.rotation.z = -Math.PI / 2; tip.position.x = L / 2 + 0.0245; pencil.add(tip);
+    pencil.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    { const q = floorAt(PENCIL_PX[0], PENCIL_PX[1]); pencil.position.set(q.x, r0 * 0.87, q.z); pencil.rotation.y = -0.25; TXT.add(R, pencil); poolAt(q.x, q.z, 0.2, 0.012, -0.25, 0.95); poolAt(q.x, q.z, 0.215, 0.026, -0.25, 0.7); poolAt(q.x + 0.006, q.z - 0.006, 0.24, 0.06, -0.25, 0.5); poolAt(q.x - 0.008, q.z - 0.012, 0.25, 0.04, -0.25, 0.45);   /* the pencil's cast toward the back, away from the key */ } }
+
+  /* the ream piles' bare top blocks, a step down from white so their torn edges and sheet lines read under the key */
+  [p1, p2].forEach((o) => o.traverse((m) => { if (!m.isMesh) return; [].concat(m.material).forEach((mt) => { if (mt && /pp-paper-(top|edge|sheet)/.test(mt.name) && !mt.userData.toned) { mt.color.multiplyScalar(0.78); mt.userData.toned = true; } }); }));
+  /* ---- HONEST: every pile holds exactly its figure's sheets ---- */
+  COUNTS.forEach((n, i) => { if (built[i] !== n) throw new Error('pile ' + (i + 1) + ' holds ' + built[i] + ' sheets, the figure says ' + n); });
+  { let s3 = 0, s4 = 0; R.scene.traverse((m) => { if (m.userData && m.userData.sheet === 3) s3++; if (m.userData && m.userData.sheet === 4) s4++; });
+    if (s3 !== FIG.orals || s4 !== FIG.finalists) throw new Error('loose sheets drawn ' + s3 + ' and ' + s4 + ', figures ' + FIG.orals + ' and ' + FIG.finalists); }
+  if (Math.abs(p1.userData.top - FIG.submitted * 0.0001) > 1e-6 || Math.abs(p2.userData.top - FIG.accepted * 0.0001) > 1e-6) throw new Error('a pile height differs from its sheets');
+  document.body.dataset.piles = built.join(',');
+
+  /* the camera stands where it was set first; report where each pile landed so the composition can be checked */
+  { const rs = [p1, p2, p3, p4].map((o) => CH.rectOf(THREE, R, o, 0).map(Math.round));
+    document.body.dataset.pileRects = rs.map((r) => r.join(',')).join(' | ');
+     }
+  TXT.deckRig(R, CH.rigSpec(W, 2.2, 4096), Object.assign(CH.rigOpts([FLX, 0, FLZ], { distance: 6, shadowFar: 14, normalBias: 0.002 }), { light: KEY }));
+  CH.unacne(R, 0.0015);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.shadow.radius = 18; });
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.72, fade: 170 });
+  ['.kick', '.count'].forEach((sel) => { if (document.querySelector(sel)) CH.seat(cx, { sel, a: 0.3, fade: 90 }); });   /* the kicker and counter sit on the bright win sky: a little more of the deep teal so they clear 4.5 */
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.4, height: 200 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

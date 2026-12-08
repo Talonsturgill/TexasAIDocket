@@ -1,0 +1,190 @@
+{
+ "date": "2026-12-08",
+ "_note": "Every count or duration the deck states, with the claim it was quoted from or the code that computed it.",
+ "aggregates": [
+  {
+   "phrase": "five minutes",
+   "slide": "slide-01.html",
+   "kind": "count",
+   "value": 5,
+   "quoted_from": "c16",
+   "quote": "8K timesteps (about five minutes at 30 Hz control)"
+  },
+  {
+   "phrase": "three orders",
+   "slide": "slide-02.html",
+   "kind": "count",
+   "value": 3,
+   "quoted_from": "c11",
+   "quote": "three orders of magnitude beyond state-of-the-art policies"
+  },
+  {
+   "phrase": "Four cameras",
+   "slide": "slide-04.html",
+   "kind": "count",
+   "value": 4,
+   "quoted_from": "c17",
+   "quote": "YAM bimanual tabletop robot with four RealSense D405 cameras (top, bottom, left wrist, right wrist)"
+  },
+  {
+   "phrase": "Ten stages",
+   "slide": "slide-05.html",
+   "kind": "count",
+   "value": 10,
+   "quoted_from": "c19",
+   "quote": "ten-stage assembly spanning five minutes, our longest-horizon task."
+  },
+  {
+   "phrase": "five minutes",
+   "slide": "slide-05.html",
+   "kind": "count",
+   "value": 5,
+   "quoted_from": "c16",
+   "quote": "8K timesteps (about five minutes at 30 Hz control)"
+  },
+  {
+   "phrase": "6 of 10",
+   "slide": "slide-06.html",
+   "kind": "ratio",
+   "value": 6,
+   "quoted_from": "c22",
+   "quote": "succeeding in 6 of 10 trials"
+  },
+  {
+   "phrase": "One of six",
+   "slide": "slide-08.html",
+   "kind": "ratio",
+   "value": 6,
+   "quoted_from": "c7",
+   "quote": "one of six finalists for the conference’s Best Paper Awards"
+  },
+  {
+   "phrase": "2,094 papers",
+   "slide": "slide-08.html",
+   "kind": "count",
+   "value": 2094,
+   "quoted_from": "c3",
+   "quote": "A record 2,094 papers were submitted and 687 accepted"
+  },
+  {
+   "phrase": "687 papers",
+   "slide": "slide-08.html",
+   "kind": "count",
+   "value": 687,
+   "quoted_from": "c3",
+   "quote": "A record 2,094 papers were submitted and 687 accepted"
+  },
+  {
+   "phrase": "21 for orals",
+   "slide": "slide-08.html",
+   "kind": "count",
+   "value": 21,
+   "quoted_from": "c6",
+   "quote": "one of just 21 papers selected for an oral presentation"
+  },
+  {
+   "phrase": "5 hours",
+   "slide": "slide-09.html",
+   "kind": "duration",
+   "value": 5,
+   "quoted_from": "c21",
+   "quote": "For each task, we collect 8, 6, and 5 hours of real-robot data"
+  },
+  {
+   "phrase": "five minutes",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 5,
+   "quoted_from": "c16",
+   "quote": "8K timesteps (about five minutes at 30 Hz control)"
+  },
+  {
+   "phrase": "three orders",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 3,
+   "quoted_from": "c11",
+   "quote": "three orders of magnitude beyond state-of-the-art policies"
+  },
+  {
+   "phrase": "one of six",
+   "slide": "caption.txt",
+   "kind": "ratio",
+   "value": 6,
+   "quoted_from": "c7",
+   "quote": "one of six finalists for the conference’s Best Paper Awards"
+  },
+  {
+   "phrase": "five minutes",
+   "slide": "document_title",
+   "kind": "count",
+   "value": 5,
+   "quoted_from": "c16",
+   "quote": "8K timesteps (about five minutes at 30 Hz control)"
+  },
+  {
+   "phrase": "2,094 papers",
+   "slide": "first_comment.txt",
+   "kind": "count",
+   "value": 2094,
+   "quoted_from": "c3",
+   "quote": "A record 2,094 papers were submitted and 687 accepted"
+  },
+  {
+   "phrase": "one of 21",
+   "slide": "first_comment.txt",
+   "kind": "ratio",
+   "value": 21,
+   "quoted_from": "c6",
+   "quote": "one of just 21 papers selected for an oral presentation"
+  },
+  {
+   "phrase": "one of six",
+   "slide": "first_comment.txt",
+   "kind": "ratio",
+   "value": 6,
+   "quoted_from": "c7",
+   "quote": "one of six finalists for the conference’s Best Paper Awards"
+  },
+  {
+   "phrase": "three orders",
+   "slide": "first_comment.txt",
+   "kind": "count",
+   "value": 3,
+   "quoted_from": "c11",
+   "quote": "three orders of magnitude beyond state-of-the-art policies"
+  },
+  {
+   "phrase": "five minutes",
+   "slide": "first_comment.txt",
+   "kind": "count",
+   "value": 5,
+   "quoted_from": "c16",
+   "quote": "8K timesteps (about five minutes at 30 Hz control)"
+  },
+  {
+   "phrase": "four cameras",
+   "slide": "first_comment.txt",
+   "kind": "count",
+   "value": 4,
+   "quoted_from": "c17",
+   "quote": "YAM bimanual tabletop robot with four RealSense D405 cameras (top, bottom, left wrist, right wrist)"
+  },
+  {
+   "phrase": "5 hours",
+   "slide": "first_comment.txt",
+   "kind": "duration",
+   "value": 5,
+   "quoted_from": "c21",
+   "quote": "For each task, we collect 8, 6, and 5 hours of real-robot data"
+  },
+  {
+   "phrase": "6 of 10",
+   "slide": "first_comment.txt",
+   "kind": "ratio",
+   "value": 6,
+   "quoted_from": "c22",
+   "quote": "succeeding in 6 of 10 trials"
+  }
+ ]
+}

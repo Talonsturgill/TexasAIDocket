@@ -1,0 +1,353 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-08, frame 4 of 9, THE EYES. A close lens a hand's length from the two armed cell's right wrist: its
+     depth camera looks back into the lens while the gripper sets a gear on a half built toy robot (stage 5 of FIG.stages).
+     Across the table the left wrist camera and the top camera on its mast stand where the paper puts them, the bottom camera
+     looks up through the clear panel, and one cable loom runs from the cell to a single workstation on the desk by the window
+     (monitor off). FIG.cameras camera bodies are built and counted in code. Lime only on the memory tape running off the
+     right wrist camera, RoboTTT's own remembered history, with no tick or time mark on it. No legible text, logo, face or
+     maker's exact design. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:905px; width:936px; text-align:left">Four cameras feed it, and one workstation runs it</h1>
+<p class="dek" data-follow="26" style="left:74px; width:900px; font-size:25px; line-height:1.38; text-align:left">A top camera, a bottom camera and one on each wrist watch a two armed tabletop robot. A single workstation with an NVIDIA RTX 5090 GPU controls it at 30&nbsp;Hz.</p>
+<script>window.FIG = {"cameras": 4, "hz": 30, "stages": 10};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-08-longmemory-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 52;
+const KEY = { az: -62, el: 34 };          /* the window's light, from the left wall, low and warm */
+const WRIST_AT = [700, 700];              /* where the right wrist camera lands on the page */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The eyes", counter: "04 / 09", src: "c17 c18", fit: { min: 54, max: 70, maxLines: 2 } });
+  const FIG = window.FIG;
+  if (!(Number.isInteger(FIG.cameras) && FIG.cameras > 0)) throw new Error('FIG.cameras must be a positive integer');
+  if (!(Number.isInteger(FIG.stages) && FIG.stages > 0)) throw new Error('FIG.stages must be a positive integer');
+  const STAGE_NOW = Math.round(FIG.stages / 2);   /* half built: the toy is mid assembly, never finished on this frame */
+  const P = TXLOOK.palette(CH.TONE);
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.02, far: 30, fog: 0 });
+
+  /* ---- THE LAB: blue walls, a window on the left wall, a warm floor ---- */
+  const ROOM = { w: 4.6, d: 4.2, h: 2.9 };
+  TXT.interior(R, { w: ROOM.w, d: ROOM.d, h: ROOM.h, floor: 'concrete', wall: 0x2f86d6, trim: 0x1b3f7a, window: 'left',
+    windowColor: 0xffc45a, windowI: 1.5, windowW: 1.1, windowH: 1.2, ceiling: false, light: 0.7, tile: 3 });
+  R.scene.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.map && m.position.y < 0.05) m.material.color.lerp(new THREE.Color(0xe8b86a), 0.55); });
+
+  /* ---- THE CELL: two arms, top camera on its mast, bottom camera under the clear panel ---- */
+  const poseR = [-0.62, 0.72, 1.32, 0.95, Math.PI];
+  const cell = K.make('bimanual_cell', { poseL: [0.6, 0.62, 1.5, 0.9, 0], poseR, gripL: 0.55, gripR: 0.05 });
+  cell.position.set(0, 0, -0.55); CH.put(cell, false);
+  TXT.contact(R, cell, { opacity: 0.45 });
+  const H = cell.userData.top;
+  cell.updateMatrixWorld(true);
+  { /* turn the right wrist's roll until its camera faces the lens side: front and to the right */
+    const roll = cell.userData.wristR.parent, want = new THREE.Vector3(0.62, 0, 0.78).normalize(); let best = null;
+    for (let a = 0; a < 360; a += 2) { roll.rotation.y = a * Math.PI / 180; cell.updateMatrixWorld(true);
+      const f = new THREE.Vector3(0, 0, 1).transformDirection(cell.userData.wristR.matrixWorld); f.y = 0; f.normalize();
+      const d = f.dot(want); if (!best || d > best[1]) best = [a, d]; }
+    roll.rotation.y = best[0] * Math.PI / 180; cell.updateMatrixWorld(true);
+    const rollL = cell.userData.wristL.parent; let bl = null;
+    for (let a = 0; a < 360; a += 2) { rollL.rotation.y = a * Math.PI / 180; cell.updateMatrixWorld(true);
+      const f = new THREE.Vector3(0, 0, 1).transformDirection(cell.userData.wristL.matrixWorld); f.y = 0; f.normalize();
+      const d = f.dot(want); if (!bl || d > bl[1]) bl = [a, d]; }
+    rollL.rotation.y = bl[0] * Math.PI / 180; cell.updateMatrixWorld(true); }
+
+  { /* the work surface stays solid and the mat opaque: the clear panel is lifted out, and the bottom camera comes up out of
+     * the table to sit on the mat's front edge, looking up across the work at the toy */
+    let win = 0; cell.children.slice().forEach((m) => { if (!m.isMesh || !m.geometry) return; m.geometry.computeBoundingBox(); const bb = m.geometry.boundingBox;
+      if (Math.abs(bb.max.x - bb.min.x - 0.16) < 0.005 && Math.abs(bb.max.z - bb.min.z - 0.12) < 0.005) { cell.remove(m); win++; } });
+    if (win !== 1) throw new Error('expected one clear panel over the bottom camera, found ' + win);
+    const bc = cell.userData.bottomCam; bc.position.set(-0.06, H + 0.016, 0.24); bc.rotation.set(-Math.PI / 2 + 0.75, 0, 0);
+    const foot = TXT.roundedBox(0.05, 0.012, 0.03, 0.004, K.mat('s4-camfoot-alu', { color: 0x9aa8bc, metalness: 0.8, roughness: 0.32 }, true)); foot.position.set(-0.06, H + 0.006, 0.235); foot.castShadow = foot.receiveShadow = true; cell.add(foot);
+    cell.updateMatrixWorld(true); }
+
+  /* the gear in the right gripper: stage 6's spur gear, axis across the fingers */
+  const toy = (hex) => K.mat('s4-toy-' + hex.toString(16), { color: hex, metalness: 0, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.2 }, true);
+  const held = new THREE.Group();
+  { const r = 0.013, gm = toy(0xf2c14e), disc = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.006, 28), gm); disc.rotation.z = Math.PI / 2; held.add(disc);
+    for (let t = 0; t < 10; t++) { const a = t / 10 * Math.PI * 2, th = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.004, 0.005), gm); th.position.set(0, Math.sin(a) * (r + 0.002), Math.cos(a) * (r + 0.002)); th.rotation.x = -a; held.add(th); }
+    const axle = new THREE.Mesh(new THREE.CylinderGeometry(0.0025, 0.0025, 0.012, 12), K.mat('s4-axle', { color: 0x2b2d3a, metalness: 0.3, roughness: 0.4 }, true)); axle.rotation.z = Math.PI / 2; held.add(axle);
+    held.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); }
+  cell.userData.tipR.add(held);
+  cell.updateMatrixWorld(true);
+
+  /* the half built toy on the mat, right under the gripper */
+  const tipW = new THREE.Vector3(); cell.userData.tipR.getWorldPosition(tipW);
+  const bot = K.make('gear_bot', { stage: STAGE_NOW, stages: FIG.stages });
+  if (bot.userData.parts.length !== FIG.stages) throw new Error('gear_bot built ' + bot.userData.parts.length + ' stages, FIG.stages says ' + FIG.stages);
+  if (bot.userData.parts.filter((p) => p.visible).length !== STAGE_NOW) throw new Error('gear_bot shows the wrong stage');
+  bot.position.set(tipW.x + 0.01, H, tipW.z - 0.02); bot.rotation.y = -0.5; R.scene.add(bot);
+  TXT.contact(R, bot, { opacity: 0.6 });
+  if (tipW.y - H < 0.04) throw new Error('the gripper is in the mat: tip ' + (tipW.y - H).toFixed(3) + ' m above it');
+
+  /* loose kit parts on the mat: two wheels and a rail waiting, so the bench reads as mid job */
+  { const tray = TXT.roundedBox(0.16, 0.012, 0.1, 0.004, toy(0xede6d6)); tray.position.set(-0.12, H + 0.006, -0.47); R.scene.add(tray);
+    const rub = K.mat('s4-rub', { color: 0x232530, metalness: 0, roughness: 0.85 }, true);
+    [[-0.16, -0.48], [-0.1, -0.45]].forEach((p) => { const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.014, 28), rub); wh.position.set(p[0], H + 0.019, p[1]); R.scene.add(wh);
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.016, 16), toy(0xf2c14e)); hub.position.copy(wh.position); R.scene.add(hub); });
+    const rail = TXT.roundedBox(0.09, 0.008, 0.03, 0.003, toy(0x2f8fd8)); rail.position.set(-0.07, H + 0.016, -0.5); rail.rotation.y = 0.3; R.scene.add(rail); }
+
+  /* ---- THE ONE WORKSTATION: desk, a tower with its card window lit, the monitor off. Built here as one group and stood in
+   * the room after the lens is chosen, in the open wall left of the cell, so it is clearly in frame ---- */
+  const wsG = new THREE.Group();
+  const desk = K.make('desk', { w: 1.2, d: 0.66, pedestal: 'left', wood: 0x8a5a34 }); desk.rotation.y = Math.PI; wsG.add(desk);
+  const mon = K.make('monitor', { inches: 27, screen: 'off', finish: 'silver' });
+  { /* the dark panel catches the window: a glass face over the bezel carrying the warm window's soft reflection on navy, no text */
+    let bez = null, bw = 0; mon.traverse((m) => { if (!m.isMesh || !m.geometry) return; m.geometry.computeBoundingBox(); const q = m.geometry.boundingBox, dz = q.max.z - q.min.z, w = q.max.x - q.min.x; if (dz < 0.002 && w > bw && w > 0.3) { bw = w; bez = m; } });
+    if (!bez) throw new Error('monitor has no bezel to glaze');
+    bez.geometry.computeBoundingBox(); const bb = bez.geometry.boundingBox;
+    const tex = CH.canvasTex(THREE, 512, 288, (k, w, h) => { const g = k.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#2b4f9a'); g.addColorStop(0.35, '#3f6fc0'); g.addColorStop(1, '#1e3f86'); k.fillStyle = g; k.fillRect(0, 0, w, h);
+      k.filter = 'blur(26px)'; k.fillStyle = 'rgba(255,206,110,0.85)'; k.beginPath(); k.moveTo(w * 0.04, 0); k.lineTo(w * 0.42, 0); k.lineTo(w * 0.22, h); k.lineTo(-w * 0.14, h); k.fill();
+      k.fillStyle = 'rgba(255,236,170,0.55)'; k.beginPath(); k.moveTo(w * 0.5, 0); k.lineTo(w * 0.6, 0); k.lineTo(w * 0.42, h); k.lineTo(w * 0.32, h); k.fill(); k.filter = 'none'; });
+    const gm = new THREE.MeshBasicMaterial({ map: tex, color: 0xffffff }); gm.userData.txSurface = false;
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry((bb.max.x - bb.min.x) * 0.97, (bb.max.y - bb.min.y) * 0.95), gm);
+    pane.position.copy(bez.position); pane.position.z += (bb.max.z) + 0.0008; bez.parent.add(pane); }
+  mon.position.set(0.22, 0.76, -0.12); mon.rotation.y = -0.35; wsG.add(mon);
+  const tower = new THREE.Group();
+  { const shell = K.mat('s4-tower', { color: 0x4a62b8, metalness: 0.35, roughness: 0.32, clearcoat: 0.6 }, true);
+    const body = TXT.roundedBox(0.22, 0.48, 0.46, 0.02, shell); body.position.y = 0.24; tower.add(body);
+    const glass = TXT.roundedBox(0.004, 0.4, 0.36, 0.002, (() => { const g = K.mat('s4-towerglass', { color: 0x9fb8ff, metalness: 0, roughness: 0.05, clearcoat: 1, emissive: 0x2a3a8a, emissiveIntensity: 0.15 }, true); g.emissiveIntensity = 0.45; g.transparent = true; g.opacity = 0.45; g.depthWrite = false; return g; })()); glass.position.set(0.112, 0.26, 0); tower.add(glass);
+    const card = TXT.roundedBox(0.02, 0.07, 0.3, 0.006, K.mat('s4-card', { color: 0x2a3048, metalness: 0.6, roughness: 0.3, emissive: 0x58d8ff, emissiveIntensity: 0.35 }, true)); card.position.set(0.09, 0.2, 0.02); tower.add(card);
+    const bar = TXT.roundedBox(0.006, 0.01, 0.3, 0.002, K.mat('s4-glow', { color: 0x9fe8ff, emissive: 0x9fe8ff, emissiveIntensity: 2.2 }, true)); bar.position.set(0.106, 0.24, 0.02); tower.add(bar);
+    const fan = K.mat('s4-fanglow', { color: 0xb8a0ff, emissive: 0xa58bff, emissiveIntensity: 1.6 }, true);
+    [0.34, 0.12].forEach((y) => { const r = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.006, 12, 48), fan); r.rotation.y = Math.PI / 2; r.position.set(0.104, y, -0.12); tower.add(r); });
+    const front = TXT.roundedBox(0.2, 0.44, 0.006, 0.004, K.mat('s4-mesh', { color: 0x5a6aa8, metalness: 0.3, roughness: 0.55 }, true)); front.position.set(0, 0.24, 0.232); tower.add(front);
+    [-1, 1].forEach((s) => [-1, 1].forEach((t) => { const f = TXT.roundedBox(0.03, 0.012, 0.03, 0.004, K.mat('s4-foot', { color: 0x15161e, roughness: 0.8 }, true)); f.position.set(s * 0.08, 0.006, t * 0.18); tower.add(f); }));
+    tower.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); }
+  /* the tower stands on the desk's left end, its lit glass side (+x) turned three quarters to the lens (+z of the group) */
+  tower.position.set(-0.36, 0.76, -0.06); tower.rotation.y = -0.85; tower.userData.workstation = true; wsG.add(tower);
+  wsG.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+
+  /* the left wall's window gets a real frame: a painted surround, two mullions each way and a deep sill, so it reads as a light
+   * source in a wall rather than a flat butter rectangle */
+  { let pane = null; R.room.traverse((m) => { if (m.isMesh && m.material && m.material.isMeshBasicMaterial && m.geometry.type === 'PlaneGeometry') pane = m; });
+    if (!pane) throw new Error('no window pane in the room');
+    const gp = pane.geometry.parameters, pw = gp.width, ph = gp.height, px = pane.position.x + 0.02, py = pane.position.y, pz = pane.position.z;
+    const fm = K.mat('s4-window-frame-paint', { color: 0xf6f1e6, metalness: 0.05, roughness: 0.45 }, true);
+    const bar = (dy, dz, hh, dd) => { const m = TXT.roundedBox(0.06, hh, dd, 0.012, fm); m.position.set(px, py + dy, pz + dz); m.castShadow = true; R.room.add(m); };
+    const F = 0.07;
+    bar(ph / 2 + F / 2, 0, F, pw + 2 * F); bar(-ph / 2 - F / 2, 0, F, pw + 2 * F);
+    bar(0, pw / 2 + F / 2, ph, F); bar(0, -pw / 2 - F / 2, ph, F);
+    [-1, 1].forEach((k) => bar(k * ph / 6, 0, 0.03, pw)); bar(0, 0, ph, 0.035);
+    [-1, 1].forEach((k) => bar(k * ph / 3, 0, 0.022, pw));
+    const sill = TXT.roundedBox(0.16, 0.035, pw + 0.26, 0.012, fm); sill.position.set(px + 0.05, py - ph / 2 - F - 0.015, pz); sill.castShadow = true; R.room.add(sill); }
+
+  /* depth behind the desk: a tall window on the back wall, sky blue, with mullions */
+  { const sky = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.4), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xbfeaff).multiplyScalar(1.6) })); sky.position.set(0.55, 1.55, -ROOM.d / 2 + 0.11); R.scene.add(sky);
+    const fm = K.mat('s4-mull', { color: 0xf3efe6, metalness: 0.1, roughness: 0.5 }, true);
+    [[0, 0.71, 1.38, 0.05], [0, -0.71, 1.38, 0.05], [0, 0, 1.3, 0.035]].forEach((b) => { const m = TXT.roundedBox(b[2], b[3], 0.05, 0.01, fm); m.position.set(0.55 + b[0], 1.55 + b[1], -ROOM.d / 2 + 0.13); R.scene.add(m); });
+    [-0.66, 0, 0.66].forEach((x) => { const m = TXT.roundedBox(x ? 0.05 : 0.035, 1.46, 0.05, 0.01, fm); m.position.set(0.55 + x, 1.55, -ROOM.d / 2 + 0.13); R.scene.add(m); }); }
+
+  /* ---- THE MEMORY TAPE: a lime ribbon spooling off the right wrist camera, over the mat and off the front edge ---- */
+  const camR = cell.userData.wristR; const camW = new THREE.Vector3(); camR.getWorldPosition(camW);
+  const backW = new THREE.Vector3(0, 0.012, -0.03).applyMatrix4(camR.matrixWorld);
+  let tape = null;
+
+  /* ---- EVERY CAMERA BODY GETS A GLASS LENS in a machined ring, the same on all four, so each one counts at feed size ---- */
+  { const body = K.mat('s4-camanod', { color: 0x4a5878, metalness: 0.65, roughness: 0.3, clearcoat: 0.5 }, true);
+    const aluR = CH.aluMat(K);
+    const glass = K.mat('lens-glass-coated', { color: 0x0e2a5c, emissive: 0x2a7fd8, emissiveIntensity: 0.55, metalness: 0.4, roughness: 0.05, clearcoat: 1 }, true);
+    glass.userData.txSurface = false;
+    [cell.userData.topCam, cell.userData.bottomCam, cell.userData.wristL, camR].forEach((cam) => { cam.children[0].material = body; let n = 0;
+      cam.children.slice().forEach((m) => { if (m.isMesh && m.geometry.parameters && m.geometry.parameters.radiusTop === 0.0045) {
+        m.material = glass; m.scale.set(1.25, 1.6, 1.25);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.0062, 0.0014, 16, 64), aluR); ring.position.copy(m.position); ring.position.z += 0.0012; cam.add(ring); n++; } });
+      if (n !== 2) throw new Error('a camera body has ' + n + ' lenses'); });
+    const em = TXT.roundedBox(0.012, 0.006, 0.0012, 0.001, K.mat('s4-emit', { color: 0xff8a6a, emissive: 0xff6a4a, emissiveIntensity: 0.9 }, true)); em.position.set(0.008, 0.0125, 0.0133); camR.add(em);
+    cell.updateMatrixWorld(true); }
+
+  /* ---- THE ARMS MADE CASTINGS: flared collars, parting lines, a seam at each link end, a clipped cable run down the back,
+   * and a machined cap and bolt on every joint face (smooth discs, no thin rims to stair step) ---- */
+  { const aluM = CH.aluMat(K), seamM = K.mat('cast-link-seam', { color: 0x22304a, metalness: 0.3, roughness: 0.5 }, true);
+    const shellM = K.mat('s4-cast-shell-paint', { color: 0xe9e6df, metalness: 0.05, roughness: 0.38, clearcoat: 0.5, clearcoatRoughness: 0.3 }, true);
+    const cableM = K.mat('rubber-cable-sheath', { color: 0x1d2c48, metalness: 0, roughness: 0.55, clearcoat: 0.3 }, true);
+    let armsDone = 0;
+    cell.traverse((arm) => { if (arm.userData.kit !== 'desk_arm') return; armsDone++;
+      const gs = (o) => o.children.filter((c) => c.isGroup);
+      const turret = gs(arm)[0], shoulder = gs(turret)[0], elbow = gs(shoulder)[0], wrist = gs(elbow)[0];
+      [[shoulder, 0.27, 0.06, 0.065], [elbow, 0.25, 0.045, 0.05]].forEach(([g, L, w, d]) => {
+        [0.04, L - 0.035].forEach((y) => { const sm = TXT.roundedBox(w + 0.004, 0.006, d + 0.004, 0.0025, seamM); sm.position.y = y; sm.castShadow = true; g.add(sm); });
+        const c = TXT.tube([[0, 0.025, -d / 2 - 0.004], [0, L * 0.5, -d / 2 - 0.013], [0, L - 0.02, -d / 2 - 0.004]], 0.0048, cableM, { segments: 24, radial: 10 }); c.castShadow = true; g.add(c);
+        [-1, 1].forEach((sx) => { const clip = TXT.roundedBox(0.016, 0.008, 0.012, 0.003, seamM); clip.position.set(0, L * (0.5 + sx * 0.22), -d / 2 - 0.006); g.add(clip); });
+        [0.018, L - 0.016].forEach((y) => { const col = TXT.roundedBox(w + 0.016, 0.03, d + 0.016, 0.012, shellM); col.position.y = y; col.castShadow = true; g.add(col); });
+        [-1, 1].forEach((sx) => { const pl = TXT.roundedBox(0.003, L - 0.08, 0.004, 0.0012, seamM); pl.position.set(sx * (w / 2 + 0.0008), L / 2, 0); g.add(pl); }); });
+      [[shoulder, 0.04, 0.11], [elbow, 0.032, 0.085], [wrist, 0.024, 0.055]].forEach(([g, r, len]) => {
+        [-1, 1].forEach((sx) => { const cap = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.66, r * 0.7, 0.005, 64), aluM); cap.rotation.z = Math.PI / 2; cap.position.x = sx * (len / 2 + 0.002); cap.castShadow = true; g.add(cap);
+          const bolt = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.2, r * 0.2, 0.004, 24), seamM); bolt.rotation.z = Math.PI / 2; bolt.position.x = sx * (len / 2 + 0.005); g.add(bolt); }); }); });
+    if (armsDone !== 2) throw new Error('expected two arms to finish, found ' + armsDone);
+    cell.updateMatrixWorld(true); }
+
+  /* ---- HONEST: exactly FIG.cameras camera bodies in the scene, one at top, bottom and each wrist ---- */
+  { const cams = []; R.scene.traverse((o) => { if (o.userData && o.userData.kit === 'depth_camera') cams.push(o); });
+    if (cams.length !== FIG.cameras) throw new Error('the scene builds ' + cams.length + ' camera bodies, FIG.cameras says ' + FIG.cameras);
+    const named = [cell.userData.topCam, cell.userData.bottomCam, cell.userData.wristL, cell.userData.wristR];
+    if (named.some((c) => cams.indexOf(c) < 0) || new Set(named).size !== FIG.cameras) throw new Error('a camera is not at top, bottom, left wrist and right wrist');
+    R.scene.traverse((o) => { if (!o.isMesh || !o.material || o.material.name !== 'lm-accent') return; let p = o, ok = false; while (p) { if (p === tape) ok = true; p = p.parent; } if (!ok) throw new Error('lime off the memory tape'); }); }
+
+  /* ---- CAMERA: searched, not guessed. Every candidate stands in front of the right wrist camera; the kept one shows all
+   * FIG.cameras bodies inside the picture band above the type, sees the bottom camera through the panel, and makes the right
+   * wrist camera the biggest of the four. ---- */
+  const camFwd = new THREE.Vector3(0, 0, 1).transformDirection(camR.matrixWorld).normalize();
+  const flat = new THREE.Vector3(camFwd.x, 0, camFwd.z).normalize();
+  const CAMS = [cell.userData.topCam, cell.userData.bottomCam, cell.userData.wristL, camR];
+  /* round 3: the lens comes in on the right wrist. Every body must land in the frame and clear of the type's corner (lower
+   * left), the right wrist camera sits in the right half and is the biggest by far, the top camera stays high on its mast,
+   * and the table's front edge falls into the lower third so the bench runs under the type */
+  const BAND = { x0: 34, x1: 1046, y0: 110, y1: 1290 };
+  const TYPE = { x1: 760, y0: 860 };
+  const wp = (o) => { const v = new THREE.Vector3(); o.getWorldPosition(v); return v; };
+  const pts = CAMS.map(wp);
+  const mastTop = new THREE.Vector3(0, H + 0.53, -0.4 + 0.03).applyMatrix4(cell.matrixWorld);
+  const benchFront = new THREE.Vector3(0, H, 0.4).applyMatrix4(cell.matrixWorld);
+  const ray = new THREE.Raycaster(), meshes = []; R.scene.traverse((m) => { if (m.isMesh && m.visible && !(m.material && m.material.transparent && m.material.opacity < 0.5)) meshes.push(m); });
+  const seen = (from, cam) => { const t = new THREE.Vector3(0, 0.0125, 0.012).applyMatrix4(cam.matrixWorld), d = t.clone().sub(from), L = d.length(); ray.set(from, d.normalize()); ray.far = L; ray.near = 0.01;
+    const h = ray.intersectObjects(meshes, false).filter((x) => x.distance < L - 0.03); if (!h.length) return true; let p = h[0].object; while (p) { if (p === cam) return true; p = p.parent; } return false; };
+  const sizeOf = (cam) => { const a = new THREE.Vector3(-0.045, 0.012, 0.012).applyMatrix4(cam.matrixWorld), b = new THREE.Vector3(0.045, 0.012, 0.012).applyMatrix4(cam.matrixWorld);
+    const p = CH.project(THREE, R, a.toArray()), q = CH.project(THREE, R, b.toArray()); return Math.hypot(p[0] - q[0], p[1] - q[1]); };
+  const inBand = (q) => q[0] >= BAND.x0 && q[0] <= BAND.x1 && q[1] >= BAND.y0 && q[1] <= BAND.y1 && !(q[0] < TYPE.x1 && q[1] > TYPE.y0);
+  let best = null;
+  for (const aimAt of [[820, 560], [860, 620], [780, 500]]) for (let az = -60; az <= 60; az += 6) for (let el = 8; el <= 44; el += 6) for (let dist = 0.26; dist <= 0.9001; dist += 0.04) {
+    const a = az * Math.PI / 180, e = el * Math.PI / 180, dx = flat.x * Math.cos(a) - flat.z * Math.sin(a), dz = flat.z * Math.cos(a) + flat.x * Math.sin(a);
+    const from = new THREE.Vector3(camW.x + dx * dist * Math.cos(e), camW.y + dist * Math.sin(e), camW.z + dz * dist * Math.cos(e));
+    if (from.y < H + 0.08) continue;
+    const toEye = from.clone().sub(camW).normalize(); if (toEye.dot(camFwd) < 0.4) continue;
+    const look = CH.aim(THREE, R, TXT, from.toArray(), camW.toArray(), aimAt[0], aimAt[1], FOV);
+    TXT.frame(R, { fov: FOV, from: from.toArray(), look }); R.camera.updateMatrixWorld(true);
+    const qs = pts.map((v) => CH.project(THREE, R, v.toArray()));
+    const camsIn = qs.filter(inBand).length, out = CAMS.length - camsIn;
+    if (out) continue;
+    const qm = CH.project(THREE, R, mastTop.toArray()), qb = CH.project(THREE, R, benchFront.toArray());
+    const mastOut = (qm[0] < 0 || qm[0] > 1080 || qm[1] < 60) ? 1 : 0;
+    const sz = CAMS.map(sizeOf), small = sz[3] < Math.max(sz[0], sz[1], sz[2]) * 1.6 ? 1 : 0;
+    const rightHalf = qs[3][0] > 600 ? 0 : 2, topHigh = qs[0][1] < 560 ? 0 : 1, benchLow = qb[1] > 1000 ? 0 : 1;
+    /* the right wrist camera's size is the objective; the composition terms only discount it */
+    const score = sz[3] * (1 - 0.12 * (mastOut + small + rightHalf + topHigh + benchLow));
+    if (best && score <= best.score) continue;
+    const hid = CAMS.filter((c) => !seen(from, c)).length; if (hid) continue;
+    const bad = 0;
+    if (!best || score > best.score) best = { camsIn, bad, out, hid, small, rightHalf, topHigh, benchLow, score, from: from.toArray(), look, az, el, dist, sz }; }
+  window.__s4best = best;
+  if (!best) throw new Error('no lens shows all ' + FIG.cameras + ' camera bodies unhidden');
+  if (best.out) throw new Error('the kept lens leaves ' + best.out + ' of ' + FIG.cameras + ' camera bodies out of the picture');
+  if (best.camsIn - best.hid < 3) throw new Error('the best camera shows ' + best.camsIn + ' of ' + FIG.cameras + ' bodies with ' + best.hid + ' hidden: fewer than three read');
+  TXT.frame(R, { fov: FOV, from: best.from, look: best.look }); R.camera.near = 0.02; R.camera.updateProjectionMatrix(); R.camera.updateMatrixWorld(true);
+  const cableMat = K.mat('s4-cable', { color: 0x1b1d2c, metalness: 0, roughness: 0.6 }, true);
+  /* the workstation is stood where the lens sees the open wall left of the cell: the ray through that point of the picture
+   * meets the desk top's height, the group turns its front to the lens, and the projection is checked to land in frame */
+  { const c0 = R.camera.position.clone(); let pick = null;
+    mon.scale.setScalar(0.9);
+    CH.put(wsG, false);
+    for (const sx of [120, 170, 220, 270, 320, 370, 420, 470]) for (const sy of [700, 640, 580, 520, 460, 400, 340, 280]) {
+      const v = new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize();
+      const t = (0.76 - c0.y) / v.y; if (!(t > 0)) continue;
+      const P0 = c0.clone().add(v.clone().multiplyScalar(t));
+      P0.x = Math.max(-ROOM.w / 2 + 0.42, Math.min(ROOM.w / 2 - 0.42, P0.x)); P0.z = Math.max(-ROOM.d / 2 + 0.4, Math.min(ROOM.d / 2 - 0.5, P0.z));
+      if (P0.distanceTo(new THREE.Vector3(0, 0.76, -0.55)) < 0.95) continue;
+      wsG.position.set(P0.x, 0, P0.z);
+      const toCam = new THREE.Vector3(c0.x - P0.x, 0, c0.z - P0.z).normalize(); wsG.rotation.y = Math.atan2(toCam.x, toCam.z); wsG.updateMatrixWorld(true);
+      const rt = CH.rectOf(THREE, R, tower, 0), rm = CH.rectOf(THREE, R, mon, 0);
+      const x0 = Math.min(rt[0], rm[0]), x1 = Math.max(rt[0] + rt[2], rm[0] + rm[2]), y0 = Math.min(rt[1], rm[1]);
+      const over = Math.max(0, 60 - x0) + Math.max(0, x1 - 640) + Math.max(0, 200 - y0) + Math.max(0, Math.max(rt[1] + rt[3], rm[1] + rm[3]) - 860), size = Math.abs(x1 - x0 - 300);
+      if (!pick || over < pick.over - 1 || (Math.abs(over - pick.over) <= 1 && size < pick.size)) pick = { over, size, pos: P0.clone(), ry: wsG.rotation.y, sx, sy }; }
+    if (!pick) throw new Error('no place in the room for the workstation');
+    window.__s4pick = pick;
+    wsG.position.copy(pick.pos).setY(0); wsG.rotation.y = pick.ry; wsG.updateMatrixWorld(true); const P0 = pick.pos;
+    let ws = 0; R.scene.traverse((o) => { if (o.userData && o.userData.workstation) ws++; }); if (ws !== 1) throw new Error('the frame draws ' + ws + ' workstations, the copy says one');
+    const tW = new THREE.Vector3(0, 0.26, 0).applyMatrix4(tower.matrixWorld), mW = new THREE.Vector3(0, 0.3, 0).applyMatrix4(mon.matrixWorld);
+    [tW, mW].forEach((w) => { const q = CH.project(THREE, R, w.toArray()); if (q[0] < 20 || q[0] > 1060 || q[1] < 120 || q[1] > 880) throw new Error('the workstation lands out of frame at ' + q.map(Math.round)); });
+    window.__s4ws = { tower: CH.project(THREE, R, tW.toArray()), mon: CH.project(THREE, R, mW.toArray()), at: P0.toArray() };
+    TXT.contact(R, desk); TXT.contact(R, tower);
+    /* the loom: FIG.cameras leads off the cell's arm base, down to the floor, along it and up the desk's back into the tower */
+    const st = new THREE.Vector3(0.56, H - 0.05, -0.92), tb = new THREE.Vector3(0, 0.2, -0.24).applyMatrix4(tower.matrixWorld);
+    const dkB = new THREE.Vector3(-0.36, 0.0, -0.4).applyMatrix4(wsG.matrixWorld), dkT = new THREE.Vector3(-0.36, 0.7, -0.4).applyMatrix4(wsG.matrixWorld);
+    for (let k = 0; k < FIG.cameras; k++) { const o = (k - (FIG.cameras - 1) / 2) * 0.014;
+      TXT.add(R, TXT.tube([[st.x + o, st.y, st.z], [st.x + o, 0.05, st.z - 0.05], [(st.x + dkB.x) / 2 + o, 0.012, (st.z + dkB.z) / 2 - 0.2], [dkB.x + o, 0.02, dkB.z], [dkT.x + o, dkT.y, dkT.z], [tb.x + o, tb.y, tb.z]], 0.0065, cableMat, { segments: 90 })); } }
+  /* the tape is laid after the camera is chosen: it climbs off the wrist camera's back and runs away to the picture's right,
+   * clear of the toy, down onto the table and off the frame */
+  const layTape = (rt) => {
+    const at = (a, b, y) => new THREE.Vector3(backW.x + rt.x * a, y == null ? backW.y + b : y, backW.z + rt.z * a);
+    const tapePts = [backW.clone(), at(0.03, 0.05), at(0.12, 0.09), at(0.24, 0.05), at(0.34, null, H + 0.03), at(0.46, null, H + 0.004), at(0.7, null, H + 0.004), at(0.9, null, H + 0.004)];
+    const curve = new THREE.CatmullRomCurve3(tapePts, false, 'centripetal');
+    tape = new THREE.Group(); tape.userData.memory = true;
+    { const N = 220, wid = 0.024, pos = [], idx = [], nrm = [];
+      const fr = curve.computeFrenetFrames(N, false);
+      for (let i = 0; i <= N; i++) { const p = curve.getPointAt(i / N), b = fr.binormals[i].clone(), n = fr.normals[i].clone();
+        /* keep the ribbon's face toward the sky: width runs along the horizontal binormal */
+        const side = new THREE.Vector3().crossVectors(fr.tangents[i], new THREE.Vector3(0, 1, 0)); if (side.lengthSq() < 1e-6) side.copy(b); side.normalize();
+        const up = new THREE.Vector3().crossVectors(side, fr.tangents[i]).normalize();
+        [-1, 1].forEach((s) => { pos.push(p.x + side.x * s * wid / 2, p.y + side.y * s * wid / 2, p.z + side.z * s * wid / 2); nrm.push(up.x, up.y, up.z); }); }
+      for (let i = 0; i < N; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3)); g.setIndex(idx);
+      const lime = CH.accentMat(K); lime.side = THREE.DoubleSide;
+      const strip = new THREE.Mesh(g, lime); strip.castShadow = true; strip.receiveShadow = true; tape.add(strip);
+      /* sprocket holes, dark, both edges: the film's vocabulary, never a time mark */
+      const holeM = K.mat('s4-hole', { color: 0x4f7a14, metalness: 0, roughness: 0.7 }, true), L = curve.getLength(), pitch = 0.009, n = Math.floor(L / pitch);
+      const hg = new THREE.BoxGeometry(0.0022, 0.0012, 0.0018), inst = new THREE.InstancedMesh(hg, holeM, n * 2), m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
+      let h = 0;
+      for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, p = curve.getPointAt(t), tg = curve.getTangentAt(t), side = new THREE.Vector3().crossVectors(tg, new THREE.Vector3(0, 1, 0)).normalize(), up = new THREE.Vector3().crossVectors(side, tg).normalize();
+        const basis = new THREE.Matrix4().makeBasis(tg, up, side); q.setFromRotationMatrix(basis);
+        [-1, 1].forEach((s) => { m4.compose(new THREE.Vector3(p.x + side.x * s * 0.0095 + up.x * 0.0004, p.y + side.y * s * 0.0095 + up.y * 0.0004, p.z + side.z * s * 0.0095 + up.z * 0.0004), q, new THREE.Vector3(1, 1, 1)); inst.setMatrixAt(h++, m4); }); }
+      tape.add(inst); }
+    R.scene.add(tape);
+  };
+  { R.camera.updateMatrixWorld(true); const rt = new THREE.Vector3().setFromMatrixColumn(R.camera.matrixWorld, 0); rt.y = 0; rt.normalize(); layTape(rt);
+    const toyBox = new THREE.Box3(); bot.updateMatrixWorld(true); bot.userData.parts.forEach((pt) => { if (pt.visible) toyBox.expandByObject(pt); }); toyBox.expandByScalar(0.008);
+    const tb = new THREE.Box3(); tape.children[0].geometry.computeBoundingBox();
+    const P = tape.children[0].geometry.attributes.position; for (let k = 0; k < P.count; k++) { const v = new THREE.Vector3().fromBufferAttribute(P, k); if (toyBox.containsPoint(v)) throw new Error('the tape runs through the toy'); }
+    R.scene.traverse((o) => { if (!o.isMesh || !o.material || o.material.name !== 'lm-accent') return; let p = o, ok = false; while (p) { if (p === tape) ok = true; p = p.parent; } if (!ok) throw new Error('lime off the memory tape'); }); }
+
+  /* the light: a coloured hemisphere so no shade goes black, the window's key from the left wall */
+  R.scene.add(new THREE.HemisphereLight(new THREE.Color(P.skyMid).lerp(new THREE.Color(0xffffff), 0.35), new THREE.Color(0xe0b070), 1.15));
+  TXT.deckRig(R, CH.rigSpec(W, 4, 4096), Object.assign(CH.rigOpts([0, H, -0.5], { distance: 8, shadowFar: 20, normalBias: 0.01 }), { light: KEY }));
+  CH.unacne(R, 0.01);
+  /* the bottom camera's emitter and the card's glow, so the eyes and the one box read at feed size */
+  { const bc = new THREE.Vector3(); cell.userData.bottomCam.getWorldPosition(bc); CH.lampGlow(THREE, R, [bc.x, bc.y + 0.01, bc.z], 0x9fe8ff, 0.16, 0.6);
+    /* a rim lit glint on one lens of every camera body, so the eye counts them */
+    [cell.userData.topCam, cell.userData.bottomCam, cell.userData.wristL, camR].forEach((c) => { const g = new THREE.Vector3(-0.03, 0.0125, 0.016).applyMatrix4(c.matrixWorld);
+      CH.lampGlow(THREE, R, [g.x, g.y, g.z], 0xdff6ff, c === camR ? 0.028 : 0.04, 0); }); }
+
+  window.__s4 = { wrist: CH.project(THREE, R, [camW.x, camW.y, camW.z]), cell: CH.rectOf(THREE, R, cell, 0) };
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  /* the far wall goes soft behind the type, the way a close lens throws the room out of focus, so no far edge strikes a line */
+  const soften = (sel, pad, px) => { const els = Array.from(document.querySelectorAll(sel)); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    els.forEach((e) => { const b = e.getBoundingClientRect(); x0 = Math.min(x0, b.left); y0 = Math.min(y0, b.top); x1 = Math.max(x1, b.right); y1 = Math.max(y1, b.bottom); });
+    const art = document.getElementById('art'), c = document.createElement('canvas'); c.width = art.width; c.height = art.height; const k = c.getContext('2d');
+    k.filter = 'blur(' + px + 'px)'; k.drawImage(art, 0, 0); k.filter = 'none';
+    const m = document.createElement('canvas'); m.width = art.width; m.height = art.height; const mk = m.getContext('2d');
+    mk.filter = 'blur(' + Math.round(pad) + 'px)'; mk.fillStyle = '#000'; mk.beginPath(); mk.roundRect((x0 - pad * 0.6) * 2, (y0 - pad * 0.6) * 2, (x1 - x0 + pad * 1.2) * 2, (y1 - y0 + pad * 1.2) * 2, 60); mk.fill();
+    k.globalCompositeOperation = 'destination-in'; k.drawImage(m, 0, 0);
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(c, 0, 0); cx.restore(); };
+  soften('.hook', 90, 50);
+  soften('.dek', 90, 56);
+  soften('.tx-site', 60, 40);
+  soften('.src', 40, 18);
+  CH.seat(cx, { a: 0.42, fade: 220 });
+  CH.seat(cx, { sel: '#hook', a: 0.72, fade: 60 });
+  CH.seat(cx, { sel: '.dek', a: 0.72, fade: 50 });
+  CH.seat(cx, { sel: '.kick', a: 0.8, fade: 40 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.55, height: 240 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

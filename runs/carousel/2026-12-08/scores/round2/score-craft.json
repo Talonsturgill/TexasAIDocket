@@ -1,0 +1,17 @@
+{"lens":"craft","round":2,"criteria":[
+{"name":"artwork_craft","weight":0.22,"score":7.0,"why":"Bespoke holds: nine frames differ in world, camera and scale. 01 a showstopper candidate, 05 strong. 02 gripper on a flat off-palette gradient with olive footer washes; 04 subject small in a wide lab, near-black monitor and case, dark lower plate; 07 crude hand, pale thin fills, ticked lime tape reads as a second rule; 09 reels look identical at feed size; 03 cells invisible at feed size and the plinth floats."},
+{"name":"deck_coherence","weight":0.12,"score":7.5,"why":"Spine intact; lime only for RoboTTT's tape; Gear Bot motif evolves. 02's butter and pink sweep sits outside the win family; the tape shrinks to a small roll at the close."},
+{"name":"claim_integrity","weight":0.20,"score":8.0,"why":"Every slide numeral sits in its claim set; finalist throughout; results framed as the authors'. No hard fail."},
+{"name":"story_and_stakes","weight":0.16,"score":6.5,"why":"Who, what and where clear; no Texas decision, body or deadline."},
+{"name":"sequence_and_momentum","weight":0.10,"score":7.5,"why":"Cover earns the swipe, 02 pays, 03 measures, 05 and 07 prove, 09 lands. 04 and 06 could move or merge."},
+{"name":"voice","weight":0.10,"score":7.0,"why":"Clean and on register; some lines read like a paper summary."},
+{"name":"variety","weight":0.10,"score":7.5,"why":"Distinct from the last four decks; research-and-science heavy and a robot arm on November 1st."}],
+"weighted_score":7.28,"hard_fails":[],"ship":false,
+"one_sentence_fix":"Make the encoded figure readable at feed size on 09, 07 and 03.",
+"artwork_weakest_frames":[
+{"slide":2,"problem":"Pedestal gripper floats on an off-palette gradient sweep; muddy olive footer washes.","fix":"Push to a true macro so the pads and grey cell fill half the frame, seat them on the slate work mat, swap the sweep for the win teal and butter."},
+{"slide":7,"problem":"Crude hand, pale thin fills that do not read at 432 px, ticked lime tape beside the rule reads as a second rule.","fix":"Move the lime tape off the rule's edge and set the two fills as thick saturated inlays across the rule face."},
+{"slide":9,"problem":"Reels read as one size at feed size; lime roll an afterthought.","fix":"Use a small hub so the 8 to 5 step is obvious and bring the lime reel forward."},
+{"slide":4,"problem":"Subject small in a wide lab; near-black slabs; dark lower plate.","fix":"Reframe close on the right wrist camera and let the bench run into the lower third."},
+{"slide":3,"problem":"Cells read as solid stripes; plinth floats with a smudged halo behind the type.","fix":"Deepen the cell deboss with a raking key and set the plinth on a visible floor."}],
+"top_defects":["09 reels identical at feed size","07 fills illegible and tape reads as a second rule","02 object on an off-palette gradient","04 subject lost in a wide shot","03 cells invisible"]}

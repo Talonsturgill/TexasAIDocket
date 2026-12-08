@@ -1,0 +1,16 @@
+{"lens":"integrity","round":2,"criteria":[
+{"name":"artwork_craft","weight":0.22,"score":7.3,"why":"Rendered scenes with colour and contact; 1, 5 and 9 hold. 7 fills unreadable as 83 against 53 with pills off the bars and a primitive hand; 2 a gripper in a pastel gradient; 8 piles unlabelled; 6 leans to a diagram."},
+{"name":"deck_coherence","weight":0.12,"score":7.5,"why":"Spine holds; lime one meaning; Gear Bot grows. 2's pastel sweep and 8's paper studio sit outside."},
+{"name":"claim_integrity","weight":0.20,"score":7.0,"why":"Every numeral traces and sources are primary. Looser: slide 9 headline drops 'for each task' and the GR00T N1.7 base (c28); slide 6 'Shown a person once' and 'One video' rest on claim text, not quotes; slide 8 counts finalists against submissions and 'drawn to illustrate' blurs exact counts."},
+{"name":"story_and_stakes","weight":0.16,"score":6.5,"why":"What and who clear; Texas tie thin; no body, decision or next step."},
+{"name":"sequence_and_momentum","weight":0.10,"score":7.0,"why":"Cover earns the swipe; 4 a detour; the Austin beat lands second to last."},
+{"name":"voice","weight":0.10,"score":7.0,"why":"Clean and attributed; academic more than Texan."},
+{"name":"variety","weight":0.10,"score":7.0,"why":"Research heavy; no. 84 also robots with a lime accent; fresh bench treatment."}],
+"weighted_score":7.046,"hard_fails":[],"ship":false,
+"one_sentence_fix":"Rewrite slide 9's headline to say the hours were for each of three tasks, on top of NVIDIA's GR00T N1.7.",
+"artwork_weakest_frames":[
+{"slide":7,"problem":"83 against 53 unreadable; pills float off the bars; lime tape reads as a third bar; lumpy hand.","fix":"Flatten the camera on the rule, seat each pill at its fill's end, move the lime tape away from the rule."},
+{"slide":2,"problem":"Gripper in a pastel gradient no other frame uses; dark footer band.","fix":"Put the gripper on the cobalt and teal bench in a macro crop; drop the pastel sky."},
+{"slide":8,"problem":"Piles carry no labels; dark teal wash under the type works as a plate.","fix":"Seat accent pills on each pile and order them by size on one sightline."},
+{"slide":6,"problem":"Flat top down grid reads as a diagram; even light.","fix":"Rake the camera with one side key so modules cast directional shadows."}],
+"top_defects":["Slide 9 headline drops 'for each task' and the GR00T base","Slide 6 person and video phrases rest on claim text","Slide 8 finalists against submissions; drawn to illustrate blurs exact counts","Slide 7 bars unreadable","Slide 2 pastel sweep","Thin Texas stake"]}

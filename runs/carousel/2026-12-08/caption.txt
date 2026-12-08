@@ -1,0 +1,11 @@
+How long does a robot remember?
+
+About five minutes, if it runs RoboTTT. That is the paper's reading of 8K timesteps at 30 Hz, which the authors call three orders of magnitude beyond state-of-the-art policies. The deck lays that memory out as a length of tape.
+
+NVIDIA, Stanford and UT Austin built it. UT's Yuke Zhu co-advised the paper. It was one of six Best Paper finalists when the Conference on Robot Learning came to Austin for the first time.
+
+In the authors' lab it finished a ten stage assembly that no baseline ever completed. Pushed mid task, it succeeded in 83% of trials against 53% for the best short memory baseline.
+
+The authors say longer memory costs more to train and the robot doesn't handle every failure mode in deployment. Nothing in the record shows it at work in Texas. What does five minutes of memory do on a job nobody recorded for it?
+
+#UTAustin #CoRL2026 #RobotLearning

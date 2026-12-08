@@ -1,0 +1,218 @@
+{
+ "weighted_score": 6.95,
+ "judges": [
+  7.0,
+  7.076,
+  6.77
+ ],
+ "spread": 0.306,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.0,
+   "weight": 0.22,
+   "judges": [
+    7.0,
+    6.3,
+    7.0
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.5,
+   "weight": 0.12,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  "claim_integrity": {
+   "score": 7.5,
+   "weight": 0.2,
+   "judges": [
+    7.5,
+    8.0,
+    7.5
+   ]
+  },
+  "story_and_stakes": {
+   "score": 6.0,
+   "weight": 0.16,
+   "judges": [
+    6.0,
+    6.5,
+    5.5
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.5,
+    7.0
+   ]
+  },
+  "voice": {
+   "score": 6.5,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    6.5,
+    6.0
+   ]
+  },
+  "variety": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.5,
+    6.5
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 1 refused on the threshold, not on a fault, and scored 7.0 against a 8.0 bar. That dissent is carried in the median",
+  "judge 2 refused on the threshold, not on a fault, and scored 7.076 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 6.77 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 1,
+   "score": 7.0,
+   "reason": "judge 1 refused on the threshold, not on a fault, and scored 7.0 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 2,
+   "score": 7.076,
+   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.076 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 3,
+   "score": 6.77,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 6.77 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Primitive block in a yellow void with no contact; hard rectangular wash edge upper right.",
+     "fix": "Seat a real parallel jaw over the slate mat with a contact shadow and feather the wash."
+    },
+    {
+     "judge": 2,
+     "problem": "Jaw and cell float in a gradient with no floor; one padded finger props the cell; hard wash seam at native y 437.",
+     "fix": "Set the wrist base on a sweep floor with a contact shadow, close two padded fingers from both sides, feather the wash seam."
+    },
+    {
+     "judge": 3,
+     "problem": "The pinch reads as a beige stand holding a sign; dark navy blob at the bottom edge.",
+     "fix": "Drop the camera to jaw height and push in so two ribbed pads clamp the grey cell edge on, and replace the dark bottom mass with the lit butter floor carrying the jaw's contact shadow."
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Primitive hand clasping the link; arm base cropped; pills over bar ends.",
+     "fix": "Open palm flat on the link, pull back 15 percent, move the pills to the bars' left starts."
+    },
+    {
+     "judge": 2,
+     "problem": "Mannequin hand holds rather than shoves; frontal rule with no contact; headline outside the safe zone.",
+     "fix": "Lay the rule on the bench in perspective with a contact shadow and raise the type seat clear of the margin."
+    },
+    {
+     "judge": 3,
+     "problem": "Primitive hand with sausage fingers, ambiguous links, lime tape parallel to the steel rule so the frame reads as two rulers, headline outside the safe zone.",
+     "fix": "Press an articulated hand flat on the wrist link's flank and route the lime tape up into the gripper so only one rule lies parallel to the frame."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Flat butter upper left third; the workstation is not drawn.",
+     "fix": "Swing the camera so window light falls on the cell and put a lit tower workstation cabled to the arm base in frame."
+    },
+    {
+     "judge": 2,
+     "problem": "Shot medium wide; flat yellow window; dark blob behind the kicker; heavy bottom wash.",
+     "fix": "Push in on the right wrist camera and give the window a frame and mullions."
+    },
+    {
+     "judge": 3,
+     "problem": "Four cameras a few pixels each at 432 px, flat yellow window rectangle dead, heavy wash plate behind the type.",
+     "fix": "Move the camera to the right wrist so its depth camera fills a quarter of the frame with the top and bottom cameras visible behind it."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Two reams and a fan where four counted piles were planned; torn tops read as a default.",
+     "fix": "Build the four stepped piles with the six nearest the lens and clean cut edges."
+    },
+    {
+     "judge": 2,
+     "problem": "21 shingle and 6 fan merge at 432 px; navy smudges behind kicker and counter.",
+     "fix": "Drop the camera to pile height with a clear gap before the fan; replace the navy smudges with a sky toned wash."
+    },
+    {
+     "judge": 3,
+     "problem": "Only two piles read and the type sits on a large dark teal wash.",
+     "fix": "Lower the camera to pile height and line the four piles stepping down toward the lens."
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Board floats in a cyan void; lime cells do not resolve; the one cell reads as a slot.",
+     "fix": "Put the board on a sweep floor with a contact shadow and raise the lone grey cell on a small lit block."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 3,
+     "problem": "The three reels look near the same size at feed size.",
+     "fix": "Lay the reels flat in plan so the wound radius step reads as three stepped discs."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 1,
+ "rounds": 1,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 1,
+ "rounds_note": "1 of 3 judge card(s) in this invocation had already been scored, so this was a re-combination rather than a scoring round and the round count did not advance. Re-run the judges to score again",
+ "rung": 8.0,
+ "work_order": "no judge found a hard fail, and the median 6.95 is under this round's rung of 8.0. KEEP EDITING: fix the judges' named defects, re-render and re-score. At the round cap the finished deck ships whatever it scored. Start with the frames the judges charge the art for, in this order, slides 2, 7, 4, 8, 3, 9 (`artwork_weakest_frames`), one concrete change each",
+ "craft_floor": "pending, because a deck under its rung is sent back by the work order first"
+}

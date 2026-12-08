@@ -53,3 +53,27 @@ Three directors pitched THE MEASURE, THE BENCH and THE CITY, and all three argue
 Accent: lime #A3E635, the win tone's own, meaning only RoboTTT's own remembered history. The chassis builds seven models the kit lacks: depth_camera, desk_arm, bimanual_cell, gear_bot, memory_tape, tape_reel and snap_board.
 
 Caption room: A (the before and after, Ledger) against B (the plain question, Question and answer). The critic took B with three fixes: its close moved from asking the open question (December 7th's close) to pointing at the record, "No source" became "Nothing in the record", and the deck line stayed. A dropped c16's "about" above the fold and turned c12's single step baseline into the only baseline.
+
+## Gate status
+
+<!-- gate-status:begin -->
+| gate | status | detail |
+|---|---|---|
+| claims         | PASS   | 29 verified claim(s) |
+| render         | PASS   | 9 slide(s) |
+| qa             | PASS   | 9 slide(s), zero fails, zero warns |
+| aggregates     | PASS   | 11 declaration(s), 27 numeric phrase(s) in the render, all re-derived |
+| assembly       | PASS   | 9 slide(s), 6.39 MB, vector |
+| score          | WARN   | 7.23 at the round cap after 3 round(s), the finished deck ships; 8.0 top rung, shortfall named |
+| labels         | ABSENT | label_report.json not written yet. Run scripts/carousel/label_guard.py <run-dir> |
+| quantifiers    | ABSENT | quantifier_report.json not written yet. Run scripts/carousel/quantifier_check.py <run-dir> |
+| verbatim       | ABSENT | verbatim_report.json not written yet. Run scripts/carousel/verbatim_check.py --date <date> |
+| dossiers       | PASS   | 35,247 chars planned |
+| caption        | PASS   | 158 words |
+| craft floor    | PASS   | 9 frame(s), median 1623, floor 292 |
+| plan vs render | WARN   | 0 of 72 acceptance item(s) checkable |
+| texan          | WARN   | places Austin / body NO / deadline NO / next step NO |
+| absences       | WARN   | 0 of 4 scoped to a named document, 4 unscoped |
+| numerals       | PASS   | 15 numeral(s) over 9 frame(s), every one reachable |
+| completion     | PASS   | the deck shipped |
+<!-- gate-status:end -->

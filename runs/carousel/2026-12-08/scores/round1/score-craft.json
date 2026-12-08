@@ -1,0 +1,17 @@
+{"lens":"craft","round":1,"criteria":[
+{"name":"artwork_craft","weight":0.22,"score":6.3,"why":"Three strong frames (01, 05, 09). Four frames have subjects floating in a gradient or void: 02 jaw with no floor and one padded finger, 03 board in a cyan void with cells that do not resolve, 07 mannequin hand and frontal rule, 08 piles merging at 432 px. 04 shot medium wide with a flat yellow window. Per frame 01 7.5, 02 5.5, 03 6, 04 6.5, 05 7.5, 06 7, 07 6, 08 6.5, 09 7.5."},
+{"name":"deck_coherence","weight":0.12,"score":7.5,"why":"Spine holds, lime meaning RoboTTT's memory on 01, 03, 04, 05, 07, 09. Planned amber close on 09 renders ultramarine. 01, 04 and 09 share the arm pair at similar heights."},
+{"name":"claim_integrity","weight":0.20,"score":8.0,"why":"Every numeral checked traces to claims; finalist never winner; limits stated. Caption's 'cell by cell' is not resolved on 03; 'longest task in the paper' against c19's 'longest-horizon task'."},
+{"name":"story_and_stakes","weight":0.16,"score":6.5,"why":"Who, what and where named; Texas stake stays general with nothing a reader can do next."},
+{"name":"sequence_and_momentum","weight":0.10,"score":7.5,"why":"Cover earns the swipe, 03 is the turn, 04 could be cut."},
+{"name":"voice","weight":0.10,"score":6.5,"why":"Three deks describe the drawing rather than the subject (05, 07, 08), British 'colour'."},
+{"name":"variety","weight":0.10,"score":7.5,"why":"Win tone and lime tape diverge from the last four decks; robot arm over a work surface echoes the November 1st foundry deck."}],
+"weighted_score":7.076,"hard_fails":[],"ship":false,
+"one_sentence_fix":"Put every floating object on real ground with sweep floors and contact shadows under 02, 03 and 08, and lay the 07 rule flat on the bench in perspective.",
+"artwork_weakest_frames":[
+{"slide":2,"problem":"Jaw and cell float in a gradient with no floor; one padded finger props the cell; hard wash seam at native y 437.","fix":"Set the wrist base on a sweep floor with a contact shadow, close two padded fingers from both sides, feather the wash seam."},
+{"slide":3,"problem":"Board floats in a cyan void; lime cells do not resolve; the one cell reads as a slot.","fix":"Put the board on a sweep floor with a contact shadow and raise the lone grey cell on a small lit block."},
+{"slide":7,"problem":"Mannequin hand holds rather than shoves; frontal rule with no contact; headline outside the safe zone.","fix":"Lay the rule on the bench in perspective with a contact shadow and raise the type seat clear of the margin."},
+{"slide":8,"problem":"21 shingle and 6 fan merge at 432 px; navy smudges behind kicker and counter.","fix":"Drop the camera to pile height with a clear gap before the fan; replace the navy smudges with a sky toned wash."},
+{"slide":4,"problem":"Shot medium wide; flat yellow window; dark blob behind the kicker; heavy bottom wash.","fix":"Push in on the right wrist camera and give the window a frame and mullions."}],
+"top_defects":["Four frames float in a void (02, 03, 07, 08)","03 dek promises countable cells the render does not resolve","07 primitive hand and frontal rule","Navy smudge plates on pale grounds and a wash seam on 02","Deks on 05, 07, 08 describe the drawing","Planned amber close on 09 rendered ultramarine"]}

@@ -1,0 +1,221 @@
+{
+ "weighted_score": 7.224,
+ "judges": [
+  7.046,
+  7.28,
+  7.14
+ ],
+ "spread": 0.234,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.2,
+   "weight": 0.22,
+   "judges": [
+    7.3,
+    7.0,
+    7.2
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.5,
+   "weight": 0.12,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  "claim_integrity": {
+   "score": 8.0,
+   "weight": 0.2,
+   "judges": [
+    7.0,
+    8.0,
+    8.5
+   ]
+  },
+  "story_and_stakes": {
+   "score": 6.5,
+   "weight": 0.16,
+   "judges": [
+    6.5,
+    6.5,
+    6.0
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.5,
+    7.0
+   ]
+  },
+  "voice": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.0,
+    6.5
+   ]
+  },
+  "variety": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.5,
+    6.5
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 1 refused on the threshold, not on a fault, and scored 7.046 against a 8.0 bar. That dissent is carried in the median",
+  "judge 2 refused on the threshold, not on a fault, and scored 7.28 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 7.14 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 1,
+   "score": 7.046,
+   "reason": "judge 1 refused on the threshold, not on a fault, and scored 7.046 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 2,
+   "score": 7.28,
+   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.28 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 3,
+   "score": 7.14,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.14 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "contested": [
+  "claim_integrity"
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Gripper in a pastel gradient no other frame uses; dark footer band.",
+     "fix": "Put the gripper on the cobalt and teal bench in a macro crop; drop the pastel sky."
+    },
+    {
+     "judge": 2,
+     "problem": "Pedestal gripper floats on an off-palette gradient sweep; muddy olive footer washes.",
+     "fix": "Push to a true macro so the pads and grey cell fill half the frame, seat them on the slate work mat, swap the sweep for the win teal and butter."
+    },
+    {
+     "judge": 3,
+     "problem": "Gripper and card small in an off-palette gradient void.",
+     "fix": "True macro filling 60 percent of the frame on the win teal sweep."
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "83 against 53 unreadable; pills float off the bars; lime tape reads as a third bar; lumpy hand.",
+     "fix": "Flatten the camera on the rule, seat each pill at its fill's end, move the lime tape away from the rule."
+    },
+    {
+     "judge": 2,
+     "problem": "Crude hand, pale thin fills that do not read at 432 px, ticked lime tape beside the rule reads as a second rule.",
+     "fix": "Move the lime tape off the rule's edge and set the two fills as thick saturated inlays across the rule face."
+    },
+    {
+     "judge": 3,
+     "problem": "83 and 53 fills thin and pale; cartoon hand.",
+     "fix": "Thicker high contrast butter fills in a dark slate channel; crop the hand to the cuff."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Subject small in a wide lab; near-black slabs; dark lower plate.",
+     "fix": "Reframe close on the right wrist camera and let the bench run into the lower third."
+    },
+    {
+     "judge": 3,
+     "problem": "Focal never resolves; black monitor box; dead lower third.",
+     "fix": "Close on the right wrist camera; cut the monitor and desk."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Reels read as one size at feed size; lime roll an afterthought.",
+     "fix": "Use a small hub so the 8 to 5 step is obvious and bring the lime reel forward."
+    },
+    {
+     "judge": 3,
+     "problem": "Reels look nearly identical at feed size.",
+     "fix": "Side light so the diameters cast different shadows; camera closer so the reels own the lower half."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Piles carry no labels; dark teal wash under the type works as a plate.",
+     "fix": "Seat accent pills on each pile and order them by size on one sightline."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Flat top down grid reads as a diagram; even light.",
+     "fix": "Rake the camera with one side key so modules cast directional shadows."
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Cells read as solid stripes; plinth floats with a smudged halo behind the type.",
+     "fix": "Deepen the cell deboss with a raking key and set the plinth on a visible floor."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 2,
+ "rounds": 2,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 2,
+ "rung": 7.7,
+ "work_order": "no judge found a hard fail, and the median 7.224 is under this round's rung of 7.7. KEEP EDITING: fix the judges' named defects, re-render and re-score. At the round cap the finished deck ships whatever it scored. Start with the frames the judges charge the art for, in this order, slides 2, 7, 4, 9, 8, 6, 3 (`artwork_weakest_frames`), one concrete change each",
+ "craft_floor": "pending, because a deck under its rung is sent back by the work order first"
+}

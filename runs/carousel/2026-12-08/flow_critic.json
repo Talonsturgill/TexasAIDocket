@@ -1,0 +1,28 @@
+{
+ "verdict": "revise",
+ "predicted_artwork_score": 6.6,
+ "the_turn": "Slide 3, 8K as a physical length against 1K and against one.",
+ "must_fix_applied": {
+  "1": "headline says robot model; sill stripe cooled to teal; toy green to coral",
+  "2": "face pane repainted, jaw rebuilt as a pinch on one wrist, floor deepened to marigold, toy green to coral",
+  "3": "grey one cell on the mat, grey run at tape width, oak deck with contact, moire removed",
+  "4": "camera pulled back to show all four camera bodies, opaque mat, cast-shell arms, type seated, window warmed",
+  "5": "toy green to coral through the chassis",
+  "7": "palm on the wrist flank, brass gears, lime tape lifted out of a shadow overlay",
+  "8": "butter to teal sweep, lower camera, contact shadows",
+  "9": "shared flange reels square to camera, cast-shell arms, warmer key"
+ },
+ "not_applied": [
+  "5: 'longest task in the paper' kept, c19 quotes 'our longest-horizon task'",
+  "8: type seated with CH.seat rather than TXLOOK.typeWash"
+ ],
+ "weakest_frames": [
+  4,
+  2,
+  7,
+  3,
+  8,
+  9
+ ],
+ "showstopper_frame": 5
+}

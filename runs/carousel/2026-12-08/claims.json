@@ -1,0 +1,328 @@
+{
+ "claims": [
+  {
+   "id": "c1",
+   "text": "The Conference on Robot Learning was held in Austin for the first time in 2026.",
+   "quote": "in 2026 it came to Austin for the first time",
+   "url": "https://www.cs.utexas.edu/news/2026/ut-computer-science-puts-austin-center-global-robotics-corl-2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "UTCS News, UT Computer Science Puts Austin at the Center of Global Robotics at CoRL 2026, December 1st, 2026"
+  },
+  {
+   "id": "c2",
+   "text": "CoRL 2026 drew nearly 5,000 attendees from around the world.",
+   "quote": "drew nearly 5,000 attendees from across the globe",
+   "url": "https://www.cs.utexas.edu/news/2026/ut-computer-science-puts-austin-center-global-robotics-corl-2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "UTCS News, UT Computer Science Puts Austin at the Center of Global Robotics at CoRL 2026, December 1st, 2026"
+  },
+  {
+   "id": "c3",
+   "text": "The conference received a record 2,094 paper submissions and accepted 687 of them.",
+   "quote": "A record 2,094 papers were submitted and 687 accepted",
+   "url": "https://www.cs.utexas.edu/news/2026/ut-computer-science-puts-austin-center-global-robotics-corl-2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "UTCS News, UT Computer Science Puts Austin at the Center of Global Robotics at CoRL 2026, December 1st, 2026"
+  },
+  {
+   "id": "c4",
+   "text": "UT Austin professor Yuke Zhu co-advised the RoboTTT paper.",
+   "quote": "Zhu co-advised RoboTTT: Context Scaling for Robot Policies",
+   "url": "https://www.cs.utexas.edu/news/2026/ut-computer-science-puts-austin-center-global-robotics-corl-2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "UTCS News, UT Computer Science Puts Austin at the Center of Global Robotics at CoRL 2026, December 1st, 2026"
+  },
+  {
+   "id": "c5",
+   "text": "RoboTTT was a joint project of NVIDIA, Stanford and UT Austin.",
+   "quote": "a collaboration among NVIDIA, Stanford and UT Austin",
+   "url": "https://www.cs.utexas.edu/news/2026/ut-computer-science-puts-austin-center-global-robotics-corl-2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "UTCS News, UT Computer Science Puts Austin at the Center of Global Robotics at CoRL 2026, December 1st, 2026"
+  },
+  {
+   "id": "c6",
+   "text": "RoboTTT was one of just 21 papers picked for an oral presentation at the conference.",
+   "quote": "one of just 21 papers selected for an oral presentation",
+   "url": "https://www.cs.utexas.edu/news/2026/ut-computer-science-puts-austin-center-global-robotics-corl-2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "UTCS News, UT Computer Science Puts Austin at the Center of Global Robotics at CoRL 2026, December 1st, 2026"
+  },
+  {
+   "id": "c7",
+   "text": "RoboTTT was one of six finalists for the conference's Best Paper Awards.",
+   "quote": "one of six finalists for the conference\u2019s Best Paper Awards",
+   "url": "https://www.cs.utexas.edu/news/2026/ut-computer-science-puts-austin-center-global-robotics-corl-2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "UTCS News, UT Computer Science Puts Austin at the Center of Global Robotics at CoRL 2026, December 1st, 2026"
+  },
+  {
+   "id": "c8",
+   "text": "Roberto Mart\u00edn-Mart\u00edn, who directs UT's Robot Interactive Intelligence Lab, gave the conference's final early career keynote, called Learning Without Starting Over.",
+   "quote": "delivered the final early career keynote, titled Learning Without Starting Over",
+   "url": "https://www.cs.utexas.edu/news/2026/ut-computer-science-puts-austin-center-global-robotics-corl-2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "UTCS News, UT Computer Science Puts Austin at the Center of Global Robotics at CoRL 2026, December 1st, 2026"
+  },
+  {
+   "id": "c9",
+   "text": "RoboTTT lets a robot policy draw on its last 8K timesteps of what it has seen and done.",
+   "quote": "scale visuomotor context to 8K timesteps",
+   "url": "https://arxiv.org/abs/2607.15275",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "arXiv abstract 2607.15275, RoboTTT: Context Scaling for Robot Policies"
+  },
+  {
+   "id": "c10",
+   "text": "The authors say this longer memory comes without making the robot slower to respond.",
+   "quote": "without growing inference latency",
+   "url": "https://arxiv.org/abs/2607.15275",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "arXiv abstract 2607.15275, RoboTTT: Context Scaling for Robot Policies"
+  },
+  {
+   "id": "c11",
+   "text": "The authors describe that context length as three orders of magnitude beyond state-of-the-art policies.",
+   "quote": "three orders of magnitude beyond state-of-the-art policies",
+   "url": "https://arxiv.org/abs/2607.15275",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "medium",
+   "document": "arXiv abstract 2607.15275, RoboTTT: Context Scaling for Robot Policies"
+  },
+  {
+   "id": "c12",
+   "text": "On the authors' real robot tasks RoboTTT improved overall performance by 87% over the same model using a single step of context.",
+   "quote": "improves overall performance by 87% over the single-step context baseline",
+   "url": "https://arxiv.org/abs/2607.15275",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "arXiv abstract 2607.15275, RoboTTT: Context Scaling for Robot Policies"
+  },
+  {
+   "id": "c13",
+   "text": "Training with 8K timesteps beat the same model pretrained with 1K timesteps by 62%.",
+   "quote": "outperforms the same model pretrained with 1K timesteps by 62%",
+   "url": "https://arxiv.org/abs/2607.15275",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "arXiv abstract 2607.15275, RoboTTT: Context Scaling for Robot Policies"
+  },
+  {
+   "id": "c14",
+   "text": "RoboTTT fully completed an assembly task of ten stages lasting five minutes, which no baseline model ever finished.",
+   "quote": "fully completes a five-minute, ten-stage assembly task, which no baseline ever does",
+   "url": "https://arxiv.org/abs/2607.15275",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "arXiv abstract 2607.15275, RoboTTT: Context Scaling for Robot Policies"
+  },
+  {
+   "id": "c15",
+   "text": "Part of the model keeps learning on the job, with some of its parameters updated by gradient descent while the robot runs as well as in training.",
+   "quote": "parameters updated by gradient descent during both training and inference",
+   "url": "https://arxiv.org/abs/2607.15275",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "arXiv abstract 2607.15275, RoboTTT: Context Scaling for Robot Policies"
+  },
+  {
+   "id": "c16",
+   "text": "The paper says 8K timesteps is about five minutes of robot control at 30 Hz.",
+   "quote": "8K timesteps (about five minutes at 30 Hz control)",
+   "url": "https://arxiv.org/html/2607.15275",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "arXiv 2607.15275v1, RoboTTT: Context Scaling for Robot Policies, full paper"
+  },
+  {
+   "id": "c17",
+   "text": "The tests ran on a bimanual tabletop robot called YAM, with four cameras on the top, the bottom and each wrist.",
+   "quote": "YAM bimanual tabletop robot with four RealSense D405 cameras (top, bottom, left wrist, right wrist)",
+   "url": "https://arxiv.org/html/2607.15275",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "arXiv 2607.15275v1, RoboTTT: Context Scaling for Robot Policies, full paper"
+  },
+  {
+   "id": "c18",
+   "text": "The model ran on a single workstation with an NVIDIA RTX 5090 GPU, controlling the robot at 30 Hz.",
+   "quote": "Inference runs on a workstation with an NVIDIA RTX 5090 GPU, at a control frequency of 30",
+   "url": "https://arxiv.org/html/2607.15275",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "arXiv 2607.15275v1, RoboTTT: Context Scaling for Robot Policies, full paper"
+  },
+  {
+   "id": "c19",
+   "text": "The longest test task, Gear Bot, is an assembly of ten stages that takes five minutes.",
+   "quote": "ten-stage assembly spanning five minutes, our longest-horizon task.",
+   "url": "https://arxiv.org/html/2607.15275",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "arXiv 2607.15275v1, RoboTTT: Context Scaling for Robot Policies, full paper"
+  },
+  {
+   "id": "c20",
+   "text": "In the Pup Go Car task the robot assembles a toy vehicle, in episodes averaging two minutes.",
+   "quote": "toy vehicle assembly, 2-minute average episodes.",
+   "url": "https://arxiv.org/html/2607.15275",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "arXiv 2607.15275v1, RoboTTT: Context Scaling for Robot Policies, full paper"
+  },
+  {
+   "id": "c21",
+   "text": "The training data was 8, 6 and 5 hours of real robot recordings for the three tasks.",
+   "quote": "For each task, we collect 8, 6, and 5 hours of real-robot data",
+   "url": "https://arxiv.org/html/2607.15275",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "arXiv 2607.15275v1, RoboTTT: Context Scaling for Robot Policies, full paper"
+  },
+  {
+   "id": "c22",
+   "text": "Shown a single video of a person doing a task, the robot copied it in 6 of 10 trials.",
+   "quote": "succeeding in 6 of 10 trials",
+   "url": "https://arxiv.org/html/2607.15275",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "arXiv 2607.15275v1, RoboTTT: Context Scaling for Robot Policies, full paper"
+  },
+  {
+   "id": "c23",
+   "text": "In the Circuit task every run used the same prompt.",
+   "quote": "Every Circuit rollout uses the same prompt",
+   "url": "https://research.nvidia.com/labs/gear/robottt/",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "NVIDIA GEAR, RoboTTT project page"
+  },
+  {
+   "id": "c24",
+   "text": "When people pushed or disturbed it, RoboTTT succeeded in 83% of trials against 53% for the best baseline with short memory.",
+   "quote": "Under external perturbations, it succeeds in 83% of trials versus 53% for the best short-context baseline.",
+   "url": "https://arxiv.org/html/2607.15275",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "arXiv 2607.15275v1, RoboTTT: Context Scaling for Robot Policies, full paper"
+  },
+  {
+   "id": "c25",
+   "text": "At improving itself during a task the model did 36% better than the same model not trained to do so.",
+   "quote": "performing 36% better than the same model not trained for this capability",
+   "url": "https://arxiv.org/html/2607.15275",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "arXiv 2607.15275v1, RoboTTT: Context Scaling for Robot Policies, full paper"
+  },
+  {
+   "id": "c26",
+   "text": "The authors state that training on a longer context costs more to train.",
+   "quote": "scaling training context length increases training cost",
+   "url": "https://arxiv.org/html/2607.15275",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "arXiv 2607.15275v1, RoboTTT: Context Scaling for Robot Policies, full paper"
+  },
+  {
+   "id": "c27",
+   "text": "The authors state that the robot still fails in some ways in real use and suggest reinforcement learning as a next step.",
+   "quote": "it does not handle every failure mode encountered in deployment",
+   "url": "https://arxiv.org/html/2607.15275",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "arXiv 2607.15275v1, RoboTTT: Context Scaling for Robot Policies, full paper"
+  },
+  {
+   "id": "c28",
+   "text": "RoboTTT is built on NVIDIA's GR00T N1.7 robot model.",
+   "quote": "we instantiate it on GR00T N1.7",
+   "url": "https://research.nvidia.com/labs/gear/robottt/",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "NVIDIA GEAR, RoboTTT project page"
+  },
+  {
+   "id": "c29",
+   "text": "The paper's one shot imitation result, 6 of 10 trials from one human video, was measured on the Circuit task.",
+   "quote": "One-shot imitation on Circuit",
+   "url": "https://arxiv.org/html/2607.15275",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-08",
+   "confidence": "high",
+   "document": "arXiv 2607.15275v1, RoboTTT: Context Scaling for Robot Policies, full paper, Table 2"
+  }
+ ],
+ "rejected": [
+  {
+   "finding": "Zhu and Peter Stone were the general chairs",
+   "reason": "The UTCS article says two UTCS professors served as General Chairs and that the conference was chaired by Zhu and Stone, but labels neither by that title in one quotable sentence."
+  },
+  {
+   "finding": "One-shot imitation while baselines fail entirely",
+   "reason": "Not checked against the page by the fact check. The deck states no baseline result for one-shot imitation."
+  },
+  {
+   "finding": "Task durations from the NVIDIA project page",
+   "reason": "The project page and the paper give different durations for Pup Go Car and Circuit. Only the paper's figures are used."
+  },
+  {
+   "finding": "Exact dates of CoRL 2026",
+   "reason": "The UTCS article says only four days in November."
+  },
+  {
+   "finding": "RoboTTT won the Best Paper Award",
+   "reason": "UTCS says only that it was one of six finalists. Say finalist, never winner."
+  },
+  {
+   "finding": "Any Texas factory, industrial or commercial deployment",
+   "reason": "Neither source shows one. The robot is a bimanual tabletop lab robot and the tasks are toy and kit assemblies."
+  },
+  {
+   "finding": "Independent confirmation of the 87%, 62%, 83%, 36% and 6 of 10 results",
+   "reason": "None exists. All are the authors' own results on their own tasks, from an arXiv preprint. Copy says the authors report them."
+  },
+  {
+   "finding": "The PDF address for the full paper",
+   "reason": "The fact check read the arXiv HTML render of v1 and cites that address. The showrunner's PDF text matches the same strings."
+  }
+ ]
+}
