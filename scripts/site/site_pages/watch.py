@@ -42,9 +42,9 @@ def grid_page(today: str) -> str:
                 body=body, today=today, canonical="grid/", extra_css="facility.css",
                 extra_ld=[{
                     "@context": "https://schema.org", "@type": "Dataset",
-                    # ONE NODE WITH AN ADDRESS, published by the one publisher node, so Dataset
-                    # Search and answer engines tie the series to the publication by `@id`
-                    # rather than by a name that happens to match.
+                    # ONE NODE WITH AN ADDRESS. Creator and publisher are the plain
+                    # Organization `schema.dataset_agent` gives, because Google's Dataset
+                    # reader rejects the news subtype the `/#org` node now carries.
                     "@id": f"{SITE_URL}/grid/#dataset",
                     "name": "Texas Grid Watch",
                     "description": "Daily settled ERCOT demand: measured hourly load, ERCOT's "
@@ -52,8 +52,8 @@ def grid_page(today: str) -> str:
                                    "fuel. One record per day, append only.",
                     "url": f"{SITE_URL}/grid/",
                     "license": "https://creativecommons.org/licenses/by/4.0/",
-                    "creator": {"@id": f"{SITE_URL}/#org"},
-                    "publisher": {"@id": f"{SITE_URL}/#org"},
+                    "creator": schema.dataset_agent(SCHEMA_CTX),
+                    "publisher": schema.dataset_agent(SCHEMA_CTX),
                     "inLanguage": "en-US",
                     "keywords": ["ERCOT", "Texas grid", "electricity demand",
                                  "data centers", "large load"],
@@ -202,8 +202,8 @@ def water_page(today: str) -> str:
                                    "exclusions are recorded.",
                     "url": f"{SITE_URL}/water/",
                     "license": "https://creativecommons.org/licenses/by/4.0/",
-                    "creator": {"@id": f"{SITE_URL}/#org"},
-                    "publisher": {"@id": f"{SITE_URL}/#org"},
+                    "creator": schema.dataset_agent(SCHEMA_CTX),
+                    "publisher": schema.dataset_agent(SCHEMA_CTX),
                     "spatialCoverage": {"@type": "Place", "name": "Texas, United States"},
                     "distribution": [{"@type": "DataDownload",
                                       "encodingFormat": "application/json",

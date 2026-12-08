@@ -137,6 +137,42 @@ def walk(node, fn):
             walk(v, fn)
 
 
+# GOOGLE'S DATASET READER IS NARROWER THAN SCHEMA.ORG. schema_vocab passes a
+# NewsMediaOrganization as a creator, because schema.org allows any subtype, and Search Console
+# still flagged "Invalid object type" for creator and publisher on December 8th, 2026, the day
+# after `/#org` became one. It refused State under spatialCoverage the same way in August.
+# This holds every Dataset to the types Google's reader takes, resolving an `@id` the way a
+# crawler would, so the next subtype goes red in CI instead of in the owner's inbox.
+DATASET_AGENT_TYPES = ("Organization", "Person")
+
+
+def dataset_agent_problems(nodes: list, where: str = "") -> list:
+    """Every Dataset creator or publisher that is not exactly a Person or an Organization."""
+    by_id = {n["@id"]: n for n in nodes
+             if isinstance(n, dict) and n.get("@id") and n.get("@type")}
+    out = []
+    for n in nodes:
+        if not isinstance(n, dict) or n.get("@type") != "Dataset":
+            continue
+        for field in ("creator", "publisher"):
+            vals = n.get(field)
+            if vals is None:
+                continue
+            for v in vals if isinstance(vals, list) else [vals]:
+                types = []
+                if isinstance(v, dict):
+                    if v.get("@type"):
+                        types.append(v["@type"])
+                    if v.get("@id") in by_id:
+                        types.append(by_id[v["@id"]]["@type"])
+                bad = [t for t in types if t not in DATASET_AGENT_TYPES]
+                if not types or bad:
+                    out.append(f"{where}the Dataset {n.get('name', '')!r} has a {field} typed "
+                               f"{(bad or ['nothing'])[0]}. Google's Dataset reader takes "
+                               f"Person or Organization there and rejects a subtype.")
+    return out
+
+
 def prose_of(node) -> list:
     """Every string on a node that a machine will read back to a person.
 
@@ -189,6 +225,11 @@ def check(verbose: bool = True) -> list:
             bad.append(f"{rel}: carries no structured data at all")
             continue
         n_blocks += sum(len(b) if isinstance(b, list) else 1 for b in bs)
+
+        page_nodes: list = []
+        for b in bs:
+            walk(b, page_nodes.append)
+        bad.extend(dataset_agent_problems(page_nodes, f"{rel}: "))
 
         for b in bs:
             bad.extend(VOCAB.problems(b, f"{rel}: "))
@@ -338,6 +379,22 @@ def self_test() -> int:
        not _v.problems(schema.org_node(CTX)), _v.problems(schema.org_node(CTX)))
 
     ok("schema_vocab's own planted cases all go red", schema_vocab.self_test() == 0)
+
+    news = {"@type": "NewsMediaOrganization", "@id": "https://x/#org", "name": "X"}
+    ok("a Dataset creator pointing at a news subtype by @id is caught",
+       bool(dataset_agent_problems([news, {"@type": "Dataset",
+                                           "creator": {"@id": "https://x/#org"}}])))
+    ok("...and an inline subtype publisher is caught",
+       bool(dataset_agent_problems([{"@type": "Dataset",
+                                     "publisher": {"@type": "NewsMediaOrganization"}}])))
+    ok("...and an inline Organization carrying the news node's @id is caught",
+       bool(dataset_agent_problems([news, {"@type": "Dataset", "creator": {
+           "@type": "Organization", "@id": "https://x/#org"}}])))
+    ok("...and an untyped creator is caught",
+       bool(dataset_agent_problems([{"@type": "Dataset", "creator": {"name": "X"}}])))
+    ok("a plain inline Organization and Person pass",
+       not dataset_agent_problems([{"@type": "Dataset", "creator": {"@type": "Person"},
+                                    "publisher": schema.dataset_agent(CTX)}]))
 
     real = check(verbose=False)
     ok("the built site is clean", not real, "\n      " + "\n      ".join(real[:6]))
