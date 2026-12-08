@@ -124,8 +124,8 @@ slide: 2
 layout: CLOSE_CROP
 primary_image:
   subject: "two rubber gripper pads pinching one grey tape frame cut free, its four panes the four cameras' blurred views"
-  rect: [120, 300, 960, 1050]
-  bleeds: [left, bottom]
+  rect: [330, 520, 740, 1350]
+  bleeds: [bottom]
 accent: none
 claims: [c12, c11, c9]
 type:
@@ -308,8 +308,8 @@ slide: 6
 layout: GRID
 primary_image:
   subject: "ten toy snap circuit boards in a two by five grid, six with every module seated and the lamp lit, four with modules lying loose, under one grey film strip standing for the one human video"
-  rect: [0, 180, 1080, 1180]
-  bleeds: [bottom]
+  rect: [0, 300, 1020, 560]
+  bleeds: [left]
 accent: none
 claims: [c22, c29, c23]
 type:
