@@ -137,7 +137,11 @@ class GitState:
                 # The first one, December 4th, 2026, was refused here because only a date could open
                 # an edition ID, so it never posted.
                 # The velocity lane (owner, December 6th, 2026) posts `velocity-<date>-<1..3>`.
-                and re.fullmatch(r'(?:weekly-|velocity-)?\d{4}-\d{2}-\d{2}(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?', identity['edition_id']),
+                # Telegram alerts (owner, December 6th, 2026) post `alert-<record item or bill move>`, the
+                # same shape post_windows.alert_key accepts. Until December 8th, 2026 this refused every
+                # one, so no alert ever posted and tx-2026-0414 and 0416 never alerted.
+                and (re.fullmatch(r'(?:weekly-|velocity-)?\d{4}-\d{2}-\d{2}(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?', identity['edition_id'])
+                     or re.fullmatch(r'alert-[a-z0-9][a-z0-9-]{2,90}', identity['edition_id'])),
                 'invalid edition identity')
         require(identity['user'] == 'default',
                 'delivery profile mismatch')
