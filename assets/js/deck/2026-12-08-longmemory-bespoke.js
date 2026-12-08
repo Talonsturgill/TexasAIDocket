@@ -13,7 +13,8 @@
  * THE ACCENT, N.ACCENT below, with its ONE meaning written in out/2026-12-08/accent.json and copied word for word into every
  * brief.
  *
- * THE MODELS. Four the kit lacks are built below (depth_camera, desk_arm, bimanual_cell, gear_bot). Everything else is a kit
+ * THE MODELS. Seven the kit lacks are built below (depth_camera, desk_arm, bimanual_cell, gear_bot, memory_tape, tape_reel,
+ * snap_board). Everything else is a kit
  * model in ARSENAL.md. No legible text, no logo, no likeness of a real person, no humanoid face, no maker's exact design.
  * Every count a frame draws is read from window.FIG in the frame's own code.
  */
@@ -27,14 +28,14 @@
     sky: { preset: "v2win" },
     ground: "#d9cbb4",
     material: "#e9e6df",
-    accent: "#F2B33D",
+    accent: "#A3E635",
     grade: TXLOOK.grade("win")
   });
 
   var N = {};
   N.KEY_SCALE = 1;
   N.W = 1080; N.H = 1350; N.SEED = 20261208; N.TONE = "win"; N.P = TXLOOK.palette("win"); N.INK = N.P.ink;
-  N.ACCENT = 0xf2b33d;        /* ACCENT_NOTE */
+  N.ACCENT = 0xa3e635;        /* the win tone's lime: RoboTTT's own remembered history, and nothing else */
   N.ALU = 0xb9c0c8; N.PAINT = 0xe9e6df; N.MAT = 0x3b4a66; N.TOY_Y = 0xf2c14e; N.TOY_B = 0x2f8fd8; N.TOY_R = 0xe8553f; N.TOY_G = 0x3fae7a; N.INKLINE = 0x1e2240; N.PAPER = 0xf4ead8; N.OAK = 0xb98a5c;
   N.canvasTex = function (THREE, w, h, paint, repeat) {
     var c = document.createElement("canvas"); c.width = w; c.height = h; var g = c.getContext("2d"); paint(g, w, h);
@@ -173,6 +174,96 @@
         if (o.stages !== parts.length) throw new Error("gear_bot stages " + o.stages + " but built " + parts.length);
         g.userData.parts = parts; g.userData.keepOrigin = true;
         return shade(g);
+      }
+    });
+  };
+  /* MORE MODELS, installed after the first set. Same conventions. */
+  N.installMore = function (K, THREE, TXT) {
+    var M = {
+      joint: K.mat("rb-joint", { color: 0x2b2d3a, metalness: 0.25, roughness: 0.45 }, true),
+      alu: K.mat("rb-alu", { color: 0xb9c0c8, metalness: 1, roughness: 0.32 }, true),
+      paint: K.mat("rb-paint", { color: 0xe9e6df, metalness: 0.05, roughness: 0.38, clearcoat: 0.5, clearcoatRoughness: 0.3 }, true),
+      clear: K.mat("rb-clear", { color: 0xdfe8f2, metalness: 0, roughness: 0.04, transmission: 0.85, thickness: 0.01, transparent: true, opacity: 0.35 }, true)
+    };
+    function shade(g) { g.traverse(function (m) { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; }
+    function toy(hex) { return K.mat("rb-toy-" + hex.toString(16), { color: hex, metalness: 0, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.2 }, true); }
+
+    /* THE MEMORY TAPE: a ribbon `width` wide and `thick` thick with one cell per timestep at `pitch`, each cell a slightly
+     * proud pane between two sprocket rows. layout 'reel' winds `frames` cells on a hub and the outer radius is COMPUTED from
+     * the length (area of the wound annulus = frames x pitch x thick); 'switchback' lays them flat in `folds` equal runs;
+     * 'run' is one straight run; 'single' is one cell cut free. mat overrides the grey film stock (pass CH.accentMat(K) for
+     * the remembered history only). userData.radius (reel), userData.runLength, userData.cells, userData.runs. */
+    K.define("memory_tape", {
+      size: [0.3, 0.035, 0.3],
+      options: { frames: 1000, pitch: 0.012, width: 0.035, thick: 0.0005, hub: 0.05, layout: "reel", folds: 8, gapFold: 0.05, mat: null },
+      note: "A memory tape of `frames` cells: layout reel | switchback | run | single. Reel radius is computed from the length. mat overrides the grey stock.",
+      make: function (o) {
+        var g = new THREE.Group(), stockMat = o.mat || K.mat("lm-film", { color: 0xb9c2bd, metalness: 0.05, roughness: 0.5, clearcoat: 0.3 }, true);
+        var holeMat = M.joint, L = o.frames * o.pitch;
+        if (o.layout === "reel") {
+          var R0 = o.hub, R1 = Math.sqrt(L * o.thick / Math.PI + R0 * R0);
+          var ring = new THREE.Mesh(new THREE.CylinderGeometry(R1, R1, o.width, 96, 1, false), stockMat); ring.position.y = o.width / 2; g.add(ring);
+          var turns = Math.max(1, Math.round((R1 - R0) / o.thick)), step = Math.max(1, Math.round(turns / 24));
+          for (var t = step; t < turns; t += step) { var rr = R0 + t * o.thick; [0, o.width].forEach(function (yy) { var tor = new THREE.Mesh(new THREE.TorusGeometry(rr, 0.0004, 4, 96), holeMat); tor.rotation.x = Math.PI / 2; tor.position.y = yy + (yy ? 0.0002 : -0.0002); g.add(tor); }); }
+          var hubM = new THREE.Mesh(new THREE.CylinderGeometry(R0 * 0.98, R0 * 0.98, o.width * 1.15, 48), M.alu); hubM.position.y = o.width / 2; g.add(hubM);
+          var bore = new THREE.Mesh(new THREE.CylinderGeometry(R0 * 0.3, R0 * 0.3, o.width * 1.2, 24), holeMat); bore.position.y = o.width / 2; g.add(bore);
+          g.userData.radius = R1; g.userData.runLength = L; g.userData.cells = o.frames;
+        } else {
+          var runs = o.layout === "switchback" ? o.folds : 1, per = o.layout === "single" ? 1 : Math.round(o.frames / runs);
+          if (o.layout !== "single" && per * runs !== o.frames) throw new Error("memory_tape: " + o.frames + " frames don't split into " + runs + " equal runs");
+          var runL = per * o.pitch, cellG = new THREE.BoxGeometry(o.pitch * 0.86, o.thick, o.width * 0.62), holeG = new THREE.BoxGeometry(o.pitch * 0.28, o.thick * 1.6, o.width * 0.09);
+          var cells = new THREE.InstancedMesh(cellG, stockMat, per * runs), holes = new THREE.InstancedMesh(holeG, holeMat, per * runs * 2), m4 = new THREE.Matrix4(), k = 0, h = 0;
+          for (var r = 0; r < runs; r++) {
+            var z = r * (o.width + o.gapFold);
+            var strip = new THREE.Mesh(new THREE.BoxGeometry(runL, o.thick * 0.7, o.width), stockMat); strip.position.set(0, o.thick * 0.35, z); g.add(strip);
+            for (var i = 0; i < per; i++) { var x = -runL / 2 + (i + 0.5) * o.pitch;
+              m4.makeTranslation(x, o.thick * 0.9, z); cells.setMatrixAt(k++, m4);
+              m4.makeTranslation(x, o.thick * 0.6, z - o.width * 0.4); holes.setMatrixAt(h++, m4); m4.makeTranslation(x, o.thick * 0.6, z + o.width * 0.4); holes.setMatrixAt(h++, m4); }
+            if (o.layout === "switchback" && r < runs - 1) { var side = r % 2 ? -1 : 1, rad = (o.width + o.gapFold) / 2;
+              var bend = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, o.width * 0.0 + 0.0008, 24, 1, true, 0, Math.PI), stockMat);
+              bend.material.side = THREE.DoubleSide; bend.position.set(side * runL / 2, 0.0004, z + rad); bend.rotation.y = side > 0 ? 0 : Math.PI; bend.scale.set(1, 1, 1); g.add(bend); }
+          }
+          g.add(cells); g.add(holes); g.userData.cells = k; g.userData.runLength = runL; g.userData.runs = runs;
+          if (k !== (o.layout === "single" ? 1 : o.frames)) throw new Error("memory_tape drew " + k + " cells for " + o.frames + " frames");
+        }
+        g.userData.keepOrigin = true; return shade(g);
+      }
+    });
+
+    /* A RECORDING TAPE REEL standing on edge: two clear flanges, a hub, dark wound tape whose AREA is proportional to
+     * `hours` at `areaPerHour` square metres per hour (the radius is computed, never typed). */
+    K.define("tape_reel", {
+      size: [0.24, 0.24, 0.04],
+      options: { hours: 1, areaPerHour: 0.0055, hub: 0.025, width: 0.03 },
+      note: "A reel standing on edge whose wound tape area is hours x areaPerHour. userData.radius, userData.flange.",
+      make: function (o) {
+        var g = new THREE.Group(), r = Math.sqrt(o.hours * o.areaPerHour / Math.PI + o.hub * o.hub), F = Math.max(r * 1.08, r + 0.01);
+        var tape = new THREE.Mesh(new THREE.CylinderGeometry(r, r, o.width * 0.9, 96), K.mat("lm-reeltape", { color: 0x2a2a38, metalness: 0.2, roughness: 0.5 }, true)); tape.rotation.x = Math.PI / 2; tape.position.y = F; g.add(tape);
+        [-1, 1].forEach(function (s) { var fl = new THREE.Mesh(new THREE.CylinderGeometry(F, F, 0.003, 96), M.clear); fl.rotation.x = Math.PI / 2; fl.position.set(0, F, s * o.width / 2); g.add(fl); });
+        var hub = new THREE.Mesh(new THREE.CylinderGeometry(o.hub, o.hub, o.width * 1.1, 32), M.paint); hub.rotation.x = Math.PI / 2; hub.position.y = F; g.add(hub);
+        g.userData.radius = r; g.userData.flange = F; g.userData.keepOrigin = true; return shade(g);
+      }
+    });
+
+    /* A TOY SNAP CIRCUIT BOARD: a pegged baseboard with `n` modules. seated: modules on their studs, the lamp lit;
+     * otherwise they lie loose beside the board, tipped. */
+    K.define("snap_board", {
+      size: [0.25, 0.04, 0.18],
+      options: { seated: true, lit: true, n: 6, seed: 1 },
+      note: "A toy snap circuit board, modules seated (lamp lit) or lying loose beside it.",
+      make: function (o) {
+        var g = new THREE.Group(), r = N.rng(o.seed * 97 + 3), base = TXT.roundedBox(0.25, 0.008, 0.18, 0.004, toy(0xede6d6)); base.position.y = 0.004; g.add(base);
+        for (var i = 0; i < 9; i++) for (var j = 0; j < 7; j++) { var p = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.004, 10), M.alu); p.position.set(-0.1 + i * 0.025, 0.009, -0.075 + j * 0.025); g.add(p); }
+        var cols = [0x2fa58a, 0xffd36a, 0x2f97df, 0xe8553f];
+        for (var k = 0; k < o.n; k++) {
+          var w = 0.05 + (k % 2) * 0.025, m = TXT.roundedBox(w, 0.012, 0.022, 0.004, toy(cols[k % cols.length]));
+          if (o.seated) m.position.set(-0.075 + (k % 3) * 0.075, 0.017, -0.05 + Math.floor(k / 3) * 0.05);
+          else { m.position.set(0.15 + r() * 0.06, 0.006, -0.08 + k * 0.03 + r() * 0.01); m.rotation.set(0, r() * 1.4, (r() - 0.5) * 0.3); }
+          g.add(m);
+        }
+        var dome = new THREE.Mesh(new THREE.SphereGeometry(0.012, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), o.seated && o.lit ? K.mat("lm-lamp", { color: 0xfff3b8, emissive: 0xfff3b8, emissiveIntensity: 1.2 }, true) : M.clear);
+        if (o.seated) dome.position.set(0.075, 0.023, 0.05); else dome.position.set(0.19, 0.004, 0.1); g.add(dome);
+        g.userData.keepOrigin = true; return shade(g);
       }
     });
   };
@@ -322,7 +413,7 @@
   N.boot = async function (THREE, bench, initKit, o) {
     N.T = THREE; await document.fonts.ready; N.start(o);
     var TXT = typeof bench === "function" ? bench(THREE) : bench, K = initKit(THREE, TXT);
-    N.K = K; N.TXT = TXT; N.installKit(K, THREE, TXT);
+    N.K = K; N.TXT = TXT; N.installKit(K, THREE, TXT); N.installMore(K, THREE, TXT);
     return { TXT: TXT, K: K, gl: N.glCanvas(), W: TXT.deckWorld() };
   };
   N.bootFlat = async function (o) { await document.fonts.ready; N.start(o); return document.getElementById("art").getContext("2d"); };
