@@ -84,7 +84,7 @@ accent: '#A3E635'
 claims: [c9, c16, c17, c4, c5]
 type:
   kicker: "About five minutes of memory"
-  hook: "A robot from NVIDIA, Stanford and UT Austin remembers about five minutes"
+  hook: "A robot model from NVIDIA, Stanford and UT Austin remembers about five minutes"
   dek: "RoboTTT carries 8K timesteps of what its cameras saw and its arms did. The paper puts that at about five minutes at 30 Hz."
 job: "THE BENCH AT WORK. Stop. A robot co-advised at UT Austin keeps its last five minutes of seeing and doing, about 8K timesteps, and it is working at a bench right now."
 numerals: []

@@ -151,7 +151,7 @@
      * stage n shows parts 1 to n assembled; userData.parts lists each stage's group so a frame can lift or colour one. */
     K.define("gear_bot", {
       size: [0.16, 0.18, 0.12],
-      options: { stage: 10, stages: 10, colors: [0xf2c14e, 0x2f8fd8, 0xe8553f, 0x3fae7a], accentStage: 0, accentMat: null },
+      options: { stage: 10, stages: 10, colors: [0xf2c14e, 0x2f8fd8, 0xe8553f, 0xff8a6b], accentStage: 0, accentMat: null },
       note: "A toy robot kit built to `stage` of `stages`. userData.parts[i] is stage i+1's group. accentStage paints that stage with accentMat.",
       make: function (o) {
         var g = new THREE.Group(), C = o.colors, parts = [];

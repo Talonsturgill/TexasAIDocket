@@ -12,7 +12,7 @@ Shot: MEDIUM. Type place suggested: bottom left or across the top over the windo
 ## The copy (fixed)
 - kicker: `About five minutes of memory`
 - counter: `01 / 09`
-- headline (verbatim): `A robot from NVIDIA, Stanford and UT Austin remembers about five minutes`
+- headline (verbatim): `A robot model from NVIDIA, Stanford and UT Austin remembers about five minutes`
 - dek (verbatim): `RoboTTT carries 8K timesteps of what its cameras saw and its arms did. The paper puts that at about five minutes at 30 Hz.`
 - claim ids (the `src` furniture): `c9 c16 c17 c4 c5`
 
