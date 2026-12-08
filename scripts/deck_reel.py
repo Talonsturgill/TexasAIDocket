@@ -70,6 +70,19 @@ over speech time by letters, so page breaks land on real pauses; word times insi
 modelled, not force aligned. The band is off on the end card and off when the Reel has no voice.
 Every lane that renders through build() gets it: the deck Reel, the velocity lane and the roundup.
 
+December 8th, 2026, analytics review (Upload-Post, last 30 days, Texas Instagram): every Reel whose
+3-second skip rate was 30 percent or lower reached 675 to 1,383 views, every Reel above 31 percent
+reached 26 to 185, and none of the 22 deck, velocity and roundup Reels got under 30 percent. Only
+the daily film did, and it opens with the picture already moving. These Reels opened on a still
+title card with a "01 / 09" slide counter, a push of 7 percent spread over the whole first slide,
+and the caption band spelling out the headline that was already set large above it. So the opening
+now works like the film's. The cover's art pulls back from OPEN_PULL larger to its framing over
+OPEN_SECONDS, fastest on the first frame, so the picture moves before the first second ends (the
+slow push carries on under it). No slide carries a counter. The band leaves out the cover's
+headline, which is on screen already, and shows only the words that follow it, so the hook is on
+screen once. The cover's words are still fully set on the first frame, so it still works as the
+thumbnail. Every lane gets this: the deck Reel, the velocity lane and the roundup.
+
 Without plates (the plate render failed), it falls back to the released slides whole, centred
 over a blurred copy of themselves, with the same reading-pace holds and the same music.
 It never edits the released artwork's content, never adds a claim, and never exceeds 88 seconds.
@@ -146,6 +159,12 @@ CAP_LINE_H = 1.24
 CAP_MAX_LINES = 2
 CAP_MAX_WORDS = 9
 CAP_HOLD = 0.6                         # a page stays this long after its last word
+
+# The opening (December 8th, 2026). The cover's art starts this much larger and settles into its
+# framing over OPEN_SECONDS, eased out, so the picture is moving from the first frame.
+OPEN_SECONDS = 1.3
+OPEN_PULL = 0.22            # typeset: the plate under the headline
+OPEN_PULL_WHOLE = 0.14      # whole slides: the released slide, words and all, so a gentler move
 
 
 def font(name: str, size: int, axes: dict | None = None) -> ImageFont.FreeTypeFont:
@@ -440,8 +459,9 @@ def readable_accent(hex_colour: str | None) -> tuple[int, int, int]:
     return c
 
 
-def text_layers(kicker: str, counter: str, headline: str, accent) -> list[tuple[Image.Image, int, int, float]]:
-    """(rgba, x, y, appear_delay) for the kicker row and each headline line."""
+def text_layers(kicker: str, headline: str, accent) -> list[tuple[Image.Image, int, int, float]]:
+    """(rgba, x, y, appear_delay) for the kicker row and each headline line. No slide counter: a
+    "01 / 09" in the first frame tells a viewer this is a slideshow before anything has happened."""
     ink, soft = (246, 248, 252, 255), (214, 226, 250, 235)
     out = []
     mf = mono_font(28)
@@ -451,7 +471,6 @@ def text_layers(kicker: str, counter: str, headline: str, accent) -> list[tuple[
     for ch in kicker.upper():       # tracked mono, like the slide's own kicker
         d.text((x, 4), ch, font=mf, fill=soft)
         x += mf.getlength(ch) + 2.2
-    d.text((TEXT_RIGHT - mf.getlength(counter), 4), counter, font=mf, fill=soft)
     out.append((row, 0, KICK_Y, 0.0))
     f, lines, lh = fit_headline(headline)
     for i, line in enumerate(lines):
@@ -599,16 +618,31 @@ def paginate(words: list) -> list:
     return pages
 
 
-def caption_pages(spoken: dict | None, starts: list, end_start: float) -> list:
-    """Every spoken word, paged, timed to its measured take. None spoken, no pages."""
+def shown_prefix(line: str, shown: str | None) -> int:
+    """How many of the line's first words are already on screen as `shown` (0 if the line does
+    not open with exactly those words)."""
+    if not shown:
+        return 0
+    a, b = line.split(), shown.split()
+    return len(b) if b and a[:len(b)] == b else 0
+
+
+def caption_pages(spoken: dict | None, starts: list, end_start: float,
+                  shown: dict | None = None) -> list:
+    """Every spoken word not already on screen, paged, timed to its measured take. `shown` maps a
+    slide index to words set large on that slide (the cover's headline): the band leaves them out
+    and shows the rest of the line at its real time. None spoken, no pages."""
     if not spoken:
         return []
     rate = reel_voice.RATE
     pages = []
-    for line, take, st in zip(spoken["lines"], spoken["takes"], starts):
+    for i, (line, take, st) in enumerate(zip(spoken["lines"], spoken["takes"], starts)):
         if not line or take is None or not len(take):
             continue
-        pages += paginate(time_words(line, np.asarray(take), rate, st + VOICE_LEAD))
+        words = time_words(line, np.asarray(take), rate, st + VOICE_LEAD)
+        words = words[shown_prefix(line, (shown or {}).get(i)):]
+        if words:
+            pages += paginate(words)
     # Hold each page until the next starts (no flicker in short pauses), at most CAP_HOLD after its
     # last word, and never onto the end card.
     for a, b in zip(pages, pages[1:]):
@@ -686,13 +720,14 @@ class Scene:
     def frame(self, t: float, first: bool) -> np.ndarray:
         img = self.bg.copy()
         p = ease(t / (self.hold + FADE))
+        pull = (1.0 - ease(t / OPEN_SECONDS)) if first else 0.0
         if self.plate:
-            aw = int(W * (1.0 + 0.07 * p))
+            aw = int(W * (1.0 + 0.07 * p + OPEN_PULL * pull))
             ah = int(aw * self.base.height / self.base.width)
             img.paste(self.base.resize((aw, ah), Image.BILINEAR), ((W - aw) // 2, ART_TOP - int(26 * p)),
                       self.ramp.resize((aw, ah), Image.BILINEAR))
         else:
-            aw = int(W * (0.96 + 0.04 * p))
+            aw = int(W * (0.96 + 0.04 * p + OPEN_PULL_WHOLE * pull))
             ah = int(aw * self.base.height / self.base.width)
             img.paste(self.base.resize((aw, ah), Image.BILINEAR), ((W - aw) // 2, (H - ah) // 2 - 40))
         if self.words:
@@ -766,7 +801,7 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
     scenes = []
     for i, (s, r) in enumerate(zip(slides, rows)):
         art = Image.open(plates[i] if typeset else s)
-        words = text_layers(r.get("kicker", ""), f"{i + 1:02d} / {n:02d}", r["headline"], accent) if typeset else None
+        words = text_layers(r.get("kicker", ""), r["headline"], accent) if typeset else None
         scenes.append(Scene(art, typeset, words, holds[i]))
     track = None if music else pick_track(day or Date.today(), lane)
     headlines = " ".join(r["headline"] for r in rows)
@@ -792,7 +827,9 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
         starts.append(t0)
         t0 += h - FADE
     end_start = t0
-    pages = caption_pages(spoken, starts, end_start)
+    # The cover's headline is on screen (set large, or in the released slide), so the band skips it.
+    shown = {0: reel_voice.plan_lines(rows[:1], 0.0)[0]} if spoken else None
+    pages = caption_pages(spoken, starts, end_start, shown)
     bad = caption_problems(pages)
     if bad:
         raise SystemExit("deck_reel: the caption band breaks its rules, so nothing was rendered. " +
@@ -1014,6 +1051,33 @@ def selftest() -> int:
         b = build(slides, t / "reel2.mp4", t / "copy.json", t / "none", Date(2026, 12, 3), voice=False)
         check("without plates it falls back to whole slides, still with music",
               b["mode"] == "whole-slides" and b["audio"])
+        # The opening (December 8th, 2026): the picture moves from the first frame, the words are
+        # set on it, and no slide shows a counter.
+        tex = Image.fromarray((np.indices((1350, 1080)).sum(0) % 97 * 2.6).astype(np.uint8)).convert("RGB")
+        lay = text_layers("Test kicker", "Headline number 1 costs $1,234,567", (242, 181, 68))
+        kick_alpha = np.asarray(lay[0][0].getchannel("A"))
+        check("no slide counter is drawn at the right of the kicker row",
+              kick_alpha[:, 760:].max() == 0 and kick_alpha[:, :400].max() > 0)
+        for plate, name in ((True, "typeset"), (False, "whole-slides")):
+            cover = Scene(tex, plate, lay if plate else None, 5.0)
+            inner = Scene(tex, plate, lay if plate else None, 5.0)
+            art = slice(ART_TOP + 100, H - 200) if plate else slice(500, 1400)
+            f0, f1 = cover.frame(0.0, True), cover.frame(1.0 / 3, True)
+            moved = np.abs(f0[art] - f1[art]).mean()
+            still = np.abs(inner.frame(0.0, False)[art] - inner.frame(1.0 / 3, False)[art]).mean()
+            check(f"{name}: the cover's art moves in its first third of a second "
+                  f"({moved:.1f} vs {still:.1f} on a later slide)", moved > 3 * still and moved > 4)
+            settled = np.abs(cover.frame(OPEN_SECONDS + 0.4, True)[art]
+                             - inner.frame(OPEN_SECONDS + 0.4, False)[art]).mean()
+            check(f"{name}: the cover settles into the later slides' framing ({settled:.2f})", settled < 1.0)
+        f0 = Scene(tex, True, lay, 5.0).frame(0.0, True)
+        bare = Scene(tex, True, None, 5.0).frame(0.0, True)
+        check("the cover's headline is fully set on the first frame, so it works as the thumbnail",
+              np.abs(f0[HEAD_Y:HEAD_Y + 90] - bare[HEAD_Y:HEAD_Y + 90]).mean() > 8)
+        check("the band skips a headline only when the line opens with it",
+              shown_prefix("Big news here. More follows.", "Big news here.") == 3
+              and shown_prefix("Other words. Big news here.", "Big news here.") == 0
+              and shown_prefix("Big news here.", None) == 0)
         # The narrated Reel, with a speech-shaped stand-in so the test never calls the API.
         for k in rows:
             rows[k]["body"] = "The agency says the system went live in October. It flags every case."
@@ -1039,9 +1103,17 @@ def selftest() -> int:
         check("every spoken word is on screen, in order, at most two lines a page",
               [w.text for p in pg for w in p.words] == " ".join(vo["lines"]).split()
               and len([w for p in pg for w in p.words]) == spoken_words and all(len(p.lines) <= 2 for p in pg))
-        # Read a frame while the first line is spoken: the band's dark box is drawn in the band area.
+        head0 = reel_voice.plan_lines([rows["S1"]], 0.0)[0]
+        pg_shown = caption_pages(vo_full, starts_t, 999.0, {0: head0})
+        check("the band leaves out the cover's headline, already on screen, and keeps every other word",
+              [w.text for p in pg_shown for w in p.words]
+              == " ".join(vo["lines"]).split()[len(head0.split()):]
+              and pg_shown[0].t0 > pg[0].t0)
+        check("the narrated Reel's band starts after the cover's headline is read",
+              nv["captions"]["pages"] == len(pg_shown))
+        # Read a frame while the first captioned words are spoken: the band's box is drawn there.
         mid = t / "mid.png"
-        run(["ffmpeg", "-y", "-v", "error", "-ss", f"{pg[0].t0 + 0.2:.2f}", "-i", str(t / "reel4.mp4"),
+        run(["ffmpeg", "-y", "-v", "error", "-ss", f"{pg_shown[0].t0 + 0.2:.2f}", "-i", str(t / "reel4.mp4"),
              "-frames:v", "1", str(mid)])
         px = np.asarray(Image.open(mid).convert("RGB")).astype(float)
         band_area = px[CAP_BOTTOM - 60:CAP_BOTTOM - 10, 300:780].mean()
