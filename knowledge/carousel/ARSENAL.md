@@ -59,6 +59,7 @@
 | 17 | `arsenal.py`, `instincts.py`, `machine_due.py`, `prompt_audit.py`, `push.sh`, `week_digest.py` |
 | 18 | `guards_local.py`, `merge_ready.py`, `push.sh` |
 | 19 | `email_check.py`, `gate_status.py`, `gmail_draft.py`, `prompt_audit.py` |
+| 20 | `push.sh` |
 | failure | `push.sh` |
 
 ## THE ENGINE, `assets/js/txthree.js`
@@ -533,7 +534,7 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 | `scripts/shared/places.py` | the canonical Texas place record, and the resolver that reads it. | --from --out <text> --self-test | CI | 3 |
 | `scripts/shared/port_audit.py` | is the port actually done, and is what we moved actually wired up? | --root --only --summary --reconcile --self-test | CI | 16 |
 | `scripts/shared/prompt_audit.py` | did this run stop and wait for a human, and on exactly which call. | --json --self-test | CI self-test | 0, 17, 19 |
-| `scripts/shared/push.sh` | push a branch and answer, once, whether the remote now has it. |  |  | 0, 16, 17, 18, failure |
+| `scripts/shared/push.sh` | push a branch and answer, once, whether the remote now has it. |  |  | 0, 16, 17, 18, 20, failure |
 | `scripts/shared/release_shape.py` | prove every deployment reaches Pages through full guards. | --self-test | CI |  |
 | `scripts/shared/reservoirs.py` | where each Texas reservoir actually is, committed once and never guessed. | <command> --self-test | CI |  |
 | `scripts/shared/routine_claims.py` | the routine's claims about published copy, checked against the copy. | --self-test | CI | 7 |
@@ -596,12 +597,12 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 
 | service | how the routine uses it | sections |
 |---|---|---|
-| Subagents (Task/Agent tool) | the fixed fan-out in NON-NEGOTIABLES 11; agents are leaf workers | nonnegotiables, 2, 6, artwork, 10, bespoke, 12, 14b, 15, 17 |
+| Subagents (Task/Agent tool) | the fixed fan-out in NON-NEGOTIABLES 11; agents are leaf workers | daily, nonnegotiables, 2, 6, artwork, 10, bespoke, 12, 14b, 15, 17 |
 | WebSearch | scouts and the craft refresh | daily, 1, 4 |
 | WebFetch / HTTP fetch | primary sources; robots.txt re-checked per host | daily, nonnegotiables, context, 0, 3, 4, 6, 9, 16, 17 |
-| Gmail connector | create_draft with htmlBody, then get_draft; DRAFT ONLY | daily, 16, 17, 19, success |
+| Gmail connector | create_draft with htmlBody, then get_draft; DRAFT ONLY | daily, 16, 17, 19, 20, success |
 | Supabase connector | the scanner's daily ceiling query, read only | 7 |
-| GitHub (git, PR, checks) | push via scripts/shared/push.sh, PR ready, merge on green head SHA | daily, role, 0, 16, 17, 18 |
+| GitHub (git, PR, checks) | push via scripts/shared/push.sh, PR ready, merge on green head SHA | daily, role, 0, 16, 17, 18, 20 |
 | Headless browser (render.py) | Chromium via the carousel-engine skill | costs, 10.5, 11, 12, 14b, 15 |
 | Node | TXLAYOUT.check before dossiers; the article edition suite | artwork, 14b, 16 |
 
