@@ -297,6 +297,17 @@ class StateTests(unittest.TestCase):
             bad = identity(); bad['edition_id'] = edition
             with self.assertRaises(state.StateBlocked): self.a.claim(bad, 'a' * 64)
 
+    def test_telegram_alert_edition_is_accepted(self):
+        # December 8th, 2026: the state refused `alert-tx-2026-0418`, so no Telegram alert ever posted.
+        # Take the ID shape from post_windows, so the two cannot drift apart again.
+        import post_windows
+        alert = identity(); alert['edition_id'] = 'alert-tx-2026-0418'; alert['platform'] = 'telegram'
+        self.assertIsNotNone(post_windows.alert_key(alert['edition_id']))
+        self.assertEqual(self.a.claim(alert, 'c' * 64)['state'], 'UNKNOWN')
+        for edition in ('alert-', 'alert-x', 'alert-tx/2026', 'alert-TX-2026-0418', 'alerts-tx-2026-0418'):
+            bad = identity(); bad['edition_id'] = edition
+            with self.assertRaises(state.StateBlocked): self.a.claim(bad, 'a' * 64)
+
     def test_new_platforms_and_their_permalinks_are_accepted(self):
         for index, platform in enumerate(('threads', 'bluesky', 'pinterest', 'telegram', 'discord')):
             new = identity(index); new['platform'] = platform; new['placement'] = 'feed'
