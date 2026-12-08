@@ -31,3 +31,25 @@ The durable state carries every December 7th edition destination and velocity-20
 - Admitted: tx-2026-0417, RoboTTT, the robot model co-advised at UT Austin that was a Best Paper finalist at CoRL 2026 in Austin, on the arXiv paper and UT Computer Science's account (Travis County). tx-2026-0418, Harmattan AI's DUNE Austin factory for autonomous defense systems, on the company's own announcement (Travis County). `house_style_check` clean after admission.
 - Instruments: gridwatch_pagecheck 2 ADVISORY, one day missing from the series since November 1st, which ERCOT can't backfill (collector lane, not this run's to fix). waterwatch_pagecheck 0, waterwatch_page self-test 0, site_build 0, media_check 0, schema_check 0, og, favicon, truetype and indexnow self-tests 0, seo_check 0.
 - Scanner ceiling: this run has no Cloudflare D1 access, so today's scan count, the 24 hour failures and the live DAILY_CAP are all unknown. Nothing is reported healthy from a repository default.
+
+## Scouts
+
+Five scouts went out (ai-in-the-field, clinic-and-classroom, research-and-machines, what-texas-makes, policy-and-money), four on application beats. power-and-compute was skipped because data centers and the grid ran on most posts this week. clinic-and-classroom found nothing in the window it could open and verify. The others returned 1 to 5 findings each, most of them before November 24th.
+
+## Selection
+
+tx-2026-0417, RoboTTT, the robot model co-advised at UT Austin that was one of six Best Paper finalists at CoRL 2026 in Austin. A robot learning result with a Texas hand in it, at a conference Austin hosted for the first time, explained by one picture a reader can hold: how much a robot remembers. `dedupe_check` exited 0 and the thirty day rule clears it against 26 decks. `story_guard check` cleared it against 339 posts of the week. research-and-science is 10 of the last 26 decks, so the treatment answers it with a bright working bench rather than a lab portrait.
+
+Refused: Harmattan AI's DUNE Austin factory (admitted as tx-2026-0418, but one corporate release with three figures), UT's two Defense MURI awards (funding, no result), Terafab's Grimes County site (journalism, already tx-2026-0071), the FAA SMART tool at DFW (journalism dated before the window), the Dallas Fed's AI head count line (context, not a decision), Pflugerville's SAFE technology policy (already tx-2026-0235), and Paxton's OpenAI suit (October 23rd, and the Attorney General's own page returned 402).
+
+The fact check kept 28 claims and refused 8 findings (the award as won, a baseline result for one shot imitation, the project page's task durations, the conference dates, any Texas deployment, independent confirmation of the results, and two sourcing notes). The showrunner added c29 from the paper's Table 2, "One-shot imitation on Circuit", after the copywriter asked whether the 6 of 10 result belonged to the Circuit task.
+
+## Directors room and caption room
+
+No weekly presentation feedback this week (`read_social_feedback.py` returned `[]`).
+
+Three directors pitched THE MEASURE, THE BENCH and THE CITY, and all three argued for the win tone independently. Base: THE BENCH, the Gear Bot toy growing on a two armed tabletop robot. Grafted from THE MEASURE: the memory tape as the deck's measured carrier (one grey cell, eight lime folds of 1K, the tape feeding the grippers) and the steel rule for 83 against 53. Grafted from THE CITY: the conference's cut as paper piles of exact sheet counts. Declined: an Austin plaza crowd and an aerial of the city, because no claim places the robot in Austin and the deck must not imply it.
+
+Accent: lime #A3E635, the win tone's own, meaning only RoboTTT's own remembered history. The chassis builds seven models the kit lacks: depth_camera, desk_arm, bimanual_cell, gear_bot, memory_tape, tape_reel and snap_board.
+
+Caption room: A (the before and after, Ledger) against B (the plain question, Question and answer). The critic took B with three fixes: its close moved from asking the open question (December 7th's close) to pointing at the record, "No source" became "Nothing in the record", and the deck line stayed. A dropped c16's "about" above the fold and turned c12's single step baseline into the only baseline.
