@@ -364,6 +364,21 @@ def org_node(ctx: Ctx) -> dict:
     return node
 
 
+def dataset_agent(ctx: Ctx) -> dict:
+    """Who made and publishes a dataset, typed the one way Google's Dataset reader accepts.
+
+    Search Console, December 8th, 2026, "Invalid object type for field creator" and the same
+    for "publisher", on every page whose Dataset pointed at `/#org` once that node became a
+    `NewsMediaOrganization` on December 7th. Google's Dataset reader takes Person or
+    Organization here and rejects a subtype, exactly as it rejected State under
+    spatialCoverage in August. So the dataset names the publisher as a plain Organization,
+    inline and with no `@id`. An `@id` would merge it back into the news node and carry the
+    subtype with it. The news node stays a `NewsMediaOrganization` for the readers that
+    want one, and `url` still ties the two to the same site.
+    """
+    return {"@type": "Organization", "name": ctx.site_name, "url": ctx.url()}
+
+
 def dataset_node(ctx: Ctx, items: list, today: str) -> dict:
     """The record as a dataset, which is what it is and what Dataset Search reads."""
     spans = [d for it in items for d, _ in _dates(it)]
@@ -378,8 +393,8 @@ def dataset_node(ctx: Ctx, items: list, today: str) -> dict:
         "license": LICENSE,
         "isAccessibleForFree": True,
         "inLanguage": "en-US",
-        "creator": {"@id": ctx.url("#org")},
-        "publisher": {"@id": ctx.url("#org")},
+        "creator": dataset_agent(ctx),
+        "publisher": dataset_agent(ctx),
         "dateModified": today,
         "keywords": ["Texas", "artificial intelligence", "data centers", "ERCOT",
                      "public records", "state policy"],
@@ -966,8 +981,11 @@ def self_test() -> int:
     org = org_node(ctx)
     ds = dataset_node(ctx, items, today)
     ok("the organization has a stable id", org["@id"].endswith("/#org"))
-    ok("the dataset points at the organization",
-       ds["creator"]["@id"] == org["@id"] and ds["publisher"]["@id"] == org["@id"])
+    # Not by `@id`. Google's Dataset reader rejects the news subtype the org node carries, so
+    # the dataset names the same site as a plain Organization (Search Console, December 8th).
+    ok("the dataset names the publisher as a plain Organization on the same site",
+       all(ds[f] == {"@type": "Organization", "name": org["name"], "url": org["url"]}
+           for f in ("creator", "publisher")), str((ds.get("creator"), org.get("url"))))
     # THE DATASET ADVERTISES NO DOWNLOAD, because there is not one. It carried a DataDownload
     # pointing at `docket.json` until the record stopped being published as a file, and a
     # structured-data node promising a download that 404s is worse than one that promises
