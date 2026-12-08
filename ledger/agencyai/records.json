@@ -2576,10 +2576,8 @@
   "status": {
     "checked_at": "2026-12-08",
     "dir_sales:a743-wj72": {
-      "ok": true,
-      "lines_read": 68973,
-      "rows": 35,
-      "span": "fiscal 2026 on"
+      "ok": false,
+      "error": "Remote end closed connection without response"
     },
     "dir_sales:w64c-ndf7": {
       "ok": true,
