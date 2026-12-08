@@ -131,7 +131,7 @@ claims: [c12, c11, c9]
 type:
   kicker: "One moment"
   hook: "Its baseline acts on one moment. RoboTTT keeps 8K timesteps"
-  dek: "The authors call 8K three orders of magnitude beyond current robot policies. Against the same model with a single step of context they report 87% better overall performance."
+  dek: "The authors call 8K three orders of magnitude beyond state-of-the-art policies. Against the same model with a single step of context they report 87% better overall performance."
 job: "ONE MOMENT. Most robot policies act on one step of context, or a short history. Feel how thin that is."
 numerals: []
 depth:
@@ -269,7 +269,7 @@ claims: [c14, c19]
 type:
   kicker: "The job"
   hook: "Ten stages, five minutes, and no baseline ever finished"
-  dek: "RoboTTT fully completed the Gear Bot assembly, the longest task in the paper. The stages are drawn evenly and say nothing about how long each one took."
+  dek: "RoboTTT fully completed the Gear Bot assembly, the paper's longest horizon task. The stages are drawn evenly and say nothing about how long each one took."
 job: "THE JOB. Gear Bot is ten stages over five minutes. RoboTTT fully completed it, and no baseline ever did."
 numerals: []
 depth:
@@ -315,7 +315,7 @@ claims: [c22, c29, c23]
 type:
   kicker: "One video"
   hook: "Shown a person once, it built the circuit in 6 of 10 trials"
-  dek: "Every Circuit run used the same two word instruction, assemble circuit. The target came from a single human video."
+  dek: "Every Circuit run used the same prompt. The paper files the result under one shot imitation."
 job: "ONE VIDEO. Shown one video of a person, it built the circuit in 6 of 10 trials, every run with the same two word instruction."
 numerals: []
 depth:
@@ -361,7 +361,7 @@ claims: [c24]
 type:
   kicker: "The shove"
   hook: "Pushed mid task, it succeeded in 83% of trials"
-  dek: "The best baseline with a short memory succeeded in 53%. Both bars are drawn on one rule in one colour."
+  dek: "The best baseline with a short memory succeeded in 53%."
 job: "THE SHOVE. Pushed and disturbed, it succeeded in 83% of trials against 53% for the best short memory baseline."
 numerals: []
 depth:
@@ -453,7 +453,7 @@ claims: [c21, c26, c27]
 type:
   kicker: "Still a lab result"
   hook: "Trained on 8, 6 and 5 hours of robot recordings, with stated limits"
-  dek: "The authors say longer context costs more to train and that RoboTTT doesn't handle every failure mode in deployment. These are their own lab results on toy assemblies."
+  dek: "The authors say longer context costs more to train and that RoboTTT doesn't handle every failure mode in deployment. These are their own lab results on assembly tasks."
 job: "THE END OF THE DAY. It trained on 8, 6 and 5 hours of robot recordings, longer memory costs more to train, and the authors say it doesn't handle every failure. These are lab results on toy assemblies."
 numerals: []
 depth:

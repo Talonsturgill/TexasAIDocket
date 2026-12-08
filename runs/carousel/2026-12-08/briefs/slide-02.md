@@ -13,7 +13,7 @@ Shot: MACRO. Type place suggested: top right in the bright falloff (yours to dec
 - kicker: `One moment`
 - counter: `02 / 09`
 - headline (verbatim): `Its baseline acts on one moment. RoboTTT keeps 8K timesteps`
-- dek (verbatim): `The authors call 8K three orders of magnitude beyond current robot policies. Against the same model with a single step of context they report 87% better overall performance.`
+- dek (verbatim): `The authors call 8K three orders of magnitude beyond state-of-the-art policies. Against the same model with a single step of context they report 87% better overall performance.`
 - claim ids (the `src` furniture): `c12 c11 c9`
 
 A dek sentence that only describes the picture must describe YOUR picture truthfully. Rewrite only such a sentence, and add no number, date, name or claim. "drawn to illustrate" is printed once in the deck, on slide 8 only. Every other sentence stays word for word.

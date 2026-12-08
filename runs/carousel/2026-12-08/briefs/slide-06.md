@@ -13,7 +13,7 @@ Shot: AERIAL. Type place suggested: bottom band under the grid (yours to decide;
 - kicker: `One video`
 - counter: `06 / 09`
 - headline (verbatim): `Shown a person once, it built the circuit in 6 of 10 trials`
-- dek (verbatim): `Every Circuit run used the same two word instruction, assemble circuit. The target came from a single human video.`
+- dek (verbatim): `Every Circuit run used the same prompt. The paper files the result under one shot imitation.`
 - claim ids (the `src` furniture): `c22 c29 c23`
 
 A dek sentence that only describes the picture must describe YOUR picture truthfully. Rewrite only such a sentence, and add no number, date, name or claim. "drawn to illustrate" is printed once in the deck, on slide 8 only. Every other sentence stays word for word.

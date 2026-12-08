@@ -13,7 +13,7 @@ Shot: MEDIUM. Type place suggested: top, across the upper wall (yours to decide;
 - kicker: `Still a lab result`
 - counter: `09 / 09`
 - headline (verbatim): `Trained on 8, 6 and 5 hours of robot recordings, with stated limits`
-- dek (verbatim): `The authors say longer context costs more to train and that RoboTTT doesn't handle every failure mode in deployment. These are their own lab results on toy assemblies.`
+- dek (verbatim): `The authors say longer context costs more to train and that RoboTTT doesn't handle every failure mode in deployment. These are their own lab results on assembly tasks.`
 - claim ids (the `src` furniture): `c21 c26 c27`
 
 A dek sentence that only describes the picture must describe YOUR picture truthfully. Rewrite only such a sentence, and add no number, date, name or claim. "drawn to illustrate" is printed once in the deck, on slide 8 only. Every other sentence stays word for word.

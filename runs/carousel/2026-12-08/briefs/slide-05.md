@@ -13,7 +13,7 @@ Shot: WIDE. Type place suggested: top centre above the bench horizon (yours to d
 - kicker: `The job`
 - counter: `05 / 09`
 - headline (verbatim): `Ten stages, five minutes, and no baseline ever finished`
-- dek (verbatim): `RoboTTT fully completed the Gear Bot assembly, the longest task in the paper. The stages are drawn evenly and say nothing about how long each one took.`
+- dek (verbatim): `RoboTTT fully completed the Gear Bot assembly, the paper's longest horizon task. The stages are drawn evenly and say nothing about how long each one took.`
 - claim ids (the `src` furniture): `c14 c19`
 
 A dek sentence that only describes the picture must describe YOUR picture truthfully. Rewrite only such a sentence, and add no number, date, name or claim. "drawn to illustrate" is printed once in the deck, on slide 8 only. Every other sentence stays word for word.

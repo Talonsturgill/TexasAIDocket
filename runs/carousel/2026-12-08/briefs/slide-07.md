@@ -13,7 +13,7 @@ Shot: MEDIUM. Type place suggested: right column above the rule (yours to decide
 - kicker: `The shove`
 - counter: `07 / 09`
 - headline (verbatim): `Pushed mid task, it succeeded in 83% of trials`
-- dek (verbatim): `The best baseline with a short memory succeeded in 53%. Both bars are drawn on one rule in one colour.`
+- dek (verbatim): `The best baseline with a short memory succeeded in 53%.`
 - claim ids (the `src` furniture): `c24`
 
 A dek sentence that only describes the picture must describe YOUR picture truthfully. Rewrite only such a sentence, and add no number, date, name or claim. "drawn to illustrate" is printed once in the deck, on slide 8 only. Every other sentence stays word for word.

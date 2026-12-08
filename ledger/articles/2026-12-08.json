@@ -41,7 +41,7 @@
    "heading": "How it keeps that much",
    "paragraphs": [
     {
-     "text": "[The authors describe the context length as three orders of magnitude beyond current robot policies](c11), and [they say it comes without making the robot slower to respond](c10). [Part of the model keeps learning while it works, with some parameters updated by gradient descent during the run as well as in training](c15). [The model is built on NVIDIA's GR00T N1.7](c28).",
+     "text": "[The authors describe the context length as three orders of magnitude beyond state-of-the-art policies](c11), and [they say it comes without making the robot slower to respond](c10). [Part of the model keeps learning while it works, with some parameters updated by gradient descent during the run as well as in training](c15). [The model is built on NVIDIA's GR00T N1.7](c28).",
      "claims": [
       "c11",
       "c10",
@@ -84,7 +84,7 @@
    "heading": "What this account can't establish",
    "paragraphs": [
     {
-     "text": "Every result here is the authors' own, measured on their own toy assemblies in a lab and posted as a preprint. [The training data was {{number:c21}}, {{number:c21:1}} and {{number:c21:2}} hours of real robot recordings for the three tasks](c21). [The authors say a longer training context costs more to train](c26) and [that the robot does not handle every failure mode it would meet in deployment](c27).",
+     "text": "Every result here is the authors' own, measured on their own assembly tasks in a lab and posted as a preprint. [The training data was {{number:c21}}, {{number:c21:1}} and {{number:c21:2}} hours of real robot recordings for the three tasks](c21). [The authors say a longer training context costs more to train](c26) and [that the robot does not handle every failure mode it would meet in deployment](c27).",
      "claims": [
       "c21",
       "c26",
