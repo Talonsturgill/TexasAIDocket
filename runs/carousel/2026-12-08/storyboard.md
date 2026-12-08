@@ -83,8 +83,8 @@ primary_image:
 accent: '#A3E635'
 claims: [c9, c16, c17, c4, c5]
 type:
-  kicker: "A robot that keeps five minutes"
-  hook: "A robot co-advised at UT Austin remembers its last five minutes of work"
+  kicker: "About five minutes of memory"
+  hook: "A robot from NVIDIA, Stanford and UT Austin remembers about five minutes"
   dek: "RoboTTT carries 8K timesteps of what its cameras saw and its arms did. The paper puts that at about five minutes at 30 Hz."
 job: "THE BENCH AT WORK. Stop. A robot co-advised at UT Austin keeps its last five minutes of seeing and doing, about 8K timesteps, and it is working at a bench right now."
 numerals: []
@@ -127,11 +127,11 @@ primary_image:
   rect: [120, 300, 960, 1050]
   bleeds: [left, bottom]
 accent: none
-claims: [c12, c11]
+claims: [c12, c11, c9]
 type:
   kicker: "One moment"
-  hook: "Most robot policies act on a single moment"
-  dek: "Recent robot models work from one step of context or a short history. RoboTTT's authors call their 8K three orders of magnitude beyond them."
+  hook: "Its baseline acts on one moment. RoboTTT keeps 8K timesteps"
+  dek: "The authors call 8K three orders of magnitude beyond current robot policies. Against the same model with a single step of context they report 87% better overall performance."
 job: "ONE MOMENT. Most robot policies act on one step of context, or a short history. Feel how thin that is."
 numerals: []
 depth:
@@ -311,7 +311,7 @@ primary_image:
   rect: [0, 180, 1080, 1180]
   bleeds: [bottom]
 accent: none
-claims: [c22, c23]
+claims: [c22, c29, c23]
 type:
   kicker: "One video"
   hook: "Shown a person once, it built the circuit in 6 of 10 trials"
@@ -360,8 +360,8 @@ accent: '#A3E635'
 claims: [c24]
 type:
   kicker: "The shove"
-  hook: "Pushed off its work, it succeeded in 83% of trials"
-  dek: "The best baseline with a short memory succeeded in 53%. Both bars are drawn on one rule, at one colour."
+  hook: "Pushed mid task, it succeeded in 83% of trials"
+  dek: "The best baseline with a short memory succeeded in 53%. Both bars are drawn on one rule in one colour."
 job: "THE SHOVE. Pushed and disturbed, it succeeded in 83% of trials against 53% for the best short memory baseline."
 numerals: []
 depth:
@@ -403,11 +403,11 @@ primary_image:
   rect: [60, 380, 1080, 1200]
   bleeds: [right, bottom]
 accent: none
-claims: [c1, c2, c3, c6, c7]
+claims: [c1, c3, c6, c7]
 type:
   kicker: "Austin"
   hook: "One of six Best Paper finalists from a record 2,094 papers"
-  dek: "CoRL came to Austin for the first time in 2026. 687 papers were accepted and 21 picked for orals. Each pile holds one sheet per paper, drawn to illustrate."
+  dek: "The Conference on Robot Learning came to Austin for the first time. It accepted 687 papers and picked 21 for orals, RoboTTT among them. Each pile holds one sheet per paper, drawn to illustrate."
 job: "AUSTIN. The conference came to Austin for the first time. From a record 2,094 papers, 687 were accepted, 21 picked for orals and six named Best Paper finalists, RoboTTT among them."
 numerals: []
 depth:
@@ -452,7 +452,7 @@ accent: '#A3E635'
 claims: [c21, c26, c27]
 type:
   kicker: "Still a lab result"
-  hook: "8, 6 and 5 hours of recordings, and failures it can't yet handle"
+  hook: "Trained on 8, 6 and 5 hours of robot recordings, with stated limits"
   dek: "The authors say longer context costs more to train and that RoboTTT doesn't handle every failure mode in deployment. These are their own lab results on toy assemblies."
 job: "THE END OF THE DAY. It trained on 8, 6 and 5 hours of robot recordings, longer memory costs more to train, and the authors say it doesn't handle every failure. These are lab results on toy assemblies."
 numerals: []
