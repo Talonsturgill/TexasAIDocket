@@ -812,8 +812,8 @@ format it chose and why, and any claim it cut.
   permits" is a topic). Every scene and every caption serves it.
 
 **3. The pictures, to the daily film's standard.** Velocity art is story illustration, never a
-slideshow, a text card or a template. The idiom is the daily film's look v3 (TexasAIDispatch
-`knowledge/craft/LOOK_V3.md`, summarized here so nobody rereads it):
+slideshow, a text card or a template. The idiom is the daily film's look v3, from the
+TexasAIDispatch repository's craft notes, summarized here so nobody rereads them:
 - **Art direction first**, in `art.json` before any scene: the world in one sentence (where and
   when, which decides the light and props), seven colours taken from that world with one accent
   spent only on what matters, the lettering voice, the light, and the one real object the post is

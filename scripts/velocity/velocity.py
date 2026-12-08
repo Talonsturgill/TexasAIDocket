@@ -72,7 +72,7 @@ LIMITS = {"x": 280, "bluesky": 300, "telegram": 900, "pinterest": 800, "linkedin
 # HERO-POST DEPTH ON EVERY POST (owner, December 7th, 2026, on the three a day: "when I give you tasks
 # that include doing multiple posts... your quality drops like 50%", and "every single post that you do,
 # I don't care if it's big or small... it has to be just brilliantly polished, it can't just be slop").
-# LinkedIn is the hero platform: an Alaska LinkedIn commenter the day before said people cover data
+# LinkedIn is the hero platform: a LinkedIn commenter on the sister brand the day before said people cover data
 # centers "without just doing AI videos", which the owner read as a video with AI tells. So each
 # velocity post is held to the daily film's standard (story-specific illustration, a new picture
 # every few seconds, no text-card slideshow), and the checks below make that the floor in code:
