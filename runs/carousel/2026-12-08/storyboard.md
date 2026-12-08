@@ -24,9 +24,9 @@ THE ACCENT is lime #A3E635, the win tone's own, and means ONE thing: RoboTTT's o
 
 THE MATERIAL CODE: satin cream clearcoat arm links with graphite joint caps, bead blasted aluminium extrusion and plate, a slate blue work mat, glossy toy plastics in butter, sky blue, coral and teal, grey film stock, maple, paper.
 
-CONTINUITY: MOTIF_EVOLUTION, MEASURED_SCALE
+CONTINUITY: MOTIF_EVOLUTION, VALUE_ARC
 1. MOTIF_EVOLUTION of the Gear Bot: stage 3 (1), stage 5 (4), stages 1 to 10 (5), knocked askew (7), finished (9).
-2. MEASURED_SCALE of the memory: one grey cell (2), eight lime folds of 1K beside one grey 1K run (3), the lime tape feeding the grippers (1, 4, 5, 7) and at rest on its reel (9).
+2. VALUE_ARC with the memory as its carrier, from the bright butter bench (1) through the cool teal plan (3, 6) to the amber end of the day (9): one grey cell (2), eight lime folds of 1K beside one grey 1K run (3), the lime tape feeding the grippers (1, 4, 5, 7) and at rest on its reel (9).
 
 ### Palette
 
@@ -57,8 +57,8 @@ VALUE CUT: frame 9. The deck turns from bright butter daylight to the warm late 
 | slide | shot | largest object, and how it is modelled |
 |---|---|---|
 | 01 | MEDIUM | the bimanual_cell, satin cream clearcoat arm links with graphite joint caps on a bead blasted aluminium frame and a slate mat, lit by a butter window key with a teal fill, contact shadows under every base and foot, fingerprints and a scuff on the mat |
-| 02 | MACRO | the desk_arm gripper's rubber pads and aluminium fingers, a grey film cell between them, a big soft studio key with a teal rim, the cell's shadow on the pad |
-| 03 | AERIAL | the lime memory_tape folded flat, satin lime film with debossed cells and punched sprocket rows on teal felt, the chassis key raking the folds so every bend casts |
+| 02 | MACRO | a two finger parallel jaw's rubber pads and aluminium fingers, a grey film cell between them, a big soft studio key with a teal rim, the cell's shadow on the pad |
+| 03 | AERIAL | the lime tape folded flat, satin lime film with debossed cells and punched sprocket rows on teal felt, the chassis key raking the folds so every bend casts |
 | 04 | CLOSE | the right wrist depth_camera and gripper, graphite body with two glass lenses, a window key catching the glass, the gear_bot in the jaws with contact where the fingers grip |
 | 05 | WIDE | the ten gear_bot states, glossy butter, sky blue, coral and teal toy plastic with rubber tyres on small maple trays, a clear high key so gear teeth catch speculars, a contact shadow under every tray |
 | 06 | AERIAL | the ten snap_boards, cream moulded baseboards with aluminium studs and coloured modules, the chassis key in plan so seated modules cast short shadows and loose ones scatter |
@@ -144,7 +144,7 @@ composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: "two rubber gripper pads pinching one grey tape frame cut free"
 art:
-  technique: "txthree, TXT.studio(R, { tone: 'win' }) macro at 0.3 m, desk_arm gripper close, memory_tape { layout: 'single' } in the grey stock"
+  technique: "txthree, TXT.studio(R, { tone: 'win' }) macro, a two finger parallel jaw built in the frame (machined fingers, ribbed rubber pads, carriages on a rail) biting one grey film cell built in the frame with four panes and cut sprocket stubs"
   why_this_technique: "ONE MOMENT. Most robot policies act on one step of context, or a short history. Feel how thin that is."
   palette: win tone butter key, teal fill, clear blue sky, teal shade never black, lime for RoboTTT's own remembered history only
   value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
@@ -190,7 +190,7 @@ composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: "the whole lime 8K tape laid flat in eight switchback runs of 1K"
 art:
-  technique: "TXBENCH.relief in plan under the chassis key from TXLOOK.sky2d with TXLOOK.reliefLight(), or txthree with an OrthographicCamera; memory_tape { layout: 'switchback', folds: FIG.context_steps / FIG.short_context_steps } at a pitch chosen so the folds fill the frame"
+  technique: "txthree, TXT.studio(R, { tone: 'win' }) with a perspective camera, one continuous lime tape path built in the frame (eight straights and seven bent loops of domed cells, cut by cell index so each run holds FIG.short_context_steps), a grey run and one grey cell on a brushed aluminium plinth, on a rubber runway mat"
   why_this_technique: "THE LENGTH. 8K timesteps, which the paper puts at about five minutes at 30 Hz, laid out where it can be counted against 1K and against one."
   palette: win tone butter key, teal fill, clear blue sky, teal shade never black, lime for RoboTTT's own remembered history only
   value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
@@ -328,7 +328,7 @@ composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: "ten toy snap circuit boards in a two by five grid"
 art:
-  technique: "TXBENCH.relief in plan, or txthree OrthographicCamera from above, snap_board { seated } and { seated: false }, a grey memory_tape run for the one video"
+  technique: "txthree, TXT.studio(R, { tone: 'win' }) covered by a full bleed cutting mat, raked camera, the chassis snap_board model ten times, and a grey film strip built in the frame for the one human video"
   why_this_technique: "ONE VIDEO. Shown one video of a person, it built the circuit in 6 of 10 trials, every run with the same two word instruction."
   palette: win tone butter key, teal fill, clear blue sky, teal shade never black, lime for RoboTTT's own remembered history only
   value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
