@@ -22,6 +22,7 @@ from upload_post_state import GitState
 import post_windows
 import caption_gate
 import story_guard
+import pacing
 from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
 
 BASE = 'https://api.upload-post.com/api'
@@ -1806,6 +1807,101 @@ def story_gate(manifest, receipt_dir, landing, reader, store, now, can_pull=Fals
     return record
 
 
+
+# HUMAN PACING (owner, December 8th, 2026, voice): "No platform should upload things faster than a
+# human can". After the slot is picked, every post of the Texas profile is checked against every
+# post already on that platform (Upload-Post history of the last 25 hours, attempts of every
+# outcome, plus pending scheduled posts) and moved to the next paced moment when it would land too
+# close or past the platform's 24 hour cap. scripts/pacing.py holds the numbers and their sources.
+PACING_HISTORY_CACHE = 'upload-post-pacing-history.json'
+PACING_CACHE_SECONDS = 180
+
+
+def pacing_history(receipt_dir, reader, now):
+    """History entries of the last 25 hours, read at most once every few minutes per run directory."""
+    cache = Path(receipt_dir) / PACING_HISTORY_CACHE if receipt_dir else None
+    if cache is not None:
+        try:
+            saved = json.loads(cache.read_text(encoding='utf-8'))
+            read_at = post_windows.parse(saved.get('read_at'))
+            if read_at is not None and 0 <= (now - read_at).total_seconds() <= PACING_CACHE_SECONDS:
+                return saved['entries']
+        except (OSError, ValueError, AttributeError, KeyError, TypeError):
+            pass
+    since = now - post_windows.timedelta(hours=25)
+    entries = []
+    for page in range(1, 6):
+        try:
+            code, response = read('history', {'page': str(page), 'limit': '100'}, reader)
+        except (RuntimeError, OSError, ValueError, subprocess.TimeoutExpired):
+            return None
+        history = response.get('history') if isinstance(response, dict) else None
+        if not 200 <= code < 300 or not isinstance(history, list):
+            return None
+        oldest = None
+        for entry in history:
+            if not isinstance(entry, dict):
+                continue
+            moment = post_windows.parse(entry.get('upload_timestamp'))
+            if moment is None:
+                continue
+            oldest = moment if oldest is None else min(oldest, moment)
+            if entry.get('profile_username') == post_windows.PROFILE and moment > since:
+                entries.append({k: entry.get(k) for k in ('platform', 'profile_username', 'upload_timestamp', 'error_code')})
+        if not history or (oldest is not None and oldest <= since):
+            break
+    if cache is not None and cache.parent.is_dir():
+        try:
+            cache.write_text(json.dumps({'read_at': post_windows.iso(now), 'entries': entries}), encoding='utf-8')
+        except OSError:
+            pass
+    return entries
+
+
+def pacing_known(platform, reader, now, receipt_dir=None):
+    """(every moment the pacing rule must keep clear of on this platform, the moment a lock refusal
+    clears or None), or None when unreadable."""
+    if reader is None:
+        return None
+    entries = pacing_history(receipt_dir, reader, now)
+    if entries is None:
+        return None
+    query = {'profile_username': post_windows.PROFILE, 'from': post_windows.iso(now - post_windows.timedelta(hours=1)),
+             'to': post_windows.iso(now + post_windows.timedelta(days=pacing.HORIZON_DAYS + 1)), 'limit': '100'}
+    try:
+        code, response = read('schedule', query, reader)
+    except (RuntimeError, OSError, ValueError, subprocess.TimeoutExpired):
+        return None
+    if not 200 <= code < 300 or not isinstance(response, dict):
+        return None
+    return (pacing.history_times(entries, platform, now) + pacing.schedule_times(response, platform),
+            pacing.lock_until(entries, platform))
+
+
+def pace_post(manifest, info, fields, reader, now, receipt_dir):
+    """Move this post to the next human paced moment when its slot (or now) is too close to another
+    post on its platform. Mutates fields and info. Never drops a post."""
+    if manifest.get('user') != post_windows.PROFILE:
+        return
+    if manifest.get('placement') == 'story' and manifest.get('segment_index', 0) > 0:
+        info['pacing'] = 'later Story segment, follows segment 0'
+        return
+    now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    wanted = post_windows.parse(fields.get('scheduled_date')) or now
+    known = pacing_known(manifest['platform'], reader, now, receipt_dir)
+    if known is None:
+        info['pacing'] = 'not checked: history or schedule unreadable' if reader is not None else 'not checked (dry run)'
+        return
+    known, locked = known
+    moment, note = pacing.pace(manifest['platform'], wanted, known, now, not_before=locked)
+    if note is None:
+        info['pacing'] = 'human paced'
+        return
+    fields.pop('async_upload', None)
+    fields['scheduled_date'] = post_windows.iso(moment)
+    info.update(scheduled_for=post_windows.iso(moment), scheduled_local=post_windows.describe(moment), pacing=note)
+
+
 def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=None, now=None,
            pending_reader=None):
     manifest, untagged = verify_mentions(manifest, send)
@@ -1922,6 +2018,10 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
         fields['scheduled_date'] = gate['pull_in_to']
         info.update(scheduled_for=gate['pull_in_to'], scheduled_local=post_windows.describe(moment),
                     slot_rule='pulled into the edition\'s own day (seven day story rule); the hot slot was tomorrow')
+    # Human pacing (owner, December 8th, 2026) on every platform, the owner's own posts included:
+    # a post he asked for still goes out now unless that is within minutes of another post there.
+    pace_post(manifest, info, fields, None if dry_run else (pending_reader or (transport if send is transport else None)),
+              now, receipt_dir)
     if dry_run:
         return {**info, 'state': 'DRY_RUN', 'fields': fields, 'media': media}
     require(receipt.parent.is_dir(), 'existing edition scratch directory required')
