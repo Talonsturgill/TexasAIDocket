@@ -18,7 +18,7 @@
 | world presets | 13 |
 | kit models | 150 in 10 families |
 | asset libraries | 24 |
-| carousel and shared tools | 83 |
+| carousel and shared tools | 84 |
 | record and site tools the routine names | 22 |
 | agents | 13 |
 | knowledge files | 43 |
@@ -505,6 +505,7 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 | `scripts/carousel/print_ban.py` | the print screen is DELETED, and this is what keeps it deleted. | --assets --run-dir --date --self-test | CI, shipped | state, artwork, 10.5, 11, 12b, 14b, 15 |
 | `scripts/carousel/quantifier_check.py` | A quantifier is a claim about a set, and this deck's sets are measurements. | --self-test | gate table, shipped |  |
 | `scripts/carousel/reel_plates.py` | Render each released slide again with its words hidden, as clean art for the deck Reel. | --slides-dir --out-dir --scale --timeout-ms | CI | daily |
+| `scripts/carousel/render_one.py` | render ONE slide privately, then merge it into the deck's render directory under a lock. | --slides-dir --out-dir --only --self-test |  |  |
 | `scripts/carousel/run_complete.py` | the run is not done until the deck ships. | --date --run-dir --all --self-test | CI self-test, gate table, shipped | 15 |
 | `scripts/carousel/scene_bounds.py` | the subject the plan named, and whether the camera put it in the frame. | --date --run --all --self-test | shipped |  |
 | `scripts/carousel/ship_images.py` | make the shipped deck weigh what a phone can afford. | --run --all --dry-run --force --keep --self-test | CI self-test | 16 |
