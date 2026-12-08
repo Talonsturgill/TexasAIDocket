@@ -124,7 +124,7 @@ slide: 2
 layout: CLOSE_CROP
 primary_image:
   subject: "two rubber gripper pads pinching one grey tape frame cut free, its four panes the four cameras' blurred views"
-  rect: [330, 520, 740, 1350]
+  rect: [260, 520, 560, 830]
   bleeds: [bottom]
 accent: none
 claims: [c12, c11, c9]
