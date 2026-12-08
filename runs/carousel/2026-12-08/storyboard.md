@@ -314,8 +314,8 @@ accent: none
 claims: [c22, c29, c23]
 type:
   kicker: "One video"
-  hook: "Shown a person once, it built the circuit in 6 of 10 trials"
-  dek: "Every Circuit run used the same prompt. The paper files the result under one shot imitation."
+  hook: "On the Circuit task, one shot imitation succeeded in 6 of 10 trials"
+  dek: "Every Circuit run used the same prompt."
 job: "ONE VIDEO. Shown one video of a person, it built the circuit in 6 of 10 trials, every run with the same two word instruction."
 numerals: []
 depth:
@@ -407,7 +407,7 @@ claims: [c1, c3, c6, c7]
 type:
   kicker: "Austin"
   hook: "One of six Best Paper finalists from a record 2,094 papers"
-  dek: "The Conference on Robot Learning came to Austin for the first time. It accepted 687 papers and picked 21 for orals, RoboTTT among them. Each pile holds one sheet per paper, drawn to illustrate."
+  dek: "The Conference on Robot Learning came to Austin for the first time. It accepted 687 papers and picked 21 for orals, RoboTTT among them. Each pile holds one sheet per paper."
 job: "AUSTIN. The conference came to Austin for the first time. From a record 2,094 papers, 687 were accepted, 21 picked for orals and six named Best Paper finalists, RoboTTT among them."
 numerals: []
 depth:
@@ -452,7 +452,7 @@ accent: '#A3E635'
 claims: [c21, c26, c27]
 type:
   kicker: "Still a lab result"
-  hook: "Trained on 8, 6 and 5 hours of robot recordings, with stated limits"
+  hook: "An NVIDIA base model, then 8, 6 and 5 hours of robot recordings, one amount per task"
   dek: "The authors say longer context costs more to train and that RoboTTT doesn't handle every failure mode in deployment. These are their own lab results on assembly tasks."
 job: "THE END OF THE DAY. It trained on 8, 6 and 5 hours of robot recordings, longer memory costs more to train, and the authors say it doesn't handle every failure. These are lab results on toy assemblies."
 numerals: []

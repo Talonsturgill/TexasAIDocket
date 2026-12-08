@@ -13,7 +13,7 @@ Shot: CLOSE. Type place suggested: left and low beside the smallest pile (yours 
 - kicker: `Austin`
 - counter: `08 / 09`
 - headline (verbatim): `One of six Best Paper finalists from a record 2,094 papers`
-- dek (verbatim): `The Conference on Robot Learning came to Austin for the first time. It accepted 687 papers and picked 21 for orals, RoboTTT among them. Each pile holds one sheet per paper, drawn to illustrate.`
+- dek (verbatim): `The Conference on Robot Learning came to Austin for the first time. It accepted 687 papers and picked 21 for orals, RoboTTT among them. Each pile holds one sheet per paper.`
 - claim ids (the `src` furniture): `c1 c3 c6 c7`
 
 A dek sentence that only describes the picture must describe YOUR picture truthfully. Rewrite only such a sentence, and add no number, date, name or claim. "drawn to illustrate" is printed once in the deck, on slide 8 only. Every other sentence stays word for word.

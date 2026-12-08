@@ -12,7 +12,7 @@ Shot: MEDIUM. Type place suggested: top, across the upper wall (yours to decide;
 ## The copy (fixed)
 - kicker: `Still a lab result`
 - counter: `09 / 09`
-- headline (verbatim): `Trained on 8, 6 and 5 hours of robot recordings, with stated limits`
+- headline (verbatim): `An NVIDIA base model, then 8, 6 and 5 hours of robot recordings, one amount per task`
 - dek (verbatim): `The authors say longer context costs more to train and that RoboTTT doesn't handle every failure mode in deployment. These are their own lab results on assembly tasks.`
 - claim ids (the `src` furniture): `c21 c26 c27`
 
