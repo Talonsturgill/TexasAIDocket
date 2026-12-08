@@ -449,7 +449,7 @@ primary_image:
   rect: [0, 360, 1080, 1150]
   bleeds: [left, right, bottom]
 accent: '#A3E635'
-claims: [c21, c26, c27]
+claims: [c21, c28, c26, c27]
 type:
   kicker: "Still a lab result"
   hook: "An NVIDIA base model, then 8, 6 and 5 hours of robot recordings, one amount per task"
