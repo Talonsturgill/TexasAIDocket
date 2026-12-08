@@ -308,7 +308,7 @@ slide: 6
 layout: GRID
 primary_image:
   subject: "ten toy snap circuit boards in a two by five grid, six with every module seated and the lamp lit, four with modules lying loose, under one grey film strip standing for the one human video"
-  rect: [0, 300, 1020, 560]
+  rect: [0, 310, 1040, 480]
   bleeds: [left]
 accent: none
 claims: [c22, c29, c23]
@@ -483,7 +483,7 @@ acceptance:
 risks:
 - the subject reading as a primitive at 432 px
 data_in_art:
-  figure: data_hours
-  drives: "reel radius from tape area proportional to FIG.data_hours"
+  figure: data_hours_longest
+  drives: "the shared flange radius, sized from FIG.data_hours_longest, with each reel's wound radius from tape area proportional to FIG.data_hours"
 ```
 

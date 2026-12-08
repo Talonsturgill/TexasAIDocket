@@ -11,7 +11,7 @@ UT Physicians is the clinical practice of McGovern Medical School at UTHealth Ho
 - Public access: Write to the decider
 - Take part: https://med.uth.edu/blog/2026/09/09/deans-dialogue-highlights-progress-plans-for-year-ahead/
 
-- Last checked: 2026-12-05
+- Last checked: 2026-12-08
 
 ## Dates
 
@@ -48,6 +48,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-29 · The Houston physician group's move toward one ambient documentation platform still shows no completed rollout.
 - 2026-12-02 · The physician group's move from two ambient AI pilots toward one platform still reads as cited, with no contract announced.
 - 2026-12-05 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-12-08 · The Houston physician group's plan to move from two ambient AI pilots to one documentation platform still reads as quoted, with no platform named.
 
 ## Evidence
 

@@ -11,7 +11,7 @@ On December 2nd, 2026 the Conroe City Council voted to place a proposed ordinanc
 - Public access: Ballot measure
 - Take part: https://www.cityofconroe.org/news_detail_T22_R186.php
 
-- Last checked: 2026-12-05
+- Last checked: 2026-12-08
 
 ## Dates
 
@@ -22,6 +22,7 @@ On December 2nd, 2026 the Conroe City Council voted to place a proposed ordinanc
 One dated line per check, oldest first. A line that says nothing changed means somebody looked and it had not.
 
 - 2026-12-05 · The council sent the proposed ordinance to the May 2027 ballot on December 2nd, 2026. The election day itself is not yet named in the city's announcement.
+- 2026-12-08 · Conroe's ordinance limiting city mass surveillance is still headed to the May 2027 ballot, with no council change.
 
 ## Evidence
 

@@ -15,7 +15,7 @@
 <div class="tx-site" id="site">texasaidocket.com</div>
 <h1 class="hook" id="hook" style="left:80px; top:138px; width:900px; text-align:left">An NVIDIA base model, then 8, 6 and 5 hours of robot recordings, one amount per task</h1>
 <p class="dek" data-follow="24" style="left:82px; width:840px; font-size:28px; line-height:1.4; text-align:left">The authors say longer context costs more to train and that RoboTTT doesn't handle every failure mode in deployment. These are their own lab results on assembly tasks.</p>
-<script>window.FIG = {"data_hours": [8, 6, 5], "stages": 10};</script>
+<script>window.FIG = {"stages": 10, "data_hours": [8, 6, 5], "data_hours_longest": 8};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
 <script src="@@ASSETS@@/js/txcolor.js"></script>
@@ -119,7 +119,9 @@ window.renderReady = (async () => {
     if (Math.abs(r.userData.radius - want) > 1e-9) throw new Error('reel ' + i + ' radius ' + r.userData.radius + ' is not the one computed from ' + h + ' hours');
     /* ONE SHARED FLANGE, sized to the largest reel: every reel stands in the same clear ring at the same axle height, so a
        shorter recording shows as an unfilled annulus inside the ring rather than as a few pixels of radius */
-    const F = Math.max(...HRS.map((hh) => { const rw = Math.sqrt(hh * AREA / Math.PI + HUB * HUB); return Math.max(rw * 1.08, rw + 0.01); }));
+    const LONG = FIG.data_hours_longest;
+    if (LONG !== Math.max(...HRS)) throw new Error('FIG.data_hours_longest ' + LONG + ' is not the longest of FIG.data_hours');
+    const F = (() => { const rw = Math.sqrt(LONG * AREA / Math.PI + HUB * HUB); return Math.max(rw * 1.08, rw + 0.01); })();
     { const F1 = r.userData.flange; r.children.forEach((c) => { c.position.y = F; if (c.material === r.children[1].material && c !== r.children[0] && c.geometry.parameters.radiusTop === F1) c.scale.set(F / F1, 1, F / F1); }); r.userData.flange = F; }
     [-1, 1].forEach((s) => { const t = new THREE.Mesh(new THREE.TorusGeometry(F, 0.0035, 10, 96), rimM); t.position.set(0, F, s * WID / 2); r.add(t); });
     /* the wound pack: a satin oxide side and a face of fine concentric wraps from the hub out, with a sheen band */

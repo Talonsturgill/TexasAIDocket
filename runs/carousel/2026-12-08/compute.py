@@ -42,5 +42,6 @@ put("submitted", int(rx("c3", r"record ([\d,]+) papers").replace(",", "")), ["c3
 put("accepted", int(rx("c3", r"and (\d+) accepted")), ["c3"], "papers accepted")
 put("attendees_floor", int(rx("c2", r"nearly ([\d,]+) attendees").replace(",", "")), ["c2"], "nearly this many attendees, never more")
 put("data_hours", [int(x) for x in re.findall(r"(\d+)", rx("c21", r"collect ([\d, and]+) hours"))], ["c21"], "hours of real robot data for the three tasks")
+put("data_hours_longest", max(F["data_hours"]["value"]), ["c21"], "the longest of the per task recordings, by max, which sizes the shared reel flange")
 json.dump(F, open(HERE / "figures.json", "w"), indent=1)
 print("figures:", ", ".join(f"{k}={v['value']}" for k, v in F.items() if k != "_note"))

@@ -62,6 +62,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-05 · The commission's website is down after a cyber incident, so the state of this hearing notice is unconfirmed until its pages return.
 - 2026-12-06 · The commission's website is still on a temporary page after its cyber incident, so whether the Vantage hearing has a new date is unconfirmed.
 - 2026-12-07 · The commission's website is still on a temporary page after its cyber incident, so a new date for the Vantage hearing is still unconfirmed.
+- 2026-12-08 · The commission's website is still on its temporary page after the cyber incident, so a new date for the San Antonio hearing on the Vantage permit remains unconfirmed.
 
 ## Evidence
 

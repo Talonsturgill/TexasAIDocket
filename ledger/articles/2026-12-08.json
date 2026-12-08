@@ -50,7 +50,7 @@
      ]
     },
     {
-     "text": "[The tests ran on a bimanual tabletop robot called YAM, watched by cameras on the top, the bottom and each wrist](c17). [One workstation with an NVIDIA RTX {{number:c18}} GPU ran it at {{number:c18:1}} Hz](c18).",
+     "text": "[The tests ran on a bimanual tabletop robot called YAM. Cameras watched it from the top, the bottom and each wrist](c17). [One workstation with an NVIDIA RTX {{number:c18}} GPU ran it at {{number:c18:1}} Hz](c18).",
      "claims": [
       "c17",
       "c18"
@@ -69,7 +69,7 @@
      ]
     },
     {
-     "text": "[The longest task, Gear Bot, is a ten stage assembly that takes five minutes](c19). [RoboTTT fully completed it, and no baseline model ever did](c14). [Shown a single video of a person, it built a circuit in {{number:c22}} of {{number:c22:1}} trials](c22), [a result the paper measures on its Circuit task](c29). [Pushed or disturbed mid task it succeeded in {{number:c24}}% of trials, against {{number:c24:1}}% for the best baseline with a short memory](c24).",
+     "text": "[Gear Bot is the longest task. It is a ten stage assembly that takes five minutes](c19). [RoboTTT fully completed it, and no baseline model ever did](c14). [In one shot imitation it succeeded in {{number:c22}} of {{number:c22:1}} trials](c22). [The paper measures that result on its Circuit task](c29). [Pushed or disturbed mid task it succeeded in {{number:c24}}% of trials, against {{number:c24:1}}% for the best baseline with a short memory](c24).",
      "claims": [
       "c19",
       "c14",
@@ -92,7 +92,7 @@
      ]
     },
     {
-     "text": "The record holds no Texas factory, warehouse or job site using RoboTTT, and the paper was a finalist for the award rather than its winner. What reached Austin was a lab result, co-advised here, at a conference [the city hosted for the first time](c1).",
+     "text": "The record holds no Texas factory, warehouse or job site using RoboTTT. The paper was a finalist for the award rather than its winner. What reached Austin was a lab result co-advised here. It came to a conference [the city hosted for the first time](c1).",
      "claims": [
       "c1"
      ]

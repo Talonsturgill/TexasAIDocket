@@ -153,5 +153,12 @@
    "c21"
   ],
   "basis": "hours of real robot data for the three tasks"
+ },
+ "data_hours_longest": {
+  "value": 8,
+  "from": [
+   "c21"
+  ],
+  "basis": "the longest of the per task recordings, by max, which sizes the shared reel flange"
  }
 }

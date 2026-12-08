@@ -16,7 +16,7 @@
 <div class="tx-site" id="site">texasaidocket.com</div>
 <h1 class="hook" id="hook" style="left:72px; top:968px; width:936px; text-align:left">On the Circuit task, one shot imitation succeeded in 6 of 10 trials</h1>
 <p class="dek" data-follow="18" style="left:74px; width:900px; font-size:26px; line-height:1.38; text-align:left">Every Circuit run used the same prompt.</p>
-<script>window.FIG = {"imitation_trials": 10, "imitation_success": 6};</script>
+<script>window.FIG = {"imitation_success": 6, "imitation_trials": 10};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
 <script src="@@ASSETS@@/js/txcolor.js"></script>
@@ -57,7 +57,7 @@ window.renderReady = (async () => {
   const mw = 6, md = 6;
   const matTex = CH.canvasTex(THREE, 4096, 4096, (g, w, h) => {
     const s = w / mw;
-    const bg = g.createRadialGradient(w / 2, h / 2 - 0.1 * s, 0.2 * s, w / 2, h / 2, 2.6 * s); bg.addColorStop(0, '#0f4fa8'); bg.addColorStop(0.5, '#0e4ca2'); bg.addColorStop(1, '#0c469a'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    const bg = g.createRadialGradient(w / 2, h / 2 - 0.1 * s, 0.2 * s, w / 2, h / 2, 2.6 * s); bg.addColorStop(0, '#3a8ae0'); bg.addColorStop(0.5, '#3685da'); bg.addColorStop(1, '#307ed2'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
     for (let k = 0; k < 90000; k++) { g.fillStyle = 'rgba(' + (rng() < 0.5 ? '10,40,90' : '200,235,255') + ',' + (rng() * 0.06) + ')'; g.fillRect(rng() * w, rng() * h, 1.5, 1.5); }
     for (let m = 0; m < mw; m += 0.02) { const major = Math.round(m / 0.02) % 5 === 0; g.strokeStyle = major ? 'rgba(210,240,255,0.2)' : 'rgba(210,240,255,0.07)'; g.lineWidth = major ? 2.2 : 1;
       g.beginPath(); g.moveTo(m * s, 0); g.lineTo(m * s, h); g.stroke(); g.beginPath(); g.moveTo(0, m * s); g.lineTo(w, m * s); g.stroke(); }

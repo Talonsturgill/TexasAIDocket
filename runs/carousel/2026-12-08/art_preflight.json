@@ -6,7 +6,7 @@
     9
   ],
   "inputs": {
-    "slides/slide-01.html": "323794f89bfcaaa1ad86abd6eb121c249aea71ad2e2544754a1a755acc8d0456",
+    "slides/slide-01.html": "8bbf2f2a1c4102dfa95062e0b225f6a70a8779b42b51c54fde87ecde15807af1",
     "render/slide-01.png": "c9b19453e352c30c75516f5359c13f6a3ca65a0d63084afc2aff6bfcb8601b6d",
     "assets/js/deck/2026-12-08-longmemory-bespoke.js": "dc02e134d8dd3b0ebea03b923dc594eab4ac0af5b8f6f362fa7d71f828e5153e",
     "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
@@ -21,7 +21,7 @@
     "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
     "slides/slide-05.html": "151f740af673817dfa84c56f081e7ce759b5f4c5643bf8b8cc7e53f6f7eda498",
     "render/slide-05.png": "3e1e243c19739f2562bb06a389f1d9813fdb7a3c420dc0df52a6ac7ca62e3aff",
-    "slides/slide-09.html": "c9b7e12300e2e9c53503a506c5fd40dd80384ab3e9c17d4eaae4f9c828457003",
+    "slides/slide-09.html": "ae2b2db034dbb0d421352d789f908a570e0eeb7fcf022c61ba167f2b21908a01",
     "render/slide-09.png": "9a93d1395f61de86737e514871fa7e163903b12b6434f46b6731503763a156f6"
   },
   "value_measurements": [
@@ -56,7 +56,7 @@
   "review": {
     "decision": "accept",
     "inputs": {
-      "slides/slide-01.html": "323794f89bfcaaa1ad86abd6eb121c249aea71ad2e2544754a1a755acc8d0456",
+      "slides/slide-01.html": "8bbf2f2a1c4102dfa95062e0b225f6a70a8779b42b51c54fde87ecde15807af1",
       "render/slide-01.png": "c9b19453e352c30c75516f5359c13f6a3ca65a0d63084afc2aff6bfcb8601b6d",
       "assets/js/deck/2026-12-08-longmemory-bespoke.js": "dc02e134d8dd3b0ebea03b923dc594eab4ac0af5b8f6f362fa7d71f828e5153e",
       "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
@@ -71,7 +71,7 @@
       "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
       "slides/slide-05.html": "151f740af673817dfa84c56f081e7ce759b5f4c5643bf8b8cc7e53f6f7eda498",
       "render/slide-05.png": "3e1e243c19739f2562bb06a389f1d9813fdb7a3c420dc0df52a6ac7ca62e3aff",
-      "slides/slide-09.html": "c9b7e12300e2e9c53503a506c5fd40dd80384ab3e9c17d4eaae4f9c828457003",
+      "slides/slide-09.html": "ae2b2db034dbb0d421352d789f908a570e0eeb7fcf022c61ba167f2b21908a01",
       "render/slide-09.png": "9a93d1395f61de86737e514871fa7e163903b12b6434f46b6731503763a156f6"
     },
     "frames": [
@@ -86,7 +86,7 @@
         "dominant_subject_finished": true,
         "feed_legible": true,
         "inputs": {
-          "slides/slide-01.html": "323794f89bfcaaa1ad86abd6eb121c249aea71ad2e2544754a1a755acc8d0456",
+          "slides/slide-01.html": "8bbf2f2a1c4102dfa95062e0b225f6a70a8779b42b51c54fde87ecde15807af1",
           "render/slide-01.png": "c9b19453e352c30c75516f5359c13f6a3ca65a0d63084afc2aff6bfcb8601b6d",
           "assets/js/deck/2026-12-08-longmemory-bespoke.js": "dc02e134d8dd3b0ebea03b923dc594eab4ac0af5b8f6f362fa7d71f828e5153e",
           "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
@@ -132,7 +132,7 @@
         "role": "close",
         "subject": "Two cream arms parked upright on a teal bench before a cobalt wall crossed by a low amber window light; the finished Gear Bot between them; three tape reels of dark wound tape in clear flanges on butter cradles in a row; a small lime roll at the front left.",
         "visual_consequence": "At 432 px the frame reads without the headline as the job finished and the machine stopped for the day. The wound diameters measure about 230, 200 and 180 px at display scale, tracking the square roots of 8, 6 and 5 hours, so the headline's three amounts point at three visible objects.",
-        "weakness": "None blocking. The new three line headline and dek sit on the clean cobalt field, crisp at native size (r1c1, r1c2) and at 432 px. Polish only: the reel steps are subtle at feed size and run the same way as the perspective; the lime tail is a flat strip (r3c1).",
+        "weakness": "None blocking. The new three line headline and dek sit on the clean cobalt field, crisp at native size (r1c1, r1c2) and at 432 px. Polish only: the reel steps are subtle at feed size and run the same way as the perspective; the lime tail is a flat strip (r3c1). The source now sizes the shared flange from FIG.data_hours_longest with a check that it is the maximum of FIG.data_hours; the image is byte identical.",
         "repair": "None required. Optional polish: lift and curl the lime tail.",
         "encoding_reads": true,
         "dominant_subject_finished": true,
@@ -149,7 +149,7 @@
           "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
           "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
           "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-          "slides/slide-09.html": "c9b7e12300e2e9c53503a506c5fd40dd80384ab3e9c17d4eaae4f9c828457003",
+          "slides/slide-09.html": "ae2b2db034dbb0d421352d789f908a570e0eeb7fcf022c61ba167f2b21908a01",
           "render/slide-09.png": "9a93d1395f61de86737e514871fa7e163903b12b6434f46b6731503763a156f6"
         }
       }
@@ -163,7 +163,7 @@
   },
   "frame_inputs": {
     "1": {
-      "slides/slide-01.html": "323794f89bfcaaa1ad86abd6eb121c249aea71ad2e2544754a1a755acc8d0456",
+      "slides/slide-01.html": "8bbf2f2a1c4102dfa95062e0b225f6a70a8779b42b51c54fde87ecde15807af1",
       "render/slide-01.png": "c9b19453e352c30c75516f5359c13f6a3ca65a0d63084afc2aff6bfcb8601b6d",
       "assets/js/deck/2026-12-08-longmemory-bespoke.js": "dc02e134d8dd3b0ebea03b923dc594eab4ac0af5b8f6f362fa7d71f828e5153e",
       "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
@@ -204,17 +204,17 @@
       "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
       "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
       "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-      "slides/slide-09.html": "c9b7e12300e2e9c53503a506c5fd40dd80384ab3e9c17d4eaae4f9c828457003",
+      "slides/slide-09.html": "ae2b2db034dbb0d421352d789f908a570e0eeb7fcf022c61ba167f2b21908a01",
       "render/slide-09.png": "9a93d1395f61de86737e514871fa7e163903b12b6434f46b6731503763a156f6"
     }
   },
   "needs_review": [],
   "shipped_inputs": {
-    "slides/slide-01.html": "323794f89bfcaaa1ad86abd6eb121c249aea71ad2e2544754a1a755acc8d0456",
+    "slides/slide-01.html": "8bbf2f2a1c4102dfa95062e0b225f6a70a8779b42b51c54fde87ecde15807af1",
     "slide-01.png": "c9b19453e352c30c75516f5359c13f6a3ca65a0d63084afc2aff6bfcb8601b6d",
     "slides/slide-05.html": "151f740af673817dfa84c56f081e7ce759b5f4c5643bf8b8cc7e53f6f7eda498",
     "slide-05.png": "3e1e243c19739f2562bb06a389f1d9813fdb7a3c420dc0df52a6ac7ca62e3aff",
-    "slides/slide-09.html": "c9b7e12300e2e9c53503a506c5fd40dd80384ab3e9c17d4eaae4f9c828457003",
+    "slides/slide-09.html": "ae2b2db034dbb0d421352d789f908a570e0eeb7fcf022c61ba167f2b21908a01",
     "slide-09.png": "9a93d1395f61de86737e514871fa7e163903b12b6434f46b6731503763a156f6"
   },
   "encodings": [

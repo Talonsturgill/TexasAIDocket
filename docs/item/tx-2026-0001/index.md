@@ -10,7 +10,7 @@ The Public Utility Commission of Texas is amending its wholesale and investor ow
 - Comment closes: 2026-08-11
 - Take part: https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=58000&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending
 
-- Last checked: 2026-12-05
+- Last checked: 2026-12-08
 
 ## Dates
 
@@ -60,6 +60,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-29 · The transmission cost recovery rulemaking is still before the commission with no final order posted. The comment window closed on August 11th.
 - 2026-12-02 · The Office of Public Utility Counsel filed supplemental comments on December 1st answering the staff redline memo and the other parties' analyses. The rule is still before the commission with no final order posted.
 - 2026-12-05 · A Texas Energy Buyers Alliance reply filed December 2nd is now the latest entry in Project 58000. The rulemaking is still open with no adopted rule shown in its filings.
+- 2026-12-08 · The comment window closed on August 11th.
 
 ## Evidence
 

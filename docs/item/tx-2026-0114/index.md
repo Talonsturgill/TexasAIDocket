@@ -9,7 +9,7 @@ A revision request pending at the Electric Reliability Council of Texas concerns
 - Public access: Public meeting
 - Take part: https://www.ercot.com/mktrules/issues/NOGRR289
 
-- Last checked: 2026-12-05
+- Last checked: 2026-12-08
 
 ## Dates
 
@@ -53,6 +53,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-29 · The grid operator's proposed grace period for data center cooling equipment still has no board decision.
 - 2026-12-02 · ERCOT's proposal to give data center cooling a grace year on ride-through still reads as cited and is not yet approved.
 - 2026-12-05 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-12-08 · ERCOT's proposal to give data center cooling equipment a grace year on ride-through rules is still pending, unchanged.
 
 ## Evidence
 

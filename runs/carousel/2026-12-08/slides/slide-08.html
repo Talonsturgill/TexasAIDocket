@@ -15,7 +15,7 @@
 <div class="tx-site" id="site">texasaidocket.com</div>
 <h1 class="hook" id="hook" style="left:80px; top:740px; width:520px; text-align:left">One of six Best Paper finalists from a record 2,094 papers</h1>
 <p class="dek" data-follow="22" style="left:82px; width:520px; font-size:25px; line-height:1.38; text-align:left">The Conference on Robot Learning came to Austin for the first time. It accepted 687 papers and picked 21 for orals, RoboTTT among them. Each pile holds one sheet per paper.</p>
-<script>window.FIG = {"submitted": 2094, "accepted": 687, "orals": 21, "finalists": 6};</script>
+<script>window.FIG = {"finalists": 6, "orals": 21, "submitted": 2094, "accepted": 687};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
 <script src="@@ASSETS@@/js/txcolor.js"></script>
@@ -62,7 +62,7 @@ window.renderReady = (async () => {
   sweep.position.z = ZS; sweep.material.roughness = 0.62; sweep.material.userData.txSurface = false;
   { /* the floor lit warm under the piles, falling to cobalt toward the lens and the sides, the curve rising into the win blue */
     const P = sweep.geometry.attributes.position, C = sweep.geometry.attributes.color, c = new THREE.Color();
-    const sun = new THREE.Color(0xffd36a), amber = new THREE.Color(0xffc23e), coral = new THREE.Color(0x7fd08a), violet = new THREE.Color(0x14b4a4), near = new THREE.Color(0x0d93a0), deep = new THREE.Color(0x0b6a80), wall = new THREE.Color(0x2f97df), top = new THREE.Color(0x0f6fb8);   /* the deck's win world: butter under the piles to teal at the lens and the sides, the curve rising into the win blue */
+    const sun = new THREE.Color(0xffd36a), amber = new THREE.Color(0xffc23e), coral = new THREE.Color(0x7fd08a), violet = new THREE.Color(0x14b4a4), near = new THREE.Color(0x0d93a0), deep = new THREE.Color(0x0b6a80), wall = new THREE.Color(0x1d6cbc), top = new THREE.Color(0x0a4a8a);   /* the deck's win world: butter under the piles to teal at the lens and the sides, the curve rising into the win blue */
     const sm = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
     for (let k = 0; k < P.count; k++) { const x = P.getX(k), y = P.getY(k), z = P.getZ(k) + ZS;
       const d = Math.hypot((x - FLX) / (x < FLX ? 0.5 : 1.1), (z - FLZ) / (z > FLZ ? 0.55 : 1.0));   /* one broad soft falloff around the staircase, no edge */

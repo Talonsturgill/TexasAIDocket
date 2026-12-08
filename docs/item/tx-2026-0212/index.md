@@ -11,7 +11,7 @@ Austin Community College says it is developing what it calls its first-ever arti
 - Public access: Public meeting
 - Take part: https://infohub.austincc.edu/blog/2026/10/09/help-shape-accs-ai-policy-development/
 
-- Last checked: 2026-12-05
+- Last checked: 2026-12-08
 
 ## Dates
 
@@ -46,6 +46,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-29 · Austin Community College's draft AI policy still shows no final adoption.
 - 2026-12-02 · Austin Community College's draft AI policy still reads as opened to comment, with no adopted version posted.
 - 2026-12-05 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-12-08 · Austin Community College's draft AI policy still stands as quoted, with no adopted version posted.
 
 ## Evidence
 

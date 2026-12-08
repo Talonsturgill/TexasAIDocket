@@ -54,6 +54,45 @@ Accent: lime #A3E635, the win tone's own, meaning only RoboTTT's own remembered 
 
 Caption room: A (the before and after, Ledger) against B (the plain question, Question and answer). The critic took B with three fixes: its close moved from asking the open question (December 7th's close) to pointing at the record, "No source" became "Nothing in the record", and the deck line stayed. A dropped c16's "about" above the fold and turned c12's single step baseline into the only baseline.
 
+## The art
+
+Nine slide artists built the frames on the chassis `assets/js/deck/2026-12-08-longmemory-bespoke.js`, each critic scored its own frame, and each frame took a rework and a rebuild. The audition bound the cover, frame 5 (the hardest, ten Gear Bot states) and frame 9. Frame 9 ended its own rounds at 7.8, so the art director reviewed it and sent it back. Its three recording reels read as one size, because perspective hid a small radius step, and the arms were plain extrusions. The repair gave all three reels one shared flange sized to the 8 hour reel, so a shorter recording shows as an unfilled ring, and turned the row square to the camera. The arms took the cover's cast shell links. The director accepted frames 1, 5 and 9 after it.
+
+The flow critic predicted 6.6 for the art. It found a face read in frame 2's camera pane and a jaw that read as legs, two of four cameras visible on frame 4, a handshake rather than a shove on frame 7, and greens near the lime on five frames. One flow pass followed. Five artists repaired 2, 3, 4, 7 and 8 in parallel. The chassis toy green moved to coral, so lime means only RoboTTT's memory. The cover headline became "A robot model", since RoboTTT is a policy.
+
+Two engine faults surfaced. Frame 7's lime tape rendered khaki because it sat at the same height as a shadow pool and was drawn under it; lifting it 7 mm fixed it. Parallel `render.py --only` calls from artists overwrote each other's rows in `render_report.json`, so the artists rendered into scratch folders from then on and one combined render went into the run. Frame 6 failed `layout_check` because the lit mat's falloff merged all ten boards into one piece at thumb scale. An unlit cobalt mat and a tight contact under each board split them, and its critic then scored 8.1. Shipping it unchanged would have turned `shipped_check` red on `main`.
+
+## The panel
+
+Three rounds, three fresh judges each, no hard fail in any round.
+
+| round | integrity | craft | reader | median | rung |
+|---|---|---|---|---|---|
+| 1 | 7.0 | 7.076 | 6.77 | 6.95 | 8.0 |
+| 2 | 7.046 | 7.28 | 7.14 | 7.224 | 7.7 |
+| 3 | 7.456 | 7.19 | 6.92 | 7.23 | cap |
+
+**The deck shipped at the round cap at 7.23, 0.77 under the 8.0 top rung.** The craft floor stood down at the cap with the art median at 7.0, under 8.5.
+
+Round 1 repairs: copy now carries c11's own "state-of-the-art policies", Gear Bot is an assembly, not a toy (only Pup Go Car is a toy in c20), slide 6's prompt rests on c23's quote, slide 7's method note went, and the caption's "cell by cell" became "as a length of tape". Art: frames 2, 3, 4, 7 and 8 each took one concrete change, frame 9's wound tape darkened.
+
+Round 2 repairs: slide 9's headline named the per task hours and the NVIDIA base model (c28, added to the sources comment), because "Trained on 8, 6 and 5 hours" read as the whole model's training. Slide 6's headline rests on the quoted one shot result. Slide 8 dropped "drawn to illustrate" since its piles are exact counts. Frames 2 and 7 were recomposed, frame 2 onto the lab bench as a macro and frame 7's bars as thick butter inlays with the tape moved off the rule, and frame 4 pushed closer.
+
+What the judges still named at the cap, carried as work for the machine rather than this deck:
+- The Texas stake is thin. No body, decision or deadline, and the Austin beat lands on frame 8. All three judges, all three rounds.
+- Frame 4's planned close rendered as a medium shot, because keeping all four camera bodies in frame forces the camera back.
+- Frame 9's reel step reads as subtle at feed size even with a shared flange.
+- Frame 7's hand reads as a mannequin.
+- Integrity, round 3: "Pushed mid task" rests on c24's paraphrase; the quote says "under external perturbations". The document title calls the robot the finalist where c7 names the paper.
+
+## Ship
+
+Seven of nine slides and every thumb shipped as PNG, because their rendered grain held under the 40 dB floor at WebP quality 96. That is `ship_images`' designed outcome and it exited 0, and the archive is 44 MB against 21 MB for December 7th. The art review is bound to the delivered images. `measure_shipped` writes a deck median L* of 46.5.
+
+The web edition `ledger/articles/2026-12-08.json` passed after two sentences were split and the comma rate came under the ceiling. Record item tx-2026-0418's summary was split into shorter sentences. `house_style_check` read "us" in the publisher host us.harmattan.ai as the first person plural. The fix declares every publisher host a proper name where the site prints it (`site_context.py`, `site_pages/feeds.py`), the mechanism facility names already use.
+
+**After the panel, three fixes for `shipped_check`, which CI runs on every published deck.** None changed what a judge scored except as noted. (1) The value track strobed, with three hard cuts where the storyboard declares only frame 9's, so frame 6's mat went from deep to mid cobalt and frame 8's sky one step deeper. Frame 6 moved from 26.7 to 51.4 L* and frame 8 from 75.5 to 67.8, and `deck_coherence` now reads one deck, mean jump about 14.3 against a 14.9 ceiling. The panel scored those two frames darker and brighter than they shipped. (2) Every slide's FIG line was regenerated by `fig_inject` to carry exactly what it reads. Pixels for 1, 2, 4 and 9 are byte identical. (3) Frame 9's data figure was a list, which `figure_bearing` can't price, so `compute.py` now states `data_hours_longest` (8, by max) and frame 9 sizes its shared flange from it behind a check. The art director re-read 1 and 9 and accepted them. `layout_check`'s rect for frame 6 was redrawn around the two rows of boards.
+
 ## Gate status
 
 <!-- gate-status:begin -->
@@ -63,12 +102,12 @@ Caption room: A (the before and after, Ledger) against B (the plain question, Qu
 | render         | PASS   | 9 slide(s) |
 | qa             | PASS   | 9 slide(s), zero fails, zero warns |
 | aggregates     | PASS   | 11 declaration(s), 27 numeric phrase(s) in the render, all re-derived |
-| assembly       | PASS   | 9 slide(s), 6.39 MB, vector |
-| score          | WARN   | 7.23 at the round cap after 3 round(s), the finished deck ships; 8.0 top rung, shortfall named |
-| labels         | ABSENT | label_report.json not written yet. Run scripts/carousel/label_guard.py <run-dir> |
-| quantifiers    | ABSENT | quantifier_report.json not written yet. Run scripts/carousel/quantifier_check.py <run-dir> |
-| verbatim       | ABSENT | verbatim_report.json not written yet. Run scripts/carousel/verbatim_check.py --date <date> |
-| dossiers       | PASS   | 35,247 chars planned |
+| assembly       | PASS   | 9 slide(s), 6.36 MB, vector |
+| score          | STALE  | score.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
+| labels         | PASS   | 56 claim id(s) checked, every label beside one traces to the shape its claim proves |
+| quantifiers    | PASS   | 76 published string(s) read from one list, every universal names its set |
+| verbatim       | WARN   | no dossier declares a `verbatim:` block, so no on-frame string was held to a quote |
+| dossiers       | PASS   | 35,334 chars planned |
 | caption        | PASS   | 158 words |
 | craft floor    | PASS   | 9 frame(s), median 1623, floor 292 |
 | plan vs render | WARN   | 0 of 72 acceptance item(s) checkable |
