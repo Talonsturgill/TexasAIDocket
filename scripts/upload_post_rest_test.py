@@ -2194,15 +2194,60 @@ class StoryRuleTests(unittest.TestCase):
         (Path(self.dir.name) / ('upload-post-' + rest.digest(identity) + '.json')).write_text(json.dumps(
             {'identity': identity, 'state': 'SCHEDULED', 'scheduled_for': when, 'request_id': request_id}))
 
-    KODIAK = ('2026-12-07T15:00:00Z', 'linkedin',
+    # Told on X, where these test posts go: the rule is per platform (owner, December 8th, 2026).
+    KODIAK = ('2026-12-07T15:00:00Z', 'x',
               'Kodiak sand trucks with nobody in the cab already haul frac sand on Permian Basin lease roads.', 'r-kodiak')
+    KODIAK_LINKEDIN = ('2026-12-07T15:00:00Z', 'linkedin',
+                       'Kodiak sand trucks with nobody in the cab already haul frac sand on Permian Basin lease roads.', 'r-kodiak-li')
+
+    def test_a_story_told_on_another_platform_never_blocks_this_one(self):
+        # Owner, December 8th, 2026: "It should be per platform on the deduplication checks."
+        title = 'Kodiak trucks with nobody in the cab now run Permian Basin sand loads at night.'
+        gate = rest.story_gate(self.post(title), self.dir.name, None, self.reader(self.KODIAK_LINKEDIN),
+                               MemoryState(), self.at(2026, 12, 8, 13, 0))
+        self.assertTrue(gate['allowed'], gate)
+        self.assertEqual(gate['verdict'], 'CLEAR')
+        linkedin = dict(self.post(title), platform='linkedin')
+        gate = rest.story_gate(linkedin, self.dir.name, None, self.reader(self.KODIAK_LINKEDIN),
+                               MemoryState(), self.at(2026, 12, 8, 13, 0))
+        self.assertFalse(gate['allowed'])
+        self.assertIn('on linkedin', gate['reason'])
+
+    def test_a_post_the_owner_asked_for_is_never_blocked_or_held(self):
+        # Owner, December 8th, 2026: "if I tell a post to go out, it shouldn't say, 'Oh, it can't go
+        # out till a week from now'". Same story, same platform, yesterday: it still goes, now.
+        sent = []
+        story_guard.OVERRIDES.write_text('')
+        manifest = self.post('Kodiak trucks with nobody in the cab now run Permian Basin sand loads at night.',
+                             edition='operator-2026-12-08-kodiak', segment=0)
+        manifest['operator_request'] = 'T asked to post the Kodiak night loads story on X now'
+        result = rest.upload(manifest, self.dir.name, send=lambda *a, **k: sent.append(a) or (200, {'request_id': 'o1'}),
+                             state_store=MemoryState(), now=self.at(2026, 12, 8, 13, 0),
+                             pending_reader=self.reader(self.KODIAK))
+        self.assertEqual(result['state'], 'ACCEPTED', result)
+        self.assertEqual(len(sent), 1)
+        self.assertNotIn('scheduled_date', sent[0][1])
+        self.assertTrue(result['story_check']['allowed'])
+        self.assertIn('owner asked', result['story_check']['reason'])
+        self.assertIn('the main X post carries the photos or the video', ' '.join(result['operator_notes']))
+        logged = [json.loads(line) for line in story_guard.OVERRIDES.read_text().splitlines()]
+        self.assertEqual(logged[-1]['operator'], manifest['operator_request'])
+
+    def test_only_owner_posts_carry_the_operator_marks(self):
+        manifest = self.post('Galveston police test AI on cold case homicides.', edition='operator-2026-12-08-x')
+        with self.assertRaises(ValueError):
+            rest.build(manifest)                      # an operator- edition needs the owner's request
+        manifest = self.post('Galveston police test AI on cold case homicides.', edition='2026-12-08')
+        manifest['operator_request'] = 'T asked'
+        with self.assertRaises(ValueError):
+            rest.build(manifest)                      # a routine edition can never claim it
 
     def test_yesterdays_story_is_refused_before_any_claim_or_send(self):
         result = rest.upload(self.post('Kodiak trucks with nobody in the cab now run Permian Basin sand loads at night.'),
                              self.dir.name, send=lambda *a: self.fail('sent'), state_store=MemoryState(),
                              now=self.at(2026, 12, 8, 13, 0), pending_reader=self.reader(self.KODIAK))
         self.assertEqual(result['state'], 'SKIPPED')
-        self.assertTrue(result['skip_reason'].startswith('story rule: repeat of a story told on 2026-12-07'))
+        self.assertTrue(result['skip_reason'].startswith('story rule: repeat of a story told on x on 2026-12-07'))
         self.assertEqual(list(Path(self.dir.name).glob('upload-post-*.json')), [])
 
     def test_same_beat_other_company_is_a_topic_repeat(self):
@@ -2228,7 +2273,9 @@ class StoryRuleTests(unittest.TestCase):
         self.assertTrue(gate['allowed'], gate)
 
     def test_a_late_x_copy_is_dropped_and_a_late_feed_copy_is_pulled_into_the_day(self):
-        self.receipt('2026-12-07', 'linkedin', '2026-12-07T15:00:00Z', 'r-kodiak')
+        # The late-copy rule is per platform too: the edition's main X post ran on the 7th, so an X
+        # extra on the 8th is the same story twice on X.
+        self.receipt('2026-12-07', 'x', '2026-12-07T15:00:00Z', 'r-kodiak')
         reader = self.reader(self.KODIAK)
         title = 'Kodiak sand trucks with nobody in the cab haul Permian Basin frac sand.'
         tomorrow = self.at(2026, 12, 8, 14, 0)     # 8 AM Central the next day
@@ -2237,14 +2284,20 @@ class StoryRuleTests(unittest.TestCase):
                                MemoryState(), evening, can_pull=False)
         self.assertFalse(gate['allowed'])
         self.assertIn('would land on 2026-12-08', gate['reason'])
-        gate = rest.story_gate(self.post(title, edition='2026-12-07', segment=0), self.dir.name, tomorrow, reader,
+        gate = rest.story_gate(self.post(title, edition='2026-12-07', segment=2), self.dir.name, tomorrow, reader,
                                MemoryState(), evening, can_pull=True)
         self.assertTrue(gate['allowed'])
         self.assertEqual(gate['pull_in_to'], '2026-12-08T01:05:00Z')
         # Once the edition's day is over, a late copy cannot be pulled in, so it is dropped.
-        gate = rest.story_gate(self.post(title, edition='2026-12-07', segment=0), self.dir.name, tomorrow, reader,
+        gate = rest.story_gate(self.post(title, edition='2026-12-07', segment=2), self.dir.name, tomorrow, reader,
                                MemoryState(), self.at(2026, 12, 8, 7, 0), can_pull=True)
         self.assertFalse(gate['allowed'])
+        # The edition's first LinkedIn copy the next day is LinkedIn's first telling: it goes.
+        linkedin = dict(self.post(title, edition='2026-12-07', segment=0), platform='linkedin')
+        gate = rest.story_gate(linkedin, self.dir.name, tomorrow, reader, MemoryState(),
+                               self.at(2026, 12, 8, 7, 0), can_pull=True)
+        self.assertTrue(gate['allowed'], gate)
+        self.assertNotIn('pull_in_to', gate)
 
     def test_only_a_written_major_reason_passes_and_it_is_logged(self):
         title = 'Kodiak trucks with nobody in the cab now run Permian Basin sand loads at night.'

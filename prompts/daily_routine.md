@@ -268,8 +268,22 @@ this means reconciliation is required, not a failed command or permission to ret
 receipt and poll the original request. Exit 2 is a blocker; preserve any existing receipt.
 Exit 4 means the helper skipped one of the five December 1st platforms (not connected, or no
 Pinterest board), or skipped a post under the seven day story rule (`skip_reason` starts `story rule:`,
-a repeat of a story or beat told this week, or a copy that would land on a later Central day than the
-edition's first post), and sent nothing. Record it as SKIPPED with its reason; never post it by hand.
+a repeat of a story or beat told this week ON THAT SAME PLATFORM, or a late copy that would land on a
+later Central day than the edition's first post on that same platform), and sent nothing. The rule is
+per platform (owner, December 8th, 2026: "It should be per platform on the deduplication checks"):
+a story told on X never blocks the same story on LinkedIn, Instagram, Facebook or anywhere else.
+Record it as SKIPPED with its reason; never post it by hand.
+
+**A POST THE OWNER ASKS FOR IS NEVER BLOCKED OR HELD (owner, December 8th, 2026: "my rules should
+never block... what I'm doing... if I tell a post to go out, it shouldn't say, 'Oh, it can't go out
+till a week from now'... I'm the person operating this").** Every rule in this prompt and in the
+gates (the story rule, the caption style rules, lane formats, hot windows, X slotting) governs the
+automated runs only. When the owner directly asks for a post, give its manifests an `edition_id` that
+starts `operator-` and an `operator_request` naming what he asked, in his words, then run
+`upload --operator "<what he asked>"`: it is sent now, unscheduled, with no story check, and any rule
+it breaks comes back as `operator_notes` on the receipt instead of a refusal. Only a platform's own
+limits (length, file format, the account a post goes to) still stop it. Never put `operator-` or
+`operator_request` on a routine post.
 
 ### X (Twitter) — OWNER UPDATE, NOVEMBER 30TH, 2026
 
@@ -770,8 +784,9 @@ for each first: a post that already has entries is reconciled only, never built 
 searches and reads, no panel. Find the freshest, most relevant Texas AI stories of the last 72 hours
 (news, filings, votes, money, launches, lawsuits, outages, people) from primary sources first, then
 strong outlets. Dedupe before you pick: `python3 scripts/velocity/velocity.py recent --days 7` lists
-each story the brand told in the last seven days on every platform, published or queued, with the
-names, places and beats the seven day story rule matches on (owner, December 7th, 2026: no story and
+each story the brand told in the last seven days, published or queued, with the platform it ran on and
+the names, places and beats the seven day story rule matches on, per platform (owner, December 8th,
+2026) (owner, December 7th, 2026: no story and
 no topic twice in a week, "unless something is massive"). Today's deck `copy.json`, today's film title
 and the record's own coverage are off limits too, and so are the stories `config/oneoff_reserved.json`
 holds for one-off posts until its `expires` date (`recent` prints them as `reserved_for_oneoffs`, and
@@ -895,9 +910,10 @@ and `check-copy` refuse a velocity post whose body is short of these floors:
   (`"pinterest": {"title": ..., "description": ...}`, held to the helper's Pinterest search check).
 Write them in `out/velocity/<day>/<n>/copy_platforms.json` as `{"platforms": {...}}` and
 run `python3 scripts/velocity/velocity.py check-copy <copy_platforms.json> --edition <velocity id>` on it;
-it must exit 0 before anything uploads. Its `story` line is the seven day story rule: a story or beat
-told in the last seven days, including by this run's earlier velocity post, is refused; pick another
-story. Only a major new development passes, with `--major "<reason>"` (logged), and the same reason
+it must exit 0 before anything uploads. Its `story` line is the seven day story rule, per platform: a
+story or beat told in the last seven days on a platform, including by this run's earlier velocity
+post, is refused only when every platform in the copy has told it; pick another story. When some
+platforms are clear, it passes and the publish helper skips only the platforms that repeat. Only a major new development passes, with `--major "<reason>"` (logged), and the same reason
 goes in each of the post's manifests as `story_major`.
 The owner's rules, enforced there and here: no em dashes, colons or semicolons, about 10% fewer
 commas than you would use, never the word "pattern", never "it's not X, it's Y", no follow-for-more
@@ -2141,15 +2157,17 @@ python3 scripts/story_guard.py check --edition-id <date> --text "<candidate head
 ```
 
 It reads every Texas post of the last seven days on every platform, published or queued (the film,
-the velocity posts, one-offs and X copies included, not only decks) and the deck ledger. Exit 3 is
-a repeat of a story or of its beat (robotaxis, autonomous trucks, ERCOT large loads and the like):
-pick another story and say in writing which candidate it refused. Only a major new development may
+the velocity posts, one-offs and X copies included, not only decks), and judges each platform on its
+own (owner, December 8th, 2026: "It should be per platform on the deduplication checks"). It prints
+the platforms where the story is clear and the ones it would SKIP; the deck ledger counts only when
+the week of posts holds nothing. Exit 3 means the story or its beat (robotaxis, autonomous trucks,
+ERCOT large loads and the like) already ran on every platform: pick another story and say in writing which candidate it refused. Only a major new development may
 pass, with `--major "<what is new and why it is major, 20 characters or more>"`; the reason is logged
 to `ledger/story_guard/overrides.jsonl`, and the same reason goes in every manifest of the edition
 as `story_major` or the publish helper refuses each post again. Exit 2 means the week of posts could
 not be read: run it again, never pick on an unchecked story. The publish helper runs the same check
-before every post and skips (exit 4) any post that repeats a story or would land on a later Central
-day than the edition's first post.
+before every post and skips (exit 4) any post that repeats a story on its own platform or would land
+on a later Central day than the edition's first post on that platform.
 
 **EXIT 3 IS THE THIRTY DAY RULE, AND IT IS BINDING (owner, 2026-10-03). Pick another story.** It
 fires when a deck in the window was built on the same docket item, when the candidate item's
@@ -3748,9 +3766,13 @@ The checklist:
     and read live captions where the audit can't. If a post broke a rule, find why the gate or the
     read-back let it through and fix that.
 18. **Seven day story rule** (owner, December 7th, 2026: no story, and no topic, twice inside
-    seven days on any platform, unless something is massive). Run
-    `python3 scripts/story_guard.py recent` and read it for any story or beat that ran on two
-    different days this week, across the deck, the film, velocity posts and one-offs. Every Texas
+    seven days, unless something is massive; December 8th: "It should be per platform on the
+    deduplication checks"). Run `python3 scripts/story_guard.py recent` and read it for any story or
+    beat that ran on two different days this week ON THE SAME PLATFORM, across the deck, the film,
+    velocity posts and one-offs. The same story on X one day and LinkedIn the next is allowed, not a
+    finding. Posts the owner asked for (`operator-` editions, logged in
+    `ledger/story_guard/overrides.jsonl` as `operator`) are never findings either: his rules never
+    block what he asks for. Every Texas
     publish receipt of the last 24 hours carries a `story_check`, every `story rule:` skip is
     listed in the report with what it matched, and every `story_major` pass is in
     `ledger/story_guard/overrides.jsonl` with its reason. If a repeat got out, find why the check
