@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -56,6 +57,17 @@ def main() -> int:
             print(f"studio_clock: {args.checkpoint} recorded")
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(1, f"studio_clock: {error}\n")
+    if args.checkpoint == "wake":
+        # Owner, December 8th, 2026: "Don't you ever burn money and receive no output." Wake names
+        # the run for every later process (paid outputs are kept under docket-<date>) and brings
+        # back what an earlier run paid Gemini for and never published, before anything new is paid.
+        # It never fails the clock.
+        try:
+            sys.path.insert(0, str(ROOT / "scripts"))
+            import paid_outputs
+            paid_outputs.start(args.date, ROOT)
+        except Exception as error:  # noqa: BLE001
+            print(f"studio_clock: paid outputs not checked ({error})")
     return 0
 
 
