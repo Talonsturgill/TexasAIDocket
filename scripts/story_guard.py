@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
-"""One story check for every Texas lane: no story, and no topic, twice inside seven days.
+"""One story check for every Texas lane: no story, and no topic, twice on one platform inside seven days.
 
 Owner, December 7th, 2026 (voice): "We should not be covering the same story two days in a row
 ever... we shouldn't even talk about the same thing in a week... unless something is massive."
+Owner, December 8th, 2026 (voice): "It should be per platform on the deduplication checks." So
+the rule is kept per platform: a story told on X blocks it on X only, never on LinkedIn, Instagram,
+Facebook or any other platform. Each platform's own seven days are what count against a post there.
+Owner, the same call: "my rules should never block... what I'm doing, like, if I tell a post to go
+out, it shouldn't say, 'Oh, it can't go out till a week from now'". A post the owner asked for
+directly (`--operator`, the manifest's `operator_request`) is never blocked or delayed by this
+rule; the match is printed and logged. The rule binds the automated runs only.
 
 Every Texas pipeline runs this twice: when it picks a story (`check`), and again inside
 `upload_post_rest.upload()` before any post is claimed or sent. Both read the same coverage:
@@ -19,12 +26,18 @@ How a story is matched, not by title:
     with new particulars.
   * A named thing on four or more of the window's days (Austin, NVIDIA) counts half, so a common
     name alone never makes two stories one.
-Both verdicts block. Only a major new development passes, with a written reason (`--major`) that
-is logged to `ledger/story_guard/overrides.jsonl` and to the publish receipt.
+Both verdicts block, on the platform where the story was told. Only a major new development
+passes, with a written reason (`--major`) that is logged to `ledger/story_guard/overrides.jsonl`
+and to the publish receipt.
+
+The deck ledger is a fallback: when live Upload-Post coverage was read, every deck post is already
+in it under its own platform, so the ledger (which knows no platform) is set aside. When live
+coverage could not be read, the ledger counts on every platform.
 
 What does not count against a post: its own edition's other platforms and its own earlier
-deliveries (same edition, same Central day). What does: a copy of the same edition that would land
-on a LATER Central day than the edition's first post (the X spill the owner caught on Dec 7th).
+deliveries. What does: a copy of the same edition that would land on a LATER Central day than the
+edition's first post ON THE SAME PLATFORM (an X series extra a day after the edition's main X post).
+A copy on a platform the edition has not reached yet is that platform's first telling, any day.
 The weekly roundup ("what moved this week") and moved-bill alerts are recap and status formats by
 definition. They are checked and their matches printed, never blocked.
 """
@@ -47,6 +60,9 @@ WINDOW_DAYS = 7
 COMMON_DAYS = 4          # a named thing on this many window days counts half
 LEAD_CHARS = 600         # the story is in the lead; incidental names further down are not
 HISTORY_PAGES = 8        # 100 posts a page; the Texas profile posts about 60 a day
+# Every Texas platform the rule is kept on (Threads was dropped by the owner on December 5th, 2026).
+PLATFORMS = ('x', 'linkedin', 'facebook', 'instagram', 'tiktok', 'youtube', 'pinterest', 'bluesky', 'telegram')
+PLATFORM_ALIASES = {'twitter': 'x', 'fb': 'facebook', 'ig': 'instagram', 'yt': 'youtube'}
 
 # Words that are capitalized for grammar or house style, never a named thing of a story.
 GENERIC = set('''
@@ -112,6 +128,25 @@ def parse_time(value):
 
 def central_day(moment):
     return moment.astimezone(ZONE).date()
+
+
+def norm_platform(name):
+    """'x', 'linkedin', ... or None when the item names no platform (a ledger row)."""
+    if not isinstance(name, str) or not name.strip():
+        return None
+    name = name.strip().lower()
+    return PLATFORM_ALIASES.get(name, name)
+
+
+def counts_on(item, platform):
+    """True when this coverage item counts against a post on `platform`.
+
+    A post counts on its own platform only (owner, December 8th, 2026). A row that names no
+    platform (the deck or film ledger, used only when live coverage was unreadable) counts on all."""
+    mine = norm_platform(item.get('platform'))
+    if item.get('source') == 'ledger' or mine is None:
+        return True
+    return platform is None or mine == norm_platform(platform)
 
 
 def places():
@@ -373,13 +408,22 @@ def history_file_items(paths, now=None):
 
 # ---------------------------------------------------------------- verdict
 
-def check(text, items, now=None, exclude_ids=(), exclude_deck_date=None):
-    """{'verdict': CLEAR|TOPIC|STORY, 'matches': [...]} for a candidate against coverage items."""
+def check(text, items, now=None, exclude_ids=(), exclude_deck_date=None, platform=None):
+    """{'verdict': CLEAR|TOPIC|STORY, 'matches': [...], 'by_platform': {...}} for a candidate.
+
+    With `platform`, the verdict and matches are that platform's own: only posts on that platform
+    (and, when live coverage is missing, the ledger) count against it. Without it, the verdict says
+    whether the story was told anywhere in the window, and `by_platform` / `clear_platforms` say
+    where it may still run."""
     now = now or now_utc()
     since = now - timedelta(days=WINDOW_DAYS)
     exclude_ids = set(exclude_ids)
+    # Live coverage already holds every deck and film post under its own platform, so the ledger,
+    # which knows no platform, only stands in when live coverage could not be read.
+    live = any(i.get('source') != 'ledger' for i in items)
     pool = [i for i in items if i['at'] >= since and not (i['ids'] & exclude_ids)
-            and not (exclude_deck_date and i.get('deck_date') == exclude_deck_date)]
+            and not (exclude_deck_date and i.get('deck_date') == exclude_deck_date)
+            and not (live and i.get('source') == 'ledger')]
     vocab = vocabulary([text] + [i['text'] for i in items]) | GENERIC
     mine = anchors(text, vocab)
     days = defaultdict(set)
@@ -389,26 +433,42 @@ def check(text, items, now=None, exclude_ids=(), exclude_deck_date=None):
         read.append((item, a))
         for name in a['entities']:
             days[name].add(central_day(item['at']))
+    # How common a name is, is judged across every platform's posts: a name in the news all week is
+    # common however many platforms carried it.
     common = {name for name, seen in days.items() if len(seen) >= COMMON_DAYS}
-    grouped = {}
+    hits = []
     for item, a in read:
         verdict, why = compare(mine, a, common)
-        if not verdict:
-            continue
+        if verdict:
+            hits.append((item, verdict, why))
+
+    def worst(rows):
+        found = {verdict for _, verdict, _ in rows}
+        return 'STORY' if 'STORY' in found else 'TOPIC' if found else 'CLEAR'
+
+    seen_platforms = {norm_platform(i.get('platform')) for i in pool} - {None}
+    by_platform = {p: worst([h for h in hits if counts_on(h[0], p)])
+                   for p in sorted(set(PLATFORMS) | seen_platforms)}
+    target = norm_platform(platform)
+    shown = [h for h in hits if target is None or counts_on(h[0], target)]
+    grouped = {}
+    for item, verdict, why in shown:
         head = ' '.join(clean(item['text']).split())[:90]
         key = (central_day(item['at']).isoformat(), head[:50].lower())
         rank = 2 if verdict == 'STORY' else 1
         old = grouped.get(key)
         if old is None or rank > old['rank']:
+            platforms = old['platforms'] if old else set()
             grouped[key] = {'rank': rank, 'verdict': verdict, 'why': why, 'day': key[0], 'headline': head,
-                            'platforms': set(), 'source': item['source']}
+                            'platforms': platforms, 'source': item['source']}
         grouped[key]['platforms'].add(item['platform'])
     matches = sorted(grouped.values(), key=lambda m: (-m['rank'], m['day']))
     for m in matches:
         m['platforms'] = sorted(p for p in m['platforms'] if p)
         del m['rank']
-    verdict = 'STORY' if any(m['verdict'] == 'STORY' for m in matches) else 'TOPIC' if matches else 'CLEAR'
-    return {'verdict': verdict, 'matches': matches,
+    return {'verdict': worst(shown), 'matches': matches, 'platform': target,
+            'by_platform': by_platform,
+            'clear_platforms': [p for p, v in by_platform.items() if v == 'CLEAR'],
             'anchors': {k: sorted(v) if isinstance(v, set) else [' '.join(n) for n in v] if k == 'names' else v
                         for k, v in mine.items() if k != 'entities'},
             'window': [central_day(since).isoformat(), central_day(now).isoformat()], 'compared': len(pool)}
@@ -443,12 +503,22 @@ def log_override(record, path=None):
         stream.write(json.dumps(record, sort_keys=True, ensure_ascii=False) + '\n')
 
 
-def decide(result, edition_id=None, major=None):
-    """(allowed: bool, reason: str). Blocks STORY and TOPIC unless exempt or a major reason is given."""
+def operator_ok(operator):
+    """A post the owner asked for directly names what he asked for: never empty."""
+    return isinstance(operator, str) and len(operator.strip()) >= 3
+
+
+def decide(result, edition_id=None, major=None, operator=None):
+    """(allowed: bool, reason: str). Blocks STORY and TOPIC on the checked platform unless exempt,
+    a major reason is given, or the owner asked for the post directly (`operator`)."""
+    where = (' on ' + result['platform']) if result.get('platform') else ''
     if result['verdict'] == 'CLEAR':
-        return True, 'clear'
+        return True, 'clear' + where
     first = result['matches'][0]
-    told = first['verdict'].lower() + ' told on ' + first['day'] + ' (' + first['why'] + '): ' + first['headline'][:70]
+    told = (first['verdict'].lower() + ' told' + where + ' on ' + first['day'] + ' (' + first['why'] + '): '
+            + first['headline'][:70])
+    if operator_ok(operator):
+        return True, 'owner asked for this post directly (' + operator.strip()[:120] + '), match noted: ' + told
     if exempt(edition_id):
         return True, 'recap format, match noted: ' + told
     if major and len(major.strip()) >= 20:
@@ -482,7 +552,9 @@ def edition_ids(edition_id):
 
 
 def print_result(result, allowed, reason, stream=sys.stdout):
-    stream.write('VERDICT ' + result['verdict'] + ('' if allowed or result['verdict'] == 'CLEAR' else ' (BLOCKED)') + '\n')
+    stream.write('VERDICT ' + result['verdict'] + ('' if allowed or result['verdict'] == 'CLEAR' else ' (BLOCKED)')
+                 + (' on ' + result['platform'] if result.get('platform') else ' on some platform' if result['verdict'] != 'CLEAR' else '')
+                 + '\n')
     stream.write('window ' + ' to '.join(result['window']) + ', ' + str(result['compared']) + ' posts compared\n')
     stream.write('anchors ' + json.dumps({k: v for k, v in result['anchors'].items() if v}, ensure_ascii=False) + '\n')
     for m in result['matches'][:5]:
@@ -518,21 +590,33 @@ def main(argv=None):
         p = sub.add_parser(name)
         p.add_argument('--history-file', action='append', default=[],
                        help='saved MCP get_history or list_scheduled JSON (one-off posts); repeatable')
-        p.add_argument('--no-ledger', action='store_true')
+        p.add_argument('--no-ledger', action='store_true',
+                       help='never compare the ledger (by default it stands in only when live coverage is empty)')
     c = sub.choices['check']
     c.add_argument('--text', help='headline and lead of the candidate story')
     c.add_argument('--text-file', help='file with the candidate headline and lead (or copy.json)')
     c.add_argument('--edition-id', default='')
     c.add_argument('--exclude-deck-date', help="the deck's own ledger date at publish")
     c.add_argument('--major', help='why this is a major new development (logged); at least 20 characters')
+    c.add_argument('--platform', action='append', default=[],
+                   help='platform the post goes to (repeatable); default every Texas platform. '
+                        'The rule is per platform: exit 0 while any of them is clear')
+    c.add_argument('--operator', help="what the owner asked for, when he asked for this post directly. "
+                                      "Such a post is never blocked by this rule (logged)")
     sub.add_parser('self-test')
     args = parser.parse_args(argv)
     if args.command == 'self-test':
         return self_test()
     now = now_utc()
+    operator = getattr(args, 'operator', None)
     try:
         items = history_file_items(args.history_file, now) if args.history_file else coverage(api_reader(), now)
     except (RuntimeError, OSError, ValueError) as error:
+        if args.command == 'check' and operator_ok(operator):
+            print('coverage unreadable (' + str(error) + '); the owner asked for this post directly, so it goes out unchecked')
+            log_override({'at': now.isoformat(), 'edition_id': args.edition_id, 'operator': operator.strip(),
+                          'verdict': 'UNCHECKED', 'reason': 'owner asked for this post directly'})
+            return 0
         print('BLOCKED coverage unreadable (' + str(error) + '); nothing may be picked or posted on an unchecked story',
               file=sys.stderr)
         return 2
@@ -548,13 +632,40 @@ def main(argv=None):
         text += '\n' + Path(args.text_file).read_text(encoding='utf-8')
     if not text.strip():
         parser.error('check needs --text or --text-file')
-    result = check(text, items, now, exclude_ids=edition_ids(args.edition_id) if not args.history_file else (),
-                   exclude_deck_date=args.exclude_deck_date)
-    allowed, reason = decide(result, args.edition_id, args.major)
-    if allowed and args.major and result['verdict'] != 'CLEAR' and not exempt(args.edition_id):
-        log_override({'at': now.isoformat(), 'edition_id': args.edition_id, 'verdict': result['verdict'],
-                      'reason': args.major.strip(), 'matches': [m['day'] + ' ' + m['headline'][:80] for m in result['matches'][:5]]})
-    print_result(result, allowed, reason)
+    exclude = edition_ids(args.edition_id) if not args.history_file else ()
+    targets = [norm_platform(p) for p in args.platform] or list(PLATFORMS)
+    result = check(text, items, now, exclude_ids=exclude, exclude_deck_date=args.exclude_deck_date)
+    clear, blocked, passed = [], [], []
+    for platform in targets:
+        mine = check(text, items, now, exclude_ids=exclude, exclude_deck_date=args.exclude_deck_date,
+                     platform=platform)
+        allowed, reason = decide(mine, args.edition_id, args.major, operator)
+        if mine['verdict'] == 'CLEAR':
+            clear.append(platform)
+        elif allowed:
+            passed.append((platform, mine, reason))
+        else:
+            blocked.append((platform, reason))
+    for platform, mine, reason in passed:
+        if exempt(args.edition_id):
+            continue
+        log_override({'at': now.isoformat(), 'edition_id': args.edition_id, 'platform': platform,
+                      'verdict': mine['verdict'],
+                      **({'operator': operator.strip()} if operator_ok(operator) else {'reason': (args.major or '').strip()}),
+                      'matches': [m['day'] + ' ' + m['headline'][:80] for m in mine['matches'][:5]]})
+    allowed = bool(clear or passed)
+    print_result(result, True, 'per platform, seven days each:')
+    for platform in clear:
+        print('  ' + platform + ': clear')
+    for platform, _, reason in passed:
+        print('  ' + platform + ': allowed, ' + reason)
+    for platform, reason in blocked:
+        print('  ' + platform + ': SKIP, ' + reason)
+    if not allowed:
+        print('BLOCKED on every platform it would go to; pick another story')
+    elif blocked:
+        print('post on ' + ', '.join(clear + [p for p, _, _ in passed]) + '; the publish helper skips '
+              + ', '.join(p for p, _ in blocked))
     return 0 if allowed else 3
 
 
@@ -620,6 +731,43 @@ def self_test():
     good = not blocked[0] and weekly[0] and major[0] and not terse[0]
     failed += not good
     print('ok ' if good else 'FAIL', 'blocks, recap exempt, major passes with a reason, terse reason refused')
+    # Per platform (owner, December 8th, 2026): the Foxconn story ran on X on Dec 6th, so it is a
+    # repeat on X and clear on LinkedIn and every other platform.
+    fox = 'Foxconn Houston builds the first NVIDIA DSX POD units, arriving with Vera Rubin inside.'
+    on_x = check(fox, week, now, platform='x')
+    on_li = check(fox, week, now, platform='linkedin')
+    anywhere = check(fox, week, now)
+    good = (on_x['verdict'] == 'STORY' and on_li['verdict'] == 'CLEAR' and anywhere['verdict'] == 'STORY'
+            and anywhere['by_platform']['x'] == 'STORY' and 'linkedin' in anywhere['clear_platforms']
+            and 'instagram' in anywhere['clear_platforms'] and not decide(on_x, '2026-12-08')[0]
+            and decide(on_li, '2026-12-08')[0])
+    failed += not good
+    print('ok ' if good else 'FAIL', 'per platform: told on X blocks X only, LinkedIn and the rest stay clear')
+    # The robotaxi beat ran on LinkedIn (Waymo, Dec 5th), so Tesla's robotaxi story is a topic repeat
+    # there and clear on X.
+    tesla = "Tesla expanded its Robotaxi service area in Austin from 442.5 to 690.1 square miles."
+    good = check(tesla, week, now, platform='linkedin')['verdict'] == 'TOPIC' and check(tesla, week, now, platform='x')['verdict'] == 'CLEAR'
+    failed += not good
+    print('ok ' if good else 'FAIL', 'per platform: a topic told on LinkedIn blocks LinkedIn only')
+    # Platform names are matched however they are written.
+    good = check(fox, week, now, platform='Twitter')['verdict'] == 'STORY'
+    failed += not good
+    print('ok ' if good else 'FAIL', 'platform aliases (Twitter is X)')
+    # The ledger knows no platform: set aside while live coverage exists, counted everywhere when not.
+    ledger_row = {'at': datetime(2026, 12, 6, 12, tzinfo=ZONE), 'platform': 'deck ledger', 'source': 'ledger',
+                  'text': 'SB 481 insurer algorithm denials', 'ids': set(), 'deck_date': '2026-12-06'}
+    sb481 = 'Texas SB 481 would cap what an insurer may deny with an algorithm.'
+    with_live = check(sb481, week + [ledger_row], now, platform='x')['verdict']
+    ledger_only = check(sb481, [ledger_row], now, platform='x')['verdict']
+    good = with_live == 'CLEAR' and ledger_only == 'STORY'
+    failed += not good
+    print('ok ' if good else 'FAIL', 'ledger is a fallback only, counted on every platform when live coverage is missing')
+    # A post the owner asked for directly is never blocked, on any platform (owner, December 8th, 2026).
+    asked = decide(on_x, '2026-12-08', operator='T asked to post the Foxconn story now')
+    empty = decide(on_x, '2026-12-08', operator='  ')
+    good = asked[0] and 'owner asked' in asked[1] and not empty[0]
+    failed += not good
+    print('ok ' if good else 'FAIL', 'owner-requested post passes, an empty request does not')
     # Music credit lines and links never make two stories one.
     a = anchors('Robot counts the corn.\nMusic: Kevin MacLeod (incompetech.com), licensed under CC BY 4.0')
     good = 'kevin' not in a['entities'] and 'macleod' not in a['entities']

@@ -423,13 +423,15 @@ def recent(days: int, reader=None) -> list[dict]:
 
 def story_check(copy: dict, edition: str | None = None, major: str | None = None, reader=None,
                 now: datetime | None = None) -> list[str]:
-    """The seven day story rule (owner, December 7th, 2026) for a velocity post, before it is built:
-    the story and its topic must not appear in the last seven days on any platform, published or
-    queued. Returns the reasons it is refused (empty when it may run). See scripts/story_guard.py."""
+    """The seven day story rule (owner, December 7th, 2026) for a velocity post, before it is built,
+    per platform (owner, December 8th, 2026: "It should be per platform on the deduplication checks"):
+    each platform's copy is checked against the last seven days on that same platform, published or
+    queued. The pick is refused only when every platform it would post on has told the story; the
+    platforms that repeat are skipped at publish by upload_post_rest.story_gate. Returns the reasons
+    it is refused (empty when it may run). See scripts/story_guard.py."""
     import story_guard
     import upload_post_rest as rest
-    texts = [str(v) for v in copy.get("platforms", {}).values() if v]
-    text = max(texts, key=len) if texts else ""
+    targets = {story_guard.norm_platform(k): str(v) for k, v in copy.get("platforms", {}).items() if v}
     now = now or datetime.now(timezone.utc)
     reader = reader or rest.transport
     try:
@@ -446,13 +448,18 @@ def story_check(copy: dict, edition: str | None = None, major: str | None = None
                 own.update(v for v in (result.get("request_id"), result.get("job_id")) if v)
         except Exception:  # noqa: BLE001 - no state means nothing of this edition was sent yet
             pass
-    result = story_guard.check(text, items, now, exclude_ids=own)
-    allowed, reason = story_guard.decide(result, edition, major)
-    if allowed and major and result["verdict"] != "CLEAR":
-        story_guard.log_override({"at": now.isoformat(), "edition_id": edition, "verdict": result["verdict"],
-                                  "reason": major.strip(), "matches": [m["day"] + " " + m["headline"][:80]
-                                                                       for m in result["matches"][:5]]})
-    return [] if allowed else ["story: " + reason]
+    refused = []
+    for platform, text in sorted(targets.items()) or [(None, "")]:
+        result = story_guard.check(text, items, now, exclude_ids=own, platform=platform)
+        allowed, reason = story_guard.decide(result, edition, major)
+        if allowed and major and result["verdict"] != "CLEAR":
+            story_guard.log_override({"at": now.isoformat(), "edition_id": edition, "platform": platform,
+                                      "verdict": result["verdict"], "reason": major.strip(),
+                                      "matches": [m["day"] + " " + m["headline"][:80] for m in result["matches"][:5]]})
+        if allowed:
+            return []
+        refused.append("story: " + reason)
+    return refused
 
 
 # ---------------------------------------------------------------- reel
@@ -710,11 +717,15 @@ def self_test() -> int:
                             reader=told_reader, now=at)
         blind = story_check({"platforms": {"linkedin": "Galveston police test AI on cold case homicides."}},
                             reader=lambda path: (500, {}), now=at)
+        elsewhere = story_check({"platforms": {"x": "Kodiak trucks with nobody in the cab now run Permian Basin sand at night.",
+                                               "linkedin": "Kodiak trucks with nobody in the cab now run Permian Basin sand at night."}},
+                                reader=told_reader, now=at)
     finally:
         story_guard.TOPICS = ledger
-    ok("yesterday's story is refused by check-copy", bool(again) and "story told on 2026-12-07" in again[0])
+    ok("yesterday's story is refused by check-copy", bool(again) and "story told on linkedin on 2026-12-07" in again[0])
     ok("yesterday's beat (autonomous trucks) is refused too", bool(beat) and "topic told" in beat[0])
     ok("a new story passes the story rule", fresh == [])
+    ok("a story told only on LinkedIn still runs on X (per platform, owner December 8th)", elsewhere == [])
     ok("an unreadable week of posts refuses the pick rather than guessing", bool(blind))
     ok("the same copy passes the plain copy rules a one-off post runs", not any(check_copy(conroe).values()))
     ok("a reserved story is matched by its primary URL alone",

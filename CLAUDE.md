@@ -29,6 +29,19 @@ post back and fixes what slipped, but that is the net, not the gate. The owner, 
 polished". A one-off is held to the velocity lane's hero depth in `prompts/daily_routine.md`
 (LinkedIn 900 characters or more in three paragraphs, story illustration reviewed before it posts).
 
+**A post the owner asks for directly is never blocked or held** (owner, December 8th, 2026: "my
+rules should never block... what I'm doing... if I tell a post to go out, it shouldn't say, 'Oh, it
+can't go out till a week from now'... I'm the person operating this"). The story rule, the caption
+style rules, lane formats, hot windows and X slotting are for the automated runs. For his post, use
+an `edition_id` that starts `operator-`, put his ask in the manifest as `operator_request`, and run
+`upload_post_rest.py upload --operator "<what he asked>"` (or `caption_gate.py args ... --operator`).
+It goes now; rules it breaks come back as `operator_notes` on the receipt, still repaired where the
+gate can. Only a platform's own limits and the account binding still stop it.
+
+**The seven day story rule is per platform** (owner, December 8th, 2026: "It should be per platform
+on the deduplication checks"). A story told on X never blocks it on LinkedIn, Instagram, Facebook or
+anywhere else; `story_guard.py check --platform <name>` judges one platform.
+
 
 ## Physical render routes, effective October 17th, 2026
 
