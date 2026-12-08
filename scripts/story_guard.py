@@ -328,7 +328,7 @@ def scheduled_items(response):
         if not isinstance(row, dict):
             continue
         owner = row.get('profile_username') or row.get('user')
-        if owner not in (None, PROFILE):       # an Alaska row names its profile in profile_username alone
+        if owner not in (None, PROFILE):       # another profile's row names it in profile_username alone
             continue
         moment = parse_time(row.get('scheduled_date') or row.get('scheduledDate') or row.get('scheduled_for'))
         text = '\n'.join(str(row.get(k) or '') for k in ('title', 'post_title', 'description', 'caption', 'post_caption'))
