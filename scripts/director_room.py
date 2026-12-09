@@ -37,6 +37,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve()
+sys.path.insert(0, str(HERE.parent / "shared"))
 PLAYBOOK_PATHS = [HERE.parents[1] / "knowledge" / "shared" / "video" / "PLAYBOOK.md"]
 # Playbook section 5: verbs that describe a picture instead of an action.
 BANNED_VERB_STARTS = ("appear", "is shown", "shown", "stand", "slide in", "slides in", "slid in", "is present",
@@ -270,7 +271,21 @@ def room_problems(plan: dict) -> list[tuple[str, str]]:
 
 
 def problems(plan: dict, script: str | None = None) -> list[tuple[str, str]]:
-    return plan_problems(plan, script) + room_problems(plan)
+    return plan_problems(plan, script) + room_problems(plan) + map_problems(plan)
+
+
+def map_problems(plan: dict, art: Path | None = None) -> list[tuple[str, str]]:
+    """No image model is asked to draw a map (owner, December 9th, 2026: "it needs to be geographically
+    correct"). An image model cannot put a town where it is, so a plan, or the post's art.json, that
+    prompts one for a map is a hard fail; the map is drawn as code through TXGeo and checked there."""
+    import map_check
+    found = map_check.prompt_problems(plan, "plan: ")
+    if art is not None and art.is_file():
+        try:
+            found += map_check.prompt_problems(json.loads(art.read_text()), f"{art.name}: ")
+        except ValueError:
+            pass
+    return [("MAP", w) for w in found]
 
 
 def approve(path: Path, script: str | None = None) -> str:
@@ -381,6 +396,7 @@ def main(argv=None) -> int:
         plan = json.loads(args.plan.read_text())
         script = args.script.read_text() if args.script else None
         bad = plan_problems(plan, script) if args.plan_only else problems(plan, script)
+        bad += [p for p in map_problems({}, args.plan.parent / "art.json")]
         print(json.dumps({"ok": not bad, "problems": bad}, indent=1, ensure_ascii=False))
         return 0 if not bad else 1
     if args.cmd == "approve":

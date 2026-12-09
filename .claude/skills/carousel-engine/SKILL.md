@@ -54,6 +54,7 @@ TXGeo, a seeded flow field, and software 3D. It is a PLUMBING reference, not a s
   <script src="@@ASSETS@@/js/txtype.js"></script>      <!-- TX.fitText, TX.svgPlate -->
   <script src="@@ASSETS@@/js/txlabel.js"></script>     <!-- TX.canvasLabel knockout plates -->
   <script src="@@ASSETS@@/js/tx3d.js"></script>        <!-- TX3D software 3D renderer -->
+  <script src="@@ASSETS@@/js/txgazetteer.js"></script> <!-- TX_GAZETTEER, load before txgeo -->
   <script src="@@ASSETS@@/js/txgeo.js"></script>       <!-- TXGeo Texas projection -->
   <script src="@@ASSETS@@/js/d3.v7.min.js"></script>
   <script src="@@ASSETS@@/js/topojson-client.min.js"></script>
@@ -248,7 +249,8 @@ All under `assets/js/`, all zero-network, all deterministic per seed.
 | file | global | what it is |
 |---|---|---|
 | `noise.js` | `TX` | seeded simplex 2D/3D, fBm, domain warp, seeded PRNG, grain tiles |
-| `txgeo.js` | `TXGeo` | the Texas Albers projection, counties, borders mesh, place anchors |
+| `txgazetteer.js` | `TX_GAZETTEER` | real lat/lon for every Texas place, lake and river (USGS GNIS, Natural Earth); load before txgeo |
+| `txgeo.js` | `TXGeo` | the Texas Albers projection, counties, borders mesh, place anchors, gazetteer marks |
 | `tx3d.js` | `TX3D` | software 3D on Canvas 2D: camera, heightfield, box, line3d, fog |
 | `txtype.js` | `TX` | display type fitting, `svgPlate` measured from the laid-out text |
 | `txlabel.js` | `TX` | knockout-plate canvas labels |
@@ -300,3 +302,11 @@ THE WORLD, is the doctrine.
 the site agree about where places are. `tests/txgeo.mjs` asserts that, and asserts the map is
 neither upside down nor mirrored, because Albers y grows northward while screen y grows
 downward and nothing in either library objects.
+
+**Maps must be geographically correct (owner, December 9th, 2026).** Every town, river, lake,
+border and route on a map comes from `assets/geo/tx-gazetteer.json` (USGS GNIS and Natural
+Earth, built by `scripts/shared/gazetteer.py`) and is drawn through a `TXGeo` projection:
+`TXGeo.mark`, `place`, `lake`, `river`, `riverPoint` and `route`. Never type a coordinate,
+never call a raw `d3.geo*` projection, and never use image-model art of a map. render.py and
+motion_plates.py run `scripts/shared/map_check.py` on every slide and plate, and refuse a
+labeled place that is not in the gazetteer or sits off its projected spot.

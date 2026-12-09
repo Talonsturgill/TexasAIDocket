@@ -49,6 +49,8 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 ASSETS_DIR = REPO_ROOT / "assets"
 sys.path.insert(0, str(REPO_ROOT / "scripts/carousel"))
 import native_crops
+sys.path.insert(0, str(REPO_ROOT / "scripts/shared"))
+import map_check   # every map is geographically correct (owner, 2026-12-09); see render_slide
 
 CHROMIUM_ARGS = [
     "--allow-file-access-from-files",   # lets slides fetch() committed geodata
@@ -1072,7 +1074,7 @@ def self_test(browser: bool) -> int:
 
 
 def render_slide(browser, path: Path, out_png: Path, width: int, height: int,
-                 scale: float, timeout_ms: int) -> dict:
+                 scale: float, timeout_ms: int, source_html: str | None = None) -> dict:
     rec = {"file": path.name, "png": out_png.name, "console_errors": [], "page_errors": [],
            "overflow_warnings": [], "fonts_missing": [], "text_nodes": [],
            "body_overflow": False, "canvas_text": [], "svg_plates": [],
@@ -1082,6 +1084,7 @@ def render_slide(browser, path: Path, out_png: Path, width: int, height: int,
     page = browser.new_page(viewport={"width": width, "height": height},
                             device_scale_factor=scale)
     page.add_init_script(CANVAS_TEXT_HOOK_JS.replace("__TEXT_WINDOW__", str(TEXT_WINDOW)))
+    page.add_init_script(map_check.HOOK_JS)
     # A SHADER THAT FAILS TO COMPILE IS A RENDER ERROR, not a console note (2026-09-26).
     # three.js reports it through console.error and carries on, and the mesh simply does not
     # draw. This handler used to file every console error as a warning, so a page with a broken
@@ -1108,6 +1111,13 @@ def render_slide(browser, path: Path, out_png: Path, width: int, height: int,
                                        "fonts_missing", "body_overflow", "canvases",
                                        "canvas_text", "breather", "svg_plates",
                                        "rules", "encodings", "contacts", "leaders")})
+        # EVERY MAP IS GEOGRAPHICALLY CORRECT (owner, 2026-12-09: "it needs to be geographically
+        # correct", after a commenter caught a town in the wrong place on the sister brand's map).
+        # A frame that names a Texas place off where the gazetteer and the projection put it, types
+        # a coordinate, builds its own projection or paints its map is a render error, not a note,
+        # so the deck cannot ship it and no later phase can skip it. scripts/shared/map_check.py.
+        rec["map"] = map_check.audit_page(page, source_html)
+        rec["page_errors"] += [f"map: {p}" for p in rec["map"]["problems"]]
         page.screenshot(path=str(out_png), clip={"x": 0, "y": 0, "width": width, "height": height})
         rec["ok"] = out_png.exists() and out_png.stat().st_size > 10_000
         if not rec["ok"]:
@@ -1166,7 +1176,7 @@ def main():
             resolved = resolve_html(s, resolved_dir)
             png = out_dir / (s.stem + ".png")
             rec = render_slide(browser, resolved, png, args.width, args.height,
-                               args.scale, args.timeout)
+                               args.scale, args.timeout, source_html=s.read_text())
             rec["nondeterminism"] = scan_nondeterminism(s.read_text(), s.name)
             if rec["ok"] and not rec["page_errors"]:
                 rec["native_crops"] = native_crops.write(png, args.scale)

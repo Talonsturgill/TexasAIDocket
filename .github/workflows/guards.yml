@@ -413,6 +413,23 @@ jobs:
             || { echo "tx-reservoirs.json disagrees with ledger/gridwatch/raw"; exit 1; }
           echo "reservoir positions reproduce byte-for-byte"
 
+      # EVERY MAP IS GEOGRAPHICALLY CORRECT (owner, December 9th, 2026: "it needs to be
+      # geographically correct", after a commenter caught a town in the wrong place on the sister
+      # brand's map). The gazetteer is where every Texas place a map names comes from, and the map
+      # check is what render.py, motion_plates.py, deck_reel.py and the director's room run on every
+      # frame. Its self-test replays the misplaced town and proves each refusal can go red.
+      - name: Gazetteer self-test (where Texas towns, lakes and rivers are, from USGS)
+        run: python3 scripts/shared/gazetteer.py --self-test
+
+      - name: The gazetteer, its browser twin and txgeo.js agree
+        run: python3 scripts/shared/gazetteer.py verify
+
+      - name: Map check self-test (replays a town labelled in the wrong place)
+        run: python3 scripts/shared/map_check.py --self-test
+
+      - name: No committed example map types a coordinate or paints its map
+        run: python3 scripts/shared/map_check.py scan examples
+
       - name: Docket gates self-test (prove every gate can go red)
         run: python3 scripts/site/docket_build.py --self-test
 
