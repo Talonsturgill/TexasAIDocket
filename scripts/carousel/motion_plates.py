@@ -214,10 +214,13 @@ MAP_SCENE = """<!doctype html><html><head><style>html,body{margin:0;background:#
 <script src="@@ASSETS@@/js/txgeo.js"></script>
 <script>
 window.renderReady = (async () => {
-  const topo = await (await fetch("@@ASSETS@@/geo/tx-counties.topo.json")).json();
-  const state = TXGeo.outline(topo), svg = d3.select("#s");
-  const proj = TXGeo.texasProjection(state, [[80, 250], [1000, 1160]]);
-  svg.append("path").attr("d", d3.geoPath(proj)(state)).attr("fill", "#2f4a5e").attr("stroke", "#e0956a");
+  // Fitted to four corner towns from the gazetteer, so the test reads no file: a file:// fetch is
+  // refused in headless Chromium, which a real scene avoids by inlining or loading its geodata.
+  const corners = ["El Paso", "Texarkana", "Brownsville", "Dalhart"];
+  const state = { type: "Feature", geometry: { type: "MultiPoint", coordinates: corners.map(TXGeo.place) } };
+  const svg = d3.select("#s"), proj = TXGeo.texasProjection(state, [[80, 250], [1000, 1160]]);
+  for (const c of corners) { const [x, y] = TXGeo.mark(proj, c);
+    svg.append("circle").attr("cx", x).attr("cy", y).attr("r", 5).attr("fill", "#2f4a5e"); }
   const [mx, my] = TXGeo.mark(proj, "Midland");
   const dot = svg.append("circle").attr("cx", mx).attr("cy", my).attr("r", 9).attr("fill", "#e0956a");
   __LABEL__
