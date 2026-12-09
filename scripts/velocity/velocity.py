@@ -527,11 +527,17 @@ def plan(now: datetime, day: Date | None = None) -> dict:
 # and why."). The prompt has said "the lane ships three every night" since December 6th, and still
 # the December 7th run claimed only velocity-2026-12-07-1, the December 8th run claimed none (its
 # one search pass found one six day old story and the prompt let it post fewer), and nothing failed.
-# Alaska had the same gap until its wrap refused a night with no velocity record (alaskaaicarousels
+# The sister brand had the same gap until its wrap refused a night with no velocity record (its
 # PR 646). Here the end of run check (`paid_outputs.py verify`, the run's last command) refuses
-# a night where any of the three editions has no durable delivery claim and no `short` record
-# naming a real cause. The lane stays isolated: this runs after the edition, the merge and the
-# Gmail draft, so it can never delay them. It only makes a short night impossible to miss.
+# a night where any of the three editions has no durable delivery claim. The lane stays isolated:
+# this runs after the edition, the merge and the Gmail draft, so it can never delay them.
+#
+# NO EXIT FROM THE LOOP (owner, December 9th, 2026: "I've told you a million times that it is a
+# requirement to put up three quality posts per day. And you keep on finding like an exit from the
+# loop that does not include getting the job done."). A `short` record names what was tried, for the
+# daily check, and it never clears the night: holding, skipping or posting fewer is not an end state.
+# Each cause has its next rung (`LADDER`), and the bottom rung, a still post of the painted plate
+# with every platform's copy, needs no voice, render or review room, so it always exists.
 SHORT_CAUSES = {
     "no_story": "the widened pass (seven days, the record, alerts, stories on one platform only) found "
                 "no story the seven day rule allows; the note lists each story considered and why",
@@ -541,6 +547,18 @@ SHORT_CAUSES = {
 }
 SHORT_NOTE_MIN = 60
 SHORT_FILE = "short.json"
+LADDER = {
+    "no_story": "widen to the stories that matter to Texans now (their money, power and the grid, jobs, "
+                "schools, land and water, a local fight) from the last seven days, the record's items and "
+                "alerts, and stories that reached only some platforms; the seven day rule still holds",
+    "held": "fix exactly what the gate named and rebuild that post; on a second refusal post the same "
+            "story as a still: the painted plate as the image, every platform's copy, YouTube left out",
+    "outage": "a voice, render or model failure goes out as a still (the painted plate and every "
+              "platform's copy); an Upload-Post failure is retried through the helper's paced slot; a "
+              "platform cap moves that platform's copy to its next paced slot and never drops the post",
+}
+STILL_RUNG = ("Bottom rung, always available: a still post of the story's painted plate with every "
+              "platform's copy, which needs no voice, render or review room.")
 
 
 def short_path(day: Date, root: Path | None = None) -> Path:
@@ -567,22 +585,20 @@ def owed(day: Date, records, root: Path | None = None) -> dict:
     for n in range(1, POSTS + 1):
         eid = edition(day, n)
         (made if records(eid) else missing).append(eid)
-    result = {"day": day.isoformat(), "owed": POSTS, "made": made, "missing": missing}
+    result = {"day": day.isoformat(), "owed": POSTS, "made": made, "missing": missing,
+              "refused": bool(missing)}
     if missing:
-        path = short_path(day, root)
         try:
-            doc = json.loads(path.read_text())
+            doc = json.loads(short_path(day, root).read_text())
         except (OSError, ValueError):
             doc = None
-        problems = short_problems(doc) if doc is not None else ["no short record"]
         result["short"] = doc
-        result["refused"] = bool(problems)
-        if problems:
-            result["why"] = (f"velocity short: {len(made)} of {POSTS}. {', '.join(missing)} have no delivery "
-                             f"claim and {problems[0]}. Go back to the Velocity lane now and make them, "
-                             "or record the real cause with `velocity.py short --cause ... --note ...`.")
-    else:
-        result["refused"] = False
+        cause = doc.get("cause") if isinstance(doc, dict) and not short_problems(doc) else None
+        steps = [LADDER[cause]] if cause else [f"{c}: {LADDER[c]}" for c in LADDER]
+        result["next"] = steps + [STILL_RUNG]
+        result["why"] = (f"velocity short: {len(made)} of {POSTS}. {', '.join(missing)} have no delivery "
+                         "claim. A short record explains, it never clears the night. Go back to the "
+                         "Velocity lane now and make them. Next: " + " ".join(result["next"]))
     return result
 
 
@@ -840,8 +856,15 @@ def self_test() -> int:
         ok("a real cause with its note is written",
            write_short(d, "no_story", "Widened to seven days, the record and one-platform stories; "
                                       "Harmattan told on every platform Dec 8, Galveston told Dec 7.", root) == [])
-        ok("a short night with a real cause recorded passes the end of run check",
-           not owed(d, lambda eid: [], root)["refused"])
+        rec = owed(d, lambda eid: [], root)
+        ok("a short night with a real cause recorded is still refused (no exit, December 9th)",
+           rec["refused"] and rec["short"]["cause"] == "no_story")
+        ok("the refusal names the widened state-stakes pass and the still bottom rung",
+           "matter to Texans" in rec["why"] and STILL_RUNG in rec["next"])
+        write_short(d, "held", "Post two was held twice by the review room for the picture; the plate "
+                    "and copy are ready to go as a still.", root)
+        ok("a held post's next rung is rework, then the still",
+           "second refusal" in owed(d, lambda eid: [], root)["why"])
     print(f"{'FAILED' if fails else 'passed'}: {len(fails)} failure(s)")
     return 1 if fails else 0
 
@@ -872,9 +895,9 @@ def main() -> int:
     ap_ = sub.add_parser("approve", help="check the scenes and review.json, then record approved.json")
     ap_.add_argument("folder", type=Path)
     ap_.add_argument("--edition", required=True)
-    ow = sub.add_parser("owed", help="exit 4 while tonight's three editions are not all claimed and no short record names a cause")
+    ow = sub.add_parser("owed", help="exit 4 while tonight's three editions are not all claimed; prints the next rung")
     ow.add_argument("--date", help="Central date the posts go out (default: from the clock)")
-    sh = sub.add_parser("short", help="record why fewer than three went out tonight")
+    sh = sub.add_parser("short", help="record what was tried for a missing post (a record, never a pass)")
     sh.add_argument("--date", help="Central date the posts go out (default: from the clock)")
     sh.add_argument("--cause", required=True, choices=sorted(SHORT_CAUSES))
     sh.add_argument("--note", required=True)

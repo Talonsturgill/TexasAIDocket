@@ -274,8 +274,9 @@ def velocity_owed() -> int:
     """The nightly Docket run's last command also asks whether tonight's three velocity posts were
     made (owner, December 8th, 2026: "it's supposed to output 3 stories per day, and it did not, you
     need to figure out what the gap is"). December 7th claimed one of three and December 8th none,
-    and no step failed. Exit 4 while an edition has no delivery claim and no `velocity.py short`
-    record names a real cause. Runs after the edition, the merge and the draft, so it delays none
+    and no step failed. Exit 4 while any edition has no delivery claim, whatever `velocity.py short`
+    recorded (owner, December 9th, 2026: no exit from the loop); the message names the next rung.
+    Runs after the edition, the merge and the draft, so it delays none
     of them. An unreadable delivery state is refused too: a check that can't read can't vouch."""
     try:
         sys.path.insert(0, str(_root() / "scripts" / "velocity"))
@@ -288,9 +289,7 @@ def velocity_owed() -> int:
     if res["refused"]:
         print("::error::" + res["why"], file=sys.stderr)
         return 4
-    made = len(res["made"])
-    tail = f", short recorded: {res['short']['cause']}" if res["missing"] else ""
-    print(f"velocity: {made} of {res['owed']} made for {res['day']}{tail}.")
+    print(f"velocity: {len(res['made'])} of {res['owed']} made for {res['day']}.")
     return 0
 
 

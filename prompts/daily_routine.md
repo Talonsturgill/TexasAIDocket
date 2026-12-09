@@ -843,8 +843,8 @@ autonomous with no human review step, and Texas only. Alaska AI is never read, t
 
 **Isolation.** The lane starts after every delivery of the daily edition (and on a roundup day the
 roundup) has been submitted. Nothing in it ever delays, retries or fails the edition, the roundup,
-the merge or the Gmail draft. A lane problem of any kind is reported and dropped for that post only;
-the other posts go on. When the edition did not ship, still run the lane if the social preflight
+the merge or the Gmail draft. A lane problem is reworked for that post only, never dropped (the
+ladder below); the other posts go on. When the edition did not ship, still run the lane if the social preflight
 passed, because it rests on fresh reporting and not on the day's deck. Nothing here commits to the
 repository: all of it lives in `out/velocity/<day>/` and the durable social state.
 
@@ -875,15 +875,27 @@ be shown in pictures (a person, a place, a thing that happened). The lane ships 
 did not, you need to figure out what the gap is, and why."). When the first pass finds fewer than
 three, widen it before anything else: the last seven days instead of 72 hours, the record's items
 and alerts that have not reached every platform, and stories that ran on one platform and not the
-rest. Never pad with a weak or stale story and never break the seven day rule; when the widened pass
-still finds fewer than three, post the ones that qualify and fail loudly: the run's report and the
-Gmail draft open with `velocity short: N of 3` and, for each missing post, the stories considered
-and the exact reason each was refused, so the Texas daily check can fix the cause the next day.
-Record the same cause in code: `python3 scripts/velocity/velocity.py short --cause <no_story|held|outage>
---note "<what was tried and why each missing post could not be made>"`. The run's last command,
+rest. Never pad with a weak or stale story and never break the seven day rule.
+**No exit from the loop (owner, December 9th, 2026: "I've told you a million times that it is a
+requirement to put up three quality posts per day. And you keep on finding like an exit from the
+loop that does not include getting the job done.").** The night is done only when all three
+editions are delivered. Holding, skipping, recording a cause or posting fewer is never an end state.
+Every way a post can fail has its next rung, and you climb it the same night:
+- **No story:** widen again to the stories that matter to Texans now (their money, power and the
+  grid, jobs, schools, land and water, a local fight) from the last seven days, the record's items
+  and alerts, and stories that reached only some platforms. The seven day rule still holds.
+- **Held by a gate** (sound, picture, room, review, story rule): fix exactly what it named and
+  rebuild. On a second refusal, post that story as a still: the post's painted plate as the image
+  and every platform's copy, YouTube left out.
+- **Voice, render or model failure:** post it as a still the same way.
+- **Upload-Post failure:** retry through the helper's paced slot. **Platform cap** (X budget,
+  YouTube daily limit): that platform's copy moves to its next paced slot; the post is never dropped.
+The still is the bottom rung and needs no voice, render or review room, so it always exists.
+`python3 scripts/velocity/velocity.py short --cause <no_story|held|outage> --note "<what was tried>"`
+records what happened for the Texas daily check; it never clears the night. The run's last command,
 `paid_outputs.py verify`, runs `velocity.py owed` and exits 4 while any of tonight's three editions
-has no delivery claim and no such record (December 7th claimed one of three and December 8th none,
-and nothing failed). Exit 4 means go back to this lane and make the missing posts.
+has no delivery claim, whatever was recorded (December 7th claimed one of three and December 8th
+none, and nothing failed). Exit 4 prints the next rung: go back to this lane and climb it.
 Every velocity post is a coded, voiced video from the painted library by default (owner, December
 8th, 2026: "I want, like, video first"); a still is the exception, and the report says why. The scout's research is shared; the
 depth that follows is per post.
