@@ -134,6 +134,13 @@ RESIDUE_ALLOW = {
     "scripts/carousel/critic_brief.py",
     "knowledge/carousel/audits/2026-10-16-parity.md",
     "knowledge/carousel/audits/2026-10-16-parity.json",
+    # THE TEXAS GAZETTEER (2026-12-09). Texas has real communities named Anchorage (Atascosa
+    # County) and Fairbanks (Harris County), and USGS lists both. The file is generated from the
+    # GNIS Texas file by scripts/shared/gazetteer.py, which keeps only rows whose state code is 48,
+    # so a name in it is a Texas place by construction. Dropping the two would make a true map of
+    # either community impossible to label. Exact paths, never a glob.
+    "assets/geo/tx-gazetteer.json",
+    "assets/js/txgazetteer.js",
 }
 
 # Scripts that are legitimately entry points nobody imports: run by hand, or by a human

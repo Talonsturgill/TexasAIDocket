@@ -91,5 +91,57 @@ let threw = false;
 try { TXGeo.place("Nome"); } catch { threw = true; }
 check("an unknown place throws rather than returning a silent wrong point", threw);
 
+// EVERY PLACE FROM THE GAZETTEER (owner, December 9th, 2026: "it needs to be geographically
+// correct"). The anchors above are typed in txgeo.js; from here on the USGS gazetteer is loaded the
+// way a slide loads it, and the helper is held to it.
+require("../assets/js/txgazetteer.js");
+const G = globalThis.TX_GAZETTEER;
+check("the gazetteer loads as a browser global", G && Object.keys(G.places).length > 5000,
+      G ? Object.keys(G.places).length : "missing");
+check("every typed anchor is the gazetteer's own point",
+      Object.entries(TXGeo.PLACES).every(([n, p]) => G.places[n] &&
+        Math.abs(G.places[n][0] - p[0]) < 1e-4 && Math.abs(G.places[n][1] - p[1]) < 1e-4),
+      Object.keys(TXGeo.PLACES).filter(n => !G.places[n] ||
+        Math.abs(G.places[n][0] - TXGeo.PLACES[n][0]) > 1e-4).join(", "));
+const sil = TXGeo.place("Silverton");
+check("a town outside the anchors comes from USGS by name",
+      Math.abs(sil[0] - G.places.Silverton[0]) < 1e-9 && sil.txPlace === "Silverton", JSON.stringify(sil));
+let unknown = "";
+try { TXGeo.place("Atlantis"); } catch (e) { unknown = String(e.message); }
+check("a name USGS does not hold in Texas throws and says where to check", /not a Texas place/.test(unknown), unknown);
+const twice = Object.keys(G.ambiguous.places)[0];
+let amb = "";
+try { TXGeo.place(twice); } catch (e) { amb = String(e.message); }
+check("a name held twice throws until the county is named", /more than one/.test(amb) && /County/.test(amb), amb);
+
+const before = TXGeo.drawn.marks.length;
+const P = TXGeo.texasProjection(state, EXT);
+check("the recording projection is the d3 projection it wraps",
+      P.scale() === P.txRaw.scale() && d3.geoPath(P)(state) === d3.geoPath(P.txRaw)(state) &&
+      P.fitExtent(EXT, state) === P);
+const mid = TXGeo.mark(P, "Midland");
+const rec = TXGeo.drawn.marks[TXGeo.drawn.marks.length - 1];
+check("a marked town is recorded with the gazetteer's point and where it landed",
+      rec.name === "Midland" && rec.lonlat[0] === G.places.Midland[0] &&
+      Math.abs(rec.xy[0] - mid[0]) < 1e-9 && TXGeo.drawn.marks.length === before + 1, JSON.stringify(rec));
+const stops = TXGeo.route(P, ["Midland", "Odessa"]);
+check("a route's stops are projected from the gazetteer, west to east", stops.length === 2 && stops[1][0] < stops[0][0],
+      JSON.stringify(stops));
+const lt = TXGeo.mark(P, "Lake Travis");
+check("a lake comes from the gazetteer", TXGeo.drawn.marks.some(m => m.name === "Lake Travis" && m.kind === "lake")
+      && lt[0] > 0, JSON.stringify(lt));
+const brazos = TXGeo.river("Brazos River");
+check("a river is drawn from its line, never freehand", brazos.geometry.type === "MultiLineString" &&
+      d3.geoPath(P)(brazos).length > 100);
+const onRiver = TXGeo.riverPoint("Brazos River", "Waco");
+const waco = TXGeo.place("Waco");
+check("a river label point near Waco is on the Brazos, within a few km of town",
+      d3.geoDistance(onRiver, waco) * 6371 < 8, (d3.geoDistance(onRiver, waco) * 6371).toFixed(1) + " km");
+const n0 = TXGeo.drawn.marks.length;
+TXGeo.zoomTo(P, state, TXGeo.place("Abilene"), [540, 600], 4);
+check("a zoom target is not recorded as a drawn place", TXGeo.drawn.marks.length === n0);
+check("every projection is registered with the extent it was fitted to",
+      TXGeo.drawn.projections.length >= 2 && TXGeo.drawn.projections.every(p => p.extent && p.proj));
+
 console.log(failures ? `\ntxgeo: ${failures} FAILED` : "\ntxgeo: all passed");
 process.exit(failures ? 1 : 0);

@@ -53,6 +53,8 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "scripts" / "shared"))
+import map_check  # noqa: E402  every map is geographically correct (owner, December 9th, 2026)
 RENDER = REPO / ".claude/skills/carousel-engine/render.py"
 HIDE = ".hook, .dek, .kick, .count, .src, .tx-site { visibility: hidden !important; }"
 W, H, FPS = 1080, 1350, 30
@@ -70,12 +72,17 @@ def plate_stem(src: Path) -> str:
     return src.stem[:-len("-plate")] if src.stem.endswith("-plate") else src.stem
 
 
-def render_one(browser, src: Path, out_dir: Path, timeout_ms: int = 45000, seconds: float | None = None) -> dict:
-    """One scene to its moving plate. Never raises: a failure is a record the run reads."""
+def render_one(browser, src: Path, out_dir: Path, timeout_ms: int = 45000, seconds: float | None = None,
+               origin: Path | None = None) -> dict:
+    """One scene to its moving plate. Never raises: a failure is a record the run reads.
+
+    `origin` is the scene as written, before its asset token was resolved: its map verdict is filed
+    against that file's hash, which is what scripts/deck_reel.py checks before it uses the plate."""
     stem = plate_stem(src)
     clip, still = out_dir / f"{stem}-plate.mp4", out_dir / f"{stem}-plate.png"
     rec = {"scene": src.name, "clip": clip.name, "ok": False, "errors": []}
     page = browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
+    page.add_init_script(map_check.HOOK_JS)
     page.on("pageerror", lambda e: rec["errors"].append(str(e)[:300]))
     t0 = time.time()
     enc = None
@@ -85,6 +92,17 @@ def render_one(browser, src: Path, out_dir: Path, timeout_ms: int = 45000, secon
         if page.evaluate("() => typeof window.renderReady !== 'undefined'"):
             page.evaluate("() => Promise.race([window.renderReady, new Promise((_, rej) => "
                           "setTimeout(() => rej('renderReady timeout'), 30000))])")
+        # THE MAP CHECK, before anything moves (owner, December 9th, 2026: "it needs to be
+        # geographically correct"). A scene that names a Texas town, lake or river away from where
+        # it projects, types a coordinate, builds its own projection or paints its map is refused
+        # here, and its verdict is filed beside the plate for deck_reel.py to read.
+        verdict = map_check.audit_page(page, (origin or src).read_text(encoding="utf-8", errors="ignore"))
+        if verdict["map"] or verdict["problems"]:
+            map_check.write_sidecar(out_dir, origin or src, verdict)
+            rec["map"] = {k: verdict[k] for k in ("ok", "labels_checked", "marks")}
+        if verdict["problems"]:
+            rec["errors"] += [f"map: {p}" for p in verdict["problems"]]
+            return rec
         page.add_style_tag(content=HIDE)
         rigged = page.evaluate("() => !!(window.txMotion && typeof window.txMotion.frame === 'function')")
         if not rigged:
@@ -140,7 +158,7 @@ def render_all(scenes: list[Path], out_dir: Path, timeout_ms: int = 45000, secon
                 except ValueError as e:
                     recs.append({"scene": s.name, "ok": False, "errors": [str(e)[:300]]})
                     continue
-                recs.append(render_one(browser, resolved, out_dir, timeout_ms, seconds))
+                recs.append(render_one(browser, resolved, out_dir, timeout_ms, seconds, origin=s))
         finally:
             browser.close()
     return {"ok": bool(recs) and all(r["ok"] for r in recs), "scenes": recs,
@@ -183,6 +201,39 @@ window.txMotion = { seconds: 9, frame: (t) => {
 </script></body></html>"""
 
 
+# THE MISPLACED TOWN, REPLAYED IN A REAL PAGE (owner, December 9th, 2026: "it needs to be geographically
+# correct"). A rigged map scene drawn through TXGeo: Midland's dot, and its label. MAP_GOOD sets the
+# label beside Midland in SVG; MAP_BAD paints "MIDLAND" on a canvas at Abilene, about 150 miles east,
+# which is the shape of the sister brand's defect. The map check must pass the first and refuse the second.
+MAP_SCENE = """<!doctype html><html><head><style>html,body{margin:0;background:#1d2733}</style></head><body>
+<svg id="s" width="1080" height="1350" viewBox="0 0 1080 1350" style="position:absolute;inset:0"></svg>
+<canvas id="c" width="2160" height="2700" style="position:absolute;inset:0;width:1080px;height:1350px"></canvas>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/topojson-client.min.js"></script>
+<script src="@@ASSETS@@/js/txgazetteer.js"></script>
+<script src="@@ASSETS@@/js/txgeo.js"></script>
+<script>
+window.renderReady = (async () => {
+  // Fitted to four corner towns from the gazetteer, so the test reads no file: a file:// fetch is
+  // refused in headless Chromium, which a real scene avoids by inlining or loading its geodata.
+  const corners = ["El Paso", "Texarkana", "Brownsville", "Dalhart"];
+  const state = { type: "Feature", geometry: { type: "MultiPoint", coordinates: corners.map(TXGeo.place) } };
+  const svg = d3.select("#s"), proj = TXGeo.texasProjection(state, [[80, 250], [1000, 1160]]);
+  for (const c of corners) { const [x, y] = TXGeo.mark(proj, c);
+    svg.append("circle").attr("cx", x).attr("cy", y).attr("r", 5).attr("fill", "#2f4a5e"); }
+  const [mx, my] = TXGeo.mark(proj, "Midland");
+  const dot = svg.append("circle").attr("cx", mx).attr("cy", my).attr("r", 9).attr("fill", "#e0956a");
+  __LABEL__
+  window.txMotion = { seconds: 3, frame: (t) => { dot.attr("r", 9 + 4 * Math.sin(t * 4)); } };
+})();
+</script></body></html>"""
+MAP_GOOD = MAP_SCENE.replace("__LABEL__", 'svg.append("text").attr("x", mx + 16).attr("y", my + 9)'
+                             '.attr("font-size", 30).attr("fill", "#fff").text("MIDLAND");')
+MAP_BAD = MAP_SCENE.replace("__LABEL__", 'const [ax, ay] = TXGeo.mark(proj, "Abilene"); '
+                            'const g = document.getElementById("c").getContext("2d"); g.setTransform(2, 0, 0, 2, 0, 0); '
+                            'g.font = "30px sans-serif"; g.fillStyle = "#fff"; g.fillText("MIDLAND", ax + 16, ay + 9);')
+
+
 def self_test() -> int:
     bad = 0
 
@@ -213,6 +264,26 @@ def self_test() -> int:
             ok("the clip is 3 s at 30 fps", abs(len(fr) - 90) <= 1, str(len(fr)))
             ok("the parts move between frames", float(np.abs(fr[10] - fr[0]).mean()) > 0.5)
             ok("the headline was hidden", float(np.abs(fr[0][2:12, 4:60] - fr[0][2:12, 4:60].mean()).max()) < 30)
+        (t / "scene-03.html").write_text(MAP_GOOD)
+        (t / "scene-04.html").write_text(MAP_BAD)
+        m = render_all([t / "scene-03.html", t / "scene-04.html"], t / "maps", seconds=2)
+        good, wrong = m["scenes"]
+        ok("a map scene with Midland labelled at Midland renders", good["ok"] and good.get("map", {}).get("ok")
+           and good["map"].get("labels_checked") == 1, str(good)[:600])
+        ok("REPLAY: MIDLAND painted at Abilene is refused before a frame is encoded",
+           not wrong["ok"] and any("MISPLACED" in e and "Midland" in e for e in wrong["errors"])
+           and not (t / "maps/scene-04-plate.mp4").is_file(), str(wrong)[:600])
+        (t / "maps/scene-03.html").write_text(MAP_GOOD)
+        (t / "maps/scene-04.html").write_text(MAP_BAD)
+        (t / "maps/scene-04.png").write_bytes(b"")
+        ok("deck_reel takes the measured map", not map_check.reel_problems([t / "maps/scene-03.png"], t / "maps"),
+           map_check.reel_problems([t / "maps/scene-03.png"], t / "maps"))
+        ok("deck_reel refuses the misplaced one",
+           any("MISPLACED" in p for p in map_check.reel_problems([t / "maps/scene-04.png"], t / "maps")),
+           map_check.reel_problems([t / "maps/scene-04.png"], t / "maps"))
+        (t / "maps/scene-03.html").write_text(MAP_GOOD.replace("#e0956a", "#e0956b"))
+        ok("...and a map edited after it was measured", any(
+            "changed after" in p for p in map_check.reel_problems([t / "maps/scene-03.png"], t / "maps")))
     print("motion_plates self-test:", "PASS" if not bad else f"{bad} FAILED")
     return 1 if bad else 0
 

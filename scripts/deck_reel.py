@@ -115,6 +115,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import facebook_music  # noqa: E402
 import music_rotation  # noqa: E402
 import reel_voice  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent / "shared"))
+import map_check  # noqa: E402
 
 FONTS = REPO / "assets" / "fonts"
 MUSIC = REPO / "assets" / "reel" / "music.json"
@@ -842,6 +844,12 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
     for s in slides:
         if not s.is_file():
             raise SystemExit(f"deck_reel: {s} is missing")
+    # NO MAP IN A REEL IS WRONG ABOUT WHERE A PLACE IS (owner, December 9th, 2026). A scene whose
+    # HTML sits beside its picture is held to scripts/shared/map_check.py's static rules, and a map
+    # scene must carry the verdict motion_plates.py filed for that exact HTML, or there is no Reel.
+    bad_maps = map_check.reel_problems(slides, plates_dir)
+    if bad_maps:
+        raise SystemExit("deck_reel: a map in this Reel is not geographically correct:\n  " + "\n  ".join(bad_maps))
     rows, accent_hex = load_copy(copy, len(slides))
     if len(rows) != len(slides):
         raise SystemExit(f"deck_reel: copy has {len(rows)} slides, {len(slides)} images given")

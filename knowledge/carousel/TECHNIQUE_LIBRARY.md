@@ -88,6 +88,11 @@ dossier declares.
 
 ## CARTOGRAPHY AND DATA
 
+**Every place on a map comes from the gazetteer.** Load `txgazetteer.js` before `txgeo.js` and
+label places only with `TXGeo.mark`, `place`, `lake`, `river`, `riverPoint` and `route`. A typed
+coordinate, a raw `d3.geo*` projection or an image-model map is refused by `map_check.py`, and a
+label more than a few pixels from its real spot fails the render.
+
 **Use `TXGeo` and never hand-place a Texas shape.** It is the same Albers equal-area conic the
 website's map builder uses, so a slide and the site agree about where a place is. `tests/txgeo.mjs`
 asserts the map is neither upside down nor mirrored, because Albers y grows northward and screen y

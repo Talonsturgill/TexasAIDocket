@@ -583,6 +583,24 @@ rules:
       The check behind CLAUDE.md's authorship rule. A run that could edit it could clear its own
       attribution lines.
 
+  # THE MAP CHECK AND THE GAZETTEER, human on purpose (owner, December 9th, 2026: "for future
+  # reference when we're generating images, it needs to be geographically correct", after a
+  # commenter caught a town in the wrong place on the sister brand's map). The renderers, the Reel
+  # and the director's room call map_check.py on every frame, and the run that draws a map is the
+  # run those frames are judged in. A run able to edit the check could widen its tolerance or the
+  # gazetteer it reads on the night its own map failed. The gazetteer, its browser twin and
+  # txgeo.js are already human under `assets/**`.
+  - path: "scripts/shared/map_check.py"
+    owner: human
+    note: >
+      The gate that refuses a map with a town, lake or river in the wrong place. Maintainer-owned so
+      no run can loosen the check its own frames are held to.
+  - path: "scripts/shared/gazetteer.py"
+    owner: human
+    note: >
+      Builds and verifies assets/geo/tx-gazetteer.json from USGS GNIS and Natural Earth. Same terms
+      as the map check it feeds.
+
   - path: "scripts/site/ask_*.py"
     owner: human
     note: The answer engine is a gate on what the site may claim. Maintainer-owned.
