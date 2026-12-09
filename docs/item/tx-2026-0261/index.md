@@ -11,7 +11,7 @@ TSMC Arizona Corporation has applied for a tax limit under the Jobs, Energy, Tec
 - Public access: Write to the decider
 - Take part: https://comptroller.texas.gov/economy/development/prop-tax/jeti/application-details.php?id=J0055
 
-- Last checked: 2026-12-05
+- Last checked: 2026-12-09
 
 ## Dates
 
@@ -30,6 +30,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-04 · The JETI application still waits on the College Station ISD board, which is set to meet December 10th. Nothing else has moved.
 - 2026-12-05 · The Comptroller's application page and the TSMC application documents still read as quoted. Nothing shows a board or governor decision yet.
 - 2026-12-06 · The Comptroller's posting of the TSMC application reads as before. The news account giving the school board's meeting date did not answer, so that date is unconfirmed.
+- 2026-12-09 · The comptroller's application file for TSMC's College Station plant still reads as posted, with no agreement signed. One news account of the plan did not answer and stands on its earlier reading.
 
 ## Evidence
 

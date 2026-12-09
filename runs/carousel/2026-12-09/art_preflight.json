@@ -1,0 +1,240 @@
+{
+  "version": 2,
+  "selected": [
+    1,
+    8,
+    9
+  ],
+  "inputs": {
+    "slides/slide-01.html": "e61e688423b6c2d460404cd64c874ff0689ff2d4d9883054d9a531ea190936ef",
+    "render/slide-01.png": "e647d6fac262d94b4ef8455d83f420a56bd34b8638ce59f5a3bbd310d26eb30c",
+    "assets/js/deck/2026-12-09-signatureline-bespoke.js": "e65bfdcd7f243f2abb1b66298af08ef295a8cf1ec2e07c068e6aff61636a00ac",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-08.html": "89d6422a6273ef0d50b288ba9333527a460d64cad1f78e2f95f00824fde1de28",
+    "render/slide-08.png": "0f6c34daa8b62bab4b8c8a193b31c3c82ac775f56fdf16891855e848edd3b4a4",
+    "slides/slide-09.html": "65e044bbf1474899bd93774db837cbe3b784af7e7a08027b11fb37afecac28de",
+    "render/slide-09.png": "1ff38f3fd948f4606375a92beaf88c42538baafea8ecfdb7a6cb4e2d18dfbf07"
+  },
+  "value_measurements": [
+    {
+      "frame": "slide-01.png",
+      "median_L": 39.8,
+      "mid": 0.31,
+      "dark": 0.174,
+      "grey_mid": 0.003,
+      "vivid": 0.672,
+      "median_C": 44.2
+    },
+    {
+      "frame": "slide-08.png",
+      "median_L": 52.2,
+      "mid": 0.8,
+      "dark": 0.0,
+      "grey_mid": 0.004,
+      "vivid": 0.866,
+      "median_C": 60.6
+    },
+    {
+      "frame": "slide-09.png",
+      "median_L": 55.8,
+      "mid": 0.414,
+      "dark": 0.03,
+      "grey_mid": 0.015,
+      "vivid": 0.547,
+      "median_C": 31.1
+    }
+  ],
+  "review": {
+    "decision": "accept",
+    "inputs": {
+      "slides/slide-01.html": "e61e688423b6c2d460404cd64c874ff0689ff2d4d9883054d9a531ea190936ef",
+      "render/slide-01.png": "e647d6fac262d94b4ef8455d83f420a56bd34b8638ce59f5a3bbd310d26eb30c",
+      "assets/js/deck/2026-12-09-signatureline-bespoke.js": "e65bfdcd7f243f2abb1b66298af08ef295a8cf1ec2e07c068e6aff61636a00ac",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-08.html": "89d6422a6273ef0d50b288ba9333527a460d64cad1f78e2f95f00824fde1de28",
+      "render/slide-08.png": "0f6c34daa8b62bab4b8c8a193b31c3c82ac775f56fdf16891855e848edd3b4a4",
+      "slides/slide-09.html": "65e044bbf1474899bd93774db837cbe3b784af7e7a08027b11fb37afecac28de",
+      "render/slide-09.png": "1ff38f3fd948f4606375a92beaf88c42538baafea8ecfdb7a6cb4e2d18dfbf07"
+    },
+    "frames": [
+      {
+        "slide": 1,
+        "role": "cover",
+        "subject": "The last page of a filing, cream bond with tooth and a lifted curl, on a dusk walnut desk. A plum resin fountain pen's nib rests at the end of a wet cyan signature on the signature line, and three cyan ticks sit in the left margin above the greeked rows.",
+        "visual_consequence": "Without the headline a reader sees a pen that has just signed a document, with checkmarks against the lines above the signature. Signing and checking show up as the same act in the same ink. The longer headline that names civil or appellate filings runs three full lines on the dark violet wall and stays clear of the sheet. At 432 px the cyan marks remain the brightest thing in the frame.",
+        "weakness": "The art is unchanged from the accepted render. The margin ticks are flat extruded L bars that read as stickers rather than ink. The sheet has no contact shadow along its near and left edges. A thin dark line runs past the nib tip. The type block is heavier than before but legible. None breaks the feed read.",
+        "repair": "none required",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "slides/slide-01.html": "e61e688423b6c2d460404cd64c874ff0689ff2d4d9883054d9a531ea190936ef",
+          "render/slide-01.png": "e647d6fac262d94b4ef8455d83f420a56bd34b8638ce59f5a3bbd310d26eb30c",
+          "assets/js/deck/2026-12-09-signatureline-bespoke.js": "e65bfdcd7f243f2abb1b66298af08ef295a8cf1ec2e07c068e6aff61636a00ac",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+        }
+      },
+      {
+        "slide": 8,
+        "role": "evidence",
+        "subject": "A machinist's rule laid corner to corner across violet pink felt under an orthographic camera at 55 degrees, wholly inside the frame, rounded ends at both ends, three machined brass stop blocks with knurled thumbscrews each throwing a long violet shadow, and a wider notch with a bright scribe line just past the middle block.",
+        "visual_consequence": "Without the headline a reader sees a long stretch of rule between the lower left block and the middle block, then a short stretch to the last block and the rule's end. On screen that measures about 1165 display px against about 205, roughly 5.7 to 1, against the computed 161 to 28 of 5.75. The road visibly stops at the last block, and the notch reads as today. The dek's last sentence now names December 9th, which ties the notch to a date and sits cleanly in the type column on dark violet.",
+        "weakness": "The scribe line reads white or cream rather than coral (tile r2c2). The rule shows no edge thickness and no contact shadow along its long edges. The steel keeps a lavender environment cast. The lower right and upper right felt fields are empty, and the diagonal carries them. None blocks the read.",
+        "repair": "none required",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-09-signatureline-bespoke.js": "e65bfdcd7f243f2abb1b66298af08ef295a8cf1ec2e07c068e6aff61636a00ac",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-08.html": "89d6422a6273ef0d50b288ba9333527a460d64cad1f78e2f95f00824fde1de28",
+          "render/slide-08.png": "0f6c34daa8b62bab4b8c8a193b31c3c82ac775f56fdf16891855e848edd3b4a4"
+        }
+      },
+      {
+        "slide": 9,
+        "role": "close",
+        "subject": "A large tear-off day calendar on a copper brass base, set further left and cropped by the left edge, on a sunlit pine table with a stronger contact shadow, its leaves fanning from a plum binding, beside a clipped filing with a large cyan signature and a plum fountain pen lying flat.",
+        "visual_consequence": "Without the headline a reader sees a calendar with a short fan of pages left beside a document that has just been signed, a signature with a deadline a few weeks off. The calendar clears the headline column, and the base sits more firmly on the table.",
+        "weakness": "The kicker now sits on the binding's top edge (tile r1c1), legible light on plum. An exact count of 23 leaves can't be taken at 432 px. The header band keeps its coarse speckle and the table's near bevel a fine aliasing striation. None blocks the read.",
+        "repair": "none required",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-09-signatureline-bespoke.js": "e65bfdcd7f243f2abb1b66298af08ef295a8cf1ec2e07c068e6aff61636a00ac",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-09.html": "65e044bbf1474899bd93774db837cbe3b784af7e7a08027b11fb37afecac28de",
+          "render/slide-09.png": "1ff38f3fd948f4606375a92beaf88c42538baafea8ecfdb7a6cb4e2d18dfbf07"
+        }
+      }
+    ]
+  },
+  "plan": {
+    "hardest_frame": 8,
+    "visual_argument": "Every frame is a piece of paper or the room it is signed in, and the rule's counts are drawn as paper and brass: three citation lines becoming four, six then seven index guides, nine and nine signature lines, and 161, 28 and 23 days as lengths on one steel rule.",
+    "build_risk": "Frame 8 must read 161 days against 28 against 23 on one measured rule at feed size while staying a crafted object, steel with engraved graduations and brass stop blocks, not a chart.",
+    "distinct_from_recent": "Dec 6 drew factory containers on a floor, Dec 7 a police evidence room in bluebonnet, Dec 8 a bimanual robot on a bright bench with a lime tape. This deck is paper, ink, brass and walnut at a rose and violet dusk, with no machine in it."
+  },
+  "frame_inputs": {
+    "1": {
+      "slides/slide-01.html": "e61e688423b6c2d460404cd64c874ff0689ff2d4d9883054d9a531ea190936ef",
+      "render/slide-01.png": "e647d6fac262d94b4ef8455d83f420a56bd34b8638ce59f5a3bbd310d26eb30c",
+      "assets/js/deck/2026-12-09-signatureline-bespoke.js": "e65bfdcd7f243f2abb1b66298af08ef295a8cf1ec2e07c068e6aff61636a00ac",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+    },
+    "8": {
+      "assets/js/deck/2026-12-09-signatureline-bespoke.js": "e65bfdcd7f243f2abb1b66298af08ef295a8cf1ec2e07c068e6aff61636a00ac",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-08.html": "89d6422a6273ef0d50b288ba9333527a460d64cad1f78e2f95f00824fde1de28",
+      "render/slide-08.png": "0f6c34daa8b62bab4b8c8a193b31c3c82ac775f56fdf16891855e848edd3b4a4"
+    },
+    "9": {
+      "assets/js/deck/2026-12-09-signatureline-bespoke.js": "e65bfdcd7f243f2abb1b66298af08ef295a8cf1ec2e07c068e6aff61636a00ac",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-09.html": "65e044bbf1474899bd93774db837cbe3b784af7e7a08027b11fb37afecac28de",
+      "render/slide-09.png": "1ff38f3fd948f4606375a92beaf88c42538baafea8ecfdb7a6cb4e2d18dfbf07"
+    }
+  },
+  "needs_review": [],
+  "shipped_inputs": {
+    "slides/slide-01.html": "e61e688423b6c2d460404cd64c874ff0689ff2d4d9883054d9a531ea190936ef",
+    "slide-01.webp": "682ad7e396883fc7231364c49a22e97bd3b0f13682f6f054c6fd600916ab6791",
+    "slides/slide-08.html": "89d6422a6273ef0d50b288ba9333527a460d64cad1f78e2f95f00824fde1de28",
+    "slide-08.png": "0f6c34daa8b62bab4b8c8a193b31c3c82ac775f56fdf16891855e848edd3b4a4",
+    "slides/slide-09.html": "65e044bbf1474899bd93774db837cbe3b784af7e7a08027b11fb37afecac28de",
+    "slide-09.webp": "7f95445d9648497bac0afa9d0beda93ffd7378b3af3597d373525bb37da70ae0"
+  },
+  "encodings": [
+    {
+      "to": "slide-01.webp",
+      "to_sha256": "682ad7e396883fc7231364c49a22e97bd3b0f13682f6f054c6fd600916ab6791",
+      "from_sha256": "e647d6fac262d94b4ef8455d83f420a56bd34b8638ce59f5a3bbd310d26eb30c",
+      "psnr_db": 40.784
+    },
+    {
+      "to": "slide-08.png",
+      "to_sha256": "0f6c34daa8b62bab4b8c8a193b31c3c82ac775f56fdf16891855e848edd3b4a4",
+      "from_sha256": "0f6c34daa8b62bab4b8c8a193b31c3c82ac775f56fdf16891855e848edd3b4a4",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-09.webp",
+      "to_sha256": "7f95445d9648497bac0afa9d0beda93ffd7378b3af3597d373525bb37da70ae0",
+      "from_sha256": "1ff38f3fd948f4606375a92beaf88c42538baafea8ecfdb7a6cb4e2d18dfbf07",
+      "psnr_db": 40.187
+    }
+  ]
+}

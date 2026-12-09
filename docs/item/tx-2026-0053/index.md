@@ -60,6 +60,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-29 · Houston ISD's AI policy has not moved past the second reading the record already shows.
 - 2026-12-02 · Houston ISD's AI board policy still reads as carried to its second reading, with no later revision posted.
 - 2026-12-05 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-12-09 · Houston ISD's legislative record refused this reader, so whether the board has adopted its AI policy on second reading is unconfirmed.
 
 ## Evidence
 

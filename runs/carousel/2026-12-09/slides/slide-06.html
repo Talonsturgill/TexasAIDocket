@@ -1,0 +1,301 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-09, frame 6 of 9, THE GUARDRAILS. A raked aerial over a walnut desk under a low coral lamp: three leaves
+     lie overlapped on a violet felt blotter in the order the rule sets them down. A manila notice, clipped at its corner;
+     the response on cream bond with its two signature lines, unsigned, and an uncapped plum pen beside it; and on top the
+     written order, a heading and a long block of greeked reasons, with a blind embossed seal (raised rings, a bead ring, a
+     scalloped rim, a blank centre, no emblem) raking in the light. Every word on every leaf is greeked. No numeral, no
+     logo, no court's seal, no person, no gavel. The only cyan is the signer's ink on the response: three hand drawn underlines beside the reasons being answered
+     and one continuous wet signature along its rule, ending in a bead under the uncapped nib. Nobody is sanctioned.
+     The type sits low on the walnut the leaves leave quiet. window.FIG is empty: this frame carries no figure. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:900px; width:880px; text-align:left">Good faith is presumed, and the signer gets to respond</h1>
+<p class="dek" data-follow="22" style="left:82px; width:900px; font-size:28px; line-height:1.4; text-align:left">Any sanction follows notice and a reasonable opportunity to respond, and goes in a written order stating its reasons. A general denial and the amount asked for in damages are not violations.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-09-signatureline-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 30;
+const KEY = { az: -138, el: 24 };      /* a low coral lamp from the upper left of the picture, raking so the seal's rings stand up */
+const TYPE_BOTTOM = 1206;              /* the dek ends here, clear of the claim ids and the site line */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The guardrails", counter: "06 / 09", src: "c16 c17 c18 c19 c20", fit: { min: 60, max: 74, maxLines: 2 } });
+  /* THE TYPE, LOW: the hook and dek are lifted as one block so the dek ends at TYPE_BOTTOM, on the walnut under the leaves */
+  { const hook = document.getElementById('hook'), dek = document.querySelector('.dek');
+    for (let i = 0; i < 3; i++) { CH.follow(); const b = dek.getBoundingClientRect(); hook.style.top = Math.round(hook.offsetTop + (TYPE_BOTTOM - b.bottom)) + 'px'; }
+    CH.follow(); }
+  const TYPE_TOP = document.getElementById('hook').getBoundingClientRect().top;
+
+  /* THE FIGURES: none on this frame, and the art draws no count, length or share */
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.02, far: 40, fog: 0 });
+  TXT.studio(R, CH.studioOpts());
+  const rng = CH.rng(60609);
+  const M = (k, p) => K.mat(k, p, true);
+  const TOP = 0.76;
+
+  /* ---- THE DESK: a walnut top with real figure, oiled and waxed ---- */
+  const walnutTex = CH.canvasTex(THREE, 2048, 2048, (g, w, h) => {
+    /* boards of oiled walnut, each its own tone, with fine wandering grain, pore flecks and a tight seam between boards */
+    const tones = ['#93502b', '#8a4626', '#9c5a31', '#84421f', '#975430', '#8e4b29'];
+    const BWp = 256;
+    for (let b = 0; b * BWp < h; b++) {
+      const y0 = b * BWp; g.fillStyle = tones[b % tones.length]; g.fillRect(0, y0, w, BWp);
+      for (let k = 0; k < 70; k++) {
+        const yy = y0 + 6 + rng() * (BWp - 12), amp = 3 + rng() * 9, f = 0.002 + rng() * 0.004, ph = rng() * 6.28, dark = rng() < 0.7;
+        g.strokeStyle = dark ? 'rgba(50,18,8,' + (0.18 + rng() * 0.3).toFixed(3) + ')' : 'rgba(224,150,90,' + (0.06 + rng() * 0.12).toFixed(3) + ')';
+        g.lineWidth = 0.7 + rng() * 1.8; g.beginPath();
+        for (let x = -10; x <= w + 10; x += 20) { const y = yy + amp * Math.sin(x * f + ph); x < 0 ? g.moveTo(x, y) : g.lineTo(x, y); }
+        g.stroke();
+      }
+      g.fillStyle = 'rgba(30,8,4,0.3)'; g.fillRect(0, y0, w, 2);   /* the seam, glued tight */
+    }
+    for (let k = 0; k < 22000; k++) { g.fillStyle = 'rgba(36,10,4,' + (0.08 + rng() * 0.18).toFixed(3) + ')'; g.fillRect(rng() * w, rng() * h, 3 + rng() * 9, 1); }
+  }, [1, 1]);
+  const walnutM = M('walnut-desk-oiled-wood', { color: 0xffffff, map: walnutTex, metalness: 0, roughness: 0.5, clearcoat: 0.4, clearcoatRoughness: 0.22, envMapIntensity: 0.7 });
+  /* a rounded box keeps a uniform grid's UVs, which crowd the whole face into its middle ninth; a top face is mapped flat instead */
+  const planarUV = (mesh, w, d) => { const g = mesh.geometry, P = g.attributes.position, U = g.attributes.uv; for (let i = 0; i < P.count; i++) U.setXY(i, P.getX(i) / w + 0.5, 0.5 - P.getZ(i) / d); U.needsUpdate = true; return mesh; };
+  const desk = TXT.roundedBox(1.8, 0.045, 1.2, 0.012, walnutM); planarUV(desk, 1.8, 1.2); desk.position.set(0, TOP - 0.0225, -0.1); TXT.add(R, desk);
+
+  /* ---- THE BLOTTER: violet felt in a plum leather frame, with stitched edges ---- */
+  const BX = 0.0, BZ = -0.13, BW = 0.64, BD = 0.62;
+  const feltTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { g.fillStyle = '#5c3cae'; g.fillRect(0, 0, w, h);
+    /* a fine wool nap: short fibres in every direction, light and dark, nothing larger than a few pixels */
+    for (let k = 0; k < 90000; k++) { const l = rng() < 0.5, x = rng() * w, y = rng() * h, a = rng() * Math.PI, ln = 2 + rng() * 4;
+      g.strokeStyle = l ? 'rgba(196,170,255,' + (0.05 + rng() * 0.08).toFixed(3) + ')' : 'rgba(34,16,80,' + (0.05 + rng() * 0.1).toFixed(3) + ')'; g.lineWidth = 0.8;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * ln, y + Math.sin(a) * ln); g.stroke(); } }, [3, 3]);
+  const feltM = M('violet-wool-felt-fabric', { color: 0xffffff, map: feltTex, metalness: 0, roughness: 0.96, sheen: 0.6, sheenColor: 0xb89cff, sheenRoughness: 0.7 });
+  feltM.userData.txSurface = false;   /* the nap is in the map; the cloth pass's heather mottled it into clouds */
+  const leatherM = M('plum-leather-blotter-rail', { color: 0x6a2252, metalness: 0, roughness: 0.48, clearcoat: 0.4, clearcoatRoughness: 0.4 });
+  const blot = new THREE.Group(); blot.position.set(BX, TOP, BZ); blot.rotation.y = 0.0; TXT.add(R, blot);
+  { const f = planarUV(TXT.roundedBox(BW, 0.003, BD, 0.0012, feltM), BW, BD); f.position.y = 0.0015; blot.add(f);
+    const RW = 0.05;
+    [-1, 1].forEach((s) => { const rail = TXT.roundedBox(RW, 0.0042, BD + 0.008, 0.0019, leatherM); rail.position.set(s * (BW / 2 - RW / 2 + 0.004), 0.0021, 0); blot.add(rail);
+      /* a stitch line along each rail's inner edge */
+      const stM = M('waxed-thread-stitch', { color: 0xf0c98a, roughness: 0.7 });
+      for (let z = -BD / 2 + 0.01; z < BD / 2 - 0.006; z += 0.007) { const st = new THREE.Mesh(new THREE.BoxGeometry(0.0009, 0.0005, 0.0038), stM); st.position.set(s * (BW / 2 - RW + 0.01), 0.0043, z); st.userData.txBevel = false; blot.add(st); } }); }
+
+  /* ---- THE LEAVES ---- */
+  const LW = 0.216, LD = 0.279, TW = 1024, TH = 1322;
+  const INK = (a) => 'rgba(54,34,86,' + a.toFixed(2) + ')';
+  const rows = (g, x0, x1, y, n, lh, o) => {   /* greeked rows, nothing legible: word blocks with a ragged right */
+    o = o || {}; const r = CH.rng(o.seed || 5), hh = o.h || 11;
+    for (let i = 0; i < n; i++) { const yy = y + i * lh; let x = x0 + (o.indentEvery && i % o.indentEvery === 0 ? 44 : 0);
+      const end = (o.lastShort && i === n - 1) ? x0 + (x1 - x0) * (0.3 + r() * 0.3) : x1 - r() * 34;
+      while (x < end) { const ww = 16 + r() * 66; g.fillStyle = INK(0.55 + r() * 0.25); g.fillRect(x, yy, Math.min(ww, end - x), hh); x += ww + 11; } }
+  };
+  const bond = (base, seed) => (g, w, h) => { const r = CH.rng(seed); g.fillStyle = base; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 14000; k++) { g.fillStyle = 'rgba(120,80,50,' + (r() * 0.05).toFixed(3) + ')'; g.fillRect(r() * w, r() * h, 2, 2); } };
+  const heading = (g, cx0, y, wds, hh) => { let tot = wds.reduce((a, b) => a + b, 0) + (wds.length - 1) * 16, x = cx0 - tot / 2; wds.forEach((ww) => { g.fillStyle = INK(0.85); g.fillRect(x, y, ww, hh); x += ww + 16; }); };
+  const PAPER = { notice: '#f2d496', response: '#f8ead0', order: '#fdf3df' };
+
+  /* the notice: a manila sheet, a bold heading, an address block, a ruled box near the foot for the reply */
+  const noticeTex = CH.canvasTex(THREE, TW, TH, (g, w, h) => { bond(PAPER.notice, 11)(g, w, h);
+    heading(g, w / 2, 130, [150, 110, 190], 26);
+    rows(g, 130, 520, 220, 3, 36, { seed: 12 }); g.fillStyle = INK(0.6); g.fillRect(130, 350, w - 260, 4);
+    rows(g, 130, w - 130, 400, 11, 44, { seed: 13, indentEvery: 6, lastShort: true });
+    g.strokeStyle = INK(0.7); g.lineWidth = 5; g.strokeRect(130, 930, w - 260, 230); rows(g, 170, w - 170, 975, 3, 46, { seed: 14 }); });
+  /* the response: a caption block with its bracket column, a heading, the body, two signature lines with greeked names, unsigned */
+  const SIG_Y = 1130, SIG_X = [500, 940];
+  const responseTex = CH.canvasTex(THREE, TW, TH, (g, w, h) => { bond(PAPER.response, 21)(g, w, h);
+    rows(g, 130, 470, 120, 5, 34, { seed: 22 }); g.fillStyle = INK(0.7); for (let i = 0; i < 5; i++) g.fillRect(500, 118 + i * 34, 6, 18);
+    rows(g, 560, 880, 154, 2, 34, { seed: 23 });
+    heading(g, w / 2, 330, [120, 210, 90], 24);
+    rows(g, 130, w - 130, 410, 14, 44, { seed: 24, indentEvery: 5, lastShort: true });
+    /* one signature line at the lower right, the signer's, with a greeked name under it */
+    g.fillStyle = INK(0.85); g.fillRect(540, SIG_Y, 380, 4); rows(g, 540, 780, SIG_Y + 18, 1, 30, { seed: 77, h: 9 }); });
+  /* the order: a heading, the caption, the reasons in long justified paragraphs, an empty judge's line; the seal's place is left blank */
+  const SEAL_UV = [0.71, 0.86];    /* the seal's centre on the order, as a share of width and height */
+  const orderTex = CH.canvasTex(THREE, TW, TH, (g, w, h) => { bond(PAPER.order, 31)(g, w, h);
+    heading(g, w / 2, 110, [90, 170, 70, 130], 26); heading(g, w / 2, 160, [220, 160], 18);
+    g.fillStyle = INK(0.55); g.fillRect(300, 212, w - 600, 3);
+    let y = 250; [6, 6, 5].forEach((n, p) => { rows(g, 130, w - 130, y, n, 40, { seed: 40 + p, indentEvery: 99, lastShort: true }); g.fillStyle = 'rgba(0,0,0,0)'; y += n * 40 + 26; });
+    /* the reasons run down to the seal and the judge's line; the line is left empty, nobody has signed */
+    g.fillStyle = INK(0.85); g.fillRect(130, 1150, 340, 4); rows(g, 130, 350, 1168, 1, 30, { seed: 49, h: 9 });
+    /* clear the seal's place so its rings sit on bare bond */
+    g.fillStyle = PAPER.order; g.beginPath(); g.arc(SEAL_UV[0] * w, SEAL_UV[1] * h, 150, 0, Math.PI * 2); g.fill(); });
+
+  const leaves = {};
+  const makeLeaf = (name, tex, o) => {
+    const geo = new THREE.PlaneGeometry(LW, LD, 36, 46); geo.rotateX(-Math.PI / 2);
+    const pos = geo.attributes.position;
+    /* a sheet that has been handled: a lifted free corner, a soft cockle across the middle. The same height is read back by
+       anything laid on the sheet, so the ink rides the paper rather than fighting it */
+    const hAt = (x, z) => { const u = x / LW + 0.5, v = z / LD + 0.5, du = o.cu > 0 ? 1 - u : u, dv = o.cv > 0 ? 1 - v : v, d = Math.hypot(du * LW, dv * LD);
+      return 0.0003 + o.curl * Math.pow(Math.max(0, 1 - d / 0.085), 2.2) + 0.00025 * (1 + Math.sin(u * 7 + o.seed) * Math.sin(v * 5 + o.seed * 2)); };
+    for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i);
+      pos.setY(i, hAt(x, z)); }
+    geo.computeVertexNormals();
+    const mat = M('bond-paper-' + name, { color: 0xffffff, map: tex, metalness: 0, roughness: 0.86, sheen: 0.4, sheenColor: 0xfff0e0, side: THREE.DoubleSide });
+    mat.userData.txSurface = false;   /* the bond's tooth is in its own texture */
+    const m = new THREE.Mesh(geo, mat); m.userData.txBevel = false;
+    const g = new THREE.Group(); g.add(m); g.position.set(o.x, TOP + o.y, o.z); g.rotation.y = o.rot;
+    g.userData.leaf = name; g.userData.hAt = hAt; TXT.add(R, g); leaves[name] = g; return g;
+  };
+  /* the paper trail, left to right: the notice on the felt, the order with its reasons lying flat at the right, and the
+     response on top, turned toward the signer as the sheet in play */
+  makeLeaf('notice', noticeTex, { x: -0.135, y: 0.0042, z: -0.245, rot: 0.1, curl: 0.009, cu: -1, cv: 1, seed: 1 });
+  const order = makeLeaf('order', orderTex, { x: 0.14, y: 0.0042, z: -0.105, rot: 0.025, curl: 0.006, cu: 1, cv: 1, seed: 3 });
+  const resp = makeLeaf('response', responseTex, { x: -0.01, y: 0.0062, z: -0.175, rot: -0.17, curl: 0.006, cu: -1, cv: 1, seed: 2 });
+  { const n = Object.keys(leaves).length; if (n !== 3) throw new Error('the paper trail must be three leaves, built ' + n); }
+
+  /* ---- THE BLIND EMBOSSED SEAL on the order: raised rings, a bead ring, a scalloped rim, a blank centre, no emblem ---- */
+  { const sealM = M('bond-paper-emboss', { color: new THREE.Color(PAPER.order).getHex(), metalness: 0, roughness: 0.8, sheen: 0.4, sheenColor: 0xfff0e0 });
+    sealM.userData.txSurface = false;
+    const S = 0.026, hgt = 0.0019;    /* the relief exaggerated a little past real bond so it reads at feed size */
+    const prof = [[0, hgt * 0.7], [S * 0.40, hgt * 0.7], [S * 0.44, hgt * 0.25], [S * 0.50, hgt * 0.95], [S * 0.56, hgt * 0.25], [S * 0.64, hgt * 0.35],
+      [S * 0.80, hgt * 0.35], [S * 0.84, hgt * 1.0], [S * 0.88, hgt * 1.0], [S * 0.92, hgt * 0.4], [S * 1.0, hgt * 0.15], [S * 1.04, 0]];
+    const seal = TXT.lathe(prof, sealM, { segments: 96 }); seal.userData.txBevel = false;
+    const sg = new THREE.Group(); sg.add(seal);
+    /* two raised rings, and between them a rosette of short radial ridges that catches the raking key; no emblem, no letters */
+    [[S * 0.70, 0.045], [S * 0.93, 0.03]].forEach(([rr, tw]) => { const t = new THREE.Mesh(new THREE.TorusGeometry(rr, S * tw, 12, 128), sealM); t.rotation.x = Math.PI / 2; t.scale.z = 0.55; t.position.y = hgt * 0.35; t.userData.txBevel = false; sg.add(t); });
+    for (let k = 0; k < 64; k++) { const a = k / 64 * Math.PI * 2, b = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), sealM);
+      b.scale.set(S * 0.07, hgt * 0.5, S * 0.018); b.rotation.y = -a; b.position.set(Math.cos(a) * S * 0.815, hgt * 0.35, Math.sin(a) * S * 0.815); b.userData.txBevel = false; sg.add(b); }
+    sg.position.set((SEAL_UV[0] - 0.5) * LW, 0.0006, (SEAL_UV[1] - 0.5) * LD);
+    order.add(sg); sg.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); }
+
+  /* ---- THE NOTICE'S CLIP: a brass wire paper clip over its top left corner ---- */
+  { const clipM = M('brushed-brass-wire', { color: 0xd8ad5e, metalness: 1, roughness: 0.3 });
+    const L = 0.036, Wd = 0.0095, y = 0.0012;
+    const pts = [[0.004, y, Wd * 0.22], [L - 0.004, y, Wd * 0.22], [L, y, 0], [L - 0.004, y, -Wd * 0.5], [0.002, y, -Wd * 0.5], [-0.0015, y, -Wd * 0.1],
+      [0.002, y + 0.0009, Wd * 0.5], [L - 0.008, y + 0.0009, Wd * 0.5], [L - 0.005, y + 0.0009, Wd * 0.2], [L - 0.008, y + 0.0009, -Wd * 0.15], [0.009, y + 0.0009, -Wd * 0.15]];
+    const clip = TXT.tube(pts.map((p) => [p[0], p[1], p[2]]), 0.00055, clipM, { segments: 220, radial: 10, tension: 0.2 });
+    const cg = new THREE.Group(); cg.add(clip); cg.position.set(-LW / 2 + 0.045, 0.0006, -LD / 2 + 0.024); cg.rotation.y = Math.PI / 2 + 0.06;   /* gripping the top edge: two thirds on the sheet, the bend over the edge */
+    leaves.notice.add(cg); clip.castShadow = true; }
+
+  /* ---- THE SIGNER'S INK on the response: one continuous signature along its rule ending under the nib, and three short
+     hand-drawn underlines beside the reasons the signer is answering ---- */
+  const inkM = CH.accentMat(K); inkM.userData.txSurface = false;   /* wet ink is smooth, never mottled */
+  const toLocal = (px, py) => [(px / TW - 0.5) * LW, (py / TH - 0.5) * LD];
+  const LIFT = 0.0003;   /* the ink rides 0.3 mm over the paper's own height, so it never sinks into a cockle */
+  const ribbon = (pts, wd, parent, hAt) => {
+    const pos = [], idx = [];
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], dx = b[0] - a[0], dz = b[1] - a[1], ln = Math.hypot(dx, dz) || 1;
+      const t = i / (pts.length - 1), press = wd * (0.6 + 0.4 * Math.abs(dz / ln)) * Math.min(1, 0.35 + t * 6) * Math.min(1, 0.45 + (1 - t) * 5);
+      const nx = -dz / ln * press / 2, nz = dx / ln * press / 2;
+      [[pts[i][0] + nx, pts[i][1] + nz], [pts[i][0] - nx, pts[i][1] - nz]].forEach(([x, z]) => pos.push(x, hAt(x, z) + LIFT, z));
+      if (i) { const k = (i - 1) * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
+    }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, inkM); m.userData.txBevel = false; m.userData.ink = true; m.renderOrder = 3; m.castShadow = false; m.receiveShadow = false; parent.add(m); return m;
+  };
+  const hR = resp.userData.hAt;
+  let sigEnd;
+  { const [xa, zl] = toLocal(SIG_X[0], SIG_Y), [xb] = toLocal(SIG_X[1], SIG_Y), L = xb - xa, zc = zl - 0.012, sr = CH.rng(6161), raw = [];
+    /* the capital: a tall open loop */
+    for (let i = 0; i <= 90; i++) { const a = -Math.PI * 0.5 + i / 90 * Math.PI * 2.1; raw.push([xa + 0.012 + 0.010 * Math.cos(a) + 0.008 * i / 90, zc - 0.010 + 0.021 * Math.sin(a)]); }
+    /* the run: uneven cursive humps, dipping to the rule and rising, then a tail sweeping down to the nib */
+    const loops = 5, amps = []; for (let k = 0; k <= loops; k++) amps.push(0.5 + sr() * 0.65);
+    const x0 = raw[raw.length - 1][0], z0 = raw[raw.length - 1][1], run = L * 0.66;
+    for (let i = 1; i <= 420; i++) { const t = i / 420, k = Math.min(loops - 1, Math.floor(t * loops)), f = t * loops - k, amp = amps[k] * (1 - f) + amps[k + 1] * f;
+      raw.push([x0 + run * t - 0.006 * Math.sin(2 * Math.PI * loops * t), z0 + (zc - z0) * Math.min(1, t * 4) - 0.016 * amp * (0.5 - 0.5 * Math.cos(2 * Math.PI * loops * t))]); }
+    const xl = raw[raw.length - 1][0], zlst = raw[raw.length - 1][1];
+    for (let i = 1; i <= 60; i++) { const t = i / 60; raw.push([xl + 0.014 * t, zlst + (zl - 0.003 - zlst) * Math.sin(t * Math.PI / 2) - 0.003 * Math.sin(t * Math.PI)]); }
+    ribbon(raw, 0.0062, resp, hR);
+    sigEnd = raw[raw.length - 1];
+    if (Math.abs(sigEnd[0]) > LW / 2 - 0.01 || Math.abs(sigEnd[1]) > LD / 2 - 0.01) throw new Error('the signature runs off the response');
+    /* the wet bead where the nib rests */
+    const beadM = K.mat('wet-ink-bead-accent', { color: 0x1eb6f0, emissive: 0x1eb6f0, emissiveIntensity: 0.45, metalness: 0, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.03 }, true);
+    beadM.userData.txSurface = false;
+    const bead = new THREE.Mesh(new THREE.SphereGeometry(0.0034, 24, 16), beadM); bead.scale.y = 0.3; bead.position.set(sigEnd[0], hR(sigEnd[0], sigEnd[1]) + 0.0004, sigEnd[1]); bead.userData.txBevel = false; resp.add(bead); }
+  /* three short underlines in the signer's hand, beside the reasons being answered: wavy, unequal, each ending in a flick */
+  [[2, 160, 520], [6, 300, 760], [10, 190, 600]].forEach(([row, p0, p1], j) => {
+    const [x0, z] = toLocal(p0, 410 + 6 + row * 44 + 24), [x1] = toLocal(p1, 0), pts = [];
+    for (let i = 0; i <= 80; i++) { const t = i / 80; pts.push([x0 + (x1 - x0) * t, z + 0.0012 * Math.sin(t * Math.PI * (2.2 + j * 0.6)) + 0.0006 * t - (t > 0.9 ? (t - 0.9) * 0.03 : 0)]); }
+    ribbon(pts, 0.0034, resp, hR); });
+  { let n = 0; resp.traverse((m) => { if (m.userData.ink) n++; }); if (n !== 4) throw new Error('the response carries one signature and three underlines, built ' + n); }
+
+  /* ---- THE PEN, uncapped and wet, resting on the response with its nib on the end of the signature ---- */
+  const pen = K.make('fountain_pen', { capped: false, posted: true, wet: true });
+  { resp.updateMatrixWorld(true);
+    const tipW = new THREE.Vector3(sigEnd[0], 0, sigEnd[1]).applyMatrix4(resp.matrixWorld);
+    const th = 2.25, dir = new THREE.Vector3(Math.cos(th), 0, -Math.sin(th)), lift = 0.0062 + hR(sigEnd[0], sigEnd[1]);
+    pen.rotation.y = th; pen.rotation.z = 0; pen.position.set(tipW.x - dir.x * 0.0685, TOP + lift + 0.0004, tipW.z - dir.z * 0.0685); TXT.add(R, pen); }
+
+  /* ---- THE CAMERA: a raked aerial, the trail filling the upper part of the frame, the walnut quiet under it ---- */
+  const trailPts = [];
+  Object.values(leaves).forEach((g) => { g.updateMatrixWorld(true); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b]) => { const v = new THREE.Vector3(a * LW / 2, 0, b * LD / 2).applyMatrix4(g.matrixWorld); trailPts.push([v.x, v.y, v.z]); }); });
+  const LOOKP = [0.0, TOP, -0.14];
+  const EL = 54 * Math.PI / 180;
+  let dist = 0.8, sy = 520;
+  const camFrom = () => [LOOKP[0] + 0.02, LOOKP[1] + dist * Math.sin(EL), LOOKP[2] + dist * Math.cos(EL)];
+  /* fit: the trail spans SPAN px of width (it may run a little off both sides) and stands between y 190, clear of the kicker
+     and the counter, and 80 px over the headline */
+  const SPAN = 1230, TOPY = 156, BOTY = TYPE_TOP - 70;
+  for (let it = 0; it < 18; it++) {
+    CH.aim(THREE, R, TXT, camFrom(), LOOKP, 540, sy, FOV);
+    let q = trailPts.map((p) => CH.project(THREE, R, p)), xs = q.map((p) => p[0]), ys = q.map((p) => p[1]);
+    const k = Math.max((Math.max(...xs) - Math.min(...xs)) / SPAN, (Math.max(...ys) - Math.min(...ys)) / (BOTY - TOPY));
+    dist *= k;
+    CH.aim(THREE, R, TXT, camFrom(), LOOKP, 540, sy, FOV);
+    q = trailPts.map((p) => CH.project(THREE, R, p));
+    sy += (BOTY - Math.max(...q.map((p) => p[1]))) * 0.8;
+  }
+  const from = camFrom();
+  CH.aim(THREE, R, TXT, from, LOOKP, 540, sy, FOV);
+  { const q = trailPts.map((p) => CH.project(THREE, R, p)), xs = q.map((p) => p[0]); const sx = 540 - (Math.max(...xs) + Math.min(...xs)) / 2;
+    CH.aim(THREE, R, TXT, from, LOOKP, 540 + sx, sy, FOV); }
+  { const q = trailPts.map((p) => CH.project(THREE, R, p)); if (Math.min(...q.map((p) => p[1])) < TOPY - 4) throw new Error('the paper runs up under the kicker'); }
+  { const q = trailPts.map((p) => CH.project(THREE, R, p)); const xs = q.map((p) => p[0]), ys = q.map((p) => p[1]);
+    document.body.dataset.trail = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)].map(Math.round).join(','); }
+
+  /* the blotter's front edge runs just under the order, so the type below sits on bare walnut and no edge crosses it */
+  { const q = trailPts.map((p) => CH.project(THREE, R, p)), want = Math.max(...q.map((p) => p[1])) + 14;
+    let lo = -0.3, hi = 0.5; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (CH.project(THREE, R, [BX, TOP, m])[1] < want) lo = m; else hi = m; }
+    blot.position.z = lo - BD / 2; blot.updateMatrixWorld(true);
+    const e = CH.project(THREE, R, [BX - BW / 2, TOP, lo])[1], e2 = CH.project(THREE, R, [BX + BW / 2, TOP, lo])[1];
+    if (Math.max(e, e2) > TYPE_TOP - 12) throw new Error('the blotter edge runs into the headline at ' + Math.round(Math.max(e, e2)));
+    document.body.dataset.blotEdge = Math.round(e) + ',' + Math.round(e2); }
+
+  /* ---- THE LIGHT: one low coral key, violet in every shadow ---- */
+  const AIM = [0.02, TOP, -0.16];
+  const spec = CH.rigSpec(W, 0.75, 4096);
+  spec.key = Object.assign({}, spec.key, { color: 0xffb489, i: 10, radius: 0.22 });
+  spec.fill = Object.assign({}, spec.fill || {}, { color: 0x7a4fd0, i: 0.5 });
+  spec.rim = Object.assign({}, spec.rim || {}, { color: 0xffb0d0, i: 0.0 });
+  spec.ambient = { color: 0x6a48c8, i: 0.12 };
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts(AIM, { distance: 5, shadowFar: 12, normalBias: 0.002 }), { light: KEY }));
+  CH.unacne(R, 0.0015);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.camera.near = 0.5; l.shadow.bias = -0.0002; l.shadow.camera.updateProjectionMatrix(); } });
+  if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = 0.3;
+  R.scene.traverse((l) => { if (l.isHemisphereLight && l.userData.txStudio) { l.intensity = 0.22; l.color.set(0x7a5ad8); } });
+
+  /* contact where the pen and the blotter meet the walnut; the leaves take only the key's own cast, never a blob */
+  TXT.contact(R, pen, { y: TOP + 0.0066, opacity: 0.3 });
+
+  /* every built thing casts and takes the key's shadow (the blotter's parts were added after its group went on stage) */
+  R.scene.traverse((m) => { if (m.isMesh && !m.userData.txStudio && !m.userData.ink) { m.receiveShadow = true; if (!m.material.transparent) m.castShadow = true; } });
+  /* every mesh in the signer's ink takes an unlit accent, so the lamp's glare never washes wet ink toward white (layout_check measures it) */
+  { const inkFlat = new THREE.MeshBasicMaterial({ color: 0x1eb6f0, toneMapped: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }); let n = 0; R.scene.traverse((m) => { if (m.isMesh && m.material === inkM) { m.material = inkFlat; n++; } }); document.body.dataset.inkMeshes = n; }
+  /* develop by hand, without the chassis's per-element corner seats: the footer and the type share one seat on the walnut */
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+  const cx = document.getElementById('art').getContext('2d'); cx.scale(2, 2); cx.drawImage(gl, 0, 0, CH.W, CH.H);
+  CH.seat(cx, { sel: '.hook, .dek, .src, .tx-site', a: 0.46, fade: 200 });
+  CH.seat(cx, { sel: '.kick', a: 0.4, fade: 90 });
+  CH.seat(cx, { sel: '.count', a: 0.4, fade: 90 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+{
+ "_note": "Every value is extracted from a claim quote by compute.py, or computed from them by a stated rule.",
+ "final_date": {
+  "value": "2026-12-04",
+  "from": [
+   "c3"
+  ],
+  "basis": "date of the Supreme Court's final approval order"
+ },
+ "effective_date": {
+  "value": "2027-01-01",
+  "from": [
+   "c4"
+  ],
+  "basis": "date the amended rules take effect"
+ },
+ "preliminary_date": {
+  "value": "2026-06-26",
+  "from": [
+   "c21"
+  ],
+  "basis": "date of the preliminary approval and call for comment"
+ },
+ "days_comment_to_final": {
+  "value": 161,
+  "from": [
+   "c21",
+   "c3"
+  ],
+  "basis": "calendar days from preliminary approval to final approval"
+ },
+ "days_final_to_effective": {
+  "value": 28,
+  "from": [
+   "c3",
+   "c4"
+  ],
+  "basis": "calendar days from final approval to the effective date"
+ },
+ "days_run_to_effective": {
+  "value": 23,
+  "from": [
+   "c4"
+  ],
+  "basis": "calendar days from this deck's date, December 9th, 2026, to the effective date"
+ },
+ "sanction_kinds_civil": {
+  "value": 6,
+  "from": [
+   "c12"
+  ],
+  "basis": "kinds of sanction the civil rule lists: reprimand; contempt; striking of the filing in whole or in part; dismissal of proceedings; costs; attorney\u2019s fees"
+ },
+ "sanction_kinds_appellate": {
+  "value": 7,
+  "from": [
+   "c12",
+   "c13"
+  ],
+  "basis": "the civil list plus prohibiting a substantially similar filing, which the appellate list adds (c13)"
+ },
+ "certified_civil": {
+  "value": 3,
+  "from": [
+   "c5"
+  ],
+  "basis": "things a signer represents are not fabricated in a trial court filing: legal citations; quotations; holdings"
+ },
+ "certified_appellate": {
+  "value": 4,
+  "from": [
+   "c7"
+  ],
+  "basis": "the same list in an appellate filing: legal citations; quotations; holdings; record citations"
+ },
+ "branches": {
+  "value": 2,
+  "from": [
+   "c5",
+   "c6"
+  ],
+  "basis": "the two ways to make the representation: verify it yourself (c5) or ensure another attorney did (c6)"
+ },
+ "signature_lines_supreme": {
+  "value": 9,
+  "from": [
+   "c26"
+  ],
+  "basis": "names under signature lines on the Supreme Court order"
+ },
+ "signature_lines_cca": {
+  "value": 9,
+  "from": [
+   "c27"
+  ],
+  "basis": "names under signature lines on the Court of Criminal Appeals order"
+ },
+ "signature_lines_total": {
+  "value": 18,
+  "from": [
+   "c26",
+   "c27"
+  ],
+  "basis": "both orders together"
+ },
+ "rules_amended": {
+  "value": 3,
+  "from": [
+   "c1"
+  ],
+  "basis": "rules the order amends: 13, 9, 52"
+ }
+}

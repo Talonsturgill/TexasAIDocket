@@ -1,0 +1,74 @@
+{
+ "lens": "reader",
+ "round": 2,
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.0,
+   "why": "Most frames made for their own sentence with different cameras. Slide 2's glass volume in oxblood reporters is the strongest single image, slide 3's relief and slide 5's 6 and 7 tab drawers read, slide 8's spans measure 5.75. Held down by slide 4's mannequin figures with the lamp shade across the pointing hand, slide 7's flat sheets with flags blurred, slide 1's sticker ticks and lower-half subject, slide 6 as a fourth paper and pen frame with type on a striated band."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 8.0,
+   "why": "The spine holds on all nine, cyan only the signer's ink, the story in order. Slide 9's golden pine sits slightly outside the violet run."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.5,
+   "why": "Every source primary, every numeral traces and was checked by hand. 'Six kinds of sanction' states a closed set where c12 says 'may include'. 'Every member' shortens 'each registered member'. No hard fail."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 8.0,
+   "why": "What, why, how to comply, sanctions, safeguards, date and countdown all land, and slide 9 reaches self-represented parties. The courts are first named in full on slide 7, and the action is implied."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "The cover earns a lawyer's swipe and slide 2 is the turn. Slide 3 slows, slide 5's dek is dense, slide 7 could move up and slide 8 repeats dates."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Clean and exact. Two lines narrate the artwork to the reader (slides 2 and 8). No regional texture."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "New subject against the last four decks. Slide 5's index-card drawers repeat the December 7th deck's motif."
+  }
+ ],
+ "weighted_score": 7.48,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Name the Supreme Court of Texas and its December 4th order on the cover and swap the art-narrating sentences on slides 2 and 8 for the State Bar email line.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 4,
+   "problem": "Mannequin-grade figures, and the left lamp shade cuts across the pointing hand.",
+   "fix": "Over-the-shoulder close cropped at the shoulders so only two pairs of hands show, the lamp out of the hand's line."
+  },
+  {
+   "slide": 7,
+   "problem": "Two flat order sheets, the dais and flags blurred, nothing says two high courts.",
+   "fix": "Lower the camera and pull focus so the flags and dais stand sharp, with visibly distinct seals or bindings."
+  },
+  {
+   "slide": 1,
+   "problem": "Sticker ticks, no contact shadow, subject in the lower half only.",
+   "fix": "Wet raised ink ticks, a contact shadow, and push the camera in so nib and signature fill 55 percent."
+  },
+  {
+   "slide": 6,
+   "problem": "A fourth paper, pen and cyan frame, type on a striated wood band.",
+   "fix": "Make the embossed order seal the subject in a raking macro with the response's cyan corner under it."
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "lens": "craft",
+ "round": 2,
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 6.8,
+   "why": "Every picture its own world, vivid. Slides 3 and 1 strong. Slide 2's clipped red bay, pink cylinder glass with slabs and type on a plum plate. Slide 8's lavender steel on blotchy felt, the notch a flake, the right half dead felt. Slide 7's stray purple slab at the left edge, maroon footer strip and copper button. Slide 4's kit figures and lamp through the hand. Slide 5's smeared pulls and hidden seventh guide. Slide 6's thin leaves. Slide 9's speckled header band."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.8,
+   "why": "The spine holds and the signer's ink motif runs 1, 3, 4, 6 and 9. Slide 2 is all red. The declared violet value cut at 9 became the warmest frame."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 8.5,
+   "why": "Every numeral recomputes, every slide carries its ids, slide 8's ratio logs 5.75 against 5.75, slide 2 labels its illustration. Slide 9's headline narrows c5 but does not mislead."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 8.0,
+   "why": "Body, decision, dates and who it binds are all named, and the stake is concrete. The next step is only implied."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "The cover earns the swipe, 2 pays at once, the close lands. Slide 4 repeats slide 1, and 7 and 8 are two procedural frames in a row."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.3,
+   "why": "Clean and on register, but close to the order's own language, and nothing beyond 'Texas' says a Texan wrote it."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 6.5,
+   "why": "Slide 5's card drawer repeats no. 97 and slide 8's steel rule repeats no. 98. The opening nib macro and the paper and ink code are fresh."
+  }
+ ],
+ "weighted_score": 7.54,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Rebuild frame 8 and frame 2 as finished material objects.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 8,
+   "problem": "Low-contrast lavender rule on blotchy felt, the notch an unreadable flake, the right half dead.",
+   "fix": "Opaque satin steel with bevel highlights, the December 4th and January 1st blocks large, a coral scribed notch."
+  },
+  {
+   "slide": 2,
+   "problem": "Clipped monochrome red, pink cylinder glass with slabs, type on a plum plate.",
+   "fix": "Clear IOR glass book on the reporter silhouette, delete the top slabs, rake a coral key, end on a walnut table edge."
+  },
+  {
+   "slide": 7,
+   "problem": "A stray purple slab at the left edge, a maroon strip behind the footer, a copper button, the second order hidden.",
+   "fix": "Delete the slab, carry the wood behind the footer, a brushed brass dome weight, pull back so both orders show."
+  },
+  {
+   "slide": 4,
+   "problem": "Kit figures with crude faces, the lamp shade through the hand, books under the site line.",
+   "fix": "Move the lamp clear of the figure, cloth on the suits, slide the books left."
+  },
+  {
+   "slide": 5,
+   "problem": "The seventh kraft guide can't be counted, smeared pulls.",
+   "fix": "Stand the kraft tab proud in its own column and model brass cup pulls."
+  }
+ ]
+}

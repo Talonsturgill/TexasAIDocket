@@ -33,6 +33,7 @@ export function install(K, THREE, TXT) {
    * curve, radii with the same parameter. UVs are in metres (around, along) so a cloth texture
    * keeps its scale. caps: 'dome' | 'flat' | null at each end. */
   let LOW = false;     // set while a low-detail (crowd) person is being built
+  let NEAR = false;    // set while a person asked for handDetail 'near' is being built (weekly pass 2026-12-09)
   function loft(ctrl, o) {
     o = o || {};
     const M = LOW ? Math.max(6, Math.round((o.seg || 16) * 0.5)) : o.seg || 16, n = o.n || 2, per = LOW ? Math.min(2, o.per || 5) : o.per || 5;
@@ -62,8 +63,9 @@ export function install(K, THREE, TXT) {
     const dome = (end) => {
       const base = end ? rings[rings.length - 1] : rings[0], sgn = end ? 1 : -1, extra = [];
       const L = Math.min(base.rx, base.ry, base.ryn) * (o.domeK || 0.9);
-      for (let k = 1; k <= 4; k++) {
-        const a = (k / 5) * Math.PI / 2, c = Math.cos(a);
+      const dn = o.domeN || 4;   // rings in a dome; a near hand asks for more, so a finger meeting it cuts a smooth line
+      for (let k = 1; k <= dn; k++) {
+        const a = (k / (dn + 1)) * Math.PI / 2, c = Math.cos(a);
         extra.push(Object.assign({}, base, { P: base.P.clone().addScaledVector(base.T, sgn * Math.sin(a) * L),
           rx: base.rx * c, ry: base.ry * c, ryn: base.ryn * c }));
       }
@@ -1125,11 +1127,24 @@ export function install(K, THREE, TXT) {
   function hand(k, s, mat, pose, nailM) {
     const g = new THREE.Group();
     const L = 0.1 * k, B = 0.084 * k, T = 0.03 * k;
-    const palm = loft([
+    /* NEAR (handDetail 'near', weekly pass 2026-12-09). No. 99 frame 9's slide critic, round 3: "Bridge the wrist into the
+     * sleeve", after the art director named a seam at the wrist and the hand was cropped out; frame 4's attorneys read as
+     * mannequins to all three judges in all three rounds. Two causes, both seen on a close proof of frame 9's own sitter
+     * (out/2026-12-09/tmp/kit-wrist). The forearm ends in a wrist section about 0.038 m thick (ARMS, ry 0.019 * k) and the
+     * palm began 0.026 m thick (T * 0.44 each side) in a FLAT cap, so a close camera saw a plate edge where hand met arm.
+     * And four separate low-poly knuckle spheres sat on the palm's end, which a close camera reads as beads. A near hand
+     * starts inside the forearm at the wrist's own thickness and rounds its root, carries the knuckle as a swelling of each
+     * finger's own root wholly inside the palm, and draws no bead. Opt in only: a person without it builds as before. */
+    const palm = loft(NEAR ? [
+      { p: [0, 0.03 * k, 0], rx: 0.0185 * k, ry: 0.026 * k },
+      { p: [0, 0.008 * k, 0], rx: T * 0.6, ry: B * 0.38 },
+      { p: [0, -0.03 * k, 0.002 * k], rx: T * 0.6, ry: B * 0.47 },
+      { p: [-s * 0.003 * k, -0.07 * k, 0], rx: T * 0.54, ry: B * 0.5 },
+      { p: [-s * 0.005 * k, -L + 0.006 * k, 0], rx: T * 0.44, ry: B * 0.48 }] : [
       { p: [0, 0.012 * k, 0], rx: T * 0.44, ry: B * 0.34 },
       { p: [0, -0.03 * k, 0.002 * k], rx: T * 0.6, ry: B * 0.47 },
       { p: [-s * 0.003 * k, -0.07 * k, 0], rx: T * 0.54, ry: B * 0.5 },
-      { p: [-s * 0.005 * k, -L + 0.006 * k, 0], rx: T * 0.44, ry: B * 0.48 }], { seg: LOW ? 10 : 18, per: 3, n: 2.4, ref: [1, 0, 0], capStart: 'flat', capEnd: 'dome', domeK: 0.5 });
+      { p: [-s * 0.005 * k, -L + 0.006 * k, 0], rx: T * 0.44, ry: B * 0.48 }], { seg: LOW ? 10 : NEAR ? 28 : 18, per: 3, n: 2.4, ref: [1, 0, 0], capStart: NEAR ? 'dome' : 'flat', capEnd: 'dome', domeK: NEAR ? 0.9 : 0.5, domeN: NEAR ? 12 : 4 });
     g.add(new THREE.Mesh(palm, mat));
     if (LOW) {      // a mitten: the fingers as one curled blade
       g.add(new THREE.Mesh(loft([{ p: [0, -L + 0.01 * k, 0], rx: T * 0.38, ry: B * 0.45 }, { p: [-s * 0.022 * k, -L - 0.055 * k, 0], rx: T * 0.3, ry: B * 0.4 }],
@@ -1154,9 +1169,13 @@ export function install(K, THREE, TXT) {
       // the fingers lean in toward the middle as they go, so neighbours touch rather than fan
       const zTip = z0 * 0.84 + (f === 0 ? -0.001 : f === 3 ? 0.002 : 0) * k;
       let px = -s * 0.005 * k, py = -L + kn[f] * k, a = 0.06, run = 0;
-      const ctrl = [{ p: [px, py + 0.012 * k, z0], rx: rad * 1.02, ry: rad * 0.9 }];
+      const ctrl = NEAR
+        // the root wholly inside the palm, so no flat patch breaks its back, then the knuckle as the finger's own swelling
+        // (this loft's rx runs across the hand and ry through it, toward the back and the palm)
+        ? [{ p: [px, py + 0.02 * k, z0], rx: rad * 0.95, ry: rad * 0.85 }, { p: [px, py + 0.002 * k, z0], rx: rad * 1.02, ry: rad * 0.98 }]
+        : [{ p: [px, py + 0.012 * k, z0], rx: rad * 1.02, ry: rad * 0.9 }];
       const put = (r) => { const t = run / len; ctrl.push({ p: [px, py, lerp(z0, zTip, t)], rx: rad * r, ry: rad * r * 0.88 }); };
-      put(1.05);                                                    // the knuckle
+      put(NEAR ? 1.08 : 1.05);                                      // the knuckle
       let tipDir = null;
       for (let j = 0; j < 3; j++) {
         a += c[j];
@@ -1166,7 +1185,7 @@ export function install(K, THREE, TXT) {
         step(half); put([0.95, 0.84, 0.66][j]);                     // the next joint swells; the last ring rounds the tip
         if (j === 2) tipDir = a;
       }
-      g.add(new THREE.Mesh(loft(ctrl, { seg: 9, per: 2, capStart: 'flat', capEnd: 'dome', domeK: 0.75, ref: [0, 0, 1] }), mat));
+      g.add(new THREE.Mesh(loft(ctrl, { seg: NEAR ? 16 : 9, per: NEAR ? 4 : 2, capStart: NEAR ? 'dome' : 'flat', capEnd: 'dome', domeK: 0.75, domeN: NEAR ? 8 : 4, ref: [0, 0, 1] }), mat));
       // the index tip, read off the finger's own last ring and its dome, so a press can be measured
       if (f === 0) { const e = ctrl[ctrl.length - 1], cap = e.rx * 0.75; g.userData.tip = V3(e.p[0] - s * Math.sin(tipDir) * cap, e.p[1] - Math.cos(tipDir) * cap, e.p[2]); }
       // the nail, on the back of the last bone
@@ -1178,7 +1197,8 @@ export function install(K, THREE, TXT) {
         nl.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, 1), d, up));
         nl.scale.set(rad * 0.62, len * 0.12, 0.0016 * k); g.add(nl);
       }
-      // the knuckle on the back of the hand
+      // the knuckle on the back of the hand (a near hand carries it in the finger's root above, never as a bead)
+      if (NEAR) continue;
       const kb = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 8), mat);
       // a hand laid flat stretches the skin over its knuckles, so they are low ridges, never the four beads the first
       // rest proof showed from above (weekly pass 2026-12-08); every other shape keeps its knuckle as it was
@@ -1447,11 +1467,11 @@ export function install(K, THREE, TXT) {
     size: [0.5, 1.75, 0.3],
     options: { seed: 1, role: 'resident', pose: 'stand', toward: 1, height: null, build: 'auto',
                hat: 'auto', hatColor: null, shade: false, vest: 'auto', skin: null, shirt: null, trousers: null, detail: 'full',
-               headPitch: null, hands: null, handShape: null },
-    note: 'Articulated adult 1.60 to 1.90 m by seed, slim to heavy. role resident|worker|official; pose stand|walk|point|hands_on_hips|look_up|read|sit_read|sit_drive|kneel (kneel puts one knee on the ground, the leg on the `toward` side forward with its foot flat, the trunk leaning in and the forearms reaching forward and down to a casualty or the ground, the hips at about 0.5 m; read leans over a desk on +z, head down, forearms forward; sit_read folds the legs so the hips sit at seat height); toward -1|1 for point; hat auto|none|cap|cowboy|hard, hatColor a colour for it; shade true raises a hand to shade the eyes in look_up (never by default); build auto|male|female. sit_drive sits upright at the wheel with the head level, eyes on the road, and both hands closed on the rim at ten and two of a nominal wheel ahead of the chest. headPitch, any pose: the pitch of the head from LEVEL in radians, positive looks down, whatever the torso does (0 is a level gaze; sit_read bakes about 0.52 down). hands, any pose: [left, right] grip points in the frame of the person (left is +x), each [x, y, z] or null; a hand closes on that point by two bone reach, and a point out of reach is reached toward. handShape, with hands: [left, right], each grip (default, the hand closes on the point) or press (the hand opens to a pointing hand, palm down, and the index fingertip lands on the point; attach.hands[i] then carries press true, tip, the measured fingertip, and short, metres from tip to point; or rest (the hand opens and lies palm down along the heading from the shoulder, its palm centre on the point and its lowest skin settled onto the height of the point, for hands resting on a lectern edge, a desk or a rail; attach.hands[i] then carries rest true, palm, the measured palm centre, short, and settle, metres the hand moved to meet the surface after the reach)). With sit_drive or hands the origin is kept (feet on y 0, hips on z 0, the midline on x 0) and userData.attach publishes hip, seat (the measured underside of the trousers below the hips, where a cushion meets them), eye and hands (each grip, the point reached, and short, metres it fell short). semi_cab_interior publishes attach.rim, its own ten and two, so a driver takes hands: A.rim.map((p) => [p[0] - x, p[1] - y, p[2] - z]) for a person at x, y, z. The seeded skin palette is held to measured human skin; skin as a colour overrides it. Shirt and trousers are single distance-field garments with folds; hair has volume by style.',
+               headPitch: null, hands: null, handShape: null, handDetail: null },
+    note: 'Articulated adult 1.60 to 1.90 m by seed, slim to heavy. role resident|worker|official; pose stand|walk|point|hands_on_hips|look_up|read|sit_read|sit_drive|kneel (kneel puts one knee on the ground, the leg on the `toward` side forward with its foot flat, the trunk leaning in and the forearms reaching forward and down to a casualty or the ground, the hips at about 0.5 m; read leans over a desk on +z, head down, forearms forward; sit_read folds the legs so the hips sit at seat height); toward -1|1 for point; hat auto|none|cap|cowboy|hard, hatColor a colour for it; shade true raises a hand to shade the eyes in look_up (never by default); build auto|male|female. sit_drive sits upright at the wheel with the head level, eyes on the road, and both hands closed on the rim at ten and two of a nominal wheel ahead of the chest. headPitch, any pose: the pitch of the head from LEVEL in radians, positive looks down, whatever the torso does (0 is a level gaze; sit_read bakes about 0.52 down). hands, any pose: [left, right] grip points in the frame of the person (left is +x), each [x, y, z] or null; a hand closes on that point by two bone reach, and a point out of reach is reached toward. handShape, with hands: [left, right], each grip (default, the hand closes on the point) or press (the hand opens to a pointing hand, palm down, and the index fingertip lands on the point; attach.hands[i] then carries press true, tip, the measured fingertip, and short, metres from tip to point; or rest (the hand opens and lies palm down along the heading from the shoulder, its palm centre on the point and its lowest skin settled onto the height of the point, for hands resting on a lectern edge, a desk or a rail; attach.hands[i] then carries rest true, palm, the measured palm centre, short, and settle, metres the hand moved to meet the surface after the reach)). With sit_drive or hands the origin is kept (feet on y 0, hips on z 0, the midline on x 0) and userData.attach publishes hip, seat (the measured underside of the trousers below the hips, where a cushion meets them), eye and hands (each grip, the point reached, and short, metres it fell short). semi_cab_interior publishes attach.rim, its own ten and two, so a driver takes hands: A.rim.map((p) => [p[0] - x, p[1] - y, p[2] - z]) for a person at x, y, z. handDetail \'near\', any pose: for a camera within about a metre of a hand, the palm starts inside the forearm at the wrist\'s own thickness and rounds its root (no plate edge at the wrist), and the knuckles are swellings of the finger roots inside the palm, never beads; off by default, so a person without it builds exactly as before. The seeded skin palette is held to measured human skin; skin as a colour overrides it. Shirt and trousers are single distance-field garments with folds; hair has volume by style.',
     make(o, r) {
-      LOW = o.detail === 'low';
-      try { return makePerson(o, r); } finally { LOW = false; }
+      LOW = o.detail === 'low'; NEAR = !LOW && o.handDetail === 'near';
+      try { return makePerson(o, r); } finally { LOW = false; NEAR = false; }
     },
   });
   function makePerson(o, r) {

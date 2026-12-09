@@ -61,6 +61,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-04 · Checked and unchanged. Still open, with no dated movement. One published account of the decision is closed to rereading, so what it reported stands on its earlier reading.
 - 2026-12-07 · The city's own legislative record for the moratorium item did not answer, so whether the council has scheduled the permanent rules it asked for is unconfirmed.
 - 2026-12-08 · Laredo's legislative record still refused this reader, so whether the council has set a date for the permanent data center rules remains unconfirmed.
+- 2026-12-09 · Laredo's legislative record still refused this reader, so whether the council has set a date for the permanent data center rules remains unconfirmed.
 
 ## Evidence
 

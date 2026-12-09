@@ -43,6 +43,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-07 · Battalion Oil's stake in Collide and its Ward County commitment go unconfirmed for another day. The release's host still turns away every reader.
 - 2026-11-08 · Battalion Oil's stake in Collide and its Ward County commitment go unconfirmed again while the release's host turns every reader away.
 - 2026-11-14 · Battalion Oil's stake in Collide and its Ward County commitment stay unconfirmed while the release's host keeps refusing every reader.
+- 2026-12-09 · The company's release did not answer this reader, so its Ward County commitment stands on its earlier reading.
 
 ## Evidence
 

@@ -46,6 +46,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-07 · Leander's end to plate reader funding holds on the earlier reading. The city's notice turns away every reader.
 - 2026-11-08 · Leander's end to plate reader payments holds on the earlier reading. The city's notice still turns every reader away.
 - 2026-11-14 · Leander's end to plate reader payments stays on the earlier reading. The city's notice still turns every reader away.
+- 2026-12-09 · Leander's news page refused this reader, so the end of its plate reader payments stands on its earlier reading.
 
 ## Evidence
 

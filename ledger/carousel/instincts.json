@@ -242,7 +242,8 @@
         "2026-12-02",
         "2026-12-03",
         "2026-12-04",
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-09"
       ],
       "contradicted": []
     },
@@ -462,7 +463,8 @@
         "2026-09-29",
         "2026-10-02",
         "2026-10-22",
-        "2026-11-07"
+        "2026-11-07",
+        "2026-12-09"
       ],
       "contradicted": []
     },
@@ -2134,6 +2136,14 @@
       "learned": "2026-12-08",
       "instinct": "Run shipped_check against the out directory before the first panel round, because CI blocks on what a bespoke run's local gates only report.",
       "evidence": "No. 98 passed every 12b gate and three panel rounds, then shipped_check found three hard value cuts, stale FIG lines and a list figure frame 9 could not price, and frames 6 and 8 changed after their scores.",
+      "confirmed": [],
+      "contradicted": []
+    },
+    {
+      "id": "measure-a-drawn-ratio-on-the-screen",
+      "learned": "2026-12-09",
+      "instinct": "A ratio a frame draws is proven on the screen the reader sees, not in the world the code built. Assert the projected spans against the figure, or use a camera that keeps one scale.",
+      "evidence": "no. 99 frame 8: the world space check passed at 5.75 while a perspective camera drew 161 to 28 at about 2 to 1, and the art director failed the encoding twice before an orthographic camera with a screen assertion shipped",
       "confirmed": [],
       "contradicted": []
     }

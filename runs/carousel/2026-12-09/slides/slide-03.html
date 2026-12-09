@@ -1,0 +1,238 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-09, frame 3 of 9, THREE BECOMES FOUR (c5 c6 c7). LOOK V2 watch. A TXBENCH material relief in plan under the
+     chassis key: two cream filing leaves lie side by side on a violet felt blotter, each a top sheet over two under sheets.
+     On each the verification block is a run of raised letterpress lines in warm plum graphite, one wet cyan tick beside each:
+     FIG.certified_civil on the trial leaf at left, FIG.certified_appellate on the appellate leaf at right, where the added
+     line is set on a pasted rider slip and stands proud, throwing the longest shadow. A cyan signature sits on each leaf's
+     signature rule. Cyan is only the signer's ink. Body copy is greeked rows, nothing legible, no seal, no numeral. Every count
+     is read from window.FIG and counted back from the drawn buffer. The type sits low on the quiet felt below the leaves. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+  .lab.plain.leaf { font-size:24px; line-height:1.1; padding:8px 18px 9px; border-radius:22px; background:rgba(26,20,66,0.86); box-shadow:0 6px 16px rgba(26,20,66,0.35); letter-spacing:0.08em; text-transform:uppercase; }
+</style>
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:940px; width:936px; text-align:left">An appellate filing adds record citations to the list</h1>
+<p class="dek" id="dek" data-follow="20" style="left:74px; width:930px; font-size:25px; line-height:1.38; text-align:left">In a civil trial court the verification covers legal citations, quotations and holdings. An appellate filing adds record citations.</p>
+<div class="lab plain leaf" id="labT">Trial court</div>
+<div class="lab plain leaf" id="labA">Appellate</div>
+<script>window.FIG = {"certified_civil": 3, "certified_appellate": 4};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txbench.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-09-signatureline-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script>
+window.renderReady = (async () => {
+  const FIG = window.FIG;
+  /* HONEST. The number of raised verification lines on each leaf, and the number of cyan ticks beside them, is read from FIG.
+   * After the height buffer is built, the distinct lines and ticks that actually show on each leaf are counted back and
+   * checked against FIG. The appellate leaf must carry exactly one more than the trial leaf, and that one is on the rider. */
+  if (Object.keys(FIG).length !== 2 || !Number.isInteger(FIG.certified_civil) || !Number.isInteger(FIG.certified_appellate)) throw new Error("frame 3 FIG must carry exactly the two counts");
+  if (FIG.certified_civil < 1 || FIG.certified_appellate > 8) throw new Error("count out of range");
+  if (FIG.certified_appellate !== FIG.certified_civil + 1) throw new Error("the headline says the appellate list adds one item");
+
+  const cx = await CH.bootFlat({ kicker: "Three becomes four", counter: "03 / 09", src: "c5 c6 c7", fit: { min: 58, max: 74, maxLines: 2 } });
+  cx.scale(2, 2);
+
+  /* ---- the type: low on the felt, its block ending above the footer band ---- */
+  const hook = document.getElementById("hook"), dek = document.getElementById("dek");
+  { const h0 = hook.getBoundingClientRect(), d0 = dek.getBoundingClientRect(); const blockH = d0.bottom - h0.top;
+    hook.style.top = Math.round(1196 - blockH) + "px"; CH.follow(); }
+  const hookR = hook.getBoundingClientRect(), dekR = dek.getBoundingClientRect();
+  if (dekR.bottom > 1205) throw new Error("the dek runs into the footer band: " + dekR.bottom);
+
+  /* ---- noise ---- */
+  const hash = (i, j) => { let h = Math.imul(i, 374761393) + Math.imul(j, 668265263) + CH.SEED * 7; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const vn = (x, y) => { const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+    const a = hash(i, j), b = hash(i + 1, j), c = hash(i, j + 1), d = hash(i + 1, j + 1); return (a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v) * 2 - 1; };
+  const F = (x, y, n) => { let s = 0, a = 1, t = 0; for (let k = 0; k < (n || 2); k++) { s += a * vn(x * (1 << k) + 17 * k, y * (1 << k) - 9 * k); t += a; a *= 0.5; } return s / t; };
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const smooth = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+  const sdBox = (u, v, hw, hh, r) => { const qx = Math.abs(u) - (hw - r), qy = Math.abs(v) - (hh - r); return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r; };
+  const sdRect = (u, v, u0, u1, v0, v1, r) => sdBox(u - (u0 + u1) / 2, v - (v0 + v1) / 2, (u1 - u0) / 2, (v1 - v0) / 2, r);
+  const sdSeg = (px, py, ax, ay, bx, by) => { const dx = bx - ax, dy = by - ay, t = clamp(((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy), 0, 1); return Math.hypot(px - ax - t * dx, py - ay - t * dy); };
+  const shoulder = (di, lo, h, r) => di >= r ? h : di <= 0 ? lo : lo + (h - lo) * Math.sqrt(Math.max(0, 1 - ((r - di) / r) ** 2));
+
+  /* ---- materials ---- */
+  const FELT = 1, UNDER = 2, PAPER = 3, PRINT = 4, LINE = 5, TICK = 7, SLIP = 8, SIG = 9, RULE = 10, RESIN = 12, BRASS = 13, NIB = 14, GRIP = 15, SLIT = 16;
+  /* THE SIGNER'S PEN, just lifted from the appellate signature: an uncapped fountain pen, nib at the signature, barrel lying
+   * back across the gutter onto the felt. Plum resin, a brass ring, a graphite section, a steel nib with a slit. */
+  let PEN0 = null; const PD = (() => { const l = Math.hypot(-1, 0.42); return [-1 / l, 0.42 / l]; })(), PEN_LEN = 360;
+  const penR = (t) => t < 46 ? 1.5 + 8 * (t / 46) : t < 84 ? 9.5 - 1.2 * Math.sin((t - 46) / 38 * Math.PI) : t < 92 ? 11.2 : t < PEN_LEN ? 11.6 - 1.4 * smooth(PEN_LEN - 70, PEN_LEN, t) : -1;
+
+  /* ---- THE LEAVES: letter proportion, the whole of both sheets on the felt with margin. Page local units are 580 x 750,
+   * drawn at S css px per unit ---- */
+  const PW = 580, PH = 750, HW = PW / 2, HH = PH / 2, S = 0.84;
+  const LEAVES = [
+    { cx: 283, cy: 484, th: -1.0, n: FIG.certified_civil, seed: 3 },
+    { cx: 797, cy: 488, th: 0.9, n: FIG.certified_appellate, seed: 9 }
+  ].map((L) => Object.assign(L, { co: Math.cos(L.th * Math.PI / 180), si: Math.sin(L.th * Math.PI / 180) }));
+  const toL = (L, X, Y) => { const dx = X - L.cx, dy = Y - L.cy; return [(L.co * dx + L.si * dy) / S, (-L.si * dx + L.co * dy) / S]; };
+  const toS = (L, u, v) => [L.cx + (u * L.co - v * L.si) * S, L.cy + (u * L.si + v * L.co) * S];
+  LEAVES.forEach((L) => { [[-HW, -HH], [HW, -HH], [-HW, HH], [HW, HH]].forEach(([u, v]) => { const [x, y] = toS(L, u, v);
+    if (x < 30 || x > 1050 || y < 135 || y > 830) throw new Error("a leaf corner leaves the felt: " + x + "," + y); }); });
+
+  /* the verification block, the same rows on both leaves so the eye compares like with like */
+  const V0 = -64, VSTEP = 64, LH = 16, U_TICK = -206, U_L0 = -168;
+  const lineLen = (k) => [356, 322, 344, 338, 330, 350, 326, 340][k];
+  const lineV = (k) => V0 + k * VSTEP;
+  const SLIP_A = -3.6 * Math.PI / 180, SLIPV = [lineV(FIG.certified_civil) - 28, lineV(FIG.certified_civil) + 30], SLIPU = [-238, 236];
+  const H_UNDER = [2.2, 4.4], H_PAPER = 6.6, H_LINE = 4.6, H_PROUD = 18, H_SLIP = 7.5, H_TICK = 2.0;
+  /* a line is set as greeked word slugs, never letters */
+  const words = (k, seed) => { const r = CH.rng(seed * 100 + k), out = []; let u = U_L0; const end = U_L0 + lineLen(k);
+    while (u < end - 10) { const w = 26 + r() * 64; out.push([u, Math.min(u + w, end)]); u += w + 11; } return out; };
+  LEAVES.forEach((L) => { L.words = []; for (let k = 0; k < L.n; k++) L.words.push(words(k, L.seed)); });
+  /* the signer's signature, a cyan scrawl on the signature rule */
+  const SIGV = 286;
+  const sigPts = (seed) => { const r = CH.rng(seed), pts = []; for (let q = 0; q <= 420; q++) { const t = q / 420;
+    const lp = (1 - 0.45 * t) * (0.75 + 0.25 * Math.sin(t * 9 + seed)); pts.push([34 + t * 186 + 13 * lp * Math.cos(t * 38 + seed), SIGV - 15 - 14 * lp * Math.sin(t * 38 + seed) - 6 * Math.sin(t * 4.1 + seed) - 6 * Math.exp(-(((t - 0.08) * 9) ** 2))]); } return pts; };
+  LEAVES.forEach((L) => { L.sig = sigPts(L.seed); });
+
+  PEN0 = toS(LEAVES[1], 18, SIGV - 24);
+  const GW = 2160, GH = 2700, HB = new Float32Array(GW * GH), MT = new Uint8Array(GW * GH), CT = new Float32Array(GW * GH);
+  const seenLine = [new Set(), new Set()], seenTick = [new Set(), new Set()];
+  /* greeked body rows: printed, no relief, nothing legible */
+  const greek = (L, u, v) => {
+    const inBody = (v > -330 && v < -110) || (v > 168 && v < 232) || (L.n === FIG.certified_civil && v > SLIPV[0] + 6 && v < SLIPV[1] - 6);
+    if (!inBody || u < -230 || u > 232) return false;
+    const row = Math.floor((v + 330) / 21), dv = (v + 330) - row * 21; if (dv < 8 || dv > 13) return false;
+    const end = 232 - (row % 6 === 5 ? 150 * hash(row, L.seed) : 22 * hash(row, L.seed + 1)); if (u > end) return false;
+    const start = -230 + (row % 8 === 0 ? 34 : 0); if (u < start) return false;
+    const cell = Math.floor((u + 230) / 9); return hash(cell + row * 7, L.seed * 13) > 0.13 || hash(Math.floor((u + 230) / 47), row + L.seed) > 0.8;
+  };
+
+  for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+    const q = j * GW + i, X = (i + 0.5) / 2, Y = (j + 0.5) / 2;
+    /* THE FELT: a dense violet wool blotter, fibre ridges in two directions and a few lint knots */
+    let h = 0.35 * F(X / 2.2, Y / 9, 2) + 0.25 * F(X / 7, Y / 1.8, 2) + 0.4 * F(X / 80, Y / 80, 2), m = FELT;
+    let hl = -1, ht = -1, leafIx = -1;
+    for (let li = 0; li < 2; li++) {
+      const L = LEAVES[li];
+      /* the two under sheets, each nudged and turned a hair, their edges showing */
+      for (let s = 0; s < 2; s++) {
+        const ox = (s ? 6 : 3) * (li ? 1 : -1), oy = s ? 8 : 4, rot = (s ? 0.7 : -0.4) * (li ? 1 : -1) * Math.PI / 180;
+        const [u0, v0] = toL(L, X - ox, Y - oy), u = u0 * Math.cos(rot) + v0 * Math.sin(rot), v = -u0 * Math.sin(rot) + v0 * Math.cos(rot);
+        const sd = sdBox(u, v, HW, HH, 2) * S;
+        if (sd < 0) { const hh = shoulder(-sd, H_UNDER[s] - 1.4, H_UNDER[s], 1.0); if (hh > h) { h = hh; m = UNDER; leafIx = li; } }
+      }
+      const [u, v] = toL(L, X, Y);
+      const sd = sdBox(u, v, HW, HH, 2) * S;
+      if (sd >= 0) continue;
+      /* the top sheet: a soft curl lifting the outer bottom corner, a faint cockle */
+      const outer = li ? (u / HW) : (-u / HW), cornerLift = 15 * Math.pow(smooth(0.45, 1, outer) * smooth(0.5, 1, v / HH), 1.8) + 5 * Math.pow(smooth(0.6, 1, outer) * smooth(0.7, 1, -v / HH), 1.6);
+      let ph = shoulder(-sd, H_PAPER - 1.6, H_PAPER, 1.0) + cornerLift + 0.45 * F(u / 60 + li * 9, v / 70, 2);
+      h = ph; m = PAPER; leafIx = li;
+      if (greek(L, u, v)) { m = PRINT; h -= 0.12; }
+      /* the signature rule and the signer's cyan signature */
+      if (v > SIGV - 1 && v < SIGV + 1.6 && u > 20 && u < 236) { m = RULE; h -= 0.1; }
+      if (u > 14 && u < 240 && v > SIGV - 44 && v < SIGV + 8) {
+        let dmin = 9; const P = L.sig; for (let k = 0; k < P.length - 1; k++) { const dd = sdSeg(u, v, P[k][0], P[k][1], P[k + 1][0], P[k + 1][1]); if (dd < dmin) dmin = dd; }
+        if (dmin < 2.7) { h = ph + 0.6 * Math.sqrt(1 - (dmin / 2.7) ** 2); m = SIG; }
+      }
+      /* the rider: a pasted slip carrying the added line, only where the list is longer than the trial list */
+      const hasSlip = L.n > FIG.certified_civil;
+      let base = ph, us = u, vs = v;
+      if (hasSlip) {
+        /* pasted by hand, a degree and a half off square */
+        const cU = (SLIPU[0] + SLIPU[1]) / 2, cV = (SLIPV[0] + SLIPV[1]) / 2, ca = Math.cos(SLIP_A), sa = Math.sin(SLIP_A);
+        us = cU + ca * (u - cU) + sa * (v - cV); vs = cV - sa * (u - cU) + ca * (v - cV);
+        const ss = sdRect(us, vs, SLIPU[0], SLIPU[1], SLIPV[0], SLIPV[1], 3);
+        if (ss < 0) { base = ph + shoulder(-ss, H_SLIP - 1.2, H_SLIP, 0.7) + 0.25 * F(u / 30, v / 20, 2); h = base; m = SLIP; }
+      }
+      /* the verification lines and their ticks */
+      const u0k = u, v0k = v;
+      for (let k = 0; k < L.n; k++) {
+        const proud = k >= FIG.certified_civil, top = proud ? H_PROUD : H_LINE;
+        const u = proud ? us : u0k, v = proud ? vs : v0k;
+        const vc = lineV(k); if (Math.abs(v - vc) > 26) continue;
+        for (const [a, b] of L.words[k]) {
+          const dw = sdRect(u, v, a, b, vc - LH / 2, vc + LH / 2, 2.5);
+          if (dw < 0) { const lh = base + shoulder(-dw, 0.3, top, 1.6) - 0.25 * (Math.abs(vc - v) < 1.2 ? 1 : 0); if (lh > h) { h = lh; m = LINE; hl = k; ht = li; } }
+        }
+        /* the tick: a short stroke and a long stroke, a wet bead of the signer's ink */
+        const tu = u - U_TICK, tv = v - vc;
+        const dt = Math.min(sdSeg(tu, tv, -16, -1, -4, 14), sdSeg(tu, tv, -4, 14, 21, -20)) - 5.4;
+        if (dt < 0) { const th = base + shoulder(-dt, 0.2, H_TICK, 2.6); if (th > h) { h = th; m = TICK; seenTick[li].add(k); } }
+      }
+    }
+    /* the pen, over everything it lies on */
+    { const dx = X - PEN0[0], dy = Y - PEN0[1], t = dx * PD[0] + dy * PD[1], w = Math.abs(-dx * PD[1] + dy * PD[0]);
+      if (t > -5 && t < PEN_LEN) { const r = penR(Math.max(t, 0));
+        const pb = H_PAPER - 5.5 * smooth(220, PEN_LEN, t);
+        if (t < 0) { const dd = Math.hypot(t, w); if (dd < 4.2) { const bh = H_PAPER + 1.6 * Math.sqrt(1 - (dd / 4.2) ** 2); if (bh > h) { h = bh; m = SIG; } } }
+        else if (w < r) { const nib = t < 46, prof = Math.sqrt(1 - (w / r) ** 2);
+          const ph2 = nib ? pb + 1.2 + 3.2 * prof + 0.12 * t : pb + r + r * prof;
+          if (ph2 > h) { h = ph2; m = nib ? ((w < 0.9 && t > 3 && t < 30) || Math.hypot(t - 30, w) < 2 ? SLIT : NIB) : t < 84 ? GRIP : t < 92 ? BRASS : RESIN; } } } }
+    /* the felt's contact shade under the stacks, falling away from the key */
+    if (m === FELT) { let c = 0; for (const L of LEAVES) { const [u1, v1] = toL(L, X, Y), [u2, v2] = toL(L, X - 9, Y - 11);
+        const d1 = Math.max(0, sdBox(u1, v1, HW, HH, 4) * S - 6), d2 = Math.max(0, sdBox(u2, v2, HW, HH, 4) * S - 6);
+        c = Math.max(c, Math.exp(-d1 / 7), 0.8 * Math.exp(-d2 / 22)); } CT[q] = c; }
+    HB[q] = h; MT[q] = m;
+    if (m === LINE && hl >= 0) seenLine[ht].add(hl);
+  }
+
+  /* COUNTED BACK: the distinct raised lines and cyan ticks that actually show on each leaf */
+  [FIG.certified_civil, FIG.certified_appellate].forEach((want, li) => {
+    if (seenLine[li].size !== want || Math.max(...seenLine[li]) !== want - 1) throw new Error("leaf " + li + " shows " + seenLine[li].size + " lines, not " + want);
+    if (seenTick[li].size !== want) throw new Error("leaf " + li + " shows " + seenTick[li].size + " ticks, not " + want);
+  });
+  console.log("FRAME03 trial leaf " + seenLine[0].size + " lines, appellate leaf " + seenLine[1].size + " lines");
+
+  /* the pills sit in each leaf's top margin, over the text column */
+  const pill = (el, L) => { const r = el.getBoundingClientRect(), [x, y] = toS(L, L === LEAVES[0] ? 24 : -24, -HH + 52);
+    el.style.left = Math.round(clamp(x - r.width / 2, 70, 1010 - r.width)) + "px"; el.style.top = Math.round(y - r.height / 2) + "px"; el.style.transform = "rotate(" + L.th + "deg)"; };
+  pill(document.getElementById("labT"), LEAVES[0]); pill(document.getElementById("labA"), LEAVES[1]);
+
+  const idx = (X, Y) => clamp(Math.floor(Y * 2), 0, GH - 1) * GW + clamp(Math.floor(X * 2), 0, GW - 1);
+  const Lc = TXLOOK.lin;
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const sc = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+  const FE1 = Lc('#5a3ec4'), FE2 = Lc('#4732a8'), FE3 = Lc('#7a56d6');
+  const PA1 = Lc('#fbf8d2'), PA2 = Lc('#f6f0c0'), UN1 = Lc('#e8dca8'), SL1 = Lc('#fdfdf0'), SL2 = Lc('#f8f8e0'), CTC = Lc('#2a1868');
+  const PR = Lc('#c79a9c'), LI1 = Lc('#4a2050'), LI2 = Lc('#5c2a5e'), TK = Lc('#1EB6F0'), RU = Lc('#6a4a66');
+  const albedo = (X, Y, m) => {
+    if (m === FELT) return mix(sc(mix(mix(FE1, FE2, 0.5 + 0.5 * F(X / 90, Y / 110, 3)), FE3, 0.25 * smooth(0.4, 1, F(X / 3, Y / 11, 2))), 0.9 + 0.1 * vn(X / 1.2, Y / 1.2)), CTC, 0.55 * CT[idx(X, Y)]);
+    if (m === UNDER) return sc(UN1, 0.95 + 0.05 * vn(X * 1.5, Y * 1.5));
+    if (m === PAPER) return sc(mix(PA1, PA2, 0.5 + 0.5 * F(X / 120, Y / 140, 2)), 0.97 + 0.03 * vn(X * 1.7, Y * 1.7));
+    if (m === SLIP) return sc(mix(SL1, SL2, 0.5 + 0.5 * F(X / 60, Y / 40, 2)), 0.98 + 0.02 * vn(X * 2, Y * 2));
+    if (m === PRINT) return sc(PR, 0.92 + 0.08 * vn(X * 0.8, Y * 0.8));
+    if (m === LINE) return sc(mix(LI1, LI2, 0.5 + 0.5 * vn(X / 7, Y / 7)), 0.95 + 0.05 * vn(X * 2.5, Y * 2.5));
+    if (m === TICK || m === SIG) return sc(TK, 1.35);   /* the signer's ink lit to read at the deck's declared accent (layout_check measures it) */
+    if (m === RULE) return RU;
+    if (m === RESIN) return sc(mix(Lc('#6c1d4e'), Lc('#8a2a5e'), 0.5 + 0.5 * F(X / 18, Y / 6, 2)), 1);
+    if (m === BRASS) return Lc('#e0ae5c');
+    if (m === NIB) return Lc('#e8e4ee');
+    if (m === GRIP) return Lc('#2e2546');
+    if (m === SLIT) return Lc('#1e1838');
+    return FE1;
+  };
+  const TCX = (hookR.left + hookR.right) / 2, TCY = (hookR.top + dekR.bottom) / 2;
+
+  TXLOOK.sky2d(cx, { tone: CH.TONE });
+  const RL = TXLOOK.reliefLight();
+  const cut = TXBENCH.relief(cx, { ...RL, ambColor: Lc('#d6cdf0'), x: 0, y: 0, w: 1080, h: 1350, scale: 2,
+    height: (X, Y) => HB[idx(X, Y)], material: (X, Y) => MT[idx(X, Y)], albedo,
+    spec: { [FELT]: [0.03, 4], [UNDER]: [0.12, 10], [PAPER]: [0.15, 12], [SLIP]: [0.2, 14], [PRINT]: [0.1, 12], [LINE]: [1.1, 34], [TICK]: [2.4, 70], [SIG]: [2.0, 60], [RULE]: [0.4, 20], [RESIN]: [1.8, 60], [BRASS]: [2.2, 40], [NIB]: [2.6, 70], [GRIP]: [0.8, 30], [SLIT]: [0.2, 10] },
+    /* the key pools over the two leaves; the felt under the type lies a step lower */
+    keyMask: (X, Y) => 0.6 + 0.4 * smooth(1.25, 0.45, Math.hypot((X - 560) / 760, (Y - 470) / 560)) - 0.18 * smooth(1.0, 0.2, Math.hypot((X - TCX) / 620, (Y - TCY) / 220)),
+    ambient: 0.44, diffuse: 1.2, ao: 0.85, aoRadius: 7, shadow: 0.9, softness: 3, castLength: 150, dither: true, visBlur: 1, visSharp: [LINE, TICK, SIG, NIB] });
+  if (!cut || cut.w !== 2160) throw new Error("the relief did not cover the frame");
+
+  CH.seat(cx, { a: 0.5, fade: 150 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.4, height: 170 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

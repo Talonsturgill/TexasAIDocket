@@ -1,0 +1,244 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-09, frame 5 of 9, WHAT A COURT MAY DO. A plum enamel card cabinet, two drawers wide and two high, stands on
+     the watch sweep with two steel index card drawers pulled toward the lens on a diagonal. The front drawer, low on the left, holds
+     FIG.sanction_kinds_civil manila guide cards whose tabs step left to right in the rule's printed order. The rear drawer, a row up on the right
+     and pulled out further, holds FIG.sanction_kinds_appellate guide cards of the same size, the last of them in kraft, the one the
+     appellate list adds. Every guide is built in a loop over the figure and counted back from the scene. A coral key low from the
+     left rakes the tab edges. No legible text, no seal, no gavel, nobody sanctioned. The accent (the signer's ink) is not drawn. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:150px; width:880px; text-align:left">Six sanctions named, and the appellate list adds a seventh</h1>
+<p class="dek" style="left:82px; top:316px; width:820px; font-size:27px; line-height:1.38; text-align:left">Reprimand, contempt, striking the filing, dismissal, costs or attorney's fees. An appellate court may also bar a filing substantially similar to one already found to break the rule. Lesser sanctions come before contempt, striking without leave to refile or dismissal, unless the order explains why they are not enough.</p>
+<script>window.FIG = {"sanction_kinds_civil": 6, "sanction_kinds_appellate": 7};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-09-signatureline-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 29;                         /* a 70 mm lens on the long side of a portrait frame */
+const KEY = { az: -72, el: 26 };        /* coral, low from the left, raking the tab edges */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "What a court may do", counter: "05 / 09", src: "c12 c13 c14 c15", fit: { min: 58, max: 72, maxLines: 3 } });
+  const FIG = window.FIG, NC = FIG.sanction_kinds_civil, NA = FIG.sanction_kinds_appellate;
+  if (!(Number.isInteger(NC) && NC > 0 && Number.isInteger(NA) && NA > 0)) throw new Error('FIG counts must be positive integers');
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.02, far: 40, fog: 0 });
+  const sweep = TXT.studio(R, CH.studioOpts({ w: 3.0, d: 1.2 }));
+  sweep.position.z = 0.0;
+  const M = (k, p) => K.mat(k, p, true);
+  const flat = (m) => { m.userData.txSurface = false; return m; };
+  const rng = CH.rng(5205);
+
+  /* ---- materials: plum baked enamel, a lighter rose enamel inside the drawers, brass, manila, kraft, cream card ---- */
+  const plum = M('baked-enamel-steel-plum', { color: 0x6a2a62, metalness: 0.25, roughness: 0.34, clearcoat: 0.8, clearcoatRoughness: 0.22 });
+  const plumDeep = M('baked-enamel-steel-plum-deep', { color: 0x4e1d4c, metalness: 0.2, roughness: 0.42, clearcoat: 0.5 });
+  /* the drawer sides and rolled lips: rose enamel scuffed along the run where hands and the cabinet rails rub, chipped to steel */
+  const scuffTex = CH.canvasTex(THREE, 512, 256, (g, w, h) => { const r = CH.rng(311); g.fillStyle = '#9a4f8a'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 1400; k++) { g.fillStyle = r() < 0.5 ? 'rgba(60,16,60,0.07)' : 'rgba(255,200,236,0.06)'; g.fillRect(r() * w, r() * h, 2 + r() * 4, 1 + r() * 2); }
+    for (let k = 0; k < 90; k++) { const y = r() < 0.6 ? r() * h * 0.18 : r() * h, x = r() * w, L = 20 + r() * 120; g.strokeStyle = 'rgba(238,170,220,' + (0.15 + r() * 0.25) + ')'; g.lineWidth = 0.8 + r() * 1.6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + L, y + (r() - 0.5) * 3); g.stroke(); }
+    for (let k = 0; k < 40; k++) { g.fillStyle = 'rgba(200,192,204,' + (0.5 + r() * 0.4) + ')'; g.beginPath(); g.ellipse(r() * w, r() < 0.7 ? r() * h * 0.12 : r() * h, 1 + r() * 3, 0.8 + r() * 1.6, r() * 3, 0, Math.PI * 2); g.fill(); } });
+  const drawerM = M('baked-enamel-steel-drawer', { color: 0xffffff, map: scuffTex, metalness: 0.3, roughness: 0.38, clearcoat: 0.55, clearcoatRoughness: 0.3 });
+  /* the tray inside: a deep violet enamel, so the guides and the gaps between them read against it */
+  const trayM = M('baked-enamel-steel-tray-violet', { color: 0x3c2378, metalness: 0.25, roughness: 0.45, clearcoat: 0.4, clearcoatRoughness: 0.3 });
+  /* the drawer fronts: plum enamel with wear, rubbed lighter round the pull and the label, chipped to steel at the corners */
+  const wornTex = CH.canvasTex(THREE, 512, 352, (g, w, h) => {
+    const r = CH.rng(77); g.fillStyle = '#6a2a62'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 2200; k++) { g.fillStyle = r() < 0.5 ? 'rgba(40,10,40,0.06)' : 'rgba(255,190,230,0.05)'; g.fillRect(r() * w, r() * h, 2 + r() * 3, 1 + r() * 2); }
+    const rub = (x, y, rx, ry, a) => { const gr = g.createRadialGradient(x, y, 2, x, y, rx); gr.addColorStop(0, 'rgba(214,120,186,' + a + ')'); gr.addColorStop(1, 'rgba(214,120,186,0)'); g.save(); g.translate(x, y); g.scale(1, ry / rx); g.translate(-x, -y); g.fillStyle = gr; g.fillRect(x - rx, y - rx, rx * 2, rx * 2); g.restore(); };
+    rub(w / 2, h * 0.7, 120, 50, 0.32); rub(w / 2, h * 0.3, 140, 40, 0.18);
+    const eg = (x0, y0, x1, y1) => { const gr = g.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, 'rgba(230,150,205,0.35)'); gr.addColorStop(1, 'rgba(230,150,205,0)'); g.fillStyle = gr; g.fillRect(Math.min(x0, x1), Math.min(y0, y1), Math.abs(x1 - x0) || w, Math.abs(y1 - y0) || h); };
+    eg(0, 0, 0, 18); eg(0, h, 0, h - 18);
+    for (let k = 0; k < 26; k++) { const edge = r() < 0.5, x = edge ? (r() < 0.5 ? 4 + r() * 14 : w - 18 + r() * 14) : r() * w, y = edge ? r() * h : (r() < 0.5 ? 3 + r() * 10 : h - 13 + r() * 10);
+      g.fillStyle = 'rgba(196,186,200,' + (0.5 + r() * 0.4) + ')'; g.beginPath(); g.ellipse(x, y, 1.5 + r() * 4, 1 + r() * 2.5, r() * 3, 0, Math.PI * 2); g.fill(); }
+  });
+  const plumWorn = M('baked-enamel-steel-plum-worn', { color: 0xffffff, map: wornTex, metalness: 0.25, roughness: 0.36, clearcoat: 0.7, clearcoatRoughness: 0.3 });
+  const cavity = flat(M('cabinet-cavity-shadow', { color: 0x2a1546, metalness: 0, roughness: 1 }));
+  const brass = M('brass-label-holder', { color: 0xf6dc8e, metalness: 0.7, roughness: 0.3 });
+  /* the pulls: brass rubbed bright where fingers go, a brown patina in the corners */
+  const patinaTex = CH.canvasTex(THREE, 256, 128, (g, w, h) => { const r = CH.rng(421); g.fillStyle = '#f2d27a'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 60; k++) { const x = r() < 0.5 ? r() * w * 0.2 : w - r() * w * 0.2, y = r() * h, rr = 6 + r() * 22, gr = g.createRadialGradient(x, y, 1, x, y, rr); gr.addColorStop(0, 'rgba(120,70,30,0.35)'); gr.addColorStop(1, 'rgba(120,70,30,0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+    const gl = g.createLinearGradient(0, 0, w, 0); gl.addColorStop(0.3, 'rgba(255,246,210,0)'); gl.addColorStop(0.5, 'rgba(255,246,210,0.5)'); gl.addColorStop(0.7, 'rgba(255,246,210,0)'); g.fillStyle = gl; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 120; k++) { g.strokeStyle = 'rgba(110,70,30,0.25)'; g.lineWidth = 0.6; const x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 6 + r() * 20, y + (r() - 0.5) * 2); g.stroke(); } });
+  const brassPull = M('brass-cup-pull', { color: 0xffffff, map: patinaTex, metalness: 0.9, roughness: 0.3 });
+  const kraftLabel = flat(M('kraft-tab-label-blank', { color: 0x9c5526, metalness: 0, roughness: 0.7 }));
+  const labelCard = flat(M('label-card-blank', { color: 0xf6ead4, metalness: 0, roughness: 0.85 }));
+  const manila = flat(M('manila-pressboard-guide', { color: 0xf3c060, metalness: 0, roughness: 0.78, sheen: 0.3, sheenColor: 0xffe6b0 }));
+  const kraftTex = CH.canvasTex(THREE, 512, 340, (g, w, h) => { const r = CH.rng(907); g.fillStyle = '#7d4a22'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 90; k++) { const x = r() * w, y = r() * h, rr = 12 + r() * 50, gr = g.createRadialGradient(x, y, 1, x, y, rr); gr.addColorStop(0, r() < 0.5 ? 'rgba(255,214,160,0.10)' : 'rgba(90,46,16,0.10)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+    for (let k = 0; k < 1600; k++) { const x = r() * w, y = r() * h, L = 3 + r() * 12, a = (r() - 0.5) * 1.4; g.strokeStyle = r() < 0.5 ? 'rgba(255,220,170,0.22)' : 'rgba(80,40,14,0.22)'; g.lineWidth = 0.8; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); g.stroke(); } });
+  const kraft = flat(M('kraft-pressboard-guide', { color: 0xffffff, map: kraftTex, metalness: 0, roughness: 0.74, sheen: 0.2, sheenColor: 0xffb08a }));
+  const kraftTab = flat(M('kraft-pressboard-tab', { color: 0xffffff, map: kraftTex, metalness: 0, roughness: 0.45, clearcoat: 0.6, clearcoatRoughness: 0.25 }));
+  const tabWin = flat(M('tab-window-blank', { color: 0xfff4de, metalness: 0, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.08 }));
+  const card = flat(M('index-card-stock', { color: 0xeedcc4, metalness: 0, roughness: 0.9 }));
+  const rodM = M('nickel-rod', { color: 0xd8c8c0, metalness: 1, roughness: 0.25 });
+
+  /* ---- THE CABINET: two drawers wide, two high, on a recessed kick base ---- */
+  const COLS = 2, ROWS = 2, PX = 0.182, PY = 0.128, BASE = 0.05, DEPTH = 0.85;
+  const CW = COLS * PX + 0.028, CHT = ROWS * PY + 0.024 + BASE;
+  const cab = new THREE.Group();
+  const shell = new THREE.Group();
+  { const body = TXT.roundedBox(CW, CHT - BASE, DEPTH, 0.012, plum, { segments: 4 }); body.position.set(0, BASE + (CHT - BASE) / 2, -DEPTH / 2); shell.add(body);
+    const kick = TXT.roundedBox(CW - 0.04, BASE, DEPTH - 0.04, 0.006, plumDeep, { segments: 3 }); kick.position.set(0, BASE / 2, -DEPTH / 2 - 0.01); shell.add(kick); }
+  TXT.add(R, shell); TXT.contact(R, shell, { dirt: false });
+  const cell = (c, r) => [(c - (COLS - 1) / 2) * PX, BASE + 0.012 + (r + 0.5) * PY];
+  const FW = PX - 0.012, FH = PY - 0.012, FD = 0.016;
+
+  /* a drawer front: a bevelled enamel panel, a brass label holder with a blank card, a brass cup pull */
+  const front = (parent, z) => {
+    const p = TXT.roundedBox(FW, FH, FD, 0.006, plumWorn, { segments: 4 }); p.position.set(0, 0, z + FD / 2); parent.add(p);
+    const lh = TXT.roundedBox(0.066, 0.028, 0.003, 0.0012, brass, { segments: 2 }); lh.position.set(0, FH * 0.2, z + FD + 0.0015); parent.add(lh);
+    const lc = TXT.roundedBox(0.056, 0.019, 0.001, 0.0004, labelCard, { segments: 1 }); lc.position.set(0, FH * 0.2 - 0.002, z + FD + 0.0032); lc.userData.txBevel = false; parent.add(lc);
+    const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.056, 28, 1, true, 0, Math.PI), brassPull);
+    cup.rotation.z = Math.PI / 2; cup.scale.set(1, 1, 0.6); cup.position.set(0, -FH * 0.2, z + FD); parent.add(cup);
+    const capL = new THREE.Mesh(new THREE.CircleGeometry(0.013, 20, 0, Math.PI), brassPull); capL.rotation.y = Math.PI / 2; capL.rotation.z = -Math.PI / 2; capL.scale.set(1, 0.6, 1); capL.position.set(-0.028, -FH * 0.2, z + FD); parent.add(capL);
+    const capR = capL.clone(); capR.position.x = 0.028; parent.add(capR);
+  };
+
+  /* ---- THE DRAWERS: built here so every guide is counted and stepped in the rule's printed order ---- */
+  const CARD_W = 0.127, CARD_H = 0.0762, CARD_T = 0.00028;
+  const IW = 0.146, SIDE = 0.074, LEN = 0.42, WALL = 0.0016, FLOOR_Y = -FH / 2 + 0.006;
+  const TAB_W = 0.034, TAB_H = 0.02, LEAN = -0.08;
+  const guides = [];
+  const drawer = (n, pull, which, lastKraft) => {
+    const d = new THREE.Group(); d.userData.drawer = which;
+    /* the tray: floor, two sides with rolled lips, a back */
+    const fl = TXT.roundedBox(IW + 2 * WALL, WALL * 2, LEN, 0.0008, trayM, { segments: 2 }); fl.position.set(0, FLOOR_Y, -LEN / 2); d.add(fl);
+    [-1, 1].forEach((s) => {
+      const sd = TXT.roundedBox(WALL * 2, SIDE, LEN, 0.0008, drawerM, { segments: 2 }); sd.position.set(s * (IW / 2 + WALL), FLOOR_Y + SIDE / 2, -LEN / 2); d.add(sd);
+      const liner = TXT.roundedBox(0.0008, SIDE - 0.004, LEN - 0.004, 0.0003, trayM, { segments: 1 }); liner.position.set(s * (IW / 2 - 0.0002), FLOOR_Y + SIDE / 2, -LEN / 2); liner.userData.txBevel = false; d.add(liner);
+      const lip = new THREE.Mesh(new THREE.CylinderGeometry(0.0026, 0.0026, LEN, 14), drawerM); lip.rotation.x = Math.PI / 2; lip.position.set(s * (IW / 2 + WALL), FLOOR_Y + SIDE, -LEN / 2); d.add(lip);
+    });
+    const bk = TXT.roundedBox(IW + 2 * WALL, SIDE, WALL * 2, 0.0008, trayM, { segments: 2 }); bk.position.set(0, FLOOR_Y + SIDE / 2, -LEN + WALL); d.add(bk);
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.0024, 0.0024, LEN - 0.01, 12), rodM); rod.rotation.x = Math.PI / 2; rod.position.set(0, FLOOR_Y + 0.012, -LEN / 2); d.add(rod);
+    front(d, 0);
+    /* the guides fanned over the part pulled into the light, each with a thin block of cards hugging its back and a gap of
+     * violet tray floor before the next, so every guide stands apart; the lean opens from forward at the front to back at the rear */
+    const z0 = -0.052, zEnd = -(pull - 0.07), extra = lastKraft ? 0.02 : 0, step = (z0 - zEnd - extra) / (n - 0.4);
+    const PER = 5, cardPitch = 0.0019, cards = []; let lastZ = null;
+    const leanOf = (i) => 0.1 - 0.42 * i / Math.max(1, n - 1);
+    for (let i = 0; i < n; i++) {
+      const isK = lastKraft && i === n - 1;
+      const gz = z0 - i * step - (isK ? extra : 0), lean = leanOf(i), PROUD = isK ? 0.005 : 0;
+      const gd = new THREE.Group(); gd.position.set(0, FLOOR_Y + 0.002, gz); gd.rotation.x = lean; gd.userData.guide = which; gd.userData.order = i;
+      const gm = isK ? kraft : manila;
+      const body = TXT.roundedBox(CARD_W, CARD_H + PROUD, 0.0011, 0.0004, gm, { segments: 1 }); body.position.y = (CARD_H + PROUD) / 2; body.userData.txBevel = false; gd.add(body);
+      /* the tab, stepped left to right in the printed order, every tab face one size */
+      /* the manila tabs step left to right over the same six columns in both drawers; the kraft tab takes its own column at the far right */
+      const xL = -CARD_W / 2 + TAB_W / 2 + 0.004, xR = CARD_W / 2 - TAB_W / 2 - 0.004, MANILA_STEP = (xR - xL - TAB_W * 0.95) / Math.max(1, NC - 1);
+      const tx = isK ? xR : xL + Math.min(i, NC - 1) * MANILA_STEP;
+      const tab = TXT.roundedBox(TAB_W, TAB_H + 0.004, isK ? 0.0022 : 0.0013, 0.0035, isK ? kraftTab : gm, { segments: 3 }); tab.position.set(tx, CARD_H + PROUD + TAB_H / 2 - 0.002, 0); tab.userData.txBevel = false; gd.add(tab);
+      const win = TXT.roundedBox(TAB_W - 0.006, TAB_H * 0.56, 0.0006, 0.0015, isK ? kraftLabel : tabWin, { segments: 2 }); win.position.set(tx, CARD_H + PROUD + TAB_H * 0.48, isK ? 0.0011 : 0.0009); win.userData.txBevel = false; gd.add(win);
+      gd.userData.tabX = tx; gd.userData.tabTop = CARD_H + PROUD + TAB_H + 0.002;
+      gd.userData.tabW = TAB_W; gd.userData.tabH = TAB_H; if (isK) gd.userData.kraft = true;
+      d.add(gd); guides.push(gd);
+      /* its cards, behind it at the same lean (the last block runs on to the follower) */
+      const m = i < n - 1 ? PER : (isK ? 0 : Math.floor((gz - (-LEN + 0.07)) / cardPitch));
+      if (isK) lastZ = gz;
+      for (let k = 1; k <= m; k++) cards.push([gz - k * cardPitch / Math.cos(lean), lean + (rng() - 0.5) * 0.03]);
+    }
+    const geo = new THREE.BoxGeometry(CARD_W, CARD_H, CARD_T); geo.translate(0, CARD_H / 2, 0);   /* pivot on the bottom edge */
+    const im = new THREE.InstancedMesh(geo, card, cards.length); im.userData.txBevel = false;
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1);
+    cards.forEach(([z, ln], k) => { e.set(ln, (rng() - 0.5) * 0.02, (rng() - 0.5) * 0.008); q.setFromEuler(e);
+      v.set((rng() - 0.5) * 0.0015, FLOOR_Y + 0.002 - 0.003 - rng() * 0.0015, z); m4.compose(v, q, one); im.setMatrixAt(k, m4); });
+    im.instanceMatrix.needsUpdate = true; d.add(im);
+    const fol = TXT.roundedBox(CARD_W - 0.006, CARD_H * 0.8, 0.0016, 0.0006, drawerM, { segments: 2 }); fol.position.set(0, FLOOR_Y + CARD_H * 0.42, lastZ != null ? lastZ - 0.05 : -LEN + 0.055); fol.rotation.x = LEAN - 0.12; d.add(fol);
+    return d;
+  };
+
+  const FRONT_AT = [0, 0], REAR_AT = [1, 1];          /* the front drawer low in the middle column, the rear one a row up on the right */
+  const PULL_FRONT = 0.3, PULL_REAR = 0.4;
+  for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) {
+    const [x, y] = cell(c, r), g = new THREE.Group(); g.position.set(x, y, 0); cab.add(g);
+    const open = (c === FRONT_AT[0] && r === FRONT_AT[1]) || (c === REAR_AT[0] && r === REAR_AT[1]);
+    if (!open) { front(g, 0); continue; }
+    const hole = TXT.roundedBox(FW - 0.004, FH - 0.004, 0.004, 0.003, cavity, { segments: 2 }); hole.position.set(0, 0, 0.001); hole.userData.txBevel = false; g.add(hole);
+    const isFront = c === FRONT_AT[0] && r === FRONT_AT[1];
+    const pull = isFront ? PULL_FRONT : PULL_REAR;
+    const d = drawer(isFront ? NC : NA, pull, isFront ? 'civil' : 'appellate', !isFront);
+    d.position.set(0, 0, pull); g.add(d);
+  }
+  TXT.add(R, cab);
+
+  /* the drawers seated: a soft violet shadow on the sweep under each pulled drawer and a tight line where the cabinet meets it */
+  const poolTex = CH.canvasTex(THREE, 128, 128, (g, w, h) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const poolAt = (x, z, sx, sz, a) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: poolTex, color: 0x3b1f6e, transparent: true, opacity: a, depthWrite: false }));
+    m.material.userData.txSurface = false; m.userData.txBevel = false; m.rotation.x = -Math.PI / 2; m.scale.set(sx, sz, 1); m.position.set(x, 0.0012, z); m.renderOrder = 2; R.scene.add(m); return m; };
+  { const [fx] = cell(FRONT_AT[0], FRONT_AT[1]), [rx] = cell(REAR_AT[0], REAR_AT[1]);
+    poolAt(fx + 0.02, PULL_FRONT / 2 + 0.01, FW * 1.5, PULL_FRONT * 1.25, 0.7);
+    poolAt(rx + 0.04, PULL_REAR / 2 + 0.02, FW * 1.7, PULL_REAR * 1.4, 0.45);
+    poolAt(0, 0.012, CW * 1.05, 0.07, 0.75);
+    /* tight seats straight under each drawer front and along the cabinet's kick base */
+    poolAt(fx + 0.01, PULL_FRONT + 0.01, FW * 1.15, 0.07, 0.55);
+    poolAt(rx + 0.02, PULL_REAR + 0.02, FW * 1.25, 0.09, 0.35);
+    poolAt(0, -0.01, CW * 0.98, 0.035, 0.85); }
+  /* the floor under the piece: a warm coral terrazzo pad with tooth, laid on the sweep */
+  { const padTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { const r = CH.rng(611); g.fillStyle = '#f0825c'; g.fillRect(0, 0, w, h);
+      for (let k = 0; k < 220; k++) { const x = r() * w, y = r() * h, rr = 30 + r() * 120, gr = g.createRadialGradient(x, y, 1, x, y, rr); gr.addColorStop(0, r() < 0.5 ? 'rgba(255,190,150,0.10)' : 'rgba(150,50,70,0.10)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+      for (let k = 0; k < 26000; k++) { const c = r(); g.fillStyle = c < 0.4 ? 'rgba(255,214,190,0.22)' : c < 0.8 ? 'rgba(150,56,80,0.2)' : 'rgba(110,60,150,0.22)'; g.fillRect(r() * w, r() * h, 1 + r() * 1.2, 1 + r() * 1.2); }
+      for (let k = 0; k < 60; k++) { g.strokeStyle = 'rgba(120,40,70,0.12)'; g.lineWidth = 1 + r() * 2; const x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + (r() - 0.5) * 200, y + (r() - 0.5) * 60, x + (r() - 0.5) * 300, y + (r() - 0.5) * 80); g.stroke(); } }, [3, 3]);
+    const pad = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.0), M('conc-pad-terrazzo-coral', { color: 0xffffff, map: padTex, metalness: 0, roughness: 0.72 }));
+    pad.rotation.x = -Math.PI / 2; pad.position.set(0, 0.0004, 0.2); pad.receiveShadow = true; pad.userData.txBevel = false; R.scene.add(pad); }
+
+  /* the seventh: a narrow coral spot on the key's own bearing, so its kraft edge is the brightest edge in the frame */
+  { let k7 = null; R.scene.traverse((m) => { if (m.userData && m.userData.kraft) k7 = m; });
+    if (!k7) throw new Error('no kraft seventh guide built');
+    cab.updateMatrixWorld(true); const p7 = new THREE.Vector3(0, CARD_H + 0.01, 0).applyMatrix4(k7.matrixWorld);
+    const pT = new THREE.Vector3(k7.userData.tabX, k7.userData.tabTop - 0.004, 0).applyMatrix4(k7.matrixWorld);
+    const a = KEY.az * Math.PI / 180, el = KEY.el * Math.PI / 180, dist = 1.4;
+    const sp = new THREE.SpotLight(0xffa080, 3.5, 0, Math.atan(0.05 / dist), 0.5, 0);
+    sp.position.set(p7.x + dist * Math.sin(a) * Math.cos(el), p7.y + dist * Math.sin(el), p7.z + dist * Math.cos(a) * Math.cos(el));
+    sp.target.position.copy(p7);
+    /* and a tight coral rake from low left on the kraft tab, so its top edge is the brightest edge in the rear drawer */
+    const ar = -40 * Math.PI / 180, er = 38 * Math.PI / 180, dr = 0.9;
+    const rk = new THREE.SpotLight(0xffb898, 13, 0, Math.atan(0.022 / dr), 0.3, 0);
+    rk.castShadow = true; rk.shadow.mapSize.set(1024, 1024); rk.shadow.bias = -0.0004; rk.shadow.normalBias = 0.002; rk.shadow.camera.near = 0.3; rk.shadow.camera.far = 3;
+    rk.position.set(pT.x + dr * Math.sin(ar) * Math.cos(er), pT.y + dr * Math.sin(er), pT.z + dr * Math.cos(ar) * Math.cos(er));
+    rk.target.position.copy(pT); R.scene.add(rk); R.scene.add(rk.target); R.scene.add(sp); R.scene.add(sp.target); window.__p7 = [p7.x, p7.y, p7.z]; }
+
+  /* ---- HONEST: count the guides in each drawer back from the scene, and check they are one size ---- */
+  { let c = 0, a = 0; const sizes = new Set();
+    R.scene.traverse((m) => { if (m.userData && m.userData.guide) { if (m.userData.guide === 'civil') c++; if (m.userData.guide === 'appellate') a++; sizes.add(m.userData.tabW + 'x' + m.userData.tabH); } });
+    if (c !== NC) throw new Error('the front drawer holds ' + c + ' guides, FIG.sanction_kinds_civil says ' + NC);
+    if (a !== NA) throw new Error('the rear drawer holds ' + a + ' guides, FIG.sanction_kinds_appellate says ' + NA);
+    if (sizes.size !== 1) throw new Error('guide tabs differ in size');
+    document.body.dataset.guidesCivil = c; document.body.dataset.guidesAppellate = a; }
+
+  /* ---- the camera: 70 mm, about 45 degrees down from the front and a little left ---- */
+  /* aim the seventh at a clear spot under the dek, close enough that every guide in both drawers stands apart */
+  const p7 = window.__p7, dir = [-0.16, 0.56, 0.8], nd = Math.hypot(dir[0], dir[1], dir[2]), dist = 1.22;
+  CH.aim(THREE, R, TXT, p7.map((v, j) => v + dir[j] / nd * dist), p7, 720, 550, FOV);
+  document.body.dataset.p7 = CH.project(THREE, R, p7).map(Math.round).join(',');
+  TXT.deckRig(R, CH.rigSpec(W, 2.2, 4096), Object.assign(CH.rigOpts([0, 0.15, 0], { distance: 6, shadowFar: 14, normalBias: 0.002 }), { light: KEY }));
+  CH.unacne(R, 0.002);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.shadow.radius = 6; });
+  { const rc = CH.rectOf(THREE, R, cab, 0); document.body.dataset.artRect = rc.map(Math.round).join(','); }
+
+  await document.fonts.load('700 72px Fraunces'); TX.fitText(document.getElementById('hook'), { min: 58, max: 72, maxLines: 3 });
+  { const h = document.getElementById('hook'); document.querySelector('.dek').style.top = Math.round(h.offsetTop + h.offsetHeight + 24) + 'px'; }
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.5, fade: 180 });
+  CH.seat(cx, { sel: ".tx-site", a: 0.6, fade: 110 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.4, height: 200 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

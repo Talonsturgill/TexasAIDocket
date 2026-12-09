@@ -1,0 +1,263 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-09, frame 8 of 9, THE ROAD TO JANUARY 1ST. A heavy satin steel machinist's rule lies on violet wool felt,
+     seen through an orthographic camera 55 degrees up, climbing corner to corner from June 26th at lower left to January 1st at upper right. Three machined brass
+     stop blocks with knurled thumbscrews are clamped at June 26th, December 4th and January 1st, a V notch is filed into the
+     rule's near edge for today, and the rule ends just past January 1st. One pitch for every day, computed
+     from window.FIG and checked. Graduations are engraved lines only: no numeral, no legible text, no logo, no seal. No cyan. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:146px; width:520px; text-align:left">161 days to final approval, then 28 days to take effect</h1>
+<p class="dek" id="dek" style="left:80px; top:492px; width:430px; font-size:26px; line-height:1.38; text-align:left">Preliminary approval came June 26th, with a call for public comment. The court revised the amendments, approved them December 4th, and they take effect January 1st, 2027. The notch marks December 9th.</p>
+<script>window.FIG = {"days_comment_to_final": 161, "days_final_to_effective": 28, "days_run_to_effective": 23};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-09-signatureline-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 16;
+const JUNE_AT = [290, 1086], JAN_AT = [954, 470];   /* where June 26th and January 1st land: the road climbs from lower left to upper right */
+const PHI = 48.2;                            /* the rule lies along world +x: June 26th at x 0, January 1st at the far +x end */
+/* where the three stops land in the frame: January 1st large in the foreground at lower right, December 4th behind it, and the
+   long June span running away up the frame as the road */
+const TE = [828, 712];                   /* the midpoint of the June to January road in the frame */
+const CAM = { bearing: 24, el: 80, dist: 12.0 };  /* near overhead and far off on a long lens, so the frame keeps one scale along the rule and the spans read in the figures' ratio */
+/* the key: low and coral from behind the camera's right shoulder, so the blocks and graduations cast long shadows up the road toward
+   June and the notch's June-side wall catches it */
+const KEY = { az: 100, el: 30 };
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The road to January 1st", counter: "08 / 09", src: "c21 c22 c3 c4", fit: { min: 62, max: 84, maxLines: 4 } });
+
+  /* ---- THE FIGURES ---- */
+  const FIG = window.FIG, D1 = FIG.days_comment_to_final, D2 = FIG.days_final_to_effective, D3 = FIG.days_run_to_effective;
+  [D1, D2, D3].forEach((v) => { if (!(Number.isInteger(v) && v > 0)) throw new Error('every FIG day count must be a positive integer'); });
+  if (!(D3 < D2)) throw new Error('the notch must fall between December 4th and January 1st');
+  const STOPS = [0, D1, D1 + D2];            /* June 26th, December 4th, January 1st, in days from June 26th */
+  const NOTCH = D1 + D2 - D3;                /* today, D3 days before the last stop */
+  const P = 0.01;                            /* ONE PITCH: metres per day, for every span on the rule */
+
+  /* the chassis rule, built only to cross-check its pitch and stop positions against this frame's own */
+  { const ref = K.make('steel_rule', { length: (D1 + D2) * P, units: D1 + D2, every: 7, stops: STOPS, notch: NOTCH });
+    if (Math.abs(ref.userData.pitch - P) > 1e-12) throw new Error('chassis pitch ' + ref.userData.pitch + ' differs from ' + P);
+    if (ref.userData.stops.length !== 3) throw new Error('chassis rule built ' + ref.userData.stops.length + ' stops'); }
+
+  const R = CH.stage(TXT, gl, W, { fov: 30, near: 0.01, far: 60, fog: 0 });
+  const rng = CH.rng(80808);
+  const M = (k, p) => K.mat(k, p, true);
+
+  /* ---- THE STUDIO, its floor under a violet wool felt ---- */
+  TXT.studio(R, Object.assign(CH.studioOpts({ w: 9, d: 9 }), { floor: 0x7d5ad0, env: 1.0, hemi: 0.55, accentStrip: 0, softbox: 2.2 }));
+
+  const feltTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    g.fillStyle = '#c4b2ee'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 140000; k++) { const x = rng() * w, y = rng() * h, l = 2 + rng() * 9, a = rng() * Math.PI;
+      g.strokeStyle = rng() < 0.5 ? 'rgba(255,240,255,' + (0.14 + rng() * 0.24).toFixed(3) + ')' : 'rgba(50,20,110,' + (0.14 + rng() * 0.26).toFixed(3) + ')';
+      g.lineWidth = 0.8 + rng(); g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+    for (let k = 0; k < 40; k++) { const x = rng() * w, y = rng() * h, r = 40 + rng() * 160, gr = g.createRadialGradient(x, y, 0, x, y, r);
+      gr.addColorStop(0, 'rgba(' + (rng() < 0.5 ? '60,30,120' : '170,130,240') + ',0.10)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  }, [44, 44]);
+  const feltM = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: feltTex, bumpMap: feltTex, bumpScale: 3.2, roughness: 1, metalness: 0, sheen: 1.0, sheenColor: new THREE.Color(0xffc0d8), sheenRoughness: 0.5 });
+  feltM.name = 'wool-felt-mat'; feltM.userData.txSurface = 'fabric';
+  /* the felt is lit in a coral pool along the rule, falling to violet away from it (vertex colour times the lavender felt) */
+  feltM.vertexColors = true;
+  const fg = new THREE.PlaneGeometry(14, 14, 140, 140); fg.rotateX(-Math.PI / 2);
+  { const pa = fg.attributes.position, col = [], ph = PHI * Math.PI / 180, ux = Math.cos(ph), uz = -Math.sin(ph), mid = (D1 + D2) * 0.5 * 0.01;
+    for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), z = pa.getZ(i) - 1.5 + 1.5;
+      const along = x * ux + z * uz - mid, across = -x * uz + z * ux;
+      const t = Math.exp(-(across * across) / (2 * 0.3 * 0.3) - (along * along) / (2 * 1.7 * 1.7));
+      col.push(0.36 + 0.66 * t, 0.28 + 0.3 * t, 0.92 - 0.42 * t); }
+    fg.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); }
+  const felt = new THREE.Mesh(fg, feltM); felt.position.set(0, 0.006, 0); felt.receiveShadow = true; felt.userData.txBevel = false; R.scene.add(felt);
+  const Y0 = 0.006;                          /* the felt's top */
+
+  /* ---- THE RULE: satin steel plate, rounded ends, a hang hole, a V notch filed into its near edge for today ---- */
+  const RW = 0.3, RT = 0.008, START = -16, END = D1 + D2 + 9;  /* width and thickness in metres; it starts before June 26th and ENDS just past January 1st, where the story stops */
+  const nx = NOTCH * P, nh = 0.04, nd = 0.12;
+  const shape = new THREE.Shape(), x0 = START * P, x1 = END * P, hw = RW / 2, cr = 0.03;
+  shape.moveTo(x0 + cr, -hw);
+  shape.lineTo(nx - nh, -hw); shape.lineTo(nx, -hw + nd); shape.lineTo(nx + nh, -hw);   /* the notch: shape -y is the rule's +z, the edge nearest the camera */
+  shape.lineTo(x1 - cr, -hw); shape.quadraticCurveTo(x1, -hw, x1, -hw + cr); shape.lineTo(x1, hw - cr); shape.quadraticCurveTo(x1, hw, x1 - cr, hw);
+  shape.lineTo(x0 + cr, hw);
+  shape.quadraticCurveTo(x0, hw, x0, hw - cr); shape.lineTo(x0, -hw + cr); shape.quadraticCurveTo(x0, -hw, x0 + cr, -hw);
+  { const hole = new THREE.Path(); hole.absarc(x0 + 0.05, 0, 0.014, 0, Math.PI * 2, true); shape.holes.push(hole); }
+  const ruleGeo = new THREE.ExtrudeGeometry(shape, { depth: RT - 0.002, bevelEnabled: true, bevelThickness: 0.001, bevelSize: 0.0016, bevelSegments: 3, curveSegments: 32 });
+  const steelM = M('satin-brushed-stainless-rule', { color: 0xb2bac8, metalness: 0.9, roughness: 0.28, clearcoat: 0.25, clearcoatRoughness: 0.14 });
+  steelM.userData.txSurface = 'brushed'; steelM.envMapIntensity = 1.0;
+  /* the rule's own wear: long brushing streaks down its length, fine cross scratches, a few dull thumb patches where hands hold it */
+  { const wr = CH.rng(4242), bt = CH.canvasTex(THREE, 2048, 512, (g, w, h) => {
+      g.fillStyle = '#c8ccd4'; g.fillRect(0, 0, w, h);
+      for (let k = 0; k < 700; k++) { const y = wr() * h, l = 80 + wr() * 900, x = wr() * w; g.fillStyle = (wr() < 0.5 ? 'rgba(255,255,255,' : 'rgba(60,64,80,') + (0.05 + wr() * 0.12).toFixed(3) + ')'; g.fillRect(x, y, l, 1 + wr() * 2); }
+      for (let k = 0; k < 260; k++) { const x = wr() * w, y = wr() * h, a = (wr() - 0.5) * 1.2 + Math.PI / 2, l = 10 + wr() * 50; g.strokeStyle = 'rgba(40,40,60,' + (0.15 + wr() * 0.25).toFixed(2) + ')'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+      for (let k = 0; k < 10; k++) { const x = wr() * w, y = wr() * h, r = 40 + wr() * 90, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(90,90,110,0.22)'); gr.addColorStop(1, 'rgba(90,90,110,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+    }, [0.4, 4.8]);
+    bt.offset.set(0.08, 0); steelM.map = bt; steelM.color.set(0xeef0f6); steelM.needsUpdate = true; }
+  steelM.userData.txRelief = 1.4;
+  const rule = new THREE.Group();
+  const plate = new THREE.Mesh(ruleGeo, steelM); plate.rotation.x = -Math.PI / 2; plate.position.y = 0.001; plate.userData.txBevel = false; rule.add(plate);
+  const TOP = 0.001 + RT;                    /* top face of the steel, in the rule's frame */
+
+  /* engraved graduations: a fine line every day on the far edge, a longer line every 7 days, longer still every 28, on both edges */
+  const engM = M('engraved-graduation', { color: 0x0f0a22, metalness: 0.2, roughness: 0.8 }); engM.userData.txSurface = false;
+  const litM = M('engraved-graduation-lip', { color: 0xfff0e6, metalness: 1, roughness: 0.18 }); litM.userData.txSurface = false;
+  let weekly = 0;
+  for (let u = START + 2; u <= END - 2; u++) {
+    const wk = (u % 7 === 0), mo = (u % 28 === 0); if (wk) weekly++;
+    const L = mo ? 0.085 : wk ? 0.055 : 0.022;
+    [[1, true], [-1, wk]].forEach(([side, on]) => { if (!on) return;
+      if (side > 0 && Math.abs(u * P - nx) < nh + 0.004) return;   /* nothing engraved through the notch */
+      const t = new THREE.Mesh(new THREE.BoxGeometry(0.0032, 0.0008, L), engM); t.position.set(u * P, TOP + 0.0001, side * (hw - 0.004 - L / 2)); t.userData.txBevel = false; rule.add(t);
+      const lip = new THREE.Mesh(new THREE.BoxGeometry(0.001, 0.0008, L), litM); lip.position.set(u * P + 0.0021, TOP + 0.00012, side * (hw - 0.004 - L / 2)); lip.userData.txBevel = false; rule.add(lip); });
+  }
+  /* a fine scribed line across the face at today's notch, bright filed steel */
+  { const scribeM = M('scribed-today-line', { color: 0xfff4ea, metalness: 0, roughness: 0.4, emissive: 0xff9a6a, emissiveIntensity: 1.3 }); scribeM.userData.txSurface = false;
+    const s = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.002, RW - nd - 0.012), scribeM); s.position.set(nx, TOP + 0.0006, hw - nd - (RW - nd - 0.012) / 2 - 0.002); s.userData.txBevel = false; rule.add(s); }
+  /* the notch's own walls are the extrusion's sides, bevelled like every edge of the plate */
+
+  /* ---- THE STOP BLOCKS: machined brass, straddling the rule, a knurled thumbscrew on top, a set screw on the side ---- */
+  const brassM = M('machined-brass-stop', { color: 0xf2d468, metalness: 1, roughness: 0.28 });
+  brassM.envMapIntensity = 0.9;
+  const brassDk = M('knurled-brass-thumbscrew', { color: 0xe0c060, metalness: 1, roughness: 0.42 });
+  const brassHi = M('ground-brass-face', { color: 0xfff0c8, metalness: 1, roughness: 0.14 });
+  const hexM = M('blued-steel-set-screw', { color: 0x3a3070, metalness: 0.9, roughness: 0.35 });
+  const BL = 0.04, BH = 0.045, LIP = 0.026, BD = RW + LIP;   /* flush with the near edge and hooked over the far one, so no block stands between the camera and the notch */
+  const blocks = [];
+  /* each block is CENTRED on its date, with a bright index line across its top at that date, so the drawn spans between block
+     centres keep the figures' ratio, which is how a reader measures them */
+  const SIDE = [0, 0, 0];
+  STOPS.forEach((u, i) => {
+    const b = new THREE.Group(); b.userData.stop = i; b.userData.day = u;
+    const inner = new THREE.Group(); inner.position.z = -LIP / 2; b.add(inner);
+    const body = TXT.roundedBox(BL, BH, BD, 0.005, brassM, { segments: 4 }); body.position.y = BH / 2; inner.add(body);
+    /* the fence: a tall machined upright over the far edge, where the block is set against the rule, so each stop stands up off
+       the steel without standing between the camera and anything on the near half */
+    const FH = 0.1, FD = LIP + 0.06;
+    { const fence = TXT.roundedBox(BL * 1.9, FH, FD, 0.006, brassM, { segments: 4 }); fence.position.set(0, FH / 2, -BD / 2 + FD / 2); inner.add(fence);
+      const cap = TXT.roundedBox(BL * 1.9 + 0.003, 0.005, FD + 0.003, 0.002, brassHi); cap.position.set(0, FH + 0.0006, -BD / 2 + FD / 2); inner.add(cap);
+      const ss2 = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.004, 6), hexM); ss2.rotation.z = Math.PI / 2; ss2.position.set(BL * 0.95 + 0.0015, FH * 0.55, -BD / 2 + FD / 2); inner.add(ss2); }
+    /* the hook lip down the far edge, the index line across the top at the date, a ground bright chamfer on the top edges */
+    { const hook = TXT.roundedBox(BL, BH * 0.35, LIP * 0.7, 0.004, brassDk); hook.position.set(0, -BH * 0.0 + BH * 0.175 - 0.004, -BD / 2 + LIP * 0.35); inner.add(hook);
+      const idx = new THREE.Mesh(new THREE.BoxGeometry(0.0026, 0.0008, BD * 0.62), M('engraved-index-line', { color: 0x1a0c08, metalness: 0.2, roughness: 0.8 })); idx.position.set(0, BH + 0.0002, BD * 0.12); idx.userData.txBevel = false; inner.add(idx);
+      [-1, 1].forEach((sx) => { const ch = TXT.roundedBox(0.0035, 0.004, BD - 0.006, 0.0015, brassHi); ch.position.set(sx * (BL / 2 - 0.0015), BH - 0.0015, 0); inner.add(ch); }); }
+    /* the slot the rule runs through, a shadowed lip on each face */
+    [-1, 1].forEach((s) => { const lip = TXT.roundedBox(0.003, RT + 0.003, RW, 0.0012, hexM); lip.position.set(s * (BL / 2 + 0.0003), 0.001 + RT / 2, LIP / 2); inner.add(lip); });
+    /* a machined chamfer band near the top */
+
+    /* thumbscrew: collar, knurled head, domed cap, built at 1.7 times about its own seat so it reads at feed size */
+    const ts = new THREE.Group(); ts.position.set(0, FH * (1 - 1.7), (-BD / 2 + FD / 2) * (1 - 1.7)); ts.scale.setScalar(1.7); inner.add(ts);
+    { const col = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.009, 0.012, 32), brassM); col.position.set(0, FH + 0.006, -BD / 2 + FD / 2); ts.add(col);
+      const head = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.019, 0.02, 48), brassDk); head.position.set(0, FH + 0.022, -BD / 2 + FD / 2); ts.add(head);
+      for (let k = 0; k < 30; k++) { const a = k / 30 * Math.PI * 2, kn = new THREE.Mesh(new THREE.BoxGeometry(0.0022, 0.019, 0.0022), brassM); kn.position.set(Math.cos(a) * 0.0192, FH + 0.022, Math.sin(a) * 0.0192 - BD / 2 + FD / 2); kn.rotation.y = -a + Math.PI / 4; kn.userData.txBevel = false; ts.add(kn); }
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.019, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), brassM); cap.scale.y = 0.3; cap.position.set(0, FH + 0.032, -BD / 2 + FD / 2); ts.add(cap); }
+    /* the set screw on the near face, a hex socket */
+    { const ss = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.004, 6), hexM); ss.rotation.x = Math.PI / 2; ss.position.set(0, BH * 0.62, BD / 2 + 0.0015); inner.add(ss); }
+    b.position.set(u * P, 0, 0);
+    rule.add(b); blocks.push(b);
+  });
+
+  rule.position.set(0, Y0, 0);
+  rule.rotation.y = PHI * Math.PI / 180;     /* +x of the rule runs to the right and away from the camera */
+  TXT.add(R, rule);
+  rule.updateMatrixWorld(true);
+
+  /* ---- THE CHECKS: three stops, one pitch, the long span longer than the short by the ratio of the two day figures ---- */
+  const wp = (o) => { const v = new THREE.Vector3(); o.getWorldPosition(v); return v; };
+  { let n = 0; R.scene.traverse((m) => { if (m.userData && m.userData.stop != null) n++; });
+    if (n !== 3 || blocks.length !== 3) throw new Error('the frame draws ' + n + ' stop blocks, it must draw exactly three'); }
+  const pJ = wp(blocks[0]), pD = wp(blocks[1]), pE = wp(blocks[2]);
+  const long = pJ.distanceTo(pD), short = pD.distanceTo(pE);
+  if (Math.abs(long - D1 * P) > 1e-9 || Math.abs(short - D2 * P) > 1e-9) throw new Error('a span is off its day count at the pitch');
+  if (Math.abs(long / short - D1 / D2) > 1e-9) throw new Error('the June to December span is ' + (long / short) + ' times the December to January span, FIG says ' + (D1 / D2));
+  { const nW = new THREE.Vector3(nx, 0, 0).applyMatrix4(rule.matrixWorld).sub(new THREE.Vector3(0, 0, 0).applyMatrix4(rule.matrixWorld)).length();
+    if (Math.abs((D1 + D2) * P - nW - D3 * P) > 1e-9) throw new Error('the notch is not ' + D3 + ' days before the last stop'); }
+
+  /* ---- THE CAMERA: ORTHOGRAPHIC, 55 degrees up from the near side, so the rule shows its edge, the blocks their height and the
+     knurled screws their sides, and one scale still holds along the whole rule. The frustum is solved so June 26th and January 1st
+     land on JUNE_AT and JAN_AT, and the on-screen span ratio is measured and must hold the figures' ratio. ---- */
+  const proj = (v) => CH.project(THREE, R, v.toArray());
+  const pM = pJ.clone().lerp(pE, 0.5);
+  { const eR = 55 * Math.PI / 180, hh0 = 1.0;
+    const cam = new THREE.OrthographicCamera(-hh0 * 1080 / 1350, hh0 * 1080 / 1350, hh0, -hh0, 0.05, 80);
+    cam.position.set(pM.x, pM.y + Math.sin(eR) * 20, pM.z + Math.cos(eR) * 20); cam.lookAt(pM); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+    R.camera = cam;
+    const want = Math.hypot(JAN_AT[0] - JUNE_AT[0], JAN_AT[1] - JUNE_AT[1]);
+    for (let it = 0; it < 6; it++) {
+      const a = proj(pJ), c = proj(pE), got = Math.hypot(c[0] - a[0], c[1] - a[1]), k = got / want;
+      cam.top *= k; cam.bottom *= k; cam.left *= k; cam.right *= k; cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+      const a2 = proj(pJ), c2 = proj(pE), mx = (a2[0] + c2[0]) / 2 - (JUNE_AT[0] + JAN_AT[0]) / 2, my = (a2[1] + c2[1]) / 2 - (JUNE_AT[1] + JAN_AT[1]) / 2;
+      const wpp = (cam.top - cam.bottom) / 1350, right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
+      cam.position.addScaledVector(right, mx * wpp).addScaledVector(up, -my * wpp); cam.updateMatrixWorld(true); }
+  }
+  { const a = proj(pJ), b = proj(pD), c = proj(pE), d2 = (u, v) => Math.hypot(u[0] - v[0], u[1] - v[1]);
+    const sl = d2(a, b), ss = d2(b, c), sr = sl / ss;
+    document.body.dataset.stops = [a, b, c].map((p) => p.map(Math.round).join(':')).join(',');
+    document.body.dataset.screenRatio = sr.toFixed(4);
+    if (Math.abs(sr / (D1 / D2) - 1) > 0.01) throw new Error('on screen the long span is ' + sr.toFixed(3) + ' times the short one, FIG says ' + (D1 / D2).toFixed(3));
+    if (d2(a, JUNE_AT) > 6 || d2(c, JAN_AT) > 6) throw new Error('the camera could not place June 26th and January 1st: ' + a.map(Math.round) + ' ' + c.map(Math.round));
+    console.error('SPANS along the rule, world metres: June 26th to December 4th ' + long.toFixed(4) + ', December 4th to January 1st ' + short.toFixed(4) +
+      ', ratio ' + (long / short).toFixed(4) + ' against FIG ' + (D1 / D2).toFixed(4) + '; on screen ' + sl.toFixed(1) + ' px to ' + ss.toFixed(1) + ' px, ratio ' + sr.toFixed(4) +
+      '; notch ' + ((D1 + D2) * P - nx).toFixed(4) + ' m before the last stop = ' + D3 + ' days at the pitch'); }
+
+  /* ---- THE LIGHT: the low coral key, a violet fill, a rose rim ---- */
+  const spec = CH.rigSpec(W, 3.2, 4096);
+  spec.key = Object.assign({}, spec.key, { color: 0xff9a6a, i: 6, radius: 0.8 });
+  spec.fill = Object.assign({}, spec.fill, { color: 0x7a52e8, i: 0.8 });
+  spec.rim = Object.assign({}, spec.rim, { color: 0xffa8d0, i: 0.6 });
+  spec.ambient = { color: 0x4a2ea8, i: 0.4 };
+  const aim = pJ.clone().lerp(pE, 0.55);
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts(aim.toArray(), { distance: 6, shadowFar: 20, normalBias: 0.002 }), { light: KEY }));
+  CH.unacne(R, 0.002);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.camera.near = 0.1; l.shadow.camera.updateProjectionMatrix(); } });
+  /* THE STREAK: a coral lamp hung down the road beyond June 26th, on the camera's mirror line over the long span. Its reflection runs up the satin steel toward the camera, the way low
+     sun runs up a wet road, so the long span carries one sharp specular streak along its length */
+  { const lamp = new THREE.PointLight(0xffa878, 1.6, 0, 2); lamp.position.set(-0.7, Y0 + 0.66, -0.13); lamp.castShadow = false; R.scene.add(lamp); }
+  /* THE STUDIO'S REFLECTIONS, re-made for felt: a violet dome over a violet floor, one warm softbox low on the key's side and a
+     rose strip behind, so brass and steel reflect the room they stand in rather than the sweep's coral floor */
+  { const env = new THREE.Scene(), kd = KEY.az * Math.PI / 180;
+    env.add(new THREE.Mesh(new THREE.SphereGeometry(30, 48, 24), new THREE.ShaderMaterial({ side: THREE.BackSide,
+      vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: 'varying vec3 vP; void main(){ vec3 lo = vec3(0.26,0.26,0.30), mid = vec3(0.56,0.57,0.62), hi = vec3(0.30,0.30,0.36); vec3 c = vP.y > 0.0 ? mix(mid, hi, smoothstep(0.0, 0.9, vP.y)) : mix(mid, lo, smoothstep(0.0, -0.4, vP.y)); gl_FragColor = vec4(c, 1.0); }' })));
+    const pan = (pw, ph, c, i, p) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(i), side: THREE.DoubleSide })); m.position.set(...p); m.lookAt(0, 0, 0); env.add(m); };
+    pan(12, 4, 0xffd890, 3.2, [Math.sin(kd) * 13, 3.5, Math.cos(kd) * 13]);
+    pan(14, 1.2, 0xffa8d0, 1.4, [-Math.sin(kd) * 12, 6, -Math.cos(kd) * 12]);
+    pan(12, 4, 0xe8dcff, 0.9, [0, 9, 8]);
+    const pm = new THREE.PMREMGenerator(R.renderer); R.scene.environment = pm.fromScene(env, 0.02).texture; pm.dispose();
+    if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = 1.0; }
+
+  /* contact: a soft violet pool under each block and a tight line along the rule's edges where steel presses the felt */
+  blocks.forEach((b) => TXT.contact(R, b, { y: Y0 + 0.0005, opacity: 0.5 }));
+  { const pt = CH.canvasTex(THREE, 128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.55, 'rgba(255,255,255,0.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
+    const pool = (u, z, sx, sz, op) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: pt, color: 0x1a0f48, transparent: true, opacity: op, depthWrite: false }));
+      m.material.userData.txSurface = false; m.userData.txBevel = false; m.rotation.x = -Math.PI / 2; m.scale.set(sx, sz, 1); m.position.set(u * P, 0.0004, z); m.renderOrder = 2; rule.add(m); };
+    const strip = CH.canvasTex(THREE, 8, 128, (g) => { const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 8, 128); });
+    [-1, 1].forEach((sd) => [[0.03, 0.5], [0.009, 0.8]].forEach(([wd, op]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: strip, color: 0x1c0c52, transparent: true, opacity: op, depthWrite: false }));
+      m.material.userData.txSurface = false; m.userData.txBevel = false; m.rotation.x = -Math.PI / 2; m.scale.set((END - START) * P, wd, 1); m.position.set((START + END) / 2 * P, 0.0004, sd * hw); m.renderOrder = 2; rule.add(m); }));
+    blocks.forEach((b) => { pool(b.userData.day, -LIP / 2, 0.06, BD * 1.1, 0.6); }); }
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { sel: '#hook', a: 0.62, fade: 200 });
+  CH.seat(cx, { sel: '.count', a: 0.45, fade: 80 });
+  CH.seat(cx, { sel: '.dek', a: 0.52, fade: 170 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.36, height: 200 });
+  TXDECK.finish(cx);
+  document.body.dataset.weekly = weekly;
+  document.body.dataset.notch = CH.project(THREE, R, new THREE.Vector3(nx, 0, hw).applyMatrix4(rule.matrixWorld).toArray()).map(Math.round).join(':');
+  return true;
+})();
+</script>
+</body>
+</html>

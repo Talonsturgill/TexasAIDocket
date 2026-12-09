@@ -1,0 +1,74 @@
+{
+ "lens": "integrity",
+ "round": 1,
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.5,
+   "why": "Each frame its own picture with real material and light. Slides 1, 5 and 9 strong. Slide 2's glass jar and type on a band, slide 7's generic pages and unexplained dome with a dead bottom third, slide 8's notch unfindable at 432 px, slide 4's mannequins."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 8.0,
+   "why": "The spine holds, the accent means only the signer's ink as declared, and the ink motif changes state across 1, 3, 4, 6 and 9."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 5.5,
+   "why": "Every numeral recomputes. The stretches are real. The cover's 'signing a Texas court filing' and slide 9's 'a signature on a Texas filing' state a universal the claims don't support, since c5 is the civil rule and c7 the appellate rules, and c28 shows a federal court in Texas has its own rule. Slide 3's 'In a trial court' carries the same overreach. Slide 5's 'Lesser sanctions come first' generalizes c15. Quotes for c13, c15 and c21 stop before words the slides lean on. The first comment cites CCA claims under the Supreme Court order's title."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 7.5,
+   "why": "What, who, when and the deadline are named, and 5 and 6 make the stakes concrete. What a reader can do is thin, and the self-represented Texan is only a line of dek."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "The cover hook is strong and 2 pays at once. Slide 4 repeats slide 1's dek. The procedural history comes after the sanctions."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Clean and house compliant, but it reads like a careful summary of a court order with little Texas specificity."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "The paper, ink and walnut vocabulary is fresh. It is the second watch-tone deck in a week."
+  }
+ ],
+ "weighted_score": 7.01,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Name the set the rule binds in the cover and close headlines, back it with a claim quoting the rules' scope, and rewrite slide 5's lesser sanctions line to cover only what c15 says.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "problem": "The glass volume reads as a jar, and the headline sits on a flat purple band.",
+   "fix": "Model the glass reporter with the neighbours' spine geometry and carry the shelves to the bottom edge so the type sits in shadow."
+  },
+  {
+   "slide": 7,
+   "problem": "Two generic pages and an unexplained copper dome, a dead bottom third, nothing marking the two courts apart.",
+   "fix": "Bring the camera to table height with the dais and flags behind, swap the dome for a blind embossed seal, and let the table run off the bottom edge."
+  },
+  {
+   "slide": 8,
+   "problem": "The notch is a few white pixels and the felt is a mottled field.",
+   "fix": "Cut a real machined V notch with a raking key and pull the camera in on the short span."
+  },
+  {
+   "slide": 4,
+   "problem": "The lawyers are stiff mannequins.",
+   "fix": "Crop at the shoulders so the frame is hands, filing and lamps."
+  }
+ ]
+}

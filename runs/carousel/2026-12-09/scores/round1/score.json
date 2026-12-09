@@ -1,0 +1,220 @@
+{
+ "weighted_score": 7.24,
+ "judges": [
+  7.01,
+  7.28,
+  7.39
+ ],
+ "spread": 0.38,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.0,
+   "weight": 0.22,
+   "judges": [
+    7.5,
+    6.7,
+    7.0
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.5,
+   "weight": 0.12,
+   "judges": [
+    8.0,
+    7.5,
+    7.5
+   ]
+  },
+  "claim_integrity": {
+   "score": 7.5,
+   "weight": 0.2,
+   "judges": [
+    5.5,
+    7.5,
+    8.0
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.5,
+   "weight": 0.16,
+   "judges": [
+    7.5,
+    8.0,
+    7.5
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.3,
+    7.0
+   ]
+  },
+  "voice": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.0,
+    7.0
+   ]
+  },
+  "variety": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.0,
+    7.5
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 1 refused on the threshold, not on a fault, and scored 7.01 against a 8.0 bar. That dissent is carried in the median",
+  "judge 2 refused on the threshold, not on a fault, and scored 7.28 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 7.39 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 1,
+   "score": 7.01,
+   "reason": "judge 1 refused on the threshold, not on a fault, and scored 7.01 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 2,
+   "score": 7.28,
+   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.28 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 3,
+   "score": 7.39,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.39 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "contested": [
+  "claim_integrity"
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The glass volume reads as a jar, and the headline sits on a flat purple band.",
+     "fix": "Model the glass reporter with the neighbours' spine geometry and carry the shelves to the bottom edge so the type sits in shadow."
+    },
+    {
+     "judge": 2,
+     "problem": "The glass volume reads as a pink banded jar with stray slabs, in one clipped red hue.",
+     "fix": "Model the ghost on the neighbours' rounded spine silhouette with IOR transmission and a rim highlight, and rake a coral key so the spines turn to violet shade."
+    },
+    {
+     "judge": 3,
+     "problem": "Type on a flat purple plate. The glass volume reads as a pink cylinder at feed size, and the frame is a red monochrome outside the paper and ink code.",
+     "fix": "Pull the camera back and down so the bay ends in a lit walnut floor or desk that gives the type real quiet, and make the glass volume clear glass with a cool rim and visible refraction."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The lawyers are stiff mannequins.",
+     "fix": "Crop at the shoulders so the frame is hands, filing and lamps."
+    },
+    {
+     "judge": 2,
+     "problem": "Full-figure mannequins with plastic suits own the frame, a clipped red lamp floats at the left edge, and the cyan mark is a few pixels.",
+     "fix": "Reframe to a low close shot of the desk with the standing attorney's finger on one citation row and the signer's pen laying a large cyan mark, faces cropped, the left lamp deleted."
+    },
+    {
+     "judge": 3,
+     "problem": "Stiff mannequins with blank faces. The red lamp at the left edge is cut off.",
+     "fix": "Crop tighter onto the hands and the filing, with faces in partial shadow, and drop or reframe the left lamp."
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Two generic pages and an unexplained copper dome, a dead bottom third, nothing marking the two courts apart.",
+     "fix": "Bring the camera to table height with the dais and flags behind, swap the dome for a blind embossed seal, and let the table run off the bottom edge."
+    },
+    {
+     "judge": 2,
+     "problem": "A hard dark maroon strip runs behind the footer, the far order blooms, and the two courts aren't told apart.",
+     "fix": "Carry the walnut under the footer and delete the strip, give each order a distinguishing seal or header in its folder's colour, and add a contact shadow under the near folder."
+    },
+    {
+     "judge": 3,
+     "problem": "Hard footer strip and red band at the bottom. The brass knob reads as a button, and the two courts aren't told apart.",
+     "fix": "Remove the footer band artifact, replace the knob with a blind embossed seal on each page, and give the two orders distinct cover stock."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The notch is a few white pixels and the felt is a mottled field.",
+     "fix": "Cut a real machined V notch with a raking key and pull the camera in on the short span."
+    },
+    {
+     "judge": 2,
+     "problem": "Translucent violet rule on a blotchy field, under half the frame.",
+     "fix": "Opaque cool grey steel, camera down to the short end so the December 4th and January 1st blocks and the notch are large."
+    },
+    {
+     "judge": 3,
+     "problem": "The notch is invisible at feed size, and the January 1st stop is cropped by the top right edge.",
+     "fix": "Pull the orthographic frame in so all three stops sit inside the frame, and cut the notch deeper with a bright specular edge."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 3,
+     "problem": "The close leaves out the planned Texan and reads as a desk product shot, and the calendar base seems to hover.",
+     "fix": "Put the seated resident over the shoulder in the right foreground holding the signed filing, seat the calendar base with a contact shadow and add a kitchen cue."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Flat untextured violet blotter over the upper 60 percent, and leaves with no thickness or curl.",
+     "fix": "Drop the camera so leaf edges show curl and thickness on felt with nap, staged notice, reply, order."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 1,
+ "rounds": 1,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 1,
+ "rung": 8.0,
+ "work_order": "no judge found a hard fail, and the median 7.24 is under this round's rung of 8.0. KEEP EDITING: fix the judges' named defects, re-render and re-score. At the round cap the finished deck ships whatever it scored. Start with the frames the judges charge the art for, in this order, slides 2, 4, 7, 8, 9, 6 (`artwork_weakest_frames`), one concrete change each",
+ "craft_floor": "pending, because a deck under its rung is sent back by the work order first"
+}

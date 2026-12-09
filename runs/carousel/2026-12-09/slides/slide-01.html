@@ -1,0 +1,254 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-09, frame 1 of 9, THE SIGNATURE LINE. A 50 cm macro at a low three quarter on the last page of a filing
+     lying on a walnut desk at dusk: a plum fountain pen just laid down, the signature on the line still wet in cyan and
+     ending in a bead of ink under the nib, and in the margin above it one cyan tick beside each of the citation rows the
+     signer checked, the tick count read from FIG.certified_civil and checked. A brass lamp low on the left rakes the
+     paper's tooth; the violet dusk wall behind is the quiet the headline sits in. Cyan is only the signer's ink. Greeked
+     rows only, nothing legible, no seal, no logo. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:150px; width:920px; text-align:left">From January 1st, 2027, signing a Texas civil or appellate filing vouches for it</h1>
+<p class="dek" data-follow="26" style="left:82px; width:860px; font-size:29px; line-height:1.38; text-align:left">The signer verified its accuracy, including that its legal citations, quotations and holdings are not fabricated. Or the signer ensured another attorney verified it.</p>
+<script>window.FIG = {"certified_civil": 3};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-09-signatureline-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 30;
+const KEY = { az: -74, el: 11 };            /* the lamp's side: low, warm, from the left */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The signature line", counter: "01 / 09", src: "c4 c5 c6", fit: { min: 62, max: 84, maxLines: 3 } });
+  const FIG = window.FIG, NT = FIG.certified_civil;
+  if (!(Number.isInteger(NT) && NT > 0 && NT < 8)) throw new Error('FIG.certified_civil must be a small positive integer, got ' + NT);
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.02, far: 40, fog: 0 });
+  const M = (k, p) => K.mat(k, p, true);
+  const rng = CH.rng(120901);
+
+  /* ---- THE ROOM: a small chambers office at dusk, violet plaster, the window on the left out of shot ---- */
+  const RW = 4, RD = 4, RH = 3;
+  TXT.interior(R, { w: RW, d: RD, h: RH, floor: 'concrete', wall: 0x5a46b8, trim: 0x2a1f60, window: 'left', windowColor: 0xffb48a, windowI: 1.6, ceiling: false, light: 0.6 });
+
+  /* ---- THE DESK, walnut, pushed toward the back wall ---- */
+  const DZ = -RD / 2 + 0.62;
+  const desk = K.make('desk', { wood: 0x7c3b1f, pedestal: 'both', pulls: 'brushed' });
+  desk.position.set(0, 0, DZ); TXT.add(R, desk);
+  const TOP = 0.76;
+  { const bb = new THREE.Box3().setFromObject(desk); if (Math.abs(bb.max.y - TOP) > 0.01) throw new Error('desk top at ' + bb.max.y.toFixed(3) + ', expected ' + TOP); }
+
+  /* ---- THE FILING: a few pages under, the last page on top, squared a little off the stack ---- */
+  const LX = 0.055, LZ = DZ - 0.1, LYAW = -0.18;
+  const under = [];
+  for (let k = 0; k < 3; k++) {
+    const p = K.make('filing_leaf', { rows: 24, seed: 30 + k, curl: 0.002, top: 120 });
+    p.position.set(LX + [0.006, -0.004, 0.003][k], TOP + 0.0004 * k, LZ + [0.007, 0.004, -0.002][k]); p.rotation.y = LYAW + [0.06, -0.035, 0.02][k];
+    TXT.add(R, p); under.push(p);
+  }
+  /* the last page: a short body, then FIG.certified_civil indented citation rows directly above the signature block */
+  const TICK_ROWS = []; for (let i = 0; i < NT; i++) TICK_ROWS.push(10 + i * 2);
+  const leaf = K.make('filing_leaf', { rows: 15, marginTicks: NT, tickRows: TICK_ROWS, sigLines: 1, sigNames: true, curl: 0.003, seed: 9, top: 140 });
+  /* THE PAGE AS THIS BEAT READS IT, printed on the sheet: body rows, a gap, the cited rows indented, then the signature rule and
+     the typed name block under it. Greeked blocks only, nothing legible. Rows in texture px of 1024 x 1322. */
+  const PW = 0.216, PD = 0.279, TXW = 1024, TXH = 1322;
+  const CITE_Y = [], CITE_X = 214, SIG_Y = Math.round((0.085 + PD / 2) / PD * TXH), SIG_X0 = Math.round((0.04 - 0.055 + PW / 2) / PW * TXW), SIG_X1 = Math.round((0.04 + 0.055 + PW / 2) / PW * TXW);
+  for (let i = 0; i < NT; i++) CITE_Y.push(SIG_Y - 104 - (NT - 1 - i) * 94);
+  { const pr = CH.rng(909);
+    const tex = CH.canvasTex(THREE, TXW, TXH, (g, w, h) => {
+      g.fillStyle = '#f3e7d6'; g.fillRect(0, 0, w, h);
+      for (let k = 0; k < 9000; k++) { g.fillStyle = 'rgba(120,96,70,' + (pr() * 0.05).toFixed(3) + ')'; g.fillRect(pr() * w, pr() * h, 2, 2); }
+      const row = (y, x0, x1) => { let x = x0; while (x < x1) { const ww = 18 + pr() * 70; g.fillStyle = 'rgba(58,58,68,' + (0.55 + pr() * 0.2).toFixed(2) + ')'; g.fillRect(x, y, Math.min(ww, x1 - x), 12); x += ww + 12; } };
+      const bodyRows = Math.floor((CITE_Y[0] - 90 - 140) / 44);
+      for (let i = 0; i < bodyRows; i++) row(140 + i * 44, 130 + (i % 6 === 0 ? 40 : 0), 894 - (i === bodyRows - 1 ? 300 : pr() * 40));
+      CITE_Y.forEach((y, i) => row(y, CITE_X, 894 - 120 - pr() * 160));
+      g.fillStyle = 'rgba(52,48,62,0.9)'; g.fillRect(SIG_X0, SIG_Y - 2, SIG_X1 - SIG_X0, 5);
+      row(SIG_Y + 26, SIG_X0, SIG_X0 + 300); });
+    const lm = leaf.children[0]; lm.material.map = tex; lm.material.needsUpdate = true;
+    /* the chassis rule and name block are replaced by the ones printed on the sheet, so the ink always lies over the rule */
+    leaf.userData.lines.forEach((l) => { l.visible = false; });
+    leaf.children.forEach((c) => { if (c.isMesh && c.material && c.material.name === 'sl-greek') c.visible = false; }); }
+  leaf.position.set(LX, TOP + 0.0016, LZ); leaf.rotation.y = LYAW;
+  TXT.add(R, leaf);
+  if (leaf.userData.ticks.length !== NT) throw new Error('the page draws ' + leaf.userData.ticks.length + ' ticks, FIG.certified_civil says ' + NT);
+  if (leaf.userData.lines.length !== 1) throw new Error('one signature line expected');
+
+  /* THE NEAR CORNER LIFTS: the page's near left corner curls up off the stack, a seeded lift on the leaf's own vertices */
+  const CORNER = [-0.108, 0.1395], CR = 0.085, CL = 0.016;
+  const cornerLift = (x, z) => { const d = Math.hypot(x - CORNER[0], z - CORNER[1]) / CR; return d >= 1 ? 0 : CL * Math.pow(1 - d, 2.4); };
+  { const lm = leaf.children[0], pa = lm.geometry.attributes.position;
+    if (!lm.isMesh || pa.count < 500) throw new Error('filing_leaf sheet mesh not found');
+    for (let i = 0; i < pa.count; i++) pa.setY(i, pa.getY(i) + cornerLift(pa.getX(i), pa.getZ(i)));
+    pa.needsUpdate = true; lm.geometry.computeVertexNormals();
+    /* THE BOND'S TOOTH: a fine fibre bump, so the grazing key catches the paper */
+    const tooth = CH.canvasTex(THREE, 1024, 1322, (g, w, h) => { g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
+      for (let k = 0; k < 60000; k++) { const v = Math.floor(90 + rng() * 80); g.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; g.fillRect(rng() * w, rng() * h, 1 + rng() * 2, 1 + rng() * 2); }
+      for (let k = 0; k < 2500; k++) { const x = rng() * w, y = rng() * h, a = rng() * Math.PI, l = 4 + rng() * 14; g.strokeStyle = 'rgba(' + (rng() < 0.5 ? '60,60,60' : '200,200,200') + ',0.5)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); } });
+    tooth.colorSpace = THREE.NoColorSpace;
+    lm.material.bumpMap = tooth; lm.material.bumpScale = 1.6; lm.material.roughness = 0.9; lm.material.color.setRGB(0.86, 0.8, 0.82); if ('specularIntensity' in lm.material) lm.material.specularIntensity = 0.25; lm.material.needsUpdate = true; }
+  /* the page's own height at a local point, the filing_leaf's curl formula plus the corner lift, so ink lies ON the sheet */
+  const paperY = (x, z) => { const u = x / 0.216 + 0.5, v = z / 0.279 + 0.5; return 0.0004 + 0.003 * (Math.pow(u, 3) * 0.6 + Math.pow(1 - v, 4) * 0.5) + 0.0003 * Math.sin(u * 9 + 9) + cornerLift(x, z); };
+  /* the ticks drawn bolder, so each check reads at feed size: the chassis ticks, scaled about their own centre */
+  leaf.userData.ticks.forEach((t, i) => { t.position.z = -PD / 2 + PD * (CITE_Y[i] + 6) / TXH; t.position.y = 0; t.children.forEach((a) => { a.scale.z = 1.9; a.scale.y = 1.5; }); t.scale.set(1.8, 1, 2.35); t.position.x = -PW / 2 + CITE_X / TXW * PW - 0.0125; t.position.y = paperY(t.position.x, t.position.z) + 0.0007; });
+  { const zs = leaf.userData.ticks.map((t) => t.position.z), want = CITE_Y.map((y) => -PD / 2 + PD * (y + 6) / TXH);
+    if (zs.length !== NT || zs.some((z, i) => Math.abs(z - want[i]) > 1e-9)) throw new Error('a tick is not seated on its citation row'); }
+  /* ---- THE SIGNATURE, still wet: a cyan stroke along the line that stops where the nib was lifted, pooled in a bead ---- */
+  const inkM = CH.accentMat(K);
+  /* wet ink reads as the deck's declared accent: an unlit ink colour, so the lamp's glare never washes it toward white (layout_check measures it) */
+  const inkFlat = new THREE.MeshBasicMaterial({ color: 0x1eb6f0, toneMapped: false });
+  /* the ink renders at the deck's declared accent: lit mostly by itself, little clearcoat glare (layout_check measures it) */
+  const SIG_END = 0.052;
+  { /* ONE WET STROKE: a capital's tall loop, then a single flowing run of falling waves to the nib, lifted nowhere */
+    const ctrl = [[-0.016, 0.0835], [-0.012, 0.0745], [-0.006, 0.0665], [-0.0015, 0.0705], [-0.006, 0.0815], [-0.0115, 0.0868], [-0.003, 0.0858],
+      [0.006, 0.0772], [0.0125, 0.0812], [0.018, 0.0848], [0.0245, 0.0782], [0.031, 0.0818], [0.037, 0.0842], [0.043, 0.0800], [0.049, 0.0822], [SIG_END, 0.0828]];
+    const cv = new THREE.CatmullRomCurve3(ctrl.map(([x, z]) => new THREE.Vector3(x, 0, z)), false, 'centripetal');
+    const pts = cv.getPoints(400).map((p) => new THREE.Vector3(p.x, paperY(p.x, p.z) + 0.00045, p.z)), n = pts.length - 1;
+    /* ONE TAPERED SCRIPT: a tube whose every ring is scaled by the pen's pressure, entering thin, swelling on the down strokes,
+       and laid flat on the sheet (rings squashed vertically) so it reads as ink, not wire */
+    const path = new THREE.CatmullRomCurve3(pts), SEG = 900, RS = 10, R0 = 0.00108;
+    const tg = new THREE.TubeGeometry(path, SEG, R0, RS, false), tp = tg.attributes.position, c = new THREE.Vector3();
+    for (let i = 0; i <= SEG; i++) { const t = i / SEG; path.getPointAt(t, c);
+      const press = Math.min(1, t / 0.07) * (0.62 + 0.5 * Math.pow(Math.sin(t * Math.PI * 7.5 + 0.4), 2)) * (t > 0.94 ? 1 + (t - 0.94) * 5 : 1);
+      for (let j = 0; j <= RS; j++) { const k = i * (RS + 1) + j; tp.setXYZ(k, c.x + (tp.getX(k) - c.x) * press, c.y + (tp.getY(k) - c.y) * press * 0.4, c.z + (tp.getZ(k) - c.z) * press); } }
+    tp.needsUpdate = true; tg.computeVertexNormals();
+    const sig = new THREE.Mesh(tg, inkM); sig.userData.txBevel = false; leaf.add(sig);
+    const bead = new THREE.Mesh(new THREE.SphereGeometry(0.0024, 32, 20), inkM);
+    bead.scale.set(1.15, 0.42, 1.0); bead.position.set(SIG_END + 0.0008, paperY(SIG_END, pts[n].z) + 0.0007, pts[n].z); bead.userData.txBevel = false; leaf.add(bead);
+    leaf.userData.bead = bead; }
+
+  /* ---- THE PEN, laid down on the page with its nib at the end of the wet stroke ---- */
+  const pen = K.make('fountain_pen', { capped: false, posted: true, wet: true });
+  const PYAW = 2.55, TILT = 0.032;
+  pen.rotation.order = 'YXZ'; pen.rotation.set(0, PYAW, -TILT);
+  TXT.add(R, pen);
+  { leaf.updateMatrixWorld(true); const want = leaf.userData.bead.getWorldPosition(new THREE.Vector3());
+    pen.position.set(0, 0, 0); pen.updateMatrixWorld(true);
+    const tip = pen.userData.tip.getWorldPosition(new THREE.Vector3());
+    pen.position.set(want.x - tip.x, 0, want.z - tip.z); pen.updateMatrixWorld(true);
+    const bb = new THREE.Box3().setFromObject(pen, true);
+    pen.position.y += (TOP + 0.0024) - bb.min.y; pen.updateMatrixWorld(true);
+    document.body.dataset.penTip = pen.userData.tip.getWorldPosition(new THREE.Vector3()).toArray().map((v) => v.toFixed(4)).join(','); }
+
+
+  /* the veneer seen at a low angle: full anisotropic filtering so the grain stays grain rather than streaks */
+  desk.traverse((m) => { if (m.isMesh && m.material) [].concat(m.material).forEach((mt) => ['map', 'roughnessMap', 'bumpMap', 'normalMap'].forEach((k) => { if (mt[k]) { mt[k].anisotropy = 16; mt[k].needsUpdate = true; } })); });
+
+  /* ---- the camera: a 50 cm macro at a low three quarter, the nib in the lower middle, the desk's far edge under the dek ---- */
+  leaf.updateMatrixWorld(true);
+  const NIB = leaf.userData.bead.getWorldPosition(new THREE.Vector3()).toArray();
+  const FROM = [NIB[0] + 0.1, NIB[1] + 0.15, NIB[2] + 0.36];
+  /* the desk's far edge sits a clear 70 px under the dek, so no edge strikes the type */
+  const dekB = document.querySelector('.dek').getBoundingClientRect().bottom, BACK = [LX, TOP, DZ - 0.38];
+  let SY = 1060;
+  /* the near left corner, lifted, has to stand inside the frame: slide the nib's screen x until the corner sits 70 px in */
+  const CW = leaf.localToWorld(new THREE.Vector3(CORNER[0], CL, CORNER[1])).toArray();
+  let SX = 610;
+  for (let rr = 0; rr < 6; rr++) {
+    for (let it = 0; it < 12; it++) { CH.aim(THREE, R, TXT, FROM, NIB, SX, SY, FOV); SY += (dekB + 125 - CH.project(THREE, R, BACK)[1]) * 0.9; }
+    SX = Math.min(820, Math.max(420, SX + (70 - CH.project(THREE, R, CW)[0]) * 0.9)); }
+  for (let it = 0; it < 12; it++) { CH.aim(THREE, R, TXT, FROM, NIB, SX, SY, FOV); SY += (dekB + 125 - CH.project(THREE, R, BACK)[1]) * 0.9; }
+  CH.aim(THREE, R, TXT, FROM, NIB, SX, SY, FOV);
+  document.body.dataset.corner = CH.project(THREE, R, CW).map((v) => v.toFixed(0)).join(',') + ' sx ' + SX.toFixed(0);
+  document.body.dataset.nibY = SY.toFixed(1);
+  /* a screen point carried onto a world plane (axis 'y' or 'z' at value v), so the room is built where the picture wants it */
+  const onPlane = (sx, sy, axis, v) => { R.camera.updateMatrixWorld(true);
+    const o = R.camera.position.clone(), d = new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0.5).unproject(R.camera).sub(o).normalize();
+    const t = (v - o[axis]) / d[axis]; return o.add(d.multiplyScalar(t)); };
+  const hyL = CH.project(THREE, R, [-0.7, TOP, DZ - 0.38])[1], hyR = CH.project(THREE, R, [0.7, TOP, DZ - 0.38])[1];
+
+  /* ---- THE LAMP, brass, at the back left of the desk, its plum shade turned to the page and its coral pool on the desk ---- */
+  const lamp = K.make('desk_lamp', { reach: 0.26, lift: 0.3, light: 0.7, color: 0xff8a5a, angle: 0.8, shadeColor: 0xc0506e });
+  { const b = onPlane(250, Math.min(hyL, hyR) + 30, 'y', TOP); lamp.position.set(Math.max(-0.7, b.x), TOP, Math.max(DZ - 0.3, Math.min(DZ - 0.12, b.z))); }
+  lamp.rotation.y = Math.atan2(LX - lamp.position.x, LZ - lamp.position.z) - 0.35;
+  TXT.add(R, lamp);
+  document.body.dataset.lamp = lamp.position.toArray().map((v) => v.toFixed(3)).join(',');
+
+  /* ---- THE WINDOW in the back wall: a painted frame, four lights, a rose dusk sky beyond ---- */
+  { const WZ = -RD / 2 + 0.1 + 0.002, w0 = onPlane(470, 300, 'z', WZ), ww = 1.0, wh = 1.3, y0 = TOP + 0.035, xc = w0.x + ww / 2;
+    const sky = CH.canvasTex(THREE, 512, 700, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(0, '#4a2f9e'); gr.addColorStop(0.45, '#9a5ab8'); gr.addColorStop(0.78, '#e88aa8'); gr.addColorStop(1, '#ffb08a'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      for (let k = 0; k < 7; k++) { const y = h * (0.25 + rng() * 0.5); g.fillStyle = 'rgba(255,190,200,' + (0.12 + rng() * 0.12) + ')'; g.beginPath(); g.ellipse(rng() * w, y, 80 + rng() * 160, 6 + rng() * 10, 0, 0, Math.PI * 2); g.fill(); }
+      g.fillStyle = 'rgba(60,30,90,0.75)'; let x = 0; while (x < w) { const bw = 20 + rng() * 50, bh = 20 + rng() * 70; g.fillRect(x, h - bh, bw, bh); x += bw + 2; } });
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry(ww, wh), new THREE.MeshBasicMaterial({ map: sky }));
+    pane.material.color.setScalar(0.92); pane.material.userData.txSurface = false; pane.userData.txBevel = false;
+    pane.position.set(xc, y0 + wh / 2, WZ); R.scene.add(pane);
+    const fm = M('painted-window-frame', { color: 0x3b2470, metalness: 0, roughness: 0.55, clearcoat: 0.3 });
+    const bar = (bw, bh, x, y, d) => { const m = TXT.roundedBox(bw, bh, d || 0.05, 0.008, fm); m.position.set(x, y, WZ + (d || 0.05) / 2); m.castShadow = false; m.receiveShadow = true; R.scene.add(m); };
+    bar(ww + 0.12, 0.06, xc, y0 - 0.01); bar(ww + 0.12, 0.06, xc, y0 + wh + 0.01);
+    bar(0.06, wh + 0.12, xc - ww / 2 - 0.01, y0 + wh / 2); bar(0.06, wh + 0.12, xc + ww / 2 + 0.01, y0 + wh / 2);
+    bar(0.03, wh, xc, y0 + wh / 2, 0.035); bar(ww, 0.03, xc, y0 + wh * 0.52, 0.035);
+    bar(ww + 0.22, 0.03, xc, y0 - 0.05, 0.12);
+    document.body.dataset.window = [xc.toFixed(3), y0.toFixed(3)].join(','); }
+
+  /* ---- THE LIGHT: the coral key low from the left, violet fill, a rose rim from behind ---- */
+  const spec = CH.rigSpec(W, 1.6, 4096);
+  spec.key = Object.assign({}, spec.key, { color: 0xff9a78, i: 3.0, radius: 0.5 });
+  spec.rim = Object.assign({}, spec.rim, { color: 0xffa6cc, i: 1.1 });
+  spec.fill = Object.assign({}, spec.fill, { color: 0x7a5ad8, i: 0.5 });
+  spec.ambient = { color: 0x6a52c8, i: 0.26 };
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts([LX, TOP, LZ], { distance: 4, shadowFar: 12, normalBias: 0.002 }), { light: KEY }));
+  CH.unacne(R, 0.0015);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.camera.near = 0.1; l.shadow.bias = -0.0002; l.shadow.camera.updateProjectionMatrix(); } });
+  R.scene.add(new THREE.HemisphereLight(0xb79cff, 0x5a2a3a, 0.3));
+
+  /* a coloured environment: rose dusk dome, a coral panel on the key's side, a pink rim strip behind. No cyan in it. */
+  { const env = new THREE.Scene();
+    env.add(new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide,
+      vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: 'varying vec3 vP; void main(){ vec3 lo = vec3(0.32,0.14,0.22), mid = vec3(0.62,0.36,0.62), hi = vec3(0.30,0.22,0.66); vec3 c = vP.y > 0.0 ? mix(mid, hi, smoothstep(0.0, 0.8, vP.y)) : mix(mid, lo, smoothstep(0.0, -0.5, vP.y)); gl_FragColor = vec4(c, 1.0); }' })));
+    const a = KEY.az * Math.PI / 180, e = KEY.el * Math.PI / 180, D = [Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)];
+    const pan = (pw, ph, c, i, p) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(i), side: THREE.DoubleSide })); m.position.set(...p); m.lookAt(0, 0, 0); env.add(m); };
+    pan(8, 5, 0xffb08a, 3.0, [D[0] * 14, D[1] * 14 + 2, D[2] * 14]);
+    pan(14, 1.4, 0xffa0c8, 1.6, [4, 6, -11]);
+    const pm = new THREE.PMREMGenerator(R.renderer); R.scene.environment = pm.fromScene(env, 0.02).texture; pm.dispose();
+    if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = 0.42; }
+
+  /* contact where things meet: a soft occlusion pool under the pen, the lamp base and the books, low under the paper */
+  { const pt = CH.canvasTex(THREE, 128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
+    const pool = (x, y, z, sx, sz, op, ry, col) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: pt, color: col || 0x2a1040, transparent: true, opacity: op, depthWrite: false }));
+      m.material.userData.txSurface = false; m.userData.txBevel = false; m.rotation.x = -Math.PI / 2; m.rotation.z = ry || 0; m.scale.set(sx, sz, 1); m.position.set(x, y, z); m.renderOrder = 2; R.scene.add(m); };
+    /* under the pen, along its length */
+    const pd = new THREE.Vector3(Math.cos(PYAW), 0, -Math.sin(PYAW)), tip = pen.userData.tip.getWorldPosition(new THREE.Vector3());
+    for (let k = 0; k < 6; k++) { const s = 0.015 + k * 0.022; pool(tip.x - pd.x * s, TOP + 0.0021, tip.z - pd.z * s, 0.034, 0.016, 0.22, PYAW, 0x3a1238); }
+    pool(lamp.position.x, TOP + 0.0006, lamp.position.z, 0.24, 0.24, 0.55);
+    /* the stack's own soft violet contact, a blurred sheet-shaped shade falling away from the key */
+    { const st = CH.canvasTex(THREE, 256, 320, (g, w, h) => { g.filter = 'blur(10px)'; g.fillStyle = '#fff'; g.fillRect(28, 28, w - 56, h - 56); g.filter = 'none'; });
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(0.216 * 1.24, 0.279 * 1.19), new THREE.MeshBasicMaterial({ map: st, color: 0x2a0b5e, transparent: true, opacity: 0.78, depthWrite: false }));
+      m.material.userData.txSurface = false; m.userData.txBevel = false; m.rotation.x = -Math.PI / 2; m.rotation.z = LYAW; m.position.set(LX + 0.004, TOP + 0.0002, LZ - 0.003); m.renderOrder = 1; R.scene.add(m); }
+    /* under the lifted corner, a fainter shade where the curl stands off the stack */
+    { const c = leaf.localToWorld(new THREE.Vector3(CORNER[0] + 0.02, 0, CORNER[1] - 0.02)); pool(c.x + 0.006, TOP + 0.0021, c.z, 0.06, 0.05, 0.3, LYAW, 0x2a0e5a); } }
+
+  /* every mesh in the signer's ink takes the unlit accent */
+  { let n = 0; R.scene.traverse((m) => { if (m.isMesh && m.material === inkM) { m.material = inkFlat; n++; } }); document.body.dataset.inkMeshes = n; }
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  /* THE LENS AT 50 CM: everything past the desk's far edge falls out of focus, a soft ramp across the edge itself */
+  { const art = document.getElementById('art'), c2 = document.createElement('canvas'); c2.width = art.width; c2.height = art.height;
+    const g2 = c2.getContext('2d'), y0 = Math.min(hyL, hyR) * 2 - 40, y1 = Math.max(hyL, hyR) * 2 + 120;
+    g2.filter = 'blur(12px)'; g2.drawImage(art, 0, 0); g2.filter = 'none';
+    const m = g2.createLinearGradient(0, y0, 0, y1); m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+    g2.globalCompositeOperation = 'destination-in'; g2.fillStyle = m; g2.fillRect(0, 0, c2.width, c2.height);
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(c2, 0, 0); cx.restore(); }
+  CH.seat(cx, { a: 0.5, fade: 220 });
+  CH.seat(cx, { sel: '#site', a: 0.62, fade: 80 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.4, height: 210 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

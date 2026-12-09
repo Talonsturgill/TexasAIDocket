@@ -27,6 +27,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-06 · The TexAmericas Center's own board documents did not answer, so whether the Potentia land sale closed is unconfirmed. The trade press account of the project reads as before.
 - 2026-12-07 · The TexAmericas Center board documents still did not answer, so whether the Potentia land sale closed is unconfirmed.
 - 2026-12-08 · The TexAmericas Center board documents still refused this reader, so whether the land sale to Potentia closed remains unconfirmed.
+- 2026-12-09 · TexAmericas Center's board documents refused this reader again, so whether the land sale to Potentia was approved is unconfirmed. A trade magazine's account still reads as quoted.
 
 ## Evidence
 

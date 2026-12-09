@@ -1,0 +1,79 @@
+{
+ "lens": "craft",
+ "round": 1,
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 6.7,
+   "why": "Every frame is a different picture and the spine holds. Strong: 3 (measured relief, fourth row raised, real cast shadow) and 5 (drawers fill the frame, seventh kraft guide). Cover 1 close behind, ticks are flat L bars. Slide 4's mannequins and clipped red lamp, slide 2's pink jar in one clipped red hue, slide 7's hard maroon footer strip and blown far page, slide 8 rule under half the frame on a blotchy field (judge read an earlier render), slide 6 flat violet blotter and leaves with no thickness. Stock greeked dashes on 1, 6, 7 and 9. Slide 9 headline 'In' touches the calendar top bar."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.5,
+   "why": "LOOK V2 palette and type spine intact, accent only the signer's marks, pen and signature motif across 1, 3, 4, 6 and 9. Slide 2 hotter than its neighbours, and 'Two courts, one day' arrives late at 7."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.5,
+   "why": "Every numeral traces to figures.json and recomputes. Slide 2 labels its illustration. The seventh sanction is hard to count at 432 px."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 8.0,
+   "why": "Body, decision, date, duty, consequence and protections all named, self-represented parties on 9, the caption closes on a concrete question."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.3,
+   "why": "The cover earns the swipe, 2 pays at once, 3 to 6 build, 8 to 9 count down. Slide 7 arrives late."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Clean and house compliant. Slide 2's production note sits in reader copy. Little regional texture."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Fresh legal subject with mixed media. Paper, pen and greeked lines carry four of nine frames."
+  }
+ ],
+ "weighted_score": 7.28,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Rebuild slide 4 as a close shot of the two attorneys' hands over the filing with faces out of frame, then make slide 2's ghost a true glass book under a raking coral key.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 4,
+   "problem": "Full-figure mannequins with plastic suits own the frame, a clipped red lamp floats at the left edge, and the cyan mark is a few pixels.",
+   "fix": "Reframe to a low close shot of the desk with the standing attorney's finger on one citation row and the signer's pen laying a large cyan mark, faces cropped, the left lamp deleted."
+  },
+  {
+   "slide": 2,
+   "problem": "The glass volume reads as a pink banded jar with stray slabs, in one clipped red hue.",
+   "fix": "Model the ghost on the neighbours' rounded spine silhouette with IOR transmission and a rim highlight, and rake a coral key so the spines turn to violet shade."
+  },
+  {
+   "slide": 7,
+   "problem": "A hard dark maroon strip runs behind the footer, the far order blooms, and the two courts aren't told apart.",
+   "fix": "Carry the walnut under the footer and delete the strip, give each order a distinguishing seal or header in its folder's colour, and add a contact shadow under the near folder."
+  },
+  {
+   "slide": 8,
+   "problem": "Translucent violet rule on a blotchy field, under half the frame.",
+   "fix": "Opaque cool grey steel, camera down to the short end so the December 4th and January 1st blocks and the notch are large."
+  },
+  {
+   "slide": 6,
+   "problem": "Flat untextured violet blotter over the upper 60 percent, and leaves with no thickness or curl.",
+   "fix": "Drop the camera so leaf edges show curl and thickness on felt with nap, staged notice, reply, order."
+  }
+ ]
+}

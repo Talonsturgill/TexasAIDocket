@@ -52,6 +52,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-29 · Austin's land code amendment for data centers still has no adopted text.
 - 2026-12-02 · The council's land code resolution for data centers still reads as cited, with no adopted amendment yet.
 - 2026-12-05 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-12-09 · Austin's council agenda page still lists the land code resolution as quoted. The city's legislative record refused this reader, so any later step on the code change is unconfirmed.
 
 ## Evidence
 
