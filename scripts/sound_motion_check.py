@@ -4,7 +4,7 @@
 WHY (owner, December 9th, 2026, voice): "we should probably have the Texas one also do sound and
 motion check... the Texas one needs that also." And on the film the night before, which shipped as
 a slideshow: "that's not coding at all... You're literally making a fucking slideshow... Our moat
-is the coding ability." The Alaska publication carries the same check. A video that fails it is
+is the coding ability." A video that fails it is
 remade (the editing loop in `scripts/lean.py`), never posted.
 
 Everything is measured from the rendered file itself, with the ffmpeg and numpy the pipeline
