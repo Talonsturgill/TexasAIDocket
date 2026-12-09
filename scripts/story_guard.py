@@ -76,6 +76,7 @@ where which while who whom why will with would yet you your
 texas texan texans ai artificial intelligence state states city county counties council commission
 commissioners court courts supreme district department office agency board trustees senate house
 legislature lawmakers governor federal national university college school schools isd docket news
+ut
 story sources source read full record update updated week weekly today tonight tomorrow yesterday
 monday tuesday wednesday thursday friday saturday sunday january february march april may june july
 august september october november december jan feb mar apr jun jul aug sep sept oct nov dec
@@ -700,6 +701,8 @@ def self_test():
         _item('2026-12-06', 12, 'linkedin', 'Texas HB 1201 would require frontier AI developers to report "rogue" incidents to the attorney general.'),
         _item('2026-11-29', 9, 'linkedin', 'Old story outside the window about Kodiak trucks in the Permian Basin.'),
         _item('2026-12-06', 15, 'x', 'Texas A&M is using machine learning to read eggshells in commercial hatcheries.'),
+        _item('2026-12-07', 9, 'linkedin', 'RoboTTT, a robot built at UT Austin, learned to play table tennis against people.'),
+        _item('2026-12-04', 9, 'linkedin', 'Researchers at UT Arlington are tracking screwworm flies with a new trap network.'),
     ]
     cases = [
         # (candidate, expected verdict, label)
@@ -716,6 +719,11 @@ def self_test():
         ('ERCOT collected data from 400+ Texas data center projects and asked each to go public.', 'STORY', 'ERCOT data center queue again'),
         ('A Texas A&M AgriLife digital twin of a South Texas cotton field said harvest in June.', 'CLEAR', 'same university, other research'),
         ('A Spring restaurant lost its only server, so the owner, a former Google engineer, built a robot.', 'CLEAR', 'one shared big name is not a story'),
+        # December 9th, 2026: "UT" is the system's prefix, not a named thing. Two different UT Austin
+        # stories held all three velocity posts that night; the campus is already the place.
+        ('ClearDay, a UT Austin tool, reads the sky for clear days to schedule solar work.', 'CLEAR', 'UT Austin, another story'),
+        ('UT Arlington opened an AI lab where students sort hundreds of floor plans for one building.', 'CLEAR', 'UT Arlington, another story'),
+        ('RoboTTT at UT Austin now beats club players at table tennis.', 'STORY', 'the same UT Austin robot again'),
     ]
     failed = 0
     for text, want, label in cases:
