@@ -375,6 +375,7 @@ def voice_lines(lines: list[str], synth=None, transcribe=None) -> dict:
         joined = np.concatenate([np.concatenate([t, gap]) for t in takes if len(t)])
         try:
             heard = transcribe(joined, RATE)
+            result["transcript"] = heard    # the take transcript video_gate.py checks the script against
             result["accuracy"] = round(accuracy(" ".join(l for l in lines if l), heard), 3)
         except VoiceUnavailable as e:
             result["accuracy"] = None
