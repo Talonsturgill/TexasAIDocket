@@ -1,48 +1,48 @@
 {
- "last_pass": "2026-12-08",
+ "last_pass": "2026-12-09",
  "themes": [
   {
-   "theme": "primitive or low-poly model where a kit model belongs, with kit-person-reads-as-mannequin-within-two-metres (queue repeat 12)",
+   "theme": "primitive or low-poly model where a kit model belongs, with kit-people-cartoon-at-table-range (queue repeat 3) and kit-person-reads-as-mannequin-within-two-metres (repeat 12)",
    "runs": 7,
    "rounds": 16,
    "action": "fixed",
-   "what": "handShape 'rest' in assets/js/kit/people.js at no. 93's named fix, measured by scripts/carousel/kit_hand_check.mjs. Face, hair and close knuckles stay open."
+   "what": "handDetail 'near' in assets/js/kit/people.js at no. 99 frame 9's named fix (bridge the wrist), knuckles without beads; kit_hand_check NEAR. Face, hair and the artist brief stay open."
   },
   {
-   "theme": "concurrent-renders-race-render-report (queue repeat 2, nos. 89, 90, 98)",
+   "theme": "accent-hex-drifts-under-the-light (queue repeat 2, nos. 96, 97, 99)",
    "runs": 3,
    "rounds": null,
    "action": "fixed",
-   "what": "scripts/carousel/render_one.py and BESPOKE.md step 2. The render.py fix stays UPGRADE_BACKLOG 2026-11-27 item 1."
+   "what": "layout_check names what the accent rendered as when it misses presence; the emissive floor stays open."
   },
   {
-   "theme": "artist-render-budget-spent-on-struck-text (queue repeat 2, nos. 94, 97, 98)",
-   "runs": 3,
+   "theme": "art-preflight-has-no-cap-route (queue repeat 2, nos. 95, 96, 97, 99)",
+   "runs": 4,
    "rounds": null,
    "action": "escalated",
-   "what": "The repair no. 98 found is BESPOKE.md step 2's first move; the qa.py root fix is UPGRADE_BACKLOG 2026-12-08 item 2."
-  },
-  {
-   "theme": "story_and_stakes lowest criterion",
-   "runs": 6,
-   "rounds": null,
-   "action": "deferred",
-   "what": "A selection and copy defect, queued today as research-story-texas-stake-thin; its fix is the routine prompt and selection brief."
+   "what": "A ruling, UPGRADE_BACKLOG 2026-12-09 item 3."
   },
   {
    "theme": "no contact, dirt or grime where things meet the ground",
    "runs": 7,
-   "rounds": 16,
+   "rounds": 17,
    "action": "deferred",
-   "what": "Composition, a different fix per frame; the contact helper is assets/js/txthree.js, human."
+   "what": "Per-frame composition; the contact helper is assets/js/txthree.js, human."
   },
   {
    "theme": "type sitting on or fighting the art",
    "runs": 7,
    "rounds": 14,
    "action": "deferred",
-   "what": "Its seat helper is assets/js/txlook.js, human; the strike half is item 2 above."
+   "what": "Its seat helper is assets/js/txlook.js, human; the strike root fix is UPGRADE_BACKLOG 2026-12-08 item 2."
+  },
+  {
+   "theme": "story_and_stakes lowest criterion",
+   "runs": 5,
+   "rounds": null,
+   "action": "deferred",
+   "what": "Selection and copy, the routine's prompt (research-story-texas-stake-thin)."
   }
  ],
- "note": "Written by the weekly machine pass (prompts/daily_routine.md Phase 17) when it ships. Read by scripts/carousel/machine_due.py. Theme counts are from out/2026-12-08/week_digest.md, seven shipped runs. A queue theme's run count is the distinct decks its queue line names; its rounds were not counted."
+ "note": "Written by the weekly machine pass (prompts/daily_routine.md Phase 17) when it ships. Read by scripts/carousel/machine_due.py. Theme counts are from out/2026-12-09/week_digest.md, seven shipped runs. A queue theme's run count is the distinct decks its queue line names; its rounds were not counted."
 }

@@ -26,6 +26,13 @@
  * is its own width. They are taken at k = 1, the 1.75 m adult, and every seed in SEEDS is within the kit's height
  * range of it.
  *
+ *   NEAR     (weekly pass 2026-12-09) handDetail 'near' draws no knuckle bead: no. 99's slide critic named a seam at the
+ *            wrist and the proof of no. 99 frame 9's own sitter showed four low-poly knuckle spheres on the back of every
+ *            close hand. Counted by the bead's own construction, so the count is what the model built, not what it says.
+ *            A near rest hand must still pass CONTACT, FLAT and PLACED. The wrist half (the palm's root starts inside the
+ *            forearm at the wrist's own thickness, domed) is judged on the render proof, out/2026-12-09/tmp/kit-wrist.
+ *   DEFAULT  also covers handShape 'rest' WITHOUT 'near', so the no. 99 frames already scored build as they shipped.
+ *
  * It runs in node with three.js and no browser: canvas textures are stubbed, because the check is about where skin
  * is. The render proof is examples/kit/build.py (out/<date>/tmp/kit-hand in the pass that added it).
  */
@@ -54,6 +61,14 @@ const ctx = new Proxy({}, {
   set: () => true,
 });
 globalThis.document = { createElement: () => ({ width: 1, height: 1, getContext: () => ctx }) };
+
+// the knuckle bead's own sphere, read out of people.js where it is built (the ears share it, which the count subtracts)
+function beadSeg(src) {
+  const m = src.match(/const kb = new THREE\.Mesh\(new THREE\.SphereGeometry\(1, (\d+), (\d+)\), mat\);/);
+  if (!m) throw new Error('the knuckle bead was not found in people.js hand(); NEAR reads its construction rather than typing it');
+  return [+m[1], +m[2]];
+}
+let BEAD = [0, 0];
 
 function handDims(src) {
   const m = src.match(/const L = ([\d.]+) \* k, B = ([\d.]+) \* k, T = ([\d.]+) \* k;/);
@@ -84,7 +99,12 @@ async function kitFrom(src) {
     K.finish = new Proxy({}, { get: (t, name) => () => K.mat('f-' + String(name), { color: 0x888888 }) });
     K.make = (name, o) => { const s = K.registry[name]; const oo = Object.assign({ seed: 1 }, s.options, o || {}); return s.make(oo, rng(oo.seed * 7919 + name.length * 131)); };
     const TXT = { roundedBox: (w, h, d, r, m) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m), extrude: () => new THREE.Group() };
-    install(K, THREE, TXT);
+    K.beads = 0;
+    const T3 = Object.create(THREE);
+    T3.SphereGeometry = class extends THREE.SphereGeometry {
+      constructor(...a) { super(...a); if (a[0] === 1 && a[1] === BEAD[0] && a[2] === BEAD[1]) K.beads++; }
+    };
+    install(K, T3, TXT);
     return K;
   } finally { fs.rmSync(f, { force: true }); }
 }
@@ -104,11 +124,11 @@ function skinNear(person, q, radius) {
   return { lo, hi, count };
 }
 
-async function check(src, shape) {
+async function check(src, shape, extra) {
   const D = handDims(src), K = await kitFrom(src), bad = [];
   const foot = D.B / 2, tol = D.T / 4;
   for (const P of POSES) for (const seed of SEEDS) {
-    const p = K.make('person', { seed, pose: P.pose, hands: P.pts, handShape: [shape, shape] });
+    const p = K.make('person', Object.assign({ seed, pose: P.pose, hands: P.pts, handShape: [shape, shape] }, extra || {}));
     const hands = (p.userData.attach || {}).hands || [];
     P.pts.forEach((q, i) => {
       const tag = `seed ${seed} ${P.pose} hand ${i ? 'right' : 'left'} at [${q.join(', ')}]`;
@@ -128,6 +148,19 @@ async function check(src, shape) {
   return bad;
 }
 
+async function nearNoBeads(src) {
+  // the same person built twice, with and without 'near': the plain hand builds four knuckle beads a hand, the near none
+  BEAD = beadSeg(src);
+  const K = await kitFrom(src), bad = [];
+  for (const seed of SEEDS) for (const o of [{ pose: 'stand' }, { pose: 'sit_read', hands: POSES[2].pts, handShape: ['rest', 'grip'] },
+    { pose: 'read', hands: POSES[2].pts, handShape: ['press', 'rest'] }]) {
+    K.beads = 0; K.make('person', Object.assign({ seed }, o)); const plain = K.beads;
+    K.beads = 0; K.make('person', Object.assign({ seed, handDetail: 'near' }, o)); const near = K.beads;
+    if (plain - near !== 8) bad.push(`NEAR seed ${seed} ${JSON.stringify(o)}: the near hands drew ${8 - (plain - near)} knuckle bead(s), where a near hand draws none`);
+  }
+  return bad;
+}
+
 async function defaultUnchanged(src) {
   // the same seeds built from git HEAD's file and this one, with no 'rest' asked for, must give byte-identical skin
   let head;
@@ -135,7 +168,8 @@ async function defaultUnchanged(src) {
   catch (e) { return ['--against-head: git show HEAD:assets/js/kit/people.js failed']; }
   const A = await kitFrom(head), B = await kitFrom(src), bad = [];
   const digest = (p) => { let h = 0; p.updateMatrixWorld(true); p.traverse((m) => { if (!m.isMesh) return; const a = m.geometry.attributes.position.array; for (let i = 0; i < a.length; i += 7) h = (h * 31 + Math.round(a[i] * 1e5)) | 0; }); return h; };
-  for (const seed of SEEDS) for (const o of [{ pose: 'stand' }, { pose: 'read' }, { pose: 'stand', hands: POSES[0].pts }, { pose: 'stand', hands: POSES[0].pts, handShape: ['press', 'grip'] }]) {
+  for (const seed of SEEDS) for (const o of [{ pose: 'stand' }, { pose: 'read' }, { pose: 'stand', hands: POSES[0].pts }, { pose: 'stand', hands: POSES[0].pts, handShape: ['press', 'grip'] },
+    { pose: 'sit_read', hands: POSES[2].pts, handShape: ['rest', 'grip'] }]) {
     const a = digest(A.make('person', Object.assign({ seed }, o))), b = digest(B.make('person', Object.assign({ seed }, o)));
     if (a !== b) bad.push(`DEFAULT seed ${seed} ${JSON.stringify(o)} builds different geometry from HEAD's people.js`);
   }
@@ -168,6 +202,16 @@ async function selfTest() {
   const A = await kitFrom(src), B = await kitFrom(moved);
   const box = (K) => { const p = K.make('person', { seed: 1 }); const b = new THREE.Box3(); p.traverse((m) => { if (m.isMesh && /skin/.test(m.material.name)) b.expandByObject(m); }); return b.min.toArray().concat(b.max.toArray()).map((v) => v.toFixed(5)).join(); };
   expect('...and builds a different default person, so DEFAULT can see a moved pixel', box(A) !== box(B), 'identical');
+  // NEAR: the near hands pass, and a near hand that builds its beads again is refused
+  const nb = await nearNoBeads(src);
+  expect('near hands draw no knuckle bead on every seed', nb.length === 0, nb.slice(0, 3).join('; '));
+  const nearRest = await check(src, 'rest', { handDetail: 'near' });
+  expect('a near resting hand passes CONTACT, FLAT and PLACED', nearRest.length === 0, nearRest.slice(0, 3).join('; '));
+  const beadsBack = src.replace('      if (NEAR) continue;\n', '');
+  expect('a mutation that draws the beads on a near hand is applied', beadsBack !== src, 'replace found nothing');
+  const bb = await nearNoBeads(beadsBack);
+  expect('...and is refused', bb.some((b) => /NEAR/.test(b)), 'nothing reported');
+  BEAD = beadSeg(src);
   return ok;
 }
 
@@ -180,8 +224,10 @@ if (args.includes('--self-test')) {
 }
 const src = fs.readFileSync(PEOPLE, 'utf8');
 const bad = await check(src, 'rest');
+bad.push(...(await check(src, 'rest', { handDetail: 'near' })).map((b) => 'near ' + b));
+bad.push(...await nearNoBeads(src));
 if (args.includes('--against-head')) bad.push(...await defaultUnchanged(src));
 fs.rmSync(path.join(REPO, 'out', 'kit_hand_check'), { recursive: true, force: true });
 for (const b of bad) console.log('FAIL ' + b);
-console.log(bad.length ? `kit_hand_check: FAIL, ${bad.length} finding(s)` : `kit_hand_check: PASS, ${SEEDS.length * POSES.length * 2} resting hands`);
+console.log(bad.length ? `kit_hand_check: FAIL, ${bad.length} finding(s)` : `kit_hand_check: PASS, ${SEEDS.length * POSES.length * 2} resting hands plain and near, near hands bead free`);
 process.exit(bad.length ? 1 : 0);

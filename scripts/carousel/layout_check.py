@@ -596,6 +596,30 @@ def accent_coverage(img, hex_colour: str) -> float:
     return float((lab_distance(lab(thumb), lab(np.array(hex_rgb(hex_colour), float))) <= LAB_NEAR).mean())
 
 
+def accent_nearest(img, hex_colour: str) -> tuple[str, float]:
+    """What the accent RENDERED as on a frame where it measured under its floor (weekly pass 2026-12-09).
+
+    THE DEFECT. Queue accent-hex-drifts-under-the-light, three decks in a week. No. 96 declared
+    #FFA81E and every gold material rendered near #F7B83C under the v2 key, so the accent measured
+    on 1 frame of 9. No. 97 redeclared its bluebonnet twice before it measured. No. 99's signer's ink
+    #1EB6F0 measured on 0 frames until three frames swapped to an unlit material. Each time the gate
+    said only "present on N frames", so a run guessed at the hex the light had made of it.
+
+    The patch an accent must cover to count (ACCENT_PRESENT of the thumb) is taken nearest to the
+    declared colour in Lab, and its median colour and its farthest Lab distance are returned. No
+    new number: the patch size is the presence floor and the tolerance is LAB_NEAR. It reports and
+    never passes anything: the presence count above is unchanged.
+    """
+    import numpy as np
+    from PIL import Image
+    thumb = np.asarray(img.resize(THUMB, Image.BOX)).astype(float).reshape(-1, 3)
+    d = lab_distance(lab(thumb), lab(np.array(hex_rgb(hex_colour), float)))
+    k = max(1, int(np.ceil(ACCENT_PRESENT * len(d))))
+    near = np.argsort(d)[:k]
+    rgb = np.median(thumb[near], axis=0).round().astype(int)
+    return "#%02X%02X%02X" % tuple(int(v) for v in rgb), float(d[near].max())
+
+
 # --------------------------------------------------------------------------- the plan
 CONTINUITY_RE = re.compile(r"CONTINUITY\s*:\s*([A-Z_ ,]+)", re.I)
 
@@ -887,10 +911,13 @@ def check(run_dir: Path, require: bool = False, image_overrides: dict[int, Path]
         detail, kept, dropped = detail_fraction(img, p["rect"], tb, count_text=is_doc)
         cover, one, pieces = silhouette(img, p["rect"], [] if is_doc else tb)
         acc = accent_coverage(img, deck_accent) if deck_accent else None
+        drift = accent_nearest(img, deck_accent) if deck_accent and acc < ACCENT_PRESENT else None
         row = {"frame": n, "name": frames[n].name, "layout": p["layout"], "area": p["area"],
                "touched": p["touched"], "declared": p["declared"], "detail": detail,
                "cells": kept, "text_cells": dropped, "sil_cover": cover, "sil_one": one,
                "pieces": pieces, "accent": acc}
+        if drift:
+            row["accent_nearest"], row["accent_nearest_delta_e"] = drift[0], round(drift[1], 1)
         rows.append(row)
         # 4
         if kept == 0:
@@ -928,6 +955,15 @@ def check(run_dir: Path, require: bool = False, image_overrides: dict[int, Path]
                             f"({', '.join(map(str, present)) or 'none'}), under "
                             f"{ACCENT_MIN_FRAMES}. One accent, used, is what makes a deck read as "
                             f"one deck")
+            # what the light made of it, so a run fixes the material or redeclares once, not by guessing
+            seen = [f"slide {r['frame']} {r['accent_nearest']} (Lab {r['accent_nearest_delta_e']})"
+                    for r in rows if r.get("accent_nearest")]
+            if seen:
+                problems.append(f"the accent {deck_accent} rendered nearest, on the frames where it "
+                                f"is under {ACCENT_PRESENT}, as: {'; '.join(seen)}. Within {LAB_NEAR:g} "
+                                f"Lab is the accent. A drift shared by the frames that should carry it "
+                                f"is the light or the material moving the hue: give the accent "
+                                f"material emissive or an unlit finish, or redeclare the hex it renders")
         if len(present) > ACCENT_MAX_FRAMES:
             problems.append(f"the accent {deck_accent} is present on {len(present)} frames "
                             f"({', '.join(map(str, present))}), over {ACCENT_MAX_FRAMES}. An "
@@ -1240,6 +1276,21 @@ def self_test() -> int:
         code, probs, _ = check(d1)
         ok("the accent on 1 frame FAILS presence",
            code == 1 and any("present on 1 frame(s)" in p and "under 3" in p for p in probs), probs)
+        # (e2) the accent drifted under the light (no. 96: declared #FFA81E, rendered #F7B83C)
+        dd = root / "drift"
+        render(dd, accent_hex="#F7B83C")
+        board(dd, accent_hex="#FFA81E")
+        code, probs, rows_d = check(dd)
+        ok("an accent the light moved out of tolerance still FAILS presence",
+           code == 1 and any("present on 0 frame(s)" in p for p in probs), probs)
+        ok("...and the failure names the hex it rendered as on the frames meant to carry it",
+           any("#F7B83C" in p and "slide 1 " in p and "slide 7 " in p for p in probs), probs)
+        render(d1, accent_on=(1, 3, 5))
+        board(d1, accent_on=(1, 3, 5))
+        code, probs, rows_p = check(d1)
+        ok("a deck whose accent is present names no drift",
+           code == 0 and not any("rendered nearest" in p for p in probs)
+           and not any(r.get("accent_nearest") for r in rows_p if r.get("accent", 1) >= ACCENT_PRESENT), probs)
         db = root / "big"
         render(db, big=(3,))
         board(db)

@@ -7416,3 +7416,53 @@ writers, counted, before trusting what it says about any one of them.
 - "no contact, dirt or grime where things meet the ground" 7 runs, 16 rounds; "type sitting on or fighting the art"
   7 and 14; "largest object unmodelled" 6 and 13. Composition defects with a different fix on every frame, and the
   contact and type seat helpers are `assets/js/txthree.js` and `assets/js/txlook.js`, both human.
+
+## 2026-12-09, the thirtieth weekly machine pass (run 2026-12-09, carousel no. 99). One kit lift, one gate report, three proposals
+
+Digest: 7 shipped runs, 2026-12-03 to 2026-12-09. `story_and_stakes` was the lowest criterion on 5 of 7 decks (week
+mean 6.93); `artwork_craft` on 2 (mean 7.09). Due the day after the last pass because the queue holds 19 repeat
+offenders; today's run bumped kit-people-cartoon-at-table-range, accent-hex-drifts-under-the-light and
+art-preflight-has-no-cap-route.
+
+### Shipped in lane
+
+- **A near detail level for the kit person's hand**, `handDetail: 'near'` in `assets/js/kit/people.js`. No. 99's round
+  3 judges ranked frame 4's mannequin attorneys first; frame 9's slide critic asked to "Bridge the wrist into the sleeve"
+  after the art director named a seam at the wrist and the hand was cropped out. A close proof of frame 9's own sitter
+  showed both causes: the palm began in a flat cap 0.026 m thick against a 0.038 m wrist, so a plate edge stood where
+  hand met arm, and four low-poly knuckle spheres sat on the back of the hand as beads. A near hand starts inside the
+  forearm at the wrist's own thickness with a rounded root, carries its knuckles as swellings of the finger roots inside
+  the palm, and draws no bead. Opt in, so every person built without it, today's rest hands included, is byte identical
+  to HEAD. Proof: `out/2026-12-09/tmp/kit-wrist/compare.png` (before above, near below, six poses). Still open on the
+  queue item: the face and hair near detail, and a sleeve cuff for the close crop.
+- **layout_check names what the accent rendered as.** When the accent misses its presence floor, the failure now lists,
+  frame by frame, the median colour of the accent-sized patch nearest the declared hex and its Lab distance. Nos. 96,
+  97 and 99 each guessed at that colour by redeclaring or swapping materials. The presence count is unchanged.
+
+### 1. PROPOSAL, for a maintainer: a GATE_LESSONS entry (`knowledge/shared/GATE_LESSONS.md`, human)
+
+Title: "The gate said the accent was missing, and the accent was on every frame". layout_check counted the declared hex
+within 12 Lab and reported 1 of 9 on no. 96 while every gold material carried the accent a few units outside it. What to
+check instead: when a colour gate fails, what colour the frame actually holds where the colour should be.
+
+### 2. PROPOSAL, for a maintainer: the near hand on by default for a close person (`prompts/daily_routine.md` or the slide artist brief, `.claude/agents/carousel-slide-artist.md`)
+
+The near hand is opt in because kit files are outside art_preflight's binding (UPGRADE_BACKLOG 2026-11-13 item 4). The
+slide artist brief should say: any person whose hand is within about a metre of the camera takes `handDetail: 'near'`.
+
+### 3. RULING NEEDED: art_preflight's cap route (queue art-preflight-has-no-cap-route, repeat 2, nos. 95, 96, 97, 99)
+
+Every bespoke run hand assembles the accepted audition review at the round cap, because `art_preflight --write` accepts
+a bespoke review only when the critics scored frames 1, 5 and 9 at 8.0 or more; no. 99 rebound it six times, four for
+copy-only edits. A `--accept-at-cap` route that writes the review from the final critic scores, names the shortfall and
+binds the CURRENT inputs would be more honest than hand copying (no. 97 copied stale hashes). It also lets a review read
+"accept" that no director gave, which is the loosening the 2026-11-26 escalation of art-preflight-blocks-panel-on-repair
+refused. Not built in lane; the owner or a maintainer decides whether the cap's "the deck always ships" reaches the
+review record.
+
+### Deferred, with the digest's counts
+
+- "no contact, dirt or grime where things meet the ground" 7 runs, 17 rounds; "type sitting on or fighting the art" 7 and
+  14; "largest object unmodelled" 6 and 15. Per-frame composition; the contact and seat helpers are `assets/js/txthree.js`
+  and `assets/js/txlook.js`, human.
+- `story_and_stakes` lowest on 5 of 7. Selection and copy, the routine's prompt (`research-story-texas-stake-thin`).
