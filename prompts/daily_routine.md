@@ -885,12 +885,16 @@ Every way a post can fail has its next rung, and you climb it the same night:
   grid, jobs, schools, land and water, a local fight) from the last seven days, the record's items
   and alerts, and stories that reached only some platforms. The seven day rule still holds.
 - **Held by a gate** (sound, picture, room, review, story rule): fix exactly what it named and
-  rebuild. On a second refusal, post that story as a still: the post's painted plate as the image
-  and every platform's copy, YouTube left out.
-- **Voice, render or model failure:** post it as a still the same way.
+  rebuild. On a second refusal, post that story as a still:
+  `python3 scripts/velocity/velocity.py still out/velocity/<day>/<n> --edition <id> --cause held_twice --note "<what was refused and tried>"`
+  approves the hero art and every scene the reviewer passed, and the helper then takes them as a
+  photo post on Instagram, Facebook, TikTok and LinkedIn (the art on X, Bluesky, Telegram and the
+  pin on Pinterest as usual). YouTube waits for a remade video.
+- **Voice, render or model failure:** the same command with `--cause voice` or `--cause render`.
 - **Upload-Post failure:** retry through the helper's paced slot. **Platform cap** (X budget,
   YouTube daily limit): that platform's copy moves to its next paced slot; the post is never dropped.
-The still is the bottom rung and needs no voice, render or review room, so it always exists.
+The still is the bottom rung and needs no voice, render or review room, only reviewed pictures, so
+it always exists. A hero art the reviewer failed is redrawn, never posted.
 `python3 scripts/velocity/velocity.py short --cause <no_story|held|outage> --note "<what was tried>"`
 records what happened for the Texas daily check; it never clears the night. The run's last command,
 `paid_outputs.py verify`, runs `velocity.py owed` and exits 4 while any of tonight's three editions

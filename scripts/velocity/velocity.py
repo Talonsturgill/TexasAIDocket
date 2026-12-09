@@ -207,6 +207,57 @@ def approve(folder: Path, edition_id: str) -> dict:
     return record
 
 
+STILL_CAUSES = {
+    "held_twice": "the review room or a gate refused the video twice, with a fix round between",
+    "voice": "the voice could not be made (the provider refused or failed after its retries)",
+    "render": "the video could not be rendered or mixed after its retries",
+}
+FALLBACK = "fallback.json"
+STILL_PLATFORMS = ("instagram", "facebook", "tiktok", "linkedin")   # YouTube takes no photo post
+
+
+def still(folder: Path, edition_id: str, cause: str, note: str, now: datetime | None = None) -> dict:
+    """The bottom rung (owner, December 9th, 2026: no exit from the loop). A post whose video cannot
+    be made tonight goes out as its reviewed pictures: the hero art and every scene the reviewer
+    passed, with the copy that passed check-copy. It needs no voice, render or room, so the night
+    always has a way to finish. The pictures still pass an independent review; only the video is
+    dropped, and YouTube waits for a remade video. Writes approved.json (pictures only) and the
+    fallback.json the upload helper reads."""
+    folder = Path(folder)
+    if cause not in STILL_CAUSES:
+        raise SystemExit(f"velocity: still --cause must be one of {sorted(STILL_CAUSES)}")
+    if len(note.strip()) < SHORT_NOTE_MIN:
+        raise SystemExit(f"velocity: still --note names what failed and what was tried ({SHORT_NOTE_MIN} characters or more)")
+    review_path = folder / "review.json"
+    review = json.loads(review_path.read_text()) if review_path.is_file() else {}
+    if not str(review.get("reviewer", "")).strip():
+        raise SystemExit("velocity: a still needs review.json from an agent that did not draw the post")
+    heroes = sorted(p for p in folder.glob("hero.*") if p.suffix.lower() in {".png", ".jpg", ".jpeg"})
+    hero = review.get("hero")
+    problems = []
+    if len(heroes) != 1:
+        problems.append(f"the post needs exactly one hero.png or hero.jpg, found {len(heroes)}")
+    if not (isinstance(hero, dict) and hero.get("verdict") == "pass" and hero.get("ai_tells") == []
+            and hero.get("story_specific") is True):
+        problems.append("the hero art did not pass review clean; redraw it, a still goes out only on reviewed art")
+    if problems:
+        raise SystemExit("velocity: still refused\n- " + "\n- ".join(problems))
+    passed = {e.get("n") for e in review.get("scenes") or [] if isinstance(e, dict) and e.get("verdict") == "pass"
+              and e.get("ai_tells") == [] and e.get("story_specific") is True}
+    scenes = [p for i, p in enumerate(scene_files(folder), 1) if i in passed]
+    photos = [heroes[0], *scenes][:10]
+    files = {p.name: sha256(p) for p in [*photos, *(folder / n for n in ("pin.png",))] if p.is_file()}
+    when = (now or datetime.now(timezone.utc)).isoformat(timespec="seconds")
+    (folder / APPROVED).write_text(json.dumps({"edition_id": edition_id, "approved_at": when, "still": True,
+                                               "reviewer": review["reviewer"], "files": files}, indent=1))
+    record = {"edition_id": edition_id, "lane": "velocity", "rung": "still", "passed": False, "at": when,
+              "cause": cause, "reason": STILL_CAUSES[cause] + ": " + note.strip(),
+              "platforms": {pl: "photos" for pl in STILL_PLATFORMS}, "waits_for_the_video": ["youtube"],
+              "photos": {p.name: files[p.name] for p in photos}}
+    (folder / FALLBACK).write_text(json.dumps(record, indent=1) + "\n")
+    return record
+
+
 def pool() -> list[dict]:
     return json.loads(POOL_FILE.read_text())["tracks"]
 
@@ -552,13 +603,14 @@ LADDER = {
                 "schools, land and water, a local fight) from the last seven days, the record's items and "
                 "alerts, and stories that reached only some platforms; the seven day rule still holds",
     "held": "fix exactly what the gate named and rebuild that post; on a second refusal post the same "
-            "story as a still: the painted plate as the image, every platform's copy, YouTube left out",
-    "outage": "a voice, render or model failure goes out as a still (the painted plate and every "
-              "platform's copy); an Upload-Post failure is retried through the helper's paced slot; a "
+            "story as a still (`velocity.py still <folder> --cause held_twice`): its reviewed pictures and "
+            "every platform's copy, YouTube waiting for a remade video",
+    "outage": "a voice, render or model failure goes out as a still (`velocity.py still <folder> --cause "
+              "voice|render`); an Upload-Post failure is retried through the helper's paced slot; a "
               "platform cap moves that platform's copy to its next paced slot and never drops the post",
 }
-STILL_RUNG = ("Bottom rung, always available: a still post of the story's painted plate with every "
-              "platform's copy, which needs no voice, render or review room.")
+STILL_RUNG = ("Bottom rung, always available: `velocity.py still` posts the story's reviewed pictures "
+              "with every platform's copy, and needs no voice, render or review room.")
 
 
 def short_path(day: Date, root: Path | None = None) -> Path:
@@ -865,6 +917,35 @@ def self_test() -> int:
                     "and copy are ready to go as a still.", root)
         ok("a held post's next rung is rework, then the still",
            "second refusal" in owed(d, lambda eid: [], root)["why"])
+
+    with tempfile.TemporaryDirectory() as tmp:
+        from PIL import Image
+        post = Path(tmp)
+        for name, shade in (("hero.png", 40), ("scene-01.png", 90), ("scene-02.png", 160)):
+            Image.new("RGB", (40, 50), (shade, shade, shade)).save(post / name)
+        clean = {"verdict": "pass", "ai_tells": [], "story_specific": True}
+        review = {"reviewer": "velocity-reviewer", "hero": clean,
+                  "scenes": [{"n": 1, **clean}, {"n": 2, "verdict": "fail", "ai_tells": ["warped hands"], "story_specific": True}]}
+        (post / "review.json").write_text(json.dumps(review))
+        note = "Gemini voice returned 402 three times; the reel cannot be voiced tonight, so the pictures go."
+        try:
+            still(post, "velocity-2026-12-09-2", "weak", note)
+            ok("a still with an unknown cause is refused", False)
+        except SystemExit:
+            ok("a still with an unknown cause is refused", True)
+        rec = still(post, "velocity-2026-12-09-2", "voice", note)
+        ok("a voice failure (no reel.mp4 at all) still posts its reviewed pictures",
+           not (post / "reel.mp4").exists() and set(rec["photos"]) == {"hero.png", "scene-01.png"})
+        ok("a picture the reviewer failed never goes out as a still", "scene-02.png" not in rec["photos"])
+        ok("the still waits on YouTube only", rec["waits_for_the_video"] == ["youtube"]
+           and set(rec["platforms"]) == set(STILL_PLATFORMS))
+        review["hero"] = {"verdict": "pass", "ai_tells": ["plastic skin"], "story_specific": True}
+        (post / "review.json").write_text(json.dumps(review))
+        try:
+            still(post, "velocity-2026-12-09-2", "voice", note)
+            ok("a still on hero art with AI tells is refused", False)
+        except SystemExit:
+            ok("a still on hero art with AI tells is refused", True)
     print(f"{'FAILED' if fails else 'passed'}: {len(fails)} failure(s)")
     return 1 if fails else 0
 
@@ -888,6 +969,11 @@ def main() -> int:
     rl.add_argument("--pinterest-out", type=Path, required=True)
     rl.add_argument("--fix", type=Path, help="scripts/video_fix.py's fix.json: the remake's mix (and kept beat)")
     rl.add_argument("--plan", type=Path, help="the director's room plan approved for this Reel")
+    st = sub.add_parser("still", help="the bottom rung: post this edition as its reviewed pictures")
+    st.add_argument("folder", type=Path)
+    st.add_argument("--edition", required=True)
+    st.add_argument("--cause", required=True, choices=sorted(STILL_CAUSES))
+    st.add_argument("--note", required=True)
     cc = sub.add_parser("check-copy")
     cc.add_argument("copy", type=Path)
     cc.add_argument("--edition", help="velocity-YYYY-MM-DD-N, so its own earlier deliveries never count against it")
@@ -923,6 +1009,8 @@ def main() -> int:
         print(json.dumps(reel(a.slides, a.out, a.copy, a.plates_dir, json.loads(a.track_json.read_text()),
                               a.pinterest_out, json.loads(a.fix.read_text()).get("mix") if a.fix else None,
                               a.plan)))
+    elif a.cmd == "still":
+        print(json.dumps(still(a.folder, a.edition, a.cause, a.note), indent=1))
     elif a.cmd == "approve":
         if not post_windows.velocity_parts(a.edition):
             ap.error("--edition must be velocity-YYYY-MM-DD-N")

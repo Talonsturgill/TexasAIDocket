@@ -1917,6 +1917,23 @@ class VelocityTests(unittest.TestCase):
             with self.assertRaises(ValueError, msg=str(bad)):
                 rest.build(self.post('linkedin' if 'platforms' in bad else 'instagram', kind='photos'))
 
+    def test_the_still_rung_posts_reviewed_pictures_when_the_video_cannot_be_made(self):
+        # No exit from the loop (owner, December 9th): a voice or render failure, or a video the room
+        # refused twice, still goes out tonight as the story's reviewed pictures, YouTube waiting.
+        still = {'rounds': None, 'rung': 'still', 'cause': 'voice',
+                 'reason': 'the voice could not be made: Gemini returned 402 three times'}
+        self.fallback(**still)
+        m = self.post('instagram', kind='photos')
+        path, _, _, _ = rest.build(m)
+        self.assertEqual(path, '/upload_photos')
+        for bad in ({'cause': 'weak'}, {'rung': 'skip'}, {'reason': ''}):
+            self.fallback(**{**still, **bad})
+            with self.assertRaises(ValueError, msg=str(bad)):
+                rest.build(self.post('instagram', kind='photos'))
+        self.fallback(**still)
+        with self.assertRaises(ValueError):
+            rest.build(self.post('youtube', kind='photos'))
+
     def test_no_bills_ask_on_velocity_posts(self):
         m = self.post('instagram')
         m['options'] = {'description': self.DEEP}
