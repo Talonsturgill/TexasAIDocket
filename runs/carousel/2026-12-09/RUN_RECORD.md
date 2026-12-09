@@ -67,6 +67,18 @@ What the judges still named at the cap, carried as work for the machine rather t
 
 Timing from wake, measured by `studio_clock`: record 17.75 minutes, audition 33.7, art 48.71, review 114.79, panel 148.89, package 171.74.
 
+## Retro
+
+**Did the run stop for a human (interim reading, Phase 17).** `prompt_audit` measured 1,928 tool calls and listed 49 as waiting on a permission decision, the longest 31.9 seconds on an agent message, most of them agent launches and messages. The no-stall hook was armed at 05:03:44 UTC, judged the session unattended with the host's `CLAUDE_CODE_SESSION_ATTENDED` at 0, and refused nothing. Phase 19 takes the reading that counts.
+
+**The weekly machine pass was due** (19 repeat offenders, last pass December 8th) and ran before the merge. Two changes, each verify command rerun here and passing: the kit person's `handDetail: 'near'` starts the palm inside the forearm and draws the knuckles as finger-root swellings rather than beads, opt-in so every shipped person builds byte-identical (`kit_hand_check.mjs --against-head`); and `layout_check` now names the colour each frame's accent actually rendered when the accent misses its floor, with nothing loosened. Escalated for a ruling: whether the art review may be accepted at the round cap without an art director reading it (art-preflight-has-no-cap-route). Deferred as human lane: contact where things meet the ground, type fighting the art, and the largest object unmodelled, which need `txthree.js` or `txlook.js`.
+
+**Machine queue.** Three findings queued from this deck: a perspective camera compressing a measured span, a footer band of unknown source on frame 7, and a rule's scope stated as a universal. Three repeats bumped: kit people at table range, the accent hex drifting under the light, and the art review with no route at the cap.
+
+**Instincts.** Confirmed a-paraphrase-can-outrun-its-quote (c13, c15 and c21's quotes stopped before the words the slides used) and compute-every-drawn-proportion. Added measure-a-drawn-ratio-on-the-screen.
+
+**Sources.** TCEQ's temporary homepage, Legistar 403s for four cities, and the two-order court PDF, in the field log.
+
 ## Gate status
 
 <!-- gate-status:begin -->
