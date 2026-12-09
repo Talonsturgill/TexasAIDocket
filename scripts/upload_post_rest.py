@@ -23,6 +23,7 @@ import post_windows
 import caption_gate
 import story_guard
 import pacing
+import sound_motion_check
 from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
 
 BASE = 'https://api.upload-post.com/api'
@@ -740,6 +741,30 @@ def video_seconds(path):
     return seconds
 
 
+def sound_motion_verdict(path):
+    """The sound and motion check's verdict on these exact bytes (cached beside the file by SHA256)."""
+    try:
+        return sound_motion_check.cached(Path(path))
+    except (RuntimeError, OSError, ValueError) as error:
+        raise ValueError('sound and motion check could not read the video, so it is not posted: ' + str(error)[:200]) from None
+
+
+def sound_and_motion(media):
+    """Owner, December 9th, 2026, voice: "the Texas one needs that also". Every Texas video, from every
+    lane of this repository (the deck Reel, the velocity posts, the weekly roundup, a one-off), is
+    watched and listened to by scripts/sound_motion_check.py before it posts: music in from the first
+    frame and under the voice with no clash, a clear voice, and real motion inside the picture, not
+    stills or pictures pushed and slid. A failing video goes back to its lane to be remade from the
+    work orders (scripts/video_fix.py), never posted. A file the check cannot read is refused outright.
+    On a post the owner asked for directly a failed verdict is noted instead."""
+    for item in media:
+        verdict = sound_motion_verdict(item['path'])
+        orders = verdict.get('work_orders') or []
+        rule(verdict.get('passed') is True,
+             'sound and motion check failed on ' + Path(item['path']).name + ': ' + '; '.join(verdict.get('problems') or ['no verdict'])
+             + ('. Remake it: ' + '; '.join(orders) if orders else ''))
+
+
 def public_copy_problems(label, text, limit):
     """The owner's copy rules, shared with X, at another platform's length limit."""
     if not isinstance(text, str) or not text.strip():
@@ -1260,6 +1285,8 @@ def _build(manifest):
         path = Path(item['path'])
         require(path.is_file(), 'media file missing')
         require(file_hash(path) == item['sha256'], 'local media hash mismatch')
+    if kind == 'video':
+        sound_and_motion(media)
     if velocity:
         # Hero-post depth on every velocity post (owner, December 7th, 2026: "it has to be just
         # brilliantly polished, it can't just be slop"). Its media goes out only when
