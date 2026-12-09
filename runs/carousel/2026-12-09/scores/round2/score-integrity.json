@@ -1,0 +1,74 @@
+{
+ "lens": "integrity",
+ "round": 2,
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.0,
+   "why": "Vivid and rendered on every frame, most frames commissioned for their own beat. Slide 3's relief matches the 3 against 4 figures, slide 4 shows the other attorney branch, slide 8's spans are measured at 5.75. Held down by repetition: 1, 6, 7 and 9 are each a sheet of paper on a desk. Slide 7 doesn't say two courts beyond blurred flags. Slide 2's dead lower zone over a flat maroon type plate. Slide 8's rule on a blotchy field, notch a few pixels, stops unlabelled."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 8.0,
+   "why": "The spine holds: one palette, one type spine, cyan always the signer's ink on 1, 3, 4, 6 and 9, story in sequence. Slide 8 sits slightly outside as a top-down relief with no room."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 6.5,
+   "why": "Every numeral traces and every quote is verbatim in the source text. Looser than the source: 'The signature represents one of two things' on slide 4 and in the caption drops that the signer reviewed the filing and also represents it is not groundless, in bad faith or for harassment. The caption gives the AI purpose to the whole change where the comment ties it to paragraph (c)(1). Slide 6's general denial clause is Rule 13 only. Slide 9's c29 is the Rule 13 comment under a civil or appellate headline. 'Six kinds of sanction' counts a 'may include' list."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 8.0,
+   "why": "What changed, who decided, when it bites, the sanctions and the guardrails all land. The 'one of two things' framing hides the groundless representation."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "The cover earns the swipe, 2 pays at once, 3 is a real turn. Slide 4 restates slide 1. Slides 7 and 8 arrive after the mechanics."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Clean and on register. A careful legal explainer more than a Texan voice. In the caption 'email it to every member', 'it' points at the filing."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "Topic and opening move diverge from nos. 95 to 98. The look v2 palette is the house spine."
+  }
+ ],
+ "weighted_score": 7.23,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Rewrite slide 4's body and caption paragraph 3 to what Rule 13(c) says, that the signer reviewed the filing and either verified it or ensured another attorney did, and change the caption's 'the change is adopted principally' to 'the verification requirement is adopted principally'.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 8,
+   "problem": "The ruler floats on a blotchy magenta field, the notch is a few pixels, the stops are unlabelled.",
+   "fix": "Set the ruler on a wood desk under a raking key, accent pills for the three dates, and a larger today notch."
+  },
+  {
+   "slide": 7,
+   "problem": "Two blank pages and a seal disc, the fourth paper-on-a-desk frame, nothing saying two courts.",
+   "fix": "Make the two orders physically distinct, each with its own seal and docket tab, and bring the benches or flags into focus."
+  },
+  {
+   "slide": 2,
+   "problem": "Dead lower zone, the type on a flat maroon plate.",
+   "fix": "Lower the camera so the shelves run to the bottom edge and seat the headline over the lower shelf's shadow."
+  },
+  {
+   "slide": 6,
+   "problem": "Papers and pen on a desk again, type on a flat plate, the picture doesn't show notice and response.",
+   "fix": "Show the reply beside the notice and run the desk under the type."
+  }
+ ]
+}

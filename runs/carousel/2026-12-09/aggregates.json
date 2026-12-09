@@ -1,0 +1,125 @@
+{
+ "date": "2026-12-09",
+ "_note": "Every count or duration the deck states, with the claim it was quoted from or the code that computed it.",
+ "aggregates": [
+  {
+   "phrase": "Three becomes",
+   "slide": "slide-03.html",
+   "kind": "count",
+   "value": 3,
+   "computed_by": "compute.py certified_civil, the items in c5's list split on commas and the final and: legal citations, quotations, holdings"
+  },
+  {
+   "phrase": "Two ways",
+   "slide": "slide-04.html",
+   "kind": "count",
+   "value": 2,
+   "computed_by": "compute.py branches, the two alternatives the rule gives, c5 and c6"
+  },
+  {
+   "phrase": "Six sanctions",
+   "slide": "slide-05.html",
+   "kind": "count",
+   "value": 6,
+   "computed_by": "compute.py sanction_kinds_civil, the items of c12's sanction list split on commas and the final or"
+  },
+  {
+   "phrase": "Two high courts",
+   "slide": "slide-07.html",
+   "kind": "count",
+   "value": 2,
+   "computed_by": "the two issuing courts named in c2 and c24, the Supreme Court of Texas and the Court of Criminal Appeals"
+  },
+  {
+   "phrase": "two orders",
+   "slide": "slide-07.html",
+   "kind": "count",
+   "value": 2,
+   "computed_by": "the two orders named by docket number in c2 and c24, Misc. Docket No. 26-9092 and No. 26-005"
+  },
+  {
+   "phrase": "Two courts",
+   "slide": "slide-07.html",
+   "kind": "count",
+   "value": 2,
+   "computed_by": "the two issuing courts named in c2 and c24"
+  },
+  {
+   "phrase": "one day",
+   "slide": "slide-07.html",
+   "kind": "duration",
+   "value": 1,
+   "computed_by": "compute.py reads both order dates, c3 and c25, as December 4th, one calendar day",
+   "from_date": "2026-12-04",
+   "to_date": "2026-12-05"
+  },
+  {
+   "phrase": "13 and appellate Rules",
+   "slide": "slide-07.html",
+   "kind": "count",
+   "value": 13,
+   "quoted_from": "c1",
+   "quote": "Final Approval of Amendments to Texas Rule of Civil Procedure 13 and Texas Rules of Appellate Procedure 9 and 52"
+  },
+  {
+   "phrase": "161 days",
+   "slide": "slide-08.html",
+   "kind": "duration",
+   "value": 161,
+   "computed_by": "compute.py days_comment_to_final, the date in c3 minus the date in c21 by date subtraction",
+   "from_date": "2026-06-26",
+   "to_date": "2026-12-04"
+  },
+  {
+   "phrase": "28 days",
+   "slide": "slide-08.html",
+   "kind": "duration",
+   "value": 28,
+   "computed_by": "compute.py days_final_to_effective, the date in c4 minus the date in c3 by date subtraction",
+   "from_date": "2026-12-04",
+   "to_date": "2027-01-01"
+  },
+  {
+   "phrase": "23 days",
+   "slide": "slide-08.html",
+   "kind": "duration",
+   "value": 23,
+   "computed_by": "compute.py days_run_to_effective, the date in c4 minus December 9th, 2026, the deck's date, by date subtraction",
+   "from_date": "2026-12-09",
+   "to_date": "2027-01-01"
+  },
+  {
+   "phrase": "23 days",
+   "slide": "slide-09.html",
+   "kind": "duration",
+   "value": 23,
+   "computed_by": "compute.py days_run_to_effective, the date in c4 minus December 9th, 2026, the deck's date, by date subtraction",
+   "from_date": "2026-12-09",
+   "to_date": "2027-01-01"
+  },
+  {
+   "phrase": "13 and appellate Rules",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 13,
+   "quoted_from": "c1",
+   "quote": "Final Approval of Amendments to Texas Rule of Civil Procedure 13 and Texas Rules of Appellate Procedure 9 and 52"
+  },
+  {
+   "phrase": "23 days",
+   "slide": "caption.txt",
+   "kind": "duration",
+   "value": 23,
+   "computed_by": "compute.py days_run_to_effective, the date in c4 minus December 9th, 2026, by date subtraction",
+   "from_date": "2026-12-09",
+   "to_date": "2027-01-01"
+  },
+  {
+   "phrase": "two official records",
+   "slide": "first_comment.txt",
+   "kind": "count",
+   "value": 2,
+   "computed_by": "the count of distinct source documents sources_block.py groups the deck's claim ids under"
+  }
+ ]
+}

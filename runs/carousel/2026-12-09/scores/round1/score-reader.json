@@ -1,0 +1,24 @@
+{
+ "lens": "reader",
+ "round": 1,
+ "criteria": [
+  {"name": "artwork_craft", "weight": 0.22, "score": 7.0, "why": "This is a real bespoke deck on LOOK V2, with nine different worlds and cameras in saturated coral and violet and no near black. Five frames fall short of the slide bar. Slide 2 seats its type on a flat purple plate, and its glass volume reads at feed size as a pink cylinder. Slide 7 has a dark footer strip with a red band under it, a brass knob that reads as a button and generic order pages. Slide 9 leaves out the planned Texan at the kitchen table, and its calendar base seems to hover. On slide 8 the notch can't be seen at feed size and the January 1st stop is cropped at the top right. Slide 4's figures are stiff mannequins. Slides 1, 3, 5 and 6 are strong, and slide 5's 6 and 7 tab counts are visible."},
+  {"name": "deck_coherence", "weight": 0.12, "score": 7.5, "why": "The spine holds. Cyan means only the signer's ink on 1, 3, 4, 6 and 9, the type spine is constant, and paper, brass and a plum pen recur as a material code. Slide 2 is a red monochrome outside that code."},
+  {"name": "claim_integrity", "weight": 0.20, "score": 8.0, "why": "Every fact traces to the primary order PDF or the court's rules page, and every numeral is in figures.json. Two looser phrasings: slide 5's 'Lesser sanctions come first' when c15 limits that to contempt, striking without leave to refile and dismissal, and the caption dropping 'concerns about' from the c8 quote. c22's document field names the wrong order. Housekeeping, not fabrication."},
+  {"name": "story_and_stakes", "weight": 0.16, "score": 7.5, "why": "A reader learns the change, the deadline, the reason and the guardrails, and slide 9 reaches self-represented Texans. The Supreme Court of Texas isn't named on a slide until frame 7, and there is no next step beyond the State Bar email."},
+  {"name": "sequence_and_momentum", "weight": 0.10, "score": 7.0, "why": "The cover earns the swipe and 2 pays at once, and 3 is a real turn. Frame 7, who decided and when, arrives too late. Frame 4 restates the cover's two branches, and the close's headline largely repeats the cover's."},
+  {"name": "voice", "weight": 0.10, "score": 7.0, "why": "Clean, precise and calm, and 'vouches for it' is a good plain word. Slide 2's dek ends with the art director talking to the reader. There is little Texas texture beyond the institutions. The caption's close is good."},
+  {"name": "variety", "weight": 0.10, "score": 7.5, "why": "A fresh subject in a fresh world for this product. The watch-tone studio sweep on 5 and 8 is familiar."}
+ ],
+ "weighted_score": 7.39,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Name the Supreme Court of Texas and December 4th on the cover and move frame 7 to frame 2, so a feed reader knows who decided before why, then fold frame 4's two branches into that space and rewrite slide 2's dek to drop the sentence explaining the glass volume.",
+ "artwork_weakest_frames": [
+  {"slide": 2, "problem": "Type on a flat purple plate. The glass volume reads as a pink cylinder at feed size, and the frame is a red monochrome outside the paper and ink code.", "fix": "Pull the camera back and down so the bay ends in a lit walnut floor or desk that gives the type real quiet, and make the glass volume clear glass with a cool rim and visible refraction."},
+  {"slide": 9, "problem": "The close leaves out the planned Texan and reads as a desk product shot, and the calendar base seems to hover.", "fix": "Put the seated resident over the shoulder in the right foreground holding the signed filing, seat the calendar base with a contact shadow and add a kitchen cue."},
+  {"slide": 7, "problem": "Hard footer strip and red band at the bottom. The brass knob reads as a button, and the two courts aren't told apart.", "fix": "Remove the footer band artifact, replace the knob with a blind embossed seal on each page, and give the two orders distinct cover stock."},
+  {"slide": 8, "problem": "The notch is invisible at feed size, and the January 1st stop is cropped by the top right edge.", "fix": "Pull the orthographic frame in so all three stops sit inside the frame, and cut the notch deeper with a bright specular edge."},
+  {"slide": 4, "problem": "Stiff mannequins with blank faces. The red lamp at the left edge is cut off.", "fix": "Crop tighter onto the hands and the filing, with faces in partial shadow, and drop or reframe the left lamp."}
+ ]
+}

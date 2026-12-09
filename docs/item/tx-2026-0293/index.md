@@ -12,7 +12,7 @@ Oncor and LCRA Transmission Services Corporation filed a joint application with 
 - Public access: Public meeting
 - Take part: https://www.lcra.org/energy/electric-transmission/transmission-line-routing/big-hill-to-sand-lake-765-kv-transmission-project/
 
-- Last checked: 2026-12-05
+- Last checked: 2026-12-09
 
 ## Dates
 
@@ -25,6 +25,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-01 · Admitted from Oncor's and LCRA's accounts of the application. The case is still before the commission.
 - 2026-12-04 · Oncor's announcement would not load, so the current state of the 765 kV request rests on its earlier reading.
 - 2026-12-05 · LCRA's route page for the Big Hill to Sand Lake line still reads as quoted. Oncor's newsroom is closed to rereading.
+- 2026-12-09 · LCRA's project page for the Big Hill line still reads as quoted, with the case still before the utility commission. Oncor's newsroom is closed to rereading.
 
 ## Evidence
 

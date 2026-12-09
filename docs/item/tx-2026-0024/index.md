@@ -9,7 +9,7 @@ The Public Utility Commission publishes its open meetings and public comment dea
 - Public access: Public meeting
 - Take part: https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
 
-- Last checked: 2026-12-08
+- Last checked: 2026-12-09
 
 ## Dates
 
@@ -99,6 +99,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-06 · The utility commission's meeting feed still carries the same published calendar. No meeting on it has been added or dropped.
 - 2026-12-07 · Checked and unchanged. Still open, with no dated movement.
 - 2026-12-08 · The commission's open meeting feed still publishes its calendar well into next year, as quoted.
+- 2026-12-09 · The utility commission's calendar feed still lists its open meetings well into next year, as quoted.
 
 ## Evidence
 

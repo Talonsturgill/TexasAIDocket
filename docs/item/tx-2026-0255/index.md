@@ -10,7 +10,7 @@ The Texas Comptroller proposed amendments to Rule 3.308 on November 18th. They w
 - Comment closes: 2026-12-20
 - Take part: https://www.sos.texas.gov/sites/default/files/register/issue-482795b1-2026-11-20/html/November202026/Proposed%20Rules/34.PUBLIC%20FINANCE.html
 
-- Last checked: 2026-12-06
+- Last checked: 2026-12-09
 
 ## Dates
 
@@ -31,6 +31,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-30 · The comment window is still open, closing December 20th.
 - 2026-12-03 · Unchanged. The proposal still reads as published in the Texas Register of November 20th, now at the Secretary of State's new address for the Register. The comment window is still open and closes December 20th.
 - 2026-12-06 · The comptroller's proposal still reads as published, and its comment window still closes December 20th.
+- 2026-12-09 · The comptroller's proposed rule on cloud computing and AI still reads as published. Comments are still taken until December 20th.
 
 ## Evidence
 

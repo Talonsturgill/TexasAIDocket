@@ -1,0 +1,281 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-09, frame 7 of 9, TWO COURTS, ONE DAY. The camera stands at the near end of a long walnut table in a
+     tall hearing room at rose dusk. The two orders' signature pages lie side by side in the foreground, each on its own short
+     stack in its own leather folder (oxblood for one court, plum for the other, no seal, no emblem), each carrying a block of
+     ruled, UNSIGNED signature lines whose count is read from window.FIG and checked against the meshes built. The table runs
+     away past empty plum chairs to a nine seat dais, two flags on stands and tall dusk windows on the left wall. No legible
+     text, no numeral, no seal, no person, no gavel. The accent (the signer's ink) is not drawn: nothing here is signed. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:142px; width:920px; text-align:left">Two high courts, two orders, both dated December 4th</h1>
+<p class="dek" data-follow="16" style="left:82px; width:900px; font-size:25px; line-height:1.38; text-align:left">The Supreme Court gave final approval to Rule 13 and appellate Rules 9 and 52. The Court of Criminal Appeals approved the appellate amendments.</p>
+<script>window.FIG = {"signature_lines_supreme": 9, "signature_lines_cca": 9, "signature_lines_total": 18};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-09-signatureline-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 58;
+const KEY = { az: -140, el: 27 };         /* low coral dusk from the far windows, behind the lens's left, so the clear coat carries a sheen down the table's length */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Two courts, one day", counter: "07 / 09", src: "c1 c2 c3 c24 c25 c26 c27", fit: { min: 60, max: 74, maxLines: 2 } });
+  const FIG = window.FIG;
+  CH.follow();
+  const NS = FIG.signature_lines_supreme, NC = FIG.signature_lines_cca;
+  [NS, NC].forEach((n) => { if (!(Number.isInteger(n) && n > 0)) throw new Error('signature line counts must be positive integers'); });
+  if (NS + NC !== FIG.signature_lines_total) throw new Error('FIG.signature_lines_total differs from the sum of the two orders');
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 60, fog: 0 });
+  const M = (k, p) => K.mat(k, p, true);
+  const rng = CH.rng(70907);
+
+  /* ---- THE ROOM: tall, violet plaster above a walnut wainscot, a plum wool carpet ---- */
+  const RW = 12, RD = 12, RH = 6.4;
+  const room = TXT.interior(R, { w: RW, d: RD, h: RH, floor: 'concrete', wall: 0x5a43b0, trim: 0x3a2030, window: null, ceiling: false, light: 0.5 });
+  const sweep = TXT.studio(R, CH.studioOpts({ w: 6, d: 6 }));
+  sweep.visible = false; R.room = room;                    /* the studio lends its coloured light; the room is the frame's place */
+  R.scene.background = new THREE.Color(0x2a1f78);
+
+  const carpetTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => { g.fillStyle = '#6b2c58'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 26000; k++) { g.fillStyle = 'rgba(' + (rng() < 0.5 ? '40,10,40' : '230,120,150') + ',' + (rng() * 0.12).toFixed(3) + ')'; g.fillRect(rng() * w, rng() * h, 2, 2); }
+    g.strokeStyle = 'rgba(240,170,120,0.25)'; g.lineWidth = 3; for (let y = 0; y < h; y += 128) { g.beginPath(); g.moveTo(0, y + 64); g.lineTo(w, y + 64); g.stroke(); } }, [10, 14]);
+  const carpet = new THREE.Mesh(new THREE.PlaneGeometry(RW, RD), M('carpet-wool-plum', { map: carpetTex, roughness: 1, metalness: 0 }));
+  carpet.rotation.x = -Math.PI / 2; carpet.position.y = 0.003; carpet.receiveShadow = true; R.scene.add(carpet);
+
+  const walnut = M('walnut-wainscot', { color: 0x6a3a26, roughness: 0.45, clearcoat: 0.5, metalness: 0 });
+  const walnutDk = M('walnut-wainscot-rail', { color: 0x4a2618, roughness: 0.4, clearcoat: 0.6, metalness: 0 });
+  const plaster = M('plaster-paint-violet', { color: 0x5a43b0, roughness: 0.9, metalness: 0 });
+  /* wainscot on the back and right walls, raised panels with a rail */
+  const wain = (len, horiz, x0, z0) => {
+    const g = new THREE.Group();
+    const base = TXT.roundedBox(len, 1.3, 0.05, 0.01, walnut); base.position.y = 0.65; g.add(base);
+    const rail = TXT.roundedBox(len, 0.07, 0.09, 0.02, walnutDk); rail.position.y = 1.32; g.add(rail);
+    const n = Math.round(len / 1.1);
+    for (let i = 0; i < n; i++) { const p = TXT.roundedBox(len / n - 0.18, 0.9, 0.03, 0.012, walnutDk); p.position.set(-len / 2 + (i + 0.5) * len / n, 0.66, 0.035); g.add(p); }
+    g.position.set(x0, 0, z0); if (!horiz) g.rotation.y = -Math.PI / 2; g.traverse((m) => { if (m.isMesh) { m.receiveShadow = true; } }); R.scene.add(g); return g;
+  };
+  wain(RW - 0.2, true, 0, -RD / 2 + 0.13);
+  wain(RD - 0.4, false, RW / 2 - 0.13, 0);
+  /* pilasters on the back wall, so the far wall has the height of a courtroom */
+  for (const x of [-4.4, -1.6, 1.6, 4.4]) { const p = TXT.roundedBox(0.36, RH - 1.4, 0.14, 0.03, plaster); p.position.set(x, 1.4 + (RH - 1.4) / 2, -RD / 2 + 0.17); p.receiveShadow = true; R.scene.add(p);
+    const cap = TXT.roundedBox(0.5, 0.16, 0.2, 0.03, walnutDk); cap.position.set(x, RH - 0.5, -RD / 2 + 0.18); R.scene.add(cap); }
+
+  /* THE TALL WINDOWS on the left wall: a rose to violet dusk behind walnut mullions */
+  const duskTex = CH.canvasTex(THREE, 256, 768, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h);
+    gr.addColorStop(0, '#5b4bc4'); gr.addColorStop(0.45, '#c77ac0'); gr.addColorStop(0.8, '#ffb48a'); gr.addColorStop(1, '#ffd2a0'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.filter = 'blur(6px)'; g.fillStyle = 'rgba(70,40,110,0.55)'; for (let k = 0; k < 14; k++) { const x = rng() * w, r = 20 + rng() * 40; g.beginPath(); g.ellipse(x, h * 0.9, r, r * 0.6, 0, 0, Math.PI * 2); g.fill(); } g.filter = 'none'; });
+  const paneM = new THREE.MeshBasicMaterial({ map: duskTex, toneMapped: true }); paneM.color.setScalar(1.5); paneM.userData.txSurface = false;
+  const winZ = [-4.4, -1.4, 1.6, 4.6];
+  for (const z of winZ) {
+    const g = new THREE.Group(), ww = 1.5, wh = 4.2, y0 = 1.5;
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry(ww, wh), paneM); pane.position.set(0, y0 + wh / 2, 0); pane.userData.txBevel = false; g.add(pane);
+    const fr = (w, h, x, y) => { const b = TXT.roundedBox(w, h, 0.1, 0.015, walnutDk); b.position.set(x, y, 0.05); g.add(b); };
+    fr(ww + 0.16, 0.12, 0, y0); fr(ww + 0.16, 0.12, 0, y0 + wh); fr(0.12, wh, -ww / 2, y0 + wh / 2); fr(0.12, wh, ww / 2, y0 + wh / 2);
+    fr(0.05, wh, 0, y0 + wh / 2); for (let k = 1; k < 5; k++) fr(ww, 0.05, 0, y0 + wh * k / 5);
+    const sill = TXT.roundedBox(ww + 0.3, 0.06, 0.24, 0.02, walnut); sill.position.set(0, y0 - 0.06, 0.1); g.add(sill);
+    g.rotation.y = Math.PI / 2; g.position.set(-RW / 2 + 0.11, 0, z); R.scene.add(g);
+  }
+
+  /* ---- THE BENCH AND THE FLAGS, at the far end ---- */
+  const dais = K.make('hearing_dais', { seats: 9, curve: 9, wood: 0x6a3a26, carpet: 0x4a2a5e, chairs: true, mics: true, plates: true, steps: false });
+  dais.position.set(0, 0, -4.15); TXT.add(R, dais); TXT.contact(R, dais, { opacity: 0.5 });
+  const flags = K.make('flags_pair', { spacing: 1.3 });
+  flags.position.set(0, 0, -5.45); TXT.add(R, flags);
+
+  /* ---- THE LONG WALNUT TABLE, running from the lens toward the bench ---- */
+  const table = K.make('conference_table', { seats: 8, shape: 'rect', wood: 0x6b3a22, chairs: true, chairStyle: 'exec', chairColor: 0x5a2448 });
+  const L = table.userData && table.userData.L;
+  { /* drop both end chairs: one would stand between the lens and the pages, the other between the table and the bench */
+    const ends = table.children.filter((c) => c.isGroup && Math.abs(c.position.x) > 1.5); ends.forEach((c) => table.remove(c)); }
+  { /* the kit's veneer read as a giant marbled swirl this close; lay a straight, fine walnut grain with a clear coat instead */
+    const grain = CH.canvasTex(THREE, 2048, 1024, (g, w, h) => {   /* one tile is 1.2 m along the grain by 0.6 m across: figured walnut */
+      const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#5a2615'); gr.addColorStop(0.5, '#6a2f19'); gr.addColorStop(1, '#572414'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      /* the flame: stacked feathers of lighter and darker figure, each a chevron running along the grain */
+      for (let f = 0; f < 26; f++) { const x0 = rng() * w, y0 = rng() * h, span = 60 + rng() * 120, n = 10 + Math.floor(rng() * 14), lean = 40 + rng() * 80;
+        for (let j = 0; j < n; j++) { const x = x0 + j * (6 + rng() * 5), a = 0.05 + rng() * 0.09;
+          g.strokeStyle = j % 2 ? 'rgba(150,78,42,' + a + ')' : 'rgba(40,14,10,' + (a * 1.2) + ')'; g.lineWidth = 2 + rng() * 3;
+          g.beginPath(); g.moveTo(x, y0 - span); g.quadraticCurveTo(x + lean, y0, x, y0 + span); g.stroke(); } }
+      /* the straight grain, fine and broken, never one long uniform stripe */
+      for (let k = 0; k < 900; k++) { const y = rng() * h, x = rng() * w, len = 120 + rng() * 600, a = 0.04 + rng() * 0.1;
+        g.strokeStyle = rng() < 0.65 ? 'rgba(36,12,8,' + a + ')' : 'rgba(170,92,52,' + (a * 0.8) + ')'; g.lineWidth = 0.5 + rng() * 1.4;
+        g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + len * 0.33, y + (rng() - 0.5) * 8, x + len * 0.66, y + (rng() - 0.5) * 8, x + len, y + (rng() - 0.5) * 6); g.stroke(); }
+      /* chatoyance: soft lighter bands across the grain */
+      for (let k = 0; k < 9; k++) { const x = rng() * w, bw = 40 + rng() * 90; const cg = g.createLinearGradient(x - bw, 0, x + bw, 0); cg.addColorStop(0, 'rgba(255,170,120,0)'); cg.addColorStop(0.5, 'rgba(255,170,120,0.03)'); cg.addColorStop(1, 'rgba(255,170,120,0)'); g.fillStyle = cg; g.fillRect(x - bw, 0, 2 * bw, h); }
+      for (let k = 0; k < 7000; k++) { g.fillStyle = 'rgba(30,10,8,' + (rng() * 0.3).toFixed(3) + ')'; g.fillRect(rng() * w, rng() * h, 2 + rng() * 4, 1); }   /* pores */
+    }, [1, 1]);
+    const topM = M('walnut-veneer-top', { map: grain, roughness: 0.4, clearcoat: 0.85, clearcoatRoughness: 0.08, metalness: 0 });
+    window.__topM = topM;
+    let swapped = 0;
+    table.traverse((m) => { if (m.isMesh && m.material && /^veneer/.test(m.material.name || '') ) { m.material = topM; swapped++;
+      /* the kit's box projection left half the top with a degenerate map; lay the grain flat along the table's length */
+      const g2 = m.geometry.clone(), P = g2.attributes.position, uv = new Float32Array(P.count * 2);
+      for (let k = 0; k < P.count; k++) { uv[k * 2] = P.getX(k) / 1.2 + 0.5; uv[k * 2 + 1] = (P.getZ(k) + P.getY(k) * 0.5) / 0.6 + 0.5; }
+      g2.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); m.geometry = g2; } });
+    if (!swapped) table.traverse((m) => { if (m.isMesh && m.material && m.material.map && m.material.color && m.material.color.r > 0.9 && m.parent === table) { m.material = topM; swapped++; } });
+    window.__swapped = swapped; }
+  /* the flush power box would read as a grey tile under the kicker: this table is set for a sitting, nothing plugged in */
+  { const drop = []; table.traverse((m) => { if (m.isMesh && m.parent === table && m.material && (m.material.metalness >= 0.85 || (m.material.color && m.material.color.getHSL({}).l < 0.06 && new THREE.Box3().setFromObject(m).min.y > 0.6))) drop.push(m); }); drop.forEach((m) => table.remove(m)); }
+  table.children.forEach((c) => { if (c.isGroup) c.traverse((m) => { if (m.isMesh) m.castShadow = false; }); });   /* the high backs would rule a hard straight shadow down the table's middle */
+  table.rotation.y = Math.PI / 2;          /* local -x comes toward the lens */
+  table.position.set(0, 0, -1.0);
+  TXT.add(R, table); TXT.contact(R, table, { opacity: 0.55 });
+  table.updateMatrixWorld(true);
+  const tb = new THREE.Box3().setFromObject(table);
+  /* the top's height and the near edge, measured by a ray rather than assumed */
+  const ray = new THREE.Raycaster(new THREE.Vector3(0, 3, 0.6), new THREE.Vector3(0, -1, 0));
+  const hit = ray.intersectObject(table, true)[0]; if (!hit) throw new Error('no table top under the pages');
+  const TOP = hit.point.y;
+  const ray2 = new THREE.Raycaster(new THREE.Vector3(0, TOP - 0.01, 6), new THREE.Vector3(0, 0, -1));
+  const edgeHit = ray2.intersectObject(table, true)[0]; const NEAR = edgeHit ? edgeHit.point.z : tb.max.z;
+  /* the table carries on toward the lens under the footer, so no band of room shows between its top and its apron */
+  { const ext = new THREE.Mesh(new THREE.BoxGeometry(tb.max.x - tb.min.x, 0.04, 1.4), window.__topM); ext.position.set((tb.min.x + tb.max.x) / 2, TOP - 0.0205, NEAR + 0.7 - 0.004); ext.receiveShadow = true; ext.userData.txBevel = false; TXT.add(R, ext); }
+
+  /* ---- THE TWO ORDERS: staggered down the table, the near one's head lying over the far one's foot, each a signature page
+     over a second leaf, and ONE brass paperweight across the line where they meet: two orders, one day ---- */
+  const brass = M('brass-cast-paperweight', { color: 0xe8d070, metalness: 0.95, roughness: 0.24, envMapIntensity: 2.2 });
+  const softTex = CH.canvasTex(THREE, 128, 160, (g, w, h) => { g.filter = 'blur(12px)'; g.fillStyle = '#fff'; g.fillRect(22, 24, w - 44, h - 48); });
+  /* TWO COURTS, NO SEAL: each order rides on its own buckram folder with a grosgrain ribbon tab, saffron for one court, plum for the other */
+  const buckram = (hex) => CH.canvasTex(THREE, 512, 640, (c, w, h) => { c.fillStyle = hex; c.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 3) { c.fillStyle = 'rgba(0,0,0,' + (0.05 + rng() * 0.05).toFixed(3) + ')'; c.fillRect(0, y, w, 1); }
+    for (let x = 0; x < w; x += 3) { c.fillStyle = 'rgba(255,255,255,' + (0.03 + rng() * 0.04).toFixed(3) + ')'; c.fillRect(x, 0, 1, h); }
+    for (let k = 0; k < 2500; k++) { c.fillStyle = 'rgba(' + (rng() < 0.5 ? '0,0,0' : '255,240,220') + ',' + (rng() * 0.08).toFixed(3) + ')'; c.fillRect(rng() * w, rng() * h, 2, 2); } });
+  const FOLD = [M('buckram-cloth-saffron', { map: buckram('#d9921e'), color: 0xffffff, roughness: 0.82, metalness: 0, sheen: 0.4, sheenColor: 0xffd8a0 }),
+                M('buckram-cloth-plum', { map: buckram('#5b2a8c'), color: 0xffffff, roughness: 0.82, metalness: 0, sheen: 0.4, sheenColor: 0xd8b8ff })];
+  const RIB = [M('grosgrain-ribbon-plum', { color: 0x4a1f78, roughness: 0.6, sheen: 0.6, sheenColor: 0xc8a8ff }), M('grosgrain-ribbon-saffron', { color: 0xe8a028, roughness: 0.6, sheen: 0.6, sheenColor: 0xffe0a0 })];
+  const ribbon = (mat) => { const len = 0.06, wd = 0.014, sh = new THREE.Shape(); sh.moveTo(0, -wd / 2); sh.lineTo(len, -wd / 2); sh.lineTo(len - 0.007, 0); sh.lineTo(len, wd / 2); sh.lineTo(0, wd / 2); sh.closePath();
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.0006, bevelEnabled: false }); geo.rotateX(-Math.PI / 2); const m = new THREE.Mesh(geo, mat); m.userData.txBevel = false; return m; };
+  const orders = [{ n: NS, x: -0.03, dz: 0.128, ry: 0.09, seed: 11, rib: [-1, 0.05] }, { n: NC, x: 0.03, dz: -0.128, ry: -0.09, seed: 23, rib: [1, -0.07] }];
+  const FY = 0.003;   /* the folder board's thickness */
+  const pageZ = NEAR - 0.30;
+  const leaves = [], stacks = [];
+  orders.forEach((o, i) => {
+    const g = new THREE.Group(); g.rotation.order = 'YXZ';
+    const fold = TXT.roundedBox(0.238, FY, 0.297, 0.0012, FOLD[i]); fold.position.y = FY / 2; g.add(fold);
+    if (i === 1) { const rb = ribbon(RIB[i]); rb.position.set(o.rib[0] * 0.105, 0.0004, o.rib[1]); if (o.rib[0] < 0) rb.rotation.y = Math.PI; rb.rotation.y += o.rib[0] * 0.18; g.add(rb); }
+    /* the second leaf beneath, a few millimetres proud on one side so its edge reads */
+    const u = K.make('filing_leaf', { rows: 24, seed: o.seed + 1, curl: 0.002 });
+    u.position.set(i ? -0.005 : 0.006, FY + 0.0004, 0.006); u.rotation.y = i ? 0.035 : -0.03; g.add(u);
+    const CURL = 0.0012;
+    const top = K.make('filing_leaf', { rows: 8, top: 120, sigLines: o.n, sigNames: true, signed: false, seed: o.seed, curl: CURL });
+    top.position.y = FY + 0.0016; g.add(top);
+    if (i === 0) { /* the near order's near corner lifts off the folder a few millimetres, the way a sheet does */
+      const leafMesh = top.children.find((c) => c.isMesh && c.geometry && c.geometry.attributes.position.count > 100);
+      const P = leafMesh.geometry.attributes.position;
+      for (let k = 0; k < P.count; k++) { const d = Math.hypot(P.getX(k) + 0.108, P.getZ(k) - 0.1395), t = Math.max(0, 1 - d / 0.05); P.setY(k, P.getY(k) + 0.011 * t * t); }
+      P.needsUpdate = true; leafMesh.geometry.computeVertexNormals(); }
+    if (top.userData.lines.length !== o.n) throw new Error('order ' + i + ' built ' + top.userData.lines.length + ' signature lines, FIG says ' + o.n);
+    top.userData.lines.forEach((ln) => { ln.scale.set(1, 1, 2.6);   /* a ruled line a reader can see at feed size */
+      /* lift each rule onto the sheet's curl at its own right hand end, so the curl never swallows a line */
+      const ux = (ln.position.x + 0.0425) / 0.216 + 0.5, vz = ln.position.z / 0.279 + 0.5;
+      ln.position.y = 0.0011 + CURL * (Math.pow(Math.min(1, ux), 3) * 0.6 + Math.pow(1 - vz, 4) * 0.5) + 0.0006; });
+    { /* the order's foot: an attestation paragraph in greeked rows under the signature block, nothing legible */
+      const ft = CH.canvasTex(THREE, 1024, 200, (c, w, h) => { c.clearRect(0, 0, w, h);
+        for (let r = 0; r < 4; r++) { let x = 130 + (r === 0 ? 40 : 0); const end = w - 130 - (r === 3 ? 380 : rng() * 40);
+          while (x < end) { const ww = 18 + rng() * 70; c.fillStyle = 'rgba(58,58,68,' + (0.32 + rng() * 0.12).toFixed(2) + ')'; c.fillRect(x, 34 + r * 40, Math.min(ww, end - x), 9); x += ww + 12; } } });
+      const fm = new THREE.MeshBasicMaterial({ map: ft, transparent: true, depthWrite: false }); fm.userData.txSurface = false;
+      const fl = new THREE.Mesh(new THREE.PlaneGeometry(0.216, 0.216 * 200 / 1024), fm); fl.userData.txBevel = false;
+      fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0.0011 + CURL * 0.6 + 0.0002, 0.117); fl.renderOrder = 2; top.add(fl); }
+    { /* the bond's tooth, so the paper is a modelled surface, never flat fill */
+      const tt = CH.canvasTex(THREE, 512, 662, (c, w, h) => { c.clearRect(0, 0, w, h);
+        for (let k = 0; k < 2600; k++) { c.fillStyle = 'rgba(' + (rng() < 0.6 ? '90,60,90' : '255,250,245') + ',' + (0.05 + rng() * 0.09).toFixed(3) + ')'; c.fillRect(rng() * w, rng() * h, 1 + rng() * 2, 1); }
+        c.lineWidth = 0.8; for (let k = 0; k < 420; k++) { const x = rng() * w, y = rng() * h, a = rng() * Math.PI; c.strokeStyle = 'rgba(110,80,110,' + (0.05 + rng() * 0.07).toFixed(3) + ')';
+          c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + Math.cos(a) * 6 + rng() * 4, y + Math.sin(a) * 6, x + Math.cos(a) * 12, y + Math.sin(a) * 12); c.stroke(); }
+        /* feathered to nothing at every edge, so the overlay never shows a border of its own */
+        c.globalCompositeOperation = 'destination-in';
+        const mx = c.createLinearGradient(0, 0, w, 0); mx.addColorStop(0, 'rgba(0,0,0,0)'); mx.addColorStop(0.08, 'rgba(0,0,0,1)'); mx.addColorStop(0.92, 'rgba(0,0,0,1)'); mx.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = mx; c.fillRect(0, 0, w, h);
+        const my = c.createLinearGradient(0, 0, 0, h); my.addColorStop(0, 'rgba(0,0,0,0)'); my.addColorStop(0.06, 'rgba(0,0,0,1)'); my.addColorStop(0.94, 'rgba(0,0,0,1)'); my.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = my; c.fillRect(0, 0, w, h); });
+      const tm = new THREE.MeshBasicMaterial({ map: tt, transparent: true, depthWrite: false }); tm.userData.txSurface = false;
+      const tl = new THREE.Mesh(new THREE.PlaneGeometry(0.214, 0.277), tm); tl.userData.txBevel = false;
+      tl.rotation.x = -Math.PI / 2; tl.position.set(0, 0.0011 + CURL * 1.1 + 0.0003, 0); tl.renderOrder = 3; top.add(tl); }
+    g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    /* the near order lies on top of the far one where they overlap */
+    /* the near order's head rests on the far order's foot, so it tilts back a hair, its front edge on the table */
+    const tilt = i === 0 ? Math.asin(0.0072 / 0.297) : 0;
+    g.position.set(o.x, TOP + 0.1485 * Math.sin(tilt), pageZ + o.dz); g.rotation.y = o.ry; g.rotation.x = tilt; TXT.add(R, g);
+    { /* a low, soft contact under the stack, drawn beneath the paper rather than over it */
+      const ct = new THREE.Mesh(new THREE.PlaneGeometry(0.29, 0.35), new THREE.MeshBasicMaterial({ map: softTex, color: 0x2a0f2a, transparent: true, opacity: 0.32, depthWrite: false }));
+      ct.material.userData.txSurface = false; ct.userData.txBevel = false; ct.rotation.x = -Math.PI / 2; ct.position.set(0.004, 0.0003, 0.006); ct.renderOrder = -1; g.add(ct); }
+    leaves.push(top); stacks.push(g);
+  });
+  const drawn = leaves.reduce((s, l) => s + l.userData.lines.length, 0);
+  if (drawn !== FIG.signature_lines_total) throw new Error('drew ' + drawn + ' signature lines, FIG.signature_lines_total says ' + FIG.signature_lines_total);
+
+  /* THE ONE SHARED OBJECT: a cast brass paperweight, a low domed disc with a milled rim, set across the overlap, right of the
+     far order's last line so it hides none of the ruled lines */
+  { const pw = new THREE.Group();
+    const felt = new THREE.Mesh(new THREE.CylinderGeometry(0.0292, 0.0292, 0.0018, 64), M('felt-wool-plum', { color: 0x3b1f4e, roughness: 1, metalness: 0 })); felt.position.y = 0.0009; pw.add(felt);
+    const prof = [[0, 0], [0.0300, 0], [0.0306, 0.0008], [0.0306, 0.0045], [0.0292, 0.0062], [0.0262, 0.0066], [0.0255, 0.0072]];
+    for (let k = 1; k <= 16; k++) { const a = k / 16 * Math.PI / 2; prof.push([0.0255 * Math.cos(a), 0.0072 + 0.0105 * Math.sin(a)]); }
+    const dome = new THREE.Mesh(new THREE.LatheGeometry(prof.map((q) => new THREE.Vector2(q[0], q[1])), 96), brass); dome.position.y = 0.0018; pw.add(dome);
+    pw.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    pw.position.set(0.062, TOP + 0.0078, pageZ + 0.004); TXT.add(R, pw);
+    /* a cool rim from behind it, so the brass reads as brass and not as copper under the coral key */
+    const rim = new THREE.PointLight(0xe2e0ff, 0.025, 0.12, 2); rim.position.set(0.062 + 0.035, TOP + 0.03, pageZ + 0.004 - 0.045); R.scene.add(rim); window.__pw = pw; }
+
+  /* ---- CAMERA: dropped to about 31 degrees over the table, close to the near edge, so the two orders are the picture ---- */
+  /* the orders' own sheets, measured on the frame (never the soft contact under them) */
+  const sheets = []; stacks.forEach((g) => g.children.forEach((c) => { if (c.isGroup) sheets.push(c); }));
+  const span = () => { let y0 = 1e9, y1 = -1e9; sheets.forEach((s) => { const r = CH.rectOf(THREE, R, s, 0); y0 = Math.min(y0, r[1]); y1 = Math.max(y1, r[1] + r[3]); }); return [y0, y1]; };
+  const EL = 31, DEK_FOOT = document.querySelector('.dek').getBoundingClientRect().bottom + 16, FOOT = 1186;
+  R.scene.updateMatrixWorld(true);
+  let DIST = 0.5, from, look;
+  for (let it = 0; it < 40; it++) {
+    from = [0.0, TOP + DIST * Math.sin(EL * Math.PI / 180), pageZ + DIST * Math.cos(EL * Math.PI / 180)];
+    look = [0, TOP, pageZ - 0.06]; TXT.frame(R, { fov: FOV, from, look });
+    for (let k = 0; k < 120 && span()[1] > FOOT; k++) { look[2] += 0.002; TXT.frame(R, { fov: FOV, from, look }); }
+    if (span()[0] >= DEK_FOOT) break;
+    DIST += 0.01;
+  }
+  window.__span = span().map(Math.round).concat([+DIST.toFixed(2)]);
+  { /* both orders whole, above the footer band and under the dek, measured */
+    const rs = stacks.map((s) => CH.rectOf(THREE, R, s, 0));
+    const x0 = Math.min(...rs.map((r) => r[0])), y0 = Math.min(...rs.map((r) => r[1])), x1 = Math.max(...rs.map((r) => r[0] + r[2])), y1 = Math.max(...rs.map((r) => r[1] + r[3]));
+    window.__orders = [x0, y0, x1, y1].map(Math.round).concat(window.__span); }
+
+  const spec = CH.rigSpec(W, 14, 4096);
+  spec.key = Object.assign({}, spec.key, { color: 0xffb08a, i: (spec.key.i || 3) * 1.15 });
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts([0, TOP, -2], { distance: 16, shadowFar: 40 }), { light: KEY }));
+  CH.unacne(R, 0.02);
+  R.scene.environmentIntensity = 0.6;
+  R.scene.traverse((l) => { if (l.isHemisphereLight) l.intensity *= 0.6; if (l.isDirectionalLight && l.castShadow) { l.intensity *= 1.6; window.__key = l; } });
+
+  /* THE ROOM BEHIND, IN SHALLOW FOCUS: the same lens turned up to the bench and the flags, rendered first and laid soft into the
+     band the type sits in, as a long lens would hold the far room out of focus behind the far order */
+  const plate = document.createElement('canvas'); plate.width = 2160; plate.height = 2700;
+  { const keep = look.slice();
+    const roomLook = CH.aim(THREE, R, TXT, from, [0, 1.2, -4.1], 540, 330, FOV); TXT.frame(R, { fov: FOV, from, look: roomLook });
+    const s0 = await TXT.snapshot(R, { stage: false }); if (!s0 || !s0.ok) throw new Error('room pass came back empty');
+    const pc = plate.getContext('2d'); pc.filter = 'blur(7px)'; pc.drawImage(gl, 0, 0, 2160, 2700); pc.filter = 'none';
+    pc.globalCompositeOperation = 'destination-in';
+    const mk = pc.createLinearGradient(0, 0, 0, 2700); mk.addColorStop(0, 'rgba(0,0,0,1)'); mk.addColorStop(440 / 2700, 'rgba(0,0,0,1)'); mk.addColorStop(620 / 2700, 'rgba(0,0,0,0.55)'); mk.addColorStop(880 / 2700, 'rgba(0,0,0,0)'); mk.addColorStop(1, 'rgba(0,0,0,0)');
+    pc.fillStyle = mk; pc.fillRect(0, 0, 2160, 2700);
+    TXT.frame(R, { fov: FOV, from, look: keep }); }
+  const shot = await TXT.snapshot(R, { stage: false });
+  const cx = CH.develop(shot, gl);
+  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(plate, 0, 0); cx.restore();
+  CH.follow();
+  CH.seat(cx, { a: 0.5, fade: 180 });
+  CH.seat(cx, { sel: '.dek', a: 0.55, fade: 120 });   /* the chairs' arm rails run level behind the dek; the seat knocks them back */
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.62, height: 300 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

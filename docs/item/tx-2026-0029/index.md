@@ -60,6 +60,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-07 · Williamson County's abatement for Compal holds as last read, with no newer confirmation. The county's notice is still closed to every reader.
 - 2026-11-08 · Williamson County's abatement for Compal stands as last read. The county's notice is still closed to every reader.
 - 2026-11-14 · Williamson County's abatement for Compal stays as last read. The county's notice still refuses every reader.
+- 2026-12-09 · Williamson County's news page refused this reader, so the Compal abatement stands on its earlier reading.
 
 ## Evidence
 

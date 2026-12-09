@@ -1,0 +1,9 @@
+# Slide 05 concepts, WHAT A COURT MAY DO
+
+1. **Two drawers, six tabs and seven.** A plum card cabinet on the watch sweep with two steel index card drawers pulled out on a diagonal, the lower left one farther toward the lens holding six manila guide tabs and the upper one behind it holding seven, the seventh in kraft. Only this beat has two lists of the same remedies where one simply runs one card longer, and the drawers make "the appellate list adds a seventh" a thing you count with your eye.
+2. **The ladder of remedies.** A brass library step ladder in a lit records room whose rungs carry manila folders, the lowest rungs light (reprimand, costs) and the top ones heavy (striking, dismissal), a raking coral key down the rungs. Only this beat orders sanctions from lesser to greater, so the climb is "lesser sanctions come first" made physical.
+3. **A balance tray of tokens.** A macro on a walnut desk of a jeweller's tray with six brass weights in graded sizes in one row and seven in the next, a set of tweezers holding the smallest. Only this beat asks for proportion, and graded weights are proportion you can hold.
+
+**Pick: 1.** It is the only one whose count IS the headline (six, then seven) at a glance with the type covered, it carries both figures without a label, and the neighbours are a dusk office (4, medium, right column) and an aerial of three leaves (6, bottom third), so a close raked studio object with the type top left differs from both. Concept 2 tells the order better than the count, and 3 drifts to a scale metaphor the copy never makes.
+
+Composition: the headline top left in three lines over the violet sweep and the plum cabinet top, the dek under it in a 840 px column, the drawers stepping down and toward the lens across the lower two thirds so the top third stays quiet.

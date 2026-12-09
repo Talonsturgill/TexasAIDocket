@@ -1,0 +1,44 @@
+{
+ "verdict": "revise",
+ "pass": "one whole-deck flow pass after the slide critics settled, before the panel",
+ "momentum": "1 to 2 builds well and 5 brings the deck back. 3 to 4 stalled on a repeated two-branch sentence, 7 stepped back into procedure, and 8 and 9 landed the countdown twice.",
+ "rotation": "Seven distinct layouts, no layout twice in a row, type position changing every frame. The spine reads as one deck, with cyan only on 1, 3, 4, 6 and 9.",
+ "must_fix_applied": [
+  "slide 8 rebuilt corner to corner on an orthographic camera at 55 degrees so the 161 to 28 ratio holds on screen, the rule ending at January 1st",
+  "slide 3's repeated branch sentence cut",
+  "slide 5's dek names the appellate seventh from c13",
+  "slide 7's dek cut to the two courts and both orders, docket numbers moved to the first comment",
+  "slide 8's last sentence no longer repeats the 23 days",
+  "slide 9's month header made one plain band"
+ ],
+ "not_applied": [
+  "slide 1 body left as written, because a change would have reset the cover's critic binding the same hour",
+  "slide 2's glass and plate, slide 6's rake: one change each made in the panel rounds instead"
+ ],
+ "craft": {
+  "predicted_artwork_score": 6.9,
+  "weakest_frames": [
+   {
+    "slide": 8,
+    "cause": "c"
+   },
+   {
+    "slide": 2,
+    "cause": "b"
+   },
+   {
+    "slide": 6,
+    "cause": "a"
+   },
+   {
+    "slide": 7,
+    "cause": "d"
+   },
+   {
+    "slide": 4,
+    "cause": "b"
+   }
+  ],
+  "showstopper_frame": 9
+ }
+}

@@ -1,0 +1,129 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.4937,
+        0.5231,
+        0.4007
+      ],
+      "band_ratio": 0.854
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 75% of this slide's own average craft density (top 41% / mid 67% / bottom 35% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.4076,
+        0.6744,
+        0.3548
+      ],
+      "band_ratio": 0.7496
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "console error: TXBENCH: RELIEF {\"height_range\":33.077091693878174,\"materials\":14,\"cast_fraction\":0.15713374485596707,\"area\":1,\"render_ms\":7137.200000000186}"
+      ],
+      "bands": [
+        0.4286,
+        0.3025,
+        0.7831
+      ],
+      "band_ratio": 1.5136
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.3739,
+        0.4979,
+        0.693
+      ],
+      "band_ratio": 1.309
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.5105,
+        0.5336,
+        0.5625
+      ],
+      "band_ratio": 1.0479
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.2647,
+        0.5777,
+        0.6654
+      ],
+      "band_ratio": 1.3047
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.5105,
+        0.4874,
+        0.4026
+      ],
+      "band_ratio": 0.8678
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [
+        "console error: SPANS along the rule, world metres: June 26th to December 4th 1.6100, December 4th to January 1st 0.2800, ratio 5.7500 against FIG 5.7500; on screen 771.6 px to 134.2 px, ratio 5.7500; notch 0.2300 m before the last stop = 23 days at the pitch",
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "busy art under text (bg edge density 0.04) beneath 'Preliminary approval came June 26th, wit' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+      ],
+      "bands": [
+        0.7458,
+        0.7416,
+        0.954
+      ],
+      "band_ratio": 1.1632
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "tiny-text: 'The court's comment says the rule reinforces the d' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))"
+      ],
+      "bands": [
+        0.5273,
+        0.708,
+        0.7629
+      ],
+      "band_ratio": 1.1378
+    }
+  ],
+  "fails": 0,
+  "warns": 14,
+  "verdict": "WARN"
+}

@@ -63,6 +63,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-27 · Pflugerville's charter amendment election still reads as ordered, in the city's own agenda record and in the local account. Two council pages are closed to rereading.
 - 2026-12-02 · Pflugerville's charter amendment on AI still stands as ordered. The comment window closed on November 3rd. Some published accounts stay closed to rereading, so what they reported stands on its earlier reading.
 - 2026-12-05 · The comment window closed on November 3rd. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.
+- 2026-12-09 · Pflugerville's own election records refused this reader, so the canvassed result for the charter amendments rests on the news account of early voting.
 
 ## Evidence
 

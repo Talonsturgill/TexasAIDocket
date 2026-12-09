@@ -1,0 +1,187 @@
+{
+ "weighted_score": 7.63,
+ "judges": [
+  7.53,
+  7.43,
+  7.876
+ ],
+ "spread": 0.446,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.0,
+   "weight": 0.22,
+   "judges": [
+    7.0,
+    6.6,
+    7.3
+   ]
+  },
+  "deck_coherence": {
+   "score": 8.0,
+   "weight": 0.12,
+   "judges": [
+    8.0,
+    7.5,
+    8.0
+   ]
+  },
+  "claim_integrity": {
+   "score": 8.0,
+   "weight": 0.2,
+   "judges": [
+    7.5,
+    8.0,
+    8.5
+   ]
+  },
+  "story_and_stakes": {
+   "score": 8.0,
+   "weight": 0.16,
+   "judges": [
+    8.0,
+    8.0,
+    8.5
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  "voice": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.0,
+    7.5
+   ]
+  },
+  "variety": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": true,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "artwork_weakest_frames": [
+  {
+   "slide": 4,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Primitive figure models, a floating hand, mask faces.",
+     "fix": "Hands and paper only, cropped at the shoulders, both lamps lit."
+    },
+    {
+     "judge": 2,
+     "problem": "Stiff mannequins, a lamp pole reading as a stick in the hand, a floating hand, a green shade outside the code.",
+     "fix": "Crop at the shoulders onto the hands and filing in the lamp pool, drop the left lamp base out of frame, a brass shade."
+    },
+    {
+     "judge": 3,
+     "problem": "Stiff primitive lawyers, the filing a small rectangle at the bottom edge.",
+     "fix": "Crop to a raked close over the desk, one hand signing and one pointing at the same row, the filing filling the lower two thirds."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "No edge thickness or contact shadow on mottled felt, the lower right empty, busy art under the dek.",
+     "fix": "A bevelled edge and contact shadow, an even felt nap under one low coral key."
+    },
+    {
+     "judge": 2,
+     "problem": "Low-chroma rule with no edge thickness on blotchy felt with stain-like wash clouds.",
+     "fix": "A bevelled edge and contact shadow, neutral steel albedo, one even darker felt under the type column."
+    },
+    {
+     "judge": 3,
+     "problem": "A lavender slab on mottled felt, identical stop blocks, the notch reads as glare.",
+     "fix": "A coral scribe with a brass pointer at the notch, a distinct June block, the rule on a lit walnut bench."
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Type on a hard purple band, monochrome oxblood library.",
+     "fix": "Lower the camera so the bottom shelf runs into the type zone and push violet into the recesses."
+    },
+    {
+     "judge": 2,
+     "problem": "Pink cylinder glass, one red value band, type on a plum plate with a hard diagonal edge.",
+     "fix": "A book-shaped glass block with refraction and a cool rim, the lower shelf in violet shadow carrying the type."
+    },
+    {
+     "judge": 3,
+     "problem": "The glass reads as a cylinder, the headline on a purple band.",
+     "fix": "Model the glass with the neighbours' spine, headbands and rules, and extend the bay to the bottom edge to carry the type."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "A fifth frame of greeked cream sheets, type on a separate wood strip.",
+     "fix": "Make the embossed seal the macro subject with the response's cyan signature at the edge."
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Unreadable red room, flat table, a dark bar behind the footer.",
+     "fix": "Pull the camera back and up so the dais and flags sit sharp, and remove the footer bar."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The seventh guide reads as a brown plate, and the dek runs over a label holder.",
+     "fix": "Stand the kraft tab proud at the front and drop the upper cabinet row out of the type zone."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 3,
+ "rounds": 3,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 3,
+ "at_cap": true,
+ "rung": null,
+ "shortfall": "at the round cap the finished deck ships at 7.63, 0.37 under the 8.0 top rung. Name that in the email and the run record",
+ "craft_floor": "capped",
+ "craft_note": "at the round cap the craft floor stands down. The art median 7.0 is under 8.5 and the deck ships as it is. Name it in the run record"
+}

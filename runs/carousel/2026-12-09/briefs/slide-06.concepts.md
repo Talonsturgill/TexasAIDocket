@@ -1,0 +1,7 @@
+# Slide 06 concepts, THE GUARDRAILS
+
+1. THE PAPER TRAIL. Seen from above under a low coral lamp, three cream leaves lie overlapped on a violet felt blotter on walnut: a notice clipped at its corner, a response with its signature lines and an uncapped pen beside it, and on top a written order with a block of greeked reasons and a blind embossed seal whose rings catch the raking light. Only this beat has the sequence notice, then a chance to answer, then reasons in writing, laid out in the order the rule requires.
+2. THE EMPTY LECTERN. A wide hearing room at last light with the respondent's lectern lit and waiting, a microphone bent toward an empty spot, the bench cropped out of frame. It says "the signer gets to respond", but it borrows frame 7's hearing room world and drops the written order.
+3. THE SEAL, MACRO. A 30 mm macro of a blind embossed seal pressed into cream bond, its raised rings and blank centre raking under the coral key, with the greeked reasons running out of focus behind. A strong object, but it carries only one guardrail of the three, and it reads close to frame 8's raked close.
+
+Pick: 1. Only the beat's own sentence has notice, response and a reasoned order stacked in sequence, so swapping in another headline would leave three named leaves with nothing to stand for. The camera is a raked aerial rather than frame 3's flat plan, and the type sits low on the felt the leaves leave quiet.

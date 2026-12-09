@@ -9,7 +9,7 @@ Soluna Holdings and Applied Digital agreed on October 21st to form a jointly own
 - Public access: Write to the decider
 - Take part: https://www.solunacomputing.com/news/q3-2026-results/
 
-- Last checked: 2026-12-06
+- Last checked: 2026-12-09
 
 ## Dates
 
@@ -34,6 +34,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-30 · Checked. Soluna's release page still sends readers to its news index, and every quoted term was confirmed in the same published post through Soluna's own site feed. Still pending.
 - 2026-12-03 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-12-06 · Soluna's account of the Briscoe County project and its tax abatement reads as before, with no construction or financing news since.
+- 2026-12-09 · Soluna's account of the Briscoe County data center and its tax abatement still reads as before. No construction start or financing has been announced since.
 
 ## Evidence
 

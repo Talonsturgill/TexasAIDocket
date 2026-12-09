@@ -1,0 +1,69 @@
+{
+ "lens": "reader",
+ "round": 3,
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.3,
+   "why": "Each frame has its own world, camera and subject on one ink spine. Strong: 01's wet nib, 03's countable 3 against 4 bars, 05's 6 and 7 tab drawers, 06's paper trail with embossed seal, 09's calendar beside a signed filing. Charged: 04's primitive lawyers, 08's lavender slab with unordered stop blocks and a notch that reads as glare, 02's glass reading as a cylinder over a plum band. Five of nine frames are cream paper on a surface."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 8.0,
+   "why": "The spine holds, cyan keeps one meaning and changes state as declared, and the story runs in order. 02 is the one frame outside the violet family."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 8.5,
+   "why": "Every numeral traces, the arithmetic checks, all 31 claims are primary official. Caption's 'Or that another attorney verified it' against 'ensured', and slide 09's headline narrowing to citations, are looser without misleading. The drawn signature lines rest on medium-confidence c26 and c27 and count 9 and 9."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 8.5,
+   "why": "What, who, where, why and the deadline all land, self-represented parties are named, and the caption ends on a concrete act. No slide speaks to a non-lawyer on the other side of a filing."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "The cover earns the swipe, 2 pays, 3 to 6 build, 6 turns, 8 and 9 close. 07 slows the run, 03 restates half of 01, and the 04 and 05 deks are long."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "Clean and on register with strong kickers. Slide 2's production note sentence is flat. No Texas texture beyond the court names."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "Diverges in palette and subject from December 5th to 8th. Card drawers repeat December 7th, and the one-accent template matches the last three decks."
+  }
+ ],
+ "weighted_score": 7.876,
+ "hard_fails": [],
+ "ship": true,
+ "one_sentence_fix": "Rebuild slide 08 so the timeline reads without the dek, with ordered blocks and a coral notch on a lit bench, and replace slide 04's mannequins with a hands-and-paper close.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 4,
+   "problem": "Stiff primitive lawyers, the filing a small rectangle at the bottom edge.",
+   "fix": "Crop to a raked close over the desk, one hand signing and one pointing at the same row, the filing filling the lower two thirds."
+  },
+  {
+   "slide": 8,
+   "problem": "A lavender slab on mottled felt, identical stop blocks, the notch reads as glare.",
+   "fix": "A coral scribe with a brass pointer at the notch, a distinct June block, the rule on a lit walnut bench."
+  },
+  {
+   "slide": 2,
+   "problem": "The glass reads as a cylinder, the headline on a purple band.",
+   "fix": "Model the glass with the neighbours' spine, headbands and rules, and extend the bay to the bottom edge to carry the type."
+  }
+ ]
+}

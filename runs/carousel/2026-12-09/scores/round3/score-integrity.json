@@ -1,0 +1,74 @@
+{
+ "lens": "integrity",
+ "round": 3,
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.0,
+   "why": "Frames 1, 3, 8 and 9 were made for their own sentences, frame 3 matches 3 against 4, frame 8 measures 5.75 against 161 to 28, frame 5 counts 6 and 7. Frame 4's primitive figures with a floating hand and mask faces. Frames 2 and 6 seat type on a hard colour band. Frame 8's rule has no edge thickness on blotchy felt. Frames 1, 3, 6, 7 and 9 share one subject, a greeked cream sheet."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 8.0,
+   "why": "The spine holds, cyan only as signer's ink changing state as declared, the story in order. Frame 2 sits slightly outside the palette."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.5,
+   "why": "Every numeral checked against the order text and every quote found in the source. Slide 6's general denial and damages sentence is Rule 13(e)(5), civil only, stated without scope in a civil or appellate deck. Slide 4 drops 'to the best of the signer's knowledge, information, and belief formed after reasonable inquiry', so the groundless representation reads absolute. Smaller: the caption's 'Or that another attorney verified it' and 'every member'. The Rule 57 repeal is omitted, an absence not a falsehood. No invented fact or untraced numeral."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 8.0,
+   "why": "What, who, when and why all land, and the next step is concrete. The stake stays general, c28 is verified and unused, and self-represented Texans first appear on frame 9."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "The cover earns the swipe and 2 pays at once. 3 to 6 build, 7 arrives late, 8 and 9 close on time. 5 and 6 are dense."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "Clean and on register with strong kickers. A careful legal explainer rather than a Texan voice, slide 7's headline flat."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "Paper, ink and brass at violet dusk is fresh against December 5th to 8th. Frame 5's card drawers repeat December 7th, and the rule repeats no. 75 outside the window."
+  }
+ ],
+ "weighted_score": 7.53,
+ "hard_fails": [],
+ "ship": true,
+ "one_sentence_fix": "Scope slide 6's general denial and damages sentence to the civil Rule 13, and restore 'after reasonable inquiry' to slide 4's groundless representation.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 4,
+   "problem": "Primitive figure models, a floating hand, mask faces.",
+   "fix": "Hands and paper only, cropped at the shoulders, both lamps lit."
+  },
+  {
+   "slide": 8,
+   "problem": "No edge thickness or contact shadow on mottled felt, the lower right empty, busy art under the dek.",
+   "fix": "A bevelled edge and contact shadow, an even felt nap under one low coral key."
+  },
+  {
+   "slide": 2,
+   "problem": "Type on a hard purple band, monochrome oxblood library.",
+   "fix": "Lower the camera so the bottom shelf runs into the type zone and push violet into the recesses."
+  },
+  {
+   "slide": 6,
+   "problem": "A fifth frame of greeked cream sheets, type on a separate wood strip.",
+   "fix": "Make the embossed seal the macro subject with the response's cyan signature at the edge."
+  }
+ ]
+}
