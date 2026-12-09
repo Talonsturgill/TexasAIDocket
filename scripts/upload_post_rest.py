@@ -1205,7 +1205,8 @@ def velocity_media_approved(path, edition_id, digest):
 def velocity_fallback(edition_id, platform, media):
     """True when every picture is listed, by its hash, in the fallback.json beside it that
     `scripts/video_fix.py fallback` wrote for this edition: a video still under the sound and
-    motion bar after two failed builds, and either the lane's last slot come or the engine broken."""
+    motion bar after two failed builds, and either the lane's last slot come or the engine broken;
+    or that `scripts/velocity/velocity.py still` wrote for a video that cannot be made tonight."""
     if not media:
         return False
     for item in media:
@@ -1214,8 +1215,14 @@ def velocity_fallback(edition_id, platform, media):
             data = json.loads((path.parent / 'fallback.json').read_text())
         except (OSError, ValueError):
             return False
+        # Two records hold: video_fix.py's (two failed builds, then the last slot or a broken engine),
+        # and velocity.py still's, the bottom rung (owner, December 9th, 2026: no exit from the loop),
+        # written when the video cannot be made tonight for a named cause, on reviewed pictures only.
+        worked = (isinstance(data, dict) and isinstance(data.get('rounds'), int) and data['rounds'] >= 2) or (
+            isinstance(data, dict) and data.get('rung') == 'still'
+            and data.get('cause') in {'held_twice', 'voice', 'render'})
         if not (isinstance(data, dict) and data.get('edition_id') == edition_id and data.get('passed') is False
-                and isinstance(data.get('rounds'), int) and data['rounds'] >= 2 and data.get('reason')
+                and worked and data.get('reason')
                 and isinstance(data.get('platforms'), dict) and data['platforms'].get(platform) == 'photos'
                 and isinstance(data.get('photos'), dict) and data['photos'].get(path.name) == item['sha256']):
             return False

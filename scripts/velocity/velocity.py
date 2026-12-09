@@ -15,6 +15,9 @@ delivery, and this file holds the mechanical parts the run should never improvis
   reel       build the story video with scripts/deck_reel.py, crediting this post's own track
              (deck_reel's own rotation is for the deck and the roundup)
   check-copy every platform's copy against the owner's rules, before anything is uploaded
+  owed       exit 4 while tonight's three editions are not all claimed and no `short` record names
+             a real cause (called by `paid_outputs.py verify`, the run's last command)
+  short      record why fewer than three went out (no_story, held or outage, with a note)
   recent     each story told in the last seven days on any platform, published or queued, with the
              names, places and beats the seven day story rule (scripts/story_guard.py) matches on,
              with the stories config/oneoff_reserved.json holds for one-off posts
@@ -201,6 +204,57 @@ def approve(folder: Path, edition_id: str) -> dict:
     record = {"edition_id": edition_id, "approved_at": datetime.now(timezone.utc).isoformat(),
               "reviewer": json.loads(review_path.read_text())["reviewer"], "files": files}
     (folder / APPROVED).write_text(json.dumps(record, indent=1))
+    return record
+
+
+STILL_CAUSES = {
+    "held_twice": "the review room or a gate refused the video twice, with a fix round between",
+    "voice": "the voice could not be made (the provider refused or failed after its retries)",
+    "render": "the video could not be rendered or mixed after its retries",
+}
+FALLBACK = "fallback.json"
+STILL_PLATFORMS = ("instagram", "facebook", "tiktok", "linkedin")   # YouTube takes no photo post
+
+
+def still(folder: Path, edition_id: str, cause: str, note: str, now: datetime | None = None) -> dict:
+    """The bottom rung (owner, December 9th, 2026: no exit from the loop). A post whose video cannot
+    be made tonight goes out as its reviewed pictures: the hero art and every scene the reviewer
+    passed, with the copy that passed check-copy. It needs no voice, render or room, so the night
+    always has a way to finish. The pictures still pass an independent review; only the video is
+    dropped, and YouTube waits for a remade video. Writes approved.json (pictures only) and the
+    fallback.json the upload helper reads."""
+    folder = Path(folder)
+    if cause not in STILL_CAUSES:
+        raise SystemExit(f"velocity: still --cause must be one of {sorted(STILL_CAUSES)}")
+    if len(note.strip()) < SHORT_NOTE_MIN:
+        raise SystemExit(f"velocity: still --note names what failed and what was tried ({SHORT_NOTE_MIN} characters or more)")
+    review_path = folder / "review.json"
+    review = json.loads(review_path.read_text()) if review_path.is_file() else {}
+    if not str(review.get("reviewer", "")).strip():
+        raise SystemExit("velocity: a still needs review.json from an agent that did not draw the post")
+    heroes = sorted(p for p in folder.glob("hero.*") if p.suffix.lower() in {".png", ".jpg", ".jpeg"})
+    hero = review.get("hero")
+    problems = []
+    if len(heroes) != 1:
+        problems.append(f"the post needs exactly one hero.png or hero.jpg, found {len(heroes)}")
+    if not (isinstance(hero, dict) and hero.get("verdict") == "pass" and hero.get("ai_tells") == []
+            and hero.get("story_specific") is True):
+        problems.append("the hero art did not pass review clean; redraw it, a still goes out only on reviewed art")
+    if problems:
+        raise SystemExit("velocity: still refused\n- " + "\n- ".join(problems))
+    passed = {e.get("n") for e in review.get("scenes") or [] if isinstance(e, dict) and e.get("verdict") == "pass"
+              and e.get("ai_tells") == [] and e.get("story_specific") is True}
+    scenes = [p for i, p in enumerate(scene_files(folder), 1) if i in passed]
+    photos = [heroes[0], *scenes][:10]
+    files = {p.name: sha256(p) for p in [*photos, *(folder / n for n in ("pin.png",))] if p.is_file()}
+    when = (now or datetime.now(timezone.utc)).isoformat(timespec="seconds")
+    (folder / APPROVED).write_text(json.dumps({"edition_id": edition_id, "approved_at": when, "still": True,
+                                               "reviewer": review["reviewer"], "files": files}, indent=1))
+    record = {"edition_id": edition_id, "lane": "velocity", "rung": "still", "passed": False, "at": when,
+              "cause": cause, "reason": STILL_CAUSES[cause] + ": " + note.strip(),
+              "platforms": {pl: "photos" for pl in STILL_PLATFORMS}, "waits_for_the_video": ["youtube"],
+              "photos": {p.name: files[p.name] for p in photos}}
+    (folder / FALLBACK).write_text(json.dumps(record, indent=1) + "\n")
     return record
 
 
@@ -516,6 +570,111 @@ def plan(now: datetime, day: Date | None = None) -> dict:
                         "pin_2x3": list(PIN_PLATFORMS)}}
 
 
+
+# ---------------------------------------------------------------- owed: three a night, in code
+
+# THREE A NIGHT IS CHECKED IN CODE, NOT IN PROSE (owner, December 8th, 2026: "If it has a goal and
+# it's supposed to output 3 stories per day, and it did not, you need to figure out what the gap is,
+# and why."). The prompt has said "the lane ships three every night" since December 6th, and still
+# the December 7th run claimed only velocity-2026-12-07-1, the December 8th run claimed none (its
+# one search pass found one six day old story and the prompt let it post fewer), and nothing failed.
+# The sister brand had the same gap until its wrap refused a night with no velocity record (its
+# PR 646). Here the end of run check (`paid_outputs.py verify`, the run's last command) refuses
+# a night where any of the three editions has no durable delivery claim. The lane stays isolated:
+# this runs after the edition, the merge and the Gmail draft, so it can never delay them.
+#
+# NO EXIT FROM THE LOOP (owner, December 9th, 2026: "I've told you a million times that it is a
+# requirement to put up three quality posts per day. And you keep on finding like an exit from the
+# loop that does not include getting the job done."). A `short` record names what was tried, for the
+# daily check, and it never clears the night: holding, skipping or posting fewer is not an end state.
+# Each cause has its next rung (`LADDER`), and the bottom rung, a still post of the painted plate
+# with every platform's copy, needs no voice, render or review room, so it always exists.
+SHORT_CAUSES = {
+    "no_story": "the widened pass (seven days, the record, alerts, stories on one platform only) found "
+                "no story the seven day rule allows; the note lists each story considered and why",
+    "held": "built and held by a gate (sound, picture, room, review, story rule); the note names the "
+            "post, the gate and what it refused",
+    "outage": "a provider or tool failed after its retries; the note names it and the error it returned",
+}
+SHORT_NOTE_MIN = 60
+SHORT_FILE = "short.json"
+LADDER = {
+    "no_story": "widen to the stories that matter to Texans now (their money, power and the grid, jobs, "
+                "schools, land and water, a local fight) from the last seven days, the record's items and "
+                "alerts, and stories that reached only some platforms; the seven day rule still holds",
+    "held": "fix exactly what the gate named and rebuild that post; on a second refusal post the same "
+            "story as a still (`velocity.py still <folder> --cause held_twice`): its reviewed pictures and "
+            "every platform's copy, YouTube waiting for a remade video",
+    "outage": "a voice, render or model failure goes out as a still (`velocity.py still <folder> --cause "
+              "voice|render`); an Upload-Post failure is retried through the helper's paced slot; a "
+              "platform cap moves that platform's copy to its next paced slot and never drops the post",
+}
+STILL_RUNG = ("Bottom rung, always available: `velocity.py still` posts the story's reviewed pictures "
+              "with every platform's copy, and needs no voice, render or review room.")
+
+
+def short_path(day: Date, root: Path | None = None) -> Path:
+    return (root or REPO) / "out" / "velocity" / day.isoformat() / SHORT_FILE
+
+
+def short_problems(doc) -> list[str]:
+    if not isinstance(doc, dict):
+        return ["short.json is not an object"]
+    errs = []
+    if doc.get("cause") not in SHORT_CAUSES:
+        errs.append(f"cause must be one of {sorted(SHORT_CAUSES)}; a story judged weak, thin or not "
+                    "strong enough is never a cause")
+    if len(str(doc.get("note") or "").strip()) < SHORT_NOTE_MIN:
+        errs.append(f"the note names what was tried and why each missing post could not be made "
+                    f"({SHORT_NOTE_MIN} characters or more)")
+    return errs
+
+
+def owed(day: Date, records, root: Path | None = None) -> dict:
+    """What `day` still owes. `records(edition_id)` returns the durable delivery claims of one edition
+    (upload_post_state.GitState.records); an edition with any claim was made and sent."""
+    made, missing = [], []
+    for n in range(1, POSTS + 1):
+        eid = edition(day, n)
+        (made if records(eid) else missing).append(eid)
+    result = {"day": day.isoformat(), "owed": POSTS, "made": made, "missing": missing,
+              "refused": bool(missing)}
+    if missing:
+        try:
+            doc = json.loads(short_path(day, root).read_text())
+        except (OSError, ValueError):
+            doc = None
+        result["short"] = doc
+        cause = doc.get("cause") if isinstance(doc, dict) and not short_problems(doc) else None
+        steps = [LADDER[cause]] if cause else [f"{c}: {LADDER[c]}" for c in LADDER]
+        result["next"] = steps + [STILL_RUNG]
+        result["why"] = (f"velocity short: {len(made)} of {POSTS}. {', '.join(missing)} have no delivery "
+                         "claim. A short record explains, it never clears the night. Go back to the "
+                         "Velocity lane now and make them. Next: " + " ".join(result["next"]))
+    return result
+
+
+def write_short(day: Date, cause: str, note: str, root: Path | None = None) -> list[str]:
+    doc = {"day": day.isoformat(), "cause": cause, "note": note.strip(),
+           "at": datetime.now(timezone.utc).isoformat()}
+    errs = short_problems(doc)
+    if errs:
+        return errs
+    path = short_path(day, root)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(doc, indent=1))
+    return []
+
+
+def durable_records(edition_id: str) -> list:
+    import upload_post_state
+    return upload_post_state.GitState(REPO, "Talonsturgill/TexasAIDocket").records(edition_id)
+
+
+def owed_now(now: datetime | None = None, day: Date | None = None, records=None) -> dict:
+    return owed(day or target_day(now or datetime.now(timezone.utc)), records or durable_records)
+
+
 # ---------------------------------------------------------------- self-test
 
 def self_test() -> int:
@@ -734,6 +893,59 @@ def self_test() -> int:
        bool(reserved_hits({"platforms": {}, "first_comment": live["stories"][0]["primary_url"]}, Date(2026, 12, 7))))
     ok("an unrelated story is not held", not reserved_hits(clean, Date(2026, 12, 7)))
 
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root, d = Path(tmp), Date(2026, 12, 8)
+        none_made = owed(d, lambda eid: [], root)
+        ok("a night with no velocity claim is refused (December 8th: 0 of 3, nothing failed)",
+           none_made["refused"] and none_made["missing"] == [edition(d, n) for n in (1, 2, 3)])
+        one_made = owed(Date(2026, 12, 7), lambda eid: [{"x": 1}] if eid.endswith("-1") else [], root)
+        ok("one of three is refused too (December 7th: only velocity-2026-12-07-1 claimed)",
+           one_made["refused"] and "1 of 3" in one_made["why"])
+        ok("three claimed editions pass", not owed(d, lambda eid: [{"x": 1}], root)["refused"])
+        ok("a weak-story excuse is not a cause", bool(write_short(d, "weak", "x" * 80, root)))
+        ok("a cause with no note is refused", bool(write_short(d, "no_story", "none found", root)))
+        ok("a real cause with its note is written",
+           write_short(d, "no_story", "Widened to seven days, the record and one-platform stories; "
+                                      "Harmattan told on every platform Dec 8, Galveston told Dec 7.", root) == [])
+        rec = owed(d, lambda eid: [], root)
+        ok("a short night with a real cause recorded is still refused (no exit, December 9th)",
+           rec["refused"] and rec["short"]["cause"] == "no_story")
+        ok("the refusal names the widened state-stakes pass and the still bottom rung",
+           "matter to Texans" in rec["why"] and STILL_RUNG in rec["next"])
+        write_short(d, "held", "Post two was held twice by the review room for the picture; the plate "
+                    "and copy are ready to go as a still.", root)
+        ok("a held post's next rung is rework, then the still",
+           "second refusal" in owed(d, lambda eid: [], root)["why"])
+
+    with tempfile.TemporaryDirectory() as tmp:
+        from PIL import Image
+        post = Path(tmp)
+        for name, shade in (("hero.png", 40), ("scene-01.png", 90), ("scene-02.png", 160)):
+            Image.new("RGB", (40, 50), (shade, shade, shade)).save(post / name)
+        clean = {"verdict": "pass", "ai_tells": [], "story_specific": True}
+        review = {"reviewer": "velocity-reviewer", "hero": clean,
+                  "scenes": [{"n": 1, **clean}, {"n": 2, "verdict": "fail", "ai_tells": ["warped hands"], "story_specific": True}]}
+        (post / "review.json").write_text(json.dumps(review))
+        note = "Gemini voice returned 402 three times; the reel cannot be voiced tonight, so the pictures go."
+        try:
+            still(post, "velocity-2026-12-09-2", "weak", note)
+            ok("a still with an unknown cause is refused", False)
+        except SystemExit:
+            ok("a still with an unknown cause is refused", True)
+        rec = still(post, "velocity-2026-12-09-2", "voice", note)
+        ok("a voice failure (no reel.mp4 at all) still posts its reviewed pictures",
+           not (post / "reel.mp4").exists() and set(rec["photos"]) == {"hero.png", "scene-01.png"})
+        ok("a picture the reviewer failed never goes out as a still", "scene-02.png" not in rec["photos"])
+        ok("the still waits on YouTube only", rec["waits_for_the_video"] == ["youtube"]
+           and set(rec["platforms"]) == set(STILL_PLATFORMS))
+        review["hero"] = {"verdict": "pass", "ai_tells": ["plastic skin"], "story_specific": True}
+        (post / "review.json").write_text(json.dumps(review))
+        try:
+            still(post, "velocity-2026-12-09-2", "voice", note)
+            ok("a still on hero art with AI tells is refused", False)
+        except SystemExit:
+            ok("a still on hero art with AI tells is refused", True)
     print(f"{'FAILED' if fails else 'passed'}: {len(fails)} failure(s)")
     return 1 if fails else 0
 
@@ -757,6 +969,11 @@ def main() -> int:
     rl.add_argument("--pinterest-out", type=Path, required=True)
     rl.add_argument("--fix", type=Path, help="scripts/video_fix.py's fix.json: the remake's mix (and kept beat)")
     rl.add_argument("--plan", type=Path, help="the director's room plan approved for this Reel")
+    st = sub.add_parser("still", help="the bottom rung: post this edition as its reviewed pictures")
+    st.add_argument("folder", type=Path)
+    st.add_argument("--edition", required=True)
+    st.add_argument("--cause", required=True, choices=sorted(STILL_CAUSES))
+    st.add_argument("--note", required=True)
     cc = sub.add_parser("check-copy")
     cc.add_argument("copy", type=Path)
     cc.add_argument("--edition", help="velocity-YYYY-MM-DD-N, so its own earlier deliveries never count against it")
@@ -764,6 +981,12 @@ def main() -> int:
     ap_ = sub.add_parser("approve", help="check the scenes and review.json, then record approved.json")
     ap_.add_argument("folder", type=Path)
     ap_.add_argument("--edition", required=True)
+    ow = sub.add_parser("owed", help="exit 4 while tonight's three editions are not all claimed; prints the next rung")
+    ow.add_argument("--date", help="Central date the posts go out (default: from the clock)")
+    sh = sub.add_parser("short", help="record what was tried for a missing post (a record, never a pass)")
+    sh.add_argument("--date", help="Central date the posts go out (default: from the clock)")
+    sh.add_argument("--cause", required=True, choices=sorted(SHORT_CAUSES))
+    sh.add_argument("--note", required=True)
     rc = sub.add_parser("recent")
     rc.add_argument("--days", type=int, default=7)
     a = ap.parse_args()
@@ -786,6 +1009,8 @@ def main() -> int:
         print(json.dumps(reel(a.slides, a.out, a.copy, a.plates_dir, json.loads(a.track_json.read_text()),
                               a.pinterest_out, json.loads(a.fix.read_text()).get("mix") if a.fix else None,
                               a.plan)))
+    elif a.cmd == "still":
+        print(json.dumps(still(a.folder, a.edition, a.cause, a.note), indent=1))
     elif a.cmd == "approve":
         if not post_windows.velocity_parts(a.edition):
             ap.error("--edition must be velocity-YYYY-MM-DD-N")
@@ -798,6 +1023,18 @@ def main() -> int:
             res["story"] = story
         print(json.dumps(res, indent=1))
         return 1 if any(res.values()) else 0
+    elif a.cmd == "owed":
+        res = owed_now(now, Date.fromisoformat(a.date) if a.date else None)
+        print(json.dumps(res, indent=1))
+        if res["refused"]:
+            print("::error::" + res["why"], file=sys.stderr)
+            return 4
+    elif a.cmd == "short":
+        errs = write_short(Date.fromisoformat(a.date) if a.date else target_day(now), a.cause, a.note)
+        if errs:
+            print("\n".join(errs), file=sys.stderr)
+            return 1
+        print(f"velocity: short record written for {a.date or target_day(now).isoformat()}")
     elif a.cmd == "recent":
         # One line per story told (any platform, published or queued) with the names, places and beats
         # the seven day story rule matches on, so the pick reads what check-copy will refuse.
