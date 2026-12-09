@@ -4526,4 +4526,52 @@
   }
  ]
 }
+,
+"2026-12-09 weekly": {
+ "date": "2026-12-09",
+ "run": "2026-12-09",
+ "actor": "upgrade",
+ "digest": "out/2026-12-09/week_digest.md, 7 shipped runs, 2026-12-03 to 2026-12-09",
+ "upgrades": [
+  {
+   "what": "assets/js/kit/people.js: handDetail 'near' for the kit person. The palm starts inside the forearm at the wrist's own thickness with a domed root, the knuckles are swellings of the finger roots inside the palm, and no knuckle bead is drawn; the loft takes domeN so a near dome is fine enough for a finger to meet it cleanly. scripts/carousel/kit_hand_check.mjs gains NEAR, and DEFAULT now covers rest hands.",
+   "why": "Queue kit-people-cartoon-at-table-range at repeat 3 (nos. 83, 84, 86, 99) and kit-person-reads-as-mannequin-within-two-metres at repeat 12. No. 99's round 3 judges ranked frame 4's mannequin attorneys first; frame 9's slide critic asked to bridge the wrist after the art director named a seam there. A close proof of frame 9's own sitter showed a flat palm cap 0.026 m thick against a 0.038 m wrist and four low-poly knuckle spheres. The digest's 'primitive or low-poly model' theme: 7 runs, 16 rounds.",
+   "files": [
+    "assets/js/kit/people.js",
+    "scripts/carousel/kit_hand_check.mjs",
+    "knowledge/carousel/ARSENAL.md"
+   ],
+   "verification": "node scripts/carousel/kit_hand_check.mjs --against-head exits 0: near resting hands pass CONTACT, FLAT and PLACED on six seeds and three reaches, near hands draw no knuckle bead, and every person built without 'near' (default, grip, press and rest) builds identical geometry to HEAD. node scripts/carousel/kit_hand_check.mjs --self-test exits 0, including a mutation that draws the beads on a near hand, which NEAR refuses. Render proof out/2026-12-09/tmp/kit-wrist/compare.png, six poses before and after, read at full size. python3 examples/kit/sizes.py --out out/2026-12-09/tmp/kit-wrist/sizes: 150 of 150.",
+   "revert": "uncommitted (the run commits). To revert: git checkout the previous assets/js/kit/people.js and scripts/carousel/kit_hand_check.mjs, rerun scripts/carousel/arsenal.py.",
+   "how_i_would_know_this_was_wrong": "A deck that sets handDetail 'near' is still charged for a seam at the wrist, beads or mannequin hands at a close crop, or a judge names a swollen or webbed knuckle line; or a deck that never set it shows a moved hand, which DEFAULT says cannot happen."
+  },
+  {
+   "what": "scripts/carousel/layout_check.py: when the deck accent misses its presence floor, the failure names, frame by frame, the median colour of the accent-sized patch nearest the declared hex and its Lab distance (accent_nearest). The presence count and its bar are unchanged.",
+   "why": "Queue accent-hex-drifts-under-the-light at repeat 2 (nos. 96, 97, 99). No. 96 declared #FFA81E and its gold rendered near #F7B83C, 13.3 Lab away, so the accent measured on 1 frame of 9; no. 97 redeclared twice; no. 99's ink measured on 0 frames until three frames swapped material. Each run guessed at what the light had made of the hex.",
+   "files": [
+    "scripts/carousel/layout_check.py"
+   ],
+   "verification": "python3 scripts/carousel/layout_check.py --self-test exits 0 with two new cases: no. 96's own pair (frames painted #F7B83C, declared #FFA81E) still FAILS presence and the failure names #F7B83C on slides 1 and 7; a present accent names no drift. With the report disabled the self-test goes red (1 FAILED). Replayed on runs/carousel/2026-12-07, 2026-12-08 and 2026-12-09 with --require: exit 0, the same as HEAD's layout_check.",
+   "revert": "uncommitted (the run commits). To revert: git checkout the previous scripts/carousel/layout_check.py.",
+   "how_i_would_know_this_was_wrong": "A run redeclares its accent to the reported hex and the new hex drifts again on the next render, or lands on a colour another element of the frame already owns (the nearest patch was not the accent material), or the next decks' accent counts still need more than one redeclare."
+  }
+ ],
+ "proposals_out_of_lane": [
+  {
+   "what": "GATE_LESSONS entry, the gate said the accent was missing and it was on every frame",
+   "owner": "human (knowledge/shared/GATE_LESSONS.md)",
+   "why": "UPGRADE_BACKLOG 2026-12-09 item 1."
+  },
+  {
+   "what": "The slide artist brief asks for handDetail 'near' on any hand within about a metre of the camera",
+   "owner": "human (.claude/agents/carousel-slide-artist.md)",
+   "why": "UPGRADE_BACKLOG 2026-12-09 item 2."
+  },
+  {
+   "what": "A ruling on art_preflight's cap route",
+   "owner": "human (owner ruling)",
+   "why": "UPGRADE_BACKLOG 2026-12-09 item 3, queue art-preflight-has-no-cap-route at repeat 2."
+  }
+ ]
+}
 }
