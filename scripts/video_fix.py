@@ -228,6 +228,16 @@ def fallback(fix: Path, lane: str, edition: str, photos: list[Path], deadline: s
     if not photos or any(not p.is_file() for p in photos):
         raise SystemExit("video_fix: the fallback posts the story's own reviewed pictures; give them")
     folder = photos[0].parent
+    if lane == "velocity":
+        try:
+            approved = json.loads((folder / "approved.json").read_text())
+        except (OSError, ValueError):
+            approved = {}
+        files = approved.get("files") if approved.get("edition_id") == edition else None
+        loose = [p.name for p in photos if not isinstance(files, dict) or files.get(p.name) != sha256(p)]
+        if loose:
+            raise SystemExit("video_fix: the fallback posts only reviewed pictures, and these are not in this "
+                             "edition's approved.json (scripts/velocity/velocity.py approve): " + ", ".join(loose))
     out = {"edition_id": edition, "lane": lane, "at": now.isoformat(timespec="seconds"),
            "video": rec.get("video"), "video_sha256": rec.get("video_sha256"), "passed": False,
            "reason": ("the motion engine cannot render here: " + engine_broken[:200]) if engine_broken
@@ -354,14 +364,27 @@ def self_test() -> int:
         for i in range(4):
             Image.open(t / "rendered" / f"slide-0{i + 1}-plate.png").save(plates / f"slide-0{i + 1}-plate.png")
 
-        def loud_bed(prompt, out):     # a stand-in beat: a flat chord loud enough to fight the voice
+        def loud_bed(prompt, out):     # a stand-in beat: a chord across the speech band, loud
             import subprocess
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
-                            "sine=f=660:d=60,volume=0.9", "-f", "lavfi", "-i", "sine=f=1320:d=60,volume=0.9",
-                            "-filter_complex", "amix=inputs=2", str(out)], check=True)
+            tones = [f"sine=f={f}:d=60" for f in (220, 330, 440, 660, 1200, 2400)]
+            args = sum((["-f", "lavfi", "-i", x] for x in tones), [])
+            subprocess.run(["ffmpeg", "-v", "error", "-y", *args, "-filter_complex",
+                            "amix=inputs=6:normalize=0,volume=0.15", str(out)], check=True)
             return out
 
-        common = dict(day=Date(2026, 12, 9), voice_synth=reel_voice.stub_synth, lyria=True,
+        def read(line):                # a stand-in read with its energy where speech has it (formants)
+            import numpy as np
+            rate = 24000
+            secs = max(0.6, len(line.split()) / reel_voice.WORDS_PER_SECOND)
+            t = np.arange(int(rate * secs)) / rate
+            env = np.clip(np.sin(2 * np.pi * 2.2 * t), 0, None) ** 0.5
+            rng = np.random.default_rng(len(line))
+            x = env * (np.sin(2 * np.pi * 180 * t) + 0.6 * np.sin(2 * np.pi * 900 * t)
+                       + 0.4 * np.sin(2 * np.pi * 2100 * t) + 0.2 * rng.standard_normal(len(t)))
+            pad = np.zeros(int(rate * 0.3))
+            return np.concatenate([pad, 0.2 * x, pad]), rate
+
+        common = dict(day=Date(2026, 12, 9), voice_synth=read, lyria=True,
                       beat_generator=loud_bed)
         first = deck_reel.build(slides, t / "reel.mp4", t / "copy.json", plates,
                                 mix={"duck_db": -2.0, "between_db": 0.0}, **common)
@@ -382,16 +405,19 @@ def self_test() -> int:
         # Carry out the orders: the scenes render moving, the mix is the order's.
         moving = motion_plates.render_all([t / f"slide-0{i + 1}.html" for i in range(4)], plates)
         ok("the rigged scenes render moving", moving["ok"], moving)
-        calls = []
-        second = deck_reel.build(slides, t / "reel2.mp4", t / "copy.json", plates, mix=rec["mix"],
-                                 **dict(common, beat_generator=lambda p, o: calls.append(1)))
-        (t / "reel2.json").write_text(json.dumps(second))
-        ok("no new beat was paid for on the remake", not calls and second["music"].get("source") == "lyria")
-        code2, rec2 = check(t / "reel2.mp4", t / "reel2.json", t / "fix.json")
-        ok("the remade Reel passes the sound and motion check", code2 == 0, (rec2["problems"], rec2["motion"],
-                                                                              rec2["sound"]))
+        calls, code2, rec2, n = [], 1, rec, 1
+        while code2 != 0 and n < 4:    # the lane's loop: build from the orders, check, again, until it passes
+            n += 1
+            built = deck_reel.build(slides, t / f"reel{n}.mp4", t / "copy.json", plates, mix=rec2["mix"],
+                                    **dict(common, beat_generator=lambda p, o: calls.append(1)))
+            (t / f"reel{n}.json").write_text(json.dumps(built))
+            code2, rec2 = check(t / f"reel{n}.mp4", t / f"reel{n}.json", t / "fix.json")
+            (t / f"reel{n}.mp4").unlink()
+        ok("no new beat was paid for on any remake", not calls and built["music"].get("source") == "lyria")
+        ok(f"the remade Reel passes the sound and motion check (round {n})", code2 == 0,
+           (rec2["problems"], rec2["motion"], rec2["sound"]))
         hist = json.loads((t / "fix.json").read_text())["rounds"]
-        ok("fix.json keeps every round", len(hist) == 2 and hist[-1]["passed"])
+        ok("fix.json keeps every round", len(hist) == n and hist[-1]["passed"] and not hist[0]["passed"])
         try:
             fallback(t / "fix.json", "velocity", "velocity-2026-12-09-1", slides, "2026-12-09T00:00:00+00:00", None)
             ok("a passing video never falls back", False)
@@ -407,6 +433,8 @@ def self_test() -> int:
             ok("before the last slot it keeps fixing", False)
         except SystemExit:
             ok("before the last slot it keeps fixing", True)
+        (t / "approved.json").write_text(json.dumps({"edition_id": "velocity-2026-12-09-1",
+                                                     "files": {p.name: sha256(p) for p in slides}}))
         fb = fallback(f, "velocity", "velocity-2026-12-09-1", slides, "2026-12-10T05:00:00+00:00", None,
                       now=datetime(2026, 12, 10, 5, 1, tzinfo=timezone.utc))
         ok("at the last slot the story falls back to its pictures, YouTube waiting",

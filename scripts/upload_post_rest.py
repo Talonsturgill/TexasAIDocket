@@ -1188,6 +1188,26 @@ def velocity_media_approved(path, edition_id, digest):
             and isinstance(data.get('files'), dict) and data['files'].get(path.name) == digest)
 
 
+def velocity_fallback(edition_id, platform, media):
+    """True when every picture is listed, by its hash, in the fallback.json beside it that
+    `scripts/video_fix.py fallback` wrote for this edition: a video still under the sound and
+    motion bar after two failed builds, and either the lane's last slot come or the engine broken."""
+    if not media:
+        return False
+    for item in media:
+        path = Path(item['path'])
+        try:
+            data = json.loads((path.parent / 'fallback.json').read_text())
+        except (OSError, ValueError):
+            return False
+        if not (isinstance(data, dict) and data.get('edition_id') == edition_id and data.get('passed') is False
+                and isinstance(data.get('rounds'), int) and data['rounds'] >= 2 and data.get('reason')
+                and isinstance(data.get('platforms'), dict) and data['platforms'].get(platform) == 'photos'
+                and isinstance(data.get('photos'), dict) and data['photos'].get(path.name) == item['sha256']):
+            return False
+    return True
+
+
 def build(manifest, notes=None):
     """Validate a single bound destination and return path, fields, media, identity.
 
@@ -1241,7 +1261,14 @@ def _build(manifest):
         require(placement == 'feed' and manifest['segment_index'] == 0, 'a velocity post is one feed post, segment 0')
         require(platform in post_windows.VELOCITY_WINDOWS, 'no velocity window for ' + platform)
         if platform in {'linkedin', 'facebook', 'instagram', 'tiktok', 'youtube'}:
-            require(kind == 'video', 'a velocity post is the story video on ' + platform)
+            # The one way a velocity post here is not the video (owner, December 7th: "We don't skip
+            # days... ever."): its video was refused by the sound and motion check, fixed and refused
+            # again, and the day ran out (scripts/video_fix.py fallback). The same story then goes as
+            # its reviewed pictures. YouTube takes no photo post, so it waits for the remade video.
+            require(kind == 'video' or (kind == 'photos' and platform != 'youtube'
+                                        and velocity_fallback(manifest['edition_id'], platform, manifest['media'])),
+                    'a velocity post is the story video on ' + platform +
+                    ' (pictures only under a fallback.json from scripts/video_fix.py fallback)')
         elif platform in {'x', 'bluesky', 'telegram'}:
             require(kind == 'photos' and len(manifest['media']) == 1, 'a velocity post is one piece of art on ' + platform)
         elif platform == 'pinterest':

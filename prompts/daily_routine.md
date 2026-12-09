@@ -163,6 +163,49 @@ byte for byte with its music and end card, plus a sidecar naming what it plays (
 matching `.music.json` and a Facebook caption naming Kevin MacLeod on a video that plays no library
 track, so never write a sidecar by hand. Report each post's music source (track or Lyria lane).
 Pinterest stays silent.
+**EVERY TEXAS VIDEO PASSES THE SOUND AND MOTION CHECK BEFORE IT POSTS (owner, December 9th, 2026:
+"the Texas one needs that also"; "If something fails, it just needs to get improved until it
+passes"; December 7th: "We don't skip days... ever."; December 8th: "it's not about blocking bad,
+it's about creating good").** `scripts/sound_motion_check.py` is the Dispatch repo's check, carried
+byte for byte (pinned in `config/sound_motion_check.json`; never edit the copy, never lower a bar).
+The upload helper runs it on every video it posts, in every lane, and refuses one that fails or that
+it cannot read. It wants the voice at least 10 dB over the music, the bed playing from the first
+frame and never dropping out under the read, and real motion inside the picture: half the frames
+acting and 70% of the shot time in acting shots. A picture pushed, panned or zoomed is a slideshow
+and fails. So every Texas video (the deck Reel, each velocity post, the weekly roundup, a one-off)
+is built to pass from the start, and a refusal is fixed the same day, never posted and never
+skipped:
+1. **Draw every scene rigged.** Each slide, scene or card source defines
+   `window.txMotion = {seconds, frame: async (t) => {...}}`, which sets the picture at time `t`:
+   the parts this beat is about move on their own (a person's arm, mouth on the words and blinking
+   eyes, the machine's working part, a counter ticking to its sourced figure, a stamp landing, a
+   light switching, a map route drawing), several at once, through the whole hold. Then
+   `python3 scripts/carousel/motion_plates.py <sources...> --out-dir <plates dir>` renders each as
+   `<stem>-plate.mp4` with its words hidden (and `<stem>-plate.png` when missing), and `deck_reel.py`
+   plays those clips under the typeset words. A source with no `txMotion` is reported `unrigged`.
+2. **Check the build.** Save the JSON line the builder printed (`> reel.json`), then
+   `python3 scripts/video_fix.py check <video> --facts reel.json --out <folder>/fix.json`. Exit 0 is a
+   pass. Exit 1 writes the orders: `scene_orders` names each scene that held a dead shot and what to
+   rig or move more; `mix` is the next build's sound (the bed ducked deeper, no fade in, or the bed
+   kept audible), and it carries the Lyria beat already made. Exit 2 is an unreadable file: build
+   again.
+3. **Carry out the orders and build again**, passing `--fix <folder>/fix.json` to the builder
+   (`deck_reel.py`, `velocity.py reel` or `roundup.py render --reel --plates-dir`), then check again.
+   Loop, the same day, until it passes; there is no round cap. A remake never pays twice: the voice
+   is read from the takes in `out/paid/voice/` and the beat from the kept file, so a remake makes no
+   paid call unless a line's words changed.
+4. **Only when a lane truly cannot reach the bar** does the day post another format of the same
+   story, and `video_fix.py` refuses that unless the record shows it: at least two failed checks on
+   two different builds, and either the lane's last posting slot of the day has come
+   (`--deadline <ISO time with zone>`) or the motion engine cannot render here (`--engine-broken
+   "<motion_plates.py's error>"`). For a velocity post,
+   `python3 scripts/video_fix.py fallback --fix <folder>/fix.json --lane velocity --edition <id> --photos <folder>/hero.png <folder>/scene-01.png ...`
+   writes `fallback.json`, and the helper then takes those reviewed pictures (each named in
+   `approved.json`) as a photo post on Instagram, Facebook, TikTok and LinkedIn. YouTube takes no
+   photo post, so it waits for the remade video. The deck and the roundup already post their slides
+   as photos or a document under their own rules, so their Reel simply waits for the fix. Report
+   every refusal, the rounds it took and any fallback, with its reason, in the run record.
+
 The rest of the body copy stays in the carousel and in the caption. If the plates fail,
 `deck_reel.py` falls back on its own to the whole released slides with the same pacing and music;
 record which mode its JSON line reports. Probe the file and look at one frame from each slide and
@@ -678,7 +721,14 @@ source named, and an end card with the Legislature countdown. It writes JPEGs, a
 and the roundup Reel through `deck_reel.py` (whole-card mode, narrated with Gemini TTS exactly as
 the deck Reel is, its rotation track and credit end card, or every other week a fresh Lyria beat with
 no credit, 88 seconds at most; record its `music` like the deck's and
-its `voice` block like the deck's), and `render.json` with every path and hash. Look at every card and one frame
+its `voice` block like the deck's), and `render.json` with every path and hash. Whole still cards
+are a slideshow to the sound and motion check, so before the render draw each card's art as a rigged
+scene with no words (`card-NN.html`, cover through end card, with `window.txMotion`: the week's
+moves arriving, the countdown ticking, the map and the people in them moving), render them with
+`python3 scripts/carousel/motion_plates.py out/<date>/weekly/scenes/card-*.html --out-dir out/<date>/weekly/plates`,
+and add `--plates-dir out/<date>/weekly/plates` to the render, so the Reel sets each card's words from
+`copy.json` over its moving art. Then run `scripts/video_fix.py check out/<date>/weekly/cards/roundup_reel.mp4 --facts out/<date>/weekly/cards/roundup_reel.json --out out/<date>/weekly/cards/fix.json`
+and loop with `--fix` as that section says until it passes. Look at every card and one frame
 of each card in the Reel before upload, as for the deck. A Reel failure drops only the platforms
 that need it (below); report them BLOCKED.
 
@@ -889,6 +939,11 @@ That renders through `scripts/deck_reel.py`, so the Reel is readable, carries th
 Kevin MacLeod track with its credit on the end card (or, on the one post a day whose `track.json`
 says `"lyria": true`, a fresh Lyria beat with no credit), carries the Gemini TTS voiceover wherever
 deck_reel narrates, and writes the silent Pinterest cut and the Facebook copy with their sidecars.
+Every scene is drawn rigged (`window.txMotion`) and rendered moving with
+`python3 scripts/carousel/motion_plates.py out/velocity/<day>/<n>/scene-*.html --out-dir out/velocity/<day>/<n>`
+before `reel`, and the finished reel goes through `scripts/video_fix.py check` and its fix loop
+(EVERY TEXAS VIDEO PASSES THE SOUND AND MOTION CHECK, above) before review; a fix rebuilds with
+`reel ... --fix out/velocity/<day>/<n>/fix.json`.
 Watch the finished reel's frames (one every second) before you hand it to review: a frame you would
 not put on LinkedIn is redrawn, not explained.
 - **Music.** Every video gets a fresh track and never the same track as the post before it. The

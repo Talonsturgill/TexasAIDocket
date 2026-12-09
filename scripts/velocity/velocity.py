@@ -197,7 +197,7 @@ def approve(folder: Path, edition_id: str) -> dict:
         problems.append("reel.mp4 is missing")
     if problems:
         raise SystemExit("velocity: not approved\n- " + "\n- ".join(problems))
-    files = {p.name: sha256(p) for p in [*(folder / n for n in APPROVED_MEDIA), *heroes] if p.is_file()}
+    files = {p.name: sha256(p) for p in [*(folder / n for n in APPROVED_MEDIA), *heroes, *scenes] if p.is_file()}
     record = {"edition_id": edition_id, "approved_at": datetime.now(timezone.utc).isoformat(),
               "reviewer": json.loads(review_path.read_text())["reviewer"], "files": files}
     (folder / APPROVED).write_text(json.dumps(record, indent=1))
@@ -464,7 +464,7 @@ def story_check(copy: dict, edition: str | None = None, major: str | None = None
 
 # ---------------------------------------------------------------- reel
 
-def reel(slides, out, copy, plates_dir, track: dict, pinterest_out=None) -> dict:
+def reel(slides, out, copy, plates_dir, track: dict, pinterest_out=None, mix: dict | None = None) -> dict:
     """Build the story video with deck_reel.py, crediting this post's own track (or, on the day's
     Lyria turn, playing a fresh beat with no credit)."""
     import deck_reel
@@ -478,7 +478,7 @@ def reel(slides, out, copy, plates_dir, track: dict, pinterest_out=None) -> dict
     result = deck_reel.build([Path(s) for s in slides], Path(out), Path(copy) if copy else None,
                              Path(plates_dir) if plates_dir else None, None, None,
                              Path(pinterest_out) if pinterest_out else None, "deck",
-                             lyria=bool(track.get("lyria")), lyria_platform="linkedin")
+                             lyria=bool(track.get("lyria")), lyria_platform="linkedin", mix=mix)
     music = result.get("music") if isinstance(result, dict) else None
     if isinstance(music, dict) and music.get("source") == "lyria" and track.get("lyria"):
         return result
@@ -753,6 +753,7 @@ def main() -> int:
     rl.add_argument("--plates-dir", type=Path)
     rl.add_argument("--out", type=Path, required=True)
     rl.add_argument("--pinterest-out", type=Path, required=True)
+    rl.add_argument("--fix", type=Path, help="scripts/video_fix.py's fix.json: the remake's mix (and kept beat)")
     cc = sub.add_parser("check-copy")
     cc.add_argument("copy", type=Path)
     cc.add_argument("--edition", help="velocity-YYYY-MM-DD-N, so its own earlier deliveries never count against it")
@@ -780,7 +781,7 @@ def main() -> int:
         print(json.dumps(track))
     elif a.cmd == "reel":
         print(json.dumps(reel(a.slides, a.out, a.copy, a.plates_dir, json.loads(a.track_json.read_text()),
-                              a.pinterest_out)))
+                              a.pinterest_out, json.loads(a.fix.read_text()).get("mix") if a.fix else None)))
     elif a.cmd == "approve":
         if not post_windows.velocity_parts(a.edition):
             ap.error("--edition must be velocity-YYYY-MM-DD-N")

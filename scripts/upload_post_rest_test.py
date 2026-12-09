@@ -1863,6 +1863,40 @@ class VelocityTests(unittest.TestCase):
         story = self.post('instagram'); story['placement'] = 'story'
         with self.assertRaises(ValueError): rest.build(story)
 
+    def fallback(self, **over):
+        record = {'edition_id': 'velocity-2026-12-07-1', 'lane': 'velocity', 'passed': False, 'rounds': 3,
+                  'reason': "the lane's last posting slot came with the video still under the bar",
+                  'platforms': {p: 'photos' for p in ('instagram', 'facebook', 'tiktok', 'linkedin')},
+                  'waits_for_the_video': ['youtube'], 'photos': {'hero.jpg': self.art[0]['sha256']}}
+        record.update(over)
+        (Path(self.dir.name) / 'fallback.json').write_text(json.dumps(record))
+
+    def test_a_refused_video_falls_back_to_its_pictures_only_with_the_record(self):
+        # We don't skip days (owner, December 7th): a video still under the sound and motion bar after
+        # its fix rounds goes out as the story's reviewed pictures, never with no record of the work.
+        def pictures(platform):
+            m = self.post(platform, kind='photos')
+            if platform == 'tiktok':
+                m['options'] = {'description': 'Austin just put an AI model on its permit desk.'}
+            return m
+        for platform in ('instagram', 'facebook', 'tiktok', 'linkedin'):
+            with self.assertRaisesRegex(ValueError, 'fallback.json'):
+                rest.build(pictures(platform))
+        self.fallback()
+        for platform in ('instagram', 'facebook', 'tiktok', 'linkedin'):
+            path, _, _, _ = rest.build(pictures(platform))
+            self.assertIn(path, {'/upload_photos'})
+        # YouTube takes no photo post; it waits for the remade video.
+        with self.assertRaises(ValueError):
+            rest.build(self.post('youtube', kind='photos'))
+
+    def test_a_fallback_record_that_does_not_hold_is_refused(self):
+        for bad in ({'rounds': 1}, {'passed': True}, {'edition_id': 'velocity-2026-12-07-2'}, {'reason': ''},
+                    {'photos': {'hero.jpg': '0' * 64}}, {'platforms': {'instagram': 'photos'}}):
+            self.fallback(**bad)
+            with self.assertRaises(ValueError, msg=str(bad)):
+                rest.build(self.post('linkedin' if 'platforms' in bad else 'instagram', kind='photos'))
+
     def test_no_bills_ask_on_velocity_posts(self):
         m = self.post('instagram')
         m['options'] = {'description': self.DEEP}

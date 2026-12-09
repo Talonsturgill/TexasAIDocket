@@ -717,7 +717,7 @@ class ClipReader:
         self.w, self.h = w, h
         self.proc = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(clip), "-an", "-vf",
                                       f"fps={FPS},scale={w}:{h},format=rgb24", "-f", "rawvideo", "-"],
-                                     stdout=subprocess.PIPE)
+                                     stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         self.index, self.last = -1, None
 
     def at(self, t: float) -> Image.Image | None:
