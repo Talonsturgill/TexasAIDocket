@@ -121,14 +121,14 @@ the site and the music credit. The track comes from `scripts/music_rotation.py`,
 every Texas post with music shares (owner, December 5th, 2026: "no two posts ever should use like
 the same track back to back"), out of `assets/reel/music.json` (Kevin MacLeod, CC BY 4.0). Always
 pass `--date <edition date>`, so the deck lane lands on its own day's track, and never `--music`,
-which leaves the rotation. The end card's credit is what that licence requires, so never cut the
-end card or swap in unlicensed or unlisted music. The Reel stays under 88 seconds, inside Facebook's 90.
+which leaves the rotation. The licence requires the credit, and since December 9th, 2026 the Reel has
+no outro card (playbook L1), so every caption of a Reel that plays a library track carries the credit
+line `credit_lines` gives. Never post such a Reel without it or swap in unlicensed or unlisted music. The Reel stays under 88 seconds, inside Facebook's 90.
 **Pinterest gets its own copy (owner, December 3rd, 2026).** The Lubbock deck Reel pinned that day
 was muted for copyright: Pinterest's audio matcher ties the MacLeod library tracks to third-party
 claims and does not read the end card. The owner limited the fix to Pinterest and chose no music
 there. `--pinterest-out` writes the same frames a second time with no music (only the voice, when the
-Reel is narrated) and an end card
-with no music credit, plus `deck_reel_pinterest.mp4.music.json` recording its SHA-256. Pinterest
+Reel is narrated), plus `deck_reel_pinterest.mp4.music.json` recording its SHA-256. Pinterest
 gets that copy only when its 2:3 pin cannot be built (the Pinterest media step below). Every other platform gets `deck_reel.mp4` with the MacLeod track and its credit, as before.
 The helper refuses a Pinterest video without a matching `.music.json`, so never write one by hand.
 **Every Reel is narrated (owner, December 6th, 2026: "idk why ur not using gemini tts and giving
@@ -208,8 +208,25 @@ skipped:
 
 The rest of the body copy stays in the carousel and in the caption. If the plates fail,
 `deck_reel.py` falls back on its own to the whole released slides with the same pacing and music;
-record which mode its JSON line reports. Probe the file and look at one frame from each slide and
-the end card before upload: every headline whole and inside the frame, no slide's words doubled.
+record which mode its JSON line reports. Probe the file and look at one frame from each slide
+before upload: every headline whole and inside the frame, no slide's words doubled.
+**Every Reel clears the room and the gate (owner, December 8th to 9th, 2026: "refuse any video that is
+essentially a still", a director's room "before any render", and the playbook as the rubric).** This holds
+for the deck Reel, every velocity Reel and the roundup Reel. Before the render, write a scene plan for the
+Reel against its voice lines and run it through the room in `docs/video/ROOM.md` with the agents in
+`.claude/agents/film-*.md` (producer, director, two critics, fact checker, timing editor, naive viewer,
+moderator), then seal it with `python3 scripts/director_room.py approve <plan.json>`. Render with
+`--plan <plan.json>` (`deck_reel.py`, `velocity.py reel` and `roundup.py render --reel` all take it).
+`deck_reel.py` now masters to -14 LUFS with no outro card (the credit rides in the caption), opens the
+music at frame 0, starts the first line by 0.15 s, sets captions at 60 to 72 px inside x 120 to 900 and
+y 240 to 1248, and writes `<file>.render.json` beside the main, Facebook and Pinterest files with the
+script, voice spans, stems, caption boxes and plan. Then the `film-judge` agent watches the exact file
+against `docs/video/PLAYBOOK.md` and writes `<file>.review.json` (verdict, score, hard fails, evidence per
+rule, frames seen, the file's SHA-256 and the plan's). The publish helper runs `scripts/video_gate.py` on
+every video and refuses one without an approved plan, a ship verdict at 85 or more, or that fails any
+measured rule. Fix and re-render a refused Reel once. If it is still refused, the same day the slides go
+out as the photo carousel on Instagram, Facebook and every platform that takes photos, and the Reel is
+reported HELD with the gate's reasons. A day is never skipped.
 Publish it with REST `POST /api/upload` as `media_type` `video`: Instagram as a Reel,
 Facebook as a Reel on the bound Page (the helper sets `facebook_media_type=REELS` for a deck), and
 YouTube as a Short with a plain, searchable title of about 60 characters, no colon, and the caption

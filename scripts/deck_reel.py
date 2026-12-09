@@ -122,14 +122,16 @@ MUSIC = REPO / "assets" / "reel" / "music.json"
 W, H, FPS = 1080, 1920, 30
 MAX_SECONDS = 88.0          # Facebook's Reels API takes 3 to 90 s; Instagram and Shorts take more
 FADE = 0.5                  # cross-fade between slides
-END_CARD = 3.2
+# No outro card (playbook L1, December 9th, 2026): the last slide holds through the music's
+# fall for one cross-fade, and the credit rides in the caption.
+END_CARD = FADE
 MIN_HOLD, MAX_HOLD = 4.2, 8.0
 WORDS_PER_SECOND = 3.0      # relaxed reading pace for display type
 LOOK_SECONDS = 1.8          # plus time to take in the art
 COVER_EXTRA = 0.8
-LUFS = -15.0
+LUFS = -14.0                # playbook A1, -14 LUFS integrated, true peak at or under -1 dBTP
 VOICE_TARGET_SECONDS = 70.0   # a narrated Reel aims here; MAX_SECONDS is the hard platform cap
-VOICE_LEAD = 0.3            # the line starts this long after its slide begins to fade up
+VOICE_LEAD = 0.15           # the line starts this long after its slide begins (H2, first word by 0.3 s)
 VOICE_ROOM = 0.9            # a slide holds at least its line plus this (the gap and the fade)
 DUCK_UNDER_VOICE_DB = -14.0  # music under speech, relative to the voice
 MUSIC_BETWEEN_DB = -4.0      # music between lines and on the end card, relative to the voice
@@ -137,27 +139,29 @@ MUSIC_BETWEEN_DB = -4.0      # music between lines and on the end card, relative
 # Layout, in frame pixels. Instagram and Facebook draw their own chrome over the top ~200 px, the
 # bottom ~450 px and down the right edge, so every word sits between y 230 and 700 and x 70 and
 # 1010. The art fills the rest, where being covered costs nothing.
-MARGIN_X = 70
-TEXT_RIGHT = 1010
-KICK_Y = 236
-HEAD_Y = 300
-HEAD_W = 930
+# Playbook T4 (December 9th, 2026): every word inside x 120 to 900 and y 240 to 1248.
+MARGIN_X = 120
+TEXT_RIGHT = 900
+KICK_Y = 248
+HEAD_Y = 316
+HEAD_W = 780
+KICK_PX = 48                # T5, any on-screen text at least 48 px
 HEAD_MAX_H = 380
 ART_TOP = 700
 ART_FADE = 240
 
 # The caption band (December 7th, 2026). Feed safe area from TexasAIDispatch safearea.ts: nothing
 # below 74 percent of the height and nothing right of 85 percent of the width.
-SAFE_BOTTOM = int(H * (1 - 0.26))      # 1420, the feed's caption block starts below this
-SAFE_RIGHT = int(W * (1 - 0.15))       # 918, the button rail starts right of this
+SAFE_BOTTOM = 1248                     # playbook T4, the band ends above y 1248
+SAFE_RIGHT = 900                       # playbook T4, and inside x 120 to 900
 CAP_LEFT = MARGIN_X
-CAP_BOTTOM = SAFE_BOTTOM - 24          # 1396, breathing room above the reserve
+CAP_BOTTOM = SAFE_BOTTOM - 8           # 1240
 CAP_PAD_X, CAP_PAD_Y = 26, 20
-CAP_SIZE = 50
-CAP_MIN_SIZE = 44
+CAP_SIZE = 66                          # playbook T5, captions 60 to 72 px
+CAP_MIN_SIZE = 60
 CAP_LINE_H = 1.24
 CAP_MAX_LINES = 2
-CAP_MAX_WORDS = 9
+CAP_MAX_WORDS = 7
 CAP_HOLD = 0.6                         # a page stays this long after its last word
 
 # The opening (December 8th, 2026). The cover's art starts this much larger and settles into its
@@ -269,7 +273,7 @@ def credit_lines(track: dict | None) -> list[str]:
             "Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0"]
 
 
-def render_audio(src: Path, seconds: float, out: Path, tmp: Path, fade_in: float = 0.25) -> None:
+def render_audio(src: Path, seconds: float, out: Path, tmp: Path, fade_in: float = 0.15) -> None:
     raw = tmp / "music_raw.wav"
     # -stream_loop: a track shorter than the Reel repeats under the fade instead of being skipped.
     # A fade in of 0 starts the bed at full level on frame 0 (a sound work order asks for it).
@@ -344,14 +348,18 @@ def mix_voice(music_raw: Path, voice: np.ndarray, out: Path, tmp: Path,
     mixed = music * gain[:, None] + voice[:, None]
     master = LUFS - lufs_of(mixed, rate, tmp)
     wav = tmp / "mix.wav"
-    write_wav(wav, mixed * 10 ** (master / 20) * 0.9, rate)
+    write_wav(wav, mixed * 10 ** (master / 20), rate)
     run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-af", "alimiter=limit=0.84:level=false",
          "-c:a", "aac", "-b:a", "192k", str(out)])
+    # The stems as mixed, so scripts/video_gate.py can rebuild the master from them (A3, A5).
+    k = 10 ** (master / 20)
+    write_wav(tmp / "stem_voice.wav", np.repeat(voice[:, None], 2, axis=1) * k, rate)
+    write_wav(tmp / "stem_music.wav", music * gain[:, None] * k, rate)
     if pinterest_out:
         vo = np.repeat(voice[:, None], 2, axis=1)
         g = LUFS - lufs_of(vo, rate, tmp)
         wav_p = tmp / "voice_only.wav"
-        write_wav(wav_p, vo * 10 ** (g / 20) * 0.9, rate)
+        write_wav(wav_p, vo * 10 ** (g / 20), rate)
         run(["ffmpeg", "-y", "-v", "error", "-i", str(wav_p), "-af", "alimiter=limit=0.84:level=false",
              "-c:a", "aac", "-b:a", "192k", str(pinterest_out)])
     return {"music_under_voice_db": duck_db, "music_between_lines_db": between_db}
@@ -468,14 +476,16 @@ def text_layers(kicker: str, headline: str, accent) -> list[tuple[Image.Image, i
     "01 / 09" in the first frame tells a viewer this is a slideshow before anything has happened."""
     ink, soft = (246, 248, 252, 255), (214, 226, 250, 235)
     out = []
-    mf = mono_font(28)
-    row = Image.new("RGBA", (W, 44), (0, 0, 0, 0))
-    d = ImageDraw.Draw(row)
-    x = MARGIN_X
-    for ch in kicker.upper():       # tracked mono, like the slide's own kicker
-        d.text((x, 4), ch, font=mf, fill=soft)
-        x += mf.getlength(ch) + 2.2
-    out.append((row, 0, KICK_Y, 0.0))
+    mf = mono_font(KICK_PX)
+    kick = kicker.upper()
+    if kick and sum(mf.getlength(ch) + 2.2 for ch in kick) <= TEXT_RIGHT - MARGIN_X:
+        row = Image.new("RGBA", (W, KICK_PX + 18), (0, 0, 0, 0))
+        d = ImageDraw.Draw(row)
+        x = MARGIN_X
+        for ch in kick:             # tracked mono, like the slide's own kicker
+            d.text((x, 4), ch, font=mf, fill=soft)
+            x += mf.getlength(ch) + 2.2
+        out.append((row, 0, KICK_Y, 0.0))
     f, lines, lh = fit_headline(headline)
     for i, line in enumerate(lines):
         im = Image.new("RGBA", (W, lh + 30), (0, 0, 0, 0))
@@ -820,13 +830,13 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
           pinterest_out: Path | None = None, lane: str = "deck", facebook_out: Path | None = None,
           voice: bool = True, voice_synth=None, voice_transcribe=None,
           lyria: bool | None = None, lyria_platform: str = "facebook", beat_generator=None,
-          mix: dict | None = None) -> dict:
+          mix: dict | None = None, room_plan: Path | None = None) -> dict:
     """`mix` carries a sound work order's settings from scripts/video_fix.py: `duck_db` (music under
     the voice), `between_db` (music between lines) and `fade_in` (seconds; 0 starts the bed on frame 0)."""
     mix = dict(mix or {})
     duck_db = float(mix.get("duck_db", DUCK_UNDER_VOICE_DB))
     between_db = float(mix.get("between_db", MUSIC_BETWEEN_DB))
-    fade_in = float(mix.get("fade_in", 0.25))
+    fade_in = float(mix.get("fade_in", 0.15))   # A2, a fade of at most six frames
     if not slides:
         raise SystemExit("deck_reel: no slides given")
     for s in slides:
@@ -881,10 +891,7 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
         if Path(beat["file"]).resolve() != keep_beat.resolve():
             shutil.copyfile(beat["file"], keep_beat)
         beat["kept_file"] = str(keep_beat)
-    card = end_card(Image.open(plates[-1] if typeset else slides[-1]), track)
-    # The Pinterest copy carries no music, so its end card credits none.
     facebook_out = facebook_out or out.with_name(out.stem + "_facebook.mp4")
-    card_p = end_card(Image.open(plates[-1] if typeset else slides[-1]), None)
     starts, t0 = [], 0.0
     for h in holds:
         starts.append(t0)
@@ -907,11 +914,13 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
                      fade_in)
         audio_p = None
         mix_facts = {}
+        voice_spans = []
         if spoken:
             audio = tmp / "mix.m4a"
             audio_p = tmp / "voice.m4a"   # Pinterest takes it alone, Facebook under its own bed
-            mix_facts = mix_voice(tmp / "music_raw.wav", voice_track(spoken, starts, seconds), audio,
-                                  tmp, audio_p, duck_db, between_db)
+            vt = voice_track(spoken, starts, seconds)
+            mix_facts = mix_voice(tmp / "music_raw.wav", vt, audio, tmp, audio_p, duck_db, between_db)
+            voice_spans = [(round(a, 2), round(b, 2)) for a, b in speech_runs(vt, reel_voice.RATE, gap=0.35)]
 
         def encoder(dest: Path) -> subprocess.Popen:
             return subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
@@ -922,6 +931,7 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
         video_p = tmp / "video_pinterest.mp4"
         enc = encoder(video)
         enc_p = encoder(video_p)
+        last = None
         for k in range(frames):
             t = k / FPS
             frame = None
@@ -949,13 +959,10 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
                 region = frame[by:by + rgb.shape[0], bx:bx + rgb.shape[1]]
                 frame[by:by + rgb.shape[0], bx:bx + rgb.shape[1]] = region * (1 - alpha) + rgb * alpha
                 band_frames += 1
-            lt = t - end_start
+            if frame is None:      # past the last slide's hold by a rounding frame: hold it
+                frame = last
+            last = frame
             frame_p = frame
-            if lt >= 0:
-                a = ease(lt / FADE)
-                frame = card if frame is None else frame * (1 - a) + card * a
-                if enc_p:
-                    frame_p = card_p if frame_p is None else frame_p * (1 - a) + card_p * a
             enc.stdin.write(np.clip(frame, 0, 255).astype(np.uint8).tobytes())
             if enc_p:
                 enc_p.stdin.write(np.clip(frame_p, 0, 255).astype(np.uint8).tobytes())
@@ -972,6 +979,12 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
              str(out)])
         # The music-free copy: the voice alone when the Reel is narrated, silence when it is not.
         # Pinterest takes it as is.
+        stems = {}
+        for name in ("voice", "music"):
+            if (tmp / f"stem_{name}.wav").is_file():
+                dest = out.with_name(f"{out.stem}.{name}.wav")
+                shutil.copyfile(tmp / f"stem_{name}.wav", dest)
+                stems[name] = str(dest)
         no_music = pinterest_out or tmp / "no_music.mp4"
         if audio_p:
             run(["ffmpeg", "-y", "-v", "error", "-i", str(video_p), "-i", str(audio_p), "-map", "0:v",
@@ -1045,7 +1058,52 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
     facts["facebook"] = {k: fb[k] for k in ("path", "sha256", "sidecar")}
     facts["facebook"]["music"] = {k: fb["music"].get(k) for k in ("source", "track", "lane", "reason")}
     facts["facebook"]["voice"] = bool(spoken)
+    manifest = render_manifest(lane, spoken, voice_spans, stems, pages, rows if typeset else None,
+                               facts, room_plan, starts)
+    for dest, kind in ((out, "main"), (facebook_out, "main"), (pinterest_out, "pinterest")):
+        if dest and Path(dest).is_file():
+            m = dict(manifest)
+            if kind == "pinterest":
+                m["music"] = "none"
+                m["stems"] = {k: v for k, v in stems.items() if k == "voice"}
+            Path(str(dest) + ".render.json").write_text(json.dumps(m, indent=1))
+    facts["render_manifest"] = str(out) + ".render.json"
     return facts
+
+
+def render_manifest(lane: str, spoken: dict | None, voice_spans: list, stems: dict, pages: list,
+                    rows: list | None, facts: dict, plan: Path | None, starts: list) -> dict:
+    """What scripts/video_gate.py reads beside each posted file (playbook, December 9th, 2026): the
+    script and where it is spoken, the stems the master was mixed from, every caption and headline box
+    as drawn, the slide changes the picture moves on, and the director's room plan when one was
+    approved for this Reel. The gate refuses a Reel without an approved plan and a judge's review."""
+    caps = []
+    for pg in pages:
+        rgb, _, x0, y0 = render_band(pg, -1, (224, 149, 106))
+        caps.append({"text": "\n".join(" ".join(pg.words[i].text for i in r) for r in pg.lines),
+                     "start": round(pg.t0, 2), "end": round(pg.t1, 2), "px": pg.size, "lines": len(pg.lines),
+                     "x": int(x0), "y": int(y0), "w": int(rgb.shape[1]), "h": int(rgb.shape[0])})
+    text = []
+    for r in rows or []:
+        f, lines, lh = fit_headline(r["headline"])
+        for i, line in enumerate(lines):
+            text.append({"text": line, "x": MARGIN_X, "y": HEAD_Y + i * lh, "w": int(f.getlength(line)),
+                         "h": lh, "px": f.size})
+    script = " ".join(l for l in (spoken or {}).get("lines", []) if l)
+    take = {}
+    if spoken and spoken.get("transcript") and stems.get("voice"):
+        take = {"transcript": spoken["transcript"], "voice_sha256": sha256_file(Path(stems["voice"]))}
+    music = facts.get("music")
+    m = {"lane": lane, "script": script or None, "voice_spans": voice_spans, "stems": stems,
+         "take": take, "captions": caps, "text": text, "end_card_start": None,
+         "music": music.get("id", music.get("source")) if isinstance(music, dict) else str(music),
+         "beats": [{"id": f"slide{i + 1}", "at_s": round(st, 2)} for i, st in enumerate(starts) if i],
+         "text_boxes": "measured" if rows else "whole released slides, boxes not measured"}
+    if plan and Path(plan).is_file():
+        import director_room
+        m["plan"] = str(plan)
+        m["plan_sha256"] = director_room.plan_sha(json.loads(Path(plan).read_text()))
+    return m
 
 
 def read_wav_from(video: Path, tmp: Path) -> tuple[np.ndarray, int]:
@@ -1167,7 +1225,7 @@ def selftest() -> int:
               cap["used"] and cap["pages"] >= 3 and cap["frames_with_band"] > 0 and cap["smallest"] >= CAP_MIN_SIZE)
         check("the band is off on the end card", cap["last_cue_end"] <= cap["end_card_starts"] + 1e-6)
         check("the band sits in the feed safe area x 70 to 918, bottom 1396 at 1080x1920",
-              (CAP_LEFT, SAFE_RIGHT, CAP_BOTTOM, SAFE_BOTTOM) == (70, 918, 1396, 1420) and CAP_SIZE >= CAP_MIN_SIZE == 44)
+              (CAP_LEFT, SAFE_RIGHT, CAP_BOTTOM, SAFE_BOTTOM) == (120, 900, 1240, 1248) and 72 >= CAP_SIZE >= CAP_MIN_SIZE == 60)
         # Every spoken word is on a page, in order.
         starts_t = [sum(h - FADE for h in nv["holds"][:i]) for i in range(len(nv["holds"]))]
         vo_full = {"lines": vo["lines"],
@@ -1276,6 +1334,9 @@ def main() -> int:
                     help="play a fresh Lyria beat: auto follows music_rotation.lyria_turn")
     ap.add_argument("--lyria-platform", default="facebook",
                     help="linkedin when the Reel also goes to LinkedIn (narrower lanes)")
+    ap.add_argument("--plan", type=Path,
+                    help="the director's room plan approved for this Reel (scripts/director_room.py); "
+                         "without one the publish gate holds the Reel and the carousel posts")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -1287,7 +1348,8 @@ def main() -> int:
                            a.facebook_out, voice=not a.no_voice,
                            lyria={"auto": None, "yes": True, "no": False}[a.lyria],
                            lyria_platform=a.lyria_platform,
-                           mix=json.loads(a.fix.read_text()).get("mix") if a.fix else None)))
+                           mix=json.loads(a.fix.read_text()).get("mix") if a.fix else None,
+                           room_plan=a.plan)))
     return 0
 
 

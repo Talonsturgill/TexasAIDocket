@@ -101,7 +101,10 @@ SOURCE_LINE = re.compile(
     r'^\s*(?:(?:sources?|citations?|references?)\s+(?:is|are|include|includes)\b'
     r'|(?:sources?|sourcing|citations?|references?)\s*[:.,\-\u2013\u2014]'
     r'|sourced\s+(?:from|by)\b|source\s+(?=(?-i:[A-Z0-9]))|sources?\s*$)', re.I)
-SOURCE_SENTENCE = re.compile(r'(?:(?<=[.!?])|^)\s*(?:Sources?\s+(?:is|are|include|includes)\b)[^\n]*$', re.M)
+# A closing sources sentence: "Sources are the ..." or a bare tag such as "Source. Harmattan AI" or
+# "Source: Texas Tribune" at the end of a paragraph (December 8th, 2026: the tag form slipped through).
+SOURCE_SENTENCE = re.compile(r'(?:(?<=[.!?])|^)\s*(?:Sources?\s+(?:is|are|include|includes)\b|Sources?\s*[.:]\s+[A-Z])'
+                             r'[^\n]*$', re.M)
 FOLLOW_LINE = re.compile(
     r'^\s*(?:(?:follow|subscribe)\b[^.!?]*\b(?:every\s*day|daily|each\s+day)\b'
     r'|.*\b(?:story|stories)\s+(?:every\s*day|daily|each\s+day)\b).*$', re.I)
@@ -130,6 +133,14 @@ DISCLOSURE = re.compile('|'.join([
     r'\bno humans?(?: in the loop| editors?| reporters?| writes?)\b',
     r'\b(?:fully |completely )?automated (?:publication|newsroom|news outlet|outlet)\b',
 ]), re.I)
+# Gen Z slang (owner, December 5th, 2026: the voice is "subtle", never "some weird ass post trying to
+# use like Gen Z slang"). Unmistakable slang only, the same list the sister brand's voice check uses.
+# Ordinary words slang borrows (bet, fire, lit, ate, mid) and anything news copy uses plainly
+# (slaying, ONG the utility) are left out, so a news caption is never failed for plain English.
+SLANG = re.compile(
+    r"\b(?:no cap|bussin|rizz|rizzler|it'?s giving|slay|lowkey|highkey|periodt|bestie|delulu|skibidi|"
+    r"goated|sheesh|fr fr|on god|finna|deadass|yeet|sus|npc energy|main character energy|"
+    r"understood the assignment|vibe check|cheugy|gyatt|fanum)\b", re.I)
 
 
 def body_key(platform, fields):
@@ -389,6 +400,9 @@ def problems(platform, text, *, body=True, headline='', x_text='', story=False, 
     hit = DISCLOSURE.search(words)
     if hit:
         found.append('the text tells readers about team size or the agent setup: ' + repr(hit.group(0)))
+    slang = SLANG.search(words.replace('\u2019', "'"))
+    if slang:
+        found.append('Gen Z slang is in the text: ' + repr(slang.group(0)) + '; the voice stays subtle and plain')
     tags = hashtags(text)
     cap = HASHTAG_CAP.get(platform)
     if cap is not None and len(tags) > cap:
@@ -753,6 +767,11 @@ def self_test():
     expect('LinkedIn opening joined', not fixed.startswith('Short hook.\n'))
     expect('follow line refused', problems('facebook', 'x' * 200 + '\nFollow for a new Texas AI story every day.'))
     expect('disclosure refused', problems('x', 'A one-person newsroom with our AI agents covers Texas.'))
+    expect('Gen Z slang refused', any('slang' in p for p in problems('x', 'No cap, this bill is bussin.')))
+    expect('plain English that slang borrows passes',
+           not problems('x', 'A safe bet for the session. The plant fire was lit by a fault, police said.'))
+    expect('a closing Source tag is a sources line',
+           split_sources('Austin approved the rule. Source. Harmattan AI')[1] == ['Source. Harmattan AI'])
     expect('story copy not held to the floor', not problems('instagram', 'Nobody in the cab', story=True))
     expect('quoted colon is a quote', not problems('x', 'He said "it works: every time" in court.'))
     expect('mention keeps its urn', not problems('linkedin', 'x' * 420 + ' @[NVIDIA](urn:li:organization:3608) said so.'))

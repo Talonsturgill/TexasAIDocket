@@ -59,6 +59,8 @@ for _page in STORY_PAGES + ('videos/', 'videos/clip/', 'record/'):
     (DOCS / _page).mkdir(parents=True, exist_ok=True)
     (DOCS / _page / 'index.html').write_text('<html></html>')
 rest.DOCS = DOCS
+REAL_VIDEO_CLEARED = rest.video_cleared
+rest.video_cleared = lambda path, platform: None  # the gate's own replays live in quality_rules_test.py
 PIN_TITLE = 'How ERCOT uses AI to forecast Texas power grid demand'
 PIN_DESCRIPTION = ('ERCOT, the Texas power grid operator, uses AI models to forecast electric demand as new data '
                    'centers come online in Abilene and across West Texas. What the forecast changes for grid '
@@ -74,6 +76,24 @@ def manifest(platform='facebook', kind='video', placement='feed', repo='TexasAID
             'title': 'Released daily edition',
             'options': ({'facebook_page_id': '113073681274871'} if platform == 'facebook' else
                         {'first_comment': 'The record is at https://texasaidocket.com/'} if kind == 'document' else {})}
+
+
+class VideoGateWiringTests(unittest.TestCase):
+    def test_every_automated_video_passes_the_gate(self):
+        seen = []
+        rest.video_cleared = lambda path, platform: seen.append(platform)
+        try:
+            rest.build(manifest('instagram', 'video', repo='TexasAIDocket'))
+        finally:
+            rest.video_cleared = lambda path, platform: None
+        self.assertEqual(seen, ['instagram'])
+
+    def test_a_cut_nobody_watched_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            fake = Path(d) / 'cut.mp4'
+            fake.write_bytes(b'not a video')
+            with self.assertRaisesRegex(ValueError, 'video gate refused'):
+                REAL_VIDEO_CLEARED(fake, 'instagram')
 
 
 class FacebookMusicTests(unittest.TestCase):
