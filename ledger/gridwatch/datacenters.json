@@ -2,7 +2,7 @@
  "_spec": 1,
  "read": "2026-12-08",
  "source": "https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php",
- "digest": "14893afc9300141e",
+ "digest": "66e5a81a4591b691",
  "facilities": [
   {
    "name": "NADC",
@@ -2370,6 +2370,19 @@
    ]
   },
   {
+   "name": "Ellis County 1",
+   "effective": "2026-10-16",
+   "owners": [
+    "Prairie Ridge Phase 1 Owner LP"
+   ],
+   "occupants": [
+    "Amazon Data Services, Inc."
+   ],
+   "operators": [
+    "Amazon Data Services, Inc."
+   ]
+  },
+  {
    "name": "Alpha Digital Campus",
    "effective": "2026-10-19",
    "owners": [
@@ -2601,6 +2614,19 @@
    ],
    "operators": [
     "East Prairie Ridge Holdings I, LLC"
+   ]
+  },
+  {
+   "name": "Project Big Jim",
+   "effective": "2026-12-01",
+   "owners": [
+    "Project Big Jim LLC"
+   ],
+   "occupants": [
+    "The Constant Company, LLC"
+   ],
+   "operators": [
+    "The Constant Company, LLC"
    ]
   }
  ]
