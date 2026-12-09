@@ -1178,6 +1178,20 @@ def with_bills_ask(repo, platform, placement, title, day=None):
 VELOCITY_DEPTH = {'linkedin': 900, 'facebook': 300, 'instagram': 250}  # scripts/velocity/velocity.py DEPTH
 
 
+def video_cleared(path, platform):
+    """Watch and listen to the cut before it posts (owner, December 8th, 2026: "all I want is for you
+    to watch and listen to the video before it goes out and make sure it's good"). scripts/video_gate.py
+    measures the sound and the picture, requires the director's room plan the cut was rendered from
+    and the judge's review of this exact file, and writes its report beside the video."""
+    import video_gate
+    res = video_gate.check(path, kind=video_gate.kind_for(platform))
+    video_gate.write_report(path, res)
+    if not res['ok']:
+        raise ValueError('video gate refused ' + Path(path).name + ': '
+                         + '; '.join(f'[{k}] {w}' for k, w in res['problems'][:6]))
+    return res
+
+
 def velocity_media_approved(path, edition_id, digest):
     record = path.parent / 'approved.json'
     try:
@@ -1314,6 +1328,8 @@ def _build(manifest):
         require(file_hash(path) == item['sha256'], 'local media hash mismatch')
     if kind == 'video':
         sound_and_motion(media)
+        for item in media:
+            soft(video_cleared, Path(item['path']), platform)
     if velocity:
         # Hero-post depth on every velocity post (owner, December 7th, 2026: "it has to be just
         # brilliantly polished, it can't just be slop"). Its media goes out only when

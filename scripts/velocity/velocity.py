@@ -464,7 +464,8 @@ def story_check(copy: dict, edition: str | None = None, major: str | None = None
 
 # ---------------------------------------------------------------- reel
 
-def reel(slides, out, copy, plates_dir, track: dict, pinterest_out=None, mix: dict | None = None) -> dict:
+def reel(slides, out, copy, plates_dir, track: dict, pinterest_out=None, mix: dict | None = None,
+         room_plan=None) -> dict:
     """Build the story video with deck_reel.py, crediting this post's own track (or, on the day's
     Lyria turn, playing a fresh beat with no credit)."""
     import deck_reel
@@ -478,7 +479,8 @@ def reel(slides, out, copy, plates_dir, track: dict, pinterest_out=None, mix: di
     result = deck_reel.build([Path(s) for s in slides], Path(out), Path(copy) if copy else None,
                              Path(plates_dir) if plates_dir else None, None, None,
                              Path(pinterest_out) if pinterest_out else None, "deck",
-                             lyria=bool(track.get("lyria")), lyria_platform="linkedin", mix=mix)
+                             lyria=bool(track.get("lyria")), lyria_platform="linkedin", mix=mix,
+                             room_plan=Path(room_plan) if room_plan else None)
     music = result.get("music") if isinstance(result, dict) else None
     if isinstance(music, dict) and music.get("source") == "lyria" and track.get("lyria"):
         return result
@@ -754,6 +756,7 @@ def main() -> int:
     rl.add_argument("--out", type=Path, required=True)
     rl.add_argument("--pinterest-out", type=Path, required=True)
     rl.add_argument("--fix", type=Path, help="scripts/video_fix.py's fix.json: the remake's mix (and kept beat)")
+    rl.add_argument("--plan", type=Path, help="the director's room plan approved for this Reel")
     cc = sub.add_parser("check-copy")
     cc.add_argument("copy", type=Path)
     cc.add_argument("--edition", help="velocity-YYYY-MM-DD-N, so its own earlier deliveries never count against it")
@@ -781,7 +784,8 @@ def main() -> int:
         print(json.dumps(track))
     elif a.cmd == "reel":
         print(json.dumps(reel(a.slides, a.out, a.copy, a.plates_dir, json.loads(a.track_json.read_text()),
-                              a.pinterest_out, json.loads(a.fix.read_text()).get("mix") if a.fix else None)))
+                              a.pinterest_out, json.loads(a.fix.read_text()).get("mix") if a.fix else None,
+                              a.plan)))
     elif a.cmd == "approve":
         if not post_windows.velocity_parts(a.edition):
             ap.error("--edition must be velocity-YYYY-MM-DD-N")

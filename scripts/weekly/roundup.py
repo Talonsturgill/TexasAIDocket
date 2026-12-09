@@ -488,7 +488,7 @@ def sha(path: Path) -> str:
 
 
 def render(spec: dict, led: dict, week: dict, out_dir: Path, reel: bool = False, plates_dir: Path | None = None,
-           mix: dict | None = None) -> dict:
+           mix: dict | None = None, room_plan: Path | None = None) -> dict:
     from PIL import Image
     out_dir.mkdir(parents=True, exist_ok=True)
     moves = resolved(spec, led, week)
@@ -528,7 +528,7 @@ def render(spec: dict, led: dict, week: dict, out_dir: Path, reel: bool = False,
         # copy.json; `--fix fix.json` carries scripts/video_fix.py's mix. The facts go to
         # roundup_reel.json for `video_fix.py check --facts`.
         facts = deck_reel.build(cards, out_dir / "roundup_reel.mp4", out_dir / "copy.json", plates_dir, day,
-                                lane="roundup", mix=mix)
+                                lane="roundup", mix=mix, room_plan=room_plan)
         (out_dir / "roundup_reel.json").write_text(json.dumps(facts) + "\n", encoding="utf-8")
         result["reel"] = {"path": facts["path"], "sha256": sha(Path(facts["path"])), "seconds": facts["seconds"],
                           "mode": facts["mode"], "audio": facts["audio"], "music": facts["music"],
@@ -658,6 +658,7 @@ def main() -> int:
     ap.add_argument("--reel", action="store_true", help="also render the roundup Reel with deck_reel.py")
     ap.add_argument("--plates-dir", type=Path, help="the cards' moving plates from motion_plates.py (card-NN-plate.mp4)")
     ap.add_argument("--fix", type=Path, help="video_fix.py's fix.json: the mix the remake uses")
+    ap.add_argument("--plan", type=Path, help="the director's room plan approved for the roundup Reel")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
     if a.self_test:
@@ -692,7 +693,7 @@ def main() -> int:
         print(json.dumps({"ok": not problems, "problems": problems}, indent=1))
         return 1 if problems else 0
     out = render(spec, led, week, a.out_dir, a.reel, a.plates_dir,
-                 json.loads(a.fix.read_text()).get("mix") if a.fix else None)
+                 json.loads(a.fix.read_text()).get("mix") if a.fix else None, a.plan)
     print(json.dumps(out, indent=1, ensure_ascii=False))
     return 0
 
