@@ -1,7 +1,7 @@
 {
  "_spec": {
   "version": 2,
-  "generated": "2026-12-08",
+  "generated": "2026-12-09",
   "gates": [
    "banned words",
    "claims",
@@ -2106,7 +2106,7 @@
      "fetched": "2026-08-11"
     }
    ],
-   "last_verified": "2026-12-06",
+   "last_verified": "2026-12-09",
    "confidence": "high",
    "notes_for_editor": "CORRECTION TO A COMMON BELIEF, please keep it in the published item. The regulatory sandbox is widely attributed to TRAIGA. It is not in TRAIGA. It is Section 2054.706, added by SB 1964, and it took effect September 1st, 2025, four months before TRAIGA did. Whether DIR has actually stood the program up was NOT verified: no DIR page was fetched. That is the obvious follow up and the honest hook is the November 30th, 2026 report.",
    "history": [
@@ -2310,6 +2310,11 @@
     {
      "date": "2026-12-06",
      "note": "The statute still tells the state technology agency to run an AI sandbox for agencies, and no participant has been named since the last reading.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "The statute still directs the state technology department to run an AI sandbox for agencies. No participating agency has been named on the sources the record cites.",
      "checked": true
     }
    ]
@@ -2822,7 +2827,7 @@
      "fetched": "2026-09-02"
     }
    ],
-   "last_verified": "2026-12-06",
+   "last_verified": "2026-12-09",
    "confidence": "high",
    "notes_for_editor": "Included because it is actionable and time limited, which is the highest value class of item for readers. The Texas relevance is real but INDIRECT and the item should say so plainly: this is a national rulemaking, not a Texas proceeding. The regulations_dot_gov_info comment_url came back null from the API, so the Federal Register document page is given as the participation URL instead of a direct regulations.gov deep link.",
    "history": [
@@ -3008,6 +3013,11 @@
      "date": "2026-12-06",
      "note": "The Federal Register entry still shows the NRC proposal on reactor licensing and siting with its comment period closed. No final rule has been published.",
      "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "The federal record of the reactor licensing and siting proposal still shows its comment window closed, as quoted.",
+     "checked": true
     }
    ]
   },
@@ -3065,7 +3075,7 @@
      "fetched": "2026-09-11"
     }
    ],
-   "last_verified": "2026-12-05",
+   "last_verified": "2026-12-09",
    "confidence": "high",
    "notes_for_editor": "This was the ONLY document with artificial intelligence in its title that had an open comment period on the query date. Worth stating plainly in any roundup: the federal AI comment docket is thin right now, and that is itself informative. Texas relevance is national, not specific.",
    "history": [
@@ -3240,6 +3250,11 @@
     {
      "date": "2026-12-05",
      "note": "The Federal Register's own record of the information collection still reads as quoted. Its web page is closed to rereading.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "The federal record for the time use survey notice still shows its first comment window closed. The notice's own web page is closed to rereading.",
      "checked": true
     }
    ]
@@ -3467,7 +3482,7 @@
      "fetched": "2026-11-25"
     }
    ],
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-09",
    "confidence": "high",
    "notes_for_editor": "This is an infrastructure item rather than a decision, and the docket may prefer to use the feed as a collector and not publish it as an item. Keeping it has one strong argument: it tells a reader where the calendar actually lives, which is the single most useful thing this docket can hand someone who wants to participate. Its dates are the spine of the recurring collector.",
    "history": [
@@ -3774,6 +3789,11 @@
     {
      "date": "2026-12-08",
      "note": "The commission's open meeting feed still publishes its calendar well into next year, as quoted.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "The utility commission's calendar feed still lists its open meetings well into next year, as quoted.",
      "checked": true
     }
    ]
@@ -5063,6 +5083,11 @@
     {
      "date": "2026-11-14",
      "note": "Williamson County's abatement for Compal stays as last read. The county's notice still refuses every reader.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "Williamson County's news page refused this reader, so the Compal abatement stands on its earlier reading.",
      "checked": true
     }
    ],
@@ -7146,6 +7171,11 @@
     },
     {
      "date": "2026-12-08",
+     "note": "Laredo's legislative record still refused this reader, so whether the council has set a date for the permanent data center rules remains unconfirmed.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
      "note": "Laredo's legislative record still refused this reader, so whether the council has set a date for the permanent data center rules remains unconfirmed.",
      "checked": true
     }
@@ -11311,6 +11341,11 @@
      "date": "2026-12-05",
      "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "Houston ISD's legislative record refused this reader, so whether the board has adopted its AI policy on second reading is unconfirmed.",
+     "checked": true
     }
    ]
   },
@@ -12288,6 +12323,11 @@
      "date": "2026-12-08",
      "note": "The commission's website is still on its temporary page after the cyber incident, so a new date for the Carson County meeting on Fermi's permits remains unconfirmed.",
      "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "The commission's website is still on its temporary page after the cyber incident, so a new date for the Carson County meeting on Fermi's permits remains unconfirmed.",
+     "checked": true
     }
    ]
   },
@@ -12547,6 +12587,11 @@
     {
      "date": "2026-12-08",
      "note": "The commission's website is still on its temporary page after the cyber incident, so a new date for the San Antonio hearing on the Vantage permit remains unconfirmed.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "The commission's website is still on its temporary page after the cyber incident, so a new date for the San Antonio hearing on Vantage's permit remains unconfirmed.",
      "checked": true
     }
    ]
@@ -13866,6 +13911,11 @@
      "date": "2026-12-08",
      "note": "The commission's pending permit listing is still offline after its cyber incident, so the status of the posted data center air permit applications remains unconfirmed.",
      "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "The commission's list of pending air permit applications is still offline after the cyber incident, so whether the data center applications remain pending is unconfirmed.",
+     "checked": true
     }
    ]
   },
@@ -14165,6 +14215,11 @@
     {
      "date": "2026-12-08",
      "note": "The Crusoe permit notice is still offline after the commission's cyber incident, so whether the comment period on the Abilene plant has moved remains unconfirmed.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "The commission's notice for Crusoe's Abilene power plant permit is still offline after the cyber incident, so the state of its comment period is unconfirmed.",
      "checked": true
     }
    ]
@@ -16330,7 +16385,7 @@
      "fetched": "2026-11-10"
     }
    ],
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-09",
    "confidence": "high",
    "notes_for_editor": "Raw HTML fetched with a browser User-Agent, quotes checked character for character.",
    "history": [
@@ -16544,6 +16599,11 @@
     {
      "date": "2026-12-08",
      "note": "ERCOT's filings still describe the audit the Governor ordered and the community impact report it owes the utility commission. The Governor's own pages remain closed to rereading.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "ERCOT's filings to the utility commission still describe the audit the Governor ordered and the community impact report it owes. The Governor's own pages remain closed to rereading, and the archived filing whose spreadsheet the record quotes was not reopened.",
      "checked": true
     }
    ],
@@ -17171,6 +17231,11 @@
     {
      "date": "2026-12-05",
      "note": "The comment window closed on November 3rd. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "Pflugerville's own election records refused this reader, so the canvassed result for the charter amendments rests on the news account of early voting.",
      "checked": true
     }
    ],
@@ -18198,7 +18263,7 @@
     }
    ],
    "id": "tx-2026-0079",
-   "last_verified": "2026-12-06",
+   "last_verified": "2026-12-09",
    "history": [
     {
      "date": "2026-08-21",
@@ -18360,6 +18425,11 @@
     {
      "date": "2026-12-06",
      "note": "The House Public Health committee still lists its interim hearing on AI in health care as the latest word. A news account of that hearing is closed to rereading, so what it reported stands on its earlier reading.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "The House Public Health committee's listing of its interim hearing on AI in health care is still the latest word, with no report posted. A news account of the hearing is closed to rereading and stands on its earlier reading.",
      "checked": true
     }
    ],
@@ -20673,7 +20743,7 @@
     }
    ],
    "id": "tx-2026-0096",
-   "last_verified": "2026-12-06",
+   "last_verified": "2026-12-09",
    "history": [
     {
      "date": "2026-08-26",
@@ -20863,6 +20933,11 @@
     {
      "date": "2026-12-06",
      "note": "The Senate committee still shows two sittings on data center cooling water and no recommendation. One news account of the sittings is closed to rereading and stands on its earlier reading.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "The Senate committee still shows both sittings on data center cooling water held and no recommendation published.",
      "checked": true
     }
    ]
@@ -27130,6 +27205,11 @@
      "date": "2026-12-05",
      "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "Austin's council agenda page still lists the land code resolution as quoted. The city's legislative record refused this reader, so any later step on the code change is unconfirmed.",
+     "checked": true
     }
    ]
   },
@@ -27373,6 +27453,11 @@
     {
      "date": "2026-12-05",
      "note": "Checked and unchanged. Still open, with no dated movement.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "Dallas's legislative record refused this reader, so any new date for the committee briefing on the Flock cameras is unconfirmed.",
      "checked": true
     }
    ]
@@ -30468,7 +30553,7 @@
     }
    ],
    "id": "tx-2026-0129",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-09",
    "history": [
     {
      "date": "2026-09-08",
@@ -30635,6 +30720,11 @@
     {
      "date": "2026-12-08",
      "note": "The council's resolution still bars cameras that depend on artificial intelligence and still asks the City Manager for a progress update to the parks committee by December 9th, 2026.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "Austin's council documents still show the park camera trailer contract approved after the council barred park cameras that depend on AI. One quote in the resolution still reads across a page break.",
      "checked": true
     }
    ],
@@ -32019,7 +32109,7 @@
     }
    ],
    "id": "tx-2026-0138",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-09",
    "history": [
     {
      "date": "2026-09-09",
@@ -32192,6 +32282,11 @@
     {
      "date": "2026-12-08",
      "note": "Lubbock's procedure toward a data center moratorium still stands where the record left it, with no adopted moratorium posted. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "Lubbock still has no adopted data center moratorium on the sources the record cites. Some news accounts of the procedure are closed to rereading and stand on their earlier reading.",
      "checked": true
     }
    ],
@@ -32556,7 +32651,7 @@
     }
    ],
    "id": "tx-2026-0126",
-   "last_verified": "2026-12-06",
+   "last_verified": "2026-12-09",
    "history": [
     {
      "date": "2026-09-07",
@@ -32688,6 +32783,11 @@
     {
      "date": "2026-12-06",
      "note": "The Senate committee's hearing notice on data center cooling water reads as posted. One outside account of it is closed to rereading and stands on its earlier reading.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "The Senate committee's notice of its hearing on data center cooling water still reads as posted. One outside account of it is closed to rereading.",
      "checked": true
     }
    ]
@@ -39338,7 +39438,7 @@
     }
    ],
    "id": "tx-2026-0172",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-09",
    "history": [
     {
      "date": "2026-09-19",
@@ -39513,6 +39613,11 @@
     {
      "date": "2026-12-08",
      "note": "ERCOT's request carrying the water board's questions to data centers still reads as quoted, with no published summary of the answers.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "ERCOT's notice carrying the water board's questions to data centers still reads as quoted. No summary of the answers has been published.",
      "checked": true
     }
    ]
@@ -41086,6 +41191,11 @@
      "date": "2026-11-14",
      "note": "Leander's end to plate reader payments stays on the earlier reading. The city's notice still turns every reader away.",
      "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "Leander's news page refused this reader, so the end of its plate reader payments stands on its earlier reading.",
+     "checked": true
     }
    ],
    "unreachable": {
@@ -41274,6 +41384,11 @@
     {
      "date": "2026-11-14",
      "note": "Battalion Oil's stake in Collide and its Ward County commitment stay unconfirmed while the release's host keeps refusing every reader.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "The company's release did not answer this reader, so its Ward County commitment stands on its earlier reading.",
      "checked": true
     }
    ],
@@ -42289,7 +42404,7 @@
   },
   {
    "title": "Texas requires a state authorization to run driverless vehicles commercially, with no fee, no expiry and no crash history asked",
-   "summary": "The Texas Department of Motor Vehicles now requires any company running automated vehicles commercially on Texas roads to hold an authorization, under Senate Bill 2807. The requirement became enforceable on May 28th, 2026, after the department's rules took effect on February 27th, 2026. An applicant acknowledges a written statement about the vehicle and certifies that it gave the Department of Public Safety a plan for how first responders should deal with the vehicle. There is no fee, and an authorization does not expire until the department revokes it. The department treats an operation as endangering the public when it has resulted, or is likely to result, in serious bodily injury. Below that standard it says administrative enforcement action is unlikely. The City of Dallas asked the department to require crash history and to make approved operators public. The department answered that the statute does not allow it to require crash history. The department's company and vehicle summary report, with data as of October 29th, 2026, lists 17 authorized companies and 3,164 automated vehicles. Waymo holds 1,259 of them and Tesla Robotaxi 1,080.",
+   "summary": "The Texas Department of Motor Vehicles now requires any company running automated vehicles commercially on Texas roads to hold an authorization, under Senate Bill 2807. The requirement became enforceable on May 28th, 2026, after the department's rules took effect on February 27th, 2026. An applicant acknowledges a written statement about the vehicle and certifies that it gave the Department of Public Safety a plan for how first responders should deal with the vehicle. There is no fee, and an authorization does not expire until the department revokes it. The department treats an operation as endangering the public when it has resulted, or is likely to result, in serious bodily injury. Below that standard it says administrative enforcement action is unlikely. The City of Dallas asked the department to require crash history and to make approved operators public. The department answered that the statute does not allow it to require crash history. The department's company and vehicle summary report, with data as of October 29th, 2026, lists 17 authorized companies and 3,164 automated vehicles. Waymo held 1,259 of them and Tesla Robotaxi 1,080. The report with data as of December 1st, 2026 lists 4,146 automated vehicles from the same 17 companies. Tesla Robotaxi holds 1,841 of them and Waymo 1,458, so Tesla now lists more than Waymo. On November 16th Waymo had listed 1,321 and Tesla 1,306.",
    "topic": "state-policy",
    "decider": {
     "name": "Texas Department of Motor Vehicles",
@@ -42447,6 +42562,69 @@
      "source_type": "primary_official",
      "id": "tx-2026-0188-c14",
      "fetched": "2026-11-12"
+    },
+    {
+     "text": "The December 1st report lists 4,146 automated vehicles.",
+     "verbatim_quote": "Total Automated Vehicles: 4,146",
+     "source_url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12012026.pdf",
+     "source_title": "Texas Department of Motor Vehicles, Company and Vehicle Summary Report, data as of December 1st, 2026",
+     "source_type": "primary_official",
+     "id": "tx-2026-0188-c15",
+     "fetched": "2026-12-09"
+    },
+    {
+     "text": "On December 1st Tesla Robotaxi holds 1,841 of them.",
+     "verbatim_quote": "Tesla Robotaxi, LLC dba Tesla Robotaxi, LLC 1,841",
+     "source_url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12012026.pdf",
+     "source_title": "Texas Department of Motor Vehicles, Company and Vehicle Summary Report, data as of December 1st, 2026",
+     "source_type": "primary_official",
+     "id": "tx-2026-0188-c16",
+     "fetched": "2026-12-09"
+    },
+    {
+     "text": "On December 1st Waymo holds 1,458.",
+     "verbatim_quote": "Waymo LLC dba Waymo LLC 1,458",
+     "source_url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12012026.pdf",
+     "source_title": "Texas Department of Motor Vehicles, Company and Vehicle Summary Report, data as of December 1st, 2026",
+     "source_type": "primary_official",
+     "id": "tx-2026-0188-c17",
+     "fetched": "2026-12-09"
+    },
+    {
+     "text": "The December 1st report still lists 17 authorized companies.",
+     "verbatim_quote": "Total Companies: 17",
+     "source_url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12012026.pdf",
+     "source_title": "Texas Department of Motor Vehicles, Company and Vehicle Summary Report, data as of December 1st, 2026",
+     "source_type": "primary_official",
+     "id": "tx-2026-0188-c18",
+     "fetched": "2026-12-09"
+    },
+    {
+     "text": "The November 16th report listed 3,451 automated vehicles.",
+     "verbatim_quote": "Total Automated Vehicles: 3,451",
+     "source_url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_11162026.pdf",
+     "source_title": "Texas Department of Motor Vehicles, Company and Vehicle Summary Report, data as of November 16th, 2026",
+     "source_type": "primary_official",
+     "id": "tx-2026-0188-c19",
+     "fetched": "2026-12-09"
+    },
+    {
+     "text": "On November 16th Waymo held 1,321.",
+     "verbatim_quote": "Waymo LLC dba Waymo LLC 1,321",
+     "source_url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_11162026.pdf",
+     "source_title": "Texas Department of Motor Vehicles, Company and Vehicle Summary Report, data as of November 16th, 2026",
+     "source_type": "primary_official",
+     "id": "tx-2026-0188-c20",
+     "fetched": "2026-12-09"
+    },
+    {
+     "text": "On November 16th Tesla Robotaxi held 1,306.",
+     "verbatim_quote": "Tesla Robotaxi, LLC dba Tesla Robotaxi, LLC 1,306",
+     "source_url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_11162026.pdf",
+     "source_title": "Texas Department of Motor Vehicles, Company and Vehicle Summary Report, data as of November 16th, 2026",
+     "source_type": "primary_official",
+     "id": "tx-2026-0188-c21",
+     "fetched": "2026-12-09"
     }
    ],
    "notes_for_editor": "Admitted as statewide because the authorization governs every commercial automated vehicle on Texas roads. The department's company and vehicle summary report, with data as of October 29th, 2026, is now read and cited.",
@@ -42558,10 +42736,14 @@
      "date": "2026-11-29",
      "note": "The state authorization for commercial driverless vehicles still reads as written, with no fee and no expiry.",
      "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "The department's December 1st report lists 4,146 automated vehicles under the same 17 authorized companies, up from 3,451 on November 16th. Tesla Robotaxi now lists 1,841 against Waymo's 1,458, after listing fewer than Waymo on November 16th."
     }
    ],
    "id": "tx-2026-0188",
-   "last_verified": "2026-11-29"
+   "last_verified": "2026-12-09"
   },
   {
    "title": "Justice Department takes comment on a judgment barring a Frisco apartment manager from rent software fed by rivals' data",
@@ -46622,7 +46804,7 @@
    ],
    "notes_for_editor": "Admitted on ERCOT's own board materials. Related to tx-2026-0072, the Governor's directive this pause answers.",
    "id": "tx-2026-0202",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-09",
    "history": [
     {
      "date": "2026-10-05",
@@ -46740,6 +46922,11 @@
     {
      "date": "2026-12-08",
      "note": "ERCOT's board update still describes the pause on energizing new large data centers and crypto mines while the audit reports are pending at the utility commission.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "ERCOT's board update still describes the pause on energizing new large data centers and crypto mines until the audit is done. The verification report it names is still due.",
      "checked": true
     }
    ]
@@ -53182,7 +53369,7 @@
     }
    ],
    "id": "tx-2026-0233",
-   "last_verified": "2026-12-06",
+   "last_verified": "2026-12-09",
    "history": [
     {
      "date": "2026-10-29",
@@ -53249,6 +53436,11 @@
     {
      "date": "2026-12-06",
      "note": "Soluna's account of the Briscoe County project and its tax abatement reads as before, with no construction or financing news since.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "Soluna's account of the Briscoe County data center and its tax abatement still reads as before. No construction start or financing has been announced since.",
      "checked": true
     }
    ]
@@ -55804,7 +55996,7 @@
     }
    ],
    "id": "tx-2026-0246",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-09",
    "history": [
     {
      "date": "2026-11-11",
@@ -55873,6 +56065,11 @@
     {
      "date": "2026-12-08",
      "note": "The comment window is still open, closing December 9th.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "The Starbase City Commission's agenda still lists the SpaceX tax abatement for its meeting closing December 9th. The commission's vote has not been posted.",
      "checked": true
     }
    ]
@@ -57622,7 +57819,7 @@
      "fetched": "2026-12-03"
     }
    ],
-   "last_verified": "2026-12-06",
+   "last_verified": "2026-12-09",
    "history": [
     {
      "date": "2026-11-21",
@@ -57654,6 +57851,11 @@
     {
      "date": "2026-12-06",
      "note": "The comptroller's proposal still reads as published, and its comment window still closes December 20th.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "The comptroller's proposed rule on cloud computing and AI still reads as published. Comments are still taken until December 20th.",
      "checked": true
     }
    ],
@@ -58297,7 +58499,7 @@
     "closes": null
    },
    "id": "tx-2026-0261",
-   "last_verified": "2026-12-05",
+   "last_verified": "2026-12-09",
    "history": [
     {
      "date": "2026-11-25",
@@ -58330,6 +58532,11 @@
     {
      "date": "2026-12-06",
      "note": "The Comptroller's posting of the TSMC application reads as before. The news account giving the school board's meeting date did not answer, so that date is unconfirmed.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "The comptroller's application file for TSMC's College Station plant still reads as posted, with no agreement signed. One news account of the plan did not answer and stands on its earlier reading.",
      "checked": true
     }
    ],
@@ -58528,7 +58735,7 @@
     "closes": null
    },
    "id": "tx-2026-0262",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-09",
    "history": [
     {
      "date": "2026-11-25",
@@ -58582,6 +58789,11 @@
     {
      "date": "2026-12-08",
      "note": "ERCOT's rule that it publishes a data center's water and noise answers only on the developer's opt in still stands as quoted.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "ERCOT's notice still says it publishes a data center's water and noise answers only when the developer opts in.",
      "checked": true
     }
    ],
@@ -59581,10 +59793,15 @@
      "date": "2026-12-05",
      "note": "CyrusOne's own Jack County page still describes the campus as quoted. The local newspaper story on the rescheduled hearing no longer loads, so the hearing date it carried is unconfirmed.",
      "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "CyrusOne's own page for its Jack County data center still reads as quoted. The local newspaper's account of the abatement hearing did not answer and stands on its earlier reading.",
+     "checked": true
     }
    ],
    "id": "tx-2026-0269",
-   "last_verified": "2026-12-05"
+   "last_verified": "2026-12-09"
   },
   {
    "title": "Denison City Council adopts an ordinance updating the zoning districts where data centers are allowed",
@@ -60821,10 +61038,15 @@
      "date": "2026-12-05",
      "note": "The state's building registration for Project Kati II still reads as quoted. The company release did not load, so its own wording is unconfirmed today.",
      "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "The state's building accessibility registration for Soluna's Project Kati II still reads as filed. The company's own release did not answer and stands on its earlier reading.",
+     "checked": true
     }
    ],
    "id": "tx-2026-0283",
-   "last_verified": "2026-12-05"
+   "last_verified": "2026-12-09"
   },
   {
    "title": "U.S. and Korea back Project Star, a $22.3 billion gas plant in Encinal built to power co-located AI data centers",
@@ -61784,10 +62006,15 @@
      "date": "2026-12-05",
      "note": "LCRA's route page for the Big Hill to Sand Lake line still reads as quoted. Oncor's newsroom is closed to rereading.",
      "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "LCRA's project page for the Big Hill line still reads as quoted, with the case still before the utility commission. Oncor's newsroom is closed to rereading.",
+     "checked": true
     }
    ],
    "id": "tx-2026-0293",
-   "last_verified": "2026-12-05"
+   "last_verified": "2026-12-09"
   },
   {
    "title": "Hill County commissioners order a one-year data center moratorium and then end it in favor of a review checklist",
@@ -63809,6 +64036,11 @@
     {
      "date": "2026-12-08",
      "note": "The TexAmericas Center board documents still refused this reader, so whether the land sale to Potentia closed remains unconfirmed.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "TexAmericas Center's board documents refused this reader again, so whether the land sale to Potentia was approved is unconfirmed. A trade magazine's account still reads as quoted.",
      "checked": true
     }
    ]
@@ -72038,7 +72270,7 @@
      "fetched": "2026-12-03"
     }
    ],
-   "last_verified": "2026-12-06",
+   "last_verified": "2026-12-09",
    "history": [
     {
      "date": "2026-12-03",
@@ -72047,6 +72279,11 @@
     {
      "date": "2026-12-06",
      "note": "The Commerce rule is still in force as published, and its comment window still closes January 19th.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "The Commerce rule on overseas data centers renting American AI chips is still in force as published. Comments still close January 19th.",
      "checked": true
     }
    ]
@@ -72115,7 +72352,7 @@
      "fetched": "2026-12-03"
     }
    ],
-   "last_verified": "2026-12-06",
+   "last_verified": "2026-12-09",
    "history": [
     {
      "date": "2026-12-03",
@@ -72124,6 +72361,11 @@
     {
      "date": "2026-12-06",
      "note": "The survey's new AI questions are still under budget office review, with comments taken until December 18th.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "The time use survey's new AI questions are still under budget office review. Comments are still taken until December 18th.",
      "checked": true
     }
    ]
@@ -72353,7 +72595,7 @@
      "fetched": "2026-12-05"
     }
    ],
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-09",
    "history": [
     {
      "date": "2026-12-02",
@@ -72371,6 +72613,11 @@
     {
      "date": "2026-12-08",
      "note": "The staff proposal for one standard large load contract is still open in Project No. 59999, and comments and hearing requests are still due December 14th, 2026.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-09",
+     "note": "The staff proposal for one standard large load interconnection contract still reads as filed in Project No. 59999.",
      "checked": true
     }
    ]
@@ -72655,11 +72902,16 @@
      "fetched": "2026-12-06"
     }
    ],
-   "last_verified": "2026-12-06",
+   "last_verified": "2026-12-09",
    "history": [
     {
      "date": "2026-12-06",
      "note": "Admitted with the agency's comment window open until January 26th, 2027."
+    },
+    {
+     "date": "2026-12-09",
+     "note": "The proposed federal survey of data centers still reads as published. Comments still close January 26th.",
+     "checked": true
     }
    ]
   },
@@ -73174,6 +73426,181 @@
     {
      "date": "2026-12-08",
      "note": "Admitted on the paper's own abstract and UT Computer Science's account of the conference. The results are the authors' lab benchmarks."
+    }
+   ]
+  },
+  {
+   "id": "tx-2026-0419",
+   "title": "The Supreme Court of Texas makes every filer certify that the citations in a court filing are not fabricated, a rule it adopted because of AI",
+   "summary": "On December 4th, 2026 the Supreme Court of Texas gave final approval to a rewritten Rule 13 of the Texas Rules of Civil Procedure and to amended Rules 9 and 52 of the appellate rules. The Court of Criminal Appeals adopted the appellate changes the same day in its own order. From January 1st, 2027, a lawyer or a self-represented party who signs a court filing represents that the signer verified its accuracy. That includes that its legal citations, quotations and holdings are not fabricated. The signer may instead represent that another attorney checked it. The court's own comment says that duty was adopted principally because of the improper use of artificial intelligence in filings. It adds that verifying a filing is important whether or not artificial intelligence was used. A court may sanction a filing that breaks the rule after notice and a chance to respond. The sanctions run from a reprimand up to dismissal, costs or attorney's fees. A court must try lesser sanctions first or explain why they are not enough, and it must presume a filing is made in good faith.",
+   "topic": "state-policy",
+   "decider": {
+    "name": "Supreme Court of Texas",
+    "type": "court"
+   },
+   "geography": {
+    "statewide": true,
+    "counties": [],
+    "on_ercot": null
+   },
+   "status": "decided",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-06-26",
+     "kind": "filed",
+     "note": "The court preliminarily approves the amendments and invites public comment"
+    },
+    {
+     "date": "2026-12-04",
+     "kind": "decided",
+     "note": "Final approval by the Supreme Court of Texas, and a matching order from the Court of Criminal Appeals"
+    },
+    {
+     "date": "2027-01-01",
+     "kind": "effective",
+     "note": "The amended rules take effect"
+    }
+   ],
+   "public_access": {
+    "room": "closed",
+    "how": "The court has given final approval and no comment window is open. The order and the final rule text are public on the court's rules advisories page.",
+    "url": "https://www.txcourts.gov/supreme/administrative-orders/rules-advisories/",
+    "closes": null
+   },
+   "claims": [
+    {
+     "id": "tx-2026-0419-c1",
+     "text": "The Supreme Court of Texas gave final approval to the rewritten Rule 13 and the amended appellate Rules 9 and 52, and the final rule takes effect on January 1st, 2027.",
+     "verbatim_quote": "This order incorporates the revisions and contains the final version of the amended rule, effective January 1, 2027.",
+     "source_url": "https://www.txcourts.gov/media/1463808/269092.pdf",
+     "source_title": "Supreme Court of Texas, Misc. Docket No. 26-9092, Final Approval of Amendments to Texas Rule of Civil Procedure 13 and Texas Rules of Appellate Procedure 9 and 52",
+     "source_type": "primary_official",
+     "fetched": "2026-12-09"
+    },
+    {
+     "id": "tx-2026-0419-c2",
+     "text": "The order is dated December 4th, 2026.",
+     "verbatim_quote": "Date: December 4, 2026.",
+     "source_url": "https://www.txcourts.gov/media/1463808/269092.pdf",
+     "source_title": "Supreme Court of Texas, Misc. Docket No. 26-9092, Final Approval of Amendments to Texas Rule of Civil Procedure 13 and Texas Rules of Appellate Procedure 9 and 52",
+     "source_type": "primary_official",
+     "fetched": "2026-12-09"
+    },
+    {
+     "id": "tx-2026-0419-c3",
+     "text": "By signing a trial court filing, the signer represents that the signer verified its accuracy, including that its legal citations, quotations and holdings are not fabricated.",
+     "verbatim_quote": "verified its accuracy, including that the legal citations, quotations, and holdings are not fabricated;",
+     "source_url": "https://www.txcourts.gov/media/1463808/269092.pdf",
+     "source_title": "Supreme Court of Texas, Misc. Docket No. 26-9092, Final Approval of Amendments to Texas Rule of Civil Procedure 13 and Texas Rules of Appellate Procedure 9 and 52",
+     "source_type": "primary_official",
+     "fetched": "2026-12-09"
+    },
+    {
+     "id": "tx-2026-0419-c4",
+     "text": "A signer may instead represent that another attorney verified the filing's accuracy.",
+     "verbatim_quote": "ensured another attorney verified its accuracy;",
+     "source_url": "https://www.txcourts.gov/media/1463808/269092.pdf",
+     "source_title": "Supreme Court of Texas, Misc. Docket No. 26-9092, Final Approval of Amendments to Texas Rule of Civil Procedure 13 and Texas Rules of Appellate Procedure 9 and 52",
+     "source_type": "primary_official",
+     "fetched": "2026-12-09"
+    },
+    {
+     "id": "tx-2026-0419-c5",
+     "text": "The court's own comment says the verification duty was adopted mainly because of the improper use of artificial intelligence in filings.",
+     "verbatim_quote": "adopted principally to address concerns about the improper use of artificial intelligence in filings",
+     "source_url": "https://www.txcourts.gov/media/1463808/269092.pdf",
+     "source_title": "Supreme Court of Texas, Misc. Docket No. 26-9092, Final Approval of Amendments to Texas Rule of Civil Procedure 13 and Texas Rules of Appellate Procedure 9 and 52",
+     "source_type": "primary_official",
+     "fetched": "2026-12-09"
+    },
+    {
+     "id": "tx-2026-0419-c6",
+     "text": "The comment says a filing should be verified for accuracy whether or not artificial intelligence was used.",
+     "verbatim_quote": "Verifying a filing for accuracy is important, regardless of whether artificial intelligence was used.",
+     "source_url": "https://www.txcourts.gov/media/1463808/269092.pdf",
+     "source_title": "Supreme Court of Texas, Misc. Docket No. 26-9092, Final Approval of Amendments to Texas Rule of Civil Procedure 13 and Texas Rules of Appellate Procedure 9 and 52",
+     "source_type": "primary_official",
+     "fetched": "2026-12-09"
+    },
+    {
+     "id": "tx-2026-0419-c7",
+     "text": "The rule lists the sanctions a court may impose, from a reprimand up to dismissal, costs or attorney's fees.",
+     "verbatim_quote": "Available sanctions may include reprimand, contempt, striking of the filing in whole or in part, dismissal of proceedings, costs, or attorney’s fees.",
+     "source_url": "https://www.txcourts.gov/media/1463808/269092.pdf",
+     "source_title": "Supreme Court of Texas, Misc. Docket No. 26-9092, Final Approval of Amendments to Texas Rule of Civil Procedure 13 and Texas Rules of Appellate Procedure 9 and 52",
+     "source_type": "primary_official",
+     "fetched": "2026-12-09"
+    },
+    {
+     "id": "tx-2026-0419-c8",
+     "text": "A court has to try lesser sanctions before contempt, striking a filing without leave to refile, or dismissal, or explain why they are not enough.",
+     "verbatim_quote": "A court must impose lesser sanctions before holding the signer in contempt",
+     "source_url": "https://www.txcourts.gov/media/1463808/269092.pdf",
+     "source_title": "Supreme Court of Texas, Misc. Docket No. 26-9092, Final Approval of Amendments to Texas Rule of Civil Procedure 13 and Texas Rules of Appellate Procedure 9 and 52",
+     "source_type": "primary_official",
+     "fetched": "2026-12-09"
+    },
+    {
+     "id": "tx-2026-0419-c9",
+     "text": "A court has to give the signer notice and a reasonable chance to respond before any sanction.",
+     "verbatim_quote": "after providing the signer with notice and a reasonable opportunity to respond.",
+     "source_url": "https://www.txcourts.gov/media/1463808/269092.pdf",
+     "source_title": "Supreme Court of Texas, Misc. Docket No. 26-9092, Final Approval of Amendments to Texas Rule of Civil Procedure 13 and Texas Rules of Appellate Procedure 9 and 52",
+     "source_type": "primary_official",
+     "fetched": "2026-12-09"
+    },
+    {
+     "id": "tx-2026-0419-c10",
+     "text": "Courts must presume a filing is made in good faith.",
+     "verbatim_quote": "A court must presume that pleadings, motions, and other papers are filed in good faith.",
+     "source_url": "https://www.txcourts.gov/media/1463808/269092.pdf",
+     "source_title": "Supreme Court of Texas, Misc. Docket No. 26-9092, Final Approval of Amendments to Texas Rule of Civil Procedure 13 and Texas Rules of Appellate Procedure 9 and 52",
+     "source_type": "primary_official",
+     "fetched": "2026-12-09"
+    },
+    {
+     "id": "tx-2026-0419-c11",
+     "text": "The appellate version also covers record citations.",
+     "verbatim_quote": "verified its accuracy, including that the legal citations, quotations, holdings, and record citations are not fabricated;",
+     "source_url": "https://www.txcourts.gov/media/1463808/269092.pdf",
+     "source_title": "Supreme Court of Texas, Misc. Docket No. 26-9092, Final Approval of Amendments to Texas Rule of Civil Procedure 13 and Texas Rules of Appellate Procedure 9 and 52",
+     "source_type": "primary_official",
+     "fetched": "2026-12-09"
+    },
+    {
+     "id": "tx-2026-0419-c12",
+     "text": "The court first approved the changes in preliminary form on June 26th, 2026 and invited public comment.",
+     "verbatim_quote": "On June 26, 2026, in Misc. Dkt. No. 26-9054, the Court preliminarily approved amendments to Texas Rule of Civil Procedure 13",
+     "source_url": "https://www.txcourts.gov/media/1463808/269092.pdf",
+     "source_title": "Supreme Court of Texas, Misc. Docket No. 26-9092, Final Approval of Amendments to Texas Rule of Civil Procedure 13 and Texas Rules of Appellate Procedure 9 and 52",
+     "source_type": "primary_official",
+     "fetched": "2026-12-09"
+    },
+    {
+     "id": "tx-2026-0419-c13",
+     "text": "The Court of Criminal Appeals adopted the same appellate rule changes in its own order, Misc. Docket No. 26-005.",
+     "verbatim_quote": "Following the comment period, the Supreme Court revised the amendments.",
+     "source_url": "https://www.txcourts.gov/media/1463808/269092.pdf",
+     "source_title": "Supreme Court of Texas, Misc. Docket No. 26-9092, Final Approval of Amendments to Texas Rule of Civil Procedure 13 and Texas Rules of Appellate Procedure 9 and 52",
+     "source_type": "primary_official",
+     "fetched": "2026-12-09"
+    },
+    {
+     "id": "tx-2026-0419-c14",
+     "text": "The State Bar of Texas is directed to email the order to every registered member.",
+     "verbatim_quote": "cause a copy of this order to be sent to each registered member of the State Bar of Texas by email",
+     "source_url": "https://www.txcourts.gov/media/1463808/269092.pdf",
+     "source_title": "Supreme Court of Texas, Misc. Docket No. 26-9092, Final Approval of Amendments to Texas Rule of Civil Procedure 13 and Texas Rules of Appellate Procedure 9 and 52",
+     "source_type": "primary_official",
+     "fetched": "2026-12-09"
+    }
+   ],
+   "last_verified": "2026-12-09",
+   "history": [
+    {
+     "date": "2026-12-09",
+     "note": "The court's final order is dated December 4th, 2026, and the amended rules take effect January 1st, 2027."
     }
    ]
   }
