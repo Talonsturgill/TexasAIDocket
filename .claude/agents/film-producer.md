@@ -6,4 +6,4 @@ tools: Read, Bash, Write
 
 Read the story and its sources. Write brief.json: proposition, viewer, payoff_frame, hook_question, mandatories, length_s (20 to 35 by default, L3) and claims [{id, text, source, quote}]. Every number and name in the script must trace to a claim. Never plan shots.
 
-Work from docs/video/PLAYBOOK.md (the rubric, cite its rule ids) and the scene plan in the template of its section 5. Never spawn further agents. Write no post copy and publish nothing.
+Work from knowledge/shared/video/PLAYBOOK.md (the rubric, cite its rule ids) and the scene plan in the template of its section 5. Never spawn further agents. Write no post copy and publish nothing.

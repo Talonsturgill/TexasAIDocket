@@ -213,7 +213,7 @@ before upload: every headline whole and inside the frame, no slide's words doubl
 **Every Reel clears the room and the gate (owner, December 8th to 9th, 2026: "refuse any video that is
 essentially a still", a director's room "before any render", and the playbook as the rubric).** This holds
 for the deck Reel, every velocity Reel and the roundup Reel. Before the render, write a scene plan for the
-Reel against its voice lines and run it through the room in `docs/video/ROOM.md` with the agents in
+Reel against its voice lines and run it through the room in `knowledge/shared/video/ROOM.md` with the agents in
 `.claude/agents/film-*.md` (producer, director, two critics, fact checker, timing editor, naive viewer,
 moderator), then seal it with `python3 scripts/director_room.py approve <plan.json>`. Render with
 `--plan <plan.json>` (`deck_reel.py`, `velocity.py reel` and `roundup.py render --reel` all take it).
@@ -221,7 +221,7 @@ moderator), then seal it with `python3 scripts/director_room.py approve <plan.js
 music at frame 0, starts the first line by 0.15 s, sets captions at 60 to 72 px inside x 120 to 900 and
 y 240 to 1248, and writes `<file>.render.json` beside the main, Facebook and Pinterest files with the
 script, voice spans, stems, caption boxes and plan. Then the `film-judge` agent watches the exact file
-against `docs/video/PLAYBOOK.md` and writes `<file>.review.json` (verdict, score, hard fails, evidence per
+against `knowledge/shared/video/PLAYBOOK.md` and writes `<file>.review.json` (verdict, score, hard fails, evidence per
 rule, frames seen, the file's SHA-256 and the plan's). The publish helper runs `scripts/video_gate.py` on
 every video and refuses one without an approved plan, a ship verdict at 85 or more, or that fails any
 measured rule. Fix and re-render a refused Reel once. If it is still refused, the same day the slides go

@@ -57,7 +57,7 @@ import numpy as np
 
 W, H = 1080, 1920
 SR = 16000
-# Numbers are the video playbook's (docs/video/PLAYBOOK.md), rule ids in brackets.
+# Numbers are the video playbook's (knowledge/shared/video/PLAYBOOK.md), rule ids in brackets.
 LUFS_TARGET: dict[str, float] = {}   # [A1] every lane -14 LUFS integrated
 LUFS_DEFAULT = -14.0
 LUFS_TOL = 1.0

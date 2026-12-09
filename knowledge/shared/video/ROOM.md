@@ -1,7 +1,7 @@
 # The room, step by step
 
 Every Texas video runs these steps. No step is skipped for a batch: every film in a batch gets its
-own full room. The agents are in `.claude/agents/film-*.md`, the rubric is `docs/video/PLAYBOOK.md`.
+own full room. The agents are in `.claude/agents/film-*.md`, the rubric is `knowledge/shared/video/PLAYBOOK.md`.
 
 1. **Brief.** `film-producer` writes `brief.json` and the source sheet. `film-fact-checker` signs every claim.
 2. **Beats.** `film-director` breaks the story into five to eight beats, worked back from the payoff

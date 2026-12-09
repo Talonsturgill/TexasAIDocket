@@ -7,7 +7,7 @@ you're trying to smash assets into the story instead of integrating them... make
 our output goes through, like, an actual, like, producers and directors room where it actually
 gets planned out. Step by step, scene by scene, and actually critiqued. Like a debate room, like a
 moderator's room, like a director's cut room, like where adversarial argument can happen." The
-same evening: "I need you to study what makes good video." The study is docs/video/PLAYBOOK.md,
+same evening: "I need you to study what makes good video." The study is knowledge/shared/video/PLAYBOOK.md,
 and this file holds every plan to it.
 
 The plan is the playbook's scene plan (section 5): a proposition, a payoff frame, a hook question,
@@ -19,7 +19,7 @@ Round by round: the independent notes of the naive viewer, critic A (the swipe-a
 critic B (craft) and the fact checker, each citing a time or plan field and a rubric item; the
 director's answer to every note (accept, reject or counter, with a reason when not accepted); the
 judge's yes/no scoring against section 8; and the moderator's end. The agents are in
-.claude/agents/ and the steps in docs/video/ROOM.md.
+.claude/agents/ and the steps in knowledge/shared/video/ROOM.md.
 
 The code cannot argue. It refuses every plan in which a playbook hard fail can be read off the
 plan, every room that did not run the way section 4 says, and every plan edited after the
@@ -37,7 +37,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve()
-PLAYBOOK_PATHS = [HERE.parents[1] / "docs" / "video" / "PLAYBOOK.md"]
+PLAYBOOK_PATHS = [HERE.parents[1] / "knowledge" / "shared" / "video" / "PLAYBOOK.md"]
 # Playbook section 5: verbs that describe a picture instead of an action.
 BANNED_VERB_STARTS = ("appear", "is shown", "shown", "stand", "slide in", "slides in", "slid in", "is present",
                       "present", "idle", "sit there", "sits there", "float", "drift", "hover", "is visible",
