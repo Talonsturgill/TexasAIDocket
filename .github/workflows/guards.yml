@@ -1997,6 +1997,66 @@ jobs:
           path: reel-sample
           if-no-files-found: ignore
 
+  sound-motion:
+    runs-on: ubuntu-24.04  # Playwright 1.56 cannot install Chromium on ubuntu-latest (26.04)
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      # The Reel renders its plates in Chromium, so this job installs the same cached,
+      # pinned browser as the other browser jobs (see the note in browser-render).
+      - name: Cache the browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Browser for the read-time checks
+        timeout-minutes: 8
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx --no-install playwright install chromium
+          node -e "require('playwright').chromium.launch().then(b=>b.close()).then(
+            ()=>console.log('chromium launches'), e=>{console.error(e); process.exit(1)})"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install ffmpeg for the deck Reel
+        timeout-minutes: 8
+        run: |
+          if command -v ffmpeg >/dev/null; then exit 0; fi
+          APT="-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30"
+          for attempt in 1 2 3; do
+            if timeout 120 sudo apt-get $APT update -qq && timeout 180 sudo apt-get $APT install -y -qq ffmpeg; then
+              break
+            fi
+            echo "ffmpeg install attempt $attempt did not finish, trying again"
+            sleep 5
+          done
+          command -v ffmpeg >/dev/null || { echo "ffmpeg could not be installed after three attempts"; exit 1; }
+
+      - name: Every Texas video passes the sound and motion check, and a refusal is fixed
+        timeout-minutes: 22
+        run: |
+          # Owner, December 9th, 2026: "the Texas one needs that also" and "If something fails, it
+          # just needs to get improved until it passes." The upload helper refuses a video under the
+          # bar; this proves the check is the Dispatch repo's file as pinned, that rigged scenes
+          # render moving, and that a refused Reel is remade from video_fix.py's orders and passes.
+          command -v ffmpeg >/dev/null || { echo "ffmpeg is missing, the install step above did not run"; exit 1; }
+          python -m pip install --quiet --no-deps --requirement requirements-ci.txt --requirement requirements-carousel.txt
+          python scripts/video_fix.py port
+          python scripts/sound_motion_check.py --selftest
+          python scripts/carousel/motion_plates.py --self-test
+          python scripts/video_fix.py --self-test
+
   # THE NAME THE BRANCH PROTECTION KNOWS, kept alive on purpose.
   #
   # This workflow was one job called `guards` and is six now. A required status check is
@@ -2008,7 +2068,7 @@ jobs:
   # arrangement fails. So that is checked rather than remembered, by `guards_shape.py` in the
   # gates job above, which reads this file and refuses a job that nothing waits on.
   guards:
-    needs: [gates, build, freshness, clone-build, decks, ask-worker, browser-read, browser-glyphs, browser-render, browser-world, reel, browser-layout, browser-legibility]
+    needs: [gates, build, freshness, clone-build, decks, ask-worker, browser-read, browser-glyphs, browser-render, browser-world, reel, sound-motion, browser-layout, browser-legibility]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

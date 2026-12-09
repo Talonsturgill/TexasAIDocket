@@ -487,7 +487,8 @@ def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def render(spec: dict, led: dict, week: dict, out_dir: Path, reel: bool = False) -> dict:
+def render(spec: dict, led: dict, week: dict, out_dir: Path, reel: bool = False, plates_dir: Path | None = None,
+           mix: dict | None = None) -> dict:
     from PIL import Image
     out_dir.mkdir(parents=True, exist_ok=True)
     moves = resolved(spec, led, week)
@@ -521,8 +522,14 @@ def render(spec: dict, led: dict, week: dict, out_dir: Path, reel: bool = False)
     if reel:
         import deck_reel
         day = dt.date.fromisoformat(week["week_end"])
-        facts = deck_reel.build(cards, out_dir / "roundup_reel.mp4", out_dir / "copy.json", None, day,
-                                lane="roundup")
+        # The sound and motion check (owner, December 9th, 2026) refuses a Reel of still cards. Its fix
+        # path: each card's art drawn as a rigged scene (`card-NN.html` with window.txMotion), rendered
+        # moving by scripts/carousel/motion_plates.py into `--plates-dir`, the words set over it from
+        # copy.json; `--fix fix.json` carries scripts/video_fix.py's mix. The facts go to
+        # roundup_reel.json for `video_fix.py check --facts`.
+        facts = deck_reel.build(cards, out_dir / "roundup_reel.mp4", out_dir / "copy.json", plates_dir, day,
+                                lane="roundup", mix=mix)
+        (out_dir / "roundup_reel.json").write_text(json.dumps(facts) + "\n", encoding="utf-8")
         result["reel"] = {"path": facts["path"], "sha256": sha(Path(facts["path"])), "seconds": facts["seconds"],
                           "mode": facts["mode"], "audio": facts["audio"], "music": facts["music"],
                           "voice": {k: v for k, v in facts.get("voice", {}).items() if k != "lines"},
@@ -649,6 +656,8 @@ def main() -> int:
     ap.add_argument("--out", type=Path)
     ap.add_argument("--out-dir", type=Path)
     ap.add_argument("--reel", action="store_true", help="also render the roundup Reel with deck_reel.py")
+    ap.add_argument("--plates-dir", type=Path, help="the cards' moving plates from motion_plates.py (card-NN-plate.mp4)")
+    ap.add_argument("--fix", type=Path, help="video_fix.py's fix.json: the mix the remake uses")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
     if a.self_test:
@@ -682,7 +691,8 @@ def main() -> int:
     if a.command == "check" or problems:
         print(json.dumps({"ok": not problems, "problems": problems}, indent=1))
         return 1 if problems else 0
-    out = render(spec, led, week, a.out_dir, a.reel)
+    out = render(spec, led, week, a.out_dir, a.reel, a.plates_dir,
+                 json.loads(a.fix.read_text()).get("mix") if a.fix else None)
     print(json.dumps(out, indent=1, ensure_ascii=False))
     return 0
 

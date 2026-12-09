@@ -251,6 +251,25 @@ def keep_take(line: str, raw: bytes, mime: str, model: str) -> tuple[np.ndarray,
     return x, rate
 
 
+def kept_take(line: str) -> tuple[np.ndarray, int] | None:
+    """The take already paid for and kept for this exact line, if this machine has it (December 9th,
+    2026: a Reel remade after the sound and motion check refused it reads the same words, and paying
+    again for words already in hand is money burned)."""
+    name = hashlib.sha256((VOICE + "\n" + prompt_for(line)).encode()).hexdigest()[:16]
+    path = TAKES / f"{name}.wav"
+    if not path.is_file():
+        return None
+    import wave
+    try:
+        with wave.open(str(path), "rb") as w:
+            rate, ch = w.getframerate(), w.getnchannels()
+            x = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype(np.float64) / 32768.0
+    except (OSError, EOFError, wave.Error):
+        return None
+    x = x.reshape(-1, ch).mean(axis=1) if ch > 1 else x
+    return (x, rate) if len(x) > rate * 0.3 else None
+
+
 def _keep(path: Path, model: str) -> None:
     try:
         paid_outputs.keep(path, "voice", model)
@@ -330,10 +349,15 @@ def voice_lines(lines: list[str], synth=None, transcribe=None) -> dict:
     `synth` and `transcribe` default to Gemini and need GEMINI_API_KEY; the self-test passes stubs."""
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if synth is None:
-        if not key:
-            raise VoiceUnavailable("GEMINI_API_KEY is not set in this environment")
-        synth = lambda line: gemini_synth(line, key)            # noqa: E731
-        transcribe = transcribe or (lambda x, r: gemini_transcribe(x, r, key))
+        def synth(line):
+            got = kept_take(line)       # a line already paid for is read from its kept take
+            if got is not None:
+                return got
+            if not key:
+                raise VoiceUnavailable("GEMINI_API_KEY is not set in this environment")
+            return gemini_synth(line, key)
+        if key:
+            transcribe = transcribe or (lambda x, r: gemini_transcribe(x, r, key))
     takes = []
     for line in lines:
         if not line:

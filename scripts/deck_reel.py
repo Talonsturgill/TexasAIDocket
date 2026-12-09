@@ -269,11 +269,13 @@ def credit_lines(track: dict | None) -> list[str]:
             "Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0"]
 
 
-def render_audio(src: Path, seconds: float, out: Path, tmp: Path) -> None:
+def render_audio(src: Path, seconds: float, out: Path, tmp: Path, fade_in: float = 0.25) -> None:
     raw = tmp / "music_raw.wav"
     # -stream_loop: a track shorter than the Reel repeats under the fade instead of being skipped.
+    # A fade in of 0 starts the bed at full level on frame 0 (a sound work order asks for it).
+    fade = f"afade=t=in:d={fade_in:.3f}," if fade_in > 0 else ""
     run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(src), "-t", f"{seconds:.3f}",
-         "-af", f"afade=t=in:d=0.25,afade=t=out:st={max(0.0, seconds - 2.4):.3f}:d=2.4",
+         "-af", f"{fade}afade=t=out:st={max(0.0, seconds - 2.4):.3f}:d=2.4",
          "-ar", "48000", "-ac", "2", str(raw)])
     gain = LUFS - integrated_lufs(raw)
     run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af",
@@ -325,8 +327,10 @@ def voice_activity(v: np.ndarray, rate: int) -> np.ndarray:
 
 
 def mix_voice(music_raw: Path, voice: np.ndarray, out: Path, tmp: Path,
-              pinterest_out: Path | None = None) -> dict:
-    """Voice on top, music ducked under it, mastered to LUFS behind a limiter."""
+              pinterest_out: Path | None = None, duck_db: float = DUCK_UNDER_VOICE_DB,
+              between_db: float = MUSIC_BETWEEN_DB) -> dict:
+    """Voice on top, music ducked under it, mastered to LUFS behind a limiter. `duck_db` and
+    `between_db` default to the house mix; a sound work order (scripts/video_fix.py) lowers them."""
     music, rate = read_wav(music_raw)
     if rate != reel_voice.RATE:
         raise SystemExit("deck_reel: the music bed was not rendered at 48 kHz")
@@ -335,7 +339,7 @@ def mix_voice(music_raw: Path, voice: np.ndarray, out: Path, tmp: Path,
     v_lufs = lufs_of(voice, rate, tmp)
     m_lufs = lufs_of(music, rate, tmp)
     duck = voice_activity(voice, rate)
-    rel_db = MUSIC_BETWEEN_DB + (DUCK_UNDER_VOICE_DB - MUSIC_BETWEEN_DB) * duck
+    rel_db = between_db + (duck_db - between_db) * duck
     gain = 10 ** ((v_lufs - m_lufs + rel_db) / 20)
     mixed = music * gain[:, None] + voice[:, None]
     master = LUFS - lufs_of(mixed, rate, tmp)
@@ -350,7 +354,7 @@ def mix_voice(music_raw: Path, voice: np.ndarray, out: Path, tmp: Path,
         write_wav(wav_p, vo * 10 ** (g / 20) * 0.9, rate)
         run(["ffmpeg", "-y", "-v", "error", "-i", str(wav_p), "-af", "alimiter=limit=0.84:level=false",
              "-c:a", "aac", "-b:a", "192k", str(pinterest_out)])
-    return {"music_under_voice_db": DUCK_UNDER_VOICE_DB, "music_between_lines_db": MUSIC_BETWEEN_DB}
+    return {"music_under_voice_db": duck_db, "music_between_lines_db": between_db}
 
 
 def narrate(rows: list[dict], read_holds: list[float], synth=None, transcribe=None) -> tuple[dict | None, list[float], str]:
@@ -704,15 +708,55 @@ def caption_problems(pages: list) -> list:
     return probs
 
 
+class ClipReader:
+    """A scene's moving plate (scripts/carousel/motion_plates.py), decoded once, in order, at the size
+    the Reel sets it. Frames are asked for in time order, so this streams; past its end it holds the
+    last frame (a scene shorter than its hold is a work order the sound and motion check will name)."""
+
+    def __init__(self, clip: Path, w: int, h: int):
+        self.w, self.h = w, h
+        self.proc = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(clip), "-an", "-vf",
+                                      f"fps={FPS},scale={w}:{h},format=rgb24", "-f", "rawvideo", "-"],
+                                     stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        self.index, self.last = -1, None
+
+    def at(self, t: float) -> Image.Image | None:
+        want = int(round(t * FPS))
+        while self.index < want and self.proc is not None:
+            raw = self.proc.stdout.read(self.w * self.h * 3)
+            if len(raw) < self.w * self.h * 3:
+                self.close()
+                break
+            self.index += 1
+            self.last = raw
+        return None if self.last is None else Image.frombytes("RGB", (self.w, self.h), self.last)
+
+    def close(self) -> None:
+        if self.proc is not None:
+            self.proc.stdout.close()
+            self.proc.wait()
+            self.proc = None
+
+
+def scene_clip(slide: Path, plates_dir: Path | None, typeset: bool) -> Path | None:
+    """The moving plate for a slide, when its scene was rendered moving: `<stem>-plate.mp4` beside the
+    plates for a typeset Reel, `<stem>.mp4` beside the slide for a whole-slide one (the roundup)."""
+    clip = (plates_dir / f"{slide.stem}-plate.mp4") if (typeset and plates_dir) else slide.with_suffix(".mp4")
+    return clip if clip.is_file() else None
+
+
 class Scene:
     """One slide: its backdrop, its art, its words, and how they move."""
 
-    def __init__(self, art: Image.Image, plate: bool, words, hold: float):
+    def __init__(self, art: Image.Image, plate: bool, words, hold: float, clip: Path | None = None):
         self.plate, self.hold, self.words = plate, hold, words
         self.bg = Image.fromarray(np.clip(backdrop(art), 0, 255).astype(np.uint8))
         art = art.convert("RGB")
         k = 1.08 if plate else 1.0
         self.base = art.resize((int(W * k), int(W * k * art.height / art.width)), Image.LANCZOS)
+        # The scene acting inside its own picture (December 9th, 2026): frames of the scene's motion
+        # replace the still plate, under the same camera move and the same words.
+        self.clip = ClipReader(clip, self.base.width, self.base.height) if clip else None
         if plate:   # the top of the art melts into the dark band the words sit on
             ramp = np.clip(np.arange(self.base.height) / ART_FADE, 0, 1) ** 1.4
             self.ramp = Image.fromarray((ramp[:, None] * 255 * np.ones((1, self.base.width))).astype(np.uint8))
@@ -721,15 +765,16 @@ class Scene:
         img = self.bg.copy()
         p = ease(t / (self.hold + FADE))
         pull = (1.0 - ease(t / OPEN_SECONDS)) if first else 0.0
+        base = (self.clip.at(t) if self.clip else None) or self.base
         if self.plate:
             aw = int(W * (1.0 + 0.07 * p + OPEN_PULL * pull))
-            ah = int(aw * self.base.height / self.base.width)
-            img.paste(self.base.resize((aw, ah), Image.BILINEAR), ((W - aw) // 2, ART_TOP - int(26 * p)),
+            ah = int(aw * base.height / base.width)
+            img.paste(base.resize((aw, ah), Image.BILINEAR), ((W - aw) // 2, ART_TOP - int(26 * p)),
                       self.ramp.resize((aw, ah), Image.BILINEAR))
         else:
             aw = int(W * (0.96 + 0.04 * p + OPEN_PULL_WHOLE * pull))
-            ah = int(aw * self.base.height / self.base.width)
-            img.paste(self.base.resize((aw, ah), Image.BILINEAR), ((W - aw) // 2, (H - ah) // 2 - 40))
+            ah = int(aw * base.height / base.width)
+            img.paste(base.resize((aw, ah), Image.BILINEAR), ((W - aw) // 2, (H - ah) // 2 - 40))
         if self.words:
             leave = self.hold - FADE - 0.05
             out_a = 1.0 - ease((t - leave) / 0.3) if t > leave else 1.0
@@ -774,7 +819,14 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
           day: Date | None = None, music: Path | None = None,
           pinterest_out: Path | None = None, lane: str = "deck", facebook_out: Path | None = None,
           voice: bool = True, voice_synth=None, voice_transcribe=None,
-          lyria: bool | None = None, lyria_platform: str = "facebook", beat_generator=None) -> dict:
+          lyria: bool | None = None, lyria_platform: str = "facebook", beat_generator=None,
+          mix: dict | None = None) -> dict:
+    """`mix` carries a sound work order's settings from scripts/video_fix.py: `duck_db` (music under
+    the voice), `between_db` (music between lines) and `fade_in` (seconds; 0 starts the bed on frame 0)."""
+    mix = dict(mix or {})
+    duck_db = float(mix.get("duck_db", DUCK_UNDER_VOICE_DB))
+    between_db = float(mix.get("between_db", MUSIC_BETWEEN_DB))
+    fade_in = float(mix.get("fade_in", 0.25))
     if not slides:
         raise SystemExit("deck_reel: no slides given")
     for s in slides:
@@ -802,14 +854,21 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
     for i, (s, r) in enumerate(zip(slides, rows)):
         art = Image.open(plates[i] if typeset else s)
         words = text_layers(r.get("kicker", ""), r["headline"], accent) if typeset else None
-        scenes.append(Scene(art, typeset, words, holds[i]))
+        scenes.append(Scene(art, typeset, words, holds[i], scene_clip(s, plates_dir, typeset)))
     track = None if music else pick_track(day or Date.today(), lane)
     headlines = " ".join(r["headline"] for r in rows)
     if lyria is None:
         lyria = music is None and music_rotation.lyria_turn(lane, day or Date.today())
     beat_dir = tempfile.TemporaryDirectory(prefix="deck_reel_beat_")
     beat, lyria_reason = None, None
-    if lyria and music is None:
+    # A remake reads the beat this Reel already paid for (fix.json carries it), never a new one.
+    kept = Path(mix["beat_file"]) if mix.get("beat_file") else None
+    if kept and kept.is_file() and sha256_file(kept) == mix.get("beat_sha256") and music is None:
+        beat = dict(mix.get("beat") or {}, file=str(kept), beat_sha256=mix["beat_sha256"])
+        beat.setdefault("lane", "kept")
+        beat.setdefault("model", "kept")
+        beat.setdefault("prompt", "")
+    elif lyria and music is None:
         try:   # one fresh beat for this Reel alone, never played again
             beat = facebook_music.make_beat(headlines, f"{lane}:{day or Date.today()}:{out.name}", seconds,
                                             Path(beat_dir.name) / "beat.mp3", under_voice=bool(spoken),
@@ -818,6 +877,10 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
             lyria_reason = f"no beat could be made, so the rotation track plays ({str(exc)[:160]})"
     if beat:
         track = None   # a Lyria beat needs no credit
+        keep_beat = out.with_name(out.stem + ".beat" + Path(beat["file"]).suffix)
+        if Path(beat["file"]).resolve() != keep_beat.resolve():
+            shutil.copyfile(beat["file"], keep_beat)
+        beat["kept_file"] = str(keep_beat)
     card = end_card(Image.open(plates[-1] if typeset else slides[-1]), track)
     # The Pinterest copy carries no music, so its end card credits none.
     facebook_out = facebook_out or out.with_name(out.stem + "_facebook.mp4")
@@ -840,14 +903,15 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
     with tempfile.TemporaryDirectory(prefix="deck_reel_") as tmpd:
         tmp = Path(tmpd)
         audio = tmp / "music.m4a"
-        render_audio(Path(beat["file"]) if beat else REPO / track["file"] if track else music, seconds, audio, tmp)
+        render_audio(Path(beat["file"]) if beat else REPO / track["file"] if track else music, seconds, audio, tmp,
+                     fade_in)
         audio_p = None
         mix_facts = {}
         if spoken:
             audio = tmp / "mix.m4a"
             audio_p = tmp / "voice.m4a"   # Pinterest takes it alone, Facebook under its own bed
             mix_facts = mix_voice(tmp / "music_raw.wav", voice_track(spoken, starts, seconds), audio,
-                                  tmp, audio_p)
+                                  tmp, audio_p, duck_db, between_db)
 
         def encoder(dest: Path) -> subprocess.Popen:
             return subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
@@ -895,6 +959,9 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
             enc.stdin.write(np.clip(frame, 0, 255).astype(np.uint8).tobytes())
             if enc_p:
                 enc_p.stdin.write(np.clip(frame_p, 0, 255).astype(np.uint8).tobytes())
+        for sc in scenes:
+            if sc.clip:
+                sc.clip.close()
         for e in (enc, enc_p):
             if e:
                 e.stdin.close()
@@ -919,9 +986,16 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
     facts = {"path": str(out), "seconds": round(dur, 2), "width": v["width"], "height": v["height"],
              "slides": n, "mode": "typeset" if typeset else "whole-slides",
              "holds": [round(h, 2) for h in holds],
+             # Where each scene sits in the Reel, so scripts/video_fix.py can turn the sound and
+             # motion check's dead shots into work orders for the scenes that hold them.
+             "timeline": {"starts": [round(x, 3) for x in starts], "end_start": round(end_start, 3),
+                          "fade": FADE, "scenes": [s.stem for s in slides],
+                          "moving": [bool(sc.clip) for sc in scenes]},
+             "mix": {"duck_db": duck_db, "between_db": between_db, "fade_in": fade_in},
              "audio": any(s["codec_type"] == "audio" for s in meta["streams"]),
              "music": ({"source": "lyria", "id": "lyria", "lane": lane, "style": beat["lane"],
                         "model": beat["model"], "prompt": beat["prompt"], "beat_sha256": beat["beat_sha256"],
+                        "beat_file": beat["kept_file"],
                         "fallback_track": pick_track(day or Date.today(), lane)["id"], "credit": []}
                        if beat else
                        {"source": "library", "id": track["id"], "lane": lane, "credit": credit_lines(track),
@@ -1184,7 +1258,9 @@ def main() -> int:
     ap.add_argument("slides", nargs="*", type=Path)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--copy", type=Path, help="the edition's copy.json (kicker and headline per slide)")
-    ap.add_argument("--plates-dir", type=Path, help="clean art from scripts/carousel/reel_plates.py")
+    ap.add_argument("--plates-dir", type=Path, help="clean art from scripts/carousel/reel_plates.py, and the "
+                    "moving plates from scripts/carousel/motion_plates.py")
+    ap.add_argument("--fix", type=Path, help="fix.json from scripts/video_fix.py: its sound work orders' mix")
     ap.add_argument("--date", help="edition date, which picks the music track (YYYY-MM-DD)")
     ap.add_argument("--lane", choices=["deck", "roundup"], default="deck",
                     help="which rotation lane picks the track (scripts/music_rotation.py)")
@@ -1210,7 +1286,8 @@ def main() -> int:
     print(json.dumps(build(a.slides, a.out, a.copy, a.plates_dir, day, a.music, a.pinterest_out, a.lane,
                            a.facebook_out, voice=not a.no_voice,
                            lyria={"auto": None, "yes": True, "no": False}[a.lyria],
-                           lyria_platform=a.lyria_platform)))
+                           lyria_platform=a.lyria_platform,
+                           mix=json.loads(a.fix.read_text()).get("mix") if a.fix else None)))
     return 0
 
 

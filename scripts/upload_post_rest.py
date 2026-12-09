@@ -23,6 +23,7 @@ import post_windows
 import caption_gate
 import story_guard
 import pacing
+import sound_motion_check
 from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
 
 BASE = 'https://api.upload-post.com/api'
@@ -740,6 +741,30 @@ def video_seconds(path):
     return seconds
 
 
+def sound_motion_verdict(path):
+    """The sound and motion check's verdict on these exact bytes (cached beside the file by SHA256)."""
+    try:
+        return sound_motion_check.cached(Path(path))
+    except (RuntimeError, OSError, ValueError) as error:
+        raise ValueError('sound and motion check could not read the video, so it is not posted: ' + str(error)[:200]) from None
+
+
+def sound_and_motion(media):
+    """Owner, December 9th, 2026, voice: "the Texas one needs that also". Every Texas video, from every
+    lane of this repository (the deck Reel, the velocity posts, the weekly roundup, a one-off), is
+    watched and listened to by scripts/sound_motion_check.py before it posts: music in from the first
+    frame and under the voice with no clash, a clear voice, and real motion inside the picture, not
+    stills or pictures pushed and slid. A failing video goes back to its lane to be remade from the
+    work orders (scripts/video_fix.py), never posted. A file the check cannot read is refused outright.
+    On a post the owner asked for directly a failed verdict is noted instead."""
+    for item in media:
+        verdict = sound_motion_verdict(item['path'])
+        orders = verdict.get('work_orders') or []
+        rule(verdict.get('passed') is True,
+             'sound and motion check failed on ' + Path(item['path']).name + ': ' + '; '.join(verdict.get('problems') or ['no verdict'])
+             + ('. Remake it: ' + '; '.join(orders) if orders else ''))
+
+
 def public_copy_problems(label, text, limit):
     """The owner's copy rules, shared with X, at another platform's length limit."""
     if not isinstance(text, str) or not text.strip():
@@ -1163,6 +1188,26 @@ def velocity_media_approved(path, edition_id, digest):
             and isinstance(data.get('files'), dict) and data['files'].get(path.name) == digest)
 
 
+def velocity_fallback(edition_id, platform, media):
+    """True when every picture is listed, by its hash, in the fallback.json beside it that
+    `scripts/video_fix.py fallback` wrote for this edition: a video still under the sound and
+    motion bar after two failed builds, and either the lane's last slot come or the engine broken."""
+    if not media:
+        return False
+    for item in media:
+        path = Path(item['path'])
+        try:
+            data = json.loads((path.parent / 'fallback.json').read_text())
+        except (OSError, ValueError):
+            return False
+        if not (isinstance(data, dict) and data.get('edition_id') == edition_id and data.get('passed') is False
+                and isinstance(data.get('rounds'), int) and data['rounds'] >= 2 and data.get('reason')
+                and isinstance(data.get('platforms'), dict) and data['platforms'].get(platform) == 'photos'
+                and isinstance(data.get('photos'), dict) and data['photos'].get(path.name) == item['sha256']):
+            return False
+    return True
+
+
 def build(manifest, notes=None):
     """Validate a single bound destination and return path, fields, media, identity.
 
@@ -1216,7 +1261,14 @@ def _build(manifest):
         require(placement == 'feed' and manifest['segment_index'] == 0, 'a velocity post is one feed post, segment 0')
         require(platform in post_windows.VELOCITY_WINDOWS, 'no velocity window for ' + platform)
         if platform in {'linkedin', 'facebook', 'instagram', 'tiktok', 'youtube'}:
-            require(kind == 'video', 'a velocity post is the story video on ' + platform)
+            # The one way a velocity post here is not the video (owner, December 7th: "We don't skip
+            # days... ever."): its video was refused by the sound and motion check, fixed and refused
+            # again, and the day ran out (scripts/video_fix.py fallback). The same story then goes as
+            # its reviewed pictures. YouTube takes no photo post, so it waits for the remade video.
+            require(kind == 'video' or (kind == 'photos' and platform != 'youtube'
+                                        and velocity_fallback(manifest['edition_id'], platform, manifest['media'])),
+                    'a velocity post is the story video on ' + platform +
+                    ' (pictures only under a fallback.json from scripts/video_fix.py fallback)')
         elif platform in {'x', 'bluesky', 'telegram'}:
             require(kind == 'photos' and len(manifest['media']) == 1, 'a velocity post is one piece of art on ' + platform)
         elif platform == 'pinterest':
@@ -1260,6 +1312,8 @@ def _build(manifest):
         path = Path(item['path'])
         require(path.is_file(), 'media file missing')
         require(file_hash(path) == item['sha256'], 'local media hash mismatch')
+    if kind == 'video':
+        sound_and_motion(media)
     if velocity:
         # Hero-post depth on every velocity post (owner, December 7th, 2026: "it has to be just
         # brilliantly polished, it can't just be slop"). Its media goes out only when

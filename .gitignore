@@ -27,3 +27,6 @@ Thumbs.db
 .claude/settings.local.json
 /.wrangler/
 examples/bespoke-proof/*/work/
+
+# The sound and motion check's verdict cache, kept beside each video by its SHA-256.
+*.soundmotion.json
