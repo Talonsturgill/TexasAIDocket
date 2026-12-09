@@ -869,6 +869,19 @@ should ever skip platforms"), and `recent` shows which those are. The stories `c
 holds for one-off posts stay off limits until its `expires` date (`recent` prints them as `reserved_for_oneoffs`, and
 `check-copy` refuses a post on one). Drop anything those already told, even from another angle, and
 any story on a beat told this week.
+**The story matters most (owner, December 9th, 2026: "make that part of the requirement... the story
+matters. It's relevance matters. Timing matters.").** Rank candidates first by what they touch in
+Texans' lives right now: their money, power and the grid, jobs, schools, land and water, or a local
+fight (a vote, lawsuit, permit or city fight people are taking sides in). Freshness comes second and
+novelty, a clever AI angle, last. The sister brand's best post of the week was a plain photo of a
+power line and what it means for local bills (25,177 people on Facebook against 9 to 21 for its other
+photo posts); its weakest were policy stories that said nothing about who pays or gains. Each post's
+`copy.json` carries `"story": {"stakes": [...], "who": "...", "source_date": "YYYY-MM-DD"}`: `stakes`
+one or more of `money`, `power`, `jobs`, `schools`, `land_water`, `local_fight`; `who` one plain
+sentence on who in Texas is affected and how, naming Texans or a Texas place; `source_date` the
+newest source's date, inside the last seven days. `check-copy`, `approve` and `still` refuse a post
+without them. The slot is already timed in code: the helper posts only inside each platform's
+Central-time velocity windows, when Texans are online.
 Pick the three that a Texan who follows this would forward, varied in place and kind, and that can
 be shown in pictures (a person, a place, a thing that happened). The lane ships three every night
 (owner, December 8th, 2026: "If it has a goal and it's supposed to output 3 stories per day, and it
