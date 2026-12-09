@@ -15,6 +15,9 @@ delivery, and this file holds the mechanical parts the run should never improvis
   reel       build the story video with scripts/deck_reel.py, crediting this post's own track
              (deck_reel's own rotation is for the deck and the roundup)
   check-copy every platform's copy against the owner's rules, before anything is uploaded
+  owed       exit 4 while tonight's three editions are not all claimed and no `short` record names
+             a real cause (called by `paid_outputs.py verify`, the run's last command)
+  short      record why fewer than three went out (no_story, held or outage, with a note)
   recent     each story told in the last seven days on any platform, published or queued, with the
              names, places and beats the seven day story rule (scripts/story_guard.py) matches on,
              with the stories config/oneoff_reserved.json holds for one-off posts
@@ -516,6 +519,94 @@ def plan(now: datetime, day: Date | None = None) -> dict:
                         "pin_2x3": list(PIN_PLATFORMS)}}
 
 
+
+# ---------------------------------------------------------------- owed: three a night, in code
+
+# THREE A NIGHT IS CHECKED IN CODE, NOT IN PROSE (owner, December 8th, 2026: "If it has a goal and
+# it's supposed to output 3 stories per day, and it did not, you need to figure out what the gap is,
+# and why."). The prompt has said "the lane ships three every night" since December 6th, and still
+# the December 7th run claimed only velocity-2026-12-07-1, the December 8th run claimed none (its
+# one search pass found one six day old story and the prompt let it post fewer), and nothing failed.
+# Alaska had the same gap until its wrap refused a night with no velocity record (alaskaaicarousels
+# PR 646). Here the end of run check (`paid_outputs.py verify`, the run's last command) refuses
+# a night where any of the three editions has no durable delivery claim and no `short` record
+# naming a real cause. The lane stays isolated: this runs after the edition, the merge and the
+# Gmail draft, so it can never delay them. It only makes a short night impossible to miss.
+SHORT_CAUSES = {
+    "no_story": "the widened pass (seven days, the record, alerts, stories on one platform only) found "
+                "no story the seven day rule allows; the note lists each story considered and why",
+    "held": "built and held by a gate (sound, picture, room, review, story rule); the note names the "
+            "post, the gate and what it refused",
+    "outage": "a provider or tool failed after its retries; the note names it and the error it returned",
+}
+SHORT_NOTE_MIN = 60
+SHORT_FILE = "short.json"
+
+
+def short_path(day: Date, root: Path | None = None) -> Path:
+    return (root or REPO) / "out" / "velocity" / day.isoformat() / SHORT_FILE
+
+
+def short_problems(doc) -> list[str]:
+    if not isinstance(doc, dict):
+        return ["short.json is not an object"]
+    errs = []
+    if doc.get("cause") not in SHORT_CAUSES:
+        errs.append(f"cause must be one of {sorted(SHORT_CAUSES)}; a story judged weak, thin or not "
+                    "strong enough is never a cause")
+    if len(str(doc.get("note") or "").strip()) < SHORT_NOTE_MIN:
+        errs.append(f"the note names what was tried and why each missing post could not be made "
+                    f"({SHORT_NOTE_MIN} characters or more)")
+    return errs
+
+
+def owed(day: Date, records, root: Path | None = None) -> dict:
+    """What `day` still owes. `records(edition_id)` returns the durable delivery claims of one edition
+    (upload_post_state.GitState.records); an edition with any claim was made and sent."""
+    made, missing = [], []
+    for n in range(1, POSTS + 1):
+        eid = edition(day, n)
+        (made if records(eid) else missing).append(eid)
+    result = {"day": day.isoformat(), "owed": POSTS, "made": made, "missing": missing}
+    if missing:
+        path = short_path(day, root)
+        try:
+            doc = json.loads(path.read_text())
+        except (OSError, ValueError):
+            doc = None
+        problems = short_problems(doc) if doc is not None else ["no short record"]
+        result["short"] = doc
+        result["refused"] = bool(problems)
+        if problems:
+            result["why"] = (f"velocity short: {len(made)} of {POSTS}. {', '.join(missing)} have no delivery "
+                             f"claim and {problems[0]}. Go back to the Velocity lane now and make them, "
+                             "or record the real cause with `velocity.py short --cause ... --note ...`.")
+    else:
+        result["refused"] = False
+    return result
+
+
+def write_short(day: Date, cause: str, note: str, root: Path | None = None) -> list[str]:
+    doc = {"day": day.isoformat(), "cause": cause, "note": note.strip(),
+           "at": datetime.now(timezone.utc).isoformat()}
+    errs = short_problems(doc)
+    if errs:
+        return errs
+    path = short_path(day, root)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(doc, indent=1))
+    return []
+
+
+def durable_records(edition_id: str) -> list:
+    import upload_post_state
+    return upload_post_state.GitState(REPO, "Talonsturgill/TexasAIDocket").records(edition_id)
+
+
+def owed_now(now: datetime | None = None, day: Date | None = None, records=None) -> dict:
+    return owed(day or target_day(now or datetime.now(timezone.utc)), records or durable_records)
+
+
 # ---------------------------------------------------------------- self-test
 
 def self_test() -> int:
@@ -734,6 +825,23 @@ def self_test() -> int:
        bool(reserved_hits({"platforms": {}, "first_comment": live["stories"][0]["primary_url"]}, Date(2026, 12, 7))))
     ok("an unrelated story is not held", not reserved_hits(clean, Date(2026, 12, 7)))
 
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root, d = Path(tmp), Date(2026, 12, 8)
+        none_made = owed(d, lambda eid: [], root)
+        ok("a night with no velocity claim is refused (December 8th: 0 of 3, nothing failed)",
+           none_made["refused"] and none_made["missing"] == [edition(d, n) for n in (1, 2, 3)])
+        one_made = owed(Date(2026, 12, 7), lambda eid: [{"x": 1}] if eid.endswith("-1") else [], root)
+        ok("one of three is refused too (December 7th: only velocity-2026-12-07-1 claimed)",
+           one_made["refused"] and "1 of 3" in one_made["why"])
+        ok("three claimed editions pass", not owed(d, lambda eid: [{"x": 1}], root)["refused"])
+        ok("a weak-story excuse is not a cause", bool(write_short(d, "weak", "x" * 80, root)))
+        ok("a cause with no note is refused", bool(write_short(d, "no_story", "none found", root)))
+        ok("a real cause with its note is written",
+           write_short(d, "no_story", "Widened to seven days, the record and one-platform stories; "
+                                      "Harmattan told on every platform Dec 8, Galveston told Dec 7.", root) == [])
+        ok("a short night with a real cause recorded passes the end of run check",
+           not owed(d, lambda eid: [], root)["refused"])
     print(f"{'FAILED' if fails else 'passed'}: {len(fails)} failure(s)")
     return 1 if fails else 0
 
@@ -764,6 +872,12 @@ def main() -> int:
     ap_ = sub.add_parser("approve", help="check the scenes and review.json, then record approved.json")
     ap_.add_argument("folder", type=Path)
     ap_.add_argument("--edition", required=True)
+    ow = sub.add_parser("owed", help="exit 4 while tonight's three editions are not all claimed and no short record names a cause")
+    ow.add_argument("--date", help="Central date the posts go out (default: from the clock)")
+    sh = sub.add_parser("short", help="record why fewer than three went out tonight")
+    sh.add_argument("--date", help="Central date the posts go out (default: from the clock)")
+    sh.add_argument("--cause", required=True, choices=sorted(SHORT_CAUSES))
+    sh.add_argument("--note", required=True)
     rc = sub.add_parser("recent")
     rc.add_argument("--days", type=int, default=7)
     a = ap.parse_args()
@@ -798,6 +912,18 @@ def main() -> int:
             res["story"] = story
         print(json.dumps(res, indent=1))
         return 1 if any(res.values()) else 0
+    elif a.cmd == "owed":
+        res = owed_now(now, Date.fromisoformat(a.date) if a.date else None)
+        print(json.dumps(res, indent=1))
+        if res["refused"]:
+            print("::error::" + res["why"], file=sys.stderr)
+            return 4
+    elif a.cmd == "short":
+        errs = write_short(Date.fromisoformat(a.date) if a.date else target_day(now), a.cause, a.note)
+        if errs:
+            print("\n".join(errs), file=sys.stderr)
+            return 1
+        print(f"velocity: short record written for {a.date or target_day(now).isoformat()}")
     elif a.cmd == "recent":
         # One line per story told (any platform, published or queued) with the names, places and beats
         # the seven day story rule matches on, so the pick reads what check-copy will refuse.

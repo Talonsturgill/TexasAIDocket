@@ -879,6 +879,11 @@ rest. Never pad with a weak or stale story and never break the seven day rule; w
 still finds fewer than three, post the ones that qualify and fail loudly: the run's report and the
 Gmail draft open with `velocity short: N of 3` and, for each missing post, the stories considered
 and the exact reason each was refused, so the Texas daily check can fix the cause the next day.
+Record the same cause in code: `python3 scripts/velocity/velocity.py short --cause <no_story|held|outage>
+--note "<what was tried and why each missing post could not be made>"`. The run's last command,
+`paid_outputs.py verify`, runs `velocity.py owed` and exits 4 while any of tonight's three editions
+has no delivery claim and no such record (December 7th claimed one of three and December 8th none,
+and nothing failed). Exit 4 means go back to this lane and make the missing posts.
 Every velocity post is a coded, voiced video from the painted library by default (owner, December
 8th, 2026: "I want, like, video first"); a still is the exception, and the report says why. The scout's research is shared; the
 depth that follows is per post.
@@ -3922,7 +3927,8 @@ money, never bypass branch protection or skip checks.
 **Paid outputs, the last command of the run (owner, December 8th, 2026).** Run
 `python3 scripts/paid_outputs.py verify`. Every upload `scripts/upload_post_rest.py` gets accepted
 marks this run's paid outputs published. Exit 3 means this run paid Gemini and published nothing:
-that is never clean. Put its `PAID AND PUBLISHED NOTHING` line, the count and the `paid-assets`
+that is never clean. Exit 4 means tonight's velocity posts are owed (see the Velocity lane): make
+them, or record the real cause with `velocity.py short`, then run `verify` again. Put its `PAID AND PUBLISHED NOTHING` line, the count and the `paid-assets`
 folder in the final report and in the run record. The outputs stay kept, and the next run's wake
 brings them back.
 

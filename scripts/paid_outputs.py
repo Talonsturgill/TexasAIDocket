@@ -32,7 +32,8 @@ Commands:
                                               run paid for and never published)
   paid_outputs.py keep PATH --kind voice --model gemini-3.1-flash-tts
   paid_outputs.py verify [--published N]      (end of run; N defaults to the uploads this run
-                                              marked published)
+                                              marked published; a docket- run also exits 4 while
+                                              tonight's velocity posts are owed)
   paid_outputs.py restore [RUN] [--to DIR]    (bring a run's kept assets back; no RUN = the
                                               newest run that paid and never published)
   paid_outputs.py published                   (mark this run's kept assets as published)
@@ -267,6 +268,30 @@ def verify(published: int | None = None) -> int:
     for e in entries:
         print(f"  {e['kind']:<8} {e.get('model') or '':<28} {e['file']}", file=sys.stderr)
     return 3
+
+
+def velocity_owed() -> int:
+    """The nightly Docket run's last command also asks whether tonight's three velocity posts were
+    made (owner, December 8th, 2026: "it's supposed to output 3 stories per day, and it did not, you
+    need to figure out what the gap is"). December 7th claimed one of three and December 8th none,
+    and no step failed. Exit 4 while an edition has no delivery claim and no `velocity.py short`
+    record names a real cause. Runs after the edition, the merge and the draft, so it delays none
+    of them. An unreadable delivery state is refused too: a check that can't read can't vouch."""
+    try:
+        sys.path.insert(0, str(_root() / "scripts" / "velocity"))
+        import velocity
+        res = velocity.owed_now()
+    except Exception as error:  # noqa: BLE001
+        print(f"::error::velocity owed: the delivery state could not be read ({str(error)[:200]}). "
+              "Run `python3 scripts/velocity/velocity.py owed` and report its answer.", file=sys.stderr)
+        return 4
+    if res["refused"]:
+        print("::error::" + res["why"], file=sys.stderr)
+        return 4
+    made = len(res["made"])
+    tail = f", short recorded: {res['short']['cause']}" if res["missing"] else ""
+    print(f"velocity: {made} of {res['owed']} made for {res['day']}{tail}.")
+    return 0
 
 
 def mark_published() -> None:
@@ -567,7 +592,8 @@ def main() -> int:
         print(keep(a.path, a.kind, a.model, a.usd, force=True))
         return 0
     if a.cmd == "verify":
-        return verify(a.published)
+        code = verify(a.published)
+        return max(code, velocity_owed()) if run_id().startswith(RUN_PREFIX) else code
     if a.cmd == "start":
         return start(a.date)
     if a.cmd == "restore":
