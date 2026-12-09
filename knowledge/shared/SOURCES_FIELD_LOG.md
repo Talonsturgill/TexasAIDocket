@@ -2834,3 +2834,10 @@ and was read through `fetch_doc.py`.
 - **Laredo's Legistar API answered 500** for tx-2026-0037, and **TexAmericas Center's board documents answered 403** for tx-2026-0314. Neither was routed around.
 - **Galveston's agenda center search answered 500 and its Legistar 503**, so no city approval record for the Veritone purchase could be opened. No price or date was published.
 - **veritone.com's press release fetched cleanly as plain text**, and KRIV's Houston report (fox26houston.com) carried the department's count and its cold case liaison's quotes.
+
+## 2026-12-09 (carousel no. 99)
+
+- **tceq.texas.gov still serves its temporary homepage after the cyber incident**, and its deep pages answered 404. tx-2026-0057, 0058, 0063 and 0064 got a dated unconfirmed line and no stamp.
+- **Legistar's web API answered 403** for Austin, Dallas, Houston ISD and Laredo, so tx-2026-0037, 0116 and 0053 got unconfirmed lines. Not routed around.
+- **txcourts.gov served the December 4th final approval PDF cleanly through `fetch_doc`.** One file holds both the Supreme Court order (Misc. Docket No. 26-9092) and the Court of Criminal Appeals order (Misc. Docket No. 26-005), so a claim citing the CCA order points at the Supreme Court's URL. Its text extraction splits some words ("Te xas", "Cour t"), so a quote that crosses one is taken from a clean span.
+- **TxDMV's autonomous vehicle program reports fetched as PDFs** (October 29th, November 16th, December 1st) and carry the registry counts.
