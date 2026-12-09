@@ -903,6 +903,17 @@ the reel and every platform's copy. Hand it the story, its sources, this whole V
 section, the post's folder `out/velocity/<day>/<n>/`, its edition ID and the stories the other
 posts took (so no two posts share a place, a person or a picture). It reports back the folder, the
 format it chose and why, and any claim it cut.
+- **The film room and the judge are yours, never the post agent's (December 9th, 2026).** A post
+  agent is a leaf worker and cannot spawn agents, so on December 9th all three velocity Reels were
+  held with no sealed plan and no review. The post agent works `knowledge/shared/video/ROOM.md`
+  steps 1 to 5 itself, reading `.claude/agents/film-producer.md` and `film-director.md` as its own
+  roles: brief, beats, script and voice, `scene_plan.json` passing `director_room.py check` and
+  `timing`, and the animatic. It hands back there. You then run step 6 for each post: spawn
+  `film-naive-viewer`, `film-critic-a`, `film-critic-b` and `film-fact-checker` together on that
+  post's plan and animatic, then `film-director` with their notes, then `film-judge` and
+  `film-moderator`; seal with `director_room.py approve`; render the final with `--plan`; and spawn
+  one `film-judge` on the dailies (step 9) for `<video>.review.json`. The independent review below
+  follows. Do this for each post before you move to publishing.
 - **Fact check, every claim.** Each number, name, date and quote is read in its source today, two
   independent sources for anything contested, and each claim's source kept in `claims.json`. A
   claim that cannot be confirmed is cut, never softened. A number that goes on a picture or in a
@@ -1402,7 +1413,9 @@ and ERCOT keeps no archive. A day not collected is gone.** You may fix presentat
 **11. BOUNDED FAN-OUT, showrunner only.** Only you spawn agents, and only the fixed set each
 phase names: up to 6 scouts, 1 fact-checker, 3 treatment-directors, 2 caption-directors, 1
 caption-critic, 1 copywriter, pixel-critics one per one or two slides, 1 art-director for the audition, 1 flow-critic, 3 scorers a
-scoring round, 1 upgrade-engineer on a weekly pass day (Phase 17). **On a BESPOKE run (dated on or
+scoring round, 1 upgrade-engineer on a weekly pass day (Phase 17), and for every Reel (deck,
+velocity, roundup) the film room of `knowledge/shared/video/ROOM.md` step 6 and one `film-judge` on its
+dailies, which only you spawn. **On a BESPOKE run (dated on or
 after `config/carousel/bespoke.json` `bespoke_from`) add one `carousel-slide-artist` per frame,
 spawned together, and one `carousel-slide-critic` per frame, and drop the audition's art-director and
 the pixel critics, which the slide critics replace (BESPOKE MODE, before Phase 10.5).** The scouts and the pixel critics run on the smaller model tier

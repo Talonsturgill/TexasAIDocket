@@ -283,7 +283,7 @@ def render_audio(src: Path, seconds: float, out: Path, tmp: Path, fade_in: float
          "-ar", "48000", "-ac", "2", str(raw)])
     gain = LUFS - integrated_lufs(raw)
     run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af",
-         f"volume={gain:.2f}dB,alimiter=limit=0.84:level=false", "-c:a", "aac", "-b:a", "192k",
+         f"volume={gain:.2f}dB,alimiter=limit=0.70:level=false", "-c:a", "aac", "-b:a", "192k",
          str(out)])
 
 
@@ -349,7 +349,7 @@ def mix_voice(music_raw: Path, voice: np.ndarray, out: Path, tmp: Path,
     master = LUFS - lufs_of(mixed, rate, tmp)
     wav = tmp / "mix.wav"
     write_wav(wav, mixed * 10 ** (master / 20), rate)
-    run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-af", "alimiter=limit=0.84:level=false",
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-af", "alimiter=limit=0.70:level=false",
          "-c:a", "aac", "-b:a", "192k", str(out)])
     # The stems as mixed, so scripts/video_gate.py can rebuild the master from them (A3, A5).
     k = 10 ** (master / 20)
@@ -360,7 +360,7 @@ def mix_voice(music_raw: Path, voice: np.ndarray, out: Path, tmp: Path,
         g = LUFS - lufs_of(vo, rate, tmp)
         wav_p = tmp / "voice_only.wav"
         write_wav(wav_p, vo * 10 ** (g / 20), rate)
-        run(["ffmpeg", "-y", "-v", "error", "-i", str(wav_p), "-af", "alimiter=limit=0.84:level=false",
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(wav_p), "-af", "alimiter=limit=0.70:level=false",
              "-c:a", "aac", "-b:a", "192k", str(pinterest_out)])
     return {"music_under_voice_db": duck_db, "music_between_lines_db": between_db}
 
