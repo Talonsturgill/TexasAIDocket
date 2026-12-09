@@ -18,7 +18,7 @@
 | world presets | 13 |
 | kit models | 150 in 10 families |
 | asset libraries | 24 |
-| carousel and shared tools | 84 |
+| carousel and shared tools | 85 |
 | record and site tools the routine names | 22 |
 | agents | 13 |
 | knowledge files | 43 |
@@ -29,7 +29,7 @@
 | section | tools |
 |---|---|
 | one | `machine_due.py` |
-| daily | `reel_plates.py` |
+| daily | `motion_plates.py`, `reel_plates.py` |
 | costs | `render.py` |
 | nonnegotiables | `bespoke_check.py`, `caption_check.py`, `docket_build.py`, `gridwatch_page.py`, `house_style_check.py`, `shipped_check.py`, `waterwatch_page.py`, `word_ban.py` |
 | context | `arsenal.py`, `crawl_boundary.py`, `dossier_check.py`, `fetch_doc.py` |
@@ -496,6 +496,7 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 | `scripts/carousel/locator_trace.py` | where in a document a frame says something is, is itself a claim. | --date --run --all --self-test | shipped |  |
 | `scripts/carousel/machine_due.py` | is the weekly machine pass due today? | --date --self-test | CI self-test | one, 17 |
 | `scripts/carousel/measure_shipped.py` | write a run's measurements.json from the frames it SHIPPED. | --run --check --self-test | CI, shipped | 16 |
+| `scripts/carousel/motion_plates.py` | Render each scene's own animation as a moving plate for the Texas Reels. | <scenes> --slides-dir --out-dir --seconds --timeout-ms --self-test | CI self-test | daily |
 | `scripts/carousel/native_crops.py` | Cut and verify native-size review tiles without changing the full-frame pixels. |  |  |  |
 | `scripts/carousel/noun_trace.py` | a named thing on a slide has to come from a source. | --date --run --all --self-test | CI self-test, shipped | 12b |
 | `scripts/carousel/numeral_trace.py` | a numeral a frame prints has to be reachable from a claim that frame cites. | --self-test | gate table, shipped |  |
