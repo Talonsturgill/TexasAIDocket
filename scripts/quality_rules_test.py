@@ -391,6 +391,41 @@ def replay_room_ran_as_playbook(ctx):
     plan = good_plan()
     plan["room"]["playbook_sha256"] = "0" * 64
     expect(any("playbook" in w for _, w in director_room.problems(plan)), "a room on an old playbook passed")
+    # Five rounds, and the round five plan ships (owner, December 9th, 2026).
+    expect(director_room.MAX_ROUNDS == 5, director_room.MAX_ROUNDS)
+
+    def room_of(scores, hard=None):
+        plan = good_plan()
+        one = plan["room"]["rounds"][0]
+        plan["room"]["rounds"] = [json.loads(json.dumps(one)) for _ in scores]
+        for rd, sc in zip(plan["room"]["rounds"], scores):
+            rd["judge"]["score"] = sc
+            rd["moderator"] = {"ended": "revise"}
+        if hard:
+            plan["room"]["rounds"][hard[0] - 1]["judge"]["hard_fails"] = [hard[1]]
+        return plan
+    plan = room_of([70, 76, 80])
+    expect("judge" in ids(director_room.problems(plan)), "a plan under the bar in round three passed")
+    plan["room"]["rounds"][-1]["moderator"] = {"ended": "cap", "released_round": 3}
+    expect(any("cap is round 5" in w for _, w in director_room.problems(plan)), "the room ended at the cap in round three")
+    plan = room_of([70, 82, 76, 79, 78], hard=(2, "T5 red label on cream"))
+    plan["room"]["rounds"][-1]["moderator"] = {"ended": "cap", "released_round": 5}
+    expect(any("best-scoring round, round 2" in w for _, w in director_room.problems(plan)),
+           "the cap released a round that did not score best")
+    plan["room"]["rounds"][-1]["moderator"] = {"ended": "cap", "released_round": 2}
+    expect(any("T5 red label" in w for _, w in director_room.problems(plan)), "a hard fail at the cap shipped unfixed")
+    plan["room"]["rounds"][-1]["moderator"]["fixed"] = [
+        {"hard_fail": "T5 red label on cream", "how": "the label is ink on cream at 56 px"}]
+    expect(director_room.problems(plan) == [], director_room.problems(plan))
+    expect(director_room.release(plan) == "round_cap", director_room.release(plan))
+    path = ctx.d / "capped.json"
+    path.write_text(json.dumps(plan))
+    director_room.approve(path, SCRIPT)
+    ok, why, _ = director_room.approved(path)
+    expect(ok and json.loads(path.read_text())["room"]["approval"]["release"] == "round_cap", why)
+    six = room_of([70, 72, 74, 76, 78, 80])
+    six["room"]["rounds"][-1]["moderator"] = {"ended": "cap", "released_round": 6}
+    expect(any("no sixth round" in w for _, w in director_room.problems(six)), "a sixth round was accepted")
 
 
 def replay_cut_review_ship(ctx):
