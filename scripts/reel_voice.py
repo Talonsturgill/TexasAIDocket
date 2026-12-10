@@ -51,7 +51,7 @@ MODEL_FAILOVER = "gemini-2.5-pro-preview-tts"
 MODEL_TRANSCRIBE = "gemini-3-flash-preview"
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 RATE = 48000
-WORDS_PER_SECOND = 2.6          # planning estimate only; the real length is measured
+WORDS_PER_SECOND = 2.9          # planning estimate only, the pace PREAMBLE asks for; the real length is measured
 ACCURACY_FLOOR = 0.85
 TAKES = REPO / "out" / "paid" / "voice"   # every paid take, written and kept the moment it returns
 
@@ -70,11 +70,17 @@ PREAMBLE = (
     "You are narrating one slide of a short vertical news video about AI in Texas. Read ONLY the "
     "text inside the fenced block at the end of this message, exactly as written, and speak none "
     "of these instructions.\n\n"
-    "Delivery: a clear, natural Texas news voice. Warm, steady and conversational, like a sharp "
-    "local reporter telling a neighbor what happened. About two and a half words a second, figures "
-    "spoken clearly, short breaths between sentences and no long pauses. Not a radio announcer, not "
-    "a hushed documentary, no upward sales lilt.\n\n"
+    "Delivery: a clear, natural Texas news voice. Warm and conversational, like a sharp local "
+    "reporter telling a neighbor what happened. Brisk, about three words a second (175 words a "
+    "minute), and keep that pace through figures, said crisply without slowing. Short breaths "
+    "between sentences, no long pauses, never rushed. Not a radio announcer, not a hushed "
+    "documentary, no upward sales lilt.\n\n"
 )
+# Playbook A11, 160 to 185 words a minute. Until December 10th, 2026 the preamble asked for about two
+# and a half words a second, 150 a minute, and that day's reads came in at 72 to 167 inside a line,
+# slowest on lines full of figures, and 106 to 122 over the whole Reel. The model reads under the
+# pace it is asked for, so it is asked for the middle of the band and told to hold it through figures.
+# A changed prompt is a changed cache key: the next take of each line is paid for once.
 FENCE_OPEN, FENCE_CLOSE = "<<<SCRIPT", "SCRIPT>>>"
 
 BANNED = (re.compile(r"\bpatterns?\b", re.I),
@@ -416,6 +422,10 @@ def self_test() -> int:
     tight = plan_lines(rows, 1)
     check("a tight budget reads headlines only", "long shadows" not in tight[0])
     check("Texas names are spelled the way they sound", "BURN-ee" in spoken_form("A plant in Boerne."))
+    asked = re.search(r"(\d+) words a minute", PREAMBLE)
+    check("the voice is asked for a pace inside playbook A11, 160 to 185 words a minute, and planned at it",
+          asked is not None and 160 <= int(asked.group(1)) <= 185 and 160 <= WORDS_PER_SECOND * 60 <= 185
+          and "two and a half words" not in PREAMBLE)
     check("the spoken text sits inside the fence, direction outside it",
           prompt_for("Hello.").split(FENCE_OPEN)[1].strip().startswith("Hello."))
     check("word accuracy is exact for an exact read", accuracy("The car reported it.", "the car reported it") == 1.0)
