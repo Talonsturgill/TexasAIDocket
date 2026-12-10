@@ -161,12 +161,17 @@ def pick_lane(text: str, seed: str, platform: str = "facebook") -> str:
     return sorted(weights)[-1]
 
 
-def prompt_for(lane: str, seconds: float, under_voice: bool) -> str:
-    length = int(math.ceil(seconds)) + 6
+def prompt_for(lane: str, seconds: float, under_voice: bool, measured: bool = False) -> str:
+    """`measured` when `seconds` is the video's own length, read after its voice was placed (deck_reel):
+    the beat is asked for exactly that and for a real ending, which deck_reel lands in the last 2 s
+    (playbook A9). Otherwise six seconds of room, for a bed laid under a cut of unknown length."""
+    length = int(math.ceil(seconds)) + (0 if measured else 6)
+    ending = ("ends on a clear final hit on the downbeat that rings out, never a fade out" if measured
+              else "ends cleanly")
     parts = [LANES[lane]["prompt"],
              "Instrumental only: no vocals, no vocal chops, no lyrics, no spoken words.",
              f"About {length} seconds long. It starts on the groove within the first second with no slow "
-             "intro, holds steady energy all the way through and ends cleanly."]
+             f"intro, holds steady energy all the way through and {ending}."]
     if under_voice:
         parts.append("It sits under a spoken voiceover, so keep the midrange open and avoid a busy lead "
                      "melody that would compete with speech.")
@@ -302,13 +307,14 @@ def fit_bed(src: Path, seconds: float, out: Path) -> None:
 
 
 def make_beat(text: str, seed: str, seconds: float, out: Path, under_voice: bool = True,
-              platform: str = "facebook", key: str | None = None, generator=None) -> dict:
+              platform: str = "facebook", key: str | None = None, generator=None,
+              measured: bool = False) -> dict:
     """Generate one fresh beat for one video and write it to `out` (MP3 as the model sent it).
 
     Raises when no beat can be made; the caller then plays its rotation track instead."""
     out = Path(out)
     lane = pick_lane(text, seed, platform)
-    prompt = prompt_for(lane, seconds, under_voice)
+    prompt = prompt_for(lane, seconds, under_voice, measured)
     key = (key if key is not None else os.environ.get("GEMINI_API_KEY", "")).strip()
     if generator is None and not key:
         raise RuntimeError("GEMINI_API_KEY is not set, so no beat was made")
@@ -456,6 +462,10 @@ def self_test() -> int:
        len(LANES) == 6 and not any(re.search(r"drake|travis|tiller|weeknd|dua|bieber", l["prompt"], re.I)
                                    for l in LANES.values()))
     ok("every prompt asks for an instrumental", all("Instrumental only" in prompt_for(k, 40, False) for k in LANES))
+    ok("a beat for a placed read asks for the video's measured length and a real ending, not a fade (A9)",
+       all("About 41 seconds long" in prompt_for(k, 40.69, True, measured=True)
+           and "never a fade out" in prompt_for(k, 40.69, True, measured=True) for k in LANES)
+       and "About 47 seconds long" in prompt_for("pop_dance", 40.69, True))
     ok("a lawsuit reads serious and gets a serious lane",
        mood("Parents sue Google in federal court") == "serious"
        and all(pick_lane("Parents sue Google in federal court", s) in MOOD_LANES["serious"] for s in map(str, range(40))))

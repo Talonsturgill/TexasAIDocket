@@ -13,6 +13,8 @@ turns the check's verdict on that build into orders the lane's builder carries o
     the bed fights the voice     -> duck the music further under the voice (duck_db)
     the bed starts late          -> no fade in, the bed at level on frame 0 (fade_in 0)
     the bed drops out in a pause -> duck less deep so the bed stays audible under the read
+    the bed ends on a fade       -> build again on the music's own ending (A9, judged here on the
+                                    un-ducked bed against the music file, or by ear without it)
   The voice is read from the takes already paid for and the Lyria beat from the file already paid
   for, so a remake never pays twice (reel_voice.kept_take, deck_reel's kept beat).
 
@@ -99,6 +101,9 @@ def sound_orders(verdict: dict, facts: dict) -> tuple[dict, list[str]]:
         mix["fade_in"] = 0.0
         words.append("start the bed at level on frame 0, no fade in, from the music file's own first sound "
                      "(deck_reel cuts the file's leading silence)")
+    if "real ending" in problems:
+        words.append("end the bed on the music's own ending: build again, and deck_reel joins the track's outro "
+                     "on a bar line so its final hit lands in the last 2 s (A9)")
     if "drops out" in problems:
         mix["duck_db"] = min(DUCK_CEILING_DB, mix["duck_db"] + 4.0)
         mix["between_db"] = min(0.0, mix["between_db"] + 2.0)
@@ -201,6 +206,172 @@ def music_problems(video: Path, facts: dict) -> tuple[list[str], dict]:
     return [], m
 
 
+ENDING_WINDOW_S = 2.0          # playbook A9, the last 2 s hold the track's real ending
+ENDING_MATCH_MIN = 0.5         # the bed's last 2 s must be found in the music file this well
+ENDING_GAIN_DROP_DB = 4.0      # more than this fall of the bed against its file over the last 2 s is a fade
+FADE_DROP_DB = 10.0            # without the file: a fall this deep over the last 2.4 s ...
+FADE_BEAT_ON = 1.0             # ... with the beat still hitting under it is a fade of a sustained section
+
+
+def bed_stem(video: Path, facts: dict) -> tuple[Path | None, bool]:
+    """The bed as played before any ducking (deck_reel writes `<stem>.bed.wav`), else the ducked music
+    stem. The flag says whether it is the un-ducked bed, the one a gain fade can be read on."""
+    music = facts.get("music")
+    if isinstance(music, str) or (isinstance(music, dict) and music.get("source") == "none"):
+        return None, False
+    man = (Path(facts["render_manifest"]) if facts.get("render_manifest")
+           else video.with_name(video.name + ".render.json"))
+    try:
+        stem = (json.loads(man.read_text()).get("stems") or {}).get("bed")
+    except (OSError, ValueError):
+        stem = None
+    for cand in ([Path(stem)] if stem else []) + [video.with_name(video.stem + ".bed.wav")]:
+        if cand.is_file():
+            return cand, True
+    return music_stem(video, facts), False
+
+
+def music_source(video: Path, facts: dict) -> Path | None:
+    """The music file the bed was cut from: the Lyria beat kept beside the Reel, or the library track,
+    when it is on this machine and its bytes are the ones the facts name."""
+    music = facts.get("music") if isinstance(facts.get("music"), dict) else {}
+    name, sha = ((music.get("beat_file"), music.get("beat_sha256")) if music.get("source") == "lyria"
+                 else (music.get("file"), music.get("file_sha256")))
+    cands = []
+    if name:
+        cands += [Path(name), REPO / name, video.with_name(Path(name).name)]
+    if music.get("source") == "lyria":
+        cands += sorted(video.parent.glob(video.stem + ".beat.*"))
+    for c in cands:
+        if c.is_file() and (not sha or sha256(c) == sha):
+            return c
+    return None
+
+
+def _mono(x, rate: int, to: int = 8000):
+    import numpy as np
+    m = np.asarray(x, dtype=np.float64)
+    m = m.mean(axis=1) if m.ndim == 2 else m
+    k = max(1, rate // to)
+    n = len(m) // k
+    return m[:n * k].reshape(n, k).mean(axis=1), rate / k
+
+
+def ending_against_file(bed, rate: int, src: Path, unducked: bool) -> tuple[list[str], dict]:
+    """A9 judged against the music file itself: find where the bed's last 2 s come from in the file.
+    They must reach the file's own final hit (or its decay after it), and, on the un-ducked bed, play at
+    the file's own level, not under a gain fade."""
+    import numpy as np
+    import deck_reel
+    x = deck_reel.decode_audio(src, rate)
+    t, r = _mono(bed[-int(ENDING_WINDOW_S * rate):], rate)
+    s, _ = _mono(x, rate)
+    m = {"music_file": str(src)}
+    if np.sqrt(np.mean(t ** 2)) < 1e-4:
+        return [f"sound: the music's last {ENDING_WINDOW_S:.0f} s are silent, so the Reel does not end on the "
+                "track's own ending (A9)"], m
+    pad = np.zeros(len(t))
+    sp = np.concatenate([pad, s, pad])
+    n = len(sp) + len(t)
+    size = 1 << int(np.ceil(np.log2(n)))
+    num = np.fft.irfft(np.fft.rfft(sp, size) * np.conj(np.fft.rfft(t, size)), size)[:len(sp) - len(t) + 1]
+    c2 = np.concatenate([[0.0], np.cumsum(sp ** 2)])
+    energy = c2[len(t):] - c2[:-len(t)]
+    rho = num / (np.sqrt(np.maximum(energy, 1e-12)) * np.sqrt(np.sum(t ** 2)))
+    best = float(rho.max())
+    at = int(np.flatnonzero(rho >= best - 0.02)[-1])    # a repeating sound: its latest match
+    from_s = (at - len(pad)) / r
+    until_s = from_s + len(t) / r
+    y = deck_reel.analysis_mono(x, rate)
+    end = deck_reel.track_ending(y)
+    m.update({"ending_match": round(best, 2), "ending_from_file_s": round(from_s, 2),
+              "ending_until_file_s": round(until_s, 2), "file_hit_s": round(end["hit_s"], 2),
+              "file_end_s": round(end["end_s"], 2)})
+    if best < ENDING_MATCH_MIN:
+        return [f"sound: the music's last {ENDING_WINDOW_S:.0f} s cannot be found in its own file (match "
+                f"{best:.2f}), so they are not the track's real ending (A9)"], m
+    if until_s < end["hit_s"] - 0.05:
+        return [f"sound: the music's last {ENDING_WINDOW_S:.0f} s are a fade of a sustained section, not the "
+                f"track's real ending: they play the file at {from_s:.1f} to {until_s:.1f} s, and its ending "
+                f"(final hit at {end['hit_s']:.1f} s, decay to {end['end_s']:.1f} s) never plays (A9)"], m
+    if unducked:
+        seg = x[max(0, int(from_s * rate)):max(0, int(until_s * rate))]
+        bb = np.asarray(bed[-len(seg):], dtype=np.float64) if len(seg) else bed[:0]
+        w = int(0.1 * rate)
+        k = min(len(seg), len(bb)) // w
+        if k >= 6:
+            def lev(a):
+                a = a[-k * w:].mean(axis=1) if a.ndim == 2 else a[-k * w:]
+                return 20 * np.log10(np.sqrt(np.mean(a.reshape(k, w) ** 2, axis=1)) + 1e-9)
+            ratio = lev(bb) - lev(np.asarray(seg, dtype=np.float64))
+            heard = lev(np.asarray(seg, dtype=np.float64)) > lev(np.asarray(seg, dtype=np.float64)).max() - 40
+            ratio = ratio[:-1][heard[:-1]]          # the last 0.1 s carries the declick
+            if len(ratio) >= 4:
+                drop = float(np.median(ratio[:len(ratio) // 3]) - np.median(ratio[-max(2, len(ratio) // 4):]))
+                m["ending_gain_drop_db"] = round(drop, 1)
+                if drop > ENDING_GAIN_DROP_DB:
+                    return [f"sound: the music's last {ENDING_WINDOW_S:.0f} s are faded {drop:.0f} dB under the "
+                            "file's own level, a gain fade, not the track's real ending (A9)"], m
+    return [], m
+
+
+def ending_by_ear(bed, rate: int) -> tuple[list[str], dict]:
+    """A9 with no music file to compare: a fade of a sustained section falls FADE_DROP_DB or more over
+    the last 2.4 s while the beat keeps hitting to the end; a real ending stops hitting and decays."""
+    import numpy as np
+    import deck_reel
+    y = deck_reel.analysis_mono(bed, rate)
+    fps = deck_reel.ANALYSIS_RATE / deck_reel.ANALYSIS_HOP
+    level = np.maximum(deck_reel.frame_levels(y), -90.0)   # digital silence counts as -90 dB, not -240
+    env = deck_reel.onset_envelope(y)
+    n = min(len(level), len(env))
+    if n < int(8 * fps):
+        return [], {}
+    level, env = level[:n], env[:n]
+    before = slice(n - int(5.4 * fps), n - int(2.4 * fps))
+    drop = float(np.median(level[before]) - np.median(level[n - int(0.5 * fps):n - int(0.1 * fps)]))
+    pk = np.flatnonzero((env[1:-1] > env[:-2]) & (env[1:-1] >= env[2:])) + 1
+    ref = pk[(pk >= n - int(10 * fps)) & (pk < n - int(2.4 * fps))]
+    if not len(ref):
+        return [], {"ending_drop_db": round(drop, 1)}
+    strong = env[ref].max() * 0.25
+    rate_before = np.sum(env[ref] >= strong) / ((len(range(*slice(n - int(10 * fps), n - int(2.4 * fps)).indices(n))))
+                                                / fps)
+    last = pk[(pk >= n - int(0.8 * fps)) & (pk < n - int(0.1 * fps))]
+    hits_last = int(np.sum(env[last] >= strong * 0.5))
+    # A gain fade (ffmpeg's afade, linear in amplitude) falls ever faster in dB toward the cut, where a
+    # natural decay falls at an even rate: compare the fall over its last 0.3 s with the 0.8 s before.
+    def at(sec: float) -> float:
+        i = n - int(sec * fps)
+        return float(np.median(level[max(0, i - 5):i + 5]))
+    early, late = (at(1.2) - at(0.4)) / 0.8, (at(0.4) - at(0.1)) / 0.3
+    speeding = late >= 20.0 and late >= 1.6 * max(early, 1.0)
+    m = {"ending_drop_db": round(drop, 1), "ending_hits_last_s": hits_last,
+         "ending_fall_db_s": [round(early, 1), round(late, 1)]}
+    if drop >= FADE_DROP_DB and ((rate_before >= FADE_BEAT_ON and hits_last >= 1) or speeding):
+        how = ("while its beat keeps hitting to the cut" if hits_last >= 1 and rate_before >= FADE_BEAT_ON
+               else f"ever faster toward the cut ({early:.0f} then {late:.0f} dB a second), a gain fade's curve")
+        return [f"sound: the music's last {ENDING_WINDOW_S:.0f} s are a fade of a sustained section, not the "
+                f"track's real ending: the bed falls {drop:.0f} dB {how} (A9)"], m
+    return [], m
+
+
+def ending_problems(video: Path, facts: dict) -> tuple[list[str], dict]:
+    """A9 (December 10th, 2026): the music's last 2 s are its own ending. Judged on the bed against
+    the music file when the file is here, else on the bed by ear."""
+    stem, unducked = bed_stem(Path(video), facts)
+    if not stem:
+        return [], {}
+    import deck_reel
+    x, rate = deck_reel.read_wav(stem)
+    if len(x) < rate * (ENDING_WINDOW_S + 1):
+        return [], {}
+    src = music_source(Path(video), facts)
+    probs, m = ending_against_file(x, rate, src, unducked) if src else ending_by_ear(x, rate)
+    m["ending_stem"] = str(stem)
+    return probs, m
+
+
 def check(video: Path, facts_path: Path | None, out: Path | None, words: Path | None = None) -> tuple[int, dict]:
     facts = load_facts(facts_path)
     try:
@@ -212,6 +383,8 @@ def check(video: Path, facts_path: Path | None, out: Path | None, words: Path | 
         _write(out, rec, None)
         return 2, rec
     late, heard = music_problems(Path(video), facts)
+    tail, ear = ending_problems(Path(video), facts)
+    late, heard = late + tail, dict(heard, **ear)
     if late or heard:
         verdict = dict(verdict, problems=list(verdict.get("problems", [])) + late,
                        sound=dict(verdict.get("sound") or {}, **heard),
@@ -406,6 +579,41 @@ def self_test() -> int:
         ok("a bed in from frame 0 passes", music_problems(t / "ontime.mp4", lib)[0] == [])
         ok("a cut that carries no music is not judged for music",
            music_problems(t / "late.mp4", {"music": {"source": "none"}}) == ([], {}))
+
+        # A9 (December 10th, 2026): the music's last 2 s are its own ending. Post 2's Lyria beat was cut
+        # at 40.69 s with a gain fade on its sustained groove, 22 s before the beat's own ending.
+        fx = deck_reel.groove_fixture(t / "groove.wav")
+        deck_reel.run(["ffmpeg", "-y", "-v", "error", "-i", str(t / "groove.wav"), "-t", "17.9", "-af",
+                       f"atrim=start={fx['lead_s']},asetpts=PTS-STARTPTS,afade=t=out:st=14.9:d=2.4",
+                       "-ar", "48000", "-ac", "2", str(t / "faded.bed.wav")])
+        faded, fr = deck_reel.read_wav(t / "faded.bed.wav")
+        good, gf = deck_reel.bed_with_ending(t / "groove.wav", 17.3, t)
+        deck_reel.write_wav(t / "ended.bed.wav", good.astype(np.float64), rate)
+        probs, m = ending_against_file(faded, fr, t / "groove.wav", True)
+        ok("a bed faded on its sustained groove is refused against its file (A9)",
+           probs and "real ending" in probs[0] and m["ending_until_file_s"] < fx["hit_s"], (probs, m))
+        ok("the same fade is refused by ear when the file is not here",
+           bool(ending_by_ear(faded, fr)[0]), ending_by_ear(faded, fr))
+        probs, m = ending_against_file(good, rate, t / "groove.wav", True)
+        ok("a bed joined into the track's outro on a bar line passes against its file",
+           probs == [] and m["ending_until_file_s"] >= fx["hit_s"], (probs, m, gf))
+        ok("and passes by ear", ending_by_ear(good, rate)[0] == [], ending_by_ear(good, rate))
+        quiet = good.astype(np.float64).copy()
+        k = int(2.4 * rate)
+        quiet[-k:] *= np.linspace(1.0, 0.0, k)[:, None]
+        ok("the real ending under a gain fade of its own is still refused (A9)",
+           any("gain fade" in p for p in ending_against_file(quiet, rate, t / "groove.wav", True)[0]))
+        lib = {"music": {"source": "library", "file": str(t / "groove.wav"),
+                         "file_sha256": deck_reel.sha256_file(t / "groove.wav")}}
+        probs, m = ending_problems(t / "faded.mp4", lib)
+        ok("the check reads the un-ducked bed beside the Reel and refuses its fade",
+           probs and m["ending_stem"].endswith("faded.bed.wav"), (probs, m))
+        ok("its order builds the bed again on the music's own ending",
+           any("own ending" in w for w in sound_orders({"problems": probs}, lib)[1]))
+        ok("the bed on its own ending passes the check", ending_problems(t / "ended.mp4", lib)[0] == [])
+        wrong = {"music": dict(lib["music"], file_sha256="0" * 64)}
+        ok("a music file whose bytes are not the ones the Reel names is not trusted (judged by ear)",
+           music_source(t / "faded.mp4", wrong) is None and ending_problems(t / "faded.mp4", wrong)[0])
 
     # The whole loop, rendered: a slideshow Reel with a bed on the voice is refused, the orders are
     # carried out (scenes rigged and rendered moving, the bed ducked), and the remake passes.
