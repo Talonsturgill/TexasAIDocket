@@ -1,7 +1,7 @@
 {
  "_spec": {
   "version": 1,
-  "generated": "2026-12-08",
+  "generated": "2026-12-09",
   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/",
   "writer": "scripts/bills/tlo_collect.py",
   "note": "Every AI bill in the session, one record per bill, copied from the Legislature's bill history files on its bulk FTP. Rewritten in full on each reading."
@@ -11,8 +11,8 @@
   "name": "90th Legislature Regular Session"
  },
  "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/",
- "read_at": "2026-12-08T23:45:17Z",
- "bills_in_session": 1844,
+ "read_at": "2026-12-10T02:00:51Z",
+ "bills_in_session": 1884,
  "files_read_today": 60,
  "bills": {
   "hb-1139": {
