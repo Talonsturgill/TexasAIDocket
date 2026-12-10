@@ -854,6 +854,10 @@ fresh track and its planned slots. Post 1 is the morning post, 2 midday, 3 eveni
 platform (`VELOCITY_WINDOWS` in `scripts/post_windows.py`). Read
 `python3 scripts/upload_post_rest.py state --repository Talonsturgill/TexasAIDocket --edition-id <id>`
 for each first: a post that already has entries is reconciled only, never built or posted again.
+**The Texas Velocity routine makes these first (owner, December 10th, 2026).** Its own routine
+runs `prompts/velocity_routine.md` at 7 PM Central and claims tomorrow's three before this run
+wakes. When all three already have entries, this lane reconciles them and ends: no scout, no
+agents, no render. It builds only an edition still missing, so a day is never skipped.
 
 **1. One research pass serves all three posts.** Keep tokens lean: one scout pass, about fifteen
 searches and reads, no panel. Find the freshest, most relevant Texas AI stories of the last 72 hours
