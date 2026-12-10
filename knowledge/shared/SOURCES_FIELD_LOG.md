@@ -2841,3 +2841,13 @@ and was read through `fetch_doc.py`.
 - **Legistar's web API answered 403** for Austin, Dallas, Houston ISD and Laredo, so tx-2026-0037, 0116 and 0053 got unconfirmed lines. Not routed around.
 - **txcourts.gov served the December 4th final approval PDF cleanly through `fetch_doc`.** One file holds both the Supreme Court order (Misc. Docket No. 26-9092) and the Court of Criminal Appeals order (Misc. Docket No. 26-005), so a claim citing the CCA order points at the Supreme Court's URL. Its text extraction splits some words ("Te xas", "Cour t"), so a quote that crosses one is taken from a clean span.
 - **TxDMV's autonomous vehicle program reports fetched as PDFs** (October 29th, November 16th, December 1st) and carry the registry counts.
+
+## 2026-12-10
+
+- **puc.texas.gov's calendar RSS now answers the lower case path** (`getcalendarrss.aspx`) after a "Document Moved" redirect. The December 3rd open meeting has dropped off, so tx-2026-0024's two claims quoting it were moved to the December 11th entry.
+- **reverify's second pass stamped tx-2026-0024 on a 304** after the first pass had already found its quote gone and saved the new ETag. A second `--apply` on the same day reads a moved quote as unchanged, so run it once and work its findings.
+- **www.dhs.gov answers the project's agent again** (200 on robots.txt and the page). tx-2026-0120's boundary block was removed and the item can stamp again.
+- **The other boundaries held on re-measure**: 403 on wilcotx.gov, wichitafallstx.gov, keranews.org, brazoscountytx.gov, brownsvilletx.gov, mylubbock.us, leandertx.gov, globenewswire.com, faa.gov, hayscountytx.gov and legistar1.granicus.com; robots refusals unchanged on the rest.
+- **tamus.edu serves its news releases cleanly through `fetch_doc`.** The December 9th SAFER Texas release says the demonstration ran "Tuesday", which is December 8th by date math, while its headline and body disagree on attendance (more than 200 against more than 300).
+- **The Texas Register's `texreg.xml` now answers with a redirect page**, and the derived December 4th issue URL answered 404. Nothing in scope was read from it.
+- **TCEQ is still on its temporary homepage.**
