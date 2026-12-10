@@ -979,7 +979,8 @@ TexasAIDispatch repository's craft notes, summarized here so nobody rereads them
   what comes out). At least two scenes carry a sourced label, `CLAIM · PER SOURCE` (the claim at most
   30 characters, the source at most 24).
 - **Image before type.** The picture carries the scene. The words set on it are short: a kicker of
-  at most four words and a headline of at most eight. The voiceover and caption band carry the rest.
+  at most four words and a headline of at most six (playbook T6). The voiceover and caption band
+  carry the rest.
 - **The subject fills a third to two thirds of the frame**, and faces, type and the point of the
   action stay clear of the caption band.
 - **First frame already moving**, a short hook question about that picture (at most eight words),
@@ -995,7 +996,17 @@ The video has **six to ten scenes**, each its own drawing, as `scene-NN.png` wit
 `scene-NN-plate.png` the same art with no words, and `copy.json` with one `{n, kicker, headline,
 body}` per scene in `slides` (the `body` is the narrated line). `velocity.py reel` refuses fewer than
 six or more than ten scenes, a kicker or headline over its word count, a missing plate and any two
-plates that are the same picture. The hero art (`hero.png` or `hero.jpg`, 1080 by 1350, under 5 MB)
+plates that are the same picture.
+**Runtime and voice budget (playbook L3 and A11, December 10th, 2026: that day's Reels ran 40 to 42 s
+at 113 to 123 words a minute).** A velocity Reel runs **20 to 35 seconds** and its read is **60 to 90
+words**, voiced brisk at **165 to 175 words a minute** (the voice is asked for 175). Write the script
+to that budget from the start: every headline is read, then each scene's first body sentence while
+the read fits about 28 seconds, so six to eight scenes with tight body sentences land it. `velocity.py
+reel` refuses a read outside 60 to 90 words before any voice is paid for, and refuses a rendered Reel
+outside 20 to 35 s or read outside 160 to 185 words a minute as placed (gaps included), writing what it
+measured to `budget.json`; `approve` refuses a reel.mp4 that `budget.json` did not measure in band.
+A refusal is fixed by cutting words or scenes, never by speeding the voice. These refusals apply
+from the nightly run of December 11th, 2026. The hero art (`hero.png` or `hero.jpg`, 1080 by 1350, under 5 MB)
 is its own drawing of the signature moment, standing alone with no caption, not a scene reused.
 Then `python3 scripts/velocity/velocity.py track --edition <id> --out out/velocity/<day>/<n>/track.json`
 and `python3 scripts/velocity/velocity.py reel out/velocity/<day>/<n>/scene-*.png --plates-dir out/velocity/<day>/<n> --copy out/velocity/<day>/<n>/copy.json --track-json out/velocity/<day>/<n>/track.json --out out/velocity/<day>/<n>/reel.mp4 --pinterest-out out/velocity/<day>/<n>/reel_pinterest.mp4`.
