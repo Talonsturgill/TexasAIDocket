@@ -64,6 +64,7 @@ RULES = [
     _r("first_word_by_0_3s", "video", "video_gate.check", "2026-12-09", STUDY),
     _r("no_outro_card", "video", "video_gate.check", "2026-12-09", STUDY),
     _r("captions_readable", "video", "video_gate.check", "2026-12-09", STUDY),
+    _r("captions_on_the_voice", "video", "video_gate.check", "2026-12-10", STUDY),
     _r("cut_review_ship", "video", "video_gate.check", "2026-12-08",
        "make our automations so good that I don't have to manually do this every day"),
     _r("reels_readable_pace", "video", "deck_reel.hold_for", "2026-12-02"),

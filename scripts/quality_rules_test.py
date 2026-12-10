@@ -432,6 +432,17 @@ def replay_captions_readable(ctx):
     expect("captions_readable" not in ids(good["problems"]), good["problems"])
 
 
+def replay_captions_on_the_voice(ctx):
+    # December 10th, 2026: whisper.cpp's word starts put 8 of a velocity post's 19 captions up 4 to 5
+    # frames before their word, and the gate passed it. T1 is now measured on the voice stem.
+    v, m, r, good = ctx.good()
+    early = [dict(c, start=round(c["start"] - 0.15, 2)) for c in captions()]
+    bad = video_gate.check(v, manifest={**m, "captions": early}, review=r, transcript=SCRIPT, skip_transcript=True)
+    why = dict(bad["problems"]).get("captions_on_the_voice", "")
+    expect("frames before its word" in why, bad["problems"])
+    expect("captions_on_the_voice" not in ids(good["problems"]), good["problems"])
+
+
 def replay_reels_readable_pace(ctx):
     import deck_reel
     first_reel = 3.2  # December 2nd, 2026: every slide held 3.2 s and nobody could read it

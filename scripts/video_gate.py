@@ -35,6 +35,8 @@ Rules (ids are the names in scripts/quality_rules.py, each with a replay test):
   frames_look_right                sampled frames are not black, blank or letterboxed
   director_room_before_render      the manifest names an approved plan and its exact hash
   characters_act_the_words         something moves at every planned beat's spoken word
+  captions_on_the_voice            [T1] each caption comes up within 2 frames of its word as the
+                                   voice stem sounds it, never by the aligner's clock
   cut_review_ship                  an agent watched the sampled frames and passed every
                                    watched rule (no slideshow feel, characters tied to the words,
                                    look, anatomy, readable pace) for THIS file
@@ -85,6 +87,17 @@ CAPTION_LINES_MAX = 2                # [T2]
 SAFE_X = (120, 900)                  # [T4] text inside x 120-900 (left edge to right edge)
 SAFE_Y = (240, 1248)                 # [T4] and y 240-1248
 CAPTION_PX = (60, 72)                # [T5] captions 60-72 px, any other text at least 48 px
+CAPTION_FPS = 30
+CAPTION_LEAD_FRAMES = 2              # [T1] a caption appears within 2 frames of its first word
+# Where a word starts, from the voice stem itself (December 10th, 2026). whisper.cpp's word starts run
+# early, so the day's first velocity post had 8 of 19 captions up 4 to 5 frames before their word and
+# the check passed it, having nothing but the aligner to measure with. A word starts where the voice's
+# level, in 10 ms windows every 5 ms, rises to within ONSET_BELOW_DB of its loud level (the 95th
+# percentile window) and holds there ONSET_HOLD_S.
+ONSET_HOP_S = 0.005
+ONSET_BELOW_DB = 28.0
+ONSET_FLOOR_DB = -45.0
+ONSET_HOLD_S = 0.03
 TEXT_PX_MIN = 48
 MOTION_DIFF = 0.6          # mean absolute grey difference (0-255) that counts as motion
 STILL_SHARE_MAX = 0.20     # share of half-second steps with no motion, end card excluded
@@ -242,6 +255,101 @@ def transcribe(path: Path) -> str | None:
 
 
 # ---------------------------------------------------------------- the checks
+
+def voice_level(x: np.ndarray, rate: int) -> tuple[np.ndarray, float]:
+    """The voice's level in dB, a 10 ms window every ONSET_HOP_S, and the level speech crosses [T1]."""
+    x = np.asarray(x, dtype=np.float64)
+    x = x.mean(axis=1) if x.ndim == 2 else x
+    hop, win = max(1, int(rate * ONSET_HOP_S)), max(1, int(rate * 0.01))
+    n = max(0, (len(x) - win) // hop + 1)
+    if n == 0:
+        return np.full(1, -120.0), 0.0
+    sq = np.concatenate([[0.0], np.cumsum(x * x)])
+    idx = np.arange(n) * hop
+    level = 10 * np.log10((sq[idx + win] - sq[idx]) / win + 1e-12)
+    loud = level[level > -70]
+    top = float(np.percentile(loud, 95)) if len(loud) else 0.0
+    return level, max(ONSET_FLOOR_DB, top - ONSET_BELOW_DB)
+
+
+def _voiced(level: np.ndarray, thr: float) -> np.ndarray:
+    """True where the voice is at speech level and stays there ONSET_HOLD_S (a click is not a word)."""
+    k = max(1, int(round(ONSET_HOLD_S / ONSET_HOP_S)))
+    on = level > thr
+    if len(on) < k:
+        return np.zeros(len(on), dtype=bool)
+    run = np.convolve(on.astype(np.int32), np.ones(k, dtype=np.int32), mode="valid") == k
+    return np.concatenate([run, np.zeros(k - 1, dtype=bool)])
+
+
+def onset_after(level: np.ndarray, thr: float, t: float, until: float) -> float | None:
+    """The first time at or after `t`, and before `until`, that the voice starts speaking [T1]."""
+    v = _voiced(level, thr)
+    i0, i1 = max(0, int(math.ceil(t / ONSET_HOP_S - 1e-9))), min(len(v), int(until / ONSET_HOP_S) + 1)
+    hit = np.flatnonzero(v[i0:i1])
+    return (i0 + int(hit[0])) * ONSET_HOP_S if len(hit) else None
+
+
+def speaking_at(level: np.ndarray, thr: float, t: float) -> bool:
+    i = int(round(t / ONSET_HOP_S))
+    return 0 <= i < len(level) and bool(level[i] > thr)
+
+
+def word_onset(level: np.ndarray, thr: float, heard: float, before: float = 1 / CAPTION_FPS,
+               reach: float = 0.2, after: float = 0.35) -> float:
+    """Where a word the aligner placed at `heard` really starts in the voice [T1]. whisper.cpp's starts
+    run early, so search from one frame before it for the energy rise: if the voice is silent there,
+    the first rise; if it is still finishing the word before (it spoke through the 150 ms before), the
+    rise after the first pause that opens within `reach`; if the voice rose inside those 150 ms, the
+    search start. Never earlier than one frame before `heard`, never later than `after` past it, and `heard`
+    itself when the voice shows no rise there (a word run straight on from the last one)."""
+    a, until = max(0.0, heard - before), heard + after
+    if not speaking_at(level, thr, a):
+        got = onset_after(level, thr, a, until)
+        return got if got is not None else heard
+    i = int(round(a / ONSET_HOP_S))
+    back = level[max(0, i - int(0.15 / ONSET_HOP_S)):i]
+    if len(back) and (back <= thr).any():
+        return a                     # the voice rose inside the last 150 ms: this word is already on
+    quiet = np.flatnonzero(level[i:min(len(level), i + int(reach / ONSET_HOP_S) + 1)] <= thr)
+    for q in quiet:
+        got = onset_after(level, thr, (i + int(q)) * ONSET_HOP_S, until)
+        if got is not None:
+            return got
+    return heard
+
+
+def caption_timing(caps: list, voice: np.ndarray, rate: int, fps: int = CAPTION_FPS) -> tuple[list, list]:
+    """[T1] measured on the voice stem, never on the aligner: every caption that comes up in silence
+    must be within CAPTION_LEAD_FRAMES of the voice starting, and wherever the voice starts after a
+    pause a caption must be up within CAPTION_LEAD_FRAMES. Returns (problems, offsets) where offsets
+    are (start, onset, seconds early) for each caption that comes up in silence."""
+    level, thr = voice_level(voice, rate)
+    slack = CAPTION_LEAD_FRAMES / fps + ONSET_HOP_S
+    bad, offsets = [], []
+    spans = sorted((float(c["start"]), float(c["end"]), str(c.get("text", "")).replace("\n", " ")) for c in caps)
+    for s, _, text in spans:
+        if speaking_at(level, thr, s):
+            continue
+        on = onset_after(level, thr, s, s + 1.5)
+        if on is None:
+            bad.append(f"{text[:24]!r} comes up at {s:.2f}s with no word under it")
+            continue
+        offsets.append((round(s, 2), round(on, 3), round(on - s, 3)))
+        if on - s > slack:
+            bad.append(f"{text[:24]!r} comes up at {s:.2f}s, {(on - s) * fps:.1f} frames before its word at {on:.2f}s")
+    v = _voiced(level, thr)
+    gap = int(0.1 / ONSET_HOP_S)
+    for i in np.flatnonzero(v[1:] & ~v[:-1]) + 1:
+        if i < gap or (level[i - gap:i] > thr).any():
+            continue                 # not a start after a pause
+        t = i * ONSET_HOP_S
+        if not any(a <= t + slack and b > t + slack for a, b, _ in spans):
+            late = min((a for a, _, _ in spans if a > t), default=None)
+            bad.append(f"the voice starts at {t:.2f}s with no caption up" +
+                       (f" until {late:.2f}s, {(late - t) * fps:.1f} frames late" if late is not None else ""))
+    return bad, offsets
+
 
 def manifest_for(video: Path) -> dict | None:
     p = video.with_name(video.name + ".render.json")
@@ -543,6 +651,15 @@ def check(video: Path, kind: str = "main", manifest: dict | None = None, review:
                 bad.append(f"{str(t.get('text', 'text'))[:24]!r} is under {TEXT_PX_MIN} px")
         if bad:
             problems.append(("captions_readable", "; ".join(bad[:5])))
+        sv = ((m or {}).get("stems") or {}).get("voice")
+        if caps and sv and Path(sv).is_file():
+            late, offsets = caption_timing(caps, pcm(Path(sv)), SR)
+            facts.update(caption_lead_frames=max((o * CAPTION_FPS for *_, o in offsets), default=0.0))
+            if late:
+                problems.append(("captions_on_the_voice", "; ".join(late[:6])))
+        elif caps:
+            problems.append(("captions_on_the_voice", "the manifest names no voice stem, so no caption "
+                                                      "can be timed against the voice"))
 
     # ---- the plan the cut came from, and the beats acted on the word
     if not m:
