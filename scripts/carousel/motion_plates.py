@@ -46,6 +46,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -55,6 +56,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "scripts" / "shared"))
 import map_check  # noqa: E402  every map is geographically correct (owner, December 9th, 2026)
+sys.path.insert(0, str(REPO / "scripts" / "carousel"))
+import reel_legibility  # noqa: E402  every word in a velocity scene is legible where the Reel puts it (T4, T5)
 RENDER = REPO / ".claude/skills/carousel-engine/render.py"
 HIDE = ".hook, .dek, .kick, .count, .src, .tx-site { visibility: hidden !important; }"
 W, H, FPS = 1080, 1350, 30
@@ -73,7 +76,7 @@ def plate_stem(src: Path) -> str:
 
 
 def render_one(browser, src: Path, out_dir: Path, timeout_ms: int = 45000, seconds: float | None = None,
-               origin: Path | None = None) -> dict:
+               origin: Path | None = None, legibility: bool = False) -> dict:
     """One scene to its moving plate. Never raises: a failure is a record the run reads.
 
     `origin` is the scene as written, before its asset token was resolved: its map verdict is filed
@@ -83,6 +86,8 @@ def render_one(browser, src: Path, out_dir: Path, timeout_ms: int = 45000, secon
     rec = {"scene": src.name, "clip": clip.name, "ok": False, "errors": []}
     page = browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
     page.add_init_script(map_check.HOOK_JS)
+    if legibility:
+        page.add_init_script(reel_legibility.HOOK_JS)
     page.on("pageerror", lambda e: rec["errors"].append(str(e)[:300]))
     t0 = time.time()
     enc = None
@@ -110,6 +115,21 @@ def render_one(browser, src: Path, out_dir: Path, timeout_ms: int = 45000, secon
             rec["errors"].append("the scene defines no window.txMotion.frame(t), so nothing in it can move: "
                                  "rig the parts the story is about and render again")
             return rec
+        if legibility:
+            # T4 and T5 on the scene's own words, at t = 0 with the slide's furniture hidden, before a
+            # frame is encoded: a label too small, too faint or too low is a redraw, never a render.
+            page.evaluate("(t) => window.txMotion.frame(t, {words: false})", 0)
+            texts = reel_legibility.audit_page(page)
+            probe = out_dir / f"{stem}-legibility.png"
+            page.screenshot(path=str(probe), clip={"x": 0, "y": 0, "width": W, "height": H})
+            m = re.search(r"(\d+)$", stem)
+            found = reel_legibility.problems(texts, probe, first=bool(m) and int(m.group(1)) == 1)
+            probe.unlink(missing_ok=True)
+            reel_legibility.write_verdict(out_dir, origin or src, texts, found)
+            rec["legibility"] = {"texts": len(texts), "ok": not found}
+            if found:
+                rec["errors"] += [f"legibility: {p}" for p in found]
+                return rec
         want = seconds or page.evaluate("() => Number(window.txMotion.seconds) || 0") or DEFAULT_SECONDS
         dur = max(2.0, min(MAX_SECONDS, float(want)))
         n = int(round(dur * FPS))
@@ -143,7 +163,8 @@ def render_one(browser, src: Path, out_dir: Path, timeout_ms: int = 45000, secon
     return rec
 
 
-def render_all(scenes: list[Path], out_dir: Path, timeout_ms: int = 45000, seconds: float | None = None) -> dict:
+def render_all(scenes: list[Path], out_dir: Path, timeout_ms: int = 45000, seconds: float | None = None,
+               legibility: bool = False) -> dict:
     render = load_render()
     if render.sync_playwright is None:
         return {"ok": False, "error": "playwright is not installed", "scenes": []}
@@ -158,7 +179,8 @@ def render_all(scenes: list[Path], out_dir: Path, timeout_ms: int = 45000, secon
                 except ValueError as e:
                     recs.append({"scene": s.name, "ok": False, "errors": [str(e)[:300]]})
                     continue
-                recs.append(render_one(browser, resolved, out_dir, timeout_ms, seconds, origin=s))
+                recs.append(render_one(browser, resolved, out_dir, timeout_ms, seconds, origin=s,
+                                       legibility=legibility))
         finally:
             browser.close()
     return {"ok": bool(recs) and all(r["ok"] for r in recs), "scenes": recs,
@@ -234,6 +256,22 @@ MAP_BAD = MAP_SCENE.replace("__LABEL__", 'const [ax, ay] = TXGeo.mark(proj, "Abi
                             'g.font = "30px sans-serif"; g.fillStyle = "#fff"; g.fillText("MIDLAND", ax + 16, ay + 9);')
 
 
+LEGIBLE = """<!doctype html><html><head><style>html,body{margin:0;background:#f5ebd7}
+.hook{position:absolute;top:40px;left:60px;font:700 30px sans-serif;color:#c33}</style></head><body>
+<div class="hook">HIDDEN FURNITURE</div>
+<svg id="s" width="1080" height="1350" viewBox="0 0 1080 1350" style="position:absolute;inset:0">
+ <rect id="desk" x="200" y="600" width="600" height="300" fill="#8a6a4a"/>
+ __LABEL__
+</svg>
+<script>
+window.renderReady = Promise.resolve(true);
+window.txMotion = { seconds: 2, frame: (t) => {
+  document.getElementById('desk').setAttribute('y', 600 + 40 * Math.sin(t * 3)); } };
+</script></body></html>"""
+LABEL_GOOD = '<text x="220" y="360" font-size="60" font-family="sans-serif" fill="#1e1e28">PERMIT DESK</text>'
+LABEL_BAD = '<text x="220" y="1000" font-size="30" font-family="sans-serif" fill="#c8463a">PERMIT DESK</text>'
+
+
 def self_test() -> int:
     bad = 0
 
@@ -284,6 +322,23 @@ def self_test() -> int:
         (t / "maps/scene-03.html").write_text(MAP_GOOD.replace("#e0956a", "#e0956b"))
         ok("...and a map edited after it was measured", any(
             "changed after" in p for p in map_check.reel_problems([t / "maps/scene-03.png"], t / "maps")))
+        # T4 and T5 on a velocity scene's own words (December 10th, 2026): a 30 px red label low on a
+        # cream ground is refused before a frame is encoded, and a 60 px ink label in the band passes.
+        (t / "leg").mkdir()
+        (t / "leg/scene-02.html").write_text(LEGIBLE.replace("__LABEL__", LABEL_GOOD))
+        (t / "leg/scene-03.html").write_text(LEGIBLE.replace("__LABEL__", LABEL_BAD))
+        g = render_all([t / "leg/scene-02.html", t / "leg/scene-03.html"], t / "leg", seconds=2, legibility=True)
+        lg, lb = g["scenes"]
+        ok("a legible label renders, and its verdict is filed clean", lg["ok"] and lg.get("legibility", {}).get("ok")
+           and lg["legibility"]["texts"] >= 1 and not reel_legibility.reel_problems([t / "leg/scene-02.png"], t / "leg"),
+           str(lg)[:600])
+        ok("REPLAY: a 30 px red label low on cream is refused (T4 and T5) before a frame is encoded",
+           not lb["ok"] and any("T5" in e and "px" in e for e in lb["errors"])
+           and any("to 1" in e for e in lb["errors"]) and any("T4" in e for e in lb["errors"])
+           and not (t / "leg/scene-03-plate.mp4").is_file(), str(lb)[:900])
+        (t / "leg/scene-03.png").write_bytes(b"")
+        ok("velocity refuses the scene whose verdict has problems",
+           bool(reel_legibility.reel_problems([t / "leg/scene-03.png"], t / "leg")))
     print("motion_plates self-test:", "PASS" if not bad else f"{bad} FAILED")
     return 1 if bad else 0
 
@@ -295,6 +350,8 @@ def main() -> int:
     ap.add_argument("--out-dir", type=Path)
     ap.add_argument("--seconds", type=float, help="override the scenes' own length")
     ap.add_argument("--timeout-ms", type=int, default=45000)
+    ap.add_argument("--reel-legibility", action="store_true",
+                    help="measure every word the scene draws against T4 and T5 first (velocity scenes)")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
     if a.self_test:
@@ -302,7 +359,7 @@ def main() -> int:
     scenes = list(a.scenes) + (sorted(a.slides_dir.glob("slide-*.html")) if a.slides_dir else [])
     if not scenes or not a.out_dir:
         ap.error("give scenes (or --slides-dir) and --out-dir")
-    r = render_all(scenes, a.out_dir, a.timeout_ms, a.seconds)
+    r = render_all(scenes, a.out_dir, a.timeout_ms, a.seconds, a.reel_legibility)
     print(json.dumps(r))
     return 0 if r["ok"] else 1
 

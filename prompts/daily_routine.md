@@ -975,10 +975,19 @@ TexasAIDispatch repository's craft notes, summarized here so nobody rereads them
   a number made physical (the stack of 9,000 site plans, the dial at 72%), a comparison side by
   side, and one **mechanism scene**, a drawn cutaway in three steps (what goes in, what the AI does,
   what comes out). At least two scenes carry a sourced label, `CLAIM · PER SOURCE` (the claim at most
-  30 characters, the source at most 24).
+  four words, the source at most three, on two lines at the sizes below, so it fits the band).
 - **Image before type.** The picture carries the scene. The words set on it are short: a kicker of
   at most four words and a headline of at most six (playbook T6). The voiceover and caption band
-  carry the rest.
+  carry the rest. The Reel does not show the kicker (it is never spoken, playbook P4).
+- **Words drawn inside a scene pass T4 and T5 on the first draft (December 10th, 2026: that day's
+  drafts hard failed on 20 to 40 px prop labels, red on cream at 3.7 to 1, and labels under y 1248).**
+  Every label is 1 to 4 words, at least 56 px in the 1080 by 1350 scene and a key number at least
+  96 px, solid ink with 4.5 to 1 or more against the ground it sits on (dark ink on a light ground or
+  near white on a dark one; never red, orange or a mid tone on cream), placed inside scene x 150 to
+  870 and y 230 to 520 (the scene's band the Reel shows between y 240 and 1248), never in the lower
+  part of the picture. Render the scenes with `motion_plates.py --reel-legibility`, which measures
+  every word the scene draws (HTML, SVG or canvas) and refuses a scene that breaks one, and
+  `velocity.py reel` refuses a scene without a clean verdict (from the December 11th nightly run).
 - **The subject fills a third to two thirds of the frame**, and faces, type and the point of the
   action stay clear of the caption band.
 - **First frame already moving**, a short hook question about that picture (at most eight words),
@@ -1013,7 +1022,7 @@ Kevin MacLeod track with its credit on the end card (or, on the one post a day w
 says `"lyria": true`, a fresh Lyria beat with no credit), carries the Gemini TTS voiceover wherever
 deck_reel narrates, and writes the silent Pinterest cut and the Facebook copy with their sidecars.
 Every scene is drawn rigged (`window.txMotion`) and rendered moving with
-`python3 scripts/carousel/motion_plates.py out/velocity/<day>/<n>/scene-*.html --out-dir out/velocity/<day>/<n>`
+`python3 scripts/carousel/motion_plates.py out/velocity/<day>/<n>/scene-*.html --out-dir out/velocity/<day>/<n> --reel-legibility`
 before `reel`, and the finished reel goes through `scripts/video_fix.py check` and its fix loop
 (EVERY TEXAS VIDEO PASSES THE SOUND AND MOTION CHECK, above) before review; a fix rebuilds with
 `reel ... --fix out/velocity/<day>/<n>/fix.json`.

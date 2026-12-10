@@ -677,8 +677,27 @@ def reel(slides, out, copy, plates_dir, track: dict, pinterest_out=None, mix: di
         elif over:
             print("velocity: over budget (refused from " + BUDGET_FROM.isoformat() + "): " + "; ".join(over),
                   file=sys.stderr)
+    # T4 and T5 on the words drawn inside each scene (December 10th, 2026): motion_plates.py
+    # --reel-legibility measures them in the browser and files a verdict beside each plate.
+    sys.path.insert(0, str(REPO / "scripts" / "carousel"))
+    import reel_legibility
+    unreadable = reel_legibility.reel_problems([Path(x) for x in slides], Path(plates_dir) if plates_dir else None)
+    if budget_enforced():
+        problems += unreadable
+    elif unreadable:
+        print("velocity: scene words not yet held to T4 and T5 (refused from " + BUDGET_FROM.isoformat() + "): "
+              + "; ".join(unreadable[:4]), file=sys.stderr)
     if problems:
         raise SystemExit("velocity: the video is under the hero-post bar\n- " + "\n- ".join(problems))
+    if copy and budget_enforced():
+        # P4: the kicker is never spoken, so the Reel does not set it over the art; its words would sit on
+        # screen with no voice carrying them. The headline (read aloud) and the caption band stay.
+        unspoken = dict(copy_doc)
+        slides_doc = copy_doc.get("slides")
+        rows_doc = slides_doc.values() if isinstance(slides_doc, dict) else (slides_doc or [])
+        unspoken["slides"] = [{**r, "kicker": ""} for r in rows_doc]
+        copy = Path(copy).parent / "copy_reel.json"
+        copy.write_text(json.dumps(unspoken, indent=1))
     record = dict(track)
     record.setdefault("licence", "CC BY 4.0")
     deck_reel.pick_track = lambda day, lane="deck", registry=None: record
