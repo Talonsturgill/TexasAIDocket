@@ -191,6 +191,7 @@ def approve(folder: Path, edition_id: str) -> dict:
     copy = json.loads((folder / "copy.json").read_text())
     scenes = scene_files(folder)
     problems = scene_problems(scenes, copy, folder)
+    problems += story_stakes_problems(copy, velocity_day(edition_id))
     review_path = folder / "review.json"
     problems += review_problems(json.loads(review_path.read_text()) if review_path.is_file() else {}, len(scenes))
     heroes = sorted(p for p in folder.glob("hero.*") if p.suffix.lower() in {".png", ".jpg", ".jpeg"})
@@ -228,6 +229,11 @@ def still(folder: Path, edition_id: str, cause: str, note: str, now: datetime | 
         raise SystemExit(f"velocity: still --cause must be one of {sorted(STILL_CAUSES)}")
     if len(note.strip()) < SHORT_NOTE_MIN:
         raise SystemExit(f"velocity: still --note names what failed and what was tried ({SHORT_NOTE_MIN} characters or more)")
+    copy_path = folder / "copy.json"
+    stakes = story_stakes_problems(json.loads(copy_path.read_text()) if copy_path.is_file() else {},
+                                   velocity_day(edition_id))
+    if stakes:
+        raise SystemExit("velocity: still refused\n- " + "\n- ".join(stakes))
     review_path = folder / "review.json"
     review = json.loads(review_path.read_text()) if review_path.is_file() else {}
     if not str(review.get("reviewer", "")).strip():
@@ -267,6 +273,11 @@ def target_day(now: datetime) -> Date:
     plans tomorrow; a run that slipped past midnight plans the day it is in."""
     local = post_windows.to_local(now.astimezone(timezone.utc))
     return local.date() + timedelta(days=1) if local.hour >= 18 else local.date()
+
+
+def velocity_day(edition_id: str) -> Date | None:
+    m = re.fullmatch(r"velocity-(\d{4}-\d{2}-\d{2})-\d", str(edition_id))
+    return Date.fromisoformat(m.group(1)) if m else None
 
 
 def edition(day: Date, n: int) -> str:
@@ -436,6 +447,70 @@ def reserved_hits(copy: dict, today: Date | None = None, path: Path | None = Non
     return hits
 
 
+# THE STORY MATTERS (owner, December 9th, 2026: "make that part of the requirement... the story
+# matters. It's relevance matters. Timing matters."). The sister brand's best post of the week was a
+# plain photo about a power line and what it means for local power bills (25,177 people on
+# Facebook against 9 to 21 for its other photo posts); its weakest were policy stories that said
+# nothing about who pays or gains. So every velocity post names, in `copy.json` under `story`, what
+# it touches in Texans' lives, who in Texas is affected and how, and the date of its newest source.
+# check-copy, approve and still all refuse a post without them. The slot side of timing is already
+# code: the upload helper schedules every velocity post only inside VELOCITY_WINDOWS
+# (scripts/post_windows.py), the Central-time hours each platform's Texas audience is online.
+STAKES = {
+    "money": "what Texans pay, earn, owe or are taxed",
+    "power": "the grid, power bills, outages, data center load",
+    "jobs": "hiring, layoffs, wages, the work people do",
+    "schools": "students, teachers, school districts, universities",
+    "land_water": "land, water, ranches, farms, where things get built",
+    "local_fight": "a vote, lawsuit, permit or city or county fight people are taking sides in",
+}
+STORY_FRESH_DAYS = 7      # the widened pass; the first pass looks at the last 72 hours
+WHO_MIN = 40
+
+
+def _texas_names() -> set[str]:
+    try:
+        data = json.loads((REPO / "assets" / "geo" / "tx-gazetteer.json").read_text())
+    except (OSError, ValueError):
+        return set()
+    places = data.get("places")
+    names = places.keys() if isinstance(places, dict) else (p.get("name", "") for p in places or [] if isinstance(p, dict))
+    return {n.split(" (")[0].lower() for n in names if len(n.split(" (")[0]) >= 4}
+
+
+def story_stakes_problems(copy: dict, day: Date | None = None, names: set[str] | None = None) -> list[str]:
+    story = copy.get("story") if isinstance(copy, dict) else None
+    if not isinstance(story, dict):
+        return ["copy.json has no `story` {stakes, who, source_date}: name what this story touches in "
+                "Texans' lives (" + ", ".join(STAKES) + "), who in Texas is affected and how, and the "
+                "date of its newest source"]
+    found = []
+    stakes = story.get("stakes")
+    if not isinstance(stakes, list) or not stakes or any(s not in STAKES for s in stakes):
+        found.append("story.stakes is one or more of " + ", ".join(STAKES) + "; a story that touches none "
+                     "of them is not a velocity story, pick another")
+    who = str(story.get("who") or "").strip()
+    low = who.lower()
+    names = _texas_names() if names is None else names
+    if len(who) < WHO_MIN:
+        found.append(f"story.who is one plain sentence ({WHO_MIN} characters or more) on who in Texas is "
+                     "affected and how")
+    elif "texa" not in low and not any(re.search(r"\b" + re.escape(n) + r"\b", low) for n in names):
+        found.append("story.who names no Texans and no Texas place")
+    try:
+        src = Date.fromisoformat(str(story.get("source_date")))
+    except ValueError:
+        found.append("story.source_date is the newest source's date, YYYY-MM-DD")
+    else:
+        today = day or datetime.now(timezone.utc).date()
+        if src > today:
+            found.append(f"story.source_date {src} is after {today}")
+        elif (today - src).days > STORY_FRESH_DAYS:
+            found.append(f"the newest source is {(today - src).days} days old; a velocity story is from "
+                         f"the last {STORY_FRESH_DAYS} days")
+    return found
+
+
 def lane_copy_check(copy: dict, today: Date | None = None) -> dict[str, list[str]]:
     """check-copy for a velocity post: the copy rules plus the reserved one-off stories. The one-off
     posts themselves run check_copy alone (the story kit), since they are the stories held."""
@@ -443,6 +518,9 @@ def lane_copy_check(copy: dict, today: Date | None = None) -> dict[str, list[str
     held = reserved_hits(copy, today)
     if held:
         out["reserved"] = held
+    stakes = story_stakes_problems(copy, today)
+    if stakes:
+        out["stakes"] = stakes
     return out
 
 
@@ -894,6 +972,25 @@ def self_test() -> int:
     ok("an unrelated story is not held", not reserved_hits(clean, Date(2026, 12, 7)))
 
 
+    # The story matters (owner, December 9th): stakes, who and freshness, replaying the week's posts.
+    day = Date(2026, 12, 10)
+    names = {"abilene", "austin", "galveston"}
+    grid = {"story": {"stakes": ["power", "money"], "source_date": "2026-12-08",
+                      "who": "Households on the ERCOT grid around Abilene, whose bills carry the new data center's load."}}
+    ok("a story with a stake, a Texan who and a fresh source passes", story_stakes_problems(grid, day, names) == [])
+    ok("a post with no story block is refused", bool(story_stakes_problems({"platforms": {}}, day, names)))
+    novelty = {"story": {"stakes": ["innovation"], "source_date": "2026-12-08",
+                         "who": "AI researchers everywhere get a new benchmark to argue about this week."}}
+    bad = story_stakes_problems(novelty, day, names)
+    ok("a novelty story with no Texas stake is refused (stakes and who)",
+       any("stakes" in b for b in bad) and any("no Texans" in b for b in bad))
+    stale = json.loads(json.dumps(grid)); stale["story"]["source_date"] = "2026-11-30"
+    ok("a ten day old source is refused", any("days old" in b for b in story_stakes_problems(stale, day, names)))
+    ok("a place name alone counts as Texas", story_stakes_problems(
+        {"story": {"stakes": ["local_fight"], "source_date": "2026-12-09",
+                   "who": "Galveston residents split on police using AI on cold cases at Tuesday's council vote."}},
+        day, names) == [])
+
     with tempfile.TemporaryDirectory() as tmp:
         root, d = Path(tmp), Date(2026, 12, 8)
         none_made = owed(d, lambda eid: [], root)
@@ -927,6 +1024,9 @@ def self_test() -> int:
         review = {"reviewer": "velocity-reviewer", "hero": clean,
                   "scenes": [{"n": 1, **clean}, {"n": 2, "verdict": "fail", "ai_tells": ["warped hands"], "story_specific": True}]}
         (post / "review.json").write_text(json.dumps(review))
+        (post / "copy.json").write_text(json.dumps({"story": {
+            "stakes": ["power", "money"], "source_date": "2026-12-08",
+            "who": "Households on the ERCOT grid around Abilene, whose bills carry the new data center's load."}}))
         note = "Gemini voice returned 402 three times; the reel cannot be voiced tonight, so the pictures go."
         try:
             still(post, "velocity-2026-12-09-2", "weak", note)
