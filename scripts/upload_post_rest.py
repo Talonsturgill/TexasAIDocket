@@ -383,7 +383,9 @@ NEW_OPTIONS = {
     'discord': {'discord_alt_text'},
 }
 # Public text options and their character limits. Every one obeys the copy rules.
-NEW_TEXT_OPTIONS = {'threads_alt_text': 1000, 'bluesky_alt_text': 2000, 'pinterest_description': 800,
+# The Pinterest description cap is Upload-Post's own (maxLength=500), kept in one place in the gate.
+NEW_TEXT_OPTIONS = {'threads_alt_text': 1000, 'bluesky_alt_text': 2000,
+                    'pinterest_description': caption_gate.BODY_LIMIT['pinterest'],
                     'pinterest_alt_text': 500, 'discord_alt_text': 1024}
 NEW_IMAGE_SUFFIXES = {'.jpg', '.jpeg', '.png'}
 NEW_VIDEO_SUFFIXES = {'.mp4', '.mov'}
@@ -426,7 +428,7 @@ PIN_MIN_CONTRAST = 4.5
 PIN_MIN_TITLE_PX = 64
 PIN_BUILDER = 'scripts/pinterest_pin.py'
 PIN_TITLE_LENGTH = (40, 100)
-PIN_DESCRIPTION_LENGTH = (150, 800)
+PIN_DESCRIPTION_LENGTH = (150, caption_gate.BODY_LIMIT['pinterest'])
 PIN_LEAD = 40  # Pinterest often shows only the first 40 characters of a title
 PIN_DESCRIPTION_KEYWORDS = 3
 PIN_HYPE = re.compile(r'\b(?:breaking|just in|you won.?t believe|click|must see|link in bio)\b', re.I)
@@ -1347,6 +1349,18 @@ def _build(manifest):
                     '(run velocity.py approve after the review)')
     require(isinstance(manifest['title'], str) and manifest['title'].strip(), 'title/caption required')
     options = dict(manifest.get('options', {}))
+    raw_options = dict(options)
+    if platform == 'pinterest' and isinstance(options.get('pinterest_description'), str):
+        # Upload-Post refuses a Pinterest description over 500 characters, after every other platform
+        # of the story has gone (velocity post 3, December 9th, 2026). A long one is shortened here,
+        # whole sentences at a time and never a caveat, before any check or send.
+        limit = caption_gate.BODY_LIMIT['pinterest']
+        before = options['pinterest_description']
+        after = caption_gate.fit(before, limit, caption_gate.FIT_PROTECT['pinterest'])
+        if after != before.strip():
+            print('shortened the Pinterest description from ' + str(len(before.strip())) + ' to ' +
+                  str(len(after)) + ' characters (Pinterest takes ' + str(limit) + ')', file=sys.stderr)
+            options['pinterest_description'] = raw_options['pinterest_description'] = after
     allowed = NEW_OPTIONS[platform] | {'first_comment'} if platform in NEW_PLATFORMS else OPTIONS[kind]
     require(options.keys() <= allowed, 'unsupported REST option')
     require(all(isinstance(v, (str, bool, int)) for v in options.values()), 'options must be scalar values')
@@ -1393,7 +1407,7 @@ def _build(manifest):
         options.pop('first_comment', None)
 
     x_contract(platform, placement, kind, media, manifest['title'], options, manifest['segment_index'])
-    new_platform_contract(platform, placement, kind, media, manifest['title'], options, manifest.get('options', {}))
+    new_platform_contract(platform, placement, kind, media, manifest['title'], options, raw_options)
 
     def fixed(key, value):
         require(key not in options or options[key] == value, 'conflicting placement/account option: ' + key)
