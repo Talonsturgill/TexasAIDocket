@@ -131,6 +131,7 @@ jobs:
           python3 scripts/pacing_test.py
           python3 scripts/upload_post_state_test.py
           python3 scripts/velocity/velocity.py --self-test
+          python3 scripts/reel_sfx.py --self-test
           # The seven day story rule (owner, December 7th, 2026) replays the repeats of Nov 30 to Dec 7.
           python3 scripts/story_guard.py self-test
           python3 scripts/platform_coverage.py self-test

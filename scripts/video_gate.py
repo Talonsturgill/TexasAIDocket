@@ -527,9 +527,14 @@ def check(video: Path, kind: str = "main", manifest: dict | None = None, review:
                         problems.append(("voice_clear_over_ducked_music",
                                          f"in one {VOICE_WINDOW_S:.0f} s stretch the voice sits only {floor:.1f} dB "
                                          "over the music"))
-                    n2 = min(len(audio), len(v), len(mu))
+                    sx = stems.get("sfx")
+                    fx = pcm(Path(sx)) if sx and Path(sx).is_file() else None
+                    n2 = min([len(audio), len(v), len(mu)] + ([len(fx)] if fx is not None else []))
                     if n2 > SR:
-                        X = np.stack([v[:n2], mu[:n2]], axis=1).astype(np.float64)
+                        # The planned effects are their own stem (scripts/reel_sfx.py), so the master
+                        # is rebuilt from voice, music and effects; anything else in it is a stray.
+                        X = np.stack([v[:n2], mu[:n2]] + ([fx[:n2]] if fx is not None else []),
+                                     axis=1).astype(np.float64)
                         coef, *_ = np.linalg.lstsq(X, audio[:n2].astype(np.float64), rcond=None)
                         res = audio[:n2] - (X @ coef).astype(np.float32)
                         rdb = db(res) - db(audio[:n2])

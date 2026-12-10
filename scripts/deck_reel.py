@@ -789,7 +789,7 @@ def voice_activity(v: np.ndarray, rate: int) -> np.ndarray:
 
 def mix_voice(music_raw: Path, voice: np.ndarray, out: Path, tmp: Path,
               pinterest_out: Path | None = None, duck_db: float = DUCK_UNDER_VOICE_DB,
-              between_db: float = MUSIC_BETWEEN_DB) -> dict:
+              between_db: float = MUSIC_BETWEEN_DB, sfx: np.ndarray | None = None) -> dict:
     """Voice on top, music ducked under it, mastered to LUFS behind a limiter. `duck_db` and
     `between_db` default to the house mix; a sound work order (scripts/video_fix.py) lowers them."""
     music, rate = read_wav(music_raw)
@@ -803,6 +803,18 @@ def mix_voice(music_raw: Path, voice: np.ndarray, out: Path, tmp: Path,
     rel_db = between_db + (duck_db - between_db) * duck
     gain = 10 ** ((v_lufs - m_lufs + rel_db) / 20)
     mixed = music * gain[:, None] + voice[:, None]
+    fx = None
+    if sfx is not None and np.any(sfx):
+        # The planned effects (scripts/reel_sfx.py), under the voice: their sounding parts sit
+        # EFFECT_UNDER_VOICE_DB under the voice's speaking level, in the middle of both channels.
+        import reel_sfx
+        fx = np.zeros(n, dtype=np.float32)
+        fx[:min(n, len(sfx))] = sfx[:n]
+        on_v, on_f = np.abs(voice) > 1e-3, np.abs(fx) > 1e-3
+        rv = float(np.sqrt(np.mean(voice[on_v] ** 2))) if on_v.any() else 0.1
+        rf = float(np.sqrt(np.mean(fx[on_f] ** 2))) if on_f.any() else 1.0
+        fx = fx * (rv / max(rf, 1e-6) * 10 ** (reel_sfx.EFFECT_UNDER_VOICE_DB / 20))
+        mixed = mixed + fx[:, None]
     master = LUFS - lufs_of(mixed, rate, tmp)
     wav = tmp / "mix.wav"
     write_wav(wav, mixed * 10 ** (master / 20), rate)
@@ -812,6 +824,8 @@ def mix_voice(music_raw: Path, voice: np.ndarray, out: Path, tmp: Path,
     k = 10 ** (master / 20)
     write_wav(tmp / "stem_voice.wav", np.repeat(voice[:, None], 2, axis=1) * k, rate)
     write_wav(tmp / "stem_music.wav", music * gain[:, None] * k, rate)
+    if fx is not None:
+        write_wav(tmp / "stem_sfx.wav", np.repeat(fx[:, None], 2, axis=1) * k, rate)
     if pinterest_out:
         vo = np.repeat(voice[:, None], 2, axis=1)
         g = LUFS - lufs_of(vo, rate, tmp)
@@ -819,7 +833,10 @@ def mix_voice(music_raw: Path, voice: np.ndarray, out: Path, tmp: Path,
         write_wav(wav_p, vo * 10 ** (g / 20), rate)
         run(["ffmpeg", "-y", "-v", "error", "-i", str(wav_p), "-af", "alimiter=limit=0.70:level=false",
              "-c:a", "aac", "-b:a", "192k", str(pinterest_out)])
-    return {"music_under_voice_db": duck_db, "music_between_lines_db": between_db}
+    out_facts = {"music_under_voice_db": duck_db, "music_between_lines_db": between_db}
+    if fx is not None:
+        out_facts["sfx_under_voice_db"] = reel_sfx.EFFECT_UNDER_VOICE_DB
+    return out_facts
 
 
 def narrate(rows: list[dict], read_holds: list[float], synth=None, transcribe=None,
@@ -1653,10 +1670,20 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
         audio_p = None
         mix_facts = {}
         voice_spans = []
+        sfx_cues, sfx_reason = [], "no scene plan for this Reel"
+        if spoken and room_plan and Path(room_plan).is_file():
+            # The plan's effects, on their shots' action peaks as the voice says the peak words (A7).
+            import reel_sfx
+            said = [{"word": w.text, "start": w.t0} for pg in pages for w in pg.words]
+            sfx_cues, sfx_reason = reel_sfx.cues(json.loads(Path(room_plan).read_text()), said)
         if spoken:
             audio = tmp / "mix.m4a"
             audio_p = tmp / "voice.m4a"   # Pinterest takes it alone, Facebook under its own bed
-            mix_facts = mix_voice(tmp / "music_raw.wav", vt, audio, tmp, audio_p, duck_db, between_db)
+            fx = None
+            if sfx_cues:
+                import reel_sfx
+                fx = reel_sfx.track(sfx_cues, len(vt), reel_voice.RATE)
+            mix_facts = mix_voice(tmp / "music_raw.wav", vt, audio, tmp, audio_p, duck_db, between_db, fx)
             voice_spans = [(round(a, 2), round(b, 2)) for a, b in speech_runs(vt, reel_voice.RATE, gap=0.35)]
 
         def encoder(dest: Path) -> subprocess.Popen:
@@ -1717,7 +1744,7 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
         # The music-free copy: the voice alone when the Reel is narrated, silence when it is not.
         # Pinterest takes it as is.
         stems = {}
-        for name in ("voice", "music", "bed"):
+        for name in ("voice", "music", "bed", "sfx"):
             if (tmp / f"stem_{name}.wav").is_file():
                 dest = out.with_name(f"{out.stem}.{name}.wav")
                 shutil.copyfile(tmp / f"stem_{name}.wav", dest)
@@ -1745,6 +1772,7 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
                           "moving": [bool(sc.clip) for sc in scenes]},
              "mix": {"duck_db": duck_db, "between_db": between_db, "fade_in": fade_in,
                      "music_lead_trimmed_s": music_lead},
+             "sfx": ({"cues": sfx_cues} if sfx_cues else {"cues": [], "reason": sfx_reason}),
              # A9: where the bed joins the music's own outro and where its final hit lands.
              "music_ending": {k: v for k, v in bed_facts.items() if k != "lead_s"},
              "audio": any(s["codec_type"] == "audio" for s in meta["streams"]),
@@ -1845,6 +1873,7 @@ def render_manifest(lane: str, spoken: dict | None, voice_spans: list, stems: di
          "take": take, "captions": caps, "text": text, "end_card_start": None,
          "music": music.get("id", music.get("source")) if isinstance(music, dict) else str(music),
          "beats": [{"id": f"slide{i + 1}", "at_s": round(st, 2)} for i, st in enumerate(starts) if i],
+         "sfx_cues": [c["at_s"] for c in (facts.get("sfx") or {}).get("cues", [])],
          "text_boxes": "measured" if rows else "whole released slides, boxes not measured"}
     if plan and Path(plan).is_file():
         import director_room
@@ -2058,6 +2087,44 @@ def selftest() -> int:
               "aligned" in cap["timing"] or "modelled" in cap["timing"])
         check("the band sits in the feed safe area x 70 to 918, bottom 1396 at 1080x1920",
               (CAP_LEFT, SAFE_RIGHT, CAP_BOTTOM, SAFE_BOTTOM) == (120, 900, 1240, 1248) and 72 >= CAP_SIZE >= CAP_MIN_SIZE == 60)
+        # The planned effects (December 10th, 2026: planned in every scene plan, mixed in none). Each lands on
+        # its shot's peak word as the voice says it, under the voice, on a stem of its own.
+        fx_plan = {"beats": [{"beat_id": f"b{i}", "lines": [{
+            "line_id": f"L{i}", "text": line, "accent_word": line.split()[2],
+            "shots": [{"shot_id": f"s{i}", "action": {"peak_word": line.split()[2]},
+                       "sound": [{"type": "sfx", "what": ("pen tap", "whoosh", "soft chime")[i % 3],
+                                  "why": "lands the action on its word"}]}]}]} for i, line in enumerate(vo["lines"])]}
+        (t / "fx_plan.json").write_text(json.dumps(fx_plan))
+        fxr = build(slides, t / "reel8.mp4", t / "copy.json", plates, Date(2026, 12, 3),
+                    voice_synth=reel_voice.stub_synth, room_plan=t / "fx_plan.json")
+        cues_got = fxr["sfx"]["cues"]
+        check(f"every planned effect is placed on its shot's peak word ({[c['at_s'] for c in cues_got]})",
+              len(cues_got) == len(vo["lines"]) and (t / "reel8.sfx.wav").is_file()
+              and json.loads((t / "reel8.mp4.render.json").read_text())["sfx_cues"] == [c["at_s"] for c in cues_got])
+        fxs, fr = read_wav(t / "reel8.sfx.wav")
+        onsets = [int(np.argmax(np.abs(fxs[int(c["at_s"] * fr) - fr // 10:, 0]) > 1e-3)) - fr // 10
+                  for c in cues_got]
+        check(f"each effect sounds on its cue, within a frame (A7) ({[round(o / fr, 3) for o in onsets]})",
+              all(abs(o) / fr <= 1 / FPS for o in onsets))
+        import video_gate
+        mix8, vs8, ms8, fx8 = (video_gate.pcm(t / f) for f in ("reel8.mp4", "reel8.voice.wav", "reel8.music.wav",
+                                                               "reel8.sfx.wav"))
+        k8 = min(len(mix8), len(vs8), len(ms8), len(fx8)) - 400
+
+        def resid(cols):    # at the encoder's own delay, found by the best fit within 25 ms
+            best = 0.0
+            for lag in range(0, 400, 2):
+                X = np.stack([c[:k8] for c in cols], axis=1).astype(np.float64)
+                y = mix8[lag:lag + k8].astype(np.float64)
+                coef, *_ = np.linalg.lstsq(X, y, rcond=None)
+                best = min(best, video_gate.db((y - X @ coef).astype(np.float32)) - video_gate.db(y.astype(np.float32)))
+            return best
+        with_fx, without = resid([vs8, ms8, fx8]), resid([vs8, ms8])
+        check(f"the master rebuilds from voice, music and effects ({with_fx:.1f} dB), not from voice and music "
+              f"alone ({without:.1f} dB)",
+              with_fx <= video_gate.RESIDUAL_MAX_DB and with_fx < without - 1)
+        check("the effects sit under the voice",
+              rms_db(fx8[np.abs(fx8) > 1e-3]) < rms_db(vs8[np.abs(vs8) > 1e-3]))
         # Every spoken word is on a page, in order.
         starts_t = [sum(h - FADE for h in nv["holds"][:i]) for i in range(len(nv["holds"]))]
         vo_full = {"lines": vo["lines"],
