@@ -1,7 +1,7 @@
 {
   "_spec": {
     "version": 1,
-    "generated": "2026-12-09",
+    "generated": "2026-12-10",
     "note": "One row per source url. ETag and Last-Modified drive the next conditional request, hash short circuits the text comparison, and proven records which claim quotes have been located here, which is what tells a real change apart from a page this check cannot read."
   },
   "sources": {
@@ -527,8 +527,8 @@
     },
     "https://communityimpact.com/keller-roanoke-northeast-fort-worth/government/fort-worth-city-council-approves-steps-to-start-moratorium-process-on-data-centers/": {
       "etag": null,
-      "last_modified": "Mon, 07 Dec 2026 05:10:16 GMT",
-      "hash": "b81bd50265312e7d6f4e6c538dc632f632cac2c3bf385d6ca40180f7522928ef",
+      "last_modified": "Thu, 10 Dec 2026 05:08:56 GMT",
+      "hash": "9b52d0c5cec674dc565bea10f36b850441ecc300a0ab9cfb4cf91f9da6166b5a",
       "proven": [
         "tx-2026-0062-c1"
       ]
@@ -543,8 +543,8 @@
     },
     "https://communityimpact.com/pflugerville-hutto/election/in-early-voting-pflugerville-voters-support-all-but-4-city-charter-amendments/": {
       "etag": null,
-      "last_modified": "Wed, 09 Dec 2026 05:09:27 GMT",
-      "hash": "96ef0d2498c6595dd474eabd958204e028f753fc244b657114db79563d0d7638",
+      "last_modified": "Thu, 10 Dec 2026 05:08:56 GMT",
+      "hash": "cc00942919bb1b7bd9c6ef75791833586e1c0689c7342deeb9f58925b1aab8b4",
       "proven": [
         "tx-2026-0075-c6",
         "tx-2026-0075-c7"
@@ -614,7 +614,7 @@
     "https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php": {
       "etag": null,
       "last_modified": null,
-      "hash": "b822ce32f51bb01aac4ed4e1e4889f4194f3ce72354049a1286cc426adedbca0",
+      "hash": "a4f710c38a3e37891e9a91e24c7b824887bf1ae072d73dc8abbde49325b95b48",
       "proven": [
         "tx-2026-0301-c8",
         "tx-2026-0301-c9"
@@ -675,8 +675,8 @@
     },
     "https://crusoe.ai/resources/newsroom/blue-energy-and-crusoe-partner-to-develop-nuclear-powered-ai-data-center": {
       "etag": null,
-      "last_modified": "Fri, 04 Dec 2026 19:20:01 GMT",
-      "hash": "bed73548f66794e87f9ef5887d9ec17972ddee5bde6ed4f2390eaf18200f752a",
+      "last_modified": "Tue, 08 Dec 2026 18:49:49 GMT",
+      "hash": "2eb28c2f2097d7ca2908d3cb79d7b8291e621dff5193d552967924d05e971d57",
       "proven": [
         "tx-2026-0280-c5",
         "tx-2026-0280-c6"
@@ -710,7 +710,7 @@
     "https://datacenterdynamics.com/en/news/crusoe-files-for-48bn-data-center-campus-in-jayton-texas": {
       "etag": null,
       "last_modified": null,
-      "hash": "0dfe34b1b362e2a4a2a2ad798dd6a7650e9a5cff8f7b50029e5cc556286358e9",
+      "hash": "29e829c33072f61f41e6a1f15ff927673a3ffc540763b316d1c96cc32f206350",
       "proven": [
         "tx-2026-0302-c9"
       ]
@@ -1409,8 +1409,8 @@
     },
     "https://lubbocklights.com/lubbock-council-delays-data-center-rules-advances-water-reservation-fee/": {
       "etag": null,
-      "last_modified": "Wed, 09 Dec 2026 04:57:21 GMT",
-      "hash": "c4abcccc6f3bd00646bfbf98b7d4bed3baf035f538ce22ce83c2f8710debdd94",
+      "last_modified": "Thu, 10 Dec 2026 05:09:03 GMT",
+      "hash": "06e040f92e5b1f8530ccca2475d3bbfa736b4b2ada16f835aa6f3d68a90e66a4",
       "proven": [
         "tx-2026-0138-c10",
         "tx-2026-0138-c11",
@@ -1866,7 +1866,7 @@
     "https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx": {
       "etag": null,
       "last_modified": null,
-      "hash": "012fcaa00eacf60ad3c9428aa17af96a93cdb81a4e35ec4b83335bf26169f861",
+      "hash": "d61b202e065411628908a61c87003a92435a4df5622b965035361812074402b2",
       "proven": [
         "tx-2026-0002-c12",
         "tx-2026-0002-c4",
@@ -1990,8 +1990,8 @@
     },
     "https://senate.texas.gov/cmte.php?c=640": {
       "etag": null,
-      "last_modified": "Sun, 06 Dec 2026 12:00:00 GMT",
-      "hash": "b2f28d07f3a34cf359df5c739cf14748290c03644d80db47107d3dd4d073bdf0",
+      "last_modified": "Wed, 09 Dec 2026 12:00:00 GMT",
+      "hash": "d2760cf00f01166c1c7b45b0ba0a505c2f2bc431ad41d7ef0253f46cb476ba5b",
       "proven": [
         "tx-2026-0077-c10",
         "tx-2026-0077-c11",
@@ -2757,9 +2757,9 @@
       ]
     },
     "https://www.austintexas.gov/council/2026/20260827-reg": {
-      "etag": "W/\"1796792986-gzip\"",
-      "last_modified": "Wed, 09 Dec 2026 05:09:46 GMT",
-      "hash": "36a9b2e8a4a2d7d119a973a58fc9883e75b706903fd69a2ad942b5c9d3f68eff",
+      "etag": "W/\"1796879348-gzip\"",
+      "last_modified": "Thu, 10 Dec 2026 05:09:08 GMT",
+      "hash": "ff52d83b841f31347093c33a0c283edf33d1480ffa41bfa280c2cd7040830b25",
       "proven": [
         "tx-2026-0106-c1",
         "tx-2026-0106-c2",
@@ -3076,7 +3076,7 @@
     "https://www.ercot.com/services/comm/mkt_notices/M-B091426-01": {
       "etag": null,
       "last_modified": null,
-      "hash": "47c23ad8fbbfb083fc42a519ba58e4c22e3a0f264a2561e4a7e494529e827c4c",
+      "hash": "09207e9e09756d44dcaa3632db813108e94cf47e764cc4f4d7151307a6d32ac0",
       "proven": [
         "tx-2026-0172-c1",
         "tx-2026-0172-c10",
@@ -3093,7 +3093,7 @@
     "https://www.ercot.com/services/comm/mkt_notices/M-B112026-01": {
       "etag": null,
       "last_modified": null,
-      "hash": "bd11c81ff92fc199c1cbe2ad21373ce6bb3179b866f66ed4011692dfeed0fb9d",
+      "hash": "39063e1649a991c2b275d86bbbadb4191cba76b1fdd0829652b4fd6d913e3b1c",
       "proven": [
         "tx-2026-0262-c1",
         "tx-2026-0262-c2",
@@ -3126,9 +3126,9 @@
       ]
     },
     "https://www.expansionsolutionsmagazine.com/texamericas-center-and-potentia-development-project-big-pine-texas/": {
-      "etag": "\"41823-1796775207;;;\"",
+      "etag": "\"63112-1796852809;;;\"",
       "last_modified": null,
-      "hash": "ce25088431753210e23bc86e690026f7e70fa187216fb1a3d436758f217eec2d",
+      "hash": "26ea35dfdeae1dac40e1af893f66d2c8c55cbe7d0b7cd09f98a175081cbe26f8",
       "proven": [
         "tx-2026-0314-c5",
         "tx-2026-0314-c7"
@@ -3220,7 +3220,7 @@
     "https://www.fortworthtexas.gov/government/top-govt-topics/data-centers": {
       "etag": null,
       "last_modified": null,
-      "hash": "fd6d981b6318e049ca18f2595a98bf775e6f8448838abe3fd56b993e2d8c639b",
+      "hash": "ca8eaacba765eef8995749f59cd69a8150c65dff432d5698869cd157126311cc",
       "proven": [
         "tx-2026-0062-c10",
         "tx-2026-0062-c11",
@@ -3270,7 +3270,7 @@
     },
     "https://www.govably.com/": {
       "etag": "\"e46f85710d81358d97874a8d9f229306dd4a545c14bd256e3ae15dcb339d8d80\"",
-      "last_modified": "Tue, 01 Dec 2026 20:14:37 GMT",
+      "last_modified": "Tue, 08 Dec 2026 20:10:23 GMT",
       "hash": "016861289abfb4ab50bd80b317b1afdfb1625717921abdc74926ee377c27427b",
       "proven": [
         "tx-2026-0169-c5"
@@ -3342,7 +3342,7 @@
     "https://www.govtech.com/artificial-intelligence/laredo-texas-moves-to-set-permanent-data-center-standards": {
       "etag": null,
       "last_modified": null,
-      "hash": "84905a329577de037b4148532b866786c92e45659baf68a3dad117c4e2cbe666",
+      "hash": "00ef337ff9b4a98e9c89e318f25ac7bb5ba6d705ef55ee3656af83be6c8c6c74",
       "proven": [
         "tx-2026-0037-c1",
         "tx-2026-0037-c2",
@@ -3536,7 +3536,7 @@
     "https://www.kxxv.com/news/local-news/in-your-neighborhood/coryell-county/coryell-county-commissioners-vote-to-pause-proposed-ban-on-data-centers": {
       "etag": null,
       "last_modified": null,
-      "hash": "75d513043756923a5edd8616864851e61a32c4572db56e3910751cc546b54d36",
+      "hash": "adced3ccb74445257a8f5cd2be0e056ed46215a026aa19ab4508e670596814b9",
       "proven": [
         "tx-2026-0299-c3",
         "tx-2026-0299-c4",
@@ -4577,7 +4577,7 @@
     "https://www.tpr.org/news/2026-09-23/lubbock-takes-first-step-toward-data-center-moratorium-questions-remain-with-approaching-legislative-session": {
       "etag": null,
       "last_modified": null,
-      "hash": "3029f788d49da418422ceb52fb1ff963cb4666c8f16458fde7955f0ce4dd7124",
+      "hash": "11c24bd89500ca19a10cf40678e1366735dd48589a50d4a9331a4c10213132d4",
       "proven": [
         "tx-2026-0138-c4",
         "tx-2026-0138-c5",
@@ -4597,7 +4597,7 @@
     "https://www.troutman.com/insights/puct-staff-proposes-a-standard-large-load-interconnection-agreement-what-data-center-developers-utilities-and-investors-need-to-know/": {
       "etag": null,
       "last_modified": null,
-      "hash": "e2afa2e0c0cea145e8f52e39d6356b5c1d1ad5b64ec2e522ba68c1bbc3d3b5b8",
+      "hash": "2644e7a895c9efcad98809bf995b54295e852e723f7e652bb608d70156bec8fa",
       "proven": [
         "tx-2026-0406-c2"
       ]
