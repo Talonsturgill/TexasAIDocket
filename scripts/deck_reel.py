@@ -24,12 +24,13 @@ What it makes (the TYPESET Reel, used whenever clean plates exist):
   person can follow run past the 90 s Facebook allows a Reel. What the voice reads is shown,
   though, in the caption band below (December 7th, 2026).
 - A licensed music track (assets/reel/music.json, Kevin MacLeod, CC BY 4.0), levelled to about
-  -15 LUFS under a limiter, fades out at the end, and is credited on the end card, as its licence
-  asks. Which track is scripts/music_rotation.py's answer for the date and lane (owner, December
+  -15 LUFS under a limiter, ends on the track's own ending (playbook A9, see below), and is
+  credited, as its licence asks. Which track is scripts/music_rotation.py's answer for the date and lane (owner, December
   5th, 2026: "no two posts ever should use like the same track back to back"). The deck Reel and
   the weekly roundup Reel each have their own lane, and the daily film in TexasAIDispatch asks the
   same file, so no Texas post with music repeats the one before it. A track shorter than the Reel
-  loops rather than being skipped, because skipping is what used to shift the rotation.
+  loops its body on bar lines rather than being skipped, because skipping is what used to shift the
+  rotation.
 - An end card carries the brand, the site and the music credit.
 
 Owner, December 3rd, 2026: the Pinterest pin of the Lubbock deck Reel was muted for copyright.
@@ -94,6 +95,10 @@ where the last slide's words faded off and the band went dark, so it now cuts VO
 payoff's last word with the last slide set whole, and loops straight back to frame 0. The read ran
 106 to 122 words a minute, so the voice is asked for a brisker pace (scripts/reel_voice.py), a
 narrated slide holds for its line and a short gap, and the long pause comes before the payoff.
+The same day's review found both beds cut at the Reel's end with a gain fade on a sustained groove
+(playbook A9, a hard fail). The bed now plays from the music's first sound, joins the track's real
+outro on a bar line with a short equal-power crossfade, and lands the final hit in the last 2 s, so
+its last seconds are the file's own ending. A Lyria beat is asked for the Reel's measured length.
 
 Without plates (the plate render failed), it falls back to the released slides whole, centred
 over a blurred copy of themselves, with the same reading-pace holds and the same music.
@@ -350,23 +355,382 @@ def source_onset(src: Path, probe_seconds: float = 30.0) -> float:
     return at if at < len(x) / 48000 - 1.0 else 0.0     # a file with no clear start plays from its top
 
 
-def render_audio(src: Path, seconds: float, out: Path, tmp: Path, fade_in: float = 0.15) -> float:
-    """Render the bed for the Reel from the music file's first sound, so the music is in at frame 0.
-    Returns the seconds of leading silence cut from the file."""
+# ---------------------------------------------------------------- the music's own ending (A9)
+# Playbook A9 (hard): the last 2 s hold the track's real ending, never a fade of a sustained section.
+# December 10th, 2026: velocity post 2 played a Lyria beat asked for "about 47 seconds" (it ran 67.7)
+# from its first sound and cut it at 40.69 s with a 2.4 s gain fade on its sustained groove, and the
+# library tracks (minutes long) were cut the same way. The bed now plays from the music's first sound,
+# then at a bar line joins the track's real outro (its final bars through its natural decay) with a
+# short equal-power crossfade on the downbeat, so the final hit lands in the Reel's last 2 s and the
+# bed ends on the file's own ending. Tempo and bar lines come from an onset envelope with numpy alone
+# (no librosa in this repo), so the same file and length always give the same bed.
+ANALYSIS_RATE = 12000       # mono, for the beat grid and the ending
+ANALYSIS_HOP = 120          # 10 ms frames
+END_BELOW_DB = 45.0         # the natural decay is over where the track falls this far under its loud level
+HIT_LEVEL_DB = 24.0         # the final hit is heard: within this of the loud level
+OUTRO_BARS = 2              # the outro is the final bar and the bars before it
+SPLICE_XFADE_S = 0.08       # equal-power crossfade that ends on the outro's downbeat
+SPLICE_XFADE_FREE_S = 0.35  # with no beat grid the join is longer, on no beat
+HIT_RING_S = (0.3, 1.6)     # the final hit lands this far before the cut: its ring, up to 1.6 s of it
+MAX_STRETCH = 0.06          # the body's tempo may move this much (pitch kept) to land the hit exactly
+END_DECLICK_S = 0.03
+GRID_MIN_CONFIDENCE = 0.12
+HIT_MAX_BEFORE_END_S = 4.0  # a "final hit" further than this before the sound ends is not the ending's
+
+
+def decode_audio(src: Path, rate: int = 48000, channels: int = 2) -> np.ndarray:
+    proc = subprocess.run(["ffmpeg", "-v", "error", "-i", str(src), "-ac", str(channels), "-ar", str(rate),
+                           "-f", "f32le", "-"], capture_output=True)
+    if proc.returncode != 0:
+        raise SystemExit(f"deck_reel: ffmpeg could not decode {src}: {proc.stderr.decode()[:200]}")
+    return np.frombuffer(proc.stdout, dtype="<f4").reshape(-1, channels).astype(np.float32)
+
+
+def analysis_mono(x: np.ndarray, rate: int) -> np.ndarray:
+    """Mono at ANALYSIS_RATE, by averaging (the grid needs onsets, not fidelity)."""
+    m = np.asarray(x, dtype=np.float32)
+    m = m.mean(axis=1) if m.ndim == 2 else m
+    k = max(1, rate // ANALYSIS_RATE)
+    n = len(m) // k
+    return m[:n * k].reshape(n, k).mean(axis=1)
+
+
+def frame_levels(y: np.ndarray) -> np.ndarray:
+    n = len(y) // ANALYSIS_HOP
+    if n == 0:
+        return np.zeros(0)
+    return 20 * np.log10(np.sqrt(np.mean(y[:n * ANALYSIS_HOP].reshape(n, ANALYSIS_HOP).astype(np.float64) ** 2,
+                                         axis=1)) + 1e-12)
+
+
+ONSET_LAG_FRAMES = 3        # a 43 ms window sees an onset about 30 ms before its frame's time
+
+
+def onset_envelope(y: np.ndarray, max_hz: float | None = None) -> np.ndarray:
+    """Spectral flux per 10 ms frame: the summed rise of log magnitude across bins (up to `max_hz`, for
+    the kick and bass alone). A gain change moves every bin together and slowly, so the envelope peaks
+    on note and drum onsets, not on a fade. Frame i is the onset heard at i * 10 ms."""
+    n_fft = 512
+    top = n_fft // 2 + 1 if not max_hz else max(2, int(max_hz * n_fft / ANALYSIS_RATE) + 1)
+    n = 1 + max(0, len(y) - n_fft) // ANALYSIS_HOP
+    if len(y) < n_fft:
+        return np.zeros(max(1, len(y) // ANALYSIS_HOP))
+    win = np.hanning(n_fft).astype(np.float32)
+    env = np.zeros(n)
+    prev = None
+    step = 2048
+    for a in range(0, n, step):
+        idx = (np.arange(a, min(n, a + step)) * ANALYSIS_HOP)[:, None] + np.arange(n_fft)[None, :]
+        spec = np.log1p(1000.0 * np.abs(np.fft.rfft(y[idx] * win, axis=1)[:, :top]))
+        d = np.diff(spec, axis=0, prepend=spec[:1] if prev is None else prev[None, :])
+        env[a:a + len(spec)] = np.maximum(d, 0).sum(axis=1)
+        prev = spec[-1]
+    env[0] = 0.0
+    return np.concatenate([np.zeros(ONSET_LAG_FRAMES), env])[:n]
+
+
+def beat_grid(env: np.ndarray, bpm_hint: float | None = None, low: np.ndarray | None = None) -> dict | None:
+    """The beat period, the beat phase and which beat of four is the downbeat, from the onset envelope.
+    Autocorrelation picks the period (a log-normal prior at 120 BPM, or the beat's own asked-for BPM),
+    a comb over the whole file refines it, and the beat and bar phases follow the kick and bass (`low`,
+    the envelope under 200 Hz), since offbeat hats are often the loudest onsets of all.
+    None when the music has no steady beat (a drone, a sine), and the join then falls on no beat."""
+    fps = ANALYSIS_RATE / ANALYSIS_HOP
+    e = np.asarray(env, dtype=np.float64)
+    if len(e) < fps * 4 or e.max() <= 0:
+        return None
+    e = e - e.mean()
+    spec = np.fft.rfft(e, 2 * len(e))
+    ac = np.fft.irfft(np.abs(spec) ** 2)[:len(e)]
+    if ac[0] <= 0:
+        return None
+    lo_bpm, hi_bpm = (bpm_hint * 0.94, bpm_hint * 1.06) if bpm_hint else (60.0, 180.0)
+    lags = np.arange(int(fps * 60 / hi_bpm), int(math.ceil(fps * 60 / lo_bpm)) + 1)
+    lags = lags[(lags > 1) & (lags < len(ac) - 1)]
+    if not len(lags):
+        return None
+    bpms = 60 * fps / lags
+    prior = np.exp(-0.5 * (np.log2(bpms / (bpm_hint or 120.0)) / (0.15 if bpm_hint else 1.0)) ** 2)
+    best = int(lags[np.argmax(ac[lags] * prior)])
+    confidence = float(ac[best] / ac[0])
+    if confidence < GRID_MIN_CONFIDENCE:
+        return None
+    full = np.maximum(np.asarray(env, dtype=np.float64), 0)
+    full = full / (full.mean() or 1.0)
+    bass = np.maximum(np.asarray(low, dtype=np.float64), 0)[:len(full)] if low is not None else np.zeros(0)
+    bass = np.concatenate([bass, np.zeros(len(full) - len(bass))]) if len(bass) < len(full) else bass
+    bass = bass / (bass.mean() or 1.0)
+    env_pos = full + 2.0 * bass
+    n = len(env_pos)
+
+    def comb(period: float, phase: float, every: int = 1, offset: int = 0) -> float:
+        k = np.arange(offset, int((n - 1 - phase) / period) + 1, every)
+        return float(env_pos[np.round(phase + k * period).astype(int)].sum()) if len(k) else 0.0
+
+    # Refine the period to a hundredth of a frame, with its best phase, so the grid holds over minutes.
+    cands = np.arange(best - 1.0, best + 1.0001, 0.02)
+    scored = []
+    for p in cands:
+        phases = np.arange(0, int(p))
+        sums = [comb(p, ph) for ph in phases]
+        j = int(np.argmax(sums))
+        scored.append((sums[j], -abs(p - best), p, float(phases[j])))
+    _, _, period, phase = max(scored)
+    if bass.any():
+        env_pos = bass
+    bars = [comb(period, phase, 4, b) for b in range(4)]
+    down = int(np.argmax(bars))
+    return {"bpm": round(60 * fps / period, 2), "beat_s": period / fps, "bar_s": 4 * period / fps,
+            "downbeat_s": (phase + down * period) / fps, "confidence": round(confidence, 3)}
+
+
+def downbeats(grid: dict | None, until: float) -> np.ndarray:
+    if not grid:
+        return np.zeros(0)
+    first = grid["downbeat_s"] % grid["bar_s"]
+    return first + grid["bar_s"] * np.arange(int(max(0.0, until - first) / grid["bar_s"]) + 1)
+
+
+def snap_to_onset(env: np.ndarray, t: float, within: float = 0.07) -> float:
+    """A grid line moved onto the strongest onset within `within` s, so the join lands on the hit itself."""
+    fps = ANALYSIS_RATE / ANALYSIS_HOP
+    a, b = max(0, int((t - within) * fps)), min(len(env), int((t + within) * fps) + 1)
+    if b <= a:
+        return t
+    seg = env[a:b]
+    return (a + int(np.argmax(seg))) / fps if seg.max() > 0 else t
+
+
+def track_ending(y: np.ndarray, env: np.ndarray | None = None) -> dict:
+    """Where the music's own ending is: `end_s`, the last moment above END_BELOW_DB under its loud level
+    (the natural decay is over), and `hit_s`, the last strong onset still near full level (the final
+    hit or chord). A file that just stops has its hit at its end."""
+    fps = ANALYSIS_RATE / ANALYSIS_HOP
+    level = frame_levels(y)
+    if not len(level) or level.max() <= BED_FLOOR_DB:
+        return {"end_s": len(y) / ANALYSIS_RATE, "hit_s": len(y) / ANALYSIS_RATE}
+    loud = float(np.percentile(level[level > BED_FLOOR_DB], 95))
+    on = np.flatnonzero(level > loud - END_BELOW_DB)
+    end_i = int(on[-1]) + 1 if len(on) else len(level)
+    env = onset_envelope(y) if env is None else env
+    m = min(len(env), end_i, len(level))
+    e = env[:m]
+    peaks = np.flatnonzero((e[1:-1] > e[:-2]) & (e[1:-1] >= e[2:])) + 1 if m > 2 else np.zeros(0, int)
+    hit_i = end_i
+    if len(peaks):
+        strong = peaks[e[peaks] >= 0.5 * np.percentile(e[peaks], 90)]
+        heard = strong[level[strong] > loud - HIT_LEVEL_DB] if len(strong) else strong
+        if len(heard):
+            j = len(heard) - 1
+            while j > 0 and heard[-1] - heard[j - 1] <= 0.15 * fps:   # the first onset of the final hit
+                j -= 1
+            hit_i = int(heard[j])
+    if end_i - hit_i > HIT_MAX_BEFORE_END_S * fps:
+        hit_i = end_i       # no hit near the end: a held sound that stops, or a long decay, lands its end
+    return {"end_s": end_i / fps, "hit_s": min(hit_i, end_i) / fps, "loud_db": round(loud, 1)}
+
+
+def bpm_from_prompt(prompt: str | None) -> float | None:
+    m = re.search(r"(\d{2,3})\s*BPM", prompt or "")
+    return float(m.group(1)) if m else None
+
+
+def stretch(x: np.ndarray, rate: int, factor: float, n_out: int, tmp: Path) -> np.ndarray:
+    """`x` played `factor` times faster with its pitch kept (ffmpeg atempo), exactly n_out frames long."""
+    if abs(factor - 1.0) < 1e-4:
+        y = x
+    else:
+        src, dst = tmp / "stretch_in.f32", tmp / "stretch_out.f32"
+        np.ascontiguousarray(x, dtype="<f4").tofile(src)
+        run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(rate), "-ac", str(x.shape[1]), "-i", str(src),
+             "-af", f"atempo={factor:.6f}", "-f", "f32le", "-ar", str(rate), "-ac", str(x.shape[1]), str(dst)])
+        y = np.fromfile(dst, dtype="<f4").reshape(-1, x.shape[1])
+    if len(y) >= n_out:
+        return y[:n_out]
+    return np.concatenate([y, np.zeros((n_out - len(y), y.shape[1]), dtype=y.dtype)])
+
+
+def equal_power_join(a: np.ndarray, b: np.ndarray, n_x: int) -> np.ndarray:
+    """`a`, then `b`, overlapped by n_x frames with an equal-power (sine and cosine) crossfade."""
+    n_x = max(0, min(n_x, len(a), len(b)))
+    if n_x == 0:
+        return np.concatenate([a, b])
+    t = (np.arange(n_x) + 0.5) / n_x
+    mid = a[-n_x:] * np.cos(t * np.pi / 2)[:, None] + b[:n_x] * np.sin(t * np.pi / 2)[:, None]
+    return np.concatenate([a[:-n_x], mid, b[n_x:]])
+
+
+def plan_bed(x: np.ndarray, rate: int, seconds: float, bpm_hint: float | None = None) -> dict:
+    """Where the bed starts, where its ending is, and the outros it may join (the final bar with up to
+    OUTRO_BARS bars before it, longest first), all in the file's own seconds. Deterministic: the same
+    file and length give the same plan."""
+    y = analysis_mono(x, rate)
+    env = onset_envelope(y)
+    lead = music_onset(x, rate)
+    lead = lead if lead < len(x) / rate - 1.0 else 0.0
+    ending = track_ending(y, env)
+    end, hit = ending["end_s"], ending["hit_s"]
+    grid = beat_grid(env, bpm_hint, onset_envelope(y, 200.0))
+    ring = min(max(end - hit, HIT_RING_S[0]), HIT_RING_S[1])
+    hit_at = seconds - ring                         # where the final hit lands in the Reel
+    outros = []
+    if grid:
+        bars = downbeats(grid, end)
+        final_bar = bars[bars <= hit + 0.07]
+        final_bar = float(final_bar[-1]) if len(final_bar) else hit
+        for k in range(OUTRO_BARS, -1, -1):        # as many bars before the final one as the Reel has room for
+            cand = final_bar - k * grid["bar_s"]
+            if cand >= lead + 1.0 and hit_at - (hit - cand) >= 1.0:
+                outros.append(min(snap_to_onset(env, cand), hit))
+        outros = outros or [min(snap_to_onset(env, final_bar), hit)]
+    else:
+        outros = [min(max(lead + 0.5, hit - 3.0), hit)]
+    return {"lead_s": round(lead, 3), "end_s": round(end, 3), "hit_s": round(hit, 3), "hit_at_s": hit_at,
+            "outros": outros, "grid": grid, "env": env, "loud_db": ending.get("loud_db")}
+
+
+def join_plan(x: np.ndarray, rate: int, seconds: float, p: dict, outro: float, n_xf: int) -> dict:
+    """The body for one outro (the file from its first sound up to the outro, looped on bar lines while
+    it runs short) and the bar line of the body where it joins, the body's tempo nudged (pitch kept, at
+    most MAX_STRETCH) so the final hit lands in the last 2 s."""
+    grid, lead = p["grid"], p["lead_s"]
+    target = max(0.5, p["hit_at_s"] - (p["hit_s"] - outro))   # the Reel's second for the outro's downbeat
+    need = target * (1 + MAX_STRETCH) + 1.0
+    loop_from = lead
+    if grid:
+        bars = downbeats(grid, outro)
+        later = bars[bars >= lead]
+        loop_from = float(later[0]) if len(later) and later[0] < outro - 1.0 else lead
+    body = x[int(lead * rate):int(outro * rate)]
+    marks = list(downbeats(grid, outro) - lead) if grid else []
+    marks = [m for m in marks if 0 < m < len(body) / rate]
+    loops = 0
+    while len(body) / rate < need and outro - loop_from > 1.0 and loops < 40:
+        piece = x[int(loop_from * rate):int(outro * rate)]
+        start = len(body) / rate - n_xf / rate
+        body = equal_power_join(body, piece, n_xf)
+        if grid:
+            marks += [start + m - loop_from for m in downbeats(grid, outro) if loop_from <= m < outro]
+        loops += 1
+    to_hit = p["hit_s"] - outro
+    lo, hi = seconds - 2.0, seconds - HIT_RING_S[0]
+
+    def landing(c: float) -> tuple[float, float]:
+        f = min(max(c / target, 1 - MAX_STRETCH), 1 + MAX_STRETCH)
+        f = 1.0 if abs(c - target) <= 0.02 else f
+        return f, c / f + to_hit
+
+    # The hit inside the last 2 s (and before the cut by HIT_RING_S[0]) first; failing that, early
+    # rather than late, so the final hit is always heard; then the least change of tempo.
+    def miss(c: float) -> tuple[float, float]:
+        f, hit_at = landing(c)
+        return (lo - hit_at if hit_at < lo else 2 * (hit_at - hi) + 10 if hit_at > hi else 0.0, abs(f - 1.0))
+
+    if grid and marks:
+        cands = sorted(set(round(m, 4) for m in marks if m > 0.5))
+        cands = [snap_to_onset(p["env"], c + lead) - lead if c < (outro - lead) else c for c in cands]
+        cands = [c for c in cands if c <= len(body) / rate] or [min(target, len(body) / rate)]
+        cut = float(min(cands, key=miss))
+    else:
+        cut = min(target, len(body) / rate)
+    factor, _ = landing(cut)
+    return {"outro": outro, "body": body, "cut": cut, "factor": factor, "loops": loops, "miss": miss(cut)}
+
+
+def bed_with_ending(src: Path, seconds: float, tmp: Path, rate: int = 48000, bpm_hint: float | None = None,
+                    fade_in: float = 0.0) -> tuple[np.ndarray, dict]:
+    """The bed for a Reel `seconds` long: the file from its first sound, joined at a bar line into its
+    real outro so the final hit lands in the last 2 s and the bed's last seconds are the file's own
+    ending (A9). A file shorter than the Reel loops its body on bar lines before the outro."""
+    x = decode_audio(src, rate)
+    p = plan_bed(x, rate, seconds, bpm_hint)
+    grid, lead = p["grid"], p["lead_s"]
+    xf = SPLICE_XFADE_S if grid else SPLICE_XFADE_FREE_S
+    n_xf = int(round(xf * rate))
+    # The longest outro that lands the hit in the last 2 s; a short Reel may need a shorter one.
+    plans = [join_plan(x, rate, seconds, p, o, n_xf) for o in p["outros"]]
+    j = min(range(len(plans)), key=lambda i: (plans[i]["miss"][0] > 0, plans[i]["miss"][0], i))
+    jp = plans[j]
+    outro, body, cut, factor, loops = jp["outro"], jp["body"], jp["cut"], jp["factor"], jp["loops"]
+    join_at = cut / factor                          # the Reel's second where the outro's downbeat plays
+    head = stretch(body[:int(round(cut * rate))], rate, factor, int(round(join_at * rate)), tmp)
+    tail_len = int(round(seconds * rate)) - len(head) + n_xf
+    tail = x[max(0, int(round(outro * rate)) - n_xf):]
+    tail = tail[:max(0, tail_len)]
+    if len(tail) < tail_len:
+        tail = np.concatenate([tail, np.zeros((tail_len - len(tail), x.shape[1]), dtype=x.dtype)])
+    bed = equal_power_join(head, tail, n_xf)[:int(round(seconds * rate))]
+    if fade_in > 0:
+        k = min(len(bed), int(fade_in * rate))
+        bed[:k] *= np.linspace(0.0, 1.0, k, dtype=bed.dtype)[:, None]
+    k = min(len(bed), int(END_DECLICK_S * rate))
+    bed[len(bed) - k:] *= np.linspace(1.0, 0.0, k, dtype=bed.dtype)[:, None]
+    hit_at = join_at + (p["hit_s"] - outro)
+    end_at = join_at + (p["end_s"] - outro)
+    facts = {"lead_s": round(lead, 3), "source_seconds": round(len(x) / rate, 2),
+             "source_end_s": p["end_s"], "source_hit_s": p["hit_s"], "outro_from_s": round(outro, 3),
+             "join_at_s": round(join_at, 3), "hit_at_s": round(hit_at, 3), "ends_at_s": round(end_at, 3),
+             "stretch": round(factor, 4), "loops": loops, "crossfade_s": xf,
+             "grid": ({"bpm": grid["bpm"], "bar_s": round(grid["bar_s"], 4), "confidence": grid["confidence"]}
+                      if grid else None),
+             # real: the final hit in the last 2 s. early: a Reel too short to stretch to it, so the
+             # ending plays out whole a little before the cut. Never late, where the hit would be lost.
+             "ending": "real" if seconds - 2.0 <= hit_at <= seconds else "early" if hit_at < seconds else "late"}
+    return bed, facts
+
+
+def groove_fixture(path: Path, body: float = 30.0, bpm: float = 120.0, lead: float = 0.6, ring: float = 2.0,
+                   rate: int = 48000) -> dict:
+    """A test track with a real ending: `lead` s of silence, a steady groove (an accented kick on each
+    downbeat, a kick on every beat, hats between, a held chord) for `body` s, then a final hit on a
+    downbeat that rings out over `ring` s. Seeded, so every self-test hears the same file."""
+    beat = 60.0 / bpm
+    n = int((lead + body + ring + 0.6) * rate)
+    x = np.zeros(n)
+    rng = np.random.default_rng(9)
+
+    def add(at: float, sig: np.ndarray) -> None:
+        a = int(at * rate)
+        b = min(n, a + len(sig))
+        if a < n:
+            x[a:b] += sig[:b - a]
+    kt = np.arange(int(0.3 * rate)) / rate
+    kick = np.sin(2 * np.pi * (55 + 90 * np.exp(-kt * 30)) * kt) * np.exp(-kt * 22)
+    hat = rng.standard_normal(int(0.03 * rate)) * np.exp(-np.arange(int(0.03 * rate)) / rate * 120) * 0.12
+    k = 0
+    while k * beat < body - 1e-6:
+        add(lead + k * beat, kick * (0.9 if k % 4 == 0 else 0.5))
+        add(lead + k * beat + beat / 2, hat)
+        k += 1
+    held = np.arange(int(body * rate)) / rate
+    chord = sum(np.sin(2 * np.pi * f * held) for f in (220.0, 277.2, 329.6)) * 0.04
+    add(lead, chord)
+    final = lead + body                                   # a downbeat: body is a whole number of bars
+    rt = np.arange(int(ring * rate)) / rate
+    tail = sum(np.sin(2 * np.pi * f * rt) for f in (110.0, 220.0, 277.2, 329.6)) * 0.12 * np.exp(-rt * 6.9 / ring)
+    add(final, tail)
+    add(final, kick)
+    x = np.stack([x, x], axis=1) * 0.8
+    write_wav(path, x, rate)
+    return {"lead_s": lead, "hit_s": final, "end_s": final + ring, "bar_s": 4 * beat}
+
+
+def render_audio(src: Path, seconds: float, out: Path, tmp: Path, fade_in: float = 0.15,
+                 bpm_hint: float | None = None) -> dict:
+    """Render the bed for the Reel from the music file's first sound, so the music is in at frame 0
+    (H2, A2), and ending on the file's own ending, joined into its outro on a bar line (A9).
+    Returns the bed's facts: the seconds of leading silence cut, where the join and the final hit land."""
     raw = tmp / "music_raw.wav"
-    # -stream_loop: a track shorter than the Reel repeats under the fade instead of being skipped.
     # A fade in of 0 starts the bed at full level on frame 0 (a sound work order asks for it).
-    fade = f"afade=t=in:d={fade_in:.3f}," if fade_in > 0 else ""
-    lead = source_onset(src)
-    trim = f"atrim=start={lead:.3f},asetpts=PTS-STARTPTS," if lead > 0 else ""
-    run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(src), "-t", f"{seconds:.3f}",
-         "-af", f"{trim}{fade}afade=t=out:st={max(0.0, seconds - 2.4):.3f}:d=2.4",
-         "-ar", "48000", "-ac", "2", str(raw)])
+    bed, facts = bed_with_ending(Path(src), seconds, tmp, 48000, bpm_hint, fade_in)
+    write_wav(raw, bed.astype(np.float64), 48000)
     gain = LUFS - integrated_lufs(raw)
     run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af",
          f"volume={gain:.2f}dB,alimiter=limit=0.70:level=false", "-c:a", "aac", "-b:a", "192k",
          str(out)])
-    return round(lead, 3)
+    # The bed as played, before any ducking, so scripts/video_fix.py can judge its ending (A9).
+    shutil.copyfile(raw, tmp / "stem_bed.wav")
+    return facts
 
 
 def read_wav(path: Path) -> tuple[np.ndarray, int]:
@@ -1132,7 +1496,8 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
         try:   # one fresh beat for this Reel alone, never played again
             beat = facebook_music.make_beat(headlines, f"{lane}:{day or Date.today()}:{out.name}", seconds,
                                             Path(beat_dir.name) / "beat.mp3", under_voice=bool(spoken),
-                                            platform=lyria_platform, generator=beat_generator)
+                                            platform=lyria_platform, generator=beat_generator,
+                                            measured=True)
         except (RuntimeError, OSError, subprocess.CalledProcessError) as exc:
             lyria_reason = f"no beat could be made, so the rotation track plays ({str(exc)[:160]})"
     if beat:
@@ -1163,8 +1528,10 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
                              "; ".join(bad[:6]))
         aligned = bool(heard) and align_words([w for p in pages for w in p.words], heard) is not None
         audio = tmp / "music.m4a"
-        music_lead = render_audio(Path(beat["file"]) if beat else REPO / track["file"] if track else music,
-                                  seconds, audio, tmp, fade_in)
+        bed_src = Path(beat["file"]) if beat else REPO / track["file"] if track else music
+        bed_facts = render_audio(bed_src, seconds, audio, tmp, fade_in,
+                                 bpm_from_prompt(beat.get("prompt")) if beat else None)
+        music_lead = bed_facts["lead_s"]
         audio_p = None
         mix_facts = {}
         voice_spans = []
@@ -1232,7 +1599,7 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
         # The music-free copy: the voice alone when the Reel is narrated, silence when it is not.
         # Pinterest takes it as is.
         stems = {}
-        for name in ("voice", "music"):
+        for name in ("voice", "music", "bed"):
             if (tmp / f"stem_{name}.wav").is_file():
                 dest = out.with_name(f"{out.stem}.{name}.wav")
                 shutil.copyfile(tmp / f"stem_{name}.wav", dest)
@@ -1260,6 +1627,8 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
                           "moving": [bool(sc.clip) for sc in scenes]},
              "mix": {"duck_db": duck_db, "between_db": between_db, "fade_in": fade_in,
                      "music_lead_trimmed_s": music_lead},
+             # A9: where the bed joins the music's own outro and where its final hit lands.
+             "music_ending": {k: v for k, v in bed_facts.items() if k != "lead_s"},
              "audio": any(s["codec_type"] == "audio" for s in meta["streams"]),
              "music": ({"source": "lyria", "id": "lyria", "lane": lane, "style": beat["lane"],
                         "model": beat["model"], "prompt": beat["prompt"], "beat_sha256": beat["beat_sha256"],
@@ -1267,6 +1636,7 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
                         "fallback_track": pick_track(day or Date.today(), lane)["id"], "credit": []}
                        if beat else
                        {"source": "library", "id": track["id"], "lane": lane, "credit": credit_lines(track),
+                        "file": str(bed_src), "file_sha256": sha256_file(bed_src),
                         **({"lyria_reason": lyria_reason} if lyria_reason else {})}
                        if track else str(music)),
              "voice": ({"used": True, "voice": spoken["voice"], "lines": spoken["lines"],
@@ -1407,6 +1777,40 @@ def selftest() -> int:
               for n in range(Date(2026, 12, 6).toordinal(), Date(2027, 12, 6).toordinal())))
     check("credits carry no colon or semicolon outside the link",
           all(";" not in l and ":" not in l for t in tracks for l in credit_lines(t)))
+    # A9 (December 10th, 2026): the bed ends on the music's own ending, joined into its outro on a bar
+    # line, never a gain fade on a sustained groove.
+    with tempfile.TemporaryDirectory(prefix="deck_reel_a9_") as ad:
+        at = Path(ad)
+        fx = groove_fixture(at / "groove.wav")
+        src = decode_audio(at / "groove.wav")
+        bed, bf = bed_with_ending(at / "groove.wav", 17.3, at)
+        again, _ = bed_with_ending(at / "groove.wav", 17.3, at)
+        g = bf["grid"] or {}
+        check(f"the beat grid hears the groove's tempo and bar ({g.get('bpm')} BPM, {g.get('bar_s')} s bars)",
+              g and abs(g["bpm"] - 120.0) < 1.0 and abs(g["bar_s"] - fx["bar_s"]) < 0.02)
+        off = (bf["outro_from_s"] - fx["lead_s"]) % fx["bar_s"]
+        check(f"the bed joins the outro on a downbeat of the file ({bf['outro_from_s']} s)",
+              min(off, fx["bar_s"] - off) < 0.03 and bf["outro_from_s"] < fx["hit_s"])
+        check(f"the ending is the file's own: the final hit lands in the last 2 s ({bf['hit_at_s']} s of 17.3) "
+              f"with the file's decay after it", abs(bf["source_hit_s"] - fx["hit_s"]) < 0.03
+              and 17.3 - 2.0 <= bf["hit_at_s"] <= 17.3 - HIT_RING_S[0] + 0.02 and bf["ending"] == "real"
+              and len(bed) == int(round(17.3 * 48000)))
+        last = bed[-2 * 48000:-int(0.05 * 48000)].mean(axis=1).astype(np.float64)
+        base = int(round((fx["hit_s"] + (17.3 - 2.0 - bf["hit_at_s"])) * 48000))
+        best = max(float(np.dot(last, s0) / (np.linalg.norm(last) * np.linalg.norm(s0) + 1e-12))
+                   for s0 in (src[base + k:base + k + len(last)].mean(axis=1).astype(np.float64)
+                              for k in range(-60, 61, 2)))
+        check(f"the bed's last 2 s are the file's ending at the file's own level (match {best:.3f})", best > 0.98)
+        check("the same file and length give the same bed, sample for sample", np.array_equal(bed, again))
+        check(f"the bed still starts on the music's first sound ({music_onset(bed, 48000):.2f} s, cut "
+              f"{bf['lead_s']} s)", music_onset(bed, 48000) <= 6 / FPS and abs(bf["lead_s"] - fx["lead_s"]) < 0.02)
+        short = groove_fixture(at / "short.wav", body=8.0)
+        sbed, sf = bed_with_ending(at / "short.wav", 20.0, at)
+        check(f"a track shorter than the Reel loops its body on bar lines and still ends on its ending "
+              f"({sf['loops']} loops, hit at {sf['hit_at_s']} s of 20)",
+              sf["loops"] >= 1 and 18.0 <= sf["hit_at_s"] <= 20.0 and abs(sf["source_hit_s"] - short["hit_s"]) < 0.03)
+        check("a Lyria beat's own BPM guides its grid", bpm_from_prompt("An instrumental, 118 BPM, bright") == 118.0
+              and bpm_from_prompt("no tempo given") is None)
     with tempfile.TemporaryDirectory(prefix="deck_reel_test_") as tmpd:
         t = Path(tmpd)
         slides, rows = [], {}
