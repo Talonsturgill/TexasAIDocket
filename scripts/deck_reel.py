@@ -95,6 +95,13 @@ where the last slide's words faded off and the band went dark, so it now cuts VO
 payoff's last word with the last slide set whole, and loops straight back to frame 0. The read ran
 106 to 122 words a minute, so the voice is asked for a brisker pace (scripts/reel_voice.py), a
 narrated slide holds for its line and a short gap, and the long pause comes before the payoff.
+
+Later on December 10th, 2026, the judge of that day's first velocity post found 8 of its 19 captions
+up 4 to 5 frames before their word (T1) and one page at 20.3 characters a second (T2): whisper.cpp's
+word starts run early. So each word now starts where the placed voice track's level rises, searched
+from one frame before the aligner's start (video_gate.word_onset, the same measure the gate judges T1
+by on the voice stem), a page holds through its last word, and a page too fast to read moves words
+to a neighbour with time to spare (pace_pages).
 The same day's review found both beds cut at the Reel's end with a gain fade on a sustained groove
 (playbook A9, a hard fail). The bed now plays from the music's first sound, joins the track's real
 outro on a bar line with a short equal-power crossfade, and lands the final hit in the last 2 s, so
@@ -192,6 +199,10 @@ CAP_LINE_H = 1.24
 CAP_MAX_LINES = 2
 CAP_MAX_WORDS = 7
 CAP_HOLD = 0.6                         # a page stays this long after its last word
+# T1 (December 10th, 2026): how far past the aligner's start a word's real start is looked for, inside
+# a sentence and at its opening (snap_to_voice, video_gate.word_onset).
+WORD_REACH = 0.2
+SENTENCE_REACH = 0.8
 
 # The opening (December 8th, 2026). The cover's art starts this much larger and settles into its
 # framing over OPEN_SECONDS, eased out, so the picture is moving from the first frame.
@@ -1223,28 +1234,131 @@ def paginate(words: list) -> list:
         if re.search(r"[.!?]$", w.text) or (re.search(r",$", w.text) and len(cur) >= 4):
             flush()
     flush()
-    # A word too wide for the band at 50 px steps the page down, never under the 44 px floor.
-    width = SAFE_RIGHT - CAP_LEFT - 2 * CAP_PAD_X
     for p in pages:
-        for size in range(CAP_SIZE, CAP_MIN_SIZE - 1, -2):
-            fs = cap_font(size)
-            lines = cap_lines([w.text for w in p.words], fs)
-            if len(lines) <= CAP_MAX_LINES and all(
-                    fs.getlength(" ".join(p.words[i].text for i in r)) <= width for r in lines):
-                p.size, p.lines = size, lines
-                break
-        else:
-            p.size = CAP_MIN_SIZE - 1    # flagged by caption_problems, which refuses the build
+        fit_page(p)
     return pages
 
 
-def caption_pages(spoken: dict | None, starts: list, end: float, heard: list | None = None) -> list:
-    """Every spoken word, first to last, paged (T1). With `heard`, the aligner's word timestamps for
-    the placed voice track, each word appears when the voice says it. Without, it is timed by
-    time_words() inside its measured take. The band shows the cover's words too, though the
-    headline is set above it: until December 10th, 2026 it left them out, and the captions of that
-    day's first velocity post started at 4.56 s while the voice started at 0.22 s. None spoken, no
-    pages."""
+def fit_page(p: Page) -> bool:
+    """Set a page's lines and type size. A word too wide for the band at CAP_SIZE steps the page down,
+    never under CAP_MIN_SIZE. False (and a size under the floor, which caption_problems refuses) when
+    the page fits at no size."""
+    width = SAFE_RIGHT - CAP_LEFT - 2 * CAP_PAD_X
+    for size in range(CAP_SIZE, CAP_MIN_SIZE - 1, -2):
+        fs = cap_font(size)
+        lines = cap_lines([w.text for w in p.words], fs)
+        if len(lines) <= CAP_MAX_LINES and all(
+                fs.getlength(" ".join(p.words[i].text for i in r)) <= width for r in lines):
+            p.size, p.lines = size, lines
+            return True
+    p.size = CAP_MIN_SIZE - 1
+    return False
+
+
+def page_cps(p: Page) -> float:
+    """Reading speed as playbook T2 counts it: every character of the page, spaces included, over the
+    seconds it is up."""
+    return len(" ".join(w.text for w in p.words)) / max(1e-6, p.t1 - p.t0)
+
+
+def snap_to_voice(words: list, voice: np.ndarray | None, rate: int) -> None:
+    """T1, on the sound (December 10th, 2026). whisper.cpp's word starts run early: the first velocity
+    post of that day had 8 of its 19 captions up 4 to 5 frames before their word. So each word starts
+    where the voice track's level actually rises, searched from one frame before the aligner's start
+    (video_gate.word_onset, the measure the gate judges T1 by), and never runs before the word ahead
+    of it."""
+    if voice is None or not len(voice):
+        return
+    import video_gate
+    level, thr = video_gate.voice_level(np.asarray(voice), rate)
+    last, opens = 0.0, True
+    for w in words:
+        # A word that opens a sentence follows the pause the read leaves there, so a start the aligner
+        # put on the last sentence's tail is searched further, out to the far side of that pause.
+        reach = SENTENCE_REACH if opens else WORD_REACH
+        w.t0 = max(last, video_gate.word_onset(level, thr, w.t0, reach=reach, after=reach + 0.15))
+        w.t1 = max(w.t1, w.t0)
+        last, opens = w.t0, bool(re.search(r"[.!?][\"')\u201d]*$", w.text))
+
+
+def hold_pages(pages: list, end: float) -> None:
+    """A page comes up on its first word, stays through its last word and CAP_HOLD after it (no
+    flicker in short pauses) unless the next page comes first, and the last stays to the cut (L1)."""
+    for p in pages:
+        p.t0 = p.words[0].t0
+    for a, b in zip(pages, pages[1:]):
+        a.t1 = min(b.t0, max(a.words[-1].t1, a.t0) + CAP_HOLD)
+    if pages:
+        pages[-1].t1 = max(pages[-1].words[-1].t1, end)
+    for p in pages:
+        p.t1 = min(p.t1, end)
+
+
+def pace_pages(pages: list, end: float, cps: float) -> None:
+    """T2: no page reads faster than `cps`. A fast page first keeps the screen until the next page
+    comes up. Still fast, up to three words move across one of its borders (its last words on to
+    the next page, the next page's first words back to it, and the same at its other border), kept
+    only when the faster of the two pages gets slower, and never so that a page opens on the end of
+    the sentence before. So the split falls where the reading time is, and every page still starts on its first word
+    as the voice says it (T1)."""
+    ends = re.compile(r"[.!?][\"')\u201d]*$")
+
+    def settle() -> None:
+        hold_pages(pages, end)
+        for x, y in zip(pages, pages[1:]):
+            if page_cps(x) > cps:
+                x.t1 = y.t0
+
+    def tries(i: int):
+        """Word moves across page i's two borders, as (left words, right words, left index)."""
+        for lo in (i, i - 1):
+            if lo < 0 or lo + 1 >= len(pages):
+                continue
+            a, b = pages[lo].words, pages[lo + 1].words
+            if ends.search(a[-1].text):
+                continue
+            for k in range(1, 4):
+                if len(a) > k and not any(ends.search(w.text) for w in a[-k:-1]):
+                    yield a[:-k], a[-k:] + b, lo       # the left page's last k words go right
+                if len(b) > k and not any(ends.search(w.text) for w in b[:k - 1]):
+                    yield a + b[:k], b[k:], lo         # the right page's first k words go left
+
+    for _ in range(4 * len(pages)):
+        settle()
+        fast = [i for i, p in enumerate(pages) if page_cps(p) > cps]
+        if not fast:
+            return
+        moved = False
+        for i in fast:
+            for left, right, lo in tries(i):
+                trial = [Page(list(left), [], 0.0, 0.0), Page(list(right), [], 0.0, 0.0)]
+                if not all(fit_page(t) and len(t.words) <= CAP_MAX_WORDS for t in trial):
+                    continue
+                keep = pages[lo:lo + 2]
+                before = max(page_cps(q) for q in keep)
+                pages[lo:lo + 2] = trial
+                settle()
+                if max(page_cps(q) for q in pages[lo:lo + 2]) < before - 1e-9:
+                    moved = True
+                    break
+                pages[lo:lo + 2] = keep
+                settle()
+            if moved:
+                break
+        if not moved:
+            return
+
+
+def caption_pages(spoken: dict | None, starts: list, end: float, heard: list | None = None,
+                  voice: np.ndarray | None = None) -> list:
+    """Every spoken word, first to last, paged (T1, T2). With `heard`, the aligner's word timestamps for
+    the placed voice track, each word is placed on the word heard; without, time_words() models it
+    inside its measured take. With `voice`, the placed voice track itself, every word then starts
+    where the voice really starts it (snap_to_voice), which is what T1 is judged on. The band shows
+    the cover's words too, though the headline is set above it: until December 10th, 2026 it left
+    them out, and the captions of that day's first velocity post started at 4.56 s while the voice
+    started at 0.22 s. Pages hold through their last word and no page reads faster than T2 allows
+    (pace_pages). None spoken, no pages."""
     if not spoken:
         return []
     rate = reel_voice.RATE
@@ -1258,18 +1372,13 @@ def caption_pages(spoken: dict | None, starts: list, end: float, heard: list | N
         if placed is not None:
             it = iter(placed)
             per_line = [[next(it) for _ in ws] for ws in per_line]
+    snap_to_voice([w for ws in per_line for w in ws], voice, rate)
     pages = []
     for ws in per_line:
         if ws:
             pages += paginate(ws)
-    # Hold each page until the next starts (no flicker in short pauses), at most CAP_HOLD after its
-    # last word. The last page stays to the last frame, where the Reel cuts (L1).
-    for a, b in zip(pages, pages[1:]):
-        a.t1 = min(b.t0, a.t1 + CAP_HOLD)
-    if pages:
-        pages[-1].t1 = max(pages[-1].t1, end)
-    for p in pages:
-        p.t1 = min(p.t1, end)
+    import video_gate
+    pace_pages(pages, end, video_gate.CAPTION_CPS_MAX)
     return [p for p in pages if p.t1 > p.t0]
 
 
@@ -1521,7 +1630,7 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
         tmp = Path(tmpd)
         # T1: the band follows the voice as the aligner hears it, word by word, first word to last.
         heard, unheard = hear_words(vt, reel_voice.RATE, tmp) if spoken else (None, "")
-        pages = caption_pages(spoken, starts, end, heard)
+        pages = caption_pages(spoken, starts, end, heard, vt)
         bad = caption_problems(pages)
         if bad:
             raise SystemExit("deck_reel: the caption band breaks its rules, so nothing was rendered. " +
@@ -1958,6 +2067,49 @@ def selftest() -> int:
         check("with the aligner's words, every page starts on the frame its first word is heard",
               [w.text for p in pg_heard for w in p.words] == " ".join(vo["lines"]).split()
               and all(abs(a.t0 - b.t0 - 0.07) < 1e-6 for a, b in zip(pg_heard, pg)))
+        # T1 on the sound (December 10th, 2026): whisper.cpp's starts run early, so a page comes up where
+        # the voice track rises, never on the aligner's clock, and never before its word.
+        import video_gate
+        rt = reel_voice.RATE
+        tt = np.arange(int(4.0 * rt)) / rt
+        burst = lambda a, b: ((tt >= a) & (tt < b)) * 0.3 * np.sin(2 * np.pi * 180 * tt)
+        vox = burst(0.5, 1.4) + burst(2.0, 2.6) + burst(2.62, 3.4)
+        early = [Word("One", 0.35, 0.8), Word("line.", 0.8, 1.4), Word("Two", 1.85, 2.3), Word("more", 2.4, 2.6),
+                 Word("words.", 2.62, 3.4)]
+        snap_to_voice(early, vox, rt)
+        check("a word the aligner put early starts where the voice starts it, within a frame (T1)",
+              abs(early[0].t0 - 0.5) <= 1 / FPS and abs(early[2].t0 - 2.0) <= 1 / FPS)
+        late = [Word("Late", 0.62, 1.0)]
+        snap_to_voice(late, vox, rt)
+        check("a word is never put more than a frame before the aligner heard it",
+              late[0].t0 >= 0.62 - 1 / FPS - 1e-9)
+        tail = [Word("tail.", 1.25, 1.5)]
+        snap_to_voice(tail, vox, rt)
+        check("a sentence's first word heard on the last one's tail moves past the pause",
+              abs(tail[0].t0 - 2.0) <= 1 / FPS)
+        cue = lambda a, b, txt: {"start": a, "end": b, "text": txt}
+        bad_t1, offs = video_gate.caption_timing([cue(0.35, 1.9, "One line."), cue(1.9, 4.0, "Two more words.")],
+                                                 vox, rt)
+        check(f"the gate measures T1 on the voice stem and refuses a caption 4 frames early ({bad_t1[:1]})",
+              len(bad_t1) == 2 and "frames before its word" in bad_t1[0] and abs(offs[0][2] - 0.15) < 0.02)
+        ok_t1, _ = video_gate.caption_timing([cue(0.5, 1.9, "One line."), cue(2.0, 4.0, "Two more words.")], vox, rt)
+        check("and passes captions that come up on their words", ok_t1 == [])
+        gone, _ = video_gate.caption_timing([cue(0.5, 1.5, "One line."), cue(2.5, 4.0, "Two more words.")], vox, rt)
+        check("and refuses a voice that starts with no caption up", any("no caption up" in b for b in gone))
+        # T2: a page too fast to read takes words from a neighbour with time to spare.
+        fw = [Word(w, 10.0 + 0.26 * k, 10.26 + 0.26 * k) for k, w in enumerate(
+            "What should the district get in writing".split())] + [Word("first?", 11.82, 12.3)]
+        fp = [Page(fw[:7], [], 0.0, 0.0), Page(fw[7:], [], 0.0, 0.0)]
+        for q in fp:
+            fit_page(q)
+        hold_pages(fp, 13.5)
+        was = page_cps(fp[0])
+        pace_pages(fp, 13.5, video_gate.CAPTION_CPS_MAX)
+        check(f"no page reads over {video_gate.CAPTION_CPS_MAX:.0f} characters a second (T2, {was:.1f} before, "
+              f"{max(page_cps(q) for q in fp):.1f} after)",
+              was > video_gate.CAPTION_CPS_MAX >= max(page_cps(q) for q in fp)
+              and [w.text for q in fp for w in q.words] == [w.text for w in fw]
+              and all(q.t0 == q.words[0].t0 for q in fp) and all(len(q.lines) <= CAP_MAX_LINES for q in fp))
         # Read a frame while the first captioned words are spoken: the band's box is drawn there.
         mid = t / "mid.png"
         run(["ffmpeg", "-y", "-v", "error", "-ss", f"{pg[0].t0 + 0.2:.2f}", "-i", str(t / "reel4.mp4"),
