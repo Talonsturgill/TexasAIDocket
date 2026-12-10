@@ -308,6 +308,19 @@ class StateTests(unittest.TestCase):
             bad = identity(); bad['edition_id'] = edition
             with self.assertRaises(state.StateBlocked): self.a.claim(bad, 'a' * 64)
 
+    def test_operator_edition_is_accepted(self):
+        # December 9th, 2026: the owner asked for three velocity posts directly. upload_post_rest.py
+        # requires an `operator-` edition ID for that route and the state refused every one.
+        import upload_post_rest
+        for edition in ('operator-velocity-2026-12-09-1', 'operator-bills-launch'):
+            self.assertTrue(edition.startswith(upload_post_rest.OPERATOR_PREFIX))
+            post = identity(); post['edition_id'] = edition
+            self.assertEqual(self.a.claim(post, 'c' * 64)['state'], 'UNKNOWN')
+        for edition in ('operator-', 'operator-x', 'operator-../x', 'operator-a/b', 'operator-Velocity-1',
+                        'operators-velocity-2026-12-09-1'):
+            bad = identity(); bad['edition_id'] = edition
+            with self.assertRaises(state.StateBlocked): self.a.claim(bad, 'a' * 64)
+
     def test_new_platforms_and_their_permalinks_are_accepted(self):
         for index, platform in enumerate(('threads', 'bluesky', 'pinterest', 'telegram', 'discord')):
             new = identity(index); new['platform'] = platform; new['placement'] = 'feed'
