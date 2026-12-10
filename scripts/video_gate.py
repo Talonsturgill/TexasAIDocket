@@ -84,6 +84,7 @@ RESIDUAL_MAX_DB = -12.0
 FREEZE_MAX = 1.0                     # [detector 4] frozen over 1 s fails
 CAPTION_CPS_MAX = 20.0               # [T2]
 CAPTION_LINES_MAX = 2                # [T2]
+CAPTION_MIN_S = 0.5                  # [T2] at least 0.5 s per caption chunk
 SAFE_X = (120, 900)                  # [T4] text inside x 120-900 (left edge to right edge)
 SAFE_Y = (240, 1248)                 # [T4] and y 240-1248
 CAPTION_PX = (60, 72)                # [T5] captions 60-72 px, any other text at least 48 px
@@ -326,6 +327,26 @@ def caption_cps(cue: dict) -> float:
     what the pager measured."""
     secs = max(0.01, float(cue["end"]) - float(cue["start"]))
     return len(" ".join(str(cue.get("text", "")).split("\n"))) / secs
+
+
+def caption_faults(caps: list) -> list:
+    """[T2 T5] for each caption cue: reading speed, the 0.5 s floor, two lines, type size. Until
+    December 10th, 2026 the floor went unchecked, and that day's third velocity post showed "jobs."
+    for 0.43 s."""
+    bad = []
+    for c in caps:
+        cps = caption_cps(c)
+        nlines = int(c.get("lines", str(c.get("text", "")).count("\n") + 1))
+        if cps > CAPTION_CPS_MAX:
+            bad.append(f"{c.get('text', '')[:24]!r} at {cps:.0f} characters a second")
+        up = float(c["end"]) - float(c["start"])
+        if up < CAPTION_MIN_S - 1e-6:
+            bad.append(f"{c.get('text', '')[:24]!r} is up {up:.2f} s, under the {CAPTION_MIN_S} s floor")
+        if nlines > CAPTION_LINES_MAX:
+            bad.append(f"{c.get('text', '')[:24]!r} runs {nlines} lines")
+        if not CAPTION_PX[0] <= float(c.get("px", 0)) <= CAPTION_PX[1]:
+            bad.append(f"{c.get('text', '')[:24]!r} is set at {c.get('px')} px")
+    return bad
 
 
 def caption_timing(caps: list, voice: np.ndarray, rate: int, fps: int = CAPTION_FPS) -> tuple[list, list]:
@@ -641,16 +662,7 @@ def check(video: Path, kind: str = "main", manifest: dict | None = None, review:
         caps = m.get("captions")
         if not caps:
             problems.append(("captions_readable", "the render manifest lists no captions"))
-        bad = []
-        for c in caps or []:
-            cps = caption_cps(c)
-            nlines = int(c.get("lines", str(c.get("text", "")).count("\n") + 1))
-            if cps > CAPTION_CPS_MAX:
-                bad.append(f"{c.get('text', '')[:24]!r} at {cps:.0f} characters a second")
-            if nlines > CAPTION_LINES_MAX:
-                bad.append(f"{c.get('text', '')[:24]!r} runs {nlines} lines")
-            if not CAPTION_PX[0] <= float(c.get("px", 0)) <= CAPTION_PX[1]:
-                bad.append(f"{c.get('text', '')[:24]!r} is set at {c.get('px')} px")
+        bad = caption_faults(caps or [])
         for t in (caps or []) + (m.get("text") or []):
             x, y, w, h = (float(t.get(k, -1)) for k in ("x", "y", "w", "h"))
             if x < SAFE_X[0] or x + w > SAFE_X[1] or y < SAFE_Y[0] or y + h > SAFE_Y[1]:

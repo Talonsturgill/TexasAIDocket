@@ -1294,8 +1294,8 @@ def hold_pages(pages: list, end: float) -> None:
         p.t1 = min(p.t1, end)
 
 
-def pace_pages(pages: list, end: float, cps: float) -> None:
-    """T2: no page reads faster than `cps`. A fast page first keeps the screen until the next page
+def pace_pages(pages: list, end: float, cps: float, floor: float = 0.5) -> None:
+    """T2: no page reads faster than `cps` and none is up under `floor` seconds. A fast page first keeps the screen until the next page
     comes up. Still fast, up to three words move across one of its borders (its last words on to
     the next page, the next page's first words back to it, and the same at its other border), kept
     only when the faster of the two pages gets slower, and never so that a page opens on the end of
@@ -1334,7 +1334,7 @@ def pace_pages(pages: list, end: float, cps: float) -> None:
         settle()
         fast = [i for i, p in enumerate(pages) if page_cps(p) > cps]
         if not fast:
-            return
+            break
         moved = False
         for i in fast:
             for left, right, lo in tries(i):
@@ -1348,12 +1348,83 @@ def pace_pages(pages: list, end: float, cps: float) -> None:
                 if max(page_cps(q) for q in pages[lo:lo + len(trial)]) < before - 1e-9:
                     moved = True
                     break
-                pages[lo:lo + 2] = keep
+                pages[lo:lo + len(trial)] = keep   # a merge put one page where two were
                 settle()
             if moved:
                 break
         if not moved:
+            break
+    floor_pages(pages, end, cps, floor, tries, settle)
+
+
+# A page is held this much past T2's floor, so the two-decimal times the manifest carries still read
+# at least the floor once each end is rounded.
+FLOOR_MARGIN = 0.011
+
+
+def floor_pages(pages: list, end: float, cps: float, floor: float, tries, settle) -> None:
+    """T2's other half: no page is up under `floor` seconds. A short page is merged whole into a
+    neighbour, or swaps up to three words across a border (pace_pages' moves), where the two lines
+    still fit, no page in the band gets shorter than the floor or faster than `cps`, and a page keeps
+    its first word's start (T1). Fewest pages wins, then the slowest read. With no such move it holds
+    into the gap: it stays the floor, and the next page comes up at most CAPTION_LEAD_FRAMES after its
+    first word (T1's own slack), never before it. Until December 10th, 2026 the pacer only capped the
+    reading speed, and that day's third velocity post showed "jobs." for 0.43 s, split by
+    CAP_MAX_WORDS off "At least $5 billion and 100 full-time jobs."."""
+    import video_gate
+    need = floor + FLOOR_MARGIN
+    slack = video_gate.CAPTION_LEAD_FRAMES / video_gate.CAPTION_FPS
+
+    def short(p) -> bool:
+        return p.t1 - p.t0 < need - 1e-9
+
+    def fastest() -> float:
+        return max((page_cps(q) for q in pages if q.t1 > q.t0), default=0.0)
+
+    for _ in range(4 * len(pages)):
+        settle()
+        shorts = [i for i, p in enumerate(pages) if short(p) and p.t1 > p.t0]
+        if not shorts:
             return
+        cap = max(cps, fastest()) + 1e-9
+        moved = False
+        for i in shorts:
+            best = None
+            for left, right, lo in tries(i):
+                trial = [Page(list(ws), [], 0.0, 0.0) for ws in (left, right) if ws]
+                if not all(fit_page(t) for t in trial):
+                    continue
+                keep = pages[lo:lo + 2]
+                pages[lo:lo + 2] = trial
+                settle()
+                span = pages[max(0, lo - 1):lo + len(trial) + 1]
+                good = (not any(short(q) for q in span if q.t1 > q.t0) and fastest() <= cap
+                        and all(q.t0 == q.words[0].t0 for q in trial))
+                score = (len(trial), max(page_cps(q) for q in trial))
+                if good and (best is None or score < best[0]):
+                    best = (score, left, right, lo)
+                pages[lo:lo + len(trial)] = keep
+                settle()
+            if best:
+                _, left, right, lo = best
+                pages[lo:lo + 2] = [Page(list(ws), [], 0.0, 0.0) for ws in (left, right) if ws]
+                for q in pages[lo:lo + 2]:
+                    fit_page(q)
+                moved = True
+                break
+        if not moved:
+            break
+    settle()
+    # Into the gap: a short page no move can mend holds to the floor where the next page may start
+    # that much later and still be up within T1's slack of its first word.
+    for a, b in zip(pages, pages[1:]):
+        if short(a) and a.t1 > a.t0:
+            to = min(a.t0 + need, b.words[0].t0 + slack, end)
+            if to > a.t1:
+                a.t1 = to
+                b.t0 = max(b.t0, to)
+    if pages and short(pages[-1]):
+        pages[-1].t1 = max(pages[-1].t1, min(end, pages[-1].t0 + need))
 
 
 def caption_pages(spoken: dict | None, starts: list, end: float, heard: list | None = None,
@@ -1385,7 +1456,7 @@ def caption_pages(spoken: dict | None, starts: list, end: float, heard: list | N
         if ws:
             pages += paginate(ws)
     import video_gate
-    pace_pages(pages, end, video_gate.CAPTION_CPS_MAX)
+    pace_pages(pages, end, video_gate.CAPTION_CPS_MAX, video_gate.CAPTION_MIN_S)
     return [p for p in pages if p.t1 > p.t0]
 
 
@@ -2138,6 +2209,44 @@ def selftest() -> int:
               and [w.text for q in lp for w in q.words] == [w.text for w in lw]
               and all(q.t0 == q.words[0].t0 for q in lp) and all(len(q.lines) <= CAP_MAX_LINES for q in lp)
               and lp[-1].t1 == 42.29)
+        # T2's 0.5 s floor (December 10th, 2026, velocity post 3): CAP_MAX_WORDS split "jobs." off
+        # "At least $5 billion and 100 full-time", and it was up 23.19 to 23.62 s, 0.43 s. It goes back
+        # on to its page, two lines, and the gate refuses the cue as it was cut.
+        jw = [Word(w, a, b) for w, a, b in (
+            ("At", 19.54, 19.6), ("least", 19.6, 20.0), ("$5", 20.0, 20.53), ("billion", 20.53, 21.5),
+            ("and", 21.5, 21.99), ("100", 21.99, 22.35), ("full-time", 22.35, 23.19), ("jobs.", 23.19, 23.5),
+            ("Starbase's", 23.62, 24.41), ("side", 24.41, 24.69), ("of", 24.69, 24.85), ("the", 24.85, 25.13),
+            ("deal.", 25.13, 25.5))]
+        jp = paginate(jw[:8]) + paginate(jw[8:])
+        hold_pages(jp, 25.68)
+        cut = [(" ".join(w.text for w in q.words), q.t1 - q.t0) for q in jp]
+        cue = lambda q: {"text": "\n".join(" ".join(q.words[i].text for i in r) for r in q.lines),
+                         "start": round(q.t0, 2), "end": round(q.t1, 2), "px": q.size, "lines": len(q.lines)}
+        cut_faults = video_gate.caption_faults([cue(q) for q in jp])
+        pace_pages(jp, 25.68, video_gate.CAPTION_CPS_MAX, video_gate.CAPTION_MIN_S)
+        check(f"a page under T2's {video_gate.CAPTION_MIN_S} s floor goes back on to its neighbour "
+              f"({cut[1][0]!r} {cut[1][1]:.2f} s before, {[' '.join(w.text for w in q.words) for q in jp]} after)",
+              cut[1] == ("jobs.", cut[1][1]) and cut[1][1] < video_gate.CAPTION_MIN_S
+              and any("0.5 s floor" in b for b in cut_faults)
+              and [" ".join(w.text for w in q.words) for q in jp][0] == "At least $5 billion and 100 full-time jobs."
+              and video_gate.caption_faults([cue(q) for q in jp]) == []
+              and min(q.t1 - q.t0 for q in jp) >= video_gate.CAPTION_MIN_S
+              and max(page_cps(q) for q in jp) <= video_gate.CAPTION_CPS_MAX
+              and [w.text for q in jp for w in q.words] == [w.text for w in jw]
+              and all(q.t0 == q.words[0].t0 for q in jp) and all(len(q.lines) <= CAP_MAX_LINES for q in jp))
+        # A lone short sentence no move may mend holds into the gap before the next word, never past
+        # T1's slack, and never comes up before its own word.
+        yw = [Word("It", 30.0, 30.3), Word("passed.", 30.3, 30.9), Word("Yes.", 31.0, 31.3),
+              Word("Then", 31.47, 31.8), Word("what?", 31.8, 32.4)]
+        yp = [Page(yw[:2], [], 0.0, 0.0), Page(yw[2:3], [], 0.0, 0.0), Page(yw[3:], [], 0.0, 0.0)]
+        for q in yp:
+            fit_page(q)
+        pace_pages(yp, 33.5, video_gate.CAPTION_CPS_MAX, video_gate.CAPTION_MIN_S)
+        check(f"a short page with no move holds into the gap within T1's slack ({yp[1].t1 - yp[1].t0:.2f} s up, "
+              f"the next page {yp[2].t0 - yw[3].t0:.3f} s after its word)",
+              [len(q.words) for q in yp] == [2, 1, 2] and yp[1].t0 == 31.0
+              and video_gate.caption_faults([cue(q) for q in yp]) == []
+              and 0 <= yp[2].t0 - yw[3].t0 <= video_gate.CAPTION_LEAD_FRAMES / video_gate.CAPTION_FPS + 1e-9)
         # Read a frame while the first captioned words are spoken: the band's box is drawn there.
         mid = t / "mid.png"
         run(["ffmpeg", "-y", "-v", "error", "-ss", f"{pg[0].t0 + 0.2:.2f}", "-i", str(t / "reel4.mp4"),
