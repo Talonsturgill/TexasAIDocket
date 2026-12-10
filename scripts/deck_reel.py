@@ -1300,7 +1300,14 @@ def pace_pages(pages: list, end: float, cps: float) -> None:
     the next page, the next page's first words back to it, and the same at its other border), kept
     only when the faster of the two pages gets slower, and never so that a page opens on the end of
     the sentence before. So the split falls where the reading time is, and every page still starts on its first word
-    as the voice says it (T1)."""
+    as the voice says it (T1).
+
+    A neighbour of three words or fewer may be taken whole, and a page may run past CAP_MAX_WORDS
+    here: the hard limits are T2's two lines inside the band (fit_page), and CAP_MAX_WORDS only sets
+    where paginate first breaks. Until December 10th, 2026 neither was allowed, so the first velocity
+    post of that day ended on "What should the / district get in writing" at 20.9 characters a second
+    with "first?" alone on the last page, held 0.85 s to the cut: moving its last words right sped it
+    up, and the one move with room, "first?" back on to it, made eight words and emptied a page."""
     ends = re.compile(r"[.!?][\"')\u201d]*$")
 
     def settle() -> None:
@@ -1320,8 +1327,8 @@ def pace_pages(pages: list, end: float, cps: float) -> None:
             for k in range(1, 4):
                 if len(a) > k and not any(ends.search(w.text) for w in a[-k:-1]):
                     yield a[:-k], a[-k:] + b, lo       # the left page's last k words go right
-                if len(b) > k and not any(ends.search(w.text) for w in b[:k - 1]):
-                    yield a + b[:k], b[k:], lo         # the right page's first k words go left
+                if len(b) >= k and not any(ends.search(w.text) for w in b[:k - 1]):
+                    yield a + b[:k], b[k:], lo         # the right page's first k words go left (all: merged)
 
     for _ in range(4 * len(pages)):
         settle()
@@ -1331,14 +1338,14 @@ def pace_pages(pages: list, end: float, cps: float) -> None:
         moved = False
         for i in fast:
             for left, right, lo in tries(i):
-                trial = [Page(list(left), [], 0.0, 0.0), Page(list(right), [], 0.0, 0.0)]
-                if not all(fit_page(t) and len(t.words) <= CAP_MAX_WORDS for t in trial):
+                trial = [Page(list(ws), [], 0.0, 0.0) for ws in (left, right) if ws]
+                if not all(fit_page(t) for t in trial):
                     continue
                 keep = pages[lo:lo + 2]
                 before = max(page_cps(q) for q in keep)
                 pages[lo:lo + 2] = trial
                 settle()
-                if max(page_cps(q) for q in pages[lo:lo + 2]) < before - 1e-9:
+                if max(page_cps(q) for q in pages[lo:lo + len(trial)]) < before - 1e-9:
                     moved = True
                     break
                 pages[lo:lo + 2] = keep
@@ -2110,6 +2117,27 @@ def selftest() -> int:
               was > video_gate.CAPTION_CPS_MAX >= max(page_cps(q) for q in fp)
               and [w.text for q in fp for w in q.words] == [w.text for w in fw]
               and all(q.t0 == q.words[0].t0 for q in fp) and all(len(q.lines) <= CAP_MAX_LINES for q in fp))
+        # T2 at the cut (December 10th, 2026, velocity post 1): the fast page's last words are said
+        # close together, so moving them right only speeds it up, and the room is on the held last
+        # page. "first?" goes back on to it, eight words on two lines, and the gate counts the same.
+        lw = [Word(w, a, b) for w, a, b in (("What", 39.57, 39.8), ("should", 39.8, 40.05), ("the", 40.05, 40.15),
+                                            ("district", 40.15, 40.45), ("get", 40.45, 40.62), ("in", 40.62, 40.75),
+                                            ("writing", 40.75, 41.3), ("first?", 41.44, 42.1))]
+        lp = [Page(lw[:7], [], 0.0, 0.0), Page(lw[7:], [], 0.0, 0.0)]
+        for q in lp:
+            fit_page(q)
+        hold_pages(lp, 42.29)
+        was = page_cps(lp[0])
+        cue_was = video_gate.caption_cps({"text": "\n".join(" ".join(lp[0].words[i].text for i in r)
+                                                             for r in lp[0].lines),
+                                          "start": round(lp[0].t0, 2), "end": round(lp[0].t1, 2)})
+        pace_pages(lp, 42.29, video_gate.CAPTION_CPS_MAX)
+        check(f"a fast page takes the held last page's words when its own can't move (T2, {was:.1f} before, "
+              f"{max(page_cps(q) for q in lp):.1f} after, the gate read {cue_was:.1f})",
+              abs(was - cue_was) < 0.05 and was > video_gate.CAPTION_CPS_MAX >= max(page_cps(q) for q in lp)
+              and [w.text for q in lp for w in q.words] == [w.text for w in lw]
+              and all(q.t0 == q.words[0].t0 for q in lp) and all(len(q.lines) <= CAP_MAX_LINES for q in lp)
+              and lp[-1].t1 == 42.29)
         # Read a frame while the first captioned words are spoken: the band's box is drawn there.
         mid = t / "mid.png"
         run(["ffmpeg", "-y", "-v", "error", "-ss", f"{pg[0].t0 + 0.2:.2f}", "-i", str(t / "reel4.mp4"),
