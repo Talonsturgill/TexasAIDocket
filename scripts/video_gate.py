@@ -319,6 +319,15 @@ def word_onset(level: np.ndarray, thr: float, heard: float, before: float = 1 / 
     return heard
 
 
+def caption_cps(cue: dict) -> float:
+    """T2's reading speed of one caption as the renderer paces it (deck_reel.page_cps): every
+    character of the page, spaces included, a line break counting as the space it replaced, over the
+    seconds it is up. Until December 10th, 2026 the break counted for nothing, one character short of
+    what the pager measured."""
+    secs = max(0.01, float(cue["end"]) - float(cue["start"]))
+    return len(" ".join(str(cue.get("text", "")).split("\n"))) / secs
+
+
 def caption_timing(caps: list, voice: np.ndarray, rate: int, fps: int = CAPTION_FPS) -> tuple[list, list]:
     """[T1] measured on the voice stem, never on the aligner: every caption that comes up in silence
     must be within CAPTION_LEAD_FRAMES of the voice starting, and wherever the voice starts after a
@@ -634,8 +643,7 @@ def check(video: Path, kind: str = "main", manifest: dict | None = None, review:
             problems.append(("captions_readable", "the render manifest lists no captions"))
         bad = []
         for c in caps or []:
-            secs = max(0.01, float(c["end"]) - float(c["start"]))
-            cps = len(str(c.get("text", "")).replace("\n", "")) / secs
+            cps = caption_cps(c)
             nlines = int(c.get("lines", str(c.get("text", "")).count("\n") + 1))
             if cps > CAPTION_CPS_MAX:
                 bad.append(f"{c.get('text', '')[:24]!r} at {cps:.0f} characters a second")
