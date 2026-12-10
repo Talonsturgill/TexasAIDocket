@@ -822,10 +822,12 @@ def mix_voice(music_raw: Path, voice: np.ndarray, out: Path, tmp: Path,
     return {"music_under_voice_db": duck_db, "music_between_lines_db": between_db}
 
 
-def narrate(rows: list[dict], read_holds: list[float], synth=None, transcribe=None) -> tuple[dict | None, list[float], str]:
-    """Voice every slide and stretch the holds to fit each line. Returns (voice, holds, reason)."""
+def narrate(rows: list[dict], read_holds: list[float], synth=None, transcribe=None,
+            target_s: float | None = None) -> tuple[dict | None, list[float], str]:
+    """Voice every slide and stretch the holds to fit each line. Returns (voice, holds, reason).
+    `target_s` is the read's planned length (VOICE_TARGET_SECONDS unless a lane sets its own)."""
     n = len(rows)
-    budget = VOICE_TARGET_SECONDS + FADE * (n - 1) - sum(voice_rooms(n))
+    budget = (target_s or VOICE_TARGET_SECONDS) + FADE * (n - 1) - sum(voice_rooms(n))
     lines = reel_voice.plan_lines(rows, max(0.0, budget))
     heads = reel_voice.plan_lines(rows, 0.0)
     reason = ""
@@ -1553,7 +1555,7 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
           pinterest_out: Path | None = None, lane: str = "deck", facebook_out: Path | None = None,
           voice: bool = True, voice_synth=None, voice_transcribe=None,
           lyria: bool | None = None, lyria_platform: str = "facebook", beat_generator=None,
-          mix: dict | None = None, room_plan: Path | None = None) -> dict:
+          mix: dict | None = None, room_plan: Path | None = None, voice_target_s: float | None = None) -> dict:
     """`mix` carries a sound work order's settings from scripts/video_fix.py: `duck_db` (music under
     the voice), `between_db` (music between lines) and `fade_in` (seconds; 0 starts the bed on frame 0)."""
     mix = dict(mix or {})
@@ -1584,7 +1586,7 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
     holds = plan([r["headline"] for r in rows]) if copy else [5.0] * len(slides)
     spoken, voice_reason = None, "turned off for this render"
     if voice and copy:
-        spoken, holds, voice_reason = narrate(rows, holds, voice_synth, voice_transcribe)
+        spoken, holds, voice_reason = narrate(rows, holds, voice_synth, voice_transcribe, voice_target_s)
     elif voice:
         voice_reason = "no copy.json, so there are no checked words to read"
     seconds = total_seconds(holds)

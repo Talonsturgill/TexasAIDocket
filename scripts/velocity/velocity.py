@@ -86,7 +86,17 @@ LIMITS = {"x": 280, "bluesky": 300, "telegram": 900, "pinterest": 500, "linkedin
 #     helper refuses any velocity media that file does not name.
 DEPTH = {"linkedin": (900, 3), "facebook": (300, 2), "instagram": (250, 2)}
 SCENES = (6, 10)
-HEADLINE_WORDS = 8
+HEADLINE_WORDS = 6          # playbook T6, six words or fewer on a picture
+# THE RUNTIME AND VOICE BUDGET (the judge's film review of the December 10th, 2026 velocity Reels: they
+# ran 40 to 42 s at 113 to 123 words a minute). Playbook L3 sets a 20 to 35 s Reel and A11 a 160 to 185
+# word a minute read. The read is planned from copy.json before any voice is paid for, so a script
+# over budget is refused for free; the rendered Reel's length and measured pace are then held to the
+# band before approve() takes it. reel_voice.PREAMBLE asks the voice for a brisk 175.
+RUNTIME_S = (20.0, 35.0)
+VOICE_WORDS = (60, 90)
+VOICE_TARGET_S = 28.0       # what the read is planned to, inside RUNTIME_S with the gaps and the tail
+PACE_WPM = (160.0, 185.0)
+BUDGET = "budget.json"      # what reel() measured on the rendered Reel, beside it
 KICKER_WORDS = 4
 NEAR_DUPLICATE = 6.0  # mean absolute difference, 0 to 255, of two 48x60 greyscale thumbnails
 AI_TELLS = ("warped_or_garbled_text", "generic_ai_face", "broken_anatomy_or_hands", "uncanny_motion",
@@ -181,6 +191,46 @@ def review_problems(review: dict, scene_count: int) -> list[str]:
     return found
 
 
+def voice_plan(rows: list[dict]) -> list[str]:
+    """The lines deck_reel.narrate() will voice for these rows at the velocity target, with no paid call."""
+    import deck_reel
+    import reel_voice
+    n = len(rows)
+    budget = VOICE_TARGET_S + deck_reel.FADE * (n - 1) - sum(deck_reel.voice_rooms(n))
+    return reel_voice.plan_lines(rows, max(0.0, budget))
+
+
+def voice_budget_problems(rows: list[dict]) -> list[str]:
+    """Refuse a script outside VOICE_WORDS before the voice is paid for."""
+    if not rows:
+        return []
+    said = sum(len(line.split()) for line in voice_plan(rows) if line)
+    low, high = VOICE_WORDS
+    if said > high:
+        return [f"the read is {said} words; a velocity Reel reads {low} to {high} (20 to 35 s at 160 to 185 "
+                "words a minute). Cut scenes or shorten headlines and first body sentences"]
+    if said < low:
+        return [f"the read is {said} words; a velocity Reel reads {low} to {high}. Give the scenes body "
+                "sentences that carry the story, so the read fills 20 seconds"]
+    return []
+
+
+def reel_budget_problems(facts: dict) -> list[str]:
+    """The rendered Reel against playbook L3 (20 to 35 s) and A11 (160 to 185 words a minute)."""
+    found = []
+    secs = facts.get("seconds")
+    low, high = RUNTIME_S
+    if not isinstance(secs, (int, float)) or not low <= secs <= high:
+        found.append(f"the Reel runs {secs} s; a velocity Reel runs {low:.0f} to {high:.0f} s (playbook L3)")
+    voice = facts.get("voice") or {}
+    wpm = voice.get("wpm") if voice.get("used") else None
+    lo, hi = PACE_WPM
+    if not isinstance(wpm, (int, float)) or not lo <= wpm <= hi:
+        found.append(f"the read runs {wpm} words a minute as placed in the Reel; playbook A11 wants {lo:.0f} to "
+                     f"{hi:.0f}. Cut words, not the voice's pace")
+    return found
+
+
 APPROVED = "approved.json"
 APPROVED_MEDIA = ("reel.mp4", "reel_facebook.mp4", "reel_pinterest.mp4", "pin.png")
 
@@ -199,6 +249,15 @@ def approve(folder: Path, edition_id: str) -> dict:
         problems.append(f"the post needs exactly one hero.png or hero.jpg, found {len(heroes)}")
     if not (folder / "reel.mp4").is_file():
         problems.append("reel.mp4 is missing")
+    else:
+        budget = folder / BUDGET
+        if not budget.is_file():
+            problems.append(f"{BUDGET} is missing: build reel.mp4 with `velocity.py reel`, which measures it")
+        else:
+            got = json.loads(budget.read_text())
+            if got.get("reel_sha256") != sha256(folder / "reel.mp4"):
+                problems.append(f"{BUDGET} measured another reel.mp4; build it again with `velocity.py reel`")
+            problems += reel_budget_problems(got)
     if problems:
         raise SystemExit("velocity: not approved\n- " + "\n- ".join(problems))
     files = {p.name: sha256(p) for p in [*(folder / n for n in APPROVED_MEDIA), *heroes, *scenes] if p.is_file()}
@@ -601,8 +660,11 @@ def reel(slides, out, copy, plates_dir, track: dict, pinterest_out=None, mix: di
     """Build the story video with deck_reel.py, crediting this post's own track (or, on the day's
     Lyria turn, playing a fresh beat with no credit)."""
     import deck_reel
-    problems = scene_problems([Path(x) for x in slides], json.loads(Path(copy).read_text()) if copy else {},
-                              Path(plates_dir) if plates_dir else None)
+    copy_doc = json.loads(Path(copy).read_text()) if copy else {}
+    problems = scene_problems([Path(x) for x in slides], copy_doc, Path(plates_dir) if plates_dir else None)
+    if copy:
+        import deck_reel
+        problems += voice_budget_problems(deck_reel.load_copy(Path(copy), len(slides))[0])
     if problems:
         raise SystemExit("velocity: the video is under the hero-post bar\n- " + "\n- ".join(problems))
     record = dict(track)
@@ -612,7 +674,14 @@ def reel(slides, out, copy, plates_dir, track: dict, pinterest_out=None, mix: di
                              Path(plates_dir) if plates_dir else None, None, None,
                              Path(pinterest_out) if pinterest_out else None, "deck",
                              lyria=bool(track.get("lyria")), lyria_platform="linkedin", mix=mix,
-                             room_plan=Path(room_plan) if room_plan else None)
+                             room_plan=Path(room_plan) if room_plan else None,
+                             voice_target_s=VOICE_TARGET_S)
+    budget = {"reel_sha256": sha256(Path(out)), "seconds": result.get("seconds"), "voice": result.get("voice")}
+    budget["voice"] = {k: v for k, v in (budget["voice"] or {}).items() if k in ("used", "wpm", "lines", "seconds")}
+    (Path(out).parent / BUDGET).write_text(json.dumps(budget, indent=1))
+    over = reel_budget_problems(result)
+    if over:
+        raise SystemExit("velocity: the Reel is outside its runtime and pace budget\n- " + "\n- ".join(over))
     music = result.get("music") if isinstance(result, dict) else None
     if isinstance(music, dict) and music.get("source") == "lyria" and track.get("lyria"):
         return result
@@ -864,7 +933,27 @@ def self_test() -> int:
         ok("six distinct scenes with short words pass", scene_problems(scene_files(folder), {"slides": rows}, folder) == [])
         long = [dict(r) for r in rows]
         long[0]["headline"] = "The city of Austin now uses an AI model to read every single residential site plan"
-        ok("a headline over eight words is refused", bool(scene_problems(scene_files(folder), {"slides": long}, folder)))
+        ok("a headline over six words is refused (T6)", bool(scene_problems(scene_files(folder), {"slides": long}, folder)))
+        seven = [dict(r) for r in rows]
+        seven[1]["headline"] = "The model now reads every plan first"
+        ok("a seven word headline is refused", bool(scene_problems(scene_files(folder), {"slides": seven}, folder)))
+        # The runtime and voice budget: a script is refused before any voice is paid for, and the
+        # rendered Reel's length and measured pace are held to L3 and A11 before approve() takes it.
+        body = "Austin's permit desk now runs every residential site plan through an AI model first."
+        ok("six scenes of short headlines and a body sentence each read inside 60 to 90 words",
+           voice_budget_problems([{**r, "body": body} for r in rows]) == [])
+        ok("a read under 60 words is refused before the voice is paid for",
+           bool(voice_budget_problems([{"n": r["n"], "headline": "Permits go faster"} for r in rows])))
+        wordy = [{"n": i + 1, "headline": "The model reads every single residential plan first now today", "body": body}
+                 for i in range(10)]
+        ok("ten scenes of ten word headlines, over 90 words, are refused before the voice",
+           any("words; a velocity Reel reads" in x for x in voice_budget_problems(wordy)))
+        fine = {"seconds": 29.4, "voice": {"used": True, "wpm": 171.0}}
+        ok("a 29 s Reel read at 171 words a minute passes", reel_budget_problems(fine) == [])
+        ok("a 41 s Reel is refused (L3)", bool(reel_budget_problems({**fine, "seconds": 41.2})))
+        ok("a read at 118 words a minute is refused (A11)",
+           bool(reel_budget_problems({**fine, "voice": {"used": True, "wpm": 118.0}})))
+        ok("a Reel with no voice is refused", bool(reel_budget_problems({"seconds": 30.0, "voice": {"used": False}})))
         (folder / "scene-3-plate.png").write_bytes((folder / "scene-2-plate.png").read_bytes())
         ok("two near-identical scenes are refused", any("duplicate" in x or "same" in x
                                                         for x in scene_problems(scene_files(folder), {"slides": rows}, folder)))
