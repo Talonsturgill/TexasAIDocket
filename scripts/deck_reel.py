@@ -64,10 +64,8 @@ in pages of at most two lines, with the word being spoken in the accent colour. 
 Manrope, never under 44 px. The band stays inside the feed safe area measured in TexasAIDispatch
 video-engine/src/lib/safearea.ts (bottom 26 percent and right 15 percent reserved), so it lives in
 x 70 to 918 with its bottom edge at 1396 on the 1080x1920 frame, and a geometry check refuses the
-build before a frame renders if any page would leave it. Timing comes from the measured takes:
-inside each take the band finds the speech runs (pauses of 0.12 s or more) and spreads the words
-over speech time by letters, so page breaks land on real pauses; word times inside a run are
-modelled, not force aligned. The band is off on the end card and off when the Reel has no voice.
+build before a frame renders if any page would leave it. Timing comes from the voice (December
+10th, below). The band is off when the Reel has no voice.
 Every lane that renders through build() gets it: the deck Reel, the velocity lane and the roundup.
 
 December 8th, 2026, analytics review (Upload-Post, last 30 days, Texas Instagram): every Reel whose
@@ -78,10 +76,24 @@ title card with a "01 / 09" slide counter, a push of 7 percent spread over the w
 and the caption band spelling out the headline that was already set large above it. So the opening
 now works like the film's. The cover's art pulls back from OPEN_PULL larger to its framing over
 OPEN_SECONDS, fastest on the first frame, so the picture moves before the first second ends (the
-slow push carries on under it). No slide carries a counter. The band leaves out the cover's
-headline, which is on screen already, and shows only the words that follow it, so the hook is on
-screen once. The cover's words are still fully set on the first frame, so it still works as the
-thumbnail. Every lane gets this: the deck Reel, the velocity lane and the roundup.
+slow push carries on under it). No slide carries a counter. The cover's words are still fully set
+on the first frame, so it still works as the thumbnail. Every lane gets this: the deck Reel, the
+velocity lane and the roundup.
+
+December 10th, 2026, film review of that day's velocity posts (playbook T1, H2, A2, L1 and A11, all
+but A11 hard). The band left out the cover's headline, so the first post's captions began at 4.56 s
+under a voice that began at 0.22 s, and letter-weighted timing ran the second post's captions up
+to 3.2 s ahead of the voice wherever a figure was read ("$47,804" is seven letters and eight
+spoken words). Now the band carries every spoken word, first to last, and its timing is the voice
+as whisper.cpp hears the placed voice track (the aligner video_gate.py and the room's words.json
+use), each caption word anchored to the word heard. Only a machine without the aligner falls back
+to timing by syllables said inside each take, and the facts say which. Both posts' music was
+silent for its first 0.9 and 1.75 s because the files open on silence, which the mix hid under the
+voice, so the bed now starts at the music file's own first sound. The Reel used to end on a tail
+where the last slide's words faded off and the band went dark, so it now cuts VOICE_TAIL after the
+payoff's last word with the last slide set whole, and loops straight back to frame 0. The read ran
+106 to 122 words a minute, so the voice is asked for a brisker pace (scripts/reel_voice.py), a
+narrated slide holds for its line and a short gap, and the long pause comes before the payoff.
 
 Without plates (the plate render failed), it falls back to the released slides whole, centred
 over a blurred copy of themselves, with the same reading-pace holds and the same music.
@@ -98,6 +110,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -124,9 +137,10 @@ MUSIC = REPO / "assets" / "reel" / "music.json"
 W, H, FPS = 1080, 1920, 30
 MAX_SECONDS = 88.0          # Facebook's Reels API takes 3 to 90 s; Instagram and Shorts take more
 FADE = 0.5                  # cross-fade between slides
-# No outro card (playbook L1, December 9th, 2026): the last slide holds through the music's
-# fall for one cross-fade, and the credit rides in the caption.
-END_CARD = FADE
+# No outro card and no fade at the end (playbook L1, December 9th, 2026, and December 10th, 2026).
+# The Reel cuts VOICE_TAIL after the payoff's last word on the last slide, set whole: its art, its
+# words and its caption are all on the last frame, so the replay jumps from a full picture to
+# frame 0, never from an emptied one.
 MIN_HOLD, MAX_HOLD = 4.2, 8.0
 WORDS_PER_SECOND = 3.0      # relaxed reading pace for display type
 LOOK_SECONDS = 1.8          # plus time to take in the art
@@ -134,7 +148,15 @@ COVER_EXTRA = 0.8
 LUFS = -14.0                # playbook A1, -14 LUFS integrated, true peak at or under -1 dBTP
 VOICE_TARGET_SECONDS = 70.0   # a narrated Reel aims here; MAX_SECONDS is the hard platform cap
 VOICE_LEAD = 0.15           # the line starts this long after its slide begins (H2, first word by 0.3 s)
-VOICE_ROOM = 0.9            # a slide holds at least its line plus this (the gap and the fade)
+# Playbook A11 (December 10th, 2026): the read runs 160 to 185 words a minute with a long pause
+# before the payoff line. Each take is trimmed to 0.06 s of room at either end, so a gap of 0.25 s
+# between two lines is heard as about 0.37 s, a breath and no more. The pause before the last line,
+# the payoff, is the long one. A narrated slide holds for its line and its gap, nothing else, since
+# the voice reads its headline and the band shows every word: a reading hold longer than the line
+# was a dead gap in the read (the Reels of December 10th ran 106 to 122 words a minute).
+VOICE_GAP = 0.25
+PAYOFF_PAUSE = 0.8
+VOICE_TAIL = 0.45           # L1, the cut lands this long after the payoff's last word
 DUCK_UNDER_VOICE_DB = -14.0  # music under speech, relative to the voice
 MUSIC_BETWEEN_DB = -4.0      # music between lines and on the end card, relative to the voice
 
@@ -212,15 +234,33 @@ def hold_for(headline: str, cover: bool) -> float:
 
 
 def total_seconds(holds: list[float]) -> float:
-    return sum(holds) - FADE * (len(holds) - 1) + END_CARD - FADE
+    return sum(holds) - FADE * (len(holds) - 1)
 
 
 def plan(headlines: list[str]) -> list[float]:
     holds = [hold_for(h, i == 0) for i, h in enumerate(headlines)]
     if total_seconds(holds) > MAX_SECONDS:
-        room = MAX_SECONDS - END_CARD + FADE * len(holds)
+        room = MAX_SECONDS + FADE * (len(holds) - 1)
         holds = [h * room / sum(holds) for h in holds]  # proportional, so the cap always holds
     return holds
+
+
+def voice_rooms(n: int) -> list[float]:
+    """What each narrated slide holds beyond its line (A11, L1). A slide's line ends `room - FADE`
+    before the next line starts, so every room but the last two is the fade plus VOICE_GAP, the one
+    before the payoff is the fade plus PAYOFF_PAUSE, and the last is the lead and VOICE_TAIL, which
+    puts the cut VOICE_TAIL after the payoff's last word."""
+    rooms = [FADE + VOICE_GAP] * n
+    if n >= 2:
+        rooms[n - 2] = FADE + PAYOFF_PAUSE
+    if n:
+        rooms[-1] = VOICE_LEAD + VOICE_TAIL
+    return rooms
+
+
+def voice_holds(read_holds: list[float], seconds: list[float]) -> list[float]:
+    """A narrated slide holds for its line and its room; a silent slide keeps its reading hold."""
+    return [s + r if s else h for h, s, r in zip(read_holds, seconds, voice_rooms(len(seconds)))]
 
 
 # ---------------------------------------------------------------- music
@@ -275,18 +315,58 @@ def credit_lines(track: dict | None) -> list[str]:
             "Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0"]
 
 
-def render_audio(src: Path, seconds: float, out: Path, tmp: Path, fade_in: float = 0.15) -> None:
+BED_FLOOR_DB = -70.0        # under this a 10 ms window of the bed is silence, whatever the track
+BED_BELOW_DB = 30.0         # and so is anything this far under the track's own loud level
+
+
+def music_onset(x: np.ndarray, rate: int) -> float:
+    """Seconds before the music itself makes a sound (H2, A2): the first 10 ms window that is above
+    BED_FLOOR_DB and within BED_BELOW_DB of the track's loud level (its 95th percentile window).
+    Judged on the music alone, never on a mix, where the voice would count as the first sound."""
+    x = np.asarray(x, dtype=np.float64)
+    x = x.mean(axis=1) if x.ndim == 2 else x
+    win = max(1, int(rate * 0.01))
+    n = len(x) // win
+    if n == 0:
+        return 0.0
+    level = 20 * np.log10(np.sqrt(np.mean(x[:n * win].reshape(n, win) ** 2, axis=1)) + 1e-12)
+    loud = level[level > BED_FLOOR_DB]
+    if not len(loud):
+        return n * win / rate
+    on = np.flatnonzero(level > max(BED_FLOOR_DB, float(np.percentile(loud, 95)) - BED_BELOW_DB))
+    return float(on[0] * win / rate) if len(on) else n * win / rate
+
+
+def source_onset(src: Path, probe_seconds: float = 30.0) -> float:
+    """Where the music file's first sound is. Lyria beats have opened on 0.88 s of silence and library
+    tracks on longer (December 10th, 2026: the music of both velocity posts was silent until 0.9 and
+    1.75 s), so the bed starts there, not at the file's first sample."""
+    proc = subprocess.run(["ffmpeg", "-v", "error", "-i", str(src), "-t", f"{probe_seconds:.1f}", "-ac", "1",
+                           "-ar", "48000", "-f", "s16le", "-"], capture_output=True)
+    if proc.returncode != 0 or not proc.stdout:
+        return 0.0
+    x = np.frombuffer(proc.stdout, dtype="<i2").astype(np.float64) / 32768.0
+    at = music_onset(x, 48000)
+    return at if at < len(x) / 48000 - 1.0 else 0.0     # a file with no clear start plays from its top
+
+
+def render_audio(src: Path, seconds: float, out: Path, tmp: Path, fade_in: float = 0.15) -> float:
+    """Render the bed for the Reel from the music file's first sound, so the music is in at frame 0.
+    Returns the seconds of leading silence cut from the file."""
     raw = tmp / "music_raw.wav"
     # -stream_loop: a track shorter than the Reel repeats under the fade instead of being skipped.
     # A fade in of 0 starts the bed at full level on frame 0 (a sound work order asks for it).
     fade = f"afade=t=in:d={fade_in:.3f}," if fade_in > 0 else ""
+    lead = source_onset(src)
+    trim = f"atrim=start={lead:.3f},asetpts=PTS-STARTPTS," if lead > 0 else ""
     run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(src), "-t", f"{seconds:.3f}",
-         "-af", f"{fade}afade=t=out:st={max(0.0, seconds - 2.4):.3f}:d=2.4",
+         "-af", f"{trim}{fade}afade=t=out:st={max(0.0, seconds - 2.4):.3f}:d=2.4",
          "-ar", "48000", "-ac", "2", str(raw)])
     gain = LUFS - integrated_lufs(raw)
     run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af",
          f"volume={gain:.2f}dB,alimiter=limit=0.70:level=false", "-c:a", "aac", "-b:a", "192k",
          str(out)])
+    return round(lead, 3)
 
 
 def read_wav(path: Path) -> tuple[np.ndarray, int]:
@@ -370,7 +450,7 @@ def mix_voice(music_raw: Path, voice: np.ndarray, out: Path, tmp: Path,
 def narrate(rows: list[dict], read_holds: list[float], synth=None, transcribe=None) -> tuple[dict | None, list[float], str]:
     """Voice every slide and stretch the holds to fit each line. Returns (voice, holds, reason)."""
     n = len(rows)
-    budget = VOICE_TARGET_SECONDS - END_CARD + FADE * n - VOICE_ROOM * n
+    budget = VOICE_TARGET_SECONDS + FADE * (n - 1) - sum(voice_rooms(n))
     lines = reel_voice.plan_lines(rows, max(0.0, budget))
     heads = reel_voice.plan_lines(rows, 0.0)
     reason = ""
@@ -386,7 +466,7 @@ def narrate(rows: list[dict], read_holds: list[float], synth=None, transcribe=No
         # Never speed a read up. A Reel that would run past the cap reads headlines on its
         # longest slides instead, one slide at a time, measured again each time.
         for _ in range(n + 1):
-            holds = [max(h, s + VOICE_ROOM) if s else h for h, s in zip(read_holds, v["seconds"])]
+            holds = voice_holds(read_holds, v["seconds"])
             if total_seconds(holds) <= MAX_SECONDS:
                 return v, holds, ""
             longer = [i for i in range(n) if v["lines"][i] != heads[i]]
@@ -402,6 +482,17 @@ def narrate(rows: list[dict], read_holds: list[float], synth=None, transcribe=No
             v["takes"][i], v["seconds"][i], v["lines"] = one["takes"][0], one["seconds"][0], lines
         return None, read_holds, "the narrated Reel would not fit under the cap"
     return None, read_holds, reason
+
+
+def read_pace(v: dict, starts: list[float]) -> float | None:
+    """Words a minute from the first word to the last as placed in the Reel, gaps included, which is
+    how the room measures A11 (160 to 185)."""
+    said = [(st + VOICE_LEAD, st + VOICE_LEAD + s, len(l.split()))
+            for l, s, st in zip(v["lines"], v["seconds"], starts) if l and s]
+    if not said:
+        return None
+    span = said[-1][1] - said[0][0]
+    return round(sum(n for *_, n in said) / span * 60, 1) if span > 0 else None
 
 
 def voice_track(v: dict, starts: list[float], seconds: float) -> np.ndarray:
@@ -564,15 +655,79 @@ def speech_runs(take: np.ndarray, rate: int, floor_db: float = -40.0, gap: float
     return [r for r in runs if r[1] - r[0] >= 0.05]
 
 
+ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+        "sixteen seventeen eighteen nineteen").split()
+TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def say_number(n: int) -> str:
+    """A whole number as it is read aloud, "91336" as "ninety one thousand three hundred thirty six"."""
+    if n < 20:
+        return ONES[n]
+    if n < 100:
+        return TENS[n // 10] + ("" if n % 10 == 0 else " " + ONES[n % 10])
+    if n < 1000:
+        return ONES[n // 100] + " hundred" + ("" if n % 100 == 0 else " " + say_number(n % 100))
+    for k, name in ((10 ** 12, "trillion"), (10 ** 9, "billion"), (10 ** 6, "million"), (1000, "thousand")):
+        if n >= k:
+            return say_number(n // k) + " " + name + ("" if n % k == 0 else " " + say_number(n % k))
+    return str(n)
+
+
+def said(token: str) -> str:
+    """A caption word as the narrator says it: "$47,804" is "forty seven thousand eight hundred four
+    dollars", "8.1%" is "eight point one percent", "2025" is "twenty twenty five"."""
+    t = token.strip("\"'()\u201c\u201d").rstrip(".,!?")
+    m = re.fullmatch(r"(\$?)(\d[\d,]*)(?:\.(\d+))?(%?)([A-Za-z]*)", t)
+    if not m or len(m.group(2).replace(",", "")) > 15:
+        return t
+    cur, whole, frac, pct, suffix = m.groups()
+    n = int(whole.replace(",", ""))
+    if not (cur or frac or pct or suffix) and "," not in whole and 1900 <= n <= 2099 and not 2000 <= n <= 2009:
+        words = say_number(n // 100) + " " + ("hundred" if n % 100 == 0 else say_number(n % 100)
+                                              if n % 100 >= 10 else "oh " + ONES[n % 100])
+    else:
+        words = say_number(n)
+    if frac:
+        words += " point " + " ".join(ONES[int(c)] for c in frac)
+    if pct:
+        words += " percent"
+    if suffix:
+        words += " " + suffix
+    return words + (" dollars" if cur else "")
+
+
+def syllables(word: str) -> int:
+    w = re.sub(r"[^a-z]", "", word.lower())
+    if not w:
+        return 1
+    n = len(re.findall(r"[aeiouy]+", w))
+    if w.endswith("e") and not w.endswith(("le", "ee")) and n > 1:
+        n -= 1
+    return max(1, n)
+
+
+def spoken_weight(token: str) -> float:
+    """How long a caption word takes to say, in syllables of what is said (an acronym letter by letter)."""
+    bare = token.strip("\"'()\u201c\u201d.,!?")
+    if re.fullmatch(r"[A-Z]{2,5}s?", bare):
+        return float(sum(c.isupper() for c in bare)) + 0.3
+    return float(sum(syllables(w) for w in said(token).split())) + 0.3
+
+
 def time_words(line: str, take: np.ndarray, rate: int, offset: float) -> list:
-    """Spread a line's words over the take's speech time, weighted by letters, skipping pauses."""
+    """The fallback when no aligner can hear the take: spread a line's words over the take's speech
+    time, weighted by the syllables actually said, skipping pauses. Letters were the weight until
+    December 10th, 2026, and "$47,804" (seven letters, eight spoken words) put the band 3.2 s ahead
+    of the voice. Measured against whisper.cpp on that day's two velocity reads this cut the mean
+    error from 0.54 and 0.74 s to 0.37 and 0.41 s, which is still far outside T1's two frames, so a
+    Reel is captioned from align_words() whenever the aligner is on the machine."""
     words = line.split()
     if not words:
         return []
     runs = speech_runs(take, rate) or [(0.0, len(take) / rate)]
     total = sum(b - a for a, b in runs)
-    weights = np.array([len(re.sub(r"\W", "", w)) + 1.5 + (1.2 if re.search(r"[.!?,]$", w) else 0)
-                        for w in words])
+    weights = np.array([spoken_weight(w) for w in words])
     edges = np.concatenate([[0], np.cumsum(weights)]) / weights.sum() * total
 
     def at(sp: float) -> float:
@@ -583,6 +738,91 @@ def time_words(line: str, take: np.ndarray, rate: int, offset: float) -> list:
         return runs[-1][1]
 
     return [Word(w, offset + at(edges[i]), offset + at(edges[i + 1])) for i, w in enumerate(words)]
+
+
+def norm_word(text: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", text.lower())
+
+
+def hear_words(voice: np.ndarray, rate: int, tmp: Path) -> tuple[list | None, str]:
+    """Word timestamps for the placed voice track from whisper.cpp (the aligner video_gate.py and the
+    room's words.json use), as [(text, start, end)] in Reel seconds. (None, why) without it."""
+    import video_gate
+    exe, model = video_gate.whisper()
+    if not exe or not model or not Path(model).is_file():
+        return None, "no whisper.cpp aligner on this machine"
+    wav, base = tmp / "align.wav", tmp / "align"
+    write_wav(tmp / "align48.wav", voice, rate)
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp / "align48.wav"), "-ac", "1", "-ar", "16000", str(wav)])
+    proc = subprocess.run([exe, "-m", model, "-f", str(wav), "-ml", "1", "-sow", "-oj", "-of", str(base),
+                           "-np", "-t", str(min(8, os.cpu_count() or 4))], capture_output=True, text=True)
+    out = base.with_suffix(".json")
+    if proc.returncode != 0 or not out.is_file():
+        return None, f"whisper.cpp failed ({(proc.stderr or '').strip()[-160:]})"
+    try:
+        return parse_whisper(json.loads(out.read_text(errors="replace"))), ""
+    except (ValueError, TypeError, KeyError) as exc:
+        return None, f"whisper.cpp wrote what could not be read ({str(exc)[:120]})"
+
+
+def parse_whisper(doc: dict) -> list:
+    """whisper.cpp's -oj output at one word a segment (-ml 1 -sow) as [(text, start, end)]."""
+    heard = []
+    for seg in doc.get("transcription") or []:
+        text = (seg.get("text") or "").strip()
+        off = seg.get("offsets") or {}
+        if not norm_word(text) or text.startswith("[") or "from" not in off:
+            continue
+        heard.append((text, off["from"] / 1000.0, off.get("to", off["from"]) / 1000.0))
+    return heard
+
+
+def align_words(words: list, heard: list, min_share: float = 0.6) -> list | None:
+    """Put each caption word at the time the voice says it (T1). Words the aligner heard exactly are
+    anchored to its timestamps (the longest common run of words, in order). A caption word it wrote
+    another way ("ten" heard as "10", "OpenAI" as "open AI") is placed across the heard words between
+    its anchors, by syllables said. None when under `min_share` of the words anchor, which means the
+    transcript is not this script and the modelled times stand."""
+    a = [norm_word(w.text) for w in words]
+    b = [norm_word(h[0]) for h in heard]
+    n, m = len(a), len(b)
+    if not n or not m:
+        return None
+    lcs = np.zeros((n + 1, m + 1), dtype=np.int32)
+    for i in range(n - 1, -1, -1):
+        for j in range(m - 1, -1, -1):
+            lcs[i, j] = lcs[i + 1, j + 1] + 1 if a[i] and a[i] == b[j] else max(lcs[i + 1, j], lcs[i, j + 1])
+    pairs, i, j = [], 0, 0
+    while i < n and j < m:
+        if a[i] and a[i] == b[j]:
+            pairs.append((i, j))
+            i, j = i + 1, j + 1
+        elif lcs[i + 1, j] >= lcs[i, j + 1]:
+            i += 1
+        else:
+            j += 1
+    if len(pairs) < min_share * n:
+        return None
+    t0 = [0.0] * n
+    t1 = [0.0] * n
+    for i, j in pairs:
+        t0[i], t1[i] = heard[j][1], max(heard[j][1], heard[j][2])
+    bounds = [(-1, -1)] + pairs + [(n, m)]
+    for (i0, j0), (i1, j1) in zip(bounds, bounds[1:]):
+        if j1 - j0 > 1:          # heard words nobody anchored sit between: they are these words, said
+            lo, hi = heard[j0 + 1][1], heard[j1 - 1][2]
+        else:
+            lo = heard[j0][2] if j0 >= 0 else heard[0][1]
+            hi = heard[j1][1] if j1 < m else heard[-1][2]
+        hi = max(lo, hi)
+        if i1 - i0 > 1:
+            wts = np.array([spoken_weight(words[k].text) for k in range(i0 + 1, i1)])
+            edges = lo + np.concatenate([[0], np.cumsum(wts)]) / wts.sum() * (hi - lo)
+            for k in range(i0 + 1, i1):
+                t0[k], t1[k] = float(edges[k - i0 - 1]), float(edges[k - i0])
+        elif i0 >= 0 and i1 == i0 + 1 and j1 - j0 > 1:
+            t1[i0] = max(t1[i0], hi)   # "$47,804" heard as "47,804 dollars": the word runs to its end
+    return [Word(w.text, t0[k], max(t0[k], t1[k])) for k, w in enumerate(words)]
 
 
 def cap_lines(texts: list, f: ImageFont.FreeTypeFont) -> list:
@@ -634,39 +874,38 @@ def paginate(words: list) -> list:
     return pages
 
 
-def shown_prefix(line: str, shown: str | None) -> int:
-    """How many of the line's first words are already on screen as `shown` (0 if the line does
-    not open with exactly those words)."""
-    if not shown:
-        return 0
-    a, b = line.split(), shown.split()
-    return len(b) if b and a[:len(b)] == b else 0
-
-
-def caption_pages(spoken: dict | None, starts: list, end_start: float,
-                  shown: dict | None = None) -> list:
-    """Every spoken word not already on screen, paged, timed to its measured take. `shown` maps a
-    slide index to words set large on that slide (the cover's headline): the band leaves them out
-    and shows the rest of the line at its real time. None spoken, no pages."""
+def caption_pages(spoken: dict | None, starts: list, end: float, heard: list | None = None) -> list:
+    """Every spoken word, first to last, paged (T1). With `heard`, the aligner's word timestamps for
+    the placed voice track, each word appears when the voice says it. Without, it is timed by
+    time_words() inside its measured take. The band shows the cover's words too, though the
+    headline is set above it: until December 10th, 2026 it left them out, and the captions of that
+    day's first velocity post started at 4.56 s while the voice started at 0.22 s. None spoken, no
+    pages."""
     if not spoken:
         return []
     rate = reel_voice.RATE
+    per_line = []
+    for line, take, st in zip(spoken["lines"], spoken["takes"], starts):
+        if line and take is not None and len(take):
+            per_line.append(time_words(line, np.asarray(take), rate, st + VOICE_LEAD))
+    if heard:
+        flat = [w for ws in per_line for w in ws]
+        placed = align_words(flat, heard)
+        if placed is not None:
+            it = iter(placed)
+            per_line = [[next(it) for _ in ws] for ws in per_line]
     pages = []
-    for i, (line, take, st) in enumerate(zip(spoken["lines"], spoken["takes"], starts)):
-        if not line or take is None or not len(take):
-            continue
-        words = time_words(line, np.asarray(take), rate, st + VOICE_LEAD)
-        words = words[shown_prefix(line, (shown or {}).get(i)):]
-        if words:
-            pages += paginate(words)
+    for ws in per_line:
+        if ws:
+            pages += paginate(ws)
     # Hold each page until the next starts (no flicker in short pauses), at most CAP_HOLD after its
-    # last word, and never onto the end card.
+    # last word. The last page stays to the last frame, where the Reel cuts (L1).
     for a, b in zip(pages, pages[1:]):
         a.t1 = min(b.t0, a.t1 + CAP_HOLD)
     if pages:
-        pages[-1].t1 += CAP_HOLD
+        pages[-1].t1 = max(pages[-1].t1, end)
     for p in pages:
-        p.t1 = min(p.t1, end_start)
+        p.t1 = min(p.t1, end)
     return [p for p in pages if p.t1 > p.t0]
 
 
@@ -760,8 +999,10 @@ def scene_clip(slide: Path, plates_dir: Path | None, typeset: bool) -> Path | No
 class Scene:
     """One slide: its backdrop, its art, its words, and how they move."""
 
-    def __init__(self, art: Image.Image, plate: bool, words, hold: float, clip: Path | None = None):
+    def __init__(self, art: Image.Image, plate: bool, words, hold: float, clip: Path | None = None,
+                 final: bool = False):
         self.plate, self.hold, self.words = plate, hold, words
+        self.final = final      # the last slide keeps its words on to the cut (L1): nothing fades out
         self.bg = Image.fromarray(np.clip(backdrop(art), 0, 255).astype(np.uint8))
         art = art.convert("RGB")
         k = 1.08 if plate else 1.0
@@ -789,7 +1030,7 @@ class Scene:
             img.paste(base.resize((aw, ah), Image.BILINEAR), ((W - aw) // 2, (H - ah) // 2 - 40))
         if self.words:
             leave = self.hold - FADE - 0.05
-            out_a = 1.0 - ease((t - leave) / 0.3) if t > leave else 1.0
+            out_a = 1.0 - ease((t - leave) / 0.3) if t > leave and not self.final else 1.0
             for layer, x, y, delay in self.words:
                 grow = 1.0 if first else ease((t - delay) / 0.42)
                 a = grow * out_a
@@ -872,7 +1113,8 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
     for i, (s, r) in enumerate(zip(slides, rows)):
         art = Image.open(plates[i] if typeset else s)
         words = text_layers(r.get("kicker", ""), r["headline"], accent) if typeset else None
-        scenes.append(Scene(art, typeset, words, holds[i], scene_clip(s, plates_dir, typeset)))
+        scenes.append(Scene(art, typeset, words, holds[i], scene_clip(s, plates_dir, typeset),
+                            final=(i == len(slides) - 1)))
     track = None if music else pick_track(day or Date.today(), lane)
     headlines = " ".join(r["headline"] for r in rows)
     if lyria is None:
@@ -904,29 +1146,31 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
     for h in holds:
         starts.append(t0)
         t0 += h - FADE
-    end_start = t0
-    # The cover's headline is on screen (set large, or in the released slide), so the band skips it.
-    shown = {0: reel_voice.plan_lines(rows[:1], 0.0)[0]} if spoken else None
-    pages = caption_pages(spoken, starts, end_start, shown)
-    bad = caption_problems(pages)
-    if bad:
-        raise SystemExit("deck_reel: the caption band breaks its rules, so nothing was rendered. " +
-                         "; ".join(bad[:6]))
+    # L1: the last slide runs to the last frame. Nothing after it, no end card and no fade.
+    end = seconds
+    vt = voice_track(spoken, starts, seconds) if spoken else None
     band_cache: dict = {}
     band_frames = 0
     frames = int(round(seconds * FPS))
     with tempfile.TemporaryDirectory(prefix="deck_reel_") as tmpd:
         tmp = Path(tmpd)
+        # T1: the band follows the voice as the aligner hears it, word by word, first word to last.
+        heard, unheard = hear_words(vt, reel_voice.RATE, tmp) if spoken else (None, "")
+        pages = caption_pages(spoken, starts, end, heard)
+        bad = caption_problems(pages)
+        if bad:
+            raise SystemExit("deck_reel: the caption band breaks its rules, so nothing was rendered. " +
+                             "; ".join(bad[:6]))
+        aligned = bool(heard) and align_words([w for p in pages for w in p.words], heard) is not None
         audio = tmp / "music.m4a"
-        render_audio(Path(beat["file"]) if beat else REPO / track["file"] if track else music, seconds, audio, tmp,
-                     fade_in)
+        music_lead = render_audio(Path(beat["file"]) if beat else REPO / track["file"] if track else music,
+                                  seconds, audio, tmp, fade_in)
         audio_p = None
         mix_facts = {}
         voice_spans = []
         if spoken:
             audio = tmp / "mix.m4a"
             audio_p = tmp / "voice.m4a"   # Pinterest takes it alone, Facebook under its own bed
-            vt = voice_track(spoken, starts, seconds)
             mix_facts = mix_voice(tmp / "music_raw.wav", vt, audio, tmp, audio_p, duck_db, between_db)
             voice_spans = [(round(a, 2), round(b, 2)) for a, b in speech_runs(vt, reel_voice.RATE, gap=0.35)]
 
@@ -954,7 +1198,7 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
                     a = ease(lt / FADE)
                     frame = frame * (1 - a) + f * a
             page_i = (next((j for j, p in enumerate(pages) if p.t0 - 0.05 <= t < p.t1), None)
-                      if pages and t < end_start and frame is not None else None)
+                      if pages and frame is not None else None)
             if page_i is not None:
                 pg = pages[page_i]
                 active = max([j for j, wd in enumerate(pg.words) if wd.t0 <= t] or [0])
@@ -1009,10 +1253,13 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
              "holds": [round(h, 2) for h in holds],
              # Where each scene sits in the Reel, so scripts/video_fix.py can turn the sound and
              # motion check's dead shots into work orders for the scenes that hold them.
-             "timeline": {"starts": [round(x, 3) for x in starts], "end_start": round(end_start, 3),
-                          "fade": FADE, "scenes": [s.stem for s in slides],
+             # `fade` is the cross-fade between two slides. The end has none (L1): `end_start` is the
+             # cut itself, the last slide set whole on the last frame, so the replay loops to frame 0.
+             "timeline": {"starts": [round(x, 3) for x in starts], "end_start": round(end, 3),
+                          "fade": FADE, "end_fade": 0.0, "scenes": [s.stem for s in slides],
                           "moving": [bool(sc.clip) for sc in scenes]},
-             "mix": {"duck_db": duck_db, "between_db": between_db, "fade_in": fade_in},
+             "mix": {"duck_db": duck_db, "between_db": between_db, "fade_in": fade_in,
+                     "music_lead_trimmed_s": music_lead},
              "audio": any(s["codec_type"] == "audio" for s in meta["streams"]),
              "music": ({"source": "lyria", "id": "lyria", "lane": lane, "style": beat["lane"],
                         "model": beat["model"], "prompt": beat["prompt"], "beat_sha256": beat["beat_sha256"],
@@ -1024,14 +1271,18 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
                        if track else str(music)),
              "voice": ({"used": True, "voice": spoken["voice"], "lines": spoken["lines"],
                         "seconds": spoken["seconds"], "accuracy": spoken.get("accuracy"),
+                        "wpm": read_pace(spoken, starts),
                         **({"soundcheck": spoken["soundcheck"]} if spoken.get("soundcheck") else {}),
                         **mix_facts}
                        if spoken else {"used": False, "reason": voice_reason}),
              "captions": ({"used": True, "pages": len(pages), "frames_with_band": band_frames,
                            "size": CAP_SIZE, "smallest": min(p.size for p in pages),
                            "band": {"left": CAP_LEFT, "right": SAFE_RIGHT, "bottom": CAP_BOTTOM},
-                           "last_cue_end": round(max(p.t1 for p in pages), 2),
-                           "end_card_starts": round(end_start, 2), "timing": "modelled within measured takes"}
+                           "first_cue_start": round(float(min(p.t0 for p in pages)), 2),
+                           "last_cue_end": round(float(max(p.t1 for p in pages)), 2), "ends": round(end, 2),
+                           "timing": ("aligned to the voice by whisper.cpp" if aligned else
+                                      "modelled within measured takes "
+                                      f"({unheard or 'the aligner heard another script'})")}
                           if pages else {"used": False,
                                          "reason": "no voice track, so nothing is spoken to caption"})}
     if (v["width"], v["height"]) != (W, H):
@@ -1214,10 +1465,57 @@ def selftest() -> int:
         bare = Scene(tex, True, None, 5.0).frame(0.0, True)
         check("the cover's headline is fully set on the first frame, so it works as the thumbnail",
               np.abs(f0[HEAD_Y:HEAD_Y + 90] - bare[HEAD_Y:HEAD_Y + 90]).mean() > 8)
-        check("the band skips a headline only when the line opens with it",
-              shown_prefix("Big news here. More follows.", "Big news here.") == 3
-              and shown_prefix("Other words. Big news here.", "Big news here.") == 0
-              and shown_prefix("Big news here.", None) == 0)
+        # T1 (December 10th, 2026): caption words follow the voice as the aligner hears it.
+        check("figures are timed as they are said, not by their letters",
+              said("$47,804") == "forty seven thousand eight hundred four dollars"
+              and said("8.1%") == "eight point one percent" and said("2025,") == "twenty twenty five"
+              and spoken_weight("$91,336") > 3 * spoken_weight("coin.") and spoken_weight("NSA") >= 3)
+        doc = {"transcription": [{"offsets": {"from": 260, "to": 500}, "text": " Where"},
+                                 {"offsets": {"from": 500, "to": 520}, "text": " [BLANK_AUDIO]"},
+                                 {"offsets": {"from": 520, "to": 800}, "text": " did"}]}
+        check("whisper.cpp's one-word segments are read as words in seconds",
+              parse_whisper(doc) == [("Where", 0.26, 0.5), ("did", 0.52, 0.8)])
+        script = "Now one coin is $47,804. That is about 52 percent of the first buy. OpenAI saw ten.".split()
+        heard_t = [("Now", 19.7, 20.13), ("one", 20.13, 20.62), ("coin", 20.62, 21.15), ("is", 21.15, 21.49),
+                   ("47,804", 21.49, 23.89), ("dollars.", 23.89, 24.6), ("That", 25.38, 25.75), ("is", 25.75, 25.93),
+                   ("about", 25.93, 26.39), ("52%", 26.39, 27.16), ("of", 27.16, 27.22), ("the", 27.22, 27.5),
+                   ("first", 27.5, 27.96), ("buy.", 27.96, 28.4), ("Open", 29.0, 29.3), ("AI", 29.3, 29.6),
+                   ("saw", 29.6, 29.9), ("10.", 29.9, 30.4)]
+        guess = [Word(w, 19.0 + 0.3 * k, 19.3 + 0.3 * k) for k, w in enumerate(script)]
+        placed = align_words(guess, heard_t)
+        at = {w.text: w for w in placed or []}
+        check("a caption word lands on the frame the voice says it, figures and all",
+              placed is not None and abs(at["That"].t0 - 25.38) < 1 / FPS and abs(at["$47,804."].t0 - 21.49) < 1 / FPS
+              and at["$47,804."].t1 >= 24.6 - 1e-9 and abs(at["first"].t0 - 27.5) < 1 / FPS)
+        check("a word the aligner wrote another way sits across the words it heard for it",
+              placed is not None and 26.39 <= at["percent"].t0 <= 27.16
+              and abs(at["OpenAI"].t0 - 29.0) < 1 / FPS and abs(at["ten."].t0 - 29.9) < 1 / FPS)
+        check("a transcript of other words leaves the modelled times alone",
+              align_words(guess, [("Completely", 1.0, 1.5), ("different", 1.5, 2.0)]) is None)
+        # The aligner is called the way whisper.cpp takes it: a stand-in whisper-cli on PATH writes
+        # the one-word segments to the -of base, as the real one does.
+        fake = t / "fakebin"
+        fake.mkdir()
+        (fake / "whisper-cli").write_text(
+            "#!" + sys.executable + "\nimport json, sys\na = sys.argv\n"
+            "assert '-ml' in a and a[a.index('-ml') + 1] == '1' and '-sow' in a and '-oj' in a\n"
+            "open(a[a.index('-of') + 1] + '.json', 'w').write(json.dumps({'transcription': ["
+            "{'offsets': {'from': 150, 'to': 410}, 'text': ' Hello'}, "
+            "{'offsets': {'from': 410, 'to': 900}, 'text': ' there.'}]}))\n")
+        (fake / "whisper-cli").chmod(0o755)
+        (fake / "model.bin").write_bytes(b"stand-in")
+        saved_env = {k: os.environ.get(k) for k in ("PATH", "VIDEO_GATE_WHISPER_MODEL")}
+        os.environ["PATH"] = f"{fake}{os.pathsep}{os.environ.get('PATH', '')}"
+        os.environ["VIDEO_GATE_WHISPER_MODEL"] = str(fake / "model.bin")
+        try:
+            got, why = hear_words(np.zeros(reel_voice.RATE), reel_voice.RATE, fake)
+        finally:
+            for k, v in saved_env.items():
+                os.environ.pop(k, None)
+                if v is not None:
+                    os.environ[k] = v
+        check("the aligner runs whisper.cpp at one word a segment and reads its words back",
+              got == [("Hello", 0.15, 0.41), ("there.", 0.41, 0.9)] and not why)
         # The narrated Reel, with a speech-shaped stand-in so the test never calls the API.
         for k in rows:
             rows[k]["body"] = "The agency says the system went live in October. It flags every case."
@@ -1231,7 +1529,11 @@ def selftest() -> int:
         spoken_words = sum(len(l.split()) for l in vo["lines"])
         check(f"the caption band shows the voice ({cap.get('pages')} pages on {cap.get('frames_with_band')} frames)",
               cap["used"] and cap["pages"] >= 3 and cap["frames_with_band"] > 0 and cap["smallest"] >= CAP_MIN_SIZE)
-        check("the band is off on the end card", cap["last_cue_end"] <= cap["end_card_starts"] + 1e-6)
+        check("the band stays up to the cut, where the Reel loops (L1)",
+              abs(cap["last_cue_end"] - cap["ends"]) < 0.02 and abs(cap["ends"] - nv["seconds"]) < 0.1
+              and abs(nv["timeline"]["end_start"] - cap["ends"]) < 0.01 and nv["timeline"]["end_fade"] == 0.0)
+        check("with no aligner on this machine the facts say the timing is modelled",
+              "aligned" in cap["timing"] or "modelled" in cap["timing"])
         check("the band sits in the feed safe area x 70 to 918, bottom 1396 at 1080x1920",
               (CAP_LEFT, SAFE_RIGHT, CAP_BOTTOM, SAFE_BOTTOM) == (120, 900, 1240, 1248) and 72 >= CAP_SIZE >= CAP_MIN_SIZE == 60)
         # Every spoken word is on a page, in order.
@@ -1243,17 +1545,18 @@ def selftest() -> int:
         check("every spoken word is on screen, in order, at most two lines a page",
               [w.text for p in pg for w in p.words] == " ".join(vo["lines"]).split()
               and len([w for p in pg for w in p.words]) == spoken_words and all(len(p.lines) <= 2 for p in pg))
-        head0 = reel_voice.plan_lines([rows["S1"]], 0.0)[0]
-        pg_shown = caption_pages(vo_full, starts_t, 999.0, {0: head0})
-        check("the band leaves out the cover's headline, already on screen, and keeps every other word",
-              [w.text for p in pg_shown for w in p.words]
-              == " ".join(vo["lines"]).split()[len(head0.split()):]
-              and pg_shown[0].t0 > pg[0].t0)
-        check("the narrated Reel's band starts after the cover's headline is read",
-              nv["captions"]["pages"] == len(pg_shown))
+        first_said = starts_t[0] + VOICE_LEAD + speech_runs(vo_full["takes"][0], reel_voice.RATE)[0][0]
+        check("the band opens on the cover's first spoken word, within two frames of it (T1)",
+              pg[0].words[0].text == vo["lines"][0].split()[0] and abs(pg[0].t0 - first_said) <= 2 / FPS
+              and nv["captions"]["pages"] == len(pg) and abs(cap["first_cue_start"] - pg[0].t0) < 0.02)
+        heard_all = [(w.text, w.t0 + 0.07, w.t1 + 0.07) for p in pg for w in p.words]
+        pg_heard = caption_pages(vo_full, starts_t, 999.0, heard_all)
+        check("with the aligner's words, every page starts on the frame its first word is heard",
+              [w.text for p in pg_heard for w in p.words] == " ".join(vo["lines"]).split()
+              and all(abs(a.t0 - b.t0 - 0.07) < 1e-6 for a, b in zip(pg_heard, pg)))
         # Read a frame while the first captioned words are spoken: the band's box is drawn there.
         mid = t / "mid.png"
-        run(["ffmpeg", "-y", "-v", "error", "-ss", f"{pg_shown[0].t0 + 0.2:.2f}", "-i", str(t / "reel4.mp4"),
+        run(["ffmpeg", "-y", "-v", "error", "-ss", f"{pg[0].t0 + 0.2:.2f}", "-i", str(t / "reel4.mp4"),
              "-frames:v", "1", str(mid)])
         px = np.asarray(Image.open(mid).convert("RGB")).astype(float)
         band_area = px[CAP_BOTTOM - 60:CAP_BOTTOM - 10, 300:780].mean()
@@ -1268,8 +1571,27 @@ def selftest() -> int:
                   any("safe area" in p for p in caption_problems(pg[:1])))
         finally:
             CAP_BOTTOM = keep
-        check("every slide holds until its line is done",
-              all(h >= s + VOICE_ROOM - 0.01 for h, s in zip(nv["holds"], vo["seconds"])))
+        rooms = voice_rooms(len(vo["seconds"]))
+        check("every slide holds for its line and its gap, the long pause before the payoff (A11)",
+              all(abs(h - s - r) < 0.02 for h, s, r in zip(nv["holds"], vo["seconds"], rooms))
+              and rooms[-2] - FADE == PAYOFF_PAUSE > VOICE_GAP == rooms[0] - FADE
+              and abs(rooms[-1] - VOICE_LEAD - VOICE_TAIL) < 1e-9)
+        check(f"the read's pace is reported for A11 ({vo.get('wpm')} words a minute)",
+              isinstance(vo.get("wpm"), float) and vo["wpm"] > 0)
+        # L1: the last frame is the last slide set whole, its words and band still on it.
+        end_f, before = t / "end.png", t / "before.png"
+        run(["ffmpeg", "-y", "-v", "error", "-sseof", "-0.04", "-i", str(t / "reel4.mp4"), "-frames:v", "1",
+             "-update", "1", str(end_f)])
+        run(["ffmpeg", "-y", "-v", "error", "-ss", f"{nv['seconds'] - 0.6:.2f}", "-i", str(t / "reel4.mp4"),
+             "-frames:v", "1", str(before)])
+        ef = np.asarray(Image.open(end_f).convert("RGB")).astype(float)
+        bf = np.asarray(Image.open(before).convert("RGB")).astype(float)
+        heads = slice(HEAD_Y, HEAD_Y + 90)
+        bandr = slice(CAP_BOTTOM - 60, CAP_BOTTOM - 10)
+        lettered, plain = ef[bandr, 300:780].std(), ef[ART_TOP + 200:ART_TOP + 250, 300:780].std()
+        check(f"the last frame keeps the last slide's words and band, no fade at the end "
+              f"(headline moved {np.abs(ef[heads] - bf[heads]).mean():.1f}, band {lettered:.0f} vs art {plain:.0f})",
+              np.abs(ef[heads] - bf[heads]).mean() < 4 and lettered > plain + 20 and ef.mean() > 20)
         check("the narrated Reel stays loud enough and under the cap",
               nv["lufs"] >= LUFS - 2 and nv["seconds"] <= MAX_SECONDS + 0.3)
         pv = probe(t / "reel4_pinterest.mp4")
@@ -1282,16 +1604,20 @@ def selftest() -> int:
               any(s["codec_type"] == "audio" for s in fv["streams"]) and nv["facebook"]["voice"] is True
               and facebook_music.cleared(t / "reel4_facebook.mp4") == []
               and sha256_file(t / "reel4_facebook.mp4") == sha256_file(t / "reel4.mp4"))
-        # Music under speech sits well below music on the end card, where nobody is talking.
-        mixed, rate = read_wav_from(t / "reel4.mp4", t)
-        under = rms_db(mixed[int(rate * 1.0):int(rate * 2.0)])
-        card = rms_db(mixed[-int(rate * 2.5):-int(rate * 1.0)])
-        check(f"the voice sits well above the music as the end card fades ({under:.1f} vs {card:.1f} dBFS)",
-              under > card)
-        def stand_in(prompt, dest):
+        # The voice sits well above the music while it speaks, measured on the stems as mixed. (This
+        # read the end card's music until there was no end card, December 10th, 2026.)
+        sm, rate = read_wav(t / "reel4.music.wav")
+        sv, _ = read_wav(t / "reel4.voice.wav")
+        talk = voice_activity(sv.mean(axis=1), rate) > 0.9
+        spoke, under = rms_db(sv.mean(axis=1)[talk]), rms_db(sm.mean(axis=1)[talk])
+        check(f"the voice sits well above the music while it speaks ({spoke:.1f} vs {under:.1f} dBFS)",
+              spoke - under >= 9)
+        check(f"the music is in from frame 0 ({music_onset(sm, rate):.2f} s)", music_onset(sm, rate) <= 6 / FPS)
+
+        def stand_in(prompt, dest):    # a beat that opens on 0.9 s of silence, as Lyria's have
             wav = Path(dest).with_suffix(".wav")
             run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
-                 "sine=frequency=330:sample_rate=44100:duration=8", "-ac", "2", str(wav)])
+                 "sine=frequency=330:sample_rate=44100:duration=8", "-af", "adelay=900:all=1", "-ac", "2", str(wav)])
             return wav
         ly = build(slides, t / "reel6.mp4", t / "copy.json", plates, Date(2026, 12, 7),
                    pinterest_out=t / "reel6_pinterest.mp4", voice_synth=reel_voice.stub_synth,
@@ -1304,6 +1630,10 @@ def selftest() -> int:
               and sha256_file(t / "reel6_facebook.mp4") == sha256_file(t / "reel6.mp4"))
         check("a Lyria turn's Pinterest copy is still the voice alone",
               json.loads((t / "reel6_pinterest.mp4.music.json").read_text())["source"] == "none")
+        lm, lr = read_wav(t / "reel6.music.wav")
+        check(f"a beat that opens on silence is cut to its first sound, so the music is in at frame 0 "
+              f"(cut {ly['mix']['music_lead_trimmed_s']} s, music from {music_onset(lm, lr):.2f} s)",
+              0.8 <= ly["mix"]["music_lead_trimmed_s"] <= 1.0 and music_onset(lm, lr) <= 6 / FPS)
         dead = build(slides, t / "reel7.mp4", t / "copy.json", plates, Date(2026, 12, 7), voice=False,
                      beat_generator=lambda prompt, dest: (_ for _ in ()).throw(RuntimeError("test outage")))
         check("a beat that cannot be made falls back to the rotation track and its credit",

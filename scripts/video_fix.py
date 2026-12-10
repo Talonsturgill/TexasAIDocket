@@ -59,6 +59,7 @@ import sound_motion_check  # noqa: E402
 PORT = REPO / "config" / "sound_motion_check.json"
 DUCK_FLOOR_DB = -30.0        # deeper than this the bed is gone under the voice, which is its own failure
 DUCK_CEILING_DB = -8.0
+MUSIC_FIRST_SOUND_S = 6 / 30   # playbook A2, the bed is in from frame 0, any fade in six frames at most
 FALLBACK = "fallback.json"
 PHOTO_PLATFORMS = ("instagram", "facebook", "tiktok", "linkedin")   # YouTube takes no photo post
 LANES = ("deck", "velocity", "roundup", "oneoff")
@@ -96,7 +97,8 @@ def sound_orders(verdict: dict, facts: dict) -> tuple[dict, list[str]]:
         words.append(f"duck the music to {mix['duck_db']:.0f} dB under the voice (was {duck:.0f})")
     if "not in from the first frame" in problems:
         mix["fade_in"] = 0.0
-        words.append("start the bed at level on frame 0, no fade in")
+        words.append("start the bed at level on frame 0, no fade in, from the music file's own first sound "
+                     "(deck_reel cuts the file's leading silence)")
     if "drops out" in problems:
         mix["duck_db"] = min(DUCK_CEILING_DB, mix["duck_db"] + 4.0)
         mix["between_db"] = min(0.0, mix["between_db"] + 2.0)
@@ -125,7 +127,10 @@ def motion_orders(verdict: dict, facts: dict) -> list[dict]:
         return []
     spans = scene_spans(facts)
     dead = (verdict.get("motion") or {}).get("dead_shots") or []
-    end = float((facts.get("timeline") or {}).get("end_start") or 1e9)
+    tl = facts.get("timeline") or {}
+    # A build with `end_fade` has no end card (L1, December 10th, 2026): its last slide runs to the cut,
+    # so a dead shot at the very end is that scene's.
+    end = 1e9 if "end_fade" in tl else float(tl.get("end_start") or 1e9)
     hit: dict[int, list] = {}
     tail = []
     for a, b, act, what in dead:
@@ -161,6 +166,41 @@ def motion_orders(verdict: dict, facts: dict) -> list[dict]:
     return orders
 
 
+def music_stem(video: Path, facts: dict) -> Path | None:
+    """The music stem deck_reel.py wrote for this build: the render manifest's, else `<stem>.music.wav`
+    beside the video. None for a cut that carries no music or has no stem."""
+    music = facts.get("music")
+    if isinstance(music, str) or (isinstance(music, dict) and music.get("source") == "none"):
+        return None
+    man = (Path(facts["render_manifest"]) if facts.get("render_manifest")
+           else video.with_name(video.name + ".render.json"))
+    try:
+        stem = (json.loads(man.read_text()).get("stems") or {}).get("music")
+    except (OSError, ValueError):
+        stem = None
+    for cand in ([Path(stem)] if stem else []) + [video.with_name(video.stem + ".music.wav")]:
+        if cand.is_file():
+            return cand
+    return None
+
+
+def music_problems(video: Path, facts: dict) -> tuple[list[str], dict]:
+    """H2 and A2 judged on the music itself (December 10th, 2026). The sound and motion check measures
+    the mix, where the voice at 0.2 s counts as the first sound, so a bed that was silent until 0.9 s
+    passed. Here the music stem's own first sound must come within six frames of frame 0."""
+    stem = music_stem(Path(video), facts)
+    if not stem:
+        return [], {}
+    import deck_reel
+    x, rate = deck_reel.read_wav(stem)
+    at = deck_reel.music_onset(x, rate)
+    m = {"music_stem": str(stem), "music_first_sound_s": round(at, 2)}
+    if at > MUSIC_FIRST_SOUND_S:
+        return [f"sound: the music is not in from the first frame: the music stem is silent until {at:.2f} s "
+                f"(the voice hid it in the mix), and the bed must sound by {MUSIC_FIRST_SOUND_S:.2f} s"], m
+    return [], m
+
+
 def check(video: Path, facts_path: Path | None, out: Path | None, words: Path | None = None) -> tuple[int, dict]:
     facts = load_facts(facts_path)
     try:
@@ -171,6 +211,11 @@ def check(video: Path, facts_path: Path | None, out: Path | None, words: Path | 
                "orders": ["build the Reel again: the file is unreadable, so it is never posted"]}
         _write(out, rec, None)
         return 2, rec
+    late, heard = music_problems(Path(video), facts)
+    if late or heard:
+        verdict = dict(verdict, problems=list(verdict.get("problems", [])) + late,
+                       sound=dict(verdict.get("sound") or {}, **heard),
+                       passed=bool(verdict.get("passed")) and not late)
     mix, sound_words = sound_orders(verdict, facts)
     scenes = motion_orders(verdict, facts)
     rec = {"video": str(video), "video_sha256": verdict.get("sha256"), "passed": bool(verdict.get("passed")),
@@ -330,6 +375,37 @@ def self_test() -> int:
                                "model": "m"})
     ok("a remake reads the beat it already paid for", sound_orders({"problems": []}, lyria)[0].get("beat_file")
        == "/x/reel.beat.mp3")
+    cut = dict(facts, timeline=dict(facts["timeline"], end_start=17.0, end_fade=0.0))
+    tail = dict(verdict, motion={"dead_shots": [[15.8, 17.0, 0.0, "held still"]]})
+    named = [o["name"] for o in motion_orders(tail, cut)]
+    ok("with no end card, a dead shot at the cut is the last scene's", named == ["slide-03"], named)
+
+    # H2 and A2 on the music itself (December 10th, 2026): a bed silent until 0.9 s under a voice that
+    # starts at 0.2 s is refused, though the mix's first sound is the voice.
+    try:
+        import numpy as np
+        import deck_reel
+    except ImportError as e:
+        print(f"FAIL the music check needs deck_reel ({e})")
+        return 1
+    with tempfile.TemporaryDirectory(prefix="video_fix_music_") as d:
+        t = Path(d)
+        rate = 48000
+        tt = np.arange(rate * 4) / rate
+        bed = 0.2 * np.sin(2 * np.pi * 330 * tt)
+        late_bed = bed.copy()
+        late_bed[: int(0.9 * rate)] = 0.0
+        deck_reel.write_wav(t / "late.music.wav", np.stack([late_bed, late_bed], axis=1), rate)
+        deck_reel.write_wav(t / "ontime.music.wav", np.stack([bed, bed], axis=1), rate)
+        lib = {"music": {"source": "lyria"}}
+        probs, m = music_problems(t / "late.mp4", lib)
+        ok("a bed silent until 0.9 s is refused, judged on the music stem, not the mix",
+           probs and "not in from the first frame" in probs[0] and abs(m["music_first_sound_s"] - 0.9) < 0.02,
+           (probs, m))
+        ok("its order starts the bed at level on frame 0", sound_orders({"problems": probs}, lib)[0]["fade_in"] == 0.0)
+        ok("a bed in from frame 0 passes", music_problems(t / "ontime.mp4", lib)[0] == [])
+        ok("a cut that carries no music is not judged for music",
+           music_problems(t / "late.mp4", {"music": {"source": "none"}}) == ([], {}))
 
     # The whole loop, rendered: a slideshow Reel with a bed on the voice is refused, the orders are
     # carried out (scenes rigged and rendered moving, the bed ducked), and the remake passes.
