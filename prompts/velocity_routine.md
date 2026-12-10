@@ -22,7 +22,6 @@ connected Texas platform, fully autonomously with no human review step. That is 
 - **Never trigger paid video-generation credits.** No Veo, no Sora, no Runway, no Kling, no video
   model of any kind. Pictures are coded and painted from the library as the Velocity lane says. The
   Gemini voice and the Lyria turn the lane already uses stay as they are.
-- **Alaska AI is never read, touched or combined here.**
 - Every agent runs on `claude-opus-5-5` at `medium`, as `.claude/settings.json` and `.claude/agents/` set.
 
 ## When it runs
