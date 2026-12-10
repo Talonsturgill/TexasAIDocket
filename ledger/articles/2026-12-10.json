@@ -1,0 +1,115 @@
+{
+ "_spec": {
+  "version": 1,
+  "purpose": "A standalone web edition of the archived visual story.",
+  "law": "Facts resolve to the original verified claim record. A layout rebuild does not reverify reporting.",
+  "written_by": "daily"
+ },
+ "section": "In the field",
+ "dek": {
+  "text": "A Texas A&M test flew an optionally piloted Black Hawk with drones and ground crews against a simulated wildfire. The program's own first aircraft is still to arrive.",
+  "claims": [
+   "c3",
+   "c9",
+   "c11",
+   "c21"
+  ]
+ },
+ "introduction": [
+  {
+   "text": "[Overhead drones, fixed wing aircraft, an autonomous helicopter and ground vehicles worked as one combined system](c3) at a Texas A&M University System demonstration. [Together they found and attacked a simulated wildfire at Texas A&M-RELLIS in Bryan on a Tuesday](c4), and [the System's release is dated {{date:c29}}](c29), the day after.",
+   "claims": [
+    "c3",
+    "c4",
+    "c29"
+   ]
+  },
+  {
+   "text": "[The helicopter was Near Earth Autonomy's RUC-60](c9). [Its maker describes it as an optionally piloted UH-60L Black Hawk built for high-capacity contested logistics](c11), and [says it can fly crewed, optionally piloted or uncrewed](c12). The release does not say whether a crew was aboard for the demonstration.",
+   "claims": [
+    "c9",
+    "c11",
+    "c12"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "heading": "What the state is paying for",
+   "paragraphs": [
+    {
+     "text": "[The demonstration closed the first phase of SAFER Texas, short for System Autonomy for Fire and Emergency Response](c5). [The A&M System calls the program a {{money:c6}} state investment in autonomous firefighting](c6). [It was formerly known as ALIAS Texas](c7) and [is run by the System's George H.W. Bush Combat Development Complex](c8).",
+     "claims": [
+      "c5",
+      "c6",
+      "c7",
+      "c8"
+     ]
+    },
+    {
+     "text": "[The program focuses on five jobs helicopters do on a wildfire](c14). [Those are water drops, sling-load logistics, personnel shuttles, casualty evacuation and aerial reconnaissance](c15). [An earlier System release said the initiative draws on DARPA's Aircrew Labor In-cockpit Automation System, known as ALIAS](c25).",
+     "claims": [
+      "c14",
+      "c15",
+      "c25"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Why wildfire",
+   "paragraphs": [
+    {
+     "text": "[The release says the 2024 Smokehouse Creek Fire burned more than 1 million acres in the Panhandle, the largest wildfire in state history](c10), and [that wildfires burned more than 2.3 million acres across Texas from 2021 to 2024](c13). [The Texas A&M Forest Service says Southern Plains Wildfire Outbreak fires since 2005 account for 3% of reported wildfires and 49% of the acres burned](c27).",
+     "claims": [
+      "c10",
+      "c13",
+      "c27"
+     ]
+    },
+    {
+     "text": "[Chancellor Glenn Hegar said Texas firefighters do some of the most dangerous work there is](c31), and [that too often wind and smoke keep aircraft on the ground right when they're needed most](c30). [He said the Legislature asked the System to help solve that problem](c22).",
+     "claims": [
+      "c31",
+      "c30",
+      "c22"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "How it got here",
+   "paragraphs": [
+    {
+     "text": "[The System announced in a release dated in December 2025 that it would lead the state backed initiative](c23), and [that announcement said up to four UH-60 Black Hawk helicopters would be fitted with autonomous capabilities](c24). [The program began in summer 2025, and the team has tested early versions of its air and ground fire attack software](c16) [with the Austin Fire Department's wildfire division and the Texas Military Department](c17). [Texas A&M Forest Service and the Texas Division of Emergency Management are among the System members on the work](c19), and [DARPA, NASA and the U.S. Army are its federal partners](c18).",
+     "claims": [
+      "c23",
+      "c24",
+      "c16",
+      "c17",
+      "c19",
+      "c18"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What this account can't establish",
+   "paragraphs": [
+    {
+     "text": "[A hangar for the aircraft is under construction and will double as the Hardware Systems Integration Lab](c20). [The program's first optionally piloted aircraft is still to arrive](c21). The December 9th release gives no arrival date for it, names no count of aircraft now on order, and doesn't describe what the simulated fire looked like.",
+     "claims": [
+      "c20",
+      "c21"
+     ]
+    }
+   ]
+  }
+ ],
+ "related": [
+  {
+   "id": "tx-2026-0420",
+   "label": "The demonstration in the record"
+  }
+ ]
+}
