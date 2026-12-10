@@ -68,7 +68,7 @@ PLATFORMS = VIDEO_PLATFORMS + ART_PLATFORMS + PIN_PLATFORMS   # Texas skips Thre
 # Each post submits Telegram before any other platform, and its Telegram slot is that part of the
 # day's earliest anywhere (scripts/post_windows.py VELOCITY_WINDOWS).
 ORDER = ("telegram",) + tuple(p for p in PLATFORMS if p != "telegram")
-LIMITS = {"x": 280, "bluesky": 300, "telegram": 900, "pinterest": 800, "linkedin": 3000,
+LIMITS = {"x": 280, "bluesky": 300, "telegram": 900, "pinterest": 500, "linkedin": 3000,   # Pinterest: Upload-Post maxLength 500
           "facebook": 2200, "instagram": 2200, "tiktok": 2200, "youtube": 5000}
 
 

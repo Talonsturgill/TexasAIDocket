@@ -64,6 +64,16 @@ BODY_KEYS = {
 FLOOR = {'linkedin': 400, 'facebook': 150, 'telegram': 150, 'instagram': 150, 'bluesky': 80,
          'tiktok': 60}
 LINKEDIN_OPENING = 250  # the first 250+ characters read as one paragraph, above the fold
+# The longest body each platform takes. Upload-Post refuses a Pinterest description over 500
+# characters ("is too long (constraint: maxLength=500)"), which cost velocity post 3 of December
+# 9th, 2026 its pin: the helper allowed 800, so the copy passed every check here and failed there.
+# A body over its limit is shortened by `fit` before it leaves, whole sentences at a time.
+BODY_LIMIT = {'pinterest': 500}
+# A sentence that qualifies the story (who says so, what is not known, what is only claimed).
+# `fit` never drops one, so shortening never turns a hedged report into a bare claim.
+CAVEAT = re.compile(r"\b(?:not|no|never|none|neither|nor|without|unnamed|unverified|only|own|claims?|"
+                    r"claimed|alleg\w*|estimat\w*|according|account|unclear|unknown|yet|baseline)\b|n't\b", re.I)
+SENTENCE_END = re.compile(r'[.!?]["\u201d\u2019)]*(\s+)(?=["\u201c]?[A-Z0-9])')
 
 # Owner and growth rules added December 7th, 2026 (growth review, findings 08-marketing section 1.5).
 #
@@ -223,6 +233,50 @@ def _tidy(text):
     return text.strip()
 
 
+def sentences(text):
+    """The text cut into whole sentences, each keeping the space after it, so they join back exactly."""
+    pieces, last = [], 0
+    for m in SENTENCE_END.finditer(text):
+        pieces.append(text[last:m.end()])
+        last = m.end()
+    if last < len(text):
+        pieces.append(text[last:])
+    return pieces
+
+
+def fit(text, limit, protect=None):
+    """Shorten `text` to at most `limit` characters by dropping whole sentences, never cutting one.
+
+    The first sentence is the hook and stays. A sentence that carries a caveat (CAVEAT) stays, so a
+    hedged report never loses its hedge. A sentence matching `protect` stays while it is the only
+    one that does (Pinterest needs the word Texas). The rest go from the end backward, the least
+    load-bearing first. Returns the text unchanged when it already fits, and the shortest text
+    those rules allow when it cannot be made to fit, which the length check then refuses."""
+    text = (text or '').strip()
+    if len(text) <= limit:
+        return text
+    pieces = sentences(text)
+    keep = [True] * len(pieces)
+
+    def joined():
+        return _tidy(''.join(p for p, k in zip(pieces, keep) if k))
+
+    for i in range(len(pieces) - 1, 0, -1):
+        if len(joined()) <= limit:
+            break
+        if CAVEAT.search(pieces[i]):
+            continue
+        if protect is not None and protect.search(pieces[i]) and not any(
+                protect.search(p) for j, (p, k) in enumerate(zip(pieces, keep)) if k and j != i):
+            continue
+        keep[i] = False
+    return joined()
+
+
+TEXAS = re.compile(r'\btexas\b', re.I)
+FIT_PROTECT = {'pinterest': TEXAS}  # a pin's description must say Texas (upload_post_rest)
+
+
 def linkedin_opening(text):
     """Join paragraphs until the first one runs past 250 characters (owner's fold rule)."""
     paras = re.split(r'\n\s*\n', text.strip())
@@ -340,6 +394,13 @@ def repair(platform, text, *, body=True):
     if link_lines:
         text = text.rstrip() + '\n\n' + '\n'.join(link_lines)
     text = _tidy(text)
+    limit = BODY_LIMIT.get(platform) if body else None
+    if limit and len(text) > limit:
+        shorter = fit(text, limit, FIT_PROTECT.get(platform))
+        if shorter != text:
+            fixes.append('shortened from ' + str(len(text)) + ' to ' + str(len(shorter)) + ' characters by dropping '
+                         'whole sentences (' + platform + ' takes ' + str(limit) + ')')
+            text = shorter
     if text == _tidy(original):
         fixes = []
     return text, sources, fixes
@@ -375,6 +436,9 @@ def problems(platform, text, *, body=True, headline='', x_text='', story=False, 
             found.append(f'{platform} body is only the X copy')
         # A headline-only post is short, so the floor above refuses it. A body that repeats a long
         # title is the house convention for video posts (title and description carry the same post).
+    limit = BODY_LIMIT.get(platform)
+    if body and limit and len(text.strip()) > limit:
+        found.append(f'{platform} body is over {limit} characters ({len(text.strip())}), the most {platform} takes')
     if platform not in SOURCES_ALLOWED and split_sources(text)[1]:
         found.append('a sources line is in the post text' +
                      (' (LinkedIn sources go only in the first comment)' if platform == 'linkedin' else ''))
@@ -755,6 +819,23 @@ def self_test():
         expect('Texas Threads is refused', False)
     except ValueError:
         pass
+
+    # December 9th, 2026: Upload-Post refused a 504-character pin description (maxLength 500).
+    pin = ("SLB says its software helped an operator drill a four-mile lateral in the Texas Permian Basin. "
+           "By SLB's account the rig system ran the steps between. SLB sells the software as drilling "
+           "automation that sets the pace on bottom. Crews on other rigs have watched the same software "
+           "for months. Drilling contractors across the basin are weighing similar systems for next year. "
+           "In field use SLB claims a gain of 15% to more than 30%. That range is not this well's result. "
+           "The release names no operator and gives no baseline or outside measurement.")
+    fields = {'title': 'AI drilling software in the Texas Permian Basin', 'pinterest_description': pin}
+    done = gate_fields('pinterest', 'photos', 'feed', fields)
+    kept = fields['pinterest_description']
+    expect('a long pin description is shortened to 500', len(pin) > 500 and len(kept) <= 500)
+    expect('shortening keeps the hook and every caveat', kept.startswith('SLB says') and
+           "That range is not this well's result." in kept and 'names no operator' in kept and 'claims' in kept)
+    expect('the shortening is reported', any('shortened' in d for d in done))
+    expect('a pin over 500 that cannot be shortened is refused',
+           any('over 500' in x for x in problems('pinterest', 'Texas ' + 'grid ' * 120 + 'forecast.')))
 
     fixed, _, done = repair('instagram', 'Austin set a limit \U0001F319\n\nIt runs at night; the city says so.')
     expect('emoji dropped', '\U0001F319' not in fixed)

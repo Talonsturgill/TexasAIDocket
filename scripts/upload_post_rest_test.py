@@ -2137,6 +2137,26 @@ class PinterestSearchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             rest.build(m)
 
+    def test_a_long_pin_description_is_shortened_not_refused_by_pinterest(self):
+        # Velocity post 3 of December 9th, 2026 lost its pin: Upload-Post refused a description over
+        # 500 characters after the helper had passed it at 800. A long one now leaves at 500 or
+        # under, whole sentences dropped from the end, the caveats and the word Texas kept.
+        extra = (' The grid operator plans to add the new model to its seasonal planning reports.'
+                 ' Electric cooperatives in the region track the same forecasts for their members.'
+                 ' Several utilities publish demand outlooks for the coming summer each spring.'
+                 ' City planners in Abilene follow the outlooks when they weigh new industrial sites.')
+        long = PIN_DESCRIPTION + ' ERCOT has not said how much the forecast error fell.' + extra
+        self.assertGreater(len(long), 500)
+        sent = rest.build(self.pin(pinterest_description=long))[1]['pinterest_description']
+        self.assertLessEqual(len(sent), 500)
+        self.assertTrue(sent.startswith(PIN_DESCRIPTION))
+        self.assertIn('has not said how much the forecast error fell.', sent)
+        self.assertIn('Texas', sent)
+        # A single sentence over the limit cannot be shortened by whole sentences, so it is refused
+        # before any claim or POST, never sent for Pinterest to refuse.
+        with self.assertRaises(ValueError):
+            rest.build(self.pin(pinterest_description='Texas ' + 'grid ' * 120 + 'forecast.'))
+
     def test_an_image_pin_is_the_builders_two_by_three_pin(self):
         rest.build(self.pin())
         record = json.loads(Path(PIN['record']).read_text())
