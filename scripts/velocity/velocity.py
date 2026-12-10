@@ -5,8 +5,8 @@ Owner, December 6th, 2026: "may as well have an automation that puts 3 posts per
 Earlier the same week they asked for the best format per story ("you could just make, like, a really
 good video or just really good, like, artwork... your call"), a fresh music track on every post with
 "no two posts ever should use like the same track back to back", and no new automation beside the
-nightly run. So this lane rides prompts/daily_routine.md ("Velocity lane") after the edition's own
-delivery, and this file holds the mechanical parts the run should never improvise:
+nightly run. So this lane rides prompts/daily_routine.md ("Velocity lane"), first in the run before
+the deck (December 10th, 2026, so a run that dies mid-deck still leaves the three posts), and this file holds the mechanical parts the run should never improvise:
 
   plan       the three edition IDs (`velocity-<Central date>-<1..3>`), each post's track and part of
              the day, and the planned slot on every platform

@@ -21,8 +21,11 @@ automation of its own. So:
   up. The nightly schedule is the only trigger.
 - Nothing weekly ever delays, retries or fails the normal edition. Each weekly part is isolated
   exactly as the roundup section says.
-- **Every night**, after the edition's delivery, this run also builds and schedules three velocity
-  posts on fresh stories ("Velocity lane" below, owner, December 6th, 2026), isolated the same way.
+- **Every night, first**, right after Phase 0 and before Phase 1 starts the deck, this run builds
+  and schedules three velocity posts on fresh stories ("Velocity lane" below, owner, December 6th,
+  2026), isolated the same way. They go first so a run that dies mid-deck still leaves them (on
+  December 10th, 2026 the run died on the usage limit at 05:45 UTC inside the deck and no velocity
+  post went out).
 - **Every night**, last of all, this run checks the last 24 hours of Texas output and fixes what
   it finds ("Phase 20" below, owner, December 7th, 2026), isolated the same way. It replaces the
   separate Texas daily check watch.
@@ -836,14 +839,15 @@ The owner, December 6th, 2026: "may as well have an automation that puts 3 posts
 brand". They loved the hand-built velocity posts of December 5th (Midland, Abilene, the TCEQ outage,
 the Gemini school suit), especially the Texas visuals, and said of format, "I don't know if, like,
 the slideshow is really the way to go... you could just make, like, a really good video or just
-really good, like, artwork... your call." So every nightly run, after the edition's own delivery,
+really good, like, artwork... your call." So every nightly run, before the deck's own phases,
 builds and schedules three more posts, each about a fresh Texas AI story the day's deck and film did
 not cover. It is part of this run (no new routine, workflow, cron or scheduled job), fully
 autonomous with no human review step, and Texas only. Alaska AI is never read, touched or combined here.
 
-**Isolation.** The lane starts after every delivery of the daily edition (and on a roundup day the
-roundup) has been submitted. Nothing in it ever delays, retries or fails the edition, the roundup,
-the merge or the Gmail draft. A lane problem is reworked for that post only, never dropped (the
+**Isolation.** The lane runs first, right after Phase 0 (step 10 there) and before Phase 1, so a
+run that dies later in the deck still leaves the three posts. It is capped like any other phase:
+when it is done, the deck starts, and nothing in it ever delays, retries or fails the edition, the
+roundup, the merge or the Gmail draft beyond the lane's own time. A lane problem is reworked for that post only, never dropped (the
 ladder below); the other posts go on. When the edition did not ship, still run the lane if the social preflight
 passed, because it rests on fresh reporting and not on the day's deck. Nothing here commits to the
 repository: all of it lives in `out/velocity/<day>/` and the durable social state.
@@ -862,8 +866,9 @@ strong outlets. Dedupe before you pick: `python3 scripts/velocity/velocity.py re
 each story the brand told in the last seven days, published or queued, with the platform it ran on and
 the names, places and beats the seven day story rule matches on, per platform (owner, December 8th,
 2026) (owner, December 7th, 2026: no story and
-no topic twice in a week, "unless something is massive"). Today's deck `copy.json` and today's film
-title are off limits too; a story the record or a Telegram alert told on fewer than every Texas
+no topic twice in a week, "unless something is massive"). Today's film title is off limits too, and
+the deck, built after the lane, steers clear of the lane's stories through the same seven day rule
+(Phase 8); a story the record or a Telegram alert told on fewer than every Texas
 platform is a candidate on the platforms it has not reached (owner, December 8th, 2026: "No post
 should ever skip platforms"), and `recent` shows which those are. The stories `config/oneoff_reserved.json`
 holds for one-off posts stay off limits until its `expires` date (`recent` prints them as `reserved_for_oneoffs`, and
@@ -1121,7 +1126,7 @@ A `blocked` platform is listed in the report, never posted.
 
 The owner wants every Texas video voiced with Gemini TTS (December 5th, "idk why ur not using gemini
 tts and giving voice to the videos"), and the key lives only in this run's environment. So after the
-velocity lane, isolated exactly like it (nothing here ever delays, retries or fails the edition, the
+edition's delivery (the velocity lane now runs first, before the deck), isolated like the lane (nothing here ever delays, retries or fails the edition, the
 roundup, the velocity posts, the merge or the Gmail draft), run `git ls-remote --heads origin
 'oneoff/voice-*'`. For each branch it shows, fetch it and check it out in a separate worktree
 outside this checkout (`git fetch origin <branch>` then `git worktree add -B <branch>
@@ -1659,6 +1664,10 @@ Veo, Omni and every other video model or video output in code, and CI fails any 
 8. Read the ledgers. Write down, explicitly, what is off the table today.
 9. The view loop, which never blocks the run. Follow "At wake" in `prompts/view_loop.md` with
    brand `docket`.
+10. **The velocity lane, now.** Run the whole "Velocity lane" section (plan through report) before
+    Phase 1, so tonight's three velocity posts are scheduled even if the run dies inside the deck.
+    `velocity.py plan` already picks the right Central day whichever runs first. Then go on to
+    Phase 1.
 
 ## PHASE 1 — CRAFT REFRESH (timeboxed, about 10 searches)
 
