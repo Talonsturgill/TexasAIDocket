@@ -428,6 +428,27 @@ def replay_room_ran_as_playbook(ctx):
     expect(any("no sixth round" in w for _, w in director_room.problems(six)), "a sixth round was accepted")
 
 
+def replay_judge_checklist_to_generator(ctx):
+    lines = director_room.checklist()
+    text = "\n".join(lines)
+    for rule in ("H1", "P4", "T4", "T5", "L1"):
+        expect(f"HARD {rule}:" in text, f"the generator's checklist leaves out {rule}")
+    expect("slideshow detector 9" in text and str(director_room.SCORE_BAR) in text, text[:400])
+    std = ctx.d / "TEXAS_STANDARD.md"
+    std.write_text("# THE TEXAS STANDARD\n\n## 3. What the judges keep finding\n\n### 1. People pose instead of "
+                   "acting\n\n## 4. Knowable in advance\n\nnot this\n")
+    old = os.environ.get("TEXAS_STANDARD")
+    os.environ["TEXAS_STANDARD"] = str(std)
+    try:
+        text = "\n".join(director_room.checklist())
+    finally:
+        if old is None:
+            os.environ.pop("TEXAS_STANDARD")
+        else:
+            os.environ["TEXAS_STANDARD"] = old
+    expect("People pose instead of acting" in text and "not this" not in text, text[-300:])
+
+
 def replay_cut_review_ship(ctx):
     v, m, r, good = ctx.good()
     none = video_gate.check(v, manifest=m, review=None, transcript=SCRIPT)

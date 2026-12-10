@@ -937,6 +937,16 @@ the reel and every platform's copy. Hand it the story, its sources, this whole V
 section, the post's folder `out/velocity/<day>/<n>/`, its edition ID and the stories the other
 posts took (so no two posts share a place, a person or a picture). It reports back the folder, the
 format it chose and why, and any claim it cut.
+- **The judge's checklist goes to the generator first (December 10th, 2026: the day's first drafts
+  scored under the bar on items the judge checks every time).** Once a night, before any post agent
+  starts, save the sister brand's Texas standard with `gh api
+  repos/Talonsturgill/TexasAIDispatch/contents/knowledge/craft/TEXAS_STANDARD.md -H
+  "Accept: application/vnd.github.raw" > out/velocity/<day>/TEXAS_STANDARD.md` (if it cannot be read,
+  go on without it) and run `TEXAS_STANDARD=out/velocity/<day>/TEXAS_STANDARD.md python3
+  scripts/director_room.py checklist`. Hand its whole output to every post agent with the brief. It
+  lists every hard fail of the playbook's section 8 with its rule, the bar, and section 3 of the
+  Texas standard (what the judges keep finding). The post agent builds the beats, script, scene plan
+  and art to clear every line of it on the first draft, and the room and the judge score the same list.
 - **The film room and the judge are yours, never the post agent's (December 9th, 2026).** A post
   agent is a leaf worker and cannot spawn agents, so on December 9th all three velocity Reels were
   held with no sealed plan and no review. The post agent works `knowledge/shared/video/ROOM.md`
