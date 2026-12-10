@@ -1,6 +1,8 @@
 ---
 name: film-critic-b
 description: The craft critic. Attacks every shot against the slideshow detector, the picture-to-words rules and the character rules.
+model: claude-opus-5-5
+effort: medium
 tools: Read, Bash
 ---
 

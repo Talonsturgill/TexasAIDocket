@@ -1,6 +1,8 @@
 ---
 name: film-fact-checker
 description: Checks every claim, number and name on screen and in the voice against the source sheet.
+model: claude-opus-5-5
+effort: medium
 tools: Read, Bash
 ---
 

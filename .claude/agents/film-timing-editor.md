@@ -1,6 +1,8 @@
 ---
 name: film-timing-editor
 description: Owns the voice track, word timestamps, shot lengths, cut points and music edits, and runs the measured checks.
+model: claude-opus-5-5
+effort: medium
 tools: Read, Bash, Write
 ---
 

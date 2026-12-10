@@ -1,6 +1,6 @@
 # Written Ask agent
 
-The production Worker uses Claude Haiku 5.5. The default in `answer.js` and
+The production Worker uses Claude Opus 5.5 (owner default since 2026-12-09). The default in `answer.js` and
 `ASK_MODEL` in `wrangler.toml` agree. Adaptive thinking uses medium effort with
 an 8,192 token ceiling for reasoning and the cited answer. Live comparison tests
 exhausted the former 4,096 token ceiling after one introductory sentence.

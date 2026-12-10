@@ -1,6 +1,8 @@
 ---
 name: carousel-copywriter
 description: Carries the caption room's winning post copy verbatim, writes the first-comment source block, the document title, and polishes the slide strings from the storyboard. Voice-locked to config/brand.yaml; every factual string carries a claim id. Never spawns further agents.
+model: claude-opus-5-5
+effort: medium
 tools: Read
 ---
 

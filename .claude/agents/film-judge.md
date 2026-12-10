@@ -1,6 +1,8 @@
 ---
 name: film-judge
 description: Scores the final plan and the final cut against section 8, item by item. Takes no part in the debate.
+model: claude-opus-5-5
+effort: medium
 tools: Read, Bash, Write
 ---
 

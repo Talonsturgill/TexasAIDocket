@@ -1,6 +1,8 @@
 ---
 name: film-naive-viewer
 description: Watches the animatic cold and marks by timestamp every moment it got confused or stopped caring.
+model: claude-opus-5-5
+effort: medium
 tools: Read, Bash
 ---
 

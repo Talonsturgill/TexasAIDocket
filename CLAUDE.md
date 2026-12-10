@@ -910,16 +910,14 @@ Both routine triggers were moved to a new model on 2026-09-23. Four things follo
 taken from Anthropic's published guidance for that model and from the Claude Code CLI itself
 rather than from memory.
 
-- **Effort is the only thinking control, and `.claude/settings.json` carries it as
-  `effortLevel: high`.** The model always thinks. Its Claude Code default is `medium`, where the
-  previous model's was `high`, and a scheduled run passes no level of its own, so without that key
-  every run would have dropped a level. Subagents inherit the session's level unless their own
-  frontmatter names one. Anthropic's measurement is that the new model's `medium` already matches
-  or beats the old model's `high` on coding and knowledge work, and that it thinks more per turn
-  at any given level, so `high` is more reasoning than any earlier run had. `xhigh` and `max` are
-  for a gain somebody has measured, never for a hunch, and the usage limits this account shares
-  with every other routine are the cost of guessing. The routine records `$CLAUDE_EFFORT` in
-  `run_state.json` at wake, so every run says whether the setting took.
+- **Every run and every subagent is on `claude-opus-5-5` at `medium` (owner, 2026-12-09).** His
+  words: *"Everything should run on Opus 5.5 medium by default."* and *"Don't ever run anything on
+  Fable unless I explicitly say so."* `.claude/settings.json` carries `model: claude-opus-5-5` and
+  `effortLevel: medium`, and every file in `.claude/agents/` names the same pair, so no agent
+  inherits a different model or level. Never Fable, Sonnet or Haiku, and never a higher level,
+  unless the owner names it. "The best possible model" in any rule here means this pair. The
+  routine records `$CLAUDE_EFFORT` in `run_state.json` at wake, so every run says whether the
+  setting took.
 - **It can end a turn on a progress report.** Anthropic's guide says that on long unattended
   tasks some of the model's progress updates end the turn, and in a scheduled run that ends the
   run. `prompts/daily_routine.md` says how a turn ends, under the heading directly after ROLE,
@@ -964,6 +962,10 @@ critic's craft pass, the storyboard's CRAFT PLAN and the CRAFT FLOOR, all on the
 (`prompts/daily_routine.md` Phases 9, 12 and 15). The scout risk is fewer and weaker findings, not
 wrong ones, because the fact-checker re-fetches every claim on the session's model. **To reverse
 either pin, delete its one `model:` line.** Every other agent still inherits the session's model.
+
+**SUPERSEDED AGAIN BY THE OWNER, 2026-12-09.** *"Everything should run on Opus 5.5 medium by
+default."* The `sonnet` pins on `carousel-scout` and `carousel-pixel-critic` are gone, and every
+agent now names `model: claude-opus-5-5` and `effort: medium` in its own frontmatter.
 
 **The auto-compact window stays on `auto`.** Cache reads were 49 percent of the 2026-09-27 run's
 $184.52, so a smaller window looks like a saving. Claude Code's own text calls `auto` "strongly

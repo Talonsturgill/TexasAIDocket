@@ -1,6 +1,8 @@
 ---
 name: carousel-caption-critic
 description: Judges the caption room's candidates against the variety ledger, the anti-template law, the banned-furniture list and every house rule. Picks the winner or demands one rewrite. Default is dissatisfaction. Never spawns further agents.
+model: claude-opus-5-5
+effort: medium
 tools: Read
 ---
 

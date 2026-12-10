@@ -1,6 +1,8 @@
 ---
 name: carousel-treatment-director
 description: One voice in the directors room. Given the verified story package, a creative lens assignment, the variety-ledger constraints and the knowledge base, pitches ONE complete deck treatment with a distinct visual and narrative concept. Spawned three times in parallel with different lenses; the showrunner synthesises. Never spawns further agents.
+model: claude-opus-5-5
+effort: medium
 tools: Read
 ---
 

@@ -28,7 +28,8 @@ const CORPUS_URL = `${SITE}/ask-corpus.json`;
 
 // Pinned rather than left to a variable, so a deploy cannot silently change what answers.
 // ASK_MODEL overrides it when a model is being trialled, and /_config reports which won.
-const DEFAULT_MODEL = "claude-haiku-5-5";
+// Opus 5.5 at medium since 2026-12-09, the owner's default for everything Texas runs.
+const DEFAULT_MODEL = "claude-opus-5-5";
 const DEFAULT_CAP = 200;
 // A BUSY DEMO DAY STILL FITS. The daily ceiling is half the monthly one and one reader may use
 // half of the day. That is deliberately generous: fifty uncached questions is a real working
@@ -41,7 +42,7 @@ const DEFAULT_READER_DAILY_CAP = 50;
 // worth asking, three open comment windows and a survey of data center projects, because an
 // answer that has to name several decisions is exactly the answer that runs long.
 //
-// Haiku 5.5 counts adaptive thinking against this same ceiling. Live comparisons
+// Adaptive thinking counts against this same ceiling. Live comparisons
 // exhausted 4,096 tokens after one introductory sentence. Reserve room for reasoning
 // and the cited answer while keeping the medium effort used for record analysis.
 const MAX_TOKENS = 8192;
@@ -294,7 +295,7 @@ export function effectiveEffort(env) {
 }
 
 export function modelParams(env) {
-  // Haiku 5.5 rejects non-default sampling parameters. Use adaptive thinking and effort.
+  // Send no sampling parameters. Use adaptive thinking and effort.
   return {
     model: effectiveModel(env),
     max_tokens: MAX_TOKENS,
@@ -669,7 +670,7 @@ export function verify(text, context) {
 /**
  * The streaming path, which is the default.
  *
- * The guard checks a sentence as it completes. Haiku 5.5 can subsequently refuse the turn,
+ * The guard checks a sentence as it completes. The model can subsequently refuse the turn,
  * so verified sentences wait for the terminal classification before reaching the page.
  * Progress events still describe the work while the model runs.
  *
@@ -785,7 +786,7 @@ export async function answerStream(turns, env, now, requester) {
           controller.close();
           return;
         }
-        // Haiku 5.5 can refuse after text deltas. Checked sentences wait for the
+        // The model can refuse after text deltas. Checked sentences wait for the
         // terminal classification; no refused prefix reaches a page or its cache.
         if (refused) {
           await recordUsage(env, usage, NaN, now);

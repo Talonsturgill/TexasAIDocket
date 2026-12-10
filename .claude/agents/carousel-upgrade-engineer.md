@@ -1,6 +1,8 @@
 ---
 name: carousel-upgrade-engineer
 description: The weekly machine pass. Reads the week's digest of shipped runs (scores, recurring themes counted by runs and rounds, the judges' ranked defects, hard fails) and the machine queue, then fixes the recurring themes at their root, at most five bounded, verified changes, logged to ledger/carousel/upgrades.json. Runs on the strongest available model, because it modifies the automation itself and a bad edit here degrades every future run.
+model: claude-opus-5-5
+effort: medium
 tools: Read, Edit, Write, Bash, Grep, Glob, WebSearch, WebFetch
 ---
 
