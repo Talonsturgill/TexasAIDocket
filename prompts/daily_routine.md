@@ -945,7 +945,9 @@ format it chose and why, and any claim it cut.
   `timing`, and the animatic. It hands back there. You then run step 6 for each post: spawn
   `film-naive-viewer`, `film-critic-a`, `film-critic-b` and `film-fact-checker` together on that
   post's plan and animatic, then `film-director` with their notes, then `film-judge` and
-  `film-moderator`; seal with `director_room.py approve`; render the final with `--plan`; and spawn
+  `film-moderator`, up to five rounds (the room passes on the bar, or at round five the
+  moderator releases the best-scoring round with its hard fails fixed, as ROOM.md step 6 says; there
+  is no sixth round and no hold); seal with `director_room.py approve`; render the final with `--plan`; and spawn
   one `film-judge` on the dailies (step 9) for `<video>.review.json`. The independent review below
   follows. Do this for each post before you move to publishing.
 - **Fact check, every claim.** Each number, name, date and quote is read in its source today, two

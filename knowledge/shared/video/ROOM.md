@@ -15,7 +15,13 @@ own full room. The agents are in `.claude/agents/film-*.md`, the rubric is `know
 6. **The room.** The naive viewer, critic A, critic B and the fact checker each write notes alone.
    The director answers every note. The judge scores the plan. The moderator records the round in
    `scene_plan.json` under `room`, with `playbook_sha256` from `director_room.py playbook`, and ends it
-   on pass or sends it back. Three rounds at most.
+   on pass or sends it back. Five rounds at most (owner, December 9th, 2026, enforced in
+   `director_room.py`, ahead of the playbook's older three-round line): before round five a plan under
+   the bar goes round again with every note fixed. In round five, if it still has not passed, the
+   moderator ends the room at the cap (`ended: "cap"`), names the best-scoring round in
+   `released_round`, restores that round's plan, fixes each of its judge hard fails on it and records
+   each under `moderator.fixed` as `{hard_fail, how}`. That plan is sealed and ships. There is no sixth
+   round and no hold.
 7. **Seal.** `python3 scripts/director_room.py approve scene_plan.json --script vo_script.txt`.
    Renderers refuse any plan that is not sealed or was edited after sealing.
 8. **Final render.** The renderer writes `<video>.render.json` beside the cut: lane, script,

@@ -23,7 +23,11 @@ judge's yes/no scoring against section 8; and the moderator's end. The agents ar
 
 The code cannot argue. It refuses every plan in which a playbook hard fail can be read off the
 plan, every room that did not run the way section 4 says, and every plan edited after the
-moderator sealed it. Renderers call `require()`. After the render, scripts/video_gate.py checks the
+moderator sealed it. The room has five rounds (owner, December 9th, 2026: review loops are hard
+capped at five rounds and by round five the best cut ships, with no option for failure or holding it
+back). A plan the judge passes ships on that round. At round five the moderator ends the room at the
+cap and releases the best-scoring round's plan, every judge hard fail of that round fixed on it and
+recorded, and the seal says `release: round_cap`. There is no sixth round. Renderers call `require()`. After the render, scripts/video_gate.py checks the
 cut against the sealed plan and the beats `timing()` returns.
 """
 from __future__ import annotations
@@ -46,7 +50,7 @@ BANNED_VERB_STARTS = ("appear", "is shown", "shown", "stand", "slide in", "slide
 ENTRANCES = {"E1", "E2", "E3", "E4", "E5", "E6"}
 LINKS = {"BUT", "THEREFORE"}
 ROLES = ("naive_viewer", "critic_a", "critic_b", "fact_checker")
-MAX_ROUNDS = 3
+MAX_ROUNDS = 5
 SCORE_BAR = 85
 P2_HARD_S = 0.5
 POSE_TOL_S = 2 / 30
@@ -224,7 +228,8 @@ def room_problems(plan: dict) -> list[tuple[str, str]]:
     if not rounds:
         return [("room", "the plan never went through the room")]
     if len(rounds) > MAX_ROUNDS:
-        out.append(("room", f"{len(rounds)} rounds, past the cap of {MAX_ROUNDS}: escalate and replan"))
+        out.append(("room", f"{len(rounds)} rounds, past the cap of {MAX_ROUNDS}: there is no sixth round, "
+                            "the round five plan ships"))
     first = rounds[0].get("notes") or []
     if not first:
         out.append(("room", "suspicious agreement: round 1 has no notes, run the critics again"))
@@ -258,12 +263,53 @@ def room_problems(plan: dict) -> list[tuple[str, str]]:
     for item, v in items.items():
         if not isinstance(v, dict) or not isinstance(v.get("yes"), bool) or len((v.get("evidence") or "").split()) < 3:
             out.append(("judge", f"the judge gave {item} no yes or no with evidence"))
+    mod = rounds[-1].get("moderator") or {}
+    if mod.get("ended") == "cap":
+        out += cap_problems(rounds)
+        return out + playbook_problems(room)
     if judge.get("hard_fails"):
         out.append(("judge", "the judge found hard fails: " + ", ".join(map(str, judge["hard_fails"][:6]))))
     if not isinstance(judge.get("score"), (int, float)) or judge["score"] < SCORE_BAR:
-        out.append(("judge", f"the judge scored {judge.get('score')}, under {SCORE_BAR}"))
-    if (rounds[-1].get("moderator") or {}).get("ended") != "pass":
+        out.append(("judge", f"the judge scored {judge.get('score')}, under {SCORE_BAR}"
+                             + (f": {MAX_ROUNDS - len(rounds)} round(s) left to clear it" if len(rounds) < MAX_ROUNDS
+                                else ": this is round five, so end the room at the cap and ship the best round")))
+    if mod.get("ended") != "pass":
         out.append(("room", "the moderator did not end the room on a pass"))
+    return out + playbook_problems(room)
+
+
+def best_round(rounds: list[dict]) -> int:
+    """The round (1-based) whose plan the judge scored highest, the latest on a tie."""
+    scores = [((rd.get("judge") or {}).get("score") if isinstance((rd.get("judge") or {}).get("score"), (int, float))
+               else -1, k) for k, rd in enumerate(rounds, 1)]
+    return max(scores)[1]
+
+
+def cap_problems(rounds: list[dict]) -> list[tuple[str, str]]:
+    """The room ended at the cap: only at round five, releasing the best-scoring round, with every judge hard
+    fail of that round fixed on the plan and recorded. Nothing holds the film after that."""
+    out: list[tuple[str, str]] = []
+    mod = rounds[-1].get("moderator") or {}
+    if len(rounds) != MAX_ROUNDS:
+        out.append(("room", f"the moderator ended the room at the cap in round {len(rounds)}; the cap is round "
+                            f"{MAX_ROUNDS}, and before it a plan under the bar goes round again"))
+        return out
+    best = best_round(rounds)
+    if mod.get("released_round") != best:
+        out.append(("room", f"the cap releases the best-scoring round, round {best} "
+                            f"({(rounds[best - 1].get('judge') or {}).get('score')}), "
+                            f"not {mod.get('released_round')!r}"))
+    fixes = {str(f.get("hard_fail")): f for f in mod.get("fixed") or [] if isinstance(f, dict)}
+    for hf in (rounds[best - 1].get("judge") or {}).get("hard_fails") or []:
+        f = fixes.get(str(hf))
+        if not f or len((f.get("how") or "").split()) < 4:
+            out.append(("judge", f"at the cap the hard fail {hf!r} is fixed on the released plan and recorded "
+                                 "under moderator.fixed with how"))
+    return out
+
+
+def playbook_problems(room: dict) -> list[tuple[str, str]]:
+    out: list[tuple[str, str]] = []
     pb, pb_sha = playbook()
     if pb_sha and room.get("playbook_sha256") != pb_sha:
         out.append(("room", f"the room did not work from the current playbook ({pb.name})"))
@@ -288,13 +334,20 @@ def map_problems(plan: dict, art: Path | None = None) -> list[tuple[str, str]]:
     return [("MAP", w) for w in found]
 
 
+def release(plan: dict) -> str:
+    """How the room let the plan go: `pass` (the judge cleared the bar) or `round_cap` (round five, best round)."""
+    rounds = (plan.get("room") or {}).get("rounds") or []
+    return "round_cap" if rounds and (rounds[-1].get("moderator") or {}).get("ended") == "cap" else "pass"
+
+
 def approve(path: Path, script: str | None = None) -> str:
     plan = json.loads(Path(path).read_text())
     bad = problems(plan, script)
     if bad:
         raise SystemExit("director_room: not approved: " + "; ".join(f"[{k}] {w}" for k, w in bad[:12]))
     digest = plan_sha(plan)
-    plan.setdefault("room", {})["approval"] = {"ruling": "approve", "by": "moderator", "plan_sha256": digest}
+    plan.setdefault("room", {})["approval"] = {"ruling": "approve", "by": "moderator", "plan_sha256": digest,
+                                               "release": release(plan)}
     Path(path).write_text(json.dumps(plan, indent=1, ensure_ascii=False))
     return digest
 
