@@ -1,16 +1,9 @@
 {
   "_spec": 2,
-  "checked_at": "2026-12-10T04:22:33Z",
+  "checked_at": "2026-12-10T16:49:57Z",
   "provider": "Publisher RSS and Atom",
-  "response_sha256": "f84d97762a7b2d99b307264c2f608c4017a1355ce45e2b3ee202c1055faa02b4",
+  "response_sha256": "a2a12db2cf23fa9e5d18db24d43e795a72f6c70edd55ed2a8a5addb093ba0b90",
   "articles": [
-    {
-      "title": "American Airlines inventors teach AI to forecast passenger demand, plus 197 more North Texas patents",
-      "url": "https://dallasinnovates.com/american-airlines-inventors-teach-ai-to-forecast-passenger-demand-plus-197-more-north-texas-patents/",
-      "first_seen_at": "2026-12-03T14:34:21Z",
-      "summary": "Dallas-Fort Worth ranked eighth among 250 U.S. metros for patents the week of Nov. 10.",
-      "feed": "https://dallasinnovates.com/feed/"
-    },
     {
       "title": "Data centers, defense tech, fintech help keep DFW in top 10 for STEM job growth",
       "url": "https://dallasinnovates.com/data-centers-defense-tech-fintech-help-keep-dfw-in-top-10-for-stem-job-growth/",
@@ -34,140 +27,20 @@
     }
   ],
   "selected": {
-    "title": "Data centers, defense tech, fintech help keep DFW in top 10 for STEM job growth",
-    "url": "https://dallasinnovates.com/data-centers-defense-tech-fintech-help-keep-dfw-in-top-10-for-stem-job-growth/",
-    "first_seen_at": "2026-12-08T16:11:23Z",
-    "summary": "Higher relative living costs dropped DFW one spot to No. 10 in RCLCO's STEM index, but strong STEM trends and business climate held it up.",
-    "feed": "https://dallasinnovates.com/feed/",
-    "publisher": "Dallas Innovates",
+    "title": "ERCOT wants data centers to publicly disclose project details",
+    "url": "https://feeds.texastribune.org/link/16799/17555900/texas-data-centers-water-electricty-noise-information",
+    "first_seen_at": "2026-12-03T23:41:34Z",
+    "summary": "The power grid operator wants to publish data centers’ water use, electricity demand and noise levels. Only six of more than 400 projects have agreed.",
+    "feed": "https://feeds.texastribune.org/feeds/main/",
+    "publisher": "The Texas Tribune",
     "coverage": 1,
-    "score": 0.351658,
-    "priority": 1
+    "score": 0.009524,
+    "priority": 4
   },
-  "expires_at": "2026-12-15T16:11:23Z",
+  "expires_at": "2026-12-10T23:41:34Z",
   "rotation_version": 1,
   "carousel_version": 1,
   "editions": [
-    {
-      "starts_at": "2026-12-10T01:23:00Z",
-      "selected": {
-        "title": "Data centers, defense tech, fintech help keep DFW in top 10 for STEM job growth",
-        "url": "https://dallasinnovates.com/data-centers-defense-tech-fintech-help-keep-dfw-in-top-10-for-stem-job-growth/",
-        "first_seen_at": "2026-12-08T16:11:23Z",
-        "summary": "Higher relative living costs dropped DFW one spot to No. 10 in RCLCO's STEM index, but strong STEM trends and business climate held it up.",
-        "feed": "https://dallasinnovates.com/feed/",
-        "publisher": "Dallas Innovates",
-        "coverage": 1,
-        "score": 0.351658,
-        "priority": 1
-      },
-      "stories": [
-        {
-          "title": "Data centers, defense tech, fintech help keep DFW in top 10 for STEM job growth",
-          "url": "https://dallasinnovates.com/data-centers-defense-tech-fintech-help-keep-dfw-in-top-10-for-stem-job-growth/",
-          "first_seen_at": "2026-12-08T16:11:23Z",
-          "summary": "Higher relative living costs dropped DFW one spot to No. 10 in RCLCO's STEM index, but strong STEM trends and business climate held it up.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.351658,
-          "priority": 1
-        },
-        {
-          "title": "Texas Tech continues partnership with Nvidia as U.S. investigates company’s ties to China",
-          "url": "https://feeds.texastribune.org/link/16799/17561959/texas-tech-nvidia-partnership-national-security",
-          "first_seen_at": "2026-12-08T11:00:00Z",
-          "summary": "Details are scarce on how the system will work with the chipmaker though university leaders have said Nvidia employees will work directly with researchers and students.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.30271,
-          "priority": 1
-        },
-        {
-          "title": "American Airlines inventors teach AI to forecast passenger demand, plus 197 more North Texas patents",
-          "url": "https://dallasinnovates.com/american-airlines-inventors-teach-ai-to-forecast-passenger-demand-plus-197-more-north-texas-patents/",
-          "first_seen_at": "2026-12-03T14:34:21Z",
-          "summary": "Dallas-Fort Worth ranked eighth among 250 U.S. metros for patents the week of Nov. 10.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.010488,
-          "priority": 3
-        },
-        {
-          "title": "ERCOT wants data centers to publicly disclose project details",
-          "url": "https://feeds.texastribune.org/link/16799/17555900/texas-data-centers-water-electricty-noise-information",
-          "first_seen_at": "2026-12-03T23:41:34Z",
-          "summary": "The power grid operator wants to publish data centers’ water use, electricity demand and noise levels. Only six of more than 400 projects have agreed.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.013648,
-          "priority": 4
-        }
-      ]
-    },
-    {
-      "starts_at": "2026-12-10T07:23:00Z",
-      "selected": {
-        "title": "Texas Tech continues partnership with Nvidia as U.S. investigates company’s ties to China",
-        "url": "https://feeds.texastribune.org/link/16799/17561959/texas-tech-nvidia-partnership-national-security",
-        "first_seen_at": "2026-12-08T11:00:00Z",
-        "summary": "Details are scarce on how the system will work with the chipmaker though university leaders have said Nvidia employees will work directly with researchers and students.",
-        "feed": "https://feeds.texastribune.org/feeds/main/",
-        "publisher": "The Texas Tribune",
-        "coverage": 1,
-        "score": 0.277526,
-        "priority": 1
-      },
-      "stories": [
-        {
-          "title": "Texas Tech continues partnership with Nvidia as U.S. investigates company’s ties to China",
-          "url": "https://feeds.texastribune.org/link/16799/17561959/texas-tech-nvidia-partnership-national-security",
-          "first_seen_at": "2026-12-08T11:00:00Z",
-          "summary": "Details are scarce on how the system will work with the chipmaker though university leaders have said Nvidia employees will work directly with researchers and students.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.277526,
-          "priority": 1
-        },
-        {
-          "title": "Data centers, defense tech, fintech help keep DFW in top 10 for STEM job growth",
-          "url": "https://dallasinnovates.com/data-centers-defense-tech-fintech-help-keep-dfw-in-top-10-for-stem-job-growth/",
-          "first_seen_at": "2026-12-08T16:11:23Z",
-          "summary": "Higher relative living costs dropped DFW one spot to No. 10 in RCLCO's STEM index, but strong STEM trends and business climate held it up.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.322402,
-          "priority": 1
-        },
-        {
-          "title": "American Airlines inventors teach AI to forecast passenger demand, plus 197 more North Texas patents",
-          "url": "https://dallasinnovates.com/american-airlines-inventors-teach-ai-to-forecast-passenger-demand-plus-197-more-north-texas-patents/",
-          "first_seen_at": "2026-12-03T14:34:21Z",
-          "summary": "Dallas-Fort Worth ranked eighth among 250 U.S. metros for patents the week of Nov. 10.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.009615,
-          "priority": 3
-        },
-        {
-          "title": "ERCOT wants data centers to publicly disclose project details",
-          "url": "https://feeds.texastribune.org/link/16799/17555900/texas-data-centers-water-electricty-noise-information",
-          "first_seen_at": "2026-12-03T23:41:34Z",
-          "summary": "The power grid operator wants to publish data centers’ water use, electricity demand and noise levels. Only six of more than 400 projects have agreed.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.012513,
-          "priority": 4
-        }
-      ]
-    },
     {
       "starts_at": "2026-12-10T13:23:00Z",
       "selected": {
@@ -178,7 +51,7 @@
         "feed": "https://feeds.texastribune.org/feeds/main/",
         "publisher": "The Texas Tribune",
         "coverage": 1,
-        "score": 0.010522,
+        "score": 0.009524,
         "priority": 4
       },
       "stories": [
@@ -190,7 +63,7 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.010522,
+          "score": 0.009524,
           "priority": 4
         },
         {
@@ -201,7 +74,7 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.271107,
+          "score": 0.245402,
           "priority": 1
         },
         {
@@ -212,19 +85,8 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.233371,
+          "score": 0.211244,
           "priority": 1
-        },
-        {
-          "title": "American Airlines inventors teach AI to forecast passenger demand, plus 197 more North Texas patents",
-          "url": "https://dallasinnovates.com/american-airlines-inventors-teach-ai-to-forecast-passenger-demand-plus-197-more-north-texas-patents/",
-          "first_seen_at": "2026-12-03T14:34:21Z",
-          "summary": "Dallas-Fort Worth ranked eighth among 250 U.S. metros for patents the week of Nov. 10.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.008085,
-          "priority": 3
         }
       ]
     },
@@ -276,19 +138,85 @@
           "priority": 4
         }
       ]
+    },
+    {
+      "starts_at": "2026-12-11T01:23:00Z",
+      "selected": {
+        "title": "Texas Tech continues partnership with Nvidia as U.S. investigates company’s ties to China",
+        "url": "https://feeds.texastribune.org/link/16799/17561959/texas-tech-nvidia-partnership-national-security",
+        "first_seen_at": "2026-12-08T11:00:00Z",
+        "summary": "Details are scarce on how the system will work with the chipmaker though university leaders have said Nvidia employees will work directly with researchers and students.",
+        "feed": "https://feeds.texastribune.org/feeds/main/",
+        "publisher": "The Texas Tribune",
+        "coverage": 1,
+        "score": 0.165018,
+        "priority": 1
+      },
+      "stories": [
+        {
+          "title": "Texas Tech continues partnership with Nvidia as U.S. investigates company’s ties to China",
+          "url": "https://feeds.texastribune.org/link/16799/17561959/texas-tech-nvidia-partnership-national-security",
+          "first_seen_at": "2026-12-08T11:00:00Z",
+          "summary": "Details are scarce on how the system will work with the chipmaker though university leaders have said Nvidia employees will work directly with researchers and students.",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.165018,
+          "priority": 1
+        },
+        {
+          "title": "Data centers, defense tech, fintech help keep DFW in top 10 for STEM job growth",
+          "url": "https://dallasinnovates.com/data-centers-defense-tech-fintech-help-keep-dfw-in-top-10-for-stem-job-growth/",
+          "first_seen_at": "2026-12-08T16:11:23Z",
+          "summary": "Higher relative living costs dropped DFW one spot to No. 10 in RCLCO's STEM index, but strong STEM trends and business climate held it up.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.191701,
+          "priority": 1
+        }
+      ]
+    },
+    {
+      "starts_at": "2026-12-11T07:23:00Z",
+      "selected": {
+        "title": "Data centers, defense tech, fintech help keep DFW in top 10 for STEM job growth",
+        "url": "https://dallasinnovates.com/data-centers-defense-tech-fintech-help-keep-dfw-in-top-10-for-stem-job-growth/",
+        "first_seen_at": "2026-12-08T16:11:23Z",
+        "summary": "Higher relative living costs dropped DFW one spot to No. 10 in RCLCO's STEM index, but strong STEM trends and business climate held it up.",
+        "feed": "https://dallasinnovates.com/feed/",
+        "publisher": "Dallas Innovates",
+        "coverage": 1,
+        "score": 0.161201,
+        "priority": 1
+      },
+      "stories": [
+        {
+          "title": "Data centers, defense tech, fintech help keep DFW in top 10 for STEM job growth",
+          "url": "https://dallasinnovates.com/data-centers-defense-tech-fintech-help-keep-dfw-in-top-10-for-stem-job-growth/",
+          "first_seen_at": "2026-12-08T16:11:23Z",
+          "summary": "Higher relative living costs dropped DFW one spot to No. 10 in RCLCO's STEM index, but strong STEM trends and business climate held it up.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.161201,
+          "priority": 1
+        },
+        {
+          "title": "Texas Tech continues partnership with Nvidia as U.S. investigates company’s ties to China",
+          "url": "https://feeds.texastribune.org/link/16799/17561959/texas-tech-nvidia-partnership-national-security",
+          "first_seen_at": "2026-12-08T11:00:00Z",
+          "summary": "Details are scarce on how the system will work with the chipmaker though university leaders have said Nvidia employees will work directly with researchers and students.",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.138763,
+          "priority": 1
+        }
+      ]
     }
   ],
   "history": [
-    {
-      "url": "https://dallasinnovates.com/tech-titans-awards-closes-april-16-2027/",
-      "title": "Tech Titans Awards – Closes April 16, 2027",
-      "shown_at": "2026-12-03T07:23:00Z"
-    },
-    {
-      "url": "https://feeds.texastribune.org/link/16799/17546586/texas-data-center-property-tax-revenue-abatements",
-      "title": "Study: Data centers will generate $5.1B annually for Texas by 2028 after keeping billions in tax breaks",
-      "shown_at": "2026-12-03T13:23:00Z"
-    },
     {
       "url": "https://dallasinnovates.com/american-airlines-inventors-teach-ai-to-forecast-passenger-demand-plus-197-more-north-texas-patents/",
       "title": "American Airlines inventors teach AI to forecast passenger demand, plus 197 more North Texas patents",
@@ -418,6 +346,16 @@
       "url": "https://dallasinnovates.com/data-centers-defense-tech-fintech-help-keep-dfw-in-top-10-for-stem-job-growth/",
       "title": "Data centers, defense tech, fintech help keep DFW in top 10 for STEM job growth",
       "shown_at": "2026-12-10T01:23:00Z"
+    },
+    {
+      "url": "https://feeds.texastribune.org/link/16799/17561959/texas-tech-nvidia-partnership-national-security",
+      "title": "Texas Tech continues partnership with Nvidia as U.S. investigates company’s ties to China",
+      "shown_at": "2026-12-10T07:23:00Z"
+    },
+    {
+      "url": "https://feeds.texastribune.org/link/16799/17555900/texas-data-centers-water-electricty-noise-information",
+      "title": "ERCOT wants data centers to publicly disclose project details",
+      "shown_at": "2026-12-10T13:23:00Z"
     }
   ],
   "feeds": [
@@ -429,25 +367,24 @@
       "url": "https://feeds.texastribune.org/feeds/main/",
       "status": "ok",
       "items": 20,
-      "sha256": "659a14f8c07d7163e2cdc2289697870c653ef0edbf9c8a8d6d94637d67ae5244"
+      "sha256": "29476ca69bf61f0568aa329b2c2385bf057e1eca960253ec59260ee155933138"
     },
     {
       "url": "https://www.datacenterdynamics.com/en/rss/",
-      "status": "unavailable",
-      "retry_at": "2026-12-11T04:22:31Z",
-      "reason": "feed disallowed by source robots policy"
+      "status": "backoff",
+      "retry_at": "2026-12-11T04:22:31Z"
     },
     {
       "url": "https://news.mit.edu/rss/topic/artificial-intelligence2",
       "status": "ok",
       "items": 50,
-      "sha256": "8c1341d6709656363401196d01c910112601c6a005fe098ff6c093901ac1124a"
+      "sha256": "2e41d16d656f855f4c94859f96591e1eab2f564789809f0073a46780c2a82489"
     },
     {
       "url": "https://openai.com/news/rss.xml",
       "status": "ok",
-      "items": 1453,
-      "sha256": "e8480b67c970f38ee12e8d9b5514af95d889995b0ede6ca2b0d484dd0e09d7f1"
+      "items": 1455,
+      "sha256": "d46e94e5b359deae208bb95a4f1728ce3f75338beefcf31be219427fb663dabe"
     },
     {
       "url": "https://blogs.nvidia.com/feed/",
@@ -457,39 +394,41 @@
       "url": "https://blog.google/technology/ai/rss/",
       "status": "ok",
       "items": 20,
-      "sha256": "d874541c9e0bec1009b2062e3d5782b6a541537ca79d9ca54db2e79421d73ffd"
+      "sha256": "287d3758b54489d48145f247461b87c26413c3fe3183b5bcb554a6d002741846"
     },
     {
       "url": "https://siliconangle.com/feed/",
       "status": "ok",
       "items": 30,
-      "sha256": "8d83a527844049473ee407b6b010d1c732f4ae21f90cce97bf5826d60dd70b4e"
+      "sha256": "fb69b163454824adc9c9d7d4639dd98044d8231abc24ed6767191cc3fb575ad1"
     },
     {
       "url": "https://www.artificialintelligence-news.com/feed/",
-      "status": "unavailable",
-      "retry_at": "2026-12-11T04:22:31Z",
-      "reason": "syntax error: line 1, column 0"
+      "status": "backoff",
+      "retry_at": "2026-12-11T04:22:31Z"
     },
     {
       "url": "https://www.geekwire.com/tag/artificial-intelligence/feed/",
-      "status": "unavailable",
-      "retry_at": "2026-12-11T04:22:31Z",
-      "reason": "feed disallowed by source robots policy"
+      "status": "backoff",
+      "retry_at": "2026-12-11T04:22:31Z"
     },
     {
       "url": "https://www.techspot.com/backend.xml",
-      "status": "not_modified"
+      "status": "ok",
+      "items": 30,
+      "sha256": "ff23b03e6baaebf56acc141c65ebe05821c12927ca2e3d4ffe7894c1b30f37e9"
     },
     {
       "url": "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml",
-      "status": "not_modified"
+      "status": "ok",
+      "items": 60,
+      "sha256": "390a4a3182be711377a10fc0dcff28e794d60616c9604d429ca6531beb3ae03c"
     },
     {
       "url": "https://www.tpr.org/index.rss",
       "status": "ok",
       "items": 5,
-      "sha256": "1b77d538554f165a4fc0ab77ff391ad524edcd58241ccb5fdf6374b25cb1c8a5"
+      "sha256": "c5ea662b2f8e87df2fbbeb6d26990e2ed5d574ad183c3ac555eb97a3646558f0"
     },
     {
       "url": "https://www.texasobserver.org/feed/",
@@ -501,17 +440,17 @@
       "etag": "\"0ca2b7d7cec483fb420eb5cea42539cc\"",
       "last_modified": "Wed, 09 Dec 2026 22:22:03 GMT",
       "failures": 0,
-      "ok_at": "2026-12-10T04:22:31Z",
+      "ok_at": "2026-12-10T16:49:56Z",
       "sha256": "4d7d5347b7acc974d233e8c6f701653d33365af1ffa6b86165c5a9e3f5f75699",
       "parser_version": 2
     },
     "https://feeds.texastribune.org/feeds/main/": {
-      "ok_at": "2026-12-10T04:22:31Z",
+      "ok_at": "2026-12-10T16:49:56Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "659a14f8c07d7163e2cdc2289697870c653ef0edbf9c8a8d6d94637d67ae5244",
-      "etag": "\"6b1a23b3-a715\"",
-      "last_modified": "Thu, 10 Dec 2026 03:59:47 GMT"
+      "sha256": "29476ca69bf61f0568aa329b2c2385bf057e1eca960253ec59260ee155933138",
+      "etag": "\"6b1ab362-ac27\"",
+      "last_modified": "Thu, 10 Dec 2026 14:12:50 GMT"
     },
     "https://www.datacenterdynamics.com/en/rss/": {
       "last_modified": "Sun, 08 Nov 2026 23:12:23 GMT",
@@ -522,40 +461,40 @@
       "parser_version": 2
     },
     "https://news.mit.edu/rss/topic/artificial-intelligence2": {
-      "ok_at": "2026-12-10T04:22:31Z",
+      "ok_at": "2026-12-10T16:49:56Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "8c1341d6709656363401196d01c910112601c6a005fe098ff6c093901ac1124a",
-      "etag": "\"1796875879\"",
-      "last_modified": "Thu, 10 Dec 2026 04:11:19 GMT"
+      "sha256": "2e41d16d656f855f4c94859f96591e1eab2f564789809f0073a46780c2a82489",
+      "etag": "\"1796919781\"",
+      "last_modified": "Thu, 10 Dec 2026 16:23:01 GMT"
     },
     "https://openai.com/news/rss.xml": {
-      "ok_at": "2026-12-10T04:22:31Z",
+      "ok_at": "2026-12-10T16:49:56Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "e8480b67c970f38ee12e8d9b5514af95d889995b0ede6ca2b0d484dd0e09d7f1"
+      "sha256": "d46e94e5b359deae208bb95a4f1728ce3f75338beefcf31be219427fb663dabe"
     },
     "https://blogs.nvidia.com/feed/": {
       "etag": "\"053672d30bcc608a06758de1cdc8ddae-gzip\"",
       "last_modified": "Wed, 09 Dec 2026 18:21:57 GMT",
       "failures": 0,
-      "ok_at": "2026-12-10T04:22:31Z",
+      "ok_at": "2026-12-10T16:49:56Z",
       "sha256": "510c1c59c91f426b8574afac75d2259cc0e22da476a59ef42125b05931b540c2",
       "parser_version": 2
     },
     "https://blog.google/technology/ai/rss/": {
-      "ok_at": "2026-12-10T04:22:31Z",
+      "ok_at": "2026-12-10T16:49:56Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "d874541c9e0bec1009b2062e3d5782b6a541537ca79d9ca54db2e79421d73ffd"
+      "sha256": "287d3758b54489d48145f247461b87c26413c3fe3183b5bcb554a6d002741846"
     },
     "https://siliconangle.com/feed/": {
-      "ok_at": "2026-12-10T04:22:31Z",
+      "ok_at": "2026-12-10T16:49:56Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "8d83a527844049473ee407b6b010d1c732f4ae21f90cce97bf5826d60dd70b4e",
-      "etag": "\"28986fb63b0d0bd057b9c5691d486ddd\"",
-      "last_modified": "Thu, 10 Dec 2026 04:19:57 GMT"
+      "sha256": "fb69b163454824adc9c9d7d4639dd98044d8231abc24ed6767191cc3fb575ad1",
+      "etag": "\"d6b6ea2c48205fa10643af47ead2773b\"",
+      "last_modified": "Thu, 10 Dec 2026 16:48:37 GMT"
     },
     "https://www.artificialintelligence-news.com/feed/": {
       "etag": "\"cd8cbe1fef0e10c2eef0af3ac2847598\"",
@@ -576,30 +515,30 @@
       "parser_version": 2
     },
     "https://www.techspot.com/backend.xml": {
-      "etag": "W/\"4d5b4ce84238bafe0ffe5156f8d2b04d\"",
-      "failures": 0,
-      "ok_at": "2026-12-10T04:22:31Z",
-      "sha256": "382e1fbd07dbe373b0b7c2264fe2b3db1211555aac097df82862665276a7123f",
-      "parser_version": 2
-    },
-    "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml": {
-      "last_modified": "Wed, 09 Dec 2026 12:39:26 GMT",
-      "failures": 0,
-      "ok_at": "2026-12-10T04:22:31Z",
-      "sha256": "d3f766d9f0bfb33336ae6dfd57bb93684146cd63d3b5033b786fccc2ca42092d",
-      "parser_version": 2
-    },
-    "https://www.tpr.org/index.rss": {
-      "ok_at": "2026-12-10T04:22:31Z",
+      "ok_at": "2026-12-10T16:49:56Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "1b77d538554f165a4fc0ab77ff391ad524edcd58241ccb5fdf6374b25cb1c8a5"
+      "sha256": "ff23b03e6baaebf56acc141c65ebe05821c12927ca2e3d4ffe7894c1b30f37e9",
+      "etag": "W/\"a9b851aa183b5dcf52547f8cfd30b75a\""
+    },
+    "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml": {
+      "ok_at": "2026-12-10T16:49:56Z",
+      "failures": 0,
+      "parser_version": 2,
+      "sha256": "390a4a3182be711377a10fc0dcff28e794d60616c9604d429ca6531beb3ae03c",
+      "last_modified": "Thu, 10 Dec 2026 13:38:51 GMT"
+    },
+    "https://www.tpr.org/index.rss": {
+      "ok_at": "2026-12-10T16:49:56Z",
+      "failures": 0,
+      "parser_version": 2,
+      "sha256": "c5ea662b2f8e87df2fbbeb6d26990e2ed5d574ad183c3ac555eb97a3646558f0"
     },
     "https://www.texasobserver.org/feed/": {
       "etag": "\"184f0333b9807b92217fb27db713f113\"",
       "last_modified": "Wed, 09 Dec 2026 20:22:51 GMT",
       "failures": 0,
-      "ok_at": "2026-12-10T04:22:31Z",
+      "ok_at": "2026-12-10T16:49:56Z",
       "sha256": "d902ece23b1e113356c1cee81b1450f99b51a2cd680504825792bb39d48b555d",
       "parser_version": 2
     }
