@@ -1003,7 +1003,8 @@ the read fits about 28 seconds, so six to eight scenes with tight body sentences
 reel` refuses a read outside 60 to 90 words before any voice is paid for, and refuses a rendered Reel
 outside 20 to 35 s or read outside 160 to 185 words a minute as placed (gaps included), writing what it
 measured to `budget.json`; `approve` refuses a reel.mp4 that `budget.json` did not measure in band.
-A refusal is fixed by cutting words or scenes, never by speeding the voice. The hero art (`hero.png` or `hero.jpg`, 1080 by 1350, under 5 MB)
+A refusal is fixed by cutting words or scenes, never by speeding the voice. These refusals apply
+from the nightly run of December 11th, 2026. The hero art (`hero.png` or `hero.jpg`, 1080 by 1350, under 5 MB)
 is its own drawing of the signature moment, standing alone with no caption, not a scene reused.
 Then `python3 scripts/velocity/velocity.py track --edition <id> --out out/velocity/<day>/<n>/track.json`
 and `python3 scripts/velocity/velocity.py reel out/velocity/<day>/<n>/scene-*.png --plates-dir out/velocity/<day>/<n> --copy out/velocity/<day>/<n>/copy.json --track-json out/velocity/<day>/<n>/track.json --out out/velocity/<day>/<n>/reel.mp4 --pinterest-out out/velocity/<day>/<n>/reel_pinterest.mp4`.
