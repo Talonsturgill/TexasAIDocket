@@ -141,7 +141,13 @@ class GitState:
                 # same shape post_windows.alert_key accepts. Until December 8th, 2026 this refused every
                 # one, so no alert ever posted and tx-2026-0414 and 0416 never alerted.
                 and (re.fullmatch(r'(?:weekly-|velocity-)?\d{4}-\d{2}-\d{2}(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?', identity['edition_id'])
-                     or re.fullmatch(r'alert-[a-z0-9][a-z0-9-]{2,90}', identity['edition_id'])),
+                     or re.fullmatch(r'alert-[a-z0-9][a-z0-9-]{2,90}', identity['edition_id'])
+                     # A post the owner asked for directly (owner, December 8th, 2026) carries an
+                     # `operator-` edition ID, which upload_post_rest.py requires for that route. Until
+                     # December 9th, 2026 this refused every one, so the route could never record a
+                     # claim, and a claim written by a patched copy made this file refuse the whole
+                     # state for everyone else.
+                     or re.fullmatch(r'operator-[a-z0-9][a-z0-9-]{2,90}', identity['edition_id'])),
                 'invalid edition identity')
         require(identity['user'] == 'default',
                 'delivery profile mismatch')
