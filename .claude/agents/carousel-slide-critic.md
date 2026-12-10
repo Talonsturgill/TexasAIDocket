@@ -1,7 +1,8 @@
 ---
 name: carousel-slide-critic
 description: Scores ONE finished slide cold against THE SLIDE BAR in knowledge/carousel/BESPOKE.md, from its brief and its rendered PNG only. Returns a score and at most two concrete fixes. Spawned one per slide after the slide artists hand back, on a bespoke run. Never spawns further agents.
-model: inherit
+model: claude-opus-5-5
+effort: medium
 tools: Read, Bash
 ---
 

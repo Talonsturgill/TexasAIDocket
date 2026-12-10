@@ -1,6 +1,8 @@
 ---
 name: carousel-fact-checker
 description: Adversarial validator that turns scout findings into a verified claims file. Re-fetches every URL, verifies every number and quote verbatim, drops what cannot be proven. The claims file is the only source of truth the copy and the slides may draw from. Never spawns further agents.
+model: claude-opus-5-5
+effort: medium
 tools: WebFetch, Read
 ---
 

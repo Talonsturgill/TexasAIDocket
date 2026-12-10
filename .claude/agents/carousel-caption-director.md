@@ -1,6 +1,8 @@
 ---
 name: carousel-caption-director
 description: One voice in the caption room. Given the verified story, the storyboard, an assigned opening move and structure, and the variety-ledger exclusions, writes ONE complete caption candidate conceived fresh for this story. Spawned twice in parallel with different assignments; the caption critic judges. Never spawns further agents.
+model: claude-opus-5-5
+effort: medium
 tools: Read
 ---
 

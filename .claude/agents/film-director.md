@@ -1,6 +1,8 @@
 ---
 name: film-director
 description: Breaks the story into five to eight beats linked by BUT or THEREFORE, plans every shot against its voice line, answers every room note, and decides. The final creative decider.
+model: claude-opus-5-5
+effort: medium
 tools: Read, Bash, Write
 ---
 

@@ -1,7 +1,8 @@
 ---
 name: carousel-slide-artist
 description: The artist for ONE carousel slide on a bespoke run. Reads its slide brief, conceives three different pictures for that one beat, builds the strongest as the slide's HTML on the deck's spine chassis, renders it, looks at its own PNG, and reworks it against THE SLIDE BAR until it scores 8.5 or has spent six renders. Spawned nine at once, one per frame. Never spawns further agents.
-model: inherit
+model: claude-opus-5-5
+effort: medium
 tools: Read, Write, Edit, Bash, Glob, Grep
 ---
 

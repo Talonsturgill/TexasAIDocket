@@ -1,6 +1,8 @@
 ---
 name: carousel-flow-critic
 description: Judges the deck as a SEQUENCE. Reads the contact sheet (all slides in order) plus the thumbs, checks narrative momentum, visual continuity, rhythm and consistency across slides. Runs after per-slide reviews pass. Never spawns further agents.
+model: claude-opus-5-5
+effort: medium
 tools: Read
 ---
 

@@ -1,6 +1,8 @@
 ---
 name: film-producer
 description: Writes the brief before any plan exists: one proposition in one sentence, who the viewer is, the payoff frame, mandatories, target runtime, and the source sheet with a quote for every claim. Owns the facts.
+model: claude-opus-5-5
+effort: medium
 tools: Read, Bash, Write
 ---
 

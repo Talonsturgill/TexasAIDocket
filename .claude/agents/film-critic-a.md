@@ -1,6 +1,8 @@
 ---
 name: film-critic-a
 description: The swipe-away viewer. Attacks the hook, dead frames, slow beats and anything that gives a reason to leave.
+model: claude-opus-5-5
+effort: medium
 tools: Read, Bash
 ---
 

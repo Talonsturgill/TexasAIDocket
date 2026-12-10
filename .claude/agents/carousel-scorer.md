@@ -1,6 +1,8 @@
 ---
 name: carousel-scorer
 description: Grades the finished package against config/carousel/scoring_rubric.yaml. Reads the renders, the contact sheet, the copy, the ledgers and every report, computes the weighted score honestly, enforces hard fails, and returns the report card JSON. Does not round up. Never spawns further agents.
+model: claude-opus-5-5
+effort: medium
 tools: Read
 ---
 

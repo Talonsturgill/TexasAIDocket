@@ -281,7 +281,7 @@ ok("...and a missing env object does not throw", effectiveEffort(undefined) === 
 // refused, on every question, with the box looking broken rather than misconfigured.
 const { modelParams } = await import("./answer.js");
 const mp = modelParams({});
-ok("the answerer defaults to Haiku 5.5", mp.model === "claude-haiku-5-5", mp.model);
+ok("the answerer defaults to Opus 5.5", mp.model === "claude-opus-5-5", mp.model);
 ok("the deployment pins the same model as the answerer",
   readFileSync(new URL("./wrangler.toml", import.meta.url), "utf8")
     .includes(`ASK_MODEL = "${mp.model}"`));
@@ -490,8 +490,8 @@ globalThis.fetch = realFetch;
 
 ok("the request carries three system blocks", sentBody?.system?.length === 3,
   JSON.stringify(sentBody?.system?.length));
-ok("the Haiku 5.5 request settings reach the answer call",
-  sentBody.model === "claude-haiku-5-5" && sentBody.thinking?.type === "adaptive"
+ok("the Opus 5.5 request settings reach the answer call",
+  sentBody.model === "claude-opus-5-5" && sentBody.thinking?.type === "adaptive"
   && sentBody.output_config?.effort === "medium" && sentBody.max_tokens === 8192
   && !["temperature", "top_p", "top_k"].some((name) => name in sentBody),
   JSON.stringify(Object.keys(sentBody)));
@@ -556,14 +556,14 @@ head("R2a. health probes stay valid at every supported answer effort");
     globalThis.fetch = async (url, init) => {
       sent = JSON.parse(init.body);
       return { ok: true, status: 200, json: async () => ({
-        model: "claude-haiku-5-5", content: [{ type: "text", text: "Hello." }],
+        model: "claude-opus-5-5", content: [{ type: "text", text: "Hello." }],
       }) };
     };
     const result = await probe({ ANTHROPIC_API_KEY: "test", ASK_EFFORT: effort });
     ok(`the ${effort} probe disables thinking only with a supported effort`,
       sent.thinking.type === "disabled" && ["low", "medium", "high"].includes(sent.output_config.effort));
     ok(`the ${effort} probe reports the provider model and returned text`,
-      result.ok && result.response_model === "claude-haiku-5-5" && result.text_returned);
+      result.ok && result.response_model === "claude-opus-5-5" && result.text_returned);
   }
   globalThis.fetch = savedFetch;
 }

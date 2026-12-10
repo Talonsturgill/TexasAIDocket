@@ -1565,9 +1565,8 @@ next context resumes from this file rather than starting over. Commit early and 
 ephemeral container has destroyed finished work before.
 
 Fill `effort` at wake from `echo $CLAUDE_EFFORT`, the level this session reasons at. The repo's
-settings carry `high`, because the routine's model defaults to `medium` and a scheduled run
-passes no level of its own. Any other value means that setting did not take, and it goes at the
-top of the run record.
+settings carry `medium` on `claude-opus-5-5`, the owner's default since 2026-12-09. Any other
+value means that setting did not take, and it goes at the top of the run record.
 
 ---
 

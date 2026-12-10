@@ -1,6 +1,8 @@
 ---
 name: carousel-art-director
 description: Reviews the three rendered audition frames before the remaining art is built. Judges the hardest subject, the wordless encoding and feed legibility on the session model. Returns a bound visual review and never spawns agents.
+model: claude-opus-5-5
+effort: medium
 tools: Read
 ---
 
