@@ -1,0 +1,117 @@
+{
+ "_spec": {
+  "version": 1,
+  "purpose": "A standalone web edition of the archived visual story.",
+  "law": "Facts resolve to the original verified claim record. A layout rebuild does not reverify reporting.",
+  "written_by": "daily"
+ },
+ "section": "In the field",
+ "dek": {
+  "text": "A Texas A&M test flew an autonomous helicopter with drones and ground crews against a simulated wildfire. The program's own first aircraft is still to arrive.",
+  "claims": [
+   "c1",
+   "c2",
+   "c7",
+   "c14"
+  ]
+ },
+ "introduction": [
+  {
+   "text": "[Drones, fixed wing aircraft, an autonomous helicopter and ground vehicles worked as one combined system](c1) in a Texas A&M University System demonstration. [Together they found and attacked a simulated wildfire at Texas A&M-RELLIS in Bryan on a Tuesday](c2). The release that describes it is dated December 9th, so that Tuesday was December 8th.",
+   "claims": [
+    "c1",
+    "c2"
+   ]
+  },
+  {
+   "text": "[The helicopter was Near Earth Autonomy's RUC-60](c7). [Its maker describes it as an optionally piloted UH-60L Black Hawk built for high-capacity contested logistics](c18), and [says it combines crewed, optionally piloted and uncrewed modes](c19). The release does not say whether a crew was aboard for the demonstration. [Forest Service ground teams took part, and a network gave every team a common operational picture of where to go](c8).",
+   "claims": [
+    "c7",
+    "c18",
+    "c19",
+    "c8"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "heading": "What the state is paying for",
+   "paragraphs": [
+    {
+     "text": "[The demonstration capped the first phase of SAFER Texas, short for System Autonomy for Fire and Emergency Response](c4). [The release presents it as what a {{money:c3}} state investment in autonomous firefighting has produced so far](c3). [The Bush Combat Development Complex says that money comes from Texas Legislature appropriations for the two fiscal years that began in 2025 and 2026](c21). [The program was formerly known as ALIAS Texas](c5) and [builds on technology DARPA and Sikorsky developed under the broader ALIAS initiative](c23).",
+     "claims": [
+      "c4",
+      "c3",
+      "c21",
+      "c5",
+      "c23"
+     ]
+    },
+    {
+     "text": "[The program focuses on five jobs helicopters do on a wildfire. They are water drops, sling-load logistics, personnel shuttles, casualty evacuation and aerial reconnaissance](c6). Only an attack on a simulated fire was described from the demonstration itself.",
+     "claims": [
+      "c6"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Why wildfire",
+   "paragraphs": [
+    {
+     "text": "[The release says the 2024 Smokehouse Creek Fire burned more than 1 million acres in the Panhandle, the largest wildfire in state history](c9), and [that wildfires burned more than 2.3 million acres across Texas from 2021 to 2024](c10).",
+     "claims": [
+      "c9",
+      "c10"
+     ]
+    },
+    {
+     "text": "[Chancellor Glenn Hegar said Texas firefighters do some of the most dangerous work there is and that too often wind and smoke keep aircraft on the ground](c11). [He said the Legislature asked the System to help solve that problem](c12).",
+     "claims": [
+      "c11",
+      "c12"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "How it got here",
+   "paragraphs": [
+    {
+     "text": "[DARPA said in July 2025 that it was partnering with the A&M System's Bush Combat Development Complex on autonomous wildland firefighting](c25). [It said most of the real world demonstration time for its ALIAS software had been on a UH-60A Black Hawk](c26). [The Texas program began in summer 2025, and its team has tested early versions of its air and ground fire attack software since then](c17).",
+     "claims": [
+      "c25",
+      "c26",
+      "c17"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What this account can't establish",
+   "paragraphs": [
+    {
+     "text": "[A hangar for the aircraft is under construction and will double as the Hardware Systems Integration Lab](c13). [The release says the first optionally piloted aircraft will arrive later and gives no date](c14). [In July the Bush Combat Development Complex planned for that aircraft to arrive in June 2028](c24), and [KBTX reported a full handover to the Forest Service by 2029](c28). Those two timelines have not been reconciled in any source read for this story.",
+     "claims": [
+      "c13",
+      "c14",
+      "c24",
+      "c28"
+     ]
+    },
+    {
+     "text": "[Project director Patrick DuBe said the program is already delivering capabilities that will improve response operations going into 2027](c15). The release gives no performance measure from the demonstration and no count of aircraft on order, and its headline and body give two different audience sizes.",
+     "claims": [
+      "c15"
+     ]
+    }
+   ]
+  }
+ ],
+ "related": [
+  {
+   "id": "tx-2026-0420",
+   "label": "The demonstration in the record"
+  }
+ ]
+}
