@@ -849,6 +849,12 @@ full-bleed 1080 by 1920 scenes rigged to its word times with `assets/js/txcue.js
 empty `upload_gate.blocking_now`, a room of three rounds at most, two picture review rounds and three fix
 builds at most, and the per-post spend shares in `scripts/paid_outputs.py`. Where a step below says
 otherwise (1080 by 1350 scenes, five rounds, a fix loop with no cap, four critics a round), that file wins.
+The agents are the four in `.claude/agents/velocity-*.md` (owner, December 11th, 2026: "number one
+priority is to not lose quality... Number two is cut costs"): `velocity-post` makes the post from its
+own file, so a brief is the story, its sources, the folder and the edition ID and never this section;
+`velocity-room-critic` holds the four critic seats in one pass; `velocity-room-judge` scores and keeps the
+room's record and stays one agent across rounds; `velocity-reviewer` reviews the cut and the pictures in
+one pass. Each is resumed by SendMessage, never spawned again.
 
 **Isolation.** The lane starts after every delivery of the daily edition (and on a roundup day the
 roundup) has been submitted. Nothing in it ever delays, retries or fails the edition, the roundup,
