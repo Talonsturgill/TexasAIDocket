@@ -25,7 +25,7 @@
     sky: { preset: "v2wonder" },
     ground: "#8a5a3a",
     material: "#d9b872",
-    accent: "#7EE7DE",
+    accent: "#36F1CD",
     grade: TXLOOK.grade("wonder")
   });
 
