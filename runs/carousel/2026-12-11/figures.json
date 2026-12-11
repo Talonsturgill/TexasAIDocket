@@ -1,0 +1,96 @@
+{
+ "_note": "Every value is extracted from a claim quote by compute.py, or computed from them by a stated rule.",
+ "release_date": {
+  "value": "2026-12-09",
+  "from": [
+   "c2"
+  ],
+  "basis": "date line of the A&M System release"
+ },
+ "demo_date": {
+  "value": "2026-12-08",
+  "from": [
+   "c2"
+  ],
+  "basis": "the Tuesday on or before the release date, which the release calls Tuesday"
+ },
+ "appropriation_musd": {
+  "value": 59.8,
+  "from": [
+   "c3",
+   "c21"
+  ],
+  "basis": "the state investment in millions of dollars, as printed"
+ },
+ "fiscal_years": {
+  "value": 2,
+  "from": [
+   "c21"
+  ],
+  "basis": "fiscal years the appropriation covers, FY26 to FY27 inclusive"
+ },
+ "helicopter_jobs": {
+  "value": 5,
+  "from": [
+   "c6"
+  ],
+  "basis": "jobs helicopters do on a wildfire that SAFER Texas focuses on: water drops; sling-load logistics; personnel shuttles; casualty evacuation; aerial reconnaissance"
+ },
+ "craft_kinds": {
+  "value": 4,
+  "from": [
+   "c1"
+  ],
+  "basis": "kinds of craft in the combined system: drones; fixed wing aircraft; an autonomous helicopter; ground vehicles"
+ },
+ "smokehouse_macres": {
+  "value": 1.0,
+  "from": [
+   "c9"
+  ],
+  "basis": "Smokehouse Creek Fire acres burned, millions, as printed (more than)"
+ },
+ "texas_2021_2024_macres": {
+  "value": 2.3,
+  "from": [
+   "c10"
+  ],
+  "basis": "Texas wildfire acres 2021 to 2024, millions, as printed (more than)"
+ },
+ "smokehouse_share_pct": {
+  "value": 43,
+  "from": [
+   "c9",
+   "c10"
+  ],
+  "basis": "c9 over c10 as a whole percent, both figures are floors"
+ },
+ "program_start_year": {
+  "value": 2025,
+  "from": [
+   "c17"
+  ],
+  "basis": "year the program began, summer"
+ },
+ "ops_year": {
+  "value": 2027,
+  "from": [
+   "c15"
+  ],
+  "basis": "year the project director says operations improve going into"
+ },
+ "opv_plan_year": {
+  "value": 2028,
+  "from": [
+   "c24"
+  ],
+  "basis": "year BCDC's July 2026 review planned the first OPV, June"
+ },
+ "cargo_lb_per_load": {
+  "value": 8000,
+  "from": [
+   "c20"
+  ],
+  "basis": "company target, pounds per load"
+ }
+}

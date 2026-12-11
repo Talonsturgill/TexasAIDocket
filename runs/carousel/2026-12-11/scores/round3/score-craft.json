@@ -1,0 +1,79 @@
+{
+ "lens": "craft",
+ "round": 3,
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 6.6,
+   "why": "Bespoke holds. The nine frames really are different pictures, with different camera, scale and medium. Frames 1, 2 and 9 are strong. Frame 2's nested squares measure about 1160x1155 against 755x750 px, a ratio of 0.42 against 1/2.3 = 0.435, so they are honestly to area. Frame 9's red-primer frame and empty pad, with the mint path ending on it, is the best close the deck has had. Frame 8 abandons the storyboard's planned drone macro for a stock gold ingot on a pale pink plinth, and the mint path comes out of a gold bar, which is not autonomy. Frame 3's 'Black Hawk' is a capsule primitive with a flat plank blade crossing the type column, and the footer prints across the two workers' legs. Frame 4's grey helicopter is a slab cut off at the left edge, and the grass is repeated sprite tufts. Frame 6's mint path is a tapered hand-drawn loop that does not visibly run through the five stations. Frame 7's smoke is soft cotton-ball blobs, and a clipped mint wedge at the top right reads as a render artifact. That is more than the 7 descriptor's 'one frame leans on a default'."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.4,
+   "why": "The spine holds across the contact sheet. The story runs in order from problem to stake, test, purpose, money and what is still to come. The accent drifts: on 8 it comes out of a gold bar and on 7 it is a stray clipped wedge. The recurring helicopter changes livery frame to frame, so a reader can't be sure it is one aircraft."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 8.0,
+   "why": "Every slide numeral traces to a claim or a figure. Two phrasings are looser than their sources. Slide 7 has DuBe saying 'the program will improve response operations', where c15's quote says capabilities 'will improve' them. Slide 2's 'largest in state history' rests on the university's release rather than Forest Service fire records."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 7.5,
+   "why": "What, who, where, money and what is next are each named. The Panhandle stake is concrete on 2 and in the caption close. A reader has nothing they can act on."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "The cover's empty-sky hook earns the swipe and 2 pays at once. The close turns well. Frames 3 and 4 overlap, and 5 could move without loss."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.3,
+   "why": "Plain, on register and Texan in its places. Slide 4's dek is flat and drops the agency's name. Slide 7's disclaimer dek is necessary but defensive."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "A wonder tone, a nested-area acreage relief and an eye-height crew opener give it a fresh concept. Helicopters and drones over a range are a familiar subject."
+  }
+ ],
+ "weighted_score": 7.38,
+ "hard_fails": [],
+ "ship": true,
+ "one_sentence_fix": "Replace frame 8's gold ingot with the planned survey-drone macro, and move frame 3's footer off the two workers.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 8,
+   "problem": "A stock money metaphor, a gold bar on a pale plinth, with the mint autonomy path starting from the ingot.",
+   "fix": "Build the planned 30 cm survey drone macro with a short mint trail behind it."
+  },
+  {
+   "slide": 3,
+   "problem": "Capsule primitive helicopter with a plank rotor blade across the type column, and the footer over the workers' legs.",
+   "fix": "Move the workers clear of the footer band, use a motion-blur disc, give the fuselage UH-60 geometry."
+  },
+  {
+   "slide": 6,
+   "problem": "The mint route reads as a scribble and does not visibly pass through the five stations.",
+   "fix": "One continuous flight line threading the five stations in order with a contact glow at each."
+  },
+  {
+   "slide": 7,
+   "problem": "Cotton-ball smoke, a clipped mint wedge at the top right edge, and the water as a glow cone.",
+   "fix": "Delete or extend the mint wedge, use backlit spray streaks and steam."
+  },
+  {
+   "slide": 4,
+   "problem": "Helicopter truncated at the left edge and uniform sprite grass.",
+   "fix": "Pull back so the whole helicopter is in frame and vary the grass."
+  }
+ ]
+}

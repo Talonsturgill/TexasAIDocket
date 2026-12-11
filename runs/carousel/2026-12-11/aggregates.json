@@ -1,0 +1,68 @@
+{
+ "date": "2026-12-11",
+ "_note": "Every count or duration the deck states, with the claim it was quoted from or the code that computed it.",
+ "aggregates": [
+  {
+   "phrase": "4 kinds of craft",
+   "slide": "slide-04.html",
+   "kind": "count",
+   "value": 4,
+   "computed_by": "compute.py craft_kinds, the items of c1's list split on commas and the final and: drones, fixed wing aircraft, an autonomous helicopter, ground vehicles"
+  },
+  {
+   "phrase": "5 helicopter jobs",
+   "slide": "slide-06.html",
+   "kind": "count",
+   "value": 5,
+   "computed_by": "compute.py helicopter_jobs, the items of c6's list split on commas and the final and"
+  },
+  {
+   "phrase": "5 jobs helicopters",
+   "slide": "slide-06.html",
+   "kind": "count",
+   "value": 5,
+   "computed_by": "compute.py helicopter_jobs, the items of c6's list"
+  },
+  {
+   "phrase": "1 million acres",
+   "slide": "first_comment.txt",
+   "kind": "count",
+   "value": 1,
+   "quoted_from": "c9",
+   "quote": "The 2024 Smokehouse Creek Fire burned more than 1 million acres in the Panhandle, the largest wildfire in state history.",
+   "note": "the source's own figure, quoted, never computed"
+  },
+  {
+   "phrase": "4 kinds",
+   "slide": "slide-04.html",
+   "kind": "count",
+   "value": 4,
+   "computed_by": "compute.py craft_kinds, the items of c1's list split on commas and the final and"
+  },
+  {
+   "phrase": "2.3 million acres burned across",
+   "slide": "slide-02.html",
+   "kind": "count",
+   "value": 2.3,
+   "quoted_from": "c10",
+   "quote": "Wildfires burned more than 2.3 million acres across Texas from 2021 to 2024.",
+   "note": "the source's own figure, quoted, never computed"
+  },
+  {
+   "phrase": "2.3 million acres",
+   "slide": "first_comment.txt",
+   "kind": "count",
+   "value": 2.3,
+   "quoted_from": "c10",
+   "quote": "Wildfires burned more than 2.3 million acres across Texas from 2021 to 2024.",
+   "note": "the source's own figure, quoted, never computed"
+  },
+  {
+   "phrase": "two official records",
+   "slide": "first_comment.txt",
+   "kind": "count",
+   "value": 2,
+   "computed_by": "sources_block.py, the printed documents counted by source_type: the A&M System release (c1 to c15) and the Bush Combat Development Complex review (c21 c23 c24), with Near Earth Autonomy's product page (c18) counted as the one first party account"
+  }
+ ]
+}
