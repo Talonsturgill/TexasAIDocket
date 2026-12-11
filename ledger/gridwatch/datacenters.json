@@ -1,8 +1,8 @@
 {
  "_spec": 1,
- "read": "2026-12-10",
+ "read": "2026-12-11",
  "source": "https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php",
- "digest": "66e5a81a4591b691",
+ "digest": "5afcc0f8adf6fc1c",
  "facilities": [
   {
    "name": "NADC",
@@ -2617,6 +2617,69 @@
    ]
   },
   {
+   "name": "Horizon 5 & 6",
+   "effective": "2026-11-22",
+   "owners": [
+    "IE US Development Holdings 3 Inc."
+   ],
+   "occupants": [
+    "IE US Hardware 5 LLC"
+   ],
+   "operators": [
+    "IE US Development Holdings 3 Inc."
+   ]
+  },
+  {
+   "name": "Raptor Data Center",
+   "effective": "2026-11-24",
+   "owners": [
+    "Google LLC"
+   ],
+   "occupants": [
+    "Google LLC"
+   ],
+   "operators": [
+    "Design, LLC"
+   ]
+  },
+  {
+   "name": "VKU Data Center",
+   "effective": "2026-11-28",
+   "owners": [
+    "Google LLC"
+   ],
+   "occupants": [
+    "Design, LLC"
+   ],
+   "operators": [
+    "Google LLC"
+   ]
+  },
+  {
+   "name": "SDC DFWC Data Center",
+   "effective": "2026-11-30",
+   "owners": [
+    "SDC DFWC, LP"
+   ],
+   "occupants": [
+    "SDC DFWC, LP"
+   ],
+   "operators": [
+    "SDC DFWC, LP"
+   ]
+  },
+  {
+   "name": "SDC DFWD Data Center",
+   "effective": "2026-11-30",
+   "owners": [],
+   "occupants": [
+    "Eagle DFWD Holdings, LLC"
+   ],
+   "operators": [
+    "Eagle DFWD Holdings, LLC"
+   ]
+  },
+  {
    "name": "Project Big Jim",
    "effective": "2026-12-01",
    "owners": [
@@ -2627,6 +2690,32 @@
    ],
    "operators": [
     "The Constant Company, LLC"
+   ]
+  },
+  {
+   "name": "CV PropCo 2 – Building1",
+   "effective": "2026-12-07",
+   "owners": [
+    "Caldwell Valley PropCo 2, LLC"
+   ],
+   "occupants": [
+    "Caldwell Valley PropCo 2, LLC"
+   ],
+   "operators": [
+    "Caldwell Valley PropCo 2, LLC"
+   ]
+  },
+  {
+   "name": "Medina DC1",
+   "effective": "2026-12-07",
+   "owners": [
+    "TXLCO Medina County Two, LLC"
+   ],
+   "occupants": [
+    "TXLCO Medina County Two, LLC"
+   ],
+   "operators": [
+    "TXLCO Medina County Two, LLC"
    ]
   }
  ]
