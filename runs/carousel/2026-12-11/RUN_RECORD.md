@@ -127,8 +127,8 @@ Measured by `studio_clock`, minutes from wake: record 16.07, audition 47.91, rev
 | aggregates     | PASS   | 8 declaration(s), 7 numeric phrase(s) in the render, all re-derived |
 | assembly       | PASS   | 9 slide(s), 10.41 MB, vector |
 | score          | STALE  | score.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
-| labels         | ABSENT | label_report.json not written yet. Run scripts/carousel/label_guard.py <run-dir> |
-| quantifiers    | ABSENT | quantifier_report.json not written yet. Run scripts/carousel/quantifier_check.py <run-dir> |
+| labels         | PASS   | 25 claim id(s) checked, every label beside one traces to the shape its claim proves |
+| quantifiers    | PASS   | 75 published string(s) read from one list, every universal names its set |
 | verbatim       | WARN   | no dossier declares a `verbatim:` block, so no on-frame string was held to a quote |
 | dossiers       | PASS   | 40,910 chars planned |
 | caption        | PASS   | 145 words |
