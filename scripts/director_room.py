@@ -51,7 +51,24 @@ ENTRANCES = {"E1", "E2", "E3", "E4", "E5", "E6"}
 LINKS = {"BUT", "THEREFORE"}
 ROLES = ("naive_viewer", "critic_a", "critic_b", "fact_checker")
 MAX_ROUNDS = 5
+# The velocity lane runs its own routine (prompts/velocity_routine.md, owner, December 10th, 2026: "The
+# room is capped at three rounds"). Its first run, December 11th, 2026, was held to this file's round
+# five cap while the routine stopped at three, so no velocity plan could ever be released at the cap and
+# all three posts fell back to stills. A velocity plan (film_id `velocity-...`) is now capped at three:
+# at round three the best round ships with its hard fails fixed, exactly as round five does elsewhere.
+LANE_MAX_ROUNDS = {"velocity": 3}
 SCORE_BAR = 85
+
+
+def lane_of(plan: dict) -> str:
+    lane = str(plan.get("lane") or "").strip().lower()
+    if lane:
+        return lane
+    return "velocity" if str(plan.get("film_id") or "").startswith("velocity-") else "film"
+
+
+def max_rounds(plan: dict) -> int:
+    return LANE_MAX_ROUNDS.get(lane_of(plan), MAX_ROUNDS)
 P2_HARD_S = 0.5
 POSE_TOL_S = 2 / 30
 STOP = set("""a an the and or but of to in on at for with by from as is are was were be been it its this that
@@ -225,11 +242,12 @@ def room_problems(plan: dict) -> list[tuple[str, str]]:
     out: list[tuple[str, str]] = []
     room = plan.get("room") or {}
     rounds = room.get("rounds") or []
+    cap = max_rounds(plan)
     if not rounds:
         return [("room", "the plan never went through the room")]
-    if len(rounds) > MAX_ROUNDS:
-        out.append(("room", f"{len(rounds)} rounds, past the cap of {MAX_ROUNDS}: there is no sixth round, "
-                            "the round five plan ships"))
+    if len(rounds) > cap:
+        out.append(("room", f"{len(rounds)} rounds, past the cap of {cap}: there is no round {cap + 1}, "
+                            f"the round {cap} plan ships"))
     first = rounds[0].get("notes") or []
     if not first:
         out.append(("room", "suspicious agreement: round 1 has no notes, run the critics again"))
@@ -265,14 +283,14 @@ def room_problems(plan: dict) -> list[tuple[str, str]]:
             out.append(("judge", f"the judge gave {item} no yes or no with evidence"))
     mod = rounds[-1].get("moderator") or {}
     if mod.get("ended") == "cap":
-        out += cap_problems(rounds)
+        out += cap_problems(rounds, cap)
         return out + playbook_problems(room)
     if judge.get("hard_fails"):
         out.append(("judge", "the judge found hard fails: " + ", ".join(map(str, judge["hard_fails"][:6]))))
     if not isinstance(judge.get("score"), (int, float)) or judge["score"] < SCORE_BAR:
         out.append(("judge", f"the judge scored {judge.get('score')}, under {SCORE_BAR}"
-                             + (f": {MAX_ROUNDS - len(rounds)} round(s) left to clear it" if len(rounds) < MAX_ROUNDS
-                                else ": this is round five, so end the room at the cap and ship the best round")))
+                             + (f": {cap - len(rounds)} round(s) left to clear it" if len(rounds) < cap
+                                else f": this is round {cap}, the last, so end the room at the cap and ship the best round")))
     if mod.get("ended") != "pass":
         out.append(("room", "the moderator did not end the room on a pass"))
     return out + playbook_problems(room)
@@ -285,14 +303,15 @@ def best_round(rounds: list[dict]) -> int:
     return max(scores)[1]
 
 
-def cap_problems(rounds: list[dict]) -> list[tuple[str, str]]:
-    """The room ended at the cap: only at round five, releasing the best-scoring round, with every judge hard
-    fail of that round fixed on the plan and recorded. Nothing holds the film after that."""
+def cap_problems(rounds: list[dict], cap: int = MAX_ROUNDS) -> list[tuple[str, str]]:
+    """The room ended at the cap: only at its last round (five, three for the velocity lane), releasing the
+    best-scoring round, with every judge hard fail of that round fixed on the plan and recorded. Nothing
+    holds the film after that."""
     out: list[tuple[str, str]] = []
     mod = rounds[-1].get("moderator") or {}
-    if len(rounds) != MAX_ROUNDS:
+    if len(rounds) != cap:
         out.append(("room", f"the moderator ended the room at the cap in round {len(rounds)}; the cap is round "
-                            f"{MAX_ROUNDS}, and before it a plan under the bar goes round again"))
+                            f"{cap}, and before it a plan under the bar goes round again"))
         return out
     best = best_round(rounds)
     if mod.get("released_round") != best:

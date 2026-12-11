@@ -21,7 +21,10 @@ own full room. The agents are in `.claude/agents/film-*.md`, the rubric is `know
    moderator ends the room at the cap (`ended: "cap"`), names the best-scoring round in
    `released_round`, restores that round's plan, fixes each of its judge hard fails on it and records
    each under `moderator.fixed` as `{hard_fail, how}`. That plan is sealed and ships. There is no sixth
-   round and no hold.
+   round and no hold. **A velocity film (`film_id` `velocity-...`) has three rounds, not five** (December
+   11th, 2026, `director_room.LANE_MAX_ROUNDS`): round three ends at the cap the same way, and the upload
+   gate holds that cut to the released round's own score (`video_gate.released_at_cap`).
+   `prompts/velocity_routine.md` THE BOUNDS sets who sits in each velocity round.
 7. **Seal.** `python3 scripts/director_room.py approve scene_plan.json --script vo_script.txt`.
    Renderers refuse any plan that is not sealed or was edited after sealing.
 8. **Final render.** The renderer writes `<video>.render.json` beside the cut: lane, script,

@@ -43,6 +43,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -86,6 +87,17 @@ LIMITS = {"x": 280, "bluesky": 300, "telegram": 900, "pinterest": 500, "linkedin
 #     helper refuses any velocity media that file does not name.
 DEPTH = {"linkedin": (900, 3), "facebook": (300, 2), "instagram": (250, 2)}
 SCENES = (6, 10)
+# THE FILM'S LENGTH IS SET BEFORE A WORD IS PAID FOR (December 11th, 2026). The first velocity films ran
+# 39 to 64 s against playbook L3's 20 to 35, and each cut down cost new paid takes. The voiced lines
+# (velocity.py timeline) may hold at most VOICED_WORDS words, which the velocity voice reads in about
+# 27 s; with the gaps, the payoff pause and the payoff hold the film lands near 33 s.
+VOICED_WORDS = 80
+SENTENCE_WORDS = 16       # playbook S4, one new fact per sentence; a caption page holds a short sentence
+# Review is bounded (December 11th, 2026: a redraw loop has no end unless the code gives it one). The
+# independent reviewer looks at most REVIEW_ROUNDS times; after the last round only a wrong fact on screen
+# or a real likeness still blocks a scene, and every other tell left is reported with the post.
+REVIEW_ROUNDS = 2
+ALWAYS_BLOCKS = ("wrong_fact_on_screen", "real_likeness_or_brand_mark")
 HEADLINE_WORDS = 8
 KICKER_WORDS = 4
 NEAR_DUPLICATE = 6.0  # mean absolute difference, 0 to 255, of two 48x60 greyscale thumbnails
@@ -163,14 +175,18 @@ def review_problems(review: dict, scene_count: int) -> list[str]:
     hero = review.get("hero")
     if not isinstance(hero, dict):
         found.append("review.json has no verdict on the hero art")
+    final = int(review.get("round") or 1) >= REVIEW_ROUNDS
     for label, entry in [(f"scene {e.get('n')}", e) for e in entries if isinstance(e, dict)] + \
                         ([("hero art", hero)] if isinstance(hero, dict) else []):
-        if entry.get("verdict") != "pass":
-            found.append(f"{label} did not pass review: {entry.get('note', 'no note')}")
         tells = entry.get("ai_tells")
         if not isinstance(tells, list):
             found.append(f"{label} review lists no ai_tells (an empty list means none seen)")
-        elif tells:
+            continue
+        if final and not any(t in ALWAYS_BLOCKS for t in tells):
+            continue        # the last review round: craft notes are reported, never a hold
+        if entry.get("verdict") != "pass":
+            found.append(f"{label} did not pass review: {entry.get('note', 'no note')}")
+        if tells:
             found.append(f"{label} shows AI tells: " + ", ".join(map(str, tells)))
         if entry.get("story_specific") is not True:
             found.append(f"{label} is not drawn for this story")
@@ -214,6 +230,7 @@ STILL_CAUSES = {
     "render": "the video could not be rendered or mixed after its retries",
 }
 FALLBACK = "fallback.json"
+FIX_BUILDS = 3
 STILL_PLATFORMS = ("instagram", "facebook", "tiktok", "linkedin")   # YouTube takes no photo post
 
 
@@ -229,6 +246,22 @@ def still(folder: Path, edition_id: str, cause: str, note: str, now: datetime | 
         raise SystemExit(f"velocity: still --cause must be one of {sorted(STILL_CAUSES)}")
     if len(note.strip()) < SHORT_NOTE_MIN:
         raise SystemExit(f"velocity: still --note names what failed and what was tried ({SHORT_NOTE_MIN} characters or more)")
+    if cause == "held_twice":
+        # VIDEO FIRST, IN CODE (owner, December 11th, 2026: "the purpose of this automation is to make a
+        # damn video"). That night all three posts went out as stills because the room could not release
+        # a video. The room now always releases one by its last round (director_room.LANE_MAX_ROUNDS), so
+        # held_twice is only for a sealed film the sound and motion check refused on FIX_BUILDS builds.
+        import director_room
+        plan = folder / "scene_plan.json"
+        sealed = plan.is_file() and director_room.approved(plan)[0]
+        builds = len(list(folder.glob("fix*.json"))) + len(list((folder / "fixes").glob("*.json")))
+        if not sealed:
+            raise SystemExit("velocity: still refused. The room releases a video by its last round; finish the "
+                             "room (director_room.py approve), render the film and send it. A still is never the "
+                             "answer to a room that has not ended.")
+        if builds < FIX_BUILDS:
+            raise SystemExit(f"velocity: still refused. A sealed film goes through the sound and motion fix loop "
+                             f"at least {FIX_BUILDS} times (keep each fix.json in fixes/) before a still is allowed.")
     copy_path = folder / "copy.json"
     stakes = story_stakes_problems(json.loads(copy_path.read_text()) if copy_path.is_file() else {},
                                    velocity_day(edition_id))
@@ -272,7 +305,9 @@ def target_day(now: datetime) -> Date:
     """The Central date the posts go out. The run starts about 11 PM Central, so an evening run
     plans tomorrow; a run that slipped past midnight plans the day it is in."""
     local = post_windows.to_local(now.astimezone(timezone.utc))
-    return local.date() + timedelta(days=1) if local.hour >= 18 else local.date()
+    # December 11th, 2026: the 7 PM Central velocity routine fired at 5:49 PM and planned that same day. Any run
+    # from 3 PM on plans tomorrow; a run that slipped past midnight still plans the day it is in.
+    return local.date() + timedelta(days=1) if local.hour >= 15 else local.date()
 
 
 def velocity_day(edition_id: str) -> Date | None:
@@ -596,15 +631,74 @@ def story_check(copy: dict, edition: str | None = None, major: str | None = None
 
 # ---------------------------------------------------------------- reel
 
-def reel(slides, out, copy, plates_dir, track: dict, pinterest_out=None, mix: dict | None = None,
-         room_plan=None) -> dict:
-    """Build the story video with deck_reel.py, crediting this post's own track (or, on the day's
-    Lyria turn, playing a fresh beat with no credit)."""
+def script_problems(rows: list[dict]) -> list[str]:
+    """The voiced script's length and sentences, checked before any take is paid for."""
     import deck_reel
-    problems = scene_problems([Path(x) for x in slides], json.loads(Path(copy).read_text()) if copy else {},
-                              Path(plates_dir) if plates_dir else None)
+    import reel_voice
+    with deck_reel.styled("velocity"):
+        lines = deck_reel.voiced_lines(rows)
+    words = sum(len(l.split()) for l in lines if l)
+    out = []
+    if words > VOICED_WORDS:
+        out.append(f"the voiced script is {words} words; a velocity film reads at most {VOICED_WORDS} "
+                   "(about 33 s with its pauses, playbook L3). Cut words before anything is voiced")
+    for l in lines:
+        for snt in reel_voice.sentences(l):
+            if len(snt.split()) > SENTENCE_WORDS:
+                out.append(f"{snt[:60]!r} is {len(snt.split())} words; one fact a sentence, at most {SENTENCE_WORDS}")
+    # The designed effects' count against the film's planned length, before a take is paid for (December
+    # 11th, 2026: the first simulated film paid for its six takes and only then failed A6 on its effects).
+    import sfx as sfxlib
+    # The shortest the film is likely to run, so the effects allowed here are never more than the render allows.
+    est = 0.85 * (words / reel_voice.WORDS_PER_SECOND + 0.2 * len([l for l in lines if l]) + 2.4)
+    cues = [{"kind": c.get("kind"), "at": None, "reason": c.get("reason")} for r in rows for c in r.get("sfx") or []]
+    out += [p for p in sfxlib.cue_problems(cues, est) if "closer than" not in p]
+    for i, r in enumerate(rows, 1):
+        for c in r.get("sfx") or []:
+            on = str(c.get("on", "")).strip()
+            if on.lower() != "@cut" and on and lines[i - 1] and \
+                    deck_reel.norm_word(on.split()[0]) not in {deck_reel.norm_word(w) for w in lines[i - 1].split()}:
+                out.append(f"scene {i} cues a {c.get('kind')} on {on!r}, which its voiced line does not say")
+    return out
+
+
+def budget(rows: list[dict], edition: str | None) -> dict:
+    """What a build of these rows would pay for, against what this post has left (paid_outputs EDITION_CAPS)."""
+    import deck_reel
+    import paid_outputs
+    import reel_voice
+    with deck_reel.styled("velocity"):
+        lines = [l for l in deck_reel.voiced_lines(rows) if l]
+    new = [l for l in lines if reel_voice.kept_take(l) is None]
+    left = paid_outputs.remaining("tts", edition)
+    return {"edition": edition, "lines": len(lines), "new_takes_needed": len(new), "tts_left": left,
+            "music_left": paid_outputs.remaining("music", edition), "lines_without_a_take": new,
+            "fits": len(new) <= left}
+
+
+def reel(slides, out, copy, plates_dir, track: dict, pinterest_out=None, mix: dict | None = None,
+         room_plan=None, edition: str | None = None) -> dict:
+    """Build the story video with deck_reel.py in the velocity style, crediting this post's own track
+    (or, on the day's Lyria turn, playing a fresh beat with no credit)."""
+    import deck_reel
+    copy_doc = json.loads(Path(copy).read_text()) if copy else {}
+    problems = scene_problems([Path(x) for x in slides], copy_doc, Path(plates_dir) if plates_dir else None)
+    rows = sorted(copy_doc.get("slides", []), key=lambda r: r.get("n", 0)) if isinstance(copy_doc, dict) else []
+    problems += script_problems(rows) if rows else []
     if problems:
         raise SystemExit("velocity: the video is under the hero-post bar\n- " + "\n- ".join(problems))
+    edition = edition or track.get("edition_id")
+    if edition:
+        os.environ["PAID_EDITION"] = edition      # this post's own share of the run's paid calls
+    b = budget(rows, edition)
+    if not b["fits"]:
+        kept = sorted(__import__("reel_voice").kept_lines())
+        raise SystemExit(
+            f"velocity: this build needs {b['new_takes_needed']} new voice takes and {edition} has {b['tts_left']} "
+            "left (scripts/paid_outputs.py EDITION_CAPS). Nothing was paid for. Put back a wording that already "
+            "has a kept take (velocity.py takes lists them; a kept take costs nothing) or fold the change into "
+            "fewer lines, then build again. The video always renders from kept takes.\n- needs a take: "
+            + "\n- needs a take: ".join(b["lines_without_a_take"]) + f"\n({len(kept)} kept wordings on this machine)")
     record = dict(track)
     record.setdefault("licence", "CC BY 4.0")
     deck_reel.pick_track = lambda day, lane="deck", registry=None: record
@@ -612,7 +706,17 @@ def reel(slides, out, copy, plates_dir, track: dict, pinterest_out=None, mix: di
                              Path(plates_dir) if plates_dir else None, None, None,
                              Path(pinterest_out) if pinterest_out else None, "deck",
                              lyria=bool(track.get("lyria")), lyria_platform="linkedin", mix=mix,
-                             room_plan=Path(room_plan) if room_plan else None)
+                             room_plan=Path(room_plan) if room_plan else None, style="velocity")
+    # THE UPLOAD GATE, NOW (December 11th, 2026). scripts/upload_post_rest.py refuses a velocity video that
+    # scripts/video_gate.py refuses, and the first simulated film passed video_fix.py while the gate would
+    # have refused it at upload on four counts. So every build reports the gate's verdict on the exact
+    # file. Only the room's seal and the judge's review are still to come at this point; anything else
+    # listed here is a work order for this build.
+    import video_gate
+    gate = video_gate.check(Path(out), kind="main")
+    later = {"director_room_before_render", "cut_review_ship"}
+    result["upload_gate"] = {"blocking_now": [f"[{k}] {w}" for k, w in gate["problems"] if k not in later],
+                             "after_the_room_and_review": sorted({k for k, _ in gate["problems"] if k in later})}
     music = result.get("music") if isinstance(result, dict) else None
     if isinstance(music, dict) and music.get("source") == "lyria" and track.get("lyria"):
         return result
@@ -1046,6 +1150,38 @@ def self_test() -> int:
             ok("a still on hero art with AI tells is refused", False)
         except SystemExit:
             ok("a still on hero art with AI tells is refused", True)
+        # Video first (December 11th, 2026): held_twice is refused while the room has not sealed a film.
+        review["hero"] = clean
+        (post / "review.json").write_text(json.dumps(review))
+        try:
+            still(post, "velocity-2026-12-09-2", "held_twice", note)
+            ok("held_twice is refused before the room has sealed a film", False)
+        except SystemExit as exc:
+            ok("held_twice is refused before the room has sealed a film", "finish the room" in str(exc))
+    # Review is bounded: after REVIEW_ROUNDS only a wrong fact or a real likeness still blocks.
+    clean = {"verdict": "pass", "ai_tells": [], "story_specific": True}
+    craft = {"verdict": "redo", "ai_tells": ["broken_anatomy_or_hands"], "story_specific": True, "note": "hand"}
+    fact = {"verdict": "redo", "ai_tells": ["wrong_fact_on_screen"], "story_specific": True, "note": "17 not 18"}
+    r1 = {"reviewer": "r", "hero": clean, "scenes": [{"n": 1, **clean}, {"n": 2, **craft}]}
+    ok("a craft redo blocks in review round one", review_problems(r1, 2) != [])
+    ok("the same craft note is reported, never a hold, in the last round",
+       review_problems({**r1, "round": REVIEW_ROUNDS}, 2) == [])
+    ok("a wrong fact on screen blocks in every round",
+       review_problems({**r1, "round": REVIEW_ROUNDS, "scenes": [{"n": 1, **clean}, {"n": 2, **fact}]}, 2) != [])
+    # The script's length is set before any take is paid for.
+    long_rows = [{"n": i, "headline": "", "body": "Austin approved a new rule for data centers on Thursday night downtown."}
+                 for i in range(1, 9)]
+    ok("a script over the voiced word cap is refused before voicing",
+       any("words; a velocity film reads at most" in p for p in script_problems(long_rows)))
+    ok("a sentence over the cap is refused",
+       any("one fact a sentence" in p for p in script_problems(
+           [{"n": 1, "headline": "", "body": " ".join(["word"] * (SENTENCE_WORDS + 3)) + "."}])))
+    short_rows = [{"n": 1, "headline": "", "body": "The login went dark.",
+                   "sfx": [{"kind": "thud", "on": "dark", "reason": "the screen goes black on the word"}]},
+                  {"n": 2, "headline": "", "body": "A phone line still works.",
+                   "sfx": [{"kind": "tick", "on": "fax", "reason": "a key press on the line"}]}]
+    ok("an effect cued on a word the line does not say is refused before voicing",
+       any("does not say" in p for p in script_problems(short_rows)))
     print(f"{'FAILED' if fails else 'passed'}: {len(fails)} failure(s)")
     return 1 if fails else 0
 
@@ -1069,6 +1205,16 @@ def main() -> int:
     rl.add_argument("--pinterest-out", type=Path, required=True)
     rl.add_argument("--fix", type=Path, help="scripts/video_fix.py's fix.json: the remake's mix (and kept beat)")
     rl.add_argument("--plan", type=Path, help="the director's room plan approved for this Reel")
+    rl.add_argument("--edition", help="velocity-YYYY-MM-DD-N (default: the track record's)")
+    tl = sub.add_parser("timeline", help="voice the script once and write every scene's start, hold, word "
+                                         "times and effect times (rig the scenes to these, assets/js/txcue.js)")
+    tl.add_argument("--copy", type=Path, required=True)
+    tl.add_argument("--edition", required=True)
+    tl.add_argument("--out", type=Path, required=True)
+    bg = sub.add_parser("budget", help="what a build would pay for against this post's share; never spends")
+    bg.add_argument("--copy", type=Path, required=True)
+    bg.add_argument("--edition", required=True)
+    tk = sub.add_parser("takes", help="every wording that already has a kept voice take (free to reuse)")
     st = sub.add_parser("still", help="the bottom rung: post this edition as its reviewed pictures")
     st.add_argument("folder", type=Path)
     st.add_argument("--edition", required=True)
@@ -1102,13 +1248,37 @@ def main() -> int:
         track = resolve_track(parts[0], parts[1], a.cache)
         track["credit"] = credit(track)
         track["lyria"] = lyria_turn(parts[0], parts[1])
+        track["edition_id"] = a.edition
         a.out.parent.mkdir(parents=True, exist_ok=True)
         a.out.write_text(json.dumps(track, indent=1))
         print(json.dumps(track))
     elif a.cmd == "reel":
         print(json.dumps(reel(a.slides, a.out, a.copy, a.plates_dir, json.loads(a.track_json.read_text()),
                               a.pinterest_out, json.loads(a.fix.read_text()).get("mix") if a.fix else None,
-                              a.plan)))
+                              a.plan, a.edition)))
+    elif a.cmd in ("timeline", "budget"):
+        rows = sorted(json.loads(a.copy.read_text())["slides"], key=lambda r: r.get("n", 0))
+        if a.cmd == "budget":
+            print(json.dumps(budget(rows, a.edition), indent=1))
+            return 0
+        bad = script_problems(rows)
+        if bad:
+            raise SystemExit("velocity: the script is not ready to voice; nothing was paid for\n- " + "\n- ".join(bad))
+        os.environ["PAID_EDITION"] = a.edition
+        b = budget(rows, a.edition)
+        if not b["fits"]:
+            raise SystemExit(f"velocity: voicing needs {b['new_takes_needed']} new takes and {a.edition} has "
+                             f"{b['tts_left']} left; nothing was paid for. Reuse kept wordings (velocity.py takes).")
+        import deck_reel
+        tl = deck_reel.film_timeline(rows)
+        tl["edition"] = a.edition
+        tl["budget_after"] = budget(rows, a.edition)
+        a.out.parent.mkdir(parents=True, exist_ok=True)
+        a.out.write_text(json.dumps(tl, indent=1))
+        print(json.dumps({k: tl[k] for k in ("seconds", "wpm", "aligned", "accuracy")} | {"out": str(a.out)}))
+    elif a.cmd == "takes":
+        import reel_voice
+        print(json.dumps(sorted(reel_voice.kept_lines()), indent=1))
     elif a.cmd == "still":
         print(json.dumps(still(a.folder, a.edition, a.cause, a.note), indent=1))
     elif a.cmd == "approve":

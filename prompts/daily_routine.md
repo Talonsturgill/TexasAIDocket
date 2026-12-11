@@ -841,6 +841,15 @@ builds and schedules three more posts, each about a fresh Texas AI story the day
 not cover. It is part of this run (no new routine, workflow, cron or scheduled job), fully
 autonomous with no human review step, and Texas only. Alaska AI is never read, touched or combined here.
 
+**THE FILM PIPELINE WINS HERE (owner, December 11th, 2026).** Every velocity post, whether this lane or
+the Texas Velocity routine builds it, is made by THE FILM PIPELINE, THE BOUNDS and NO FAILURE EXITS in
+`prompts/velocity_routine.md`: facts before the script, the script voiced once by `velocity.py timeline`,
+full-bleed 1080 by 1920 scenes rigged to its word times with `assets/js/txcue.js`, `textcheck.py`,
+`motion_plates.py --height 1920`, `velocity.py reel` (the velocity style of `scripts/deck_reel.py`) with an
+empty `upload_gate.blocking_now`, a room of three rounds at most, two picture review rounds and three fix
+builds at most, and the per-post spend shares in `scripts/paid_outputs.py`. Where a step below says
+otherwise (1080 by 1350 scenes, five rounds, a fix loop with no cap, four critics a round), that file wins.
+
 **Isolation.** The lane starts after every delivery of the daily edition (and on a roundup day the
 roundup) has been submitted. Nothing in it ever delays, retries or fails the edition, the roundup,
 the merge or the Gmail draft. A lane problem is reworked for that post only, never dropped (the

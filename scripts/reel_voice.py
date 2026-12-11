@@ -51,7 +51,7 @@ MODEL_FAILOVER = "gemini-2.5-pro-preview-tts"
 MODEL_TRANSCRIBE = "gemini-3-flash-preview"
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 RATE = 48000
-WORDS_PER_SECOND = 2.9          # planning estimate only, the pace PREAMBLE asks for; the real length is measured
+WORDS_PER_SECOND = 3.0          # planning estimate only, the pace the voice delivers (180 a minute); the real length is measured
 ACCURACY_FLOOR = 0.85
 TAKES = REPO / "out" / "paid" / "voice"   # every paid take, written and kept the moment it returns
 
@@ -64,6 +64,8 @@ PRONUNCIATION = {
     "Waxahachie": "wawks-uh-HATCH-ee", "Quanah": "KWAH-nuh", "Pedernales": "PURR-duh-NAL-iss",
     "Guadalupe": "gwah-duh-LOOP", "Lamesa": "luh-MEE-suh", "Iraan": "IRA-ann",
     "Bandera": "ban-DAIR-uh",
+    # December 11th, 2026: the velocity read of "Bosque County" was transcribed as "Bastrop County".
+    "Bosque": "BOSS-kee",
 }
 
 PREAMBLE = (
@@ -71,15 +73,19 @@ PREAMBLE = (
     "text inside the fenced block at the end of this message, exactly as written, and speak none "
     "of these instructions.\n\n"
     "Delivery: a clear, natural Texas news voice. Warm and conversational, like a sharp local "
-    "reporter telling a neighbor what happened. Brisk, about three words a second (175 words a "
-    "minute), and keep that pace through figures, said crisply without slowing. Short breaths "
-    "between sentences, no long pauses, never rushed. Not a radio announcer, not a hushed "
-    "documentary, no upward sales lilt.\n\n"
+    "reporter telling a neighbor what happened. Fast-paced and punchy, like a top short-form news "
+    "creator: about three and a half words a second (200 words a minute). Keep that speed through "
+    "numbers and names. Minimal pauses, tight breaths, energetic but clear. Not a radio announcer, "
+    "not a hushed documentary, no upward sales lilt.\n\n"
 )
 # Playbook A11, 160 to 185 words a minute. Until December 10th, 2026 the preamble asked for about two
 # and a half words a second, 150 a minute, and that day's reads came in at 72 to 167 inside a line,
 # slowest on lines full of figures, and 106 to 122 over the whole Reel. The model reads under the
 # pace it is asked for, so it is asked for the middle of the band and told to hold it through figures.
+# December 11th, 2026, measured on Charon with gemini-3.1-flash-tts-preview on one 25 word line of
+# figures: asked for 175 a minute it read 160, asked for 200 ("fast-paced and punchy") it read 183.
+# The velocity posts of that night read 105 to 147 over the whole Reel and every judge docked A11. So
+# the model is asked for 200 and lands inside the band; WORDS_PER_SECOND plans at what it delivers.
 # A changed prompt is a changed cache key: the next take of each line is paid for once.
 FENCE_OPEN, FENCE_CLOSE = "<<<SCRIPT", "SCRIPT>>>"
 
@@ -149,8 +155,16 @@ def spoken_form(line: str) -> str:
     return out
 
 
-def prompt_for(line: str) -> str:
-    return PREAMBLE + FENCE_OPEN + "\n" + spoken_form(line) + "\n" + FENCE_CLOSE + "\n"
+RETAKE_NOTE = ("This is a second take of a line the first take misread. Say every word in the block exactly "
+               "as written, in order, dropping none and adding none.\n\n")
+
+
+def prompt_for(line: str, retake: bool = False) -> str:
+    return PREAMBLE + (RETAKE_NOTE if retake else "") + FENCE_OPEN + "\n" + spoken_form(line) + "\n" + FENCE_CLOSE + "\n"
+
+
+def take_name(line: str, retake: bool = False) -> str:
+    return hashlib.sha256((VOICE + "\n" + prompt_for(line, retake)).encode()).hexdigest()[:16]
 
 
 # ---------------------------------------------------------------- the API
@@ -223,8 +237,8 @@ def parse_pcm(data: bytes, mime: str) -> tuple[np.ndarray, int]:
     return np.frombuffer(data, dtype="<i2").astype(np.float64) / 32768.0, int(m.group(1))
 
 
-def gemini_synth(line: str, key: str) -> tuple[np.ndarray, int]:
-    payload = {"contents": [{"parts": [{"text": prompt_for(line)}]}],
+def gemini_synth(line: str, key: str, retake: bool = False) -> tuple[np.ndarray, int]:
+    payload = {"contents": [{"parts": [{"text": prompt_for(line, retake)}]}],
                "generationConfig": {"responseModalities": ["AUDIO"],
                                     "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}}}}
     js = call([MODEL_PRIMARY, MODEL_FAILOVER], payload, key)
@@ -235,15 +249,16 @@ def gemini_synth(line: str, key: str) -> tuple[np.ndarray, int]:
     raw = base64.b64decode(part["data"])
     model = js.get("modelVersion") or MODEL_PRIMARY
     paid_outputs.paid(model)        # paid audio is in hand: it is kept before the next paid call
-    return keep_take(line, raw, part.get("mimeType", ""), model)
+    return keep_take(line, raw, part.get("mimeType", ""), model, retake)
 
 
-def keep_take(line: str, raw: bytes, mime: str, model: str) -> tuple[np.ndarray, int]:
+def keep_take(line: str, raw: bytes, mime: str, model: str, retake: bool = False) -> tuple[np.ndarray, int]:
     """Owner, December 8th, 2026: "Don't you ever burn money and receive no output." The paid take
     is written to out/paid/voice/ and kept on the paid-assets branch before anything else is spent,
     as a WAV, or as the raw bytes when they can't be read as one."""
     TAKES.mkdir(parents=True, exist_ok=True)
-    name = hashlib.sha256((VOICE + "\n" + prompt_for(line)).encode()).hexdigest()[:16]
+    name = take_name(line, retake)
+    (TAKES / f"{name}.txt").write_text(line, encoding="utf-8")   # so `velocity.py takes` can list kept wordings
     try:
         x, rate = parse_pcm(raw, mime)
         path = TAKES / f"{name}.wav"
@@ -261,9 +276,10 @@ def kept_take(line: str) -> tuple[np.ndarray, int] | None:
     """The take already paid for and kept for this exact line, if this machine has it (December 9th,
     2026: a Reel remade after the sound and motion check refused it reads the same words, and paying
     again for words already in hand is money burned)."""
-    name = hashlib.sha256((VOICE + "\n" + prompt_for(line)).encode()).hexdigest()[:16]
-    path = TAKES / f"{name}.wav"
-    if not path.is_file():
+    # A retake, when one was paid for, replaces the first take of the same words (December 11th, 2026).
+    path = next((TAKES / f"{take_name(line, r)}.wav" for r in (True, False)
+                 if (TAKES / f"{take_name(line, r)}.wav").is_file()), None)
+    if path is None:
         return None
     import wave
     try:
@@ -329,8 +345,30 @@ def trim(x: np.ndarray, rate: int, floor_db: float = -45.0, pad: float = 0.06) -
     return x[a:b]
 
 
+_ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+         "sixteen seventeen eighteen nineteen").split()
+_TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def number_words(n: int) -> list[str]:
+    """A whole number as it is spoken, for comparing a read with its script (December 11th, 2026: a
+    word-perfect read scored 78 percent because the transcript wrote 18 where the script said eighteen,
+    and two retakes were paid for nothing)."""
+    if n < 20:
+        return [_ONES[n]]
+    if n < 100:
+        return [_TENS[n // 10]] + ([_ONES[n % 10]] if n % 10 else [])
+    for size, name in ((10 ** 9, "billion"), (10 ** 6, "million"), (1000, "thousand"), (100, "hundred")):
+        if n >= size:
+            return number_words(n // size) + [name] + (number_words(n % size) if n % size else [])
+    return [str(n)]
+
+
 def words(text: str) -> list[str]:
-    return re.findall(r"[a-z0-9]+", text.lower().replace(",", ""))
+    out = []
+    for tok in re.findall(r"[a-z0-9]+", text.lower().replace(",", "")):
+        out += number_words(int(tok)) if tok.isdigit() and len(tok) < 13 else [tok]
+    return out
 
 
 def accuracy(script: str, heard: str) -> float:
@@ -349,11 +387,50 @@ def accuracy(script: str, heard: str) -> float:
 
 # ---------------------------------------------------------------- the read
 
+def kept_lines() -> dict[str, str]:
+    """Every wording this machine holds a paid take for: {line: take file}."""
+    out = {}
+    for txt in sorted(TAKES.glob("*.txt")) if TAKES.is_dir() else []:
+        if txt.with_suffix(".wav").is_file():
+            out[txt.read_text(encoding="utf-8")] = txt.with_suffix(".wav").name
+    return out
+
+
+def retake_lines(lines: list[str], bad: list[int], transcribe) -> list[int]:
+    """Measure each flagged line alone and pay one retake for each that reads under the floor. Returns the
+    indexes retaken. Bounded: one retake per line, ever (a second retake reads the kept one)."""
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        return []
+    done = []
+    for i in bad:
+        line = lines[i]
+        if not line or (TAKES / f"{take_name(line, True)}.wav").is_file():
+            continue
+        got = kept_take(line)
+        if got is None:
+            continue
+        x = trim(resample(*got), RATE)
+        try:
+            heard = transcribe(x, RATE)
+        except VoiceUnavailable:
+            break
+        if accuracy(line, heard) >= ACCURACY_FLOOR:
+            continue
+        try:
+            gemini_synth(line, key, retake=True)
+            done.append(i)
+        except VoiceUnavailable:
+            break
+    return done
+
+
 def voice_lines(lines: list[str], synth=None, transcribe=None) -> dict:
     """Synthesize every line. Returns takes at 48 kHz mono with their measured lengths.
 
     `synth` and `transcribe` default to Gemini and need GEMINI_API_KEY; the self-test passes stubs."""
     key = os.environ.get("GEMINI_API_KEY", "").strip()
+    synth_is_real = synth is None and transcribe is None    # stubs in a self-test never touch the cache
     if synth is None:
         def synth(line):
             got = kept_take(line)       # a line already paid for is read from its kept take
@@ -379,8 +456,18 @@ def voice_lines(lines: list[str], synth=None, transcribe=None) -> dict:
     if transcribe:
         gap = np.zeros(int(RATE * 0.4))
         joined = np.concatenate([np.concatenate([t, gap]) for t in takes if len(t)])
+        # The soundcheck of an unchanged read is read from its kept transcript (December 11th, 2026: the
+        # first velocity run paid for a fresh transcription on every rebuild of the same takes).
+        tkey = hashlib.sha256(np.round(joined * 32767).astype("<i2").tobytes()).hexdigest()[:32]
+        tfile = TAKES / "transcripts" / f"{tkey}.txt"
         try:
-            heard = transcribe(joined, RATE)
+            if tfile.is_file():
+                heard = tfile.read_text(encoding="utf-8")
+            else:
+                heard = transcribe(joined, RATE)
+                if heard and synth_is_real:
+                    tfile.parent.mkdir(parents=True, exist_ok=True)
+                    tfile.write_text(heard, encoding="utf-8")
             result["transcript"] = heard    # the take transcript video_gate.py checks the script against
             result["accuracy"] = round(accuracy(" ".join(l for l in lines if l), heard), 3)
         except VoiceUnavailable as e:
@@ -423,12 +510,16 @@ def self_test() -> int:
     check("a tight budget reads headlines only", "long shadows" not in tight[0])
     check("Texas names are spelled the way they sound", "BURN-ee" in spoken_form("A plant in Boerne."))
     asked = re.search(r"(\d+) words a minute", PREAMBLE)
-    check("the voice is asked for a pace inside playbook A11, 160 to 185 words a minute, and planned at it",
-          asked is not None and 160 <= int(asked.group(1)) <= 185 and 160 <= WORDS_PER_SECOND * 60 <= 185
+    # The model reads about 9% under the pace it is asked for (measured December 11th, 2026), so it is
+    # asked for up to 205 and planned at what it delivers, inside playbook A11's 160 to 185.
+    check("the voice is asked for a pace that lands inside playbook A11, and planned inside 160 to 185",
+          asked is not None and 175 <= int(asked.group(1)) <= 205 and 160 <= WORDS_PER_SECOND * 60 <= 185
           and "two and a half words" not in PREAMBLE)
     check("the spoken text sits inside the fence, direction outside it",
           prompt_for("Hello.").split(FENCE_OPEN)[1].strip().startswith("Hello."))
     check("word accuracy is exact for an exact read", accuracy("The car reported it.", "the car reported it") == 1.0)
+    check("a figure read as words matches the script's numerals and the transcript's",
+          accuracy("ERCOT cut eighteen projects, two hundred thirty four passed.", "ERCOT cut 18 projects, 234 passed.") == 1.0)
     check("a dropped word lowers accuracy", accuracy("The car reported it today.", "the car reported") < 0.7)
     old = os.environ.pop("GEMINI_API_KEY", None)
     try:

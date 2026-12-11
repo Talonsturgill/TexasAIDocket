@@ -58,6 +58,7 @@ import map_check  # noqa: E402  every map is geographically correct (owner, Dece
 RENDER = REPO / ".claude/skills/carousel-engine/render.py"
 HIDE = ".hook, .dek, .kick, .count, .src, .tx-site { visibility: hidden !important; }"
 W, H, FPS = 1080, 1350, 30
+FILM_H = 1920   # a velocity film scene is full-bleed 9:16 (scripts/deck_reel.py, the velocity style)
 DEFAULT_SECONDS, MAX_SECONDS = 14.0, 20.0
 
 
@@ -73,7 +74,7 @@ def plate_stem(src: Path) -> str:
 
 
 def render_one(browser, src: Path, out_dir: Path, timeout_ms: int = 45000, seconds: float | None = None,
-               origin: Path | None = None) -> dict:
+               origin: Path | None = None, height: int | None = None) -> dict:
     """One scene to its moving plate. Never raises: a failure is a record the run reads.
 
     `origin` is the scene as written, before its asset token was resolved: its map verdict is filed
@@ -81,6 +82,7 @@ def render_one(browser, src: Path, out_dir: Path, timeout_ms: int = 45000, secon
     stem = plate_stem(src)
     clip, still = out_dir / f"{stem}-plate.mp4", out_dir / f"{stem}-plate.png"
     rec = {"scene": src.name, "clip": clip.name, "ok": False, "errors": []}
+    H = height or globals()["H"]      # noqa: N806  1350 for a deck slide, 1920 for a velocity film scene
     page = browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
     page.add_init_script(map_check.HOOK_JS)
     page.on("pageerror", lambda e: rec["errors"].append(str(e)[:300]))
@@ -143,7 +145,8 @@ def render_one(browser, src: Path, out_dir: Path, timeout_ms: int = 45000, secon
     return rec
 
 
-def render_all(scenes: list[Path], out_dir: Path, timeout_ms: int = 45000, seconds: float | None = None) -> dict:
+def render_all(scenes: list[Path], out_dir: Path, timeout_ms: int = 45000, seconds: float | None = None,
+               height: int | None = None) -> dict:
     render = load_render()
     if render.sync_playwright is None:
         return {"ok": False, "error": "playwright is not installed", "scenes": []}
@@ -158,7 +161,7 @@ def render_all(scenes: list[Path], out_dir: Path, timeout_ms: int = 45000, secon
                 except ValueError as e:
                     recs.append({"scene": s.name, "ok": False, "errors": [str(e)[:300]]})
                     continue
-                recs.append(render_one(browser, resolved, out_dir, timeout_ms, seconds, origin=s))
+                recs.append(render_one(browser, resolved, out_dir, timeout_ms, seconds, origin=s, height=height))
         finally:
             browser.close()
     return {"ok": bool(recs) and all(r["ok"] for r in recs), "scenes": recs,
@@ -295,6 +298,8 @@ def main() -> int:
     ap.add_argument("--out-dir", type=Path)
     ap.add_argument("--seconds", type=float, help="override the scenes' own length")
     ap.add_argument("--timeout-ms", type=int, default=45000)
+    ap.add_argument("--height", type=int, help=f"frame height: {H} for a deck slide (default), {FILM_H} for a "
+                                               "velocity film scene (full-bleed 9:16)")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
     if a.self_test:
@@ -302,7 +307,7 @@ def main() -> int:
     scenes = list(a.scenes) + (sorted(a.slides_dir.glob("slide-*.html")) if a.slides_dir else [])
     if not scenes or not a.out_dir:
         ap.error("give scenes (or --slides-dir) and --out-dir")
-    r = render_all(scenes, a.out_dir, a.timeout_ms, a.seconds)
+    r = render_all(scenes, a.out_dir, a.timeout_ms, a.seconds, a.height)
     print(json.dumps(r))
     return 0 if r["ok"] else 1
 
