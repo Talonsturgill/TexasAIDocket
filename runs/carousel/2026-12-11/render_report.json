@@ -1,0 +1,1972 @@
+{
+  "canvas": {
+    "width": 1080,
+    "height": 1350,
+    "scale": 2.0,
+    "px": [
+      2160,
+      2700
+    ]
+  },
+  "text_window": 320,
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "png": "slide-01.png",
+      "console_errors": [
+        "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "page_errors": [],
+      "overflow_warnings": [],
+      "fonts_missing": [],
+      "text_nodes": [
+        {
+          "text": "texasaidocket.com",
+          "x": 727,
+          "y": 1234,
+          "w": 273,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              727,
+              1236,
+              273,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Wind and smoke too often keep firefighting aircraft on the ground, the chancellor says.",
+          "x": 72,
+          "y": 178,
+          "w": 620,
+          "h": 331,
+          "font_px": 67.5,
+          "weight": "700",
+          "family": "Fraunces",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              72,
+              169,
+              561,
+              83
+            ],
+            [
+              72,
+              235,
+              614,
+              83
+            ],
+            [
+              72,
+              301,
+              391,
+              83
+            ],
+            [
+              72,
+              367,
+              321,
+              83
+            ],
+            [
+              72,
+              434,
+              438,
+              83
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Chancellor Glenn Hegar named the problem. On December 8th the Texas A&M System tested drones, an autonomous helicopter and ground vehicles against a simulated wildfire.",
+          "x": 74,
+          "y": 531,
+          "w": 560,
+          "h": 184,
+          "font_px": 27,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              74,
+              530,
+              447,
+              37
+            ],
+            [
+              74,
+              566,
+              536,
+              37
+            ],
+            [
+              74,
+              603,
+              496,
+              37
+            ],
+            [
+              74,
+              640,
+              519,
+              37
+            ],
+            [
+              74,
+              677,
+              236,
+              37
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Autonomous wildfire attack",
+          "x": 80,
+          "y": 80,
+          "w": 431,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              82,
+              431,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "01 / 09",
+          "x": 884,
+          "y": 80,
+          "w": 116,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              884,
+              82,
+              116,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "c11 c1 c2",
+          "x": 80,
+          "y": 1234,
+          "w": 145,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              1236,
+              145,
+              31
+            ]
+          ],
+          "anc": []
+        }
+      ],
+      "body_overflow": false,
+      "canvas_text": [],
+      "svg_plates": [],
+      "rules": [],
+      "encodings": [],
+      "contacts": [],
+      "nondeterminism": [],
+      "render_ms": 22607,
+      "ok": true,
+      "load_ms": 154,
+      "canvases": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "bw": 2160,
+          "bh": 2700,
+          "area_frac": 1,
+          "backing_ratio": 2,
+          "sample_ok": true,
+          "mean": 93.8,
+          "variance": 2344.8
+        }
+      ],
+      "breather": false,
+      "leaders": [],
+      "map": {
+        "map": false,
+        "ok": true,
+        "problems": [],
+        "notes": [],
+        "labels_checked": 0,
+        "marks": 0
+      },
+      "native_crops": {
+        "ok": true,
+        "dir": "crops",
+        "tiles": 6
+      }
+    },
+    {
+      "file": "slide-02.html",
+      "png": "slide-02.png",
+      "console_errors": [
+        "TXBENCH: RELIEF {\"height_range\":43.9706414937973,\"materials\":15,\"cast_fraction\":0.6376376886145405,\"area\":1,\"render_ms\":4172.200000000186}"
+      ],
+      "page_errors": [],
+      "overflow_warnings": [],
+      "fonts_missing": [],
+      "text_nodes": [
+        {
+          "text": "texasaidocket.com",
+          "x": 727,
+          "y": 1234,
+          "w": 273,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              727,
+              1236,
+              273,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The Smokehouse Creek Fire burned more than 1 million acres of the Panhandle in 2024.",
+          "x": 72,
+          "y": 118,
+          "w": 936,
+          "h": 175,
+          "font_px": 59.5,
+          "weight": "700",
+          "family": "Fraunces",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              72,
+              110,
+              884,
+              73
+            ],
+            [
+              72,
+              168,
+              753,
+              73
+            ],
+            [
+              72,
+              227,
+              489,
+              73
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "More than 2.3 million acres burned across Texas from 2021 to 2024. Both figures are floors, so the squares are drawn to area at those floors, not to the fire's shape.",
+          "x": 74,
+          "y": 315,
+          "w": 930,
+          "h": 65,
+          "font_px": 24,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              74,
+              314,
+              904,
+              33
+            ],
+            [
+              74,
+              347,
+              928,
+              33
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "All of Texas, 2021 to 2024",
+          "x": 74,
+          "y": 489,
+          "w": 448,
+          "h": 45,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              92,
+              495,
+              412,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Smokehouse Creek, 2024",
+          "x": 344,
+          "y": 759,
+          "w": 384,
+          "h": 45,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              362,
+              765,
+              348,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The largest in state history",
+          "x": 80,
+          "y": 80,
+          "w": 464,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              82,
+              464,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "02 / 09",
+          "x": 884,
+          "y": 80,
+          "w": 116,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              884,
+              82,
+              116,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "c9 c10",
+          "x": 80,
+          "y": 1234,
+          "w": 96,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              1236,
+              96,
+              31
+            ]
+          ],
+          "anc": []
+        }
+      ],
+      "body_overflow": false,
+      "canvas_text": [],
+      "svg_plates": [],
+      "rules": [],
+      "encodings": [],
+      "contacts": [],
+      "nondeterminism": [],
+      "render_ms": 9855,
+      "ok": true,
+      "load_ms": 84,
+      "canvases": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "bw": 2160,
+          "bh": 2700,
+          "area_frac": 1,
+          "backing_ratio": 2,
+          "sample_ok": true,
+          "mean": 96.2,
+          "variance": 732.3
+        }
+      ],
+      "breather": false,
+      "leaders": [],
+      "map": {
+        "map": false,
+        "ok": true,
+        "problems": [],
+        "notes": [],
+        "labels_checked": 0,
+        "marks": 0
+      },
+      "native_crops": {
+        "ok": true,
+        "dir": "crops",
+        "tiles": 6
+      }
+    },
+    {
+      "file": "slide-03.html",
+      "png": "slide-03.png",
+      "console_errors": [
+        "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "page_errors": [],
+      "overflow_warnings": [],
+      "fonts_missing": [],
+      "text_nodes": [
+        {
+          "text": "texasaidocket.com",
+          "x": 727,
+          "y": 1234,
+          "w": 273,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              727,
+              1236,
+              273,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "On December 8th a combined system attacked a simulated wildfire at Texas A&M-RELLIS in Bryan.",
+          "x": 72,
+          "y": 176,
+          "w": 600,
+          "h": 196,
+          "font_px": 50,
+          "weight": "700",
+          "family": "Fraunces",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              72,
+              169,
+              398,
+              62
+            ],
+            [
+              72,
+              218,
+              573,
+              62
+            ],
+            [
+              72,
+              267,
+              546,
+              62
+            ],
+            [
+              72,
+              316,
+              498,
+              62
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The helicopter was Near Earth Autonomy's RUC-60, which its maker calls an optionally piloted Black Hawk.",
+          "x": 74,
+          "y": 394,
+          "w": 470,
+          "h": 101,
+          "font_px": 25,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              74,
+              393,
+              355,
+              35
+            ],
+            [
+              74,
+              427,
+              145,
+              35
+            ],
+            [
+              314,
+              427,
+              198,
+              35
+            ],
+            [
+              74,
+              460,
+              448,
+              35
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "RUC-60",
+          "x": 219,
+          "y": 427,
+          "w": 94,
+          "h": 35,
+          "font_px": 25,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              219,
+              427,
+              94,
+              35
+            ]
+          ],
+          "anc": [
+            2
+          ]
+        },
+        {
+          "text": "Tuesday at RELLIS",
+          "x": 80,
+          "y": 80,
+          "w": 282,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              82,
+              282,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "03 / 09",
+          "x": 884,
+          "y": 80,
+          "w": 116,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              884,
+              82,
+              116,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "c1 c2 c7 c18",
+          "x": 80,
+          "y": 1234,
+          "w": 193,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              1236,
+              193,
+              31
+            ]
+          ],
+          "anc": []
+        }
+      ],
+      "body_overflow": false,
+      "canvas_text": [],
+      "svg_plates": [],
+      "rules": [],
+      "encodings": [],
+      "contacts": [],
+      "nondeterminism": [],
+      "render_ms": 23067,
+      "ok": true,
+      "load_ms": 147,
+      "canvases": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "bw": 2160,
+          "bh": 2700,
+          "area_frac": 1,
+          "backing_ratio": 2,
+          "sample_ok": true,
+          "mean": 118.4,
+          "variance": 2019.9
+        }
+      ],
+      "breather": false,
+      "leaders": [],
+      "map": {
+        "map": false,
+        "ok": true,
+        "problems": [],
+        "notes": [],
+        "labels_checked": 0,
+        "marks": 0
+      },
+      "native_crops": {
+        "ok": true,
+        "dir": "crops",
+        "tiles": 6
+      }
+    },
+    {
+      "file": "slide-04.html",
+      "png": "slide-04.png",
+      "console_errors": [
+        "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "page_errors": [],
+      "overflow_warnings": [],
+      "fonts_missing": [],
+      "text_nodes": [
+        {
+          "text": "texasaidocket.com",
+          "x": 727,
+          "y": 1234,
+          "w": 273,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              727,
+              1236,
+              273,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Drones, fixed wing aircraft, an autonomous helicopter and ground vehicles worked as one system.",
+          "x": 72,
+          "y": 134,
+          "w": 936,
+          "h": 184,
+          "font_px": 62.5,
+          "weight": "700",
+          "family": "Fraunces",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              72,
+              126,
+              770,
+              77
+            ],
+            [
+              72,
+              187,
+              902,
+              77
+            ],
+            [
+              72,
+              249,
+              783,
+              77
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "State forest service ground teams took part beside them.",
+          "x": 74,
+          "y": 336,
+          "w": 820,
+          "h": 38,
+          "font_px": 28,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              74,
+              336,
+              759,
+              38
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "4 kinds of craft",
+          "x": 80,
+          "y": 80,
+          "w": 265,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              82,
+              265,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "04 / 09",
+          "x": 884,
+          "y": 80,
+          "w": 116,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              884,
+              82,
+              116,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "c1 c8",
+          "x": 80,
+          "y": 1234,
+          "w": 80,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              1236,
+              80,
+              31
+            ]
+          ],
+          "anc": []
+        }
+      ],
+      "body_overflow": false,
+      "canvas_text": [],
+      "svg_plates": [],
+      "rules": [],
+      "encodings": [],
+      "contacts": [],
+      "nondeterminism": [],
+      "render_ms": 31663,
+      "ok": true,
+      "load_ms": 158,
+      "canvases": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "bw": 2160,
+          "bh": 2700,
+          "area_frac": 1,
+          "backing_ratio": 2,
+          "sample_ok": true,
+          "mean": 129.3,
+          "variance": 1163.4
+        }
+      ],
+      "breather": false,
+      "leaders": [],
+      "map": {
+        "map": false,
+        "ok": true,
+        "problems": [],
+        "notes": [],
+        "labels_checked": 0,
+        "marks": 0
+      },
+      "native_crops": {
+        "ok": true,
+        "dir": "crops",
+        "tiles": 6
+      }
+    },
+    {
+      "file": "slide-05.html",
+      "png": "slide-05.png",
+      "console_errors": [
+        "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "page_errors": [],
+      "overflow_warnings": [],
+      "fonts_missing": [],
+      "text_nodes": [
+        {
+          "text": "texasaidocket.com",
+          "x": 727,
+          "y": 1234,
+          "w": 273,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              727,
+              1236,
+              273,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "One common operational picture was meant to direct every team and asset.",
+          "x": 500,
+          "y": 130,
+          "w": 500,
+          "h": 208,
+          "font_px": 53,
+          "weight": "700",
+          "family": "Fraunces",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              700,
+              122,
+              300,
+              66
+            ],
+            [
+              569,
+              174,
+              431,
+              66
+            ],
+            [
+              569,
+              226,
+              431,
+              66
+            ],
+            [
+              530,
+              278,
+              470,
+              66
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "A network and communications platforms were there to provide it.",
+          "x": 560,
+          "y": 356,
+          "w": 440,
+          "h": 68,
+          "font_px": 25,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              626,
+              355,
+              374,
+              35
+            ],
+            [
+              597,
+              389,
+              403,
+              35
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "One picture for everyone",
+          "x": 80,
+          "y": 80,
+          "w": 397,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              82,
+              397,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "05 / 09",
+          "x": 884,
+          "y": 80,
+          "w": 116,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              884,
+              82,
+              116,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "c8",
+          "x": 80,
+          "y": 1234,
+          "w": 32,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              1236,
+              32,
+              31
+            ]
+          ],
+          "anc": []
+        }
+      ],
+      "body_overflow": false,
+      "canvas_text": [],
+      "svg_plates": [],
+      "rules": [],
+      "encodings": [],
+      "contacts": [],
+      "nondeterminism": [],
+      "render_ms": 20820,
+      "ok": true,
+      "load_ms": 126,
+      "canvases": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "bw": 2160,
+          "bh": 2700,
+          "area_frac": 1,
+          "backing_ratio": 2,
+          "sample_ok": true,
+          "mean": 94.7,
+          "variance": 2248.1
+        }
+      ],
+      "breather": false,
+      "leaders": [],
+      "map": {
+        "map": false,
+        "ok": true,
+        "problems": [],
+        "notes": [],
+        "labels_checked": 0,
+        "marks": 0
+      },
+      "native_crops": {
+        "ok": true,
+        "dir": "crops",
+        "tiles": 6
+      }
+    },
+    {
+      "file": "slide-06.html",
+      "png": "slide-06.png",
+      "console_errors": [
+        "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "page_errors": [],
+      "overflow_warnings": [],
+      "fonts_missing": [],
+      "text_nodes": [
+        {
+          "text": "texasaidocket.com",
+          "x": 727,
+          "y": 1234,
+          "w": 273,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              727,
+              1236,
+              273,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "SAFER Texas focuses on 5 jobs helicopters do on a wildfire.",
+          "x": 80,
+          "y": 1016,
+          "w": 920,
+          "h": 109,
+          "font_px": 55.5,
+          "weight": "700",
+          "family": "Fraunces",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              190,
+              1009,
+              700,
+              68
+            ],
+            [
+              229,
+              1063,
+              622,
+              68
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Water drops, sling-load logistics, personnel shuttles, casualty evacuation and aerial reconnaissance.",
+          "x": 120,
+          "y": 1139,
+          "w": 840,
+          "h": 66,
+          "font_px": 25,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              173,
+              1138,
+              733,
+              35
+            ],
+            [
+              312,
+              1171,
+              456,
+              35
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "5 helicopter jobs",
+          "x": 80,
+          "y": 80,
+          "w": 282,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              82,
+              282,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "06 / 09",
+          "x": 884,
+          "y": 80,
+          "w": 116,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              884,
+              82,
+              116,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "c4 c6",
+          "x": 80,
+          "y": 1234,
+          "w": 80,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              1236,
+              80,
+              31
+            ]
+          ],
+          "anc": []
+        }
+      ],
+      "body_overflow": false,
+      "canvas_text": [],
+      "svg_plates": [],
+      "rules": [],
+      "encodings": [],
+      "contacts": [],
+      "nondeterminism": [],
+      "render_ms": 21851,
+      "ok": true,
+      "load_ms": 127,
+      "canvases": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "bw": 2160,
+          "bh": 2700,
+          "area_frac": 1,
+          "backing_ratio": 2,
+          "sample_ok": true,
+          "mean": 134.8,
+          "variance": 2066.3
+        }
+      ],
+      "breather": false,
+      "leaders": [],
+      "map": {
+        "map": false,
+        "ok": true,
+        "problems": [],
+        "notes": [],
+        "labels_checked": 0,
+        "marks": 0
+      },
+      "native_crops": {
+        "ok": true,
+        "dir": "crops",
+        "tiles": 6
+      }
+    },
+    {
+      "file": "slide-07.html",
+      "png": "slide-07.png",
+      "console_errors": [
+        "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "page_errors": [],
+      "overflow_warnings": [],
+      "fonts_missing": [],
+      "text_nodes": [
+        {
+          "text": "texasaidocket.com",
+          "x": 727,
+          "y": 1234,
+          "w": 273,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              727,
+              1236,
+              273,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Project director Patrick DuBe says the program will improve response operations going into 2027.",
+          "x": 72,
+          "y": 505,
+          "w": 530,
+          "h": 245,
+          "font_px": 50,
+          "weight": "700",
+          "family": "Fraunces",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              72,
+              498,
+              491,
+              62
+            ],
+            [
+              72,
+              547,
+              482,
+              62
+            ],
+            [
+              72,
+              596,
+              449,
+              62
+            ],
+            [
+              72,
+              645,
+              435,
+              62
+            ],
+            [
+              72,
+              694,
+              127,
+              62
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Drawn to illustrate what the program is meant to do, not a fire that happened. The December 8th fire was simulated.",
+          "x": 74,
+          "y": 770,
+          "w": 500,
+          "h": 101,
+          "font_px": 25,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              74,
+              769,
+              460,
+              35
+            ],
+            [
+              74,
+              803,
+              498,
+              35
+            ],
+            [
+              74,
+              836,
+              396,
+              35
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "What it is for",
+          "x": 80,
+          "y": 80,
+          "w": 232,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              82,
+              232,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "07 / 09",
+          "x": 884,
+          "y": 80,
+          "w": 116,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              884,
+              82,
+              116,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "c15 c2",
+          "x": 80,
+          "y": 1234,
+          "w": 96,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              1236,
+              96,
+              31
+            ]
+          ],
+          "anc": []
+        }
+      ],
+      "body_overflow": false,
+      "canvas_text": [],
+      "svg_plates": [],
+      "rules": [],
+      "encodings": [],
+      "contacts": [],
+      "nondeterminism": [],
+      "render_ms": 22949,
+      "ok": true,
+      "load_ms": 199,
+      "canvases": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "bw": 2160,
+          "bh": 2700,
+          "area_frac": 1,
+          "backing_ratio": 2,
+          "sample_ok": true,
+          "mean": 106.7,
+          "variance": 1773.7
+        }
+      ],
+      "breather": false,
+      "leaders": [],
+      "map": {
+        "map": false,
+        "ok": true,
+        "problems": [],
+        "notes": [],
+        "labels_checked": 0,
+        "marks": 0
+      },
+      "native_crops": {
+        "ok": true,
+        "dir": "crops",
+        "tiles": 6
+      }
+    },
+    {
+      "file": "slide-08.html",
+      "png": "slide-08.png",
+      "console_errors": [
+        "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "page_errors": [],
+      "overflow_warnings": [],
+      "fonts_missing": [],
+      "text_nodes": [
+        {
+          "text": "texasaidocket.com",
+          "x": 727,
+          "y": 1234,
+          "w": 273,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              727,
+              1236,
+              273,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The Legislature appropriated $59.8 million to the program for FY26 to FY27.",
+          "x": 150,
+          "y": 146,
+          "w": 780,
+          "h": 175,
+          "font_px": 59.5,
+          "weight": "700",
+          "family": "Fraunces",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              180,
+              138,
+              721,
+              73
+            ],
+            [
+              187,
+              196,
+              707,
+              73
+            ],
+            [
+              321,
+              255,
+              439,
+              73
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The program was formerly ALIAS Texas and builds on technology DARPA and Sikorsky developed. The A&M System's Bush Combat Development Complex runs it.",
+          "x": 110,
+          "y": 339,
+          "w": 860,
+          "h": 101,
+          "font_px": 25,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              118,
+              338,
+              843,
+              35
+            ],
+            [
+              122,
+              371,
+              837,
+              35
+            ],
+            [
+              443,
+              405,
+              194,
+              35
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "What Texas paid for",
+          "x": 80,
+          "y": 80,
+          "w": 315,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              82,
+              315,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "08 / 09",
+          "x": 884,
+          "y": 80,
+          "w": 116,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              884,
+              82,
+              116,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "c21 c3 c5 c23",
+          "x": 80,
+          "y": 1234,
+          "w": 209,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              1236,
+              209,
+              31
+            ]
+          ],
+          "anc": []
+        }
+      ],
+      "body_overflow": false,
+      "canvas_text": [],
+      "svg_plates": [],
+      "rules": [],
+      "encodings": [],
+      "contacts": [],
+      "nondeterminism": [],
+      "render_ms": 11899,
+      "ok": true,
+      "load_ms": 150,
+      "canvases": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "bw": 2160,
+          "bh": 2700,
+          "area_frac": 1,
+          "backing_ratio": 2,
+          "sample_ok": true,
+          "mean": 132.5,
+          "variance": 2446.5
+        }
+      ],
+      "breather": false,
+      "leaders": [],
+      "map": {
+        "map": false,
+        "ok": true,
+        "problems": [],
+        "notes": [],
+        "labels_checked": 0,
+        "marks": 0
+      },
+      "native_crops": {
+        "ok": true,
+        "dir": "crops",
+        "tiles": 6
+      }
+    },
+    {
+      "file": "slide-09.html",
+      "png": "slide-09.png",
+      "console_errors": [
+        "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "page_errors": [],
+      "overflow_warnings": [],
+      "fonts_missing": [],
+      "text_nodes": [
+        {
+          "text": "texasaidocket.com",
+          "x": 727,
+          "y": 1234,
+          "w": 273,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              727,
+              1236,
+              273,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "A hangar is going up for the first optionally piloted aircraft, which has not arrived.",
+          "x": 76,
+          "y": 150,
+          "w": 900,
+          "h": 187,
+          "font_px": 63.5,
+          "weight": "700",
+          "family": "Fraunces",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              76,
+              142,
+              827,
+              78
+            ],
+            [
+              76,
+              204,
+              847,
+              78
+            ],
+            [
+              76,
+              266,
+              402,
+              78
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The RUC-60 at RELLIS was Near Earth Autonomy's. The December 9th release gives no arrival date. In July the Bush Combat Development Complex planned for June 2028.",
+          "x": 78,
+          "y": 357,
+          "w": 860,
+          "h": 102,
+          "font_px": 25,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              78,
+              356,
+              818,
+              35
+            ],
+            [
+              78,
+              390,
+              791,
+              35
+            ],
+            [
+              78,
+              424,
+              381,
+              35
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Still to arrive",
+          "x": 80,
+          "y": 80,
+          "w": 248,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              82,
+              248,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "09 / 09",
+          "x": 884,
+          "y": 80,
+          "w": 116,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              884,
+              82,
+              116,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "c13 c14 c7 c24 c2",
+          "x": 80,
+          "y": 1234,
+          "w": 273,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              1236,
+              273,
+              31
+            ]
+          ],
+          "anc": []
+        }
+      ],
+      "body_overflow": false,
+      "canvas_text": [],
+      "svg_plates": [],
+      "rules": [],
+      "encodings": [],
+      "contacts": [],
+      "nondeterminism": [],
+      "render_ms": 24038,
+      "ok": true,
+      "load_ms": 166,
+      "canvases": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "bw": 2160,
+          "bh": 2700,
+          "area_frac": 1,
+          "backing_ratio": 2,
+          "sample_ok": true,
+          "mean": 133.8,
+          "variance": 2188.7
+        }
+      ],
+      "breather": false,
+      "leaders": [],
+      "map": {
+        "map": false,
+        "ok": true,
+        "problems": [],
+        "notes": [],
+        "labels_checked": 0,
+        "marks": 0
+      },
+      "native_crops": {
+        "ok": true,
+        "dir": "crops",
+        "tiles": 6
+      }
+    }
+  ]
+}

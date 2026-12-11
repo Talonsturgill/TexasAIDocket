@@ -1,0 +1,69 @@
+{
+ "lens": "integrity",
+ "round": 3,
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 6.8,
+   "why": "Each frame was made for its own sentence. Slide 2's squares measure an area ratio of 0.429, matching smokehouse_share_pct. Slides 7 and 9 are strong. Slide 8's ingot is a plain bevelled slab on two white blocks with a lens-flare hotspot. Slide 4's helicopter is a matte toy fuselage with flat window decals. Slide 6's ridge reads as a sand dune and the mint loop ends in mid air. The aircraft's colour wanders between frames."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.3,
+   "why": "The spine holds and the story runs in order. Slide 8 breaks the accent's one meaning, since mint rises off the money ingot. The helicopter changes colour between frames."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.4,
+   "why": "Every numeral traces and sources are primary. Looser than source: slide 5 says 'every team and asset' where c8 says 'various'. Slide 6's 'focuses on' framing sits in the claim text, not the quote, a lead not a fault. Slide 9's 'for the first optionally piloted aircraft' is a reasonable reading of c13 and c14. The cover draws a live fire line with no illustration line."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 7.0,
+   "why": "What, where and who are clear and the stake is concrete. Brazos County is never named and a reader has nothing to act on."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.2,
+   "why": "The cover earns the swipe and slide 2 pays. The middle sags across slides 4, 5 and 6, and slide 5 is the most cuttable."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "On register, with a good Texan close. The caption repeats its opening idea in its third line, slide 5's dek copies the source's grammar slip, and slide 4's 'State forest service' is vague."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 6.5,
+   "why": "No topic repeat in 30 days and the technique is fresh, but this is the third Texas A&M Brazos County autonomy and responders deck in 20 days."
+  }
+ ],
+ "weighted_score": 7.04,
+ "hard_fails": [],
+ "ship": true,
+ "one_sentence_fix": "Rebuild slide 8 in the deck's own vocabulary so mint stops rising off money, and restore 'various teams and assets' on slide 5.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 8,
+   "problem": "A plain slab on two white blocks with a lens flare, and the mint path rises off money.",
+   "fix": "The planned survey drone macro with two fiscal years as soil bands, mint only as a flown path."
+  },
+  {
+   "slide": 4,
+   "problem": "Toy fuselage with flat window decals, and the four paths come from three kinds.",
+   "fix": "Use frame 7's helicopter with sky glass, one path per flying kind, tyre tracks for the ground kind."
+  },
+  {
+   "slide": 6,
+   "problem": "Dune-like ridge, mint loop ends in mid air, and the hull colour differs from frame 4.",
+   "fix": "One continuous line over the five stations to a grassed rise, and the same grey hull as frames 3 and 7."
+  }
+ ]
+}

@@ -1,0 +1,430 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-11, frame 7 of 9, WHAT IT IS FOR. A closer camera at about bucket height, 33 m from the drop: an unmarked
+     deep blue helicopter (frame 3's buildHawk) large in the upper third, its canvas bucket tipped on a thin dark long line, a sheet of
+     backlit gold water leaving the lip, widening and breaking into droplets onto a burning front that goes out and steams where it
+     lands. One torn cobalt hole in the rose and violet smoke behind it. The mint path (the path the autonomy flies, the only mint)
+     is a thin tapered ribbon trailing behind the rotor hub from the top right corner, touching nothing. A crew member and the brush
+     engine stand small in the near straw in frame 1's colours. Drawn to illustrate what the program is for. No legible text, logo or
+     numeral in the art. FIG is empty. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:400px; width:530px; text-align:left">Project director Patrick DuBe says the program will improve response operations going into 2027.</h1>
+<p class="dek" data-follow="20" style="left:74px; width:500px; font-size:25px; line-height:1.34; text-align:left">Drawn to illustrate what the program is meant to do, not a fire that happened. The December 8th fire was simulated.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-11-firewatch-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+/* ---- THE AIRFRAME, built here rather than from the kit: a UH-60 class utility helicopter, no maker's markings ----
+ * A lofted hull of superellipse sections (slab sided cabin, sloped nose, tapered tail boom), faceted canopy panes cut from
+ * the same surface, panel seams laid on it, twin engine cowlings with intakes and outward exhausts, a swept tail pylon
+ * with a canted tail rotor on the right, a stabilator, fixed trailing gear. Metres, nose on +z, y up, hull centre at 0. */
+const ST = [
+  { z: -9.9, w: 0.10, top: 0.98, bot: 0.62, n: 2.2 },
+  { z: -9.4, w: 0.25, top: 1.02, bot: 0.47, n: 2.2 },
+  { z: -7.6, w: 0.29, top: 0.94, bot: 0.40, n: 2.3 },
+  { z: -5.2, w: 0.40, top: 0.98, bot: 0.24, n: 2.5 },
+  { z: -3.6, w: 0.70, top: 1.14, bot: -0.12, n: 3.0 },
+  { z: -2.5, w: 1.06, top: 1.30, bot: -0.60, n: 3.6 },
+  { z: -1.4, w: 1.20, top: 1.35, bot: -0.82, n: 4.2 },
+  { z: 1.8, w: 1.22, top: 1.35, bot: -0.85, n: 4.2 },
+  { z: 2.8, w: 1.20, top: 1.28, bot: -0.85, n: 3.8 },
+  { z: 3.6, w: 1.12, top: 1.08, bot: -0.82, n: 3.2 },
+  { z: 4.4, w: 0.95, top: 0.70, bot: -0.72, n: 2.8 },
+  { z: 5.0, w: 0.70, top: 0.33, bot: -0.56, n: 2.4 },
+  { z: 5.4, w: 0.36, top: 0.04, bot: -0.36, n: 2.2 },
+  { z: 5.56, w: 0.04, top: -0.13, bot: -0.19, n: 2.0 }
+];
+function stAt(z) {
+  let i = 0; while (i < ST.length - 2 && ST[i + 1].z < z) i++;
+  const a = ST[Math.max(0, i - 1)], b = ST[i], c = ST[i + 1], d = ST[Math.min(ST.length - 1, i + 2)], t = Math.min(1, Math.max(0, (z - b.z) / (c.z - b.z)));
+  const cr = (k) => { const p0 = a[k], p1 = b[k], p2 = c[k], p3 = d[k]; return 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t); };
+  return { w: Math.max(0.02, cr('w')), top: cr('top'), bot: cr('bot'), n: cr('n') };
+}
+function hullPt(z, th, off) {
+  const S = stAt(z), e = 2 / S.n, c = Math.cos(th), s = Math.sin(th), ym = (S.top + S.bot) / 2, o = off || 0;
+  const x = (S.w + o) * Math.sign(c) * Math.pow(Math.abs(c), e);
+  const y = s >= 0 ? ym + (S.top - ym + o) * Math.pow(Math.abs(s), e) : ym - (ym - S.bot + o) * Math.pow(Math.abs(s), e);
+  return [x, y, z];
+}
+function surf(THREE, z0, z1, th0, th1, nz, nth, off, mat, flat) {
+  const pos = [], idx = [];
+  for (let i = 0; i <= nz; i++) for (let j = 0; j <= nth; j++) pos.push(...hullPt(z0 + (z1 - z0) * i / nz, th0 + (th1 - th0) * j / nth, off));
+  const uv = []; for (let i = 0; i <= nz; i++) for (let j = 0; j <= nth; j++) uv.push(i / nz, j / nth);
+  for (let i = 0; i < nz; i++) for (let j = 0; j < nth; j++) { const a = i * (nth + 1) + j, b = a + nth + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); }
+  let g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+  if (flat) g = g.toNonIndexed();
+  g.computeVertexNormals();
+  const m = new THREE.Mesh(g, mat); m.material.side = THREE.DoubleSide; return m;
+}
+function seam(THREE, pts, r, mat) { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), Math.max(8, pts.length * 2), r, 6, false), mat); m.userData.txBevel = false; return m; }
+function buildHawk(THREE, TXT, K) {
+  const g = new THREE.Group(), D = Math.PI / 180;
+  const paint = new THREE.MeshPhysicalMaterial({ name: 'airframe-paint', color: 0x8a8f98, metalness: 0.1, roughness: 0.5, clearcoat: 0.75, clearcoatRoughness: 0.14, envMapIntensity: 0.6 }); paint.userData.txSurface = 'paint';
+  const paintDk = new THREE.MeshPhysicalMaterial({ name: 'airframe-paint-walkway', color: 0x5e626b, metalness: 0.15, roughness: 0.7 }); paintDk.userData.txSurface = 'paint';
+  const seamM = new THREE.MeshStandardMaterial({ name: 'panel-seam', color: 0x34363d, roughness: 0.7, metalness: 0.2 }); seamM.userData.txSurface = false;
+  const frameM = new THREE.MeshStandardMaterial({ name: 'canopy-frame-paint', color: 0x44474f, roughness: 0.55, metalness: 0.3 }); frameM.userData.txSurface = false;
+  const glass = new THREE.MeshPhysicalMaterial({ name: 'canopy-glass', color: 0x8eaaff, metalness: 0.95, roughness: 0.02, clearcoat: 1, clearcoatRoughness: 0.01, envMapIntensity: 2.0 }); glass.userData.txSurface = false;
+  const dark = new THREE.MeshStandardMaterial({ name: 'intake-dark-metal', color: 0x23252c, roughness: 0.6, metalness: 0.5 });
+  const steel = new THREE.MeshStandardMaterial({ name: 'cast-steel-gear', color: 0xb4b8c0, roughness: 0.35, metalness: 1 });
+  const rubber = new THREE.MeshStandardMaterial({ name: 'tyre-rubber', color: 0x24252a, roughness: 0.9 });
+  const blade = new THREE.MeshStandardMaterial({ name: 'rotor-blade-paint', color: 0x30333a, roughness: 0.5, metalness: 0.3 });
+  const tipM = new THREE.MeshStandardMaterial({ name: 'blade-tip-paint', color: 0xd8b44a, roughness: 0.5, transparent: true, opacity: 0.6 });
+  const bladeBlur = new THREE.MeshStandardMaterial({ name: 'rotor-blade-paint-moving', color: 0x30333a, roughness: 0.5, metalness: 0.3, transparent: true, opacity: 0.55, depthWrite: false });
+  /* the hull: one lofted skin */
+  const hull = surf(THREE, -9.9, 5.56, -Math.PI, Math.PI, 150, 72, 0, paint, false); hull.userData.txBevel = false; hull.material.side = THREE.FrontSide; g.add(hull);
+  /* the walkway on the roof and a darker anti glare panel ahead of the windshield */
+  const ag = surf(THREE, 4.45, 5.05, 60 * D, 120 * D, 6, 10, 0.006, paintDk, false); g.add(ag);
+  /* canopy: four faceted windshield panes, two cockpit side windows each side, cabin windows */
+  const panes = [];
+  panes.push(surf(THREE, 3.62, 4.42, 34 * D, 146 * D, 1, 4, 0.012, glass, true));
+  for (const sg of [1, -1]) {
+    const a0 = sg > 0 ? 4 * D : 140 * D, a1 = sg > 0 ? 40 * D : 176 * D;
+    panes.push(surf(THREE, 2.75, 3.55, a0, a1, 2, 3, 0.012, glass, true));
+    const b0 = sg > 0 ? -18 * D : 162 * D, b1 = sg > 0 ? 2 * D : 198 * D;
+    const c0 = sg > 0 ? 8 * D : 146 * D, c1 = sg > 0 ? 34 * D : 172 * D;
+    panes.push(surf(THREE, 0.55, 1.45, c0, c1, 1, 2, 0.012, glass, true));            /* cabin door window */
+    panes.push(surf(THREE, 1.85, 2.35, c0, c1, 1, 2, 0.012, glass, true));            /* gunner window */
+  }
+  panes.forEach((p) => g.add(p));
+  /* canopy frame: posts between the windshield facets and the frame round each window */
+  for (const a of [34, 62, 90, 118, 146]) g.add(seam(THREE, [hullPt(3.6, a * D, 0.02), hullPt(4.0, a * D, 0.02), hullPt(4.44, a * D, 0.02)], 0.028, frameM));
+  for (const z of [3.6, 4.44]) { const pts = []; for (let a = 4; a <= 176; a += 6) pts.push(hullPt(z, a * D, 0.02)); g.add(seam(THREE, pts, 0.03, frameM)); }
+  for (const z of [2.74, 3.56]) for (const sg of [1, -1]) { const pts = []; for (let a = -18; a <= 42; a += 6) pts.push(hullPt(z, (sg > 0 ? a : 180 - a) * D, 0.018)); g.add(seam(THREE, pts, 0.022, frameM)); }
+  /* panel seams: door outlines, a ring at the boom joint and one down the boom */
+  const ring = (z, a0, a1, r) => { const pts = []; for (let a = a0; a <= a1; a += 5) pts.push(hullPt(z, a * D, 0.006)); g.add(seam(THREE, pts, r || 0.012, seamM)); };
+  const along = (th, z0, z1) => { const pts = []; for (let z = z0; z <= z1 + 1e-6; z += (z1 - z0) / 10) pts.push(hullPt(z, th * D, 0.006)); g.add(seam(THREE, pts, 0.012, seamM)); };
+  for (const sg of [1, -1]) {
+    const A = (a) => sg > 0 ? a : 180 - a;
+    /* the cabin door, slid shut: front and rear edges, top and bottom rails */
+    ring(-0.15, ...(sg > 0 ? [-40, 48] : [132, 220])); ring(1.62, ...(sg > 0 ? [-40, 48] : [132, 220]));
+    along(A(48), -0.15, 1.62); along(A(-40), -0.15, 1.62);
+    /* the cockpit door edges */
+    ring(2.62, ...(sg > 0 ? [-30, 44] : [136, 210])); along(A(-30), 2.62, 3.62);
+    /* the lower fuselage access panels */
+    along(A(-58), -2.2, 3.4);
+  }
+  ring(-2.55, -180, 180, 0.014); ring(-6.2, -180, 180, 0.012); ring(-8.7, -180, 180, 0.012); along(90, -2.4, 3.4);
+  /* the engine deck: a transmission fairing, two engine cowlings with dark intakes ahead and exhausts turned outward aft */
+  const fair = TXT.roundedBox(1.36, 0.52, 4.6, 0.24, paint); fair.position.set(0, 1.55, -0.15); g.add(fair);
+  const hump = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 24), paint); hump.scale.set(0.5, 0.42, 1.7); hump.position.set(0, 1.4, -2.9); g.add(hump);
+  for (const sg of [1, -1]) {
+    const prof = [[0.001, -1.95], [0.2, -1.9], [0.33, -1.6], [0.37, -1.0], [0.37, 0.5], [0.34, 0.9], [0.3, 1.02]].map((p) => new THREE.Vector2(p[0], p[1]));
+    const lg = new THREE.LatheGeometry(prof, 40); lg.rotateX(Math.PI / 2);
+    const nac = new THREE.Mesh(lg, paint); nac.position.set(sg * 0.6, 1.66, -0.3); g.add(nac);
+    const lip = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.045, 12, 36), steel); lip.position.set(sg * 0.6, 1.66, 0.74); g.add(lip);
+    const mouth = new THREE.Mesh(new THREE.CircleGeometry(0.26, 32), dark); mouth.position.set(sg * 0.6, 1.66, 0.725); g.add(mouth);
+    const ex = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.26, 0.9, 28, 1, true), dark); ex.material.side = THREE.DoubleSide;
+    ex.rotation.set(Math.PI / 2, 0, sg * 0.75); ex.position.set(sg * 0.95, 1.58, -2.15); g.add(ex);
+    const exr = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.035, 10, 30), steel); exr.rotation.set(0, sg * 0.75 + Math.PI / 2, 0); exr.rotation.order = 'YXZ'; exr.position.set(sg * 1.25, 1.58, -2.45); g.add(exr);
+    /* louvres along the cowling side */
+    for (let k = 0; k < 6; k++) { const lv = TXT.roundedBox(0.02, 0.04, 0.34, 0.01, seamM); lv.position.set(sg * 0.96, 1.72 - k * 0.0, -1.2 + k * 0.22); lv.position.y = 1.62; lv.rotation.z = sg * 0.2; g.add(lv); }
+  }
+  /* exhaust soot: a soft dark streak laid on the hull aft of each exhaust */
+  { const st = CH.canvasTex(THREE, 128, 64, (c, w, h) => { const gr = c.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.2, 'rgba(255,255,255,0.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h);
+      const v = c.createLinearGradient(0, 0, 0, h); v.addColorStop(0, 'rgba(0,0,0,1)'); v.addColorStop(0.5, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,1)'); c.globalCompositeOperation = 'destination-out'; c.fillStyle = v; c.fillRect(0, 0, w, h); });
+    st.colorSpace = THREE.NoColorSpace;
+    const soot = new THREE.MeshStandardMaterial({ name: 'exhaust-soot', color: 0x2a2530, roughness: 0.9, transparent: true, alphaMap: st, opacity: 0.75, depthWrite: false }); soot.userData.txSurface = false;
+    for (const sg of [1, -1]) { const a0 = sg > 0 ? 8 * D : 122 * D, a1 = sg > 0 ? 58 * D : 172 * D;
+      const m = surf(THREE, -2.3, -5.6, a0, a1, 24, 8, 0.01, soot, false); m.castShadow = false; m.renderOrder = 2; g.add(m); } }
+  /* mast, hub and four blades with a soft motion disc */
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.2, 0.75, 24), steel); mast.position.set(0, 2.15, 0.3); g.add(mast);
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.45, 0.32, 28), dark); hub.position.set(0, 2.55, 0.3); g.add(hub);
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.3, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), steel); cap.position.set(0, 2.7, 0.3); g.add(cap);
+  const rotor = new THREE.Group(); rotor.position.set(0, 2.6, 0.3); g.add(rotor);
+  for (let i = 0; i < 4; i++) {
+    const bl = new THREE.Group(); bl.rotation.y = (31 + i * 90) * D;
+    const b = TXT.roundedBox(7.5, 0.07, 0.53, 0.03, bladeBlur); b.position.x = 4.25; b.rotation.x = 0.06; bl.add(b);
+    const t = TXT.roundedBox(0.42, 0.075, 0.535, 0.03, tipM); t.position.set(8.0, -0.03, 0); bl.add(t);
+    bl.rotation.z = -0.02; rotor.add(bl);
+  }
+  const disc = new THREE.Mesh(new THREE.RingGeometry(0.7, 8.25, 96, 1), new THREE.MeshBasicMaterial({ name: 'rotor-disc-blur', color: 0x2a2f48, transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide }));
+  disc.material.userData.txSurface = false; disc.rotation.x = -Math.PI / 2; rotor.add(disc);
+  /* the swept tail pylon, the stabilator, the canted tail rotor on the right */
+  const fin = new THREE.Shape(); fin.moveTo(-8.55, 0.8); fin.lineTo(-9.95, 0.9); fin.lineTo(-10.75, 3.05); fin.lineTo(-10.15, 3.15); fin.lineTo(-9.2, 1.1); fin.lineTo(-8.55, 0.8);
+  const fg = new THREE.ExtrudeGeometry(fin, { depth: 0.24, bevelEnabled: true, bevelSize: 0.06, bevelThickness: 0.06, bevelSegments: 3, curveSegments: 4 });
+  fg.translate(0, 0, -0.12); fg.rotateY(-Math.PI / 2);
+  const finM = new THREE.Mesh(fg, paint); g.add(finM);
+  const stab = TXT.roundedBox(4.3, 0.08, 0.95, 0.04, paint); stab.position.set(0, 0.85, -9.6); stab.rotation.x = 0.04; g.add(stab);
+  const tr = new THREE.Group(); tr.position.set(-0.32, 2.45, -10.25); tr.rotation.z = 0.35; g.add(tr);
+  const thub = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 0.25, 18), steel); thub.rotation.z = Math.PI / 2; tr.add(thub);
+  const tdisc = new THREE.Mesh(new THREE.CircleGeometry(1.65, 48), new THREE.MeshBasicMaterial({ name: 'tail-disc-blur', color: 0x2a2f48, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide }));
+  tdisc.material.userData.txSurface = false; tdisc.rotation.y = Math.PI / 2; tdisc.position.x = -0.13; tr.add(tdisc);
+  for (let k = 0; k < 4; k++) { const tb = TXT.roundedBox(0.03, 1.55, 0.2, 0.012, new THREE.MeshStandardMaterial({ name: 'tail-blade-blur', color: 0x30333a, transparent: true, opacity: 0.35 })); const tg = new THREE.Group(); tb.position.y = 0.78; tg.add(tb); tg.rotation.x = k * Math.PI / 2 + 0.5; tg.position.x = -0.13; tr.add(tg); }
+  /* fixed gear: main wheels on trailing struts, a tail wheel under the boom */
+  for (const sg of [1, -1]) {
+    const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.24, 30), rubber); wh.rotation.z = Math.PI / 2; wh.position.set(sg * 1.42, -1.42, 2.55); g.add(wh);
+    const hb = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.26, 20), steel); hb.rotation.z = Math.PI / 2; hb.position.set(sg * 1.42, -1.42, 2.55); g.add(hb);
+    g.add(seam(THREE, [[sg * 1.0, -0.55, 2.9], [sg * 1.3, -1.0, 2.75], [sg * 1.42, -1.42, 2.55]], 0.07, steel));
+    g.add(seam(THREE, [[sg * 1.08, -0.7, 1.9], [sg * 1.42, -1.42, 2.55]], 0.06, steel));
+    const step = TXT.roundedBox(0.08, 0.05, 0.5, 0.02, dark); step.position.set(sg * 1.25, -0.72, 3.2); g.add(step);
+  }
+  g.add(seam(THREE, [[0, 0.4, -7.5], [0, -0.05, -7.75], [0, -0.3, -7.85]], 0.05, steel));
+  const tw = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.14, 22), rubber); tw.rotation.z = Math.PI / 2; tw.position.set(0, -0.36, -7.85); g.add(tw);
+  /* a chin sensor ball, a wire cutter above the windshield, aerials, nav lights */
+  const tur = new THREE.Mesh(new THREE.SphereGeometry(0.24, 28, 20), paintDk); tur.position.set(0, -0.62, 4.75); g.add(tur);
+  const lens = new THREE.Mesh(new THREE.SphereGeometry(0.1, 20, 14), glass); lens.position.set(0, -0.64, 4.95); g.add(lens);
+  const wc = TXT.roundedBox(0.05, 0.75, 0.08, 0.02, steel); wc.position.set(0, 1.35, 3.75); wc.rotation.x = -0.75; g.add(wc);
+  for (const [x, y, z] of [[0, 1.42, 2.2], [0, -0.9, -1.0], [0, 1.1, -5.4]]) { const an = TXT.roundedBox(0.035, 0.38, 0.2, 0.012, dark); an.position.set(x, y + (y > 0 ? 0.17 : -0.17), z); an.rotation.x = -0.35; g.add(an); }
+  const hook = TXT.roundedBox(0.5, 0.18, 0.7, 0.06, dark); hook.position.set(0, -0.9, 0.4); g.add(hook);
+  g.traverse((m) => { if (m.isMesh) { m.castShadow = !(m.material && m.material.transparent); m.receiveShadow = true; } });
+  g.userData.hookY = -0.99; g.userData.hookZ = 0.4;
+  return g;
+}
+
+/* FRAME 7's OWN SHOT, round 4: a closer camera at about bucket height, 33 m from the drop, so the drop reads. The airframe is
+ * frame 3's buildHawk (spliced above). The crew member and the brush engine stand small in the near straw in frame 1's colours. */
+const FOV = 42;
+const KEY = { az: -58, el: 17 };                  /* frame 1's key */
+const CAM = [-5, 7, 40];                           /* about bucket height, 40 m from the drop */
+const DROP = [0, 0, 0];                            /* where the water lands on the fire line */
+const AIM = [790, 1000];                            /* the drop on screen */
+const HULL_Y = 13.5, LINE7 = 5, HEAD = Math.atan2(-0.9, 0.44), LEAD = 2.6;   /* the bucket leads the landing water by LEAD m */
+const CREW = { seed: 17, role: 'worker', pose: 'look_up', build: 'female', hat: 'hard', hatColor: 0xe9b62e, shirt: 0xd9aa3c, trousers: 0x5a6236, vest: false, detail: 'full' };
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "What it is for", counter: "07 / 09", src: "c15 c2", fit: { min: 50, max: 60, maxLines: 4 } });
+  if (Object.keys(window.FIG).length !== 0) throw new Error('frame 7 carries no figure, FIG must be {}');
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 3000, fog: W.fogDensity * 0.5, exposure: 1.0 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: [DROP[0], 4, DROP[2]] });
+  CH.aim(THREE, R, TXT, CAM, DROP, AIM[0], AIM[1], FOV);
+  { const q = CH.project(THREE, R, DROP); if (Math.abs(q[0] - AIM[0]) > 3 || Math.abs(q[1] - AIM[1]) > 3) throw new Error('the drop is off its mark ' + q); }
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2wonder, { zenith: 0x1430a8, horizon: 0x4f7cf2, span: 0.3 }));
+  TXT.deckRig(R, CH.rigSpec(W, 40, 4096), Object.assign(CH.rigOpts([0, 3, 8], { distance: 60, shadowFar: 160, normalBias: 0.02 }), { light: KEY }));
+  CH.unacne(R, 0.02);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.shadow.radius = 5; });
+  { const hemi = new THREE.HemisphereLight(0x8fa8ff, 0x7a4fb8, 0.3); R.scene.add(hemi);
+    const rim = new THREE.DirectionalLight(0xffb07a, 1.4); rim.position.set(10, 12, -40); R.scene.add(rim); }
+  const rnd = CH.rng(2026121107);
+  /* ---- frame 1's billow texture (slide-01.html) ---- */
+  const puffTex = (seed) => CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    /* a cauliflower billow: a cluster of round lobes, each lit on its upper left and shaded on its belly */
+    const r = CH.rng(seed), img = g.createImageData(w, h);
+    const N = 32, grid = []; for (let i = 0; i < (N + 1) * (N + 1); i++) grid.push(r());
+    const vn = (x, y, f) => { const X = x * f, Y = y * f, xi = Math.floor(X) % N, yi = Math.floor(Y) % N, xf = X - Math.floor(X), yf = Y - Math.floor(Y);
+      const s = (t) => t * t * (3 - 2 * t), a = grid[yi * (N + 1) + xi], b = grid[yi * (N + 1) + xi + 1], c = grid[(yi + 1) * (N + 1) + xi], d = grid[(yi + 1) * (N + 1) + xi + 1];
+      return a + (b - a) * s(xf) + (c - a) * s(yf) + (a - b - c + d) * s(xf) * s(yf); };
+    const lobes = []; for (let k = 0; k < 14; k++) { const a = r() * 6.28, d = r() * 0.24; lobes.push([0.5 + Math.cos(a) * d, 0.55 + Math.sin(a) * d * 0.8, 0.1 + r() * 0.12]); }
+    lobes.sort((p, q) => q[1] - p[1]);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const u = x / w, v = y / h, n = 0.5 * vn(u, v, 5) + 0.3 * vn(u, v, 11) + 0.2 * vn(u, v, 23);
+      let al = 0, sh = 0;
+      for (const L of lobes) { const dx = (u - L[0]) / L[2], dy = (v - L[1]) / L[2], d = Math.hypot(dx, dy) + (n - 0.5) * 0.5;
+        if (d < 1) { const m = Math.min(1, (1 - d) * 2.2); const lit = 0.62 + 0.38 * Math.max(-1, Math.min(1, -(dx * 0.55 + dy * 0.83))); al = Math.max(al, m); if (m > 0.2) sh = lit * (0.85 + 0.3 * n); } }
+      const i = (y * w + x) * 4; const c = Math.round(255 * Math.min(1, sh || 0.6)); img.data[i] = img.data[i + 1] = img.data[i + 2] = c; img.data[i + 3] = Math.round(255 * al);
+    }
+    g.putImageData(img, 0, 0);
+    const c2 = document.createElement('canvas'); c2.width = w; c2.height = h; c2.getContext('2d').drawImage(g.canvas, 0, 0); g.clearRect(0, 0, w, h); g.filter = 'blur(5px)'; g.drawImage(c2, 0, 0); g.filter = 'none';
+  });
+  const puffs = [puffTex(7), puffTex(19), puffTex(33), puffTex(51)];
+  const lerpC = (a, b, t) => new THREE.Color(a).lerp(new THREE.Color(b), Math.max(0, Math.min(1, t)));
+
+  /* ---- ground: frame 1's Panhandle dirt under fall straw, unburnt in front of the line, burnt behind it ---- */
+  TXT.ground(R, { surface: 'dirt', color: 0xa77a4c, size: 900, seed: 11 });
+  { const p = K.make('pasture', { seed: 3, width: 70, depth: 26, height: 0.75, density: 0.8, season: 'fall', drift: 0.5 }); p.position.set(-6, 0, 16); TXT.add(R, p); }
+  /* no separate burnt plane: its far edge drew a hard horizontal line through the steam (art director, round 5) */
+  { const p = K.make('pasture', { seed: 8, width: 130, depth: 7, height: 1.0, density: 0.9, season: 'fall', drift: 0.6 }); p.position.set(-5, 0, 4.5); TXT.add(R, p); }   /* tall straw in front of the line breaks the flame row */
+  TXT.scatter(R, { kind: 'grass', count: 1400, area: [-120, -200, 120, -64], seed: 9, scale: [0.8, 1.3], colors: [0xb98a4c, 0xc99e58, 0x9a6a3c] });
+
+  /* ---- the fire line: frame 1's broken flame tongues along x, out under the drop, low beside it ---- */
+  /* ---- the flame front: layered ragged tongues, a tall dim red back layer, an orange body and low hot cores, their height
+   * rolling along the front, their bases sunk in the straw, a glow on the ground under them. Out under the drop, low beside it. */
+  const tongue = (seed) => CH.canvasTex(THREE, 256, 512, (g, w, h) => {
+    const r = CH.rng(seed), c = document.createElement('canvas'); c.width = w; c.height = h; const k = c.getContext('2d');
+    const licks = 7 + Math.floor(r() * 4);
+    for (let n = 0; n < licks; n++) {
+      const cx = w * (0.18 + r() * 0.64), top = h * (0.04 + Math.pow(r(), 0.7) * 0.6), wd = w * (0.06 + r() * 0.1), ph = r() * 6.28, amp = w * (0.03 + r() * 0.05), lean = (r() - 0.3) * w * 0.12;
+      const gr = k.createLinearGradient(0, h, 0, top); gr.addColorStop(0, 'rgba(255,240,190,0.95)'); gr.addColorStop(0.25, 'rgba(255,190,80,0.9)'); gr.addColorStop(0.65, 'rgba(250,100,36,0.75)'); gr.addColorStop(1, 'rgba(200,40,40,0)');
+      k.fillStyle = gr; k.beginPath(); const S = 24, L = [], Rr = [];
+      for (let i = 0; i <= S; i++) { const t = i / S, y = h - (h - top) * t, wob = Math.sin(ph + t * 9) * amp * t + lean * t * t, half = wd * Math.pow(1 - t, 0.75) * (0.85 + 0.3 * Math.sin(ph * 2 + t * 13));
+        L.push([cx + wob - half, y]); Rr.push([cx + wob + half, y]); }
+      k.moveTo(L[0][0], L[0][1]); L.forEach((p) => k.lineTo(p[0], p[1])); Rr.reverse().forEach((p) => k.lineTo(p[0], p[1])); k.closePath(); k.fill();
+      if (r() < 0.6) { const fy = top - h * (0.03 + r() * 0.08), fx = cx + lean + (r() - 0.5) * 20, fr = wd * 0.35;   /* a detached wisp over the tip */
+        const g2 = k.createRadialGradient(fx, fy, 0, fx, fy, fr * 2.2); g2.addColorStop(0, 'rgba(255,150,60,0.7)'); g2.addColorStop(1, 'rgba(220,60,40,0)'); k.fillStyle = g2; k.beginPath(); k.ellipse(fx, fy, fr, fr * 2.2, 0, 0, 6.28); k.fill(); }
+    }
+    g.filter = 'blur(3px)'; g.drawImage(c, 0, 0); g.filter = 'none';
+    const fade = g.createLinearGradient(0, h, 0, h * 0.88); fade.addColorStop(0, 'rgba(0,0,0,1)'); fade.addColorStop(1, 'rgba(0,0,0,0)');
+    g.globalCompositeOperation = 'destination-out'; g.fillStyle = fade; g.fillRect(0, h * 0.88, w, h * 0.12); g.globalCompositeOperation = 'source-over'; });
+  const tongues = [1, 2, 3, 4, 5, 6].map(tongue);
+  const front = (x) => 0.65 + 0.25 * Math.sin(x * 0.11 + 1.3) + 0.18 * Math.sin(x * 0.37 + 0.4) + 0.1 * Math.sin(x * 0.9);   /* the front's rolling height */
+  const LAYERS = [{ dz: -0.9, h: [2.6, 5.2], col: 0xff5a2e, op: 0.5, step: 1.6 }, { dz: 0, h: [1.4, 3.2], col: 0xff9440, op: 0.75, step: 1.1 }, { dz: 0.7, h: [0.5, 1.4], col: 0xffe2a8, op: 0.8, step: 0.9 }];
+  let flames = 0, out = 0;
+  for (const Ly of LAYERS) for (let x = -62; x < 52; x += Ly.step * (0.6 + rnd() * 0.8)) {
+    const d = Math.abs(x - DROP[0]); if (d < 3.6) { out++; continue; }                     /* out under the water */
+    const dim = d < 9 ? 0.25 + 0.75 * (d - 3.6) / 5.4 : 1;                                 /* low beside it */
+    const hh = (Ly.h[0] + rnd() * (Ly.h[1] - Ly.h[0])) * front(x) * dim, wv = hh * (0.7 + rnd() * 0.5);
+    const m = new THREE.SpriteMaterial({ name: 'flame-tongue', map: tongues[Math.floor(rnd() * tongues.length)], color: Ly.col, transparent: true, opacity: Ly.op * (0.55 + 0.45 * dim), depthWrite: false, fog: false, blending: THREE.AdditiveBlending });
+    m.rotation = 0.12 + rnd() * 0.12; m.userData.txSurface = false;
+    const sp = new THREE.Sprite(m); sp.scale.set(wv, hh, 1); sp.position.set(x, hh * 0.44 - 0.15, DROP[2] + Ly.dz + (rnd() - 0.5) * 0.8); R.scene.add(sp); flames++; }
+  /* embers and a hot strip of ground under the front */
+  { const em = new THREE.SpriteMaterial({ name: 'ember', map: CH.glowTex(THREE), color: 0xffa040, transparent: true, opacity: 0.9, depthWrite: false, fog: false, blending: THREE.AdditiveBlending }); em.userData.txSurface = false;
+    for (let k = 0; k < 140; k++) { const x = -62 + rnd() * 114; if (Math.abs(x - DROP[0]) < 4.5) continue; const sp = new THREE.Sprite(em), s = 0.12 + rnd() * 0.25; sp.scale.set(s, s, 1); sp.position.set(x, 0.25 + rnd() * 0.6 + (rnd() < 0.2 ? rnd() * 4 : 0), DROP[2] + (rnd() - 0.5) * 2.5); R.scene.add(sp); } }
+  if (out < 2) throw new Error('the drop puts out no flame');
+  for (let i = 0; i < 70; i++) { const x = -60 + rnd() * 110; if (Math.abs(x - DROP[0]) < 5) continue;
+    const m = new THREE.SpriteMaterial({ name: 'fire-glow', map: CH.glowTex(THREE), color: lerpC(0xff6a1a, 0xff9a40, rnd()), transparent: true, opacity: 0.28, depthWrite: false, depthTest: false, fog: false, blending: THREE.AdditiveBlending });   /* a glow is light, never clipped by the ground */ 
+    m.userData.txSurface = false; const sp = new THREE.Sprite(m), s2 = 3 + rnd() * 4; sp.scale.set(s2 * 1.8, s2, 1); sp.position.set(x, 0.6 + rnd() * 1.0, (rnd() - 0.5) * 2); R.scene.add(sp); }
+  { const g1 = new THREE.PointLight(0xff7a30, 80, 26, 1.2); g1.position.set(-14, 2.5, 3); R.scene.add(g1); const g2 = new THREE.PointLight(0xff7a30, 80, 26, 1.2); g2.position.set(16, 2.5, 3); R.scene.add(g2); }
+
+  /* ---- the helicopter: frame 3's airframe in deep unmarked blue, a peach tinted canopy that takes the sky, a tip blur ring ---- */
+  const heli = buildHawk(THREE, TXT, K);
+  heli.traverse((m) => {
+    if (!m.isMesh || !m.material) return; const n = m.material.name || '';
+    if (n === 'airframe-paint') m.material.color.set(0x2d4c82);
+    else if (n === 'airframe-paint-walkway') m.material.color.set(0x213a68);
+    else if (n === 'canopy-glass') { m.material.color.set(0xffd2bc); m.material.envMapIntensity = 2.8; }
+    else if (n === 'rotor-disc-blur') { m.material.color.set(0x3c4a80); m.material.opacity = 0.07; }
+  });
+  { const tipRing = new THREE.Mesh(new THREE.RingGeometry(7.9, 8.3, 128, 1), new THREE.MeshBasicMaterial({ name: 'rotor-tip-blur', color: 0xe8c86a, transparent: true, opacity: 0.2, depthWrite: false, side: THREE.DoubleSide }));
+    tipRing.material.userData.txSurface = false; tipRing.rotation.x = -Math.PI / 2; tipRing.position.set(0, 2.6, 0.3); heli.add(tipRing); }
+  const hz = heli.userData.hookZ, hy = heli.userData.hookY;
+  /* the long line: thin and dark. The canvas bucket at its foot is TIPPED forward, pouring out of its lip */
+  const TIP = 0.75;
+  const lineM = new THREE.MeshStandardMaterial({ name: 'long-line-rope', color: 0x24222a, roughness: 0.8 });
+  { const ln = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, LINE7, 8), lineM); ln.position.set(0, hy - LINE7 / 2, hz); heli.add(ln); }
+  const bucket = new THREE.Group(); bucket.position.set(0, hy - LINE7, hz); heli.add(bucket);
+  { const canvasM = new THREE.MeshPhysicalMaterial({ name: 'bucket-canvas', color: 0xd2652c, roughness: 0.85, sheen: 0.3 }); canvasM.userData.txSurface = 'fabric';
+    const inner = new THREE.MeshStandardMaterial({ name: 'bucket-canvas-inside', color: 0x7a2e18, roughness: 0.9, side: THREE.BackSide });
+    const body = new THREE.Group(); body.rotation.x = TIP; bucket.add(body);   /* tipped about the shackle so the lip pours forward */
+    const prof = [[0.5, -1.75], [0.72, -1.5], [0.9, -0.35], [0.94, -0.15]].map((p) => new THREE.Vector2(p[0], p[1]));
+    const bk = new THREE.Mesh(new THREE.LatheGeometry(prof, 48), canvasM); body.add(bk);
+    const bi = new THREE.Mesh(new THREE.LatheGeometry(prof.map((v) => new THREE.Vector2(v.x - 0.03, v.y)), 48), inner); body.add(bi);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.94, 0.05, 10, 48), new THREE.MeshStandardMaterial({ name: 'bucket-rim-steel', color: 0x2a2b31, roughness: 0.5, metalness: 0.6 })); rim.rotation.x = Math.PI / 2; rim.position.y = -0.15; body.add(rim);
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.91, 0.91, 0.12, 48, 1, true), new THREE.MeshStandardMaterial({ name: 'bucket-band-webbing', color: 0x8a3a1e, roughness: 0.8, side: THREE.DoubleSide })); band.position.y = -0.9; body.add(band);
+    for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2, p = new THREE.Vector3(Math.cos(a) * 0.92, -0.15, Math.sin(a) * 0.92).applyEuler(body.rotation);
+      bucket.add(seam(THREE, [[p.x, p.y, p.z], [0, 0.0, 0]], 0.012, lineM)); }
+    const water = new THREE.Mesh(new THREE.CircleGeometry(0.86, 40), new THREE.MeshBasicMaterial({ name: 'water-surface', color: 0xffe6b8, transparent: true, opacity: 0.8 })); water.material.userData.txSurface = false;
+    water.rotation.x = -Math.PI / 2 + TIP * 0.4; water.position.set(0, -0.45, 0.3); body.add(water); }
+  heli.traverse((m) => { if (m.isMesh) m.castShadow = !(m.material && m.material.transparent); });
+  heli.rotation.order = 'YXZ'; heli.rotation.y = HEAD; heli.rotation.x = 0.08; heli.rotation.z = 0.05;
+  const hd = [Math.sin(HEAD), Math.cos(HEAD)];
+  heli.position.set(0, HULL_Y, 0);
+  heli.updateMatrixWorld(true);
+  { const b = bucket.getWorldPosition(new THREE.Vector3()); heli.position.x += DROP[0] + hd[0] * LEAD - b.x; heli.position.z += DROP[2] + hd[1] * LEAD - b.z; }
+  R.scene.add(heli); heli.updateMatrixWorld(true);
+  /* the lip the water leaves: the low forward edge of the tipped bucket, in world space */
+  const lipW = bucket.localToWorld(new THREE.Vector3(0, -0.15, 0.94).applyEuler(new THREE.Euler(TIP, 0, 0)));
+  const hubW = heli.localToWorld(new THREE.Vector3(0, 2.6, 0.3));
+  const hq = CH.project(THREE, R, [heli.position.x, heli.position.y + 0.8, heli.position.z]);
+
+  /* ---- the crew member and the brush engine, small in the near straw, backs to us, frame 1's colours ---- */
+  const crew = K.make('person', CREW); crew.position.set(-3.5, 0, 18); crew.rotation.y = Math.PI - 0.15; TXT.add(R, crew); TXT.contact(R, crew);
+  { const H = crew.userData.size ? crew.userData.size[1] : 1.68, canvasM = K.mat('olive-canvas-fabric', { color: 0x606a34, roughness: 0.92 }, true), strapM = K.mat('black-webbing-fabric', { color: 0x2e2a34, roughness: 0.85 }, true);
+    const pk = TXT.roundedBox(0.3, 0.27, 0.15, 0.07, canvasM); pk.position.set(0, H * 0.67, -0.2); crew.add(pk);
+    for (const sx of [-1, 1]) { const st = TXT.roundedBox(0.045, 0.3, 0.02, 0.008, strapM); st.position.set(sx * 0.09, H * 0.78, -0.14); crew.add(st); } }
+  const eng = K.make('brush_engine', { color: 0xeee6d6, tank: 0xb8342a, lights: true, seed: 4 }); eng.rotation.y = Math.PI + 0.5; eng.position.set(-9.5, 0, 15); TXT.add(R, eng); TXT.contact(R, eng);
+
+  /* ---- the type: left, in the smoke's violet belly, between the helicopter's nose and the fire line ---- */
+  { const hook = document.getElementById('hook'), dek = document.querySelector('.dek');
+    const h = dek.getBoundingClientRect().bottom - hook.getBoundingClientRect().top, fy = CH.project(THREE, R, [-30, 0, 0])[1];
+    hook.style.top = Math.round(Math.max(360, Math.min(fy - 110 - h, 505))) + 'px'; CH.follow(); }
+  const TB = (() => { const a = document.getElementById('hook').getBoundingClientRect(), b = document.querySelector('.dek').getBoundingClientRect();
+    return [Math.min(a.left, b.left) - 120, a.top - 110, Math.max(a.right, b.right) + 90, b.bottom + 50]; })();
+
+  /* ---- the smoke: frame 1's billows (spliced above), a wall off the fire line, with one torn hole behind the helicopter ---- */
+  const C0 = [1130, -80];
+  const inHole = (q, pad) => { pad = pad || 0;
+    const vx = hq[0] - C0[0], vy = hq[1] - C0[1], L2 = vx * vx + vy * vy, t = Math.max(0, Math.min(1, ((q[0] - C0[0]) * vx + (q[1] - C0[1]) * vy) / L2));
+    const px = C0[0] + vx * t, py = C0[1] + vy * t, rad = 120 + 90 * t + pad;
+    const ex = (q[0] - hq[0]) / (330 + pad), ey = (q[1] - hq[1] + 20) / (200 + pad);
+    return Math.hypot(q[0] - px, q[1] - py) < rad || ex * ex + ey * ey < 1; };
+  const holeEdge = (q) => !inHole(q) && inHole(q, 100);
+  const flatPuff = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.45, 'rgba(255,255,255,0.7)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const wall = new THREE.Group(); let nPuff = 0;
+  const puff = (x, y, z, s, col, op) => {
+    y = Math.max(y, s * 0.48);   /* a billow never dips through the ground, so no sprite is clipped into a hard horizontal edge */
+    const q = CH.project(THREE, R, [x, y, z]); if (inHole(q)) return;
+    const inType = q[0] > TB[0] && q[0] < TB[2] && q[1] > TB[1] && q[1] < TB[3];
+    let c = new THREE.Color(col), o = op;
+    if (holeEdge(q)) { c.lerp(new THREE.Color(0xffb48e), 0.65); o = Math.min(1, op + 0.08); }
+    if (inType) c = new THREE.Color([0x6a3888, 0x5c3a8e, 0x74407e][Math.floor(rnd() * 3)]);
+    const m = new THREE.SpriteMaterial({ name: 'smoke-billow', map: inType ? flatPuff : puffs[Math.floor(rnd() * puffs.length)], color: c, transparent: true, opacity: inType ? 0.92 : o, depthWrite: false, fog: false });
+    m.rotation = (rnd() - 0.5) * 0.3; m.userData.txSurface = false;
+    const sp = new THREE.Sprite(m); sp.scale.set(s, s * (0.75 + rnd() * 0.3), 1); sp.position.set(x, y, z); wall.add(sp); nPuff++; };
+  for (let i = 0; i < 80; i++) { const x = -70 + rnd() * 120, y = 2.5 + rnd() * 6; if (Math.abs(x) < 6) continue;
+    puff(x, y, -4 - rnd() * 8, 4 + rnd() * 6, lerpC(0xffc090, 0xff90b0, rnd() * 0.5 + (y - 2.5) / 10), 0.8); }
+  for (let i = 0; i < 760; i++) {
+    const t = Math.pow(rnd(), 0.85), y = 1 + t * 64, z = -14 - rnd() * 34 + t * 4, x = -90 + rnd() * 170;
+    const lit = Math.max(0, Math.min(1, (-x - 8) / 60));
+    const col = lerpC(0xff9ab8, 0x8a56e0, t * 1.2).lerp(new THREE.Color(0xffb890), 0.45 * lit * (1 - t));
+    puff(x, y, z, 9 + t * 22 + rnd() * 7, col, 0.92);
+  }
+  R.scene.add(wall);
+  if (nPuff < 450) throw new Error('the smoke wall is thin: ' + nPuff);
+
+  /* ---- the path the autonomy flies (out/2026-12-11/tmp/path_rule.txt): a thin tapered emissive ribbon trailing behind the
+   * rotor hub out to the top right corner, floating, touching nothing, fading to nothing at its far end ---- */
+  { const P = (d, up) => new THREE.Vector3(hubW.x - hd[0] * d, hubW.y + 0.9 + up, hubW.z - hd[1] * d);
+    const curve = new THREE.CatmullRomCurve3([P(4.5, 0), P(14, 2.5), P(28, 9), P(46, 20), P(68, 36), P(96, 58)]);
+    const SEG = 220, RAD = 10, R0 = 0.32, fr = curve.computeFrenetFrames(SEG, false), pos = [], idx = [];   /* full width over three quarters, accent_area.txt */
+    for (let i = 0; i <= SEG; i++) { const u = i / SEG, p = curve.getPointAt(u), r = R0 * Math.pow(u < 0.75 ? 1 : (1 - u) / 0.25, 0.8) * Math.min(1, i / 8) + 0.0005;
+      for (let j = 0; j <= RAD; j++) { const a = j / RAD * Math.PI * 2, n = fr.normals[i].clone().multiplyScalar(Math.cos(a) * r).add(fr.binormals[i].clone().multiplyScalar(Math.sin(a) * r)); pos.push(p.x + n.x, p.y + n.y, p.z + n.z); } }
+    for (let i = 0; i < SEG; i++) for (let j = 0; j < RAD; j++) { const a = i * (RAD + 1) + j, b = a + RAD + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+    const ribbon = new THREE.Mesh(g, CH.accentMat(K)); ribbon.castShadow = false; ribbon.userData.txBevel = false; R.scene.add(ribbon);
+    const q0 = CH.project(THREE, R, [P(96, 58).x, P(96, 58).y, P(96, 58).z]); if (!(q0[0] > 940 && q0[1] < 140)) throw new Error('the path does not leave by the top right corner ' + q0.map(Math.round));
+    const qs = CH.project(THREE, R, [P(4.5, 0).x, P(4.5, 0).y, P(4.5, 0).z]); document.body.dataset.pathStart = qs.map(Math.round).join(','); }
+
+  /* ---- the water: a sheet leaving the tipped lip, widening, breaking into clumps and droplets, backlit gold, onto the line ---- */
+  const streakTex = CH.canvasTex(THREE, 16, 64, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.2, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h); const gx = g.createLinearGradient(0, 0, w, 0); gx.addColorStop(0, 'rgba(0,0,0,1)'); gx.addColorStop(0.5, 'rgba(0,0,0,0)'); gx.addColorStop(1, 'rgba(0,0,0,1)'); g.globalCompositeOperation = 'destination-out'; g.fillStyle = gx; g.fillRect(0, 0, w, h); });
+  { const N = 5200, cam = R.camera.position, top = lipW.y, lead = new THREE.Vector2(DROP[0] - lipW.x, DROP[2] - lipW.z);
+    const geo = new THREE.PlaneGeometry(1, 1); geo.translate(0, -0.5, 0);
+    const mat = new THREE.MeshBasicMaterial({ name: 'water-spray-streak', map: streakTex, color: 0xffc46a, transparent: true, opacity: 1.0, depthWrite: false, side: THREE.DoubleSide, fog: false }); mat.userData.txSurface = false;
+    const im = new THREE.InstancedMesh(geo, mat, N); im.userData.txBevel = false; im.frustumCulled = false;
+    const d = new THREE.Object3D(), side = [hd[1], -hd[0]];                     /* across the sheet: perpendicular to the heading */
+    for (let i = 0; i < N; i++) {
+      const t = Math.pow(rnd(), 0.9), y = top - t * (top - 0.2);                  /* 0 at the lip, 1 at the ground */
+      const spread = 0.45 + t * t * 3.6, brk = t > 0.35;                          /* the sheet widens, and below a third it breaks */
+      let u = (rnd() - 0.5) * 2 * spread, v = (rnd() - 0.5) * (0.2 + t * 1.6);
+      if (brk) { const cl = Math.floor(rnd() * 14) / 14 - 0.5; u = u * 0.35 + cl * 2 * spread * 0.9; }
+      const x = lipW.x + lead.x * t * t + side[0] * u + hd[0] * v, z = lipW.z + lead.y * t * t + side[1] * u + hd[1] * v;
+      d.position.set(x, y, z); d.lookAt(cam.x, y, cam.z); d.rotateZ(-u * 0.04);
+      const drop = brk && rnd() < (t - 0.3) * 1.1;
+      const len = drop ? 0.06 + rnd() * 0.07 : (t < 0.35 ? 0.5 + rnd() * 0.6 : 0.2 + rnd() * 0.5), wid = drop ? 0.07 : (t < 0.35 ? 0.09 + rnd() * 0.07 : 0.04 + rnd() * 0.04);
+      d.scale.set(wid, len, 1); d.updateMatrix(); im.setMatrixAt(i, d.matrix); }
+    R.scene.add(im);
+    const gm = new THREE.SpriteMaterial({ name: 'water-glint', map: CH.glowTex(THREE), color: 0xfff0c8, transparent: true, opacity: 0.85, depthWrite: false, fog: false, blending: THREE.AdditiveBlending }); gm.userData.txSurface = false;
+    for (let k = 0; k < 30; k++) { const t = 0.3 + rnd() * 0.7, sp = new THREE.Sprite(gm), s = 0.08 + rnd() * 0.1; sp.scale.set(s, s, 1);
+      sp.position.set(lipW.x + lead.x * t * t + side[0] * (rnd() - 0.5) * 6 * t, top - t * top, lipW.z + lead.y * t * t + side[1] * (rnd() - 0.5) * 6 * t); R.scene.add(sp); }
+    /* steam where it lands: white going peach, rising off the doused span */
+    for (let k = 0; k < 16; k++) { const m = new THREE.SpriteMaterial({ name: 'steam', map: flatPuff, color: k % 2 ? 0xfff2e6 : 0xffd6c4, transparent: true, opacity: 0.35 + rnd() * 0.2, depthWrite: false, fog: false }); m.userData.txSurface = false;
+      const sp = new THREE.Sprite(m), s = 1.8 + rnd() * 3.2; sp.scale.set(s * 1.4, s, 1); sp.position.set(DROP[0] + (rnd() - 0.5) * 7, Math.max(s * 0.5, 0.8 + rnd() * 3.5), DROP[2] + 1 + (rnd() - 0.5) * 2); R.scene.add(sp); } }
+
+  TXT.weather(R, { grime: 0.6, height: 1.1 });
+
+  /* ---- checks ---- */
+  { const rh = CH.rectOf(THREE, R, heli, 0); if (rh[1] + rh[3] / 2 > 520) throw new Error('the helicopter is not in the upper third ' + rh.map(Math.round));
+    const rc = CH.rectOf(THREE, R, crew, 0); if (rc[3] > 1350 / 4) throw new Error('the crew member is not small ' + rc.map(Math.round));
+    const dk = document.querySelector('.dek').getBoundingClientRect(), fy = CH.project(THREE, R, [-30, 0, 0])[1]; if (dk.bottom > fy - 20) throw new Error('dek runs into the fire line');
+    document.body.dataset.heroRect = rh.map(Math.round).join(','); }
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+  const cx = document.getElementById('art').getContext('2d'); cx.scale(2, 2); cx.drawImage(gl, 0, 0, 1080, 1350);
+  CH.seat(cx, { a: 0.34, fade: 200 });
+  CH.seat(cx, { sel: '.src', a: 0.4, fade: 90 });
+  CH.seat(cx, { sel: '.tx-site', a: 0.5, fade: 90 });
+  CH.seat(cx, { sel: '.count', a: 0.32, fade: 140 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.4, height: 200 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

@@ -19,12 +19,12 @@
   "recent_lists_note": "These three lists are the exclusions handed to the caption room and they were hand-kept. On 2026-08-20 the fourth panel found structures_recent reading [\"ledger\", \"pivot\", \"question and answer\"] when the last three shipped structures were [\"ledger\", \"two columns\", \"question and answer\"], so it dropped a structure that IS off the table and held one that is not. Wrong in both directions from one hand edit. They are now recomputed from entries and are ordered OLDEST FIRST, matching the entries list, and scripts/carousel/caption_check.py should derive them rather than read them. That is an upgrade-lane change and it is written into this run's proposals."
  },
  "opening_moves_recent": [
-  "the quiet decision",
   "the deadline",
   "the object",
   "the number that is wrong",
   "the place",
-  "the plain question"
+  "the plain question",
+  "the who"
  ],
  "entries": [
   {
@@ -1833,15 +1833,34 @@
    ],
    "critic_note": "Two candidates, the who against the date. The critic took the who. The panel asked that the AI purpose be tied to the verification requirement and that the signature's representation include the review, and both were made.",
    "move_note": "Opens on the court changing what signing means and the comment's AI purpose, walks the clock from June 26th to December 4th, states what a signature says from January 1st, and closes on the State Bar email and a question about who checks the citations in 23 days."
+  },
+  {
+   "date": "2026-12-11",
+   "carousel_no": 100,
+   "opening_move": "the before and after",
+   "structure": "Ledger",
+   "closing_move": "ask the one question the decision leaves open",
+   "first_line": "Wind and smoke too often keep the aircraft down. On December 8th in Bryan, autonomy went up.",
+   "words": 143,
+   "commas": 4,
+   "commas_per_100w": 2.8,
+   "chars": 901,
+   "hashtags": [
+    "#SAFERTexas",
+    "#TexasPanhandle",
+    "#RELLIS"
+   ],
+   "critic_note": "Two candidates. The critic took B and asked for edits, which were made. The round 2 panel asked that wind be restored beside smoke in the opener, and it was.",
+   "move_note": "Opens on the aircraft kept down and autonomy going up, lays out the test, the program and the money, then the hangar and the 2028 plan, and closes on whether any of it flies over the next Panhandle fire."
   }
  ],
  "structures_recent": [
-  "Ladder",
   "Pivot",
-  "Question and answer"
+  "Question and answer",
+  "Clock"
  ],
  "closing_moves_recent": [
-  "point at the record, plainly, without a call to action"
+  "name what happens next and when"
  ],
  "_derived_note": "opening_moves_recent, structures_recent and closing_moves_recent are DERIVED by out/<date>/update_ledgers.py every run, by ledger_check.windows() and ledger_check's own slice of the entries before the newest date. They were hand-maintained until 2026-09-10 and had drifted, which mis-briefed the caption room on that run: the list said Ledger was excluded when it was not, and never mentioned Two columns or the close no. 19 actually shipped."
 }

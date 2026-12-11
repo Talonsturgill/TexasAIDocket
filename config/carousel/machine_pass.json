@@ -1,48 +1,48 @@
 {
- "last_pass": "2026-12-09",
+ "last_pass": "2026-12-11",
  "themes": [
   {
-   "theme": "primitive or low-poly model where a kit model belongs, with kit-people-cartoon-at-table-range (queue repeat 3) and kit-person-reads-as-mannequin-within-two-metres (repeat 12)",
-   "runs": 7,
-   "rounds": 16,
+   "theme": "primitive or low-poly model where a kit model belongs",
+   "runs": 5,
+   "rounds": 11,
    "action": "fixed",
-   "what": "handDetail 'near' in assets/js/kit/people.js at no. 99 frame 9's named fix (bridge the wrist), knuckles without beads; kit_hand_check NEAR. Face, hair and the artist brief stay open."
+   "what": "Kit card_catalog in assets/js/kit/interior.js at no. 97 frame 9's named fixes, with kit_catalog_check.mjs (queue drawer-cabinet-reads-short-on-posts)."
   },
   {
-   "theme": "accent-hex-drifts-under-the-light (queue repeat 2, nos. 96, 97, 99)",
-   "runs": 3,
-   "rounds": null,
-   "action": "fixed",
-   "what": "layout_check names what the accent rendered as when it misses presence; the emissive floor stays open."
-  },
-  {
-   "theme": "art-preflight-has-no-cap-route (queue repeat 2, nos. 95, 96, 97, 99)",
+   "theme": "largest object unmodelled (slab, bare wall, clean clay)",
    "runs": 4,
-   "rounds": null,
-   "action": "escalated",
-   "what": "A ruling, UPGRADE_BACKLOG 2026-12-09 item 3."
+   "rounds": 9,
+   "action": "fixed",
+   "what": "The same lift: the cabinet no. 97 built as a one bay box is now a full carcass with face frame, fronts and plinth."
   },
   {
    "theme": "no contact, dirt or grime where things meet the ground",
-   "runs": 7,
-   "rounds": 17,
-   "action": "deferred",
-   "what": "Per-frame composition; the contact helper is assets/js/txthree.js, human."
+   "runs": 5,
+   "rounds": 12,
+   "action": "escalated",
+   "what": "For the cabinet, fixed by the lift (glides at y 0, a carried drawer). In general 35 of 45 shipped slides call TXT.contact and judges still name floating subjects; UPGRADE_BACKLOG 2026-12-11 item 3 (assets/js/txthree.js, human)."
   },
   {
    "theme": "type sitting on or fighting the art",
-   "runs": 7,
-   "rounds": 14,
+   "runs": 5,
+   "rounds": 10,
    "action": "deferred",
-   "what": "Its seat helper is assets/js/txlook.js, human; the strike root fix is UPGRADE_BACKLOG 2026-12-08 item 2."
+   "what": "Seat helper is assets/js/txlook.js, human; strike root fix UPGRADE_BACKLOG 2026-12-08 item 2."
+  },
+  {
+   "theme": "weekly pass due daily on stale repeat offenders (20 open, none met since the 2026-12-09 pass)",
+   "runs": null,
+   "rounds": null,
+   "action": "fixed",
+   "what": "machine_due.py counts a repeat offender only when its line carries a date after the last pass."
   },
   {
    "theme": "story_and_stakes lowest criterion",
-   "runs": 5,
+   "runs": 4,
    "rounds": null,
    "action": "deferred",
    "what": "Selection and copy, the routine's prompt (research-story-texas-stake-thin)."
   }
  ],
- "note": "Written by the weekly machine pass (prompts/daily_routine.md Phase 17) when it ships. Read by scripts/carousel/machine_due.py. Theme counts are from out/2026-12-09/week_digest.md, seven shipped runs. A queue theme's run count is the distinct decks its queue line names; its rounds were not counted."
+ "note": "Written by the weekly machine pass (prompts/daily_routine.md Phase 17) when it ships. Read by scripts/carousel/machine_due.py. Theme counts are from out/2026-12-11/week_digest.md, five shipped runs, all five already in the 2026-12-09 pass's digest."
 }

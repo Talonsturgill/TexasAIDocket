@@ -1,6 +1,6 @@
 # Governor Abbott directs the utility commission and ERCOT to audit every data center in the interconnection queue before any advances
 
-Governor Greg Abbott issued a directive on August 3rd, 2026. It tells the Public Utility Commission of Texas and ERCOT to run a verification and audit of every data center moving through the interconnection process. The audit must finish before any data center project moves forward. The directive names five things the agencies must obtain from each project. They are public financial assistance received or expected. They are whether the project brings its own power and whether it brings and reuses its own water. They are what it does to reduce effects on neighbors and who owns and controls it. The letter states the queue at approximately 474 gigawatts and puts the data center share of new power requests at approximately 90 percent. It gives a reason. Some data centers did not answer the commission's own survey of water and power use.
+Governor Greg Abbott issued a directive on August 3rd, 2026. It tells the Public Utility Commission of Texas and ERCOT to run a verification and audit of every data center moving through the interconnection process. The audit must finish before any data center project moves forward. The directive names five things the agencies must obtain from each project. They are public financial assistance received or expected. They are whether the project brings its own power and whether it brings and reuses its own water. They are what it does to reduce effects on neighbors and who owns and controls it. The letter states the queue at approximately 474 gigawatts and puts the data center share of new power requests at approximately 90 percent. It gives a reason. Some data centers did not answer the commission's own survey of water and power use. ERCOT filed its verification and audit report on December 10th, 2026. It found 234 conditionally classified large loads qualified for Batch Zero and 18 disqualified. The most common failings were site control, ordered long-lead equipment, a binding end-use customer agreement and posted financial security. A disqualified load may seek a future batch study. The commission takes up the report on December 17th.
 
 - Topic: data-centers
 - Decided by: Office of the Texas Governor (governor)
@@ -9,7 +9,7 @@ Governor Greg Abbott issued a directive on August 3rd, 2026. It tells the Public
 - Public access: Public meeting
 - Take part: https://gov.texas.gov/uploads/files/press/Thomas_Gleeson_Pablo_Vegas_Data_Centers_Directive_Letter_to_PUCT_ERCOT_August_2026_.pdf
 
-- Last checked: 2026-12-09
+- Last checked: 2026-12-11
 
 ## Dates
 
@@ -19,6 +19,7 @@ Governor Greg Abbott issued a directive on August 3rd, 2026. It tells the Public
 - 2026-08-20 · ordered: Commission order granting the good cause exceptions, filed in Project No. 59142
 - 2026-08-31 · statutory deadline: Date the grid operator asked to conditionally classify large loads by, in place of the August 7th deadline
 - 2026-12-10 · statutory deadline: Both the eligibility verification report and the community impact review report are to be filed
+- 2026-12-10 · filed: ERCOT's Batch Zero eligibility verification and audit report filed
 - 2026-12-17 · hearing: Commission open meeting that takes up the two reports
 
 ## How this decision moved
@@ -70,6 +71,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-06 · ERCOT's update to the utility commission still targets a final community impact report on December 10th. The Governor's own pages are closed to rereading, so the directive stands on its earlier reading.
 - 2026-12-08 · ERCOT's filings still describe the audit the Governor ordered and the community impact report it owes the utility commission. The Governor's own pages remain closed to rereading.
 - 2026-12-09 · ERCOT's filings to the utility commission still describe the audit the Governor ordered and the community impact report it owes. The Governor's own pages remain closed to rereading, and the archived filing whose spreadsheet the record quotes was not reopened.
+- 2026-12-11 · ERCOT filed the audit report on December 10th. It qualifies 234 large loads for Batch Zero and disqualifies 18, and the commission takes it up on December 17th.
 
 ## Evidence
 
@@ -242,4 +244,28 @@ Source (primary_official): https://www.ercot.com/files/docs/2026/11/05/Community
 > ERCOT is targeting a published final report on December 10, 2026.
 
 Source (primary_official): https://www.ercot.com/files/docs/2026/11/05/Community-Impact-RFI-PUC-Update.pdf
+
+### ERCOT's verification found 234 conditionally classified large loads qualified for Batch Zero and 18 disqualified.
+
+> 234 Large Loads conditionally classified in the Batch Zero Process are qualified for inclusion and 18 are disqualified
+
+Source (primary_official): https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf
+
+### The most common deficiencies were site control, ordered long-lead equipment, a binding end-use customer agreement and posted financial security.
+
+> The most common eligibility deficiencies identified in the Batch Zero Verification were the ILLE’s inability to demonstrate according to the Planning Guide requirements and deadlines: site control
+
+Source (primary_official): https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf
+
+### A disqualified large load may seek interconnection through a future batch study.
+
+> Large Loads disqualified from Batch Zero may seek interconnection through a future batch study.
+
+Source (primary_official): https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf
+
+### ERCOT will answer the commission's questions on the report at the December 17th, 2026 open meeting.
+
+> will be available to answer the Commission’s questions at the December 17, 2026 Open Meeting.
+
+Source (primary_official): https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf
 

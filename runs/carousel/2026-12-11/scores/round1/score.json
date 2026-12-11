@@ -1,0 +1,227 @@
+{
+ "weighted_score": 6.936,
+ "judges": [
+  6.78,
+  7.41,
+  6.72
+ ],
+ "spread": 0.69,
+ "criteria": {
+  "artwork_craft": {
+   "score": 6.8,
+   "weight": 0.22,
+   "judges": [
+    7.0,
+    6.8,
+    6.5
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.5,
+   "weight": 0.12,
+   "judges": [
+    7.5,
+    7.8,
+    7.5
+   ]
+  },
+  "claim_integrity": {
+   "score": 7.0,
+   "weight": 0.2,
+   "judges": [
+    6.0,
+    7.5,
+    7.0
+   ]
+  },
+  "story_and_stakes": {
+   "score": 6.5,
+   "weight": 0.16,
+   "judges": [
+    6.5,
+    7.5,
+    6.5
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.5,
+    6.5
+   ]
+  },
+  "voice": {
+   "score": 6.5,
+   "weight": 0.1,
+   "judges": [
+    6.5,
+    7.3,
+    6.5
+   ]
+  },
+  "variety": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    8.0,
+    6.5
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 1 refused on the threshold, not on a fault, and scored 6.78 against a 8.0 bar. That dissent is carried in the median",
+  "judge 2 refused on the threshold, not on a fault, and scored 7.41 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 6.72 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 1,
+   "score": 6.78,
+   "reason": "judge 1 refused on the threshold, not on a fault, and scored 6.78 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 2,
+   "score": 7.41,
+   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.41 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 3,
+   "score": 6.72,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 6.72 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "contested": [
+  "claim_integrity",
+  "variety"
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 8,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "A generic quadcopter on dirt; nothing shows the appropriation or the two fiscal years.",
+     "fix": "A measured subject for the appropriation split into two equal FY26 and FY27 halves at a declared scale, the mint path entering it."
+    },
+    {
+     "judge": 2,
+     "problem": "Two mint loops over a flat dark blob carry no decodable meaning; pale vertical smear; dark type plates on the bright field.",
+     "fix": "Delete the blob and the smear and make the mint a single lit trail arcing down to the drone's landing point."
+    },
+    {
+     "judge": 3,
+     "problem": "Plastic toy drone, mint ellipses read as chart annotation, grey violet haze up top.",
+     "fix": "A single curling flight trail landing at the drone, carbon arms, glass gimbal, dust on the motor bells."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "No subject owns the frame; small scattered craft; a purple smudge at lower left; footer wash as dark ovals.",
+     "fix": "Drop the camera to about 40 m so the helicopter fills the upper left half, other craft at true relative size along their paths, remove the smudge and ovals."
+    },
+    {
+     "judge": 3,
+     "problem": "Small toy models scattered on a flat yellow field, dark blotches in the bottom corners.",
+     "fix": "Lower oblique so helicopter and engine read larger, a graded footer wash instead of corner blotches."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "A stock laptop with a pointing finger reads as person using laptop, not a shared fire picture.",
+     "fix": "Show the range from above with each craft and crew tied by lines to one shared ground station."
+    },
+    {
+     "judge": 3,
+     "problem": "Upper right half a blurred information free truck wall, the drone cropped and blurred, malformed curled fingers.",
+     "fix": "Pull back so laptop and gloved hand sit in the lower half with the range, helicopter and drones in focus behind, the hand flat on the tailgate."
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Headline runs into the woman figure; toy grade helicopter; mint only a stray comet at the right edge.",
+     "fix": "Move the two team members right of x 1150 so the headline sits on clear grass, model the four blade rotor head with droop, draw the mint as a ribbon trailing from the tail across the sky."
+    },
+    {
+     "judge": 3,
+     "problem": "The named Black Hawk is a primitive blob fuselage with flat window decals, the frame's largest object.",
+     "fix": "A UH-60 silhouette with twin engine humps, cranked tail boom, canted tail rotor and wheeled gear, reused on 4, 6 and 7."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Helicopter under a sixth of the frame height; stations pinhead sized; kicker and counter in floating ovals.",
+     "fix": "Lower and tighten the oblique so helicopter and bucket fill a third of the frame height, seat kicker and counter on a gradient wash across the sky band."
+    },
+    {
+     "judge": 3,
+     "problem": "Helicopter and stations small on a large empty plain; dark smudged washes behind kicker and counter.",
+     "fix": "Lower and closer so helicopter and bucket fill the right half, stations receding along the route, a soft graded sky wash for the type."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Constant width mint stroke in front of the columns stopping short of the pad centre; flat red steel; stamped billboard trees.",
+     "fix": "Route the path behind the near columns, taper it to the pad's centre glow, and light the steel so joists show a lit face and a shadow face."
+    },
+    {
+     "judge": 2,
+     "problem": "Billboard trees stamped from one tree; straight constant width mint stroke in front of the columns stopping at the ring rim.",
+     "fix": "Instanced 3D post oaks, and the mint as a descending curved ribbon behind the front columns touching down at the pad centre."
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The flame front is flat vertical cards with straight tops.",
+     "fix": "Layered ragged topped emissive flame volumes varying in height with ground glow."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 1,
+ "rounds": 1,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 1,
+ "rung": 8.0,
+ "work_order": "no judge found a hard fail, and the median 6.936 is under this round's rung of 8.0. KEEP EDITING: fix the judges' named defects, re-render and re-score. At the round cap the finished deck ships whatever it scored. Start with the frames the judges charge the art for, in this order, slides 8, 4, 5, 3, 6, 9, 7 (`artwork_weakest_frames`), one concrete change each",
+ "craft_floor": "pending, because a deck under its rung is sent back by the work order first"
+}

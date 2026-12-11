@@ -1,0 +1,371 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-11, frame 5 of 9, ONE PICTURE FOR EVERYONE. A 50 mm close at tailgate height on the RELLIS apron:
+     a silver laptop on the dusty dropped tailgate of a violet crew pickup, a kneeling crew member's yellow sleeve and bare
+     hand reaching in from the right to rest flat on the gate beside it, the map of the range on its screen. The screen
+     carries FIG.craft_kinds routes, one per kind of craft in the combined system, counted in code: the flown ones white, the
+     ground vehicle's a sand dash, and no mint accent anywhere on this frame. Far behind,
+     soft in the lens, the unmarked helicopter flies over the range: one view on the ground and in the
+     air. Honey key low from the left behind the gate, violet in the shade, a peach horizon. Her face is never in frame.
+     No legible text, logo, numeral, livery or tail number in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:500px; top:130px; width:500px; text-align:right; letter-spacing:0.012em">One common operational picture was meant to direct every team and asset.</h1>
+<p class="dek" data-follow="18" style="left:560px; width:440px; font-size:25px; line-height:1.36; text-align:right">A network and communications platforms were there to provide it.</p>
+<script>window.FIG = {"craft_kinds": 4};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-11-firewatch-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 40;                        /* a 50 mm lens on a portrait frame */
+const KEY = { az: -55, el: 22 };       /* the deck's sun bearing, low: from behind the gate on the frame's left */
+const FOCUS_SCR = [520, 900];          /* where the laptop's screen centre lands */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "One picture for everyone", counter: "05 / 09", src: "c8", fit: { min: 46, max: 56, maxLines: 4 } });
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+  /* ---- HONEST: the screen draws one route per kind of craft, read from FIG and counted back ---- */
+  const FIG = window.FIG, NK = FIG.craft_kinds;
+  if (Object.keys(FIG).length !== 1) throw new Error('frame 5 carries exactly one figure, craft_kinds');
+  if (!(Number.isInteger(NK) && NK > 0 && NK <= 6)) throw new Error('FIG.craft_kinds is not a small count: ' + NK);
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.02, far: 5000, fog: 0.0016, exposure: 1.0 });
+  const world = Object.assign({}, TXT.worlds.v2wonder, { zenith: 0x1d3cb0, horizon: 0x86a8ff, haze: 0xffb48a, clouds: 0.22 });
+  TXT.sky(R, world);
+  TXT.ground(R, { surface: 'grass', size: 3000, tile: 6, seed: 1211, color: 0xc4a258 });
+  const rnd = CH.rng(CH.SEED + 5);
+  const NEAR = new THREE.Group(); R.scene.add(NEAR);     /* the things at the lens's focus, for the depth pass */
+
+  /* ---- THE TRUCK: the kit's violet crew pickup, nose to -z, its own tailgate taken off and laid down open ---- */
+  const truck = K.make('pickup', { color: 0x221c55, metallic: 0.6, trim: 'work', seed: 5 });
+  truck.rotation.y = Math.PI; truck.position.set(0, 0, 0); R.scene.add(truck); truck.updateMatrixWorld(true);
+  const tbb = new THREE.Box3().setFromObject(truck), rearMax = tbb.max.z;
+  const gone = [], gateBox = new THREE.Box3();
+  truck.traverse((m) => {
+    if (!m.isMesh) return;
+    const b = new THREE.Box3().setFromObject(m), c = b.getCenter(V()), s = b.getSize(V());
+    const panel = s.x > 1.0 && s.z < 0.16 && Math.abs(c.x) < 0.3 && c.y > 0.62 && c.y < 1.45 && c.z > rearMax - 0.26;
+    const badge = s.x < 0.42 && s.z < 0.06 && Math.abs(c.x) < 0.06 && c.y > 0.85 && c.y < 1.25 && c.z > rearMax - 0.16;
+    if (panel || badge) { gone.push(m); if (panel) gateBox.union(b); }
+  });
+  if (gone.length < 2) throw new Error('the pickup tailgate was not found: ' + gone.length);
+  gone.forEach((m) => m.parent.remove(m));
+  /* the black bed rail caps run straight through the headline's line in this crop, so they are left off; the painted rail stays */
+  { const caps = []; truck.traverse((m) => { if (!m.isMesh) return; const b = new THREE.Box3().setFromObject(m), c = b.getCenter(V()), z = b.getSize(V());
+      if (z.y < 0.06 && c.y > 1.28 && c.y < 1.45 && z.z > 0.5) caps.push(m); }); caps.forEach((m) => { m.visible = false; }); }
+  /* the tail lamp housings in the body's violet, so the soft lamp block behind the headline holds no dark slab */
+  { const lampBody = K.mat('violet-paint-lamp', { color: 0x2c2468, metalness: 0.45, roughness: 0.38, clearcoat: 0.7 }, true);
+    truck.traverse((m) => { if (m.isMesh && m.material && /pk-lamp|pk-reflector|pk-red|lamp-cover|chrome/.test(m.material.name || '')) m.visible = false;   /* the tail lamp sits behind the headline in this crop, so it is left off; its housing would strike the type */ }); }
+  const ZR = gateBox.max.z, GW = gateBox.max.x - gateBox.min.x, GD = 0.64, GT = 0.058, GY = 0.632;   /* hinge line, gate width, depth, thickness, centre height */
+  const TOP = GY + GT / 2;
+
+  /* the gate's inner face: violet paint, stamped ribs, caliche dust drifted along them, a swipe where the laptop slid */
+  const gateTex = CH.canvasTex(THREE, 2048, 1024, (g, w, h) => {
+    const r = CH.rng(511);
+    g.fillStyle = '#3a3080'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 900; k++) { const x = r() * w, y = r() * h, rr = 10 + r() * 70, gr = g.createRadialGradient(x, y, 0, x, y, rr);
+      const c = r() < 0.5 ? '238,214,178' : '200,170,140'; gr.addColorStop(0, 'rgba(' + c + ',' + (0.05 + r() * 0.16).toFixed(2) + ')'); gr.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+    /* dust lies thick in the troughs between ribs (ribs run across the gate, along u) */
+    for (let i = 0; i < 6; i++) { const y = (i + 0.5) / 6 * h; const gr = g.createLinearGradient(0, y - 70, 0, y + 70);
+      gr.addColorStop(0, 'rgba(232,206,170,0)'); gr.addColorStop(0.42, 'rgba(232,206,170,0.42)'); gr.addColorStop(0.5, 'rgba(240,220,186,0.55)'); gr.addColorStop(0.58, 'rgba(232,206,170,0.42)'); gr.addColorStop(1, 'rgba(232,206,170,0)');
+      g.fillStyle = gr; g.fillRect(0, y - 70, w, 140); }
+    for (let k = 0; k < 26000; k++) { g.fillStyle = 'rgba(' + (r() < 0.7 ? '244,226,196' : '40,32,96') + ',' + (r() * 0.35).toFixed(3) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 2.5, 1 + r() * 2.5); }
+    /* finger swipes and a wiped arc through the dust */
+    g.lineCap = 'round';
+    for (let k = 0; k < 9; k++) { g.strokeStyle = 'rgba(52,42,120,' + (0.35 + r() * 0.3).toFixed(2) + ')'; g.lineWidth = 8 + r() * 12; g.beginPath(); const x = w * (0.45 + r() * 0.4), y = h * (0.2 + r() * 0.6); g.moveTo(x, y); g.quadraticCurveTo(x + 60 + r() * 120, y + (r() - 0.5) * 80, x + 160 + r() * 260, y + (r() - 0.5) * 120); g.stroke(); }
+    g.strokeStyle = 'rgba(50,40,118,0.45)'; g.lineWidth = 90; g.beginPath(); g.arc(w * 0.62, h * 0.5, 300, -0.9, 1.1); g.stroke();
+    for (let k = 0; k < 60; k++) { g.strokeStyle = 'rgba(250,236,210,' + (0.06 + r() * 0.12).toFixed(2) + ')'; g.lineWidth = 1 + r() * 2; g.beginPath(); const x = r() * w, y = r() * h; g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 160, y + (r() - 0.5) * 20); g.stroke(); }
+  });
+  const gatePaint = new THREE.MeshPhysicalMaterial({ name: 'violet-paint-dusty', color: 0xffffff, map: gateTex, roughness: 0.62, metalness: 0.15, clearcoat: 0.25, clearcoatRoughness: 0.6 });
+  gatePaint.userData.txSurface = 'paint';
+  const bodyPaint = K.mat('violet-paint', { color: 0x221c55, metalness: 0.5, roughness: 0.35, clearcoat: 0.8, clearcoatRoughness: 0.2 }, true);
+  const trimBlack = K.mat('trim-plastic', { color: 0x2a2230, roughness: 0.7, metalness: 0 }, true);
+  const steelCable = K.mat('galv-steel-cable', { color: 0xc9c4ba, metalness: 1, roughness: 0.35 }, true);
+  const gate = new THREE.Group();
+  { const slab = TXT.roundedBox(GW, GT, GD, 0.014, bodyPaint); slab.position.set(0, GY, ZR + GD / 2); gate.add(slab);
+    /* the inner face as its own skin, so its paint and dust map lie on top */
+    const face = TXT.roundedBox(GW - 0.03, 0.006, GD - 0.04, 0.003, gatePaint); face.position.set(0, TOP - 0.002, ZR + GD / 2); gate.add(face);
+    /* stamped ribs running across the gate */
+    const ribTex = CH.canvasTex(THREE, 1024, 64, (g, w, h) => { const r = CH.rng(77); g.fillStyle = '#40358a'; g.fillRect(0, 0, w, h);
+      for (let k = 0; k < 9000; k++) { g.fillStyle = 'rgba(' + (r() < 0.8 ? '236,214,180' : '200,168,130') + ',' + (0.15 + r() * 0.5).toFixed(2) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 3, 1 + r() * 3); }
+      for (let k = 0; k < 30; k++) { g.fillStyle = 'rgba(67,56,143,0.7)'; g.fillRect(r() * w, 0, 6 + r() * 30, h); } });
+    const ribDust = new THREE.MeshPhysicalMaterial({ name: 'violet-paint-caliche-dust', color: 0xffffff, map: ribTex, roughness: 0.8, metalness: 0.05 }); ribDust.userData.txSurface = 'paint';
+    for (let i = 0; i < 5; i++) { const z = ZR + 0.02 + (i + 1) / 6 * (GD - 0.04);
+      const rib = TXT.roundedBox(GW - 0.14, 0.009, 0.036, 0.0045, ribDust); rib.position.set(0, TOP + 0.002, z); gate.add(rib); }
+    /* the black cap on its far edge, once the top of the gate */
+    const cap = TXT.roundedBox(GW - 0.01, GT + 0.008, 0.03, 0.012, trimBlack); cap.position.set(0, GY, ZR + GD - 0.004); gate.add(cap);
+    /* the latch at each end of the cap: a black housing and a chrome striker bolt, and its striker on the bed wall */
+    const chrome = K.mat('chrome-steel', { color: 0xe6e8ec, metalness: 1, roughness: 0.16 }, true);
+    for (const s of [-1, 1]) { const lh = TXT.roundedBox(0.04, GT - 0.006, 0.07, 0.008, trimBlack); lh.position.set(s * (GW / 2 - 0.006), GY, ZR + GD - 0.05); gate.add(lh);
+      const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.03, 14), chrome); bolt.rotation.z = Math.PI / 2; bolt.position.set(s * (GW / 2 + 0.012), GY + 0.004, ZR + GD - 0.05); gate.add(bolt); }
+    /* a stamped handle pocket in the cap's outer face */
+    { const hp = TXT.roundedBox(0.22, GT - 0.02, 0.012, 0.006, trimBlack); hp.position.set(0, GY, ZR + GD + 0.008); gate.add(hp); }
+    /* hinge barrels at the corners */
+    for (const s of [-1, 1]) { const hb = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.08, 18), trimBlack); hb.rotation.z = Math.PI / 2; hb.position.set(s * (GW / 2 - 0.05), GY - 0.01, ZR + 0.01); gate.add(hb); }
+    /* no support cable drawn: a cable sliced the frame (the gate rests on its hinges in this crop) from the bed walls' rear corners to the gate's far corners */
+    for (const s of []) { const a = V(s * (GW / 2 + 0.02), 1.12, ZR - 0.02), b = V(s * (GW / 2 - 0.01), GY + 0.01, ZR + GD - 0.05);
+      const mid = a.clone().lerp(b, 0.5); mid.y -= 0.01;
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([a, mid, b]), 24, 0.0045, 8, false), steelCable); gate.add(tube);
+      const ft = TXT.roundedBox(0.03, 0.02, 0.03, 0.006, trimBlack); ft.position.copy(b); gate.add(ft); }
+  }
+  NEAR.add(gate);
+
+  /* ---- THE LAPTOP: the kit's 14 in aluminium laptop, its display repainted with the map of the range ---- */
+  const SW = 1024, SH = 640;
+  const P = (u, v) => [u * SW, v * SH];
+  /* four routes, one per kind of craft in the combined system: drones, fixed wing, the helicopter, ground vehicles */
+  /* four routes, one per kind of craft, each from its own start point and converging on the staked target (uv 0.64 to 0.76) */
+  const ROUTES = [
+    { kind: 'drone', mark: 'ring', pts: [[0.06, 0.74], [0.26, 0.66], [0.46, 0.58], [0.64, 0.50]] },
+    { kind: 'fixed wing', mark: 'chev', pts: [[0.80, 0.09], [0.81, 0.19], [0.77, 0.28], [0.73, 0.33]] },
+    { kind: 'helicopter', mark: 'diamond', offScreen: true, pts: [[0.30, 0.07], [0.36, 0.18], [0.50, 0.27], [0.635, 0.35]] },
+    { kind: 'ground vehicle', mark: 'square', pts: [[0.05, 0.56], [0.30, 0.56], [0.30, 0.46], [0.61, 0.46]], straight: true }
+  ].slice(0, NK);
+  if (ROUTES.length !== NK) throw new Error('the screen draws ' + ROUTES.length + ' routes, FIG.craft_kinds is ' + NK);
+  let drawnRoutes = 0;
+  const screenTex = CH.canvasTex(THREE, SW, SH, (g, w, h) => {
+    const r = CH.rng(905);
+    /* the map: a dusk satellite view in teal and navy, fields, a runway, roads */
+    g.fillStyle = '#123446'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 70; k++) { const x = r() * w, y = r() * h, ww = 60 + r() * 180, hh = 40 + r() * 140;
+      g.fillStyle = ['#1d4a4a', '#245845', '#2b5a3c', '#1a3e52', '#305e48', '#3a5f40'][Math.floor(r() * 6)]; g.save(); g.translate(x, y); g.rotate((r() - 0.5) * 0.25); g.fillRect(-ww / 2, -hh / 2, ww, hh); g.restore(); }
+    for (let k = 0; k < 4000; k++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? '10,30,40' : '90,140,130') + ',' + (r() * 0.25).toFixed(2) + ')'; g.fillRect(r() * w, r() * h, 2, 2); }
+    /* soft relief: a hillshade of broad light and shadow lobes, lit from the upper left */
+    for (let k = 0; k < 26; k++) { const x = r() * w, y = r() * h, rr = 60 + r() * 140;
+      for (const [dx, dy, c] of [[-0.25, -0.25, '190,230,210'], [0.25, 0.25, '4,14,26']]) { const gr = g.createRadialGradient(x + dx * rr, y + dy * rr, 0, x + dx * rr, y + dy * rr, rr);
+        gr.addColorStop(0, 'rgba(' + c + ',0.16)'); gr.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = gr; g.fillRect(x - 2 * rr, y - 2 * rr, 4 * rr, 4 * rr); } }
+    /* the caliche road: a pale cream ribbon winding across the range to the target */
+    g.lineCap = 'round'; g.strokeStyle = 'rgba(80,60,40,0.35)'; g.lineWidth = 20; g.beginPath(); g.moveTo(0, h * 0.86); g.bezierCurveTo(w * 0.25, h * 0.80, w * 0.38, h * 0.95, w * 0.55, h * 0.78); g.bezierCurveTo(w * 0.66, h * 0.66, w * 0.70, h * 0.58, w * 0.71, h * 0.49); g.stroke();
+    g.strokeStyle = '#e6d3ae'; g.lineWidth = 13; g.stroke();
+    g.strokeStyle = 'rgba(160,190,200,0.32)'; g.lineWidth = 4;
+    [[[0, 0.56], [0.3, 0.56], [0.3, 0.46], [1, 0.46]], [[0.58, 0.07], [0.6, 1]]].forEach((ln) => { g.beginPath(); ln.forEach((p, i) => { const q = P(p[0], p[1]); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }); g.stroke(); });
+    /* the runway: two pale strips crossing */
+    g.fillStyle = 'rgba(150,172,180,0.5)'; g.save(); g.translate(w * 0.36, h * 0.74); g.rotate(-0.12); g.fillRect(-170, -5, 340, 10); g.restore();
+    /* the staked target zone: an amber dashed square with soft hatch */
+    g.save(); g.translate(w * 0.70, h * 0.41); g.rotate(0.12);
+    g.fillStyle = 'rgba(255,150,70,0.22)'; g.fillRect(-60, -46, 120, 92);
+    g.fillStyle = '#ffb066'; for (const [sx, sy] of [[-60, -46], [60, -46], [60, 46], [-60, 46]]) { g.beginPath(); g.arc(sx, sy, 6, 0, 6.283); g.fill(); }   /* its stakes */
+    g.setLineDash([12, 8]); g.strokeStyle = '#ffa04a'; g.lineWidth = 4; g.strokeRect(-60, -46, 120, 92); g.setLineDash([]); g.restore();
+    /* the routes, each with a soft glow, a crisp line and its craft mark */
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    ROUTES.forEach((rt) => {
+      const pts = rt.pts.map((p) => P(p[0], p[1]));
+      const trace = () => { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+        if (rt.straight) pts.slice(1).forEach((p) => g.lineTo(p[0], p[1]));
+        else { for (let i = 1; i < pts.length - 1; i++) { const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2; g.quadraticCurveTo(pts[i][0], pts[i][1], mx, my); } const e = pts[pts.length - 1]; g.lineTo(e[0], e[1]); } };
+      /* flown routes in the accent (the path the autonomy flies), the ground vehicle's track a sand dash */
+      const flown = rt.kind !== 'ground vehicle', ink = flown ? '#36F1CD' : '#f2d7a6', glow = flown ? 'rgba(54,241,205,0.28)' : 'rgba(242,215,166,0.2)';
+      g.strokeStyle = glow; g.lineWidth = 22; trace(); g.stroke();
+      g.strokeStyle = ink; g.lineWidth = 7; if (!flown) g.setLineDash([18, 12]); trace(); g.stroke(); g.setLineDash([]);
+      const e = pts[pts.length - 1], b = pts[pts.length - 2], a = Math.atan2(e[1] - b[1], e[0] - b[0]);
+      g.save(); g.translate(e[0], e[1]); g.rotate(a); g.fillStyle = '#ffffff'; g.strokeStyle = rt.kind === 'ground vehicle' ? '#f2d7a6' : '#36F1CD'; g.lineWidth = 5;
+      if (rt.mark === 'ring') { g.beginPath(); g.arc(0, 0, 15, 0, 6.283); g.fill(); g.stroke(); g.beginPath(); g.moveTo(-9, 0); g.lineTo(9, 0); g.moveTo(0, -9); g.lineTo(0, 9); g.strokeStyle = '#123446'; g.lineWidth = 3; g.stroke(); }
+      else if (rt.mark === 'chev') { g.beginPath(); g.moveTo(20, 0); g.lineTo(-14, -15); g.lineTo(-6, 0); g.lineTo(-14, 15); g.closePath(); g.fill(); g.stroke(); }
+      else if (rt.mark === 'diamond') { g.beginPath(); g.moveTo(20, 0); g.lineTo(0, -16); g.lineTo(-20, 0); g.lineTo(0, 16); g.closePath(); g.fill(); g.stroke(); }
+      else { g.fillRect(-13, -13, 26, 26); g.strokeRect(-13, -13, 26, 26); }
+      g.restore();
+      /* its own start point: a hollow dot */
+      if (!rt.offScreen) { g.beginPath(); g.arc(pts[0][0], pts[0][1], 11, 0, 6.283); g.fillStyle = '#123446'; g.fill(); g.lineWidth = 5; g.strokeStyle = rt.kind === 'ground vehicle' ? '#f2d7a6' : '#36F1CD'; g.stroke(); };
+      drawnRoutes++;
+    });
+    /* the platform's chrome, wordless: a top bar of rounded blocks and a side rail of rows */
+    g.fillStyle = 'rgba(8,22,34,0.86)'; g.fillRect(0, 0, w, 44);
+    for (let i = 0; i < 6; i++) { g.fillStyle = i === 0 ? 'rgba(246,248,255,0.8)' : 'rgba(170,200,214,0.42)'; g.beginPath(); g.roundRect(18 + i * 70, 14, 52, 16, 8); g.fill(); }
+    g.fillStyle = 'rgba(8,22,34,0.78)'; g.fillRect(w - 150, 44, 150, h - 44);
+    for (let i = 0; i < NK; i++) { g.fillStyle = 'rgba(246,248,255,0.85)'; g.beginPath(); g.arc(w - 128, 84 + i * 46, 9, 0, 6.283); g.fill();
+      g.fillStyle = 'rgba(190,214,224,0.4)'; g.beginPath(); g.roundRect(w - 110, 78 + i * 46, 80 - i * 7, 12, 6); g.fill(); }
+    g.fillStyle = 'rgba(190,214,224,0.25)'; for (let i = 0; i < 5; i++) { g.beginPath(); g.roundRect(w - 132, 300 + i * 34, 104 - (i % 3) * 18, 10, 5); g.fill(); }
+  });
+  if (drawnRoutes !== NK) throw new Error('the screen texture drew ' + drawnRoutes + ' routes, FIG.craft_kinds is ' + NK);
+  const screenMat = new THREE.MeshStandardMaterial({ name: 'laptop-display', color: 0x050608, roughness: 0.42, metalness: 0.0, emissive: 0xffffff, emissiveMap: screenTex, emissiveIntensity: 1.25 });
+  screenMat.userData.txSurface = false;
+
+  const laptop = K.make('laptop', { open: 112, finish: 'silver', screen: 'dash' });
+  let scr = null; laptop.traverse((m) => { if (m.isMesh && m.geometry && m.geometry.parameters && Math.abs((m.geometry.parameters.width || 0) - 0.296) < 1e-3) scr = m; });
+  if (!scr) throw new Error('laptop display mesh not found');
+  scr.material = screenMat; scr.userData.txBevel = false;
+  const LX = 0.5, LZ = ZR + 0.36, LYAW = 1.25;
+  laptop.rotation.y = LYAW; laptop.updateMatrixWorld(true);
+  { const b = new THREE.Box3().setFromObject(laptop); laptop.position.set(LX, TOP + 0.004 - b.min.y, LZ); }
+  NEAR.add(laptop); laptop.updateMatrixWorld(true);
+  const lid = scr.parent;
+  /* the laptop's own soft violet contact under its feet */
+  { const t = CH.canvasTex(THREE, 128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 8, 64, 64, 62); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.6, 'rgba(255,255,255,0.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(0.38, 0.29), new THREE.MeshBasicMaterial({ name: 'contact-shadow', map: t, color: 0x2a0d48, transparent: true, opacity: 0.75, depthWrite: false }));
+    sh.material.userData.txSurface = false; sh.rotation.set(-Math.PI / 2, 0, -LYAW); sh.position.set(LX, TOP + 0.0035, LZ); sh.renderOrder = 2; NEAR.add(sh); }
+  const onScreen = (u, v, lift) => scr.localToWorld(V((u - 0.5) * 0.296, (0.5 - v) * 0.185, lift || 0));
+  const SCR_C = onScreen(0.5, 0.5);
+
+  /* ---- THE DRONE at rest on the gate, beyond the laptop ---- */
+  const drone = K.make('survey_drone', { color: 0xe9e4da, blur: 0, gimbal: 20, lights: false });
+  drone.rotation.y = 0.6; drone.scale.setScalar(0.62); drone.position.set(-0.05, TOP + 0.002, ZR + 0.47);   /* left off: its arms clipped the frame's left edge as dark bars */   /* a compact survey quad, its arms over the gate */
+
+  /* ---- THE CAMERA: low beside the gate's open end, a little above the laptop, looking across it to the range ---- */
+  const from = [SCR_C.x + 0.56, 0.95, SCR_C.z + 0.14];
+  const sc = [SCR_C.x, SCR_C.y, SCR_C.z];
+  TXT.frame(R, { fov: FOV, from, look: sc });
+  CH.aim(THREE, R, TXT, from, sc, FOCUS_SCR[0], FOCUS_SCR[1], FOV);
+  { /* QUIET BEHIND THE TYPE: small truck fittings (lamps, caps, end pieces) whose image would land behind the headline and dek
+     * are left off, so only the plain painted bed side sits under the type */
+    const tb = ['.hook', '.dek'].map((q) => document.querySelector(q).getBoundingClientRect());
+    const X0 = Math.min(...tb.map((r) => r.left)) - 40, Y0 = Math.min(...tb.map((r) => r.top)) - 40, X1 = 1080, Y1 = Math.max(...tb.map((r) => r.bottom)) + 40;
+    truck.traverse((m) => { if (m.isMesh && m.material && m.material.name === 'v-satin') m.visible = false; });   /* the satin step bumper's top edge crossed the headline */
+    truck.traverse((m) => { if (!m.isMesh || !m.visible) return; const sz = new THREE.Box3().setFromObject(m).getSize(V()); if (Math.max(sz.x, sz.y, sz.z) > 1.05) return;
+      const rc = CH.rectOf(THREE, R, m, 0); if (rc[0] < X1 && rc[0] + rc[2] > X0 && rc[1] < Y1 && rc[1] + rc[3] > Y0) m.visible = false; }); }
+  const FOCUS_D = Math.hypot(from[0] - sc[0], from[1] - sc[1], from[2] - sc[2]);
+
+  /* ---- THE CREW MEMBER: kneeling at the frame's right edge, seen from behind her shoulder, her head above the frame, her gloved right hand resting flat on the gate beside the laptop ---- */
+  const heliRoute = ROUTES.find((r) => r.kind === 'helicopter');
+  const TOUCH = laptop.localToWorld(V(0.105, 0.0, 0.07)); TOUCH.y = TOP + 0.0135;
+  const PX = LX + 0.80, PZ = LZ - 0.52;
+  const yaw = Math.atan2(TOUCH.x - PX, TOUCH.z - PZ) + 0.2;
+  const dummy = new THREE.Object3D(); dummy.position.set(PX, 0, PZ); dummy.rotation.y = yaw; dummy.updateMatrixWorld(true);
+  const tLocal = dummy.worldToLocal(TOUCH.clone());
+  const crew = K.make('person', { seed: 23, role: 'official', pose: 'kneel', build: 'female', height: 1.68, hat: 'none', shirt: 0xf2b81c, trousers: 0x55663c, skin: 0xb9805a,
+    detail: 'high', hands: [null, [tLocal.x, tLocal.y, tLocal.z]], handShape: ['grip', 'rest'], handDetail: 'near', headPitch: 0.5 });
+  crew.position.set(PX, 0, PZ); crew.rotation.y = yaw; R.scene.add(crew);
+  /* a worn tan leather work glove whose long gauntlet cuff runs up under the sleeve: the hand is gloved, so no bare skin and no white cuff */
+  { const glove = new THREE.MeshPhysicalMaterial({ name: 'leather-glove-worn', color: 0xb8875a, roughness: 0.72, metalness: 0, sheen: 0.4, sheenColor: new THREE.Color(0xf0d2a8), sheenRoughness: 0.6 }); glove.userData.txSurface = 'fabric';
+    let n = 0; crew.traverse((m) => { if (!m.isMesh || !m.material || Array.isArray(m.material)) return; const nm = m.material.name || '', c = m.material.color;
+      const white = c && (c.r + c.g + c.b) / 3 > 0.35 && Math.max(c.r, c.g, c.b) - Math.min(c.r, c.g, c.b) < 0.3 && !/eye|teeth|tooth|sclera|iris|hair/i.test(nm);   /* the pale shirt cuff under the sleeve */
+      if (/skin/i.test(nm) || white) { m.material = glove; n++; } });
+    if (!n) throw new Error('no hand material found to glove');
+  }
+  R.scene.remove(crew);   /* round 3: the map fills the frame and her hand lies below it; only her dark hair edge reached the frame, behind the headline, so she is left out */
+  { const A = crew.userData.attach; if (A && A.hands && A.hands[1]) console.log('rest short m ' + (A.hands[1].short || 0).toFixed(3)); }
+
+  /* ---- THE RANGE behind: grass beyond the apron, a mott of oaks on the far edge ---- */
+  TXT.scatter(R, { kind: 'grass', count: 14000, area: [-160, -40, -2.2, 120], seed: 77, scale: [0.35, 0.8], colors: [0xb8a85a, 0xa6a24e, 0xc8b066, 0x8f9a48, 0xd2b878] });
+  [[-160, 30], [-140, -10], [-200, 70], [-180, 120], [-130, 95], [-220, -40], [-150, 170], [-110, 55], [-240, 15]].forEach(([x, z], i) => {
+    const t = K.make('live_oak', { height: 9 + i % 3 * 2, spread: 18, seed: 60 + i }); t.position.set(x, 0, z); t.userData.oak = true; R.scene.add(t); });
+  { const tb = ['.hook', '.dek'].map((q) => document.querySelector(q).getBoundingClientRect());
+    const X0 = Math.min(...tb.map((r) => r.left)) - 30, Y1 = Math.max(...tb.map((r) => r.bottom)) + 30;
+    R.scene.children.forEach((o) => { if (o.userData && o.userData.oak) { const rc = CH.rectOf(THREE, R, o, 0); if (rc[0] + rc[2] > X0 && rc[1] < Y1) o.visible = false; } }); }
+
+  /* ---- THE HELICOPTER, unmarked and far over the range ---- */
+  const rayAt = (sx, sy, dist) => { R.camera.updateMatrixWorld(true);
+    return V(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize().multiplyScalar(dist).add(R.camera.position); };
+  const heli = K.make('utility_helicopter', { color: 0x2c3a5c, rotor: 0.85, rotorAng: 30, bucket: 0, lights: true, doors: 0, crew: false });
+  heli.traverse((m) => { if (m.isMesh && m.material && /band/.test(m.material.name || '')) m.material = N_body(); });
+  function N_body() { return heli.__body || (heli.__body = K.mat('fw-unmarked-body', { color: 0x2c3a5c, metalness: 0.35, roughness: 0.42, clearcoat: 0.6 }, true)); }
+  /* a flier placed through the lens at a true altitude: along the ray through (sx, sy) to where it reaches alt metres */
+  const atAlt = (sx, sy, alt) => { const p = rayAt(sx, sy, 1), c = R.camera.position, d = p.clone().sub(c); if (d.y <= 0.002) throw new Error('flier ray at ' + sx + ',' + sy + ' never climbs');
+    return c.clone().add(d.multiplyScalar((alt - c.y) / d.y)); };
+  const HP = atAlt(235, 205, 11);
+  heli.position.copy(HP); heli.lookAt(atAlt(60, 230, 11)); heli.rotation.z += 0.06; heli.scale.setScalar(1);
+  R.scene.add(heli);
+  /* two survey drones working the range, at their true size */
+  [[150, 275, 4.0], [395, 352, 4.4]].forEach(([sx, sy, alt], i) => { const q = K.make('survey_drone', { color: i ? 0x2b2e34 : 0xe9e4da, blur: 0.8, gimbal: 50, lights: true });
+    let p; try { p = atAlt(sx, sy, alt); } catch (e) { return; } if (p.distanceTo(R.camera.position) > 45) return; q.position.copy(p); q.rotation.set(0.12, 0.8 + i, -0.08); R.scene.add(q); });
+  { const pts = [];
+    void pts; }   /* no line drawn: the deck's mint accent rests on other frames */
+
+  /* ---- THE LIGHT ---- */
+  TXT.deckRig(R, CH.rigSpec(W, 6, 4096), Object.assign(CH.rigOpts([LX, TOP, LZ], { distance: 14, shadowFar: 40, normalBias: 0.004 }), { light: KEY }));
+  CH.unacne(R, 0.004);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.shadow.radius = 5; });
+  /* the screen's own cool light on the hand and the keys */
+  { const pl = new THREE.PointLight(0x9fe8dc, 0.5, 0.35, 2); pl.position.copy(onScreen(0.5, 1.12, 0.05)); R.scene.add(pl); }   /* the screen's glow spilling onto the keyboard deck */
+  /* violet bounce from the open side so the shade reads violet, never black */
+  { const vf = new THREE.DirectionalLight(0x7a6cff, 0.8); vf.position.set(from[0] + 2, 1.2, from[2] + 1.5); R.scene.add(vf); }
+  TXT.contact(R, laptop, { opacity: 0.85 });
+  TXT.weather(R, { grime: 0.3, height: 0.9 });
+
+  /* the face never in frame: the head's top and chin both above the frame's top edge or outside it */
+  { crew.updateMatrixWorld(true); let headTop = null; const A = crew.userData.attach;
+    if (A && A.eye) { const e = crew.localToWorld(V(A.eye[0], A.eye[1], A.eye[2])); const q = CH.project(THREE, R, [e.x, e.y, e.z]);
+      console.log('eye px ' + q.map((v) => v.toFixed(0)).join(','));
+      if (q[0] > -20 && q[0] < CH.W + 20 && q[1] > -20 && q[1] < CH.H + 20) throw new Error('the crew member\'s face would be in frame at ' + q.map(Math.round)); } }
+
+  { const lr = CH.rectOf(THREE, R, laptop, 0); console.log('laptop rect ' + lr.map(Math.round).join(',')); document.body.dataset.heroRect = lr.map(Math.round).join(',');
+    if (lr[3] < CH.H / 3) console.warn('laptop under a third of the frame height: ' + Math.round(lr[3])); }
+
+  /* ---- RENDER, then a depth pass, and the lens: the range goes soft by its distance from the focus ---- */
+  const shot = await TXT.snapshot(R, { stage: false });
+  const GWp = gl.width, GHp = gl.height;
+  const grab = () => { const c = document.createElement('canvas'); c.width = GWp; c.height = GHp; c.getContext('2d').drawImage(gl, 0, 0); return c; };
+  const full = grab();
+  /* the same frame with the focus plane's things taken out, so the soft background never carries their colour */
+  NEAR.visible = false; crew.visible = false; R.renderer.render(R.scene, R.camera); const bare = grab(); NEAR.visible = true; crew.visible = true;
+  /* depth: view distance in three ranges, raw, no tone curve */
+  const depthMat = new THREE.ShaderMaterial({
+    vertexShader: 'varying float vD; void main(){ vec4 p = vec4(position,1.0);\n#ifdef USE_INSTANCING\n p = instanceMatrix * p;\n#endif\n vec4 mv = modelViewMatrix * p; vD = -mv.z; gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'varying float vD; void main(){ gl_FragColor = vec4(clamp(vD/4.0,0.0,1.0), clamp(vD/60.0,0.0,1.0), clamp(vD/1000.0,0.0,1.0), 1.0); }',
+    side: THREE.DoubleSide });
+  const hidden = [];
+  R.scene.traverse((o) => { if ((o.isSprite || o.isPoints || o.isLine) && o.visible) { o.visible = false; hidden.push(o); } });
+  const bg0 = R.scene.background, fog0 = R.scene.fog, tm0 = R.renderer.toneMapping;
+  R.scene.background = new THREE.Color(1, 1, 1); R.scene.fog = null; R.scene.overrideMaterial = depthMat;
+  R.renderer.render(R.scene, R.camera); const depth = grab();
+  R.scene.overrideMaterial = null; R.scene.background = bg0; R.scene.fog = fog0; R.renderer.toneMapping = tm0; hidden.forEach((o) => { o.visible = true; });
+  const blurOf = (src, px) => { const c = document.createElement('canvas'); c.width = GWp; c.height = GHp; const x = c.getContext('2d'); x.filter = 'blur(' + px + 'px)'; x.drawImage(src, 0, 0); return x.getImageData(0, 0, GWp, GHp).data; };
+  const D_NEAR = 2.2;
+  const bgSrc = document.createElement('canvas'); bgSrc.width = GWp; bgSrc.height = GHp;
+  const dd = depth.getContext('2d').getImageData(0, 0, GWp, GHp).data;
+  const distAt = (i) => { const r = dd[i] / 255, g = dd[i + 1] / 255, b = dd[i + 2] / 255; return r < 0.995 ? r * 4 : g < 0.995 ? g * 60 : b * 1000; };
+  { const bx = bgSrc.getContext('2d'); bx.drawImage(full, 0, 0); const f = bx.getImageData(0, 0, GWp, GHp), fd = f.data, bd = bare.getContext('2d').getImageData(0, 0, GWp, GHp).data;
+    for (let i = 0; i < fd.length; i += 4) if (distAt(i) < D_NEAR) { fd[i] = bd[i]; fd[i + 1] = bd[i + 1]; fd[i + 2] = bd[i + 2]; }
+    bx.putImageData(f, 0, 0); }
+  const CMAX = 3.5;                                   /* blur at infinity, in 2x pixels */
+  const LV_BG = [0, 5, 11, 20], LV_NEAR = [0, 4, 9, 16];
+  const sharp = full.getContext('2d').getImageData(0, 0, GWp, GHp).data;
+  const bgL = [null, blurOf(bgSrc, LV_BG[1]), blurOf(bgSrc, LV_BG[2]), blurOf(bgSrc, LV_BG[3])];
+  const nrL = [null, blurOf(full, LV_NEAR[1]), blurOf(full, LV_NEAR[2]), blurOf(full, LV_NEAR[3])];
+  const lens = document.createElement('canvas'); lens.width = GWp; lens.height = GHp;
+  { const lx = lens.getContext('2d'), out = lx.createImageData(GWp, GHp), od = out.data;
+    for (let i = 0; i < od.length; i += 4) {
+      const d = distAt(i), coc = Math.min(CMAX, CMAX * Math.abs(1 - FOCUS_D / Math.max(d, 0.05)) * 1.15);
+      const far = d >= D_NEAR, L = far ? bgL : nrL, LV = far ? LV_BG : LV_NEAR;
+      let k = 0; while (k < LV.length - 2 && coc > LV[k + 1]) k++;
+      const t = Math.max(0, Math.min(1, (coc - LV[k]) / (LV[k + 1] - LV[k])));
+      const A = k === 0 ? (far ? null : sharp) : L[k], B = L[k + 1];
+      for (let c = 0; c < 3; c++) { const a = A ? A[i + c] : sharp[i + c]; od[i + c] = a + (B[i + c] - a) * t; }
+      od[i + 3] = 255;
+    }
+    lx.putImageData(out, 0, 0); }
+
+  /* ---- the type: right column in the sky, over the soft range ---- */
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+  const cx = document.getElementById('art').getContext('2d'); cx.scale(2, 2); cx.drawImage(lens, 0, 0, CH.W, CH.H);
+  { const hz = CH.project(THREE, R, [R.camera.position.x - 400, 0, R.camera.position.z])[1];
+    const gr = cx.createLinearGradient(0, hz - 90, 0, hz + 70); gr.addColorStop(0, 'rgba(255,196,160,0)'); gr.addColorStop(0.55, 'rgba(255,196,160,0.42)'); gr.addColorStop(1, 'rgba(255,196,160,0)');
+    cx.save(); cx.beginPath(); cx.rect(0, hz - 90, 700, 160); cx.clip(); cx.fillStyle = gr; cx.fillRect(0, hz - 90, 700, 160); cx.restore(); }   /* heat haze over the range's far edge */
+  /* the kicker and counter sit on the sky's own gradient: the zenith's cobalt deepening toward the top edge, full width, no patch */
+  { const gr = cx.createLinearGradient(0, 0, 0, 260); gr.addColorStop(0, 'rgba(22,30,110,0.86)'); gr.addColorStop(0.6, 'rgba(26,34,118,0.55)'); gr.addColorStop(1, 'rgba(30,38,120,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, CH.W, 260); }
+  ['.tx-site', '.src'].forEach((q) => CH.seat(cx, { sel: q, a: 0.52, fade: 90 }));
+  CH.seat(cx, { sel: '.hook', a: 0.46, fade: 200 });
+  CH.seat(cx, { sel: '.dek', a: 0.22, fade: 150 });
+  { /* THE PATH OFF THE SCREEN: the helicopter's route leaves the map's top edge and runs on, in the accent, up to the aircraft */
+    const a = onScreen(heliRoute.pts[0][0], heliRoute.pts[0][1] - 0.04, 0.002), p0 = CH.project(THREE, R, [a.x, a.y, a.z]);
+    const hp = CH.project(THREE, R, [HP.x, HP.y - 1.5, HP.z]);
+    const c1 = [p0[0] - 40, p0[1] - 160], c2 = [hp[0] + 120, hp[1] + 140];
+    const bz = (t) => { const u = 1 - t; return [u * u * u * p0[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * hp[0], u * u * u * p0[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * hp[1]]; };
+    cx.save(); cx.lineCap = 'round';
+    for (let k = 0; k < 60; k++) { const t0 = k / 60, t1 = (k + 1) / 60, q0 = bz(t0), q1 = bz(t1), wdt = 7 * (1 - t0) + 1.6 * t0;
+      cx.strokeStyle = 'rgba(54,241,205,0.22)'; cx.lineWidth = wdt * 3.2; cx.beginPath(); cx.moveTo(q0[0], q0[1]); cx.lineTo(q1[0], q1[1]); cx.stroke();
+      cx.strokeStyle = '#36F1CD'; cx.lineWidth = wdt; cx.beginPath(); cx.moveTo(q0[0], q0[1]); cx.lineTo(q1[0], q1[1]); cx.stroke(); }
+    cx.restore(); }
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.46, height: 200 });
+  CH.seat(cx, { sel: '.tx-site', a: 0.62, fade: 90 });   /* the laptop's palm rest edge runs behind the site line */
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

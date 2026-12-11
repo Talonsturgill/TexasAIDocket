@@ -1,0 +1,301 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-11, frame 1 of 9, THE COVER. Eye height behind a Forest Service ground crew member's left shoulder,
+     standing at the tail of a brush engine in Panhandle straw. Her head is tipped up to a smoke lid that seals the whole
+     upper sky: plum and violet on its self shadowed underside, rose and peach where the fire line lights its foot. A low
+     grass fire runs along the horizon. Nothing flies anywhere in the frame. A honey key rakes in from behind left, shadows
+     go violet. The headline sits high left inside the lid's violet underside, the dek under it, above the glowing horizon.
+     No legible text, logo, insignia or numeral in the art. No accent: the path the autonomy flies is absent on this frame.
+     FIG is empty: the picture carries the claim. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:178px; width:620px; text-align:left">Wind and smoke too often keep firefighting aircraft on the ground, the chancellor says.</h1>
+<p class="dek" data-follow="22" style="left:74px; width:560px; font-size:27px; line-height:1.36; text-align:left">Chancellor Glenn Hegar named the problem. On December 8th the Texas A&amp;M System tested drones, an autonomous helicopter and ground vehicles against a simulated wildfire.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-11-firewatch-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 42;
+const KEY = { az: -58, el: 17 };
+const CAM = [-0.75, 1.6, 3.0];          /* eye height, behind her left shoulder */
+const FIRE_Z = -31;                       /* the fire line, along x */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Autonomous wildfire attack", counter: "01 / 09", src: "c11 c1 c2", fit: { min: 54, max: 68, maxLines: 5 } });
+  /* this frame carries no figure: the brief's FIG is empty, and the art draws no count, length or share */
+  if (Object.keys(window.FIG).length !== 0) throw new Error('frame 1 carries no figure, FIG must be {}');
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 3000, fog: W.fogDensity * 0.6, exposure: 1.0 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: [0.8, 3.3, -20] });
+  TXT.sky(R, TXT.worlds.v2wonder);
+  TXT.deckRig(R, CH.rigSpec(W, 18, 4096), Object.assign(CH.rigOpts([0.8, 0.8, -2.5], { distance: 30, shadowFar: 80, normalBias: 0.01 }), { light: KEY }));
+  CH.unacne(R, 0.01);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.shadow.radius = 5; });
+  const rnd = CH.rng(2026121101);
+
+  /* ---- the ground: Panhandle caliche dirt under fall straw ---- */
+  TXT.ground(R, { surface: 'dirt', color: 0xa77a4c, size: 900, seed: 11 });
+  { const p = K.make('pasture', { seed: 3, width: 26, depth: 18, height: 0.72, density: 1.1, season: 'fall', drift: 0.4 }); p.position.set(-2, 0, -5); p.userData.kit = 'pasture'; TXT.add(R, p); }
+  { const p = K.make('pasture', { seed: 5, width: 40, depth: 26, height: 0.8, density: 0.7, season: 'fall', drift: 0.6 }); p.position.set(-6, 0, -26); p.userData.kit = 'pasture'; TXT.add(R, p); }
+  const nBefore = R.scene.children.length;
+  TXT.scatter(R, { kind: 'grass', count: 2600, area: [-90, -120, 60, -36], seed: 9, scale: [0.8, 1.4], colors: [0xd9b872, 0xc99e58, 0xe8c98a, 0xb98a4c] });
+  /* THE WIND, from the right: every blade, seed head and flame tip leans the same way, toward frame left */
+  const WIND = -0.6;
+  const lean = (o, k) => { o.updateMatrix(); o.matrix.multiply(new THREE.Matrix4().set(1, k, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)); o.matrixAutoUpdate = false; o.updateMatrixWorld(true); };
+  /* comb every blade in world space: shear each instance (or mesh) in its parent's frame, which is world aligned, so a blade's top
+   * moves toward -x (frame left) by k times its height whatever way the kit turned the tuft */
+  const comb = (root, k) => { const S = new THREE.Matrix4().set(1, k, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1), M = new THREE.Matrix4(), T = new THREE.Matrix4(), Ti = new THREE.Matrix4(), p = new THREE.Vector3();
+    root.traverse((m) => { if (!m.isMesh) return;
+      if (m.isInstancedMesh) { for (let i = 0; i < m.count; i++) { m.getMatrixAt(i, M); p.setFromMatrixPosition(M); T.makeTranslation(p.x, p.y, p.z); Ti.makeTranslation(-p.x, -p.y, -p.z);
+          M.premultiply(Ti).premultiply(S).premultiply(T); m.setMatrixAt(i, M); } m.instanceMatrix.needsUpdate = true; m.frustumCulled = false; }
+      else { m.updateMatrix(); p.setFromMatrixPosition(m.matrix); T.makeTranslation(p.x, p.y, p.z); Ti.makeTranslation(-p.x, -p.y, -p.z); m.matrix.premultiply(Ti).premultiply(S).premultiply(T); m.matrixAutoUpdate = false; } }); };
+  R.scene.children.slice(nBefore).forEach((o) => comb(o, WIND));
+  R.scene.children.filter((o) => o.userData && o.userData.kit === 'pasture').forEach((o) => comb(o, -0.75));
+
+  /* ---- the brush engine, its tail at her right hand, nose toward the fire ---- */
+  const eng = K.make('brush_engine', { color: 0xeee6d6, tank: 0xb8342a, lights: true, seed: 4 });
+  eng.rotation.y = Math.PI + 0.55; eng.position.set(-2.6, 0, -10.2);
+  /* ---- the skid unit, built up: bolted frame rails in the bed, hold down straps and a fill lid on the tank, a pump with its
+   * motor and brass couplings, and a hose reel of red jacketed hose between steel flanges with a crank ---- */
+  const steel = K.mat('galv-steel-skid', { color: 0xa9a49c, metalness: 0.85, roughness: 0.38 }, true);
+  const black = K.mat('black-powdercoat-paint', { color: 0x2a2630, metalness: 0.3, roughness: 0.55 }, true);
+  const brass = K.mat('brass-coupling-cast', { color: 0xc9a050, metalness: 1, roughness: 0.3 }, true);
+  const hoseTex = CH.canvasTex(THREE, 64, 512, (g, w, h) => { for (let y = 0; y < h; y += 9) { const gr = g.createLinearGradient(0, y, 0, y + 9); gr.addColorStop(0, '#4a120e'); gr.addColorStop(0.5, '#c4442e'); gr.addColorStop(1, '#4a120e'); g.fillStyle = gr; g.fillRect(0, y, w, 9); }
+    const r = CH.rng(77); for (let k = 0; k < 400; k++) { g.fillStyle = 'rgba(70,40,20,' + (r() * 0.25).toFixed(2) + ')'; g.fillRect(r() * w, r() * h, 2 + r() * 5, 1 + r() * 3); } }, [1, 1]);
+  const hoseM = new THREE.MeshStandardMaterial({ name: 'rubber-hose-jacket', color: 0xffffff, map: hoseTex, roughness: 0.75 }); hoseM.userData.txSurface = 'rubber';
+  { const ry = eng.rotation.y, pz = eng.position.clone(); eng.rotation.y = 0; eng.position.set(0, 0, 0); eng.updateMatrixWorld(true);
+    const bb = new THREE.Box3().setFromObject(eng.children[0]);
+    eng.rotation.y = ry; eng.position.copy(pz);
+    const bedY = bb.max.y - 0.75 + 0.45 - 0.375, z0 = bb.min.z;   /* the tank's foot, and the tail of the bed */
+    const add = (m, x, y, z) => { m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; eng.add(m); return m; };
+    for (const sx of [-1, 1]) { add(TXT.roundedBox(0.09, 0.1, 2.0, 0.015, steel), sx * 0.62, bedY - 0.03, z0 + 1.1);
+      for (const bz of [0.3, 1.0, 1.7]) add(new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.03, 12), steel), sx * 0.62, bedY + 0.03, z0 + 0.1 + bz); }
+    for (const dz of [-0.45, 0.45]) { add(TXT.roundedBox(1.6, 0.025, 0.07, 0.01, black), 0, bedY + 0.765, z0 + 1.05 + dz);
+      for (const sx of [-1, 1]) add(TXT.roundedBox(0.025, 0.74, 0.07, 0.01, black), sx * 0.79, bedY + 0.39, z0 + 1.05 + dz); }
+    add(new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.05, 32), black), 0.25, bedY + 0.78, z0 + 1.2);
+    add(new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.07, 32), steel), 0.25, bedY + 0.82, z0 + 1.2);
+    /* the pump: a motor on the pump body, a pulley, brass discharge couplings */
+    const motor = add(new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.3, 24), black), 0.5, bedY + 0.42, z0 + 0.35); motor.rotation.z = Math.PI / 2;
+    for (const dx of [-0.17, 0.17]) { const f = add(new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.02, 24), steel), 0.5 + dx, bedY + 0.42, z0 + 0.35); f.rotation.z = Math.PI / 2; }
+    for (const [x, y] of [[0.36, 0.22], [0.64, 0.22], [-0.4, 0.2]]) { const c = add(new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.07, 6), brass), x, bedY + y, z0 + 0.12); c.rotation.x = Math.PI / 2; }
+    /* the reel: hose coils between flanges on a hub, a crank on the near end */
+    let reelAt = null;
+    eng.traverse((m) => { if (!reelAt && m.isMesh && m.geometry.type === 'CylinderGeometry' && Math.abs(m.geometry.parameters.radiusTop - 0.28) < 1e-3) {
+      m.material = hoseM; m.position.y -= 0.3; m.geometry = new THREE.CylinderGeometry(0.19, 0.19, 0.56, 40); reelAt = m.position.clone(); } });
+    if (!reelAt) throw new Error('no hose reel on the brush engine');
+    for (const sx of [-1, 1]) { const f = add(new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.025, 40), steel), reelAt.x + sx * 0.29, reelAt.y, reelAt.z); f.rotation.z = Math.PI / 2; }
+    const hub = add(new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.72, 16), steel), reelAt.x, reelAt.y, reelAt.z); hub.rotation.z = Math.PI / 2;
+    add(TXT.roundedBox(0.03, 0.18, 0.03, 0.01, black), reelAt.x + 0.37, reelAt.y + 0.08, reelAt.z);
+    eng.userData.reelAt = reelAt;
+    /* the tank: a welded box, crisp edges, a seam round its waist and a vertical seam on each face */
+    let tankM = null; eng.traverse((m) => { if (!tankM && m.isMesh && m.material && /tank/.test(m.material.name || '')) { tankM = m; } });
+    if (tankM) { tankM.geometry = TXT.roundedBox(1.55, 0.75, 1.55, 0.035, tankM.material).geometry;
+      const seamM = K.mat('tank-seam-paint', { color: 0x6e1a16, roughness: 0.6, metalness: 0.3 }, true), tp = tankM.position;
+      add(TXT.roundedBox(1.57, 0.018, 1.57, 0.006, seamM), tp.x, tp.y + 0.02, tp.z);
+      for (const sx of [-1, 1]) add(TXT.roundedBox(0.012, 0.72, 0.05, 0.004, seamM), tp.x + sx * 0.782, tp.y, tp.z - 0.2);
+      add(TXT.roundedBox(0.05, 0.72, 0.012, 0.004, seamM), tp.x - 0.3, tp.y, tp.z + 0.782);
+      for (const sx of [-1, 1]) for (const dz of [-0.6, 0.6]) add(new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.025, 6), steel), tp.x + sx * 0.79, bedY + 0.02, tp.z + dz); } }
+  TXT.add(R, eng); TXT.contact(R, eng);
+
+  /* ---- the crew member: dusty yellow wildland shirt, olive trousers, a yellow hard hat, head tipped up at the lid, a radio
+   * at her right ear and her left hand on the nozzle of the line run out from the engine's reel ---- */
+  const CREW = { seed: 17, role: 'worker', pose: 'look_up', build: 'female', hat: 'hard', hatColor: 0xe9b62e, shirt: 0xd9aa3c, trousers: 0x5a6236, vest: false, detail: 'full', handDetail: 'near', headPitch: -0.62 };
+  const H0 = K.make('person', CREW).userData.size[1];
+  const RADIO = [-0.135, H0 * 0.875, 0.03], NOZ = [0.27, H0 * 0.56, 0.12];
+  const crew = K.make('person', Object.assign({}, CREW, { hands: [NOZ, RADIO] }));
+  crew.rotation.y = Math.PI - 0.12; crew.position.set(0, 0, 0);
+  const H1 = H0;
+  crew.traverse((m) => { if (m.isMesh && m.material && m.material.color && Math.abs(m.material.color.getHex() - 0xd9aa3c) < 0x0a0a0a) {
+    const mt = m.material; mt.name = 'nomex-shirt-fabric'; mt.userData.txSurface = 'fabric';
+    /* a day's dust across the shoulders and a few long creases on the back, in world space so they lie where the body is */
+    mt.onBeforeCompile = (sh) => {
+      sh.vertexShader = 'varying vec3 vDustW;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vDustW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      sh.fragmentShader = 'varying vec3 vDustW;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+        { vec3 w = vDustW; float H = ${H1.toFixed(3)};
+          float sh = smoothstep(H * 0.66, H * 0.8, w.y);
+          float n = 0.5 + 0.25 * sin(w.x * 31.0 + w.y * 17.0) * sin(w.z * 23.0 + w.y * 41.0) + 0.25 * sin(w.x * 67.0 - w.y * 53.0 + w.z * 29.0);
+          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.72, 0.62, 0.5), sh * (0.35 + 0.35 * n));
+          float c1 = exp(-pow((w.y - (H * 0.66 + 0.55 * w.x)) / 0.006, 2.0)), c2 = exp(-pow((w.y - (H * 0.6 - 0.45 * w.x)) / 0.005, 2.0)), c3 = exp(-pow((w.y - H * 0.565 - 0.03 * sin(w.x * 30.0)) / 0.007, 2.0));
+          diffuseColor.rgb *= 1.0 - 0.32 * max(max(c1, c2), c3); }`);
+    };
+  } });
+  { /* her line gear: a pack with a lid flap, a fire shelter case slung under it, two bottle pouches, webbing over both
+     * shoulders and a hip belt, every piece of it canvas or webbing */
+    const ry = crew.rotation.y; crew.rotation.y = 0; crew.updateMatrixWorld(true);
+    const canvasM = K.mat('olive-canvas-fabric', { color: 0x606a34, roughness: 0.92 }, true), strapM = K.mat('black-webbing-fabric', { color: 0x2e2a34, roughness: 0.85 }, true);
+    const buckleM = K.mat('black-plastic-buckle', { color: 0x3a3640, roughness: 0.45 }, true), shelterM = K.mat('shelter-case-fabric', { color: 0xc9a04a, roughness: 0.8 }, true), capM = K.mat('black-plastic-cap', { color: 0x26222c, roughness: 0.5 }, true);
+    const bb = new THREE.Box3(); crew.traverse((m) => { if (m.isMesh) { const b = new THREE.Box3().setFromObject(m); if (b.max.y < H0 * 0.82 && b.min.y > H0 * 0.55) bb.union(b); } });
+    crew.rotation.y = ry; crew.updateMatrixWorld(true);
+    const backZ = Number.isFinite(bb.min.z) ? bb.min.z : -0.14, midZ = Number.isFinite(bb.max.z) ? (bb.min.z + bb.max.z) / 2 : 0, H = H0;
+    const put = (m) => { m.castShadow = m.receiveShadow = true; crew.add(m); return m; };
+    put(TXT.roundedBox(0.29, 0.25, 0.13, 0.05, canvasM)).position.set(0, H * 0.67, backZ - 0.055);
+    put(TXT.roundedBox(0.27, 0.07, 0.14, 0.03, canvasM)).position.set(0, H * 0.67 + 0.13, backZ - 0.055);
+    put(TXT.roundedBox(0.3, 0.11, 0.12, 0.045, shelterM)).position.set(0, H * 0.67 - 0.19, backZ - 0.06);
+    for (const sx of [-1, 1]) { const b = put(new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.17, 20), canvasM)); b.position.set(sx * 0.165, H * 0.6, backZ - 0.05);
+      put(new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.03, 16), capM)).position.set(sx * 0.165, H * 0.6 + 0.1, backZ - 0.05);
+      put(TXT.roundedBox(0.035, 0.012, 0.11, 0.004, strapM)).position.set(sx * 0.07, H * 0.67 + 0.13, backZ - 0.13);   /* the flap's buckle straps */
+      const sh = [[sx * 0.08, H * 0.75, backZ - 0.01], [sx * 0.1, H * 0.81, backZ + 0.02], [sx * 0.11, H * 0.835, midZ], [sx * 0.1, H * 0.8, midZ + 0.09], [sx * 0.09, H * 0.7, midZ + 0.11]];
+      for (let k = 0; k < sh.length - 1; k++) { const a = new THREE.Vector3(...sh[k]), b = new THREE.Vector3(...sh[k + 1]), d = b.clone().sub(a), L = d.length();
+        const seg = put(TXT.roundedBox(0.048, L + 0.012, 0.008, 0.003, strapM)); seg.position.copy(a.clone().add(b).multiplyScalar(0.5)); seg.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); }
+      put(TXT.roundedBox(0.058, 0.03, 0.014, 0.005, buckleM)).position.set(sx * 0.083, H * 0.735, backZ - 0.012);   /* the adjuster buckle on each strap */ }
+    put(TXT.roundedBox(0.2, 0.026, 0.008, 0.004, strapM)).position.set(0, H * 0.73, midZ + 0.115);   /* the sternum strap across her chest */
+    { /* over the pack: two vertical compression bands of 5 cm webbing, one band across, each with a buckle, and stitched seams */
+      const PZ = backZ - 0.055 - 0.066, PY = H * 0.67, threadM = K.mat('tan-thread-fabric', { color: 0xb8b070, roughness: 0.8 }, true);
+      for (const sx of [-1, 1]) { put(TXT.roundedBox(0.05, 0.3, 0.015, 0.005, strapM)).position.set(sx * 0.075, PY + 0.02, PZ - 0.004);
+        put(TXT.roundedBox(0.062, 0.035, 0.02, 0.006, buckleM)).position.set(sx * 0.075, PY - 0.06, PZ - 0.01); }
+      put(TXT.roundedBox(0.3, 0.05, 0.015, 0.005, strapM)).position.set(0, PY - 0.105, PZ - 0.002);
+      put(TXT.roundedBox(0.035, 0.062, 0.02, 0.006, buckleM)).position.set(0.12, PY - 0.105, PZ - 0.008);
+      const stitch = (x0, y0, x1, y1) => { const n = Math.round(Math.hypot(x1 - x0, y1 - y0) / 0.018);
+        for (let k = 0; k <= n; k++) { const t = k / n, st = new THREE.Mesh(new THREE.BoxGeometry(0.009, 0.003, 0.003), threadM); st.position.set(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, PZ - 0.001);
+          st.rotation.z = Math.atan2(y1 - y0, x1 - x0); st.userData.txBevel = false; crew.add(st); } };
+      const X = 0.125, Y0 = PY - 0.105, Y1 = PY + 0.105;
+      stitch(-X, Y0, X, Y0); stitch(-X, Y1, X, Y1); stitch(-X, Y0, -X, Y1); stitch(X, Y0, X, Y1); stitch(-X, PY + 0.04, X, PY + 0.04); }
+    { const belt = []; for (let k = 0; k <= 24; k++) { const a = k / 24 * Math.PI * 2; belt.push([Math.sin(a) * 0.19, H * 0.555, midZ + Math.cos(a) * 0.135]); } put(TXT.tube(belt, 0.016, strapM, { closed: true })); }
+    /* the radio at her ear: a black body, a stub antenna */
+    const hr = (crew.userData.attach && crew.userData.attach.hands && crew.userData.attach.hands[1] && crew.userData.attach.hands[1].point) || RADIO;
+    const HR = Array.isArray(hr) ? hr : [hr.x, hr.y, hr.z];
+    const radio = put(TXT.roundedBox(0.065, 0.15, 0.04, 0.014, capM)); radio.position.set(HR[0], HR[1] + 0.06, HR[2] - 0.01);
+    put(new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.011, 0.08, 10), capM)).position.set(HR[0] - 0.012, HR[1] + 0.17, HR[2] - 0.01);
+    /* the nozzle in her left hand, pointed down at the straw */
+    const noz = put(new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.03, 0.22, 24), brass)); noz.position.set(NOZ[0], NOZ[1] - 0.03, NOZ[2] + 0.06); noz.rotation.set(Math.PI / 2 + 0.5, 0, 0);   /* narrow tip forward and down, at the fire */
+    crew.updateMatrixWorld(true); crew.userData.nozzleTail = crew.localToWorld(new THREE.Vector3(NOZ[0], NOZ[1] + 0.02, NOZ[2] - 0.04)); }
+  /* the line: red jacketed hose from her nozzle down into the straw and back to the engine's reel */
+  { eng.updateMatrixWorld(true); const reel = eng.localToWorld(eng.userData.reelAt.clone()), t = crew.userData.nozzleTail;
+    const pts = [[t.x, t.y, t.z], [t.x + 0.06, t.y - 0.3, t.z - 0.12], [t.x - 0.08, 0.2, t.z - 0.45], [t.x - 0.5, 0.04, t.z - 1.1], [-1.5, 0.04, -3.2], [-0.9, 0.04, -5.0], [reel.x + 0.9, 0.04, reel.z + 2.7], [reel.x + 0.6, 0.55, reel.z + 1.95], [reel.x + 0.4, reel.y - 0.55, reel.z + 1.25], [reel.x + 0.2, reel.y + 0.02, reel.z + 0.5], [reel.x + 0.05, reel.y - 0.1, reel.z + 0.12]];
+    const h = TXT.tube(pts, 0.026, hoseM); h.castShadow = true; R.scene.add(h); }
+  /* the helispot windsock on its mast beyond her, standing straight out downwind: nothing is coming in */
+  { const sockTex = CH.canvasTex(THREE, 512, 64, (g, w, h) => { for (let k = 0; k < 5; k++) { g.fillStyle = k % 2 ? '#f4eee2' : '#f0642a'; g.fillRect(k * w / 5, 0, w / 5 + 1, h); } });
+    const sockM = new THREE.MeshStandardMaterial({ name: 'nylon-windsock-fabric', color: 0xffffff, map: sockTex, roughness: 0.7, side: THREE.DoubleSide }); sockM.userData.txSurface = 'fabric';
+    const MX = 3.6, MZ = -9.0, MH = 4.2;   /* right of her shoulder, its foot planted in the straw below her raised arm, clear of the radio */
+    const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.06, MH, 16), steel); mast.position.set(MX, MH / 2, MZ); mast.castShadow = true; R.scene.add(mast); TXT.contact(R, mast);
+    { const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.13, 0.12, 16), K.mat('conc-pad-footing', { color: 0xa89c88, roughness: 0.95 }, true)); foot.position.set(MX, 0.05, MZ); foot.castShadow = foot.receiveShadow = true; R.scene.add(foot); }
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.016, 10, 32), steel); ring.position.set(MX - 0.05, MH - 0.15, MZ); ring.rotation.y = Math.PI / 2; R.scene.add(ring);
+    const g = new THREE.CylinderGeometry(0.22, 0.09, 1.8, 32, 8, true); g.rotateZ(Math.PI / 2); g.translate(-0.95, 0, 0);
+    const pos = g.attributes.position; for (let i = 0; i < pos.count; i++) { const x = pos.getX(i); pos.setY(i, pos.getY(i) - 0.012 * x * x + 0.03 * Math.sin(x * 4)); } g.computeVertexNormals();
+    { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getY(i), uv.getX(i)); }
+    const sock = new THREE.Mesh(g, sockM); sock.position.set(MX - 0.05, MH - 0.15, MZ); sock.rotation.y = 0.12; sock.castShadow = true; R.scene.add(sock); }
+  TXT.add(R, crew); TXT.contact(R, crew);
+
+  /* ---- the fire line on the horizon, its own smoke off: the lid is built below, lit warm ---- */
+  const fire = K.make('fire_line', { length: 90, height: 2.6, depth: 2.2, smoke: 0, burnt: 0.01, wind: -0.7, seed: 21 });
+  fire.position.set(-12, 0, FIRE_Z); TXT.add(R, fire);
+  /* tame the flame cards: deeper orange, less additive white, so the front glows rather than burns out */
+  fire.traverse((m) => { if (m.isMesh && m.material && m.material.blending === THREE.AdditiveBlending) { m.material.color = new THREE.Color(m.material.map ? 0xff7a34 : 0xff4a10); m.material.opacity = m.material.map ? 0.5 : 0.3; } });
+  fire.traverse((m) => { if (m.isMesh && m.material && m.material.map && m.material.blending === THREE.AdditiveBlending) m.visible = false; });
+  { /* broken, uneven tongues: clusters of flame of every height with gaps of bare burning ground between, leaning downwind */
+    const tongue = (seed) => CH.canvasTex(THREE, 128, 256, (g, w, h) => { const r = CH.rng(seed);
+      for (let k = 0; k < 4; k++) { const cx = w * (0.3 + r() * 0.4), top = h * (0.05 + r() * 0.35), wd = w * (0.18 + r() * 0.16);
+        const gr = g.createLinearGradient(0, h, 0, top); gr.addColorStop(0, 'rgba(255,236,170,0.95)'); gr.addColorStop(0.3, 'rgba(255,170,60,0.9)'); gr.addColorStop(0.7, 'rgba(240,80,30,0.7)'); gr.addColorStop(1, 'rgba(180,40,30,0)');
+        g.fillStyle = gr; g.beginPath(); g.moveTo(cx - wd, h); g.bezierCurveTo(cx - wd * 1.1, h * 0.6, cx - wd * 0.2 + (r() - 0.5) * 20, h * 0.45, cx + (r() - 0.5) * 30, top);
+        g.bezierCurveTo(cx + wd * 0.3, h * 0.5, cx + wd * 1.2, h * 0.65, cx + wd, h); g.fill(); } });
+    const tongues = [tongue(1), tongue(2), tongue(3), tongue(4)];
+    for (let x = -70; x < 45;) { const n = 2 + Math.floor(rnd() * 6), hgt = 1.6 + rnd() * 3.4;
+      for (let k = 0; k < n; k++) { const m = new THREE.SpriteMaterial({ name: 'flame-tongue', map: tongues[Math.floor(rnd() * 4)], color: 0xffffff, transparent: true, opacity: 0.85, depthWrite: false, fog: false, blending: THREE.AdditiveBlending });
+        m.rotation = 0.22 + rnd() * 0.15; m.userData.txSurface = false; const sp = new THREE.Sprite(m); const hh = hgt * (0.5 + rnd() * 0.7); sp.scale.set(hh * 0.55, hh, 1);
+        sp.position.set(x + k * 0.6 + rnd() * 0.4, hh * 0.42, FIRE_Z + (rnd() - 0.5) * 1.5); R.scene.add(sp); }
+      x += n * 0.6 + 0.8 + rnd() * 3; } }
+  { const glow = new THREE.PointLight(0xff7a30, 60, 30, 1.2); glow.position.set(-8, 2.5, FIRE_Z + 4); R.scene.add(glow); }
+
+  /* ---- the smoke lid: soft billows, coloured by where they sit, never neutral grey ---- */
+  const puffTex = (seed) => CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    /* a cauliflower billow: a cluster of round lobes, each lit on its upper left and shaded on its belly */
+    const r = CH.rng(seed), img = g.createImageData(w, h);
+    const N = 32, grid = []; for (let i = 0; i < (N + 1) * (N + 1); i++) grid.push(r());
+    const vn = (x, y, f) => { const X = x * f, Y = y * f, xi = Math.floor(X) % N, yi = Math.floor(Y) % N, xf = X - Math.floor(X), yf = Y - Math.floor(Y);
+      const s = (t) => t * t * (3 - 2 * t), a = grid[yi * (N + 1) + xi], b = grid[yi * (N + 1) + xi + 1], c = grid[(yi + 1) * (N + 1) + xi], d = grid[(yi + 1) * (N + 1) + xi + 1];
+      return a + (b - a) * s(xf) + (c - a) * s(yf) + (a - b - c + d) * s(xf) * s(yf); };
+    const lobes = []; for (let k = 0; k < 14; k++) { const a = r() * 6.28, d = r() * 0.24; lobes.push([0.5 + Math.cos(a) * d, 0.55 + Math.sin(a) * d * 0.8, 0.1 + r() * 0.12]); }
+    lobes.sort((p, q) => q[1] - p[1]);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const u = x / w, v = y / h, n = 0.5 * vn(u, v, 5) + 0.3 * vn(u, v, 11) + 0.2 * vn(u, v, 23);
+      let al = 0, sh = 0;
+      for (const L of lobes) { const dx = (u - L[0]) / L[2], dy = (v - L[1]) / L[2], d = Math.hypot(dx, dy) + (n - 0.5) * 0.5;
+        if (d < 1) { const m = Math.min(1, (1 - d) * 2.2); const lit = 0.62 + 0.38 * Math.max(-1, Math.min(1, -(dx * 0.55 + dy * 0.83))); al = Math.max(al, m); if (m > 0.2) sh = lit * (0.85 + 0.3 * n); } }
+      const i = (y * w + x) * 4; const c = Math.round(255 * Math.min(1, sh || 0.6)); img.data[i] = img.data[i + 1] = img.data[i + 2] = c; img.data[i + 3] = Math.round(255 * al);
+    }
+    g.putImageData(img, 0, 0);
+    const c2 = document.createElement('canvas'); c2.width = w; c2.height = h; c2.getContext('2d').drawImage(g.canvas, 0, 0); g.clearRect(0, 0, w, h); g.filter = 'blur(5px)'; g.drawImage(c2, 0, 0); g.filter = 'none';
+  });
+  const puffs = [puffTex(7), puffTex(19), puffTex(33), puffTex(51)];
+  const lerpC = (a, b, t) => new THREE.Color(a).lerp(new THREE.Color(b), Math.max(0, Math.min(1, t)));
+  const lid = new THREE.Group();
+  /* behind the type the lid is one even plum belly: soft, unlit puffs in one hue, so no billow edge runs through a line of type */
+  const flatPuff = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.45, 'rgba(255,255,255,0.7)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  /* the sheared lid behind the type: long wind streaks of one luminance, the hue and a soft value drifting along them */
+  const streakPuff = (seed) => CH.canvasTex(THREE, 512, 128, (g, w, h) => { const r = CH.rng(seed), img = g.createImageData(w, h);
+    const rows = []; for (let k = 0; k < 12; k++) rows.push([r() * h, 2 + r() * 8, r() * 6.28, 0.008 + r() * 0.02]);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const u = x / w - 0.5, v = y / h - 0.5, e = Math.max(0, 1 - Math.hypot(u * 2, v * 2)); let b = 0.86;
+      for (const R0 of rows) b += 0.05 * Math.exp(-Math.pow((y - R0[0] - 6 * Math.sin(x * R0[3] + R0[2])) / R0[1], 2));
+      const i = (y * w + x) * 4; const c = Math.round(255 * Math.min(1, b)); img.data[i] = img.data[i + 1] = img.data[i + 2] = c; img.data[i + 3] = Math.round(255 * Math.min(1, e * 1.8) * 0.95); }
+    g.putImageData(img, 0, 0); });
+  const streaks = [streakPuff(3), streakPuff(8), streakPuff(13)];
+  const TB = (() => { const a = document.getElementById('hook').getBoundingClientRect(), b = document.querySelector('.dek').getBoundingClientRect();
+    return [Math.min(a.left, b.left) - 110, a.top - 110, Math.max(a.right, b.right) + 110, b.bottom + 90]; })();
+  const BELLY = 0x4a3488;
+  let soft = 0;
+  const puff = (x, y, z, s, col, op, sx, sy) => {
+    const q = CH.project(THREE, R, [x, y, z]), inType = q[0] > TB[0] && q[0] < TB[2] && q[1] > TB[1] && q[1] < TB[3];
+    const HUES = [0x5a3088, 0x41368f, 0x62347f, 0x483c96, 0x553a8c]; const c = inType ? new THREE.Color(HUES[Math.floor(rnd() * HUES.length)]).lerp(new THREE.Color(col), 0.1) : col; if (inType) soft++;
+    const m = new THREE.SpriteMaterial({ name: 'smoke-billow', map: inType ? streaks[Math.floor(rnd() * streaks.length)] : puffs[Math.floor(rnd() * puffs.length)], color: c, transparent: true, opacity: inType ? 0.9 : op, depthWrite: false, fog: false });
+    m.rotation = (rnd() - 0.5) * 0.3; m.userData.txSurface = false;
+    const sp = new THREE.Sprite(m); sp.scale.set(s * (sx || 1), s * (0.75 + rnd() * 0.3) * (sy || 1), 1); sp.position.set(x, y, z); lid.add(sp); return sp;
+  };
+  /* the glowing front: a low band of fire light along the line, behind the far straw */
+  for (let i = 0; i < 60; i++) { const m = new THREE.SpriteMaterial({ name: 'fire-glow', map: CH.glowTex(THREE), color: lerpC(0xff6a1a, 0xff9a40, rnd()), transparent: true, opacity: 0.26, depthWrite: false, fog: false, blending: THREE.AdditiveBlending });
+    m.userData.txSurface = false; const sp = new THREE.Sprite(m); const s2 = 3 + rnd() * 4; sp.scale.set(s2 * 1.8, s2, 1); sp.position.set(-70 + rnd() * 110, 0.8 + rnd() * 1.2, FIRE_Z + (rnd() - 0.5) * 2); lid.add(sp); }
+  /* the foot of the column: peach and rose, lit from below by the fire */
+  for (let i = 0; i < 90; i++) { const x = -75 + rnd() * 120, y = 3 + rnd() * 10;
+    puff(x, y, FIRE_Z - 3 - rnd() * 10, 7 + rnd() * 8, lerpC(0xffb08a, 0xd9809e, rnd() * 0.5 + (y - 3) / 16), 0.85); }
+  /* the column leaning toward the crew on the wind, and spreading into the lid */
+  for (let i = 0; i < 320; i++) {
+    const t = Math.pow(rnd(), 0.9), y = 10 + t * 52, z = FIRE_Z - 4 + t * 26 + (rnd() - 0.5) * 8, x = -40 + rnd() * 120 - t * 60;
+    const lit = Math.max(0, Math.min(1, (-x - 10) / 60));   /* the left, toward the key, warmer */
+    const col = lerpC(0xc57aa6, 0x5e45a8, t * 1.3).lerp(new THREE.Color(0xf2a07e), 0.35 * lit * (1 - t));
+    puff(x, y, z, 10 + t * 20 + rnd() * 8, col, 0.92, 1.4 + t * 1.4, 0.7 - t * 0.35);
+  }
+  /* the lid's underside over the top of the frame: violet and plum, dense, where the type sits */
+  for (let i = 0; i < 220; i++) { const t = rnd(); const y = 26 + t * 44, z = -34 + rnd() * 38, x = -80 + rnd() * 120;
+    puff(x, y, z, 16 + rnd() * 18, lerpC(0x5a3f9c, 0x432f80, t + rnd() * 0.3), 0.95, 2.1, 0.42); }
+  for (let i = 0; i < 90; i++) { const x = -40 + rnd() * 34, y = 12 + rnd() * 40, z = -26 + rnd() * 16; puff(x, y, z, 14 + rnd() * 10, BELLY, 0.9, 1.8, 0.5); }
+  for (let i = 0; i < 120; i++) { const x = -10 + rnd() * 50, y = 14 + rnd() * 30, z = -40 + rnd() * 20; puff(x, y, z, 12 + rnd() * 12, lerpC(0x6a3f96, 0x8a4f9a, rnd()), 0.92, 2.0, 0.5); }
+  R.scene.add(lid);
+
+  TXT.weather(R, { grime: 0.6, height: 1.1 });
+
+  /* ---- checks: the crew and the engine own at least a third of the frame height, nothing flies ---- */
+  { const rc = CH.rectOf(THREE, R, crew, 0), re = CH.rectOf(THREE, R, eng, 0);
+    const top = Math.max(0, Math.min(rc[1], re[1])), bot = Math.min(1350, Math.max(rc[1] + rc[3], re[1] + re[3]));
+    if ((bot - top) / 1350 < 1 / 3) throw new Error('crew and engine under a third of the frame height: ' + Math.round(bot - top));
+    document.body.dataset.heroRect = [rc, re].map((r) => r.map(Math.round).join(',')).join(';'); }
+
+  /* the type sits inside the lid, clear of her head */
+  { const head = CH.project(THREE, R, [crew.position.x, 1.9, crew.position.z]);
+    const hk = document.getElementById('hook').getBoundingClientRect();
+    if (hk.right > head[0] - 30 && document.querySelector('.dek').getBoundingClientRect().bottom > head[1]) throw new Error('type collides with her head ' + head); }
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.42, fade: 180 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.36, height: 200 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

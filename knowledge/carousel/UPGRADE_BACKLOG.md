@@ -7466,3 +7466,49 @@ review record.
   14; "largest object unmodelled" 6 and 15. Per-frame composition; the contact and seat helpers are `assets/js/txthree.js`
   and `assets/js/txlook.js`, human.
 - `story_and_stakes` lowest on 5 of 7. Selection and copy, the routine's prompt (`research-story-texas-stake-thin`).
+
+## 2026-12-11, the thirty-first weekly machine pass (run 2026-12-11). One kit lift, one scheduling fix, three proposals
+
+Digest: 5 shipped runs, 2026-12-05 to 2026-12-09, every one of them already in the 2026-12-09 pass's digest of seven.
+`story_and_stakes` was the lowest criterion on 4 of 5 decks (week mean 6.9); `artwork_craft` on 1 (mean 7.12). Due
+because 20 open repeat offenders kept the day after any pass due; the newest date on any open line was 2026-12-09.
+
+### Shipped in lane
+
+- **Kit `card_catalog`**, `assets/js/kit/interior.js`, at no. 97 frame 9's named fixes (round 1 and round 3 top ranked
+  craft defect; the integrity judge's last fix "stand frame 9's cabinet on feet with contact and mate the runners to the
+  drawer"). A full-height cabinet of `rows` x `cols` bays on a plinth and four glides at y 0, its open bay a real hollow,
+  its drawer an `index_card_drawer` carried on full extension slides mated to the drawer's side, nothing under it. Answers
+  primitive model where a kit model belongs (5 of 5 runs, 11 rounds), no contact (5 of 5, 12) and largest object
+  unmodelled (4 of 5, 9) for this subject. `scripts/carousel/kit_catalog_check.mjs` proves it and replays the drop legs.
+  Proof `out/2026-12-11/tmp/kit-catalog/render/`. Queue drawer-cabinet-reads-short-on-posts shipped.
+- **machine_due counts a repeat offender only when a run met it after the last pass.** 25 weekly entries in
+  upgrades.json in two months, four runs of consecutive days. The seven day schedule is untouched.
+
+### 1. PROPOSAL, for a maintainer: run kit_catalog_check in CI (`.github/workflows/guards.yml`, human)
+
+`node scripts/carousel/kit_catalog_check.mjs --self-test` and `node scripts/carousel/kit_catalog_check.mjs`, beside
+item 3 of 2026-12-08 (two self-tests still unwired). The CUP case guards a shipped deck: no. 97's frame 9 throws unless
+`index_card_drawer`'s default builds exactly one cup pull.
+
+### 2. PROPOSAL, for a maintainer: say in Phase 17 that the DATE makes the pass due early (`prompts/daily_routine.md`, human)
+
+Phase 17 says "the count is what makes a repeat offender jump the week". From 2026-12-11 it is the run's date appended to
+the item's evidence, after the last pass, together with the count. Suggested wording: "Raise its `repeat` count in place
+and add this run's date to its evidence, because a repeat offender with a date after the last pass is what makes the
+weekly pass due early."
+
+### 3. PROPOSAL, for a maintainer: the contact theme is not a missing call (`assets/js/txthree.js`, human)
+
+"No contact, dirt or grime where things meet the ground" was named on 5 of 5 runs in 12 rounds, deferred by the 2026-12-09
+pass as per-frame composition. Counted this pass over the 45 shipped slide sources: 35 call `TXT.contact`, including no.
+98 frames 2 and 3 whose judges said "floats in a cyan void ... a contact shadow". So the call is made and the reader still
+sees no contact. Worth measuring at thumb size what `TXT.contact` darkens under a studio subject, against the
+contact-hardening shadow the key already casts, before changing either.
+
+### Deferred, with the digest's counts
+
+- "type sitting on or fighting the art" 5 runs, 10 rounds. The seat helper is `assets/js/txlook.js`, human; the strike
+  root fix is 2026-12-08 item 2.
+- `story_and_stakes` lowest on 4 of 5. Selection and copy, the routine's prompt (`research-story-texas-stake-thin`).
+- "object in a void" 3 runs, 6 rounds; "dead or empty region" 3, 5. Composition, under the art director's reading.

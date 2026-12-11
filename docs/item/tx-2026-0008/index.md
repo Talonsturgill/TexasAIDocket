@@ -8,7 +8,7 @@ Three separate acts of the 89th Legislature each added a Subchapter S to Governm
 - Status: open
 - Public access: Write to the decider
 
-- Last checked: 2026-12-08
+- Last checked: 2026-12-11
 
 ## Dates
 
@@ -56,6 +56,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-02 · Chapter 2054 still carries the three conflicting subchapters on AI. No cleanup bill has reached the code yet.
 - 2026-12-05 · Checked and unchanged. Still open, with no dated movement.
 - 2026-12-08 · The Government Code still carries the three conflicting Subchapter S's on artificial intelligence, and no cleanup bill has changed them.
+- 2026-12-11 · Checked and unchanged. Still open, with no dated movement.
 
 ## Evidence
 

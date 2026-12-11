@@ -1,0 +1,240 @@
+{
+  "version": 2,
+  "selected": [
+    1,
+    7,
+    9
+  ],
+  "inputs": {
+    "slides/slide-01.html": "209f6130b383b57ea5f1babb303165a3521ebac1fb26434c192d3f7233989b0d",
+    "render/slide-01.png": "194a27d147954a3a27f4a0a06c655fe80845109f4384ab0c39e42072d1b94fd7",
+    "assets/js/deck/2026-12-11-firewatch-bespoke.js": "8dd96d215b062b7ae2c12d326e4da59b3c547cf4694590dd9949fc594b364f0a",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-07.html": "0387079d79639b1b25a13ac797eef315876112ec1c35d8fb136afed9df5cc949",
+    "render/slide-07.png": "2378305aa01507f918e50b9c9c87eef134e85c295ee7af5de42f02718ae3adbb",
+    "slides/slide-09.html": "36871727cc781689193ed6b38d1ed92a084edbc931f6709a93da003059488bcc",
+    "render/slide-09.png": "f3d91a419ba0c2039b3c8d2493b9559fe2a15ae90b73b160d031504e6d71addc"
+  },
+  "value_measurements": [
+    {
+      "frame": "slide-01.png",
+      "median_L": 31.9,
+      "mid": 0.394,
+      "dark": 0.153,
+      "grey_mid": 0.051,
+      "vivid": 0.683,
+      "median_C": 40.4
+    },
+    {
+      "frame": "slide-07.png",
+      "median_L": 36.4,
+      "mid": 0.522,
+      "dark": 0.022,
+      "grey_mid": 0.006,
+      "vivid": 0.749,
+      "median_C": 41.3
+    },
+    {
+      "frame": "slide-09.png",
+      "median_L": 46.7,
+      "mid": 0.581,
+      "dark": 0.002,
+      "grey_mid": 0.014,
+      "vivid": 0.764,
+      "median_C": 51.1
+    }
+  ],
+  "review": {
+    "decision": "accept",
+    "frames": [
+      {
+        "slide": 1,
+        "role": "cover",
+        "subject": "A crew member in a yellow hard hat and shirt, seen from behind with a radio raised, standing in tall straw beside a white pickup with a red skid tank and hose reel. A red and white windsock streams left on a mast, a fire line glows under a violet and umber smoke column, and the sky is empty.",
+        "visual_consequence": "One person and one truck wait on the ground beside a fire under an empty sky, and the wind reads twice: the sock streams left and the straw is combed left. That gives the headline's grounded aircraft a picture without drawing any aircraft.",
+        "weakness": "Carried forward unchanged, because the source and image digests match the ones read tile by tile in the previous pass. The pack's stitched seams are flat dashed decal lines with no relief. The bedroll is a plain peach capsule. The trousers are an untextured slab that smears into the footer wash. The smoke is an upright column rather than a low lid. The left flames behind the cab are pink cut-out shapes. None of these stops the frame from reading at feed size.",
+        "repair": "none required",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "slides/slide-01.html": "209f6130b383b57ea5f1babb303165a3521ebac1fb26434c192d3f7233989b0d",
+          "render/slide-01.png": "194a27d147954a3a27f4a0a06c655fe80845109f4384ab0c39e42072d1b94fd7",
+          "assets/js/deck/2026-12-11-firewatch-bespoke.js": "8dd96d215b062b7ae2c12d326e4da59b3c547cf4694590dd9949fc594b364f0a",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+        }
+      },
+      {
+        "slide": 7,
+        "role": "evidence",
+        "subject": "An unmarked navy utility helicopter under a torn cobalt hole in violet smoke. A thin dark longline hangs to a tipped red bucket pouring a gold sheet that breaks into droplets and lands in a steam bloom on a gap in the flame front. A tapered mint ribbon sits at the top right, and a small pickup and crew member stand in the near straw.",
+        "visual_consequence": "Without the headline, a reader sees an aircraft flying through a hole in the smoke and putting water on the fire. The drop zone is out and steaming between live flames, and the crew below are small and safe. That is what the program is meant to make possible, which suits the forward-looking headline about improving response operations.",
+        "weakness": "The art is pixel-identical to the previous accepted render. The longer type sits cleanly on the clear deep violet field left of the longline and nothing crosses a letter. The headline ends on a short last line, '2027.'. Secondary art faults carry forward: a faint horizontal line in the haze right of the bucket, the stepped right edge on the water sheet, the mint blade stopping short of the aircraft, and the kit-block pickup.",
+        "repair": "none required",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-11-firewatch-bespoke.js": "8dd96d215b062b7ae2c12d326e4da59b3c547cf4694590dd9949fc594b364f0a",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-07.html": "0387079d79639b1b25a13ac797eef315876112ec1c35d8fb136afed9df5cc949",
+          "render/slide-07.png": "2378305aa01507f918e50b9c9c87eef134e85c295ee7af5de42f02718ae3adbb"
+        }
+      },
+      {
+        "slide": 9,
+        "role": "close",
+        "subject": "An unclad red primer steel hangar frame with open-web joists, X bracing rods and clip plates on a new slab at dusk. One continuous mint path enters over the far eave, threads under the roof joists, drops through the open bay and lands on a glow at the centre of the empty yellow taped pad. A worker in a hard hat and hi-vis vest stands beside the pad.",
+        "visual_consequence": "Without the headline, a reader sees a building frame with no walls and a path coming down inside it to land on an empty pad. The hangar is going up and the aircraft is not here yet, which closes the deck's motif of the mint path landing on an empty pad.",
+        "weakness": "The art is unchanged from the accepted render. The new three-line headline and three-line dek sit in clear sky above the steel, and the footer's five claim ids still clear the worker. The path's near-vertical drop reads a little like a hung cord at 432 px. The steel takes little edge light. The trees are flat cutouts.",
+        "repair": "none required",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-11-firewatch-bespoke.js": "8dd96d215b062b7ae2c12d326e4da59b3c547cf4694590dd9949fc594b364f0a",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-09.html": "36871727cc781689193ed6b38d1ed92a084edbc931f6709a93da003059488bcc",
+          "render/slide-09.png": "f3d91a419ba0c2039b3c8d2493b9559fe2a15ae90b73b160d031504e6d71addc"
+        }
+      }
+    ],
+    "inputs": {
+      "slides/slide-01.html": "209f6130b383b57ea5f1babb303165a3521ebac1fb26434c192d3f7233989b0d",
+      "render/slide-01.png": "194a27d147954a3a27f4a0a06c655fe80845109f4384ab0c39e42072d1b94fd7",
+      "assets/js/deck/2026-12-11-firewatch-bespoke.js": "8dd96d215b062b7ae2c12d326e4da59b3c547cf4694590dd9949fc594b364f0a",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-07.html": "0387079d79639b1b25a13ac797eef315876112ec1c35d8fb136afed9df5cc949",
+      "render/slide-07.png": "2378305aa01507f918e50b9c9c87eef134e85c295ee7af5de42f02718ae3adbb",
+      "slides/slide-09.html": "36871727cc781689193ed6b38d1ed92a084edbc931f6709a93da003059488bcc",
+      "render/slide-09.png": "f3d91a419ba0c2039b3c8d2493b9559fe2a15ae90b73b160d031504e6d71addc"
+    }
+  },
+  "plan": {
+    "hardest_frame": 7,
+    "visual_argument": "One crew member waits under an empty sky, and the mint path the autonomy flies fills that sky across nine frames until it lands on an empty pad.",
+    "build_risk": "Frame 7 must read water as backlit spray over a fire line with an unmarked helicopter and a mint path, at frame 1's exact camera, while smoke stays out of the grey mid tones.",
+    "distinct_from_recent": "Dec 9 paper and brass at dusk, Dec 8 a lab robot, Dec 7 an index drawer and a seawall. This deck is grass, smoke, rotor and steel outdoors under a wonder sky."
+  },
+  "frame_inputs": {
+    "1": {
+      "slides/slide-01.html": "209f6130b383b57ea5f1babb303165a3521ebac1fb26434c192d3f7233989b0d",
+      "render/slide-01.png": "194a27d147954a3a27f4a0a06c655fe80845109f4384ab0c39e42072d1b94fd7",
+      "assets/js/deck/2026-12-11-firewatch-bespoke.js": "8dd96d215b062b7ae2c12d326e4da59b3c547cf4694590dd9949fc594b364f0a",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+    },
+    "7": {
+      "assets/js/deck/2026-12-11-firewatch-bespoke.js": "8dd96d215b062b7ae2c12d326e4da59b3c547cf4694590dd9949fc594b364f0a",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-07.html": "0387079d79639b1b25a13ac797eef315876112ec1c35d8fb136afed9df5cc949",
+      "render/slide-07.png": "2378305aa01507f918e50b9c9c87eef134e85c295ee7af5de42f02718ae3adbb"
+    },
+    "9": {
+      "assets/js/deck/2026-12-11-firewatch-bespoke.js": "8dd96d215b062b7ae2c12d326e4da59b3c547cf4694590dd9949fc594b364f0a",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-09.html": "36871727cc781689193ed6b38d1ed92a084edbc931f6709a93da003059488bcc",
+      "render/slide-09.png": "f3d91a419ba0c2039b3c8d2493b9559fe2a15ae90b73b160d031504e6d71addc"
+    }
+  },
+  "needs_review": [],
+  "shipped_inputs": {
+    "slides/slide-01.html": "209f6130b383b57ea5f1babb303165a3521ebac1fb26434c192d3f7233989b0d",
+    "slide-01.png": "194a27d147954a3a27f4a0a06c655fe80845109f4384ab0c39e42072d1b94fd7",
+    "slides/slide-07.html": "0387079d79639b1b25a13ac797eef315876112ec1c35d8fb136afed9df5cc949",
+    "slide-07.png": "2378305aa01507f918e50b9c9c87eef134e85c295ee7af5de42f02718ae3adbb",
+    "slides/slide-09.html": "36871727cc781689193ed6b38d1ed92a084edbc931f6709a93da003059488bcc",
+    "slide-09.png": "f3d91a419ba0c2039b3c8d2493b9559fe2a15ae90b73b160d031504e6d71addc"
+  },
+  "encodings": [
+    {
+      "to": "slide-01.png",
+      "to_sha256": "194a27d147954a3a27f4a0a06c655fe80845109f4384ab0c39e42072d1b94fd7",
+      "from_sha256": "194a27d147954a3a27f4a0a06c655fe80845109f4384ab0c39e42072d1b94fd7",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-07.png",
+      "to_sha256": "2378305aa01507f918e50b9c9c87eef134e85c295ee7af5de42f02718ae3adbb",
+      "from_sha256": "2378305aa01507f918e50b9c9c87eef134e85c295ee7af5de42f02718ae3adbb",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-09.png",
+      "to_sha256": "f3d91a419ba0c2039b3c8d2493b9559fe2a15ae90b73b160d031504e6d71addc",
+      "from_sha256": "f3d91a419ba0c2039b3c8d2493b9559fe2a15ae90b73b160d031504e6d71addc",
+      "psnr_db": 999.0
+    }
+  ]
+}

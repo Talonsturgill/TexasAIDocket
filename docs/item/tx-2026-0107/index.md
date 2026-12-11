@@ -1,6 +1,6 @@
 # PUCT's first five year review of the ERCOT system-wide offer caps closed to comment on September 17th
 
-The Public Utility Commission of Texas has opened Project 59550, the quinquennial review of the system-wide offer cap programs under 16 TAC Section 25.509(d). Commission staff filed a memorandum on August 20th, 2026 asking interested parties to answer questions about whether the caps and the emergency pricing program should change. The memorandum states that calendar year 2026 marks the first review period for these programs. It also states that ERCOT has never activated the emergency pricing program since it was adopted. Comments were due by September 17th, 2026, and the project's filing index now stands at 20 filings.
+The Public Utility Commission of Texas has opened Project 59550, the quinquennial review of the system-wide offer cap programs under 16 TAC Section 25.509(d). Commission staff filed a memorandum on August 20th, 2026 asking interested parties to answer questions about whether the caps and the emergency pricing program should change. The memorandum states that calendar year 2026 marks the first review period for these programs. It also states that ERCOT has never activated the emergency pricing program since it was adopted. Comments were due by September 17th, 2026. On December 10th staff filed a memo summarizing the comments with its recommendations, and the filing index now stands at 21 filings.
 
 - Topic: power-and-the-grid
 - Decided by: Public Utility Commission of Texas (state-agency)
@@ -10,13 +10,14 @@ The Public Utility Commission of Texas has opened Project 59550, the quinquennia
 - Comment closes: 2026-09-17
 - Take part: https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59550&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending
 
-- Last checked: 2026-12-08
+- Last checked: 2026-12-11
 
 ## Dates
 
 - 2026-03-23 · filed: Market Analysis requests a new control number for the review
 - 2026-08-20 · comment opens: Staff memorandum asking for comments filed as item 2
 - 2026-09-17 · comment closes: Comment deadline stated in the staff memorandum
+- 2026-12-10 · filed: Staff memo summarizing comments and recommendations filed
 
 ## How this decision moved
 
@@ -62,6 +63,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-02 · The five year review of the offer caps is still open at the commission with no order. The comment window closed on September 17th.
 - 2026-12-05 · The comment window closed on September 17th.
 - 2026-12-08 · The comment window closed on September 17th.
+- 2026-12-11 · Staff filed a memo on December 10th summarizing the comments and setting out its recommendations. No change to the offer caps has been adopted.
 
 ## Evidence
 
@@ -109,9 +111,9 @@ Source (primary_official): https://interchange.puc.texas.gov/Documents/59550_2_1
 
 Source (primary_official): https://interchange.puc.texas.gov/Documents/59550_2_1676119.PDF
 
-### The project's filing index stands at 20 filings after the deadline.
+### The project's filing index stands at 21 filings.
 
-> 20 filing(s).
+> 21 filing(s).
 
 Source (primary_official): https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59550&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending
 
@@ -132,4 +134,10 @@ Source (primary_official): https://interchange.puc.texas.gov/search/filings/?Uti
 > System Wide Offer Cap - Google Comments
 
 Source (primary_official): https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59550&ItemMatch=Equal&DocumentType=ALL&SortOrder=Descending
+
+### Commission staff filed a memo summarizing the comments and giving its recommendations on December 10th, 2026.
+
+> Staff Memo Summarizing Comments and Recommendations
+
+Source (primary_official): https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59550&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending
 

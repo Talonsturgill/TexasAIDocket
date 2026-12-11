@@ -6278,6 +6278,58 @@
     "max_adjacent_delta": 17.4,
     "note": "Measured by measure_shipped at 432 px off the shipped renders."
    }
+  },
+  {
+   "date": "2026-12-11",
+   "carousel_no": 100,
+   "written_from": "measure_shipped's median L* per frame at 432 px off the shipped renders.",
+   "register": "BESPOKE, LOOK V2 wonder tone, nine slide artists, an art director audition over three repairs and three panel rounds. A crew member under a violet smoke lid with a windsock and skid unit (1), a plan relief of nested burned squares drawn to area (2), a helicopter in hover with its mint track to a staked ring (3), four craft with one mint tube each converging on a target (4), a laptop map on a tailgate with a mint route climbing off the screen (5), five job stations on a range under a hovering helicopter (6), a bucket drop through torn smoke (7), a gold ingot across a two band limestone base (8), an unclad red primer hangar frame with the mint path landing on an empty pad (9).",
+   "structural_laws": [],
+   "techniques": [
+    "an over the shoulder crew shot under smoke",
+    "a plan relief of nested squares to area",
+    "a hover over a staked ring",
+    "a low oblique of four craft converging",
+    "a laptop close on a tailgate",
+    "an oblique strip of five stations",
+    "a bucket drop through torn smoke",
+    "an ingot on a banded stone plinth",
+    "a dusk steel frame over an empty pad"
+   ],
+   "accent": {
+    "hex": "#36F1CD",
+    "name": "autonomy_path",
+    "frames": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "note": "The path the autonomy flies. On frame 8 it leaves the ingot, which the round 3 panel named as a break in its meaning."
+   },
+   "ground": {
+    "hex": "#c4a258",
+    "note": "Wonder tone cobalt and peach, straw and caliche on the range, limestone on 8, slab concrete on 9."
+   },
+   "value": {
+    "per_frame_median_L": [
+     31.9,
+     40.4,
+     43.6,
+     51.8,
+     35.6,
+     54.7,
+     36.4,
+     55.7,
+     46.7
+    ],
+    "deck_median_L": 43.6,
+    "note": "Measured by measure_shipped at 432 px off the shipped renders.",
+    "max_adjacent_delta": 19.3
+   }
   }
  ]
 }
