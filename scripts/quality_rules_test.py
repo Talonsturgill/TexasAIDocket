@@ -425,7 +425,25 @@ def replay_room_ran_as_playbook(ctx):
     expect(ok and json.loads(path.read_text())["room"]["approval"]["release"] == "round_cap", why)
     six = room_of([70, 72, 74, 76, 78, 80])
     six["room"]["rounds"][-1]["moderator"] = {"ended": "cap", "released_round": 6}
-    expect(any("no sixth round" in w for _, w in director_room.problems(six)), "a sixth round was accepted")
+    expect(any("no round 6" in w for _, w in director_room.problems(six)), "a sixth round was accepted")
+    # The velocity lane's room is three rounds (prompts/velocity_routine.md; December 11th, 2026: held to
+    # five while its routine stopped at three, no velocity plan could be released and all three posts
+    # went out as stills). At round three the best round ships with its hard fails fixed.
+    vel = room_of([60, 74, 71], hard=(2, "T5 pill at 44 px"))
+    vel["film_id"] = "velocity-2026-12-12-1"
+    expect(director_room.max_rounds(vel) == 3, director_room.max_rounds(vel))
+    vel["room"]["rounds"][-1]["moderator"] = {"ended": "cap", "released_round": 2,
+                                              "fixed": [{"hard_fail": "T5 pill at 44 px", "how": "the pill is set at 52 px"}]}
+    expect(director_room.problems(vel) == [], director_room.problems(vel))
+    expect(director_room.release(vel) == "round_cap", director_room.release(vel))
+    four = room_of([60, 62, 64, 66])
+    four["film_id"] = "velocity-2026-12-12-2"
+    four["room"]["rounds"][-1]["moderator"] = {"ended": "cap", "released_round": 4}
+    expect(any("no round 4" in w for _, w in director_room.problems(four)), "a fourth velocity round was accepted")
+    early = room_of([60, 70])
+    early["film_id"] = "velocity-2026-12-12-3"
+    early["room"]["rounds"][-1]["moderator"] = {"ended": "cap", "released_round": 2}
+    expect(any("cap is round 3" in w for _, w in director_room.problems(early)), "a velocity room capped in round two")
 
 
 def replay_cut_review_ship(ctx):

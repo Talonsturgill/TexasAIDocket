@@ -131,6 +131,10 @@ jobs:
           python3 scripts/pacing_test.py
           python3 scripts/upload_post_state_test.py
           python3 scripts/velocity/velocity.py --self-test
+          # The velocity film's designed effects (December 11th, 2026), generated in code and held to A6 and A7.
+          python3 scripts/sfx.py --self-test
+          # Every way a velocity post could end without its video, or pay twice, replayed (December 11th, 2026).
+          python3 scripts/velocity/exits_test.py
           # The seven day story rule (owner, December 7th, 2026) replays the repeats of Nov 30 to Dec 7.
           python3 scripts/story_guard.py self-test
           python3 scripts/platform_coverage.py self-test
@@ -2090,6 +2094,8 @@ jobs:
           python scripts/video_fix.py port
           python scripts/sound_motion_check.py --selftest
           python scripts/carousel/motion_plates.py --self-test
+          # Every word a velocity scene draws, measured in the browser before any render (T4, T5).
+          python scripts/velocity/textcheck.py --self-test
           python scripts/video_fix.py --self-test
 
   # THE NAME THE BRANCH PROTECTION KNOWS, kept alive on purpose.

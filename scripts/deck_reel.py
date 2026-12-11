@@ -169,6 +169,20 @@ VOICE_LEAD = 0.15           # the line starts this long after its slide begins (
 VOICE_GAP = 0.25
 PAYOFF_PAUSE = 0.8
 VOICE_TAIL = 0.45           # L1, the cut lands this long after the payoff's last word
+JCUT = 0.0                  # the velocity style: each line after the first starts this long before its cut
+
+# THE VELOCITY STYLE (December 11th, 2026). The first Texas Velocity run's films were judged 37 to 78
+# against a bar of 85, and on every round the same points were lost to this renderer rather than to
+# the plans: a 0.5 s cross-fade at every scene change (R7, no J or L cuts), the art set at y 700 under
+# a blurred band (T6, look not flat), a 0.45 s tail with no payoff hold (R3), no designed effects (A6),
+# one fixed duck under a bed whose loudness moves 7 LU (A3, a hard fail on two films), the music's
+# quiet intro at frame 0 (A2, a hard fail on two films), and a headline band repeating the caption
+# (T6, P4). `build(..., style="velocity")` renders the film way: a hard cut with the next line's voice
+# leading it (a J cut), a full-bleed 9:16 scene with no band and no headline, a named payoff hold, the
+# scene's designed effects on their words, and a duck that holds every voiced 3 s window 12 to 15 LU
+# over the music, measured the way the judge measures it.
+VELOCITY_STYLE = {"FADE": 1.0 / 30, "JCUT": 0.12, "VOICE_TAIL": 1.6, "PAYOFF_PAUSE": 0.75, "VOICE_GAP": 0.08,
+                  "OPEN_PULL": 0.06, "VOICE_TARGET_SECONDS": 34.0}
 DUCK_UNDER_VOICE_DB = -14.0  # music under speech, relative to the voice
 MUSIC_BETWEEN_DB = -4.0      # music between lines and on the end card, relative to the voice
 
@@ -261,6 +275,12 @@ def plan(headlines: list[str]) -> list[float]:
     return holds
 
 
+def line_lead(i: int) -> float:
+    """Where line i starts against its scene's start: VOICE_LEAD for the first line (H2), and in the
+    velocity style JCUT before the cut for every later one, so the voice leads the picture (a J cut)."""
+    return VOICE_LEAD if i == 0 or JCUT <= 0 else -JCUT
+
+
 def voice_rooms(n: int) -> list[float]:
     """What each narrated slide holds beyond its line (A11, L1). A slide's line ends `room - FADE`
     before the next line starts, so every room but the last two is the fade plus VOICE_GAP, the one
@@ -270,7 +290,9 @@ def voice_rooms(n: int) -> list[float]:
     if n >= 2:
         rooms[n - 2] = FADE + PAYOFF_PAUSE
     if n:
-        rooms[-1] = VOICE_LEAD + VOICE_TAIL
+        rooms[-1] = line_lead(n - 1) + VOICE_TAIL
+    for i in range(n - 1):      # a line that leads its cut keeps the gap before it as planned
+        rooms[i] += line_lead(i) - line_lead(i + 1)
     return rooms
 
 
@@ -571,6 +593,38 @@ def equal_power_join(a: np.ndarray, b: np.ndarray, n_x: int) -> np.ndarray:
     return np.concatenate([a[:-n_x], mid, b[n_x:]])
 
 
+LOUD_LEAD_DB = 14.0         # the bed's first second sits within this of the track's own loud level
+
+
+def loud_lead(level: np.ndarray, lead: float, loud: float | None, grid: dict | None, length: float) -> float:
+    """Where the bed starts so the music is heard at frame 0 (A2). December 11th, 2026: two velocity
+    films started their bed on the file's first sound, a quiet intro 30 dB under the groove, and the
+    gate found the music silent at frame 0 (-48 dBFS over 0 to 0.5 s), a hard fail. The bed now starts
+    at the first second within LOUD_LEAD_DB of the track's loud level, on the next downbeat when the
+    grid is known, and never later than 40 percent into the file."""
+    if loud is None or not len(level):
+        return lead
+    fps, win = 100, 100
+    i = int(lead * fps)
+    limit = min(length * 0.4, lead + 24.0)
+    while True:
+        if i / fps >= limit or i + win > len(level):
+            return lead
+        seg = level[i:i + win]
+        if 10 * np.log10(np.mean(10 ** (seg / 10)) + 1e-12) >= loud - LOUD_LEAD_DB:
+            break
+        i += 10
+    t = i / fps
+    if t <= lead + 0.05:
+        return lead
+    if grid:
+        bars = downbeats(grid, t + grid["bar_s"] + 0.1)
+        nxt = bars[bars >= t - 0.02]
+        if len(nxt) and nxt[0] - t <= grid["bar_s"]:
+            t = float(nxt[0])
+    return round(t, 3)
+
+
 def plan_bed(x: np.ndarray, rate: int, seconds: float, bpm_hint: float | None = None) -> dict:
     """Where the bed starts, where its ending is, and the outros it may join (the final bar with up to
     OUTRO_BARS bars before it, longest first), all in the file's own seconds. Deterministic: the same
@@ -582,6 +636,8 @@ def plan_bed(x: np.ndarray, rate: int, seconds: float, bpm_hint: float | None = 
     ending = track_ending(y, env)
     end, hit = ending["end_s"], ending["hit_s"]
     grid = beat_grid(env, bpm_hint, onset_envelope(y, 200.0))
+    lead = min(loud_lead(frame_levels(y), lead, ending.get("loud_db"), grid, len(x) / rate),
+               max(lead, hit - 3.0))
     ring = min(max(end - hit, HIT_RING_S[0]), HIT_RING_S[1])
     hit_at = seconds - ring                         # where the final hit lands in the Reel
     outros = []
@@ -787,11 +843,86 @@ def voice_activity(v: np.ndarray, rate: int) -> np.ndarray:
     return np.repeat(curve, win)[:len(v)]
 
 
+A3_WINDOW_S = 3.0            # playbook A3, judged on 3 s windows while the voice speaks
+A3_TARGET_LU = (12.0, 15.0)  # the voice over the music in every voiced window
+A3_PREROLL_S = 0.09          # A4, the dip starts 60 to 120 ms before the phrase
+
+
+def short_term(x: np.ndarray, rate: int, tmp: Path, name: str) -> tuple[np.ndarray, np.ndarray]:
+    """ffmpeg ebur128's short-term loudness (3 s) every 0.1 s, the measure the judge reads A3 with."""
+    wav = tmp / f"st_{name}.wav"
+    write_wav(wav, x, rate)
+    proc = subprocess.run(["ffmpeg", "-nostats", "-hide_banner", "-i", str(wav), "-af", "ebur128=framelog=info",
+                           "-f", "null", "-"], capture_output=True, text=True)
+    ts, ss = [], []
+    for line in proc.stderr.splitlines():
+        m = re.search(r"t:\s*([\d.]+).*?S:\s*(-?inf|-?[\d.]+)", line)
+        if m:
+            ts.append(float(m.group(1)))
+            ss.append(-120.0 if "inf" in m.group(2) else float(m.group(2)))
+    return np.array(ts), np.array(ss)
+
+
+def a3_windows(voice: np.ndarray, music: np.ndarray, act: np.ndarray, rate: int, tmp: Path) -> list:
+    """[(end_s, voice minus music in LU)] for every 3 s window at least half voiced. The voice is measured
+    as the stereo stem the gate and the judge read (a mono read sits 3 LU under its own stereo stem)."""
+    if voice.ndim == 1:
+        voice = np.repeat(voice[:, None], 2, axis=1)
+    tv, sv = short_term(voice, rate, tmp, "v")
+    tm, sm = short_term(music, rate, tmp, "m")
+    k = min(len(tv), len(tm))
+    out = []
+    for t, a, b in zip(tv[:k], sv[:k], sm[:k]):
+        if t < A3_WINDOW_S - 0.05:
+            continue
+        lo, hi = int((t - A3_WINDOW_S) * rate), int(t * rate)
+        if hi > len(act) or np.mean(act[max(0, lo):hi] > 0.5) < 0.5:
+            continue
+        out.append((float(t), float(a - b)))
+    return out
+
+
+def hold_a3(voice: np.ndarray, music: np.ndarray, gain: np.ndarray, act: np.ndarray, rate: int,
+            tmp: Path, rounds: int = 8) -> tuple[np.ndarray, dict]:
+    """Move the music's gain under speech until every voiced 3 s window sits 12 to 15 LU under the
+    voice (A3), measured with ebur128 as the judge does. December 11th, 2026: one fixed duck under a bed
+    whose own loudness swings about 7 LU left windows at 7.2 to 8.8 LU (a hard fail) on two films and
+    up to 36 LU (the music buried) on the third."""
+    lo_t, hi_t = A3_TARGET_LU
+    mid = (lo_t + hi_t) / 2
+    fps = 10
+    wins = []
+    for _ in range(rounds):
+        wins = a3_windows(voice, music * gain[:, None], act, rate, tmp)
+        off = [(t, d) for t, d in wins if not (lo_t + 0.3 <= d <= hi_t - 0.3)]
+        if not off:
+            break
+        n_grid = int(len(voice) / rate * fps) + 1
+        acc, cnt = np.zeros(n_grid), np.zeros(n_grid)
+        for t, d in off:            # raise the music where the voice clears it by too much, lower it where too little
+            a, b = int((t - A3_WINDOW_S) * fps), int(t * fps)
+            acc[max(0, a):b] += d - mid
+            cnt[max(0, a):b] += 1
+        corr = np.where(cnt > 0, acc / np.maximum(cnt, 1), 0.0)
+        corr = np.convolve(corr, np.ones(3) / 3, mode="same")
+        corr = np.clip(corr, -10.0, 8.0)
+        per_s = np.interp(np.arange(len(voice)) / rate, np.arange(n_grid) / fps, corr)
+        gain = gain * 10 ** (per_s * np.clip(act, 0, 1) / 20)
+    wins = wins or a3_windows(voice, music * gain[:, None], act, rate, tmp)
+    ds = [d for _, d in wins]
+    return gain, {"a3_windows": len(ds), "a3_min_lu": round(min(ds), 1) if ds else None,
+                  "a3_max_lu": round(max(ds), 1) if ds else None,
+                  "a3_in_band": round(float(np.mean([lo_t <= d <= hi_t for d in ds])), 2) if ds else None}
+
+
 def mix_voice(music_raw: Path, voice: np.ndarray, out: Path, tmp: Path,
               pinterest_out: Path | None = None, duck_db: float = DUCK_UNDER_VOICE_DB,
-              between_db: float = MUSIC_BETWEEN_DB) -> dict:
+              between_db: float = MUSIC_BETWEEN_DB, adaptive: bool = False,
+              sfx_track: np.ndarray | None = None) -> dict:
     """Voice on top, music ducked under it, mastered to LUFS behind a limiter. `duck_db` and
-    `between_db` default to the house mix; a sound work order (scripts/video_fix.py) lowers them."""
+    `between_db` default to the house mix; a sound work order (scripts/video_fix.py) lowers them.
+    `adaptive` (the velocity style) then holds every voiced 3 s window inside A3's 12 to 15 LU and starts
+    each dip A3_PREROLL_S early (A4). `sfx_track`, the placed designed effects, is mixed on its own stem."""
     music, rate = read_wav(music_raw)
     if rate != reel_voice.RATE:
         raise SystemExit("deck_reel: the music bed was not rendered at 48 kHz")
@@ -800,9 +931,19 @@ def mix_voice(music_raw: Path, voice: np.ndarray, out: Path, tmp: Path,
     v_lufs = lufs_of(voice, rate, tmp)
     m_lufs = lufs_of(music, rate, tmp)
     duck = voice_activity(voice, rate)
+    if adaptive:
+        k = int(A3_PREROLL_S * rate)
+        duck = np.concatenate([duck[k:], np.full(k, duck[-1] if len(duck) else 0.0)])
     rel_db = between_db + (duck_db - between_db) * duck
     gain = 10 ** ((v_lufs - m_lufs + rel_db) / 20)
-    mixed = music * gain[:, None] + voice[:, None]
+    a3 = {}
+    if adaptive:
+        gain, a3 = hold_a3(voice, music, gain, voice_activity(voice, rate), rate, tmp)
+    fx = np.zeros(n)
+    if sfx_track is not None and len(sfx_track):
+        m = min(n, len(sfx_track))
+        fx[:m] = sfx_track[:m] * 0.5 * float(np.max(np.abs(voice)) or 1.0)   # each hit peaks 6 dB under the voice
+    mixed = music * gain[:, None] + voice[:, None] + fx[:, None]
     master = LUFS - lufs_of(mixed, rate, tmp)
     wav = tmp / "mix.wav"
     write_wav(wav, mixed * 10 ** (master / 20), rate)
@@ -812,14 +953,16 @@ def mix_voice(music_raw: Path, voice: np.ndarray, out: Path, tmp: Path,
     k = 10 ** (master / 20)
     write_wav(tmp / "stem_voice.wav", np.repeat(voice[:, None], 2, axis=1) * k, rate)
     write_wav(tmp / "stem_music.wav", music * gain[:, None] * k, rate)
+    if np.any(fx):
+        write_wav(tmp / "stem_sfx.wav", np.repeat(fx[:, None], 2, axis=1) * k, rate)
     if pinterest_out:
-        vo = np.repeat(voice[:, None], 2, axis=1)
+        vo = np.repeat((voice + fx)[:, None], 2, axis=1)
         g = LUFS - lufs_of(vo, rate, tmp)
         wav_p = tmp / "voice_only.wav"
         write_wav(wav_p, vo * 10 ** (g / 20), rate)
         run(["ffmpeg", "-y", "-v", "error", "-i", str(wav_p), "-af", "alimiter=limit=0.70:level=false",
              "-c:a", "aac", "-b:a", "192k", str(pinterest_out)])
-    return {"music_under_voice_db": duck_db, "music_between_lines_db": between_db}
+    return {"music_under_voice_db": duck_db, "music_between_lines_db": between_db, **a3}
 
 
 def narrate(rows: list[dict], read_holds: list[float], synth=None, transcribe=None) -> tuple[dict | None, list[float], str]:
@@ -837,7 +980,19 @@ def narrate(rows: list[dict], read_holds: list[float], synth=None, transcribe=No
         acc = v.get("accuracy")
         if acc is not None and acc < reel_voice.ACCURACY_FLOOR:
             reason = f"the soundcheck heard {acc:.0%} of the words, under {reel_voice.ACCURACY_FLOOR:.0%}"
-            continue
+            # NO DEAD END (December 11th, 2026). The retry used to read the same kept takes again, hear the
+            # same words, and give up, so the Reel shipped with no voice. Now each line is measured alone
+            # and one retake is paid for each line under the floor; after that the best takes ship, voiced,
+            # and the shortfall is reported. A voiced film with one soft word beats a silent one.
+            if attempt == 0 and synth is None and transcribe is None:
+                key = os.environ.get("GEMINI_API_KEY", "").strip()
+                if key and reel_voice.retake_lines(lines, list(range(n)),
+                                                   lambda x, r: reel_voice.gemini_transcribe(x, r, key)):
+                    continue
+            if attempt == 1 or synth is not None or transcribe is not None:
+                v["soundcheck"] = reason + "; shipped with the best takes after one retake per line"
+            else:
+                continue
         # Never speed a read up. A Reel that would run past the cap reads headlines on its
         # longest slides instead, one slide at a time, measured again each time.
         for _ in range(n + 1):
@@ -862,8 +1017,8 @@ def narrate(rows: list[dict], read_holds: list[float], synth=None, transcribe=No
 def read_pace(v: dict, starts: list[float]) -> float | None:
     """Words a minute from the first word to the last as placed in the Reel, gaps included, which is
     how the room measures A11 (160 to 185)."""
-    said = [(st + VOICE_LEAD, st + VOICE_LEAD + s, len(l.split()))
-            for l, s, st in zip(v["lines"], v["seconds"], starts) if l and s]
+    said = [(st + line_lead(i), st + line_lead(i) + s, len(l.split()))
+            for i, (l, s, st) in enumerate(zip(v["lines"], v["seconds"], starts)) if l and s]
     if not said:
         return None
     span = said[-1][1] - said[0][0]
@@ -873,9 +1028,9 @@ def read_pace(v: dict, starts: list[float]) -> float | None:
 def voice_track(v: dict, starts: list[float], seconds: float) -> np.ndarray:
     rate = reel_voice.RATE
     track = np.zeros(int(round(seconds * rate)) + rate)
-    for take, st in zip(v["takes"], starts):
+    for i, (take, st) in enumerate(zip(v["takes"], starts)):
         if len(take):
-            a = int(round((st + VOICE_LEAD) * rate))
+            a = int(round((st + line_lead(i)) * rate))
             track[a:a + len(take)] += take[:max(0, len(track) - a)]
     return track[:int(round(seconds * rate))]
 
@@ -1441,9 +1596,9 @@ def caption_pages(spoken: dict | None, starts: list, end: float, heard: list | N
         return []
     rate = reel_voice.RATE
     per_line = []
-    for line, take, st in zip(spoken["lines"], spoken["takes"], starts):
+    for i, (line, take, st) in enumerate(zip(spoken["lines"], spoken["takes"], starts)):
         if line and take is not None and len(take):
-            per_line.append(time_words(line, np.asarray(take), rate, st + VOICE_LEAD))
+            per_line.append(time_words(line, np.asarray(take), rate, st + line_lead(i)))
     if heard:
         flat = [w for ws in per_line for w in ws]
         placed = align_words(flat, heard)
@@ -1551,12 +1706,16 @@ class Scene:
     """One slide: its backdrop, its art, its words, and how they move."""
 
     def __init__(self, art: Image.Image, plate: bool, words, hold: float, clip: Path | None = None,
-                 final: bool = False):
+                 final: bool = False, bleed: bool = False):
         self.plate, self.hold, self.words = plate, hold, words
         self.final = final      # the last slide keeps its words on to the cut (L1): nothing fades out
-        self.bg = Image.fromarray(np.clip(backdrop(art), 0, 255).astype(np.uint8))
+        # A full-bleed scene (the velocity style): a 9:16 plate fills the frame, with no band, no blurred
+        # backdrop and no headline over it, so its own labels are the only words in the picture.
+        self.bleed = bool(bleed and plate and art.height / art.width >= 1.7)
+        self.bg = (Image.new("RGB", (W, H), (0, 0, 0)) if self.bleed else
+                   Image.fromarray(np.clip(backdrop(art), 0, 255).astype(np.uint8)))
         art = art.convert("RGB")
-        k = 1.08 if plate else 1.0
+        k = 1.0 if self.bleed else 1.08 if plate else 1.0
         self.base = art.resize((int(W * k), int(W * k * art.height / art.width)), Image.LANCZOS)
         # The scene acting inside its own picture (December 9th, 2026): frames of the scene's motion
         # replace the still plate, under the same camera move and the same words.
@@ -1570,7 +1729,13 @@ class Scene:
         p = ease(t / (self.hold + FADE))
         pull = (1.0 - ease(t / OPEN_SECONDS)) if first else 0.0
         base = (self.clip.at(t) if self.clip else None) or self.base
-        if self.plate:
+        if self.bleed:      # a slow push on the whole frame, centred, so the scene's labels stay where drawn
+            k = 1.0 + 0.03 * p + OPEN_PULL * pull
+            if self.final:  # the payoff hold keeps moving (video_gate no_frozen_stretch): a firmer push in its tail
+                k += 0.05 * ease(max(0.0, t - (self.hold - VOICE_TAIL - 0.3)) / (VOICE_TAIL + 0.3))
+            aw, ah = int(round(W * k)), int(round(W * k * base.height / base.width))
+            img.paste(base.resize((aw, ah), Image.BILINEAR), ((W - aw) // 2, (H - ah) // 2))
+        elif self.plate:
             aw = int(W * (1.0 + 0.07 * p + OPEN_PULL * pull))
             ah = int(aw * base.height / base.width)
             img.paste(base.resize((aw, ah), Image.BILINEAR), ((W - aw) // 2, ART_TOP - int(26 * p)),
@@ -1619,12 +1784,137 @@ def load_copy(path: Path | None, n: int) -> tuple[list[dict], str | None]:
     return rows, accent
 
 
-def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: Path | None = None,
-          day: Date | None = None, music: Path | None = None,
-          pinterest_out: Path | None = None, lane: str = "deck", facebook_out: Path | None = None,
-          voice: bool = True, voice_synth=None, voice_transcribe=None,
-          lyria: bool | None = None, lyria_platform: str = "facebook", beat_generator=None,
-          mix: dict | None = None, room_plan: Path | None = None) -> dict:
+class styled:
+    """`with styled("velocity"):` sets VELOCITY_STYLE's module values for the block and restores them."""
+
+    def __init__(self, style: str):
+        self.style, self.saved = style, {}
+
+    def __enter__(self):
+        if self.style == "velocity":
+            g = globals()
+            self.saved = {k: g[k] for k in VELOCITY_STYLE}
+            g.update(VELOCITY_STYLE)
+        return self
+
+    def __exit__(self, *exc):
+        globals().update(self.saved)
+        return False
+
+
+def build(*args, style: str = "deck", **kw) -> dict:
+    """Render a Reel. `style="velocity"` renders it the film way (see VELOCITY_STYLE above)."""
+    with styled(style):
+        return _build(*args, style=style, **kw)
+
+
+def frame_aligned(holds: list[float]) -> list[float]:
+    """The last hold stretched to a whole frame (December 11th, 2026): a film 16.02 s long rendered 481
+    frames, muxed to 15.9 s of video under 16.02 s of audio, and its last frame could not be read."""
+    holds = list(holds)
+    if holds:
+        seconds = total_seconds(holds)
+        pad = math.ceil(seconds * FPS - 1e-6) / FPS - seconds
+        if pad > 1e-9:
+            holds[-1] += pad
+    return holds
+
+
+def voiced_lines(rows: list[dict]) -> list[str]:
+    """The exact lines a Reel of these rows reads, before anything is paid for (the same plan narrate()
+    makes on its first try). Call inside `styled(...)` for the velocity style's budget."""
+    n = len(rows)
+    budget = VOICE_TARGET_SECONDS + FADE * (n - 1) - sum(voice_rooms(n))
+    return reel_voice.plan_lines(rows, max(0.0, budget))
+
+
+def film_timeline(rows: list[dict], synth=None, transcribe=None) -> dict:
+    """Voice the rows once (kept takes are read, never paid twice) and return where everything lands in
+    the velocity film: each scene's start and hold, every spoken word inside it in scene seconds, the
+    designed effects, the length and the read's pace. These are the times `_build` computes from the
+    same takes, so a scene rigged to them (assets/js/txcue.js) acts on its words, and its effects land
+    with its motion (P2, C4, C5, A7)."""
+    with styled("velocity"):
+        holds = plan([r.get("headline", "") for r in rows])
+        spoken, holds, reason = narrate(rows, holds, synth, transcribe)
+        if not spoken:
+            raise SystemExit(f"deck_reel: no voice for the timeline ({reason})")
+        holds = frame_aligned(holds)
+        starts, t0 = [], 0.0
+        for h in holds:
+            starts.append(t0)
+            t0 += h - FADE
+        seconds = total_seconds(holds)
+        vt = voice_track(spoken, starts, seconds)
+        with tempfile.TemporaryDirectory(prefix="deck_reel_tl_") as tmpd:
+            heard, unheard = hear_words(vt, reel_voice.RATE, Path(tmpd))
+        pages = caption_pages(spoken, starts, seconds, heard, vt)
+        cues = place_sfx(rows, pages, starts, seconds)
+        words = [w for p in pages for w in p.words]
+        scenes = []
+        for i, st in enumerate(starts):
+            end = starts[i + 1] if i + 1 < len(starts) else seconds
+            lo = 0.0 if i == 0 else st + line_lead(i) - 0.05
+            hi = (starts[i + 1] + line_lead(i + 1) - 0.05) if i + 1 < len(starts) else seconds
+            scenes.append({"n": i + 1, "start": round(st, 3), "hold": round(holds[i], 3),
+                           "cut_at": round(end, 3), "line": spoken["lines"][i],
+                           "words": [{"w": w.text, "t": round(w.t0 - st, 3), "end": round(w.t1 - st, 3)}
+                                     for w in words if lo <= w.t0 < hi],
+                           "sfx": [{**c, "t": round(c["at"] - st, 3)} for c in cues if c["scene"] == i + 1]})
+        return {"seconds": round(seconds, 2), "wpm": read_pace(spoken, starts), "scenes": scenes,
+                "sfx": cues, "aligned": bool(heard), "aligner": "whisper.cpp" if heard else unheard,
+                "accuracy": spoken.get("accuracy"), "lines": spoken["lines"]}
+
+
+def place_sfx(rows: list[dict], pages: list, starts: list[float], seconds: float) -> list[dict]:
+    """Each scene's designed effects (copy.json `sfx`) at their times: on the first word of `on` as the
+    caption band places it inside that scene's line, which is the word time the scene's motion keys to,
+    or on the scene's cut when `on` is "@cut". A cue on a word the line does not say is refused."""
+    import sfx as sfxlib
+    words = [w for p in pages for w in p.words]
+    cues = []
+    for i, r in enumerate(rows):
+        lo = starts[i] + line_lead(i) - 0.1 if i else 0.0
+        hi = starts[i + 1] + line_lead(i + 1) - 0.05 if i + 1 < len(starts) else seconds
+        for c in r.get("sfx") or []:
+            on = str(c.get("on", "")).strip()
+            if on.lower() == "@cut":
+                at = starts[i] if i else 0.05
+            else:
+                first = norm_word(on.split()[0]) if on else ""
+                at = next((w.t0 for w in words if lo <= w.t0 < hi and norm_word(w.text) == first), None)
+                if at is None:
+                    raise SystemExit(f"deck_reel: scene {i + 1} cues a {c.get('kind')} on {on!r}, which its line "
+                                     f"does not say; cue it on a word of the line, written as the line writes it")
+            cues.append({"kind": str(c.get("kind")), "at": round(float(at), 3), "on": on,
+                         "reason": str(c.get("reason") or ""), "scene": i + 1})
+    bad = sfxlib.cue_problems(cues, seconds) if cues else []
+    if bad:
+        raise SystemExit("deck_reel: the designed effects break playbook A6 or A7: " + "; ".join(bad))
+    return cues
+
+
+def sfx_track(cues: list[dict], seconds: float) -> np.ndarray:
+    import sfx as sfxlib
+    rate = reel_voice.RATE
+    track = np.zeros(int(round(seconds * rate)))
+    for c in cues:
+        x, onset = sfxlib.sound(c["kind"])
+        a = int(round((c["at"] - onset) * rate))
+        if a < 0:
+            x, a = x[-a:], 0
+        b = min(len(track), a + len(x))
+        if b > a:
+            track[a:b] += x[:b - a]
+    return track
+
+
+def _build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: Path | None = None,
+           day: Date | None = None, music: Path | None = None,
+           pinterest_out: Path | None = None, lane: str = "deck", facebook_out: Path | None = None,
+           voice: bool = True, voice_synth=None, voice_transcribe=None,
+           lyria: bool | None = None, lyria_platform: str = "facebook", beat_generator=None,
+           mix: dict | None = None, room_plan: Path | None = None, style: str = "deck") -> dict:
     """`mix` carries a sound work order's settings from scripts/video_fix.py: `duck_db` (music under
     the voice), `between_db` (music between lines) and `fade_in` (seconds; 0 starts the bed on frame 0)."""
     mix = dict(mix or {})
@@ -1658,14 +1948,16 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
         spoken, holds, voice_reason = narrate(rows, holds, voice_synth, voice_transcribe)
     elif voice:
         voice_reason = "no copy.json, so there are no checked words to read"
+    holds = frame_aligned(holds)
     seconds = total_seconds(holds)
     n = len(slides)
     scenes = []
     for i, (s, r) in enumerate(zip(slides, rows)):
         art = Image.open(plates[i] if typeset else s)
-        words = text_layers(r.get("kicker", ""), r["headline"], accent) if typeset else None
+        velocity = style == "velocity"
+        words = text_layers(r.get("kicker", ""), r["headline"], accent) if typeset and not velocity else None
         scenes.append(Scene(art, typeset, words, holds[i], scene_clip(s, plates_dir, typeset),
-                            final=(i == len(slides) - 1)))
+                            final=(i == len(slides) - 1), bleed=velocity))
     track = None if music else pick_track(day or Date.today(), lane)
     headlines = " ".join(r["headline"] for r in rows)
     if lyria is None:
@@ -1722,10 +2014,13 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
         audio_p = None
         mix_facts = {}
         voice_spans = []
+        cues = place_sfx(rows, pages, starts, seconds) if (style == "velocity" and pages) else []
         if spoken:
             audio = tmp / "mix.m4a"
             audio_p = tmp / "voice.m4a"   # Pinterest takes it alone, Facebook under its own bed
-            mix_facts = mix_voice(tmp / "music_raw.wav", vt, audio, tmp, audio_p, duck_db, between_db)
+            mix_facts = mix_voice(tmp / "music_raw.wav", vt, audio, tmp, audio_p, duck_db, between_db,
+                                  adaptive=(style == "velocity"),
+                                  sfx_track=sfx_track(cues, seconds) if cues else None)
             voice_spans = [(round(a, 2), round(b, 2)) for a, b in speech_runs(vt, reel_voice.RATE, gap=0.35)]
 
         def encoder(dest: Path) -> subprocess.Popen:
@@ -1781,20 +2076,25 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
                 if e.wait() != 0:
                     raise SystemExit("deck_reel: the video encoder failed")
         run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-i", str(audio), "-map", "0:v",
-             "-map", "1:a", "-c:v", "copy", "-c:a", "copy", "-shortest", "-movflags", "+faststart",
+             "-map", "1:a", "-c:v", "copy", "-c:a", "copy", "-t", f"{seconds:.3f}", "-movflags", "+faststart",
              str(out)])
         # The music-free copy: the voice alone when the Reel is narrated, silence when it is not.
         # Pinterest takes it as is.
         stems = {}
-        for name in ("voice", "music", "bed"):
+        lag = encoder_lag(out, [tmp / f"stem_{k}.wav" for k in ("voice", "music", "sfx")], tmp) if spoken else 0
+        for name in ("voice", "music", "bed", "sfx"):
             if (tmp / f"stem_{name}.wav").is_file():
                 dest = out.with_name(f"{out.stem}.{name}.wav")
-                shutil.copyfile(tmp / f"stem_{name}.wav", dest)
+                if lag and name != "bed":
+                    x, r = read_wav(tmp / f"stem_{name}.wav")
+                    write_wav(dest, np.concatenate([np.zeros((lag, x.shape[1])), x[:len(x) - lag]]), r)
+                else:
+                    shutil.copyfile(tmp / f"stem_{name}.wav", dest)
                 stems[name] = str(dest)
         no_music = pinterest_out or tmp / "no_music.mp4"
         if audio_p:
             run(["ffmpeg", "-y", "-v", "error", "-i", str(video_p), "-i", str(audio_p), "-map", "0:v",
-                 "-map", "1:a", "-c:v", "copy", "-c:a", "copy", "-shortest", "-movflags", "+faststart",
+                 "-map", "1:a", "-c:v", "copy", "-c:a", "copy", "-t", f"{seconds:.3f}", "-movflags", "+faststart",
                  str(no_music)])
         else:
             run(["ffmpeg", "-y", "-v", "error", "-i", str(video_p), "-map", "0:v", "-c:v", "copy",
@@ -1814,6 +2114,8 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
                           "moving": [bool(sc.clip) for sc in scenes]},
              "mix": {"duck_db": duck_db, "between_db": between_db, "fade_in": fade_in,
                      "music_lead_trimmed_s": music_lead},
+             "style": style,
+             "sfx": cues,
              # A9: where the bed joins the music's own outro and where its final hit lands.
              "music_ending": {k: v for k, v in bed_facts.items() if k != "lead_s"},
              "audio": any(s["codec_type"] == "audio" for s in meta["streams"]),
@@ -1874,17 +2176,38 @@ def build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: P
     facts["facebook"] = {k: fb[k] for k in ("path", "sha256", "sidecar")}
     facts["facebook"]["music"] = {k: fb["music"].get(k) for k in ("source", "track", "lane", "reason")}
     facts["facebook"]["voice"] = bool(spoken)
-    manifest = render_manifest(lane, spoken, voice_spans, stems, pages, rows if typeset else None,
-                               facts, room_plan, starts)
+    manifest = render_manifest(lane, spoken, voice_spans, stems, pages,
+                               rows if typeset and style != "velocity" else None, facts, room_plan, starts)
+    manifest["sfx_cues"] = [c["at"] for c in cues]
+    manifest["sfx"] = cues
     for dest, kind in ((out, "main"), (facebook_out, "main"), (pinterest_out, "pinterest")):
         if dest and Path(dest).is_file():
             m = dict(manifest)
             if kind == "pinterest":
                 m["music"] = "none"
-                m["stems"] = {k: v for k, v in stems.items() if k == "voice"}
+                m["stems"] = {k: v for k, v in stems.items() if k in ("voice", "sfx")}
             Path(str(dest) + ".render.json").write_text(json.dumps(m, indent=1))
     facts["render_manifest"] = str(out) + ".render.json"
     return facts
+
+
+def encoder_lag(video: Path, stem_paths: list[Path], tmp: Path, search_s: float = 0.03) -> int:
+    """Samples (48 kHz) the encoded mix runs behind its stems (December 11th, 2026). The AAC encoder's
+    delay put the mix 5 ms behind the stems, the speech stem stopped rebuilding it, and scripts/video_gate.py
+    read the whole mix as stray sound, a hard refusal at upload. The stems are shifted by this lag."""
+    parts = [read_wav(p)[0].mean(axis=1) for p in stem_paths if p.is_file()]
+    if not parts:
+        return 0
+    n = min(len(p) for p in parts)
+    ref = np.sum([p[:n] for p in parts], axis=0)
+    mix, _ = read_wav_from(video, tmp)
+    k = int(search_s * reel_voice.RATE)
+    seg = min(len(ref), len(mix), 12 * reel_voice.RATE) - 2 * k
+    if seg <= reel_voice.RATE:
+        return 0
+    a = ref[k:k + seg]
+    best = max(range(-k, k + 1), key=lambda L: float(np.dot(a, mix[k + L:k + L + seg])))
+    return max(0, best)
 
 
 def render_manifest(lane: str, spoken: dict | None, voice_spans: list, stems: dict, pages: list,

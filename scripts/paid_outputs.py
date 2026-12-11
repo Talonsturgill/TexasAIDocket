@@ -93,6 +93,89 @@ class NotSaved(RuntimeError):
     """A paid output could not be saved. No further paid call may run."""
 
 
+class OverBudget(NotSaved):
+    """The run has spent its cap of paid calls of this kind. No further call of that kind may run.
+    A subclass of NotSaved, so every caller that already stops spending on NotSaved stops here too."""
+
+
+# SPEND CAPS, IN CODE (owner, December 11th, 2026: "the caps on spend, you need to enforce those
+# things. And if it was hitting the Gemini API more than it should, you need to enforce that."). The
+# first Texas Velocity run paid for 81 voice takes for three posts of about eight lines each, a
+# soundcheck transcription on every rebuild and two Lyria beats for one post, because nothing counted.
+# Every paid request now passes may_spend(model), which counts it against the run's cap for its kind
+# before the request is sent, retries included. A run past its cap raises OverBudget: the voice then
+# reads its kept takes, the beat falls back to its rotation track, and the run reports the cap it hit.
+# PAID_CAP_TTS, PAID_CAP_TEXT and PAID_CAP_MUSIC raise a cap for one run, when an operator says so.
+CAPS = {"tts": 72, "text": 24, "music": 3}
+# Each velocity post has its own share, so one post's recuts can never starve the other two
+# (velocity.py reel sets PAID_EDITION for the post it builds). Eight to ten lines voiced, a full re-read
+# and a few line fixes fit inside 24 takes; `velocity.py budget` prints what is left before any build.
+EDITION_CAPS = {"tts": 24, "text": 8, "music": 2}
+
+
+def kind_of(model: str) -> str:
+    m = (model or "").lower()
+    if "tts" in m:
+        return "tts"
+    if "lyria" in m or "music" in m:
+        return "music"
+    return "text"
+
+
+def budget_path(root: Path | None = None) -> Path:
+    return Path(os.environ.get("PAID_BUDGET", (root or _root()) / "out" / "paid" / f"{run_id()}.budget.json"))
+
+
+def cap_of(kind: str) -> int:
+    try:
+        return int(os.environ.get(f"PAID_CAP_{kind.upper()}", CAPS.get(kind, 0)))
+    except ValueError:
+        return CAPS.get(kind, 0)
+
+
+def spent(root: Path | None = None) -> dict:
+    try:
+        return json.loads(budget_path(root).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def remaining(kind: str, edition: str | None = None, root: Path | None = None) -> int:
+    """Paid calls of `kind` this run may still make, for `edition` when one is named."""
+    counts = spent(root)
+    left = cap_of(kind) - int(counts.get(kind, 0))
+    if edition:
+        per = int(((counts.get("editions") or {}).get(edition) or {}).get(kind, 0))
+        left = min(left, EDITION_CAPS.get(kind, cap_of(kind)) - per)
+    return max(0, left)
+
+
+def charge(model: str, root: Path | None = None) -> int:
+    """Count one paid request of `model` against the run's cap for its kind, and against the post's own
+    share when PAID_EDITION names it, or raise OverBudget."""
+    kind = kind_of(model)
+    counts = spent(root)
+    used = int(counts.get(kind, 0))
+    cap = cap_of(kind)
+    if used >= cap:
+        raise OverBudget(f"the run has made {used} paid {kind} calls, its cap of {cap} "
+                         f"(scripts/paid_outputs.py CAPS); reuse the kept outputs")
+    edition = os.environ.get("PAID_EDITION", "").strip()
+    if edition:
+        eds = counts.setdefault("editions", {})
+        mine = eds.setdefault(edition, {})
+        per_cap = EDITION_CAPS.get(kind, cap)
+        if int(mine.get(kind, 0)) >= per_cap:
+            raise OverBudget(f"{edition} has made {mine.get(kind, 0)} paid {kind} calls, its share of {per_cap} "
+                             f"(scripts/paid_outputs.py EDITION_CAPS); build with its kept outputs")
+        mine[kind] = int(mine.get(kind, 0)) + 1
+    counts[kind] = used + 1
+    path = budget_path(root)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(counts, indent=1), encoding="utf-8")
+    return used + 1
+
+
 _pending: list[str] = []
 
 
@@ -119,6 +202,8 @@ def may_spend(model_or_url: str = "") -> None:
     refuse(model_or_url)
     if _pending:
         raise NotSaved(f"paid output from {_pending[0]} is not kept yet; no further paid call may run")
+    if model_or_url:
+        charge(model_or_url)
 
 
 def paid(model: str) -> None:
@@ -513,6 +598,31 @@ def self_test() -> int:
             ok(f"allows {name}", True)
         except Refused:
             ok(f"allows {name}", False)
+    # Spend caps (owner, December 11th, 2026): a run past its cap of a kind makes no further call of it.
+    with tempfile.TemporaryDirectory() as tmp:
+        old = {k: os.environ.get(k) for k in ("PAID_BUDGET", "PAID_CAP_MUSIC")}
+        os.environ["PAID_BUDGET"] = str(Path(tmp) / "budget.json")
+        os.environ.pop("PAID_CAP_MUSIC", None)
+        for _ in range(CAPS["music"]):
+            may_spend("lyria-3-clip-preview")
+        try:
+            may_spend("lyria-3-clip-preview")
+            ok("a run past its music cap makes no further beat", False)
+        except OverBudget:
+            ok("a run past its music cap makes no further beat", True)
+        try:
+            may_spend("gemini-3.1-flash-tts-preview")
+            ok("a cap of one kind does not stop another kind", spent()["tts"] == 1)
+        except OverBudget:
+            ok("a cap of one kind does not stop another kind", False)
+        ok("the kinds are read off the model name", kind_of("gemini-2.5-pro-preview-tts") == "tts"
+           and kind_of("lyria-3-clip-preview") == "music" and kind_of("gemini-3-flash-preview") == "text")
+        ok("OverBudget stops every caller that already stops on NotSaved", issubclass(OverBudget, NotSaved))
+        for k, v in old.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
     with tempfile.TemporaryDirectory() as tmp:
         os.environ["PAID_OUTPUTS_OFFLINE"] = "1"
         os.environ["PAID_LEDGER"] = str(Path(tmp) / "ledger.jsonl")
