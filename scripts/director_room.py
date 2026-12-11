@@ -120,6 +120,45 @@ def shots_of(plan: dict) -> list[dict]:
     return [sh for ln in lines_of(plan) for sh in ln.get("shots") or []]
 
 
+TEXAS_STANDARD_PATHS = [HERE.parents[2] / "TexasAIDispatch" / "knowledge" / "craft" / "TEXAS_STANDARD.md"]
+
+
+def checklist() -> list[str]:
+    """What the generator plans against before the room ever sees it: every hard fail of the playbook's
+    section 8, each with its rule text from sections 6 and 7, the bar, and section 3 of the sister
+    brand's Texas standard (what the judges keep finding) when a checkout of it is at hand. The judge
+    scores the same list, so a first plan built to it can clear the bar on round one."""
+    pb, _ = playbook()
+    if not pb:
+        return ["no playbook found: read knowledge/shared/video/PLAYBOOK.md section 8"]
+    text = pb.read_text(encoding="utf-8")
+    hard = re.search(r"### Hard fails\s+Any one blocks\.\s*(.+?)\n", text)
+    ids = re.findall(r"\b([A-Z]\d+)\b", hard.group(1)) if hard else []
+    dm = re.search(r"detector items ([\d,\s]+(?:and\s+\d+)?)", hard.group(1)) if hard else None
+    detector = [int(n) for n in re.findall(r"\d+", dm.group(1))] if dm else []
+    rows = {m.group(1): m.group(2).strip() for m in re.finditer(r"^\| ([A-Z]\d+) \| ([^|]+)\|", text, re.M)}
+    det = {int(m.group(1)): (m.group(2).strip(), m.group(3).strip())
+           for m in re.finditer(r"^\| (\d+) \| ([^|]+)\| ([^|]+)\|", text, re.M)}
+    out = [f"Bar: zero hard fails and {SCORE_BAR} of 100 or more, the judge's own scoring "
+           f"({pb.relative_to(HERE.parents[1]) if HERE.parents[1] in pb.parents else pb}, section 8)."]
+    out += [f"HARD {i}: {rows.get(i, 'see the playbook')}" for i in ids]
+    out += [f"HARD slideshow detector {n}: {det[n][0]} (measured: {det[n][1]})" for n in detector if n in det]
+    out.append("HARD: any open fact flag")
+    env = os.environ.get("TEXAS_STANDARD")
+    for path in ([Path(env)] if env else []) + TEXAS_STANDARD_PATHS:
+        if path.is_file():
+            body = path.read_text(encoding="utf-8")
+            m = re.search(r"^## 3\..*?(?=^## 4\.|\Z)", body, re.M | re.S)
+            if m:
+                out.append(f"TEXAS STANDARD section 3 ({path}), what the judges keep finding:")
+                out += [ln for ln in m.group(0).splitlines()[1:] if ln.strip() and not ln.startswith("<!--")]
+            break
+    else:
+        out.append("TEXAS STANDARD: no checkout found. Read section 3 of knowledge/craft/TEXAS_STANDARD.md in "
+                   "Talonsturgill/TexasAIDispatch, or set TEXAS_STANDARD to its path")
+    return out
+
+
 def plan_problems(plan: dict, script: str | None = None) -> list[tuple[str, str]]:
     """Hard fails readable off the scene plan, as (playbook rule id, why)."""
     out: list[tuple[str, str]] = []
@@ -459,11 +498,15 @@ def main(argv=None) -> int:
     t.add_argument("--words", type=Path, required=True)
     t.add_argument("--offset", type=float, default=0.0)
     sub.add_parser("playbook", help="the playbook path and the hash the room must cite")
+    sub.add_parser("checklist", help="the judge's hard fails and the Texas standard, for the first plan")
     args = ap.parse_args(argv)
     if args.cmd == "playbook":
         pb, sha = playbook()
         print(json.dumps({"playbook": str(pb) if pb else None, "sha256": sha}))
         return 0 if pb else 1
+    if args.cmd == "checklist":
+        print("\n".join(checklist()))
+        return 0
     if args.cmd == "check":
         plan = json.loads(args.plan.read_text())
         script = args.script.read_text() if args.script else None
