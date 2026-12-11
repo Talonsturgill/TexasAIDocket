@@ -4574,4 +4574,52 @@
   }
  ]
 }
+,
+"2026-12-11 weekly": {
+ "date": "2026-12-11",
+ "run": "2026-12-11",
+ "actor": "upgrade",
+ "upgrades": [
+  {
+   "what": "assets/js/kit/interior.js: kit card_catalog, a library card catalog cabinet at true size (rows x cols bays, carcass, moulded top, face frame, recessed plinth on four glides at y 0), whose open bay is a real hollow and whose drawer, built by index_card_drawer, is carried on full extension side slides mated to the drawer's side. index_card_drawer gains veneer, pull ('bar') and hardware ('brass') options; its defaults build what they built before. scripts/carousel/kit_catalog_check.mjs proves it. knowledge/carousel/ARSENAL.md regenerated (it was already stale on main by two libraries and two tools).",
+   "why": "The week's digest (5 runs, 2026-12-05 to 2026-12-09): primitive or low-poly model where a kit model belongs 5 of 5 runs, 11 rounds; no contact where things meet the ground 5 of 5, 12 rounds; largest object unmodelled 4 of 5, 9 rounds. No. 97 frame 9 was the round 1 and round 3 top ranked craft defect ('a flat chunky drawer front on legs with no carcass'; 'a short drawer on posts ... FIX: a full-height carcass on the sweep, a long drawer') and the integrity judge's last fix was 'stand frame 9's cabinet on feet with contact and mate the runners to the drawer'. The chassis had built a one bay carcass and two drop legs because the kit had no cabinet. Queue drawer-cabinet-reads-short-on-posts.",
+   "files": [
+    "assets/js/kit/interior.js",
+    "scripts/carousel/kit_catalog_check.mjs",
+    "knowledge/carousel/ARSENAL.md"
+   ],
+   "verification": "node scripts/carousel/kit_catalog_check.mjs exits 0 (GROUND, CARRIED, MATED, FLUSH in 6 layouts x 4 seeds, and index_card_drawer's default still builds the one cup pull no. 97's shipped frame 9 throws without). node scripts/carousel/kit_catalog_check.mjs --self-test exits 0 and plants five defects in a copy of the source, each reported: no. 97's drop leg under the drawer, the inner slide moved off the drawer's side, the plinth lifted off its glides, a drawer that ignores pull 0, the default cup removed. Render proof out/2026-12-11/tmp/kit-catalog/render (examples/kit/build.py lineup and hero, plus the judges' shot: an eye over the front lip on a long lens, oak 6 x 3 and steel 5 x 4 with a 0.6 m drawer), read at full size. python3 examples/kit/sizes.py: 151 of 151 declare the size they build, centred. python3 scripts/carousel/arsenal.py --check: current.",
+   "revert": "git revert 6edff214",
+   "how_i_would_know_this_was_wrong": "A deck that calls card_catalog is charged for a floating drawer, a cabinet with no contact, wood that reads as plastic or a blurred grain at the close crop, or blank label cards read as unfinished; or no. 97's slide 9 re-renders differently (the CUP check says it can't)."
+  },
+  {
+   "what": "scripts/carousel/machine_due.py: an open repeat offender makes the weekly pass due early only when its queue line carries a date after the last pass (a run met it again, or a run escalated it). The seven day schedule is untouched. The queue header says so.",
+   "why": "ledger/carousel/upgrades.json logged 25 '<date> weekly' entries from 2026-10-12 to 2026-12-09, with consecutive day passes on 2026-10-21 to 24, 2026-11-10 to 13 and 2026-12-08 to 09, because any open item at repeat 2 or more kept the next day due whatever the last pass did with it. Today the HEAD rule was DUE on 20 repeat offenders whose newest date on any open line is 2026-12-09, the last pass's own day, so this pass re-read the same five decks the 2026-12-09 pass read (its digest of seven runs contained all five).",
+   "files": [
+    "scripts/carousel/machine_due.py",
+    "knowledge/carousel/MACHINE_QUEUE.md"
+   ],
+   "verification": "python3 scripts/carousel/machine_due.py --self-test exits 0 with four new cases replaying the 2026-12-11 queue: two real lines last dated 2026-12-08 and 2026-12-09 do not make 2026-12-11 due after a 2026-12-09 pass, the HEAD predicate fires on the same lines (so the case can go red), adding 'also 2026-12-10' makes it due, and a bite dated the day of the last pass does not count. HEAD's verdict() on the live queue returns (True, '20 repeat offender(s) queued, last pass 2026-12-09'); the new one returns not due. --date 2026-12-16 is DUE on schedule.",
+   "revert": "git revert 7d6f70cd",
+   "how_i_would_know_this_was_wrong": "A repeat offender bites three or more runs in the days after a pass and nothing made the pass due because those runs raised its repeat count without adding their dates (the queue header asks them to), or the owner asks for a pass sooner than the week brings it."
+  }
+ ],
+ "proposals_out_of_lane": [
+  {
+   "what": "Run node scripts/carousel/kit_catalog_check.mjs --self-test and the plain check in CI beside the other kit checks",
+   "owner": "human (.github/workflows/guards.yml)",
+   "why": "UPGRADE_BACKLOG 2026-12-11 item 1. A kit check nobody runs proves nothing about the next edit to interior.js."
+  },
+  {
+   "what": "Phase 17 says a run that meets an open item adds its date to the evidence; say it is that date, not the repeat count, that makes the pass due early",
+   "owner": "human (prompts/daily_routine.md)",
+   "why": "UPGRADE_BACKLOG 2026-12-11 item 2."
+  },
+  {
+   "what": "The no contact theme, 5 of 5 runs: TXT.contact is called on most named frames (no. 98 frames 2 and 3 call it) and the judges still name floating subjects, so its strength or the frame's floor is the cause",
+   "owner": "human (assets/js/txthree.js)",
+   "why": "UPGRADE_BACKLOG 2026-12-11 item 3."
+  }
+ ]
+}
 }
