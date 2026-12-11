@@ -70,6 +70,8 @@ Three rounds, the cap. Every judge card is in `scores/round1` to `round3`. The r
 - Round 3, the cap: 7.04, 7.38 and 7.13, **median 7.174, no hard fail. The deck ships 0.826 under the 8.0 top rung.** The craft floor stands down at the cap, with the art median at 6.8 against 8.5.
   - **Round 3 scored lower than round 2's 7.446.** The art reworks moved the art median from about 7.0 to 6.8. In particular, frame 8's ingot now carries the mint accent off money, which the run's own instruction caused and all three judges named.
 
+**One change after the cap, for a gate and not for taste.** `figure_bearing` in `shipped_check` found five of nine frames carrying a computed figure against the six it requires. Frame 3 had cut its other craft in round 3, so it no longer drew the four kinds its own headline names. The VTOL, a drone and a ground vehicle went back as a small far group, counted from `FIG.craft_kinds` with a check that throws. The round 3 fixes on that frame stand. The frame was re-rendered and every gate rerun. The panel did not see this version of frame 3.
+
 Named at the cap and not repaired (none is a hard fail):
 - frame 8 is a stock money image, and its mint line breaks the accent's one meaning
 - the helicopter is drawn in several colours across frames 3 to 7
@@ -123,12 +125,12 @@ Measured by `studio_clock`, minutes from wake: record 16.07, audition 47.91, rev
 | render         | PASS   | 9 slide(s) |
 | qa             | WARN   | 0 fail(s), 4 warn(s) |
 | aggregates     | PASS   | 8 declaration(s), 7 numeric phrase(s) in the render, all re-derived |
-| assembly       | PASS   | 9 slide(s), 10.4 MB, vector |
-| score          | WARN   | 7.174 at the round cap after 3 round(s), the finished deck ships; 8.0 top rung, shortfall named |
+| assembly       | PASS   | 9 slide(s), 10.41 MB, vector |
+| score          | STALE  | score.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
 | labels         | ABSENT | label_report.json not written yet. Run scripts/carousel/label_guard.py <run-dir> |
 | quantifiers    | ABSENT | quantifier_report.json not written yet. Run scripts/carousel/quantifier_check.py <run-dir> |
 | verbatim       | WARN   | no dossier declares a `verbatim:` block, so no on-frame string was held to a quote |
-| dossiers       | PASS   | 40,707 chars planned |
+| dossiers       | PASS   | 40,910 chars planned |
 | caption        | PASS   | 145 words |
 | craft floor    | PASS   | 9 frame(s), median 2066, floor 372 |
 | plan vs render | WARN   | 0 of 74 acceptance item(s) checkable |

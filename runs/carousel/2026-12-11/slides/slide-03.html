@@ -3,7 +3,8 @@
      members in hard hats and vests, faces turned up to their work. An unmarked grey UH-60 class helicopter, built in this file,
      hangs in the cobalt sky with its tinted canopy full of sky; its mint track runs from its chin sensor, across the sky, down onto a
      staked target ring on the mown grass, the simulated wildfire. No bucket and no water: no claim says what the helicopter carried.
-     The other kinds of craft are frame 4's, so this frame draws the one helicopter and no count. Clear late morning, honey key from the front left, violet shade. The headline sits in
+     data_in_art: craft model count, one per kind, set to FIG.craft_kinds. The hero helicopter is one kind; a fixed wing VTOL and a
+     survey drone sit small and far in the sky and a brush engine small at the far range edge, so they never fight the hero. Clear late morning, honey key from the front left, violet shade. The headline sits in
      open sky at the top left with the dek under it. No flame, no markings, no legible text, no crew shown in the aircraft. -->
 <html>
 <head>
@@ -249,11 +250,16 @@ window.renderReady = (async () => {
     const strawM = K.mat('cut-straw-mat', { color: 0xd8b56a, roughness: 1 }, true);
     const mat = new THREE.Mesh(new THREE.CircleGeometry(1, 48), strawM); mat.scale.set(RX * 0.8, RZ * 0.8, 1); mat.rotation.x = -Math.PI / 2; mat.position.set(TARGET[0], 0.015, TARGET[2]); mat.receiveShadow = true; R.scene.add(mat); }
 
-  /* ---- the one helicopter. FIG.craft_kinds stays as the brief gives it, but this frame draws no count of craft: the other kinds
-   * belong to frame 4, so the art carries no figure and no numeral ---- */
+  /* ---- the craft: one model per kind, the count read from FIG.craft_kinds. The helicopter is the hero; the other three are a small
+   * far group (the deck's data_in_art for this frame: craft model count, one per kind, set to FIG.craft_kinds) ---- */
+  const craft = [];
   const heli = buildHawk(THREE, TXT, K);
   heli.position.set(HOVER[0], HOVER[1], HOVER[2]); heli.rotation.order = 'YXZ'; heli.rotation.y = -0.72; heli.rotation.x = 0.03; heli.rotation.z = -0.02;
-  R.scene.add(heli);
+  R.scene.add(heli); craft.push(['helicopter', heli]);
+  { const vtol = K.make('vtol_drone', { span: 3.4, blur: 0, skids: false, lights: true }); vtol.position.set(-8, 22, -90); vtol.rotation.y = 1.3; vtol.rotation.z = -0.15; vtol.scale.setScalar(1.2); TXT.add(R, vtol); craft.push(['fixed wing', vtol]);
+    const drone = K.make('survey_drone', { color: 0x4a4f5a, blur: 0.8, gimbal: 35, lights: true }); drone.position.set(2.4, 13.2, -45); drone.rotation.y = 0.7; drone.scale.setScalar(1.6); TXT.add(R, drone); craft.push(['drone', drone]);
+    const truck = K.make('brush_engine', { color: 0xe4ddd0, tank: 0xb8342a, lights: false, seed: 9 }); truck.position.set(9, 0, -68); truck.rotation.y = 0.12; TXT.add(R, truck); TXT.contact(R, truck); craft.push(['ground vehicle', truck]); }
+  if (craft.length !== FIG.craft_kinds) throw new Error('craft drawn ' + craft.length + ' differs from FIG.craft_kinds ' + FIG.craft_kinds);
   { /* turn the rotor so its blades run along and across the line of sight: one toward the lens, one away, one each side,
      * which keeps every blade out of the sky the type sits in */
     const toCam = Math.atan2(EYE[0] - HOVER[0], EYE[2] - HOVER[2]), want = toCam - Math.PI / 2;   /* a +x blade at world angle a points (cos a, 0, -sin a) */
@@ -302,6 +308,12 @@ window.renderReady = (async () => {
   for (const e of window.__pathEnds) { const q = CH.project(THREE, R, e); if (q[0] < 60 || q[0] > 1020 || q[1] < 200 || q[1] > 1250) throw new Error('the mint track runs out of frame at ' + q.map(Math.round)); }
   { /* the hero test the brief sets: hull, rotor and gear own at least a third of the frame height */
     const rc = CH.rectOf(THREE, R, heli, 0); document.body.dataset.heroRect = rc.map(Math.round).join(',');
+    /* the far group: every kind in frame, clear of the type, and small (each under a tenth of the frame width) */
+    { const hk = document.getElementById('hook').getBoundingClientRect(), dk0 = document.querySelector('.dek').getBoundingClientRect();
+      for (const [nm, o] of craft.slice(1)) { const r2 = CH.rectOf(THREE, R, o, 0), cxp = r2[0] + r2[2] / 2, cyp = r2[1] + r2[3] / 2;
+        if (r2[0] < 30 || r2[0] + r2[2] > 1050 || r2[1] < 230 || r2[1] + r2[3] > 1240) throw new Error(nm + ' is out of frame at ' + r2.map(Math.round));
+        if (r2[2] > (nm === 'ground vehicle' ? 130 : 108)) throw new Error(nm + ' is too big for the far group: ' + Math.round(r2[2]));   /* box corners overstate it */
+        if (cxp < Math.max(hk.right, dk0.right) + 10 && cyp < dk0.bottom + 20) throw new Error(nm + ' sits in the type at ' + [cxp, cyp].map(Math.round)); } }
     if (rc[3] < 1350 / 3) throw new Error('the helicopter is under a third of the frame height: ' + Math.round(rc[3]));
   }
 

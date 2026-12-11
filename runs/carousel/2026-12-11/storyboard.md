@@ -173,7 +173,7 @@ data_in_art:
 slide: 3
 layout: FULL_BLEED
 primary_image:
-  subject: "the unmarked grey UH-60 class helicopter in hover at RELLIS, its mint track running from under its chin down onto the centre of a staked target ring, two ground team members small below"
+  subject: "the unmarked grey UH-60 class helicopter in hover at RELLIS, its mint track running from under its chin down onto the centre of a staked target ring, two ground team members small below, the fixed wing, a drone and a ground vehicle small and far behind"
   rect: [0, 380, 1080, 970]
   bleeds: [left, right, bottom]
 accent: '#36F1CD'
@@ -215,6 +215,9 @@ acceptance:
 - "no numeral on this slide is absent from claims.json or figures.json"
 risks:
 - the subject reading as a primitive at 432 px
+data_in_art:
+  figure: craft_kinds
+  drives: "craft model count, one per kind, set to FIG.craft_kinds in code with a check that throws"
 ```
 
 ```yaml
