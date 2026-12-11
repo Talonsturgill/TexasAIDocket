@@ -3602,14 +3602,17 @@ python3 scripts/carousel/machine_due.py --date <date>
 ```
 
 Exit 1: no pass today. The email says how many items are queued and that the pass is weekly, and
-the phase moves on. Exit 0: run the weekly pass, here, before the merge, so its changes ride this
-pull request and pass this branch's CI.
+the phase moves on. Exit 0: the pass is due, and it does NOT run in this nightly run (owner,
+December 11th, 2026: the nightly run lists what is broken and a separate session fixes it, because
+every step at the end of a long run re-sends that run's whole context). The **Texas Machine Fix**
+routine (`prompts/machine_fix_routine.md`, 9 AM Central) runs the pass the next morning in its own
+session, on its own branch and pull request. The email says the pass is due and runs at 9 AM.
 
 ```
 python3 scripts/carousel/week_digest.py --date <date> --out out/<date>/week_digest.md
 ```
 
-**The weekly pass.** Spawn 1 `carousel-upgrade-engineer` with `prompts/machine_weekly.md` as its
+**The weekly pass (run by `prompts/machine_fix_routine.md`, never by the nightly run).** Spawn 1 `carousel-upgrade-engineer` with `prompts/machine_weekly.md` as its
 brief, the digest's path and this paragraph. **The artwork comes first (owner, 2026-09-26):** when
 the week's top artwork theme is fixed by a model, the pass lifts the chassis's model into
 `assets/js/kit/<family>.js` AT THE JUDGES' NAMED FIX, proves it with `examples/kit/build.py`
@@ -3963,13 +3966,20 @@ The checklist:
     `ledger/story_guard/overrides.jsonl` with its reason. If a repeat got out, find why the check
     missed it and fix the check, not the post.
 
-**Fixing.** Anything broken gets fixed tonight, at its cause. Cut a fresh branch from the latest
-`main` named `claude/daily-check-<date>`, change only what the fix needs, commit under the lane
-`ownership.yaml` gives those files, push with `scripts/shared/push.sh`, open a ready pull request,
-and merge it once CI is green on its head commit, exactly as CLAUDE.md's merge policy says. A fix
-in TexasAIDispatch follows that repository's own CLAUDE.md the same way. A re-run of a failed
-workflow is a fix too. A fix this prompt's own file would need is written as a proposal in the
-report, because this file is the owner's. Never publish, delete or re-post social posts by hand,
+**Queue it; the morning fixes it (owner, December 11th, 2026).** The owner's rule still holds,
+"if they find something broken, then I want it fixed", and the fixing now happens in a separate,
+small session, because a fix made at the end of this long run re-sends the whole run's context on
+every step. So this phase fixes nothing itself. Each broken thing goes into
+`knowledge/carousel/MACHINE_QUEUE.md` in its one-line format, with its evidence and the proposed fix
+at its cause, and its signature starts `check-` (for example `check-deck-reel-facebook-no-music`),
+which is how the **Texas Machine Fix** routine (`prompts/machine_fix_routine.md`, 9 AM Central)
+knows to fix it the next morning rather than wait for the weekly pass. A defect already open is
+never added twice: raise its `repeat` count in place. Commit the queue under `upgrade` on a fresh
+branch from the latest `main` named `claude/daily-check-<date>`, push with `scripts/shared/push.sh`,
+open a ready pull request, and merge it once CI is green on its head commit, exactly as CLAUDE.md's
+merge policy says. Two things are still done here, tonight: re-running a failed workflow, and a fix
+tonight's own edition or posts need in order to ship (the FAILURE PROTOCOL's). A fix this prompt's
+own file would need is written as a proposal in the report, because this file is the owner's. Never publish, delete or re-post social posts by hand,
 never send DMs, never change accounts, credentials, connections or posting schedules, never spend
 money, never bypass branch protection or skip checks.
 
@@ -3982,8 +3992,8 @@ folder in the final report and in the run record. The outputs stay kept, and the
 brings them back.
 
 **Report.** The run's final message carries one short line starting "Nightly check:". If all was
-clean, "Nightly check: clean." Otherwise say what broke and that it is fixed, with the pull request
-number, or exactly what is still broken and what was tried.
+clean, "Nightly check: clean." Otherwise say what broke and that it is queued for the 9 AM fix, with
+the queue's pull request number, or what was fixed tonight because tonight's posts needed it.
 
 ---
 
