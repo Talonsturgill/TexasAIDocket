@@ -16180,7 +16180,7 @@
   {
    "id": "tx-2026-0072",
    "title": "Governor Abbott directs the utility commission and ERCOT to audit every data center in the interconnection queue before any advances",
-   "summary": "Governor Greg Abbott issued a directive on August 3rd, 2026. It tells the Public Utility Commission of Texas and ERCOT to run a verification and audit of every data center moving through the interconnection process. The audit must finish before any data center project moves forward. The directive names five things the agencies must obtain from each project. They are public financial assistance received or expected. They are whether the project brings its own power and whether it brings and reuses its own water. They are what it does to reduce effects on neighbors and who owns and controls it. The letter states the queue at approximately 474 gigawatts and puts the data center share of new power requests at approximately 90 percent. It gives a reason. Some data centers did not answer the commission's own survey of water and power use.",
+   "summary": "Governor Greg Abbott issued a directive on August 3rd, 2026. It tells the Public Utility Commission of Texas and ERCOT to run a verification and audit of every data center moving through the interconnection process. The audit must finish before any data center project moves forward. The directive names five things the agencies must obtain from each project. They are public financial assistance received or expected. They are whether the project brings its own power and whether it brings and reuses its own water. They are what it does to reduce effects on neighbors and who owns and controls it. The letter states the queue at approximately 474 gigawatts and puts the data center share of new power requests at approximately 90 percent. It gives a reason. Some data centers did not answer the commission's own survey of water and power use. ERCOT filed its verification and audit report on December 10th, 2026. It found 234 conditionally classified large loads qualified for Batch Zero and 18 disqualified. The most common failings were site control, ordered long-lead equipment, a binding end-use customer agreement and posted financial security. A disqualified load may seek a future batch study. The commission takes up the report on December 17th.",
    "topic": "data-centers",
    "decider": {
     "name": "Office of the Texas Governor",
@@ -16228,6 +16228,11 @@
      "date": "2026-12-17",
      "kind": "hearing",
      "note": "Commission open meeting that takes up the two reports"
+    },
+    {
+     "date": "2026-12-10",
+     "kind": "filed",
+     "note": "ERCOT's Batch Zero eligibility verification and audit report filed"
     }
    ],
    "public_access": {
@@ -16488,9 +16493,45 @@
      "source_title": "ERCOT, Data Center State and Community Impact RFI, Preliminary Summary, PUC Open Meeting November 5, 2026",
      "source_type": "primary_official",
      "fetched": "2026-11-10"
+    },
+    {
+     "id": "tx-2026-0072-c29",
+     "text": "ERCOT's verification found 234 conditionally classified large loads qualified for Batch Zero and 18 disqualified.",
+     "verbatim_quote": "234 Large Loads conditionally classified in the Batch Zero Process are qualified for inclusion and 18 are disqualified",
+     "source_url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+     "source_title": "ERCOT, Batch Zero Eligibility Verification and Audit Report, December 10th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-11"
+    },
+    {
+     "id": "tx-2026-0072-c30",
+     "text": "The most common deficiencies were site control, ordered long-lead equipment, a binding end-use customer agreement and posted financial security.",
+     "verbatim_quote": "The most common eligibility deficiencies identified in the Batch Zero Verification were the ILLE’s inability to demonstrate according to the Planning Guide requirements and deadlines: site control",
+     "source_url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+     "source_title": "ERCOT, Batch Zero Eligibility Verification and Audit Report, December 10th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-11"
+    },
+    {
+     "id": "tx-2026-0072-c31",
+     "text": "A disqualified large load may seek interconnection through a future batch study.",
+     "verbatim_quote": "Large Loads disqualified from Batch Zero may seek interconnection through a future batch study.",
+     "source_url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+     "source_title": "ERCOT, Batch Zero Eligibility Verification and Audit Report, December 10th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-11"
+    },
+    {
+     "id": "tx-2026-0072-c32",
+     "text": "ERCOT will answer the commission's questions on the report at the December 17th, 2026 open meeting.",
+     "verbatim_quote": "will be available to answer the Commission’s questions at the December 17, 2026 Open Meeting.",
+     "source_url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+     "source_title": "ERCOT, Batch Zero Eligibility Verification and Audit Report, December 10th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-11"
     }
    ],
-   "last_verified": "2026-12-09",
+   "last_verified": "2026-12-11",
    "confidence": "high",
    "notes_for_editor": "Raw HTML fetched with a browser User-Agent, quotes checked character for character.",
    "history": [
@@ -16710,6 +16751,10 @@
      "date": "2026-12-09",
      "note": "ERCOT's filings to the utility commission still describe the audit the Governor ordered and the community impact report it owes. The Governor's own pages remain closed to rereading, and the archived filing whose spreadsheet the record quotes was not reopened.",
      "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "ERCOT filed the audit report on December 10th. It qualifies 234 large loads for Batch Zero and disqualifies 18, and the commission takes it up on December 17th."
     }
    ],
    "unreachable": {
