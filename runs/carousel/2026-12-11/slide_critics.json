@@ -1,0 +1,287 @@
+[
+ {
+  "slide": 1,
+  "score": 6.0,
+  "points": {
+   "only_this_sentence": 5,
+   "one_idea": 6,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "fixes": [
+   "Make the grounding visible instead of leaving it as an absence nobody can see. An empty violet sky over a grass fire reads as 'a wildfire', and the same picture would work just as well under frame 2's Smokehouse Creek headline. So stage the wind and the wait: a windsock or flagging on the engine's mast standing straight out, the smoke lid pressed flat and sheared sideways by the wind across the whole top third, and the grass and the flame tips all leaning the same way. Turn her head up toward that low ceiling with a handheld radio at her ear. The frame should say 'the sky is closed', not just 'there is a fire'. Keep it free of aircraft and of mint.",
+   "Bring the hero up to the craft of the grass. Close to full size the crew member reads as a mannequin. The pack is a flat olive block hung on two stick straps, the arms end in stubs with no hands, and the yellow shirt has no folds and no seams. Model webbing harness straps and a real line pack with pouches and a fold-up shelter, give her hands (one on the radio, one on the engine's hose or tailgate), and add a crease and a dusty value change to the shirt. On the engine, the red skid tank and the striped hose reel are still rounded primitives. Add bolted frame rails, a pump, hose couplings and soot or dust grime where the skid sits in the bed. Also smooth the stair-stepped, blobby edges in the smoke where they meet the headline area."
+  ],
+  "verdict": "rebuild",
+  "render_sha256": "e3b5ac83068a7fed2e75ba3c52c0afd69daa63a99a05e18ff45e055f6e849320",
+  "round": 1
+ },
+ {
+  "slide": 2,
+  "score": 6.3,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 6,
+   "composed": 5,
+   "crafted": 7,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "fixes": [
+   "The inner square, which is the Smokehouse Creek Fire and the subject of the headline, works as the type plate. At 432 px it reads as a translucent violet glass panel behind the headline and dek, not as burnt ground, so the 43 percent comparison is hidden under copy. Move the type off it. Shift the nested squares down and to the left so that a band of standing straw sections at the top (or a column on the right) gives the headline and dek quiet room, seated with CH.seat. Leave the inner square uncovered, so a reader sees one whole square inside the other.",
+   "Make the burn read as fire rather than paint. The outer square is a flat saturated terracotta, like painted fields. Drop it to pale scorched stubble with faint ash. Model the inner square as lifted umber char with ash streaks toward the northeast, fence lines burned down to post stubs and pivots blackened to umber. Give each step down a lit lip and a violet cast shadow on its inside wall so the two drops read as measured heights. Also clear the centre pivot arms that cross the glyphs of the kicker ('STATE') and of the counter ('/'), or seat those two lines."
+  ],
+  "verdict": "rework",
+  "render_sha256": "549d8e1050fbedf4a3cdff79ddf28ad0d1106f92c9406be0ecead98815e8541e",
+  "round": 1
+ },
+ {
+  "slide": 3,
+  "score": 6.0,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 5,
+   "composed": 7,
+   "crafted": 5,
+   "unlike_neighbours": 6,
+   "honest": 8
+  },
+  "fixes": [
+   "Rebuild the helicopter as the hero. Bring it closer or drop the camera so the hull, rotor disc and bucket take at least a third of the frame height at 432 px (the brief requires it; it now has about a quarter). Replace the blobby kit hull and flat blue window slabs with a refined Black Hawk silhouette: a tapered tail boom, an engine cowling with intakes, a faceted canopy whose curved glass reflects the cobalt sky and peach horizon with a specular, and panel seams. Keep it unmarked, and give it a warm key and violet shadow side so it stops reading as a pink primitive.",
+   "Cut the fixed-wing VTOL and the quadcopter at upper left, and the pickup at right. Frame 4's sentence is the four craft kinds, so showing them here repeats it. Spend that space on what only this sentence has: the simulated wildfire as a staked target zone of lath stakes and flagging, readable at 432 px under the bucket, with the mint track descending to it. Ground the two team members with grime and a firmer contact shadow on the apron joints, so they stand on the concrete and do not float."
+  ],
+  "verdict": "rework",
+  "render_sha256": "6f295cf005c8e6672d9b9ed2b895817b75702211f034cce2140e9a89abd3ab70",
+  "round": 1
+ },
+ {
+  "slide": 4,
+  "score": 7.3,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 9,
+   "honest": 7
+  },
+  "fixes": [
+   "Make the convergence read as three separate paths meeting at one point. Right now, at 432 px, the mint reads as two long tubes crossing in an X. The helicopter tube runs in from the left edge and through the aircraft's tail, and the drone tube carries on past the target to the fixed wing and out the right edge. Start each tube at its own craft: from the helicopter's belly, the drone's underside and the fixed wing's nose. End all three on the staked centre post. Take out the corkscrew kink at the fixed wing and send nothing on past the target, so a stranger can count one path for each flying craft and the ground vehicles make the fourth kind.",
+   "Two of the four kinds are specks at feed size. The fixed wing at upper right and the quadcopter at lower left are each about 10 px across in the 432 px view and do not read as aircraft. Bring both closer to the camera, or raise them so they sit nearer it, until each takes up about the screen size of a pickup. Give each a soft ground shadow on the grass under it so it reads as airborne over the range. Add a sky-coloured glint to the helicopter's cockpit glass, because at the moment it reads as a flat navy toy with no glazing."
+  ],
+  "verdict": "rework",
+  "render_sha256": "a3dc8c1718244659cb54c9d5d5dfbaa3a6287443047c6842b0fa5852cf66088a",
+  "round": 1
+ },
+ {
+  "slide": 5,
+  "score": 6.4,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 5,
+   "unlike_neighbours": 9,
+   "honest": 6
+  },
+  "fixes": [
+   "Make the screen count readable and give the frame something real to touch. Draw exactly FIG.craft_kinds separate mint strokes on the laptop map: four distinct paths with their own start points, converging on the staked target. Right now one long loop, a diagonal arrow and a small ring merge, so the count can't be read, and the big white X reads as a 'wrong' mark, so turn it into a thin runway or road. Then seat the laptop on an actual tailgate: show the tailgate edge and latch, caliche dust on the ribs, and a soft contact shadow under the laptop feet. Add the brief's survey drone at rest on the tailgate, casting its shadow.",
+   "Rebuild the hand and fill the dead right half. The hand is a rubbery cartoon with malformed curled fingers and a hard white cuff. Give it knuckles, a nail, dust on the skin and a gloved or worn cuff, with the fingertip casting a small glow or shadow on the screen. Behind the type, the smeared red and violet truck panel is a blur with no subject in it. Pull focus back enough that the pickup's cab, mirror and a crew shoulder read as forms, so the over-the-shoulder crew member the brief asks for is in the frame. Keep the type seated in the quiet this leaves."
+  ],
+  "verdict": "rework",
+  "render_sha256": "0613577623fd8564278423923cc9d99d5d849e5d25ce54b0a913f251ed52f2bf",
+  "round": 1
+ },
+ {
+  "slide": 6,
+  "score": 5.3,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 5,
+   "composed": 6,
+   "crafted": 3,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "fixes": [
+   "Rebuild the hero helicopter, which owns the top half of the frame and is still the kit's crude primitive. The fuselage is a bronze blob, the windows are flat blue slabs pasted on the skin, the tail rotor is a translucent disc with dark stripes across it, and no bucket hangs from it. Model or refine it in the frame's own code with a tapered nose, inset cockpit glass that reflects the cobalt sky, panel seams, skids instead of toy wheels and a real tail rotor. Hang a bucket on a long line so the near aircraft is visibly doing the first job. Pull it back slightly so the rotor disc is not cropped at the top.",
+   "Make the five stations read as one route through five jobs and not as a scattered prop catalogue. Swap the grey tiled plaza for range ground: caliche, grass and a pad, with TXT.contact under every object. The mint tube is an ambiguous squiggle in the sky. Run it low across the ground, dipping to each of the five stations in turn. Make the stations that do not read at 432 px legible. Aerial reconnaissance has no station at all, only background trees, so give it a ridge or a rise with an observer. The pink panels read as tarps and not as a staked target. Space the five evenly along a receding line so a stranger counts five in one glance."
+  ],
+  "verdict": "rework",
+  "render_sha256": "64dc2bf31dda2d21f137e4cd74d4a3d92b81ee2355071d0d15511c4bba0055c3",
+  "round": 1
+ },
+ {
+  "slide": 7,
+  "score": 5.6,
+  "points": {
+   "only_this_sentence": 5,
+   "one_idea": 6,
+   "composed": 6,
+   "crafted": 5,
+   "unlike_neighbours": 6,
+   "honest": 8
+  },
+  "fixes": [
+   "Make the smoke the subject the helicopter beats. Right now the sky is an even pastel pink and violet haze with no smoke in it, so the frame is a generic bucket drop that would fit any wildfire story. Build a real backlit smoke wall that rolls up from the fire line, peach and violet volumes like frame 1's billows, filling the upper two thirds. Tear a clear hole in it that the mint path comes through from the top right corner, and run the path all the way down to the bucket drop, not stopping at the tail boom. Then the picture says 'aircraft grounded by smoke, helped through it' and stops working under any other headline.",
+   "Lock frame 1's camera and finish the hero. Frame 1 has the truck on the left and the crew member at right with a backpack. Here the truck has moved behind her on the right and she has no pack, so the before/after rhyme is lost and her flat yellow and olive mannequin form is the weakest craft on the frame. Restore frame 1's truck position, pack and jacket shading. Bring the helicopter closer and larger with refined unmarked glass that reflects the sky, in place of the flat blue body and slab windows. Replace the blocky white spray column with fine backlit gold droplet streaks that break apart as they fall. Bury the sticker flame cards in foreground grass and smoke so they stop reading as a row of decals on the horizon. Cut the navy blobs behind the kicker and counter, which read as plates in the open sky."
+  ],
+  "verdict": "rebuild",
+  "render_sha256": "18cf8bc874f6ac97ca6b8c5cb1a214584c069e7d8a135fe8345f7a797ef91fe4",
+  "round": 1
+ },
+ {
+  "slide": 8,
+  "score": 5.5,
+  "points": {
+   "only_this_sentence": 4,
+   "one_idea": 6,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 7
+  },
+  "fixes": [
+   "Make the picture carry the appropriation instead of a generic drone in a field. The headline is about the state paying for two fiscal years, and nothing in the frame says money, the state or two years. The two mint loops do come from FIG.fiscal_years, but they read as a decorative squiggle coming out of the GPS puck. Rebuild the concept so the count shows: for example, the mint path flies two distinct laps, each tracing one season's burn scar on the ground (a burned patch and a fresh straw patch on either side of a clear seam), so a stranger sees two of something the program covers. Bring the camera down to the soil so those two laps sit on the ground behind the drone, as the brief asked, rather than hanging in the sky. Put another drone headline over this picture and it works just as well, which is the failure.",
+   "If the drone concept is kept, finish the macro so it looks like a 30 cm lens. Throw the seed heads behind the drone well out of focus (the brief asks for this and they are currently sharp to the horizon). Grind ash and char into the ground around each foot, and tilt one foot into the crust so it sinks rather than balancing on a pebble-sized sphere. Lose the toy proportions: thinner, longer props with motion-free blade bevels, a matte composite shell instead of glossy white plastic, and a gimbal that is not a cartoon eyeball. At 432 px it currently reads as a consumer toy on a red table."
+  ],
+  "verdict": "rebuild",
+  "render_sha256": "a098510420d8de9d3f798de6fe0fdef439a532458eacf5e8df74d37f8914f680",
+  "round": 1
+ },
+ {
+  "slide": 9,
+  "score": 7.4,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "fixes": [
+   "Make the waiting read at a glance. Bring the crew member forward and up to about a sixth of the frame height, in a real mid-stride walk toward the taped pad. Lower the eye so the empty bay looms over him. Right now he is a 20 px figure standing still and facing the camera, and the frame never reaches the 'feel what is next' the beat asks for.",
+   "Give the scene a real dusk and real grime. Rake a low honey key in from behind the frame so the primer steel catches a hot rim and throws long violet shadows across the slab. Add slab-edge formwork, rebar stubs, anchor bolts with grout at the column bases, and a few bundled purlins or a scissor lift on the apron. Break up the row of identical cloned live oaks and the flat tan pasture. Also replace the H-like glyph inside the pad circle with a plain ring or crosshair so nothing reads as a letter."
+  ],
+  "verdict": "rework",
+  "render_sha256": "fb1a39fe8d188de0b93e74a60ddaeae4f20f16d608c6fcb631db0f77b1b3a648",
+  "round": 1
+ },
+ {
+  "slide": 1,
+  "score": 7.0,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "fixes": [
+   "Round 1 fix 1 (stage the wind and the wait) mostly landed. A red and white windsock now stands straight out, she holds a radio to her ear, and the sky is empty. Next to frame 7's helicopter, the frame now reads as 'the sky is closed'. The rework also created a new fault. The windsock mast comes down into her radio, so at 432 px it looks like the sock is growing out of the radio antenna above her helmet. Plant the mast somewhere else: a whip mast clamped to the engine's headache rack, or a T-post with its foot visibly in the straw between the truck and her. Keep her radio a short stubby antenna that stays clear of the pole. The part of fix 1 that did not land: shear the smoke into a flat lid pressed under the top edge and dragged left toward the type, so it is no longer upright cauliflower billows, and lean the near straw heads the same way the sock points. Right now only the sock says wind.",
+   "Round 1 fix 2 (hero craft) landed only in part. The line pack now has pouches, side bottles and a rolled shelter, and one hand holds the radio. Still left as primitives: the shoulder straps are smooth black tubes with no webbing or buckles, the yellow shirt has no folds or seams or dust, and her other arm hangs to a hand you cannot read at the hip. On the engine, the red skid tank is still a soft rounded blob. Model flat webbing straps with a sternum strap, add a crease and a sweat or dust value change across the shoulders, and give the tank seams, a fill cap and bolted rails onto the bed. Also replace the fire line's stair-stepped, zigzag flame silhouette along the horizon with broken, uneven tongues, partly hidden by the foreground straw, so it stops reading as a sticker strip."
+  ],
+  "verdict": "rework",
+  "round": 2,
+  "render_sha256": null
+ },
+ {
+  "slide": 2,
+  "score": 7.6,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "fixes": [
+   "Round 1 fix 1 landed. The type now sits on a top band of standing straw sections under a violet wash, not on a plate. The inner square is uncovered, and no pivot arm crosses the kicker or the counter. The new problem is the saturated cobalt stock pond at the right edge (x about 1430, y about 980 in the 1600 px view). It is the most vivid object in the frame and pulls the eye off the 43 percent square. Drop the pond, or mute it to a dull sky-reflecting tank about half its size, so the darkest and most worked area, the inner square, is the frame's only focal point.",
+   "Round 1 fix 2 partly landed. The inner square is now lifted umber with stubble dots and stepped walls carrying violet shadow, so the two drops read as measured height. It still reads as ploughed red dirt rather than burnt ground, and the outer square is still the same saturated terracotta from round 1. The diagonal white streaks read as rain, not ash. Make the outer square pale scorched stubble, closer to the straw than to the char. Give the inner square a violet-grey ash bloom drifting northeast, fence lines burned down to post stubs, and a thin warm ember-orange lip along its top edge. Swap the rain-like streaks for soft, irregular ash drifts."
+  ],
+  "verdict": "rework",
+  "round": 2,
+  "render_sha256": null
+ },
+ {
+  "slide": 7,
+  "score": 6.4,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 5,
+   "unlike_neighbours": 7,
+   "honest": 8
+  },
+  "fixes": [
+   "Round 1 fix 1 mostly landed. There is now a warm peach and violet smoke wall over the upper two thirds, and a mint path comes in from clear cobalt at the top right corner, so the frame finally says 'help coming through the smoke'. It still falls short in two ways. First, the path stops at the tail boom and the spray falls short of the flame line, so the help never reaches the fire. Carry the mint under the fuselage and down the bucket line, and land the drop on the burning front at about x 1000 to 1100 so the fire visibly dims where it hits. Second, there is no tear in the smoke. The blue at the right is just the edge of the frame. Part the billows into a lit funnel that the path threads through. Also smooth the billow shading. At full size every puff shows stepped contour bands, which look like a low-resolution noise or posterised normal map. Raise the volume or sprite resolution, or dither the falloff.",
+   "Round 1 fix 2 landed only in part. The camera, the truck on the left and the crew member's backpack now rhyme with frame 1, and the navy plates are gone. The hero aircraft has not changed. It is still a flat navy blob with slab windows that read as cut-outs, at the weakest craft level on the frame. Give it rounded panel breaks, a bevelled and tinted canopy that reflects the peach sky (unmarked, no crew visible), and rotor-tip motion blur. The spray is now a pale, noisy smear. Make it backlit gold droplet streaks that fan out and break up as they fall. The flame cards still run in an unbroken sticker row across the horizon. Break the row with tall foreground grass and smoke at the base. Round the crew member's olive pack into a fabric volume with straps and seams so she stops reading as a mannequin."
+  ],
+  "verdict": "rework",
+  "round": 2,
+  "render_sha256": null
+ },
+ {
+  "slide": 9,
+  "score": 7.5,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "fixes": [
+   "Make the empty pad the thing the eye lands on. The round 1 fix 1 only half landed. The crew member is bigger now, about 15 percent of frame height, with his back to camera and walking toward the bay, but the eye was not lowered and the pad he walks toward is nearly invisible. At 432 px it is a faint violet outline and a ring lying flat at the back of the slab. Pull the pad forward into the open slab between him and the columns, or drop the camera to about 1 m and tilt so the pad foreshortens less. Lay it in bright yellow or white floor tape, wide enough to read at feed size, with a crisp corner outline and a plain ring. Then end the mint tube where it visibly touches down inside that ring with a small soft glow, so it doesn't stop on the slab somewhere behind a column. Also bring the tube in lower and flatter as an approach path. Today it drops in from the top left like a water slide.",
+   "Finish round 1 fix 2, which only partly landed. It added a laydown beam and a cropped scissor lift. The light is still a flat pink wash. Rake a low honey key in from behind and to one side so the primer steel takes a hot rim and the columns throw long violet shadows across the slab toward the camera. Ground the frame with grout pads, anchor nuts and a darker damp edge at each base plate. Scuff and stain the slab with tyre tracks, curing-compound blotches and a pallet of bundled purlins near the beam. Break up the live oak clusters, which still read as two cloned stamps, with varied size, spacing and a mesquite or two."
+  ],
+  "verdict": "rework",
+  "round": 2,
+  "render_sha256": null
+ },
+ {
+  "slide": 1,
+  "score": 7.4,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 6,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "fixes": [
+   "Round 2 fix 1 mostly landed. The windsock mast is now its own pole at the right edge, and her radio has a short stubby antenna clear of it, so the sock no longer grows out of the radio. Two problems remain. The mast's foot never reaches the straw. It stops behind her raised hand, so at 432 px she seems to be holding the pole. Carry the pole down into the straw to the right of her shoulder, with a contact shadow. The half of the fix that did not land is the same as last round. The smoke is still an upright billowing column on the right, not a flat lid pressed under the top edge and dragged left. The straw also leans right or every which way while the sock streams left. Shear the column into a low lid that runs left over the type, and comb the near and middle straw heads leftward with the sock, so the wind reads in three places, not one.",
+   "Round 2 fix 2 landed in part. The skid tank now has rails, a cap and a pump box, and her free hand reads as holding the hose. The hero is still a primitive where the eye lands first. The shoulder straps are smooth black bands with no webbing, buckles or sternum strap. The yellow shirt is one flat smooth colour with no seams, creases or dust. The neck and hair bun read as mannequin. On the left, the flames behind the truck are still pink cut-out shapes. Model flat webbing straps with a sternum strap and buckles. Add fold creases across the shoulder blades and the bent elbow, plus a dust value change on the shirt. Break the left flames into short uneven tongues hidden by the straw, or replace them with a glow."
+  ],
+  "verdict": "rework",
+  "round": 3,
+  "render_sha256": null
+ },
+ {
+  "slide": 9,
+  "score": 7.8,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "fixes": [
+   "Round 2 fix 1 mostly landed. The pad is now a wide yellow taped square with a ring in the open foreground slab, and it reads at 432 px. The mint tube comes in lower and flatter and ends inside the ring with a soft glow. The rework created one new fault. Seen from this camera, the tube's end sits exactly on the worker's hard hat, so at feed size the path seems to run into his head and not onto the pad. Move him about 1.5 m to camera right, or end the tube nearer the far side of the ring, so there is clear slab between his helmet and the tube's end. Then lift him a little so his boots and shadow sit clear of the c13 to c16 footer wash.",
+   "Round 2 fix 2 only partly landed, and it is still the soft spot. The light is still an even pink wash. Rake a low honey key from behind and to one side so the primer steel takes a hot rim on its sun edges, and lengthen the violet column shadows across the slab toward the camera. Base plates need grout pads and anchor nuts. The slab needs some wear, such as tyre tracks, curing compound blotches and a pallet of purlins by the laydown beam. The two live oak clusters still read as stamps of one tree. Vary their size and spacing and add a mesquite."
+  ],
+  "verdict": "rework",
+  "round": 3,
+  "render_sha256": null
+ }
+]

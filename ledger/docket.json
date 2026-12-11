@@ -1,7 +1,7 @@
 {
  "_spec": {
   "version": 2,
-  "generated": "2026-12-09",
+  "generated": "2026-12-10",
   "gates": [
    "banned words",
    "claims",
@@ -19,7 +19,7 @@
   {
    "id": "tx-2026-0001",
    "title": "PUCT Project 58000, rulemaking to update ERCOT transmission cost recovery, comment deadline reached",
-   "summary": "The Public Utility Commission of Texas is amending its wholesale and investor owned utility retail transmission cost recovery rules for the ERCOT region. The commission published a proposal for publication amending Section 25.192 and Section 25.193 and adding a new Section 25.252, and set a comment deadline of August 11th, 2026. Utilities and data center developers filed comments on the deadline date. So did consumer advocates and ERCOT itself. Oncor filed an analysis of the residential rate impacts on November 19th, and commission staff filed a memo with proposed redline rule language on November 24th. The Office of Public Utility Counsel answered both with supplemental comments on December 1st. The project index now stands at 74 filings. The commission next considers the proposal at an open meeting before adopting a final rule.",
+   "summary": "The Public Utility Commission of Texas is amending its wholesale and investor owned utility retail transmission cost recovery rules for the ERCOT region. The commission published a proposal for publication amending Section 25.192 and Section 25.193 and adding a new Section 25.252, and set a comment deadline of August 11th, 2026. Utilities and data center developers filed comments on the deadline date. So did consumer advocates and ERCOT itself. Oncor filed an analysis of the residential rate impacts on November 19th, and commission staff filed a memo with proposed redline rule language on November 24th. The Office of Public Utility Counsel answered both with supplemental comments on December 1st. On December 10th staff filed a recommended order adopting the amended Sections 25.192 and 25.193 and the new Section 25.252, placed as item 19 for an open meeting. The project index now stands at 77 filings. Commissioners decide at that open meeting whether to adopt the rule.",
    "topic": "power-and-the-grid",
    "decider": {
     "name": "Public Utility Commission of Texas",
@@ -47,6 +47,11 @@
      "date": "2026-08-11",
      "kind": "comment_closes",
      "note": "Comment deadline stated in the Texas Register acknowledgement"
+    },
+    {
+     "date": "2026-12-10",
+     "kind": "filed",
+     "note": "Staff recommendation of an order adopting the rule filed as open meeting item 19"
     }
    ],
    "public_access": {
@@ -68,11 +73,11 @@
     {
      "id": "tx-2026-0001-c2",
      "text": "The filing index records the number of filings in the project.",
-     "verbatim_quote": "74 filing(s).",
+     "verbatim_quote": "77 filing(s).",
      "source_url": "https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=58000&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending",
      "source_title": "PUCT Interchange, Filings for 58000",
      "source_type": "primary_official",
-     "fetched": "2026-12-02"
+     "fetched": "2026-12-11"
     },
     {
      "id": "tx-2026-0001-c3",
@@ -163,9 +168,18 @@
      "source_url": "https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=58000&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending",
      "source_title": "PUCT Interchange, Filings for 58000",
      "source_type": "primary_official"
+    },
+    {
+     "id": "tx-2026-0001-c13",
+     "text": "Commission staff filed a recommended order adopting the amended rules and the new section on December 10th, 2026, as item 19 for an open meeting.",
+     "verbatim_quote": "OM Item No. 19 - (Staff Recommendation) Order Adopting Amended §25.192, Amended §25.193, and New §25.252",
+     "source_url": "https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=58000&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending",
+     "source_title": "PUCT Interchange, Filings for 58000",
+     "source_type": "primary_official",
+     "fetched": "2026-12-11"
     }
    ],
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "confidence": "high",
    "notes_for_editor": "This is the rulemaking most directly downstream of SB 6 (89R). The docket record itself does not recite SB 6 in the case style, so the SB 6 linkage is asserted separately in the SB 6 item and should not be presented here as something the PUCT record states. The underlying proposal PDF is at https://interchange.puc.texas.gov/Documents/58000_9_1664204.PDF and was NOT parsed: no PDF text extractor was available in this environment. A follow up should read it and pull the four coincident peak allocation language directly. Party names are reproduced exactly as the Interchange spells them, including its truncation of long filing descriptions. Geography is statewide on the reading tx-2026-0024 established, that a statewide body acted under the Texas Administrative Code and the comment door is open to any Texan. `on_ercot` carries that the rule governs the ERCOT market. A review bot read the generated answer as telling non-ERCOT Texans the rule covers them, and it was right about the SENTENCE: it said 'It applies statewide.' flat. The flag was not the defect and could not be the fix, because gate_schema refuses an item that names no county and is not statewide, so there is no third value. schema.py now answers the applicability question with the ERCOT region when on_ercot is set.",
    "history": [
@@ -356,6 +370,10 @@
      "date": "2026-12-08",
      "note": "The comment window closed on August 11th.",
      "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Staff filed a recommended order adopting the rule on December 10th, set as item 19 for an open meeting. The index stands at 77 filings, and no adopted rule appears yet."
     }
    ]
   },
@@ -585,7 +603,7 @@
      "fetched": "2026-09-07"
     }
    ],
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "confidence": "high",
    "notes_for_editor": "The proposed rule text is at https://interchange.puc.texas.gov/Documents/58482_30_1669532.PDF. A follow up should watch for the commission setting a reply comment deadline or moving the proposal to adoption, since the next dated event is the thing a reader would act on. Geography is statewide on the reading tx-2026-0024 established, that a statewide body acted under the Texas Administrative Code and the comment door is open to any Texan. `on_ercot` carries that the rule governs the ERCOT market. A review bot read the generated answer as telling non-ERCOT Texans the rule covers them, and it was right about the SENTENCE: it said 'It applies statewide.' flat. The flag was not the defect and could not be the fix, because gate_schema refuses an item that names no county and is not statewide, so there is no third value. schema.py now answers the applicability question with the ERCOT region when on_ercot is set.",
    "history": [
@@ -786,6 +804,11 @@
     {
      "date": "2026-12-08",
      "note": "The commission's project page for the large load demand management rule still shows the comment window shut, with no final rule posted.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Checked and unchanged. Still open, with no dated movement.",
      "checked": true
     }
    ]
@@ -1832,7 +1855,7 @@
      "fetched": "2026-08-16"
     }
    ],
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "confidence": "high",
    "notes_for_editor": "Found by reading the code, not reported anywhere we saw, and it is the strongest original finding in this seed set. The conflict is real and is visible in the state's own published text. One caution for the write up: duplicate subchapter designations are a routine artefact of a busy session and are usually cleaned up in the next non substantive revision bill, so the honest framing is that the code currently carries a conflict, not that anyone did something wrong. Worth checking whether the 89th Legislature's later called sessions already fixed it.",
    "history": [
@@ -2021,6 +2044,11 @@
     {
      "date": "2026-12-08",
      "note": "The Government Code still carries the three conflicting Subchapter S's on artificial intelligence, and no cleanup bill has changed them.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Checked and unchanged. Still open, with no dated movement.",
      "checked": true
     }
    ]
@@ -3262,7 +3290,7 @@
   {
    "id": "tx-2026-0024",
    "title": "PUCT open meeting calendar published as a live feed through mid 2027",
-   "summary": "The Public Utility Commission publishes its open meetings and public comment deadlines as a machine readable feed. Every entry is marked open or closed to the public and names the room. The schedule runs into the summer of 2027, so a reader can see in advance when the commission will sit. An entry comes off the feed once its date has passed, and the November listings have gone. The next open meeting the public may attend is Thursday, December 3rd, 2026 in the commissioners hearing room, with more on December 11th and 17th. ERCOT open meetings on December 7th are listed too, at ERCOT's offices on Metropolis Drive. A workshop on December 8th is listed in the same room. The feed carries public comment deadlines on December 14th, 2026 and January 11th, 2027. No feed entry names a docket number, so the agenda published for each meeting is where a reader finds out what will be taken up.",
+   "summary": "The Public Utility Commission publishes its open meetings and public comment deadlines as a machine readable feed. Every entry is marked open or closed to the public and names the room. The schedule runs into the summer of 2027, so a reader can see in advance when the commission will sit. An entry comes off the feed once its date has passed, and the December 3rd meeting has gone with the November listings. The next open meeting the public may attend is Friday, December 11th, 2026 in the commissioners hearing room, with one more on December 17th. ERCOT open meetings on December 7th are listed too, at ERCOT's offices on Metropolis Drive. A workshop on December 8th is listed in the same room. The feed carries public comment deadlines on December 14th, 2026 and January 11th, 2027. No feed entry names a docket number, so the agenda published for each meeting is where a reader finds out what will be taken up.",
    "topic": "power-and-the-grid",
    "decider": {
     "name": "Public Utility Commission of Texas",
@@ -3385,11 +3413,11 @@
     {
      "id": "tx-2026-0024-c3",
      "text": "The feed dates the next open meeting the public may attend and names its room in the same entry.",
-     "verbatim_quote": "Open Meeting - Thursday, December 3, 2026 Commissioners Hearing Room 7-100 ( Open To Public )",
+     "verbatim_quote": "Open Meeting - Friday, December 11, 2026 Commissioners Hearing Room 7-100 ( Open To Public )",
      "source_url": "https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx",
      "source_title": "PUCT calendar RSS, entry title and description",
      "source_type": "primary_official",
-     "fetched": "2026-11-22"
+     "fetched": "2026-12-10"
     },
     {
      "id": "tx-2026-0024-c4",
@@ -3438,7 +3466,7 @@
     },
     {
      "id": "tx-2026-0024-c9",
-     "text": "The feed carries three open meetings in December.",
+     "text": "The feed lists one more open meeting in December, on Thursday, December 17th, in the hearing room.",
      "verbatim_quote": "Open Meeting - Thursday, December 17, 2026 Commissioners Hearing Room 7-100 ( Open To Public )",
      "source_url": "https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx",
      "source_title": "PUCT calendar RSS, entry title and description",
@@ -3474,15 +3502,15 @@
     },
     {
      "id": "tx-2026-0024-c13",
-     "text": "The commission's next open meeting on the feed is Thursday, December 3rd, in its hearing room, open to the public.",
-     "verbatim_quote": "Open Meeting - Thursday, December 3, 2026 Commissioners Hearing Room 7-100 ( Open To Public )",
+     "text": "The commission's next open meeting on the feed is Friday, December 11th, in its hearing room, open to the public.",
+     "verbatim_quote": "Open Meeting - Friday, December 11, 2026 Commissioners Hearing Room 7-100 ( Open To Public )",
      "source_url": "https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx",
      "source_title": "PUCT calendar RSS, entry title and description",
      "source_type": "primary_official",
-     "fetched": "2026-11-25"
+     "fetched": "2026-12-10"
     }
    ],
-   "last_verified": "2026-12-09",
+   "last_verified": "2026-12-11",
    "confidence": "high",
    "notes_for_editor": "This is an infrastructure item rather than a decision, and the docket may prefer to use the feed as a collector and not publish it as an item. Keeping it has one strong argument: it tells a reader where the calendar actually lives, which is the single most useful thing this docket can hand someone who wants to participate. Its dates are the spine of the recurring collector.",
    "history": [
@@ -3795,6 +3823,15 @@
      "date": "2026-12-09",
      "note": "The utility commission's calendar feed still lists its open meetings well into next year, as quoted.",
      "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "The December 3rd open meeting has come off the feed now that it has passed. The next one the public may attend is Friday, December 11th, in the commissioners hearing room."
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Checked and unchanged. Still open, with no dated movement.",
+     "checked": true
     }
    ]
   },
@@ -3847,7 +3884,7 @@
      "fetched": "2026-08-16"
     }
    ],
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "confidence": "high",
    "notes_for_editor": "Statutory duty verified from the code. Whether DIR has published the form, and whether any agency is posting the notice, was NOT checked. This is the most checkable AI transparency duty in Texas law: a reader can look for the notice on any state agency site that uses a chatbot. That makes it a good candidate for a recurring audit rather than a one time item.",
    "history": [
@@ -4037,6 +4074,11 @@
      "date": "2026-12-08",
      "note": "The statute requiring agencies and local governments to post notice of their AI systems still reads as quoted, with no posting deadline moved.",
      "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
+     "checked": true
     }
    ]
   },
@@ -4118,7 +4160,7 @@
     }
    ],
    "id": "tx-2026-0026",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-08-19",
@@ -4304,6 +4346,11 @@
     },
     {
      "date": "2026-12-08",
+     "note": "The comment window closed on August 17th.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-11",
      "note": "The comment window closed on August 17th.",
      "checked": true
     }
@@ -5096,8 +5143,8 @@
      "www.wilcotx.gov"
     ],
     "boundary": "blocks_every_client",
-    "checked": "2026-12-03",
-    "note": "www.wilcotx.gov answered 403 on 2026-10-09 to the project's own agent and to a browser agent, on the newsflash detail page /m/newsflash/Home/Detail/789 and on robots.txt alike. Not routed around. Re-measured 2026-10-15, www.wilcotx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-20, www.wilcotx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-25, www.wilcotx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-31, www.wilcotx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-01, www.wilcotx.gov answered 403 to the project's agent. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.wilcotx.gov answered 403 to the project's agent on robots.txt and on the page. Nothing was routed around. Re-measured 2026-11-06, www.wilcotx.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-07, www.wilcotx.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-08, www.wilcotx.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-14, www.wilcotx.gov answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-11-20, www.wilcotx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-26, www.wilcotx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-27, www.wilcotx.gov answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-12-03, www.wilcotx.gov answered 403 to the project's agent. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "www.wilcotx.gov answered 403 on 2026-10-09 to the project's own agent and to a browser agent, on the newsflash detail page /m/newsflash/Home/Detail/789 and on robots.txt alike. Not routed around. Re-measured 2026-10-15, www.wilcotx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-20, www.wilcotx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-25, www.wilcotx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-31, www.wilcotx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-01, www.wilcotx.gov answered 403 to the project's agent. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.wilcotx.gov answered 403 to the project's agent on robots.txt and on the page. Nothing was routed around. Re-measured 2026-11-06, www.wilcotx.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-07, www.wilcotx.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-08, www.wilcotx.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-14, www.wilcotx.gov answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-11-20, www.wilcotx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-26, www.wilcotx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-27, www.wilcotx.gov answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-12-03, www.wilcotx.gov answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-12-10, www.wilcotx.gov answered 403 to the project's agent. Nothing was routed around."
    }
   },
   {
@@ -5865,8 +5912,8 @@
      "www.kwtx.com"
     ],
     "boundary": "robots",
-    "checked": "2026-12-03",
-    "note": "www.kwtx.com's robots.txt names ClaudeBot, Claude-Web and anthropic-ai under Disallow: / (measured 2026-11-03, SHA256 992aa1bebe1ed54a25151b7e78d2defe6d59cae04f4af4ac771ae82d0f254b8b). The station's report is the item's front door. The city's agenda packet is a PDF the re-verify check can't read, and the Texas Scorecard account answered. Nothing was routed around. Re-measured 2026-11-05, www.kwtx.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, www.kwtx.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, www.kwtx.com's robots.txt still refuses the project's agent. Nothing was routed around. Re-measured 2026-11-14, www.kwtx.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, www.kwtx.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, www.kwtx.com's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, www.kwtx.com still refuses this project (robots.txt). Nothing was routed around. Re-measured 2026-12-03, www.kwtx.com still disallows this project's reader in its robots.txt. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "www.kwtx.com's robots.txt names ClaudeBot, Claude-Web and anthropic-ai under Disallow: / (measured 2026-11-03, SHA256 992aa1bebe1ed54a25151b7e78d2defe6d59cae04f4af4ac771ae82d0f254b8b). The station's report is the item's front door. The city's agenda packet is a PDF the re-verify check can't read, and the Texas Scorecard account answered. Nothing was routed around. Re-measured 2026-11-05, www.kwtx.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, www.kwtx.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, www.kwtx.com's robots.txt still refuses the project's agent. Nothing was routed around. Re-measured 2026-11-14, www.kwtx.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, www.kwtx.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, www.kwtx.com's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, www.kwtx.com still refuses this project (robots.txt). Nothing was routed around. Re-measured 2026-12-03, www.kwtx.com still disallows this project's reader in its robots.txt. Nothing was routed around. Re-measured 2026-12-10, www.kwtx.com still refuses this project in robots.txt. Nothing was routed around."
    }
   },
   {
@@ -6860,8 +6907,8 @@
      "www.ksat.com"
     ],
     "boundary": "robots",
-    "checked": "2026-12-03",
-    "note": "guadalupe.granicus.com, where the county's agendas page links its minutes, agendas and videos, disallows this project's path in robots.txt, measured 2026-10-04. seguingazette.com and www.ksat.com, the two published accounts of the vote, disallow it too. www.guadalupetx.gov answers and carries no record of the vote. Nothing was routed around. Re-measured 2026-10-08, guadalupe.granicus.com robots.txt still refuses the path; seguingazette.com robots.txt still refuses the path; www.ksat.com robots.txt still refuses the path. Re-measured 2026-10-15, guadalupe.granicus.com robots.txt still refuses this project; seguingazette.com robots.txt still refuses this project; www.ksat.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-20, guadalupe.granicus.com robots.txt still refuses this project; seguingazette.com robots.txt still refuses this project; www.ksat.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-25, guadalupe.granicus.com robots.txt still refuses this project; seguingazette.com robots.txt still refuses this project; www.ksat.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-31, guadalupe.granicus.com robots.txt still refuses this project, and seguingazette.com robots.txt still refuses this project, and www.ksat.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, guadalupe.granicus.com robots.txt still refuses this project, and seguingazette.com robots.txt still refuses this project, and www.ksat.com robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, guadalupe.granicus.com robots.txt still refuses this project; seguingazette.com robots.txt still refuses this project; www.ksat.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, guadalupe.granicus.com robots.txt still refuses this project; seguingazette.com robots.txt still refuses this project; www.ksat.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, guadalupe.granicus.com's robots.txt still refuses the project's agent; seguingazette.com's robots.txt still refuses the project's agent; www.ksat.com's robots.txt still refuses the project's agent. Nothing was routed around. Re-measured 2026-11-08, seguingazette.com still disallows the path to this project in robots.txt, and www.ksat.com still disallows the path to this project in robots.txt. Nothing was routed around. Re-measured 2026-11-14, guadalupe.granicus.com still refuses this project in robots.txt; seguingazette.com still refuses this project in robots.txt; www.ksat.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, guadalupe.granicus.com, seguingazette.com, www.ksat.com still refuse this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, guadalupe.granicus.com's robots.txt still disallows this project, seguingazette.com's robots.txt still disallows this project, www.ksat.com's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, guadalupe.granicus.com still refuses this project (robots.txt). seguingazette.com still refuses this project (robots.txt). www.ksat.com still refuses this project (robots.txt). Nothing was routed around. Re-measured 2026-12-03, guadalupe.granicus.com still disallows this project's reader in its robots.txt, seguingazette.com still disallows this project's reader in its robots.txt, www.ksat.com still disallows this project's reader in its robots.txt. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "guadalupe.granicus.com, where the county's agendas page links its minutes, agendas and videos, disallows this project's path in robots.txt, measured 2026-10-04. seguingazette.com and www.ksat.com, the two published accounts of the vote, disallow it too. www.guadalupetx.gov answers and carries no record of the vote. Nothing was routed around. Re-measured 2026-10-08, guadalupe.granicus.com robots.txt still refuses the path; seguingazette.com robots.txt still refuses the path; www.ksat.com robots.txt still refuses the path. Re-measured 2026-10-15, guadalupe.granicus.com robots.txt still refuses this project; seguingazette.com robots.txt still refuses this project; www.ksat.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-20, guadalupe.granicus.com robots.txt still refuses this project; seguingazette.com robots.txt still refuses this project; www.ksat.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-25, guadalupe.granicus.com robots.txt still refuses this project; seguingazette.com robots.txt still refuses this project; www.ksat.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-31, guadalupe.granicus.com robots.txt still refuses this project, and seguingazette.com robots.txt still refuses this project, and www.ksat.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, guadalupe.granicus.com robots.txt still refuses this project, and seguingazette.com robots.txt still refuses this project, and www.ksat.com robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, guadalupe.granicus.com robots.txt still refuses this project; seguingazette.com robots.txt still refuses this project; www.ksat.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, guadalupe.granicus.com robots.txt still refuses this project; seguingazette.com robots.txt still refuses this project; www.ksat.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, guadalupe.granicus.com's robots.txt still refuses the project's agent; seguingazette.com's robots.txt still refuses the project's agent; www.ksat.com's robots.txt still refuses the project's agent. Nothing was routed around. Re-measured 2026-11-08, seguingazette.com still disallows the path to this project in robots.txt, and www.ksat.com still disallows the path to this project in robots.txt. Nothing was routed around. Re-measured 2026-11-14, guadalupe.granicus.com still refuses this project in robots.txt; seguingazette.com still refuses this project in robots.txt; www.ksat.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, guadalupe.granicus.com, seguingazette.com, www.ksat.com still refuse this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, guadalupe.granicus.com's robots.txt still disallows this project, seguingazette.com's robots.txt still disallows this project, www.ksat.com's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, guadalupe.granicus.com still refuses this project (robots.txt). seguingazette.com still refuses this project (robots.txt). www.ksat.com still refuses this project (robots.txt). Nothing was routed around. Re-measured 2026-12-03, guadalupe.granicus.com still disallows this project's reader in its robots.txt, seguingazette.com still disallows this project's reader in its robots.txt, www.ksat.com still disallows this project's reader in its robots.txt. Nothing was routed around. Re-measured 2026-12-10, guadalupe.granicus.com still refuses this project in robots.txt, and seguingazette.com still refuses this project in robots.txt, and www.ksat.com still refuses this project in robots.txt. Nothing was routed around."
    }
   },
   {
@@ -6925,11 +6972,11 @@
     },
     {
      "text": "Webb County reported it had received no application for a similar project.",
-     "verbatim_quote": "had also contacted Webb County, which reported it had not received an application for a similar project.",
+     "verbatim_quote": "Webb County officials likewise reported no known applications",
      "source_url": "https://www.govtech.com/artificial-intelligence/laredo-texas-moves-to-set-permanent-data-center-standards",
      "source_title": "Laredo, Texas, Moves to Set Permanent Data Center Standards, Government Technology",
      "source_type": "journalism",
-     "fetched": "2026-08-14",
+     "fetched": "2026-12-11",
      "id": "tx-2026-0037-c3"
     },
     {
@@ -6988,7 +7035,7 @@
     }
    ],
    "id": "tx-2026-0037",
-   "last_verified": "2026-12-04",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-08-18",
@@ -7178,6 +7225,14 @@
      "date": "2026-12-09",
      "note": "Laredo's legislative record still refused this reader, so whether the council has set a date for the permanent data center rules remains unconfirmed.",
      "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "Laredo's legislative record again refused this reader, so a date for the council's permanent data center rules is still unconfirmed."
+    },
+    {
+     "date": "2026-12-11",
+     "note": "The council's July action and its direction for permanent standards read as before in the city's own record. The GovTech account has been reworded and now says Webb County reported no known applications."
     }
    ]
   },
@@ -8160,8 +8215,8 @@
      "www.wichitafallstx.gov"
     ],
     "boundary": "blocks_every_client",
-    "checked": "2026-12-03",
-    "note": "Measured 2026-10-08. The item's own front door, www.wichitafallstx.gov/AgendaCenter, answered 403 to the project's agent and to a browser agent, where on 2026-10-05 it answered and held none of the cited quotations. www.newschannel6now.com, the only published account of the vote, still refuses this project in robots.txt. There is no other door the record can use, so nothing was routed around. Re-measured 2026-10-15, www.wichitafallstx.gov answered 403 to the project's agent and 403 to a browser agent; www.newschannel6now.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-20, www.wichitafallstx.gov answered 403 to the project's agent and 403 to a browser agent; www.newschannel6now.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-25, www.wichitafallstx.gov answered 403 to the project's agent and 403 to a browser agent; www.newschannel6now.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-31, www.wichitafallstx.gov answered 403 to the project's agent and 403 to a browser agent, and www.newschannel6now.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, www.wichitafallstx.gov answered 403 to the project's agent, and www.newschannel6now.com robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.wichitafallstx.gov answered 403 to the project's agent on robots.txt and on the page; www.newschannel6now.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, www.wichitafallstx.gov answered 403 to the project's agent on the page; www.newschannel6now.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, www.wichitafallstx.gov answered 403 to the project's agent on the page; www.newschannel6now.com's robots.txt disallows the cited path to the project's agent. Nothing was routed around. Re-measured 2026-11-08, www.newschannel6now.com still disallows the path to this project in robots.txt. Nothing was routed around. Re-measured 2026-11-14, www.wichitafallstx.gov answered 403 to the project's agent; www.newschannel6now.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, www.wichitafallstx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-27, www.wichitafallstx.gov answered 403 to the project's agent. www.newschannel6now.com is refused by this project's crawl boundary and was not requested. Nothing was routed around. Re-measured 2026-12-03, www.wichitafallstx.gov answered 403 to the project's agent and the television account now reads. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "Measured 2026-10-08. The item's own front door, www.wichitafallstx.gov/AgendaCenter, answered 403 to the project's agent and to a browser agent, where on 2026-10-05 it answered and held none of the cited quotations. www.newschannel6now.com, the only published account of the vote, still refuses this project in robots.txt. There is no other door the record can use, so nothing was routed around. Re-measured 2026-10-15, www.wichitafallstx.gov answered 403 to the project's agent and 403 to a browser agent; www.newschannel6now.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-20, www.wichitafallstx.gov answered 403 to the project's agent and 403 to a browser agent; www.newschannel6now.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-25, www.wichitafallstx.gov answered 403 to the project's agent and 403 to a browser agent; www.newschannel6now.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-31, www.wichitafallstx.gov answered 403 to the project's agent and 403 to a browser agent, and www.newschannel6now.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, www.wichitafallstx.gov answered 403 to the project's agent, and www.newschannel6now.com robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.wichitafallstx.gov answered 403 to the project's agent on robots.txt and on the page; www.newschannel6now.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, www.wichitafallstx.gov answered 403 to the project's agent on the page; www.newschannel6now.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, www.wichitafallstx.gov answered 403 to the project's agent on the page; www.newschannel6now.com's robots.txt disallows the cited path to the project's agent. Nothing was routed around. Re-measured 2026-11-08, www.newschannel6now.com still disallows the path to this project in robots.txt. Nothing was routed around. Re-measured 2026-11-14, www.wichitafallstx.gov answered 403 to the project's agent; www.newschannel6now.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, www.wichitafallstx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-27, www.wichitafallstx.gov answered 403 to the project's agent. www.newschannel6now.com is refused by this project's crawl boundary and was not requested. Nothing was routed around. Re-measured 2026-12-03, www.wichitafallstx.gov answered 403 to the project's agent and the television account now reads. Nothing was routed around. Re-measured 2026-12-10, www.wichitafallstx.gov answered 403 to the project's agent. Nothing was routed around."
    }
   },
   {
@@ -8403,8 +8458,8 @@
      "www.olneyenterprise.com"
     ],
     "boundary": "robots",
-    "checked": "2026-12-03",
-    "note": "www.olneyenterprise.com's robots.txt names ClaudeBot, Claude-User, Claude-SearchBot and anthropic-ai in its disallowed group (measured 2026-11-03, SHA256 fe8def7ff1a5a48d5213c6f26af839d48b7c72606cf36d3bfc8a7d7da2b01449). The Olney Enterprise report is the item's only published account. Nothing was routed around. Re-measured 2026-11-05, www.olneyenterprise.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, www.olneyenterprise.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, www.olneyenterprise.com's robots.txt still refuses the project's agent. Nothing was routed around. Re-measured 2026-11-08, www.olneyenterprise.com still disallows the path to this project in robots.txt. Nothing was routed around. Re-measured 2026-11-14, www.olneyenterprise.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, www.olneyenterprise.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, www.olneyenterprise.com's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, www.olneyenterprise.com still refuses this project (robots.txt). Nothing was routed around. Re-measured 2026-12-03, www.olneyenterprise.com still disallows this project's reader in its robots.txt. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "www.olneyenterprise.com's robots.txt names ClaudeBot, Claude-User, Claude-SearchBot and anthropic-ai in its disallowed group (measured 2026-11-03, SHA256 fe8def7ff1a5a48d5213c6f26af839d48b7c72606cf36d3bfc8a7d7da2b01449). The Olney Enterprise report is the item's only published account. Nothing was routed around. Re-measured 2026-11-05, www.olneyenterprise.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, www.olneyenterprise.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, www.olneyenterprise.com's robots.txt still refuses the project's agent. Nothing was routed around. Re-measured 2026-11-08, www.olneyenterprise.com still disallows the path to this project in robots.txt. Nothing was routed around. Re-measured 2026-11-14, www.olneyenterprise.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, www.olneyenterprise.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, www.olneyenterprise.com's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, www.olneyenterprise.com still refuses this project (robots.txt). Nothing was routed around. Re-measured 2026-12-03, www.olneyenterprise.com still disallows this project's reader in its robots.txt. Nothing was routed around. Re-measured 2026-12-10, www.olneyenterprise.com still refuses this project in robots.txt. Nothing was routed around."
    }
   },
   {
@@ -8666,8 +8721,8 @@
      "www.newschannel6now.com"
     ],
     "boundary": "robots",
-    "checked": "2026-12-03",
-    "note": "www.newschannel6now.com refuses this project's path in robots.txt, measured 2026-10-03 by fetch_doc's live robots check and the crawl boundary, on the item's own front door. Nothing was routed around. Re-measured 2026-10-08, www.newschannel6now.com robots.txt still refuses the path. Re-measured 2026-10-15, www.newschannel6now.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-20, www.newschannel6now.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-25, www.newschannel6now.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-31, www.newschannel6now.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, www.newschannel6now.com robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.newschannel6now.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, www.newschannel6now.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, www.newschannel6now.com's robots.txt still refuses the project's agent. Nothing was routed around. Re-measured 2026-11-08, www.newschannel6now.com still disallows the path to this project in robots.txt. Nothing was routed around. Re-measured 2026-11-14, www.newschannel6now.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, www.newschannel6now.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, www.newschannel6now.com's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, www.newschannel6now.com still refuses this project (robots.txt). Nothing was routed around. Re-measured 2026-12-03, www.newschannel6now.com still disallows this project's reader in its robots.txt. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "www.newschannel6now.com refuses this project's path in robots.txt, measured 2026-10-03 by fetch_doc's live robots check and the crawl boundary, on the item's own front door. Nothing was routed around. Re-measured 2026-10-08, www.newschannel6now.com robots.txt still refuses the path. Re-measured 2026-10-15, www.newschannel6now.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-20, www.newschannel6now.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-25, www.newschannel6now.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-31, www.newschannel6now.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, www.newschannel6now.com robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.newschannel6now.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, www.newschannel6now.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, www.newschannel6now.com's robots.txt still refuses the project's agent. Nothing was routed around. Re-measured 2026-11-08, www.newschannel6now.com still disallows the path to this project in robots.txt. Nothing was routed around. Re-measured 2026-11-14, www.newschannel6now.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, www.newschannel6now.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, www.newschannel6now.com's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, www.newschannel6now.com still refuses this project (robots.txt). Nothing was routed around. Re-measured 2026-12-03, www.newschannel6now.com still disallows this project's reader in its robots.txt. Nothing was routed around. Re-measured 2026-12-10, www.newschannel6now.com still refuses this project in robots.txt. Nothing was routed around."
    }
   },
   {
@@ -8939,8 +8994,8 @@
      "www.kltv.com"
     ],
     "boundary": "robots",
-    "checked": "2026-12-03",
-    "note": "Claim-source boundary v1.\nCounty page https://www.angelinacounty.net/comcourt/ checked 2026-10-21 SHA256 0777241eacc458d5febc60b13bbde6eb3b84f49ac18c826f746f0a6dbf044417 contains no cited quotations.\nSource https://lufkindailynews.com/news/local/angelina-county-seeks-greater-authority-over-data-center-development/article_fd27c36a-51de-595b-9bf4-58e8634b6641.html checked 2026-10-21 robots https://lufkindailynews.com/robots.txt SHA256 66fae109bbc1686956586d03b2dfb81c1171a5e8d1111d31afa580fa56bea071 refuses project readers.\nSource https://www.kltv.com/2026/07/14/angelina-county-commissioners-vote-ask-state-authority-regulate-data-centers/ checked 2026-10-21 robots https://www.kltv.com/robots.txt SHA256 284b4126fdf829092fb3fe11e826cec30460c9f96cc07cb8c55c847542733758 refuses project readers. Re-measured 2026-10-31, lufkindailynews.com robots.txt still refuses this project, and www.kltv.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, lufkindailynews.com robots.txt still refuses this project, and www.kltv.com robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-12-03, lufkindailynews.com still disallows this project's reader in its robots.txt, www.kltv.com still disallows this project's reader in its robots.txt. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "Claim-source boundary v1.\nCounty page https://www.angelinacounty.net/comcourt/ checked 2026-10-21 SHA256 0777241eacc458d5febc60b13bbde6eb3b84f49ac18c826f746f0a6dbf044417 contains no cited quotations.\nSource https://lufkindailynews.com/news/local/angelina-county-seeks-greater-authority-over-data-center-development/article_fd27c36a-51de-595b-9bf4-58e8634b6641.html checked 2026-10-21 robots https://lufkindailynews.com/robots.txt SHA256 66fae109bbc1686956586d03b2dfb81c1171a5e8d1111d31afa580fa56bea071 refuses project readers.\nSource https://www.kltv.com/2026/07/14/angelina-county-commissioners-vote-ask-state-authority-regulate-data-centers/ checked 2026-10-21 robots https://www.kltv.com/robots.txt SHA256 284b4126fdf829092fb3fe11e826cec30460c9f96cc07cb8c55c847542733758 refuses project readers. Re-measured 2026-10-31, lufkindailynews.com robots.txt still refuses this project, and www.kltv.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, lufkindailynews.com robots.txt still refuses this project, and www.kltv.com robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-12-03, lufkindailynews.com still disallows this project's reader in its robots.txt, www.kltv.com still disallows this project's reader in its robots.txt. Nothing was routed around. Re-measured 2026-12-10, lufkindailynews.com still refuses this project in robots.txt, and www.kltv.com still refuses this project in robots.txt. Nothing was routed around."
    }
   },
   {
@@ -9202,8 +9257,8 @@
      "www.kcbd.com"
     ],
     "boundary": "robots",
-    "checked": "2026-12-03",
-    "note": "www.kcbd.com refuses this project's path in robots.txt, measured 2026-10-03 by fetch_doc's live robots check and the crawl boundary, on the item's own front door. Nothing was routed around. Re-measured 2026-10-08, www.kcbd.com robots.txt still refuses the path. Re-measured 2026-10-15, www.kcbd.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-20, www.kcbd.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-25, www.kcbd.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-31, www.kcbd.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, www.kcbd.com robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.kcbd.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, www.kcbd.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, www.kcbd.com's robots.txt still refuses the project's agent. Nothing was routed around. Re-measured 2026-11-08, www.kcbd.com still disallows the path to this project in robots.txt. Nothing was routed around. Re-measured 2026-11-14, www.kcbd.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, www.kcbd.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, www.kcbd.com's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, www.kcbd.com still refuses this project (robots.txt). Nothing was routed around. Re-measured 2026-12-03, www.kcbd.com still disallows this project's reader in its robots.txt. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "www.kcbd.com refuses this project's path in robots.txt, measured 2026-10-03 by fetch_doc's live robots check and the crawl boundary, on the item's own front door. Nothing was routed around. Re-measured 2026-10-08, www.kcbd.com robots.txt still refuses the path. Re-measured 2026-10-15, www.kcbd.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-20, www.kcbd.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-25, www.kcbd.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-31, www.kcbd.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, www.kcbd.com robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.kcbd.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, www.kcbd.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, www.kcbd.com's robots.txt still refuses the project's agent. Nothing was routed around. Re-measured 2026-11-08, www.kcbd.com still disallows the path to this project in robots.txt. Nothing was routed around. Re-measured 2026-11-14, www.kcbd.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, www.kcbd.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, www.kcbd.com's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, www.kcbd.com still refuses this project (robots.txt). Nothing was routed around. Re-measured 2026-12-03, www.kcbd.com still disallows this project's reader in its robots.txt. Nothing was routed around. Re-measured 2026-12-10, www.kcbd.com still refuses this project in robots.txt. Nothing was routed around."
    }
   },
   {
@@ -9468,8 +9523,8 @@
      "www.newschannel10.com"
     ],
     "boundary": "robots",
-    "checked": "2026-12-03",
-    "note": "www.newschannel10.com disallows ClaudeBot in robots.txt, re-measured 2026-10-05. www.sec.gov answered 403 on 2026-09-24. Nothing was routed around. Re-measured 2026-10-08, www.newschannel10.com robots.txt still refuses the path. Re-measured 2026-10-15, www.newschannel10.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-20, www.newschannel10.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-25, www.newschannel10.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-31, www.newschannel10.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, www.newschannel10.com robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.newschannel10.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, www.newschannel10.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, www.newschannel10.com's robots.txt still refuses the project's agent. Nothing was routed around. Re-measured 2026-11-14, www.newschannel10.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, www.newschannel10.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, www.newschannel10.com's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, www.newschannel10.com still refuses this project (robots.txt). Nothing was routed around. Re-measured 2026-12-03, www.newschannel10.com still disallows this project's reader in its robots.txt. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "www.newschannel10.com disallows ClaudeBot in robots.txt, re-measured 2026-10-05. www.sec.gov answered 403 on 2026-09-24. Nothing was routed around. Re-measured 2026-10-08, www.newschannel10.com robots.txt still refuses the path. Re-measured 2026-10-15, www.newschannel10.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-20, www.newschannel10.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-25, www.newschannel10.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-31, www.newschannel10.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, www.newschannel10.com robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.newschannel10.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, www.newschannel10.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, www.newschannel10.com's robots.txt still refuses the project's agent. Nothing was routed around. Re-measured 2026-11-14, www.newschannel10.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, www.newschannel10.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, www.newschannel10.com's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, www.newschannel10.com still refuses this project (robots.txt). Nothing was routed around. Re-measured 2026-12-03, www.newschannel10.com still disallows this project's reader in its robots.txt. Nothing was routed around. Re-measured 2026-12-10, www.newschannel10.com still refuses this project in robots.txt. Nothing was routed around."
    }
   },
   {
@@ -11158,7 +11213,7 @@
     }
    ],
    "id": "tx-2026-0053",
-   "last_verified": "2026-12-05",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-08-18",
@@ -11346,6 +11401,14 @@
      "date": "2026-12-09",
      "note": "Houston ISD's legislative record refused this reader, so whether the board has adopted its AI policy on second reading is unconfirmed.",
      "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "Houston ISD's board record again refused this reader, so whether trustees adopted the AI policy on its second reading is still unconfirmed."
+    },
+    {
+     "date": "2026-12-11",
+     "note": "The Houston ISD board records still show the AI policy carried to a second reading, with no newer action posted."
     }
    ]
   },
@@ -11828,8 +11891,8 @@
      "www.click2houston.com"
     ],
     "boundary": "robots",
-    "checked": "2026-12-03",
-    "note": "Claim-source boundary v1.\nCounty page https://www.cityofconroe.org/government/city_council/agendas_minutes/index.php checked 2026-11-27 SHA256 2417962a8d137538c2532946c7c7ff96aeafb993f4e0275beb9c40c06c5033c2 contains no cited quotations.\nSource https://abc13.com/story/conroe-city-council-indefinitely-tables-2-flock-camera-proposals/19575313/ checked 2026-11-27 robots https://abc13.com/robots.txt SHA256 c3b51bc2223f5b4e6e5bb8d08cf1d2ebe5273aeb6eddd021eda31f4d0a012f5a refuses project readers.\nSource https://www.click2houston.com/news/local/2026/08/14/conroe-city-council-vote-falls-short-of-putting-flock-camera-question-on-november-ballot/ checked 2026-11-27 robots https://www.click2houston.com/robots.txt SHA256 707af1f6faec16d1898999fb9269b4c52e990d5df10c2bc82e67d648b66f02a2 refuses project readers. Re-measured 2026-12-03, abc13.com still disallows this project's reader in its robots.txt, www.click2houston.com still disallows this project's reader in its robots.txt. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "Claim-source boundary v1.\nCounty page https://www.cityofconroe.org/government/city_council/agendas_minutes/index.php checked 2026-11-27 SHA256 2417962a8d137538c2532946c7c7ff96aeafb993f4e0275beb9c40c06c5033c2 contains no cited quotations.\nSource https://abc13.com/story/conroe-city-council-indefinitely-tables-2-flock-camera-proposals/19575313/ checked 2026-11-27 robots https://abc13.com/robots.txt SHA256 c3b51bc2223f5b4e6e5bb8d08cf1d2ebe5273aeb6eddd021eda31f4d0a012f5a refuses project readers.\nSource https://www.click2houston.com/news/local/2026/08/14/conroe-city-council-vote-falls-short-of-putting-flock-camera-question-on-november-ballot/ checked 2026-11-27 robots https://www.click2houston.com/robots.txt SHA256 707af1f6faec16d1898999fb9269b4c52e990d5df10c2bc82e67d648b66f02a2 refuses project readers. Re-measured 2026-12-03, abc13.com still disallows this project's reader in its robots.txt, www.click2houston.com still disallows this project's reader in its robots.txt. Nothing was routed around. Re-measured 2026-12-10, abc13.com still refuses this project in robots.txt, and www.click2houston.com still refuses this project in robots.txt. Nothing was routed around."
    }
   },
   {
@@ -12328,6 +12391,14 @@
      "date": "2026-12-09",
      "note": "The commission's website is still on its temporary page after the cyber incident, so a new date for the Carson County meeting on Fermi's permits remains unconfirmed.",
      "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "The environmental commission's site is still its temporary page after the cyber incident, so any new date for the Carson County meeting on Fermi's permits is unconfirmed."
+    },
+    {
+     "date": "2026-12-11",
+     "note": "TCEQ still does not serve the permit pages behind these facts, so the permit status is unconfirmed today."
     }
    ]
   },
@@ -12593,6 +12664,14 @@
      "date": "2026-12-09",
      "note": "The commission's website is still on its temporary page after the cyber incident, so a new date for the San Antonio hearing on Vantage's permit remains unconfirmed.",
      "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "The environmental commission's site is still its temporary page after the cyber incident, so any new date for the San Antonio hearing on Vantage's permit is unconfirmed."
+    },
+    {
+     "date": "2026-12-11",
+     "note": "TCEQ still does not serve the permit pages behind these facts, so the permit status is unconfirmed today."
     }
    ]
   },
@@ -13443,7 +13522,7 @@
     }
    ],
    "id": "tx-2026-0062",
-   "last_verified": "2026-12-07",
+   "last_verified": "2026-12-10",
    "history": [
     {
      "date": "2026-08-19",
@@ -13653,6 +13732,11 @@
      "date": "2026-12-07",
      "note": "Checked and unchanged. Still open, with no dated movement. One published account of the decision is closed to rereading, so what it reported stands on its earlier reading.",
      "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "Fort Worth's council votes of August 11th still stand as quoted, the moratorium steps and the grid filing rules among them. One news account of the meeting is closed to rereading and stands on its earlier reading.",
+     "checked": true
     }
    ],
    "unreachable": {
@@ -13660,8 +13744,8 @@
      "www.keranews.org"
     ],
     "boundary": "blocks_every_client",
-    "checked": "2026-12-03",
-    "note": "www.keranews.org answered 403 on 2026-10-25 to the project's own agent and to a browser agent, on the story behind tx-2026-0062-c2. The crawl registry names no exclusion for it and its robots.txt does not refuse the path. Not routed around. Community Impact's account behind tx-2026-0062-c1 answered the same day and its quote is still on the page. Re-measured 2026-10-31, www.keranews.org answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-01, www.keranews.org answered 403 to the project's agent. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.keranews.org answered 403 to the project's agent on robots.txt and on the page. Nothing was routed around. Re-measured 2026-11-06, www.keranews.org answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-07, www.keranews.org answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-14, www.keranews.org answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-11-26, www.keranews.org answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-27, www.keranews.org answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-12-03, www.keranews.org answered 403 to the project's agent. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "www.keranews.org answered 403 on 2026-10-25 to the project's own agent and to a browser agent, on the story behind tx-2026-0062-c2. The crawl registry names no exclusion for it and its robots.txt does not refuse the path. Not routed around. Community Impact's account behind tx-2026-0062-c1 answered the same day and its quote is still on the page. Re-measured 2026-10-31, www.keranews.org answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-01, www.keranews.org answered 403 to the project's agent. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.keranews.org answered 403 to the project's agent on robots.txt and on the page. Nothing was routed around. Re-measured 2026-11-06, www.keranews.org answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-07, www.keranews.org answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-14, www.keranews.org answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-11-26, www.keranews.org answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-27, www.keranews.org answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-12-03, www.keranews.org answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-12-10, www.keranews.org answered 403 to the project's agent. Nothing was routed around."
    }
   },
   {
@@ -13916,6 +14000,14 @@
      "date": "2026-12-09",
      "note": "The commission's list of pending air permit applications is still offline after the cyber incident, so whether the data center applications remain pending is unconfirmed.",
      "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "The commission's pending air permit list is still offline behind its temporary page, so whether the four data center applications remain pending is unconfirmed."
+    },
+    {
+     "date": "2026-12-11",
+     "note": "TCEQ still does not serve the permit pages behind these facts, so the permit status is unconfirmed today."
     }
    ]
   },
@@ -14221,6 +14313,14 @@
      "date": "2026-12-09",
      "note": "The commission's notice for Crusoe's Abilene power plant permit is still offline after the cyber incident, so the state of its comment period is unconfirmed.",
      "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "The notice for Crusoe's Abilene plant permit is still offline behind the commission's temporary page, so where its comment period stands is unconfirmed."
+    },
+    {
+     "date": "2026-12-11",
+     "note": "TCEQ still does not serve the permit pages behind these facts, so the permit status is unconfirmed today."
     }
    ]
   },
@@ -15116,7 +15216,7 @@
     }
    ],
    "id": "tx-2026-0068",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-08-19",
@@ -15308,6 +15408,11 @@
     {
      "date": "2026-12-08",
      "note": "The Reeves County district's abatement for the data center gas plant still sits without a recorded final vote.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -16075,7 +16180,7 @@
   {
    "id": "tx-2026-0072",
    "title": "Governor Abbott directs the utility commission and ERCOT to audit every data center in the interconnection queue before any advances",
-   "summary": "Governor Greg Abbott issued a directive on August 3rd, 2026. It tells the Public Utility Commission of Texas and ERCOT to run a verification and audit of every data center moving through the interconnection process. The audit must finish before any data center project moves forward. The directive names five things the agencies must obtain from each project. They are public financial assistance received or expected. They are whether the project brings its own power and whether it brings and reuses its own water. They are what it does to reduce effects on neighbors and who owns and controls it. The letter states the queue at approximately 474 gigawatts and puts the data center share of new power requests at approximately 90 percent. It gives a reason. Some data centers did not answer the commission's own survey of water and power use.",
+   "summary": "Governor Greg Abbott issued a directive on August 3rd, 2026. It tells the Public Utility Commission of Texas and ERCOT to run a verification and audit of every data center moving through the interconnection process. The audit must finish before any data center project moves forward. The directive names five things the agencies must obtain from each project. They are public financial assistance received or expected. They are whether the project brings its own power and whether it brings and reuses its own water. They are what it does to reduce effects on neighbors and who owns and controls it. The letter states the queue at approximately 474 gigawatts and puts the data center share of new power requests at approximately 90 percent. It gives a reason. Some data centers did not answer the commission's own survey of water and power use. ERCOT filed its verification and audit report on December 10th, 2026. It found 234 conditionally classified large loads qualified for Batch Zero and 18 disqualified. The most common failings were site control, ordered long-lead equipment, a binding end-use customer agreement and posted financial security. A disqualified load may seek a future batch study. The commission takes up the report on December 17th.",
    "topic": "data-centers",
    "decider": {
     "name": "Office of the Texas Governor",
@@ -16123,6 +16228,11 @@
      "date": "2026-12-17",
      "kind": "hearing",
      "note": "Commission open meeting that takes up the two reports"
+    },
+    {
+     "date": "2026-12-10",
+     "kind": "filed",
+     "note": "ERCOT's Batch Zero eligibility verification and audit report filed"
     }
    ],
    "public_access": {
@@ -16383,9 +16493,45 @@
      "source_title": "ERCOT, Data Center State and Community Impact RFI, Preliminary Summary, PUC Open Meeting November 5, 2026",
      "source_type": "primary_official",
      "fetched": "2026-11-10"
+    },
+    {
+     "id": "tx-2026-0072-c29",
+     "text": "ERCOT's verification found 234 conditionally classified large loads qualified for Batch Zero and 18 disqualified.",
+     "verbatim_quote": "234 Large Loads conditionally classified in the Batch Zero Process are qualified for inclusion and 18 are disqualified",
+     "source_url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+     "source_title": "ERCOT, Batch Zero Eligibility Verification and Audit Report, December 10th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-11"
+    },
+    {
+     "id": "tx-2026-0072-c30",
+     "text": "The most common deficiencies were site control, ordered long-lead equipment, a binding end-use customer agreement and posted financial security.",
+     "verbatim_quote": "The most common eligibility deficiencies identified in the Batch Zero Verification were the ILLE’s inability to demonstrate according to the Planning Guide requirements and deadlines: site control",
+     "source_url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+     "source_title": "ERCOT, Batch Zero Eligibility Verification and Audit Report, December 10th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-11"
+    },
+    {
+     "id": "tx-2026-0072-c31",
+     "text": "A disqualified large load may seek interconnection through a future batch study.",
+     "verbatim_quote": "Large Loads disqualified from Batch Zero may seek interconnection through a future batch study.",
+     "source_url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+     "source_title": "ERCOT, Batch Zero Eligibility Verification and Audit Report, December 10th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-11"
+    },
+    {
+     "id": "tx-2026-0072-c32",
+     "text": "ERCOT will answer the commission's questions on the report at the December 17th, 2026 open meeting.",
+     "verbatim_quote": "will be available to answer the Commission’s questions at the December 17, 2026 Open Meeting.",
+     "source_url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+     "source_title": "ERCOT, Batch Zero Eligibility Verification and Audit Report, December 10th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-11"
     }
    ],
-   "last_verified": "2026-12-09",
+   "last_verified": "2026-12-11",
    "confidence": "high",
    "notes_for_editor": "Raw HTML fetched with a browser User-Agent, quotes checked character for character.",
    "history": [
@@ -16605,6 +16751,10 @@
      "date": "2026-12-09",
      "note": "ERCOT's filings to the utility commission still describe the audit the Governor ordered and the community impact report it owes. The Governor's own pages remain closed to rereading, and the archived filing whose spreadsheet the record quotes was not reopened.",
      "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "ERCOT filed the audit report on December 10th. It qualifies 234 large loads for Batch Zero and disqualifies 18, and the commission takes it up on December 17th."
     }
    ],
    "unreachable": {
@@ -16612,8 +16762,8 @@
      "gov.texas.gov"
     ],
     "boundary": "robots",
-    "checked": "2026-12-03",
-    "note": "gov.texas.gov refuses this project in robots.txt and the sources registry keeps the whole host off limits, measured 2026-11-26 by fetch_doc's live check on the item's own front door. Nothing was requested and nothing was routed around. Re-measured 2026-11-26, gov.texas.gov's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, gov.texas.gov still refuses this project (the crawl registry). Nothing was routed around. Re-measured 2026-12-03, gov.texas.gov still disallows this project's reader in its robots.txt. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "gov.texas.gov refuses this project in robots.txt and the sources registry keeps the whole host off limits, measured 2026-11-26 by fetch_doc's live check on the item's own front door. Nothing was requested and nothing was routed around. Re-measured 2026-11-26, gov.texas.gov's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, gov.texas.gov still refuses this project (the crawl registry). Nothing was routed around. Re-measured 2026-12-03, gov.texas.gov still disallows this project's reader in its robots.txt. Nothing was routed around. Re-measured 2026-12-10, gov.texas.gov still refuses this project in robots.txt. Nothing was routed around."
    }
   },
   {
@@ -16930,8 +17080,8 @@
      "lrl.texas.gov"
     ],
     "boundary": "robots",
-    "checked": "2026-12-03",
-    "note": "lrl.texas.gov refuses this project's path in robots.txt, measured 2026-10-03 by fetch_doc's live robots check and the crawl boundary, on the item's own front door. Nothing was routed around. Re-measured 2026-10-08, lrl.texas.gov robots.txt still refuses the path. Re-measured 2026-10-15, lrl.texas.gov is excluded by the sources registry, its robots.txt naming this project's crawler. Nothing was routed around. Re-measured 2026-10-20, lrl.texas.gov is excluded by the sources registry, its robots.txt naming this project's crawler. Nothing was routed around. Re-measured 2026-10-25, lrl.texas.gov is excluded by the sources registry, its robots.txt naming this project's crawler. Nothing was routed around. Re-measured 2026-10-31, lrl.texas.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, lrl.texas.gov robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, lrl.texas.gov stays excluded by the sources registry. Nothing was routed around. Re-measured 2026-11-06, lrl.texas.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, lrl.texas.gov is off limits under the sources registry, so nothing was requested. Nothing was routed around. Re-measured 2026-11-08, lrl.texas.gov is outside the registry's crawl boundary and was not requested, and capitol.texas.gov is outside the registry's crawl boundary and was not requested. Nothing was routed around. Re-measured 2026-11-14, lrl.texas.gov still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, lrl.texas.gov still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, lrl.texas.gov's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, lrl.texas.gov still refuses this project (the crawl registry). Nothing was routed around. Re-measured 2026-12-03, lrl.texas.gov still disallows this project's reader in its robots.txt. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "lrl.texas.gov refuses this project's path in robots.txt, measured 2026-10-03 by fetch_doc's live robots check and the crawl boundary, on the item's own front door. Nothing was routed around. Re-measured 2026-10-08, lrl.texas.gov robots.txt still refuses the path. Re-measured 2026-10-15, lrl.texas.gov is excluded by the sources registry, its robots.txt naming this project's crawler. Nothing was routed around. Re-measured 2026-10-20, lrl.texas.gov is excluded by the sources registry, its robots.txt naming this project's crawler. Nothing was routed around. Re-measured 2026-10-25, lrl.texas.gov is excluded by the sources registry, its robots.txt naming this project's crawler. Nothing was routed around. Re-measured 2026-10-31, lrl.texas.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, lrl.texas.gov robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, lrl.texas.gov stays excluded by the sources registry. Nothing was routed around. Re-measured 2026-11-06, lrl.texas.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, lrl.texas.gov is off limits under the sources registry, so nothing was requested. Nothing was routed around. Re-measured 2026-11-08, lrl.texas.gov is outside the registry's crawl boundary and was not requested, and capitol.texas.gov is outside the registry's crawl boundary and was not requested. Nothing was routed around. Re-measured 2026-11-14, lrl.texas.gov still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, lrl.texas.gov still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, lrl.texas.gov's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, lrl.texas.gov still refuses this project (the crawl registry). Nothing was routed around. Re-measured 2026-12-03, lrl.texas.gov still disallows this project's reader in its robots.txt. Nothing was routed around. Re-measured 2026-12-10, lrl.texas.gov still refuses this project in robots.txt. Nothing was routed around."
    }
   },
   {
@@ -17244,8 +17394,8 @@
      "legistar1.granicus.com"
     ],
     "boundary": "robots",
-    "checked": "2026-12-03",
-    "note": "legistar1.granicus.com disallows this attachment path to this project in robots.txt, measured 2026-11-26 by fetch_doc's live robots check on the item's own front door. Nothing was requested and nothing was routed around. Re-measured 2026-11-26, legistar1.granicus.com's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, legistar1.granicus.com still refuses this project (robots.txt). Nothing was routed around. Re-measured 2026-12-03, legistar1.granicus.com still disallows this project's reader in its robots.txt. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "legistar1.granicus.com disallows this attachment path to this project in robots.txt, measured 2026-11-26 by fetch_doc's live robots check on the item's own front door. Nothing was requested and nothing was routed around. Re-measured 2026-11-26, legistar1.granicus.com's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, legistar1.granicus.com still refuses this project (robots.txt). Nothing was routed around. Re-measured 2026-12-03, legistar1.granicus.com still disallows this project's reader in its robots.txt. Nothing was routed around. Re-measured 2026-12-10, legistar1.granicus.com answered 403 to the project's agent. Nothing was routed around."
    }
   },
   {
@@ -17762,7 +17912,7 @@
      "fetched": "2026-09-02"
     }
    ],
-   "last_verified": "2026-12-07",
+   "last_verified": "2026-12-10",
    "confidence": "high",
    "notes_for_editor": "Statewide because the charge covers deployment on Texas roads generally. The room is in Travis County and the subject is not.",
    "history": [
@@ -17942,6 +18092,11 @@
      "date": "2026-12-07",
      "note": "The comment window closed on August 25th. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.",
      "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "The Senate Transportation hearing on driverless deployment under SB 2807 is still the last dated step. No committee report on the charge has appeared on the sources the record cites.",
+     "checked": true
     }
    ]
   },
@@ -18029,7 +18184,7 @@
     }
    ],
    "id": "tx-2026-0078",
-   "last_verified": "2026-12-07",
+   "last_verified": "2026-12-10",
    "history": [
     {
      "date": "2026-08-21",
@@ -18200,6 +18355,11 @@
     {
      "date": "2026-12-07",
      "note": "Checked and unchanged. Still pending, with no dated movement. One published account of the decision is closed to rereading, so what it reported stands on its earlier reading.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "House State Affairs still has its data center and 765 kV charges open, with no report on the sources the record cites. One news account of the hearing is closed to rereading.",
      "checked": true
     }
    ]
@@ -18438,8 +18598,8 @@
      "lrl.texas.gov"
     ],
     "boundary": "robots",
-    "checked": "2026-12-03",
-    "note": "Two of this item's three claims cite lrl.texas.gov, which the sources registry puts off limits as a whole host and whose robots.txt names ClaudeBot, measured 2026-11-27 by the crawl boundary and a live robots read. The committee page at the item's front door on capitol.texas.gov is allowed and was reread on 2026-11-27, and it still carries the clerk and hearing line the first claim quotes. The two lrl.texas.gov claims can't be reread. Nothing was routed around. Re-measured 2026-11-27, capitol.texas.gov still refuses this project (robots.txt). lrl.texas.gov still refuses this project (the crawl registry). Nothing was routed around. Re-measured 2026-12-03, capitol.texas.gov now reads and lrl.texas.gov stays off limits. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "Two of this item's three claims cite lrl.texas.gov, which the sources registry puts off limits as a whole host and whose robots.txt names ClaudeBot, measured 2026-11-27 by the crawl boundary and a live robots read. The committee page at the item's front door on capitol.texas.gov is allowed and was reread on 2026-11-27, and it still carries the clerk and hearing line the first claim quotes. The two lrl.texas.gov claims can't be reread. Nothing was routed around. Re-measured 2026-11-27, capitol.texas.gov still refuses this project (robots.txt). lrl.texas.gov still refuses this project (the crawl registry). Nothing was routed around. Re-measured 2026-12-03, capitol.texas.gov now reads and lrl.texas.gov stays off limits. Nothing was routed around. Re-measured 2026-12-10, lrl.texas.gov still refuses this project in robots.txt. Nothing was routed around."
    }
   },
   {
@@ -20195,7 +20355,7 @@
      "fetched": "2026-08-23"
     }
    ],
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "confidence": "high",
    "notes_for_editor": "Status is pending because no minutes are posted for the August 12th and 13th meeting, so the Board's action on consent agenda item 65 is not on the public record. The agenda book is the source for every figure. The seven health related institutions are not enumerated in the item, so only Galveston, the institution the item names, is claimed as geography.",
    "history": [
@@ -20381,6 +20541,11 @@
     {
      "date": "2026-12-08",
      "note": "The Regents' record of the UTMB generative AI platform amendment still reads as quoted, and no further amendment has been posted.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -21182,8 +21347,8 @@
      "capitol.texas.gov"
     ],
     "boundary": "robots",
-    "checked": "2026-12-03",
-    "note": "capitol.texas.gov refuses this project's path in robots.txt, measured 2026-10-03 by fetch_doc's live robots check and the crawl boundary, on the item's own front door. Nothing was routed around. Re-measured 2026-10-08, capitol.texas.gov robots.txt still refuses the path. Re-measured 2026-10-15, capitol.texas.gov is excluded by the sources registry, its robots.txt naming this project's crawler. Nothing was routed around. Re-measured 2026-10-20, capitol.texas.gov is excluded by the sources registry, its robots.txt naming this project's crawler. Nothing was routed around. Re-measured 2026-10-25, capitol.texas.gov is excluded by the sources registry, its robots.txt naming this project's crawler. Nothing was routed around. Re-measured 2026-10-31, capitol.texas.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, capitol.texas.gov robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, capitol.texas.gov stays excluded by the sources registry. Nothing was routed around. Re-measured 2026-11-06, capitol.texas.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, capitol.texas.gov is off limits under the sources registry, so nothing was requested. Nothing was routed around. Re-measured 2026-11-08, capitol.texas.gov is outside the registry's crawl boundary and was not requested. Nothing was routed around. Re-measured 2026-11-14, capitol.texas.gov still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, capitol.texas.gov still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, capitol.texas.gov's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, capitol.texas.gov still refuses this project (the crawl registry). Nothing was routed around. Re-measured 2026-12-03, capitol.texas.gov still disallows this project's reader in its robots.txt. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "capitol.texas.gov refuses this project's path in robots.txt, measured 2026-10-03 by fetch_doc's live robots check and the crawl boundary, on the item's own front door. Nothing was routed around. Re-measured 2026-10-08, capitol.texas.gov robots.txt still refuses the path. Re-measured 2026-10-15, capitol.texas.gov is excluded by the sources registry, its robots.txt naming this project's crawler. Nothing was routed around. Re-measured 2026-10-20, capitol.texas.gov is excluded by the sources registry, its robots.txt naming this project's crawler. Nothing was routed around. Re-measured 2026-10-25, capitol.texas.gov is excluded by the sources registry, its robots.txt naming this project's crawler. Nothing was routed around. Re-measured 2026-10-31, capitol.texas.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, capitol.texas.gov robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, capitol.texas.gov stays excluded by the sources registry. Nothing was routed around. Re-measured 2026-11-06, capitol.texas.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, capitol.texas.gov is off limits under the sources registry, so nothing was requested. Nothing was routed around. Re-measured 2026-11-08, capitol.texas.gov is outside the registry's crawl boundary and was not requested. Nothing was routed around. Re-measured 2026-11-14, capitol.texas.gov still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, capitol.texas.gov still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, capitol.texas.gov's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, capitol.texas.gov still refuses this project (the crawl registry). Nothing was routed around. Re-measured 2026-12-03, capitol.texas.gov still disallows this project's reader in its robots.txt. Nothing was routed around. Re-measured 2026-12-10, capitol.texas.gov still refuses this project in robots.txt. Nothing was routed around."
    }
   },
   {
@@ -23620,8 +23785,8 @@
      "www.brazoscountytx.gov"
     ],
     "boundary": "blocks_every_client",
-    "checked": "2026-12-03",
-    "note": "www.brazoscountytx.gov answered 403 to curl with a browser User-Agent on 2026-09-28, on the item's own front door, as it did on 2026-09-24. www.kbtx.com, which carries the vote, names ClaudeBot under Disallow: / in robots.txt. There is no second door the record can use, so nothing was routed around. Re-measured 2026-10-08, www.brazoscountytx.gov answered 403 to the project's agent and 403 to a browser agent. Re-measured 2026-10-15, www.brazoscountytx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-20, www.brazoscountytx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-25, www.brazoscountytx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-31, www.brazoscountytx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-01, www.brazoscountytx.gov answered 403 to the project's agent. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.brazoscountytx.gov answered 403 to the project's agent on robots.txt and on the page. Nothing was routed around. Re-measured 2026-11-06, www.brazoscountytx.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-07, www.brazoscountytx.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-08, www.brazoscountytx.gov answered 403 to the project's agent on the page, and www.kbtx.com still disallows the path to this project in robots.txt. Nothing was routed around. Re-measured 2026-11-14, www.brazoscountytx.gov answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-11-20, www.brazoscountytx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-26, www.brazoscountytx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-27, www.brazoscountytx.gov answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-12-03, www.brazoscountytx.gov answered 403 to the project's agent. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "www.brazoscountytx.gov answered 403 to curl with a browser User-Agent on 2026-09-28, on the item's own front door, as it did on 2026-09-24. www.kbtx.com, which carries the vote, names ClaudeBot under Disallow: / in robots.txt. There is no second door the record can use, so nothing was routed around. Re-measured 2026-10-08, www.brazoscountytx.gov answered 403 to the project's agent and 403 to a browser agent. Re-measured 2026-10-15, www.brazoscountytx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-20, www.brazoscountytx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-25, www.brazoscountytx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-31, www.brazoscountytx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-01, www.brazoscountytx.gov answered 403 to the project's agent. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.brazoscountytx.gov answered 403 to the project's agent on robots.txt and on the page. Nothing was routed around. Re-measured 2026-11-06, www.brazoscountytx.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-07, www.brazoscountytx.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-08, www.brazoscountytx.gov answered 403 to the project's agent on the page, and www.kbtx.com still disallows the path to this project in robots.txt. Nothing was routed around. Re-measured 2026-11-14, www.brazoscountytx.gov answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-11-20, www.brazoscountytx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-26, www.brazoscountytx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-27, www.brazoscountytx.gov answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-12-03, www.brazoscountytx.gov answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-12-10, www.brazoscountytx.gov answered 403 to the project's agent. Nothing was routed around."
    }
   },
   {
@@ -23682,7 +23847,7 @@
      "fetched": "2026-08-27"
     }
    ],
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "confidence": "high",
    "notes_for_editor": "Rewritten on August 27th around the Speaker's published charge document. The claims this item was admitted with all cited hearing notices under a path that capitol.texas.gov robots.txt disallows for every agent, so this record can never re-fetch them and must not. The charge text itself is published in full on house.texas.gov, whose robots.txt disallows nothing, and every claim here is verified against that document.",
    "history": [
@@ -23868,6 +24033,11 @@
     {
      "date": "2026-12-08",
      "note": "The House committee's charge to study AI for finding savings in state government still stands, with no report posted yet.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -24166,7 +24336,7 @@
      "fetched": "2026-08-27"
     }
    ],
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "confidence": "high",
    "notes_for_editor": "The agenda was fetched on the morning of the meeting, so the record carries the item as posted and not as decided. A later run has to check whether it passed. The sponsors are not named on the posted item.",
    "history": [
@@ -24347,6 +24517,11 @@
     {
      "date": "2026-12-08",
      "note": "Austin's resolution to define data centers in its land development code still awaits the code amendment it asked for.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -24930,7 +25105,7 @@
   {
    "id": "tx-2026-0107",
    "title": "PUCT's first five year review of the ERCOT system-wide offer caps closed to comment on September 17th",
-   "summary": "The Public Utility Commission of Texas has opened Project 59550, the quinquennial review of the system-wide offer cap programs under 16 TAC Section 25.509(d). Commission staff filed a memorandum on August 20th, 2026 asking interested parties to answer questions about whether the caps and the emergency pricing program should change. The memorandum states that calendar year 2026 marks the first review period for these programs. It also states that ERCOT has never activated the emergency pricing program since it was adopted. Comments were due by September 17th, 2026, and the project's filing index now stands at 20 filings.",
+   "summary": "The Public Utility Commission of Texas has opened Project 59550, the quinquennial review of the system-wide offer cap programs under 16 TAC Section 25.509(d). Commission staff filed a memorandum on August 20th, 2026 asking interested parties to answer questions about whether the caps and the emergency pricing program should change. The memorandum states that calendar year 2026 marks the first review period for these programs. It also states that ERCOT has never activated the emergency pricing program since it was adopted. Comments were due by September 17th, 2026. On December 10th staff filed a memo summarizing the comments with its recommendations, and the filing index now stands at 21 filings.",
    "topic": "power-and-the-grid",
    "decider": {
     "name": "Public Utility Commission of Texas",
@@ -24958,6 +25133,11 @@
      "date": "2026-09-17",
      "kind": "comment_closes",
      "note": "Comment deadline stated in the staff memorandum"
+    },
+    {
+     "date": "2026-12-10",
+     "kind": "filed",
+     "note": "Staff memo summarizing comments and recommendations filed"
     }
    ],
    "public_access": {
@@ -25032,12 +25212,12 @@
     },
     {
      "id": "tx-2026-0107-c8",
-     "text": "The project's filing index stands at 20 filings after the deadline.",
-     "verbatim_quote": "20 filing(s).",
+     "text": "The project's filing index stands at 21 filings.",
+     "verbatim_quote": "21 filing(s).",
      "source_url": "https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59550&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending",
      "source_title": "PUCT Interchange, Filings for 59550",
      "source_type": "primary_official",
-     "fetched": "2026-10-02"
+     "fetched": "2026-12-11"
     },
     {
      "text": "The commission's market analysis staff filed the memo that opened the comment period.",
@@ -25065,9 +25245,18 @@
      "source_title": "PUCT Interchange, Filings for 59550, item 5",
      "source_type": "primary_official",
      "fetched": "2026-09-23"
+    },
+    {
+     "id": "tx-2026-0107-c12",
+     "text": "Commission staff filed a memo summarizing the comments and giving its recommendations on December 10th, 2026.",
+     "verbatim_quote": "Staff Memo Summarizing Comments and Recommendations",
+     "source_url": "https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59550&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending",
+     "source_title": "PUCT Interchange, Filings for 59550",
+     "source_type": "primary_official",
+     "fetched": "2026-12-11"
     }
    ],
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "confidence": "high",
    "notes_for_editor": "Geography is set statewide on the same reading the record already applies to tx-2026-0024. This is a project of a statewide agency under a rule of the Texas Administrative Code, and the door to comment is open to any Texan regardless of county. on_ercot is set because the caps govern the ERCOT market.",
    "history": [
@@ -25267,6 +25456,10 @@
      "date": "2026-12-08",
      "note": "The comment window closed on September 17th.",
      "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Staff filed a memo on December 10th summarizing the comments and setting out its recommendations. No change to the offer caps has been adopted."
     }
    ]
   },
@@ -25822,7 +26015,7 @@
     }
    ],
    "id": "tx-2026-0109",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-08-29",
@@ -26020,6 +26213,11 @@
     {
      "date": "2026-12-08",
      "note": "The Senate committee's hearing record on AI and the Texas workforce still reads as quoted, with no committee report posted.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -26748,8 +26946,8 @@
      "dir.texas.gov"
     ],
     "boundary": "robots",
-    "checked": "2026-12-03",
-    "note": "dir.texas.gov refuses this project's path in robots.txt, measured 2026-10-03 by fetch_doc's live robots check and the crawl boundary, on the item's own front door. Nothing was routed around. Re-measured 2026-10-08, dir.texas.gov robots.txt still refuses the path. Re-measured 2026-10-15, dir.texas.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-20, dir.texas.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-25, dir.texas.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-31, dir.texas.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, dir.texas.gov robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, dir.texas.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, dir.texas.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, dir.texas.gov's robots.txt still refuses the project's agent. Nothing was routed around. Re-measured 2026-11-08, dir.texas.gov still disallows the path to this project in robots.txt. Nothing was routed around. Re-measured 2026-11-14, dir.texas.gov still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, dir.texas.gov still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, dir.texas.gov's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, dir.texas.gov still refuses this project (robots.txt). Nothing was routed around. Re-measured 2026-12-03, dir.texas.gov still disallows this project's reader in its robots.txt. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "dir.texas.gov refuses this project's path in robots.txt, measured 2026-10-03 by fetch_doc's live robots check and the crawl boundary, on the item's own front door. Nothing was routed around. Re-measured 2026-10-08, dir.texas.gov robots.txt still refuses the path. Re-measured 2026-10-15, dir.texas.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-20, dir.texas.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-25, dir.texas.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-31, dir.texas.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, dir.texas.gov robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, dir.texas.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, dir.texas.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, dir.texas.gov's robots.txt still refuses the project's agent. Nothing was routed around. Re-measured 2026-11-08, dir.texas.gov still disallows the path to this project in robots.txt. Nothing was routed around. Re-measured 2026-11-14, dir.texas.gov still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, dir.texas.gov still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, dir.texas.gov's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, dir.texas.gov still refuses this project (robots.txt). Nothing was routed around. Re-measured 2026-12-03, dir.texas.gov still disallows this project's reader in its robots.txt. Nothing was routed around. Re-measured 2026-12-10, dir.texas.gov still refuses this project in robots.txt. Nothing was routed around."
    }
   },
   {
@@ -26800,7 +26998,7 @@
     }
    ],
    "id": "tx-2026-0114",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-08-30",
@@ -26976,6 +27174,11 @@
      "date": "2026-12-08",
      "note": "ERCOT's proposal to give data center cooling equipment a grace year on ride-through rules is still pending, unchanged.",
      "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
+     "checked": true
     }
    ]
   },
@@ -27055,7 +27258,7 @@
    "confidence": "high",
    "notes_for_editor": "The city's Legistar record shows MatterPassedDate as null and the status as agenda ready, so this item deliberately does not say the council adopted anything. A local broadcaster reported the item adopted as amended without objection. That is worth chasing to the approved minutes on a later run rather than publishing as a vote now.",
    "id": "tx-2026-0115",
-   "last_verified": "2026-12-05",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-09-03",
@@ -27210,6 +27413,14 @@
      "date": "2026-12-09",
      "note": "Austin's council agenda page still lists the land code resolution as quoted. The city's legislative record refused this reader, so any later step on the code change is unconfirmed.",
      "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "Austin's legislative record again refused this reader, so any step on the land code change for data centers after the resolution is unconfirmed."
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Austin's council record still shows the resolution on amending the land code for data centers as quoted, with no later action posted."
     }
    ]
   },
@@ -27289,7 +27500,7 @@
    "confidence": "high",
    "notes_for_editor": "Legistar histories returned an empty array for this city this run and the event action fields were null. This record carries the agenda and the date the city publishes and no vote, because none is published.",
    "id": "tx-2026-0116",
-   "last_verified": "2026-12-05",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-09-03",
@@ -27459,6 +27670,14 @@
      "date": "2026-12-09",
      "note": "Dallas's legislative record refused this reader, so any new date for the committee briefing on the Flock cameras is unconfirmed.",
      "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "Dallas's legislative record again refused this reader, so a new date for the committee briefing on the Flock plate readers is unconfirmed."
+    },
+    {
+     "date": "2026-12-11",
+     "note": "The Dallas committee record for the Flock briefing still reads as quoted, and no later committee action is posted."
     }
    ]
   },
@@ -27526,7 +27745,7 @@
    "confidence": "high",
    "notes_for_editor": "Published as statewide on the same reading as the other federal comment windows in this record, which apply in Texas without naming a county. federalregister.gov HTML redirected this client to an unblock page, and govinfo served the identical document cleanly.",
    "id": "tx-2026-0118",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-09-03",
@@ -27698,6 +27917,11 @@
     },
     {
      "date": "2026-12-08",
+     "note": "The comment window closed on October 20th.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-11",
      "note": "The comment window closed on October 20th.",
      "checked": true
     }
@@ -28530,15 +28754,7 @@
      "note": "Checked and unchanged. The decision still stands as decided.",
      "checked": true
     }
-   ],
-   "unreachable": {
-    "hosts": [
-     "www.dhs.gov"
-    ],
-    "boundary": "blocks_every_client",
-    "checked": "2026-12-03",
-    "note": "www.dhs.gov answered 403 on 2026-09-30 to the project's own agent and to a browser agent, on the page and on robots.txt alike. Nothing was routed around. Re-measured 2026-10-08, www.dhs.gov answered 403 to the project's agent and 403 to a browser agent. Re-measured 2026-10-15, www.dhs.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-20, www.dhs.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-25, www.dhs.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-31, www.dhs.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-01, www.dhs.gov answered 403 to the project's agent. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.dhs.gov answered 403 to the project's agent on robots.txt and on the page. Nothing was routed around. Re-measured 2026-11-06, www.dhs.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-07, www.dhs.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-08, www.dhs.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-14, www.dhs.gov answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-11-20, www.dhs.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-26, www.dhs.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-27, www.dhs.gov answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-12-03, www.dhs.gov answered 403 to the project's agent. Nothing was routed around."
-   }
+   ]
   },
   {
    "title": "The National Science Foundation puts the national AI research resource into standing operations, co-run from Austin",
@@ -29810,8 +30026,8 @@
      "search.txcourts.gov"
     ],
     "boundary": "robots",
-    "checked": "2026-12-03",
-    "note": "search.txcourts.gov serves `User-Agent: *` / `Disallow: /`, measured 2026-10-01, and it carries the court's case page and the list of causes set for argument. www.txcourts.gov permits its submission schedules, and as of 2026-10-01 they list no October sitting for 2026. Nothing was routed around. Re-measured 2026-10-08, search.txcourts.gov robots.txt still refuses the path. Re-measured 2026-10-15, search.txcourts.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-20, search.txcourts.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-25, search.txcourts.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-31, search.txcourts.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, search.txcourts.gov robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, search.txcourts.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, search.txcourts.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, search.txcourts.gov's robots.txt still refuses the project's agent. Nothing was routed around. Re-measured 2026-11-14, search.txcourts.gov still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, search.txcourts.gov still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, search.txcourts.gov's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, search.txcourts.gov still refuses this project (robots.txt). Nothing was routed around. Re-measured 2026-12-03, search.txcourts.gov still disallows this project's reader in its robots.txt. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "search.txcourts.gov serves `User-Agent: *` / `Disallow: /`, measured 2026-10-01, and it carries the court's case page and the list of causes set for argument. www.txcourts.gov permits its submission schedules, and as of 2026-10-01 they list no October sitting for 2026. Nothing was routed around. Re-measured 2026-10-08, search.txcourts.gov robots.txt still refuses the path. Re-measured 2026-10-15, search.txcourts.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-20, search.txcourts.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-25, search.txcourts.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-31, search.txcourts.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, search.txcourts.gov robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, search.txcourts.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, search.txcourts.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, search.txcourts.gov's robots.txt still refuses the project's agent. Nothing was routed around. Re-measured 2026-11-14, search.txcourts.gov still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, search.txcourts.gov still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, search.txcourts.gov's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, search.txcourts.gov still refuses this project (robots.txt). Nothing was routed around. Re-measured 2026-12-03, search.txcourts.gov still disallows this project's reader in its robots.txt. Nothing was routed around. Re-measured 2026-12-10, search.txcourts.gov still refuses this project in robots.txt. Nothing was routed around."
    }
   },
   {
@@ -30344,8 +30560,8 @@
      "www.brownsvilletx.gov"
     ],
     "boundary": "blocks_every_client",
-    "checked": "2026-12-03",
-    "note": "www.brownsvilletx.gov answered 403 on 2026-10-09 to the project's own agent and to a browser agent, on the newsflash detail page /m/newsflash/home/detail/3425 and on robots.txt alike. Not routed around. Re-measured 2026-10-15, www.brownsvilletx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-20, www.brownsvilletx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-25, www.brownsvilletx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-31, www.brownsvilletx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-01, www.brownsvilletx.gov answered 403 to the project's agent. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.brownsvilletx.gov answered 403 to the project's agent on robots.txt and on the page. Nothing was routed around. Re-measured 2026-11-06, www.brownsvilletx.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-07, www.brownsvilletx.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-08, www.brownsvilletx.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-14, www.brownsvilletx.gov answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-11-20, www.brownsvilletx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-26, www.brownsvilletx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-27, www.brownsvilletx.gov answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-12-03, www.brownsvilletx.gov answered 403 to the project's agent. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "www.brownsvilletx.gov answered 403 on 2026-10-09 to the project's own agent and to a browser agent, on the newsflash detail page /m/newsflash/home/detail/3425 and on robots.txt alike. Not routed around. Re-measured 2026-10-15, www.brownsvilletx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-20, www.brownsvilletx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-25, www.brownsvilletx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-31, www.brownsvilletx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-01, www.brownsvilletx.gov answered 403 to the project's agent. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.brownsvilletx.gov answered 403 to the project's agent on robots.txt and on the page. Nothing was routed around. Re-measured 2026-11-06, www.brownsvilletx.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-07, www.brownsvilletx.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-08, www.brownsvilletx.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-14, www.brownsvilletx.gov answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-11-20, www.brownsvilletx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-26, www.brownsvilletx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-27, www.brownsvilletx.gov answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-12-03, www.brownsvilletx.gov answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-12-10, www.brownsvilletx.gov answered 403 to the project's agent. Nothing was routed around."
    }
   },
   {
@@ -31515,6 +31731,11 @@
      "date": "2026-12-08",
      "note": "The federal defect evaluation into the driverless system after the Dallas and Austin crashes is still open, with no recall or closing notice.",
      "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Checked and unchanged. Still unknown, with no dated movement.",
+     "checked": true
     }
    ],
    "claims": [
@@ -31664,7 +31885,7 @@
     }
    ],
    "id": "tx-2026-0136",
-   "last_verified": "2026-12-08"
+   "last_verified": "2026-12-11"
   },
   {
    "title": "Case managers beat Houston Methodist's discharge AI on the last day",
@@ -32109,7 +32330,7 @@
     }
    ],
    "id": "tx-2026-0138",
-   "last_verified": "2026-12-09",
+   "last_verified": "2026-12-10",
    "history": [
     {
      "date": "2026-09-09",
@@ -32288,6 +32509,11 @@
      "date": "2026-12-09",
      "note": "Lubbock still has no adopted data center moratorium on the sources the record cites. Some news accounts of the procedure are closed to rereading and stand on their earlier reading.",
      "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "Lubbock's moratorium procedure reads as it did, with no moratorium adopted on the city's own sources. News accounts of the votes are closed to rereading and stand on their earlier reading.",
+     "checked": true
     }
    ],
    "unreachable": {
@@ -32295,8 +32521,8 @@
      "www.mylubbock.us"
     ],
     "boundary": "blocks_every_client",
-    "checked": "2026-12-03",
-    "note": "www.mylubbock.us answered 403 on 2026-10-25 to the project's own agent and to a browser agent, on the September 8th agenda behind tx-2026-0138-c1 and c2. www.fox34.com's robots.txt disallows the story behind tx-2026-0138-c3 to this project, so it was not requested. Not routed around. Texas Public Radio's account behind c4 to c6 answered the same day and all three quotes are still on the page. Re-measured 2026-10-31, www.mylubbock.us answered 403 to the project's agent and 403 to a browser agent, and www.fox34.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, www.mylubbock.us answered 403 to the project's agent, and www.fox34.com robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.mylubbock.us answered 403 to the project's agent on robots.txt and on the page; www.fox34.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, www.mylubbock.us answered 403 to the project's agent on the page; www.fox34.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, www.mylubbock.us answered 403 to the project's agent on the page; www.fox34.com's robots.txt disallows the cited path to the project's agent. Nothing was routed around. Re-measured 2026-11-14, www.mylubbock.us answered 403 to the project's agent; www.fox34.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, www.mylubbock.us answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-27, www.mylubbock.us answered 403, 403 to the project's agent. www.fox34.com is refused by this project's crawl boundary and was not requested. Nothing was routed around. Re-measured 2026-12-03, www.mylubbock.us answered 403 to the project's agent. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "www.mylubbock.us answered 403 on 2026-10-25 to the project's own agent and to a browser agent, on the September 8th agenda behind tx-2026-0138-c1 and c2. www.fox34.com's robots.txt disallows the story behind tx-2026-0138-c3 to this project, so it was not requested. Not routed around. Texas Public Radio's account behind c4 to c6 answered the same day and all three quotes are still on the page. Re-measured 2026-10-31, www.mylubbock.us answered 403 to the project's agent and 403 to a browser agent, and www.fox34.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, www.mylubbock.us answered 403 to the project's agent, and www.fox34.com robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.mylubbock.us answered 403 to the project's agent on robots.txt and on the page; www.fox34.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, www.mylubbock.us answered 403 to the project's agent on the page; www.fox34.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, www.mylubbock.us answered 403 to the project's agent on the page; www.fox34.com's robots.txt disallows the cited path to the project's agent. Nothing was routed around. Re-measured 2026-11-14, www.mylubbock.us answered 403 to the project's agent; www.fox34.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, www.mylubbock.us answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-27, www.mylubbock.us answered 403, 403 to the project's agent. www.fox34.com is refused by this project's crawl boundary and was not requested. Nothing was routed around. Re-measured 2026-12-03, www.mylubbock.us answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-12-10, www.mylubbock.us answered 403 to the project's agent. Nothing was routed around."
    }
   },
   {
@@ -32370,7 +32596,7 @@
     }
    ],
    "id": "tx-2026-0139",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-09-09",
@@ -32544,6 +32770,11 @@
     {
      "date": "2026-12-08",
      "note": "ERCOT's record of its workshop on curtailing large loads under Senate Bill 6 still reads as quoted, and no final curtailment procedure has been posted.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -33126,7 +33357,7 @@
     }
    ],
    "id": "tx-2026-0140",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-09-10",
@@ -33274,6 +33505,11 @@
     {
      "date": "2026-12-08",
      "note": "The federal audit of how Tesla certified the Cybercab is still open, with no finding posted.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Checked and unchanged. Still open, with no dated movement.",
      "checked": true
     }
    ]
@@ -33597,7 +33833,7 @@
    "confidence": "high",
    "notes_for_editor": "This is the Governor's August 3rd audit directive moving rather than a new decision. The count of entities that received an RFI is not published and the notice says only a majority.",
    "id": "tx-2026-0143",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-09-11",
@@ -33742,6 +33978,11 @@
      "date": "2026-12-08",
      "note": "ERCOT's Batch Zero questionnaire rule still stands as quoted, so a data center that does not answer still comes off the list.",
      "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
+     "checked": true
     }
    ]
   },
@@ -33806,7 +34047,7 @@
    "confidence": "high",
    "notes_for_editor": "The notice never says Texas or ERCOT. It is admitted as statewide because it is a federal comment window any Texan may file in, exactly like the other federal windows on this record, and no Texas specific claim rests on it.",
    "id": "tx-2026-0144",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-09-11",
@@ -33995,6 +34236,11 @@
      "date": "2026-12-08",
      "note": "The comment window closed on October 9th.",
      "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "The comment window closed on October 9th.",
+     "checked": true
     }
    ]
   },
@@ -34063,7 +34309,7 @@
    "confidence": "high",
    "notes_for_editor": "A different collection from the American Time Use Survey window the record already carries at tx-2026-0016, which closed September 8th.",
    "id": "tx-2026-0145",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-09-11",
@@ -34231,6 +34477,11 @@
     },
     {
      "date": "2026-12-08",
+     "note": "The comment window closed on November 9th.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-11",
      "note": "The comment window closed on November 9th.",
      "checked": true
     }
@@ -36724,7 +36975,7 @@
     }
    ],
    "id": "tx-2026-0160",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-09-15",
@@ -36863,6 +37114,11 @@
     {
      "date": "2026-12-08",
      "note": "The Houston physician group's plan to move from two ambient AI pilots to one documentation platform still reads as quoted, with no platform named.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -38362,8 +38618,8 @@
      "public.destinyhosted.com"
     ],
     "boundary": "robots",
-    "checked": "2026-12-03",
-    "note": "public.destinyhosted.com serves `User-agent: *` / `Disallow: /`, re-measured 2026-09-28, on a single line. www.hayscountytx.gov answered 403 on 2026-09-24 and 200 on 2026-09-28, so whether the county's own copy of this agenda entry can serve as a second door is for the next re-verification. The entry was not routed around. Re-measured 2026-10-08, public.destinyhosted.com robots.txt still refuses the path. Re-measured 2026-10-15, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-20, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-25, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-31, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, public.destinyhosted.com robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, public.destinyhosted.com's robots.txt still refuses the project's agent. Nothing was routed around. Re-measured 2026-11-14, public.destinyhosted.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, public.destinyhosted.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, public.destinyhosted.com's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, public.destinyhosted.com still refuses this project (robots.txt). Nothing was routed around. Re-measured 2026-12-03, public.destinyhosted.com still disallows this project's reader in its robots.txt. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "public.destinyhosted.com serves `User-agent: *` / `Disallow: /`, re-measured 2026-09-28, on a single line. www.hayscountytx.gov answered 403 on 2026-09-24 and 200 on 2026-09-28, so whether the county's own copy of this agenda entry can serve as a second door is for the next re-verification. The entry was not routed around. Re-measured 2026-10-08, public.destinyhosted.com robots.txt still refuses the path. Re-measured 2026-10-15, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-20, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-25, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-31, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, public.destinyhosted.com robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, public.destinyhosted.com's robots.txt still refuses the project's agent. Nothing was routed around. Re-measured 2026-11-14, public.destinyhosted.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, public.destinyhosted.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, public.destinyhosted.com's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, public.destinyhosted.com still refuses this project (robots.txt). Nothing was routed around. Re-measured 2026-12-03, public.destinyhosted.com still disallows this project's reader in its robots.txt. Nothing was routed around. Re-measured 2026-12-10, public.destinyhosted.com still refuses this project in robots.txt. Nothing was routed around."
    }
   },
   {
@@ -38612,9 +38868,14 @@
      "date": "2026-12-07",
      "note": "Checked and unchanged. Still pending, with no dated movement. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.",
      "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "The Hays County Clerk's request to buy AI written minutes still reads as the agenda put it. The county's own pages are closed to rereading, so whether the court approved it stays unconfirmed.",
+     "checked": true
     }
    ],
-   "last_verified": "2026-12-07",
+   "last_verified": "2026-12-10",
    "id": "tx-2026-0169",
    "unreachable": {
     "hosts": [
@@ -38622,8 +38883,8 @@
      "www.hayscountytx.gov"
     ],
     "boundary": "robots",
-    "checked": "2026-12-03",
-    "note": "public.destinyhosted.com serves `User-agent: *` / `Disallow: /`, re-measured 2026-09-28, on a single line. www.hayscountytx.gov answered 403 on 2026-09-24 and 200 on 2026-09-28, so whether the county's own copy of this agenda entry can serve as a second door is for the next re-verification. The entry was not routed around. Re-measured 2026-10-08, public.destinyhosted.com robots.txt still refuses the path. Re-measured 2026-10-15, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-20, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-25, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-31, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, public.destinyhosted.com robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, public.destinyhosted.com's robots.txt still refuses the project's agent. Nothing was routed around. Re-measured 2026-11-14, public.destinyhosted.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, public.destinyhosted.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, public.destinyhosted.com's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, public.destinyhosted.com still refuses this project (robots.txt). Nothing was routed around. Re-measured 2026-12-03, public.destinyhosted.com still disallows this project's reader in its robots.txt. Nothing was routed around. Measured 2026-12-03, www.hayscountytx.gov answered 403 to the project's agent on its agenda archive. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "public.destinyhosted.com serves `User-agent: *` / `Disallow: /`, re-measured 2026-09-28, on a single line. www.hayscountytx.gov answered 403 on 2026-09-24 and 200 on 2026-09-28, so whether the county's own copy of this agenda entry can serve as a second door is for the next re-verification. The entry was not routed around. Re-measured 2026-10-08, public.destinyhosted.com robots.txt still refuses the path. Re-measured 2026-10-15, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-20, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-25, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-31, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, public.destinyhosted.com robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, public.destinyhosted.com's robots.txt still refuses the project's agent. Nothing was routed around. Re-measured 2026-11-14, public.destinyhosted.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, public.destinyhosted.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, public.destinyhosted.com's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, public.destinyhosted.com still refuses this project (robots.txt). Nothing was routed around. Re-measured 2026-12-03, public.destinyhosted.com still disallows this project's reader in its robots.txt. Nothing was routed around. Measured 2026-12-03, www.hayscountytx.gov answered 403 to the project's agent on its agenda archive. Nothing was routed around. Re-measured 2026-12-10, public.destinyhosted.com still refuses this project in robots.txt, and www.hayscountytx.gov answered 403 to the project's agent. Nothing was routed around."
    }
   },
   {
@@ -38852,8 +39113,8 @@
      "www.hayscountytx.gov"
     ],
     "boundary": "robots",
-    "checked": "2026-12-03",
-    "note": "public.destinyhosted.com serves `User-agent: *` / `Disallow: /`, re-measured 2026-09-28, on a single line. www.hayscountytx.gov answered 403 on 2026-09-24 and 200 on 2026-09-28, so whether the county's own copy of this agenda entry can serve as a second door is for the next re-verification. The entry was not routed around. Re-measured 2026-10-08, public.destinyhosted.com robots.txt still refuses the path. Re-measured 2026-10-15, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-20, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-25, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-31, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, public.destinyhosted.com robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, public.destinyhosted.com's robots.txt still refuses the project's agent. Nothing was routed around. Re-measured 2026-11-08, public.destinyhosted.com still disallows the path to this project in robots.txt, and www.hayscountytx.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-14, public.destinyhosted.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, public.destinyhosted.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, public.destinyhosted.com's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, public.destinyhosted.com still refuses this project (robots.txt). Nothing was routed around. Re-measured 2026-12-03, public.destinyhosted.com still disallows this project's reader in its robots.txt. Nothing was routed around. Measured 2026-12-03, www.hayscountytx.gov answered 403 to the project's agent on its agenda archive. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "public.destinyhosted.com serves `User-agent: *` / `Disallow: /`, re-measured 2026-09-28, on a single line. www.hayscountytx.gov answered 403 on 2026-09-24 and 200 on 2026-09-28, so whether the county's own copy of this agenda entry can serve as a second door is for the next re-verification. The entry was not routed around. Re-measured 2026-10-08, public.destinyhosted.com robots.txt still refuses the path. Re-measured 2026-10-15, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-20, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-25, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-10-31, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, public.destinyhosted.com robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-06, public.destinyhosted.com robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, public.destinyhosted.com's robots.txt still refuses the project's agent. Nothing was routed around. Re-measured 2026-11-08, public.destinyhosted.com still disallows the path to this project in robots.txt, and www.hayscountytx.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-14, public.destinyhosted.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, public.destinyhosted.com still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, public.destinyhosted.com's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, public.destinyhosted.com still refuses this project (robots.txt). Nothing was routed around. Re-measured 2026-12-03, public.destinyhosted.com still disallows this project's reader in its robots.txt. Nothing was routed around. Measured 2026-12-03, www.hayscountytx.gov answered 403 to the project's agent on its agenda archive. Nothing was routed around. Re-measured 2026-12-10, public.destinyhosted.com still refuses this project in robots.txt, and www.hayscountytx.gov answered 403 to the project's agent. Nothing was routed around."
    }
   },
   {
@@ -39102,8 +39363,8 @@
      "gov.texas.gov"
     ],
     "boundary": "robots",
-    "checked": "2026-12-03",
-    "note": "gov.texas.gov refuses this project's path in robots.txt, measured 2026-10-03 by fetch_doc's live robots check and the crawl boundary, on the item's own front door. Nothing was routed around. Re-measured 2026-10-08, gov.texas.gov robots.txt still refuses the path. Re-measured 2026-10-15, gov.texas.gov is excluded by the sources registry, its robots.txt naming this project's crawler. Nothing was routed around. Re-measured 2026-10-20, gov.texas.gov is excluded by the sources registry, its robots.txt naming this project's crawler. Nothing was routed around. Re-measured 2026-10-25, gov.texas.gov is excluded by the sources registry, its robots.txt naming this project's crawler. Nothing was routed around. Re-measured 2026-10-31, gov.texas.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, gov.texas.gov robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, gov.texas.gov stays excluded by the sources registry. Nothing was routed around. Re-measured 2026-11-06, gov.texas.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, gov.texas.gov is off limits under the sources registry, so nothing was requested. Nothing was routed around. Re-measured 2026-11-14, gov.texas.gov still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, gov.texas.gov still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, gov.texas.gov's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, gov.texas.gov still refuses this project (the crawl registry). Nothing was routed around. Re-measured 2026-12-03, gov.texas.gov still disallows this project's reader in its robots.txt. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "gov.texas.gov refuses this project's path in robots.txt, measured 2026-10-03 by fetch_doc's live robots check and the crawl boundary, on the item's own front door. Nothing was routed around. Re-measured 2026-10-08, gov.texas.gov robots.txt still refuses the path. Re-measured 2026-10-15, gov.texas.gov is excluded by the sources registry, its robots.txt naming this project's crawler. Nothing was routed around. Re-measured 2026-10-20, gov.texas.gov is excluded by the sources registry, its robots.txt naming this project's crawler. Nothing was routed around. Re-measured 2026-10-25, gov.texas.gov is excluded by the sources registry, its robots.txt naming this project's crawler. Nothing was routed around. Re-measured 2026-10-31, gov.texas.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-01, gov.texas.gov robots.txt still refuses this project. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, gov.texas.gov stays excluded by the sources registry. Nothing was routed around. Re-measured 2026-11-06, gov.texas.gov robots.txt still refuses this project. Nothing was routed around. Re-measured 2026-11-07, gov.texas.gov is off limits under the sources registry, so nothing was requested. Nothing was routed around. Re-measured 2026-11-14, gov.texas.gov still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-20, gov.texas.gov still refuses this project in robots.txt. Nothing was routed around. Re-measured 2026-11-26, gov.texas.gov's robots.txt still disallows this project. Nothing was routed around. Re-measured 2026-11-27, gov.texas.gov still refuses this project (the crawl registry). Nothing was routed around. Re-measured 2026-12-03, gov.texas.gov still disallows this project's reader in its robots.txt. Nothing was routed around. Re-measured 2026-12-10, gov.texas.gov still refuses this project in robots.txt. Nothing was routed around."
    }
   },
   {
@@ -39438,7 +39699,7 @@
     }
    ],
    "id": "tx-2026-0172",
-   "last_verified": "2026-12-09",
+   "last_verified": "2026-12-10",
    "history": [
     {
      "date": "2026-09-19",
@@ -39618,6 +39879,11 @@
     {
      "date": "2026-12-09",
      "note": "ERCOT's notice carrying the water board's questions to data centers still reads as quoted. No summary of the answers has been published.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "ERCOT's notice carrying the water board's questions to data centers still reads as quoted, and no summary of the answers has been published.",
      "checked": true
     }
    ]
@@ -40056,7 +40322,7 @@
     }
    ],
    "id": "tx-2026-0177",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-09-20",
@@ -40201,6 +40467,11 @@
     {
      "date": "2026-12-08",
      "note": "Richardson ISD's draft legislative ask still puts classroom AI guidance first, and the board has posted no change to it.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -41203,8 +41474,8 @@
      "www.leandertx.gov"
     ],
     "boundary": "blocks_every_client",
-    "checked": "2026-12-03",
-    "note": "www.leandertx.gov answered 403 on 2026-10-06 to the project's own agent and to a browser agent, on the newsflash detail page /m/newsflash/Home/Detail/1347. Its robots.txt carries no disallow for that path. The page read unchanged at that address on 2026-09-27 and 2026-10-03. Not routed around. Re-measured 2026-10-08, www.leandertx.gov answered 403 to the project's agent and 403 to a browser agent. Re-measured 2026-10-15, www.leandertx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-20, www.leandertx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-25, www.leandertx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-31, www.leandertx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-01, www.leandertx.gov answered 403 to the project's agent. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.leandertx.gov answered 403 to the project's agent on robots.txt and on the page. Nothing was routed around. Re-measured 2026-11-06, www.leandertx.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-07, www.leandertx.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-08, www.leandertx.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-14, www.leandertx.gov answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-11-20, www.leandertx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-26, www.leandertx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-27, www.leandertx.gov answered 403, 403 to the project's agent. Nothing was routed around. Re-measured 2026-12-03, www.leandertx.gov answered 403 to the project's agent. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "www.leandertx.gov answered 403 on 2026-10-06 to the project's own agent and to a browser agent, on the newsflash detail page /m/newsflash/Home/Detail/1347. Its robots.txt carries no disallow for that path. The page read unchanged at that address on 2026-09-27 and 2026-10-03. Not routed around. Re-measured 2026-10-08, www.leandertx.gov answered 403 to the project's agent and 403 to a browser agent. Re-measured 2026-10-15, www.leandertx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-20, www.leandertx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-25, www.leandertx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-31, www.leandertx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-01, www.leandertx.gov answered 403 to the project's agent. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.leandertx.gov answered 403 to the project's agent on robots.txt and on the page. Nothing was routed around. Re-measured 2026-11-06, www.leandertx.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-07, www.leandertx.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-08, www.leandertx.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-14, www.leandertx.gov answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-11-20, www.leandertx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-26, www.leandertx.gov answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-27, www.leandertx.gov answered 403, 403 to the project's agent. Nothing was routed around. Re-measured 2026-12-03, www.leandertx.gov answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-12-10, www.leandertx.gov answered 403 to the project's agent. Nothing was routed around."
    }
   },
   {
@@ -41397,8 +41668,8 @@
      "www.globenewswire.com"
     ],
     "boundary": "blocks_every_client",
-    "checked": "2026-12-03",
-    "note": "www.globenewswire.com answered 403 on 2026-10-16 to the project's own agent and to a browser agent, on the release page and on robots.txt alike. Battalion's own news page and SEC full-text search carry no copy of the release. Nothing was routed around. Re-measured 2026-10-20, www.globenewswire.com answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-25, www.globenewswire.com answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-31, www.globenewswire.com answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-01, www.globenewswire.com answered 403 to the project's agent. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.globenewswire.com answered 403 to the project's agent on robots.txt and on the page. Nothing was routed around. Re-measured 2026-11-06, www.globenewswire.com answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-07, www.globenewswire.com answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-08, www.globenewswire.com answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-14, www.globenewswire.com answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-11-20, www.globenewswire.com answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-26, www.globenewswire.com answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-27, www.globenewswire.com answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-12-03, www.globenewswire.com answered 403 to the project's agent. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "www.globenewswire.com answered 403 on 2026-10-16 to the project's own agent and to a browser agent, on the release page and on robots.txt alike. Battalion's own news page and SEC full-text search carry no copy of the release. Nothing was routed around. Re-measured 2026-10-20, www.globenewswire.com answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-25, www.globenewswire.com answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-10-31, www.globenewswire.com answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-01, www.globenewswire.com answered 403 to the project's agent. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.globenewswire.com answered 403 to the project's agent on robots.txt and on the page. Nothing was routed around. Re-measured 2026-11-06, www.globenewswire.com answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-07, www.globenewswire.com answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-08, www.globenewswire.com answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-14, www.globenewswire.com answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-11-20, www.globenewswire.com answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-26, www.globenewswire.com answered 403 to the project's agent and 403 to a browser agent. Nothing was routed around. Re-measured 2026-11-27, www.globenewswire.com answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-12-03, www.globenewswire.com answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-12-10, www.globenewswire.com answered 403 to the project's agent. Nothing was routed around."
    }
   },
   {
@@ -41984,7 +42255,7 @@
    ],
    "notes_for_editor": "Admitted on the FAA's own draft and its own review page. The environmental assessment is a draft prepared by the applicant under the agency's supervision, and the final decision on the operating approvals has not been made. The county list is the Section 106 letter's own list with two of its spellings, Atacosta and Roberston, read as Atascosa and Robertson. The letter's stated total and its list disagree, so no county count is published. The five metros straddle the ERCOT line, so on_ercot is null rather than either value. The letter states a county total its own list does not match, and that discrepancy is reported here rather than repaired.",
    "id": "tx-2026-0186",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-09-24",
@@ -42143,6 +42414,11 @@
      "date": "2026-12-08",
      "note": "The comment window closed on October 11th. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.",
      "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "The comment window closed on October 11th. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.",
+     "checked": true
     }
    ],
    "unreachable": {
@@ -42150,8 +42426,8 @@
      "www.faa.gov"
     ],
     "boundary": "blocks_every_client",
-    "checked": "2026-12-03",
-    "note": "www.faa.gov answered 403 on 2026-10-29 to the project's own agent on all of tx-2026-0186's cited pages, and 403 to the routine's WebFetch reader on the review page. Earlier runs read the page through a browser agent string. The routine no longer presents itself as a browser, so no client it has can read the page. Nothing was routed around. Re-measured 2026-11-01, www.faa.gov answered 403 to the project's agent. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.faa.gov answered 403 to the project's agent on robots.txt and on the page. Nothing was routed around. Re-measured 2026-11-06, www.faa.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-07, www.faa.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-14, www.faa.gov answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-11-21, www.faa.gov answered 403 to the project's agent on the review page and on the draft assessment. Nothing was routed around. Re-measured 2026-11-27, www.faa.gov answered 403, 403 to the project's agent. Nothing was routed around. Re-measured 2026-12-03, www.faa.gov answered 403 to the project's agent. Nothing was routed around."
+    "checked": "2026-12-10",
+    "note": "www.faa.gov answered 403 on 2026-10-29 to the project's own agent on all of tx-2026-0186's cited pages, and 403 to the routine's WebFetch reader on the review page. Earlier runs read the page through a browser agent string. The routine no longer presents itself as a browser, so no client it has can read the page. Nothing was routed around. Re-measured 2026-11-01, www.faa.gov answered 403 to the project's agent. A browser agent was not tried this time. Nothing was routed around. Re-measured 2026-11-05, www.faa.gov answered 403 to the project's agent on robots.txt and on the page. Nothing was routed around. Re-measured 2026-11-06, www.faa.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-07, www.faa.gov answered 403 to the project's agent on the page. Nothing was routed around. Re-measured 2026-11-14, www.faa.gov answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-11-21, www.faa.gov answered 403 to the project's agent on the review page and on the draft assessment. Nothing was routed around. Re-measured 2026-11-27, www.faa.gov answered 403, 403 to the project's agent. Nothing was routed around. Re-measured 2026-12-03, www.faa.gov answered 403 to the project's agent. Nothing was routed around. Re-measured 2026-12-10, www.faa.gov answered 403 to the project's agent. Nothing was routed around."
    }
   },
   {
@@ -43092,10 +43368,15 @@
      "date": "2026-12-08",
      "note": "The comment window closed on November 17th.",
      "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "The comment window closed on November 17th.",
+     "checked": true
     }
    ],
    "id": "tx-2026-0189",
-   "last_verified": "2026-12-08"
+   "last_verified": "2026-12-11"
   },
   {
    "title": "College Station City Council votes 4 to 2 to keep its Flock plate reader cameras on state and city roads",
@@ -45635,7 +45916,7 @@
      "id": "tx-2026-0198-c17"
     }
    ],
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "confidence": "high",
    "notes_for_editor": "Admitted on three of the company's own pages. Counties are the two ends of the driver-out leg the company names, its Lancaster hub in Dallas County and Houston in Harris County. Frisco and Baytown are the ends of IKEA's longer route and are not counted as places the driverless leg runs. Filed under state-policy beside the state's authorization rule for the same vehicles, tx-2026-0188.",
    "history": [
@@ -45745,6 +46026,11 @@
     {
      "date": "2026-12-08",
      "note": "Kodiak's account of its Dallas to Houston driverless lane and its safety case still reads as quoted, with no new filing.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -46804,7 +47090,7 @@
    ],
    "notes_for_editor": "Admitted on ERCOT's own board materials. Related to tx-2026-0072, the Governor's directive this pause answers.",
    "id": "tx-2026-0202",
-   "last_verified": "2026-12-09",
+   "last_verified": "2026-12-10",
    "history": [
     {
      "date": "2026-10-05",
@@ -46927,6 +47213,11 @@
     {
      "date": "2026-12-09",
      "note": "ERCOT's board update still describes the pause on energizing new large data centers and crypto mines until the audit is done. The verification report it names is still due.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "ERCOT's pause on energizing new large data centers and crypto mines still stands as decided, waiting on the verification and audit it names.",
      "checked": true
     }
    ]
@@ -48839,7 +49130,7 @@
     }
    ],
    "id": "tx-2026-0212",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-10-10",
@@ -48959,6 +49250,11 @@
     {
      "date": "2026-12-08",
      "note": "Austin Community College's draft AI policy still stands as quoted, with no adopted version posted.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -50550,7 +50846,7 @@
     }
    ],
    "id": "tx-2026-0219",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-10-18",
@@ -50636,6 +50932,11 @@
      "date": "2026-12-08",
      "note": "The utility commission's suit against the Attorney General over releasing data center locations is still pending, with no ruling posted.",
      "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
+     "checked": true
     }
    ]
   },
@@ -50715,7 +51016,7 @@
     }
    ],
    "id": "tx-2026-0220",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-10-18",
@@ -50820,6 +51121,11 @@
     {
      "date": "2026-12-08",
      "note": "San Antonio's record of its two data center zoning proposals still reads as quoted, and no later council action has been posted.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -53117,7 +53423,7 @@
     }
    ],
    "id": "tx-2026-0232",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-10-26",
@@ -53191,6 +53497,11 @@
     {
      "date": "2026-12-08",
      "note": "Round Rock's statement that its zoning does not cover drone delivery hubs still stands, with no ordinance change posted.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -54407,7 +54718,7 @@
      "id": "tx-2026-0239-c15"
     }
    ],
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-11-03",
@@ -54466,6 +54777,11 @@
     {
      "date": "2026-12-08",
      "note": "Aurora's shareholder account of driverless trucks running straight to customer sites still reads as quoted, with no newer update.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -58735,7 +59051,7 @@
     "closes": null
    },
    "id": "tx-2026-0262",
-   "last_verified": "2026-12-09",
+   "last_verified": "2026-12-10",
    "history": [
     {
      "date": "2026-11-25",
@@ -58794,6 +59110,11 @@
     {
      "date": "2026-12-09",
      "note": "ERCOT's notice still says it publishes a data center's water and noise answers only when the developer opts in.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "ERCOT still says it publishes a data center's water and noise answers only with the developer's written consent. The December 4th deadline for that consent has passed, and no answers are public yet.",
      "checked": true
     }
    ],
@@ -60778,10 +61099,15 @@
      "date": "2026-12-07",
      "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "The Comptroller's letter recommending the Brother 1 LLC school tax limit still reads as quoted. The Bloomington ISD board's own vote on the agreement is not yet on the sources the record cites.",
+     "checked": true
     }
    ],
    "id": "tx-2026-0280",
-   "last_verified": "2026-12-07"
+   "last_verified": "2026-12-10"
   },
   {
    "title": "Texas A&M University-Kingsville forms an Artificial Intelligence Academic Council to guide its response to generative AI",
@@ -62202,10 +62528,15 @@
      "date": "2026-12-07",
      "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "The state registration of CyrusOne's DFW10 data hall fit out near Whitney still reads as filed, with no inspection recorded.",
+     "checked": true
     }
    ],
    "id": "tx-2026-0295",
-   "last_verified": "2026-12-07"
+   "last_verified": "2026-12-10"
   },
   {
    "title": "Amazon Data Services registers new data center buildings on County Road 241 near Floydada with the state",
@@ -62377,10 +62708,15 @@
      "date": "2026-12-07",
      "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "Amazon Data Services' registrations near Floydada still read as filed with the licensing agency, and the buildings are still listed as new construction.",
+     "checked": true
     }
    ],
    "id": "tx-2026-0296",
-   "last_verified": "2026-12-07"
+   "last_verified": "2026-12-10"
   },
   {
    "title": "Weatherford ISD trustees approve TASB policy Update 126 with a local artificial intelligence policy",
@@ -62692,10 +63028,15 @@
      "date": "2026-12-07",
      "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "Resolution 2026-03 is still tabled in Coryell County, and no later agenda brings it back.",
+     "checked": true
     }
    ],
    "id": "tx-2026-0299",
-   "last_verified": "2026-12-07"
+   "last_verified": "2026-12-10"
   },
   {
    "title": "Limestone County commissioners adopt a moratorium on data centers modeled on Hill County's",
@@ -62942,10 +63283,15 @@
      "date": "2026-12-07",
      "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "The DFW20B fit out near Fairfield still reads as registered by C1 Freestone 1, and the state record shows no change.",
+     "checked": true
     }
    ],
    "id": "tx-2026-0301",
-   "last_verified": "2026-12-07"
+   "last_verified": "2026-12-10"
   },
   {
    "title": "Spur DC Owner LLCs register two Project Hyper data center buildings in Kent County with the state",
@@ -63076,10 +63422,15 @@
      "date": "2026-12-07",
      "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "Both Project Hyper buildings in Kent County still read as registered by the Spur DC Owner companies, with no change to either record.",
+     "checked": true
     }
    ],
    "id": "tx-2026-0302",
-   "last_verified": "2026-12-07"
+   "last_verified": "2026-12-10"
   },
   {
    "title": "Cleburne ISD trustees approve TASB policy Update 126 with a local artificial intelligence policy",
@@ -64042,6 +64393,14 @@
      "date": "2026-12-09",
      "note": "TexAmericas Center's board documents refused this reader again, so whether the land sale to Potentia was approved is unconfirmed. A trade magazine's account still reads as quoted.",
      "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "TexAmericas Center's board documents again refused this reader, so whether the board approved the land sale to Potentia is still unconfirmed."
+    },
+    {
+     "date": "2026-12-11",
+     "note": "The trade press account of Project Big Pine still reads as quoted. The TexAmericas Center board agenda and resolutions did not open, so the board's own record of the sale is unconfirmed today."
     }
    ]
   },
@@ -72082,7 +72441,7 @@
   {
    "id": "tx-2026-0405",
    "title": "Federal conference that advises agencies takes comment on rules for generative super intelligence in agency adjudication",
-   "summary": "The Administrative Conference of the United States asked the public on November 19th, 2026 how federal agencies should govern the use of generative super intelligence in adjudication. Its questions reach the officials who decide cases, agency staff, and the parties and representatives who appear before them. Responses may inform an ongoing project of the conference that will recommend best practices to agencies. Comments must be received by 10 a.m. Eastern on January 19th, 2027. The notice names no state. Texans who appear before federal agencies in benefits, immigration, labor or tax cases are among those any resulting practice would reach.",
+   "summary": "The Administrative Conference of the United States asked the public on November 19th, 2026 how federal agencies should govern the use of generative super intelligence in adjudication. Its questions reach the officials who decide cases and the agency staff who support them. They also reach the parties and representatives who appear before them. Responses may inform an ongoing project of the conference that will recommend best practices to agencies. Comments must be received by 10 a.m. Eastern on January 19th, 2027. The notice names no state. Texans who appear before federal agencies in benefits, immigration, labor or tax cases are among those any resulting practice would reach.",
    "topic": "defense-and-federal",
    "decider": {
     "name": "Administrative Conference of the United States",
@@ -72152,7 +72511,7 @@
      "fetched": "2026-12-02"
     }
    ],
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-12-02",
@@ -72166,6 +72525,11 @@
     {
      "date": "2026-12-08",
      "note": "The federal notice on generative AI rules still reads as quoted, with the same instructions for sending a comment.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "The comment window is still open, closing January 19th.",
      "checked": true
     }
    ]
@@ -72352,7 +72716,7 @@
      "fetched": "2026-12-03"
     }
    ],
-   "last_verified": "2026-12-09",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-12-03",
@@ -72366,6 +72730,11 @@
     {
      "date": "2026-12-09",
      "note": "The time use survey's new AI questions are still under budget office review. Comments are still taken until December 18th.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "The comment window is still open, closing December 18th.",
      "checked": true
     }
    ]
@@ -72491,7 +72860,7 @@
      "fetched": "2026-12-04"
     }
    ],
-   "last_verified": "2026-12-07",
+   "last_verified": "2026-12-10",
    "history": [
     {
      "date": "2026-12-04",
@@ -72500,6 +72869,11 @@
     {
      "date": "2026-12-07",
      "note": "ERCOT's slides to its Large Load Working Group still report the ride-through results as preliminary, and no project's own result has been made public.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-10",
+     "note": "ERCOT's ride-through results for Batch Zero are still labeled preliminary, and the bar on energizing until a model passes still stands.",
      "checked": true
     }
    ]
@@ -72817,7 +73191,7 @@
      "fetched": "2026-12-05"
     }
    ],
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-11",
    "history": [
     {
      "date": "2026-12-05",
@@ -72826,6 +73200,11 @@
     {
      "date": "2026-12-08",
      "note": "Conroe's ordinance limiting city mass surveillance is still headed to the May 2027 ballot, with no council change.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Checked and unchanged. Still pending, with no dated movement.",
      "checked": true
     }
    ]
@@ -73601,6 +73980,355 @@
     {
      "date": "2026-12-09",
      "note": "The court's final order is dated December 4th, 2026, and the amended rules take effect January 1st, 2027."
+    }
+   ]
+  },
+  {
+   "id": "tx-2026-0421",
+   "title": "Memorial Hermann-Texas Medical Center treats liver and kidney tumors with an AI supported robotic needle system",
+   "summary": "Memorial Hermann-Texas Medical Center says it is the first hospital in the Houston area to perform an artificial intelligence supported, robotic assisted procedure for patients with liver and kidney cancer. The first case took place on September 23rd, 2026. The system lets physicians perform tumor biopsies and ablations through the skin for patients with early stage cancer. During an ablation, physicians use image guidance to insert one or more needles and destroy a tumor in place rather than removing it through open surgery. The release, dated December 3rd, 2026, does not name the platform or its maker and does not say what the AI does during the procedure.",
+   "topic": "health-and-education",
+   "decider": {
+    "name": "Memorial Hermann Health System",
+    "type": "company"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Harris"
+    ],
+    "on_ercot": null
+   },
+   "status": "decided",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-09-23",
+     "kind": "effective",
+     "note": "First case performed at Memorial Hermann-Texas Medical Center"
+    },
+    {
+     "date": "2026-12-03",
+     "kind": "decided",
+     "note": "Date of the health system's announcement"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "A private hospital's choice of equipment carries no comment window and no hearing. A patient offered the procedure can ask the treating interventional radiologist which platform is used and what the AI does in it.",
+    "url": "https://memorialhermann.org/about-us/newsroom/press-releases/new-robotic-platform-minimally-invasive-cancer-treatment",
+    "closes": null
+   },
+   "claims": [
+    {
+     "id": "tx-2026-0421-c1",
+     "text": "Memorial Hermann-Texas Medical Center says it is the first Houston area hospital to perform an AI supported, robotic assisted procedure for liver and kidney cancer.",
+     "verbatim_quote": "Memorial Hermann-Texas Medical Center is the first hospital in the Houston area to perform a new artificial intelligence (AI)-supported, robotic-assisted procedure for patients with liver and kidney cancer.",
+     "source_url": "https://memorialhermann.org/about-us/newsroom/press-releases/new-robotic-platform-minimally-invasive-cancer-treatment",
+     "source_title": "Memorial Hermann First in Houston Area to Offer New Robotic Platform For Minimally Invasive Cancer Treatment",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-10"
+    },
+    {
+     "id": "tx-2026-0421-c2",
+     "text": "The first case was on September 23rd.",
+     "verbatim_quote": "The first case was took place on Sept. 23.",
+     "source_url": "https://memorialhermann.org/about-us/newsroom/press-releases/new-robotic-platform-minimally-invasive-cancer-treatment",
+     "source_title": "Memorial Hermann First in Houston Area to Offer New Robotic Platform For Minimally Invasive Cancer Treatment",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-10"
+    },
+    {
+     "id": "tx-2026-0421-c3",
+     "text": "The system is used for tumor biopsies and ablations through the skin for patients with early stage cancer.",
+     "verbatim_quote": "The system enables physicians to perform percutaneous tumor biopsies and ablations for patients with early-stage cancer.",
+     "source_url": "https://memorialhermann.org/about-us/newsroom/press-releases/new-robotic-platform-minimally-invasive-cancer-treatment",
+     "source_title": "Memorial Hermann First in Houston Area to Offer New Robotic Platform For Minimally Invasive Cancer Treatment",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-10"
+    },
+    {
+     "id": "tx-2026-0421-c4",
+     "text": "In an ablation, image guided needles destroy a tumor in place instead of removing it in open surgery.",
+     "verbatim_quote": "physicians use image guidance to precisely insert one or more needles through the skin and destroy a tumor in place, rather than removing it through open surgery",
+     "source_url": "https://memorialhermann.org/about-us/newsroom/press-releases/new-robotic-platform-minimally-invasive-cancer-treatment",
+     "source_title": "Memorial Hermann First in Houston Area to Offer New Robotic Platform For Minimally Invasive Cancer Treatment",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-10"
+    },
+    {
+     "id": "tx-2026-0421-c5",
+     "text": "The announcement is dated December 3rd, 2026.",
+     "verbatim_quote": "HOUSTON (December 03, 2026)",
+     "source_url": "https://memorialhermann.org/about-us/newsroom/press-releases/new-robotic-platform-minimally-invasive-cancer-treatment",
+     "source_title": "Memorial Hermann First in Houston Area to Offer New Robotic Platform For Minimally Invasive Cancer Treatment",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-10"
+    }
+   ],
+   "last_verified": "2026-12-10",
+   "history": [
+    {
+     "date": "2026-12-10",
+     "note": "The hospital's December 3rd release dates the first case to September 23rd."
+    }
+   ]
+  },
+  {
+   "id": "tx-2026-0422",
+   "title": "HPE gives the University of Houston $10 million for an AI professorship, AI microcredentials and research computing",
+   "summary": "Hewlett Packard Enterprise is making a $10 million investment in the University of Houston, which the university calls the largest corporate cash gift in its history. The university announced it on December 9th, 2026. The money establishes a new professorship in artificial intelligence, expands access to HPE sponsored AI microcredentials and provides advanced computing resources for the HPE Data Science Institute. The institute was established in 2018. The release does not say how the money is split among the three parts or what computing it buys.",
+   "topic": "research-and-science",
+   "decider": {
+    "name": "Hewlett Packard Enterprise, with the University of Houston",
+    "type": "company"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Harris"
+    ],
+    "on_ercot": null
+   },
+   "status": "decided",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-12-09",
+     "kind": "decided",
+     "note": "Date the university announced the gift"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "A corporate gift to a public university carries no comment window. The University of Houston System Board of Regents governs the university, and its news office publishes the release.",
+    "url": "https://www.uh.edu/news-events/stories/2026/december/12092026-hpe-ai-investment.php",
+    "closes": null
+   },
+   "claims": [
+    {
+     "id": "tx-2026-0422-c1",
+     "text": "HPE is investing $10 million in the University of Houston, the largest corporate cash gift in the university's history.",
+     "verbatim_quote": "HPE is making a $10 million investment in the University of Houston – the largest corporate cash gift in University history",
+     "source_url": "https://www.uh.edu/news-events/stories/2026/december/12092026-hpe-ai-investment.php",
+     "source_title": "HPE Invests $10M to Advance AI Education and Research at the University of Houston",
+     "source_type": "primary_official",
+     "fetched": "2026-12-10"
+    },
+    {
+     "id": "tx-2026-0422-c2",
+     "text": "The money establishes a new professorship in artificial intelligence and expands access to HPE sponsored AI microcredentials.",
+     "verbatim_quote": "the investment will establish a new professorship in artificial intelligence, expand access to HPE-sponsored AI microcredentials and provide advanced computing resources",
+     "source_url": "https://www.uh.edu/news-events/stories/2026/december/12092026-hpe-ai-investment.php",
+     "source_title": "HPE Invests $10M to Advance AI Education and Research at the University of Houston",
+     "source_type": "primary_official",
+     "fetched": "2026-12-10"
+    },
+    {
+     "id": "tx-2026-0422-c3",
+     "text": "The HPE Data Science Institute was established in 2018.",
+     "verbatim_quote": "Established in 2018, the institute has supported more than 200 research groups",
+     "source_url": "https://www.uh.edu/news-events/stories/2026/december/12092026-hpe-ai-investment.php",
+     "source_title": "HPE Invests $10M to Advance AI Education and Research at the University of Houston",
+     "source_type": "primary_official",
+     "fetched": "2026-12-10"
+    },
+    {
+     "id": "tx-2026-0422-c4",
+     "text": "The release is dated December 9th, 2026.",
+     "verbatim_quote": "December 09, 2026",
+     "source_url": "https://www.uh.edu/news-events/stories/2026/december/12092026-hpe-ai-investment.php",
+     "source_title": "HPE Invests $10M to Advance AI Education and Research at the University of Houston",
+     "source_type": "primary_official",
+     "fetched": "2026-12-10"
+    }
+   ],
+   "last_verified": "2026-12-10",
+   "history": [
+    {
+     "date": "2026-12-10",
+     "note": "The university's December 9th release announces the gift and what it pays for."
+    }
+   ]
+  },
+  {
+   "id": "tx-2026-0420",
+   "title": "The Texas A&M System flies an autonomous helicopter, drones and aircraft against a staged wildfire to close the first phase of SAFER Texas",
+   "summary": "The Texas A&M University System ran a live demonstration at Texas A&M-RELLIS in Bryan on Tuesday, December 8th, 2026. The System announced it the next day. Drones and fixed wing aircraft worked with an autonomous helicopter and ground vehicles to find and attack a simulated wildfire. The helicopter was Near Earth Autonomy's RUC-60. The demonstration capped the first phase of SAFER Texas, short for System Autonomy for Fire and Emergency Response. The System calls the program a $59.8 million state investment. The program was formerly called ALIAS Texas and is run by the System's George H.W. Bush Combat Development Complex. It works on five jobs helicopters do on a wildfire. Those are water drops and sling-load logistics, then personnel shuttles, casualty evacuation and aerial reconnaissance. The System ties the work to the 2024 Smokehouse Creek Fire, which burned more than 1 million acres in the Panhandle. The project director says the program is already delivering capabilities for response operations going into 2027. A hangar that will also serve as a hardware integration lab is under construction. The first optionally piloted aircraft is still to arrive.",
+   "topic": "research-and-science",
+   "decider": {
+    "name": "The Texas A&M University System",
+    "type": "state-agency"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Brazos"
+    ],
+    "on_ercot": null
+   },
+   "status": "decided",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-12-08",
+     "kind": "decided",
+     "note": "Live demonstration at Texas A&M-RELLIS closes the program's first phase"
+    },
+    {
+     "date": "2025-12-01",
+     "kind": "ordered",
+     "note": "The A&M System announces it will lead the state backed autonomous helicopter wildfire initiative"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "A state funded research program's demonstration carries no comment window and no hearing. The System's release names a media contact, and the Legislature that funded the program is where its next phase is decided.",
+    "url": "https://tamus.edu/news/2026/12/09/texas-am-system-demonstrates-autonomous-wildfire-fighting-technology-for-more-than-200-firefighters-and-partners/",
+    "closes": null
+   },
+   "claims": [
+    {
+     "id": "tx-2026-0420-c1",
+     "text": "Drones, fixed wing aircraft, an autonomous helicopter and ground vehicles found and attacked a simulated wildfire at Texas A&M-RELLIS in Bryan.",
+     "verbatim_quote": "A combined system of overhead drones, fixed wing aircraft, an autonomous helicopter, and ground vehicles combined to find and attack a simulated wildfire at Texas A&M-RELLIS in Bryan Tuesday",
+     "source_url": "https://tamus.edu/news/2026/12/09/texas-am-system-demonstrates-autonomous-wildfire-fighting-technology-for-more-than-200-firefighters-and-partners/",
+     "source_title": "Texas A&M System Demonstrates Autonomous wildfire-fighting Technology for more than 200 firefighters and partners",
+     "source_type": "primary_official",
+     "fetched": "2026-12-10"
+    },
+    {
+     "id": "tx-2026-0420-c2",
+     "text": "The System calls the program a $59.8 million state investment in autonomous firefighting.",
+     "verbatim_quote": "a $59.8 million state investment in autonomous firefighting",
+     "source_url": "https://tamus.edu/news/2026/12/09/texas-am-system-demonstrates-autonomous-wildfire-fighting-technology-for-more-than-200-firefighters-and-partners/",
+     "source_title": "Texas A&M System Demonstrates Autonomous wildfire-fighting Technology for more than 200 firefighters and partners",
+     "source_type": "primary_official",
+     "fetched": "2026-12-10"
+    },
+    {
+     "id": "tx-2026-0420-c3",
+     "text": "The demonstration capped the first phase of SAFER Texas, short for System Autonomy for Fire and Emergency Response.",
+     "verbatim_quote": "The demonstration capped the first phase of SAFER Texas, short for System Autonomy for Fire and Emergency Response.",
+     "source_url": "https://tamus.edu/news/2026/12/09/texas-am-system-demonstrates-autonomous-wildfire-fighting-technology-for-more-than-200-firefighters-and-partners/",
+     "source_title": "Texas A&M System Demonstrates Autonomous wildfire-fighting Technology for more than 200 firefighters and partners",
+     "source_type": "primary_official",
+     "fetched": "2026-12-10"
+    },
+    {
+     "id": "tx-2026-0420-c4",
+     "text": "The program was formerly called ALIAS Texas and is run by the System's George H.W. Bush Combat Development Complex.",
+     "verbatim_quote": "The program, formerly known as ALIAS Texas, is run by The Texas A&M University System’s George H.W. Bush Combat Development Complex.",
+     "source_url": "https://tamus.edu/news/2026/12/09/texas-am-system-demonstrates-autonomous-wildfire-fighting-technology-for-more-than-200-firefighters-and-partners/",
+     "source_title": "Texas A&M System Demonstrates Autonomous wildfire-fighting Technology for more than 200 firefighters and partners",
+     "source_type": "primary_official",
+     "fetched": "2026-12-10"
+    },
+    {
+     "id": "tx-2026-0420-c5",
+     "text": "SAFER Texas works on five helicopter jobs on a wildfire.",
+     "verbatim_quote": "SAFER Texas focuses on five jobs helicopters do on a wildfire: water drops, sling-load logistics, personnel shuttles, casualty evacuation and aerial reconnaissance.",
+     "source_url": "https://tamus.edu/news/2026/12/09/texas-am-system-demonstrates-autonomous-wildfire-fighting-technology-for-more-than-200-firefighters-and-partners/",
+     "source_title": "Texas A&M System Demonstrates Autonomous wildfire-fighting Technology for more than 200 firefighters and partners",
+     "source_type": "primary_official",
+     "fetched": "2026-12-10"
+    },
+    {
+     "id": "tx-2026-0420-c6",
+     "text": "The helicopter in the demonstration was Near Earth Autonomy's RUC-60.",
+     "verbatim_quote": "Near Earth Autonomy’s RUC-60 autonomous helicopter",
+     "source_url": "https://tamus.edu/news/2026/12/09/texas-am-system-demonstrates-autonomous-wildfire-fighting-technology-for-more-than-200-firefighters-and-partners/",
+     "source_title": "Texas A&M System Demonstrates Autonomous wildfire-fighting Technology for more than 200 firefighters and partners",
+     "source_type": "primary_official",
+     "fetched": "2026-12-10"
+    },
+    {
+     "id": "tx-2026-0420-c7",
+     "text": "The 2024 Smokehouse Creek Fire burned more than 1 million acres in the Panhandle, the largest wildfire in state history.",
+     "verbatim_quote": "The 2024 Smokehouse Creek Fire burned more than 1 million acres in the Panhandle, the largest wildfire in state history.",
+     "source_url": "https://tamus.edu/news/2026/12/09/texas-am-system-demonstrates-autonomous-wildfire-fighting-technology-for-more-than-200-firefighters-and-partners/",
+     "source_title": "Texas A&M System Demonstrates Autonomous wildfire-fighting Technology for more than 200 firefighters and partners",
+     "source_type": "primary_official",
+     "fetched": "2026-12-10"
+    },
+    {
+     "id": "tx-2026-0420-c8",
+     "text": "Wildfires burned more than 2.3 million acres across Texas from 2021 to 2024.",
+     "verbatim_quote": "Wildfires burned more than 2.3 million acres across Texas from 2021 to 2024.",
+     "source_url": "https://tamus.edu/news/2026/12/09/texas-am-system-demonstrates-autonomous-wildfire-fighting-technology-for-more-than-200-firefighters-and-partners/",
+     "source_title": "Texas A&M System Demonstrates Autonomous wildfire-fighting Technology for more than 200 firefighters and partners",
+     "source_type": "primary_official",
+     "fetched": "2026-12-10"
+    },
+    {
+     "id": "tx-2026-0420-c9",
+     "text": "The Chancellor said wind and smoke too often keep aircraft on the ground when they are needed most.",
+     "verbatim_quote": "too often wind and smoke keep aircraft on the ground right when they’re needed most",
+     "source_url": "https://tamus.edu/news/2026/12/09/texas-am-system-demonstrates-autonomous-wildfire-fighting-technology-for-more-than-200-firefighters-and-partners/",
+     "source_title": "Texas A&M System Demonstrates Autonomous wildfire-fighting Technology for more than 200 firefighters and partners",
+     "source_type": "primary_official",
+     "fetched": "2026-12-10"
+    },
+    {
+     "id": "tx-2026-0420-c10",
+     "text": "The project director says the program is already delivering capabilities for response operations going into 2027.",
+     "verbatim_quote": "we are already delivering capabilities that can be integrated into, and will improve response operations going into 2027",
+     "source_url": "https://tamus.edu/news/2026/12/09/texas-am-system-demonstrates-autonomous-wildfire-fighting-technology-for-more-than-200-firefighters-and-partners/",
+     "source_title": "Texas A&M System Demonstrates Autonomous wildfire-fighting Technology for more than 200 firefighters and partners",
+     "source_type": "primary_official",
+     "fetched": "2026-12-10"
+    },
+    {
+     "id": "tx-2026-0420-c11",
+     "text": "A hangar that will also serve as a hardware integration lab is under construction, and the first optionally piloted aircraft will arrive later.",
+     "verbatim_quote": "the hangar for the aircraft is under construction that will also serve as the Hardware Systems Integration Lab (HSIL), and later the first optionally piloted aircraft will arrive for further integrated research",
+     "source_url": "https://tamus.edu/news/2026/12/09/texas-am-system-demonstrates-autonomous-wildfire-fighting-technology-for-more-than-200-firefighters-and-partners/",
+     "source_title": "Texas A&M System Demonstrates Autonomous wildfire-fighting Technology for more than 200 firefighters and partners",
+     "source_type": "primary_official",
+     "fetched": "2026-12-10"
+    },
+    {
+     "id": "tx-2026-0420-c12",
+     "text": "The program began in summer 2025 and has tested early air and ground fire-attack software with the Austin Fire Department's wildfire division and the Texas Military Department.",
+     "verbatim_quote": "Since the program began in summer 2025, the team has tested early versions of its air and ground fire-attack software with the Austin Fire Department’s wildfire division and the Texas Military Department.",
+     "source_url": "https://tamus.edu/news/2026/12/09/texas-am-system-demonstrates-autonomous-wildfire-fighting-technology-for-more-than-200-firefighters-and-partners/",
+     "source_title": "Texas A&M System Demonstrates Autonomous wildfire-fighting Technology for more than 200 firefighters and partners",
+     "source_type": "primary_official",
+     "fetched": "2026-12-10"
+    },
+    {
+     "id": "tx-2026-0420-c13",
+     "text": "Ground teams from the Texas Forest Service took part, with a shared network giving every team a common operational picture.",
+     "verbatim_quote": "ground teams from Texas Forest Service, and a network and communications platforms to provide a common operational picture",
+     "source_url": "https://tamus.edu/news/2026/12/09/texas-am-system-demonstrates-autonomous-wildfire-fighting-technology-for-more-than-200-firefighters-and-partners/",
+     "source_title": "Texas A&M System Demonstrates Autonomous wildfire-fighting Technology for more than 200 firefighters and partners",
+     "source_type": "primary_official",
+     "fetched": "2026-12-10"
+    },
+    {
+     "id": "tx-2026-0420-c14",
+     "text": "The program has run aerial water-drop campaigns with autonomous flight software companies, in exercises and in the demonstration.",
+     "verbatim_quote": "SAFER Texas has also worked with autonomous flight software companies in conducting aerial water-drop campaigns in exercises as well as during today’s demonstration.",
+     "source_url": "https://tamus.edu/news/2026/12/09/texas-am-system-demonstrates-autonomous-wildfire-fighting-technology-for-more-than-200-firefighters-and-partners/",
+     "source_title": "Texas A&M System Demonstrates Autonomous wildfire-fighting Technology for more than 200 firefighters and partners",
+     "source_type": "primary_official",
+     "fetched": "2026-12-10"
+    },
+    {
+     "id": "tx-2026-0420-c15",
+     "text": "The release is dated December 9th, 2026.",
+     "verbatim_quote": "Dec. 9, 2026",
+     "source_url": "https://tamus.edu/news/2026/12/09/texas-am-system-demonstrates-autonomous-wildfire-fighting-technology-for-more-than-200-firefighters-and-partners/",
+     "source_title": "Texas A&M System Demonstrates Autonomous wildfire-fighting Technology for more than 200 firefighters and partners",
+     "source_type": "primary_official",
+     "fetched": "2026-12-10"
+    }
+   ],
+   "last_verified": "2026-12-10",
+   "history": [
+    {
+     "date": "2026-12-10",
+     "note": "The A&M System's release of December 9th describes the demonstration held the day before, which closed the program's first phase."
     }
    ]
   }

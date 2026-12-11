@@ -1,0 +1,200 @@
+{
+ "weighted_score": 7.446,
+ "judges": [
+  6.66,
+  7.58,
+  7.45
+ ],
+ "spread": 0.92,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.0,
+   "weight": 0.22,
+   "judges": [
+    7.0,
+    6.6,
+    7.5
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.8,
+   "weight": 0.12,
+   "judges": [
+    7.5,
+    7.8,
+    8.0
+   ]
+  },
+  "claim_integrity": {
+   "score": 8.5,
+   "weight": 0.2,
+   "judges": [
+    5.0,
+    8.5,
+    8.5
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.0,
+   "weight": 0.16,
+   "judges": [
+    7.0,
+    7.8,
+    6.5
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.3,
+    7.0
+   ]
+  },
+  "voice": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    6.5,
+    7.3,
+    7.0
+   ]
+  },
+  "variety": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.8,
+    7.0
+   ]
+  }
+ },
+ "hard_fails": [
+  "Slide 9 headline 'A hangar is going up for the program's first aircraft, which has not arrived' states a fact c13 and c14 do not support. The source says 'the first optionally piloted aircraft'. With the qualifier dropped the headline is a universal refuted by c1 and c7."
+ ],
+ "hard_fails_by_judge": [
+  {
+   "judge": 1,
+   "fail": "Slide 9 headline 'A hangar is going up for the program's first aircraft, which has not arrived' states a fact c13 and c14 do not support. The source says 'the first optionally piloted aircraft'. With the qualifier dropped the headline is a universal refuted by c1 and c7."
+  }
+ ],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 2 refused on the threshold, not on a fault, and scored 7.58 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 7.45 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 2,
+   "score": 7.58,
+   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.58 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 3,
+   "score": 7.45,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.45 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "note": "the judges disagree by 0.92, which is wider than 0.75. The deck is not understood yet and the disagreement is worth more than the median. Read the outlier's reasoning before acting on the number",
+ "contested": [
+  "claim_integrity"
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 8,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The drone is a lumpy soap-bar body and the mint loops are flat ribbons over empty ground.",
+     "fix": "Remodel the drone with carbon arms, clearcoat shell and glass gimbal, drop the camera low with straw occluding the near edge, and run the mint trail as a tube casting a shadow."
+    },
+    {
+     "judge": 2,
+     "problem": "A generic quadcopter on cracked ground under a '$59.8 million, FY26 to FY27' headline. The picture was not made for its sentence, it is not the program's helicopter, the mint double loop means nothing, and the headline sits on a heavy blurred violet plate across the top third.",
+     "fix": "Replace the drone with a measured relief of the appropriation as two equal FY26 and FY27 blocks in machined material, the mint path running from them to the helicopter, lit from the side, with the headline in open sky the composition leaves rather than on a wash plate."
+    },
+    {
+     "judge": 3,
+     "problem": "A generic quad drone sits on cracked dirt under ornamental cyan loops. The picture has nothing to do with the $59.8 million appropriation it heads, and the headline sits on a blurred, muddy band.",
+     "fix": "Make the money the subject. Build a measured relief of the $59.8M as stacked material, split into two fiscal-year blocks (FY26, FY27) with the BCDC hangar or aircraft behind for scale. Cut the decorative loops."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Bottom 40 percent empty, five stations too small at 432 px, toy helicopter.",
+     "fix": "Lower and push the camera so the five stations sit on a diagonal through the middle third, each at least 8 percent of frame width. Crop the empty foreground."
+    },
+    {
+     "judge": 2,
+     "problem": "The helicopter sits on its wheels at ground level while a water bucket hangs from it on a longline, and the tail rotor is perched on top of the fin. Five tiny vignettes split the detail budget, so no subject owns the frame at feed size.",
+     "fix": "Lift the helicopter into a clear hover with its shadow offset on the ground below, move the tail rotor to the side of the fin, and push the camera in so the helicopter and its sling load take half the frame, with the other four jobs as smaller staged stops along the mint path behind."
+    },
+    {
+     "judge": 3,
+     "problem": "The helicopter is a primitive model: tail rotor in the wrong plane, no Black Hawk silhouette, a bare hub. It is the frame's largest object and contradicts slide 3's 'Black Hawk'.",
+     "fix": "Swap in the UH-60 model used on slide 3, with the canted tail rotor, four-blade hub and twin engine housings, and keep the five job stations as they are."
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The primitive helicopter dominates: pill fuselage, outline strokes, decal windows, floating rotor mast. The mint path is a disconnected sliver and the bucket implies a drop no claim supports.",
+     "fix": "Rebuild the helicopter with a faired mast and tinted reflective glass, remove outline strokes, drop the bucket and let the mint path trail from the aircraft to the staked target."
+    },
+    {
+     "judge": 2,
+     "problem": "The shared helicopter model is a primitive capsule with stub windows and barely reads as a Black Hawk, and the headline sits on a dark navy wash band bolted across the grass.",
+     "fix": "Model the UH-60 silhouette properly (drooped nose, twin engine housings, canted stabilator, cabin door) for reuse on 3, 4, 6 and 7, and move the headline into the open sky left of the bucket line so the ground band wash can go."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Pale lavender haze over a tiled void floor with sparse grass sticks. The laptop has a flat UI and a disembodied sleeve, the frame lives in grey-lilac mid tones, and the headline is seated on a blurred blue blob plate.",
+     "fix": "Pull the camera inside a lit command trailer so the operational map screen fills more than half the frame, with the crew member's face and hand in warm screen light and the aircraft visible through a window behind, and set the type in the dark wall area the trailer interior provides."
+    },
+    {
+     "judge": 3,
+     "problem": "A pale lavender tiled ground plane with sparse grass tufts reads as unfinished CG. The upper half is a washed grey-violet haze, and the hand points at empty bench.",
+     "fix": "Replace the tiled plane with the same dry-grass ground and acacias as slides 4 and 6. Pull the camera in so the laptop's map fills at least half the frame, and run the cyan path off the screen to the helicopter and drone in the sky."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Toy helicopter, cartoon puff trees, only three mint paths converge.",
+     "fix": "Use the rebuilt helicopter and give each flying craft its own mint path ending at the target ring."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 2,
+ "rounds": 2,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 2,
+ "rung": 7.7,
+ "craft_floor": "waiting, because a hard fail is repaired first"
+}

@@ -1,0 +1,354 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-11, frame 6 of 9, FIVE JOBS. A low oblique over the golden RELLIS range, 7 m up looking down at about
+     13 degrees under a band of sky, the far range hazing into its peach horizon. One unmarked utility helicopter of the UH-60 class, built in this frame's own code (lofted body, tapered nose,
+     inset cockpit glass reflecting the sky, panel seams, wheeled gear, a four blade tail rotor), hovers over a staked target
+     with an orange water bucket on a long line, at about a fifth of the frame. Five pads of compacted caliche lie along one
+     route, near to far, one per job the copy names: a netted sling load, the staked target under the bucket, two crew with
+     packs facing the aircraft, a litter with a kneeling medic, and a rise where an observer shades their eyes to scan. One
+     thin tapered emissive mint ribbon, the path the autonomy flies, floats above the range past each pad and circles the rise,
+     fading to nothing at both ends and touching nothing. The pad count is read from FIG.helicopter_jobs. No fire, no crowd,
+     no legible text, logo, livery or numeral in the art. The type sits bottom centre over the near range. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:1000px; width:920px; text-align:center">SAFER Texas focuses on 5 jobs helicopters do on a wildfire.</h1>
+<p class="dek" data-follow="14" style="left:120px; width:840px; font-size:25px; line-height:1.32; text-align:center">Water drops, sling-load logistics, personnel shuttles, casualty evacuation and aerial reconnaissance.</p>
+<script>window.FIG = {"helicopter_jobs": 5};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-11-firewatch-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 45;
+const KEY = { az: -55, el: 32 };
+const CAM = [0, 10, 0];                /* a low oblique: 10 m up, looking down about 13 degrees, the horizon and a band of sky along the top */
+const PITCH = 13.0, LOOK = [0, 10 - Math.tan(13.0 * Math.PI / 180) * 100, -100], LOOK_AT = [540, 675];
+const HOVER = 8.4;                     /* the aircraft's body centre above its staked target, metres */
+const LINE = 3.0;                      /* the bucket's long line below the belly hook, metres */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "5 helicopter jobs", counter: "06 / 09", src: "c4 c6", fit: { min: 46, max: 56, maxLines: 2 } });
+  const FIG = window.FIG;
+  const JOBS = FIG.helicopter_jobs;
+  if (!Number.isInteger(JOBS) || JOBS < 1) throw new Error('FIG.helicopter_jobs must be a positive integer, got ' + JOBS);
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.3, far: 2400, exposure: 1.0 });
+  const rnd = CH.rng(20261206);
+
+  /* ---- camera: level, the horizon on its mark ---- */
+  CH.aim(THREE, R, TXT, CAM, LOOK, LOOK_AT[0], LOOK_AT[1], FOV);
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2wonder));
+  { const hz = CH.project(THREE, R, [0, CAM[1], -8000]); if (hz[1] < 150 || hz[1] > 330) throw new Error('the horizon should sit in the top band of the frame, it is at ' + Math.round(hz[1])); }
+  const ray = (sx, sy) => { R.camera.updateMatrixWorld(true);
+    return new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize(); };
+  const groundAt = (sx, sy) => { const v = ray(sx, sy); if (v.y >= -1e-4) throw new Error('screen point ' + sx + ',' + sy + ' does not meet the ground');
+    const t = -R.camera.position.y / v.y; return [R.camera.position.x + v.x * t, 0, R.camera.position.z + v.z * t]; };
+
+  /* ---- materials ---- */
+  const mat = (name, o, surf) => { const m = new THREE.MeshPhysicalMaterial(Object.assign({ name }, o)); if (surf != null) m.userData.txSurface = surf; return m; };
+  const skin = mat('aircraft-paint-slate', { color: 0x7d8b96, roughness: 0.48, metalness: 0.25, clearcoat: 0.45, clearcoatRoughness: 0.35 }, 'paint');
+  const skinDark = mat('aircraft-paint-seam', { color: 0x2a2f3a, roughness: 0.6, metalness: 0.2 }, 'paint');
+  const frameMat = mat('windscreen-frame-paint', { color: 0x6f7c86, roughness: 0.5, metalness: 0.3 }, 'paint');
+  const seamMat = mat('aircraft-paint-panel-line', { color: 0x5e6a74, roughness: 0.55, metalness: 0.25 }, 'paint');
+  const glass = mat('cockpit-glass-tinted', { color: 0x2f557a, roughness: 0.03, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 2.6, specularIntensity: 1 }, false);
+  const bladeMat = mat('rotor-blade-composite', { color: 0x3a3e48, roughness: 0.45, metalness: 0.25 }, 'paint');
+  const steel = mat('galv-steel-fitting', { color: 0xc8ccd4, metalness: 1, roughness: 0.3 }, 'metal');
+  const rubber = mat('tyre-rubber', { color: 0x2a2a30, roughness: 0.85 }, 'rubber');
+  const vinylOrange = mat('pvc-vinyl-bucket-canvas', { color: 0xe8642a, roughness: 0.6, clearcoat: 0.3 }, 'fabric');
+  const strap = mat('nylon-strap-webbing', { color: 0x2c2a52, roughness: 0.8 }, 'fabric');
+  const pine = mat('pallet-pine-wood', { color: 0xc8955a, roughness: 0.85 }, 'wood');
+  const crateOlive = mat('crate-olive-paint', { color: 0x5f6c34, roughness: 0.6, clearcoat: 0.2 }, 'paint');
+  const cardboard = mat('cardboard-carton', { color: 0xc08a50, roughness: 0.9 }, 'fabric');
+  const litterRed = mat('litter-plastic-shell', { color: 0xd8432c, roughness: 0.45, clearcoat: 0.5 }, 'plastic');
+  const blanket = mat('wool-blanket-navy', { color: 0x2c3f86, roughness: 0.95 }, 'fabric');
+  const packNylon = mat('nylon-pack-fabric', { color: 0x8a3a2a, roughness: 0.8 }, 'fabric');
+  const moundMat = mat('caliche-dirt-rise', { color: 0xc89a5e, roughness: 0.95 }, 'concrete');
+  const netTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.strokeStyle = '#fff'; g.lineWidth = 6;
+    for (let k = -w; k < 2 * w; k += 32) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k + h, h); g.stroke(); g.beginPath(); g.moveTo(k, h); g.lineTo(k + h, 0); g.stroke(); } }, [6, 6]);
+  const netMat = new THREE.MeshStandardMaterial({ name: 'cargo-net-rope', color: 0x2c2850, alphaMap: netTex, transparent: true, alphaTest: 0.4, roughness: 0.9, side: THREE.DoubleSide });
+  netMat.userData.txSurface = false;
+  const tube = (pts, r, m, seg) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), seg || 32, r, 8, false), m);
+  const shade = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+
+  /* ---- the land: golden caliche range, prairie, a mesquite line ---- */
+  TXT.ground(R, { surface: 'caliche', size: 1400, color: 0xd0a062 });
+  [[110, 720], [470, 560], [1000, 560]].forEach(([sx, sy], i) => { const q = groundAt(sx, sy), p = K.make('pasture', { width: 20, depth: 13, season: 'fall', density: 0.55, seed: 3 + i }); p.position.set(q[0], 0, q[2]); p.rotation.y = i * 0.7; TXT.add(R, p); });
+  [[40, 640], [1020, 760], [560, 505]].forEach(([sx, sy], i) => { const q = groundAt(sx, sy), m = K.make('mesquite', { seed: 40 + i, height: 3.6 + rnd() * 1.2, spread: 4.2 + rnd() * 1.2 }); m.position.set(q[0], 0, q[2]); m.rotation.y = rnd() * 6.28; CH.put(m, true); });
+
+  { const p = K.make('pasture', { width: 360, depth: 90, season: 'fall', density: 0.22, seed: 9 }); p.position.set(20, 0, -300); TXT.add(R, p); }
+  for (let i = 0; i < 14; i++) { const m = K.make('mesquite', { seed: 60 + i, height: 5 + rnd() * 3, spread: 7 + rnd() * 4 }); m.position.set(-260 + i * 40 + (rnd() - 0.5) * 16, 0, -330 - rnd() * 60); m.rotation.y = rnd() * 6.28; CH.put(m, true); }
+
+  /* ======================= THE AIRCRAFT, built here =======================
+   * A UH-60 class utility helicopter drawn to no maker's markings. Metres, y up, nose on +z, origin at the body centreline.
+   * The fuselage is lofted through superellipse sections, the glazing and the seams are patches of that same surface, so
+   * the glass sits inside its frame on the skin rather than pasted on. */
+  const SEC = [ // z, width, height, centre y, superellipse exponent
+    [5.75, 0.10, 0.10, -0.55, 2.0], [5.45, 0.70, 0.62, -0.45, 2.2], [5.0, 1.30, 1.15, -0.30, 2.4], [4.4, 1.85, 1.65, -0.12, 2.7],
+    [3.7, 2.20, 2.00, 0.00, 3.0], [2.8, 2.36, 2.12, 0.02, 3.4], [1.0, 2.40, 2.16, 0.04, 3.6], [-1.2, 2.36, 2.10, 0.06, 3.6],
+    [-2.4, 2.00, 1.70, 0.20, 3.0], [-3.4, 1.20, 1.00, 0.48, 2.4], [-4.6, 0.78, 0.74, 0.62, 2.1], [-7.0, 0.54, 0.54, 0.72, 2.0],
+    [-8.9, 0.40, 0.44, 0.80, 2.0], [-9.9, 0.30, 0.36, 0.86, 2.0]];
+  const secCurve = new THREE.CatmullRomCurve3(SEC.map((s) => new THREE.Vector3(s[0], s[1], s[2])));
+  const secCurve2 = new THREE.CatmullRomCurve3(SEC.map((s) => new THREE.Vector3(s[0], s[3], s[4])));
+  const RINGS = 160;
+  const ringAt = (i) => { const t = i / (RINGS - 1), a = secCurve.getPoint(t), b = secCurve2.getPoint(t); return { z: a.x, w: a.y, h: a.z, y: b.y, n: b.z }; };
+  const RING = Array.from({ length: RINGS }, (_, i) => ringAt(i));
+  const sp = (c, e) => Math.sign(c) * Math.pow(Math.abs(c), e);
+  /* a piece of the lofted surface: rings whose z lies in [z0, z1], angles th0..th1 in degrees (0 is the right side, 90 the
+   * roof), pushed out by `grow` metres */
+  const loft = (z0, z1, th0, th1, grow, m, segA) => {
+    const rings = RING.filter((r) => r.z >= z0 - 1e-6 && r.z <= z1 + 1e-6); if (rings.length < 2) return null;
+    const A = segA || Math.max(6, Math.round((th1 - th0) / 4)), pos = [], idx = [];
+    rings.forEach((r) => { for (let j = 0; j <= A; j++) { const th = (th0 + (th1 - th0) * j / A) * Math.PI / 180, e = 2 / r.n;
+      pos.push(sp(Math.cos(th), e) * (r.w / 2 + grow), r.y + sp(Math.sin(th), e) * (r.h / 2 + grow), r.z); } });
+    for (let i = 0; i < rings.length - 1; i++) for (let j = 0; j < A; j++) { const a = i * (A + 1) + j, b = a + A + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+    const mesh = new THREE.Mesh(geo, m); mesh.userData.txBevel = false; return mesh; };
+  function buildAircraft() {
+    const g = new THREE.Group(), add = (m) => { if (m) g.add(m); return m; };
+    add(loft(-99, 99, 0, 360, 0, skin, 96)).material.side = THREE.DoubleSide;
+    /* the glazing: a windscreen in two panes split by a centre post, side cockpit windows, cabin windows, each in a frame */
+    const pane = (z0, z1, t0, t1) => { add(loft(z0, z1, t0, t1, 0.01, glass)); };
+    pane(3.75, 4.95, 32, 88); pane(3.75, 4.95, 92, 148);
+    pane(3.05, 3.62, 8, 46); pane(3.05, 3.62, 134, 172);                    /* cockpit door windows */
+    pane(0.55, 1.35, 10, 38); pane(0.55, 1.35, 142, 170);                   /* cabin door windows */
+    pane(-1.0, -0.45, 14, 36); pane(-1.0, -0.45, 144, 166);                 /* gunner windows */
+    /* chin windows low on the nose */
+    pane(4.45, 5.05, -20, 0); pane(4.45, 5.05, 180, 200);
+    /* panel seams: door edges and the belt line, thin dark bands proud of the skin */
+    for (const z of [3.72, 3.0, 2.95, 1.6, -0.15, -1.15, -2.45, -3.5, -6.2]) { add(loft(z - 0.018, z + 0.018, -42, 42, 0.004, seamMat, 20)); add(loft(z - 0.018, z + 0.018, 138, 222, 0.004, seamMat, 20)); }
+    for (const t of [-34, -12, 214, 192]) add(loft(-1.15, 3.72, t - 0.6, t + 0.6, 0.004, seamMat, 2));
+    add(loft(-3.0, 3.5, 88.8, 91.2, 0.004, seamMat, 2));
+    /* door handles and the step */
+    for (const s of [-1, 1]) { const h = TXT.roundedBox(0.05, 0.05, 0.22, 0.02, steel); h.position.set(s * 1.215, 0.15, 1.4); g.add(h); }
+    /* the roof: transmission fairing and two engine nacelles with exhausts */
+    { const f = TXT.roundedBox(1.5, 0.62, 4.0, 0.28, skin); f.position.set(0, 1.32, 0.1); g.add(f);
+      for (const s of [-1, 1]) { const nac = TXT.roundedBox(0.7, 0.66, 3.0, 0.3, skin); nac.position.set(s * 0.95, 1.22, -0.55); g.add(nac);
+        const intake = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.08, 24), skinDark); intake.rotation.x = Math.PI / 2; intake.position.set(s * 0.95, 1.24, 0.96); g.add(intake);
+        const ex = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.26, 0.5, 20), skinDark); ex.rotation.z = Math.PI / 2 * s; ex.rotation.y = 0.5 * s; ex.position.set(s * 1.32, 1.18, -1.95); g.add(ex); } }
+    /* main rotor: mast, hub with dampers, four drooping blades, a faint disc of their sweep */
+    { const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.2, 0.7, 20), steel); mast.position.set(0, 1.95, 0.2); g.add(mast);
+      const fair = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.62, 0.42, 28), skin); fair.position.set(0, 1.78, 0.2); g.add(fair);
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.4, 0.3, 24), skinDark); hub.position.set(0, 2.32, 0.2); g.add(hub);
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.22, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2), skinDark); cap.position.set(0, 2.46, 0.2); g.add(cap);
+      for (let i = 0; i < 4; i++) { const a = (28 + i * 90) * Math.PI / 180, bl = new THREE.Group(); bl.position.set(0, 2.36, 0.2); bl.rotation.y = a; g.add(bl);
+        const blade = TXT.roundedBox(7.7, 0.07, 0.53, 0.03, bladeMat); blade.position.set(4.25, -0.12, 0); blade.rotation.z = -0.03; blade.rotation.x = 0.06; bl.add(blade);
+        const tip = TXT.roundedBox(0.4, 0.06, 0.48, 0.02, bladeMat); tip.position.set(8.2, -0.24, 0.03); tip.rotation.y = 0.35; bl.add(tip);
+        const cuff = TXT.roundedBox(0.7, 0.16, 0.24, 0.05, skinDark); cuff.position.set(0.55, 0, 0); bl.add(cuff); }
+      const disc = new THREE.Mesh(new THREE.CircleGeometry(8.3, 72), new THREE.MeshBasicMaterial({ name: 'rotor-sweep-glow', color: 0xc8d4f0, transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide }));
+      disc.material.userData.txSurface = false; disc.rotation.x = -Math.PI / 2; disc.position.set(0, 2.25, 0.2); disc.castShadow = false; g.add(disc); }
+    /* tail: swept fin, stabilator, a canted four blade tail rotor on the right, still enough to count its blades */
+    { const fin = new THREE.Shape(); fin.moveTo(0.4, 0); fin.lineTo(-0.9, 2.3); fin.lineTo(-1.65, 2.35); fin.lineTo(-0.85, 0); fin.lineTo(0.4, 0);
+      const fg = new THREE.ExtrudeGeometry(fin, { depth: 0.18, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 3 }); fg.rotateY(-Math.PI / 2); fg.translate(0.09, 0, 0);
+      const fm = new THREE.Mesh(fg, skin); fm.position.set(0, 0.85, -8.6); g.add(fm);
+      const stab = TXT.roundedBox(4.3, 0.09, 0.9, 0.04, skin); stab.position.set(0, 0.95, -9.5); g.add(stab);
+      const tr = new THREE.Group(); tr.position.set(0.34, 2.45, -9.95); tr.rotation.z = -0.3; g.add(tr);
+      const thub = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.22, 16), skinDark); thub.rotation.z = Math.PI / 2; tr.add(thub);
+      const blurM = new THREE.MeshStandardMaterial({ name: 'tail-rotor-blur-disc', color: 0x9aa6c4, transparent: true, opacity: 0.38, roughness: 0.6, depthWrite: false, side: THREE.DoubleSide }); blurM.userData.txSurface = false;
+      const tdisc = new THREE.Mesh(new THREE.CircleGeometry(1.6, 48), blurM); tdisc.rotation.y = Math.PI / 2; tdisc.position.x = 0.14; tdisc.castShadow = false; tr.add(tdisc);
+      const rimM = new THREE.MeshBasicMaterial({ name: 'tail-rotor-blur-rim', color: 0xc8d2ea, transparent: true, opacity: 0.35, depthWrite: false }); rimM.userData.txSurface = false;
+      const trim = new THREE.Mesh(new THREE.TorusGeometry(1.58, 0.025, 6, 64), rimM); trim.rotation.y = Math.PI / 2; trim.position.x = 0.14; tr.add(trim);
+      const faint = bladeMat.clone(); faint.transparent = true; faint.opacity = 0.22;
+      for (let j = 0; j < 4; j++) { const arm = new THREE.Group(); arm.rotation.x = j * Math.PI / 2 + 0.4; tr.add(arm);
+        const b = TXT.roundedBox(0.03, 1.45, 0.2, 0.012, faint); b.position.set(0.12, 0.8, 0); b.castShadow = false; arm.add(b); } }
+    /* wheeled gear, as the type has: main wheels on drag struts under the cockpit, a tail wheel under the boom */
+    const wheel = (x, y, z, r) => { const w = new THREE.Group(); w.position.set(x, y, z);
+      const tyre = new THREE.Mesh(new THREE.TorusGeometry(r * 0.72, r * 0.3, 14, 32), rubber); tyre.rotation.y = Math.PI / 2; w.add(tyre);
+      const hb = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.48, r * 0.48, r * 0.5, 24), steel); hb.rotation.z = Math.PI / 2; w.add(hb); g.add(w); };
+    for (const s of [-1, 1]) { wheel(s * 1.5, -1.75, 3.1, 0.38);
+      g.add(tube([[s * 1.05, -0.85, 3.4], [s * 1.35, -1.4, 3.2], [s * 1.48, -1.72, 3.1]], 0.06, steel));
+      g.add(tube([[s * 1.1, -0.9, 2.3], [s * 1.4, -1.5, 2.9], [s * 1.48, -1.72, 3.1]], 0.05, steel)); }
+    wheel(0, -0.6, -7.4, 0.22); g.add(tube([[0, 0.45, -7.2], [0, -0.1, -7.35], [0, -0.5, -7.4]], 0.05, steel));
+    /* the cargo hook and the long line to an orange water bucket */
+    const hookY = -1.12, bkTop = hookY - LINE;
+    g.add(tube([[0, hookY, 0.2], [0.02, hookY - LINE * 0.5, 0.21], [0, bkTop + 0.05, 0.2]], 0.025, strap, 12));
+    { const bk = new THREE.Group(); bk.position.set(0, bkTop - 1.0, 0.2); g.add(bk);
+      const prof = [[0.0, 0.5], [0.12, 0.58], [1.05, 0.74], [1.12, 0.76]].map(([y, r]) => new THREE.Vector2(r, y));
+      const shellM = new THREE.Mesh(new THREE.LatheGeometry(prof, 40), vinylOrange); shellM.material.side = THREE.DoubleSide; bk.add(shellM);
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.76, 0.045, 10, 48), strap); rim.rotation.x = Math.PI / 2; rim.position.y = 1.12; bk.add(rim);
+      for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2;
+        bk.add(tube([[Math.sin(a) * 0.51, 0.04, Math.cos(a) * 0.51], [Math.sin(a) * 0.76, 1.1, Math.cos(a) * 0.76]], 0.022, strap, 4));
+        bk.add(tube([[Math.sin(a) * 0.76, 1.14, Math.cos(a) * 0.76], [0, 2.0, 0]], 0.01, strap, 4)); }
+      const head = TXT.roundedBox(0.2, 0.26, 0.2, 0.05, steel); head.position.y = 2.05; bk.add(head);
+      /* a fine skirt of spill at the valve, lit warm: the drop beginning */
+      const sp2 = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.5, 0.9, 24, 1, true), mat('water-spill-spray', { color: 0xdff0ff, transparent: true, opacity: 0.45, roughness: 0.1, emissive: 0x8ab4d8, emissiveIntensity: 0.25 }, false));
+      sp2.visible = false; }
+    /* the light under the chin and the nav lights */
+    const lamp = (c, x, y, z) => { const l = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 10), new THREE.MeshStandardMaterial({ name: 'nav-lamp', color: c, emissive: c, emissiveIntensity: 2 })); l.material.userData.txSurface = false; l.position.set(x, y, z); g.add(l); };
+    lamp(0xff3b30, -1.2, -0.2, 2.4); lamp(0x34c759, 1.2, -0.2, 2.4); lamp(0xfff2d6, 0, -0.95, 4.6);
+    return shade(g);
+  }
+  [glass, frameMat, skinDark, seamMat].forEach((m) => { m.side = THREE.DoubleSide; });
+  const heli = buildAircraft();
+  heli.rotation.set(0.05, 0.95, -0.03);
+  /* ---- the five stations, one per job ---- */
+  const station = {};
+  /* WATER DROPS: a staked target, a ring of flagged laths around a centre stake, under the bucket */
+  station.water = () => { const out = [];
+    for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2; const s = K.make('lath_stake', { seed: 300 + k, flag: 0xff5f8a, tails: 3, scale: 2.2 }); out.push([s, Math.cos(a) * 3.2, Math.sin(a) * 3.2, a]); }
+    const c = K.make('lath_stake', { seed: 299, flag: 0xff5f8a, tails: 3, scale: 2.6 }); out.push([c, 0, 0, 0.4]);
+    return out; };
+  /* SLING-LOAD LOGISTICS: crates on a pallet under a cargo net, four sling legs gathered to a ring on top */
+  station.sling = () => { const g = new THREE.Group(); const S = 2.2;
+    for (const x of [-0.9, 0, 0.9]) { const b = TXT.roundedBox(0.16, 0.14, S, 0.02, pine); b.position.set(x, 0.07, 0); g.add(b); }
+    for (let k = 0; k < 7; k++) { const p = TXT.roundedBox(S, 0.03, 0.26, 0.01, pine); p.position.set(0, 0.155, -S / 2 + 0.13 + k * (S - 0.26) / 6); g.add(p); }
+    [[-0.5, -0.5, crateOlive], [0.5, -0.5, cardboard], [-0.5, 0.5, cardboard], [0.5, 0.5, crateOlive], [-0.5, -0.5, cardboard], [0.5, 0.5, cardboard], [0.5, -0.5, crateOlive], [-0.5, 0.5, crateOlive]]
+      .forEach(([x, z, m], i) => { const b = TXT.roundedBox(0.98, 0.78, 0.98, 0.06, m); b.position.set(x, 0.17 + 0.39 + (i < 4 ? 0 : 0.8), z); b.rotation.y = (rnd() - 0.5) * 0.08; g.add(b); });
+    const net = TXT.roundedBox(2.12, 1.66, 2.12, 0.22, netMat); net.position.y = 1.0; net.castShadow = false; g.add(net);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.04, 10, 28), steel); ring.position.set(0, 2.08, 0); g.add(ring);
+    for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) g.add(tube([[x * 1.08, 0.2, z * 1.08], [x * 1.1, 1.2, z * 1.1], [x * 0.9, 1.95, z * 0.9], [x * 0.12, 2.06, z * 0.12]], 0.035, strap));
+    return [[shade(g), 0, 0, 0]]; };
+  /* PERSONNEL SHUTTLES: two crew with line packs and helmets, waiting to board */
+  station.crew = () => [[-0.6, 0.0, 11, 'look_up'], [0.6, -0.2, 12, 'stand']].map(([x, z, s, pose]) => {
+    const p = K.make('person', { seed: s, role: 'worker', pose, hat: 'hard', hatColor: 0xf2f0e6, shirt: 0xe9b62c, trousers: 0x48553a, vest: false });
+    const pack = TXT.roundedBox(0.42, 0.55, 0.26, 0.09, packNylon); pack.position.set(0, 1.18, -0.24); p.add(pack);
+    const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.46, 16), blanket); roll.rotation.z = Math.PI / 2; roll.position.set(0, 1.5, -0.24); p.add(roll);
+    return [shade(p), x, z, 'face']; });
+  /* CASUALTY EVACUATION: a rescue litter with a rolled blanket and a medic kneeling at it */
+  station.litter = () => { const g = new THREE.Group();
+    const shell = TXT.roundedBox(0.66, 0.2, 2.15, 0.09, litterRed); shell.position.y = 0.12; g.add(shell);
+    const bed = TXT.roundedBox(0.52, 0.05, 1.95, 0.03, blanket); bed.position.y = 0.22; g.add(bed);
+    const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.5, 18), blanket); roll.rotation.z = Math.PI / 2; roll.position.set(0, 0.32, 0.8); g.add(roll);
+    for (const s of [-1, 1]) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 2.1, 10), steel); r.rotation.x = Math.PI / 2; r.position.set(s * 0.34, 0.25, 0); g.add(r); }
+    const medic = K.make('person', { seed: 23, role: 'worker', pose: 'kneel', hat: 'cap', hatColor: 0x2c3f86, shirt: 0x3a56b0, trousers: 0x2e3346, vest: false });
+    return [[shade(g), 0, 0, Math.PI / 2], [shade(medic), 0.1, -0.95, 0]]; };
+  /* AERIAL RECONNAISSANCE: a rise above the range, an observer on top shading their eyes to scan it */
+  const RISE_H = 3.0;
+  station.recon = () => { const prof = []; for (let k = 0; k <= 24; k++) { const r = k / 24 * 9; prof.push(new THREE.Vector2(r, RISE_H * Math.pow(Math.cos(Math.min(1, r / 9) * Math.PI / 2), 1.6))); }
+    prof.reverse(); const mound = new THREE.Mesh(new THREE.LatheGeometry(prof, 48), moundMat); mound.scale.set(1.5, 1, 0.65); mound.receiveShadow = true; mound.castShadow = true;
+    const obs = K.make('person', { seed: 88, role: 'worker', pose: 'look_up', shade: true, hat: 'hard', hatColor: 0xf2c94c, shirt: 0xe9b62c, trousers: 0x3e4a36, vest: false });
+    obs.position.y = RISE_H - 0.03;
+    /* the spotter's own contact on the crest of the rise */
+    const ct = CH.canvasTex(THREE, 128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 2, 64, 64, 62); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
+    const cs = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.0), new THREE.MeshBasicMaterial({ name: 'spotter-contact-violet', map: ct, color: 0x2a1c5c, transparent: true, opacity: 0.7, depthWrite: false }));
+    cs.material.userData.txSurface = false; cs.rotation.x = -Math.PI / 2; cs.position.y = RISE_H + 0.02; cs.renderOrder = 3;
+    const m = K.make('mesquite', { seed: 17, height: 3.6, spread: 4.5 }); m.position.set(3.2, RISE_H * 0.55, -2.4);
+    return [[mound, 0, 0, 0, 'ground'], [shade(obs), 0, 0, 'out'], [cs, 0.15, 0.1, 0, 'ground'], [m, 0, 0, 0, 'raw']]; };
+
+  /* the route order, near to far, and each pad's place on the frame: [job, screen x, screen y] */
+  const PLAN = [
+    ['water', 690, 835],
+    ['litter', 455, 750],
+    ['sling', 330, 870],
+    ['crew', 150, 935],
+    ['recon', 260, 655]
+  ];
+  if (PLAN.length !== JOBS) throw new Error('the frame draws ' + PLAN.length + ' stations but FIG.helicopter_jobs is ' + JOBS);
+  if (new Set(PLAN.map((s) => s[0])).size !== JOBS) throw new Error('the stations are not ' + JOBS + ' distinct jobs');
+  /* the route strings the stations in this order: target, litter, load, crew, spotter, then back under the aircraft */
+  /* each pad: a disc of compacted caliche, paler than the range, feathered at its edge */
+  const padTex = CH.canvasTex(THREE, 256, 256, (g) => { const gr = g.createRadialGradient(128, 128, 20, 128, 128, 126);
+    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.72, 'rgba(255,255,255,0.95)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    const r = CH.rng(5); for (let k = 0; k < 400; k++) { g.fillStyle = 'rgba(160,120,80,' + (r() * 0.25).toFixed(2) + ')'; g.fillRect(r() * 256, r() * 256, 3, 3); } });
+  const ORDER = PLAN.map((q, i) => i).sort((a, b) => (PLAN[a][0] === 'water' ? -1 : 0) - (PLAN[b][0] === 'water' ? -1 : 0));
+  const placedByIdx = [];
+  ORDER.forEach((idx) => { const [job, sx, sy] = PLAN[idx]; placedByIdx[idx] = (() => {
+    const p = groundAt(sx, sy), parts = station[job]();
+    if (job === 'water') { heli.position.set(p[0], HOVER, p[2]); R.scene.add(heli); heli.updateMatrixWorld(true);
+      /* its shadow on the range, offset down-sun by its height, soft at the edges: the aircraft clearly off the ground */
+      const sd = TXT.sunDir(), k = HOVER / Math.max(0.2, sd.y), sx = p[0] - sd.x * k * 0.45, sz = p[2] - sd.z * k * 0.45;
+      const t = CH.canvasTex(THREE, 256, 128, (g) => { g.translate(128, 64); g.scale(1, 0.42); const gr = g.createRadialGradient(0, 0, 6, 0, 0, 124); gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(0.55, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 124, 0, 6.29); g.fill(); });
+      const sh = new THREE.Mesh(new THREE.PlaneGeometry(15, 7), new THREE.MeshBasicMaterial({ name: 'hover-shadow-violet', map: t, color: 0x3a2a72, transparent: true, opacity: 0.42, depthWrite: false }));
+      sh.material.userData.txSurface = false; sh.rotation.x = -Math.PI / 2; sh.rotation.z = -heli.rotation.y; sh.position.set(sx, 0.03, sz); sh.renderOrder = 2; R.scene.add(sh); }
+    if (job !== 'recon') { const pad = new THREE.Mesh(new THREE.CircleGeometry(job === 'water' ? 4.4 : 3.4, 48), new THREE.MeshStandardMaterial({ name: 'caliche-pad-compacted', color: 0xf0d6ac, alphaMap: padTex, map: padTex, transparent: true, roughness: 0.9, depthWrite: false }));
+      pad.material.userData.txSurface = false; pad.rotation.x = -Math.PI / 2; pad.position.set(p[0], 0.012, p[2]); pad.receiveShadow = true; R.scene.add(pad); }
+    let top = 0;
+    parts.forEach(([obj, dx, dz, turn, kind]) => {
+      obj.position.x += p[0] + dx; obj.position.z += p[2] + dz;
+      if (turn === 'face' && job === 'crew') obj.rotation.y = Math.atan2(heli.position.x - obj.position.x, heli.position.z - obj.position.z);
+      else if (turn === 'out') obj.rotation.y = Math.atan2(-obj.position.x, -obj.position.z) + 0.6;
+      else obj.rotation.y = turn;
+      if (kind === 'ground' || kind === 'raw') TXT.add(R, obj); else CH.put(obj, true);
+      if (kind === 'raw') TXT.contact(R, obj, { y: obj.position.y });
+      obj.updateMatrixWorld(true); top = Math.max(top, new THREE.Box3().setFromObject(obj).max.y);
+    });
+    return { job, p, top };
+  })(); });
+  const placed = placedByIdx;
+  { const bw = new THREE.Vector3(0, -1.12 - LINE - 1.0, 0.2).applyMatrix4(heli.matrixWorld); if (bw.y < 3) throw new Error('the bucket hangs too low: ' + bw.y.toFixed(2)); }
+
+  TXT.scatter(R, { kind: 'grass', count: 1400, area: [5, -34, 40, -14], seed: 67, colors: [0xd9b45e, 0xc89a48, 0xe6c879] });
+  TXT.scatter(R, { kind: 'grass', count: 5200, area: [-110, -260, 140, -25], avoid: placed.map((q) => [q.p[0] - 4.5, q.p[2] - 4.5, q.p[0] + 4.5, q.p[2] + 4.5]), seed: 61, colors: [0xd9b45e, 0xc89a48, 0xe6c879] });
+
+  /* ---- the mint path the autonomy flies (the deck's path rule): a thin, tapered, emissive ribbon floating above the range,
+   * passing beside each pad in turn, near to far, and circling the rise. It fades in from nothing at its tail and out to nothing
+   * at its head, so it never touches the ground, a fuselage, the bucket or its rigging. ---- */
+  { const pts = [], FLY = 1.7;
+    /* one hand-placed waypoint per station, on the side of its pad facing the lens, in the order the copy reads its jobs back
+     * from the target: stakes, litter, load, crew, rise. Then home, 5 m beyond the bucket line, away from the lens. No midpoints. */
+    const front = (p, d) => { const dx = CAM[0] - p[0], dz = CAM[2] - p[2], n = Math.hypot(dx, dz); return [p[0] + dx / n * d, p[2] + dz / n * d]; };
+    const at = (job) => placed.find((st) => st.job === job).p;
+    const ROUTE = [['water', 5.0, FLY], ['litter', 2.6, FLY], ['sling', 2.6, FLY], ['crew', 2.4, FLY], ['recon', 7.5, 2.4]];
+    if (ROUTE.length !== JOBS) throw new Error('the route visits ' + ROUTE.length + ' stations but FIG.helicopter_jobs is ' + JOBS);
+    /* at the target the waypoint sits on the stake ring's lens-left side, the side the route leaves by, 5.8 m off the bucket line */
+    const leftFront = (p, d, l) => { const dx = CAM[0] - p[0], dz = CAM[2] - p[2], n = Math.hypot(dx, dz); return [p[0] + dx / n * d - dz / n * l, p[2] + dz / n * d + dx / n * l]; };
+    ROUTE.forEach(([job, d, h]) => { const q = job === 'water' ? leftFront(at(job), 2.0, 5.5) : job === 'recon' ? leftFront(at(job), 0.5, 1.5) : front(at(job), d); pts.push([q[0], job === 'recon' ? RISE_H + 0.5 : h, q[1]]); });
+    { const hk = new THREE.Vector3(0, -1.12, 0.2).applyMatrix4(heli.matrixWorld), q = leftFront([hk.x, 0, hk.z], 0, 5); pts.push([q[0], 3.4, q[1]]); }
+    const curve = new THREE.CatmullRomCurve3(pts.map((q) => new THREE.Vector3(...q)), false, 'centripetal');
+    { /* the route never crosses itself on the frame */
+      const sp = []; for (let i = 0; i <= 160; i++) { const w = curve.getPointAt(i / 160); sp.push(CH.project(THREE, R, [w.x, w.y, w.z])); }
+      const cr = (a, b, c, d) => { const o = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])); return o(a, b, c) * o(a, b, d) < 0 && o(c, d, a) * o(c, d, b) < 0; };
+      for (let i = 0; i < sp.length - 1; i++) for (let j = i + 2; j < sp.length - 1; j++) if (cr(sp[i], sp[i + 1], sp[j], sp[j + 1])) throw new Error('the route crosses itself on the frame at ' + sp[i].map(Math.round)); }
+    const N = 700, RS = 10, R0 = 0.24, geo = new THREE.TubeGeometry(curve, N, R0, RS, false), P = geo.attributes.position, c = new THREE.Vector3(), v = new THREE.Vector3();
+    const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    for (let i = 0; i <= N; i++) { const t = i / N, f = sm(0, 0.06, t) * (1 - sm(0.9, 1, t)) * (0.55 + 0.45 * t); curve.getPointAt(t, c);
+      for (let j = 0; j <= RS; j++) { const k = i * (RS + 1) + j; v.fromBufferAttribute(P, k).sub(c).multiplyScalar(f).add(c); P.setXYZ(k, v.x, v.y, v.z); } }
+    P.needsUpdate = true; geo.computeVertexNormals();
+    const rib = new THREE.Mesh(geo, CH.accentMat(K)); rib.castShadow = false; rib.receiveShadow = false; R.scene.add(rib);
+    /* the guards: the ribbon floats, and passes well clear of the aircraft, its line and its bucket */
+    /* the aircraft hovers 9 m up: the ribbon, under 3 m, stays at least 4 m in plan from the line and bucket hanging below it,
+     * and well under the fuselage */
+    const hook = new THREE.Vector3(0, -1.12, 0.2).applyMatrix4(heli.matrixWorld), fus = new THREE.Box3().setFromObject(heli);
+    for (let i = 0; i <= 300; i++) { curve.getPointAt(i / 300, c);
+      if (c.y < 1.5) throw new Error('the path touches the ground');
+      if (c.y > hook.y - 3) throw new Error('the path rises toward the aircraft');
+      if (Math.hypot(c.x - hook.x, c.z - hook.z) < 3) throw new Error('the path runs into the bucket or its line at t ' + (i / 300).toFixed(2) + ' ' + JSON.stringify([c.x, c.z].map(Math.round)) + ' hook ' + JSON.stringify([hook.x, hook.z].map(Math.round))); } }
+
+  /* ---- light: the deck's honey key low from behind the camera's left shoulder ---- */
+  TXT.deckRig(R, CH.rigSpec(W, 120, 4096), Object.assign(CH.rigOpts([10, 0, -45], { distance: 200, shadowFar: 420, normalBias: 0.03 }), { light: KEY }));
+  CH.unacne(R, 0.03);
+
+  /* the hero, aircraft and its bucket, owns at least a third of the frame height */
+  { /* a tight box: every vertex of the aircraft projected, not the corners of its world box */
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; const v = new THREE.Vector3(); heli.updateMatrixWorld(true); R.camera.updateMatrixWorld(true);
+    heli.traverse((m) => { if (!m.isMesh || !m.visible || m.material.opacity < 0.2) return; const P = m.geometry.attributes.position; const st = Math.max(1, Math.floor(P.count / 400));
+      for (let k = 0; k < P.count; k += st) { v.fromBufferAttribute(P, k).applyMatrix4(m.matrixWorld).project(R.camera); const X = (v.x + 1) / 2 * CH.W, Y = (1 - v.y) / 2 * CH.H; x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); } });
+    const rc = [x0, y0, x1 - x0, y1 - y0], share = rc[2] * rc[3] / (CH.W * CH.H);
+    if (share < 0.1 || share > 0.42) throw new Error('the aircraft should own about a fifth to a quarter of the frame, its box is ' + share.toFixed(2));
+    document.body.dataset.heroRect = rc.map(Math.round).join(','); }
+
+  { /* the type sits bottom centre over the near range, its dek ending above the claim ids */
+    const hook = document.getElementById('hook'); CH.follow();
+    const dk = document.querySelector('.dek').getBoundingClientRect();
+    hook.style.top = Math.round(parseFloat(hook.style.top) - (dk.bottom - 1205)) + 'px'; CH.follow(); }
+  /* develop by hand: the chassis seats every furniture element with an oval, which reads as a smudge on this frame's pale
+   * sky. The site line and claim ids keep theirs; the kicker and counter sit in one soft graded wash across the sky band. */
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+  const cx = document.getElementById('art').getContext('2d'); cx.scale(2, 2); cx.drawImage(gl, 0, 0, CH.W, CH.H);
+  ['.tx-site', '.src'].forEach((sel) => CH.seat(cx, { sel, a: 0.52, fade: 90 }));
+  { const low = TXLOOK.palette(CH.TONE).low, g = cx.createLinearGradient(0, 0, 0, 300);
+    for (let k = 0; k <= 8; k++) { const t = k / 8, e = 1 - t * t * (3 - 2 * t); g.addColorStop(t, TXLOOK.rgba(low, (0.8 * e).toFixed(4))); }
+    cx.fillStyle = g; cx.fillRect(0, 0, CH.W, 300); }
+  CH.seat(cx, { a: 0.5, fade: 170 });
+  /* the kicker and counter sit on the pale peach haze of the horizon: a second seat in the tone's deep hue clears their contrast */
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.4, height: 210 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

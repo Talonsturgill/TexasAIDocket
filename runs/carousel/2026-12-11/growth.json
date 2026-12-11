@@ -1,0 +1,66 @@
+{
+ "week": "weekly-2026-12-11",
+ "run_date": "2026-12-11",
+ "catch_up": false,
+ "numbers": [
+  {
+   "metric": "followers",
+   "platform": "facebook",
+   "value": 181,
+   "source": "Upload-Post get_analytics, profile default, 2026-12-11T07:09Z, Page 113073681274871",
+   "last_week": 169
+  },
+  {
+   "metric": "followers",
+   "platform": "linkedin",
+   "value": 75,
+   "source": "Upload-Post get_analytics, profile default, 2026-12-11T07:09Z, organization 78748279",
+   "last_week": 72
+  },
+  {
+   "metric": "followers",
+   "platform": "instagram",
+   "value": 19,
+   "source": "Upload-Post get_analytics, profile default, 2026-12-11T07:09Z",
+   "last_week": 16
+  },
+  {
+   "metric": "subscribers",
+   "platform": "youtube",
+   "value": 10,
+   "source": "Upload-Post get_analytics, profile default, 2026-12-11T07:09Z (views stale, quota)",
+   "last_week": 9
+  },
+  {
+   "metric": "followers",
+   "platform": "tiktok",
+   "value": 9,
+   "source": "Upload-Post get_analytics, profile default, 2026-12-11T07:09Z",
+   "last_week": 6
+  },
+  {
+   "metric": "subscribers",
+   "platform": "telegram",
+   "value": 2,
+   "source": "Upload-Post get_analytics, profile default, 2026-12-11T07:09Z",
+   "last_week": 2
+  }
+ ],
+ "reach_30d": {
+  "facebook": 28640,
+  "instagram": 17883,
+  "instagram_reels_non_follower": 16286,
+  "linkedin": 1837,
+  "tiktok_views": 9174
+ },
+ "not_read": [
+  "newsletter subscriber count (no helper exposes it)",
+  "YouTube views (provider quota, stale)",
+  "site search impressions (no read only source connected)"
+ ],
+ "finding": "Facebook reach stayed far above its November level after the velocity Reels began on December 5th, and Instagram reach is still almost entirely Reels shown to non-followers. LinkedIn reach spiked once on December 4th and otherwise stays small.",
+ "changes": [],
+ "reverted": [],
+ "why_no_change": "No site or copy change shipped. The pass ran inside a full edition and roundup run. The candidate change, question shaped record item titles, touches several hundred pages and has no read only search source to measure it against, so shipping it unmeasured was judged the wrong trade.",
+ "next_lever": "Connect a read only search impressions source, then trial question shaped titles on one tenth of record item pages. Confidence low."
+}

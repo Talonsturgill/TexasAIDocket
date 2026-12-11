@@ -16,9 +16,9 @@
 |---|---|
 | engine calls (`TXT.*`) | 31 |
 | world presets | 13 |
-| kit models | 150 in 10 families |
-| asset libraries | 24 |
-| carousel and shared tools | 85 |
+| kit models | 151 in 10 families |
+| asset libraries | 26 |
+| carousel and shared tools | 87 |
 | record and site tools the routine names | 22 |
 | agents | 22 |
 | knowledge files | 43 |
@@ -328,13 +328,14 @@ THE KIT: the things Texas is made of, modelled once in 3D at TRUE SCALE.
 | `warning_panel` | 1.22 x 0.012 x 0.61 | w, d, pitch, color | A detectable warning panel at a kerb ramp, w x d, a polymer plate cast with truncated domes on a square pitch (the smallest dome the ADA standard allows, 23 mm across the base, a flat top a little over half that, 5 mm tall, on a 60 mm pitch), each dome lathed ... |
 | `weigh_house` | 4.85 x 3.85 x 4.65 | lit, canopy | A weigh station scale house about 4.2 by 3.2 m on a raised concrete plinth, corrugated steel clad, a roof with a fascia and drip edge, a wide window on the scale side (+x) lit warm from inside in a mullioned frame with a sill, a framed door with a kick plate ... |
 
-### interior (28)
+### interior (29)
 
 `assets/js/kit/interior.js`, The rooms decisions are made in: a commissioners court dais, the lectern the public speaks from, the rows it sits in, the office the paperwork lives in, and the server row the paperwork is about, the ...
 
 | model | size w x h x d (m) | options | note |
 |---|---|---|---|
 | `bound_transcript` | 0.24 x 0.035 x 0.29 | leaves, open, face, curl, tabs, tabColor, back | A bound deposition transcript, drawn to illustrate: letter leaves 0.216 x 0.279 m in a `leaves` m block with ruled leaf edges, a dark back cover (`back` hex), a clear front cover proud of the leaves, a black binding strip and two chrome screw posts on the ... |
+| `card_catalog` | 0.53 x 0.75 x 0.73 | rows, cols, open, pull, length, finish, color, hardware, plinth, blocks, per, flagged, fill, divider, flag, flagFront | A library card catalog cabinet at true size: `rows` x `cols` index card drawer bays (fronts 0.147 x 0.082 m) in a carcass with a moulded top, face frame and back, on a recessed plinth (`plinth` m) with four glides on the ground. finish oak (veneer in `color`) ... |
 | `classroom_window` | 6.72 x 2.65 x 0.43 | w, h, sill, blinds, outside, sky, unitVent | A classroom ribbon window for a solid wall, with an exterior behind the glass (an overcast campus, sky: clear for a blue day, outside the brightness under white): aluminium frame, mullions about every 1.6 m, an awning row, glass that reflects the room, mini ... |
 | `conference_table` | 4.8 x 1.0 x 2.8 | seats, shape, wood, chairs, chairStyle, chairColor | Boardroom table (shape boat \| rect) with a bevelled veneer top, two panel bases on plinths, a flush power and data box, and office chairs pulled up around it (seats 4 to 14, ends seated at 8 and up), each a little askew. |
 | `desk` | 1.52 x 0.76 x 0.76 | w, d, h, pedestal, wood, pulls | Office desk (60 x 30 in): bevelled veneer top, drawer pedestal (left \| right \| both \| none) with a pencil drawer and a file drawer, bar pulls, recessed toe kick, a panel leg and a modesty panel, and a cable grommet. |
@@ -343,7 +344,7 @@ THE KIT: the things Texas is made of, modelled once in 3D at TRUE SCALE.
 | `flags_pair` | 2.2 x 2.55 x 1.2 | spacing, order | The United States and Texas flags on indoor floor stands: oak poles with brass spear finials and bell bases, 4 x 6 ft cloth draped as real geometry (arc length preserved, pleats along the fall), gold fringe on the free edges, gold cords and tassels. |
 | `fly_vial` | 0.026 x 0.106 x 0.026 | state, flies, pupae, plug, tape, tapeYaw, tapeArc, climbTop, droplets, flyScale, glint, front, backs | A clear polystyrene fruit fly culture vial (25 mm across, 95 mm tall): glass that reads by its edge and a rim at a flared lip, cornmeal food with a meniscus up the wall, a cellulose plug, pupae, and adult Drosophila at macro (red faceted eyes, bristled ... |
 | `hearing_dais` | 10.5 x 1.6 x 4 | seats, curve, wood, carpet, chairs, mics, plates, steps | Commissioners court or council dais: a raised millwork bench, concave toward the audience (curve = front radius in metres, 0 = straight), raised panel modesty front with pilasters, a transaction ledge with blank brass nameplates, gooseneck microphones and ... |
-| `index_card_drawer` | 0.16 x 0.11 x 0.42 | length, blocks, per, flagged, fill, color, divider, flag, flagFront | A steel 3 by 5 index card drawer, drawn to illustrate: `length` m long with the front on +z, `blocks` blocks of `per` upright cards separated by pressboard guide cards whose tabs stand proud of the cards (`divider` hex), the card pitch DERIVED from the inside ... |
+| `index_card_drawer` | 0.16 x 0.11 x 0.42 | length, blocks, per, flagged, fill, color, divider, flag, flagFront, veneer, pull, hardware | A steel 3 by 5 index card drawer, drawn to illustrate: `length` m long with the front on +z, `blocks` blocks of `per` upright cards separated by pressboard guide cards whose tabs stand proud of the cards (`divider` hex), the card pitch DERIVED from the inside ... |
 | `laptop` | 0.31 x 0.23 x 0.26 | open, finish, screen, dark | 14 in aluminium laptop at true size: unibody base, recessed keyboard with every key, glass trackpad, hinge, thin lid with a lit display (screen doc \| sheet \| chart \| dash \| off; no legible text) and a camera dot. open is the lid angle in degrees. |
 | `microcentrifuge_rack` | 0.223 x 0.043 x 0.082 | cols, rows, count, pitch, color, tube, fill, liquidColor, jitter | A solid moulded microcentrifuge rack, cols x rows wells at pitch metres (default 16 x 5 at 12.8 mm), its walls to the bench, chamfered holes in a top deck at 22 mm, grip slots in both ends, an index tick per column and per row; count tubes (default all) ... |
 | `microcentrifuge_tube` | 0.013 x 0.041 x 0.018 | color, fill, liquidColor, open | A 1.5 mL snap cap microcentrifuge tube at true size (10.8 mm across, 40.6 mm tall closed) in milky polypropylene that goes more opaque toward its edges, so it reads translucent against a dark field and milky at the rim: a conical foot, a lip, moulded ... |
@@ -416,10 +417,12 @@ Classic scripts expose a global. The engine and the kit are ES modules and are a
 | `txbench.js` | `TXBENCH` | multi-material digital bas-relief, lit by one raking key. | relief |
 | `txcarve.js` | `TXCARVE` | wind-worked surfaces and two-part contact shadows. | contactShadow, surface |
 | `txcolor.js` | `TXC` | OKLCH color engine for slide palettes (no deps). | applyGradientMap, gradientMapLUT, hexToOklch, mixOklab, oklchToHex, ramp |
+| `txcue.js` |  | TXCue: a velocity scene acts on its words, never on a timer (December 11th, 2026). |  |
 | `txdeck.js` | `TXDECK` | the deck chassis base. | castDir, castLen, contact, deck, declare, DUSK_GRADE, finish, lightVec, lineBoxes, offscreen, pick, punch, ramp, reserveMask, stamp |
 | `txengrave.js` | `TXENGRAVE` | WHITE-LINE INTAGLIO, the engraving bench. | boxesFor, create, drawOffscreen, hash2, snapToken, TOKENS |
 | `txfig.js` | `TXFIG` | people, at true scale, as pictograms. | crowd, figure, POSES, rng |
-| `txgeo.js` | `TXGeo` | Texas cartography helpers for slide code (requires d3 loaded). | borders, counties, FIT, outline, place, PLACES, texasProjection, zoomTo |
+| `txgazetteer.js` |  | GENERATED by scripts/shared/gazetteer.py from assets/geo/tx-gazetteer.json. |  |
+| `txgeo.js` | `TXGeo` | Texas cartography helpers for slide code (requires d3 loaded). | borders, counties, drawn, FIT, lake, mark, outline, place, PLACES, river, riverPoint, route, texasProjection, zoomTo |
 | `txhachure.js` | `TX` | slope-and-aspect hachure fields (offline, zero dependencies, deterministic per seed). | hachureField, hachureFromGrid |
 | `txlabel.js` | `TX` | knockout-plate canvas-label helper (no dependencies). | canvasLabel, labelContrast, rectsOverlap |
 | `txlayout.js` | `TXLAYOUT` | the ten layout archetypes, the rotation rules, and the house furniture. | ARCHETYPES, BANDS, check, DEVICES, FURNITURE, mount, reserve, ROTATION |
@@ -441,7 +444,7 @@ Classic scripts expose a global. The engine and the kit are ES modules and are a
 
 **The 2.5D object catalogue** (`TXOBJ.sprite(name)` on the `TXSCENE` bench, canvas only, for the rare frame that is not rendered; a rendered frame takes the kit): `ambulance` 6.7 x 2.7, `battery_container` 12.2 x 2.9, `billboard` 14.6 x 12.0, `camera_pole` 1.2 x 4.5, `capitol` 100.0 x 95.0, `cattle` 2.5 x 1.5, `civic_facade` 30.0 x 20.0, `cooling_tower` 90.0 x 130.0, `dais` 9.0 x 1.3, `data_center` 130.0 x 16.0, `desk` 1.6 x 1.2, `drone` 1.0 x 0.3, `fence_post` 0.2 x 1.4, `filing_box` 0.4 x 0.28, `helicopter` 13.0 x 3.8, `hospital` 60.0 x 30.0, `hospital_bed` 2.2 x 1.3, `house` 16.0 x 6.0, `live_oak` 16.0 x 11.0, `mesquite` 8.0 x 6.0, `office_chair` 0.7 x 1.2, `pallet_boxes` 1.2 x 1.7, `pickup` 5.9 x 1.95, `pine` 7.0 x 26.0, `podium` 0.7 x 1.25, `power_plant` 70.0 x 62.0, `pump_jack` 7.5 x 5.2, `road_sign` 2.0 x 3.0, `school` 60.0 x 8.0, `school_bus` 12.0 x 3.1, `sedan` 4.7 x 1.45, `server_rack` 0.6 x 2.1, `solar_panel` 4.2 x 2.6, `stock_tank` 8.0 x 1.0, `streetlight` 3.0 x 10.0, `strip_mall` 40.0 x 6.0, `student_desk` 0.9 x 0.85, `substation` 22.0 x 12.0, `traffic_signal` 8.0 x 6.5, `transmission_tower` 12.0 x 42.0, `truck_semi` 17.0 x 4.1, `utility_pole` 2.4 x 12.0, `voting_booth` 0.9 x 1.6, `warehouse` 90.0 x 12.0, `water_tower` 12.0 x 38.0, `wind_turbine` 8.0 x 150.0, `windmill` 3.0 x 11.0.
 
-**Earlier deck chassis** (`assets/js/deck/`, read how a `TXDECK.declare` is written, never copy a world): `2026-09-16-lamp.js`, `2026-09-17-nightdraft.js`, `2026-09-18-minutebook.js`, `2026-09-19-firstlight.js`, `2026-09-20-waterworks.js`, `2026-09-21-oakcliff.js`, `2026-09-23-gensetyard.js`, `2026-09-24-droneline.js`, `2026-09-26-fortyfive.js`, `2026-09-27-nightrent.js`, `2026-09-28-watchtower.js`, `2026-09-29-mccloud.js`, `2026-09-30-firstreader.js`, `2026-10-01-plates.js`, `2026-10-02-vials.js`, `2026-10-03-norther.js`, `2026-10-04-noonbell.js`, `2026-10-05-wards.js`, `2026-10-06-prairie.js`, `2026-10-07-portalpha.js`, `2026-10-08-nexus.js`, `2026-10-09-chart.js`, `2026-10-10-lastlawn.js`, `2026-10-11-feedyard.js`, `2026-10-12-crossing.js`, `2026-10-15-transcript.js`, `2026-10-16-curb.js`, `2026-10-16-studio-proof.js`, `2026-10-17-section.js`, `2026-10-18-brush.js`, `2026-10-20-suite.js`, `2026-10-21-cell.js`, `2026-10-22-stair.js`, `2026-10-23-ledger.js`, `2026-10-24-apron.js`, `2026-10-25-returnplate.js`, `2026-10-26-tether.js`, `2026-10-29-caprock.js`, `2026-10-30-balance.js`, `2026-10-31-roadpaint.js`, `2026-11-01-foundry.js`, `2026-11-02-sightline.js`, `2026-11-03-scalelane.js`, `2026-11-04-wellpad.js`, `2026-11-05-dockdoor.js`, `2026-11-06-rigfloor.js`, `2026-11-07-curbside.js`, `2026-11-08-plate.js`, `2026-11-10-tray.js`, `2026-11-11-cityline.js`, `2026-11-12-roster.js`, `2026-11-13-coolingyard.js`, `2026-11-14-waferbench-bespoke.js`, `2026-11-14-waferbench-v2.js`, `2026-11-14-waferbench.js`, `2026-11-15-ruleroom-bespoke.js`, `2026-11-16-voicebench-bespoke.js`, `2026-11-17-scorebench-bespoke.js`, `2026-11-18-landbench-bespoke.js`, `2026-11-19-sortglass-bespoke.js`, `2026-11-20-truetrack-bespoke.js`, `2026-11-21-handoff-bespoke.js`, `2026-11-22-fairtest-bespoke.js`, `2026-11-24-roofread-bespoke.js`, `2026-11-25-secondfind-bespoke.js`, `2026-11-26-flightrecord-bespoke.js`, `2026-11-27-onesheet-bespoke.js`, `2026-11-29-horizon-bespoke.js`, `2026-11-30-skin-bespoke.js`, `2026-12-02-levy-bespoke.js`, `2026-12-03-fenceline-bespoke.js`, `2026-12-04-hundredwindows-bespoke.js`, `2026-12-05-southpole-bespoke.js`, `2026-12-06-houstonbox-bespoke.js`, `2026-12-07-coldcase-bespoke.js`, `2026-12-08-longmemory-bespoke.js`, `2026-12-09-signatureline-bespoke.js`, `proof-port-art-direction.js`.
+**Earlier deck chassis** (`assets/js/deck/`, read how a `TXDECK.declare` is written, never copy a world): `2026-09-16-lamp.js`, `2026-09-17-nightdraft.js`, `2026-09-18-minutebook.js`, `2026-09-19-firstlight.js`, `2026-09-20-waterworks.js`, `2026-09-21-oakcliff.js`, `2026-09-23-gensetyard.js`, `2026-09-24-droneline.js`, `2026-09-26-fortyfive.js`, `2026-09-27-nightrent.js`, `2026-09-28-watchtower.js`, `2026-09-29-mccloud.js`, `2026-09-30-firstreader.js`, `2026-10-01-plates.js`, `2026-10-02-vials.js`, `2026-10-03-norther.js`, `2026-10-04-noonbell.js`, `2026-10-05-wards.js`, `2026-10-06-prairie.js`, `2026-10-07-portalpha.js`, `2026-10-08-nexus.js`, `2026-10-09-chart.js`, `2026-10-10-lastlawn.js`, `2026-10-11-feedyard.js`, `2026-10-12-crossing.js`, `2026-10-15-transcript.js`, `2026-10-16-curb.js`, `2026-10-16-studio-proof.js`, `2026-10-17-section.js`, `2026-10-18-brush.js`, `2026-10-20-suite.js`, `2026-10-21-cell.js`, `2026-10-22-stair.js`, `2026-10-23-ledger.js`, `2026-10-24-apron.js`, `2026-10-25-returnplate.js`, `2026-10-26-tether.js`, `2026-10-29-caprock.js`, `2026-10-30-balance.js`, `2026-10-31-roadpaint.js`, `2026-11-01-foundry.js`, `2026-11-02-sightline.js`, `2026-11-03-scalelane.js`, `2026-11-04-wellpad.js`, `2026-11-05-dockdoor.js`, `2026-11-06-rigfloor.js`, `2026-11-07-curbside.js`, `2026-11-08-plate.js`, `2026-11-10-tray.js`, `2026-11-11-cityline.js`, `2026-11-12-roster.js`, `2026-11-13-coolingyard.js`, `2026-11-14-waferbench-bespoke.js`, `2026-11-14-waferbench-v2.js`, `2026-11-14-waferbench.js`, `2026-11-15-ruleroom-bespoke.js`, `2026-11-16-voicebench-bespoke.js`, `2026-11-17-scorebench-bespoke.js`, `2026-11-18-landbench-bespoke.js`, `2026-11-19-sortglass-bespoke.js`, `2026-11-20-truetrack-bespoke.js`, `2026-11-21-handoff-bespoke.js`, `2026-11-22-fairtest-bespoke.js`, `2026-11-24-roofread-bespoke.js`, `2026-11-25-secondfind-bespoke.js`, `2026-11-26-flightrecord-bespoke.js`, `2026-11-27-onesheet-bespoke.js`, `2026-11-29-horizon-bespoke.js`, `2026-11-30-skin-bespoke.js`, `2026-12-02-levy-bespoke.js`, `2026-12-03-fenceline-bespoke.js`, `2026-12-04-hundredwindows-bespoke.js`, `2026-12-05-southpole-bespoke.js`, `2026-12-06-houstonbox-bespoke.js`, `2026-12-07-coldcase-bespoke.js`, `2026-12-08-longmemory-bespoke.js`, `2026-12-09-signatureline-bespoke.js`, `2026-12-11-firewatch-bespoke.js`, `proof-port-art-direction.js`.
 
 **Geodata** (`assets/geo/`):
 
@@ -449,6 +452,7 @@ Classic scripts expose a global. The engine and the kit are ES modules and are a
 |---|---|
 | `tx-cbsa-2023.json` | 52 KB, keys _spec, areas, counts, county_to, generated_by, source |
 | `tx-counties.topo.json` | 483 KB, TopoJSON, objects counties (254) |
+| `tx-gazetteer.json` | 1,350 KB, keys _spec, ambiguous, counts, generated_by, lakes, places, rivers, sources |
 | `tx-places.json` | 201 KB, keys _spec, counts, generated_by, places, sources |
 | `tx-reservoirs.json` | 14 KB, keys _spec, count, note, reservoirs, source |
 
@@ -496,7 +500,7 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 | `scripts/carousel/locator_trace.py` | where in a document a frame says something is, is itself a claim. | --date --run --all --self-test | shipped |  |
 | `scripts/carousel/machine_due.py` | is the weekly machine pass due today? | --date --self-test | CI self-test | one, 17 |
 | `scripts/carousel/measure_shipped.py` | write a run's measurements.json from the frames it SHIPPED. | --run --check --self-test | CI, shipped | 16 |
-| `scripts/carousel/motion_plates.py` | Render each scene's own animation as a moving plate for the Texas Reels. | <scenes> --slides-dir --out-dir --seconds --timeout-ms --self-test | CI self-test | daily |
+| `scripts/carousel/motion_plates.py` | Render each scene's own animation as a moving plate for the Texas Reels. | <scenes> --slides-dir --out-dir --seconds --timeout-ms --height --self-test | CI self-test | daily |
 | `scripts/carousel/native_crops.py` | Cut and verify native-size review tiles without changing the full-frame pixels. |  |  |  |
 | `scripts/carousel/noun_trace.py` | a named thing on a slide has to come from a source. | --date --run --all --self-test | CI self-test, shipped | 12b |
 | `scripts/carousel/numeral_trace.py` | a numeral a frame prints has to be reachable from a claim that frame cites. | --self-test | gate table, shipped |  |
@@ -523,6 +527,7 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 | `scripts/shared/crawl_boundary.py` | ask the registry whether a url is inside the boundary, once, in one place. | <url> --list --self-test | CI self-test, shipped | context |
 | `scripts/shared/dependency_shape.py` | prove every install uses the committed dependency locks. | --self-test | CI |  |
 | `scripts/shared/fetch_doc.py` | fetch a web document into the run's own scratch and read its text. | <url> --name --date --chars --self-test | CI self-test | context |
+| `scripts/shared/gazetteer.py` | where Texas towns, lakes and rivers really are, read from USGS and nowhere else. | --self-test --gnis --rivers --rivers-na --retrieved <name> | CI |  |
 | `scripts/shared/gen_port_manifest.py` | enumerate every file in the sibling machines and route it. | --out --refresh |  |  |
 | `scripts/shared/guards_local.py` | run what CI runs, here, before pushing. | --fast --only --list --strict --verdict --self-test | CI self-test | 0, 18 |
 | `scripts/shared/guards_remote.py` | Run the complete local guard runner on its finite, durable GitHub executor. | --repo --retry-run |  |  |
@@ -530,6 +535,7 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 | `scripts/shared/guards_shape.py` | the guard workflow's own wiring, checked rather than remembered. | --self-test | CI |  |
 | `scripts/shared/lesson_refs.py` | the lesson a citation points at is the lesson it names. | --root --self-test | CI |  |
 | `scripts/shared/livecheck.py` | the published site answers, checked against the published site. | --url --self-test | CI self-test |  |
+| `scripts/shared/map_check.py` | no Texas map ships with a town, lake or river in the wrong place. | --self-test <paths> | CI |  |
 | `scripts/shared/merge_ready.py` | can this branch still be merged, asked as an exit code. | --base --branch --fetch --self-test | CI self-test | 16, 18 |
 | `scripts/shared/ownership_check.py` | refuse a write that crosses an automation's lane. | --actor --print-actor --gitdir --diff --diff-per-commit --staged --files --branch --map --self-test | CI | 0, 16 |
 | `scripts/shared/pages_guards_wait_test.py` | the Pages guard proof waits for a pending result and never for a failed one. |  | CI |  |
@@ -577,28 +583,28 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 
 | agent | tools | what it does |
 |---|---|---|
-| `carousel-art-director` | Read | Reviews the three rendered audition frames before the remaining art is built. |
-| `carousel-caption-critic` | Read | Judges the caption room's candidates against the variety ledger, the anti-template law, the banned-furniture list and every house rule. |
-| `carousel-caption-director` | Read | One voice in the caption room. |
-| `carousel-copywriter` | Read | Carries the caption room's winning post copy verbatim, writes the first-comment source block, the document title, and polishes the slide strings from the storyboard. |
-| `carousel-fact-checker` | WebFetch, Read | Adversarial validator that turns scout findings into a verified claims file. |
-| `carousel-flow-critic` | Read | Judges the deck as a SEQUENCE. |
-| `carousel-pixel-critic` | Read, model sonnet | Forensic reviewer of rendered slides. |
-| `carousel-scorer` | Read | Grades the finished package against config/carousel/scoring_rubric.yaml. |
-| `carousel-scout` | WebSearch, WebFetch, Read, model sonnet | Beat-specific researcher for the daily Texas AI carousel. |
-| `carousel-slide-artist` | Read, Write, Edit, Bash, Glob, Grep, model inherit | The artist for ONE carousel slide on a bespoke run. |
-| `carousel-slide-critic` | Read, Bash, model inherit | Scores ONE finished slide cold against THE SLIDE BAR in knowledge/carousel/BESPOKE.md, from its brief and its rendered PNG only. |
-| `carousel-treatment-director` | Read | One voice in the directors room. |
-| `carousel-upgrade-engineer` | Read, Edit, Write, Bash, Grep, Glob, WebSearch, WebFetch | The weekly machine pass. |
-| `film-critic-a` | Read, Bash | The swipe-away viewer. |
-| `film-critic-b` | Read, Bash | The craft critic. |
-| `film-director` | Read, Bash, Write | Breaks the story into five to eight beats linked by BUT or THEREFORE, plans every shot against its voice line, answers every room note, and decides. |
-| `film-fact-checker` | Read, Bash | Checks every claim, number and name on screen and in the voice against the source sheet. |
-| `film-judge` | Read, Bash, Write | Scores the final plan and the final cut against section 8, item by item. |
-| `film-moderator` | Read, Bash, Write | Runs the rounds, merges duplicate notes, drops notes with no evidence and ends the room on pass or at the cap. |
-| `film-naive-viewer` | Read, Bash | Watches the animatic cold and marks by timestamp every moment it got confused or stopped caring. |
-| `film-producer` | Read, Bash, Write | Writes the brief before any plan exists: one proposition in one sentence, who the viewer is, the payoff frame, mandatories, target runtime, and the source sheet with a quote for every claim. |
-| `film-timing-editor` | Read, Bash, Write | Owns the voice track, word timestamps, shot lengths, cut points and music edits, and runs the measured checks. |
+| `carousel-art-director` | Read, model claude-opus-5-5 | Reviews the three rendered audition frames before the remaining art is built. |
+| `carousel-caption-critic` | Read, model claude-opus-5-5 | Judges the caption room's candidates against the variety ledger, the anti-template law, the banned-furniture list and every house rule. |
+| `carousel-caption-director` | Read, model claude-opus-5-5 | One voice in the caption room. |
+| `carousel-copywriter` | Read, model claude-opus-5-5 | Carries the caption room's winning post copy verbatim, writes the first-comment source block, the document title, and polishes the slide strings from the storyboard. |
+| `carousel-fact-checker` | WebFetch, Read, model claude-opus-5-5 | Adversarial validator that turns scout findings into a verified claims file. |
+| `carousel-flow-critic` | Read, model claude-opus-5-5 | Judges the deck as a SEQUENCE. |
+| `carousel-pixel-critic` | Read, model claude-opus-5-5 | Forensic reviewer of rendered slides. |
+| `carousel-scorer` | Read, model claude-opus-5-5 | Grades the finished package against config/carousel/scoring_rubric.yaml. |
+| `carousel-scout` | WebSearch, WebFetch, Read, model claude-opus-5-5 | Beat-specific researcher for the daily Texas AI carousel. |
+| `carousel-slide-artist` | Read, Write, Edit, Bash, Glob, Grep, model claude-opus-5-5 | The artist for ONE carousel slide on a bespoke run. |
+| `carousel-slide-critic` | Read, Bash, model claude-opus-5-5 | Scores ONE finished slide cold against THE SLIDE BAR in knowledge/carousel/BESPOKE.md, from its brief and its rendered PNG only. |
+| `carousel-treatment-director` | Read, model claude-opus-5-5 | One voice in the directors room. |
+| `carousel-upgrade-engineer` | Read, Edit, Write, Bash, Grep, Glob, WebSearch, WebFetch, model claude-opus-5-5 | The weekly machine pass. |
+| `film-critic-a` | Read, Bash, model claude-opus-5-5 | The swipe-away viewer. |
+| `film-critic-b` | Read, Bash, model claude-opus-5-5 | The craft critic. |
+| `film-director` | Read, Bash, Write, model claude-opus-5-5 | Breaks the story into five to eight beats linked by BUT or THEREFORE, plans every shot against its voice line, answers every room note, and decides. |
+| `film-fact-checker` | Read, Bash, model claude-opus-5-5 | Checks every claim, number and name on screen and in the voice against the source sheet. |
+| `film-judge` | Read, Bash, Write, model claude-opus-5-5 | Scores the final plan and the final cut against section 8, item by item. |
+| `film-moderator` | Read, Bash, Write, model claude-opus-5-5 | Runs the rounds, merges duplicate notes, drops notes with no evidence and ends the room on pass or at the cap. |
+| `film-naive-viewer` | Read, Bash, model claude-opus-5-5 | Watches the animatic cold and marks by timestamp every moment it got confused or stopped caring. |
+| `film-producer` | Read, Bash, Write, model claude-opus-5-5 | Writes the brief before any plan exists: one proposition in one sentence, who the viewer is, the payoff frame, mandatories, target runtime, and the source sheet with a quote for every claim. |
+| `film-timing-editor` | Read, Bash, Write, model claude-opus-5-5 | Owns the voice track, word timestamps, shot lengths, cut points and music edits, and runs the measured checks. |
 
 | skill | file | what it does |
 |---|---|---|

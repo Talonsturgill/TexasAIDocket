@@ -1,0 +1,74 @@
+{
+ "lens": "reader",
+ "round": 3,
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.0,
+   "why": "Four frames reach magazine level (1, 2, 7, 9) and five sit at a 6. Frame 2's inner square measures about 760 px against an outer 1160 px, an area ratio of about 0.43, matching smokehouse_share_pct. Frame 3's helicopter is a pinkish-white primitive that does not read as a Black Hawk, and the simulated wildfire is a roped sand disc. Frame 8 is a stock money image with an unexplained mint line. Frame 6's stations do not all read at 432 px and the mint loop reads as a scribble. Frame 5 is a generic laptop UI. Frame 4 is busy but legible."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.5,
+   "why": "The spine holds across all nine frames and the story runs in order. The frame 1 to frame 7 callback works. The mint accent rises off the gold ingot on frame 8, and the same RUC-60 is drawn in four colours."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.5,
+   "why": "Every numeral traces and all sources are primary. Slide 5 says 'every team and asset' where c8 says 'various teams and assets', and its dek carries the release's grammar slip. Neither is a hard fail."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 6.5,
+   "why": "What, where, who and why are clear. No action, deadline or next step is named. The turn about whose helicopter flew sits in body text on slide 9, slide 3 calls the RUC-60 optionally piloted, and DuBe's 2027 and the 2028 aircraft are never set against each other."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "The cover earns the swipe and slide 2 pays. Slides 3 to 6 are four frames of range and helicopter, and slide 5 could fold into 4. The close leans on its dek."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Clean, sourced and not hyped. Press-release register on slides 5 and 7, and 'State forest service' blurs the agency into a generic noun. No house-rule breaks."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "New topic in the 30 day ledger and a different technique from the last four decks. The mint accent follows the December 9th cyan, and autonomous drones in a Brazos County setting echo two November decks."
+  }
+ ],
+ "weighted_score": 7.13,
+ "hard_fails": [],
+ "ship": true,
+ "one_sentence_fix": "Make slide 9's headline the turn: whose aircraft flew and when the program's own was planned, set against DuBe's 2027.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 8,
+   "problem": "Stock gold ingot with no measured scale and a mint line off it that breaks the accent rule.",
+   "fix": "Build the planned survey drone macro, or drop the mint line and measure the bands."
+  },
+  {
+   "slide": 3,
+   "problem": "Primitive helicopter that does not read as a UH-60, and the simulated wildfire is a roped sand disc.",
+   "fix": "Remodel to the Black Hawk silhouette in unmarked grey and put a smoke marker in the ring."
+  },
+  {
+   "slide": 6,
+   "problem": "Only two of five stations read at feed size and the mint loop is a scribble.",
+   "fix": "Lay the five stations along one clear route into depth, each at least 1/12 of frame height."
+  },
+  {
+   "slide": 5,
+   "problem": "A generic laptop dashboard, the least bespoke picture in the deck.",
+   "fix": "Tailgate with a gloved hand, and on-screen routes matching frame 4."
+  }
+ ]
+}

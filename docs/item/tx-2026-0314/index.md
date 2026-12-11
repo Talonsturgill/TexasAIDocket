@@ -28,6 +28,8 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-07 · The TexAmericas Center board documents still did not answer, so whether the Potentia land sale closed is unconfirmed.
 - 2026-12-08 · The TexAmericas Center board documents still refused this reader, so whether the land sale to Potentia closed remains unconfirmed.
 - 2026-12-09 · TexAmericas Center's board documents refused this reader again, so whether the land sale to Potentia was approved is unconfirmed. A trade magazine's account still reads as quoted.
+- 2026-12-10 · TexAmericas Center's board documents again refused this reader, so whether the board approved the land sale to Potentia is still unconfirmed.
+- 2026-12-11 · The trade press account of Project Big Pine still reads as quoted. The TexAmericas Center board agenda and resolutions did not open, so the board's own record of the sale is unconfirmed today.
 
 ## Evidence
 

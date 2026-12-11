@@ -65,6 +65,8 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-07 · The Crusoe permit notice is still offline after the commission's cyber incident, so whether the comment period has moved on is unconfirmed.
 - 2026-12-08 · The Crusoe permit notice is still offline after the commission's cyber incident, so whether the comment period on the Abilene plant has moved remains unconfirmed.
 - 2026-12-09 · The commission's notice for Crusoe's Abilene power plant permit is still offline after the cyber incident, so the state of its comment period is unconfirmed.
+- 2026-12-10 · The notice for Crusoe's Abilene plant permit is still offline behind the commission's temporary page, so where its comment period stands is unconfirmed.
+- 2026-12-11 · TCEQ still does not serve the permit pages behind these facts, so the permit status is unconfirmed today.
 
 ## Evidence
 

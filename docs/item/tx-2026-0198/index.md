@@ -12,7 +12,7 @@ Kodiak AI announced on September 25th, 2026 that its first driverless long-haul 
 - Public access: Write to the decider
 - Take part: https://kodiak.ai/news/kodiak-names-dallas-houston-driverless-launch-lane
 
-- Last checked: 2026-12-08
+- Last checked: 2026-12-11
 
 ## Dates
 
@@ -45,6 +45,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-02 · Kodiak's account of its Interstate 45 driverless lane still reads as cited, with no change posted.
 - 2026-12-05 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-12-08 · Kodiak's account of its Dallas to Houston driverless lane and its safety case still reads as quoted, with no new filing.
+- 2026-12-11 · Checked and unchanged. Still pending, with no dated movement.
 
 ## Evidence
 

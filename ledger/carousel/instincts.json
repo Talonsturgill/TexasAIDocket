@@ -243,7 +243,8 @@
         "2026-12-03",
         "2026-12-04",
         "2026-12-08",
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-11"
       ],
       "contradicted": []
     },
@@ -1331,7 +1332,9 @@
       "learned": "2026-10-01",
       "instinct": "Before a repair removes a drawn count, run figure_bearing, because the shipped deck must keep six frames that carry a computed figure and CI refuses the deck after the cap when the art loses them.",
       "evidence": "Carousel no. 39's panel repairs removed the rod, the chairs and the Kyle field, the deck fell to 3 of 9, and shipped_check went red after the round cap, which forced three unscored post cap changes.",
-      "confirmed": [],
+      "confirmed": [
+        "2026-12-11"
+      ],
       "contradicted": []
     },
     {
@@ -1908,7 +1911,9 @@
       "learned": "2026-11-14",
       "instinct": "When the panel names the same frame twice, rebuild it out of the deck's own object rather than relighting what is there, because two judges in two rounds were reading the wrong vocabulary, not a dim render.",
       "evidence": "No. 77 frames 7 and 8. A copper growth relief and a desk scene with a kit person were named in rounds 1 and 2 after relights and re-crops. Frame 7 recut inside one wafer's disc and frame 8 rebuilt as one die cut wafer, both in the deck's wafer vocabulary, and round 3's judges stopped naming 8 as a borrowed scene.",
-      "confirmed": [],
+      "confirmed": [
+        "2026-12-11"
+      ],
       "contradicted": []
     },
     {
@@ -1951,7 +1956,8 @@
       "instinct": "Give every slide artist the accent's meaning and its reserved warm hues in the brief, because nine artists left alone each spend the warm family on whatever their own frame needs and a reader learns two meanings.",
       "evidence": "2026-11-18 no. 81, round 2 integrity judge: warm orange meant dirty air on frames 4 and 6, while apricot limestone on frame 7 marked the counties that were not high cancer and coral marked a swath, a kerb and a block outline on 3, 8 and 9.",
       "confirmed": [
-        "2026-11-19"
+        "2026-11-19",
+        "2026-12-11"
       ],
       "contradicted": []
     },
@@ -2144,6 +2150,14 @@
       "learned": "2026-12-09",
       "instinct": "A ratio a frame draws is proven on the screen the reader sees, not in the world the code built. Assert the projected spans against the figure, or use a camera that keeps one scale.",
       "evidence": "no. 99 frame 8: the world space check passed at 5.75 while a perspective camera drew 161 to 28 at about 2 to 1, and the art director failed the encoding twice before an orthographic camera with a screen assertion shipped",
+      "confirmed": [],
+      "contradicted": []
+    },
+    {
+      "id": "late-recommission-scores-lower",
+      "learned": "2026-12-11",
+      "instinct": "Spend the last repair round on the named defects of the frames you have, never on a new concept for a frame, because a concept built in one pass arrives rawer than the frame it replaced.",
+      "evidence": "2026-12-11: frame 8 was re-commissioned from a drone macro to a gold ingot in round 3, all three judges named the ingot as a stock image that broke the accent, and the panel median fell from 7.446 in round 2 to 7.174 at the cap.",
       "confirmed": [],
       "contradicted": []
     }

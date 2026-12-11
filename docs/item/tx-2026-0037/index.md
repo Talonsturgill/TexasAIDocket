@@ -11,7 +11,7 @@ Laredo City Council declined to impose a temporary moratorium on data center per
 - Public access: Public meeting
 - Take part: https://cityoflaredo.legistar.com/Calendar.aspx
 
-- Last checked: 2026-12-04
+- Last checked: 2026-12-11
 
 ## Dates
 
@@ -62,6 +62,8 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-07 · The city's own legislative record for the moratorium item did not answer, so whether the council has scheduled the permanent rules it asked for is unconfirmed.
 - 2026-12-08 · Laredo's legislative record still refused this reader, so whether the council has set a date for the permanent data center rules remains unconfirmed.
 - 2026-12-09 · Laredo's legislative record still refused this reader, so whether the council has set a date for the permanent data center rules remains unconfirmed.
+- 2026-12-10 · Laredo's legislative record again refused this reader, so a date for the council's permanent data center rules is still unconfirmed.
+- 2026-12-11 · The council's July action and its direction for permanent standards read as before in the city's own record. The GovTech account has been reworded and now says Webb County reported no known applications.
 
 ## Evidence
 
@@ -81,7 +83,7 @@ Source (journalism): https://www.govtech.com/artificial-intelligence/laredo-texa
 
 ### Webb County reported it had received no application for a similar project.
 
-> had also contacted Webb County, which reported it had not received an application for a similar project.
+> Webb County officials likewise reported no known applications
 
 Source (journalism): https://www.govtech.com/artificial-intelligence/laredo-texas-moves-to-set-permanent-data-center-standards
 

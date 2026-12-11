@@ -1,0 +1,76 @@
+{
+ "lens": "integrity",
+ "round": 2,
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.0,
+   "why": "Frames 1, 2, 7 and 9 each hold one subject in saturated wonder-tone light. Frame 2's squares measure 0.43 by area, matching FIG.smokehouse_share_pct. The helicopter model on 3, 4 and 6 reads as a toy with flat window decals and a floating rotor hub. Frame 8's drone is a lumpy body under flat mint loops. Frame 6 leaves the bottom 40 percent empty and its five stations are too small at 432 px. Frame 3's mint path is a sliver touching no aircraft."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.5,
+   "why": "The spine holds across all nine frames. Mint is used only for flight paths, but frame 5's on-screen paths are white and frame 3's mint is a disconnected edge sliver."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 5.0,
+   "why": "Every numeral traces. Four problems. (1) Slide 9's headline drops c13 and c14's qualifier 'optionally piloted', making a universal the deck's own slides refute. (2) Slide 5 states c8's purposive 'to direct' as an accomplished result. (3) Slides 1 and 4 copy the release's 'Texas Forest Service' while the agency is the Texas A&M Forest Service. (4) Slide 3 shows a water bucket over RELLIS that no claim supports and carries no illustration line."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 7.0,
+   "why": "What, who, where and why are clear. Nothing a Texan can do next, and no slide says what the autonomy did on the day or whether a crew was aboard."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Cover earns the swipe, frame 2 pays, the close lands. Frames 4 and 5 describe the same system. Frame 7 restates the cover's problem."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 6.5,
+   "why": "Clean and within house rules. Slide 5 and slide 8 deks are press-release flat. 'Texas Forest Service' is an outdated name."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "Diverges from the last four decks in technique and palette. Third A&M autonomous emergency-response deck in 20 days."
+  }
+ ],
+ "weighted_score": 6.66,
+ "hard_fails": [
+  "Slide 9 headline 'A hangar is going up for the program's first aircraft, which has not arrived' states a fact c13 and c14 do not support. The source says 'the first optionally piloted aircraft'. With the qualifier dropped the headline is a universal refuted by c1 and c7."
+ ],
+ "ship": false,
+ "one_sentence_fix": "Rewrite slide 9's headline to name its set as the source does, and add a dek line saying the RUC-60 flown at RELLIS is Near Earth Autonomy's aircraft and not the program's.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 3,
+   "problem": "The primitive helicopter dominates: pill fuselage, outline strokes, decal windows, floating rotor mast. The mint path is a disconnected sliver and the bucket implies a drop no claim supports.",
+   "fix": "Rebuild the helicopter with a faired mast and tinted reflective glass, remove outline strokes, drop the bucket and let the mint path trail from the aircraft to the staked target."
+  },
+  {
+   "slide": 8,
+   "problem": "The drone is a lumpy soap-bar body and the mint loops are flat ribbons over empty ground.",
+   "fix": "Remodel the drone with carbon arms, clearcoat shell and glass gimbal, drop the camera low with straw occluding the near edge, and run the mint trail as a tube casting a shadow."
+  },
+  {
+   "slide": 6,
+   "problem": "Bottom 40 percent empty, five stations too small at 432 px, toy helicopter.",
+   "fix": "Lower and push the camera so the five stations sit on a diagonal through the middle third, each at least 8 percent of frame width. Crop the empty foreground."
+  },
+  {
+   "slide": 4,
+   "problem": "Toy helicopter, cartoon puff trees, only three mint paths converge.",
+   "fix": "Use the rebuilt helicopter and give each flying craft its own mint path ending at the target ring."
+  }
+ ]
+}

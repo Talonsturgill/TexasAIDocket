@@ -11,7 +11,7 @@ The Dallas City Council Public Safety Committee has put an update on the Dallas 
 - Public access: Public meeting
 - Take part: https://webapi.legistar.com/v1/cityofdallas/matters/25839
 
-- Last checked: 2026-12-05
+- Last checked: 2026-12-11
 
 ## Dates
 
@@ -56,6 +56,8 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-02 · The Dallas committee's briefing on the Flock plate reader program still reads as cited, with no change to the program posted.
 - 2026-12-05 · Checked and unchanged. Still open, with no dated movement.
 - 2026-12-09 · Dallas's legislative record refused this reader, so any new date for the committee briefing on the Flock cameras is unconfirmed.
+- 2026-12-10 · Dallas's legislative record again refused this reader, so a new date for the committee briefing on the Flock plate readers is unconfirmed.
+- 2026-12-11 · The Dallas committee record for the Flock briefing still reads as quoted, and no later committee action is posted.
 
 ## Evidence
 

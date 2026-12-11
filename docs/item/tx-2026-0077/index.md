@@ -10,7 +10,7 @@ The Senate Committee on Transportation posted notice of a public hearing for Aug
 - Comment closes: 2026-08-25
 - Take part: https://capitol.texas.gov/tlodocs/89R/schedules/pdf/C6402026082509001.PDF
 
-- Last checked: 2026-12-07
+- Last checked: 2026-12-10
 
 ## Dates
 
@@ -57,6 +57,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-01 · The Senate Transportation committee's own pages still list the August 25th hearing on driverless vehicles and the charge it took up. The hearing notice file and the legislative library page are closed to this project's reader and were not reread.
 - 2026-12-04 · The comment window closed on August 25th. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.
 - 2026-12-07 · The comment window closed on August 25th. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.
+- 2026-12-10 · The Senate Transportation hearing on driverless deployment under SB 2807 is still the last dated step. No committee report on the charge has appeared on the sources the record cites.
 
 ## Evidence
 

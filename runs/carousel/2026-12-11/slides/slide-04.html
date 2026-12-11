@@ -1,0 +1,486 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-11, frame 4 of 9, FOUR KINDS OF CRAFT, ONE SYSTEM. A low close oblique, about 40 m out, over the RELLIS range in honey late
+     light, the far tree line under peach haze. Four routes, one per kind of craft (FIG.craft_kinds), close on one staked
+     target ring of mown straw in the middle of the frame: an unmarked slate helicopter riding its mint line in from the
+     left to hover over the ring, a pale fixed wing VTOL banking in from the right, a hexacopter
+     drone near the lens, each line starting at its craft and ending on the staked centre post, and a brush engine that has left the caliche road, its tyre tracks pressed
+     into the grass behind it (tracks, never mint). A ground crew stands on the road verge beside the second engine, backs
+     to us, faces turned to the ring. The demonstration fire was simulated, so the target is staked and nothing burns.
+     Cockpit glass reflects sky; no crew shown, none shown absent. No legible text, logo, livery or numeral in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:134px; width:936px; text-align:left">Drones, fixed wing aircraft, an autonomous helicopter and ground vehicles worked as one system.</h1>
+<p class="dek" data-follow="18" style="left:74px; width:820px; font-size:28px; line-height:1.36; text-align:left">State forest service ground teams took part beside them.</p>
+<script>window.FIG = {"craft_kinds": 4};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-11-firewatch-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* LOCAL FRAME: the staked target ring sits at the origin, the camera hangs high over the near field at +z and looks
+ * down -z across the range to the tree line. KEY from the right on the lens side, so every craft's shadow falls on the grass in frame. */
+const FOV = 38;
+const KEY = { az: 62, el: 36 };
+const FROM = [4, 14, 38];             /* a low close oblique, about 40 m from the ring */
+const TARGET_AT = [560, 975];          /* where the ring's centre lands in design px */
+const RING_R = 5;
+
+/* the helicopter airframe is frame 3's own build, copied so both frames show one aircraft */
+/* ---- THE AIRFRAME, built here rather than from the kit: a UH-60 class utility helicopter, no maker's markings ----
+ * A lofted hull of superellipse sections (slab sided cabin, sloped nose, tapered tail boom), faceted canopy panes cut from
+ * the same surface, panel seams laid on it, twin engine cowlings with intakes and outward exhausts, a swept tail pylon
+ * with a canted tail rotor on the right, a stabilator, fixed trailing gear. Metres, nose on +z, y up, hull centre at 0. */
+const ST = [
+  { z: -9.9, w: 0.10, top: 0.98, bot: 0.62, n: 2.2 },
+  { z: -9.4, w: 0.25, top: 1.02, bot: 0.47, n: 2.2 },
+  { z: -7.6, w: 0.29, top: 0.94, bot: 0.40, n: 2.3 },
+  { z: -5.2, w: 0.40, top: 0.98, bot: 0.24, n: 2.5 },
+  { z: -3.6, w: 0.70, top: 1.14, bot: -0.12, n: 3.0 },
+  { z: -2.5, w: 1.06, top: 1.30, bot: -0.60, n: 3.6 },
+  { z: -1.4, w: 1.20, top: 1.35, bot: -0.82, n: 4.2 },
+  { z: 1.8, w: 1.22, top: 1.35, bot: -0.85, n: 4.2 },
+  { z: 2.8, w: 1.20, top: 1.28, bot: -0.85, n: 3.8 },
+  { z: 3.6, w: 1.12, top: 1.08, bot: -0.82, n: 3.2 },
+  { z: 4.4, w: 0.95, top: 0.70, bot: -0.72, n: 2.8 },
+  { z: 5.0, w: 0.70, top: 0.33, bot: -0.56, n: 2.4 },
+  { z: 5.4, w: 0.36, top: 0.04, bot: -0.36, n: 2.2 },
+  { z: 5.56, w: 0.04, top: -0.13, bot: -0.19, n: 2.0 }
+];
+function stAt(z) {
+  let i = 0; while (i < ST.length - 2 && ST[i + 1].z < z) i++;
+  const a = ST[Math.max(0, i - 1)], b = ST[i], c = ST[i + 1], d = ST[Math.min(ST.length - 1, i + 2)], t = Math.min(1, Math.max(0, (z - b.z) / (c.z - b.z)));
+  const cr = (k) => { const p0 = a[k], p1 = b[k], p2 = c[k], p3 = d[k]; return 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t); };
+  return { w: Math.max(0.02, cr('w')), top: cr('top'), bot: cr('bot'), n: cr('n') };
+}
+function hullPt(z, th, off) {
+  const S = stAt(z), e = 2 / S.n, c = Math.cos(th), s = Math.sin(th), ym = (S.top + S.bot) / 2, o = off || 0;
+  const x = (S.w + o) * Math.sign(c) * Math.pow(Math.abs(c), e);
+  const y = s >= 0 ? ym + (S.top - ym + o) * Math.pow(Math.abs(s), e) : ym - (ym - S.bot + o) * Math.pow(Math.abs(s), e);
+  return [x, y, z];
+}
+function surf(THREE, z0, z1, th0, th1, nz, nth, off, mat, flat) {
+  const pos = [], idx = [];
+  for (let i = 0; i <= nz; i++) for (let j = 0; j <= nth; j++) pos.push(...hullPt(z0 + (z1 - z0) * i / nz, th0 + (th1 - th0) * j / nth, off));
+  const uv = []; for (let i = 0; i <= nz; i++) for (let j = 0; j <= nth; j++) uv.push(i / nz, j / nth);
+  for (let i = 0; i < nz; i++) for (let j = 0; j < nth; j++) { const a = i * (nth + 1) + j, b = a + nth + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); }
+  let g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+  if (flat) g = g.toNonIndexed();
+  g.computeVertexNormals();
+  const m = new THREE.Mesh(g, mat); m.material.side = THREE.DoubleSide; return m;
+}
+function seam(THREE, pts, r, mat) { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), Math.max(8, pts.length * 2), r, 6, false), mat); m.userData.txBevel = false; return m; }
+function buildHawk(THREE, TXT, K) {
+  const g = new THREE.Group(), D = Math.PI / 180;
+  const paint = new THREE.MeshPhysicalMaterial({ name: 'airframe-paint', color: 0x8a8f98, metalness: 0.1, roughness: 0.5, clearcoat: 0.75, clearcoatRoughness: 0.14, envMapIntensity: 0.6 }); paint.userData.txSurface = 'paint';
+  const paintDk = new THREE.MeshPhysicalMaterial({ name: 'airframe-paint-walkway', color: 0x5e626b, metalness: 0.15, roughness: 0.7 }); paintDk.userData.txSurface = 'paint';
+  const seamM = new THREE.MeshStandardMaterial({ name: 'panel-seam', color: 0x34363d, roughness: 0.7, metalness: 0.2 }); seamM.userData.txSurface = false;
+  const frameM = new THREE.MeshStandardMaterial({ name: 'canopy-frame-paint', color: 0x44474f, roughness: 0.55, metalness: 0.3 }); frameM.userData.txSurface = false;
+  const glass = new THREE.MeshPhysicalMaterial({ name: 'canopy-glass', color: 0x8eaaff, metalness: 0.95, roughness: 0.02, clearcoat: 1, clearcoatRoughness: 0.01, envMapIntensity: 2.0 }); glass.userData.txSurface = false;
+  const dark = new THREE.MeshStandardMaterial({ name: 'intake-dark-metal', color: 0x23252c, roughness: 0.6, metalness: 0.5 });
+  const steel = new THREE.MeshStandardMaterial({ name: 'cast-steel-gear', color: 0xb4b8c0, roughness: 0.35, metalness: 1 });
+  const rubber = new THREE.MeshStandardMaterial({ name: 'tyre-rubber', color: 0x24252a, roughness: 0.9 });
+  const blade = new THREE.MeshStandardMaterial({ name: 'rotor-blade-paint', color: 0x30333a, roughness: 0.5, metalness: 0.3 });
+  const tipM = new THREE.MeshStandardMaterial({ name: 'blade-tip-paint', color: 0xd8b44a, roughness: 0.5, transparent: true, opacity: 0.6 });
+  const bladeBlur = new THREE.MeshStandardMaterial({ name: 'rotor-blade-paint-moving', color: 0x30333a, roughness: 0.5, metalness: 0.3, transparent: true, opacity: 0.55, depthWrite: false });
+  /* the hull: one lofted skin */
+  const hull = surf(THREE, -9.9, 5.56, -Math.PI, Math.PI, 150, 72, 0, paint, false); hull.userData.txBevel = false; hull.material.side = THREE.FrontSide; g.add(hull);
+  /* the walkway on the roof and a darker anti glare panel ahead of the windshield */
+  const ag = surf(THREE, 4.45, 5.05, 60 * D, 120 * D, 6, 10, 0.006, paintDk, false); g.add(ag);
+  /* canopy: four faceted windshield panes, two cockpit side windows each side, cabin windows */
+  const panes = [];
+  panes.push(surf(THREE, 3.62, 4.42, 34 * D, 146 * D, 1, 4, 0.012, glass, true));
+  for (const sg of [1, -1]) {
+    const a0 = sg > 0 ? 4 * D : 140 * D, a1 = sg > 0 ? 40 * D : 176 * D;
+    panes.push(surf(THREE, 2.75, 3.55, a0, a1, 2, 3, 0.012, glass, true));
+    const b0 = sg > 0 ? -18 * D : 162 * D, b1 = sg > 0 ? 2 * D : 198 * D;
+    const c0 = sg > 0 ? 8 * D : 146 * D, c1 = sg > 0 ? 34 * D : 172 * D;
+    panes.push(surf(THREE, 0.55, 1.45, c0, c1, 1, 2, 0.012, glass, true));            /* cabin door window */
+    panes.push(surf(THREE, 1.85, 2.35, c0, c1, 1, 2, 0.012, glass, true));            /* gunner window */
+  }
+  panes.forEach((p) => g.add(p));
+  /* canopy frame: posts between the windshield facets and the frame round each window */
+  for (const a of [34, 62, 90, 118, 146]) g.add(seam(THREE, [hullPt(3.6, a * D, 0.02), hullPt(4.0, a * D, 0.02), hullPt(4.44, a * D, 0.02)], 0.028, frameM));
+  for (const z of [3.6, 4.44]) { const pts = []; for (let a = 4; a <= 176; a += 6) pts.push(hullPt(z, a * D, 0.02)); g.add(seam(THREE, pts, 0.03, frameM)); }
+  for (const z of [2.74, 3.56]) for (const sg of [1, -1]) { const pts = []; for (let a = -18; a <= 42; a += 6) pts.push(hullPt(z, (sg > 0 ? a : 180 - a) * D, 0.018)); g.add(seam(THREE, pts, 0.022, frameM)); }
+  /* panel seams: door outlines, a ring at the boom joint and one down the boom */
+  const ring = (z, a0, a1, r) => { const pts = []; for (let a = a0; a <= a1; a += 5) pts.push(hullPt(z, a * D, 0.006)); g.add(seam(THREE, pts, r || 0.012, seamM)); };
+  const along = (th, z0, z1) => { const pts = []; for (let z = z0; z <= z1 + 1e-6; z += (z1 - z0) / 10) pts.push(hullPt(z, th * D, 0.006)); g.add(seam(THREE, pts, 0.012, seamM)); };
+  for (const sg of [1, -1]) {
+    const A = (a) => sg > 0 ? a : 180 - a;
+    /* the cabin door, slid shut: front and rear edges, top and bottom rails */
+    ring(-0.15, ...(sg > 0 ? [-40, 48] : [132, 220])); ring(1.62, ...(sg > 0 ? [-40, 48] : [132, 220]));
+    along(A(48), -0.15, 1.62); along(A(-40), -0.15, 1.62);
+    /* the cockpit door edges */
+    ring(2.62, ...(sg > 0 ? [-30, 44] : [136, 210])); along(A(-30), 2.62, 3.62);
+    /* the lower fuselage access panels */
+    along(A(-58), -2.2, 3.4);
+  }
+  ring(-2.55, -180, 180, 0.014); ring(-6.2, -180, 180, 0.012); ring(-8.7, -180, 180, 0.012); along(90, -2.4, 3.4);
+  /* the engine deck: a transmission fairing, two engine cowlings with dark intakes ahead and exhausts turned outward aft */
+  const fair = TXT.roundedBox(1.36, 0.52, 4.6, 0.24, paint); fair.position.set(0, 1.55, -0.15); g.add(fair);
+  const hump = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 24), paint); hump.scale.set(0.5, 0.42, 1.7); hump.position.set(0, 1.4, -2.9); g.add(hump);
+  for (const sg of [1, -1]) {
+    const prof = [[0.001, -1.95], [0.2, -1.9], [0.33, -1.6], [0.37, -1.0], [0.37, 0.5], [0.34, 0.9], [0.3, 1.02]].map((p) => new THREE.Vector2(p[0], p[1]));
+    const lg = new THREE.LatheGeometry(prof, 40); lg.rotateX(Math.PI / 2);
+    const nac = new THREE.Mesh(lg, paint); nac.position.set(sg * 0.6, 1.66, -0.3); g.add(nac);
+    const lip = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.045, 12, 36), steel); lip.position.set(sg * 0.6, 1.66, 0.74); g.add(lip);
+    const mouth = new THREE.Mesh(new THREE.CircleGeometry(0.26, 32), dark); mouth.position.set(sg * 0.6, 1.66, 0.725); g.add(mouth);
+    const ex = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.26, 0.9, 28, 1, true), dark); ex.material.side = THREE.DoubleSide;
+    ex.rotation.set(Math.PI / 2, 0, sg * 0.75); ex.position.set(sg * 0.95, 1.58, -2.15); g.add(ex);
+    const exr = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.035, 10, 30), steel); exr.rotation.set(0, sg * 0.75 + Math.PI / 2, 0); exr.rotation.order = 'YXZ'; exr.position.set(sg * 1.25, 1.58, -2.45); g.add(exr);
+    /* louvres along the cowling side */
+    for (let k = 0; k < 6; k++) { const lv = TXT.roundedBox(0.02, 0.04, 0.34, 0.01, seamM); lv.position.set(sg * 0.96, 1.72 - k * 0.0, -1.2 + k * 0.22); lv.position.y = 1.62; lv.rotation.z = sg * 0.2; g.add(lv); }
+  }
+  /* exhaust soot: a soft dark streak laid on the hull aft of each exhaust */
+  { const st = CH.canvasTex(THREE, 128, 64, (c, w, h) => { const gr = c.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.2, 'rgba(255,255,255,0.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h);
+      const v = c.createLinearGradient(0, 0, 0, h); v.addColorStop(0, 'rgba(0,0,0,1)'); v.addColorStop(0.5, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,1)'); c.globalCompositeOperation = 'destination-out'; c.fillStyle = v; c.fillRect(0, 0, w, h); });
+    st.colorSpace = THREE.NoColorSpace;
+    const soot = new THREE.MeshStandardMaterial({ name: 'exhaust-soot', color: 0x2a2530, roughness: 0.9, transparent: true, alphaMap: st, opacity: 0.75, depthWrite: false }); soot.userData.txSurface = false;
+    for (const sg of [1, -1]) { const a0 = sg > 0 ? 28 * D : 112 * D, a1 = sg > 0 ? 68 * D : 152 * D;
+      const m = surf(THREE, -2.3, -5.6, a0, a1, 24, 8, 0.01, soot, false); m.castShadow = false; m.renderOrder = 2; g.add(m); } }
+  /* mast, hub and four blades with a soft motion disc */
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.2, 0.75, 24), steel); mast.position.set(0, 2.15, 0.3); g.add(mast);
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.45, 0.32, 28), dark); hub.position.set(0, 2.55, 0.3); g.add(hub);
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.3, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), steel); cap.position.set(0, 2.7, 0.3); g.add(cap);
+  const rotor = new THREE.Group(); rotor.position.set(0, 2.6, 0.3); g.add(rotor);
+  for (let i = 0; i < 4; i++) {
+    const bl = new THREE.Group(); bl.rotation.y = (31 + i * 90) * D;
+    const b = TXT.roundedBox(7.5, 0.07, 0.53, 0.03, bladeBlur); b.position.x = 4.25; b.rotation.x = 0.06; bl.add(b);
+    const t = TXT.roundedBox(0.42, 0.075, 0.535, 0.03, tipM); t.position.set(8.0, -0.03, 0); bl.add(t);
+    bl.rotation.z = -0.02; rotor.add(bl);
+  }
+  const disc = new THREE.Mesh(new THREE.RingGeometry(0.7, 8.25, 96, 1), new THREE.MeshBasicMaterial({ name: 'rotor-disc-blur', color: 0x2a2f48, transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide }));
+  disc.material.userData.txSurface = false; disc.rotation.x = -Math.PI / 2; rotor.add(disc);
+  /* the swept tail pylon, the stabilator, the canted tail rotor on the right */
+  const fin = new THREE.Shape(); fin.moveTo(-8.55, 0.8); fin.lineTo(-9.95, 0.9); fin.lineTo(-10.75, 3.05); fin.lineTo(-10.15, 3.15); fin.lineTo(-9.2, 1.1); fin.lineTo(-8.55, 0.8);
+  const fg = new THREE.ExtrudeGeometry(fin, { depth: 0.24, bevelEnabled: true, bevelSize: 0.06, bevelThickness: 0.06, bevelSegments: 3, curveSegments: 4 });
+  fg.translate(0, 0, -0.12); fg.rotateY(-Math.PI / 2);
+  const finM = new THREE.Mesh(fg, paint); g.add(finM);
+  const stab = TXT.roundedBox(4.3, 0.08, 0.95, 0.04, paint); stab.position.set(0, 0.85, -9.6); stab.rotation.x = 0.04; g.add(stab);
+  const tr = new THREE.Group(); tr.position.set(-0.32, 2.45, -10.25); tr.rotation.z = 0.35; g.add(tr);
+  const thub = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 0.25, 18), steel); thub.rotation.z = Math.PI / 2; tr.add(thub);
+  const tdisc = new THREE.Mesh(new THREE.CircleGeometry(1.65, 48), new THREE.MeshBasicMaterial({ name: 'tail-disc-blur', color: 0x2a2f48, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide }));
+  tdisc.material.userData.txSurface = false; tdisc.rotation.y = Math.PI / 2; tdisc.position.x = -0.13; tr.add(tdisc);
+  for (let k = 0; k < 4; k++) { const tb = TXT.roundedBox(0.03, 1.55, 0.2, 0.012, new THREE.MeshStandardMaterial({ name: 'tail-blade-blur', color: 0x30333a, transparent: true, opacity: 0.35 })); const tg = new THREE.Group(); tb.position.y = 0.78; tg.add(tb); tg.rotation.x = k * Math.PI / 2 + 0.5; tg.position.x = -0.13; tr.add(tg); }
+  /* fixed gear: main wheels on trailing struts, a tail wheel under the boom */
+  for (const sg of [1, -1]) {
+    const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.24, 30), rubber); wh.rotation.z = Math.PI / 2; wh.position.set(sg * 1.42, -1.42, 2.55); g.add(wh);
+    const hb = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.26, 20), steel); hb.rotation.z = Math.PI / 2; hb.position.set(sg * 1.42, -1.42, 2.55); g.add(hb);
+    g.add(seam(THREE, [[sg * 1.0, -0.55, 2.9], [sg * 1.3, -1.0, 2.75], [sg * 1.42, -1.42, 2.55]], 0.07, steel));
+    g.add(seam(THREE, [[sg * 1.08, -0.7, 1.9], [sg * 1.42, -1.42, 2.55]], 0.06, steel));
+    const step = TXT.roundedBox(0.08, 0.05, 0.5, 0.02, dark); step.position.set(sg * 1.25, -0.72, 3.2); g.add(step);
+  }
+  g.add(seam(THREE, [[0, 0.4, -7.5], [0, -0.05, -7.75], [0, -0.3, -7.85]], 0.05, steel));
+  const tw = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.14, 22), rubber); tw.rotation.z = Math.PI / 2; tw.position.set(0, -0.36, -7.85); g.add(tw);
+  /* a chin sensor ball, a wire cutter above the windshield, aerials, nav lights */
+  const tur = new THREE.Mesh(new THREE.SphereGeometry(0.24, 28, 20), paintDk); tur.position.set(0, -0.62, 4.75); g.add(tur);
+  const lens = new THREE.Mesh(new THREE.SphereGeometry(0.1, 20, 14), glass); lens.position.set(0, -0.64, 4.95); g.add(lens);
+  const wc = TXT.roundedBox(0.05, 0.75, 0.08, 0.02, steel); wc.position.set(0, 1.35, 3.75); wc.rotation.x = -0.75; g.add(wc);
+  for (const [x, y, z] of [[0, 1.42, 2.2], [0, -0.9, -1.0], [0, 1.1, -5.4]]) { const an = TXT.roundedBox(0.035, 0.38, 0.2, 0.012, dark); an.position.set(x, y + (y > 0 ? 0.17 : -0.17), z); an.rotation.x = -0.35; g.add(an); }
+  const hook = TXT.roundedBox(0.5, 0.18, 0.7, 0.06, dark); hook.position.set(0, -0.9, 0.4); g.add(hook);
+  g.traverse((m) => { if (m.isMesh) { m.castShadow = !(m.material && m.material.transparent); m.receiveShadow = true; } });
+  g.userData.hookY = -0.99; g.userData.hookZ = 0.4;
+  return g;
+}
+
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "4 kinds of craft", counter: "04 / 09", src: "c1 c8", fit: { min: 52, max: 66, maxLines: 3 } });
+
+  /* ---- HONEST: one route per kind of craft, the kinds counted against FIG ---- */
+  const FIG = window.FIG;
+  if (!(Number.isInteger(FIG.craft_kinds) && FIG.craft_kinds > 0)) throw new Error('craft_kinds is not a count: ' + FIG.craft_kinds);
+  const KINDS = [
+    { kind: 'drone', flies: true }, { kind: 'fixed_wing', flies: true },
+    { kind: 'helicopter', flies: true }, { kind: 'ground_vehicle', flies: false }
+  ];
+  if (KINDS.length !== FIG.craft_kinds) throw new Error('drawn kinds ' + KINDS.length + ' != FIG.craft_kinds ' + FIG.craft_kinds);
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.5, far: 6000 });
+  const rng = CH.rng(CH.SEED + 4);
+  const shadowAll = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+
+  /* ---- CAMERA first, so every craft can be placed where the composition wants it ---- */
+  const look = CH.aim(THREE, R, TXT, FROM, [0, 0, 0], TARGET_AT[0], TARGET_AT[1], FOV);
+  TXT.frame(R, { fov: FOV, from: FROM, look });
+  R.camera.updateMatrixWorld(true);
+  /* the world point at height h under design px (sx, sy) */
+  const at = (sx, sy, h) => {
+    const v = new THREE.Vector3(sx / 1080 * 2 - 1, 1 - sy / 1350 * 2, 0.5).unproject(R.camera), o = R.camera.position;
+    const d = v.sub(o).normalize(); if (d.y >= -1e-4 && h < o.y) throw new Error('ray at ' + sx + ',' + sy + ' never comes down to ' + h);
+    const t = (h - o.y) / d.y; return [o.x + d.x * t, h, o.z + d.z * t];
+  };
+  /* the world point `d` metres out along the ray through design px (sx, sy) */
+  const atD = (sx, sy, d) => { const v = new THREE.Vector3(sx / 1080 * 2 - 1, 1 - sy / 1350 * 2, 0.5).unproject(R.camera), o = R.camera.position; const u = v.sub(o).normalize(); return [o.x + u.x * d, o.y + u.y * d, o.z + u.z * d]; };
+  const yawOf = (a, b) => Math.atan2(b[0] - a[0], b[2] - a[2]);
+
+  /* the far range goes cool in the distance: violet aerial haze under the cobalt, warm straw in the near field */
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2wonder, { clouds: 0.16, fogDensity: 0.0024, haze: 0x8c78f2, horizon: 0x7f8cff, zenith: 0x2a3fb8 }));
+  TXT.ground(R, { surface: 'grass', color: 0xb0954a, size: 5000, tile: 5, seed: 20261204 });
+
+  /* ---- THE STAKED TARGET: a ring of mown straw, a darker swath at its edge, flagged lath stakes round it ---- */
+  const mownTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    const r = CH.rng(441);
+    g.fillStyle = '#d8b765'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 16; i++) { g.fillStyle = i % 2 ? 'rgba(244,214,128,0.55)' : 'rgba(170,132,64,0.28)'; g.fillRect(i * w / 16, 0, w / 16, h); }
+    for (let k = 0; k < 9000; k++) { g.fillStyle = (r() < 0.5 ? 'rgba(120,90,40,' : 'rgba(255,236,170,') + (r() * 0.2).toFixed(2) + ')'; g.fillRect(r() * w, r() * h, 2 + r() * 3, 1 + r() * 2); }
+    const gr = g.createRadialGradient(w / 2, h / 2, w * 0.38, w / 2, h / 2, w * 0.5); gr.addColorStop(0, 'rgba(110,78,40,0)'); gr.addColorStop(0.8, 'rgba(110,78,40,0.55)'); gr.addColorStop(1, 'rgba(110,78,40,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  });
+  const mown = new THREE.MeshStandardMaterial({ name: 'mown-grass-turf', color: 0xffffff, map: mownTex, roughness: 0.95, metalness: 0, transparent: true, polygonOffset: true, polygonOffsetFactor: -2 });
+  { const cut = CH.canvasTex(THREE, 256, 256, (g, w) => { const gr = g.createRadialGradient(w / 2, w / 2, w * 0.4, w / 2, w / 2, w * 0.5); gr.addColorStop(0, '#fff'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, w); });
+    mown.alphaMap = cut; }
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(RING_R + 2.5, 96), mown); disc.rotation.x = -Math.PI / 2; disc.rotation.z = 0.3; disc.position.y = 0.03; disc.receiveShadow = false; R.scene.add(disc);
+  const NSTAKE = 18, stakes = new THREE.Group();
+  for (let i = 0; i < NSTAKE; i++) {
+    const a = i / NSTAKE * Math.PI * 2, s = K.make('lath_stake', { seed: 30 + i, flag: 0xff5e3a, tails: 2, scale: 1.7, lean: (rng() - 0.5) * 0.08 });
+    s.position.set(Math.cos(a) * RING_R, 0, Math.sin(a) * RING_R); s.rotation.y = rng() * 6.28; stakes.add(shadowAll(s));
+  }
+  for (const [x, z] of [[-2, -2], [2, -2], [2, 2], [-2, 2]]) { const s = K.make('lath_stake', { seed: 90 + x * 3 + z, flag: 0xff5e3a, tails: 3, scale: 1.9 }); s.position.set(x, 0, z); stakes.add(shadowAll(s)); }
+  R.scene.add(stakes);
+  /* the flagging tape strung round the ring, sagging a little between stakes, the same orange as the flags */
+  { const tape = K.mat('flagging-tape-vinyl', { color: 0xff6a3d, roughness: 0.5, metalness: 0 }, true);
+    for (let i = 0; i < NSTAKE; i++) {
+      const a0 = i / NSTAKE * Math.PI * 2, a1 = (i + 1) / NSTAKE * Math.PI * 2, pts = [];
+      for (let k = 0; k <= 8; k++) { const a = a0 + (a1 - a0) * k / 8, sag = Math.sin(Math.PI * k / 8) * 0.18; pts.push(new THREE.Vector3(Math.cos(a) * RING_R, 1.75 - sag, Math.sin(a) * RING_R)); }
+      const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.05, 6, false), tape); m.castShadow = true; R.scene.add(m);
+    }
+    for (const [p, q] of [[[-2, -2], [2, -2]], [[2, -2], [2, 2]], [[2, 2], [-2, 2]], [[-2, 2], [-2, -2]]]) {
+      const pts = [new THREE.Vector3(p[0], 1.95, p[1]), new THREE.Vector3((p[0] + q[0]) / 2, 1.8, (p[1] + q[1]) / 2), new THREE.Vector3(q[0], 1.95, q[1])];
+      const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 8, 0.05, 6, false), tape); m.castShadow = true; R.scene.add(m);
+    } }
+
+  /* ---- THE ROAD across the near field, and the engines ---- */
+  const roadL = at(-200, 1318, 0), roadR = at(1280, 1300, 0), roadMid = [(roadL[0] + roadR[0]) / 2, 0, (roadL[2] + roadR[2]) / 2];
+  const road = K.make('caliche_road', { seed: 4, length: Math.hypot(roadR[0] - roadL[0], roadR[2] - roadL[2]) + 60, width: 4.6, curve: 0.08, ground: 0xb8944e });
+  road.position.set(roadMid[0], 0, roadMid[2]); road.rotation.y = yawOf(roadL, roadR); TXT.add(R, road);
+
+  /* engine 1 has left the road for the ring: its tracks run from the road through the grass to its wheels */
+  const e1 = at(905, 990, 0), e1Toward = [e1[0] * 0.2, 0, e1[2] * 0.2];
+  const eng1 = K.make('brush_engine', { color: 0xe9e2d4, tank: 0xc23a26, lights: true, seed: 11 });
+  eng1.position.set(e1[0], 0, e1[2]); eng1.rotation.y = yawOf(e1, e1Toward); TXT.add(R, eng1); TXT.contact(R, eng1);
+  const trackStart = at(1120, 1280, 0);
+  const trackCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(trackStart[0], 0, trackStart[2]),
+    new THREE.Vector3((trackStart[0] + e1[0]) / 2 - 1.0, 0, (trackStart[2] + e1[2]) / 2 + 0.6), new THREE.Vector3(e1[0] + (trackStart[0] - e1[0]) * 0.12, 0, e1[2] + (trackStart[2] - e1[2]) * 0.12)
+  ]);
+  const rut = K.mat('tyre-rut-dirt', { color: 0x7d5632, roughness: 1, metalness: 0, polygonOffset: true, polygonOffsetFactor: -4 }, true);
+  const ribbon = (curve, off, w) => {
+    const N = 90, pos = [], idx = [];
+    for (let i = 0; i <= N; i++) {
+      const t = i / N, p = curve.getPoint(t), tg = curve.getTangent(t), nx = -tg.z, nz = tg.x, l = Math.hypot(nx, nz) || 1;
+      for (const s of [-1, 1]) { const o = off + s * w / 2; pos.push(p.x + nx / l * o, 0.07, p.z + nz / l * o); }
+      if (i < N) { const b = i * 2; idx.push(b, b + 1, b + 2, b + 1, b + 3, b + 2); }
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, rut); m.receiveShadow = true; m.userData.txBevel = false; R.scene.add(m); return m;
+  };
+  ribbon(trackCurve, -0.86, 0.42); ribbon(trackCurve, 0.86, 0.42);
+  const ROUTES = { ground_vehicle: trackCurve };
+
+  /* engine 2 on the road, the ground crew on the verge beside it, backs to the lens, faces to the ring */
+  const e2 = at(165, 875, 0);
+  const eng2 = K.make('brush_engine', { color: 0xe9e2d4, tank: 0xc23a26, lights: true, seed: 12 });
+  eng2.position.set(e2[0], 0, e2[2]); eng2.rotation.y = yawOf(roadL, roadR) - 0.04; TXT.add(R, eng2); TXT.contact(R, eng2);
+  /* engine 2's ruts, pressed through the grass from the left edge to its tailgate */
+  const e2Yaw = eng2.rotation.y, e2Rear = [e2[0] - Math.sin(e2Yaw) * 3.4, 0, e2[2] - Math.cos(e2Yaw) * 3.4], t2Start = at(250, 1285, 0), t2Mid = at(70, 1090, 0);
+  const track2 = new THREE.CatmullRomCurve3([new THREE.Vector3(t2Start[0], 0, t2Start[2]), new THREE.Vector3(...t2Mid),
+    new THREE.Vector3(e2Rear[0] - Math.sin(e2Yaw) * 4, 0, e2Rear[2] - Math.cos(e2Yaw) * 4), new THREE.Vector3(...e2Rear)]);
+  ribbon(track2, -0.86, 0.42); ribbon(track2, 0.86, 0.42);
+  ROUTES.ground_vehicle_2 = track2;
+  const crew = [[-3.4, -3.2, 'stand'], [-1.6, -3.9, 'point'], [0.4, -3.6, 'stand'], [2.2, -3.1, 'hands_on_hips']];
+  crew.forEach(([dx, dz, pose], i) => {
+    const p = K.make('person', { role: 'worker', seed: 40 + i, pose, toward: 1, hat: 'hard', hatColor: i % 2 ? 0xf6c43a : 0xf2efe6, shirt: 0xf2b72c, trousers: 0x55603a, vest: false });
+    p.position.set(e2[0] + dx, 0, e2[2] + dz); p.rotation.y = yawOf([e2[0] + dx, 0, e2[2] + dz], [0, 0, 0]) + (rng() - 0.5) * 0.2;
+    TXT.add(R, p); TXT.contact(R, p);
+  });
+
+  /* ---- THE FLYING CRAFT. Each mint line starts at its own craft and ends on the staked centre post, nothing past it ---- */
+  const POST_SCALE = 2.6;
+  { const post = K.make('lath_stake', { seed: 77, flag: 0xff5e3a, tails: 3, scale: POST_SCALE }); post.position.set(0, 0, 0); R.scene.add(shadowAll(post)); }
+  const POST_HEAD = [0, 1.24 * POST_SCALE * 0.9, 0];
+  const P = POST_HEAD.slice();                        /* the head of the centre stake */
+  const KA = KEY.az * Math.PI / 180, KE = KEY.el * Math.PI / 180, SUN = [Math.sin(KA) * Math.cos(KE), Math.sin(KE), Math.cos(KA) * Math.cos(KE)];
+  /* a gentle arc from a craft to the post: bowed sideways by `side` m and lifted by `lift` m at its middle */
+  const arc = (s0, side, lift) => {
+    const dx = P[0] - s0[0], dz = P[2] - s0[2], l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l, pts = [];
+    for (let k = 0; k <= 6; k++) { const t = k / 6, b = Math.sin(Math.PI * t) * (1 - t);   /* the bow dies before the post, so each line comes straight in */
+      pts.push([s0[0] + dx * t + nx * side * b, s0[1] + (P[1] - s0[1]) * t + lift * b, s0[2] + dz * t + nz * side * b]); }
+    return pts;
+  };
+  /* a soft violet shadow where the key throws a flying craft onto the grass */
+  const blobTex = CH.canvasTex(THREE, 128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 4, 64, 64, 62); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
+  /* resolved after the rig, along the key's own direction, so a blob always lies where the key throws the craft */
+  const PENDING = [];
+  const groundShadow = (pos, w, d, yaw) => { PENDING.push([pos, w, d, yaw]); };
+  const castShadows = () => {
+    let key = null; R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow && !key) key = l; });
+    if (!key) throw new Error('no key light to cast the craft shadows');
+    const L = key.position.clone().sub(key.target.position).normalize();
+    PENDING.forEach(([pos, w, d, yaw]) => {
+      const t = pos[1] / L.y, x = pos[0] - L.x * t, z = pos[2] - L.z * t;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ name: 'cast-shadow-glow', map: blobTex, color: 0x3a1c78, transparent: true, opacity: 0.55, depthWrite: false }));
+      m.material.userData.txSurface = false; m.userData.txBevel = false; m.rotation.x = -Math.PI / 2; m.rotation.z = yaw || 0; m.position.set(x, 0.12, z); m.renderOrder = 2; R.scene.add(m);
+    });
+  };
+
+  /* a path starts just off its craft, along its line to the post, never plugged into the airframe */
+  const offCraft = (c, d, dy) => { const v = [P[0] - c[0], P[1] - c[1], P[2] - c[2]], l = Math.hypot(...v); d = Math.min(d, l * 0.3); return [c[0] + v[0] / l * d, c[1] + v[1] / l * d + (dy || 0), c[2] + v[2] / l * d]; };
+
+  /* the first point along the line to the post that clears the craft's own bounds by a margin */
+  const clearOf = (g, c, dy) => { g.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(g).expandByScalar(0.6), v = new THREE.Vector3(P[0] - c[0], P[1] - c[1], P[2] - c[2]), l = v.length(); v.normalize();
+    for (let d = 0.5; d < l * 0.7; d += 0.25) { const q = new THREE.Vector3(c[0], c[1] + (dy || 0) * d / l, c[2]).addScaledVector(v, d); if (!bb.containsPoint(q)) return q.toArray(); }
+    throw new Error('no clear start for a path off its craft'); };
+  /* helicopter: frame 3's unmarked grey airframe, main rotor blades over a soft motion disc, glass that reflects sky, no crew drawn */
+  const heliAt = at(345, 610, 8);
+  const heli = buildHawk(THREE, TXT, K);
+  heli.traverse((m) => { if (m.isMesh && m.material && m.material.name === 'airframe-paint') { m.material.color.set(0x4b515b); m.material.roughness = 0.82; m.material.metalness = 0; m.material.clearcoat = 0; m.material.envMapIntensity = 0.45; } });
+  /* the main blades stay solid so the renderer never drops them; the motion reads from the disc under them */
+  heli.traverse((m) => { if (m.isMesh && m.material && /rotor-blade-paint-moving|blade-tip-paint/.test(m.material.name)) { m.material.transparent = false; m.material.opacity = 1; m.material.depthWrite = true; m.castShadow = true; }
+    if (m.isMesh && m.material && m.material.name === 'rotor-disc-blur') m.material.opacity = 0.2; });
+  { /* UH-60 family refinements on frame 3's airframe: no outline strokes, tinted glass, a drooped nose, a faired mast */
+    heli.traverse((m) => { if (!m.isMesh || !m.material) return; const n = m.material.name;
+      if (n === 'panel-seam') m.visible = false;
+      if (n === 'canopy-frame-paint') { m.material.color.set(0x7c828d); m.material.roughness = 0.5; }
+      if (n === 'canopy-glass') { m.material.color.set(0x5a6f96); m.material.metalness = 0.6; m.material.roughness = 0.03; m.material.envMapIntensity = 1.5; m.material.clearcoat = 1; } });
+    /* no loose dark chips: the small dark boxes (aerials, cargo hook, steps) go; intakes and exhausts stay */
+    heli.children.forEach((m) => { if (m.isMesh && m.material && m.material.name === 'intake-dark-metal' && !/Circle|Cylinder|Torus/.test(m.geometry.type)) m.visible = false; });
+    /* the nose droops: every unrotated part ahead of the cockpit door is bent down with distance forward */
+    const droop = (z) => z > 2.4 ? -0.07 * (z - 2.4) * (z - 2.4) : 0;
+    heli.children.forEach((m) => { if (!m.isMesh || m.rotation.x || m.rotation.y || m.rotation.z) return;
+      m.geometry.computeBoundingBox(); if (m.geometry.boundingBox.max.z + m.position.z < 2.4) return;
+      const g = m.geometry.clone(), pa = g.attributes.position;
+      for (let i = 0; i < pa.count; i++) pa.setY(i, pa.getY(i) + droop(pa.getZ(i) + m.position.z));
+      pa.needsUpdate = true; g.computeVertexNormals(); m.geometry = g; });
+    heli.children.forEach((m) => { if (m.isMesh && (m.rotation.x || m.rotation.z) && m.position.z > 2.4) m.position.y += droop(m.position.z); });
+    /* the faired mast: a smooth paint fairing from the transmission deck up round the mast to the hub */
+    const paintM = heli.children.find((m) => m.isMesh && m.material && m.material.name === 'airframe-paint').material;
+    const prof = [[0.62, 1.78], [0.58, 1.95], [0.42, 2.15], [0.26, 2.32], [0.2, 2.4]].map((q) => new THREE.Vector2(q[0], q[1]));
+    const fair = new THREE.Mesh(new THREE.LatheGeometry(prof, 36), paintM); fair.position.set(0, 0, 0.3); fair.scale.set(1, 1, 1.25); fair.castShadow = true; heli.add(fair); }
+  const hYaw = yawOf(heliAt, P);
+  heli.position.set(heliAt[0], heliAt[1], heliAt[2]); heli.rotation.order = 'YXZ'; heli.rotation.y = hYaw; heli.rotation.x = 0.08;
+  R.scene.add(heli);
+  { const rot = heli.children.filter((c) => c.isGroup && Math.abs(c.position.y - 2.6) < 0.01);
+    if (rot.length !== 1 || rot[0].children.length < 5) throw new Error('the main rotor is missing its blades'); }
+  heli.updateMatrixWorld(true);
+  const heliPts = arc(heli.localToWorld(new THREE.Vector3(0, heli.userData.hookY - 0.05, heli.userData.hookZ)).toArray(), 0, 0);
+
+  /* fixed wing VTOL: banking in from the right, its line from the nose to the post */
+  const V_SCALE = 1.3, vAt = atD(880, 560, 70);
+  const vtol = K.make('vtol_drone', { seed: 5, span: 3.4, color: 0xf1ece2, blur: 1, lights: true, glow: true });
+  vtol.scale.setScalar(V_SCALE);
+  const vYaw = yawOf(vAt, P);
+  vtol.position.set(vAt[0], vAt[1], vAt[2]); vtol.rotation.order = 'YXZ'; vtol.rotation.y = vYaw; vtol.rotation.x = 0.1; vtol.rotation.z = 0.22;
+  TXT.add(R, shadowAll(vtol)); vtol.updateMatrixWorld(true);
+  const vPts = arc(vtol.localToWorld(new THREE.Vector3(0, 0.08, 0)).toArray(), 4, 1);
+
+  /* hexacopter drone near the lens, its line from its underside down to the post */
+  const D_SCALE = 1.6, dAt = atD(905, 735, 21);
+  const drone = K.make('survey_drone', { color: 0xd9662a, arms: 6, blur: 0.9, gimbal: 50, lights: true });
+  drone.scale.setScalar(D_SCALE);
+  drone.position.set(dAt[0], dAt[1], dAt[2]); drone.rotation.order = 'YXZ'; drone.rotation.y = yawOf(dAt, P); drone.rotation.x = 0.12;
+  TXT.add(R, drone);
+  drone.updateMatrixWorld(true); const dPts = arc(drone.localToWorld(new THREE.Vector3(0, 0.1, 0)).toArray(), -1.5, 0.5);
+  /* a second survey drone, out over the left of the range, on its own line to the post ("drones", plural) */
+  const d2At = atD(115, 742, 40);
+  const drone2 = K.make('survey_drone', { color: 0xe2a12e, arms: 4, blur: 0.9, gimbal: 40, lights: true });
+  drone2.scale.setScalar(D_SCALE);
+  drone2.position.set(d2At[0], d2At[1], d2At[2]); drone2.rotation.order = 'YXZ'; drone2.rotation.y = yawOf(d2At, P); drone2.rotation.x = 0.1;
+  TXT.add(R, drone2);
+  drone2.updateMatrixWorld(true); const d2Pts = arc(drone2.localToWorld(new THREE.Vector3(0, 0.1, 0)).toArray(), 1.5, 0.6);
+
+  [drone, drone2, vtol].forEach((g) => g.traverse((m) => { if (m.isMesh && m.material && m.material.transparent) m.castShadow = false; }));
+  mown.userData.txSurface = false;
+  /* THE PATH RULE: a thin tapered emissive ribbon, nothing at its tail by the craft, full by the post, a soft round end */
+  const ribbonPath = (pts, r) => {
+    const curve = new THREE.CatmullRomCurve3(pts.map((q) => new THREE.Vector3(...q))), SEG = 160, RAD = 10;
+    const geo = new THREE.TubeGeometry(curve, SEG, r, RAD, false), pos = geo.attributes.position, c = new THREE.Vector3(), v = new THREE.Vector3();
+    for (let i = 0; i <= SEG; i++) {
+      const t = i / SEG, k = Math.min(1, Math.pow(t / 0.22, 1.2)) * (t > 0.94 ? Math.sqrt(Math.max(0, 1 - (t - 0.94) / 0.06)) * 0.7 + 0.3 : 1);
+      curve.getPointAt(t, c);
+      for (let j = 0; j <= RAD; j++) { const n = i * (RAD + 1) + j; v.fromBufferAttribute(pos, n).sub(c).multiplyScalar(k).add(c); pos.setXYZ(n, v.x, v.y, v.z); }
+    }
+    pos.needsUpdate = true; geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, CH.accentMat(K)); m.castShadow = false; m.receiveShadow = false; m.userData.txBevel = false; m.userData.curve = curve; R.scene.add(m); return m;
+  };
+  /* an even width round tube from the craft's belly to the stake head, the chassis accent, nothing else mint */
+  const roundPath = (pts, r) => { const m = CH.path(THREE, R, pts, r, { seg: 160 }); m.userData.curve = m.geometry.parameters.path; m.userData.txBevel = false; return m; };
+  const tubes = [
+    { kind: 'helicopter', mesh: roundPath(heliPts, 0.1) },
+    { kind: 'fixed_wing', mesh: roundPath(vPts, 0.09) },
+    { kind: 'drone', mesh: roundPath(dPts, 0.06) },
+    { kind: 'drone', mesh: roundPath(d2Pts, 0.07) }
+  ];
+  /* every line ends just above the post and nothing runs on past it, and none starts inside its craft */
+  tubes.forEach((t) => { const e = t.mesh.userData.curve.getPoint(1); if (e.distanceTo(new THREE.Vector3(...P)) > 0.01) throw new Error(t.kind + ' line does not end on the centre stake'); });
+  [[heli, heliPts], [vtol, vPts], [drone, dPts], [drone2, d2Pts]].forEach(([g, pts]) => { const bb = new THREE.Box3().setFromObject(g).expandByScalar(0.3); if (!bb.containsPoint(new THREE.Vector3(...pts[0]))) throw new Error('a path does not start at its craft'); });
+  /* the counts the picture draws, read back and held to FIG */
+  const flying = KINDS.filter((k) => k.flies).map((k) => k.kind).sort().join(',');
+  /* one mint line per flying craft (two drones), and the kinds those lines and the tyre route stand for equal FIG */
+  if ([...new Set(tubes.map((t) => t.kind))].sort().join(',') !== flying) throw new Error('mint lines must cover every flying kind, got ' + tubes.map((t) => t.kind));
+  if (tubes.length !== 4) throw new Error('one mint line per flying craft: helicopter, fixed wing, two drones');
+  const routes = new Set(tubes.map((t) => t.kind)).size + (Object.keys(ROUTES).length > 0 ? 1 : 0);   /* the ruts are one kind, ground vehicles */
+  if (routes !== FIG.craft_kinds) throw new Error('kinds of route drawn ' + routes + ' != FIG.craft_kinds ' + FIG.craft_kinds);
+  const craft = [['helicopter', heli], ['vtol_drone', vtol], ['survey_drone', drone], ['brush_engine', eng1]].filter(([, g]) => g && g.isObject3D).map(([n]) => n);
+  if (new Set(craft).size !== FIG.craft_kinds) throw new Error('craft models of distinct kinds ' + new Set(craft).size + ' != ' + FIG.craft_kinds);
+  document.body.dataset.routes = String(routes);
+
+  /* ---- THE FIELD: straw grass near the lens, mesquite clumps, and the tree line under haze ---- */
+  /* the grass is pressed flat along every rut, so the tracks read through it */
+  const rutAvoid = []; [trackCurve, track2].forEach((c) => { const L = c.getLength(); for (let d = 0; d <= L; d += 0.8) { const q = c.getPointAt(d / L); rutAvoid.push([q.x - 1.5, q.z - 1.5, q.x + 1.5, q.z + 1.5]); } });
+  TXT.scatter(R, { kind: 'grass', count: 50000, area: [-70, -90, 70, 42], near: false, avoid: [[-RING_R - 1, -RING_R - 1, RING_R + 1, RING_R + 1]].concat(rutAvoid), scale: [0.7, 1.7], seed: 20261241,
+    colors: [0xd4b064, 0xc29a52, 0xe0c27a, 0xa88a48, 0xb8a05a], nearRadius: 70, clumping: 0.3 });
+  /* the far edge: irregular mottes of oak and mesquite at uneven spacing and depth, the deeper ones lost in the haze */
+  { const tr = CH.rng(5150); let x = -260;
+    while (x < 260) { x += 10 + tr() * 55; const n = 1 + Math.floor(tr() * tr() * 6), z0 = -110 - tr() * 75;
+      for (let k = 0; k < n; k++) { const kind = tr() < 0.65 ? 'live_oak' : 'mesquite', h = (kind === 'live_oak' ? 3.2 : 2.4) + tr() * (z0 > -140 ? 3 : 2.2);
+        const t = K.make(kind, { seed: 200 + Math.floor(x) + k * 7, height: h, spread: h * (1.4 + tr() * 0.9) });
+        t.position.set(x + (tr() - 0.5) * 7 * n ** 0.6, 0, z0 + (tr() - 0.5) * 8); t.rotation.y = tr() * 6.28; t.scale.y = 0.85 + tr() * 0.3; TXT.add(R, t); } } }
+  for (const [sx, sy] of []) {
+    const p = at(sx, sy, 0), t = K.make('mesquite', { seed: 300 + sx, height: 4 + rng() * 2, spread: 5 + rng() * 2 });
+    t.position.set(p[0], 0, p[2]); TXT.add(R, t); TXT.contact(R, t);
+  }
+
+  /* ---- KEY, from far left behind the ring ---- */
+  CH.KEY_SCALE = 1.25;
+  const spec = CH.rigSpec(W, 120, 4096); spec.key = Object.assign({}, spec.key, { radius: 3 });
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts([0, 0, 20], { distance: 300, shadowFar: 800, normalBias: 0.03 }), { light: KEY }));
+  CH.unacne(R, 0.03);
+  castShadows();
+  TXT.weather(R, { grime: 0.18, height: 0.6, mottle: 0.12, skip: [heli, vtol, drone, drone2] });
+
+  /* the type sits in the upper field over the hazed far range; the art keeps every craft and line below it */
+  CH.follow();
+  { const dk = document.querySelector('.dek').getBoundingClientRect();
+    const hy = Math.min(...heliPts.concat(vPts, dPts, d2Pts).map((p) => CH.project(THREE, R, p)[1]));
+    if (hy < dk.bottom + 30) throw new Error('a mint line rises into the type band: ' + Math.round(hy) + ' vs dek bottom ' + Math.round(dk.bottom)); }
+
+  /* develop by hand: the chassis develop seats each footer item in its own oval, which read as blotches here. The
+   * kicker and counter keep their seats; the footer sits on one graded wash across the whole bottom instead. */
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+  const cx = document.getElementById('art').getContext('2d'); cx.scale(2, 2); cx.drawImage(gl, 0, 0, 1080, 1350);
+  ['.kick', '.count'].forEach((sel) => CH.seat(cx, { sel, a: 0.52, fade: 90 }));
+  CH.seat(cx, { a: 0.5, fade: 240 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.8, height: 300 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>
