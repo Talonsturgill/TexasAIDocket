@@ -1,8 +1,8 @@
 {
   "_spec": 2,
-  "checked_at": "2026-12-10T23:29:06Z",
+  "checked_at": "2026-12-11T00:28:29Z",
   "provider": "Publisher RSS and Atom",
-  "response_sha256": "bc31b914392222ab50046660ed97187408d3233f35f490fa72d2aac594e42382",
+  "response_sha256": "b6c764666cec5ce334fe747e10206ddb0d09da9403b9965a1b93e7153f1ab229",
   "articles": [
     {
       "title": "Dallas-based Beck Technology hires Ideagen’s Krystal Truax as chief product officer, promotes 2 leaders",
@@ -33,13 +33,6 @@
       "feed": "https://dallasinnovates.com/feed/"
     },
     {
-      "title": "ERCOT wants data centers to publicly disclose project details",
-      "url": "https://feeds.texastribune.org/link/16799/17555900/texas-data-centers-water-electricty-noise-information",
-      "first_seen_at": "2026-12-03T23:41:34Z",
-      "summary": "The power grid operator wants to publish data centers’ water use, electricity demand and noise levels. Only six of more than 400 projects have agreed.",
-      "feed": "https://feeds.texastribune.org/feeds/main/"
-    },
-    {
       "title": "Texas Tech continues partnership with Nvidia as U.S. investigates company’s ties to China",
       "url": "https://feeds.texastribune.org/link/16799/17561959/texas-tech-nvidia-partnership-national-security",
       "first_seen_at": "2026-12-08T11:00:00Z",
@@ -55,7 +48,7 @@
     "feed": "https://dallasinnovates.com/feed/",
     "publisher": "Dallas Innovates",
     "coverage": 1,
-    "score": 0.202505,
+    "score": 0.196799,
     "priority": 1
   },
   "expires_at": "2026-12-15T16:11:23Z",
@@ -72,7 +65,7 @@
         "feed": "https://dallasinnovates.com/feed/",
         "publisher": "Dallas Innovates",
         "coverage": 1,
-        "score": 0.202505,
+        "score": 0.196799,
         "priority": 1
       },
       "stories": [
@@ -84,7 +77,7 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.202505,
+          "score": 0.196799,
           "priority": 1
         },
         {
@@ -95,7 +88,7 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.920653,
+          "score": 0.894709,
           "priority": 0
         },
         {
@@ -106,7 +99,7 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.876107,
+          "score": 0.851418,
           "priority": 0
         },
         {
@@ -117,7 +110,7 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.866544,
+          "score": 0.842125,
           "priority": 1
         },
         {
@@ -128,19 +121,8 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.174318,
+          "score": 0.169406,
           "priority": 1
-        },
-        {
-          "title": "ERCOT wants data centers to publicly disclose project details",
-          "url": "https://feeds.texastribune.org/link/16799/17555900/texas-data-centers-water-electricty-noise-information",
-          "first_seen_at": "2026-12-03T23:41:34Z",
-          "summary": "The power grid operator wants to publish data centers’ water use, electricity demand and noise levels. Only six of more than 400 projects have agreed.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.00786,
-          "priority": 4
         }
       ]
     },
@@ -503,15 +485,11 @@
   "feeds": [
     {
       "url": "https://dallasinnovates.com/feed/",
-      "status": "ok",
-      "items": 20,
-      "sha256": "d1916e39426dcb1b1fa572d9b9828ba1e620dbd1c9d288bfec637faabe7e80d3"
+      "status": "not_modified"
     },
     {
       "url": "https://feeds.texastribune.org/feeds/main/",
-      "status": "ok",
-      "items": 20,
-      "sha256": "303e24ce593466b68acc29f7243d04e0346717bc0f3f95f9dcbdc1b359dffc04"
+      "status": "not_modified"
     },
     {
       "url": "https://www.datacenterdynamics.com/en/rss/",
@@ -528,13 +506,11 @@
       "url": "https://openai.com/news/rss.xml",
       "status": "ok",
       "items": 1457,
-      "sha256": "926f4cf99d920093ebca7c96901cb8b46df33a1bee54cfb70b03affe3084c5fc"
+      "sha256": "e51e2017df63c2eb25355fa1e8973eed82734abb4fd21241b8454de87d652e15"
     },
     {
       "url": "https://blogs.nvidia.com/feed/",
-      "status": "ok",
-      "items": 18,
-      "sha256": "1d0d64779a84d3d97957a059acf34522867aaf381b446a235ad0fba2b2793a09"
+      "status": "not_modified"
     },
     {
       "url": "https://blog.google/technology/ai/rss/",
@@ -546,7 +522,7 @@
       "url": "https://siliconangle.com/feed/",
       "status": "ok",
       "items": 30,
-      "sha256": "456c19d2e11dd8d30257d3500221012bec03036f931e221bce155fbe7b370474"
+      "sha256": "9fddc97040ea4af726aac6167b8a4c487db1d64bbe0a21cc53bc6e9d1c5b326f"
     },
     {
       "url": "https://www.artificialintelligence-news.com/feed/",
@@ -560,9 +536,7 @@
     },
     {
       "url": "https://www.techspot.com/backend.xml",
-      "status": "ok",
-      "items": 30,
-      "sha256": "8cfc51c61cd4831d15aff3c27366b97fd2dd33296ba081ca95f96f770a2cc18b"
+      "status": "not_modified"
     },
     {
       "url": "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml",
@@ -576,27 +550,25 @@
     },
     {
       "url": "https://www.texasobserver.org/feed/",
-      "status": "ok",
-      "items": 10,
-      "sha256": "30e4cca92bd260399cd6f1a0db9101e401ad00246b536587601191e0ec85556c"
+      "status": "not_modified"
     }
   ],
   "feed_state": {
     "https://dallasinnovates.com/feed/": {
-      "ok_at": "2026-12-10T23:29:04Z",
-      "failures": 0,
-      "parser_version": 2,
-      "sha256": "d1916e39426dcb1b1fa572d9b9828ba1e620dbd1c9d288bfec637faabe7e80d3",
       "etag": "\"630119a1a8638750cdda6711552a54a3\"",
-      "last_modified": "Thu, 10 Dec 2026 22:35:56 GMT"
+      "last_modified": "Thu, 10 Dec 2026 22:35:56 GMT",
+      "failures": 0,
+      "ok_at": "2026-12-11T00:28:28Z",
+      "sha256": "d1916e39426dcb1b1fa572d9b9828ba1e620dbd1c9d288bfec637faabe7e80d3",
+      "parser_version": 2
     },
     "https://feeds.texastribune.org/feeds/main/": {
-      "ok_at": "2026-12-10T23:29:04Z",
-      "failures": 0,
-      "parser_version": 2,
-      "sha256": "303e24ce593466b68acc29f7243d04e0346717bc0f3f95f9dcbdc1b359dffc04",
       "etag": "\"6b1b1860-ae06\"",
-      "last_modified": "Thu, 10 Dec 2026 21:23:44 GMT"
+      "last_modified": "Thu, 10 Dec 2026 21:23:44 GMT",
+      "failures": 0,
+      "ok_at": "2026-12-11T00:28:28Z",
+      "sha256": "303e24ce593466b68acc29f7243d04e0346717bc0f3f95f9dcbdc1b359dffc04",
+      "parser_version": 2
     },
     "https://www.datacenterdynamics.com/en/rss/": {
       "last_modified": "Sun, 08 Nov 2026 23:12:23 GMT",
@@ -607,40 +579,40 @@
       "parser_version": 2
     },
     "https://news.mit.edu/rss/topic/artificial-intelligence2": {
-      "ok_at": "2026-12-10T23:29:04Z",
+      "ok_at": "2026-12-11T00:28:28Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "085c9b9604809b9b7299b050750760a355d969254ecfb55cdb5057fea2651a21",
-      "etag": "\"1796944936\"",
-      "last_modified": "Thu, 10 Dec 2026 23:22:16 GMT"
+      "etag": "\"1796947640\"",
+      "last_modified": "Fri, 11 Dec 2026 00:07:20 GMT"
     },
     "https://openai.com/news/rss.xml": {
-      "ok_at": "2026-12-10T23:29:04Z",
+      "ok_at": "2026-12-11T00:28:28Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "926f4cf99d920093ebca7c96901cb8b46df33a1bee54cfb70b03affe3084c5fc"
+      "sha256": "e51e2017df63c2eb25355fa1e8973eed82734abb4fd21241b8454de87d652e15"
     },
     "https://blogs.nvidia.com/feed/": {
-      "ok_at": "2026-12-10T23:29:04Z",
-      "failures": 0,
-      "parser_version": 2,
-      "sha256": "1d0d64779a84d3d97957a059acf34522867aaf381b446a235ad0fba2b2793a09",
       "etag": "\"502ac4cbb1e312dbda20257e9e85c7c1-gzip\"",
-      "last_modified": "Thu, 10 Dec 2026 17:00:35 GMT"
+      "last_modified": "Thu, 10 Dec 2026 17:00:35 GMT",
+      "failures": 0,
+      "ok_at": "2026-12-11T00:28:28Z",
+      "sha256": "1d0d64779a84d3d97957a059acf34522867aaf381b446a235ad0fba2b2793a09",
+      "parser_version": 2
     },
     "https://blog.google/technology/ai/rss/": {
-      "ok_at": "2026-12-10T23:29:04Z",
+      "ok_at": "2026-12-11T00:28:28Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "cbc11ca70c83b074da34a29acdb039320c7a55f87840a48a31e8324fbb9373c8"
     },
     "https://siliconangle.com/feed/": {
-      "ok_at": "2026-12-10T23:29:04Z",
+      "ok_at": "2026-12-11T00:28:28Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "456c19d2e11dd8d30257d3500221012bec03036f931e221bce155fbe7b370474",
-      "etag": "\"3e06fe8b737237bbe8f329f1272a0b23\"",
-      "last_modified": "Thu, 10 Dec 2026 23:20:09 GMT"
+      "sha256": "9fddc97040ea4af726aac6167b8a4c487db1d64bbe0a21cc53bc6e9d1c5b326f",
+      "etag": "\"6be74152d12a96120dad316896e97a40\"",
+      "last_modified": "Fri, 11 Dec 2026 00:27:02 GMT"
     },
     "https://www.artificialintelligence-news.com/feed/": {
       "etag": "\"cd8cbe1fef0e10c2eef0af3ac2847598\"",
@@ -661,32 +633,32 @@
       "parser_version": 2
     },
     "https://www.techspot.com/backend.xml": {
-      "ok_at": "2026-12-10T23:29:04Z",
+      "etag": "W/\"ea8b2488b565eb97712f7a2fefddd7b4\"",
       "failures": 0,
-      "parser_version": 2,
+      "ok_at": "2026-12-11T00:28:28Z",
       "sha256": "8cfc51c61cd4831d15aff3c27366b97fd2dd33296ba081ca95f96f770a2cc18b",
-      "etag": "W/\"ea8b2488b565eb97712f7a2fefddd7b4\""
+      "parser_version": 2
     },
     "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml": {
       "last_modified": "Thu, 10 Dec 2026 13:38:51 GMT",
       "failures": 0,
-      "ok_at": "2026-12-10T23:29:04Z",
+      "ok_at": "2026-12-11T00:28:28Z",
       "sha256": "390a4a3182be711377a10fc0dcff28e794d60616c9604d429ca6531beb3ae03c",
       "parser_version": 2
     },
     "https://www.tpr.org/index.rss": {
-      "ok_at": "2026-12-10T23:29:04Z",
+      "ok_at": "2026-12-11T00:28:28Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "028d66a39caedf5d8fe06c56118b8ddeacc85a058affd5e784d184a3a4da8ce9"
     },
     "https://www.texasobserver.org/feed/": {
-      "ok_at": "2026-12-10T23:29:04Z",
-      "failures": 0,
-      "parser_version": 2,
-      "sha256": "30e4cca92bd260399cd6f1a0db9101e401ad00246b536587601191e0ec85556c",
       "etag": "\"73a2d91027aaed06fffb806b8339accb\"",
-      "last_modified": "Thu, 10 Dec 2026 21:52:02 GMT"
+      "last_modified": "Thu, 10 Dec 2026 21:52:02 GMT",
+      "failures": 0,
+      "ok_at": "2026-12-11T00:28:28Z",
+      "sha256": "30e4cca92bd260399cd6f1a0db9101e401ad00246b536587601191e0ec85556c",
+      "parser_version": 2
     }
   }
 }
