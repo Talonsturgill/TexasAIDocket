@@ -2,6 +2,26 @@
   "media_base": "https://raw.githubusercontent.com/Talonsturgill/TexasAIDispatch/main",
   "videos": [
     {
+      "id": "2026-12-09-the-missing-flight-data",
+      "date": "2026-12-09",
+      "title": "The missing flight data",
+      "caption": "A Texas Tech team in Lubbock built tools for Army aircraft maintenance, and in testing its neural networks restored 37 percent of missing and corrupted flight data.",
+      "video": "/runs/2026-12-09/dispatch.mp4",
+      "poster": "/runs/2026-12-09/poster.png",
+      "video_mobile": "/runs/2026-12-09/dispatch-720.mp4",
+      "poster_thumb": "/runs/2026-12-09/poster-540.jpg",
+      "county": "Lubbock",
+      "beat": "aviation-maintenance",
+      "entities": [
+        "Texas Tech University",
+        "AVX Defense Technologies",
+        "U.S. Army",
+        "GAO",
+        "Lubbock",
+        "Fort Worth"
+      ]
+    },
+    {
       "id": "2026-12-08-eyes-up",
       "date": "2026-12-08",
       "title": "Eyes up",
