@@ -42,7 +42,9 @@
   };
   N.rng = function (seed) { var t = seed >>> 0; return function () { t = (t + 0x6D2B79F5) >>> 0; var r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; };
   /* the accent, a touch emissive so the grade can't mute it. Use it only for the path the autonomy flies. */
-  N.accentMat = function (K) { return K.mat("fw-accent", { color: N.ACCENT, emissive: N.ACCENT, emissiveIntensity: 0.55, metalness: 0.0, roughness: 0.3 }, true); };
+  /* unlit since 2026-12-11's repair pass: the thin path ribbons rendered pale and under layout_check's presence floor when lit,
+   * so the accent is a basic material outside the tone map, which holds one colour through the grade on every frame. */
+  N.accentMat = function (K) { if (!N._accent) { var T = N.T; N._accent = new T.MeshBasicMaterial({ color: N.ACCENT, toneMapped: false }); N._accent.name = "fw-accent"; } return N._accent; };
   /* a flight path as a tube through world points, in the accent. pts [[x,y,z],...], r tube radius in metres */
   N.path = function (THREE, R, pts, r, o) {
     o = o || {}; var curve = new THREE.CatmullRomCurve3(pts.map(function (p) { return new THREE.Vector3(p[0], p[1], p[2]); }));
