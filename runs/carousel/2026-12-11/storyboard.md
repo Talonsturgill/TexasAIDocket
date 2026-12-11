@@ -22,6 +22,17 @@ Base: THE PEOPLE. The release's own reason is a person on the ground watching an
 
 THE ACCENT is rotor tip mint #36F1CD and means ONE thing: the path the autonomy flies. It is drawn only as a flight path. Never fire, land, water, money, a label, a helmet, a tyre track, a light or the type.
 
+### Palette
+
+| token | hex | role |
+|---|---|---|
+| accent | #36F1CD | rotor tip mint, the path the autonomy flies, only |
+| cobalt | #1A2C92 | the zenith of every sky |
+| peach | #F2B48E | the horizon band |
+| honey | #E8B060 | the key light |
+| violet | #5B3FA8 | shadows and type washes, never black |
+| straw | #C4A258 | range grass and caliche |
+
 CONTINUITY: MOTIF_EVOLUTION, CAMERA_MOVE, VALUE_ARC
 1. MOTIF_EVOLUTION of the mint path: absent (1, 2), one path over the range (3), four converging (4), small on a screen (5), one route through five stations (6), filling frame 1's sky (7), a short trail behind a landed drone (8), ending on an empty pad (9).
 2. CAMERA_MOVE: the crew member and engine of frame 1 return small in frame 7's foreground, before and after, as the camera moves in on the drop. Eye height anchors 1, 3 and 9.
