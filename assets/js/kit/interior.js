@@ -5,7 +5,7 @@
  * is about, the laboratory bench (fly_vial, vial_tray, microcentrifuge_tube, microcentrifuge_rack,
  * petri_dish), the clinical cart (workstation_cart), and
  * the deposition room (pro_camcorder, bound_transcript), and the patient record (patient_wristband,
- * index_card_drawer), and paper by the ream (wrapped_ream, ream_pile).
+ * index_card_drawer, card_catalog), and paper by the ream (wrapped_ream, ream_pile).
  * Interior frames stand in a room built by TXT.interior; these models furnish it.
  * Every model: metres, y up, base on y = 0, FRONT faces +z (a dais faces its audience, a chair
  * faces the way its sitter looks, a rack shows its server fronts).
@@ -2883,14 +2883,14 @@ export function install(K, THREE, TXT) {
   }
   K.define('index_card_drawer', {
     size: [0.16, 0.11, 0.42],
-    options: { length: 0.4, blocks: 10, per: 10, flagged: 1, fill: 0.84, color: 0x3a3c42, divider: 0x6c675b, flag: 0xb4664f, flagFront: false },
-    note: 'A steel 3 by 5 index card drawer, drawn to illustrate: `length` m long with the front on +z, `blocks` blocks of `per` upright cards separated by pressboard guide cards whose tabs stand proud of the cards (`divider` hex), the card pitch DERIVED from the inside length so the blocks always fill `fill` of it and a count that cannot fit throws. The last `flagged` blocks (the first, nearest the front, with flagFront true) carry a folded flag on every card (`flag` hex). A follower plate on the rod holds the last block. The front is a bevelled panel with a label holder and a cup pull, in `color`. userData.blocks gives each block centre z, userData.flagged the flagged blocks, userData.top the card tops, userData.pitch the derived pitch.',
+    options: { length: 0.4, blocks: 10, per: 10, flagged: 1, fill: 0.84, color: 0x3a3c42, divider: 0x6c675b, flag: 0xb4664f, flagFront: false, veneer: null, pull: 'cup', hardware: 'nickel' },
+    note: 'A steel 3 by 5 index card drawer, drawn to illustrate: `length` m long with the front on +z, `blocks` blocks of `per` upright cards separated by pressboard guide cards whose tabs stand proud of the cards (`divider` hex), the card pitch DERIVED from the inside length so the blocks always fill `fill` of it and a count that cannot fit throws. The last `flagged` blocks (the first, nearest the front, with flagFront true) carry a folded flag on every card (`flag` hex). A follower plate on the rod holds the last block. The front is a bevelled panel with a label holder and a cup pull, in `color`; `veneer` (a hex) builds the body and front in oak veneer of that tone instead, pull `bar` swaps the cup for a bar pull on two posts, and hardware `brass` makes the lips, rod, holder and pull brass (card_catalog passes all three). userData.blocks gives each block centre z, userData.flagged the flagged blocks, userData.top the card tops, userData.pitch the derived pitch.',
     make(o, r) {
       const g = new THREE.Group(), Lz = Math.max(0.12, +o.length || 0.4), CW = 0.127, CH = 0.0762, CT = 0.00025;
       const wall = 0.0012, iw = CW + 0.008, ht = 0.06, blocks = Math.max(1, o.blocks | 0), per = Math.max(1, o.per | 0);
       const flagged = Math.max(0, Math.min(blocks, o.flagged | 0));
-      const steel = mat('icd-steel' + o.color, { color: o.color != null ? o.color : 0x3a3c42, roughness: 0.5, metalness: 0.35 });
-      const nickel = mat('icd-nickel', { color: 0xb9bcbf, roughness: 0.3, metalness: 0.85 });
+      const steel = o.veneer != null ? M.veneer(o.veneer) : mat('icd-steel' + o.color, { color: o.color != null ? o.color : 0x3a3c42, roughness: 0.5, metalness: 0.35 });
+      const nickel = o.hardware === 'brass' ? M.brass() : mat('icd-nickel', { color: 0xb9bcbf, roughness: 0.3, metalness: 0.85 });
       const stock = mat('icd-stock', { color: 0xd6cfbd, roughness: 0.9 });
       const face = mat('icd-face', { color: 0xffffff, roughness: 0.86, map: ltex('icd-face', paintIndexFace, {}, [256, 154]) });
       const press = mat('icd-press' + o.divider, { color: o.divider != null ? o.divider : 0x6c675b, roughness: 0.82 });
@@ -2909,8 +2909,14 @@ export function install(K, THREE, TXT) {
       const lh = new THREE.Group(); lh.position.set(0, FH * 0.64, fz + 0.0062); g.add(lh);
       rbox(0.064, 0.026, 0.0012, 0.0006, nickel, 0, -0.013, 0, lh);
       rbox(0.056, 0.019, 0.0006, 0.0002, mat('icd-labelcard', { color: 0xf0ebe0, roughness: 0.8 }), 0, -0.0095, 0.0009, lh);
-      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.05, 20, 1, false, 0, Math.PI), nickel);
-      cup.rotation.z = Math.PI / 2; cup.rotation.y = 0; cup.position.set(0, FH * 0.3, fz + 0.006); cup.scale.set(1, 1, 0.55); g.add(cup);
+      if (o.pull === 'bar') {
+        // no. 97 frame 9 replaced the cup, which read as a blurred second plate under the label holder, with this bar
+        rbox(0.056, 0.011, 0.012, 0.005, nickel, 0, FH * 0.3 - 0.0055, fz + 0.016, g);
+        [-1, 1].forEach((s) => rbox(0.008, 0.009, 0.012, 0.003, nickel, s * 0.024, FH * 0.3 - 0.0045, fz + 0.009, g));
+      } else {
+        const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.05, 20, 1, false, 0, Math.PI), nickel);
+        cup.rotation.z = Math.PI / 2; cup.rotation.y = 0; cup.position.set(0, FH * 0.3, fz + 0.006); cup.scale.set(1, 1, 0.55); g.add(cup);
+      }
       const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.0025, 0.0025, Lz - 0.004, 10), nickel);
       rod.rotation.x = Math.PI / 2; rod.position.y = 0.012; g.add(rod);
       // THE PITCH IS DERIVED. Inside length minus the follower's room, `fill` of it holding cards and guide gaps,
@@ -2961,6 +2967,110 @@ export function install(K, THREE, TXT) {
       rbox(CW - 0.006, CH * 0.8, 0.0015, 0.0006, steel, 0, 0, 0, fol);
       g.userData.keepOrigin = true; g.userData.blocks = centres; g.userData.flagged = flaggedZ;
       g.userData.top = +(0.003 + CH).toFixed(4); g.userData.pitch = +pitch.toFixed(5); g.userData.height = ht;
+      return g;
+    },
+  });
+
+  /* card_catalog (weekly machine pass 2026-12-11). Carousel no. 97 closed on the kit's index_card_drawer pulled out of
+   * a cabinet, and the kit had no cabinet, so frame 9 built one in its chassis: a single bay carcass no taller than the
+   * drawer, the drawer held up by two drop legs on runners that never touched it. The judges ranked it the deck's first
+   * artwork defect in round 1 ("a flat chunky drawer front on legs with no carcass") and again in round 3 ("a short
+   * drawer on posts ... FIX: a full-height carcass on the sweep, a long drawer"), and the integrity judge's last fix
+   * was "stand frame 9's cabinet on feet with contact and mate the runners to the drawer". The week's digest counted
+   * the themes this answers on five decks of five (primitive model where a kit model belongs, no contact where things
+   * meet the ground) and four of five (largest object unmodelled).
+   *
+   * So: a library card catalog at true size, `rows` x `cols` drawer bays in a carcass with sides, a back, a moulded top
+   * and a face frame, on a recessed plinth standing on four glides that meet the ground at y = 0. Every closed bay
+   * carries a front with a label holder (a BLANK card, never letters) and a bar pull. The `open` bay ([row, col], row 0
+   * at the top) is a real hollow lined by its neighbours' cores, and its drawer, built by index_card_drawer itself so its
+   * derived card pitch, blocks and flags come with it, is pulled `pull` of its length toward +z and carried on full
+   * extension side slides: an outer member on the bay wall, an intermediate member, and an inner member on the drawer's
+   * own side, so nothing under the drawer reaches the ground. A long drawer seen down its length from an eye over the
+   * front lip is the shot the judges asked for; `length` sets it. */
+  K.define('card_catalog', {
+    size: [0.53, 0.75, 0.73],
+    options: { rows: 6, cols: 3, open: [2, 1], pull: 0.62, length: 0.42, finish: 'oak', color: 0x8a5a32, hardware: 'brass', plinth: 0.1,
+      blocks: 8, per: 12, flagged: 0, fill: 0.86, divider: 0x9a8288, flag: 0xb4664f, flagFront: false },
+    note: 'A library card catalog cabinet at true size: `rows` x `cols` index card drawer bays (fronts 0.147 x 0.082 m) in a carcass with a moulded top, face frame and back, on a recessed plinth (`plinth` m) with four glides on the ground. finish oak (veneer in `color`) or steel (powder coat in `color`); hardware brass or nickel. Every closed bay has a front with a blank label card and a bar pull, seeded a millimetre or two ajar. `open` [row, col] (row 0 at the top, null for none) is a hollow bay whose drawer, an index_card_drawer `length` m long with `blocks`, `per`, `flagged`, `fill`, `divider`, `flag`, `flagFront` passed through, is pulled `pull` of its length out toward +z on full extension side slides mated to the drawer. userData.drawer is that drawer group (its userData.blocks, top and pitch are in the drawer\'s own coordinates, so read them through drawer.localToWorld), userData.open the bay, userData.lip the height of the drawer front\'s top edge above the ground, userData.pulled how far it is out and userData.drawerLen its length. Parts are named (cc-glide, cc-plinth, cc-side, cc-core, cc-front, cc-drawer, cc-slide-outer, cc-slide-mid, cc-slide-inner) so a deck can find them, and scripts/carousel/kit_catalog_check.mjs proves the drawer is carried by its slides and the cabinet stands on its glides.',
+    make(o, r) {
+      const g = new THREE.Group();
+      const rows = Math.max(1, Math.min(12, o.rows | 0)), cols = Math.max(1, Math.min(8, o.cols | 0));
+      const L = Math.max(0.2, +o.length || 0.42), P = Math.max(0.04, +o.plinth || 0.1);
+      // the drawer front's own size, read from index_card_drawer's construction (iw + 2 walls + 0.01, ht + 0.022)
+      const BW = 0.127 + 0.008 + 0.0024 + 0.01, BH = 0.06 + 0.022, BODY = 0.127 + 0.008 + 0.0024;
+      const STILE = 0.012, RAIL = 0.014, SIDE = 0.018, BACK = 0.012, FRAME = 0.02;
+      const PX = BW + STILE, PY = BH + RAIL;
+      const innerW = cols * PX + STILE, W = innerW + 2 * SIDE, D = L + 0.05;
+      const caseH = rows * PY + RAIL, top = P + caseH;
+      const oak = o.finish !== 'steel';
+      const body = oak ? M.veneer(o.color) : mat('cc-coat' + o.color, { color: o.color, roughness: 0.55, metalness: 0.2 });
+      const inside = mat('cc-inside' + o.color + oak, { color: new THREE.Color(o.color).multiplyScalar(oak ? 0.42 : 0.5).getHex(), roughness: 0.9 });
+      const hw = o.hardware === 'nickel' ? mat('icd-nickel', { color: 0xb9bcbf, roughness: 0.3, metalness: 0.85 }) : M.brass();
+      const slideM = mat('cc-slide', { color: 0xaeb2b6, roughness: 0.34, metalness: 0.9 });
+      const glide = M.rubber();
+      const fz = D / 2;   // the face frame's front plane
+      // THE PLINTH, recessed 0.03 behind the face and the sides, on four glides that meet the ground at y = 0
+      const GL = 0.012;
+      rbox(W - 0.03, P - GL, D - 0.05, 0.004, inside, 0, GL, -0.01, g).name = 'cc-plinth';
+      rbox(W - 0.02, 0.018, D - 0.03, 0.004, body, 0, P - 0.018, -0.005, g);
+      [-1, 1].forEach((sx) => [-1, 1].forEach((sz) => {
+        const c = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.019, GL, 20), glide);
+        c.name = 'cc-glide'; c.position.set(sx * (W / 2 - 0.04), GL / 2, sz * (D / 2 - 0.05) - 0.01); g.add(c);
+      }));
+      // THE CARCASS: two sides, a back, a moulded top in two steps
+      [-1, 1].forEach((sx) => { rbox(SIDE, caseH, D, 0.003, body, sx * (W / 2 - SIDE / 2), P, 0, g).name = 'cc-side'; });
+      rbox(W - 2 * SIDE, caseH, BACK, 0.002, body, 0, P, -D / 2 + BACK / 2, g);
+      rbox(W + 0.012, 0.012, D + 0.01, 0.004, body, 0, top, 0.001, g);
+      rbox(W + 0.026, 0.016, D + 0.02, 0.006, body, 0, top + 0.012, 0.004, g);
+      // THE FACE FRAME: rails between rows, stiles between columns
+      const x0 = -innerW / 2, yb = (row) => P + RAIL + (rows - 1 - row) * PY, xc = (col) => x0 + STILE + col * PX + BW / 2;
+      for (let i = 0; i <= rows; i++) rbox(innerW, RAIL, FRAME, 0.002, body, 0, P + i * PY, fz - FRAME / 2, g);
+      for (let j = 0; j <= cols; j++) rbox(STILE, caseH, FRAME, 0.002, body, x0 + STILE / 2 + j * PX, P, fz - FRAME / 2, g);
+      const open = Array.isArray(o.open) ? [Math.max(0, Math.min(rows - 1, o.open[0] | 0)), Math.max(0, Math.min(cols - 1, o.open[1] | 0))] : null;
+      // THE CORES behind the face frame, one block per bay so the open bay is a hollow lined by its neighbours
+      const coreD = D - BACK - FRAME, coreZ = -D / 2 + BACK + coreD / 2;
+      for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
+        if (open && open[0] === row && open[1] === col) continue;
+        box(PX, PY, coreD, inside, xc(col), yb(row) - RAIL / 2, coreZ, g).name = 'cc-core';
+      }
+      // THE CLOSED FRONTS: a panel standing 3 mm proud, a label holder with a blank card, a bar pull; seeded ajar
+      const card = mat('cc-label', { color: 0xf0e8d6, roughness: 0.85 }), AJAR = 0.002;
+      for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
+        if (open && open[0] === row && open[1] === col) continue;
+        const f = new THREE.Group(); f.name = 'cc-front'; f.position.set(xc(col), yb(row), fz + 0.003 + r() * AJAR); g.add(f);
+        rbox(BW - 0.003, BH - 0.003, 0.012, 0.003, body, 0, 0.0015, -0.006, f, 3);
+        rbox(0.064, 0.026, 0.0012, 0.0006, hw, 0, BH * 0.64 - 0.013, 0.0006, f);
+        rbox(0.056, 0.019, 0.0006, 0.0002, card, 0, BH * 0.64 - 0.0095, 0.0015, f);
+        rbox(0.056, 0.011, 0.012, 0.005, hw, 0, BH * 0.3 - 0.0055, 0.01, f);
+        [-1, 1].forEach((s) => rbox(0.008, 0.009, 0.012, 0.003, hw, s * 0.024, BH * 0.3 - 0.0045, 0.003, f));
+      }
+      g.userData.open = open;
+      if (open) {
+        const pullF = Math.max(0, Math.min(0.92, o.pull == null ? 0.62 : +o.pull)), out = pullF * L;
+        const dr = K.make('index_card_drawer', { seed: o.seed, length: L, blocks: o.blocks, per: o.per, flagged: o.flagged, fill: o.fill,
+          divider: o.divider, flag: o.flag, flagFront: o.flagFront, color: o.color, veneer: oak ? o.color : null, pull: 'bar', hardware: o.hardware });
+        // index_card_drawer's front stands 0.006 + 0.006 proud of its body's front end at +L/2: closed, that face sits
+        // where the closed fronts do, and `out` slides it forward
+        const closedZ = fz + 0.003 - (L / 2 + 0.012);
+        dr.name = 'cc-drawer'; dr.position.set(xc(open[1]), yb(open[0]), closedZ + out); g.add(dr);
+        // FULL EXTENSION SIDE SLIDES in the 0.005 m between the drawer body and the bay wall, both sides: the outer member
+        // on the wall from the back to the face frame, the inner member on the drawer side along its whole length, and
+        // the intermediate member between them bridging the mouth, so the drawer is carried and nothing props it
+        const yS = yb(open[0]) + 0.024, half = BODY / 2, wallX = PX / 2, gap = wallX - half;
+        const back = -D / 2 + BACK, mouth = fz - 0.002, dBack = dr.position.z - L / 2, dFront = dr.position.z + L / 2 - 0.004;
+        const mid = [Math.max(back + 0.01, mouth - L * 0.5), Math.max(mouth - L * 0.5 + 0.05, Math.min(dFront - 0.03, mouth + out * 0.6))];
+        [-1, 1].forEach((sx) => {
+          const xw = xc(open[1]) + sx * (wallX - gap * 0.22), xm = xc(open[1]) + sx * (half + gap * 0.55), xi = xc(open[1]) + sx * (half + gap * 0.2);
+          rbox(gap * 0.42, 0.022, mouth - back, 0.0008, slideM, xw, yS - 0.011, (mouth + back) / 2, g).name = 'cc-slide-outer';
+          rbox(gap * 0.36, 0.016, Math.max(0.05, mid[1] - mid[0]), 0.0008, slideM, xm, yS - 0.008, (mid[0] + mid[1]) / 2, g).name = 'cc-slide-mid';
+          rbox(gap * 0.36, 0.012, dFront - dBack - 0.02, 0.0006, slideM, xi, yS - 0.006, (dFront + dBack) / 2, g).name = 'cc-slide-inner';
+        });
+        g.userData.drawer = dr;
+        g.userData.lip = +(yb(open[0]) + BH).toFixed(4);
+        g.userData.pulled = +out.toFixed(4); g.userData.drawerLen = L;
+      }
+      g.userData.bays = rows * cols; g.userData.ajar = AJAR; g.userData.top = +(top + 0.028).toFixed(4);
       return g;
     },
   });
