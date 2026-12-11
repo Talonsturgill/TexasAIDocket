@@ -1,8 +1,8 @@
 {
   "_spec": 2,
-  "checked_at": "2026-12-11T15:45:40Z",
+  "checked_at": "2026-12-11T16:42:42Z",
   "provider": "Publisher RSS and Atom",
-  "response_sha256": "76ed460459d6a6d3120379f3753f4343c7c2dfe563c641fcba5d3e902cd786a7",
+  "response_sha256": "a8aa20f4ae1507651666d0a2f4dfd6a689255550d67aca0976f50e33fcf75629",
   "articles": [
     {
       "title": "Dallas-based Beck Technology hires Ideagen’s Krystal Truax as chief product officer, promotes 2 leaders",
@@ -55,7 +55,7 @@
     "feed": "https://feeds.texastribune.org/feeds/main/",
     "publisher": "The Texas Tribune",
     "coverage": 1,
-    "score": 0.654062,
+    "score": 0.63635,
     "priority": 1
   },
   "expires_at": "2026-12-18T01:03:40Z",
@@ -72,7 +72,7 @@
         "feed": "https://feeds.texastribune.org/feeds/main/",
         "publisher": "The Texas Tribune",
         "coverage": 1,
-        "score": 0.654062,
+        "score": 0.63635,
         "priority": 1
       },
       "stories": [
@@ -84,7 +84,7 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.654062,
+          "score": 0.63635,
           "priority": 1
         },
         {
@@ -95,7 +95,7 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.575368,
+          "score": 0.559788,
           "priority": 0
         },
         {
@@ -106,7 +106,7 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.547529,
+          "score": 0.532702,
           "priority": 0
         },
         {
@@ -117,7 +117,7 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.541553,
+          "score": 0.526888,
           "priority": 1
         },
         {
@@ -128,8 +128,8 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.126557,
-          "priority": 1
+          "score": 0.12313,
+          "priority": 4
         },
         {
           "title": "Texas Tech continues partnership with Nvidia as U.S. investigates company’s ties to China",
@@ -139,7 +139,7 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.108941,
+          "score": 0.105991,
           "priority": 4
         }
       ]
@@ -542,7 +542,7 @@
       "url": "https://feeds.texastribune.org/feeds/main/",
       "status": "ok",
       "items": 20,
-      "sha256": "211f204d2928121d67f50b4ad77f1fcd13bb7a881d6c26588651a1bed8496dd6"
+      "sha256": "0c656a630e85b92f5f4d7532bdd418156a8b951c84bbd17fd42c6daae76fe39d"
     },
     {
       "url": "https://www.datacenterdynamics.com/en/rss/",
@@ -559,7 +559,7 @@
       "url": "https://openai.com/news/rss.xml",
       "status": "ok",
       "items": 1457,
-      "sha256": "f90a70ba41d0d7ae77be3932b11a97c7a30289183542d4be89b66e935af3f602"
+      "sha256": "7842f3190d30ce4ccd771e97db0b0eb652b9b308704b031a842105d2a25eea93"
     },
     {
       "url": "https://blogs.nvidia.com/feed/",
@@ -575,7 +575,7 @@
       "url": "https://siliconangle.com/feed/",
       "status": "ok",
       "items": 30,
-      "sha256": "6ba2e937d82c52cba9d061d0a6e8e09273ab8e4d25189bbe169f333ec066bdb0"
+      "sha256": "a6e761bd70f4fdba029280b37ecdaada869ba7cd6742dd94812ada20ba7c1bc3"
     },
     {
       "url": "https://www.artificialintelligence-news.com/feed/",
@@ -591,25 +591,21 @@
       "url": "https://www.techspot.com/backend.xml",
       "status": "ok",
       "items": 30,
-      "sha256": "0d3055fa03707e4e94624cb7bc9c867e60bb7656564136a8735e42beb6a10ad7"
+      "sha256": "651a1148d7345bbbbacfce1cbbfe7534edf1101c5919814bd0f32577e885e476"
     },
     {
       "url": "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml",
-      "status": "ok",
-      "items": 60,
-      "sha256": "a71aaa27c79ce6f5f6ea8b986dc85ca1cbe536d9ee98e4a545df0420c8159933"
+      "status": "not_modified"
     },
     {
       "url": "https://www.tpr.org/index.rss",
       "status": "ok",
       "items": 5,
-      "sha256": "028d66a39caedf5d8fe06c56118b8ddeacc85a058affd5e784d184a3a4da8ce9"
+      "sha256": "fdcb0473ad48860a3930283c7c89a25fef94f6b8c648afd6f6fcb082df5a9365"
     },
     {
       "url": "https://www.texasobserver.org/feed/",
-      "status": "ok",
-      "items": 10,
-      "sha256": "23b46d11b5769c38c5355226ae1383b6c36a21e93eb504dfdf11271e6658f1ec"
+      "status": "not_modified"
     }
   ],
   "feed_state": {
@@ -617,17 +613,17 @@
       "etag": "\"630119a1a8638750cdda6711552a54a3\"",
       "last_modified": "Thu, 10 Dec 2026 22:35:56 GMT",
       "failures": 0,
-      "ok_at": "2026-12-11T15:45:39Z",
+      "ok_at": "2026-12-11T16:42:40Z",
       "sha256": "d1916e39426dcb1b1fa572d9b9828ba1e620dbd1c9d288bfec637faabe7e80d3",
       "parser_version": 2
     },
     "https://feeds.texastribune.org/feeds/main/": {
-      "ok_at": "2026-12-11T15:45:39Z",
+      "ok_at": "2026-12-11T16:42:40Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "211f204d2928121d67f50b4ad77f1fcd13bb7a881d6c26588651a1bed8496dd6",
-      "etag": "\"6b1c194e-ab8d\"",
-      "last_modified": "Fri, 11 Dec 2026 15:39:58 GMT"
+      "sha256": "0c656a630e85b92f5f4d7532bdd418156a8b951c84bbd17fd42c6daae76fe39d",
+      "etag": "\"6b1c2479-ab8d\"",
+      "last_modified": "Fri, 11 Dec 2026 16:27:37 GMT"
     },
     "https://www.datacenterdynamics.com/en/rss/": {
       "last_modified": "Sun, 08 Nov 2026 23:12:23 GMT",
@@ -638,40 +634,40 @@
       "parser_version": 2
     },
     "https://news.mit.edu/rss/topic/artificial-intelligence2": {
-      "ok_at": "2026-12-11T15:45:39Z",
+      "ok_at": "2026-12-11T16:42:40Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "085c9b9604809b9b7299b050750760a355d969254ecfb55cdb5057fea2651a21",
-      "etag": "\"1797003565\"",
-      "last_modified": "Fri, 11 Dec 2026 15:39:25 GMT"
+      "etag": "\"1797007176\"",
+      "last_modified": "Fri, 11 Dec 2026 16:39:36 GMT"
     },
     "https://openai.com/news/rss.xml": {
-      "ok_at": "2026-12-11T15:45:39Z",
+      "ok_at": "2026-12-11T16:42:40Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "f90a70ba41d0d7ae77be3932b11a97c7a30289183542d4be89b66e935af3f602"
+      "sha256": "7842f3190d30ce4ccd771e97db0b0eb652b9b308704b031a842105d2a25eea93"
     },
     "https://blogs.nvidia.com/feed/": {
       "etag": "\"502ac4cbb1e312dbda20257e9e85c7c1-gzip\"",
       "last_modified": "Thu, 10 Dec 2026 17:00:35 GMT",
       "failures": 0,
-      "ok_at": "2026-12-11T15:45:39Z",
+      "ok_at": "2026-12-11T16:42:40Z",
       "sha256": "1d0d64779a84d3d97957a059acf34522867aaf381b446a235ad0fba2b2793a09",
       "parser_version": 2
     },
     "https://blog.google/technology/ai/rss/": {
-      "ok_at": "2026-12-11T15:45:39Z",
+      "ok_at": "2026-12-11T16:42:40Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "cbc11ca70c83b074da34a29acdb039320c7a55f87840a48a31e8324fbb9373c8"
     },
     "https://siliconangle.com/feed/": {
-      "ok_at": "2026-12-11T15:45:39Z",
+      "ok_at": "2026-12-11T16:42:40Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "6ba2e937d82c52cba9d061d0a6e8e09273ab8e4d25189bbe169f333ec066bdb0",
-      "etag": "\"63d5de907cf6ab7a1ed72676580d6ead\"",
-      "last_modified": "Fri, 11 Dec 2026 15:15:35 GMT"
+      "sha256": "a6e761bd70f4fdba029280b37ecdaada869ba7cd6742dd94812ada20ba7c1bc3",
+      "etag": "\"daf738918c2101918531465327448d3e\"",
+      "last_modified": "Fri, 11 Dec 2026 15:56:33 GMT"
     },
     "https://www.artificialintelligence-news.com/feed/": {
       "etag": "\"cd8cbe1fef0e10c2eef0af3ac2847598\"",
@@ -692,32 +688,32 @@
       "parser_version": 2
     },
     "https://www.techspot.com/backend.xml": {
-      "ok_at": "2026-12-11T15:45:39Z",
+      "ok_at": "2026-12-11T16:42:40Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "0d3055fa03707e4e94624cb7bc9c867e60bb7656564136a8735e42beb6a10ad7",
-      "etag": "W/\"e657ac6da9b9fa9bfda7f93b4105494a\""
+      "sha256": "651a1148d7345bbbbacfce1cbbfe7534edf1101c5919814bd0f32577e885e476",
+      "etag": "W/\"75954333685f026d8d6bc12f6d41d8bd\""
     },
     "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml": {
-      "ok_at": "2026-12-11T15:45:39Z",
+      "last_modified": "Fri, 11 Dec 2026 13:53:10 GMT",
       "failures": 0,
-      "parser_version": 2,
+      "ok_at": "2026-12-11T16:42:40Z",
       "sha256": "a71aaa27c79ce6f5f6ea8b986dc85ca1cbe536d9ee98e4a545df0420c8159933",
-      "last_modified": "Fri, 11 Dec 2026 13:53:10 GMT"
+      "parser_version": 2
     },
     "https://www.tpr.org/index.rss": {
-      "ok_at": "2026-12-11T15:45:39Z",
+      "ok_at": "2026-12-11T16:42:40Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "028d66a39caedf5d8fe06c56118b8ddeacc85a058affd5e784d184a3a4da8ce9"
+      "sha256": "fdcb0473ad48860a3930283c7c89a25fef94f6b8c648afd6f6fcb082df5a9365"
     },
     "https://www.texasobserver.org/feed/": {
-      "ok_at": "2026-12-11T15:45:39Z",
-      "failures": 0,
-      "parser_version": 2,
-      "sha256": "23b46d11b5769c38c5355226ae1383b6c36a21e93eb504dfdf11271e6658f1ec",
       "etag": "W/\"e51d51b0c3d6a8710d8fca38a2ce30f8\"",
-      "last_modified": "Fri, 11 Dec 2026 14:45:36 GMT"
+      "last_modified": "Fri, 11 Dec 2026 14:45:36 GMT",
+      "failures": 0,
+      "ok_at": "2026-12-11T16:42:40Z",
+      "sha256": "23b46d11b5769c38c5355226ae1383b6c36a21e93eb504dfdf11271e6658f1ec",
+      "parser_version": 2
     }
   }
 }
