@@ -2,6 +2,24 @@
   "media_base": "https://raw.githubusercontent.com/Talonsturgill/TexasAIDispatch/main",
   "videos": [
     {
+      "id": "2026-12-08-eyes-up",
+      "date": "2026-12-08",
+      "title": "Eyes up",
+      "caption": "Every Memorial Hermann emergency department in Houston now has an AI scribe from Ambience listening in the room, so the doctor can face the patient.",
+      "video": "/runs/2026-12-08/dispatch.mp4",
+      "poster": "/runs/2026-12-08/poster.png",
+      "video_mobile": "/runs/2026-12-08/dispatch-720.mp4",
+      "poster_thumb": "/runs/2026-12-08/poster-540.jpg",
+      "county": "Harris",
+      "beat": "clinic",
+      "entities": [
+        "Memorial Hermann",
+        "Ambience Healthcare",
+        "Houston",
+        "Harris County"
+      ]
+    },
+    {
       "id": "2026-12-07-twenty-five-times-what",
       "date": "2026-12-07",
       "title": "Twenty-five times what",
