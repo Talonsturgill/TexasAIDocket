@@ -30,6 +30,18 @@ evidence names no ` also <date>` after it, is waiting on its owner and does not 
 it bites appends ` also <date>`, as the queue's own header says to, and from that day it counts
 again. The seven day schedule is untouched.
 
+A REPEAT OFFENDER COUNTS ONLY WHEN A RUN MET IT AFTER THE LAST PASS (2026-12-11). Read the old way,
+an open item at repeat 2 or more made the pass due on every day after a pass that did not close or
+escalate it, and a pass may leave an item open for good reasons: the five change cap, a fix that
+shipped in part, a theme it deferred to its owner. So the pass that was ordered weekly logged 25
+`<date> weekly` entries in ledger/carousel/upgrades.json between October 12th and December 9th, on the 21st, 22nd, 23rd and 24th of October, the 10th to the
+13th of November and the 8th and 9th of December, and on December 11th it was due again on 20
+repeat offenders whose every date was on or before the last pass, so it would have re-read the same
+five decks the December 9th pass had read. The queue's runs work in Phase 17 BEFORE this check, so a
+bite dated the day of the last pass was in front of that pass. An item now makes the pass due early
+only when its line carries a date AFTER the last pass, which is a run meeting it again (the queue's
+header tells that run to add its date) or a run escalating it. The seven day schedule is untouched.
+
 It is due on schedule even with an empty queue, unlike the sibling's video routine, because the
 themes come from the week's own score cards and not only from what a run remembered to queue.
 
@@ -53,6 +65,7 @@ ITEM = re.compile(r"^- \[ \] (.*)$")
 REPEAT = re.compile(r"repeat:\s*(\d+)", re.I)
 ESCALATED = re.compile(r"\|\s*escalated (\d{4}-\d\d-\d\d)")
 BITTEN = re.compile(r"\balso (\d{4}-\d\d-\d\d)")
+ANY_DATE = re.compile(r"\b(\d{4}-\d\d-\d\d)\b")
 
 
 def open_items(text: str) -> list[dict]:
@@ -82,6 +95,17 @@ def parked(item: dict, last_pass: dt.date) -> bool:
     return not any(b > last_pass for b in bitten)
 
 
+def met_since(item: dict, last_pass: dt.date) -> bool:
+    """A run met this item after the last pass: any date on its line is later (see the docstring)."""
+    for d in ANY_DATE.findall(item["text"]):
+        try:
+            if dt.date.fromisoformat(d) > last_pass:
+                return True
+        except ValueError:
+            pass
+    return False
+
+
 def verdict(state: dict, queue_text: str, today: dt.date) -> tuple[bool, str]:
     items = open_items(queue_text)
     last = state.get("last_pass")
@@ -94,11 +118,12 @@ def verdict(state: dict, queue_text: str, today: dt.date) -> tuple[bool, str]:
     age = (today - last_d).days
     if age >= DAYS:
         return True, f"last pass {last}, {age} days ago, {len(items)} item(s) queued"
-    repeats = [i for i in items if i["repeat"] >= 2 and not parked(i, last_d)]
+    standing = [i for i in items if i["repeat"] >= 2 and not parked(i, last_d)]
+    repeats = [i for i in standing if met_since(i, last_d)]
     if repeats and age >= 1:
-        return True, f"{len(repeats)} repeat offender(s) queued, last pass {last}"
+        return True, f"{len(repeats)} repeat offender(s) met since the last pass {last}"
     return False, (f"last pass {last}, {age} day(s) ago, due at {DAYS}; {len(items)} item(s) "
-                   f"queued, {len(repeats)} repeat offender(s)")
+                   f"queued, {len(standing)} repeat offender(s), none met by a run since that pass")
 
 
 def self_test() -> int:
@@ -119,8 +144,26 @@ def self_test() -> int:
     ok("a pass seven days ago is due with nothing queued", verdict({"last_pass": "2026-10-03"}, q0, d)[0])
     ok("a pass three days ago with one ordinary item is not due",
        not verdict({"last_pass": "2026-10-07"}, q1, d)[0])
-    ok("a repeat offender makes it due early", verdict({"last_pass": "2026-10-07"}, q2, d)[0])
-    ok("...but never twice on one day", not verdict({"last_pass": "2026-10-10"}, q2, d)[0])
+    q2met = q2.replace("evidence: x", "evidence: x ; also 2026-10-08 (no. 46)")
+    ok("a repeat offender a run met after the last pass makes it due early",
+       verdict({"last_pass": "2026-10-07"}, q2met, d)[0])
+    ok("...but never twice on one day", not verdict({"last_pass": "2026-10-10"}, q2met, d)[0])
+    # MET SINCE THE LAST PASS (2026-12-11), replayed on the queue of that day: the 2026-12-09 pass read these, left
+    # them open, and no run had met them since, yet the old rule made the 11th due on 20 of them
+    dec = ("## Open\n- [ ] 2026-12-04 | repeat: 2 | artist-render-budget-spent-on-struck-text | evidence: 2026-12-08 "
+           "no. 98 frames 4 and 7 ; 2026-12-07 no. 97 frames 1, 2 and 4 ; no. 94 slides 01, 02, 05 and 08 | fix: x\n"
+           "- [ ] 2026-11-20 | repeat: 3 | kit-people-cartoon-at-table-range | evidence: 2026-12-09 no. 99, frame 4 "
+           "| fix: y. Still open: face and hair (UPGRADE_BACKLOG 2026-12-09 item 2)\n")
+    ok("open repeat offenders that only the last pass's week met do not make it due again",
+       not verdict({"last_pass": "2026-12-09"}, dec, dt.date(2026, 12, 11))[0])
+    ok("...the OLD rule (any open repeat offender) would have made it due, so this case can go red",
+       any(i["repeat"] >= 2 and not parked(i, dt.date(2026, 12, 9)) for i in open_items(dec)))
+    ok("...and the first run that meets one again and adds its date makes the next day due",
+       verdict({"last_pass": "2026-12-09"}, dec.replace("frame 4 ", "frame 4 ; also 2026-12-10 (no. 100) "),
+               dt.date(2026, 12, 11))[0])
+    ok("...a bite dated the day of the last pass was in front of it and does not count",
+       not verdict({"last_pass": "2026-12-08"}, dec.replace("2026-12-09 no. 99", "2026-12-08 no. 99")
+                   .replace("UPGRADE_BACKLOG 2026-12-09", "UPGRADE_BACKLOG 2026-12-08"), dt.date(2026, 12, 9))[0])
     # ESCALATED BY THE LAST PASS (2026-10-06), replayed on the real line that made that pass due
     real = ("## Open\n- [ ] 2026-10-04 | repeat: 2 | prompt-audit-reads-auto-mode-as-human | evidence: "
             "no. 42 interim prompt_audit exit 1 ; also 2026-10-05 (no. 43) ; also 2026-10-06 (no. 44) "
