@@ -2,6 +2,25 @@
   "media_base": "https://raw.githubusercontent.com/Talonsturgill/TexasAIDispatch/main",
   "videos": [
     {
+      "id": "2026-12-11-skin-that-sorts-first",
+      "date": "2026-12-11",
+      "title": "Skin that sorts first",
+      "caption": "At Rice University in Houston, an artificial skin sorts stretching, bending and heat before the AI reads them, and the model named what touched it more than 95 percent of the time.",
+      "video": "/runs/2026-12-11/dispatch.mp4",
+      "poster": "/runs/2026-12-11/poster.png",
+      "video_mobile": "/runs/2026-12-11/dispatch-720.mp4",
+      "poster_thumb": "/runs/2026-12-11/poster-540.jpg",
+      "county": "Harris",
+      "beat": "science-machines",
+      "entities": [
+        "Rice University",
+        "Raudel Avila",
+        "Sungkyunkwan University",
+        "Science Advances",
+        "Houston"
+      ]
+    },
+    {
       "id": "2026-12-09-the-missing-flight-data",
       "date": "2026-12-09",
       "title": "The missing flight data",
