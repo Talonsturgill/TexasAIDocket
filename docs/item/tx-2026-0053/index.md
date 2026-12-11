@@ -11,7 +11,7 @@ Houston Independent School District has a proposed local board policy numbered C
 - Public access: Public meeting
 - Take part: https://houstonisd.legistar.com/MeetingDetail.aspx?LEGID=1304&GID=889&G=AEA739C4-F651-4FB7-B1D8-F4D303D5084D
 
-- Last checked: 2026-12-05
+- Last checked: 2026-12-11
 
 ## Dates
 
@@ -61,6 +61,8 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-02 · Houston ISD's AI board policy still reads as carried to its second reading, with no later revision posted.
 - 2026-12-05 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-12-09 · Houston ISD's legislative record refused this reader, so whether the board has adopted its AI policy on second reading is unconfirmed.
+- 2026-12-10 · Houston ISD's board record again refused this reader, so whether trustees adopted the AI policy on its second reading is still unconfirmed.
+- 2026-12-11 · The Houston ISD board records still show the AI policy carried to a second reading, with no newer action posted.
 
 ## Evidence
 

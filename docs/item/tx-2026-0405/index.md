@@ -1,6 +1,6 @@
 # Federal conference that advises agencies takes comment on rules for generative super intelligence in agency adjudication
 
-The Administrative Conference of the United States asked the public on November 19th, 2026 how federal agencies should govern the use of generative super intelligence in adjudication. Its questions reach the officials who decide cases, agency staff, and the parties and representatives who appear before them. Responses may inform an ongoing project of the conference that will recommend best practices to agencies. Comments must be received by 10 a.m. Eastern on January 19th, 2027. The notice names no state. Texans who appear before federal agencies in benefits, immigration, labor or tax cases are among those any resulting practice would reach.
+The Administrative Conference of the United States asked the public on November 19th, 2026 how federal agencies should govern the use of generative super intelligence in adjudication. Its questions reach the officials who decide cases and the agency staff who support them. They also reach the parties and representatives who appear before them. Responses may inform an ongoing project of the conference that will recommend best practices to agencies. Comments must be received by 10 a.m. Eastern on January 19th, 2027. The notice names no state. Texans who appear before federal agencies in benefits, immigration, labor or tax cases are among those any resulting practice would reach.
 
 - Topic: defense-and-federal
 - Decided by: Administrative Conference of the United States (federal)
@@ -10,7 +10,7 @@ The Administrative Conference of the United States asked the public on November 
 - Comment closes: 2027-01-19
 - Take part: https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23539.pdf
 
-- Last checked: 2026-12-08
+- Last checked: 2026-12-11
 
 ## Dates
 
@@ -24,6 +24,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-02 · Admitted from the conference's request for comments in the Federal Register of November 19th. The window is open until January 19th, 2027.
 - 2026-12-05 · The Federal Register notice still reads as quoted, with its comment instructions unchanged.
 - 2026-12-08 · The federal notice on generative AI rules still reads as quoted, with the same instructions for sending a comment.
+- 2026-12-11 · The comment window is still open, closing January 19th.
 
 ## Evidence
 

@@ -11,7 +11,7 @@ The Fort Worth City Council took three data center votes on August 11th, 2026. M
 - Public access: Public meeting
 - Take part: https://www.fortworthtexas.gov/government/top-govt-topics/data-centers
 
-- Last checked: 2026-12-07
+- Last checked: 2026-12-10
 
 ## Dates
 
@@ -68,6 +68,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-01 · Fort Worth's own schedule now sets the council's adoption vote, and the start of the pause if it passes, for February 23rd, 2027. The question page on the same site still gives February 16th, the date KERA reported, so the record now carries both. The rest of the city's page reads as cited. KERA's story still refuses the project's reader and was not reread.
 - 2026-12-04 · Checked and unchanged. Still open, with no dated movement. One published account of the decision is closed to rereading, so what it reported stands on its earlier reading.
 - 2026-12-07 · Checked and unchanged. Still open, with no dated movement. One published account of the decision is closed to rereading, so what it reported stands on its earlier reading.
+- 2026-12-10 · Fort Worth's council votes of August 11th still stand as quoted, the moratorium steps and the grid filing rules among them. One news account of the meeting is closed to rereading and stands on its earlier reading.
 
 ## Evidence
 

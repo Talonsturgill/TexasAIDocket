@@ -11,7 +11,7 @@ The Texas Comptroller recommended approval of a JETI application from Brother 1 
 - Public access: Public meeting
 - Take part: https://comptroller.texas.gov/economy/development/prop-tax/jeti/application-details.php?id=J0043
 
-- Last checked: 2026-12-07
+- Last checked: 2026-12-10
 
 ## Dates
 
@@ -25,6 +25,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-01 · Admitted from the Comptroller's recommendation packet and Crusoe's account of the Victoria partnership. No school board vote is on record yet.
 - 2026-12-04 · The Comptroller's recommendation on the Brother school tax limit reads as before, and the application is still pending.
 - 2026-12-07 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-12-10 · The Comptroller's letter recommending the Brother 1 LLC school tax limit still reads as quoted. The Bloomington ISD board's own vote on the agreement is not yet on the sources the record cites.
 
 ## Evidence
 

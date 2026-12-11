@@ -65,6 +65,8 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-07 · The commission's website is still on a temporary page after its cyber incident, so any new date for the Carson County meeting on Fermi's permits is still unconfirmed.
 - 2026-12-08 · The commission's website is still on its temporary page after the cyber incident, so a new date for the Carson County meeting on Fermi's permits remains unconfirmed.
 - 2026-12-09 · The commission's website is still on its temporary page after the cyber incident, so a new date for the Carson County meeting on Fermi's permits remains unconfirmed.
+- 2026-12-10 · The environmental commission's site is still its temporary page after the cyber incident, so any new date for the Carson County meeting on Fermi's permits is unconfirmed.
+- 2026-12-11 · TCEQ still does not serve the permit pages behind these facts, so the permit status is unconfirmed today.
 
 ## Evidence
 
