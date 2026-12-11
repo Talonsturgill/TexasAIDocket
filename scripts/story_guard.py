@@ -28,7 +28,11 @@ How a story is matched, not by title:
     name alone never makes two stories one.
 Both verdicts block, on the platform where the story was told. Only a major new development
 passes, with a written reason (`--major`) that is logged to `ledger/story_guard/overrides.jsonl`
-and to the publish receipt.
+and to the publish receipt. The local file is only a cache: every line is pushed at once to the
+branch `claude/story-guard-overrides-v1` (one file, `overrides.jsonl`, append only), so the run that
+lets a repeat through is the run that saves it. Until December 11th, 2026 the file was left
+untracked for "the nightly run" to commit, which runs in its own fresh copy and never saw it, so no
+override ever reached the repository. `story_guard.py overrides` reads the durable log.
 
 The deck ledger is a fallback: when live Upload-Post coverage was read, every deck post is already
 in it under its own platform, so the ledger (which knows no platform) is set aside. When live
@@ -45,16 +49,24 @@ the Telegram alerts retold the Galveston and Ector County stories a day after th
 """
 import argparse
 import json
+import os
 import re
+import subprocess
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from uuid import uuid4
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 TOPICS = REPO_ROOT / 'ledger' / 'carousel' / 'topics.json'
 OVERRIDES = REPO_ROOT / 'ledger' / 'story_guard' / 'overrides.jsonl'
+DEFAULT_OVERRIDES = OVERRIDES   # tests point OVERRIDES elsewhere; only this path is pushed
+OVERRIDES_REF = 'refs/heads/claude/story-guard-overrides-v1'
+OVERRIDES_FILE = 'overrides.jsonl'
+OWNER_GIT = {'GIT_AUTHOR_NAME': 'Talon Sturgill', 'GIT_AUTHOR_EMAIL': 'Talon.sturgill@gmail.com',
+             'GIT_COMMITTER_NAME': 'Talon Sturgill', 'GIT_COMMITTER_EMAIL': 'Talon.sturgill@gmail.com'}
 PLACES_FILE = REPO_ROOT / 'assets' / 'geo' / 'tx-places.json'
 ZONE = ZoneInfo('America/Chicago')
 PROFILE = 'default'
@@ -509,10 +521,80 @@ def spill(first_moment, landing):
 
 
 def log_override(record, path=None):
+    """Append one override locally, then save every local line to the durable branch at once.
+
+    A failed push never blocks a post: the line stays in the local cache, is retried by the next
+    override or by `story_guard.py overrides --sync`, and a warning goes to stderr."""
     path = Path(path or OVERRIDES)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open('a', encoding='utf-8') as stream:
         stream.write(json.dumps(record, sort_keys=True, ensure_ascii=False) + '\n')
+    if path.resolve() == DEFAULT_OVERRIDES.resolve() and not os.environ.get('STORY_GUARD_NO_PUSH'):
+        try:
+            sync_overrides(REPO_ROOT, path)
+        except Exception as error:  # noqa: BLE001 - the record is kept locally and retried
+            sys.stderr.write('story_guard: override kept locally, durable save failed (' + str(error)
+                             + '); run `python3 scripts/story_guard.py overrides --sync`\n')
+
+
+def _git(repo, *args, data=None, check=True):
+    result = subprocess.run(['git', '-C', str(repo), *args], input=data, capture_output=True,
+                            timeout=90, env={**os.environ, **OWNER_GIT}, check=False)
+    if check and result.returncode:
+        raise RuntimeError('git ' + args[0] + ' failed: ' + result.stderr.decode(errors='replace').strip()[:200])
+    return result
+
+
+def durable_overrides(repo=None):
+    """(commit or None, [lines]) of the durable override log on its branch."""
+    repo = repo or REPO_ROOT
+    listing = _git(repo, 'ls-remote', '--heads', 'origin', OVERRIDES_REF).stdout.decode().strip()
+    if not listing:
+        return None, []
+    sha = listing.split()[0]
+    private = 'refs/story-guard-read/' + uuid4().hex
+    try:
+        _git(repo, 'fetch', '--quiet', '--no-tags', '--no-write-fetch-head', 'origin', OVERRIDES_REF + ':' + private)
+        commit = _git(repo, 'rev-parse', private + '^{commit}').stdout.decode().strip()
+        raw = _git(repo, 'show', commit + ':' + OVERRIDES_FILE).stdout.decode('utf-8')
+        return commit, [line for line in raw.splitlines() if line.strip()]
+    finally:
+        if _git(repo, 'rev-parse', '--verify', '--quiet', private, check=False).returncode == 0:
+            _git(repo, 'update-ref', '-d', private)
+
+
+def local_overrides(path=None):
+    path = Path(path or OVERRIDES)
+    if not path.exists():
+        return []
+    return [line for line in path.read_text(encoding='utf-8').splitlines() if line.strip()]
+
+
+def sync_overrides(repo=None, path=None, attempts=4):
+    """Push every local override line the branch does not hold yet. Fast-forward only, never forced;
+    a push that lost a race re-reads the branch and tries again. Returns the number of lines added."""
+    repo = repo or REPO_ROOT
+    for _ in range(attempts):
+        parent, durable = durable_overrides(repo)
+        held = set(durable)
+        missing = [line for line in dict.fromkeys(local_overrides(path)) if line not in held]
+        if not missing:
+            return 0
+        body = ('\n'.join(durable + missing) + '\n').encode('utf-8')
+        blob = _git(repo, 'hash-object', '-w', '--stdin', data=body).stdout.decode().strip()
+        tree = _git(repo, 'mktree', data=('100644 blob ' + blob + '\t' + OVERRIDES_FILE + '\n').encode()).stdout.decode().strip()
+        args = ['commit-tree', tree, '-m', 'Record story rule overrides']
+        if parent:
+            args += ['-p', parent]
+        commit = _git(repo, *args).stdout.decode().strip()
+        pushed = _git(repo, 'push', '--porcelain', '--quiet', '--no-follow-tags', 'origin',
+                      commit + ':' + OVERRIDES_REF, check=False)
+        if pushed.returncode == 0:
+            return len(missing)
+        report = pushed.stdout.decode(errors='replace') + pushed.stderr.decode(errors='replace')
+        if 'non-fast-forward' not in report and 'fetch first' not in report and 'stale info' not in report:
+            raise RuntimeError('override push refused: ' + report.strip()[:200])
+    raise RuntimeError('override push kept losing races; the lines stay local')
 
 
 def operator_ok(operator):
@@ -615,10 +697,15 @@ def main(argv=None):
                         'The rule is per platform: exit 0 while any of them is clear')
     c.add_argument('--operator', help="what the owner asked for, when he asked for this post directly. "
                                       "Such a post is never blocked by this rule (logged)")
+    o = sub.add_parser('overrides', help='print the durable override log (the repeats let through, with reasons)')
+    o.add_argument('--days', type=int, default=0, help='only the last N days (default all)')
+    o.add_argument('--sync', action='store_true', help='first push any local line the durable log does not hold')
     sub.add_parser('self-test')
     args = parser.parse_args(argv)
     if args.command == 'self-test':
         return self_test()
+    if args.command == 'overrides':
+        return print_overrides(args.days, args.sync)
     now = now_utc()
     operator = getattr(args, 'operator', None)
     try:
@@ -686,6 +773,61 @@ def main(argv=None):
 def _item(day, hour, platform, text, ids=()):
     moment = datetime.fromisoformat(day).replace(hour=hour, tzinfo=ZONE)
     return {'at': moment, 'platform': platform, 'text': text, 'source': 'posted', 'ids': set(ids)}
+
+
+def print_overrides(days=0, sync=False):
+    """Print the durable override log, then any local line it does not hold yet. Exit 2 when the
+    durable log cannot be read, 1 when local lines are still unsaved, else 0."""
+    if sync:
+        try:
+            added = sync_overrides()
+            print('saved ' + str(added) + ' local line(s) to the durable log')
+        except Exception as error:  # noqa: BLE001
+            print('sync failed: ' + str(error), file=sys.stderr)
+    try:
+        _, durable = durable_overrides()
+    except Exception as error:  # noqa: BLE001
+        print('BLOCKED durable override log unreadable (' + str(error) + ')', file=sys.stderr)
+        return 2
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=days)) if days else None
+
+    def keep(line):
+        if cutoff is None:
+            return True
+        try:
+            at = datetime.fromisoformat(json.loads(line)['at'].replace('Z', '+00:00'))
+            return at.astimezone(timezone.utc) >= cutoff
+        except (ValueError, KeyError, TypeError, AttributeError):
+            return True
+    unsaved = [line for line in dict.fromkeys(local_overrides(DEFAULT_OVERRIDES)) if line not in set(durable)]
+    for line in durable:
+        if keep(line):
+            print(line)
+    for line in unsaved:
+        print('UNSAVED ' + line)
+    print(str(len(durable)) + ' durable override(s), ' + str(len(unsaved)) + ' unsaved', file=sys.stderr)
+    return 1 if unsaved else 0
+
+
+def durable_self_test():
+    """The override log round trip against a throwaway origin: saved at once, appended, raced, deduped."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        origin, a, b = tmp / 'origin.git', tmp / 'a', tmp / 'b'
+        subprocess.run(['git', 'init', '--quiet', '--bare', str(origin)], check=True)
+        for clone in (a, b):
+            subprocess.run(['git', 'init', '--quiet', str(clone)], check=True)
+            _git(clone, 'remote', 'add', 'origin', str(origin))
+        la, lb = a / 'overrides.jsonl', b / 'overrides.jsonl'
+        la.write_text('{"n": 1}\n', encoding='utf-8')
+        good = sync_overrides(a, la) == 1 and durable_overrides(a)[1] == ['{"n": 1}']
+        lb.write_text('{"n": 2}\n', encoding='utf-8')
+        good &= sync_overrides(b, lb) == 1          # another run, its own fresh copy
+        la.write_text('{"n": 1}\n{"n": 3}\n', encoding='utf-8')
+        good &= sync_overrides(a, la) == 1 and sync_overrides(a, la) == 0
+        good &= durable_overrides(b)[1] == ['{"n": 1}', '{"n": 2}', '{"n": 3}']
+        return good
 
 
 def self_test():
@@ -799,6 +941,13 @@ def self_test():
     good = 'kevin' not in a['entities'] and 'macleod' not in a['entities']
     failed += not good
     print('ok ' if good else 'FAIL', 'music credit stripped')
+    try:
+        good = durable_self_test()
+    except Exception as error:  # noqa: BLE001
+        print('durable log error:', error)
+        good = False
+    failed += 0 if good else 1
+    print('ok ' if good else 'FAIL', 'override log saved by the run that writes it, raced and deduped')
     print('FAILED ' + str(failed) if failed else 'all passed')
     return 1 if failed else 0
 

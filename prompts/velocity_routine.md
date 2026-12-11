@@ -178,10 +178,11 @@ tried and never clears the run.
 
 **Spacing.** The helper paces posts only within one platform. Different platforms post at once.
 
-**Nothing to commit.** `story_guard.py --major` appends to `ledger/story_guard/overrides.jsonl`, which the
-nightly run commits; this run commits nothing, and the same reason travels in every manifest's
-`story_major`, kept by the durable social state and Upload-Post history. A stop hook that asks for the
-untracked file to be committed is answered by leaving it, once, in the report.
+**Nothing to commit.** `story_guard.py --major` (and the publish helper) writes each override to
+`ledger/story_guard/overrides.jsonl`, a gitignored local cache, and saves it at once to the durable
+branch `claude/story-guard-overrides-v1`. This run commits nothing to the repository. Before Wrap, run
+`python3 scripts/story_guard.py overrides --sync --days 1`: exit 0 means every override of the run is
+saved, and exit 1 means a line is still unsaved, so run it again until it exits 0.
 
 ## Wrap
 

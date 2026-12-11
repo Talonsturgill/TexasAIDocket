@@ -2342,7 +2342,8 @@ the platforms where the story is clear and the ones it would SKIP; the deck ledg
 the week of posts holds nothing. Exit 3 means the story or its beat (robotaxis, autonomous trucks,
 ERCOT large loads and the like) already ran on every platform: pick another story and say in writing which candidate it refused. Only a major new development may
 pass, with `--major "<what is new and why it is major, 20 characters or more>"`; the reason is logged
-to `ledger/story_guard/overrides.jsonl`, and the same reason goes in every manifest of the edition
+to the durable override log (branch `claude/story-guard-overrides-v1`, read with
+`python3 scripts/story_guard.py overrides`), and the same reason goes in every manifest of the edition
 as `story_major` or the publish helper refuses each post again. Exit 2 means the week of posts could
 not be read: run it again, never pick on an unchecked story. The publish helper runs the same check
 before every post and skips (exit 4) any post that repeats a story on its own platform or would land
@@ -3949,12 +3950,13 @@ The checklist:
     deduplication checks"). Run `python3 scripts/story_guard.py recent` and read it for any story or
     beat that ran on two different days this week ON THE SAME PLATFORM, across the deck, the film,
     velocity posts and one-offs. The same story on X one day and LinkedIn the next is allowed, not a
-    finding. Posts the owner asked for (`operator-` editions, logged in
-    `ledger/story_guard/overrides.jsonl` as `operator`) are never findings either: his rules never
+    finding. Posts the owner asked for (`operator-` editions, logged in the durable override log
+    as `operator`) are never findings either: his rules never
     block what he asks for. Every Texas
     publish receipt of the last 24 hours carries a `story_check`, every `story rule:` skip is
-    listed in the report with what it matched, and every `story_major` pass is in
-    `ledger/story_guard/overrides.jsonl` with its reason. If a repeat got out, find why the check
+    listed in the report with what it matched, and every `story_major` pass is in the durable
+    override log with its reason: `python3 scripts/story_guard.py overrides --sync --days 2`. Exit 1
+    means a line is still unsaved on this machine; exit 2 means the log could not be read, so fix that. If a repeat got out, find why the check
     missed it and fix the check, not the post.
 
 **Fixing.** Anything broken gets fixed tonight, at its cause. Cut a fresh branch from the latest

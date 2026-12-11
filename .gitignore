@@ -30,3 +30,8 @@ examples/bespoke-proof/*/work/
 
 # The sound and motion check's verdict cache, kept beside each video by its SHA-256.
 *.soundmotion.json
+
+# The story rule's override log is saved by the run that writes it to the branch
+# claude/story-guard-overrides-v1 (scripts/story_guard.py). The local file is only a cache, so it
+# never sits untracked waiting for another run to commit it (December 11th, 2026).
+ledger/story_guard/overrides.jsonl
