@@ -141,6 +141,14 @@ RESIDUE_ALLOW = {
     # either community impossible to label. Exact paths, never a glob.
     "assets/geo/tx-gazetteer.json",
     "assets/js/txgazetteer.js",
+    # THE CLAUDE.md ARCHIVE (2026-12-11). CLAUDE.md was cut to its binding rules and its full
+    # original text moved here verbatim, owner quotes naming the sibling included. CLAUDE.md is
+    # on this list for the same reason, and a verbatim archive edited to pass a lint is no
+    # longer the original wording. Exact paths, never a glob.
+    "knowledge/claude/art-and-look.md",
+    "knowledge/claude/models-and-upgrades.md",
+    "knowledge/claude/ownership.md",
+    "knowledge/claude/social-delivery.md",
 }
 
 # Scripts that are legitimately entry points nobody imports: run by hand, or by a human
