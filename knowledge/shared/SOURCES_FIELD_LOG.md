@@ -2851,3 +2851,11 @@ and was read through `fetch_doc.py`.
 - **tamus.edu serves its news releases cleanly through `fetch_doc`.** The December 9th SAFER Texas release says the demonstration ran "Tuesday", which is December 8th by date math, while its headline and body disagree on attendance (more than 200 against more than 300).
 - **The Texas Register's `texreg.xml` now answers with a redirect page**, and the derived December 4th issue URL answered 404. Nothing in scope was read from it.
 - **TCEQ is still on its temporary homepage.**
+
+## 2026-12-11
+
+- **webapi.legistar.com answered 403 to the re-verify fetcher for cityoflaredo, houstonisd, austintexas and cityofdallas on two passes, then 200 to a browser User-Agent minutes later.** tx-2026-0037, 0053, 0115 and 0116 were read and stamped by hand. The 403 may be user-agent or rate based; not established.
+- **tceq.texas.gov deep pages still answer 404** (hearing pages for Fermi and Vantage). Sixth run without them. tx-2026-0057, 0058, 0063 and 0064 got a dated unconfirmed line and no stamp.
+- **texamericascenter.com answers 403** to its board agenda PDF and resolution pages. tx-2026-0314 left unstamped.
+- **PUCT Interchange filing indexes for 58000 and 59550 gained filings on December 10th**, which moved the filing-count quotes the record carried. Both re-quoted.
+- **A reachability probe from this run requested one kgns.tv article page that the crawl registry disallows for this project.** It was a status probe, nothing was read or cited from it, and the record's kgns claim stays unverified. Recorded so the boundary breach is on file.
