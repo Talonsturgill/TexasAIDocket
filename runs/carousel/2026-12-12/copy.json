@@ -1,0 +1,140 @@
+{
+ "date": "2026-12-12",
+ "carousel_no": 101,
+ "document_title": "How UT Austin math reached Google Pixel phones",
+ "_note": "Slide strings from the copywriter. Updated from each slide's own HTML after the art.",
+ "caption": "UT Austin says its algorithms reached Pixel phones.\n\nThe claim sits in a computer science department news post from December 11th. It says algorithms from Sanjay Shakkottai, Constantine Caramanis and their graduate student Litu Rout now run in Google products. The research dates to 2022. The department says IFML funded the work. It describes IFML as the NSF AI institute headquartered at UT Austin.\n\nThe method uses the known parts of an image to predict what is missing. Shakkottai says classic methods take minutes to hours and the team got it to 30 seconds. Google invited Rout for an internship. He joined Google DeepMind after graduating.\n\nThe account names Pixel phones and no single feature. How much of a Pixel's photo editing runs on Austin math?\n\n#UTAustin #IFML #GoogleDeepMind",
+ "slides": {
+  "S1": {
+   "n": 1,
+   "kicker": "From a UT Austin lab",
+   "headline": "A UT Austin lab's algorithms now run in Google products, Pixel phones among them.",
+   "body": "That is UT Austin Computer Science's account, posted December 11th. It names Pixel phones and no single feature.",
+   "claims": [
+    "c1",
+    "c2",
+    "c23"
+   ],
+   "labels": [],
+   "file": "slide-01.html",
+   "cite": "c1 c2 c23"
+  },
+  "S2": {
+   "n": 2,
+   "kicker": "Austin, 2022",
+   "headline": "The research was published in 2022, out of a UT Austin lab.",
+   "body": "Sanjay Shakkottai, Constantine Caramanis and their graduate student Litu Rout did the diffusion work, with Alex Dimakis in the early project. The department says IFML, the NSF AI institute headquartered at UT Austin, funded it. The Vista GPU cluster helped get it off the ground.",
+   "claims": [
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c17"
+   ],
+   "labels": [],
+   "file": "slide-02.html",
+   "cite": "c3 c4 c5 c6 c17"
+  },
+  "S3": {
+   "n": 3,
+   "kicker": "How diffusion draws",
+   "headline": "A diffusion model starts from noise and refines it into a picture.",
+   "body": "Five slabs stand for the five calendar years from the 2022 paper to this week's account. The steps inside them are drawn to illustrate.",
+   "claims": [
+    "c8",
+    "c2",
+    "c3"
+   ],
+   "labels": [],
+   "file": "slide-03.html",
+   "cite": "c8 c2 c3"
+  },
+  "S4": {
+   "n": 4,
+   "kicker": "Posterior sampling",
+   "headline": "The known parts of a picture are used to predict the missing part.",
+   "body": "The department calls this posterior sampling. A noisy version of an image can serve as the known part too.",
+   "claims": [
+    "c7"
+   ],
+   "labels": [],
+   "file": "slide-04.html",
+   "cite": "c7"
+  },
+  "S5": {
+   "n": 5,
+   "kicker": "Filling the block",
+   "headline": "A 2023 preprint by the team reports beating earlier methods at block inpainting.",
+   "body": "Rout, Caramanis, Dimakis and Shakkottai are among its authors on arXiv. The results are the authors' own account.",
+   "claims": [
+    "c24",
+    "c25"
+   ],
+   "labels": [],
+   "file": "slide-05.html",
+   "cite": "c24 c25"
+  },
+  "S6": {
+   "n": 6,
+   "kicker": "Four tasks",
+   "headline": "The team built algorithms for four image tasks.",
+   "body": "They are inpainting, style transfer, cartoonization and motion blur correction.",
+   "claims": [
+    "c11"
+   ],
+   "labels": [
+    "Inpainting",
+    "Style transfer",
+    "Cartoonization",
+    "Motion blur correction"
+   ],
+   "file": "slide-06.html",
+   "cite": "c11"
+  },
+  "S7": {
+   "n": 7,
+   "kicker": "The clock",
+   "headline": "Minutes to hours, down to 30 seconds.",
+   "body": "Shakkottai says classic methods take that long and the team cut it to 30 seconds. He says that is fast enough to run in the field, in real time.",
+   "claims": [
+    "c9",
+    "c10"
+   ],
+   "labels": [],
+   "file": "slide-07.html",
+   "cite": "c9 c10"
+  },
+  "S8": {
+   "n": 8,
+   "kicker": "Built to travel",
+   "headline": "The methods were built in both PyTorch and JAX.",
+   "body": "The department says that helped them move directly into Google's product pipeline. Shakkottai says it became the top trending project on Hugging Face.",
+   "claims": [
+    "c13",
+    "c15"
+   ],
+   "labels": [
+    "PyTorch",
+    "JAX"
+   ],
+   "file": "slide-08.html",
+   "cite": "c13 c15"
+  },
+  "S9": {
+   "n": 9,
+   "kicker": "Where it went",
+   "headline": "Google noticed the paper. Rout went on to join Google DeepMind.",
+   "body": "Google researchers first invited him for a summer internship. The collaboration produced four co-authored papers, and Shakkottai now directs UT Austin's Center for Generative AI. The code is public on GitHub for anyone to read.",
+   "claims": [
+    "c18",
+    "c21",
+    "c16",
+    "c22",
+    "c14"
+   ],
+   "labels": [],
+   "file": "slide-09.html",
+   "cite": "c18 c21 c16 c22 c14"
+  }
+ }
+}

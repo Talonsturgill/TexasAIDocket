@@ -1,0 +1,28 @@
+{
+ "run_date": "2026-12-12",
+ "effort": "medium",
+ "phases": {
+  "wake": "done",
+  "craft": "skipped: no separate craft searches, the directors read the doctrine",
+  "sweep": "done",
+  "reverify": "done",
+  "discover": "done: comment windows swept, 2 items found",
+  "admit": "done: tx-2026-0423, tx-2026-0424",
+  "claims": "done: out/2026-12-12/claims.json",
+  "instrument": "done: grid and water exit 2 advisory, site checks 0",
+  "selection": "done: tx-2026-0423",
+  "directors": "done: storyboard.md",
+  "copy": "done: copy.json, caption.txt",
+  "chassis": "done: assets/js/deck/2026-12-12-creekpixels-bespoke.js",
+  "art": "pending",
+  "pixel": "pending",
+  "gates12b": "pending",
+  "aggregate": "pending",
+  "assembly": "pending",
+  "panel_ready": "pending",
+  "scoring": "pending",
+  "ship": "pending",
+  "retro": "pending",
+  "email": "pending"
+ }
+}

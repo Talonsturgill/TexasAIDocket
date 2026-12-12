@@ -1,0 +1,280 @@
+{
+ "claims": [
+  {
+   "id": "c1",
+   "text": "UT Austin Computer Science says algorithms from the Shakkottai, Caramanis and Rout research now run in Google products, Pixel phones among them.",
+   "quote": "Within a few years, their algorithms were running in Google products, including Pixel phones,",
+   "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "medium",
+   "item": "tx-2026-0423"
+  },
+  {
+   "id": "c2",
+   "text": "The account is the department's own news post, dated December 11th, 2026.",
+   "quote": "Posted by marke on Friday, December 11, 2026",
+   "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "high",
+   "item": "tx-2026-0423"
+  },
+  {
+   "id": "c3",
+   "text": "According to the department, Shakkottai, Caramanis and Rout published research on diffusion models and image generation in 2022.",
+   "quote": "published research on diffusion models and image generation in 2022",
+   "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "high",
+   "item": "tx-2026-0423"
+  },
+  {
+   "id": "c4",
+   "text": "Litu Rout was the professors' graduate student when the research began.",
+   "quote": "their graduate student Litu Rout",
+   "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "high",
+   "item": "tx-2026-0423"
+  },
+  {
+   "id": "c5",
+   "text": "The department says IFML funded the project and describes IFML as the NSF AI institute headquartered at UT Austin.",
+   "quote": "the NSF AI Institute for Foundations on Machine Learning , headquartered at UT Austin",
+   "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "high",
+   "item": "tx-2026-0423"
+  },
+  {
+   "id": "c6",
+   "text": "Faculty member Alex Dimakis was part of the early project alongside Shakkottai and Caramanis.",
+   "quote": "Shakkottai teamed up with faculty members Alex Dimakis and Constantine Caramanis",
+   "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "high",
+   "item": "tx-2026-0423"
+  },
+  {
+   "id": "c7",
+   "text": "The department defines posterior sampling as using available information, such as the known parts of an image, to predict what is missing.",
+   "quote": "posterior sampling, a way of using available information (e.g., known parts of an image, or a noisy version) to predict what is missing or unknown.",
+   "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "high",
+   "item": "tx-2026-0423"
+  },
+  {
+   "id": "c8",
+   "text": "Diffusion models make and edit images by beginning with noise and refining it step by step into a coherent picture.",
+   "quote": "by starting with noise and gradually refining it into a coherent picture.",
+   "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "high",
+   "item": "tx-2026-0423"
+  },
+  {
+   "id": "c9",
+   "text": "Shakkottai says classic methods take minutes to hours for this work.",
+   "quote": "To do this using classic methods takes minutes to hours.",
+   "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "high",
+   "item": "tx-2026-0423"
+  },
+  {
+   "id": "c10",
+   "text": "Shakkottai says the team brought that time down to 30 seconds, fast enough to run in the field in real time.",
+   "quote": "We were able to reduce it to 30 seconds, which means you can actually run it in the field, in real time.",
+   "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "high",
+   "item": "tx-2026-0423"
+  },
+  {
+   "id": "c11",
+   "text": "The team built algorithms for four image tasks. They are inpainting, style transfer, cartoonization and motion blur correction.",
+   "quote": "The team developed algorithms for image inpainting, style transfer, cartoonization and motion-blur correction",
+   "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "high",
+   "item": "tx-2026-0423"
+  },
+  {
+   "id": "c12",
+   "text": "The department says diffusion models in general can power photo features that fill in missing parts and remove unwanted objects or people.",
+   "quote": "Diffusion models can power features that fill in missing parts of photos, remove unwanted objects or people,",
+   "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "high",
+   "item": "tx-2026-0423"
+  },
+  {
+   "id": "c13",
+   "text": "The methods were built in both PyTorch and JAX, which the department says helped them move into Google's product pipeline.",
+   "quote": "The methods were built in both PyTorch and JAX, helping them move directly into Google's product pipeline.",
+   "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "high",
+   "item": "tx-2026-0423"
+  },
+  {
+   "id": "c14",
+   "text": "The researchers published the work openly and released its code on GitHub.",
+   "quote": "Shakkottai, Caramanis, and Rout also published the work openly and released the code on GitHub.",
+   "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "high",
+   "item": "tx-2026-0423"
+  },
+  {
+   "id": "c15",
+   "text": "Shakkottai says the project became the number one trending project on Hugging Face.",
+   "quote": "It became the number one trending project on Hugging Face, and it's now become a mainstream method.",
+   "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "medium",
+   "item": "tx-2026-0423"
+  },
+  {
+   "id": "c16",
+   "text": "The collaboration produced four co-authored papers.",
+   "quote": "The collaboration produced four co-authored papers and contributed to the main themes of IFML,",
+   "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "high",
+   "item": "tx-2026-0423"
+  },
+  {
+   "id": "c17",
+   "text": "The department credits the Vista GPU cluster, hosted by the Center for Generative AI, the Machine Learning Lab and TACC, with getting the projects started.",
+   "quote": "and the Texas Advanced Computing Center (TACC) hosts were crucial in getting these projects off the ground.",
+   "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "high",
+   "item": "tx-2026-0423"
+  },
+  {
+   "id": "c18",
+   "text": "After Google researchers noticed the paper, they invited Rout for a summer internship.",
+   "quote": "The paper caught the attention of Google researchers, who invited Rout for a summer internship.",
+   "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "high",
+   "item": "tx-2026-0423"
+  },
+  {
+   "id": "c19",
+   "text": "Google later nominated Rout for its Student Researcher program, which let him keep working with Google teams while he stayed at UT.",
+   "quote": "Google later nominated Rout for its Student Researcher program",
+   "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "high",
+   "item": "tx-2026-0423"
+  },
+  {
+   "id": "c20",
+   "text": "The department says Rout worked with Google's Pixel Phone team and its generative model teams.",
+   "quote": "Over the following years, Rout worked with Google's Pixel Phone team and its generative-model teams.",
+   "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "high",
+   "item": "tx-2026-0423"
+  },
+  {
+   "id": "c21",
+   "text": "Rout joined Google DeepMind after he graduated.",
+   "quote": "Rout ultimately joined Google DeepMind after graduating, building on relationships formed through the collaboration.",
+   "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "high",
+   "item": "tx-2026-0423"
+  },
+  {
+   "id": "c22",
+   "text": "Shakkottai directs the Center for Generative AI at UT Austin.",
+   "quote": "At UT Austin, Shakkottai directs the Center for Generative AI, which brings together researchers across disciplines",
+   "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "high",
+   "item": "tx-2026-0423"
+  },
+  {
+   "id": "c23",
+   "text": "The department's account names Pixel phones and fast everyday photo editing but names no specific Pixel feature that uses the research.",
+   "quote": "helping make AI-powered photo editing fast enough for everyday use",
+   "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "medium",
+   "item": "tx-2026-0423"
+  },
+  {
+   "id": "c24",
+   "text": "A 2023 arXiv preprint by Rout, Caramanis, Dimakis, Shakkottai and two co-authors presents a framework for solving linear inverse problems with pre-trained latent diffusion models.",
+   "quote": "We present the first framework to solve linear inverse problems leveraging pre-trained latent diffusion models.",
+   "url": "https://arxiv.org/abs/2307.00619",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "high",
+   "item": "tx-2026-0423"
+  },
+  {
+   "id": "c25",
+   "text": "The preprint reports outperforming earlier posterior sampling algorithms on tasks that include random and block inpainting.",
+   "quote": "Experimentally, we outperform previously proposed posterior sampling algorithms in a wide variety of problems including random inpainting, block inpainting, denoising",
+   "url": "https://arxiv.org/abs/2307.00619",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-12",
+   "confidence": "medium",
+   "item": "tx-2026-0423"
+  }
+ ],
+ "rejected": [
+  {
+   "finding": "A specific Pixel feature such as Magic Editor or Magic Eraser uses this research",
+   "reason": "No fetched source says so. The department page names only Pixel phones and the Pixel Phone team."
+  },
+  {
+   "finding": "The 2022 paper is arXiv 2307.00619",
+   "reason": "arXiv dates that preprint July 2nd, 2023 and the department page names no paper title."
+  },
+  {
+   "finding": "IFML's full name spelled 'Foundations of Machine Learning'",
+   "reason": "The page reads 'Foundations on Machine Learning'. The name is kept only inside the quote."
+  },
+  {
+   "finding": "The 30 second figure as 'about 30 seconds' or the department's",
+   "reason": "The words are Shakkottai's and say 30 seconds."
+  },
+  {
+   "finding": "TACC corroboration of the Vista hosting",
+   "reason": "tacc.utexas.edu is off limits to this project."
+  },
+  {
+   "finding": "Hugging Face number one ranking as an independent fact",
+   "reason": "It rests on Shakkottai's quoted statement only."
+  }
+ ]
+}

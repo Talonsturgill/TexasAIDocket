@@ -1,0 +1,76 @@
+{
+ "_note": "Every value is extracted from a claim quote by compute.py, or computed from them by a stated rule.",
+ "post_date": {
+  "value": "2026-12-11",
+  "from": [
+   "c2"
+  ],
+  "basis": "date of the department's news post"
+ },
+ "paper_year": {
+  "value": 2022,
+  "from": [
+   "c3"
+  ],
+  "basis": "year the research was published, per the department"
+ },
+ "years_paper_to_post": {
+  "value": 4,
+  "from": [
+   "c2",
+   "c3"
+  ],
+  "basis": "post year minus paper year, whole years"
+ },
+ "seconds_after": {
+  "value": 30,
+  "from": [
+   "c10"
+  ],
+  "basis": "seconds Shakkottai says the team reduced the work to"
+ },
+ "task_count": {
+  "value": 4,
+  "from": [
+   "c11"
+  ],
+  "basis": "image tasks the team built algorithms for: inpainting; style transfer; cartoonization; motion-blur correction"
+ },
+ "framework_count": {
+  "value": 2,
+  "from": [
+   "c13"
+  ],
+  "basis": "frameworks the methods were built in: PyTorch, JAX"
+ },
+ "papers": {
+  "value": 4,
+  "from": [
+   "c16"
+  ],
+  "basis": "co-authored papers from the collaboration, written as a word in the source"
+ },
+ "trending_rank": {
+  "value": 1,
+  "from": [
+   "c15"
+  ],
+  "basis": "Hugging Face trending rank, as Shakkottai states it"
+ },
+ "calendar_years": {
+  "value": 5,
+  "from": [
+   "c2",
+   "c3"
+  ],
+  "basis": "calendar years from the paper's year to the post's year, both counted"
+ },
+ "researchers_named": {
+  "value": 4,
+  "from": [
+   "c4",
+   "c6"
+  ],
+  "basis": "researchers the department names on the early project: Caramanis, Dimakis, Rout, Shakkottai"
+ }
+}
