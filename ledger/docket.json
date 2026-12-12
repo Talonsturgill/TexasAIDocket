@@ -1,7 +1,7 @@
 {
  "_spec": {
   "version": 2,
-  "generated": "2026-12-10",
+  "generated": "2026-12-12",
   "gates": [
    "banned words",
    "claims",
@@ -74436,6 +74436,243 @@
     {
      "date": "2026-12-10",
      "note": "The A&M System's release of December 9th describes the demonstration held the day before, which closed the program's first phase."
+    }
+   ]
+  },
+  {
+   "title": "UT Austin research on diffusion models runs in Google's AI photo editing, including on Pixel phones",
+   "summary": "UT Austin Computer Science reported on December 11th, 2026 that algorithms from Professors Sanjay Shakkottai and Constantine Caramanis and their former student Litu Rout run in Google products, Pixel phones among them. The work applies posterior sampling to diffusion models. A diffusion model builds an image by starting from noise and refining it step by step. The team built methods for inpainting, style transfer, cartoonization and motion blur correction at production speed. Shakkottai says classic methods took minutes to hours and the team brought it to 30 seconds. IFML, the NSF AI institute headquartered at UT Austin, funded the project. The Vista GPU cluster hosted with TACC carried the early work. The account is the department's own and does not include Google's description of the features.",
+   "topic": "research-and-science",
+   "decider": {
+    "name": "The University of Texas at Austin, Department of Computer Science",
+    "type": "state-agency"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Travis"
+    ],
+    "on_ercot": true,
+    "metro": "Austin-Round Rock-San Marcos, TX"
+   },
+   "status": "decided",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-12-11",
+     "kind": "filed",
+     "note": "UT Computer Science publishes the account of the research reaching Google products"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "The team published the work openly and released the code on GitHub. A research result is not a public proceeding and has no window for comment.",
+    "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+    "closes": null
+   },
+   "claims": [
+    {
+     "text": "Algorithms from Shakkottai, Caramanis and Rout run in Google products, including Pixel phones, helping make AI photo editing fast enough for everyday use.",
+     "verbatim_quote": "Within a few years, their algorithms were running in Google products, including Pixel phones, helping make AI-powered photo editing fast enough for everyday use.",
+     "source_url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+     "source_title": "UT Computer Science News, Industry Impact: From Research Paper to Google Pixel",
+     "source_type": "primary_official",
+     "fetched": "2026-12-12",
+     "id": "tx-2026-0423-c1"
+    },
+    {
+     "text": "The project was funded by IFML, the NSF AI institute headquartered at UT Austin.",
+     "verbatim_quote": "The project started as a conversation between UT Austin colleagues and was funded by IFML, the NSF AI Institute for Foundations on Machine Learning , headquartered at UT Austin.",
+     "source_url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+     "source_title": "UT Computer Science News, Industry Impact: From Research Paper to Google Pixel",
+     "source_type": "primary_official",
+     "fetched": "2026-12-12",
+     "id": "tx-2026-0423-c2"
+    },
+    {
+     "text": "Diffusion models generate and edit images by starting with noise and refining it into a picture.",
+     "verbatim_quote": "They applied it to diffusion models, which generate and edit images by starting with noise and gradually refining it into a coherent picture.",
+     "source_url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+     "source_title": "UT Computer Science News, Industry Impact: From Research Paper to Google Pixel",
+     "source_type": "primary_official",
+     "fetched": "2026-12-12",
+     "id": "tx-2026-0423-c3"
+    },
+    {
+     "text": "Shakkottai says classic methods took minutes to hours and the team reduced it to 30 seconds.",
+     "verbatim_quote": "To do this using classic methods takes minutes to hours. We were able to reduce it to 30 seconds, which means you can actually run it in the field, in real time.",
+     "source_url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+     "source_title": "UT Computer Science News, Industry Impact: From Research Paper to Google Pixel",
+     "source_type": "primary_official",
+     "fetched": "2026-12-12",
+     "id": "tx-2026-0423-c4"
+    },
+    {
+     "text": "The team built algorithms for inpainting, style transfer, cartoonization and motion blur correction.",
+     "verbatim_quote": "The team developed algorithms for image inpainting, style transfer, cartoonization and motion-blur correction at production speed and quality.",
+     "source_url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+     "source_title": "UT Computer Science News, Industry Impact: From Research Paper to Google Pixel",
+     "source_type": "primary_official",
+     "fetched": "2026-12-12",
+     "id": "tx-2026-0423-c5"
+    },
+    {
+     "text": "The work helped make photo editing such as removing someone from the background of a photo possible.",
+     "verbatim_quote": "In practical terms, the work helped make the kind of AI photo editing now familiar on Google devices possible: removing someone from the background of a photo, repairing an image or transforming its style without waiting minutes or hours.",
+     "source_url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+     "source_title": "UT Computer Science News, Industry Impact: From Research Paper to Google Pixel",
+     "source_type": "primary_official",
+     "fetched": "2026-12-12",
+     "id": "tx-2026-0423-c6"
+    },
+    {
+     "text": "The team released the code on GitHub.",
+     "verbatim_quote": "Shakkottai, Caramanis, and Rout also published the work openly and released the code on GitHub.",
+     "source_url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+     "source_title": "UT Computer Science News, Industry Impact: From Research Paper to Google Pixel",
+     "source_type": "primary_official",
+     "fetched": "2026-12-12",
+     "id": "tx-2026-0423-c7"
+    },
+    {
+     "text": "The collaboration produced four co-authored papers.",
+     "verbatim_quote": "The collaboration produced four co-authored papers and contributed to the main themes of IFML, where researchers turn advances in machine learning into tools that can be used at scale.",
+     "source_url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+     "source_title": "UT Computer Science News, Industry Impact: From Research Paper to Google Pixel",
+     "source_type": "primary_official",
+     "fetched": "2026-12-12",
+     "id": "tx-2026-0423-c8"
+    },
+    {
+     "text": "Rout joined Google DeepMind after graduating.",
+     "verbatim_quote": "Rout ultimately joined Google DeepMind after graduating, building on relationships formed through the collaboration.",
+     "source_url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+     "source_title": "UT Computer Science News, Industry Impact: From Research Paper to Google Pixel",
+     "source_type": "primary_official",
+     "fetched": "2026-12-12",
+     "id": "tx-2026-0423-c9"
+    }
+   ],
+   "id": "tx-2026-0423",
+   "last_verified": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-12",
+     "note": "UT Austin Computer Science published its account of the diffusion model work reaching Google products, Pixel phones among them."
+    }
+   ]
+  },
+  {
+   "title": "USDA funds a Texas A&M AgriLife project at Beaumont that pairs rice breeding with drone imaging and AI for organic specialty rice",
+   "summary": "The Specialty Rice Breeding Program at the Texas A&M AgriLife Research and Extension Center at Beaumont received an Organic Agriculture Research and Extension Initiative award from the USDA National Institute of Food and Agriculture. AgriLife Today put the award at about $1.98 million on December 10th, 2026. The multistate project is led by Stanley Samonte. It aims to breed jasmine, basmati and high amylose rice for organic farming. It joins breeding and genomics with drone based phenotyping and artificial intelligence. AgriLife says AI enabled imaging and decision support tools will help speed breeding and give producers management recommendations. Samonte says no specialty rice varieties have yet been bred for organic production. The AI work is planned and no field results are reported.",
+   "topic": "research-and-science",
+   "decider": {
+    "name": "USDA National Institute of Food and Agriculture, with Texas A&M AgriLife Research",
+    "type": "federal"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Jefferson"
+    ],
+    "on_ercot": false,
+    "metro": "Beaumont-Port Arthur, TX"
+   },
+   "status": "decided",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-12-10",
+     "kind": "decided",
+     "note": "AgriLife Today reports the USDA award for the Beaumont project"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "A federal research award carries no comment window. AgriLife Extension plans grower meetings, field days and on farm demonstration trials, and growers can ask the Beaumont center about them.",
+    "url": "https://agrilifetoday.tamu.edu/2026/12/10/organic-specialty-rice-study-aims-to-boost-u-s-production-grower-profits/",
+    "closes": null
+   },
+   "claims": [
+    {
+     "text": "The Beaumont program received an Organic Agriculture Research and Extension Initiative award of about $1.98 million from USDA NIFA.",
+     "verbatim_quote": "The Specialty Rice Breeding Program of the center in Beaumont received an Organic Agriculture Research and Extension Initiative award of about $1.98 million for the work from the U.S. Department of Agriculture National Institute of Food and Agriculture , USDA-NIFA.",
+     "source_url": "https://agrilifetoday.tamu.edu/2026/12/10/organic-specialty-rice-study-aims-to-boost-u-s-production-grower-profits/",
+     "source_title": "AgriLife Today, Organic specialty rice study aims to boost U.S. production, grower profits",
+     "source_type": "primary_official",
+     "fetched": "2026-12-12",
+     "id": "tx-2026-0424-c1"
+    },
+    {
+     "text": "The multistate project aims to develop jasmine, basmati and high amylose rice for organic farming.",
+     "verbatim_quote": "U.S. rice growers could gain new organic options and American consumers more choices of premium rice through a multistate project to develop jasmine, basmati and high-amylose rice for organic farming.",
+     "source_url": "https://agrilifetoday.tamu.edu/2026/12/10/organic-specialty-rice-study-aims-to-boost-u-s-production-grower-profits/",
+     "source_title": "AgriLife Today, Organic specialty rice study aims to boost U.S. production, grower profits",
+     "source_type": "primary_official",
+     "fetched": "2026-12-12",
+     "id": "tx-2026-0424-c2"
+    },
+    {
+     "text": "The project integrates breeding, genomics, drone based phenotyping and artificial intelligence.",
+     "verbatim_quote": "The project integrates plant breeding, genomics and drone-based phenotyping, artificial intelligence, agronomy, economics and producer outreach.",
+     "source_url": "https://agrilifetoday.tamu.edu/2026/12/10/organic-specialty-rice-study-aims-to-boost-u-s-production-grower-profits/",
+     "source_title": "AgriLife Today, Organic specialty rice study aims to boost U.S. production, grower profits",
+     "source_type": "primary_official",
+     "fetched": "2026-12-12",
+     "id": "tx-2026-0424-c3"
+    },
+    {
+     "text": "AI enabled imaging and decision support tools are meant to speed breeding and give producers management recommendations.",
+     "verbatim_quote": "AI-enabled imaging and decision-support tools will help accelerate breeding progress and give producers data-driven management recommendations.",
+     "source_url": "https://agrilifetoday.tamu.edu/2026/12/10/organic-specialty-rice-study-aims-to-boost-u-s-production-grower-profits/",
+     "source_title": "AgriLife Today, Organic specialty rice study aims to boost U.S. production, grower profits",
+     "source_type": "primary_official",
+     "fetched": "2026-12-12",
+     "id": "tx-2026-0424-c4"
+    },
+    {
+     "text": "Phenotyping uses imaging to measure plant traits in the field.",
+     "verbatim_quote": "Phenotyping uses imaging to measure plant traits in the field.",
+     "source_url": "https://agrilifetoday.tamu.edu/2026/12/10/organic-specialty-rice-study-aims-to-boost-u-s-production-grower-profits/",
+     "source_title": "AgriLife Today, Organic specialty rice study aims to boost U.S. production, grower profits",
+     "source_type": "primary_official",
+     "fetched": "2026-12-12",
+     "id": "tx-2026-0424-c5"
+    },
+    {
+     "text": "Samonte says no specialty rice varieties have been bred for organic production.",
+     "verbatim_quote": "Currently, no specialty rice varieties have been bred for organic production systems,",
+     "source_url": "https://agrilifetoday.tamu.edu/2026/12/10/organic-specialty-rice-study-aims-to-boost-u-s-production-grower-profits/",
+     "source_title": "AgriLife Today, Organic specialty rice study aims to boost U.S. production, grower profits",
+     "source_type": "primary_official",
+     "fetched": "2026-12-12",
+     "id": "tx-2026-0424-c6"
+    },
+    {
+     "text": "Samonte says growers need varieties that hold up to weeds and pests without conventional inputs.",
+     "verbatim_quote": "Growers who want to break into organic specialty rice need varieties that can hold up to weeds and pests without conventional inputs and still deliver the grain quality buyers expect,",
+     "source_url": "https://agrilifetoday.tamu.edu/2026/12/10/organic-specialty-rice-study-aims-to-boost-u-s-production-grower-profits/",
+     "source_title": "AgriLife Today, Organic specialty rice study aims to boost U.S. production, grower profits",
+     "source_type": "primary_official",
+     "fetched": "2026-12-12",
+     "id": "tx-2026-0424-c7"
+    },
+    {
+     "text": "The research targets weed competition, pest resistance, nutrient use efficiency, grain quality and yield stability.",
+     "verbatim_quote": "Researchers will focus on the key production challenges in organic rice systems, including weed competition, pest resistance, nutrient-use efficiency, grain quality and yield stability.",
+     "source_url": "https://agrilifetoday.tamu.edu/2026/12/10/organic-specialty-rice-study-aims-to-boost-u-s-production-grower-profits/",
+     "source_title": "AgriLife Today, Organic specialty rice study aims to boost U.S. production, grower profits",
+     "source_type": "primary_official",
+     "fetched": "2026-12-12",
+     "id": "tx-2026-0424-c8"
+    }
+   ],
+   "id": "tx-2026-0424",
+   "last_verified": "2026-12-12",
+   "history": [
+    {
+     "date": "2026-12-12",
+     "note": "AgriLife Today reported the USDA award for the Beaumont organic specialty rice project, with drone imaging and AI planned for the breeding work."
     }
    ]
   }
