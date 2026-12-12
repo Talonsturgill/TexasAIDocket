@@ -1,7 +1,7 @@
 {
  "_spec": {
   "version": 1,
-  "generated": "2026-12-11",
+  "generated": "2026-12-12",
   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/",
   "writer": "scripts/bills/tlo_collect.py",
   "note": "Every AI bill in the session, one record per bill, copied from the Legislature's bill history files on its bulk FTP. Rewritten in full on each reading."
@@ -11,9 +11,9 @@
   "name": "90th Legislature Regular Session"
  },
  "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/",
- "read_at": "2026-12-11T06:06:29Z",
- "bills_in_session": 1911,
- "files_read_today": 69,
+ "read_at": "2026-12-12T06:04:01Z",
+ "bills_in_session": 1933,
+ "files_read_today": 51,
  "bills": {
   "hb-1139": {
    "number": "HB 1139",
@@ -3617,6 +3617,127 @@
    "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/senate_bills/SB00400_SB00499/SB%20485.xml",
    "last_update": "12/4/2026 2:00:29 AM",
    "fetched_at": "2026-12-04T17:24:26Z"
+  },
+  "sb-517": {
+   "number": "SB 517",
+   "slug": "sb-517",
+   "type": "Senate Bill",
+   "chamber": "Senate",
+   "caption": "Relating to regulation of the instructional use of artificial intelligence by a faculty member employed by a public institution of higher education; authorizing administrative penalties.",
+   "status": "Filed",
+   "status_date": "2026-12-11",
+   "last_action": {
+    "date": "2026-12-11",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "Senate",
+    "code": "S001"
+   },
+   "authors": [
+    {
+     "name": "Rehmet"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-12-11",
+     "action": "Received by the Secretary of the Senate",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S000"
+    },
+    {
+     "date": "2026-12-11",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Education--Higher--General (I0231)",
+    "Education--Higher--Institutions & Programs (I0223)",
+    "HIGHER EDUCATION COORDINATING BOARD, TEXAS (V4280)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB517",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/senate_bills/SB00500_SB00599/SB%20517.xml",
+   "last_update": "12/11/2026 12:00:14 PM",
+   "fetched_at": "2026-12-12T06:04:01Z"
+  },
+  "sb-519": {
+   "number": "SB 519",
+   "slug": "sb-519",
+   "type": "Senate Bill",
+   "chamber": "Senate",
+   "caption": "Relating to the use of an automated employment decision tool by an employer to assess a job applicant's fitness for a position; imposing an administrative penalty.",
+   "status": "Filed",
+   "status_date": "2026-12-11",
+   "last_action": {
+    "date": "2026-12-11",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "Senate",
+    "code": "S001"
+   },
+   "authors": [
+    {
+     "name": "Rehmet"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-12-11",
+     "action": "Received by the Secretary of the Senate",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S000"
+    },
+    {
+     "date": "2026-12-11",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Electronic Information Systems (I0311)",
+    "Labor--General (I0500)",
+    "WORKFORCE COMMISSION, TEXAS (V0470)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence",
+     "automated decision"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB519",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/senate_bills/SB00500_SB00599/SB%20519.xml",
+   "last_update": "12/11/2026 12:00:14 PM",
+   "fetched_at": "2026-12-12T06:04:01Z"
   }
  }
 }

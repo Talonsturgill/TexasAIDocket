@@ -1,11 +1,42 @@
 {
  "_spec": {
   "version": 1,
-  "generated": "2026-12-11",
+  "generated": "2026-12-12",
   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/",
   "writer": "scripts/bills/tlo_collect.py",
   "note": "The AI bills that were filed or moved on this reading, for the daily routine to cover."
  },
- "date": "2026-12-11",
- "moved": []
+ "date": "2026-12-12",
+ "moved": [
+  {
+   "date": "2026-12-12",
+   "slug": "sb-517",
+   "number": "SB 517",
+   "moved": [
+    "filed"
+   ],
+   "last_action": {
+    "date": "2026-12-11",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "Senate",
+    "code": "S001"
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "slug": "sb-519",
+   "number": "SB 519",
+   "moved": [
+    "filed"
+   ],
+   "last_action": {
+    "date": "2026-12-11",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "Senate",
+    "code": "S001"
+   }
+  }
+ ]
 }
