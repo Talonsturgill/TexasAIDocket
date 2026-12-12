@@ -1,11 +1,12 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-12, frame 7 of 9, THE CLOCK (round 2 rebuild). On the win studio sweep one long chiselled Austin limestone
-     plinth carries both timers: in front a small, sharply lit thirty second timer, its sand the chassis's charge read from FIG.seconds_after times the
-     sand_timer flow constant, running a fast stream with motion streaks and a splash on its cone. Behind it, on the same plinth, a huge hourglass in
-     limestone and live oak, its upper bulb nearly full and its stream a hairline, stands for minutes to hours. The big one is
-     sized for the picture only and carries no length, no count and no number. Key from the left (az -90, el 34), a warm
-     front fill so both cones read as one amber sand, a cool rim on the glass edges, violet contact shadows. The headline sits
-     top right over the sweep wall, the dek under it. No ember: nothing here was predicted. No legible text, logo or numeral. -->
+<!-- BESPOKE, 2026-12-12, frame 7 of 9, THE CLOCK (flow repair). One thirty second hourglass is the hero, at over half the frame
+     height, standing on a chiselled Austin limestone plinth and shot from a lens just above the stone against a low sun's sky,
+     cobalt overhead and butter at the horizon. Its sand is the chassis's charge, read from FIG.seconds_after times the
+     sand_timer flow constant and measured back from the drawn lathe profiles, with a check that throws. The sand is butter, the
+     caps are turned in limestone and the spindles stained navy, so nothing orange reads as the predicted ember. The stream
+     runs fast, with motion streaks and a splash crown on the cone. No second, larger glass: the record gives no size for
+     "minutes to hours". Key: a low butter sun from the left front (az -62, el 15), a warm fill, cool rims on the glass edges, a
+     violet contact under the base. The headline and dek stand top right on the cobalt. No legible text, logo or numeral. -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -31,11 +32,8 @@ import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
 const FOV = 32;
-const KEY = { az: -90, el: 34 };   /* straight from the left, so every shadow falls to the right at its own depth and none crosses the block */
-const SMALL_AT = [700, 852];            /* where the small timer's centre stands on the frame */
-const BIG_AT = [290, 610];              /* where the big hourglass's centre stands */
-const BIG_K = 9;                       /* the big hourglass is the small one's shape scaled for the picture, never for a figure */
-const BIG_DIST = 5.9;
+const KEY = { az: -62, el: 15 };   /* a low butter sun from the left front */
+const SMALL_AT = [310, 735];            /* where the timer's centre stands on the frame */
 /* the small timer, in metres: a thirty second timer is a small thing */
 const GH = 0.112, RB = 0.029, NECK = 0.0024, WALL = 0.0011, CAP = 0.0105, CAPR = RB + 0.0105, SPX = RB + 0.0052;
 const RUN = 0.42;                       /* the share of the small timer's charge already fallen */
@@ -52,18 +50,18 @@ window.renderReady = (async () => {
 
   const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.02, far: 80, fog: 0.004, exposure: 1.0 });
   const rnd = CH.rng(20261207);
-  TXT.studio(R, Object.assign(CH.studioOpts({ w: 13, d: 9 }), { accentStrip: 0, h: 4.2, radius: 1.4, wall: 0x2a8ee0 }));
+  /* a low sun's sky: deep cobalt overhead where the type stands, butter down to the horizon behind the glass */
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2win, { zenith: 0x0b3f9e, horizon: 0xffd977, haze: 0xffe4a0, sun: 0xffe6a0, sunDisc: 0, glow: 1.2, horizonGlow: 1.0, span: 0.32, clouds: 0.08 }));
+  TXT.ground(R, { color: 0xe9c27a, size: 3000 });
 
   /* ================= MATERIALS ================= */
   const glassMat = new THREE.MeshPhysicalMaterial({ name: 'blown-glass', color: 0xf8fcff, metalness: 0, roughness: 0.015, transmission: 1, thickness: 0.0025, ior: 1.5,
     clearcoat: 1, clearcoatRoughness: 0.02, specularIntensity: 1, envMapIntensity: 1.8, side: THREE.DoubleSide });
-  /* the big glass takes less of the studio's softbox, so its bulb never carries a flat panel reflection over the sand */
-  const glassBig = glassMat.clone(); glassBig.name = 'blown-glass-large'; glassBig.envMapIntensity = 0.55; glassBig.specularIntensity = 0.6;
-  const sandTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const r = CH.rng(77); g.fillStyle = '#e09a48'; g.fillRect(0, 0, w, h);
-    for (let k = 0; k < 26000; k++) { const v = r(); g.fillStyle = v < 0.33 ? 'rgba(255,212,140,0.7)' : v < 0.66 ? 'rgba(160,88,36,0.6)' : 'rgba(240,170,92,0.6)'; g.fillRect(r() * w, r() * h, 1 + r() * 1.6, 1 + r() * 1.6); } }, [4, 2]);
-  const sandMat = new THREE.MeshStandardMaterial({ name: 'quartz-sand', color: 0xffffff, map: sandTex, roughness: 0.9, metalness: 0, emissive: 0x3a1a04, emissiveIntensity: 0.25, side: THREE.DoubleSide });
-  const streamMat = new THREE.MeshStandardMaterial({ name: 'quartz-sand-stream', color: 0xffc070, roughness: 0.6, metalness: 0, emissive: 0xc8661a, emissiveIntensity: 0.55 });
-  const streakMat = new THREE.MeshBasicMaterial({ name: 'sand-streak', color: 0xffb050, transparent: true, opacity: 0.9, depthWrite: false }); streakMat.userData.txSurface = false;
+  const sandTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const r = CH.rng(77); g.fillStyle = '#efcb6c'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 26000; k++) { const v = r(); g.fillStyle = v < 0.33 ? 'rgba(255,240,180,0.7)' : v < 0.66 ? 'rgba(190,150,70,0.5)' : 'rgba(250,214,120,0.6)'; g.fillRect(r() * w, r() * h, 1 + r() * 1.6, 1 + r() * 1.6); } }, [4, 2]);
+  const sandMat = new THREE.MeshStandardMaterial({ name: 'quartz-sand', color: 0xffffff, map: sandTex, roughness: 0.9, metalness: 0, emissive: 0x3a2a04, emissiveIntensity: 0.18, side: THREE.DoubleSide });
+  const streamMat = new THREE.MeshStandardMaterial({ name: 'quartz-sand-stream', color: 0xffe08a, roughness: 0.6, metalness: 0, emissive: 0xb08a20, emissiveIntensity: 0.45 });
+  const streakMat = new THREE.MeshBasicMaterial({ name: 'sand-streak', color: 0xffe49a, transparent: true, opacity: 0.9, depthWrite: false }); streakMat.userData.txSurface = false;
   /* live oak, turned from a plank: long grain with growth rings that arc where the turning cuts across them, and medullary flecks */
   const oakTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { const r = CH.rng(311); g.fillStyle = '#9a5f30'; g.fillRect(0, 0, w, h);
     for (let k = 0; k < 70; k++) { const rr = 40 + k * 13 + r() * 6; g.strokeStyle = (k % 2 ? 'rgba(84,46,20,' : 'rgba(214,150,92,') + (0.1 + r() * 0.12) + ')'; g.lineWidth = 2 + r() * 5;
@@ -83,7 +81,7 @@ window.renderReady = (async () => {
     for (let k = 0; k < 900; k++) { const x = r() * w, y = r() * h, L = 30 + r() * 90; g.strokeStyle = 'rgba(' + (r() < 0.5 ? '170,150,120' : '255,252,244') + ',' + (0.12 + r() * 0.18).toFixed(2) + ')'; g.lineWidth = 1.5 + r() * 2.5;   /* the claw chisel's rows */
       g.beginPath(); g.moveTo(x, y); g.lineTo(x + L * 0.85, y - L * 0.5); g.stroke(); }
     for (let k = 0; k < 80; k++) { g.fillStyle = 'rgba(196,120,60,' + (0.1 + r() * 0.15) + ')'; g.beginPath(); g.arc(r() * w, r() * h, 2 + r() * 6, 0, 6.3); g.fill(); } });
-  const stone = new THREE.MeshStandardMaterial({ name: 'austin-limestone-concrete', color: 0xd4c7ae, map: stoneTex, bumpMap: stoneTex, bumpScale: 3.2, roughness: 0.86, metalness: 0 });
+  const stone = new THREE.MeshStandardMaterial({ name: 'austin-limestone-concrete', color: 0xe6cfa2, map: stoneTex, bumpMap: stoneTex, bumpScale: 3.2, roughness: 0.86, metalness: 0, envMapIntensity: 0.3 });
 
   /* ================= THE TIMER BUILDER: one shape, two sizes ================= */
   const half = GH / 2;
@@ -133,7 +131,7 @@ window.renderReady = (async () => {
     }
     const capB = planUV(TXT.lathe(capProf(false), o.capMat, { segments: 112 }), 9); hg.add(capB);
     const capT = planUV(TXT.lathe(capProf(true), o.capMat, { segments: 112 }), 9); capT.position.y = CAP + GH; hg.add(capT);
-    for (let k = 0; k < 3; k++) { const a = o.spinA + k * 2 * Math.PI / 3, sp = TXT.lathe(spProf, oak, { segments: 32 });
+    for (let k = 0; k < 3; k++) { const a = o.spinA + k * 2 * Math.PI / 3, sp = TXT.lathe(spProf, o.spMat || oak, { segments: 32 });
       { const p = sp.geometry.attributes.position, uv = sp.geometry.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, Math.atan2(p.getZ(i), p.getX(i)) / 6.283 * 0.4 + 0.3 + k * 0.2, p.getY(i) * 5); }
       sp.position.set(Math.cos(a) * SPX, CAP, Math.sin(a) * SPX); hg.add(sp); }
     hg.traverse((m) => { if (m.isMesh) { m.castShadow = m.material !== o.glass && m.material !== streakMat; m.receiveShadow = true; } });
@@ -142,16 +140,15 @@ window.renderReady = (async () => {
   }
 
   /* ---- THE SMALL TIMER: the thirty second charge, measured back from its drawn sand ---- */
-  const small = buildTimer(VOL, RUN, { fast: true, capMat: oak, spinA: -0.6, glass: glassMat });
+  /* caps turned in limestone and spindles stained navy, so nothing orange reads as the deck's predicted ember */
+  const capStone = new THREE.MeshStandardMaterial({ name: 'austin-limestone-cap-concrete', color: 0xffffff, map: stoneTex, bumpMap: stoneTex, bumpScale: 1.2, roughness: 0.62 });
+  const navy = new THREE.MeshPhysicalMaterial({ name: 'navy-stained-wood', color: 0x5a72d8, map: oakTex, bumpMap: oakTex, bumpScale: 0.6, roughness: 0.35, clearcoat: 0.7, clearcoatRoughness: 0.18, metalness: 0 });
+  const small = buildTimer(VOL, RUN, { fast: true, capMat: capStone, spMat: navy, spinA: -0.6, glass: glassMat });
   if (Math.abs(small.userData.drawn - VOL) / VOL > 0.03) throw new Error('the drawn sand is ' + small.userData.drawn + ' m3, FIG.seconds_after x flow is ' + VOL);
   document.body.dataset.sand = [VOL, small.userData.drawn].map((v) => (v * 1e6).toFixed(2)).join(',');
-  /* ---- THE BIG HOURGLASS: minutes to hours, nearly full above and a hairline falling; its fill is a look, never a figure ---- */
-  const capStone = new THREE.MeshStandardMaterial({ name: 'austin-limestone-cap-concrete', color: 0xffffff, map: stoneTex, bumpMap: stoneTex, bumpScale: 1.5, roughness: 0.8 });
-  const big = buildTimer(capUpper * 0.66, 0.035, { fast: false, capMat: capStone, spinA: 0.5, glass: glassBig });
-  big.scale.setScalar(BIG_K);
 
-  /* ---- THE BLOCK: one long chiselled limestone plinth both timers stand on, bevelled arrises, world scale tool marks ---- */
-  const TOP = 0.3, BX = [-5.2, 2.6], BZ = [-5.4, 0.09];
+  /* ---- THE BLOCK: a chiselled limestone plinth, bevelled arrises, world scale tool marks ---- */
+  const TOP = 0.3, BX = [-60, 40], BZ = [-90, 0.09];   /* the plinth runs out to the horizon, so no empty floor shows behind it */
   const block = TXT.roundedBox(BX[1] - BX[0], TOP, BZ[1] - BZ[0], 0.03, stone, { segments: 8 });
   { const p = block.geometry.attributes.position, n = block.geometry.attributes.normal, uv = block.geometry.attributes.uv;
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i));
@@ -162,59 +159,41 @@ window.renderReady = (async () => {
   small.position.set(0.03, TOP, 0.02); TXT.add(R, small);
   small.traverse((m) => { if (m.isMesh && (m.material === glassMat || m.material.name === 'sand-streak')) m.castShadow = false; });
 
-  /* tight violet contact shadows, directly under each base on the block's top */
+  /* a tight violet contact shadow, directly under the base on the block's top */
   const contactTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
     gr.addColorStop(0, 'rgba(60,30,108,0.9)'); gr.addColorStop(0.52, 'rgba(60,30,108,0.8)'); gr.addColorStop(0.66, 'rgba(80,50,130,0.3)'); gr.addColorStop(1, 'rgba(80,50,130,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
-  const contact = (x, y, z, d, op) => { const m = new THREE.MeshBasicMaterial({ name: 'violet-contact', map: contactTex, transparent: true, depthWrite: false, opacity: op, polygonOffset: true, polygonOffsetFactor: -2 }); m.userData.txSurface = false;
-    const pl = new THREE.Mesh(new THREE.PlaneGeometry(d, d), m); pl.rotation.x = -Math.PI / 2; pl.position.set(x, y, z); pl.renderOrder = 2; R.scene.add(pl); return pl; };
-  contact(0.03, TOP + 0.0004, 0.02, CAPR * 2.5, 0.85);
+  { const m = new THREE.MeshBasicMaterial({ name: 'violet-contact', map: contactTex, transparent: true, depthWrite: false, opacity: 0.85, polygonOffset: true, polygonOffsetFactor: -2 }); m.userData.txSurface = false;
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(CAPR * 2.5, CAPR * 2.5), m); pl.rotation.x = -Math.PI / 2; pl.position.set(0.03, TOP + 0.0004, 0.02); pl.renderOrder = 2; R.scene.add(pl); }
 
-  /* ================= THE CAMERA: low on the block, its face bleeding off the bottom ================= */
+  /* ================= THE CAMERA: low on the block, the timer up against a butter sky ================= */
   const sc = [0.03, TOP + CAP + GH / 2, 0.02];
-  const from = [0.4, TOP + 0.035, 0.84];
+  const from = [0.13, TOP + 0.028, 0.43];
   const look = CH.aim(THREE, R, TXT, from, sc, SMALL_AT[0], SMALL_AT[1], FOV);
   TXT.frame(R, { fov: FOV, from, look });
   R.camera.updateMatrixWorld(true);
-  /* the big hourglass stands on the same block top, where the ray through (BIG_X, by) meets it: the farthest seat that keeps it whole and a third of the frame tall */
-  TXT.add(R, big); big.rotation.y = 0.4;
-  let placed = null;
-  for (let by = 700; by <= 980; by += 4) {
-    const ray = new THREE.Vector3(BIG_AT[0] / 1080 * 2 - 1, 1 - by / 1350 * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize();
-    if (ray.y >= -1e-4) continue;
-    const t = (TOP - R.camera.position.y) / ray.y, q = R.camera.position.clone().addScaledVector(ray, t);
-    if (q.z < BZ[0] + 0.8 || q.z > -0.8) continue;
-    big.position.set(q.x, TOP, q.z); const rc = CH.rectOf(THREE, R, big, 0);
-    if (rc[1] < 150) break;
-    placed = [q.x, q.z];
-    if (rc[3] >= 1350 * 0.42) break;
-  }
-  if (!placed) throw new Error('no seat on the block keeps the big hourglass whole');
-  big.position.set(placed[0], TOP, placed[1]);
-  big.traverse((m) => { if (m.isMesh && m.material === glassBig) m.castShadow = false; });
-  contact(placed[0], TOP + 0.0006, placed[1], CAPR * BIG_K * 2.5, 0.85);
-  const rcB = CH.rectOf(THREE, R, big, 0), rcS = CH.rectOf(THREE, R, small, 0);
-  document.body.dataset.heroRect = rcB.map(Math.round).join(','); document.body.dataset.smallRect = rcS.map(Math.round).join(',');
-  if (rcB[3] < 1350 / 3) throw new Error('the big hourglass is under a third of the frame height: ' + Math.round(rcB[3]));
-  if (rcB[1] < 120) throw new Error('the big hourglass is cropped at the top: ' + Math.round(rcB[1]));
-  if (rcS[3] < 1350 / 5) throw new Error('the small timer is too small to read: ' + Math.round(rcS[3]));
-  const dekB = document.querySelector('.dek').getBoundingClientRect();
-  if (rcS[1] < dekB.bottom + 6) throw new Error('the small timer runs into the type: ' + Math.round(rcS[1]));
+  const rcS = CH.rectOf(THREE, R, small, 0);
+  document.body.dataset.heroRect = rcS.map(Math.round).join(',');
+  if (rcS[3] < 1350 / 2) throw new Error('the timer is under half the frame height: ' + Math.round(rcS[3]));
+  const hookL = Math.min(document.getElementById('hook').getBoundingClientRect().left, document.querySelector('.dek').getBoundingClientRect().left);
+  if (rcS[0] + rcS[2] > hookL - 8) throw new Error('the timer runs into the type column: ' + Math.round(rcS[0] + rcS[2]));
 
-  /* ================= THE LIGHT ================= */
-  CH.KEY_SCALE = 0.74;
-  TXT.deckRig(R, CH.rigSpec(W, 6, 4096), Object.assign(CH.rigOpts([-0.8, 0.5, -1.6], { distance: 10, shadowFar: 24, normalBias: 0.002 }), { light: KEY }));
-  CH.unacne(R, 0.002);
-  { /* a warm front fill so every pile reads as one amber sand, cool rims on the glass edges from behind */
-    const fill = new THREE.SpotLight(0xffc98a, 2.0, 2.2, 0.3, 0.9, 2); fill.position.set(0.3, TOP + 0.22, 0.72); fill.target.position.set(sc[0], sc[1], sc[2]); R.scene.add(fill); R.scene.add(fill.target);
-    const rim = new THREE.SpotLight(0xd8f8ff, 1.4, 1.6, 0.25, 0.8, 2); rim.position.set(0.22, TOP + 0.2, -0.4); rim.target.position.set(sc[0], sc[1], sc[2]); R.scene.add(rim); R.scene.add(rim.target);
-    const bc = [placed[0], TOP + BIG_K * (CAP + GH / 2), placed[1]];
-    const fillB = new THREE.SpotLight(0xffc98a, 10, 9, 0.3, 0.9, 2); fillB.position.set(bc[0] + 1.2, bc[1] + 0.5, bc[2] + 3.4); fillB.target.position.set(bc[0], bc[1], bc[2]); R.scene.add(fillB); R.scene.add(fillB.target);
-    const rimB = new THREE.SpotLight(0xd8f8ff, 9, 8, 0.35, 0.8, 2); rimB.position.set(bc[0] + 1.8, bc[1] + 1.2, bc[2] - 2.2); rimB.target.position.set(bc[0], bc[1], bc[2]); R.scene.add(rimB); R.scene.add(rimB.target); }
+  /* ================= THE LIGHT: a low butter sun from the left front, a warm fill, a cool rim on the glass edges ================= */
+  CH.KEY_SCALE = 0.85;
+  TXT.deckRig(R, CH.rigSpec(W, 1.2, 4096), Object.assign(CH.rigOpts([0, TOP, 0], { distance: 4, shadowFar: 10, normalBias: 0.0008 }), { light: KEY }));
+  CH.unacne(R, 0.0008);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.shadow.radius = 2; });
+  if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = 0.7;
+  { const fill = new THREE.SpotLight(0xffe7a8, 1.2, 2, 0.3, 0.9, 2); fill.position.set(0.25, TOP + 0.2, 0.55); fill.target.position.set(sc[0], sc[1], sc[2]); R.scene.add(fill); R.scene.add(fill.target);
+    const rim = new THREE.SpotLight(0xd8f8ff, 1.0, 1.6, 0.25, 0.8, 2); rim.position.set(0.24, TOP + 0.2, -0.4); rim.target.position.set(sc[0], sc[1], sc[2]); R.scene.add(rim); R.scene.add(rim.target);
+    const rim2 = new THREE.SpotLight(0xd8f8ff, 0.8, 1.6, 0.25, 0.8, 2); rim2.position.set(-0.26, TOP + 0.18, -0.38); rim2.target.position.set(sc[0], sc[1], sc[2]); R.scene.add(rim2); R.scene.add(rim2.target); }
 
   CH.follow();
   const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
   TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 180 });
-  CH.seat(cx, { sel: '.hook, .dek', a: 0.24, fade: 150 });
+  CH.seat(cx, { sel: '.hook', a: 0.42, fade: 150 });
+  CH.seat(cx, { sel: '.dek', a: 0.66, fade: 130 });
+  CH.seat(cx, { sel: '.tx-site', a: 0.3, fade: 80 });
+  CH.seat(cx, { sel: '.src', a: 0.36, fade: 80 });
   TXDECK.finish(cx);
   return true;
 })();

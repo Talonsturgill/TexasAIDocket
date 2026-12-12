@@ -343,7 +343,7 @@ slide: 7
 layout: FIGURE_SCALE
 primary_image:
   subject: "a glass hourglass with turned live oak caps standing on a limestone block on a studio sweep, its sand mid run"
-  rect: [110, 350, 720, 690]
+  rect: [40, 300, 560, 840]
   bleeds: []
 accent: 'none'
 claims: [c9, c10]

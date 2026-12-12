@@ -12,8 +12,8 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:676px; top:300px; width:344px; text-align:left">The research was published in 2022, out of a UT Austin lab.</h1>
-<p class="dek" data-follow="26" style="left:678px; width:340px; font-size:24px; line-height:1.36; text-align:left">Sanjay Shakkottai, Constantine Caramanis and their graduate student Litu Rout did the diffusion work, with Alex Dimakis in the early project. The department says IFML, the NSF AI institute headquartered at UT Austin, funded it. The Vista GPU cluster helped get it off the ground.</p>
+<h1 class="hook" id="hook" style="left:676px; top:300px; width:324px; text-align:left">The research was published in 2022, out of a UT Austin lab.</h1>
+<p class="dek" data-follow="26" style="left:678px; width:322px; font-size:24px; line-height:1.36; text-align:left">Sanjay Shakkottai, Constantine Caramanis and their graduate student Litu Rout did the diffusion work, with Alex Dimakis in the early project. The department says IFML, the NSF AI institute headquartered at UT Austin, funded it. The Vista GPU cluster helped get it off the ground.</p>
 <script>window.FIG = {"researchers_named": 4};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -46,7 +46,7 @@ window.renderReady = (async () => {
   const BOARD_X = -1.95, BOARD_Z = PART_Z + 0.75, BOARD_Y = 0.86, BOARD_W = 2.2, BOARD_H = 1.1;
 
   /* ---------------- camera: a little above head height behind the four, square to the glass ---------------- */
-  TXT.frame(R, { fov: FOV, from: [-1.15, 2.15, BOARD_Z + 7.6], look: [-1.4, 1.22, PART_Z] });
+  TXT.frame(R, { fov: FOV, from: [-1.15, 1.85, BOARD_Z + 6.6], look: [-1.4, 1.05, PART_Z] });
   /* the type column stands over the quiet glowing end of the cluster room: find where the column starts on the glass */
   CH.follow();
   const COL_X = document.getElementById('hook').getBoundingClientRect().left - 40;
@@ -165,7 +165,7 @@ window.renderReady = (async () => {
         c.rotation.z = Math.PI / 2; c.position.set(sd * 1.1, 0.042, fz); stand.add(c); } }
     const bar = TXT.roundedBox(2.2, 0.04, 0.04, 0.01, steel); bar.position.set(0, 0.32, -0.02); stand.add(bar);
     /* in the tray: markers and a felt eraser */
-    [[0.3, 0xd23a3a], [0.42, 0x1e2a6a], [-0.5, 0x1e2a6a]].forEach((p, i) => { const pen = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.13, 12), new THREE.MeshStandardMaterial({ name: 'marker-plastic', color: p[1], roughness: 0.4 }));
+    [[0.3, 0x2f9a86], [0.42, 0x1e2a6a], [-0.5, 0x1e2a6a]].forEach((p, i) => { const pen = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.13, 12), new THREE.MeshStandardMaterial({ name: 'marker-plastic', color: p[1], roughness: 0.4 }));
       pen.rotation.z = Math.PI / 2; pen.rotation.y = 0.2 * (i - 1); pen.position.set(p[0], BOARD_Y + 0.07, 0.05); stand.add(pen); });
     const er = TXT.roundedBox(0.15, 0.035, 0.055, 0.008, new THREE.MeshStandardMaterial({ name: 'eraser-wood-handle', color: 0x2f6fb8, roughness: 0.5 })); er.position.set(-0.15, BOARD_Y + 0.085, 0.045); stand.add(er);
     const felt = TXT.roundedBox(0.15, 0.015, 0.055, 0.004, new THREE.MeshStandardMaterial({ name: 'eraser-felt-fabric', color: 0x6a6f80, roughness: 1 })); felt.position.set(-0.15, BOARD_Y + 0.06, 0.045); stand.add(felt); }
@@ -176,18 +176,18 @@ window.renderReady = (async () => {
   const OAK = [BOARD_X + (((2048 - SKETCH * 300) / (SKETCH + 1)) * SKETCH + 300 * (SKETCH - 0.5)) / 2048 * BOARD_W - BOARD_W / 2, BOARD_Y + 0.06 + BOARD_H * (1 - (0.24 * 1024 + 150) / 1024), BOARD_Z + 0.02];
 
   /* ---------------- the four (FIG.researchers_named), seen from behind, at work ---------------- */
-  const shirts = [0x2f6fb8, 0xf2b84a, 0xf4f0e4, 0xc8553d, 0x6a5acd, 0xe8e0c8, 0x3a7a4a, 0xd98a3a];
-  const trousers = [0x3a5a8a, 0xc8b080, 0x6a7040, 0x8a4a3a, 0x2a2f50, 0x6a5a48, 0x30385a, 0x4a3a5a];
+  const shirts = [0x2f6fb8, 0xf2b84a, 0xf4f0e4, 0x6a4fc8, 0x6a5acd, 0xe8e0c8, 0x3a7a4a, 0xd98a3a];
+  const trousers = [0x3a5a8a, 0xc8b080, 0x6a7040, 0x2f3f6a, 0x2a2f50, 0x6a5a48, 0x30385a, 0x4a3a5a];
   const builds = ['female', 'male', 'female', 'male'];
   const people = [];
   const markerM = new THREE.MeshStandardMaterial({ name: 'marker-plastic-navy', color: 0x1e2a6a, roughness: 0.4 });
-  const binderM = new THREE.MeshStandardMaterial({ name: 'binder-plastic', color: 0xe8553a, roughness: 0.45 });
+  const binderM = new THREE.MeshStandardMaterial({ name: 'binder-plastic', color: 0x2f6fb8, roughness: 0.45 });
   for (let i = 0; i < N_PEOPLE; i++) {
     const drawer = i === N_PEOPLE - 1;                 /* the last one is drawing the oak */
     const t = N_PEOPLE === 1 ? 0.5 : i / Math.max(1, N_PEOPLE - 2);
     let x, z, o = { seed: 311 + i * 29, role: 'resident', pose: 'stand', shirt: shirts[i % shirts.length], trousers: trousers[i % trousers.length], detail: 'full', hat: 'none', build: builds[i % builds.length] };
     if (drawer) { x = OAK[0] - 0.42; z = BOARD_Z + 0.5; }
-    else { x = BOARD_X - 0.72 + Math.min(1, t) * 1.12 + (rnd() - 0.5) * 0.1; z = BOARD_Z + 1.35 + Math.sin(Math.min(1, t) * Math.PI) * 0.45 + (rnd() - 0.5) * 0.15; }
+    else { x = BOARD_X - 0.86 + Math.min(1, t) * 1.08 + (rnd() - 0.5) * 0.1; z = BOARD_Z + 1.35 + Math.sin(Math.min(1, t) * Math.PI) * 0.45 + (rnd() - 0.5) * 0.15; }
     /* face -z toward the board: the person's own +z is the board, its own -x is world +x */
     const toBoard = drawer ? 0 : Math.atan2(x - BOARD_X, z - BOARD_Z) * 0.6;
     const toLocal = (wp) => { const dx = wp[0] - x, dz = wp[2] - z, a = Math.PI + toBoard; return [dx * Math.cos(a) - dz * Math.sin(a), wp[1], dx * Math.sin(a) + dz * Math.cos(a)]; };
@@ -200,7 +200,7 @@ window.renderReady = (async () => {
       const mk = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.13, 12), markerM); mk.rotation.x = Math.PI / 2; mk.position.set(at[0], at[1], at[2] + 0.04); p.add(mk); }
     if (!drawer && i % 3 === 0) { const bnd = TXT.roundedBox(0.26, 0.31, 0.03, 0.006, binderM); bnd.position.set(0, 1.12, 0.27); bnd.rotation.x = -0.9; p.add(bnd); }
     if (i === 1) { /* a lanyard strap round the back of the neck */
-      const ly = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.006, 8, 40, Math.PI * 1.1), new THREE.MeshStandardMaterial({ name: 'lanyard-fabric', color: 0xbf5a1f, roughness: 0.8 }));
+      const ly = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.006, 8, 40, Math.PI * 1.1), new THREE.MeshStandardMaterial({ name: 'lanyard-fabric', color: 0x6a4fc8, roughness: 0.8 }));
       ly.rotation.x = Math.PI / 2 + 0.35; ly.rotation.z = Math.PI * 0.95; ly.position.set(0, p.userData.attach && p.userData.attach.eye ? p.userData.attach.eye[1] - 0.2 : 1.45, -0.02); p.add(ly); }
     TXT.add(R, p); TXT.contact(R, p, { opacity: 0.55, grit: false }); people.push(p);
   }
@@ -211,7 +211,7 @@ window.renderReady = (async () => {
     const table = K.make('desk', { w: 1.6, d: 0.8, pedestal: 'right', wood: 0xc8925a }); table.position.set(TX, 0, TZ); table.rotation.y = -0.18; TXT.add(R, table); TXT.contact(R, table, { opacity: 0.5, grit: false });
     const lap = K.make('laptop', { open: 105, screen: 'chart' }); lap.position.set(TX - 0.25, 0.762, TZ - 0.02); lap.rotation.y = 0.5; TXT.add(R, lap);
     const docs = K.make('document_stack', { count: 2, seed: 12 }); docs.position.set(TX + 0.4, 0.762, TZ + 0.02); docs.rotation.y = -0.3; TXT.add(R, docs);
-    const mugM = new THREE.MeshPhysicalMaterial({ name: 'glazed-ceramic-mug', color: 0xe0662a, roughness: 0.28, clearcoat: 0.9 });
+    const mugM = new THREE.MeshPhysicalMaterial({ name: 'glazed-ceramic-mug', color: 0x2f9a86, roughness: 0.28, clearcoat: 0.9 });
     const prof = []; for (let k = 0; k <= 10; k++) prof.push(new THREE.Vector2(k < 10 ? 0.044 - 0.002 * Math.sin(k / 10 * Math.PI) : 0.04, k * 0.01));
     const mug = new THREE.Group(); mug.add(new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0, 0.002), new THREE.Vector2(0.04, 0)].concat(prof).concat([new THREE.Vector2(0.038, 0.1), new THREE.Vector2(0.038, 0.01)]), 36), mugM));
     const h = new THREE.Mesh(new THREE.TorusGeometry(0.028, 0.007, 10, 24, Math.PI), mugM); h.rotation.z = -Math.PI / 2; h.position.set(0.045, 0.05, 0); mug.add(h);
@@ -248,6 +248,8 @@ window.renderReady = (async () => {
   TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 180 });
   CH.seat(cx, { sel: '.hook, .dek', a: 0.34, fade: 120 });
   CH.seat(cx, { sel: '.dek', a: 0.36, fade: 70 });
+  /* the furniture seats, again over the lit floor and ceiling, so each mono line clears the 4.5 contrast floor */
+  ['.tx-site', '.count', '.src', '.kick'].forEach((sel) => { if (document.querySelector(sel)) CH.seat(cx, { sel, a: 0.42, fade: 110 }); });
   TXDECK.finish(cx);
   return true;
 })();

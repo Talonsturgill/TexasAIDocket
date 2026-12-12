@@ -172,6 +172,8 @@ window.renderReady = (async () => {
   const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
   CH.seat(cx, { sel: '.hook', a: 0.16, fade: 110 });
   CH.seat(cx, { sel: '.dek', a: 0.18, fade: 80 });
+  CH.seat(cx, { sel: '.tx-site', a: 0.5, fade: 70 });   /* contrast repair: the site line and claim ids clear 4.5 */
+  CH.seat(cx, { sel: '.src', a: 0.55, fade: 70 });
   TXDECK.finish(cx);
   return true;
 })();

@@ -1,0 +1,212 @@
+{
+  "version": 2,
+  "selected": [
+    1,
+    5,
+    9
+  ],
+  "inputs": {
+    "slides/slide-01.html": "36a9e0fcf5d458da01c77e208c4c7d4bf52236221567cfb97060869c131428b7",
+    "render/slide-01.png": "190045648d3de7f035b82738e6f7a6497b5e158032fa12b2982e752c0ad96635",
+    "assets/js/deck/2026-12-12-creekpixels-bespoke.js": "2da82424e24606d09337cf564cd46a10afcc6f1837178974ff4b24c5fe9df85e",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-05.html": "20668c227c9d0a18a6e88c8dcb41124abee1c41505b28b3e001cf312131d5c38",
+    "render/slide-05.png": "61fe68e51fcf58dff5671faa9ddcfd13165068a88e677bc2f12684e33610e170",
+    "slides/slide-09.html": "3d8009e98c79a34466af1a59e142a1d79d9bc47b5dc791a24a9253251ef1b112",
+    "render/slide-09.png": "caf3e296fc0882b81fb907d9703e68933697c35813a0e3b7426b1422755ac9f3"
+  },
+  "value_measurements": [
+    {
+      "frame": "slide-01.png",
+      "median_L": 52.1,
+      "mid": 0.675,
+      "dark": 0.047,
+      "grey_mid": 0.019,
+      "vivid": 0.264,
+      "median_C": 26.8
+    },
+    {
+      "frame": "slide-05.png",
+      "median_L": 65.2,
+      "mid": 0.569,
+      "dark": 0.0,
+      "grey_mid": 0.074,
+      "vivid": 0.482,
+      "median_C": 28.9
+    },
+    {
+      "frame": "slide-09.png",
+      "median_L": 58.4,
+      "mid": 0.547,
+      "dark": 0.014,
+      "grey_mid": 0.024,
+      "vivid": 0.363,
+      "median_C": 25.7
+    }
+  ],
+  "review": {
+    "decision": "accept",
+    "inputs": {
+      "slides/slide-01.html": "36a9e0fcf5d458da01c77e208c4c7d4bf52236221567cfb97060869c131428b7",
+      "render/slide-01.png": "190045648d3de7f035b82738e6f7a6497b5e158032fa12b2982e752c0ad96635",
+      "assets/js/deck/2026-12-12-creekpixels-bespoke.js": "2da82424e24606d09337cf564cd46a10afcc6f1837178974ff4b24c5fe9df85e",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-05.html": "20668c227c9d0a18a6e88c8dcb41124abee1c41505b28b3e001cf312131d5c38",
+      "render/slide-05.png": "61fe68e51fcf58dff5671faa9ddcfd13165068a88e677bc2f12684e33610e170",
+      "slides/slide-09.html": "3d8009e98c79a34466af1a59e142a1d79d9bc47b5dc791a24a9253251ef1b112",
+      "render/slide-09.png": "caf3e296fc0882b81fb907d9703e68933697c35813a0e3b7426b1422755ac9f3"
+    },
+    "frames": [
+      {
+        "slide": 1,
+        "role": "cover",
+        "subject": "A Hill Country creek under live oaks, a kneeling person on a limestone shelf, a tile panel in the creek's own bands hovering over the pool with its upper right corner still loose ember-rimmed noise, a rectangular pit of the same footprint in the water below it.",
+        "visual_consequence": "A rectangular hole in the creek with a block of the same size lifted out above it, the block's bands matching the scene and one ember corner not yet resolved. It reads as a piece of this picture being put back, without the headline.",
+        "weakness": "The pit reads more as a translucent glass box than a cut in the creek bed (lighter than the water, white diagonal edge streaks, no grout floor). The left shelves are flat slabs with translucent duplicates under the water. Neither misleads the reader.",
+        "repair": "none required",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "slides/slide-01.html": "36a9e0fcf5d458da01c77e208c4c7d4bf52236221567cfb97060869c131428b7",
+          "render/slide-01.png": "190045648d3de7f035b82738e6f7a6497b5e158032fa12b2982e752c0ad96635",
+          "assets/js/deck/2026-12-12-creekpixels-bespoke.js": "2da82424e24606d09337cf564cd46a10afcc6f1837178974ff4b24c5fe9df85e",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+        }
+      },
+      {
+        "slide": 5,
+        "role": "evidence",
+        "subject": "A low macro across the glazed tile field: at left a recessed pit of matte putty grey tiles askew on a violet grout floor; at right a raised block of solid predicted tiles in the picture's own colours with thin ember top bevels, carrying the water row and trunk column across its rim and stepping up toward the back.",
+        "visual_consequence": "The earlier method's fill sits sunk, askew and off-colour so the picture breaks there; the predicted fill stands proud and continues trunk and water without a seam. The comparison reads without the headline.",
+        "weakness": "Picture unchanged since acceptance; only two soft furniture seats were added behind the kicker and counter, with no plate. Minor: a flat mustard band across the top tenth and faint cast shadows from the raised tiles.",
+        "repair": "none required",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-12-creekpixels-bespoke.js": "2da82424e24606d09337cf564cd46a10afcc6f1837178974ff4b24c5fe9df85e",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-05.html": "20668c227c9d0a18a6e88c8dcb41124abee1c41505b28b3e001cf312131d5c38",
+          "render/slide-05.png": "61fe68e51fcf58dff5671faa9ddcfd13165068a88e677bc2f12684e33610e170"
+        }
+      },
+      {
+        "slide": 9,
+        "role": "close",
+        "subject": "The cover's creek seen whole under the oak canopy: a person on stacked pitted limestone shelves holding a dark unbranded phone, four bound papers fanned on the top shelf, the settled tile block flush in the water with a thin ember outline round its predicted cells.",
+        "visual_consequence": "Read with the cover, the loose block has settled and kept only a hairline of ember; a person rests on the same limestone with the four papers beside them, so the work reads as done. The paper count is legible at feed size.",
+        "weakness": "Minor: the crack-scribe decal repeats the same small Z mark across the faces, and the lower third left of the ledge is an unbroken flat cyan field behind the dek.",
+        "repair": "none required",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-12-creekpixels-bespoke.js": "2da82424e24606d09337cf564cd46a10afcc6f1837178974ff4b24c5fe9df85e",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-09.html": "3d8009e98c79a34466af1a59e142a1d79d9bc47b5dc791a24a9253251ef1b112",
+          "render/slide-09.png": "caf3e296fc0882b81fb907d9703e68933697c35813a0e3b7426b1422755ac9f3"
+        }
+      }
+    ]
+  },
+  "plan": {
+    "hardest_frame": 5,
+    "visual_argument": "One Hill Country creek photograph, built as glazed tiles, goes from noise to a finished picture with a missing block predicted back in, and the predicted ember marks only the pixels the model predicted rather than saw.",
+    "build_risk": "Frame 5 is a macro inside the tile field: ember rimmed predicted tiles must rise out of a pit and already match the oak shadow and water around them, with shallow focus, and still read as one idea at 432 px rather than a mosaic texture.",
+    "distinct_from_recent": "Dec 11 grass, smoke and rotors under a wonder sky; Dec 9 paper and brass at dusk; Dec 8 a lab robot on a bench; Dec 7 an index drawer and a seawall. This deck is limestone, creek water, glazed tile and glass under a win sky."
+  },
+  "frame_inputs": {
+    "1": {
+      "slides/slide-01.html": "36a9e0fcf5d458da01c77e208c4c7d4bf52236221567cfb97060869c131428b7",
+      "render/slide-01.png": "190045648d3de7f035b82738e6f7a6497b5e158032fa12b2982e752c0ad96635",
+      "assets/js/deck/2026-12-12-creekpixels-bespoke.js": "2da82424e24606d09337cf564cd46a10afcc6f1837178974ff4b24c5fe9df85e",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+    },
+    "5": {
+      "assets/js/deck/2026-12-12-creekpixels-bespoke.js": "2da82424e24606d09337cf564cd46a10afcc6f1837178974ff4b24c5fe9df85e",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-05.html": "20668c227c9d0a18a6e88c8dcb41124abee1c41505b28b3e001cf312131d5c38",
+      "render/slide-05.png": "61fe68e51fcf58dff5671faa9ddcfd13165068a88e677bc2f12684e33610e170"
+    },
+    "9": {
+      "assets/js/deck/2026-12-12-creekpixels-bespoke.js": "2da82424e24606d09337cf564cd46a10afcc6f1837178974ff4b24c5fe9df85e",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-09.html": "3d8009e98c79a34466af1a59e142a1d79d9bc47b5dc791a24a9253251ef1b112",
+      "render/slide-09.png": "caf3e296fc0882b81fb907d9703e68933697c35813a0e3b7426b1422755ac9f3"
+    }
+  },
+  "needs_review": []
+}

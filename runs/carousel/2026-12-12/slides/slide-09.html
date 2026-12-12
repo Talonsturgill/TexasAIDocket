@@ -144,23 +144,53 @@ window.renderReady = (async () => {
     const geo = new THREE.ExtrudeGeometry(sh, { depth: y1 - y0, bevelEnabled: false, steps: 1 }); geo.rotateX(-Math.PI / 2); geo.translate(0, y0, 0);
     const m = new THREE.Mesh(geo, [topMat, sideMat]); m.userData.txBevel = false; m.castShadow = true; m.receiveShadow = true; return m;
   }
-  const ledge = new THREE.Group();
-  { const top = new THREE.MeshStandardMaterial({ name: 'limestone-shelf-top-concrete', color: 0xdcd6ce, map: limeTop(401), roughness: 0.82 });
-    const side = new THREE.MeshStandardMaterial({ name: 'limestone-shelf-bed-concrete', color: 0xffffff, map: limeSide(402, '#e2dbcc', false), roughness: 0.86 });
-    const side2 = new THREE.MeshStandardMaterial({ name: 'limestone-shelf-bed2-concrete', color: 0xffffff, map: limeSide(403, '#d6cfc4', false), roughness: 0.86 });
-    const wet = new THREE.MeshStandardMaterial({ name: 'wet-limestone-band-concrete', color: 0xffffff, map: limeSide(404, '#8f8aa4', true), roughness: 0.28 });
-    ledge.add(bed(13, 0.03, bedY - 0.2, WL + 0.09, wet, wet));                 /* the wet band at the waterline, darker, the same fracture */
-    ledge.add(bed(13, 0.0, WL + 0.09, TOPY, top, side));                     /* one shelf, its bedding drawn in the stone, not stepped */
-    /* blocks that broke off the shelf and lie tipped in the shallows at its foot */
-    [[-1.25, -0.9, 0.42, 0.3, 0.25, 501], [-1.05, 0.55, 0.36, 0.26, -0.3, 502], [1.95, -0.2, 0.5, 0.3, 0.2, 503]].forEach((c) => {
-      const r = CH.rng(c[5]), sh = new THREE.Shape(); for (let q = 0; q < 6; q++) { const an = q / 6 * Math.PI * 2 + r() * 0.5, rr = c[2] * (0.7 + r() * 0.5); q ? sh.lineTo(Math.cos(an) * rr, Math.sin(an) * rr * 0.8) : sh.moveTo(Math.cos(an) * rr, Math.sin(an) * rr * 0.8); }
-      const geo = new THREE.ExtrudeGeometry(sh, { depth: c[3], bevelEnabled: false }); geo.rotateX(-Math.PI / 2);
-      const m = new THREE.Mesh(geo, [top, wet]); m.position.set(c[0], WL - c[3] * 0.55, c[1]); m.rotation.set(c[4] * 0.5, c[4], c[4] * 0.4); m.userData.txBevel = false; m.castShadow = m.receiveShadow = true; ledge.add(m); });
+  /* ---------------- THE SHELF, in the cover's limestone treatment: bedded, fractured, pitted, wet at the waterline ----------------
+     Copied from frame 1's shelf (its texture, materials and bevelled fractured slabs), set as one shelf under the person and the
+     papers: each stratum a cluster of fractured slabs, set back from the one above, tops jittered so the cracks step. The cover's
+     algae slab under the water is left out. A darker wet stratum stands a tenth of the face height above the waterline. */
+  const shelfTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { const r = CH.rng(77); g.fillStyle = '#e9dcc0'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 1600; k++) { const x = r() * w, y = r() * h, rr = 4 + r() * 34, gr = g.createRadialGradient(x, y, 0, x, y, rr), c = r() < 0.55 ? '170,146,110' : '255,248,232';
+      gr.addColorStop(0, 'rgba(' + c + ',' + (0.08 + r() * 0.18).toFixed(2) + ')'); gr.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+    /* solution pits, each with a dark floor and a lit lip */
+    for (let k = 0; k < 260; k++) { const x = r() * w, y = r() * h, rr = 1 + Math.pow(r(), 4) * 12;
+      g.fillStyle = 'rgba(255,246,226,0.5)'; g.beginPath(); g.arc(x + 1, y + 1, rr * 1.15, 0, 6.3); g.fill();
+      g.fillStyle = 'rgba(110,88,96,' + (0.3 + r() * 0.3).toFixed(2) + ')'; g.beginPath(); g.ellipse(x, y, rr, rr * (0.6 + r() * 0.4), r() * 3, 0, 6.3); g.fill(); }
+    /* fracture lines */
+    for (let k = 0; k < 16; k++) { g.strokeStyle = 'rgba(90,70,80,0.5)'; g.lineWidth = 1 + r() * 2; g.beginPath(); let x = r() * w, y = r() * h; g.moveTo(x, y); for (let j = 0; j < 8; j++) { x += (r() - 0.5) * 150; y += (r() - 0.5) * 70; g.lineTo(x, y); } g.stroke(); }
+    /* lichen and algae stains */
+    for (let k = 0; k < 120; k++) { const x = r() * w, y = r() * h, rr = 6 + r() * 26, gr = g.createRadialGradient(x, y, 0, x, y, rr); const c = r() < 0.5 ? '120,140,60' : '150,120,70';
+      gr.addColorStop(0, 'rgba(' + c + ',0.22)'); gr.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); } }, [1.5, 1.5]);
+  const shelfMat = new THREE.MeshStandardMaterial({ name: 'austin-limestone-concrete', color: 0xeee2c6, map: shelfTex, bumpMap: shelfTex, bumpScale: 2, roughness: 0.85 });
+  const shelfWet = new THREE.MeshPhysicalMaterial({ name: 'wet-limestone-concrete', color: 0x8c7658, map: shelfTex, bumpMap: shelfTex, bumpScale: 2, roughness: 0.22, clearcoat: 0.9, clearcoatRoughness: 0.12 });
+  /* smooth normals across the slab's sides and bevels, holding a crease where faces meet at more than 60 degrees */
+  function smoothNormals(geo) {
+    geo.computeVertexNormals(); const P = geo.attributes.position, Nn = geo.attributes.normal, groups = new Map();
+    for (let i = 0; i < P.count; i++) { const k = Math.round(P.getX(i) * 2000) + ',' + Math.round(P.getY(i) * 2000) + ',' + Math.round(P.getZ(i) * 2000); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(i); }
+    const out = new Float32Array(P.count * 3), a = new THREE.Vector3(), b = new THREE.Vector3(), sum = new THREE.Vector3();
+    groups.forEach((ids) => ids.forEach((i) => { a.fromBufferAttribute(Nn, i); sum.set(0, 0, 0); ids.forEach((j) => { b.fromBufferAttribute(Nn, j); if (a.dot(b) > 0.5) sum.add(b); }); sum.normalize(); out[i * 3] = sum.x; out[i * 3 + 1] = sum.y; out[i * 3 + 2] = sum.z; }));
+    geo.setAttribute('normal', new THREE.BufferAttribute(out, 3));
   }
+  const ledge = new THREE.Group(), FOOT = [];
+  const shelfSlab = (cx0, cz0, rx, rz, y0, y1, mat, seed) => { const r = CH.rng(seed), sh = new THREE.Shape(), n = 22;
+    for (let i = 0; i < n; i++) { const t = i / n * Math.PI * 2, k = 0.8 + 0.26 * r(), x = cx0 + Math.cos(t) * rx * k, z = cz0 + Math.sin(t) * rz * k; if (i === 0) sh.moveTo(x, -z); else sh.lineTo(x, -z); }
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: Math.max(0.02, y1 - y0 - 0.04), bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.035, bevelSegments: 3, curveSegments: 4 });
+    geo.rotateX(-Math.PI / 2); geo.translate(0, y0 + 0.02, 0); smoothNormals(geo);
+    const m = new THREE.Mesh(geo, mat); m.userData.txBevel = false; m.castShadow = true; m.receiveShadow = true; ledge.add(m); return m; };
+  /* the top stratum is laid on purpose: one broad slab under the person and the papers, two broken ones behind it */
+  const WETTOP = WL + 0.055, STR = [WETTOP, WETTOP + (TOPY - WETTOP) * 0.34, WETTOP + (TOPY - WETTOP) * 0.7, TOPY];
+  const TOPS = [[-0.45, 0.2, 0.9, 0.7, 0, 601], [0.72, -0.62, 0.86, 0.74, 0.018, 602], [0.62, 0.42, 0.6, 0.5, -0.022, 603]];
+  TOPS.forEach((t) => { shelfSlab(t[0], t[1], t[2], t[3], STR[2], STR[3] + t[4], shelfMat, t[5]); FOOT.push(t); });
+  /* the two beds under it: clusters of fractured slabs, the middle bed proud, the lower bed set back */
+  { const r = CH.rng(611);
+    [[1.0, STR[1], STR[2]], [0.86, STR[0], STR[1]]].forEach((bd, k) => { const pieces = 3;
+      for (let q = 0; q < pieces; q++) { const t = TOPS[q], jy = (r() - 0.5) * 0.03;
+        shelfSlab(t[0] * bd[0] + (r() - 0.5) * 0.12, t[1] * bd[0] + (r() - 0.5) * 0.12, t[2] * bd[0] * (0.95 + r() * 0.12), t[3] * bd[0] * (0.95 + r() * 0.12), bd[1], bd[2] + jy, shelfMat, 620 + k * 7 + q); } }); }
+  /* the wet stratum at the waterline, a tenth of the face high above the water, darker and glossy, a touch proud of the bed above */
+  TOPS.forEach((t, q) => shelfSlab(t[0] * 0.9, t[1] * 0.9, t[2] * 0.92, t[3] * 0.92, bedY - 0.2, WETTOP, shelfWet, 640 + q));
   ledge.position.set(LX, 0, LZ); TXT.add(R, ledge);
-  { /* contact at the water: a soft violet shadow where the shelf stands in the creek */
-    const occ = CH.canvasTex(THREE, 512, 512, (g, w, h) => { g.filter = 'blur(16px)'; g.fillStyle = 'rgba(54,30,104,0.75)'; g.beginPath();
-      outline(13, 0.2).forEach((q, i) => { const x = (q[0] + 2) / 5 * w, y = (q[1] + 2.2) / 5 * h; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fill(); });
+  { /* contact at the water: a soft violet shadow where the shelf stands in the creek, round its own slabs */
+    const occ = CH.canvasTex(THREE, 512, 512, (g, w, h) => { g.filter = 'blur(14px)'; g.fillStyle = 'rgba(48,26,100,0.8)';
+      FOOT.forEach((t) => { g.beginPath(); g.ellipse((t[0] + 2) / 5 * w, (t[1] + 2.2) / 5 * h, (t[2] * 0.95 + 0.1) / 5 * w, (t[3] * 0.95 + 0.1) / 5 * h, 0, 0, 6.3); g.fill(); }); });
     const m = new THREE.MeshBasicMaterial({ name: 'shelf-water-contact', map: occ, transparent: true, depthWrite: false }); m.userData.txSurface = false;
     const pl = new THREE.Mesh(new THREE.PlaneGeometry(5, 5), m); pl.rotation.x = -Math.PI / 2; pl.position.set(LX - 2 + 2.5, WL + 0.004, LZ - 2.2 + 2.5); pl.renderOrder = 3; R.scene.add(pl); }
 
@@ -187,7 +217,7 @@ window.renderReady = (async () => {
   for (let i = 0; i < PAPERS; i++) {
     const b = K.make('bound_transcript', { face: 'down', back: covers[i % covers.length], leaves: 0.018, curl: 0.2, seed: 90 + i });
     b.rotation.y = RY + 0.9 - i * 0.38;
-    b.position.set(LX - 0.4 + i * 0.1, TOPY + i * 0.02 + 0.002, LZ + 0.15 + i * 0.05);
+    b.position.set(LX - 0.4 + i * 0.1, TOPY + 0.012 + i * 0.02, LZ + 0.15 + i * 0.05);
     TXT.add(R, b); papers.push(b);
   }
   if (papers.length !== FIG.papers) throw new Error('the shelf carries ' + papers.length + ' papers, FIG.papers is ' + FIG.papers);
@@ -246,7 +276,7 @@ window.renderReady = (async () => {
   CH.follow();
   const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
   TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 180 });
-  CH.seat(cx, { sel: '#hook', a: 0.62, fade: 140 });
+  CH.seat(cx, { sel: '#hook', a: 0.74, fade: 160 });
   CH.seat(cx, { sel: '.dek', a: 0.66, fade: 120 });
   CH.seat(cx, { sel: '.kick', a: 0.4, fade: 90 });
   TXDECK.finish(cx);

@@ -66,6 +66,7 @@ window.renderReady = (async () => {
     im.instanceMatrix.needsUpdate = true;
     if (cut !== (OLD[2] - OLD[0] + 1) * (OLD[3] - OLD[1] + 1)) throw new Error('the far block cut ' + cut + ' known tiles'); }
   TXT.add(R, field);
+  field.traverse((o) => { if (o.isInstancedMesh && o.material && /cp-tile/.test(o.material.name || '')) o.material.userData.txSurface = false; });   /* the glaze stays clean: no stamped relief on the tile faces */
   const heightOf = (i, j) => { const c = CH.tileColour(i, j, COLS, ROWS, 1, SEED); return HMIN + (HMAX - HMIN) * (0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]); };
 
   /* ---------------- each pit cut properly: lit limestone walls to the height of the known tile beside them, violet occlusion on its grout floor ---------------- */
@@ -91,23 +92,34 @@ window.renderReady = (async () => {
   let filled = 0;
   for (let j = HOLE[1]; j <= HOLE[3]; j++) for (let i = HOLE[0]; i <= HOLE[2]; i++) {
     const c = CH.tileColour(i, j, COLS, ROWS, 1, SEED), h = heightOf(i, j), [x, z] = at(i, j);
-    const top = 0.006 + h - (rnd() < 0.08 ? 0.0015 : 0);          /* seated level with the known tiles, a very few still settling */
+    /* rising out of the pit at three heights above the rim, the far rows (nearest the creek) highest */
+    const tier = Math.min(2, Math.floor((j - HOLE[1]) / (HOLE[3] - HOLE[1] + 1) * 3)), RISE = [0.005, 0.011, 0.018];
+    const top = 0.006 + h + RISE[tier] + (rnd() - 0.5) * 0.0012;
     const lum = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2];
     const m = new THREE.MeshPhysicalMaterial({ name: 'glazed-ceramic-tile', color: new THREE.Color().setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace), roughness: 0.3, metalness: 0, clearcoat: lum < 0.35 ? 0.35 : 0.8, clearcoatRoughness: 0.14, envMapIntensity: lum < 0.35 ? 0.45 : 1 });
-    const tall = h + 0.004, t = TXT.roundedBox(S, tall, S, 0.0016, m); t.position.set(x, top - tall / 2, z); pred.add(t);
+    m.userData.txSurface = false;   /* a clean glaze: no stamped surface relief on the predicted faces */
+    const tall = h + 0.026, t = TXT.roundedBox(S, tall, S, 0.0016, m); t.position.set(x, top - tall / 2, z); pred.add(t);
     rimAt.push([x, top, z]); filled++;
   }
   TXT.add(R, pred);
   { const want = (HOLE[2] - HOLE[0] + 1) * (HOLE[3] - HOLE[1] + 1); if (filled !== want) throw new Error('predicted ' + filled + ' tiles for a block of ' + want); }
 
-  /* the ember rim: a rounded band hugging the top edge of each predicted tile, on this team's predicted tiles only */
-  { const acc = CH.accentMat(K), band = 0.0016, th = 0.0008, L = S + 2 * th;
-    const gx = TXT.roundedBox(L, band, th, th * 0.48, acc).geometry, gz = TXT.roundedBox(th, band, L, th * 0.48, acc).geometry;
-    const ix = new THREE.InstancedMesh(gx, acc, rimAt.length * 2), iz = new THREE.InstancedMesh(gz, acc, rimAt.length * 2), mt = new THREE.Matrix4();
-    rimAt.forEach((r, k) => { const y = r[1] - band / 2 + 0.0002;
-      mt.makeTranslation(r[0], y, r[2] - S / 2 - th / 2); ix.setMatrixAt(2 * k, mt); mt.makeTranslation(r[0], y, r[2] + S / 2 + th / 2); ix.setMatrixAt(2 * k + 1, mt);
-      mt.makeTranslation(r[0] - S / 2 - th / 2, y, r[2]); iz.setMatrixAt(2 * k, mt); mt.makeTranslation(r[0] + S / 2 + th / 2, y, r[2]); iz.setMatrixAt(2 * k + 1, mt); });
-    [ix, iz].forEach((im) => { im.instanceMatrix.needsUpdate = true; im.userData.txBevel = false; TXT.add(R, im); }); }
+  /* the ember rim, on this team's predicted tiles only: a rounded band hugging each tile's side walls, and a frame a quarter of the
+     tile pitch wide laid round the edge of its top face, so the ember still reads at feed size and the picture shows in the middle */
+  { const acc = CH.accentMat(K).clone(), band = 0.001, th = 0.0007, L = S + 2 * th, RW = PITCH * 0.06, RT = 0.0006;
+    /* the ember carried by its own glow: the lit base turned down and the clear coat off, so the key's highlight doesn't wash it to yellow */
+    acc.color.multiplyScalar(0.25); if ('clearcoat' in acc) acc.clearcoat = 0; acc.roughness = 0.6; acc.name = 'cp-accent-ember-rim';
+    const geos = [TXT.roundedBox(L, band, th, th * 0.48, acc).geometry, TXT.roundedBox(th, band, L, th * 0.48, acc).geometry,
+                  TXT.roundedBox(S, RT, RW, RT * 0.45, acc).geometry, TXT.roundedBox(RW, RT, S - 2 * RW, RT * 0.45, acc).geometry];
+    const ims = geos.map((g) => new THREE.InstancedMesh(g, acc, rimAt.length * 2)), mt = new THREE.Matrix4();
+    rimAt.forEach((r, k) => { const y = r[1] - band / 2 + 0.0002, yt = r[1] + RT / 2 - 0.0001, e = S / 2 - RW / 2;
+      const put = (m, n, x, yy, z) => { mt.makeTranslation(x, yy, z); ims[m].setMatrixAt(2 * k + n, mt); };
+      put(0, 0, r[0], y, r[2] - S / 2 - th / 2); put(0, 1, r[0], y, r[2] + S / 2 + th / 2);
+      put(1, 0, r[0] - S / 2 - th / 2, y, r[2]); put(1, 1, r[0] + S / 2 + th / 2, y, r[2]);
+      put(2, 0, r[0], yt, r[2] - e); put(2, 1, r[0], yt, r[2] + e);
+      put(3, 0, r[0] - e, yt, r[2]); put(3, 1, r[0] + e, yt, r[2]); });
+    ims.splice(0, 2).forEach((im) => im.dispose());   /* no side bands: the ember is the top-face bevel only */
+    ims.forEach((im) => { im.instanceMatrix.needsUpdate = true; im.userData.txBevel = false; TXT.add(R, im); }); }
 
   /* ---------------- AN EARLIER METHOD'S FILL, for comparison: matte putty grey tiles, recessed, askew, a flat grey guess that breaks the ledge and creek lines ---------------- */
   const old = new THREE.Group();
@@ -203,6 +215,7 @@ window.renderReady = (async () => {
   { /* one soft seat, its top edge carried well above the headline so its fade never runs through a line */
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; document.querySelectorAll('.hook, .dek').forEach((e) => { const r = e.getBoundingClientRect(); x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom); });
     CH.seat(cx, { box: { x: x0, y: y0 - 130, w: x1 - x0, h: y1 - y0 + 130 }, a: 0.52, fade: 120 }); }   /* one soft seat: the lens has already melted the oak green foreground under the type into a quiet band */
+  CH.seat(cx, { sel: '.count', a: 0.4, fade: 90 }); CH.seat(cx, { sel: '.kick', a: 0.35, fade: 90 });   /* a second seat under the furniture over the bright butter band, for the 4.5 floor */
   TXDECK.finish(cx);
   return true;
 })();

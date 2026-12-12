@@ -110,6 +110,8 @@ window.renderReady = (async () => {
     ink: new THREE.MeshStandardMaterial({ name: 'navy-ink-enamel-paint', color: 0x1b2466, roughness: 0.45 })
   };
   const ACC = CH.accentMat(K);
+  /* the collars: the deck's accent material, its glow carrying the hue so the butter key can't push it toward yellow */
+  const EMBER = ACC.clone(); EMBER.name = 'cp-accent'; EMBER.color.set(0x3a1408); EMBER.emissive.set(0xff8c60); EMBER.emissiveIntensity = 1.0; EMBER.roughness = 0.55; EMBER.clearcoat = 0.2; EMBER.userData.txSurface = false;
 
   /* unit tile geometries, base at y 0: a near square glazed tile, a domed pillow tile, a flat slab */
   const unit = (r, seg) => { const m = TXT.roundedBox(1, 1, 1, r, M.photo, { segments: seg || 3 }); const g = m.geometry.clone(); g.translate(0, 0.5, 0); return g; };
@@ -204,9 +206,9 @@ window.renderReady = (async () => {
   { const [cx0, cz0] = cellCentre(0), f = K.make('pixel_tile_field', { cols: NT, rows: NT, pitch: PITCH, t: 1, seed: 7, hole: PB, heightMin: 0.004, heightMax: 0.011, glaze: 0.6 });
     if (f.userData.cols !== NT || f.userData.pitch !== PITCH) throw new Error('the inpainting field is not the cell grid');
     f.position.set(cx0, BASE_T - 0.002, cz0); tray.add(f);
-    const RIM = 0.25, TILE = 1 - 2 * RIM, LIFT = 0.02, list = [];   /* the collar is RIM of the pitch on every side */
+    const RIM = 0.3, TILE = 1 - 2 * RIM, LIFT = 0.02, list = [];   /* the collar is RIM of the pitch on every side */
     for (let j = PB[1]; j <= PB[3]; j++) for (let i = PB[0]; i <= PB[2]; i++) list.push([i, j]);
-    const tm = new THREE.InstancedMesh(G.tile, glazeMat('predicted-glazed-ceramic-tile', 0.22, 0.9), list.length), cm = new THREE.InstancedMesh(G.slab, ACC, list.length), hsl = {};
+    const tm = new THREE.InstancedMesh(G.tile, glazeMat('predicted-glazed-ceramic-tile', 0.22, 0.9), list.length), cm = new THREE.InstancedMesh(G.slab, EMBER, list.length), hsl = {};
     list.forEach(([i, j], n) => { const c = pic(i, j), h = hOf(c) + LIFT, x = cx0 + tx(i), z = cz0 + tx(j);
       col.setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace); col.getHSL(hsl); col.setHSL(hsl.h, Math.min(1, hsl.s * 1.45 + 0.08), Math.max(0.28, hsl.l * 0.9));
       mtx.makeScale(PITCH * TILE * 1.02, h, PITCH * TILE * 1.02); mtx.setPosition(x, Y0, z); tm.setMatrixAt(n, mtx); tm.setColorAt(n, col);
@@ -222,27 +224,28 @@ window.renderReady = (async () => {
     const m = new THREE.MeshBasicMaterial({ name: 'violet-occlusion-dirt', map: occ, transparent: true, depthWrite: false }); m.userData.txSurface = false;
     const pl = new THREE.Mesh(new THREE.PlaneGeometry(OUTER * 1.1, OUTER * 1.1), m); pl.rotation.x = -Math.PI / 2; pl.position.y = 0.0015; pl.renderOrder = 2; R.scene.add(pl); }
 
-  /* ---- THE CAMERA: high raked three quarter, square to the tray, pulled back until the tray fits the frame's width ---- */
-  const centre = [0, BASE_T, 0], EL = 56 * Math.PI / 180;
-  let dist = 2.2;
-  const typeB = document.querySelector('.dek').getBoundingClientRect().bottom;
-  for (let it = 0; it < 60; it++) {
-    const from = [0, centre[1] + dist * Math.sin(EL), dist * Math.cos(EL)];
-    TXT.frame(R, { fov: FOV, from, look: centre }); CH.aim(THREE, R, TXT, from, centre, MARK[0], MARK[1], FOV);
-    const rc = CH.rectOf(THREE, R, tray, 0); if (rc[2] <= 980 && rc[1] + rc[3] <= 1150 && rc[1] >= typeB + 60) break; dist += 0.03; }
+  /* ---- THE CAMERA: a raked three quarter pushed in close, square to the tray: the far rail sits just under the dek and the
+   * tray runs out past the frame's sides and bottom, so the bench and its edge never show ---- */
+  const EL = 43 * Math.PI / 180, typeB = document.querySelector('.dek').getBoundingClientRect().bottom;
+  const farTop = [0, BASE_T + MH + 0.006, -OUTER / 2];
+  let dist = 3.2;
+  for (let it = 0; it < 120; it++) {
+    const from = [0, BASE_T + dist * Math.sin(EL), dist * Math.cos(EL)];
+    TXT.frame(R, { fov: FOV, from, look: [0, BASE_T, 0] }); CH.aim(THREE, R, TXT, from, farTop, 540, typeB + 34, FOV);
+    const near = CH.project(THREE, R, [0, 0, OUTER / 2])[1], wFar = CH.project(THREE, R, [OUTER / 2, farTop[1], farTop[2]])[0] - CH.project(THREE, R, [-OUTER / 2, farTop[1], farTop[2]])[0];
+    if (near >= 1395 || wFar >= 1060) break; dist -= 0.02; }
   const trayRect = CH.rectOf(THREE, R, tray, 0); document.body.dataset.heroRect = trayRect.map(Math.round).join(',');
-  const dek = document.querySelector('.dek'), typeBottom = dek.getBoundingClientRect().bottom;
-  if (trayRect[1] < typeBottom + 12) throw new Error('the tray runs into the type: ' + Math.round(trayRect[1]) + ' < ' + Math.round(typeBottom));
-  /* the bench's far edge: solved so it crosses the frame in the quiet between the dek and the tray, never through a glyph */
-  { const want = (typeBottom + trayRect[1]) / 2; let lo = -3, hi = -OUTER / 2 - 0.02;
-    for (let it = 0; it < 40; it++) { const m = (lo + hi) / 2, y = CH.project(THREE, R, [0, 0, m])[1]; if (y < want) lo = m; else hi = m; }
-    const yEdge = CH.project(THREE, R, [0, 0, lo])[1]; if (yEdge < typeBottom + 10) throw new Error('the bench edge strikes the dek: ' + Math.round(yEdge));
-    placeBench(lo); document.body.dataset.benchEdge = Math.round(yEdge); }
+  const typeBottom = typeB;
+  { const yFar = CH.project(THREE, R, farTop)[1]; if (yFar < typeBottom + 12) throw new Error('the tray runs into the type: ' + Math.round(yFar));
+    document.body.dataset.nearEdge = Math.round(CH.project(THREE, R, [0, 0, OUTER / 2])[1]); }
+  /* the bench stands flush under the far rail, so its far edge hides behind the tray */
+  placeBench(-OUTER / 2 + 0.02);
 
   /* ---- the pills: each task's name on its cell's far inner corner ---- */
   TASKS.forEach((task, k) => { const [cx0, cz0] = cellCentre(k), el = document.getElementById('lab' + k);
     const q = CH.project(THREE, R, [cx0 - CELL / 2 + 0.012, BASE_T + 0.02, cz0 - CELL / 2 + 0.012]);
-    el.style.left = Math.round(q[0]) + 'px'; el.style.top = Math.round(q[1]) + 'px'; });
+    el.style.left = Math.round(q[0]) + 'px'; el.style.top = Math.round(q[1]) + 'px';
+    const b = el.getBoundingClientRect(); if (b.left < 72) el.style.left = '72px'; if (b.right > 1008) el.style.left = Math.round(1008 - b.width) + 'px'; });
 
   /* ---- the light: the frame's own low key from the left, a warm bounce off the limestone, a cool rim from behind ---- */
   TXT.deckRig(R, CH.rigSpec(W, 2.4, 4096), Object.assign(CH.rigOpts([0, 0.05, 0], { distance: 6, shadowFar: 14, normalBias: 0.002 }), { light: KEY }));
@@ -255,6 +258,7 @@ window.renderReady = (async () => {
   TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.28, height: 200 });
   CH.seat(cx, { a: 0.4, fade: 140 });
   CH.seat(cx, { sel: '.dek', a: 0.5, fade: 130 });   /* the dek's own seat: it stands where the cerulean thins toward the bench */
+  CH.seat(cx, { sel: '.src', a: 0.5, fade: 70 }); CH.seat(cx, { sel: '.tx-site', a: 0.4, fade: 70 });
   TXDECK.finish(cx);
   return true;
 })();
