@@ -1,0 +1,107 @@
+{
+ "_spec": {
+  "version": 1,
+  "purpose": "A standalone web edition of the archived visual story.",
+  "law": "Facts resolve to the original verified claim record. A layout rebuild does not reverify reporting.",
+  "written_by": "daily"
+ },
+ "section": "Research and machines",
+ "dek": {
+  "text": "UT Austin Computer Science says diffusion model research from a 2022 Austin paper now runs in Google products, Pixel phones among them. Its account names no single feature.",
+  "claims": [
+   "c1",
+   "c3",
+   "c23"
+  ]
+ },
+ "introduction": [
+  {
+   "text": "[Algorithms from research by Sanjay Shakkottai, Constantine Caramanis and their graduate student Litu Rout now run in Google products, Pixel phones among them](c1), according to UT Austin Computer Science. [The department posted that account on December 11th](c2). [It says the team published its research on diffusion models and image generation in 2022](c3).",
+   "claims": [
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ]
+  },
+  {
+   "text": "[Faculty member Alex Dimakis was part of the early project](c6). [The department says IFML funded the work and describes it as the NSF AI institute headquartered at UT Austin](c5). [It credits the Vista GPU cluster, hosted with the Texas Advanced Computing Center, with getting the projects off the ground](c17).",
+   "claims": [
+    "c6",
+    "c5",
+    "c17"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "heading": "What the method does",
+   "paragraphs": [
+    {
+     "text": "[A diffusion model makes and edits an image by starting with noise and refining it into a coherent picture](c8). [The team studied posterior sampling, which uses what is known, such as the visible parts of an image or a noisy version, to predict what is missing](c7).",
+     "claims": [
+      "c8",
+      "c7"
+     ]
+    },
+    {
+     "text": "[The team built algorithms for four image tasks. They are inpainting, style transfer, cartoonization and motion blur correction](c11). [A 2023 arXiv preprint by Rout, Caramanis, Dimakis, Shakkottai and two co-authors presents a framework for these inverse problems with latent diffusion models](c24), and [it reports outperforming earlier posterior sampling methods on tasks including random and block inpainting](c25). Those results are the authors' own.",
+     "claims": [
+      "c11",
+      "c24",
+      "c25"
+     ]
+    },
+    {
+     "text": "[Shakkottai says classic methods take minutes to hours for this work](c9). [He says the team brought it to 30 seconds, fast enough to run in the field in real time](c10).",
+     "claims": [
+      "c9",
+      "c10"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "How it reached Google",
+   "paragraphs": [
+    {
+     "text": "[Google researchers noticed the paper and invited Rout for a summer internship](c18). [Google later nominated him for its Student Researcher program, which let him keep working with Google teams while he stayed at UT](c19). [The department says he worked with Google's Pixel Phone team and its generative model teams](c20), and [he joined Google DeepMind after graduating](c21).",
+     "claims": [
+      "c18",
+      "c19",
+      "c20",
+      "c21"
+     ]
+    },
+    {
+     "text": "[The methods were built in both PyTorch and JAX, which the department says helped them move into Google's product pipeline](c13). [The researchers published the work openly and released the code on GitHub](c14). [Shakkottai says it became the number one trending project on Hugging Face](c15). [The collaboration produced four co-authored papers](c16), and [Shakkottai now directs the Center for Generative AI at UT Austin](c22).",
+     "claims": [
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c22"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What this account can't establish",
+   "paragraphs": [
+    {
+     "text": "[The department's account names Pixel phones and fast everyday photo editing but no specific Pixel feature that uses the research](c23). It is the university's own post. Google is not quoted in it, and no Google account of the features was part of this reporting. The speed figures are Shakkottai's description, not an independent measurement.",
+     "claims": [
+      "c23",
+      "c1"
+     ]
+    }
+   ]
+  }
+ ],
+ "related": [
+  {
+   "id": "tx-2026-0423",
+   "label": "The research in the record"
+  }
+ ]
+}
