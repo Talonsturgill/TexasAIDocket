@@ -1,0 +1,211 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-12, frame 7 of 9, THE CLOCK (round 2 rebuild). On the butter win studio sweep a chiselled Austin limestone
+     block carries a small, sharply lit thirty second timer, its sand the chassis's charge read from FIG.seconds_after times the
+     sand_timer flow constant, running a fast stream with motion streaks and a splash on its cone. Behind it a huge hourglass in
+     limestone and live oak, its upper bulb nearly full and its stream a hairline, stands for minutes to hours. The big one is
+     sized for the picture only and carries no length, no count and no number. Key from the left (az -90, el 38), a warm
+     front fill so both cones read as one amber sand, a cool rim on the glass edges, violet contact shadows. The headline sits
+     top right over the sweep wall, the dek under it. No ember: nothing here was predicted. No legible text, logo or numeral. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:600px; top:150px; width:416px; text-align:right">Minutes to hours, down to 30 seconds.</h1>
+<p class="dek" data-follow="22" style="left:610px; width:406px; font-size:25px; line-height:1.36; text-align:right">Shakkottai says classic methods take that long and the team cut it to 30 seconds. He says that is fast enough to run in the field, in real time.</p>
+<script>window.FIG = {"seconds_after": 30};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-12-creekpixels-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 32;
+const KEY = { az: -90, el: 38 };   /* straight from the left, so every shadow falls to the right at its own depth and none crosses the block */
+const SMALL_AT = [705, 905];            /* where the small timer's centre stands on the frame */
+const BIG_AT = [290, 610];              /* where the big hourglass's centre stands */
+const BIG_K = 13;                       /* the big hourglass is the small one's shape scaled for the picture, never for a figure */
+const BIG_DIST = 5.9;
+/* the small timer, in metres: a thirty second timer is a small thing */
+const GH = 0.112, RB = 0.029, NECK = 0.0024, WALL = 0.0011, CAP = 0.0105, CAPR = RB + 0.0105, SPX = RB + 0.0052;
+const RUN = 0.42;                       /* the share of the small timer's charge already fallen */
+const BLOCK = [0.36, 0.26, 0.28];       /* the limestone block, w h d */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The clock", counter: "07 / 09", src: "c9 c10", fit: { min: 58, max: 78, maxLines: 4 } });
+
+  const FIG = window.FIG;
+  if (Object.keys(FIG).length !== 1 || !Number.isInteger(FIG.seconds_after) || FIG.seconds_after <= 0) throw new Error('frame 7 carries exactly FIG.seconds_after');
+  /* the chassis's own timer fixes the charge: seconds x its flow constant, in cubic metres */
+  const VOL = K.make('sand_timer', { seconds: FIG.seconds_after }).userData.volume;
+  if (!(VOL > 0)) throw new Error('the chassis sand_timer gave no volume');
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.02, far: 80, fog: 0.004, exposure: 1.0 });
+  const rnd = CH.rng(20261207);
+  TXT.studio(R, Object.assign(CH.studioOpts({ w: 13, d: 9 }), { accentStrip: 0, h: 4.2, radius: 1.4 }));
+
+  /* ================= MATERIALS ================= */
+  const glassMat = new THREE.MeshPhysicalMaterial({ name: 'blown-glass', color: 0xf8fcff, metalness: 0, roughness: 0.015, transmission: 1, thickness: 0.0025, ior: 1.5,
+    clearcoat: 1, clearcoatRoughness: 0.02, specularIntensity: 1, envMapIntensity: 1.8, side: THREE.DoubleSide });
+  const sandTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const r = CH.rng(77); g.fillStyle = '#e09a48'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 26000; k++) { const v = r(); g.fillStyle = v < 0.33 ? 'rgba(255,212,140,0.7)' : v < 0.66 ? 'rgba(160,88,36,0.6)' : 'rgba(240,170,92,0.6)'; g.fillRect(r() * w, r() * h, 1 + r() * 1.6, 1 + r() * 1.6); } }, [4, 2]);
+  const sandMat = new THREE.MeshStandardMaterial({ name: 'quartz-sand', color: 0xffffff, map: sandTex, roughness: 0.9, metalness: 0, emissive: 0x3a1a04, emissiveIntensity: 0.25, side: THREE.DoubleSide });
+  const streakMat = new THREE.MeshBasicMaterial({ name: 'sand-streak', color: 0xe8963e, transparent: true, opacity: 0.85, depthWrite: false }); streakMat.userData.txSurface = false;
+  /* live oak, turned from a plank: long grain with growth rings that arc where the turning cuts across them, and medullary flecks */
+  const oakTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { const r = CH.rng(311); g.fillStyle = '#9a5f30'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 70; k++) { const rr = 40 + k * 13 + r() * 6; g.strokeStyle = (k % 2 ? 'rgba(84,46,20,' : 'rgba(214,150,92,') + (0.1 + r() * 0.12) + ')'; g.lineWidth = 2 + r() * 5;
+      g.beginPath(); g.ellipse(w * 0.5, -h * 0.9, rr * 1.6, rr * 1.0 + h * 0.9, 0, 0, Math.PI); g.stroke(); }
+    for (let k = 0; k < 120; k++) { g.fillStyle = 'rgba(236,182,120,' + (0.12 + r() * 0.2) + ')'; g.fillRect(r() * w, r() * h, 8 + r() * 30, 1.5 + r() * 2); }
+    for (let k = 0; k < 4000; k++) { g.fillStyle = 'rgba(60,30,12,' + (0.1 + r() * 0.2) + ')'; g.fillRect(r() * w, r() * h, 1, 1 + r() * 2); } }, [1, 1]);
+  const oak = new THREE.MeshPhysicalMaterial({ name: 'live-oak-wood', color: 0xffffff, map: oakTex, bumpMap: oakTex, bumpScale: 0.6, roughness: 0.4, clearcoat: 0.6, clearcoatRoughness: 0.22, metalness: 0 });
+  /* Austin limestone: cream with fossil fragments, pitting and iron flecks */
+  const stoneTex = CH.canvasTex(THREE, 2048, 2048, (g, w, h) => { const r = CH.rng(1207); g.fillStyle = '#ede6d6'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 2200; k++) { const x = r() * w, y = r() * h, rr = 6 + r() * 70, c = r() < 0.45 ? '205,186,150' : r() < 0.75 ? '255,252,242' : '226,206,172', gr = g.createRadialGradient(x, y, 0, x, y, rr);
+      gr.addColorStop(0, 'rgba(' + c + ',' + (0.1 + r() * 0.2).toFixed(2) + ')'); gr.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+    for (let k = 0; k < 50000; k++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? '150,124,92' : '255,250,236') + ',' + (0.15 + r() * 0.3).toFixed(2) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 2.5, 1 + r() * 2.5); }
+    for (let k = 0; k < 1400; k++) { const x = r() * w, y = r() * h, s = 1.5 + r() * r() * 9, gr = g.createRadialGradient(x, y, 0, x, y, s);   /* the pits */
+      gr.addColorStop(0, 'rgba(96,74,70,0.85)'); gr.addColorStop(0.7, 'rgba(140,118,104,0.5)'); gr.addColorStop(1, 'rgba(255,250,240,0)'); g.fillStyle = gr; g.fillRect(x - s, y - s, s * 2, s * 2); }
+    for (let k = 0; k < 160; k++) { const x = r() * w, y = r() * h, s = 5 + r() * 16; g.strokeStyle = 'rgba(150,124,96,0.55)'; g.lineWidth = 1.5 + r();   /* shell fragments */
+      g.beginPath(); g.arc(x, y, s, r() * 6, r() * 6 + 3.2); g.stroke(); for (let j = 1; j < 4; j++) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(j) * s, y + Math.sin(j) * s); g.stroke(); } }
+    for (let k = 0; k < 80; k++) { g.fillStyle = 'rgba(196,120,60,' + (0.1 + r() * 0.15) + ')'; g.beginPath(); g.arc(r() * w, r() * h, 2 + r() * 6, 0, 6.3); g.fill(); } });
+  const stone = new THREE.MeshStandardMaterial({ name: 'austin-limestone-concrete', color: 0xd4c7ae, map: stoneTex, bumpMap: stoneTex, bumpScale: 3.2, roughness: 0.86, metalness: 0 });
+
+  /* ================= THE TIMER BUILDER: one shape, two sizes ================= */
+  const half = GH / 2;
+  const rOut = (y) => { const s = 1 - Math.abs(y - half) / half;
+    let f; if (s >= 0.34) { const q = (s - 0.34) / 0.66; f = Math.sqrt(Math.max(0, 1 - q * q)); } else { const q = (0.34 - s) / 0.48; f = Math.sqrt(Math.max(0, 1 - q * q)); }
+    return NECK + (RB - NECK) * Math.pow(f, 0.9); };
+  const rIn = (y) => Math.max(0.0006, rOut(y) - WALL);
+  const latheVol = (pts) => { let s = 0; for (let i = 0; i < pts.length; i++) { const [x1, y1] = pts[i], [x2, y2] = pts[(i + 1) % pts.length]; s += (x1 * y2 - x2 * y1) * (x1 + x2); } return Math.abs(Math.PI * s / 3); };
+  const integ = (f, a, b, n) => { let s = 0; const d = (b - a) / n; for (let i = 0; i < n; i++) s += f(a + (i + 0.5) * d) * d; return s; };
+  const bisect = (f, target, lo, hi) => { for (let k = 0; k < 80; k++) { const m = (lo + hi) / 2; if (f(m) < target) lo = m; else hi = m; } return (lo + hi) / 2; };
+  const TA = Math.tan(33 * Math.PI / 180), TB = Math.tan(30 * Math.PI / 180), y0 = 0.0009, yN = half;
+  const capUpper = integ((y) => Math.PI * rIn(y) * rIn(y), yN, GH - y0, 3000);
+  const capProf = (flip) => { const R0 = CAPR, p = [[0, 0], [R0 - 0.0012, 0], [R0, 0.0012], [R0, 0.0026], [R0 + 0.0009, 0.0036], [R0, 0.0047], [R0 - 0.0016, 0.0056], [R0 - 0.0016, 0.0072], [R0 - 0.0006, 0.0082], [R0 - 0.0018, CAP - 0.0006], [R0 - 0.003, CAP], [0, CAP]];
+    return flip ? p.map(([x, y]) => [x, CAP - y]).reverse() : p; };
+  const spProf = [[0, 0], [0.0016, 0], [0.0022, 0.002], [0.0016, 0.006], [0.0011, 0.012], [0.0019, 0.016], [0.0013, 0.02], [0.0010, GH / 2 - 0.006], [0.0021, GH / 2 - 0.002], [0.0024, GH / 2], [0.0021, GH / 2 + 0.002], [0.0010, GH / 2 + 0.006], [0.0013, GH - 0.02], [0.0019, GH - 0.016], [0.0011, GH - 0.012], [0.0016, GH - 0.006], [0.0022, GH - 0.002], [0.0016, GH], [0, GH]];
+  const planUV = (m, k) => { const p = m.geometry.attributes.position, uv = m.geometry.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) * k + 0.5, p.getZ(i) * k * 0.5 + 0.5 + p.getY(i) * k * 0.6); uv.needsUpdate = true; return m; };
+
+  function buildTimer(vol, run, o) {
+    const hg = new THREE.Group();
+    const glassPts = []; for (let i = 0; i <= 160; i++) { const y = GH * i / 160; glassPts.push([rOut(y), y]); }
+    const glass = TXT.lathe(glassPts, glassMat, { segments: 112 }); glass.position.y = CAP; hg.add(glass);
+    [[CAP + 0.0006, 0], [CAP + GH - 0.0006, GH]].forEach(([y, yy]) => { const t = new THREE.Mesh(new THREE.TorusGeometry(rOut(yy) + 0.0004, 0.0009, 12, 72), glassMat); t.rotation.x = Math.PI / 2; t.position.y = y; hg.add(t); });
+    const below = vol * run, above = vol - below;
+    const vBelow = (Hc) => integ((y) => Math.PI * Math.pow(Math.min(rIn(y), Math.max(0, (Hc - y) / TA)), 2), y0, Math.min(Hc, half), 2000);
+    const Hc = bisect(vBelow, below, y0, half);
+    const lowPts = [[0, y0]]; for (let i = 0; i <= 240; i++) { const y = y0 + (Hc - y0) * i / 240; lowPts.push([Math.min(rIn(y), Math.max(0, (Hc - y) / TA)), y]); } lowPts.push([0, Hc]);
+    const vAbove = (Lt) => integ((y) => { const rc = Math.max(0, (y - Lt) / TB), ri = rIn(y); return rc < ri ? Math.PI * (ri * ri - rc * rc) : 0; }, yN, GH - y0, 3000);
+    const Lt = bisect(vAbove, above, yN, GH - y0);
+    const upPts = [[0, yN]]; let yMeet = yN;
+    for (let i = 0; i <= 400; i++) { const y = yN + (GH - y0 - yN) * i / 400, rc = Math.max(0, (y - Lt) / TB); if (rc >= rIn(y)) break; upPts.push([rIn(y), y]); yMeet = y; }
+    for (let i = 0; i <= 60; i++) { const y = yMeet - (yMeet - Lt) * i / 60; upPts.push([Math.max(0, (y - Lt) / TB), y]); }
+    const lathed = (pts) => { const m = TXT.lathe(pts.map(([x, y]) => [Math.max(0.00005, x), y]), sandMat, { segments: 80 }); m.position.y = CAP; m.userData.txBevel = false; return m; };
+    hg.add(lathed(lowPts)); hg.add(lathed(upPts));
+    if (o.fast) {
+      /* the fast stream: a core, motion streaks drawn out along the fall, and a crown of grains splashing off the cone */
+      const st = new THREE.Mesh(new THREE.CylinderGeometry(0.00075, 0.0009, yN - Hc, 12), sandMat); st.position.y = CAP + (yN + Hc) / 2; st.userData.txBevel = false; hg.add(st);
+      for (let k = 0; k < 30; k++) { const len = 0.004 + rnd() * 0.009, a = rnd() * 6.28, d = 0.0007 + rnd() * 0.0011, y = Hc + 0.004 + rnd() * (yN - Hc - 0.01);
+        const sk = new THREE.Mesh(new THREE.CylinderGeometry(0.00028, 0.0001, len, 5), streakMat); sk.position.set(Math.cos(a) * d, CAP + y, Math.sin(a) * d); sk.userData.txBevel = false; hg.add(sk); }
+      for (let k = 0; k < 46; k++) { const a = rnd() * 6.28, d = 0.0015 + rnd() * 0.009, up = 0.0008 + rnd() * 0.005 * (1 - d / 0.012);
+        const p = new THREE.Vector3(Math.cos(a) * d, CAP + Hc - d * TA * 0.35 + up, Math.sin(a) * d);
+        const gr = new THREE.Mesh(new THREE.SphereGeometry(0.0004 + rnd() * 0.0003, 6, 5), sandMat); gr.position.copy(p); gr.userData.txBevel = false; hg.add(gr);
+        /* a short streak behind each flying grain, back along its arc toward the peak */
+        const tail = 0.0015 + rnd() * 0.003, dir = new THREE.Vector3(Math.cos(a), 0.9, Math.sin(a)).normalize();
+        const sk = new THREE.Mesh(new THREE.CylinderGeometry(0.00022, 0.00005, tail, 5), streakMat); sk.position.copy(p).addScaledVector(dir, -tail / 2); sk.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); sk.userData.txBevel = false; hg.add(sk); }
+    } else {
+      const st = new THREE.Mesh(new THREE.CylinderGeometry(0.00018, 0.00018, yN - Hc, 6), sandMat); st.position.y = CAP + (yN + Hc) / 2; st.userData.txBevel = false; hg.add(st);
+    }
+    const capB = planUV(TXT.lathe(capProf(false), o.capMat, { segments: 112 }), 9); hg.add(capB);
+    const capT = planUV(TXT.lathe(capProf(true), o.capMat, { segments: 112 }), 9); capT.position.y = CAP + GH; hg.add(capT);
+    for (let k = 0; k < 3; k++) { const a = o.spinA + k * 2 * Math.PI / 3, sp = TXT.lathe(spProf, oak, { segments: 32 });
+      { const p = sp.geometry.attributes.position, uv = sp.geometry.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, Math.atan2(p.getZ(i), p.getX(i)) / 6.283 * 0.4 + 0.3 + k * 0.2, p.getY(i) * 5); }
+      sp.position.set(Math.cos(a) * SPX, CAP, Math.sin(a) * SPX); hg.add(sp); }
+    hg.traverse((m) => { if (m.isMesh) { m.castShadow = m.material !== glassMat && m.material !== streakMat; m.receiveShadow = true; } });
+    hg.userData.drawn = latheVol(lowPts) + latheVol(upPts);
+    return hg;
+  }
+
+  /* ---- THE SMALL TIMER: the thirty second charge, measured back from its drawn sand ---- */
+  const small = buildTimer(VOL, RUN, { fast: true, capMat: oak, spinA: -0.6 });
+  if (Math.abs(small.userData.drawn - VOL) / VOL > 0.03) throw new Error('the drawn sand is ' + small.userData.drawn + ' m3, FIG.seconds_after x flow is ' + VOL);
+  document.body.dataset.sand = [VOL, small.userData.drawn].map((v) => (v * 1e6).toFixed(2)).join(',');
+  /* ---- THE BIG HOURGLASS: minutes to hours, nearly full above and a hairline falling; its fill is a look, never a figure ---- */
+  const capStone = new THREE.MeshStandardMaterial({ name: 'austin-limestone-cap-concrete', color: 0xffffff, map: stoneTex, bumpMap: stoneTex, bumpScale: 1.5, roughness: 0.8 });
+  const big = buildTimer(capUpper * 0.88, 0.035, { fast: false, capMat: capStone, spinA: 0.5 });
+  big.scale.setScalar(BIG_K);
+
+  /* ---- THE BLOCK: chiselled limestone, bevelled arrises, tool marks on its faces ---- */
+  const block = TXT.roundedBox(BLOCK[0], BLOCK[1], BLOCK[2], 0.008, stone, { segments: 22 });
+  { const p = block.geometry.attributes.position, n = block.geometry.attributes.normal, v = new THREE.Vector3(), nn = new THREE.Vector3();
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); nn.fromBufferAttribute(n, i);
+      const edge = Math.min(BLOCK[0] / 2 - Math.abs(v.x), BLOCK[1] / 2 - Math.abs(v.y), BLOCK[2] / 2 - Math.abs(v.z)) < 0.004;
+      const chis = 0.0018 * Math.sin(v.x * 140 + v.y * 60 + Math.sin(v.z * 40) * 2) * Math.sin(v.z * 90 - v.y * 120);   /* the claw chisel's rows */
+      const top = nn.y > 0.9 && Math.hypot(v.x - 0.03, v.z - 0.02) < 0.06;   /* a dressed seat where the timer stands */
+      if (!edge && !top) { v.addScaledVector(nn, chis); p.setXYZ(i, v.x, v.y, v.z); } }
+    block.geometry.computeVertexNormals(); block.userData.txBevel = false; }
+  block.position.set(0, BLOCK[1] / 2, 0); TXT.add(R, block);
+  small.position.set(0.03, BLOCK[1], 0.02); TXT.add(R, small, { cast: true });
+  small.traverse((m) => { if (m.isMesh && (m.material === glassMat || m.material === streakMat)) m.castShadow = false; });
+  /* a few chips of limestone at the block's foot */
+  { const chip = new THREE.MeshStandardMaterial({ name: 'limestone-chip-concrete', color: 0xe6dcc6, roughness: 0.85 });
+    for (let k = 0; k < 18; k++) { const a = rnd() * 6.28, s = 0.004 + rnd() * rnd() * 0.014, m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 0), chip);
+      const x = (rnd() < 0.5 ? -1 : 1) * (BLOCK[0] / 2 + 0.01 + rnd() * 0.12), z = (rnd() - 0.3) * BLOCK[2] * 1.2;
+      m.scale.set(s, s * 0.6, s * (0.7 + rnd() * 0.6)); m.rotation.set(rnd(), rnd() * 6, rnd()); m.position.set(x, s * 0.4, z); TXT.add(R, m); } }
+
+  /* violet contact shadows, soft wide and tight dark, under each thing that stands */
+  const contactTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    gr.addColorStop(0, 'rgba(66,36,112,0.85)'); gr.addColorStop(0.45, 'rgba(66,36,112,0.6)'); gr.addColorStop(0.7, 'rgba(80,50,130,0.22)'); gr.addColorStop(1, 'rgba(80,50,130,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const contact = (x, y, z, sx, sz, op) => { const m = new THREE.MeshBasicMaterial({ name: 'violet-contact', map: contactTex, transparent: true, depthWrite: false, opacity: op }); m.userData.txSurface = false;
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(sx, sz), m); pl.rotation.x = -Math.PI / 2; pl.position.set(x, y, z); pl.renderOrder = 2; R.scene.add(pl); return pl; };
+  contact(0, 0.0015, 0, BLOCK[0] * 1.35, BLOCK[2] * 1.45, 0.75);
+  contact(0.03, BLOCK[1] + 0.0004, 0.02, CAPR * 2.9, CAPR * 2.9, 0.8);
+
+  /* ================= THE CAMERA ================= */
+  const sc = [0.03, BLOCK[1] + CAP + GH / 2, 0.02];
+  const from = [0.36, BLOCK[1] + 0.075, 0.72];
+  const look = CH.aim(THREE, R, TXT, from, sc, SMALL_AT[0], SMALL_AT[1], FOV);
+  TXT.frame(R, { fov: FOV, from, look });
+  R.camera.updateMatrixWorld(true);
+  /* the big hourglass stands BIG_DIST along the ray through BIG_AT, on the floor */
+  { const ray = new THREE.Vector3(BIG_AT[0] / 1080 * 2 - 1, 1 - BIG_AT[1] / 1350 * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize();
+    const p = R.camera.position.clone().addScaledVector(ray, BIG_DIST); big.position.set(p.x, 0, p.z); big.rotation.y = 0.4; TXT.add(R, big); big.traverse((m) => { if (m.isMesh && m.material === glassMat) m.castShadow = false; });
+    contact(p.x, 0.002, p.z, CAPR * BIG_K * 3.0, CAPR * BIG_K * 3.0, 0.85); }
+  const rcB = CH.rectOf(THREE, R, big, 0), rcS = CH.rectOf(THREE, R, small, 0);
+  document.body.dataset.heroRect = rcB.map(Math.round).join(','); document.body.dataset.smallRect = rcS.map(Math.round).join(',');
+  if (rcB[3] < 1350 / 3) throw new Error('the big hourglass is under a third of the frame height: ' + Math.round(rcB[3]));
+  if (rcB[1] < 120) throw new Error('the big hourglass is cropped at the top: ' + Math.round(rcB[1]));
+  if (rcS[3] < 1350 / 5) throw new Error('the small timer is too small to read: ' + Math.round(rcS[3]));
+  const dekB = document.querySelector('.dek').getBoundingClientRect();
+  if (rcS[1] < dekB.bottom + 10) throw new Error('the small timer runs into the type: ' + Math.round(rcS[1]));
+
+  /* ================= THE LIGHT ================= */
+  CH.KEY_SCALE = 0.78;
+  TXT.deckRig(R, CH.rigSpec(W, 5, 4096), Object.assign(CH.rigOpts([-0.4, 0.5, -1.2], { distance: 9, shadowFar: 22, normalBias: 0.002 }), { light: KEY }));
+  CH.unacne(R, 0.002);
+  { /* a warm front fill so both cones read as one amber sand, and a cool rim on the glass edges from behind */
+    const fill = new THREE.SpotLight(0xffd9a0, 1.6, 2.2, 0.35, 0.9, 2); fill.position.set(0.32, BLOCK[1] + 0.25, 0.75); fill.target.position.set(sc[0], sc[1], sc[2]); R.scene.add(fill); R.scene.add(fill.target);
+    const rim = new THREE.SpotLight(0xc8f4ff, 1.2, 1.6, 0.3, 0.8, 2); rim.position.set(0.25, BLOCK[1] + 0.22, -0.45); rim.target.position.set(sc[0], sc[1], sc[2]); R.scene.add(rim); R.scene.add(rim.target);
+    const rimB = new THREE.SpotLight(0xc8f4ff, 9, 8, 0.35, 0.8, 2); rimB.position.set(big.position.x + 1.8, 2.2, big.position.z - 2.2); rimB.target.position.set(big.position.x, 0.8, big.position.z); R.scene.add(rimB); R.scene.add(rimB.target); }
+
+  CH.follow();
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 180 });
+  CH.seat(cx, { sel: '.hook, .dek', a: 0.4, fade: 150 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

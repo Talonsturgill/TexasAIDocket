@@ -1,0 +1,183 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-12, frame 4 of 9, KNOWN AND MISSING (round 2). The deck's creek photograph laid as one monumental glazed tile
+     bank set gently into a Hill Country meadow under the win sky, seen from a low raking camera. One rectangular
+     block is quarried out of it down to the mortar floor: the known tiles round it throw violet shadow into the pit, and a
+     one tile ring of predicted tiles lines its lip, each rimmed in predicted ember and carrying the picture (trunk, bank,
+     ledges, waterline) in from the known edges. The accent is spent on those ring tiles and nothing else. The type stands in
+     the open cerulean sky above the slab's limestone coping. No legible text, logo, phone or numeral in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:138px; width:920px; text-align:center">The known parts of a picture are used to predict the missing part.</h1>
+<p class="dek" data-follow="22" style="left:130px; width:820px; font-size:28px; line-height:1.36; text-align:center">The department calls this posterior sampling. A noisy version of an image can serve as the known part too.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-12-creekpixels-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 50;
+const KEY = { az: -74, el: 27 };          /* a low butter sun from the left: the known tiles and the pit's left wall throw long shadows across the floor */
+const COLS = 48, ROWS = 38, PITCH = 0.1, TILE = 0.088, TILE_H = 0.04, BED = 0.34, ADH = 0.03, COPE = 0.22;
+const PIT = [14, 17, 27, 29];             /* the cut block [i0, j0, i1, j1] in tiles: trunk foot, bank, ledges and waterline all cross it */
+const TILT = 17 * Math.PI / 180;          /* the bank's gentle rake toward the camera */
+const PIT_AT = [540, 1010], HORIZON_Y = 540, PIT_SHARE = 0.4;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Posterior sampling", counter: "04 / 09", src: "c7", fit: { min: 56, max: 66, maxLines: 3 } });
+
+  /* this frame carries no figure: the brief's FIG is empty, and the art draws no count, length or share */
+  if (Object.keys(window.FIG).length !== 0) throw new Error('frame 4 carries no figure, window.FIG must be {}');
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 3000, fog: 0.0014, exposure: 1.0 });
+  const rnd = CH.rng(20261204);
+
+  /* ---------------- materials ---------------- */
+  const glaze = [
+    new THREE.MeshPhysicalMaterial({ name: 'glazed-ceramic-tile-gloss-paint', color: 0xffffff, metalness: 0, roughness: 0.12, clearcoat: 0.9, clearcoatRoughness: 0.05 }),
+    new THREE.MeshPhysicalMaterial({ name: 'glazed-ceramic-tile-satin-paint', color: 0xffffff, metalness: 0, roughness: 0.34, clearcoat: 0.45, clearcoatRoughness: 0.25 }),
+    new THREE.MeshPhysicalMaterial({ name: 'glazed-ceramic-tile-pooled-paint', color: 0xffffff, metalness: 0, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.12, sheen: 0.3 })];
+  glaze.forEach((m) => { m.userData.txSurface = 'paint'; });
+  const speck = (seed, base, dark, light, n, rep) => CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { const r = CH.rng(seed); g.fillStyle = base; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 1200; k++) { const x = r() * w, y = r() * h, rr = 4 + r() * 30, gr = g.createRadialGradient(x, y, 0, x, y, rr), c = r() < 0.5 ? dark : light;
+      gr.addColorStop(0, 'rgba(' + c + ',' + (0.05 + r() * 0.1).toFixed(2) + ')'); gr.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+    for (let k = 0; k < n; k++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? dark : light) + ',' + (0.18 + r() * 0.3).toFixed(2) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 1.6, 1 + r() * 1.6); } }, rep);
+  const mortar = new THREE.MeshStandardMaterial({ name: 'sand-mortar-bed-concrete', color: 0xffffff, map: speck(44, '#d8b98c', '150,110,70', '250,232,200', 22000, [4, 4]), roughness: 0.94 });
+  const adhesive = new THREE.MeshStandardMaterial({ name: 'thinset-adhesive-concrete', color: 0xffffff, map: speck(45, '#f4ecdc', '200,180,150', '255,252,244', 12000, [6, 6]), roughness: 0.88 });
+  const coping = new THREE.MeshStandardMaterial({ name: 'austin-limestone-coping-concrete', color: 0xffffff, map: speck(61, '#eee5d2', '196,176,140', '255,250,236', 6000, [3, 1]), roughness: 0.78 });
+  const floorMat = new THREE.MeshStandardMaterial({ name: 'limestone-grout-floor-concrete', color: 0xffffff, map: speck(73, '#ece0c4', '170,140,100', '255,248,228', 26000, [2, 2]), roughness: 0.95 });
+  const ghostMat = new THREE.MeshStandardMaterial({ name: 'adhesive-ghost-mark-concrete', color: 0xddc9a2, roughness: 0.97 });
+  const ember = CH.accentMat(K);
+
+  /* ---------------- THE BANK, built flat (y up, picture top on -z), then raked ---------------- */
+  const face = new THREE.Group();
+  const Wd = COLS * PITCH, Dd = ROWS * PITCH;
+  const cx0 = (i) => -Wd / 2 + (i + 0.5) * PITCH, cz0 = (j) => -Dd / 2 + (j + 0.5) * PITCH;
+  const inBox = (i, j, b) => i >= b[0] && i <= b[2] && j >= b[1] && j <= b[3];
+  const HOLE = [PIT[0] + 1, PIT[1] + 1, PIT[2] - 1, PIT[3] - 1];   /* the cut to the floor */
+  const ring = (i, j) => inBox(i, j, PIT) && !inBox(i, j, HOLE);    /* the one tile lip the model predicted */
+  const xa = -Wd / 2 + HOLE[0] * PITCH, xb = -Wd / 2 + (HOLE[2] + 1) * PITCH, za = -Dd / 2 + HOLE[1] * PITCH, zb = -Dd / 2 + (HOLE[3] + 1) * PITCH;
+  const M = 0.12, X0 = -Wd / 2 - M, X1 = Wd / 2 + M, Z0 = -Dd / 2 - 0.02, Z1 = Dd / 2 + 0.03;
+  const box = (x0, x1, z0, z1, y0, y1, mat, r) => { const b = TXT.roundedBox(x1 - x0, y1 - y0, z1 - z0, r == null ? 0.004 : r, mat); b.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); face.add(b); return b; };
+  /* the bed in two courses, mortar under a cream thinset, cut round the pit so its walls show the layers */
+  const FLOOR = 0.04;
+  [[X0, xa, Z0, Z1], [xb, X1, Z0, Z1], [xa - 0.004, xb + 0.004, Z0, za], [xa - 0.004, xb + 0.004, zb, Z1]].forEach(([x0, x1, z0, z1]) => {
+    box(x0, x1, z0, z1, -0.3, BED - ADH, mortar, 0.003); box(x0, x1, z0, z1, BED - ADH, BED, adhesive, 0.003); });
+  box(xa - 0.004, xb + 0.004, za - 0.004, zb + 0.004, -0.3, FLOOR, floorMat, 0.002);
+  /* faint ghost marks on the floor where each missing tile's adhesive sat, a little skewed and patchy */
+  { const g = new THREE.BoxGeometry(1, 1, 1); let n = 0;
+    for (let j = HOLE[1]; j <= HOLE[3]; j++) for (let i = HOLE[0]; i <= HOLE[2]; i++) { if (rnd() < 0.12) continue; n++;
+      const m = new THREE.Mesh(g, ghostMat), s = TILE * (0.78 + rnd() * 0.16); m.scale.set(s, 0.0016, s * (0.8 + rnd() * 0.2)); m.position.set(cx0(i) + (rnd() - 0.5) * 0.01, FLOOR + 0.0008, cz0(j) + (rnd() - 0.5) * 0.01); m.rotation.y = (rnd() - 0.5) * 0.08;
+      m.userData.txBevel = false; face.add(m); }
+    if (!n) throw new Error('no ghost marks drawn'); }
+  /* contact grime where the walls meet the floor: a soft warm violet occlusion along each foot */
+  { const occ = CH.canvasTex(THREE, 64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(84,46,92,0.7)'); gr.addColorStop(0.35, 'rgba(96,60,80,0.3)'); gr.addColorStop(1, 'rgba(96,60,80,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    const om = new THREE.MeshBasicMaterial({ name: 'violet-occlusion-dirt', map: occ, transparent: true, depthWrite: false }); om.userData.txSurface = false;
+    const L = 0.16, cxm = (xa + xb) / 2, czm = (za + zb) / 2;
+    [[cxm, za + L / 2, xb - xa, 0], [cxm, zb - L / 2, xb - xa, Math.PI], [xa + L / 2, czm, zb - za, -Math.PI / 2], [xb - L / 2, czm, zb - za, Math.PI / 2]].forEach(([x, z, len, rot]) => {
+      const p = new THREE.Mesh(new THREE.PlaneGeometry(len, L), om); p.rotation.order = 'YXZ'; p.rotation.set(-Math.PI / 2, rot, 0); p.position.set(x, FLOOR + 0.0025, z); p.renderOrder = 2; p.userData.txBevel = false; face.add(p); }); }
+  /* rubble from the cut along the wall feet */
+  { const crumb = new THREE.MeshStandardMaterial({ name: 'mortar-crumb-concrete', color: 0xdcc39a, roughness: 0.95 });
+    for (let k = 0; k < 70; k++) { const s = 0.006 + rnd() * 0.02, side = rnd(), along = rnd();
+      let x, z; if (side < 0.35) { x = xa + 0.03 + along * (xb - xa - 0.06); z = za + 0.015 + rnd() * 0.07; } else if (side < 0.7) { x = xa + 0.015 + rnd() * 0.07; z = za + 0.03 + along * (zb - za - 0.06); }
+      else if (side < 0.85) { x = xb - 0.015 - rnd() * 0.07; z = za + 0.03 + along * (zb - za - 0.06); } else { x = xa + 0.03 + along * (xb - xa - 0.06); z = zb - 0.015 - rnd() * 0.05; }
+      const c = TXT.roundedBox(s, s * (0.5 + rnd() * 0.5), s * (0.7 + rnd() * 0.6), s * 0.3, crumb); c.position.set(x, FLOOR + s * 0.3, z); c.rotation.set(rnd() * 0.6, rnd() * 3, rnd() * 0.6); face.add(c); } }
+  box(X0 - COPE, X1 + COPE, -Dd / 2 - 0.02 - COPE, -Dd / 2 - 0.02, -0.3, BED + TILE_H + 0.06, coping, 0.025);
+  box(X0 - COPE, X1 + COPE, Z1, Z1 + COPE, -0.3, BED + 0.03, coping, 0.025);   /* the near coping, where the bank meets the meadow */
+
+  /* the tiles: every known tile in one of three glazes, each a little different in height and set */
+  const tileGeo = TXT.roundedBox(TILE, 1, TILE, 0.012, glaze[0]).geometry;   /* unit height, scaled per tile; the edge radius is set for the tallest */
+  const known = [], lip = [];
+  for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) { if (inBox(i, j, HOLE)) continue; (ring(i, j) ? lip : known).push([i, j]); }
+  const colOf = (i, j) => { const c = CH.tileColour(i, j, COLS, ROWS, 1, 7), v = 0.92 + 0.14 * CH.noise(i, j, 3)[0]; return [Math.min(1, c[0] * v), Math.min(1, c[1] * v), Math.min(1, c[2] * v)]; };
+  { const groups = [[], [], []]; known.forEach((ij) => groups[Math.floor(CH.noise(ij[0], ij[1], 11)[1] * 2.999)].push(ij));
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), col = new THREE.Color();
+    groups.forEach((list, gi) => { const mesh = new THREE.InstancedMesh(tileGeo, glaze[gi], list.length);
+      list.forEach(([i, j], k) => { const c = colOf(i, j), h = TILE_H * (0.82 + 0.4 * rnd());
+        e.set((rnd() - 0.5) * 0.05, (rnd() - 0.5) * 0.04, (rnd() - 0.5) * 0.05); q.setFromEuler(e);
+        m4.compose(new THREE.Vector3(cx0(i) + (rnd() - 0.5) * 0.004, BED + h / 2, cz0(j) + (rnd() - 0.5) * 0.004), q, new THREE.Vector3(1, h, 1)); mesh.setMatrixAt(k, m4);
+        col.setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace); mesh.setColorAt(k, col); });
+      mesh.castShadow = true; mesh.receiveShadow = true; mesh.userData.txBevel = false; face.add(mesh); }); }
+  /* the predicted lip: solid ember glazed tiles, raised proud on thinset pads, so each throws its own short shadow into the pit */
+  { const body = new THREE.InstancedMesh(tileGeo, ember, lip.length), pad = new THREE.InstancedMesh(new THREE.BoxGeometry(TILE * 0.8, 1, TILE * 0.8), adhesive, lip.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+    lip.forEach(([i, j], k) => { const rise = 0.022 + 0.02 * rnd(), h = TILE_H * 1.1;
+      e.set((rnd() - 0.5) * 0.06, (rnd() - 0.5) * 0.05, (rnd() - 0.5) * 0.06); q.setFromEuler(e);
+      m4.compose(new THREE.Vector3(cx0(i), BED + rise + h / 2, cz0(j)), q, new THREE.Vector3(1, h, 1)); body.setMatrixAt(k, m4);
+      m4.compose(new THREE.Vector3(cx0(i), BED + rise / 2, cz0(j)), new THREE.Quaternion(), new THREE.Vector3(1, rise + 0.004, 1)); pad.setMatrixAt(k, m4); });
+    [body, pad].forEach((m) => { m.castShadow = true; m.receiveShadow = true; m.userData.txBevel = false; face.add(m); }); }
+
+  /* the accent's check: ember only on the predicted lip, and the lip is exactly the cut block's one tile border */
+  { const w = PIT[2] - PIT[0] + 1, h = PIT[3] - PIT[1] + 1;
+    if (lip.length !== 2 * w + 2 * h - 4) throw new Error('the predicted lip has ' + lip.length + ' tiles, the block border has ' + (2 * w + 2 * h - 4));
+    if (known.length + lip.length + (w - 2) * (h - 2) !== COLS * ROWS) throw new Error('known, predicted and missing tiles do not add up to the picture'); }
+
+  face.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  const rake = new THREE.Group(); face.position.z = -Dd / 2; rake.add(face); rake.rotation.x = TILT; rake.position.set(0, -0.18, 0);
+  TXT.add(R, rake);
+
+  const toWorld = (x, y, z) => { rake.updateMatrixWorld(true); return new THREE.Vector3(x, y, z).applyMatrix4(face.matrixWorld); };
+  const pitC = toWorld((xa + xb) / 2, FLOOR, (za + zb) / 2);
+  const pitL = toWorld(-Wd / 2 + PIT[0] * PITCH, BED, (za + zb) / 2), pitR = toWorld(-Wd / 2 + (PIT[2] + 1) * PITCH, BED, (za + zb) / 2);
+
+  /* ---------------- the world: a Hill Country meadow under the win sky ---------------- */
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2win, { zenith: 0x0c63b0, horizon: 0x5ab4ee }));
+  TXT.ground(R, { surface: 'grass', color: 0x9cb55a, size: 1600, tile: 6, seed: 412 });
+  /* live oaks small on the far horizon, a quiet echo of the oak in the picture, kept well under the type */
+  [[-150, -420, 11], [-60, -520, 13], [90, -460, 12], [190, -380, 10], [-260, -360, 12], [20, -640, 14]].forEach(([x, z, hgt], k) => { const t = K.make('live_oak', { seed: 40 + k, height: hgt, spread: hgt * 1.8 }); t.position.set(x, 0, z); TXT.add(R, t); });
+
+  { rake.updateMatrixWorld(true); const nz = toWorld(0, 0, Z1 + COPE).z;
+    TXT.scatter(R, { kind: 'grass', area: [-8, nz + 0.02, 8, nz + 6], count: 9000, scale: [0.08, 0.2], colors: [0x9cc25a, 0x86b04a, 0xb4cf6a], seed: 77, nearRadius: 4 }); }
+  /* ---------------- the camera: low and raking; the horizon held at HORIZON_Y, then pushed in until the pit spans PIT_SHARE of the width ---------------- */
+  const look = [pitC.x, pitC.y, pitC.z];
+  let from = null, best = null;
+  for (let d = 9; d >= 2; d -= 0.1) {
+    let pick = null;
+    for (let hgt = 0.3; hgt <= 4; hgt += 0.02) {
+      const f = [pitC.x + 0.35, pitC.y + hgt, pitC.z + d];
+      CH.aim(THREE, R, TXT, f, look, PIT_AT[0], PIT_AT[1], FOV);
+      const hy = CH.project(THREE, R, [f[0], f[1], f[2] - 20000])[1];
+      if (hy <= HORIZON_Y) { pick = f; break; }
+    }
+    if (!pick) continue;
+    CH.aim(THREE, R, TXT, pick, look, PIT_AT[0], PIT_AT[1], FOV);
+    const wpx = CH.project(THREE, R, [pitR.x, pitR.y, pitR.z])[0] - CH.project(THREE, R, [pitL.x, pitL.y, pitL.z])[0];
+    best = pick; if (wpx >= 1080 * PIT_SHARE) break;
+  }
+  from = best; CH.aim(THREE, R, TXT, from, look, PIT_AT[0], PIT_AT[1], FOV);
+  { const wpx = CH.project(THREE, R, [pitR.x, pitR.y, pitR.z])[0] - CH.project(THREE, R, [pitL.x, pitL.y, pitL.z])[0];
+    document.body.dataset.pitShare = (wpx / 1080).toFixed(3);
+    if (wpx < 1080 * 0.33) throw new Error('the pit is under a third of the frame width: ' + Math.round(wpx));
+    const hy = CH.project(THREE, R, [from[0], from[1], from[2] - 20000])[1], dek = document.querySelector('.dek').getBoundingClientRect();
+    if (hy < dek.bottom + 20) throw new Error('the horizon rises into the type: ' + Math.round(hy)); }
+
+  /* ---------------- the light: the frame's own low key, a violet bounce from the shade side ---------------- */
+  TXT.deckRig(R, CH.rigSpec(W, 6, 4096), Object.assign(CH.rigOpts(look, { distance: 22, shadowFar: 60, normalBias: 0.0015 }), { light: KEY }));
+  CH.unacne(R, 0.0015);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.shadow.radius = 2.5; });
+  { const v = new THREE.DirectionalLight(0x7a46f2, 1.8); v.position.set(look[0] + 6, look[1] + 2.5, look[2] + 3); v.target.position.set(...look); R.scene.add(v); R.scene.add(v.target);
+    if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = 0.8; }
+
+  CH.follow();
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 170 });
+  CH.seat(cx, { a: 0.22, fade: 220 });   /* a light tint of the sky's own deep blue, never a plate */
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

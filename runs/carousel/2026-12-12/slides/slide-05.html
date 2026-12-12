@@ -1,0 +1,211 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-12, frame 5 of 9, THE PREDICTION. A 30 cm macro at tile height inside the creek tile field: the block
+     the pit left (frame 4) fills from inside, the predicted tiles pushing up through the pit floor in a wave, the far rows
+     already seated flush with the known tiles and the near rows still climbing. Every predicted tile wears the creek
+     photograph's own colour at its place (CH.tileColour, the SAME picture every tile frame draws) and is rimmed in predicted
+     ember; no known tile carries the accent. A shallow focus band sits across the rising tiles; the far field and the
+     studio sweep melt to butter and cerulean, the tiles nearest the lens fall to a soft creek blue, and the type sits bottom
+     right on that blur. Thin lens depth of field computed from a real depth pass. No legible text, logo or numeral in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:392px; top:808px; width:624px; text-align:right">A 2023 preprint by the team reports beating earlier methods at block inpainting.</h1>
+<p class="dek" data-follow="20" style="left:456px; width:560px; font-size:25px; line-height:1.34; text-align:right">Rout, Caramanis, Dimakis and Shakkottai are among its authors on arXiv. The results are the authors' own account. The grey block stands in for earlier methods.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-12-creekpixels-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 40;
+const KEY = { az: 38, el: 26 };                 /* a butter key low from behind left: the glaze shines toward the lens and each tile throws its shadow forward on the grout */
+const COLS = 40, ROWS = 32, PITCH = 0.025, SEED = 7, HMIN = 0.006, HMAX = 0.014;
+const HOLE = [11, 9, 18, 19];                  /* THIS TEAM'S BLOCK, near and sharp: the oak's lower canopy, the trunk, the light under it, the bank */
+const OLD = [21, 21, 27, 27];                  /* THE EARLIER METHOD'S BLOCK, far and soft: the ledges and the creek's edge */
+const NEAR = 0.03, FAR = 8;                    /* the depth pass reads 1/z linearly between these */
+let FOCUS = 0.42; const TOL = 0.8, K_NEAR = 9, K_FAR = 6, CMAX = 40;   /* the lens, in dioptres and device px of blur sigma */
+const LEVELS = [0.2, 0.47, 0.74, 1];           /* four heights a predicted tile can stand at on its way up: a quarter, a half, most, seated */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Filling the block", counter: "05 / 09", src: "c24 c25", fit: { min: 54, max: 64, maxLines: 4 } });
+
+  /* this frame carries no figure: window.FIG is empty by the brief, and the art draws no count */
+  if (Object.keys(window.FIG).length !== 0) throw new Error('frame 5 carries no figure, window.FIG must be empty');
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: NEAR, far: FAR, fog: 0, exposure: 1.0 });
+  R.camera.near = NEAR; R.camera.far = FAR; R.camera.updateProjectionMatrix();
+
+  /* ---------------- the studio: a short butter floor turning up into a deep cerulean wall just behind the field ---------------- */
+  { const P = TXLOOK.palette(CH.TONE);
+    const sw = TXT.studio(R, Object.assign(CH.studioOpts(), { d: 1.5, radius: 0.3, h: 2.2, wall: 0x1f86d6, top: P.skyTop, env: 0.5, hemi: 0.35 }));
+    sw.rotation.y = Math.PI; }   /* turned so the wall stands behind the field as the lens sees it */
+
+  /* ---------------- the known tiles: the chassis field with BOTH blocks cut to the grout ---------------- */
+  /* the chassis cuts one hole; the far block's known tiles are taken out of the same instanced mesh after it is made (scaled to
+     nothing), so the field is still the chassis model and the picture is never redrawn */
+  const field = K.make('pixel_tile_field', { cols: COLS, rows: ROWS, pitch: PITCH, t: 1, seed: SEED, hole: HOLE, heightMin: HMIN, heightMax: HMAX, glaze: 0.75 });
+  const fw = COLS * PITCH, fd = ROWS * PITCH, S = PITCH * 0.9;
+  const at = (i, j) => [-fw / 2 + (i + 0.5) * PITCH, -fd / 2 + (j + 0.5) * PITCH];
+  const inBox = (i, j, b) => i >= b[0] && i <= b[2] && j >= b[1] && j <= b[3];
+  { let cut = 0; const im = field.children.find((c) => c.isInstancedMesh), mt = new THREE.Matrix4(), v = new THREE.Vector3(), zero = new THREE.Matrix4().makeScale(0, 0, 0);
+    for (let k = 0; k < im.count; k++) { im.getMatrixAt(k, mt); v.setFromMatrixPosition(mt);
+      const i = Math.round((v.x + fw / 2) / PITCH - 0.5), j = Math.round((v.z + fd / 2) / PITCH - 0.5);
+      if (inBox(i, j, OLD)) { im.setMatrixAt(k, zero); cut++; } }
+    im.instanceMatrix.needsUpdate = true;
+    if (cut !== (OLD[2] - OLD[0] + 1) * (OLD[3] - OLD[1] + 1)) throw new Error('the far block cut ' + cut + ' known tiles'); }
+  TXT.add(R, field);
+  const heightOf = (i, j) => { const c = CH.tileColour(i, j, COLS, ROWS, 1, SEED); return HMIN + (HMAX - HMIN) * (0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]); };
+
+  /* a pit floor shadow: limestone grout with violet occlusion running in from each wall */
+  const pitFloor = (b) => { const [x0, z0] = at(b[0], b[1]), [x1, z1] = at(b[2], b[3]), pw = x1 - x0 + PITCH, pd = z1 - z0 + PITCH;
+    const occ = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const e = 0.16;
+      const gr = (x, y, x2, y2) => { const l = g.createLinearGradient(x, y, x2, y2); l.addColorStop(0, 'rgba(70,40,130,0.5)'); l.addColorStop(1, 'rgba(70,40,130,0)'); return l; };
+      g.fillStyle = gr(0, 0, 0, h * e); g.fillRect(0, 0, w, h); g.fillStyle = gr(0, h, 0, h * (1 - e)); g.fillRect(0, 0, w, h);
+      g.fillStyle = gr(0, 0, w * e, 0); g.fillRect(0, 0, w, h); g.fillStyle = gr(w, 0, w * (1 - e), 0); g.fillRect(0, 0, w, h);
+      g.fillStyle = 'rgba(70,40,130,0.06)'; g.fillRect(0, 0, w, h); });
+    const om = new THREE.MeshBasicMaterial({ name: 'violet-occlusion-grout', map: occ, transparent: true, depthWrite: false }); om.userData.txSurface = false;
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(pw, pd), om); pl.rotation.x = -Math.PI / 2; pl.position.set((x0 + x1) / 2, 0.0062, (z0 + z1) / 2); pl.renderOrder = 2; pl.userData.txBevel = false; R.scene.add(pl); };
+  pitFloor(HOLE); pitFloor(OLD);
+
+  /* ---------------- THIS TEAM'S PREDICTION: one tile per missing tile, each in the picture's own colour, climbing at four heights ---------------- */
+  const pred = new THREE.Group(), rimAt = [], rnd = CH.rng(20261205);
+  let filled = 0;
+  for (let j = HOLE[1]; j <= HOLE[3]; j++) for (let i = HOLE[0]; i <= HOLE[2]; i++) {
+    const c = CH.tileColour(i, j, COLS, ROWS, 1, SEED), h = heightOf(i, j), [x, z] = at(i, j);
+    /* the lens stands on the oak side: the far rows have arrived and sit flush, the near rows are still climbing */
+    const back = (HOLE[3] - j) / (HOLE[3] - HOLE[1]);
+    let lv = Math.min(3, Math.floor((1 - back) * 4)); const r = rnd(); if (r < 0.18 && lv < 3) lv++; else if (r > 0.86 && lv > 0) lv--;
+    const p = LEVELS[lv], top = 0.0066 + p * (h - 0.0006);   /* p 0 would sit on the pit floor, 1 flush with the known tiles */
+    const lum = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2];
+    const m = new THREE.MeshPhysicalMaterial({ name: 'glazed-ceramic-tile', color: new THREE.Color().setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace), roughness: 0.3, metalness: 0, clearcoat: lum < 0.35 ? 0.35 : 0.8, clearcoatRoughness: 0.14, envMapIntensity: lum < 0.35 ? 0.45 : 1 });
+    const tall = h + 0.02;                       /* a column long enough to reach down through the pit floor */
+    const t = TXT.roundedBox(S, tall, S, 0.0016, m); t.position.set(x, top - tall / 2, z); pred.add(t);
+    rimAt.push([x, top, z]); filled++;
+  }
+  TXT.add(R, pred);
+  { const want = (HOLE[2] - HOLE[0] + 1) * (HOLE[3] - HOLE[1] + 1); if (filled !== want) throw new Error('predicted ' + filled + ' tiles for a block of ' + want); }
+
+  /* the ember rim: a band hugging the top edge of each predicted tile, on this team's predicted tiles only */
+  { const acc = CH.accentMat(K), band = 0.0018, th = 0.0007, L = S + 2 * th;
+    const gx = new THREE.BoxGeometry(L, band, th), gz = new THREE.BoxGeometry(th, band, L);
+    const ix = new THREE.InstancedMesh(gx, acc, rimAt.length * 2), iz = new THREE.InstancedMesh(gz, acc, rimAt.length * 2), mt = new THREE.Matrix4();
+    rimAt.forEach((r, k) => { const y = r[1] - band / 2 - 0.0003;
+      mt.makeTranslation(r[0], y, r[2] - S / 2 - th / 2); ix.setMatrixAt(2 * k, mt); mt.makeTranslation(r[0], y, r[2] + S / 2 + th / 2); ix.setMatrixAt(2 * k + 1, mt);
+      mt.makeTranslation(r[0] - S / 2 - th / 2, y, r[2]); iz.setMatrixAt(2 * k, mt); mt.makeTranslation(r[0] + S / 2 + th / 2, y, r[2]); iz.setMatrixAt(2 * k + 1, mt); });
+    [ix, iz].forEach((im) => { im.instanceMatrix.needsUpdate = true; im.userData.txBevel = false; TXT.add(R, im); }); }
+
+  /* ---------------- AN EARLIER METHOD'S FILL, for comparison: matte putty tiles, sunk, askew, a smeared average that breaks the ledge and water lines ---------------- */
+  const old = new THREE.Group();
+  { const ro = CH.rng(1977), grey = [0.6, 0.58, 0.55];
+    let mean = [0, 0, 0], n = 0;
+    for (let j = OLD[1]; j <= OLD[3]; j++) for (let i = OLD[0]; i <= OLD[2]; i++) { const c = CH.tileColour(i, j, COLS, ROWS, 1, SEED); mean = mean.map((m, k) => m + c[k]); n++; }
+    mean = mean.map((m) => m / n);
+    for (let j = OLD[1]; j <= OLD[3]; j++) for (let i = OLD[0]; i <= OLD[2]; i++) {
+      const h = heightOf(i, j), [x, z] = at(i, j), q = 0.62 + ro() * 0.18, jit = (ro() - 0.5) * 0.08;
+      const col = [0, 1, 2].map((k) => Math.max(0, Math.min(1, mean[k] * 0.4 + grey[k] * 0.6 + jit)));
+      const m = new THREE.MeshStandardMaterial({ name: 'putty-matte-plastic', color: new THREE.Color().setRGB(col[0], col[1], col[2], THREE.SRGBColorSpace), roughness: 0.82, metalness: 0 });
+      const tall = h + 0.02, t = TXT.roundedBox(S * (0.9 + ro() * 0.06), tall, S * (0.9 + ro() * 0.06), 0.003, m);
+      t.position.set(x + (ro() - 0.5) * 0.003, 0.006 + h * q - tall / 2, z + (ro() - 0.5) * 0.003);
+      t.rotation.set((ro() - 0.5) * 0.08, (ro() - 0.5) * 0.22, (ro() - 0.5) * 0.08); old.add(t); } }
+  TXT.add(R, old);
+
+  TXT.contact(R, field, { opacity: 0.5, grit: false });
+
+  /* ---------------- the lens: tile height, a hand's width off the near block's oak side, looking across it to the far block and the creek ---------------- */
+  const [cxp, czp] = at((HOLE[0] + HOLE[2]) / 2, (HOLE[1] + HOLE[3]) / 2);
+  const [oxp, ozp] = at((OLD[0] + OLD[2]) / 2, (OLD[1] + OLD[3]) / 2);
+  const centre = [cxp * 0.62 + oxp * 0.38, 0.01, czp * 0.62 + ozp * 0.38];   /* between the two blocks, nearer the near one */
+  const from0 = [cxp - 0.11, 0.2, czp - 0.3];
+  let from = from0;
+  const hookBox = document.getElementById('hook').getBoundingClientRect();
+  /* the screen rect of a block's visible tops (its columns run on under the floor, so a bounding box would overstate it) */
+  const topRect = (b) => { const xs = [], ys = []; for (const i of [b[0], b[2]]) for (const j of [b[1], b[3]]) for (const dx of [-0.5, 0.5]) for (const dz of [-0.5, 0.5]) {
+      const [x, z] = at(i + dx, j + dz), q = CH.project(THREE, R, [x, 0.012, z]); xs.push(q[0]); ys.push(q[1]); }
+    return [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)]; };
+  const nearC = [cxp, 0.01, czp];
+  fit: for (let sy = 500; sy >= 380; sy -= 20) for (let k = 0; k < 40; k++) {   /* from close in, step back until the near block just clears the headline */
+    from = from0.map((v, i) => centre[i] + (v - centre[i]) * (0.8 + 0.03 * k));
+    TXT.frame(R, { fov: FOV, from, look: nearC }); CH.aim(THREE, R, TXT, from, nearC, 540, sy, FOV);
+    const rc = topRect(HOLE), ro = topRect(OLD); if (rc[1] + rc[3] < hookBox.top - 30 && ro[1] > 40) break fit; }
+  { const rc = topRect(HOLE), ro = topRect(OLD); document.body.dataset.heroRect = rc.map(Math.round).join(',');
+    if (rc[1] + rc[3] >= hookBox.top - 24) throw new Error('the near block runs into the headline');
+    if (ro[1] + ro[3] > hookBox.top && ro[0] + ro[2] > hookBox.left) throw new Error('the far block runs into the headline');
+    if (rc[3] < 1350 * 0.24) throw new Error('the predicted block is too small: ' + Math.round(rc[3])); }
+
+  /* the lens focuses on the near block's middle rows */
+  FOCUS = Math.hypot(from[0] - cxp, from[1] - 0.01, from[2] - czp);
+
+  /* ---------------- the light ---------------- */
+  TXT.deckRig(R, CH.rigSpec(W, 1.3, 4096), Object.assign(CH.rigOpts([cxp, 0, czp + 0.15], { distance: 3, shadowFar: 8, normalBias: 0.0004 }), { light: KEY }));
+  CH.unacne(R, 0.0003);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.shadow.radius = 3; });
+  { const rim = new THREE.SpotLight(0xb8ffe6, 0.9, 2, 0.6, 0.8, 2); rim.position.set(cxp + 0.35, 0.18, czp - 0.5); rim.target.position.set(cxp, 0.01, czp); R.scene.add(rim); R.scene.add(rim.target);}
+
+  CH.follow();
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* ---------------- DEPTH OF FIELD: a real depth pass, thin lens blur in dioptres, gathered from blur layers ---------------- */
+  const DW = gl.width, DH = gl.height;
+  const sharp = document.createElement('canvas'); sharp.width = DW; sharp.height = DH; sharp.getContext('2d').drawImage(gl, 0, 0);
+  const ctx = R.renderer.getContext();
+  { const bg = R.scene.background, fg = R.scene.fog, ov = R.scene.overrideMaterial, tm = R.renderer.toneMapping;
+    const hidden = []; R.scene.traverse((o) => { if (o.isMesh && o.material && o.material.transparent && !o.material.depthWrite) { hidden.push(o); o.visible = false; } });
+    R.scene.background = null; R.scene.fog = null; R.scene.overrideMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.BasicDepthPacking });
+    R.renderer.setClearColor(0x000000, 1); R.renderer.render(R.scene, R.camera);
+    var dbuf = new Uint8Array(DW * DH * 4); ctx.readPixels(0, 0, DW, DH, ctx.RGBA, ctx.UNSIGNED_BYTE, dbuf);
+    R.scene.background = bg; R.scene.fog = fg; R.scene.overrideMaterial = ov; R.renderer.toneMapping = tm; hidden.forEach((o) => { o.visible = true; }); }
+  /* window depth d = (f/(f-n))(1 - n/z), stored as 1 - d: so 1/z is linear in the byte */
+  const invFocus = 1 / FOCUS;
+  const cocW = DW >> 2, cocH = DH >> 2, cocC = document.createElement('canvas'); cocC.width = cocW; cocC.height = cocH;
+  { const cg = cocC.getContext('2d'), id = cg.createImageData(cocW, cocH);
+    for (let y = 0; y < cocH; y++) for (let x = 0; x < cocW; x++) {
+      const sy = DH - 1 - y * 4, v = dbuf[(sy * DW + x * 4) * 4] / 255, d = 1 - v;
+      const invz = (1 - d * (FAR - NEAR) / FAR) / NEAR, dd = invz - invFocus;
+      const c = dd > 0 ? K_NEAR * Math.max(0, dd - TOL * 0.4) : K_FAR * Math.max(0, -dd - TOL * 0.55);
+      const q = Math.min(255, Math.round(Math.min(CMAX, c) / CMAX * 255)), o = (y * cocW + x) * 4;
+      id.data[o] = id.data[o + 1] = id.data[o + 2] = q; id.data[o + 3] = 255; }
+    cg.putImageData(id, 0, 0); }
+  const cocS = document.createElement('canvas'); cocS.width = DW; cocS.height = DH;
+  { const g = cocS.getContext('2d'); g.filter = 'blur(10px)'; g.imageSmoothingEnabled = true; g.drawImage(cocC, 0, 0, DW, DH); }
+  const coc = cocS.getContext('2d').getImageData(0, 0, DW, DH).data;
+  const SIG = [0, 2, 4.5, 8, 13, 20, 29, 40];
+  const P = 120, layers = SIG.map((s) => {
+    if (s === 0) return sharp.getContext('2d').getImageData(0, 0, DW, DH).data;
+    const c = document.createElement('canvas'); c.width = DW + 2 * P; c.height = DH + 2 * P; const g = c.getContext('2d');
+    g.drawImage(sharp, P, P); g.drawImage(sharp, 0, 0, DW, 1, P, 0, DW, P); g.drawImage(sharp, 0, DH - 1, DW, 1, P, DH + P, DW, P);
+    g.drawImage(c, P, 0, 1, DH + 2 * P, 0, 0, P, DH + 2 * P); g.drawImage(c, DW + P - 1, 0, 1, DH + 2 * P, DW + P, 0, P, DH + 2 * P);
+    const o = document.createElement('canvas'); o.width = DW; o.height = DH; const og = o.getContext('2d'); og.filter = 'blur(' + s + 'px)'; og.drawImage(c, -P, -P);
+    return og.getImageData(0, 0, DW, DH).data; });
+  const out = document.createElement('canvas'); out.width = DW; out.height = DH;
+  { const og = out.getContext('2d'), od = og.createImageData(DW, DH), D = od.data, n = DW * DH;
+    for (let k = 0; k < n; k++) {
+      const o = k * 4, s = coc[o] / 255 * CMAX;
+      let a = 0; while (a < SIG.length - 2 && SIG[a + 1] < s) a++;
+      const t = Math.max(0, Math.min(1, (s - SIG[a]) / (SIG[a + 1] - SIG[a]))), A = layers[a], B = layers[a + 1];
+      D[o] = A[o] + (B[o] - A[o]) * t; D[o + 1] = A[o + 1] + (B[o + 1] - A[o + 1]) * t; D[o + 2] = A[o + 2] + (B[o + 2] - A[o + 2]) * t; D[o + 3] = 255; }
+    og.putImageData(od, 0, 0); }
+
+  const cx = CH.develop(shot, out);
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 180 });
+  CH.seat(cx, { a: 0.26, fade: 170 });   /* a light seat: the defocused oak green foreground is the type's own quiet */
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

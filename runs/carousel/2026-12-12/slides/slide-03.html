@@ -1,0 +1,178 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-12, frame 3 of 9, NOISE TO PICTURE. Five thick float glass slabs, one per calendar year
+     (FIG.calendar_years), stand on honed limestone feet in a row that comes toward the lens across the win studio sweep.
+     The far left slab holds the creek photograph's tiles as pure grain (t 0), each nearer slab is refined a step
+     (t = i / (n - 1)), and the nearest, cut by the right edge, holds the finished creek (t 1). The light passes through
+     each slab and lays a soft pool of its own colours on the butter floor. A three quarter lens at eye 0.9 m, the key from
+     the front left (az -25, el 38). The type sits top left over the cerulean wall, above the small far slabs.
+     No accent: nothing here was predicted from a hole. No legible text, logo or numeral in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:76px; top:160px; width:600px; text-align:left">A diffusion model starts from noise and refines it into a picture.</h1>
+<p class="dek" data-follow="26" style="left:78px; width:480px; font-size:26px; line-height:1.36; text-align:left">Five slabs stand for the five calendar years from the 2022 paper to this week's account. The steps inside them are drawn to illustrate.</p>
+<script>window.FIG = {"calendar_years": 5};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-12-creekpixels-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 30;
+const KEY = { az: -150, el: 42 };   /* the butter key from behind the row, so the light passes through each slab and lays its colours on the floor in front of it */
+const FILL = { az: 25, el: 28, i: 2.1 };   /* a softbox on the lens side lights the tiled faces; it casts no shadow */
+const SLAB_W = 0.9, SLAB_H = 1.12, GLASS_D = 0.085, FOOT_H = 0.1, FOOT_D = 0.24;
+const EYE = 0.36;                                   /* a low lens, under the slabs' centres, so the row steps down toward the far end and the wall opens above for the type */
+const CAUSTIC = true;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "How diffusion draws", counter: "03 / 09", src: "c8 c2 c3", fit: { min: 56, max: 74, maxLines: 4 } });
+
+  /* the figure this frame draws: one glass slab per calendar year */
+  const FIG = window.FIG;
+  if (Object.keys(FIG).length !== 1 || !Number.isInteger(FIG.calendar_years) || FIG.calendar_years < 2 || FIG.calendar_years > 8) throw new Error('frame 3 carries exactly FIG.calendar_years');
+  const N = FIG.calendar_years;
+
+  CH.KEY_SCALE = 0.85;   /* a little less key, so the glazed tiles hold their colour */
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 200, fog: 0.0, exposure: 1.0 });
+  const sweep = TXT.studio(R, Object.assign(CH.studioOpts({ w: 24, d: 20 }), { h: 14, radius: 1.6, wall: 0x0f62b4, top: 0x0b3f8c })); sweep.position.z = -8; R.scene.background = new THREE.Color(0x0b3f8c);   /* past the sweep's top edge, the same deep cerulean, so no seam shows over the type */   /* a deep sweep, so the floor turns up into the wall near the low horizon and the wall behind the type is all cerulean */
+
+  /* ---------------- materials ---------------- */
+  const glass = new THREE.MeshPhysicalMaterial({ name: 'float-glass', color: 0xeafffa, metalness: 0, roughness: 0.035, transmission: 1, thickness: GLASS_D,
+    ior: 1.52, attenuationColor: new THREE.Color(0x8fe6d4), attenuationDistance: 0.35, clearcoat: 1, clearcoatRoughness: 0.03, specularIntensity: 1, envMapIntensity: 1.2 });
+  const edge = new THREE.MeshPhysicalMaterial({ name: 'float-glass-edge', color: 0x2fc4a8, metalness: 0, roughness: 0.08, transmission: 0.35, thickness: 0.2,
+    attenuationColor: new THREE.Color(0x2fa58a), attenuationDistance: 0.05, clearcoat: 1, emissive: 0x2fb898, emissiveIntensity: 0.42 });
+  const stoneTex = CH.canvasTex(THREE, 1024, 512, (g, w, h) => { const r = CH.rng(303); g.fillStyle = '#efe6d2'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 900; k++) { const x = r() * w, y = r() * h, rr = 4 + r() * 30, gr = g.createRadialGradient(x, y, 0, x, y, rr), c = r() < 0.5 ? '186,166,130' : '255,248,232';
+      gr.addColorStop(0, 'rgba(' + c + ',' + (0.06 + r() * 0.14).toFixed(2) + ')'); gr.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, 2 * rr, 2 * rr); }
+    for (let k = 0; k < 7000; k++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? '150,130,100' : '255,255,245') + ',' + (0.2 + r() * 0.3).toFixed(2) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
+    /* fossil shell flecks, as Austin limestone has */
+    for (let k = 0; k < 40; k++) { g.strokeStyle = 'rgba(160,140,110,0.35)'; g.lineWidth = 1.5; g.beginPath(); g.arc(r() * w, r() * h, 2 + r() * 5, r() * 3, r() * 3 + 2.4); g.stroke(); } });
+  const limestone = new THREE.MeshStandardMaterial({ name: 'honed-limestone-concrete', color: 0xe6d8bc, map: stoneTex, roughness: 0.82 });
+  const steel = new THREE.MeshPhysicalMaterial({ name: 'brushed-steel-clamp', color: 0xd4dbe2, metalness: 1, roughness: 0.26, clearcoat: 0.2 });
+  const felt = new THREE.MeshStandardMaterial({ name: 'navy-felt-gasket-fabric', color: 0x23306a, roughness: 0.95 });
+
+  /* ---------------- one slab ---------------- */
+  function slab(t, seed) {
+    const g = new THREE.Group();
+    /* the honed limestone foot with a slot the glass stands in, a felt gasket in the slot */
+    const foot = TXT.roundedBox(SLAB_W + 0.16, FOOT_H, FOOT_D, 0.018, limestone); foot.position.y = FOOT_H / 2; g.add(foot);
+    const gasket = TXT.roundedBox(SLAB_W + 0.02, 0.012, GLASS_D + 0.016, 0.004, felt); gasket.position.y = FOOT_H + 0.004; g.add(gasket);
+    /* two machined steel clamps on the front of the foot, each with two domed bolt heads */
+    for (const s of [-1, 1]) {
+      const c = TXT.roundedBox(0.1, 0.07, 0.022, 0.006, steel); c.position.set(s * (SLAB_W / 2 - 0.1), FOOT_H + 0.02, GLASS_D / 2 + 0.011); g.add(c);
+      for (const bx of [-0.028, 0.028]) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.009, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), steel); b.rotation.x = Math.PI / 2;
+        b.position.set(s * (SLAB_W / 2 - 0.1) + bx, FOOT_H + 0.028, GLASS_D / 2 + 0.022); g.add(b); }
+    }
+    const y0 = FOOT_H - 0.03, cy = y0 + SLAB_H / 2;
+    const pane = TXT.roundedBox(SLAB_W, SLAB_H, GLASS_D, 0.012, glass); pane.position.y = cy; pane.userData.slabPane = true; g.add(pane);
+    /* the float glass edges, green as real plate is when you look into its thickness */
+    const e = 0.012;
+    [[SLAB_W - 0.02, e, 0, SLAB_H / 2 - e / 2], [SLAB_W - 0.02, e, 0, -SLAB_H / 2 + e / 2], [e, SLAB_H - 0.02, SLAB_W / 2 - e / 2, 0], [e, SLAB_H - 0.02, -SLAB_W / 2 + e / 2, 0]].forEach((q) => {
+      const m = TXT.roundedBox(q[0], q[1], GLASS_D * 0.96, 0.003, edge); m.position.set(q[2], cy + q[3], 0); g.add(m); });
+    /* the creek picture as tiles inside the glass, at this slab's refinement */
+    const cols = 46, pitch = (SLAB_W * 0.86) / cols, rows = Math.floor((SLAB_H * 0.88) / pitch);   /* one grid on every slab, fine enough that the creek reads as oak, bank and water */
+    const f = K.make('pixel_tile_field', { cols, rows, pitch, t, seed, heightMin: 0.0015, heightMax: 0.005, glaze: 0.22 });
+    f.rotation.x = Math.PI / 2; f.position.set(0, cy + 0.015, GLASS_D / 2 + 0.0005); g.add(f);   /* the tiles laid on the glass's front face, so the colour is never washed by the pane */
+    g.userData.tDraw = t; g.userData.cols = cols; g.userData.rows = rows;
+    g.userData.field = f; g.userData.pane = pane;
+    return g;
+  }
+
+  /* ---------------- the camera first: three quarter at eye height on the nearest slab, which the right edge cuts ---------------- */
+  const centre = [0, FOOT_H + SLAB_H * 0.5, 0];
+  const dir0 = new THREE.Vector3(0.9, 0, 3.2).normalize();
+  const from = [dir0.x * 3.55, EYE, dir0.z * 3.55];
+  TXT.frame(R, { fov: FOV, from, look: centre }); CH.aim(THREE, R, TXT, from, centre, 905, 830, FOV);
+  const YAW = Math.atan2(from[0], from[2]) * 0.6;   /* every face turned the same way, a little short of the lens */
+  /* the row is laid where the picture wants it: the farthest slab's centre stands at FAR on the frame, under the dek */
+  const FAR_AT = [205, 985];
+  R.camera.updateMatrixWorld(true);
+  const ray = new THREE.Vector3(FAR_AT[0] / 1080 * 2 - 1, 1 - FAR_AT[1] / 1350 * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize();
+  const hit = R.camera.position.clone().addScaledVector(ray, (centre[1] - R.camera.position.y) / ray.y);
+  const ROW = new THREE.Vector3(hit.x, 0, hit.z), RUN = ROW.length(); ROW.normalize();
+  if (!(ray.y > 0) || RUN < 3 || hit.distanceTo(R.camera.position) < 5) throw new Error('the row does not recede from the lens');
+
+  /* ---------------- the row: the farthest (noise) at i 0, the nearest (the creek) at i N-1, at the origin ---------------- */
+  const slabs = [];
+  for (let i = 0; i < N; i++) {
+    const t = i / (N - 1);
+    /* HOW t IS DRAWN. t is this slab's place in the row, i over calendar_years minus one, exactly. The chassis blends noise to
+     * picture by smoothstep(t); drawn straight, the middle slab read as noise because saturated grain swamps a 50/50 mix. So the
+     * slab is drawn at the t whose smoothstep gives a picture share of t^0.6 (0, 0.44, 0.66, 0.84, 1): coarse structure first,
+     * fine detail last, which is how a diffusion sampler resolves a picture. Ends stay pure noise and the finished picture. */
+    const share = Math.pow(t, 0.6);
+    let lo = 0, hi = 1; for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2, e = m * m * (3 - 2 * m); if (e < share) lo = m; else hi = m; }
+    const s = slab((lo + hi) / 2, 31); s.userData.t = t;   /* one seed: the same grain resolving, not five different noises */
+    const back = (N - 1 - i) * RUN / (N - 1);
+    s.position.set(ROW.x * back, 0, ROW.z * back); s.rotation.y = YAW;
+    TXT.add(R, s); slabs.push(s);
+    s.userData.field.traverse((m) => { if (m.isMesh) m.castShadow = false; });   /* the light passes through the tiled glass: its shadow is the coloured pool below */
+    s.userData.pane.castShadow = false;
+    TXT.contact(R, s, { opacity: 0.75 });
+  }
+  if (slabs.length !== FIG.calendar_years) throw new Error('the row draws ' + slabs.length + ' slabs, FIG.calendar_years is ' + FIG.calendar_years);
+  slabs.forEach((s, i) => { if (Math.abs(s.userData.t - i / (FIG.calendar_years - 1)) > 1e-9) throw new Error('slab ' + i + ' refinement is not i over calendar_years minus one'); });
+
+  /* ---------------- light through the glass: each slab lays a soft pool of its own colours on the floor ---------------- */
+  if (CAUSTIC) {
+    const L = new THREE.Vector3(Math.sin(KEY.az * Math.PI / 180) * Math.cos(KEY.el * Math.PI / 180), Math.sin(KEY.el * Math.PI / 180), Math.cos(KEY.az * Math.PI / 180) * Math.cos(KEY.el * Math.PI / 180));
+    slabs.forEach((s) => {
+      const cols = s.userData.cols, rows = s.userData.rows;
+      const tex = CH.canvasTex(THREE, 256, 320, (g, w, h) => {
+        g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+        const c2 = document.createElement('canvas'); c2.width = cols; c2.height = rows; const k = c2.getContext('2d');
+        for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const c = CH.tileColour(i, j, cols, rows, s.userData.tDraw, 31);
+          /* light filtered through coloured glass: kept light, multiplied into the floor */
+          const q = c.map((v) => Math.round(255 * Math.min(1, 0.06 + 0.9 * v))); k.fillStyle = 'rgb(' + q.join(',') + ')'; k.fillRect(i, j, 1, 1); }
+        g.filter = 'blur(5px)'; g.imageSmoothingEnabled = true; g.drawImage(c2, 22, 22, w - 44, h - 44); g.filter = 'none';
+        const gr = g.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.32, w / 2, h / 2, Math.max(w, h) * 0.56); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(255,255,255,1)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+      const m = new THREE.MeshBasicMaterial({ name: 'light-pool', map: tex, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.DstColorFactor, blendDst: THREE.ZeroFactor, fog: false });
+      m.userData.txSurface = false;
+      /* the pool falls where the light leaves the slab: along the light, away from the key */
+      const len = (SLAB_H + FOOT_H) / Math.tan(KEY.el * Math.PI / 180);
+      const dir = new THREE.Vector3(-L.x, 0, -L.z).normalize();
+      const pl = new THREE.Mesh(new THREE.PlaneGeometry(SLAB_W * 1.1, len * 0.95), m); pl.rotation.x = -Math.PI / 2; pl.rotation.z = Math.atan2(dir.x, dir.z) + Math.PI;
+      pl.userData.txBevel = false;
+      pl.position.set(s.position.x + dir.x * (len * 0.55), 0.004, s.position.z + dir.z * (len * 0.55)); pl.renderOrder = 3; TXT.add(R, pl, { cast: false, receive: false });
+    });
+  }
+
+  const near = slabs[N - 1];
+  { const rc = CH.rectOf(THREE, R, near, 0); document.body.dataset.heroRect = rc.map(Math.round).join(',');
+    if (rc[0] + rc[2] < 1080) throw new Error('the nearest slab is not cut by the right edge');
+    const far = CH.rectOf(THREE, R, slabs[0], 0); document.body.dataset.farRect = far.map(Math.round).join(','); }
+
+  /* ---------------- the light: the butter key from the front left, a teal fill, a cool rim behind the glass ---------------- */
+  TXT.deckRig(R, CH.rigSpec(W, 9, 4096), Object.assign(CH.rigOpts([ROW.x * RUN / 2, 0.5, ROW.z * RUN / 2], { distance: 14, shadowFar: 40, normalBias: 0.004 }), { light: KEY }));
+  CH.unacne(R, 0.004);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.shadow.radius = 5; });
+  { const rim = new THREE.SpotLight(0xb8ffe6, 18, 14, 0.7, 0.8, 1.5); rim.position.set(ROW.x * RUN * 0.5 - 1, 2.8, ROW.z * RUN - 2); rim.target.position.set(ROW.x * RUN * 0.5, 0.6, ROW.z * RUN * 0.5); R.scene.add(rim); R.scene.add(rim.target); }
+
+  { const a = FILL.az * Math.PI / 180, e = FILL.el * Math.PI / 180, c = [ROW.x * RUN / 2, 0.6, ROW.z * RUN / 2];
+    const fl = new THREE.DirectionalLight(0xfff3c8, FILL.i); fl.position.set(c[0] + 12 * Math.sin(a) * Math.cos(e), c[1] + 12 * Math.sin(e), c[2] + 12 * Math.cos(a) * Math.cos(e));
+    fl.target.position.set(c[0], c[1], c[2]); fl.castShadow = false; R.scene.add(fl); R.scene.add(fl.target); }
+  CH.follow();
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { sel: '.hook', a: 0.16, fade: 110 });
+  CH.seat(cx, { sel: '.dek', a: 0.18, fade: 80 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 150 });   /* a low tint under the claim ids and site line, kept short so it never climbs onto the slabs */
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

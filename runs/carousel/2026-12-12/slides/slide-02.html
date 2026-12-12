@@ -1,0 +1,245 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-12, frame 2 of 9, THE ROOM (round 2). A sunlit UT Austin lab seen from a little above and behind
+     FIG.researchers_named unnamed people at a rolling whiteboard; one of them is drawing, marker on the board, at the end of a row
+     of squares that goes from noise to a rough canopy to a clear live oak. A glass partition runs wall to wall behind them: the
+     GPU racks glow teal on the left, and the type stands as a column over the hall's quiet glowing far end on the right, seated
+     with a wash only. Key from the window side (az -62, el 32). No legible text, logo or numeral in the art; no accent anywhere. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:676px; top:300px; width:344px; text-align:left">The research was published in 2022, out of a UT Austin lab.</h1>
+<p class="dek" data-follow="26" style="left:678px; width:340px; font-size:24px; line-height:1.36; text-align:left">Sanjay Shakkottai, Constantine Caramanis and their graduate student Litu Rout did the diffusion work, with Alex Dimakis in the early project. The department says IFML, the NSF AI institute headquartered at UT Austin, funded it. The Vista GPU cluster helped get it off the ground.</p>
+<script>window.FIG = {"researchers_named": 4};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-12-creekpixels-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 40;
+const KEY = { az: -62, el: 32 };
+const ROOM = { w: 7.6, d: 11, h: 3.3 };
+const PART_Z = -1.9;            /* the glazed partition between the lab and the cluster room */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Austin, 2022", counter: "02 / 09", src: "c3 c4 c5 c6 c17", fit: { min: 46, max: 58, maxLines: 4 } });
+
+  const FIG = window.FIG;
+  if (Object.keys(FIG).length !== 1 || !Number.isInteger(FIG.researchers_named) || FIG.researchers_named < 1 || FIG.researchers_named > 8) throw new Error('frame 2 carries exactly FIG.researchers_named, a positive integer');
+  const N_PEOPLE = FIG.researchers_named;
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 80, fog: 0, exposure: 1.0 });
+  const rnd = CH.rng(20261202);
+  const BOARD_X = -1.95, BOARD_Z = PART_Z + 0.75, BOARD_Y = 0.86, BOARD_W = 2.2, BOARD_H = 1.1;
+
+  /* ---------------- camera: a little above head height behind the four, square to the glass ---------------- */
+  TXT.frame(R, { fov: FOV, from: [-0.85, 2.15, BOARD_Z + 7.6], look: [-1.2, 1.22, PART_Z] });
+  /* the type column stands over the quiet glowing end of the cluster room: find where the column starts on the glass */
+  CH.follow();
+  const COL_X = document.getElementById('hook').getBoundingClientRect().left - 40;
+  let COL_W = 0; { let lo = -3, hi = 3; for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (CH.project(THREE, R, [m, 1.5, PART_Z])[0] < COL_X) lo = m; else hi = m; } COL_W = lo; }
+
+  /* ---------------- the room ---------------- */
+  TXT.interior(R, { w: ROOM.w, d: ROOM.d, h: ROOM.h, floor: 'concrete', wall: 0xf1dfb4, trim: 0x2a5a78, window: 'left', windowW: 3.4, windowH: 2.0, windowColor: 0xfff1c0, windowI: 2.6, ceiling: false, light: 0.75 });
+  /* polished concrete: a warm butter floor that holds the window's light, with a clearcoat so the people and the board reflect */
+  { const floor = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.w, ROOM.d * 0.5 + 3),
+      new THREE.MeshPhysicalMaterial({ name: 'polished-conc-pad-floor', color: 0xe8c88e, roughness: 0.32, clearcoat: 0.8, clearcoatRoughness: 0.18, metalness: 0 }));
+    floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0.003, PART_Z + (ROOM.d * 0.5 + 3) / 2); floor.receiveShadow = true; R.scene.add(floor); }
+
+  /* ---------------- the partition: one run of glass wall to wall, aluminium mullions kept out of the type column ---------------- */
+  const alu = new THREE.MeshStandardMaterial({ name: 'anodised-alu-metal', color: 0xd7dde2, metalness: 0.85, roughness: 0.3 });
+  const xL = -ROOM.w / 2, xR = ROOM.w / 2;
+  { const glass = new THREE.MeshPhysicalMaterial({ name: 'partition-glass', color: 0xbfeaf0, metalness: 0, roughness: 0.04, transparent: true, opacity: 0.14, clearcoat: 1, envMapIntensity: 1.4, depthWrite: false });
+    glass.userData.txSurface = false;
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry(xR - xL, ROOM.h - 0.12), glass); pane.position.set(0, (ROOM.h - 0.12) / 2 + 0.08, PART_Z); pane.renderOrder = 3; R.scene.add(pane);
+    const mx = [xL, xL + (COL_W - xL) / 3, xL + 2 * (COL_W - xL) / 3, COL_W, xR];
+    mx.forEach((x) => { const m = TXT.roundedBox(0.06, ROOM.h, 0.1, 0.008, alu); m.position.set(x, ROOM.h / 2, PART_Z); TXT.add(R, m, { receive: false }); });
+    const sill = TXT.roundedBox(xR - xL, 0.08, 0.12, 0.008, alu); sill.position.set(0, 0.04, PART_Z); R.scene.add(sill);
+    const head = TXT.roundedBox(xR - xL, 0.07, 0.12, 0.008, alu); head.position.set(0, ROOM.h - 0.035, PART_Z); R.scene.add(head); }
+
+  /* ---------------- the cluster room behind the glass: the racks on the left, the hall's glowing end behind the type ---------------- */
+  { const RACKS = 6, ROW_X = Math.min(-1.7, COL_W - 0.35 - RACKS * 0.3);
+    const row = K.make('server_row', { racks: RACKS, doors: false, containment: false, tray: true, floor: true, seed: 1212 });
+    row.position.set(ROW_X, 0, PART_Z - 1.2); row.scale.set(1, 1.3, 1); TXT.add(R, row);
+    /* the far wall of the hall: a cold glow, cyan low and cerulean high, with no edge in it */
+    const glowTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+      const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0d3f8a'); gr.addColorStop(0.55, '#137a9a'); gr.addColorStop(1, '#2bb6b0'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      const rg = g.createRadialGradient(w * 0.72, h * 0.62, 10, w * 0.72, h * 0.62, w * 0.5); rg.addColorStop(0, 'rgba(120,240,230,0.45)'); rg.addColorStop(1, 'rgba(120,240,230,0)'); g.fillStyle = rg; g.fillRect(0, 0, w, h); });
+    const backM = new THREE.MeshBasicMaterial({ name: 'cluster-room-glow-wall', map: glowTex }); backM.userData.txSurface = false;
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.w + 2, ROOM.h + 0.4), backM); back.position.set(0, ROOM.h / 2 - 0.6, -ROOM.d / 2 + 0.12); back.scale.y = 1.5; R.scene.add(back);
+    /* the raised floor runs only under the racks: behind the type the glow wall carries on down to the sill, so no floor line crosses the dek */
+    const fW = (ROW_X + RACKS * 0.3 + 0.2) - xL;
+    const cfloor = new THREE.Mesh(new THREE.PlaneGeometry(fW, ROOM.d / 2 + PART_Z + 0.2), new THREE.MeshStandardMaterial({ name: 'cluster-raised-floor-plastic', color: 0x5fa0c8, roughness: 0.35, metalness: 0.1 }));
+    cfloor.rotation.x = -Math.PI / 2; cfloor.position.set(xL + fW / 2, 0.004, (PART_Z - ROOM.d / 2) / 2); R.scene.add(cfloor);
+    /* behind the type the hall's floor is lit by the same glow, its far edge the wall's own colour so no line is drawn there */
+    { const rx0 = xL + fW, rw = xR + 1 - rx0, rd = ROOM.d / 2 + PART_Z;
+      const ft = CH.canvasTex(THREE, 64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#2bb6b0'); gr.addColorStop(1, '#1a7f92'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+      const fm = new THREE.MeshBasicMaterial({ name: 'cluster-floor-glow', map: ft }); fm.userData.txSurface = false;
+      const fl = new THREE.Mesh(new THREE.PlaneGeometry(rw, rd), fm); fl.rotation.x = -Math.PI / 2; fl.position.set(rx0 + rw / 2, 0.006, PART_Z - rd / 2 - 0.05); R.scene.add(fl); }
+    /* the racks glow: cool teal washes in the aisle, soft glows on the rack fronts, and a faint run of far glows deep in the hall behind the type */
+    [[-3, 2.6], [-1.6, 2.6], [-0.2, 2.6], [1.6, 2.2]].forEach((p) => { const l = new THREE.PointLight(0x5fe6dc, 12, 6, 1.4); l.position.set(p[0], p[1], PART_Z - 0.6); R.scene.add(l); });
+    for (let i = 0; i < RACKS; i++) CH.lampGlow(THREE, R, [ROW_X - (RACKS - 1) * 0.3 + i * 0.6, 2.25 + (i % 2) * 0.15, PART_Z - 0.55], 0x7ff5e6, 1.1, 0);
+    for (let i = 0; i < 5; i++) { const gs = CH.lampGlow(THREE, R, [COL_W + 0.6 + i * 0.55, 1.0 + (i % 3) * 0.35, -ROOM.d / 2 + 0.6], 0x8ff8ea, 1.6, 0); gs.material.opacity = 0.35; }
+    const strip = new THREE.MeshStandardMaterial({ name: 'led-strip-plastic', color: 0x9ffcf0, emissive: 0x6ff6e6, emissiveIntensity: 2.2 }); strip.userData.txSurface = false;
+    const s1 = new THREE.Mesh(new THREE.BoxGeometry(RACKS * 0.6 + 0.1, 0.025, 0.02), strip); s1.position.set(ROW_X, 2.62, PART_Z - 0.58); R.scene.add(s1);
+    const s2 = new THREE.Mesh(new THREE.BoxGeometry(RACKS * 0.6 + 0.1, 0.015, 0.04), strip); s2.position.set(ROW_X, 0.02, PART_Z - 0.45); R.scene.add(s2);
+    /* every rack stays left of the type column */
+    row.updateMatrixWorld(true); const rr = CH.rectOf(THREE, R, row, 0); if (rr[0] + rr[2] > COL_X + 20) console.warn('the rack row reaches the type column at ' + Math.round(rr[0] + rr[2])); }
+
+  /* ---------------- ceiling: a 0.6 m acoustic tile grid with lit troffers, receding to the glass ---------------- */
+  { const TW = ROOM.w, TD = ROOM.d + 4, cell = 0.6, ppm = 96;
+    const paint = (lit) => CH.canvasTex(THREE, Math.round(TW * ppm), Math.round(TD * ppm), (g, w, h) => {
+      const r = CH.rng(77); g.fillStyle = lit ? '#000' : '#f3ead2'; g.fillRect(0, 0, w, h);
+      if (!lit) for (let k = 0; k < 40000; k++) { g.fillStyle = 'rgba(160,140,110,' + (0.08 + r() * 0.12).toFixed(2) + ')'; g.fillRect(r() * w, r() * h, 1.5, 1.5); }
+      const step = cell * ppm;
+      if (!lit) { g.strokeStyle = '#c9ccd0'; g.lineWidth = 5; for (let x = 0; x <= w; x += step) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } for (let y = 0; y <= h; y += step) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } }
+      /* troffers, two tiles by one, in rows */
+      for (let iy = 1; iy < h / step - 1; iy += 4) for (let ix = 1; ix < w / step - 2; ix += 4) { g.fillStyle = lit ? '#fff' : '#fffaf0'; g.fillRect(ix * step + 6, iy * step + 6, step * 2 - 12, step - 12); }
+    });
+    const m = new THREE.MeshStandardMaterial({ name: 'acoustic-ceiling-tile-paint', color: 0xffffff, map: paint(false), emissive: 0xfff3d0, emissiveMap: paint(true), emissiveIntensity: 1.4, roughness: 0.95 });
+    m.userData.txSurface = false;
+    const c = new THREE.Mesh(new THREE.PlaneGeometry(TW, TD), m); c.rotation.x = Math.PI / 2; c.position.set(0, ROOM.h - 0.005, -ROOM.d / 2 + TD / 2); R.scene.add(c); }
+
+  /* ---------------- the rolling whiteboard: the chassis board on a steel A frame, its face redrawn: noise, rough canopy, a clear oak ---------------- */
+  const SKETCH = 5;
+  const sketchTex = CH.canvasTex(THREE, 2048, 1024, (g, W2, H2) => {
+    const r = CH.rng(1202); g.fillStyle = '#f5f7f8'; g.fillRect(0, 0, W2, H2);
+    /* the ghosts of earlier work, wiped with an eraser */
+    for (let k = 0; k < 9; k++) { g.strokeStyle = 'rgba(120,135,160,' + (0.08 + r() * 0.08).toFixed(2) + ')'; g.lineWidth = 50 + r() * 60; g.lineCap = 'round';
+      const x = r() * W2, y = (r() < 0.5 ? 0.08 + r() * 0.12 : 0.78 + r() * 0.14) * H2; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + 120, y - 30, x + 260, y + 30, x + 380 + r() * 200, y + (r() - 0.5) * 40); g.stroke(); }
+    for (let k = 0; k < 60; k++) { g.strokeStyle = 'rgba(40,55,110,0.10)'; g.lineWidth = 4; const x = r() * W2, y = (0.82 + r() * 0.12) * H2; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 30 + r() * 80, y + (r() - 0.5) * 20); g.stroke(); }
+    const ink = '#1b2766', sz = 300, gap = (W2 - SKETCH * sz) / (SKETCH + 1), y0 = H2 * 0.24;
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    for (let k = 0; k < SKETCH; k++) {
+      const x0 = gap + k * (sz + gap), t = k / (SKETCH - 1);
+      g.save(); g.beginPath(); g.rect(x0, y0, sz, sz); g.clip();
+      /* the noise thins as the picture comes */
+      const dots = Math.round(1400 * (1 - t) * (1 - t));
+      g.fillStyle = ink; for (let d = 0; d < dots; d++) { const rr2 = 3 + r() * 5; g.beginPath(); g.arc(x0 + r() * sz, y0 + r() * sz, rr2, 0, Math.PI * 2); g.fill(); }
+      const cxk = x0 + sz * 0.5, gy = y0 + sz * 0.86;
+      if (k >= 2) {  /* the canopy: scribbled loops at k 2, an outline at k 3, a solid crown at k 4 */
+        const lobes = [[-0.28, -0.05, 0.2], [-0.12, -0.16, 0.22], [0.08, -0.17, 0.23], [0.27, -0.06, 0.2], [0, -0.02, 0.22], [-0.36, 0.06, 0.12], [0.37, 0.05, 0.13]];
+        const cy = y0 + sz * 0.45;
+        if (k === 2) { g.strokeStyle = ink; g.lineWidth = 6; for (let q = 0; q < 26; q++) { const L = lobes[q % lobes.length]; g.beginPath(); g.ellipse(cxk + L[0] * sz + (r() - 0.5) * 30, cy + L[1] * sz + (r() - 0.5) * 30, L[2] * sz * (0.6 + r() * 0.5), L[2] * sz * 0.5 * (0.6 + r() * 0.5), r() * 3, 0, Math.PI * 2); g.stroke(); } }
+        else { g.fillStyle = ink; g.strokeStyle = ink; g.lineWidth = 7;
+          g.beginPath(); lobes.forEach((L) => { g.moveTo(cxk + L[0] * sz + L[2] * sz, cy + L[1] * sz); g.ellipse(cxk + L[0] * sz, cy + L[1] * sz, L[2] * sz, L[2] * sz * 0.62, 0, 0, Math.PI * 2); });
+          if (k === SKETCH - 1) g.fill(); else g.stroke();
+          /* the trunk and the live oak's low spreading limbs */
+          g.lineWidth = k === SKETCH - 1 ? 22 : 9; g.beginPath(); g.moveTo(cxk - 6, gy); g.quadraticCurveTo(cxk - 2, cy + sz * 0.2, cxk - 10, cy + sz * 0.06); g.stroke();
+          g.lineWidth = k === SKETCH - 1 ? 12 : 6; g.beginPath(); g.moveTo(cxk - 6, cy + sz * 0.24); g.quadraticCurveTo(cxk - sz * 0.18, cy + sz * 0.16, cxk - sz * 0.34, cy + sz * 0.1); g.moveTo(cxk - 4, cy + sz * 0.2); g.quadraticCurveTo(cxk + sz * 0.16, cy + sz * 0.14, cxk + sz * 0.33, cy + sz * 0.08); g.stroke();
+          g.lineWidth = 6; g.beginPath(); g.moveTo(x0 + sz * 0.1, gy); g.lineTo(x0 + sz * 0.9, gy); g.stroke(); }
+      }
+      g.restore();
+      g.strokeStyle = ink; g.lineWidth = 9; g.strokeRect(x0, y0, sz, sz);
+      if (k < SKETCH - 1) { const ay = y0 + sz / 2, ax0 = x0 + sz + gap * 0.18, ax1 = x0 + sz + gap * 0.82; g.lineWidth = 8; g.beginPath(); g.moveTo(ax0, ay); g.lineTo(ax1, ay); g.moveTo(ax1 - 22, ay - 16); g.lineTo(ax1, ay); g.lineTo(ax1 - 22, ay + 16); g.stroke(); }
+    }
+  });
+  const stand = new THREE.Group();
+  { const board = K.make('whiteboard', { w: BOARD_W, h: BOARD_H, squares: 6 }); board.position.y = BOARD_Y; stand.add(board);
+    let swapped = 0; board.traverse((m) => { if (m.isMesh && m.material && m.material.map && m.geometry.type === 'PlaneGeometry') { m.material = new THREE.MeshPhysicalMaterial({ name: 'whiteboard-enamel-face', color: 0xffffff, map: sketchTex, roughness: 0.22, clearcoat: 0.7 }); m.material.userData.txSurface = false; swapped++; } });
+    if (swapped !== 1) throw new Error('the whiteboard face was not found to redraw (' + swapped + ')');
+    const steel = new THREE.MeshStandardMaterial({ name: 'powder-coat-steel-paint', color: 0x2b5c86, metalness: 0.4, roughness: 0.45 });
+    for (const sd of [-1, 1]) {
+      const post = TXT.roundedBox(0.05, BOARD_Y + 1.3, 0.05, 0.01, steel); post.position.set(sd * 1.1, (BOARD_Y + 1.3) / 2 + 0.1, -0.02); stand.add(post);
+      const foot = TXT.roundedBox(0.06, 0.05, 0.62, 0.012, steel); foot.position.set(sd * 1.1, 0.11, 0); stand.add(foot);
+      for (const fz of [-0.28, 0.28]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.03, 18), new THREE.MeshStandardMaterial({ name: 'caster-rubber', color: 0x24314a, roughness: 0.7 }));
+        c.rotation.z = Math.PI / 2; c.position.set(sd * 1.1, 0.042, fz); stand.add(c); } }
+    const bar = TXT.roundedBox(2.2, 0.04, 0.04, 0.01, steel); bar.position.set(0, 0.32, -0.02); stand.add(bar);
+    /* in the tray: markers and a felt eraser */
+    [[0.3, 0xd23a3a], [0.42, 0x1e2a6a], [-0.5, 0x1e2a6a]].forEach((p, i) => { const pen = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.13, 12), new THREE.MeshStandardMaterial({ name: 'marker-plastic', color: p[1], roughness: 0.4 }));
+      pen.rotation.z = Math.PI / 2; pen.rotation.y = 0.2 * (i - 1); pen.position.set(p[0], BOARD_Y + 0.07, 0.05); stand.add(pen); });
+    const er = TXT.roundedBox(0.15, 0.035, 0.055, 0.008, new THREE.MeshStandardMaterial({ name: 'eraser-wood-handle', color: 0x2f6fb8, roughness: 0.5 })); er.position.set(-0.15, BOARD_Y + 0.085, 0.045); stand.add(er);
+    const felt = TXT.roundedBox(0.15, 0.015, 0.055, 0.004, new THREE.MeshStandardMaterial({ name: 'eraser-felt-fabric', color: 0x6a6f80, roughness: 1 })); felt.position.set(-0.15, BOARD_Y + 0.06, 0.045); stand.add(felt); }
+  stand.position.set(BOARD_X, 0, BOARD_Z); TXT.add(R, stand);
+  TXT.contact(R, stand, { opacity: 0.45, grit: false });
+  /* the oak square's centre on the board, in world space, where the marker lands */
+  const sqPitch = BOARD_W / SKETCH;   /* approximate: the five squares share the board's width */
+  const OAK = [BOARD_X + (((2048 - SKETCH * 300) / (SKETCH + 1)) * SKETCH + 300 * (SKETCH - 0.5)) / 2048 * BOARD_W - BOARD_W / 2, BOARD_Y + 0.06 + BOARD_H * (1 - (0.24 * 1024 + 150) / 1024), BOARD_Z + 0.02];
+
+  /* ---------------- the four (FIG.researchers_named), seen from behind, at work ---------------- */
+  const shirts = [0x2f6fb8, 0xf2b84a, 0x2f9a86, 0xc8553d, 0x6a5acd, 0xe8e0c8, 0x3a7a4a, 0xd98a3a];
+  const trousers = [0x23305a, 0x3a3f6a, 0x5a4632, 0x1f4a5a, 0x2a2f50, 0x6a5a48, 0x30385a, 0x4a3a5a];
+  const builds = ['female', 'male', 'female', 'male'];
+  const people = [];
+  const markerM = new THREE.MeshStandardMaterial({ name: 'marker-plastic-navy', color: 0x1e2a6a, roughness: 0.4 });
+  const binderM = new THREE.MeshStandardMaterial({ name: 'binder-plastic', color: 0xe8553a, roughness: 0.45 });
+  for (let i = 0; i < N_PEOPLE; i++) {
+    const drawer = i === N_PEOPLE - 1;                 /* the last one is drawing the oak */
+    const t = N_PEOPLE === 1 ? 0.5 : i / Math.max(1, N_PEOPLE - 2);
+    let x, z, o = { seed: 300 + i * 17, role: 'resident', pose: 'stand', shirt: shirts[i % shirts.length], trousers: trousers[i % trousers.length], detail: 'full', hat: 'none', build: builds[i % builds.length] };
+    if (drawer) { x = OAK[0] - 0.42; z = BOARD_Z + 0.5; }
+    else { x = BOARD_X - 0.95 + Math.min(1, t) * 1.25 + (rnd() - 0.5) * 0.1; z = BOARD_Z + 1.35 + Math.sin(Math.min(1, t) * Math.PI) * 0.45 + (rnd() - 0.5) * 0.15; }
+    /* face -z toward the board: the person's own +z is the board, its own -x is world +x */
+    const toBoard = drawer ? 0 : Math.atan2(x - BOARD_X, z - BOARD_Z) * 0.6;
+    const toLocal = (wp) => { const dx = wp[0] - x, dz = wp[2] - z, a = Math.PI + toBoard; return [dx * Math.cos(a) - dz * Math.sin(a), wp[1], dx * Math.sin(a) + dz * Math.cos(a)]; };
+    if (drawer) { o.hands = [null, toLocal([OAK[0] - 0.08, OAK[1] + 0.05, OAK[2] + 0.07])]; o.headPitch = 0.05; }
+    else if (i % 3 === 0) { o.hands = [[0.13, 1.08, 0.24], [-0.13, 1.08, 0.24]]; o.headPitch = 0.15; }   /* holding a binder open at the chest */
+    else if (i % 3 === 1) { o.hands = [[0.06, 1.56, 0.12], null]; o.headPitch = -0.05; }            /* a hand at the chin, thinking */
+    else { o.pose = 'hands_on_hips'; o.headPitch = -0.08; }
+    const p = K.make('person', o); p.position.set(x, 0, z); p.rotation.y = Math.PI + toBoard;
+    if (drawer) { const h = p.userData.attach && p.userData.attach.hands && p.userData.attach.hands[1]; const at = h && h.reached ? h.reached : o.hands[1]; document.body.dataset.markerShort = h ? h.short : 'none';
+      const mk = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.13, 12), markerM); mk.rotation.x = Math.PI / 2; mk.position.set(at[0], at[1], at[2] + 0.04); p.add(mk); }
+    if (!drawer && i % 3 === 0) { const bnd = TXT.roundedBox(0.26, 0.31, 0.03, 0.006, binderM); bnd.position.set(0, 1.12, 0.27); bnd.rotation.x = -0.9; p.add(bnd); }
+    TXT.add(R, p); TXT.contact(R, p, { opacity: 0.55, grit: false }); people.push(p);
+  }
+  if (people.length !== FIG.researchers_named) throw new Error('the frame draws ' + people.length + ' people, FIG.researchers_named is ' + FIG.researchers_named);
+
+  /* a lab table on the near right, a laptop open on it, the project's paperwork and a mug, and the power cable run along the floor to the board */
+  { const TZ = BOARD_Z + 3.3, TX = 0.75;
+    const table = K.make('desk', { w: 1.6, d: 0.8, pedestal: 'right', wood: 0xc8925a }); table.position.set(TX, 0, TZ); table.rotation.y = -0.18; TXT.add(R, table); TXT.contact(R, table, { opacity: 0.5, grit: false });
+    const lap = K.make('laptop', { open: 105, screen: 'chart' }); lap.position.set(TX - 0.25, 0.762, TZ - 0.02); lap.rotation.y = 0.5; TXT.add(R, lap);
+    const docs = K.make('document_stack', { count: 2, seed: 12 }); docs.position.set(TX + 0.4, 0.762, TZ + 0.02); docs.rotation.y = -0.3; TXT.add(R, docs);
+    const mugM = new THREE.MeshPhysicalMaterial({ name: 'glazed-ceramic-mug', color: 0xe0662a, roughness: 0.28, clearcoat: 0.9 });
+    const prof = []; for (let k = 0; k <= 10; k++) prof.push(new THREE.Vector2(k < 10 ? 0.044 - 0.002 * Math.sin(k / 10 * Math.PI) : 0.04, k * 0.01));
+    const mug = new THREE.Group(); mug.add(new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0, 0.002), new THREE.Vector2(0.04, 0)].concat(prof).concat([new THREE.Vector2(0.038, 0.1), new THREE.Vector2(0.038, 0.01)]), 36), mugM));
+    const h = new THREE.Mesh(new THREE.TorusGeometry(0.028, 0.007, 10, 24, Math.PI), mugM); h.rotation.z = -Math.PI / 2; h.position.set(0.045, 0.05, 0); mug.add(h);
+    mug.position.set(TX + 0.05, 0.762, TZ + 0.25); TXT.add(R, mug);
+    /* a rubber cable protector on the floor from the table toward the partition, with the cable running out of its end */
+    const ramp = new THREE.Group(), rub = new THREE.MeshStandardMaterial({ name: 'cable-ramp-rubber', color: 0x24406a, roughness: 0.75 });
+    const rs = new THREE.Shape(); rs.moveTo(-0.07, 0); rs.quadraticCurveTo(-0.04, 0.022, 0, 0.024); rs.quadraticCurveTo(0.04, 0.022, 0.07, 0); rs.lineTo(-0.07, 0);
+    const RL = 1.3, rg = new THREE.ExtrudeGeometry(rs, { depth: RL, bevelEnabled: false }); const rm = new THREE.Mesh(rg, rub); ramp.add(rm);
+    const yel = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.003, RL), new THREE.MeshStandardMaterial({ name: 'cable-ramp-stripe-paint', color: 0xf2c230, roughness: 0.6 })); yel.position.set(0, 0.024, RL / 2); ramp.add(yel);
+    /* laid along the cable's line from the table toward the board's right caster */
+    const A0 = new THREE.Vector3(TX - 0.5, 0.004, TZ - 0.6), A1 = new THREE.Vector3(BOARD_X + 1.1, 0.004, BOARD_Z + 0.3), dir = A1.clone().sub(A0).normalize();
+    ramp.position.copy(A0.clone().addScaledVector(dir, 0.5)); ramp.rotation.y = Math.atan2(dir.x, dir.z); TXT.add(R, ramp);
+    const cab = new THREE.CatmullRomCurve3([new THREE.Vector3(TX - 0.2, 0.76, TZ - 0.3), new THREE.Vector3(TX - 0.35, 0.3, TZ - 0.38), new THREE.Vector3(TX - 0.45, 0.012, TZ - 0.42), new THREE.Vector3(TX - 0.5, 0.012, TZ - 0.32)]);
+    TXT.add(R, new THREE.Mesh(new THREE.TubeGeometry(cab, 40, 0.006, 8, false), new THREE.MeshStandardMaterial({ name: 'cable-rubber', color: 0x1e2a44, roughness: 0.6 })));
+    const cab2 = new THREE.CatmullRomCurve3([new THREE.Vector3(TX - 0.5, 0.012, TZ - 0.32), A0.clone().addScaledVector(dir, 0.45).setY(0.012), A0.clone().addScaledVector(dir, 1.85).setY(0.012), new THREE.Vector3(BOARD_X + 1.1, 0.012, BOARD_Z + 0.3)]);
+    TXT.add(R, new THREE.Mesh(new THREE.TubeGeometry(cab2, 40, 0.006, 8, false), new THREE.MeshStandardMaterial({ name: 'cable-rubber', color: 0x1e2a44, roughness: 0.6 }))); }
+
+  /* ---------------- light: the window key from the left, a teal fill from the cluster, a warm bounce off the floor ---------------- */
+  TXT.deckRig(R, CH.rigSpec(W, 6, 4096), Object.assign(CH.rigOpts([-0.6, 0.8, BOARD_Z + 1], { distance: 14, shadowFar: 40, normalBias: 0.01 }), { light: KEY }));
+  CH.unacne(R, 0.01);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.shadow.radius = 5; });
+  { const bounce = new THREE.HemisphereLight(0xfff0c8, 0x3a5aa0, 0.55); R.scene.add(bounce);
+    const fill = new THREE.PointLight(0x9ff0ff, 2.2, 7, 1.8); fill.position.set(2.2, 2.2, BOARD_Z + 4.5); R.scene.add(fill); }
+
+  /* the type stands over the glass: no person and no rack may enter the column above the dek's foot */
+  CH.follow();
+  { const hook = document.getElementById('hook').getBoundingClientRect(), dek = document.querySelector('.dek').getBoundingClientRect();
+    people.forEach((p, i) => { const rc = CH.rectOf(THREE, R, p, 0); document.body.dataset['p' + i] = rc.map(Math.round).join(','); if (rc[0] + rc[2] > hook.left - 10 && rc[1] < dek.bottom) throw new Error('person ' + i + ' runs into the type column ' + rc.map(Math.round)); });
+    const rc = CH.rectOf(THREE, R, stand, 0); document.body.dataset.heroRect = rc.map(Math.round).join(','); }
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 180 });
+  CH.seat(cx, { sel: '.hook, .dek', a: 0.34, fade: 120 });
+  CH.seat(cx, { sel: '.dek', a: 0.36, fade: 70 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-12, frame 6 of 9, FOUR TASKS. One limestone tray seen from a high raked three quarter, cut by raised
+     mullions into a square of FIG.task_count cells. Every cell holds the SAME block of the deck's creek photograph
+     (CH.picture) as glazed tiles, worked by one task: top left inpainting (a block of tiles predicted back in, each rimmed
+     in the ember hairline, the only accent on the frame), top right style transfer (the block re-fired as a cobalt and
+     saffron Talavera glaze on domed tiles), bottom left cartoonization (flat colour terraces with navy ink edges), bottom
+     right motion blur correction (long smeared streaks on the left half, sharp tiles on the right). A low key from the left
+     throws the mullions' shadows across the cells. The type is centred in the cerulean band above the tray. No legible
+     text, logo or numeral in the art; the task names are DOM pills. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+  .lab { font-size:24px; padding:6px 18px 7px; }
+</style>
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:90px; top:150px; width:900px; text-align:center">The team built algorithms for four image tasks.</h1>
+<p class="dek" data-follow="18" style="left:110px; width:860px; font-size:28px; line-height:1.36; text-align:center; text-wrap:balance">They are inpainting, style transfer, cartoonization and motion blur correction.</p>
+<div class="lab" id="lab0">Inpainting</div>
+<div class="lab" id="lab1">Style transfer</div>
+<div class="lab" id="lab2">Cartoonization</div>
+<div class="lab" id="lab3">Motion blur correction</div>
+<script>window.FIG = {"task_count": 4};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-12-creekpixels-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 30;
+const KEY = { az: -70, el: 21 };             /* a low key from the left, so every mullion throws its shadow across the cell beside it */
+const NT = 22, PITCH = 0.022, CELL = NT * PITCH;   /* tiles per cell side, tile pitch (m) */
+const MW = 0.044, FW = 0.07, MH = 0.046;     /* mullion width, outer frame width, mullion rise above the tile bed */
+const BASE_T = 0.05;                         /* the tray's slab */
+const BLOCK = { u0: 0, u1: 1, v0: 0, v1: 1 };   /* every cell holds the whole creek picture, exactly as pixel_tile_field samples it */
+const PB = [5, 5, 11, 11];                   /* the block of the inpainting cell the model predicted back in, tiles i0 j0 i1 j1 */
+const TASKS = ['inpaint', 'style', 'cartoon', 'deblur'];
+const MARK = [540, 815];                     /* where the tray centre sits on the frame */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Four tasks", counter: "06 / 09", src: "c11", fit: { min: 66, max: 78, maxLines: 2 } });
+
+  /* ---- THE FIGURE: one cell per task, laid out as a square by code ---- */
+  const FIG = window.FIG;
+  if (Object.keys(FIG).length !== 1 || !Number.isInteger(FIG.task_count)) throw new Error('frame 6 carries exactly FIG.task_count');
+  const SIDE = Math.round(Math.sqrt(FIG.task_count));
+  if (SIDE * SIDE !== FIG.task_count || FIG.task_count !== 4) throw new Error('the task grid is not 4 cells in a square: ' + FIG.task_count);
+  if (TASKS.length !== FIG.task_count) throw new Error('the frame draws ' + TASKS.length + ' tasks, FIG.task_count is ' + FIG.task_count);
+
+  CH.KEY_SCALE = 1.25;
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 60, fog: 0, exposure: 0.9 });
+  const P = CH.P;
+  /* THE ROOM: a bright studio whose floor, three quarters of a metre under the bench, runs from cerulean far off to butter
+   * in the key's pool; the type stands in its cerulean, never a navy field */
+  const FLOOR_Y = -0.78;
+  TXT.studio(R, { tone: CH.TONE, w: 12, d: 10, h: 5, y: FLOOR_Y, radius: 1.4, env: 0.75, hemi: 0.3, floor: 0x3aa0e8, wall: 0x2f97df });
+  { const fg = new THREE.PlaneGeometry(12, 10, 96, 80), fp = fg.attributes.position, fc = [], far = new THREE.Color(0x1c6ac0), mid = new THREE.Color(0x2f97df), near = new THREE.Color(0xffd36a), cc = new THREE.Color();
+    for (let i = 0; i < fp.count; i++) { const z = -fp.getY(i), t = Math.max(0, Math.min(1, (z + 3.2) / 3.4)), e = t * t * (3 - 2 * t);
+      cc.copy(far).lerp(mid, Math.min(1, e * 1.6)).lerp(near, Math.max(0, e - 0.45) / 0.55); fc.push(cc.r, cc.g, cc.b); }
+    fg.setAttribute('color', new THREE.Float32BufferAttribute(fc, 3));
+    const fm = new THREE.MeshStandardMaterial({ name: 'poured-resin-floor-plastic', color: 0xffffff, vertexColors: true, roughness: 0.8, envMapIntensity: 0.4 });
+    const floor = new THREE.Mesh(fg, fm); floor.rotation.x = -Math.PI / 2; floor.position.y = FLOOR_Y + 0.001; floor.receiveShadow = true; floor.userData.txGround = true; R.scene.add(floor); }
+  /* a violet sky fill, so the key's shadows lean violet and navy rather than grey */
+  { const h = new THREE.HemisphereLight(0x8f7dff, 0xffd36a, 0.32); R.scene.add(h); }
+
+  /* THE BENCH: a live oak worktop, quarter sawn, oiled, with a rounded nosing; the tray sits on it */
+  { const grain = CH.canvasTex(THREE, 2048, 1024, (g, w, h) => { const r = CH.rng(77); g.fillStyle = '#e0a462'; g.fillRect(0, 0, w, h);
+      for (let k = 0; k < 900; k++) { const y = r() * h, a = 0.06 + r() * 0.2, c = r() < 0.55 ? '150,84,40' : '246,196,130'; g.strokeStyle = 'rgba(' + c + ',' + a.toFixed(2) + ')'; g.lineWidth = 0.6 + r() * 1.8;
+        g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= w; x += 64) g.lineTo(x, y + Math.sin(x * 0.004 + k) * 10 + (r() - 0.5) * 3); g.stroke(); }
+      for (let k = 0; k < 40; k++) { const x = r() * w, y = r() * h; g.fillStyle = 'rgba(232,190,140,0.25)'; g.fillRect(x, y, 30 + r() * 120, 2 + r() * 4); }   /* medullary ray flecks */
+      for (let k = 0; k < 9000; k++) { g.fillStyle = 'rgba(90,52,30,' + (r() * 0.18).toFixed(2) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 3, 1); } }, [1, 1]);
+    const oak = new THREE.MeshPhysicalMaterial({ name: 'oiled-live-oak-wood', color: 0xffffff, map: grain, bumpMap: grain, bumpScale: 0.15, roughness: 0.45, clearcoat: 0.35, clearcoatRoughness: 0.35 });
+    var placeBench = (zFar) => { const D = 2.2, zc = zFar + D / 2;
+      const top = TXT.roundedBox(2.6, 0.06, D, 0.018, oak, { segments: 4 }); top.position.set(0, -0.03, zc); TXT.add(R, top);
+      const apron = TXT.roundedBox(2.4, 0.09, D - 0.2, 0.01, new THREE.MeshStandardMaterial({ name: 'live-oak-apron-wood', color: 0x9a6438, roughness: 0.6 })); apron.position.set(0, -0.105, zc); TXT.add(R, apron);
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const leg = TXT.roundedBox(0.08, -FLOOR_Y - 0.15, 0.08, 0.01, apron.material); leg.position.set(sx * 1.1, (FLOOR_Y - 0.15) / 2, zc + sz * (D / 2 - 0.15)); TXT.add(R, leg); } }; }
+
+  /* ---- materials ---- */
+  const stoneTex = (seed, base, a, b) => CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    const r = CH.rng(seed); g.fillStyle = base; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 1600; k++) { const x = r() * w, y = r() * h, rr = 3 + r() * 24, gr = g.createRadialGradient(x, y, 0, x, y, rr), c = r() < 0.5 ? a : b;
+      gr.addColorStop(0, 'rgba(' + c + ',' + (0.05 + r() * 0.12).toFixed(2) + ')'); gr.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+    for (let k = 0; k < 9000; k++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? a : b) + ',' + (0.15 + r() * 0.3).toFixed(2) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
+    /* pits: small dark holes with a lit lip, the way honed Austin limestone is pocked */
+    for (let k = 0; k < 700; k++) { const x = r() * w, y = r() * h, rr = 1 + r() * 3.5; g.fillStyle = 'rgba(' + b + ',0.6)'; g.beginPath(); g.arc(x + 1, y + 1, rr, 0, 7); g.fill(); g.fillStyle = 'rgba(70,50,60,' + (0.45 + r() * 0.3).toFixed(2) + ')'; g.beginPath(); g.arc(x, y, rr, 0, 7); g.fill(); }
+    /* fossil shell flecks, the way Austin limestone carries them */
+    for (let k = 0; k < 60; k++) { g.strokeStyle = 'rgba(' + a + ',0.35)'; g.lineWidth = 1.5; g.beginPath(); g.arc(r() * w, r() * h, 2 + r() * 5, r() * 6, r() * 6 + 2.4); g.stroke(); } }, [2, 2]);
+  const lime = new THREE.MeshStandardMaterial({ name: 'honed-limestone-concrete', color: 0xf0ebe6, bumpScale: 0.6, map: stoneTex(17, '#e8d7b6', '160,128,96', '252,240,214'), roughness: 0.74 });
+  const limeD = new THREE.MeshStandardMaterial({ name: 'limestone-slab-concrete', color: 0xe6ddd2, bumpScale: 0.6, map: stoneTex(23, '#d6c098', '140,108,80', '240,222,186'), roughness: 0.8 });
+  lime.bumpMap = lime.map; limeD.bumpMap = limeD.map;
+  const grout = new THREE.MeshStandardMaterial({ name: 'sanded-grout-concrete', color: 0xcbbd9e, roughness: 0.92 });
+  const glazeMat = (name, rough, cc) => { const m = new THREE.MeshPhysicalMaterial({ name, color: 0xffffff, roughness: rough, metalness: 0, clearcoat: cc, clearcoatRoughness: 0.1 }); m.userData.txSurface = 'glass'; return m; };
+  const M = {
+    photo: glazeMat('glazed-ceramic-tile', 0.3, 0.6),
+    talavera: glazeMat('talavera-glazed-ceramic-tile', 0.14, 1.0),
+    cartoon: glazeMat('flat-enamel-paint-tile', 0.42, 0.25),
+    streak: glazeMat('smeared-glaze-ceramic-tile', 0.2, 0.8),
+    ink: new THREE.MeshStandardMaterial({ name: 'navy-ink-enamel-paint', color: 0x1b2466, roughness: 0.45 })
+  };
+  const ACC = CH.accentMat(K);
+
+  /* unit tile geometries, base at y 0: a near square glazed tile, a domed pillow tile, a flat slab */
+  const unit = (r, seg) => { const m = TXT.roundedBox(1, 1, 1, r, M.photo, { segments: seg || 3 }); const g = m.geometry.clone(); g.translate(0, 0.5, 0); return g; };
+  const G = { tile: unit(0.14), pillow: unit(0.42, 5), slab: unit(0.06), rim: unit(0.02, 1) };
+
+  /* ---- THE PICTURE, sampled for one cell ---- */
+  const uv = (i, j) => [BLOCK.u0 + (i + 0.5) / NT * (BLOCK.u1 - BLOCK.u0), BLOCK.v0 + (j + 0.5) / NT * (BLOCK.v1 - BLOCK.v0)];
+  const pic = (i, j) => { const [u, v] = uv(i, j); return CH.picture(u, v); };
+  const lum = (c) => 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2];
+  /* what a tile shows, read from its own colour (the cartoon and the glaze need the regions) */
+  const region = (i, j) => { const c = pic(i, j), v = uv(i, j)[1];
+    if (c[1] > c[0] * 1.15 && c[1] > c[2] * 0.95 && c[2] < 0.5) return 'leaf';
+    if (c[0] > c[2] * 1.25 && lum(c) < 0.45) return 'trunk';
+    if (c[2] > c[0] * 1.3) return v > 0.66 ? 'water' : 'sky';
+    return 'stone'; };
+
+  /* each cell's tiles, as [x, z, w, d, h, colour, geometry, material, rim] in the cell's own frame (centre at 0) */
+  const tx = (i) => -CELL / 2 + (i + 0.5) * PITCH;
+  const hOf = (c) => 0.004 + 0.007 * lum(c);
+  const BUILD = {
+    inpaint() { return []; },   /* built below by the chassis model pixel_tile_field, with its predicted box raised and rimmed */
+    style() { /* the same block re-fired as a Talavera glaze: cobalt, saffron, sage and white on domed tiles */
+      const COB = [0.09, 0.22, 0.72], COB2 = [0.2, 0.42, 0.9], WHT = [0.97, 0.95, 0.88], SAF = [0.96, 0.7, 0.16], SAGE = [0.22, 0.6, 0.38], IND = [0.12, 0.13, 0.45];
+      const out = [];
+      for (let j = 0; j < NT; j++) for (let i = 0; i < NT; i++) { const rg = region(i, j), c = pic(i, j), l = lum(c); let k;
+        if (rg === 'sky') k = ((i + j) % 4 === 0 || (i - j + 40) % 4 === 0) ? WHT : (l > 0.75 ? COB2 : COB);
+        else if (rg === 'leaf') k = (i * 3 + j) % 5 === 0 ? SAF : SAGE;
+        else if (rg === 'trunk') k = IND;
+        else if (rg === 'stone') k = (j % 2 === 0) ? SAF : WHT;
+        else k = ((i + 2 * j) % 3 === 0) ? WHT : COB;
+        out.push([tx(i), tx(j), PITCH * 0.84, PITCH * 0.84, 0.007 + 0.002 * l, k, 'pillow', 'talavera', false]); }
+      return out; },
+    cartoon() { /* flat colour terraces, one height per region, tiles butted so each region reads as one slab, navy ink at the edges */
+      const FLAT = { sky: [0.36, 0.76, 1.0], leaf: [0.3, 0.74, 0.3], trunk: [0.55, 0.32, 0.18], stone: [1.0, 0.88, 0.62], water: [0.1, 0.55, 0.85] };
+      const H = { water: 0.004, sky: 0.006, stone: 0.011, trunk: 0.014, leaf: 0.016 };
+      const out = [], rg = [];
+      for (let j = 0; j < NT; j++) { rg.push([]); for (let i = 0; i < NT; i++) rg[j].push(region(i, j)); }
+      for (let j = 0; j < NT; j++) for (let i = 0; i < NT; i++) out.push([tx(i), tx(j), PITCH * 1.0, PITCH * 1.0, H[rg[j][i]], FLAT[rg[j][i]], 'slab', 'cartoon', false]);
+      /* ink: a thin navy wall on every boundary between two regions, standing a hair over the taller side */
+      for (let j = 0; j < NT; j++) for (let i = 0; i < NT; i++) {
+        if (i < NT - 1 && rg[j][i] !== rg[j][i + 1]) out.push([tx(i) + PITCH / 2, tx(j), 0.0032, PITCH * 1.02, Math.max(H[rg[j][i]], H[rg[j][i + 1]]) + 0.0012, [0.1, 0.14, 0.4], 'rim', 'ink', false]);
+        if (j < NT - 1 && rg[j][i] !== rg[j + 1][i]) out.push([tx(i), tx(j) + PITCH / 2, PITCH * 1.02, 0.0032, Math.max(H[rg[j][i]], H[rg[j + 1][i]]) + 0.0012, [0.1, 0.14, 0.4], 'rim', 'ink', false]); }
+      return out; },
+    deblur() { /* left half: the shot as it came, smeared into long streaks; right half: the same rows corrected, sharp tiles */
+      const out = [], HALF = NT / 2, r = CH.rng(606);
+      const blur = (i, j) => { const acc = [0, 0, 0]; let n = 0; for (let d = -6; d <= 6; d++) { const c = pic(Math.max(0, Math.min(NT - 1, i + d)), j); acc[0] += c[0]; acc[1] += c[1]; acc[2] += c[2]; n++; } return acc.map((v) => v / n); };
+      for (let j = 0; j < NT; j++) {
+        let i = 0;
+        while (i < HALF) { const len = Math.min(HALF - i, 4 + Math.floor(r() * 5)), mid = i + (len - 1) / 2, c = blur(Math.round(mid), j);
+          out.push([-CELL / 2 + (i + len / 2) * PITCH, tx(j), len * PITCH - PITCH * 0.12, PITCH * 0.62, 0.0055, c, 'slab', 'streak', false]); i += len; }
+        for (let k = HALF; k < NT; k++) { const c = pic(k, j); out.push([tx(k), tx(j), PITCH * 0.86, PITCH * 0.86, hOf(c), c, 'tile', 'photo', false]); } }
+      return out; }
+  };
+
+  /* a chamfered limestone bar, w across x, h tall, L along z, base at y 0: a 45 degree chamfer on every edge, never a rounded primitive */
+  const chamfer = (w, h, L, b, mat) => { const sh = new THREE.Shape(); sh.moveTo(-w / 2 + b, b); sh.lineTo(w / 2 - b, b); sh.lineTo(w / 2 - b, h - b); sh.lineTo(-w / 2 + b, h - b); sh.closePath();
+    const g = new THREE.ExtrudeGeometry(sh, { depth: L - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 1 }); g.translate(0, 0, -(L - 2 * b) / 2);
+    const m = new THREE.Mesh(g, mat); m.userData.txBevel = false; return m; };
+  /* ---- THE TRAY: slab, outer frame, mullions, grout beds, the four cells ---- */
+  const tray = new THREE.Group();
+  const INNER = SIDE * CELL + (SIDE - 1) * MW, OUTER = INNER + 2 * FW;
+  { const slab = TXT.roundedBox(OUTER, BASE_T, OUTER, 0.012, limeD); slab.position.y = BASE_T / 2; tray.add(slab);
+    const bed = TXT.roundedBox(INNER + 0.004, 0.004, INNER + 0.004, 0.001, grout); bed.position.y = BASE_T + 0.002; tray.add(bed);
+    const TOP = BASE_T + MH;
+    /* the outer frame: four rounded limestone bars */
+    for (const s of [-1, 1]) {
+      const a = chamfer(FW, MH + 0.006, OUTER, 0.009, lime); a.rotation.y = Math.PI / 2; a.position.set(0, BASE_T, s * (INNER / 2 + FW / 2)); tray.add(a);
+      const b = chamfer(FW, MH + 0.006, INNER + 0.002, 0.009, lime); b.position.set(s * (INNER / 2 + FW / 2), BASE_T, 0); tray.add(b); }
+    /* the mullions between the cells, SIDE - 1 each way */
+    for (let k = 1; k < SIDE; k++) { const p = -INNER / 2 + k * CELL + (k - 0.5) * MW;
+      const a = chamfer(MW, MH, INNER, 0.008, lime); a.position.set(p, BASE_T, 0); tray.add(a);
+      const b = chamfer(MW, MH, INNER, 0.008, lime); b.rotation.y = Math.PI / 2; b.position.set(0, BASE_T + 0.0005, p); tray.add(b); }
+    /* a rounded stone boss where the mullions cross */
+    { const boss = chamfer(MW * 1.5, MH + 0.006, MW * 1.5, 0.01, lime); boss.position.set(0, BASE_T, 0); tray.add(boss); } }
+
+  const cellCentre = (k) => { const ci = k % SIDE, cj = Math.floor(k / SIDE); return [-INNER / 2 + CELL / 2 + ci * (CELL + MW), -INNER / 2 + CELL / 2 + cj * (CELL + MW)]; };
+  const tiles = { }; let cellsDrawn = 0;
+  TASKS.forEach((task, k) => {
+    const [cx0, cz0] = cellCentre(k); cellsDrawn++;
+    for (const t of BUILD[task]()) { const key = t[6] + '|' + t[7]; (tiles[key] = tiles[key] || []).push([t[0] + cx0, t[1] + cz0, t[2], t[3], t[4], t[5], t[8]]); }
+  });
+  if (cellsDrawn !== FIG.task_count) throw new Error('the tray draws ' + cellsDrawn + ' cells, FIG.task_count is ' + FIG.task_count);
+  const Y0 = BASE_T + 0.004, mtx = new THREE.Matrix4(), col = new THREE.Color(), rims = [];
+  for (const key in tiles) { const [gk, mk] = key.split('|'), list = tiles[key];
+    const im = new THREE.InstancedMesh(G[gk], M[mk], list.length);
+    list.forEach((t, n) => { mtx.makeScale(t[2], t[4], t[3]); mtx.setPosition(t[0], Y0, t[1]); im.setMatrixAt(n, mtx);
+      col.setRGB(t[5][0], t[5][1], t[5][2], THREE.SRGBColorSpace); im.setColorAt(n, col); if (t[6]) rims.push(t); });
+    im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; im.castShadow = true; im.receiveShadow = true; im.userData.txBevel = false; tray.add(im); }
+  /* INPAINTING: the deck's own model, the same picture at the same pitch, the predicted block cut to the grout and filled
+   * again with solid tiles in the creek's own colours, set proud by `rise`, each with its ember rim */
+  { const [cx0, cz0] = cellCentre(0), f = K.make('pixel_tile_field', { cols: NT, rows: NT, pitch: PITCH, t: 1, seed: 7, hole: PB, predicted: PB, rise: 0.0045, heightMin: 0.004, heightMax: 0.011, glaze: 0.6 });
+    /* the field's rim plates sit across each tile's top; sink and widen them so each predicted tile shows its own creek colour inside an ember ring */
+    f.traverse((m) => { if (m.isInstancedMesh && m.material && m.material.name === 'cp-accent') { const q = new THREE.Matrix4(), ps = new THREE.Vector3(), qu = new THREE.Quaternion(), sc = new THREE.Vector3();
+      for (let n = 0; n < m.count; n++) { m.getMatrixAt(n, q); q.decompose(ps, qu, sc); ps.y -= 0.0022; sc.set(1.2, 2.2, 1.2); q.compose(ps, qu, sc); m.setMatrixAt(n, q); } m.instanceMatrix.needsUpdate = true; } });
+    if (f.userData.cols !== NT || f.userData.pitch !== PITCH) throw new Error('the inpainting field is not the cell grid');
+    f.position.set(cx0, BASE_T - 0.002, cz0); tray.add(f);
+    let accented = 0; f.traverse((m) => { if (m.isMesh && m.material && m.material.name === 'cp-accent') accented += m.count || 1; });
+    if (accented !== (PB[2] - PB[0] + 1) * (PB[3] - PB[1] + 1)) throw new Error('the ember rims ' + accented + ' tiles, the predicted block is not that size'); }
+  tray.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  TXT.add(R, tray);
+  TXT.contact(R, tray, { opacity: 0.6, grit: false });
+
+  /* ---- THE CAMERA: high raked three quarter, square to the tray, pulled back until the tray fits the frame's width ---- */
+  const centre = [0, BASE_T, 0], EL = 56 * Math.PI / 180;
+  let dist = 2.2;
+  const typeB = document.querySelector('.dek').getBoundingClientRect().bottom;
+  for (let it = 0; it < 60; it++) {
+    const from = [0, centre[1] + dist * Math.sin(EL), dist * Math.cos(EL)];
+    TXT.frame(R, { fov: FOV, from, look: centre }); CH.aim(THREE, R, TXT, from, centre, MARK[0], MARK[1], FOV);
+    const rc = CH.rectOf(THREE, R, tray, 0); if (rc[2] <= 980 && rc[1] + rc[3] <= 1150 && rc[1] >= typeB + 60) break; dist += 0.03; }
+  const trayRect = CH.rectOf(THREE, R, tray, 0); document.body.dataset.heroRect = trayRect.map(Math.round).join(',');
+  const dek = document.querySelector('.dek'), typeBottom = dek.getBoundingClientRect().bottom;
+  if (trayRect[1] < typeBottom + 12) throw new Error('the tray runs into the type: ' + Math.round(trayRect[1]) + ' < ' + Math.round(typeBottom));
+  /* the bench's far edge: solved so it crosses the frame in the quiet between the dek and the tray, never through a glyph */
+  { const want = (typeBottom + trayRect[1]) / 2; let lo = -3, hi = -OUTER / 2 - 0.02;
+    for (let it = 0; it < 40; it++) { const m = (lo + hi) / 2, y = CH.project(THREE, R, [0, 0, m])[1]; if (y < want) lo = m; else hi = m; }
+    const yEdge = CH.project(THREE, R, [0, 0, lo])[1]; if (yEdge < typeBottom + 10) throw new Error('the bench edge strikes the dek: ' + Math.round(yEdge));
+    placeBench(lo); document.body.dataset.benchEdge = Math.round(yEdge); }
+
+  /* ---- the pills: each task's name on its cell's far inner corner ---- */
+  TASKS.forEach((task, k) => { const [cx0, cz0] = cellCentre(k), el = document.getElementById('lab' + k);
+    const q = CH.project(THREE, R, [cx0 - CELL / 2 + 0.012, BASE_T + 0.02, cz0 - CELL / 2 + 0.012]);
+    el.style.left = Math.round(q[0]) + 'px'; el.style.top = Math.round(q[1]) + 'px'; });
+
+  /* ---- the light: the frame's own low key from the left, a warm bounce off the limestone, a cool rim from behind ---- */
+  TXT.deckRig(R, CH.rigSpec(W, 2.4, 4096), Object.assign(CH.rigOpts([0, 0.05, 0], { distance: 6, shadowFar: 14, normalBias: 0.002 }), { light: KEY }));
+  CH.unacne(R, 0.002);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.shadow.radius = 3; });
+  { const bounce = new THREE.PointLight(0xfff0c8, 0.6, 3, 2); bounce.position.set(0.6, 0.5, 1.0); R.scene.add(bounce); }
+
+  CH.follow();
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.28, height: 200 });
+  CH.seat(cx, { a: 0.3, fade: 140 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

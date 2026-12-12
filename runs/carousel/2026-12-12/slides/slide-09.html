@@ -1,0 +1,257 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-12, frame 9 of 9, WHERE IT WENT (the close). The cover's Hill Country creek, whole: a live oak over a clear
+     limestone pool, a person seen three quarters away sitting on the near limestone ledge with an unbranded phone whose screen is
+     dark glass, FIG.papers bound papers fanned on the stone beside them. Out in the shallows the block that hovered over the water
+     on the cover has settled flush into it, its glazed tiles taking the water's own colour, traced once by a predicted ember
+     hairline (the pixels the model predicted rather than saw). No interface, logo, camera bar or likeness; no legible text or
+     numeral in the art. The type sits low over the open water on the left. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:770px; width:560px; text-align:left">Google noticed the paper. Rout went on to join Google DeepMind.</h1>
+<p class="dek" data-follow="20" style="left:74px; width:520px; font-size:24px; line-height:1.36; text-align:left">Google researchers first invited him for a summer internship. The collaboration produced four co-authored papers, and Shakkottai now directs UT Austin's Center for Generative AI. The code is public on GitHub for anyone to read.</p>
+<script>window.FIG = {"papers": 4};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-12-creekpixels-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 42;
+const KEY = { az: 35, el: 34 };
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Where it went", counter: "09 / 09", src: "c18 c21 c16 c22 c14", fit: { min: 44, max: 58, maxLines: 4 } });
+
+  /* the figure this frame draws: one bound paper on the stone for each co-authored paper */
+  const FIG = window.FIG;
+  if (Object.keys(FIG).length !== 1 || !Number.isInteger(FIG.papers) || FIG.papers < 1 || FIG.papers > 12) throw new Error('frame 9 carries exactly FIG.papers, a positive integer');
+  const PAPERS = FIG.papers;
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.03, far: 1500, fog: 0.007, exposure: 1.0 });
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2win, { zenith: 0x0e66d0, horizon: 0x7cccf4 }));
+  TXT.ground(R, { surface: 'grass', color: 0x6f8040, size: 900, tile: 6, seed: 1212 });
+
+  /* ---------------- the creek, and where its channel runs at the near pool ---------------- */
+  const creek = K.make('creek', { length: 60, width: 34, bed: 11, bank: 1.6, water: 'full', seed: 12, ground: 0x7f9a44 });
+  TXT.add(R, creek);
+  const hAt = creek.userData.heightAt;
+  /* the comal colour: the kit's water sheet is a grey green, this creek is spring fed teal over pale rock */
+  creek.traverse((m) => { if (!m.isMesh) return; const ca = m.geometry.attributes.color; if (!ca || ca.itemSize !== 4) return;
+    const deep = new THREE.Color(0x1688b4), sh = new THREE.Color(0x3cc8cc), c = new THREE.Color();
+    for (let i = 0; i < ca.count; i++) { const a = ca.getW(i); c.copy(sh).lerp(deep, Math.min(1, Math.max(0, (a - 0.18) / 0.5))); ca.setXYZ(i, c.r, c.g, c.b); if (a > 0.05) ca.setW(i, Math.max(a, 0.9)); } ca.needsUpdate = true; });
+  let C0 = 0, lo = 1e9; for (let x = -12; x <= 12; x += 0.1) { const y = hAt(x, 0); if (y < lo) { lo = y; C0 = x; } }
+  const WL = 0.62;    /* the kit's full water level */
+  document.body.dataset.channel = C0.toFixed(2) + ',' + lo.toFixed(2);
+
+  /* ---------------- materials ---------------- */
+  const limeTex = (seed, base, a, b) => CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    const r = CH.rng(seed); g.fillStyle = base; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 1600; k++) { const x = r() * w, y = r() * h, rr = 4 + r() * 30, gr = g.createRadialGradient(x, y, 0, x, y, rr), c = r() < 0.55 ? a : b;
+      gr.addColorStop(0, 'rgba(' + c + ',' + (0.05 + r() * 0.14).toFixed(2) + ')'); gr.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+    for (let k = 0; k < 12000; k++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? a : b) + ',' + (0.12 + r() * 0.3).toFixed(2) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
+    for (let k = 0; k < 18; k++) { g.strokeStyle = 'rgba(' + a + ',0.16)'; g.lineWidth = 1 + r() * 2; g.beginPath(); let x = r() * w, y = r() * h; g.moveTo(x, y); for (let j = 0; j < 7; j++) { x += (r() - 0.5) * 160; y += (r() - 0.5) * 30; g.lineTo(x, y); } g.stroke(); } });
+  const lime = new THREE.MeshStandardMaterial({ name: 'austin-limestone-concrete', color: 0xffffff, map: limeTex(31, '#d9ccb2', '118,96,120', '250,242,226'), roughness: 0.84 });
+  const limeWet = new THREE.MeshStandardMaterial({ name: 'wet-limestone-concrete', color: 0xffffff, map: limeTex(32, '#c9bda4', '120,110,140', '236,226,206'), roughness: 0.45 });
+
+  /* a limestone ledge, a stack of slabs with broken, rounded edges: displaced rounded boxes */
+  /* the stone's sides: bedding planes of Glen Rose limestone, horizontal strata with pits, darker and violet in the shade */
+  const strataTex = (seed) => CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    const r = CH.rng(seed); g.fillStyle = '#c8b898'; g.fillRect(0, 0, w, h);
+    let y = 0; while (y < h) { const bh = 10 + r() * 46, c = r(); g.fillStyle = c < 0.33 ? 'rgba(150,120,140,0.35)' : c < 0.66 ? 'rgba(236,222,196,0.4)' : 'rgba(176,150,112,0.35)'; g.fillRect(0, y, w, bh);
+      g.fillStyle = 'rgba(96,80,120,0.45)'; g.fillRect(0, y + bh - 2, w, 2 + r() * 2); y += bh; }
+    for (let k = 0; k < 900; k++) { g.fillStyle = 'rgba(80,66,104,' + (0.2 + r() * 0.4).toFixed(2) + ')'; const x = r() * w, yy = r() * h, rr = 1 + r() * 4; g.beginPath(); g.ellipse(x, yy, rr * 1.6, rr, 0, 0, 6.3); g.fill(); }
+    for (let k = 0; k < 9000; k++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? '255,248,230' : '110,96,120') + ',' + (0.1 + r() * 0.25).toFixed(2) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); } });
+  /* the stone's top: pale weathered limestone with pits, fossil dots and lichen */
+  const topTex = (seed) => CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    const r = CH.rng(seed); g.fillStyle = '#ddd0b4'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 1400; k++) { const x = r() * w, y = r() * h, rr = 6 + r() * 40, gr = g.createRadialGradient(x, y, 0, x, y, rr), c = r(), col = c < 0.4 ? '150,130,150' : c < 0.8 ? '250,242,222' : '196,170,118';
+      gr.addColorStop(0, 'rgba(' + col + ',' + (0.08 + r() * 0.18).toFixed(2) + ')'); gr.addColorStop(1, 'rgba(' + col + ',0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+    for (let k = 0; k < 700; k++) { const x = r() * w, y = r() * h, rr = 1.5 + r() * 5; g.fillStyle = 'rgba(92,76,116,' + (0.3 + r() * 0.4).toFixed(2) + ')'; g.beginPath(); g.arc(x, y, rr, 0, 6.3); g.fill(); g.fillStyle = 'rgba(255,250,236,0.5)'; g.beginPath(); g.arc(x - rr * 0.4, y - rr * 0.4, rr * 0.5, 0, 6.3); g.fill(); }
+    for (let k = 0; k < 60; k++) { const x = r() * w, y = r() * h; for (let j = 0; j < 30; j++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? '170,180,110' : '214,180,96') + ',0.5)'; g.beginPath(); g.arc(x + (r() - 0.5) * 30, y + (r() - 0.5) * 30, 1 + r() * 4, 0, 6.3); g.fill(); } }
+    for (let k = 0; k < 10; k++) { g.strokeStyle = 'rgba(90,74,110,0.45)'; g.lineWidth = 1 + r() * 1.5; g.beginPath(); let x = r() * w, y = r() * h; g.moveTo(x, y); for (let j = 0; j < 8; j++) { x += (r() - 0.5) * 120; y += (r() - 0.5) * 120; g.lineTo(x, y); } g.stroke(); }
+    for (let k = 0; k < 16000; k++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? '255,250,236' : '120,104,128') + ',' + (0.1 + r() * 0.25).toFixed(2) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); } });
+  const hashN = (x, y, sd) => { const s = Math.sin(x * 127.1 + y * 311.7 + sd * 74.7) * 43758.5453; return s - Math.floor(s); };
+  const vnoise = (x, y, sd) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    const a = hashN(xi, yi, sd), b = hashN(xi + 1, yi, sd), c = hashN(xi, yi + 1, sd), d = hashN(xi + 1, yi + 1, sd); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
+  const fbm2 = (x, y, sd) => vnoise(x, y, sd) * 0.55 + vnoise(x * 2.1, y * 2.1, sd + 3) * 0.28 + vnoise(x * 4.3, y * 4.3, sd + 7) * 0.17;
+  /* a limestone slab: a finely divided box whose top is weathered (pits, a dished surface) and whose edges are broken and
+     chamfered by erosion, the sides cut back unevenly along the bedding */
+  function slab(w, h, d, seed, tint) {
+    const geo = new THREE.BoxGeometry(w, h, d, Math.ceil(w * 36), Math.max(3, Math.ceil(h * 24)), Math.ceil(d * 36)), p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) { let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+      const ex = w / 2 - Math.abs(x), ez = d / 2 - Math.abs(z), edge = Math.min(ex, ez), ty = (y + h / 2) / h;
+      /* erosion pulls the sides in, more near the top, in a ragged outline */
+      const bite = (0.03 + 0.06 * fbm2(x * 2.2 + z * 2.2, y * 6, seed)) * (0.4 + 0.6 * ty);
+      if (edge < 0.001) { const sx = Math.abs(x) >= w / 2 - 1e-4 ? Math.sign(x) : 0, sz = Math.abs(z) >= d / 2 - 1e-4 ? Math.sign(z) : 0; x -= sx * bite; z -= sz * bite; }
+      if (y > h / 2 - 1e-4) {
+        const pit = Math.max(0, fbm2(x * 6, z * 6, seed + 11) - 0.62) * 0.09;
+        const roll = Math.max(0, 0.09 - edge) / 0.09; 
+        y += (fbm2(x * 1.6, z * 1.6, seed + 5) - 0.5) * 0.035 - pit - roll * roll * (0.05 + 0.05 * fbm2(x * 4, z * 4, seed + 2));
+      }
+      p.setXYZ(i, x, y, z); }
+    geo.computeVertexNormals();
+    const side = new THREE.MeshStandardMaterial({ name: 'limestone-ledge-side-concrete', color: new THREE.Color(tint).multiplyScalar(0.95), map: strataTex(seed), roughness: 0.86 });
+    const top = new THREE.MeshStandardMaterial({ name: 'limestone-ledge-top-concrete', color: tint, map: topTex(seed + 1), roughness: 0.8 });
+    const m = new THREE.Mesh(geo, [side, side, top, side, side, side]); m.userData.txBevel = false; m.castShadow = true; m.receiveShadow = true; return m;
+  }
+  const LX = C0 + 3.2, LZ = 0.6;                 /* the ledge stands on the pool's right side */
+  const bedY = Math.min(hAt(LX, LZ), WL - 0.2);
+  const TOPY = WL + 0.55;                        /* the shelf top: half a metre above the water */
+
+  /* ---------------- THE LEDGE: one bedded limestone shelf, three beds with sharp fractured edges ---------------- */
+  /* its outline in plan (ledge local x, z), fractured: a jagged perimeter with notches where blocks have broken away */
+  function outline(seed, grow) {
+    const r = CH.rng(seed), pts = [], X0 = -1.0, X1 = 1.7, Z0 = -1.5, Z1 = 0.9, per = [];
+    const add = (x, z, nx, nz) => { const j = (r() - 0.5) * 0.09 + (r() < 0.12 ? -0.12 * r() : 0); per.push([x + nx * (j + grow), z + nz * (j + grow)]); };
+    for (let t = 0; t <= 1; t += 0.06) add(X0 + (X1 - X0) * t, Z0, 0, -1);
+    for (let t = 0.06; t <= 1; t += 0.06) add(X1, Z0 + (Z1 - Z0) * t, 1, 0);
+    for (let t = 0.06; t <= 1; t += 0.06) add(X1 - (X1 - X0) * t, Z1, 0, 1);
+    for (let t = 0.06; t < 1; t += 0.06) add(X0, Z1 - (Z1 - Z0) * t, -1, 0);
+    return per;
+  }
+  const limeTop = (seed) => { const t = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    const r = CH.rng(seed); g.fillStyle = '#e4dccb'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 2200; k++) { const x = r() * w, y = r() * h, rr = 8 + r() * 50, gr = g.createRadialGradient(x, y, 0, x, y, rr), c = r(), col = c < 0.5 ? '176,166,196' : c < 0.85 ? '255,252,244' : '214,200,170';
+      gr.addColorStop(0, 'rgba(' + col + ',' + (0.08 + r() * 0.16).toFixed(2) + ')'); gr.addColorStop(1, 'rgba(' + col + ',0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+    for (let k = 0; k < 500; k++) { const x = r() * w, y = r() * h, rr = 1.5 + r() * 4.5; g.fillStyle = 'rgba(104,88,136,' + (0.3 + r() * 0.35).toFixed(2) + ')'; g.beginPath(); g.arc(x, y, rr, 0, 6.3); g.fill(); g.fillStyle = 'rgba(255,253,246,0.55)'; g.beginPath(); g.arc(x - rr * 0.4, y - rr * 0.4, rr * 0.45, 0, 6.3); g.fill(); }
+    for (let k = 0; k < 16000; k++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? '255,253,246' : '128,116,150') + ',' + (0.08 + r() * 0.22).toFixed(2) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); } }, [0.6, 0.6]); return t; };
+  const limeSide = (seed, base, wet) => CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    const r = CH.rng(seed); g.fillStyle = base; g.fillRect(0, 0, w, h);
+    let y = 0; while (y < h) { const bh = 6 + r() * 30; g.fillStyle = r() < 0.5 ? 'rgba(120,104,150,0.22)' : 'rgba(255,250,240,0.25)'; g.fillRect(0, y, w, bh); g.fillStyle = 'rgba(88,70,120,0.5)'; g.fillRect(0, y + bh - 1.5, w, 1.5); y += bh; }
+    for (let k = 0; k < 700; k++) { g.fillStyle = 'rgba(84,68,116,' + (0.25 + r() * 0.4).toFixed(2) + ')'; g.beginPath(); g.ellipse(r() * w, r() * h, 1 + r() * 5, 1 + r() * 2, 0, 0, 6.3); g.fill(); }
+    if (wet) for (let k = 0; k < 40; k++) { g.fillStyle = 'rgba(60,110,96,0.25)'; g.fillRect(r() * w, 0, 2 + r() * 8, h * (0.3 + r() * 0.7)); }
+    for (let k = 0; k < 7000; k++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? '255,250,240' : '96,84,120') + ',' + (0.1 + r() * 0.25).toFixed(2) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); } }, [1.2, 1.2]);
+  function bed(seed, grow, y0, y1, topMat, sideMat) {
+    const sh = new THREE.Shape(); outline(seed, grow).forEach((q, i) => i ? sh.lineTo(q[0], -q[1]) : sh.moveTo(q[0], -q[1]));
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: y1 - y0, bevelEnabled: false, steps: 1 }); geo.rotateX(-Math.PI / 2); geo.translate(0, y0, 0);
+    const m = new THREE.Mesh(geo, [topMat, sideMat]); m.userData.txBevel = false; m.castShadow = true; m.receiveShadow = true; return m;
+  }
+  const ledge = new THREE.Group();
+  { const top = new THREE.MeshStandardMaterial({ name: 'limestone-shelf-top-concrete', color: 0xdcd6ce, map: limeTop(401), roughness: 0.82 });
+    const side = new THREE.MeshStandardMaterial({ name: 'limestone-shelf-bed-concrete', color: 0xffffff, map: limeSide(402, '#e2dbcc', false), roughness: 0.86 });
+    const side2 = new THREE.MeshStandardMaterial({ name: 'limestone-shelf-bed2-concrete', color: 0xffffff, map: limeSide(403, '#d6cfc4', false), roughness: 0.86 });
+    const wet = new THREE.MeshStandardMaterial({ name: 'wet-limestone-band-concrete', color: 0xffffff, map: limeSide(404, '#8f8aa4', true), roughness: 0.28 });
+    ledge.add(bed(11, 0.10, bedY - 0.2, WL + 0.07, wet, wet));                 /* the wet bed at the waterline, darker, standing proud */
+    ledge.add(bed(12, -0.05, WL + 0.07, TOPY - 0.2, side2, side2));          /* a recessed bed under the top: the strata step back */
+    ledge.add(bed(13, 0.0, TOPY - 0.2, TOPY, top, side));                   /* the top bed, its edge overhanging a little */
+  }
+  ledge.position.set(LX, 0, LZ); TXT.add(R, ledge);
+  { /* contact at the water: a soft violet shadow where the shelf stands in the creek */
+    const occ = CH.canvasTex(THREE, 512, 512, (g, w, h) => { g.filter = 'blur(16px)'; g.fillStyle = 'rgba(54,30,104,0.75)'; g.beginPath();
+      outline(11, 0.16).forEach((q, i) => { const x = (q[0] + 2) / 5 * w, y = (q[1] + 2.2) / 5 * h; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fill(); });
+    const m = new THREE.MeshBasicMaterial({ name: 'shelf-water-contact', map: occ, transparent: true, depthWrite: false }); m.userData.txSurface = false;
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(5, 5), m); pl.rotation.x = -Math.PI / 2; pl.position.set(LX - 2 + 2.5, WL + 0.004, LZ - 2.2 + 2.5); pl.renderOrder = 3; R.scene.add(pl); }
+
+  /* ---------------- the person: three quarters away, on the shelf's lip, an unbranded dark phone in the left hand ---------------- */
+  const EDGE = [LX - 0.85, LZ - 0.2];
+  const probe = K.make('person', { role: 'resident', pose: 'sit_read', seed: 21, hat: 'none', hands: [[0.05, 0.9, 0.3], null] });
+  const hipY = probe.userData.attach.hip[1];
+  const who = K.make('person', { role: 'resident', pose: 'sit_read', seed: 21, hat: 'none', shirt: 0x4f6fe0, trousers: 0x23365e, hands: [[0.17, hipY + 0.3, 0.27], null] });
+  const A = who.userData.attach;
+  const ph = K.make('phone_slab'); ph.scale.setScalar(1.15);
+  ph.position.set(A.hands[0].reached[0] - 0.02, A.hands[0].reached[1] - 0.08, A.hands[0].reached[2] + 0.015);
+  ph.rotation.set(-1.15, Math.PI - 0.35, 0.1); who.add(ph);
+  const RY = Math.PI + 0.35;                     /* facing downstream to the settled block in the water, away from the lens */
+  who.rotation.y = RY; who.position.set(EDGE[0], TOPY - A.seat[1], EDGE[1]);
+  TXT.add(R, who);
+  { /* a cool rim on the phone's edge so the dark slab reads against the shirt */
+    const rim = new THREE.SpotLight(0xd8f4ff, 6, 3, 0.25, 0.6, 2); who.updateMatrixWorld(true); const pw = new THREE.Vector3(); ph.getWorldPosition(pw);
+    rim.position.set(pw.x - 0.8, pw.y + 0.9, pw.z - 0.9); rim.target.position.copy(pw); R.scene.add(rim); R.scene.add(rim.target); }
+
+  /* ---------------- the papers: FIG.papers bound papers fanned on the shelf at their side ---------------- */
+  const covers = [0x2b4fb8, 0x2fa58a, 0x7a52c8, 0xf2c25e, 0x1478c8, 0xe86a8a];
+  const papers = [];
+  for (let i = 0; i < PAPERS; i++) {
+    const b = K.make('bound_transcript', { face: 'down', back: covers[i % covers.length], leaves: 0.018, curl: 0.2, seed: 90 + i });
+    b.rotation.y = RY + 0.9 - i * 0.38;
+    b.position.set(LX - 0.4 + i * 0.1, TOPY + i * 0.02 + 0.002, LZ + 0.15 + i * 0.05);
+    TXT.add(R, b); papers.push(b);
+  }
+  if (papers.length !== FIG.papers) throw new Error('the shelf carries ' + papers.length + ' papers, FIG.papers is ' + FIG.papers);
+
+  /* ---------------- the settled block: glazed tiles flush in the water where the person looks, one lit ember tube round it ---------------- */
+  const BC = 18, BR = 14, PITCH = 0.17, FW = [Math.sin(RY), Math.cos(RY)], BD = 2.9;
+  const BCEN = [EDGE[0] + FW[0] * BD, EDGE[1] + FW[1] * BD];
+  const blk = new THREE.Group();
+  { const s = PITCH * 0.93, geo = TXT.roundedBox(s, 0.03, s, 0.008, new THREE.MeshPhysicalMaterial()).geometry;
+    const mat = new THREE.MeshPhysicalMaterial({ name: 'glazed-tile-ceramic', color: 0xffffff, roughness: 0.07, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.35 });
+    const mesh = new THREE.InstancedMesh(geo, mat, BC * BR), m4 = new THREE.Matrix4(), col = new THREE.Color();
+    let k = 0;
+    for (let j = 0; j < BR; j++) for (let i = 0; i < BC; i++) {
+      /* the tiles carry the creek photograph's own water, the band of CH.picture below the ledges */
+      const c = CH.picture((i + 0.5) / BC, 0.74 + 0.26 * (j + 0.5) / BR);
+      col.setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace); col.offsetHSL(0, 0.05, ((i * 7 + j * 13) % 5 - 2) * 0.025);
+      m4.makeTranslation(-BC * PITCH / 2 + (i + 0.5) * PITCH, WL - 0.012, -BR * PITCH / 2 + (j + 0.5) * PITCH);
+      mesh.setMatrixAt(k, m4); mesh.setColorAt(k, col); k++; }
+    mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true; mesh.receiveShadow = true; mesh.userData.txBevel = false;
+    blk.add(mesh);
+    const w = BC * PITCH + 0.03, d = BR * PITCH + 0.03, rc = 0.05, pts = [];
+    for (let q = 0; q < 4; q++) { const cxq = (q === 0 || q === 3 ? 1 : -1) * (w / 2 - rc), czq = (q < 2 ? 1 : -1) * (d / 2 - rc), a0 = q * Math.PI / 2;
+      for (let t = 0; t <= 8; t++) { const a = a0 + t / 8 * Math.PI / 2; pts.push(new THREE.Vector3(cxq + Math.cos(a) * rc, WL + 0.01, czq + Math.sin(a) * rc)); } }
+    const curve = new THREE.CatmullRomCurve3(pts, true, 'catmullrom', 0.1);
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 400, 0.02, 14, true), CH.accentMat(K)); tube.userData.txBevel = false; tube.castShadow = true; blk.add(tube);
+    blk.rotation.y = RY; blk.position.set(BCEN[0], 0, BCEN[1]); R.scene.add(blk); }
+
+  /* ---------------- the live oaks along both banks ---------------- */
+  { const oak = K.make('live_oak', { height: 8.5, spread: 17, seed: 4 }); const ox = C0 + 9.5, oz = -6.5; oak.position.set(ox, hAt(ox, oz), oz); oak.rotation.y = 0.6; TXT.add(R, oak);
+    [[-11, -22, 9, 7, 13], [-15, -34, 11, 8, 15], [10, -30, 13, 7.5, 14], [2, -48, 15, 8, 16], [-6, -55, 17, 7, 14], [16, -46, 19, 8, 15], [-22, -18, 21, 6.5, 12], [-30, -40, 23, 8, 16], [28, -38, 25, 8, 16], [-12, -70, 27, 9, 18], [12, -72, 29, 9, 18], [30, -65, 31, 8, 16], [-34, -62, 33, 8, 16], [0, -90, 35, 9, 20], [-11, -30, 37, 6, 11], [11, -27, 39, 6.5, 12], [-13, -42, 41, 7, 13], [20, -24, 43, 7, 13], [-10, -8, 45, 7.5, 14]].forEach((t) => {
+      const o2 = K.make('live_oak', { height: t[3], spread: t[4], seed: t[2] }); const qx = C0 + t[0], qz = t[1]; o2.position.set(qx, qz > -29 ? hAt(qx, qz) : 0, qz); o2.rotation.y = t[2]; TXT.add(R, o2); }); }
+
+  papers.forEach((b) => TXT.contact(R, b, { opacity: 0.55, grit: false }));
+  TXT.scatter(R, { kind: 'grass', area: [C0 - 60, -110, C0 + 60, -28], count: 9000, scale: [0.4, 0.9], colors: [0x8a9a48, 0x9aa852, 0x7a8a40, 0xb0b060], seed: 61, near: false });
+
+  /* ---------------- the camera: a search over stances behind the person for the one that seats the block in the middle third,
+     large, the person on the right, the shelf's water edge clear of the type, and quiet water low left ---------------- */
+  const PP = [EDGE[0], TOPY + 0.55, EDGE[1]], BW = [BCEN[0], WL, BCEN[1]];
+  const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map((q) => { const hx = q[0] * BC * PITCH / 2, hz = q[1] * BR * PITCH / 2; return [BCEN[0] + hx * Math.cos(RY) + hz * Math.sin(RY), WL, BCEN[1] - hx * Math.sin(RY) + hz * Math.cos(RY)]; });
+  const BACK = [-FW[0], -FW[1]], RT = [Math.cos(RY), -Math.sin(RY)];
+  let best = null;
+  for (let dist = 2.0; dist <= 5.5; dist += 0.25) for (let sd = -1.5; sd <= 2.5; sd += 0.25) for (let hh = 0.7; hh <= 2.4; hh += 0.15) {
+    const from = [PP[0] + BACK[0] * dist - RT[0] * sd, TOPY + hh, PP[2] + BACK[1] * dist - RT[1] * sd];
+    CH.aim(THREE, R, TXT, from, BW, 470, 600, FOV);
+    const P = CH.project(THREE, R, PP), cs = corners.map((c) => CH.project(THREE, R, c));
+    const bx0 = Math.min(...cs.map((c) => c[0])), bx1 = Math.max(...cs.map((c) => c[0])), by0 = Math.min(...cs.map((c) => c[1])), by1 = Math.max(...cs.map((c) => c[1]));
+    const E = CH.project(THREE, R, [LX - 1.0, TOPY, LZ + 0.9]);
+    R.camera.updateMatrixWorld(true); const fw = new THREE.Vector3(); R.camera.getWorldDirection(fw); fw.y = 0; fw.normalize();
+    const Hy = CH.project(THREE, R, [from[0] + fw.x * 4000, 0, from[2] + fw.z * 4000])[1];
+    let sc = (P[0] - 800) ** 2 + (P[1] - 720) ** 2 + 0.8 * (bx1 - bx0 - 600) ** 2 + 0.4 * (by1 - by0 - 170) ** 2 + 2 * (Hy - 330) ** 2;
+    const over = (v, lo, hi) => Math.max(0, lo - v) + Math.max(0, v - hi);
+    sc += 60 * (over(bx0, 64, 2000) ** 2 + over(by0, 380, 2000) ** 2 + over(by1, 0, 760) ** 2 + over(Hy, 200, 420) ** 2 + over(P[0], 0, 960) ** 2);
+    if (E[1] < 1350) sc += 60 * over(E[0], 600, 5000) ** 2;
+    if (!best || sc < best.sc) best = { sc, from, dims: [bx0, bx1, by0, by1].map(Math.round), P: P.map(Math.round), Hy: Math.round(Hy) };
+  }
+  CH.aim(THREE, R, TXT, best.from, BW, 470, 600, FOV);
+  document.body.dataset.cam = JSON.stringify(best);
+  if (best.dims[1] - best.dims[0] < 380) throw new Error('the settled block is under 380 px wide on the frame: ' + JSON.stringify(best));
+
+  /* ---------------- the light ---------------- */
+  TXT.deckRig(R, CH.rigSpec(W, 9, 4096), Object.assign(CH.rigOpts([LX - 2, 0.6, LZ - 1.5], { distance: 30, shadowFar: 80, normalBias: 0.01 }), { light: KEY }));
+  CH.unacne(R, 0.01);
+  TXT.weather(R, { grime: 0.25, height: 0.5 });
+
+  CH.follow();
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 180 });
+  CH.seat(cx, { sel: '#hook', a: 0.62, fade: 140 });
+  CH.seat(cx, { sel: '.dek', a: 0.45, fade: 100 });
+  CH.seat(cx, { sel: '.kick', a: 0.4, fade: 90 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

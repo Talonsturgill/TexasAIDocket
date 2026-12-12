@@ -265,7 +265,7 @@ claims: [c24, c25]
 type:
   kicker: "Filling the block"
   hook: "A 2023 preprint by the team reports beating earlier methods at block inpainting."
-  dek: "Rout, Caramanis, Dimakis and Shakkottai are among its authors on arXiv. The results are the authors' own account."
+  dek: "Rout, Caramanis, Dimakis and Shakkottai are among its authors on arXiv. The results are the authors' own account. The grey block stands in for earlier methods."
 job: "THE PREDICTION. Feel the missing part arrive. Know the team's 2023 arXiv preprint reports outperforming earlier posterior sampling methods on tasks including block inpainting, by its own account. c24 c25. Figure none. Picture: a 30 cm macro of ember rimmed tiles rising into the pit."
 numerals:
 - value: '2023'
