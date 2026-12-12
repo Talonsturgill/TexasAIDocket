@@ -258,8 +258,8 @@ slide: 5
 layout: FULL_BLEED
 primary_image:
   subject: "a macro at tile height inside the tile field, ember rimmed predicted tiles rising out of the pit already coloured to match the oak shadow and the water around them, the far rim in soft focus"
-  rect: [0, 300, 1080, 1050]
-  bleeds: [left, right, top, bottom]
+  rect: [0, 120, 1080, 1230]
+  bleeds: [left, right, bottom]
 accent: '#F6913E'
 claims: [c24, c25]
 type:
@@ -301,8 +301,8 @@ slide: 6
 layout: DIAGRAM
 primary_image:
   subject: "a two by two relief of the same block of the creek picture between raised limestone mullions, one cell inpainted with an ember hairline, one restyled in a ceramic glaze, one stepped into flat cartoon terraces, one streaked on its left half and sharp on its right"
-  rect: [0, 380, 1080, 940]
-  bleeds: [bottom]
+  rect: [0, 480, 1080, 720]
+  bleeds: [left, right]
 accent: '#F6913E'
 claims: [c11]
 type:
@@ -343,8 +343,8 @@ slide: 7
 layout: FIGURE_SCALE
 primary_image:
   subject: "a glass hourglass with turned live oak caps standing on a limestone block on a studio sweep, its sand mid run"
-  rect: [200, 260, 700, 1000]
-  bleeds: [bottom]
+  rect: [110, 350, 720, 690]
+  bleeds: []
 accent: 'none'
 claims: [c9, c10]
 type:
@@ -409,7 +409,7 @@ composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: "a machined stainless wye fitting cut away on its near side"
 art:
-  technique: "txthree, TXT.studio(R,{tone:'win'}), CH wye_fitting with FIG.framework_count inlets via TXT.lathe and TXT.tube, TXLOOK.css pills naming the inlets"
+  technique: "txthree, TXT.studio(R,{tone:'win'}), a cutaway wye built in the frame's own code with FIG.framework_count inlets, TXLOOK.css pills naming the inlets"
   why_this_technique: "BUILT TO TRAVEL. Feel that it was built to be picked up. Know the methods were built in PyTorch and JAX, which the department says helped them move into Google's pipeline, and Shakkottai says it became the top trending project on Hugging Face. c13 c15. Figure framework_count. Picture: a cutaway wye fitting, two inlets merging into one outlet."
   palette: win tone cerulean sky, butter key, teal fill, violet and navy shadows, never black; Austin limestone #EDE6D6, live oak green, comal creek blue #2A7A9E; predicted ember #F6913E for the pixels the model predicted rather than saw, only
   value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.

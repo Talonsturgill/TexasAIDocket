@@ -1,0 +1,62 @@
+{
+ "date": "2026-12-12",
+ "_note": "Every count or duration the deck states, with the claim it was quoted from or the code that computed it.",
+ "aggregates": [
+  {
+   "phrase": "Four tasks",
+   "slide": "slide-06.html",
+   "kind": "count",
+   "value": 4,
+   "computed_by": "compute.py task_count, the items of c11's list split on commas and the final and: inpainting, style transfer, cartoonization, motion-blur correction"
+  },
+  {
+   "phrase": "four image tasks",
+   "slide": "slide-06.html",
+   "kind": "count",
+   "value": 4,
+   "computed_by": "compute.py task_count, the items of c11's list"
+  },
+  {
+   "phrase": "30 seconds",
+   "slide": "slide-07.html",
+   "kind": "duration",
+   "value": 30,
+   "quoted_from": "c10",
+   "quote": "We were able to reduce it to 30 seconds, which means you can actually run it in the field, in real time.",
+   "note": "Shakkottai's own figure, quoted, never computed"
+  },
+  {
+   "phrase": "30 seconds",
+   "slide": "caption.txt",
+   "kind": "duration",
+   "value": 30,
+   "quoted_from": "c10",
+   "quote": "We were able to reduce it to 30 seconds, which means you can actually run it in the field, in real time.",
+   "note": "Shakkottai's own figure, quoted"
+  },
+  {
+   "phrase": "four co-authored papers",
+   "slide": "slide-09.html",
+   "kind": "count",
+   "value": 4,
+   "quoted_from": "c16",
+   "quote": "The collaboration produced four co-authored papers and contributed to the main themes of IFML,",
+   "note": "the source's own word, quoted"
+  },
+  {
+   "phrase": "five calendar years",
+   "slide": "slide-03.html",
+   "kind": "count",
+   "value": 5,
+   "computed_by": "compute.py calendar_years, the post's year (c2) minus the paper's year (c3) plus one, both years counted",
+   "note": "a count of calendar years 2022 to 2026 inclusive, not a span between dates"
+  },
+  {
+   "phrase": "Five slabs",
+   "slide": "slide-03.html",
+   "kind": "count",
+   "value": 5,
+   "computed_by": "compute.py calendar_years, one slab per calendar year"
+  }
+ ]
+}
