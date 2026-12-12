@@ -1,0 +1,72 @@
+{
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 6.8,
+   "why": "I read the current renders, not the stale PDF. Frames 3, 4, 6, 7 and 8 are built, lit, saturated pictures that pass the LOOK V2 test. Frame 3's five glass slabs go from noise to a tree, with a real contact base and hardware. Frame 4's orange-framed sunken block reads at feed size, and frame 7 now has a single hourglass filling about half the frame. Three frames pull the score down. On the cover (slide 1) the subject is small: the kneeling kit figure and the tile panel fill about a fifth of the frame each, with a big empty water foreground. Nothing in it says 'phone' or 'photo edit', so at 432 px it reads as a person by a creek. On slide 9 a stiff kit figure sits on a limestone ledge with long hair that reads as a woman, while the body text says 'invited him'. A reader will take that figure for Rout. Slide 5 is a soft oblique tile field. Its 'grey block' (a hump of rounded grey tiles on the left) does not read as 'earlier methods' without the caption, and a heavy green wash under the type acts as a plate. Slide 7 has dark teal blobs behind the c9 c10 pill, the site line and the body text, which smudge the cream ground. Slide 2 also uses stiff kit figures."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.3,
+   "why": "The spine holds: one blue-teal-cream palette, the same serif headline and mono counter, and orange as the accent on every frame for 'the filled or changed part' (1, 4, 5, 6, 9). The tile motif changes state across the deck: panel on 1, noise to tree on 3, a hole on 4, a fill on 5, four tile boards on 6, a stream of tiles on 8, a tile raft on 9. The creek on 1 returns on 9 as a bookend. Slide 7's hourglass on a sand plane is the one frame outside the tile vocabulary, and slide 2's lab interior also sits a little apart."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.8,
+   "why": "Every slide numeral traces. December 11th is c2, 2022 is c3, 30 is c10, the five slabs on 3 are figures.calendar_years (2022 to 2026 counted both ends, and I counted five slabs in the render), and 'four' on 6 and 9 is c11 and c16. Attribution is careful throughout: 'the department says', 'Shakkottai says', 'the authors' own account', and 'names Pixel phones and no single feature' (c23). The rejected list correctly refuses a Magic Eraser link. Three softer points. First, the headline fact rests on the university's own news post, with no Google-side corroboration. The deck says so but cannot fix it. Second, '2023' on slide 5 traces only to c24's claim text, not its quote, and there is no 2023 entry in figures.json. Third, slide 5's 'by the team' covers a six-author preprint; the body does correct this with 'among its authors'."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 5.5,
+   "why": "A Texan learns one thing: a UT Austin lab says its image math ended up in Pixel phones. They are never told which feature, by Google's own account, or what it does on their phone. No body decides anything, there is no deadline, and the only action is 'the code is public on GitHub' buried in slide 9's body. The close is about Rout's career, not the reader. The best stake in the deck, minutes to hours cut to 30 seconds on slide 7, is not tied to anything the reader does with their phone. This is a topic with a clean attribution trail, not a story a reader can act on."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 6.5,
+   "why": "The cover hook ('reached Google products, Pixel phones among them') earns a swipe, but its own body deflates it straight away ('names ... no single feature'). Slide 2 is a credits list of about 50 words in a narrow column and does not pay off the cover. Slides 3 to 5 build an explanation that turns on 4. Slide 7 is the strongest payoff and comes late. Slides 6 and 8 could be cut without loss. Slide 9 lands quietly on an internship and a job move."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 6.5,
+   "why": "The copy is clean and follows the house rules, but it reads as a careful rewrite of a department press release. 'The department says' or 'calls' appears on 2, 4 and 8, and 'says' runs throughout. There is nothing regional beyond 'Austin'. The caption's 'How much of a Pixel's photo editing runs on Austin math?' is the one line that sounds like a person, and the slides never reach that register."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "The voxel-tile image motif is a fresh concept for the deck's art. The familiar moves are the kit-figure lab interior on 2, the studio prop on 7 and the people-by-the-water bookends. I did not audit the last four decks beyond that."
+  }
+ ],
+ "weighted_score": 6.81,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Rebuild the cover and the close around the reader's own phone. On the cover, show a Pixel photo with a block filling in, labelled as what diffusion models can do per c12. Close on what a Texan can actually do (read the public GitHub code, follow item tx-2026-0423) rather than Rout's career move, so the deck has a concrete stake from end to end.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 1,
+   "problem": "The subject is under a fifth of the frame. A kneeling kit figure and a small tile panel sit in an empty water foreground, and nothing ties the picture to a phone or a photo edit at feed size.",
+   "fix": "Push the camera in so the tile panel is at least half the frame, and render it as a phone-shaped tile screen with the orange block being filled. Drop or shrink the figure to a hand at the edge."
+  },
+  {
+   "slide": 9,
+   "problem": "The kit figure has long hair and reads as a woman, while the body says 'invited him', so a reader takes it for Rout. The pose is stiff and the tile raft is small and half hidden behind the ledge.",
+   "fix": "Remove the figure or replace it with an unambiguous, unnamed silhouette. Make the orange-framed tile raft the subject, crossing the frame's right edge."
+  },
+  {
+   "slide": 5,
+   "problem": "The oblique tile field is soft at feed size. The 'grey block' does not read as earlier methods without the caption, and a heavy green wash under the headline acts as a plate.",
+   "fix": "Lower the camera to a side-by-side front view of a grey failed fill next to an orange good fill in one sharp row. Seat the type in the clean green field without the extra wash."
+  },
+  {
+   "slide": 7,
+   "problem": "Dark teal blobs behind the body text, the c9 c10 pill and the site line smudge the cream sand ground.",
+   "fix": "Swap the wash for the tone's light typeWash on this warm frame, or move the body text into the blue sky band at the top."
+  }
+ ]
+}

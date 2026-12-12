@@ -30,13 +30,13 @@ import * as THREE from '@@ASSETS@@/js/three.module.min.js';
 import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
-const FOV = 48;
+const FOV = 64;
 const KEY = { az: 122, el: 22 };               /* a low butter key from the front left: the far wall of each pit is lit, the askew tiles model */
 const COLS = 40, ROWS = 32, PITCH = 0.025, SEED = 7, HMIN = 0.006, HMAX = 0.014;
-const HOLE = [12, 16, 16, 24];                 /* THIS TEAM'S BLOCK: the trunk's foot, the light under the oak, the ledges, the creek's edge */
-const OLD = [19, 16, 23, 24];                  /* THE EARLIER METHOD'S BLOCK, the same rows beside it: light, ledges and creek */
+const HOLE = [11, 12, 16, 27];                 /* THIS TEAM'S BLOCK: oak leaf, the trunk, the light under the oak, the ledges and the creek */
+const OLD = [19, 12, 24, 27];                  /* THE EARLIER METHOD'S BLOCK, the same rows beside it: light, ledges and creek */
 const NEAR = 0.03, FAR = 8;                    /* the depth pass reads 1/z linearly between these */
-let FOCUS = 0.45; const TOL = 0.9, K_NEAR = 10, K_FAR = 7, CMAX = 40;   /* the lens, in dioptres and device px of blur sigma */
+let FOCUS = 0.3; const TOL = 1.4, K_NEAR = 3.5, K_FAR = 3, CMAX = 40;   /* the lens, in dioptres and device px of blur sigma */
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
@@ -50,7 +50,7 @@ window.renderReady = (async () => {
 
   /* ---------------- the studio: a short butter floor turning up into a deep cerulean wall just beyond the field ---------------- */
   { const P = TXLOOK.palette(CH.TONE);
-    TXT.studio(R, Object.assign(CH.studioOpts(), { d: 1.5, radius: 0.3, h: 2.2, wall: 0x1f86d6, top: P.skyTop, env: 0.5, hemi: 0.32 })); }
+    TXT.studio(R, Object.assign(CH.studioOpts(), { d: 1.5, radius: 0.3, h: 2.2, floor: P.skyMid, wall: 0x1f86d6, top: P.skyTop, env: 0.5, hemi: 0.32 })); }
 
   /* ---------------- the known tiles: the chassis field, BOTH blocks cut to the grout ---------------- */
   const field = K.make('pixel_tile_field', { cols: COLS, rows: ROWS, pitch: PITCH, t: 1, seed: SEED, hole: HOLE, heightMin: HMIN, heightMax: HMAX, glaze: 0.75 });
@@ -96,7 +96,7 @@ window.renderReady = (async () => {
     const tier = Math.min(2, Math.floor((j - HOLE[1]) / (HOLE[3] - HOLE[1] + 1) * 3)), RISE = [0.005, 0.011, 0.018];
     const top = 0.006 + h + RISE[tier] + (rnd() - 0.5) * 0.0012;
     const lum = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2];
-    const m = new THREE.MeshPhysicalMaterial({ name: 'glazed-ceramic-tile', color: new THREE.Color().setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace), roughness: 0.3, metalness: 0, clearcoat: lum < 0.35 ? 0.35 : 0.8, clearcoatRoughness: 0.14, envMapIntensity: lum < 0.35 ? 0.45 : 1 });
+    const m = new THREE.MeshPhysicalMaterial({ name: 'glazed-ceramic-tile', color: new THREE.Color().setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace), roughness: 0.22, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: lum < 0.35 ? 0.6 : 0.85 });
     m.userData.txSurface = false;   /* a clean glaze: no stamped surface relief on the predicted faces */
     const tall = h + 0.026, t = TXT.roundedBox(S, tall, S, 0.0016, m); t.position.set(x, top - tall / 2, z); pred.add(t);
     rimAt.push([x, top, z]); filled++;
@@ -106,7 +106,7 @@ window.renderReady = (async () => {
 
   /* the ember rim, on this team's predicted tiles only: a rounded band hugging each tile's side walls, and a frame a quarter of the
      tile pitch wide laid round the edge of its top face, so the ember still reads at feed size and the picture shows in the middle */
-  { const acc = CH.accentMat(K).clone(), band = 0.001, th = 0.0007, L = S + 2 * th, RW = PITCH * 0.06, RT = 0.0006;
+  { const acc = CH.accentMat(K).clone(), band = 0.0011, th = 0.0004, L = S + 2 * th, RW = PITCH * 0.028, RT = 0.0004;
     /* the ember carried by its own glow: the lit base turned down and the clear coat off, so the key's highlight doesn't wash it to yellow */
     acc.color.multiplyScalar(0.25); if ('clearcoat' in acc) acc.clearcoat = 0; acc.roughness = 0.6; acc.name = 'cp-accent-ember-rim';
     const geos = [TXT.roundedBox(L, band, th, th * 0.48, acc).geometry, TXT.roundedBox(th, band, L, th * 0.48, acc).geometry,
@@ -118,15 +118,15 @@ window.renderReady = (async () => {
       put(1, 0, r[0] - S / 2 - th / 2, y, r[2]); put(1, 1, r[0] + S / 2 + th / 2, y, r[2]);
       put(2, 0, r[0], yt, r[2] - e); put(2, 1, r[0], yt, r[2] + e);
       put(3, 0, r[0] - e, yt, r[2]); put(3, 1, r[0] + e, yt, r[2]); });
-    ims.splice(0, 2).forEach((im) => im.dispose());   /* no side bands: the ember is the top-face bevel only */
+    ims.splice(2, 2).forEach((im) => im.dispose());   /* no frame on the top face: the glazed top stays solid picture colour, the ember is a thin seam round its upper edge */
     ims.forEach((im) => { im.instanceMatrix.needsUpdate = true; im.userData.txBevel = false; TXT.add(R, im); }); }
 
   /* ---------------- AN EARLIER METHOD'S FILL, for comparison: matte putty grey tiles, recessed, askew, a flat grey guess that breaks the ledge and creek lines ---------------- */
   const old = new THREE.Group();
   { const ro = CH.rng(1977);
     for (let j = OLD[1]; j <= OLD[3]; j++) for (let i = OLD[0]; i <= OLD[2]; i++) {
-      const h = heightOf(i, j), [x, z] = at(i, j), q = 0.3 + ro() * 0.28, g = 0.56 + (ro() - 0.5) * 0.07;
-      const m = new THREE.MeshStandardMaterial({ name: 'putty-matte-plastic', color: new THREE.Color().setRGB(g * 1.02, g, g * 0.95, THREE.SRGBColorSpace), roughness: 0.86, metalness: 0 });
+      const h = heightOf(i, j), [x, z] = at(i, j), q = 0.3 + ro() * 0.28, g = 0.52 + (ro() - 0.5) * 0.05;
+      const m = new THREE.MeshStandardMaterial({ name: 'putty-matte-plastic', color: new THREE.Color().setRGB(g, g, g, THREE.SRGBColorSpace), roughness: 0.86, metalness: 0 });
       const tall = h + 0.004, sz = S * (0.86 + ro() * 0.07), t = TXT.roundedBox(sz, tall, sz * (0.92 + ro() * 0.08), 0.0028, m);
       t.position.set(x + (ro() - 0.5) * 0.004, 0.006 + h * q - tall / 2, z + (ro() - 0.5) * 0.004);
       t.rotation.set((ro() - 0.5) * 0.12, (ro() - 0.5) * 0.3, (ro() - 0.5) * 0.12); old.add(t); } }
@@ -135,23 +135,27 @@ window.renderReady = (async () => {
   TXT.contact(R, field, { opacity: 0.5, grit: false });
 
   /* ---------------- the lens: a low macro from the oak side, both blocks side by side across the middle of the frame ---------------- */
-  const [px0] = at(HOLE[0], 0), [px1] = at(OLD[2], 0), [, pz] = at(0, (HOLE[1] + HOLE[3]) / 2);
-  const mid = [(px0 + px1) / 2, 0.008, pz], from0 = [mid[0] - 0.03, 0.3, pz - 0.48];
+  const [px0] = at(HOLE[0], 0), [px1] = at(OLD[2], 0), [, pz] = at(0, HOLE[1] + 0.3 * (HOLE[3] - HOLE[1]));
+  const mid = [(px0 + px1) / 2, 0.008, pz], from0 = [mid[0] - 0.01, 0.16, at(0, HOLE[1])[1] - 0.24];
   const hookBox = document.getElementById('hook').getBoundingClientRect();
   const topRect = (b) => { const xs = [], ys = []; for (const i of [b[0], b[2]]) for (const j of [b[1], b[3]]) for (const dx of [-0.5, 0.5]) for (const dz of [-0.5, 0.5]) {
       const [x, z] = at(i + dx, j + dz), q = CH.project(THREE, R, [x, 0.012, z]); xs.push(q[0]); ys.push(q[1]); }
     return [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)]; };
   let from = from0, ok = false;
   for (let k = 0; k < 40 && !ok; k++) {   /* from close in, step back along one line until both blocks sit inside the frame, under the kicker and above the headline */
-    from = from0.map((v, i) => mid[i] + (v - mid[i]) * (0.94 + 0.02 * k));
-    TXT.frame(R, { fov: FOV, from, look: mid }); CH.aim(THREE, R, TXT, from, mid, 540, 470, FOV);
+    from = from0.map((v, i) => mid[i] + (v - mid[i]) * (0.84 + 0.02 * k));
+    TXT.frame(R, { fov: FOV, from, look: mid }); CH.aim(THREE, R, TXT, from, mid, 540, 420, FOV);
     const a = topRect(HOLE), b = topRect(OLD), x0 = Math.min(a[0], b[0]), x1 = Math.max(a[0] + a[2], b[0] + b[2]), y0 = Math.min(a[1], b[1]), y1 = Math.max(a[1] + a[3], b[1] + b[3]);
-    ok = x0 > 12 && x1 < 1068 && y0 > 200 && y1 < hookBox.top - 30; }
+    ok = x0 > -45 && x1 < 1125 && y0 > 150 && y1 < hookBox.top - 40; }
   if (!ok) throw new Error('no framing holds both blocks clear of the type');
   { const a = topRect(HOLE), b = topRect(OLD); document.body.dataset.heroRect = a.map(Math.round).join(','); document.body.dataset.oldRect = b.map(Math.round).join(',');
     /* each block owns at least a sixth of the frame's width and a ninth of its height, so both read at feed size */
-    [a, b].forEach((r, k) => { if (r[2] < 1080 / 6 || r[3] < 1350 / 9) throw new Error((k ? 'the earlier block' : 'the predicted block') + ' is too small: ' + r.map(Math.round)); }); }
-  FOCUS = Math.hypot(from[0] - mid[0], from[1] - mid[1], from[2] - mid[2]);
+    /* each block's share of the frame, from its four projected corners */
+    const share = (b) => { const [x0, z0] = at(b[0] - 0.5, b[1] - 0.5), [x1, z1] = at(b[2] + 0.5, b[3] + 0.5), q = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]].map(([x, z]) => CH.project(THREE, R, [x, 0.02, z]));
+      let A = 0; for (let k = 0; k < 4; k++) A += q[k][0] * q[(k + 1) % 4][1] - q[(k + 1) % 4][0] * q[k][1]; return Math.abs(A) / 2 / (1080 * 1350); };
+    document.body.dataset.shares = [share(HOLE), share(OLD)].map((v) => v.toFixed(3)).join(',');
+    [HOLE, OLD].forEach((b, k) => { if (share(b) < 0.08) throw new Error((k ? 'the earlier block' : 'the predicted block') + ' covers only ' + share(b).toFixed(3) + ' of the frame'); }); }
+  { const [, fz] = at(0, HOLE[1] + 0.35 * (HOLE[3] - HOLE[1])); FOCUS = Math.hypot(from[0] - mid[0], from[1] - 0.012, from[2] - fz); }   /* the focal plane across both blocks' near half, so the grey fill and the predicted fill are sharp side by side */
 
   /* ---------------- the light: the key lowered a step so the top half keeps its colour ---------------- */
   CH.KEY_SCALE = 0.8;
@@ -186,7 +190,7 @@ window.renderReady = (async () => {
       const sy = DH - 1 - y * 4, v = dbuf[(sy * DW + x * 4) * 4] / 255, d = 1 - v;
       const invz = (1 - d * (FAR - NEAR) / FAR) / NEAR, dd = invz - invFocus;
       let c = dd > 0 ? K_NEAR * Math.max(0, dd - TOL * 0.4) : K_FAR * Math.max(0, -dd - TOL * 0.55);
-      const open = typeOpen(x * 2, y * 2); if (open > 0) c = Math.max(c, CMAX * 0.9 * open);
+      const open = typeOpen(x * 2, y * 2); if (open > 0) c = Math.max(c, CMAX * 0.3 * open);
       const q = Math.min(255, Math.round(Math.min(CMAX, c) / CMAX * 255)), o = (y * cocW + x) * 4;
       id.data[o] = id.data[o + 1] = id.data[o + 2] = q; id.data[o + 3] = 255; }
     cg.putImageData(id, 0, 0); }
@@ -214,7 +218,7 @@ window.renderReady = (async () => {
   TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 180 });
   { /* one soft seat, its top edge carried well above the headline so its fade never runs through a line */
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; document.querySelectorAll('.hook, .dek').forEach((e) => { const r = e.getBoundingClientRect(); x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom); });
-    CH.seat(cx, { box: { x: x0, y: y0 - 130, w: x1 - x0, h: y1 - y0 + 130 }, a: 0.52, fade: 120 }); }   /* one soft seat: the lens has already melted the oak green foreground under the type into a quiet band */
+    CH.seat(cx, { box: { x: x0, y: y0 - 20, w: x1 - x0, h: y1 - y0 + 20 }, a: 0.42, fade: 160 }); }   /* one soft seat: the lens has already melted the oak green foreground under the type into a quiet band */
   CH.seat(cx, { sel: '.count', a: 0.4, fade: 90 }); CH.seat(cx, { sel: '.kick', a: 0.35, fade: 90 });   /* a second seat under the furniture over the bright butter band, for the 4.5 floor */
   TXDECK.finish(cx);
   return true;

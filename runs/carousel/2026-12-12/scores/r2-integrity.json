@@ -1,0 +1,82 @@
+{
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 6.9,
+   "why": "Three frames are strong, finished pictures: 3 (five glass slabs receding from noise to the creek, contact bases, last slab cut by the right edge), 4 (a measured tile relief with a real pit, ember rim and cast shadow into the pit) and 6 (four cells between speckled limestone mullions, each treatment legible at feed size). Round 1's defects are fixed in the current renders. 7 now has one hourglass with limestone caps and no ember. 8's stream lands on a small tile picture. 2's shirt is violet. 5 is recomposed as a grey block beside an ember block. What still lowers the score: 1's ledges are spongy extrusions, a ghost glass slab and a smeared reflection sit under the tile panel, and a dark navy halo behind the headline reads as a plate. 2 uses stiff kit figures (bald yellow-jacket figure). 7 sits on a flat olive horizon, the dek and footers sit on teal blur blobs, and the frame is mostly empty sweep. 8 leaves the top third as empty teal and the pink granite reads as foam. 9 has stacked sponge ledges, and the phone floats at the wrist. 5 is busy at 432 px, and its lower half is a soft green field carrying the type."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.5,
+   "why": "The spine holds across all nine: one serif/sans/mono type system, counter and site line in fixed places, a v2win cerulean/butter/teal palette, and the creek-as-tiles motif changing state (noise panel on 1, whiteboard sketch on 2, slabs on 3, pit on 4, fill on 5, four treatments on 6, tile plaque on 8, settled block on 9). The ember now means only predicted tiles, since round 1's shirt and cap violations are gone. One stretch: 1 rims tiles that are still noise rather than predictions. 7 is the one frame outside the tile vocabulary."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.4,
+   "why": "Every numeral traces. 11th and 2022 come from post_date and paper_year. 2023 comes from c24 and the arXiv id 2307. 30 comes from c10. 'four' on 6 comes from task_count, from c11's list. 'four' on 9 is c16's own word. Round 1's named faults are repaired. c5's quote now carries 'was funded by IFML' and c17's carries 'Vista'. Slide 1 says 'reached', and the caption says 'were running', matching c1. Frame 3's dek counts calendar years correctly (2022 to 2026). Frame 2 says 'the projects'. The topic repeat check is clean: no Google/Pixel/UTCS-diffusion entry in the 30 day window. What still reads looser than its source: (a) Frame 2 puts 'The Vista GPU cluster helped get the projects off the ground' under the kicker 'Austin, 2022', in front of glowing racks. c17 dates nothing, so a reader is led to place Vista in the 2022 work, and no fetched source places it there. (b) Frame 5 draws earlier methods as a lumpy grey block, a qualitative failure the preprint never shows; c25 reports metric outperformance. Following frame 4, it also invites the reader to take the 2023 preprint as the Pixel method, which the fact check explicitly rejected. The dek's 'stands in' disclosure softens this but does not remove it. (c) Frame 4's dek 'A noisy version of an image can serve as the known part too' recasts c7. The source lists a noisy version as an alternative kind of available information, not as a 'known part'. (d) The central claim rests only on the department's self-report. No Google statement was fetched. c1 is confidence medium. The caption's closing question uses present tense ('runs on Austin math') against c1's past 'were running'. (e) c20, the department saying Rout worked with Google's Pixel Phone team, is verified and is the strongest fetched link between Austin and the phone, but it appears on no slide and not in the caption. None of these misstates a source, so none is a hard fail."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 6.3,
+   "why": "What happened, who (Shakkottai, Caramanis, Rout, Dimakis, IFML) and where (UT Austin) are clear by frame 2. There is no decision, no deciding body and no deadline. The only action offered is 'The code is public on GitHub for anyone to read' (9). The stake for a Texan, Austin research in a phone in their pocket, stays general because no feature can be named. The deck says so honestly on 1, but that leaves the payoff abstract. 9 closes on a career move."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "The cover earns a swipe: a creek with a block still in noise, and 'reached Google products'. 2 pays with who and when. 3 to 4 to 5 is a real turn, from noise to picture to hole to fill. 7 lands the speed. 8 (frameworks, Hugging Face) could move or be cut without loss. 5's preprint beat is a detour from the department's account into a different document. 9 echoes the cover's camera and lands quietly rather than hard."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 6.9,
+   "why": "Clean and attributed, and house rules hold: no colons, dashes, banned words, 'cannot', or And/But openers, and dates carry no year. The caption's 'How much of a Pixel's photo editing runs on Austin math?' has real voice. The rest is careful transcription. 2's dek is a credits list of five clauses, and 5's 'The results are the authors' own account. The grey block stands in for earlier methods.' reads as disclaimer copy. Texas texture comes only from the art (live oak, limestone)."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 6.5,
+   "why": "The glazed-tile creek mosaic as a medium is fresh. Two familiar moves stand out in the topics ledger. Instrument: no. 98 on December 8th was also a UT Austin research story read off UTCS News plus an arXiv preprint, four days earlier. Motif: no. 90 on November 29th built its angle on 'The machine and the creek', a Hill Country creek, 13 days ago. Kit people seen from behind (2, 9) and a studio prop object (7) are recurring moves."
+  }
+ ],
+ "weighted_score": 6.95,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Put c20 (the department's statement that Rout worked with Google's Pixel Phone team) on a slide, in place of frame 5's detour through the 2023 preprint, or alongside it with that preprint explicitly marked as a separate paper no source ties to Pixel. c20 is the one verified link between the Austin work and the phone in a reader's hand, and right now it is in claims.json but on no frame and not in the caption.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 7,
+   "problem": "hourglass on an empty sweep with a flat olive horizon band; the dek and both footers sit on teal blur blobs that read as plates",
+   "fix": "drop the camera so the limestone block and contact shadow fill the bottom third, replace the olive horizon with a lit butter sweep curve, and set the dek on the clean upper-right sweep with no blob wash"
+  },
+  {
+   "slide": 1,
+   "problem": "spongy extruded ledges, a ghost glass slab and smeared reflection under the tile panel, and a dark navy halo behind the headline acting as a plate",
+   "fix": "delete the ghost slab, seat the panel's true reflection directly beneath it, model the ledges as fractured wet limestone with a dark waterline, and let the headline sit on open sky without the halo"
+  },
+  {
+   "slide": 9,
+   "problem": "three stacked sponge ledge layers dominate the right half; the phone floats at the wrist; the person is a stiff kit figure",
+   "fix": "replace the stack with one fractured limestone shelf with a wet band at the waterline, and put the phone in both hands at lap height with a contact shadow"
+  },
+  {
+   "slide": 2,
+   "problem": "stiff kit figures, most visibly the bald figure in the yellow jacket, standing in a row like mannequins",
+   "fix": "turn two figures into working poses (one pointing at the board, one seated at the table edge) and drop the yellow figure's value so the whiteboard sketch is the brightest thing"
+  },
+  {
+   "slide": 8,
+   "problem": "the top third is empty flat teal and the pink granite plinth reads as foam",
+   "fix": "push in and raise the camera so the wye and its outlet plaque fill from the top band down, and give the plinth a polished, darker granite with a specular edge"
+  },
+  {
+   "slide": 5,
+   "problem": "busy at 432 px: grey and ember blocks compete at the same size, and the soft green lower half under the type is a defocused dead zone",
+   "fix": "make the ember block the clear hero at twice the grey block's size, and pull focus onto the front ember row so the lower band is sharp tile rather than blur"
+  }
+ ]
+}

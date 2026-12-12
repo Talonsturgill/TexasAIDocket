@@ -3,7 +3,7 @@
  "carousel_no": 101,
  "document_title": "How UT Austin math reached Google Pixel phones",
  "_note": "Slide strings from the copywriter. Updated from each slide's own HTML after the art.",
- "caption": "UT Austin says its algorithms reached Pixel phones.\n\nThe claim sits in a computer science department news post from December 11th. It says algorithms from Sanjay Shakkottai, Constantine Caramanis and their graduate student Litu Rout were running in Google products. The research dates to 2022. The department says IFML funded the work. It describes IFML as the NSF AI institute headquartered at UT Austin.\n\nThe method uses the known parts of an image to predict what is missing. Shakkottai says classic methods take minutes to hours and the team got it to 30 seconds. Google invited Rout for an internship. He joined Google DeepMind after graduating.\n\nThe account names Pixel phones and no single feature. How much of a Pixel's photo editing runs on Austin math?\n\n#UTAustin #IFML #GoogleDeepMind",
+ "caption": "UT Austin says its algorithms reached Pixel phones.\n\nThe claim sits in a computer science department news post from December 11th. It says algorithms from Sanjay Shakkottai, Constantine Caramanis and their graduate student Litu Rout were running in Google products. The research dates to 2022. The department says IFML funded the work. It describes IFML as the NSF AI institute headquartered at UT Austin.\n\nThe method uses the known parts of an image to predict what is missing. Shakkottai says classic methods take minutes to hours and the team got it to 30 seconds. Google invited Rout for an internship. He joined Google DeepMind after graduating.\n\nThe account names Pixel phones and no single feature. How much of a Pixel's photo editing came from Austin math?\n\n#UTAustin #IFML #GoogleDeepMind",
  "slides": {
   "S1": {
    "n": 1,
@@ -23,17 +23,16 @@
    "n": 2,
    "kicker": "Austin, 2022",
    "headline": "The research was published in 2022, out of a UT Austin lab.",
-   "body": "Sanjay Shakkottai, Constantine Caramanis and their graduate student Litu Rout did the diffusion work, with Alex Dimakis in the early project. The department says IFML, the NSF AI institute headquartered at UT Austin, funded it. The Vista GPU cluster helped get the projects off the ground.",
+   "body": "Sanjay Shakkottai, Constantine Caramanis and their graduate student Litu Rout did the diffusion work. The department says IFML, the NSF AI institute headquartered at UT Austin, funded it. It credits the Vista GPU cluster with getting the projects started.",
    "claims": [
     "c3",
     "c4",
     "c5",
-    "c6",
     "c17"
    ],
    "labels": [],
    "file": "slide-02.html",
-   "cite": "c3 c4 c5 c6 c17"
+   "cite": "c3 c4 c5 c17"
   },
   "S3": {
    "n": 3,
@@ -53,7 +52,7 @@
    "n": 4,
    "kicker": "Posterior sampling",
    "headline": "The known parts of a picture are used to predict the missing part.",
-   "body": "The department calls this posterior sampling. A noisy version of an image can serve as the known part too.",
+   "body": "The department calls this posterior sampling. The available information can also be a noisy version of the image.",
    "claims": [
     "c7"
    ],
@@ -124,17 +123,17 @@
    "n": 9,
    "kicker": "Where it went",
    "headline": "Google noticed the paper. Rout went on to join Google DeepMind.",
-   "body": "Google researchers first invited him for a summer internship. The collaboration produced four co-authored papers, and Shakkottai now directs UT Austin's Center for Generative AI. The code is public on GitHub for anyone to read.",
+   "body": "Google researchers first invited him for a summer internship. The department says he later worked with Google's Pixel Phone team. The collaboration produced four co-authored papers, and the code is public on GitHub for anyone to read.",
    "claims": [
     "c18",
+    "c20",
     "c21",
     "c16",
-    "c22",
     "c14"
    ],
    "labels": [],
    "file": "slide-09.html",
-   "cite": "c18 c21 c16 c22 c14"
+   "cite": "c18 c20 c21 c16 c14"
   }
  }
 }

@@ -1,0 +1,226 @@
+{
+ "weighted_score": 6.994,
+ "judges": [
+  6.95,
+  7.17,
+  6.81
+ ],
+ "spread": 0.36,
+ "criteria": {
+  "artwork_craft": {
+   "score": 6.8,
+   "weight": 0.22,
+   "judges": [
+    6.9,
+    6.8,
+    6.8
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.5,
+   "weight": 0.12,
+   "judges": [
+    7.5,
+    7.5,
+    7.3
+   ]
+  },
+  "claim_integrity": {
+   "score": 7.5,
+   "weight": 0.2,
+   "judges": [
+    7.4,
+    7.5,
+    7.8
+   ]
+  },
+  "story_and_stakes": {
+   "score": 6.3,
+   "weight": 0.16,
+   "judges": [
+    6.3,
+    6.8,
+    5.5
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.2,
+    6.5
+   ]
+  },
+  "voice": {
+   "score": 6.9,
+   "weight": 0.1,
+   "judges": [
+    6.9,
+    7.2,
+    6.5
+   ]
+  },
+  "variety": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    6.5,
+    7.5,
+    7.0
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 1 refused on the threshold, not on a fault, and scored 6.95 against a 8.0 bar. That dissent is carried in the median",
+  "judge 2 refused on the threshold, not on a fault, and scored 7.17 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 6.81 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 1,
+   "score": 6.95,
+   "reason": "judge 1 refused on the threshold, not on a fault, and scored 6.95 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 2,
+   "score": 7.17,
+   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.17 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 3,
+   "score": 6.81,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 6.81 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 1,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "spongy extruded ledges, a ghost glass slab and smeared reflection under the tile panel, and a dark navy halo behind the headline acting as a plate",
+     "fix": "delete the ghost slab, seat the panel's true reflection directly beneath it, model the ledges as fractured wet limestone with a dark waterline, and let the headline sit on open sky without the halo"
+    },
+    {
+     "judge": 2,
+     "problem": "The cover still carries round 1's defects: an orphan grey plank at the left edge, a translucent ghost reflection slab offset below and right of the tile block, soft sponge ledges under the kneeling figure, and a navy blur plate behind the headline.",
+     "fix": "Delete the plank and the offset slab, render the block's reflection directly beneath it on the water, and model the ledge as one fractured limestone shelf with a dark wet waterline band."
+    },
+    {
+     "judge": 3,
+     "problem": "The subject is under a fifth of the frame. A kneeling kit figure and a small tile panel sit in an empty water foreground, and nothing ties the picture to a phone or a photo edit at feed size.",
+     "fix": "Push the camera in so the tile panel is at least half the frame, and render it as a phone-shaped tile screen with the orange block being filled. Drop or shrink the figure to a hand at the edge."
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "hourglass on an empty sweep with a flat olive horizon band; the dek and both footers sit on teal blur blobs that read as plates",
+     "fix": "drop the camera so the limestone block and contact shadow fill the bottom third, replace the olive horizon with a lit butter sweep curve, and set the dek on the clean upper-right sweep with no blob wash"
+    },
+    {
+     "judge": 2,
+     "problem": "One hourglass can't show the change from minutes or hours to 30 seconds. A flat olive horizon band cuts the frame at y 1410, and murky teal blur blobs sit behind the dek and both footers on the butter sky.",
+     "fix": "Add a small, sharply lit 30-second glass with a visible fast stream in front of the large glass, seat both on one chiselled limestone block that bleeds off the bottom edge, and drop the teal blobs for a warmer lit sky behind the type."
+    },
+    {
+     "judge": 3,
+     "problem": "Dark teal blobs behind the body text, the c9 c10 pill and the site line smudge the cream sand ground.",
+     "fix": "Swap the wash for the tone's light typeWash on this warm frame, or move the body text into the blue sky band at the top."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "three stacked sponge ledge layers dominate the right half; the phone floats at the wrist; the person is a stiff kit figure",
+     "fix": "replace the stack with one fractured limestone shelf with a wet band at the waterline, and put the phone in both hands at lap height with a contact shadow"
+    },
+    {
+     "judge": 2,
+     "problem": "3 stacked sponge ledge layers, the phone pinched at the wrist rather than held, and a thick orange selection box on the submerged block that reads as UI.",
+     "fix": "Replace the stack with one bedded fractured shelf with a wet band and contact shadow, put the phone in both hands in front of the chest, and thin the ember to a hairline seam on the predicted tiles only."
+    },
+    {
+     "judge": 3,
+     "problem": "The kit figure has long hair and reads as a woman, while the body says 'invited him', so a reader takes it for Rout. The pose is stiff and the tile raft is small and half hidden behind the ledge.",
+     "fix": "Remove the figure or replace it with an unambiguous, unnamed silhouette. Make the orange-framed tile raft the subject, crossing the frame's right edge."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "busy at 432 px: grey and ember blocks compete at the same size, and the soft green lower half under the type is a defocused dead zone",
+     "fix": "make the ember block the clear hero at twice the grey block's size, and pull focus onto the front ember row so the lower band is sharp tile rather than blur"
+    },
+    {
+     "judge": 2,
+     "problem": "The predicted fill still reads as hollow orange wire outlines, not solid glazed tiles, and the lower half is a blurred green tile plane carrying the type.",
+     "fix": "Make the predicted tiles solid creek-coloured glaze with a thin ember bevel, and pull the camera so both pits sit higher, leaving a defocused band of real tiles for the type."
+    },
+    {
+     "judge": 3,
+     "problem": "The oblique tile field is soft at feed size. The 'grey block' does not read as earlier methods without the caption, and a heavy green wash under the headline acts as a plate.",
+     "fix": "Lower the camera to a side-by-side front view of a grey failed fill next to an orange good fill in one sharp row. Seat the type in the clean green field without the extra wash."
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "stiff kit figures, most visibly the bald figure in the yellow jacket, standing in a row like mannequins",
+     "fix": "turn two figures into working poses (one pointing at the board, one seated at the table edge) and drop the yellow figure's value so the whiteboard sketch is the brightest thing"
+    },
+    {
+     "judge": 2,
+     "problem": "Stiff kit figures, the leftmost cut at the frame edge, and a flat teal right pane that still acts as a type plate behind the 12-line dek.",
+     "fix": "Dim the rack row behind clear glass where the type sits, pull all 4 figures inside the frame in working poses, and shorten the dek."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "the top third is empty flat teal and the pink granite plinth reads as foam",
+     "fix": "push in and raise the camera so the wye and its outlet plaque fill from the top band down, and give the plinth a polished, darker granite with a specular edge"
+    },
+    {
+     "judge": 2,
+     "problem": "Foam-speckle pink granite, plain blue box saddles and an empty teal band across the top third (y 200 to 450).",
+     "fix": "Raise the camera or scale the wye up about 15 percent to fill the top band, use V-block saddles with clamp straps, and give the slab polished rose granite grain."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 2,
+ "rounds": 2,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rung": 7.7,
+ "work_order": "no judge found a hard fail, and the median 6.994 is under this round's rung of 7.7. KEEP EDITING: fix the judges' named defects, re-render and re-score. At the round cap the finished deck ships whatever it scored. Start with the frames the judges charge the art for, in this order, slides 1, 7, 9, 5, 2, 8 (`artwork_weakest_frames`), one concrete change each",
+ "craft_floor": "pending, because a deck under its rung is sent back by the work order first"
+}

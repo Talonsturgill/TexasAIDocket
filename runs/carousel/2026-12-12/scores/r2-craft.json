@@ -1,0 +1,82 @@
+{
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 6.8,
+   "why": "Round 1 repairs landed on 5 frames. Frame 5 now draws its comparison: a recessed putty grey pit on violet grout sits beside the ember-rimmed fill. Frame 6 is pushed in so the tray fills the frame. Frame 8's stream now lands on a creek tile block. Frame 2's shirt is violet. Frame 7 is now one glass. Frames 3 (glass slabs from noise to creek) and 4 (pit with solid ember rim tiles and a cut wall) remain the strongest. Several round 1 defects are still visible at full size, though. Frame 1 still has the orphan grey plank at the left edge (about x 0 to 50, y 1140 to 1190), a displaced ghost reflection slab below and right of the block (y 1340 to 1480), sponge ledges, and a navy blur plate behind the headline. Frame 7 keeps the flat olive horizon band and murky teal blobs behind the dek and both footers, and one glass still doesn't draw the change from minutes or hours to 30 seconds. Frame 8 still has foam-speckle granite, plain box saddles and an empty teal band from y 200 to 450. Frame 9 still has 3 stacked sponge ledge layers, the phone pinched at the wrist and a thick orange selection box on the water block. On frame 5 the predicted tiles still read as hollow orange outlines, and the blurred green bottom half carries the type. That makes it strong overall but with more than one frame on defaults, above the 4 and below the 7 descriptor's single fault."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.5,
+   "why": "The spine holds across all 9: one serif headline face, mono kicker and counter, teal type washes and ember used as the predicted-tiles accent on 1, 4, 5, 6 and 9. The creek tile picture changes state on 1, 3, 4, 5, 6, 8 and 9, and frame 8's outlet tile block now ties the wye into it. Frame 7's butter and olive studio and frame 2's lab sit outside the creek vocabulary. Frame 2 is justified as the 2022 origin. Frame 7 is the one frame that reads as from another deck."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.5,
+   "why": "Every slide carries claim ids in its footer, and the hedges are honest. The account is attributed to the department (S1), the arXiv results are attributed to the authors (S5), and S3 says the steps are drawn to illustrate. Frame 3 shows 5 slabs for the 5 calendar years 2022 to 2026, matching its dek. The central claim rests on a department news post with no Google-side source, which the copy states."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 6.8,
+   "why": "Who (Shakkottai, Caramanis, Rout), where (UT Austin, IFML) and the outcome (Pixel, DeepMind) are named. The Texan stake stays general, and the only action is S9's note that the code is public on GitHub."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.2,
+   "why": "The cover earns the swipe, and 3 to 4 to 5 is a real turn from method to result. Frame 8 (PyTorch and JAX) is the frame that could move or go without loss. Frame 9 closes on a person at the creek, which lands softly."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.2,
+   "why": "Clean and precise, with no house-rule breaks seen in the slide copy. S2's dek is still a credits list of names and institutions running 12 lines beside the headline."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "The glazed tile creek, glass slabs, tray and steel wye are fresh. Kit people (frames 1, 2 and 9) and a lone studio object (frame 7) are familiar moves."
+  }
+ ],
+ "weighted_score": 7.17,
+ "hard_fails": [],
+ "ship": false,
+ "one_sentence_fix": "Rebuild the 3 frames that still carry round 1's untouched defects (1, 9, 7): cut the plank and ghost reflection from the cover, replace the sponge ledges on 1 and 9 with one fractured wet limestone shelf, and on 7 draw the change from minutes or hours to 30 seconds with a second timer on a lit limestone block instead of teal blobs on a flat olive horizon.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 1,
+   "problem": "The cover still carries round 1's defects: an orphan grey plank at the left edge, a translucent ghost reflection slab offset below and right of the tile block, soft sponge ledges under the kneeling figure, and a navy blur plate behind the headline.",
+   "fix": "Delete the plank and the offset slab, render the block's reflection directly beneath it on the water, and model the ledge as one fractured limestone shelf with a dark wet waterline band."
+  },
+  {
+   "slide": 9,
+   "problem": "3 stacked sponge ledge layers, the phone pinched at the wrist rather than held, and a thick orange selection box on the submerged block that reads as UI.",
+   "fix": "Replace the stack with one bedded fractured shelf with a wet band and contact shadow, put the phone in both hands in front of the chest, and thin the ember to a hairline seam on the predicted tiles only."
+  },
+  {
+   "slide": 7,
+   "problem": "One hourglass can't show the change from minutes or hours to 30 seconds. A flat olive horizon band cuts the frame at y 1410, and murky teal blur blobs sit behind the dek and both footers on the butter sky.",
+   "fix": "Add a small, sharply lit 30-second glass with a visible fast stream in front of the large glass, seat both on one chiselled limestone block that bleeds off the bottom edge, and drop the teal blobs for a warmer lit sky behind the type."
+  },
+  {
+   "slide": 8,
+   "problem": "Foam-speckle pink granite, plain blue box saddles and an empty teal band across the top third (y 200 to 450).",
+   "fix": "Raise the camera or scale the wye up about 15 percent to fill the top band, use V-block saddles with clamp straps, and give the slab polished rose granite grain."
+  },
+  {
+   "slide": 5,
+   "problem": "The predicted fill still reads as hollow orange wire outlines, not solid glazed tiles, and the lower half is a blurred green tile plane carrying the type.",
+   "fix": "Make the predicted tiles solid creek-coloured glaze with a thin ember bevel, and pull the camera so both pits sit higher, leaving a defocused band of real tiles for the type."
+  },
+  {
+   "slide": 2,
+   "problem": "Stiff kit figures, the leftmost cut at the frame edge, and a flat teal right pane that still acts as a type plate behind the 12-line dek.",
+   "fix": "Dim the rack row behind clear glass where the type sits, pull all 4 figures inside the frame in working poses, and shorten the dek."
+  }
+ ]
+}
