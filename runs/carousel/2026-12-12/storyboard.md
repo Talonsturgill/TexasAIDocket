@@ -85,7 +85,7 @@ accent: '#F6913E'
 claims: [c1, c2, c23]
 type:
   kicker: "From a UT Austin lab"
-  hook: "A UT Austin lab's algorithms now run in Google products, Pixel phones among them."
+  hook: "A UT Austin lab's algorithms reached Google products, Pixel phones among them."
   dek: "That is UT Austin Computer Science's account, posted December 11th. It names Pixel phones and no single feature."
 job: "THE PICTURE. Feel the payoff and the curiosity. Know UT Austin Computer Science says the Shakkottai, Caramanis and Rout research runs in Google products, Pixel phones among them, and names no single feature. c1 c2 c23. Figure none. Picture: a Hill Country creek under a live oak with one block of the scene still loose noise tiles, rimmed in ember, hovering above the water."
 numerals:
@@ -130,7 +130,7 @@ claims: [c3, c4, c5, c6, c17]
 type:
   kicker: "Austin, 2022"
   hook: "The research was published in 2022, out of a UT Austin lab."
-  dek: "Sanjay Shakkottai, Constantine Caramanis and their graduate student Litu Rout did the diffusion work, with Alex Dimakis in the early project. The department says IFML, the NSF AI institute headquartered at UT Austin, funded it. The Vista GPU cluster helped get it off the ground."
+  dek: "Sanjay Shakkottai, Constantine Caramanis and their graduate student Litu Rout did the diffusion work, with Alex Dimakis in the early project. The department says IFML, the NSF AI institute headquartered at UT Austin, funded it. The Vista GPU cluster helped get the projects off the ground."
 job: "THE ROOM. Feel that it started small, in a room in Austin. Know the research was published in 2022 by Shakkottai, Caramanis and graduate student Rout, with Dimakis early, funded by IFML, with the Vista GPU cluster. c3 c4 c5 c6 c17. Figure researchers_named. Picture: four unnamed people from behind at a whiteboard, GPU racks glowing through glass behind."
 numerals:
 - value: '2022'
@@ -176,7 +176,7 @@ claims: [c8, c2, c3]
 type:
   kicker: "How diffusion draws"
   hook: "A diffusion model starts from noise and refines it into a picture."
-  dek: "Five slabs stand for the five calendar years from the 2022 paper to this week's account. The steps inside them are drawn to illustrate."
+  dek: "One slab stands for each calendar year from the 2022 paper to this week's account. The steps inside them are drawn to illustrate."
 job: "NOISE TO PICTURE. Feel order come out of grain. Know a diffusion model starts with noise and refines it into a coherent picture. c8. Figure calendar_years. Picture: five glass slabs receding on a studio sweep, noise in the first, the creek resolved in the last."
 numerals:
 - value: '2022'

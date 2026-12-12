@@ -10,7 +10,7 @@ Planned picture (the directors room's plan, yours to improve, not to abandon wit
 ## The copy (fixed)
 - kicker: `From a UT Austin lab`
 - counter: `01 / 09`
-- headline (verbatim): `A UT Austin lab's algorithms now run in Google products, Pixel phones among them.`
+- headline (verbatim): `A UT Austin lab's algorithms reached Google products, Pixel phones among them.`
 - dek (verbatim): `That is UT Austin Computer Science's account, posted December 11th. It names Pixel phones and no single feature.`
 - claim ids (the `src` furniture): `c1 c2 c23`
 
@@ -36,7 +36,7 @@ accent: '#F6913E'
 claims: [c1, c2, c23]
 type:
   kicker: "From a UT Austin lab"
-  hook: "A UT Austin lab's algorithms now run in Google products, Pixel phones among them."
+  hook: "A UT Austin lab's algorithms reached Google products, Pixel phones among them."
   dek: "That is UT Austin Computer Science's account, posted December 11th. It names Pixel phones and no single feature."
 job: "THE PICTURE. Feel the payoff and the curiosity. Know UT Austin Computer Science says the Shakkottai, Caramanis and Rout research runs in Google products, Pixel phones among them, and names no single feature. c1 c2 c23. Figure none. Picture: a Hill Country creek under a live oak with one block of the scene still loose noise tiles, rimmed in ember, hovering above the water."
 numerals:

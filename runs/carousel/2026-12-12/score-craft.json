@@ -1,0 +1,83 @@
+{
+ "lens": "craft",
+ "round": 1,
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 6.6,
+   "why": "Three strong frames (3 slabs, 4 pit relief, 6 tray); the rest lean on kit defaults: 1 reflection displaced, orphan plank, navy plate behind the headline; 2 stiff kit people and a teal partition plate; 7 flat sand and olive horizon, teal blobs on butter, no minutes-to-hours contrast drawn; 8 foam granite, box saddles, empty teal top; 9 sponge ledge, floating phone; 5 predicted tiles read as outlines."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.4,
+   "why": "The spine holds and the creek tile motif changes state across 1 to 6, 8 and 9; ember on frame 4's rim sits on known tiles; 7 and 8 sit outside the creek vocabulary."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.5,
+   "why": "Claim ids throughout, numerals declared, hedges honest; the central claim rests on a department post; 3's five slabs for five calendar years may be misread as five steps, disclosed as drawn to illustrate."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 6.8,
+   "why": "Who, where, funder and outcome named; the Texan stake stays general; the only action is the public code."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.2,
+   "why": "Cover earns a swipe; 3 to 5 is a real turn; 8 cuttable; 9 lands softly."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.2,
+   "why": "Clean and precise; S2's dek reads as a credits list."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "Tile mosaic creek, glass slabs and wye are fresh; kit people and a studio object frame are familiar."
+  }
+ ],
+ "weighted_score": 7.12,
+ "hard_fails": [],
+ "ship": false,
+ "artwork_weakest_frames": [
+  {
+   "slide": 7,
+   "problem": "one hourglass with flat sand, a flat olive horizon, teal blobs behind the dek and footers, no drawn contrast for minutes to hours",
+   "fix": "rebuild with real sand texture and warm light behind the dek, no blur plates"
+  },
+  {
+   "slide": 1,
+   "problem": "reflection displaced, orphan plank at left, sponge ledges, navy blur plate behind the headline",
+   "fix": "delete the plank, reflection under the block, fractured wet limestone, seat type on lit sky"
+  },
+  {
+   "slide": 9,
+   "problem": "sponge ledge layers, phone floating at the wrist, block shadow offset into water",
+   "fix": "one fractured shelf with a wet band, phone in both hands, block flush with its shadow beneath"
+  },
+  {
+   "slide": 2,
+   "problem": "stiff kit figures and a flat teal partition acting as a plate behind a long dek",
+   "fix": "dim racks behind glass where the type sits, working poses, shorter dek"
+  },
+  {
+   "slide": 8,
+   "problem": "foam granite, plain box saddles, empty teal top third",
+   "fix": "polished granite, V-block saddles, fill the top band"
+  },
+  {
+   "slide": 5,
+   "problem": "predicted tiles read as hollow outlines, halos behind kicker and counter",
+   "fix": "solid glazed predicted tiles with thin ember bevels, no halos"
+  }
+ ]
+}

@@ -11,7 +11,7 @@ Planned picture (the directors room's plan, yours to improve, not to abandon wit
 - kicker: `How diffusion draws`
 - counter: `03 / 09`
 - headline (verbatim): `A diffusion model starts from noise and refines it into a picture.`
-- dek (verbatim): `Five slabs stand for the five calendar years from the 2022 paper to this week's account. The steps inside them are drawn to illustrate.`
+- dek (verbatim): `One slab stands for each calendar year from the 2022 paper to this week's account. The steps inside them are drawn to illustrate.`
 - claim ids (the `src` furniture): `c8 c2 c3`
 
 A dek sentence that only describes the picture must describe YOUR picture truthfully. Rewrite only such a sentence, and add no number, date, name or claim. "drawn to illustrate" is printed once in the deck, on slide 3 only. Every other sentence stays word for word.
@@ -37,7 +37,7 @@ claims: [c8, c2, c3]
 type:
   kicker: "How diffusion draws"
   hook: "A diffusion model starts from noise and refines it into a picture."
-  dek: "Five slabs stand for the five calendar years from the 2022 paper to this week's account. The steps inside them are drawn to illustrate."
+  dek: "One slab stands for each calendar year from the 2022 paper to this week's account. The steps inside them are drawn to illustrate."
 job: "NOISE TO PICTURE. Feel order come out of grain. Know a diffusion model starts with noise and refines it into a coherent picture. c8. Figure calendar_years. Picture: five glass slabs receding on a studio sweep, noise in the first, the creek resolved in the last."
 numerals:
 - value: '2022'

@@ -1,0 +1,74 @@
+{
+ "lens": "reader",
+ "round": 1,
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 6.3,
+   "why": "Graded from a PDF assembled before the flow critic's repairs landed (two hourglasses on 7, stream off the plinth on 8, orange shirt on 2). Frames 1, 3, 4 and 6 are built pictures; 5 is soft at feed size with a heavy wash under the type; 2 and 9 use stiff kit figures."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 6.8,
+   "why": "Spine holds and the motif changes state; in the stale PDF the accent's meaning breaks on 2's shirt and 7's caps; 7 and 8 sit outside the tile vocabulary."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.3,
+   "why": "Numerals trace. Frame 3's 'five calendar years' reads as five years elapsed when four passed; frame 1's 'now run' is looser than c1's 'were running'; the story rests on the department's own post."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 5.5,
+   "why": "No decision, body, deadline or action beyond public code; the close is a career move; the stake is never concrete because no feature can be named."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 6.5,
+   "why": "Cover earns a swipe; 2 slows with a long credits dek; 3 to 5 turns; 6 and 8 cuttable; 9 lands quietly."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 6.5,
+   "why": "Clean and attributed, reads as a careful press release rewrite; 'Austin math' is the best line."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Fresh motif; familiar studio prop and kit lab moves."
+  }
+ ],
+ "weighted_score": 6.54,
+ "hard_fails": [],
+ "ship": false,
+ "artwork_weakest_frames": [
+  {
+   "slide": 7,
+   "problem": "stale PDF: two hourglasses imply a length for minutes to hours; empty foreground",
+   "fix": "ship the repaired single glass render, lower the camera"
+  },
+  {
+   "slide": 5,
+   "problem": "soft at feed size, trunk tiles read as a hole, wash under the type acts as a plate",
+   "fix": "focus on the front ember row, seat type on a sharp band"
+  },
+  {
+   "slide": 8,
+   "problem": "stale PDF: stream leaves the plinth",
+   "fix": "ship the repaired render and push in"
+  },
+  {
+   "slide": 2,
+   "problem": "stiff kit figures, orange shirt in the stale PDF",
+   "fix": "ship the violet shirt render, soften figures"
+  }
+ ],
+ "note": "Scored final/carousel.pdf assembled before the last repairs; the run's sequencing error, named in the run record."
+}

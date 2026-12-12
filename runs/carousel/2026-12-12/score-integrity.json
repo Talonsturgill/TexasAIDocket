@@ -1,0 +1,78 @@
+{
+ "lens": "integrity",
+ "round": 1,
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 6.4,
+   "why": "3, 4 and 6 strongest; 1 kit figure and flat ledges, stray plank, no matching void; 5 comparison weak at feed size; 7 in the stale PDF two hourglasses; 9 flat slabs; 2 teal partition plate."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 6.5,
+   "why": "Spine holds; in the stale PDF the accent's one meaning breaks on 2's shirt and 7's caps."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 6.0,
+   "why": "Numerals trace. c1's quote says 'were running' and slide 1 and the caption say 'now run'; c5's recorded quote lacks the funding words and c17's lacks 'Vista'; slide 2 ties Vista to the 2022 work; 7's large hourglass in the stale PDF draws a length; 3 maps denoising steps onto calendar years."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 6.5,
+   "why": "Clear what, who and where; not a decision by a body; the only action is the public code."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Cover earns the swipe; 4 to 5 turns; 7 lands; 8 movable; 5's preprint beat sits awkwardly."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Clean; some flat transcription on 5 and 8; the caption's closing question has voice."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.0,
+   "why": "Fresh concept."
+  }
+ ],
+ "weighted_score": 6.53,
+ "hard_fails": [],
+ "ship": false,
+ "artwork_weakest_frames": [
+  {
+   "slide": 5,
+   "problem": "the comparison does not read at feed size, olive blur top band, defocused lower third",
+   "fix": "two pits side by side at tile height, each a sixth of the frame, raking key"
+  },
+  {
+   "slide": 7,
+   "problem": "stale PDF: large hourglass draws an unsourced length; ember coloured caps",
+   "fix": "one 30 second timer as hero, caps not ember"
+  },
+  {
+   "slide": 1,
+   "problem": "kit person and flat ledges, stray plank, no void under the block",
+   "fix": "grouted void under the block, fractured limestone, delete the plank"
+  },
+  {
+   "slide": 9,
+   "problem": "flat slab ledge, settled block barely reads, tiny phone and papers",
+   "fix": "push in so the block is three times larger, fractured shelf with cast shadows"
+  },
+  {
+   "slide": 2,
+   "problem": "type on a teal partition plate, orange shirt",
+   "fix": "seat on glazed partition with racks behind, recolour the shirt"
+  }
+ ]
+}

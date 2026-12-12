@@ -11,7 +11,7 @@ Planned picture (the directors room's plan, yours to improve, not to abandon wit
 - kicker: `Austin, 2022`
 - counter: `02 / 09`
 - headline (verbatim): `The research was published in 2022, out of a UT Austin lab.`
-- dek (verbatim): `Sanjay Shakkottai, Constantine Caramanis and their graduate student Litu Rout did the diffusion work, with Alex Dimakis in the early project. The department says IFML, the NSF AI institute headquartered at UT Austin, funded it. The Vista GPU cluster helped get it off the ground.`
+- dek (verbatim): `Sanjay Shakkottai, Constantine Caramanis and their graduate student Litu Rout did the diffusion work, with Alex Dimakis in the early project. The department says IFML, the NSF AI institute headquartered at UT Austin, funded it. The Vista GPU cluster helped get the projects off the ground.`
 - claim ids (the `src` furniture): `c3 c4 c5 c6 c17`
 
 A dek sentence that only describes the picture must describe YOUR picture truthfully. Rewrite only such a sentence, and add no number, date, name or claim. "drawn to illustrate" is printed once in the deck, on slide 3 only. Every other sentence stays word for word.
@@ -37,7 +37,7 @@ claims: [c3, c4, c5, c6, c17]
 type:
   kicker: "Austin, 2022"
   hook: "The research was published in 2022, out of a UT Austin lab."
-  dek: "Sanjay Shakkottai, Constantine Caramanis and their graduate student Litu Rout did the diffusion work, with Alex Dimakis in the early project. The department says IFML, the NSF AI institute headquartered at UT Austin, funded it. The Vista GPU cluster helped get it off the ground."
+  dek: "Sanjay Shakkottai, Constantine Caramanis and their graduate student Litu Rout did the diffusion work, with Alex Dimakis in the early project. The department says IFML, the NSF AI institute headquartered at UT Austin, funded it. The Vista GPU cluster helped get the projects off the ground."
 job: "THE ROOM. Feel that it started small, in a room in Austin. Know the research was published in 2022 by Shakkottai, Caramanis and graduate student Rout, with Dimakis early, funded by IFML, with the Vista GPU cluster. c3 c4 c5 c6 c17. Figure researchers_named. Picture: four unnamed people from behind at a whiteboard, GPU racks glowing through glass behind."
 numerals:
 - value: '2022'

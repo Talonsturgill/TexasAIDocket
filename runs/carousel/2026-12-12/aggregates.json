@@ -42,21 +42,6 @@
    "quoted_from": "c16",
    "quote": "The collaboration produced four co-authored papers and contributed to the main themes of IFML,",
    "note": "the source's own word, quoted"
-  },
-  {
-   "phrase": "five calendar years",
-   "slide": "slide-03.html",
-   "kind": "count",
-   "value": 5,
-   "computed_by": "compute.py calendar_years, the post's year (c2) minus the paper's year (c3) plus one, both years counted",
-   "note": "a count of calendar years 2022 to 2026 inclusive, not a span between dates"
-  },
-  {
-   "phrase": "Five slabs",
-   "slide": "slide-03.html",
-   "kind": "count",
-   "value": 5,
-   "computed_by": "compute.py calendar_years, one slab per calendar year"
   }
  ]
 }
