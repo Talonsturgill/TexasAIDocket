@@ -37,7 +37,7 @@
     sky: { preset: "v2win" },
     ground: "#e9dfc6",
     material: "#ede6d6",
-    accent: "#FF7A45",
+    accent: "#F6913E",
     grade: TXLOOK.grade("win")
   });
 
@@ -53,7 +53,7 @@
     return t;
   };
   N.rng = function (seed) { var t = seed >>> 0; return function () { t = (t + 0x6D2B79F5) >>> 0; var r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; };
-  N.accentMat = function (K) { return K.mat("cp-accent", { color: N.ACCENT, emissive: N.ACCENT, emissiveIntensity: 0.3, metalness: 0.05, roughness: 0.35, clearcoat: 0.7 }, true); };
+  N.accentMat = function (K) { var m = K.mat("cp-accent", { color: N.ACCENT, emissive: N.ACCENT, emissiveIntensity: 0.85, metalness: 0, roughness: 0.4, clearcoat: 0.3 }, true); m.toneMapped = false; return m; };   /* lit to hold its hue under the win key (queue accent-hex-drifts-under-the-light) */
 
   /* ---- THE PICTURE: one Hill Country creek photograph, painted in code, sampled by every tile frame ---------------------- */
   function mix(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }

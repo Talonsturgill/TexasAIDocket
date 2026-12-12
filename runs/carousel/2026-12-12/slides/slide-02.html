@@ -46,14 +46,14 @@ window.renderReady = (async () => {
   const BOARD_X = -1.95, BOARD_Z = PART_Z + 0.75, BOARD_Y = 0.86, BOARD_W = 2.2, BOARD_H = 1.1;
 
   /* ---------------- camera: a little above head height behind the four, square to the glass ---------------- */
-  TXT.frame(R, { fov: FOV, from: [-0.85, 2.15, BOARD_Z + 7.6], look: [-1.2, 1.22, PART_Z] });
+  TXT.frame(R, { fov: FOV, from: [-1.15, 2.15, BOARD_Z + 7.6], look: [-1.4, 1.22, PART_Z] });
   /* the type column stands over the quiet glowing end of the cluster room: find where the column starts on the glass */
   CH.follow();
   const COL_X = document.getElementById('hook').getBoundingClientRect().left - 40;
   let COL_W = 0; { let lo = -3, hi = 3; for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (CH.project(THREE, R, [m, 1.5, PART_Z])[0] < COL_X) lo = m; else hi = m; } COL_W = lo; }
 
   /* ---------------- the room ---------------- */
-  TXT.interior(R, { w: ROOM.w, d: ROOM.d, h: ROOM.h, floor: 'concrete', wall: 0xf1dfb4, trim: 0x2a5a78, window: 'left', windowW: 3.4, windowH: 2.0, windowColor: 0xfff1c0, windowI: 2.6, ceiling: false, light: 0.75 });
+  TXT.interior(R, { w: ROOM.w, d: ROOM.d, h: ROOM.h, floor: 'concrete', wall: 0xf1dfb4, trim: 0x2bb6b0, window: 'left', windowW: 3.4, windowH: 2.0, windowColor: 0xfff1c0, windowI: 2.6, ceiling: false, light: 0.75 });
   /* polished concrete: a warm butter floor that holds the window's light, with a clearcoat so the people and the board reflect */
   { const floor = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.w, ROOM.d * 0.5 + 3),
       new THREE.MeshPhysicalMaterial({ name: 'polished-conc-pad-floor', color: 0xe8c88e, roughness: 0.32, clearcoat: 0.8, clearcoatRoughness: 0.18, metalness: 0 }));
@@ -79,7 +79,7 @@ window.renderReady = (async () => {
       const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0d3f8a'); gr.addColorStop(0.55, '#137a9a'); gr.addColorStop(1, '#2bb6b0'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
       const rg = g.createRadialGradient(w * 0.72, h * 0.62, 10, w * 0.72, h * 0.62, w * 0.5); rg.addColorStop(0, 'rgba(120,240,230,0.45)'); rg.addColorStop(1, 'rgba(120,240,230,0)'); g.fillStyle = rg; g.fillRect(0, 0, w, h); });
     const backM = new THREE.MeshBasicMaterial({ name: 'cluster-room-glow-wall', map: glowTex }); backM.userData.txSurface = false;
-    const back = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.w + 2, ROOM.h + 0.4), backM); back.position.set(0, ROOM.h / 2 - 0.6, -ROOM.d / 2 + 0.12); back.scale.y = 1.5; R.scene.add(back);
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.w + 2, ROOM.h + 0.4), backM); back.position.set(0, ROOM.h / 2 - 0.6, -ROOM.d / 2 + 0.35); back.scale.y = 1.5; R.scene.add(back);
     /* the raised floor runs only under the racks: behind the type the glow wall carries on down to the sill, so no floor line crosses the dek */
     const fW = (ROW_X + RACKS * 0.3 + 0.2) - xL;
     const cfloor = new THREE.Mesh(new THREE.PlaneGeometry(fW, ROOM.d / 2 + PART_Z + 0.2), new THREE.MeshStandardMaterial({ name: 'cluster-raised-floor-plastic', color: 0x5fa0c8, roughness: 0.35, metalness: 0.1 }));
@@ -89,6 +89,12 @@ window.renderReady = (async () => {
       const ft = CH.canvasTex(THREE, 64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#2bb6b0'); gr.addColorStop(1, '#1a7f92'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
       const fm = new THREE.MeshBasicMaterial({ name: 'cluster-floor-glow', map: ft }); fm.userData.txSurface = false;
       const fl = new THREE.Mesh(new THREE.PlaneGeometry(rw, rd), fm); fl.rotation.x = -Math.PI / 2; fl.position.set(rx0 + rw / 2, 0.006, PART_Z - rd / 2 - 0.05); R.scene.add(fl); }
+    /* the row carries on behind the right-hand pane, deeper in the hall and dimmed by the hall's blue air, so the type stands on glass with the room behind it */
+    { const far = K.make('server_row', { racks: 6, doors: false, containment: false, tray: false, floor: false, seed: 1214 });
+      far.position.set(COL_W + 1.9, 0, PART_Z - 2.6); far.scale.set(1, 1.3, 1); TXT.add(R, far);
+      for (let i = 0; i < 6; i++) { const gs = CH.lampGlow(THREE, R, [COL_W + 0.4 + i * 0.6, 1.3 + (i % 3) * 0.4, PART_Z - 1.9], 0x7ff5e6, 1.2, 0); gs.material.opacity = 0.5; }
+      const hz = new THREE.Mesh(new THREE.PlaneGeometry(xR + 1 - COL_W, ROOM.h + 0.2), new THREE.MeshBasicMaterial({ name: 'hall-aerial-haze', color: 0x1a6aa0, transparent: true, opacity: 0.62, depthWrite: false }));
+      hz.material.userData.txSurface = false; hz.position.set((COL_W + xR + 1) / 2, ROOM.h / 2, PART_Z - 0.35); hz.renderOrder = 2; R.scene.add(hz); }
     /* the racks glow: cool teal washes in the aisle, soft glows on the rack fronts, and a faint run of far glows deep in the hall behind the type */
     [[-3, 2.6], [-1.6, 2.6], [-0.2, 2.6], [1.6, 2.2]].forEach((p) => { const l = new THREE.PointLight(0x5fe6dc, 12, 6, 1.4); l.position.set(p[0], p[1], PART_Z - 0.6); R.scene.add(l); });
     for (let i = 0; i < RACKS; i++) CH.lampGlow(THREE, R, [ROW_X - (RACKS - 1) * 0.3 + i * 0.6, 2.25 + (i % 2) * 0.15, PART_Z - 0.55], 0x7ff5e6, 1.1, 0);
@@ -170,8 +176,8 @@ window.renderReady = (async () => {
   const OAK = [BOARD_X + (((2048 - SKETCH * 300) / (SKETCH + 1)) * SKETCH + 300 * (SKETCH - 0.5)) / 2048 * BOARD_W - BOARD_W / 2, BOARD_Y + 0.06 + BOARD_H * (1 - (0.24 * 1024 + 150) / 1024), BOARD_Z + 0.02];
 
   /* ---------------- the four (FIG.researchers_named), seen from behind, at work ---------------- */
-  const shirts = [0x2f6fb8, 0xf2b84a, 0x2f9a86, 0xc8553d, 0x6a5acd, 0xe8e0c8, 0x3a7a4a, 0xd98a3a];
-  const trousers = [0x23305a, 0x3a3f6a, 0x5a4632, 0x1f4a5a, 0x2a2f50, 0x6a5a48, 0x30385a, 0x4a3a5a];
+  const shirts = [0x2f6fb8, 0xf2b84a, 0xf4f0e4, 0xc8553d, 0x6a5acd, 0xe8e0c8, 0x3a7a4a, 0xd98a3a];
+  const trousers = [0x3a5a8a, 0xc8b080, 0x6a7040, 0x8a4a3a, 0x2a2f50, 0x6a5a48, 0x30385a, 0x4a3a5a];
   const builds = ['female', 'male', 'female', 'male'];
   const people = [];
   const markerM = new THREE.MeshStandardMaterial({ name: 'marker-plastic-navy', color: 0x1e2a6a, roughness: 0.4 });
@@ -179,9 +185,9 @@ window.renderReady = (async () => {
   for (let i = 0; i < N_PEOPLE; i++) {
     const drawer = i === N_PEOPLE - 1;                 /* the last one is drawing the oak */
     const t = N_PEOPLE === 1 ? 0.5 : i / Math.max(1, N_PEOPLE - 2);
-    let x, z, o = { seed: 300 + i * 17, role: 'resident', pose: 'stand', shirt: shirts[i % shirts.length], trousers: trousers[i % trousers.length], detail: 'full', hat: 'none', build: builds[i % builds.length] };
+    let x, z, o = { seed: 311 + i * 29, role: 'resident', pose: 'stand', shirt: shirts[i % shirts.length], trousers: trousers[i % trousers.length], detail: 'full', hat: 'none', build: builds[i % builds.length] };
     if (drawer) { x = OAK[0] - 0.42; z = BOARD_Z + 0.5; }
-    else { x = BOARD_X - 0.95 + Math.min(1, t) * 1.25 + (rnd() - 0.5) * 0.1; z = BOARD_Z + 1.35 + Math.sin(Math.min(1, t) * Math.PI) * 0.45 + (rnd() - 0.5) * 0.15; }
+    else { x = BOARD_X - 0.72 + Math.min(1, t) * 1.12 + (rnd() - 0.5) * 0.1; z = BOARD_Z + 1.35 + Math.sin(Math.min(1, t) * Math.PI) * 0.45 + (rnd() - 0.5) * 0.15; }
     /* face -z toward the board: the person's own +z is the board, its own -x is world +x */
     const toBoard = drawer ? 0 : Math.atan2(x - BOARD_X, z - BOARD_Z) * 0.6;
     const toLocal = (wp) => { const dx = wp[0] - x, dz = wp[2] - z, a = Math.PI + toBoard; return [dx * Math.cos(a) - dz * Math.sin(a), wp[1], dx * Math.sin(a) + dz * Math.cos(a)]; };
@@ -193,12 +199,15 @@ window.renderReady = (async () => {
     if (drawer) { const h = p.userData.attach && p.userData.attach.hands && p.userData.attach.hands[1]; const at = h && h.reached ? h.reached : o.hands[1]; document.body.dataset.markerShort = h ? h.short : 'none';
       const mk = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.13, 12), markerM); mk.rotation.x = Math.PI / 2; mk.position.set(at[0], at[1], at[2] + 0.04); p.add(mk); }
     if (!drawer && i % 3 === 0) { const bnd = TXT.roundedBox(0.26, 0.31, 0.03, 0.006, binderM); bnd.position.set(0, 1.12, 0.27); bnd.rotation.x = -0.9; p.add(bnd); }
+    if (i === 1) { /* a lanyard strap round the back of the neck */
+      const ly = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.006, 8, 40, Math.PI * 1.1), new THREE.MeshStandardMaterial({ name: 'lanyard-fabric', color: 0xbf5a1f, roughness: 0.8 }));
+      ly.rotation.x = Math.PI / 2 + 0.35; ly.rotation.z = Math.PI * 0.95; ly.position.set(0, p.userData.attach && p.userData.attach.eye ? p.userData.attach.eye[1] - 0.2 : 1.45, -0.02); p.add(ly); }
     TXT.add(R, p); TXT.contact(R, p, { opacity: 0.55, grit: false }); people.push(p);
   }
   if (people.length !== FIG.researchers_named) throw new Error('the frame draws ' + people.length + ' people, FIG.researchers_named is ' + FIG.researchers_named);
 
   /* a lab table on the near right, a laptop open on it, the project's paperwork and a mug, and the power cable run along the floor to the board */
-  { const TZ = BOARD_Z + 3.3, TX = 0.75;
+  { const TZ = BOARD_Z + 3.7, TX = 0.05;
     const table = K.make('desk', { w: 1.6, d: 0.8, pedestal: 'right', wood: 0xc8925a }); table.position.set(TX, 0, TZ); table.rotation.y = -0.18; TXT.add(R, table); TXT.contact(R, table, { opacity: 0.5, grit: false });
     const lap = K.make('laptop', { open: 105, screen: 'chart' }); lap.position.set(TX - 0.25, 0.762, TZ - 0.02); lap.rotation.y = 0.5; TXT.add(R, lap);
     const docs = K.make('document_stack', { count: 2, seed: 12 }); docs.position.set(TX + 0.4, 0.762, TZ + 0.02); docs.rotation.y = -0.3; TXT.add(R, docs);
@@ -207,6 +216,8 @@ window.renderReady = (async () => {
     const mug = new THREE.Group(); mug.add(new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0, 0.002), new THREE.Vector2(0.04, 0)].concat(prof).concat([new THREE.Vector2(0.038, 0.1), new THREE.Vector2(0.038, 0.01)]), 36), mugM));
     const h = new THREE.Mesh(new THREE.TorusGeometry(0.028, 0.007, 10, 24, Math.PI), mugM); h.rotation.z = -Math.PI / 2; h.position.set(0.045, 0.05, 0); mug.add(h);
     mug.position.set(TX + 0.05, 0.762, TZ + 0.25); TXT.add(R, mug);
+    /* a mesh task chair pulled out from the table, its back to the camera */
+    const ch = K.make('office_chair', { style: 'mesh', color: 0x2f6fb8, seed: 41 }); ch.position.set(TX - 0.3, 0, TZ + 0.72); ch.rotation.y = Math.PI - 0.35; TXT.add(R, ch); TXT.contact(R, ch, { opacity: 0.55, grit: false });
     /* a rubber cable protector on the floor from the table toward the partition, with the cable running out of its end */
     const ramp = new THREE.Group(), rub = new THREE.MeshStandardMaterial({ name: 'cable-ramp-rubber', color: 0x24406a, roughness: 0.75 });
     const rs = new THREE.Shape(); rs.moveTo(-0.07, 0); rs.quadraticCurveTo(-0.04, 0.022, 0, 0.024); rs.quadraticCurveTo(0.04, 0.022, 0.07, 0); rs.lineTo(-0.07, 0);

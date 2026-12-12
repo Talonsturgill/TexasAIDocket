@@ -30,11 +30,11 @@ import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
 const FOV = 50;
-const KEY = { az: -74, el: 27 };          /* a low butter sun from the left: the known tiles and the pit's left wall throw long shadows across the floor */
-const COLS = 48, ROWS = 38, PITCH = 0.1, TILE = 0.088, TILE_H = 0.04, BED = 0.34, ADH = 0.03, COPE = 0.22;
+const KEY = { az: -88, el: 43 };          /* a butter sun from the picture's upper left, raking the face at 25 degrees (computed for TILT 55): the far lip and the first known rows throw long shadows down across the pit floor */
+const COLS = 48, ROWS = 38, PITCH = 0.1, TILE = 0.088, TILE_H = 0.04, BED = 0.34, ADH = 0.065, SEC = 0.038, COPE = 0.22;
 const PIT = [14, 17, 27, 29];             /* the cut block [i0, j0, i1, j1] in tiles: trunk foot, bank, ledges and waterline all cross it */
-const TILT = 17 * Math.PI / 180;          /* the bank's gentle rake toward the camera */
-const PIT_AT = [540, 1010], HORIZON_Y = 540, PIT_SHARE = 0.4;
+const TILT = 55 * Math.PI / 180;          /* the bank's gentle rake toward the camera */
+const PIT_AT = [540, 1050], PIT_SHARE = 0.4;
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
@@ -56,7 +56,7 @@ window.renderReady = (async () => {
     for (let k = 0; k < 1200; k++) { const x = r() * w, y = r() * h, rr = 4 + r() * 30, gr = g.createRadialGradient(x, y, 0, x, y, rr), c = r() < 0.5 ? dark : light;
       gr.addColorStop(0, 'rgba(' + c + ',' + (0.05 + r() * 0.1).toFixed(2) + ')'); gr.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
     for (let k = 0; k < n; k++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? dark : light) + ',' + (0.18 + r() * 0.3).toFixed(2) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 1.6, 1 + r() * 1.6); } }, rep);
-  const mortar = new THREE.MeshStandardMaterial({ name: 'sand-mortar-bed-concrete', color: 0xffffff, map: speck(44, '#d8b98c', '150,110,70', '250,232,200', 22000, [4, 4]), roughness: 0.94 });
+  const mortar = new THREE.MeshStandardMaterial({ name: 'limestone-grout-bed-concrete', color: 0xffffff, map: speck(44, '#e2cfa8', '160,124,84', '252,240,214', 22000, [4, 4]), roughness: 0.94 });
   const adhesive = new THREE.MeshStandardMaterial({ name: 'thinset-adhesive-concrete', color: 0xffffff, map: speck(45, '#f4ecdc', '200,180,150', '255,252,244', 12000, [6, 6]), roughness: 0.88 });
   const coping = new THREE.MeshStandardMaterial({ name: 'austin-limestone-coping-concrete', color: 0xffffff, map: speck(61, '#eee5d2', '196,176,140', '255,250,236', 6000, [3, 1]), roughness: 0.78 });
   const floorMat = new THREE.MeshStandardMaterial({ name: 'limestone-grout-floor-concrete', color: 0xffffff, map: speck(73, '#ece0c4', '170,140,100', '255,248,228', 26000, [2, 2]), roughness: 0.95 });
@@ -78,10 +78,12 @@ window.renderReady = (async () => {
   [[X0, xa, Z0, Z1], [xb, X1, Z0, Z1], [xa - 0.004, xb + 0.004, Z0, za], [xa - 0.004, xb + 0.004, zb, Z1]].forEach(([x0, x1, z0, z1]) => {
     box(x0, x1, z0, z1, -0.3, BED - ADH, mortar, 0.003); box(x0, x1, z0, z1, BED - ADH, BED, adhesive, 0.003); });
   box(xa - 0.004, xb + 0.004, za - 0.004, zb + 0.004, -0.3, FLOOR, floorMat, 0.002);
-  /* faint ghost marks on the floor where each missing tile's adhesive sat, a little skewed and patchy */
+  /* ghost marks on the floor where each missing tile sat: a dimmed stain of its own glaze, a little skewed and patchy */
   { const g = new THREE.BoxGeometry(1, 1, 1); let n = 0;
-    for (let j = HOLE[1]; j <= HOLE[3]; j++) for (let i = HOLE[0]; i <= HOLE[2]; i++) { if (rnd() < 0.12) continue; n++;
-      const m = new THREE.Mesh(g, ghostMat), s = TILE * (0.78 + rnd() * 0.16); m.scale.set(s, 0.0016, s * (0.8 + rnd() * 0.2)); m.position.set(cx0(i) + (rnd() - 0.5) * 0.01, FLOOR + 0.0008, cz0(j) + (rnd() - 0.5) * 0.01); m.rotation.y = (rnd() - 0.5) * 0.08;
+    for (let j = HOLE[1]; j <= HOLE[3]; j++) for (let i = HOLE[0]; i <= HOLE[2]; i++) { if (rnd() < 0.1) continue; n++;
+      const c = CH.tileColour(i, j, COLS, ROWS, 1, 7), gm = new THREE.MeshStandardMaterial({ name: 'glaze-ghost-stain-concrete', roughness: 0.9 });
+      gm.color.setRGB(0.38 * c[0] + 0.62 * 0.88, 0.38 * c[1] + 0.62 * 0.82, 0.38 * c[2] + 0.62 * 0.72, THREE.SRGBColorSpace);
+      const m = new THREE.Mesh(g, gm), s = TILE * (0.78 + rnd() * 0.16); m.scale.set(s, 0.0016, s * (0.8 + rnd() * 0.2)); m.position.set(cx0(i) + (rnd() - 0.5) * 0.01, FLOOR + 0.0008, cz0(j) + (rnd() - 0.5) * 0.01); m.rotation.y = (rnd() - 0.5) * 0.08;
       m.userData.txBevel = false; face.add(m); }
     if (!n) throw new Error('no ghost marks drawn'); }
   /* contact grime where the walls meet the floor: a soft warm violet occlusion along each foot */
@@ -90,6 +92,16 @@ window.renderReady = (async () => {
     const L = 0.16, cxm = (xa + xb) / 2, czm = (za + zb) / 2;
     [[cxm, za + L / 2, xb - xa, 0], [cxm, zb - L / 2, xb - xa, Math.PI], [xa + L / 2, czm, zb - za, -Math.PI / 2], [xb - L / 2, czm, zb - za, Math.PI / 2]].forEach(([x, z, len, rot]) => {
       const p = new THREE.Mesh(new THREE.PlaneGeometry(len, L), om); p.rotation.order = 'YXZ'; p.rotation.set(-Math.PI / 2, rot, 0); p.position.set(x, FLOOR + 0.0025, z); p.renderOrder = 2; p.userData.txBevel = false; face.add(p); }); }
+  /* THE CUT, in section on every wall: the top course of tile bodies sawn through (buff biscuit, a glaze line in the tile's own
+     colour), the thinset bed under it, the limestone grout below */
+  { const bisc = new THREE.MeshStandardMaterial({ name: 'sawn-biscuit-body-concrete', color: 0xecd2a8, roughness: 0.85 }), T = 0.006;
+    const cut = (i, j, x, z, alongX, inward) => {
+      const c = CH.tileColour(i, j, COLS, ROWS, 1, 7), gz = new THREE.MeshPhysicalMaterial({ name: 'glaze-section-paint', roughness: 0.15, clearcoat: 0.8 }); gz.color.setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace);
+      const w = alongX ? [TILE, T] : [T, TILE];
+      const b = new THREE.Mesh(new THREE.BoxGeometry(w[0], SEC - 0.007, w[1]), bisc); b.position.set(x + (alongX ? 0 : inward * T / 2), BED - SEC + (SEC - 0.007) / 2, z + (alongX ? inward * T / 2 : 0)); b.userData.txBevel = false; face.add(b);
+      const gl2 = new THREE.Mesh(new THREE.BoxGeometry(w[0], 0.007, w[1] * 1.15), gz); gl2.position.set(b.position.x, BED - 0.0035, b.position.z); gl2.userData.txBevel = false; face.add(gl2); };
+    for (let i = HOLE[0]; i <= HOLE[2]; i++) { cut(i, HOLE[1], cx0(i), za, true, 1); cut(i, HOLE[3], cx0(i), zb, true, -1); }
+    for (let j = HOLE[1]; j <= HOLE[3]; j++) { cut(HOLE[0], j, xa, cz0(j), false, 1); cut(HOLE[2], j, xb, cz0(j), false, -1); } }
   /* rubble from the cut along the wall feet */
   { const crumb = new THREE.MeshStandardMaterial({ name: 'mortar-crumb-concrete', color: 0xdcc39a, roughness: 0.95 });
     for (let k = 0; k < 70; k++) { const s = 0.006 + rnd() * 0.02, side = rnd(), along = rnd();
@@ -143,26 +155,33 @@ window.renderReady = (async () => {
     TXT.scatter(R, { kind: 'grass', area: [-8, nz + 0.02, 8, nz + 6], count: 9000, scale: [0.08, 0.2], colors: [0x9cc25a, 0x86b04a, 0xb4cf6a], seed: 77, nearRadius: 4 }); }
   /* ---------------- the camera: low and raking; the horizon held at HORIZON_Y, then pushed in until the pit spans PIT_SHARE of the width ---------------- */
   const look = [pitC.x, pitC.y, pitC.z];
+  const topEdge = toWorld(0, BED + TILE_H + 0.06, -Dd / 2 - 0.02 - COPE);
+  const TOP_Y = Math.round(document.querySelector('.dek').getBoundingClientRect().bottom + 46);   /* the relief climbs to just under the dek */
   let from = null, best = null;
-  for (let d = 9; d >= 2; d -= 0.1) {
-    let pick = null;
-    for (let hgt = 0.3; hgt <= 4; hgt += 0.02) {
-      const f = [pitC.x + 0.35, pitC.y + hgt, pitC.z + d];
+  for (let d = 8; d >= 1.6; d -= 0.08) {
+    /* the lowest camera whose view puts the relief's top edge at or above TOP_Y; failing that, the one that lifts it highest */
+    let pick = null, lift = null, liftY = 1e9;
+    for (let hgt = 0.05; hgt <= 5; hgt += 0.02) {
+      const f = [pitC.x + 0.3, pitC.y + hgt, pitC.z + d];
       CH.aim(THREE, R, TXT, f, look, PIT_AT[0], PIT_AT[1], FOV);
-      const hy = CH.project(THREE, R, [f[0], f[1], f[2] - 20000])[1];
-      if (hy <= HORIZON_Y) { pick = f; break; }
+      const ty = CH.project(THREE, R, [topEdge.x, topEdge.y, topEdge.z])[1];
+      if (ty <= TOP_Y) { pick = f; break; }
+      if (ty < liftY) { liftY = ty; lift = f; }
     }
+    pick = pick || lift;
     if (!pick) continue;
     CH.aim(THREE, R, TXT, pick, look, PIT_AT[0], PIT_AT[1], FOV);
     const wpx = CH.project(THREE, R, [pitR.x, pitR.y, pitR.z])[0] - CH.project(THREE, R, [pitL.x, pitL.y, pitL.z])[0];
     best = pick; if (wpx >= 1080 * PIT_SHARE) break;
   }
-  from = best; CH.aim(THREE, R, TXT, from, look, PIT_AT[0], PIT_AT[1], FOV);
+  from = best; if (!from) throw new Error('no camera puts the relief under the dek');
+  CH.aim(THREE, R, TXT, from, look, PIT_AT[0], PIT_AT[1], FOV);
   { const wpx = CH.project(THREE, R, [pitR.x, pitR.y, pitR.z])[0] - CH.project(THREE, R, [pitL.x, pitL.y, pitL.z])[0];
     document.body.dataset.pitShare = (wpx / 1080).toFixed(3);
     if (wpx < 1080 * 0.33) throw new Error('the pit is under a third of the frame width: ' + Math.round(wpx));
-    const hy = CH.project(THREE, R, [from[0], from[1], from[2] - 20000])[1], dek = document.querySelector('.dek').getBoundingClientRect();
-    if (hy < dek.bottom + 20) throw new Error('the horizon rises into the type: ' + Math.round(hy)); }
+    const ty = CH.project(THREE, R, [topEdge.x, topEdge.y, topEdge.z])[1], dek = document.querySelector('.dek').getBoundingClientRect();
+    document.body.dataset.topY = Math.round(ty);
+    if (ty < dek.bottom + 20) throw new Error('the relief rises into the type: ' + Math.round(ty)); }
 
   /* ---------------- the light: the frame's own low key, a violet bounce from the shade side ---------------- */
   TXT.deckRig(R, CH.rigSpec(W, 6, 4096), Object.assign(CH.rigOpts(look, { distance: 22, shadowFar: 60, normalBias: 0.0015 }), { light: KEY }));
@@ -175,6 +194,8 @@ window.renderReady = (async () => {
   const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
   TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 170 });
   CH.seat(cx, { a: 0.22, fade: 220 });   /* a light tint of the sky's own deep blue, never a plate */
+  CH.seat(cx, { sel: '.hook', a: 0.2, fade: 120 });
+  CH.seat(cx, { sel: '.dek', a: 0.32, fade: 110 });   /* the dek sits lowest, on the palest sky */
   TXDECK.finish(cx);
   return true;
 })();

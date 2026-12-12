@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-12, frame 1 of 9, THE PICTURE (cover). Round 2: the block is lifted out of THIS pool, its grouted hole left behind. Standing in a Hill Country creek bed under a live oak on a
+<!-- BESPOKE, 2026-12-12, frame 1 of 9, THE PICTURE (cover). Round 3: the block hangs straight over its void. Round 2: the block is lifted out of THIS pool, its grouted hole left behind. Standing in a Hill Country creek bed under a live oak on a
      clear day: one rectangular block of the scene hangs over the clear pool as loose glazed tiles, still half noise and
      half the deck's creek photograph (CH.picture through the chassis model pixel_tile_field), every tile rimmed in
      predicted ember because every tile in it is one the model is still predicting. A small kneeling figure, back to the
@@ -33,10 +33,10 @@ const FOV = 40;
 const KEY = { az: -50, el: 42 };
 const WATER = 0.62;                                   /* the creek kit's full pool level above its origin */
 const COLS = 16, ROWS = 11, PITCH = 0.115;              /* the lifted block, in tiles of 13 cm */
-const HOLE = [0.9, 1.9];                              /* where it was cut from: x, z of the hole's centre on the pool */
+const HOLE = [1.7, 1.9];                              /* where it was cut from: x, z of the hole's centre on the pool */
 const PRED = [11, 0, 15, 3];                           /* the minority still being predicted: a corner of the block */
 const TILT = 1.0;                                      /* the block turned up toward the lens, radians */
-const CAM = { from: [-1.1, 1.95, 11.5], look: [0.6, 2.1, -4] };
+const CAM = { from: [-0.6, 1.95, 11.5], look: [0.6, 2.1, -4] };
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
@@ -73,7 +73,7 @@ window.renderReady = (async () => {
       gr.addColorStop(0, 'rgba(' + c + ',0.22)'); gr.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); } }, [1.5, 1.5]);
   const limeMat = new THREE.MeshStandardMaterial({ name: 'austin-limestone-concrete', color: 0xeee2c6, map: limeTex, bumpMap: limeTex, bumpScale: 2, roughness: 0.85 });
   const wetMat = new THREE.MeshPhysicalMaterial({ name: 'wet-limestone-concrete', color: 0x8c7658, map: limeTex, bumpMap: limeTex, bumpScale: 2, roughness: 0.22, clearcoat: 0.9, clearcoatRoughness: 0.12 });
-  const algaeMat = new THREE.MeshStandardMaterial({ name: 'algae-limestone-concrete', color: 0x5f6a3a, map: limeTex, roughness: 0.4 });
+  const algaeMat = new THREE.MeshStandardMaterial({ name: 'algae-limestone-concrete', color: 0x46502c, map: limeTex, roughness: 0.35 });
   const slab = (cx0, cz0, rx, rz, y0, y1, mat, seed) => { const r = CH.rng(seed), sh = new THREE.Shape(), n = 13;
     for (let i = 0; i < n; i++) { const t = i / n * Math.PI * 2, k = 0.78 + 0.3 * r(), x = cx0 + Math.cos(t) * rx * k, z = cz0 + Math.sin(t) * rz * k; if (i === 0) sh.moveTo(x, -z); else sh.lineTo(x, -z); }
     const geo = new THREE.ExtrudeGeometry(sh, { depth: Math.max(0.02, y1 - y0 - 0.04), bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.035, bevelSegments: 2, curveSegments: 4 });
@@ -81,21 +81,21 @@ window.renderReady = (async () => {
     const m = new THREE.Mesh(geo, mat); m.userData.txBevel = false; TXT.add(R, m); return m; };
   /* a shelf is a cluster of fractured slabs in strata, each stratum set back, tops jittered so the cracks step */
   const shelf = (cx0, cz0, rx, rz, top, seed, wetLow) => { const r = CH.rng(seed), strata = 3;
-    for (let k = 0; k < strata; k++) { const y0 = 0.25 + (top - 0.25) * k / strata, y1 = 0.25 + (top - 0.25) * (k + 1) / strata, sk = 1 - 0.09 * k;
+    for (let k = 0; k < strata; k++) { const y0 = 0.25 + (top - 0.25) * k / strata, y1 = 0.25 + (top - 0.25) * (k + 1) / strata, sk = k === 0 ? 0.84 : (k === 1 ? 1 : 0.9);   /* the waterline stratum undercut beneath the one above */
       const pieces = 2 + Math.floor(r() * 2);
       for (let q = 0; q < pieces; q++) { const ox = (r() - 0.5) * rx * 0.9, oz = (r() - 0.5) * rz * 0.9, jy = (r() - 0.5) * 0.03;
         slab(cx0 + ox * sk, cz0 + oz * sk, rx * sk * (0.55 + r() * 0.2), rz * sk * (0.55 + r() * 0.2), y0, y1 + jy, (k === 0 && wetLow) ? wetMat : limeMat, seed * 31 + k * 7 + q); } }
     /* the wet dark rim and algae where the shelf meets the pool */
-    slab(cx0, cz0, rx * 1.02, rz * 1.02, WATER - 0.12, WATER + 0.05, algaeMat, seed * 13); };
+    slab(cx0, cz0, rx * 0.8, rz * 0.8, WATER - 0.14, WATER + 0.07, algaeMat, seed * 13); };
   shelf(-4.4, 6.8, 2.6, 2.4, 1.2, 3, true);
   shelf(-3.0, 5.0, 1.9, 1.7, 1.0, 4, true);
   shelf(-1.6, 3.3, 1.35, 1.1, 0.8, 5, true);
-  shelf(3.4, 1.6, 1.9, 2.1, 0.74, 6, true);           /* the far shelf the hole cuts across */
+  shelf(4.7, 1.4, 1.7, 2.0, 0.74, 6, true);           /* the far shelf the hole cuts across */
   const LEDGE_TOP = 0.8;
 
   /* ---------------- the live oak, the hero on the far bank, trunk lit, its crown over the right ---------------- */
-  const oak = K.make('live_oak', { height: 11, spread: 12, seed: 21 });
-  oak.position.set(8.8, 1.5, -21); oak.rotation.y = 0.6; TXT.add(R, oak);
+  const oak = K.make('live_oak', { height: 11, spread: 14, seed: 21 });
+  oak.position.set(10.8, 1.5, -21); oak.rotation.y = 0.6; TXT.add(R, oak);
   TXT.contact(R, oak, { opacity: 0.55 });
   [[-16, -70, 7, 5], [-11, -90, 6, 3], [13, -40, 7.5, 6], [-8, -110, 6, 8], [9, -70, 8, 11], [2.5, -105, 7, 17], [-4, -98, 6, 19], [15, -8, 8, 23]].forEach((t) => {
     const o = K.make('live_oak', { height: t[2], spread: t[2] * 1.6, seed: t[3] }); o.position.set(t[0], 1.0, t[1]); TXT.add(R, o); });
@@ -116,7 +116,17 @@ window.renderReady = (async () => {
   TXT.deckRig(R, CH.rigSpec(W, 24, 4096), Object.assign(CH.rigOpts([0, 1, 0], { distance: 40, shadowFar: 90, normalBias: 0.02 }), { light: KEY }));
   CH.unacne(R, 0.02);
   { /* the trunk lit: a warm bounce off the pool onto the oak's near face */
-    const sp = new THREE.SpotLight(0xffd9a0, 60, 22, 0.35, 0.6, 2); sp.position.set(1.5, 2.5, -2); sp.target.position.set(8.8, 2.4, -21); R.scene.add(sp); R.scene.add(sp.target); }
+    const sp = new THREE.SpotLight(0xffd9a0, 140, 30, 0.18, 0.6, 2); sp.position.set(3.0, 3.0, 0); sp.target.position.set(10.8, 2.4, -21); R.scene.add(sp); R.scene.add(sp.target); }
+  { /* dappled canopy shade on the near pool, from the oak's crown over the right bank */
+    const dt = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const r = CH.rng(515); g.filter = 'blur(10px)';
+      for (let k = 0; k < 70; k++) { const x = w * (0.22 + 0.56 * r()), y = h * (0.22 + 0.56 * r()), rr = 10 + r() * 30; g.fillStyle = 'rgba(30,40,110,' + (0.16 + r() * 0.16).toFixed(2) + ')'; g.beginPath(); g.ellipse(x, y, rr, rr * (0.5 + r() * 0.5), r() * 3, 0, 6.3); g.fill(); } });
+    const dm = new THREE.MeshBasicMaterial({ name: 'canopy-dapple-flat', map: dt, transparent: true, depthWrite: false }); dm.userData.txSurface = false;
+    const dp = new THREE.Mesh(new THREE.PlaneGeometry(5, 6), dm); dp.rotation.x = -Math.PI / 2; dp.position.set(4.2, WATER + 0.015, 6.5); dp.renderOrder = 3; R.scene.add(dp); }
+  { /* the orphan bank slab at the left edge: find it by a ray through the frame where it shows, and take it out */
+    const rc0 = new THREE.Raycaster(); R.camera.updateMatrixWorld(true); creek.updateMatrixWorld(true);
+    [[6, 850], [20, 858], [35, 865], [12, 875], [40, 850]].forEach((pt) => { rc0.setFromCamera(new THREE.Vector2(pt[0] / CH.W * 2 - 1, 1 - pt[1] / CH.H * 2), R.camera);
+      const hit = rc0.intersectObjects(R.scene.children, true).find((h) => h.object.visible && h.object.isMesh && !h.object.isSprite);
+      if (hit && !hit.object.userData.txGround && !hit.object.isInstancedMesh) { const sz = new THREE.Box3().setFromObject(hit.object).getSize(new THREE.Vector3()); if (Math.max(sz.x, sz.y, sz.z) < 8) hit.object.visible = false; } }); }
   /* the orphan bank slab at the left edge goes */
   creek.updateMatrixWorld(true);
   creek.traverse((m) => { if (!m.isMesh || m.isInstancedMesh || m.userData.txGround) return; const b = new THREE.Box3().setFromObject(m), sz = b.getSize(new THREE.Vector3()); if (Math.max(sz.x, sz.z) > 6) return; const c = b.getCenter(new THREE.Vector3()), q = CH.project(THREE, R, [c.x, c.y, c.z]); const rr = CH.rectOf(THREE, R, m, 0); if (q[0] < 260 || q[0] > 1080 || rr[0] < 60) m.visible = false; });
@@ -136,9 +146,9 @@ window.renderReady = (async () => {
   { const gm = new THREE.MeshStandardMaterial({ name: 'grout-void-concrete', color: 0xd9ccb2, roughness: 0.92 });
     const floor = TXT.roundedBox(COLS * PITCH + 0.04, 0.04, ROWS * PITCH + 0.04, 0.008, gm); floor.position.set(HOLE[0], WATER + 0.01, HOLE[1]); TXT.add(R, floor);
     /* the grouted grid the tiles left: grout ribs standing round each empty pit, the pits in soft shade */
-    const pit = TXT.roundedBox(COLS * PITCH, 0.012, ROWS * PITCH, 0.004, new THREE.MeshStandardMaterial({ name: 'shaded-pit-grout-concrete', color: 0x5a4a8e, roughness: 0.95 }));
+    const pit = TXT.roundedBox(COLS * PITCH, 0.012, ROWS * PITCH, 0.004, new THREE.MeshStandardMaterial({ name: 'shaded-pit-grout-concrete', color: 0x2e2a5e, roughness: 0.95 }));
     pit.position.set(HOLE[0], WATER + 0.036, HOLE[1]); TXT.add(R, pit);
-    const ribM = new THREE.MeshStandardMaterial({ name: 'grout-rib-concrete', color: 0xe4d8bf, roughness: 0.9 }), rib = 0.016, rh = 0.03, mx = new THREE.Matrix4();
+    const ribM = new THREE.MeshStandardMaterial({ name: 'grout-rib-concrete', color: 0xe4d8bf, roughness: 0.9 }), rib = 0.01, rh = 0.004, mx = new THREE.Matrix4();
     const ribs = new THREE.InstancedMesh(new THREE.BoxGeometry(1, rh, 1), ribM, (COLS + 1) + (ROWS + 1));
     let n = 0;
     for (let i = 0; i <= COLS; i++) { mx.makeScale(rib, 1, ROWS * PITCH); mx.setPosition(HOLE[0] - COLS * PITCH / 2 + i * PITCH, WATER + 0.042 + rh / 2, HOLE[1]); ribs.setMatrixAt(n++, mx); }
@@ -163,7 +173,7 @@ window.renderReady = (async () => {
     tiles = m.count; const c = new THREE.Color(), mx = new THREE.Matrix4(), p = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3();
     for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) { const k = j * COLS + i;
       if (inPred(i, j)) { predicted++; continue; }                    /* the chassis noise stays on the predicted tiles */
-      const h = held[k], pc = CH.picture((i + 0.5) / COLS, (j + 0.5) / ROWS), wP = 0.7;   /* the deck's one picture, carrying a little of this pool's own light */
+      const h = held[k], pc = CH.picture((i + 0.5) / COLS, (j + 0.5) / ROWS), wP = 0.55;   /* the deck's one picture, carrying a little of this pool's own light */
       c.setRGB(pc[0] * wP + h[0] * (1 - wP), pc[1] * wP + h[1] * (1 - wP), pc[2] * wP + h[2] * (1 - wP), THREE.SRGBColorSpace);
       { const hsl = {}; c.getHSL(hsl); c.setHSL(hsl.h, Math.min(1, hsl.s * 1.4 + 0.08), hsl.l * 0.82); } m.setColorAt(k, c);
       m.getMatrixAt(k, mx); mx.decompose(p, q, s); s.y = 0.04; mx.compose(p, q, s); m.setMatrixAt(k, mx); }   /* the resolved tiles settle flat, one face */
@@ -175,8 +185,8 @@ window.renderReady = (async () => {
   field.rotation.x = TILT;
   TXT.add(R, field);
   /* lift it above its hole, toward the lens, and clear of the type */
-  const dek = document.querySelector('.dek'), typeB = dek.getBoundingClientRect(); let lift = 2.4, rc;
-  for (; lift > 1.3; lift -= 0.05) { field.position.set(HOLE[0], lift, HOLE[1] + 1.2); rc = CH.rectOf(THREE, R, field, 0);
+  const dek = document.querySelector('.dek'), typeB = dek.getBoundingClientRect(); let lift = 1.8, rc;
+  for (; lift > 1.3; lift -= 0.05) { field.position.set(HOLE[0], lift, HOLE[1]); rc = CH.rectOf(THREE, R, field, 0);
     if (rc[1] > typeB.bottom + 30 || rc[0] > typeB.right + 30) break; }
   if (!(rc[1] > typeB.bottom + 30 || rc[0] > typeB.right + 30)) throw new Error('the block runs into the type: ' + rc.map(Math.round) + ' type bottom ' + Math.round(typeB.bottom));
   if (rc[0] + rc[2] > 1040) throw new Error('the block runs off the right edge: ' + rc.map(Math.round));
@@ -184,7 +194,7 @@ window.renderReady = (async () => {
   { const pq = CH.project(THREE, R, [person.position.x, 0.9 + LEDGE_TOP, person.position.z]); if (pq[0] < 80 || pq[0] > 1000 || pq[1] > 1220) throw new Error('the kneeling person is out of frame: ' + pq.map(Math.round)); }
   /* the ember spill from the predicted corner, onto the water and the stone below it */
   { field.updateMatrixWorld(true); const a = field.userData.tileAt((PRED[0] + PRED[2]) / 2, (PRED[1] + PRED[3]) / 2), v = new THREE.Vector3(a[0], 0.25, a[2]).applyMatrix4(field.matrixWorld);
-    const pl = new THREE.PointLight(0xff7a45, 2.2, 3.2, 2); pl.position.copy(v); R.scene.add(pl); }
+    const pl = new THREE.PointLight(0xff7a45, 3.2, 3.6, 2); pl.position.copy(v); R.scene.add(pl); }
   TXT.weather(R, { grime: 0.3, height: 0.45, skip: [field] });
 
   CH.follow();

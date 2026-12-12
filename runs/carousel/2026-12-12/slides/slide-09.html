@@ -115,12 +115,16 @@ window.renderReady = (async () => {
   /* ---------------- THE LEDGE: one bedded limestone shelf, three beds with sharp fractured edges ---------------- */
   /* its outline in plan (ledge local x, z), fractured: a jagged perimeter with notches where blocks have broken away */
   function outline(seed, grow) {
-    const r = CH.rng(seed), pts = [], X0 = -1.0, X1 = 1.7, Z0 = -1.5, Z1 = 0.9, per = [];
-    const add = (x, z, nx, nz) => { const j = (r() - 0.5) * 0.09 + (r() < 0.12 ? -0.12 * r() : 0); per.push([x + nx * (j + grow), z + nz * (j + grow)]); };
-    for (let t = 0; t <= 1; t += 0.06) add(X0 + (X1 - X0) * t, Z0, 0, -1);
-    for (let t = 0.06; t <= 1; t += 0.06) add(X1, Z0 + (Z1 - Z0) * t, 1, 0);
-    for (let t = 0.06; t <= 1; t += 0.06) add(X1 - (X1 - X0) * t, Z1, 0, 1);
-    for (let t = 0.06; t < 1; t += 0.06) add(X0, Z1 - (Z1 - Z0) * t, -1, 0);
+    /* a fractured plan: corners every 0.2 to 0.45 m along a rough oval, pushed in and out by up to 0.16 m, with two deep
+       bites where blocks have broken away, so the edge reads as fracture faces rather than a scalloped rim */
+    const r = CH.rng(seed), per = [], cxp = 0.35, czp = -0.3, ax = 1.4, az = 1.25;
+    let a = 0; const bites = [0.9 + r() * 0.5, 3.6 + r() * 0.8];
+    while (a < Math.PI * 2 - 0.12) {
+      const sq = Math.pow(Math.abs(Math.cos(a)), 0.45) * Math.sign(Math.cos(a)), sz = Math.pow(Math.abs(Math.sin(a)), 0.45) * Math.sign(Math.sin(a));
+      let k = 1 + (r() - 0.5) * 0.2; bites.forEach((bb) => { if (Math.abs(a - bb) < 0.22) k -= 0.18; });
+      const kk = k + grow / Math.max(ax, az);
+      per.push([cxp + sq * ax * kk, czp + sz * az * kk]);
+      a += 0.16 + r() * 0.2; }
     return per;
   }
   const limeTop = (seed) => { const t = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
@@ -145,14 +149,18 @@ window.renderReady = (async () => {
     const side = new THREE.MeshStandardMaterial({ name: 'limestone-shelf-bed-concrete', color: 0xffffff, map: limeSide(402, '#e2dbcc', false), roughness: 0.86 });
     const side2 = new THREE.MeshStandardMaterial({ name: 'limestone-shelf-bed2-concrete', color: 0xffffff, map: limeSide(403, '#d6cfc4', false), roughness: 0.86 });
     const wet = new THREE.MeshStandardMaterial({ name: 'wet-limestone-band-concrete', color: 0xffffff, map: limeSide(404, '#8f8aa4', true), roughness: 0.28 });
-    ledge.add(bed(11, 0.10, bedY - 0.2, WL + 0.07, wet, wet));                 /* the wet bed at the waterline, darker, standing proud */
-    ledge.add(bed(12, -0.05, WL + 0.07, TOPY - 0.2, side2, side2));          /* a recessed bed under the top: the strata step back */
-    ledge.add(bed(13, 0.0, TOPY - 0.2, TOPY, top, side));                   /* the top bed, its edge overhanging a little */
+    ledge.add(bed(13, 0.03, bedY - 0.2, WL + 0.09, wet, wet));                 /* the wet band at the waterline, darker, the same fracture */
+    ledge.add(bed(13, 0.0, WL + 0.09, TOPY, top, side));                     /* one shelf, its bedding drawn in the stone, not stepped */
+    /* blocks that broke off the shelf and lie tipped in the shallows at its foot */
+    [[-1.25, -0.9, 0.42, 0.3, 0.25, 501], [-1.05, 0.55, 0.36, 0.26, -0.3, 502], [1.95, -0.2, 0.5, 0.3, 0.2, 503]].forEach((c) => {
+      const r = CH.rng(c[5]), sh = new THREE.Shape(); for (let q = 0; q < 6; q++) { const an = q / 6 * Math.PI * 2 + r() * 0.5, rr = c[2] * (0.7 + r() * 0.5); q ? sh.lineTo(Math.cos(an) * rr, Math.sin(an) * rr * 0.8) : sh.moveTo(Math.cos(an) * rr, Math.sin(an) * rr * 0.8); }
+      const geo = new THREE.ExtrudeGeometry(sh, { depth: c[3], bevelEnabled: false }); geo.rotateX(-Math.PI / 2);
+      const m = new THREE.Mesh(geo, [top, wet]); m.position.set(c[0], WL - c[3] * 0.55, c[1]); m.rotation.set(c[4] * 0.5, c[4], c[4] * 0.4); m.userData.txBevel = false; m.castShadow = m.receiveShadow = true; ledge.add(m); });
   }
   ledge.position.set(LX, 0, LZ); TXT.add(R, ledge);
   { /* contact at the water: a soft violet shadow where the shelf stands in the creek */
     const occ = CH.canvasTex(THREE, 512, 512, (g, w, h) => { g.filter = 'blur(16px)'; g.fillStyle = 'rgba(54,30,104,0.75)'; g.beginPath();
-      outline(11, 0.16).forEach((q, i) => { const x = (q[0] + 2) / 5 * w, y = (q[1] + 2.2) / 5 * h; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fill(); });
+      outline(13, 0.2).forEach((q, i) => { const x = (q[0] + 2) / 5 * w, y = (q[1] + 2.2) / 5 * h; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fill(); });
     const m = new THREE.MeshBasicMaterial({ name: 'shelf-water-contact', map: occ, transparent: true, depthWrite: false }); m.userData.txSurface = false;
     const pl = new THREE.Mesh(new THREE.PlaneGeometry(5, 5), m); pl.rotation.x = -Math.PI / 2; pl.position.set(LX - 2 + 2.5, WL + 0.004, LZ - 2.2 + 2.5); pl.renderOrder = 3; R.scene.add(pl); }
 
@@ -160,16 +168,17 @@ window.renderReady = (async () => {
   const EDGE = [LX - 0.85, LZ - 0.2];
   const probe = K.make('person', { role: 'resident', pose: 'sit_read', seed: 21, hat: 'none', hands: [[0.05, 0.9, 0.3], null] });
   const hipY = probe.userData.attach.hip[1];
-  const who = K.make('person', { role: 'resident', pose: 'sit_read', seed: 21, hat: 'none', shirt: 0x4f6fe0, trousers: 0x23365e, hands: [[0.17, hipY + 0.3, 0.27], null] });
+  const who = K.make('person', { role: 'resident', pose: 'sit_read', seed: 21, hat: 'none', shirt: 0x4f6fe0, trousers: 0x23365e, hands: [[0.3, hipY + 0.5, 0.24], null] });
   const A = who.userData.attach;
-  const ph = K.make('phone_slab'); ph.scale.setScalar(1.15);
-  ph.position.set(A.hands[0].reached[0] - 0.02, A.hands[0].reached[1] - 0.08, A.hands[0].reached[2] + 0.015);
-  ph.rotation.set(-1.15, Math.PI - 0.35, 0.1); who.add(ph);
+  const ph = K.make('phone_slab'); ph.scale.setScalar(1.2);
+  ph.rotation.set(-Math.PI / 2 - 0.45, 0.25, 0); ph.position.set(A.hands[0].reached[0] - 0.01, A.hands[0].reached[1] - 0.012, A.hands[0].reached[2] - 0.06); who.add(ph);
+  /* the screen is dark glass: keep its sky reflection low so the slab reads dark in the hand, never as a lit or blue panel */
+  ph.traverse((m) => { if (m.isMesh && m.material && m.material.name === 'cp-screen') { m.material = m.material.clone(); m.material.color.setHex(0x0a1220); m.material.envMapIntensity = 0.18; m.material.clearcoat = 0.4; m.material.roughness = 0.12; m.material.userData.txSurface = false; } });
   const RY = Math.PI + 0.35;                     /* facing downstream to the settled block in the water, away from the lens */
   who.rotation.y = RY; who.position.set(EDGE[0], TOPY - A.seat[1], EDGE[1]);
   TXT.add(R, who);
   { /* a cool rim on the phone's edge so the dark slab reads against the shirt */
-    const rim = new THREE.SpotLight(0xd8f4ff, 6, 3, 0.25, 0.6, 2); who.updateMatrixWorld(true); const pw = new THREE.Vector3(); ph.getWorldPosition(pw);
+    const rim = new THREE.SpotLight(0xe8fbff, 14, 3, 0.22, 0.5, 2); who.updateMatrixWorld(true); const pw = new THREE.Vector3(); ph.getWorldPosition(pw);
     rim.position.set(pw.x - 0.8, pw.y + 0.9, pw.z - 0.9); rim.target.position.copy(pw); R.scene.add(rim); R.scene.add(rim.target); }
 
   /* ---------------- the papers: FIG.papers bound papers fanned on the shelf at their side ---------------- */
@@ -184,27 +193,18 @@ window.renderReady = (async () => {
   if (papers.length !== FIG.papers) throw new Error('the shelf carries ' + papers.length + ' papers, FIG.papers is ' + FIG.papers);
 
   /* ---------------- the settled block: glazed tiles flush in the water where the person looks, one lit ember tube round it ---------------- */
-  const BC = 18, BR = 14, PITCH = 0.17, FW = [Math.sin(RY), Math.cos(RY)], BD = 2.9;
+  const BC = 24, BR = 18, PITCH = 0.12, FW = [Math.sin(RY), Math.cos(RY)], BD = 2.9;
+  const PRED = [8, 7, 14, 12];                   /* the predicted tiles, the block the cover showed loose */
   const BCEN = [EDGE[0] + FW[0] * BD, EDGE[1] + FW[1] * BD];
-  const blk = new THREE.Group();
-  { const s = PITCH * 0.93, geo = TXT.roundedBox(s, 0.03, s, 0.008, new THREE.MeshPhysicalMaterial()).geometry;
-    const mat = new THREE.MeshPhysicalMaterial({ name: 'glazed-tile-ceramic', color: 0xffffff, roughness: 0.07, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.35 });
-    const mesh = new THREE.InstancedMesh(geo, mat, BC * BR), m4 = new THREE.Matrix4(), col = new THREE.Color();
-    let k = 0;
-    for (let j = 0; j < BR; j++) for (let i = 0; i < BC; i++) {
-      /* the tiles carry the creek photograph's own water, the band of CH.picture below the ledges */
-      const c = CH.picture((i + 0.5) / BC, 0.74 + 0.26 * (j + 0.5) / BR);
-      col.setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace); col.offsetHSL(0, 0.05, ((i * 7 + j * 13) % 5 - 2) * 0.025);
-      m4.makeTranslation(-BC * PITCH / 2 + (i + 0.5) * PITCH, WL - 0.012, -BR * PITCH / 2 + (j + 0.5) * PITCH);
-      mesh.setMatrixAt(k, m4); mesh.setColorAt(k, col); k++; }
-    mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true; mesh.receiveShadow = true; mesh.userData.txBevel = false;
-    blk.add(mesh);
-    const w = BC * PITCH + 0.03, d = BR * PITCH + 0.03, rc = 0.05, pts = [];
-    for (let q = 0; q < 4; q++) { const cxq = (q === 0 || q === 3 ? 1 : -1) * (w / 2 - rc), czq = (q < 2 ? 1 : -1) * (d / 2 - rc), a0 = q * Math.PI / 2;
-      for (let t = 0; t <= 8; t++) { const a = a0 + t / 8 * Math.PI / 2; pts.push(new THREE.Vector3(cxq + Math.cos(a) * rc, WL + 0.01, czq + Math.sin(a) * rc)); } }
-    const curve = new THREE.CatmullRomCurve3(pts, true, 'catmullrom', 0.1);
-    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 400, 0.02, 14, true), CH.accentMat(K)); tube.userData.txBevel = false; tube.castShadow = true; blk.add(tube);
-    blk.rotation.y = RY; blk.position.set(BCEN[0], 0, BCEN[1]); R.scene.add(blk); }
+  /* the deck's own picture as the chassis tile field, finished (t 1), laid down so its sky lies far and its water near, sunk so
+     the water laps the grout and only the glazed tops stand at the waterline; the predicted tiles are marked by one ember hairline in the grout round them, never on their faces */
+  const blk = K.make('pixel_tile_field', { cols: BC, rows: BR, pitch: PITCH, t: 1, seed: 7, rise: 0, heightMin: 0.004, heightMax: 0.012, glaze: 0.9 });
+  { const p = PITCH, w = BC * p, d = BR * p, y = 0.006 + 0.0125, x0 = -w / 2 + PRED[0] * p, x1 = -w / 2 + (PRED[2] + 1) * p, z0 = -d / 2 + PRED[1] * p, z1 = -d / 2 + (PRED[3] + 1) * p;
+    /* one ember hairline along the seam round the predicted tiles, in the grout line, nothing round the rest */
+    const pts = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]].map((q) => new THREE.Vector3(q[0], y - 0.004, q[1]));
+    const path = new THREE.CurvePath(); for (let i = 0; i < 4; i++) path.add(new THREE.LineCurve3(pts[i], pts[(i + 1) % 4]));
+    const seam = new THREE.Mesh(new THREE.TubeGeometry(path, 200, 0.009, 8, true), CH.accentMat(K)); seam.userData.txBevel = false; blk.add(seam); }
+  blk.rotation.y = RY + Math.PI; blk.position.set(BCEN[0], WL - 0.008, BCEN[1]); TXT.add(R, blk);
 
   /* ---------------- the live oaks along both banks ---------------- */
   { const oak = K.make('live_oak', { height: 8.5, spread: 17, seed: 4 }); const ox = C0 + 9.5, oz = -6.5; oak.position.set(ox, hAt(ox, oz), oz); oak.rotation.y = 0.6; TXT.add(R, oak);
@@ -247,7 +247,7 @@ window.renderReady = (async () => {
   const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
   TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 180 });
   CH.seat(cx, { sel: '#hook', a: 0.62, fade: 140 });
-  CH.seat(cx, { sel: '.dek', a: 0.45, fade: 100 });
+  CH.seat(cx, { sel: '.dek', a: 0.66, fade: 120 });
   CH.seat(cx, { sel: '.kick', a: 0.4, fade: 90 });
   TXDECK.finish(cx);
   return true;

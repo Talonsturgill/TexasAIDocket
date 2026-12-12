@@ -20,13 +20,13 @@ Base: THE PICTURE. One Hill Country creek photograph, built as glazed tiles, goe
 
 `assets/js/deck/2026-12-12-creekpixels-bespoke.js`. LOOK V2, tone WIN (v2win), bespoke. Cerulean sky, butter key, teal fill, violet and navy shadows, never black.
 
-THE ACCENT is predicted ember #FF7A45 and means ONE thing: the pixels the model predicted rather than saw. It is drawn only on tiles the model predicted. Never water, stone, a label, a phone, sand or the type.
+THE ACCENT is predicted ember #F6913E and means ONE thing: the pixels the model predicted rather than saw. It is drawn only on tiles the model predicted. Never water, stone, a label, a phone, sand or the type.
 
 ### Palette
 
 | token | hex | role |
 |---|---|---|
-| accent | #FF7A45 | predicted ember, the pixels the model predicted rather than saw, only |
+| accent | #F6913E | predicted ember, the pixels the model predicted rather than saw, only |
 | sky | #3aa0e8 | the win sky |
 | butter | #ffd36a | the key and the sweep floor |
 | teal | #2fa58a | the fill |
@@ -81,7 +81,7 @@ primary_image:
   subject: "a Central Texas creek with limestone ledges and a clear shallow pool under a live oak, a person kneeling at the water for scale, and one rectangular block of the scene hovering above the pool as loose rounded noise tiles, each rimmed in predicted ember"
   rect: [0, 420, 1080, 930]
   bleeds: [left, right, bottom]
-accent: '#FF7A45'
+accent: '#F6913E'
 claims: [c1, c2, c23]
 type:
   kicker: "From a UT Austin lab"
@@ -103,7 +103,7 @@ composition:
 art:
   technique: "txthree, TXT.sky(R,'v2win'), K.make('creek'), K.make('live_oak'), K.make('person',{pose:'kneel'}), CH pixel_tile_field (noise state), TXT.ground grass, TXT.scatter, TXT.contact, TXT.weather"
   why_this_technique: "THE PICTURE. Feel the payoff and the curiosity. Know UT Austin Computer Science says the Shakkottai, Caramanis and Rout research runs in Google products, Pixel phones among them, and names no single feature. c1 c2 c23. Figure none. Picture: a Hill Country creek under a live oak with one block of the scene still loose noise tiles, rimmed in ember, hovering above the water."
-  palette: win tone cerulean sky, butter key, teal fill, violet and navy shadows, never black; Austin limestone #EDE6D6, live oak green, comal creek blue #2A7A9E; predicted ember #FF7A45 for the pixels the model predicted rather than saw, only
+  palette: win tone cerulean sky, butter key, teal fill, violet and navy shadows, never black; Austin limestone #EDE6D6, live oak green, comal creek blue #2A7A9E; predicted ember #F6913E for the pixels the model predicted rather than saw, only
   value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
 verbatim: []
 acceptance:
@@ -147,7 +147,7 @@ composition:
 art:
   technique: "txthree, TXT.interior({window:'left'}), K.make('person') x FIG.researchers_named from behind, whiteboard model, K.make('server_row') behind glass, TXT.contact"
   why_this_technique: "THE ROOM. Feel that it started small, in a room in Austin. Know the research was published in 2022 by Shakkottai, Caramanis and graduate student Rout, with Dimakis early, funded by IFML, with the Vista GPU cluster. c3 c4 c5 c6 c17. Figure researchers_named. Picture: four unnamed people from behind at a whiteboard, GPU racks glowing through glass behind."
-  palette: win tone cerulean sky, butter key, teal fill, violet and navy shadows, never black; Austin limestone #EDE6D6, live oak green, comal creek blue #2A7A9E; predicted ember #FF7A45 for the pixels the model predicted rather than saw, only
+  palette: win tone cerulean sky, butter key, teal fill, violet and navy shadows, never black; Austin limestone #EDE6D6, live oak green, comal creek blue #2A7A9E; predicted ember #F6913E for the pixels the model predicted rather than saw, only
   value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
 verbatim: []
 acceptance:
@@ -197,7 +197,7 @@ composition:
 art:
   technique: "txthree, TXT.studio(R,{tone:'win'}), CH glass slab x FIG.calendar_years, CH pixel_tile_field at t from 0 to 1, TXT.contact"
   why_this_technique: "NOISE TO PICTURE. Feel order come out of grain. Know a diffusion model starts with noise and refines it into a coherent picture. c8. Figure calendar_years. Picture: five glass slabs receding on a studio sweep, noise in the first, the creek resolved in the last."
-  palette: win tone cerulean sky, butter key, teal fill, violet and navy shadows, never black; Austin limestone #EDE6D6, live oak green, comal creek blue #2A7A9E; predicted ember #FF7A45 for the pixels the model predicted rather than saw, only
+  palette: win tone cerulean sky, butter key, teal fill, violet and navy shadows, never black; Austin limestone #EDE6D6, live oak green, comal creek blue #2A7A9E; predicted ember #F6913E for the pixels the model predicted rather than saw, only
   value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
 verbatim: []
 acceptance:
@@ -221,7 +221,7 @@ primary_image:
   subject: "the finished creek picture as a relief of glazed tiles with one rectangular block cut down to the grout as a real pit, its rim one tile wide in predicted ember"
   rect: [0, 520, 1080, 830]
   bleeds: [left, right, bottom]
-accent: '#FF7A45'
+accent: '#F6913E'
 claims: [c7]
 type:
   kicker: "Posterior sampling"
@@ -239,7 +239,7 @@ composition:
 art:
   technique: "txbench relief, TXLOOK.sky2d band, TXLOOK.reliefLight(), tile tops glazed, limestone grout, ember rim"
   why_this_technique: "KNOWN AND MISSING. Feel the hole and the edges that know what goes in it. Know posterior sampling uses known parts of an image to predict what is missing. c7. Figure none. Picture: the tile relief of the creek with a pit cut into it, the known tiles casting shadow into the pit, the pit rim in ember."
-  palette: win tone cerulean sky, butter key, teal fill, violet and navy shadows, never black; Austin limestone #EDE6D6, live oak green, comal creek blue #2A7A9E; predicted ember #FF7A45 for the pixels the model predicted rather than saw, only
+  palette: win tone cerulean sky, butter key, teal fill, violet and navy shadows, never black; Austin limestone #EDE6D6, live oak green, comal creek blue #2A7A9E; predicted ember #F6913E for the pixels the model predicted rather than saw, only
   value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
 verbatim: []
 acceptance:
@@ -260,7 +260,7 @@ primary_image:
   subject: "a macro at tile height inside the tile field, ember rimmed predicted tiles rising out of the pit already coloured to match the oak shadow and the water around them, the far rim in soft focus"
   rect: [0, 300, 1080, 1050]
   bleeds: [left, right, top, bottom]
-accent: '#FF7A45'
+accent: '#F6913E'
 claims: [c24, c25]
 type:
   kicker: "Filling the block"
@@ -282,7 +282,7 @@ composition:
 art:
   technique: "txthree, TXT.studio(R,{tone:'win'}), TXT.roundedBox tiles at 0.08 m, shallow focus, TXT.contact"
   why_this_technique: "THE PREDICTION. Feel the missing part arrive. Know the team's 2023 arXiv preprint reports outperforming earlier posterior sampling methods on tasks including block inpainting, by its own account. c24 c25. Figure none. Picture: a 30 cm macro of ember rimmed tiles rising into the pit."
-  palette: win tone cerulean sky, butter key, teal fill, violet and navy shadows, never black; Austin limestone #EDE6D6, live oak green, comal creek blue #2A7A9E; predicted ember #FF7A45 for the pixels the model predicted rather than saw, only
+  palette: win tone cerulean sky, butter key, teal fill, violet and navy shadows, never black; Austin limestone #EDE6D6, live oak green, comal creek blue #2A7A9E; predicted ember #F6913E for the pixels the model predicted rather than saw, only
   value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
 verbatim: []
 acceptance:
@@ -298,12 +298,12 @@ risks:
 
 ```yaml
 slide: 6
-layout: GRID
+layout: DIAGRAM
 primary_image:
   subject: "a two by two relief of the same block of the creek picture between raised limestone mullions, one cell inpainted with an ember hairline, one restyled in a ceramic glaze, one stepped into flat cartoon terraces, one streaked on its left half and sharp on its right"
   rect: [0, 380, 1080, 940]
   bleeds: [bottom]
-accent: '#FF7A45'
+accent: '#F6913E'
 claims: [c11]
 type:
   kicker: "Four tasks"
@@ -321,7 +321,7 @@ composition:
 art:
   technique: "txbench relief, TXLOOK.reliefLight(), quantised and streaked height fields, limestone mullions, TXLOOK.css pills for the task names"
   why_this_technique: "FOUR TASKS. Know the team built algorithms for inpainting, style transfer, cartoonization and motion blur correction. c11. Figure task_count. Picture: a two by two relief of one block of the creek, one task per cell."
-  palette: win tone cerulean sky, butter key, teal fill, violet and navy shadows, never black; Austin limestone #EDE6D6, live oak green, comal creek blue #2A7A9E; predicted ember #FF7A45 for the pixels the model predicted rather than saw, only
+  palette: win tone cerulean sky, butter key, teal fill, violet and navy shadows, never black; Austin limestone #EDE6D6, live oak green, comal creek blue #2A7A9E; predicted ember #F6913E for the pixels the model predicted rather than saw, only
   value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
 verbatim: []
 acceptance:
@@ -367,7 +367,7 @@ composition:
 art:
   technique: "txthree, TXT.studio(R,{tone:'win'}), CH sand_timer with sand volume from FIG.seconds_after, TXT.lathe glass, TXT.contact"
   why_this_technique: "THIRTY SECONDS. Feel the speed. Know Shakkottai says classic methods take minutes to hours and the team reduced it to 30 seconds. c9 c10. Figure seconds_after. Picture: an hourglass whose sand volume is set from 30 seconds, on Austin limestone."
-  palette: win tone cerulean sky, butter key, teal fill, violet and navy shadows, never black; Austin limestone #EDE6D6, live oak green, comal creek blue #2A7A9E; predicted ember #FF7A45 for the pixels the model predicted rather than saw, only
+  palette: win tone cerulean sky, butter key, teal fill, violet and navy shadows, never black; Austin limestone #EDE6D6, live oak green, comal creek blue #2A7A9E; predicted ember #F6913E for the pixels the model predicted rather than saw, only
   value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
 verbatim: []
 acceptance:
@@ -411,7 +411,7 @@ composition:
 art:
   technique: "txthree, TXT.studio(R,{tone:'win'}), CH wye_fitting with FIG.framework_count inlets via TXT.lathe and TXT.tube, TXLOOK.css pills naming the inlets"
   why_this_technique: "BUILT TO TRAVEL. Feel that it was built to be picked up. Know the methods were built in PyTorch and JAX, which the department says helped them move into Google's pipeline, and Shakkottai says it became the top trending project on Hugging Face. c13 c15. Figure framework_count. Picture: a cutaway wye fitting, two inlets merging into one outlet."
-  palette: win tone cerulean sky, butter key, teal fill, violet and navy shadows, never black; Austin limestone #EDE6D6, live oak green, comal creek blue #2A7A9E; predicted ember #FF7A45 for the pixels the model predicted rather than saw, only
+  palette: win tone cerulean sky, butter key, teal fill, violet and navy shadows, never black; Austin limestone #EDE6D6, live oak green, comal creek blue #2A7A9E; predicted ember #F6913E for the pixels the model predicted rather than saw, only
   value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
 verbatim: []
 acceptance:
@@ -434,8 +434,8 @@ layout: FULL_BLEED
 primary_image:
   subject: "the cover's creek pulled back and up, the picture whole, the once missing block settled into water and leaf with only a faint ember hairline, a person sitting on the limestone ledge holding a phone with a dark screen, four bound papers beside them"
   rect: [0, 420, 1080, 930]
-  bleeds: [left, right, top]
-accent: '#FF7A45'
+  bleeds: [left, right, bottom]
+accent: '#F6913E'
 claims: [c18, c21, c16, c22, c14]
 type:
   kicker: "Where it went"
@@ -455,7 +455,7 @@ composition:
 art:
   technique: "txthree, TXT.sky(R,'v2win'), K.make('creek'), K.make('live_oak'), K.make('person',{pose:'sit_read'}), CH phone_slab, K.make('bound_transcript') x FIG.papers, TXT.contact, TXT.weather"
   why_this_technique: "WHERE IT WENT. Feel it is done and in a Texan's hand. Know Google researchers noticed the paper and invited Rout for an internship, he joined Google DeepMind, the collaboration produced four co-authored papers and the code is on GitHub. c18 c21 c16 c14 c22. Figure papers. Picture: the cover's creek whole, a person on the ledge with a dark phone, four bound papers beside them, the settled block marked by an ember hairline."
-  palette: win tone cerulean sky, butter key, teal fill, violet and navy shadows, never black; Austin limestone #EDE6D6, live oak green, comal creek blue #2A7A9E; predicted ember #FF7A45 for the pixels the model predicted rather than saw, only
+  palette: win tone cerulean sky, butter key, teal fill, violet and navy shadows, never black; Austin limestone #EDE6D6, live oak green, comal creek blue #2A7A9E; predicted ember #F6913E for the pixels the model predicted rather than saw, only
   value_structure: LOOK V2 colour, no near black field, lightest is the key specular on the subject.
 verbatim: []
 acceptance:

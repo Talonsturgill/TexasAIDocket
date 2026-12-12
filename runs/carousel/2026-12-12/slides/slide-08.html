@@ -59,24 +59,24 @@ window.renderReady = (async () => {
   const brushed = CH.canvasTex(THREE, 1024, 256, (g, w, h) => { const r = CH.rng(81); g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
     for (let k = 0; k < 2600; k++) { const v = Math.floor(96 + r() * 70); g.strokeStyle = 'rgba(' + v + ',' + v + ',' + v + ',0.5)'; g.lineWidth = 0.6 + r(); const y = r() * h; g.beginPath(); g.moveTo(r() * w * 0.2 - 40, y); g.lineTo(r() * w + 200, y + (r() - 0.5) * 2); g.stroke(); } }, [2, 4]);
   brushed.colorSpace = THREE.NoColorSpace;
-  const steel = new THREE.MeshPhysicalMaterial({ name: 'brushed-stainless-steel', color: 0x9aa8ba, metalness: 1, roughness: 0.36, anisotropy: 0.95, anisotropyRotation: 0, bumpMap: brushed, bumpScale: 0.8, side: THREE.DoubleSide });
+  const steel = new THREE.MeshPhysicalMaterial({ name: 'brushed-stainless-steel', color: 0x9cb0c8, metalness: 1, roughness: 0.26, anisotropy: 1.0, anisotropyRotation: 0, bumpMap: brushed, bumpScale: 0.8, side: THREE.DoubleSide });
   const bore = new THREE.MeshPhysicalMaterial({ name: 'honed-stainless-bore-steel', color: 0xa4b2c2, metalness: 1, roughness: 0.36, anisotropy: 0.7, bumpMap: brushed, bumpScale: 0.5, side: THREE.DoubleSide });
-  const cutFace = new THREE.MeshPhysicalMaterial({ name: 'machined-cut-face-steel', color: 0xb2bfcc, metalness: 0.9, roughness: 0.2, anisotropy: 0.5, anisotropyRotation: 1.5708, side: THREE.DoubleSide });
+  const cutFace = new THREE.MeshPhysicalMaterial({ name: 'machined-cut-face-steel', color: 0xa8b8ca, metalness: 0.95, roughness: 0.2, anisotropy: 0.5, anisotropyRotation: 1.5708, side: THREE.DoubleSide });
   const nutMat = new THREE.MeshPhysicalMaterial({ name: 'cast-stainless-bolt-steel', color: 0xaab4bd, metalness: 1, roughness: 0.34 });
   const streamCols = [0x19b89a, 0x2f8fe8, 0x7ad04a, 0x58c0f0];
   const streamMats = streamCols.map((c, i) => new THREE.MeshPhysicalMaterial({ name: 'glossy-stream-liquid-' + i, color: c, metalness: 0.05, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.03, emissive: c, emissiveIntensity: 0.08 }));
   streamMats.forEach((m) => { m.userData.txSurface = false; });
   [steel, bore, cutFace].forEach((m) => { m.userData.txSurface = false; });   /* the bump is drawn here, brushed along the pipe */
   /* Texas pink granite, the Marble Falls stone: salmon feldspar, smoky quartz, white plagioclase and flecks of biotite, polished */
-  const granTex = CH.canvasTex(THREE, 2048, 2048, (g, w, h) => { const r = CH.rng(23); g.fillStyle = '#a25a5e'; g.fillRect(0, 0, w, h);
+  const granTex = CH.canvasTex(THREE, 2048, 2048, (g, w, h) => { const r = CH.rng(23); g.fillStyle = '#ad6862'; g.fillRect(0, 0, w, h);
     const grain = (cx0, cy0, rad, col) => { const n = 5 + Math.floor(r() * 3); g.fillStyle = col; g.beginPath();
       for (let k = 0; k < n; k++) { const a = k / n * 2 * Math.PI + r() * 0.5, rr = rad * (0.55 + r() * 0.6); const x = cx0 + Math.cos(a) * rr, y = cy0 + Math.sin(a) * rr; if (k) g.lineTo(x, y); else g.moveTo(x, y); } g.closePath(); g.fill(); };
-    for (let k = 0; k < 90000; k++) { const t = r(), x = r() * w, y = r() * h;
-      if (t < 0.5) grain(x, y, 3 + r() * 5, ['#d27866', '#c0655c', '#dc8a74', '#b45a58'][Math.floor(r() * 4)]);
-      else if (t < 0.75) grain(x, y, 2 + r() * 4, 'rgba(' + ['118,112,142', '96,92,126', '146,138,164'][Math.floor(r() * 3)] + ',' + (0.75 + r() * 0.2).toFixed(2) + ')');
-      else if (t < 0.9) grain(x, y, 1.5 + r() * 3.5, '#ecd6d0');
-      else grain(x, y, 1 + r() * 2.4, '#3a2a4a'); } }, [3, 1.8]);
-  const granite = new THREE.MeshPhysicalMaterial({ name: 'polished-rose-granite-concrete', color: 0xffffff, map: granTex, roughness: 0.4, clearcoat: 0.8, clearcoatRoughness: 0.06 });
+    for (let k = 0; k < 220000; k++) { const t = r(), x = r() * w, y = r() * h;
+      if (t < 0.5) grain(x, y, 2 + r() * 4, ['#c47466', '#b8665e', '#cc8070', '#a95c58'][Math.floor(r() * 4)]);
+      else if (t < 0.75) grain(x, y, 1.5 + r() * 3, 'rgba(' + ['120,104,124', '104,92,116', '140,124,140'][Math.floor(r() * 3)] + ',' + (0.45 + r() * 0.25).toFixed(2) + ')');
+      else if (t < 0.88) grain(x, y, 1.2 + r() * 2.4, 'rgba(232,206,198,0.7)');
+      else grain(x, y, 0.6 + r() * 1.4, 'rgba(46,30,60,0.85)'); } }, [3, 1.8]);
+  const granite = new THREE.MeshPhysicalMaterial({ name: 'polished-rose-granite-concrete', color: 0xffffff, map: granTex, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.03 });
   granite.userData.txSurface = false;   /* polished: no mottle or tooth on the top */
   const vblockMat = new THREE.MeshPhysicalMaterial({ name: 'cast-iron-vblock-paint', color: 0x2f3a96, metalness: 0.2, roughness: 0.55, clearcoat: 0.2 });
   const vFace = new THREE.MeshPhysicalMaterial({ name: 'ground-tool-steel-vface', color: 0xd6dde6, metalness: 1, roughness: 0.22, anisotropy: 0.6 });
@@ -141,7 +141,7 @@ window.renderReady = (async () => {
     return grp;
   }
   for (let i = 0; i < dirs.length; i++) {
-    const L = i === 0 ? L_OUT : L_IN, Lc = L - 0.2;   /* the cut window runs from the hub to Lc; past it the pipe is whole */
+    const L = i === 0 ? L_OUT : L_IN, Lc = L - 0.36;   /* the cut window runs from the hub to Lc; past it the pipe is whole */
     const lo = phiC, hi = 2 * Math.PI - phiC;
     fit.add(sheet(i, RO, lo, hi, Lc, steel, 64, 48));
     fit.add(sheet(i, RI, lo, hi, Lc, bore, 64, 48));
@@ -158,11 +158,11 @@ window.renderReady = (async () => {
   { const spots = [];
     for (let i = 0; i < dirs.length; i++) for (let j = i + 1; j < dirs.length; j++) {
       const d = dirs[i], side = frameOf(d), c = d.dot(dirs[j]);
-      for (let a = 0; a <= 900; a++) { const phi = phiC + (2 * Math.PI - 2 * phiC) * a / 900, u = uAt(d, side, phi), sij = RO * u.dot(dirs[j]) / (1 - c);
+      for (let a = 0; a <= 4000; a++) { const phi = phiC + (2 * Math.PI - 2 * phiC) * a / 4000, u = uAt(d, side, phi), sij = RO * u.dot(dirs[j]) / (1 - c);
         if (Math.abs(sij - sMin(i, RO, u)) > 1e-6) continue;
         const p = new THREE.Vector3().addScaledVector(d, sij).addScaledVector(u, RO); spots.push([p, u]); } }
     const bead = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 14, 10), weldMat, spots.length), mm = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
-    spots.forEach(([p, u], k) => { q.setFromUnitVectors(UP, u); const w = 0.019 + 0.003 * Math.sin(k * 1.9); sc.set(w, w * 0.5, w); mm.compose(new THREE.Vector3(p.x, p.y + AX, p.z), q, sc); bead.setMatrixAt(k, mm); });
+    spots.forEach(([p, u], k) => { q.setFromUnitVectors(UP, u); const w = 0.017 + 0.002 * Math.sin(k * 0.7); sc.set(w, w * 0.6, w); mm.compose(new THREE.Vector3(p.x, p.y + AX, p.z), q, sc); bead.setMatrixAt(k, mm); });
     bead.instanceMatrix.needsUpdate = true; bead.userData.txBevel = false; fit.add(bead);
     if (spots.length < 50) throw new Error('the weld seams came out empty'); }
   const inlets = pipeInfo.length - 1;
@@ -192,23 +192,29 @@ window.renderReady = (async () => {
 
   /* ---------------- the slab and the saddles ---------------- */
   fit.position.y = 0.14; TXT.add(R, fit);
-  const slab = TXT.roundedBox(3.0, 0.14, 1.3, 0.035, granite); slab.position.set(0, 0.07, 0.02); TXT.add(R, slab);
+  const slab = TXT.roundedBox(3.0, 0.14, 1.1, 0.012, granite); slab.position.set(0, 0.07, 0.02); TXT.add(R, slab);
   TXT.contact(R, slab, { opacity: 0.85 });
-  /* machined V-blocks: a 120 degree V, the pipe tangent to both ground faces, chamfered edges, two hold-down bolts */
-  const VH = 0.07, VA = Math.PI / 3, apex = AX - RO / Math.sin(VA), nw = VH * Math.tan(VA), BW = RO + 0.07, BT = 0.15;
-  if (apex < 0.04) throw new Error('the V-block apex is under the slab');
-  const vShape = new THREE.Shape(); vShape.moveTo(-BW, 0); vShape.lineTo(BW, 0); vShape.lineTo(BW, apex + VH); vShape.lineTo(nw, apex + VH); vShape.lineTo(0, apex); vShape.lineTo(-nw, apex + VH); vShape.lineTo(-BW, apex + VH); vShape.closePath();
-  const vGeo = new THREE.ExtrudeGeometry(vShape, { depth: BT - 0.012, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 2 }); vGeo.translate(0, 0, -(BT - 0.012) / 2);
+  /* machined pipe saddles in anodised navy: a block with a cradle bored to the pipe's own radius, wrapping its underside up to
+     just under the axis, chamfered, and on the whole lengths a brushed steel clamp strap over the top bolted into the block */
+  const RC = RO + 0.003, yT = AX - 0.025, xa = Math.sqrt(RC * RC - (AX - yT) * (AX - yT)), a0 = Math.atan2(yT - AX, xa), BW = RO + 0.075, BT = 0.11;
+  if (yT - (AX - RC) < 0.1) throw new Error('the cradle does not wrap the pipe');
+  const cShape = new THREE.Shape(); cShape.moveTo(-BW, 0); cShape.lineTo(BW, 0); cShape.lineTo(BW, yT); cShape.lineTo(xa, yT);
+  cShape.absarc(0, AX, RC, a0, -Math.PI - a0, true); cShape.lineTo(-BW, yT); cShape.closePath();
+  const cGeo = new THREE.ExtrudeGeometry(cShape, { depth: BT - 0.016, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 3, curveSegments: 48 }); cGeo.translate(0, 0, -(BT - 0.016) / 2);
+  const sShape = new THREE.Shape(); sShape.absarc(0, AX, RC + 0.009, a0, Math.PI - a0, false); sShape.lineTo(-BW + 0.02, yT); sShape.lineTo(-BW + 0.02, yT + 0.006);
+  sShape.absarc(0, AX, RC, Math.PI - a0 - 0.01, a0 + 0.01, true); sShape.lineTo(BW - 0.02, yT + 0.006); sShape.lineTo(BW - 0.02, yT); sShape.closePath();
+  const sGeo = new THREE.ExtrudeGeometry(sShape, { depth: 0.034, bevelEnabled: true, bevelThickness: 0.002, bevelSize: 0.002, bevelSegments: 1, curveSegments: 48 }); sGeo.translate(0, 0, -0.017);
+  const ringOcc = new THREE.MeshBasicMaterial({ name: 'violet-occlusion-dirt', color: 0x2a1450, transparent: true, opacity: 0.55, depthWrite: false }); ringOcc.userData.txSurface = false;
   let saddles = 0;
   for (let i = 0; i < dirs.length; i++) {
     const d = dirs[i], L = pipeInfo[i].L;
-    (i === 0 ? [0.5, L - 0.36] : [L - 0.32]).forEach((s0) => {
-      const vb = new THREE.Group(); const body = new THREE.Mesh(vGeo, vblockMat); body.userData.txBevel = false; vb.add(body);
-      [-1, 1].forEach((sg) => { /* the ground faces of the V, bright where the pipe bears on them */
-        const f = new THREE.Mesh(new THREE.PlaneGeometry(VH / Math.cos(VA) * 0.98, BT * 0.96), vFace); f.userData.txBevel = false;
-        f.rotation.set(0, 0, 0); f.rotation.x = -Math.PI / 2; const holder = new THREE.Group(); holder.add(f);
-        holder.rotation.z = sg * (Math.PI / 2 - VA); holder.position.set(sg * nw / 2, apex + VH / 2 + 0.001, 0); vb.add(holder);
-        const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.012, 6), nutMat); bolt.position.set(sg * (BW - 0.03), apex + VH + 0.006, 0); vb.add(bolt); });
+    (i === 0 ? [[0.5, false], [L - 0.2, true]] : [[L - 0.2, true]]).forEach(([s0, strap]) => {
+      const vb = new THREE.Group(); const body = new THREE.Mesh(cGeo, vblockMat); body.userData.txBevel = false; vb.add(body);
+      /* a dark hairline where the pipe bears in the cradle, front and back */
+      [-1, 1].forEach((sg) => { const rg = new THREE.Mesh(new THREE.RingGeometry(RC - 0.006, RC + 0.004, 64, 1, Math.PI + a0 * -1, Math.PI + 2 * a0 * -1 > 0 ? Math.PI - 2 * a0 : Math.PI), ringOcc);
+        rg.rotation.z = 0; rg.position.set(0, AX, sg * (BT / 2 + 0.0015)); rg.userData.txBevel = false; vb.add(rg); });
+      if (strap) { const st = new THREE.Mesh(sGeo, steel); st.userData.txBevel = false; vb.add(st);
+        [-1, 1].forEach((sg) => { const nut = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.014, 6), nutMat); nut.position.set(sg * (BW - 0.045), yT + 0.013, 0); vb.add(nut); }); }
       vb.rotation.y = Math.atan2(d.x, d.z); const p = d.clone().multiplyScalar(s0); vb.position.set(p.x, 0.14, p.z);
       TXT.add(R, vb); TXT.contact(R, vb, { opacity: 0.9 }); saddles++; });
   }
@@ -223,27 +229,27 @@ window.renderReady = (async () => {
      current running on out of the right edge; pull back until the outlet flange sits inside the frame, and lift the picture
      until the slab's front edge clears the headline */
   const hookTop = document.getElementById('hook').getBoundingClientRect().top;
-  const AZ = 8 * Math.PI / 180, EL = 38 * Math.PI / 180, HUBX = 430;
+  const AZ = 10 * Math.PI / 180, EL = 52 * Math.PI / 180, HUBX = 370;
   const mouth = dOut.clone().multiplyScalar(L_OUT + 0.01), mouthSide = frameOf(dOut);
   let from = null, sy = 0, ok = false, mx = 0, clear = false;
-  for (let dist = 5.0; dist <= 9.0 && !ok; dist += 0.2) {
+  for (let dist = 3.6; dist <= 9.0 && !ok; dist += 0.1) {
     from = [hub[0] + dist * Math.sin(AZ) * Math.cos(EL), hub[1] + dist * Math.sin(EL), hub[2] + dist * Math.cos(AZ) * Math.cos(EL)];
     clear = false;
     for (sy = 560; sy >= 300; sy -= 10) {
       CH.aim(THREE, R, TXT, from, hub, HUBX, sy, FOV); R.camera.updateMatrixWorld(true);
-      let low = -1e9; for (const x of [-1.5, 0, 1.5]) for (const yy of [0, 0.14]) low = Math.max(low, CH.project(THREE, R, [x, yy, 0.02 + 0.65])[1]);
+      let low = -1e9; for (const x of [-1.5, 0, 1.5]) for (const yy of [0, 0.14]) low = Math.max(low, CH.project(THREE, R, [x, yy, 0.02 + 0.55])[1]);
       if (low < hookTop - 34) { clear = true; break; } }
     const ext = [1, -1].map((sg) => { const p = mouth.clone().addScaledVector(mouthSide, sg * (RO + 0.06)); return CH.project(THREE, R, [p.x, 0.14 + AX, p.z])[0]; });
     const top = CH.project(THREE, R, [mouth.x, 0.14 + AX + RO + 0.06, mouth.z]); mx = Math.max(...ext);
     let inTop = 1e9, inLeft = 1e9; for (let k = 1; k < dirs.length; k++) { const m = dirs[k].clone().multiplyScalar(L_IN); const q = CH.project(THREE, R, [m.x, 0.14 + AX + RO + 0.06, m.z]); inTop = Math.min(inTop, q[1]); inLeft = Math.min(inLeft, q[0]); }
-    ok = clear && mx <= 1005 && Math.min(...ext) >= 700 && top[1] > 150 && inTop > 215 && inLeft > 40;
+    ok = clear && mx <= 1005 && Math.min(...ext) >= 700 && top[1] > 150 && inTop > 215 && inLeft > -20;
   }
   if (!ok) throw new Error('could not seat the outlet whole in the right third: ' + Math.round(mx));
-  { let low = -1e9; for (const x of [-1.5, 0, 1.5]) low = Math.max(low, CH.project(THREE, R, [x, 0, 0.67])[1]); if (low > hookTop - 20) throw new Error('the slab runs into the headline: ' + Math.round(low)); }
+  { let low = -1e9; for (const x of [-1.5, 0, 1.5]) low = Math.max(low, CH.project(THREE, R, [x, 0, 0.57])[1]); if (low > hookTop - 20) throw new Error('the slab runs into the headline: ' + Math.round(low)); }
   document.body.dataset.heroRect = CH.rectOf(THREE, R, fit, 0).map(Math.round).join(',');
 
   /* ---------------- the light ---------------- */
-  TXT.deckRig(R, (() => { const sp = CH.rigSpec(W, 5, 4096); sp.key = Object.assign({}, sp.key, { color: 0xfff6dc }); return sp; })(), Object.assign(CH.rigOpts([0, 0.3, 0], { distance: 12, shadowFar: 30, normalBias: 0.006 }), { light: KEY }));
+  TXT.deckRig(R, (() => { const sp = CH.rigSpec(W, 5, 4096); sp.key = Object.assign({}, sp.key, { color: 0xfff8ee, i: (sp.key.i || 4.4) * 0.85 }); return sp; })(), Object.assign(CH.rigOpts([0, 0.3, 0], { distance: 12, shadowFar: 30, normalBias: 0.006 }), { light: KEY }));
   CH.unacne(R, 0.006);
   R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.shadow.radius = 5; });
   { const rim = new THREE.SpotLight(0xb8ffe6, 18, 10, 0.6, 0.7, 2); rim.position.set(1.5, 1.6, -3.0); rim.target.position.set(0, 0.4, 0); R.scene.add(rim); R.scene.add(rim.target); }

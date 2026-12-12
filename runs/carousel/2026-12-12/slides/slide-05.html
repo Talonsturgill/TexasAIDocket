@@ -14,8 +14,8 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:392px; top:808px; width:624px; text-align:right">A 2023 preprint by the team reports beating earlier methods at block inpainting.</h1>
-<p class="dek" data-follow="20" style="left:456px; width:560px; font-size:25px; line-height:1.34; text-align:right">Rout, Caramanis, Dimakis and Shakkottai are among its authors on arXiv. The results are the authors' own account. The grey block stands in for earlier methods.</p>
+<h1 class="hook" id="hook" style="left:70px; top:846px; width:620px; text-align:left">A 2023 preprint by the team reports beating earlier methods at block inpainting.</h1>
+<p class="dek" data-follow="20" style="left:72px; width:560px; font-size:24px; line-height:1.32; text-align:left">Rout, Caramanis, Dimakis and Shakkottai are among its authors on arXiv. The results are the authors' own account. The grey block stands in for earlier methods.</p>
 <script>window.FIG = {};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -30,18 +30,17 @@ import * as THREE from '@@ASSETS@@/js/three.module.min.js';
 import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
-const FOV = 40;
-const KEY = { az: 38, el: 26 };                 /* a butter key low from behind left: the glaze shines toward the lens and each tile throws its shadow forward on the grout */
+const FOV = 48;
+const KEY = { az: 122, el: 22 };               /* a low butter key from the front left: the far wall of each pit is lit, the askew tiles model */
 const COLS = 40, ROWS = 32, PITCH = 0.025, SEED = 7, HMIN = 0.006, HMAX = 0.014;
-const HOLE = [11, 9, 18, 19];                  /* THIS TEAM'S BLOCK, near and sharp: the oak's lower canopy, the trunk, the light under it, the bank */
-const OLD = [21, 21, 27, 27];                  /* THE EARLIER METHOD'S BLOCK, far and soft: the ledges and the creek's edge */
+const HOLE = [12, 16, 16, 24];                 /* THIS TEAM'S BLOCK: the trunk's foot, the light under the oak, the ledges, the creek's edge */
+const OLD = [19, 16, 23, 24];                  /* THE EARLIER METHOD'S BLOCK, the same rows beside it: light, ledges and creek */
 const NEAR = 0.03, FAR = 8;                    /* the depth pass reads 1/z linearly between these */
-let FOCUS = 0.42; const TOL = 0.8, K_NEAR = 9, K_FAR = 6, CMAX = 40;   /* the lens, in dioptres and device px of blur sigma */
-const LEVELS = [0.2, 0.47, 0.74, 1];           /* four heights a predicted tile can stand at on its way up: a quarter, a half, most, seated */
+let FOCUS = 0.45; const TOL = 0.9, K_NEAR = 10, K_FAR = 7, CMAX = 40;   /* the lens, in dioptres and device px of blur sigma */
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
-  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Filling the block", counter: "05 / 09", src: "c24 c25", fit: { min: 54, max: 64, maxLines: 4 } });
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Filling the block", counter: "05 / 09", src: "c24 c25", fit: { min: 52, max: 58, maxLines: 4 } });
 
   /* this frame carries no figure: window.FIG is empty by the brief, and the art draws no count */
   if (Object.keys(window.FIG).length !== 0) throw new Error('frame 5 carries no figure, window.FIG must be empty');
@@ -49,18 +48,17 @@ window.renderReady = (async () => {
   const R = CH.stage(TXT, gl, W, { fov: FOV, near: NEAR, far: FAR, fog: 0, exposure: 1.0 });
   R.camera.near = NEAR; R.camera.far = FAR; R.camera.updateProjectionMatrix();
 
-  /* ---------------- the studio: a short butter floor turning up into a deep cerulean wall just behind the field ---------------- */
+  /* ---------------- the studio: a short butter floor turning up into a deep cerulean wall just beyond the field ---------------- */
   { const P = TXLOOK.palette(CH.TONE);
-    const sw = TXT.studio(R, Object.assign(CH.studioOpts(), { d: 1.5, radius: 0.3, h: 2.2, wall: 0x1f86d6, top: P.skyTop, env: 0.5, hemi: 0.35 }));
-    sw.rotation.y = Math.PI; }   /* turned so the wall stands behind the field as the lens sees it */
+    TXT.studio(R, Object.assign(CH.studioOpts(), { d: 1.5, radius: 0.3, h: 2.2, wall: 0x1f86d6, top: P.skyTop, env: 0.5, hemi: 0.32 })); }
 
-  /* ---------------- the known tiles: the chassis field with BOTH blocks cut to the grout ---------------- */
-  /* the chassis cuts one hole; the far block's known tiles are taken out of the same instanced mesh after it is made (scaled to
-     nothing), so the field is still the chassis model and the picture is never redrawn */
+  /* ---------------- the known tiles: the chassis field, BOTH blocks cut to the grout ---------------- */
   const field = K.make('pixel_tile_field', { cols: COLS, rows: ROWS, pitch: PITCH, t: 1, seed: SEED, hole: HOLE, heightMin: HMIN, heightMax: HMAX, glaze: 0.75 });
   const fw = COLS * PITCH, fd = ROWS * PITCH, S = PITCH * 0.9;
   const at = (i, j) => [-fw / 2 + (i + 0.5) * PITCH, -fd / 2 + (j + 0.5) * PITCH];
   const inBox = (i, j, b) => i >= b[0] && i <= b[2] && j >= b[1] && j <= b[3];
+  /* the chassis cuts one hole; the earlier method's block is taken out of the same instanced mesh (scaled to nothing), so the
+     field is still the chassis model and the picture is never redrawn */
   { let cut = 0; const im = field.children.find((c) => c.isInstancedMesh), mt = new THREE.Matrix4(), v = new THREE.Vector3(), zero = new THREE.Matrix4().makeScale(0, 0, 0);
     for (let k = 0; k < im.count; k++) { im.getMatrixAt(k, mt); v.setFromMatrixPosition(mt);
       const i = Math.round((v.x + fw / 2) / PITCH - 0.5), j = Math.round((v.z + fd / 2) / PITCH - 0.5);
@@ -70,90 +68,85 @@ window.renderReady = (async () => {
   TXT.add(R, field);
   const heightOf = (i, j) => { const c = CH.tileColour(i, j, COLS, ROWS, 1, SEED); return HMIN + (HMAX - HMIN) * (0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]); };
 
-  /* a pit floor shadow: limestone grout with violet occlusion running in from each wall */
-  const pitFloor = (b) => { const [x0, z0] = at(b[0], b[1]), [x1, z1] = at(b[2], b[3]), pw = x1 - x0 + PITCH, pd = z1 - z0 + PITCH;
-    const occ = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const e = 0.16;
-      const gr = (x, y, x2, y2) => { const l = g.createLinearGradient(x, y, x2, y2); l.addColorStop(0, 'rgba(70,40,130,0.5)'); l.addColorStop(1, 'rgba(70,40,130,0)'); return l; };
+  /* ---------------- each pit cut properly: lit limestone walls to the height of the known tile beside them, violet occlusion on its grout floor ---------------- */
+  const stone = new THREE.MeshStandardMaterial({ name: 'honed-limestone-concrete', color: 0xede6d6, roughness: 0.78 });
+  const cutPit = (b) => {
+    const [x0, z0] = at(b[0], b[1]), [x1, z1] = at(b[2], b[3]), pw = x1 - x0 + PITCH, pd = z1 - z0 + PITCH, cx0 = (x0 + x1) / 2, cz0 = (z0 + z1) / 2, T = 0.0011;
+    const wall = (len, h, x, z, alongX) => { const m = TXT.roundedBox(alongX ? len : T, h, alongX ? T : len, T * 0.45, stone); m.position.set(x, 0.006 + h / 2, z); TXT.add(R, m); };
+    for (let i = b[0]; i <= b[2]; i++) { const [x] = at(i, 0);
+      wall(PITCH, heightOf(i, b[1] - 1) - 0.0006, x, cz0 - pd / 2 + T / 2, true); wall(PITCH, heightOf(i, b[3] + 1) - 0.0006, x, cz0 + pd / 2 - T / 2, true); }
+    for (let j = b[1]; j <= b[3]; j++) { const [, z] = at(0, j);
+      wall(PITCH, heightOf(b[0] - 1, j) - 0.0006, cx0 - pw / 2 + T / 2, z, false); wall(PITCH, heightOf(b[2] + 1, j) - 0.0006, cx0 + pw / 2 - T / 2, z, false); }
+    const occ = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const e = 0.2;
+      const gr = (x, y, x2, y2) => { const l = g.createLinearGradient(x, y, x2, y2); l.addColorStop(0, 'rgba(76,44,140,0.6)'); l.addColorStop(1, 'rgba(76,44,140,0)'); return l; };
       g.fillStyle = gr(0, 0, 0, h * e); g.fillRect(0, 0, w, h); g.fillStyle = gr(0, h, 0, h * (1 - e)); g.fillRect(0, 0, w, h);
       g.fillStyle = gr(0, 0, w * e, 0); g.fillRect(0, 0, w, h); g.fillStyle = gr(w, 0, w * (1 - e), 0); g.fillRect(0, 0, w, h);
-      g.fillStyle = 'rgba(70,40,130,0.06)'; g.fillRect(0, 0, w, h); });
+      g.fillStyle = 'rgba(76,44,140,0.1)'; g.fillRect(0, 0, w, h); });
     const om = new THREE.MeshBasicMaterial({ name: 'violet-occlusion-grout', map: occ, transparent: true, depthWrite: false }); om.userData.txSurface = false;
-    const pl = new THREE.Mesh(new THREE.PlaneGeometry(pw, pd), om); pl.rotation.x = -Math.PI / 2; pl.position.set((x0 + x1) / 2, 0.0062, (z0 + z1) / 2); pl.renderOrder = 2; pl.userData.txBevel = false; R.scene.add(pl); };
-  pitFloor(HOLE); pitFloor(OLD);
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(pw - 2 * T, pd - 2 * T), om); pl.rotation.x = -Math.PI / 2; pl.position.set(cx0, 0.0062, cz0); pl.renderOrder = 2; pl.userData.txBevel = false; R.scene.add(pl); };
+  cutPit(HOLE); cutPit(OLD);
 
-  /* ---------------- THIS TEAM'S PREDICTION: one tile per missing tile, each in the picture's own colour, climbing at four heights ---------------- */
+  /* ---------------- THIS TEAM'S PREDICTION: one tile per missing tile, each in the picture's own colour, at rim height ---------------- */
   const pred = new THREE.Group(), rimAt = [], rnd = CH.rng(20261205);
   let filled = 0;
   for (let j = HOLE[1]; j <= HOLE[3]; j++) for (let i = HOLE[0]; i <= HOLE[2]; i++) {
     const c = CH.tileColour(i, j, COLS, ROWS, 1, SEED), h = heightOf(i, j), [x, z] = at(i, j);
-    /* the lens stands on the oak side: the far rows have arrived and sit flush, the near rows are still climbing */
-    const back = (HOLE[3] - j) / (HOLE[3] - HOLE[1]);
-    let lv = Math.min(3, Math.floor((1 - back) * 4)); const r = rnd(); if (r < 0.18 && lv < 3) lv++; else if (r > 0.86 && lv > 0) lv--;
-    const p = LEVELS[lv], top = 0.0066 + p * (h - 0.0006);   /* p 0 would sit on the pit floor, 1 flush with the known tiles */
+    const top = 0.006 + h - (rnd() < 0.08 ? 0.0015 : 0);          /* seated level with the known tiles, a very few still settling */
     const lum = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2];
     const m = new THREE.MeshPhysicalMaterial({ name: 'glazed-ceramic-tile', color: new THREE.Color().setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace), roughness: 0.3, metalness: 0, clearcoat: lum < 0.35 ? 0.35 : 0.8, clearcoatRoughness: 0.14, envMapIntensity: lum < 0.35 ? 0.45 : 1 });
-    const tall = h + 0.02;                       /* a column long enough to reach down through the pit floor */
-    const t = TXT.roundedBox(S, tall, S, 0.0016, m); t.position.set(x, top - tall / 2, z); pred.add(t);
+    const tall = h + 0.004, t = TXT.roundedBox(S, tall, S, 0.0016, m); t.position.set(x, top - tall / 2, z); pred.add(t);
     rimAt.push([x, top, z]); filled++;
   }
   TXT.add(R, pred);
   { const want = (HOLE[2] - HOLE[0] + 1) * (HOLE[3] - HOLE[1] + 1); if (filled !== want) throw new Error('predicted ' + filled + ' tiles for a block of ' + want); }
 
-  /* the ember rim: a band hugging the top edge of each predicted tile, on this team's predicted tiles only */
-  { const acc = CH.accentMat(K), band = 0.0018, th = 0.0007, L = S + 2 * th;
-    const gx = new THREE.BoxGeometry(L, band, th), gz = new THREE.BoxGeometry(th, band, L);
+  /* the ember rim: a rounded band hugging the top edge of each predicted tile, on this team's predicted tiles only */
+  { const acc = CH.accentMat(K), band = 0.0016, th = 0.0008, L = S + 2 * th;
+    const gx = TXT.roundedBox(L, band, th, th * 0.48, acc).geometry, gz = TXT.roundedBox(th, band, L, th * 0.48, acc).geometry;
     const ix = new THREE.InstancedMesh(gx, acc, rimAt.length * 2), iz = new THREE.InstancedMesh(gz, acc, rimAt.length * 2), mt = new THREE.Matrix4();
-    rimAt.forEach((r, k) => { const y = r[1] - band / 2 - 0.0003;
+    rimAt.forEach((r, k) => { const y = r[1] - band / 2 + 0.0002;
       mt.makeTranslation(r[0], y, r[2] - S / 2 - th / 2); ix.setMatrixAt(2 * k, mt); mt.makeTranslation(r[0], y, r[2] + S / 2 + th / 2); ix.setMatrixAt(2 * k + 1, mt);
       mt.makeTranslation(r[0] - S / 2 - th / 2, y, r[2]); iz.setMatrixAt(2 * k, mt); mt.makeTranslation(r[0] + S / 2 + th / 2, y, r[2]); iz.setMatrixAt(2 * k + 1, mt); });
     [ix, iz].forEach((im) => { im.instanceMatrix.needsUpdate = true; im.userData.txBevel = false; TXT.add(R, im); }); }
 
-  /* ---------------- AN EARLIER METHOD'S FILL, for comparison: matte putty tiles, sunk, askew, a smeared average that breaks the ledge and water lines ---------------- */
+  /* ---------------- AN EARLIER METHOD'S FILL, for comparison: matte putty grey tiles, recessed, askew, a flat grey guess that breaks the ledge and creek lines ---------------- */
   const old = new THREE.Group();
-  { const ro = CH.rng(1977), grey = [0.6, 0.58, 0.55];
-    let mean = [0, 0, 0], n = 0;
-    for (let j = OLD[1]; j <= OLD[3]; j++) for (let i = OLD[0]; i <= OLD[2]; i++) { const c = CH.tileColour(i, j, COLS, ROWS, 1, SEED); mean = mean.map((m, k) => m + c[k]); n++; }
-    mean = mean.map((m) => m / n);
+  { const ro = CH.rng(1977);
     for (let j = OLD[1]; j <= OLD[3]; j++) for (let i = OLD[0]; i <= OLD[2]; i++) {
-      const h = heightOf(i, j), [x, z] = at(i, j), q = 0.62 + ro() * 0.18, jit = (ro() - 0.5) * 0.08;
-      const col = [0, 1, 2].map((k) => Math.max(0, Math.min(1, mean[k] * 0.4 + grey[k] * 0.6 + jit)));
-      const m = new THREE.MeshStandardMaterial({ name: 'putty-matte-plastic', color: new THREE.Color().setRGB(col[0], col[1], col[2], THREE.SRGBColorSpace), roughness: 0.82, metalness: 0 });
-      const tall = h + 0.02, t = TXT.roundedBox(S * (0.9 + ro() * 0.06), tall, S * (0.9 + ro() * 0.06), 0.003, m);
-      t.position.set(x + (ro() - 0.5) * 0.003, 0.006 + h * q - tall / 2, z + (ro() - 0.5) * 0.003);
-      t.rotation.set((ro() - 0.5) * 0.08, (ro() - 0.5) * 0.22, (ro() - 0.5) * 0.08); old.add(t); } }
+      const h = heightOf(i, j), [x, z] = at(i, j), q = 0.3 + ro() * 0.28, g = 0.56 + (ro() - 0.5) * 0.07;
+      const m = new THREE.MeshStandardMaterial({ name: 'putty-matte-plastic', color: new THREE.Color().setRGB(g * 1.02, g, g * 0.95, THREE.SRGBColorSpace), roughness: 0.86, metalness: 0 });
+      const tall = h + 0.004, sz = S * (0.86 + ro() * 0.07), t = TXT.roundedBox(sz, tall, sz * (0.92 + ro() * 0.08), 0.0028, m);
+      t.position.set(x + (ro() - 0.5) * 0.004, 0.006 + h * q - tall / 2, z + (ro() - 0.5) * 0.004);
+      t.rotation.set((ro() - 0.5) * 0.12, (ro() - 0.5) * 0.3, (ro() - 0.5) * 0.12); old.add(t); } }
   TXT.add(R, old);
 
   TXT.contact(R, field, { opacity: 0.5, grit: false });
 
-  /* ---------------- the lens: tile height, a hand's width off the near block's oak side, looking across it to the far block and the creek ---------------- */
-  const [cxp, czp] = at((HOLE[0] + HOLE[2]) / 2, (HOLE[1] + HOLE[3]) / 2);
-  const [oxp, ozp] = at((OLD[0] + OLD[2]) / 2, (OLD[1] + OLD[3]) / 2);
-  const centre = [cxp * 0.62 + oxp * 0.38, 0.01, czp * 0.62 + ozp * 0.38];   /* between the two blocks, nearer the near one */
-  const from0 = [cxp - 0.11, 0.2, czp - 0.3];
-  let from = from0;
+  /* ---------------- the lens: a low macro from the oak side, both blocks side by side across the middle of the frame ---------------- */
+  const [px0] = at(HOLE[0], 0), [px1] = at(OLD[2], 0), [, pz] = at(0, (HOLE[1] + HOLE[3]) / 2);
+  const mid = [(px0 + px1) / 2, 0.008, pz], from0 = [mid[0] - 0.03, 0.3, pz - 0.48];
   const hookBox = document.getElementById('hook').getBoundingClientRect();
-  /* the screen rect of a block's visible tops (its columns run on under the floor, so a bounding box would overstate it) */
   const topRect = (b) => { const xs = [], ys = []; for (const i of [b[0], b[2]]) for (const j of [b[1], b[3]]) for (const dx of [-0.5, 0.5]) for (const dz of [-0.5, 0.5]) {
       const [x, z] = at(i + dx, j + dz), q = CH.project(THREE, R, [x, 0.012, z]); xs.push(q[0]); ys.push(q[1]); }
     return [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)]; };
-  const nearC = [cxp, 0.01, czp];
-  fit: for (let sy = 500; sy >= 380; sy -= 20) for (let k = 0; k < 40; k++) {   /* from close in, step back until the near block just clears the headline */
-    from = from0.map((v, i) => centre[i] + (v - centre[i]) * (0.8 + 0.03 * k));
-    TXT.frame(R, { fov: FOV, from, look: nearC }); CH.aim(THREE, R, TXT, from, nearC, 540, sy, FOV);
-    const rc = topRect(HOLE), ro = topRect(OLD); if (rc[1] + rc[3] < hookBox.top - 30 && ro[1] > 40) break fit; }
-  { const rc = topRect(HOLE), ro = topRect(OLD); document.body.dataset.heroRect = rc.map(Math.round).join(',');
-    if (rc[1] + rc[3] >= hookBox.top - 24) throw new Error('the near block runs into the headline');
-    if (ro[1] + ro[3] > hookBox.top && ro[0] + ro[2] > hookBox.left) throw new Error('the far block runs into the headline');
-    if (rc[3] < 1350 * 0.24) throw new Error('the predicted block is too small: ' + Math.round(rc[3])); }
+  let from = from0, ok = false;
+  for (let k = 0; k < 40 && !ok; k++) {   /* from close in, step back along one line until both blocks sit inside the frame, under the kicker and above the headline */
+    from = from0.map((v, i) => mid[i] + (v - mid[i]) * (0.94 + 0.02 * k));
+    TXT.frame(R, { fov: FOV, from, look: mid }); CH.aim(THREE, R, TXT, from, mid, 540, 470, FOV);
+    const a = topRect(HOLE), b = topRect(OLD), x0 = Math.min(a[0], b[0]), x1 = Math.max(a[0] + a[2], b[0] + b[2]), y0 = Math.min(a[1], b[1]), y1 = Math.max(a[1] + a[3], b[1] + b[3]);
+    ok = x0 > 12 && x1 < 1068 && y0 > 200 && y1 < hookBox.top - 30; }
+  if (!ok) throw new Error('no framing holds both blocks clear of the type');
+  { const a = topRect(HOLE), b = topRect(OLD); document.body.dataset.heroRect = a.map(Math.round).join(','); document.body.dataset.oldRect = b.map(Math.round).join(',');
+    /* each block owns at least a sixth of the frame's width and a ninth of its height, so both read at feed size */
+    [a, b].forEach((r, k) => { if (r[2] < 1080 / 6 || r[3] < 1350 / 9) throw new Error((k ? 'the earlier block' : 'the predicted block') + ' is too small: ' + r.map(Math.round)); }); }
+  FOCUS = Math.hypot(from[0] - mid[0], from[1] - mid[1], from[2] - mid[2]);
 
-  /* the lens focuses on the near block's middle rows */
-  FOCUS = Math.hypot(from[0] - cxp, from[1] - 0.01, from[2] - czp);
-
-  /* ---------------- the light ---------------- */
-  TXT.deckRig(R, CH.rigSpec(W, 1.3, 4096), Object.assign(CH.rigOpts([cxp, 0, czp + 0.15], { distance: 3, shadowFar: 8, normalBias: 0.0004 }), { light: KEY }));
+  /* ---------------- the light: the key lowered a step so the top half keeps its colour ---------------- */
+  CH.KEY_SCALE = 0.8;
+  TXT.deckRig(R, CH.rigSpec(W, 1.3, 4096), Object.assign(CH.rigOpts([mid[0], 0, mid[2]], { distance: 3, shadowFar: 8, normalBias: 0.0004 }), { light: KEY }));
   CH.unacne(R, 0.0003);
   R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.shadow.radius = 3; });
-  { const rim = new THREE.SpotLight(0xb8ffe6, 0.9, 2, 0.6, 0.8, 2); rim.position.set(cxp + 0.35, 0.18, czp - 0.5); rim.target.position.set(cxp, 0.01, czp); R.scene.add(rim); R.scene.add(rim.target);}
+  { const rim = new THREE.SpotLight(0xb8ffe6, 0.8, 2, 0.6, 0.8, 2); rim.position.set(mid[0] - 0.4, 0.18, mid[2] + 0.5); rim.target.position.set(mid[0], 0.01, mid[2]); R.scene.add(rim); R.scene.add(rim.target); }
 
   CH.follow();
   const shot = await TXT.snapshot(R, { stage: false });
@@ -171,12 +164,17 @@ window.renderReady = (async () => {
     R.scene.background = bg; R.scene.fog = fg; R.scene.overrideMaterial = ov; R.renderer.toneMapping = tm; hidden.forEach((o) => { o.visible = true; }); }
   /* window depth d = (f/(f-n))(1 - n/z), stored as 1 - d: so 1/z is linear in the byte */
   const invFocus = 1 / FOCUS;
+  /* under the type the foreground lens blur is opened to its widest, so the tile rows there melt into one soft band and no tile
+     edge runs through a line of the headline; it feathers out over 40 px around the type block */
+  const tb = (() => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; document.querySelectorAll('.hook, .dek').forEach((e) => { const r = e.getBoundingClientRect(); x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom); }); return [x0 - 30, y0 - 40, x1 + 30, y1 + 20]; })();
+  const typeOpen = (cx, cy) => { const dx = Math.max(tb[0] - cx, 0, cx - tb[2]), dy = Math.max(tb[1] - cy, 0, cy - tb[3]), d = Math.hypot(dx, dy); return d >= 40 ? 0 : 1 - d / 40; };
   const cocW = DW >> 2, cocH = DH >> 2, cocC = document.createElement('canvas'); cocC.width = cocW; cocC.height = cocH;
   { const cg = cocC.getContext('2d'), id = cg.createImageData(cocW, cocH);
     for (let y = 0; y < cocH; y++) for (let x = 0; x < cocW; x++) {
       const sy = DH - 1 - y * 4, v = dbuf[(sy * DW + x * 4) * 4] / 255, d = 1 - v;
       const invz = (1 - d * (FAR - NEAR) / FAR) / NEAR, dd = invz - invFocus;
-      const c = dd > 0 ? K_NEAR * Math.max(0, dd - TOL * 0.4) : K_FAR * Math.max(0, -dd - TOL * 0.55);
+      let c = dd > 0 ? K_NEAR * Math.max(0, dd - TOL * 0.4) : K_FAR * Math.max(0, -dd - TOL * 0.55);
+      const open = typeOpen(x * 2, y * 2); if (open > 0) c = Math.max(c, CMAX * 0.9 * open);
       const q = Math.min(255, Math.round(Math.min(CMAX, c) / CMAX * 255)), o = (y * cocW + x) * 4;
       id.data[o] = id.data[o + 1] = id.data[o + 2] = q; id.data[o + 3] = 255; }
     cg.putImageData(id, 0, 0); }
@@ -202,7 +200,9 @@ window.renderReady = (async () => {
 
   const cx = CH.develop(shot, out);
   TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 180 });
-  CH.seat(cx, { a: 0.26, fade: 170 });   /* a light seat: the defocused oak green foreground is the type's own quiet */
+  { /* one soft seat, its top edge carried well above the headline so its fade never runs through a line */
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; document.querySelectorAll('.hook, .dek').forEach((e) => { const r = e.getBoundingClientRect(); x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom); });
+    CH.seat(cx, { box: { x: x0, y: y0 - 130, w: x1 - x0, h: y1 - y0 + 130 }, a: 0.52, fade: 120 }); }   /* one soft seat: the lens has already melted the oak green foreground under the type into a quiet band */
   TXDECK.finish(cx);
   return true;
 })();
