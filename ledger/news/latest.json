@@ -1,8 +1,8 @@
 {
   "_spec": 2,
-  "checked_at": "2026-12-11T16:42:42Z",
+  "checked_at": "2026-12-12T08:26:38Z",
   "provider": "Publisher RSS and Atom",
-  "response_sha256": "a8aa20f4ae1507651666d0a2f4dfd6a689255550d67aca0976f50e33fcf75629",
+  "response_sha256": "303fd82647af8c32382e6674b3d6d23b69810c3ddea45efe17098c04e894b72d",
   "articles": [
     {
       "title": "Dallas-based Beck Technology hires Ideagen’s Krystal Truax as chief product officer, promotes 2 leaders",
@@ -45,269 +45,37 @@
       "first_seen_at": "2026-12-11T01:03:40Z",
       "summary": "The Electric Reliability Council of Texas, the state’s grid operator, reported the findings in highly anticipated reports released Thursday.",
       "feed": "https://feeds.texastribune.org/feeds/main/"
+    },
+    {
+      "title": "Fewer than 1 in 6 data center operators say they want to come to Texas for its tax incentives",
+      "url": "https://feeds.texastribune.org/link/16799/17568801/texas-data-centers-tax-breaks-incentives-abatements",
+      "first_seen_at": "2026-12-11T23:29:14Z",
+      "summary": "About 16% of surveyed data centers cite tax incentives as a reason for coming to Texas. So, why could Texas give $212 billion away in tax breaks to them?",
+      "feed": "https://feeds.texastribune.org/feeds/main/"
+    },
+    {
+      "title": "AI company reports San Antonio synagogue shooting threat made via chatbot, leading to arrest",
+      "url": "https://www.tpr.org/criminal-justice/2026-12-11/ai-company-reports-san-antonio-synagogue-shooting-threat-made-via-chatbot-leading-to-arrest",
+      "first_seen_at": "2026-12-12T00:49:59Z",
+      "summary": "A San Antonio man faces a felony charge after Anthropic flagged messages allegedly threatening a shooting at a synagogue and alerted law enforcement.",
+      "feed": "https://www.tpr.org/index.rss"
     }
   ],
   "selected": {
-    "title": "Data centers could boost Texas energy consumption by 28% in 2027 — and triple it by 2032",
-    "url": "https://feeds.texastribune.org/link/16799/17567681/texas-data-centers-ercot-electrical-grid-water-use",
-    "first_seen_at": "2026-12-11T01:03:40Z",
-    "summary": "The Electric Reliability Council of Texas, the state’s grid operator, reported the findings in highly anticipated reports released Thursday.",
-    "feed": "https://feeds.texastribune.org/feeds/main/",
-    "publisher": "The Texas Tribune",
+    "title": "Data centers, defense tech, fintech help keep DFW in top 10 for STEM job growth",
+    "url": "https://dallasinnovates.com/data-centers-defense-tech-fintech-help-keep-dfw-in-top-10-for-stem-job-growth/",
+    "first_seen_at": "2026-12-08T16:11:23Z",
+    "summary": "Higher relative living costs dropped DFW one spot to No. 10 in RCLCO's STEM index, but strong STEM trends and business climate held it up.",
+    "feed": "https://dallasinnovates.com/feed/",
+    "publisher": "Dallas Innovates",
     "coverage": 1,
-    "score": 0.63635,
-    "priority": 1
+    "score": 0.078169,
+    "priority": 4
   },
-  "expires_at": "2026-12-18T01:03:40Z",
+  "expires_at": "2026-12-15T16:11:23Z",
   "rotation_version": 1,
   "carousel_version": 1,
   "editions": [
-    {
-      "starts_at": "2026-12-11T13:23:00Z",
-      "selected": {
-        "title": "Data centers could boost Texas energy consumption by 28% in 2027 — and triple it by 2032",
-        "url": "https://feeds.texastribune.org/link/16799/17567681/texas-data-centers-ercot-electrical-grid-water-use",
-        "first_seen_at": "2026-12-11T01:03:40Z",
-        "summary": "The Electric Reliability Council of Texas, the state’s grid operator, reported the findings in highly anticipated reports released Thursday.",
-        "feed": "https://feeds.texastribune.org/feeds/main/",
-        "publisher": "The Texas Tribune",
-        "coverage": 1,
-        "score": 0.63635,
-        "priority": 1
-      },
-      "stories": [
-        {
-          "title": "Data centers could boost Texas energy consumption by 28% in 2027 — and triple it by 2032",
-          "url": "https://feeds.texastribune.org/link/16799/17567681/texas-data-centers-ercot-electrical-grid-water-use",
-          "first_seen_at": "2026-12-11T01:03:40Z",
-          "summary": "The Electric Reliability Council of Texas, the state’s grid operator, reported the findings in highly anticipated reports released Thursday.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.63635,
-          "priority": 1
-        },
-        {
-          "title": "Dallas-based SPCA of Texas pilots AI ‘trainer’ for dog and cat owners",
-          "url": "https://dallasinnovates.com/dallas-based-spca-of-texas-pilots-ai-trainer-for-dog-and-cat-owners/",
-          "first_seen_at": "2026-12-10T20:37:21Z",
-          "summary": "The free tool from Petcademy answers Dallas-Fort Worth dog and cat owners' training questions around the clock, no app required.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.559788,
-          "priority": 0
-        },
-        {
-          "title": "Inside UT Dallas’ new plan to become an ‘innovation destination’",
-          "url": "https://dallasinnovates.com/inside-ut-dallas-new-plan-to-become-an-innovation-destination/",
-          "first_seen_at": "2026-12-10T18:54:19Z",
-          "summary": "The university’s Roadmap 2030 plan pairs a new entrepreneurship initiative called The Foundry with new research hubs across such areas as AI and national security.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.532702,
-          "priority": 0
-        },
-        {
-          "title": "Dallas-based Beck Technology hires Ideagen’s Krystal Truax as chief product officer, promotes 2 leaders",
-          "url": "https://dallasinnovates.com/dallas-based-beck-technology-hires-ideagens-krystal-truax-as-chief-product-officer-promotes-2-leaders/",
-          "first_seen_at": "2026-12-10T18:31:31Z",
-          "summary": "Michael Boren, a 28-year Beck veteran, becomes chief strategy officer, and Connor Ward becomes chief revenue officer.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.526888,
-          "priority": 1
-        },
-        {
-          "title": "Data centers, defense tech, fintech help keep DFW in top 10 for STEM job growth",
-          "url": "https://dallasinnovates.com/data-centers-defense-tech-fintech-help-keep-dfw-in-top-10-for-stem-job-growth/",
-          "first_seen_at": "2026-12-08T16:11:23Z",
-          "summary": "Higher relative living costs dropped DFW one spot to No. 10 in RCLCO's STEM index, but strong STEM trends and business climate held it up.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.12313,
-          "priority": 4
-        },
-        {
-          "title": "Texas Tech continues partnership with Nvidia as U.S. investigates company’s ties to China",
-          "url": "https://feeds.texastribune.org/link/16799/17561959/texas-tech-nvidia-partnership-national-security",
-          "first_seen_at": "2026-12-08T11:00:00Z",
-          "summary": "Details are scarce on how the system will work with the chipmaker though university leaders have said Nvidia employees will work directly with researchers and students.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.105991,
-          "priority": 4
-        }
-      ]
-    },
-    {
-      "starts_at": "2026-12-11T19:23:00Z",
-      "selected": {
-        "title": "Dallas-based Beck Technology hires Ideagen’s Krystal Truax as chief product officer, promotes 2 leaders",
-        "url": "https://dallasinnovates.com/dallas-based-beck-technology-hires-ideagens-krystal-truax-as-chief-product-officer-promotes-2-leaders/",
-        "first_seen_at": "2026-12-10T18:31:31Z",
-        "summary": "Michael Boren, a 28-year Beck veteran, becomes chief strategy officer, and Connor Ward becomes chief revenue officer.",
-        "feed": "https://dallasinnovates.com/feed/",
-        "publisher": "Dallas Innovates",
-        "coverage": 1,
-        "score": 0.487761,
-        "priority": 1
-      },
-      "stories": [
-        {
-          "title": "Dallas-based Beck Technology hires Ideagen’s Krystal Truax as chief product officer, promotes 2 leaders",
-          "url": "https://dallasinnovates.com/dallas-based-beck-technology-hires-ideagens-krystal-truax-as-chief-product-officer-promotes-2-leaders/",
-          "first_seen_at": "2026-12-10T18:31:31Z",
-          "summary": "Michael Boren, a 28-year Beck veteran, becomes chief strategy officer, and Connor Ward becomes chief revenue officer.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.487761,
-          "priority": 1
-        },
-        {
-          "title": "Dallas-based SPCA of Texas pilots AI ‘trainer’ for dog and cat owners",
-          "url": "https://dallasinnovates.com/dallas-based-spca-of-texas-pilots-ai-trainer-for-dog-and-cat-owners/",
-          "first_seen_at": "2026-12-10T20:37:21Z",
-          "summary": "The free tool from Petcademy answers Dallas-Fort Worth dog and cat owners' training questions around the clock, no app required.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.518218,
-          "priority": 0
-        },
-        {
-          "title": "Inside UT Dallas’ new plan to become an ‘innovation destination’",
-          "url": "https://dallasinnovates.com/inside-ut-dallas-new-plan-to-become-an-innovation-destination/",
-          "first_seen_at": "2026-12-10T18:54:19Z",
-          "summary": "The university’s Roadmap 2030 plan pairs a new entrepreneurship initiative called The Foundry with new research hubs across such areas as AI and national security.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.493144,
-          "priority": 0
-        },
-        {
-          "title": "Data centers could boost Texas energy consumption by 28% in 2027 — and triple it by 2032",
-          "url": "https://feeds.texastribune.org/link/16799/17567681/texas-data-centers-ercot-electrical-grid-water-use",
-          "first_seen_at": "2026-12-11T01:03:40Z",
-          "summary": "The Electric Reliability Council of Texas, the state’s grid operator, reported the findings in highly anticipated reports released Thursday.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.589096,
-          "priority": 1
-        },
-        {
-          "title": "Data centers, defense tech, fintech help keep DFW in top 10 for STEM job growth",
-          "url": "https://dallasinnovates.com/data-centers-defense-tech-fintech-help-keep-dfw-in-top-10-for-stem-job-growth/",
-          "first_seen_at": "2026-12-08T16:11:23Z",
-          "summary": "Higher relative living costs dropped DFW one spot to No. 10 in RCLCO's STEM index, but strong STEM trends and business climate held it up.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.113986,
-          "priority": 4
-        },
-        {
-          "title": "Texas Tech continues partnership with Nvidia as U.S. investigates company’s ties to China",
-          "url": "https://feeds.texastribune.org/link/16799/17561959/texas-tech-nvidia-partnership-national-security",
-          "first_seen_at": "2026-12-08T11:00:00Z",
-          "summary": "Details are scarce on how the system will work with the chipmaker though university leaders have said Nvidia employees will work directly with researchers and students.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.09812,
-          "priority": 4
-        }
-      ]
-    },
-    {
-      "starts_at": "2026-12-12T01:23:00Z",
-      "selected": {
-        "title": "Texas Tech continues partnership with Nvidia as U.S. investigates company’s ties to China",
-        "url": "https://feeds.texastribune.org/link/16799/17561959/texas-tech-nvidia-partnership-national-security",
-        "first_seen_at": "2026-12-08T11:00:00Z",
-        "summary": "Details are scarce on how the system will work with the chipmaker though university leaders have said Nvidia employees will work directly with researchers and students.",
-        "feed": "https://feeds.texastribune.org/feeds/main/",
-        "publisher": "The Texas Tribune",
-        "coverage": 1,
-        "score": 0.082509,
-        "priority": 4
-      },
-      "stories": [
-        {
-          "title": "Texas Tech continues partnership with Nvidia as U.S. investigates company’s ties to China",
-          "url": "https://feeds.texastribune.org/link/16799/17561959/texas-tech-nvidia-partnership-national-security",
-          "first_seen_at": "2026-12-08T11:00:00Z",
-          "summary": "Details are scarce on how the system will work with the chipmaker though university leaders have said Nvidia employees will work directly with researchers and students.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.082509,
-          "priority": 4
-        },
-        {
-          "title": "Dallas-based SPCA of Texas pilots AI ‘trainer’ for dog and cat owners",
-          "url": "https://dallasinnovates.com/dallas-based-spca-of-texas-pilots-ai-trainer-for-dog-and-cat-owners/",
-          "first_seen_at": "2026-12-10T20:37:21Z",
-          "summary": "The free tool from Petcademy answers Dallas-Fort Worth dog and cat owners' training questions around the clock, no app required.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.435768,
-          "priority": 0
-        },
-        {
-          "title": "Inside UT Dallas’ new plan to become an ‘innovation destination’",
-          "url": "https://dallasinnovates.com/inside-ut-dallas-new-plan-to-become-an-innovation-destination/",
-          "first_seen_at": "2026-12-10T18:54:19Z",
-          "summary": "The university’s Roadmap 2030 plan pairs a new entrepreneurship initiative called The Foundry with new research hubs across such areas as AI and national security.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.414683,
-          "priority": 0
-        },
-        {
-          "title": "Data centers could boost Texas energy consumption by 28% in 2027 — and triple it by 2032",
-          "url": "https://feeds.texastribune.org/link/16799/17567681/texas-data-centers-ercot-electrical-grid-water-use",
-          "first_seen_at": "2026-12-11T01:03:40Z",
-          "summary": "The Electric Reliability Council of Texas, the state’s grid operator, reported the findings in highly anticipated reports released Thursday.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.495369,
-          "priority": 1
-        },
-        {
-          "title": "Dallas-based Beck Technology hires Ideagen’s Krystal Truax as chief product officer, promotes 2 leaders",
-          "url": "https://dallasinnovates.com/dallas-based-beck-technology-hires-ideagens-krystal-truax-as-chief-product-officer-promotes-2-leaders/",
-          "first_seen_at": "2026-12-10T18:31:31Z",
-          "summary": "Michael Boren, a 28-year Beck veteran, becomes chief strategy officer, and Connor Ward becomes chief revenue officer.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.410157,
-          "priority": 1
-        },
-        {
-          "title": "Data centers, defense tech, fintech help keep DFW in top 10 for STEM job growth",
-          "url": "https://dallasinnovates.com/data-centers-defense-tech-fintech-help-keep-dfw-in-top-10-for-stem-job-growth/",
-          "first_seen_at": "2026-12-08T16:11:23Z",
-          "summary": "Higher relative living costs dropped DFW one spot to No. 10 in RCLCO's STEM index, but strong STEM trends and business climate held it up.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.095851,
-          "priority": 4
-        }
-      ]
-    },
     {
       "starts_at": "2026-12-12T07:23:00Z",
       "selected": {
@@ -318,7 +86,7 @@
         "feed": "https://dallasinnovates.com/feed/",
         "publisher": "Dallas Innovates",
         "coverage": 1,
-        "score": 0.080601,
+        "score": 0.078169,
         "priority": 4
       },
       "stories": [
@@ -330,8 +98,19 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.080601,
+          "score": 0.078169,
           "priority": 4
+        },
+        {
+          "title": "AI company reports San Antonio synagogue shooting threat made via chatbot, leading to arrest",
+          "url": "https://www.tpr.org/criminal-justice/2026-12-11/ai-company-reports-san-antonio-synagogue-shooting-threat-made-via-chatbot-leading-to-arrest",
+          "first_seen_at": "2026-12-12T00:49:59Z",
+          "summary": "A San Antonio man faces a felony charge after Anthropic flagged messages allegedly threatening a shooting at a synagogue and alerted law enforcement.",
+          "feed": "https://www.tpr.org/index.rss",
+          "publisher": "Texas Public Radio",
+          "coverage": 1,
+          "score": 0.802672,
+          "priority": 0
         },
         {
           "title": "Dallas-based SPCA of Texas pilots AI ‘trainer’ for dog and cat owners",
@@ -341,7 +120,7 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.366436,
+          "score": 0.355382,
           "priority": 0
         },
         {
@@ -352,8 +131,19 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.348705,
+          "score": 0.338187,
           "priority": 0
+        },
+        {
+          "title": "Fewer than 1 in 6 data center operators say they want to come to Texas for its tax incentives",
+          "url": "https://feeds.texastribune.org/link/16799/17568801/texas-data-centers-tax-breaks-incentives-abatements",
+          "first_seen_at": "2026-12-11T23:29:14Z",
+          "summary": "About 16% of surveyed data centers cite tax incentives as a reason for coming to Texas. So, why could Texas give $212 billion away in tax breaks to them?",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.772071,
+          "priority": 1
         },
         {
           "title": "Data centers could boost Texas energy consumption by 28% in 2027 — and triple it by 2032",
@@ -363,7 +153,7 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.416554,
+          "score": 0.403988,
           "priority": 1
         },
         {
@@ -374,7 +164,7 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.344899,
+          "score": 0.334495,
           "priority": 1
         },
         {
@@ -385,28 +175,325 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.069381,
+          "score": 0.067289,
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "starts_at": "2026-12-12T13:23:00Z",
+      "selected": {
+        "title": "AI company reports San Antonio synagogue shooting threat made via chatbot, leading to arrest",
+        "url": "https://www.tpr.org/criminal-justice/2026-12-11/ai-company-reports-san-antonio-synagogue-shooting-threat-made-via-chatbot-leading-to-arrest",
+        "first_seen_at": "2026-12-12T00:49:59Z",
+        "summary": "A San Antonio man faces a felony charge after Anthropic flagged messages allegedly threatening a shooting at a synagogue and alerted law enforcement.",
+        "feed": "https://www.tpr.org/index.rss",
+        "publisher": "Texas Public Radio",
+        "coverage": 1,
+        "score": 0.695958,
+        "priority": 0
+      },
+      "stories": [
+        {
+          "title": "AI company reports San Antonio synagogue shooting threat made via chatbot, leading to arrest",
+          "url": "https://www.tpr.org/criminal-justice/2026-12-11/ai-company-reports-san-antonio-synagogue-shooting-threat-made-via-chatbot-leading-to-arrest",
+          "first_seen_at": "2026-12-12T00:49:59Z",
+          "summary": "A San Antonio man faces a felony charge after Anthropic flagged messages allegedly threatening a shooting at a synagogue and alerted law enforcement.",
+          "feed": "https://www.tpr.org/index.rss",
+          "publisher": "Texas Public Radio",
+          "coverage": 1,
+          "score": 0.695958,
+          "priority": 0
+        },
+        {
+          "title": "Dallas-based SPCA of Texas pilots AI ‘trainer’ for dog and cat owners",
+          "url": "https://dallasinnovates.com/dallas-based-spca-of-texas-pilots-ai-trainer-for-dog-and-cat-owners/",
+          "first_seen_at": "2026-12-10T20:37:21Z",
+          "summary": "The free tool from Petcademy answers Dallas-Fort Worth dog and cat owners' training questions around the clock, no app required.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.308134,
+          "priority": 0
+        },
+        {
+          "title": "Inside UT Dallas’ new plan to become an ‘innovation destination’",
+          "url": "https://dallasinnovates.com/inside-ut-dallas-new-plan-to-become-an-innovation-destination/",
+          "first_seen_at": "2026-12-10T18:54:19Z",
+          "summary": "The university’s Roadmap 2030 plan pairs a new entrepreneurship initiative called The Foundry with new research hubs across such areas as AI and national security.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.293225,
+          "priority": 0
+        },
+        {
+          "title": "Fewer than 1 in 6 data center operators say they want to come to Texas for its tax incentives",
+          "url": "https://feeds.texastribune.org/link/16799/17568801/texas-data-centers-tax-breaks-incentives-abatements",
+          "first_seen_at": "2026-12-11T23:29:14Z",
+          "summary": "About 16% of surveyed data centers cite tax incentives as a reason for coming to Texas. So, why could Texas give $212 billion away in tax breaks to them?",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.669425,
+          "priority": 1
+        },
+        {
+          "title": "Data centers could boost Texas energy consumption by 28% in 2027 — and triple it by 2032",
+          "url": "https://feeds.texastribune.org/link/16799/17567681/texas-data-centers-ercot-electrical-grid-water-use",
+          "first_seen_at": "2026-12-11T01:03:40Z",
+          "summary": "The Electric Reliability Council of Texas, the state’s grid operator, reported the findings in highly anticipated reports released Thursday.",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.350278,
+          "priority": 1
+        },
+        {
+          "title": "Dallas-based Beck Technology hires Ideagen’s Krystal Truax as chief product officer, promotes 2 leaders",
+          "url": "https://dallasinnovates.com/dallas-based-beck-technology-hires-ideagens-krystal-truax-as-chief-product-officer-promotes-2-leaders/",
+          "first_seen_at": "2026-12-10T18:31:31Z",
+          "summary": "Michael Boren, a 28-year Beck veteran, becomes chief strategy officer, and Connor Ward becomes chief revenue officer.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.290025,
+          "priority": 1
+        },
+        {
+          "title": "Data centers, defense tech, fintech help keep DFW in top 10 for STEM job growth",
+          "url": "https://dallasinnovates.com/data-centers-defense-tech-fintech-help-keep-dfw-in-top-10-for-stem-job-growth/",
+          "first_seen_at": "2026-12-08T16:11:23Z",
+          "summary": "Higher relative living costs dropped DFW one spot to No. 10 in RCLCO's STEM index, but strong STEM trends and business climate held it up.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.067777,
+          "priority": 4
+        },
+        {
+          "title": "Texas Tech continues partnership with Nvidia as U.S. investigates company’s ties to China",
+          "url": "https://feeds.texastribune.org/link/16799/17561959/texas-tech-nvidia-partnership-national-security",
+          "first_seen_at": "2026-12-08T11:00:00Z",
+          "summary": "Details are scarce on how the system will work with the chipmaker though university leaders have said Nvidia employees will work directly with researchers and students.",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.058343,
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "starts_at": "2026-12-12T19:23:00Z",
+      "selected": {
+        "title": "Fewer than 1 in 6 data center operators say they want to come to Texas for its tax incentives",
+        "url": "https://feeds.texastribune.org/link/16799/17568801/texas-data-centers-tax-breaks-incentives-abatements",
+        "first_seen_at": "2026-12-11T23:29:14Z",
+        "summary": "About 16% of surveyed data centers cite tax incentives as a reason for coming to Texas. So, why could Texas give $212 billion away in tax breaks to them?",
+        "feed": "https://feeds.texastribune.org/feeds/main/",
+        "publisher": "The Texas Tribune",
+        "coverage": 1,
+        "score": 0.562917,
+        "priority": 1
+      },
+      "stories": [
+        {
+          "title": "Fewer than 1 in 6 data center operators say they want to come to Texas for its tax incentives",
+          "url": "https://feeds.texastribune.org/link/16799/17568801/texas-data-centers-tax-breaks-incentives-abatements",
+          "first_seen_at": "2026-12-11T23:29:14Z",
+          "summary": "About 16% of surveyed data centers cite tax incentives as a reason for coming to Texas. So, why could Texas give $212 billion away in tax breaks to them?",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.562917,
+          "priority": 1
+        },
+        {
+          "title": "AI company reports San Antonio synagogue shooting threat made via chatbot, leading to arrest",
+          "url": "https://www.tpr.org/criminal-justice/2026-12-11/ai-company-reports-san-antonio-synagogue-shooting-threat-made-via-chatbot-leading-to-arrest",
+          "first_seen_at": "2026-12-12T00:49:59Z",
+          "summary": "A San Antonio man faces a felony charge after Anthropic flagged messages allegedly threatening a shooting at a synagogue and alerted law enforcement.",
+          "feed": "https://www.tpr.org/index.rss",
+          "publisher": "Texas Public Radio",
+          "coverage": 1,
+          "score": 0.585228,
+          "priority": 0
+        },
+        {
+          "title": "Dallas-based SPCA of Texas pilots AI ‘trainer’ for dog and cat owners",
+          "url": "https://dallasinnovates.com/dallas-based-spca-of-texas-pilots-ai-trainer-for-dog-and-cat-owners/",
+          "first_seen_at": "2026-12-10T20:37:21Z",
+          "summary": "The free tool from Petcademy answers Dallas-Fort Worth dog and cat owners' training questions around the clock, no app required.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.259109,
+          "priority": 0
+        },
+        {
+          "title": "Inside UT Dallas’ new plan to become an ‘innovation destination’",
+          "url": "https://dallasinnovates.com/inside-ut-dallas-new-plan-to-become-an-innovation-destination/",
+          "first_seen_at": "2026-12-10T18:54:19Z",
+          "summary": "The university’s Roadmap 2030 plan pairs a new entrepreneurship initiative called The Foundry with new research hubs across such areas as AI and national security.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.246572,
+          "priority": 0
+        },
+        {
+          "title": "Data centers could boost Texas energy consumption by 28% in 2027 — and triple it by 2032",
+          "url": "https://feeds.texastribune.org/link/16799/17567681/texas-data-centers-ercot-electrical-grid-water-use",
+          "first_seen_at": "2026-12-11T01:03:40Z",
+          "summary": "The Electric Reliability Council of Texas, the state’s grid operator, reported the findings in highly anticipated reports released Thursday.",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.294548,
+          "priority": 1
+        },
+        {
+          "title": "Dallas-based Beck Technology hires Ideagen’s Krystal Truax as chief product officer, promotes 2 leaders",
+          "url": "https://dallasinnovates.com/dallas-based-beck-technology-hires-ideagens-krystal-truax-as-chief-product-officer-promotes-2-leaders/",
+          "first_seen_at": "2026-12-10T18:31:31Z",
+          "summary": "Michael Boren, a 28-year Beck veteran, becomes chief strategy officer, and Connor Ward becomes chief revenue officer.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.243881,
+          "priority": 1
+        },
+        {
+          "title": "Data centers, defense tech, fintech help keep DFW in top 10 for STEM job growth",
+          "url": "https://dallasinnovates.com/data-centers-defense-tech-fintech-help-keep-dfw-in-top-10-for-stem-job-growth/",
+          "first_seen_at": "2026-12-08T16:11:23Z",
+          "summary": "Higher relative living costs dropped DFW one spot to No. 10 in RCLCO's STEM index, but strong STEM trends and business climate held it up.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.056993,
+          "priority": 4
+        },
+        {
+          "title": "Texas Tech continues partnership with Nvidia as U.S. investigates company’s ties to China",
+          "url": "https://feeds.texastribune.org/link/16799/17561959/texas-tech-nvidia-partnership-national-security",
+          "first_seen_at": "2026-12-08T11:00:00Z",
+          "summary": "Details are scarce on how the system will work with the chipmaker though university leaders have said Nvidia employees will work directly with researchers and students.",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.04906,
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "starts_at": "2026-12-13T01:23:00Z",
+      "selected": {
+        "title": "Dallas-based SPCA of Texas pilots AI ‘trainer’ for dog and cat owners",
+        "url": "https://dallasinnovates.com/dallas-based-spca-of-texas-pilots-ai-trainer-for-dog-and-cat-owners/",
+        "first_seen_at": "2026-12-10T20:37:21Z",
+        "summary": "The free tool from Petcademy answers Dallas-Fort Worth dog and cat owners' training questions around the clock, no app required.",
+        "feed": "https://dallasinnovates.com/feed/",
+        "publisher": "Dallas Innovates",
+        "coverage": 1,
+        "score": 0.217884,
+        "priority": 0
+      },
+      "stories": [
+        {
+          "title": "Dallas-based SPCA of Texas pilots AI ‘trainer’ for dog and cat owners",
+          "url": "https://dallasinnovates.com/dallas-based-spca-of-texas-pilots-ai-trainer-for-dog-and-cat-owners/",
+          "first_seen_at": "2026-12-10T20:37:21Z",
+          "summary": "The free tool from Petcademy answers Dallas-Fort Worth dog and cat owners' training questions around the clock, no app required.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.217884,
+          "priority": 0
+        },
+        {
+          "title": "AI company reports San Antonio synagogue shooting threat made via chatbot, leading to arrest",
+          "url": "https://www.tpr.org/criminal-justice/2026-12-11/ai-company-reports-san-antonio-synagogue-shooting-threat-made-via-chatbot-leading-to-arrest",
+          "first_seen_at": "2026-12-12T00:49:59Z",
+          "summary": "A San Antonio man faces a felony charge after Anthropic flagged messages allegedly threatening a shooting at a synagogue and alerted law enforcement.",
+          "feed": "https://www.tpr.org/index.rss",
+          "publisher": "Texas Public Radio",
+          "coverage": 1,
+          "score": 0.492116,
+          "priority": 0
+        },
+        {
+          "title": "Inside UT Dallas’ new plan to become an ‘innovation destination’",
+          "url": "https://dallasinnovates.com/inside-ut-dallas-new-plan-to-become-an-innovation-destination/",
+          "first_seen_at": "2026-12-10T18:54:19Z",
+          "summary": "The university’s Roadmap 2030 plan pairs a new entrepreneurship initiative called The Foundry with new research hubs across such areas as AI and national security.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.207342,
+          "priority": 0
+        },
+        {
+          "title": "Fewer than 1 in 6 data center operators say they want to come to Texas for its tax incentives",
+          "url": "https://feeds.texastribune.org/link/16799/17568801/texas-data-centers-tax-breaks-incentives-abatements",
+          "first_seen_at": "2026-12-11T23:29:14Z",
+          "summary": "About 16% of surveyed data centers cite tax incentives as a reason for coming to Texas. So, why could Texas give $212 billion away in tax breaks to them?",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.473355,
+          "priority": 1
+        },
+        {
+          "title": "Data centers could boost Texas energy consumption by 28% in 2027 — and triple it by 2032",
+          "url": "https://feeds.texastribune.org/link/16799/17567681/texas-data-centers-ercot-electrical-grid-water-use",
+          "first_seen_at": "2026-12-11T01:03:40Z",
+          "summary": "The Electric Reliability Council of Texas, the state’s grid operator, reported the findings in highly anticipated reports released Thursday.",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.247684,
+          "priority": 1
+        },
+        {
+          "title": "Dallas-based Beck Technology hires Ideagen’s Krystal Truax as chief product officer, promotes 2 leaders",
+          "url": "https://dallasinnovates.com/dallas-based-beck-technology-hires-ideagens-krystal-truax-as-chief-product-officer-promotes-2-leaders/",
+          "first_seen_at": "2026-12-10T18:31:31Z",
+          "summary": "Michael Boren, a 28-year Beck veteran, becomes chief strategy officer, and Connor Ward becomes chief revenue officer.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.205078,
+          "priority": 1
+        },
+        {
+          "title": "Data centers, defense tech, fintech help keep DFW in top 10 for STEM job growth",
+          "url": "https://dallasinnovates.com/data-centers-defense-tech-fintech-help-keep-dfw-in-top-10-for-stem-job-growth/",
+          "first_seen_at": "2026-12-08T16:11:23Z",
+          "summary": "Higher relative living costs dropped DFW one spot to No. 10 in RCLCO's STEM index, but strong STEM trends and business climate held it up.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.047925,
+          "priority": 4
+        },
+        {
+          "title": "Texas Tech continues partnership with Nvidia as U.S. investigates company’s ties to China",
+          "url": "https://feeds.texastribune.org/link/16799/17561959/texas-tech-nvidia-partnership-national-security",
+          "first_seen_at": "2026-12-08T11:00:00Z",
+          "summary": "Details are scarce on how the system will work with the chipmaker though university leaders have said Nvidia employees will work directly with researchers and students.",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.041254,
           "priority": 4
         }
       ]
     }
   ],
   "history": [
-    {
-      "url": "https://dallasinnovates.com/dallas-tech-unicorn-island-tops-2026-dallas-100-ranking-of-regions-fastest-growing-startups/",
-      "title": "Dallas tech unicorn Island tops 2026 Dallas 100 ranking of region’s fastest-growing startups",
-      "shown_at": "2026-12-04T19:23:00Z"
-    },
-    {
-      "url": "https://dallasinnovates.com/nominations-open-for-the-2027-ai-75/",
-      "title": "Nominations open for the 2027 AI 75",
-      "shown_at": "2026-12-05T01:23:00Z"
-    },
-    {
-      "url": "https://feeds.texastribune.org/link/16799/17546586/texas-data-center-property-tax-revenue-abatements",
-      "title": "Study: Data centers will generate $5.1B annually for Texas by 2028 after keeping billions in tax breaks",
-      "shown_at": "2026-12-05T07:23:00Z"
-    },
     {
       "url": "https://dallasinnovates.com/american-airlines-inventors-teach-ai-to-forecast-passenger-demand-plus-197-more-north-texas-patents/",
       "title": "American Airlines inventors teach AI to forecast passenger demand, plus 197 more North Texas patents",
@@ -531,6 +618,21 @@
       "url": "https://feeds.texastribune.org/link/16799/17567681/texas-data-centers-ercot-electrical-grid-water-use",
       "title": "Data centers could boost Texas energy consumption by 28% in 2027 — and triple it by 2032",
       "shown_at": "2026-12-11T13:23:00Z"
+    },
+    {
+      "url": "https://dallasinnovates.com/dallas-based-beck-technology-hires-ideagens-krystal-truax-as-chief-product-officer-promotes-2-leaders/",
+      "title": "Dallas-based Beck Technology hires Ideagen’s Krystal Truax as chief product officer, promotes 2 leaders",
+      "shown_at": "2026-12-11T19:23:00Z"
+    },
+    {
+      "url": "https://feeds.texastribune.org/link/16799/17561959/texas-tech-nvidia-partnership-national-security",
+      "title": "Texas Tech continues partnership with Nvidia as U.S. investigates company’s ties to China",
+      "shown_at": "2026-12-12T01:23:00Z"
+    },
+    {
+      "url": "https://dallasinnovates.com/data-centers-defense-tech-fintech-help-keep-dfw-in-top-10-for-stem-job-growth/",
+      "title": "Data centers, defense tech, fintech help keep DFW in top 10 for STEM job growth",
+      "shown_at": "2026-12-12T07:23:00Z"
     }
   ],
   "feeds": [
@@ -542,7 +644,7 @@
       "url": "https://feeds.texastribune.org/feeds/main/",
       "status": "ok",
       "items": 20,
-      "sha256": "0c656a630e85b92f5f4d7532bdd418156a8b951c84bbd17fd42c6daae76fe39d"
+      "sha256": "9f7c97b2e9098470ed0c80c066e903b37d1c707978d5b13383667ce8dcd66313"
     },
     {
       "url": "https://www.datacenterdynamics.com/en/rss/",
@@ -558,12 +660,14 @@
     {
       "url": "https://openai.com/news/rss.xml",
       "status": "ok",
-      "items": 1457,
-      "sha256": "7842f3190d30ce4ccd771e97db0b0eb652b9b308704b031a842105d2a25eea93"
+      "items": 1459,
+      "sha256": "068fef76867f29125512ce3b2867477c4f6ddef449be8aab7ea1ef7e2e264211"
     },
     {
       "url": "https://blogs.nvidia.com/feed/",
-      "status": "not_modified"
+      "status": "ok",
+      "items": 18,
+      "sha256": "1d0d64779a84d3d97957a059acf34522867aaf381b446a235ad0fba2b2793a09"
     },
     {
       "url": "https://blog.google/technology/ai/rss/",
@@ -575,7 +679,7 @@
       "url": "https://siliconangle.com/feed/",
       "status": "ok",
       "items": 30,
-      "sha256": "a6e761bd70f4fdba029280b37ecdaada869ba7cd6742dd94812ada20ba7c1bc3"
+      "sha256": "9b0616f68517f70451f6769cfeb4d85b2e39ccd2717c6f965ba5cd1e544a5cf2"
     },
     {
       "url": "https://www.artificialintelligence-news.com/feed/",
@@ -591,7 +695,7 @@
       "url": "https://www.techspot.com/backend.xml",
       "status": "ok",
       "items": 30,
-      "sha256": "651a1148d7345bbbbacfce1cbbfe7534edf1101c5919814bd0f32577e885e476"
+      "sha256": "d56d60438e3ad6e4081e57e2797b8fc5ccbcb09bfe253c2b7bd038f076b2c1d8"
     },
     {
       "url": "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml",
@@ -600,8 +704,8 @@
     {
       "url": "https://www.tpr.org/index.rss",
       "status": "ok",
-      "items": 5,
-      "sha256": "fdcb0473ad48860a3930283c7c89a25fef94f6b8c648afd6f6fcb082df5a9365"
+      "items": 4,
+      "sha256": "a685fd924fba0d8b028f0574f9a3eaa891361f2e076a40749cf4c756cd4d48d4"
     },
     {
       "url": "https://www.texasobserver.org/feed/",
@@ -613,17 +717,17 @@
       "etag": "\"630119a1a8638750cdda6711552a54a3\"",
       "last_modified": "Thu, 10 Dec 2026 22:35:56 GMT",
       "failures": 0,
-      "ok_at": "2026-12-11T16:42:40Z",
+      "ok_at": "2026-12-12T08:26:37Z",
       "sha256": "d1916e39426dcb1b1fa572d9b9828ba1e620dbd1c9d288bfec637faabe7e80d3",
       "parser_version": 2
     },
     "https://feeds.texastribune.org/feeds/main/": {
-      "ok_at": "2026-12-11T16:42:40Z",
+      "ok_at": "2026-12-12T08:26:37Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "0c656a630e85b92f5f4d7532bdd418156a8b951c84bbd17fd42c6daae76fe39d",
-      "etag": "\"6b1c2479-ab8d\"",
-      "last_modified": "Fri, 11 Dec 2026 16:27:37 GMT"
+      "sha256": "9f7c97b2e9098470ed0c80c066e903b37d1c707978d5b13383667ce8dcd66313",
+      "etag": "\"6b1d0454-a8e8\"",
+      "last_modified": "Sat, 12 Dec 2026 08:22:44 GMT"
     },
     "https://www.datacenterdynamics.com/en/rss/": {
       "last_modified": "Sun, 08 Nov 2026 23:12:23 GMT",
@@ -634,40 +738,40 @@
       "parser_version": 2
     },
     "https://news.mit.edu/rss/topic/artificial-intelligence2": {
-      "ok_at": "2026-12-11T16:42:40Z",
+      "ok_at": "2026-12-12T08:26:37Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "085c9b9604809b9b7299b050750760a355d969254ecfb55cdb5057fea2651a21",
-      "etag": "\"1797007176\"",
-      "last_modified": "Fri, 11 Dec 2026 16:39:36 GMT"
+      "etag": "\"1797063027\"",
+      "last_modified": "Sat, 12 Dec 2026 08:10:27 GMT"
     },
     "https://openai.com/news/rss.xml": {
-      "ok_at": "2026-12-11T16:42:40Z",
+      "ok_at": "2026-12-12T08:26:37Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "7842f3190d30ce4ccd771e97db0b0eb652b9b308704b031a842105d2a25eea93"
+      "sha256": "068fef76867f29125512ce3b2867477c4f6ddef449be8aab7ea1ef7e2e264211"
     },
     "https://blogs.nvidia.com/feed/": {
-      "etag": "\"502ac4cbb1e312dbda20257e9e85c7c1-gzip\"",
-      "last_modified": "Thu, 10 Dec 2026 17:00:35 GMT",
+      "ok_at": "2026-12-12T08:26:37Z",
       "failures": 0,
-      "ok_at": "2026-12-11T16:42:40Z",
+      "parser_version": 2,
       "sha256": "1d0d64779a84d3d97957a059acf34522867aaf381b446a235ad0fba2b2793a09",
-      "parser_version": 2
+      "etag": "\"d19f6fe0cb52280e5be651ffb56ade20-gzip\"",
+      "last_modified": "Fri, 11 Dec 2026 17:24:11 GMT"
     },
     "https://blog.google/technology/ai/rss/": {
-      "ok_at": "2026-12-11T16:42:40Z",
+      "ok_at": "2026-12-12T08:26:37Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "cbc11ca70c83b074da34a29acdb039320c7a55f87840a48a31e8324fbb9373c8"
     },
     "https://siliconangle.com/feed/": {
-      "ok_at": "2026-12-11T16:42:40Z",
+      "ok_at": "2026-12-12T08:26:37Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "a6e761bd70f4fdba029280b37ecdaada869ba7cd6742dd94812ada20ba7c1bc3",
-      "etag": "\"daf738918c2101918531465327448d3e\"",
-      "last_modified": "Fri, 11 Dec 2026 15:56:33 GMT"
+      "sha256": "9b0616f68517f70451f6769cfeb4d85b2e39ccd2717c6f965ba5cd1e544a5cf2",
+      "etag": "\"606d60439fcacb62ebdb38475a829940\"",
+      "last_modified": "Sat, 12 Dec 2026 01:45:50 GMT"
     },
     "https://www.artificialintelligence-news.com/feed/": {
       "etag": "\"cd8cbe1fef0e10c2eef0af3ac2847598\"",
@@ -688,30 +792,30 @@
       "parser_version": 2
     },
     "https://www.techspot.com/backend.xml": {
-      "ok_at": "2026-12-11T16:42:40Z",
+      "ok_at": "2026-12-12T08:26:37Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "651a1148d7345bbbbacfce1cbbfe7534edf1101c5919814bd0f32577e885e476",
-      "etag": "W/\"75954333685f026d8d6bc12f6d41d8bd\""
+      "sha256": "d56d60438e3ad6e4081e57e2797b8fc5ccbcb09bfe253c2b7bd038f076b2c1d8",
+      "etag": "W/\"19b9db66adbf422d48e11d5819fb740c\""
     },
     "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml": {
       "last_modified": "Fri, 11 Dec 2026 13:53:10 GMT",
       "failures": 0,
-      "ok_at": "2026-12-11T16:42:40Z",
+      "ok_at": "2026-12-12T08:26:37Z",
       "sha256": "a71aaa27c79ce6f5f6ea8b986dc85ca1cbe536d9ee98e4a545df0420c8159933",
       "parser_version": 2
     },
     "https://www.tpr.org/index.rss": {
-      "ok_at": "2026-12-11T16:42:40Z",
+      "ok_at": "2026-12-12T08:26:37Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "fdcb0473ad48860a3930283c7c89a25fef94f6b8c648afd6f6fcb082df5a9365"
+      "sha256": "a685fd924fba0d8b028f0574f9a3eaa891361f2e076a40749cf4c756cd4d48d4"
     },
     "https://www.texasobserver.org/feed/": {
       "etag": "W/\"e51d51b0c3d6a8710d8fca38a2ce30f8\"",
       "last_modified": "Fri, 11 Dec 2026 14:45:36 GMT",
       "failures": 0,
-      "ok_at": "2026-12-11T16:42:40Z",
+      "ok_at": "2026-12-12T08:26:37Z",
       "sha256": "23b46d11b5769c38c5355226ae1383b6c36a21e93eb504dfdf11271e6658f1ec",
       "parser_version": 2
     }
