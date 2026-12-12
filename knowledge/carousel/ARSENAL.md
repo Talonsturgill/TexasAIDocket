@@ -20,7 +20,7 @@
 | asset libraries | 26 |
 | carousel and shared tools | 87 |
 | record and site tools the routine names | 22 |
-| agents | 22 |
+| agents | 26 |
 | knowledge files | 43 |
 | examples | 12 |
 
@@ -605,6 +605,10 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 | `film-naive-viewer` | Read, Bash, model claude-opus-5-5 | Watches the animatic cold and marks by timestamp every moment it got confused or stopped caring. |
 | `film-producer` | Read, Bash, Write, model claude-opus-5-5 | Writes the brief before any plan exists: one proposition in one sentence, who the viewer is, the payoff frame, mandatories, target runtime, and the source sheet with a quote for every claim. |
 | `film-timing-editor` | Read, Bash, Write, model claude-opus-5-5 | Owns the voice track, word timestamps, shot lengths, cut points and music edits, and runs the measured checks. |
+| `velocity-post` | Read, Bash, Write, Edit, Glob, Grep, WebFetch, WebSearch, model claude-opus-5-5 | Makes ONE Texas velocity post end to end, from its facts to an approved film, hero art, pin and every platform's copy. |
+| `velocity-reviewer` | Read, Bash, Write, model claude-opus-5-5 | Reviews one finished velocity post in a single pass, as an agent that did not draw it - the final cut (reel.mp4.review.json for the upload gate) and every scene and the hero art at full size (review.json for velocity.py approve). |
+| `velocity-room-critic` | Read, Bash, Write, WebFetch, model claude-opus-5-5 | Writes round one of a velocity film's room in one pass, as all four critic seats (naive viewer, critic A, critic B, fact checker), each note tagged with its role. |
+| `velocity-room-judge` | Read, Bash, Write, model claude-opus-5-5 | Scores a velocity film's plan each round of the room, item by item against PLAYBOOK section 8, and keeps the room's record as moderator (merges notes, ends on pass or at the round three cap, seals the plan). |
 
 | skill | file | what it does |
 |---|---|---|
