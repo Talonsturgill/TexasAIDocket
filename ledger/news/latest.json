@@ -1,8 +1,8 @@
 {
   "_spec": 2,
-  "checked_at": "2026-12-14T15:58:11Z",
+  "checked_at": "2026-12-14T23:21:56Z",
   "provider": "Publisher RSS and Atom",
-  "response_sha256": "f1c640be059110aacf005685a13b8d7d60311c6e5ef78f786c77c00e27f1f429",
+  "response_sha256": "f6574e97af1751eef5ac2fdc6c6305dc764ffd9df4fb63e0441904e0d987a0cf",
   "articles": [
     {
       "title": "Dallas-based Beck Technology hires Ideagen’s Krystal Truax as chief product officer, promotes 2 leaders",
@@ -61,6 +61,13 @@
       "feed": "https://feeds.texastribune.org/feeds/main/"
     },
     {
+      "title": "Texas grid operator says most planned data centers don't even have a customer yet",
+      "url": "https://www.techspot.com/news/114957-texas-grid-operator-most-planned-data-centers-dont.html",
+      "first_seen_at": "2026-12-14T19:19:00Z",
+      "summary": "The survey traces back to August, when Governor Greg Abbott paused new data center approvals until every project waiting for power could be audited. ERCOT, which runs most of the state's grid, published the results last week. Of the 429 facilities it analyzed, 286 said no one had signed on... Read Entire Article",
+      "feed": "https://www.techspot.com/backend.xml"
+    },
+    {
       "title": "AI company reports San Antonio synagogue shooting threat made via chatbot, leading to arrest",
       "url": "https://www.tpr.org/criminal-justice/2026-12-11/ai-company-reports-san-antonio-synagogue-shooting-threat-made-via-chatbot-leading-to-arrest",
       "first_seen_at": "2026-12-12T00:49:59Z",
@@ -76,146 +83,20 @@
     }
   ],
   "selected": {
-    "title": "Data centers, defense tech, fintech help keep DFW in top 10 for STEM job growth",
-    "url": "https://dallasinnovates.com/data-centers-defense-tech-fintech-help-keep-dfw-in-top-10-for-stem-job-growth/",
-    "first_seen_at": "2026-12-08T16:11:23Z",
-    "summary": "Higher relative living costs dropped DFW one spot to No. 10 in RCLCO's STEM index, but strong STEM trends and business climate held it up.",
-    "feed": "https://dallasinnovates.com/feed/",
-    "publisher": "Dallas Innovates",
+    "title": "Texas officials weigh shifting more power grid costs to data centers, large electrical users",
+    "url": "https://feeds.texastribune.org/link/16799/17569748/data-centers-transmission-fees-electricity-residential-bills",
+    "first_seen_at": "2026-12-14T11:00:00Z",
+    "summary": "As data centers drive demand for electricity in Texas, regulators are rethinking how households and large companies share power grid costs.",
+    "feed": "https://feeds.texastribune.org/feeds/main/",
+    "publisher": "The Texas Tribune",
     "coverage": 1,
-    "score": 0.015725,
-    "priority": 4
+    "score": 0.699681,
+    "priority": 1
   },
-  "expires_at": "2026-12-15T16:11:23Z",
+  "expires_at": "2026-12-21T11:00:00Z",
   "rotation_version": 1,
   "carousel_version": 1,
   "editions": [
-    {
-      "starts_at": "2026-12-14T13:23:00Z",
-      "selected": {
-        "title": "Data centers, defense tech, fintech help keep DFW in top 10 for STEM job growth",
-        "url": "https://dallasinnovates.com/data-centers-defense-tech-fintech-help-keep-dfw-in-top-10-for-stem-job-growth/",
-        "first_seen_at": "2026-12-08T16:11:23Z",
-        "summary": "Higher relative living costs dropped DFW one spot to No. 10 in RCLCO's STEM index, but strong STEM trends and business climate held it up.",
-        "feed": "https://dallasinnovates.com/feed/",
-        "publisher": "Dallas Innovates",
-        "coverage": 1,
-        "score": 0.015725,
-        "priority": 4
-      },
-      "stories": [
-        {
-          "title": "Data centers, defense tech, fintech help keep DFW in top 10 for STEM job growth",
-          "url": "https://dallasinnovates.com/data-centers-defense-tech-fintech-help-keep-dfw-in-top-10-for-stem-job-growth/",
-          "first_seen_at": "2026-12-08T16:11:23Z",
-          "summary": "Higher relative living costs dropped DFW one spot to No. 10 in RCLCO's STEM index, but strong STEM trends and business climate held it up.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.015725,
-          "priority": 4
-        },
-        {
-          "title": "AI company reports San Antonio synagogue shooting threat made via chatbot, leading to arrest",
-          "url": "https://www.tpr.org/criminal-justice/2026-12-11/ai-company-reports-san-antonio-synagogue-shooting-threat-made-via-chatbot-leading-to-arrest",
-          "first_seen_at": "2026-12-12T00:49:59Z",
-          "summary": "A San Antonio man faces a felony charge after Anthropic flagged messages allegedly threatening a shooting at a synagogue and alerted law enforcement.",
-          "feed": "https://www.tpr.org/index.rss",
-          "publisher": "Texas Public Radio",
-          "coverage": 1,
-          "score": 0.161466,
-          "priority": 0
-        },
-        {
-          "title": "Texas officials weigh shifting more power grid costs to data centers, large electrical users",
-          "url": "https://feeds.texastribune.org/link/16799/17569748/data-centers-transmission-fees-electricity-residential-bills",
-          "first_seen_at": "2026-12-14T11:00:00Z",
-          "summary": "As data centers drive demand for electricity in Texas, regulators are rethinking how households and large companies share power grid costs.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.866294,
-          "priority": 1
-        },
-        {
-          "title": "Military City USA? Military Medical City? San Antonio leaders set their eyes on Cybersecurity City title",
-          "url": "https://www.tpr.org/military-veterans-issues/2026-12-13/military-city-usa-military-medical-city-san-antonio-leaders-set-their-eyes-on-cybersecurity-city-title",
-          "first_seen_at": "2026-12-13T16:53:55Z",
-          "summary": "Military leaders are looking to cement the city as a key cybersecurity power as offensive and defensive cyber warfare efforts are shaping up.",
-          "feed": "https://www.tpr.org/index.rss",
-          "publisher": "Texas Public Radio",
-          "coverage": 1,
-          "score": 0.513595,
-          "priority": 1
-        },
-        {
-          "title": "Fewer than 1 in 6 data center operators say they want to come to Texas for its tax incentives",
-          "url": "https://feeds.texastribune.org/link/16799/17568801/texas-data-centers-tax-breaks-incentives-abatements",
-          "first_seen_at": "2026-12-11T23:29:14Z",
-          "summary": "About 16% of surveyed data centers cite tax incentives as a reason for coming to Texas. So, why could Texas give $212 billion away in tax breaks to them?",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.155311,
-          "priority": 1
-        },
-        {
-          "title": "Dallas-based SPCA of Texas pilots AI ‘trainer’ for dog and cat owners",
-          "url": "https://dallasinnovates.com/dallas-based-spca-of-texas-pilots-ai-trainer-for-dog-and-cat-owners/",
-          "first_seen_at": "2026-12-10T20:37:21Z",
-          "summary": "The free tool from Petcademy answers Dallas-Fort Worth dog and cat owners' training questions around the clock, no app required.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.071489,
-          "priority": 3
-        },
-        {
-          "title": "Inside UT Dallas’ new plan to become an ‘innovation destination’",
-          "url": "https://dallasinnovates.com/inside-ut-dallas-new-plan-to-become-an-innovation-destination/",
-          "first_seen_at": "2026-12-10T18:54:19Z",
-          "summary": "The university’s Roadmap 2030 plan pairs a new entrepreneurship initiative called The Foundry with new research hubs across such areas as AI and national security.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.06803,
-          "priority": 3
-        },
-        {
-          "title": "Data centers could boost Texas energy consumption by 28% in 2027 — and triple it by 2032",
-          "url": "https://feeds.texastribune.org/link/16799/17567681/texas-data-centers-ercot-electrical-grid-water-use",
-          "first_seen_at": "2026-12-11T01:03:40Z",
-          "summary": "The Electric Reliability Council of Texas, the state’s grid operator, reported the findings in highly anticipated reports released Thursday.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.081267,
-          "priority": 4
-        },
-        {
-          "title": "Dallas-based Beck Technology hires Ideagen’s Krystal Truax as chief product officer, promotes 2 leaders",
-          "url": "https://dallasinnovates.com/dallas-based-beck-technology-hires-ideagens-krystal-truax-as-chief-product-officer-promotes-2-leaders/",
-          "first_seen_at": "2026-12-10T18:31:31Z",
-          "summary": "Michael Boren, a 28-year Beck veteran, becomes chief strategy officer, and Connor Ward becomes chief revenue officer.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.067287,
-          "priority": 4
-        },
-        {
-          "title": "Texas Tech continues partnership with Nvidia as U.S. investigates company’s ties to China",
-          "url": "https://feeds.texastribune.org/link/16799/17561959/texas-tech-nvidia-partnership-national-security",
-          "first_seen_at": "2026-12-08T11:00:00Z",
-          "summary": "Details are scarce on how the system will work with the chipmaker though university leaders have said Nvidia employees will work directly with researchers and students.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.013536,
-          "priority": 4
-        }
-      ]
-    },
     {
       "starts_at": "2026-12-14T19:23:00Z",
       "selected": {
@@ -226,7 +107,7 @@
         "feed": "https://feeds.texastribune.org/feeds/main/",
         "publisher": "The Texas Tribune",
         "coverage": 1,
-        "score": 0.784962,
+        "score": 0.699681,
         "priority": 1
       },
       "stories": [
@@ -238,7 +119,7 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.784962,
+          "score": 0.699681,
           "priority": 1
         },
         {
@@ -249,8 +130,19 @@
           "feed": "https://www.tpr.org/index.rss",
           "publisher": "Texas Public Radio",
           "coverage": 1,
-          "score": 0.146307,
+          "score": 0.130412,
           "priority": 0
+        },
+        {
+          "title": "Texas grid operator says most planned data centers don't even have a customer yet",
+          "url": "https://www.techspot.com/news/114957-texas-grid-operator-most-planned-data-centers-dont.html",
+          "first_seen_at": "2026-12-14T19:19:00Z",
+          "summary": "The survey traces back to August, when Governor Greg Abbott paused new data center approvals until every project waiting for power could be audited. ERCOT, which runs most of the state's grid, published the results last week. Of the 429 facilities it analyzed, 286 said no one had signed on... Read Entire Article",
+          "feed": "https://www.techspot.com/backend.xml",
+          "publisher": "TechSpot",
+          "coverage": 1,
+          "score": 0.889642,
+          "priority": 1
         },
         {
           "title": "Military City USA? Military Medical City? San Antonio leaders set their eyes on Cybersecurity City title",
@@ -260,7 +152,7 @@
           "feed": "https://www.tpr.org/index.rss",
           "publisher": "Texas Public Radio",
           "coverage": 1,
-          "score": 0.465376,
+          "score": 0.414816,
           "priority": 1
         },
         {
@@ -271,7 +163,7 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.140729,
+          "score": 0.12544,
           "priority": 1
         },
         {
@@ -282,7 +174,7 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.064777,
+          "score": 0.05774,
           "priority": 3
         },
         {
@@ -293,7 +185,7 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.061643,
+          "score": 0.054946,
           "priority": 3
         },
         {
@@ -304,7 +196,7 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.073637,
+          "score": 0.065637,
           "priority": 4
         },
         {
@@ -315,7 +207,7 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.06097,
+          "score": 0.054346,
           "priority": 4
         },
         {
@@ -326,18 +218,7 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.014248,
-          "priority": 4
-        },
-        {
-          "title": "Texas Tech continues partnership with Nvidia as U.S. investigates company’s ties to China",
-          "url": "https://feeds.texastribune.org/link/16799/17561959/texas-tech-nvidia-partnership-national-security",
-          "first_seen_at": "2026-12-08T11:00:00Z",
-          "summary": "Details are scarce on how the system will work with the chipmaker though university leaders have said Nvidia employees will work directly with researchers and students.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.012265,
+          "score": 0.0127,
           "priority": 4
         }
       ]
@@ -345,27 +226,27 @@
     {
       "starts_at": "2026-12-15T01:23:00Z",
       "selected": {
-        "title": "AI company reports San Antonio synagogue shooting threat made via chatbot, leading to arrest",
-        "url": "https://www.tpr.org/criminal-justice/2026-12-11/ai-company-reports-san-antonio-synagogue-shooting-threat-made-via-chatbot-leading-to-arrest",
-        "first_seen_at": "2026-12-12T00:49:59Z",
-        "summary": "A San Antonio man faces a felony charge after Anthropic flagged messages allegedly threatening a shooting at a synagogue and alerted law enforcement.",
-        "feed": "https://www.tpr.org/index.rss",
-        "publisher": "Texas Public Radio",
+        "title": "Texas grid operator says most planned data centers don't even have a customer yet",
+        "url": "https://www.techspot.com/news/114957-texas-grid-operator-most-planned-data-centers-dont.html",
+        "first_seen_at": "2026-12-14T19:19:00Z",
+        "summary": "The survey traces back to August, when Governor Greg Abbott paused new data center approvals until every project waiting for power could be audited. ERCOT, which runs most of the state's grid, published the results last week. Of the 429 facilities it analyzed, 286 said no one had signed on... Read Entire Article",
+        "feed": "https://www.techspot.com/backend.xml",
+        "publisher": "TechSpot",
         "coverage": 1,
-        "score": 0.123029,
-        "priority": 3
+        "score": 0.839279,
+        "priority": 1
       },
       "stories": [
         {
-          "title": "AI company reports San Antonio synagogue shooting threat made via chatbot, leading to arrest",
-          "url": "https://www.tpr.org/criminal-justice/2026-12-11/ai-company-reports-san-antonio-synagogue-shooting-threat-made-via-chatbot-leading-to-arrest",
-          "first_seen_at": "2026-12-12T00:49:59Z",
-          "summary": "A San Antonio man faces a felony charge after Anthropic flagged messages allegedly threatening a shooting at a synagogue and alerted law enforcement.",
-          "feed": "https://www.tpr.org/index.rss",
-          "publisher": "Texas Public Radio",
+          "title": "Texas grid operator says most planned data centers don't even have a customer yet",
+          "url": "https://www.techspot.com/news/114957-texas-grid-operator-most-planned-data-centers-dont.html",
+          "first_seen_at": "2026-12-14T19:19:00Z",
+          "summary": "The survey traces back to August, when Governor Greg Abbott paused new data center approvals until every project waiting for power could be audited. ERCOT, which runs most of the state's grid, published the results last week. Of the 429 facilities it analyzed, 286 said no one had signed on... Read Entire Article",
+          "feed": "https://www.techspot.com/backend.xml",
+          "publisher": "TechSpot",
           "coverage": 1,
-          "score": 0.123029,
-          "priority": 3
+          "score": 0.839279,
+          "priority": 1
         },
         {
           "title": "Texas officials weigh shifting more power grid costs to data centers, large electrical users",
@@ -388,6 +269,17 @@
           "coverage": 1,
           "score": 0.391333,
           "priority": 1
+        },
+        {
+          "title": "AI company reports San Antonio synagogue shooting threat made via chatbot, leading to arrest",
+          "url": "https://www.tpr.org/criminal-justice/2026-12-11/ai-company-reports-san-antonio-synagogue-shooting-threat-made-via-chatbot-leading-to-arrest",
+          "first_seen_at": "2026-12-12T00:49:59Z",
+          "summary": "A San Antonio man faces a felony charge after Anthropic flagged messages allegedly threatening a shooting at a synagogue and alerted law enforcement.",
+          "feed": "https://www.tpr.org/index.rss",
+          "publisher": "Texas Public Radio",
+          "coverage": 1,
+          "score": 0.123029,
+          "priority": 3
         },
         {
           "title": "Dallas-based SPCA of Texas pilots AI ‘trainer’ for dog and cat owners",
@@ -454,44 +346,44 @@
           "coverage": 1,
           "score": 0.011981,
           "priority": 4
-        },
-        {
-          "title": "Texas Tech continues partnership with Nvidia as U.S. investigates company’s ties to China",
-          "url": "https://feeds.texastribune.org/link/16799/17561959/texas-tech-nvidia-partnership-national-security",
-          "first_seen_at": "2026-12-08T11:00:00Z",
-          "summary": "Details are scarce on how the system will work with the chipmaker though university leaders have said Nvidia employees will work directly with researchers and students.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.010314,
-          "priority": 4
         }
       ]
     },
     {
       "starts_at": "2026-12-15T07:23:00Z",
       "selected": {
-        "title": "Fewer than 1 in 6 data center operators say they want to come to Texas for its tax incentives",
-        "url": "https://feeds.texastribune.org/link/16799/17568801/texas-data-centers-tax-breaks-incentives-abatements",
-        "first_seen_at": "2026-12-11T23:29:14Z",
-        "summary": "About 16% of surveyed data centers cite tax incentives as a reason for coming to Texas. So, why could Texas give $212 billion away in tax breaks to them?",
-        "feed": "https://feeds.texastribune.org/feeds/main/",
-        "publisher": "The Texas Tribune",
+        "title": "AI company reports San Antonio synagogue shooting threat made via chatbot, leading to arrest",
+        "url": "https://www.tpr.org/criminal-justice/2026-12-11/ai-company-reports-san-antonio-synagogue-shooting-threat-made-via-chatbot-leading-to-arrest",
+        "first_seen_at": "2026-12-12T00:49:59Z",
+        "summary": "A San Antonio man faces a felony charge after Anthropic flagged messages allegedly threatening a shooting at a synagogue and alerted law enforcement.",
+        "feed": "https://www.tpr.org/index.rss",
+        "publisher": "Texas Public Radio",
         "coverage": 1,
-        "score": 0.099511,
-        "priority": 4
+        "score": 0.103455,
+        "priority": 3
       },
       "stories": [
         {
-          "title": "Fewer than 1 in 6 data center operators say they want to come to Texas for its tax incentives",
-          "url": "https://feeds.texastribune.org/link/16799/17568801/texas-data-centers-tax-breaks-incentives-abatements",
-          "first_seen_at": "2026-12-11T23:29:14Z",
-          "summary": "About 16% of surveyed data centers cite tax incentives as a reason for coming to Texas. So, why could Texas give $212 billion away in tax breaks to them?",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
+          "title": "AI company reports San Antonio synagogue shooting threat made via chatbot, leading to arrest",
+          "url": "https://www.tpr.org/criminal-justice/2026-12-11/ai-company-reports-san-antonio-synagogue-shooting-threat-made-via-chatbot-leading-to-arrest",
+          "first_seen_at": "2026-12-12T00:49:59Z",
+          "summary": "A San Antonio man faces a felony charge after Anthropic flagged messages allegedly threatening a shooting at a synagogue and alerted law enforcement.",
+          "feed": "https://www.tpr.org/index.rss",
+          "publisher": "Texas Public Radio",
           "coverage": 1,
-          "score": 0.099511,
-          "priority": 4
+          "score": 0.103455,
+          "priority": 3
+        },
+        {
+          "title": "Texas grid operator says most planned data centers don't even have a customer yet",
+          "url": "https://www.techspot.com/news/114957-texas-grid-operator-most-planned-data-centers-dont.html",
+          "first_seen_at": "2026-12-14T19:19:00Z",
+          "summary": "The survey traces back to August, when Governor Greg Abbott paused new data center approvals until every project waiting for power could be audited. ERCOT, which runs most of the state's grid, published the results last week. Of the 429 facilities it analyzed, 286 said no one had signed on... Read Entire Article",
+          "feed": "https://www.techspot.com/backend.xml",
+          "publisher": "TechSpot",
+          "coverage": 1,
+          "score": 0.705747,
+          "priority": 1
         },
         {
           "title": "Texas officials weigh shifting more power grid costs to data centers, large electrical users",
@@ -516,17 +408,6 @@
           "priority": 1
         },
         {
-          "title": "AI company reports San Antonio synagogue shooting threat made via chatbot, leading to arrest",
-          "url": "https://www.tpr.org/criminal-justice/2026-12-11/ai-company-reports-san-antonio-synagogue-shooting-threat-made-via-chatbot-leading-to-arrest",
-          "first_seen_at": "2026-12-12T00:49:59Z",
-          "summary": "A San Antonio man faces a felony charge after Anthropic flagged messages allegedly threatening a shooting at a synagogue and alerted law enforcement.",
-          "feed": "https://www.tpr.org/index.rss",
-          "publisher": "Texas Public Radio",
-          "coverage": 1,
-          "score": 0.103455,
-          "priority": 3
-        },
-        {
           "title": "Dallas-based SPCA of Texas pilots AI ‘trainer’ for dog and cat owners",
           "url": "https://dallasinnovates.com/dallas-based-spca-of-texas-pilots-ai-trainer-for-dog-and-cat-owners/",
           "first_seen_at": "2026-12-10T20:37:21Z",
@@ -547,6 +428,17 @@
           "coverage": 1,
           "score": 0.043588,
           "priority": 3
+        },
+        {
+          "title": "Fewer than 1 in 6 data center operators say they want to come to Texas for its tax incentives",
+          "url": "https://feeds.texastribune.org/link/16799/17568801/texas-data-centers-tax-breaks-incentives-abatements",
+          "first_seen_at": "2026-12-11T23:29:14Z",
+          "summary": "About 16% of surveyed data centers cite tax incentives as a reason for coming to Texas. So, why could Texas give $212 billion away in tax breaks to them?",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.099511,
+          "priority": 4
         },
         {
           "title": "Data centers could boost Texas energy consumption by 28% in 2027 — and triple it by 2032",
@@ -580,27 +472,137 @@
           "coverage": 1,
           "score": 0.010075,
           "priority": 4
-        },
+        }
+      ]
+    },
+    {
+      "starts_at": "2026-12-15T13:23:00Z",
+      "selected": {
+        "title": "Fewer than 1 in 6 data center operators say they want to come to Texas for its tax incentives",
+        "url": "https://feeds.texastribune.org/link/16799/17568801/texas-data-centers-tax-breaks-incentives-abatements",
+        "first_seen_at": "2026-12-11T23:29:14Z",
+        "summary": "About 16% of surveyed data centers cite tax incentives as a reason for coming to Texas. So, why could Texas give $212 billion away in tax breaks to them?",
+        "feed": "https://feeds.texastribune.org/feeds/main/",
+        "publisher": "The Texas Tribune",
+        "coverage": 1,
+        "score": 0.083678,
+        "priority": 4
+      },
+      "stories": [
         {
-          "title": "Texas Tech continues partnership with Nvidia as U.S. investigates company’s ties to China",
-          "url": "https://feeds.texastribune.org/link/16799/17561959/texas-tech-nvidia-partnership-national-security",
-          "first_seen_at": "2026-12-08T11:00:00Z",
-          "summary": "Details are scarce on how the system will work with the chipmaker though university leaders have said Nvidia employees will work directly with researchers and students.",
+          "title": "Fewer than 1 in 6 data center operators say they want to come to Texas for its tax incentives",
+          "url": "https://feeds.texastribune.org/link/16799/17568801/texas-data-centers-tax-breaks-incentives-abatements",
+          "first_seen_at": "2026-12-11T23:29:14Z",
+          "summary": "About 16% of surveyed data centers cite tax incentives as a reason for coming to Texas. So, why could Texas give $212 billion away in tax breaks to them?",
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.008673,
+          "score": 0.083678,
+          "priority": 4
+        },
+        {
+          "title": "Texas grid operator says most planned data centers don't even have a customer yet",
+          "url": "https://www.techspot.com/news/114957-texas-grid-operator-most-planned-data-centers-dont.html",
+          "first_seen_at": "2026-12-14T19:19:00Z",
+          "summary": "The survey traces back to August, when Governor Greg Abbott paused new data center approvals until every project waiting for power could be audited. ERCOT, which runs most of the state's grid, published the results last week. Of the 429 facilities it analyzed, 286 said no one had signed on... Read Entire Article",
+          "feed": "https://www.techspot.com/backend.xml",
+          "publisher": "TechSpot",
+          "coverage": 1,
+          "score": 0.59346,
+          "priority": 1
+        },
+        {
+          "title": "Texas officials weigh shifting more power grid costs to data centers, large electrical users",
+          "url": "https://feeds.texastribune.org/link/16799/17569748/data-centers-transmission-fees-electricity-residential-bills",
+          "first_seen_at": "2026-12-14T11:00:00Z",
+          "summary": "As data centers drive demand for electricity in Texas, regulators are rethinking how households and large companies share power grid costs.",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.466741,
+          "priority": 1
+        },
+        {
+          "title": "Military City USA? Military Medical City? San Antonio leaders set their eyes on Cybersecurity City title",
+          "url": "https://www.tpr.org/military-veterans-issues/2026-12-13/military-city-usa-military-medical-city-san-antonio-leaders-set-their-eyes-on-cybersecurity-city-title",
+          "first_seen_at": "2026-12-13T16:53:55Z",
+          "summary": "Military leaders are looking to cement the city as a key cybersecurity power as offensive and defensive cyber warfare efforts are shaping up.",
+          "feed": "https://www.tpr.org/index.rss",
+          "publisher": "Texas Public Radio",
+          "coverage": 1,
+          "score": 0.276714,
+          "priority": 1
+        },
+        {
+          "title": "AI company reports San Antonio synagogue shooting threat made via chatbot, leading to arrest",
+          "url": "https://www.tpr.org/criminal-justice/2026-12-11/ai-company-reports-san-antonio-synagogue-shooting-threat-made-via-chatbot-leading-to-arrest",
+          "first_seen_at": "2026-12-12T00:49:59Z",
+          "summary": "A San Antonio man faces a felony charge after Anthropic flagged messages allegedly threatening a shooting at a synagogue and alerted law enforcement.",
+          "feed": "https://www.tpr.org/index.rss",
+          "publisher": "Texas Public Radio",
+          "coverage": 1,
+          "score": 0.086995,
+          "priority": 3
+        },
+        {
+          "title": "Dallas-based SPCA of Texas pilots AI ‘trainer’ for dog and cat owners",
+          "url": "https://dallasinnovates.com/dallas-based-spca-of-texas-pilots-ai-trainer-for-dog-and-cat-owners/",
+          "first_seen_at": "2026-12-10T20:37:21Z",
+          "summary": "The free tool from Petcademy answers Dallas-Fort Worth dog and cat owners' training questions around the clock, no app required.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.038517,
+          "priority": 3
+        },
+        {
+          "title": "Inside UT Dallas’ new plan to become an ‘innovation destination’",
+          "url": "https://dallasinnovates.com/inside-ut-dallas-new-plan-to-become-an-innovation-destination/",
+          "first_seen_at": "2026-12-10T18:54:19Z",
+          "summary": "The university’s Roadmap 2030 plan pairs a new entrepreneurship initiative called The Foundry with new research hubs across such areas as AI and national security.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.036653,
+          "priority": 3
+        },
+        {
+          "title": "Data centers could boost Texas energy consumption by 28% in 2027 — and triple it by 2032",
+          "url": "https://feeds.texastribune.org/link/16799/17567681/texas-data-centers-ercot-electrical-grid-water-use",
+          "first_seen_at": "2026-12-11T01:03:40Z",
+          "summary": "The Electric Reliability Council of Texas, the state’s grid operator, reported the findings in highly anticipated reports released Thursday.",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.043785,
+          "priority": 4
+        },
+        {
+          "title": "Dallas-based Beck Technology hires Ideagen’s Krystal Truax as chief product officer, promotes 2 leaders",
+          "url": "https://dallasinnovates.com/dallas-based-beck-technology-hires-ideagens-krystal-truax-as-chief-product-officer-promotes-2-leaders/",
+          "first_seen_at": "2026-12-10T18:31:31Z",
+          "summary": "Michael Boren, a 28-year Beck veteran, becomes chief strategy officer, and Connor Ward becomes chief revenue officer.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.036253,
+          "priority": 4
+        },
+        {
+          "title": "Data centers, defense tech, fintech help keep DFW in top 10 for STEM job growth",
+          "url": "https://dallasinnovates.com/data-centers-defense-tech-fintech-help-keep-dfw-in-top-10-for-stem-job-growth/",
+          "first_seen_at": "2026-12-08T16:11:23Z",
+          "summary": "Higher relative living costs dropped DFW one spot to No. 10 in RCLCO's STEM index, but strong STEM trends and business climate held it up.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.008472,
           "priority": 4
         }
       ]
     }
   ],
   "history": [
-    {
-      "url": "https://feeds.texastribune.org/link/16799/17549512/texas-tceq-technology-outage-cybersecurity",
-      "title": "Texas environmental agency, employee retirement system confirm “cyber incidents” but few details",
-      "shown_at": "2026-12-07T19:23:00Z"
-    },
     {
       "url": "https://dallasinnovates.com/dallas-tech-unicorn-island-tops-2026-dallas-100-ranking-of-regions-fastest-growing-startups/",
       "title": "Dallas tech unicorn Island tops 2026 Dallas 100 ranking of region’s fastest-growing startups",
@@ -735,6 +737,11 @@
       "url": "https://dallasinnovates.com/data-centers-defense-tech-fintech-help-keep-dfw-in-top-10-for-stem-job-growth/",
       "title": "Data centers, defense tech, fintech help keep DFW in top 10 for STEM job growth",
       "shown_at": "2026-12-14T13:23:00Z"
+    },
+    {
+      "url": "https://feeds.texastribune.org/link/16799/17569748/data-centers-transmission-fees-electricity-residential-bills",
+      "title": "Texas officials weigh shifting more power grid costs to data centers, large electrical users",
+      "shown_at": "2026-12-14T19:23:00Z"
     }
   ],
   "feeds": [
@@ -746,29 +753,30 @@
       "url": "https://feeds.texastribune.org/feeds/main/",
       "status": "ok",
       "items": 20,
-      "sha256": "2b42829eda4442291c7df7a28c0bfc8226df1b6cbba5a753489a2f07dbaa7a55"
+      "sha256": "268aba345f59851273592b5a1528661777ef64c975acb35851b037cc149c85d6"
     },
     {
       "url": "https://www.datacenterdynamics.com/en/rss/",
-      "status": "unavailable",
-      "retry_at": "2026-12-15T15:58:08Z",
-      "reason": "feed disallowed by source robots policy"
+      "status": "backoff",
+      "retry_at": "2026-12-15T15:58:08Z"
     },
     {
       "url": "https://news.mit.edu/rss/topic/artificial-intelligence2",
       "status": "ok",
       "items": 50,
-      "sha256": "085c9b9604809b9b7299b050750760a355d969254ecfb55cdb5057fea2651a21"
+      "sha256": "2d402efedef2a7546d30ea4ea1e8abc3a1faf3f95147c3fd9c39baddf699a046"
     },
     {
       "url": "https://openai.com/news/rss.xml",
       "status": "ok",
-      "items": 1459,
-      "sha256": "c76d5a24f9e3514126ed6ef0a225c0005fa9747421828241c71b5fd04e8ac237"
+      "items": 1464,
+      "sha256": "af5d621f81c2a55678d3aaf1e0a725b9a7d3d11a290932023911f3894ddba5d4"
     },
     {
       "url": "https://blogs.nvidia.com/feed/",
-      "status": "not_modified"
+      "status": "ok",
+      "items": 18,
+      "sha256": "7509cf9cc32fcb0b7a5b21f20eb25d3b6dd86d64934296ef0539109a26267a94"
     },
     {
       "url": "https://blog.google/technology/ai/rss/",
@@ -780,43 +788,37 @@
       "url": "https://siliconangle.com/feed/",
       "status": "ok",
       "items": 30,
-      "sha256": "67e6ab90380b3af48a4d6adf4b3ad71d275ed572e80fadfbfff77675566e6f27"
+      "sha256": "67479cbea5186e574ffa706c2e55ea447dc03c6e3a062dbd99ab415a79858957"
     },
     {
       "url": "https://www.artificialintelligence-news.com/feed/",
-      "status": "unavailable",
-      "retry_at": "2026-12-15T15:58:08Z",
-      "reason": "syntax error: line 1, column 0"
+      "status": "backoff",
+      "retry_at": "2026-12-15T15:58:08Z"
     },
     {
       "url": "https://www.geekwire.com/tag/artificial-intelligence/feed/",
-      "status": "unavailable",
-      "retry_at": "2026-12-15T15:58:08Z",
-      "reason": "feed disallowed by source robots policy"
+      "status": "backoff",
+      "retry_at": "2026-12-15T15:58:08Z"
     },
     {
       "url": "https://www.techspot.com/backend.xml",
       "status": "ok",
       "items": 30,
-      "sha256": "86b29676593a8565dadbb116eb10772290a5178fb7a908a4b2fbe175654c8ce3"
+      "sha256": "dfdc0a4484ff58fdb776c6ee227b0ab7b8dc116905840cecac6ecf42cb350f10"
     },
     {
       "url": "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml",
-      "status": "ok",
-      "items": 60,
-      "sha256": "695f868087e5f205bfcd2920e3099077bd57d14cb9548cf416e44289b24ee38e"
+      "status": "not_modified"
     },
     {
       "url": "https://www.tpr.org/index.rss",
       "status": "ok",
       "items": 5,
-      "sha256": "fdd4e19792cadef1e184e3ed1d7d0d350e63107c13a0979585d7f07f6a97582f"
+      "sha256": "2030c029af1190150efbc09e9663a0cb37404e86c113ad5744e5666c590d8fb4"
     },
     {
       "url": "https://www.texasobserver.org/feed/",
-      "status": "ok",
-      "items": 10,
-      "sha256": "e96bcee847a2dcc2e07aa2da93668e902b91dea36659b6dc4dad714e4cf75e21"
+      "status": "not_modified"
     }
   ],
   "feed_state": {
@@ -824,17 +826,17 @@
       "etag": "\"9de33b27d29870754f8ff8980c2bd525\"",
       "last_modified": "Sat, 12 Dec 2026 11:34:58 GMT",
       "failures": 0,
-      "ok_at": "2026-12-14T15:58:08Z",
+      "ok_at": "2026-12-14T23:21:54Z",
       "sha256": "7d3012547c944a1af4cf58f3ef36de3d1c71c6e89f38ddfdcb04d64fb1b593e3",
       "parser_version": 2
     },
     "https://feeds.texastribune.org/feeds/main/": {
-      "ok_at": "2026-12-14T15:58:08Z",
+      "ok_at": "2026-12-14T23:21:54Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "2b42829eda4442291c7df7a28c0bfc8226df1b6cbba5a753489a2f07dbaa7a55",
-      "etag": "\"6b2011d0-a853\"",
-      "last_modified": "Mon, 14 Dec 2026 15:57:04 GMT"
+      "sha256": "268aba345f59851273592b5a1528661777ef64c975acb35851b037cc149c85d6",
+      "etag": "\"6b2079a0-a323\"",
+      "last_modified": "Mon, 14 Dec 2026 23:20:00 GMT"
     },
     "https://www.datacenterdynamics.com/en/rss/": {
       "last_modified": "Sun, 08 Nov 2026 23:12:23 GMT",
@@ -845,40 +847,40 @@
       "parser_version": 2
     },
     "https://news.mit.edu/rss/topic/artificial-intelligence2": {
-      "ok_at": "2026-12-14T15:58:08Z",
+      "ok_at": "2026-12-14T23:21:54Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "085c9b9604809b9b7299b050750760a355d969254ecfb55cdb5057fea2651a21",
-      "etag": "\"1797262632\"",
-      "last_modified": "Mon, 14 Dec 2026 15:37:12 GMT"
+      "sha256": "2d402efedef2a7546d30ea4ea1e8abc3a1faf3f95147c3fd9c39baddf699a046",
+      "etag": "\"1797289724\"",
+      "last_modified": "Mon, 14 Dec 2026 23:08:44 GMT"
     },
     "https://openai.com/news/rss.xml": {
-      "ok_at": "2026-12-14T15:58:08Z",
+      "ok_at": "2026-12-14T23:21:54Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "c76d5a24f9e3514126ed6ef0a225c0005fa9747421828241c71b5fd04e8ac237"
+      "sha256": "af5d621f81c2a55678d3aaf1e0a725b9a7d3d11a290932023911f3894ddba5d4"
     },
     "https://blogs.nvidia.com/feed/": {
-      "etag": "\"d19f6fe0cb52280e5be651ffb56ade20-gzip\"",
-      "last_modified": "Fri, 11 Dec 2026 17:24:11 GMT",
+      "ok_at": "2026-12-14T23:21:54Z",
       "failures": 0,
-      "ok_at": "2026-12-14T15:58:08Z",
-      "sha256": "1d0d64779a84d3d97957a059acf34522867aaf381b446a235ad0fba2b2793a09",
-      "parser_version": 2
+      "parser_version": 2,
+      "sha256": "7509cf9cc32fcb0b7a5b21f20eb25d3b6dd86d64934296ef0539109a26267a94",
+      "etag": "\"5778d76f4b840f4fb6dd05fd9ddbd922-gzip\"",
+      "last_modified": "Mon, 14 Dec 2026 19:55:09 GMT"
     },
     "https://blog.google/technology/ai/rss/": {
-      "ok_at": "2026-12-14T15:58:08Z",
+      "ok_at": "2026-12-14T23:21:54Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "cbc11ca70c83b074da34a29acdb039320c7a55f87840a48a31e8324fbb9373c8"
     },
     "https://siliconangle.com/feed/": {
-      "ok_at": "2026-12-14T15:58:08Z",
+      "ok_at": "2026-12-14T23:21:54Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "67e6ab90380b3af48a4d6adf4b3ad71d275ed572e80fadfbfff77675566e6f27",
-      "etag": "\"3ff1fe913f32a922509ef225cd69df60\"",
-      "last_modified": "Mon, 14 Dec 2026 15:13:53 GMT"
+      "sha256": "67479cbea5186e574ffa706c2e55ea447dc03c6e3a062dbd99ab415a79858957",
+      "etag": "\"8689dbac9cca6f73d66571f9be13ac6e\"",
+      "last_modified": "Mon, 14 Dec 2026 22:38:07 GMT"
     },
     "https://www.artificialintelligence-news.com/feed/": {
       "etag": "\"cd8cbe1fef0e10c2eef0af3ac2847598\"",
@@ -899,32 +901,32 @@
       "parser_version": 2
     },
     "https://www.techspot.com/backend.xml": {
-      "ok_at": "2026-12-14T15:58:08Z",
+      "ok_at": "2026-12-14T23:21:54Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "86b29676593a8565dadbb116eb10772290a5178fb7a908a4b2fbe175654c8ce3",
-      "etag": "W/\"ba5acfc4445a8f660d466597b7679cb1\""
+      "sha256": "dfdc0a4484ff58fdb776c6ee227b0ab7b8dc116905840cecac6ecf42cb350f10",
+      "etag": "W/\"248588c6bd8479b2e26f7b509e543cf3\""
     },
     "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml": {
-      "ok_at": "2026-12-14T15:58:08Z",
+      "last_modified": "Mon, 14 Dec 2026 13:27:44 GMT",
       "failures": 0,
-      "parser_version": 2,
+      "ok_at": "2026-12-14T23:21:54Z",
       "sha256": "695f868087e5f205bfcd2920e3099077bd57d14cb9548cf416e44289b24ee38e",
-      "last_modified": "Mon, 14 Dec 2026 13:27:44 GMT"
+      "parser_version": 2
     },
     "https://www.tpr.org/index.rss": {
-      "ok_at": "2026-12-14T15:58:08Z",
+      "ok_at": "2026-12-14T23:21:54Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "fdd4e19792cadef1e184e3ed1d7d0d350e63107c13a0979585d7f07f6a97582f"
+      "sha256": "2030c029af1190150efbc09e9663a0cb37404e86c113ad5744e5666c590d8fb4"
     },
     "https://www.texasobserver.org/feed/": {
-      "ok_at": "2026-12-14T15:58:08Z",
-      "failures": 0,
-      "parser_version": 2,
-      "sha256": "e96bcee847a2dcc2e07aa2da93668e902b91dea36659b6dc4dad714e4cf75e21",
       "etag": "W/\"7c218be4d82c2f8aa906f9641fb0f432\"",
-      "last_modified": "Mon, 14 Dec 2026 15:06:16 GMT"
+      "last_modified": "Mon, 14 Dec 2026 15:06:16 GMT",
+      "failures": 0,
+      "ok_at": "2026-12-14T23:21:54Z",
+      "sha256": "e96bcee847a2dcc2e07aa2da93668e902b91dea36659b6dc4dad714e4cf75e21",
+      "parser_version": 2
     }
   }
 }
