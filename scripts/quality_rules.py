@@ -61,6 +61,7 @@ RULES = [
     _r("room_ran_as_playbook", "plan", "director_room.room_problems", "2026-12-09",
        "Like a debate room, like a moderator's room, like a director's cut room, like where adversarial "
        "argument can happen"),
+    _r("judge_checklist_to_generator", "plan", "director_room.checklist", "2026-12-10"),
     _r("first_word_by_0_3s", "video", "video_gate.check", "2026-12-09", STUDY),
     _r("no_outro_card", "video", "video_gate.check", "2026-12-09", STUDY),
     _r("captions_readable", "video", "video_gate.check", "2026-12-09", STUDY),
