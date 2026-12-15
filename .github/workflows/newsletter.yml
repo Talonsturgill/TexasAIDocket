@@ -116,6 +116,10 @@ jobs:
           done
           echo "::error::the send failed and the claim could not be released, so ${DATE} will not be retried"
 
+      - name: Report the list size and how recent emails did
+        if: always() && env.BUTTONDOWN_API_KEY != ''
+        run: python3 scripts/newsletter/story_email.py --report || true
+
       # A push made with GITHUB_TOKEN starts no other workflow, so the new main gets its guards
       # here, the same as every other job that writes main.
       - name: Run full guards for the new main
