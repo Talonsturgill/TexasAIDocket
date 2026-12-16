@@ -8,7 +8,7 @@ Every state agency and local government that deploys a public facing AI system m
 - Status: pending
 - Public access: Write to the decider
 
-- Last checked: 2026-12-11
+- Last checked: 2026-12-15
 
 ## Dates
 
@@ -57,6 +57,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-05 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-12-08 · The statute requiring agencies and local governments to post notice of their AI systems still reads as quoted, with no posting deadline moved.
 - 2026-12-11 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-12-15 · The statute still requires agencies and local governments to post a standard notice of the AI systems they use, and its wording reads as before.
 
 ## Evidence
 

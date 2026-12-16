@@ -1,6 +1,6 @@
 # PUCT open meeting calendar published as a live feed through mid 2027
 
-The Public Utility Commission publishes its open meetings and public comment deadlines as a machine readable feed. Every entry is marked open or closed to the public and names the room. The schedule runs into the summer of 2027, so a reader can see in advance when the commission will sit. An entry comes off the feed once its date has passed, and the December 3rd meeting has gone with the November listings. The next open meeting the public may attend is Friday, December 11th, 2026 in the commissioners hearing room, with one more on December 17th. ERCOT open meetings on December 7th are listed too, at ERCOT's offices on Metropolis Drive. A workshop on December 8th is listed in the same room. The feed carries public comment deadlines on December 14th, 2026 and January 11th, 2027. No feed entry names a docket number, so the agenda published for each meeting is where a reader finds out what will be taken up.
+The Public Utility Commission publishes its open meetings and public comment deadlines as a machine readable feed. Every entry is marked open or closed to the public and names the room. The schedule runs into the summer of 2027, so a reader can see in advance when the commission will sit. An entry comes off the feed once its date has passed, and the ERCOT meetings of December 7th and the December 8th workshop have gone. The next open meeting the public may attend is Thursday, December 17th, 2026 in the commissioners hearing room. The feed carries public comment deadlines on January 11th, January 22nd and January 28th, 2027. Most feed entries name no docket number, so the agenda published for each meeting is where a reader finds out what will be taken up.
 
 - Topic: power-and-the-grid
 - Decided by: Public Utility Commission of Texas (state-agency)
@@ -9,7 +9,7 @@ The Public Utility Commission publishes its open meetings and public comment dea
 - Public access: Public meeting
 - Take part: https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
 
-- Last checked: 2026-12-11
+- Last checked: 2026-12-15
 
 ## Dates
 
@@ -102,6 +102,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-09 · The utility commission's calendar feed still lists its open meetings well into next year, as quoted.
 - 2026-12-10 · The December 3rd open meeting has come off the feed now that it has passed. The next one the public may attend is Friday, December 11th, in the commissioners hearing room.
 - 2026-12-11 · Checked and unchanged. Still open, with no dated movement.
+- 2026-12-15 · The feed has dropped the ERCOT meetings of December 7th and the December 8th workshop now that both dates have passed. It adds comment deadlines in late January 2027. The December 17th open meeting is still listed.
 
 ## Evidence
 
@@ -113,9 +114,9 @@ Every fact above rests on one of these. The words are the source's own.
 
 Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
 
-### A workshop entry names its subject in the listing.
+### A later comment deadline on the feed names its project.
 
-> Workshop - Tuesday, December 8, 2026 Commissioners Hearing Room 7-100 ( Open To Public ) EOP Workshop
+> Public Comment Deadline - Thursday, January 28, 2027
 
 Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
 
@@ -167,9 +168,9 @@ Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.
 
 Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
 
-### The feed also lists ERCOT open meetings on Monday, December 7th, at ERCOT's offices on Metropolis Drive, open to the public.
+### The feed lists another public comment deadline on Friday, January 22nd, 2027.
 
-> Open Meeting ERCOT - Monday, December 7, 2026 8000 Metropolis Drive (Building E) ( Open To Public )
+> Public Comment Deadline - Friday, January 22, 2027
 
 Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
 

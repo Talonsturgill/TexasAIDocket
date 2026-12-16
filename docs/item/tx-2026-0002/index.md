@@ -9,7 +9,7 @@ The Public Utility Commission of Texas has proposed a new rule governing demand 
 - Public access: Write to the decider
 - Take part: https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=58482&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending
 
-- Last checked: 2026-12-11
+- Last checked: 2026-12-15
 
 ## Dates
 
@@ -65,6 +65,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-05 · Checked and unchanged. Still open, with no dated movement.
 - 2026-12-08 · The commission's project page for the large load demand management rule still shows the comment window shut, with no final rule posted.
 - 2026-12-11 · Checked and unchanged. Still open, with no dated movement.
+- 2026-12-15 · The Large Load Demand Management Service proposal still sits in Project 58482 as quoted, and no adopted rule has been posted.
 
 ## Evidence
 

@@ -9,7 +9,7 @@ TCEQ's pending new source review page lists air permit applications whose notice
 - Public access: Write to the decider
 - Take part: https://www.tceq.texas.gov/permitting/air/newsourcereview/airpermits-pendingpermit-apps
 
-- Last checked: 2026-12-01
+- Last checked: 2026-12-15
 
 ## Dates
 
@@ -61,6 +61,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-09 · The commission's list of pending air permit applications is still offline after the cyber incident, so whether the data center applications remain pending is unconfirmed.
 - 2026-12-10 · The commission's pending air permit list is still offline behind its temporary page, so whether the four data center applications remain pending is unconfirmed.
 - 2026-12-11 · TCEQ still does not serve the permit pages behind these facts, so the permit status is unconfirmed today.
+- 2026-12-15 · The state environmental agency's pending permit list still shows the Longhorn and Goodnight data center applications with their public notices posted.
 
 ## Evidence
 

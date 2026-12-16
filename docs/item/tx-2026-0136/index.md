@@ -12,7 +12,7 @@ The Office of Defects Investigation at the National Highway Traffic Safety Admin
 - Public access: Write to the decider
 - Take part: https://static.nhtsa.gov/odi/inv/2026/INOA-PE26003-14280.pdf
 
-- Last checked: 2026-12-11
+- Last checked: 2026-12-15
 
 ## Dates
 
@@ -54,6 +54,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-05 · Checked and unchanged. Still unknown, with no dated movement.
 - 2026-12-08 · The federal defect evaluation into the driverless system after the Dallas and Austin crashes is still open, with no recall or closing notice.
 - 2026-12-11 · Checked and unchanged. Still unknown, with no dated movement.
+- 2026-12-15 · The federal defect evaluation of the driverless system involved in the Dallas and Austin crashes is still open, with no recall or closing notice posted.
 
 ## Evidence
 
