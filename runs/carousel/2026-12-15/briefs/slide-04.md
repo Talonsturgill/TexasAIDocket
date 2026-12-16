@@ -19,8 +19,8 @@ Type place suggested: top right, in the sky above the truck (yours to decide; th
 ## The copy (fixed)
 - kicker: `The next lane`
 - counter: `04 / 09`
-- headline (verbatim): `Kodiak's driverless IKEA run happens every day on a lane that runs primarily along Interstate 45.`
-- dek (verbatim): `The lane connects the Dallas-Fort Worth and Houston metropolitan areas. Drivers on that interstate now share it with a cab nobody sits in.`
+- headline (verbatim): `Drivers on Interstate 45 now share the lane with a cab nobody sits in.`
+- dek (verbatim): `Kodiak's driverless IKEA run happens every day between the Dallas-Fort Worth and Houston metropolitan areas, primarily along Interstate 45.`
 - claim ids (the `src` furniture): `c4 c27 c37`
 
 Every sentence stays word for word. "drawn to illustrate" is not printed on this frame.

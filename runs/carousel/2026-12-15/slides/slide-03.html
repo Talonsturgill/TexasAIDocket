@@ -61,7 +61,7 @@ window.renderReady = (async () => {
   hook.style.top = Math.round(FOOT - blockH) + "px"; CH.follow();
 
   /* THE GEOGRAPHY: the committed county TopoJSON and the gazetteer's towns, through TXGeo's Texas Albers */
-  const topo = await (await fetch("@@ASSETS@@/geo/tx-counties.topo.json")).json();
+  const topo = await new Promise((res, rej) => { const x = new XMLHttpRequest(); x.open("GET", "@@ASSETS@@/geo/tx-counties.topo.json"); x.onload = () => { try { res(JSON.parse(x.responseText)); } catch (e) { rej(e); } }; x.onerror = () => rej(new Error("county topojson did not load")); x.send(); });
   const counties = TXGeo.counties(topo), state = TXGeo.outline(topo);
   const proj = TXGeo.texasProjection(state, [[0, 0], [1080, 1350]]);
   const raw = proj.txRaw;

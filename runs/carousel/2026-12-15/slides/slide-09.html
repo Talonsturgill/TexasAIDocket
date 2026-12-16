@@ -18,7 +18,7 @@
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
 <h1 class="hook" id="hook" style="left:80px; top:168px; width:560px; text-align:left">Kodiak calls the IKEA launch its first step toward scaling long-haul driverless trucking.</h1>
-<p class="dek" style="left:672px; top:178px; width:328px; font-size:24px; line-height:1.34; text-align:left">Its chief executive called the launch "a clear demonstration that driverless long-haul freight has moved from promise to reality".</p>
+<p class="dek" style="left:672px; top:178px; width:328px; font-size:24px; line-height:1.34; text-align:left">Every figure in this deck is Kodiak's own. Its releases don't say how many trucks run the lane.</p>
 <script>window.FIG = {};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -174,7 +174,7 @@ function openCab(THREE, TXT, K, truck) {
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
-  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The first step", counter: "09 / 09", src: "c12 c11", fit: { min: 46, max: 58, maxLines: 4 } });
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The first step", counter: "09 / 09", src: "c12 c1", fit: { min: 46, max: 58, maxLines: 4 } });
   const FIG = window.FIG;
   if (Object.keys(FIG).length !== 0) throw new Error('frame 9 FIG must be exactly {}: nothing drawn here is a count');
 

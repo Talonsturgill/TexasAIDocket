@@ -49,7 +49,7 @@ CONTINUITY: MOTIF_EVOLUTION, CAMERA_MOVE, VALUE_ARC
 6. THE ARGUMENT IN PLACE OF A DRIVER. Know Kodiak says it completed its highway launch safety case, a structured argument supported by evidence, before launch, and the release names no regulator that reviewed it. c7 c40. Figure none beyond the frame's own count of nothing. Picture: a macro of the empty driver's seat cushion with the gold belt buckled across nothing, the buckle latched and the webbing flat over an empty seat, the dash and wheel soft behind. Absence scoped to the fetched December 14th release.
 7. THE MILES BEHIND IT. Know nearly 1,400 loads and more than 800,000 miles carrying IKEA products, and approximately 300,000 unsupervised miles with no one in the cab, two separate tallies. c6 c10 c36. Figures ikea_miles_more_than, unsupervised_miles_approx, ikea_loads_nearly. Picture: a plan relief of two reels of surveyor's steel tape on diamond plate, wound area proportional to the miles (radius from the square root, computed in the slide), the 800,000 tape bright steel, the 300,000 tape gold. Side by side, never nested.
 8. NOT ONE SEAT. Know Kodiak's driverless technology already runs in 37 trucks in an industrial application with no human aboard, off the highway. c9. Figure industrial_driverless_trucks (37 seats instanced from FIG). Picture: an axonometric field of 37 identical empty air ride seats on the explainer studio sweep, only the belts gold. No truck, no road, no place.
-9. THE FIRST STEP. Feel what comes next. Know Kodiak calls the IKEA launch its first step toward scaling long-haul driverless trucking, and its chief executive says driverless long haul has moved from promise to reality. c12 c11 c2. Figure none. Picture: low on the shoulder ahead of the tractor, a worm's eye at the bumper, grille and sensor pods, the windscreen showing the empty seat, the lane running out behind under late light.
+9. THE FIRST STEP. Feel what comes next. Know Kodiak calls the IKEA launch its first step toward scaling long-haul driverless trucking, and every figure in the deck is Kodiak's own and its releases give no truck count for the lane. c12 c1. Figure none. Picture: low on the shoulder ahead of the tractor, a worm's eye at the bumper, grille and sensor pods, the windscreen showing the empty seat, the lane running out behind under late light.
 
 ## CRAFT PLAN
 
@@ -79,14 +79,14 @@ slide: 1
 layout: CLOSE_CROP
 primary_image:
   subject: "the empty driver's air ride seat seen from the sleeper, the turned wheel and Interstate 45 through the windscreen, a slack dusk gold belt"
-  rect: [0, 300, 1080, 1000]
+  rect: [0, 250, 1080, 1100]
   bleeds: [left, right, bottom]
-accent: 'slack belt only'
+accent: '#E0956A'
 claims: [c4, c3, c2]
 type:
   kicker: "Nobody in the seat"
   hook: "Nobody sits in this driver's seat anymore, so who said the truck was ready?"
-  dek: "Kodiak says it now runs a daily driverless service for IKEA between Dallas and Houston with no human inside the cab. The first run was Saturday, December 5th."
+  dek: 'Kodiak says it now runs a daily driverless service for IKEA between Dallas and Houston with no human inside the cab. The first run was Saturday, December 5th.'
 job: "NOBODY IN THE SEAT. Feel the jolt, the wheel is turned and no hand is on it. Know Kodiak now runs driverless for IKEA every day between Dallas and Houston with no human inside the cab, first run December 5th. c4 c3 c2. Figure humans_in_cab_daily_run (zero, so no person is placed and the gold belt hangs slack). Picture: inside a sleeper cab from the passenger seat, the empty driver's seat filling the left, slack gold belt, wheel a few degrees off centre, I-45 concrete and straw verges through the windscreen. The cover opens the question frame 5 and 6 answer: who said it was ready?"
 numerals:
 - value: '5th'
@@ -124,14 +124,14 @@ slide: 2
 layout: FIGURE_SCALE
 primary_image:
   subject: "the safety observer seated with hands off the wheel and seven logbooks on the dash, in the same cab"
-  rect: [0, 300, 1080, 1000]
+  rect: [0, 250, 1080, 1100]
   bleeds: [left, right, bottom]
 accent: 'none'
 claims: [c34, c29, c30]
 type:
   kicker: "A driver since 2019"
   hook: "Kodiak hauled freight on the Dallas to Houston route with safety drivers in the cab since 2019."
-  dek: "Ahead of launch, Kodiak said its trucks were completing deliveries between its Lancaster hub and Houston without human intervention. The safety observer never touched the wheel."
+  dek: 'Ahead of launch, Kodiak said its trucks were completing deliveries between its Lancaster hub and Houston without human intervention. The safety observer never touched the wheel.'
 job: "SEVEN YEARS WITH A DRIVER. Feel this seat had a person in it. Know Kodiak hauled this lane with safety drivers in the cab since 2019, and the observer never touched the wheel. c34 c30 c29. Figure years_with_driver (seven driver's logbooks stacked on the dash, one per year, read from FIG). Picture: the same cab from the passenger seat, the observer in a work shirt seated, hands in the lap, gaze on the road. No accent."
 numerals:
 - value: '2019'
@@ -169,14 +169,14 @@ slide: 3
 layout: MAP
 primary_image:
   subject: "a plan material relief of the counties from Collin and Denton to Harris and Chambers with the route inlaid in steel and the driver-out leg raised in dusk gold"
-  rect: [0, 300, 1080, 1000]
+  rect: [0, 250, 1080, 1100]
   bleeds: [left, right, bottom]
-accent: 'raised driver-out leg only'
+accent: '#E0956A'
 claims: [c37, c38, c27]
 type:
   kicker: "The driver-out leg"
   hook: "The driver-out leg is 219 miles of IKEA's 292 mile route from Baytown to Frisco."
-  dek: "That leg runs primarily along Interstate 45 between Kodiak's Houston and Dallas-area facilities. It is 75 percent of the route by distance."
+  dek: 'That leg runs primarily along Interstate 45 between Kodiak''s Houston and Dallas-area facilities. It is 75 percent of the route by distance.'
 job: "THREE QUARTERS OF THE ROUTE. Know the driver-out leg is 219 miles of IKEA's 292 mile route from Baytown to Frisco. c37 c38 c27 c29. Figures lane_miles, ikea_route_miles, driverless_share_of_route_pct. Picture: a plan material relief of the real counties from Collin and Denton to Harris and Chambers, the whole route a steel inlay, the 219 mile leg raised in gold, pins at Baytown, Houston, Lancaster, Dallas and Frisco. The leg's ends are labelled as areas, never addresses."
 numerals:
 - value: '219'
@@ -220,14 +220,14 @@ slide: 4
 layout: FULL_BLEED
 primary_image:
   subject: "the bluebonnet tractor and limestone van at road level on Interstate 45, two empty seats and a slack gold belt seen through clear side glass, a pickup driver looking over"
-  rect: [0, 300, 1080, 1000]
+  rect: [0, 250, 1080, 1100]
   bleeds: [left, right, bottom]
-accent: 'slack belt seen through the glass only'
+accent: '#E0956A'
 claims: [c4, c27, c37]
 type:
   kicker: "The next lane"
-  hook: "Kodiak's driverless IKEA run happens every day on a lane that runs primarily along Interstate 45."
-  dek: "The lane connects the Dallas-Fort Worth and Houston metropolitan areas. Drivers on that interstate now share it with a cab nobody sits in."
+  hook: "Drivers on Interstate 45 now share the lane with a cab nobody sits in."
+  dek: 'Kodiak''s driverless IKEA run happens every day between the Dallas-Fort Worth and Houston metropolitan areas, primarily along Interstate 45.'
 job: "THE NEXT LANE. Feel that could be my car. Know this runs every day on the interstate Texans drive between Dallas and Houston. c4 c27. Figure interstate (the route shield's number, read from FIG). Picture: I-45 at road level from the left lane, the bluebonnet tractor and limestone van at speed three quarter front in the right lane, the empty seat and gold belt readable through the side glass, a pickup's rear quarter bleeding off left with its driver's head turned toward the truck."
 numerals:
 - value: '45'
@@ -262,14 +262,14 @@ slide: 5
 layout: DIAGRAM
 primary_image:
   subject: "five machined aluminium columns at the readiness readings, a surveyor's staff from 0 to 100 and an empty acrylic column at 100"
-  rect: [0, 300, 1080, 1000]
+  rect: [0, 250, 1080, 1100]
   bleeds: [left, right, bottom]
 accent: 'none'
 claims: [c39, c41, c31, c32, c33]
 type:
   kicker: "The yardstick"
   hook: "Kodiak's own readiness measure went from 84 percent in February to 96 percent in September."
-  dek: "The measure is the share of its safety case materially complete. It read 86 percent in April, 91 in July and 93 in August. Kodiak expected to reach 100 percent."
+  dek: 'The measure is the share of its safety case materially complete. It read 86 percent in April, 91 in July and 93 in August. Kodiak expected to reach 100 percent.'
 job: "THE YARDSTICK. Know Kodiak's Autonomy Readiness Measure, the share of its safety case materially complete, went 84, 86, 91, 93 and 96 percent from February to September, toward 100. It is Kodiak's own measure. c39 c31 c41 c32 c33. Figures arm_series, arm_target_pct. Picture: five machined aluminium columns at true month spacing on one rail, heights read from FIG, against a surveyor's staff with 0 and 100, and an empty clear acrylic column at 100. Nothing filled to 100."
 numerals:
 - value: '84'
@@ -317,14 +317,14 @@ slide: 6
 layout: CLOSE_CROP
 primary_image:
   subject: "a macro of the empty driver's seat with the dusk gold belt latched across nothing"
-  rect: [0, 300, 1080, 1000]
+  rect: [0, 250, 1080, 1100]
   bleeds: [left, right, bottom]
-accent: 'latched belt only'
+accent: '#E0956A'
 claims: [c7, c40, c1]
 type:
   kicker: "No regulator named"
-  hook: "In place of a driver, Kodiak offers a safety case it calls a structured argument supported by evidence."
-  dek: "Kodiak says it completed that highway launch safety case ahead of launch. The December 14th release names no regulator that reviewed it."
+  hook: "Kodiak says its own safety case was complete before launch."
+  dek: 'The December 14th release names no regulator that reviewed it. Kodiak calls the case a structured argument supported by evidence.'
 job: "THE ARGUMENT IN PLACE OF A DRIVER. Know Kodiak says it completed its highway launch safety case, a structured argument supported by evidence, before launch, and the release names no regulator that reviewed it. c7 c40. Figure none beyond the frame's own count of nothing. Picture: a macro of the empty driver's seat cushion with the gold belt buckled across nothing, the buckle latched and the webbing flat over an empty seat, the dash and wheel soft behind. Absence scoped to the fetched December 14th release."
 numerals:
 - value: '14th'
@@ -359,14 +359,14 @@ slide: 7
 layout: OBJECT_AND_CAPTION
 primary_image:
   subject: "two surveyor's tape reels on a trailer floor in plan, wound area proportional to the miles, the unsupervised tape in gold"
-  rect: [0, 300, 1080, 1000]
+  rect: [0, 250, 1080, 1100]
   bleeds: [left, right, bottom]
-accent: 'unsupervised tape only'
+accent: '#E0956A'
 claims: [c6, c10]
 type:
   kicker: "The miles behind it"
   hook: "Kodiak says it has driven more than 800,000 miles and delivered nearly 1,400 loads carrying IKEA products."
-  dek: "A separate tally counts approximately 300,000 unsupervised autonomous miles with no one in the cab. The release does not say how the two tallies overlap."
+  dek: 'A separate tally counts approximately 300,000 unsupervised autonomous miles with no one in the cab. The release does not say how the tallies overlap.'
 job: "THE MILES BEHIND IT. Know nearly 1,400 loads and more than 800,000 miles carrying IKEA products, and approximately 300,000 unsupervised miles with no one in the cab, two separate tallies. c6 c10 c36. Figures ikea_miles_more_than, unsupervised_miles_approx, ikea_loads_nearly. Picture: a plan relief of two reels of surveyor's steel tape on diamond plate, wound area proportional to the miles (radius from the square root, computed in the slide), the 800,000 tape bright steel, the 300,000 tape gold. Side by side, never nested."
 numerals:
 - value: '800,000'
@@ -405,17 +405,17 @@ data_in_art:
 
 ```yaml
 slide: 8
-layout: GRID
+layout: FULL_BLEED
 primary_image:
   subject: "an axonometric field of 37 empty air ride seats on the explainer studio sweep, gold belts only"
-  rect: [0, 300, 1080, 1000]
+  rect: [0, 250, 1080, 1100]
   bleeds: [left, right, bottom]
-accent: 'belts only'
+accent: '#E0956A'
 claims: [c9, c4]
 type:
   kicker: "Not one seat"
   hook: "Kodiak's driverless technology already runs in 37 trucks with no human aboard in an industrial application."
-  dek: "Those trucks belong to an industrial application, separate from the IKEA lane between Dallas and Houston."
+  dek: 'Those trucks belong to an industrial application, separate from the IKEA lane between Dallas and Houston.'
 job: "NOT ONE SEAT. Know Kodiak's driverless technology already runs in 37 trucks in an industrial application with no human aboard, off the highway. c9. Figure industrial_driverless_trucks (37 seats instanced from FIG). Picture: an axonometric field of 37 identical empty air ride seats on the explainer studio sweep, only the belts gold. No truck, no road, no place."
 numerals:
 - value: '37'
@@ -453,15 +453,15 @@ slide: 9
 layout: FULL_BLEED
 primary_image:
   subject: "the bluebonnet tractor's nose at bumper height, empty seats behind clear windscreen glass, the gold lane line ahead"
-  rect: [0, 300, 1080, 1000]
+  rect: [0, 250, 1080, 1100]
   bleeds: [left, right, bottom]
-accent: 'lane line ahead only'
-claims: [c12, c11]
+accent: '#E0956A'
+claims: [c12, c1]
 type:
   kicker: "The first step"
   hook: "Kodiak calls the IKEA launch its first step toward scaling long-haul driverless trucking."
-  dek: "Its chief executive called the launch 'a clear demonstration that driverless long-haul freight has moved from promise to reality'."
-job: "THE FIRST STEP. Feel what comes next. Know Kodiak calls the IKEA launch its first step toward scaling long-haul driverless trucking, and its chief executive says driverless long haul has moved from promise to reality. c12 c11 c2. Figure none. Picture: low on the shoulder ahead of the tractor, a worm's eye at the bumper, grille and sensor pods, the windscreen showing the empty seat, the lane running out behind under late light."
+  dek: 'Every figure in this deck is Kodiak''s own. Its releases don''t say how many trucks run the lane.'
+job: "THE FIRST STEP. Feel what comes next. Know Kodiak calls the IKEA launch its first step toward scaling long-haul driverless trucking, and every figure in the deck is Kodiak's own and its releases give no truck count for the lane. c12 c1. Figure none. Picture: low on the shoulder ahead of the tractor, a worm's eye at the bumper, grille and sensor pods, the windscreen showing the empty seat, the lane running out behind under late light."
 numerals: []
 depth:
   eye: 1.5

@@ -19,8 +19,8 @@ Type place suggested: bottom, over the seat cushion's falloff (yours to decide; 
 ## The copy (fixed)
 - kicker: `No regulator named`
 - counter: `06 / 09`
-- headline (verbatim): `In place of a driver, Kodiak offers a safety case it calls a structured argument supported by evidence.`
-- dek (verbatim): `Kodiak says it completed that highway launch safety case ahead of launch. The December 14th release names no regulator that reviewed it.`
+- headline (verbatim): `Kodiak says its own safety case was complete before launch.`
+- dek (verbatim): `The December 14th release names no regulator that reviewed it. Kodiak calls the case a structured argument supported by evidence.`
 - claim ids (the `src` furniture): `c7 c40 c1`
 
 Every sentence stays word for word. "drawn to illustrate" is not printed on this frame.

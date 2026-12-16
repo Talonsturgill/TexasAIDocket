@@ -33,10 +33,10 @@ import { initKit } from '@@ASSETS@@/js/txkit.js';
 /* ---- the set, in world metres. The cab rides in the right lane of the northbound carriageway (traffic on +z keeps to -x) ---- */
 const LANE_X = -(0.45 + 1.2 + 3.66 * 1.5);     /* right lane centre: half median, inside shoulder, a lane and a half */
 const CAB_FLOOR = 1.38;                          /* a Class 8 cab floor above the pavement */
-const FOV = 50;
+const FOV = 66;
 const KEY = { az: 78, el: 26 };                  /* a low winter sun on the driver's side, in through the open door onto the seat */
 const CAM = [1.62, 1.3, 0.7];                    /* cab coordinates: outside the open driver's door, ahead of the seat, looking into the pan */
-const LOOK = [0.2, 1.15, -0.5];                  /* cab coordinates: the empty cushion */
+const LOOK = [0.16, 0.84, -0.66];                /* cab coordinates: the empty seat, the D ring above it and the far window's sky */
 const WHEEL_TURN = 0.11;                         /* radians, a few degrees off centre, no hand on it */
 
 /* recolour the cab's dark trims into the tone's indigo and cobalt, so the interior is colour and never black */
@@ -89,7 +89,7 @@ window.renderReady = (async () => {
   /* the colour pass: each dark trim gets its own tone hue (a clone per key, so the kit's cache is never touched) */
   { const done = new Map();
     cab.traverse((m) => { if (!m.isMesh || !m.material || !m.material.name) return; const hit = RECOLOUR.find(([k]) => m.material.name.startsWith(k)); if (!hit) return;
-      if (!done.has(m.material)) { const c = m.material.clone(); c.color = new THREE.Color(hit[1]); if (hit[0] === 'cab-vinyl') { c.map = null; c.bumpMap = null; }   /* the pebble map tiles into blocks this close; the bump keeps the grain */ done.set(m.material, c); } m.material = done.get(m.material); }); }
+      if (!done.has(m.material)) { const c = m.material.clone(); c.color = new THREE.Color(hit[1]); if (hit[0] === 'cab-vinyl' || hit[0].startsWith('cab-pad')) { c.map = null; c.bumpMap = null; }   /* the pebble and grain maps read as stucco and blocks at this distance */   /* the pebble map tiles into blocks this close; the bump keeps the grain */ done.set(m.material, c); } m.material = done.get(m.material); }); }
   /* the kit stows a dark belt down the driver's B pillar; this frame's belt is the accent, so the kit's own is taken out */
   { let n = 0; cab.traverse((m) => { if (m.isMesh && m.material && m.material.name === 'cab-belt') { m.geometry.computeBoundingBox(); const bb = m.geometry.boundingBox; if ((bb.min.x + bb.max.x) / 2 > 0) { m.visible = false; n++; } } });
     if (n !== 1) throw new Error('expected one driver side kit belt to replace, found ' + n); }
@@ -120,6 +120,26 @@ window.renderReady = (async () => {
         if (sx < 2.0 && bb.max.z < 0.42) { m.visible = false; return; }
         m.material = roofM; n++; } });
     if (!n) throw new Error('found no roof to colour'); }
+  /* the headrest's cloth inset drew a dashed rectangle: the headrest is one upholstered piece */
+  { cab.updateMatrixWorld(true); let n = 0;
+    cab.traverse((m) => { if (!m.isMesh || !m.material || !(m.material.name || '').startsWith('cab-cloth')) return; m.geometry.computeBoundingBox();
+      const bb = m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld.clone().premultiply(new THREE.Matrix4().makeTranslation(-LANE_X, -CAB_FLOOR, 0)));
+      if (bb.min.y > 1.25 && bb.max.y - bb.min.y < 0.2) { m.visible = false; n++; } });
+    if (n !== 2) throw new Error('expected two headrest insets, found ' + n); }
+  /* flat panes in the set seen edge on from the doorway drew a dotted hairline across the seat */
+  cab.traverse((m) => { if (m.isMesh && m.geometry && m.geometry.type === 'PlaneGeometry') m.visible = false; });
+  /* line objects in the set (not meshes) */
+  { const lines = []; R.scene.traverse((o) => { if (o.isLine || o.isLineSegments || o.isPoints) lines.push(o); }); lines.forEach((o) => { o.visible = false; }); }
+  /* the sleeper wall as cab trim: moulded vinyl panels with seams, a trim edge round the sleeper opening and a grab handle on the B pillar */
+  { const panM = new THREE.MeshPhysicalMaterial({ name: 'vinyl-wall-panel', color: 0x30357f, roughness: 0.55, clearcoat: 0.15, clearcoatRoughness: 0.6 }); panM.userData.txSurface = 'plastic';
+    const trimM = new THREE.MeshPhysicalMaterial({ name: 'plastic-trim-edge', color: 0x24285e, roughness: 0.45, clearcoat: 0.3 }); trimM.userData.txSurface = 'plastic';
+    const cols = [[-0.78, 0.6], [-0.17, 0.6], [0.44, 0.6], [0.88, 0.26]];
+    for (const [xc, w] of cols) { const lo = TXT.roundedBox(w - 0.012, 0.86, 0.03, 0.025, panM); lo.position.set(...C([xc, 0.5, -0.86])); R.scene.add(lo);
+      const hi = TXT.roundedBox(w - 0.012, 0.76, 0.03, 0.025, panM); hi.position.set(...C([xc, 1.36, -0.86])); R.scene.add(hi); }
+    const sill = TXT.roundedBox(2.2, 0.05, 0.06, 0.02, trimM); sill.position.set(...C([0, 0.95, -0.84])); R.scene.add(sill);
+    const head = TXT.roundedBox(2.2, 0.07, 0.06, 0.025, trimM); head.position.set(...C([0, 1.76, -0.84])); R.scene.add(head);
+    const h0 = new THREE.Vector3(...C([1.02, 1.12, -0.6])), h1 = new THREE.Vector3(...C([0.97, 1.2, -0.6])), h2 = new THREE.Vector3(...C([0.97, 1.46, -0.6])), h3 = new THREE.Vector3(...C([1.02, 1.54, -0.6]));
+    const grab = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([h0, h1, h2, h3]), 40, 0.014, 12, false), trimM); grab.castShadow = true; R.scene.add(grab); }
   /* the wheel, turned a few degrees about its own column with no hand on it */
   { let wheel = null; cab.children.forEach((c) => { if (c.isGroup && c.children.some((k) => k.geometry && k.geometry.type === 'TorusGeometry' && Math.abs(k.geometry.parameters.radius - 0.228) < 1e-3)) wheel = c; });
     if (!wheel) throw new Error('the kit cab has no wheel group to turn'); wheel.rotateZ(WHEEL_TURN); }
@@ -136,13 +156,17 @@ window.renderReady = (async () => {
   { const beltM = new THREE.MeshStandardMaterial({ name: 'es-accent-belt-webbing', color: 0x9a5a3c, emissive: CH.ACCENT, emissiveIntensity: 0.55, roughness: 0.9, envMapIntensity: 0.2, metalness: 0, side: THREE.DoubleSide });
     beltM.userData.txSurface = 'fabric';
     const stitchM = new THREE.MeshStandardMaterial({ name: 'es-accent-belt-stitch', color: 0xc97c52, roughness: 0.8 }); stitchM.userData.txSurface = false;
-    const P = [[1.06, 1.49, -0.52], [0.97, 1.32, -0.49], [0.86, 1.05, -0.44], [0.8, 0.78, -0.38], [0.775, 0.53, -0.29], [0.72, 0.465, -0.2], [0.6, 0.448, -0.13], [0.48, 0.45, -0.09], [0.38, 0.462, -0.06]];
+    const P = [[1.06, 1.49, -0.52], [0.98, 1.33, -0.44], [0.88, 1.06, -0.33], [0.82, 0.8, -0.26], [0.79, 0.58, -0.2], [0.73, 0.475, -0.15], [0.6, 0.452, -0.11], [0.48, 0.452, -0.08], [0.38, 0.462, -0.05]];   /* in front of the outboard wing all the way down, so it never passes through the bolster */
     const curve = new THREE.CatmullRomCurve3(P.map((q) => new THREE.Vector3(...C(q))), false, 'centripetal');
-    const N = 200, Wd = 0.05, Th = 0.0035, pos = [], idx = [], edges = [[], []];
+    const N = 240, Wd = 0.048, Th = 0.004, pos = [], idx = [], edges = [[], []];
+    let Wprev = null;
     for (let i = 0; i <= N; i++) { const t = i / N, p = curve.getPointAt(t), T = curve.getTangentAt(t);
-            const k = Math.min(1, Math.max(0, (p.y - CAB_FLOOR - 0.5) / 0.3)), ref = new THREE.Vector3(0, 1 - k * 0.7, k).normalize();   /* the seat back's face high up, the cushion low down */
-      const Wv = new THREE.Vector3().crossVectors(T, ref).normalize(), Nf = new THREE.Vector3().crossVectors(Wv, T).normalize();
-      const fold = 0.006 * Math.sin(t * Math.PI * 3);   /* a soft fold along the slack */
+      /* the strap's width carried along the curve by parallel transport, so it never flips or tears where two segments meet */
+      let Wv;
+      if (!Wprev) Wv = new THREE.Vector3().crossVectors(T, new THREE.Vector3(0, 0.3, 1).normalize()).normalize();
+      else { Wv = Wprev.clone().addScaledVector(T, -T.dot(Wprev)).normalize(); }
+      Wprev = Wv; const Nf = new THREE.Vector3().crossVectors(Wv, T).normalize();
+      const fold = 0.008 * Math.sin(t * Math.PI * 2.5) * Math.sin(t * Math.PI);   /* a soft fold along the slack */
       for (const [a2, b2] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const v = p.clone().addScaledVector(Wv, a2 * Wd / 2).addScaledVector(Nf, b2 * Th / 2 + (a2 > 0 ? fold : 0)); pos.push(v.x, v.y, v.z); }
       for (const s2 of [-1, 1]) edges[s2 > 0 ? 1 : 0].push(p.clone().addScaledVector(Wv, s2 * (Wd / 2 - 0.004)).addScaledVector(Nf, Th / 2 + 0.0008 + (s2 > 0 ? fold : 0))); }
     for (let i = 0; i < N; i++) for (let j = 0; j < 4; j++) { const a2 = i * 4 + j, b2 = i * 4 + (j + 1) % 4, c2 = a2 + 4, d2 = b2 + 4; idx.push(a2, c2, b2, b2, c2, d2); }
@@ -163,13 +187,17 @@ window.renderReady = (async () => {
     /* a warm rim on the bolsters, the low sun off the driver's glass */
     const rim = new THREE.SpotLight(0xffc48a, 7, 3.2, 0.55, 0.6, 1); rim.position.set(...C([1.0, 1.55, 0.55])); rim.target.position.set(...C([0.56, 0.6, -0.3])); R.scene.add(rim); R.scene.add(rim.target);
     /* the warm near white key on the empty cushion and the bolsters, from over the open door */
-    const key2 = new THREE.SpotLight(0xfff2e0, 5.5, 4, 0.42, 0.7, 1); key2.position.set(...C([1.5, 1.9, 0.35])); key2.target.position.set(...C([0.56, 0.45, -0.22])); key2.castShadow = true; key2.shadow.mapSize.set(2048, 2048); key2.shadow.bias = -0.0005; key2.shadow.normalBias = 0.01; R.scene.add(key2); R.scene.add(key2.target); }
+    const key2 = new THREE.SpotLight(0xffe4c6, 6.2, 4, 0.45, 0.7, 1); key2.position.set(...C([1.5, 1.9, 0.35])); key2.target.position.set(...C([0.56, 0.45, -0.22])); key2.castShadow = true; window.__key2 = key2; key2.shadow.mapSize.set(2048, 2048); key2.shadow.bias = -0.0005; key2.shadow.normalBias = 0.01; R.scene.add(key2); R.scene.add(key2.target); }
 
 
   /* fill inside the cab: the sky through the glass bounces cobalt off the headliner; a warm kick off the dash top */
   { const hemi = new THREE.HemisphereLight(0xeef3ff, 0x8a62c8, 0.6); R.scene.add(hemi);
     const pl = new THREE.PointLight(0xfff1de, 2.2, 4.5, 1.4); pl.position.set(...C([0.1, 1.6, -0.6])); R.scene.add(pl); }
 
+  /* a thin occluder near the door key cast a dotted shadow seam across the seat: only the seat, the belt and the tongue cast in that key */
+  { const seatSide = new Set(); R.scene.traverse((o) => { if (o.isMesh && o.castShadow) { const w = new THREE.Vector3(); o.getWorldPosition(w); const q = [w.x - LANE_X, w.y - CAB_FLOOR, w.z];
+      const bigEnough = (() => { o.geometry.computeBoundingSphere(); return o.geometry.boundingSphere.radius > 0.03; })();
+      if (!bigEnough) o.castShadow = false; } }); }
   TXT.weather(R, { grime: 0.12, height: 0.4, mottle: 0.03 });
 
   /* ---- the type sits top right, across the header and the glass's sun band, clear of the seat's headrest ---- */

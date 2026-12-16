@@ -13,8 +13,8 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:548px; top:262px; width:450px; text-align:left">In place of a driver, Kodiak offers a safety case it calls a structured argument supported by evidence.</h1>
-<p class="dek" data-follow="-36" style="left:550px; width:448px; font-size:25px; line-height:1.36; text-align:left">Kodiak says it completed that highway launch safety case ahead of launch. The December 14th release names no regulator that reviewed it.</p>
+<h1 class="hook" id="hook" style="left:548px; top:262px; width:450px; text-align:left">Kodiak says its own safety case was complete before launch.</h1>
+<p class="dek" data-follow="20" style="left:550px; width:448px; font-size:25px; line-height:1.36; text-align:left">The December 14th release names no regulator that reviewed it. Kodiak calls the case a structured argument supported by evidence.</p>
 <script>window.FIG = {};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -335,7 +335,7 @@ window.renderReady = (async () => {
   if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
   const cx = document.getElementById('art').getContext('2d'); cx.scale(2, 2); cx.drawImage(gl, 0, 0, CH.W, CH.H);
   ['.kick', '.tx-site', '.src'].forEach((sel) => { if (document.querySelector(sel)) CH.seat(cx, { sel, a: 0.52, fade: 90 }); });
-  CH.seat(cx, { sel: '.count', a: 0.45, fade: 220 });
+  CH.seat(cx, { sel: '.count', a: 0.7, fade: 160 });
   CH.seat(cx, { a: 0.84, fade: 280 });
   TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.4, height: 200 });
   TXDECK.finish(cx);
