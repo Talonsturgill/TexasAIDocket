@@ -1,0 +1,108 @@
+{
+ "_spec": {
+  "version": 1,
+  "purpose": "A standalone web edition of the archived visual story.",
+  "law": "Facts resolve to the original verified claim record. A layout rebuild does not reverify reporting.",
+  "written_by": "daily"
+ },
+ "section": "In the field",
+ "dek": {
+  "text": "Kodiak AI says its trucks now haul IKEA freight between Dallas and Houston every day with nobody in the cab. Every figure behind that claim is the company's own.",
+  "claims": [
+   "c4",
+   "c1"
+  ]
+ },
+ "introduction": [
+  {
+   "text": "[Kodiak AI says it now conducts driverless operations for IKEA every day between Dallas and Houston, without a human inside the cab](c4). [The company completed its first driverless route for IKEA on Saturday, December 5th](c3), and [announced what it calls a daily commercial driverless highway service in a release dated December 14th](c1). [Inter IKEA Group is the first driverless customer it names](c5).",
+   "claims": [
+    "c4",
+    "c3",
+    "c1",
+    "c5"
+   ]
+  },
+  {
+   "text": "[Kodiak has hauled freight on this route since 2019 with safety drivers in the cab](c34). [Before launch its trucks were completing deliveries between its Lancaster hub and Houston without human intervention](c29), and [the safety observer on those runs never touched the wheel](c30). What changed on December 5th is that the observer left the seat.",
+   "claims": [
+    "c34",
+    "c29",
+    "c30"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "heading": "The lane",
+   "paragraphs": [
+    {
+     "text": "[The driver-out leg covers 219 miles, primarily along Interstate 45 between Kodiak's Houston and Dallas-area facilities](c37). [It is part of IKEA's established 292 mile delivery route from its Baytown distribution center to its Frisco store](c38). The releases read for this story do not say who drives the miles of that route outside the driver-out leg, or where Kodiak's Houston facility sits.",
+     "claims": [
+      "c37",
+      "c38"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "The yardstick Kodiak kept",
+   "paragraphs": [
+    {
+     "text": "[Kodiak tracked an Autonomy Readiness Measure, the share of the claims and evidence in its driverless safety case that are materially complete](c32). [It reported 84 percent as of February, 86 percent through April and 91 percent as of July](c39). [The measure stood at 93 percent at the end of August](c31) and [96 percent at the end of September](c41), and [the company said it expected to reach 100 percent and launch by year end](c33).",
+     "claims": [
+      "c32",
+      "c39",
+      "c31",
+      "c41",
+      "c33"
+     ]
+    },
+    {
+     "text": "[Kodiak says it established and completed its highway launch safety case, which it describes as a structured argument supported by evidence](c7), and [it had said it would close that case in advance of driverless highway launch](c40). No published reading of the measure at 100 percent appears in the releases read for this story, and the December 14th release names no regulator that reviewed the safety case.",
+     "claims": [
+      "c7",
+      "c40"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "The miles behind it",
+   "paragraphs": [
+    {
+     "text": "[Kodiak says it has delivered nearly 1,400 loads and driven more than 800,000 miles while carrying IKEA products](c6). [It separately counts approximately 300,000 unsupervised autonomous miles with no one in the cab](c10). The release does not say how much of the second tally falls on the IKEA lane.",
+     "claims": [
+      "c6",
+      "c10"
+     ]
+    },
+    {
+     "text": "[Off the highway, Kodiak says its driverless technology already runs in 37 trucks in an industrial application with no human aboard](c9). [It calls its system the Kodiak Driver and describes it as vehicle agnostic](c8).",
+     "claims": [
+      "c9",
+      "c8"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What this account can't establish",
+   "paragraphs": [
+    {
+     "text": "[Kodiak calls the IKEA launch its first step toward scaling long-haul driverless trucking](c12), and [its chief executive called it a clear demonstration that driverless long-haul freight has moved from promise to reality](c11). Every figure in this account comes from Kodiak's own releases. None of them says how many trucks run the lane each day, and none reports a safety measurement from the driverless runs themselves.",
+     "claims": [
+      "c12",
+      "c11"
+     ]
+    }
+   ]
+  }
+ ],
+ "related": [
+  {
+   "id": "tx-2026-0198",
+   "label": "The driverless lane in the record"
+  }
+ ]
+}
