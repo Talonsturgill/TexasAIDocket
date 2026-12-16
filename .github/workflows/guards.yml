@@ -86,11 +86,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0          # ownership needs the diff against the base
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -1254,9 +1254,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -1275,7 +1275,7 @@ jobs:
       # carousel slide. The cache is keyed by the source bytes, the encoder and the width, so a
       # restored entry is exactly what a fresh encode would produce and only the wall clock changes.
       - name: Restore the encoded article images
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/texas-article-media
           key: article-media-v1-${{ hashFiles('runs/carousel/**', 'scripts/site/article_media.py', 'requirements.txt') }}
@@ -1304,9 +1304,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -1325,7 +1325,7 @@ jobs:
       # carousel slide. The cache is keyed by the source bytes, the encoder and the width, so a
       # restored entry is exactly what a fresh encode would produce and only the wall clock changes.
       - name: Restore the encoded article images
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/texas-article-media
           key: article-media-v1-${{ hashFiles('runs/carousel/**', 'scripts/site/article_media.py', 'requirements.txt') }}
@@ -1347,9 +1347,9 @@ jobs:
     runs-on: ubuntu-24.04  # Playwright 1.56 cannot install Chromium on ubuntu-latest (26.04)
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: npm
@@ -1376,7 +1376,7 @@ jobs:
       # libraries chromium needs. If that ever stops being true this fails loudly at launch,
       # in seconds, which is a better failure than the one it replaces.
       - name: Cache the browser
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: pw-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -1432,7 +1432,7 @@ jobs:
 
       - name: Keep the document demo visual checks
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: document-demo-screenshots
           path: out/document-demo-screenshots
@@ -1484,9 +1484,9 @@ jobs:
     runs-on: ubuntu-24.04  # Playwright 1.56 cannot install Chromium on ubuntu-latest (26.04)
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: npm
@@ -1513,7 +1513,7 @@ jobs:
       # libraries chromium needs. If that ever stops being true this fails loudly at launch,
       # in seconds, which is a better failure than the one it replaces.
       - name: Cache the browser
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: pw-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -1581,9 +1581,9 @@ jobs:
     runs-on: ubuntu-24.04  # Playwright 1.56 cannot install Chromium on ubuntu-latest (26.04)
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: npm
@@ -1610,7 +1610,7 @@ jobs:
       # libraries chromium needs. If that ever stops being true this fails loudly at launch,
       # in seconds, which is a better failure than the one it replaces.
       - name: Cache the browser
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: pw-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -1659,11 +1659,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0          # ownership needs the diff against the base
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -1683,7 +1683,7 @@ jobs:
       # carousel slide. The cache is keyed by the source bytes, the encoder and the width, so a
       # restored entry is exactly what a fresh encode would produce and only the wall clock changes.
       - name: Restore the encoded article images
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/texas-article-media
           key: article-media-v1-${{ hashFiles('runs/carousel/**', 'scripts/site/article_media.py', 'requirements.txt') }}
@@ -1737,11 +1737,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0          # ownership needs the diff against the base
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -1787,11 +1787,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0          # ownership needs the diff against the base
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -1827,15 +1827,15 @@ jobs:
     runs-on: ubuntu-24.04  # Playwright 1.56 cannot install Chromium on ubuntu-latest (26.04)
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: npm
 
       - name: Cache the browser
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: pw-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -1868,15 +1868,15 @@ jobs:
     runs-on: ubuntu-24.04  # Playwright 1.56 cannot install Chromium on ubuntu-latest (26.04)
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: npm
 
       - name: Cache the browser
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: pw-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -1907,15 +1907,15 @@ jobs:
     runs-on: ubuntu-24.04  # Playwright 1.56 cannot install Chromium on ubuntu-latest (26.04)
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: npm
 
       - name: Cache the browser
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: pw-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -1947,9 +1947,9 @@ jobs:
     runs-on: ubuntu-24.04  # Playwright 1.56 cannot install Chromium on ubuntu-latest (26.04)
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: npm
@@ -1957,7 +1957,7 @@ jobs:
       # The Reel renders its plates in Chromium, so this job installs the same cached,
       # pinned browser as the other browser jobs (see the note in browser-render).
       - name: Cache the browser
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: pw-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -1970,7 +1970,7 @@ jobs:
           node -e "require('playwright').chromium.launch().then(b=>b.close()).then(
             ()=>console.log('chromium launches'), e=>{console.error(e); process.exit(1)})"
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -2030,7 +2030,7 @@ jobs:
 
       - name: Keep the sample Reel
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: deck-reel-sample
           path: reel-sample
@@ -2040,9 +2040,9 @@ jobs:
     runs-on: ubuntu-24.04  # Playwright 1.56 cannot install Chromium on ubuntu-latest (26.04)
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: npm
@@ -2050,7 +2050,7 @@ jobs:
       # The Reel renders its plates in Chromium, so this job installs the same cached,
       # pinned browser as the other browser jobs (see the note in browser-render).
       - name: Cache the browser
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: pw-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -2063,7 +2063,7 @@ jobs:
           node -e "require('playwright').chromium.launch().then(b=>b.close()).then(
             ()=>console.log('chromium launches'), e=>{console.error(e); process.exit(1)})"
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
