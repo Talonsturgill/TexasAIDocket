@@ -19,8 +19,8 @@ Type place suggested: left column, over the empty west of the relief (yours to d
 ## The copy (fixed)
 - kicker: `The driver-out leg`
 - counter: `03 / 09`
-- headline (verbatim): `The driver-out leg is 219 miles of IKEA's 292 mile route from Baytown to Frisco.`
-- dek (verbatim): `That leg runs primarily along Interstate 45 between Kodiak's Houston and Dallas-area facilities. It is 75 percent of the route by distance.`
+- headline (verbatim): `Kodiak's planned driver-out leg is 219 miles of IKEA's 292 mile route from Baytown to Frisco.`
+- dek (verbatim): `Kodiak said that leg would run primarily along Interstate 45 between its Houston and Dallas-area facilities. It is 75 percent of the route by distance.`
 - claim ids (the `src` furniture): `c37 c38 c27`
 
 Every sentence stays word for word. "drawn to illustrate" is not printed on this frame.

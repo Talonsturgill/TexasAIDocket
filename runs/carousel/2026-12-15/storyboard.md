@@ -175,8 +175,8 @@ accent: '#E0956A'
 claims: [c37, c38, c27]
 type:
   kicker: "The driver-out leg"
-  hook: "The driver-out leg is 219 miles of IKEA's 292 mile route from Baytown to Frisco."
-  dek: 'That leg runs primarily along Interstate 45 between Kodiak''s Houston and Dallas-area facilities. It is 75 percent of the route by distance.'
+  hook: "Kodiak's planned driver-out leg is 219 miles of IKEA's 292 mile route from Baytown to Frisco."
+  dek: 'Kodiak said that leg would run primarily along Interstate 45 between its Houston and Dallas-area facilities. It is 75 percent of the route by distance.'
 job: "THREE QUARTERS OF THE ROUTE. Know the driver-out leg is 219 miles of IKEA's 292 mile route from Baytown to Frisco. c37 c38 c27 c29. Figures lane_miles, ikea_route_miles, driverless_share_of_route_pct. Picture: a plan material relief of the real counties from Collin and Denton to Harris and Chambers, the whole route a steel inlay, the 219 mile leg raised in gold, pins at Baytown, Houston, Lancaster, Dallas and Frisco. The leg's ends are labelled as areas, never addresses."
 numerals:
 - value: '219'
@@ -226,8 +226,8 @@ accent: '#E0956A'
 claims: [c4, c27, c37]
 type:
   kicker: "The next lane"
-  hook: "Drivers on Interstate 45 now share the lane with a cab nobody sits in."
-  dek: 'Kodiak''s driverless IKEA run happens every day between the Dallas-Fort Worth and Houston metropolitan areas, primarily along Interstate 45.'
+  hook: "Drivers between Dallas and Houston now share the road with a cab nobody sits in."
+  dek: 'Kodiak''s driverless IKEA run happens every day between the Dallas-Fort Worth and Houston metropolitan areas. Before launch Kodiak said the lane would run along Interstate 45.'
 job: "THE NEXT LANE. Feel that could be my car. Know this runs every day on the interstate Texans drive between Dallas and Houston. c4 c27. Figure interstate (the route shield's number, read from FIG). Picture: I-45 at road level from the left lane, the bluebonnet tractor and limestone van at speed three quarter front in the right lane, the empty seat and gold belt readable through the side glass, a pickup's rear quarter bleeding off left with its driver's head turned toward the truck."
 numerals:
 - value: '45'
@@ -460,7 +460,7 @@ claims: [c12, c1]
 type:
   kicker: "The first step"
   hook: "Kodiak calls the IKEA launch its first step toward scaling long-haul driverless trucking."
-  dek: 'Every figure in this deck is Kodiak''s own. Its releases don''t say how many trucks run the lane.'
+  dek: 'Every source in this deck is a Kodiak release. Those releases don''t say how many trucks run the lane.'
 job: "THE FIRST STEP. Feel what comes next. Know Kodiak calls the IKEA launch its first step toward scaling long-haul driverless trucking, and every figure in the deck is Kodiak's own and its releases give no truck count for the lane. c12 c1. Figure none. Picture: low on the shoulder ahead of the tractor, a worm's eye at the bumper, grille and sensor pods, the windscreen showing the empty seat, the lane running out behind under late light."
 numerals: []
 depth:

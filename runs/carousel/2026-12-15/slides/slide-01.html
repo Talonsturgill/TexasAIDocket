@@ -1,6 +1,8 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-15, frame 1 of 9, NOBODY IN THE SEAT (gate repair). The driver's door stands open and the lens is
-     just outside it, ahead of the seat and above the pan, looking into the empty air ride seat in front three quarter view.
+<!-- BESPOKE, 2026-12-15, frame 1 of 9, NOBODY IN THE SEAT (panel repair round 2). The lens stands high in the cab's
+     front passenger corner, under the header, looking back across the cab at the empty driver's seat in front three quarter
+     view with the wheel square in front of it on the seat's own axis; the driver's door stands open behind them onto the
+     jointed concrete of the next lane, the median and a cerulean sky.
      The ice blue cushion and back face the lens under a warm near white key from over the door; indigo bolsters and trim,
      violet only in the shadows. The unworn belt, stitched webbing from the D ring on the B pillar, lies slack across the
      empty cushion and ends in a steel tongue with its contact shadow, in dusk gold, the deck's accent: no human inside the
@@ -33,10 +35,10 @@ import { initKit } from '@@ASSETS@@/js/txkit.js';
 /* ---- the set, in world metres. The cab rides in the right lane of the northbound carriageway (traffic on +z keeps to -x) ---- */
 const LANE_X = -(0.45 + 1.2 + 3.66 * 1.5);     /* right lane centre: half median, inside shoulder, a lane and a half */
 const CAB_FLOOR = 1.38;                          /* a Class 8 cab floor above the pavement */
-const FOV = 66;
-const KEY = { az: 78, el: 26 };                  /* a low winter sun on the driver's side, in through the open door onto the seat */
-const CAM = [1.62, 1.3, 0.7];                    /* cab coordinates: outside the open driver's door, ahead of the seat, looking into the pan */
-const LOOK = [0.16, 0.84, -0.66];                /* cab coordinates: the empty seat, the D ring above it and the far window's sky */
+const FOV = 70;
+const KEY = { az: 78, el: 26 };                  /* a low winter sun on the driver's side, on the lanes beyond the open door */
+const CAM = [-0.7, 1.55, 0.2];                   /* cab coordinates: high in the front passenger corner, under the header */
+const LOOK = [0.6, 1.1, -0.4];                   /* cab coordinates: the empty seat behind its wheel, the open door and the lanes beyond */
 const WHEEL_TURN = 0.11;                         /* radians, a few degrees off centre, no hand on it */
 
 /* recolour the cab's dark trims into the tone's indigo and cobalt, so the interior is colour and never black */
@@ -80,7 +82,13 @@ window.renderReady = (async () => {
       const t = K.make(rr() < 0.55 ? 'live_oak' : 'cedar_elm', { seed: 700 + i, height: 6 + rr() * 6, spread: 8 + rr() * 8 }); t.position.set(x, 0, z); t.rotation.y = rr() * 6.28; TXT.add(R, t); } }
   { /* a sedan ahead in the lane, and one on the far carriageway, so the road is live */
     const s1 = K.make('sedan', { seed: 3, color: 0xe9ecef }); s1.position.set(LANE_X + 0.3, 0.02, 46); TXT.add(R, s1); TXT.contact(R, s1);
-    const s2 = K.make('sedan', { seed: 8, color: 0xb8342a }); s2.position.set(LANE_X - 3.6, 0.02, 92); TXT.add(R, s2); TXT.contact(R, s2); }
+    const s2 = K.make('sedan', { seed: 8, color: 0xb8342a }); s2.position.set(LANE_X - 3.6, 0.02, 92); TXT.add(R, s2); TXT.contact(R, s2);
+    /* southbound on the far carriageway, seen through the open driver's door */
+    const s3 = K.make('sedan', { seed: 11, color: 0xe9ecef }); s3.position.set(5.2, 0.02, -14); s3.rotation.y = Math.PI; TXT.add(R, s3); TXT.contact(R, s3); }
+  { /* the tree line beyond the far carriageway, the horizon through the open door */
+    const rr = CH.rng(4516);
+    for (let i = 0; i < 26; i++) { const t = K.make(rr() < 0.55 ? 'live_oak' : 'cedar_elm', { seed: 900 + i, height: 6 + rr() * 6, spread: 8 + rr() * 8 });
+      t.position.set(48 + rr() * 110, 0, -130 + rr() * 200); t.rotation.y = rr() * 6.28; TXT.add(R, t); } }
 
   /* ---- the cab, the deck's one truck from inside ---- */
   const cab = K.make('semi_cab_interior', Object.assign({}, CH.CAB, { trim: 0x2c2f7a, seat: 0xaecbf2, mirrors: false }));
@@ -137,7 +145,7 @@ window.renderReady = (async () => {
     for (const [xc, w] of cols) { const lo = TXT.roundedBox(w - 0.012, 0.86, 0.03, 0.025, panM); lo.position.set(...C([xc, 0.5, -0.86])); R.scene.add(lo);
       const hi = TXT.roundedBox(w - 0.012, 0.76, 0.03, 0.025, panM); hi.position.set(...C([xc, 1.36, -0.86])); R.scene.add(hi); }
     const sill = TXT.roundedBox(2.2, 0.05, 0.06, 0.02, trimM); sill.position.set(...C([0, 0.95, -0.84])); R.scene.add(sill);
-    const head = TXT.roundedBox(2.2, 0.07, 0.06, 0.025, trimM); head.position.set(...C([0, 1.76, -0.84])); R.scene.add(head);
+    /* no header trim over the sleeper opening: from this lens it ran under the headline as a rule */
     const h0 = new THREE.Vector3(...C([1.02, 1.12, -0.6])), h1 = new THREE.Vector3(...C([0.97, 1.2, -0.6])), h2 = new THREE.Vector3(...C([0.97, 1.46, -0.6])), h3 = new THREE.Vector3(...C([1.02, 1.54, -0.6]));
     const grab = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([h0, h1, h2, h3]), 40, 0.014, 12, false), trimM); grab.castShadow = true; R.scene.add(grab); }
   /* the wheel, turned a few degrees about its own column with no hand on it */
@@ -153,18 +161,20 @@ window.renderReady = (async () => {
 
   /* ---- the belt, unworn: real webbing from the D ring high on the B pillar, slack down the face of the empty seat back and
    * across the empty cushion, its metal tongue resting on the pan. Dusk gold, the accent: no human inside the cab ---- */
-  { const beltM = new THREE.MeshStandardMaterial({ name: 'es-accent-belt-webbing', color: 0x9a5a3c, emissive: CH.ACCENT, emissiveIntensity: 0.55, roughness: 0.9, envMapIntensity: 0.2, metalness: 0, side: THREE.DoubleSide });
+  { const beltM = new THREE.MeshStandardMaterial({ name: 'es-accent-belt-webbing', color: 0x2a1408, emissive: CH.ACCENT, emissiveIntensity: 0.95, roughness: 0.95, envMapIntensity: 0.05, metalness: 0, side: THREE.DoubleSide, toneMapped: false });   /* emissive and untoned, so the webbing renders the accent hex and not a lit peach */
     beltM.userData.txSurface = 'fabric';
     const stitchM = new THREE.MeshStandardMaterial({ name: 'es-accent-belt-stitch', color: 0xc97c52, roughness: 0.8 }); stitchM.userData.txSurface = false;
-    const P = [[1.06, 1.49, -0.52], [0.98, 1.33, -0.44], [0.88, 1.06, -0.33], [0.82, 0.8, -0.26], [0.79, 0.58, -0.2], [0.73, 0.475, -0.15], [0.6, 0.452, -0.11], [0.48, 0.452, -0.08], [0.38, 0.462, -0.05]];   /* in front of the outboard wing all the way down, so it never passes through the bolster */
+    const P = [[1.06, 1.49, -0.52], [0.98, 1.33, -0.44], [0.9, 1.06, -0.37], [0.85, 0.8, -0.33], [0.8, 0.58, -0.3], [0.73, 0.476, -0.23], [0.63, 0.46, -0.13], [0.53, 0.456, -0.04], [0.45, 0.46, 0.03]];   /* in front of the outboard wing down, then diagonally across the empty cushion toward its front, broadside to the lens */
     const curve = new THREE.CatmullRomCurve3(P.map((q) => new THREE.Vector3(...C(q))), false, 'centripetal');
     const N = 240, Wd = 0.048, Th = 0.004, pos = [], idx = [], edges = [[], []];
     let Wprev = null;
     for (let i = 0; i <= N; i++) { const t = i / N, p = curve.getPointAt(t), T = curve.getTangentAt(t);
       /* the strap's width carried along the curve by parallel transport, so it never flips or tears where two segments meet */
-      let Wv;
-      if (!Wprev) Wv = new THREE.Vector3().crossVectors(T, new THREE.Vector3(0, 0.3, 1).normalize()).normalize();
-      else { Wv = Wprev.clone().addScaledVector(T, -T.dot(Wprev)).normalize(); }
+      /* the face turns to the lens down the pillar and lies flat on the cushion; the width is perpendicular to the path and that face */
+      const toCam = new THREE.Vector3(...C(CAM)).sub(p).normalize(), up = new THREE.Vector3(0, 1, 0), k = Math.min(1, Math.max(0, (t - 0.5) / 0.2));
+      const nrm = toCam.clone().multiplyScalar(1 - k).addScaledVector(up, k).normalize();
+      let Wv = new THREE.Vector3().crossVectors(T, nrm).normalize();
+      if (Wprev && Wv.dot(Wprev) < 0) Wv.negate();
       Wprev = Wv; const Nf = new THREE.Vector3().crossVectors(Wv, T).normalize();
       const fold = 0.008 * Math.sin(t * Math.PI * 2.5) * Math.sin(t * Math.PI);   /* a soft fold along the slack */
       for (const [a2, b2] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const v = p.clone().addScaledVector(Wv, a2 * Wd / 2).addScaledVector(Nf, b2 * Th / 2 + (a2 > 0 ? fold : 0)); pos.push(v.x, v.y, v.z); }
@@ -185,9 +195,9 @@ window.renderReady = (async () => {
     cs.material.userData.txSurface = false; cs.rotation.x = -Math.PI / 2; cs.rotation.z = Math.atan2(tT.x, tT.z); cs.position.copy(tongue.position); cs.position.y -= 0.004; cs.renderOrder = 3; R.scene.add(cs);
     const buckle = TXT.roundedBox(0.045, 0.09, 0.04, 0.012, new THREE.MeshStandardMaterial({ name: 'plastic-buckle-housing', color: 0x1c1f5c, roughness: 0.45 })); buckle.position.set(...C([0.29, 0.47, -0.02])); buckle.rotation.z = 0.25; R.scene.add(buckle);
     /* a warm rim on the bolsters, the low sun off the driver's glass */
-    const rim = new THREE.SpotLight(0xffc48a, 7, 3.2, 0.55, 0.6, 1); rim.position.set(...C([1.0, 1.55, 0.55])); rim.target.position.set(...C([0.56, 0.6, -0.3])); R.scene.add(rim); R.scene.add(rim.target);
+    const rim = new THREE.SpotLight(0xffc48a, 9, 3.6, 0.6, 0.6, 1); rim.position.set(...C([1.7, 1.7, 0.2])); rim.target.position.set(...C([0.56, 0.7, -0.35])); R.scene.add(rim); R.scene.add(rim.target);
     /* the warm near white key on the empty cushion and the bolsters, from over the open door */
-    const key2 = new THREE.SpotLight(0xffe4c6, 6.2, 4, 0.45, 0.7, 1); key2.position.set(...C([1.5, 1.9, 0.35])); key2.target.position.set(...C([0.56, 0.45, -0.22])); key2.castShadow = true; window.__key2 = key2; key2.shadow.mapSize.set(2048, 2048); key2.shadow.bias = -0.0005; key2.shadow.normalBias = 0.01; R.scene.add(key2); R.scene.add(key2.target); }
+    const key2 = new THREE.SpotLight(0xffdcb4, 9.5, 4, 0.42, 0.75, 1); key2.position.set(...C([-0.1, 1.8, 0.45])); key2.target.position.set(...C([0.56, 0.6, -0.25])); key2.castShadow = false;   /* its shadow map drew dashed seams across the seat back and wall */ window.__key2 = key2; key2.shadow.mapSize.set(2048, 2048); key2.shadow.bias = -0.0005; key2.shadow.normalBias = 0.01; R.scene.add(key2); R.scene.add(key2.target); }
 
 
   /* fill inside the cab: the sky through the glass bounces cobalt off the headliner; a warm kick off the dash top */
@@ -200,11 +210,11 @@ window.renderReady = (async () => {
       if (!bigEnough) o.castShadow = false; } }); }
   TXT.weather(R, { grime: 0.12, height: 0.4, mottle: 0.03 });
 
-  /* ---- the type sits top right, across the header and the glass's sun band, clear of the seat's headrest ---- */
+  /* ---- the type sits top left, across the headliner and the sleeper wall, above the D ring and the headrest ---- */
   CH.follow();
   const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
   CH.seat(cx, { sel: '.kick', a: 0.45, fade: 80 });
-  CH.seat(cx, { sel: '.hook', a: 0.74, fade: 110 });
+  CH.seat(cx, { sel: '.hook', a: 0.8, fade: 110 });
   CH.seat(cx, { sel: '.dek', a: 0.78, fade: 90 });   /* the dek crosses the horizon and the tree line, so its seat is the deeper one */
   TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.4, height: 200 });
   TXDECK.finish(cx);

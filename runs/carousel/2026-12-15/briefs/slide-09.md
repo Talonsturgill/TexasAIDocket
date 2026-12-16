@@ -20,7 +20,7 @@ Type place suggested: lower left, beside the truck's nose (yours to decide; the 
 - kicker: `The first step`
 - counter: `09 / 09`
 - headline (verbatim): `Kodiak calls the IKEA launch its first step toward scaling long-haul driverless trucking.`
-- dek (verbatim): `Every figure in this deck is Kodiak's own. Its releases don't say how many trucks run the lane.`
+- dek (verbatim): `Every source in this deck is a Kodiak release. Those releases don't say how many trucks run the lane.`
 - claim ids (the `src` furniture): `c12 c1`
 
 Every sentence stays word for word. "drawn to illustrate" is not printed on this frame.
