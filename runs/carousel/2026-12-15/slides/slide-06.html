@@ -30,11 +30,11 @@ import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
 const KEY = { az: 70, el: 34 };            /* a low morning sun ahead and to the driver's side: in through the door glass, raking the seat */
-const FOV = 52;
-const FROM = [-0.34, 1.12, 0.3];           /* the inboard side of the cab, a little ahead of the seat and above the cushion */
+const FOV = 54;
+const FROM = [-0.2, 1.0, 0.22];           /* the inboard side of the cab, a little ahead of the seat and above the cushion */
 const LOOK = [0.58, 0.66, -0.42];
 const STRICT = true;
-const BLUR = 22;                            /* the background's defocus, device px */
+const BLUR = 34;                            /* the background's defocus, device px */
 const WEB_W = 0.048, WEB_T = 0.0018;        /* seat belt webbing, 48 mm by 1.8 mm */
 
 /* ---- the webbing's weave: a 2/2 twill with a firm selvedge each edge, as a colour and a bump map ---- */
@@ -62,9 +62,44 @@ function weaveTex(bump) {
   return t;
 }
 
+/* ---- the driver's seat upholstery: a woven insert in tucked channels with twin stitch rows, and a pebble grain vinyl ---- */
+function seatTex(kind, bump) {
+  const N = 512, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'); let s = kind === 'cloth' ? 7717 : 3301;
+  const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  g.fillStyle = bump ? '#808080' : '#ececec'; g.fillRect(0, 0, N, N);
+  if (kind === 'cloth') {
+    /* a tight basket weave, two threads over two under */
+    for (let y = 0; y < N; y += 4) for (let x = 0; x < N; x += 4) { const on = ((x >> 2) + (y >> 2)) % 2 === 0;
+      g.fillStyle = on ? (bump ? 'rgba(255,255,255,0.32)' : 'rgba(255,255,255,0.10)') : (bump ? 'rgba(0,0,0,0.32)' : 'rgba(0,0,0,0.08)');
+      g.fillRect(x, y, on ? 4 : 1, on ? 1 : 4); g.fillRect(x, y + 2, on ? 4 : 1, on ? 1 : 4); }
+    /* the tuck seams of the channels, each with a twin row of stitches either side */
+    for (const fy of [0.25, 0.75]) {
+      const y = fy * N;
+      const gr = g.createLinearGradient(0, y - 22, 0, y + 22);
+      gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.42, bump ? 'rgba(0,0,0,0.55)' : 'rgba(0,0,0,0.25)'); gr.addColorStop(0.5, bump ? 'rgba(0,0,0,0.95)' : 'rgba(0,0,0,0.55)');
+      gr.addColorStop(0.58, bump ? 'rgba(0,0,0,0.55)' : 'rgba(0,0,0,0.25)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = gr; g.fillRect(0, y - 22, N, 44);
+      for (const dy of [-14, 14]) for (let x = 0; x < N; x += 9) {
+        g.fillStyle = bump ? 'rgba(255,255,255,0.8)' : 'rgba(235,228,255,0.55)'; g.fillRect(x, y + dy - 1, 6, 2.2);
+        g.fillStyle = bump ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.3)'; g.fillRect(x + 6, y + dy - 1, 1.5, 2.2);
+      }
+    }
+  } else {
+    /* pebble grain: crowded small round pebbles, each lit on its upper edge */
+    for (let i = 0; i < 9000; i++) { const x = r() * N, y = r() * N, rad = 1.2 + r() * 2.4;
+      g.fillStyle = bump ? 'rgba(255,255,255,' + (0.25 + r() * 0.3) + ')' : 'rgba(255,255,255,' + (0.03 + r() * 0.05) + ')';
+      g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = bump ? 'rgba(0,0,0,0.35)' : 'rgba(0,0,0,0.06)'; g.lineWidth = 0.8; g.stroke(); }
+    /* a slow mottle of wear */
+    if (!bump) for (let i = 0; i < 40; i++) { const x = r() * N, y = r() * N, rad = 30 + r() * 80, gr = g.createRadialGradient(x, y, 0, x, y, rad);
+      gr.addColorStop(0, 'rgba(255,255,255,0.05)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(x - rad, y - rad, 2 * rad, 2 * rad); }
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16; if (!bump) t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
 /* ---- a flat strap swept along a curve: a rounded rectangle section, face turned toward `up` at every sample ---- */
-function strap(pts, ups, mat) {
-  const n = pts.length, sec = [], half = WEB_W / 2, ht = WEB_T / 2, rr = WEB_T * 0.45;
+function strap(pts, ups, mat, ww, tt) {
+  const n = pts.length, sec = [], half = (ww || WEB_W) / 2, ht = (tt || WEB_T) / 2, rr = (tt || WEB_T) * 0.45;
   /* the section, around the perimeter: top face across, a rounded edge, the bottom face back, the other edge */
   const across = 14;
   for (let i = 0; i <= across; i++) sec.push([-half + rr + (2 * half - 2 * rr) * i / across, ht, i / across]);
@@ -101,10 +136,10 @@ window.renderReady = (async () => {
   CH.unacne(R, 0.006);
   const ground = TXT.ground(R, { surface: 'concrete', size: 300, tile: 6, joints: 2, seed: 615 }); ground.position.y = -1.25;
 
-  /* ---- the cab, the deck's one cab, re-trimmed in the tone: bluebonnet cloth, indigo vinyl and trim, a periwinkle headliner ---- */
-  const cab = K.make('semi_cab_interior', Object.assign({}, CH.CAB, { curtain: 'closed', seat: 0x4a5596, trim: 0x2c3366 }));
+  /* ---- the cab, the deck's one cab, re-trimmed cool: ice blue dash, pads and headliner, a deep navy wheel rim, so the warm violet seat stands off it ---- */
+  const cab = K.make('semi_cab_interior', Object.assign({}, CH.CAB, { curtain: 'closed', seat: 0x4a5596, trim: 0x7d9cd8 }));
   TXT.add(R, cab);
-  const recolor = { 'cab-vinyl': 0x2b3168, 'cab-black': 0x1a2052, 'cab-head': 0x8d9be0, 'cab-mat': 0x232a62, 'cab-pad': 0x34408a };
+  const recolor = { 'cab-vinyl': 0x5b74bc, 'cab-black': 0x2a3674, 'cab-head': 0xc4d4f2, 'cab-mat': 0x4c63a6, 'cab-pad': 0x9ab6e6, 'cab-leather': 0x4a5fb8 };
   const swapped = new Map();
   cab.traverse((o) => {
     if (!o.isMesh || !o.material || Array.isArray(o.material)) return;
@@ -124,6 +159,13 @@ window.renderReady = (async () => {
   if (!seat) throw new Error('the driver seat group was not found in the cab');
   /* the inboard armrest is flipped out of the way (it would stand between the lens and the buckle) */
   seat.children.filter((c) => c.position.x < -0.25).forEach((c) => seat.remove(c));
+  /* the driver's seat re-upholstered: a warm violet woven insert with stitched tuck channels, warm indigo pebble grain vinyl */
+  const seatCloth = new THREE.MeshPhysicalMaterial({ name: 'seat-cloth-insert', color: 0x7057cc, roughness: 0.9, sheen: 0.6, sheenColor: new THREE.Color(0xb9a8ff), sheenRoughness: 0.6, map: seatTex('cloth', false), bumpMap: seatTex('cloth', true), bumpScale: 2.2 });
+  const seatVinyl = new THREE.MeshPhysicalMaterial({ name: 'seat-vinyl-bolster', color: 0x432f96, roughness: 0.46, clearcoat: 0.35, clearcoatRoughness: 0.32, map: seatTex('vinyl', false), bumpMap: seatTex('vinyl', true), bumpScale: 0.7 });
+  seatCloth.userData.txSurface = false; seatVinyl.userData.txSurface = false;
+  seat.traverse((o) => { if (!o.isMesh || !o.material || Array.isArray(o.material)) return; const nm = o.material.name || '';
+    if (nm.startsWith('cab-cloth')) { seatCloth.map.repeat.copy(o.material.map ? o.material.map.repeat : new THREE.Vector2(1, 1)); seatCloth.bumpMap.repeat.copy(seatCloth.map.repeat); o.material = seatCloth; }
+    else if (nm.startsWith('cab-vinyl')) o.material = seatVinyl; });
   cab.updateMatrixWorld(true);
   const seatMeshes = []; seat.traverse((o) => { if (o.isMesh) seatMeshes.push(o); });
 
@@ -139,35 +181,43 @@ window.renderReady = (async () => {
 
   /* the receiver rises from the crease at the inboard hip; the tongue is clicked into it */
   const seatW = seat.position;                                   /* the seat's own origin, on the floor */
-  const base = new THREE.Vector3(seatW.x - 0.255, 0.43, seatW.z - 0.19);
-  const T = new THREE.Vector3(seatW.x - 0.25, 0.545, seatW.z - 0.1);   /* the tongue's mouth, where it enters the receiver */
+  /* the receiver stands on a stalk bolted to the seat frame beside the inboard bolster, halfway along the cushion, and leans in
+   * over it; the latch faces between the lens and the sun so the tongue's plate catches the key */
+  const anchor = new THREE.Vector3(seatW.x - 0.275, 0.262, seatW.z + 0.06);
+  const base = new THREE.Vector3(seatW.x - 0.27, 0.43, seatW.z + 0.07);
+  const T = new THREE.Vector3(seatW.x - 0.235, 0.545, seatW.z + 0.072);   /* the tongue's mouth, where it enters the receiver */
   const ax = T.clone().sub(base).normalize();
-  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), ax);
-  const rot = new THREE.Quaternion().setFromAxisAngle(ax, -0.55);
-  const orient = rot.clone().multiply(q);
+  const face = new THREE.Vector3(...FROM).sub(T).normalize().add(TXT.sunDir().clone().normalize()).normalize();
+  face.sub(ax.clone().multiplyScalar(face.dot(ax))).normalize();
+  const xb = new THREE.Vector3().crossVectors(ax, face).normalize();
+  const orient = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(xb, ax, face));
   const place = (m, along, local) => { m.quaternion.copy(orient); const p = T.clone().add(ax.clone().multiplyScalar(along)); if (local) p.add(new THREE.Vector3(...local).applyQuaternion(orient)); m.position.copy(p); hw.add(m); m.castShadow = m.receiveShadow = true; return m; };
-  place(TXT.roundedBox(0.062, 0.105, 0.034, 0.012, housing), -0.0525);
-  place(TXT.roundedBox(0.054, 0.006, 0.012, 0.002, slot), -0.002);
-  place(TXT.roundedBox(0.026, 0.03, 0.006, 0.004, button), -0.03, [0, 0, 0.0175]);
-  const tongue = place(TXT.roundedBox(0.03, 0.03, 0.0026, 0.0012, steel), 0.012);
-  const head = place(TXT.roundedBox(0.056, 0.03, 0.009, 0.0045, housing), 0.036);
-  place(TXT.roundedBox(0.052, 0.006, 0.0105, 0.002, slot), 0.044);           /* the slot the webbing passes through */
-  /* the stalk down into the crease */
-  const stalk = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([base.clone().add(ax.clone().multiplyScalar(0.01)), base.clone().add(new THREE.Vector3(0.004, -0.06, -0.03)), base.clone().add(new THREE.Vector3(0.01, -0.12, -0.04))]), 16, 0.012, 10, false), sheath);
+  place(TXT.roundedBox(0.072, 0.118, 0.04, 0.014, housing), -0.059);                       /* the receiver body */
+  place(TXT.roundedBox(0.058, 0.07, 0.003, 0.0012, steel), -0.05, [0, 0, 0.0205]);           /* its brushed steel face plate */
+  place(TXT.roundedBox(0.064, 0.008, 0.014, 0.003, slot), -0.002);                            /* the mouth */
+  place(TXT.roundedBox(0.03, 0.03, 0.008, 0.006, housing), -0.045, [0, 0, 0.024]);            /* the release button, proud of the plate */
+  place(new THREE.Mesh(new THREE.TorusGeometry(0.0175, 0.0016, 8, 40), steel), -0.045, [0, 0, 0.0225]).rotation.copy(new THREE.Euler().setFromQuaternion(orient));
+  const tongue = place(TXT.roundedBox(0.04, 0.034, 0.0028, 0.0012, steel), 0.012);          /* the latch plate, seated: its root inside the mouth */
+  const head = place(TXT.roundedBox(0.062, 0.032, 0.01, 0.005, housing), 0.038);
+  place(TXT.roundedBox(0.054, 0.006, 0.0115, 0.002, slot), 0.046);                            /* the slot the webbing passes through */
+  /* the stalk: a sheathed cable from the receiver down to a bracket bolted to the seat frame */
+  const stalk = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([T.clone().add(ax.clone().multiplyScalar(-0.11)), base.clone().add(new THREE.Vector3(-0.004, -0.05, 0)), anchor.clone().add(new THREE.Vector3(0, 0.02, 0))]), 24, 0.011, 12, false), sheath);
   stalk.castShadow = stalk.receiveShadow = true; hw.add(stalk);
+  const bracket = TXT.roundedBox(0.012, 0.05, 0.06, 0.004, steel); bracket.position.copy(anchor); hw.add(bracket);
+  const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.008, 6), steel); bolt.rotation.z = Math.PI / 2; bolt.position.copy(anchor).add(new THREE.Vector3(-0.009, 0, 0)); hw.add(bolt);
   /* the D ring on the B pillar, and the lap anchor low on the outboard side */
   const D = new THREE.Vector3(1.05, 1.42, -0.5);
   const dring = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.0065, 10, 32, Math.PI), steel); dring.position.copy(D).add(new THREE.Vector3(0, 0.01, 0)); dring.rotation.set(0, -Math.PI / 2 + 0.25, 0); hw.add(dring);
   const dcap = TXT.roundedBox(0.05, 0.075, 0.02, 0.009, housing); dcap.position.copy(D).add(new THREE.Vector3(0.01, 0.045, -0.01)); dcap.rotation.y = -Math.PI / 2 + 0.25; hw.add(dcap);
-  const LAP = new THREE.Vector3(seatW.x + 0.3, 0.37, seatW.z - 0.2);
+  const LAP = new THREE.Vector3(seatW.x + 0.29, 0.34, seatW.z + 0.07);
 
   /* ---- the webbing, pulled taut by the retractor over a seat with no one in it: a straight run that lies on the seat wherever
    * the seat stands proud of the straight line (each sample cast onto the seat itself) ---- */
   const rc = new THREE.Raycaster();
-  const drape = (a, b, dir, n, lift) => {
+  const drape = (a, b, dir, n, lift, sag) => {
     const pts = [], ups = [];
     for (let i = 0; i <= n; i++) {
-      const p = a.clone().lerp(b, i / n);
+      const p = a.clone().lerp(b, i / n).add(dir.clone().multiplyScalar((sag || 0) * Math.sin(Math.PI * i / n)));
       rc.set(p.clone().sub(dir.clone().multiplyScalar(0.4)), dir); rc.far = 0.8;
       const hit = rc.intersectObjects(seatMeshes, false)[0];
       let up = dir.clone().negate();
@@ -181,9 +231,19 @@ window.renderReady = (async () => {
   };
   const headTop = T.clone().add(ax.clone().multiplyScalar(0.05));
   const sh = drape(D.clone(), headTop, new THREE.Vector3(-0.15, -0.05, -1).normalize(), 70, 0.0035);
-  const lp = drape(headTop.clone().add(new THREE.Vector3(0.006, -0.004, -0.002)), LAP, new THREE.Vector3(0, -1, -0.12).normalize(), 70, 0.0035);
+  const lp = drape(headTop.clone().add(new THREE.Vector3(0.006, -0.004, -0.002)), LAP, new THREE.Vector3(0, -1, 0).normalize(), 90, 0.0035, 0.03);
   const shoulder = strap(sh.pts, sh.ups, webMat), lap = strap(lp.pts, lp.ups, webMat);
   hw.add(shoulder); hw.add(lap);
+  /* the lap webbing's soft contact shade on the cushion, a feathered band just under it */
+  { const sc = document.createElement('canvas'); sc.width = 4; sc.height = 128; const sg = sc.getContext('2d'), gr = sg.createLinearGradient(0, 0, 0, 128);
+    gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.5, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); sg.fillStyle = gr; sg.fillRect(0, 0, 4, 128);
+    const am = new THREE.CanvasTexture(sc);
+    const shade = new THREE.MeshBasicMaterial({ name: 'contact-shade', color: 0x1a0f4a, transparent: true, opacity: 0.55, alphaMap: am, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+    shade.userData.txSurface = false;
+    /* only where the webbing lies on the cushion's flat top */
+    const keep = lp.pts.map((p, i) => i).filter((i) => lp.ups[i].y > 0.9 && lp.pts[i].x > seatW.x - 0.17 && lp.pts[i].x < seatW.x + 0.13);
+    const onSeat = keep.map((i) => lp.pts[i].clone().add(new THREE.Vector3(0, -0.0026, 0)));
+    const sm = strap(onSeat, keep.map((i) => lp.ups[i]), shade, 0.1, 0.0002); sm.castShadow = false; sm.receiveShadow = false; hw.add(sm); }
   const lapAnchor = TXT.roundedBox(0.03, 0.07, 0.012, 0.005, steel); lapAnchor.position.copy(LAP).add(new THREE.Vector3(0.01, -0.03, 0)); lapAnchor.rotation.y = -0.4; hw.add(lapAnchor);
 
   /* THE SEAT IS EMPTY: nothing in the scene is a person, and nothing stands on the cushion between the belt and the seat */
@@ -192,7 +252,7 @@ window.renderReady = (async () => {
   { const mouth = T.clone(), tp = tongue.position.clone(); const d = tp.clone().sub(mouth).dot(ax); if (d < 0 || d > 0.02) throw new Error('the tongue is not seated in the receiver (' + d.toFixed(4) + ' m)'); }
 
   /* the camera: the latched buckle low left of centre, the belt rising across the empty back to the upper right */
-  CH.aim(THREE, R, TXT, FROM, [T.x, T.y, T.z], 250, 1000, FOV);
+  CH.aim(THREE, R, TXT, FROM, [T.x, T.y, T.z], 300, 1000, FOV);
   /* ---- the morning key's pool through the door glass, on the key's own bearing ---- */
   CH.pool(THREE, TXT, R, [seatW.x, 0.75, seatW.z - 0.1], { radius: 0.9, i: 4.5, color: 0xfff1de });
   /* the sun's own patch through the door glass: a warm flood hung inside the glass on the key's bearing */
@@ -235,9 +295,14 @@ window.renderReady = (async () => {
     for (const p of pts) { const s = CH.project(THREE, R, [p.x, p.y, p.z]); if (s[0] > box[0] && s[0] < box[2] && s[1] > box[1] && s[1] < box[3]) { if (STRICT) throw new Error('the type runs onto the belt at ' + s.map(Math.round)); console.warn('belt under type', s.map(Math.round)); break; } }
     if (dk.bottom > 1350 - 170) throw new Error('the dek runs into the footer'); }
 
-  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
-  CH.seat(cx, { a: 0.4, fade: 170 });
-  CH.seat(cx, { sel: '.count', a: 0.26, fade: 140 });   /* the counter stands on the bright door glass: a second seat under it alone */
+  /* CH.develop's own steps, with the counter's seat softened: the counter stands on the bright door glass, where the chassis's
+   * small dark seat reads as a smudge, so it gets a wider, lighter one */
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+  const cx = document.getElementById('art').getContext('2d'); cx.scale(2, 2); cx.drawImage(gl, 0, 0, CH.W, CH.H);
+  ['.kick', '.tx-site', '.src'].forEach((sel) => { if (document.querySelector(sel)) CH.seat(cx, { sel, a: 0.52, fade: 90 }); });
+  CH.seat(cx, { sel: '.count', a: 0.45, fade: 220 });
+  CH.seat(cx, { a: 0.84, fade: 280 });
   TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.4, height: 200 });
   TXDECK.finish(cx);
   return true;

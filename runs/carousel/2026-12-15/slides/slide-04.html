@@ -41,9 +41,9 @@ const YAW = -Math.PI / 2;
 const LANE = 3.66, MED = 0.45, SHI = 1.2;
 const LEFT_X = -(MED + SHI + LANE / 2), RIGHT_X = -(MED + SHI + LANE * 1.5);
 const TRUCK_Z = 0;                       /* the truck's footprint centre: its front bumper is at about +10.75 */
-const PICK_Z = 3.0;                      /* the pickup beside the van, in our lane */
-const EYE = [-0.95, 1.6, 12.8];          /* the inside shoulder, a little ahead of the truck, looking back */
-const FOV = 63;
+const PICK_Z = 0.0;                      /* the pickup beside the van, in our lane */
+const EYE = [-0.95, 1.7, 16.0];          /* the inside shoulder, a little ahead of the truck, looking back */
+const FOV = 50;
 const WIN = [[-2.0, 2.3], [-2.3, 2.92], [-2.95, 2.92], [-2.95, 2.3]];   /* the kit's driver's glass, (cab z, y) */
 
 function shapeFrom(pts) { const s = new THREE.Shape(); pts.forEach((p, i) => (i ? s.lineTo(p[0], p[1]) : s.moveTo(p[0], p[1]))); s.closePath(); return s; }
@@ -103,6 +103,10 @@ function openCab(K, truck) {
   const inWin = (c, m) => u(c.z) > -3.0 - m && u(c.z) < -1.95 + m && c.y > 2.25 - m && c.y < 2.97 + m;
   const shell = carve(paint, (c, v) => v.every((p) => u(p.z) < -1.89 && u(p.z) > -4.8 && p.y > 1.175 && p.y < 4.02 && Math.abs(p.x) <= hw + 0.002) && outOfScreen(c) < 0.01);
   if (shell.removed < 200) throw new Error('the cab shell carve took only ' + shell.removed + ' triangles');
+  /* the exterior sun visor and its brackets over the screen: a stray bar across the glazing at this angle, so it goes */
+  const visor = carve(paint, (c) => u(c.z) > -2.5 && u(c.z) < -1.9 && c.y > 3.0 && c.y < 3.3 && Math.abs(c.x) < hw + 0.05 && outOfScreen(c) > 0.01);
+  /* the mirror sensor pods in a deep navy housing, so they read as sensors, not as a white mask over the door glass */
+  meshes.forEach((m) => { if (m.material && /^v-sensorbody/.test(m.material.name || '')) { m.material = m.material.clone(); m.material.color.set(0x2a3366); m.material.roughness = 0.38; } });
   const wsM = meshes.find((m) => m.material && m.material.name === 'v-wscreen');
   if (!wsM) throw new Error('frame 4 found no tractor glass mesh');
   const doorGlass = carve(wsM, (c) => inWin(c, 0.02) && Math.abs(c.x) > hw);
@@ -111,11 +115,11 @@ function openCab(K, truck) {
   if (!screen.removed) throw new Error('no windscreen carved');
   const trimM = meshes.find((m) => m.material && m.material.name === 'v-trim');
   const gasket = trimM ? carve(trimM, (c) => inWin(c, 0.05) && Math.abs(c.x) > hw - 0.002 && Math.abs(c.x) < hw + 0.0105) : { removed: 0 };
-  console.log('frame4 carve shell ' + shell.removed + ' doorglass ' + doorGlass.removed + ' screen ' + screen.removed + ' gasket ' + gasket.removed);
+  console.log('frame4 carve visor ' + visor.removed + ' shell ' + shell.removed + ' doorglass ' + doorGlass.removed + ' screen ' + screen.removed + ' gasket ' + gasket.removed);
   const T = new THREE.Group(); T.position.set(shift.x, shift.y, shift.z + ZOFF); truck.add(T);
   const clearGlass = new THREE.MeshPhysicalMaterial({ name: 'cab-side-glass-clear', color: 0xdfeaf8, metalness: 0, roughness: 0.04, transparent: true, opacity: 0.12, depthWrite: false, envMapIntensity: 0.7, clearcoat: 1, clearcoatRoughness: 0.03 });
   clearGlass.userData.txSurface = false;
-  const screenGlass = new THREE.MeshPhysicalMaterial({ name: 'cab-windscreen-glass', color: 0xcfe0f4, metalness: 0, roughness: 0.04, transparent: true, opacity: 0.24, depthWrite: false, envMapIntensity: 1.1, clearcoat: 1, clearcoatRoughness: 0.03 });
+  const screenGlass = new THREE.MeshPhysicalMaterial({ name: 'cab-windscreen-glass', color: 0xcfe0f4, metalness: 0, roughness: 0.04, transparent: true, opacity: 0.34, depthWrite: false, envMapIntensity: 1.5, clearcoat: 1, clearcoatRoughness: 0.03 });
   screenGlass.userData.txSurface = false;
   { const sm = new THREE.Mesh(screen.geo, screenGlass); sm.position.copy(shift); sm.castShadow = false; sm.renderOrder = 6; sm.userData.txBevel = false; truck.add(sm); }
   const trim = trimM ? trimM.material : P;
@@ -141,23 +145,23 @@ function openCab(K, truck) {
   const dashM = K.mat('cab-dash-plastic', { color: 0x3a3552, roughness: 0.62 }, true);
   const curtainM = K.mat('sleeper-curtain-fabric', { color: 0x40357a, roughness: 0.95 }, true);
   for (const s of [1, -1]) { const p = TXT.roundedBox(0.03, 0.95, 1.1, 0.012, vinyl); p.position.set(s * (hw - 0.09), 1.8, -2.55); T.add(p); }
-  { const d = TXT.roundedBox(2.2, 0.5, 0.42, 0.08, dashM); d.position.set(0, 2.02, -2.27); T.add(d);
-    const hood = TXT.roundedBox(0.7, 0.12, 0.3, 0.05, dashM); hood.position.set(0.52, 2.3, -2.3); T.add(hood); }
-  { const col = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.06, 0.5, 18), dashM); col.position.set(0.52, 2.05, -2.55); col.rotation.x = 0.85; T.add(col);
+  { const d = TXT.roundedBox(2.2, 0.48, 0.28, 0.08, dashM); d.position.set(0, 2.01, -2.2); T.add(d);
+    const hood = TXT.roundedBox(0.62, 0.1, 0.24, 0.045, dashM); hood.position.set(0.6, 2.28, -2.22); T.add(hood); }
+  { const col = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.06, 0.5, 18), dashM); col.position.set(0.6, 2.28, -2.32); col.rotation.x = 0.85; T.add(col);
     const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.022, 14, 48), K.mat('wheel-rubber-grip', { color: 0x24222c, roughness: 0.75 }, true));
-    wheel.position.set(0.52, 2.2, -2.72); wheel.rotation.x = -0.72; T.add(wheel);
-    for (let k = 0; k < 3; k++) { const sp = TXT.roundedBox(0.03, 0.2, 0.02, 0.008, dashM); const a = k * 2.094 + 1.57; sp.position.set(0.52 + Math.cos(a) * 0.11, 2.2 + Math.sin(a) * 0.11 * Math.cos(0.72), -2.72 - Math.sin(a) * 0.11 * Math.sin(0.72)); sp.rotation.set(-0.72, 0, a - 1.57, 'XYZ'); T.add(sp); } }
+    wheel.position.set(0.6, 2.4, -2.42); wheel.rotation.x = -0.72; T.add(wheel);
+    for (let k = 0; k < 3; k++) { const sp = TXT.roundedBox(0.03, 0.2, 0.02, 0.008, dashM); const a = k * 2.094 + 1.57; sp.position.set(0.6 + Math.cos(a) * 0.11, 2.4 + Math.sin(a) * 0.11 * Math.cos(0.72), -2.42 - Math.sin(a) * 0.11 * Math.sin(0.72)); sp.rotation.set(-0.72, 0, a - 1.57, 'XYZ'); T.add(sp); } }
   { const c = TXT.roundedBox(W - 0.16, 2.3, 0.05, 0.02, curtainM); c.position.set(0, 2.45, -3.42); T.add(c); }
   const seats = [];
-  for (const [x, belt] of [[0.54, true], [-0.54, false]]) {
-    const riser = TXT.roundedBox(0.52, 0.34, 0.52, 0.04, CH.M.dark); riser.position.set(x, 1.31 + 0.17, -2.95); T.add(riser);
+  for (const [x, belt] of [[0.6, true], [-0.6, false]]) {
+    const riser = TXT.roundedBox(0.52, 0.34, 0.52, 0.04, CH.M.dark); riser.scale.y = 0.52 / 0.34; riser.position.set(x, 1.31 + 0.26, -2.6); T.add(riser);
     const seat = K.make('air_ride_seat', belt ? { seed: 4, belt: CH.ACCENT, beltMat: CH.accentMat(K), worn: false } : { seed: 7, worn: false });
-    seat.position.set(x, 1.65, -2.98); if (x > 0) seat.scale.x = -1;   /* the driver's belt hangs on the outboard side */
+    seat.position.set(x, 1.83, -2.62); if (x > 0) seat.scale.x = -1;   /* the driver's belt hangs on the outboard side */
     T.add(seat); seats.push(seat);
   }
   /* the warm cab light, so the empty seat reads in the shade of the roof */
-  const lamp = new THREE.PointLight(0xfff0da, 5.5, 3.2, 2); lamp.position.set(0.2, 3.0, -2.55); T.add(lamp);
-  return { T, seats };
+  const lamp = new THREE.PointLight(0xfff0da, 7.5, 3.4, 2); lamp.position.set(0.3, 3.05, -2.45); T.add(lamp);
+  return { T, seats, shift: shift.clone() };
 }
 
 window.renderReady = (async () => {
@@ -177,7 +181,7 @@ window.renderReady = (async () => {
     const hemi = new THREE.HemisphereLight(0xc4d4f4, 0x5a3fa8, 0.32); R.scene.add(hemi); }
 
   /* ---- the ground: straw bermuda, the concrete divided highway, cedar elm mottes ---- */
-  TXT.ground(R, { surface: 'grass', size: 1600, tile: 6, seed: 41215, color: 0xd2b878 });
+  { const gnd = TXT.ground(R, { surface: 'grass', size: 1600, tile: 6, seed: 41215, color: 0xd2b878 }); if (gnd && gnd.position) gnd.position.y = -0.07; }
   const hwy = K.make('highway', { length: 520, lanes: 2, surface: 'concrete', gantry: false, overpass: false, embank: 0, ground: 0xc8ad6c, seed: 45 });
   place(hwy, [0, 0, -120]); TXT.add(R, hwy);
   { /* the slab takes the warm limestone cast of Texas concrete, so the carriageway reads warm in the sun, never a grey field */
@@ -200,22 +204,27 @@ window.renderReady = (async () => {
   const cabW = (p) => { const v = new THREE.Vector3(p[0], p[1], p[2]); cab.T.localToWorld(v); return [v.x, v.y, v.z]; };
   { /* the unworn belt, drawn again as webbing at its true width along the seat's own belt line, so it reads through the glass */
     const s = cab.seats[0]; s.updateMatrixWorld(true);
-    const pts = s.userData.beltCurve.getPoints(10).map((v) => { const w = v.clone(); s.localToWorld(w); return [w.x, w.y, w.z]; });
-    CH.path(THREE, R, pts, 0.024, { seg: 60 });
-    /* and the shoulder anchor up on the pillar it hangs from */
-    const top = cabW([1.08, 2.86, -3.02]);
-    CH.path(THREE, R, [top, pts[0]], 0.022, { seg: 12 });
-    /* the webbing pulled a little off its anchor and left lying slack over the cushion's front edge, tongue hanging inboard:
-     * a belt nobody buckled, seen through the windscreen */
-    CH.path(THREE, R, [[1.08, 2.86, -3.05], [0.88, 2.68, -3.1], [0.64, 2.52, -3.11], [0.42, 2.38, -3.09], [0.3, 2.22, -3.04], [0.27, 2.1, -2.98]].map(cabW), 0.026, { seg: 90 });
-    const tongue = TXT.roundedBox(0.05, 0.09, 0.016, 0.006, CH.M.steel); const tw = cabW([0.27, 2.04, -2.96]); tongue.position.set(tw[0], tw[1], tw[2]); tongue.rotation.y = YAW; R.scene.add(tongue); }
+    s.traverse((m) => { if (m.isMesh && m.material === CH.accentMat(K)) m.visible = false; });
+    /* one belt, at true webbing width: from its D ring high on the pillar at the glass's rear edge, slack across the empty seat
+     * back, tongue hanging by the inboard bolster. A belt nobody buckled. */
+    const ring = TXT.roundedBox(0.06, 0.1, 0.04, 0.015, CH.M.dark); const rw = cabW([1.1, 3.02, -2.95]); ring.position.set(rw[0], rw[1], rw[2]); ring.rotation.y = YAW; R.scene.add(ring);
+    CH.path(THREE, R, [[1.1, 2.98, -2.95], [0.96, 2.82, -2.8], [0.74, 2.66, -2.74], [0.52, 2.52, -2.74], [0.37, 2.38, -2.7], [0.33, 2.24, -2.62]].map(cabW), 0.032, { seg: 90 });
+    const tongue = TXT.roundedBox(0.05, 0.09, 0.016, 0.006, CH.M.steel); const tw = cabW([0.33, 2.17, -2.6]); tongue.position.set(tw[0], tw[1], tw[2]); tongue.rotation.y = YAW; R.scene.add(tongue); }
 
   /* ---- the pickup in our lane, beside the van, its driver turning toward the cab ---- */
   const pk = K.make('pickup', { seed: 23, color: 0x1f7f78, metallic: 1, trim: 'dark' });
   pk.traverse((m) => { if (m.isMesh && m.material && m.material.name === 'pk-glass-tint') { m.material = m.material.clone(); m.material.opacity = 0.3; m.material.envMapIntensity = 1.1; } });
-  const driver = K.make('person', { seed: 61, pose: 'sit_drive', role: 'resident', build: 'male', hat: 'none', shirt: 0xe9e2d2 });
+  const pkS = pk.children[0].position.clone();   /* K.make's footprint shift, so seat and wheel land where the kit drew them */
+  const DX = 0.42 + pkS.x, DZ = 0.06 + pkS.z;
+  const probe = K.make('person', { seed: 61, pose: 'sit_drive', role: 'resident', build: 'male', hat: 'none', shirt: 0xe9e2d2 });
+  const PY = 1.08 + pkS.y - probe.userData.attach.seat[1];
+  /* both hands closed on the pickup's own rim at ten and two (rim centre (0.42, 1.26, 0.54), radius 0.19, tilted 0.5) */
+  const rimPt = (th) => [0.42 + pkS.x + 0.19 * Math.cos(th), 1.26 + pkS.y + 0.19 * Math.sin(th) * Math.cos(0.5), 0.54 + pkS.z + 0.19 * Math.sin(th) * Math.sin(0.5)];
+  const hands = [rimPt(Math.PI * 0.2), rimPt(Math.PI * 0.8)].map((q) => [q[0] - DX, q[1] - PY, q[2] - DZ]);
+  const driver = K.make('person', { seed: 61, pose: 'sit_drive', role: 'resident', build: 'male', hat: 'none', shirt: 0xe9e2d2, hands });
   { const A = driver.userData.attach; if (!A) throw new Error('sit_drive published no attach');
-    driver.position.set(0.42, 1.08 - A.seat[1], -0.02);
+    if (A.hands.some((h) => h && h.short > 0.05)) throw new Error('a hand falls short of the rim: ' + A.hands.map((h) => h && h.short));
+    driver.position.set(DX, PY, DZ);
     /* the person is merged by material, so the head is turned in its vertices: everything above the neck turns about the
      * neck's vertical axis, blended over the neck so the turn has no seam. -0.85 rad is to his right, toward the cab. */
     const eye = A.eye, y0 = eye[1] - 0.2, y1 = eye[1] - 0.1, ax = 0, az = eye[2] - 0.11, TURN = -0.85;
@@ -230,14 +239,22 @@ window.renderReady = (async () => {
     pk.add(driver); }
   place(pk, [LEFT_X - 0.15, 0, PICK_Z]); TXT.add(R, pk); TXT.contact(R, pk);
 
-  TXT.weather(R, { grime: 0.05, height: 0.4, mottle: 0.1 });
+  TXT.weather(R, { grime: 0.08, height: 0.4, mottle: 0.12 });
+  { /* a soft indigo contact pool under every tyre */
+    const t = CH.canvasTex(THREE, 128, 128, (g2) => { const gr = g2.createRadialGradient(64, 64, 2, 64, 64, 62); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g2.fillStyle = gr; g2.fillRect(0, 0, 128, 128); });
+    const pm = new THREE.MeshBasicMaterial({ name: 'tyre-contact-pool', map: t, color: 0x24185a, transparent: true, opacity: 0.85, depthWrite: false }); pm.userData.txSurface = false;
+    const sh = cab.shift, tz = sh.z + 10.5;
+    const tyres = [];
+    for (const z of [-1.35, -5.95, -7.28, -19.35, -18.13]) for (const sx of [1, -1]) tyres.push([RIGHT_X + sx * 1.02, TRUCK_Z + tz + z, z > -2 ? 0.7 : 1.0]);
+    for (const z of [1.995, -1.685]) for (const sx of [1, -1]) tyres.push([LEFT_X - 0.15 + sx * 0.86, PICK_Z + pkS.z + z, 0.6]);
+    for (const [x, z, w] of tyres) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.25), pm); m.rotation.x = -Math.PI / 2; const q = toW([x, 0.012, z]); m.position.set(q[0], q[1], q[2]); m.rotation.z = Math.PI / 2; m.renderOrder = 3; R.scene.add(m); } }
   /* the chrome takes a cool cast, so the warm ground it mirrors never reads as the deck's gold */
   for (const v of [truck, pk]) v.traverse((m) => { if (!m.isMesh || !m.material || m.material === CH.accentMat(K) || !m.material.color) return;
     if (m.material.metalness > 0.85 && m.material.roughness < 0.3 && !m.material.transparent) { m.material = m.material.clone(); m.material.color.multiply(new THREE.Color(0x9cb0f0)); m.material.roughness = Math.max(m.material.roughness, 0.16); } });
 
   /* ---- camera: eye height on the inside shoulder, the driver's glass left of centre ---- */
   const winC = cabW([1.22, 2.6, -2.48]);
-  CH.aim(THREE, R, TXT, toW(EYE), winC, 322, 770, FOV);
+  CH.aim(THREE, R, TXT, toW(EYE), winC, 330, 842, FOV);
   /* straw bermuda tufts on both verges: scatter areas are world [x0, z0, x1, z1], world x = -road z, world z = road x */
   for (const [a, b, sd] of [[-34, -15, 77], [15, 34, 78]]) TXT.scatter(R, { kind: 'grass', count: 2400, area: [-40, a, 160, b], seed: sd, scale: [0.6, 1.3], colors: [0xd9c07e, 0xc9ac68, 0xe0c98c, 0xb99a5c] });
 

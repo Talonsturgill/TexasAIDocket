@@ -9,3 +9,7 @@
 **Pick: 1.** It carries all three things the sentence needs in one picture (a person, hands off the wheel, seven years counted) and it reverses frame 1's camera, from the passenger seat at eye height looking across to an empty seat, to a low view from behind looking forward past an occupied one; concept 3 collides with frame 4's exterior side glass, and concept 2 loses the person the beat is about.
 
 Type: right column, over the passenger seat back and the dark passenger door panel at the right of the frame, which the camera puts in shadow; the windshield's sky stays clear for the road.
+
+## Rework round (critic 6.4)
+
+The camera is now low between the seats at armrest height (1.0 m, the lowest eye that still clears the dash lip for the whole stack), just behind the driver. It looks up past his hands, which rest in his lap in the foreground below the untouched rim. The logs are now built in the slide as worn green board logs, each weathered differently, and sit on the lit dash right of the wheel. The mirrors are recoloured to a cool silvered glass. The column has a moulded shroud with stalks, and the glovebox has a door. The type is in a right column over the dash face and footwell.

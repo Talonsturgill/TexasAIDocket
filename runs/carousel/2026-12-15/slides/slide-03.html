@@ -22,6 +22,7 @@
 <div class="lab plain" id="l-dallas" style="font-size:26px; padding:6px 18px 7px">Dallas area</div>
 <div class="lab plain" id="l-houston" style="font-size:26px; padding:6px 18px 7px">Houston area</div>
 <div class="lab plain" id="l-baytown" style="font-size:26px; padding:6px 18px 7px">Baytown</div>
+<div class="lab plain" id="l-route" style="font-size:26px; padding:6px 18px 7px"></div>
 <div class="lab plain" id="l-leg" style="font-size:26px; padding:6px 18px 7px"></div>
 <script>window.FIG = {"lane_miles": 219, "ikea_route_miles": 292, "driverless_share_of_route_pct": 75};</script>
 <script src="@@ASSETS@@/js/d3.v7.min.js"></script>
@@ -121,81 +122,82 @@ window.renderReady = (async () => {
   const segD = (x, y, a, b) => { const vx = b[0] - a[0], vy = b[1] - a[1], l2 = vx * vx + vy * vy, t = clamp(((x - a[0]) * vx + (y - a[1]) * vy) / l2, 0, 1); return Math.hypot(x - a[0] - vx * t, y - a[1] - vy * t); };
 
   /* HEIGHT AND MATERIAL, css px out of the bench */
-  const BEYOND = 9, WATER = 0, PLATE = 1, SEAMM = 2, RIVER = 3, STEEL = 4, GOLD = 5, PIN = 6, COLLAR = 7, WALL = 8;
-  const BASE = 11, LEG_W = 10.5, LEG_H = 16, INLAY_W = 7.6, PIN_R = 11.5, PIN_H = 23, COLLAR_R = 15;
+  const BEYOND = 9, WATER = 0, PLATE = 1, SEAMM = 2, RIVER = 3, STEEL = 4, GOLD = 5, WALL = 8;
+  const BASE = 16, CH_W = 14, CH_D = 3.2, LEG_W = 9.5, LEG_H = 18, PIN_R = 10, PIN_H = 30, COLLAR_R = 16;
+  const BRASS = 10, BRASSC = 11, PSTEEL = 12, PSTEELC = 13;
+  const PINMAT = { bay: [PSTEEL, PSTEELC], hou: [BRASS, BRASSC], lan: [BRASS, BRASSC], dal: [PSTEEL, PSTEELC], fri: [PSTEEL, PSTEELC] };
   const cOff = (id) => (((id * 2654435761) >>> 0) % 1000) / 1000;
-  const HB = new Float32Array(N), MT = new Uint8Array(N);
+  const SEAMw = blur(SEAM, 5);
+  const HB = new Float32Array(N), MT = new Uint8Array(N), ALONG = new Float32Array(N);
+  const segN = segs.map(g => [(g.b[0] - g.a[0]) / g.l, (g.b[1] - g.a[1]) / g.l]);
   for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
     const q = j * GW + i, X = (i + 0.5) / 2, Y = (j + 0.5) / 2;
     const sh = SHORE[q];
     let h, m;
-    if (sh < 0.04 && Y > P.bay[1] - 30) {               /* the Gulf and Galveston Bay: a satin plane well under the coast */
-      h = 0.6 * F(X / 26, Y / 9, 2) + 0.25 * F(X / 5, Y / 3, 1); m = WATER;
+    if (sh < 0.04 && Y > P.bay[1] - 30) {               /* the Gulf and Galveston Bay: a satin plane far under the coast */
+      h = 0.5 * F(X / 26, Y / 9, 2) + 0.2 * F(X / 5, Y / 3, 1); m = WATER;
     } else if (sh < 0.04) {                            /* beyond the state line: a low plain plinth, no county drawn */
-      h = 3.2 + 0.3 * F(X / 40, Y / 40, 2) + 0.08 * F(X / 2, Y / 2, 1); m = BEYOND;
+      h = 4 + 0.3 * F(X / 40, Y / 40, 2) + 0.08 * F(X / 2, Y / 2, 1); m = BEYOND;
     } else {
       const t = smooth(0.04, 0.8, sh), id = CID[q];
-      h = BASE * Math.sqrt(t * (2 - t)) + t * (id ? 2.2 * cOff(id) : 0);
-      h += t * (0.7 * F(X / 140, Y / 140, 3) + 0.22 * F(X / 6, Y / 6, 2) + 0.08 * F(X / 1.6, Y / 1.6, 1));
+      h = BASE * Math.sqrt(t * (2 - t)) + t * (id ? 5.5 * cOff(id) : 0);   /* each county its own plate, its own height */
+      h += t * (0.5 * F(X / 140, Y / 140, 3) + 0.22 * F(X / 6, Y / 6, 2) + 0.08 * F(X / 1.6, Y / 1.6, 1));
       m = t < 0.75 ? WALL : PLATE;
-      const sm = SEAMb[q]; if (sm > 0.04 && t > 0.6) { h -= 2.4 * Math.min(1, sm * 1.4); if (sm > 0.35) m = SEAMM; }
-      const rv = RIVb[q]; if (rv > 0.04 && t > 0.6) { h -= 3.2 * Math.min(1, rv * 1.3); if (rv > 0.3) m = RIVER; }
+      const sw = SEAMw[q]; if (sw > 0.02 && t > 0.6) { h -= 4.2 * smooth(0.02, 0.5, sw); if (SEAMb[q] > 0.35) m = SEAMM; }   /* a bevelled V seam */
+      const rv = RIVb[q]; if (rv > 0.04 && t > 0.6) { h -= 3.6 * Math.min(1, rv * 1.3); if (rv > 0.3) m = RIVER; }
     }
-    /* the route, near it only */
-    let dS = 1e9; for (const g of segs) dS = Math.min(dS, segD(X, Y, g.a, g.b));
-    if (dS < INLAY_W + 1.5) {
-      const plateH = h;
-      if (dS < INLAY_W) { h = Math.max(plateH, BASE - 0.8) - 0.6 + 0.6 * Math.sqrt(1 - (dS / INLAY_W) ** 2); m = STEEL; }
-      else h = Math.min(h, BASE - 1.4);                  /* the cut beside the inlay */
+    /* THE ROUTE: a machined channel recessed into the plates, its floor brushed steel */
+    let dS = 1e9, al = 0;
+    for (let k = 0; k < segs.length; k++) { const g = segs[k], d = segD(X, Y, g.a, g.b); if (d < dS) { dS = d; al = g.s + (X - g.a[0]) * segN[k][0] + (Y - g.a[1]) * segN[k][1]; } }
+    if (dS < CH_W + 2.5) {
+      const floor = BASE - CH_D;
+      if (dS < CH_W - 2.2) { h = floor + 0.25 * F(al / 30, dS * 2, 1); m = STEEL; ALONG[q] = al; }
+      else if (dS < CH_W) { const u = (dS - (CH_W - 2.2)) / 2.2; h = floor + (BASE + 1.2 - floor) * smooth(0, 1, u); m = STEEL; ALONG[q] = al; }   /* the chamfered wall */
+      else { const u = (dS - CH_W) / 2.5; h = Math.min(h, BASE + 1.2 + (h - BASE - 1.2) * u); }       /* the machined lip */
     }
+    /* THE LEG: a dusk gold enamel bar standing proud inside the channel */
     const dG = segD(X, Y, G0, G1);
-    if (dG < LEG_W + 2) {
-      if (dG < LEG_W) { const u = dG / LEG_W; h = BASE + 1.5 + LEG_H * Math.sqrt(1 - u * u) * (0.85 + 0.15 * (1 - u * u)); m = GOLD; }
-    }
+    if (dG < LEG_W) { const u = dG / LEG_W; h = BASE - CH_D + LEG_H * Math.pow(1 - u * u, 0.35); m = GOLD; }
+    /* THE PINS: turned heads on ribbed collars, brass at the leg's two ends, steel where the route is driven */
     for (const k of ORDER) {
       const p = P[k], dp = Math.hypot(X - p[0], Y - p[1]);
       if (dp < COLLAR_R) {
-        if (dp < PIN_R) { const u = dp / PIN_R; h = Math.max(h, BASE + PIN_H * 0.55 + PIN_H * 0.45 * Math.sqrt(1 - u * u)); m = PIN; }
-        else { const u = (dp - PIN_R) / (COLLAR_R - PIN_R); h = Math.max(h, BASE + 4.5 * Math.sqrt(1 - u * u)); m = m === GOLD && h < BASE + 4.5 ? GOLD : COLLAR; }
+        const mt = PINMAT[k];
+        if (dp < PIN_R) { const u = dp / PIN_R; h = BASE + 8 + (PIN_H - 8) * Math.sqrt(1 - u * u); m = mt[0]; }
+        else { const u = (dp - PIN_R) / (COLLAR_R - PIN_R); h = BASE + 8 * Math.sqrt(1 - u * u) + 0.6 * Math.cos(dp * 2.4); m = mt[1]; }
       }
     }
     HB[q] = h; MT[q] = m;
   }
   const idx = (X, Y) => clamp(Math.floor(Y * 2), 0, GH - 1) * GW + clamp(Math.floor(X * 2), 0, GW - 1);
 
-  /* COLOUR. Blackland terracotta umber in the north, warming through ochre to coastal gold and green in the south; the
-   * water in the tone's cerulean; steel cool; the leg in the deck's dusk gold; ivory pin heads on nickel collars. */
+  /* COLOUR. Each county plate its own earth from one warm family: terracotta, sienna, burnt clay, ochre, olive, each with its
+   * own grain. The water in the tone's cerulean, brushed steel, the deck's dusk gold, turned brass and steel pins. */
   const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
   const sc = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
-  const N1 = L("#a8462a"), N2 = L("#94382e"), N3 = L("#b85626");
-  const M1 = L("#8a5a2a"), M2 = L("#7a5530");
-  const S1 = L("#5f8f3c"), S2 = L("#4f8a48"), S3 = L("#3f8a5c");
+  const EARTH = ["#b4502c", "#a8462a", "#c2683a", "#9c4a22", "#b8603a", "#a65a2a", "#94662a", "#8a7a30", "#76843a", "#ad4e36"].map(c => L(c));
   const WA1 = L("#1f6fd0"), WA2 = L("#2f8fe0"), WA3 = L("#4fb0f0"), RI = L("#2c84de");
-  const ST1 = L("#c4d0de"), ST2 = L("#e9eff6"), GO = L("#E0956A"), GO2 = L("#f2a878"), BY = L("#7f78c0");
-  const IV = L("#f3ecdc"), NI = L("#aeb8c8"), SEAMC = L("#5a2a52");
-  const yN = P.dal[1] + 40, yS = P.hou[1] - 120;
-  const plateC = (X, Y, id) => {
-    const t = smooth(yN, yS, Y + 60 * F(X / 300, Y / 300, 2)), v = cOff(id + 7), w = cOff(id + 31);
-    const n = mix(mix(N1, N2, v * 0.6), N3, w * 0.45), mm = mix(M1, M2, v), s = mix(mix(S1, S2, v), S3, w * 0.5);
-    return t < 0.5 ? mix(n, mm, t * 2) : mix(mm, s, (t - 0.5) * 2);
-  };
+  const ST1 = L("#aebccc"), ST2 = L("#eef3f8"), GO = L("#E0956A"), GO2 = L("#f2a878"), BY = L("#7f78c0");
+  const BR1 = L("#c99a3c"), BR2 = L("#f0d27a"), SEAMC = L("#4a2452");
+  const plateC = (id) => { const k = ((id * 2654435761) >>> 0) % EARTH.length, v = cOff(id + 7); return sc(EARTH[k], 0.92 + 0.16 * v); };
   const albedo = (X, Y, m) => {
-    const q = idx(X, Y), id = CID[q];
+    const q = idx(X, Y), id = CID[q] || 1;
     if (m === PLATE || m === WALL) {
-      let c = plateC(X, Y, id || 1);
-      const grain = 0.9 + 0.07 * F(X / 2.2, Y / 2.2, 1) + 0.05 * F(X / 18, Y / 11, 2);
+      let c = plateC(id);
+      const a = cOff(id + 3) * 6.28, gx = X * Math.cos(a) + Y * Math.sin(a), gy = -X * Math.sin(a) + Y * Math.cos(a);   /* each plate's grain runs its own way */
+      const grain = 0.88 + 0.07 * F(gx / 2.0, gy / 9, 1) + 0.06 * F(X / 2.2, Y / 2.2, 1) + 0.04 * F(X / 30, Y / 30, 2);
       if (m === WALL) c = sc(c, 0.86);
       return sc(c, grain);
     }
-    if (m === SEAMM) return mix(plateC(X, Y, id || 1), SEAMC, 0.55);
+    if (m === SEAMM) return mix(plateC(id), SEAMC, 0.5);
     if (m === RIVER) return sc(RI, 0.95 + 0.08 * F(X / 3, Y / 3, 1));
     if (m === WATER) { const d = smooth(0.0, 0.04, SHORE[q]); return sc(mix(mix(WA1, WA2, 0.5 + 0.5 * F(X / 160, Y / 90, 2)), WA3, 0.45 * d), 0.97 + 0.04 * F(X / 4, Y / 2, 1)); }
-    if (m === STEEL) return sc(mix(ST1, ST2, 0.5 + 0.5 * F(X / 3, Y / 40, 1)), 1);
+    if (m === STEEL) { const al = ALONG[q]; return sc(mix(ST1, ST2, 0.5 + 0.5 * F(al / 60, (X + Y) * 0.9, 1)), 0.92 + 0.08 * F(al / 8, (X - Y) * 1.7, 1)); }   /* brushed along the route */
     if (m === GOLD) return sc(mix(GO, GO2, 0.2 + 0.1 * F(X / 30, Y / 30, 1)), 1.3);
-    if (m === PIN) return sc(IV, 0.98 + 0.03 * F(X / 3, Y / 3, 1));
-    if (m === COLLAR) return NI;
+    if (m === BRASS || m === BRASSC) return sc(mix(BR1, BR2, 0.4 + 0.3 * F(X / 3, Y / 3, 1)), m === BRASSC ? 0.85 : 1);
+    if (m === PSTEEL || m === PSTEELC) return sc(mix(ST1, ST2, 0.5), m === PSTEELC ? 0.85 : 1);
     if (m === BEYOND) return sc(BY, 0.95 + 0.05 * F(X / 3, Y / 3, 1));
-    return N1;
+    return EARTH[0];
   };
 
   /* the west the route leaves empty is where the type sits: the key reaches it a little less, the art stays coloured */
@@ -210,11 +212,11 @@ window.renderReady = (async () => {
   const RL = TXLOOK.reliefLight(CH.TONE);
   TXBENCH.relief(cx, { ...RL, x: 0, y: 0, w: 1080, h: 1350, scale: 2,
     height: (X, Y) => HB[idx(X, Y)], material: (X, Y) => MT[idx(X, Y)], albedo, keyMask,
-    spec: { [WATER]: [0.5, 30], [PLATE]: [0.06, 8], [WALL]: [0.06, 8], [SEAMM]: [0.02, 4], [RIVER]: [0.5, 30], [STEEL]: [1.4, 60], [GOLD]: [1.4, 40], [BEYOND]: [0.05, 8], [PIN]: [0.9, 50], [COLLAR]: [1.3, 60] },
-    ambient: 0.55, diffuse: 1.05, ao: 0.75, aoRadius: 8, shadow: 0.8, softness: 3, castLength: 160, dither: true, visBlur: 1 });
+    spec: { [WATER]: [0.5, 30], [PLATE]: [0.06, 8], [WALL]: [0.06, 8], [SEAMM]: [0.02, 4], [RIVER]: [0.5, 30], [STEEL]: [1.3, 50], [GOLD]: [1.4, 40], [BEYOND]: [0.05, 8], [BRASS]: [1.5, 50], [BRASSC]: [1.2, 40], [PSTEEL]: [1.5, 60], [PSTEELC]: [1.2, 50] },
+    ambient: 0.55, diffuse: 1.05, ao: 0.75, aoRadius: 8, shadow: 0.8, softness: 3, castLength: 220, dither: true, visBlur: 1 });
 
   /* the enamel's own sheen: a soft warm bloom hugging the raised leg, nowhere else */
-  { cx.save(); cx.globalCompositeOperation = "screen"; cx.filter = "blur(9px)"; cx.strokeStyle = "rgba(224,149,106,0.42)"; cx.lineWidth = 2 * LEG_W + 8; cx.lineCap = "round";
+  { cx.save(); cx.globalCompositeOperation = "screen"; cx.filter = "blur(9px)"; cx.strokeStyle = "rgba(224,149,106,0.3)"; cx.lineWidth = 2 * LEG_W + 8; cx.lineCap = "round";
     cx.beginPath(); cx.moveTo(G0[0], G0[1]); cx.lineTo(G1[0], G1[1]); cx.stroke(); cx.filter = "none"; cx.restore(); }
 
   /* LABELS: the leg's ends as areas, the route's ends as towns, each pill set beside its own pin */
@@ -224,10 +226,11 @@ window.renderReady = (async () => {
     el.style.left = Math.round(x) + "px"; el.style.top = Math.round(at[1] + dy - r.height / 2) + "px"; return el;
   };
   pill("l-frisco", TXGeo.mark(proj, "Frisco"), 26, 0, "left");
-  pill("l-dallas", TXGeo.mark(proj, "Dallas"), 26, 6, "left");
+  TXGeo.mark(proj, "Dallas"); pill("l-dallas", P.lan, 30, -6, "left");   /* the leg's north end, at the Lancaster pin, named as the area */
   pill("l-houston", TXGeo.mark(proj, "Houston"), 0, 46, "center");
   pill("l-baytown", TXGeo.mark(proj, "Baytown"), 10, -50, "center");
   TXGeo.mark(proj, "Lancaster");
+  { const el = document.getElementById("l-route"); el.textContent = FIG.ikea_route_miles + " miles"; pill("l-route", TXGeo.mark(proj, "Frisco"), 30, 0, "right"); }
   { const el = document.getElementById("l-leg"); el.textContent = FIG.lane_miles + " miles";
     const mx = (G0[0] + G1[0]) / 2, my = (G0[1] + G1[1]) / 2, vx = G1[0] - G0[0], vy = G1[1] - G0[1], l = Math.hypot(vx, vy), nx = -vy / l, ny = vx / l;
     const sgn = nx > 0 ? 1 : -1;   /* east of the leg, away from the type */

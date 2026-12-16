@@ -1,11 +1,10 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-15, frame 1 of 9, NOBODY IN THE SEAT. Inside the bluebonnet sleeper cab, the lens stands back in the
-     sleeper's mouth inboard of the driver's air ride seat and looks forward past it: the empty seat's cobalt back and headrest
-     fill the left, the three spoke wheel beyond it is turned a few degrees with no hand on it, and through the glass
-     Interstate 45's jointed concrete runs north between straw verges with a sedan ahead in the lane. The unworn belt hangs
-     slack over the inboard armrest in dusk gold, the deck's accent, which means no human inside the cab and appears nowhere
-     else. People placed in the driver's seat = FIG.humans_in_cab_daily_run (0). The headline sits top left across the deep
-     violet roof and the windscreen's tinted sun band, the dek under it above the horizon. No legible text, logo or numeral. -->
+<!-- BESPOKE, 2026-12-15, frame 1 of 9, NOBODY IN THE SEAT (rework after the cold critic). The driver's door stands open and
+     the lens is just outside it at seat height, ahead of the seat, looking into the empty air ride seat in front three quarter
+     view: the cobalt pan and back fill the right and centre, edge lit by a low sun through the open door, and the unworn three
+     point belt lies slack across the empty cushion in dusk gold, the deck's accent, which means no human inside the cab and
+     appears nowhere else. The wheel hangs at the upper left with no hand on it. People placed in the driver's seat =
+     FIG.humans_in_cab_daily_run (0). The headline sits top left over the wheel and curtain, seated. No text, logo or numeral. -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -33,10 +32,10 @@ import { initKit } from '@@ASSETS@@/js/txkit.js';
 /* ---- the set, in world metres. The cab rides in the right lane of the northbound carriageway (traffic on +z keeps to -x) ---- */
 const LANE_X = -(0.45 + 1.2 + 3.66 * 1.5);     /* right lane centre: half median, inside shoulder, a lane and a half */
 const CAB_FLOOR = 1.38;                          /* a Class 8 cab floor above the pavement */
-const FOV = 56;
-const KEY = { az: -122, el: 30 };                /* a low winter sun behind the passenger shoulder, through the passenger glass */
-const CAM = [-0.32, 1.5, -1.55];                 /* cab coordinates: back in the sleeper, inboard of the empty seat */
-const LOOK = [0.45, 1.09, 0.6];                  /* cab coordinates: past the empty seat, down the road */
+const FOV = 58;
+const KEY = { az: 78, el: 22 };                  /* a low winter sun on the driver's side, in through the open door onto the seat */
+const CAM = [1.62, 1.08, 0.62];                  /* cab coordinates: outside the open driver's door, ahead of the seat, at seat height */
+const LOOK = [0.4, 0.66, -0.32];                 /* cab coordinates: into the empty seat pan */
 const WHEEL_TURN = 0.11;                         /* radians, a few degrees off centre, no hand on it */
 
 /* recolour the cab's dark trims into the tone's indigo and cobalt, so the interior is colour and never black */
@@ -81,7 +80,7 @@ window.renderReady = (async () => {
     const s2 = K.make('sedan', { seed: 8, color: 0xb8342a }); s2.position.set(LANE_X - 3.6, 0.02, 92); TXT.add(R, s2); TXT.contact(R, s2); }
 
   /* ---- the cab, the deck's one truck from inside ---- */
-  const cab = K.make('semi_cab_interior', Object.assign({}, CH.CAB, { trim: 0x6e52c0, seat: 0x3654b8 }));
+  const cab = K.make('semi_cab_interior', Object.assign({}, CH.CAB, { trim: 0x4a3f8a, seat: 0x3a5ad0 }));
   cab.position.set(LANE_X, CAB_FLOOR, 0); TXT.add(R, cab);
   const A = cab.userData.attach;
   /* the colour pass: each dark trim gets its own tone hue (a clone per key, so the kit's cache is never touched) */
@@ -94,10 +93,13 @@ window.renderReady = (async () => {
   /* the passenger seat stands between this lens and the driver's seat, so it is taken out of the shot */
   { const ps = cab.children.filter((c) => c.isGroup && Math.abs(c.position.x + 0.56) < 0.01 && Math.abs(c.position.z + 0.28) < 0.01);
     if (ps.length !== 1) throw new Error('expected one passenger seat group, found ' + ps.length); ps[0].visible = false; }
-  /* the lens stands back in the sleeper, so the curtain and the sleeper wall behind the seats are taken out of the shot */
-  { let n = 0; cab.traverse((m) => { if (!m.isMesh) return; m.geometry.computeBoundingBox(); const bb = m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld.clone().premultiply(new THREE.Matrix4().makeTranslation(-LANE_X, -CAB_FLOOR, 0)));
-      if (bb.max.z < -0.82) { m.visible = false; n++; } });
-    if (!n) throw new Error('no sleeper wall found to take out'); }
+  /* the driver's door stands open: the door panel, its glass, armrest, speaker, pocket, the A pillar and the door mirror come out */
+  { let n = 0; cab.updateMatrixWorld(true);
+    cab.traverse((m) => { if (!m.isMesh || !m.visible) return; m.geometry.computeBoundingBox();
+      const bb = m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld.clone().premultiply(new THREE.Matrix4().makeTranslation(-LANE_X, -CAB_FLOOR, 0)));
+      const cx0 = (bb.min.x + bb.max.x) / 2, cz0 = (bb.min.z + bb.max.z) / 2;
+      if (cx0 > 1.0 && cz0 > -0.5 && bb.max.y > 0.05) { m.visible = false; n++; } });
+    if (n < 4) throw new Error('the driver door did not come out: ' + n); }
   /* the roof of the cab in one deep violet navy, and the folded visors out, so no edge overhead runs through the headline */
   { const roofM = K.mat('es-roof-headliner', { color: 0x2a2466, roughness: 0.95 }, true); let n = 0;
     cab.updateMatrixWorld(true);
@@ -123,28 +125,18 @@ window.renderReady = (async () => {
 
   /* ---- the belt, unworn: from the D ring high on the B pillar, slack down across the empty seat back, the latch plate hanging
    * loose at the inboard hip. Dusk gold, the accent: no human inside the cab ---- */
-  { const beltM = new THREE.MeshStandardMaterial({ name: 'es-accent-belt-webbing', color: CH.ACCENT, emissive: CH.ACCENT, emissiveIntensity: 0.28, roughness: 0.62, metalness: 0, side: THREE.DoubleSide });
+  { const beltM = new THREE.MeshStandardMaterial({ name: 'es-accent-belt-webbing', color: CH.ACCENT, emissive: CH.ACCENT, emissiveIntensity: 0.16, roughness: 0.66, metalness: 0, side: THREE.DoubleSide });
     beltM.userData.txSurface = 'fabric';
     const sx = A.seat[0], sz = A.seat[2];
-    const P = [[1.06, 1.5, -0.52], [0.9, 1.25, -0.42], [0.68, 0.95, -0.3], [0.44, 0.7, -0.2], [0.3, 0.62, -0.2], [0.23, 0.57, -0.21], [0.2, 0.5, -0.2], [0.19, 0.44, -0.17]]
+    const P = [[1.06, 1.5, -0.52], [0.97, 1.32, -0.49], [0.86, 1.05, -0.44], [0.8, 0.78, -0.38], [0.775, 0.52, -0.29], [0.7, 0.452, -0.2], [0.56, 0.43, -0.13], [0.43, 0.435, -0.09], [0.34, 0.458, -0.06]]
       .map((p) => [p[0] - 0.56 + sx, p[1], p[2] + 0.28 + sz]);
     const strap = webbing(THREE, P.map(C), 0.048, 0.004, beltM); R.scene.add(strap);
     /* the D ring and its cover on the pillar, and the latch plate at the free end */
     const metal = new THREE.MeshStandardMaterial({ name: 'cast-steel-latch', color: 0xc9ced8, metalness: 1, roughness: 0.28 });
     const dr = TXT.roundedBox(0.07, 0.09, 0.025, 0.012, new THREE.MeshStandardMaterial({ name: 'plastic-d-ring-cover', color: 0x2a2c86, roughness: 0.5 })); dr.position.set(...C([1.07, 1.52, -0.5])); R.scene.add(dr);
-    const tip = P[P.length - 1], latch = TXT.roundedBox(0.05, 0.075, 0.008, 0.004, metal); latch.position.set(...C([tip[0], tip[1] - 0.045, tip[2] + 0.005])); latch.rotation.set(0.05, -0.5, 0.12); R.scene.add(latch);
+    const tip = P[P.length - 1], latch = TXT.roundedBox(0.05, 0.075, 0.008, 0.004, metal); latch.position.set(...C([tip[0] - 0.035, tip[1] + 0.006, tip[2] + 0.01])); latch.rotation.set(-Math.PI / 2 + 0.06, 0, 0.5); R.scene.add(latch);
     const buckle = TXT.roundedBox(0.045, 0.09, 0.04, 0.012, new THREE.MeshStandardMaterial({ name: 'plastic-buckle-housing', color: 0x1c1f5c, roughness: 0.45 })); buckle.position.set(...C([sx - 0.27, 0.46, sz + 0.24])); buckle.rotation.z = 0.25; R.scene.add(buckle); }
 
-  /* the sun band: the tint laid across the top of the windscreen, deep at the header and fading to clear glass, so the roof runs
-   * into the sky with no hard edge and the headline sits in it */
-  { const tex = CH.canvasTex(THREE, 8, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h);
-      for (let k = 0; k <= 10; k++) { const t = k / 10, e = 1 - t * t * (3 - 2 * t); gr.addColorStop(t, 'rgba(255,255,255,' + (0.94 * e).toFixed(3) + ')'); }
-      g.fillStyle = gr; g.fillRect(0, 0, w, h); });
-    const band = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 0.46), new THREE.MeshBasicMaterial({ name: 'glass-sun-band-tint', color: 0x2a2466, alphaMap: null, map: tex, transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false }));
-    band.material.userData.txSurface = false; band.userData.txBevel = false;
-    band.material.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', 'diffuseColor = vec4(diffuse, opacity * texture2D(map, vMapUv).a);'); };
-    const lean = Math.atan2(0.95 - 0.46, 1.78 - 1.0), yc = 1.78 - 0.46 * Math.cos(lean) / 2, zc = 0.95 - (yc - 1.0) / 0.78 * 0.49 - 0.03;
-    band.rotation.x = -lean; band.position.set(...C([0, yc, zc])); band.renderOrder = 5; R.scene.add(band); }
 
   /* fill inside the cab: the sky through the glass bounces cobalt off the headliner; a warm kick off the dash top */
   { const hemi = new THREE.HemisphereLight(0xeef3ff, 0x8a62c8, 0.6); R.scene.add(hemi);
@@ -155,7 +147,8 @@ window.renderReady = (async () => {
   /* ---- the type sits top right, across the header and the glass's sun band, clear of the seat's headrest ---- */
   CH.follow();
   const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
-  CH.seat(cx, { sel: '.hook', a: 0.6, fade: 120 });
+  CH.seat(cx, { sel: '.kick', a: 0.45, fade: 80 });
+  CH.seat(cx, { sel: '.hook', a: 0.74, fade: 110 });
   CH.seat(cx, { sel: '.dek', a: 0.78, fade: 90 });   /* the dek crosses the horizon and the tree line, so its seat is the deeper one */
   TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.4, height: 200 });
   TXDECK.finish(cx);

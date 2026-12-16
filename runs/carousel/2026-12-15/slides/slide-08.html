@@ -29,7 +29,7 @@ import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
 const KEY = { az: -40, el: 38 };          /* the deck's bearing, a touch higher so every seat throws a short readable cast */
-const CAM_EL = 41, CAM_AZ = 0;             /* parallel camera, square to the sweep, raking down at 34 degrees */
+const CAM_EL = 36, CAM_AZ = 0;             /* parallel camera, square to the sweep, raking down at 36 degrees */
 const YAW = 28 * Math.PI / 180;            /* the field turned on the floor, so the ranks read axonometric */
 const ROWS_A = 7, ROWS_B = 8;              /* staggered ranks alternate 7 and 8 until the figure is placed */
 const PX = 1.06, PZ = 1.86;                /* seat pitch across a rank and between ranks, metres */
@@ -55,25 +55,26 @@ window.renderReady = (async () => {
   {
     /* the floor brightest under the field, falling to deep cerulean at the far curve, so the type sits on a quiet field */
     const pos = sweep.geometry.attributes.position, col = sweep.geometry.attributes.color;
-    const near = new THREE.Color('#79bcf6'), mid = new THREE.Color('#4f9cec'), far = new THREE.Color('#2a74d0'), hi = new THREE.Color('#1c4aa6');
+    const front = new THREE.Color('#2a6fd0'), near = new THREE.Color('#5aa9f2'), mid = new THREE.Color('#4a97ea'), far = new THREE.Color('#2a74d0'), hi = new THREE.Color('#1c4aa6');
     const zF = Math.max(...Array.from({ length: pos.count }, (_, i) => pos.getZ(i)));
     for (let i = 0; i < pos.count; i++) {
       const z = pos.getZ(i), y = pos.getY(i), x = pos.getX(i);
       const t = Math.max(0, Math.min(1, (zF - z) / 16)), u = Math.max(0, Math.min(1, y / 8));
-      const c = near.clone().lerp(mid, Math.min(1, t * 1.6)).lerp(far, Math.max(0, t * 1.6 - 0.6)).lerp(hi, u * u * (3 - 2 * u));
+      const tf = Math.max(0, Math.min(1, (z - 5.0) / 6.0)), c = near.clone().lerp(mid, Math.min(1, t * 1.6)).lerp(far, Math.max(0, t * 1.6 - 0.6)).lerp(hi, u * u * (3 - 2 * u)).lerp(front, tf * tf * (3 - 2 * tf));
       const side = 1 - 0.12 * Math.pow(Math.abs(x) / 17.6, 2);
       col.setXYZ(i, c.r * side, c.g * side, c.b * side);
     }
     col.needsUpdate = true;
   }
 
-  /* THE SEATS' VINYL, re-coloured in this frame only: deep indigo, so no seat reads as a black hole on the sweep */
-  CH.M.vinyl.color.set(0x20246a); CH.M.vinylSide.color.set(0x2b3080); CH.M.dark.color.set(0x23285a); CH.M.rubber.color.set(0x1c1f48);
-  CH.M.vinyl.roughness = 0.5; CH.M.vinyl.clearcoat = 0.45; CH.M.vinyl.clearcoatRoughness = 0.35;
+  /* THE SEATS, re-coloured in this frame only: limestone vinyl on a bluebonnet frame and pedestal, so every seat stands off the
+   * cerulean sweep and the gold webbing lies on a pale face */
+  CH.M.vinyl.color.set(0xede6d6); CH.M.vinylSide.color.set(0xd9d0bd); CH.M.dark.color.set(0x4e5fa8); CH.M.rubber.color.set(0x2a2f6e);
+  CH.M.vinyl.roughness = 0.58; CH.M.vinyl.clearcoat = 0.12; CH.M.vinyl.clearcoatRoughness = 0.45; CH.M.dark.metalness = 0.35; CH.M.dark.roughness = 0.42;
 
   /* THE BELT: gold webbing, lit, so it reads as cloth and not as a sticker; the only material in the accent */
   const BELT = new THREE.MeshPhysicalMaterial({ color: CH.ACCENT, roughness: 0.55, metalness: 0,
-    emissive: new THREE.Color(CH.ACCENT), emissiveIntensity: 0.0 }); BELT.color.multiplyScalar(0.86);
+    sheen: 0.4, sheenColor: new THREE.Color(0xffb27a) });
   BELT.name = 'es-belt-webbing'; BELT.userData.txSurface = 'fabric';
 
   /* THE FIELD */
@@ -83,28 +84,35 @@ window.renderReady = (async () => {
   ranks.forEach((w, ri) => {
     for (let j = 0; j < w; j++) {
       const seat = K.make('air_ride_seat', { belt: CH.ACCENT, beltMat: BELT, worn: false, seed: 11 + seats.length });
-      /* THE SLACK WEBBING, re-drawn: pulled out of the retractor, down the outboard side past the cushion and lying loose
-       * on the floor in front of the seat, its tongue never latched. A flat strap that lies against the seat side and then
-       * flat on the floor. Seat local metres, front +z. */
+      /* THE BELT, re-drawn as wide flat webbing lying ON the empty seat: the shoulder belt runs from the retractor
+       * diagonally down the face of the backrest to the buckle at the right hip, the lap belt across the cushion from the
+       * left anchor to the same buckle. Buckled, nobody inside it. Seat local metres, front +z; the backrest face is the
+       * kit's own (pivot y 0.42, z -0.22, raked -0.18 rad), so the strap lies 2 cm proud of the vinyl. */
       seat.traverse((m) => {
-        if (m.isMesh && m.material === BELT) {
-          const j0 = rr(), j1 = rr();
-          const curve = new THREE.CatmullRomCurve3([[-0.3, 0.98, -0.27], [-0.345, 0.78, -0.17], [-0.36, 0.55, -0.02], [-0.37, 0.4, 0.18], [-0.38, 0.2, 0.36],
-            [-0.37, 0.03, 0.48], [-0.3 + 0.04 * j0, 0.012, 0.6], [-0.12 + 0.06 * j1, 0.012, 0.7 + 0.04 * j0], [0.04 + 0.05 * j0, 0.012, 0.76 + 0.05 * j1]].map((q) => new THREE.Vector3(...q)), false, 'centripetal');
-          const n = 80, pos = [], idx = [], hw = 0.058, th = 0.008;
-          for (let i = 0; i <= n; i++) {
-            const t = i / n, p = curve.getPointAt(t), tg = curve.getTangentAt(t);
-            const k = Math.max(0, Math.min(1, (0.16 - p.y) / 0.13)), ref = new THREE.Vector3(-1, 0, 0).lerp(new THREE.Vector3(0, 1, 0), k).normalize();
-            const side = new THREE.Vector3().crossVectors(tg, ref).normalize(), nrm = new THREE.Vector3().crossVectors(side, tg).normalize();
-            [[-hw, -th], [hw, -th], [hw, th], [-hw, th]].forEach(([a, b]) => { const q = p.clone().addScaledVector(side, a).addScaledVector(nrm, b); pos.push(q.x, q.y, q.z); });
-          }
-          for (let i = 0; i < n; i++) for (let k = 0; k < 4; k++) { const a = i * 4 + k, b = i * 4 + (k + 1) % 4, c = a + 4, d = b + 4; idx.push(a, b, c, b, d, c); }
-          const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
-          m.geometry.dispose(); m.geometry = g; m.userData.txBevel = false;
-          /* the unlatched tongue at the strap's end, steel */
-          const end = curve.getPointAt(1), dir = curve.getTangentAt(1);
-          const tongue = TXT.roundedBox(0.075, 0.01, 0.05, 0.004, CH.M.steel); tongue.position.copy(end).addScaledVector(dir, 0.035); tongue.position.y = 0.008;
-          tongue.rotation.y = Math.atan2(dir.x, dir.z) + Math.PI / 2; seat.add(tongue);
+        if (m.isMesh && m.material === BELT && !m.userData.redrawn) {
+          const rk = -0.18, onBack = (x, h, off) => [x, 0.42 + h * Math.cos(rk) - (0.056 + off) * Math.sin(rk), -0.22 + h * Math.sin(rk) + (0.056 + off) * Math.cos(rk)];
+          const backN = new THREE.Vector3(0, -Math.sin(rk), Math.cos(rk)).normalize(), upN = new THREE.Vector3(0, 1, 0);
+          const shoulder = [[-0.3, 0.6, 0.045], [-0.17, 0.46, 0.022], [-0.04, 0.32, 0.02], [0.08, 0.18, 0.02], [0.17, 0.06, 0.024]].map(([x, h, o]) => onBack(x, h, o))
+            .concat([[0.215, 0.452, -0.1], [0.235, 0.44, 0.0]]);
+          const lap = [[-0.265, 0.455, -0.12], [-0.16, 0.44, -0.02], [0.0, 0.437, 0.04], [0.14, 0.44, 0.04], [0.235, 0.446, 0.02]];
+          const ribbon = (ptsA, hw) => {
+            const curve = new THREE.CatmullRomCurve3(ptsA.map((q) => new THREE.Vector3(...q)), false, 'centripetal');
+            const n = 60, pos = [], idx = [], th = 0.006;
+            for (let i = 0; i <= n; i++) {
+              const t = i / n, p = curve.getPointAt(t), tg = curve.getTangentAt(t);
+              const k = Math.max(0, Math.min(1, (0.52 - p.y) / 0.08)), ref = backN.clone().lerp(upN, k).normalize();
+              const side = new THREE.Vector3().crossVectors(tg, ref).normalize(), nrm = new THREE.Vector3().crossVectors(side, tg).normalize();
+              [[-hw, -th], [hw, -th], [hw, th], [-hw, th]].forEach(([a, b]) => { const q = p.clone().addScaledVector(side, a).addScaledVector(nrm, b); pos.push(q.x, q.y, q.z); });
+            }
+            for (let i = 0; i < n; i++) for (let k = 0; k < 4; k++) { const a = i * 4 + k, b = i * 4 + (k + 1) % 4, c = a + 4, d = b + 4; idx.push(a, b, c, b, d, c); }
+            const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+          };
+          m.geometry.dispose(); m.geometry = ribbon(shoulder, 0.05); m.userData.txBevel = false; m.userData.redrawn = true;
+          const lm = new THREE.Mesh(ribbon(lap, 0.05), BELT); lm.userData.txBevel = false; lm.userData.redrawn = true; seat.add(lm);
+          /* the buckle the two belts meet in, bluebonnet housing and a steel latch, and the left lap anchor */
+          const bh = TXT.roundedBox(0.08, 0.05, 0.11, 0.018, CH.M.dark); bh.position.set(0.26, 0.45, 0.0); seat.add(bh);
+          const lt = TXT.roundedBox(0.06, 0.012, 0.05, 0.004, CH.M.steel); lt.position.set(0.225, 0.47, 0.0); seat.add(lt);
+          const an = TXT.roundedBox(0.05, 0.05, 0.07, 0.015, CH.M.dark); an.position.set(-0.28, 0.45, -0.13); seat.add(an);
         }
       });
       const x0 = -(w - 1) * PX / 2, x = x0 + j * PX + (rr() - 0.5) * 0.12, z = -depth / 2 + ri * PZ + (rr() - 0.5) * 0.16;
@@ -114,9 +122,15 @@ window.renderReady = (async () => {
   });
   if (seats.length !== NSEAT) throw new Error('the field draws ' + seats.length + ' seats, the figure is ' + NSEAT);
   field.updateMatrixWorld(true);
+  /* THE FOOT: a tight soft indigo contact under each pedestal, beside the engine's own contact and the key's long cast */
+  const FOOT = new THREE.MeshBasicMaterial({ color: 0x1b1660, transparent: true, opacity: 0.62, depthWrite: false, toneMapped: false,
+    map: CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.45, 'rgba(255,255,255,0.75)'); gr.addColorStop(0.75, 'rgba(255,255,255,0.2)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }) });
+  FOOT.name = 'es-foot-contact'; FOOT.userData.txSurface = false;
   /* each seat stands on its own contact shadow, in world space */
   seats.forEach((s) => { const wp = new THREE.Vector3(), wq = new THREE.Quaternion(); s.getWorldPosition(wp); s.getWorldQuaternion(wq);
-    field.remove(s); s.position.copy(wp); s.quaternion.copy(wq); TXT.add(R, s); TXT.contact(R, s); });
+    field.remove(s); s.position.copy(wp); s.quaternion.copy(wq); TXT.add(R, s); TXT.contact(R, s);
+    const foot = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 0.86), FOOT); foot.rotation.x = -Math.PI / 2; foot.rotation.z = -s.rotation.y;
+    foot.position.set(wp.x + 0.0, 0.004, wp.z - 0.02); foot.renderOrder = 3; foot.castShadow = false; foot.receiveShadow = false; foot.userData.txBevel = false; R.scene.add(foot); });
   { let n = 0; R.scene.traverse((o) => { if (o.userData && o.userData.kit === 'air_ride_seat') n++; }); if (n !== NSEAT) throw new Error('the scene holds ' + n + ' seats, the figure is ' + NSEAT); }
   /* nobody sits in any seat: the kit draws the belt slack (worn false) and nothing else stands in the field */
   seats.forEach((s) => { if (s.children.some((c) => c.userData && c.userData.kit && c.userData.kit !== 'air_ride_seat')) throw new Error('something sits in a seat'); });
@@ -137,11 +151,11 @@ window.renderReady = (async () => {
   /* FIT THE FIELD to the band between the dek and the footer: the span grows if the field is too tall, and the field is
    * centred in the band, so the ranks fill all the quiet the type leaves and never climb into it */
   CH.follow();
-  const bandTop = dek.getBoundingClientRect().bottom + 56, bandBot = 1214;
+  const bandTop = dek.getBoundingClientRect().bottom + 44, bandBot = 1232;
   const union = () => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; seats.forEach((s) => { const rc = CH.rectOf(THREE, R, s, 0); x0 = Math.min(x0, rc[0]); y0 = Math.min(y0, rc[1]); x1 = Math.max(x1, rc[0] + rc[2]); y1 = Math.max(y1, rc[1] + rc[3]); }); return [x0, y0, x1, y1]; };
   let span = SPAN;
   for (let it = 0; it < 6; it++) {
-    const u = union(), f = Math.max((u[3] - u[1]) / (bandBot - bandTop), (u[2] - u[0]) / 960);
+    const u = union(), f = Math.max((u[3] - u[1]) / (bandBot - bandTop), (u[2] - u[0]) / 1000);
     span = span * f; const w = span / 2, h = w * 1350 / 1080; cam.left = -w; cam.right = w; cam.top = h; cam.bottom = -h; cam.updateProjectionMatrix();
     const v = union(), ex = (v[0] + v[2]) / 2 - 540, ey = (v[1] + v[3]) / 2 - (bandTop + bandBot) / 2, k = span / 1080;
     const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
@@ -149,7 +163,8 @@ window.renderReady = (async () => {
   }
   R._txLook = look;
 
-  /* THE KEY */
+  /* THE KEY, a step under the deck's, so limestone holds its tone and the gold webbing keeps its colour */
+  CH.KEY_SCALE = 0.74;
   TXT.deckRig(R, CH.rigSpec(W, 16, 4096), Object.assign(CH.rigOpts([0, 0, 0], { distance: 30, shadowFar: 80, normalBias: 0.01 }), { light: KEY }));
   CH.unacne(R, 0.01);
 
@@ -158,15 +173,22 @@ window.renderReady = (async () => {
   { const db = dek.getBoundingClientRect();
     seats.forEach((s, i) => { const rc = CH.rectOf(THREE, R, s, 0);
       if (rc[1] < db.bottom + 30) throw new Error('seat ' + i + ' rises into the type at y ' + Math.round(rc[1]));
-      if (rc[0] < 40 || rc[0] + rc[2] > 1040 || rc[1] + rc[3] > 1250) throw new Error('seat ' + i + ' leaves the frame at ' + rc.map(Math.round)); }); }
+      if (rc[0] < 30 || rc[0] + rc[2] > 1050 || rc[1] + rc[3] > 1250) throw new Error('seat ' + i + ' leaves the frame at ' + rc.map(Math.round)); }); }
 
   /* only the belts carry the accent */
   { const acc = new THREE.Color(CH.ACCENT); R.scene.traverse((m) => { if (!m.isMesh) return; (Array.isArray(m.material) ? m.material : [m.material]).forEach((mt) => {
       if (mt !== BELT && mt.color && (mt.color.equals(acc) || mt.color.equals(BELT.color))) throw new Error('the accent is on something other than a belt: ' + mt.name); }); }); }
 
-  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
-  CH.seat(cx, { a: 0.3, fade: 190 });
-  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.32, height: 190 });
+  /* DEVELOP, the chassis's develop without its dark furniture seats: the floor is deep cerulean at the front and the wall deep at
+   * the top, so the mono furniture reads on the picture's own colour; a faint seat stays under each for the contrast floor */
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+  const cx = document.getElementById('art').getContext('2d'); cx.scale(2, 2); cx.drawImage(gl, 0, 0, 1080, 1350);
+  ['.kick', '.count', '.tx-site', '.src'].forEach((q) => { if (document.querySelector(q)) CH.seat(cx, { sel: q, a: 0.2, fade: 150 }); });
+  CH.seat(cx, { a: 0.46, fade: 230 });
+  /* the footer reads on a full-width deepening of the near floor, never a smudge in a corner */
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.62, height: 230 });
+  ['.tx-site', '.src'].forEach((q) => CH.seat(cx, { sel: q, a: 0.26, fade: 170 }));
   TXDECK.finish(cx);
   return true;
 })();

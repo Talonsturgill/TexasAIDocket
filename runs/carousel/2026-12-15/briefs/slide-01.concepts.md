@@ -18,3 +18,8 @@ lower and further inboard on the console line with a wider lens, so the seat loo
 windscreen opens high over it.
 
 Type (as built): top left across the roof and a tinted sun band at the top of the glass, three lines of headline and a two line dek above the horizon. The camera moved during the build to the sleeper mouth, inboard and behind the seat, because the passenger eye in a portrait frame showed the door rather than the road.
+
+Rework (critic 5.5): the camera moved outside the open driver's door at seat height, ahead of the seat, so the empty seat pan
+and the gold belt across it are the subject and the frame stops sharing frame 2's view from behind. From the driver's side the
+front of the cab always falls to the frame's left, so the seat sits centre right and the wheel upper left. The road isn't in
+this view.
