@@ -29027,5 +29027,155 @@
     "note": "The university's December 9th release announces the gift and what it pays for."
    }
   ]
+ },
+ {
+  "id": "tx-2026-0424",
+  "title": "Supreme Court of Texas rules a deposition transcript can't be struck only because no certified court reporter made it, in a case about an AI transcription service",
+  "summary": "The Supreme Court of Texas decided In re Hughey on December 4th, 2026. A trial court had struck a deposition transcript produced without a certified shorthand reporter and barred future depositions taken the same way. The Supreme Court held that the trial court abused its discretion by striking the transcript and prohibiting future depositions on a legally erroneous basis, and it conditionally granted the petition for writ of mandamus. The opinion says the case is not about whether transcripts made with so-called artificial intelligence are reliable or accurate. That question was left open.",
+  "topic": "state-policy",
+  "decider": {
+   "name": "Supreme Court of Texas",
+   "type": "court"
+  },
+  "geography": {
+   "statewide": true,
+   "counties": [],
+   "on_ercot": null
+  },
+  "status": "decided",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-12-04",
+    "kind": "decided",
+    "note": "Opinion issued"
+   }
+  ],
+  "public_access": {
+   "room": "contact_only",
+   "how": "The opinion is published on the court's website under case number 25-0463. A party may ask the court to rehear the case under its appellate rules. The public has no comment window on a court decision.",
+   "url": "https://www.txcourts.gov/media/1463765/250463.pdf",
+   "closes": null
+  },
+  "claims": [
+   {
+    "id": "tx-2026-0424-c1",
+    "text": "The Supreme Court of Texas decided In re Hughey, No. 25-0463, on December 4th.",
+    "verbatim_quote": "In re Hughey, ___ S.W.3d ___, 2026 WL ___ (Tex. Dec. 4, 2026) [25-0463]",
+    "source_url": "https://www.txcourts.gov/media/1463756/case-summaries-12426.pdf",
+    "source_title": "Supreme Court of Texas, Case Summaries, December 4, 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-15"
+   },
+   {
+    "id": "tx-2026-0424-c2",
+    "text": "The opinion says the case is not about whether transcripts made with so-called artificial intelligence are reliable or accurate.",
+    "verbatim_quote": "This case is not about whether deposition transcripts prepared using so-called artificial intelligence are reliable or accurate.",
+    "source_url": "https://www.txcourts.gov/media/1463765/250463.pdf",
+    "source_title": "Supreme Court of Texas, In re Hughey, No. 25-0463, opinion",
+    "source_type": "primary_official",
+    "fetched": "2026-12-15"
+   },
+   {
+    "id": "tx-2026-0424-c3",
+    "text": "The court held the trial court abused its discretion by striking a transcript and barring future depositions on a legally erroneous basis.",
+    "verbatim_quote": "The trial court in this case abused its discretion by striking a transcript and prohibiting future depositions on that legally erroneous basis.",
+    "source_url": "https://www.txcourts.gov/media/1463765/250463.pdf",
+    "source_title": "Supreme Court of Texas, In re Hughey, No. 25-0463, opinion",
+    "source_type": "primary_official",
+    "fetched": "2026-12-15"
+   },
+   {
+    "id": "tx-2026-0424-c4",
+    "text": "The Supreme Court of Texas conditionally granted the petition for writ of mandamus.",
+    "verbatim_quote": "The petition for writ of mandamus is conditionally granted.",
+    "source_url": "https://www.txcourts.gov/media/1463765/250463.pdf",
+    "source_title": "Supreme Court of Texas, In re Hughey, No. 25-0463, opinion",
+    "source_type": "primary_official",
+    "fetched": "2026-12-15"
+   }
+  ],
+  "history": [
+   {
+    "date": "2026-12-15",
+    "note": "Admitted from the court's own opinion and its case summaries for December 4th, 2026."
+   }
+  ],
+  "last_verified": "2026-12-15"
+ },
+ {
+  "id": "tx-2026-0425",
+  "title": "ERCOT's Batch Zero audit disqualifies 18 large loads and qualifies 344",
+  "summary": "ERCOT published its Batch Zero Eligibility Verification and Audit Report on December 10th, 2026. It reports that 362 large loads were conditionally classified in the Batch Zero process. Its summary table lists 344 qualified large loads totaling 180,072 MW and 18 disqualified totaling 11,237 MW. The verification was not applied to the 110 Batch Zero large loads that were already energized as of the Governor's letter.",
+  "topic": "power-and-the-grid",
+  "decider": {
+   "name": "Electric Reliability Council of Texas",
+   "type": "state-agency"
+  },
+  "geography": {
+   "statewide": true,
+   "counties": [],
+   "on_ercot": true
+  },
+  "status": "decided",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-12-10",
+    "kind": "decided",
+    "note": "Date of the audit report and its results table"
+   }
+  ],
+  "public_access": {
+   "room": "contact_only",
+   "how": "The report is posted on ERCOT's website and was filed with the Public Utility Commission of Texas. A project owner disqualified in Batch Zero deals with ERCOT directly. The public has no comment window on the audit.",
+   "url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+   "closes": null
+  },
+  "claims": [
+   {
+    "id": "tx-2026-0425-c1",
+    "text": "ERCOT reports 362 large loads were conditionally classified in its Batch Zero process.",
+    "verbatim_quote": "A total of 362 Large Loads were conditionally classified in the Batch Zero Process",
+    "source_url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+    "source_title": "ERCOT, Batch Zero Eligibility Verification and Audit Report, December 10, 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-15"
+   },
+   {
+    "id": "tx-2026-0425-c2",
+    "text": "ERCOT's verification results table is dated as of December 10th.",
+    "verbatim_quote": "Summary of Batch Zero Verification Results as of December 10, 2026",
+    "source_url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+    "source_title": "ERCOT, Batch Zero Eligibility Verification and Audit Report, December 10, 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-15"
+   },
+   {
+    "id": "tx-2026-0425-c3",
+    "text": "ERCOT's Table 1 total row lists 344 qualified large loads totaling 180,072 MW and 18 disqualified totaling 11,237 MW.",
+    "verbatim_quote": "Total 344 180,072 18 11,237",
+    "source_url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+    "source_title": "ERCOT, Batch Zero Eligibility Verification and Audit Report, December 10, 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-15"
+   },
+   {
+    "id": "tx-2026-0425-c4",
+    "text": "ERCOT did not apply the verification to the 110 Batch Zero large loads already energized as of the Governor's letter.",
+    "verbatim_quote": "the Batch Zero Verification was not applied to the 110 Batch Zero Large Loads that achieved Initial Energization as of the Governor’s letter",
+    "source_url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+    "source_title": "ERCOT, Batch Zero Eligibility Verification and Audit Report, December 10, 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-15"
+   }
+  ],
+  "history": [
+   {
+    "date": "2026-12-15",
+    "note": "Admitted from ERCOT's own audit report."
+   }
+  ],
+  "last_verified": "2026-12-15"
  }
 ]
