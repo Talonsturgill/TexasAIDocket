@@ -1,0 +1,211 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-15, frame 5 of 9, THE YARDSTICK. A studio sweep in the explainer tone, seen in a parallel elevation so
+     every height compares honestly. On one engraved aluminium rail stand five turned aluminium columns at true month spacing
+     (February, April, July, August, September), each as tall as Kodiak's readiness reading for that month, read from FIG.
+     At the left a surveyor's staff marks 0 at the rail and 100 at its top; at the year's end stands an empty clear acrylic
+     column at FIG.arm_target_pct. A taut mason's line runs from the staff's 100 mark to the acrylic cap, so every aluminium top
+     is seen against the level it hasn't reached. Nothing is filled to 100. The headline and dek sit in the sweep's deep navy
+     above the line. No accent (no cab here), no legible text or numeral in the art: the 0, the 100 and the month names are DOM pills. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:142px; width:936px; text-align:left">Kodiak's own readiness measure went from 84 percent in February to 96 percent in September.</h1>
+<p class="dek" data-follow="20" style="left:74px; width:900px; font-size:26px; line-height:1.34; text-align:left">The measure is the share of its safety case materially complete. It read 86 percent in April, 91 in July and 93 in August. Kodiak expected to reach 100 percent.</p>
+<div class="lab plain" id="p-top" style="font-size:24px; transform:translate(-100%,-50%)"></div>
+<div class="lab plain" id="p-zero" style="font-size:24px; transform:translate(-100%,-50%)"></div>
+<div class="lab plain" id="m0" style="font-size:24px; padding:5px 12px 6px; transform:translate(-50%,0)"></div>
+<div class="lab plain" id="m1" style="font-size:24px; padding:5px 12px 6px; transform:translate(-50%,0)"></div>
+<div class="lab plain" id="m2" style="font-size:24px; padding:5px 12px 6px; transform:translate(-50%,0)"></div>
+<div class="lab plain" id="m3" style="font-size:24px; padding:5px 12px 6px; transform:translate(-50%,0)"></div>
+<div class="lab plain" id="m4" style="font-size:24px; padding:5px 12px 6px; transform:translate(-50%,0)"></div>
+<script>window.FIG = {"arm_series": [{"month": "February", "pct": 84}, {"month": "April", "pct": 86}, {"month": "July", "pct": 91}, {"month": "August", "pct": 93}, {"month": "September", "pct": 96}], "arm_target_pct": 100};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-15-emptyseat-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const TILT = 9 * Math.PI / 180;          /* the elevation looks down 9 degrees: every height foreshortens by the same cos */
+const FULL = 1.6;                        /* metres the staff gives 100 */
+const BASE_PX = 1096;                    /* screen y of the rail's top, the zero datum */
+const X_STAFF = 204, X_FIRST = 292, X_LAST = 982;   /* screen x of the staff, the first reading, the year's end */
+const KEY = { az: -40, el: 34 };
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The yardstick", counter: "05 / 09", src: "c39 c41 c31 c32 c33", fit: { min: 50, max: 64, maxLines: 3 } });
+  const FIG = window.FIG;
+  if (Object.keys(FIG).length !== 2 || !Array.isArray(FIG.arm_series) || FIG.arm_series.length !== 5) throw new Error('frame 5 FIG must be exactly arm_series (5) and arm_target_pct');
+  if (FIG.arm_target_pct !== 100) throw new Error('arm_target_pct is not the full measure');
+  const series = FIG.arm_series.map((r) => { const m = MONTHS.indexOf(r.month) + 1; if (m < 1) throw new Error('unknown month ' + r.month);
+    if (!(r.pct > 0 && r.pct < FIG.arm_target_pct)) throw new Error('a reading is not under the target: ' + r.pct); return { month: r.month, m, pct: r.pct }; });
+  for (let i = 1; i < series.length; i++) if (series[i].m <= series[i - 1].m) throw new Error('arm_series is not in calendar order');
+  const M_END = 12;   /* c33: the company expects to reach 100 percent by year end */
+
+  /* ---- THE SCALE, from the type: the line at 100 sits under the dek, the zero on the rail ---- */
+  CH.follow();
+  const dekB = document.querySelector('.dek').getBoundingClientRect();
+  const TOP_PX = Math.round(dekB.bottom + 58);
+  const PPM = (BASE_PX - TOP_PX) / (FULL * Math.cos(TILT));         /* pixels per metre, both axes (orthographic) */
+  if (BASE_PX - TOP_PX < 560) throw new Error('the scale is too short to read the readings: ' + (BASE_PX - TOP_PX));
+  const U = (X_LAST - X_FIRST) / (M_END - series[0].m) / PPM;      /* metres per month on the rail */
+  const xOf = (sx) => (sx - 540) / PPM;
+  const xMonth = (m) => xOf(X_FIRST) + (m - series[0].m) * U;
+  const X_ST = xOf(X_STAFF);
+
+  const R = CH.stage(TXT, gl, W, { fov: 20, near: 0.05, far: 60, fog: 0, exposure: 1.0 });
+  const P = CH.P;
+  TXT.studio(R, Object.assign(CH.studioOpts(), { w: 9, d: 8, h: 5, radius: 1.0, env: 0.95, hemi: 0.5, floor: '#2846b8', wall: '#2a6cd0', top: '#123d8f' }));
+  const ZR = -4 + 0.85;                  /* the rail stands 0.85 m in front of where the floor turns up */
+
+  /* ---- materials ---- */
+  /* turned aluminium, its reflections painted around the circumference: the key's softbox as a hard streak front left, the
+   * cerulean sweep across the face, the peach floor low on the right, and the indigo room at each silhouette, so an
+   * orthographic elevation (one view direction for every pixel) still reads a round polished bar */
+  const turnTex = CH.canvasTex(THREE, 1024, 512, (g, w, h) => {
+    const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+    const NAVY = [44, 46, 140], BLUE = [176, 204, 248], ICE = [236, 244, 255], PEACH = [255, 206, 160], WHITE = [255, 255, 255];
+    for (let x = 0; x < w; x++) {
+      const ang = x / w * Math.PI * 2, facing = Math.cos(ang), side = Math.sin(ang);
+      let c = mix(NAVY, BLUE, Math.pow(Math.max(0, facing), 0.55));
+      c = mix(c, ICE, Math.max(0, facing) * Math.max(0, -side) * 0.9);
+      c = mix(c, PEACH, Math.exp(-Math.pow((ang - 1.05) / 0.16, 2)) * 0.7);
+      c = mix(c, WHITE, Math.exp(-Math.pow((ang - (2 * Math.PI - 0.62)) / 0.06, 2)));
+      c = mix(c, [200, 230, 255], Math.exp(-Math.pow((ang - 0.25) / 0.04, 2)) * 0.6);
+      g.fillStyle = 'rgb(' + c.map(Math.round).join(',') + ')'; g.fillRect(x, 0, 1, h);
+    }
+    const rr = CH.rng(5051); for (let y = 0; y < h; y += 1) { g.fillStyle = 'rgba(' + (rr() < 0.5 ? '255,255,255' : '20,24,80') + ',' + (0.01 + rr() * 0.03) + ')'; g.fillRect(0, y, w, 1); }
+  });
+  const alu = K.mat('turned-aluminium-column', { color: 0xffffff, map: turnTex, metalness: 0.35, roughness: 0.3, clearcoat: 0.8, clearcoatRoughness: 0.12, envMapIntensity: 0.35 }, true);
+  alu.userData.txSurface = false;
+  const railM = K.mat('brushed-aluminium-rail', { color: 0xcfd6e0, metalness: 1, roughness: 0.3 }, true);
+  railM.userData.txSurface = 'brushed-metal';
+  const anod = K.mat('anodised-cobalt-foot', { color: 0x2b44b8, metalness: 0.75, roughness: 0.28, clearcoat: 0.6, clearcoatRoughness: 0.2 }, true);
+  const ring = K.mat('engraved-graduation', { color: 0x2c3580, metalness: 0.5, roughness: 0.5 });
+  ring.userData.txSurface = false;
+  const acrylic = new THREE.MeshPhysicalMaterial({ name: 'clear-acrylic-target', color: 0xdff4ff, metalness: 0, roughness: 0.05, transmission: 0.8, thickness: 0.12, ior: 1.49,
+    transparent: true, opacity: 0.42, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.6, specularIntensity: 1, depthWrite: false });
+  acrylic.userData.txSurface = 'glass';
+  const acrylicEdge = new THREE.MeshPhysicalMaterial({ name: 'acrylic-polished-edge', color: 0xeaf6ff, roughness: 0.04, metalness: 0, clearcoat: 1, emissive: 0x9fd8ff, emissiveIntensity: 0.35, envMapIntensity: 2 });
+  acrylicEdge.userData.txSurface = false;
+  const lineM = K.mat('braided-mason-line', { color: 0xff3f8e, roughness: 0.6, emissive: 0x6a0f38, emissiveIntensity: 0.4 });
+  lineM.userData.txSurface = 'fabric';
+  const steel = K.mat('steel-clamp', { color: 0xb9c0cc, metalness: 1, roughness: 0.28 }, true);
+
+  /* ---- THE RAIL: one machined bar, its top the zero datum, a cobalt anodised strip on its face, an engraved notch per month ---- */
+  const RAIL_H = 0.06, FOOT = 0.035, DATUM = RAIL_H + FOOT, RAIL_D = 0.2, x0 = X_ST - 0.12, x1 = xMonth(M_END) + 0.16;
+  const rail = TXT.roundedBox(x1 - x0, RAIL_H, RAIL_D, 0.012, railM); rail.position.set((x0 + x1) / 2, RAIL_H / 2, ZR); TXT.add(R, rail);
+  const strip = TXT.roundedBox(x1 - x0 - 0.04, RAIL_H * 0.36, 0.006, 0.003, anod); strip.position.set((x0 + x1) / 2, RAIL_H * 0.45, ZR + RAIL_D / 2 + 0.002); TXT.add(R, strip);
+  const notches = [];
+  for (let m = series[0].m; m <= M_END; m++) { const n = TXT.roundedBox(0.006, 0.004, 0.05, 0.0015, ring); n.position.set(xMonth(m), RAIL_H + 0.001, ZR + RAIL_D / 2 - 0.03); TXT.add(R, n); notches.push(m); }
+  if (notches.length !== M_END - series[0].m + 1) throw new Error('rail notches do not run month by month to the year end');
+  /* two rubber feet under the rail and a soft cobalt contact core */
+  [x0 + 0.1, x1 - 0.1].forEach((x) => { const f = TXT.roundedBox(0.08, 0.012, RAIL_D * 0.8, 0.004, K.mat('rubber-foot', { color: 0x20223a, roughness: 0.9 })); f.position.set(x, -0.002, ZR); TXT.add(R, f); });
+  TXT.contact(R, rail);
+
+  /* ---- THE COLUMNS: height = FULL x pct / 100 above the datum, read from FIG ---- */
+  const RAD = Math.min(0.08, U * 0.38);
+  const cols = [];
+  for (const s of series) {
+    const c = K.make('measure_column', { pct: s.pct, full: FULL, radius: RAD });
+    c.traverse((o) => { if (o.isMesh && o.material && o.material.name === 'es-alu') o.material = alu; if (o.isMesh && o.material && o.material.name === 'es-anodise') o.scale.set(0.82, 1, 0.82); });
+    c.position.set(xMonth(s.m), RAIL_H, ZR); TXT.add(R, c); cols.push({ s, c });
+  }
+  const target = K.make('measure_column', { pct: FIG.arm_target_pct, full: FULL, radius: RAD, empty: true });
+  target.traverse((o) => { if (o.isMesh && o.material && o.material.name === 'es-acrylic') { o.material = acrylic; o.castShadow = false; o.renderOrder = 4; } if (o.isMesh && o.material && o.material.name === 'es-anodise') o.scale.set(0.82, 1, 0.82); });
+  target.position.set(xMonth(M_END), RAIL_H, ZR); TXT.add(R, target);
+  target.traverse((o) => { if (o.isMesh && o.material === acrylic) o.castShadow = false; });
+  { /* the acrylic's polished rim at the top and a bright edge down its key side, so the empty column reads as glass, not air */
+    const tr = new THREE.Mesh(new THREE.TorusGeometry(RAD * 0.93, 0.0035, 10, 64), acrylicEdge); tr.rotation.x = Math.PI / 2; tr.position.set(xMonth(M_END), RAIL_H + target.userData.topY - 0.004, ZR); R.scene.add(tr);
+    const br = new THREE.Mesh(new THREE.TorusGeometry(RAD * 1.0, 0.003, 10, 64), acrylicEdge); br.rotation.x = Math.PI / 2; br.position.set(xMonth(M_END), RAIL_H + 0.04, ZR); R.scene.add(br);
+    for (const sx of [-0.94, -0.55, 0.9]) { const ed = new THREE.Mesh(new THREE.CylinderGeometry(sx === -0.55 ? 0.004 : 0.0026, sx === -0.55 ? 0.004 : 0.0026, FULL - 0.012, 8), acrylicEdge);
+      ed.position.set(xMonth(M_END) + sx * RAD, DATUM + (FULL - 0.012) / 2, ZR + Math.sqrt(1 - sx * sx) * RAD * 1.01); R.scene.add(ed); } }
+
+  /* ---- THE STAFF: 0 at the datum, 100 at its top, the E graduation every twentieth ---- */
+  const staff = K.make('levelling_staff', { length: FULL }); staff.position.set(X_ST, DATUM, ZR); TXT.add(R, staff);
+  { const sh = TXT.roundedBox(0.1, FOOT, 0.06, 0.008, anod); sh.position.set(X_ST, RAIL_H + FOOT / 2, ZR); TXT.add(R, sh); }
+
+  /* ---- THE MASON'S LINE at 100: tied round the staff's head, taut to a clamp on the acrylic cap ---- */
+  const Y100 = DATUM + FULL * FIG.arm_target_pct / 100;
+  { const yL = Y100 - 0.006;
+    const knot = new THREE.Mesh(new THREE.TorusGeometry(0.036, 0.0045, 8, 24), lineM); knot.rotation.x = Math.PI / 2; knot.scale.set(1.0, 0.55, 1); knot.position.set(X_ST, yL, ZR); R.scene.add(knot);
+    const xa = X_ST + 0.034, xb = xMonth(M_END) - RAD * 0.86;
+    const ln = new THREE.Mesh(new THREE.CylinderGeometry(0.0048, 0.0048, xb - xa, 10), lineM); ln.rotation.z = Math.PI / 2; ln.position.set((xa + xb) / 2, yL, ZR); ln.castShadow = true; R.scene.add(ln);
+    const cl = TXT.roundedBox(0.03, 0.028, 0.04, 0.006, steel); cl.position.set(xb - 0.004, yL - 0.004, ZR); TXT.add(R, cl);
+    const tail = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[X_ST - 0.03, yL, ZR + 0.01], [X_ST - 0.05, yL - 0.06, ZR + 0.02], [X_ST - 0.042, yL - 0.13, ZR + 0.012]].map((p) => new THREE.Vector3(...p))), 20, 0.003, 6, false), lineM); R.scene.add(tail); }
+
+  TXT.weather(R, { grime: 0.04, height: 0.12, mottle: 0.05 });
+
+  /* ---- THE CAMERA: an orthographic elevation, square on to the rail, looking down TILT ---- */
+  const span = 1080 / PPM, hh = span / 2 * 1350 / 1080;
+  const cam = new THREE.OrthographicCamera(-span / 2, span / 2, hh, -hh, 0.05, 60);
+  const yLook = DATUM + (BASE_PX - 675) / (PPM * Math.cos(TILT));
+  const DIST = 20, look = new THREE.Vector3(0, yLook, ZR);
+  cam.position.set(0, yLook + DIST * Math.sin(TILT), ZR + DIST * Math.cos(TILT)); cam.lookAt(look); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+  R.camera = cam;
+
+  /* ---- THE CHECK: every drawn height is its reading on one scale, in the world and on the screen ---- */
+  const base = CH.project(THREE, R, [0, DATUM, ZR]), top100 = CH.project(THREE, R, [0, Y100, ZR]);
+  if (Math.abs(base[1] - BASE_PX) > 1.5 || Math.abs(top100[1] - TOP_PX) > 1.5) throw new Error('the scale missed its datum: ' + base[1].toFixed(1) + ' ' + top100[1].toFixed(1));
+  const full_px = base[1] - top100[1];
+  /* the kit column's top is its 0.035 m foot plus pct x full; the foot top is the datum the staff stands on */
+  const topOf = (c) => RAIL_H + c.userData.topY;
+  for (const { s, c } of cols) {
+    const want = FULL * s.pct / 100, got = topOf(c) - DATUM;
+    if (Math.abs(got - want) > 0.0005) throw new Error(s.month + ' column stands ' + got.toFixed(4) + ' m, not ' + want.toFixed(4));
+    const tp = CH.project(THREE, R, [c.position.x, topOf(c), ZR]), bp = CH.project(THREE, R, [c.position.x, DATUM, ZR]);
+    const share = (bp[1] - tp[1]) / full_px * 100;
+    if (Math.abs(share - s.pct) > 0.05) throw new Error(s.month + ' draws ' + share.toFixed(2) + ' of the staff, FIG says ' + s.pct);
+  }
+  { const tp = CH.project(THREE, R, [xMonth(M_END), topOf(target), ZR]), share = (base[1] - tp[1]) / full_px * 100;
+    if (Math.abs(share - FIG.arm_target_pct) > 0.05) throw new Error('the target column draws ' + share.toFixed(2)); }
+  const staffTop = CH.project(THREE, R, [X_ST, DATUM + FULL, ZR]);
+  if (Math.abs(staffTop[1] - top100[1]) > 0.5) throw new Error('the staff top is not the 100 line');
+
+  /* ---- THE LABELS: 0 and 100 on the staff, a month under each column, staggered so none collides ---- */
+  const zp = CH.project(THREE, R, [X_ST, DATUM, ZR]);
+  const pt = document.getElementById('p-top'), pz = document.getElementById('p-zero');
+  pt.textContent = String(FIG.arm_target_pct); pz.textContent = '0';
+  pt.style.left = Math.round(zp[0] - 30) + 'px'; pt.style.top = Math.round(top100[1]) + 'px';
+  pz.style.left = Math.round(zp[0] - 30) + 'px'; pz.style.top = Math.round(zp[1] - 14) + 'px';
+  const ROWS = [BASE_PX + 46, BASE_PX + 92];
+  const placed = [];
+  series.forEach((s, i) => {
+    const el = document.getElementById('m' + i), q = CH.project(THREE, R, [xMonth(s.m), RAIL_H, ZR]);
+    el.textContent = s.month; el.style.left = Math.round(q[0]) + 'px';
+    let row = 0;
+    for (;;) { el.style.top = ROWS[row] + 'px'; const b = el.getBoundingClientRect();
+      if (!placed.some((p) => p.row === row && b.left < p.b.right + 6 && b.right > p.b.left - 6)) { placed.push({ row, b }); break; }
+      row++; if (row >= ROWS.length) throw new Error('no room for the ' + s.month + ' pill'); }
+  });
+  { const all = Array.from(document.querySelectorAll('.lab')).map((e) => e.getBoundingClientRect());
+    for (const b of all) if (b.left < 64 || b.right > 1016 || b.bottom > 1236) throw new Error('a pill leaves the safe area at ' + [b.left, b.top, b.right, b.bottom].map(Math.round)); }
+
+  /* ---- THE KEY: front left, high enough that the column shadows lie back on the floor and climb the sweep ---- */
+  CH.KEY_SCALE = 1.0;
+  TXT.deckRig(R, CH.rigSpec(W, 5, 4096), Object.assign(CH.rigOpts([0, 0.8, ZR], { distance: 12, shadowFar: 30, normalBias: 0.004 }), { light: KEY }));
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.radius = 4; l.shadow.bias = -0.0003; } });
+  { const vio = new THREE.DirectionalLight(0x7a5cff, 0.6); vio.position.set(6, 2, -2); R.scene.add(vio); }
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { a: 0.36, fade: 170 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.36, height: 190 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

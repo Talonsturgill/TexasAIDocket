@@ -1,0 +1,237 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-15, frame 7 of 9, THE MILES BEHIND IT (c6 c10). LOOK V2 explainer. A TXBENCH material relief in plan
+     under the chassis key: two open frame surveyor's reels of steel tape lying side by side, never nested, on a cobalt
+     painted tread plate trailer floor in a pane of door light. Each reel has a machined hub, a hex nut, a crank with a
+     knob, three spokes with lightening holes and a riveted rim, and a wound coil with fine wrap grooves. The wound area of
+     each coil (the annulus outside one shared hub) is proportional to its miles, computed from FIG in code and checked.
+     The larger coil (more than 800,000 IKEA miles) is bright steel; the smaller (approximately 300,000 unsupervised miles,
+     no one in the cab) is dusk gold, the deck's accent and nothing else gold. Each tape's tail runs off its own edge of
+     the frame. Graduation ticks only, no numeral or text in the art. The type sits low, on the floor the door light leaves
+     in shade. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+  .lab.fig { font-size:28px; padding:7px 20px 8px; }
+</style>
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:820px; width:920px; text-align:left">Kodiak says it has driven more than 800,000 miles and delivered nearly 1,400 loads carrying IKEA products.</h1>
+<p class="dek" id="dek" data-follow="24" style="left:82px; width:900px; font-size:28px; line-height:1.36; text-align:left">A separate tally counts approximately 300,000 unsupervised autonomous miles with no one in the cab. The release does not say how the two tallies overlap.</p>
+<div class="lab fig" id="labA"></div>
+<div class="lab fig" id="labL"></div>
+<div class="lab fig" id="labB"></div>
+<script>window.FIG = {"ikea_miles_more_than": 800000, "unsupervised_miles_approx": 300000, "ikea_loads_nearly": 1400};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txbench.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-15-emptyseat-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script>
+window.renderReady = (async () => {
+  const FIG = window.FIG;
+  const KEYS = ["ikea_miles_more_than", "unsupervised_miles_approx", "ikea_loads_nearly"];
+  if (Object.keys(FIG).length !== 3 || !KEYS.every((k) => typeof FIG[k] === "number" && FIG[k] > 0)) throw new Error("frame 7 FIG must carry exactly " + KEYS.join(", "));
+  const fmt = (n) => n.toLocaleString("en-US");
+
+  /* ---- the pills, every numeral formatted from FIG ---- */
+  const labA = document.getElementById("labA"), labB = document.getElementById("labB"), labL = document.getElementById("labL");
+  labA.textContent = "more than " + fmt(FIG.ikea_miles_more_than);
+  labL.textContent = "nearly " + fmt(FIG.ikea_loads_nearly) + " loads";
+  labB.textContent = "approximately " + fmt(FIG.unsupervised_miles_approx);
+
+  const cx = await CH.bootFlat({ kicker: "The miles behind it", counter: "07 / 09", src: "c6 c10", fit: { min: 52, max: 66, maxLines: 4 } });
+  cx.scale(2, 2);
+
+  /* ---- THE FIGURE. Both reels carry the same tape on the same hub, so the wound area (the annulus outside the hub) is
+   * the tape's length. R^2 = HUB^2 + K x miles, K fixed by the larger reel; the ratio of the drawn areas is checked. ---- */
+  const HUB = 44, R1 = 222;
+  const K = (R1 * R1 - HUB * HUB) / FIG.ikea_miles_more_than;
+  const R2 = Math.sqrt(HUB * HUB + K * FIG.unsupervised_miles_approx);
+  const wound = (R) => Math.PI * (R * R - HUB * HUB);
+  { const drawn = wound(R2) / wound(R1), fig = FIG.unsupervised_miles_approx / FIG.ikea_miles_more_than;
+    if (Math.abs(drawn - fig) > 1e-9) throw new Error("wound area ratio " + drawn + " differs from FIG ratio " + fig); }
+
+  const RIM0 = 5, RIM1 = 21;   /* the rim ring, px outside the coil */
+  const TW = 24;               /* the tape's width, the same tape on both reels */
+  const L2 = [Math.sin(CH_AZ()), -Math.cos(CH_AZ())];   /* the key's direction on the page, toward the light */
+  function CH_AZ() { return TXDECK.deck().light.az * Math.PI / 180; }
+  const thL = Math.atan2(L2[1], L2[0]);
+
+  function reel(cxp, cyp, R, gold, tdir, side, crank, spoke0) {
+    const t = [tdir[0] / Math.hypot(tdir[0], tdir[1]), tdir[1] / Math.hypot(tdir[0], tdir[1])];
+    const n = side < 0 ? [t[1], -t[0]] : [-t[1], t[0]];      /* from the centre to the exit point */
+    const E = [cxp + n[0] * R, cyp + n[1] * R];
+    const K0 = [cxp + Math.cos(crank) * R * 0.74, cyp + Math.sin(crank) * R * 0.74];
+    return { c: [cxp, cyp], R, gold, t, n, E, K0, crank, spokes: [0, 1, 2].map((k) => spoke0 + k * 2 * Math.PI / 3), drop: Math.max(90, R * 0.55) };
+  }
+  const A = reel(318, 404, R1, false, [-0.97, 0.25], 1, 0.62, -0.77);
+  const B = reel(800, 470, R2, true, [0.97, -0.27], -1, 2.55, -0.79);
+  /* side by side, never nested and never touching */
+  { const dd = Math.hypot(A.c[0] - B.c[0], A.c[1] - B.c[1]); if (dd < A.R + B.R + 2 * RIM1 + 20) throw new Error("the reels touch or nest");
+    if (Math.abs(A.c[1] - B.c[1]) > 120) throw new Error("the reels are not side by side"); }
+  /* check the exit sides: the big tape leaves by the left edge, the gold by the right */
+  const exitX = (r) => r.t[0] < 0 ? 0 : 1080;
+  [A, B].forEach((r) => { const s = (exitX(r) - r.E[0]) / r.t[0], y = r.E[1] + r.t[1] * s; if (y < 160 || y > 700) throw new Error("a tape tail leaves through the furniture at y " + y); });
+
+  /* ---- the type: low, over the shaded floor. Pills under each reel ---- */
+  const hook = document.getElementById("hook"), dek = document.getElementById("dek");
+  const place = (el, x, y) => { const r = el.getBoundingClientRect(); el.style.left = Math.round(x - r.width / 2) + "px"; el.style.top = Math.round(y) + "px"; return el.getBoundingClientRect(); };
+  const pa = place(labA, A.c[0], A.c[1] + A.R + RIM1 + 22);
+  const pl = place(labL, A.c[0], pa.bottom + 12);
+  const pb = place(labB, Math.min(B.c[0], 1012 - labB.getBoundingClientRect().width / 2), pa.top);
+  [pa, pl, pb].forEach((r) => { if (r.left < 64 || r.right > 1016) throw new Error("a pill leaves the safe frame"); });
+  { const hh = hook.getBoundingClientRect().height, dh = dek.getBoundingClientRect().height;
+    const top = Math.round(1214 - dh - 24 - hh); hook.style.top = top + "px"; CH.follow();
+    if (top < pl.bottom + 34) throw new Error("the hook runs into the pills: " + top + " vs " + pl.bottom); }
+  const HK = hook.getBoundingClientRect(), DK = dek.getBoundingClientRect();
+  if (HK.right > 1016 || DK.right > 1016 || DK.bottom > 1222) throw new Error("the type leaves the safe frame");
+
+  /* ---- noise ---- */
+  const hash = (x, y) => { let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const sm = (t) => t * t * (3 - 2 * t);
+  const vn = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = sm(x - xi), yf = sm(y - yi);
+    const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
+    return a + (b - a) * xf + (c - a) * yf + (a - b - c + d) * xf * yf; };
+  const fbm = (x, y) => 0.5 * vn(x, y) + 0.3 * vn(x * 2.1 + 7, y * 2.1 + 3) + 0.2 * vn(x * 4.3 + 1, y * 4.3 + 9);
+  const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const Lc = (hex) => { const v = parseInt(hex.replace("#", ""), 16); return [16, 8, 0].map((s) => Math.pow(((v >> s) & 255) / 255, 2.2)); };
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const scl = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+
+  /* ---- materials ---- */
+  const FLOOR = 0, LUG = 1, COIL_S = 2, COIL_G = 3, FRAME = 4, STEEL = 5, KNOB = 6, TAPE_S = 7, TAPE_G = 8, RIVET = 9, TICK = 10, CHIP = 11;
+
+  /* ---- the tread plate: alternating lugs on a 34 px lattice ---- */
+  const P = 36, LA = 0.36 * P, LB = 0.105 * P, LH = 3.2;
+  function tread(X, Y) {
+    const i = Math.floor(X / P), j = Math.floor(Y / P), u0 = X - (i + 0.5) * P, v0 = Y - (j + 0.5) * P;
+    const o = ((i + j) & 1) ? 1 : -1, c = Math.SQRT1_2;
+    const u = (u0 + o * v0) * c, v = (-o * u0 + v0) * c;
+    const q = 1 - (u / LA) * (u / LA) - (v / LB) * (v / LB);
+    if (q <= 0) return 0;
+    return LH * Math.pow(q, 0.45);
+  }
+
+  /* ---- the scene, sampled once per device pixel ---- */
+  const W2 = 2160, H2 = 2700;
+  const HB = new Float32Array(W2 * H2), MT = new Uint8Array(W2 * H2), AU = new Float32Array(W2 * H2), RI = new Uint8Array(W2 * H2);
+  const TAPE_FLAT = LH + 0.9, COIL_H = 24, RIM_H = 34, SPOKE_H = 33;
+
+  function sampleReel(r, X, Y, out) {
+    const dx = X - r.c[0], dy = Y - r.c[1], d = Math.hypot(dx, dy), R = r.R;
+    /* the tape tail: s along the tape from the exit point, q across it */
+    const ex = X - r.E[0], ey = Y - r.E[1], s = ex * r.t[0] + ey * r.t[1], q = ex * r.n[0] + ey * r.n[1];
+    const onTape = s > -2 && Math.abs(q) < TW / 2 && d >= R - 3;
+    /* the knob and the crank */
+    const kd = Math.hypot(X - r.K0[0], Y - r.K0[1]);
+    if (kd < 17) { out.h = 64 + 16 * Math.sqrt(Math.max(0, 1 - (kd / 17) ** 2)) - (kd > 15 ? (kd - 15) * 6 : 0); out.m = KNOB; out.a = kd; return true; }
+    { const ux = Math.cos(r.crank), uy = Math.sin(r.crank), al = dx * ux + dy * uy, ac = Math.abs(-dx * uy + dy * ux);
+      if (al > 0 && al < R * 0.74 && ac < 7.5) { out.h = 50 + 2.5 * Math.sqrt(1 - (ac / 7.5) ** 2); out.m = STEEL; out.a = 0.3; return true; } }
+    if (d < 14) { const hex = Math.max(...[0, 1, 2].map((k) => Math.abs(dx * Math.cos(k * Math.PI / 3 + 0.3) + dy * Math.sin(k * Math.PI / 3 + 0.3))));
+      if (hex < 12.5) { out.h = 47 - (hex > 11 ? (hex - 11) * 2 : 0); out.m = STEEL; out.a = 0.8; return true; } }
+    if (d < 25) { out.h = 41 - (d > 23 ? (d - 23) * 3 : 0); out.m = STEEL; out.a = 0.55; return true; }
+    /* spokes with lightening holes */
+    if (d >= HUB - 6 && d <= R + RIM1) for (const a of r.spokes) {
+      const ux = Math.cos(a), uy = Math.sin(a), al = dx * ux + dy * uy, ac = Math.abs(-dx * uy + dy * ux), hw = 12;
+      if (al > 0 && ac < hw) {
+        let hole = false; for (const f of [0.42, 0.68]) { const hx = al - (HUB + (R - HUB) * f); if (Math.hypot(hx, ac) < 6.2) hole = true; }
+        if (!hole && !onTape) { const e = ac / hw; out.h = SPOKE_H + 2.2 * Math.sqrt(Math.max(0, 1 - e * e)); out.m = FRAME; out.a = al; return true; }
+      }
+    }
+    /* the rim ring, cut where the tape leaves, with a roller each side of the cut */
+    if (d >= R + RIM0 && d <= R + RIM1) {
+      const gapQ = Math.abs(q), inGap = s > -4 && gapQ < TW / 2 + 9;
+      if (!inGap) {
+        const ang = Math.atan2(dy, dx), rv = 24 * Math.PI / 180, ka = Math.round(ang / rv) * rv;
+        const rx = X - (r.c[0] + Math.cos(ka) * (R + 13)), ry = Y - (r.c[1] + Math.sin(ka) * (R + 13)), rd = Math.hypot(rx, ry);
+        if (rd < 4.2) { out.h = RIM_H + 3.2 * Math.sqrt(1 - (rd / 4.2) ** 2); out.m = RIVET; out.a = 0; return true; }
+        const e = (d - (R + 13)) / 8; out.h = RIM_H + 1.8 * Math.sqrt(Math.max(0, 1 - e * e)); out.m = FRAME; out.a = d; return true;
+      }
+      if (gapQ > TW / 2 + 1 && gapQ < TW / 2 + 9 && s < 30) { const e = (gapQ - (TW / 2 + 5)) / 4; out.h = 36 + 3 * Math.sqrt(Math.max(0, 1 - e * e)); out.m = STEEL; out.a = 0.9; return true; }
+    }
+    if (onTape && s > 0) {
+      const k = smooth(0, r.drop, s), h = COIL_H + (TAPE_FLAT - COIL_H) * k, e = Math.abs(q) / (TW / 2);
+      out.h = h + 0.5 * (1 - e * e) - (e > 0.9 ? (e - 0.9) * 6 : 0);
+      /* graduations: a minor tick every 6 px from the upper edge, a major every 30, a foot mark every 150 */
+      const sp = ((s % 6) + 6) % 6, major = (((s % 30) + 30) % 30) < 1.4, foot = (((s % 150) + 150) % 150) < 2.2;
+      const qq = q * (r.t[0] < 0 ? -1 : 1);
+      const lenT = foot ? 1.0 : major ? 0.62 : 0.3;
+      out.m = ((sp < 1.0 || major || foot) && (qq + TW / 2) < TW * lenT && Math.abs(q) < TW / 2 - 1.5) ? TICK : (r.gold ? TAPE_G : TAPE_S);
+      out.a = s; return true;
+    }
+    if (d < R) {
+      if (d < HUB) { out.h = 30 - (d > HUB - 2 ? (d - HUB + 2) : 0) + 0.25 * Math.sin(d * 1.7); out.m = STEEL; out.a = 0.45; return true; }
+      const w = (d - HUB) / 2.9, g = 0.5 + 0.5 * Math.cos(2 * Math.PI * w);
+      out.h = COIL_H - 0.55 * g * g - (d > R - 2 ? (d - R + 2) * 1.6 : 0);
+      out.m = r.gold ? COIL_G : COIL_S; out.a = d; return true;
+    }
+    return false;
+  }
+
+  const o = { h: 0, m: 0, a: 0 }, REELS = [[1, A], [2, B]];
+  for (let j = 0; j < H2; j++) for (let i = 0; i < W2; i++) {
+    const X = (i + 0.5) / 2, Y = (j + 0.5) / 2, k = j * W2 + i;
+    let hit = false, ri = 0;
+    for (const [n, r] of REELS) {
+      const dd = Math.hypot(X - r.c[0], Y - r.c[1]);
+      const ex = X - r.E[0], ey = Y - r.E[1], s = ex * r.t[0] + ey * r.t[1], q = ex * r.n[0] + ey * r.n[1];
+      if (dd < r.R + RIM1 + 2 || (s > -2 && Math.abs(q) < TW / 2 + 10)) { if (sampleReel(r, X, Y, o)) { hit = true; ri = n; break; } }
+    }
+    if (!hit) { const t = tread(X, Y); o.h = t; o.m = t > 0.2 ? LUG : FLOOR; o.a = t; }
+    HB[k] = o.h; MT[k] = o.m; AU[k] = o.a; RI[k] = ri;
+  }
+  /* honest: the gold materials are drawn only by the unsupervised reel */
+  for (let k = 0; k < MT.length; k++) if ((MT[k] === COIL_G || MT[k] === TAPE_G) && RI[k] !== 2) throw new Error("gold drawn outside the unsupervised tape");
+  const idx = (X, Y) => Math.min(H2 - 1, Math.floor(Y * 2)) * W2 + Math.min(W2 - 1, Math.floor(X * 2));
+
+  /* ---- albedo ---- */
+  const PAINT1 = Lc("#2c68cf"), PAINT2 = Lc("#2350b8"), SCUFF = Lc("#5f8fdc"), WORN = Lc("#c4cfdc");
+  const STL = Lc("#dde3ea"), STL_HI = Lc("#f4f8ff"), STL_SKY = Lc("#a9c9ef"), STL_IND = Lc("#9ea8cc");
+  const GLD = Lc("#E0956A"), GLD_HI = Lc("#ffd2b0"), GLD_LO = Lc("#b8683e");
+  const ENAM = Lc("#EDE6D6"), ENAM2 = Lc("#e2d8c4"), KNB = Lc("#4E5FA8"), TCK = Lc("#1d2558"), TCKR = Lc("#c23a2b");
+  const aniso = (X, Y, r) => { const th = Math.atan2(Y - r.c[1], X - r.c[0]); return Math.pow(Math.abs(Math.cos(th - thL)), 6); };
+  const albedo = (X, Y, m) => {
+    const k = idx(X, Y), r = RI[k] === 1 ? A : RI[k] === 2 ? B : null;
+    if (m === FLOOR) { let c = mix(PAINT1, PAINT2, fbm(X / 90, Y / 90)); c = mix(c, SCUFF, 0.35 * smooth(0.62, 0.9, fbm(X / 26 + 40, Y / 7 + 11))); return scl(c, 0.92 + 0.08 * vn(X * 0.9, Y * 0.9)); }
+    if (m === LUG) { const t = AU[k] / LH; let c = mix(PAINT1, WORN, keyMask(X, Y) * 0.42 * smooth(0.75, 0.98, t) * (0.4 + 0.6 * vn(X / 6, Y / 6))); return scl(c, 0.95 + 0.05 * vn(X, Y)); }
+    if (m === COIL_S) { const a = aniso(X, Y, r), w = 0.92 + 0.08 * vn(AU[k] * 0.7, 3); let c = mix(mix(STL_IND, STL_SKY, smooth(0, 0.5, a + 0.25 * fbm(X / 40, Y / 40))), STL, smooth(0.1, 0.6, a)); c = mix(c, STL_HI, smooth(0.55, 1, a)); return scl(c, w); }
+    if (m === COIL_G) { const a = aniso(X, Y, r), w = 0.9 + 0.1 * vn(AU[k] * 0.7, 5); let c = mix(GLD_LO, GLD, smooth(0, 0.45, a + 0.3)); c = mix(c, GLD_HI, smooth(0.6, 1, a)); return scl(c, w); }
+    if (m === TAPE_S) return scl(mix(STL, STL_HI, 0.25 + 0.2 * vn(AU[k] / 30, 1)), 0.95 + 0.05 * vn(X * 2, Y * 2));
+    if (m === TAPE_G) return scl(mix(GLD, GLD_HI, 0.12 + 0.12 * vn(AU[k] / 30, 2)), 0.95 + 0.05 * vn(X * 2, Y * 2));
+    if (m === TICK) return (((AU[k] % 150) + 150) % 150) < 2.2 ? TCKR : TCK;
+    if (m === FRAME) { let c = mix(ENAM, ENAM2, fbm(X / 30, Y / 30)); if (smooth(0.8, 0.86, fbm(X / 5 + 3, Y / 5 + 8)) > 0.5) c = mix(c, STL, 0.75); return c; }
+    if (m === STEEL) { const a = AU[k]; return scl(mix(STL, STL_HI, 0.3 * a + 0.2 * vn(X / 3, Y / 3)), 0.9); }
+    if (m === RIVET) return STL;
+    if (m === KNOB) return scl(KNB, 0.95 + 0.1 * vn(X / 4, Y / 4));
+    return PAINT1;
+  };
+
+  /* ---- the door light: a pane of key over the reels, the floor under the type in the shade of the door ---- */
+  const edge = (X) => 760 + (X - 540) * 0.1;
+  const keyMask = (X, Y) => 0.22 + 0.78 * (1 - smooth(edge(X) - 50, edge(X) + 70, Y));
+
+  const RL = TXLOOK.reliefLight();
+  const cut = TXBENCH.relief(cx, { ...RL, ambColor: Lc("#a7aef2"), x: 0, y: 0, w: 1080, h: 1350, scale: 2,
+    height: (X, Y) => HB[idx(X, Y)], material: (X, Y) => MT[idx(X, Y)], albedo, keyMask,
+    spec: { [FLOOR]: [0.12, 10], [LUG]: [0.7, 22], [COIL_S]: [1.3, 40], [COIL_G]: [0.9, 30], [TAPE_S]: [1.1, 36], [TAPE_G]: [0.8, 28],
+      [FRAME]: [0.35, 18], [STEEL]: [1.5, 50], [RIVET]: [1.4, 40], [KNOB]: [0.6, 30], [TICK]: [0.1, 8] },
+    ambient: 0.5, diffuse: 1.1, ao: 0.85, aoRadius: 6, shadow: 0.86, softness: 4, castLength: 160, dither: true, visBlur: 1, visSharp: [TICK] });
+  if (!cut || cut.w !== 2160 || cut.h !== 2700) throw new Error("the relief did not cover the frame");
+
+  [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 80 }); });
+  CH.seat(cx, { a: 0.42, fade: 140 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.36, height: 170 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

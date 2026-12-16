@@ -1,0 +1,252 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-15, frame 3 of 9, THREE QUARTERS OF THE ROUTE (c37 c38 c27). LOOK V2 explainer. A TXBENCH plan
+     material relief under the chassis key: the real counties from Collin and Denton down to Harris and Chambers, cut from
+     the committed assets/geo/tx-counties.topo.json through TXGeo's Texas Albers, as raised plates with engraved seams,
+     terracotta Blackland umber in the north warming to coastal gold and green in the south, the rivers from the gazetteer
+     cut in as blue channels and Galveston Bay and the Gulf a lower blue plane under the coast's wall. IKEA's route is a
+     schematic steel inlay through the five gazetteer towns (straight runs between them, never I-45's real path), and the
+     driver-out leg stands proud of it in dusk gold enamel, its length FIG.lane_miles on the inlay's FIG.ikea_route_miles
+     scale. Ivory headed pins stand at Baytown, Houston, Lancaster, Dallas and Frisco. The type sits low left, over the
+     quiet western counties the route leaves empty. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:640px; width:480px; text-align:left">The driver-out leg is 219 miles of IKEA's 292 mile route from Baytown to Frisco.</h1>
+<p class="dek" id="dek" data-follow="24" style="left:74px; width:470px; font-size:27px">That leg runs primarily along Interstate 45 between Kodiak's Houston and Dallas-area facilities. It is 75 percent of the route by distance.</p>
+<div class="lab plain" id="l-frisco" style="font-size:26px; padding:6px 18px 7px">Frisco</div>
+<div class="lab plain" id="l-dallas" style="font-size:26px; padding:6px 18px 7px">Dallas area</div>
+<div class="lab plain" id="l-houston" style="font-size:26px; padding:6px 18px 7px">Houston area</div>
+<div class="lab plain" id="l-baytown" style="font-size:26px; padding:6px 18px 7px">Baytown</div>
+<div class="lab plain" id="l-leg" style="font-size:26px; padding:6px 18px 7px"></div>
+<script>window.FIG = {"lane_miles": 219, "ikea_route_miles": 292, "driverless_share_of_route_pct": 75};</script>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/topojson-client.min.js"></script>
+<script src="@@ASSETS@@/js/txgazetteer.js"></script>
+<script src="@@ASSETS@@/js/txgeo.js"></script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txbench.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-15-emptyseat-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script>
+window.renderReady = (async () => {
+  const FIG = window.FIG;
+  /* HONEST. The share the art draws is FIG.lane_miles over FIG.ikea_route_miles, measured along the drawn inlay, and it
+   * must agree with the printed percent. */
+  if (Object.keys(FIG).sort().join() !== "driverless_share_of_route_pct,ikea_route_miles,lane_miles") throw new Error("frame 3 carries exactly three figures");
+  const SHARE = FIG.lane_miles / FIG.ikea_route_miles;
+  if (Math.round(SHARE * 100) !== FIG.driverless_share_of_route_pct) throw new Error("lane over route does not round to the printed percent");
+
+  const cx = await CH.bootFlat({ kicker: "The driver-out leg", counter: "03 / 09", src: "c37 c38 c27", fit: { min: 50, max: 64, maxLines: 5 } });
+  cx.scale(2, 2);
+  TX.reseed(CH.SEED + 3);
+  const L = TXLOOK.lin, F = (x, y, n) => TX.fbm2(x, y, { octaves: n || 2 });
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const smooth = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+
+  /* THE TYPE: one block low left, its foot clear of the claim ids */
+  const hook = document.getElementById("hook"), dek = document.getElementById("dek"), FOOT = 1178;
+  hook.style.top = "0px"; CH.follow();
+  const blockH = dek.getBoundingClientRect().bottom - hook.getBoundingClientRect().top;
+  hook.style.top = Math.round(FOOT - blockH) + "px"; CH.follow();
+
+  /* THE GEOGRAPHY: the committed county TopoJSON and the gazetteer's towns, through TXGeo's Texas Albers */
+  const topo = await (await fetch("@@ASSETS@@/geo/tx-counties.topo.json")).json();
+  const counties = TXGeo.counties(topo), state = TXGeo.outline(topo);
+  const proj = TXGeo.texasProjection(state, [[0, 0], [1080, 1350]]);
+  const raw = proj.txRaw;
+  const LL = { bay: TXGeo.place("Baytown"), hou: TXGeo.place("Houston"), lan: TXGeo.place("Lancaster"), dal: TXGeo.place("Dallas"), fri: TXGeo.place("Frisco") };
+  { const a = raw(LL.bay), b = raw(LL.fri), z = 905 / (a[1] - b[1]);
+    TXGeo.zoomTo(proj, state, LL.bay, [902, 1112], z); }
+  const P = {}; for (const k of ["bay", "hou", "lan", "dal", "fri"]) P[k] = proj(LL[k]);
+  const ORDER = ["bay", "hou", "lan", "dal", "fri"];
+  console.error("FRAME03 towns " + JSON.stringify(ORDER.map(k => P[k].map(Math.round))));
+
+  /* THE ROUTE, schematic: straight runs from town to town, Baytown to Frisco. Arc length along the drawn inlay. */
+  const segs = []; let Ltot = 0;
+  for (let k = 0; k < ORDER.length - 1; k++) { const a = P[ORDER[k]], b = P[ORDER[k + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]); segs.push({ a, b, l, s: Ltot }); Ltot += l; }
+  const atS = (s) => { for (const g of segs) if (s <= g.s + g.l + 1e-9) { const t = (s - g.s) / g.l; return [g.a[0] + (g.b[0] - g.a[0]) * t, g.a[1] + (g.b[1] - g.a[1]) * t]; } return P.fri; };
+  /* the gold leg: SHARE of the inlay's length, set centred on the run between the Houston and Lancaster pins */
+  const run = segs[1], legLen = SHARE * Ltot;
+  if (legLen > run.l) throw new Error("the leg is longer than the Houston to Lancaster run: " + legLen.toFixed(1) + " > " + run.l.toFixed(1));
+  const s0 = run.s + (run.l - legLen) / 2, s1 = s0 + legLen;
+  const G0 = atS(s0), G1 = atS(s1);
+  const drawnShare = Math.hypot(G1[0] - G0[0], G1[1] - G0[1]) / Ltot;
+  if (Math.abs(drawnShare - SHARE) > 1e-6) throw new Error("the drawn leg is " + drawnShare + " of the drawn route, FIG says " + SHARE);
+  if (Math.round(drawnShare * 100) !== FIG.driverless_share_of_route_pct) throw new Error("drawn share does not match the printed percent");
+  console.error("FRAME03 route " + Ltot.toFixed(1) + " px, leg " + legLen.toFixed(1) + " px, share " + drawnShare.toFixed(4) + ", ends trimmed " + ((run.l - legLen) / 2).toFixed(1) + " px from each pin");
+
+  /* RASTERS at device resolution */
+  const GW = 2160, GH = 2700, N = GW * GH;
+  const vis = counties.features.filter(f => { const b = d3.geoPath(proj).bounds(f); return b[1][0] > -40 && b[0][0] < 1120 && b[1][1] > -40 && b[0][1] < 1390; });
+  if (vis.length > 600) throw new Error("too many counties");
+  const names = vis.map(f => f.properties && f.properties.name);
+  for (const nm of ["Collin", "Denton", "Harris", "Chambers", "Dallas", "Navarro", "Freestone", "Leon", "Madison", "Walker", "Montgomery"]) if (names.indexOf(nm) < 0) throw new Error("county missing from the frame: " + nm);
+  const off = (draw) => { const c = document.createElement("canvas"); c.width = GW; c.height = GH; const g = c.getContext("2d"); g.scale(2, 2); draw(g); return g.getImageData(0, 0, GW, GH).data; };
+  const mIds = off(g => vis.forEach((f, k) => { g.fillStyle = "rgb(" + ((k + 1) & 255) + "," + ((k + 1) >> 8) + ",0)"; g.beginPath(); d3.geoPath(proj, g)(f); g.fill(); }));
+  const mSeam = off(g => { g.strokeStyle = "#fff"; g.lineWidth = 2.4; g.lineJoin = "round"; g.beginPath(); d3.geoPath(proj, g)(TXGeo.borders(topo)); g.stroke(); });
+  const RIVERS = ["Trinity River", "Elm Fork Trinity River", "West Fork Trinity River", "Brazos River", "Navasota River", "Neches River", "Angelina River", "Colorado River"];
+  const mRiv = off(g => { g.strokeStyle = "#fff"; g.lineJoin = "round"; g.lineCap = "round"; RIVERS.forEach((r, k) => { g.lineWidth = r.indexOf("Fork") >= 0 || r === "Navasota River" ? 3.2 : 4.4; g.beginPath(); d3.geoPath(proj, g)(TXGeo.river(r)); g.stroke(); }); });
+
+  const LAND = new Float32Array(N), CID = new Uint16Array(N), SEAM = new Float32Array(N), RIV = new Float32Array(N);
+  let land = 0;
+  for (let q = 0; q < N; q++) {
+    const a = mIds[q * 4 + 3]; LAND[q] = a > 127 ? 1 : 0; land += LAND[q];
+    CID[q] = a > 127 ? (mIds[q * 4] + 256 * mIds[q * 4 + 1]) : 0;
+    SEAM[q] = mSeam[q * 4 + 3] / 255; RIV[q] = mRiv[q * 4 + 3] / 255;
+  }
+  function blur(src, r) {
+    const tmp = new Float32Array(N), o = new Float32Array(N);
+    for (let y = 0; y < GH; y++) { let s = 0; const b = y * GW;
+      for (let x = -r; x <= r; x++) s += src[b + clamp(x, 0, GW - 1)];
+      for (let x = 0; x < GW; x++) { tmp[b + x] = s / (2 * r + 1); s += src[b + Math.min(GW - 1, x + r + 1)] - src[b + Math.max(0, x - r)]; } }
+    for (let x = 0; x < GW; x++) { let s = 0;
+      for (let y = -r; y <= r; y++) s += tmp[clamp(y, 0, GH - 1) * GW + x];
+      for (let y = 0; y < GH; y++) { o[y * GW + x] = s / (2 * r + 1); s += tmp[Math.min(GH - 1, y + r + 1) * GW + x] - tmp[Math.max(0, y - r) * GW + x]; } }
+    return o;
+  }
+  const SHORE = blur(blur(LAND, 5), 5), SEAMb = blur(SEAM, 2), RIVb = blur(RIV, 2);
+  console.error("FRAME03 counties " + vis.length + ", land share " + (land / N).toFixed(3));
+
+  /* distance from a point to a segment, and where along it */
+  const segD = (x, y, a, b) => { const vx = b[0] - a[0], vy = b[1] - a[1], l2 = vx * vx + vy * vy, t = clamp(((x - a[0]) * vx + (y - a[1]) * vy) / l2, 0, 1); return Math.hypot(x - a[0] - vx * t, y - a[1] - vy * t); };
+
+  /* HEIGHT AND MATERIAL, css px out of the bench */
+  const BEYOND = 9, WATER = 0, PLATE = 1, SEAMM = 2, RIVER = 3, STEEL = 4, GOLD = 5, PIN = 6, COLLAR = 7, WALL = 8;
+  const BASE = 11, LEG_W = 10.5, LEG_H = 16, INLAY_W = 7.6, PIN_R = 11.5, PIN_H = 23, COLLAR_R = 15;
+  const cOff = (id) => (((id * 2654435761) >>> 0) % 1000) / 1000;
+  const HB = new Float32Array(N), MT = new Uint8Array(N);
+  for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+    const q = j * GW + i, X = (i + 0.5) / 2, Y = (j + 0.5) / 2;
+    const sh = SHORE[q];
+    let h, m;
+    if (sh < 0.04 && Y > P.bay[1] - 30) {               /* the Gulf and Galveston Bay: a satin plane well under the coast */
+      h = 0.6 * F(X / 26, Y / 9, 2) + 0.25 * F(X / 5, Y / 3, 1); m = WATER;
+    } else if (sh < 0.04) {                            /* beyond the state line: a low plain plinth, no county drawn */
+      h = 3.2 + 0.3 * F(X / 40, Y / 40, 2) + 0.08 * F(X / 2, Y / 2, 1); m = BEYOND;
+    } else {
+      const t = smooth(0.04, 0.8, sh), id = CID[q];
+      h = BASE * Math.sqrt(t * (2 - t)) + t * (id ? 2.2 * cOff(id) : 0);
+      h += t * (0.7 * F(X / 140, Y / 140, 3) + 0.22 * F(X / 6, Y / 6, 2) + 0.08 * F(X / 1.6, Y / 1.6, 1));
+      m = t < 0.75 ? WALL : PLATE;
+      const sm = SEAMb[q]; if (sm > 0.04 && t > 0.6) { h -= 2.4 * Math.min(1, sm * 1.4); if (sm > 0.35) m = SEAMM; }
+      const rv = RIVb[q]; if (rv > 0.04 && t > 0.6) { h -= 3.2 * Math.min(1, rv * 1.3); if (rv > 0.3) m = RIVER; }
+    }
+    /* the route, near it only */
+    let dS = 1e9; for (const g of segs) dS = Math.min(dS, segD(X, Y, g.a, g.b));
+    if (dS < INLAY_W + 1.5) {
+      const plateH = h;
+      if (dS < INLAY_W) { h = Math.max(plateH, BASE - 0.8) - 0.6 + 0.6 * Math.sqrt(1 - (dS / INLAY_W) ** 2); m = STEEL; }
+      else h = Math.min(h, BASE - 1.4);                  /* the cut beside the inlay */
+    }
+    const dG = segD(X, Y, G0, G1);
+    if (dG < LEG_W + 2) {
+      if (dG < LEG_W) { const u = dG / LEG_W; h = BASE + 1.5 + LEG_H * Math.sqrt(1 - u * u) * (0.85 + 0.15 * (1 - u * u)); m = GOLD; }
+    }
+    for (const k of ORDER) {
+      const p = P[k], dp = Math.hypot(X - p[0], Y - p[1]);
+      if (dp < COLLAR_R) {
+        if (dp < PIN_R) { const u = dp / PIN_R; h = Math.max(h, BASE + PIN_H * 0.55 + PIN_H * 0.45 * Math.sqrt(1 - u * u)); m = PIN; }
+        else { const u = (dp - PIN_R) / (COLLAR_R - PIN_R); h = Math.max(h, BASE + 4.5 * Math.sqrt(1 - u * u)); m = m === GOLD && h < BASE + 4.5 ? GOLD : COLLAR; }
+      }
+    }
+    HB[q] = h; MT[q] = m;
+  }
+  const idx = (X, Y) => clamp(Math.floor(Y * 2), 0, GH - 1) * GW + clamp(Math.floor(X * 2), 0, GW - 1);
+
+  /* COLOUR. Blackland terracotta umber in the north, warming through ochre to coastal gold and green in the south; the
+   * water in the tone's cerulean; steel cool; the leg in the deck's dusk gold; ivory pin heads on nickel collars. */
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const sc = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+  const N1 = L("#a8462a"), N2 = L("#94382e"), N3 = L("#b85626");
+  const M1 = L("#8a5a2a"), M2 = L("#7a5530");
+  const S1 = L("#5f8f3c"), S2 = L("#4f8a48"), S3 = L("#3f8a5c");
+  const WA1 = L("#1f6fd0"), WA2 = L("#2f8fe0"), WA3 = L("#4fb0f0"), RI = L("#2c84de");
+  const ST1 = L("#c4d0de"), ST2 = L("#e9eff6"), GO = L("#E0956A"), GO2 = L("#f2a878"), BY = L("#7f78c0");
+  const IV = L("#f3ecdc"), NI = L("#aeb8c8"), SEAMC = L("#5a2a52");
+  const yN = P.dal[1] + 40, yS = P.hou[1] - 120;
+  const plateC = (X, Y, id) => {
+    const t = smooth(yN, yS, Y + 60 * F(X / 300, Y / 300, 2)), v = cOff(id + 7), w = cOff(id + 31);
+    const n = mix(mix(N1, N2, v * 0.6), N3, w * 0.45), mm = mix(M1, M2, v), s = mix(mix(S1, S2, v), S3, w * 0.5);
+    return t < 0.5 ? mix(n, mm, t * 2) : mix(mm, s, (t - 0.5) * 2);
+  };
+  const albedo = (X, Y, m) => {
+    const q = idx(X, Y), id = CID[q];
+    if (m === PLATE || m === WALL) {
+      let c = plateC(X, Y, id || 1);
+      const grain = 0.9 + 0.07 * F(X / 2.2, Y / 2.2, 1) + 0.05 * F(X / 18, Y / 11, 2);
+      if (m === WALL) c = sc(c, 0.86);
+      return sc(c, grain);
+    }
+    if (m === SEAMM) return mix(plateC(X, Y, id || 1), SEAMC, 0.55);
+    if (m === RIVER) return sc(RI, 0.95 + 0.08 * F(X / 3, Y / 3, 1));
+    if (m === WATER) { const d = smooth(0.0, 0.04, SHORE[q]); return sc(mix(mix(WA1, WA2, 0.5 + 0.5 * F(X / 160, Y / 90, 2)), WA3, 0.45 * d), 0.97 + 0.04 * F(X / 4, Y / 2, 1)); }
+    if (m === STEEL) return sc(mix(ST1, ST2, 0.5 + 0.5 * F(X / 3, Y / 40, 1)), 1);
+    if (m === GOLD) return sc(mix(GO, GO2, 0.2 + 0.1 * F(X / 30, Y / 30, 1)), 1.3);
+    if (m === PIN) return sc(IV, 0.98 + 0.03 * F(X / 3, Y / 3, 1));
+    if (m === COLLAR) return NI;
+    if (m === BEYOND) return sc(BY, 0.95 + 0.05 * F(X / 3, Y / 3, 1));
+    return N1;
+  };
+
+  /* the west the route leaves empty is where the type sits: the key reaches it a little less, the art stays coloured */
+  const hr = hook.getBoundingClientRect(), dr = dek.getBoundingClientRect();
+  const tx0 = Math.min(hr.left, dr.left), ty0 = hr.top, tx1 = Math.max(hr.right, dr.right), ty1 = dr.bottom;
+  const keyMask = (X, Y) => {
+    const dx = Math.max(0, tx0 - X, X - tx1), dy = Math.max(0, ty0 - Y, Y - ty1), d = Math.hypot(dx, dy);
+    return 0.8 + 0.2 * smooth(0, 160, d);
+  };
+
+  TXLOOK.sky2d(cx, { tone: CH.TONE });
+  const RL = TXLOOK.reliefLight(CH.TONE);
+  TXBENCH.relief(cx, { ...RL, x: 0, y: 0, w: 1080, h: 1350, scale: 2,
+    height: (X, Y) => HB[idx(X, Y)], material: (X, Y) => MT[idx(X, Y)], albedo, keyMask,
+    spec: { [WATER]: [0.5, 30], [PLATE]: [0.06, 8], [WALL]: [0.06, 8], [SEAMM]: [0.02, 4], [RIVER]: [0.5, 30], [STEEL]: [1.4, 60], [GOLD]: [1.4, 40], [BEYOND]: [0.05, 8], [PIN]: [0.9, 50], [COLLAR]: [1.3, 60] },
+    ambient: 0.55, diffuse: 1.05, ao: 0.75, aoRadius: 8, shadow: 0.8, softness: 3, castLength: 160, dither: true, visBlur: 1 });
+
+  /* the enamel's own sheen: a soft warm bloom hugging the raised leg, nowhere else */
+  { cx.save(); cx.globalCompositeOperation = "screen"; cx.filter = "blur(9px)"; cx.strokeStyle = "rgba(224,149,106,0.42)"; cx.lineWidth = 2 * LEG_W + 8; cx.lineCap = "round";
+    cx.beginPath(); cx.moveTo(G0[0], G0[1]); cx.lineTo(G1[0], G1[1]); cx.stroke(); cx.filter = "none"; cx.restore(); }
+
+  /* LABELS: the leg's ends as areas, the route's ends as towns, each pill set beside its own pin */
+  const pill = (id, at, dx, dy, anchor) => {
+    const el = document.getElementById(id), r = el.getBoundingClientRect();
+    const x = anchor === "left" ? at[0] + dx : anchor === "right" ? at[0] - dx - r.width : at[0] - r.width / 2 + dx;
+    el.style.left = Math.round(x) + "px"; el.style.top = Math.round(at[1] + dy - r.height / 2) + "px"; return el;
+  };
+  pill("l-frisco", TXGeo.mark(proj, "Frisco"), 26, 0, "left");
+  pill("l-dallas", TXGeo.mark(proj, "Dallas"), 26, 6, "left");
+  pill("l-houston", TXGeo.mark(proj, "Houston"), 0, 46, "center");
+  pill("l-baytown", TXGeo.mark(proj, "Baytown"), 10, -50, "center");
+  TXGeo.mark(proj, "Lancaster");
+  { const el = document.getElementById("l-leg"); el.textContent = FIG.lane_miles + " miles";
+    const mx = (G0[0] + G1[0]) / 2, my = (G0[1] + G1[1]) / 2, vx = G1[0] - G0[0], vy = G1[1] - G0[1], l = Math.hypot(vx, vy), nx = -vy / l, ny = vx / l;
+    const sgn = nx > 0 ? 1 : -1;   /* east of the leg, away from the type */
+    pill("l-leg", [mx + sgn * nx * 40, my + sgn * ny * 40], 0, 0, "left"); }
+
+  /* every pill stays inside the frame and off the type */
+  document.querySelectorAll(".lab").forEach(el => { const r = el.getBoundingClientRect();
+    if (r.left < 64 || r.right > 1016 || r.top < 120 || r.bottom > 1220) throw new Error(el.id + " leaves the safe frame: " + JSON.stringify([r.left, r.top, r.right, r.bottom].map(Math.round)));
+    if (!(r.right < tx0 || r.left > tx1 || r.bottom < ty0 || r.top > ty1)) throw new Error(el.id + " strikes the type"); });
+
+  CH.seat(cx, { sel: ".hook, .dek", a: 0.5, fade: 150 });
+  CH.seat(cx, { sel: ".dek", a: 0.3, fade: 70 });
+  CH.seat(cx, { sel: ".kick", a: 0.4, fade: 60 });
+  CH.seat(cx, { sel: ".count", a: 0.4, fade: 60 });
+  CH.seat(cx, { sel: ".src", a: 0.4, fade: 60 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.36, height: 170 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>
