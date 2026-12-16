@@ -227,7 +227,7 @@ claims: [c4, c27, c37]
 type:
   kicker: "The next lane"
   hook: "Drivers between Dallas and Houston now share the road with a cab nobody sits in."
-  dek: 'Kodiak''s driverless IKEA run happens every day between the Dallas-Fort Worth and Houston metropolitan areas. Before launch Kodiak said the lane would run along Interstate 45.'
+  dek: 'Kodiak''s driverless IKEA run happens every day between Dallas and Houston. Before launch Kodiak said the lane would run along Interstate 45.'
 job: "THE NEXT LANE. Feel that could be my car. Know this runs every day on the interstate Texans drive between Dallas and Houston. c4 c27. Figure interstate (the route shield's number, read from FIG). Picture: I-45 at road level from the left lane, the bluebonnet tractor and limestone van at speed three quarter front in the right lane, the empty seat and gold belt readable through the side glass, a pickup's rear quarter bleeding off left with its driver's head turned toward the truck."
 numerals:
 - value: '45'
@@ -323,7 +323,7 @@ accent: '#E0956A'
 claims: [c7, c40, c1]
 type:
   kicker: "No regulator named"
-  hook: "Kodiak says its own safety case was complete before launch."
+  hook: "Kodiak planned to close its own safety case before launch and now says it is complete."
   dek: 'The December 14th release names no regulator that reviewed it. Kodiak calls the case a structured argument supported by evidence.'
 job: "THE ARGUMENT IN PLACE OF A DRIVER. Know Kodiak says it completed its highway launch safety case, a structured argument supported by evidence, before launch, and the release names no regulator that reviewed it. c7 c40. Figure none beyond the frame's own count of nothing. Picture: a macro of the empty driver's seat cushion with the gold belt buckled across nothing, the buckle latched and the webbing flat over an empty seat, the dash and wheel soft behind. Absence scoped to the fetched December 14th release."
 numerals:
@@ -415,7 +415,7 @@ claims: [c9, c4]
 type:
   kicker: "Not one seat"
   hook: "Kodiak's driverless technology already runs in 37 trucks with no human aboard in an industrial application."
-  dek: 'Those trucks belong to an industrial application, separate from the IKEA lane between Dallas and Houston.'
+  dek: 'Those trucks run separate from the IKEA lane between Dallas and Houston.'
 job: "NOT ONE SEAT. Know Kodiak's driverless technology already runs in 37 trucks in an industrial application with no human aboard, off the highway. c9. Figure industrial_driverless_trucks (37 seats instanced from FIG). Picture: an axonometric field of 37 identical empty air ride seats on the explainer studio sweep, only the belts gold. No truck, no road, no place."
 numerals:
 - value: '37'

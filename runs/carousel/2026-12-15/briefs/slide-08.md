@@ -20,7 +20,7 @@ Type place suggested: top centre, on the sweep's back wall (yours to decide; the
 - kicker: `Not one seat`
 - counter: `08 / 09`
 - headline (verbatim): `Kodiak's driverless technology already runs in 37 trucks with no human aboard in an industrial application.`
-- dek (verbatim): `Those trucks belong to an industrial application, separate from the IKEA lane between Dallas and Houston.`
+- dek (verbatim): `Those trucks run separate from the IKEA lane between Dallas and Houston.`
 - claim ids (the `src` furniture): `c9 c4`
 
 Every sentence stays word for word. "drawn to illustrate" is not printed on this frame.

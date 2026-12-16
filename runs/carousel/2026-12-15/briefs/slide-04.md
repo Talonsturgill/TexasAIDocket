@@ -20,7 +20,7 @@ Type place suggested: top right, in the sky above the truck (yours to decide; th
 - kicker: `The next lane`
 - counter: `04 / 09`
 - headline (verbatim): `Drivers between Dallas and Houston now share the road with a cab nobody sits in.`
-- dek (verbatim): `Kodiak's driverless IKEA run happens every day between the Dallas-Fort Worth and Houston metropolitan areas. Before launch Kodiak said the lane would run along Interstate 45.`
+- dek (verbatim): `Kodiak's driverless IKEA run happens every day between Dallas and Houston. Before launch Kodiak said the lane would run along Interstate 45.`
 - claim ids (the `src` furniture): `c4 c27 c37`
 
 Every sentence stays word for word. "drawn to illustrate" is not printed on this frame.

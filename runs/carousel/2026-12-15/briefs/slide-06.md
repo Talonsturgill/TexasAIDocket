@@ -19,7 +19,7 @@ Type place suggested: bottom, over the seat cushion's falloff (yours to decide; 
 ## The copy (fixed)
 - kicker: `No regulator named`
 - counter: `06 / 09`
-- headline (verbatim): `Kodiak says its own safety case was complete before launch.`
+- headline (verbatim): `Kodiak planned to close its own safety case before launch and now says it is complete.`
 - dek (verbatim): `The December 14th release names no regulator that reviewed it. Kodiak calls the case a structured argument supported by evidence.`
 - claim ids (the `src` furniture): `c7 c40 c1`
 

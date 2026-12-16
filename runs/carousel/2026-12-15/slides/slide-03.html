@@ -234,7 +234,7 @@ window.renderReady = (async () => {
   pill("l-houston", TXGeo.mark(proj, "Houston"), 0, 46, "center");
   pill("l-baytown", TXGeo.mark(proj, "Baytown"), 10, -50, "center");
   TXGeo.mark(proj, "Lancaster");
-  { const el = document.getElementById("l-route"); el.textContent = FIG.ikea_route_miles + " miles"; const sm = [(P.fri[0] + P.dal[0]) / 2, (P.fri[1] + P.dal[1]) / 2]; pill("l-route", sm, 30, 0, "right"); }   /* on the steel stub, Frisco to Dallas */
+  { const el = document.getElementById("l-route"); el.textContent = FIG.ikea_route_miles + " mile route"; const sm = [(P.fri[0] + P.dal[0]) / 2, (P.fri[1] + P.dal[1]) / 2]; pill("l-route", sm, 30, 16, "right"); }   /* on the steel stub, Frisco to Dallas */
   { const el = document.getElementById("l-leg"); el.textContent = FIG.lane_miles + " miles";
     const mx = (G0[0] + G1[0]) / 2, my = (G0[1] + G1[1]) / 2, vx = G1[0] - G0[0], vy = G1[1] - G0[1], l = Math.hypot(vx, vy), nx = -vy / l, ny = vx / l;
     const sgn = nx > 0 ? 1 : -1;   /* east of the leg, away from the type */
