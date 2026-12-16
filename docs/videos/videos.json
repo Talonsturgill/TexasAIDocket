@@ -2,6 +2,24 @@
   "media_base": "https://raw.githubusercontent.com/Talonsturgill/TexasAIDispatch/main",
   "videos": [
     {
+      "id": "2026-12-16-who-climbs-your-steps",
+      "date": "2026-12-16",
+      "title": "Who climbs your steps",
+      "caption": "In Austin, Amazon is testing a boxy robot on four wheeled legs that climbs porch steps. It could carry the box to the door while the driver sorts the next stop.",
+      "video": "/runs/2026-12-16/dispatch.mp4",
+      "poster": "/runs/2026-12-16/poster.png",
+      "video_mobile": "/runs/2026-12-16/dispatch-720.mp4",
+      "poster_thumb": "/runs/2026-12-16/poster-540.jpg",
+      "county": "Travis",
+      "beat": "the-road",
+      "entities": [
+        "Amazon",
+        "Rivr",
+        "Austin",
+        "Travis County"
+      ]
+    },
+    {
       "id": "2026-12-11-skin-that-sorts-first",
       "date": "2026-12-11",
       "title": "Skin that sorts first",
