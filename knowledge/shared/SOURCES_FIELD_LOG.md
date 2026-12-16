@@ -2859,3 +2859,14 @@ and was read through `fetch_doc.py`.
 - **texamericascenter.com answers 403** to its board agenda PDF and resolution pages. tx-2026-0314 left unstamped.
 - **PUCT Interchange filing indexes for 58000 and 59550 gained filings on December 10th**, which moved the filing-count quotes the record carried. Both re-quoted.
 - **A reachability probe from this run requested one kgns.tv article page that the crawl registry disallows for this project.** It was a status probe, nothing was read or cited from it, and the record's kgns claim stays unverified. Recorded so the boundary breach is on file.
+
+## 2026-12-15
+
+- **webapi.legistar.com answered 403 to the re-verify fetcher again** for cityoflaredo, houstonisd, austintexas and cityofdallas. The by-hand browser User-Agent retry the December 11th run used was not made this run, so tx-2026-0037, 0053, 0115 and 0116 stay unstamped and go rotten on December 16th.
+- **TCEQ's pending permit page and the Crusoe notice PDF answered again** (`airpermits-pendingpermit-apps` and `182126-napd-english.pdf`). tx-2026-0063 and 0064 were read and stamped.
+- **techcrunch.com disallows this project in robots.txt for its article paths.** `fetch_doc` refused the December 14th Kodiak article, so its one-truck count can't be cited.
+- **The Granicus attachment host `granicus_production_attachments.s3.amazonaws.com` did not answer its robots.txt** (URLError), which the boundary reads as refusing. The Guadalupe County December 15th agenda was not read.
+- **The Texas Register's archive URLs (`/texreg/archive/December112026/index.html`) and `texreg.xml` now redirect to the SOS homepage.** The comment-window sweep could not read the Register this run; the route needs re-discovery.
+- **jacksboronewspapers.com answers 404** for the rescheduled hearing story cited by tx-2026-0269.
+- **Oncor's newsroom robots.txt did not answer** (RemoteDisconnected), read as refusing.
+- **ercot.com PDFs read cleanly through `fetch_doc`**, including the December 10th Batch Zero audit report.
