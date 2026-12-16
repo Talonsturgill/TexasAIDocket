@@ -1260,6 +1260,14 @@ def self_test() -> int:
     # 0.50 and "worth reading", and the deck spent five panel rounds on the repeat.
     items = record_items()
     ok(f"the record resolves for the rule ({len(items)} item(s))", bool(items))
+    # The replay reads tx-2026-0198 as no. 41 saw it on October 3rd: claims the record added later
+    # (the December 14th launch release, added 2026-12-15) cite documents no. 34 never could, and
+    # left in they dilute the same-documents share of a past decision below LIKELY.
+    if "tx-2026-0198" in items:
+        it98 = dict(items["tx-2026-0198"])
+        it98["claims"] = [c for c in it98.get("claims") or []
+                          if str(c.get("fetched") or "")[:10] <= "2026-10-03"]
+        items = {**items, "tx-2026-0198": it98}
     led = real_t or {"window_days": 30, "entries": []}
     by_date = {str(e.get("date"))[:10]: e for e in led.get("entries") or []}
     e41 = by_date.get("2026-10-03", {})
