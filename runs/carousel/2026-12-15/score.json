@@ -1,0 +1,197 @@
+{
+ "weighted_score": 7.396,
+ "judges": [
+  7.336,
+  7.626,
+  7.4
+ ],
+ "spread": 0.29,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.3,
+   "weight": 0.22,
+   "judges": [
+    7.3,
+    7.3,
+    7.3
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.5,
+   "weight": 0.12,
+   "judges": [
+    7.5,
+    7.5,
+    7.8
+   ]
+  },
+  "claim_integrity": {
+   "score": 7.8,
+   "weight": 0.2,
+   "judges": [
+    7.5,
+    8.5,
+    7.8
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.0,
+   "weight": 0.16,
+   "judges": [
+    7.0,
+    7.0,
+    6.8
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.3,
+   "weight": 0.1,
+   "judges": [
+    7.3,
+    7.5,
+    7.3
+   ]
+  },
+  "voice": {
+   "score": 7.3,
+   "weight": 0.1,
+   "judges": [
+    7.3,
+    7.5,
+    7.3
+   ]
+  },
+  "variety": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    8.0,
+    7.5
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": true,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The observer is a kit mannequin cropped at the left edge with his head cut off. Most of the frame is empty windscreen sky, the logbooks sit tiny at right, and the type rests on a blurred indigo wash rather than quiet the picture made.",
+     "fix": "Pull the camera back and lower it so the observer's head, both hands in his lap and the wheel rim fill the left half, with the dash and logbooks in the type's column as a lit foreground rather than sky."
+    },
+    {
+     "judge": 2,
+     "problem": "The mannequin observer is cropped at the left edge with his face out of frame. The upper-right half is empty pale sky. The headline and seven-line body sit on a heavy navy wash plate over the dashboard. The seven logbooks read as anonymous grey-green slabs at feed size.",
+     "fix": "Drop the camera to the passenger seat cushion height and push in so the observer's head in profile, both hands above the wheel rim and the logbook stack fill the frame. Then crop the sky to the top third and seat the headline there, with the body shortened to two lines, instead of on the wash."
+    },
+    {
+     "judge": 3,
+     "problem": "The safety observer is a mannequin-grade kit person, with a cropped faceless head under a pink cap and rubbery splayed hands. He is the largest object on the frame and reads as a primitive at 432 px. The logbook stack on the dash reads as unidentified green slabs.",
+     "fix": "Reframe from behind the passenger seat so the observer is a three-quarter-rear silhouette (shoulder, cap, forearm resting on the thigh), with the hands out of frame or in shadow. Give the dash logbooks visible spines and a contact shadow so they read as books."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Hardest planned frame, and it still reads as a stock kit tractor. The seats are flat blocks, the belts flat ribbons and the glass has no reflection. The pickup and its looking-over driver from the storyboard are absent, so 'share the road' has no second vehicle.",
+     "fix": "Model the near-lane pickup's rear quarter bleeding off the left edge with its driver's head turned toward the cab, and glaze the tractor's side glass with a sky reflection so the single gold driver's belt reads through it."
+    },
+    {
+     "judge": 2,
+     "problem": "Flat midday light with almost no contact shadow under the trailer tandems, so the rig sits on the concrete rather than in it. The planned pickup and driver are absent. A large blurred navy blob in the open sky carries the type.",
+     "fix": "Move the key low from camera left so the rig casts a long indigo shadow across the lanes, with tight contact under every tyre, and add the pickup's rear quarter bleeding off the left edge so the 'share the road' beat is drawn."
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The county plates are muddy brick red and olive, outside the cerulean and indigo spine. A violet gradient wash over the lower-left counties is a type plate. An unlabelled blue pin sits between the Frisco and 'Dallas area' pins.",
+     "fix": "Re-albedo the county plates in the explainer tone (ice blue and limestone plaster with indigo seams) so only the gold leg is warm, and either label the extra pin (Lancaster) or remove it so the two leg ends are the only pins near Dallas."
+    },
+    {
+     "judge": 3,
+     "problem": "The county plates are saturated brick red and olive fills that encode nothing. This is the only off-spine palette in the deck. One pin between Frisco and 'Dallas area' has no label.",
+     "fix": "Re-albedo the county plates to one tone family (limestone or straw with value-only variation), leaving the gold leg and the bay as the only saturated colours. Then label or remove the unlabeled Dallas pin."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The space between the front tyres is a flat indigo block with no axle or chassis. The roof fairing carries drawn grid seams, and the lit band at the tyres reads as a glow strip, not a cast shadow.",
+     "fix": "Model the front axle, chassis rails and fuel tank between the tyres, and replace the glow strip with a long low-sun cast shadow from each tyre down the lane."
+    },
+    {
+     "judge": 3,
+     "problem": "The front of the tractor is flat and toy-like: a square grille, a uniform blue cab, little road film. The empty seat behind the windscreen, which is the point of the frame, is lost in glare at feed size.",
+     "fix": "Drop the camera lower and to one side for a three-quarter front so the side glass shows the empty seat and its gold belt, as on slide 4. Cut the windscreen reflection, and lay road grime and a hard key-light edge on the hood."
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The diamond-plate tread runs at full contrast under the headline and body, and machine QA flags the dead lower third (45% craft density against 86% mid). The 'nearly 1,400 loads' pill floats with no object.",
+     "fix": "Lower the tread's height and contrast to a soft relief under the type band, run both tape tails down off the bottom edge to carry the lower third, and tie the 1,400 pill to the steel reel's tag, or drop it to the headline only."
+    },
+    {
+     "judge": 3,
+     "problem": "Machine QA reports a dead lower third (bottom 45% craft density). The figure pills 'more than 800,000' and 'approximately 300,000' have no unit, so a reader cannot tell miles from loads at a glance.",
+     "fix": "Run the two tape tails down past the reels into the type band so the bottom third carries metal. Add 'miles' to both pills."
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The gold belt is an unshaded flat ribbon hanging like a pole, and the lower-left foreground is a blank lilac box with no edge detail.",
+     "fix": "Model the belt as twisted webbing that drapes across the cushion with a contact shadow at the tongue, and crop or detail the lower-left console so the seat owns the bottom edge."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The right half behind the type is an out-of-focus blue smear with an unexplained pale rectangle at top right, a dead zone beside a strong left half.",
+     "fix": "Pull the dash and wheel rim into soft but readable shape behind the type column so the right half is cab interior rather than blur, and remove the floating pale rectangle."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 3,
+ "rounds": 3,
+ "rounds_source": "this module's own log of cards it has scored",
+ "at_cap": true,
+ "rung": null,
+ "shortfall": "at the round cap the finished deck ships at 7.396, 0.604 under the 8.0 top rung. Name that in the email and the run record",
+ "craft_floor": "capped",
+ "craft_note": "at the round cap the craft floor stands down. The art median 7.3 is under 8.5 and the deck ships as it is. Name it in the run record"
+}

@@ -1,0 +1,129 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "a drawn rule crosses the glyph band of 'Nobody sits in this driver's seat anymor' (canvas edge .pixels at 80,189.5 816x2.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass"
+      ],
+      "bands": [
+        0.5546,
+        0.6765,
+        0.6379
+      ],
+      "band_ratio": 1.0228
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.3508,
+        0.6555,
+        0.6415
+      ],
+      "band_ratio": 1.1591
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "console error: FRAME03 towns [[902,1112],[812,1108],[465,357],[453,306],[446,207]]",
+        "console error: FRAME03 route 1069.5 px, leg 802.1 px, share 0.7500, ends trimmed 12.6 px from each pin",
+        "console error: FRAME03 counties 132, land share 0.957",
+        "console error: TXBENCH: RELIEF {\"height_range\":46.58714979887009,\"materials\":12,\"cast_fraction\":0.1046093964334705,\"area\":1,\"render_ms\":5726.300000000745}"
+      ],
+      "bands": [
+        0.8782,
+        0.8508,
+        0.8162
+      ],
+      "band_ratio": 0.9637
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.4412,
+        0.7269,
+        0.8162
+      ],
+      "band_ratio": 1.221
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.3235,
+        0.4601,
+        0.5386
+      ],
+      "band_ratio": 1.2098
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.6702,
+        0.4622,
+        0.5368
+      ],
+      "band_ratio": 0.9663
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 71% of this slide's own average craft density (top 64% / mid 86% / bottom 45% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "console error: TXBENCH: RELIEF {\"height_range\":79.99886322021484,\"materials\":12,\"cast_fraction\":0.25450754458161867,\"area\":1,\"render_ms\":6351.299999999814}"
+      ],
+      "bands": [
+        0.6366,
+        0.8613,
+        0.4522
+      ],
+      "band_ratio": 0.7054
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.3487,
+        0.4076,
+        0.7978
+      ],
+      "band_ratio": 1.5031
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.3508,
+        0.6113,
+        0.6011
+      ],
+      "band_ratio": 1.1455
+    }
+  ],
+  "fails": 0,
+  "warns": 14,
+  "verdict": "WARN"
+}

@@ -1,0 +1,78 @@
+{
+ "lens": "craft",
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.3,
+   "why": "Bespoke LOOK V2 deck, read frame by frame. Strong: frame 1 (the empty seat fills about 60% of the frame, the white pleated cushion is the brightest mass, the gold belt is the only warm note, the interstate runs past the door). Frame 5 (a measured relief of paper-stack columns on a studio sweep; heights read 84.2, 86.3, 91.6, 93.6 and 96.2 against the 0 and 100 marks, true month spacing with a gap for May and June, an empty acrylic column at 100, indigo cast shadows). Frame 6 (macro of a buckled belt across an empty cushion, the idea made visible). Frame 8 (37 seats, counted 7+8+7+8+7, each with a cast shadow). Frame 9 (head-on tractor at dusk, empty seat behind the glass, saturated violet to peach, fills about 55% of the frame). Weaker: frame 2 (the observer is a mannequin with his head cropped at the left edge, the upper right is empty pale sky, the headline and body sit on a heavy navy wash plate over the dash, and the seven logbooks read as unexplained grey slabs). Frame 3 (the county relief is muddy brick red and olive, outside the cerulean and indigo spine; a violet wash over the lower-left counties acts as a type plate; an unlabelled blue pin sits between Frisco and the 'Dallas area' pin; the route is a straight schematic line). Frame 4 (a good three-quarter truck, but flat midday light, almost no contact shadow under the trailer tyres, the planned pickup and its driver are missing, and a large blurred navy blob in the sky carries the type). Frame 7 (the diamond plate is a high-frequency pattern that shows through the headline; machine QA flags the dead lower zone, bottom 45% against mid 86%; the 'nearly 1,400 loads' pill has no object attached). No frame is a template, but four lean on a wash plate, a missing element or busy ground, so the deck sits between the 7 and the 10 descriptors."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.5,
+   "why": "The spine holds: Fraunces, Manrope and JetBrains Mono on every frame, the same counter and site line, and a cerulean and indigo grade. The accent is dusk gold and means 'no human in the cab'. It appears as the belt on frames 1, 4, 6, 8 and 9, the driver-out leg on frame 3, and the copper 300,000-mile reel on frame 7. Frame 2 correctly has no accent. The storyboard declares three continuity devices: the seat motif evolving, a camera move around one tractor, and a value arc. The motif reads unprompted on the contact sheet. Faults: frame 3 sits outside the palette in brick and olive; frame 4 puts gold on two belts, the passenger's included; the red and white staff on frame 5 adds a second warm hue; frame 7's pills use cyan for both tallies, so the gold meaning does not reach the labels."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 8.5,
+   "why": "Every slide numeral (2019, 219, 292, 75, 45, 84, 86, 91, 93, 96, 100, 800,000, 1,400, 300,000, 37, 5th, 14th) is in figures.json, and each value traces to a quote in claims.json (c6, c9, c10, c27, c31, c34, c37, c38, c39, c41). All sources are Kodiak's own primary releases, and frame 9 and the caption say so. The 'no regulator' absence is scoped to 'the December 14th release'. Hedges are kept: 'more than', 'nearly', 'approximately', and 'planned driver-out leg' on frame 3. Small looseness: frame 5 says '86 percent in April' where c39 says 'through April'. On frame 3 the 'Dallas area' label sits on what the render log suggests is the Lancaster pin, and the leg is drawn at a forced 75% share on straight lines rather than along I-45. Both are labelled as areas, so this does not change what a reader believes."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 7.0,
+   "why": "Named: who (Kodiak, IKEA), where (Dallas to Houston, I-45, Baytown, Lancaster, Frisco), when (first run December 5th) and how readiness was judged (the company's own measure, frames 5 and 6). The stake is stated generally. Frame 4 says drivers 'share the road', but no Texas body, rule or action is named, and the reader is never told who could review a safety case or what they can do next. The cover's question ('who said the truck was ready?') is answered as 'Kodiak itself', which is the real point, but the deck stops there."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "The cover poses a question and frames 5 and 6 answer it, which is the turn. Frame 2 pays at once by contrasting the safety-driver years with the cover. Frame 4 largely repeats frame 1's fact (daily, Dallas to Houston) and could move or be cut without loss. Frame 8 is a side fact (an industrial site, off the lane). The close ties back to the cover's empty seat and to the source caveat."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "Measured and sceptical without doom: 'Every source in this deck is a Kodiak release.' Regional specificity in Lancaster, Baytown, Frisco and I-45. One flat line: frame 4's body ('Kodiak's driverless IKEA run happens every day between Dallas and Houston') restates frame 1 almost word for word. The press-release cadence of 'industrial application' on frame 8 also reads flat."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 8.0,
+   "why": "art_plan.json records the last three decks as grass and helicopter (December 11th), courtroom paper and brass (December 9th) and a lab robot hand (December 8th). This deck brings a cab interior, an interstate, a county relief, columns, reels and a seat field. The opening move, an empty seat with a question headline, is fresh. The explainer tone's blue studio sweep (frames 5 and 8) is the familiar move."
+  }
+ ],
+ "weighted_score": 7.626,
+ "hard_fails": [],
+ "ship": true,
+ "one_sentence_fix": "Rebuild frame 2 as a lower, tighter passenger-seat shot in which the observer's turned head, his hands resting with visible air above the wheel rim and the seven logbooks own the frame, crop the empty sky to a band at the top, and set the type in that windscreen sky instead of on a navy wash over the dash, so the deck's only human frame is as finished as the empty seat it is answering.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "problem": "The mannequin observer is cropped at the left edge with his face out of frame. The upper-right half is empty pale sky. The headline and seven-line body sit on a heavy navy wash plate over the dashboard. The seven logbooks read as anonymous grey-green slabs at feed size.",
+   "fix": "Drop the camera to the passenger seat cushion height and push in so the observer's head in profile, both hands above the wheel rim and the logbook stack fill the frame. Then crop the sky to the top third and seat the headline there, with the body shortened to two lines, instead of on the wash."
+  },
+  {
+   "slide": 3,
+   "problem": "The county plates are muddy brick red and olive, outside the cerulean and indigo spine. A violet gradient wash over the lower-left counties is a type plate. An unlabelled blue pin sits between the Frisco and 'Dallas area' pins.",
+   "fix": "Re-albedo the county plates in the explainer tone (ice blue and limestone plaster with indigo seams) so only the gold leg is warm, and either label the extra pin (Lancaster) or remove it so the two leg ends are the only pins near Dallas."
+  },
+  {
+   "slide": 7,
+   "problem": "The diamond-plate tread runs at full contrast under the headline and body, and machine QA flags the dead lower third (45% craft density against 86% mid). The 'nearly 1,400 loads' pill floats with no object.",
+   "fix": "Lower the tread's height and contrast to a soft relief under the type band, run both tape tails down off the bottom edge to carry the lower third, and tie the 1,400 pill to the steel reel's tag, or drop it to the headline only."
+  },
+  {
+   "slide": 4,
+   "problem": "Flat midday light with almost no contact shadow under the trailer tandems, so the rig sits on the concrete rather than in it. The planned pickup and driver are absent. A large blurred navy blob in the open sky carries the type.",
+   "fix": "Move the key low from camera left so the rig casts a long indigo shadow across the lanes, with tight contact under every tyre, and add the pickup's rear quarter bleeding off the left edge so the 'share the road' beat is drawn."
+  },
+  {
+   "slide": 6,
+   "problem": "The right half behind the type is an out-of-focus blue smear with an unexplained pale rectangle at top right, a dead zone beside a strong left half.",
+   "fix": "Pull the dash and wheel rim into soft but readable shape behind the type column so the right half is cab interior rather than blur, and remove the floating pale rectangle."
+  }
+ ]
+}
