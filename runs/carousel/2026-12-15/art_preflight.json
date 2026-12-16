@@ -6,8 +6,8 @@
     9
   ],
   "inputs": {
-    "slides/slide-01.html": "131f6a262e4f239478a0d9e181b89513090b60f30f74e8a4e3d51f4605ca31d1",
-    "render/slide-01.png": "60ed17704ae6e5c3f4ea2b41624210c3eca9af90967c01e93ba06a08cc6492a3",
+    "slides/slide-01.html": "aecb28c3ef87bff51da5d7b2d74d45c054d423db8f93709aeb2ac47674702d65",
+    "render/slide-01.png": "c9fafd20ffd8e2e15c76d5efad76a7d5b407d0a8508887e81733dc241f07fe78",
     "assets/js/deck/2026-12-15-emptyseat-bespoke.js": "2fec6fe9fbfcb8e5f916c80fd45c61cb42f93d7bbeb9b5f5660aa2296c804f5d",
     "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
     "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
@@ -19,45 +19,45 @@
     "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
     "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
     "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-    "slides/slide-04.html": "1c3b0822918be403392ad9bc6ed9440a80f6282eb1a7117f4e17a19532f64b22",
-    "render/slide-04.png": "04d6cb66fd3944179ea6b7bec78c39707d9a24d0e264441cd6fc347c648e1e80",
-    "slides/slide-09.html": "c7f4600f16ba220fe4596a854136d4bdbc0522294c97c385187bd1d633156eee",
-    "render/slide-09.png": "eeddea1abaabf65002a0c88d6e6c22abd6eb5952f996108f9f74dbae92362cc6"
+    "slides/slide-04.html": "650851d3d393015623c7f95ff10b066abec4ebec6c5937203fe0126712551f6d",
+    "render/slide-04.png": "7b8d544ff43cf7006363479e344840e6971eb5e0f3da558b106a75fa3d76a79b",
+    "slides/slide-09.html": "9ded640cd0ef77ae145b464c3620b1e4ca60d892218f0d8da09c4bf951d936f7",
+    "render/slide-09.png": "a4894b72288aeedfb257eb8a426e6476315b71ed6ded18c41d317c2a82a1355e"
   },
   "value_measurements": [
     {
       "frame": "slide-01.png",
-      "median_L": 31.5,
-      "mid": 0.414,
-      "dark": 0.05,
-      "grey_mid": 0.047,
-      "vivid": 0.78,
-      "median_C": 61.5
+      "median_L": 40.5,
+      "mid": 0.495,
+      "dark": 0.07,
+      "grey_mid": 0.104,
+      "vivid": 0.701,
+      "median_C": 57.1
     },
     {
       "frame": "slide-04.png",
-      "median_L": 50.9,
-      "mid": 0.652,
+      "median_L": 49.2,
+      "mid": 0.673,
       "dark": 0.031,
-      "grey_mid": 0.089,
-      "vivid": 0.507,
-      "median_C": 30.3
+      "grey_mid": 0.091,
+      "vivid": 0.527,
+      "median_C": 31.1
     },
     {
       "frame": "slide-09.png",
-      "median_L": 42.6,
-      "mid": 0.611,
-      "dark": 0.044,
-      "grey_mid": 0.004,
-      "vivid": 0.724,
-      "median_C": 49.9
+      "median_L": 41.1,
+      "mid": 0.541,
+      "dark": 0.033,
+      "grey_mid": 0.001,
+      "vivid": 0.772,
+      "median_C": 60.8
     }
   ],
   "review": {
     "decision": "accept",
     "inputs": {
-      "slides/slide-01.html": "131f6a262e4f239478a0d9e181b89513090b60f30f74e8a4e3d51f4605ca31d1",
-      "render/slide-01.png": "60ed17704ae6e5c3f4ea2b41624210c3eca9af90967c01e93ba06a08cc6492a3",
+      "slides/slide-01.html": "aecb28c3ef87bff51da5d7b2d74d45c054d423db8f93709aeb2ac47674702d65",
+      "render/slide-01.png": "c9fafd20ffd8e2e15c76d5efad76a7d5b407d0a8508887e81733dc241f07fe78",
       "assets/js/deck/2026-12-15-emptyseat-bespoke.js": "2fec6fe9fbfcb8e5f916c80fd45c61cb42f93d7bbeb9b5f5660aa2296c804f5d",
       "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
       "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
@@ -69,25 +69,25 @@
       "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
       "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
       "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-      "slides/slide-04.html": "1c3b0822918be403392ad9bc6ed9440a80f6282eb1a7117f4e17a19532f64b22",
-      "render/slide-04.png": "04d6cb66fd3944179ea6b7bec78c39707d9a24d0e264441cd6fc347c648e1e80",
-      "slides/slide-09.html": "c7f4600f16ba220fe4596a854136d4bdbc0522294c97c385187bd1d633156eee",
-      "render/slide-09.png": "eeddea1abaabf65002a0c88d6e6c22abd6eb5952f996108f9f74dbae92362cc6"
+      "slides/slide-04.html": "650851d3d393015623c7f95ff10b066abec4ebec6c5937203fe0126712551f6d",
+      "render/slide-04.png": "7b8d544ff43cf7006363479e344840e6971eb5e0f3da558b106a75fa3d76a79b",
+      "slides/slide-09.html": "9ded640cd0ef77ae145b464c3620b1e4ca60d892218f0d8da09c4bf951d936f7",
+      "render/slide-09.png": "a4894b72288aeedfb257eb8a426e6476315b71ed6ded18c41d317c2a82a1355e"
     },
     "frames": [
       {
         "slide": 1,
         "role": "cover",
-        "subject": "The empty driver's air ride seat seen from the open door, ice-white pleated back and cushion between rounded blue bolsters, a dusk gold belt from a B-pillar D ring across the empty cushion, the turned wheel at left, daylight sky and land through the far window, moulded vinyl panels behind.",
-        "visual_consequence": "Without the headline, an empty driver's seat with its belt hanging unworn across the cushion beside a wheel nobody holds; the white upholstery is the brightest mass and the gold belt the only warm element; the cover's question reads at feed size.",
-        "weakness": "A dashed dark hairline of unknown source crosses the right bolster, cushion and belt; the belt's lower end and tongue are hidden by the foreground block and it casts no shadow; the lower left is a saturated blue block with speckle noise; the B pillar and column carry stucco noise; the window shows land but no road.",
-        "repair": "Remove the hairline, bring the tongue into view with a contact shadow, replace the stucco noise with vinyl trim.",
+        "subject": "The empty driver's air ride seat in profile, facing the wheel. Its pleated white back and cushion sit between rounded blue bolsters and armrest on a chrome scissor pedestal. A thick gold belt drops from an anchor on the B pillar, down past the cushion edge, to a steel tongue lying over the ribbed floor mat. The turned purple wheel and column are at right. Through the open door, an interstate with lane lines, a concrete median barrier and a yellow edge line runs under daylight with straw land beyond. Blue moulded vinyl panels and a trim rail form the back wall.",
+        "visual_consequence": "Without the headline, a reader sees a truck seat with nobody in it, an unworn belt and a wheel nobody holds, while the interstate runs past the open door. The white cushion is the brightest mass and the gold belt the only warm element. The road through the door ties the empty seat to a moving truck at feed size.",
+        "weakness": "The belt is a flat, evenly lit ribbon with no thickness, twist or shading. It hangs almost vertically past the pillar like a pole and doesn't cross the cushion. The steel tongue hovers over the floor mat with no contact shadow (tile r3c2). The lower-left foreground is a blank lilac box, probably an armrest or console lid, with no edge detail (r3c1). The B pillar still carries coarse grey stucco noise (r2c2 left edge). The dashed hairline from the previous version is gone.",
+        "repair": "Shade the belt as webbing with a twist where it leaves the anchor, let it fall across the cushion, and seat the tongue on the cushion with a contact shadow.",
         "encoding_reads": true,
         "dominant_subject_finished": true,
         "feed_legible": true,
         "inputs": {
-          "slides/slide-01.html": "131f6a262e4f239478a0d9e181b89513090b60f30f74e8a4e3d51f4605ca31d1",
-          "render/slide-01.png": "60ed17704ae6e5c3f4ea2b41624210c3eca9af90967c01e93ba06a08cc6492a3",
+          "slides/slide-01.html": "aecb28c3ef87bff51da5d7b2d74d45c054d423db8f93709aeb2ac47674702d65",
+          "render/slide-01.png": "c9fafd20ffd8e2e15c76d5efad76a7d5b407d0a8508887e81733dc241f07fe78",
           "assets/js/deck/2026-12-15-emptyseat-bespoke.js": "2fec6fe9fbfcb8e5f916c80fd45c61cb42f93d7bbeb9b5f5660aa2296c804f5d",
           "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
           "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
@@ -104,10 +104,10 @@
       {
         "slide": 4,
         "role": "evidence",
-        "subject": "The bluebonnet tractor and limestone van, seen three quarter front from road level in the next lane, on a jointed concrete interstate with skip lines, a straw verge and live-oak mottes. Two empty seats with dusk-gold belts show through the windscreen.",
-        "visual_consequence": "The camera sits where a driver in the adjacent lane would, and the frame shows a full-size semi on the interstate with nobody in either seat. The gold belts are the only warm marks in the cab and read at feed size. The type sits top right in the sky band, clear of the truck.",
-        "weakness": "The windscreen has no glass reflection or tint, the seats are plain kit blocks and the belts are flat ribbons. The mirror pod is a blobby bell, and trailer tyre contact is weak. No second vehicle shows the sharing; the reader's viewpoint stands in for the other driver.",
-        "repair": "Glaze the windscreen with a sky reflection and tint, and make the driver's anchored belt the only gold. Optionally show a sliver of the reader's own hood or mirror in the near lane.",
+        "subject": "The bluebonnet tractor and limestone van, seen three quarter front from road level in the next lane. It runs on a jointed concrete interstate with skip lines, a yellow edge line, a straw verge and live-oak mottes. Two empty seats with gold belts show through the windscreen. The art is unchanged by eye from the accepted render.",
+        "visual_consequence": "The new headline says drivers between Dallas and Houston share the road with a cab nobody sits in. The camera stands where an adjacent driver would, and the semi on the road has nobody in either seat. The art draws no route shield or highway number, so the dek's hedged Interstate 45 wording is not contradicted. The type sits top right in the sky band, clear of the truck.",
+        "weakness": "The windscreen has no glass reflection or tint, the seats are plain kit blocks and the belts are flat ribbons. The accent sits on two belts, not one. The mirror pod is a blobby bell, the cylinder beside the hood has a smeared rust texture and trailer tyre contact is weak. No second vehicle shows the sharing.",
+        "repair": "Glaze the windscreen with a sky reflection and tint, and make the driver's anchored belt the only gold.",
         "encoding_reads": true,
         "dominant_subject_finished": true,
         "feed_legible": true,
@@ -123,17 +123,17 @@
           "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
           "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
           "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-          "slides/slide-04.html": "1c3b0822918be403392ad9bc6ed9440a80f6282eb1a7117f4e17a19532f64b22",
-          "render/slide-04.png": "04d6cb66fd3944179ea6b7bec78c39707d9a24d0e264441cd6fc347c648e1e80"
+          "slides/slide-04.html": "650851d3d393015623c7f95ff10b066abec4ebec6c5937203fe0126712551f6d",
+          "render/slide-04.png": "7b8d544ff43cf7006363479e344840e6971eb5e0f3da558b106a75fa3d76a79b"
         }
       },
       {
         "slide": 9,
         "role": "close",
-        "subject": "The bluebonnet tractor head-on from a low camera on the lane under a violet-to-peach dusk sky, chrome grille and bumper, white mirror sensor pods, the empty driver's seat with a single gold belt behind the windscreen, a barbed-wire fence and straw verge at left.",
-        "visual_consequence": "An empty truck comes toward the reader down an open lane at dusk, and the empty seat and gold belt read through the glass at feed size. One truck on an otherwise empty lane fits the dek without drawing a fleet or count, so the honesty rule holds.",
-        "weakness": "The roof fairing is a flat navy box with hairline seams, the windscreen is an open lit box with no glass reflection, the space between the front tyres is a near-black block, there is no tyre contact or long shadow, and the bumper reflection is a stretched smear.",
-        "repair": "Glaze the windscreen with a sky reflection, add indigo bounce under the chassis, and cast long low-sun tyre shadows onto the road ahead.",
+        "subject": "The bluebonnet tractor head-on and closer, from a low camera on the lane under a violet-to-peach dusk sky. It has a chrome grille, twin headlamps with amber markers, a chrome bumper with a warm reflection, white mirror sensor pods and chrome tanks. Through the windscreen, now glazed with diagonal sky streaks, the empty driver's seat and its belt sit behind the wheel. A barbed-wire fence and straw verge are at left, and a lit band crosses the road at the tyres with indigo asphalt in front.",
+        "visual_consequence": "An empty truck comes at the reader down an open lane at dusk. The glazed windscreen now reads as glass, and the empty seat still reads through it at feed size. The lit edge at the tyres with shade ahead gives 'first step' a threshold. One truck on an empty lane fits the dek's point that the releases give no truck count.",
+        "weakness": "The glass material also covers the roof fairing, so the top of the cab reads as a transparent glass box with grid lines, not painted bodywork (tiles r2c1 and r2c2 top). The reflection streaks make the belt behind the glass faint, a thin amber diagonal. The space between the front tyres is still a flat indigo block with no axle or chassis detail (r3c1). The lit band at the tyres reads as a glow strip rather than a cast shadow edge. The bumper reflection is a soft smear.",
+        "repair": "Give the roof fairing the painted bluebonnet clearcoat instead of glass, and model a front axle and chassis rails in place of the underbody block.",
         "encoding_reads": true,
         "dominant_subject_finished": true,
         "feed_legible": true,
@@ -149,8 +149,8 @@
           "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
           "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
           "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-          "slides/slide-09.html": "c7f4600f16ba220fe4596a854136d4bdbc0522294c97c385187bd1d633156eee",
-          "render/slide-09.png": "eeddea1abaabf65002a0c88d6e6c22abd6eb5952f996108f9f74dbae92362cc6"
+          "slides/slide-09.html": "9ded640cd0ef77ae145b464c3620b1e4ca60d892218f0d8da09c4bf951d936f7",
+          "render/slide-09.png": "a4894b72288aeedfb257eb8a426e6476315b71ed6ded18c41d317c2a82a1355e"
         }
       }
     ]
@@ -163,8 +163,8 @@
   },
   "frame_inputs": {
     "1": {
-      "slides/slide-01.html": "131f6a262e4f239478a0d9e181b89513090b60f30f74e8a4e3d51f4605ca31d1",
-      "render/slide-01.png": "60ed17704ae6e5c3f4ea2b41624210c3eca9af90967c01e93ba06a08cc6492a3",
+      "slides/slide-01.html": "aecb28c3ef87bff51da5d7b2d74d45c054d423db8f93709aeb2ac47674702d65",
+      "render/slide-01.png": "c9fafd20ffd8e2e15c76d5efad76a7d5b407d0a8508887e81733dc241f07fe78",
       "assets/js/deck/2026-12-15-emptyseat-bespoke.js": "2fec6fe9fbfcb8e5f916c80fd45c61cb42f93d7bbeb9b5f5660aa2296c804f5d",
       "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
       "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
@@ -189,8 +189,8 @@
       "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
       "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
       "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-      "slides/slide-04.html": "1c3b0822918be403392ad9bc6ed9440a80f6282eb1a7117f4e17a19532f64b22",
-      "render/slide-04.png": "04d6cb66fd3944179ea6b7bec78c39707d9a24d0e264441cd6fc347c648e1e80"
+      "slides/slide-04.html": "650851d3d393015623c7f95ff10b066abec4ebec6c5937203fe0126712551f6d",
+      "render/slide-04.png": "7b8d544ff43cf7006363479e344840e6971eb5e0f3da558b106a75fa3d76a79b"
     },
     "9": {
       "assets/js/deck/2026-12-15-emptyseat-bespoke.js": "2fec6fe9fbfcb8e5f916c80fd45c61cb42f93d7bbeb9b5f5660aa2296c804f5d",
@@ -204,8 +204,8 @@
       "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
       "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
       "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-      "slides/slide-09.html": "c7f4600f16ba220fe4596a854136d4bdbc0522294c97c385187bd1d633156eee",
-      "render/slide-09.png": "eeddea1abaabf65002a0c88d6e6c22abd6eb5952f996108f9f74dbae92362cc6"
+      "slides/slide-09.html": "9ded640cd0ef77ae145b464c3620b1e4ca60d892218f0d8da09c4bf951d936f7",
+      "render/slide-09.png": "a4894b72288aeedfb257eb8a426e6476315b71ed6ded18c41d317c2a82a1355e"
     }
   },
   "needs_review": []
