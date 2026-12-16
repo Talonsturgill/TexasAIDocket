@@ -208,5 +208,33 @@
       "render/slide-09.png": "db1acbb71e82b6ff82ba69dfffd65964314460033ad154abb7b4612a6b3d4861"
     }
   },
-  "needs_review": []
+  "needs_review": [],
+  "shipped_inputs": {
+    "slides/slide-01.html": "aecb28c3ef87bff51da5d7b2d74d45c054d423db8f93709aeb2ac47674702d65",
+    "slide-01.webp": "950a762230883fe0e21ca5eba45a825b295b54787890cc2a59ccb86083cc766c",
+    "slides/slide-04.html": "192f259ab3076c40b835d5b61bd8c91906bfe5c5ad2cff53a0a5f2fea11e7267",
+    "slide-04.png": "02cb37a13111940515b185a71e8eac2567bc22ee2989ecb1a8aa7f3f2bca8eca",
+    "slides/slide-09.html": "aadcabc892cb7e919be3175803a608e2626bdbdcf0c1825e11469cbc2b983877",
+    "slide-09.png": "db1acbb71e82b6ff82ba69dfffd65964314460033ad154abb7b4612a6b3d4861"
+  },
+  "encodings": [
+    {
+      "to": "slide-01.webp",
+      "to_sha256": "950a762230883fe0e21ca5eba45a825b295b54787890cc2a59ccb86083cc766c",
+      "from_sha256": "c9fafd20ffd8e2e15c76d5efad76a7d5b407d0a8508887e81733dc241f07fe78",
+      "psnr_db": 40.132
+    },
+    {
+      "to": "slide-04.png",
+      "to_sha256": "02cb37a13111940515b185a71e8eac2567bc22ee2989ecb1a8aa7f3f2bca8eca",
+      "from_sha256": "02cb37a13111940515b185a71e8eac2567bc22ee2989ecb1a8aa7f3f2bca8eca",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-09.png",
+      "to_sha256": "db1acbb71e82b6ff82ba69dfffd65964314460033ad154abb7b4612a6b3d4861",
+      "from_sha256": "db1acbb71e82b6ff82ba69dfffd65964314460033ad154abb7b4612a6b3d4861",
+      "psnr_db": 999.0
+    }
+  ]
 }
