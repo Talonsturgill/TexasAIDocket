@@ -1,0 +1,73 @@
+{
+ "lens": "reader",
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.3,
+   "why": "Vivid LOOK V2 frames, and each picture fits its own sentence. Strongest: slide 5 has five columns at true month spacing and true heights (84% top at y~895 and 96% at y~795 on a 0 to 100 staff, 0 at y~1625 and 100 at y~757), plus an empty acrylic column at 100. Slide 8 has exactly 37 seats with contact casts. Slide 4's tractor and van on the interstate is a real showstopper. Slide 1's empty seat with the slack gold belt reads at once. What holds it down: slide 2's safety observer is a mannequin-grade kit person, with a cropped faceless head, rubbery hands and an unreadable green slab stack on the dash. Slide 9's tractor front reads toy-like and flat, and the empty seat behind the windscreen is hard to find at feed size. Slide 3's relief uses saturated red and green county fills that encode nothing, and one pin between Frisco and 'Dallas area' has no label. Machine QA flags a dead lower third on slide 7, and its pills 'more than 800,000' and 'approximately 300,000' carry no unit."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.8,
+   "why": "The spine holds through the filmstrip: cerulean to indigo grade, Fraunces headlines, JetBrains counter and cite line, and a dusk gold accent that keeps one meaning (no human in the cab) on the belts of 1, 4, 6 and 8, the leg on 3 and the unsupervised reel on 7. Slide 2 correctly has no gold. The seat motif changes state from 1 (empty) to 2 (occupied), 4 (through glass), 6 (buckled on nothing), 8 (x37) and 9. One frame sits outside: slide 3's brick-red and olive county plates are the only off-palette field in the contact sheet."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.8,
+   "why": "Every figure traces. 219 and 292 come from c37/c38, with 75 computed half up in aggregates.json. The ARM series 84/86/91/93/96 comes from c39/c31/c41. 800,000, 1,400 and 300,000 come from c6/c10, each with its hedge ('more than', 'nearly', 'approximately') kept. 37 comes from c9. The absence on slide 6 is scoped to 'the December 14th release'. Slide 7 says honestly that the tallies' overlap is not stated. The quantifier 'Every source' names its set of five Kodiak URLs in quantifiers.json. One looser line: slide 8's body, 'Those trucks run separate from the IKEA lane between Dallas and Houston', is cited to c9 and c4, but neither quote says so. It is an inference from 'industrial application', and the run itself refused the Atlas and Permian adjacency. The sources are all corporate. The deck says so, which is honest, but no independent or official source checks Kodiak."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 6.8,
+   "why": "A Texan learns what happened and where: daily driverless IKEA runs since December 5th, about 219 miles mostly on I-45, part of the Baytown to Frisco route. They also learn that the only 'ready' verdict is Kodiak's own measure. But the cover asks 'who said the truck was ready?' and the answer stops at 'no regulator named'. The deck never says whether any Texas body has a role, never names the counties (the record item names Dallas and Harris), and gives the reader nothing to do or watch. The decision, the body and the deadline in the 10 descriptor are missing. The stake 'you share the road with it' (slide 4) is felt but general."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.3,
+   "why": "The cover question earns the swipe. Slide 2 pays at once with the driver since 2019. The turn lands at 5 and 6: the yardstick is Kodiak's own and no regulator is named. The close says every source is a Kodiak release. Cuttable: slide 4 restates slide 1 ('every day between Dallas and Houston') with a new picture and no new fact. Slide 8's 37 industrial trucks is a tangent its own body disowns ('separate from the IKEA lane')."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.3,
+   "why": "Clean and skeptical without doom. 'Nobody sits in this driver's seat anymore' and the caption's 'Every source here is Kodiak's own. So is the yardstick.' are good lines. I found no house-rule breaks: no colons, no banned words, 'don't'/'can't' forms. It is flat in places: 'Kodiak says' or 'Kodiak calls' opens or carries six of nine headlines. Apart from Lancaster, Baytown and Frisco, little of it reads as written from the I-45 corridor."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "The storyboard records explainer tone last used December 6th, a different topic (dedupe cleared 22 decks) and a mixed medium: cab interiors, a county relief, a column studio, tape reels on diamond plate and a seat field. The opening move, a question headline over an empty seat, is fresh. I did not open the last four decks' frames myself, so this does not reach 10."
+  }
+ ],
+ "weighted_score": 7.4,
+ "hard_fails": [],
+ "ship": true,
+ "one_sentence_fix": "Answer the cover's own question for a Texan: fetch the primary Texas source on whether a state agency must authorize a driverless commercial truck on I-45, and use it to replace slide 8's off-lane 37-truck tangent. Either name that body and what a reader can watch or file, or say in measured words that the fetched law gives it no review role. Then 'who said the truck was ready?' closes on a decider and not only on an absence.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "problem": "The safety observer is a mannequin-grade kit person, with a cropped faceless head under a pink cap and rubbery splayed hands. He is the largest object on the frame and reads as a primitive at 432 px. The logbook stack on the dash reads as unidentified green slabs.",
+   "fix": "Reframe from behind the passenger seat so the observer is a three-quarter-rear silhouette (shoulder, cap, forearm resting on the thigh), with the hands out of frame or in shadow. Give the dash logbooks visible spines and a contact shadow so they read as books."
+  },
+  {
+   "slide": 9,
+   "problem": "The front of the tractor is flat and toy-like: a square grille, a uniform blue cab, little road film. The empty seat behind the windscreen, which is the point of the frame, is lost in glare at feed size.",
+   "fix": "Drop the camera lower and to one side for a three-quarter front so the side glass shows the empty seat and its gold belt, as on slide 4. Cut the windscreen reflection, and lay road grime and a hard key-light edge on the hood."
+  },
+  {
+   "slide": 3,
+   "problem": "The county plates are saturated brick red and olive fills that encode nothing. This is the only off-spine palette in the deck. One pin between Frisco and 'Dallas area' has no label.",
+   "fix": "Re-albedo the county plates to one tone family (limestone or straw with value-only variation), leaving the gold leg and the bay as the only saturated colours. Then label or remove the unlabeled Dallas pin."
+  },
+  {
+   "slide": 7,
+   "problem": "Machine QA reports a dead lower third (bottom 45% craft density). The figure pills 'more than 800,000' and 'approximately 300,000' have no unit, so a reader cannot tell miles from loads at a glance.",
+   "fix": "Run the two tape tails down past the reels into the type band so the bottom third carries metal. Add 'miles' to both pills."
+  }
+ ]
+}

@@ -12,7 +12,7 @@ The Temple Planning and Zoning Commission has three data center items on its Aug
 - Comment closes: 2026-08-17
 - Take part: https://www.templetx.gov/datacenters
 
-- Last checked: 2026-12-11
+- Last checked: 2026-12-15
 
 ## Dates
 
@@ -61,6 +61,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-05 · The comment window closed on August 17th.
 - 2026-12-08 · The comment window closed on August 17th.
 - 2026-12-11 · The comment window closed on August 17th.
+- 2026-12-15 · The comment window closed on August 17th.
 
 ## Evidence
 

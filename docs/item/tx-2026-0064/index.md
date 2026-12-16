@@ -11,7 +11,7 @@ The Texas Commission on Environmental Quality's executive director finished tech
 - Public access: Write to the decider
 - Take part: https://www.tceq.texas.gov/downloads/permitting/air/bilingual/pending-permit-notices/182126-napd-english.pdf
 
-- Last checked: 2026-11-29
+- Last checked: 2026-12-15
 
 ## Dates
 
@@ -67,6 +67,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-09 · The commission's notice for Crusoe's Abilene power plant permit is still offline after the cyber incident, so the state of its comment period is unconfirmed.
 - 2026-12-10 · The notice for Crusoe's Abilene plant permit is still offline behind the commission's temporary page, so where its comment period stands is unconfirmed.
 - 2026-12-11 · TCEQ still does not serve the permit pages behind these facts, so the permit status is unconfirmed today.
+- 2026-12-15 · The preliminary decision notice for Crusoe's gas plant at the Abilene campus still names permits 182126, PSDTX1688 and GHGPSDTX263, with no final decision posted.
 
 ## Evidence
 

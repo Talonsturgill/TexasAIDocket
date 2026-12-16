@@ -2160,6 +2160,22 @@
       "evidence": "2026-12-11: frame 8 was re-commissioned from a drone macro to a gold ingot in round 3, all three judges named the ingot as a stock image that broke the accent, and the panel median fell from 7.446 in round 2 to 7.174 at the cap.",
       "confirmed": [],
       "contradicted": []
+    },
+    {
+      "id": "inspect-recomposition-before-keeping",
+      "learned": "2026-12-16",
+      "instinct": "Look at an artist's recomposed render at full size before keeping it, and revert to the accepted frame when the repair lands worse.",
+      "evidence": "2026-12-15 frame 4: a pickup recomposition at the render cap swamped the frame and hid the empty seat; reverted to round 1 art.",
+      "confirmed": [],
+      "contradicted": []
+    },
+    {
+      "id": "scope-prelaunch-quotes",
+      "learned": "2026-12-16",
+      "instinct": "State a company's pre-launch plan as what it said before launch, never in the present tense.",
+      "evidence": "2026-12-15 panel round 1: all three judges docked I-45 and 219 mile lines drawn from future-tense September quotes.",
+      "confirmed": [],
+      "contradicted": []
     }
   ]
 }

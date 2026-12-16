@@ -5,12 +5,12 @@ Staff of the Public Utility Commission of Texas asked for comments on November 5
 - Topic: data-centers
 - Decided by: Public Utility Commission of Texas (state-agency)
 - Where: Statewide
-- Status: open
+- Status: pending
 - Public access: Comment window open
 - Comment closes: 2026-12-14
 - Take part: https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59999&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending
 
-- Last checked: 2026-12-09
+- Last checked: 2026-12-15
 
 ## Dates
 
@@ -26,6 +26,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-07 · The staff proposal for one standard large load contract still sits in Project No. 59999, and the request for comments still sets December 14th, 2026 for a hearing request.
 - 2026-12-08 · The staff proposal for one standard large load contract is still open in Project No. 59999, and comments and hearing requests are still due December 14th, 2026.
 - 2026-12-09 · The staff proposal for one standard large load interconnection contract still reads as filed in Project No. 59999.
+- 2026-12-15 · The December 14th, 2026 deadline for comments and hearing requests has passed. The filing list in Project No. 59999 now carries comments from developers, power companies and members of the public, and the commission has not yet acted on the staff proposal.
 
 ## Evidence
 

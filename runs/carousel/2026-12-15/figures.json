@@ -1,0 +1,142 @@
+{
+ "_note": "Every value is extracted from a claim quote by compute.py, or computed from them by a stated rule.",
+ "release_date": {
+  "value": "2026-12-14",
+  "from": [
+   "c1"
+  ],
+  "basis": "date line of the Kodiak release"
+ },
+ "first_driverless_date": {
+  "value": "2026-12-05",
+  "from": [
+   "c3"
+  ],
+  "basis": "first driverless IKEA route, a Saturday"
+ },
+ "days_first_run_to_release": {
+  "value": 9,
+  "from": [
+   "c1",
+   "c3"
+  ],
+  "basis": "calendar days from the first driverless run to the release"
+ },
+ "lane_miles": {
+  "value": 219,
+  "from": [
+   "c27",
+   "c37"
+  ],
+  "basis": "driver-out leg along Interstate 45, miles, as printed"
+ },
+ "ikea_route_miles": {
+  "value": 292,
+  "from": [
+   "c38"
+  ],
+  "basis": "IKEA route Baytown distribution center to Frisco store, miles, as printed"
+ },
+ "driverless_share_of_route_pct": {
+  "value": 75,
+  "from": [
+   "c37",
+   "c38"
+  ],
+  "basis": "the driver-out leg over the whole IKEA route, whole percent, half up"
+ },
+ "ikea_loads_nearly": {
+  "value": 1400,
+  "from": [
+   "c6"
+  ],
+  "basis": "loads delivered carrying IKEA products, NEARLY"
+ },
+ "ikea_miles_more_than": {
+  "value": 800000,
+  "from": [
+   "c6"
+  ],
+  "basis": "miles driven carrying IKEA products, MORE THAN"
+ },
+ "unsupervised_miles_approx": {
+  "value": 300000,
+  "from": [
+   "c10"
+  ],
+  "basis": "unsupervised autonomous miles with no one in the cab, APPROXIMATELY"
+ },
+ "industrial_driverless_trucks": {
+  "value": 37,
+  "from": [
+   "c9"
+  ],
+  "basis": "trucks with Kodiak's driverless technology in an industrial application, no human aboard"
+ },
+ "lane_since_year": {
+  "value": 2019,
+  "from": [
+   "c34"
+  ],
+  "basis": "year Kodiak began hauling Dallas to Houston with safety drivers"
+ },
+ "years_with_driver": {
+  "value": 7,
+  "from": [
+   "c34",
+   "c1"
+  ],
+  "basis": "release year minus the year hauling began"
+ },
+ "arm_series": {
+  "value": [
+   {
+    "month": "February",
+    "pct": 84
+   },
+   {
+    "month": "April",
+    "pct": 86
+   },
+   {
+    "month": "July",
+    "pct": 91
+   },
+   {
+    "month": "August",
+    "pct": 93
+   },
+   {
+    "month": "September",
+    "pct": 96
+   }
+  ],
+  "from": [
+   "c39",
+   "c31",
+   "c41"
+  ],
+  "basis": "Autonomy Readiness Measure by month, percent, as printed"
+ },
+ "arm_target_pct": {
+  "value": 100,
+  "from": [
+   "c33"
+  ],
+  "basis": "the measure Kodiak said it would reach before launch"
+ },
+ "humans_in_cab_daily_run": {
+  "value": 0,
+  "from": [
+   "c4"
+  ],
+  "basis": "humans inside the cab on the daily IKEA run, per c4 'without a human inside the cab'"
+ },
+ "interstate": {
+  "value": 45,
+  "from": [
+   "c27"
+  ],
+  "basis": "the interstate the lane runs along, as printed"
+ }
+}

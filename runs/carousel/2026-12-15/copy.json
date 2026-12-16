@@ -1,0 +1,135 @@
+{
+ "date": "2026-12-15",
+ "carousel_no": 101,
+ "document_title": "Kodiak's driverless IKEA run between Dallas and Houston",
+ "_note": "Slide strings from the copywriter. Updated from each slide's own HTML after the art.",
+ "caption": "Nobody in the cab. IKEA freight in the trailer.\n\nKodiak AI says that is now its daily IKEA run between Dallas and Houston. The first ran Saturday, December 5th. Kodiak said the leg would run 219 miles, primarily along Interstate 45. It is part of IKEA's 292 mile route from Baytown to Frisco. Kodiak has hauled Dallas to Houston freight with safety drivers since 2019. It calls the launch its first step toward scaling long-haul driverless trucking.\n\nEvery source here is Kodiak's own. So is the yardstick. Its readiness measure is the share of its safety case materially complete. It read 96 percent at the end of September. On December 14th Kodiak said its highway launch safety case was complete. The release names no regulator that reviewed it.\n\nKodiak's releases don't say how many trucks run the lane. How many Kodiak cabs on that run sit empty this week?\n\n#KodiakAI #IKEA #Interstate45\n",
+ "first_comment": "Sources\nc1 Kodiak release dated December 14th https://kodiak.ai/news/kodiak-launches-driverless-highway-service-ikea\nc2 Daily commercial driverless highway service https://kodiak.ai/news/kodiak-launches-driverless-highway-service-ikea\nc3 First driverless IKEA route, December 5th https://kodiak.ai/news/kodiak-launches-driverless-highway-service-ikea\nc4 Daily driverless operations for IKEA, no human in the cab https://kodiak.ai/news/kodiak-launches-driverless-highway-service-ikea\nc6 IKEA loads and miles https://kodiak.ai/news/kodiak-launches-driverless-highway-service-ikea\nc7 Highway launch safety case completed https://kodiak.ai/news/kodiak-launches-driverless-highway-service-ikea\nc9 Driverless trucks in an industrial application https://kodiak.ai/news/kodiak-launches-driverless-highway-service-ikea\nc10 Unsupervised miles with no one in the cab https://kodiak.ai/news/kodiak-launches-driverless-highway-service-ikea\nc12 First step toward scaling long-haul driverless trucking https://kodiak.ai/news/kodiak-launches-driverless-highway-service-ikea\nc27 Dallas to Houston lane along Interstate 45 https://kodiak.ai/news/kodiak-names-dallas-houston-driverless-launch-lane\nc29 Lancaster to Houston without human intervention https://kodiak.ai/news/kodiak-names-dallas-houston-driverless-launch-lane\nc30 Safety observer never touched the wheel https://kodiak.ai/news/kodiak-names-dallas-houston-driverless-launch-lane\nc31 Readiness measure at the end of August https://kodiak.ai/news/kodiak-names-dallas-houston-driverless-launch-lane\nc32 What the readiness measure counts https://kodiak.ai/news/kodiak-names-dallas-houston-driverless-launch-lane\nc33 Expected to reach the full measure by year end https://kodiak.ai/news/kodiak-names-dallas-houston-driverless-launch-lane\nc34 Safety drivers on the route since 2019 https://kodiak.ai/news/kodiak-names-dallas-houston-driverless-launch-lane\nc37 Driver-out leg along Interstate 45 https://kodiak.ai/news/ikea-driverless-launch-partner\nc38 IKEA route Baytown to Frisco https://kodiak.ai/news/ikea-driverless-launch-partner\nc39 Readiness measure February to July https://kodiak.ai/news/driverless-long-haul-on-track-arm-93\nc40 Plan to close the safety case before launch https://kodiak.ai/news/kodiak-names-dallas-houston-driverless-launch-lane\nc41 Readiness measure at the end of September https://kodiak.ai/news/autonomy-readiness-96-driverless-long-haul-launch\nFull record https://texasaidocket.com/item/tx-2026-0198/\n",
+ "slides": {
+  "S1": {
+   "n": 1,
+   "kicker": "Nobody in the seat",
+   "headline": "Nobody sits in this driver's seat anymore, so who said the truck was ready?",
+   "body": "Kodiak says it now runs a daily driverless service for IKEA between Dallas and Houston with no human inside the cab. The first run was Saturday, December 5th.",
+   "claims": [
+    "c4",
+    "c3",
+    "c2"
+   ],
+   "labels": [],
+   "file": "slide-01.html",
+   "cite": "c4 c3 c2"
+  },
+  "S2": {
+   "n": 2,
+   "kicker": "A driver since 2019",
+   "headline": "Kodiak hauled freight on the Dallas to Houston route with safety drivers in the cab since 2019.",
+   "body": "Ahead of launch, Kodiak said its trucks were completing deliveries between its Lancaster hub and Houston without human intervention. The safety observer never touched the wheel.",
+   "claims": [
+    "c34",
+    "c29",
+    "c30"
+   ],
+   "labels": [],
+   "file": "slide-02.html",
+   "cite": "c34 c29 c30"
+  },
+  "S3": {
+   "n": 3,
+   "kicker": "The driver-out leg",
+   "headline": "Kodiak's planned driver-out leg is 219 miles of IKEA's 292 mile route from Baytown to Frisco.",
+   "body": "Kodiak said that leg would run primarily along Interstate 45 between its Houston and Dallas-area facilities. It is 75 percent of the route by distance.",
+   "claims": [
+    "c37",
+    "c38",
+    "c27"
+   ],
+   "labels": [],
+   "file": "slide-03.html",
+   "cite": "c37 c38 c27"
+  },
+  "S4": {
+   "n": 4,
+   "kicker": "The next lane",
+   "headline": "Drivers between Dallas and Houston now share the road with a cab nobody sits in.",
+   "body": "Kodiak's driverless IKEA run happens every day between Dallas and Houston. Before launch Kodiak said the lane would run along Interstate 45.",
+   "claims": [
+    "c4",
+    "c27",
+    "c37"
+   ],
+   "labels": [],
+   "file": "slide-04.html",
+   "cite": "c4 c27 c37"
+  },
+  "S5": {
+   "n": 5,
+   "kicker": "The yardstick",
+   "headline": "Kodiak's own readiness measure went from 84 percent in February to 96 percent in September.",
+   "body": "The measure is the share of its safety case materially complete. It read 86 percent in April, 91 in July and 93 in August. Kodiak expected to reach 100 percent.",
+   "claims": [
+    "c39",
+    "c41",
+    "c31",
+    "c32",
+    "c33"
+   ],
+   "labels": [],
+   "file": "slide-05.html",
+   "cite": "c39 c41 c31 c32 c33"
+  },
+  "S6": {
+   "n": 6,
+   "kicker": "No regulator named",
+   "headline": "Kodiak planned to close its own safety case before launch and now says it is complete.",
+   "body": "The December 14th release names no regulator that reviewed it. Kodiak calls the case a structured argument supported by evidence.",
+   "claims": [
+    "c7",
+    "c40",
+    "c1"
+   ],
+   "labels": [],
+   "file": "slide-06.html",
+   "cite": "c7 c40 c1"
+  },
+  "S7": {
+   "n": 7,
+   "kicker": "The miles behind it",
+   "headline": "Kodiak says it has driven more than 800,000 miles and delivered nearly 1,400 loads carrying IKEA products.",
+   "body": "A separate tally counts approximately 300,000 unsupervised autonomous miles with no one in the cab. The release does not say how the tallies overlap.",
+   "claims": [
+    "c6",
+    "c10"
+   ],
+   "labels": [],
+   "file": "slide-07.html",
+   "cite": "c6 c10"
+  },
+  "S8": {
+   "n": 8,
+   "kicker": "Not one seat",
+   "headline": "Kodiak's driverless technology already runs in 37 trucks with no human aboard in an industrial application.",
+   "body": "Those trucks run separate from the IKEA lane between Dallas and Houston.",
+   "claims": [
+    "c9",
+    "c4"
+   ],
+   "labels": [],
+   "file": "slide-08.html",
+   "cite": "c9 c4"
+  },
+  "S9": {
+   "n": 9,
+   "kicker": "The first step",
+   "headline": "Kodiak calls the IKEA launch its first step toward scaling long-haul driverless trucking.",
+   "body": "Every source in this deck is a Kodiak release. Those releases don't say how many trucks run the lane.",
+   "claims": [
+    "c12",
+    "c1"
+   ],
+   "labels": [],
+   "file": "slide-09.html",
+   "cite": "c12 c1"
+  }
+ }
+}

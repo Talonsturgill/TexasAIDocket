@@ -9,7 +9,7 @@ Two Project Hyper data center buildings were registered with the Texas Departmen
 - Public access: Write to the decider
 - Take part: https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027002494
 
-- Last checked: 2026-12-10
+- Last checked: 2026-12-15
 
 ## Dates
 
@@ -23,6 +23,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-04 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-12-07 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-12-10 · Both Project Hyper buildings in Kent County still read as registered by the Spur DC Owner companies, with no change to either record.
+- 2026-12-15 · The state registrations of the two Project Hyper buildings in Kent County still read as filed.
 
 ## Evidence
 

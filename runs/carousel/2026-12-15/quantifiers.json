@@ -1,0 +1,20 @@
+{
+ "note": "Every universal this deck prints, and the set it ranges over.",
+ "quantifiers": [
+  {
+   "phrase": "Every source",
+   "about": "the sources this deck, its caption and its web edition cite",
+   "from_items": [
+    "tx-2026-0198"
+   ],
+   "set": [
+    "https://kodiak.ai/news/autonomy-readiness-96-driverless-long-haul-launch",
+    "https://kodiak.ai/news/driverless-long-haul-on-track-arm-93",
+    "https://kodiak.ai/news/ikea-driverless-launch-partner",
+    "https://kodiak.ai/news/kodiak-launches-driverless-highway-service-ikea",
+    "https://kodiak.ai/news/kodiak-names-dallas-houston-driverless-launch-lane"
+   ],
+   "why": "Every claim in claims.json that reached a published surface was fetched from one of these Kodiak AI pages; the TechCrunch and Granicus findings were refused and appear nowhere. The 75 percent share is computed by compute.py from two of those figures and is labeled as computed in the web edition."
+  }
+ ]
+}

@@ -11,7 +11,7 @@ The University of Texas Medical Branch at Galveston contracted in December 2024 
 - Public access: Public meeting
 - Take part: https://www.utsystem.edu/board-of-regents/meetings/board-meeting-2026-08-12
 
-- Last checked: 2026-12-11
+- Last checked: 2026-12-15
 
 ## Dates
 
@@ -61,6 +61,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-05 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-12-08 · The Regents' record of the UTMB generative AI platform amendment still reads as quoted, and no further amendment has been posted.
 - 2026-12-11 · Checked and unchanged. Still pending, with no dated movement.
+- 2026-12-15 · The UT System Regents record of the UTMB generative AI platform amendment still reads as quoted, with no later amendment posted.
 
 ## Evidence
 

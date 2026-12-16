@@ -1,0 +1,73 @@
+{
+ "lens": "integrity",
+ "criteria": [
+  {
+   "name": "artwork_craft",
+   "weight": 0.22,
+   "score": 7.3,
+   "why": "Most frames are bespoke, lit and data-true. On slide 5 I measured the drawn column tops against the 0 to 100 staff (y about 1625 to 757 at display scale) and they read about 0.84, 0.86, 0.91, 0.93 and 0.96. The Feb-Apr-Jul spacing is even per month (about 102 px a month). On slide 7 the wound-tape diameter ratio is about 1.62 against the 1.633 that equal area needs. Slide 3 is a real relief (height_range 46.6, 12 materials, cast_fraction 0.105), with the leg drawn at a share of exactly 0.7500. Slide 8's seat field and slide 6's macro buckle are strong single images. Weaknesses: slide 2's observer is a kit mannequin cropped at the left edge, and the frame is mostly windscreen sky with the type on a blurred indigo wash. Slide 4 is a stock kit tractor with flat block seats and flat belts. The pickup with its driver looking over, promised in the storyboard, isn't in the render, so 'share the road' has no second vehicle. On slide 9 the underbody is a flat indigo block and the fairing has drawn grid seams (preflight names both and they are still visible). On slide 1 the belt is a flat ribbon and the lower-left foreground is a blank lilac box. Machine QA warns that slide 7 is top-loaded (bottom band 0.45)."
+  },
+  {
+   "name": "deck_coherence",
+   "weight": 0.12,
+   "score": 7.5,
+   "why": "The spine holds: v2 explainer cerulean and indigo, Fraunces, Manrope and JetBrains Mono on every frame, the NN / 09 counter, the site line, and claim ids at bottom left. The dusk gold accent keeps one meaning throughout (slack belt on 1, latched belt on 6, the driver-out leg on 3, the unsupervised reel on 7, the 37 belts on 8, the seats seen through glass on 4 and 9), and slide 2 correctly carries no gold. The seat motif changes state from 1 through 9 and the story runs in order. The frame sitting outside is slide 3: its rust, olive and brick county palette is the only warm-earth field in a cerulean deck. Slide 5's red and white surveyor staff adds a second warm hue that competes with the accent."
+  },
+  {
+   "name": "claim_integrity",
+   "weight": 0.2,
+   "score": 7.5,
+   "why": "Every numeral traces. 219, 292, 84, 86, 91, 93, 96, 100, 800,000, 1,400, 300,000, 37, 2019, 45, 5th and 14th are all in claims.json quotes or figures.json. The 75 percent (219/292 = 0.75) is computed in compute.py and listed in aggregates.json, and the Saturday, December 5th weekday checks. Hedges are carried faithfully ('more than', 'nearly', 'approximately', 'planned', 'Kodiak said ... would'). The deck discloses that every source is Kodiak's own (slide 9, caption, quantifiers.json set of 5 kodiak.ai URLs, which matches first_comment). Docked for two lines looser than their sources. (1) Slide 8 dek: 'Those trucks run separate from the IKEA lane between Dallas and Houston.' Neither cited claim says this. c9 says only '37 trucks that operate in an industrial application', and c4 doesn't mention them. It is an inference, a likely one, stated as fact. The web edition's 'Off the highway' is the same inference. (2) Slide 4 states a company claim as unattributed fact twice: headline 'Drivers between Dallas and Houston now share the road with a cab nobody sits in' and dek 'Kodiak's driverless IKEA run happens every day'. Slide 1 and the caption keep 'Kodiak says'. The absence claims ('names no regulator' on slide 6 and in the caption, 'don't say how many trucks run the lane' on slide 9 and in the caption, 'does not say how the tallies overlap' on slide 7) are scoped to named releases, but they rest on the run's own reading, and I had no fetch tool to re-verify them."
+  },
+  {
+   "name": "story_and_stakes",
+   "weight": 0.16,
+   "score": 7.0,
+   "why": "A Texan learns what happened (daily driverless IKEA freight with no human in the cab, slides 1 and 4), who (Kodiak), where (Interstate 45, Lancaster, Houston, Baytown to Frisco, slide 3) and when (December 5th, December 14th release). The deck's real stake is that the only readiness yardstick is the company's own and no reviewer is named (slides 5 and 6). It is stated as an absence: no body is named as having decided anything. There is also no next step or deadline a reader could act on. The caption's closing question ('How many Kodiak cabs on that run sit empty this week?') is a prompt, not an action."
+  },
+  {
+   "name": "sequence_and_momentum",
+   "weight": 0.1,
+   "score": 7.3,
+   "why": "The cover's 'who said the truck was ready?' sets up a question that slides 5 and 6 answer: the company's own yardstick, and a safety case with no regulator named. That is a genuine turn. Slide 2 pays off the cover at once (a person in that seat since 2019), and slide 9 lands the disclosure about sources. Slide 4 largely restates slide 1 ('every day between Dallas and Houston' again). Slide 8 is the most cuttable frame, an off-lane fleet fact whose only tie to the lane is the unsourced 'separate' line."
+  },
+  {
+   "name": "voice",
+   "weight": 0.1,
+   "score": 7.3,
+   "why": "The copy is clean and skeptical without doom, and it hits the house rules: no colons, no dashes, 'don't', no banned words, no year on December dates. It is regionally specific (Lancaster hub, Baytown distribution center, Frisco store, I-45). A few lines are flat or repetitive: 'Kodiak calls the IKEA launch its first step toward scaling long-haul driverless trucking' is a company phrase used as a headline on slide 9 and in the caption. The caption's 'Kodiak said the leg would run 219 miles' uses 'the leg' before any leg has been introduced."
+  },
+  {
+   "name": "variety",
+   "weight": 0.1,
+   "score": 7.5,
+   "why": "The art plan sets this deck apart from Dec 8th (lab robot hand), Dec 9th (courtroom paper and brass) and Dec 11th (grass, smoke, helicopter): truck cab interiors, a county relief, machined columns and a seat field, in explainer tone (last run Dec 6th per the storyboard). The opening move, a hero object in an empty interior with a question headline, is a familiar one."
+  }
+ ],
+ "weighted_score": 7.336,
+ "hard_fails": [],
+ "ship": true,
+ "one_sentence_fix": "Hold every line to its quote: replace slide 8's unsourced 'Those trucks run separate from the IKEA lane' with what c9 actually says (or a scoped 'The release doesn't say where those trucks run'), and attribute slide 4's headline and dek ('Kodiak says ...') so no company claim reads as an observed fact.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 4,
+   "problem": "Hardest planned frame, and it still reads as a stock kit tractor. The seats are flat blocks, the belts flat ribbons and the glass has no reflection. The pickup and its looking-over driver from the storyboard are absent, so 'share the road' has no second vehicle.",
+   "fix": "Model the near-lane pickup's rear quarter bleeding off the left edge with its driver's head turned toward the cab, and glaze the tractor's side glass with a sky reflection so the single gold driver's belt reads through it."
+  },
+  {
+   "slide": 2,
+   "problem": "The observer is a kit mannequin cropped at the left edge with his head cut off. Most of the frame is empty windscreen sky, the logbooks sit tiny at right, and the type rests on a blurred indigo wash rather than quiet the picture made.",
+   "fix": "Pull the camera back and lower it so the observer's head, both hands in his lap and the wheel rim fill the left half, with the dash and logbooks in the type's column as a lit foreground rather than sky."
+  },
+  {
+   "slide": 9,
+   "problem": "The space between the front tyres is a flat indigo block with no axle or chassis. The roof fairing carries drawn grid seams, and the lit band at the tyres reads as a glow strip, not a cast shadow.",
+   "fix": "Model the front axle, chassis rails and fuel tank between the tyres, and replace the glow strip with a long low-sun cast shadow from each tyre down the lane."
+  },
+  {
+   "slide": 1,
+   "problem": "The gold belt is an unshaded flat ribbon hanging like a pole, and the lower-left foreground is a blank lilac box with no edge detail.",
+   "fix": "Model the belt as twisted webbing that drapes across the cushion with a contact shadow at the tongue, and crop or detail the lower-left console so the seat owns the bottom edge."
+  }
+ ]
+}
