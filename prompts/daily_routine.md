@@ -7,7 +7,11 @@ runs stacked beside it that spend tokens twice. In their words, "on that seventh
 the routine to output its normal video and the roundup", and the weekly growth work stops being an
 automation of its own. So:
 
-- **Every night** this run ships the normal edition (deck and deck Reel) exactly as below.
+- **Every night** this run ships the normal edition (deck and deck Reel) exactly as below, and
+  delivers it to every platform in PHASE 19b. A released deck that reached no platform is a
+  skipped day, and the run does not end while one is owed (owner, December 16th, 2026: "I need for
+  Texas to not skip its reel"). `scripts/deck_delivery.py owed` says what is owed, and the Stop
+  hook `.claude/hooks/delivery_owed.py` refuses to end the run until it exits 0.
 - **The weekly day** is the run dated a Friday, the one `scripts/weekly/roundup.py due` calls a
   roundup day without catch up. That one run, after the normal edition, also builds and posts the
   weekly roundup ("Weekly roundup" below), runs the weekly growth pass ("Weekly growth pass" below)
@@ -93,7 +97,10 @@ commits, command arguments, receipts, screenshots or email.
 Publish only this routine's final released edition, after all existing release gates and merge
 requirements pass. A failed or cancelled edition is never made publishable by this section.
 Do not revive older backlog editions as part of a daily run. Re-firing an already-produced
-edition means reconcile its social status, not render or publish another copy.
+edition means reconcile its social status, not render or publish another copy. **One exception
+(owner, December 16th, 2026):** the deck released the day before tonight's edition, when it has no
+delivery claim at all, is delivered by tonight's run in PHASE 19b, Reel included, because its own
+run skipped it. `scripts/deck_delivery.py owed` names it. Two days back is never revived.
 
 Use REST `POST /api/upload_document` for the released LinkedIn PDF with its document title and post copy.
 Use REST `POST /api/upload_photos` for the same ordered final slides on TikTok, where the connected
@@ -1363,8 +1370,12 @@ you notice yourself inviting somebody to redirect you or offering to wait, delet
 next thing. If something you started is still running, a subagent or a background command, the
 task is not done until it has returned and you have used what it returned.
 
-The run ends in two places only: after Phase 19's draft is created and read back, or where
-nothing can move without a person. A usage limit is neither. It is a wait, and FAILURE PROTOCOL
+The run ends in two places only: after Phase 20, which comes after Phase 19b's delivery and the
+velocity lane, or where nothing can move without a person. The Gmail draft is not an end. Time,
+tokens or room left in the session is never a reason to leave out the deck Reel or its posts: the
+December 15th run did exactly that ("That's more than this run has left, so I'm leaving it out")
+and the Kodiak deck reached no platform. When room is short, hand Phase 19b to one subagent with
+the edition date and the run folder, and wait for it. A usage limit is neither. It is a wait, and FAILURE PROTOCOL
 says how to take it. None of this overrides the three things `CLAUDE.md` says stop and ask.
 
 ---
@@ -3779,8 +3790,9 @@ not a run hiding: the pull request is open, ready, and carries everything.
 ## PHASE 19 — GMAIL DRAFT
 
 The existing email touchpoint, now a delivery copy rather than a social posting gate. **The merge already happened in Phase 18**,
-which is why this phase writes nothing to the repository and is the last thing the edition does.
-Phase 20's nightly check follows it, on its own branch. If
+which is why this phase writes nothing to the repository. It is NOT the end of the run: PHASE
+19b delivers the deck and its Reel next, then the velocity lane, then Phase 20's nightly check on
+its own branch. If
 the merge did NOT happen, say so at the top of the email, pass the run branch to `--ref` so the
 image links resolve, and tell the reader in one line what single action clears it. The reader has about ninety
 seconds and a phone, and the one thing they must be able to do from this email is **post the
@@ -3866,16 +3878,50 @@ places.
 
 ---
 
+## PHASE 19b — DELIVER THE DECK AND ITS REEL TO EVERY PLATFORM (never skipped)
+
+Owner, December 16th, 2026: "I need for Texas to not skip its reel." And December 7th: "We don't
+skip days... ever." This phase is DAILY SOCIAL DELIVERY at the top of this file, run now, in full,
+for the edition Phase 18 merged. It is not optional and it is not a lane that can be left out of a
+long night. The December 15th run merged the Kodiak deck, wrote this draft and stopped, and the
+deck reached no platform. No step failed. That is the failure this phase exists to end.
+
+1. **Build the deck Reel** from the released slides and `copy.json` ("THE DECK REEL" above):
+   plates, `deck_reel.py`, the sound and motion check and the gate, looped the same night until it
+   passes. Reuse every voice take and beat already kept (`paid_outputs.py restore`), so a remake
+   pays for nothing twice.
+2. **Publish it** with `scripts/upload_post_rest.py`: the Reel to Instagram, Facebook and YouTube,
+   the PDF to LinkedIn, the photos to TikTok, and the edition to X, Bluesky, Pinterest and
+   Telegram under their own rules, with per-platform captions and same-platform pacing.
+3. **If the Reel truly cannot pass** after two failed checks on two builds (step 4 of the sound and
+   motion check), the photo carousel goes to Instagram and Facebook tonight and the Reel is
+   reported HELD with the gate's reasons. The day still ships. YouTube waits for the fixed Reel.
+4. **Catch up yesterday's deck.** `python3 scripts/deck_delivery.py owed` checks tonight's edition
+   and the one released the day before. When it names yesterday's (a deck whose own run delivered
+   nothing, as December 15th's), deliver it the same way, steps 1 to 3, with its own edition id and
+   its own run folder. Never further back.
+5. **Prove it.** Run `python3 scripts/deck_delivery.py owed` until it exits 0. Exit 5 names the
+   edition and the platforms still owed: go back and post them. Exit 6 means it could not read the
+   release or the delivery state: run it again and report it. The Stop hook refuses to end the run
+   while it exits 5, and `paid_outputs.py verify` exits 5 too.
+
+Report each platform's post, the Reel's mode (narrated, music source) and anything HELD with its
+reason. Then the velocity lane, then Phase 20.
+
+---
+
 ## PHASE 20 · NIGHTLY CHECK AND FIX (OWNER UPDATE, DECEMBER 7TH, 2026)
 
 The owner's separate "Texas daily check" watch could not open the repositories, so it found
 problems and fixed none of them. Their rule is that a check fixes what it finds ("if they find
 something broken, then I want it fixed"), and that no second automation spends tokens beside this
-one. So the check now lives here, as the last thing this run does, after the Gmail draft.
+one. So the check now lives here, as the last thing this run does, after Phase 19b's delivery and the
+velocity lane.
 
 **Isolation, the same as the velocity lane.** Nothing in this phase delays, retries or fails the
-edition. The edition merged in Phase 18 and its draft exists from Phase 19, so by the time this
-phase starts the night's work is already shipped. If this phase errors, say so in the final report
+edition. The edition merged in Phase 18, its draft exists from Phase 19 and Phase 19b delivered
+it, so by the time this phase starts the night's work is already shipped. If `deck_delivery.py owed`
+does not exit 0 here, Phase 19b is not done: go back and finish it first. If this phase errors, say so in the final report
 and stop. Never touch the edition branch here.
 
 **Scope.** Texas only, never Alaska AI. Look at the 24 hours before this run woke. Work cheaply:
@@ -3987,7 +4033,9 @@ money, never bypass branch protection or skip checks.
 `python3 scripts/paid_outputs.py verify`. Every upload `scripts/upload_post_rest.py` gets accepted
 marks this run's paid outputs published. Exit 3 means this run paid Gemini and published nothing:
 that is never clean. Exit 4 means tonight's velocity posts are owed (see the Velocity lane): make
-them, or record the real cause with `velocity.py short`, then run `verify` again. Put its `PAID AND PUBLISHED NOTHING` line, the count and the `paid-assets`
+them, or record the real cause with `velocity.py short`, then run `verify` again. Exit 5 means a
+released deck is undelivered (PHASE 19b): deliver it, then run `verify` again. Exit 6 means the deck
+check could not read the release or the delivery state: run `deck_delivery.py owed` and report it. Put its `PAID AND PUBLISHED NOTHING` line, the count and the `paid-assets`
 folder in the final report and in the run record. The outputs stay kept, and the next run's wake
 brings them back.
 

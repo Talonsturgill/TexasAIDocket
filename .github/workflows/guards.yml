@@ -138,6 +138,8 @@ jobs:
           # The seven day story rule (owner, December 7th, 2026) replays the repeats of Nov 30 to Dec 7.
           python3 scripts/story_guard.py self-test
           python3 scripts/platform_coverage.py self-test
+          # A released deck is delivered the same night, Reel included (owner, December 16th, 2026).
+          python3 scripts/deck_delivery.py self-test
 
       - name: No paid video, and no paid output thrown away
         env:
@@ -242,6 +244,13 @@ jobs:
       # registering it, because a guard nothing runs is not a guard.
       - name: No-stall hook self-test (prove it can go red, and that it is registered)
         run: python3 .claude/hooks/no_stall.py --self-test
+
+      # THE DELIVERY STOP HOOK, owner, 2026-12-16: "I need for Texas to not skip its reel." The
+      # December 15th run merged its deck and ended with nothing posted. The self-test replays that
+      # stop, proves an attended session and other routines are left alone, that it fails open and
+      # gives up after three refusals, and fails if .claude/settings.json stops registering it.
+      - name: Deck delivery stop hook self-test (prove it can go red, and that it is registered)
+        run: python3 .claude/hooks/delivery_owed.py --self-test
 
       # THE BRANCH BEING MERGEABLE, AND ONLY THE SELF-TEST CAN RUN HERE. The real check is
       # deliberately absent from this file and that is not an oversight: a `pull_request`

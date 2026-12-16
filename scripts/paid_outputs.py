@@ -33,7 +33,8 @@ Commands:
   paid_outputs.py keep PATH --kind voice --model gemini-3.1-flash-tts
   paid_outputs.py verify [--published N]      (end of run; N defaults to the uploads this run
                                               marked published; a docket- run also exits 4 while
-                                              tonight's velocity posts are owed)
+                                              tonight's velocity posts are owed, and 5 while a
+                                              released deck has not reached its platforms)
   paid_outputs.py restore [RUN] [--to DIR]    (bring a run's kept assets back; no RUN = the
                                               newest run that paid and never published)
   paid_outputs.py published                   (mark this run's kept assets as published)
@@ -378,6 +379,27 @@ def velocity_owed() -> int:
     return 0
 
 
+def deck_owed() -> int:
+    """The nightly Docket run's last command also asks whether the released deck and its Reel were
+    delivered (owner, December 16th, 2026: "I need for Texas to not skip its reel"). The December
+    15th run merged the Kodiak deck, wrote the draft and stopped with nothing posted, and no step
+    failed. scripts/deck_delivery.py reads origin/main and the durable delivery state; exit 5 names
+    what is owed, 6 means it could not read, and a check that can't read can't vouch."""
+    try:
+        sys.path.insert(0, str(_root() / "scripts"))
+        import deck_delivery
+        code, res = deck_delivery.check()
+    except Exception as error:  # noqa: BLE001
+        print(f"::error::deck delivery: the check could not run ({str(error)[:200]}). "
+              "Run `python3 scripts/deck_delivery.py owed` and report its answer.", file=sys.stderr)
+        return 6
+    if res["refused"]:
+        print("::error::" + res["why"], file=sys.stderr)
+        return code
+    print(f"deck delivery: nothing owed for {res['day']}.")
+    return 0
+
+
 def mark_published() -> None:
     """Called each time this run publishes. The kept assets stay. The marker records how many of
     them the publication covers, so the next run carries forward only what was paid for after it."""
@@ -702,7 +724,7 @@ def main() -> int:
         return 0
     if a.cmd == "verify":
         code = verify(a.published)
-        return max(code, velocity_owed()) if run_id().startswith(RUN_PREFIX) else code
+        return max(code, velocity_owed(), deck_owed()) if run_id().startswith(RUN_PREFIX) else code
     if a.cmd == "start":
         return start(a.date)
     if a.cmd == "restore":
