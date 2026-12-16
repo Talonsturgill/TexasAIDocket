@@ -13,3 +13,7 @@ Type: right column, over the passenger seat back and the dark passenger door pan
 ## Rework round (critic 6.4)
 
 The camera is now low between the seats at armrest height (1.0 m, the lowest eye that still clears the dash lip for the whole stack), just behind the driver. It looks up past his hands, which rest in his lap in the foreground below the untouched rim. The logs are now built in the slide as worn green board logs, each weathered differently, and sit on the lit dash right of the wheel. The mirrors are recoloured to a cool silvered glass. The column has a moulded shroud with stalks, and the glovebox has a door. The type is in a right column over the dash face and footwell.
+
+## Rebuild round (critic 6.6)
+
+The camera is raised to 1.24 m, just enough that I-45 and the straw verge show over the dash. The cab is closed by a tinted windshield with glare streaks and dust, an inside mirror on its stem and the header rail, and the floating overhead console is removed. The seven logs now step from the oldest at the bottom (pale board, yellowed pages, worn corners, slips, a snapped band) to the newest at the top (deep green, white pages, intact band), with one dog-eared middle year. The kit column is replaced by a shroud with seams, an ignition bezel and knurled stalk ends. Thin cab parts that fall in the type column are removed, and a glovebox with a seam, a lit edge and a pull sits in the field behind the type.

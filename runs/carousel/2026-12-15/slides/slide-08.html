@@ -29,10 +29,10 @@ import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
 const KEY = { az: -40, el: 38 };          /* the deck's bearing, a touch higher so every seat throws a short readable cast */
-const CAM_EL = 36, CAM_AZ = 0;             /* parallel camera, square to the sweep, raking down at 36 degrees */
+const CAM_EL = 39, CAM_AZ = 0;             /* parallel camera, square to the sweep, raking down at 36 degrees */
 const YAW = 28 * Math.PI / 180;            /* the field turned on the floor, so the ranks read axonometric */
 const ROWS_A = 7, ROWS_B = 8;              /* staggered ranks alternate 7 and 8 until the figure is placed */
-const PX = 1.06, PZ = 1.86;                /* seat pitch across a rank and between ranks, metres */
+const PX = 1.06, PZ = 2.42;                /* seat pitch across a rank and between ranks, metres */
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
@@ -73,9 +73,12 @@ window.renderReady = (async () => {
   CH.M.vinyl.roughness = 0.58; CH.M.vinyl.clearcoat = 0.12; CH.M.vinyl.clearcoatRoughness = 0.45; CH.M.dark.metalness = 0.35; CH.M.dark.roughness = 0.42;
 
   /* THE BELT: gold webbing, lit, so it reads as cloth and not as a sticker; the only material in the accent */
-  const BELT = new THREE.MeshPhysicalMaterial({ color: CH.ACCENT, roughness: 0.55, metalness: 0,
-    sheen: 0.4, sheenColor: new THREE.Color(0xffb27a) });
-  BELT.name = 'es-belt-webbing'; BELT.userData.txSurface = 'fabric';
+  /* the colour is carried by an emissive at exactly the accent, untouched by tone mapping, so no ambient or fill washes it
+   * toward salmon; a dark base and a clearcoat add only a glossy highlight on top of the webbing */
+  const BELT = new THREE.MeshPhysicalMaterial({ color: 0x140b06, roughness: 0.42, metalness: 0, clearcoat: 0.7, clearcoatRoughness: 0.28,
+    emissive: new THREE.Color(CH.ACCENT), emissiveIntensity: 1.0, envMapIntensity: 0.3 });
+  BELT.toneMapped = false;
+  BELT.name = 'es-belt-webbing'; BELT.userData.txSurface = false;
 
   /* THE FIELD */
   const field = new THREE.Group(); field.rotation.y = YAW; R.scene.add(field);
@@ -110,8 +113,9 @@ window.renderReady = (async () => {
           m.geometry.dispose(); m.geometry = ribbon(shoulder, 0.05); m.userData.txBevel = false; m.userData.redrawn = true;
           const lm = new THREE.Mesh(ribbon(lap, 0.05), BELT); lm.userData.txBevel = false; lm.userData.redrawn = true; seat.add(lm);
           /* the buckle the two belts meet in, bluebonnet housing and a steel latch, and the left lap anchor */
-          const bh = TXT.roundedBox(0.08, 0.05, 0.11, 0.018, CH.M.dark); bh.position.set(0.26, 0.45, 0.0); seat.add(bh);
-          const lt = TXT.roundedBox(0.06, 0.012, 0.05, 0.004, CH.M.steel); lt.position.set(0.225, 0.47, 0.0); seat.add(lt);
+          const bh = TXT.roundedBox(0.1, 0.06, 0.14, 0.02, CH.M.dark); bh.position.set(0.27, 0.455, 0.0); seat.add(bh);
+          const lt = TXT.roundedBox(0.1, 0.016, 0.075, 0.006, CH.M.alu); lt.position.set(0.21, 0.468, 0.0); lt.rotation.y = 0.15; seat.add(lt);
+          const lb = TXT.roundedBox(0.03, 0.02, 0.05, 0.008, CH.M.alu); lb.position.set(0.27, 0.49, 0.0); seat.add(lb);
           const an = TXT.roundedBox(0.05, 0.05, 0.07, 0.015, CH.M.dark); an.position.set(-0.28, 0.45, -0.13); seat.add(an);
         }
       });
@@ -151,7 +155,7 @@ window.renderReady = (async () => {
   /* FIT THE FIELD to the band between the dek and the footer: the span grows if the field is too tall, and the field is
    * centred in the band, so the ranks fill all the quiet the type leaves and never climb into it */
   CH.follow();
-  const bandTop = dek.getBoundingClientRect().bottom + 44, bandBot = 1232;
+  const bandTop = dek.getBoundingClientRect().bottom + 44, bandBot = 1286;
   const union = () => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; seats.forEach((s) => { const rc = CH.rectOf(THREE, R, s, 0); x0 = Math.min(x0, rc[0]); y0 = Math.min(y0, rc[1]); x1 = Math.max(x1, rc[0] + rc[2]); y1 = Math.max(y1, rc[1] + rc[3]); }); return [x0, y0, x1, y1]; };
   let span = SPAN;
   for (let it = 0; it < 6; it++) {
@@ -173,7 +177,7 @@ window.renderReady = (async () => {
   { const db = dek.getBoundingClientRect();
     seats.forEach((s, i) => { const rc = CH.rectOf(THREE, R, s, 0);
       if (rc[1] < db.bottom + 30) throw new Error('seat ' + i + ' rises into the type at y ' + Math.round(rc[1]));
-      if (rc[0] < 30 || rc[0] + rc[2] > 1050 || rc[1] + rc[3] > 1250) throw new Error('seat ' + i + ' leaves the frame at ' + rc.map(Math.round)); }); }
+      if (rc[0] < 30 || rc[0] + rc[2] > 1050 || rc[1] + rc[3] > 1310) throw new Error('seat ' + i + ' leaves the frame at ' + rc.map(Math.round)); }); }
 
   /* only the belts carry the accent */
   { const acc = new THREE.Color(CH.ACCENT); R.scene.traverse((m) => { if (!m.isMesh) return; (Array.isArray(m.material) ? m.material : [m.material]).forEach((mt) => {

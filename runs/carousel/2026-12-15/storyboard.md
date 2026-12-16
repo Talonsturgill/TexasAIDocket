@@ -242,7 +242,7 @@ composition:
   structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: "the bluebonnet tractor and limestone van at road level on Interstate 45, two empty seats and a slack gold belt seen through clear side glass, a pickup driver looking over"
 art:
-  technique: "txthree, semi_cab_interior and kit models under TXT.sky v2explainer"
+  technique: "txthree, kit semi_truck (CH.TRUCK) and highway under TXT.sky v2explainer, the cab opened and its seats built in the slide"
   why_this_technique: "THE NEXT LANE. Feel that could be my car. Know this runs every day on the interstate Texans drive between Dallas and Houston. c4 c27. Figure interstate (the route shield's number, read from FIG). Pict"
   palette: explainer tone cerulean, ice blue, near white key, indigo shadows, dusk gold for no human inside the cab only
   value_structure: LOOK V2 colour, no near black field.
@@ -473,7 +473,7 @@ composition:
   structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   focal: "the bluebonnet tractor's nose at bumper height, empty seats behind clear windscreen glass, the gold lane line ahead"
 art:
-  technique: "txthree, semi_cab_interior and kit models under TXT.sky v2explainer"
+  technique: "txthree, kit semi_truck (CH.TRUCK) and highway under TXT.sky v2explainer, the cab opened and its seats built in the slide"
   why_this_technique: "THE FIRST STEP. Feel what comes next. Know Kodiak calls the IKEA launch its first step toward scaling long-haul driverless trucking, and its chief executive says driverless long haul has moved from pr"
   palette: explainer tone cerulean, ice blue, near white key, indigo shadows, dusk gold for no human inside the cab only
   value_structure: LOOK V2 colour, no near black field.

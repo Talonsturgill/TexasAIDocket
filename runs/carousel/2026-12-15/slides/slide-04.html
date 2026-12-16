@@ -17,8 +17,8 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:512px; top:136px; width:488px; text-align:left">Kodiak's driverless IKEA run happens every day on a lane that runs primarily along Interstate 45.</h1>
-<p class="dek" data-follow="22" style="left:514px; width:484px; font-size:25px; line-height:1.36; text-align:left">The lane connects the Dallas-Fort Worth and Houston metropolitan areas. Drivers on that interstate now share it with a cab nobody sits in.</p>
+<h1 class="hook" id="hook" style="left:80px; top:132px; width:920px; text-align:left">Kodiak's driverless IKEA run happens every day on a lane that runs primarily along Interstate 45.</h1>
+<p class="dek" data-follow="20" style="left:82px; width:700px; font-size:26px; line-height:1.36; text-align:left">The lane connects the Dallas-Fort Worth and Houston metropolitan areas. Drivers on that interstate now share it with a cab nobody sits in.</p>
 <script>window.FIG = {};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -41,9 +41,9 @@ const YAW = -Math.PI / 2;
 const LANE = 3.66, MED = 0.45, SHI = 1.2;
 const LEFT_X = -(MED + SHI + LANE / 2), RIGHT_X = -(MED + SHI + LANE * 1.5);
 const TRUCK_Z = 0;                       /* the truck's footprint centre: its front bumper is at about +10.75 */
-const PICK_Z = 0.0;                      /* the pickup beside the van, in our lane */
-const EYE = [-0.95, 1.7, 16.0];          /* the inside shoulder, a little ahead of the truck, looking back */
-const FOV = 50;
+let PICK_Z = 0.0;                      /* the pickup beside the van, in our lane */
+let EYE = [-0.6, 1.9, 9.5];             /* the inside shoulder, a little ahead of the truck, looking back */
+const FOV = 46;
 const WIN = [[-2.0, 2.3], [-2.3, 2.92], [-2.95, 2.92], [-2.95, 2.3]];   /* the kit's driver's glass, (cab z, y) */
 
 function shapeFrom(pts) { const s = new THREE.Shape(); pts.forEach((p, i) => (i ? s.lineTo(p[0], p[1]) : s.moveTo(p[0], p[1]))); s.closePath(); return s; }
@@ -160,13 +160,16 @@ function openCab(K, truck) {
     T.add(seat); seats.push(seat);
   }
   /* the warm cab light, so the empty seat reads in the shade of the roof */
-  const lamp = new THREE.PointLight(0xfff0da, 7.5, 3.4, 2); lamp.position.set(0.3, 3.05, -2.45); T.add(lamp);
+  const lamp = new THREE.PointLight(0xffe2bc, 6, 3.4, 2); lamp.position.set(0.3, 3.05, -2.45); T.add(lamp);
+  /* the paint as a clearcoat, so the hull carries the sky instead of reading as matte plastic */
+  if (P.isMeshPhysicalMaterial) { P.clearcoat = 1; P.clearcoatRoughness = 0.07; P.roughness = Math.min(P.roughness, 0.32); P.envMapIntensity = 1.25; }
+  else { P.roughness = Math.min(P.roughness, 0.3); P.envMapIntensity = 1.2; }
   return { T, seats, shift: shift.clone() };
 }
 
 window.renderReady = (async () => {
   const TXT = init(THREE); window.TXT = TXT;
-  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The next lane", counter: "04 / 09", src: "c4 c27 c37", fit: { min: 46, max: 58, maxLines: 5 } });
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The next lane", counter: "04 / 09", src: "c4 c27 c37", fit: { min: 54, max: 66, maxLines: 3 } });
   const FIG = window.FIG;
   if (Object.keys(FIG).length !== 0) throw new Error('frame 4 FIG must be exactly {}: nothing this frame draws is a count');
 
@@ -208,12 +211,12 @@ window.renderReady = (async () => {
     /* one belt, at true webbing width: from its D ring high on the pillar at the glass's rear edge, slack across the empty seat
      * back, tongue hanging by the inboard bolster. A belt nobody buckled. */
     const ring = TXT.roundedBox(0.06, 0.1, 0.04, 0.015, CH.M.dark); const rw = cabW([1.1, 3.02, -2.95]); ring.position.set(rw[0], rw[1], rw[2]); ring.rotation.y = YAW; R.scene.add(ring);
-    CH.path(THREE, R, [[1.1, 2.98, -2.95], [0.96, 2.82, -2.8], [0.74, 2.66, -2.74], [0.52, 2.52, -2.74], [0.37, 2.38, -2.7], [0.33, 2.24, -2.62]].map(cabW), 0.032, { seg: 90 });
+    CH.path(THREE, R, [[1.1, 2.98, -2.95], [0.96, 2.82, -2.8], [0.74, 2.66, -2.74], [0.52, 2.52, -2.74], [0.37, 2.38, -2.7], [0.33, 2.24, -2.62]].map(cabW), 0.036, { seg: 90 });
     const tongue = TXT.roundedBox(0.05, 0.09, 0.016, 0.006, CH.M.steel); const tw = cabW([0.33, 2.17, -2.6]); tongue.position.set(tw[0], tw[1], tw[2]); tongue.rotation.y = YAW; R.scene.add(tongue); }
 
   /* ---- the pickup in our lane, beside the van, its driver turning toward the cab ---- */
   const pk = K.make('pickup', { seed: 23, color: 0x1f7f78, metallic: 1, trim: 'dark' });
-  pk.traverse((m) => { if (m.isMesh && m.material && m.material.name === 'pk-glass-tint') { m.material = m.material.clone(); m.material.opacity = 0.3; m.material.envMapIntensity = 1.1; } });
+  pk.traverse((m) => { if (m.isMesh && m.material && m.material.name === 'pk-glass-tint') { m.material = m.material.clone(); m.material.opacity = 0.42; m.material.envMapIntensity = 1.7; } });
   const pkS = pk.children[0].position.clone();   /* K.make's footprint shift, so seat and wheel land where the kit drew them */
   const DX = 0.42 + pkS.x, DZ = 0.06 + pkS.z;
   const probe = K.make('person', { seed: 61, pose: 'sit_drive', role: 'resident', build: 'male', hat: 'none', shirt: 0xe9e2d2 });
@@ -227,19 +230,28 @@ window.renderReady = (async () => {
     driver.position.set(DX, PY, DZ);
     /* the person is merged by material, so the head is turned in its vertices: everything above the neck turns about the
      * neck's vertical axis, blended over the neck so the turn has no seam. -0.85 rad is to his right, toward the cab. */
-    const eye = A.eye, y0 = eye[1] - 0.2, y1 = eye[1] - 0.1, ax = 0, az = eye[2] - 0.11, TURN = -0.85;
+    const eye = A.eye, ys = eye[1] - 0.5, y0 = eye[1] - 0.2, y1 = eye[1] - 0.1, ax = 0, az = eye[2] - 0.11, SH = -0.32, HEAD = -1.2;
+    const sm = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
     let turned = 0;
     driver.traverse((m) => { if (!m.isMesh) return; const pa = m.geometry.attributes.position, na = m.geometry.attributes.normal;
-      for (let i = 0; i < pa.count; i++) { const y = pa.getY(i); if (y < y0 || Math.abs(pa.getX(i)) > 0.14 || Math.abs(pa.getZ(i) - az) > 0.2) continue;
-        const t = Math.min(1, (y - y0) / (y1 - y0)), a = TURN * t * t * (3 - 2 * t), c = Math.cos(a), sn = Math.sin(a);
+      for (let i = 0; i < pa.count; i++) { const y = pa.getY(i); if (y < ys || Math.abs(pa.getZ(i) - az) > 0.2 || (y < y0 ? Math.abs(pa.getX(i)) > 0.26 : Math.abs(pa.getX(i)) > 0.14)) continue;
+        /* the shoulders come round a little, the head the rest of the way: he looks over at the cab, hands still on the wheel */
+        const a = y < y0 ? SH * sm((y - ys) / (y0 - ys)) : SH + (HEAD - SH) * sm((y - y0) / (y1 - y0)), c = Math.cos(a), sn = Math.sin(a);
         const x = pa.getX(i) - ax, z = pa.getZ(i) - az; pa.setX(i, ax + x * c + z * sn); pa.setZ(i, az - x * sn + z * c);
         if (na) { const nx = na.getX(i), nz = na.getZ(i); na.setX(i, nx * c + nz * sn); na.setZ(i, -nx * sn + nz * c); } turned++; }
       pa.needsUpdate = true; if (na) na.needsUpdate = true; m.geometry.computeBoundingSphere(); });
     if (turned < 100) throw new Error('the driver\'s head did not turn: ' + turned);
     pk.add(driver); }
+  /* the pickup's driver rides level with the tractor's door, in the next lane; the camera stands on the inside shoulder a step
+   * ahead of the door glass, so the pickup sits low between us and the truck and the door glass clears its roof */
+  const ZW = -cabW([1.22, 2.6, -2.48])[0];
+  PICK_Z = ZW - 0.25 - DZ;
+  EYE = [-0.3, 1.8, ZW + 1.55];
   place(pk, [LEFT_X - 0.15, 0, PICK_Z]); TXT.add(R, pk); TXT.contact(R, pk);
 
   TXT.weather(R, { grime: 0.08, height: 0.4, mottle: 0.12 });
+  { /* a warm shaft of the sun's own light, on the key's bearing, in through the door glass onto the empty seat */
+    const sw = cabW([0.6, 2.6, -2.75]); CH.pool(THREE, TXT, R, sw, { radius: 0.75, i: 5, color: 0xffc98a, penumbra: 0.5 }); }
   { /* a soft indigo contact pool under every tyre */
     const t = CH.canvasTex(THREE, 128, 128, (g2) => { const gr = g2.createRadialGradient(64, 64, 2, 64, 64, 62); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g2.fillStyle = gr; g2.fillRect(0, 0, 128, 128); });
     const pm = new THREE.MeshBasicMaterial({ name: 'tyre-contact-pool', map: t, color: 0x24185a, transparent: true, opacity: 0.85, depthWrite: false }); pm.userData.txSurface = false;
@@ -254,7 +266,7 @@ window.renderReady = (async () => {
 
   /* ---- camera: eye height on the inside shoulder, the driver's glass left of centre ---- */
   const winC = cabW([1.22, 2.6, -2.48]);
-  CH.aim(THREE, R, TXT, toW(EYE), winC, 330, 842, FOV);
+  CH.aim(THREE, R, TXT, toW(EYE), winC, 400, 880, FOV);
   /* straw bermuda tufts on both verges: scatter areas are world [x0, z0, x1, z1], world x = -road z, world z = road x */
   for (const [a, b, sd] of [[-34, -15, 77], [15, 34, 78]]) TXT.scatter(R, { kind: 'grass', count: 2400, area: [-40, a, 160, b], seed: sd, scale: [0.6, 1.3], colors: [0xd9c07e, 0xc9ac68, 0xe0c98c, 0xb99a5c] });
 
@@ -269,7 +281,7 @@ window.renderReady = (async () => {
   diag.vanTopFront = P(toW([RIGHT_X + 1.3, 4.1, TRUCK_Z + 5.4])).map(Math.round);
   diag.vanTopRear = P(toW([RIGHT_X + 1.3, 4.1, TRUCK_Z - 10.75])).map(Math.round);
   diag.bumper = P(toW([RIGHT_X + 1.2, 0.5, TRUCK_Z + 10.75])).map(Math.round);
-  diag.pickupHead = P(toW([LEFT_X - 0.15 + 0.42, 1.55, PICK_Z])).map(Math.round);
+  diag.pickupHead = P(toW([LEFT_X - 0.15 + DX, 1.6, PICK_Z + DZ])).map(Math.round);
   if (diag.pickupHead[0] < 60 || diag.pickupHead[0] > 1020) throw new Error('the pickup driver is out of frame at ' + diag.pickupHead);
   diag.pickupRect = CH.rectOf(THREE, R, pk, 0).map(Math.round);
   diag.truckRect = CH.rectOf(THREE, R, truck, 0).map(Math.round);

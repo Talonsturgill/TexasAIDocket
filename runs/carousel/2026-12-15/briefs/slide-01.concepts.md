@@ -23,3 +23,8 @@ Rework (critic 5.5): the camera moved outside the open driver's door at seat hei
 and the gold belt across it are the subject and the frame stops sharing frame 2's view from behind. From the driver's side the
 front of the cab always falls to the frame's left, so the seat sits centre right and the wheel upper left. The road isn't in
 this view.
+
+Rebuild (critic 6.0, final round): back in the sleeper's mouth, higher and further inboard, so the windscreen and the road
+fill the middle band, the wheel sits under it and the empty seat fills the left. The seat back hides the pan from any
+height this cab allows, so the slack gold belt is shown where it can be seen: over the inboard armrest with its tongue
+loose. A sleeper roof and walls are added over the lens.

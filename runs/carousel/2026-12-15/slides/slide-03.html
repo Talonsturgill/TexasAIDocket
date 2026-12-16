@@ -96,7 +96,7 @@ window.renderReady = (async () => {
   const mIds = off(g => vis.forEach((f, k) => { g.fillStyle = "rgb(" + ((k + 1) & 255) + "," + ((k + 1) >> 8) + ",0)"; g.beginPath(); d3.geoPath(proj, g)(f); g.fill(); }));
   const mSeam = off(g => { g.strokeStyle = "#fff"; g.lineWidth = 2.4; g.lineJoin = "round"; g.beginPath(); d3.geoPath(proj, g)(TXGeo.borders(topo)); g.stroke(); });
   const RIVERS = ["Trinity River", "Elm Fork Trinity River", "West Fork Trinity River", "Brazos River", "Navasota River", "Neches River", "Angelina River", "Colorado River"];
-  const mRiv = off(g => { g.strokeStyle = "#fff"; g.lineJoin = "round"; g.lineCap = "round"; RIVERS.forEach((r, k) => { g.lineWidth = r.indexOf("Fork") >= 0 || r === "Navasota River" ? 3.2 : 4.4; g.beginPath(); d3.geoPath(proj, g)(TXGeo.river(r)); g.stroke(); }); });
+  const mRiv = off(g => { g.strokeStyle = "#fff"; g.lineJoin = "round"; g.lineCap = "round"; RIVERS.forEach((r, k) => { g.lineWidth = r.indexOf("Fork") >= 0 || r === "Navasota River" ? 1.5 : 2.1; g.beginPath(); d3.geoPath(proj, g)(TXGeo.river(r)); g.stroke(); }); });
 
   const LAND = new Float32Array(N), CID = new Uint16Array(N), SEAM = new Float32Array(N), RIV = new Float32Array(N);
   let land = 0;
@@ -128,6 +128,9 @@ window.renderReady = (async () => {
   const PINMAT = { bay: [PSTEEL, PSTEELC], hou: [BRASS, BRASSC], lan: [BRASS, BRASSC], dal: [PSTEEL, PSTEELC], fri: [PSTEEL, PSTEELC] };
   const cOff = (id) => (((id * 2654435761) >>> 0) % 1000) / 1000;
   const SEAMw = blur(SEAM, 5);
+  /* THE TYPE FIELD: the western plates under the hook and dek go to one calm, even plate (tw 1 inside, 0 beyond 150 px) */
+  const TB = (() => { const a = hook.getBoundingClientRect(), b = dek.getBoundingClientRect(); return [Math.min(a.left, b.left) - 30, a.top - 30, Math.max(a.right, b.right) + 30, b.bottom + 30]; })();
+  const twAt = (X, Y) => { const dx = Math.max(0, TB[0] - X, X - TB[2]), dy = Math.max(0, TB[1] - Y, Y - TB[3]); return 1 - smooth(0, 150, Math.hypot(dx, dy)); };
   const HB = new Float32Array(N), MT = new Uint8Array(N), ALONG = new Float32Array(N);
   const segN = segs.map(g => [(g.b[0] - g.a[0]) / g.l, (g.b[1] - g.a[1]) / g.l]);
   for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
@@ -140,11 +143,11 @@ window.renderReady = (async () => {
       h = 4 + 0.3 * F(X / 40, Y / 40, 2) + 0.08 * F(X / 2, Y / 2, 1); m = BEYOND;
     } else {
       const t = smooth(0.04, 0.8, sh), id = CID[q];
-      h = BASE * Math.sqrt(t * (2 - t)) + t * (id ? 5.5 * cOff(id) : 0);   /* each county its own plate, its own height */
+      const tw = twAt(X, Y); h = BASE * Math.sqrt(t * (2 - t)) + t * (id ? (6.5 - 4.5 * tw) * cOff(id) : 0);   /* each county its own plate, its own height */
       h += t * (0.5 * F(X / 140, Y / 140, 3) + 0.22 * F(X / 6, Y / 6, 2) + 0.08 * F(X / 1.6, Y / 1.6, 1));
       m = t < 0.75 ? WALL : PLATE;
-      const sw = SEAMw[q]; if (sw > 0.02 && t > 0.6) { h -= 4.2 * smooth(0.02, 0.5, sw); if (SEAMb[q] > 0.35) m = SEAMM; }   /* a bevelled V seam */
-      const rv = RIVb[q]; if (rv > 0.04 && t > 0.6) { h -= 3.6 * Math.min(1, rv * 1.3); if (rv > 0.3) m = RIVER; }
+      const sw = SEAMw[q]; if (sw > 0.02 && t > 0.6) { h -= (4.2 - 2.2 * tw) * smooth(0.02, 0.5, sw); if (SEAMb[q] > 0.35) m = SEAMM; }   /* a bevelled V seam */
+      const rv = RIVb[q]; if (rv > 0.04 && t > 0.6) { h -= 1.6 * Math.min(1, rv * 1.3); if (rv > 0.3) m = RIVER; }   /* rivers: a minor groove */
     }
     /* THE ROUTE: a machined channel recessed into the plates, its floor brushed steel */
     let dS = 1e9, al = 0;
@@ -178,19 +181,20 @@ window.renderReady = (async () => {
   const EARTH = ["#b4502c", "#a8462a", "#c2683a", "#9c4a22", "#b8603a", "#a65a2a", "#94662a", "#8a7a30", "#76843a", "#ad4e36"].map(c => L(c));
   const WA1 = L("#1f6fd0"), WA2 = L("#2f8fe0"), WA3 = L("#4fb0f0"), RI = L("#2c84de");
   const ST1 = L("#aebccc"), ST2 = L("#eef3f8"), GO = L("#E0956A"), GO2 = L("#f2a878"), BY = L("#7f78c0");
-  const BR1 = L("#c99a3c"), BR2 = L("#f0d27a"), SEAMC = L("#4a2452");
+  const CALM = L("#7a4a52"), ICE = L("#a9c2e0"), BR1 = L("#c99a3c"), BR2 = L("#f0d27a"), SEAMC = L("#4a2452");
   const plateC = (id) => { const k = ((id * 2654435761) >>> 0) % EARTH.length, v = cOff(id + 7); return sc(EARTH[k], 0.92 + 0.16 * v); };
   const albedo = (X, Y, m) => {
     const q = idx(X, Y), id = CID[q] || 1;
     if (m === PLATE || m === WALL) {
-      let c = plateC(id);
+      const tw = twAt(X, Y);
+      let c = mix(plateC(id), CALM, tw);
       const a = cOff(id + 3) * 6.28, gx = X * Math.cos(a) + Y * Math.sin(a), gy = -X * Math.sin(a) + Y * Math.cos(a);   /* each plate's grain runs its own way */
-      const grain = 0.88 + 0.07 * F(gx / 2.0, gy / 9, 1) + 0.06 * F(X / 2.2, Y / 2.2, 1) + 0.04 * F(X / 30, Y / 30, 2);
+      const grain = 0.88 + (1 - 0.6 * tw) * (0.07 * F(gx / 2.0, gy / 9, 1) + 0.04 * F(X / 30, Y / 30, 2)) + 0.06 * F(X / 2.2, Y / 2.2, 1);
       if (m === WALL) c = sc(c, 0.86);
       return sc(c, grain);
     }
-    if (m === SEAMM) return mix(plateC(id), SEAMC, 0.5);
-    if (m === RIVER) return sc(RI, 0.95 + 0.08 * F(X / 3, Y / 3, 1));
+    if (m === SEAMM) return mix(mix(plateC(id), CALM, twAt(X, Y)), SEAMC, 0.5 - 0.25 * twAt(X, Y));
+    if (m === RIVER) return sc(mix(mix(plateC(id), CALM, twAt(X, Y)), ICE, 0.45), 0.8);   /* muted ice blue, a shade under the plate */
     if (m === WATER) { const d = smooth(0.0, 0.04, SHORE[q]); return sc(mix(mix(WA1, WA2, 0.5 + 0.5 * F(X / 160, Y / 90, 2)), WA3, 0.45 * d), 0.97 + 0.04 * F(X / 4, Y / 2, 1)); }
     if (m === STEEL) { const al = ALONG[q]; return sc(mix(ST1, ST2, 0.5 + 0.5 * F(al / 60, (X + Y) * 0.9, 1)), 0.92 + 0.08 * F(al / 8, (X - Y) * 1.7, 1)); }   /* brushed along the route */
     if (m === GOLD) return sc(mix(GO, GO2, 0.2 + 0.1 * F(X / 30, Y / 30, 1)), 1.3);
@@ -230,7 +234,7 @@ window.renderReady = (async () => {
   pill("l-houston", TXGeo.mark(proj, "Houston"), 0, 46, "center");
   pill("l-baytown", TXGeo.mark(proj, "Baytown"), 10, -50, "center");
   TXGeo.mark(proj, "Lancaster");
-  { const el = document.getElementById("l-route"); el.textContent = FIG.ikea_route_miles + " miles"; pill("l-route", TXGeo.mark(proj, "Frisco"), 30, 0, "right"); }
+  { const el = document.getElementById("l-route"); el.textContent = FIG.ikea_route_miles + " miles"; const sm = [(P.fri[0] + P.dal[0]) / 2, (P.fri[1] + P.dal[1]) / 2]; pill("l-route", sm, 30, 0, "right"); }   /* on the steel stub, Frisco to Dallas */
   { const el = document.getElementById("l-leg"); el.textContent = FIG.lane_miles + " miles";
     const mx = (G0[0] + G1[0]) / 2, my = (G0[1] + G1[1]) / 2, vx = G1[0] - G0[0], vy = G1[1] - G0[1], l = Math.hypot(vx, vy), nx = -vy / l, ny = vx / l;
     const sgn = nx > 0 ? 1 : -1;   /* east of the leg, away from the type */
@@ -241,8 +245,7 @@ window.renderReady = (async () => {
     if (r.left < 64 || r.right > 1016 || r.top < 120 || r.bottom > 1220) throw new Error(el.id + " leaves the safe frame: " + JSON.stringify([r.left, r.top, r.right, r.bottom].map(Math.round)));
     if (!(r.right < tx0 || r.left > tx1 || r.bottom < ty0 || r.top > ty1)) throw new Error(el.id + " strikes the type"); });
 
-  CH.seat(cx, { sel: ".hook, .dek", a: 0.5, fade: 150 });
-  CH.seat(cx, { sel: ".dek", a: 0.3, fade: 70 });
+  CH.seat(cx, { sel: ".hook, .dek", a: 0.5, fade: 190 });
   CH.seat(cx, { sel: ".kick", a: 0.4, fade: 60 });
   CH.seat(cx, { sel: ".count", a: 0.4, fade: 60 });
   CH.seat(cx, { sel: ".src", a: 0.4, fade: 60 });

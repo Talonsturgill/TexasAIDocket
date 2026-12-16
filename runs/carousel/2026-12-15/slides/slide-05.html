@@ -83,11 +83,19 @@ window.renderReady = (async () => {
     col.needsUpdate = true; }
 
   /* ---- materials ---- */
-  const lime = K.mat('machined-limestone-slab', { color: 0xc9bc9f, roughness: 0.82, metalness: 0, envMapIntensity: 0.35 }, true);
+  /* the folio's paper edge: fine uneven striation, a sheet to every line or two, light and dark, used as colour and as relief */
+  const edgeTex = CH.canvasTex(THREE, 128, 256, (g, w, h) => {
+    g.fillStyle = '#f1ead9'; g.fillRect(0, 0, w, h); const rr = CH.rng(7707);
+    for (let y = 0; y < h; y += 4 + Math.floor(rr() * 4)) { const dk = rr() < 0.55; g.fillStyle = dk ? 'rgba(120,104,150,' + (0.18 + rr() * 0.25) + ')' : 'rgba(255,252,244,' + (0.4 + rr() * 0.4) + ')'; g.fillRect(0, y, w, 1 + Math.floor(rr() * 2)); }
+    for (let k = 0; k < 900; k++) { g.fillStyle = 'rgba(90,80,120,' + (rr() * 0.08) + ')'; g.fillRect(rr() * w, rr() * h, 1, 1); }
+  });
+  const bumpTex = edgeTex.clone(); bumpTex.colorSpace = THREE.NoColorSpace; bumpTex.needsUpdate = true;
+  const lime = K.mat('folio-paper-edge', { color: 0xe6dcc4, map: edgeTex, bumpMap: bumpTex, bumpScale: 0.6, roughness: 0.9, metalness: 0, envMapIntensity: 0.3 }, true);
+  lime.userData.txSurface = 'mapped';
   const band = K.mat('bluebonnet-anodised-spacer', { color: 0x4e5fa8, metalness: 0.7, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.15 }, true);
   band.userData.txSurface = 'brushed';
-  const acrylic = new THREE.MeshPhysicalMaterial({ name: 'clear-acrylic-sleeve', color: 0xeef8ff, metalness: 0, roughness: 0.02, transmission: 1, thickness: 0.06, ior: 1.49,
-    transparent: true, opacity: 1, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.4, specularIntensity: 1, attenuationColor: new THREE.Color(0xbfe6ff), attenuationDistance: 0.6, side: THREE.DoubleSide });
+  const acrylic = new THREE.MeshPhysicalMaterial({ name: 'clear-acrylic-sleeve', color: 0xf2faff, metalness: 0, roughness: 0.0, transmission: 1, thickness: 0.45, ior: 1.49,
+    transparent: true, opacity: 1, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.4, specularIntensity: 1, attenuationColor: new THREE.Color(0xbfe6ff), attenuationDistance: 1.2, side: THREE.DoubleSide });
   acrylic.userData.txSurface = 'glass';
   const rimM = new THREE.MeshBasicMaterial({ name: 'acrylic-rim-light', color: 0xf2fbff, transparent: true, opacity: 0.9 });
   rimM.userData.txSurface = false;
@@ -95,28 +103,36 @@ window.renderReady = (async () => {
   lineM.userData.txSurface = 'fabric';
   const steel = K.mat('steel-clamp', { color: 0xb9c0cc, metalness: 1, roughness: 0.28 }, true);
 
-  /* ---- THE STACKS: each column is the safety case drawn as machined limestone slabs, ten points to a slab, a bluebonnet
-   * spacer band set into the seam above each full slab, a partial slab and a chamfered cap at the top. The stack's height is
-   * FULL x pct / 100 above the datum, read from FIG, and is measured back off the built geometry below. ---- */
-  const FOOT = 0.035, DATUM = FOOT, UNIT = FULL / 10, BAND = 0.016, CAP = 0.016;
-  const WCOL = Math.min(0.12, U * 0.5), WFOOT = Math.min(WCOL + 0.025, U * 0.62), TURN = -0.55;   /* each stack turned so its lit and shaded faces both show */
+  /* ---- THE STACKS: each column is the safety case drawn as bound folios, five points to a folio (the staff's own
+   * graduation), each folio three signatures of paper fanned a millimetre or two, bound between bluebonnet anodised boards,
+   * a part folio where a reading falls between fives, and a chamfered board on top. The stack's height is FULL x pct / 100
+   * above the datum, read from FIG, and is measured back off the built geometry below. ---- */
+  const FOOT = 0.035, DATUM = FOOT, UNIT = FULL / 20, BAND = 0.011, CAP = 0.014;
+  const WCOL = Math.min(0.12, U * 0.56), WFOOT = Math.min(WCOL + 0.025, U * 0.66), TURN = -0.55;   /* each stack turned so its lit and shaded faces both show */
+  if (!(WCOL > UNIT)) throw new Error('a folio must be wider than it is tall');
   const RG = CH.rng(CH.SEED + 505);
   function plate(w, h, d, r, m, x, y, z, g) { const b = TXT.roundedBox(w, h, d, r, m); b.position.set(x, y + h / 2, z); g.add(b); return b; }
+  function paper(h, y, g) {   /* a folio's paper: three signatures, each a touch off square, so the edge fans */
+    const n = h > 0.03 ? 3 : 1;
+    for (let i = 0; i < n; i++) { const sh = h / n, w = WCOL - 0.004 - RG() * 0.004;
+      const sl = plate(w, sh, w, Math.min(0.0025, sh / 2 - 1e-4), lime, (RG() - 0.5) * 0.004, y + i * sh, (RG() - 0.5) * 0.004, g); sl.rotation.y = (RG() - 0.5) * 0.04; }
+    return h;
+  }
   function stack(pct) {
-    const g = new THREE.Group(), H = FULL * pct / 100, nFull = Math.floor(pct / 10 + 1e-9), rem = H - nFull * UNIT;
+    const g = new THREE.Group(), H = FULL * pct / 100, nFull = Math.floor(pct / 5 + 1e-9), rem = H - nFull * UNIT;
     plate(WFOOT, FOOT, WFOOT, 0.008, band, 0, 0, 0, g);                                   /* the base cap */
     let y = DATUM, slabs = 0;
     for (let k = 0; k < nFull; k++) {
-      const top = k === nFull - 1 && rem < 1e-6;                                          /* a whole-ten reading ends in the cap */
+      const top = k === nFull - 1 && rem < 1e-6;
       const sh = UNIT - BAND - (top ? CAP - BAND : 0);
-      const sl = plate(WCOL, sh, WCOL, 0.006, lime, (RG() - 0.5) * 0.004, y, (RG() - 0.5) * 0.004, g); sl.rotation.y = (RG() - 0.5) * 0.03; y += sh; slabs++;
-      if (!top) { plate(WCOL * 0.86, BAND, WCOL * 0.86, 0.004, band, 0, y, 0, g); y += BAND; }
+      y += paper(sh, y, g); slabs++;
+      if (!top) { plate(WCOL + 0.006, BAND, WCOL + 0.006, 0.003, band, 0, y, 0, g); y += BAND; }   /* the binding board */
     }
     if (rem > 1e-6) {
       const sh = rem - CAP;
-      if (sh > 0.004) { const sl = plate(WCOL, sh, WCOL, Math.min(0.006, sh / 2 - 1e-4), lime, (RG() - 0.5) * 0.004, y, (RG() - 0.5) * 0.004, g); sl.rotation.y = (RG() - 0.5) * 0.03; y += sh; slabs++; }
-      const ct = DATUM + H - y; plate(WCOL + 0.008, ct, WCOL + 0.008, Math.min(0.006, ct / 2 - 1e-4), band, 0, y, 0, g); y += ct;
-    } else { plate(WCOL + 0.008, CAP, WCOL + 0.008, 0.006, band, 0, y, 0, g); y += CAP; }
+      if (sh > 0.004) { y += paper(sh, y, g); slabs++; }
+      const ct = DATUM + H - y; plate(WCOL + 0.01, ct, WCOL + 0.01, Math.min(0.005, ct / 2 - 1e-4), band, 0, y, 0, g); y += ct;
+    } else { plate(WCOL + 0.01, CAP, WCOL + 0.01, 0.005, band, 0, y, 0, g); y += CAP; }
     g.userData.top = y; g.userData.slabs = slabs; g.userData.nFull = nFull;
     g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
     return g;
@@ -126,20 +142,39 @@ window.renderReady = (async () => {
 
   /* ---- THE SLEEVE at the year's end: an empty acrylic sleeve of the same footprint, to FIG.arm_target_pct, on its own base cap ---- */
   const target = new THREE.Group();
-  { const H = FULL * FIG.arm_target_pct / 100, t = 0.006;
+  { const H = FULL * FIG.arm_target_pct / 100, t = 0.011;
     plate(WFOOT, FOOT, WFOOT, 0.008, band, 0, 0, 0, target);
     const walls = [[WCOL, t, 0, WCOL / 2 - t / 2], [WCOL, t, 0, -WCOL / 2 + t / 2], [t, WCOL - 2 * t, WCOL / 2 - t / 2, 0], [t, WCOL - 2 * t, -WCOL / 2 + t / 2, 0]];
     for (const [w, d, x, z] of walls) { const m = TXT.roundedBox(w, H, d, 0.002, acrylic); m.position.set(x, DATUM + H / 2, z); m.castShadow = false; m.renderOrder = 4; m.userData.txBevel = false; target.add(m); }
     /* rim highlights: the four vertical edges and the top rim, the polished edges of cut acrylic */
     const e = WCOL / 2;
-    for (const [x, z, r] of [[-e, e, 0.0032], [e, e, 0.0022], [-e, -e, 0.0016], [e, -e, 0.0016]]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, H, 6), rimM); m.position.set(x, DATUM + H / 2, z); target.add(m); }
+    for (const [x, z, r] of [[-e, e, 0.0042], [e, e, 0.002], [-e, -e, 0.0016], [e, -e, 0.0016]]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, H, 6), rimM); m.position.set(x, DATUM + H / 2, z); target.add(m); }
     for (const [x, z, w, d] of [[0, e, WCOL, 0.004], [0, -e, WCOL, 0.003], [e, 0, 0.003, WCOL], [-e, 0, 0.004, WCOL]]) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.004, d), rimM); m.position.set(x, DATUM + H - 0.002, z); target.add(m); }
     /* the sleeve's seat: a polished collar where it meets the base cap */
     const coll = TXT.roundedBox(WCOL + 0.012, 0.01, WCOL + 0.012, 0.003, steel); coll.position.set(0, DATUM + 0.005, 0); target.add(coll);
+    /* the lit edge's specular: a soft bloom down the corner that faces the key */
+    const glowM = new THREE.MeshBasicMaterial({ name: 'acrylic-edge-bloom', color: 0xdff2ff, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false });
+    glowM.userData.txSurface = false;
+    const gl2 = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, H, 10), glowM); gl2.position.set(-e, DATUM + H / 2, e); gl2.castShadow = false; target.add(gl2);
     target.userData.top = DATUM + H; }
   target.position.set(xMonth(M_END), 0, ZR); target.rotation.y = TURN; TXT.add(R, target);
   target.traverse((o) => { if (o.isMesh && o.material === acrylic) o.castShadow = false; if (o.isMesh && o.material === rimM) o.castShadow = false; });
   TXT.contact(R, target);
+  { /* the sleeve's light shadow on the floor: a faint indigo band where the acrylic dims the key, with the caustic its walls
+     * focus running bright along both edges and pooling near the foot */
+    const sd = TXT.sunDir(), dx = -sd.x, dz = -sd.z, hn = Math.hypot(dx, dz), L = FULL / Math.tan(KEY.el * Math.PI / 180), wd = WCOL * 1.3;
+    const tex = CH.canvasTex(THREE, 128, 512, (g, w, h) => {
+      const sh = g.createLinearGradient(0, 0, 0, h); sh.addColorStop(0, 'rgba(255,255,255,0.9)'); sh.addColorStop(0.85, 'rgba(255,255,255,0.6)'); sh.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = sh; g.fillRect(w * 0.08, 0, w * 0.84, h); });
+    const shM = new THREE.MeshBasicMaterial({ name: 'sleeve-light-shadow', map: tex, color: 0x3a2a9a, transparent: true, opacity: 0.32, depthWrite: false }); shM.userData.txSurface = false;
+    const cTex = CH.canvasTex(THREE, 128, 512, (g, w, h) => { g.clearRect(0, 0, w, h);
+      for (const cxp of [0.16, 0.84]) { const lg = g.createLinearGradient(w * (cxp - 0.08), 0, w * (cxp + 0.08), 0); lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(0.5, 'rgba(255,255,255,1)'); lg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = lg; g.fillRect(0, 0, w, h * 0.92); }
+      const pg = g.createRadialGradient(w / 2, h * 0.1, 2, w / 2, h * 0.1, w * 0.6); pg.addColorStop(0, 'rgba(255,255,255,0.9)'); pg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = pg; g.fillRect(0, 0, w, h * 0.4);
+      const fade = g.createLinearGradient(0, 0, 0, h); fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(0.6, 'rgba(0,0,0,0.2)'); fade.addColorStop(1, 'rgba(0,0,0,1)'); g.globalCompositeOperation = 'destination-out'; g.fillStyle = fade; g.fillRect(0, 0, w, h); });
+    const cM = new THREE.MeshBasicMaterial({ name: 'sleeve-caustic', map: cTex, color: 0xc8f4ff, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false }); cM.userData.txSurface = false;
+    const ang = Math.atan2(dx / hn, dz / hn), cxw = xMonth(M_END) + dx / hn * L / 2, czw = ZR + dz / hn * L / 2;
+    [[shM, 0.004], [cM, 0.005]].forEach(([m, yy]) => { const pl = new THREE.Mesh(new THREE.PlaneGeometry(wd, L), m); pl.rotation.order = 'YXZ'; pl.rotation.set(-Math.PI / 2, ang, 0);
+      pl.position.set(cxw, yy, czw); pl.renderOrder = 3; pl.castShadow = false; pl.receiveShadow = false; R.scene.add(pl); }); }
 
   /* ---- THE STAFF: 0 at the datum, 100 at its top, the E graduation every twentieth ---- */
   const staff = K.make('levelling_staff', { length: FULL }); staff.position.set(X_ST, DATUM, ZR); TXT.add(R, staff);
@@ -148,12 +183,13 @@ window.renderReady = (async () => {
 
   /* ---- THE SURVEYOR'S LINE at 100: tied round the staff's head, taut to the sleeve's rim ---- */
   const Y100 = DATUM + FULL * FIG.arm_target_pct / 100;
-  { const yL = Y100 - 0.004;
-    const knot = new THREE.Mesh(new THREE.TorusGeometry(0.034, 0.004, 8, 24), lineM); knot.rotation.x = Math.PI / 2; knot.scale.set(1.0, 0.6, 1); knot.position.set(X_ST, yL, ZR); R.scene.add(knot);
-    const xa = X_ST + 0.032, xb = xMonth(M_END) - WCOL / 2 * (Math.cos(TURN) + Math.abs(Math.sin(TURN)));
-    const ln = new THREE.Mesh(new THREE.CylinderGeometry(0.0034, 0.0034, xb - xa, 10), lineM); ln.rotation.z = Math.PI / 2; ln.position.set((xa + xb) / 2, yL, ZR + WCOL / 2 * 0); ln.castShadow = true; R.scene.add(ln);
-    const cl = TXT.roundedBox(0.022, 0.03, 0.03, 0.005, steel); cl.position.set(xb + 0.006, yL - 0.008, ZR); TXT.add(R, cl);
-    const tail = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[X_ST - 0.03, yL, ZR + 0.01], [X_ST - 0.05, yL - 0.06, ZR + 0.02], [X_ST - 0.042, yL - 0.13, ZR + 0.012]].map((p) => new THREE.Vector3(...p))), 20, 0.0028, 6, false), lineM); R.scene.add(tail); }
+  { /* the line leaves the staff head from a small anodised clamp, runs level at 100 and ends in a clip on the sleeve's rim */
+    const yL = Y100;
+    const hc = TXT.roundedBox(0.084, 0.03, 0.05, 0.006, band); hc.position.set(X_ST, Y100 - 0.011, ZR); TXT.add(R, hc);
+    const sc = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.014, 16), steel); sc.rotation.x = Math.PI / 2; sc.position.set(X_ST, Y100 - 0.011, ZR + 0.031); TXT.add(R, sc);
+    const xa = X_ST + 0.042, xb = xMonth(M_END) - WCOL / 2 * (Math.cos(TURN) + Math.abs(Math.sin(TURN)));
+    const ln = new THREE.Mesh(new THREE.CylinderGeometry(0.0034, 0.0034, xb - xa, 10), lineM); ln.rotation.z = Math.PI / 2; ln.position.set((xa + xb) / 2, yL, ZR); ln.castShadow = true; R.scene.add(ln);
+    const cl = TXT.roundedBox(0.024, 0.03, 0.03, 0.005, band); cl.position.set(xb + 0.008, yL - 0.008, ZR); TXT.add(R, cl); }
 
   TXT.weather(R, { grime: 0.03, height: 0.1, mottle: 0.06 });
 
@@ -174,7 +210,7 @@ window.renderReady = (async () => {
   for (const { s, c } of cols) {
     const bb = new THREE.Box3().setFromObject(c), want = FULL * s.pct / 100, got = bb.max.y - DATUM;
     if (Math.abs(topOf(c) - bb.max.y) > 0.0005) throw new Error(s.month + ' stack top disagrees with its geometry');
-    if (c.userData.nFull !== Math.floor(s.pct / 10)) throw new Error(s.month + ' stack has the wrong count of whole slabs');
+    if (c.userData.nFull !== Math.floor(s.pct / 5)) throw new Error(s.month + ' stack has the wrong count of whole slabs');
     if (Math.abs(got - want) > 0.0005) throw new Error(s.month + ' column stands ' + got.toFixed(4) + ' m, not ' + want.toFixed(4));
     const tp = CH.project(THREE, R, [c.position.x, topOf(c), ZR]), bp = CH.project(THREE, R, [c.position.x, DATUM, ZR]);
     const share = (bp[1] - tp[1]) / full_px * 100;

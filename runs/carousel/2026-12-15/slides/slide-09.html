@@ -1,13 +1,14 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-15, frame 9 of 9, THE FIRST STEP (the close), critic rework. A worm's eye 30 cm off the asphalt, a
-     metre outboard of the bumper on the driver's side, beside the lane's skip line, on a long lens (20 degrees) so the
-     windscreen fills over a fifth of the frame width. The one truck (CH.TRUCK: bluebonnet tractor, limestone van, no
-     lettering, mirror sensor pods) comes up the lane. Through clear glass carrying a sky reflection, the empty air ride seat
-     with its belt latched and lying flat on the empty backrest in the ONE accent, dusk gold: no human inside the cab. The
-     lane line is plain white. Late light: the key low behind the truck (az 203, el 6) rakes long indigo shadows forward off
-     the tyres, an indigo fill lifts the underbody, a warm kick off the road catches the grille surround and the chrome.
-     Headline high on the left and dek in a column on the right, in the cerulean sky above the cab. FIG is empty: nothing
-     drawn is a count. No legible text, no logo, no numeral in the art. -->
+<!-- BESPOKE, 2026-12-15, frame 9 of 9, THE FIRST STEP (the close), rebuild round. A worm's eye 30 cm off the asphalt, a
+     metre outboard of the bumper on the driver's side, on a long lens (13.8 degrees) from up the lane, so the windscreen is
+     seen near face on and the cab rises into the band under the type. The one truck (CH.TRUCK: bluebonnet tractor,
+     limestone van, no lettering, mirror sensor pods, its roof fairing seamed and beaded). Through the clear driver's half of
+     the glass the empty air ride seat with its belt latched and lying flat on the empty backrest in the ONE accent, dusk
+     gold: no human inside the cab. The sky lies across the passenger half. Late light: the sun low on the right (az 80,
+     el 12) rakes across fresh blacktop; a stand of trees off frame beyond the far carriageway holds the lane in shade up to
+     a line between the front tyres and the windscreen, so the nose stands at the threshold and the lane ahead toward the
+     camera is lit. An indigo bounce lifts the underbody. Headline high on the left, dek in a column on the right, in the
+     cerulean sky. FIG is empty: nothing drawn is a count. No legible text, no logo, no numeral in the art. -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -32,8 +33,8 @@ import * as THREE from '@@ASSETS@@/js/three.module.min.js';
 import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
-const FOV = 20;                              /* a long lens from low on the road: the windscreen fills the upper frame */
-const KEY = { az: 203, el: 6 };             /* the sun low BEHIND the truck and a little to its left: long shadows rake forward */
+const FOV = 13.8;                              /* a long lens from low on the road, so the glass is seen near face on and the seat shows */
+const KEY = { az: 80, el: 12 };              /* the sun low on the right, a touch ahead of the truck: it rakes across the asphalt */
 const E = 0.6;                              /* the highway's embankment, metres */
 const LANE_X = -(0.45 + 1.2 + 3.66 + 1.83); /* the outer lane of the +z carriageway (right hand traffic) */
 const SKIP_X = -(0.45 + 1.2 + 3.66);        /* the skip line between its two lanes */
@@ -45,8 +46,8 @@ function lateWorld(TXT) {
   const B = TXT.worlds.v2explainer;
   return Object.assign({}, B, {
     el: [3, 12], skyEl: 30, zenith: 0x1a50c4, horizon: 0xf7b27c, haze: 0xffbb8a, ground: 0xd8985e,
-    sun: 0xffa870, sunDisc: 0, glow: 0.0, horizonGlow: 1.1, span: 0.26, clouds: 0.1, exposure: 1.06, envIntensity: 1.0,
-    rig: { key: { color: 0xff9e56, i: 6.2, radius: 10 }, rim: { color: 0xffb070, i: 2.4, pos: [-12, 2.5, -14] },
+    sun: 0xffa870, sunDisc: 0, glow: 0.0, horizonGlow: 1.1, span: 0.1, clouds: 0.1, exposure: 1.06, envIntensity: 1.0,
+    rig: { key: { color: 0xffa35a, i: 24, radius: 6 }, rim: { color: 0xffb070, i: 2.4, pos: [-12, 2.5, -14] },
            fill: { color: 0x5c5ef0, i: 1.9, pos: [3, 2, 14] }, ambient: { color: 0x7478f0, i: 0.6 } }
   });
 }
@@ -150,9 +151,21 @@ function openCab(THREE, TXT, K, truck) {
     depthWrite: false, envMapIntensity: 1.2, clearcoat: 1, clearcoatRoughness: 0.02 });
   sheen.userData.txSurface = false;
   { const paneW = (2.44 - 0.2) / 2 - 0.035, L = Math.hypot(0.72, 0.38);
-    for (const sx of [1, -1]) for (const [mat, off, ro] of [[sheen, 0.028, 20], [glass, 0.032, 21]]) { const pm = new THREE.Mesh(new THREE.PlaneGeometry(paneW, L), mat);
+    for (const sx of [1, -1]) for (const [mat, off, ro] of (sx < 0 ? [[sheen, 0.028, 20], [glass, 0.032, 21]] : [[sheen, 0.028, 20]])) {   /* the sky lies across the passenger half; the driver's half stays clear over the seat */
+      const pm = new THREE.Mesh(new THREE.PlaneGeometry(paneW, L), mat);
       pm.position.set(sx * (paneW / 2 + 0.035), 2.3 + 0.36 + NRM.y * off, -1.9 - 0.19 + NRM.z * off); pm.rotation.x = -Math.atan2(0.38, 0.72);
       pm.renderOrder = ro; pm.castShadow = false; pm.userData.txBevel = false; T.add(pm); } }
+  /* THE ROOF FAIRING, finished: the kit's fairing face is one smooth sweep, so its panel seams are laid on it (two verticals and a
+   * cross seam following its curve), with a rolled bead along its top edge where the moulding turns back */
+  { const seamM = K.mat('fairing-seam-rubber', { color: 0x1c1a2e, roughness: 0.7 }, true), beadM = K.mat('v-paint-fairing-bead', { color: 0x3c4c9c, roughness: 0.3, metalness: 0.4, clearcoat: 1 }, true);
+    const P0 = [-2.7, 3.12], C = [-3.2, 3.2], P1 = [-3.5, 3.9];
+    const at = (t, off) => { const u = 1 - t, z = u * u * P0[0] + 2 * u * t * C[0] + t * t * P1[0], y = u * u * P0[1] + 2 * u * t * C[1] + t * t * P1[1];
+      const dz = 2 * u * (C[0] - P0[0]) + 2 * t * (P1[0] - C[0]), dy = 2 * u * (C[1] - P0[1]) + 2 * t * (P1[1] - C[1]), l = Math.hypot(dz, dy);
+      return [z + dy / l * off, y - dz / l * off]; };
+    const tube = (pts, r, m) => { const t = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((q) => new THREE.Vector3(q[0], q[1], q[2]))), 40, r, 8, false), m); t.userData.txBevel = false; T.add(t); };
+    for (const x of [-0.64, 0.64]) { const pts = []; for (let k = 0; k <= 20; k++) { const q = at(0.08 + 0.9 * k / 20, 0.004); pts.push([x, q[1], q[0]]); } tube(pts, 0.007, seamM); }
+    { const q = at(0.55, 0.004); tube([[-1.12, q[1], q[0]], [0, q[1], q[0] + 0.001], [1.12, q[1], q[0]]], 0.007, seamM); }
+    { const q = at(0.985, 0.02); tube([[-1.16, q[1], q[0]], [0, q[1], q[0] + 0.001], [1.16, q[1], q[0]]], 0.03, beadM); } }
   /* the cab's own low light: late sun through the side glass warming the curtain behind the seat, so the seat stands dark on it */
   const bounce = new THREE.PointLight(0xffb985, 7, 3.4, 2); bounce.position.set(0.1, 2.9, -3.9); T.add(bounce);
   const dashGlow = new THREE.PointLight(0xffd0a8, 2.2, 2.0, 2); dashGlow.position.set(0.5, 2.45, -2.45); T.add(dashGlow);
@@ -173,7 +186,10 @@ window.renderReady = (async () => {
   const hw = K.make('highway', { length: 1400, lanes: 2, gantry: false, overpass: false, embank: E, ground: 0xb08a4e, seed: 12 });
   TXT.add(R, hw);
   { let hid = 0; hw.traverse((m) => { const P = m.geometry && m.geometry.parameters; if (m.isInstancedMesh && P && Math.abs(P.width - 0.4) < 1e-4 && Math.abs(P.depth - 0.18) < 1e-4) { m.visible = false; hid++; } });
-    if (hid !== 1) throw new Error('frame 9: the rumble strips were not found'); }   /* at bumper height the milled grooves read as black bars across the foreground */
+    if (hid !== 1) throw new Error('frame 9: the rumble strips were not found');
+    /* fresh blacktop, a touch paler than the kit's worn mix, so the raking sun reads as warm light on it and the shade as shade */
+    let pv = 0; hw.traverse((m) => { if (m.isMesh && m.material && m.material.vertexColors && m.material.map && Math.abs(m.material.roughness - 0.88) < 1e-6) { m.material = m.material.clone(); m.material.name = 'hw-pave-asphalt-fresh'; m.material.color.setRGB(1.45, 1.38, 1.4); pv++; } });
+    if (!pv) throw new Error('frame 9: the pavement was not found'); }   /* at bumper height the milled grooves read as black bars across the foreground */
 
   /* ---- the one truck ---- */
   const truck = K.make('semi_truck', CH.TRUCK);
@@ -182,12 +198,28 @@ window.renderReady = (async () => {
   const NOSE = 36;                                    /* world z of the front bumper */
   truck.position.set(LANE_X, E + 0.012 - tbb.min.y, NOSE - tbb.max.z);
   TXT.add(R, truck); TXT.contact(R, truck);
+
+  /* THE THRESHOLD: a stand of live oak off frame beyond the far carriageway, on the right, holds the truck's lane in shade; its last tree ends so the
+   * shade's edge crosses the lane between the front tyres and the windscreen. The trees are off frame (the long lens never
+   * sees the verge), so they are stood in as a shadow caster only. The nose steps into the late light; the lane ahead is lit. */
+  const EDGE_Z = NOSE - 1.72;                                     /* the shade's edge at the lane's centre line */
+  { const a = KEY.az * Math.PI / 180, hx = Math.sin(a), hz = Math.cos(a);   /* the horizontal bearing toward the sun */
+    const XB = 20, dz = (LANE_X - XB) * (-hz / -hx);                          /* along the shadow's run from x XB to the lane */
+    const zEnd = EDGE_Z - dz;
+    const occM = new THREE.MeshBasicMaterial({ name: 'offframe-tree-line-shadow-caster', colorWrite: false, depthWrite: false }); occM.userData.txSurface = false;
+    const occ = new THREE.Mesh(new THREE.BoxGeometry(44, 18, 400), occM); occ.position.set(XB + 22, 9, zEnd - 200);
+    occ.castShadow = true; occ.receiveShadow = false; occ.userData.txBevel = false; occ.frustumCulled = false; R.scene.add(occ);
+    /* where the edge actually falls, checked against the tractor: behind the steer tyre's front, ahead of the windscreen */
+    const zAtLane = zEnd + (LANE_X - XB) * (-hz / -hx);
+    if (Math.abs(zAtLane - EDGE_Z) > 0.01) throw new Error('the shade edge misses the lane: ' + zAtLane.toFixed(2));
+    const tyreFront = NOSE - 0.25 - 1.35 + 0.52 - 0.2, screenBase = NOSE - 0.25 - 1.9;
+    if (!(EDGE_Z < tyreFront && EDGE_Z > screenBase)) throw new Error('the shade edge is not between the front tyres and the windscreen'); }
   truck.updateMatrixWorld(true);
   const nb = new THREE.Box3().setFromObject(truck);
   if (Math.abs(nb.max.z - NOSE) > 0.01) throw new Error('the truck nose is not where the frame put it');
 
   /* ---- camera: 30 cm off the asphalt, a metre outboard of the bumper on the driver's side, well up the lane ---- */
-  const CAM = [LANE_X + 1.22 + 1.0, E + 0.3, NOSE + 19];
+  const CAM = [LANE_X + 1.22 + 1.0, E + 0.3, NOSE + 30];
   if (Math.abs(CAM[0] - SKIP_X) > 0.5) throw new Error('the camera should stand by the skip line');
 
   /* ---- the median barrier, finished: a cast concrete face with a darker splash band at its foot ---- */
@@ -208,15 +240,17 @@ window.renderReady = (async () => {
   TXT.sky(R, WL);
   TXT.deckRig(R, CH.rigSpec(WL, 64, 4096), Object.assign(CH.rigOpts([LANE_X + 2, 1.0, NOSE + 2], { distance: 90, shadowFar: 220, normalBias: 0.02 }), { light: KEY }));
   CH.unacne(R, 0.02);
-  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.shadow.radius = 4; });
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.shadow.radius = 2; });
   { const hemi = new THREE.HemisphereLight(0xa8c4ff, 0x6a48c0, 0.22); R.scene.add(hemi);
     /* the sunlit road ahead throws a low warm kick back up onto the grille surround and the chrome, from the left */
-    const kick = new THREE.DirectionalLight(0xffb27a, 1.3); kick.position.set(-30, 2, 24); R.scene.add(kick); }
+    const kick = new THREE.DirectionalLight(0xffb27a, 1.1); kick.position.set(-30, 2, 24); R.scene.add(kick);
+    /* the indigo bounce off the sunlit road, up under the bumper, the axle and the tyres, so the underbody keeps its colour */
+    const under = new THREE.DirectionalLight(0x6e5cf2, 1.5); under.position.set(6, -10, 14); R.scene.add(under); }
   TXT.weather(R, { grime: 0.25, height: 0.5, mottle: 0.12 });
 
   /* aim: the middle of the driver's pane high in the frame, the truck's nose and wheels below it */
   const paneMid = cab.T.localToWorld(new THREE.Vector3(0.56, 2.66, -2.09));
-  CH.aim(THREE, R, TXT, CAM, [paneMid.x, paneMid.y, paneMid.z], 700, 730, FOV);
+  CH.aim(THREE, R, TXT, CAM, [paneMid.x, paneMid.y, paneMid.z], 640, 690, FOV);
 
   /* ---- checks: the windscreen fills a fifth of the frame width, the seat and its belt show through it, the type is clear ---- */
   { const a = CH.project(THREE, R, (() => { const v = cab.T.localToWorld(new THREE.Vector3(-1.12, 2.3, -1.88)); return [v.x, v.y, v.z]; })());
