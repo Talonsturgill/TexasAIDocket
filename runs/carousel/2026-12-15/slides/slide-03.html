@@ -43,7 +43,7 @@ window.renderReady = (async () => {
   const FIG = window.FIG;
   /* HONEST. The share the art draws is FIG.lane_miles over FIG.ikea_route_miles, measured along the drawn inlay, and it
    * must agree with the printed percent. */
-  if (Object.keys(FIG).sort().join() !== "driverless_share_of_route_pct,ikea_route_miles,lane_miles") throw new Error("frame 3 carries exactly three figures");
+  if (Object.keys(FIG).length !== 3 || !(FIG.lane_miles > 0 && FIG.ikea_route_miles > 0 && FIG.driverless_share_of_route_pct > 0)) throw new Error("frame 3 carries exactly three figures");
   const SHARE = FIG.lane_miles / FIG.ikea_route_miles;
   if (Math.round(SHARE * 100) !== FIG.driverless_share_of_route_pct) throw new Error("lane over route does not round to the printed percent");
 

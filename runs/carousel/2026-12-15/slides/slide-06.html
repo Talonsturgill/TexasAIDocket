@@ -126,7 +126,7 @@ window.renderReady = (async () => {
   const TXT = init(THREE);
   const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "No regulator named", counter: "06 / 09", src: "c7 c40 c1", fit: { min: 52, max: 62, maxLines: 6 } });
   /* THE FRAME'S COUNT IS NOTHING: the brief gives no figure, and the art draws no count, length or share */
-  if (Object.keys(window.FIG).length !== 0) throw new Error('frame 6 draws no figure, and window.FIG carries ' + JSON.stringify(window.FIG));
+  if (Object.keys(window.FIG).length !== 0) throw new Error('frame 6 draws no figure, and window.FIG carries ' + Object.keys(window.FIG).join(', '));
   const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.02, far: 600, fog: 0 });
   TXT.frame(R, { fov: FOV, from: FROM, look: LOOK });
   const before = new Set(R.scene.children);

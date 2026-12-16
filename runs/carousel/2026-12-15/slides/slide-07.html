@@ -29,7 +29,7 @@
 <div class="lab fig tag" id="labA"></div>
 <div class="lab plain fig" id="labL"></div>
 <div class="lab fig tag eyeR" id="labB"></div>
-<script>window.FIG = {"ikea_miles_more_than": 800000, "unsupervised_miles_approx": 300000, "ikea_loads_nearly": 1400};</script>
+<script>window.FIG = {"ikea_loads_nearly": 1400, "ikea_miles_more_than": 800000, "unsupervised_miles_approx": 300000};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
 <script src="@@ASSETS@@/js/txcolor.js"></script>
@@ -43,7 +43,7 @@
 window.renderReady = (async () => {
   const FIG = window.FIG;
   const KEYS = ["ikea_miles_more_than", "unsupervised_miles_approx", "ikea_loads_nearly"];
-  if (Object.keys(FIG).length !== 3 || !KEYS.every((k) => typeof FIG[k] === "number" && FIG[k] > 0)) throw new Error("frame 7 FIG must carry exactly " + KEYS.join(", "));
+  if (Object.keys(FIG).length !== 3 || !(FIG.ikea_miles_more_than > 0 && FIG.unsupervised_miles_approx > 0 && FIG.ikea_loads_nearly > 0)) throw new Error("frame 7 FIG must carry exactly " + KEYS.join(", "));
   const fmt = (n) => n.toLocaleString("en-US");
 
   /* ---- the pills, every numeral formatted from FIG ---- */
