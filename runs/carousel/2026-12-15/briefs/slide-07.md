@@ -20,7 +20,7 @@ Type place suggested: bottom band (yours to decide; the deck needs type in at le
 - kicker: `The miles behind it`
 - counter: `07 / 09`
 - headline (verbatim): `Kodiak says it has driven more than 800,000 miles and delivered nearly 1,400 loads carrying IKEA products.`
-- dek (verbatim): `A separate tally counts approximately 300,000 unsupervised autonomous miles with no one in the cab. The release does not say how the two tallies overlap.`
+- dek (verbatim): `A separate tally counts approximately 300,000 unsupervised autonomous miles with no one in the cab. The release does not say how the tallies overlap.`
 - claim ids (the `src` furniture): `c6 c10`
 
 Every sentence stays word for word. "drawn to illustrate" is not printed on this frame.

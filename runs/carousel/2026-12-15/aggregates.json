@@ -1,0 +1,86 @@
+{
+ "date": "2026-12-15",
+ "_note": "Every count, share or duration the deck states, with the claim it was quoted from or the code that computed it.",
+ "aggregates": [
+  {
+   "phrase": "75 percent",
+   "slide": "slide-03.html",
+   "kind": "ratio",
+   "value": 75,
+   "of": 292,
+   "computed_by": "compute.py driverless_share_of_route_pct, c37's 219 mile leg over c38's 292 mile route, whole percent, half up"
+  },
+  {
+   "phrase": "219 miles",
+   "slide": "slide-03.html",
+   "kind": "length",
+   "value": 219,
+   "quoted_from": "c37",
+   "quote": "219 miles"
+  },
+  {
+   "phrase": "219 miles",
+   "slide": "caption.txt",
+   "kind": "length",
+   "value": 219,
+   "quoted_from": "c37",
+   "quote": "219 miles"
+  },
+  {
+   "phrase": "45 sit empty this",
+   "slide": "caption.txt",
+   "kind": "name",
+   "value": 45,
+   "quoted_from": "c27",
+   "quote": "Interstate 45"
+  },
+  {
+   "phrase": "45 https",
+   "slide": "first_comment.txt",
+   "kind": "name",
+   "value": 45,
+   "quoted_from": "c27",
+   "quote": "Interstate 45"
+  },
+  {
+   "phrase": "1,400 loads",
+   "slide": "slide-07.html",
+   "kind": "count",
+   "value": 1400,
+   "quoted_from": "c6",
+   "quote": "1,400 loads"
+  },
+  {
+   "phrase": "1,400 loads carrying IKEA products",
+   "slide": "slide-07.html",
+   "kind": "count",
+   "value": 1400,
+   "quoted_from": "c6",
+   "quote": "1,400 loads"
+  },
+  {
+   "phrase": "300,000 unsupervised autonomous miles",
+   "slide": "slide-07.html",
+   "kind": "length",
+   "value": 300000,
+   "quoted_from": "c10",
+   "quote": "300,000 unsupervised autonomous miles"
+  },
+  {
+   "phrase": "800,000 miles",
+   "slide": "slide-07.html",
+   "kind": "length",
+   "value": 800000,
+   "quoted_from": "c6",
+   "quote": "800,000 miles"
+  },
+  {
+   "phrase": "37 trucks",
+   "slide": "slide-08.html",
+   "kind": "count",
+   "value": 37,
+   "quoted_from": "c9",
+   "quote": "37 trucks"
+  }
+ ]
+}

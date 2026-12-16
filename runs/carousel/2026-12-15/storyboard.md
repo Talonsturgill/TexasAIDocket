@@ -69,3 +69,423 @@ VALUE CUT: frame 5. The deck turns from the road to the studio and back.
 
 Showstopper frame: 04, its depth made by linear perspective along the lanes, occlusion of the van by the tractor, aerial fade toward the horizon, contact and cast shadow on the concrete, and a texture gradient in the verge grass
 Tonal arc: bright morning in the cab, plan under the key, midday on the interstate, the studio, late light on the close.
+
+## SLIDE DOSSIERS
+
+Bespoke: the artist composed each picture and placed its type; rects are the frame as built.
+
+```yaml
+slide: 1
+layout: CLOSE_CROP
+primary_image:
+  subject: "the empty driver's air ride seat seen from the sleeper, the turned wheel and Interstate 45 through the windscreen, a slack dusk gold belt"
+  rect: [0, 300, 1080, 1000]
+  bleeds: [left, right, bottom]
+accent: 'slack belt only'
+claims: [c4, c3, c2]
+type:
+  kicker: "Nobody in the seat"
+  hook: "Nobody sits in this driver's seat anymore, so who said the truck was ready?"
+  dek: "Kodiak says it now runs a daily driverless service for IKEA between Dallas and Houston with no human inside the cab. The first run was Saturday, December 5th."
+job: "NOBODY IN THE SEAT. Feel the jolt, the wheel is turned and no hand is on it. Know Kodiak now runs driverless for IKEA every day between Dallas and Houston with no human inside the cab, first run December 5th. c4 c3 c2. Figure humans_in_cab_daily_run (zero, so no person is placed and the gold belt hangs slack). Picture: inside a sleeper cab from the passenger seat, the empty driver's seat filling the left, slack gold belt, wheel a few degrees off centre, I-45 concrete and straw verges through the windscreen. The cover opens the question frame 5 and 6 answer: who said it was ready?"
+numerals:
+- value: '5th'
+  value_from: figures.first_driverless_date
+depth:
+  eye: 1.5
+  horizon: 0
+  cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, TEXTURE_GRADIENT]
+  subject_at: {X: 0, Z: 0}
+composition:
+  bands: "Top third, the windscreen's cerulean sky band over the interstate, quiet for the headline and dek. Middle third, the road running north through the glass, a sedan ahead, the wheel turned with no hand on it. Bottom third, the seat cushion and bolsters lit by the key, the dusk gold belt hanging slack across the vinyl, contact shadows into the footwell."
+  structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  focal: "the empty driver's air ride seat seen from the sleeper, the turned wheel and Interstate 45 through the windscreen, a slack dusk gold belt"
+art:
+  technique: "txthree, semi_cab_interior and kit models under TXT.sky v2explainer"
+  why_this_technique: "NOBODY IN THE SEAT. Feel the jolt, the wheel is turned and no hand is on it. Know Kodiak now runs driverless for IKEA every day between Dallas and Houston with no human inside the cab, first run Decem"
+  palette: explainer tone cerulean, ice blue, near white key, indigo shadows, dusk gold for no human inside the cab only
+  value_structure: LOOK V2 colour, no near black field.
+verbatim: []
+acceptance:
+- "the empty driver's air ride seat in semi_cab_interior, charcoal vinyl with stitc is present and modelled, never a flat primitive"
+- "the empty driver's air ride seat in semi_cab_interior, charcoal vinyl with stitc owns at least a third of the frame height at 432 px"
+- "the type is seated with `CH.seat` where this picture made quiet for it, never on a plate"
+- "no legible text, logo or numeral is drawn in the art"
+- "no numeral on this slide is absent from claims.json or figures.json"
+risks:
+- the subject reading as a primitive at 432 px
+data_in_art:
+  figure: humans_in_cab_daily_run
+  drives: "occupant mark count, the number of person models placed in the driver's seat, set to FIG.humans_in_cab_daily_run with a check that throws"
+```
+
+```yaml
+slide: 2
+layout: FIGURE_SCALE
+primary_image:
+  subject: "the safety observer seated with hands off the wheel and seven logbooks on the dash, in the same cab"
+  rect: [0, 300, 1080, 1000]
+  bleeds: [left, right, bottom]
+accent: 'none'
+claims: [c34, c29, c30]
+type:
+  kicker: "A driver since 2019"
+  hook: "Kodiak hauled freight on the Dallas to Houston route with safety drivers in the cab since 2019."
+  dek: "Ahead of launch, Kodiak said its trucks were completing deliveries between its Lancaster hub and Houston without human intervention. The safety observer never touched the wheel."
+job: "SEVEN YEARS WITH A DRIVER. Feel this seat had a person in it. Know Kodiak hauled this lane with safety drivers in the cab since 2019, and the observer never touched the wheel. c34 c30 c29. Figure years_with_driver (seven driver's logbooks stacked on the dash, one per year, read from FIG). Picture: the same cab from the passenger seat, the observer in a work shirt seated, hands in the lap, gaze on the road. No accent."
+numerals:
+- value: '2019'
+  value_from: figures.lane_since_year
+depth:
+  eye: 1.5
+  horizon: 0
+  cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, TEXTURE_GRADIENT]
+  subject_at: {X: 0, Z: 0}
+composition:
+  bands: "Top third, the windscreen with I-45 concrete and straw verges and the logbooks on the lit dash. Middle third, the observer's hands resting in his lap with air between them and the wheel rim. Bottom third, a lit foreground of his work trousers, the seat cushion texture and the passenger side carrying the headline column, each with a contact shadow."
+  structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  focal: "the safety observer seated with hands off the wheel and seven logbooks on the dash, in the same cab"
+art:
+  technique: "txthree, semi_cab_interior and kit models under TXT.sky v2explainer"
+  why_this_technique: "SEVEN YEARS WITH A DRIVER. Feel this seat had a person in it. Know Kodiak hauled this lane with safety drivers in the cab since 2019, and the observer never touched the wheel. c34 c30 c29. Figure year"
+  palette: explainer tone cerulean, ice blue, near white key, indigo shadows, dusk gold for no human inside the cab only
+  value_structure: LOOK V2 colour, no near black field.
+verbatim: []
+acceptance:
+- "the observer seated, kit person, hands in the lap, seven logbooks on the dash wi is present and modelled, never a flat primitive"
+- "the observer seated, kit person, hands in the lap, seven logbooks on the dash wi owns at least a third of the frame height at 432 px"
+- "the type is seated with `CH.seat` where this picture made quiet for it, never on a plate"
+- "no legible text, logo or numeral is drawn in the art"
+- "no numeral on this slide is absent from claims.json or figures.json"
+risks:
+- the subject reading as a primitive at 432 px
+data_in_art:
+  figure: years_with_driver
+  drives: "logbook count on the dash set to FIG.years_with_driver in code with a check that throws"
+```
+
+```yaml
+slide: 3
+layout: MAP
+primary_image:
+  subject: "a plan material relief of the counties from Collin and Denton to Harris and Chambers with the route inlaid in steel and the driver-out leg raised in dusk gold"
+  rect: [0, 300, 1080, 1000]
+  bleeds: [left, right, bottom]
+accent: 'raised driver-out leg only'
+claims: [c37, c38, c27]
+type:
+  kicker: "The driver-out leg"
+  hook: "The driver-out leg is 219 miles of IKEA's 292 mile route from Baytown to Frisco."
+  dek: "That leg runs primarily along Interstate 45 between Kodiak's Houston and Dallas-area facilities. It is 75 percent of the route by distance."
+job: "THREE QUARTERS OF THE ROUTE. Know the driver-out leg is 219 miles of IKEA's 292 mile route from Baytown to Frisco. c37 c38 c27 c29. Figures lane_miles, ikea_route_miles, driverless_share_of_route_pct. Picture: a plan material relief of the real counties from Collin and Denton to Harris and Chambers, the whole route a steel inlay, the 219 mile leg raised in gold, pins at Baytown, Houston, Lancaster, Dallas and Frisco. The leg's ends are labelled as areas, never addresses."
+numerals:
+- value: '219'
+  value_from: figures.lane_miles
+- value: '292'
+  value_from: figures.ikea_route_miles
+- value: '45'
+  value_from: figures.interstate
+- value: '75'
+  value_from: figures.driverless_share_of_route_pct
+depth:
+  eye: 1.5
+  horizon: 0
+  cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, TEXTURE_GRADIENT]
+  subject_at: {X: 0, Z: 0}
+composition:
+  bands: "Top third, the Blackland county plates of Collin, Denton and Dallas with their pins and engraved seams. Middle third, the steel route channel on its diagonal with the raised gold leg and its long cast shadow. Bottom third, the coastal relief of Harris and Chambers in green grain, the Baytown pin's cast shadow, the satin bay at a lower depth and the western counties carrying the type."
+  structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  focal: "a plan material relief of the counties from Collin and Denton to Harris and Chambers with the route inlaid in steel and the driver-out leg raised in dusk gold"
+art:
+  technique: "TXBENCH.relief plan relief under the chassis key"
+  why_this_technique: "THREE QUARTERS OF THE ROUTE. Know the driver-out leg is 219 miles of IKEA's 292 mile route from Baytown to Frisco. c37 c38 c27 c29. Figures lane_miles, ikea_route_miles, driverless_share_of_route_pct."
+  palette: explainer tone cerulean, ice blue, near white key, indigo shadows, dusk gold for no human inside the cab only
+  value_structure: LOOK V2 colour, no near black field.
+verbatim: []
+acceptance:
+- "real county plates as a material relief, plaster and seams, a steel inlay route is present and modelled, never a flat primitive"
+- "real county plates as a material relief, plaster and seams, a steel inlay route owns at least a third of the frame height at 432 px"
+- "the type is seated with `CH.seat` where this picture made quiet for it, never on a plate"
+- "no legible text, logo or numeral is drawn in the art"
+- "no numeral on this slide is absent from claims.json or figures.json"
+risks:
+- the subject reading as a primitive at 432 px
+data_in_art:
+  figure: driverless_share_of_route_pct
+  drives: "the gold leg's drawn length as FIG.lane_miles over FIG.ikea_route_miles of the steel inlay, checked against FIG.driverless_share_of_route_pct, throws on mismatch"
+```
+
+```yaml
+slide: 4
+layout: FULL_BLEED
+primary_image:
+  subject: "the bluebonnet tractor and limestone van at road level on Interstate 45, two empty seats and a slack gold belt seen through clear side glass, a pickup driver looking over"
+  rect: [0, 300, 1080, 1000]
+  bleeds: [left, right, bottom]
+accent: 'slack belt seen through the glass only'
+claims: [c4, c27, c37]
+type:
+  kicker: "The next lane"
+  hook: "Kodiak's driverless IKEA run happens every day on a lane that runs primarily along Interstate 45."
+  dek: "The lane connects the Dallas-Fort Worth and Houston metropolitan areas. Drivers on that interstate now share it with a cab nobody sits in."
+job: "THE NEXT LANE. Feel that could be my car. Know this runs every day on the interstate Texans drive between Dallas and Houston. c4 c27. Figure interstate (the route shield's number, read from FIG). Picture: I-45 at road level from the left lane, the bluebonnet tractor and limestone van at speed three quarter front in the right lane, the empty seat and gold belt readable through the side glass, a pickup's rear quarter bleeding off left with its driver's head turned toward the truck."
+numerals:
+- value: '45'
+  value_from: figures.interstate
+depth:
+  eye: 1.5
+  horizon: 0
+  cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, TEXTURE_GRADIENT]
+  subject_at: {X: 0, Z: 0}
+composition:
+  bands: "Top third, the open cerulean sky over the van's roofline carrying the headline and dek. Middle third, the bluebonnet tractor three quarter front with the empty seat and gold belt through its glass, the pickup driver looking over. Bottom third, a foreground of jointed concrete lanes with dashed stripes, road film texture, a contact shadow under every tyre and straw verges in raking light."
+  structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  focal: "the bluebonnet tractor and limestone van at road level on Interstate 45, two empty seats and a slack gold belt seen through clear side glass, a pickup driver looking over"
+art:
+  technique: "txthree, semi_cab_interior and kit models under TXT.sky v2explainer"
+  why_this_technique: "THE NEXT LANE. Feel that could be my car. Know this runs every day on the interstate Texans drive between Dallas and Houston. c4 c27. Figure interstate (the route shield's number, read from FIG). Pict"
+  palette: explainer tone cerulean, ice blue, near white key, indigo shadows, dusk gold for no human inside the cab only
+  value_structure: LOOK V2 colour, no near black field.
+verbatim: []
+acceptance:
+- "the bluebonnet tractor and limestone van, clearcoat with road film, sensor pods is present and modelled, never a flat primitive"
+- "the bluebonnet tractor and limestone van, clearcoat with road film, sensor pods owns at least a third of the frame height at 432 px"
+- "the type is seated with `CH.seat` where this picture made quiet for it, never on a plate"
+- "no legible text, logo or numeral is drawn in the art"
+- "no numeral on this slide is absent from claims.json or figures.json"
+risks:
+- the subject reading as a primitive at 432 px
+```
+
+```yaml
+slide: 5
+layout: DIAGRAM
+primary_image:
+  subject: "five machined aluminium columns at the readiness readings, a surveyor's staff from 0 to 100 and an empty acrylic column at 100"
+  rect: [0, 300, 1080, 1000]
+  bleeds: [left, right, bottom]
+accent: 'none'
+claims: [c39, c41, c31, c32, c33]
+type:
+  kicker: "The yardstick"
+  hook: "Kodiak's own readiness measure went from 84 percent in February to 96 percent in September."
+  dek: "The measure is the share of its safety case materially complete. It read 86 percent in April, 91 in July and 93 in August. Kodiak expected to reach 100 percent."
+job: "THE YARDSTICK. Know Kodiak's Autonomy Readiness Measure, the share of its safety case materially complete, went 84, 86, 91, 93 and 96 percent from February to September, toward 100. It is Kodiak's own measure. c39 c31 c41 c32 c33. Figures arm_series, arm_target_pct. Picture: five machined aluminium columns at true month spacing on one rail, heights read from FIG, against a surveyor's staff with 0 and 100, and an empty clear acrylic column at 100. Nothing filled to 100."
+numerals:
+- value: '84'
+  value_from: figures.arm_series
+- value: '96'
+  value_from: figures.arm_series
+- value: '86'
+  value_from: figures.arm_series
+- value: '91'
+  value_from: figures.arm_series
+- value: '93'
+  value_from: figures.arm_series
+- value: '100'
+  value_from: figures.arm_target_pct
+depth:
+  eye: 1.5
+  horizon: 0
+  cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, TEXTURE_GRADIENT]
+  subject_at: {X: 0, Z: 0}
+composition:
+  bands: "Top third, the quiet studio sweep carrying the headline and dek, with the taut white line at 100 under them. Middle third, the five slab columns at their month positions, the staff and the empty acrylic sleeve. Bottom third, the lit base rail and the studio floor in the foreground taking an indigo contact shadow from every column, with the month pills."
+  structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  focal: "five machined aluminium columns at the readiness readings, a surveyor's staff from 0 to 100 and an empty acrylic column at 100"
+art:
+  technique: "txthree, TXT.studio explainer sweep"
+  why_this_technique: "THE YARDSTICK. Know Kodiak's Autonomy Readiness Measure, the share of its safety case materially complete, went 84, 86, 91, 93 and 96 percent from February to September, toward 100. It is Kodiak's own"
+  palette: explainer tone cerulean, ice blue, near white key, indigo shadows, dusk gold for no human inside the cab only
+  value_structure: LOOK V2 colour, no near black field.
+verbatim: []
+acceptance:
+- "five turned aluminium columns with chamfered caps, anodised base rail, an acryli is present and modelled, never a flat primitive"
+- "five turned aluminium columns with chamfered caps, anodised base rail, an acryli owns at least a third of the frame height at 432 px"
+- "the type is seated with `CH.seat` where this picture made quiet for it, never on a plate"
+- "no legible text, logo or numeral is drawn in the art"
+- "no numeral on this slide is absent from claims.json or figures.json"
+risks:
+- the subject reading as a primitive at 432 px
+data_in_art:
+  figure: arm_target_pct
+  drives: "column height, the empty target column's height and the staff's top mark at FIG.arm_target_pct, with the five reading columns' heights set to its month's reading from FIG.arm_series on one scale, and the empty column to FIG.arm_target_pct, throws on mismatch"
+```
+
+```yaml
+slide: 6
+layout: CLOSE_CROP
+primary_image:
+  subject: "a macro of the empty driver's seat with the dusk gold belt latched across nothing"
+  rect: [0, 300, 1080, 1000]
+  bleeds: [left, right, bottom]
+accent: 'latched belt only'
+claims: [c7, c40, c1]
+type:
+  kicker: "No regulator named"
+  hook: "In place of a driver, Kodiak offers a safety case it calls a structured argument supported by evidence."
+  dek: "Kodiak says it completed that highway launch safety case ahead of launch. The December 14th release names no regulator that reviewed it."
+job: "THE ARGUMENT IN PLACE OF A DRIVER. Know Kodiak says it completed its highway launch safety case, a structured argument supported by evidence, before launch, and the release names no regulator that reviewed it. c7 c40. Figure none beyond the frame's own count of nothing. Picture: a macro of the empty driver's seat cushion with the gold belt buckled across nothing, the buckle latched and the webbing flat over an empty seat, the dash and wheel soft behind. Absence scoped to the fetched December 14th release."
+numerals:
+- value: '14th'
+  value_from: figures.release_date
+depth:
+  eye: 1.5
+  horizon: 0
+  cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, TEXTURE_GRADIENT]
+  subject_at: {X: 0, Z: 0}
+composition:
+  bands: "Top third, the soft focus windscreen and wheel rim of the cab carrying the headline column on the right. Middle third, the seat back with the dusk gold shoulder belt running across it. Bottom third, the latched buckle on its stalk and the lap belt lying flat across the cushion with a soft contact shadow."
+  structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  focal: "a macro of the empty driver's seat with the dusk gold belt latched across nothing"
+art:
+  technique: "txthree, semi_cab_interior and kit models under TXT.sky v2explainer"
+  why_this_technique: "THE ARGUMENT IN PLACE OF A DRIVER. Know Kodiak says it completed its highway launch safety case, a structured argument supported by evidence, before launch, and the release names no regulator that rev"
+  palette: explainer tone cerulean, ice blue, near white key, indigo shadows, dusk gold for no human inside the cab only
+  value_structure: LOOK V2 colour, no near black field.
+verbatim: []
+acceptance:
+- "the seat cushion and latched buckle, vinyl grain, gold webbing weave, a stitched is present and modelled, never a flat primitive"
+- "the seat cushion and latched buckle, vinyl grain, gold webbing weave, a stitched owns at least a third of the frame height at 432 px"
+- "the type is seated with `CH.seat` where this picture made quiet for it, never on a plate"
+- "no legible text, logo or numeral is drawn in the art"
+- "no numeral on this slide is absent from claims.json or figures.json"
+risks:
+- the subject reading as a primitive at 432 px
+```
+
+```yaml
+slide: 7
+layout: OBJECT_AND_CAPTION
+primary_image:
+  subject: "two surveyor's tape reels on a trailer floor in plan, wound area proportional to the miles, the unsupervised tape in gold"
+  rect: [0, 300, 1080, 1000]
+  bleeds: [left, right, bottom]
+accent: 'unsupervised tape only'
+claims: [c6, c10]
+type:
+  kicker: "The miles behind it"
+  hook: "Kodiak says it has driven more than 800,000 miles and delivered nearly 1,400 loads carrying IKEA products."
+  dek: "A separate tally counts approximately 300,000 unsupervised autonomous miles with no one in the cab. The release does not say how the two tallies overlap."
+job: "THE MILES BEHIND IT. Know nearly 1,400 loads and more than 800,000 miles carrying IKEA products, and approximately 300,000 unsupervised miles with no one in the cab, two separate tallies. c6 c10 c36. Figures ikea_miles_more_than, unsupervised_miles_approx, ikea_loads_nearly. Picture: a plan relief of two reels of surveyor's steel tape on diamond plate, wound area proportional to the miles (radius from the square root, computed in the slide), the 800,000 tape bright steel, the 300,000 tape gold. Side by side, never nested."
+numerals:
+- value: '800,000'
+  value_from: figures.ikea_miles_more_than
+- value: '1,400'
+  value_from: figures.ikea_loads_nearly
+- value: '300,000'
+  value_from: figures.unsupervised_miles_approx
+depth:
+  eye: 1.5
+  horizon: 0
+  cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, TEXTURE_GRADIENT]
+  subject_at: {X: 0, Z: 0}
+composition:
+  bands: "Top third, the steel reel and the gold reel side by side on the diamond plate with their cranks and flanges. Middle third, the tape tails leaving each reel with their clipped figure tags. Bottom third, the shaded diamond plate trailer floor under the door light carrying the headline and dek."
+  structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  focal: "two surveyor's tape reels on a trailer floor in plan, wound area proportional to the miles, the unsupervised tape in gold"
+art:
+  technique: "TXBENCH.relief plan relief under the chassis key"
+  why_this_technique: "THE MILES BEHIND IT. Know nearly 1,400 loads and more than 800,000 miles carrying IKEA products, and approximately 300,000 unsupervised miles with no one in the cab, two separate tallies. c6 c10 c36. "
+  palette: explainer tone cerulean, ice blue, near white key, indigo shadows, dusk gold for no human inside the cab only
+  value_structure: LOOK V2 colour, no near black field.
+verbatim: []
+acceptance:
+- "two steel tape reels on diamond plate, cast hubs and flanges, spiral coil groove is present and modelled, never a flat primitive"
+- "two steel tape reels on diamond plate, cast hubs and flanges, spiral coil groove owns at least a third of the frame height at 432 px"
+- "the type is seated with `CH.seat` where this picture made quiet for it, never on a plate"
+- "no legible text, logo or numeral is drawn in the art"
+- "no numeral on this slide is absent from claims.json or figures.json"
+risks:
+- the subject reading as a primitive at 432 px
+data_in_art:
+  figure: unsupervised_miles_approx
+  drives: "reel radius, the gold reel's wound radius computed from FIG.unsupervised_miles_approx against the steel reel's FIG.ikea_miles_more_than, checked in code, throws on mismatch"
+```
+
+```yaml
+slide: 8
+layout: GRID
+primary_image:
+  subject: "an axonometric field of 37 empty air ride seats on the explainer studio sweep, gold belts only"
+  rect: [0, 300, 1080, 1000]
+  bleeds: [left, right, bottom]
+accent: 'belts only'
+claims: [c9, c4]
+type:
+  kicker: "Not one seat"
+  hook: "Kodiak's driverless technology already runs in 37 trucks with no human aboard in an industrial application."
+  dek: "Those trucks belong to an industrial application, separate from the IKEA lane between Dallas and Houston."
+job: "NOT ONE SEAT. Know Kodiak's driverless technology already runs in 37 trucks in an industrial application with no human aboard, off the highway. c9. Figure industrial_driverless_trucks (37 seats instanced from FIG). Picture: an axonometric field of 37 identical empty air ride seats on the explainer studio sweep, only the belts gold. No truck, no road, no place."
+numerals:
+- value: '37'
+  value_from: figures.industrial_driverless_trucks
+depth:
+  eye: 1.5
+  horizon: 0
+  cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, TEXTURE_GRADIENT]
+  subject_at: {X: 0, Z: 0}
+composition:
+  bands: "Top third, the sweep's back wall carrying the headline and dek, the first rank of seats rising into it. Middle third, the ranks of empty seats with their gold belts and long casts. Bottom third, the front ranks standing on the lit floor with tight indigo contact shadows at every pedestal foot."
+  structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  focal: "an axonometric field of 37 empty air ride seats on the explainer studio sweep, gold belts only"
+art:
+  technique: "txthree, TXT.studio explainer sweep"
+  why_this_technique: "NOT ONE SEAT. Know Kodiak's driverless technology already runs in 37 trucks in an industrial application with no human aboard, off the highway. c9. Figure industrial_driverless_trucks (37 seats instan"
+  palette: explainer tone cerulean, ice blue, near white key, indigo shadows, dusk gold for no human inside the cab only
+  value_structure: LOOK V2 colour, no near black field.
+verbatim: []
+acceptance:
+- "37 air ride seats on the studio sweep, rubber bellows, scissor bases, gold belts is present and modelled, never a flat primitive"
+- "37 air ride seats on the studio sweep, rubber bellows, scissor bases, gold belts owns at least a third of the frame height at 432 px"
+- "the type is seated with `CH.seat` where this picture made quiet for it, never on a plate"
+- "no legible text, logo or numeral is drawn in the art"
+- "no numeral on this slide is absent from claims.json or figures.json"
+risks:
+- the subject reading as a primitive at 432 px
+data_in_art:
+  figure: industrial_driverless_trucks
+  drives: "seat count set to FIG.industrial_driverless_trucks in code with a check that throws"
+```
+
+```yaml
+slide: 9
+layout: FULL_BLEED
+primary_image:
+  subject: "the bluebonnet tractor's nose at bumper height, empty seats behind clear windscreen glass, the gold lane line ahead"
+  rect: [0, 300, 1080, 1000]
+  bleeds: [left, right, bottom]
+accent: 'lane line ahead only'
+claims: [c12, c11]
+type:
+  kicker: "The first step"
+  hook: "Kodiak calls the IKEA launch its first step toward scaling long-haul driverless trucking."
+  dek: "Its chief executive called the launch 'a clear demonstration that driverless long-haul freight has moved from promise to reality'."
+job: "THE FIRST STEP. Feel what comes next. Know Kodiak calls the IKEA launch its first step toward scaling long-haul driverless trucking, and its chief executive says driverless long haul has moved from promise to reality. c12 c11 c2. Figure none. Picture: low on the shoulder ahead of the tractor, a worm's eye at the bumper, grille and sensor pods, the windscreen showing the empty seat, the lane running out behind under late light."
+numerals: []
+depth:
+  eye: 1.5
+  horizon: 0
+  cues: [FORM_SHADING, CAST_SHADOW, OCCLUSION, RELATIVE_SIZE, TEXTURE_GRADIENT]
+  subject_at: {X: 0, Z: 0}
+composition:
+  bands: "Top third, the late warm sky and the windscreen of the tractor showing the empty seat and gold belt. Middle third, the grille, chrome and sensor pods catching the low key, the lane running out behind. Bottom third, a foreground of asphalt texture on the shoulder in raking light, a long indigo shadow from each tyre, and the type at lower left."
+  structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  focal: "the bluebonnet tractor's nose at bumper height, empty seats behind clear windscreen glass, the gold lane line ahead"
+art:
+  technique: "txthree, semi_cab_interior and kit models under TXT.sky v2explainer"
+  why_this_technique: "THE FIRST STEP. Feel what comes next. Know Kodiak calls the IKEA launch its first step toward scaling long-haul driverless trucking, and its chief executive says driverless long haul has moved from pr"
+  palette: explainer tone cerulean, ice blue, near white key, indigo shadows, dusk gold for no human inside the cab only
+  value_structure: LOOK V2 colour, no near black field.
+verbatim: []
+acceptance:
+- "the tractor's nose at bumper height, chrome grille and sensor pods, is present and modelled, never a flat primitive"
+- "the tractor owns at least a third of the frame height at 432 px"
+- "the tractor's nose at bumper height, chrome grille, sensor pods, road film, the is present and modelled, never a flat primitive"
+- "the tractor's nose at bumper height, chrome grille, sensor pods, road film, the owns at least a third of the frame height at 432 px"
+- "the type is seated with `CH.seat` where this picture made quiet for it, never on a plate"
+- "no legible text, logo or numeral is drawn in the art"
+- "no numeral on this slide is absent from claims.json or figures.json"
+risks:
+- the subject reading as a primitive at 432 px
+```
