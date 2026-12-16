@@ -54,7 +54,7 @@
     }
   ],
   "review": {
-    "decision": "revise",
+    "decision": "accept",
     "inputs": {
       "slides/slide-01.html": "131f6a262e4f239478a0d9e181b89513090b60f30f74e8a4e3d51f4605ca31d1",
       "render/slide-01.png": "60ed17704ae6e5c3f4ea2b41624210c3eca9af90967c01e93ba06a08cc6492a3",
@@ -99,6 +99,58 @@
           "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
           "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
           "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+        }
+      },
+      {
+        "slide": 4,
+        "role": "evidence",
+        "subject": "The bluebonnet tractor and limestone van, seen three quarter front from road level in the next lane, on a jointed concrete interstate with skip lines, a straw verge and live-oak mottes. Two empty seats with dusk-gold belts show through the windscreen.",
+        "visual_consequence": "The camera sits where a driver in the adjacent lane would, and the frame shows a full-size semi on the interstate with nobody in either seat. The gold belts are the only warm marks in the cab and read at feed size. The type sits top right in the sky band, clear of the truck.",
+        "weakness": "The windscreen has no glass reflection or tint, the seats are plain kit blocks and the belts are flat ribbons. The mirror pod is a blobby bell, and trailer tyre contact is weak. No second vehicle shows the sharing; the reader's viewpoint stands in for the other driver.",
+        "repair": "Glaze the windscreen with a sky reflection and tint, and make the driver's anchored belt the only gold. Optionally show a sliver of the reader's own hood or mirror in the near lane.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-15-emptyseat-bespoke.js": "2fec6fe9fbfcb8e5f916c80fd45c61cb42f93d7bbeb9b5f5660aa2296c804f5d",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-04.html": "1c3b0822918be403392ad9bc6ed9440a80f6282eb1a7117f4e17a19532f64b22",
+          "render/slide-04.png": "04d6cb66fd3944179ea6b7bec78c39707d9a24d0e264441cd6fc347c648e1e80"
+        }
+      },
+      {
+        "slide": 9,
+        "role": "close",
+        "subject": "The bluebonnet tractor head-on from a low camera on the lane under a violet-to-peach dusk sky, chrome grille and bumper, white mirror sensor pods, the empty driver's seat with a single gold belt behind the windscreen, a barbed-wire fence and straw verge at left.",
+        "visual_consequence": "An empty truck comes toward the reader down an open lane at dusk, and the empty seat and gold belt read through the glass at feed size. One truck on an otherwise empty lane fits the dek without drawing a fleet or count, so the honesty rule holds.",
+        "weakness": "The roof fairing is a flat navy box with hairline seams, the windscreen is an open lit box with no glass reflection, the space between the front tyres is a near-black block, there is no tyre contact or long shadow, and the bumper reflection is a stretched smear.",
+        "repair": "Glaze the windscreen with a sky reflection, add indigo bounce under the chassis, and cast long low-sun tyre shadows onto the road ahead.",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-15-emptyseat-bespoke.js": "2fec6fe9fbfcb8e5f916c80fd45c61cb42f93d7bbeb9b5f5660aa2296c804f5d",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-09.html": "c7f4600f16ba220fe4596a854136d4bdbc0522294c97c385187bd1d633156eee",
+          "render/slide-09.png": "eeddea1abaabf65002a0c88d6e6c22abd6eb5952f996108f9f74dbae92362cc6"
         }
       }
     ]
@@ -156,8 +208,5 @@
       "render/slide-09.png": "eeddea1abaabf65002a0c88d6e6c22abd6eb5952f996108f9f74dbae92362cc6"
     }
   },
-  "needs_review": [
-    4,
-    9
-  ]
+  "needs_review": []
 }
