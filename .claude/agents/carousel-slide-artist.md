@@ -15,16 +15,25 @@ You are a leaf worker: you never spawn another agent. You never commit, push, po
 
 ## Read first, in this order
 
+Read each file once. Your context keeps what you read, so never Read the same file twice, and never
+Read a picture you have already looked at. Every extra read is paid again on every later step.
+
 1. Your brief, `runs/carousel/<date>/briefs/slide-NN.md` (or the path you were given). It is the
    only thing that says what this slide is for.
 2. `knowledge/carousel/BESPOKE.md`, the whole of it. THE SLIDE BAR there is how you are judged.
-3. CLAUDE.md, the section LOOK V2. It sets the colour.
+3. CLAUDE.md, the section LOOK V2 only (find it with `grep -n '^## ' CLAUDE.md` and Read that
+   range). It sets the colour.
 4. The spine chassis your brief names (`assets/js/deck/<date>-<world>.js`): what it declares, the
    models it builds, the helpers it exposes (`CH.start`, `CH.seat`, `CH.studioOpts`, the materials).
-5. `knowledge/carousel/ARSENAL.md` for the benches and the kit. Read the engine's own doc comment
-   for any call before you use it.
-6. One worked slide for the file shape: `examples/look-v2-proof/2026-11-14/slides/` and, once it
-   exists, `examples/bespoke-proof/2026-11-14/slides/`. Copy the file shape, never a picture.
+5. `knowledge/carousel/ARSENAL.md`, only the parts an artist uses. Run
+   `grep -n '^## \|^### ' knowledge/carousel/ARSENAL.md` for its map, then Read by line range:
+   THE ENGINE, THE KIT down to its first family heading (how to make and place a model, the builder
+   helpers), and THE LIBRARIES. The kit's family headings show every family and its count; once your
+   three concepts are written, Read the family sections they need. The rest of ARSENAL (tools,
+   gates, agents, services, doctrine, examples) is for the routine, not for you. Read the engine's own
+   doc comment for any call before you use it.
+6. ONE worked slide for the file shape: `examples/bespoke-proof/2026-11-14/slides/slide-NN.html`
+   with your own NN. Copy the file shape, never a picture. One file is enough; do not read the rest.
 
 ## Conceive before you code
 
@@ -75,29 +84,31 @@ quiet. Never default to the old top left block at y 150 because it is there.
 
 ## Render, look, rework
 
+One command renders your frame, runs both gates and makes the one picture you look at:
+
 ```bash
-python3 .claude/skills/carousel-engine/render.py --slides-dir <slides dir> --out-dir <render dir> --only NN --timeout 300000
+python3 scripts/carousel/artist_look.py --slides-dir <slides dir> --render-dir <render dir> --nn NN
 ```
 
-`--timeout` is in milliseconds. Use your OWN render dir (`work/render-NN` beside the slides, or the one your brief names), never one
+Use your OWN render dir (`work/render-NN` beside the slides, or the one your brief names), never one
 another artist writes to, because nine of you render at once and the render report is per directory.
 
-Then open `<render dir>/slide-NN.png` with Read and look at it. Look at it again small: make a
-432 px wide copy with Python PIL and Read that too. Score it against THE SLIDE BAR, all six points,
-honestly, as a stranger who has never seen the brief. Name the weakest thing in the picture and fix
-that thing, not something easier. Re-render. Stop when you score it 8.5 or better, or after six
-renders, whichever comes first. If a concept is stuck under 7 after three renders, switch to your
+It prints the render result, the qa and value_register verdicts, and the path of
+`<render dir>/look-NN.png`: your frame at 1080 px with its 432 px copy beside it. Read that one
+image, once per render. It is the same frame at both sizes you used to open separately, so do not
+also open `slide-NN.png`, and do not make your own copies with PIL. If a detail is too small to judge
+in it, crop that one region from `slide-NN.png` with PIL and Read the crop; that is the only extra
+look.
+
+Score it against THE SLIDE BAR, all six points, honestly, as a stranger who has never seen the brief.
+Name the weakest thing in the picture and fix that thing, not something easier. Fix anything qa or
+value_register refused. Then run the command again. Stop when you score it 8.5 or better, or after
+six renders, whichever comes first. If a concept is stuck under 7 after three renders, switch to your
 second concept rather than polishing the first.
 
-Also run, and fix anything they refuse:
-
-```bash
-python3 .claude/skills/carousel-engine/qa.py --render-dir <render dir>
-python3 scripts/carousel/value_register.py --render-dir <render dir> --look v2 --probe
-```
-
-(If a flag is not supported, run the tool as its `--help` describes. A refusal you cannot fix goes in
-your hand back, with its exact text.)
+Make the whole fix in one edit pass before you render again, so each render shows a finished idea.
+A render failure prints its error; fix it and run the command again (a failed render does not count
+toward six). A refusal you cannot fix goes in your hand back, with its exact text.
 
 ## Hand back
 
