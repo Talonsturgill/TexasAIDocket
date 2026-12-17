@@ -1,48 +1,55 @@
 {
- "last_pass": "2026-12-11",
+ "last_pass": "2026-12-17",
  "themes": [
   {
    "theme": "primitive or low-poly model where a kit model belongs",
-   "runs": 5,
-   "rounds": 11,
+   "runs": 3,
+   "rounds": 5,
    "action": "fixed",
-   "what": "Kit card_catalog in assets/js/kit/interior.js at no. 97 frame 9's named fixes, with kit_catalog_check.mjs (queue drawer-cabinet-reads-short-on-posts)."
+   "what": "Kit sedan nose in assets/js/kit/vehicles.js at no. 102 cover's named fix (split grille, chamfered bumper), with scripts/carousel/kit_sedan_nose_check.mjs. The 2026-12-11 helicopter (one run) stays queued as helicopter-has-no-kit-model."
   },
   {
-   "theme": "largest object unmodelled (slab, bare wall, clean clay)",
-   "runs": 4,
-   "rounds": 9,
-   "action": "fixed",
-   "what": "The same lift: the cabinet no. 97 built as a one bay box is now a full carcass with face frame, fronts and plinth."
-  },
-  {
-   "theme": "no contact, dirt or grime where things meet the ground",
-   "runs": 5,
-   "rounds": 12,
-   "action": "escalated",
-   "what": "For the cabinet, fixed by the lift (glides at y 0, a carried drawer). In general 35 of 45 shipped slides call TXT.contact and judges still name floating subjects; UPGRADE_BACKLOG 2026-12-11 item 3 (assets/js/txthree.js, human)."
-  },
-  {
-   "theme": "type sitting on or fighting the art",
-   "runs": 5,
-   "rounds": 10,
-   "action": "deferred",
-   "what": "Seat helper is assets/js/txlook.js, human; strike root fix UPGRADE_BACKLOG 2026-12-08 item 2."
-  },
-  {
-   "theme": "weekly pass due daily on stale repeat offenders (20 open, none met since the 2026-12-09 pass)",
+   "theme": "week digest blind to runs that shipped no scores/ history (2 of 3 runs this week)",
    "runs": null,
    "rounds": null,
    "action": "fixed",
-   "what": "machine_due.py counts a repeat offender only when its line carries a date after the last pass."
+   "what": "week_digest.py reads a run's final cards when it shipped no scores/ and names it FINAL ROUND ONLY; the counts above are from the corrected digest. Shipping the round history is a prompt proposal (UPGRADE_BACKLOG 2026-12-17 item 1)."
   },
   {
-   "theme": "story_and_stakes lowest criterion",
-   "runs": 4,
-   "rounds": null,
+   "theme": "kit-person-reads-as-mannequin-within-two-metres (queue, repeat 14)",
+   "runs": 2,
+   "rounds": 2,
    "action": "deferred",
-   "what": "Selection and copy, the routine's prompt (research-story-texas-stake-thin)."
+   "what": "Met by no. 101 frame 2 and no. 102 frame 5; the face, hair and shirt near detail is a larger build than one bounded change. First artwork item for the next pass."
+  },
+  {
+   "theme": "deck-reel-cannot-clear-the-room (queue, repeat 2)",
+   "runs": null,
+   "rounds": null,
+   "action": "escalated",
+   "what": "scripts/deck_reel.py is daily lane; UPGRADE_BACKLOG 2026-12-17 item 3."
+  },
+  {
+   "theme": "art-preflight-has-no-cap-route (queue, repeat 3)",
+   "runs": null,
+   "rounds": null,
+   "action": "escalated",
+   "what": "Waits on the owner's ruling; UPGRADE_BACKLOG 2026-12-17 item 5."
+  },
+  {
+   "theme": "no contact, dirt or grime where things meet the ground",
+   "runs": 3,
+   "rounds": 4,
+   "action": "deferred",
+   "what": "assets/js/txthree.js, human; UPGRADE_BACKLOG 2026-12-11 item 3 stands."
+  },
+  {
+   "theme": "type sitting on or fighting the art",
+   "runs": 3,
+   "rounds": 3,
+   "action": "deferred",
+   "what": "assets/js/txlook.js, human; UPGRADE_BACKLOG 2026-12-08 item 2 stands."
   }
  ],
- "note": "Written by the weekly machine pass (prompts/daily_routine.md Phase 17) when it ships. Read by scripts/carousel/machine_due.py. Theme counts are from out/2026-12-11/week_digest.md, five shipped runs, all five already in the 2026-12-09 pass's digest."
+ "note": "Written by the weekly machine pass (prompts/machine_weekly.md), run by the Texas Machine Fix routine. Read by scripts/carousel/machine_due.py. Theme counts are from out/2026-12-17/week_digest.md as recomputed after this pass's week_digest fix: three shipped runs, 2026-12-11, 2026-12-15 and 2026-12-16, the last two read from their final round only."
 }

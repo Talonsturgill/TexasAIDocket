@@ -4622,4 +4622,60 @@
   }
  ]
 }
+,
+"2026-12-17 weekly": {
+ "date": "2026-12-17",
+ "run": "2026-12-17 Texas Machine Fix",
+ "actor": "upgrade",
+ "upgrades": [
+  {
+   "what": "scripts/carousel/week_digest.py: a run that shipped no scores/ history is read from its final judge cards (score-craft.json, score-integrity.json, score-reader.json beside score.json), and the digest names every such run FINAL ROUND ONLY and any run with no readable card NO JUDGE CARDS.",
+   "why": "The digest computed for this pass covered three runs and drew every theme, ranked defect and last fix from 2026-12-11 alone: nos. 101 and 102 (2026-12-15, 2026-12-16) shipped no scores/ directory and cards() read only scores/, with nothing said. Recomputed, primitive model is 3 runs of 3 (5 rounds), no contact 3 of 3, largest object unmodelled 3 of 3, type on the art 3 of 3, each 1 of 3 before.",
+   "files": [
+    "scripts/carousel/week_digest.py"
+   ],
+   "verification": "python3 scripts/carousel/week_digest.py --self-test exits 0 with six new cases: a fixture laid out like no. 101 (no scores/, a craft card with no round) reaches the ranked defects at round 3 with its last fix; it is named FINAL ROUND ONLY; a run with no card is named NO JUDGE CARDS; the HEAD reader (final_cards stubbed out) draws nothing and says nothing from the same fixture, so the case can go red; a run that ships scores/ never falls back; the live week to 2026-12-16 has a ranked list from all three runs.",
+   "revert": "git revert c976f217",
+   "how_i_would_know_this_was_wrong": "A digest prints a run's final card as if it were every round (a theme counted in rounds the run never had), or a run that did ship scores/ is listed FINAL ROUND ONLY."
+  },
+  {
+   "what": "assets/js/kit/vehicles.js: the kit sedan's nose is a split grille (framed upper slot under a chrome strip, framed lower intake with a dark cavity, slats, fins, the plate and corner vents), a chamfered crease across the body colour bumper band and a black lip, each panel seated on the nose's slope; the flat satin grille box is gone. scripts/carousel/kit_sedan_nose_check.mjs proves it.",
+   "why": "No. 102's cover (2026-12-16 slide 1), round 3 craft judge's ranked defect: 'The passing sedan is a low-poly box with a flat black grille slab ... FIX: Model a chamfered bumper and split grille.' The week's top theme, primitive or low-poly model where a kit model belongs, 3 runs of 3. The grille was one RB(0.95, 0.2, 0.04) satin box.",
+   "files": [
+    "assets/js/kit/vehicles.js",
+    "scripts/carousel/kit_sedan_nose_check.mjs"
+   ],
+   "verification": "node scripts/carousel/kit_sedan_nose_check.mjs exits 0 on five builds (seeds 1, 2, 7, 97 and a metallic paint): SPLIT, RECESS, FRAMED, LAMPS by ray casts in the real kit. --self-test goes red on HEAD's slab, on the wrong-way tilt that buried the intake's top edge in this pass's first build, on a missing cavity and on renamed lamp materials; the plain check run against origin/main's vehicles.js reports 15 problems. Render proof examples/kit/build.py --family vehicles --names sedan through render.py, read at full size, plus no. 102's own slide-01.html re-rendered (out/2026-12-17/tmp/replay/render/slide-01.png); examples/kit/sizes.py 151 of 151 declare the size they build.",
+   "revert": "git revert 77750807",
+   "how_i_would_know_this_was_wrong": "A judge names the sedan's front busy, toy-like or with parts floating off the nose at a close head-on crop, or a deck that swaps the sedan's lamp materials throws because it finds fewer than two."
+  }
+ ],
+ "proposals_out_of_lane": [
+  {
+   "what": "Ship each panel round's cards as runs/carousel/<date>/scores/r<N>/score-<lens>.json (Phase 16's copy list), or let panel.py archive them into out/<date>/scores/",
+   "owner": "human (prompts/daily_routine.phase-16-18.md)",
+   "why": "UPGRADE_BACKLOG 2026-12-17 item 1. Two of three runs this week shipped only their last round."
+  },
+  {
+   "what": "Run node scripts/carousel/kit_sedan_nose_check.mjs --self-test and the plain check in CI",
+   "owner": "human (.github/workflows/guards.yml)",
+   "why": "UPGRADE_BACKLOG 2026-12-17 item 2."
+  },
+  {
+   "what": "deck_reel takes per-slide cut points, transitions, clip offsets and sfx cues from the sealed plan",
+   "owner": "daily (scripts/deck_reel.py)",
+   "why": "Queue deck-reel-cannot-clear-the-room, repeat 2; UPGRADE_BACKLOG 2026-12-17 item 3."
+  },
+  {
+   "what": "The slide artist adds window.txMotion before hand-back",
+   "owner": "human (.claude/agents/carousel-slide-artist.md)",
+   "why": "Queue released-slides-carry-no-motion-rig; UPGRADE_BACKLOG 2026-12-17 item 4."
+  },
+  {
+   "what": "A ruling on an art_preflight route at the round cap",
+   "owner": "human (owner's ruling)",
+   "why": "Queue art-preflight-has-no-cap-route, repeat 3; UPGRADE_BACKLOG 2026-12-17 item 5."
+  }
+ ]
+}
 }
