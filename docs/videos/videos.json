@@ -2,6 +2,24 @@
   "media_base": "https://raw.githubusercontent.com/Talonsturgill/TexasAIDispatch/main",
   "videos": [
     {
+      "id": "2026-12-17-the-ship-between-the-pings",
+      "date": "2026-12-17",
+      "title": "The ship between the pings",
+      "caption": "At the Port of Corpus Christi, ships report their position only about every two minutes, so the port's 3D map uses an AI model trained on a year of its own ship movements to predict where each ship is in between.",
+      "video": "/runs/2026-12-17/dispatch.mp4",
+      "poster": "/runs/2026-12-17/poster.png",
+      "video_mobile": "/runs/2026-12-17/dispatch-720.mp4",
+      "poster_thumb": "/runs/2026-12-17/poster-540.jpg",
+      "county": "Nueces",
+      "beat": "ports",
+      "entities": [
+        "Port of Corpus Christi",
+        "OPTICS",
+        "The Acceleration Agency",
+        "Nueces County"
+      ]
+    },
+    {
       "id": "2026-12-16-who-climbs-your-steps",
       "date": "2026-12-16",
       "title": "Who climbs your steps",
