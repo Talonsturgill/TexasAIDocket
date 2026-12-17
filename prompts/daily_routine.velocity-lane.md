@@ -47,7 +47,9 @@ the December 15th run ended before it and nothing posted. The Stop hook
 **Lean, because a week of posting must fit the owner's weekly limit (December 16th, 2026).** By here
 this session's own context is several hundred thousand tokens, and every turn it takes rereads it. So
 the main session only routes: it runs `plan`, `recent` and `owed`, spawns the agents and reads their
-short reports. In this run, `prompts/velocity_routine.md` Phase 1 (one research pass) runs in one fresh
+short reports. It never spawns a publish agent: each `velocity-post` agent writes its `captions.json` and
+checks it with `publish --captions-only` before it hands back, and after `approve` this session publishes with one command,
+`velocity.py publish` (section 5). In this run, `prompts/velocity_routine.md` Phase 1 (one research pass) runs in one fresh
 `general-purpose` agent, not in this session: hand it that file's path, Phase 1 by name and the output of
 `velocity.py recent --days 7`, and it returns only three picks, each with its sources, `stakes`, `who` and
 `source_date`. Each post's making, room and review stay in the four `velocity-*` agents per
@@ -248,13 +250,15 @@ and `check-copy` refuse a velocity post whose body is short of these floors:
 - TikTok short and spoken, YouTube a title plus a description, X one sharp line, Bluesky plain and
   direct, Telegram a bold headline and two lines, Pinterest a searchable title and description
   (`"pinterest": {"title": ..., "description": ...}`, held to the helper's Pinterest search check).
-Write them in `out/velocity/<day>/<n>/copy_platforms.json` as `{"platforms": {...}}` and
-run `python3 scripts/velocity/velocity.py check-copy <copy_platforms.json> --edition <velocity id>` on it;
+The post agent writes them in `out/velocity/<day>/<n>/captions.json` (its shape is in the docstring
+of `scripts/velocity/publish.py`), and `velocity.py publish` writes `copy_platforms.json` from it as
+`{"platforms": {...}}` and runs `python3 scripts/velocity/velocity.py check-copy <copy_platforms.json> --edition <velocity id>` on it;
 it must exit 0 before anything uploads. Its `story` line is the seven day story rule, per platform: a
 story or beat told in the last seven days on a platform, including by this run's earlier velocity
 post, is refused only when every platform in the copy has told it; pick another story. When some
 platforms are clear, it passes and the publish helper skips only the platforms that repeat. Only a major new development passes, with `--major "<reason>"` (logged), and the same reason
-goes in each of the post's manifests as `story_major`.
+goes in each of the post's manifests as `story_major` (the agent writes it as `story_major` in
+`captions.json` and `publish` does both).
 The owner's rules, enforced there and here: no em dashes, colons or semicolons, about 10% fewer
 commas than you would use, never the word "pattern", never "it's not X, it's Y", no follow-for-more
 or story-every-day line, no link in the post body. No sources line in any post body (owner,
@@ -267,7 +271,16 @@ attribute inside a sentence only where the claim needs it ("the district's poste
 `check-copy` refuses a sources line on every platform but YouTube, and the helper moves any that
 slips through on LinkedIn or Facebook into the first comment.
 
-**5. Route and schedule through the helper.** One upload per platform, each with the post's edition
+**5. Route and schedule through the helper.** Who does it (December 17th, 2026): right after `approve`
+writes `approved.json`, this session runs
+`python3 scripts/velocity/velocity.py publish out/velocity/<day>/<n> > out/velocity/<day>/<n>/tmp/publish.log 2>&1`
+in the background over the `captions.json` the post's agent wrote and checked, and reads only the
+summary at the end of the log. That one command builds every
+manifest this section lists, runs `check-copy`, dry runs them all and, only when every dry run passes,
+uploads each through the helper and runs platform coverage, then prints one line per platform. The
+main session never spawns a publish agent. When `publish` exits 1, the main session runs the same
+command once more (safe: a platform with a durable claim or a receipt is never sent again) and reports
+what its summary still lists as owed. One upload per platform, each with the post's edition
 ID and segment 0, through `scripts/upload_post_rest.py` exactly as the daily edition's (dry run, then
 upload, durable claims, receipts, reconciliation):
 - video `reel.mp4` to LinkedIn, Instagram (Reel), TikTok and YouTube (with `youtube_title` and
@@ -309,7 +322,9 @@ tell you to put stories on only 1 platform and not across all platforms?", "No p
 platforms" and "if it finds that, it should fix it and make sure the post is going to all
 platforms... they don't all have to get posted at the same time, but they at least all have to be
 queued." After every upload of the night (edition, alerts, velocity, roundup), run
-`python3 scripts/platform_coverage.py --hours 24`. It groups every Texas post told or queued in the
+`python3 scripts/platform_coverage.py --hours 24` (`velocity.py publish` also runs it after each
+velocity post and prints the count; a velocity post's missing platform is queued by running
+`velocity.py publish` on its folder again, which never resends a claimed platform). It groups every Texas post told or queued in the
 last 24 hours into stories and lists, per story, the Texas platforms it has not reached (`missing`)
 and those where its beat already ran this week (`blocked`, the seven day rule's own verdict). For
 each `missing` platform, open the story's posts, confirm it is the same story and not told there,

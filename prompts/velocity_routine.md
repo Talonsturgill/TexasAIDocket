@@ -100,16 +100,20 @@ were the only post of the night, and three posts never share one agent's attenti
    as round two.
 4. **Approve.** `python3 scripts/velocity/velocity.py approve out/velocity/$DAY/<n> --edition <id>`
    writes `approved.json`. The upload helper refuses any velocity media it does not name at that hash.
-5. **Copy.** The post agent writes `copy_platforms.json` and the pin as its agent file says, and
-   `velocity.py check-copy` exits 0. Its `story` line is the seven day rule per platform; only a major new
-   development passes, with `--major "<reason>"` (logged), and that reason goes in each manifest as
+5. **Copy and publish.** The post agent already wrote `captions.json` and checked it with
+   `velocity.py publish <folder> --captions-only <id>` before it handed back, as its agent file says. Do not resume it
+   for this. `publish` writes `copy_platforms.json` and runs `velocity.py check-copy` (it must exit 0). Its
+   `story` line is the seven day rule per platform; only a major new development passes, with
+   `--major "<reason>"` (logged, the agent's `story_major` in `captions.json`), and that reason goes in each manifest as
    `story_major`.
 
-## Phase 5, publish (this session)
+## Phase 5, publish (this session, with one command)
 
-Read `prompts/daily_routine.md` sections "Duplicate prevention and interrupted runs" and "Completion and
-evidence" only (`sed -n '/^### Duplicate prevention/,/^### Caption gate/p'` and the same for
-`/^### Completion and evidence/,/^## /`). One upload per platform, edition ID and segment 0, through
+Right after approve, run `python3 scripts/velocity/velocity.py publish out/velocity/$DAY/<n>` in the background with its output in `tmp/publish.log` (December 17th,
+2026: three separate publish agents cost several dollars a night relearning the manifest format). It
+does everything below and prints one line per platform. This session spawns no publish agent and writes
+no manifest; when `publish` exits 1 it runs the same command once more (a claimed platform is never sent
+twice) and reports what is still owed. One upload per platform, edition ID and segment 0, through
 `scripts/upload_post_rest.py` (dry run, then upload, durable claims, receipts, reconciliation):
 
 - Telegram first (the plan's `submit_order`), then the rest.

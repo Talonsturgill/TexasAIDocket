@@ -20,6 +20,9 @@ delivery, and this file holds the mechanical parts the run should never improvis
   short      record why fewer than three went out (no_story, held or outage, with a note)
   build      the post's whole free rebuild in one call (scripts/velocity/build.py): scenes, textcheck,
              plates, stills, track, reel, video_fix, dailies; `stills` and `scene-plan` beside it
+  publish    the approved post to every platform in one call (scripts/velocity/publish.py): captions.json
+             through check-copy, the pin, one manifest per platform, every dry run, then each upload
+             through scripts/upload_post_rest.py (Telegram first) and platform coverage; safe to rerun
   recent     each story told in the last seven days on any platform, published or queued, with the
              names, places and beats the seven day story rule (scripts/story_guard.py) matches on,
              with the stories config/oneoff_reserved.json holds for one-off posts
@@ -1197,6 +1200,15 @@ def tools():
     return mod
 
 
+def publisher():
+    """scripts/velocity/publish.py: the approved post to every platform, the publishing step's tooling."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("velocity_publish", HERE / "publish.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--self-test", action="store_true")
@@ -1247,12 +1259,15 @@ def main() -> int:
     rc = sub.add_parser("recent")
     rc.add_argument("--days", type=int, default=7)
     tools().add_parsers(sub)        # build, stills, scene-plan (scripts/velocity/build.py)
+    publisher().add_parsers(sub)    # publish (scripts/velocity/publish.py)
     a = ap.parse_args()
     if a.self_test:
-        return self_test() or tools().self_test()
+        return self_test() or tools().self_test() or publisher().self_test()
     now = datetime.now(timezone.utc)
     if a.cmd in ("build", "stills", "scene-plan"):
         return tools().dispatch(a)
+    if a.cmd == "publish":
+        return publisher().dispatch(a)
     if a.cmd == "plan":
         print(json.dumps(plan(now, Date.fromisoformat(a.date) if a.date else None), indent=1))
     elif a.cmd == "track":
