@@ -37,7 +37,7 @@ which is a work order, never a pass.
 
 Usage:
   python3 scripts/carousel/motion_plates.py --out-dir <dir> <scene.html> [<scene.html> ...]
-  python3 scripts/carousel/motion_plates.py --slides-dir runs/carousel/<date>/slides --out-dir <dir>
+  python3 scripts/carousel/motion_plates.py --slides-dir runs/carousel/<date>/slides --out-dir <dir> [--strict]
   python3 scripts/carousel/motion_plates.py --self-test
 Prints one JSON line. Exit 0 when every scene rendered moving, 1 otherwise.
 """
@@ -74,7 +74,7 @@ def plate_stem(src: Path) -> str:
 
 
 def render_one(browser, src: Path, out_dir: Path, timeout_ms: int = 45000, seconds: float | None = None,
-               origin: Path | None = None, height: int | None = None) -> dict:
+               origin: Path | None = None, height: int | None = None, strict: bool = False) -> dict:
     """One scene to its moving plate. Never raises: a failure is a record the run reads.
 
     `origin` is the scene as written, before its asset token was resolved: its map verdict is filed
@@ -131,6 +131,21 @@ def render_one(browser, src: Path, out_dir: Path, timeout_ms: int = 45000, secon
         enc = None
         rec.update(ok=clip.is_file() and clip.stat().st_size > 10_000 and not rec["errors"],
                    seconds=round(n / FPS, 2), frames=n)
+        if rec["ok"] and strict:
+            # EACH PLATE IS MEASURED AS IT IS MADE (December 17th, 2026), with the sound and motion check's
+            # own picture test, so a rig too small or too rigid to read as acting is a work order for that
+            # one slide now, not a refused Reel after the voice and the beat are paid for.
+            sys.path.insert(0, str(REPO / "scripts"))
+            import sound_motion_check
+            mv = sound_motion_check.motion(clip)
+            rec["acting_share"] = mv["measures"].get("acting_share")
+            rec["acting_shot_share"] = mv["measures"].get("acting_shot_share")
+            if mv["problems"]:
+                rec["ok"], rec["weak"] = False, True
+                rec["errors"].append(f"the plate is rigged but reads as a slideshow ({rec['acting_share']:.0%} of its "
+                                     "frames act, 50% needed): rig more of the story's parts, and parts that turn, "
+                                     "flex, flicker or change state rather than slide whole (TXT.act spin, swing, "
+                                     "pulse, blink or fn), then render again")
     except Exception as e:  # a failed scene is a work order for its lane, never a crash of the run
         rec["errors"].append(f"motion render failed: {str(e)[:300]}")
     finally:
@@ -146,7 +161,7 @@ def render_one(browser, src: Path, out_dir: Path, timeout_ms: int = 45000, secon
 
 
 def render_all(scenes: list[Path], out_dir: Path, timeout_ms: int = 45000, seconds: float | None = None,
-               height: int | None = None) -> dict:
+               height: int | None = None, strict: bool = False) -> dict:
     render = load_render()
     if render.sync_playwright is None:
         return {"ok": False, "error": "playwright is not installed", "scenes": []}
@@ -161,11 +176,13 @@ def render_all(scenes: list[Path], out_dir: Path, timeout_ms: int = 45000, secon
                 except ValueError as e:
                     recs.append({"scene": s.name, "ok": False, "errors": [str(e)[:300]]})
                     continue
-                recs.append(render_one(browser, resolved, out_dir, timeout_ms, seconds, origin=s, height=height))
+                recs.append(render_one(browser, resolved, out_dir, timeout_ms, seconds, origin=s, height=height,
+                                       strict=strict))
         finally:
             browser.close()
     return {"ok": bool(recs) and all(r["ok"] for r in recs), "scenes": recs,
-            "unrigged": [r["scene"] for r in recs if r.get("unrigged")]}
+            "unrigged": [r["scene"] for r in recs if r.get("unrigged")],
+            "weak": [r["scene"] for r in recs if r.get("weak")]}
 
 
 # A rigged scene for the self-test and as the smallest example of the contract: a worker at a press,
@@ -201,6 +218,52 @@ window.txMotion = { seconds: 9, frame: (t) => {
   $('mouth').setAttribute('height', 6 + 22 * Math.abs(Math.sin(t * 7.3)));
   $('count').textContent = String(Math.floor(t * 41));
 }};
+</script></body></html>"""
+
+
+# A DECK SLIDE ON THE three.js BENCH, RIGGED THE WAY THE SLIDE ARTIST RIGS ONE (December 17th, 2026). The
+# deck Reel was held that day because every deck slide was a still three.js frame with no txMotion. This is
+# the smallest bench slide that keeps the contract: its story parts rigged with TXT.act (a gate arm that
+# swings, a fan that turns, a lamp that switches), its 2D work after the GL frame in develop(cx), and
+# TXT.film defining window.txMotion. The self-test renders it here and holds the clip to the sound and
+# motion check's own picture bars, so a break in the bench's motion fails CI, not a night's Reel.
+BENCH = """<!doctype html><html><head><style>html,body{margin:0;background:#101820}
+#gl{display:none} #art{position:absolute;inset:0;width:1080px;height:1350px}
+.hook{position:absolute;top:40px;left:60px;font:700 64px sans-serif;color:#fff}</style></head><body>
+<canvas id="gl" width="2160" height="2700"></canvas>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="hook">THE GATE</div>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const gl = document.getElementById('gl');
+  const R = TXT.setup(gl, { w: 1080, h: 1350, bg: 0x1d3347 });
+  TXT.frame(R, { fov: 50, from: [0, 2.2, 12], look: [0, 2.2, 0] });
+  R.scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(4, 8, 6); R.scene.add(sun);
+  const M = (c, e) => new THREE.MeshStandardMaterial({ color: c, emissive: e || 0x000000, roughness: 0.6 });
+  TXT.add(R, new THREE.Mesh(new THREE.BoxGeometry(30, 0.2, 30), M(0x2c5d6f))).position.y = -2.5;
+  TXT.add(R, new THREE.Mesh(new THREE.BoxGeometry(0.5, 5, 0.5), M(0xd9a441))).position.set(-3, 0, 0);
+  const arm = new THREE.Group(); arm.position.set(-3, 2.3, 0.4); TXT.add(R, arm);
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.45, 0.3), M(0xe8e2d0)); bar.position.x = 2.75; arm.add(bar);
+  const fan = new THREE.Group(); fan.position.set(2.2, 3.4, 0.5); TXT.add(R, fan);
+  for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(3, 0.6, 0.15), M(i % 2 ? 0x7a3b2e : 0xe0956a));
+    b.position.x = 1.5; const h = new THREE.Group(); h.rotation.z = i * Math.PI / 2; h.add(b); fan.add(h); }
+  const lamp = TXT.add(R, new THREE.Mesh(new THREE.SphereGeometry(0.7, 24, 16), M(0xffd27a, 0xffb040)));
+  lamp.position.set(-3, 3.2, 0.3); lamp.material.emissiveIntensity = 2.5;
+  TXT.act(R, arm, 'swing', { axis: 'z', amp: 0.55, period: 1.8, name: 'gate arm' });
+  TXT.act(R, fan, 'spin', { axis: 'z', speed: 4, name: 'fan' });
+  TXT.act(R, lamp, 'blink', { period: 1.1, duty: 0.5, low: 0.05, name: 'lamp' });
+  const develop = (cx) => { cx.scale(2, 2); cx.drawImage(gl, 0, 0, 1080, 1350);
+    const g = cx.createLinearGradient(0, 1000, 0, 1350); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.5)');
+    cx.fillStyle = g; cx.fillRect(0, 1000, 1080, 350); };
+  R.renderer.render(R.scene, R.camera);
+  develop(document.getElementById('art').getContext('2d'));
+  TXT.film(R, { develop, seconds: 4 });
+  return true;
+})();
 </script></body></html>"""
 
 
@@ -267,6 +330,17 @@ def self_test() -> int:
             ok("the clip is 3 s at 30 fps", abs(len(fr) - 90) <= 1, str(len(fr)))
             ok("the parts move between frames", float(np.abs(fr[10] - fr[0]).mean()) > 0.5)
             ok("the headline was hidden", float(np.abs(fr[0][2:12, 4:60] - fr[0][2:12, 4:60].mean()).max()) < 30)
+        (t / "slide-05.html").write_text(BENCH)
+        b = render_all([t / "slide-05.html"], t / "bench", seconds=4, strict=True)
+        bench_rec = b["scenes"][0]
+        ok("a three.js deck slide rigged with TXT.act renders a moving plate",
+           bench_rec["ok"] and (t / "bench/slide-05-plate.mp4").is_file(), str(bench_rec)[:600])
+        if bench_rec["ok"]:
+            sys.path.insert(0, str(REPO / "scripts"))
+            import sound_motion_check
+            mv = sound_motion_check.motion(t / "bench/slide-05-plate.mp4")
+            ok("...and the bench slide's plate passes the sound and motion check's picture bars",
+               not mv["problems"], json.dumps(mv.get("measures"))[:400] + " " + "; ".join(mv["problems"])[:300])
         (t / "scene-03.html").write_text(MAP_GOOD)
         (t / "scene-04.html").write_text(MAP_BAD)
         m = render_all([t / "scene-03.html", t / "scene-04.html"], t / "maps", seconds=2)
@@ -300,6 +374,9 @@ def main() -> int:
     ap.add_argument("--timeout-ms", type=int, default=45000)
     ap.add_argument("--height", type=int, help=f"frame height: {H} for a deck slide (default), {FILM_H} for a "
                                                "velocity film scene (full-bleed 9:16)")
+    ap.add_argument("--strict", action="store_true",
+                    help="measure each plate with the sound and motion check's picture test and refuse a weak one "
+                         "(the deck Reel's plates, PHASE 19b)")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
     if a.self_test:
@@ -307,7 +384,7 @@ def main() -> int:
     scenes = list(a.scenes) + (sorted(a.slides_dir.glob("slide-*.html")) if a.slides_dir else [])
     if not scenes or not a.out_dir:
         ap.error("give scenes (or --slides-dir) and --out-dir")
-    r = render_all(scenes, a.out_dir, a.timeout_ms, a.seconds, a.height)
+    r = render_all(scenes, a.out_dir, a.timeout_ms, a.seconds, a.height, strict=a.strict)
     print(json.dumps(r))
     return 0 if r["ok"] else 1
 
