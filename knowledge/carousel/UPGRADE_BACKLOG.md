@@ -7512,3 +7512,47 @@ contact-hardening shadow the key already casts, before changing either.
   root fix is 2026-12-08 item 2.
 - `story_and_stakes` lowest on 4 of 5. Selection and copy, the routine's prompt (`research-story-texas-stake-thin`).
 - "object in a void" 3 runs, 6 rounds; "dead or empty region" 3, 5. Composition, under the art director's reading.
+
+---
+
+## 2026-12-17, Texas Machine Fix: three `check-` fixes ready for a maintainer (`human` files)
+
+The Machine Fix routine built and tested each of these, then held them, because each needs a `human`
+script and `prompts/machine_fix_routine.md` says such an item is written up here and stays open. Each
+patch applies cleanly to `main` at 2026-12-17 (`git apply --check`). Apply with
+`git apply knowledge/carousel/patches/<file>` and run the listed tests.
+
+### 1. `check-telegram-markdown-asterisks` (`scripts/caption_gate.py`, `scripts/upload_post_rest.py`)
+
+Patch `patches/2026-12-17-check-telegram-markdown-asterisks.patch`. The gate gains `MARKDOWN_EMPHASIS`
+(`**` or `__` outside a link) as a problem on every platform, `repair()` drops it outside links, and
+`telegram_caption()` strips a wrapping `**` or `__` from the head before it bolds it. Tests:
+`python3 scripts/caption_gate.py self-test` (three new expectations) and
+`python3 scripts/upload_post_rest_test.py` (new `test_telegram_caption_never_doubles_markdown_bold`),
+both green here. TexasAIDispatch now carries `caption_gate.py` byte for byte with a daily drift
+check, so once this lands, copy the file to Dispatch the same day or its `docket-shared` check goes red.
+
+### 2. `check-reel-voice-splits-on-honorifics` (`scripts/reel_voice.py`)
+
+Patch `patches/2026-12-17-check-reel-voice-splits-on-honorifics.patch`. `sentences()` rejoins a
+split whose left side ends on a title or abbreviation (Rep., Sen., Gov., Lt., Dr., Mr., Mrs., Ms.,
+St., Jr., Co., Inc., U.S. and a few more). The self-test holds no. 102's slide 8 line. Test:
+`python3 scripts/reel_voice.py --self-test`, green here.
+
+### 3. `check-social-state-claim-refuses-cas-conflict` (`scripts/upload_post_state.py`)
+
+Patch `patches/2026-12-17-check-social-state-claim-refuses-cas-conflict.patch`. `claim()` retries a
+confirmed CAS conflict up to three times, only when the key is still absent and the remote advanced
+monotonically, as `save_result()` does; a rival claim on the same key still blocks. The race tests
+now expect two different deliveries both to land (the old assertion of one winner encoded the
+defect), the pushes in that test are queued after a shared snapshot so the loser meets a real
+non-fast-forward rather than a local ref-lock race, and two new tests hold the refusals. Test:
+`cd scripts && python3 upload_post_state_test.py`, green three times running here.
+
+### 4. PROPOSAL, for the owner: `check-bluesky-deck-lost-when-reel-held` (`prompts/daily_routine.delivery-rules.md`)
+
+The queued fix (a four image pick when the Reel is held) contradicts the owner's delivery rule "Never
+drop slides to fit a platform's image cap" and its Bluesky line ("report Bluesky BLOCKED"). The
+routine prompt is the owner's. Suggested wording for the Bluesky line: "If the Reel is held and the
+deck has more than four slides, post the cover, two evidence slides and the close as four images,
+with the alt text naming the full deck at the site link."

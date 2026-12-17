@@ -1,0 +1,102 @@
+diff --git a/scripts/caption_gate.py b/scripts/caption_gate.py
+index 1480328a..68358189 100644
+--- a/scripts/caption_gate.py
++++ b/scripts/caption_gate.py
+@@ -99,6 +99,9 @@ HASHTAG = re.compile(r'(?<![\w&#/])#[A-Za-z][A-Za-z0-9_]*')
+ DASHES = re.compile(r'\s*[—–‒―]\s*')
+ SEMICOLON = re.compile(r'\s*;\s*')
+ COLON = re.compile(r'(?<!\d)\s*:(?!\d)\s*')
++# No platform renders Markdown in a caption: a writer's **bold** shows its asterisks, and Telegram's
++# own <b> head wrapped them twice on velocity-2026-12-17-1 and -3 (December 16th, 2026).
++MARKDOWN_EMPHASIS = re.compile(r'\*\*|__')
+ URL = re.compile(r'(?:https?://|www\.)\S+|(?<![\w@./-])(?:[a-z0-9-]+\.)+(?:com|org|net|gov|edu|io|ai|co|us|news)(?:/\S*)?(?![\w-])', re.I)
+ MENTION = re.compile(r'@\[([^\]\n]+)\]\(urn:li:[a-z]+:\d+\)')
+ ENTITY = re.compile(r'&(?:#\d+|#x[0-9a-f]+|[a-z]+);', re.I)  # Telegram's escaped &amp; &lt; &gt;
+@@ -374,6 +377,9 @@ def repair(platform, text, *, body=True):
+     if EMOJI.search(text):
+         text = EMOJI.sub('', text)
+         fixes.append('dropped emoji')
++    if MARKDOWN_EMPHASIS.search(prose(text)):
++        text = _outside_urls(lambda s_: MARKDOWN_EMPHASIS.sub('', s_), text)
++        fixes.append('dropped Markdown emphasis no platform renders')
+     trimmed = trim_hashtags(platform, text)
+     if trimmed != text:
+         text = trimmed
+@@ -406,6 +412,17 @@ def repair(platform, text, *, body=True):
+     return text, sources, fixes
+ 
+ 
++def _outside_urls(fn, text):
++    """Apply fn to every stretch of text that is not a link, so a link keeps its characters."""
++    out, last = [], 0
++    for m in URL.finditer(text):
++        out.append(fn(text[last:m.start()]))
++        out.append(m.group(0))
++        last = m.end()
++    out.append(fn(text[last:]))
++    return ''.join(out)
++
++
+ def _outside_mentions(fn, text):
+     pieces, last = [], 0
+     for m in MENTION.finditer(text):
+@@ -456,6 +473,8 @@ def problems(platform, text, *, body=True, headline='', x_text='', story=False,
+         found.append('a colon is in the text')
+     if EMOJI.search(without_credit(text)):
+         found.append('an emoji is in the text')
++    if MARKDOWN_EMPHASIS.search(words):
++        found.append('Markdown emphasis (** or __) is in the text, and no platform renders it')
+     if BANNED_WORDS.search(words):
+         found.append('a banned word (pattern, gap or matters) is in the text: ' +
+                      BANNED_WORDS.search(words).group(0))
+@@ -971,6 +990,15 @@ def self_test():
+     expect('LinkedIn little text reads back as posted',
+            plain_little_text(little) == 'Line (incompetech.com) here @[NVIDIA](urn:li:organization:3608)\n\n#Houston #DSXPOD')
+ 
++    starred = '**Texas votes Thursday on who pays for the power lines**\nThe PUC decides who carries the cost.'
++    expect('literal Markdown bold is refused on every platform',
++           all(any('Markdown emphasis' in p for p in problems(pl, starred, body=False))
++               for pl in ('telegram', 'x', 'linkedin', 'facebook', 'bluesky')))
++    fixed, _, why = repair('telegram', starred, body=False)
++    expect('repair drops the asterisks and keeps the words',
++           fixed.startswith('Texas votes Thursday on who pays') and '*' not in fixed and why)
++    expect('a link keeps its underscores through the repair',
++           'https://example.org/a__b' in repair('bluesky', '__Bold__ https://example.org/a__b', body=False)[0])
+     for name in failures:
+         print('FAIL', name)
+     print('caption_gate self-test: ' + ('ok' if not failures else str(len(failures)) + ' failed'))
+diff --git a/scripts/upload_post_rest.py b/scripts/upload_post_rest.py
+index df47a77b..be2b3209 100644
+--- a/scripts/upload_post_rest.py
++++ b/scripts/upload_post_rest.py
+@@ -716,6 +716,10 @@ def telegram_caption(text, link):
+     import html
+     lines = text.strip().split('\n')
+     head = lines[0].strip()
++    # The head is bolded here, so a writer's own Markdown bold would show its asterisks (December 16th, 2026).
++    for mark in ('**', '__'):
++        if len(head) > 2 * len(mark) and head.startswith(mark) and head.endswith(mark):
++            head = head[len(mark):-len(mark)].strip()
+     rest = '\n'.join(lines[1:]).strip('\n')
+     caption = '<b>' + html.escape(head, quote=False) + '</b>'
+     visible = len(head)
+diff --git a/scripts/upload_post_rest_test.py b/scripts/upload_post_rest_test.py
+index 55b56712..bf040bd2 100644
+--- a/scripts/upload_post_rest_test.py
++++ b/scripts/upload_post_rest_test.py
+@@ -1317,6 +1317,15 @@ class NewPlatformTests(unittest.TestCase):
+                 with self.assertRaises(ValueError, msg=option):
+                     rest.build(self.new_manifest(repo, user, routine, 'telegram', **{option: 'HTML'}))
+ 
++    def test_telegram_caption_never_doubles_markdown_bold(self):
++        link = 'https://texasaidocket.com/'
++        for wrapped in ('**Texas votes Thursday on who pays for the power lines**',
++                        '__Texas votes Thursday on who pays for the power lines__'):
++            caption, visible = rest.telegram_caption(wrapped + '\nMore here', link)
++            self.assertTrue(caption.startswith('<b>Texas votes Thursday on who pays for the power lines</b>\n'))
++            self.assertNotIn('*', caption)
++            self.assertNotIn('__', caption)
++
+     def test_new_platforms_are_texas_only(self):
+         with self.assertRaises(ValueError):
+             rest.read('pinterest-boards', {'profile': 'another_brand'}, self.sender())
