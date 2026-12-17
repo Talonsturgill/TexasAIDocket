@@ -56,7 +56,11 @@ MAX_ROUNDS = 5
 # five cap while the routine stopped at three, so no velocity plan could ever be released at the cap and
 # all three posts fell back to stills. A velocity plan (film_id `velocity-...`) is now capped at three:
 # at round three the best round ships with its hard fails fixed, exactly as round five does elsewhere.
-LANE_MAX_ROUNDS = {"velocity": 3}
+# The deck Reel's room is capped at two (December 17th, 2026). The deck's own panel stops after round two
+# (owner: "do stop after round 2"), and the Reel's plan is a thin layer over slides the panel already
+# passed: its voice is the released copy and its pictures are the released slides. A `deck` plan at round
+# two releases its best round with its hard fails fixed, as every capped room does.
+LANE_MAX_ROUNDS = {"velocity": 3, "deck": 2}
 SCORE_BAR = 85
 
 

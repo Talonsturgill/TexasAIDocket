@@ -95,7 +95,9 @@ skipped:
    light switching, a map route drawing), several at once, through the whole hold. Then
    `python3 scripts/carousel/motion_plates.py <sources...> --out-dir <plates dir>` renders each as
    `<stem>-plate.mp4` with its words hidden (and `<stem>-plate.png` when missing), and `deck_reel.py`
-   plays those clips under the typeset words. A source with no `txMotion` is reported `unrigged`.
+   plays those clips under the typeset words. A source with no `txMotion` is reported `unrigged`. A deck
+   slide rigs its parts with `TXT.act` and `TXT.film` (`assets/js/txthree.js`), and `--strict` measures every plate with this check's picture
+   test, naming a plate that is `weak`.
 2. **Check the build.** Save the JSON line the builder printed (`> reel.json`), then
    `python3 scripts/video_fix.py check <video> --facts reel.json --out <folder>/fix.json`. Exit 0 is a
    pass. Exit 1 writes the orders: `scene_orders` names each scene that held a dead shot and what to
@@ -115,8 +117,9 @@ skipped:
    `python3 scripts/video_fix.py fallback --fix <folder>/fix.json --lane velocity --edition <id> --photos <folder>/hero.png <folder>/scene-01.png ...`
    writes `fallback.json`, and the helper then takes those reviewed pictures (each named in
    `approved.json`) as a photo post on Instagram, Facebook, TikTok and LinkedIn. YouTube takes no
-   photo post, so it waits for the remade video. The deck and the roundup already post their slides
-   as photos or a document under their own rules, so their Reel simply waits for the fix. Report
+   photo post, so it waits for the remade video. The roundup already posts its slides as photos or a
+   document under its own rules, so its Reel simply waits for the fix. The deck Reel never waits on its
+   quality: its last cut round ships the best cut (PHASE 19b). Report
    every refusal, the rounds it took and any fallback, with its reason, in the run record.
 
 The rest of the body copy stays in the carousel and in the caption. If the plates fail,
@@ -137,9 +140,12 @@ script, voice spans, stems, caption boxes and plan. Then the `film-judge` agent 
 against `knowledge/shared/video/PLAYBOOK.md` and writes `<file>.review.json` (verdict, score, hard fails, evidence per
 rule, frames seen, the file's SHA-256 and the plan's). The publish helper runs `scripts/video_gate.py` on
 every video and refuses one without an approved plan, a ship verdict at 85 or more, or that fails any
-measured rule. Fix and re-render a refused Reel once. If it is still refused, the same day the slides go
-out as the photo carousel on Instagram, Facebook and every platform that takes photos, and the Reel is
-reported HELD with the gate's reasons. A day is never skipped.
+measured rule. The cut review has two rounds at most (owner, December 9th and 10th, 2026: review is a
+backup, hard-capped, and by the last round the best cut ships, with no hold, skip or exit path). Round two
+releases the best-scoring cut with `"released": "cut_cap"`, and the gate ships it with no score bar; only
+a wrong fact, a real likeness or brand mark, or a deformed or blurred face still holds it, and that is
+fixed the same night, never shipped. The deck Reel is never held for its quality (PHASE 19b). A day is
+never skipped.
 Publish it with REST `POST /api/upload` as `media_type` `video`: Instagram as a Reel,
 Facebook as a Reel on the bound Page (the helper sets `facebook_media_type=REELS` for a deck), and
 YouTube as a Short with a plain, searchable title of about 60 characters, no colon, and the caption

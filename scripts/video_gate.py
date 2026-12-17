@@ -738,24 +738,43 @@ def check(video: Path, kind: str = "main", manifest: dict | None = None, review:
             problems.append(("cut_review_ship", "the review is of another file"))
         bar, rules = SCORE_BAR, REVIEW_RULES
         capped = released_at_cap(m)
-        if capped is not None:
+        cut_cap = released_at_cut_cap(r)
+        if cut_cap:
+            # THE LAST CUT ROUND SHIPS ITS BEST CUT (owner, December 9th and 10th, 2026: review is a backup,
+            # hard-capped, and by the last round the best cut ships, with no hold, skip or exit path). On
+            # December 17th, 2026 the deck Reel was built, voiced and scored, refused here, and never posted.
+            # A review at the cut cap is the reviewer's final round on the best cut: no score bar and no
+            # ship verdict, and it still blocks a wrong fact, a real likeness or brand mark, and a deformed,
+            # torn or blurred face, which are fixed, never shipped.
+            facts["released_at_cut_cap"] = True
+            blocking = [h for h in r.get("hard_fails") or [] if cut_cap_blocks(h)]
+            if blocking:
+                problems.append(("cut_review_ship", "at the cut cap the judge still found "
+                                 + ", ".join(map(str, blocking[:6])) + ": fix it, never ship it"))
+            items = r.get("items", {})
+            missing = [k for k in CUT_CAP_RULES if not (isinstance(items.get(k), dict) and items[k].get("yes") is True
+                                                        and len(str(items[k].get("evidence", ""))) >= 20)]
+            if missing:
+                problems.append(("cut_review_ship", "the judge did not say yes, with evidence, to " + ", ".join(missing)))
+        elif capped is not None:
             # THE ROOM'S RELEASE IS THE CUT'S BAR (December 11th, 2026). A velocity room ends at its cap and
             # releases its best round with every hard fail fixed; holding that film's cut to 85 here refused
             # at upload what the room had released, a failure exit with no next step. The cut is held to the
             # released round's own score, still with no hard fail, and anatomy and the look of the frames
             # are still required; the other watched rules are reported in the review.
             bar, rules = min(SCORE_BAR, capped), CAPPED_REVIEW_RULES
-        if r.get("verdict") != "ship":
-            problems.append(("cut_review_ship", f"the judge said {r.get('verdict')!r}"))
-        if not isinstance(r.get("score"), (int, float)) or r["score"] < bar:
-            problems.append(("cut_review_ship", f"the judge scored the cut {r.get('score')}, under {bar}"))
-        if r.get("hard_fails"):
-            problems.append(("cut_review_ship", "the judge found hard fails: " + ", ".join(map(str, r["hard_fails"][:6]))))
-        items = r.get("items", {})
-        missing = [k for k in rules if not (isinstance(items.get(k), dict) and items[k].get("yes") is True
-                                            and len(str(items[k].get("evidence", ""))) >= 20)]
-        if missing:
-            problems.append(("cut_review_ship", "the judge did not say yes, with evidence, to " + ", ".join(missing)))
+        if not cut_cap:
+            if r.get("verdict") != "ship":
+                problems.append(("cut_review_ship", f"the judge said {r.get('verdict')!r}"))
+            if not isinstance(r.get("score"), (int, float)) or r["score"] < bar:
+                problems.append(("cut_review_ship", f"the judge scored the cut {r.get('score')}, under {bar}"))
+            if r.get("hard_fails"):
+                problems.append(("cut_review_ship", "the judge found hard fails: " + ", ".join(map(str, r["hard_fails"][:6]))))
+            items = r.get("items", {})
+            missing = [k for k in rules if not (isinstance(items.get(k), dict) and items[k].get("yes") is True
+                                                and len(str(items[k].get("evidence", ""))) >= 20)]
+            if missing:
+                problems.append(("cut_review_ship", "the judge did not say yes, with evidence, to " + ", ".join(missing)))
         if m and r.get("plan_sha256") != m.get("plan_sha256"):
             problems.append(("cut_review_ship", "the review was against another plan"))
         if len(r.get("frames_seen", [])) < WATCH_FRAMES // 2:
@@ -764,6 +783,27 @@ def check(video: Path, kind: str = "main", manifest: dict | None = None, review:
 
 
 CAPPED_REVIEW_RULES = ("humans_not_deformed", "frames_look_right")
+CUT_CAP_ROUND = 2                      # the reviewer's last round on a cut (the deck Reel, a velocity Reel)
+CUT_CAP_RULES = ("humans_not_deformed",)
+CUT_CAP_BLOCKS = ("wrong_fact", "fact", "likeness", "brand_mark", "face", "deformed", "anatomy")
+
+
+def cut_cap_blocks(hard_fail) -> bool:
+    """A hard fail that holds a cut even at the cut cap: a wrong fact, a real likeness or brand mark, a face."""
+    h = str(hard_fail).lower()
+    return any(k in h for k in CUT_CAP_BLOCKS)
+
+
+def released_at_cut_cap(review: dict | None) -> bool:
+    """The review is the reviewer's last round, releasing the best cut: `"released": "cut_cap"` at round two
+    or later, with every earlier round recorded (its file's SHA-256 and score) so the cap is the record's."""
+    if not isinstance(review, dict) or review.get("released") != "cut_cap":
+        return False
+    k = review.get("round")
+    earlier = review.get("earlier_rounds") or []
+    return (isinstance(k, int) and k >= CUT_CAP_ROUND and len(earlier) >= k - 1
+            and all(isinstance(e, dict) and e.get("video_sha256") and isinstance(e.get("score"), (int, float))
+                    for e in earlier))
 
 
 def released_at_cap(manifest: dict | None) -> float | None:

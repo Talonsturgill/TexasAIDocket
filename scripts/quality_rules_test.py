@@ -444,6 +444,9 @@ def replay_room_ran_as_playbook(ctx):
     early["film_id"] = "velocity-2026-12-12-3"
     early["room"]["rounds"][-1]["moderator"] = {"ended": "cap", "released_round": 2}
     expect(any("cap is round 3" in w for _, w in director_room.problems(early)), "a velocity room capped in round two")
+    deck = {**early, "lane": "deck"}
+    expect(director_room.max_rounds(deck) == 2, "a deck Reel's room is capped at round two")
+    expect(not any("cap is round" in w for _, w in director_room.problems(deck)), "a deck room ends at the cap in round two")
 
 
 def replay_cut_review_ship(ctx):
@@ -455,6 +458,19 @@ def replay_cut_review_ship(ctx):
     for bad in (none, other, low, hard):
         expect("cut_review_ship" in ids(bad["problems"]), bad["problems"])
     expect("cut_review_ship" not in ids(good["problems"]), good["problems"])
+    # The last cut round ships its best cut (December 17th, 2026): no score bar and no ship verdict at the
+    # cut cap, but a wrong fact or a torn face still holds it, and the cap must be on the record.
+    earlier = [{"video_sha256": "1" * 64, "score": 71}]
+    capped = {**r, "verdict": "hold", "score": 74, "hard_fails": ["no_slideshow_feel"], "released": "cut_cap",
+              "round": 2, "earlier_rounds": earlier}
+    ships = video_gate.check(v, manifest=m, review=capped, transcript=SCRIPT)
+    expect("cut_review_ship" not in ids(ships["problems"]), ships["problems"])
+    expect(ships["facts"].get("released_at_cut_cap") is True, ships["facts"])
+    for held in ({**capped, "hard_fails": ["wrong_fact_on_screen"]}, {**capped, "hard_fails": ["torn_or_blurry_face"]},
+                 {**capped, "round": 1, "earlier_rounds": []}, {**capped, "earlier_rounds": []},
+                 {**capped, "items": {**capped["items"], "humans_not_deformed": {"yes": False, "evidence": "x" * 30}}}):
+        expect("cut_review_ship" in ids(video_gate.check(v, manifest=m, review=held, transcript=SCRIPT)["problems"]),
+               held)
 
 
 def replay_first_word_by_0_3s(ctx):

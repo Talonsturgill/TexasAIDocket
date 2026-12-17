@@ -103,15 +103,44 @@ claims enforce DAILY SOCIAL DELIVERY's rules in code, so this phase does not rea
 `prompts/daily_routine.md` or older manifests to learn the shapes. Use `D=out/<edition>/reel` and
 `R=runs/carousel/<edition>`.
 
-1. **Build the deck Reel** from the released slides and `copy.json` ("THE DECK REEL" and the sound
-   and motion check in `prompts/daily_routine.delivery-rules.md`), each build in its own folder:
-   `python3 scripts/carousel/reel_plates.py --slides-dir $R/slides --out-dir $D/plates`, then
-   `python3 scripts/deck_reel.py --out $D/build1/deck_reel.mp4 --pinterest-out $D/build1/deck_reel_pinterest.mp4 --copy $R/copy.json --plates-dir $D/plates --date <edition> <the released slide images in order> > $D/build1/reel.json`,
-   then `python3 scripts/video_fix.py check $D/build1/deck_reel.mp4 --facts $D/build1/reel.json --out $D/build1/fix.json`
-   and `python3 scripts/video_gate.py check $D/build1/deck_reel.mp4`. A refusal is fixed and built
-   again into `$D/build2` with `--fix $D/build1/fix.json`, looped the same night until it passes.
-   Reuse every voice take and beat already kept (`paid_outputs.py restore`), so a remake pays for
-   nothing twice.
+1. **Build the deck Reel so its first cut passes** (owner, December 9th and 10th, 2026: review is a
+   backup, hard-capped, and by the last round the best cut ships; December 8th: every story reaches
+   every platform of its brand; nothing paid for is thrown away). On December 17th the Reel was built
+   on still plates with no plan, refused by the check and the gate, and never posted. Each build in its
+   own folder:
+   - **Moving plates.** `python3 scripts/carousel/reel_plates.py --slides-dir $R/slides --out-dir $D/plates`,
+     then `python3 scripts/carousel/motion_plates.py --slides-dir $R/slides --out-dir $D/plates --strict`.
+     Each slide's artist rigged its story parts with `TXT.act` and `TXT.film`, so each plate acts; the
+     strict run measures every plate with the sound and motion check and names a slide that is
+     `unrigged` or `weak`. Send those slides, all at once, to ONE fresh `carousel-slide-artist` (brief:
+     `rig only`, the slides dir, the slide numbers and the measure it printed; it rigs parts that turn,
+     flex, flicker or change state and changes nothing it was not told to), then run the strict
+     command again on those slides.
+   - **The animatic.** `python3 scripts/deck_reel.py --out $D/build1/deck_reel.mp4 --pinterest-out $D/build1/deck_reel_pinterest.mp4 --copy $R/copy.json --plates-dir $D/plates --date <edition> <the released slide images in order> > $D/build1/reel.json`.
+     Its `deck_reel.mp4.render.json` holds the script and the voice spans.
+   - **The room, two rounds at most** (`"lane": "deck"`; `director_room.py` caps it at two). Folder
+     `$D/room`: copy `$R/copy.json` in and write `vo_script.txt` from the render manifest's `script`.
+     ONE fresh `film-director` writes `$D/room/scene_plan.json` (`"lane": "deck"`, one shot per slide,
+     every line of `vo_script.txt` word for word, each shot's action the rigged part that moves on the
+     line's accent word) against the animatic's frames (`python3 scripts/video_gate.py frames $D/build1/deck_reel.mp4 --out $D/room/dailies`).
+     Then one `velocity-room-critic` (four seats, one pass, the folder `$D/room`, the deck's facts are
+     in `copy.json`) and one `velocity-room-judge`, exactly as a velocity post's room. A later round's
+     director is a fresh `film-director`. At round two the judge releases the best round at the cap
+     and seals it with `python3 scripts/director_room.py approve $D/room/scene_plan.json --script $D/room/vo_script.txt`.
+   - **The cut.** `python3 scripts/deck_reel.py ... --plan $D/room/scene_plan.json` into `$D/build2`
+     (the same command, the voice and the beat restored by `paid_outputs.py restore`, so it pays for
+     nothing twice), then `python3 scripts/video_fix.py check $D/build2/deck_reel.mp4 --facts $D/build2/reel.json --out $D/build2/fix.json`.
+     A refusal is fixed and built again with `--fix`, free, three builds at most.
+   - **The cut review, two rounds at most.** One `film-judge` watches the cut
+     (`python3 scripts/video_gate.py frames <file>`) and writes `<file>.review.json` with
+     `"round": 1`. A hard fail or a score under the bar goes to one fresh `film-director` to fix the plan
+     or the rig, one free rebuild, and the same judge looks again (SendMessage) as round two. **Round two
+     releases the best cut**: the judge writes the review of the best-scoring build with
+     `"released": "cut_cap"`, `"round": 2` and `earlier_rounds` (each earlier build's `video_sha256` and
+     score). `video_gate.py` ships that cut with no score bar and no ship verdict; only a wrong fact, a
+     real likeness or brand mark, or a deformed or blurred face still holds it, and that is fixed on
+     the spot (the slide's artist, one free rebuild), never shipped and never left held. Then
+     `python3 scripts/video_gate.py check <that build>/deck_reel.mp4` passes.
 2. **Write `$D/social.json`**, the only words no released file has: three X posts (the main post,
    then two extras, one of them naming a slide to carry), the Telegram alert, the Bluesky post, the
    TikTok headline and the pin's title, description, alt text, hook and dek, plus the YouTube title
@@ -119,16 +148,16 @@ claims enforce DAILY SOCIAL DELIVERY's rules in code, so this phase does not rea
    Write them from `$R/copy.json` and `$R/caption.txt`, link free, each under its platform's own
    rules in `prompts/daily_routine.delivery-rules.md`.
 3. **Publish it with one command:**
-   `python3 scripts/deck_publish.py <edition> --dir $D --reel $D/buildN` when build N passed the
-   check and the gate, or, **if the Reel truly cannot pass** after two failed checks on two builds
-   (step 4 of the sound and motion check), `python3 scripts/deck_publish.py <edition> --dir $D --held "<the gate's reasons>"`.
-   It sends the Reel to Instagram, Facebook (its own music cleared copy) and YouTube, or, held, the
-   photo carousel to Instagram and Facebook tonight with YouTube waiting for the fixed Reel; the PDF
-   to LinkedIn, the photos to TikTok, the slides as a thread to X, the cover to Bluesky, the pin to
+   `python3 scripts/deck_publish.py <edition> --dir $D --reel $D/buildN`, build N being the cut the
+   gate passed. It sends the Reel to Instagram, Facebook (its own music cleared copy) and YouTube, the
+   PDF to LinkedIn, the photos to TikTok, the slides as a thread to X, the cover to Bluesky, the pin to
    Pinterest and the slides to Telegram first, each dry run before any upload. Exit 1 names what is
    still owed and why: fix that (usually a line of `social.json` the caption gate refused) and run
-   it again. A rerun never resends a claimed post. Only if the command itself breaks (a traceback,
-   not a refusal) deliver by hand under DAILY SOCIAL DELIVERY at the top of
+   it again. A rerun never resends a claimed post. The Reel is never held for its quality: the last
+   cut round ships the best cut. `--held "<motion_plates.py's traceback>"` is only for a motion engine
+   that cannot render here at all (a traceback, not a refusal); then the photo carousel goes to
+   Instagram and Facebook tonight and the Reel posts the moment the engine is fixed. Only if the
+   publish command itself breaks deliver by hand under DAILY SOCIAL DELIVERY at the top of
    `prompts/daily_routine.md`.
 4. **Catch up yesterday's deck.** `python3 scripts/deck_delivery.py owed` checks tonight's edition
    and the one released the day before. When it names yesterday's (a deck whose own run delivered
@@ -139,8 +168,8 @@ claims enforce DAILY SOCIAL DELIVERY's rules in code, so this phase does not rea
    release or the delivery state: run it again and report it. The Stop hook refuses to end the run
    while it exits 5, and `paid_outputs.py verify` exits 5 too.
 
-Report each platform's post, the Reel's mode (narrated, music source) and anything HELD with its
-reason. Then the velocity lane, then Phase 20.
+Report each platform's post, the Reel's mode (narrated, music source), its room and cut rounds, and
+whether its cut was released at the cut cap. Then the velocity lane, then Phase 20.
 
 ---
 
