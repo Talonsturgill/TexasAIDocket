@@ -932,8 +932,9 @@ def self_test() -> int:
         try:
             _fake_run("2026-01-05", {"weighted_score": 9.0, "ship": False,
                                       "hard_fails": ["unsupported closure"], "rounds": 5})
+            # Under the cap, so held. The cap became two on 2026-12-17, so one round.
             _fake_run("2026-01-04", {"weighted_score": 6.5, "ship": False,
-                                      "hard_fails": [], "rounds": 2})
+                                      "hard_fails": [], "rounds": 1})
             _fake_run("2026-01-03", {"weighted_score": 6.5, "ship": False,
                                       "hard_fails": [], "rounds": 5})
             _fake_run("2026-01-02", {"weighted_score": 6.5, "ship": False,
