@@ -21,6 +21,12 @@ slab, a kit vehicle that still reads as boxes, water with no readable bank or su
 and a repeated scene whose change exists only in the text are unfinished. Describe the exact
 visible defect. A clean render log does not make those subjects finished.
 
+The panel's standing charges are unfinished subjects too (2026-12-17, two panel rounds now): a
+count or plate shot from straight above that reads as a tray, chart, icons or a UI card; a kit
+person at face scale that reads as a mannequin; a flat wedge, plank or card where the eye lands.
+Set `dominant_subject_finished` false and name the recomposition as the repair (axonometric camera,
+the person under a fifth of the frame or cropped to shoulder or hands, the kit model).
+
 Judge the actual frame and its argument rather than enforcing one rendering technique. A
 material relief can explain a measurement more clearly than a spatial scene. It still needs
 convincing material, an attached cast, a finished dominant subject and evidence that reads at

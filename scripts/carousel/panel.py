@@ -1230,7 +1230,7 @@ def self_test() -> int:
         v = cv(top, 1, _CF - 0.2, named=(9,))
         ok("...a re-combination in the same round neither closes it nor moves its frames",
            v["craft_floor"] == "open" and "slides 6, 4" in v["work_order"], str(v))
-        v = cv(_rc.rung(2), 2, _CF - 0.5)
+        v = cv(_rc.rung(2) if _rc.rung(2) is not None else top, 2, _CF - 0.5)   # round 2 is the cap since 2026-12-17
         ok("the next counted round CLOSES it, and the deck ships on the ladder",
            v["craft_floor"] == "closed" and v["ship"] is True
            and v["craft_cycle"]["art_before"] == _CF - 1.0 and v["craft_cycle"]["art_after"] == _CF - 0.5

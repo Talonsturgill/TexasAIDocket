@@ -663,8 +663,9 @@ def self_test() -> int:
     ok("...and it is the 8.0 this product is held to", bar == 8.0, str(bar))
     cap = max_rounds()
     # Pinned the same way. Five became three on 2026-10-03, the sibling's two scorings and one
-    # craft cycle, with the score files that priced it in the rubric's own header.
-    ok("...and the rubric declares the round cap beside it", cap == 3, str(cap))
+    # craft cycle, with the score files that priced it in the rubric's own header. Three became
+    # two on 2026-12-17 (owner: "do stop after round 2"), priced the same way in the same header.
+    ok("...and the rubric declares the round cap beside it", cap == 2, str(cap))
 
     # THE RATCHET, and every case here is one the cap used to wave through.
     import tempfile as _tf
@@ -779,7 +780,7 @@ def self_test() -> int:
            check(old_d, float(top), cap5) == [], str(check(old_d, float(top), cap5)))
         before = Path(td) / "2026-09-23"                        # the day before: the old rules hold
         before.mkdir()
-        (before / "score.json").write_text(json.dumps({"weighted_score": 6.0, "rounds": 2, "ship": False,
+        (before / "score.json").write_text(json.dumps({"weighted_score": 6.0, "rounds": cap5 - 1, "ship": False,
                                                         "hard_fails": []}))
         ok("a deck dated before the ladder keeps the rules it was judged under",
            any("DID NOT SHIP" in x for x in check(before, 8.0, cap5)), str(check(before, 8.0, cap5)))
@@ -809,16 +810,16 @@ def self_test() -> int:
         probs = cf(round(top - 0.5, 2), 1, 6.0)
         ok("craft floor: under the rung only KEEP EDITING is said, never both",
            any("KEEP EDITING" in x for x in probs) and not any("CRAFT FLOOR" in x for x in probs), str(probs))
-        probs = cf(top, 2, 7.0, craft_cycle=cyc)
+        probs = cf(top, 2, 7.0, craft_cycle=cyc, rung=top)
         ok("craft floor: a cycle whose art_after is not the score's own median is refused",
            any("art_after" in x for x in probs), str(probs))
-        probs = cf(top, 2, 7.5, craft_cycle=dict(cyc, frames=[6, 12]))
+        probs = cf(top, 2, 7.5, craft_cycle=dict(cyc, frames=[6, 12]), rung=top)
         ok("craft floor: a cycle naming a frame the run doesn't have is refused",
            any("doesn't have" in x for x in probs), str(probs))
-        probs = cf(top, 2, 7.5, craft_cycle=dict(cyc, opened_round=2))
+        probs = cf(top, 2, 7.5, craft_cycle=dict(cyc, opened_round=2), rung=top)
         ok("craft floor: a cycle opened and closed in one round is refused",
            any("later one" in x for x in probs), str(probs))
-        probs = cf(top, 2, 7.5, craft_cycle=dict(cyc, art_before="7"))
+        probs = cf(top, 2, 7.5, craft_cycle=dict(cyc, art_before="7"), rung=top)
         ok("craft floor: a typed string is not a score", any("art_before" in x for x in probs), str(probs))
         probs = cf(top, 1, None)
         ok("craft floor: no art median fails closed rather than passing",

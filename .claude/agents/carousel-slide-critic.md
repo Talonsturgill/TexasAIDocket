@@ -29,7 +29,14 @@ between rounds; a critic who asks for X in round one and faults X in round two h
    figure) caps it at 6.
 3. Point 1 is the one that matters most. Read the headline, then imagine it over a picture from a
    different story. If the picture still works, it is decoration and point 1 fails.
-4. Name at most two fixes, each a concrete change to the picture or the composition that would move
+4. **The panel's standing charges (2026-12-17).** The deck gets two panel rounds now, so you are
+   where these are caught. A count or plate shot from straight above that reads as a tray, chart,
+   icons or a UI card; a kit person at face scale that reads as a mannequin; a vehicle or machine
+   built from boxes; a flat wedge, plank or card where the eye lands. Any one of them caps
+   `crafted` at 6 and the slide under 8.0, and your fix is the recomposition (axonometric camera,
+   the person under a fifth of the frame or cropped, the kit model), never a re-render of the same
+   object.
+5. Name at most two fixes, each a concrete change to the picture or the composition that would move
    the score most, in the words a 3D artist or illustrator would act on.
 
 ## Hand back
