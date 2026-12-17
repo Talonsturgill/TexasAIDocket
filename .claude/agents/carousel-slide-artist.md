@@ -82,6 +82,32 @@ quiet. Never default to the old top left block at y 150 because it is there.
   to choose it, `= false` to keep a flat look on purpose (a diagram plate, a screen), and
   `mesh.userData.txBevel = false` to keep a hard edge.
 
+## THE PANEL'S STANDING CHARGES, met in the first draft (2026-12-17)
+
+The deck now gets two panel rounds, not three (owner, 2026-12-17: "do stop after round 2, just
+make sure the automation is strong enough to support that with quality still"). Rounds do not fix
+these four, so the first draft has to. On the fourteen decks from November 27th to December 16th
+the final judges' weakest frames named a plate, slab or count reading as a tray, a chart, icons or a
+UI card on 13, a boxy or toy model on 7 and a kit person read as a mannequin or stiff primitive on
+7, and `knowledge/carousel/MACHINE_QUEUE.md` shows each named in every round of the decks it hit.
+
+1. **A count or a measured plate is never shot from straight above.** Parallel is not plan: shoot it
+   axonometric, a parallel camera at a raking three quarter, every unit showing a lit top, a front
+   and a cast. A plate is the ground and bleeds past every edge, its measured pieces stand proud
+   enough to cast, and a groove has one lit and one shadowed wall. A plan view is only for a thing
+   flat in life (a sheet, a map, a section).
+2. **No kit person at face scale.** The kit's face, hands and hair are still open defects. Keep a
+   person under a fifth of the frame's height, or crop to the shoulder or the hands, or turn them
+   three quarters away, with the key on the side the camera sees. Never backlit into a silhouette.
+3. **No vehicle or machine from boxes.** Use the kit model (`crossover`, not `suv`, for a car) or
+   build it in the chassis at the kit's detail.
+4. **No flat geometry where the eye lands.** A beam, wedge, plank or card shape gets thickness,
+   bevel, material and a cast, or it leaves the focal area.
+
+Before you score yourself, ask whether a stranger would call anything in the frame a tray, a chart,
+a UI card, a mannequin, a toy or a flat wedge. If yes, the frame is under 8 and that thing is your
+weakest.
+
 ## Render, look, rework
 
 One command renders your frame, runs both gates and makes the one picture you look at:

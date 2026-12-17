@@ -66,8 +66,36 @@
 #
 version: 2
 threshold: 8.0          # the top rung of the ladder below
-max_rounds: 3           # the last rung: at this many scoring rounds the finished deck ships
+max_rounds: 2           # the last rung: at this many scoring rounds the finished deck ships
 
+# THREE ROUNDS BECAME TWO, 2026-12-17, on the owner's instruction: "do stop after round 2, just
+# make sure the automation is strong enough to support that with quality still". Round 2's rung
+# (7.7) is now the cap. Measured on the run records of the twelve decks from November 27th to
+# December 16th, round 3 bought almost nothing:
+#
+#     deck      r2      r3      r2 to r3
+#     11-27     7.674   7.722   +0.048
+#     11-29     7.066   7.316   +0.250
+#     12-02     7.452   7.414   -0.038  (r2 hard fail)
+#     12-03     7.290   7.400   +0.110
+#     12-05     7.550   7.330   -0.220  (r2 hard fail)
+#     12-06     7.400   7.450   +0.050
+#     12-07     7.310   7.320   +0.010
+#     12-08     7.224   7.230   +0.006
+#     12-09     7.480   7.630   +0.150
+#     12-11     7.446   7.174   -0.272  (r2 hard fail)
+#     12-15     7.176   7.396   +0.220
+#     12-16     7.696   7.660   -0.036
+#
+# About +0.02 on average, and lower on four of the twelve, because a whole-deck repair can lower
+# the art. So the cap ships the better of the two scored versions, a repaired frame its slide
+# critic scores under the frame it replaced goes back to that frame, and what round 3 was meant to
+# buy moves upstream into the first draft: the panel's standing charges (a count or plate read as a
+# tray or chart, a kit person read as a mannequin, a boxy model, a flat wedge, named in the weakest
+# frames of 13, 7, 7 and 3 of the last fourteen decks) are now in the slide artist's, the slide
+# critic's and the art director's own briefs. A hard fail at round 2 is still repaired before the
+# deck ships, as it always was past the cap.
+#
 # FIVE ROUNDS BECAME THREE, 2026-10-03, on the owner's instruction to give this deck the sibling
 # product's updates: "It ran faster, better artwork, and the cost was better. So we got to resolve
 # all of those things and improve all of those aspects on the Texas one. in the same way that we
@@ -91,8 +119,8 @@ max_rounds: 3           # the last rung: at this many scoring rounds the finishe
 # 0.24 across the two. That is the honest price of the cut and it is stated so it stays a choice.
 # What is meant to buy it back sits upstream of the panel, where a repair costs a paragraph: the
 # storyboard's CRAFT PLAN (`dossier_check.py`), the flow critic's deck craft pass, and a work order
-# that leads with the frames the judges name in `artwork_weakest_frames`. If the next week's decks
-# ship lower than these, `max_rounds: 4` is the one line to change, and round 5 stays gone.
+# that leads with the frames the judges name in `artwork_weakest_frames`. That cut held, and on 2026-12-17 the cap moved
+# again, to two, as the block above says.
 
 # THE LADDER, the sibling's gate, adopted 2026-09-24 on the owner's instruction. The bar a deck
 # must clear steps down with the rounds of work it has had, and at `max_rounds` the finished deck

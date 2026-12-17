@@ -18,8 +18,29 @@ stop editing it to actually just meet the standard."* A deck under the bar is ne
 The scale itself is the sibling's since the same day ("most good work is 7 to 8"), and the rubric's
 header carries the measurement that moved it.
 
-**THREE ROUNDS, NOT FIVE (owner, 2026-10-02: give this deck the sibling's updates).** Round 1's rung
-is 8.0, round 2's is 7.7, and round 3 is the cap, where the finished deck ships. The sibling
+**TWO ROUNDS, NOT THREE (owner, 2026-12-17: "do stop after round 2, just make sure the automation
+is strong enough to support that with quality still").** Round 1's rung is 8.0 and round 2's is 7.7,
+and round 2 is the cap, where the finished deck ships. On the twelve decks of November 27th to
+December 16th round 3 moved the total about +0.02 on average and lowered it on four, and the
+rubric's header carries the table. Two rules keep a repair from shipping a worse deck:
+
+1. **Back up before you repair.** Before round 1's repair touches a frame, copy that frame's
+   module and its rendered PNG to `runs/carousel/<date>/round1/`. After the repair renders, its
+   slide critic scores the repaired frame the same way it scored the first draft. **A repaired
+   frame that scores under the frame it replaced goes back to the backup**, and the run record
+   names it. A repair is evidence, not a promise.
+2. **The better scored version ships.** If round 2's weighted total is under round 1's and round 1
+   had no hard fail, restore every frame from `round1/`, re-render, and ship round 1's deck with
+   round 1's `score.json` as the shipped score. Say so in the email and the run record. A hard
+   fail in either round is still repaired before the deck ships, as past any cap.
+
+What round 3 used to buy now comes from the first draft: the panel's four standing charges (a count
+or plate read as a tray or chart, a kit person read as a mannequin, a boxy model, a flat wedge) are
+in the slide artist's, slide critic's and art director's own briefs, so they are caught at the frame
+before three judges are paid to name them.
+
+**THREE ROUNDS, NOT FIVE (owner, 2026-10-02: give this deck the sibling's updates).** That was the
+cap until 2026-12-17. The sibling
 scores at most twice and then runs one craft cycle. Measured on this deck's own score files from
 September 27th to October 2nd, round 5 added 0.003 to the total on average and round 4 added
 0.134, and the rubric's header carries the table. That is the price, stated so it stays a choice,
