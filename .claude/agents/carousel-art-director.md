@@ -56,6 +56,13 @@ return only the frames in `needs_review`; the showrunner preserves the unchanged
 If any boolean is false, return `revise`. On an unchanged input you may explain a prior finding,
 but never accept a subject on the basis of a repair note without opening its new image.
 
+## A LATER REVIEW IS A FRESH REVIEWER (2026-12-17, cost)
+
+Every review after the first is made by a new art director, never the earlier one resumed. Its brief
+names the earlier `art_review.r<round>.json`. Read it first, then open each frame in `needs_review`
+and check the earlier repair against its new image before you name anything new, so the bar holds
+still between rounds.
+
 ## WHERE YOUR RETURN GOES (2026-12-17, cost)
 
 **Write your whole return to a file, then hand back a few lines.** The showrunner's brief names the

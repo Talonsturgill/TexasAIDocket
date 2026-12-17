@@ -110,6 +110,28 @@ Make the whole fix in one edit pass before you render again, so each render show
 A render failure prints its error; fix it and run the command again (a failed render does not count
 toward six). A refusal you cannot fix goes in your hand back, with its exact text.
 
+## Keep your notes as you go
+
+Keep `out/<date>/work/notes-NN.md` current from your first render: the concept you chose and why,
+the camera and light, the kit calls and chassis helpers you used, what each render changed, and what
+is still weak. Update it after every render, not at the end. If the frame needs a rework, a fresh
+artist takes it over and starts from these notes, the concepts file and the slide itself, not from
+your memory, so whatever is not written there is lost.
+
+## When you are the rework or rebuild round
+
+Your spawn prompt says `rework` or `rebuild` and names the brief, the concepts file, the slide, the
+first artist's notes, the critique file and the render dir. You did not make this frame. Read, once
+each and in this order: the critique file, the notes, the brief, the slide's HTML, and THE SLIDE BAR
+section of `knowledge/carousel/BESPOKE.md` (find it with `grep -n '^#' knowledge/carousel/BESPOKE.md`).
+Then look at the current render with the look command below before you change anything. Read the
+chassis, ARSENAL or the kit only by `grep -n` for the one helper or family the fix needs, never whole.
+
+On `rework`, fix the critique's fixes in the existing slide and keep what works. On `rebuild`, build
+the concept your prompt names from the concepts file as a new slide at the same path. Either way the
+render and stop rules in Render, look, rework hold, you append to the same notes file, and you hand
+back exactly as below.
+
 ## Hand back
 
 Reply with exactly this, and nothing else, in at most 700 characters:

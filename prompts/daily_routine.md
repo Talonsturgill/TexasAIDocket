@@ -2739,9 +2739,11 @@ still sets the colour. Every integrity gate still stands. The phases then run li
    `out/<date>/work/render-NN`. Each conceives three pictures, builds one, renders, looks and reworks
    until it scores 8.5 or spends six renders. The showrunner draws nothing.
 5. **Phase 12, the slide critics.** Render the whole deck once into `out/<date>/render`, then spawn
-   nine `carousel-slide-critic` agents in one message. A frame under 8.0 goes back to its artist
-   (SendMessage) with the critic's fixes, once. A frame still under 8.0 is rebuilt from the artist's
-   second concept, once. Every critic after the first is given the earlier critique of its frame
+   nine `carousel-slide-critic` agents in one message. A frame under 8.0 goes to a FRESH
+   `carousel-slide-artist` with the critic's fixes, once, never to its first artist resumed by
+   SendMessage (BESPOKE.md step 3 says what its spawn prompt holds). A frame still under 8.0 is
+   rebuilt from the second concept in `runs/carousel/<date>/briefs/slide-NN.concepts.md` by another
+   fresh artist, once. Every critic after the first is given the earlier critique of its frame
    (score, points, fixes) and judges first whether those fixes landed, so the bar does not move
    between rounds. After the rebuild round a frame ships at its score and the panel decides; there
    is no third round. Then the flow critic reads the deck for the story's order and the spine,
@@ -2840,7 +2842,10 @@ precede the remaining art. After one unsuccessful repair, change the representat
 building six dependent frames. The later pixel, flow and panel limits remain in their own phases.
 
 Store that object in `art_preflight.json.review`. If it says revise, rebuild the named composition
-before building six more. Re-lighting an unrecognizable subject is insufficient. A kit model is
+before building six more. Each later review is a fresh `carousel-art-director` handed the earlier
+`art_review.r<round>.json` path, never the earlier reviewer resumed by SendMessage, and each repair is
+a fresh `carousel-slide-artist` as BESPOKE.md step 3 says: a resume after the 5-minute prompt cache
+ends rewrites the agent's whole context (about $25 of the December 16th run, measured). Re-lighting an unrecognizable subject is insufficient. A kit model is
 raw geometry; the camera, light, crop, surface and evidence make the illustration.
 
 ```bash
