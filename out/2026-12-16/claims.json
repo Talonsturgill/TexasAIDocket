@@ -536,7 +536,7 @@
    "source_type": "primary_official",
    "retrieved": "2026-12-17",
    "confidence": "high",
-   "note": "Quote stops before the possessive. The ledger's fuller quote, with the reasons, was not re-matched character for character today.",
+   "note": "Quote stops before the possessive. The full sentence with the reasons was re-matched on December 17th as c64.",
    "record_claim": "tx-2026-0427-c4"
   },
   {
@@ -558,6 +558,349 @@
    "retrieved": "2026-12-17",
    "confidence": "high",
    "record_claim": "tx-2026-0427-c6"
+  },
+  {
+   "id": "c58",
+   "text": "Round Rock says plate reader technology helped its officers find missing persons and recover stolen vehicles.",
+   "quote": "ALPR technology has helped officers locate missing persons, recover stolen vehicles,",
+   "url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "The department's own account. No outcome data is given. The sentence continues 'identify criminal suspects, develop investigative leads, and solve criminal cases more efficiently.' (see c59)."
+  },
+  {
+   "id": "c59",
+   "text": "The department says the readers also helped identify suspects, develop leads and solve cases more efficiently.",
+   "quote": "identify criminal suspects, develop investigative leads, and solve criminal cases more efficiently.",
+   "url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "The department's own claim. No figures accompany it."
+  },
+  {
+   "id": "c60",
+   "text": "The department says its safeguards included routine audits, limited access and restrictive search rules.",
+   "quote": "These measures have included routine audits, limited access, restrictive search protocols,",
+   "url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "The sentence continues 'and, ultimately, a seven-day data retention period.' and matches the ledger quote of tx-2026-0427-c6.",
+   "record_claim": "tx-2026-0427-c6"
+  },
+  {
+   "id": "c61",
+   "text": "The statement announcing the decision came from Round Rock Police Chief Allen Banks.",
+   "quote": "Round Rock Police Chief Allen Banks issued the following statement regarding the decision:",
+   "url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high"
+  },
+  {
+   "id": "c62",
+   "text": "The city describes the Motor Vehicle Crime Prevention Authority as a division of the Texas Department of Motor Vehicles.",
+   "quote": "Motor Vehicle Crime Prevention Authority, a division of the Texas Department of Motor Vehicles.",
+   "url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Two consecutive fetched pieces join at 'Authority,' / 'a division of'."
+  },
+  {
+   "id": "c63",
+   "text": "The chief's statement closes with a pledge to keep Round Rock among the safest cities in Texas.",
+   "quote": "Together, we will continue working to keep Round Rock one of the safest cities in Texas.",
+   "url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "medium",
+   "note": "This is the department's own description of the city, not a measured ranking. Do not present it as a fact about crime rates."
+  },
+  {
+   "id": "c64",
+   "text": "The chief cited an expiring grant funded contract, fewer participating agencies and plate reader bills filed in the Legislature.",
+   "quote": "With the grant-funded contract expiring, a reduction in participating agencies, and multiple ALPR-related bills being filed in the state legislature, I have made the decision to discontinue all of the Department’s use of Flock Safety technology effective immediately.",
+   "url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Three consecutive fetched pieces. The tool reported the apostrophe in Department’s as curly (U+2019), which matches the ledger quote exactly.",
+   "record_claim": "tx-2026-0427-c4"
+  },
+  {
+   "id": "c65",
+   "text": "KUT reports Round Rock police said on Thursday that they had stopped using Flock Safety cameras immediately.",
+   "quote": "Round Rock police said Thursday they have ended their use of Flock Safety cameras immediately.",
+   "url": "https://www.kut.org/crime-justice/2026-12-04/round-rock-police-tx-flock-cameras-abandons-use",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Published 'December 4, 2026 at 1:52 PM CST', by Andrew Weber. Headline: 'Round Rock police say they have stopped using controversial Flock cameras'."
+  },
+  {
+   "id": "c66",
+   "text": "KUT reports scores of Texas law enforcement agencies dropped the AI-powered plate reading cameras earlier this year over privacy concerns.",
+   "quote": "scores of law enforcement agencies across Texas abandoned the AI-empowered license plate reading cameras over privacy concerns earlier this year",
+   "url": "https://www.kut.org/crime-justice/2026-12-04/round-rock-police-tx-flock-cameras-abandons-use",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Two consecutive fetched pieces join at 'AI-empowered' / 'license plate reading cameras'."
+  },
+  {
+   "id": "c67",
+   "text": "KUT reports Pflugerville, Bastrop, Taylor, Hutto, Manor, Sunset Valley and Elgin all recently chose to end their use of Flock cameras.",
+   "quote": "Pflugerville, Bastrop, Taylor, Hutto, Manor, Sunset Valley and Elgin all recently decided to end their use of Flock cameras because of backlash.",
+   "url": "https://www.kut.org/crime-justice/2026-12-04/round-rock-police-tx-flock-cameras-abandons-use",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Two consecutive fetched pieces join at 'end their use' / 'of Flock cameras'."
+  },
+  {
+   "id": "c68",
+   "text": "KUT reports Kyle officials agreed to cover their cameras until a referendum on the technology next May.",
+   "quote": "Officials in Kyle agreed to cover up their cameras until a referendum on the technology next May.",
+   "url": "https://www.kut.org/crime-justice/2026-12-04/round-rock-police-tx-flock-cameras-abandons-use",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high"
+  },
+  {
+   "id": "c69",
+   "text": "KUT reports the Texas Department of Public Safety still runs Flock cameras on some state-owned roads.",
+   "quote": "Austin ended its use of Flock cameras last year, but the Texas Department of Public Safety still operates Flock cameras on some state-owned roads.",
+   "url": "https://www.kut.org/crime-justice/2026-12-04/round-rock-police-tx-flock-cameras-abandons-use",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Two consecutive fetched pieces join at 'still operates' / 'Flock cameras'."
+  },
+  {
+   "id": "c70",
+   "text": "KUT reports that as of December 4th Texas lawmakers had filed five bills regulating license plate readers ahead of the January session.",
+   "quote": "As of Dec. 4, Texas lawmakers filed five bills regulating the use of license plate readers ahead of the legislative session in January,",
+   "url": "https://www.kut.org/crime-justice/2026-12-04/round-rock-police-tx-flock-cameras-abandons-use",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high"
+  },
+  {
+   "id": "c71",
+   "text": "KUT reports one of those bills, from Austin-Round Rock state Rep. John Bucy, would bar law enforcement from using the technology altogether.",
+   "quote": "including one by Austin-Round Rock state Rep. John Bucy that would outlaw the use of technology by law enforcement altogether.",
+   "url": "https://www.kut.org/crime-justice/2026-12-04/round-rock-police-tx-flock-cameras-abandons-use",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "A filed bill, not a law. The bill number was not given."
+  },
+  {
+   "id": "c72",
+   "text": "KUT reports several Texas lawmakers are poised to restrict license plate reading cameras in the coming session.",
+   "quote": "a number of Texas lawmakers are poised to restrict the use of license plate-reading cameras in the upcoming legislative session.",
+   "url": "https://www.kut.org/crime-justice/2026-12-04/round-rock-police-tx-flock-cameras-abandons-use",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Two consecutive fetched pieces join at 'a number of Texas lawmakers' / 'are poised'. The same sentence opens 'On top of that, the grant program funding Round Rock's cameras is ending'. The quote starts after that apostrophe."
+  },
+  {
+   "id": "c73",
+   "text": "KUT reports opponents call the scanners an invasion of privacy.",
+   "quote": "Opponents of the technology say the scanners are an invasion of privacy",
+   "url": "https://www.kut.org/crime-justice/2026-12-04/round-rock-police-tx-flock-cameras-abandons-use",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "The sentence continues 'and the technology could be used to target undocumented immigrants or even people seeking abortion care.' Opponents' claim, as KUT reports it."
+  },
+  {
+   "id": "c74",
+   "text": "The Texas Tribune reports Round Rock ended its Flock contract on December 3rd and had kept camera data for only seven days.",
+   "quote": "Before Round Rock ended its Flock contract Dec. 3, the department had kept camera data for only seven days.",
+   "url": "https://www.texastribune.org/2026/12/16/texas-flock-cameras-reporter-requests-images/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "By Ayden Runnels, dated 'Dec. 16, 2026, 5:00 a.m. Central'. Robots.txt disallows only '/?republication-pixel='."
+  },
+  {
+   "id": "c75",
+   "text": "The Tribune reports Round Rock has since shut down its Flock camera network.",
+   "quote": "Round Rock has since shut down its Flock camera network.",
+   "url": "https://www.texastribune.org/2026/12/16/texas-flock-cameras-reporter-requests-images/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high"
+  },
+  {
+   "id": "c76",
+   "text": "The Tribune reports Round Rock police told its reporter that searching for and releasing images of his own car broke department policy and led to discipline for the lieutenant involved.",
+   "quote": "an internal review determined that both the search and the subsequent release of information were inconsistent with departmental policy and practice, resulting in disciplinary action against the lieutenant involved",
+   "url": "https://www.texastribune.org/2026/12/16/texas-flock-cameras-reporter-requests-images/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "medium",
+   "note": "This is a department email quoted by the Tribune, and no city page confirms it. It is joined from three consecutive fetched pieces, and the Tribune wraps it in curly quotation marks. The Tribune also says the department called it 'the only known instance' of such a release. This supersedes the earlier rejection, which was 'not re-fetched'. The lieutenant is not named."
+  },
+  {
+   "id": "c77",
+   "text": "The Tribune reports dozens of Texas cities have walked away from Flock contracts, particularly after the Governor blocked state grants for the cameras in August.",
+   "quote": "A public backlash against Flock has prompted dozens of Texas cities to walk away from contracts for the cameras, particularly after Gov. Greg Abbott blocked the use of state grants for the devices in August",
+   "url": "https://www.texastribune.org/2026/12/16/texas-flock-cameras-reporter-requests-images/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Two consecutive fetched pieces join at 'for the cameras,' / 'particularly after'."
+  },
+  {
+   "id": "c78",
+   "text": "The Tribune says a state agency allocated about $30 million to add at least 3,200 Flock cameras to Texas roads.",
+   "quote": "a state agency that allocated about $30 million to add at least 3,200 Flock cameras to Texas roads.",
+   "url": "https://www.texastribune.org/2026/12/16/texas-flock-cameras-reporter-requests-images/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Two consecutive fetched pieces join at 'about $30 million' / 'to add'. This article says 'about $30 million', while the August article (c83) says 'at least $30 million'. Quote each with its own wording."
+  },
+  {
+   "id": "c79",
+   "text": "The Tribune reports Governor-elect Gina Hinojosa campaigned against the spread of the cameras.",
+   "quote": "Gov.-elect Gina Hinojosa, campaigned against the proliferation of the cameras,",
+   "url": "https://www.texastribune.org/2026/12/16/texas-flock-cameras-reporter-requests-images/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "The sentence opens 'Abbott’s replacement,' (curly apostrophe per the tool). The quote starts after it."
+  },
+  {
+   "id": "c80",
+   "text": "The Texas Tribune reported on August 28th that the Governor ordered all state agencies to pause funding for Flock cameras.",
+   "quote": "Gov. Greg Abbott has ordered all state agencies to pause funding for Flock cameras",
+   "url": "https://www.texastribune.org/2026/08/28/texas-greg-abbott-flock-cameras-order-state-money/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "By Ayden Runnels, dated August 28, 2026. The tool confirmed the ledger's full sentence is present. Only this opening was returned verbatim.",
+   "record_claim": "tx-2026-0111-c1"
+  },
+  {
+   "id": "c81",
+   "text": "The Governor's spokesperson said state agencies were clarifying that their funds can't be used for Flock cameras.",
+   "quote": "those agencies are clarifying that those funds cannot be used for Flock cameras",
+   "url": "https://www.texastribune.org/2026/08/28/texas-greg-abbott-flock-cameras-order-state-money/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "From a statement by spokesperson Andrew Mahaleris. The order reached the public through this statement, and no Governor's release was fetched (gov.texas.gov is off limits).",
+   "record_claim": "tx-2026-0111-c2"
+  },
+  {
+   "id": "c82",
+   "text": "The Tribune reports the Legislature unanimously passed a $1 auto insurance increase in 2023 to fight catalytic converter theft.",
+   "quote": "In 2023, the Texas Legislature unanimously passed a law raising auto insurance costs for Texans by $1 to combat rampant catalytic converter theft.",
+   "url": "https://www.texastribune.org/2026/08/28/texas-flock-cameras-auto-insurance-fee-mvcpa-grants/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "By Ayden Runnels, dated August 28, 2026. This is the only fetched source on MVCPA funding. The MVCPA page itself does not describe it.",
+   "record_claim": "tx-2026-0111-c3"
+  },
+  {
+   "id": "c83",
+   "text": "The Tribune reports a little-known state agency put at least $30 million of that fee toward the state's Flock network.",
+   "quote": "a little-known state agency has devoted at least $30 million of that fee toward supercharging the state",
+   "url": "https://www.texastribune.org/2026/08/28/texas-flock-cameras-auto-insurance-fee-mvcpa-grants/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "record_claim": "tx-2026-0111-c4"
+  },
+  {
+   "id": "c84",
+   "text": "The Tribune reports the agency turned the $1 fee into at least 3,200 Flock cameras.",
+   "quote": "has turned the $1 fee hike into at least 3,200 Flock cameras.",
+   "url": "https://www.texastribune.org/2026/08/28/texas-flock-cameras-auto-insurance-fee-mvcpa-grants/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "record_claim": "tx-2026-0111-c5"
+  },
+  {
+   "id": "c85",
+   "text": "The Tribune cites an authority report saying plate reader data was searched 62,000 times in 2025, leading to about 1,660 cleared catalytic converter theft cases.",
+   "quote": "was searched 62,000 times in 2025, leading to about 1,660 cleared catalytic converter theft cases",
+   "url": "https://www.texastribune.org/2026/08/28/texas-flock-cameras-auto-insurance-fee-mvcpa-grants/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "medium",
+   "note": "The figures are the authority's own report as relayed by the Tribune ('a report from the authority said', per the ledger). The authority report itself was not fetched.",
+   "record_claim": "tx-2026-0111-c6"
+  },
+  {
+   "id": "c86",
+   "text": "TxDMV's page says the Motor Vehicle Crime Prevention Authority works against vehicle theft and burglary through enforcement, prevention and education.",
+   "quote": "to combat vehicle theft and burglary through enforcement, prevention, public information, and education initiatives",
+   "url": "https://www.txdmv.gov/about-us/MVCPA",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Page title 'Motor Vehicle Crime Prevention Authority | TxDMV.gov'. The lowercase /mvcpa path 301s to this one on the same host. Robots.txt has no rule touching it. The page does not mention license plate readers or Flock."
+  },
+  {
+   "id": "c87",
+   "text": "TxDMV's page says the authority awards grants to agencies, organizations and concerned parties.",
+   "quote": "awards financial grants to agencies, organizations, and concerned parties",
+   "url": "https://www.txdmv.gov/about-us/MVCPA",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high"
+  },
+  {
+   "id": "c88",
+   "text": "On October 13th the Comptroller announced a ban on using state grant money to buy or contract for Flock cameras.",
+   "quote": "Texas Comptroller Don Huffines today announced a ban on the use of state grant money to buy or contract for Flock cameras",
+   "url": "https://content.govdelivery.com/accounts/TXCOMPT/bulletins/42ee787",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Bulletin dated '10/13/2026 04:34 PM CDT'. content.govdelivery.com serves no robots.txt (404).",
+   "record_claim": "tx-2026-0226-c1"
+  },
+  {
+   "id": "c89",
+   "text": "The Comptroller's ban applies to all future grants the office administers.",
+   "quote": "These requirements will apply to all future grants administered by the Texas Comptroller of Public Accounts.",
+   "url": "https://content.govdelivery.com/accounts/TXCOMPT/bulletins/42ee787",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "It covers the Comptroller's grants only. MVCPA grants are a separate program, and nothing fetched ties this ban to them.",
+   "record_claim": "tx-2026-0226-c2"
+  },
+  {
+   "id": "c90",
+   "text": "The Comptroller's office will write the restriction into its grant solicitations and agreements.",
+   "quote": "The agency will incorporate the restriction into all relevant grant solicitations and agreements going forward.",
+   "url": "https://content.govdelivery.com/accounts/TXCOMPT/bulletins/42ee787",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "record_claim": "tx-2026-0226-c3"
+  },
+  {
+   "id": "c91",
+   "text": "Comptroller grantees may not spend grant funds on the barred surveillance equipment or services.",
+   "quote": "grantees may not obligate or expend grant funds to procure or obtain prohibited surveillance equipment or services",
+   "url": "https://content.govdelivery.com/accounts/TXCOMPT/bulletins/42ee787",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "record_claim": "tx-2026-0226-c4"
   }
  ],
  "rejected": [
@@ -648,6 +991,38 @@
   {
    "finding": "Neuralink grant text is the Governor's press release",
    "reason": "Texas Border Business does not label itself a reprint, and gov.texas.gov is off limits to this fetcher. Admitted as secondary_reported only (c20 to c22). Whether the Del Valle work involves AI is not stated."
+  },
+  {
+   "finding": "How many cameras Round Rock ran, according to KUT",
+   "reason": "KUT does not state a camera count. The only count is the city's '30 of the 63' (c54). Do not attribute 63 to KUT."
+  },
+  {
+   "finding": "KUT on the Governor or state funding for Flock",
+   "reason": "The KUT article does not mention the Governor or state funding. That context comes from the Tribune (c77, c80 to c84) and the Comptroller (c88 to c91)."
+  },
+  {
+   "finding": "How MVCPA is funded, from MVCPA or TxDMV's own page",
+   "reason": "The TxDMV MVCPA page was fetched and does not describe its funding, any per-policy fee, an amount or a statute. The only fetched account of the $1 insurance fee is the Tribune's (c82, secondary). No statute was fetched."
+  },
+  {
+   "finding": "tx-2026-0111-c7: MVCPA meetings page lists no upcoming board meeting, newest July 24th, 2026",
+   "reason": "Not re-checked on December 17th. The fetch of the MVCPA page returned no meeting list, so the ledger's 'July 24, 2026 - MVCPA Board Meeting' quote and the absence of a future meeting are unconfirmed today. Do not put it on a slide."
+  },
+  {
+   "finding": "tx-2026-0226-c5: the Comptroller's ban names Flock Safety, Motorola Solutions and Axon",
+   "reason": "Not re-matched in today's fetch (only c1 to c4 were checked). The ledger quote stands from October 22nd but is not re-verified for this deck."
+  },
+  {
+   "finding": "The Comptroller's ban stopped Round Rock's Flock contract or MVCPA grants",
+   "reason": "No fetched source connects them. The ban covers grants the Comptroller administers (c89). Round Rock's grant came from MVCPA (c54, c62), and the city cites an expiring contract, not the ban."
+  },
+  {
+   "finding": "Any other MVCPA item in ledger/docket.json",
+   "reason": "Without a search tool, the 75,200-line ledger was read by sampling. Items tx-2026-0111 and tx-2026-0226 were found and re-verified. No other MVCPA item was located, but absence is not proven."
+  },
+  {
+   "finding": "Tribune December 16th piece on the Comptroller or MVCPA",
+   "reason": "The article text mentions neither. 'MVCPA' appears only in a linked URL slug, and a comptroller reference appears only in a sidebar event listing."
   }
  ]
 }
