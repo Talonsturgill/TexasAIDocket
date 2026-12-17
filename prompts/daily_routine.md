@@ -1604,6 +1604,8 @@ value means that setting did not take, and it goes at the top of the run record.
 
 ## PHASE 0 — WAKE
 
+**Model lock (owner, 2026-12-09 and 2026-12-17: no Fable, ever).** First command of the run: `python3 scripts/shared/model_pin.py --fix && python3 scripts/shared/model_pin.py`. `--fix` puts any agent file back on `claude-opus-5-5` at `medium` before anything can start one. If the check is still red after it, start NO subagent this run: do every step on this session's model, which the routine pins, and say so in the run record, because a day is never skipped. Never pass `model` or `effort` on an Agent call, and never change `model`, `effortLevel`, `availableModels`, `env` or the Agent hook in `.claude/settings.json`, a `model:` or `effort:` line in any agent or skill file, or `scripts/shared/model_guard.py` or `scripts/shared/model_pin.py`. No run may change any model setting. Only the owner can, by name.
+
 Stamp the run's first real checkpoint before setup, then record `record_done`, `audition_done`,
 `art_done`, `review_done`, `panel_done` and `package_done` when each finishes:
 `python3 scripts/carousel/studio_clock.py --date <date> --checkpoint wake`.

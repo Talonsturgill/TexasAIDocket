@@ -252,6 +252,19 @@ jobs:
       - name: Deck delivery stop hook self-test (prove it can go red, and that it is registered)
         run: python3 .claude/hooks/delivery_owed.py --self-test
 
+      # THE MODEL PIN, owner, 2026-12-09: "Everything should run on Opus 5.5 medium by default."
+      # Every agent, the session settings and every instruction file must name claude-opus-5-5 at
+      # medium, never Fable, Sonnet or Haiku and never a higher level. CLAUDE.md said so and
+      # nothing checked it, and the sibling product found helpers on Fable on 2026-12-16.
+      - name: Model pin self-test (prove it can go red)
+        run: python3 scripts/shared/model_pin.py --self-test
+
+      - name: Every agent, setting and instruction file is on Opus 5.5 at medium
+        run: python3 scripts/shared/model_pin.py
+
+      - name: Model guard hook self-test (an Agent call on Fable, Sonnet or Haiku is denied)
+        run: python3 scripts/shared/model_guard.py --self-test
+
       # THE BRANCH BEING MERGEABLE, AND ONLY THE SELF-TEST CAN RUN HERE. The real check is
       # deliberately absent from this file and that is not an oversight: a `pull_request`
       # workflow runs against the pull request's MERGE REF, and GitHub cannot build one for a
