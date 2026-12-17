@@ -877,7 +877,7 @@ platform (`VELOCITY_WINDOWS` in `scripts/post_windows.py`). Read
 `python3 scripts/upload_post_rest.py state --repository Talonsturgill/TexasAIDocket --edition-id <id>`
 for each first: a post that already has entries is reconciled only, never built or posted again.
 **This run makes all three, every night (owner, December 16th, 2026, by voice: velocity lives inside
-the Texas routine, "just like the Alaska one").** The separate Texas Velocity routine is switched off
+the Texas routine, not a routine of its own).** The separate Texas Velocity routine is switched off
 and nothing else makes these posts. When all three already have entries (a person queued them), this
 lane reconciles them and ends: no scout, no agents, no render. Otherwise it builds every edition still
 missing, so a day is never skipped. The lane is never cut for time, budget or "what this run has left":

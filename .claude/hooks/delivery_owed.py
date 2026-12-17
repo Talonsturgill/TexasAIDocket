@@ -76,8 +76,8 @@ def decide(event: dict, env, root: Path, check, vcheck=None) -> dict | None:
                               "while a released deck is undelivered. Deliver it, then run "
                               "`python3 scripts/deck_delivery.py owed` until it exits 0, then the "
                               "Velocity lane, then Phase 20.)"}
-    # Owner, December 16th, 2026 (voice): the three velocity posts live inside this routine, "just
-    # like the Alaska one". The December 15th run ended before the lane. The stop is refused while
+    # Owner, December 16th, 2026 (voice): the three velocity posts live inside this routine, not
+    # in a routine of their own. The December 15th run ended before the lane. The stop is refused while
     # any of tonight's three editions has no delivery claim.
     if vcheck is None:
         return None
