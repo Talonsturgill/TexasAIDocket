@@ -154,6 +154,13 @@ jobs:
           python3 scripts/paid_outputs.py --self-test
           python3 scripts/paid_outputs.py scan
 
+      - name: A night's work is saved as it goes and comes back after a crash
+        run: |
+          # The owner, December 17th, 2026: a run that dies must never lose what it made. The
+          # self-test saves a run folder to a throwaway local remote, restores it into a fresh
+          # clone, and proves a failed push never fails the run.
+          python3 scripts/shared/checkpoint.py --self-test
+
       - name: Ownership self-test (prove the gate can go red)
         run: python3 scripts/shared/ownership_check.py --self-test
 

@@ -1608,8 +1608,19 @@ resumed after any of the three must know that from this file, because the art af
 on their answer.
 
 Mark each phase `done` **with its artifact paths**. If the container is reclaimed mid-run, the
-next context resumes from this file rather than starting over. Commit early and often. An
-ephemeral container has destroyed finished work before.
+next context resumes from this file rather than starting over. An ephemeral container has
+destroyed finished work before.
+
+**SAVE AS YOU GO (owner, December 17th, 2026: "I definitely don't want any runs to like fail in
+the middle ... and then just delete my whole run and I lose everything").** `out/` is ignored by
+git, so a commit never carried tonight's work, and the branch is pushed only at Phase 16. So every
+time you mark a phase `done` in this file, run
+`python3 scripts/shared/checkpoint.py save <date> --phase <phase>` in the same step. It pushes
+`out/<date>/` and `runs/carousel/<date>/` to the branch `wip/deck-<date>` with a private index,
+touches nothing else, takes seconds after the first save and never fails the run. Phase 0 brings
+a saved night back. After Phase 20, run `python3 scripts/shared/checkpoint.py done <date>`.
+**Cost is a target, never a stop.** No step of this routine ends, discards or rolls back a run
+over spend. A run over its aim finishes and posts everything, and the record says by how much.
 
 Fill `effort` at wake from `echo $CLAUDE_EFFORT`, the level this session reasons at. The repo's
 settings carry `medium` on `claude-opus-5-5`, the owner's default since 2026-12-09. Any other
@@ -1694,6 +1705,13 @@ Veo, Omni and every other video model or video output in code, and CI fails any 
    delivery did not run. Then return to `claude/daily-<date>` with step 3's command, so today's
    branch starts from the `main` that now carries it. Any other answer, including a failed
    fetch, means there is nothing to land. Go on.
+
+   **THEN BRING BACK TONIGHT'S SAVED WORK IF AN EARLIER TRY OF THIS DATE DIED:**
+   `python3 scripts/shared/checkpoint.py restore <date>`. When it prints `CHECKPOINT RESTORED`,
+   read `out/<date>/run_state.json` and resume at the first phase not `done`. Every render, voice
+   take, review and score it brought back is used as it stands and never made or paid for again.
+   It writes only files that are missing, so it is safe on a fresh night, where it prints that
+   there is nothing to bring back.
 4. Read `prompts/NEXT_RUN.md` if it exists: a story queued by the previous run. Archive it into
    the run directory at ship time.
 5. Read the context files above.
