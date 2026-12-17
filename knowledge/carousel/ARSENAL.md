@@ -18,7 +18,7 @@
 | world presets | 13 |
 | kit models | 151 in 10 families |
 | asset libraries | 26 |
-| carousel and shared tools | 90 |
+| carousel and shared tools | 91 |
 | record and site tools the routine names | 22 |
 | agents | 26 |
 | knowledge files | 43 |
@@ -469,6 +469,7 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 | `scripts/carousel/aggregate_check.py` | re-derive every number a slide invents by adding other numbers up. | --date --out --self-test | CI self-test, shipped | 12, 13 |
 | `scripts/carousel/arsenal.py` | writes knowledge/carousel/ARSENAL.md, the inventory of everything a run has. | --check --stdout --self-test |  | context, 17 |
 | `scripts/carousel/art_preflight.py` | Bind a three-frame art review to its rendered images and source. | --date --run --write --archive --middle --critics --settle --self-test | CI, shipped | 10.5, 16 |
+| `scripts/carousel/artist_look.py` | One slide artist's whole look at its own frame, in one call and one picture. | --slides-dir --render-dir --nn --timeout --self-test | CI self-test |  |
 | `scripts/carousel/bespoke_check.py` | prove the deck is nine drawings and not one drawing nine times. | --slides-dir --self-test | CI | nonnegotiables, 11 |
 | `scripts/carousel/bespoke_mode.py` | is this a BESPOKE run (owner, 2026-11-14, knowledge/carousel/BESPOKE.md). | --date --dir --self-test | CI self-test |  |
 | `scripts/carousel/bleed_witness.py` | a declared bleed has to be drawn, and the drawing is in the slide's source. | --run-dir --date --run --all --self-test | shipped |  |
