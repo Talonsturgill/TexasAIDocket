@@ -108,13 +108,13 @@ Phase 19b and the velocity lane record their outcomes after the merge, in the em
 | aggregates     | PASS   | 14 declaration(s), 18 numeric phrase(s) in the render, all re-derived |
 | assembly       | PASS   | 9 slide(s), 10.18 MB, vector |
 | score          | STALE  | score.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
-| labels         | ABSENT | label_report.json not written yet. Run scripts/carousel/label_guard.py <run-dir> |
-| quantifiers    | ABSENT | quantifier_report.json not written yet. Run scripts/carousel/quantifier_check.py <run-dir> |
-| verbatim       | ABSENT | verbatim_report.json not written yet. Run scripts/carousel/verbatim_check.py --date <date> |
-| dossiers       | PASS   | 26,835 chars planned |
+| labels         | PASS   | 22 claim id(s) checked, every label beside one traces to the shape its claim proves |
+| quantifiers    | PASS   | 102 published string(s) read from one list, every universal names its set |
+| verbatim       | WARN   | no dossier declares a `verbatim:` block, so no on-frame string was held to a quote |
+| dossiers       | PASS   | 34,286 chars planned |
 | caption        | PASS   | 146 words |
 | craft floor    | PASS   | 9 frame(s), median 2058, floor 370 |
-| plan vs render | WARN   | 0 of 18 acceptance item(s) checkable |
+| plan vs render | WARN   | 0 of 45 acceptance item(s) checkable |
 | texan          | WARN   | places Austin, Round Rock / body yes / deadline yes / next step NO |
 | absences       | WARN   | 1 of 2 scoped to a named document, 1 unscoped |
 | numerals       | PASS   | 12 numeral(s) over 9 frame(s), every one reachable |
