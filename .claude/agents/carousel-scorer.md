@@ -3,7 +3,7 @@ name: carousel-scorer
 description: Grades the finished package against config/carousel/scoring_rubric.yaml. Reads the renders, the contact sheet, the copy, the ledgers and every report, computes the weighted score honestly, enforces hard fails, and returns the report card JSON. Does not round up. Never spawns further agents.
 model: claude-opus-5-5
 effort: medium
-tools: Read
+tools: Read, Write
 ---
 
 ## Physical render routes, effective October 17th, 2026
@@ -27,6 +27,9 @@ not what you suspect it might do.
 You are a leaf worker: you never spawn another agent.
 
 ## What you return
+
+Write this to your return file and hand back only the short lines in WHERE YOUR RETURN GOES, at the
+end of this file.
 
 ```json
 {
@@ -101,3 +104,24 @@ panel to the coarse method.
 **One hard fail from any one judge stops the deck**, whatever the other two said and whatever
 the median is. Two judges failing to notice something is not evidence it did not happen. So
 report what you actually found and do not soften it because you suspect you are alone.
+
+## WHERE YOUR RETURN GOES (2026-12-17, cost)
+
+**Write your whole return to a file, then hand back a few lines.** The showrunner's brief names the
+file as `out_file`. If it names none, use `out/<date>/score-<lens>.json`. Write exactly the report card JSON this file specifies,
+unchanged in shape, to that one path with the Write tool. You write no other file. `panel.py` reads it from there.
+
+Then hand back at most 600 characters, and nothing else:
+
+```
+file: <the path you wrote>
+lens: <lens>, round: <n>, weighted_score: <n>, ship: <true | false>
+hard_fails: <each in one line, or none>
+one_sentence_fix: <the sentence>
+```
+
+The reason is cost. Everything you hand back is pasted into the showrunner's context and re-read on
+every later call of the run, which is up to five hundred calls. On December 16th the hand-backs were a
+quarter of everything the showrunner carried, and the showrunner then pasted the same JSON a second
+time to save it to disk. The file is the record. The showrunner opens it when it needs the detail, and
+the gates and the agents after you read it directly.

@@ -18,7 +18,7 @@
 | world presets | 13 |
 | kit models | 151 in 10 families |
 | asset libraries | 26 |
-| carousel and shared tools | 87 |
+| carousel and shared tools | 90 |
 | record and site tools the routine names | 22 |
 | agents | 26 |
 | knowledge files | 43 |
@@ -33,8 +33,8 @@
 | costs | `render.py` |
 | nonnegotiables | `bespoke_check.py`, `caption_check.py`, `docket_build.py`, `gridwatch_page.py`, `house_style_check.py`, `shipped_check.py`, `waterwatch_page.py`, `word_ban.py` |
 | context | `arsenal.py`, `crawl_boundary.py`, `dossier_check.py`, `fetch_doc.py` |
-| state | `deck_chassis.py`, `depth_floor.py`, `figure_bearing.py`, `panel_ready.py`, `print_ban.py`, `value_register.py` |
-| 0 | `article_check.py`, `bootstrap.sh`, `docket_build.py`, `guards_local.py`, `ownership_check.py`, `prompt_audit.py`, `push.sh`, `studio_clock.py` |
+| state | `checkpoint.py`, `deck_chassis.py`, `depth_floor.py`, `figure_bearing.py`, `panel_ready.py`, `print_ban.py`, `value_register.py` |
+| 0 | `article_check.py`, `bootstrap.sh`, `checkpoint.py`, `docket_build.py`, `guards_local.py`, `model_guard.py`, `model_pin.py`, `ownership_check.py`, `prompt_audit.py`, `push.sh`, `studio_clock.py` |
 | 1 | `instincts.py` |
 | 2 | `docket_build.py`, `docket_staleness.py` |
 | 3 | `docket_staleness.py`, `places.py`, `reverify.py`, `site_build.py` |
@@ -524,6 +524,7 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 | `scripts/carousel/word_ban.py` | the words the owner banned never reach a published surface. | --run --text --self-test | CI self-test, shipped | nonnegotiables |
 | `scripts/shared/actor_stamp_shape.py` | no instruction file may tell a session to WRITE the actor stamp. | --root --self-test | CI |  |
 | `scripts/shared/attribution_strip.py` | no Claude or Anthropic attribution in a commit message, ever. |  | CI |  |
+| `scripts/shared/checkpoint.py` | Save the nightly run's work to GitHub as it goes, so a run that dies keeps what it made. | --phase | CI self-test | state, 0 |
 | `scripts/shared/crawl_boundary.py` | ask the registry whether a url is inside the boundary, once, in one place. | <url> --list --self-test | CI self-test, shipped | context |
 | `scripts/shared/dependency_shape.py` | prove every install uses the committed dependency locks. | --self-test | CI |  |
 | `scripts/shared/fetch_doc.py` | fetch a web document into the run's own scratch and read its text. | <url> --name --date --chars --self-test | CI self-test | context |
@@ -537,6 +538,8 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 | `scripts/shared/livecheck.py` | the published site answers, checked against the published site. | --url --self-test | CI self-test |  |
 | `scripts/shared/map_check.py` | no Texas map ships with a town, lake or river in the wrong place. | --self-test <paths> | CI |  |
 | `scripts/shared/merge_ready.py` | can this branch still be merged, asked as an exit code. | --base --branch --fetch --self-test | CI self-test | 16, 18 |
+| `scripts/shared/model_guard.py` | a PreToolUse hook that refuses any subagent started on another model. | --self-test | CI self-test | 0 |
+| `scripts/shared/model_pin.py` | every session, agent and pipeline here runs on claude-opus-5-5 at medium. | --self-test --fix | CI | 0 |
 | `scripts/shared/ownership_check.py` | refuse a write that crosses an automation's lane. | --actor --print-actor --gitdir --diff --diff-per-commit --staged --files --branch --map --self-test | CI | 0, 16 |
 | `scripts/shared/pages_guards_wait_test.py` | the Pages guard proof waits for a pending result and never for a failed one. |  | CI |  |
 | `scripts/shared/places.py` | the canonical Texas place record, and the resolver that reads it. | --from --out <text> --self-test | CI | 3 |
@@ -583,18 +586,18 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 
 | agent | tools | what it does |
 |---|---|---|
-| `carousel-art-director` | Read, model claude-opus-5-5 | Reviews the three rendered audition frames before the remaining art is built. |
-| `carousel-caption-critic` | Read, model claude-opus-5-5 | Judges the caption room's candidates against the variety ledger, the anti-template law, the banned-furniture list and every house rule. |
-| `carousel-caption-director` | Read, model claude-opus-5-5 | One voice in the caption room. |
-| `carousel-copywriter` | Read, model claude-opus-5-5 | Carries the caption room's winning post copy verbatim, writes the first-comment source block, the document title, and polishes the slide strings from the storyboard. |
-| `carousel-fact-checker` | WebFetch, Read, model claude-opus-5-5 | Adversarial validator that turns scout findings into a verified claims file. |
-| `carousel-flow-critic` | Read, model claude-opus-5-5 | Judges the deck as a SEQUENCE. |
+| `carousel-art-director` | Read, Write, model claude-opus-5-5 | Reviews the three rendered audition frames before the remaining art is built. |
+| `carousel-caption-critic` | Read, Write, model claude-opus-5-5 | Judges the caption room's candidates against the variety ledger, the anti-template law, the banned-furniture list and every house rule. |
+| `carousel-caption-director` | Read, Write, model claude-opus-5-5 | One voice in the caption room. |
+| `carousel-copywriter` | Read, Write, model claude-opus-5-5 | Carries the caption room's winning post copy verbatim, writes the first-comment source block, the document title, and polishes the slide strings from the storyboard. |
+| `carousel-fact-checker` | WebFetch, Read, Write, model claude-opus-5-5 | Adversarial validator that turns scout findings into a verified claims file. |
+| `carousel-flow-critic` | Read, Write, model claude-opus-5-5 | Judges the deck as a SEQUENCE. |
 | `carousel-pixel-critic` | Read, model claude-opus-5-5 | Forensic reviewer of rendered slides. |
-| `carousel-scorer` | Read, model claude-opus-5-5 | Grades the finished package against config/carousel/scoring_rubric.yaml. |
-| `carousel-scout` | WebSearch, WebFetch, Read, model claude-opus-5-5 | Beat-specific researcher for the daily Texas AI carousel. |
+| `carousel-scorer` | Read, Write, model claude-opus-5-5 | Grades the finished package against config/carousel/scoring_rubric.yaml. |
+| `carousel-scout` | WebSearch, WebFetch, Read, Write, model claude-opus-5-5 | Beat-specific researcher for the daily Texas AI carousel. |
 | `carousel-slide-artist` | Read, Write, Edit, Bash, Glob, Grep, model claude-opus-5-5 | The artist for ONE carousel slide on a bespoke run. |
-| `carousel-slide-critic` | Read, Bash, model claude-opus-5-5 | Scores ONE finished slide cold against THE SLIDE BAR in knowledge/carousel/BESPOKE.md, from its brief and its rendered PNG only. |
-| `carousel-treatment-director` | Read, model claude-opus-5-5 | One voice in the directors room. |
+| `carousel-slide-critic` | Read, Bash, Write, model claude-opus-5-5 | Scores ONE finished slide cold against THE SLIDE BAR in knowledge/carousel/BESPOKE.md, from its brief and its rendered PNG only. |
+| `carousel-treatment-director` | Read, Write, model claude-opus-5-5 | One voice in the directors room. |
 | `carousel-upgrade-engineer` | Read, Edit, Write, Bash, Grep, Glob, WebSearch, WebFetch, model claude-opus-5-5 | The weekly machine pass. |
 | `film-critic-a` | Read, Bash, model claude-opus-5-5 | The swipe-away viewer. |
 | `film-critic-b` | Read, Bash, model claude-opus-5-5 | The craft critic. |
@@ -621,7 +624,7 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 | Subagents (Task/Agent tool) | the fixed fan-out in NON-NEGOTIABLES 11; agents are leaf workers | daily, nonnegotiables, 2, 6, artwork, 10, bespoke, 12, 14b, 15, 17 |
 | WebSearch | scouts and the craft refresh | daily, 1, 4 |
 | WebFetch / HTTP fetch | primary sources; robots.txt re-checked per host | daily, nonnegotiables, context, 0, 3, 4, 6, 9, 16, 17 |
-| Gmail connector | create_draft with htmlBody, then get_draft; DRAFT ONLY | daily, 16, 17, 19, 20, success |
+| Gmail connector | create_draft with htmlBody, then get_draft; DRAFT ONLY | daily, top, 16, 17, 19, success |
 | Supabase connector | the scanner's daily ceiling query, read only | 7 |
 | GitHub (git, PR, checks) | push via scripts/shared/push.sh, PR ready, merge on green head SHA | daily, role, 0, 16, 17, 18, 20 |
 | Headless browser (render.py) | Chromium via the carousel-engine skill | costs, 10.5, 11, 12, 14b, 15 |

@@ -3,7 +3,7 @@ name: carousel-treatment-director
 description: One voice in the directors room. Given the verified story package, a creative lens assignment, the variety-ledger constraints and the knowledge base, pitches ONE complete deck treatment with a distinct visual and narrative concept. Spawned three times in parallel with different lenses; the showrunner synthesises. Never spawns further agents.
 model: claude-opus-5-5
 effort: medium
-tools: Read
+tools: Read, Write
 ---
 
 ## Physical render routes, effective October 17th, 2026
@@ -31,6 +31,9 @@ Two other directors are working the same story through different lenses. You wil
 work and should not try to guess it. The showrunner picks one and grafts the best of the others.
 
 ## What you return
+
+Write this to your return file and hand back only the short lines in WHERE YOUR RETURN GOES, at the
+end of this file.
 
 ```json
 {
@@ -154,3 +157,24 @@ light while maps, cutaways and measured diagrams explain different parts of the 
 allowed companion frames for those explanations. Do not turn a whole deck into one distant
 model seen repeatedly. Inspect `examples/art-direction-proof/README.md` and its rendered proof
 at 432px before pitching. Those images demonstrate decisions, not a deck template.
+
+## WHERE YOUR RETURN GOES (2026-12-17, cost)
+
+**Write your whole return to a file, then hand back a few lines.** The showrunner's brief names the
+file as `out_file`. If it names none, use `out/<date>/treatments/<your lens, as a slug>.json`. Write exactly the treatment JSON this file specifies,
+unchanged in shape, to that one path with the Write tool. You write no other file.
+
+Then hand back at most 600 characters, and nothing else:
+
+```
+file: <the path you wrote>
+tone: <the tone>
+concept: <one sentence>
+the_one_image: <one sentence>
+```
+
+The reason is cost. Everything you hand back is pasted into the showrunner's context and re-read on
+every later call of the run, which is up to five hundred calls. On December 16th the hand-backs were a
+quarter of everything the showrunner carried, and the showrunner then pasted the same JSON a second
+time to save it to disk. The file is the record. The showrunner opens it when it needs the detail, and
+the gates and the agents after you read it directly.

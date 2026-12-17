@@ -101,15 +101,21 @@ your hand back, with its exact text.)
 
 ## Hand back
 
-Reply with exactly this, and nothing else:
+Reply with exactly this, and nothing else, in at most 700 characters:
 
 ```
 slide: NN
-concept: <two sentences>
+concept: <one sentence>
 type_at: <where the headline sits, e.g. "bottom left, 3 lines over the dark floor">
 world: <world or bench, camera, light az/el>
 self_score: <0-10>
-weakest: <the one thing a critic will name>
+weakest: <the one thing a critic will name, in one sentence>
 renders: <how many>
-gates: <qa and value_register result, or the exact refusal>
+gates: <qa verdict with its fail and warn counts, and value_register ok or not, in one line, or the exact refusal>
 ```
+
+Anything longer (the warnings word for word, the checks your code makes, what you would change next)
+goes in `out/<date>/work/notes-NN.md`, which the critic and the showrunner can open. The hand back is
+pasted into the showrunner's context and re-read on every later call of the run, so on December 16th
+the nine artists' hand backs and their reworks came to 134,000 characters the showrunner carried to
+the end. Short is the cost rule, not a style rule.
