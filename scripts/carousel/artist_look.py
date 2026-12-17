@@ -24,7 +24,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-RENDER = ROOT / ".claude" / "skills" / "carousel-engine" / "render.py"
+RENDER = ROOT / "scripts" / "carousel" / "render_one.py"  # the locked wrapper, so nine artists never race
 QA = ROOT / ".claude" / "skills" / "carousel-engine" / "qa.py"
 VALUE = ROOT / "scripts" / "carousel" / "value_register.py"
 SMALL_W = 432

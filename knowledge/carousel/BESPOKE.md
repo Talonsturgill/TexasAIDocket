@@ -90,12 +90,16 @@ a page."* The chassis answered "flow together" and lost "custom". This page rest
    the claim ids, the spine (chassis path, tone, accent meaning), the neighbours' beats, and what the
    last four decks already did. It writes the spine chassis with `bespoke: true` and the shared models.
 2. **Nine slide artists, in parallel.** One `carousel-slide-artist` per frame, all spawned in one
-   message. Each reads only its brief, this page, CLAUDE.md LOOK V2 and the ARSENAL. Each pitches three
-   different concepts to itself, picks the strongest, builds `slides/slide-NN.html`, renders it with
-   `python3 scripts/carousel/render_one.py --slides-dir <slides> --out-dir <render> --only NN`, never
+   message. Each reads only its brief, this page, CLAUDE.md LOOK V2 and the ARSENAL's engine, kit and library
+   sections, each once. Each pitches three
+   different concepts to itself, picks the strongest, builds `slides/slide-NN.html`, renders and checks it
+   with `python3 scripts/carousel/artist_look.py --slides-dir <slides> --render-dir <render> --nn NN`,
+   which renders through `scripts/carousel/render_one.py`, never
    `render.py --only NN` straight into the shared render folder (weekly pass 2026-12-08: nos. 80, 82, 89
    and 98 lost or kept stale report entries when artists rendered at once; render_one renders privately
-   and merges one entry under a lock), opens its own PNG, judges it against THE SLIDE BAR below, and
+   and merges one entry under a lock), runs qa and value_register, and writes one image with the frame
+   at 1080 px beside its 432 px copy. The artist reads that one image once per render (Dec 16 the
+   cover's artist opened its own render 32 times), judges it against THE SLIDE BAR below, and
    reworks it. **A qa "text struck by a drawn rule" refusal costs one fix, never a render spent on the
    light:** seat the struck block (`CH.seat` on that element) or move the edge out of its glyph band, the
    two repairs that cleared no. 98's 20 such refusals after nos. 94 and 97 spent renders on them, before

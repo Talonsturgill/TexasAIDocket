@@ -116,6 +116,12 @@ NOT_A_GATE = {
                    "concurrent-renders-race-render-report). knowledge/carousel/BESPOKE.md step 2 "
                    "names it, and putting its --self-test in guards.yml is proposed in "
                    "UPGRADE_BACKLOG 2026-12-08 item 3, a human lane file."),
+    "artist_look": ("A slide artist's look, not a checker. It runs render_one, then qa and "
+                    "value_register (both wired in the routine on the whole deck), and joins the "
+                    "frame and its 432 px copy into one image, so an artist spends one call per "
+                    "look instead of five or six (Dec 16: the cover's artist opened its render 32 "
+                    "times). The carousel-slide-artist agent and BESPOKE.md step 2 run it, and "
+                    "guards.yml runs its self-test."),
 }
 WORKFLOW = REPO_ROOT / ".github" / "workflows" / "guards.yml"
 
