@@ -286,6 +286,16 @@ jobs:
       - name: Model guard hook self-test (an Agent call on Fable, Sonnet or Haiku is denied)
         run: python3 scripts/shared/model_guard.py --self-test
 
+      # HELPERS NEVER IDLE PAST THEIR FIVE-MINUTE CACHE (2026-12-17, measured $38 in one night).
+      - name: Wait guard hook self-test and registration (a helper never sleeps past 270 seconds)
+        run: >-
+          python3 scripts/shared/wait_guard.py --self-test &&
+          python3 -c "import json; d=json.load(open('.claude/settings.json'));
+          hs=[h['command'] for m in d['hooks']['PreToolUse'] if m.get('matcher')=='Bash' for h in m['hooks']];
+          assert any('wait_guard.py' in c for c in hs), hs;
+          t=open('.claude/agents/velocity-post.md').read(); assert '## Waiting on a long step' in t;
+          print('wait guard registered')"
+
       # HAND-BACKS ARE SHORT (2026-12-17). Every agent that returns a report writes it to a file
       # and hands back a few lines, because a hand-back is re-read on every later call of the run.
       - name: Every report-writing agent can write its file and is told to hand back short

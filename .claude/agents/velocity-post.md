@@ -18,6 +18,15 @@ You never edit `scripts/`, `prompts/`, `.claude/`, `assets/` or any committed fi
 breaks, fix your inputs; if the tool itself is wrong, stop and hand back its exact error. You never spawn
 agents, never score or review your own film, and never upload.
 
+## Waiting on a long step
+
+Your cached context lasts five minutes between your turns. A single call that idles longer (a `sleep`
+past four minutes, a poll loop, a foreground `velocity.py timeline` or `reel`) lets it expire, and your
+next turn re-pays all of it at the cache-write price: forty such waits cost about $38 on December 17th.
+So start any step that may run past four minutes with the Bash tool's `run_in_background: true`, then
+check it with a separate call such as `sleep 240; tail -5 <its output>`, as often as it needs. A hook
+refuses the long form and says the same. Nothing is skipped: every render still runs to the end.
+
 ## 1. Facts, then the take
 
 Read every number, name, date and quote in its source today; two independent sources for anything
