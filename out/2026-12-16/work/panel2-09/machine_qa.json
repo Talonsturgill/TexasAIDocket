@@ -1,0 +1,23 @@
+{
+  "slides": [
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "canvas raster text 'ROUND ROCK' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
+        "canvas raster text 'CITY LIMIT' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
+        "console error: FRAME09 sign 185,451 far lens 919,496 near pole foot 450,683 lamp foot -461,805 type top 801",
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.2899,
+        0.9118,
+        0.7776
+      ],
+      "band_ratio": 1.1691
+    }
+  ],
+  "fails": 0,
+  "warns": 4,
+  "verdict": "WARN"
+}

@@ -1,0 +1,76 @@
+{
+  "lens": "integrity",
+  "round": 1,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.8,
+      "why": "Most frames are rendered physical scenes that explain something, in vivid violet and coral with no grey middle (preflight: grey_mid 0.001 to 0.008, vivid 0.72 to 0.90). Frame 3's tray holds 7 rows of 9 heads, which I counted as 63, and brass plates on 3+9+9+9 = 30, so the relief follows its declared counts. Frame 4 has 7 fresh crosswalk bars and about six ground-off ghosts, with the '7 days kept' pill on the last fresh bar. Frame 8 is a Fraunces-cut granite 5 against the lit Capitol. Frame 7 is a county relief with pins placed from the gazetteer. Frame 5 is a man at a kitchen window with a lit lens over his car. Three things hold it down. On frame 2 the skip lines are faded and too blurry to count at feed size, so the dek's 'one skip line per year' encoding can't be checked by a reader, and the lit lens reads as an orange setting sun. On frame 1 the lens reads as an amber traffic signal orb. On frame 9 the critic logged the far lens's wide bloom reading as a streetlight and the gravel seam, both still visible."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.0,
+      "why": "The spine holds: one violet-over-rose palette, one type pairing, one counter and site line, and the same Falcon pole and silver-blue sedan recur on 1, 2, 4, 5, 6 and 9. The accent means 'a recording lens' on 1, 2, 5 and 9, and the frame 6 lens is dark as declared. One soft spot: frame 3's brass plates are a saturated yellow gold close to the accent, which blurs the accent's single meaning in the filmstrip. The story runs in order from curb to Capitol."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 7.5,
+      "why": "Every numeral traces. 63 and 30 come from c54 and match the drawn tray. 2010 and 2022 come from c53 and c56. Seven days comes from c57 and c74. 'Three reasons' is computed from c64's three clauses. Seven cities is counted from c67's list. Five bills and December 4th come from c70. The caption's December 3rd comes from c74. Most of the spine is the city's primary release. I found no hard fail, but there are three loose spots. (1) The frame 1 headline states 'Plate readers helped find missing persons' as an unattributed fact. It is the department's own unquantified claim (c58 note: 'No outcome data is given'). Only the dek's second sentence attributes it ('The city says ... also'). (2) Frame 5 sits directly before 'The answer', and nothing on it says the chief's statement doesn't mention the lieutenant case. The article says so ('The chief's statement doesn't mention that case'), the deck drops it, and the order invites a reader to read the incident as a cause. Its headline 'a lieutenant searched' also goes slightly past c76's quote ('the lieutenant involved'). (3) The five bills and the Bucy bill rest on KUT alone, though the filings exist on the Legislature's own site and no bill number is given (c71 note)."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.5,
+      "why": "The what, who and where are named: Chief Allen Banks, Round Rock police, effective immediately, contract ended December 3rd, plus the neighbouring cities and DPS's remaining cameras. Two stakes stay general. The next step is 'when lawmakers meet in January' with no bill number, no committee and no date a Texan could act on. The deck never says what happened to the data already held, and the article is honest that the statement doesn't say either. Williamson County is never named on a slide."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "The cover asks a real question ('Why did Round Rock switch Flock off?'), and frame 6 answers it with the chief's three reasons, which is a genuine turn. Frame 2 (history) does not pay the cover's question at once. Frame 5 is the frame that could move or be cut without loss to the argument, and where it sits now it muddies the answer that follows. Frames 7 to 9 build out to the Capitol and the close lands on DPS's cameras."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.4,
+      "why": "The copy is plain, specific and unhyped ('A Round Rock plate reader, gone dark.', 'state owned roads', 'Austin-Round Rock state Rep. John Bucy'), and house rules hold: no colons, no dashes, can't, no banned words, no year on in-year dates. But frame 7's kicker reads 'The neighbours', a British spelling no Texan writer would use, and it sits on a slide. Several deks ('Each fresh bar stands for one day kept', 'The spacing between them is illustrative') read as machine legend notes rather than a person talking."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 8.0,
+      "why": "The world is new against the last four decks (preflight distinct_from_recent: a truck cab, grass and a helicopter, courtroom brass). This one is a suburban curb, thermoplastic paint, a county relief and granite, with a watch tone and a mixed txthree and txbench technique. The question-headline cover is a familiar opening move."
+    }
+  ],
+  "weighted_score": 7.67,
+  "weighted_score_exact": 7.666,
+  "hard_fails": [],
+  "ship": false,
+  "ship_note": "No hard fail found. false is a threshold dissent only: 7.666 is under the round 1 bar of 8.0.",
+  "one_sentence_fix": "Attribute the cover's 'helped find missing persons' to the city in the headline itself, and add to frame 5 the article's own line that the chief's statement does not mention the lieutenant case, so neither the cover nor the frame order lets a reader believe more than c58 and c76 say.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 2,
+      "problem": "The dek says each skip line stands for one year, but the centre dashes are faded, blurred and too low-contrast to count at 432 px, so the frame's measured encoding can't be checked. The lit lens is a large orange disc that reads as a setting sun.",
+      "fix": "Make every skip line fresh bead-white thermoplastic with a sharp edge and a value step from worn near (2010) to bright far (2026), lower the camera so all 17 lines separate, and cut the lens bloom to a small forward cone on the housing."
+    },
+    {
+      "slide": 1,
+      "problem": "The recording lens renders as a big round amber orb in a black hood and reads as a traffic signal, not a Flock camera, on the cover.",
+      "fix": "Replace the orb with the small recessed box-camera lens and IR row from frame 6, lit dusk gold inside the bezel with a tight glow, so the silhouette reads as a plate reader."
+    },
+    {
+      "slide": 9,
+      "problem": "The far lit lens carries a round sodium-style bloom about four times the housing height and reads as a streetlight. The shoulder gravel still ends in a hard vertical seam.",
+      "fix": "Cut the far lens bloom radius to a third and aim it as a short forward cone with the solar-panel silhouette crisp against the sky, then feather the gravel into a ragged chip-seal edge along the fog line."
+    },
+    {
+      "slide": 3,
+      "problem": "The seventh, nearest row of heads is cropped by the bottom edge, and the site line and source tag lie directly over the tray, so the count of 63 is partly hidden under type.",
+      "fix": "Pull the camera back or tilt the tray up so all seven rows sit fully above the footer wash, leaving the footer on the open violet ground."
+    }
+  ]
+}

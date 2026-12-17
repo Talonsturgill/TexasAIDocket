@@ -12,40 +12,39 @@
       ],
       "bands": [
         0.521,
-        0.5924,
+        0.6218,
         0.8015
       ],
-      "band_ratio": 1.2412
+      "band_ratio": 1.2235
     },
     {
       "file": "slide-02.html",
       "fails": [],
       "warns": [
-        "console error: FRAME02 skip0 [835,1118] skipF [456,551] skipN [426,506] pole [877,550] lens [871,323] top [878,213]",
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.5252,
-        0.9055,
-        0.7978
+        0.5567,
+        0.813,
+        0.9081
       ],
-      "band_ratio": 1.0704
+      "band_ratio": 1.1854
     },
     {
       "file": "slide-03.html",
       "fails": [],
       "warns": [
-        "console error: FRAME03 grid 9x7 heads 63 brass 30 plain 33 persp D 2044 f 1546 last panel bottom 1323 foot 1420",
-        "console error: TXBENCH: RELIEF {\"height_range\":40.03982026313936,\"materials\":14,\"cast_fraction\":0.6860663580246914,\"area\":1,\"render_ms\":6649.5}",
-        "console error: FRAME03 type [166,415,439,548]",
+        "console error: FRAME03 grid 9x7 heads 63 brass 30 plain 33 persp D 2632 f 2457 last panel bottom 1118 foot 1182",
+        "console error: TXBENCH: RELIEF {\"height_range\":35.47509044299305,\"materials\":14,\"cast_fraction\":0.617806755829904,\"area\":1,\"render_ms\":5371}",
+        "console error: FRAME03 type [166,415,439,529]",
         "outside safe zone: 'The grant came from the Motor Vehicle Cr' at 676,178 336x261 (margin 80px)"
       ],
       "bands": [
-        0.6975,
-        0.7458,
-        0.6213
+        0.3592,
+        0.7269,
+        0.7004
       ],
-      "band_ratio": 0.9068
+      "band_ratio": 1.1668
     },
     {
       "file": "slide-04.html",
@@ -67,28 +66,29 @@
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.3004,
-        0.729,
+        0.2962,
+        0.792,
         0.7721
       ],
-      "band_ratio": 1.2692
+      "band_ratio": 1.2313
     },
     {
       "file": "slide-06.html",
       "fails": [],
       "warns": [
-        "top-loaded composition: the bottom third carries 76% of this slide's own average craft density (top 83% / mid 49% / bottom 44% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
-        "console error: FRAME06 head 500,690 lens 656,651 pole@head 322,659 pole@-1 342,2437 tags 718,247 w0.290 h0.034 | 673,350 w0.247 h0.034 | 646,452 w0.220 h0.034",
+        "top-loaded composition: the bottom third carries 67% of this slide's own average craft density (top 87% / mid 55% / bottom 40% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "console error: FRAME06 cropped above arms: 31",
+        "console error: FRAME06 head 548,670 lens 704,631 pole@head 370,639 pole@-1 387,2404 tags 738,225 w0.260 h0.032 | 697,328 w0.222 h0.033 | 671,431 w0.197 h0.033",
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
-        "console error: FRAME06 type 901 to 1200"
+        "console error: FRAME06 type 878 to 1200"
       ],
       "bands": [
-        0.834,
-        0.4916,
-        0.4412
+        0.8697,
+        0.5462,
+        0.3989
       ],
-      "band_ratio": 0.7577
+      "band_ratio": 0.6698
     },
     {
       "file": "slide-07.html",
@@ -133,11 +133,11 @@
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.3592,
+        0.2899,
         0.9118,
-        0.7868
+        0.7776
       ],
-      "band_ratio": 1.1394
+      "band_ratio": 1.1691
     }
   ],
   "fails": 0,

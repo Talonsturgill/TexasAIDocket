@@ -85,3 +85,15 @@ Same concept 1, rebuilt composition. Renders 10 to 16 in work/render-06 (10 fail
 - Gates render 18: qa WARN 0 fails (console FRAME06 logs and NO SKY IN FRAME advisory), value_register pass (near black 0.144,
   vivid 0.829, grey mid 0.003).
 - Still weak: housing and pole read strongly purple (candy) rather than near black hardware; plates lean pink under the rose fill.
+
+## Panel round 3 rework (r2 panel fix: crop and blobs; renders in work/panel3-06, 4 renders)
+- Crop: HEAD_AT [500,690] -> [548,670] (CAM_UP stays 0.16, sky stays in frame). Pole left edge now about x 290, kicker ends 245 (45 px clear).
+- Every small kit part whose bbox reaches above headW.y + 0.255 (top brass arm is +0.238) and is under 0.6 m tall is hidden (31 meshes:
+  panels, shelf bracket, battery box); the pole stays. Render 2 used min.y > +0.27 and missed the shelf bracket, which struck the kicker (qa FAIL).
+- Pills kept at 24 px (22 px drew tiny-text warns) with letter-spacing -0.04em, padding 7/12; tag margin 58 -> 46 so tag 1 ends by x 1005.
+- Type moved right with the pole: hook left 484 width 516, dek 486/514 at 25 px (both now inside the 80 px safe zone).
+- Blobs: the frame no longer calls CH.develop (its .kick/.count/.tx-site/.src seats a 0.52 fade 90 drew the dark blobs). It draws the composite
+  itself, a smooth full-width tone wash at the top (0.46 to 0 over 200 px) and footWash a 0.5 height 220; the #site seat is gone. Hook/dek seat kept.
+- Gates (render 4): qa WARN 0 fails (console FRAME06 logs, SKY IN FRAME verdicts, top-loaded composition advisory); value_register pass
+  (near black 0.149, vivid 0.762, grey mid 0.003).
+- Still weak: housing and pole still read candy purple; the hook/dek seat still shows a soft dark area under the dek.

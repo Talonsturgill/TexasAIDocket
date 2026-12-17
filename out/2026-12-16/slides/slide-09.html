@@ -120,8 +120,8 @@ window.renderReady = (async () => {
   const shoulder = new THREE.MeshStandardMaterial({ color: 0xffffff, map: shTex, bumpMap: shTex, bumpScale: 0.6, roughness: 0.88, metalness: 0 }); shoulder.name = 'asphalt-shoulder';
   /* the gravel: crushed caliche and river rock, every stone with its own lit face and a violet shadow, the band's edges ragged
      and spilling loose stones onto the shoulder and into the grass, so no hard seam runs under the type */
-  const GV_IN = 0.3, GV_OUT = 0.8, GV_W = GRAV + GV_IN + GV_OUT, GV_L = 2.4;
-  const gvTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+  const GV_IN = 0.6, GV_OUT = 0.8, GV_W = GRAV + GV_IN + GV_OUT, GV_L = 2.4;
+  const gvTex = CH.canvasTex(THREE, 2048, 2048, (g, w, h) => {
     const r = CH.rng(916095), px = w / GV_W;
     const pal = [[178, 132, 126], [128, 96, 112], [204, 166, 150], [104, 80, 104], [156, 118, 142], [216, 186, 164], [146, 108, 96], [188, 148, 168]];
     const stone = (x, y, rad) => { const c = pal[Math.floor(r() * pal.length)], a = r() * 3.14, e = 0.6 + r() * 0.4;
@@ -129,19 +129,31 @@ window.renderReady = (async () => {
       g.fillStyle = 'rgb(' + c.join(',') + ')'; g.beginPath(); g.ellipse(x, y, rad, rad * e, a, 0, 6.2832); g.fill();
       g.fillStyle = 'rgba(255,236,226,0.28)'; g.beginPath(); g.ellipse(x - rad * 0.28, y - rad * 0.25, rad * 0.45, rad * e * 0.4, a, 0, 6.2832); g.fill(); };
     /* a ragged edge each side, as a row by row band, the band's fines underneath */
-    const edge = (seed, base) => { const q = CH.rng(seed), o = [q() * 6, q() * 6, q() * 6]; return (y) => base + (Math.sin(y / h * 6.2832 * 2 + o[0]) * 0.09 + Math.sin(y / h * 6.2832 * 5 + o[1]) * 0.05 + Math.sin(y / h * 6.2832 * 11 + o[2]) * 0.03) * px; };
-    const eL = edge(31, GV_OUT * px), eR = edge(37, (GV_OUT + GRAV) * px);
-    g.fillStyle = 'rgb(140,104,104)'; g.beginPath(); g.moveTo(eL(0), 0);
-    for (let y = 0; y <= h; y += 8) g.lineTo(eL(y) + (r() - 0.5) * 10, y);
-    for (let y = h; y >= 0; y -= 8) g.lineTo(eR(y) + (r() - 0.5) * 10, y);
+    /* a ragged chip seal edge each side: a long wander, a short wander and a jitter row by row, so no straight seam survives */
+    const edge = (seed, base, amp) => { const q = CH.rng(seed), o = [q() * 6, q() * 6, q() * 6, q() * 6]; return (y) => base + amp * (Math.sin(y / h * 6.2832 * 2 + o[0]) * 0.1 + Math.sin(y / h * 6.2832 * 7 + o[1]) * 0.06 + Math.sin(y / h * 6.2832 * 13 + o[2]) * 0.035 + Math.sin(y / h * 6.2832 * 19 + o[3]) * 0.015) * px; };
+    const eL = edge(31, GV_OUT * px, 1), eR = edge(37, (GV_OUT + GRAV) * px, 1.6);
+    /* the fines bed, its clay going to the shoulder's own plum toward the road so the two surfaces meet in value, not in a line */
+    { const fb = g.createLinearGradient(GV_OUT * px, 0, (GV_OUT + GRAV + 0.2) * px, 0);
+      fb.addColorStop(0, 'rgb(140,104,104)'); fb.addColorStop(0.55, 'rgb(128,96,106)'); fb.addColorStop(1, 'rgb(92,72,108)'); g.fillStyle = fb; }
+    /* past the shoulder side edge the tile is the shoulder's own chip seal, opaque, so no alpha cut can streak at a grazing angle */
+    g.fillStyle = 'rgb(92,72,108)'; g.fillRect((GV_OUT + GRAV - 0.25) * px, 0, w, h);
+    for (let i = 0; i < 60000; i++) { const x = (GV_OUT + GRAV - 0.25) * px + r() * (GV_IN + 0.25) * px, y = r() * h, k = r();
+      g.fillStyle = k < 0.5 ? 'rgba(38,24,56,' + (0.25 + r() * 0.35) + ')' : k < 0.93 ? 'rgba(168,140,186,' + (0.14 + r() * 0.22) + ')' : 'rgba(206,160,150,0.5)';
+      const d = 1 + r() * 2.4; g.fillRect(x, y, d, d); }
+    { const fb = g.createLinearGradient(GV_OUT * px, 0, (GV_OUT + GRAV + 0.2) * px, 0);
+      fb.addColorStop(0, 'rgb(140,104,104)'); fb.addColorStop(0.55, 'rgb(128,96,106)'); fb.addColorStop(1, 'rgb(92,72,108)'); g.fillStyle = fb; }
+    g.beginPath(); g.moveTo(eL(0), 0);
+    for (let y = 0; y <= h; y += 6) g.lineTo(eL(y) + (r() - 0.5) * 0.012 * px, y);
+    for (let y = h; y >= 0; y -= 6) g.lineTo(eR(y) + (r() - 0.5) * 0.012 * px, y);
     g.closePath(); g.fill();
-    for (let i = 0; i < 26000; i++) { const x = r() * w, y = r() * h; g.fillStyle = r() < 0.5 ? 'rgba(60,40,70,0.35)' : 'rgba(220,190,180,0.3)'; g.fillRect(x, y, 1.5, 1.5); }
+    for (let i = 0; i < 110000; i++) { const x = r() * (GV_OUT + GRAV) * px, y = r() * h; g.fillStyle = r() < 0.5 ? 'rgba(60,40,70,0.35)' : 'rgba(220,190,180,0.3)'; g.fillRect(x, y, 1.5, 1.5); }
     g.globalCompositeOperation = 'source-atop';
-    for (let i = 0; i < 9000; i++) stone(r() * w, r() * h, 2.5 + r() * r() * 11);
+    /* stones at half the old scale (3 mm to 16 mm), four to the old one's one, so no cobble reads larger than the dek's letters */
+    for (let i = 0; i < 120000; i++) { const y = r() * h, x = r() * eR(y); stone(x, y, 2.5 + r() * r() * 11); }
     g.globalCompositeOperation = 'source-over';
-    /* the loose spill beyond both edges, thinning with distance */
-    for (let i = 0; i < 2600; i++) { const y = r() * h, side = r() < 0.5, d = r() * r() * 0.55 * px;
-      const x = side ? eL(y) - d : eR(y) + d; if (x > 2 && x < w - 2) stone(x, y, 2 + r() * 6); }
+    /* the loose spill beyond both edges, finer and sparser with distance: the chip seal feathers out onto the shoulder */
+    for (let i = 0; i < 26000; i++) { const y = r() * h, side = r() < 0.4, d = r() * r() * (side ? 0.6 : GV_IN + 0.05) * px;
+      const x = side ? eL(y) - d : eR(y) + d; const k = 1 - d / (0.65 * px); if (x > 2 && x < w - 2) stone(x, y, 1.5 + r() * 4 * Math.max(0.3, k)); }
   });
   gvTex.wrapS = THREE.ClampToEdgeWrapping; gvTex.wrapT = THREE.RepeatWrapping;
   const gravel = new THREE.MeshStandardMaterial({ color: 0xffffff, map: gvTex, bumpMap: gvTex, bumpScale: 1.4, alphaTest: 0.5, roughness: 0.95, metalness: 0 }); gravel.name = 'gravel-caliche';
@@ -250,8 +262,22 @@ window.renderReady = (async () => {
   /* the lens's light: additive, untoned, so the point burns gold on the dark brush at feed size */
   /* a short additive bloom, then a gold core in normal blending so the accent's own hue holds on the rose seam, never washes pale */
   /* the hottest point in the frame: a wide additive accent bloom, a saturated accent core, a white hot centre */
-  [[10.0, 0.3, false, CH.ACCENT], [5.0, 0.5, false, CH.ACCENT], [3.0, 0.75, false, CH.ACCENT], [1.6, 1.0, false, CH.ACCENT], [0.9, 1.0, false, CH.ACCENT], [0.42, 1.0, true, 0xfff6ea]].forEach(([sz, op, add, col]) => { const g = CH.lampGlow(THREE, R, LENS, col, sz, 0);
+  /* the bloom at a third of its old radius, so the head never reads as a sodium streetlight and its panels stay crisp on the sky */
+  [[3.3, 0.6, false, CH.ACCENT], [1.7, 0.9, false, CH.ACCENT], [1.0, 1.0, false, CH.ACCENT], [0.55, 1.0, false, CH.ACCENT], [0.3, 1.0, false, CH.ACCENT], [0.22, 1.0, true, 0xfff6ea]].forEach(([sz, op, add, col]) => { const g = CH.lampGlow(THREE, R, LENS, col, sz, 0);
     g.material.opacity = op; if (add) g.material.blending = THREE.AdditiveBlending; g.material.toneMapped = false; g.renderOrder = 5; });
+  /* the lens's reach: a short forward cone, aimed down the road at the oncoming lane where a plate would pass, bright at the glass
+     and gone a few metres out. Part of the recording lens, the accent's only other place. */
+  { const CL = 9, tgt = roadPt(FAR_S - 9, 0.4, 0);
+    const dir = new THREE.Vector3(tgt[0] - LENS[0], tgt[1] - LENS[1], tgt[2] - LENS[2]).normalize();
+    const ct = CH.canvasTex(THREE, 16, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(0, 'rgb(255,255,255)'); gr.addColorStop(0.15, 'rgb(150,150,150)'); gr.addColorStop(0.55, 'rgb(40,40,40)'); gr.addColorStop(1, 'rgb(0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    const cg = new THREE.ConeGeometry(1.5, CL, 40, 1, true); cg.translate(0, -CL / 2, 0);
+    /* normal blending through an alpha ramp, so the beam holds the accent's own gold on the rose seam and never washes pale */
+    const cm = new THREE.MeshBasicMaterial({ color: CH.ACCENT, alphaMap: ct, transparent: true, opacity: 0.85, depthWrite: false, side: THREE.DoubleSide, fog: false, toneMapped: false });
+    cm.name = 'lens-beam'; cm.userData.txSurface = false;
+    const cone = new THREE.Mesh(cg, cm); cone.userData.txBevel = false; cone.castShadow = false; cone.receiveShadow = false;
+    cone.position.set(LENS[0], LENS[1], LENS[2]); cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), dir); cone.renderOrder = 4;
+    R.scene.add(cone); }
 
   /* ---- cedar elm and live oak country: a near pair by the sign, a far line closing the horizon, dark behind the far lens ---- */
   const rr = CH.rng(121609);
@@ -295,7 +321,12 @@ window.renderReady = (async () => {
   { const cl = at([cp[0] - 1.0, 0, cp[2]]), cr = at([cp[0] + 1.0, 0, cp[2]]);
     if (lens[0] > cl[0] - 12 && lens[0] < cr[0] + 12) throw new Error('the car hides the far Falcon: car ' + cl + ' to ' + cr + ', lens ' + lens); }
 
-  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  /* develop by hand: the chassis seats all four furniture pieces, but the kicker and counter stand on this frame's deep blue zenith
+     (contrast well over 4.5) and their seats read as dark blur blobs, so only the site line and claim ids are seated here */
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+  const cx = document.getElementById('art').getContext('2d'); cx.scale(2, 2); cx.drawImage(gl, 0, 0, CH.W, CH.H);
+  ['.tx-site', '.src'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.52, fade: 90 }); });
   CH.seat(cx, { sel: '.hook, .dek', a: 0.55, fade: 150 });
   TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.36, height: 180 });
   TXDECK.finish(cx);

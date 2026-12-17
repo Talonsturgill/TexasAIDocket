@@ -1,0 +1,25 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [
+        "console error: FRAME01 lens aim error 0.50 deg",
+        "console error: FRAME01 focal 1278 px, lens at 360,520, sedan nose at 707,993, cam uvh -0.85,2.74,-8.69",
+        "console error: FRAME01 panel bottom edge at -316,-1213",
+        "console error: FRAME01 panel right low corner at 361,-532",
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "busy art under text (bg edge density 0.06) beneath 'c58 c52 c55 c61' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+      ],
+      "bands": [
+        0.3761,
+        0.6029,
+        0.7868
+      ],
+      "band_ratio": 1.3166
+    }
+  ],
+  "fails": 0,
+  "warns": 6,
+  "verdict": "WARN"
+}

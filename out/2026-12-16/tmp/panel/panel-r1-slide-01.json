@@ -1,0 +1,15 @@
+{
+ "source": "panel round 1 (out/2026-12-16/score-*.json)",
+ "slide": 1,
+ "judge_fixes": [
+  {
+   "judge": "integrity",
+   "problem": "The recording lens renders as a big round amber orb in a black hood and reads as a traffic signal, not a Flock camera, on the cover.",
+   "fix": "Replace the orb with the small recessed box-camera lens and IR row from frame 6, lit dusk gold inside the bezel with a tight glow, so the silhouette reads as a plate reader."
+  }
+ ],
+ "also": [
+  "Copy changed: the hook now reads exactly 'Round Rock says plate readers helped find missing persons. Why did it switch Flock off?' Fit it without overflow.",
+  "Craft judge, all frames: remove any dark blur blobs behind the kicker and counter."
+ ]
+}

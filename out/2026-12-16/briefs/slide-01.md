@@ -19,7 +19,7 @@ Type place suggested: BESPOKE: the pole fills the right two thirds, rising from 
 ## The copy (fixed)
 - kicker: `A Round Rock curb`
 - counter: `01 / 09`
-- headline (verbatim): `Plate readers helped find missing persons. Why did Round Rock switch Flock off?`
+- headline (verbatim): `Round Rock says plate readers helped find missing persons. Why did it switch Flock off?`
 - dek (verbatim): `Police Chief Allen Banks ended all of the department's Flock use effective immediately. The city says plate readers also helped officers recover stolen vehicles.`
 - labels: []
 - claim ids (the `src` furniture): `c58 c52 c55 c61`

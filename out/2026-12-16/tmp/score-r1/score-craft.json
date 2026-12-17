@@ -1,0 +1,79 @@
+{
+  "lens": "craft",
+  "round": 1,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.3,
+      "why": "Read at 2160x2700 render and on the contact sheet. Each frame was clearly made for its own sentence: the 63-head tray (3), the crosswalk bars (4), the man at his kitchen window (5), the lens with the three reason boards hung off its pole (6), the county relief with limestone columns (7), the granite 5 in front of the lit Capitol (8) and the city limit sign (9). Slide 8 is the best frame in the deck: the 5 fills about 45 percent of the height, the extruded granite is flecked and catches the key, the Capitol sits warm behind it and a pole and car give it scale. Slide 1 is a strong cover: the pole bleeds off the top, the lens glows in the accent and the sedan gives scale. Slide 6 has real depth from the shallow-focus street behind, and its type is composed into the hanging boards. Four frames hold the score down. On slide 2 the lower half of the asphalt is blocky upscaled noise at the 8 to 20 px scale, which reads as a compression artifact at full size. The skip lines can't be counted as one per year at 432 px. The 2022 pill floats mid-lane, far from the Falcon pole it is meant to mark. Dark blurred ellipses sit behind the kicker and counter, here and on slide 4, and they read as smudged plates. On slides 3 and 5 the top 35 to 40 percent of the frame is a flat violet field (water texture on 3, a bare wall on 5) that exists only to carry the type. That is type on a plate in all but name. The bottom row of 3's tray is cropped by the frame edge, with the footer printed over it. On 5 the figure is a smooth primitive with no cloth or hair detail, and the lit lens is a 20 px dot. Slide 4 is all one magenta mid band with no real dark, and its seventh bar disappears under the footer blob. Slide 9 still has the hard vertical gravel seam the critic named, cobbles larger than the dek letters, and a far lens whose round bloom reads as a sodium streetlight. These are 7 descriptors: strong overall, with a few frames that lean on a dead zone or an artifact."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 7.8,
+      "why": "The spine holds across all nine frames. They share the LOOK V2 watch palette (violet over rose with coral key), the same Fraunces headline and mono kicker and counter, the site line and the cite line. The silver sedan recurs on 1, 4, 5 and 9 and the Falcon pole on 1, 2, 4, 5, 6, 8 and 9, which makes a real recurring object. The lens motif changes state as the storyboard says: lit on 1, 2 and 5, dark on 6, one far lens lit on 9. Two faults break the spine. The brass grant plates on slide 3 are rendered a saturated gold close to the dusk-gold accent, so on that frame the accent appears to mean money as well as recording. The dark blob plates behind kicker and counter appear on 2, 4 and 7 but not on 1, 3, 5, 6, 8 or 9, so the type treatment is inconsistent from frame to frame. The story runs in order."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.20,
+      "score": 8.0,
+      "why": "Every slide numeral traces to a claim: 2010 and 2022 to c53 and c56, 30 and 63 to c54, 7 to c57 and c74, 5 and December 4th to c70. The drawn counts hold. Slide 3 shows 3+9+9+9 = 30 brass plates on 63 heads (7 rows of 9), and slide 4 shows seven fresh bars. Primary city sources carry the core facts. Slide 1 credits the city for the missing persons claim (c58), and slide 6 keeps the chief's own three reasons (c64) without tying them to the state. Two points lean on journalism. Slide 5 rests on a department email relayed by the Tribune (c76, medium confidence, no city page confirms it). Slide 7 rests on KUT (c67). The deck handles both by attributing them in the headline. The illustrative disclaimers on 2, 5, 8 and 9 are honest."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 8.0,
+      "why": "A Texan learns what happened (all Flock use ended effective immediately), who decided (Chief Allen Banks), where (Round Rock) and why (three reasons on 6). The next step is concrete: five bills filed by December 4th, Bucy's ban bill, a January session, and DPS cameras still on state roads (8 and 9). Williamson County is never named on a slide, and the close asks 'who should decide' without saying how a reader can weigh in. That leaves one stake stated generally."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.10,
+      "score": 7.8,
+      "why": "The cover's question earns the swipe and slide 6 answers it, which is a real turn. The walk out from curb to region to Capitol to city limit on 7, 8 and 9 gives the deck motion, and the close lands on an open question. Frame 2 doesn't pay at once, though. It gives history before the count, and slides 2 and 4 could swap without loss."
+    },
+    {
+      "name": "voice",
+      "weight": 0.10,
+      "score": 7.3,
+      "why": "The copy is clean and on register, with no doom or boosterism and good local names (Pflugerville, Hutto, Elgin, Congress Avenue in the plan). Three things flatten it. The kicker 'The neighbours' on 7 uses a British spelling no Texan writer would use. The disclaimers break the voice: 'The granite 5 is a sculpture of the count, not a real monument' on 8 and 'The man pictured is not the reporter' on 5 read as legal notes rather than a writer. The 2 dek 'The spacing between them is illustrative' reads the same way."
+    },
+    {
+      "name": "variety",
+      "weight": 0.10,
+      "score": 7.8,
+      "why": "The subject and materials (solar plate readers, road thermoplastic, county relief, a granite numeral) diverge from the December 9th, 11th and 15th decks named in art_preflight. The opening move, a question cover on a roadside object, is fresh. The violet-magenta watch palette and the type-as-object numeral (8) are familiar moves for this product."
+    }
+  ],
+  "weighted_score": 7.71,
+  "hard_fails": [],
+  "ship": false,
+  "one_sentence_fix": "Rebuild slides 2, 3 and 5 so the picture owns the frame and the type sits in quiet the scene makes: on 2 drop the camera to about 1.5 m over the 2022 skip line with the lit Falcon pole filling the right third, replacing the blocky asphalt noise with fine aggregate; on 3 tilt the tray up to bleed off the top and both sides with the headline in its own shadow; on 5 push the window out to the frame edges, and on all frames remove the dark blur blobs behind kicker and counter.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 2,
+      "problem": "The lower half of the asphalt is blocky upscaled noise that reads as a compression artifact. The skip lines can't be counted as years at 432 px. The 2022 pill floats mid-lane, away from the pole it marks, and dark blur blobs sit behind the kicker and counter.",
+      "fix": "Lower the camera to about 1.5 m over the 2022 skip line, so the Falcon pole on the verge fills the right third and the 17 skip lines recede at a pitch the eye can count. Swap the asphalt bump for fine aggregate at 2 to 4 px, pin each year pill to its own line, and delete the kicker and counter blobs."
+    },
+    {
+      "slide": 5,
+      "problem": "The top 38 percent is a bare violet wall used as a type plate. The man is a smooth primitive with no cloth or hair detail, and the accent lens he is looking at is a 20 px dot.",
+      "fix": "Scale the window frame out until it bleeds off the top and both sides, so the night street fills the frame and the headline sits on the dark canopy. Move the camera closer to the glass so the lit lens is at least 60 px with a visible housing, and add wrinkle and normal detail to the shirt and hair."
+    },
+    {
+      "slide": 3,
+      "problem": "The top 40 percent is a flat water-textured band that carries the type. The tray reads as a chart rather than an object, its bottom row is cropped by the frame edge with the footer printed over it, and the gold brass plates collide with the dusk-gold accent meaning.",
+      "fix": "Raise the camera angle so the tray bleeds off the top and both sides, with the headline set in the tray's own shadowed margin. Pull the grid up so all seven rows clear the footer, and turn the brass to a darker, less saturated aged bronze, far from #E0956A."
+    },
+    {
+      "slide": 9,
+      "problem": "A hard vertical seam runs through the lower frame where the gravel meets the asphalt, and the cobbles are larger than the dek letters. The far accent lens has a round bloom about four times the housing's height, so it reads as a sodium streetlight.",
+      "fix": "Feather the gravel into a ragged chip-seal edge along the fog line at half the stone scale. Cut the far lens bloom to a third of its radius, aim it as a short forward cone, and keep the solar panels crisp so it reads as the same Falcon as the near pole."
+    },
+    {
+      "slide": 4,
+      "problem": "The whole frame sits in one magenta mid band with no real dark. The seventh fresh bar is half hidden under the footer blob, which weakens the count of seven.",
+      "fix": "Drop the camera toward the planned 40 cm raking height with a low coral key, so each bar's shoulder throws a violet shadow and the ghost bars fall into true navy. Shift the composition up so the nearest bar clears the footer."
+    }
+  ]
+}

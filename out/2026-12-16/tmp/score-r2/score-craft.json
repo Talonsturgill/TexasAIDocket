@@ -1,0 +1,79 @@
+{
+  "lens": "craft",
+  "round": 2,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.5,
+      "why": "I read all nine 2160x2700 renders and the contact sheet. Three of the round 1 repairs show in the pixels. On slide 3 all seven rows of the tray now clear the footer, and the 30 brass plates (3+9+9+9) on 63 heads read cleanly. On slide 9 the gravel seam is gone, and the far lens is a tight dusk gold core with a short cone on a Falcon whose panels read crisp, so it no longer looks like a streetlight. The near pole is correctly dark. On slide 2 the blocky asphalt noise has become a finer mottle, and the kicker and counter blobs are gone. The strongest frames are 8, 1, 7 and 9. On 8 the flecked granite 5 fills about 45 percent of the height in front of a warm lit Capitol, with a car and pole for scale. On 1 the pole bleeds off the top and the lens glows. On 7 the fluted limestone columns cast long shadows across a textured county relief. Five things hold the score at 7. (a) On slide 5 the top 38 percent is still a bare flat violet wall that carries the headline and dek. The window floats in it, which is type on a plate in all but name, and the lit lens is still about a 20 px glow in the canopy. (b) On slide 3 the top 40 percent is still a flat textured violet band for the type, the tray reads as a raked icon grid with little dark, and the brass is still a saturated ochre near the accent. (c) On slide 2 the lens beam is a flat translucent orange wedge, a drawn graphic in a rendered scene. The 2022 pill sits mid-lane about 300 px left of and below the pole, and the pole stands near the 2019 to 2020 lines rather than at 2022. (d) Slide 4 is still one magenta mid band with no real dark. Its dark blur blobs remain behind the kicker, counter and both footer items, and the nearest fresh bar is half under the footer blob. (e) On slide 6 the kicker 'THE ANSWER' collides with the pole's edge, and a cropped box at the top left reads as an accident. These match the 7 descriptor: strong overall, with a few frames leaning on a dead zone or a drawn overlay."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 7.7,
+      "why": "The spine holds. All nine frames share the watch palette of violet over rose with a coral key, the Fraunces headline, the mono kicker and counter, and the cite and site lines. The Falcon pole recurs on 1, 2, 4, 5, 6, 8 and 9 and the silver sedan on 1, 4, 5 and 9. The lens changes state as declared: lit on 1, 2, 5 and the far pole on 9, dark on 6 and on the near pole on 9. The story runs in order from curb to region to Capitol to city limit. Three things sit outside the spine. Slide 2 is dominated by a saturated lawn green across about 45 percent of the frame, which no other frame carries at that weight. The ochre brass on 3 still sits close to the dusk gold accent, which by declaration means only a recording lens. The dark blur plates behind kicker and counter now appear on 4 and 7 but not on the other seven frames."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.20,
+      "score": 8.0,
+      "why": "Every numeral on the slides traces to a claim: 2010 and 2022 to c53 and c56, 30 and 63 to c54, 7 to c57 and c74, and 5 and December 4th to c70. The drawn counts agree with them. On slide 3, 7 rows of 9 make 63 heads, and the brass plates add up to 30. Slide 4 shows seven fresh bars, ending at the '7 days kept' leader. On slide 2 I count 4 skip lines below the 2022 pill, which is consistent with 2023 to 2026. The cite lines on the renders match copy.json (slide 9 reads c75 c69 c70). The core facts are primary, from the city release. Slide 5 (c76, Tribune) and slide 7 (c67, KUT) lean on journalism, and both are attributed in the headline. The illustrative disclaimers on 2, 5, 8 and 9 are honest. Slide 6 keeps the chief's own three reasons and never ties them to the state."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 8.0,
+      "why": "A reader learns what happened (all Flock use ended, effective immediately), who decided (Chief Allen Banks), where (Round Rock) and why (three reasons on 6, hung as signs on the pole). The forward stake is concrete: five bills by December 4th, Bucy's ban bill, January, and DPS cameras still on state roads (8 and 9). Williamson County is never named on a slide. The close asks who should decide without giving a reader any way to act, so one stake stays general."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.10,
+      "score": 7.8,
+      "why": "The cover question earns the swipe, slide 6 answers it at a real turn, and the walk outward on 7, 8 and 9 ends on the far lit lens. Frame 2 gives history rather than paying the cover's question at once, and slides 2 and 4 could trade places without loss."
+    },
+    {
+      "name": "voice",
+      "weight": 0.10,
+      "score": 7.3,
+      "why": "The copy is clean and on register, with specific local names (Pflugerville, Hutto, Elgin, Sunset Valley) and no doom. The kicker 'The neighbours' on slide 7 is still a British spelling. The disclaimers read as legal notes rather than a writer: 'The man pictured is not the reporter' on 5, 'The granite 5 is a sculpture of the count, not a real monument' on 8 and 'The spacing between them is illustrative' on 2."
+    },
+    {
+      "name": "variety",
+      "weight": 0.10,
+      "score": 7.8,
+      "why": "Its subjects and materials (solar plate reader poles, road thermoplastic, a county relief, a granite numeral) diverge from the December 9th, 11th and 15th decks named in art_preflight, and a question cover on a roadside object is a fresh opening. The violet and magenta watch grade and the type-as-object numeral on 8 are familiar moves for this product."
+    }
+  ],
+  "weighted_score": 7.74,
+  "hard_fails": [],
+  "ship": true,
+  "one_sentence_fix": "Kill the two flat type fields that remain. On slide 5, scale the window out until it bleeds off the top and both sides, so the night street and canopy carry the headline. On slide 3, tilt the tray up to bleed off the top and both sides, with the headline in its own shadowed margin. Together these are the largest share of the artwork shortfall.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 5,
+      "problem": "The top 38 percent of the frame is a bare flat violet wall that exists only to carry the headline and dek. The window floats in it, and the lit lens the man looks at is about a 20 px glow lost in the canopy.",
+      "fix": "Push the camera toward the glass until the window frame bleeds off the top and both sides. The headline then sits on the dark oak canopy, and the Falcon housing with its lit lens grows to at least 60 px."
+    },
+    {
+      "slide": 3,
+      "problem": "The top 40 percent is a flat textured violet band carrying the type. The raked tray reads as an icon chart with little dark, and the ochre brass plates sit near the dusk gold accent.",
+      "fix": "Raise the camera so the tray fills and bleeds off the top and both sides, set the headline in the tray's own shadowed rim, and turn the brass to a dark aged bronze well away from #E0956A."
+    },
+    {
+      "slide": 2,
+      "problem": "The lens beam is a flat translucent orange wedge pasted into a rendered scene. The 2022 pill floats mid-lane about 300 px from the pole, the pole stands near the 2019 to 2020 lines rather than at 2022, and a saturated green lawn owns about 45 percent of the frame.",
+      "fix": "Move the Falcon pole to the verge beside the 2022 skip line and pin the pill to that line. Replace the wedge with a short volumetric cone that falls off into the lane, and pull the lawn green toward the deck's violet shadow."
+    },
+    {
+      "slide": 4,
+      "problem": "The whole frame sits in one magenta mid band with no real dark. Dark blur blobs still sit behind the kicker, counter and footer, and the nearest fresh bar is half under the footer blob.",
+      "fix": "Lower the camera toward the planned 40 cm with a low raking coral key, so each bar's shoulder throws a violet shadow and the ghost bars fall to navy. Delete the four corner blobs and shift the crosswalk up so the nearest bar clears the footer."
+    },
+    {
+      "slide": 6,
+      "problem": "The kicker 'THE ANSWER' collides with the pole's left edge, and a cropped box and shelf at the top left read as an accident.",
+      "fix": "Crop the camera about 120 px right so the pole clears the kicker by at least 40 px and the stray top-left box leaves the frame."
+    }
+  ]
+}

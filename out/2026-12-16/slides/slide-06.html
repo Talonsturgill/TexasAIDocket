@@ -14,8 +14,8 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:420px; top:900px; width:580px; text-align:left">Chief Allen Banks gave three reasons for ending all Flock use</h1>
-<p class="dek" id="dek" data-follow="22" style="left:422px; width:580px; font-size:26px">The grant funded contract was expiring and fewer agencies were taking part. Multiple plate reader bills had been filed in the Legislature.</p>
+<h1 class="hook" id="hook" style="left:484px; top:900px; width:516px; text-align:left">Chief Allen Banks gave three reasons for ending all Flock use</h1>
+<p class="dek" id="dek" data-follow="22" style="left:486px; width:514px; font-size:25px">The grant funded contract was expiring and fewer agencies were taking part. Multiple plate reader bills had been filed in the Legislature.</p>
 <script>window.FIG = {"reasons_count": 3};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -33,7 +33,7 @@ import { initKit } from '@@ASSETS@@/js/txkit.js';
 /* the chief's three reasons, as the copy gives them (labels in copy.json) */
 const LABELS = ["The grant funded contract expiring", "Fewer participating agencies", "Plate reader bills filed"];
 const FOV = 30;                    /* about a 50 mm lens on this frame's height */
-const HEAD_AT = [500, 690];        /* where the camera body sits on the frame, design px */
+const HEAD_AT = [548, 670];        /* where the camera body sits on the frame, design px */
 const DIST = 1.15;                 /* metres from the camera head */
 const CAM_UP = 0.16;               /* camera this far above the head, looking a little down to the road */
 const TURN = -38;                  /* degrees the lens turns off the camera axis toward screen right */
@@ -137,6 +137,10 @@ window.renderReady = (async () => {
   pole.updateMatrixWorld(true);
 
   const headW = new THREE.Vector3(); head.getWorldPosition(headW);
+  /* crop: every small kit part that reaches above the top brass arm (the panels, their shelf bracket and battery box; the pole stays) (the panels and battery box) leaves the frame */
+  { const bb = new THREE.Box3(); let cut = 0; fg.updateMatrixWorld(true);
+    pole.traverse((m) => { if (!m.isMesh) return; bb.setFromObject(m); if (bb.max.y > headW.y + 0.255 && bb.max.y - bb.min.y < 0.6) { m.visible = false; cut++; } });
+    console.error('FRAME06 cropped above arms: ' + cut); }
   const lensW = new THREE.Vector3(0, 0.012, L / 2).applyMatrix4(head.matrixWorld);
   const poleR = 2.875 * IN / 2;
 
@@ -146,7 +150,7 @@ window.renderReady = (async () => {
 
   /* ---- the three pills, made first so each brass tag is cut to its pill ---- */
   const pills = LABELS.map((txt, i) => { const el = document.createElement('div'); el.className = 'lab plain'; el.id = 'l-r' + (i + 1); el.textContent = txt;
-    el.style.fontSize = '24px'; el.style.letterSpacing = '0'; el.style.padding = '8px 18px 9px'; document.body.appendChild(el); return el; });
+    el.style.fontSize = '24px'; el.style.letterSpacing = '-0.04em'; el.style.padding = '7px 12px 8px'; document.body.appendChild(el); return el; });
   if (document.querySelectorAll('.lab').length !== FIG.reasons_count) throw new Error("pill count differs from FIG.reasons_count");
   const P = (v) => CH.project(THREE, R, [v.x, v.y, v.z]).map(Math.round);
 
@@ -160,7 +164,7 @@ window.renderReady = (async () => {
     const pp0 = right.clone().multiplyScalar(IN0).setY(y), pp1 = pp0.clone().add(right.clone().multiplyScalar(0.1));
     const ppm = Math.hypot(P(pp1)[0] - P(pp0)[0], P(pp1)[1] - P(pp0)[1]) / 0.1;
     const pr = pills[i].getBoundingClientRect();
-    const w = (pr.width + 58) / ppm, h = (pr.height + 22) / ppm;
+    const w = (pr.width + 46) / ppm, h = (pr.height + 22) / ppm;
     const band = new THREE.Mesh(new THREE.TorusGeometry(poleR + 0.004, 0.0055, 8, 32), brass); band.rotation.x = Math.PI / 2; band.position.set(0, y, 0); fg.add(band);
     const a0 = right.clone().multiplyScalar(poleR + 0.002).add(toCam.clone().multiplyScalar(0.004)); a0.y = y;
     const a1 = right.clone().multiplyScalar(IN0 + w - 0.008).add(toCam.clone().multiplyScalar(0.004)); a1.y = y;
@@ -257,12 +261,17 @@ window.renderReady = (async () => {
     if (d.bottom > 1215) throw new Error('the dek runs into the footer: ' + Math.round(d.bottom));
     const px = poleAtY(headW.y - 0.45)[0]; if (px + 70 > h.left) throw new Error('the pole runs under the headline: pole x ' + px + ', hook left ' + Math.round(h.left)); }
 
-  const cx = CH.develop(shot, comp);
+  /* develop without the chassis furniture seats (blurred blobs on this soft roadside); the kicker, counter, site line and
+     claim ids sit on full-width tone washes instead, top and foot, so no shape is drawn behind them */
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+  const cx = document.getElementById('art').getContext('2d'); cx.scale(2, 2); cx.drawImage(comp, 0, 0, 1080, 1350);
+  { const lo = TXLOOK.palette(CH.TONE).low, g = cx.createLinearGradient(0, 0, 0, 200);
+    for (let k = 0; k <= 6; k++) { const t = k / 6, e = 1 - t * t * (3 - 2 * t); g.addColorStop(t, TXLOOK.rgba(lo, (0.46 * e).toFixed(4))); }
+    cx.fillStyle = g; cx.fillRect(0, 0, 1080, 200); }
   CH.seat(cx, { sel: '.hook, .dek', a: 0.6, fade: 170 });
   CH.seat(cx, { sel: '.dek', a: 0.55, fade: 90 });
-  CH.seat(cx, { sel: '#site', a: 0.4, fade: 70 });
   pills.forEach((el) => CH.seat(cx, { sel: '#' + el.id, a: 0.2, fade: 22 }));
-  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.38, height: 190 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.5, height: 220 });
   TXDECK.finish(cx);
   return true;
 })();

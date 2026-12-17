@@ -122,3 +122,68 @@ shadow across the later skips yet (critic r2 fix 1).
 - Lens: 1.8 disc replaced by a 1.3 sprite with a near white core, accent body to 0.7 radius, short fall off (map carries colour, sprite colour white).
 - Measured (scratch run out/2026-12-16/tmp/lc02): detail 0.26 (was 0.32 with the blocks; 0.23-0.24 before the mid-scale wear), accent 0.0026 (was 0.0029). SKY IN FRAME printed. Render warnings 0.
 - Still weak: bloom is ~half the old size, not a third (accent floor); the wear blobs still smear slightly in depth; skips near 2010 faint at feed size.
+
+## Panel rework round 2 (critique tmp/panel/panel-r1-slide-02.json), 2026-12-17, road concept kept
+Backup: out/2026-12-16/tmp/keep/slide-02.pre-panel2.html. Renders in out/2026-12-16/work/panel2-02 (6: baseline + 5).
+Camera search scripts: out/2026-12-16/tmp/r02/{cam3.py,show.py,search.py} (pinhole model, matches the render to a few px).
+- CAMERA REVERSED to fix countability and pole size: the long lens up the lane stacked the late skips. Physics: a near pole
+  and an even skip pitch only coexist with the camera past the decision looking back. Camera (skipX(16)+16.3, 9.5, -9.8),
+  FOV 32, CH.aim puts skip 8 at (690, 660). Road runs bottom left (2026, bright) to upper right (2010, chalky) into the haze;
+  horizon at y ~120. Projected: 2010 (911,424), 2022 (~480,800), 2026 (~92,1133), pole base (918,853) top (935,486) = 367 px.
+  Code check throws if any two consecutive skips fall within 18 px on screen.
+  Note: the integrity judge asked for worn near / bright far; this view has worn FAR. Value step is kept (#b7adbd -> CH.PAINT).
+- PITCH 2.4 m, SKIP_L 1.3 (illustrative). Every skip a whole pavement_bar (t 9 mm, sharp shoulder); 2010..2017 carry one
+  transverse crack (5 cm falling to 0), wear 'worn' under t 0.35. No dropouts or ghosts.
+- KEY az 180 el 26: the Falcon's shadow runs straight across the near lane, its solar panel shadow lands on the far lane at
+  the 2022 skip. That shadow is what ties pole to pill.
+- ASPHALT: root cause of the blocky foreground fixed (planarUV on the slab, gutters, curbs: roundedBox grid UVs squeezed the map).
+  Albedo is a 2048 canvas on a 2.4 m tile of round shaded stones 4 to 22 mm, mipmapped. Wear sheet kept, saw cut patches deleted.
+- LENS: glow sprite (sun disc) removed. Lens glass in a clone of CH.accentMat at #C69779, a 1.5 m x r 0.44 open cone along the
+  lens axis (alphaMap solid to 0.42, gone at 1.0), a 0.22 opacity sleeve 1.45x wider, and a 0.22 m warm white core sprite on the
+  glass. Lens yaw 0.62 (aimed across and up the lanes at oncoming traffic).
+- FURNITURE BLOBS: own develop (no CH.develop) so the chassis' round seats behind kicker/counter are not drawn; instead a
+  multiply violet gradient over the top 230 px (keeps chroma). Site line and claim ids keep CH.seat a 0.45 fade 90.
+- TYPE: upper left over the far verge lawn, hook left 76 top 204 width 500 (4 lines), dek width 380 follow 20. Seat a 0.3 fade 220.
+  Pills: 2022 on the far-lane side of its skip (-14,-46), 2010 left of its skip (-70,-26) clear of the pole head.
+- Sidewalks tried (render 4) and removed: both struck type (qa FAIL: walk edges through the dek and the site line).
+- Lawn #4c7e34, fog 0.32 of world.
+Gates, final render: qa pass WARN 0 fails 1 warn (SKY IN FRAME verdict); value_register ok (near black 0.037, grey mid 0.218,
+vivid 0.603); layout_check --require on a scratch copy of the deck (tmp/r02/lc) exit 0: slide 02 detail 0.33, accent 0.0032.
+The deck render dir out/2026-12-16/render still holds the old slide-02.png; the showrunner refreshes it.
+Still weak: the accent cone reads as a flat graphic fan, and its halo sleeve shows a second hard edge (try a radial alpha
+across the cone or drop the sleeve); far lawn behind the type is a flat olive haze; sky is a thin 120 px band.
+
+## Panel rework round 3 (critique tmp/panel/panel-r2-slide-02.json), 2026-12-17, road concept kept
+Backup: out/2026-12-16/tmp/keep/slide-02.pre-panel3.html. Renders in out/2026-12-16/work/panel3-02 (5: baseline + 4).
+Camera search: out/2026-12-16/tmp/r02/{cam5.py,search7.py,search8.py} (pinhole, scores pole-to-skip screen tie perpendicular to the road).
+- FACT FIX: camera now stands over the crown past the decision looking straight back down the lane: CAM [skipX(16)+21.1, 11.4, 0.3],
+  look [CAM.x-42.5, 0, -4.0], FOV 34.8 (TXT.frame, no CH.aim). The road runs up the frame, so cross lines run level: the Falcon base
+  (x skipX(FIG.flock_since-FIG.alpr_since), near verge) sits on the same screen row as the 2022 skip. Code throws if the pole base and
+  the Flock skip differ by more than 24 px in y. Key az 180 el 20: the pole's shadow runs straight across both lanes through the 2022 skip.
+  Lower and closer cameras were measured and rejected: the far skips stack under 6 px (not countable).
+- Skips: PITCH 2.45, SKIP_L 1.0 (wider gaps), bar width 0.26, OLD colour #d6ccd0 (brighter far dashes). Separation check now 15 px
+  (model: 17 px at 2010, 101 px at 2026).
+- Pills pinned to their own skip: 2022 12 px right of its dash on the dash row (between the dash and the pole), 2010 12 px left of its dash.
+- BEAM: the flat wedge and its hard sleeve are gone. Two nested open cones (3.4 x r0.95 halo, 3.0 x r0.6 core), MeshBasic accent with
+  per vertex alpha = |n.v| from the fixed camera (soft silhouettes) times a fall off down the length. LENS_IN #c6966c (renders within 12 Lab).
+- Lawn #735868 (dusty mauve rose, toward the violet shadow); trees moved to the far verge (left); furniture seat blobs on site line,
+  claim ids and pills removed (footWash only); top multiply wash deepened (kicker contrast warn cleared).
+- Type: upper right over the near verge lawn, hook left 556 top 150 width 452 (fit 46 to 56, 4 lines), dek left 558 width 420 follow 18.
+Gates final: qa pass WARN 0 fails 1 warn (SKY IN FRAME verdict); value_register ok (near black 0.072, grey mid 0.002, vivid 0.940);
+layout_check on scratch deck tmp/r02/lc: slide 02 detail 0.30, accent 0.0027 (exit 1 is deck level: accent on under 3 frames, other slides).
+The deck render dir out/2026-12-16/render still holds the old slide-02.png; the showrunner refreshes it.
+Still weak: 2010 to 2014 dashes are 6 to 8 px ticks near the horizon (countable at 1080, marginal at 432); lower right lawn is quiet but
+plain; the lawn is a uniform mauve with little mowing pattern.
+
+## Gate repair r3 (critique tmp/panel/gate-r3-slide-02.json), 2026-12-17
+Defect: canonical layout_check detail 0.23 (< 0.25); the flat cells were the two lawns (fine tufts average out at the 540 px probe).
+Fix, one block after TXT.ground: a turf albedo overlay ("dl02-turf-0/1", MeshStandard, transparent, txSurface false, y 0.012,
+polygonOffset) on both verges from z = +/-(HALF + 0.9) to +/-120, x -900 to CAM+60, a 2048 canvas on a 9 m world tile: light-only
+mower passes (1.5 m), 1000 dark St Augustine clumps (alpha 0.28), 1100 bleached runner patches (alpha 0.5), 10 small caliche spots,
+90000 blade tufts. Overlay lightness is lawn hex L + 0.2 so the lit lawn keeps its level (a darker overlay dropped the paper under
+the site line to 44 and qa read the near curb under "tex" as a strikethrough; at +0.2 qa passes). footWash unchanged (a 0.38 h 190).
+Tried and dropped: 40 large caliche discs (read as polka dots), dense overlapping clumps (averaged flat, 0.24).
+Gates: canonical render out/2026-12-16/render/slide-02.png; layout_check --require exit 0, slide 02 detail 0.35, accent 0.0027, no
+slide 2 problem. artist_look (work/gate3-02): qa pass WARN 0 fails 1 warn (SKY IN FRAME verdict); value_register ok (near black
+0.071, grey mid 0.001, vivid 0.943). Renders this round 7 (4 canonical, 4 artist_look counted together, small steps).
+Still weak: lawn mottle is a repeating 9 m tile (visible as a faint repeat far up the verge); the site line still sits over the curb edge.

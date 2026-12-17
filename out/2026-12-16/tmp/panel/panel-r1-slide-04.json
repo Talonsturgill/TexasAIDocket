@@ -1,0 +1,19 @@
+{
+ "source": "panel round 1 (out/2026-12-16/score-*.json)",
+ "slide": 4,
+ "judge_fixes": [
+  {
+   "judge": "craft",
+   "problem": "The whole frame sits in one magenta mid band with no real dark. The seventh fresh bar is half hidden under the footer blob, which weakens the count of seven.",
+   "fix": "Drop the camera toward the planned 40 cm raking height with a low coral key, so each bar's shoulder throws a violet shadow and the ghost bars fall into true navy. Shift the composition up so the nearest bar clears the footer."
+  },
+  {
+   "judge": "reader",
+   "problem": "The seven fresh crosswalk bars and the ghost bars past them are barely different in value, so 'seven days kept' isn't counted at a glance.",
+   "fix": "Rake the coral key lower across the seven fresh bars so their shoulders flare bright, and darken the grinder scars of the removed bars into clear navy ghosts."
+  }
+ ],
+ "also": [
+  "Craft judge, all frames: remove any dark blur blobs behind the kicker and counter."
+ ]
+}

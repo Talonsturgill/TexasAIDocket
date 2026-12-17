@@ -122,3 +122,40 @@ print_ban clean on scratch run tmp/flowrun03 (slide 3 printed no IN FRAME marker
 value_register ok (slide 3 mid 0.207, near black 0.101, grey 0.001, vivid 0.962).
 Still weak: the top band above the tray is plain violet anodised field (quiet for the type, but flat); the footer src and
 site line sit over the gap between the last two rows.
+
+## Panel round 2 rework (critique tmp/panel/panel-r1-slide-03.json), 2026-12-17
+
+Backup: tmp/keep/slide-03.pre-panel2.html. Render dir work/panel2-03. Kept the tray concept, perspective relief, type top band.
+- All seven rows now whole in frame: perspective re-anchored (first panel top world W_A -> screen 562 at scale 0.8, last pole
+  foot W_B -> 1176 at 1.2; Hc computed from the two anchors). Checks throw if the nearest foot passes y 1190, the recess rim
+  passes 1226 or the recess leaves x 24..1056. Footer (src, site line) now on open tray margin.
+- Grant heads fill from the nearest row up (rows 7, 6, 5 full, 3 on row 4), counted back == FIG.cameras_grant; 33 by subtraction.
+- Tray bleeds off top and both sides (TRAY extents far outside frame); the 63 heads sit in a routed recess (sdRR, 7 px
+  bevel, WALL lilac rim catches the key on the east) and the raised MARGIN material (#6a3cc4, keyMask 0.66 at the top,
+  the shadowed margin) carries the headline, dek and pills. No sky2d water band left in view.
+- East margin of the recess widened to 52 (west 16), projection centre XC 558 mapped to screen 540, so the east column's
+  casts fall on the recess floor (no comb on the rim).
+- Brass to aged olive bronze #908c3a / #b8b060, rivets #5e5a26, glint streak 0.5 alpha: far from the accent #E0956A.
+- Removed the CH.seat blobs behind kicker and counter; src and site seats down to a 0.22.
+Renders: baseline + 3. qa WARN 0 fails (3 console trace lines + dek 80 px safe-zone note, inside 64 px margin);
+value_register ok (mid 0.154, near black 0.020, grey 0.001, vivid 0.955). Self score 7.8.
+Still weak: at 432 the heads are small and the 9 x 7 block still reads somewhat as a regular chart; bronze plates are
+quieter than before (by request) so the 30 read a touch less fast.
+
+## Panel round 3 rework (critique tmp/panel/panel-r2-slide-03.json), 2026-12-17
+
+Backup: tmp/keep/slide-03.pre-panel3.html. Render dir work/panel3-03. Kept the tray concept, perspective relief, top type band,
+all FIG checks (63 heads, 30 bronze plates counted back, 33 by subtraction). The two judges asked for opposite camera moves; I
+took what they agree on: bigger heads, tray bleeding, light rose floor, dark bronze plates, no blobs.
+- Pitch PX 88 -> 80, scale anchors S_A 0.95 / S_B 1.38 at Y 548 / 1182, XC 540 (grid centred): heads about 15 percent bigger,
+  the nearest row spans x 55..1025.
+- Recess floor now a lighter rose anodise (#ea7cab / #f696bc), lip #f6b2d2. Recess sides converge: far corners in frame (x ~135,
+  945 at y ~535), sides run off both edges near the eye (check throws otherwise). Violet margin stays as the shadowed far rim
+  (type) and near rim (footer); keyMask 0.62 on the far rim, 0.7 on the near rim.
+- Grant plates to dark aged bronze #4e3820 / #7c5c34, rivets #2e2014, spec 2.3/60, glint 0.28 alpha: far from #E0956A.
+- Coral soft-light rake from the west 0.22 -> 0.32.
+- Removed the CH.seat on .src and .tx-site (the footer blobs); hook/dek seat 0.3 -> 0.2. bootFlat seats nothing.
+Renders: baseline + 3. qa WARN 0 fails, 4 warns (3 console trace lines, dek 80 px safe-zone note inside the 64 px margin);
+value_register ok (mid 0.382, near black 0.020, grey 0.000, vivid 0.944). png sha256 cbdffc0eb2bf0a7597e3734d2f3b11197a35083873e6d1426023af7424272585. Self score 8.0.
+Still weak: the top violet band is plain (deliberately quiet for the type); bronze plates read a little like wooden blocks at 432;
+the grid is still a regular block.

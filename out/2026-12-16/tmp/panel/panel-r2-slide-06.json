@@ -1,0 +1,14 @@
+{
+ "source": "panel round 2",
+ "slide": 6,
+ "judge_fixes": [
+  {
+   "judge": "craft",
+   "problem": "The kicker 'THE ANSWER' collides with the pole's left edge, and a cropped box and shelf at the top left read as an accident.",
+   "fix": "Crop the camera about 120 px right so the pole clears the kicker by at least 40 px and the stray top-left box leaves the frame."
+  }
+ ],
+ "also": [
+  "Craft judge: remove any dark blur blobs behind kicker, counter and footer."
+ ]
+}

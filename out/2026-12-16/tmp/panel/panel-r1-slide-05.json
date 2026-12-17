@@ -1,0 +1,20 @@
+{
+ "source": "panel round 1 (out/2026-12-16/score-*.json)",
+ "slide": 5,
+ "judge_fixes": [
+  {
+   "judge": "craft",
+   "problem": "The top 38 percent is a bare violet wall used as a type plate. The man is a smooth primitive with no cloth or hair detail, and the accent lens he is looking at is a 20 px dot.",
+   "fix": "Scale the window frame out until it bleeds off the top and both sides, so the night street fills the frame and the headline sits on the dark canopy. Move the camera closer to the glass so the lit lens is at least 60 px with a visible housing, and add wrinkle and normal detail to the shirt and hair."
+  },
+  {
+   "judge": "reader",
+   "problem": "The man reads as sitting at a window looking out, and the pole and its lit accent lens are a speck, so the beat about a car searched by plate isn't visible at feed size.",
+   "fix": "Move the camera to street level behind and to the side of a standing man at his sedan's rear plate, with the Falcon pole and its lit gold lens in the upper third at least 200 px tall, and drop the window frame."
+  }
+ ],
+ "also": [
+  "Copy changed: the dek now adds 'The chief's statement doesn't mention the case.' Fit it without overflow.",
+  "Craft judge, all frames: remove any dark blur blobs behind the kicker and counter."
+ ]
+}

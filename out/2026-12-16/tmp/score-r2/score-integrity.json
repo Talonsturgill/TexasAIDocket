@@ -1,0 +1,75 @@
+{
+  "lens": "integrity",
+  "round": 2,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.9,
+      "why": "Two round 1 defects are repaired in the pixels. On frame 3 all seven rows of the tray now clear the footer. I counted 9 x 7 = 63 heads and brass plates on 3+9+9+9 = 30, which matches c54. On frame 9 the far lens is now a tight forward cone under crisp dual panels and reads as a Falcon, not a streetlight. Frames 7 (the pin relief with cast shadows and Kyle's dark sleeve), 8 (the Fraunces granite 5 with flecked mica against the lit Capitol) and 6 (the dark lens close, with the reason boards hung from the pole) are strong physical frames. Four frames still hold the score down. Frame 5 is a man at a kitchen window with a bare violet wall carrying the top 38 percent, and the lit lens he looks at is a dot about 20 px wide. On frame 2 the far skip lines blur together, so the 'one line per year' encoding can't be counted at feed size. On frame 1 the recording lens is still a large amber orb that reads as a traffic signal. On frame 4 the seventh fresh bar runs under the footer, and the frame sits in one magenta mid band."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.0,
+      "why": "The spine holds across the filmstrip: one violet over rose palette, one serif and mono pairing, the counter and the site line. The Falcon pole and the silver blue sedan recur on 1, 2, 4, 5, 6 and 9. The accent means a recording lens on 1, 2, 5 and 9, and the lens on 6 is dark as declared. The story runs in order from the curb out to the Capitol and back to the city limit. One soft spot remains. Frame 3's brass grant plates are a warm gold close to #E0956A, which blurs the accent's one meaning."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 8.0,
+      "why": "Every numeral traces. 63 and 30 come from c54 and the drawn counts match. 2010 and 2022 come from c53 and c56, and the 7 days from c57 and c74. I counted the 7 fresh bars on frame 4. 'Three reasons' is computed from c64's clauses and 'Seven other cities' from c67's list. The 5, '5 bills' and December 4th come from c70, and the caption's December 3rd from c74. Both round 1 leaks are closed. Frame 1 now attributes the missing persons claim ('Round Rock says'), and frame 5 adds 'The chief's statement doesn't mention the case.' No hard fail. Four small looseness points remain. (1) Frame 5's headline says 'a Round Rock lieutenant searched'. c76's quote only says 'the lieutenant involved' in the search and the release. 'its reporter's car' can also be read as Round Rock's reporter. (2) On frame 2 the lit Falcon pole stands about three skip lines before the 2022 pill. On a road where each line is a year, that draws a recording Flock lens around 2018 or 2019. (3) Frame 8 puts an unlabelled Falcon solar pole on the Congress Avenue median in front of the Capitol, and the dek labels only the granite 5 as illustrative. (4) The five bills and the Bucy bill rest on KUT alone, with no bill number (c71 note). In the dossier, frame 8's '4th' is bound to figures.decision_day, whose value is 3. The printed 4 still traces to c70's 'Dec. 4', so it isn't a fail, but the binding is wrong. I couldn't find a machine QA or render report file under out/2026-12-16/ to read. I am not reporting one as failed."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.6,
+      "why": "What, who and where are named: Chief Allen Banks, all Flock use ended effective immediately, the contract ended December 3rd, the 63 cameras, the seven neighbouring towns, and DPS cameras still on state roads. Frame 5 no longer lets the lieutenant case read as a cause. Two stakes stay general. The next step is only 'when lawmakers meet in January', with no bill number, committee or date a Texan could act on. Williamson County is never named on a slide."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 7.6,
+      "why": "The cover asks a real question ('Why did it switch Flock off?') and frame 6 answers it with the chief's three reasons, a genuine turn signalled by the dark lens. Frames 7 to 9 widen out to the neighbours, the Capitol and the state roads, and the close lands on a question. Frame 2's history doesn't pay the cover's question at once. Frame 5 is still the frame that could move without loss."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.3,
+      "why": "Plain, specific and unhyped ('A Round Rock plate reader, gone dark.', 'Austin-Round Rock state Rep. John Bucy', 'state owned roads'). The house rules hold: no colons or dashes, contractions, no banned words, no year on in-year dates. Frame 7's kicker still reads 'The neighbours', a British spelling on a Texas slide. The stacked legend disclaimers read as machine notes rather than a person talking: 'The man pictured is not the reporter.', 'The granite 5 is a sculpture of the count, not a real monument.', 'The spacing between them is illustrative.'"
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 8.0,
+      "why": "The world is new against the last four decks (art_preflight distinct_from_recent lists a truck cab, grass and a helicopter, and courtroom brass). This one is a suburban curb, thermoplastic paint, a county relief and granite in a watch tone, mixing txthree and txbench. The question headline on the cover is a familiar opening move."
+    }
+  ],
+  "weighted_score": 7.8,
+  "weighted_score_exact": 7.804,
+  "hard_fails": [],
+  "ship": true,
+  "one_sentence_fix": "Rebuild frame 2 so all 17 one-per-year skip lines are sharp and countable at 432 px and the lit Falcon pole stands on the 2022 line beside its pill. That makes the deck's one measured history encoding both readable and true, rather than drawing a recording Flock lens years before 2022.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 5,
+      "problem": "A man at a kitchen window under a bare violet wall that carries the top 38 percent as a type plate. The lit lens the beat turns on is a dot about 20 px wide, so 'a car searched by plate' isn't visible at feed size.",
+      "fix": "Drop the window. Put the camera at street level behind and to the side of a standing man at his sedan's rear plate, with the Falcon pole and its lit lens in the upper third at least 200 px tall and the headline on the dark canopy."
+    },
+    {
+      "slide": 2,
+      "problem": "The far skip lines blur into each other, so the dek's one line per year can't be counted. The lit pole sits about three lines before the 2022 pill, and the 2010 pill floats beside the curb rather than on its line.",
+      "fix": "Lower and shorten the camera run so the 17 lines separate with sharp bead-white edges, pin each year pill to its own line, and move the Falcon pole onto the 2022 line at least 300 px tall."
+    },
+    {
+      "slide": 1,
+      "problem": "The recording lens is a big round amber orb in a dark hood and reads as a traffic signal, not a plate reader, on the cover.",
+      "fix": "Model the recessed box camera lens and IR row from frame 6's head, lit dusk gold inside the bezel with a tight glow."
+    },
+    {
+      "slide": 4,
+      "problem": "The seventh fresh bar runs under the footer wash, and the frame sits in one magenta mid band with little real dark.",
+      "fix": "Lift the composition so the nearest bar clears the footer, and rake the coral key lower so the bar shoulders throw violet shadows and the ground-off ghosts fall to navy."
+    }
+  ]
+}

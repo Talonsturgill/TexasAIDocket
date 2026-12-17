@@ -47,12 +47,12 @@
           "anc": []
         },
         {
-          "text": "Plate readers helped find missing persons. Why did Round Rock switch Flock off?",
+          "text": "Round Rock says plate readers helped find missing persons. Why did it switch Flock off?",
           "x": 556,
           "y": 170,
           "w": 444,
-          "h": 370,
-          "font_px": 63,
+          "h": 353,
+          "font_px": 60,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 243, 240)",
@@ -61,39 +61,39 @@
           "lines": [
             [
               556,
-              161,
-              346,
-              78
+              162,
+              424,
+              74
             ],
             [
               556,
-              223,
-              287,
-              78
+              221,
+              322,
+              74
             ],
             [
               556,
-              284,
-              432,
-              78
+              280,
+              274,
+              74
             ],
             [
               556,
-              346,
-              404,
-              78
+              338,
+              411,
+              74
             ],
             [
               556,
-              408,
-              315,
-              78
+              397,
+              419,
+              74
             ],
             [
               556,
-              470,
-              259,
-              78
+              456,
+              247,
+              74
             ]
           ],
           "anc": []
@@ -101,7 +101,7 @@
         {
           "text": "Police Chief Allen Banks ended all of the department's Flock use effective immediately. The city says plate readers also helped officers recover stolen vehicles.",
           "x": 558,
-          "y": 562,
+          "y": 545,
           "w": 440,
           "h": 173,
           "font_px": 25,
@@ -113,31 +113,31 @@
           "lines": [
             [
               558,
-              561,
+              544,
               425,
               35
             ],
             [
               558,
-              596,
+              578,
               432,
               35
             ],
             [
               558,
-              630,
+              613,
               377,
               35
             ],
             [
               558,
-              665,
+              647,
               424,
               35
             ],
             [
               558,
-              699,
+              682,
               186,
               35
             ]
@@ -218,9 +218,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 30589,
+      "render_ms": 31962,
       "ok": true,
-      "load_ms": 450,
+      "load_ms": 403,
       "canvases": [
         {
           "x": 0,
@@ -232,8 +232,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 96.6,
-          "variance": 2016.4
+          "mean": 96.9,
+          "variance": 2058.1
         }
       ],
       "breather": false,
@@ -256,7 +256,6 @@
       "file": "slide-02.html",
       "png": "slide-02.png",
       "console_errors": [
-        "FRAME02 skip0 [835,1118] skipF [456,551] skipN [426,506] pole [877,550] lens [871,323] top [878,213]",
         "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "page_errors": [],
@@ -287,11 +286,11 @@
         },
         {
           "text": "Round Rock police ran plate readers from 2010 and Flock from 2022",
-          "x": 76,
-          "y": 812,
-          "w": 440,
-          "h": 212,
-          "font_px": 54,
+          "x": 556,
+          "y": 150,
+          "w": 452,
+          "h": 218,
+          "font_px": 55.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 243, 240)",
@@ -299,36 +298,36 @@
           "overlap_ok": false,
           "lines": [
             [
-              76,
-              804,
-              420,
-              67
+              556,
+              143,
+              431,
+              68
             ],
             [
-              76,
-              857,
-              376,
-              67
+              556,
+              197,
+              386,
+              68
             ],
             [
-              76,
-              910,
-              332,
-              67
+              556,
+              252,
+              341,
+              68
             ],
             [
-              76,
-              963,
-              381,
-              67
+              556,
+              306,
+              391,
+              68
             ]
           ],
           "anc": []
         },
         {
           "text": "Each skip line on this road stands for one year, from 2010 to the decision. The spacing between them is illustrative.",
-          "x": 78,
-          "y": 1044,
+          "x": 558,
+          "y": 386,
           "w": 420,
           "h": 136,
           "font_px": 25,
@@ -339,26 +338,26 @@
           "overlap_ok": false,
           "lines": [
             [
-              78,
-              1043,
+              558,
+              385,
               393,
               35
             ],
             [
-              78,
-              1077,
+              558,
+              419,
               345,
               35
             ],
             [
-              78,
-              1111,
+              558,
+              453,
               367,
               35
             ],
             [
-              78,
-              1145,
+              558,
+              487,
               227,
               35
             ]
@@ -367,8 +366,8 @@
         },
         {
           "text": "2010",
-          "x": 702,
-          "y": 1069,
+          "x": 211,
+          "y": 491,
           "w": 108,
           "h": 47,
           "font_px": 28,
@@ -379,8 +378,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              720,
-              1073,
+              229,
+              495,
               72,
               37
             ]
@@ -389,8 +388,8 @@
         },
         {
           "text": "2022",
-          "x": 334,
-          "y": 520,
+          "x": 375,
+          "y": 849,
           "w": 108,
           "h": 47,
           "font_px": 28,
@@ -401,8 +400,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              352,
-              524,
+              393,
+              853,
               72,
               37
             ]
@@ -483,9 +482,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 24543,
+      "render_ms": 23281,
       "ok": true,
-      "load_ms": 351,
+      "load_ms": 488,
       "canvases": [
         {
           "x": 0,
@@ -497,8 +496,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 100.2,
-          "variance": 3340.3
+          "mean": 89.9,
+          "variance": 947.9
         }
       ],
       "breather": false,
@@ -521,9 +520,9 @@
       "file": "slide-03.html",
       "png": "slide-03.png",
       "console_errors": [
-        "FRAME03 grid 9x7 heads 63 brass 30 plain 33 persp D 2044 f 1546 last panel bottom 1323 foot 1420",
-        "TXBENCH: RELIEF {\"height_range\":40.03982026313936,\"materials\":14,\"cast_fraction\":0.6860663580246914,\"area\":1,\"render_ms\":6649.5}",
-        "FRAME03 type [166,415,439,548]"
+        "FRAME03 grid 9x7 heads 63 brass 30 plain 33 persp D 2632 f 2457 last panel bottom 1118 foot 1182",
+        "TXBENCH: RELIEF {\"height_range\":35.47509044299305,\"materials\":14,\"cast_fraction\":0.617806755829904,\"area\":1,\"render_ms\":5371}",
+        "FRAME03 type [166,415,439,529]"
       ],
       "page_errors": [],
       "overflow_warnings": [],
@@ -767,9 +766,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 11390,
+      "render_ms": 9098,
       "ok": true,
-      "load_ms": 240,
+      "load_ms": 82,
       "canvases": [
         {
           "x": 0,
@@ -781,8 +780,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 79.9,
-          "variance": 1024
+          "mean": 92.3,
+          "variance": 855.7
         }
       ],
       "breather": false,
@@ -1058,12 +1057,12 @@
           "anc": []
         },
         {
-          "text": "The Tribune says a Round Rock lieutenant searched for its reporter's car",
+          "text": "Round Rock police told the Tribune a search for its reporter's car broke policy",
           "x": 72,
           "y": 128,
           "w": 880,
-          "h": 229,
-          "font_px": 78,
+          "h": 223,
+          "font_px": 76,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 243, 240)",
@@ -1073,30 +1072,30 @@
             [
               72,
               118,
-              831,
-              96
+              837,
+              93
             ],
             [
               72,
-              194,
-              810,
-              96
+              192,
+              714,
+              93
             ],
             [
               72,
-              271,
-              632,
-              96
+              267,
+              822,
+              93
             ]
           ],
           "anc": []
         },
         {
-          "text": "Police told the reporter an internal review found the search and the release of the images against policy, and the lieutenant was disciplined. The man pictured is not the reporter.",
+          "text": "An internal review found the search and the release of the images inconsistent with policy, and the lieutenant involved was disciplined. The chief's statement doesn't mention the case. The man pictured is not the reporter.",
           "x": 74,
-          "y": 381,
+          "y": 375,
           "w": 820,
-          "h": 110,
+          "h": 147,
           "font_px": 27,
           "weight": "600",
           "family": "Manrope",
@@ -1106,20 +1105,26 @@
           "lines": [
             [
               74,
-              380,
-              806,
+              374,
+              738,
               37
             ],
             [
               74,
-              417,
-              813,
+              411,
+              766,
               37
             ],
             [
               74,
-              454,
-              622,
+              448,
+              753,
+              37
+            ],
+            [
+              74,
+              485,
+              543,
               37
             ]
           ],
@@ -1199,9 +1204,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 48102,
+      "render_ms": 46799,
       "ok": true,
-      "load_ms": 334,
+      "load_ms": 567,
       "canvases": [
         {
           "x": 0,
@@ -1213,8 +1218,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 97,
-          "variance": 2288.1
+          "mean": 96.3,
+          "variance": 2241.3
         }
       ],
       "breather": false,
@@ -1237,10 +1242,11 @@
       "file": "slide-06.html",
       "png": "slide-06.png",
       "console_errors": [
-        "FRAME06 head 500,690 lens 656,651 pole@head 322,659 pole@-1 342,2437 tags 718,247 w0.290 h0.034 | 673,350 w0.247 h0.034 | 646,452 w0.220 h0.034",
+        "FRAME06 cropped above arms: 31",
+        "FRAME06 head 548,670 lens 704,631 pole@head 370,639 pole@-1 387,2404 tags 738,225 w0.260 h0.032 | 697,328 w0.222 h0.033 | 671,431 w0.197 h0.033",
         "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
         "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
-        "FRAME06 type 901 to 1200"
+        "FRAME06 type 878 to 1200"
       ],
       "page_errors": [],
       "overflow_warnings": [],
@@ -1270,11 +1276,11 @@
         },
         {
           "text": "Chief Allen Banks gave three reasons for ending all Flock use",
-          "x": 420,
-          "y": 901,
-          "w": 580,
-          "h": 169,
-          "font_px": 57.5,
+          "x": 484,
+          "y": 878,
+          "w": 516,
+          "h": 162,
+          "font_px": 55,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 243, 240)",
@@ -1282,33 +1288,33 @@
           "overlap_ok": false,
           "lines": [
             [
-              420,
-              893,
-              538,
-              71
+              484,
+              870,
+              515,
+              68
             ],
             [
-              420,
-              949,
-              572,
-              71
+              484,
+              924,
+              382,
+              68
             ],
             [
-              420,
-              1006,
-              290,
-              71
+              484,
+              978,
+              442,
+              68
             ]
           ],
           "anc": []
         },
         {
           "text": "The grant funded contract was expiring and fewer agencies were taking part. Multiple plate reader bills had been filed in the Legislature.",
-          "x": 422,
-          "y": 1092,
-          "w": 580,
-          "h": 108,
-          "font_px": 26,
+          "x": 486,
+          "y": 1062,
+          "w": 514,
+          "h": 138,
+          "font_px": 25,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(240, 230, 255)",
@@ -1316,22 +1322,28 @@
           "overlap_ok": false,
           "lines": [
             [
-              422,
-              1091,
-              537,
-              36
+              486,
+              1061,
+              467,
+              35
             ],
             [
-              422,
-              1127,
-              576,
-              36
+              486,
+              1095,
+              435,
+              35
             ],
             [
-              422,
-              1163,
-              544,
-              36
+              486,
+              1130,
+              499,
+              35
+            ],
+            [
+              486,
+              1164,
+              187,
+              35
             ]
           ],
           "anc": []
@@ -1404,10 +1416,10 @@
         },
         {
           "text": "The grant funded contract expiring",
-          "x": 455,
-          "y": 224,
-          "w": 526,
-          "h": 46,
+          "x": 498,
+          "y": 203,
+          "w": 481,
+          "h": 44,
           "font_px": 24,
           "weight": "700",
           "family": "JetBrains Mono",
@@ -1416,9 +1428,9 @@
           "overlap_ok": false,
           "lines": [
             [
-              473,
-              230,
-              490,
+              510,
+              208,
+              457,
               31
             ]
           ],
@@ -1426,10 +1438,10 @@
         },
         {
           "text": "Fewer participating agencies",
-          "x": 453,
-          "y": 327,
-          "w": 439,
-          "h": 46,
+          "x": 497,
+          "y": 306,
+          "w": 400,
+          "h": 44,
           "font_px": 24,
           "weight": "700",
           "family": "JetBrains Mono",
@@ -1438,9 +1450,9 @@
           "overlap_ok": false,
           "lines": [
             [
-              471,
-              333,
-              403,
+              509,
+              311,
+              376,
               31
             ]
           ],
@@ -1448,10 +1460,10 @@
         },
         {
           "text": "Plate reader bills filed",
-          "x": 455,
-          "y": 429,
-          "w": 382,
-          "h": 46,
+          "x": 498,
+          "y": 409,
+          "w": 347,
+          "h": 44,
           "font_px": 24,
           "weight": "700",
           "family": "JetBrains Mono",
@@ -1460,9 +1472,9 @@
           "overlap_ok": false,
           "lines": [
             [
-              473,
-              435,
-              346,
+              510,
+              414,
+              323,
               31
             ]
           ],
@@ -1476,9 +1488,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 37768,
+      "render_ms": 29621,
       "ok": true,
-      "load_ms": 302,
+      "load_ms": 226,
       "canvases": [
         {
           "x": 0,
@@ -1490,8 +1502,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 99,
-          "variance": 2210
+          "mean": 96.3,
+          "variance": 1981.8
         }
       ],
       "breather": false,
@@ -2377,9 +2389,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 30318,
+      "render_ms": 31775,
       "ok": true,
-      "load_ms": 312,
+      "load_ms": 314,
       "canvases": [
         {
           "x": 0,
@@ -2391,8 +2403,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 92.6,
-          "variance": 2131.2
+          "mean": 94.1,
+          "variance": 2115.5
         }
       ],
       "breather": false,

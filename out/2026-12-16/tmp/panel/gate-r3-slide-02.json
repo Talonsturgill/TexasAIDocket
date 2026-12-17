@@ -1,0 +1,7 @@
+{
+ "source": "gate repair after panel round 2",
+ "slide": 2,
+ "gate": "layout_check --require",
+ "problem": "slide 2: 0.23 of the 4822 cells inside the primary image rect carry any detail (luminance std over 6), under the 0.25 line. NEVER answer it with a ruled grid or rows of ticks. Model the subject's own features inside the rect: asphalt joints, crack sealant, patch seams, wear and oil in the albedo, curb joints, drain inlets, a light pool falling off across them.",
+ "keep": "Keep the Falcon pole at the 2022 skip line (fact c56), the 17 one-per-year skips, the copy and the type layout. Accent stays at 0.002 or more."
+}

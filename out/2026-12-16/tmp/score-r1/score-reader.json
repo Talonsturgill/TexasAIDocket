@@ -1,0 +1,74 @@
+{
+  "lens": "reader",
+  "round": 1,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.6,
+      "why": "Read from final/contact_sheet.png at feed size. Frames 1, 7, 8 and 9 hold. On 1 the plate reader on its pole fills the left third with a lit lens, the sedan passes and the type sits in the sky. On 8 the granite 5 and the lit Capitol make one clear subject. On 9 the green ROUND ROCK sign and the far lit lens explain the close by themselves. On 7 the county relief with raised pins reads as a real place. Frame 3's tray is drawn from FIG (9 by 7, 30 brass plates counted back in slide-03.html), so the count really is the picture. The weak frames are 5, 2, 6 and 4. On 5 the man reads as sitting at a window, the pole and its lit lens are a speck, and the beat ('that was somebody's own car') is not visible. On 2 the subject is a generic two lane road; the yearly skip lines can't be counted at feed size, and the 2022 pole is a tiny mark at the horizon. On 6 the close of the camera head sits in pink haze, with three mono pills stacked on the pole competing with it, and the dark lens doesn't read as the turn. On 4 the seven fresh bars and the ghost bars past them don't separate, so 'seven days' isn't seen. All nine are colour lit v2 with no grey mush, which puts this in the 7s rather than lower."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.5,
+      "why": "The spine holds across the filmstrip: one violet over rose watch palette, Fraunces headlines, mono kickers, the counter at top right and the citation and site line at the foot on every frame. The accent (gold) means only a recording lens, on 1, 2, 5 and 9, and it is missing on 6, as planned. The story runs curb, history, count, memory, person, answer, region, Capitol, city limit, which is the storyboard's 'walk from one curb out to the Capitol'. The relief on frames 3 and 7 changes the medium without breaking the palette. Frame 5's interior or window look is the one frame slightly outside the street world."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 8.0,
+      "why": "Every slide numeral traces. 2010 and 2022 come from c53 and c56, 30 and 63 from c54 (FIG asserted in slide-03.html), seven days from c57 and c74, five bills and December 4th from c70, and the seven towns from c67. Secondary claims are attributed on the slide ('KUT reports', 'The Tribune says'), and slide 5 discloses that the man pictured is not the reporter. The deck never ties the Governor's or Comptroller's moves to the chief, which matches the fact check. One phrasing is looser than its source. Slide 1's headline states 'Plate readers helped find missing persons' as fact, but c58 is the department's own account with no outcome data, and only the dek attributes it ('The city says ... also'). Slide 5 sits right before 'The answer' and could read as a fourth reason, which the chief's statement does not give (the article notes this). Slide 6's three reasons keep that boundary."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.4,
+      "why": "A Texan learns what happened (all Flock use ended, network shut down), who decided it (Chief Allen Banks, slides 1 and 6), why in his words (slide 6), and that seven nearby towns did the same (slide 7). The stake is concrete on slide 5, a lieutenant searching a reporter's car. What they can do next is weak. The close (slide 9) is a rhetorical 'who should decide' with no named bill, committee or date beyond 'January'. Slide 8 names Rep. John Bucy but not his bill. No slide says Williamson County. The deadline is a month, not a date. 'What can I do' is left to the reader."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 7.4,
+      "why": "The cover's question ('Why did Round Rock switch Flock off?') earns the swipe, and slide 9 lands on the state cameras still running. Frame 2 doesn't pay at once, though. The answer is held to slide 6, and slides 2 to 4 (history, count, retention) are context a reader swipes through waiting for it. Slide 2 could be cut, since the caption and slide 3 carry the history, and slide 4 could move without loss. The turn at 6 and the widening at 7 and 8 work."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.0,
+      "why": "The copy is clean, plain and specific to Round Rock and the I-35 towns, with no boosterism or doom. Three things flatten it. Slide 7's kicker is 'The neighbours', a British spelling no Texan writes. Four of nine deks end in a disclaimer ('The spacing between them is illustrative', 'The man pictured is not the reporter', 'The granite 5 is a sculpture of the count, not a real monument', 'The distant lit lens is drawn to illustrate'), which reads as the machine hedging in the reader's last line. Slide 8's headline 'ahead of January' is stiff."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "The storyboard records one watch deck in the last seven. The opening move (a street object at dusk with a question headline) and the mix of a txthree street world with two txbench reliefs and a type-as-object granite numeral give it its own structure. Not verified frame by frame against the last four decks from this lens. Policing-camera subjects have appeared in the record before (related items tx-2026-0111, tx-2026-0226, tx-2026-0180), so the subject is familiar even though this treatment is fresh."
+    }
+  ],
+  "weighted_score": 7.666,
+  "hard_fails": [],
+  "ship": false,
+  "one_sentence_fix": "Fetch and cite Rep. Bucy's bill (number and committee) or the other filed plate reader bills, so slides 8 and 9 tell a Round Rock reader exactly which bill to follow in January rather than closing on 'who should decide'.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 5,
+      "problem": "The man reads as sitting at a window looking out, and the pole and its lit accent lens are a speck, so the beat about a car searched by plate isn't visible at feed size.",
+      "fix": "Move the camera to street level behind and to the side of a standing man at his sedan's rear plate, with the Falcon pole and its lit gold lens in the upper third at least 200 px tall, and drop the window frame."
+    },
+    {
+      "slide": 2,
+      "problem": "A generic two lane road whose one-per-year skip lines can't be counted, with the 2022 pole a tiny mark near the horizon and the 2010 pill floating near the type.",
+      "fix": "Lower the camera and shorten the run so the 17 skip lines are spaced to be countable, and bring the 2022 Falcon pole forward to at least 300 px tall beside its pill line."
+    },
+    {
+      "slide": 6,
+      "problem": "The close of the Falcon head is soft in pink haze, and three pills stacked on the pole compete with it, so the dark lens (the deck's turn) doesn't read.",
+      "fix": "Crop tighter so the housing and dark lens fill half the frame under a hard side key with a visible violet sky reflection in the glass, and move the three reason pills into the quiet sky above the head."
+    },
+    {
+      "slide": 4,
+      "problem": "The seven fresh crosswalk bars and the ghost bars past them are barely different in value, so 'seven days kept' isn't counted at a glance.",
+      "fix": "Rake the coral key lower across the seven fresh bars so their shoulders flare bright, and darken the grinder scars of the removed bars into clear navy ghosts."
+    }
+  ]
+}

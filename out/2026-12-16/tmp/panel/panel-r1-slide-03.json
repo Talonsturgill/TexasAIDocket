@@ -1,0 +1,19 @@
+{
+ "source": "panel round 1 (out/2026-12-16/score-*.json)",
+ "slide": 3,
+ "judge_fixes": [
+  {
+   "judge": "integrity",
+   "problem": "The seventh, nearest row of heads is cropped by the bottom edge, and the site line and source tag lie directly over the tray, so the count of 63 is partly hidden under type.",
+   "fix": "Pull the camera back or tilt the tray up so all seven rows sit fully above the footer wash, leaving the footer on the open violet ground."
+  },
+  {
+   "judge": "craft",
+   "problem": "The top 40 percent is a flat water-textured band that carries the type. The tray reads as a chart rather than an object, its bottom row is cropped by the frame edge with the footer printed over it, and the gold brass plates collide with the dusk-gold accent meaning.",
+   "fix": "Raise the camera angle so the tray bleeds off the top and both sides, with the headline set in the tray's own shadowed margin. Pull the grid up so all seven rows clear the footer, and turn the brass to a darker, less saturated aged bronze, far from #E0956A."
+  }
+ ],
+ "also": [
+  "Craft judge, all frames: remove any dark blur blobs behind the kicker and counter."
+ ]
+}

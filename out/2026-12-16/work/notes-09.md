@@ -113,3 +113,27 @@ Backup: out/2026-12-16/tmp/keep/slide-09.pre-flow.html. Render dir out/2026-12-1
 - Gates: value_register ok (L* 27.1, grey mid 0.008, vivid 0.866, near black 0.173); layout_check --require exit 0 on a scratch
   run (out/2026-12-16/tmp/f09/run): slide 9 detail 0.40, accent 0.0030; print_ban clean; render prints SKY IN FRAME.
 - Still weak: the nearest stones read a little like flat coins at full size; the far lens is still a small target.
+
+# PANEL REWORK r1 (critique out/2026-12-16/tmp/panel/panel-r1-slide-09.json; render dir out/2026-12-16/work/panel2-09)
+Fixes asked: far lens bloom read as a sodium streetlight (cut to a third, aim as a short forward cone, panels crisp); hard
+vertical seam where the gravel meets the shoulder, cobbles larger than the dek letters; dark blur blobs behind kicker and counter.
+## panel render 1: baseline, unchanged slide.
+## panel render 2
+- Lens blooms cut to a third (3.3, 1.7, 1.0, 0.55, 0.3 m in CH.ACCENT, 0.15 m white core). New forward cone: ConeGeometry
+  (open, apex at the lens) aimed down the road at roadPt(FAR_S-10), additive. Result: pale pink wedge, aimed too level.
+- Gravel tile 2048 px, stones at half scale (3 to 16 mm) x13 count, ragged edges with high frequency terms and row jitter,
+  GV_IN 0.6. Result: a comb of horizontal streaks at the edge (alphaTest + mip at a grazing angle).
+- Develop by hand (same as CH.develop) and seat only .tx-site and .src: the kicker and counter stand on the deep blue zenith
+  without the chassis's dark blur seats. Chassis untouched.
+## panel render 3
+- Cone normal blending through an alphaMap ramp (holds the gold), shorter; edge low-frequency only. Lens too faint at 432.
+## panel render 4
+- Gravel tile: past the shoulder side edge it is opaque chip seal in the shoulder's own colour and speckle, fines bed grades
+  from clay to that plum, stones bound to the band, so no alpha cut streaks; the edge is soft and ragged, no seam.
+- Bloom opacities up (0.6, 0.9, 1, 1, 1, white 0.22 m), cone L 9 m r 1.5 m opacity 0.85 aimed at roadPt(FAR_S-9, 0.4, 0).
+- qa pass (0 fail, 4 warn: canvas raster text ROUND ROCK and CITY LIMIT (the sign legend, a bitmap on purpose), the FRAME09
+  console log, SKY IN FRAME verdict); value_register ok (median L* 28.0, grey mid 0.008, vivid 0.866, near black 0.157).
+  Self score 8.3.
+## still weak
+- The far lens is a small gold point with a short beam; reads at 432 but stays a small target in the right third.
+- The beam reads a little level (perspective) rather than plainly down onto the lane.

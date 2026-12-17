@@ -1,0 +1,14 @@
+{
+ "source": "panel round 1 (out/2026-12-16/score-*.json)",
+ "slide": 6,
+ "judge_fixes": [
+  {
+   "judge": "reader",
+   "problem": "The close of the Falcon head is soft in pink haze, and three pills stacked on the pole compete with it, so the dark lens (the deck's turn) doesn't read.",
+   "fix": "Crop tighter so the housing and dark lens fill half the frame under a hard side key with a visible violet sky reflection in the glass, and move the three reason pills into the quiet sky above the head."
+  }
+ ],
+ "also": [
+  "Craft judge, all frames: remove any dark blur blobs behind the kicker and counter."
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "source": "panel round 1 (out/2026-12-16/score-*.json)",
+ "slide": 9,
+ "judge_fixes": [
+  {
+   "judge": "integrity",
+   "problem": "The far lit lens carries a round sodium-style bloom about four times the housing height and reads as a streetlight. The shoulder gravel still ends in a hard vertical seam.",
+   "fix": "Cut the far lens bloom radius to a third and aim it as a short forward cone with the solar-panel silhouette crisp against the sky, then feather the gravel into a ragged chip-seal edge along the fog line."
+  },
+  {
+   "judge": "craft",
+   "problem": "A hard vertical seam runs through the lower frame where the gravel meets the asphalt, and the cobbles are larger than the dek letters. The far accent lens has a round bloom about four times the housing's height, so it reads as a sodium streetlight.",
+   "fix": "Feather the gravel into a ragged chip-seal edge along the fog line at half the stone scale. Cut the far lens bloom to a third of its radius, aim it as a short forward cone, and keep the solar panels crisp so it reads as the same Falcon as the near pole."
+  }
+ ],
+ "also": [
+  "Craft judge, all frames: remove any dark blur blobs behind the kicker and counter."
+ ]
+}

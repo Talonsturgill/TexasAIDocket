@@ -84,7 +84,7 @@ accent: '#E0956A'
 claims: [c58, c52, c55, c61]
 type:
   kicker: 'A Round Rock curb'
-  hook: 'Plate readers helped find missing persons. Why did Round Rock switch Flock off?'
+  hook: 'Round Rock says plate readers helped find missing persons. Why did it switch Flock off?'
   dek: 'Police Chief Allen Banks ended all of the department''s Flock use effective immediately. The city says plate readers also helped officers recover stolen vehicles.'
 job: 'I drove past this on Monday. Round Rock police ended all use of Flock, effective immediately, and the chief made the call.'
 numerals: []
@@ -202,8 +202,8 @@ accent: '#E0956A'
 claims: [c76]
 type:
   kicker: 'One car'
-  hook: 'The Tribune says a Round Rock lieutenant searched for its reporter''s car'
-  dek: 'Police told the reporter an internal review found the search and the release of the images against policy, and the lieutenant was disciplined. The man pictured is not the reporter.'
+  hook: 'Round Rock police told the Tribune a search for its reporter''s car broke policy'
+  dek: 'An internal review found the search and the release of the images inconsistent with policy, and the lieutenant involved was disciplined. The chief''s statement doesn''t mention the case. The man pictured is not the reporter.'
 job: 'That was somebody''s own car. The Tribune reports a lieutenant searched for and released images of its reporter''s car, and that an internal review found this against policy and led to discipline.'
 numerals: []
 composition:

@@ -1,0 +1,195 @@
+{
+ "weighted_score": 7.696,
+ "judges": [
+  7.8,
+  7.74,
+  7.48
+ ],
+ "spread": 0.32,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.5,
+   "weight": 0.22,
+   "judges": [
+    7.9,
+    7.5,
+    7.5
+   ]
+  },
+  "deck_coherence": {
+   "score": 8.0,
+   "weight": 0.12,
+   "judges": [
+    8.0,
+    7.7,
+    8.0
+   ]
+  },
+  "claim_integrity": {
+   "score": 8.0,
+   "weight": 0.2,
+   "judges": [
+    8.0,
+    8.0,
+    8.0
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.6,
+   "weight": 0.16,
+   "judges": [
+    7.6,
+    8.0,
+    7.0
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.6,
+   "weight": 0.1,
+   "judges": [
+    7.6,
+    7.8,
+    7.5
+   ]
+  },
+  "voice": {
+   "score": 7.3,
+   "weight": 0.1,
+   "judges": [
+    7.3,
+    7.3,
+    7.0
+   ]
+  },
+  "variety": {
+   "score": 7.8,
+   "weight": 0.1,
+   "judges": [
+    8.0,
+    7.8,
+    7.0
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 3 refused on the threshold, not on a fault, and scored 7.48 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 3,
+   "score": 7.48,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.48 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 5,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "A man at a kitchen window under a bare violet wall that carries the top 38 percent as a type plate. The lit lens the beat turns on is a dot about 20 px wide, so 'a car searched by plate' isn't visible at feed size.",
+     "fix": "Drop the window. Put the camera at street level behind and to the side of a standing man at his sedan's rear plate, with the Falcon pole and its lit lens in the upper third at least 200 px tall and the headline on the dark canopy."
+    },
+    {
+     "judge": 2,
+     "problem": "The top 38 percent of the frame is a bare flat violet wall that exists only to carry the headline and dek. The window floats in it, and the lit lens the man looks at is about a 20 px glow lost in the canopy.",
+     "fix": "Push the camera toward the glass until the window frame bleeds off the top and both sides. The headline then sits on the dark oak canopy, and the Falcon housing with its lit lens grows to at least 60 px."
+    },
+    {
+     "judge": 3,
+     "problem": "The figure is a stiff primitive seen from behind, and the window frame, sink and counter take half the frame, so the car and the lit lens (the actual point) are small.",
+     "fix": "Crop in past the window frame so the sedan and the lit Falcon lens own the upper two-thirds, and keep only the man's shoulder and head as a dark foreground silhouette at the left edge."
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The far skip lines blur into each other, so the dek's one line per year can't be counted. The lit pole sits about three lines before the 2022 pill, and the 2010 pill floats beside the curb rather than on its line.",
+     "fix": "Lower and shorten the camera run so the 17 lines separate with sharp bead-white edges, pin each year pill to its own line, and move the Falcon pole onto the 2022 line at least 300 px tall."
+    },
+    {
+     "judge": 2,
+     "problem": "The lens beam is a flat translucent orange wedge pasted into a rendered scene. The 2022 pill floats mid-lane about 300 px from the pole, the pole stands near the 2019 to 2020 lines rather than at 2022, and a saturated green lawn owns about 45 percent of the frame.",
+     "fix": "Move the Falcon pole to the verge beside the 2022 skip line and pin the pill to that line. Replace the wedge with a short volumetric cone that falls off into the lane, and pull the lawn green toward the deck's violet shadow."
+    },
+    {
+     "judge": 3,
+     "problem": "A flat plan view over a dull olive field that breaks the palette. The lit pole stands near 2010 rather than at the 2022 line, so the year metaphor doesn't read.",
+     "fix": "Move the Falcon pole to the 2022 dash with its pill beside it, drop the camera to about 2 m so the dashes recede toward 2010 on the horizon, and regrade the verge to the deck's dry rose grass."
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The top 40 percent is a flat textured violet band carrying the type. The raked tray reads as an icon chart with little dark, and the ochre brass plates sit near the dusk gold accent.",
+     "fix": "Raise the camera so the tray fills and bleeds off the top and both sides, set the headline in the tray's own shadowed rim, and turn the brass to a dark aged bronze well away from #E0956A."
+    },
+    {
+     "judge": 3,
+     "problem": "Violet heads on a violet tray on a violet field, crammed into the lower half. At feed size it reads as an icon grid and not a lit object.",
+     "fix": "Lower the camera to about 35 degrees, push the tray to bleed off the left and bottom edges at two-thirds of the frame, and make the plate a lighter anodised rose so the panels and the brass grant plates separate against it under a raking coral key."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The seventh fresh bar runs under the footer wash, and the frame sits in one magenta mid band with little real dark.",
+     "fix": "Lift the composition so the nearest bar clears the footer, and rake the coral key lower so the bar shoulders throw violet shadows and the ground-off ghosts fall to navy."
+    },
+    {
+     "judge": 2,
+     "problem": "The whole frame sits in one magenta mid band with no real dark. Dark blur blobs still sit behind the kicker, counter and footer, and the nearest fresh bar is half under the footer blob.",
+     "fix": "Lower the camera toward the planned 40 cm with a low raking coral key, so each bar's shoulder throws a violet shadow and the ghost bars fall to navy. Delete the four corner blobs and shift the crosswalk up so the nearest bar clears the footer."
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The recording lens is a big round amber orb in a dark hood and reads as a traffic signal, not a plate reader, on the cover.",
+     "fix": "Model the recessed box camera lens and IR row from frame 6's head, lit dusk gold inside the bezel with a tight glow."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The kicker 'THE ANSWER' collides with the pole's left edge, and a cropped box and shelf at the top left read as an accident.",
+     "fix": "Crop the camera about 120 px right so the pole clears the kicker by at least 40 px and the stray top-left box leaves the frame."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 2,
+ "rounds": 2,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 2,
+ "rung": 7.7,
+ "work_order": "no judge found a hard fail, and the median 7.696 is under this round's rung of 7.7. KEEP EDITING: fix the judges' named defects, re-render and re-score. At the round cap the finished deck ships whatever it scored. Start with the frames the judges charge the art for, in this order, slides 5, 2, 3, 4, 1, 6 (`artwork_weakest_frames`), one concrete change each",
+ "craft_floor": "pending, because a deck under its rung is sent back by the work order first"
+}

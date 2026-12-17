@@ -546,6 +546,25 @@
   "render_sha256": "528e486be9cd4e5d9598a83cb8a98d4bd025de50eaa7963778c59dba74e83b4e"
  },
  {
+  "slide": 3,
+  "round": 5,
+  "score": 7.6,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "fixes": [
+   "Round 4 fix 1 landed: the seam is gone, and the headline, dek and pills sit on one continuous anodised field. Round 4 fix 2 landed for the footer, since c54 c62 and the site line now sit on plain field below the plate. The rework undid the bottom bleed, though. The whole plate now floats centred inside the frame with its rounded rim showing on all four sides, so it reads as a tray placed on a background, not a field that runs out of the picture. Scale the block about 12 percent and push the camera down and left, so the front edge and the left edge run off the frame as the brief planned. Keep the footer clear by letting it fall over the bled plate margin past row seven, or over the plain field to the right of the block.",
+   "The light pool from round 2 and round 4 is still missing. All 63 heads are lit evenly, so the 30 brass plates read as a pattern but not as the lit part of the field. Bring in a warm coral falloff from the low west key, brightest over the 30 grant heads at lower left and fading to cooler violet over the 33 bare heads at the top. Deepen the short violet cast shadows of frames and plates so each head stands off the plate, and give the bare pole stubs in rows one to three a rounded bracket foot with its own contact shadow so they stop reading as thin lines."
+  ],
+  "verdict": "rework",
+  "render_sha256": "d62c386069ba6362163534d5d0cea297ba50c0360f41a15158a84abcf33694c8"
+ },
+ {
   "slide": 4,
   "round": 5,
   "score": 7.6,
@@ -565,6 +584,80 @@
   "render_sha256": "7e392ad77cb024c8f81369112878b40ca4f71978a9fede8aa483b7f4f09666e8"
  },
  {
+  "slide": 6,
+  "round": 5,
+  "score": 8.2,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 8,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Round 4 fixes checked. Top left corner LANDED: the clipped dark box and its shelf are gone, and the kicker 'THE ANSWER' now sits clear of the pole on soft oak. Pink struts NOT LANDED: the short diagonal struts under the three upper collars still stop in mid air at the plates' left edges. Run each one up into the rail it holds, or delete it. Pole sheen is unchanged: the left highlight reads, but the right edge still has no coral rim from the west. This is minor and not raised again.",
+   "Minor, from the rework: the hanging cable that curls out under the camera ends a few pixels from the 'C' of 'Chief'. Shorten the curl or tuck it behind the pole so no drawn line comes near the headline's glyph band. Note for the gate, not the score: the camera head reads saturated magenta. The lens is dark, the accent is absent and the lamp is off, all as briefed."
+  ],
+  "verdict": "ship",
+  "render_sha256": "3124db70a38e694d328926dabc4cf6cf0f429ac59dbef171523ad53f40611f75"
+ },
+ {
+  "slide": 9,
+  "round": 5,
+  "score": 8.4,
+  "points": {
+   "only_this_sentence": 9,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 8,
+   "unlike_neighbours": 9,
+   "honest": 8
+  },
+  "fixes": [
+   "Round 4 fix 1 mostly landed. The hard vertical gravel seam is gone. The shoulder now fades through a soft pink headlamp spill into the asphalt, and the foreground stones are smaller and settle under the dek. What is left is a faint banded edge where the lit shoulder meets the road beside the pole, at about display x 820 to 900, y 850 to 1100, plus a straight cutoff where the grass ends at about y 1150 on the left. Break both edges with a few scattered chips and grass tufts so the verge runs out raggedly. This is a polish note and does not block shipping.",
+   "Round 4 fix 2 landed. The far lens is now a tight accent core on the housing with a short forward cone aimed at the road. The dual panels read crisp against the rose sky, so it reads as the same Falcon as the dark near pole and no longer as a sodium lamp. At 432 px the far pole is small. Lifting it about 15 percent, or easing the camera a few degrees right so it sits clear of the sedan, would land the last turn of the story faster. Gate note carried from round 4, not a new fault: the sign's ROUND ROCK and CITY LIMIT legend is legible. The brief's planned picture asks for it, but confirm the text and print gates accept it."
+  ],
+  "verdict": "ship",
+  "render_sha256": "5510b374737dfa82a00551c6caa309aa6a57c3a405134d6df368f0f60aa0324c"
+ },
+ {
+  "slide": 1,
+  "score": 8.0,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 8,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "fixes": [
+   "Round 4 optional fix 1 did not land, and the frame has not got worse. The sedan is still a low detail box: a flat black grille slab, a flat hood, and its headlamps lit with no spill on the asphalt ahead. Give it a chamfered bumper, a split grille, a soft pool of cool headlamp light on the lane ahead and a soft contact shadow under the sills. The car the lens watches should be as finished as the lens.",
+   "Round 4 optional fix 2 only partly landed. The recessed dusk gold lens, the bezel, the hood and the IR row hold up at full size, and the accent appears only on the recording lens. The housing's left side body is still a plain mauve slab. Add a seam line, two or three fasteners and a faint grime gradient toward the bottom edge. Optional: lower the saturation of the bright yellow green parkway grass a step so it doesn't compete with the lens as the warm point."
+  ],
+  "verdict": "ship",
+  "render_sha256": "542215a5822445f08efaaae04ab70140b1d32d89319ce9d28a9d762111a9b580"
+ },
+ {
+  "slide": 2,
+  "score": 7.3,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 7,
+   "honest": 9
+  },
+  "fixes": [
+   "Round four fix 1 landed halfway. The 150 px disc is gone and the lens now has a small hot point, but it has been swapped for a flat, solid orange trapezoid beam with a ghost outline. It reads as a cartoon flashlight cone, a primitive left as a primitive, and it is the largest accent shape in the frame. Delete the solid wedge. Keep only a tight bloom on the lens face, and if a field of view is wanted, show it as a faint, falloff-graded wash on the asphalt, never a filled polygon. The long pole shadow now reaches across the lanes toward the 2022 skip and reads, so keep it. Also remove or explain the two unmotivated dark blobs: the cast shadow at the right edge beside the pole and the smudges under the footer at bottom centre, which are shadows of objects that are not there.",
+   "Round four fix 2 landed. The flat dark rectangles are gone and the foreground asphalt is now the sharpest part of the road. What is left soft is the verge. Two thirds of the frame is a flat, even green field with sparse identical tufts and a flat purple sky strip with a hard dark haze band under it. Plant the brief's crape myrtles and shrubs along the parkway (two or three, casting violet shadows from the low west key) and add a fence line or a driveway apron at the field edge so the field reads as Round Rock at dusk rather than a default ground plane. Soften the sky to horizon join into one graded haze."
+  ],
+  "verdict": "rework",
+  "render_sha256": "d51591502e5a094a792b0636c405a2eae1b40d6ac0265f7eeaca2097dc8307d8"
+ },
+ {
   "slide": 4,
   "round": 6,
   "score": 7.7,
@@ -582,5 +675,77 @@
   ],
   "verdict": "rework",
   "render_sha256": "20babdbb5538b38e2ffce620979b662903e64931f9f51c2a8626c9f5dad6958b"
+ },
+ {
+  "slide": 5,
+  "score": 7.2,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 8,
+   "crafted": 6,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "fixes": [
+   "Round 3 fix 1 partly landed. The sedan is now larger and fills the window, and the pole stands right behind it, so the kitchen-window idea reads as 'that is his car out there'. The lens still has not landed. It is a small square housing facing the viewer, with a round warm halo about 120 px wide at full size. With no cool LED streetlight anywhere in the frame, it still reads as a porch lamp, not a camera that recorded his plate. Cut the halo down to a tight hard glint on the lens disc. Angle the housing visibly down toward the sedan's rear quarter. Put one cool LED streetlight (CH.LED) further down the street, with its blue-white pool on the asphalt, so the gold can only mean the camera. The faucet still cuts the car at the door line. Slide it left toward the man, or drop it below the sill, so the line from his head to the car to the lens is clean.",
+   "Round 3 fix 2 did not land. The top 40 percent is still one flat, unlit violet plane, and the man's shirt is still washed pink with no shadow side. Keep the wall quiet for the type, but give it a surface: a soft painted falloff, darker toward the top corners, the window casing throwing a shadow onto it, and cool spill from outside on the wall beside the frame. Model the shirt with a shadow side under the coral key and contact shadows where his forearms meet the counter. While you are there, the sedan's side glass shows a hard black rectangle and the field to the left of the house is an empty brown plane. Give the glass reflection and interior tint, and close the field with a cedar elm or the neighbour's fence."
+  ],
+  "verdict": "rework",
+  "render_sha256": "fe22fa1377d044d511d636e97b312e860bd531c35ce8b78e9e0943c9a8368aa6"
+ },
+ {
+  "slide": 2,
+  "score": 7.3,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 7,
+   "honest": 9
+  },
+  "fixes": [
+   "Round six fix 1 did not land. The solid orange trapezoid beam is still on the lens, unchanged. It is a flat filled polygon with a hard edge, the biggest accent shape in the frame, and it reads as a cartoon flashlight cone. Delete the wedge. Leave only a tight hot bloom on the lens face, and if a field of view is wanted, make it a faint falloff wash on the asphalt, never a filled shape. The other half of that fix landed. The unmotivated right-edge shadow and the smudges under the footer are gone, and the pole shadow along the 2022 skip reads, so keep it.",
+   "Round six fix 2 landed in part. Three shrubs with violet west-key shadows now sit by the pole and the trees are thinned on the left. Still unfixed: about half the frame is an even pink ground plane with sparse identical tufts and no Round Rock in it, and the horizon is still a hard darker haze band under a flat violet strip at the top. Add one fence line or a driveway apron along the right verge so the field reads as a place, and grade the sky into the horizon as one continuous haze with no band."
+  ],
+  "verdict": "rework",
+  "render_sha256": "bbfbb7724646ae708774bf4e7cc066f5b8e3a355a847afb191447cf46e58df84"
+ },
+ {
+  "slide": 5,
+  "score": 7.0,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 8,
+   "crafted": 5,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "fixes": [
+   "Round 6 fix 1 did not land. The lens is still a small housing facing the viewer inside a soft warm halo about 130 px wide at full size. There is still no cool LED streetlight anywhere, so the gold still reads as a porch lamp, not a camera that read his plate. The faucet still cuts the sedan at the door line, dead centre. Cut the halo to a hard glint on the lens disc. Yaw and pitch the housing so it visibly points down at the sedan's rear quarter. Put one CH.LED streetlight further down the street with its blue white pool on the asphalt. Slide the faucet left beside the man's shoulder or drop it below the sill, so his head, the car and the lens read as one clean line.",
+   "Round 6 fix 2 did not land. The top 40 percent is still one flat, unlit violet plane. The shirt is still a washed pink with almost no shadow side. The sedan's side glass still shows a hard black rectangle, and the field left of the house is still an empty brown plane. Give the wall a painted falloff that darkens toward the top corners, a shadow cast by the window casing and cool spill from outside beside the frame. Under the coral key, give the shirt a real shadow side and contact shadows where the forearms meet the counter. Give the car glass a reflection and an interior tint. Close the field with a cedar elm or a neighbour's fence."
+  ],
+  "verdict": "rework",
+  "render_sha256": "206a79547dc8d32cec3674f7b5162d6ed6c44027a6ece19310c8a8f15b9de051"
+ },
+ {
+  "slide": 2,
+  "score": 7.2,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 7,
+   "honest": 9
+  },
+  "fixes": [
+   "Round seven fix 1 did not land again. The render changed but the solid orange trapezoid beam is still on the lens. It is a flat filled polygon with a hard edge and the biggest accent shape in the frame, so it reads as a cartoon flashlight cone. Delete the wedge geometry. Keep only a tight hot bloom on the lens face. If a field of view is wanted, use a faint additive falloff on the asphalt with no hard edge. The pole shadow along the 2022 skip still reads, so keep it.",
+   "Round seven fix 2 did not land. The right half is still an even pink ground plane with sparse identical tufts and nothing that says Round Rock. The top is still a hard darker haze band under a flat violet strip behind the kicker. Run one fence line or a driveway apron with a mailbox along the right verge past the pole so the field reads as a place. Grade the sky into the horizon as one continuous haze with no band edge."
+  ],
+  "verdict": "rework",
+  "render_sha256": "454e260e8ecdda40c1a819685843a7622f6fcc89317c4b0255cd72c0c3ecfa92"
  }
 ]

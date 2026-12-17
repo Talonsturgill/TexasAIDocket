@@ -1,0 +1,25 @@
+{
+  "slides": [
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 67% of this slide's own average craft density (top 87% / mid 55% / bottom 40% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "console error: FRAME06 cropped above arms: 31",
+        "console error: FRAME06 head 548,670 lens 704,631 pole@head 370,639 pole@-1 387,2404 tags 738,225 w0.260 h0.032 | 697,328 w0.222 h0.033 | 671,431 w0.197 h0.033",
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "console error: FRAME06 type 878 to 1200"
+      ],
+      "bands": [
+        0.8697,
+        0.5462,
+        0.3989
+      ],
+      "band_ratio": 0.6698
+    }
+  ],
+  "fails": 0,
+  "warns": 6,
+  "verdict": "WARN"
+}

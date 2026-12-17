@@ -106,3 +106,21 @@ Backup: out/2026-12-16/tmp/keep/slide-01.pre-flow.html. Renders in out/2026-12-1
 Gates (scratch run tmp/flow01/run): layout_check --require exit 0 (accent 0.0050, detail 0.37); print_ban clean; SKY IN FRAME
 printed; value_register ok (near black 0.118, grey mid 0.003, vivid 0.720). Copy unchanged.
 Still weak: the panel is cropped hard at the top left corner; the lens reads a muted peach rather than hot, because the accent is muted.
+
+## Panel r2 rework, 2026-12-17 (critique tmp/panel/panel-r1-slide-01.json; renders in work/panel2-01)
+
+Backup: out/2026-12-16/tmp/keep/slide-01.pre-panel2.html. Hook copy (new, longer) already in the HTML; fits 6 lines in the right
+column at fit max 66, no overflow.
+- Lens no longer an orb: GR 0.038 -> 0.021 (frame 6's scale), hood 8 mm, glass 5 mm back; glow sprite 0.34 -> 0.085 (tight);
+  catchlight 0.008. IR row kept at y -0.03, each emitter in a dark bezel ring. CAM_D 0.92 -> 0.62 and HEAD_Y 450 -> 520 so the
+  box head is bigger and reads as a plate reader with a small lit gold lens.
+- Furniture blobs: CH.develop replaced inline (same black-frame check and drawImage, no per element furniture seats); extra
+  .src/.tx-site seats removed; footWash a 0.5 height 230. A faint .src seat was tried and qa REFUSED it (its edge struck the
+  claim ids as a rule), so removed.
+- Panel: PANEL_SLIDE 0.34, yP H+0.02, now above the frame (its pink frame had run through the kicker, contrast 4.4).
+  Panel checks now: only throws if it hangs into the head.
+Renders: baseline; 2 failed (panel check); 3 failed (panel check); 4 ok (kicker contrast warn); 5 panel out, qa pass;
+6 lens 0.021, qa FAIL (src seat); 7 seat removed: qa pass 0 fails (warns: FRAME01 logs, SKY IN FRAME, busy art under the claim
+ids), value_register ok (near black 0.178, grey mid 0.009, vivid 0.695). Accent at thumb (layout_check.accent_coverage,
+LANCZOS 216x270) 0.0026, floor 0.002: thin margin, do not shrink the lens further.
+Still weak: the claim ids sit over the pole edge and grass (busy warn); no solar panel in frame now; sedan is still a simple kit model.

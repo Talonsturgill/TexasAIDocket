@@ -1,0 +1,24 @@
+{
+ "source": "panel round 1 (out/2026-12-16/score-*.json)",
+ "slide": 2,
+ "judge_fixes": [
+  {
+   "judge": "integrity",
+   "problem": "The dek says each skip line stands for one year, but the centre dashes are faded, blurred and too low-contrast to count at 432 px, so the frame's measured encoding can't be checked. The lit lens is a large orange disc that reads as a setting sun.",
+   "fix": "Make every skip line fresh bead-white thermoplastic with a sharp edge and a value step from worn near (2010) to bright far (2026), lower the camera so all 17 lines separate, and cut the lens bloom to a small forward cone on the housing."
+  },
+  {
+   "judge": "craft",
+   "problem": "The lower half of the asphalt is blocky upscaled noise that reads as a compression artifact. The skip lines can't be counted as years at 432 px. The 2022 pill floats mid-lane, away from the pole it marks, and dark blur blobs sit behind the kicker and counter.",
+   "fix": "Lower the camera to about 1.5 m over the 2022 skip line, so the Falcon pole on the verge fills the right third and the 17 skip lines recede at a pitch the eye can count. Swap the asphalt bump for fine aggregate at 2 to 4 px, pin each year pill to its own line, and delete the kicker and counter blobs."
+  },
+  {
+   "judge": "reader",
+   "problem": "A generic two lane road whose one-per-year skip lines can't be counted, with the 2022 pole a tiny mark near the horizon and the 2010 pill floating near the type.",
+   "fix": "Lower the camera and shorten the run so the 17 skip lines are spaced to be countable, and bring the 2022 Falcon pole forward to at least 300 px tall beside its pill line."
+  }
+ ],
+ "also": [
+  "Craft judge, all frames: remove any dark blur blobs behind the kicker and counter."
+ ]
+}

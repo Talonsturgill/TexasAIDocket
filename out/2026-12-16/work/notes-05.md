@@ -129,3 +129,28 @@ Changes:
 Gates: qa WARN fails 0 warns 1 (SKY IN FRAME verdict); value_register ok (mid 0.355); layout_check scratch
 out/2026-12-16/tmp/lc05 exit 0, slide 5 detail 0.49, accent 0.0000 warning (as before: the lens is a few px); print_ban clean.
 Still weak: the lens is tiny at 432 px; the spill pool's upper rim is a little crisp; shirt still washed pink (r3 note).
+
+## PANEL 2 REWORK (2026-12-17, critique tmp/panel/panel-r1-slide-05.json, render dir work/panel2-05)
+Followed the reader judge's fix (it overrides the craft judge's "scale the window out"): the kitchen window is dropped, the
+frame is back on the street (concept 1). Pre-rework slide kept at out/2026-12-16/tmp/keep/slide-05.pre-panel2.html.
+Picture: camera on the sidewalk just ahead of his car's front bumper, eye 1.3 m, FOV 40, CH.aim puts the lens at (850, 440).
+Car CH.CAR unrotated at [-1.25,0,-0.56] (rear bumper z -3, front toward camera), cropped lower left. Man (seed 7, pose look_up,
+headPitch = -(angle to lens) - 0.45, no hands) on the sidewalk at [0.1,0.19,-3.0] just behind the rear right corner, back to us.
+Falcon at [1.05,0.19,-5.4] on the sidewalk, yawed and tilted (kit tilt negative, see earlier note) at AIM [-0.3,0.9,-2.6], the
+car's rear quarter; check throws if the lens axis misses AIM by over 0.3 m. Lens disc r 0.031 (glass + IR ring lit) in the
+pre-compensated accent LENS_PRE 0xc69a7e. ACCENT AREA: a camera-facing sprite in the same accent (flat core to 50 percent of
+radius, scale 0.66 m) sits 0.16 m BEHIND the head, so the dark housing reads in silhouette against the gold; plus
+CH.lampGlow 0.7 m with a 1.2 point light. Measured accent (layout_check.accent_coverage, #E0956A): 0.00255 (floor 0.002).
+Glass opacity 0.93 colour 0x2a2350 (at 0.7 the roof read as an open convertible). Houses h1 [17,0,-36], h3, h4 across, mailbox
+[1.9,0,-17], LED CH.flood from behind the camera at [4.5,8,3.5].
+Furniture: CH.develop not used; the slide develops by hand and seats kicker/counter/src at a 0.16 fade 150 (the panel's dark
+blobs came from develop's 0.52 seat) and the site line at 0.3 (at 0.16 its worst point contrast was 2.9 to 4.2).
+Type: hook top left width 610 (4 lines, fit 56 to 72), dek 25 px width 540 follows 22 px under it; new dek sentence fitted.
+KIT NOTE: person handShape 'rest' at a point about 0.8 m away drew detached hand pieces floating in the street; dropped hands.
+Renders this round: 1 baseline, 2 camera on the sidewalk too close (car off frame, lens hidden), 3 camera in the street (car and
+man behind camera), 4 lawn camera (car a sliver), 5 sidewalk camera, accent 0.00178, floating hand blobs, 6 bloom behind housing
+(accent 0.00274), 7 hand rest retried (blobs again), glass opaque, 8 eye 1.3 no hands, 9 log restore only (gates).
+Final gates: qa pass, fails 0, warns 1 (SKY IN FRAME verdict); value_register ok (near black 0.035, grey mid 0.006, vivid 0.799).
+Self score 7.2. Still weak: the car is a cropped slab at lower left with the kit's black door seam lines; the man stands a
+step off his car with no contact (no hand on it); empty violet between dek and pole; the gold bloom reads a little lamp-like.
+Next: a hand on the trunk via a working kit grip (not 'rest'), camera half a metre left so more of the trunk shows.

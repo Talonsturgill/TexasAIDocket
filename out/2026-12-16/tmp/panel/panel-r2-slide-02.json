@@ -1,0 +1,25 @@
+{
+ "source": "panel round 2",
+ "slide": 2,
+ "judge_fixes": [
+  {
+   "judge": "integrity",
+   "problem": "The far skip lines blur into each other, so the dek's one line per year can't be counted. The lit pole sits about three lines before the 2022 pill, and the 2010 pill floats beside the curb rather than on its line.",
+   "fix": "Lower and shorten the camera run so the 17 lines separate with sharp bead-white edges, pin each year pill to its own line, and move the Falcon pole onto the 2022 line at least 300 px tall."
+  },
+  {
+   "judge": "craft",
+   "problem": "The lens beam is a flat translucent orange wedge pasted into a rendered scene. The 2022 pill floats mid-lane about 300 px from the pole, the pole stands near the 2019 to 2020 lines rather than at 2022, and a saturated green lawn owns about 45 percent of the frame.",
+   "fix": "Move the Falcon pole to the verge beside the 2022 skip line and pin the pill to that line. Replace the wedge with a short volumetric cone that falls off into the lane, and pull the lawn green toward the deck's violet shadow."
+  },
+  {
+   "judge": "reader",
+   "problem": "A flat plan view over a dull olive field that breaks the palette. The lit pole stands near 2010 rather than at the 2022 line, so the year metaphor doesn't read.",
+   "fix": "Move the Falcon pole to the 2022 dash with its pill beside it, drop the camera to about 2 m so the dashes recede toward 2010 on the horizon, and regrade the verge to the deck's dry rose grass."
+  }
+ ],
+ "also": [
+  "FACT: Round Rock has used Flock only since 2022 (c56). The lit Falcon pole must stand at the 2022 skip line with its 2022 pill pinned to that line; nothing recording may appear on earlier years.",
+  "Craft judge: remove any dark blur blobs behind kicker, counter and footer."
+ ]
+}

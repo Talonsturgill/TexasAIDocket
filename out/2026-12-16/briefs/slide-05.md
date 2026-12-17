@@ -19,8 +19,8 @@ Type place suggested: BESPOKE: the man and the car sit in the lower left two thi
 ## The copy (fixed)
 - kicker: `One car`
 - counter: `05 / 09`
-- headline (verbatim): `The Tribune says a Round Rock lieutenant searched for its reporter's car`
-- dek (verbatim): `Police told the reporter an internal review found the search and the release of the images against policy, and the lieutenant was disciplined. The man pictured is not the reporter.`
+- headline (verbatim): `Round Rock police told the Tribune a search for its reporter's car broke policy`
+- dek (verbatim): `An internal review found the search and the release of the images inconsistent with policy, and the lieutenant involved was disciplined. The chief's statement doesn't mention the case. The man pictured is not the reporter.`
 - labels: []
 - claim ids (the `src` furniture): `c76`
 

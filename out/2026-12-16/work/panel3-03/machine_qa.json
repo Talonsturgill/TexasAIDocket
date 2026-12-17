@@ -1,0 +1,23 @@
+{
+  "slides": [
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "console error: FRAME03 grid 9x7 heads 63 brass 30 plain 33 persp D 2632 f 2457 last panel bottom 1118 foot 1182",
+        "console error: TXBENCH: RELIEF {\"height_range\":35.47509044299305,\"materials\":14,\"cast_fraction\":0.617806755829904,\"area\":1,\"render_ms\":8317}",
+        "console error: FRAME03 type [166,415,439,529]",
+        "outside safe zone: 'The grant came from the Motor Vehicle Cr' at 676,178 336x261 (margin 80px)"
+      ],
+      "bands": [
+        0.3445,
+        0.834,
+        0.8768
+      ],
+      "band_ratio": 1.2637
+    }
+  ],
+  "fails": 0,
+  "warns": 4,
+  "verdict": "WARN"
+}
