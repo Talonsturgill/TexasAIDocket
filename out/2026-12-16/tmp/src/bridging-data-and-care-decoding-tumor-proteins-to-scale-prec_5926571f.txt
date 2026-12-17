@@ -1,0 +1,222 @@
+Bridging Data and Care: Decoding Tumor Proteins To Scale Precision Medicine - UT News
+
+Skip to content
+
+December 12, 2026
+
+December 12, 2026
+
+UT News
+
+Menu
+
+Research
+
+Health & Medicine
+
+Campus
+
+Academics
+
+Student Experience
+
+Athletics
+
+All News
+
+Search
+
+In Focus:
+Students
+
+Alumni
+
+Health
+
+search
+
+Close
+
+Research
+
+Bridging Data and Care: Decoding Tumor Proteins To Scale Precision Medicine
+
+9 minutes
+
+December 2, 2026
+
+For many cancer patients, a genetic test can point the way to a targeted intervention. But for some people, standard biomarker testing does not provide enough information to guide treatment decisions. UT Austin and UT MD Anderson researchers and clinicians are working together to change that by looking at something genetics alone can’t always see: the proteins inside a tumor.
+
+The  Precision Oncology Decision Support–Protein AI Companion Knowledge (PODS-PACK)   project is advancing precision oncology by combining protein science, clinical expertise and artificial intelligence to identify new therapeutic opportunities for patients with rare and complex cancers. Supported by a Collaborative Accelerator for Transformative Research Endeavors grant, the joint research team is investigating proteins as information to guide treatment decisions. Standard genetic testing does not directly cover proteins, which are encoded by DNA, and these researchers are investigating how they can play a role in cancer treatment.
+
+Led by Jeanne Kowalski-Muegge , an expert in cancer biostatistics and bioinformatics at UT Austin Dell Medical School, and Funda Meric-Bernstam , a leading figure in therapeutics and precision oncology at UT MD Anderson, PODS-PACK unites institutional strengths in data and computer science with oncology research and frontline medical practice.
+
+Jeanne Kowalski-Muegge
+
+Funda Meric-Bernstam
+
+To identify new treatment options for patients who have run out of answers, the team is building a comprehensive picture of each patient’s tumor by integrating clinical records, molecular reports, protein expression patterns, drug and protein structures, and treatment evidence. Together, these datasets provide a richer picture of a patient’s tumor biology, but high-performance computing and AI are needed to translate the information into actionable clinical insights.
+
+At the core of this effort is an AI-assisted platform built on a growing knowledge base of scientific evidence and expert-developed computational methods. The platform helps uncover relationships between proteins, drugs and cancer biology to identify promising treatment strategies, evaluate supporting evidence, and guide further investigation. Leveraging the infrastructure and expertise at the Texas Advanced Computing Center (TACC), the team is establishing standard protocols for AI-assisted precision oncology that could transform care for patients with the most difficult-to-treat cancers.
+
+In the following Q&A, the co-principal investigators discuss the vision behind the project, the challenges it addresses, and what this collaboration could mean for patients.
+
+Uniting Expertise Around One Goal: A Treatment Path for Every Patient
+
+The search for more cancer treatment options is one of medicine’s greatest challenges. What is PODS-PACK aiming to accomplish, and what is your role?
+
+Meric-Bernstam : I bring the clinical trials, precision oncology and clinical decision support perspective to the project. As chair of Investigational Cancer Therapeutics at UT MD Anderson, one of the largest early-phase clinical trials programs in the country, my team studies investigational drugs and works to identify the best therapy for each individual patient. A central focus of my group has been using the molecular characteristics of a patient’s tumor to personalize treatment decisions.
+
+The PODS-PACK team is asking whether adding protein information to DNA, RNA and clinical characteristics can help us make better treatment decisions and open new treatment possibilities for patients.
+
+Kowalski-Muegge : I lead the computational side of the project, which includes everything from the architecture, protocols and computational methods themselves. A major part of the project is building clinical AI using cancer as the initial focus, bringing together protein data, genetic information and medical records to better understand how to help patients with improved targeted therapies.
+
+Our goal isn’t simply to build algorithms. We develop computational methods that can be translated into tools clinicians can use.
+
+Using context-specific AI to sift through vast protein, genetic and clinical datasets, the PODS-PACK team uncovers hidden patterns to expand personalized cancer care.
+
+Using context-specific AI to sift through vast protein, genetic and clinical datasets, the PODS-PACK team uncovers hidden patterns to expand personalized cancer care.
+
+This project brings together very different areas of expertise. How do your backgrounds fit together?
+
+Meric-Bernstam : Leading one of the largest Phase I clinical trials programs in the country means we are often among the first to test promising new drugs in patients. Phase I trials are the earliest stage of human testing, where researchers evaluate whether a new drug is safe and how the body responds to it. Our work has driven substantial progress in genomics, helping move several new drugs from the lab to FDA approval.
+
+Clinical trial phases mark the journey from first-in-human testing to FDA approval. Meric-Bernstam, chair of Investigational Cancer Therapeutics at UT MD Anderson and an elected member of the National Academy of Medicine, has led that effort across dozens of trials to bring precision oncology therapies to patients. Image courtesy of UT MD Anderson .
+
+More recently, we expanded that work to transcriptomics, or RNA levels. Proteins have been studied much less in this context, even though DNA becomes RNA and RNA becomes protein. I am helping the project explore how proteomics — studying the ways proteins are expressed and interact during the development and progression of cancer — can add to our understanding of cancer biology and whether it can improve personalized therapy selection.
+
+Clinical trial phases mark the journey from first-in-human testing to FDA approval. Meric-Bernstam, chair of Investigational Cancer Therapeutics at UT MD Anderson and an elected member of the National Academy of Medicine, has led that effort across dozens of trials to bring precision oncology therapies to patients.
+
+Kowalski-Muegge : My background includes designing and leading a molecular tumor board at the former Livestrong Cancer Institutes within Dell Medical School. These boards bring together medical experts who use genetic and protein data to design personalized treatment plans for cancer patients. As we reviewed increasingly complex cancer cases, the recurring question became, “How do we help providers manage all of this information?” That question drove everything that followed.
+
+The expertise we are bringing into PODS-PACK builds on all of that, as we expand from a molecular tumor board into what we’re calling more of an “insight case board,” meaning a broader system that integrates multiple forms of biological and clinical information into a single decision-support tool. Our work is grounded in statistics and the science of how to test and validate AI models — we don’t simply build them and assume they work. We design studies that evaluate computational algorithms so they are transparent, reproducible and scientifically rigorous.
+
+Clinical Experience Meets Computational Innovation
+
+Describe some of your previous work that you feel has driven meaningful progress in cancer research.
+
+Kowalski-Muegge’s digital applications, developed to bring computational insights directly to clinicians, were featured together on a journal cover — reflecting the expanding role of AI-driven tools in precision oncology.
+
+Kowalski-Muegge : Growing directly from our molecular tumor board experience, we developed the platform myCMIE , which stands for my Cancer Molecular Information Exchange. Think of myCMIE as a digital version of the tumor board: a tool that gives clinicians access to the same kind of computational insights they would get from a panel of experts, but available on demand.
+
+As we reviewed increasingly complex cancer cases, we kept running into the same problem: a single tumor board can only reach so many patients. We wanted a way to scale that expertise so that any provider, anywhere, could access those same insights for their patients. Everything we’re doing in this collaborative project builds upon those earlier efforts.
+
+Meric-Bernstam : Our group developed a decision support framework that helps match patients to therapies based on what is actually driving their cancer at a molecular level. That proven foundation is exactly what we are now building on for PODS-PACK, expanding beyond genetics to include proteomics and integrating protein, DNA, RNA and clinical information to open new possibilities for patients.
+
+What is your team’s approach to the PODS-PACK project?
+
+Kowalski-Muegge : People often ask whether our goal is to provide the diagnosis or the answer. That’s not what we do.
+
+I like to use the analogy of organizing a messy closet — if you have a closet that’s overflowing, you could hire someone to organize it or buy shelving that may or may not work, or you could use a system that helps you visualize different options and understand what an organized solution could look like. That’s what we do for complex clinical information. We organize overwhelming amounts of molecular and clinical data so clinicians can clearly see the options available to them and make more informed decisions. We’re not replacing physician judgment — we’re helping organize the complexity.
+
+Meric-Bernstam : We have assembled a synergistic team that spans clinical research, precision oncology and data-driven decision making. UT MD Anderson adds leading expertise in proteomics while the UT Austin team is working to incorporate and integrate the different kinds of information.
+
+To advance this work we are generating proteomic data from patient samples and models while building the knowledge needed to use that information. The goal is to integrate DNA, RNA, protein and clinical characteristics into a framework that helps inform treatment choices.
+
+As part of that broader effort, we are also conducting additional molecular profiling in tumor types that are difficult to treat. That work may help us find new targets in hard-to-treat cancers and open the door to new treatment strategies.
+
+What the First Year Revealed
+
+This is a multiyear project. What have you accomplished in the first year? Are there any insights you can share?
+
+Meric-Bernstam : The UT MD Anderson decision-support team was already in place before the project began, a head start on the clinical side. Since PODS-PACK kickoff, we have been working on how to incorporate proteomics into that decision-making process. The UT Austin team is building a proteomics knowledge base while proteomic data are being generated from patient samples and models.
+
+One exciting aspect of the project is that PODS-PACK is a completely new team — Jeanne and I had not worked together previously. The project also initiated a new internal collaboration between my group and our proteomics collaborator at UT MD Anderson.
+
+Co-principal investigators Meric-Bernstam and Kowalski-Muegge bring clinical expertise and computational innovation together to shift precision oncology beyond genetics, opening the door for more treatment options.
+
+Co-principal investigators Meric-Bernstam and Kowalski-Muegge bring clinical expertise and computational innovation together to shift precision oncology beyond genetics, opening the door for more treatment options.
+
+In terms of insights, the computational and protein science teams within PODS-PACK have identified a series of previously unknown cancer cell targets that they are investigating further. These findings are still early, but they point to the possibility of discovering new targets for treatment while also building a broader strategy for bringing together multiple forms of biological information — genes, proteins and RNA — to guide more personalized care.
+
+Kowalski-Muegge : Much of our first year has focused on building the foundation required for long-term success, which began with developing legal and data-use agreements across institutions. These operational logistics have become part of the science itself.
+
+There wasn’t a blueprint for securely bringing together clinical, molecular and genomic data across institutions. We worked closely with TACC to design the architecture for safely integrating protected clinical information from UT Health Austin and UT MD Anderson.
+
+One of the biggest lessons has been that the operational work is just as important as the computational work — building relationships, establishing trust, negotiating agreements and designing secure infrastructure are foundational scientific activities.
+
+Success Is No Patient Left Without Options
+
+What would success look like for this project, and what impact do you hope it will have for patients?
+
+Kowalski-Muegge : We hope to have AI tools that fit seamlessly into how clinicians already work — rather than requiring them to learn a new system, change their process, or go out of their way to use the technology.
+
+We’re currently upgrading myCMIE to incorporate protein information developed by UT MD Anderson as part of this project. Our hope is that providers will be able to securely add clinical information directly into these systems without worrying about privacy or technical barriers.
+
+We want to reduce the burden of using sophisticated computational tools while also making them more accessible and more useful. Ultimately our goal is to build systems for providers that continue evolving alongside research.
+
+Meric-Bernstam : Success means finding solutions for all patients, even when standard testing has come up empty. To get there, we need to build on the tools and knowledge we already have while also pushing beyond them.
+
+We hope the information we are gathering will uncover new vulnerabilities in cancer cells that could lead to new drugs and smarter treatment strategies. If protein information from an individual patient’s tumor can be combined with DNA, RNA and clinical characteristics, we hope it will help us match each patient to the therapy most likely to work for them.
+
+We want to identify the best treatment for each individual patient so that they have durable responses and, ultimately, improved survival.
+
+Topics:
+
+Artificial Intelligence
+
+Dell Medical School
+
+Faculty
+
+Health
+
+Office of the Vice President for Research
+
+Research
+
+Texas Advanced Computing Center
+
+Media Contact
+
+University Marketing and Communications
+
+Email: UTMedia@utexas.edu
+
+Phone: (512) 471-3151
+
+Latest News
+
+Student Experience
+
+Longhorns Turn Lessons From Abroad Into Projects Back Home
+
+Research
+
+12 Days of Winter Research
+
+Campus
+
+Nancy McGregor and Neal Manne Make $28 Million Gift To Support Law Students and Scholarships
+
+Academics
+
+Joseph Crespino Appointed Dean of the College of Liberal Arts
+
+Research
+
+Bridging Data and Care: Decoding Tumor Proteins To Scale Precision Medicine
+
+LinkedIn
+
+Instagram
+
+Facebook
+
+X
+
+UT News Home
+About UT News
+Media Contacts
+UT Experts Guide
+News Archive
+
+Policies & Reporting
+Disability Resources
+
+© 2026 The University of Texas at Austin
+
+Emergency Information
+Web Privacy Policy
+Digital Accessibility Policy
+Site Policies

@@ -8,7 +8,10 @@
     "out/views/directive.json"
    ]
   },
-  "craft": "pending",
+  "craft": {
+   "status": "skipped",
+   "note": "not run, time spent on record"
+  },
   "sweep": {
    "status": "done",
    "artifacts": [
@@ -24,11 +27,36 @@
     "ledger/docket.json"
    ]
   },
-  "discover": "pending",
-  "admit": "pending",
-  "claims": "pending",
-  "instrument": "pending",
-  "selection": "pending",
+  "discover": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-16/tmp/puc.rss",
+    "knowledge/shared/SOURCES_FIELD_LOG.md"
+   ]
+  },
+  "admit": {
+   "status": "done",
+   "artifacts": [
+    "ledger/docket.json tx-2026-0426 tx-2026-0427"
+   ]
+  },
+  "claims": {
+   "status": "in_progress",
+   "artifacts": [
+    "out/2026-12-16/claims.json"
+   ]
+  },
+  "instrument": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-16/tmp/p7-*.log"
+   ]
+  },
+  "selection": {
+   "status": "done",
+   "story": "tx-2026-0427 Round Rock Flock",
+   "refused": "tx-2026-0426 Amazon RIVR (story_guard: velocity post 2026-12-16 on every platform)"
+  },
   "directors": "pending",
   "copy": "pending",
   "chassis": "pending",
