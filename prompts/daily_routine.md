@@ -1622,6 +1622,12 @@ a saved night back. After Phase 20, run `python3 scripts/shared/checkpoint.py do
 **Cost is a target, never a stop.** No step of this routine ends, discards or rolls back a run
 over spend. A run over its aim finishes and posts everything, and the record says by how much.
 
+**AFTER A COMPACTION (2026-12-17).** The run compacts near 400K tokens (`.claude/settings.json`),
+because every call re-reads the whole context and the Dec 16 run paid $39 of its $54 main session
+in those re-reads (measured). When your context has been summarized, read `out/<date>/run_state.json`
+and only the section of this file for the phase you are in, then carry on. Do not re-read phases
+that are `done`, and do not re-read files whose results are already on disk; read the result file.
+
 Fill `effort` at wake from `echo $CLAUDE_EFFORT`, the level this session reasons at. The repo's
 settings carry `medium` on `claude-opus-5-5`, the owner's default since 2026-12-09. Any other
 value means that setting did not take, and it goes at the top of the run record.

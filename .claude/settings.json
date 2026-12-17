@@ -109,14 +109,27 @@
     "the subagent default to it. The PreToolUse hook on Agent|Task, scripts/shared/model_guard.py,",
     "denies a per-call `model` or `effort` that is anything else, because that parameter outranks",
     "every file. scripts/shared/model_pin.py fails CI if any of the four, or any agent or",
-    "instruction file, names another model. No run may change any of them."
+    "instruction file, names another model. No run may change any of them.",
+    "",
+    "COMPACT NEAR 400K, owner goal 2026-12-16: 'get through a week of posting without hitting my",
+    "weekly limits' by 'making the systems more efficient'. Every model call re-reads the whole",
+    "context, and a scheduled cloud run defaults to a 1M auto-compact window (Claude Code docs,",
+    "model-config, 'Sessions that run past 400K by default'), where an interactive session gets",
+    "`auto`, the 400K window Anthropic tunes for cost and performance. The Dec 16 run's main session",
+    "grew from 71K to 783K tokens before it compacted, averaged 376K over 525 calls, and its cache",
+    "reads alone were $39.22 of its $54.32 (measured). `CLAUDE_CODE_AUTO_COMPACT_WINDOW` and",
+    "`autoCompactWindow` put the run on that same 400K window, so it compacts near 367K. It loses",
+    "nothing it needs, because its state is on disk (run_state.json and the saved checkpoints) and",
+    "it re-reads the phase it is in. It changes no output and stops nothing."
   ],
   "model": "claude-opus-5-5",
   "effortLevel": "medium",
+  "autoCompactWindow": 400000,
   "availableModels": ["claude-opus-5-5"],
   "env": {
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-5",
-    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-opus-5-5"
+    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-opus-5-5",
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "400000"
   },
   "attribution": {"commit": "", "pr": "", "sessionUrl": false},
   "permissions": {
