@@ -353,6 +353,12 @@ Treat cost as part of the spec.
 - **Measure off the render rather than reasoning about the source.** Every probe this project has
   authored from the plan's arithmetic has been wrong, twice each. Opening the PNG and taking the
   actual pixel values is cheaper than one wrong round.
+- **Wait on a subagent or a background command in one call, not in polls.** Every call you make
+  re-reads your whole context, so `sleep 60; ls` six times is six full reads for one wait. On
+  December 17th that was 183 of this session's 638 calls. Run
+  `python3 scripts/shared/wait_for.py <the files it will write> --timeout 540` with the Bash tool's
+  `timeout` set to 600000, and add `--marker "<its last line>"` for a log. It returns the moment
+  they land, and on a timeout it names what is still missing and you decide what to do next.
 
 **None of this licenses skipping a gate.** The gates are the cheap part. The expensive part is
 the work that has to be redone because a frame went to a judge before its own acceptance list

@@ -1184,6 +1184,12 @@ def main():
             warn = len(rec["overflow_warnings"])
             print(f"[{status}] {s.name} -> {png.name}  {rec['render_ms']}ms"
                   f"  warnings={warn}  errors={len(rec['page_errors'])}")
+            # The reasons print here (December 17th, 2026): on the 17th, artists spent about 140 calls
+            # opening render_report.json only to read the error a failed render already knew.
+            for e in rec["page_errors"][:3]:
+                print("      error: " + str(e).strip().splitlines()[0][:240])
+            for w in rec["overflow_warnings"][:3]:
+                print("      warning: " + (w if isinstance(w, str) else json.dumps(w))[:240])
             prior[s.name] = rec
             results.append(rec)
         browser.close()
