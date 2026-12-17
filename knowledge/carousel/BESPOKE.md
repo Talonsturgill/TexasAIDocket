@@ -109,12 +109,23 @@ a page."* The chassis answered "flow together" and lost "custom". This page rest
    (anything longer goes in `out/<date>/work/notes-NN.md`).
 3. **One slide critic per slide.** A `carousel-slide-critic` (session model) scores each finished frame
    cold against THE SLIDE BAR, with the brief and the PNG and nothing else. It writes its critique to
-   `out/<date>/critiques/r<round>-slide-NN.json` and hands back one line. A frame under 8.0 goes back
-   to its artist with the path of that critique file, which holds the two fixes, once. Never paste the
+   `out/<date>/critiques/r<round>-slide-NN.json` and hands back one line. A frame under 8.0 goes to a
+   fresh artist with the path of that critique file, which holds the two fixes, once. Never paste the
    fixes into the message: the artist reads them from the file. A frame still under 8.0 is rebuilt from a different
    concept, once. A critic after the first is handed the earlier critique's path and checks whether its fixes
    landed before it names anything new, so the bar holds still between rounds. After the rebuild round
    the frame ships at its score and the panel decides.
+   **Every rework and rebuild is a fresh `carousel-slide-artist`, never the first artist resumed by
+   SendMessage (2026-12-17, cost).** On December 16th, 20 artist reworks and 5 art director reviews
+   were resumes that came back 5.5 to 20 minutes after the agent's last turn. The prompt cache lasts 5
+   minutes, so each resume wrote the agent's whole 90,000 to 340,000 token context again, 5.0 million
+   tokens in all and about $25 of the night's $165 (measured). A fresh artist starts near 40,000 tokens.
+   Its spawn prompt names, as paths and nothing pasted: the round (`rework` or `rebuild`), the brief
+   `runs/carousel/<date>/briefs/slide-NN.md`, the concepts `runs/carousel/<date>/briefs/slide-NN.concepts.md`,
+   the slide `out/<date>/slides/slide-NN.html`, the first artist's notes `out/<date>/work/notes-NN.md`,
+   the critique file, and the render dir `out/<date>/work/render-NN`. A rebuild also names which concept to
+   build. Each art director review is a fresh `carousel-art-director` too, handed the earlier
+   `art_review.r<round>.json` path, never the earlier director resumed.
 4. **The deck pass.** The flow critic reads the contact sheet for the story's order and the spine, never
    for sameness. `distinct_check.py` proves the frames differ. The panel scores as before.
 5. **A repair rewrites the brief (weekly pass 2026-11-22).** A brief is the frame's plan of record for

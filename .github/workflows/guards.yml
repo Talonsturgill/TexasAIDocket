@@ -297,6 +297,20 @@ jobs:
           a=pathlib.Path('.claude/agents/carousel-slide-artist.md').read_text();
           assert not bad and 'at most 700 characters' in a, bad; print('short hand-backs:', len(names), 'agents')"
 
+      # REWORK IS A FRESH AGENT (2026-12-17). A slide artist or art director resumed after the
+      # 5-minute prompt cache ends rewrites its whole context. On December 16th that was 25 resumes
+      # and about $25 of the run (measured), so every rework, rebuild and later review is a new agent.
+      - name: Rework rounds spawn fresh artists and art directors, never resume them
+        run: >-
+          python3 -c "import pathlib;
+          r=pathlib.Path('prompts/daily_routine.md').read_text(); b=pathlib.Path('knowledge/carousel/BESPOKE.md').read_text();
+          a=pathlib.Path('.claude/agents/carousel-slide-artist.md').read_text(); d=pathlib.Path('.claude/agents/carousel-art-director.md').read_text();
+          old=['goes back to its artist','back to its artist (SendMessage)','resume the artist','resume its artist','earlier director resumed by','artist is resumed'];
+          bad=[(f,o) for f,t in [('routine',r),('BESPOKE',b)] for o in old if o in t];
+          need=[('BESPOKE','Every rework and rebuild is a fresh',b),('routine','never the earlier reviewer resumed by SendMessage',r),('routine','A frame under 8.0 goes to a FRESH',r),('artist','When you are the rework or rebuild round',a),('artist','Keep your notes as you go',a),('art-director','A LATER REVIEW IS A FRESH REVIEWER',d)];
+          miss=[(f,n) for f,n,t in need if n not in t];
+          assert not bad and not miss, (bad, miss); print('fresh rework rounds ok')"
+
       # THE BRANCH BEING MERGEABLE, AND ONLY THE SELF-TEST CAN RUN HERE. The real check is
       # deliberately absent from this file and that is not an oversight: a `pull_request`
       # workflow runs against the pull request's MERGE REF, and GitHub cannot build one for a
