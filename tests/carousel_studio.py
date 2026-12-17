@@ -27,7 +27,9 @@ import studio_clock
 
 class Studio(unittest.TestCase):
     def test_master_prompt_uses_the_actual_tools(self):
-        prompt = (ROOT / "prompts/daily_routine.md").read_text()
+        sys.path.insert(0, str(ROOT / "scripts" / "shared"))
+        from routine_parts import read_routine
+        prompt = read_routine(ROOT)
         audition = prompt.split("Give `art_preflight.webp`", 1)[1].split("Store that object", 1)[0]
         self.assertIn("`carousel-art-director`", audition)
         self.assertNotIn("`carousel-flow-critic`", audition)

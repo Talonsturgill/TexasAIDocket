@@ -904,7 +904,9 @@ def build(root: Path = REPO_ROOT) -> str:
         p = root / rel
         return p.read_text(encoding="utf-8", errors="replace") if p.exists() else ""
 
-    routine = read("prompts/daily_routine.md")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))
+    from routine_parts import read_routine  # the routine and every part it opens, as one text
+    routine = read_routine(root) if (root / "prompts/daily_routine.md").exists() else ""
     guards = read(".github/workflows/guards.yml")
     gate_status = read("scripts/carousel/gate_status.py")
     shipped = read("scripts/carousel/shipped_check.py")

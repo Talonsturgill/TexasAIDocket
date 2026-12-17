@@ -392,6 +392,11 @@ rules:
     note: >
       The retro may PROPOSE changes to its own prompt, but a run rewriting the instructions it
       is currently executing is how a machine drifts without anyone noticing.
+  - path: "prompts/daily_routine.*.md"
+    owner: human
+    note: >
+      The routine's parts (2026-12-17), moved out of prompts/daily_routine.md word for word so
+      the run opens each one when it needs it. Same lane and same reason as the routine itself.
 
   # ---------------------------------------------------------------- grid watch
   # The tightest lane in the repo. CINGSA taught Alaska that a series you cannot backfill is

@@ -312,8 +312,8 @@ jobs:
       # and about $25 of the run (measured), so every rework, rebuild and later review is a new agent.
       - name: Rework rounds spawn fresh artists and art directors, never resume them
         run: >-
-          python3 -c "import pathlib;
-          r=pathlib.Path('prompts/daily_routine.md').read_text(); b=pathlib.Path('knowledge/carousel/BESPOKE.md').read_text();
+          python3 -c "import pathlib, sys; sys.path.insert(0, 'scripts/shared'); from routine_parts import read_routine;
+          r=read_routine(); b=pathlib.Path('knowledge/carousel/BESPOKE.md').read_text();
           a=pathlib.Path('.claude/agents/carousel-slide-artist.md').read_text(); d=pathlib.Path('.claude/agents/carousel-art-director.md').read_text();
           old=['goes back to its artist','back to its artist (SendMessage)','resume the artist','resume its artist','earlier director resumed by','artist is resumed'];
           bad=[(f,o) for f,t in [('routine',r),('BESPOKE',b)] for o in old if o in t];
@@ -452,6 +452,16 @@ jobs:
       # that settles somewhere new each run would fail that gate every single time.
       - name: Registry graph self-test (the layout is deterministic, not seeded)
         run: python3 scripts/site/registry_graph.py --self-test
+
+      # THE ROUTINE IS SPLIT INTO PARTS (2026-12-17). The run reads prompts/daily_routine.md at
+      # wake and opens each part where its PART marker says, so it no longer rereads 300KB in
+      # pieces all night. Every check that reads the routine reads it reassembled, so a rule that
+      # moved into a part is held exactly where it was. A part no marker opens is never read.
+      - name: Routine parts self-test (prove it can go red)
+        run: python3 scripts/shared/routine_parts.py --self-test
+
+      - name: Every routine part is opened by a marker, once, and present
+        run: python3 scripts/shared/routine_parts.py --check
 
       # THE ROUTINE'S OWN CLAIMS ABOUT PUBLISHED COPY. An unattended run reads
       # prompts/daily_routine.md to know what to do, and part of that file describes what the
