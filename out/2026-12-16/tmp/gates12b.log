@@ -1,0 +1,52 @@
+=== plan_render_check
+  warn  not one of this deck's 18 acceptance items asserts anything a render could contradict. They are written as prose about the frame rather than as claims about it, so no gate could check them even in principle and the pixel critic is the only reader they have. This is how 2026-08-18's slide 5 passed all five of its own items while reading as a Gantt chart that contradicted its own caption. knowledge/carousel/SLIDE_DOSSIER_SPEC.md says how to write a checkable one
+plan_render_check: 9 slide(s), 0 of 18 acceptance items carry a machine-checkable assertion, and every one holds. 27 of 27 declared display string(s) were found on their own frame. 18 claim set comparison(s) over 9 frame(s) that declare one, and every set agrees
+=== absence_check
+  warn  slide 8: 'The granite 5 is a sculpture of the count, not a real monument.' asserts an absence and nothing on the frame names the document it looked in. Every honest absence in this project's shipped decks names one ('not named in the source', 'the calendar names no docket against it'). Both fabricated ones named nothing. Scope it or drop it
+absence_check: 9 slide(s), 2 absence(s), 1 scoped to a named document
+=== craft_floor
+  ok    slide-02.html      variance   2830.0
+  ok    slide-04.html      variance   2718.9
+  ok    slide-05.html      variance   2288.1
+  ok    slide-09.html      variance   2219.1
+  ok    slide-06.html      variance   2210.0
+  ok    slide-08.html      variance   2177.8
+  ok    slide-01.html      variance   1868.5
+  ok    slide-07.html      variance    855.0
+  ok    slide-03.html      variance    702.0
+
+  deck median 2210.0, floor 397.8
+craft floor: no render-time network call in 9 slide(s) of source
+craft floor: clean, every frame carries a real light and a real dark
+=== coherence_check
+coherence_check: 9 slides, reading load min 2 max 14 mean 6.6 (ceiling 65)
+coherence_check: the deck reads as one object
+=== texan_check
+  warn  the closing frame gives a reader nothing dated to act on. The rubric's 9 for story_and_stakes is 'a reader knows what to do next', and 2026-08-18's scorer wrote 'what it never does is tell a Texan what to do next' about a deck that had every other ingredient
+texan_check: places Austin, Round Rock / body yes / deadline yes / next step NO / evidence 1 file(s) available, not opened
+=== noun_trace
+  warn  S8.kicker: 'The Capitol' is printed on a frame and appears in no claim's text, quote, publisher or document. A named thing is a claim about the world in the way a number is. Either it traces to a source or it is the deck's own words for something the source called differently, and only a reader can tell which
+noun_trace: ADVISORY. 1 named thing(s) with no claim behind them, 1 examined. Exit 0 means the scan RAN and is not a verdict on the deck: a finding here is a warn by design and only a reader can settle it. Exit 1 means the scan could not run at all
+=== aggregate_check
+aggregate_check: 18 problem(s)
+
+  - slide-02.html: "one year" is a computed duration and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
+  - slide-03.html: "63 Flock cameras" is a computed count and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
+  - slide-03.html: "63 cameras" is a computed count and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
+  - slide-04.html: "seven days" is a computed duration and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
+  - slide-04.html: "one day" is a computed duration and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
+  - slide-04.html: "7 days" is a computed duration and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
+  - slide-06.html: "three reasons" is a computed count and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
+  - slide-07.html: "Seven other cities" is a computed count and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
+  - slide-08.html: "Five plate reader bills" is a computed count and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
+  - slide-08.html: "5 bills" is a computed count and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
+  - caption.txt: "63 cameras" is a computed count and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
+  - caption.txt: "three reasons" is a computed count and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
+  - caption.txt: "five plate reader bills" is a computed count and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
+  - first_comment.txt: "30 of the 63" is a computed ratio and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
+  - first_comment.txt: "Seven day" is a computed duration and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
+  - first_comment.txt: "three reasons https" is a computed count and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
+  - first_comment.txt: "Seven cities" is a computed count and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
+  - first_comment.txt: "Five plate reader bills" is a computed count and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
+
+  Every number the deck computes from other numbers is a fresh claim.

@@ -1,0 +1,21 @@
+{
+  "slides": [
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "console error: FRAME02 skip0 [835,1118] skipF [456,551] skipN [426,506] pole [877,550] lens [871,323] top [878,213]",
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.5252,
+        0.9055,
+        0.7978
+      ],
+      "band_ratio": 1.0704
+    }
+  ],
+  "fails": 0,
+  "warns": 2,
+  "verdict": "WARN"
+}

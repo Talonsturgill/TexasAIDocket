@@ -1,0 +1,455 @@
+{
+  "canvas": {
+    "width": 1080,
+    "height": 1350,
+    "scale": 2.0,
+    "px": [
+      2160,
+      2700
+    ]
+  },
+  "text_window": 320,
+  "slides": [
+    {
+      "file": "slide-07.html",
+      "png": "slide-07.png",
+      "console_errors": [
+        "FRAME07 towns [[\"rr\",[520,264]],[\"pf\",[580,323]],[\"ba\",[894,605]],[\"ta\",[787,205]],[\"hu\",[651,232]],[\"ma\",[646,408]],[\"sv\",[401,512]],[\"el\",[832,397]],[\"ky\",[333,720]],[\"au\",[461,475]]]",
+        "FRAME07 counties 19, four-county share 0.507",
+        "TXBENCH: RELIEF {\"height_range\":117.42937463521957,\"materials\":11,\"cast_fraction\":0.9107649176954733,\"area\":1,\"render_ms\":13944.700000000186}"
+      ],
+      "page_errors": [],
+      "overflow_warnings": [],
+      "fonts_missing": [],
+      "text_nodes": [
+        {
+          "text": "texasaidocket.com",
+          "x": 727,
+          "y": 1234,
+          "w": 273,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 243, 240)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              727,
+              1236,
+              273,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Seven other cities recently chose to end Flock, KUT reports",
+          "x": 72,
+          "y": 804,
+          "w": 900,
+          "h": 234,
+          "font_px": 79.5,
+          "weight": "700",
+          "family": "Fraunces",
+          "color": "rgb(255, 243, 240)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              72,
+              793,
+              850,
+              98
+            ],
+            [
+              72,
+              871,
+              786,
+              98
+            ],
+            [
+              72,
+              949,
+              244,
+              98
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "They are Pflugerville, Bastrop, Taylor, Hutto, Manor, Sunset Valley and Elgin. Kyle agreed to cover its cameras until a referendum next May.",
+          "x": 74,
+          "y": 1060,
+          "w": 860,
+          "h": 120,
+          "font_px": 29,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(240, 230, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              74,
+              1060,
+              806,
+              40
+            ],
+            [
+              74,
+              1100,
+              762,
+              40
+            ],
+            [
+              74,
+              1140,
+              298,
+              40
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Round Rock",
+          "x": 267,
+          "y": 166,
+          "w": 209,
+          "h": 45,
+          "font_px": 27,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 243, 240)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              285,
+              170,
+              173,
+              36
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Pflugerville",
+          "x": 603,
+          "y": 273,
+          "w": 216,
+          "h": 40,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 243, 240)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              619,
+              276,
+              184,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Bastrop",
+          "x": 731,
+          "y": 527,
+          "w": 140,
+          "h": 40,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 243, 240)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              747,
+              530,
+              108,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Taylor",
+          "x": 810,
+          "y": 165,
+          "w": 124,
+          "h": 40,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 243, 240)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              826,
+              168,
+              92,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Hutto",
+          "x": 597,
+          "y": 114,
+          "w": 109,
+          "h": 40,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 243, 240)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              613,
+              117,
+              77,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Manor",
+          "x": 514,
+          "y": 368,
+          "w": 109,
+          "h": 40,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 243, 240)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              530,
+              371,
+              77,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Sunset Valley",
+          "x": 147,
+          "y": 434,
+          "w": 232,
+          "h": 40,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 243, 240)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              163,
+              437,
+              200,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Elgin",
+          "x": 700,
+          "y": 319,
+          "w": 109,
+          "h": 40,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 243, 240)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              716,
+              322,
+              77,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Kyle",
+          "x": 214,
+          "y": 638,
+          "w": 93,
+          "h": 40,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 243, 240)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              230,
+              641,
+              61,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Austin",
+          "x": 484,
+          "y": 457,
+          "w": 124,
+          "h": 40,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 243, 240)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              500,
+              460,
+              92,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The neighbours",
+          "x": 80,
+          "y": 80,
+          "w": 232,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(240, 230, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              82,
+              232,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "07 / 09",
+          "x": 884,
+          "y": 80,
+          "w": 116,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(240, 230, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              884,
+              82,
+              116,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "c67 c68",
+          "x": 80,
+          "y": 1234,
+          "w": 113,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(240, 230, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              1236,
+              113,
+              31
+            ]
+          ],
+          "anc": []
+        }
+      ],
+      "body_overflow": false,
+      "canvas_text": [],
+      "svg_plates": [],
+      "rules": [],
+      "encodings": [],
+      "contacts": [],
+      "nondeterminism": [],
+      "render_ms": 25893,
+      "ok": true,
+      "load_ms": 287,
+      "canvases": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "bw": 2160,
+          "bh": 2700,
+          "area_frac": 1,
+          "backing_ratio": 2,
+          "sample_ok": true,
+          "mean": 77.7,
+          "variance": 855
+        }
+      ],
+      "breather": false,
+      "leaders": [],
+      "map": {
+        "map": true,
+        "ok": true,
+        "problems": [],
+        "notes": [
+          "'Round Rock': world-space map, held by gazetteer provenance only",
+          "'Pflugerville': world-space map, held by gazetteer provenance only",
+          "'Bastrop': world-space map, held by gazetteer provenance only",
+          "'Taylor': world-space map, held by gazetteer provenance only",
+          "'Hutto': world-space map, held by gazetteer provenance only",
+          "'Manor': world-space map, held by gazetteer provenance only",
+          "'Sunset Valley': world-space map, held by gazetteer provenance only",
+          "'Elgin': world-space map, held by gazetteer provenance only",
+          "'Kyle': world-space map, held by gazetteer provenance only",
+          "'Austin': world-space map, held by gazetteer provenance only"
+        ],
+        "labels_checked": 0,
+        "marks": 15
+      },
+      "native_crops": {
+        "ok": true,
+        "dir": "crops",
+        "tiles": 6
+      }
+    }
+  ]
+}

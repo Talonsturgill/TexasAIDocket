@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-16, frame 6 of 9, THE ANSWER (c64 c55). LOOK V2 watch. A txthree close of the deck's one Falcon at
+     its own height: the camera head at 1.4 m from a camera 3 m up, its lens DARK glass holding the violet sky and its IR
+     ring off, the dual solar panels bleeding off the top right, a small unlettered brass grant plate riveted to the pole
+     under the clamps. The Round Rock roadside, its lawn and live oaks four metres below are rendered in a second pass and
+     blurred, so the pole stands sharp in front of a soft dusk. The chief's three reasons, in his own words, step down the
+     pole's left side as plain pills (count read from FIG.reasons_count); the headline sits low left over the soft lawn. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:900px; width:640px; text-align:left">Chief Allen Banks gave three reasons for ending all Flock use</h1>
+<p class="dek" id="dek" data-follow="22" style="left:74px; width:600px; font-size:27px">The grant funded contract was expiring and fewer agencies were taking part. Multiple plate reader bills had been filed in the Legislature.</p>
+<script>window.FIG = {"reasons_count": 3};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-16-darklens-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+

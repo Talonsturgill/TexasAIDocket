@@ -1,0 +1,176 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-16, frame 8 of 9, THE CAPITOL (c70 c71 c72). LOOK V2 watch. A worm's eye from the Congress Avenue
+     median at dusk: a numeral cut from the Fraunces glyph (scripts/site/truetype.py, the digit chosen by FIG.bills_filed)
+     and extruded in sunset red granite stands on a low plinth on the median lawn, its rock faced sides raking in the low
+     coral key from the west, and up the avenue, past paired LED streetlights and live oaks, the Texas Capitol stands lit at
+     the street's end with its dome framed in the notch above the numeral's bowl. The headline sits high in the rose sky,
+     the dek under it. The stone numeral is illustrative, said so in the dek. No plate reader on this frame: the accent is
+     absent. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:132px; width:936px; text-align:center">Five plate reader bills were filed by December 4th, ahead of January</h1>
+<p class="dek" id="dek" data-follow="22" style="left:120px; width:840px; font-size:27px; text-align:center">One from Austin-Round Rock state Rep. John Bucy would bar law enforcement use altogether. The granite 5 is a sculpture of the count, not a real monument.</p>
+<div class="lab plain" id="l-bills" style="font-size:28px; padding:8px 22px 9px"></div>
+<script>window.FIG = {"bills_filed": 5};</script>
+<script>window.GLYPHS = @@GLYPHS@@;</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-16-darklens-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const FIG = window.FIG;
+  /* HONEST. Exactly one figure; the stone numeral is the Fraunces glyph of String(FIG.bills_filed), and the pill reads it. */
+  if (Object.keys(FIG).length !== 1 || !(Number.isInteger(FIG.bills_filed) && FIG.bills_filed > 0)) throw new Error('frame 8 carries exactly one figure');
+  const DIGITS = String(FIG.bills_filed);
+  if (DIGITS.length !== 1 || !GLYPHS.digits[DIGITS]) throw new Error('the stone carries one Fraunces digit, FIG says ' + DIGITS);
+
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: 'The Capitol', counter: '08 / 09', src: 'c70 c71 c72', fit: { min: 58, max: 76, maxLines: 3 } });
+  const hook = document.getElementById('hook'), dek = document.getElementById('dek');
+  CH.follow();
+  const TYPE_BOTTOM = dek.getBoundingClientRect().bottom;
+  if (hook.getBoundingClientRect().top < 120 || TYPE_BOTTOM > 560) throw new Error('the type block leaves the sky: bottom ' + TYPE_BOTTOM);
+
+  /* THE STAGE: v2watch dusk, the coral key low from the west (the chassis key, az -70 el 14) */
+  const R = CH.stage(TXT, gl, W, { fov: 36, near: 0.1, far: 4000, fog: 0.0016 });
+  const rnd = CH.rng(20261216 + 8);
+
+  /* THE AVENUE: two one way carriageways of three lanes, a lawn median between them, the Capitol at the street's end */
+  const MED = 5, ZN = 34, ZF = -300, LEN = ZN - ZF;
+  const roadProbe = K.make('road', { length: LEN, lanes: 3, oneWay: true, sidewalk: true, parkway: 1.2, seed: 1 });
+  const RH = roadProbe.userData.size[2] / 2;                      // half width, curb to back of walk
+  const RX = MED + RH;
+  const tint = (o, c) => o.traverse(m => { if (m.isMesh && m.material && /asph/.test(m.material.name || '')) { m.material = m.material.clone(); m.material.color = new THREE.Color(c); } });
+  [-1, 1].forEach((s, k) => {
+    const rd = k ? K.make('road', { length: LEN, lanes: 3, oneWay: true, sidewalk: true, parkway: 1.2, seed: 2 }) : roadProbe;
+    rd.rotation.y = Math.PI / 2; rd.position.set(s * RX, 0, (ZN + ZF) / 2); tint(rd, 0xb49ccc); TXT.add(R, rd);
+  });
+  TXT.ground(R, { surface: 'asphalt', size: 1400, color: 0x5a4a66, seed: 8 });
+
+  /* the median lawn, a limestone kerb round it */
+  const mLawn = new THREE.MeshStandardMaterial({ color: 0x55602c, roughness: 0.95 }); mLawn.name = 'median-lawn-turf';
+  const mLime = new THREE.MeshPhysicalMaterial({ color: CH.LIMESTONE, roughness: 0.78, clearcoat: 0.05 }); mLime.name = 'austin-chalk-limestone';
+  const lawn = new THREE.Mesh(new THREE.BoxGeometry(2 * MED - 0.4, 0.04, LEN), mLawn); lawn.position.set(0, 0.02, (ZN + ZF) / 2); lawn.receiveShadow = true; R.scene.add(lawn);
+  [-1, 1].forEach(s => { const k = TXT.roundedBox(0.2, 0.18, LEN, 0.04, mLime); k.position.set(s * (MED - 0.1), 0.09, (ZN + ZF) / 2); k.castShadow = k.receiveShadow = true; R.scene.add(k); });
+
+  /* THE NUMERAL: the Fraunces outline, extruded, sunset red granite with feldspar, quartz, biotite and mica flecks */
+  const G = GLYPHS.digits[DIGITS], poly = G.polys;
+  if (poly.length !== 1) throw new Error('expected one contour for the digit, got ' + poly.length);
+  const xs = poly[0].map(p => p[0]), ys = poly[0].map(p => p[1]);
+  const gx0 = Math.min(...xs), gx1 = Math.max(...xs), gy0 = Math.min(...ys), gy1 = Math.max(...ys);
+  const NH = 6.4, NS = NH / (gy1 - gy0), NW = (gx1 - gx0) * NS, ND = 1.2;
+  const outline = poly[0].map(p => [(p[0] - (gx0 + gx1) / 2) * NS, (p[1] - gy0) * NS]);
+  const graniteTex = (rough) => {
+    const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); const r = CH.rng(rough ? 77 : 78);
+    g.fillStyle = rough ? '#8c8c8c' : '#84362a'; g.fillRect(0, 0, 1024, 1024);
+    const blot = (n, s0, s1, col) => { for (let i = 0; i < n; i++) { g.fillStyle = col(r); const x = r() * 1024, y = r() * 1024, s = s0 + r() * (s1 - s0); g.beginPath(); g.ellipse(x, y, s, s * (0.5 + r() * 0.6), r() * 3.14, 0, 6.283); g.fill(); } };
+    if (!rough) {
+      /* coarse grained sunset red: big soft feldspar crystals, smoky quartz, sparse biotite, a few mica points */
+      blot(420, 14, 34, r => 'rgba(' + (150 + r() * 40 | 0) + ',' + (58 + r() * 24 | 0) + ',' + (44 + r() * 16 | 0) + ',0.35)');
+      blot(260, 10, 26, r => 'rgba(' + (96 + r() * 20 | 0) + ',' + (40 + r() * 14 | 0) + ',' + (38 + r() * 12 | 0) + ',0.35)');
+      blot(380, 4, 12, r => 'rgba(' + (176 + r() * 30 | 0) + ',' + (150 + r() * 24 | 0) + ',' + (150 + r() * 24 | 0) + ',0.28)');
+      blot(520, 1.5, 4.5, r => 'rgba(' + (34 + r() * 16 | 0) + ',' + (20 + r() * 10 | 0) + ',' + (34 + r() * 14 | 0) + ',0.6)');
+      blot(120, 0.8, 1.8, r => 'rgba(255,226,206,0.5)');
+    } else {
+      g.fillStyle = '#7a7a7a'; g.fillRect(0, 0, 1024, 1024);
+      blot(900, 4, 14, r => { const v = 105 + r() * 40 | 0; return 'rgb(' + v + ',' + v + ',' + v + ')'; });
+      blot(120, 0.8, 1.8, r => 'rgb(60,60,60)');
+    }
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(0.55, 0.55); t.anisotropy = 8;
+    t.colorSpace = rough ? THREE.NoColorSpace : THREE.SRGBColorSpace; return t;
+  };
+  const gMap = graniteTex(false), gRough = graniteTex(true);
+  const mFace = new THREE.MeshPhysicalMaterial({ color: 0xe4d2cc, map: gMap, roughness: 0.3, roughnessMap: gRough, clearcoat: 1.0, clearcoatRoughness: 0.08, envMapIntensity: 1.2 }); mFace.name = 'sunset-red-granite-polished';
+  const mRock = new THREE.MeshPhysicalMaterial({ color: 0xf2e2dc, map: gMap, roughness: 0.82, roughnessMap: gRough, bumpMap: gRough, bumpScale: 3.5 }); mRock.name = 'sunset-red-granite-rockface';
+  mFace.userData.txSurface = false;   /* polished: the face stays a mirror of the sky */ mRock.userData.txSurface = 'concrete';
+  const shape = new THREE.Shape(outline.map(p => new THREE.Vector2(p[0], p[1])));
+  const ng = new THREE.ExtrudeGeometry(shape, { depth: ND, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 3, curveSegments: 8 });
+  const numeral = new THREE.Mesh(ng, [mFace, mRock]); numeral.castShadow = numeral.receiveShadow = true; numeral.userData.txBevel = false;
+  const PL_H = 0.55, PL_W = NW + 1.6, PL_D = ND + 1.4;
+  numeral.position.set(0, PL_H + 0.1, -ND / 2);
+  const plinth = TXT.roundedBox(PL_W, PL_H, PL_D, 0.06, mLime);
+  /* a polished granite cap band on the plinth, the numeral's own stone */
+  const cap5 = TXT.roundedBox(PL_W - 0.3, 0.1, PL_D - 0.3, 0.03, mFace); cap5.position.set(0, PL_H + 0.05, 0); cap5.castShadow = cap5.receiveShadow = true; plinth.position.set(0, PL_H / 2, 0); plinth.castShadow = plinth.receiveShadow = true;
+  const step = TXT.roundedBox(PL_W + 0.7, 0.14, PL_D + 0.7, 0.04, mLime); step.position.set(0, 0.07, 0); step.castShadow = step.receiveShadow = true;
+  const mono = new THREE.Group(); mono.add(step, plinth, cap5, numeral); mono.position.set(0, 0.045, 0); mono.rotation.y = -0.3;   /* turned a little into the west key */
+  /* the plaza round the stone: Austin chalk pavers in running bond, each its own tone, sawn joints */
+  const PZ0 = -7, PZ1 = ZN, PW = 2 * MED - 0.4;
+  const pav = (() => { const c = document.createElement('canvas'); c.width = 1024; c.height = 1024; const g = c.getContext('2d'), r = CH.rng(808);
+    g.fillStyle = '#8a7f77'; g.fillRect(0, 0, 1024, 1024);
+    const U = 1024 / 4;                                    /* the tile is 4 m, a paver 0.9 x 0.6 m */
+    for (let row = 0; row * 0.6 < 4; row++) for (let k = -1; k * 0.9 < 4; k++) {
+      const x = (k * 0.9 + (row % 2) * 0.45) * U, y = row * 0.6 * U, l = 222 + r() * 18 | 0;
+      g.fillStyle = 'rgb(' + l + ',' + (l - 8 - r() * 6 | 0) + ',' + (l - 24 - r() * 8 | 0) + ')'; g.fillRect(x + 2, y + 2, 0.9 * U - 4, 0.6 * U - 4);
+      for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(' + (r() < 0.5 ? '120,100,90' : '255,250,240') + ',0.12)'; g.beginPath(); g.arc(x + r() * 0.9 * U, y + r() * 0.6 * U, 1 + r() * 4, 0, 6.283); g.fill(); }
+    }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16; t.repeat.set(PW / 4, (PZ1 - PZ0) / 4); return t; })();
+  const mPav = new THREE.MeshStandardMaterial({ map: pav, roughness: 0.62, polygonOffset: true, polygonOffsetFactor: -2 }); mPav.name = 'limestone-paver-plaza'; mPav.userData.txSurface = 'concrete';
+  const plaza = new THREE.Mesh(new THREE.PlaneGeometry(PW, PZ1 - PZ0), mPav); plaza.rotation.x = -Math.PI / 2; plaza.position.set(0, 0.045, (PZ0 + PZ1) / 2); plaza.receiveShadow = true; R.scene.add(plaza);
+  TXT.add(R, mono); TXT.contact(R, mono);
+  console.error('FRAME08 numeral ' + DIGITS + ' ' + NW.toFixed(2) + ' x ' + NH.toFixed(2) + ' m, depth ' + ND + ', ' + poly[0].length + ' outline points');
+
+  /* THE CAPITOL at the street's end, its south front to the avenue */
+  const cap = K.make('capitol', { seed: 3 }); cap.position.set(0, 0, ZF - 40); TXT.add(R, cap);
+
+  /* live oaks along the outer walks and the median's far end, none west of the stone on the key's line */
+  const trees = [];
+  for (let z = 6; z > ZF + 20; z -= 21) [-1, 1].forEach(s => {
+    if (s < 0 && z > -2) return;
+    const t = K.make('live_oak', { seed: 100 + trees.length, height: 8.5 + rnd() * 2, spread: 15 + rnd() * 4 });
+    t.position.set(s * (RX + RH + 3 + rnd() * 2), 0, z + rnd() * 4); t.rotation.y = rnd() * 6.28; TXT.add(R, t); trees.push(t);
+  });
+  /* paired LED streetlights on the outer parkways, arms over the lanes */
+  const lamps = [];
+  for (let z = 14; z > ZF + 30; z -= 42) [-1, 1].forEach(s => {
+    const l = K.make('streetlight', { seed: 5, height: 9.5, reach: 2.6 });
+    l.position.set(s * (RX + RH - 2.2), 0, z); l.rotation.y = -s * Math.PI / 2; TXT.add(R, l); lamps.push([s * (RX + RH - 2.2 - 2.6), 9.3, z]);
+  });
+  /* the one car, heading up the avenue */
+  const car = K.make('sedan', CH.CAR); car.rotation.y = Math.PI; car.position.set(MED + 5.6, 0.06, -46); TXT.add(R, car); TXT.contact(R, car);
+
+  /* THE CAMERA: knee high on the median lawn, a long normal lens, the dome framed in the notch over the bowl */
+  const CAM = [4.2, 1.25, 26];
+  CH.aim(THREE, R, TXT, CAM, [0, NH * 0.5, 0], 400, 905, 34);
+  const pDome = CH.project(THREE, R, [0, 80, ZF - 40]), pTop = CH.project(THREE, R, [0, PL_H + NH, 0]), pBase = CH.project(THREE, R, [0, 0, PL_D / 2]);
+  console.error('FRAME08 dome ' + pDome.map(Math.round) + ' numeral top ' + pTop.map(Math.round) + ' base ' + pBase.map(Math.round));
+
+  TXT.sky(R, W);
+  CH.rig(TXT, R, W, 60, [0, 3, -10], { distance: 120, shadowFar: 300 });
+  lamps.forEach(p => CH.lampGlow(THREE, R, p, CH.LED, 2.4, 0));
+  /* the Capitol's own floodlights at dusk: warm, low on its south front, the dome lit from below */
+  [[-30, 2, ZF + 10], [30, 2, ZF + 10]].forEach(q => { const sp = new THREE.SpotLight(0xffc89a, 9000, 260, 0.45, 0.6, 2); sp.position.set(q[0], q[1], q[2]); sp.target.position.set(0, 55, ZF - 40); R.scene.add(sp, sp.target); });
+  TXT.scatter(R, { kind: 'grass', count: 3200, scale: [0.22, 0.42], area: [-MED + 0.3, ZF + 40, MED - 0.3, PZ0 - 0.2], seed: 8, colors: [0x6f7a3e, 0x5d6a30, 0x7c8a3a] });
+  TXT.weather(R, { grime: 0.25, height: 0.5 });
+
+  const shot = await TXT.snapshot(R);
+  const cx = CH.develop(shot, gl);
+  TXLOOK.footWash(cx, { tone: 'watch', a: 0.42, height: 220 });
+  CH.seat(cx, { a: 0.42, fade: 170 });
+
+  /* the pill, its count read from FIG, beside the plinth's east face */
+  const lab = document.getElementById('l-bills'); lab.textContent = FIG.bills_filed + ' bills';
+  if (lab.textContent !== String(FIG.bills_filed) + ' bills') throw new Error('pill disagrees with FIG');
+  const pe = CH.project(THREE, R, [PL_W / 2 + 0.35, PL_H * 0.6, PL_D / 2]);
+  lab.style.left = Math.round(Math.min(pe[0] + 22, 1000 - lab.offsetWidth)) + 'px'; lab.style.top = Math.round(pe[1] - lab.offsetHeight / 2) + 'px';
+  CH.seat(cx, { sel: '#l-bills', a: 0.3, fade: 40 });
+
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

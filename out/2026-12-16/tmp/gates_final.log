@@ -1,0 +1,92 @@
+=== python3 .claude/skills/carousel-engine/qa.py --render-dir out/2026-12-16/render
+[warn] slide-01.html  fails=0 warns=3
+    warn: console error: FRAME01 lens aim error 0.50 deg
+    warn: console error: FRAME01 focal 1334 px, lens at 360,450, sedan nose at 706,974, cam uvh -1.54,2.52,-8.65
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+[warn] slide-02.html  fails=0 warns=2
+    warn: console error: FRAME02 skip0 [835,1118] skipF [456,551] skipN [426,506] pole [877,550] lens [871,323] top [878,213]
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+[warn] slide-03.html  fails=0 warns=3
+    warn: console error: FRAME03 grid 7x9 heads 63 brass 30 plain 33 head px 68.3x93.0
+    warn: console error: TXBENCH: RELIEF {"height_range":28.052318033806547,"materials":14,"cast_fraction":0.7320209190672153,"area":1,"render_ms":5317.800000000745}
+    warn: console error: FRAME03 type [168,474,793] pills at 910
+[warn] slide-04.html  fails=0 warns=2
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+    warn: busy art under text (bg edge density 0.04) beneath 'c74 c57 c60' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility
+[warn] slide-05.html  fails=0 warns=1
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+[warn] slide-06.html  fails=0 warns=5
+    warn: top-loaded composition: the bottom third carries 77% of this slide's own average craft density (top 67% / mid 57% / bottom 42% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone
+    warn: console error: FRAME06 head 500,690 lens 652,676 pole@head 325,634 pole@-1 359,2221 tags 715,233 w0.288 h0.033 | 674,336 w0.249 h0.034 | 645,436 w0.221 h0.034
+    warn: console error: TXT: NO SKY IN FRAME [r1]. This frame calls TXT.sky and its camera shows none of it (pitched below the horizon, looking straight down, the sky dome hidden, or something solid built across all of it), and it stands inside nothing: what the frame built covers 1 percent of the sky above the camera, where an interior covers 80. A reader sees objects in a void, and the showstopper test caps the frame. Lift the camera to put the horizon in frame, or stand it inside something built (the kit's semi_cab_interior, or a TXT.interior room filling half the frame). A roof, a canopy or a tree overhead is not an interior
+    warn: console error: TXT: NO SKY IN FRAME [r1]. This frame calls TXT.sky and its camera shows none of it (pitched below the horizon, looking straight down, the sky dome hidden, or something solid built across all of it), and it stands inside nothing: what the frame built covers 2 percent of the sky above the camera, where an interior covers 80. A reader sees objects in a void, and the showstopper test caps the frame. Lift the camera to put the horizon in frame, or stand it inside something built (the kit's semi_cab_interior, or a TXT.interior room filling half the frame). A roof, a canopy or a tree overhead is not an interior
+    warn: console error: FRAME06 type 901 to 1200
+[warn] slide-07.html  fails=0 warns=4
+    warn: top-loaded composition: the bottom third carries 79% of this slide's own average craft density (top 88% / mid 92% / bottom 63% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone
+    warn: console error: FRAME07 towns [["rr",[520,264]],["pf",[580,323]],["ba",[894,605]],["ta",[787,205]],["hu",[651,232]],["ma",[646,408]],["sv",[401,512]],["el",[832,397]],["ky",[333,720]],["au",[461,475]]]
+    warn: console error: FRAME07 counties 19, four-county share 0.507
+    warn: console error: TXBENCH: RELIEF {"height_range":117.42937463521957,"materials":11,"cast_fraction":0.9107649176954733,"area":1,"render_ms":13457.299999999814}
+[warn] slide-08.html  fails=0 warns=5
+    warn: console error: FRAME08 numeral 5 4.80 x 6.40 m, depth 1.2, 485 outline points
+    warn: console error: FRAME08 dome 808,642 numeral top 435,585 base 400,1222 pole x 3.15 top 737,923
+    warn: console error: FRAME08 flag tip 608,530 dek bottom 488
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+    warn: console error: FRAME08 pill 82,633,235,679 numeral left edge 253
+[warn] slide-09.html  fails=0 warns=2
+    warn: console error: FRAME09 sign 185,451 far lens 919,496 near pole foot 450,683 lamp foot -461,805 type top 801
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+verdict: WARN  (report -> out/2026-12-16/render/machine_qa.json)
+rc=0 :: python3 .claude/skills/carousel-engine/qa.py --render-dir
+=== python3 scripts/carousel/deck_chassis.py --date 2026-12-16
+deck_chassis: no such directory /home/user/TexasAIDocket/runs/carousel/2026-12-16/slides
+=== python3 scripts/carousel/bespoke_check.py --slides-dir out/2026-12-16/slides
+bespoke_check: 9 slide(s), 36 pair(s), median pairwise similarity 0.108
+  closest pair: slide-01.html and slide-05.html at 0.6294
+=== python3 scripts/carousel/value_register.py --date 2026-12-16 --render-dir out/2026-12-16/render
+  slide-01.png     median L*  32.3  mid 0.469  near black 0.118  grey mid 0.003  vivid 0.754
+  slide-02.png     median L*  30.3  mid 0.356  near black 0.011  grey mid 0.011  vivid 0.857
+  slide-03.png     median L*  23.3  mid 0.162  near black 0.079  grey mid 0.000  vivid 0.974
+  slide-04.png     median L*  41.1  mid 0.515  near black 0.026  grey mid 0.001  vivid 0.854
+  slide-05.png     median L*  26.1  mid 0.343  near black 0.085  grey mid 0.002  vivid 0.768
+  slide-06.png     median L*  34.1  mid 0.488  near black 0.144  grey mid 0.003  vivid 0.829
+  slide-07.png     median L*  21.8  mid 0.224  near black 0.061  grey mid 0.008  vivid 0.744
+  slide-08.png     median L*  37.4  mid 0.487  near black 0.061  grey mid 0.001  vivid 0.798
+  slide-09.png     median L*  25.8  mid 0.373  near black 0.202  grey mid 0.010  vivid 0.857
+  deck mean mid tone share 0.380
+  ok    within the register
+=== python3 scripts/carousel/distinct_check.py --render-dir out/2026-12-16/render --run out/2026-12-16
+distinct: adjacent mean 0.177, max pair 0.358, type in 4 place(s), longest same-place run 2
+distinct: OK
+=== python3 scripts/carousel/print_ban.py --date 2026-12-16
+print_ban: FAIL, 1 problem(s)
+
+  - slide-06.html calls TXT.sky and its camera shows none of it, pitched below the horizon, looking straight down or facing something solid built across all of it, and it stands inside nothing built, so a reader sees objects in a void. Lift the camera until the horizon is in frame, or stand it inside something built (the kit's semi_cab_interior, or a TXT.interior room filling half the frame). A roof, a canopy or a tree overhead is not an interior. No. 33's frame 4, a lawn seen straight down, was named top-down in all five panel rounds
+=== python3 scripts/carousel/layout_check.py --date 2026-12-16 --require
+layout_check: BESPOKE run (knowledge/carousel/BESPOKE.md), the archetype rotation is reported and not blocking; every other finding still blocks
+  01  FULL_BLEED          area 1.000  bleeds TLRB  detail 0.34 of 4596 cells (1032 under type)  silhouette 0.789 one 1.00  accent 0.0046
+  02  DIAGRAM             area 1.000  bleeds TLRB  detail 0.22 of 4865 cells (763 under type)  silhouette 0.524 one 0.79  accent 0.0003
+  03  GRID                area 1.000  bleeds TLRB  detail 0.36 of 4807 cells (821 under type)  silhouette 0.239 one 0.14  accent 0.0001
+  04  CLOSE_CROP          area 1.000  bleeds TLRB  detail 0.50 of 4834 cells (794 under type)  silhouette 0.713 one 1.00  accent 0.0000
+  05  FULL_BLEED          area 1.000  bleeds TLRB  detail 0.49 of 4347 cells (1281 under type)  silhouette 0.752 one 1.00  accent 0.0013
+  06  CLOSE_CROP          area 1.000  bleeds TLRB  detail 0.39 of 4612 cells (1016 under type)  silhouette 0.644 one 0.93  accent 0.0000
+  07  MAP                 area 1.000  bleeds TLRB  detail 0.35 of 4195 cells (1433 under type)  silhouette 0.510 one 1.00  accent 0.0000
+  08  TYPE_AS_OBJECT      area 1.000  bleeds TLRB  detail 0.35 of 4360 cells (1268 under type)  silhouette 0.771 one 1.00  accent 0.0000
+  09  SPLIT_HORIZON       area 1.000  bleeds TLRB  detail 0.30 of 4674 cells (954 under type)  silhouette 0.777 one 1.00  accent 0.0031
+  warning: slide 2: the dossier says this frame uses the accent and 0.0003 of it is that colour
+  warning: slide 5: the dossier says this frame uses the accent and 0.0013 of it is that colour
+
+layout_check: 3 problem(s)
+
+  slide 2: 0.22 of the 4865 cells inside the primary image rect carry any detail (luminance std over 6), under the 0.25 line. The plan says 'A 120 m run of a two lane Round Rock road in raked plan from about 7 m up. White skip lines step up the lane, one per year from 2010 to 2026, and a Falcon pole stands on the verge at the 2022 line' is drawn there and the pixels say a flat plate is. At this rect's median level of 63 that floor is a step of 2.6 L*, no more than it asks of a mid grey, so a darker plate earns no discount. NEVER ANSWER IT WITH A RULED GRID OR ROWS OF TICKS, which the judges charged as graph paper on three decks. Model the subject's own features inside the rect (joints, cuts, fixtures, wear in the albedo, a pool falling off across them), or draw the rect around the subject rather than the plate it stands on
+  the accent #E0956A is present on 2 frame(s) (1, 9), under 3. One accent, used, is what makes a deck read as one deck
+  the accent #E0956A rendered nearest, on the frames where it is under 0.002, as: slide 2 #B17E4D (Lab 19.0); slide 3 #BB7B50 (Lab 20.3); slide 4 #B47166 (Lab 28.4); slide 5 #CB8465 (Lab 16.6); slide 6 #C9877F (Lab 20.5); slide 7 #E7A89B (Lab 20.9); slide 8 #F9B4A9 (Lab 24.1). Within 12 Lab is the accent. A drift shared by the frames that should carry it is the light or the material moving the hue: give the accent material emissive or an unlit finish, or redeclare the hex it renders
+=== python3 scripts/carousel/deck_coherence.py --date 2026-12-16 --render-dir out/2026-12-16/render
+deck_coherence: value track [33.0, 30.5, 24.2, 41.7, 26.6, 34.9, 22.7, 38.1, 26.8]
+                jumps [2.5, 6.3, 17.5, 15.0, 8.2, 12.2, 15.4, 11.2]  mean 11.04  spread 19.0
+deck_coherence: ok, 9 frames read as one deck
+deck_coherence: BESPOKE run (knowledge/carousel/BESPOKE.md), reported and not blocking
+=== python3 scripts/carousel/copy_sync_check.py --date 2026-12-16
+copy sync: clean, 9 slide(s) match what the browser laid out
+copy sync: no em dash, en dash, curly quote or emoji in the copy or the render
+copy sync: no date on any frame prints 2026, the post's own year
+copy sync: 0 quoted phrase(s) traced to a claim the slide declares

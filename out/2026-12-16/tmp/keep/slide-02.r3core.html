@@ -1,0 +1,194 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-16, frame 2 of 9, THE ROAD THROUGH TIME (c53 c56). LOOK V2 watch. REBUILD round, concept 2, THE ASPHALT
+     CORE: a sawn half core of a Round Rock road stands on the v2watch studio sweep, its flat cut face to the camera. Over a
+     crushed limestone base it holds FIG.skip_lines overlay courses, one per year from FIG.alpr_since, and on top of each
+     course the section of that year's thermoplastic skip line, so the reader counts the skip lines as a stack of white dashes:
+     cracked and grey at 2010, bead white at the top. A dark seam marks the 2010 course. The one Falcon, at reduced scale, is
+     bolted on its footing to the FIG.flock_since course; the later courses were laid around its pole, which rises out of the
+     core with its lens recording in the unlit accent. Course thickness and the Falcon's scale are illustrative and the dek
+     says the spacing is. Type in the left column beside the tall subject. No legible text, logo or numeral in the art; the
+     years are DOM pills from FIG. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:76px; top:190px; width:400px; text-align:left">Round Rock police ran plate readers from 2010 and Flock from 2022</h1>
+<p class="dek" data-follow="24" style="left:78px; width:390px; font-size:26px; line-height:1.36; text-align:left">Each skip line on this road stands for one year, from 2010 to the decision. The spacing between them is illustrative.</p>
+<div class="lab plain" id="l-first" style="font-size:28px; padding:6px 18px 7px"></div>
+<div class="lab plain" id="l-flock" style="font-size:28px; padding:6px 18px 7px"></div>
+<script>window.FIG = {"alpr_since": 2010, "flock_since": 2022, "skip_lines": 17};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-16-darklens-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* ---- the specimen, metres. The core's flat cut face lies in the plane z = 0, facing the camera; the half cylinder runs back
+   into -z. Course thickness and the Falcon's scale are ILLUSTRATIVE (the dek says the spacing is). ---- */
+const RAD = 0.55;            /* core radius */
+const BASE = 0.2;            /* crushed limestone base under the 2010 course */
+const CT = 0.072;            /* one course, one year */
+const PAINT_T = 0.02;       /* the thermoplastic skip line, in section, exaggerated so it reads */
+const PAINT_W = 0.26, PAINT_X = -0.25;   /* the skip line's width and where the core caught it */
+const POLE_X = 0.17;         /* where the Falcon's footing sits on the Flock course */
+const FS = 0.34;             /* the Falcon at reduced scale */
+const HEAD = 2.2, LENS = 2.0; /* its camera head and lens enlarged so the recording lens reads at feed size */
+const FOV = 30;
+const CAM = [-0.6, 2.75, 6.3];
+const KEY = { az: -50, el: 50 };
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The long road", counter: "02 / 09", src: "c53 c56", fit: { min: 50, max: 64, maxLines: 4 } });
+  const FIG = window.FIG;
+  /* HONEST: one course and one skip line per year from FIG.alpr_since, FIG.skip_lines of them, the Falcon on the FIG.flock_since course */
+  if (Object.keys(FIG).length !== 3) throw new Error("frame 2 carries exactly three figures");
+  const N = FIG.skip_lines, I_FLOCK = FIG.flock_since - FIG.alpr_since;
+  if (!(Number.isInteger(N) && N > 1 && I_FLOCK > 0 && I_FLOCK < N)) throw new Error("the Flock year must fall inside the course run");
+  const yearOf = (i) => FIG.alpr_since + i;
+  if (yearOf(0) !== FIG.alpr_since || yearOf(I_FLOCK) !== FIG.flock_since) throw new Error("course years do not match FIG");
+  const bot = (i) => BASE + i * CT, top = (i) => BASE + (i + 1) * CT;
+  const HT = top(N - 1);
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 80, fog: 0 });
+  CH.aim(THREE, R, TXT, CAM, [0.1, 1.2, 0], 752, 690, FOV);
+  /* the sweep's floor in a rose violet: the tone's own peach floor graded to within a few Lab units of the accent, and the accent
+     means a recording lens and nothing else */
+  TXT.studio(R, Object.assign(CH.studioOpts({ w: 5, d: 4 }), { h: 6, radius: 1.2, floor: 0xc8a0c8 }));
+  CH.KEY_SCALE = 1.25;
+  TXT.deckRig(R, CH.rigSpec(W, 9, 4096), Object.assign(CH.rigOpts([0, 1.2, -1], { distance: 24, shadowFar: 60, normalBias: 0.01 }), { light: KEY }));
+  CH.unacne(R, 0.01);
+
+  /* ---- the sawn face: one painting of every course, aggregate cut flat by the saw, tack coat seams, old cracks ---- */
+  const OLD = new THREE.Color(0x6e4f86), NEW = new THREE.Color(0x3a2752), LIME = new THREE.Color(0xc9b28e);
+  const courseCol = (i) => OLD.clone().lerp(NEW, Math.pow(i / (N - 1), 0.85)).offsetHSL(0, 0, (i % 2 ? 0.035 : -0.025));   /* each year's mix a touch different, so the courses read apart */
+  const hexOf = (c) => '#' + c.getHexString();
+  const paintCore = (seed, sawn) => (g, w, h) => {
+    const r = CH.rng(seed), Y = (m) => h - m / HT * h;
+    const band = (y0, y1, base, stones, dark) => {
+      g.save(); g.beginPath(); g.rect(0, Y(y1), w, Y(y0) - Y(y1)); g.clip();
+      g.fillStyle = hexOf(base); g.fillRect(0, Y(y1), w, Y(y0) - Y(y1));
+      for (let k = 0; k < 900; k++) { const c = base.clone().offsetHSL(0, 0, (r() - 0.5) * 0.08); g.fillStyle = hexOf(c); g.fillRect(r() * w, Y(y0) + (Y(y1) - Y(y0)) * r(), 2 + r() * 3, 2 + r() * 3); }
+      for (let k = 0; k < stones; k++) {
+        const cx = r() * w, cy = Y(y0) + (Y(y1) - Y(y0)) * r(), rr = 2 + Math.pow(r(), 2.4) * (sawn ? 11 : 7), n = 5 + Math.floor(r() * 4), a0 = r() * 6.28;
+        const pick = r(), sc = pick < 0.35 ? new THREE.Color(0x9c8f96) : pick < 0.5 ? new THREE.Color(0x8a5f6c) : pick < 0.8 ? new THREE.Color(0x5f5072) : new THREE.Color(dark);
+        sc.offsetHSL(0, 0, (r() - 0.5) * 0.12);
+        g.fillStyle = hexOf(sc); g.beginPath();
+        for (let v = 0; v < n; v++) { const a = a0 + v / n * 6.283, q = rr * (0.6 + r() * 0.5); g.lineTo(cx + Math.cos(a) * q, cy + Math.sin(a) * q * 0.8); }
+        g.closePath(); g.fill();
+        if (sawn) { g.strokeStyle = 'rgba(30,18,44,0.35)'; g.lineWidth = 1; g.stroke(); }
+      }
+      g.restore();
+    };
+    band(0, BASE, LIME, 380, 0x9a7f60);
+    for (let i = 0; i < N; i++) band(bot(i), top(i), courseCol(i), 150, 0x24183a);
+    /* tack coat seams between courses, and the 2010 seam, darker and wider, where the first course meets the old base */
+    for (let i = 1; i < N; i++) { g.fillStyle = 'rgba(36,22,54,0.7)'; g.fillRect(0, Y(bot(i)) - 2, w, 4); }
+    g.fillStyle = 'rgba(34,20,50,0.9)'; g.fillRect(0, Y(BASE) - 3.5, w, 7);
+    /* the pole's sleeve, cut through the courses laid around it after the Flock year */
+    { const px = (POLE_X + RAD) / (2 * RAD) * w, sw = w * 0.05; g.fillStyle = 'rgba(26,16,40,0.9)'; g.fillRect(px - sw / 2, Y(HT), sw, Y(top(I_FLOCK)) - Y(HT)); g.fillStyle = 'rgba(120,110,130,0.9)'; g.fillRect(px - sw / 2 - 3, Y(HT), 3, Y(top(I_FLOCK)) - Y(HT)); g.fillRect(px + sw / 2, Y(HT), 3, Y(top(I_FLOCK)) - Y(HT)); }
+    /* the older courses crazed: fine hairline cracks fading out by the Flock year */
+    for (let i = 0; i < I_FLOCK; i++) {
+      const k = Math.round(9 * (1 - i / I_FLOCK));
+      for (let c = 0; c < k; c++) { let x = r() * w, y = Y(top(i)); g.strokeStyle = 'rgba(30,18,44,0.55)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x, y);
+        for (let s = 0; s < 4; s++) { x += (r() - 0.5) * 14; y += (Y(bot(i)) - Y(top(i))) * 0.25; g.lineTo(x, y); } g.stroke(); }
+    }
+    /* the saw's arcs across the cut face */
+    if (sawn) for (let a = 0; a < 7; a++) { g.strokeStyle = 'rgba(255,240,250,0.05)'; g.lineWidth = 6 + r() * 6; g.beginPath(); g.arc(w * (0.3 + r() * 0.4), h * (1.6 + r() * 0.5), h * (1.2 + a * 0.09), 0, 6.283); g.stroke(); }
+  };
+  const TW = 1024, TH = Math.round(TW * HT / (2 * RAD));
+  const faceTex = CH.canvasTex(THREE, TW, TH, paintCore(2026021, true));
+  const shellTex = CH.canvasTex(THREE, TW, TH, paintCore(2026022, false));
+  const faceMat = K.mat('dl02-asphalt-core-face', { map: faceTex, color: 0xffffff, roughness: 0.55, metalness: 0 }); faceMat.userData.txSurface = 'concrete';
+  const shellMat = K.mat('dl02-asphalt-core-shell', { map: shellTex, color: 0xffffff, roughness: 0.9, metalness: 0 }); shellMat.userData.txSurface = 'concrete';
+  const topMat = K.mat('dl02-asphalt-core-top', { color: courseCol(N - 1).clone().lerp(new THREE.Color(0x6b4f88), 0.25), roughness: 0.85, metalness: 0 }); topMat.userData.txSurface = 'concrete';
+
+  const core = new THREE.Group();
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(2 * RAD, HT, 1, 1), faceMat); face.position.set(0, HT / 2, 0); face.userData.txBevel = false; core.add(face);
+  const shell = new THREE.Mesh(new THREE.CylinderGeometry(RAD, RAD, HT, 72, 1, true, Math.PI / 2, Math.PI), shellMat); shell.position.y = HT / 2; shell.userData.txBevel = false; core.add(shell);
+  const half = new THREE.Shape(); half.absarc(0, 0, RAD, 0, Math.PI, false); half.lineTo(RAD, 0);
+  const cap = new THREE.Mesh(new THREE.ShapeGeometry(half, 48), topMat); cap.rotation.x = -Math.PI / 2; cap.position.y = HT; cap.userData.txBevel = false; core.add(cap);
+  /* a chamfer of broken edge along the face's top, where the saw left the wearing course */
+  TXT.add(R, core); TXT.contact(R, core);
+
+  /* ---- the skip lines in section: one per course, on top of it, buried by the next year's overlay ---- */
+  const GREY = new THREE.Color(0x9d90a8), BEAD = new THREE.Color(CH.PAINT);
+  const rp = CH.rng(2026160), skips = [];
+  for (let i = 0; i < N; i++) {
+    const t = i / (N - 1), col = GREY.clone().lerp(BEAD, Math.pow(t, 0.6));
+    const m = K.mat('dl02-paint-thermo-' + i, { color: col, roughness: 0.55 - 0.2 * t, metalness: 0 }); m.userData.txSurface = 'paint';
+    const pieces = t < 0.55 ? 3 : t < 0.8 ? 2 : 1, sk = new THREE.Group();
+    const thick = PAINT_T * (0.55 + 0.45 * t);
+    let x = PAINT_X - PAINT_W / 2;
+    for (let p = 0; p < pieces; p++) {
+      const gap = pieces > 1 ? 0.012 * (1 - t) * (0.6 + rp()) : 0;
+      const wP = (PAINT_W - gap * (pieces - 1)) / pieces * (0.8 + 0.4 * rp());
+      const b = TXT.roundedBox(Math.min(wP, PAINT_X + PAINT_W / 2 - x), thick * (0.8 + 0.25 * rp()), 0.04, 0.005, m);
+      b.position.set(x + wP / 2, top(i) + thick / 2 - 0.002, 0.0); sk.add(b); x += wP + gap;
+    }
+    if (i === N - 1) { const d = TXT.roundedBox(PAINT_W, thick, RAD * 0.78, 0.004, m); d.position.set(PAINT_X, HT + thick / 2, -RAD * 0.39); sk.add(d); }
+    TXT.add(R, sk); skips.push(sk);
+  }
+  if (skips.length !== FIG.skip_lines) throw new Error("drew " + skips.length + " skip lines, FIG says " + FIG.skip_lines);
+  const courses = []; for (let i = 0; i < N; i++) courses.push(yearOf(i));
+  if (courses.length !== FIG.skip_lines || courses[courses.length - 1] - courses[0] + 1 !== FIG.skip_lines) throw new Error("course years do not run one per year");
+
+  /* ---- the one Falcon, footing bolted to the Flock course, the later courses laid around its pole ---- */
+  const YAW = -0.42;
+  const pole = K.make('plate_reader', Object.assign({}, CH.POLE, { state: 'on', yaw: YAW, face: 0.75, footing: true }));
+  const head = pole.userData.head;
+  if (head) { head.scale.setScalar(HEAD); head.position.x = Math.sin(YAW) * 0.31; head.position.z = Math.cos(YAW) * 0.31; }
+  let lensMesh = null;
+  pole.traverse((m) => { if (!lensMesh && m.isMesh && m.geometry.type === 'CylinderGeometry' && Math.abs(m.geometry.parameters.radiusTop - 0.019) < 1e-6) lensMesh = m; });
+  if (!lensMesh) throw new Error("no lens mesh on the Falcon");
+  pole.traverse((m) => { if (m.isMesh && m.geometry.type === 'TorusGeometry' && Math.abs(m.geometry.parameters.radius - 0.026) < 1e-6) m.visible = false; });
+  /* the accent, unlit (CH.accentMat, toneMapped false). The deck grade lifts its chroma: measured on this frame, the declared
+     #E0956A came out #FA935B, 15.8 Lab units off. The lens takes the accent material with its input set so that the graded
+     pixel lands on #E0956A (input #C69779, measured after the grade, see notes-02.md). */
+  const lensMat = CH.accentMat().clone(); lensMat.name = CH.accentMat().name; lensMat.color.setHex(0xc69779);
+  lensMesh.material = lensMat; lensMesh.userData.txBevel = false;
+  lensMesh.scale.set(LENS, 1, LENS);
+  pole.scale.setScalar(FS);
+  pole.position.set(POLE_X, top(I_FLOCK), 0);
+  TXT.add(R, pole);
+  pole.updateMatrixWorld(true);
+  const lensW = new THREE.Vector3(); lensMesh.getWorldPosition(lensW);
+
+  /* ---- the years, as pills on their own courses, at the cut face's left edge ---- */
+  const place = (id, text, p, gapPx) => { const el = document.getElementById(id); el.textContent = text; const q = CH.project(THREE, R, p), r = el.getBoundingClientRect();
+    el.style.left = Math.round(q[0] - gapPx - r.width) + "px"; el.style.top = Math.round(q[1] - r.height / 2) + "px"; return q; };
+  place("l-first", String(FIG.alpr_since), [-RAD, (bot(0) + top(0)) / 2, 0], 20);
+  place("l-flock", String(FIG.flock_since), [-RAD, (bot(I_FLOCK) + top(I_FLOCK)) / 2, 0], 20);
+  const tb = (() => { const a = document.getElementById("hook").getBoundingClientRect(), b = document.querySelector(".dek").getBoundingClientRect(); return [Math.min(a.left, b.left), a.top, Math.max(a.right, b.right), b.bottom]; })();
+  document.querySelectorAll(".lab").forEach((el) => { const r = el.getBoundingClientRect();
+    if (r.left < 64 || r.right > 1016 || r.top < 120 || r.bottom > 1220) throw new Error(el.id + " leaves the safe frame " + JSON.stringify([r.left, r.top, r.right, r.bottom].map(Math.round)));
+    if (!(r.right < tb[0] || r.left > tb[2] || r.bottom < tb[1] || r.top > tb[3])) throw new Error(el.id + " strikes the type"); });
+  /* the subject must stay clear of the type column */
+  const faceL = CH.project(THREE, R, [-RAD, HT, 0])[0];
+  if (faceL < tb[2] + 8) throw new Error("the core strikes the type column " + Math.round(faceL) + " < " + Math.round(tb[2]));
+  const lq = CH.project(THREE, R, [lensW.x, lensW.y, lensW.z]);
+  if (lq[1] < 130 || lq[0] > 1000) throw new Error("the lens leaves the frame " + JSON.stringify(lq.map(Math.round)));
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { sel: '.hook, .dek', a: 0.4, fade: 190 });
+  CH.seat(cx, { sel: '.dek', a: 0.26, fade: 70 });
+  CH.seat(cx, { sel: '#l-first', a: 0.3, fade: 40 });
+  CH.seat(cx, { sel: '#l-flock', a: 0.3, fade: 40 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.34, height: 170 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

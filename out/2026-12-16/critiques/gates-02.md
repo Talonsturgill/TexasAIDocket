@@ -1,0 +1,1 @@
+Gate (print_ban, blocking): this frame calls TXT.sky but its camera shows none of it, objects in a void. Lift the camera until the horizon is in frame. Gate (layout_check): the lens rendered #B96336, not the accent; the recording lens must render as #E0956A (CH.accentMat, toneMapped false, no tinted glow).

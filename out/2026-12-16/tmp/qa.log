@@ -1,0 +1,36 @@
+[warn] slide-01.html  fails=0 warns=4
+    warn: console error: FRAME01 road materials ["#ffffffM","#3c3a37","#eeeeea","#e8b21c","#5b5237","#2a2826"]
+    warn: console error: FRAME01 shift lens focal 1354 px, horizon row 895, full fov 66.9
+    warn: console error: FRAME01 pole foot 778,1217 top 778,153
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+[warn] slide-02.html  fails=0 warns=2
+    warn: console error: FRAME02 skip0 [116,293] skipN [1045,1203] pole [587,928] lens [588,860]
+    warn: console error: TXT: NO SKY IN FRAME [r1]. This frame calls TXT.sky and its camera shows none of it (pitched below the horizon, looking straight down, the sky dome hidden, or something solid built across all of it), and it stands inside nothing: what the frame built covers 0 percent of the sky above the camera, where an interior covers 80. A reader sees objects in a void, and the showstopper test caps the frame. Lift the camera to put the horizon in frame, or stand it inside something built (the kit's semi_cab_interior, or a TXT.interior room filling half the frame). A roof, a canopy or a tree overhead is not an interior
+[warn] slide-03.html  fails=0 warns=3
+    warn: console error: FRAME03 grid 7x9 heads 63 brass 30 empty 33 head px 68.3x42.0
+    warn: console error: TXBENCH: RELIEF {"height_range":24.093799051872953,"materials":14,"cast_fraction":0.5205584705075446,"area":1,"render_ms":6577}
+    warn: console error: FRAME03 type [168,474,793] pills at 918
+[warn] slide-04.html  fails=0 warns=3
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+    warn: console error: FRAME04 last fresh bar end at 464,513 bar [1.2,0]
+    warn: busy art under text (bg edge density 0.08) beneath 'The memory' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility
+[warn] slide-05.html  fails=0 warns=1
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+[warn] slide-06.html  fails=0 warns=4
+    warn: console error: FRAME06 head 680,760 lens 616,720 panels 741,-282 pole1.6 780,2204 tag 749,1025 sun {"x":-0.9117797339616577,"y":0.24192189559966779,"z":0.33186068336920027}
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+    warn: console error: FRAME06 type 874 to 1200
+[warn] slide-07.html  fails=0 warns=4
+    warn: top-loaded composition: the bottom third carries 79% of this slide's own average craft density (top 93% / mid 91% / bottom 65% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone
+    warn: console error: FRAME07 towns [["rr",[539,281]],["pf",[585,341]],["ba",[822,626]],["ta",[742,222]],["hu",[639,249]],["ma",[635,427]],["sv",[450,532]],["el",[776,416]],["ky",[398,742]],["au",[495,495]]]
+    warn: console error: FRAME07 counties 21, four-county share 0.408
+    warn: console error: TXBENCH: RELIEF {"height_range":84.65399843454361,"materials":11,"cast_fraction":0.9044387860082305,"area":1,"render_ms":11154.799999999814}
+[warn] slide-08.html  fails=0 warns=3
+    warn: console error: FRAME08 numeral 5 4.80 x 6.40 m, depth 1.2, 485 outline points
+    warn: console error: FRAME08 dome 725,598 numeral top 403,596 base 378,1187
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+[warn] slide-09.html  fails=0 warns=2
+    warn: console error: FRAME09 sign 185,451 far lens 767,526 near pole foot 450,683 lamp foot -461,805 type top 801
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+verdict: WARN  (report -> out/2026-12-16/render/machine_qa.json)

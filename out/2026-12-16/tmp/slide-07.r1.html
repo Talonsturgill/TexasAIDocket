@@ -1,0 +1,258 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-16, frame 7 of 9, THE NEIGHBOURS (c67 c68). LOOK V2 watch. A TXBENCH plan material relief under the
+     chassis key: Williamson, Travis, Bastrop and Hays cut from the committed assets/geo/tx-counties.topo.json through TXGeo's
+     Texas Albers as raised county plates with incised seams, chalk Edwards limestone west of the line the towns themselves
+     draw (Kyle, Austin, Round Rock, Georgetown, the corridor implied, never a road drawn) and plum Blackland clay east of it,
+     the Colorado River from the gazetteer cut in as a blue groove, every other county a low violet plinth. Round Rock and the
+     seven towns in FIG.neighbour_cities stand as limestone columns at the gazetteer's points, Round Rock's the tallest; Kyle's
+     column wears a dark sleeve (covered until May); Austin is a flush limestone inlay. No lens, no lamp, no accent: none of
+     these places is recording. The type sits low, across the plinth of the counties south of the four. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:820px; width:900px; text-align:left">Seven other cities recently chose to end Flock, KUT reports</h1>
+<p class="dek" id="dek" data-follow="22" style="left:74px; width:860px; font-size:29px">They are Pflugerville, Bastrop, Taylor, Hutto, Manor, Sunset Valley and Elgin. Kyle agreed to cover its cameras until a referendum next May.</p>
+<div class="lab plain" id="l-rr" style="font-size:27px; padding:6px 18px 7px">Round Rock</div>
+<div class="lab plain" id="l-pf" style="font-size:24px; padding:5px 16px 6px">Pflugerville</div>
+<div class="lab plain" id="l-ba" style="font-size:24px; padding:5px 16px 6px">Bastrop</div>
+<div class="lab plain" id="l-ta" style="font-size:24px; padding:5px 16px 6px">Taylor</div>
+<div class="lab plain" id="l-hu" style="font-size:24px; padding:5px 16px 6px">Hutto</div>
+<div class="lab plain" id="l-ma" style="font-size:24px; padding:5px 16px 6px">Manor</div>
+<div class="lab plain" id="l-sv" style="font-size:24px; padding:5px 16px 6px">Sunset Valley</div>
+<div class="lab plain" id="l-el" style="font-size:24px; padding:5px 16px 6px">Elgin</div>
+<div class="lab plain" id="l-ky" style="font-size:24px; padding:5px 16px 6px">Kyle</div>
+<div class="lab plain" id="l-au" style="font-size:24px; padding:5px 16px 6px">Austin</div>
+<script>window.FIG = {"neighbour_count": 7, "neighbour_cities": ["Pflugerville", "Bastrop", "Taylor", "Hutto", "Manor", "Sunset Valley", "Elgin"]};</script>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/topojson-client.min.js"></script>
+<script src="@@ASSETS@@/js/txgazetteer.js"></script>
+<script src="@@ASSETS@@/js/txgeo.js"></script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txbench.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-16-darklens-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script>
+window.renderReady = (async () => {
+  const FIG = window.FIG;
+  /* HONEST. The raised neighbour columns are FIG.neighbour_cities, one each, and their count must be FIG.neighbour_count. */
+  if (Object.keys(FIG).length !== 2) throw new Error("frame 7 carries exactly two figures");
+  if (!Array.isArray(FIG.neighbour_cities) || FIG.neighbour_cities.length !== FIG.neighbour_count) throw new Error("the city list and the count disagree");
+
+  const cx = await CH.bootFlat({ kicker: "The neighbours", counter: "07 / 09", src: "c67 c68", fit: { min: 60, max: 80, maxLines: 3 } });
+  cx.scale(2, 2);
+  TX.reseed(CH.SEED + 7);
+  const L = TXLOOK.lin, F = (x, y, n) => TX.fbm2(x, y, { octaves: n || 2 });
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const smooth = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+
+  /* THE TYPE: one block low, its foot clear of the claim ids */
+  const hook = document.getElementById("hook"), dek = document.getElementById("dek"), FOOT = 1180;
+  hook.style.top = "0px"; CH.follow();
+  const blockH = dek.getBoundingClientRect().bottom - hook.getBoundingClientRect().top;
+  hook.style.top = Math.round(FOOT - blockH) + "px"; CH.follow();
+  const hr = hook.getBoundingClientRect(), dr = dek.getBoundingClientRect();
+  const tx0 = Math.min(hr.left, dr.left), ty0 = hr.top, tx1 = Math.max(hr.right, dr.right), ty1 = dr.bottom;
+
+  /* THE GEOGRAPHY: the committed county TopoJSON and the gazetteer's towns, through TXGeo's Texas Albers */
+  const topo = await new Promise((res, rej) => { const x = new XMLHttpRequest(); x.open("GET", "@@ASSETS@@/geo/tx-counties.topo.json"); x.onload = () => { try { res(JSON.parse(x.responseText)); } catch (e) { rej(e); } }; x.onerror = () => rej(new Error("county topojson did not load")); x.send(); });
+  const counties = TXGeo.counties(topo), state = TXGeo.outline(topo);
+  const proj = TXGeo.texasProjection(state, [[0, 0], [1080, 1350]]);
+  const raw = proj.txRaw;
+
+  /* THE TOWNS: Round Rock (the story's), FIG's seven, Kyle (covered) and Austin (plain). Names only; the gazetteer places them. */
+  const KEYS = { "Round Rock": "rr", "Pflugerville": "pf", "Bastrop": "ba", "Taylor": "ta", "Hutto": "hu", "Manor": "ma", "Sunset Valley": "sv", "Elgin": "el", "Kyle": "ky", "Austin": "au" };
+  const NEIGH = FIG.neighbour_cities.map(n => { if (!KEYS[n]) throw new Error("no label for " + n); return KEYS[n]; });
+  const LL = {}; for (const n in KEYS) LL[KEYS[n]] = TXGeo.place(n);
+  /* the map's scale: Taylor (north) to Kyle (south) fills the space above the type; the cluster centred left to right */
+  const TOPY = 222, BOTY = ty0 - 62;
+  { const a = raw(LL.ky), t = raw(LL.ta), b = raw(LL.ba), z = (BOTY - TOPY) / (a[1] - t[1]);
+    const xK = 540 - z * (b[0] - a[0]) / 2 + 70;   /* east a touch, so Williamson's west wall clears the kicker */
+    TXGeo.zoomTo(proj, state, LL.ky, [xK, BOTY], z); }
+  const P = {}; for (const n in KEYS) P[KEYS[n]] = TXGeo.mark(proj, n);
+  console.error("FRAME07 towns " + JSON.stringify(Object.keys(P).map(k => [k, P[k].map(Math.round)])));
+
+  /* THE CORRIDOR, implied by the towns: the line through Georgetown, Round Rock, Austin, Kyle and San Marcos. Never drawn; it
+   * only splits the Edwards limestone (west) from the Blackland clay (east). */
+  const LINE = ["Georgetown", "Round Rock", "Austin", "Kyle", "San Marcos"].map(n => proj(TXGeo.place(n))).sort((a, b) => a[1] - b[1]);
+  const lineX = (Y) => { if (Y <= LINE[0][1]) { const a = LINE[0], b = LINE[1]; return a[0] + (b[0] - a[0]) * (Y - a[1]) / (b[1] - a[1]); }
+    for (let k = 0; k < LINE.length - 1; k++) { const a = LINE[k], b = LINE[k + 1]; if (Y <= b[1]) return a[0] + (b[0] - a[0]) * (Y - a[1]) / (b[1] - a[1]); }
+    const a = LINE[LINE.length - 2], b = LINE[LINE.length - 1]; return a[0] + (b[0] - a[0]) * (Y - a[1]) / (b[1] - a[1]); };
+
+  /* RASTERS at device resolution */
+  const GW = 2160, GH = 2700, N = GW * GH;
+  const FOUR = ["Williamson", "Travis", "Bastrop", "Hays"];
+  const vis = counties.features.filter(f => { const b = d3.geoPath(proj).bounds(f); return b[1][0] > -40 && b[0][0] < 1120 && b[1][1] > -40 && b[0][1] < 1390; });
+  const names = vis.map(f => f.properties && f.properties.name);
+  for (const nm of FOUR) if (names.indexOf(nm) < 0) throw new Error("county missing from the frame: " + nm);
+  const isFour = vis.map(f => FOUR.indexOf(f.properties.name) >= 0);
+  const off = (draw) => { const c = document.createElement("canvas"); c.width = GW; c.height = GH; const g = c.getContext("2d"); g.scale(2, 2); draw(g); return g.getImageData(0, 0, GW, GH).data; };
+  const mIds = off(g => vis.forEach((f, k) => { g.fillStyle = "rgb(" + ((k + 1) & 255) + "," + ((k + 1) >> 8) + ",0)"; g.beginPath(); d3.geoPath(proj, g)(f); g.fill(); }));
+  const mSeam = off(g => { g.strokeStyle = "#fff"; g.lineWidth = 2.2; g.lineJoin = "round"; g.beginPath(); d3.geoPath(proj, g)(TXGeo.borders(topo)); g.stroke(); });
+  const mRiv = off(g => { g.strokeStyle = "#fff"; g.lineJoin = "round"; g.lineCap = "round"; g.lineWidth = 4.2; g.beginPath(); d3.geoPath(proj, g)(TXGeo.river("Colorado River")); g.stroke(); });
+
+  const FOURM = new Float32Array(N), CID = new Int32Array(N), SEAM = new Float32Array(N), RIV = new Float32Array(N);
+  let four = 0;
+  for (let q = 0; q < N; q++) {
+    const a = mIds[q * 4 + 3], id = a > 127 ? (mIds[q * 4] + 256 * mIds[q * 4 + 1]) : 0;
+    CID[q] = id; FOURM[q] = id && isFour[id - 1] ? 1 : 0; four += FOURM[q];
+    SEAM[q] = mSeam[q * 4 + 3] / 255; RIV[q] = mRiv[q * 4 + 3] / 255;
+  }
+  function blur(src, r) {
+    const tmp = new Float32Array(N), o = new Float32Array(N);
+    for (let y = 0; y < GH; y++) { let s = 0; const b = y * GW;
+      for (let x = -r; x <= r; x++) s += src[b + clamp(x, 0, GW - 1)];
+      for (let x = 0; x < GW; x++) { tmp[b + x] = s / (2 * r + 1); s += src[b + Math.min(GW - 1, x + r + 1)] - src[b + Math.max(0, x - r)]; } }
+    for (let x = 0; x < GW; x++) { let s = 0;
+      for (let y = -r; y <= r; y++) s += tmp[clamp(y, 0, GH - 1) * GW + x];
+      for (let y = 0; y < GH; y++) { o[y * GW + x] = s / (2 * r + 1); s += tmp[Math.min(GH - 1, y + r + 1) * GW + x] - tmp[Math.max(0, y - r) * GW + x]; } }
+    return o;
+  }
+  const RAISE = blur(blur(FOURM, 4), 4), SEAMw = blur(SEAM, 4), SEAMb = blur(SEAM, 1), RIVb = blur(RIV, 2);
+  console.error("FRAME07 counties " + vis.length + ", four-county share " + (four / N).toFixed(3));
+
+  /* THE COLUMNS. Every raised neighbour is one of FIG.neighbour_cities, and their count is checked against FIG. */
+  const COL = {}; let raisedNeighbours = 0;
+  COL.rr = { r: 18, collar: 26, h: 70, kind: "col" };
+  for (const k of NEIGH) { COL[k] = { r: 13.5, collar: 20, h: 46, kind: "col" }; raisedNeighbours++; }
+  COL.ky = { r: 13.5, collar: 20, h: 46, kind: "sleeve" };
+  COL.au = { r: 10, collar: 15, h: 0, kind: "inlay" };
+  if (raisedNeighbours !== FIG.neighbour_count) throw new Error("drew " + raisedNeighbours + " neighbour columns, FIG says " + FIG.neighbour_count);
+  if (Object.keys(COL).filter(k => COL[k].kind === "col").length !== FIG.neighbour_count + 1) throw new Error("raised columns are not Round Rock plus FIG's neighbours");
+
+  /* HEIGHT AND MATERIAL, css px out of the bench */
+  const BEY = 1, LIME = 2, CLAY = 3, SEAMM = 4, WALL = 5, RIVER = 6, STONE = 7, STONEC = 8, SLEEVE = 9, INLAY = 10, BEYSEAM = 11;
+  const BASE = 14;
+  const cOff = (id) => (((id * 2654435761) >>> 0) % 1000) / 1000;
+  const HB = new Float32Array(N), MT = new Uint8Array(N), WEST = new Float32Array(N);
+  /* the type field: the plinth under the hook and dek calms to one even plane */
+  const twAt = (X, Y) => { const dx = Math.max(0, tx0 - 30 - X, X - tx1 - 30), dy = Math.max(0, ty0 - 30 - Y, Y - ty1 - 30); return 1 - smooth(0, 140, Math.hypot(dx, dy)); };
+  const PK = Object.keys(COL);
+  /* the furniture's field: the relief calms under the kicker and the counter so no bench edge strikes their glyphs */
+  const FR = [".kick", ".count"].map(q => document.querySelector(q)).filter(Boolean).map(e => e.getBoundingClientRect());
+  const fwAt = (X, Y) => { let v = 0; for (const r of FR) { const dx = Math.max(0, r.left - 24 - X, X - r.right - 24), dy = Math.max(0, r.top - 24 - Y, Y - r.bottom - 24); v = Math.max(v, 1 - smooth(0, 60, Math.hypot(dx, dy))); } return v; };
+  for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+    const q = j * GW + i, X = (i + 0.5) / 2, Y = (j + 0.5) / 2;
+    const t = smooth(0.05, 0.85, RAISE[q]), id = CID[q], tw = twAt(X, Y);
+    const w = smooth(-3, 3, lineX(Y) + 26 * F(X / 110, Y / 110, 3) + 6 * F(X / 14, Y / 14, 2) - X);   /* the Balcones contact: crisp, wandering, never a ruled line */ WEST[q] = w;
+    let h, m;
+    /* beyond the four: a low violet plinth, the county seams faint */
+    let hb = 4 + 1.6 * cOff(id + 11) * (1 - 0.5 * tw) + (1 - 0.6 * tw) * (0.6 * F(X / 50, Y / 50, 3) + 0.16 * F(X / 4, Y / 11, 1)) + 0.06 * F(X / 2, Y / 2, 1);
+    let mb = BEY;
+    if (SEAMw[q] > 0.03) { hb -= (2.4 - 1.2 * tw) * smooth(0.03, 0.5, SEAMw[q]); if (SEAMb[q] > 0.4) mb = BEYSEAM; }
+    if (RIVb[q] > 0.05) { hb -= 1.8 * Math.min(1, RIVb[q] * 1.4); if (RIVb[q] > 0.35) mb = RIVER; }
+    if (t < 0.02) { h = hb; m = mb; }
+    else {
+      /* the four: each county its own plate; the west is Hill Country limestone, the east smooth Blackland prairie */
+      const hv = 4.4 * (0.5 + 0.5 * F(X / 70, Y / 70, 4)), hs = Math.floor(hv / 1.1) * 1.1, hf = hv / 1.1 - Math.floor(hv / 1.1);
+      const hills = (1 - fwAt(X, Y)) * (hs + 1.1 * smooth(0.8, 1, hf) + 0.12 * F(X / 6, Y / 6, 1));   /* stepped limestone benches, the Hill Country's own grain */
+      const prairie = 0.45 * F(X / 80, Y / 80, 2) + 0.18 * F(X / 7, Y / 22, 1);
+      let top = BASE + 2.2 * cOff(id) + w * (hills + 2.6) + (1 - w) * prairie + 0.07 * F(X / 1.4, Y / 1.4, 1);
+      h = hb + (top - hb) * Math.sqrt(t * (2 - t));
+      m = t < 0.7 ? WALL : (w > 0.5 ? LIME : CLAY);
+      const sw = SEAMw[q]; if (sw > 0.03 && t > 0.6) { h -= 3.4 * smooth(0.03, 0.5, sw); if (SEAMb[q] > 0.4) m = SEAMM; }
+      const rv = RIVb[q]; if (rv > 0.05 && t > 0.6) { h -= 3.0 * Math.min(1, rv * 1.4); if (rv > 0.35) m = RIVER; }
+    }
+    /* THE COLUMNS: dressed limestone shafts on a stepped collar, the top rounded at its arris */
+    for (const k of PK) {
+      const c = COL[k], p = P[k], dp = Math.hypot(X - p[0], Y - p[1]);
+      if (dp >= c.collar) continue;
+      const ground = BASE + 1;
+      if (c.kind === "inlay") {
+        if (dp < c.r) { h = ground - 0.2 + 0.4 * Math.sqrt(1 - (dp / c.r) ** 2) + 0.08 * F(X / 1.5, Y / 1.5, 1); m = INLAY; }
+        else { const u = (dp - c.r) / (c.collar - c.r); h = ground - 1.6 * Math.sin(u * Math.PI); m = STONEC; }
+        continue;
+      }
+      if (dp < c.r) {
+        const u = dp / c.r, arris = u > 0.8 ? Math.sqrt(1 - ((u - 0.8) / 0.2) ** 2) : 1;
+        h = ground + 6 + (c.h - 6) * (0.86 + 0.14 * arris) + 0.18 * F(X / 2, Y / 2, 1) - (Math.abs(u - 0.62) < 0.05 ? 0.9 : 0);   /* a chisel draft round the dressed top */
+        m = STONE;
+        if (c.kind === "sleeve") { h += 2.2 * (1 - u * u) + 0.4 * Math.sin(Math.atan2(Y - p[1], X - p[0]) * 14); m = SLEEVE; }
+      } else if (c.kind === "sleeve" && dp < c.r + 2.6) {
+        const u = (dp - c.r) / 2.6; h = ground + c.h - 2 - 8 * u; m = SLEEVE;   /* the sleeve's hem, hanging over the shaft */
+      } else { const u = (dp - c.r) / (c.collar - c.r); h = ground + 6 * (u < 0.5 ? 1 : Math.sqrt(1 - ((u - 0.5) / 0.5) ** 2)); m = STONEC; }
+    }
+    HB[q] = h; MT[q] = m;
+  }
+  const idx = (X, Y) => clamp(Math.floor(Y * 2), 0, GH - 1) * GW + clamp(Math.floor(X * 2), 0, GW - 1);
+
+  /* COLOUR. Chalk limestone west, plum Blackland clay east, each county its own shade; the plinth a deep violet; the
+   * river a cool blue; the columns dressed Austin chalk; Kyle's sleeve a navy plum cloth. */
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const sc = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+  const LIMES = ["#f8e2bc", "#f4dbb2", "#fbe6c6", "#f0d6a8"].map(c => L(c));
+  const CLAYS = ["#8e3f5e", "#9a4a52", "#86405f", "#a3505a"].map(c => L(c));
+  const BY1 = L("#5b4bb0"), BY2 = L("#7a5cc4"), BYS = L("#3e3488"), SEAMC = L("#3c2350"), WALLC = L("#6a3a6a");
+  const RI1 = L("#3b86e8"), RI2 = L("#7cc0f6"), ST1 = L("#fbead0"), ST2 = L("#ecd3ac"), SLV = L("#2c2a5a"), SLV2 = L("#41386e");
+  const CALM = L("#4f3f9e");
+  const albedo = (X, Y, m) => {
+    const q = idx(X, Y), id = CID[q] || 1, k = ((id * 2654435761) >>> 0) % 4, tw = twAt(X, Y);
+    if (m === LIME || m === CLAY || m === WALL || m === SEAMM) {
+      const w = WEST[q];
+      let c = mix(sc(CLAYS[k], 0.94 + 0.12 * cOff(id + 5)), sc(LIMES[k], 0.96 + 0.06 * cOff(id + 5)), w);
+      const grain = 0.9 + 0.06 * F(X / 3, Y / 3, 2) + w * 0.05 * F(X / 18, Y / 18, 2) + (1 - w) * 0.05 * F(X / 2, Y / 14, 1);
+      c = sc(c, grain);
+      if (m === WALL) c = mix(c, WALLC, 0.45);
+      if (m === SEAMM) c = mix(c, SEAMC, 0.6);
+      return c;
+    }
+    if (m === BEY || m === BEYSEAM) { let c = mix(BY1, BY2, 0.3 * cOff(id + 2) + 0.35 + 0.35 * F(X / 160, Y / 140, 2)); c = mix(c, CALM, 0.5 * tw); if (m === BEYSEAM) c = mix(c, BYS, 0.55); return sc(c, 0.96 + 0.05 * F(X / 3, Y / 3, 1)); }
+    if (m === RIVER) return sc(mix(RI1, RI2, 0.5 + 0.5 * F(X / 20, Y / 20, 1)), 0.95);
+    if (m === STONE || m === INLAY) return sc(mix(ST1, ST2, 0.5 + 0.5 * F(X / 2.5, Y / 2.5, 2)), 1.12);
+    if (m === STONEC) return sc(mix(ST1, ST2, 0.8), 1.0);
+    if (m === SLEEVE) return sc(mix(SLV, SLV2, 0.5 + 0.5 * F(X * 1.2, Y * 1.2, 1)), 1);
+    return BY1;
+  };
+
+  TXLOOK.sky2d(cx, { tone: CH.TONE });
+  const RL = TXLOOK.reliefLight(CH.TONE);
+  TXBENCH.relief(cx, { ...RL, x: 0, y: 0, w: 1080, h: 1350, scale: 2,
+    height: (X, Y) => HB[idx(X, Y)], material: (X, Y) => MT[idx(X, Y)], albedo,
+    spec: { [BEY]: [0.05, 8], [BEYSEAM]: [0.03, 6], [LIME]: [0.08, 10], [CLAY]: [0.12, 12], [WALL]: [0.05, 8], [SEAMM]: [0.02, 4], [RIVER]: [0.7, 40], [STONE]: [0.3, 18], [STONEC]: [0.2, 14], [INLAY]: [0.2, 16], [SLEEVE]: [0.04, 6] },
+    ambient: 0.58, diffuse: 1.05, ao: 0.8, aoRadius: 8, shadow: 0.82, softness: 3, castLength: 260, dither: true, visBlur: 1 });
+
+  /* LABELS: each pill beside its own column, placed by the gazetteer point, tried round the pin until it clears every other
+   * pill, every column and the type */
+  const placed = [];
+  const hit = (a, b) => !(a[2] < b[0] || a[0] > b[2] || a[3] < b[1] || a[1] > b[3]);
+  const ORDER = ["rr", "ky", "au", "sv", "pf", "hu", "ta", "ma", "el", "ba"];
+  const pins = Object.keys(P).map(k => [P[k][0] - COL[k].collar, P[k][1] - COL[k].collar, P[k][0] + COL[k].collar, P[k][1] + COL[k].collar]);
+  for (const k of ORDER) {
+    const el = document.getElementById("l-" + k), r = el.getBoundingClientRect(), p = P[k], g = COL[k].collar + 8, W = r.width, H = r.height;
+    const tries = [[-g - W, -H / 2], [-W / 2, -g - H], [-g - W, -H - 4], [-g - W, 4], [g, -H - g * 0.6], [-W / 2, g], [g, -H / 2]];
+    let ok = null;
+    for (const [dx, dy] of tries) {
+      const b = [p[0] + dx, p[1] + dy, p[0] + dx + W, p[1] + dy + H];
+      if (b[0] < 64 || b[2] > 1016 || b[1] < 130 || b[3] > ty0 - 12) continue;
+      if (placed.some(o => hit(b, [o[0] - 6, o[1] - 6, o[2] + 6, o[3] + 6]))) continue;
+      if (pins.some(o => hit(b, o))) continue;
+      ok = b; break;
+    }
+    if (!ok) throw new Error("no clear seat for the " + k + " label at " + p.map(Math.round));
+    el.style.left = Math.round(ok[0]) + "px"; el.style.top = Math.round(ok[1]) + "px"; placed.push(ok);
+    const d = Math.hypot(Math.max(0, ok[0] - p[0], p[0] - ok[2]), Math.max(0, ok[1] - p[1], p[1] - ok[3]));
+    if (d > 48) throw new Error(k + " label sits " + d.toFixed(0) + " px from its town");
+  }
+
+  CH.seat(cx, { sel: ".hook, .dek", a: 0.42, fade: 170 });
+  /* each pill seated on its own, Austin's deepest because the Balcones contact runs behind it */
+  for (const k of ORDER) CH.seat(cx, { sel: "#l-" + k, a: k === "au" ? 0.62 : 0.3, fade: k === "au" ? 34 : 22 });
+  CH.seat(cx, { sel: ".kick", a: 0.58, fade: 80 });
+  CH.seat(cx, { sel: ".count", a: 0.4, fade: 60 });
+  CH.seat(cx, { sel: ".src", a: 0.4, fade: 60 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.34, height: 170 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-16, frame 3 of 9, THE COUNT (c54 c62). LOOK V2 watch. REBUILD, concept 2, the receiving dock:
+     the Falcon heads as delivered, each kit plate_reader cut down to a shipping stub and standing on its own pine pallet
+     on a violet studio sweep, seen from a raked high three quarter. The lot is FIG.cameras_total pallets, nine across;
+     the FIG.cameras_grant pallets nearest the eye, filled row by row, carry a riveted unlettered brass grant plate on the
+     deck; the rest carry none (the subtraction, never typed). The key keeps the chassis bearing (az -70) raised to a dock
+     skylight. The type sits in a column at top right over the empty sweep the lot recedes away from. Lenses are dark,
+     so the accent is absent. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:300px; top:150px; width:716px; text-align:right">A state grant paid for 30 of Round Rock's 63 Flock cameras</h1>
+<p class="dek" id="dek" data-follow="20" style="left:396px; width:620px; font-size:24px; line-height:1.36; text-align:right">The grant came from the Motor Vehicle Crime Prevention Authority, a division of the Texas Department of Motor Vehicles. Each head here is one camera, and a brass plate marks a grant camera.</p>
+<div class="lab plain" id="l-total" style="font-size:26px; padding:7px 18px 8px"></div>
+<div class="lab plain" id="l-grant" style="font-size:26px; padding:7px 18px 8px"></div>
+<script>window.FIG = {"cameras_total": 63, "cameras_grant": 30};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-16-darklens-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const COLS = 9;                               /* pallets across the lot; the rows are the count over this */
+const PX = 1.5, PZ = 1.8;                     /* pallet pitch across and deep, metres (illustrative spacing) */
+const STUB = 1.2;                             /* the shipping stub: the Falcon's pole cut to this height (illustrative) */
+const KEY = { az: -70, el: 34 };              /* the chassis bearing, raised to a dock skylight so 63 heads do not bury each other */
+const TURN = 40;                              /* the lot's front faces this many degrees right of the sun: the key comes from front left */
+const FOV = 30;
+const CAM = [4.5, 12, 15];                    /* lot coordinates: high, a little right of the lot's front */
+const AIM = [[0, 0.6, 0], 540, 930];          /* the lot's middle lands left of centre and low; the top right stays quiet sweep */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  /* HONEST. The lot is drawn from the count and counted back off the scene. */
+  if (Object.keys(FIG).length !== 2 || !(Number.isInteger(FIG.cameras_total) && Number.isInteger(FIG.cameras_grant) && FIG.cameras_grant > 0 && FIG.cameras_grant < FIG.cameras_total)) throw new Error('frame 3 FIG must be exactly cameras_total and cameras_grant');
+  const ROWS = Math.ceil(FIG.cameras_total / COLS);
+  const NOT_GRANT = FIG.cameras_total - FIG.cameras_grant;
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The count", counter: "03 / 09", src: "c54 c62", fit: { min: 56, max: 68, maxLines: 3 } });
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.1, far: 400, fog: 0, exposure: 1.0 });
+
+  /* ---- THE DOCK: a big violet sweep, the floor a rose lilac that deepens toward the wall ---- */
+  const SW = { w: 60, d: 46, h: 22, radius: 6 };
+  TXT.studio(R, Object.assign(CH.studioOpts(), SW, { env: 0.8, hemi: 0.4 }));
+  { const sw = R.studio.sweep, pos = sw.geometry.attributes.position, col = sw.geometry.attributes.color, c = new THREE.Color();
+    const FRONT = new THREE.Color('#4a3488'), FLOOR = new THREE.Color('#5c3f98'), CURVE = new THREE.Color('#5a45b0'), LOW = new THREE.Color('#4c46b8'), TOPC = new THREE.Color('#2a2878');
+    for (let i = 0; i < pos.count; i++) { const y = pos.getY(i), z = pos.getZ(i);
+      if (y < 0.001) c.copy(FRONT).lerp(FLOOR, Math.min(1, Math.max(0, (SW.d / 2 - z) / 14)));
+      else if (y < SW.radius) c.copy(FLOOR).lerp(CURVE, y / SW.radius);
+      else c.copy(LOW).lerp(TOPC, Math.min(1, Math.pow((y - SW.radius) / 14, 0.8)));
+      col.setXYZ(i, c.r, c.g, c.b); }
+    col.needsUpdate = true; }
+
+  /* ---- THE PALLET: a 48 by 40 in stringer pallet in pale pine, three stringers, seven top boards, three bottom boards,
+   * merged once and shared by every pallet ---- */
+  const IN = 0.0254, PL = 48 * IN, PWD = 40 * IN;
+  const woodTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => {
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); const r = CH.rng(3301);
+    for (let y = 0; y < h; y += 1) { const a = 0.05 + 0.08 * Math.abs(Math.sin(y * 0.21 + Math.sin(y * 0.05) * 3)); g.fillStyle = 'rgba(40,50,110,' + (a * 0.8).toFixed(3) + ')'; g.fillRect(0, y, w, 1); }
+    for (let k = 0; k < 14; k++) { g.fillStyle = 'rgba(30,40,100,0.25)'; g.beginPath(); g.ellipse(r() * w, r() * h, 3 + r() * 5, 2 + r() * 3, 0, 0, 6.28); g.fill(); }
+  });
+  /* pooled hire pallets come painted a deep blue: here that blue is what makes the brass read */
+  const pine = new THREE.MeshStandardMaterial({ name: 'paint-pallet-blue', color: 0x2f6ae0, map: woodTex, roughness: 0.55 });
+  pine.userData.txSurface = 'paint';
+  const pineDark = new THREE.MeshStandardMaterial({ name: 'paint-pallet-blue-stringer', color: 0x2556c4, map: woodTex, roughness: 0.6 });
+  pineDark.userData.txSurface = 'paint';
+  const boards = [], stringers = [];
+  const bx = (w, h, d, x, y, z, arr, m) => { const b = TXT.roundedBox(w, h, d, 0.004, m); b.position.set(x, y + h / 2, z); b.updateMatrix(); arr.push(b); };
+  const TB = 0.016, ST = 0.09, BB = 0.016;
+  for (let k = 0; k < 3; k++) bx(PL, BB, 0.14, 0, 0, -PWD / 2 + 0.07 + k * (PWD - 0.14) / 2, boards, pine);
+  for (let k = 0; k < 3; k++) bx(0.038, ST, PWD, -PL / 2 + 0.019 + k * (PL - 0.038) / 2, BB, 0, stringers, pineDark);
+  for (let k = 0; k < 7; k++) bx(PL, TB, 0.12, 0, BB + ST, -PWD / 2 + 0.06 + k * (PWD - 0.12) / 6, boards, pine);
+  const DECK = BB + ST + TB;
+  const mergeOf = (arr, m) => { const geos = arr.map((b) => { const g = b.geometry.clone(); g.applyMatrix4(b.matrix); return g; });
+    const out = K.merge(geos.map((g) => new THREE.Mesh(g, m)), m); return out; };
+  const palletBoards = mergeOf(boards, pine), palletStr = mergeOf(stringers, pineDark);
+
+  /* ---- THE HEAD: the kit Falcon, its pole cut to a shipping stub, lens dark, the panels facing the dock door ---- */
+  const cellMat = new THREE.MeshPhysicalMaterial({ name: 'pv-cell-glass', color: 0x1a1f5a, metalness: 0.3, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.05 });
+  cellMat.userData.txSurface = 'glass';
+  const brass = K.mat('dl-grant-brass', { color: 0xffe27a, metalness: 0.7, roughness: 0.28, clearcoat: 0.6, emissive: 0x5a4800, emissiveIntensity: 0.6 }, true);
+  brass.userData.txSurface = 'brushed';
+  const wedgeMat = new THREE.MeshStandardMaterial({ name: 'steel-blued-wedge', color: 0x3b3f86, metalness: 0.6, roughness: 0.4 });
+  const RG = CH.rng(CH.SEED + 303);
+  let heads = 0, plates = 0, plain = 0, cellsSwapped = 0;
+  const lot = new THREE.Group(), grantCells = [];
+  for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) {
+    const k = j * COLS + i; if (k >= FIG.cameras_total) continue;
+    const isGrant = k < FIG.cameras_grant;               /* the front rows first, left to right */
+    const x = (i - (COLS - 1) / 2) * PX, z = ((ROWS - 1) / 2 - j) * PZ;
+    const u = new THREE.Group(); u.position.set(x + (RG() - 0.5) * 0.08, 0, z + (RG() - 0.5) * 0.08); u.rotation.y = (RG() - 0.5) * 0.08;
+    const pb = palletBoards.clone(), ps = palletStr.clone(); u.add(pb); u.add(ps);
+    const head = K.make('plate_reader', Object.assign({}, CH.POLE, { state: 'off', ir: 0, height: STUB, footing: false, face: 0, tilt: 0.1 }));
+    head.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === 0x10151f) { m.material = cellMat; cellsSwapped++; } });
+    head.position.set(0, DECK, -0.12); u.add(head); heads++;
+    if (isGrant) {
+      const tag = K.make('grant_tag', { w: 0.5, h: 0.32 });
+      tag.traverse((m) => { if (m.isMesh && m.material && m.material.name && m.material.name.indexOf('brass') >= 0) m.material = brass; });
+      /* the grant plate rides the pole on two band clamps, above the camera body, facing the dock's eye */
+      tag.position.set(0, DECK + 0.6, -0.12 + 0.045); u.add(tag); plates++;
+      [0.64, 0.86].forEach((yy) => { const b = new THREE.Mesh(new THREE.TorusGeometry(0.04, 0.006, 6, 20), wedgeMat); b.rotation.x = Math.PI / 2; b.position.set(0, DECK + yy, -0.12); u.add(b); });
+      tag.userData.grantPlate = true; grantCells.push([x, z]);
+    } else plain++;
+    u.userData.unit = true; u.userData.grant = isGrant;
+    u.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    lot.add(u);
+  }
+  /* the lot turned so its front, and every panel, faces TURN degrees off the key's bearing */
+  const sd0 = TXT.sunDir(), PHI = Math.atan2(sd0.x, sd0.z) + TURN * Math.PI / 180;
+  if (!cellsSwapped) throw new Error('the cell glass was not found on the kit Falcon');
+  lot.rotation.y = PHI; lot.position.set(0, 0.03, 2);   /* lifted 3 cm: the slab top must not z-fight the sweep floor */ lot.updateMatrixWorld(true);
+  const L2W = (p) => new THREE.Vector3(p[0], p[1], p[2]).applyMatrix4(lot.matrixWorld).toArray();
+  TXT.add(R, lot);
+  /* the count, read back off the built scene */
+  { let n = 0, g = 0; lot.traverse((o) => { if (o.userData.unit) n++; if (o.userData.grantPlate) g++; });
+    if (n !== FIG.cameras_total || heads !== FIG.cameras_total) throw new Error('the lot holds ' + n + ' heads, FIG says ' + FIG.cameras_total);
+    if (g !== FIG.cameras_grant || plates !== FIG.cameras_grant) throw new Error('the lot carries ' + g + ' brass plates, FIG says ' + FIG.cameras_grant);
+    if (plain !== NOT_GRANT || n - g !== NOT_GRANT) throw new Error('plain heads ' + plain + ' are not total less grant ' + NOT_GRANT); }
+
+  /* ---- THE DOCK SLAB: a poured lilac slab under the lot with saw cut joints, its edge eased ---- */
+  { const ct = CH.canvasTex(THREE, 512, 512, (g, w, h) => { g.fillStyle = '#7f6cc4'; g.fillRect(0, 0, w, h); const r = CH.rng(3302);
+      for (let k = 0; k < 2600; k++) { const c = r(); g.fillStyle = c < 0.5 ? 'rgba(90,60,130,' + (0.05 + r() * 0.08).toFixed(3) + ')' : 'rgba(220,200,255,' + (0.04 + r() * 0.06).toFixed(3) + ')';
+        g.beginPath(); g.ellipse(r() * w, r() * h, 1 + r() * 14, 1 + r() * 8, r() * 3.14, 0, 6.28); g.fill(); }
+      g.strokeStyle = 'rgba(60,34,100,0.5)'; g.lineWidth = 2; g.strokeRect(1.5, 1.5, w - 3, h - 3); }, [1, 1]);
+    const slabM = new THREE.MeshStandardMaterial({ name: 'conc-dock-slab', color: 0xffffff, map: ct, roughness: 0.62 }); slabM.userData.txSurface = 'concrete';
+    ct.wrapS = ct.wrapT = THREE.RepeatWrapping; const SX = COLS * PX + 3.2, SZ = ROWS * PZ + 3.2; ct.repeat.set(SX / 3, SZ / 3);
+    const m = TXT.roundedBox(SX, 0.08, SZ, 0.03, slabM); m.position.set(0, -0.04 + 0.0005, 0); m.receiveShadow = true; m.castShadow = false; m.userData.noCast = true; lot.add(m); }
+
+  /* ---- THE TYPE first, so the camera can keep the lot clear of it ---- */
+  const hook = document.getElementById('hook'), dek = document.getElementById('dek');
+  CH.follow();
+  const dr = dek.getBoundingClientRect(), hr = hook.getBoundingClientRect();
+
+  /* ---- THE PILLS, from FIG, in the column under the dek ---- */
+  const lt = document.getElementById('l-total'), lg = document.getElementById('l-grant');
+  lt.textContent = FIG.cameras_total + ' cameras'; lg.textContent = FIG.cameras_grant + ' grant funded';
+  { const wg = lg.getBoundingClientRect().width, wt = lt.getBoundingClientRect().width;
+    lg.style.left = Math.floor(1012 - wg) + 'px'; lt.style.left = Math.floor(1012 - wg - 16 - wt) + 'px';
+    lt.style.top = lg.style.top = Math.round(dr.bottom + 24) + 'px'; }
+  document.querySelectorAll('.lab').forEach((el) => { const r = el.getBoundingClientRect();
+    if (r.left < 64 || r.right > 1016 || r.top < 120 || r.bottom > 1220) throw new Error(el.id + ' leaves the safe frame'); });
+  if (hr.right > 1016 || dr.right > 1016) throw new Error('the type column leaves the safe frame');
+  { const lb = lg.getBoundingClientRect(); console.error('FRAME03 type ' + JSON.stringify([hr.top, hr.bottom, dr.bottom, lb.bottom].map(Math.round))); }
+
+  /* ---- THE CAMERA ---- */
+  /* back the camera off along its own line until every head fits the frame (illustrative framing, measured not guessed) */
+  const units = lot.children.filter((u) => u.userData.unit);
+  const headPts = [], footPts = [];
+  units.forEach((u) => { [[-0.7, DECK + STUB + 0.1, -0.1], [0.7, DECK + STUB + 0.1, -0.1], [0, DECK + 0.4, 0.4]].forEach((d) => headPts.push(L2W([u.position.x + d[0], d[1], u.position.z + d[2]])));
+    [[-PL / 2, 0, PWD / 2], [PL / 2, 0, PWD / 2]].forEach((d) => footPts.push(L2W([u.position.x + d[0], d[1], u.position.z + d[2]]))); });
+  const typeBottom = document.getElementById('l-grant').getBoundingClientRect().bottom;
+  let fitS = 0;
+  for (let s = 0.5; s < 3; s += 0.01) {
+    CH.aim(THREE, R, TXT, L2W(CAM.map((v) => v * s)), L2W(AIM[0]), AIM[1], AIM[2], FOV);
+    const hq = headPts.map((p) => CH.project(THREE, R, p)), fq = footPts.map((p) => CH.project(THREE, R, p));
+    if (hq.every((q) => q[0] > 40 && q[0] < 1040 && q[1] > 130 && q[1] < 1222 && q[1] > typeBottom + 40) && fq.every((q) => q[1] < 1420)) { fitS = s; break; }
+  }
+  if (!fitS) throw new Error('no camera distance fits the lot');
+  console.error('FRAME03 cam scale ' + fitS.toFixed(2));
+
+  /* ---- THE KEY: the deck's bearing, from the skylight; a soft violet fill from the other side ---- */
+  CH.KEY_SCALE = 1.5;
+  TXT.deckRig(R, CH.rigSpec(W, 24, 4096), Object.assign(CH.rigOpts([0, 0, 0], { distance: 40, shadowFar: 90, normalBias: 0.02 }), { light: KEY }));
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.radius = 3; l.shadow.bias = -0.0004; } });
+  /* the key's pool falls on the grant rows, nearest the eye: the state's money is the lit part of the lot */
+  { const gx = grantCells.reduce((a, c) => a + c[0], 0) / grantCells.length, gz = grantCells.reduce((a, c) => a + c[1], 0) / grantCells.length;
+    CH.pool(THREE, TXT, R, L2W([gx, 0, gz]), { radius: 6.5, i: 2.2, color: 0xffd6a0, penumbra: 0.9 }); }
+  { const vio = new THREE.DirectionalLight(0x8a6cff, 0.3); vio.position.set(12, 6, -6); R.scene.add(vio); }
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { sel: '.hook, .dek', a: 0.34, fade: 150 });
+  CH.seat(cx, { sel: '.lab', a: 0.3, fade: 80 });
+  CH.seat(cx, { sel: '.kick', a: 0.5, fade: 70 });
+  CH.seat(cx, { sel: '.count', a: 0.5, fade: 70 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.36, height: 180 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

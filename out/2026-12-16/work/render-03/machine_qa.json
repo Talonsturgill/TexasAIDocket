@@ -1,0 +1,25 @@
+{
+  "slides": [
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "console error: FRAME03 type [150,348,499,569]",
+        "console error: FRAME03 cam scale 2.29",
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "outside safe zone: 'A state grant paid for 30 of Round Rock'' at 300,150 716x198 (margin 80px)",
+        "outside safe zone: 'The grant came from the Motor Vehicle Cr' at 396,368 620x131 (margin 80px)",
+        "outside safe zone: '30 grant funded' at 725,523 286x46 (margin 80px)"
+      ],
+      "bands": [
+        0.334,
+        0.4244,
+        0.886
+      ],
+      "band_ratio": 1.5724
+    }
+  ],
+  "fails": 0,
+  "warns": 6,
+  "verdict": "WARN"
+}

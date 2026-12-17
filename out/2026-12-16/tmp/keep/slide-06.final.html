@@ -1,0 +1,271 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-16, frame 6 of 9, THE ANSWER (c64 c55). LOOK V2 watch. A txthree close of the deck's one Falcon at
+     its own height, 50 mm at about a metre: the switched off camera head fills the centre and right, its lens DARK glass
+     holding the violet sky beside an unlit status lamp, a sun hood with its lip and screws, a gasket seam, a cable gland and
+     its cable to the pole. The plum anodised pole stands at the left with a coral rim. Three blank brass grant tags hang from
+     three brass arms clamped to the pole above the head, and the chief's three reasons, in his own words, sit beside them as
+     plain pills (count read from FIG.reasons_count). The roadside four metres below is a second, softened pass; the headline
+     sits low right over it. The panels are cropped out above the frame. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:420px; top:900px; width:580px; text-align:left">Chief Allen Banks gave three reasons for ending all Flock use</h1>
+<p class="dek" id="dek" data-follow="22" style="left:422px; width:580px; font-size:26px">The grant funded contract was expiring and fewer agencies were taking part. Multiple plate reader bills had been filed in the Legislature.</p>
+<script>window.FIG = {"reasons_count": 3};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-16-darklens-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* the chief's three reasons, as the copy gives them (labels in copy.json) */
+const LABELS = ["The grant funded contract expiring", "Fewer participating agencies", "Plate reader bills filed"];
+const FOV = 30;                    /* about a 50 mm lens on this frame's height */
+const HEAD_AT = [500, 690];        /* where the camera body sits on the frame, design px */
+const DIST = 1.15;                 /* metres from the camera head */
+const CAM_UP = 0.30;               /* camera this far above the head, looking a little down to the road */
+const TURN = -38;                  /* degrees the lens turns off the camera axis toward screen right */
+const BLUR = 6;                    /* css px of the roadside's defocus */
+const UP = [0.238, 0.188, 0.138];  /* the three brass arms, metres above the head's centre, one per reason */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The answer", counter: "06 / 09", src: "c64 c55", fit: { min: 48, max: 58, maxLines: 3 } });
+  const FIG = window.FIG;
+  if (Object.keys(FIG).length !== 1 || !(FIG.reasons_count > 0)) throw new Error('frame 6 FIG must be exactly {"reasons_count": n}');
+  if (LABELS.length !== FIG.reasons_count) throw new Error("the pills drawn (" + LABELS.length + ") differ from FIG.reasons_count (" + FIG.reasons_count + ")");
+  if (UP.length !== FIG.reasons_count) throw new Error('the brass arms (' + UP.length + ') differ from FIG.reasons_count');
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.02, far: 3000, fog: W.fogDensity * 0.8 });
+  TXT.sky(R, 'v2watch');
+
+  /* ---- the bearing: the camera looks a little right of the low western key, so the pole and head are rimmed coral ---- */
+  const fb = CH.bearing(TXT, 28), f = new THREE.Vector3(fb[0], 0, fb[1]).normalize();
+  const right = new THREE.Vector3(-f.z, 0, f.x), toCam = f.clone().multiplyScalar(-1);
+  const t = TURN * Math.PI / 180;
+  const Ldir = f.clone().multiplyScalar(-Math.cos(t)).add(right.clone().multiplyScalar(-Math.sin(t))).normalize();
+  const YAW = -0.4, psi = Math.atan2(Ldir.x, Ldir.z) - YAW;
+
+  /* ---- materials for the close: plum anodised pole, powder coated plum black housing, gasket, unlit lamp glass ---- */
+  const MAT = {
+    pole: new THREE.MeshPhysicalMaterial({ color: 0x3c2a52, metalness: 0.5, roughness: 0.28, clearcoat: 0.9, clearcoatRoughness: 0.08 }),
+    housing: new THREE.MeshPhysicalMaterial({ color: 0x4a3c62, metalness: 0.12, roughness: 0.4, clearcoat: 0.45, clearcoatRoughness: 0.3 }),
+    hood: new THREE.MeshPhysicalMaterial({ color: 0x54466c, metalness: 0.18, roughness: 0.36, clearcoat: 0.5, clearcoatRoughness: 0.25 }),
+    gasket: new THREE.MeshStandardMaterial({ color: 0x2c2338, roughness: 0.75 }),
+    bezel: new THREE.MeshPhysicalMaterial({ color: 0x9c93ab, metalness: 0.95, roughness: 0.26 }),
+    lamp: new THREE.MeshPhysicalMaterial({ color: 0x5d5068, metalness: 0.1, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.02, emissive: 0x000000 }),
+    cable: new THREE.MeshStandardMaterial({ color: 0x33293f, roughness: 0.5 }),
+    screw: new THREE.MeshPhysicalMaterial({ color: 0xb4abc2, metalness: 1, roughness: 0.3 }),
+    panel: new THREE.MeshPhysicalMaterial({ color: 0x44375c, metalness: 0.12, roughness: 0.55, clearcoat: 0.3, clearcoatRoughness: 0.4 }),
+  };
+  MAT.pole.name = 'dl-plum-anodised-aluminium'; MAT.housing.name = 'dl-housing-powder-paint'; MAT.hood.name = 'dl-hood-powder-paint';
+  MAT.gasket.name = 'dl-gasket-rubber'; MAT.bezel.name = 'dl-bezel-cast-metal'; MAT.lamp.name = 'dl-status-lamp-glass'; MAT.lamp.userData.txSurface = 'glass';
+  MAT.panel.name = 'dl-panel-powder-paint'; MAT.cable.name = 'dl-cable-rubber'; MAT.screw.name = 'dl-screw-steel';
+  const dark = new THREE.MeshPhysicalMaterial({ color: CH.DARK_LENS, metalness: 1, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 5 });
+  dark.name = 'dl-dark-lens-glass'; dark.userData.txSurface = 'glass';
+
+  /* ---- the Falcon: the deck's one pole, switched off ---- */
+  const fg = new THREE.Group(); R.scene.add(fg);
+  const pole = K.make('plate_reader', Object.assign({}, CH.POLE, { state: 'off', ir: 0, yaw: YAW, tilt: 0.15 }));
+  pole.rotation.y = psi; pole.position.set(0, 0, 0);
+  const head = pole.userData.head;
+  if (!head) throw new Error('plate_reader returned no head');
+  const KITHEX = { 0x0b0f14: 'pr-glass', 0x16181b: 'pr-pole', 0x202326: 'pr-housing', 0x2a2d31: 'pr-hood' };
+  let remapped = 0;
+  pole.traverse((m) => { if (!m.isMesh || !m.material || !m.material.color) return; const n = m.material.name || KITHEX[m.material.color.getHex()];
+    if (n === 'pr-glass' || n === 'pr-pole' || n === 'pr-housing' || n === 'pr-hood') remapped++;
+    if (n === 'pr-glass') m.material = dark; else if (n === 'pr-pole') m.material = MAT.pole; else if (n === 'pr-housing') m.material = MAT.housing; else if (n === 'pr-hood') m.material = MAT.hood; });
+  if (remapped < 4) throw new Error('the Falcon materials were not remapped (' + remapped + ')');
+  fg.add(pole);
+
+  /* ---- the head's own features, in its local frame (body Wd x Hh x L, lens at +z) ---- */
+  const IN = 0.0254, L = 8.75 * IN, Hh = 5 * IN, Wd = 2.875 * IN;
+  const rbx = (w, h, d, r, m, x, y, z) => { const b = TXT.roundedBox(w, h, d, r, m); b.position.set(x, y, z); head.add(b); return b; };
+  /* the sun hood's front lip, turned down */
+  rbx(Wd + 0.016, 0.02, 0.006, 0.0028, MAT.hood, 0, Hh / 2 + 0.001, L / 2 + 0.043);
+  /* four screws on the hood */
+  [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach((s) => { const sc = new THREE.Mesh(new THREE.SphereGeometry(0.0032, 12, 8), MAT.screw); sc.scale.y = 0.5; sc.position.set(s[0] * 0.026, Hh / 2 + 0.0105, 0.02 + s[1] * 0.07); head.add(sc); });
+  /* the gasket seam where the front cap meets the body */
+  rbx(Wd + 0.004, Hh + 0.004, 0.005, 0.003, MAT.gasket, 0, 0, L / 2 - 0.048);
+  /* the lens bezel and barrel, then the dark glass and a shallow convex front element that holds the sky */
+  { const bz = new THREE.Mesh(new THREE.TorusGeometry(0.0235, 0.0038, 12, 40), MAT.bezel); bz.position.set(0, 0.012, L / 2 + 0.005); head.add(bz);
+    const br = new THREE.Mesh(new THREE.CylinderGeometry(0.0225, 0.0225, 0.01, 40), MAT.gasket); br.rotation.x = Math.PI / 2; br.position.set(0, 0.012, L / 2 + 0.003); head.add(br);
+    const gl2 = new THREE.Mesh(new THREE.CylinderGeometry(0.0195, 0.0195, 0.004, 40), dark); gl2.rotation.x = Math.PI / 2; gl2.position.set(0, 0.012, L / 2 + 0.008); head.add(gl2);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(0.0195, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), dark);
+    dome.rotation.x = Math.PI / 2; dome.scale.set(1, 0.55, 1); dome.position.set(0, 0.012, L / 2 + 0.01); dome.userData.txBevel = false; head.add(dome);
+    /* the sky held in the dark glass: one broad violet to rose band across its upper third */
+    const skyRef = new THREE.MeshBasicMaterial({ color: 0xc8a2f2, transparent: true, opacity: 0.62, depthWrite: false }); skyRef.name = 'dl-lens-sky-reflection'; skyRef.userData.txSurface = false;
+    const band = new THREE.Mesh(new THREE.SphereGeometry(0.0197, 40, 16, 1.5 * Math.PI - 0.95, 1.9, 0.5, 0.5), skyRef);
+    band.rotation.x = Math.PI / 2; band.scale.set(1, 0.55, 1); band.position.copy(dome.position); band.userData.txBevel = false; head.add(band);
+    const skyRef2 = new THREE.MeshBasicMaterial({ color: 0xf0a8c8, transparent: true, opacity: 0.4, depthWrite: false }); skyRef2.name = 'dl-lens-rose-reflection'; skyRef2.userData.txSurface = false;
+    const band2 = new THREE.Mesh(new THREE.SphereGeometry(0.0198, 40, 8, 1.5 * Math.PI - 0.8, 1.6, 1.0, 0.14), skyRef2);
+    band2.rotation.x = Math.PI / 2; band2.scale.set(1, 0.55, 1); band2.position.copy(dome.position); band2.userData.txBevel = false; head.add(band2); }
+  /* the status lamp, unlit, in its own bezel, and the light sensor window beside it */
+  { const ly = -Hh / 2 + 0.019, lz = L / 2 + 0.001;
+    const lp = new THREE.Mesh(new THREE.SphereGeometry(0.0052, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), MAT.lamp); lp.rotation.x = Math.PI / 2; lp.scale.set(1, 0.6, 1); lp.position.set(Wd / 2 - 0.017, ly, lz); lp.userData.txBevel = false; head.add(lp);
+    const lb = new THREE.Mesh(new THREE.TorusGeometry(0.0062, 0.0013, 8, 24), MAT.bezel); lb.position.set(Wd / 2 - 0.017, ly, lz); head.add(lb);
+    const sw = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.003, 20), dark); sw.rotation.x = Math.PI / 2; sw.position.set(-(Wd / 2 - 0.017), ly, lz + 0.001); head.add(sw);
+    const sb = new THREE.Mesh(new THREE.TorusGeometry(0.0048, 0.0011, 8, 24), MAT.bezel); sb.position.set(-(Wd / 2 - 0.017), ly, lz + 0.001); head.add(sb); }
+  /* a service panel on each side of the body: a raised plate, its gasket edge and four screws */
+  [-1, 1].forEach((sx) => { const x = sx * (Wd / 2 + 0.0016);
+    rbx(0.003, 0.04, L * 0.5, 0.0015, MAT.gasket, x, -0.037, -0.02);
+    rbx(0.0036, 0.036, L * 0.47, 0.0017, MAT.panel, x + sx * 0.0004, -0.037, -0.02);
+    [-1, 1].forEach((q) => { const sc = new THREE.Mesh(new THREE.SphereGeometry(0.0024, 10, 8), MAT.screw); sc.scale.x = 0.5; sc.position.set(x + sx * 0.0022, -0.037, -0.02 + q * L * 0.21); head.add(sc); });
+    /* two screws holding the sun hood's side rail */
+    [-1, 1].forEach((q) => { const sc = new THREE.Mesh(new THREE.SphereGeometry(0.0028, 10, 8), MAT.screw); sc.scale.x = 0.5; sc.position.set(sx * (Wd / 2 + 0.0085), Hh * 0.2 + 0.03, -0.007 + q * 0.075); head.add(sc); }); });
+  /* the cable gland under the back of the body, its hex nut, and the cable running back to the pole */
+  { const gz = -L / 2 + 0.05;
+    const gland = new THREE.Mesh(new THREE.CylinderGeometry(0.0075, 0.0075, 0.014, 20), MAT.bezel); gland.position.set(0, -Hh / 2 - 0.009, gz); head.add(gland);
+    const nut = new THREE.Mesh(new THREE.CylinderGeometry(0.0115, 0.0115, 0.005, 6), MAT.bezel); nut.position.set(0, -Hh / 2 - 0.0025, gz); head.add(nut);
+    const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(0, -Hh / 2 - 0.015, gz), new THREE.Vector3(0, -Hh / 2 - 0.045, gz - 0.012),
+      new THREE.Vector3(0.006, -Hh / 2 - 0.052, gz - 0.045), new THREE.Vector3(0.008, -Hh / 2 - 0.05, -0.108)]);
+    const cab = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.0042, 10, false), MAT.cable); cab.userData.txBevel = false; head.add(cab); }
+  /* the kit's hood side rails overhang the face; pull them back so the dark lens reads from this side */
+  head.children.slice().forEach((m) => { if (m.isMesh && m.material === MAT.hood && Math.abs(m.position.x) > Wd / 2) { m.scale.z = 0.85; m.position.z -= 0.025; } });
+  pole.updateMatrixWorld(true);
+
+  const headW = new THREE.Vector3(); head.getWorldPosition(headW);
+  const lensW = new THREE.Vector3(0, 0.012, L / 2).applyMatrix4(head.matrixWorld);
+  const poleR = 2.875 * IN / 2;
+
+  /* ---- the camera ---- */
+  const from = [headW.x - f.x * DIST, headW.y + CAM_UP, headW.z - f.z * DIST];
+  CH.aim(THREE, R, TXT, from, [headW.x, headW.y, headW.z], HEAD_AT[0], HEAD_AT[1], FOV);
+
+  /* ---- the three pills, made first so each brass tag is cut to its pill ---- */
+  const pills = LABELS.map((txt, i) => { const el = document.createElement('div'); el.className = 'lab plain'; el.id = 'l-r' + (i + 1); el.textContent = txt;
+    el.style.fontSize = '24px'; el.style.letterSpacing = '0'; el.style.padding = '8px 18px 9px'; document.body.appendChild(el); return el; });
+  if (document.querySelectorAll('.lab').length !== FIG.reasons_count) throw new Error("pill count differs from FIG.reasons_count");
+  const P = (v) => CH.project(THREE, R, [v.x, v.y, v.z]).map(Math.round);
+
+  /* ---- three brass arms clamped to the pole above the head; from each hangs a brass grant tag, and the pill is its face ---- */
+  const ENAMEL = new THREE.MeshPhysicalMaterial({ color: 0xf0ead0, metalness: 0, roughness: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.4 }); ENAMEL.name = 'dl-limestone-enamel-paint';
+  const EDGE = new THREE.MeshPhysicalMaterial({ color: 0x4a3c55, metalness: 0.3, roughness: 0.4, clearcoat: 0.5 }); EDGE.name = 'dl-plum-edge-paint';
+  const brass = new THREE.MeshPhysicalMaterial({ color: 0xece2b4, metalness: 0.55, roughness: 0.4 }); brass.name = 'dl-pale-brass-cast-metal';
+  const tagYaw = Math.atan2(toCam.x, toCam.z), IN0 = poleR + 0.016;
+  const tags = UP.map((u, i) => {
+    const y = headW.y + u;
+    const pp0 = right.clone().multiplyScalar(IN0).setY(y), pp1 = pp0.clone().add(right.clone().multiplyScalar(0.1));
+    const ppm = Math.hypot(P(pp1)[0] - P(pp0)[0], P(pp1)[1] - P(pp0)[1]) / 0.1;
+    const pr = pills[i].getBoundingClientRect();
+    const w = (pr.width + 58) / ppm, h = (pr.height + 22) / ppm;
+    const band = new THREE.Mesh(new THREE.TorusGeometry(poleR + 0.004, 0.0055, 8, 32), brass); band.rotation.x = Math.PI / 2; band.position.set(0, y, 0); fg.add(band);
+    const a0 = right.clone().multiplyScalar(poleR + 0.002).add(toCam.clone().multiplyScalar(0.004)); a0.y = y;
+    const a1 = right.clone().multiplyScalar(IN0 + w - 0.008).add(toCam.clone().multiplyScalar(0.004)); a1.y = y;
+    K.bar([a0.x, a0.y, a0.z], [a1.x, a1.y, a1.z], 0.0045, brass, 12, fg);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.0058, 12, 8), brass); cap.position.copy(a1); fg.add(cap);
+    /* a gusset from the band up under the arm, so the arm is braced, never a stick in the air */
+    { const g0 = right.clone().multiplyScalar(poleR + 0.002).add(toCam.clone().multiplyScalar(0.004)); g0.y = y - 0.022;
+      const g1 = right.clone().multiplyScalar(poleR + 0.03).add(toCam.clone().multiplyScalar(0.004)); g1.y = y - 0.002;
+      K.bar([g0.x, g0.y, g0.z], [g1.x, g1.y, g1.z], 0.003, brass, 8, fg); }
+    const tg = K.make('grant_tag', { w, h });
+    /* brushed brass, so the plate never mirrors a hard horizon line through the label; one rivet at each end, clear of the words */
+    tg.traverse((m) => { if (m.isMesh && m.material === CH.M.rivet) m.visible = false; else if (m.isMesh) m.material = ENAMEL; });
+    [-1, 1].forEach((sx) => { const rv = new THREE.Mesh(new THREE.SphereGeometry(0.0042, 12, 8), CH.M.rivet); rv.scale.z = 0.6; rv.position.set(sx * (w / 2 - 0.0085), h / 2, 0.0068); tg.add(rv); });
+    const mid = right.clone().multiplyScalar(IN0 + w / 2).add(toCam.clone().multiplyScalar(0.0085));
+    /* the plum edge: a backing plate a little larger than the enamel face */
+    { const e = TXT.roundedBox(w + 0.008, h + 0.008, 0.004, 0.004, EDGE); e.position.set(0, h / 2, 0.0005); tg.add(e); }
+    tg.position.set(mid.x, y - 0.016 - h, mid.z); tg.rotation.y = tagYaw; fg.add(tg);
+    /* two short drops: an eye on the arm, a rod, an eye at the plate's top edge */
+    [-1, 1].forEach((s) => { const p = right.clone().multiplyScalar(IN0 + w / 2 + s * (w / 2 - 0.02)).add(toCam.clone().multiplyScalar(0.0085));
+      K.bar([p.x, y - 0.002, p.z], [p.x, y - 0.0125, p.z], 0.0019, brass, 8, fg);
+      [y - 0.001, y - 0.0135].forEach((yy) => { const eye = new THREE.Mesh(new THREE.TorusGeometry(0.0034, 0.0011, 8, 16), brass); eye.position.set(p.x, yy, p.z); eye.rotation.y = tagYaw + Math.PI / 2; fg.add(eye); }); });
+    const face = mid.clone().add(toCam.clone().multiplyScalar(0.007)).setY(y - 0.016 - h / 2);
+    return { y, w, h, face };
+  });
+  if (tags.length !== FIG.reasons_count) throw new Error('tags built differ from FIG.reasons_count');
+  fg.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+
+  /* ---- the roadside below, built along the view ---- */
+  const at = (d, s) => [f.x * d + right.x * s, 0, f.z * d + right.z * s];
+  const yawAcross = Math.atan2(-right.z, right.x);
+  TXT.ground(R, { surface: 'lawn', color: 0x6f8a3e, size: 900, tile: 6, seed: 61216 });
+  const road = K.make('road', { length: 120, lanes: 2, sidewalk: true });
+  { const p = at(9, 0); road.position.set(p[0], 0, p[2]); road.rotation.y = yawAcross; R.scene.add(road); }
+  [[20, -7, 9.5, 18], [26, 6, 10.5, 20], [38, -18, 9, 17], [44, 16, 11, 21]].forEach((o, i) => {
+    const tr = K.make('live_oak', { seed: 40 + i, height: o[2], spread: o[3] }); const p = at(o[0], o[1]); tr.position.set(p[0], 0, p[2]); tr.rotation.y = i * 1.7; R.scene.add(tr); });
+  [[30, -3], [32, 12]].forEach((o, i) => {
+    const h = K.make('ranch_house', { seed: 7 + i, material: 'limestone' }); const p = at(o[0], o[1]); h.position.set(p[0], 0, p[2]); h.rotation.y = yawAcross + Math.PI; R.scene.add(h); });
+  [[6, -4], [6, 12], [13, 3]].forEach((o, i) => {
+    const sl = K.make('streetlight', { seed: 3 + i }); const p = at(o[0], o[1]); sl.position.set(p[0], 0, p[2]); sl.rotation.y = Math.atan2(f.x, f.z) + (i === 2 ? Math.PI : 0); R.scene.add(sl);
+    sl.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(sl), c = new THREE.Vector3(); bb.getCenter(c);
+    CH.lampGlow(THREE, R, [c.x, bb.max.y - 0.45, c.z], CH.LED, 1.4, 0); });
+  { const car = K.make('sedan', CH.CAR); const p = at(10.4, 1.5); car.position.set(p[0], 0, p[2]); car.rotation.y = yawAcross; R.scene.add(car); }
+
+  CH.rig(TXT, R, W, 3, [headW.x, headW.y, headW.z], { distance: 12, shadowFar: 40, map: 2048 });
+  /* the rose fill from camera side, so the housing's shaded face reads plum, never black */
+  { R.scene.add(new THREE.HemisphereLight(0xb89cff, 0x7a4a78, 0.9));
+    const fl = new THREE.DirectionalLight(0xff9ec4, 2.4); fl.position.set(from[0] - right.x * 2.6, from[1] + 0.5, from[2] - right.z * 2.6); fl.target.position.copy(headW); R.scene.add(fl); R.scene.add(fl.target); }
+  /* a coral rim from the west, behind and left of the pole */
+  { const rim = new THREE.DirectionalLight(0xff8a5c, 4.2); const q = headW.clone().add(f.clone().multiplyScalar(3)).add(right.clone().multiplyScalar(-1.3)); q.y += 0.6; rim.position.copy(q); rim.target.position.copy(headW); R.scene.add(rim); R.scene.add(rim.target); }
+  /* a soft rose lamp off the lens, so the face models and the glass carries a highlight */
+  { const pl = new THREE.PointLight(0xffa6c8, 1.2, 1.8, 2); const q = lensW.clone().add(Ldir.clone().multiplyScalar(0.45)).add(right.clone().multiplyScalar(0.2)); q.y += 0.22; pl.position.copy(q); R.scene.add(pl); }
+  TXT.weather(R, { grime: 0.08, height: 0.6, mottle: 0.06 });
+
+  /* ---- report ---- */
+  const poleAtY = (yw) => P(new THREE.Vector3(0, yw, 0));
+  console.error("FRAME06 head " + P(headW) + " lens " + P(lensW) + " pole@head " + poleAtY(headW.y) + " pole@-1 " + poleAtY(headW.y - 1) + " tags " + tags.map((q) => P(q.face) + ' w' + q.w.toFixed(3) + ' h' + q.h.toFixed(3)).join(' | '));
+
+  /* ---- PASS 1: the world without the pole, to be softened ---- */
+  fg.visible = false;
+  await TXT.snapshot(R, { stage: false });
+  const bg = document.createElement('canvas'); bg.width = 2160; bg.height = 2700; bg.getContext('2d').drawImage(gl, 0, 0);
+  /* ---- PASS 2: the mask of the pole and its fittings ---- */
+  fg.visible = true;
+  const hidden = [];
+  R.scene.children.forEach((c) => { if (c !== fg && !c.isLight && c.visible) { c.visible = false; hidden.push(c); } });
+  const oldBg = R.scene.background, oldFog = R.scene.fog, oldTM = R.renderer.toneMapping;
+  R.scene.background = new THREE.Color(0x000000); R.scene.fog = null; R.renderer.toneMapping = THREE.NoToneMapping;
+  R.scene.overrideMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  R.renderer.render(R.scene, R.camera);
+  const mk = document.createElement('canvas'); mk.width = 2160; mk.height = 2700; const mg = mk.getContext('2d'); mg.drawImage(gl, 0, 0);
+  R.scene.overrideMaterial = null; R.scene.background = oldBg; R.scene.fog = oldFog; R.renderer.toneMapping = oldTM;
+  hidden.forEach((c) => { c.visible = true; });
+  { const id = mg.getImageData(0, 0, 2160, 2700), d = id.data; for (let i = 0; i < d.length; i += 4) { const a = d[i]; d[i] = d[i + 1] = d[i + 2] = 0; d[i + 3] = a; } mg.putImageData(id, 0, 0); }
+  /* ---- PASS 3: the whole scene, sharp; the frame's verdict pass ---- */
+  const shot = await TXT.snapshot(R, { stage: false });
+  const fgc0 = document.createElement('canvas'); fgc0.width = 2160; fgc0.height = 2700; const fgc = fgc0.getContext('2d');
+  fgc.drawImage(gl, 0, 0); fgc.globalCompositeOperation = 'destination-in'; fgc.drawImage(mk, 0, 0);
+  const comp = document.createElement('canvas'); comp.width = 2160; comp.height = 2700; const cc = comp.getContext('2d');
+  cc.filter = 'blur(' + (BLUR * 2) + 'px)'; cc.drawImage(bg, -40, -50, 2160 + 80, 2700 + 100); cc.filter = 'none';
+  /* the air between the pole and the roadside: a violet veil over the softened world only */
+  { const g = cc.createLinearGradient(0, 0, 0, 2700); g.addColorStop(0, 'rgba(118,84,214,0.08)'); g.addColorStop(0.45, 'rgba(118,84,214,0.18)'); g.addColorStop(1, 'rgba(96,64,190,0.14)'); cc.fillStyle = g; cc.fillRect(0, 0, 2160, 2700); }
+  cc.drawImage(fgc0, 0, 0);
+
+  /* ---- each pill sits on the face of its brass tag ---- */
+  pills.forEach((el, i) => { const r = el.getBoundingClientRect(); const q = P(tags[i].face);
+    el.style.left = Math.round(q[0] - r.width / 2) + 'px'; el.style.top = Math.round(q[1] - r.height / 2) + 'px'; });
+  /* the headline low right over the softened road, its block's foot clear of the claim ids */
+  const hook = document.getElementById('hook');
+  hook.style.top = '0px'; CH.follow();
+  { const blockH = document.getElementById('dek').getBoundingClientRect().bottom - hook.getBoundingClientRect().top; hook.style.top = Math.round(1200 - blockH) + 'px'; CH.follow(); }
+  document.querySelectorAll('.lab').forEach((el) => { const r = el.getBoundingClientRect(); if (r.left < 80 || r.right > 1016 || r.top < 130) throw new Error(el.id + ' leaves the safe frame ' + JSON.stringify([r.left, r.top, r.right, r.bottom].map(Math.round))); });
+  { const h = hook.getBoundingClientRect(), d = document.getElementById('dek').getBoundingClientRect();
+    console.error("FRAME06 type " + Math.round(h.top) + " to " + Math.round(d.bottom));
+    if (d.bottom > 1215) throw new Error('the dek runs into the footer: ' + Math.round(d.bottom));
+    const px = poleAtY(headW.y - 0.45)[0]; if (px + 70 > h.left) throw new Error('the pole runs under the headline: pole x ' + px + ', hook left ' + Math.round(h.left)); }
+
+  const cx = CH.develop(shot, comp);
+  CH.seat(cx, { sel: '.hook, .dek', a: 0.6, fade: 170 });
+  CH.seat(cx, { sel: '.dek', a: 0.55, fade: 90 });
+  CH.seat(cx, { sel: '#site', a: 0.4, fade: 70 });
+  pills.forEach((el) => CH.seat(cx, { sel: '#' + el.id, a: 0.2, fade: 22 }));
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.38, height: 190 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

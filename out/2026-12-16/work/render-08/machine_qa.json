@@ -1,0 +1,24 @@
+{
+  "slides": [
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [
+        "console error: FRAME08 numeral 5 4.80 x 6.40 m, depth 1.2, 485 outline points",
+        "console error: FRAME08 dome 808,642 numeral top 435,585 base 400,1222 pole x 3.15 top 737,923",
+        "console error: FRAME08 flag tip 608,530 dek bottom 488",
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "console error: FRAME08 pill 82,633,235,679 numeral left edge 253"
+      ],
+      "bands": [
+        0.3046,
+        0.521,
+        0.8456
+      ],
+      "band_ratio": 1.483
+    }
+  ],
+  "fails": 0,
+  "warns": 5,
+  "verdict": "WARN"
+}

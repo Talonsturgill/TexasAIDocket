@@ -1,0 +1,111 @@
+{
+ "frame": "slide-09.png",
+ "frame_sha256": "8da82d7e81376beb29c6cad94d80a902a3aaa93ececacf314d9393c5c6cd467a",
+ "frame_px": [
+  2160,
+  2700
+ ],
+ "scale": 2.0,
+ "tile_px": [
+  1080,
+  900
+ ],
+ "tiles": [
+  {
+   "file": "slide-09-r1c1.png",
+   "px": [
+    0,
+    0,
+    1080,
+    900
+   ],
+   "design": [
+    0,
+    0,
+    540,
+    450
+   ],
+   "sha256": "45a91113ccf57664ada37385de1034ce804eb38aa4e5cf51fb24372b6d4d24be"
+  },
+  {
+   "file": "slide-09-r1c2.png",
+   "px": [
+    1080,
+    0,
+    2160,
+    900
+   ],
+   "design": [
+    540,
+    0,
+    1080,
+    450
+   ],
+   "sha256": "3ee32450293187d6117a398c95016b8bb15c2ad95d3be983cd7c8a0aad132623"
+  },
+  {
+   "file": "slide-09-r2c1.png",
+   "px": [
+    0,
+    900,
+    1080,
+    1800
+   ],
+   "design": [
+    0,
+    450,
+    540,
+    900
+   ],
+   "sha256": "1e742881a3bd6c0928d14267ed8e9e9757be8029bfad0ca966ccde5020c2a9e3"
+  },
+  {
+   "file": "slide-09-r2c2.png",
+   "px": [
+    1080,
+    900,
+    2160,
+    1800
+   ],
+   "design": [
+    540,
+    450,
+    1080,
+    900
+   ],
+   "sha256": "6ec1e44c90ec46a47b602cbb2bada3419961eee57335d82e05a6527a080d7fd6"
+  },
+  {
+   "file": "slide-09-r3c1.png",
+   "px": [
+    0,
+    1800,
+    1080,
+    2700
+   ],
+   "design": [
+    0,
+    900,
+    540,
+    1350
+   ],
+   "sha256": "446ef0359ab1aeeb25613f6ec65fe3fedb17bdeb1c02e97ed3b0bb3eaa26e766"
+  },
+  {
+   "file": "slide-09-r3c2.png",
+   "px": [
+    1080,
+    1800,
+    2160,
+    2700
+   ],
+   "design": [
+    540,
+    900,
+    1080,
+    1350
+   ],
+   "sha256": "dfb7254a651b2492b561457f766ca521c04eb6c75394d251f0e949ae3bb57057"
+  }
+ ]
+}

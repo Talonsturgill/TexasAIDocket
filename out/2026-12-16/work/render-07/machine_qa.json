@@ -1,0 +1,23 @@
+{
+  "slides": [
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 79% of this slide's own average craft density (top 88% / mid 92% / bottom 63% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "console error: FRAME07 towns [[\"rr\",[520,264]],[\"pf\",[580,323]],[\"ba\",[894,605]],[\"ta\",[787,205]],[\"hu\",[651,232]],[\"ma\",[646,408]],[\"sv\",[401,512]],[\"el\",[832,397]],[\"ky\",[333,720]],[\"au\",[461,475]]]",
+        "console error: FRAME07 counties 19, four-county share 0.507",
+        "console error: TXBENCH: RELIEF {\"height_range\":117.42937463521957,\"materials\":11,\"cast_fraction\":0.9107649176954733,\"area\":1,\"render_ms\":13944.700000000186}"
+      ],
+      "bands": [
+        0.8761,
+        0.9223,
+        0.6342
+      ],
+      "band_ratio": 0.79
+    }
+  ],
+  "fails": 0,
+  "warns": 4,
+  "verdict": "WARN"
+}

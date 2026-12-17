@@ -1,0 +1,216 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-16, frame 3 of 9, THE COUNT (c54 c62). LOOK V2 watch. A TXBENCH plan material relief under the chassis
+     key (az -70, el 14): a violet anodised specimen tray, seven Falcon solar heads across and nine down, each head a pair of
+     21.25 by 28 in panels on an aluminium spine at true proportion, seated in a milled pocket, the panel glass tilted to the
+     low western key. Under each head a label slot: FIG.cameras_grant slots, filled row by row from the bottom, hold a riveted
+     brass grant plate (unlettered); the rest stay empty with four bare rivet holes. The tray bleeds off the left and bottom;
+     the type sits in a column on the right over the plain plate the tray throws its shadow across. No lens records here, so
+     the accent is absent. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:712px; top:168px; width:288px; text-align:left">A state grant paid for 30 of Round Rock's 63 Flock cameras</h1>
+<p class="dek" id="dek" data-follow="26" style="left:714px; width:286px; font-size:24px; line-height:1.36">The grant came from the Motor Vehicle Crime Prevention Authority, a division of the Texas Department of Motor Vehicles. Each head here is one camera, and a brass plate marks a grant camera.</p>
+<div class="lab plain" id="l-total" style="font-size:25px; padding:7px 18px 8px"></div>
+<div class="lab plain" id="l-grant" style="font-size:25px; padding:7px 18px 8px"></div>
+<script>window.FIG = {"cameras_total": 63, "cameras_grant": 30};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txbench.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-16-darklens-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script>
+window.renderReady = (async () => {
+  const FIG = window.FIG;
+  /* HONEST. The tray is drawn from the count: COLS x ROWS must equal FIG.cameras_total, and the brass plates drawn are
+   * counted back and must equal FIG.cameras_grant. The heads without a plate are the subtraction, never typed. */
+  if (Object.keys(FIG).length !== 2 || !(FIG.cameras_total > 0 && FIG.cameras_grant > 0 && FIG.cameras_grant <= FIG.cameras_total)) throw new Error("frame 3 carries exactly two figures");
+  const COLS = 7, ROWS = FIG.cameras_total / COLS;
+  if (!Number.isInteger(ROWS)) throw new Error("the tray is not a whole grid of " + COLS + " across");
+  const NOT_GRANT = FIG.cameras_total - FIG.cameras_grant;
+
+  const cx = await CH.bootFlat({ kicker: "The count", counter: "03 / 09", src: "c54 c62", fit: { min: 46, max: 62, maxLines: 6 } });
+  cx.scale(2, 2);
+  TX.reseed(CH.SEED + 3);
+  const L = TXLOOK.lin, F = (x, y, n) => TX.fbm2(x, y, { octaves: n || 2 });
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const smooth = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+  const sdRR = (x, y, hw, hh, r) => { const qx = Math.abs(x) - hw + r, qy = Math.abs(y) - hh + r; return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r; };
+
+  /* THE HEAD, at true proportion: two 21.25 by 28 in panels side by side on a 3 in spine, S css px per inch */
+  const S = 1.5, PW = 21.25 * S, PD = 28 * S, GAP = 3 * S, HW = (2 * PW + GAP) / 2, HH = PD / 2;
+  const PX = 84, PY = 121, GX0 = 42, GY0 = 150;           /* the cell pitch and the tray's first cell corner */
+  const TAG_W = 29, TAG_H = 9, TAG_DY = -(HH + 8 + TAG_H);  /* the label slot under each head, illustrative size */
+  const TRAY_X1 = GX0 + COLS * PX + 18, TRAY_Y0 = GY0 - 22, T = 8;
+  const headC = (i, j) => [GX0 + PX / 2 + i * PX, GY0 + 8 + 2 * TAG_H + 8 + HH + j * PY];
+  /* row by row from the bottom row up, left to right: cell k is a grant head while k < FIG.cameras_grant */
+  const isGrant = (i, j) => ((ROWS - 1 - j) * COLS + i) < FIG.cameras_grant;
+  let drawnGrant = 0, drawnHeads = 0;
+  for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) { drawnHeads++; if (isGrant(i, j)) drawnGrant++; }
+  if (drawnHeads !== FIG.cameras_total) throw new Error("drawn heads " + drawnHeads + " vs FIG " + FIG.cameras_total);
+  if (drawnGrant !== FIG.cameras_grant) throw new Error("drawn brass plates " + drawnGrant + " vs FIG " + FIG.cameras_grant);
+  if (drawnHeads - drawnGrant !== NOT_GRANT) throw new Error("empty slots disagree with the subtraction");
+  const last = headC(COLS - 1, ROWS - 1);
+  if (last[1] + HH > 1340) throw new Error("the bottom row leaves the frame");
+  console.error("FRAME03 grid " + COLS + "x" + ROWS + " heads " + drawnHeads + " brass " + drawnGrant + " empty " + NOT_GRANT + " head px " + (2 * HW).toFixed(1) + "x" + (2 * HH).toFixed(1));
+
+  /* MATERIALS */
+  const BASE = 0, TRAY = 1, WALL = 2, POCKET = 3, ALU = 4, GLASS = 5, BUS = 6, SPINE = 7, CAP = 8, SLOT = 9, BRASS = 10, RIVET = 11, HOLE = 12, SCREW = 13;
+  const probe = (X, Y) => {
+    /* the plain plate beyond the tray, and the tray's chamfered edge */
+    const tx = X - (TRAY_X1 + -400) / 2, ty = Y - (TRAY_Y0 + 1700) / 2;
+    const dTray = sdRR(tx, ty, (TRAY_X1 + 400) / 2, (1700 - TRAY_Y0) / 2, 26);
+    if (dTray > 0) return [0.35 * F(X / 90, Y / 90, 2) + 0.05 * F(X / 1.5, Y / 1.5, 1), BASE];
+    if (dTray > -4) return [T * smooth(0, 1, -dTray / 4), WALL];
+    let h = T + 0.05 * F(X / 40, Y / 0.7, 1), m = TRAY;
+    /* tray screws on the margin to the right of the heads */
+    for (let k = 0; k < ROWS; k += 2) {
+      const sx = TRAY_X1 - 9, sy = headC(0, k)[1], d = Math.hypot(X - sx, Y - sy);
+      if (d < 4.2) { h = d < 1.6 ? T - 0.8 : T + 0.6 * Math.sqrt(1 - (d / 4.2) ** 2); return [h, d < 1.6 ? HOLE : SCREW]; }
+    }
+    const i = Math.floor((X - GX0) / PX), j = Math.floor((Y - GY0) / PY);
+    if (i < 0 || i >= COLS || j < 0 || j >= ROWS) return [h, m];
+    const c = headC(i, j), x = X - c[0], y = Y - c[1];
+    /* the milled pocket the head sits in */
+    const dP = sdRR(x, y, HW + 2.5, HH + 2.5, 4);
+    if (dP < 0) {
+      h = T - 1.5 + 1.5 * smooth(-1.0, 0, dP); m = POCKET;
+      /* the spine, under and between the panels */
+      if (Math.abs(x) < GAP / 2 + 1.2 && Math.abs(y) < HH + 2.4) { h = T + 9; m = SPINE; }
+      if (Math.abs(x) < GAP / 2 + 3.4 && Math.abs(Math.abs(y) - HH) < 1.6) { h = T + 10.2; m = SPINE; }   /* the clamps */
+      /* the two panels: an aluminium frame and tilted glass facing the western key */
+      for (const sgn of [-1, 1]) {
+        const px = x - sgn * (GAP / 2 + PW / 2), dPan = sdRR(px, y, PW / 2, PD / 2, 1.6);
+        if (dPan < 0) {
+          const u = (px + PW / 2) / PW, tilt = 2.4 * u;     /* west edge low, east edge high */
+          if (dPan > -2.1) { h = T + 12.4 + tilt + 1.0 * Math.sqrt(clamp(1 - ((dPan + 1.05) / 1.05) ** 2, 0, 1)); m = ALU; }
+          else {
+            h = T + 12.0 + tilt; m = GLASS;
+            const cu = (px + PW / 2 - 2.1) / (PW - 4.2) * 4, cv = (y + PD / 2 - 2.1) / (PD - 4.2) * 6;   /* 4 by 6 cells */
+            const fu = Math.abs(cu - Math.round(cu)), fv = Math.abs(cv - Math.round(cv));
+            if ((fu < 0.05 && cu > 0.2 && cu < 3.8) || (fv < 0.05 && cv > 0.2 && cv < 5.8)) { h -= 0.25; m = BUS; }
+          }
+        }
+      }
+      /* the pole's cap at the spine's centre */
+      const dc = Math.hypot(x, y);
+      if (dc < 3.6) { h = T + 13.2 + 1.4 * Math.sqrt(1 - (dc / 3.6) ** 2); m = CAP; }
+      return [h, m];
+    }
+    /* the label slot, and on a grant head the brass plate in it */
+    const sx = x, sy = y - TAG_DY, dS = sdRR(sx, sy, TAG_W + 1.5, TAG_H + 1.5, 3);
+    if (dS < 0) {
+      const g = isGrant(i, j);
+      h = T - 2.6 + 2.6 * smooth(-1.2, 0, dS); m = SLOT;
+      const dB = sdRR(sx, sy, TAG_W, TAG_H, 2.2);
+      const rv = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(s => Math.hypot(sx - s[0] * (TAG_W - 4.0), sy - s[1] * (TAG_H - 3.4)));
+      const rmin = Math.min.apply(null, rv);
+      if (g && dB < 0) {
+        h = T + 0.4 + 1.8 * smooth(0, 1.6, -dB) + 0.06 * F(X / 0.6, Y / 0.6, 1); m = BRASS;
+        if (Math.abs(dB + 3.0) < 0.45) h -= 0.45;           /* an engraved border, no lettering */
+        if (rmin < 1.6) { h = T + 2.2 + 0.8 * Math.sqrt(1 - (rmin / 1.6) ** 2); m = RIVET; }
+      } else if (!g && rmin < 1.4) { h = T - 3.6; m = HOLE; }
+      return [h, m];
+    }
+    return [h, m];
+  };
+  let cX = NaN, cY = NaN, cV = null;
+  const at = (X, Y) => { if (X !== cX || Y !== cY) { cX = X; cY = Y; cV = probe(X, Y); } return cV; };
+
+  /* COLOUR, linear: violet anodised plate and tray, navy violet glass, lavender lit aluminium, brass */
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const sc = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+  const C = {
+    base: L("#3b3cb4"), base2: L("#4d4ac4"), tray: L("#7c44d2"), tray2: L("#9150d8"), wall: L("#5e2a98"), pocket: L("#4a2c92"),
+    alu: L("#e6e0fa"), glass: L("#16248e"), glass2: L("#2a4cd0"), bus: L("#9aa8f0"), spine: L("#b8b0e6"), cap: L("#3a2f66"),
+    slot: L("#3a2280"), brass: L("#f2cf5a"), brass2: L("#fff0aa"), rivet: L("#c9a24a"), hole: L("#24145a"), screw: L("#c4bce8")
+  };
+  const albedo = (X, Y, m) => {
+    switch (m) {
+      case BASE: return sc(mix(C.base, C.base2, 0.5 + 0.5 * F(X / 300, Y / 260, 2)), 0.96 + 0.05 * F(X / 2, Y / 2, 1));
+      case TRAY: return sc(mix(C.tray, C.tray2, 0.5 + 0.5 * F(X / 220, Y / 300, 2)), 0.96 + 0.035 * F(X / 30, Y / 0.6, 1));
+      case WALL: return C.wall;
+      case POCKET: return sc(C.pocket, 0.95 + 0.06 * F(X / 3, Y / 3, 1));
+      case ALU: return sc(C.alu, 0.94 + 0.05 * F(X / 1, Y / 6, 1));
+      case GLASS: return mix(C.glass, C.glass2, 0.35 + 0.35 * F(X / 40, Y / 40, 1));
+      case BUS: return C.bus;
+      case SPINE: return C.spine;
+      case CAP: return C.cap;
+      case SLOT: return C.slot;
+      case BRASS: return mix(C.brass, C.brass2, 0.35 + 0.3 * F(X / 2, Y / 9, 1));
+      case RIVET: return C.rivet;
+      case HOLE: return C.hole;
+      case SCREW: return C.screw;
+    }
+    return C.base;
+  };
+
+  TXLOOK.sky2d(cx, { tone: CH.TONE });
+  const RL = TXLOOK.reliefLight(CH.TONE);
+  TXBENCH.relief(cx, { ...RL, x: 0, y: 0, w: 1080, h: 1350, scale: 2,
+    height: (X, Y) => at(X, Y)[0], material: (X, Y) => at(X, Y)[1], albedo,
+    spec: { [BASE]: [0.12, 10], [TRAY]: [0.25, 14], [WALL]: [0.2, 10], [POCKET]: [0.05, 6], [ALU]: [1.1, 40], [GLASS]: [1.8, 70], [BUS]: [0.9, 40],
+            [SPINE]: [0.9, 30], [CAP]: [0.6, 20], [SLOT]: [0.05, 6], [BRASS]: [1.6, 45], [RIVET]: [1.4, 40], [HOLE]: [0, 4], [SCREW]: [1.2, 40] },
+    keyMask: (X, Y) => 0.72 + 0.28 * smooth(GY0 + 2 * PY, GY0 + 5.2 * PY, Y),
+    ambient: 0.66, diffuse: 1.15, ao: 0.7, aoRadius: 5, shadow: 0.82, softness: 1.6, castLength: 160, dither: true });
+
+  /* THE KEY'S WARMTH: the low coral key rakes in from the west, warmest on the tray's west half, cooling east */
+  { const g = cx.createLinearGradient(0, 0, TRAY_X1 + 40, 0);
+    g.addColorStop(0, "rgba(255,150,120,0.22)"); g.addColorStop(0.55, "rgba(255,150,120,0.08)"); g.addColorStop(1, "rgba(255,150,120,0)");
+    cx.save(); cx.globalCompositeOperation = "soft-light"; cx.fillStyle = g; cx.fillRect(0, 0, TRAY_X1 + 40, 1350); cx.restore(); }
+
+  /* THE GLASS SHEET: each tilted panel mirrors the rose sky low in the west as a soft band, and each brass plate glints */
+  cx.save(); cx.globalCompositeOperation = "screen";
+  for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) {
+    const c = headC(i, j);
+    for (const sgn of [-1, 1]) {
+      const x0 = c[0] + sgn * (GAP / 2 + PW / 2) - PW / 2 + 2.1, y0 = c[1] - PD / 2 + 2.1, w = PW - 4.2, hgt = PD - 4.2;
+      const g = cx.createLinearGradient(x0, y0, x0 + w * 0.8, y0 + hgt);
+      g.addColorStop(0, "rgba(240,166,192,0.30)"); g.addColorStop(0.42, "rgba(240,166,192,0.10)"); g.addColorStop(0.47, "rgba(255,214,196,0.26)"); g.addColorStop(0.56, "rgba(240,166,192,0.04)"); g.addColorStop(1, "rgba(60,80,200,0)");
+      cx.fillStyle = g; cx.fillRect(x0, y0, w, hgt);
+    }
+    if (isGrant(i, j)) {   /* the key's glint along the plate's west half: a thin streak, not a halo */
+      const gy = c[1] + TAG_DY, x0 = c[0] - TAG_W + 2, g = cx.createLinearGradient(x0, 0, c[0] + TAG_W, 0);
+      g.addColorStop(0, "rgba(255,240,190,0)"); g.addColorStop(0.22, "rgba(255,240,190,0.5)"); g.addColorStop(0.5, "rgba(255,240,190,0.08)"); g.addColorStop(1, "rgba(255,240,190,0)");
+      cx.fillStyle = g; cx.fillRect(x0, gy - TAG_H + 2, 2 * TAG_W - 4, 2.2);
+    }
+  }
+  cx.restore();
+
+  /* THE PILLS, from FIG, low in the column level with the brass rows they name */
+  const hook = document.getElementById("hook"), dek = document.getElementById("dek");
+  const lt = document.getElementById("l-total"), lg = document.getElementById("l-grant");
+  lt.textContent = FIG.cameras_total + " cameras"; lg.textContent = FIG.cameras_grant + " grant funded";
+  const brassTop = headC(0, ROWS - Math.ceil(FIG.cameras_grant / COLS))[1] + TAG_DY - TAG_H, brassBot = last[1] + HH;
+  const midB = (brassTop + brassBot) / 2;
+  const dr = dek.getBoundingClientRect(), hr = hook.getBoundingClientRect();
+  const pTop = Math.max(dr.bottom + 48, midB - 66);
+  lt.style.left = "712px"; lt.style.top = Math.round(pTop) + "px";
+  lg.style.left = "712px"; lg.style.top = Math.round(pTop + 66) + "px";
+  document.querySelectorAll(".lab").forEach(el => { const r = el.getBoundingClientRect();
+    if (r.left < 64 || r.right > 1016 || r.top < 120 || r.bottom > 1220) throw new Error(el.id + " leaves the safe frame");
+    if (r.top < dr.bottom + 16) throw new Error(el.id + " strikes the dek: " + Math.round(r.top) + " < " + Math.round(dr.bottom)); });
+  if (hr.right > 1016 || dr.right > 1016 || dr.bottom > 1220) throw new Error("the type column leaves the safe frame");
+  console.error("FRAME03 type " + JSON.stringify([hr.top, hr.bottom, dr.bottom].map(Math.round)) + " pills at " + Math.round(midB));
+
+  CH.seat(cx, { sel: ".hook, .dek", a: 0.3, fade: 150 });
+  CH.seat(cx, { sel: ".lab", a: 0.3, fade: 80 });
+  CH.seat(cx, { sel: ".kick", a: 0.45, fade: 60 });
+  CH.seat(cx, { sel: ".count", a: 0.45, fade: 60 });
+  CH.seat(cx, { sel: ".src", a: 0.5, fade: 70 });
+  CH.seat(cx, { sel: ".tx-site", a: 0.45, fade: 70 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

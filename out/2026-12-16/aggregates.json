@@ -1,0 +1,144 @@
+{
+ "date": "2026-12-16",
+ "_note": "Every count, share or duration the deck states, with the claim it was quoted from or the code that computed it. 'one year' and 'one day' are the unit each drawn mark stands for (a skip line per year from c53's 2010, a fresh bar per day of c57's seven day retention).",
+ "aggregates": [
+  {
+   "phrase": "one year",
+   "slide": "slide-02.html",
+   "kind": "count",
+   "value": 1,
+   "computed_by": "the drawing's legend unit, one skip line per year: compute.py skip_lines counts the years from c53's 2010 to the 2026 decision (c52, c74)"
+  },
+  {
+   "phrase": "63 Flock cameras",
+   "slide": "slide-03.html",
+   "kind": "count",
+   "value": 63,
+   "quoted_from": "c54",
+   "quote": "30 of the 63 Flock ALPR cameras"
+  },
+  {
+   "phrase": "63 cameras",
+   "slide": "slide-03.html",
+   "kind": "count",
+   "value": 63,
+   "quoted_from": "c54",
+   "quote": "30 of the 63 Flock ALPR cameras"
+  },
+  {
+   "phrase": "63 cameras",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 63,
+   "quoted_from": "c54",
+   "quote": "30 of the 63 Flock ALPR cameras"
+  },
+  {
+   "phrase": "30 of the 63",
+   "slide": "first_comment.txt",
+   "kind": "ratio",
+   "value": 30,
+   "of": 63,
+   "quoted_from": "c54",
+   "quote": "30 of the 63 Flock ALPR cameras"
+  },
+  {
+   "phrase": "seven days",
+   "slide": "slide-04.html",
+   "kind": "duration",
+   "value": 7,
+   "quoted_from": "c57",
+   "quote": "a seven-day data retention period"
+  },
+  {
+   "phrase": "7 days",
+   "slide": "slide-04.html",
+   "kind": "duration",
+   "value": 7,
+   "quoted_from": "c57",
+   "quote": "a seven-day data retention period"
+  },
+  {
+   "phrase": "Seven day",
+   "slide": "first_comment.txt",
+   "kind": "duration",
+   "value": 7,
+   "quoted_from": "c57",
+   "quote": "a seven-day data retention period"
+  },
+  {
+   "phrase": "one day",
+   "slide": "slide-04.html",
+   "kind": "count",
+   "value": 1,
+   "computed_by": "the drawing's legend unit, one fresh bar per day kept: compute.py retention_days 7 from c57, one bar each"
+  },
+  {
+   "phrase": "three reasons",
+   "slide": "slide-06.html",
+   "kind": "count",
+   "value": 3,
+   "computed_by": "compute.py reasons_count, the three clauses of c64's quote: the grant-funded contract expiring, a reduction in participating agencies, multiple ALPR-related bills being filed"
+  },
+  {
+   "phrase": "three reasons",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 3,
+   "computed_by": "compute.py reasons_count, the three clauses of c64's quote: the grant-funded contract expiring, a reduction in participating agencies, multiple ALPR-related bills being filed"
+  },
+  {
+   "phrase": "three reasons https",
+   "slide": "first_comment.txt",
+   "kind": "count",
+   "value": 3,
+   "computed_by": "compute.py reasons_count, the three clauses of c64's quote: the grant-funded contract expiring, a reduction in participating agencies, multiple ALPR-related bills being filed"
+  },
+  {
+   "phrase": "Seven other cities",
+   "slide": "slide-07.html",
+   "kind": "count",
+   "value": 7,
+   "computed_by": "compute.py neighbour_count, the seven city names listed in c67's quote: Pflugerville, Bastrop, Taylor, Hutto, Manor, Sunset Valley, Elgin"
+  },
+  {
+   "phrase": "Seven cities",
+   "slide": "first_comment.txt",
+   "kind": "count",
+   "value": 7,
+   "computed_by": "compute.py neighbour_count, the seven city names listed in c67's quote: Pflugerville, Bastrop, Taylor, Hutto, Manor, Sunset Valley, Elgin"
+  },
+  {
+   "phrase": "Five plate reader bills",
+   "slide": "slide-08.html",
+   "kind": "count",
+   "value": 5,
+   "quoted_from": "c70",
+   "quote": "Texas lawmakers filed five bills regulating the use of license plate readers"
+  },
+  {
+   "phrase": "5 bills",
+   "slide": "slide-08.html",
+   "kind": "count",
+   "value": 5,
+   "quoted_from": "c70",
+   "quote": "Texas lawmakers filed five bills regulating the use of license plate readers"
+  },
+  {
+   "phrase": "five plate reader bills",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 5,
+   "quoted_from": "c70",
+   "quote": "Texas lawmakers filed five bills regulating the use of license plate readers"
+  },
+  {
+   "phrase": "Five plate reader bills",
+   "slide": "first_comment.txt",
+   "kind": "count",
+   "value": 5,
+   "quoted_from": "c70",
+   "quote": "Texas lawmakers filed five bills regulating the use of license plate readers"
+  }
+ ]
+}
