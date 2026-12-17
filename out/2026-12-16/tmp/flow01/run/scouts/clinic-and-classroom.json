@@ -1,0 +1,59 @@
+{
+  "beat": "clinic-and-classroom",
+  "findings": [
+    {
+      "headline": "Memorial Hermann-TMC says it is the first Houston-area hospital to perform an AI-supported robotic procedure for liver and kidney cancer.",
+      "what_happened": "Memorial Hermann Health System announced on December 3rd that Memorial Hermann-Texas Medical Center now uses a new robotic platform for image-guided percutaneous tumor biopsies and ablations in eligible patients with early-stage liver and kidney cancer. The release says the first case was on September 23rd. It quotes Dr. Ahmed Abdel Aal, an interventional radiologist with Memorial Hermann-TMC and UTHealth Houston.",
+      "who_decided": "Memorial Hermann Health System (Memorial Hermann-Texas Medical Center)",
+      "when": "2026-12-03",
+      "where": {"counties": ["Harris"], "statewide": false, "ercot": false},
+      "quote": "Memorial Hermann-Texas Medical Center is the first hospital in the Houston area to perform a new artificial intelligence (AI)-supported, robotic-assisted procedure for patients with liver and kidney cancer.",
+      "url": "https://memorialhermann.org/about-us/newsroom/press-releases/new-robotic-platform-minimally-invasive-cancer-treatment",
+      "source_type": "primary_corporate",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Houston patients with early-stage liver or kidney tumors can now get needle-based ablation guided by a robot at a Texas Medical Center hospital, though the hospital has not said what the AI part does.",
+      "unverified": [
+        "The release does not name the robotic platform or its manufacturer.",
+        "The release does not say what the AI actually does in the procedure.",
+        "No patient count, outcome data or independent evaluation is given. The first-in-Houston claim is the hospital's own.",
+        "The release gives the first case as September 23rd with no year shown on the page.",
+        "The fetch tool returned the quote in two pieces because of a length limit. Check the joined sentence against the page before it is published."
+      ]
+    },
+    {
+      "headline": "UT Arlington students are relaunching SocriaAI, a study tool built to guide students toward answers rather than give them.",
+      "what_happened": "A UT Arlington news release dated December 14th describes SocriaAI, a study tool founded by freshman business major Pradeep Muraliram with three other UTA students. Students upload review material and the tool turns it into a visual concept map, with practice problems and a step-by-step logic map. The team is relaunching it for midterms and finals and says paying for the AI platform is one of its biggest challenges.",
+      "who_decided": "UTA student founders of SocriaAI, as reported by The University of Texas at Arlington",
+      "when": "2026-12-14",
+      "where": {"counties": ["Tarrant"], "statewide": false, "ercot": true},
+      "quote": "Built by students for students, SocriaAI describes itself as a human-first AI tool.",
+      "url": "https://www.uta.edu/news/news-releases/2026/12/14/uta-students-build-ai-that-challenges-users-to-think",
+      "source_type": "primary_official",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Texas college students are building their own study AI to push back on chatbots that hand out answers, which is the cheating worry professors raise.",
+      "unverified": [
+        "The release gives no user count, no learning-outcome data and no outside evaluation.",
+        "It is a student startup, not a university deployment. UTA has not adopted it for courses.",
+        "Counter-image from the source itself: the team says the cost of running the AI platform is a major challenge and it is seeking funding."
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas hospital AI deployment December 2026",
+    "MD Anderson artificial intelligence announces December 2026",
+    "Texas school district artificial intelligence board approves December 2026",
+    "Texas Medical Center AI news December 2026 UT Southwestern Baylor College of Medicine Houston Methodist",
+    "Texas university AI announcement December 2026 students faculty launch",
+    "Texas State University Sidney Anderson faculty director AI business education",
+    "UT Southwestern OR Baylor Scott & White OR Texas Children's AI tool deployed patients December 2026",
+    "ISD trustees artificial intelligence Texas December 2026 teachers students tool",
+    "Texas A&M OR Texas Tech OR UTHealth artificial intelligence December 2026 announced",
+    "Texas health system AI rollout nurses ambient documentation announced December 2026",
+    "fetched: mdanderson.org/newsroom.html (no December 2026 AI releases)",
+    "fetched: utsouthwestern.edu/newsroom (no December 2026 AI items)",
+    "fetched: houston.org December 2026 members roundup (no clinic or classroom AI items)",
+    "fetched: austinchronicle.com AISD AI policy (vote November 12th, outside window, no December follow-up reported)",
+    "fetched: edtechinnovationhub.com Texas State AI faculty director (dated November 27th, outside window, dropped)"
+  ]
+}

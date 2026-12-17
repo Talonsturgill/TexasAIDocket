@@ -119,3 +119,58 @@ median L* 43.6, mid 0.585, near black 0.049, grey mid 0.008, vivid 0.673.
 - The five ghosts are slivers at 432 px (they read as dark scars with lit lips at 1080 and in a crop, not at feed size).
 - Camera is 0.8 m, not the plan's 0.4 m; written above why.
 - Bar crowns are an even pink tooth; no bead glint highlights. The Falcon is small (17 m off).
+
+# FLOW REPAIR (flow.json craft.weakest_frames slide 4), one change, render dir out/2026-12-16/work/flow-04
+Backup: out/2026-12-16/tmp/keep/slide-04.pre-flow.html. Geometry scripts: out/2026-12-16/tmp/s04flow/{geo,cand,search,search2}.py.
+- Camera raised 0.8 -> 2.2 m and moved back: CAM [-2.05, 2.2, 0.2], LOOK [7.71, 0.29, 1.23], fov 60 (was 62). Up the ladder
+  11 deg down, 6 deg toward the car; horizon at about y 460 of 1350, the type still in the sky.
+- Measured limit: with 7 fresh bars nearest and the ladder receding, the removed bars can't reach a third of the screen depth
+  at any sane camera (offline search over height 1.2 to 4.5 m, fov 34 to 62: best about 0.20 to 0.25 and only from 4.5 m with
+  a long lens). Shipped about 0.12 of the crosswalk's screen depth (baseline 0.06), compensated by tone: the scars are now
+  dark matte plum (ghost-paint 0x5a3e70 over a darker GHOST map with bead-white flecks at the edges, grind-scar 0x3a2452,
+  both sunk 6 mm), and the lit raised lips are removed (critic: "no raised outline"). EXTRA 5 -> 6 (illustrative, unlabelled
+  count of removed bars; dek unchanged).
+- Falcon (CH.POLE, state off, lens dark, no accent) moved forward onto a new concrete median nose at u = U0+(DAYS-0.5)*PITCH,
+  i.e. between the last fresh bar and the first scar (checked in code, throws otherwise), v = -BAR_L/2-1.1, yaw -1.2 so the
+  camera head faces the viewer. It stands at the left edge, panels top left, beside the scars.
+- strip_mall dropped. Two far live oaks added right (ROAD_U+70 v48, ROAD_U+95 v70); one shows right of the dek.
+- Pill moved up onto the horizon haze (q - 232) so it no longer covers the scars; leader to the end of fresh bar 7.
+- Added CH.seat .tx-site a 0.7: the nearest bar's end ran through the site line (qa FAIL strikethrough).
+Renders: 1 base check, 2 scars dark and Falcon forward (pill over scars), 3 pill moved, trees too near, 4 trees back,
+  qa FAIL strike on site line and source line, 5 camera back 0.25 m (source clear, site still struck), 6 site seat: qa WARN 0
+  fails (SKY IN FRAME verdict only), value_register ok (L* 39.7, mid 0.702, near black 0.025, grey 0.001, vivid 0.863),
+  layout_check exit 0 with slide 4 detail 0.39.
+Still weak: scars are about 12 percent of crosswalk depth, not a third; the Falcon's lens is a small dark box at feed size;
+  the mid band between horizon and far curb is plain asphalt.
+
+# ART DIRECTOR ROUND 2 REPAIR (art_review.r2 frame 4, critique r4 7.4), render dir out/2026-12-16/work/ad2-04
+Backup: out/2026-12-16/tmp/keep/slide-04.pre-ad2.html. Edit fragments: out/2026-12-16/tmp/ad2/{scar,scarmesh,far,falcon,tyre}.js, edit1.py.
+- SCARS: the kit's flat ghost (4b4a47) and scar (161617) meshes are hidden. Each BARE index gets its own alpha-tested plane
+  0.68 x 3.16 m (full bar size plus grinder overrun) in the crosswalk group, painted by scarTex(seed): ragged outline
+  (jittered sides, torn ends), base #a0939f (lighter and duller than the plum asphalt), mottle, transverse drum cuts,
+  swirl arcs, shreds of leftover thermoplastic and ~900 bead flecks biased to the edges, a faint dark cut lip. roughness 1,
+  txSurface concrete. Throws unless scars.length == BARE.length. Read at 432 as a fainter ladder continuing past the week.
+- FAR THIRD: curb, gutter pan, olive parkway (turf canvas), limestone walk with saw-cut joints every 1.5 m, all broken by a
+  cross street (v -2.6 to -15.4) with a dashed lane line to the horizon; low limestone planter wall + cap + boxwood hedge
+  (K shrub hedge) along the back of the walk; live oak (height 5.6, spread 8) on the parkway at v 12.4, right edge;
+  strip_mall rows: one far down its lot (u 102, y scale 0.55) so its roofline stays BELOW the dek (at u 36 to 50 its
+  parapet struck the dek: qa FAIL "text struck by a drawn rule" 594x1.5 px), one fronting the cross street at left.
+  RULE: anything taller than eye height (2.2 m) between x 300 and 900 lands behind the dek; keep it far or below eye.
+- FALCON: forward to u = U0 + 4.25*PITCH (beside fresh bar 5), v = -BAR_L/2 - 0.62, on a 4 m refuge island with round
+  nose and tail; yaw -0.72 so the head turns three quarters toward the bars and the car; state off, lens set to
+  CH.DARK_LENS; check now throws unless it stands within the fresh week. Pole now about base y 750 to panel top y 130.
+- Car: two violet radial contact decals under the front tyres at the stop bar. Pool light 0xffd0a6 -> 0xffc9c4 (no gold).
+Renders: 1 base, 2 scars + far third (tower behind hook, oak too big), 3 row lower/back, 4 qa FAIL strike (parapet behind
+  dek), 5 row to u 102 + planter/hedge: qa WARN 0 fails (SKY IN FRAME only), value_register ok (L* 38.5, mid 0.671,
+  near black 0.045, grey 0.001, vivid 0.893). layout_check --require exit 0, slide 4 detail 0.45, accent 0.0000.
+Still weak: the sedan's front plate recess is still a plain dark rectangle; the cross street at left is plain asphalt with
+  faint dashes; the distant row is small (by necessity, see RULE); strip_mall blank signs keep their kit colours (red,
+  green, violet; none gold).
+
+## AD round 3 repair (2026-12-17): fresh bar retexture only
+- Backup: out/2026-12-16/tmp/keep/slide-04.pre-ad3.html. Camera, layout, scars, cross street, Falcon, car, type untouched.
+- Cause: kit paintMat roughness map had 2,600 single-texel low-roughness specks that mirrored the violet dome (the static); shoulderGeo's vertical foot band and the 24 deg shoulder facing away from the 6 deg key took only violet sky (the edge line).
+- Fix: kit paint bars hidden; the seven fresh bars rebuilt in the slide as height-field planes (48 x 160 segs), cosine shoulder over 3.5 cm to a 1 cm crown, normals blended 70% toward up so the shoulder shades near the crown and the edge reads from its cast shadow. Material 'thermo-bead-fresh' (txSurface false): 512 px tile over 0.5 m, blurred bead height (2 to 4 mm) to normal map at normalScale 0.2, low contrast mottle albedo, sparse soft warm glints (roughness dips + warm emissive 0.6), envMapIntensity 0.35. Soft plum contact halo 5 cm wide at 0.22 alpha under each bar. Check throws unless bead bars == FIG.retention_days.
+- 4 renders. 100% crop of the near bars: no single pixel static, no violet edge line.
+- Gates (scratch run dir out/2026-12-16/tmp/ad3run): layout_check --require exit 0, slide 4 detail 0.46 accent 0.0000; print_ban clean, console verdict SKY IN FRAME; qa WARN fails 0 warns 1 (the SKY IN FRAME verdict line).
+- Still weak: the bead bump reads slightly stucco-like on the nearest bar; glints are subtle.

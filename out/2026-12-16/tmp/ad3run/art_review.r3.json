@@ -1,0 +1,50 @@
+{
+  "decision": "revise",
+  "inputs": {
+    "slides/slide-01.html": "f47cec3c47aa08aa3a26f2f34324b9edba35d70a9aa8d448da2ec4ff7b889da4",
+    "render/slide-01.png": "239fe6beb630cbaf49f8bbdafed9eea90f40d4999d3ab461fc40ff2e31947fe0",
+    "assets/js/deck/2026-12-16-darklens-bespoke.js": "6f682446aab9ec669986d3d0930fe49eea813779a0d03ac2c23483a61e182ba3",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-04.html": "9d77f8d2f5f603a63f9977818edb2a29e5852edb6298c64f45fbb59e3c503a6d",
+    "render/slide-04.png": "7e392ad77cb024c8f81369112878b40ca4f71978a9fede8aa483b7f4f09666e8",
+    "slides/slide-09.html": "8b0a2c63aaf0f7e5f0896f23b870b89c3c5f4ed3c380020b888f2389d4b846a6",
+    "render/slide-09.png": "528e486be9cd4e5d9598a83cb8a98d4bd025de50eaa7963778c59dba74e83b4e"
+  },
+  "frames": [
+    {
+      "slide": 4,
+      "role": "evidence",
+      "subject": "A continental crosswalk at a suburban Round Rock intersection seen from about head height. Seven bead white bars widen toward the bottom edge, and a run of faint, rough ghost bars sits beyond them toward the far curb. A Falcon pole with dual solar panels and a box camera head stands forward at the left edge on a pale pad. The silver blue sedan's front sits at the right on a diagonal lane line. Beyond the curb are a hedge-topped planter wall, a sidewalk, a limestone strip mall row, a corner limestone building at left and a live oak at right.",
+      "visual_consequence": "Without the headline a reader sees seven bright bars, then the same bars worn down to faint traces. That reads as 'kept, then gone', which carries 'a week, then nothing'. The camera pole watching the crossing ties it to plate data. The seven-then-faint split holds at 432 px.",
+      "weakness": "Checking the r2 repair against the new image, all three parts landed. (1) The removed bars are now rough, matte bands a little lighter than the asphalt, with streaky grinder texture and ragged ends (native tile r2c1, px y about 300 to 470). They read as ground-off paint, not dark painted stripes. (2) The void beyond the curb is filled with a planter wall, a sidewalk, a strip mall row and a corner building, so the intersection is now a place. (3) The pole is forward and larger, with readable solar panels and a box camera head. The new defect is the one r2 asked to confirm at 100 percent, and it is on the dominant subject. Every fresh bar carries single-pixel blue violet static, evenly scattered at the same density on every bar and on the right lane line. It is plainest on the three nearest bars (tiles r3c1 and r3c2, px y 1800 to 2600, about a third of the frame). It reads as TV noise or a dither, not glass bead or thermoplastic grain. It has no height, no glints and doesn't change with the raking key. Each fresh bar also has a thin saturated violet line along its lower edge that reads as a drawn outline rather than a slumped shoulder. Minor, not blocking: the sedan's plate is still a blank dark slab, its lamps are flat orange blocks, and the ghost run looks like six bands against the planned five. The ghost count isn't a published figure.",
+      "repair": "Retexture the fresh bar material. Remove the per-pixel colour speckle and give the thermoplastic a low-contrast, height-mapped bead surface: a fine bump at 3 to 6 px scale, plus sparse warm specular glints that brighten toward the coral key side. Replace the violet bottom-edge line with a soft, rounded shoulder that falls into the bar's own cast shadow on the asphalt. Then re-render so the crops refresh.",
+      "encoding_reads": true,
+      "dominant_subject_finished": false,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-16-darklens-bespoke.js": "6f682446aab9ec669986d3d0930fe49eea813779a0d03ac2c23483a61e182ba3",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-04.html": "9d77f8d2f5f603a63f9977818edb2a29e5852edb6298c64f45fbb59e3c503a6d",
+        "render/slide-04.png": "7e392ad77cb024c8f81369112878b40ca4f71978a9fede8aa483b7f4f09666e8"
+      }
+    }
+  ]
+}

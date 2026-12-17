@@ -1,0 +1,243 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-16, frame 2 of 9, THE ROAD THROUGH TIME (c53 c56). LOOK V2 watch. Rework round: a long lens 3 m up over
+     the far lane, looking up a Round Rock arterial from the 2010 skip to a real horizon under the v2watch sky. Its lane line is
+     FIG.skip_lines thermoplastic skips, one per year: 2010 cracked, grey and half worn through, each later skip whiter and more
+     whole, bead white by the decision, then the lane runs on unmarked. The one Falcon stands on the near verge level with the
+     2022 skip, lens recording in the unlit accent; its long coral-key shadow rakes across the lanes toward the decision.
+     The skip pitch is illustrative and the dek says so. Type low left on the far lane's plum asphalt. No legible text,
+     logo or numeral in the art; the years are DOM pills from FIG. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:76px; top:820px; width:440px; text-align:left">Round Rock police ran plate readers from 2010 and Flock from 2022</h1>
+<p class="dek" data-follow="20" style="left:78px; width:420px; font-size:25px; line-height:1.36; text-align:left">Each skip line on this road stands for one year, from 2010 to the decision. The spacing between them is illustrative.</p>
+<div class="lab plain" id="l-first" style="font-size:28px; padding:6px 18px 7px"></div>
+<div class="lab plain" id="l-flock" style="font-size:28px; padding:6px 18px 7px"></div>
+<script>window.FIG = {"alpr_since": 2010, "flock_since": 2022, "skip_lines": 17};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-16-darklens-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* ---- the set, world metres. The road runs along +x away from the camera; its two lanes span z -3.6 to 3.6.
+   The camera stands 3 m up over the far lane just short of the 2010 skip and looks up the lane through a long lens,
+   so the years stack toward a real horizon under the v2watch sky. ---- */
+const PITCH = 3.8;            /* metres between skips: ILLUSTRATIVE, said so in the dek */
+const SKIP_L = 2.2;           /* each skip's length, illustrative */
+const LANE = 3.6, HALF = LANE;
+const FOV = 15.5;
+const CAM_H = 3.0, CAM_BACK = 18.4, CAM_Z = -2.0;   /* height, distance short of the 2010 skip, over the far lane */
+const VP = [300, 318];        /* where the road's vanishing point (the horizon straight up the lane) sits on screen */
+const KEY = { az: -55, el: 14 };   /* this frame's own low coral key, from behind the camera's right shoulder: the pole's shadow rakes up and across the later skips */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The long road", counter: "02 / 09", src: "c53 c56", fit: { min: 50, max: 62, maxLines: 4 } });
+  const FIG = window.FIG;
+  /* HONEST: one skip per year from FIG.alpr_since, FIG.skip_lines of them, the pole at the FIG.flock_since skip */
+  if (Object.keys(FIG).length !== 3) throw new Error("frame 2 carries exactly three figures");
+  const NSKIP = FIG.skip_lines, I_FLOCK = FIG.flock_since - FIG.alpr_since;
+  if (!(Number.isInteger(NSKIP) && NSKIP > 1 && I_FLOCK > 0 && I_FLOCK < NSKIP)) throw new Error("the Flock year must fall inside the skip run");
+  const X0 = 0;
+  const skipX = (i) => X0 + i * PITCH;
+  const yearOf = (i) => FIG.alpr_since + i;
+  if (yearOf(I_FLOCK) !== FIG.flock_since || yearOf(0) !== FIG.alpr_since) throw new Error("skip years do not match FIG");
+
+  /* ---- type: low left on the far lane's plum asphalt, its foot clear of the claim ids ---- */
+  const hook = document.getElementById("hook"), FOOT = 1180;
+  hook.style.top = "0px"; CH.follow();
+  { const dek = document.querySelector(".dek"); const h = dek.getBoundingClientRect().bottom - hook.getBoundingClientRect().top; hook.style.top = Math.round(FOOT - h) + "px"; CH.follow(); }
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.5, far: 4000, fog: W.fogDensity * 0.55 });
+  const CAM = [skipX(0) - CAM_BACK, CAM_H, CAM_Z];
+  CH.aim(THREE, R, TXT, CAM, [CAM[0] + 3000, CAM_H, CAM_Z], VP[0], VP[1], FOV);
+  TXT.sky(R, 'v2watch');
+  CH.KEY_SCALE = 1.5;
+  TXT.deckRig(R, CH.rigSpec(W, 70, 4096), Object.assign(CH.rigOpts([skipX(I_FLOCK) + 6, 0, -2], { distance: 90, shadowFar: 220, normalBias: 0.02 }), { light: KEY }));
+  CH.unacne(R, 0.02);
+
+  /* ---- the land: mown St Augustine either side, out to the haze ---- */
+  TXT.ground(R, { surface: 'lawn', color: 0x5e8a3a, size: 3000, tile: 6, seed: 20261202 });
+
+  /* ---- the road: plum leaned asphalt to the horizon, gutters and curbs ---- */
+  const LEN = 2400, RX = CAM[0] - 20 + LEN / 2;
+  /* The road's own wear, in two painted layers (canvas x = road x, canvas y = road z from -3.6 to 3.6):
+     the albedo is chip seal aggregate on a 6 m tile at about 6 mm a texel, sharp to the frame's near edge; over it a
+     transparent wear sheet on a 48 m tile carries the polished wheel paths, the oil strip down each lane's middle, the paving
+     seam at the crown, meandering crack sealant, a saw cut patch with its sealed seam, ravelled spots and broad mottle.
+     Nothing ruled, nothing in rows. */
+  const ASPH_BASE = new THREE.Color(CH.ASPHALT).lerp(new THREE.Color(0x9a80b4), 0.2);
+  const hsl = {}; ASPH_BASE.getHSL(hsl); hsl.l += 0.17;
+  const col = (dl, a, ds) => "hsla(" + Math.round(hsl.h * 360) + "," + Math.round(Math.max(0, Math.min(1, hsl.s + (ds || 0))) * 100) + "%," + Math.round(Math.max(0, Math.min(1, hsl.l + dl)) * 100) + "%," + (a == null ? 1 : a) + ")";
+  const T_FINE = 2.4, T_WEAR = 48;
+  const asphTex = CH.canvasTex(THREE, 4096, 4096, (g, w, h) => {
+    /* flow repair: a square 2.4 m tile at about 0.6 mm a texel, so a stone under the type is many texels wide and round */
+    const rnd = CH.rng(2026162), m = w / T_FINE;
+    g.fillStyle = col(-0.02); g.fillRect(0, 0, w, h);
+    const stone = (x, y, r, ry, rot, c, lit) => { for (const ox of [0, -w, w]) for (const oy of [0, -h, h]) { const X = x + ox, Y = y + oy; if (X < -2 * r || X > w + 2 * r || Y < -2 * r || Y > h + 2 * r) continue;
+      g.fillStyle = col(-0.24, 0.45); g.beginPath(); g.ellipse(X + r * 0.25, Y + ry * 0.3, r, ry, rot, 0, 6.2832); g.fill();          /* the stone's shadow in the binder */
+      g.fillStyle = c; g.beginPath(); g.ellipse(X, Y, r, ry, rot, 0, 6.2832); g.fill();
+      g.fillStyle = lit; g.beginPath(); g.ellipse(X - r * 0.28, Y - ry * 0.3, r * 0.45, ry * 0.4, rot, 0, 6.2832); g.fill(); } };  /* its lit crown */
+    for (let k = 0; k < 900000; k++) { g.fillStyle = rnd() < 0.5 ? col(-0.12, 0.5) : col(0.1, 0.45, -0.08); g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2, 1 + rnd() * 2); }   /* binder grit */
+    for (let k = 0; k < 110000; k++) { const r = (0.0022 + rnd() * rnd() * 0.0045) * m, v = rnd();                                                         /* chip seal aggregate, round */
+      const c = v < 0.35 ? col(-0.12, 0.95, -0.04) : v < 0.9 ? col(0.08, 0.95, -0.1) : col(0.22, 0.95, -0.2);
+      stone(rnd() * w, rnd() * h, r, r * (0.6 + rnd() * 0.35), rnd() * 3.1416, c, v < 0.35 ? col(0.0, 0.6, -0.06) : col(0.26, 0.55, -0.2)); }
+  }, [LEN / T_FINE, 2 * HALF / T_FINE]);
+  asphTex.anisotropy = 16; asphTex.generateMipmaps = true; asphTex.minFilter = THREE.LinearMipmapLinearFilter;   /* mipmapped now the slab's UVs are true: a raked road resolves to its mean far off and stays sharp near */
+  const wearTex = CH.canvasTex(THREE, 4096, 1024, (g, w, h) => {
+    const rnd = CH.rng(2026163), zy = (z) => (z + HALF) / (2 * HALF) * h, mx = w / T_WEAR, mz = h / (2 * HALF);
+    const wrap = (fn) => { fn(0); fn(-w); fn(w); };
+    const blob = (x, y, rx, ry, c0, c1) => wrap((o) => { g.save(); g.translate(x + o, y); g.scale(1, ry / rx); const gr = g.createRadialGradient(0, 0, 0, 0, 0, rx); gr.addColorStop(0, c0); gr.addColorStop(1, c1); g.fillStyle = gr; g.fillRect(-rx, -rx, 2 * rx, 2 * rx); g.restore(); });
+    for (let k = 0; k < 160; k++) { const r = (0.3 + rnd() * 1.4), dl = (rnd() - 0.5) * 0.14; blob(rnd() * w, rnd() * h, r * mx, r * mz, col(dl, 0.5), col(dl, 0)); }            /* broad mottle */
+    [-2.7, -0.9, 0.9, 2.7].forEach((z) => { const y = zy(z), hw = 0.34 * mz;                                                        /* wheel paths, polished pale */
+      const gr = g.createLinearGradient(0, y - hw, 0, y + hw); gr.addColorStop(0, col(0.08, 0)); gr.addColorStop(0.5, col(0.1, 0.5, -0.06)); gr.addColorStop(1, col(0.08, 0)); g.fillStyle = gr; g.fillRect(0, y - hw, w, 2 * hw); });
+    [-1.8, 1.8].forEach((z) => { for (let k = 0; k < 900; k++) { const r = 0.05 + rnd() * 0.3; blob(rnd() * w, zy(z + (rnd() - 0.5) * 0.7), r * mx, r * 0.5 * mz, col(-0.17, 0.45, -0.1), col(-0.17, 0)); } });   /* oil drip strip */
+    for (let k = 0; k < 2400; k++) { const r = 0.06 + rnd() * 0.3, dl = 0.02 + (rnd() - 0.5) * 0.2; blob(rnd() * w, rnd() * h, r * mx, r * 0.6 * mz, col(dl, 0.45), col(dl, 0)); }   /* ravelled and flushed spots */
+    const seal = (pts, wz) => wrap((o) => { g.lineCap = g.lineJoin = "round";                                                     /* crack sealant: a dark band with a glossy edge */
+      g.strokeStyle = col(-0.17, 0.85, -0.1); g.lineWidth = wz; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0] + o, p[1]) : g.moveTo(p[0] + o, p[1])); g.stroke();
+      g.strokeStyle = col(0.1, 0.3); g.lineWidth = 1; g.stroke(); });
+    const wander = (x0, y0, dx, dy, n, jx, jy) => { const p = [[x0, y0]]; for (let i = 1; i < n; i++) { const q = p[i - 1]; p.push([q[0] + dx + (rnd() - 0.5) * jx, q[1] + dy + (rnd() - 0.5) * jy]); } return p; };
+    seal(wander(0, zy(0.06), w / 160, 0, 161, 0.02 * mx, 0.025 * mz), 0.03 * mz);                                                 /* the paving seam at the crown */
+    for (let k = 0; k < 16; k++) seal(wander(rnd() * w, zy(-3.3 + rnd() * 6.6), (rnd() - 0.5) * 0.4 * mx, (rnd() < 0.5 ? -1 : 1) * 0.25 * mz, 6 + (rnd() * 10 | 0), 0.12 * mx, 0.12 * mz), (0.02 + rnd() * 0.015) * mz);
+    for (let k = 0; k < 12; k++) seal(wander(rnd() * w, zy(-3.4 + rnd() * 6.8), 0.3 * mx, (rnd() - 0.5) * 0.12 * mz, 5 + (rnd() * 8 | 0), 0.1 * mx, 0.1 * mz), (0.02 + rnd() * 0.015) * mz);
+    /* flow repair: the saw cut patches read as four flat dark plates on the lanes, so they are gone */
+  }, [LEN / T_WEAR, 1]);
+  wearTex.anisotropy = 16;
+  const asph = K.mat('dl02-asphalt', { color: 0xffffff, map: asphTex, roughness: 0.93, metalness: 0 }); asph.userData.txSurface = 'concrete';
+  /* concrete gutter pans and curb: a tooled joint every few metres (irregular spacing), leaf stain and tyre scuffs */
+  const concTex = (base, seed) => CH.canvasTex(THREE, 2048, 128, (g, w, h) => {
+    const rnd = CH.rng(seed); g.fillStyle = base; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 60; k++) { const x = rnd() * w, r = 20 + rnd() * 120; const gr = g.createRadialGradient(x, h * rnd(), 0, x, h / 2, r); gr.addColorStop(0, "rgba(90,70,100," + (0.05 + rnd() * 0.14) + ")"); gr.addColorStop(1, "rgba(90,70,100,0)"); g.fillStyle = gr; g.fillRect(x - r, 0, 2 * r, h); }
+    for (let k = 0; k < 9000; k++) { g.fillStyle = rnd() < 0.5 ? "rgba(70,55,80,0.35)" : "rgba(255,250,240,0.35)"; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2, 1 + rnd() * 2); }
+    let x = 30 + rnd() * 40; while (x < w - 20) { g.fillStyle = "rgba(60,45,72,0.85)"; g.fillRect(x, 0, 4, h); g.fillStyle = "rgba(255,255,255,0.4)"; g.fillRect(x + 4, 0, 2, h); x += 380 + rnd() * 180; }
+  }, [LEN / 12, 1]);
+  const conc = K.mat('dl02-conc-pad', { color: 0xffffff, map: concTex("#d9d0c0", 7101), roughness: 0.88 }); conc.userData.txSurface = 'concrete';
+  const gutter = K.mat('dl02-conc-gutter', { color: 0xffffff, map: concTex("#bcb2a4", 7102), roughness: 0.9 }); gutter.userData.txSurface = 'concrete';
+  /* flow repair: TXT.roundedBox keeps the box grid's UVs while it squeezes the edge bands into r, so its top face carried
+     only the middle ninth of every map, nine times magnified: the blocky smear under the type. Planar UVs from position, in
+     the face's own metres over its length and width, put each map back at its painted scale. */
+  const planarUV = (mesh, L, D) => { const p = mesh.geometry.attributes.position, uv = mesh.geometry.attributes.uv;
+    for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / L + 0.5, 0.5 - p.getZ(i) / D); uv.needsUpdate = true; return mesh; };
+  const slab = planarUV(TXT.roundedBox(LEN, 0.08, 2 * HALF, 0.02, asph), LEN, 2 * HALF); slab.position.set(RX, 0.04, 0); slab.receiveShadow = true; TXT.add(R, slab);
+  { const wm = new THREE.MeshStandardMaterial({ map: wearTex, transparent: true, roughness: 0.9, metalness: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    wm.name = "dl02-asphalt-wear"; wm.userData.txSurface = false;
+    const wear = new THREE.Mesh(new THREE.PlaneGeometry(LEN, 2 * HALF), wm); wear.rotation.x = -Math.PI / 2; wear.position.set(RX, 0.0802, 0);
+    wear.receiveShadow = true; wear.userData.txBevel = false; TXT.add(R, wear); }
+  [-1, 1].forEach((s) => {
+    const g = planarUV(TXT.roundedBox(LEN, 0.08, 0.6, 0.02, gutter), LEN, 0.6); g.position.set(RX, 0.04, s * (HALF + 0.3)); g.receiveShadow = true; TXT.add(R, g);
+    const c = planarUV(TXT.roundedBox(LEN, 0.24, 0.16, 0.04, conc), LEN, 0.16); c.position.set(RX, 0.12, s * (HALF + 0.68)); c.receiveShadow = true; TXT.add(R, c);
+  });
+  /* curb inlets: a dark throat in the curb face and a dished apron in the gutter, one every block or so */
+  { const throat = K.mat('dl02-inlet-throat', { color: 0x2e2340, roughness: 0.95 }); throat.userData.txSurface = 'concrete';
+    const apron = K.mat('dl02-conc-apron', { color: 0x9c8e98, roughness: 0.92 }); apron.userData.txSurface = 'concrete';
+    [-1, 1].forEach((s) => { for (let x = CAM[0] + 30 + (s > 0 ? 9 : 0); x < CAM[0] + 400; x += 34 + (s > 0 ? 7 : 0)) {
+      const t = TXT.roundedBox(1.5, 0.12, 0.05, 0.01, throat); t.position.set(x, 0.12, s * (HALF + 0.59)); TXT.add(R, t);
+      const a = TXT.roundedBox(2.2, 0.012, 0.56, 0.01, apron); a.position.set(x, 0.083, s * (HALF + 0.3)); a.receiveShadow = true; TXT.add(R, a); } }); }
+  const PK0 = HALF + 0.76;
+
+  /* ---- the markings: solid edge lines to the horizon, and the skip line, one skip per year.
+     2010 is cracked, grey and half gone; each later skip whiter and more whole; the decision's skip bead white.
+     Past the decision the lane runs on unmarked. ---- */
+  const bar = (w, l, opts) => K.make('pavement_bar', Object.assign({ w, l }, opts));
+  { const e1 = bar(0.15, LEN, { wear: 'fresh' }); e1.rotation.y = Math.PI / 2; e1.position.set(RX, 0.081, HALF - 0.35); TXT.add(R, e1);
+    const e2 = bar(0.15, LEN, { wear: 'worn', color: '#d9cf9e' }); e2.rotation.y = Math.PI / 2; e2.position.set(RX, 0.081, -HALF + 0.35); TXT.add(R, e2); }
+  const GREY = new THREE.Color(0x8e8598), BEAD = new THREE.Color(CH.PAINT);
+  const ghost = K.mat('dl02-paint-ghost', { color: 0x5d4f66, roughness: 0.95 }); ghost.userData.txSurface = 'concrete';
+  const rw = CH.rng(2026160);
+  const skips = [];
+  const NFR = 7;
+  for (let i = 0; i < NSKIP; i++) {
+    const t = i / (NSKIP - 1), col = GREY.clone().lerp(BEAD, Math.pow(t, 0.7));
+    const miss = t < 0.45 ? 0.5 * (1 - t / 0.45) : 0;          /* share of the skip worn through */
+    const crack = t < 0.7 ? 0.06 * (1 - t / 0.7) : 0.004;       /* the crack between pieces */
+    const sk = new THREE.Group(); const fl = SKIP_L / NFR; let kept = 0;
+    for (let f = 0; f < NFR; f++) {
+      const zc = -SKIP_L / 2 + (f + 0.5) * fl;
+      const gone = (f > 0 && f < NFR - 1 || i === 0) && rw() < miss;
+      if (gone) { const gh = TXT.roundedBox(fl, 0.003, 0.2, 0.001, ghost); gh.position.set(zc, 0.0015, 0); sk.add(gh); continue; }
+      const len = fl - crack * (0.6 + rw() * 0.8);
+      const b = bar(0.2 * (1 - (1 - t) * 0.12 * rw()), len, { color: '#' + col.getHexString(), wear: t < 0.5 ? 'worn' : 'fresh', seed: 200 + i * 10 + f });
+      b.rotation.y = Math.PI / 2 + (rw() - 0.5) * 0.04 * (1 - t); b.position.set(zc, 0, (rw() - 0.5) * 0.015 * (1 - t)); sk.add(b); kept++;
+    }
+    if (kept === 0) throw new Error("skip " + i + " lost every piece");
+    sk.position.set(skipX(i), 0.081, 0); TXT.add(R, sk); skips.push(sk);
+  }
+  if (skips.length !== FIG.skip_lines) throw new Error("drew " + skips.length + " skips, FIG says " + FIG.skip_lines);
+
+  /* ---- the one Falcon, on the near verge at the Flock skip, its lens turned back down the lane toward the camera ---- */
+  const pole = K.make('plate_reader', Object.assign({}, CH.POLE, { state: 'on', yaw: -2.05, face: -1.3 }));
+  pole.position.set(skipX(I_FLOCK), 0.0, PK0 + 1.1); TXT.add(R, pole); TXT.contact(R, pole);
+  let lensMesh = (pole.userData.lens && pole.userData.lens.isMesh) ? pole.userData.lens : null;
+  if (!lensMesh) pole.traverse((m) => { if (!lensMesh && m.isMesh && m.geometry.type === 'CylinderGeometry' && Math.abs(m.geometry.parameters.radiusTop - 0.019) < 1e-6) lensMesh = m; });
+  if (!lensMesh) throw new Error("no lens mesh on the Falcon");
+  lensMesh.material = CH.accentMat();
+  lensMesh.scale.set(1.7, 1, 1.7);
+  pole.updateMatrixWorld(true);
+  const lensW = new THREE.Vector3(); lensMesh.getWorldPosition(lensW);
+  /* THE RECORDING LENS LIT: a glow on the lens in the accent, solid at its heart and falling off to the sky, so the one
+     recording lens carries the frame from just behind the head at feed size. Its input colour is compensated for the grade (#C69779 renders within 4 Lab of
+     #E0956A after TXDECK.finish, measured on this deck); the accent is used nowhere else. */
+  const LENS_IN = 0xc69779;
+  lensMesh.material = CH.accentMat().clone(); lensMesh.material.name = "dl-accent"; lensMesh.material.color.setHex(LENS_IN);
+  /* flow repair: a tight hot bloom ON the lens face, not a disc behind the head. A near white core where the lens is
+     hottest, the accent body around it, a short fall off. The sprite takes its colours from its own map (colour white),
+     so only the body carries the accent input. */
+  { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
+    const L = new THREE.Color(LENS_IN), lr = Math.round(L.r * 255), lg = Math.round(L.g * 255), lb = Math.round(L.b * 255);
+    const acc = (a) => "rgba(" + lr + "," + lg + "," + lb + "," + a + ")";
+    const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+    gr.addColorStop(0, "rgba(255,246,232,1)"); gr.addColorStop(0.1, "rgba(255,236,214,1)"); gr.addColorStop(0.2, acc(1)); gr.addColorStop(0.7, acc(1));
+    gr.addColorStop(0.8, acc(0.4)); gr.addColorStop(0.9, acc(0.1)); gr.addColorStop(1, acc(0));
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+    const sm = new THREE.SpriteMaterial({ map: tex, color: 0xffffff, transparent: true, depthWrite: false, depthTest: true, fog: false, toneMapped: false }); sm.name = "dl-accent-glow";
+    const glow = new THREE.Sprite(sm); const GLOW = 1.2; glow.scale.set(GLOW, GLOW, 1);
+    const toCam = new THREE.Vector3().subVectors(R.camera.position, lensW).normalize().multiplyScalar(-0.45);
+    glow.position.copy(lensW).add(toCam); glow.renderOrder = 10; R.scene.add(glow); }
+
+  /* ---- the verge: three crape myrtles well up the road, a few yaupon at the pole's foot ---- */
+  [[skipX(NSKIP - 1) + 26, -(HALF + 6.5), 31], [skipX(NSKIP - 1) + 70, -(HALF + 5), 32]].forEach(([x, z, sd]) => {
+    const t = K.make('crape_myrtle', { bloom: false, seed: sd, height: 5.2 }); t.position.set(x, 0.0, z); TXT.add(R, t); TXT.contact(R, t); });
+  { const t = K.make('crape_myrtle', { bloom: false, seed: 34, height: 5.6 }); t.position.set(skipX(NSKIP - 1) + 120, 0.0, PK0 + 9); TXT.add(R, t); TXT.contact(R, t); }
+  const rr = CH.rng(2026021);
+  for (let k = 0; k < 3; k++) { const s = K.make('shrub', { kind: k % 2 ? 'yaupon' : 'boxwood', form: 'mound', length: 1.2 + rr() * 0.6, height: 0.8, seed: 60 + k }); s.position.set(skipX(I_FLOCK) + 2.2 + k * 2.4, 0, PK0 + 3.4 + rr() * 1.5); TXT.add(R, s); TXT.contact(R, s); }
+  TXT.scatter(R, { kind: 'grass', count: 2200, area: [skipX(2), -26, skipX(NSKIP - 1) + 120, -HALF - 1.0], seed: 2202, scale: [0.35, 0.6] });
+  TXT.scatter(R, { kind: 'grass', count: 2200, area: [skipX(2), PK0 + 0.2, skipX(NSKIP - 1) + 120, 26], seed: 2203, scale: [0.35, 0.6] });
+  TXT.weather(R, { grime: 0.1, height: 0.5, mottle: 0.03 });
+
+  /* ---- the years, as pills seated on their own skips, each just on the far lane side of it ---- */
+  const place = (id, text, p, gapPx) => { const el = document.getElementById(id); el.textContent = text; const q = CH.project(THREE, R, p), r = el.getBoundingClientRect();
+    el.style.left = Math.round(q[0] - gapPx - r.width) + "px"; el.style.top = Math.round(q[1] - r.height / 2) + "px"; return q; };
+  place("l-first", String(FIG.alpr_since), [skipX(0), 0.1, 0], 26);
+  place("l-flock", String(FIG.flock_since), [skipX(I_FLOCK), 0.1, 0], 14);
+  console.error("FRAME02 skip0 " + JSON.stringify(CH.project(THREE, R, [skipX(0), 0, 0]).map(Math.round)) + " skipF " + JSON.stringify(CH.project(THREE, R, [skipX(I_FLOCK), 0, 0]).map(Math.round)) + " skipN " + JSON.stringify(CH.project(THREE, R, [skipX(NSKIP - 1), 0, 0]).map(Math.round)) + " pole " + JSON.stringify(CH.project(THREE, R, [skipX(I_FLOCK), 0, PK0 + 1.1]).map(Math.round)) + " lens " + JSON.stringify(CH.project(THREE, R, [lensW.x, lensW.y, lensW.z]).map(Math.round)) + " top " + JSON.stringify(CH.project(THREE, R, [skipX(I_FLOCK), 4.35, PK0 + 1.1]).map(Math.round)));
+  const tb = (() => { const a = hook.getBoundingClientRect(), b = document.querySelector(".dek").getBoundingClientRect(); return [Math.min(a.left, b.left), a.top, Math.max(a.right, b.right), b.bottom]; })();
+  document.querySelectorAll(".lab").forEach((el) => { const r = el.getBoundingClientRect();
+    if (r.left < 64 || r.right > 1016 || r.top < 120 || r.bottom > 1220) throw new Error(el.id + " leaves the safe frame " + JSON.stringify([r.left, r.top, r.right, r.bottom].map(Math.round)));
+    if (!(r.right < tb[0] || r.left > tb[2] || r.bottom < tb[1] || r.top > tb[3])) throw new Error(el.id + " strikes the type"); });
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 150 });
+  CH.seat(cx, { sel: '.kick', a: 0.42, fade: 70 });
+  CH.seat(cx, { sel: '#l-first', a: 0.3, fade: 40 });
+  CH.seat(cx, { sel: '#l-flock', a: 0.25, fade: 30 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.38, height: 190 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

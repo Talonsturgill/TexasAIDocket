@@ -1,0 +1,278 @@
+<!doctype html>
+<!-- REBUILD (final): 1.3 m in front of the Falcon's head, 27 degrees off its axis, the lit gold glass large at upper left, the oncoming
+     silver blue sedan in the curb lane below right, the lens aimed at the read zone just ahead of it (see notes-01.md). Older text follows.
+     BESPOKE, 2026-12-16, frame 1 of 9, THE DARK LENS, cover (c58 c52 c55 c61). LOOK V2 watch. A low gutter level view at
+     a four lane Round Rock arterial at dusk: the deck's one Falcon (kit plate_reader) stands whole on its breakaway base in
+     the parkway, its lens and ring lit dusk gold (the accent: a Flock lens that is recording) and turned toward the reader.
+     The low coral key comes from behind the reader's left shoulder, so the solar panels and the pole's face catch it and the
+     pole's shadow runs up the sidewalk. A silver blue sedan comes on in the far lanes with its headlamps on, limestone ranch
+     houses and live oaks stand back on both sides, one cool LED streetlight. The question sits in the violet sky to the left
+     of the panels. No figures (FIG is empty), no lettering, no logo, no person. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:556px; top:170px; width:444px; text-align:left">Plate readers helped find missing persons. Why did Round Rock switch Flock off?</h1>
+<p class="dek" id="dek" data-follow="22" style="left:558px; width:440px; font-size:25px; line-height:1.38; text-align:left">Police Chief Allen Banks ended all of the department's Flock use effective immediately. The city says plate readers also helped officers recover stolen vehicles.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-16-darklens-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* ---- REWORK r2: over the Falcon's shoulder. The camera stands at the lens's own height, a metre off the head, on the road side of
+ * the pole; the head fills the left of the frame with its lit dusk gold glass bulging past the cowl, and its sightline runs down the
+ * near lane to the silver blue sedan coming on with its headlamps lit. The pole stands on the left curb (v < 0) so right hand
+ * traffic in the curb lane comes toward the lens. Local street frame: u along the road (the camera looks roughly +u), v across. ---- */
+const LANES = 4, LANE_W = 3.6, PARKWAY = 1.8;
+const RW = LANES * LANE_W;
+const POLE_V = -(RW / 2 + 0.76 + PARKWAY / 2);   /* the Falcon mid parkway on the left curb */
+const CAR_V = -(RW / 2 - LANE_W / 2);            /* the curb lane, traffic toward the lens */
+const CAR_FRONT_U = 14;                          /* the sedan's nose 14 m up the lane from the pole, coming on */
+const READ_U = -6;                               /* the lens reads the curb lane 6 m on, where the sedan is headed */
+const OFF_AXIS = 27 * Math.PI / 180;             /* rebuild: the camera stands this far off the lens axis, so the lit face reads three quarter */
+const CAM_D = 0.92;                              /* camera to lens, metres */
+const HEAD_X = 360, HEAD_Y = 450, CAR_X = 690;   /* where the lens and the sedan land in the frame */
+const HOR = 820;                                 /* the horizon's row: the camera is level, a little under the lens */
+const SUN_TURN = 122;
+const PANEL_TURN = 0.55;
+const PANEL_SLIDE = 0.22;                         /* the panel rides its bracket this far to the left of the pole, clear of the headline */                          /* the panel's face, turned this far off the camera so its frame reads three quarter */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "A Round Rock curb", counter: "01 / 09", src: "c58 c52 c55 c61", fit: { min: 52, max: 66, maxLines: 6 } });
+  const FIG = window.FIG;
+  if (Object.keys(FIG).length !== 0) throw new Error('frame 1 FIG must be exactly {}: the cover draws no figure');
+
+  const fb = CH.bearing(TXT, SUN_TURN), fx = fb[0], fz = fb[1], TH = Math.atan2(-fz, fx);
+  const Wp = (u, y, v) => [u * fx - v * fz, y, u * fz + v * fx];
+  const toUV = (x, z) => [x * fx + z * fz, -x * fz + z * fx];
+  const place = (obj, u, v, yaw, y) => { const p = Wp(u, y || 0, v); obj.position.set(p[0], p[1], p[2]); obj.rotation.y = TH + (yaw || 0); TXT.add(R, obj); return obj; };
+
+  const R = CH.stage(TXT, gl, W, { fov: 60, near: 0.02, far: 3000 });
+  TXT.frame(R, { fov: 60, from: Wp(-1, 2.95, POLE_V + 1), look: Wp(20, 2.9, CAR_V) });
+  TXT.sky(R, 'v2watch');
+  TXT.deckRig(R, CH.rigSpec(W, 30, 4096), CH.rigOpts(Wp(7, 0, POLE_V + 3), { distance: 70, shadowFar: 160, normalBias: 0.02 }));
+  CH.unacne(R, 0.02);
+
+  /* ---- the land ---- */
+  TXT.ground(R, { surface: 'lawn', color: 0x86a23c, size: 900, tile: 6, seed: 121601 });
+  const road = K.make('road', { length: 220, lanes: LANES, sidewalk: true, parkway: PARKWAY, seed: 1216 });
+  place(road, 40, 0, 0, 0.005);
+  { const done = new Map();
+    road.traverse((m) => { if (!m.isMesh || !m.material) return;
+      if (!done.has(m.material)) { let c = null; const hx = m.material.color.getHexString();
+        if (hx === '5b5237') { c = m.material.clone(); c.color = new THREE.Color(0x86a23c); c.name = 'turf-parkway'; }
+        if (hx === 'e8b21c') { c = m.material.clone(); c.color = new THREE.Color(0xc4cc78); c.name = 'roadpaint-txdot-yellow-muted'; }   /* flow fix: the centre line off the gold */
+        done.set(m.material, c || m.material); }
+      m.material = done.get(m.material); }); }
+
+  /* ---- the sedan in the curb lane, nose 15 m down from the pole, coming toward the lens with its headlamps lit ---- */
+  const car = K.make('sedan', Object.assign({}, CH.CAR, { metallic: true }));
+  const cs = car.userData.size || [2.05, 1.44, 4.88];
+  /* flow fix: the sedan's lamp covers were mirror chrome catching the coral sky as orange bars; make every lamp cool white LED */
+  { const cool = new THREE.MeshStandardMaterial({ name: 'sedan-lamp-led-cool', color: 0xe6ecff, emissive: 0xdfe7ff, emissiveIntensity: 1.1, roughness: 0.25, metalness: 0 });
+    cool.userData.txSurface = false; let nl = 0;
+    car.traverse((m) => { if (m.isMesh && m.material && /^v-(lens|drl|amber)/.test(m.material.name || '')) { m.material = cool; nl++; } });
+    if (nl < 2) throw new Error('the sedan lamps were not found: ' + nl); }
+  place(car, CAR_FRONT_U + cs[2] / 2, CAR_V, -Math.PI / 2, 0.06); TXT.contact(R, car);
+  car.updateMatrixWorld(true);
+  for (const sx of [-1, 1]) { const p = car.localToWorld(new THREE.Vector3(sx * cs[0] * 0.33, cs[1] * 0.47, cs[2] * 0.49)); CH.lampGlow(THREE, R, [p.x, p.y, p.z], CH.LED, 1.05, 1.2); }
+  const target = [READ_U, 0.5, CAR_V];   /* plate height in the curb lane just ahead of the oncoming sedan: the read zone */
+
+  /* ---- THE FALCON. Its head yawed and tilted onto the sedan's front plate ---- */
+  const yc = CH.POLE.height ? CH.POLE.height - 0.75 : 12 * 0.3048 - 0.75;
+  const du = target[0] - 0, dv = target[2] - POLE_V, dh = Math.hypot(du, dv);
+  const yaw = Math.atan2(du, dv), tilt = Math.atan2(yc - target[1], dh);
+  /* the pole is turned a quarter so its battery box hides behind the shaft from this camera; head yaw and panel face are given in the pole's own frame */
+  const PR_TURN = -Math.PI / 2, yawL = yaw - PR_TURN;
+  const pr = K.make('plate_reader', Object.assign({}, CH.POLE, { state: 'on', ir: 0, yaw: yawL, tilt: -tilt, face: 0.35, footing: true }));
+  place(pr, 0, POLE_V, PR_TURN); TXT.contact(R, pr);
+  const kitHead = pr.userData.head; if (!kitHead) throw new Error('the Falcon has no head');
+
+  /* the head rebuilt where the eye lands: a powder coated body, a bevelled sun cowl with a drip lip, a satin bezel, an anodised
+   * barrel with a bright rim, the lit glass domed past the rim, a row of IR emitters, a strain relieved cable to the pole */
+  const IN = 0.0254, HL = 8.75 * IN, HH = 5 * IN, HW = 2.875 * IN;
+  const sm = (name, color, rough, metal, extra) => { const m = new THREE.MeshStandardMaterial(Object.assign({ color, roughness: rough, metalness: metal }, extra || {})); m.name = name; return m; };
+  const M = {
+    body: sm('housing-powdercoat-plastic', 0x272a31, 0.48, 0.12),
+    cowl: sm('cowl-powdercoat-paint', 0x2d3038, 0.42, 0.15),
+    bezel: sm('bezel-plastic-satin', 0x1c1e24, 0.35, 0.05),
+    barrel: sm('lens-barrel-cast-metal', 0x34373f, 0.32, 0.75),
+    rim: sm('lens-rim-brushed-metal', 0xc8cbd3, 0.22, 0.92),
+    ir: sm('ir-emitter-glass', 0x3b1830, 0.12, 0.1),
+    strap: sm('stainless-strap-brushed-metal', 0xb4b8c0, 0.28, 0.9),
+    bolt: sm('bolt-cast-metal', 0x8c9097, 0.35, 0.85),
+    cable: sm('cable-rubber', 0x1b1c22, 0.7, 0.0),
+    jbox: sm('junction-box-plastic', 0x24262d, 0.5, 0.05),
+    back: sm('backsheet-plastic', 0x625c86, 0.6, 0.05),
+    rail: sm('panel-rail-brushed-metal', 0xb9bcc4, 0.3, 0.85),
+  };
+  const rb = (w, h, d, r, m, x, y, z, parent) => { const b = TXT.roundedBox(w, h, d, r, m); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; parent.add(b); return b; };
+  const head = new THREE.Group(); head.position.copy(kitHead.position); head.rotation.order = 'YXZ'; head.rotation.y = kitHead.rotation.y; head.rotation.x = kitHead.rotation.x;
+  pr.remove(kitHead); pr.add(head); pr.userData.head = head;
+  rb(HW, HH, HL, 0.014, M.body, 0, 0, 0, head);
+  rb(HW + 0.026, 0.012, HL + 0.075, 0.005, M.cowl, 0, HH / 2 + 0.011, 0.03, head);              /* the sun cowl */
+  rb(HW + 0.026, 0.026, 0.01, 0.004, M.cowl, 0, HH / 2 + 0.001, HL / 2 + 0.066, head);           /* its drip lip */
+  for (const s of [-1, 1]) rb(0.006, 0.03, HL + 0.06, 0.0025, M.cowl, s * (HW / 2 + 0.01), HH / 2 - 0.006, 0.025, head);  /* short skirts, above the glass */
+  for (const s of [-1, 1]) rb(0.004, HH * 0.5, HL * 0.7, 0.0015, M.bezel, s * (HW / 2 + 0.001), -0.012, -0.01, head);     /* side seams */
+  rb(HW - 0.004, HH - 0.004, 0.012, 0.005, M.bezel, 0, 0, HL / 2 + 0.004, head);                  /* the front bezel */
+  const LZ = HL / 2 + 0.01, LY = 0.014;
+  /* flow fix: the recording lens is flat glass recessed in a black bezel and hood, lit from within; no dome */
+  const GR = 0.038, HOOD = 0.012, GZ = LZ + HOOD - 0.007;   /* the glass sits 7 mm back inside the hood */
+  { const hoodM = sm('lens-hood-plastic-satin', 0x17181e, 0.4, 0.05, { emissive: CH.ACCENT, emissiveIntensity: 0.6 }); hoodM.side = THREE.DoubleSide; hoodM.userData.txSurface = false;   /* the hood's inside wall lit by the glass */
+    const hood = new THREE.Mesh(new THREE.CylinderGeometry(GR + 0.004, GR + 0.006, HOOD, 40, 1, true), hoodM); hood.rotation.x = Math.PI / 2; hood.position.set(0, LY, LZ + HOOD / 2); hood.castShadow = true; hood.userData.txBevel = false;   /* keep it an open tube: a bevel pass would cap it over the glass */ head.add(hood);
+    const face = new THREE.Mesh(new THREE.RingGeometry(GR + 0.002, GR + 0.009, 48), sm('lens-bezel-plastic-satin', 0x121318, 0.3, 0.05)); face.position.set(0, LY, LZ + HOOD); head.add(face);
+    const lip = new THREE.Mesh(new THREE.TorusGeometry(GR + 0.009, 0.0012, 6, 48), sm('lens-bezel-edge-brushed-metal', 0x5a5e68, 0.3, 0.8)); lip.position.set(0, LY, LZ + HOOD); head.add(lip);
+    const retM = sm('lens-retainer-plastic', 0x101116, 0.5, 0.0, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); const inner = new THREE.Mesh(new THREE.RingGeometry(GR - 0.0025, GR + 0.004, 48), retM); inner.position.set(0, LY, GZ + 0.0006); head.add(inner);
+    const glass = new THREE.Mesh(new THREE.CircleGeometry(GR, 48), CH.accentMat()); glass.position.set(0, LY, GZ); glass.userData.txBevel = false; head.add(glass);
+    /* the optics inside the glass: a brighter core and a faint element ring, transparent over the accent */
+    const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d');
+    let gr = g.createRadialGradient(118, 112, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(255,214,182,0.3)'); gr.addColorStop(0.16, 'rgba(255,190,150,0.08)'); gr.addColorStop(0.5, 'rgba(224,149,106,0)'); gr.addColorStop(0.9, 'rgba(224,149,106,0)'); gr.addColorStop(1, 'rgba(120,60,40,0.35)');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    g.strokeStyle = 'rgba(150,80,50,0.12)'; g.lineWidth = 2; g.beginPath(); g.arc(128, 128, 64, 0, 6.283); g.stroke();
+    g.save(); g.beginPath(); g.arc(128, 128, 128, 0, 6.283); g.clip(); g.translate(128, 128); g.rotate(-0.75); const sh = g.createLinearGradient(0, -40, 0, 40); sh.addColorStop(0, 'rgba(255,225,205,0)'); sh.addColorStop(0.5, 'rgba(255,225,205,0.22)'); sh.addColorStop(1, 'rgba(255,225,205,0)'); g.fillStyle = sh; g.fillRect(-140, -78, 280, 40); g.restore();   /* one soft sheen across the flat glass */
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+    const optM = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });   /* offset, not a 0.3 mm gap: the gap z-fought into a diagonal split */ optM.name = 'lens-optics-glass'; optM.userData.txSurface = false;
+    const opt = new THREE.Mesh(new THREE.CircleGeometry(GR, 48), optM); opt.position.set(0, LY, GZ + 0.0003); opt.userData.txBevel = false; head.add(opt); }
+  const dome = new THREE.Object3D(); dome.rotation.x = Math.PI / 2; dome.position.set(0, LY, GZ); head.add(dome);   /* the glass's axis (+Y of this marker is the head's +Z) */
+  for (let i = 0; i < 6; i++) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.0042, 12, 8), M.ir); e.scale.z = 0.6; e.position.set(-0.0225 + i * 0.009, -0.035, LZ + 0.001); head.add(e); }
+  for (const s of [-1, 1]) { const bt = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, 0.004, 6), M.bolt); bt.rotation.x = Math.PI / 2; bt.position.set(s * 0.028, 0.05, LZ + 0.001); head.add(bt); }
+  /* the cable: out of the body's rear foot, a sagging loop, into the pole under the lower band clamp */
+  head.updateMatrix();
+  { const a = new THREE.Vector3(0, -HH / 2 + 0.01, -HL / 2 + 0.03).applyMatrix4(head.matrix);
+    const dir = new THREE.Vector3(Math.sin(yawL), 0, Math.cos(yawL)), r = 2.875 * IN / 2;
+    const b = new THREE.Vector3(dir.x * (r + 0.004), yc - 0.19, dir.z * (r + 0.004));
+    const mid = a.clone().lerp(b, 0.5); mid.y -= 0.07;
+    const cab = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([a, mid, b]), 24, 0.0045, 8), M.cable); cab.castShadow = true; pr.add(cab); }
+  /* flow fix: the kit's pole top panels and the battery box (read as dark slabs) come off; one framed panel is clamped to the pole below (built after the camera) */
+  { const H = CH.POLE.height || 12 * 0.3048; let tops = new Set(), nb = 0;
+    pr.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === 0x10151f && m.parent && m.parent.parent) tops.add(m.parent.parent); });
+    if (tops.size !== 1) throw new Error('expected one kit panel group, found ' + tops.size);
+    for (const t of tops) pr.remove(t);
+    for (const m of pr.children.slice()) { if (!m.isMesh || !m.material || !m.material.color) continue; const hx = m.material.color.getHex();
+      if ((hx === 0x202326 || hx === 0x9a9da1) && m.position.y > H - 0.6 && m.position.y < H - 0.1) { pr.remove(m); nb++; } }
+    if (nb < 3) throw new Error('the battery box was not found: ' + nb);
+    pr.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === 0x9a9da1) { if (!M.clampK) { M.clampK = m.material.clone(); M.clampK.color = new THREE.Color(0x60636c); M.clampK.roughness = 0.45; M.clampK.name = 'band-clamp-cast-metal'; } m.material = M.clampK; } }); }
+
+  /* the black pole shaded toward the tone's violet, so it reads black without going to a dead black field */
+  pr.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === 0x16181b) { if (!M.pole) { M.pole = m.material.clone(); M.pole.color = new THREE.Color(0x2a2638); M.pole.name = 'pole-powdercoat-paint'; } m.material = M.pole; } });
+  pr.updateMatrixWorld(true);
+  const lensW = dome.getWorldPosition(new THREE.Vector3());
+  { const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(dome.getWorldQuaternion(new THREE.Quaternion())).multiplyScalar(0.04);
+    CH.lampGlow(THREE, R, [lensW.x - fwd.x * 0.55, lensW.y - fwd.y * 0.55, lensW.z - fwd.z * 0.55], CH.ACCENT, 0.26, 0); }   /* from within: set 22 mm behind the glass (deeper than the camera's 27 degree slant across it), so the glass stays one flat lit face and only the spill shows round the head */
+  /* the lens must aim at the sedan: its axis within 2 degrees of the plate */
+  { const ax = new THREE.Vector3(0, 1, 0).applyQuaternion(dome.getWorldQuaternion(new THREE.Quaternion()));
+    const tw = Wp(target[0], target[1], target[2]); const to = new THREE.Vector3(tw[0], tw[1], tw[2]).sub(lensW).normalize();
+    const err = Math.acos(Math.min(1, ax.dot(to))) * 180 / Math.PI; console.error('FRAME01 lens aim error ' + err.toFixed(2) + ' deg');
+    if (err > 2) throw new Error('the lens does not aim at the read zone: ' + err.toFixed(1) + ' deg off'); }
+
+  /* ---- the street behind: limestone ranch houses and live oaks, a cedar elm, one cool LED streetlight ---- */
+  place(K.make('ranch_house', { material: 'limestone', color: '#EDE6D6', seed: 3 }), 46, RW / 2 + 16, Math.PI);
+  place(K.make('ranch_house', { material: 'limestone', color: '#EDE6D6', seed: 7 }), 40, -RW / 2 - 15, 0);
+  place(K.make('live_oak', { seed: 5, height: 9, spread: 15 }), 92, RW / 2 + 14, 0.6);   /* far enough that its crown stays under the dek */
+  place(K.make('live_oak', { seed: 9, height: 10, spread: 13 }), 16, -RW / 2 - 19, 2.1);
+  place(K.make('cedar_elm', { seed: 2, height: 11, spread: 9 }), 95, RW / 2 + 12, 1.1);
+  const sl = K.make('streetlight', {});
+  place(sl, 95, POLE_V, 0); sl.updateMatrixWorld(true);
+  { const s = sl.userData.size || [0.7, 9.1, 3.2]; const p = sl.localToWorld(new THREE.Vector3(0, s[1] - 0.35, s[2] - 0.45)); CH.lampGlow(THREE, R, [p.x, p.y, p.z], CH.LED, 1.4, 0); }
+
+  /* ---- the camera: level at the lens's height, CAM_D off the glass, OFF_AXIS round from the lens's sightline toward the road ---- */
+  const L2 = toUV(lensW.x, lensW.z), axA = Math.atan2(target[2] - L2[1], target[0] - L2[0]);
+  const cA = axA + OFF_AXIS, CAMuv = [L2[0] + CAM_D * Math.cos(cA), L2[1] + CAM_D * Math.sin(cA)];
+  const aH = Math.atan2(L2[1] - CAMuv[1], L2[0] - CAMuv[0]), aC = Math.atan2(CAR_V - CAMuv[1], CAR_FRONT_U + 1 - CAMuv[0]);
+  if (!(aC > aH)) throw new Error('the sedan must sit to the right of the lens');
+  /* solve the look angle and focal length that put the lens at HEAD_X and the sedan at CAR_X */
+  let lo = aH, hi = aC, aL = 0;
+  for (let k = 0; k < 60; k++) { aL = (lo + hi) / 2; const fh = (HEAD_X - 540) / Math.tan(aH - aL), fc = (CAR_X - 540) / Math.tan(aC - aL); if (fh > fc) lo = aL; else hi = aL; }
+  const FOC = (HEAD_X - 540) / Math.tan(aH - aL);
+  if (!(FOC > 560 && FOC < 3000)) throw new Error('focal out of range ' + FOC);
+  /* the camera height that lands the lens on HEAD_Y with the camera level */
+  const dAlong = CAM_D * Math.cos(aH - aL), CAM = [CAMuv[0], lensW.y - (HOR - HEAD_Y) * dAlong / FOC, CAMuv[1]];
+  const FULLH = 2 * HOR, FULLFOV = 2 * Math.atan(HOR / FOC) * 180 / Math.PI, from = Wp(CAM[0], CAM[1], CAM[2]);
+  TXT.frame(R, { fov: FULLFOV, from, look: Wp(CAM[0] + 50 * Math.cos(aL), CAM[1], CAM[2] + 50 * Math.sin(aL)) });
+  R.camera.fov = FULLFOV; R.camera.aspect = 1080 / FULLH; R.camera.setViewOffset(1080, FULLH, 0, 0, 1080, 1350); R.camera.updateProjectionMatrix();
+  const qL = CH.project(THREE, R, [lensW.x, lensW.y, lensW.z]), cw = Wp(CAR_FRONT_U, 0.7, CAR_V), qC = CH.project(THREE, R, cw);
+  console.error('FRAME01 focal ' + FOC.toFixed(0) + ' px, lens at ' + qL.map(Math.round) + ', sedan nose at ' + qC.map(Math.round) + ', cam uvh ' + CAM.map((x) => x.toFixed(2)));
+  if (Math.abs(qL[0] - HEAD_X) > 6 || Math.abs(qL[1] - HEAD_Y) > 12 || Math.abs(qC[0] - CAR_X) > 40 || qC[1] < 760 || qC[1] > 1150) throw new Error('the lens or the sedan is not where the frame put it');
+
+  /* a catchlight on the lit glass, up and toward the camera's left, so the gold face reads as a domed lens and not a flat disc */
+  { const cq = R.camera.quaternion, rt = new THREE.Vector3(1, 0, 0).applyQuaternion(cq), up = new THREE.Vector3(0, 1, 0), toCam = R.camera.position.clone().sub(lensW).normalize();
+    const p = lensW.clone().addScaledVector(toCam, 0.003).addScaledVector(up, 0.014).addScaledVector(rt, -0.012);
+    CH.lampGlow(THREE, R, [p.x, p.y, p.z], 0xffd0b8, 0.016, 0); }   /* one coral specular on the flat glass */
+
+  /* flow fix: ONE framed solar panel clamped to the pole above the head, its face tipped up and turned three quarter to the camera:
+   * a clear anodised aluminium frame round a recessed blue violet cell field under glass, two band clamps and a strut on the pole */
+  { const H = CH.POLE.height || 12 * 0.3048, r = 2.875 * IN / 2, pw = 21.25 * IN, ph = 28 * IN, FD = 0.035, FB = 0.028;
+    const cv = document.createElement('canvas'); cv.width = 600; cv.height = 1000; const g = cv.getContext('2d');
+    g.fillStyle = '#c4c6e2'; g.fillRect(0, 0, 600, 1000);
+    const cw = 600 / 6, ch = 1000 / 10;
+    for (let i = 0; i < 6; i++) for (let j = 0; j < 10; j++) { const x = i * cw + 3, y = j * ch + 3, w = cw - 6, h = ch - 6, k = 9;
+      const gr = g.createLinearGradient(x, y, x + w, y + h); gr.addColorStop(0, '#4a4fb0'); gr.addColorStop(1, '#2c2f7c'); g.fillStyle = gr;
+      g.beginPath(); g.moveTo(x + k, y); g.lineTo(x + w - k, y); g.lineTo(x + w, y + k); g.lineTo(x + w, y + h - k); g.lineTo(x + w - k, y + h); g.lineTo(x + k, y + h); g.lineTo(x, y + h - k); g.lineTo(x, y + k); g.closePath(); g.fill();
+      g.strokeStyle = 'rgba(190,196,230,0.16)'; g.lineWidth = 1; for (let f = 1; f < 16; f++) { g.beginPath(); g.moveTo(x, y + f * h / 16); g.lineTo(x + w, y + f * h / 16); g.stroke(); }
+      g.strokeStyle = 'rgba(214,218,236,0.7)'; g.lineWidth = 2; for (const fb2 of [0.25, 0.5, 0.75]) { g.beginPath(); g.moveTo(x + fb2 * w, y); g.lineTo(x + fb2 * w, y + h); g.stroke(); } }
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    const cellM = new THREE.MeshPhysicalMaterial({ map: tex, roughness: 0.14, metalness: 0.25, clearcoat: 1, clearcoatRoughness: 0.05 }); cellM.name = 'solar-glass-cells'; cellM.userData.txSurface = false;
+    const frameM = sm('panel-frame-anodised-brushed-metal', 0xc3c7d0, 0.3, 0.85);
+    const camL = pr.worldToLocal(R.camera.position.clone()), yawCam = Math.atan2(camL.x, camL.z);
+    const P = new THREE.Group(); P.rotation.order = 'YXZ'; P.rotation.y = yawCam + PANEL_TURN; P.rotation.x = -0.5;
+    const yP = H - 0.3, off = r + 0.07; P.position.set(Math.sin(P.rotation.y) * off, yP, Math.cos(P.rotation.y) * off); P.translateX(-PANEL_SLIDE); pr.add(P);
+    const q = new THREE.Mesh(new THREE.PlaneGeometry(pw - 2 * FB + 0.004, ph - 2 * FB + 0.004), cellM); q.position.z = 0.006; q.userData.txBevel = false; P.add(q);
+    rb(pw - 0.01, ph - 0.01, 0.006, 0.002, M.back, 0, 0, -0.008, P);
+    for (const s2 of [-1, 1]) { rb(pw, FB, FD, 0.005, frameM, 0, s2 * (ph - FB) / 2, 0, P); rb(FB, ph - 2 * FB + 0.002, FD, 0.005, frameM, s2 * (pw - FB) / 2, 0, 0, P); }
+    rb(0.12, 0.08, 0.024, 0.006, M.jbox, 0, ph * 0.2, -0.024, P);
+    for (const y of [-ph * 0.28, ph * 0.28]) rb(pw - 0.08, 0.03, 0.022, 0.004, M.rail, 0, y, -0.03, P);
+    /* the clamps: two stainless bands on the pole, a strut from each to the panel's back rail */
+    P.updateMatrix();
+    for (const y of [-ph * 0.28, ph * 0.28]) { const pb = new THREE.Vector3(PANEL_SLIDE, y, -0.04).applyMatrix4(P.matrix);   /* the back rail just behind the pole */
+      const t = new THREE.Mesh(new THREE.TorusGeometry(r + 0.004, 0.006, 8, 28), M.strap); t.rotation.x = Math.PI / 2; t.position.y = pb.y; pr.add(t);
+      const bk = new THREE.Mesh(new THREE.CylinderGeometry(r + 0.006, r + 0.006, 0.03, 24), M.strap); bk.position.y = pb.y; pr.add(bk);
+      const a0 = new THREE.Vector3(Math.sin(P.rotation.y) * r, pb.y, Math.cos(P.rotation.y) * r);
+      const st = rb(0.022, 0.022, a0.distanceTo(pb) + 0.01, 0.004, M.strap, 0, 0, 0, pr); st.position.copy(a0).lerp(pb, 0.5); st.lookAt(pr.localToWorld(pb.clone()));
+      const bt = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.01, 6), M.bolt); bt.position.set(a0.x * 1.25, pb.y + 0.018, a0.z * 1.25); pr.add(bt); }
+    const qP = CH.project(THREE, R, (() => { const v = new THREE.Vector3(0, -ph / 2, 0).applyMatrix4(P.matrix); pr.localToWorld(v); return [v.x, v.y, v.z]; })());
+    console.error('FRAME01 panel bottom edge at ' + qP.map(Math.round));
+    const qR = CH.project(THREE, R, (() => { const v = new THREE.Vector3(pw / 2, -ph / 2, 0).applyMatrix4(P.matrix); pr.localToWorld(v); return [v.x, v.y, v.z]; })());
+    console.error('FRAME01 panel right low corner at ' + qR.map(Math.round));
+    if (qR[0] > 520 && qR[1] > 150) throw new Error('the panel reaches under the headline');
+    if (!(qP[1] > 60 && qP[1] < 420)) throw new Error('the panel is not in frame above the head: ' + qP[1]); }
+
+  /* the parkway turf, blade by blade: St. Augustine and taller dry bermuda heads, kept off the footing */
+  { const rr = CH.rng(121616), blade = new THREE.ConeGeometry(0.008, 1, 4, 1); blade.translate(0, 0.5, 0);
+    const greenM = new THREE.MeshStandardMaterial({ name: 'grass-blade-turf', color: 0x8fb046, roughness: 0.85 });
+    const dryM = new THREE.MeshStandardMaterial({ name: 'grass-blade-dry', color: 0xc9b06a, roughness: 0.9 });
+    const mk = (mat, n, hMin, hMax) => { const im = new THREE.InstancedMesh(blade, mat, n), q = new THREE.Object3D(); let k = 0;
+      while (k < n) { const u = -3 + rr() * 34, v = POLE_V + (rr() - 0.5) * (PARKWAY - 0.08);
+        if (Math.hypot(u, v - POLE_V) < 0.3) continue;
+        const p = Wp(u, 0.03, v); q.position.set(p[0], p[1], p[2]); q.rotation.set((rr() - 0.5) * 0.7, rr() * 6.28, (rr() - 0.5) * 0.7);
+        const h = hMin + rr() * (hMax - hMin); q.scale.set(1, h, 1); q.updateMatrix(); im.setMatrixAt(k++, q.matrix); }
+      im.castShadow = true; im.receiveShadow = true; im.userData.txBevel = false; R.scene.add(im); return im; };
+    mk(greenM, 26000, 0.04, 0.1); mk(dryM, 700, 0.1, 0.2); }
+
+  TXT.weather(R, { grime: 0.3, height: 0.5, mottle: 0.08 });
+
+  CH.follow();
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { sel: '.hook, .dek', a: 0.36, fade: 170 });
+  CH.seat(cx, { sel: '.src', a: 0.5, fade: 70 });
+  CH.seat(cx, { sel: '.tx-site', a: 0.45, fade: 70 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.26, height: 170 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

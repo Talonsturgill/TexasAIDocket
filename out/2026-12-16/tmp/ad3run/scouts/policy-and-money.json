@@ -1,0 +1,37 @@
+{
+  "beat": "policy-and-money",
+  "findings": [
+    {
+      "headline": "Round Rock police stopped using Flock Safety license plate reader cameras on December 3rd.",
+      "what_happened": "The Round Rock Police Department announced it is ending all use of Flock Safety automated license plate reader technology, effective immediately, after an evaluation of its program. Chief Allen Banks cited the expiring grant-funded contract, fewer participating agencies and license plate reader bills pending in the Legislature. The city says part of its Flock camera network was paid for by a grant from the Motor Vehicle Crime Prevention Authority, a division of the Texas Department of Motor Vehicles.",
+      "who_decided": "Round Rock Police Department (Police Chief Allen Banks)",
+      "when": "2026-12-03",
+      "where": {"counties": ["Williamson"], "statewide": false, "ercot": false},
+      "quote": "I have made the decision to discontinue all of the Department's use of Flock Safety technology effective immediately.",
+      "url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "Round Rock was one of the largest local Flock networks still running in Central Texas, so drivers on its arterial roads are no longer photographed by city plate readers, and a state grant program paid for part of that network.",
+      "unverified": [
+        "The fetch tool would only return the city release in excerpts. The quote above came back intact, and the camera-count sentence came back partial: \"30 of the 63 Flock ALPR cameras were funded through a grant from the Motor Vehicle Crime Prevention Authority\". Check both against the page before publishing.",
+        "Whether the cameras have been physically removed is not stated in what was read.",
+        "KUT (https://www.kut.org/crime-justice/2026-12-04/round-rock-police-tx-flock-cameras-abandons-use, fetched) confirms the Thursday announcement. The Texas Tribune (https://www.texastribune.org/2026/12/16/texas-flock-cameras-reporter-requests-images/, fetched) writes 'Before Round Rock ended its Flock contract Dec. 3' and reports that Round Rock later disciplined a lieutenant over a records release. That is a possible second-day angle and was not verified against a city source.",
+        "Counter-image: the release says the cameras helped find missing persons, recover stolen vehicles and solve cases. That is the department's claim. No outcome data was checked."
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas attorney general artificial intelligence December 2026",
+    "Texas Department of Information Resources AI December 2026",
+    "Texas interim hearing artificial intelligence committee December 2026",
+    "Texas city council Flock cameras vote December 2026",
+    "Paxton AI investigation settlement December 2026",
+    "Texas AI contract awarded December 2026 Army Futures Command OR state agency AI procurement",
+    "Round Rock Flock contract ended December 3 police",
+    "Texas AI news December 2026 police surveillance OR attorney general OR TRAIGA OR Cyber Command (extended)",
+    "texastribune.org WP REST search: artificial intelligence; Flock; AI after 2026-11-30 (pages 1 to 3); artificial intelligence bill after 2026-11-25",
+    "fetched dir.texas.gov/news (no December 2026 items, no AI items)",
+    "texasattorneygeneral.gov/news returned HTTP 402, not read"
+  ]
+}

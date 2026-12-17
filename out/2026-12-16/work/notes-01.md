@@ -86,3 +86,23 @@ Renders: b0 baseline r2 look; b1 new camera, qa FAIL (oak edge through dek at y 
 b3 catchlight, qa pass 0 fails 3 warns (FRAME01 logs, SKY IN FRAME), value_register ok (near black 0.118, grey mid 0.003,
 vivid 0.754). Self score 8.3.
 Still weak: the battery box and straps above the head read as an ambiguous dark block at the top edge; sedan headlamps soft.
+
+## Flow repair (art director, one change: the camera head), 2026-12-17
+
+Backup: out/2026-12-16/tmp/keep/slide-01.pre-flow.html. Renders in out/2026-12-16/work/flow-01 (9 renders, 1 debug in tmp/flow01/dbg).
+- Lens: the dome is gone. Flat glass (CircleGeometry, CH.accentMat()) recessed 7 mm inside an open satin black hood (txBevel off so the
+  surface pass never caps it), a black bezel ring with a thin metal lip, a dark retainer ring (polygonOffset), an optics veil on top
+  (polygonOffset) with a bright core, one element ring and a sheen. The veil carries LENS_TRIM (168,143,134 at 0.5) because the grade
+  pushed the bare accent glass to Lab 16 off #E0956A; trimmed it lands at about 6 Lab. Hood inner wall emissive accent 0.6.
+  Glow sprite (0.34) now 22 mm BEHIND the glass along the real lens axis: the old code used the marker's +Z (which is head -Y),
+  so the sprite sat below the lens and cut the glass into a two-tone diagonal. Coral specular sprite 0.016 on the glass.
+- CAM_D 1.3 -> 0.92 and GR 0.038 so the lens holds the accent floor on its own (thumb 293 px, 0.0050; before, 221 of the 0.0046
+  were the salmon limestone house, only 48 the lens).
+- Panels: kit pole-top panels and battery box removed (they read as dark slabs). One framed panel: anodised aluminium frame bars,
+  blue violet 6x10 cell field under clearcoat, backsheet, rails, junction box, two stainless band clamps + struts on the pole,
+  face tipped up 0.5 rad, turned PANEL_TURN 0.55 off the camera, slid PANEL_SLIDE 0.22 left. Code throws if it reaches the headline.
+- Off the gold: centre line 0xc4cc78 (muted), sedan v-lens/v-drl/v-amber -> one cool white LED material, both ranch houses
+  color #EDE6D6. Measured: zero thumb pixels within 12 Lab of #E0956A outside the lens.
+Gates (scratch run tmp/flow01/run): layout_check --require exit 0 (accent 0.0050, detail 0.37); print_ban clean; SKY IN FRAME
+printed; value_register ok (near black 0.118, grey mid 0.003, vivid 0.720). Copy unchanged.
+Still weak: the panel is cropped hard at the top left corner; the lens reads a muted peach rather than hot, because the accent is muted.

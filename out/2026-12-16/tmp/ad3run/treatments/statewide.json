@@ -1,0 +1,146 @@
+{
+  "lens": "ONE CITY IN A STATEWIDE TURN",
+  "tone": "watch",
+  "tone_why": "Not explainer (last deck). One watch in the last seven, so a second is allowed. The deck's subject is literally a watching machine going dark, and its last two frames are things to watch next (Kyle votes in May, five bills in January). v2watch is violet over rose with a coral key, never black.",
+  "concept": "Round Rock switched off the plate reader on its corner, and every time the deck pulls back, more of Texas is switching too, while the chief's own three reasons stay his own.",
+  "why_this_story_this_way": "A single city's press release reads as local news until you see the ring around it: seven neighbours, a governor's pause, a comptroller's ban, five bills. The deck widens in rings from one pole to the state and comes back to the same pole, so the reader feels the turn without the deck ever drawing a line from the state's actions into the chief's decision. City things are cut in Austin chalk limestone and state things in Capitol Sunset Red granite, and the two materials never touch, which is the honesty rule made visible.",
+  "causation_guard": "Round Rock's reasons are only ever the chief's three (c64). The state rail (c77, c80, c81, c88 to c91) and the city rail never join in any frame. No arrow, cable, tube or path runs from a state object to a Round Rock object. c89's scope (Comptroller grants only, future grants) is carried word for word. KUT's 'because of backlash' (c67) is attributed to KUT and never applied to Round Rock.",
+  "spine": [
+    "1 COVER. One Flock reader on a Round Rock arterial, lens dark. Opens the question: why would a department that has read plates since 2010 switch all of it off?",
+    "2 THE NETWORK. 63 cameras, 30 of them paid by a state grant. The city's system already had the state inside it.",
+    "3 THE ANSWER. The chief's own three reasons, in his own order. The cover's question is paid off here and nowhere else.",
+    "4 THE FIRST RING. The neighbours. Seven Central Texas towns ended Flock, Austin ended it last year, Kyle covered its cameras.",
+    "5 THE SECOND RING. The money. A $1 insurance fee turned into a statewide network on Texas roads.",
+    "6 THE STATE TURN. The Governor's pause in August, the Comptroller's ban on October 13th, Round Rock's December 3rd, on two rails that never join.",
+    "7 NOT EVERYWHERE OFF. Kyle's hooded cameras wait for a May referendum, and DPS still runs Flock on some state roads.",
+    "8 THE NEXT DECISION. Five bills filed for January, one of them would bar police use altogether.",
+    "9 CLOSE. Back at the same pole, from behind. Its solar panels face south toward Austin, where the next call gets made. Ends on a debatable question: should a city's choice or the Capitol's settle it?"
+  ],
+  "beats": [
+    {
+      "slide": 1,
+      "feel": "a small unease. Something on a familiar street corner has been switched off, and nobody said why yet",
+      "know": "Round Rock police ended all use of Flock, effective immediately, on December 3rd",
+      "claim_ids": ["c52", "c53", "c56", "c65"],
+      "figure": "since 2010 (c53), carried as a raised date band on the pole's breakaway base, and December 3rd on the accent pill",
+      "picture": "v2watch outdoor world, TXT.sky(R, TXT.V2_WORLD.watch), TXT.ground asphalt. K.make('plate_reader', { state: 'off', ir: false, yaw: 0.5, footing: true, seed: 3 }) at a crosswalk corner, K.make('crosswalk', { n: 6, wear: 'worn' }), K.make('road', { lanes: 4, sidewalk: true }), K.make('streetlight') just lit behind, K.make('sedan', { color: 0xd9d2c4 }) passing at the far lane soft in depth, K.make('live_oak', { height: 8 }) at frame edge. TXT.contact on pole and car, TXT.weather grime 0.3. Camera 1.1 m high, 3.2 m from the pole, 28 mm, looking up three quarter so the pole and both solar panels fill two thirds of the height against the rose sky. Type seats top left in the violet zenith."
+    },
+    {
+      "slide": 2,
+      "feel": "this was a real system, and half of it was paid for by the state",
+      "know": "30 of the 63 Flock cameras were funded by a Motor Vehicle Crime Prevention Authority grant, a TxDMV division. Data was kept seven days",
+      "claim_ids": ["c54", "c62", "c57", "c74"],
+      "figure": "63 pole caps, 30 in galvanized grant metal and the remaining count (computed 63 minus 30) in city black powder coat; seven day retention as a pill",
+      "picture": "TXBENCH.relief, plan view under the chassis key via TXLOOK.reliefLight. A slab of Austin chalk limestone (albedo #EDE6D6, rough) milled with 63 round sockets on a grid whose rows and columns are computed from 63 in code. Each socket holds a pole cap 14 mm proud (height function), the 30 grant caps brushed galvanized (high specular), the city caps satin black. Cast shadows lean one way off every cap. Order: the grant caps fill from top left so the split reads as one block. Type seats in a right side column on bare limestone the grid leaves open."
+    },
+    {
+      "slide": 3,
+      "feel": "a measured, administrative call, made by a named person",
+      "know": "Chief Allen Banks named three reasons: the grant funded contract expiring, fewer participating agencies, ALPR bills filed in the Legislature",
+      "claim_ids": ["c61", "c64", "c55"],
+      "figure": "three, counted in code from c64's list, drawn as three tabbed pages on the lectern",
+      "picture": "TXT.interior({ w: 10, d: 8, h: 3.6, floor: 'carpet', window: 'right', light: 0.8 }) as a bright police press room in rose window light, never a dark room. K.make('podium', { seal: true }), K.make('seal_plaque', { finish: 'bronze' }) on the back wall, K.make('flags_pair'), K.make('public_seating', { rows: 3 }) empty in front. K.make('person', { role: 'official', pose: 'read', shirt: 0x1f2a44, hands: true }) seen over his right shoulder at 0.9 m, head turned down to the pages so the face never carries the frame. Three statement pages on the book stop, each with a raised tab, no legible text. Camera 1.6 m high behind and right, 35 mm. Type seats left on the wall plane."
+    },
+    {
+      "slide": 4,
+      "feel": "the ring. It is not one city",
+      "know": "KUT reports Pflugerville, Bastrop, Taylor, Hutto, Manor, Sunset Valley and Elgin recently chose to end Flock. Austin ended it last year. Kyle covered its cameras until a May referendum",
+      "claim_ids": ["c66", "c67", "c68", "c69"],
+      "figure": "the count of named towns, computed in code from c67's list, plus Round Rock, Austin and Kyle placed at their gazetteer coordinates",
+      "picture": "TXBENCH.relief map, plan view. Real boundaries from assets/geo/tx-counties.topo.json via TXGeo (Williamson, Travis, Bastrop, Hays, Lee, Burnet and Caldwell) as raised slabs 6 mm apart in height steps, Austin chalk limestone for the Edwards side and a deep Blackland clay umber (#5A3E2E, never black) east of the I-35 line, the county seams milled. Places from assets/geo/tx-places.json as pole cap studs 10 mm proud. Every town that ended Flock carries the dusk gold cap; Round Rock's stud twice the diameter; Kyle's stud wrapped in a hood relief (a softer, lumpier height). Labels are DOM accent pills tied to studs. Type seats top right over Lee County's open slab."
+    },
+    {
+      "slide": 5,
+      "feel": "scale. A dollar on every policy became a network you drive past",
+      "know": "The Tribune reports a 2023 $1 auto insurance increase, of which a state agency devoted at least $30 million to at least 3,200 Flock cameras on Texas roads",
+      "claim_ids": ["c82", "c83", "c84", "c86", "c87"],
+      "figure": "$1, at least $30 million, at least 3,200, each in its own source's wording (c83 says at least, c78 says about, never mixed)",
+      "picture": "v2watch world at dusk, a drone height high oblique (45 m up, 50 mm) down a divided highway K.make('highway', { lanes: 3, embank: true }) running away to a rose horizon, Blackland prairie fields either side via TXT.ground grass and TXT.scatter grass. A file of K.make('plate_reader', { state: 'on', seed: i }) along the outside shoulder, receding at a spacing set in code, headlight streaks from K.make('pickup'), K.make('suv') and K.make('semi_truck'). The number of poles drawn is illustrative and the dek says so (the deck's one 'drawn to illustrate'). Figures as three neutral tone pills in the sky. No accent: nothing here was stopped."
+    },
+    {
+      "slide": 6,
+      "feel": "the state turned, on its own timeline",
+      "know": "The Governor ordered state agencies to pause Flock funding in August. The Comptroller banned its grant money for Flock on October 13th, future grants only. Round Rock ended its contract December 3rd. Two rails, never joined",
+      "claim_ids": ["c80", "c81", "c77", "c88", "c89", "c90", "c91", "c74"],
+      "figure": "a measured month scale, tick spacing computed from the dates in Python, with August, October 13th and December 3rd at their true positions",
+      "picture": "THE HARDEST FRAME. TXBENCH.relief, plan. Two bars across the frame on a violet tone ground (TXLOOK.sky2d watch): the upper bar polished Sunset Red granite (#9A3B2A, high specular, fine grain albedo) for the state rail, the lower bar Austin chalk limestone for the city rail, a milled channel 20 mm deep between them that nothing crosses. Month ticks cut 3 mm deep across both bars at computed positions. Dusk gold inlays 4 mm proud at the pause, the ban and December 3rd. Cast shadows from the inlays and the bar edges. DOM type labels each inlay above its own rail. Type seats in the lower third below the limestone bar."
+    },
+    {
+      "slide": 7,
+      "feel": "not everywhere is off. Some places are waiting, and the state still runs its own",
+      "know": "Kyle agreed to cover its cameras until a referendum next May. DPS still operates Flock cameras on some state owned roads",
+      "claim_ids": ["c68", "c69"],
+      "figure": "next May, on an accent pill tied to the hood's zip tie",
+      "picture": "A macro at 0.6 m, 85 mm, of the plate_reader camera head (K.make('plate_reader', { part: 'head' }) if the model exposes it, else the full model cropped) under NEW KIT DETAIL lens_hood: a black polyethylene bag 0.45 x 0.35 m drawn over the housing as a cloth shell with creases, cinched by a dusk gold zip tie with its tail. Behind, a Hays County street at dusk fully out of focus, streetlight bokeh and the edge of one solar panel catching the rose sky. Key from the low right so the bag's creases read. Type seats lower left on the bokeh."
+    },
+    {
+      "slide": 8,
+      "feel": "the next decision belongs to the Legislature",
+      "know": "As of December 4th lawmakers had filed five plate reader bills for the January session. One, by Austin and Round Rock Rep. John Bucy, would outlaw police use altogether",
+      "claim_ids": ["c70", "c71", "c72", "c73"],
+      "figure": "five bills, the count from c70 drawn exactly",
+      "picture": "TXT.interior committee room in warm window light, K.make('hearing_dais', { seats: 7, curve: 14, mics: true, plates: true }) seen along its walnut ledge at 0.45 m above the wood, 40 mm. Five filed bills as NEW KIT MODEL bill_jacket (0.216 x 0.279 m, a 4 mm card cover over a 12 mm block of leaves, a top tab, a binder clip) standing in a staggered fan against a gooseneck mic base. Four tabs in tone neutral, one tab dusk gold for the bill that would bar use. No legible text. The ledge's grain and the mic chrome carry the craft. Type seats top over the soft back wall. Labelled illustrative in the dek."
+    },
+    {
+      "slide": 9,
+      "feel": "the question has moved down the road",
+      "know": "Round Rock's network is shut down. Kyle votes in May. The bills come up in January. Debatable close: whose call should this be, the city's or the Capitol's?",
+      "claim_ids": ["c75", "c70", "c68", "c79"],
+      "figure": "January and May on two tone pills set on the horizon over Austin",
+      "picture": "BOOKEND to the cover, reversed. The same plate_reader seed and corner, now from behind and above at 4.2 m (a bucket truck's view, 24 mm), its two solar panels in the foreground filling the lower half, tilted south. Down the arterial and over the prairie the K.make('city_skyline', { city: 'austin', dusk: true, lit: true }) on the far horizon with its domed silhouette catching the last coral light. K.make('pickup') waiting at the light below, its tail lamps lit. Type seats in the upper sky above the skyline."
+    }
+  ],
+  "frames": [
+    {"slide": 1, "layout": "FULL_BLEED", "subject": "one Flock plate reader pole (4.35 m) on a Round Rock crosswalk corner, sedan passing", "hero_state": "whole, lens dark, solar panels catching rose sky, from a low three quarter camera at 1.1 m", "render": "txthree", "bleeds": ["left", "right", "bottom"]},
+    {"slide": 2, "layout": "GRID", "subject": "63 pole caps milled into an Austin chalk slab, 30 galvanized and the rest black", "hero_state": "the reader reduced to its cap, counted, in plan relief", "render": "txbench", "bleeds": ["left", "bottom"]},
+    {"slide": 3, "layout": "OBJECT_AND_CAPTION", "subject": "the chief at a press room podium over his shoulder, three tabbed pages, empty seating", "hero_state": "absent from view, the decision in hand", "render": "txthree", "bleeds": ["right", "bottom"]},
+    {"slide": 4, "layout": "MAP", "subject": "Central Texas county relief with Round Rock, Austin, Kyle and the seven named towns as studs", "hero_state": "the reader's cap become a map pin, dusk gold where a town stopped", "render": "txbench", "bleeds": ["left", "right", "top", "bottom"]},
+    {"slide": 5, "layout": "SPLIT_HORIZON", "subject": "a divided highway from 45 m with a file of plate readers on its shoulder at dusk", "hero_state": "many, live, receding", "render": "txthree", "bleeds": ["left", "right", "bottom"]},
+    {"slide": 6, "layout": "DIAGRAM", "subject": "a granite state rail and a limestone city rail on a measured month scale, a channel between", "hero_state": "the stops as three inlays, never joined", "render": "txbench", "bleeds": ["left", "right"]},
+    {"slide": 7, "layout": "CLOSE_CROP", "subject": "the reader's camera head under a black bag and a dusk gold zip tie, Kyle street bokeh", "hero_state": "hooded, waiting", "render": "txthree", "bleeds": ["right", "top", "bottom"]},
+    {"slide": 8, "layout": "DOCUMENT", "subject": "five filed bills fanned on a committee dais ledge by a gooseneck mic", "hero_state": "absent, the next decision as paper", "render": "txthree", "bleeds": ["left", "bottom"]},
+    {"slide": 9, "layout": "FULL_BLEED", "subject": "the cover's pole from behind and above, panels facing south, Austin skyline on the horizon", "hero_state": "whole, off, seen from the other side", "render": "txthree", "bleeds": ["left", "right", "bottom"]}
+  ],
+  "hero_object": "Flock's plate_reader, the kit model drawn to the published Falcon spec, as a changing motif: dark on its pole, a counted cap, a map stud, a file on a highway, a hooded head, and the same pole from behind. Round Rock's limestone and the state's Sunset Red granite carry the second motif.",
+  "material_and_rig": "Spatial frames: v2watch world (violet zenith, rose horizon, coral key), PBR from the kit's own finishes (black powder coat pole, galvanized breakaway base, glass over silicon cells on the panels with real reflection, worn thermoplastic crosswalk). Interiors lit by a rose window key, never dark. Reliefs: TXLOOK.sky2d watch ground under TXLOOK.reliefLight, Austin chalk limestone albedo #EDE6D6 rough and low specular, Sunset Red granite #9A3B2A polished with grain, Blackland clay #5A3E2E matte, galvanized caps high specular, inlays proud 4 mm so they cast.",
+  "accent": "#E0956A (dusk_gold). Its one meaning: a Texas decision to stop Flock. Carried on frames 1 (the December 3rd pill on the dark lens), 4 (the caps of towns that stopped), 6 (the three stop inlays), 7 (the zip tie on Kyle's hood), 8 (the tab on the bill that would bar use). Never on money, never on a live camera.",
+  "continuity_devices": [
+    "MOTIF_EVOLUTION: the plate_reader changes state frame by frame (dark, counted, pinned, multiplied, hooded, seen from behind)",
+    "CAMERA_MOVE in rings: street corner, city network, the neighbours, the state's roads, the state's calendar, then back to the corner",
+    "MATERIAL CODE: everything the city owns is Austin chalk limestone, everything the state owns is Capitol Sunset Red granite, and the two never touch (the causation guard drawn)",
+    "BOOKEND: frame 9 is frame 1's pole and corner from the reverse angle"
+  ],
+  "visual_system": {
+    "structure": "Rings. Three city frames, a ring of neighbours, two state frames, two frames of what is still open, and the return. Each frame puts one subject at half the frame or more and lets its own sky, wall or bare slab make the quiet for the type, which moves to a new seat every frame (top left, right column, left wall, top right, sky, lower third, lower left, top, upper sky).",
+    "techniques": [
+      "1 worm's eye three quarter object portrait in a lit outdoor world",
+      "2 counted plan relief, two metals in one milled slab",
+      "3 over the shoulder interior with the person's hands carrying the subject",
+      "4 cartographic relief from committed county geometry, studs at gazetteer coordinates",
+      "5 high oblique aerial with receding repetition (illustrative count labelled)",
+      "6 measured two rail timeline relief, tick spacing computed from dates",
+      "7 shallow focus macro of a covered object",
+      "8 low raking ledge shot of a counted document set",
+      "9 reverse angle bookend over a far skyline"
+    ],
+    "palette": "Williamson County's own ground: Austin chalk and Edwards limestone where Round Rock sits on the Balcones line, the black clay of the Blackland Prairie east of I-35 rendered as deep umber, live oak and juniper green at the edges, and Capitol Sunset Red granite for the state, all under v2watch violet and rose.",
+    "world": "Bespoke, one per slide. Spatial outdoor frames stand in v2watch dusk (violet over rose, coral key) because the deck is a watch story told at the hour streetlights come on and a solar camera would be running on battery. Interiors take a rose window key. Reliefs take the chassis key on TXLOOK.sky2d watch.",
+    "camera": "Perspective throughout except the three plan reliefs. The view changes on purpose every frame: 1.1 m worm's eye, plan, 1.6 m over the shoulder, plan map, 45 m aerial, plan diagram, 0.6 m macro, 0.45 m ledge, 4.2 m reverse high."
+  },
+  "audition": {
+    "cover": "slide 1, the dark reader on its corner",
+    "evidence": "slide 6, the two rail timeline relief, the hardest planned frame (it must read at 432 px as stone, not as a chart, and it must make the unjoined rails legible)",
+    "close": "slide 9, the reverse angle toward Austin"
+  },
+  "the_one_image": "Slide 9. From behind and above a switched off Round Rock plate reader, its two solar panels fill the lower frame tilted south, and down the darkening arterial the Austin skyline stands on a coral horizon where the next decision waits.",
+  "risks": [
+    "Sequence can imply cause. A reader may read frames 5 and 6 as why Round Rock stopped. The guard is the material code, the unjoined rails, c64 on frame 3 only, and a frame 6 dek that names the chief's reasons as his own.",
+    "The plate_reader's state, part and ir options are unverified for 'off' and 'head'. If the head can't be isolated, frame 7 crops the full model, and the hood is a NEW KIT DETAIL that could read as a garbage bag blob unless it carries creases, a cinch and a contact shadow.",
+    "Dusk gold accent sits close in hue to the coral key and the granite. Keep the key rose rather than orange and make accent parts emissive or proud so they separate. Measure it at 432 px.",
+    "Frames 1 and 9 share the pole and could fail distinct_check. The reverse angle, height and lens differ by design. Check the pair early.",
+    "Frame 4's map relief has ten small places in a small region. Studs may be unreadable at 432 px. Crop tight to the counties named and let DOM pills do the naming.",
+    "Frame 5 borders the October 1st deck's $1 fee story. It stays one frame, a picture of roads, not the fee's mechanics.",
+    "Frame 3's person is a kit figure and judges punished mannequin faces on December 9th. The over the shoulder angle keeps the face out of the frame and the hands and pages in it.",
+    "Frame 8 is paper on wood, the register that scored weakest on December 9th. The ledge, mic chrome and raked light have to carry it, and the bill jacket is new geometry."
+  ]
+}

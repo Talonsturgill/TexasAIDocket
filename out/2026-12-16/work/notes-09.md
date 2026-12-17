@@ -100,3 +100,16 @@ vivid 0.852, near black 0.204). Self score 7.6.
 - The far lens reads at 432 now as a gold point with a warm halo, but it is still a small target in the right third.
 - The near pole's base flange is pale lilac (kit material); the contact shadow is soft and reads mainly at full size.
 - The lower right road remains a large quiet violet field.
+
+# FLOW REPAIR (flow critique: legend as white barcode bars at 432; flat pink and violet shoulder bands with hard seams)
+Backup: out/2026-12-16/tmp/keep/slide-09.pre-flow.html. Render dir out/2026-12-16/work/flow-09.
+- Legend: the letter blocks are gone. ROUND ROCK (main panel) and CITY LIMIT (sub panel) set as canvas textures in Archivo 600
+  semi condensed, shrunk to fit 0.92 of the panel; colour a lamp side to cream gradient (236 to 190), emissive 0.12 via
+  emissiveMap, alphaTest, polygon offset. Reads crisply at 432, not blown.
+- Shoulder: 1.5 m chip seal canvas tile (plum speckle, oil patches) with bumpMap.
+- Gravel: 2.4 m tiled canvas of shaded stones (lit face, violet shadow) on a fines bed, ribbon widened 0.3 m onto the shoulder
+  and 0.8 m into the grass, ragged sine edges with loose spill, alphaTest 0.5; right side mirrored. Near pole raised to y 0.036.
+- 1 failed render (legend overflow check threw), 1 good render.
+- Gates: value_register ok (L* 27.1, grey mid 0.008, vivid 0.866, near black 0.173); layout_check --require exit 0 on a scratch
+  run (out/2026-12-16/tmp/f09/run): slide 9 detail 0.40, accent 0.0030; print_ban clean; render prints SKY IN FRAME.
+- Still weak: the nearest stones read a little like flat coins at full size; the far lens is still a small target.

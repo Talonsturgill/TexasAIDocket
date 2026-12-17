@@ -1,0 +1,1028 @@
+{
+ "claims": [
+  {
+   "id": "c40",
+   "text": "Amazon says it is testing the robots in real world environments through small scale experiments in Austin.",
+   "quote": "We’re currently testing this technology in real world environments via small-scale experiments in Austin, Texas.",
+   "url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Apostrophe in We’re reported as U+2019 on two separate fetches; matches the ledger.",
+   "record_claim": "tx-2026-0426-c1"
+  },
+  {
+   "id": "c41",
+   "text": "The robots work alongside Delivery Associates and carry packages from delivery vehicles to the customer's doorstep.",
+   "quote": "The robots work alongside Delivery Associates, carrying packages from delivery vehicles to customers",
+   "url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Quote stops before the possessive apostrophe in customers' doorsteps because the tool reported its glyph inconsistently. The ledger records it as straight.",
+   "record_claim": "tx-2026-0426-c2"
+  },
+  {
+   "id": "c42",
+   "text": "Amazon acquired RIVR, a physical AI and robotics company, earlier this year.",
+   "quote": "Earlier this year, we acquired RIVR, a physical AI and robotics company focused on collaborative technology",
+   "url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "The sentence ends 'that can help with doorstep delivery.' (fetched as a separate piece).",
+   "record_claim": "tx-2026-0426-c3"
+  },
+  {
+   "id": "c43",
+   "text": "Amazon Safety Ambassadors closely supervise the robots during the evaluations.",
+   "quote": "this collaborative technology operates under the close supervision of Amazon Safety Ambassadors",
+   "url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "The sentence continues ', who monitor the robot and ensure safety during testing.' (fetched as a separate piece).",
+   "record_claim": "tx-2026-0426-c4"
+  },
+  {
+   "id": "c44",
+   "text": "Customers who prefer not to receive robot deliveries during the tests can opt out through customer service.",
+   "quote": "Customers who prefer not to receive deliveries involving robots during these tests can opt out by contacting our customer service team.",
+   "url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Fetched in two pieces that join at 'contacting' / 'our customer service team.'; matches the ledger exactly.",
+   "record_claim": "tx-2026-0426-c5"
+  },
+  {
+   "id": "c45",
+   "text": "Amazon says it is too early to know what the tests will teach it.",
+   "quote": "While it is too early to know what we’ll ultimately learn",
+   "url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "record_claim": "tx-2026-0426-c6"
+  },
+  {
+   "id": "c46",
+   "text": "Amazon says it has been putting robotics and AI into its operations and delivery network for more than a decade.",
+   "quote": "For more than a decade, we’ve been integrating robotics and AI into our operations and delivery network.",
+   "url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "record_claim": "tx-2026-0426-c7"
+  },
+  {
+   "id": "c47",
+   "text": "Amazon calls building robots that handle sidewalks, stairs, weather and changing outdoor settings a significant technical undertaking.",
+   "quote": "navigate sidewalks, stairs, weather, and ever-changing outdoor environments represents a significant technical undertaking",
+   "url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "The sentence goes on, after an em dash, to 'one that requires years of development.'",
+   "record_claim": "tx-2026-0426-c8"
+  },
+  {
+   "id": "c48",
+   "text": "Amazon says that at a stop with several deliveries a robot could handle one drop-off while the Delivery Associate handles another.",
+   "quote": "a robot could handle one drop-off, while the DA simultaneously manages another",
+   "url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "record_claim": "tx-2026-0426-c9"
+  },
+  {
+   "id": "c49",
+   "text": "Amazon says a Delivery Associate could send the robot to the door and stay in the vehicle to organize packages for the next stop.",
+   "quote": "while they stay in the vehicle and organize packages for the next stop",
+   "url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "The sentence opens 'Or, a DA could deploy the robot to the customer’s door at the current stop,'. The tool reported that apostrophe as straight once and curly once, so the quote starts after it.",
+   "record_claim": "tx-2026-0426-c10"
+  },
+  {
+   "id": "c50",
+   "text": "Amazon says it is deliberately going slowly with the robots.",
+   "quote": "We’re intentionally taking our time to get this right.",
+   "url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "record_claim": "tx-2026-0426-c11"
+  },
+  {
+   "id": "c51",
+   "text": "Amazon published the announcement on December 7th, 2026.",
+   "quote": "Published: December 07, 2026",
+   "url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Byline 'Amazon Staff'. On-page headline: 'Innovating the delivery experience with new, collaborative technology'.",
+   "record_claim": "tx-2026-0426-c12"
+  },
+  {
+   "id": "c1",
+   "text": "Supply Chain Dive reports that Amazon ended field tests of Scout, its earlier autonomous delivery robot, in 2022.",
+   "quote": "Amazon ended field tests of its autonomous delivery robot Scout in 2022",
+   "url": "https://www.supplychaindive.com/news/amazon-tests-robots-in-texas-that-can-assist-delivery-drivers/876815/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Published Dec. 10, 2026, by Max Garland. Two fetched pieces join at 'autonomous delivery' / 'robot Scout in 2022'."
+  },
+  {
+   "id": "c2",
+   "text": "Supply Chain Dive says the Scout tests ended because the robot fell short of what customers needed.",
+   "quote": "robot Scout in 2022 after it fell short of meeting customers",
+   "url": "https://www.supplychaindive.com/news/amazon-tests-robots-in-texas-that-can-assist-delivery-drivers/876815/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "The sentence ends with customers' needs; the tool reported a straight apostrophe, and the quote stops before it."
+  },
+  {
+   "id": "c3",
+   "text": "Supply Chain Dive reports that in a Veho trial in Austin a RIVR robot completed about 95% of its deliveries successfully, according to Veho's co-founder.",
+   "quote": "During the test, the robot completed about 95% of its",
+   "url": "https://www.supplychaindive.com/news/amazon-tests-robots-in-texas-that-can-assist-delivery-drivers/876815/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "medium",
+   "note": "Full passage, fetched as consecutive pieces: 'In 2025, Rivr conducted a trial program with parcel carrier Veho in Austin in which a robot shuttled packages from a delivery vehicle to a nearby destination. During the test, the robot completed about 95% of its deliveries successfully and required limited intervention, Veho co-founder and President Fred Cook said at the time.' A partner's statement relayed by a trade outlet, not a measured result."
+  },
+  {
+   "id": "c4",
+   "text": "FreightWaves reports Houston is among the new metro areas set to get DoorDash drone delivery with Wing.",
+   "quote": "The new metro areas to receive drone service are Houston, Cincinnati, Detroit, Michigan;",
+   "url": "https://www.freightwaves.com/news/doordash-and-wing-to-bring-drone-delivery-to-7-additional-cities",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "medium",
+   "note": "Article dated 'Tuesday, December 08, 2026'."
+  },
+  {
+   "id": "c5",
+   "text": "FreightWaves reports DoorDash plans to take its drone delivery to seven major cities in 2027.",
+   "quote": "DoorDash will expand the reach of its embryonic drone delivery service to seven major cities in 2027",
+   "url": "https://www.freightwaves.com/news/doordash-and-wing-to-bring-drone-delivery-to-7-additional-cities",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "medium"
+  },
+  {
+   "id": "c6",
+   "text": "FreightWaves reports DoorDash drone delivery with Wing already runs in Dallas-Fort Worth.",
+   "quote": "DoorDash drone delivery with Wing is currently live in Dallas-Fort Worth, Atlanta and Charlotte,",
+   "url": "https://www.freightwaves.com/news/doordash-and-wing-to-bring-drone-delivery-to-7-additional-cities",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "medium"
+  },
+  {
+   "id": "c7",
+   "text": "Memorial Hermann says its Texas Medical Center hospital is the first in the Houston area to perform an AI-supported robotic procedure for liver and kidney cancer.",
+   "quote": "Memorial Hermann-Texas Medical Center is the first hospital in the Houston area to perform a new artificial intelligence (AI)-supported, robotic-assisted procedure for patients with liver and kidney cancer.",
+   "url": "https://memorialhermann.org/about-us/newsroom/press-releases/new-robotic-platform-minimally-invasive-cancer-treatment",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-17",
+   "confidence": "medium",
+   "note": "Dateline 'HOUSTON (December 03, 2026)'. The first-in-Houston claim is the hospital's own. The release does not name the platform or say what the AI does."
+  },
+  {
+   "id": "c8",
+   "text": "Memorial Hermann says the first case took place on September 23rd.",
+   "quote": "The first case was took place on Sept. 23.",
+   "url": "https://memorialhermann.org/about-us/newsroom/press-releases/new-robotic-platform-minimally-invasive-cancer-treatment",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-17",
+   "confidence": "medium",
+   "note": "The release's own grammar ('was took place'), reproduced as found. No year is shown on the page, so the record should not add one."
+  },
+  {
+   "id": "c9",
+   "text": "UT Arlington reports its students built SocriaAI, a study tool that calls itself human-first.",
+   "quote": "Built by students for students, SocriaAI describes itself as a human-first AI tool.",
+   "url": "https://www.uta.edu/news/news-releases/2026/12/14/uta-students-build-ai-that-challenges-users-to-think",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "medium",
+   "note": "Dated 'Monday, Dec 14, 2026'. A student startup, not a university deployment."
+  },
+  {
+   "id": "c10",
+   "text": "The SocriaAI team is seeking funding to pay for running its AI platform.",
+   "quote": "is seeking funding to help cover the cost of operating the AI platform,",
+   "url": "https://www.uta.edu/news/news-releases/2026/12/14/uta-students-build-ai-that-challenges-users-to-think",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "medium"
+  },
+  {
+   "id": "c11",
+   "text": "The University of Houston says HPE is investing $10 million in the university.",
+   "quote": "HPE is making a $10 million investment in the University of Houston",
+   "url": "https://www.uh.edu/news-events/stories/2026/december/12092026-hpe-ai-investment.php",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Dated 'December 09, 2026'. The sentence continues after an en dash (U+2013)."
+  },
+  {
+   "id": "c12",
+   "text": "UH calls the HPE money the largest corporate cash gift in its history.",
+   "quote": "the largest corporate cash gift in University history",
+   "url": "https://www.uh.edu/news-events/stories/2026/december/12092026-hpe-ai-investment.php",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high"
+  },
+  {
+   "id": "c13",
+   "text": "The gift creates an HPE professorship in AI in UH's Office of the Provost.",
+   "quote": "the establishment of the HPE professorship in AI, housed within the Office of the Provost.",
+   "url": "https://www.uh.edu/news-events/stories/2026/december/12092026-hpe-ai-investment.php",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high"
+  },
+  {
+   "id": "c14",
+   "text": "UT News reports the PODS-PACK teams have identified previously unknown cancer cell targets that they are still investigating.",
+   "quote": "the computational and protein science teams within PODS-PACK have identified a series of previously unknown cancer cell targets that they are investigating further",
+   "url": "https://news.utexas.edu/2026/12/02/bridging-data-and-care-decoding-tumor-proteins-to-scale-precision-medicine/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Dated 'December 2, 2026'."
+  },
+  {
+   "id": "c15",
+   "text": "UT News says the PODS-PACK findings are still early.",
+   "quote": "These findings are still early, but they point to the possibility of discovering new targets for treatment",
+   "url": "https://news.utexas.edu/2026/12/02/bridging-data-and-care-decoding-tumor-proteins-to-scale-precision-medicine/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high"
+  },
+  {
+   "id": "c16",
+   "text": "Texas A&M pharmacy dean Mansoor Khan says the FDA has not seen process analytical technology applied to 3D printing.",
+   "quote": "Although the FDA understands PAT, they haven’t seen it applied to a 3D printing process, so there would be a lot of back-and-forth,",
+   "url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "medium",
+   "note": "Dated 'Dec. 15, 2026'. Attributed: '...back-and-forth,\" Khan said.' Khan is named as 'dean of the Texas A&M University Irma Lerma Rangel College of Pharmacy'."
+  },
+  {
+   "id": "c17",
+   "text": "The A&M pediatric 3D printing work is backed by a $6 million NIH grant.",
+   "quote": "Backed by a $6 million grant from the National Institutes of Health (NIH),",
+   "url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "medium"
+  },
+  {
+   "id": "c18",
+   "text": "One Texas A&M project uses machine learning to look for materials with fracture energy nearly 100 times the best reported so far, a target rather than a result.",
+   "quote": "nearly 100 times higher than the best value reported so far",
+   "url": "https://news.engineering.tamu.edu/news/2026/12/14/three-nsf-projects-use-ai-to-design-better-materials/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "medium",
+   "note": "Dated 'Dec. 14, 2026'. The same sentence opens 'His team combines machine learning, multiscale simulations, high-throughput synthesis and mechanical testing'. Which researcher 'His' refers to was not confirmed."
+  },
+  {
+   "id": "c19",
+   "text": "The A&M story says the materials now fracture too easily for practical use.",
+   "quote": "As of now, they fracture too easily for practical use.",
+   "url": "https://news.engineering.tamu.edu/news/2026/12/14/three-nsf-projects-use-ai-to-design-better-materials/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "medium"
+  },
+  {
+   "id": "c20",
+   "text": "Texas Border Business reports Neuralink received a Texas Semiconductor Innovation Fund grant of $5,842,037.",
+   "quote": "a Texas Semiconductor Innovation Fund (TSIF) grant of $5,842,037 has been extended to Neuralink Corp.",
+   "url": "https://texasborderbusiness.com/neuralink-awarded-5-8-million-texas-semiconductor-innovation-fund-grant/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "medium",
+   "note": "Dated Dec 10, 2026. The page does not call itself a Governor's release. The primary is on gov.texas.gov, which is off limits to this fetcher."
+  },
+  {
+   "id": "c21",
+   "text": "The grant is for an advanced manufacturing and semiconductor research facility in Del Valle.",
+   "quote": "a new advanced manufacturing and semiconductor research and development facility in Del Valle.",
+   "url": "https://texasborderbusiness.com/neuralink-awarded-5-8-million-texas-semiconductor-innovation-fund-grant/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "medium"
+  },
+  {
+   "id": "c22",
+   "text": "The Neuralink facility is expected to create 50 jobs and more than $100 million in capital investment.",
+   "quote": "The facility is expected to create 50 new jobs and represents more than $100 million in capital investment.",
+   "url": "https://texasborderbusiness.com/neuralink-awarded-5-8-million-texas-semiconductor-innovation-fund-grant/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "medium",
+   "note": "Expected jobs and investment, not delivered."
+  },
+  {
+   "id": "c23",
+   "text": "ERCOT says 234 of 252 proposed large loads in its Batch Zero process met the criteria for their chosen interconnection paths.",
+   "quote": "ERCOT’s report concludes that 234 (totaling 155,555 MW) of the 252 (overall peak demand capacity of 166,798 MW)",
+   "url": "https://www.ercot.com/news/release/12102026-ercot-publishes-data",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "medium",
+   "note": "Dated 'Dec 10, 2026'. The sentence continues 'proposed large load facilities in the Batch Zero process met the criteria' / 'for proceeding under their selected interconnection paths.' Ledger item tx-2026-0425 cites the report PDF's 362 total, 344 qualified and 18 disqualified. The release figures differ in scope. Do not mix the two sets on one slide without a computed reconciliation."
+  },
+  {
+   "id": "c24",
+   "text": "ERCOT's community impact report draws on responses from developers of more than 400 data centers and crypto-mining facilities.",
+   "quote": "drawn from responses submitted by developers of more than 400 data centers and crypto-mining facilities.",
+   "url": "https://www.ercot.com/news/release/12102026-ercot-publishes-data",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high"
+  },
+  {
+   "id": "c25",
+   "text": "ERCOT said it would discuss the reports with the PUCT at the December 17th open meeting.",
+   "quote": "ERCOT will discuss the reports with the PUCT at its December 17 open meeting.",
+   "url": "https://www.ercot.com/news/release/12102026-ercot-publishes-data",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high"
+  },
+  {
+   "id": "c26",
+   "text": "ERCOT says it will resume work on the Batch Zero study in January.",
+   "quote": "ERCOT will resume work on the Batch Zero study in January",
+   "url": "https://www.ercot.com/news/release/12102026-ercot-publishes-data",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high"
+  },
+  {
+   "id": "c27",
+   "text": "Reuters reports TCEQ issued air quality and emissions permit approvals for a power plant meant to supply Microsoft's Pecos data center campus.",
+   "quote": "The Texas Commission on Environmental Quality issued air quality and emissions permit approvals",
+   "url": "https://boereport.com/2026/12/16/chevron-wins-texas-regulator-permit-approval-for-data-center-power-plant/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "medium",
+   "note": "Reuters (Sheila Dang) via boereport.com, dated December 16, 2026. Also on the page: 'provide dedicated electricity to Microsoft's data center campus at Pecos, Texas, for 20 years'. Fetched over https; the scout's link was http."
+  },
+  {
+   "id": "c28",
+   "text": "Reuters reports TCEQ denied two hearing requests and a request for reconsideration on the plant's permits.",
+   "quote": "The TCEQ denied two hearing requests and one request for reconsideration on the permit requests",
+   "url": "https://boereport.com/2026/12/16/chevron-wins-texas-regulator-permit-approval-for-data-center-power-plant/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "medium"
+  },
+  {
+   "id": "c29",
+   "text": "TCEQ said the requesters lived more than 20 miles from the proposed plant.",
+   "quote": "the requesters gave addresses that were more than 20 miles from the proposed power facility",
+   "url": "https://boereport.com/2026/12/16/chevron-wins-texas-regulator-permit-approval-for-data-center-power-plant/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "medium"
+  },
+  {
+   "id": "c30",
+   "text": "Community Impact reports the Denton City Council voted 6-0 on December 1st for a 90-day moratorium on data centers.",
+   "quote": "Denton City Council voted 6-0 to approve an ordinance enacting a 90-day moratorium",
+   "url": "https://communityimpact.com/denton/government/denton-city-council-approves-90-day-moratorium-on-data-centers/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "The sentence continues 'during a Dec. 1 meeting'. Published December 1, 2026 at 10:10 p.m. CT."
+  },
+  {
+   "id": "c31",
+   "text": "The Denton moratorium expires March 1st unless the council grants a 90-day extension.",
+   "quote": "Unless the council votes to grant a 90-day extension, the moratorium will expire March 1.",
+   "url": "https://communityimpact.com/denton/government/denton-city-council-approves-90-day-moratorium-on-data-centers/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high"
+  },
+  {
+   "id": "c32",
+   "text": "The moratorium does not halt projects Denton has already approved.",
+   "quote": "Under state law, the moratorium does not halt or invalidate projects that have already been approved.",
+   "url": "https://communityimpact.com/denton/government/denton-city-council-approves-90-day-moratorium-on-data-centers/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high"
+  },
+  {
+   "id": "c33",
+   "text": "Community Impact reports Denton's public water and sewer facilities are at or near capacity.",
+   "quote": "Public water and sewer facilities are already operating at or near capacity in Denton.",
+   "url": "https://communityimpact.com/denton/government/denton-city-council-approves-90-day-moratorium-on-data-centers/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high"
+  },
+  {
+   "id": "c34",
+   "text": "CBS Austin reports several TCEQ website systems remain down after an IT outage that began December 2nd.",
+   "quote": "Several systems on the agency's website remain unavailable following an IT outage that began Dec. 2.",
+   "url": "https://cbsaustin.com/news/local/residents-in-the-dark-about-data-center-permits-as-tceq-outage-enters-second-week",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "medium",
+   "note": "Published 'Wed, December 16, 2026 at 6:33 PM'. The tool reported the apostrophe in agency's as straight."
+  },
+  {
+   "id": "c35",
+   "text": "TCEQ says its permit review continues despite the outage.",
+   "quote": "Despite the outage, TCEQ says its permit review process is continuing.",
+   "url": "https://cbsaustin.com/news/local/residents-in-the-dark-about-data-center-permits-as-tceq-outage-enters-second-week",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "medium"
+  },
+  {
+   "id": "c36",
+   "text": "TCEQ extended several comment deadlines because of the outage.",
+   "quote": "The agency also extended several comment deadlines in response to the outage.",
+   "url": "https://cbsaustin.com/news/local/residents-in-the-dark-about-data-center-permits-as-tceq-outage-enters-second-week",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "medium"
+  },
+  {
+   "id": "c37",
+   "text": "PUCT staff requested comments on a proposed standard large load interconnection agreement in Project No. 59999 on November 5th.",
+   "quote": "On November 5, 2026, PUCT Staff requested comments on a proposed SLLIA in Project No. 59999.",
+   "url": "https://www.troutman.com/insights/puct-staff-proposes-a-standard-large-load-interconnection-agreement-what-data-center-developers-utilities-and-investors-need-to-know/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "medium",
+   "note": "A law firm client alert dated November 23, 2026, not the PUCT filing. A staff proposal, not a commission decision."
+  },
+  {
+   "id": "c38",
+   "text": "Comments or hearing requests on the proposed agreement were due December 14th.",
+   "quote": "Interested parties have until December 14, 2026, to submit comments on the proposed SLLIA or request a public hearing.",
+   "url": "https://www.troutman.com/insights/puct-staff-proposes-a-standard-large-load-interconnection-agreement-what-data-center-developers-utilities-and-investors-need-to-know/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "medium"
+  },
+  {
+   "id": "c39",
+   "text": "Under the proposal, large load customers would pay the full cost of load interconnection facilities.",
+   "quote": "Large load customers would bear the full cost of load interconnection facilities",
+   "url": "https://www.troutman.com/insights/puct-staff-proposes-a-standard-large-load-interconnection-agreement-what-data-center-developers-utilities-and-investors-need-to-know/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "medium"
+  },
+  {
+   "id": "c52",
+   "text": "The Round Rock Police Department is ending its use of Flock Safety technology effective immediately.",
+   "quote": "The Round Rock Police Department is discontinuing its use of Flock Safety technology effective immediately",
+   "url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Dated December 3, 2026.",
+   "record_claim": "tx-2026-0427-c1"
+  },
+  {
+   "id": "c53",
+   "text": "The department has used automated license plate reader technology since 2010.",
+   "quote": "used Automated License Plate Reader (ALPR) technology since 2010",
+   "url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "record_claim": "tx-2026-0427-c2"
+  },
+  {
+   "id": "c54",
+   "text": "A Motor Vehicle Crime Prevention Authority grant paid for 30 of the department's 63 Flock cameras.",
+   "quote": "30 of the 63 Flock ALPR cameras were funded through a grant from the Motor Vehicle Crime Prevention Authority",
+   "url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "record_claim": "tx-2026-0427-c3"
+  },
+  {
+   "id": "c55",
+   "text": "The chief says he decided to end all of the department's use of Flock.",
+   "quote": "I have made the decision to discontinue all of the Department",
+   "url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Quote stops before the possessive. The full sentence with the reasons was re-matched on December 17th as c64.",
+   "record_claim": "tx-2026-0427-c4"
+  },
+  {
+   "id": "c56",
+   "text": "The department has used Flock Safety technology since 2022.",
+   "quote": "Since 2022, the Department has utilized technology from Flock Safety for our ALPR program.",
+   "url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "record_claim": "tx-2026-0427-c5"
+  },
+  {
+   "id": "c57",
+   "text": "The department's safeguards came to include keeping plate data for seven days.",
+   "quote": "a seven-day data retention period",
+   "url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "record_claim": "tx-2026-0427-c6"
+  },
+  {
+   "id": "c58",
+   "text": "Round Rock says plate reader technology helped its officers find missing persons and recover stolen vehicles.",
+   "quote": "ALPR technology has helped officers locate missing persons, recover stolen vehicles,",
+   "url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "The department's own account. No outcome data is given. The sentence continues 'identify criminal suspects, develop investigative leads, and solve criminal cases more efficiently.' (see c59)."
+  },
+  {
+   "id": "c59",
+   "text": "The department says the readers also helped identify suspects, develop leads and solve cases more efficiently.",
+   "quote": "identify criminal suspects, develop investigative leads, and solve criminal cases more efficiently.",
+   "url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "The department's own claim. No figures accompany it."
+  },
+  {
+   "id": "c60",
+   "text": "The department says its safeguards included routine audits, limited access and restrictive search rules.",
+   "quote": "These measures have included routine audits, limited access, restrictive search protocols,",
+   "url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "The sentence continues 'and, ultimately, a seven-day data retention period.' and matches the ledger quote of tx-2026-0427-c6.",
+   "record_claim": "tx-2026-0427-c6"
+  },
+  {
+   "id": "c61",
+   "text": "The statement announcing the decision came from Round Rock Police Chief Allen Banks.",
+   "quote": "Round Rock Police Chief Allen Banks issued the following statement regarding the decision:",
+   "url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high"
+  },
+  {
+   "id": "c62",
+   "text": "The city describes the Motor Vehicle Crime Prevention Authority as a division of the Texas Department of Motor Vehicles.",
+   "quote": "Motor Vehicle Crime Prevention Authority, a division of the Texas Department of Motor Vehicles.",
+   "url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Two consecutive fetched pieces join at 'Authority,' / 'a division of'."
+  },
+  {
+   "id": "c63",
+   "text": "The chief's statement closes with a pledge to keep Round Rock among the safest cities in Texas.",
+   "quote": "Together, we will continue working to keep Round Rock one of the safest cities in Texas.",
+   "url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "medium",
+   "note": "This is the department's own description of the city, not a measured ranking. Do not present it as a fact about crime rates."
+  },
+  {
+   "id": "c64",
+   "text": "The chief cited an expiring grant funded contract, fewer participating agencies and plate reader bills filed in the Legislature.",
+   "quote": "With the grant-funded contract expiring, a reduction in participating agencies, and multiple ALPR-related bills being filed in the state legislature, I have made the decision to discontinue all of the Department’s use of Flock Safety technology effective immediately.",
+   "url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Three consecutive fetched pieces. The tool reported the apostrophe in Department’s as curly (U+2019), which matches the ledger quote exactly.",
+   "record_claim": "tx-2026-0427-c4"
+  },
+  {
+   "id": "c65",
+   "text": "KUT reports Round Rock police said on Thursday that they had stopped using Flock Safety cameras immediately.",
+   "quote": "Round Rock police said Thursday they have ended their use of Flock Safety cameras immediately.",
+   "url": "https://www.kut.org/crime-justice/2026-12-04/round-rock-police-tx-flock-cameras-abandons-use",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Published 'December 4, 2026 at 1:52 PM CST', by Andrew Weber. Headline: 'Round Rock police say they have stopped using controversial Flock cameras'."
+  },
+  {
+   "id": "c66",
+   "text": "KUT reports scores of Texas law enforcement agencies dropped the AI-powered plate reading cameras earlier this year over privacy concerns.",
+   "quote": "scores of law enforcement agencies across Texas abandoned the AI-empowered license plate reading cameras over privacy concerns earlier this year",
+   "url": "https://www.kut.org/crime-justice/2026-12-04/round-rock-police-tx-flock-cameras-abandons-use",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Two consecutive fetched pieces join at 'AI-empowered' / 'license plate reading cameras'."
+  },
+  {
+   "id": "c67",
+   "text": "KUT reports Pflugerville, Bastrop, Taylor, Hutto, Manor, Sunset Valley and Elgin all recently chose to end their use of Flock cameras.",
+   "quote": "Pflugerville, Bastrop, Taylor, Hutto, Manor, Sunset Valley and Elgin all recently decided to end their use of Flock cameras because of backlash.",
+   "url": "https://www.kut.org/crime-justice/2026-12-04/round-rock-police-tx-flock-cameras-abandons-use",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Two consecutive fetched pieces join at 'end their use' / 'of Flock cameras'."
+  },
+  {
+   "id": "c68",
+   "text": "KUT reports Kyle officials agreed to cover their cameras until a referendum on the technology next May.",
+   "quote": "Officials in Kyle agreed to cover up their cameras until a referendum on the technology next May.",
+   "url": "https://www.kut.org/crime-justice/2026-12-04/round-rock-police-tx-flock-cameras-abandons-use",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high"
+  },
+  {
+   "id": "c69",
+   "text": "KUT reports the Texas Department of Public Safety still runs Flock cameras on some state-owned roads.",
+   "quote": "Austin ended its use of Flock cameras last year, but the Texas Department of Public Safety still operates Flock cameras on some state-owned roads.",
+   "url": "https://www.kut.org/crime-justice/2026-12-04/round-rock-police-tx-flock-cameras-abandons-use",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Two consecutive fetched pieces join at 'still operates' / 'Flock cameras'."
+  },
+  {
+   "id": "c70",
+   "text": "KUT reports that as of December 4th Texas lawmakers had filed five bills regulating license plate readers ahead of the January session.",
+   "quote": "As of Dec. 4, Texas lawmakers filed five bills regulating the use of license plate readers ahead of the legislative session in January,",
+   "url": "https://www.kut.org/crime-justice/2026-12-04/round-rock-police-tx-flock-cameras-abandons-use",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high"
+  },
+  {
+   "id": "c71",
+   "text": "KUT reports one of those bills, from Austin-Round Rock state Rep. John Bucy, would bar law enforcement from using the technology altogether.",
+   "quote": "including one by Austin-Round Rock state Rep. John Bucy that would outlaw the use of technology by law enforcement altogether.",
+   "url": "https://www.kut.org/crime-justice/2026-12-04/round-rock-police-tx-flock-cameras-abandons-use",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "A filed bill, not a law. The bill number was not given."
+  },
+  {
+   "id": "c72",
+   "text": "KUT reports several Texas lawmakers are poised to restrict license plate reading cameras in the coming session.",
+   "quote": "a number of Texas lawmakers are poised to restrict the use of license plate-reading cameras in the upcoming legislative session.",
+   "url": "https://www.kut.org/crime-justice/2026-12-04/round-rock-police-tx-flock-cameras-abandons-use",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Two consecutive fetched pieces join at 'a number of Texas lawmakers' / 'are poised'. The same sentence opens 'On top of that, the grant program funding Round Rock's cameras is ending'. The quote starts after that apostrophe."
+  },
+  {
+   "id": "c73",
+   "text": "KUT reports opponents call the scanners an invasion of privacy.",
+   "quote": "Opponents of the technology say the scanners are an invasion of privacy",
+   "url": "https://www.kut.org/crime-justice/2026-12-04/round-rock-police-tx-flock-cameras-abandons-use",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "The sentence continues 'and the technology could be used to target undocumented immigrants or even people seeking abortion care.' Opponents' claim, as KUT reports it."
+  },
+  {
+   "id": "c74",
+   "text": "The Texas Tribune reports Round Rock ended its Flock contract on December 3rd and had kept camera data for only seven days.",
+   "quote": "Before Round Rock ended its Flock contract Dec. 3, the department had kept camera data for only seven days.",
+   "url": "https://www.texastribune.org/2026/12/16/texas-flock-cameras-reporter-requests-images/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "By Ayden Runnels, dated 'Dec. 16, 2026, 5:00 a.m. Central'. Robots.txt disallows only '/?republication-pixel='."
+  },
+  {
+   "id": "c75",
+   "text": "The Tribune reports Round Rock has since shut down its Flock camera network.",
+   "quote": "Round Rock has since shut down its Flock camera network.",
+   "url": "https://www.texastribune.org/2026/12/16/texas-flock-cameras-reporter-requests-images/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high"
+  },
+  {
+   "id": "c76",
+   "text": "The Tribune reports Round Rock police told its reporter that searching for and releasing images of his own car broke department policy and led to discipline for the lieutenant involved.",
+   "quote": "an internal review determined that both the search and the subsequent release of information were inconsistent with departmental policy and practice, resulting in disciplinary action against the lieutenant involved",
+   "url": "https://www.texastribune.org/2026/12/16/texas-flock-cameras-reporter-requests-images/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "medium",
+   "note": "This is a department email quoted by the Tribune, and no city page confirms it. It is joined from three consecutive fetched pieces, and the Tribune wraps it in curly quotation marks. The Tribune also says the department called it 'the only known instance' of such a release. This supersedes the earlier rejection, which was 'not re-fetched'. The lieutenant is not named."
+  },
+  {
+   "id": "c77",
+   "text": "The Tribune reports dozens of Texas cities have walked away from Flock contracts, particularly after the Governor blocked state grants for the cameras in August.",
+   "quote": "A public backlash against Flock has prompted dozens of Texas cities to walk away from contracts for the cameras, particularly after Gov. Greg Abbott blocked the use of state grants for the devices in August",
+   "url": "https://www.texastribune.org/2026/12/16/texas-flock-cameras-reporter-requests-images/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Two consecutive fetched pieces join at 'for the cameras,' / 'particularly after'."
+  },
+  {
+   "id": "c78",
+   "text": "The Tribune says a state agency allocated about $30 million to add at least 3,200 Flock cameras to Texas roads.",
+   "quote": "a state agency that allocated about $30 million to add at least 3,200 Flock cameras to Texas roads.",
+   "url": "https://www.texastribune.org/2026/12/16/texas-flock-cameras-reporter-requests-images/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Two consecutive fetched pieces join at 'about $30 million' / 'to add'. This article says 'about $30 million', while the August article (c83) says 'at least $30 million'. Quote each with its own wording."
+  },
+  {
+   "id": "c79",
+   "text": "The Tribune reports Governor-elect Gina Hinojosa campaigned against the spread of the cameras.",
+   "quote": "Gov.-elect Gina Hinojosa, campaigned against the proliferation of the cameras,",
+   "url": "https://www.texastribune.org/2026/12/16/texas-flock-cameras-reporter-requests-images/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "The sentence opens 'Abbott’s replacement,' (curly apostrophe per the tool). The quote starts after it."
+  },
+  {
+   "id": "c80",
+   "text": "The Texas Tribune reported on August 28th that the Governor ordered all state agencies to pause funding for Flock cameras.",
+   "quote": "Gov. Greg Abbott has ordered all state agencies to pause funding for Flock cameras",
+   "url": "https://www.texastribune.org/2026/08/28/texas-greg-abbott-flock-cameras-order-state-money/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "By Ayden Runnels, dated August 28, 2026. The tool confirmed the ledger's full sentence is present. Only this opening was returned verbatim.",
+   "record_claim": "tx-2026-0111-c1"
+  },
+  {
+   "id": "c81",
+   "text": "The Governor's spokesperson said state agencies were clarifying that their funds can't be used for Flock cameras.",
+   "quote": "those agencies are clarifying that those funds cannot be used for Flock cameras",
+   "url": "https://www.texastribune.org/2026/08/28/texas-greg-abbott-flock-cameras-order-state-money/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "From a statement by spokesperson Andrew Mahaleris. The order reached the public through this statement, and no Governor's release was fetched (gov.texas.gov is off limits).",
+   "record_claim": "tx-2026-0111-c2"
+  },
+  {
+   "id": "c82",
+   "text": "The Tribune reports the Legislature unanimously passed a $1 auto insurance increase in 2023 to fight catalytic converter theft.",
+   "quote": "In 2023, the Texas Legislature unanimously passed a law raising auto insurance costs for Texans by $1 to combat rampant catalytic converter theft.",
+   "url": "https://www.texastribune.org/2026/08/28/texas-flock-cameras-auto-insurance-fee-mvcpa-grants/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "By Ayden Runnels, dated August 28, 2026. This is the only fetched source on MVCPA funding. The MVCPA page itself does not describe it.",
+   "record_claim": "tx-2026-0111-c3"
+  },
+  {
+   "id": "c83",
+   "text": "The Tribune reports a little-known state agency put at least $30 million of that fee toward the state's Flock network.",
+   "quote": "a little-known state agency has devoted at least $30 million of that fee toward supercharging the state",
+   "url": "https://www.texastribune.org/2026/08/28/texas-flock-cameras-auto-insurance-fee-mvcpa-grants/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "record_claim": "tx-2026-0111-c4"
+  },
+  {
+   "id": "c84",
+   "text": "The Tribune reports the agency turned the $1 fee into at least 3,200 Flock cameras.",
+   "quote": "has turned the $1 fee hike into at least 3,200 Flock cameras.",
+   "url": "https://www.texastribune.org/2026/08/28/texas-flock-cameras-auto-insurance-fee-mvcpa-grants/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "record_claim": "tx-2026-0111-c5"
+  },
+  {
+   "id": "c85",
+   "text": "The Tribune cites an authority report saying plate reader data was searched 62,000 times in 2025, leading to about 1,660 cleared catalytic converter theft cases.",
+   "quote": "was searched 62,000 times in 2025, leading to about 1,660 cleared catalytic converter theft cases",
+   "url": "https://www.texastribune.org/2026/08/28/texas-flock-cameras-auto-insurance-fee-mvcpa-grants/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-17",
+   "confidence": "medium",
+   "note": "The figures are the authority's own report as relayed by the Tribune ('a report from the authority said', per the ledger). The authority report itself was not fetched.",
+   "record_claim": "tx-2026-0111-c6"
+  },
+  {
+   "id": "c86",
+   "text": "TxDMV's page says the Motor Vehicle Crime Prevention Authority works against vehicle theft and burglary through enforcement, prevention and education.",
+   "quote": "to combat vehicle theft and burglary through enforcement, prevention, public information, and education initiatives",
+   "url": "https://www.txdmv.gov/about-us/MVCPA",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Page title 'Motor Vehicle Crime Prevention Authority | TxDMV.gov'. The lowercase /mvcpa path 301s to this one on the same host. Robots.txt has no rule touching it. The page does not mention license plate readers or Flock."
+  },
+  {
+   "id": "c87",
+   "text": "TxDMV's page says the authority awards grants to agencies, organizations and concerned parties.",
+   "quote": "awards financial grants to agencies, organizations, and concerned parties",
+   "url": "https://www.txdmv.gov/about-us/MVCPA",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high"
+  },
+  {
+   "id": "c88",
+   "text": "On October 13th the Comptroller announced a ban on using state grant money to buy or contract for Flock cameras.",
+   "quote": "Texas Comptroller Don Huffines today announced a ban on the use of state grant money to buy or contract for Flock cameras",
+   "url": "https://content.govdelivery.com/accounts/TXCOMPT/bulletins/42ee787",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "Bulletin dated '10/13/2026 04:34 PM CDT'. content.govdelivery.com serves no robots.txt (404).",
+   "record_claim": "tx-2026-0226-c1"
+  },
+  {
+   "id": "c89",
+   "text": "The Comptroller's ban applies to all future grants the office administers.",
+   "quote": "These requirements will apply to all future grants administered by the Texas Comptroller of Public Accounts.",
+   "url": "https://content.govdelivery.com/accounts/TXCOMPT/bulletins/42ee787",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "note": "It covers the Comptroller's grants only. MVCPA grants are a separate program, and nothing fetched ties this ban to them.",
+   "record_claim": "tx-2026-0226-c2"
+  },
+  {
+   "id": "c90",
+   "text": "The Comptroller's office will write the restriction into its grant solicitations and agreements.",
+   "quote": "The agency will incorporate the restriction into all relevant grant solicitations and agreements going forward.",
+   "url": "https://content.govdelivery.com/accounts/TXCOMPT/bulletins/42ee787",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "record_claim": "tx-2026-0226-c3"
+  },
+  {
+   "id": "c91",
+   "text": "Comptroller grantees may not spend grant funds on the barred surveillance equipment or services.",
+   "quote": "grantees may not obligate or expend grant funds to procure or obtain prohibited surveillance equipment or services",
+   "url": "https://content.govdelivery.com/accounts/TXCOMPT/bulletins/42ee787",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-17",
+   "confidence": "high",
+   "record_claim": "tx-2026-0226-c4"
+  }
+ ],
+ "rejected": [
+  {
+   "finding": "A figure on RIVR's robot from RIVR's own site",
+   "reason": "rivr.ai robots.txt allows all agents and the home page was fetched, but it gives no robot figure (speed, payload, range or stairs) and does not mention Amazon or Austin. The only figure on RIVR's robot comes from Supply Chain Dive (claim c3)."
+  },
+  {
+   "finding": "Amazon offers no in-app opt-out for robot deliveries",
+   "reason": "The scout took this from a search summary. Neither the Amazon page nor Supply Chain Dive says it. Both name customer service only."
+  },
+  {
+   "finding": "Amazon gives no robot count and no rollout date",
+   "reason": "This is an absence. It is not a quotable claim, so the record should not state it as fact."
+  },
+  {
+   "finding": "Wing and DoorDash will expand to 50 communities across 10 U.S. metros in 2027",
+   "reason": "The FreightWaves page contains neither '50 communities' nor '10' metros. It says 'seven major cities in 2027' (c5). No primary Wing or DoorDash release was fetched."
+  },
+  {
+   "finding": "Wing and DoorDash announced the expansion on December 7th",
+   "reason": "FreightWaves is dated December 08, 2026 and says only that the companies announced it on Monday. The Dec 7 date was not found on any fetched page."
+  },
+  {
+   "finding": "DoorDash drone delivery in Dallas and Tarrant counties",
+   "reason": "The source says 'Dallas-Fort Worth' only. The scout inferred the counties, and they are not in the record."
+  },
+  {
+   "finding": "Stanley Tang quote 'Autonomous delivery is here, and we’re rapidly expanding...'",
+   "reason": "The quote itself is verbatim (curly apostrophe). It was not admitted because it is a promotional line with no verifiable claim about Texas. The Houston and DFW facts are in c4 and c6."
+  },
+  {
+   "finding": "TechCrunch counter-image on Wing and DoorDash",
+   "reason": "Not re-fetched in this pass. The scout's quotes are unverified."
+  },
+  {
+   "finding": "RAD/AITX RAIA demonstrations in the Permian Basin on December 9th and 10th",
+   "reason": "The sentence exists verbatim on briefglance.com (with a curly apostrophe in AITX’s), but that page is an aggregator summary, not the company release or reporting. The original GlobeNewswire release was unreachable (nasdaq.com 503, greenstocknews 403). There is no evidence the demonstrations happened, and the page names no county."
+  },
+  {
+   "finding": "Texas A&M pharmacy work is in Kleberg and Brazos counties",
+   "reason": "The article names neither Kingsville nor College Station. The counties are not in the source."
+  },
+  {
+   "finding": "A $1.3 million NIST grant to the A&M pediatric printing work",
+   "reason": "The tool only paraphrased this as part of a longer sentence. The figure was not returned verbatim, so only the $6 million NIH figure is admitted (c17)."
+  },
+  {
+   "finding": "NSF award amounts and start dates for the three A&M materials projects (1.52M, 1.6M, 1.8M; Sept. 1, Oct. 1 2025, Feb. 15 2024)",
+   "reason": "These came from the scout's fetch summary, not verbatim text. Not re-verified."
+  },
+  {
+   "finding": "Samsung's Taylor Fab 1 mass production pushed to October 2027",
+   "reason": "The sentence is verbatim on sammyguru.com, but the page is a secondhand account of an IB Tomato report nobody fetched, no publication date was found on the page, and Samsung has not confirmed it. Low quality reporting about an unconfirmed claim."
+  },
+  {
+   "finding": "ERCOT batch reviews may slip to April (cryptobriefing)",
+   "reason": "The source returned 403 to the scout. It was not checked against ERCOT and appears in no fetched page."
+  },
+  {
+   "finding": "ERCOT request to energize nine data centers (Project No. 59142)",
+   "reason": "The scout already dropped it. No primary filing was fetched."
+  },
+  {
+   "finding": "TCEQ approval was for Chevron's 'Project Kilby', decided at a Wednesday hearing on December 16th",
+   "reason": "The project name and hearing date were not confirmed in the fetched text. The page is dated December 16, 2026 at 11:00 AM, and the scout assumed the Wednesday hearing was the same day. The plant's county, megawatts and ERCOT connection are not in the source either."
+  },
+  {
+   "finding": "Denton: 'the two projects already approved'",
+   "reason": "The page says the moratorium does not halt projects already approved (c32). The count 'two' was not found in the fetched text."
+  },
+  {
+   "finding": "Denton Municipal Electric has approximately 75 megawatts of transmission capacity available",
+   "reason": "Verbatim on the page, but the scout did not raise it and it is not needed. Held out so the deck does not pick up a hedged figure ('approximately') without review. Available if wanted."
+  },
+  {
+   "finding": "Caldwell County has a pending data center permit",
+   "reason": "CBS Austin names the 'Caldwell Data Center Action Team' as a resident group. No Caldwell permit is stated, so the county is not in the record."
+  },
+  {
+   "finding": "Round Rock later disciplined a lieutenant over a Flock records release (Texas Tribune)",
+   "reason": "Not re-fetched in this pass and not verified against a city source."
+  },
+  {
+   "finding": "Memorial Hermann first case on September 23rd, 2026",
+   "reason": "The page reads 'Sept. 23' with no year. Admitted without a year (c8), and the year must not be added."
+  },
+  {
+   "finding": "Neuralink grant text is the Governor's press release",
+   "reason": "Texas Border Business does not label itself a reprint, and gov.texas.gov is off limits to this fetcher. Admitted as secondary_reported only (c20 to c22). Whether the Del Valle work involves AI is not stated."
+  },
+  {
+   "finding": "How many cameras Round Rock ran, according to KUT",
+   "reason": "KUT does not state a camera count. The only count is the city's '30 of the 63' (c54). Do not attribute 63 to KUT."
+  },
+  {
+   "finding": "KUT on the Governor or state funding for Flock",
+   "reason": "The KUT article does not mention the Governor or state funding. That context comes from the Tribune (c77, c80 to c84) and the Comptroller (c88 to c91)."
+  },
+  {
+   "finding": "How MVCPA is funded, from MVCPA or TxDMV's own page",
+   "reason": "The TxDMV MVCPA page was fetched and does not describe its funding, any per-policy fee, an amount or a statute. The only fetched account of the $1 insurance fee is the Tribune's (c82, secondary). No statute was fetched."
+  },
+  {
+   "finding": "tx-2026-0111-c7: MVCPA meetings page lists no upcoming board meeting, newest July 24th, 2026",
+   "reason": "Not re-checked on December 17th. The fetch of the MVCPA page returned no meeting list, so the ledger's 'July 24, 2026 - MVCPA Board Meeting' quote and the absence of a future meeting are unconfirmed today. Do not put it on a slide."
+  },
+  {
+   "finding": "tx-2026-0226-c5: the Comptroller's ban names Flock Safety, Motorola Solutions and Axon",
+   "reason": "Not re-matched in today's fetch (only c1 to c4 were checked). The ledger quote stands from October 22nd but is not re-verified for this deck."
+  },
+  {
+   "finding": "The Comptroller's ban stopped Round Rock's Flock contract or MVCPA grants",
+   "reason": "No fetched source connects them. The ban covers grants the Comptroller administers (c89). Round Rock's grant came from MVCPA (c54, c62), and the city cites an expiring contract, not the ban."
+  },
+  {
+   "finding": "Any other MVCPA item in ledger/docket.json",
+   "reason": "Without a search tool, the 75,200-line ledger was read by sampling. Items tx-2026-0111 and tx-2026-0226 were found and re-verified. No other MVCPA item was located, but absence is not proven."
+  },
+  {
+   "finding": "Tribune December 16th piece on the Comptroller or MVCPA",
+   "reason": "The article text mentions neither. 'MVCPA' appears only in a linked URL slug, and a comptroller reference appears only in a sidebar event listing."
+  }
+ ]
+}

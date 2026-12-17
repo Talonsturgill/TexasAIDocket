@@ -1,0 +1,267 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-16, frame 5 of 9, THE PERSON (c76). LOOK V2 watch. REBUILD on concept 2, THE KITCHEN WINDOW. From inside
+     a lit kitchen at deep dusk, illustrative and no real address: a man (kit person, seen from behind and to his left, his face
+     turned away, no likeness) stands at his counter beside the sink, hands resting on its edge, and looks out of the window at his
+     own parked silver blue sedan (CH.CAR) at the curb under a cool LED streetlight pool. Across the street the one Falcon
+     (CH.POLE) aims at his car, its lens the frame's only dusk gold: a lens that is recording, looking back at the house. The
+     headline and the dek sit on the quiet violet wall above the window. No legible text, logo or numeral in the art. FIG is {}. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:128px; width:880px; text-align:left">The Tribune says a Round Rock lieutenant searched for its reporter's car</h1>
+<p class="dek" data-follow="24" style="left:74px; width:820px; font-size:27px; line-height:1.36; text-align:left">Police told the reporter an internal review found the search and the release of the images against policy, and the lieutenant was disciplined. The man pictured is not the reporter.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-16-darklens-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE HOUSE FRAME: the window wall's inside face is z = 0, the kitchen is z > 0, the street outside runs along x at z < 0.
+ * The kitchen floor is y = 0, the yard 0.45 m below it. The whole frame is turned about y (angle A) so the deck's low coral
+ * key comes from across the street on the camera's left and falls in through the window. */
+const FOV = 42;
+const YARD = -0.45;
+const WIN = { x0: -0.62, x1: 1.28, y0: 1.08, y1: 2.3 };      /* the opening over the sink */
+const COUNTER_Y = 0.94, COUNTER_D = 0.64;
+const SINK = { x0: 0.02, x1: 0.54, z0: 0.12, z1: 0.52, depth: 0.22 };
+const ROAD_Z = -10.6;                                         /* street centreline */
+const CURB_Z = ROAD_Z + 4.28;                                 /* the near curb face */
+const CAR = [0.95, YARD, CURB_Z - 1.06];
+const POLE = [2.7, YARD + 0.19, ROAD_Z - 4.72];               /* on the far sidewalk, aimed back at his car and the house */
+const MAN = [-0.36, 0, 1.0];
+const EYE = [-0.3, 1.86, 3.75];
+const LENS_PRE = 0xc69a7e;
+const FAUCET_H = 0.2;   /* measured in r2: renders as the deck accent after the grade */
+let A = 0;
+const toW = (p) => { const c = Math.cos(A), s = Math.sin(A); return [p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c]; };
+const turn = (obj, p, rot) => { const w = toW(p); obj.position.set(w[0], w[1], w[2]); obj.rotation.y = (rot || 0) + A; return obj; };
+
+window.renderReady = (async () => {
+  const TXT = init(THREE); window.TXT = TXT;
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "One car", counter: "05 / 09", src: "c76", fit: { min: 60, max: 82, maxLines: 3 } });
+  const FIG = window.FIG;
+  if (Object.keys(FIG).length !== 0) throw new Error('frame 5 FIG must be exactly {}: nothing this frame draws is a count');
+
+  /* turn the frame so the key arrives from across the street, on the camera's left */
+  { const sd = TXT.sunDir(), h = Math.hypot(sd.x, sd.z), want = [-0.62, -0.78];
+    A = Math.atan2(sd.x / h, sd.z / h) - Math.atan2(want[0], want[1]); }
+
+  const WORLD = Object.assign({}, TXT.worlds.v2watch, { zenith: 0x2a1d78, horizon: 0x8a62d0, haze: 0xe58fb4, ground: 0xb8607a, stars: 0.2, clouds: 0.08, exposure: 1.05 });
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 3000, fog: 0.004 });
+  TXT.frame(R, { fov: FOV, from: toW(EYE), look: toW([0.4, 1.6, -8]) });
+  TXT.sky(R, WORLD);
+  TXT.deckRig(R, CH.rigSpec(WORLD, 34, 4096), CH.rigOpts(toW([0, 0, -6]), { distance: 70, shadowFar: 180, normalBias: 0.02 }));
+  CH.unacne(R, 0.02);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.shadow.radius = 3; });
+  { const hemi = new THREE.HemisphereLight(0x8f7ee6, 0x4a2f7a, 0.3); R.scene.add(hemi); }
+
+  /* ================= THE KITCHEN ================= */
+  const RW = 5.2, RD = 7.0, RH = 4.2;
+  const before = new Set(R.scene.children);
+  const room = TXT.interior(R, { w: RW, d: RD, h: RH, floor: 'concrete', wall: 0x8470d6, trim: 0x2d2558, window: null, ceiling: false, light: 0.5 });
+  /* the room's floor plane stays inside the room (it would otherwise cover the yard outside) */
+  R.scene.children.filter((c) => !before.has(c) && c !== room && c.isMesh).forEach((g) => { g.visible = false; });
+  const house = new THREE.Group(); house.rotation.y = A; R.scene.add(house); house.add(room);
+  /* the solid back wall and the skirting are replaced by a wall with the window cut in it */
+  const keep = []; room.children.forEach((m) => { if (m.isMesh && Math.abs(m.position.z + RD / 2) < 0.2) keep.push(m); });
+  keep.forEach((m) => room.remove(m));
+  room.position.z = RD / 2;   /* the window wall's inside face at z = 0 */
+  const wallM = new THREE.MeshStandardMaterial({ color: 0x8470d6, roughness: 0.9 }); wallM.name = 'wall-paint';
+  /* hand-troweled plaster under the paint: a soft, low-amplitude bump (broad trowel swirls, fine sand tooth), no edges */
+  { const n = 512, cv = document.createElement('canvas'); cv.width = cv.height = n; const c2 = cv.getContext('2d'), id = c2.createImageData(n, n), rr = CH.rng(90517);
+    const sw = []; for (let i = 0; i < 60; i++) sw.push([rr() * n, rr() * n, 20 + rr() * 60, rr()]);
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { let v = 0;
+      for (const [cx0, cy0, r0, ph] of sw) { let dx = x - cx0, dy = y - cy0; dx -= n * Math.round(dx / n); dy -= n * Math.round(dy / n); const d = Math.hypot(dx, dy); if (d < r0) v += Math.sin(d / r0 * 6.28 + ph * 6.28) * (1 - d / r0) * 0.35; }
+      v += (rr() - 0.5) * 0.35; const g = Math.max(0, Math.min(255, 128 + v * 60)), k = (y * n + x) * 4; id.data[k] = id.data[k + 1] = id.data[k + 2] = g; id.data[k + 3] = 255; }
+    c2.putImageData(id, 0, 0); const tx = new THREE.CanvasTexture(cv); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(4, 3);
+    wallM.bumpMap = tx; wallM.bumpScale = 1.6; wallM.roughnessMap = tx; wallM.userData.txSurface = 'paint'; }
+  const T = 0.16;
+  const slab = (x0, x1, y0, y1, mat, z0, z1) => { const b = TXT.roundedBox(x1 - x0, y1 - y0, z1 - z0, 0.008, mat);
+    b.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2 - RD / 2); room.add(b); return b; };
+  /* the plaster wall around the opening: plain boxes in one material, coplanar faces, so no seam reads above the window */
+  { const pc = (x0, x1, y0, y1) => { const b = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, T), wallM); b.userData.txBevel = false;
+      b.position.set((x0 + x1) / 2, (y0 + y1) / 2, -T / 2 - RD / 2); room.add(b); };
+    pc(-RW / 2, RW / 2, WIN.y1, RH); pc(-RW / 2, WIN.x0, 0, WIN.y1); pc(WIN.x1, RW / 2, 0, WIN.y1); pc(WIN.x0, WIN.x1, 0, WIN.y0); }
+  room.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+
+  const add = (o) => { house.add(o); return o; };
+  const M = (name, color, rough, metal, surf) => { const m = new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal || 0 }); m.name = name; if (surf !== undefined) m.userData.txSurface = surf; return m; };
+  const box = (w, h, d, r, mat, x, y, z) => { const b = TXT.roundedBox(w, h, d, r, mat); b.position.set(x, y, z); b.castShadow = true; b.receiveShadow = true; return add(b); };
+  const trimM = M('frame-paint', 0xf1ece2, 0.5);
+  const stoneM = M('limestone-counter', 0xe9dfca, 0.42);
+  const tileM = new THREE.MeshPhysicalMaterial({ color: 0x2a7a8e, roughness: 0.18, clearcoat: 0.6, metalness: 0 }); tileM.name = 'glazed-tile';
+  const steelM = M('brushed-steel', 0xb9bdc6, 0.32, 1);
+  const cabM = M('cabinet-paint', 0x2f3f7e, 0.55);
+
+  /* the window: jamb liners, a painted sash frame with a meeting rail, casing on the wall, a limestone sill */
+  const cz = -0.11;
+  box(WIN.x1 - WIN.x0, 0.06, 0.07, 0.01, trimM, (WIN.x0 + WIN.x1) / 2, WIN.y1 - 0.03, cz);
+  box(WIN.x1 - WIN.x0, 0.06, 0.07, 0.01, trimM, (WIN.x0 + WIN.x1) / 2, WIN.y0 + 0.03, cz);
+  box(0.06, WIN.y1 - WIN.y0, 0.07, 0.01, trimM, WIN.x0 + 0.03, (WIN.y0 + WIN.y1) / 2, cz);
+  box(0.06, WIN.y1 - WIN.y0, 0.07, 0.01, trimM, WIN.x1 - 0.03, (WIN.y0 + WIN.y1) / 2, cz);
+  box(0.035, WIN.y1 - WIN.y0, 0.05, 0.008, trimM, -0.3, (WIN.y0 + WIN.y1) / 2, cz);   /* the narrow casement on the left */
+  for (const [w, h, x, y] of [[WIN.x1 - WIN.x0 + 0.2, 0.09, (WIN.x0 + WIN.x1) / 2, WIN.y1 + 0.045], [0.09, WIN.y1 - WIN.y0, WIN.x0 - 0.045, (WIN.y0 + WIN.y1) / 2],
+    [0.09, WIN.y1 - WIN.y0, WIN.x1 + 0.045, (WIN.y0 + WIN.y1) / 2]]) box(w, h, 0.022, 0.006, trimM, x, y, 0.011);
+  box(WIN.x1 - WIN.x0 + 0.24, 0.035, 0.22, 0.012, stoneM, (WIN.x0 + WIN.x1) / 2, WIN.y0 - 0.0175, -0.06);
+  /* the glazed tile backsplash between the counter and the sill */
+  box(RW - 0.02, WIN.y0 - 0.035 - COUNTER_Y, 0.012, 0.003, tileM, 0, (COUNTER_Y + WIN.y0 - 0.035) / 2, 0.006);
+  /* the counter: one limestone slab with the sink cut through it and a softened edge */
+  { const sh = new THREE.Shape(); sh.moveTo(-RW / 2, -COUNTER_D); sh.lineTo(RW / 2, -COUNTER_D); sh.lineTo(RW / 2, 0); sh.lineTo(-RW / 2, 0); sh.lineTo(-RW / 2, -COUNTER_D);
+    const ho = new THREE.Path(); ho.moveTo(SINK.x0, -SINK.z1); ho.lineTo(SINK.x0, -SINK.z0); ho.lineTo(SINK.x1, -SINK.z0); ho.lineTo(SINK.x1, -SINK.z1); ho.lineTo(SINK.x0, -SINK.z1); sh.holes.push(ho);
+    const cg = new THREE.ExtrudeGeometry(sh, { depth: 0.028, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 3, curveSegments: 4 });
+    cg.rotateX(-Math.PI / 2);
+    const ct = new THREE.Mesh(cg, stoneM); ct.position.y = COUNTER_Y - 0.034; ct.castShadow = true; ct.receiveShadow = true; ct.userData.txBevel = false; add(ct); }
+  /* the undermount steel basin and its drain */
+  { const sx = (SINK.x0 + SINK.x1) / 2, sz = (SINK.z0 + SINK.z1) / 2, bw = SINK.x1 - SINK.x0, bd = SINK.z1 - SINK.z0, yb = COUNTER_Y - 0.04 - SINK.depth;
+    box(bw, 0.012, bd, 0.004, steelM, sx, yb, sz);
+    box(0.012, SINK.depth, bd, 0.004, steelM, SINK.x0 + 0.006, yb + SINK.depth / 2, sz);
+    box(0.012, SINK.depth, bd, 0.004, steelM, SINK.x1 - 0.006, yb + SINK.depth / 2, sz);
+    box(bw, SINK.depth, 0.012, 0.004, steelM, sx, yb + SINK.depth / 2, SINK.z0 + 0.006);
+    box(bw, SINK.depth, 0.012, 0.004, steelM, sx, yb + SINK.depth / 2, SINK.z1 - 0.006);
+    const dr = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.006, 32), M('drain-steel', 0x4b4660, 0.4, 0.9)); dr.position.set(sx, yb + 0.008, sz); add(dr);
+    /* the gooseneck faucet behind the basin */
+    const fx = SINK.x1 - 0.06, fz = SINK.z0 - 0.06;   /* the right back corner, low, so it no longer cuts the car */
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.032, 0.05, 32), K.finish.chrome()); base.position.set(fx, COUNTER_Y + 0.025, fz); base.castShadow = true; add(base);
+    const yTop = COUNTER_Y + FAUCET_H, rr = 0.07, pts = [];
+    for (let i = 0; i <= 8; i++) pts.push([fx, COUNTER_Y + 0.04 + (yTop - COUNTER_Y - 0.04) * i / 8, fz]);
+    for (let i = 1; i <= 20; i++) { const th = Math.PI * i / 20; pts.push([fx, yTop + rr * Math.sin(th), fz + rr - rr * Math.cos(th)]); }
+    for (let i = 1; i <= 4; i++) pts.push([fx, yTop - 0.06 * i / 4, fz + 2 * rr]);
+    const neck = TXT.tube(pts, 0.013, K.finish.chrome(), { segments: 80, radial: 12 }); neck.castShadow = true; add(neck);
+    const lever = TXT.roundedBox(0.018, 0.018, 0.1, 0.008, K.finish.chrome()); lever.position.set(fx - 0.05, COUNTER_Y + 0.12, fz); lever.rotation.x = -0.5; add(lever); }
+  /* the base cabinets under the counter: two doors and a drawer row, with bar pulls */
+  box(RW, COUNTER_Y - 0.06, COUNTER_D - 0.04, 0.01, cabM, 0, (COUNTER_Y - 0.06) / 2, (COUNTER_D - 0.04) / 2);
+  for (let i = 0; i < 6; i++) { const x = -RW / 2 + 0.45 + i * 0.86;
+    box(0.82, 0.18, 0.02, 0.006, cabM, x, COUNTER_Y - 0.17, COUNTER_D - 0.03);
+    box(0.82, 0.6, 0.02, 0.006, cabM, x, 0.42, COUNTER_D - 0.03);
+    box(0.16, 0.012, 0.012, 0.005, steelM, x, COUNTER_Y - 0.17, COUNTER_D - 0.012); }
+  /* a mug and a jar on the sill */
+  { const glazeM = new THREE.MeshPhysicalMaterial({ color: 0x5f9b7f, roughness: 0.22, clearcoat: 0.7 }); glazeM.name = 'glazed-ceramic';
+    const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.041, 0.039, 0.095, 40), glazeM); mug.position.set(1.0, WIN.y0 + 0.0475, -0.05); mug.castShadow = true; add(mug);
+    const hnd = new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.007, 12, 28, Math.PI * 1.3), glazeM); hnd.position.set(1.045, WIN.y0 + 0.05, -0.05); hnd.rotation.z = -Math.PI * 0.65; add(hnd);
+    const jarM = new THREE.MeshPhysicalMaterial({ color: 0xd9e7f2, roughness: 0.05, transmission: 0.0, transparent: true, opacity: 0.45 }); jarM.name = 'glass-jar';
+    const jar = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.13, 32), jarM); jar.position.set(1.12, WIN.y0 + 0.065, -0.07); add(jar); }
+
+  /* cool spill from the window: the street's LED light bouncing off the sill and up the wall, brightest at the window head */
+  { const sp2 = new THREE.SpotLight(0x9fb0ff, 9, 4.5, 0.95, 1, 1.8);
+    sp2.position.set((WIN.x0 + WIN.x1) / 2 + 0.2, WIN.y0 + 0.1, 0.42); sp2.target.position.set((WIN.x0 + WIN.x1) / 2 + 0.2, WIN.y1 + 0.5, 0); add(sp2); add(sp2.target); }
+  /* the kitchen's own light: a warm recessed can over the counter, off frame above */
+  { const fill = new THREE.PointLight(0xa58fff, 3.2, 9, 1.4); fill.position.set(0.0, 2.6, 3.4); add(fill); }
+  { const sp = new THREE.SpotLight(0xffc78f, 30, 7, 0.5, 0.7, 2);
+    sp.position.set(0.0, RH - 0.05, 1.5); sp.target.position.set(0.0, 0.9, 0.7); sp.castShadow = true; sp.shadow.mapSize.set(2048, 2048);
+    sp.shadow.bias = -0.0005; sp.shadow.normalBias = 0.02; add(sp); add(sp.target); }
+
+  /* ---- the man at his counter: hands resting on its edge, looking out at his car ---- */
+  const faceY = Math.PI - 0.22;      /* toward the window, turned a little toward the car */
+  const toLocal = (p) => { const dx = p[0] - MAN[0], dz = p[2] - MAN[2], c = Math.cos(-faceY), s = Math.sin(-faceY);
+    return [dx * c + dz * s, p[1] - MAN[1], -dx * s + dz * c]; };
+  const hL = toLocal([MAN[0] - 0.24, COUNTER_Y + 0.005, COUNTER_D - 0.08]), hR = toLocal([MAN[0] + 0.26, COUNTER_Y + 0.005, COUNTER_D - 0.08]);
+  const man = K.make('person', { role: 'resident', pose: 'stand', seed: 3, detail: 'full', build: 'male', height: 1.8, hat: 'none',
+    shirt: 0xe6d9c2, trousers: 0x3a3450, hands: [hL, hR], handShape: ['rest', 'rest'], headPitch: 0.12 });
+  man.position.set(MAN[0], MAN[1], MAN[2]); man.rotation.y = faceY; add(man);
+  man.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+
+  /* ================= OUTSIDE ================= */
+  { const g = TXT.ground(R, { surface: 'lawn', size: 700, tile: 6, seed: 51216, color: 0x5f7a3a }); if (g && g.position) { g.position.y = YARD - 0.02; } }
+  const road = K.make('road', { length: 160, lanes: 2, sidewalk: true, parkway: 0, seed: 12 });
+  turn(road, [0, YARD, ROAD_Z], 0); TXT.add(R, road);
+  road.updateMatrixWorld(true); road.traverse((m) => { if (m.isMesh) { const bb = new THREE.Box3().setFromObject(m); if (bb.max.y > YARD + 2.5) m.visible = false; } });
+  road.traverse((m) => { if (!m.isMesh || !m.material || !m.material.color) return;
+    if (/asph/i.test(m.material.name || '')) { m.material = m.material.clone(); m.material.color.multiply(new THREE.Color(0xb8a0d8)); } });
+  /* a front walk from the house to the sidewalk */
+  { const wM = M('conc-walk', 0xd9cbbd, 0.9); const wk = TXT.roundedBox(1.2, 0.06, CURB_Z + 1.6 - 0.2, 0.01, wM); const p = toW([-2.6, YARD + 0.03, (CURB_Z + 1.6) / 2 - 0.2]); wk.position.set(p[0], p[1], p[2]); wk.rotation.y = A; wk.receiveShadow = true; add(wk); }
+
+  /* his car at the curb, its plate text hidden */
+  const car = K.make('sedan', CH.CAR);
+  car.traverse((m) => { if (!m.isMesh || !m.material) return; const nm = m.material.name || '';
+    if (nm === 'v-platetext') m.visible = false;
+    if (/glass/i.test(nm)) { m.material = m.material.clone(); m.material.color.set(0x2a2156); m.material.envMapIntensity = 2.4; m.material.roughness = 0.03; } });
+  turn(car, CAR, -Math.PI / 2); TXT.add(R, car); TXT.contact(R, car);
+
+  /* the cool LED streetlight on his side, its pool on the car */
+  const sl = K.make('streetlight', { height: 8.5, reach: 2.6 });
+  turn(sl, [-4.6, YARD + 0.19, CURB_Z + 0.9], Math.PI); TXT.add(R, sl);
+  { const from = toW([-4.6, YARD + 8.1, CURB_Z - 1.6]), at = toW([CAR[0] - 0.6, YARD, CAR[2] + 0.2]);
+    CH.flood(THREE, R, from, at, { color: CH.LED, i: 420, reach: 26, angle: 0.42, penumbra: 0.75 }); }
+
+  /* the one Falcon across the street, its head aimed at his car (and the house behind it) */
+  const AIM = [CAR[0], YARD + 0.75, CAR[2]];
+  const toC = [AIM[0] - POLE[0], AIM[2] - POLE[2]];
+  const yawP = Math.atan2(toC[0], toC[1]);
+  const probe = K.make('plate_reader', Object.assign({}, CH.POLE, { state: 'on', ir: 0, tilt: 0 })).userData.lens;
+  const TILT = Math.atan2(POLE[1] + probe.y - AIM[1], Math.hypot(toC[0], toC[1]) - Math.hypot(probe.x, probe.z));
+  const pole = K.make('plate_reader', Object.assign({}, CH.POLE, { state: 'on', ir: 0, tilt: -TILT }));
+  turn(pole, POLE, yawP); TXT.add(R, pole); TXT.contact(R, pole);
+  const head = pole.userData.head; if (!head) throw new Error('the plate reader published no head');
+  const L8 = 8.75 * 0.0254;
+  const aMat = CH.accentMat().clone(); aMat.name = CH.accentMat().name; aMat.fog = false; aMat.toneMapped = false; aMat.color.set(LENS_PRE);
+  const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.006, 40), aMat);
+  lens.rotation.x = Math.PI / 2; lens.position.set(0, 0.012, L8 / 2 + 0.007); lens.userData.txBevel = false; head.add(lens);
+    pole.updateMatrixWorld(true);
+  const lensW = new THREE.Vector3(); lens.getWorldPosition(lensW);
+  /* a tight, hot bloom on the lens disc only (no wide halo: a wide one read as a streetlamp) */
+  CH.lampGlow(THREE, R, [lensW.x, lensW.y, lensW.z], CH.ACCENT, 0.5, 0);
+  CH.lampGlow(THREE, R, [lensW.x, lensW.y, lensW.z], CH.ACCENT, 0.2, 0);
+  { const axis = new THREE.Vector3(0, 0, 1).applyQuaternion(head.getWorldQuaternion(new THREE.Quaternion()));
+    const pw = new THREE.Vector3(...toW(AIM)), t = pw.clone().sub(lensW).dot(axis), miss = lensW.clone().addScaledVector(axis, t).distanceTo(pw);
+    if (!(t > 0) || miss > 0.4) throw new Error('the lens does not aim at his car: miss ' + miss.toFixed(2) + ' m'); }
+
+  /* the block across the street: limestone ranch houses, a live oak behind the pole, cedar elms */
+  const h1 = K.make('ranch_house', { material: 'limestone', color: CH.LIMESTONE, seed: 21, garage: 'left' });
+  turn(h1, [-15, YARD, ROAD_Z - 20], 0); TXT.add(R, h1);
+  const h2 = K.make('ranch_house', { material: 'limestone', color: 0xe4d8c0, seed: 33 });
+  turn(h2, [15, YARD, ROAD_Z - 22], 0);
+  { const rr = CH.rng(5205); for (let i = 0; i < 8; i++) { const t = K.make('cedar_elm', { seed: 40 + i, height: 6 + rr() * 4, spread: 6 + rr() * 4 });
+      turn(t, [-6 + i * 4.2 + rr() * 2, YARD, ROAD_Z - 34 - rr() * 8], rr() * 6.28); TXT.add(R, t); } } TXT.add(R, h2);
+  const oak = K.make('live_oak', { seed: 3, height: 9, spread: 13 }); turn(oak, [4.6, YARD, ROAD_Z - 12], 0.6); TXT.add(R, oak);
+  const mb = K.make('mailbox', { style: 'brick', seed: 5 }); turn(mb, [-7.2, YARD + 0.19, ROAD_Z - 5.4], 0); TXT.add(R, mb); TXT.contact(R, mb);
+
+  TXT.weather(R, { grime: 0.05, height: 0.35, mottle: 0.1 });
+
+  /* ---- camera: inside, behind him and to his left ---- */
+  CH.aim(THREE, R, TXT, toW(EYE), toW([(WIN.x0 + WIN.x1) / 2, WIN.y1, 0]), 560, 572, FOV);
+
+  /* ---- checks ---- */
+  CH.follow();
+  const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.querySelector('.dek').getBoundingClientRect();
+  const P = (p) => CH.project(THREE, R, p);
+  const manHead = [MAN[0], 1.72, MAN[2]];
+  const diag = { head: P(toW(manHead)).map(Math.round), lens: P([lensW.x, lensW.y, lensW.z]).map(Math.round), car: P(toW([CAR[0], YARD + 0.7, CAR[2]])).map(Math.round),
+    winTL: P(toW([WIN.x0, WIN.y1, 0])).map(Math.round), winBR: P(toW([WIN.x1, WIN.y0, 0])).map(Math.round),
+    type: [hk.left, hk.top, hk.right, dk.bottom].map(Math.round), A: +A.toFixed(3) };
+  console.log('frame5 diag ' + JSON.stringify(diag));
+  window.__frame5 = diag;
+  if (hk.right > 1016 || dk.right > 1016) throw new Error('the type leaves the safe margin');
+  if (diag.lens[1] < dk.bottom + 20) throw new Error('the lens sits under the type ' + JSON.stringify(diag));
+
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.seat(cx, { sel: '.hook, .dek', a: 0.36, fade: 170 });
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.36, height: 190 });
+  TXDECK.finish(cx);
+  /* the recording lens must render as the accent: read a 3x3 at its centre and measure CIE76 against CH.ACCENT */
+  { const sc = cx.canvas.width / CH.W, px = Math.round(diag.lens[0] * sc), py = Math.round(diag.lens[1] * sc);
+    const d = cx.getImageData(px - 1, py - 1, 3, 3).data; let r = 0, g = 0, b = 0; for (let i = 0; i < 36; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+    const lab = (R0, G0, B0) => { const f = (u) => { u /= 255; return u > 0.04045 ? Math.pow((u + 0.055) / 1.055, 2.4) : u / 12.92; };
+      const rl = f(R0), gl2 = f(G0), bl = f(B0), X = (0.4124 * rl + 0.3576 * gl2 + 0.1805 * bl) / 0.95047, Y = 0.2126 * rl + 0.7152 * gl2 + 0.0722 * bl, Z = (0.0193 * rl + 0.1192 * gl2 + 0.9505 * bl) / 1.08883;
+      const h = (t) => t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116; return [116 * h(Y) - 16, 500 * (h(X) - h(Y)), 200 * (h(Y) - h(Z))]; };
+    const got = lab(r / 9, g / 9, b / 9), want = lab((CH.ACCENT >> 16) & 255, (CH.ACCENT >> 8) & 255, CH.ACCENT & 255);
+    const dE = Math.hypot(got[0] - want[0], got[1] - want[1], got[2] - want[2]);
+    console.log('frame5 lens rgb ' + [r / 9, g / 9, b / 9].map(Math.round).join(',') + ' dE ' + dE.toFixed(1));
+    if (dE > 12) throw new Error('the lens renders ' + dE.toFixed(1) + ' Lab units off the accent: rgb ' + [r / 9, g / 9, b / 9].map(Math.round).join(',')); }
+  return true;
+})();
+</script>
+</body>
+</html>

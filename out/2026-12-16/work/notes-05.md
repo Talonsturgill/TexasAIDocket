@@ -111,3 +111,21 @@ Self score 7.4. Still weak: the lens is a small gold point with glow at 432 px (
 cuts the car's door; the oak canopy fills the top of the window so no night sky shows through it; the car reads lilac more than
 silver blue. Next moves: move the faucet to the sink's right corner, lift the oak crown so a band of violet sky shows above the
 houses with the lens against the canopy edge, warm the car's body a step toward CH.CAR under the LED.
+
+## FLOW REPAIR (2026-12-17, flow.json craft.weakest_frames slide 5)
+Backup: out/2026-12-16/tmp/keep/slide-05.pre-flow.html. Renders in out/2026-12-16/work/flow-05 (7 renders, all OK).
+Changes:
+- Wall: wall-paint now carries a procedural troweled plaster (512 canvas, 60 swirl rings plus sand tooth) as bumpMap (scale 3),
+  roughnessMap and a soft albedo mottle (about 8 percent swing), txSurface 'paint'. A cool LED spill (SpotLight 0x9fb0ff, i 11,
+  dist 4, angle 0.9, penumbra 1, decay 2) from just inside the window's right head, aimed at WIN.x1+0.42, WIN.y1+0.6, pools on the
+  wall right of the headline beside the right casing. Kept OFF the type on purpose: a central pool over the hook/dek (renders 4,5)
+  failed qa (rules struck through hook line 3 and dek line 2, dek worst point contrast 2.0). The window head is only ~30 css px
+  below the dek, so any glow above the window's centre sits under type.
+- Upper cabinet tried (x 1.5 to 2.6) and removed: the window spans the full frame width, so it falls off frame right.
+- Lens: the 3.2 m and 1.0 m glow sprites (placed behind the head) replaced by 0.5 m and 0.2 m sprites centred on the lens disc.
+  Now a gold disc on the housing face with a tight bloom, no streetlamp halo. In-page Lab check still passes (dE <= 12).
+- Faucet: moved to the sink's right back corner (SINK.x1 - 0.06), FAUCET_H 0.2, rr 0.07, lever on its left. Its top now ends
+  at the sill line, it no longer cuts the car.
+Gates: qa WARN fails 0 warns 1 (SKY IN FRAME verdict); value_register ok (mid 0.355); layout_check scratch
+out/2026-12-16/tmp/lc05 exit 0, slide 5 detail 0.49, accent 0.0000 warning (as before: the lens is a few px); print_ban clean.
+Still weak: the lens is tiny at 432 px; the spill pool's upper rim is a little crisp; shirt still washed pink (r3 note).

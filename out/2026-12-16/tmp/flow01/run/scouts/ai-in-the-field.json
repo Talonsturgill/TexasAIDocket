@@ -1,0 +1,88 @@
+{
+  "beat": "ai-in-the-field",
+  "findings": [
+    {
+      "headline": "Amazon is testing stair-climbing delivery robots alongside its drivers in Austin",
+      "what_happened": "Amazon said on December 7th it is running a small-scale field test in Austin of robots, built by Rivr, the Swiss firm it bought earlier this year, that ride in delivery vans and carry parcels to the door with a human driver. Each robot works under the supervision of an Amazon Safety Ambassador, and customers who do not want robot deliveries can opt out.",
+      "who_decided": "Amazon",
+      "when": "2026-12-07",
+      "where": {"counties": ["Travis"], "statewide": false, "ercot": true},
+      "quote": "We're currently testing this technology in real world environments via small-scale experiments in Austin, Texas.",
+      "url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+      "source_type": "primary_corporate",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "Some Austin doorsteps are now getting packages carried by a robot, and the only opt-out reported is a call to Amazon customer service.",
+      "unverified": [
+        "The apostrophe in the quote may be a curly glyph in the source; recheck the exact character against the page",
+        "Amazon gives no robot count and no rollout date",
+        "Other sentences returned by the fetch were truncated (Safety Ambassadors, opt-out); only the quoted sentence above was returned whole",
+        "Counter-image: Supply Chain Dive (https://www.supplychaindive.com/news/amazon-tests-robots-in-texas-that-can-assist-delivery-drivers/876815/, fetched, dated Dec. 10, 2026) notes Amazon ended its earlier Scout robot field tests in 2022 'after it fell short of meeting customers' needs'; Amazon's own post says 'We're intentionally taking our time to get this right.'",
+        "Reporting says no in-app opt-out exists; that comes from a search summary, not a fetched page"
+      ]
+    },
+    {
+      "headline": "Wing and DoorDash name Houston among seven new drone delivery metros for 2027",
+      "what_happened": "On December 7th Wing and DoorDash said they will expand drone delivery to 50 communities across 10 U.S. metros in 2027, adding Houston to Dallas-Fort Worth, where the service already runs. The drones fly autonomously; DoorDash's planner decides whether an order goes by human Dasher, Wing drone or robot.",
+      "who_decided": "Wing (Alphabet) and DoorDash",
+      "when": "2026-12-07",
+      "where": {"counties": ["Harris", "Dallas", "Tarrant"], "statewide": false, "ercot": true},
+      "quote": "Autonomous delivery is here, and we’re rapidly expanding to make delivery by air as ubiquitous as delivery by car,",
+      "url": "https://www.freightwaves.com/news/doordash-and-wing-to-bring-drone-delivery-to-7-additional-cities",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Houston neighborhoods already served by Wing's Walmart drones are set to add restaurant and DoorDash orders by air in 2027, with no launch month given.",
+      "unverified": [
+        "Primary DoorDash or Wing release not found or fetched; quote is DoorDash's Stanley Tang as carried by FreightWaves (dated December 8th, 2026)",
+        "No Houston launch month or community list confirmed",
+        "Counties for the Dallas-Fort Worth service are inferred from the metro name, not stated in the source",
+        "Counter-image from TechCrunch (https://techcrunch.com/2026/12/07/wing-and-doordash-ramp-up-as-drone-delivery-goes-mainstream/, fetched): 'Not everyone is welcoming the expanding footprint of these drone services.' and 'DoorDash still needs the FAA approval to fly its drones beyond the operator’s visual line of sight'",
+        "Delivery growth and timing figures in coverage are company figures, not independently checked"
+      ]
+    },
+    {
+      "headline": "A security robot maker pitched its autonomous camera tower to Permian oil producers in demos on December 9th and 10th",
+      "what_happened": "Robotic Assistance Devices, a subsidiary of Artificial Intelligence Technology Solutions (AITX), announced on December 2nd that it would demonstrate RAIA, a solar-powered autonomous security tower one person can set up, to oil field operators in the Permian Basin on December 9th and 10th. This is a sales demonstration, not a deployment or purchase.",
+      "who_decided": "Robotic Assistance Devices (subsidiary of Artificial Intelligence Technology Solutions Inc.)",
+      "when": "2026-12-02",
+      "where": {"counties": [], "statewide": false, "ercot": true},
+      "quote": "AITX's subsidiary RAD will demonstrate its RAIA autonomous security system in the Permian Basin on December 9–10, 2026.",
+      "url": "https://briefglance.com/companies/artificial-intelligence-technology-solutions-inc/pulses/100350",
+      "source_type": "journalism",
+      "confidence": "low",
+      "why_it_matters_to_a_texan": "Oilfield theft is pushing West Texas producers to weigh unmanned camera towers against paid guards, and this vendor is selling that swap.",
+      "unverified": [
+        "The fetched page is an aggregator summary, not the company release; the quote is the aggregator's sentence, not AITX's own words",
+        "The original release on nasdaq.com returned HTTP 503 and the greenstocknews.com copy returned HTTP 403",
+        "No report found on whether the December 9th and 10th demonstrations happened or led to any purchase",
+        "Cost savings claim is the company's own target, unverified",
+        "Counties not named in the fetched page (Midland/Odessa appears only in a search summary); Permian Basin includes New Mexico, so the ercot flag assumes the Texas side"
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas AI oilfield deployment December 2026",
+    "Texas autonomous driverless trucks robotaxi launch December 2026",
+    "Texas \"AI\" farm ranch water port drone announced December 2026 press release",
+    "Port Houston OR \"Port of Corpus Christi\" OR DFW Airport artificial intelligence December 2026",
+    "Waymo OR Zoox OR Aurora OR Avride Texas December 2026 announcement",
+    "Permian autonomous drilling AI Halliburton OR SLB OR ExxonMobil OR Chevron December 2026",
+    "Texas A&M AgriLife AI December 2026",
+    "drone delivery Texas Wing OR Zipline OR \"Prime Air\" new city December 2026",
+    "Aurora Innovation OR \"Bot Auto\" OR Waabi Texas driverless trucks December 2026",
+    "TxDOT artificial intelligence crash detection OR traffic December 2026",
+    "wing.com blog DoorDash Houston drone delivery 2027",
+    "about.doordash.com newsroom Wing drone delivery 50 communities 10 metros 2027",
+    "businesswire OR prnewswire December 2026 Permian Basin AI deployment operator announces",
+    "Texas construction site AI robots OR autonomous equipment December 2026",
+    "Texas water utility AI leak detection December 2026",
+    "Texas cattle ranch AI OR drones OR \"virtual fencing\" announced December 2026",
+    "\"RAIA\" Robotic Assistance Devices Permian Basin demonstrations oil field operators",
+    "aitx.ai news RAIA oil field security West Texas December 9",
+    "\"RAD Takes Aim at the Cost and Complexity of Oil Field Security with RAIA\"",
+    "Texas December 2026 AI American Airlines OR Southwest OR BNSF OR \"Union Pacific\" OR Saronic deploys",
+    "Texas autonomous robots farm OR oilfield OR port news \"Dec. 2026\" OR \"December 2026\" Houston Chronicle OR Texas Tribune OR KXAN",
+    "aboutamazon.com Rivr delivery robot Austin pilot",
+    "Waymo Dallas expansion December 8 2026 service area"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "beat": "power-and-compute",
+  "findings": [
+    {
+      "headline": "ERCOT published its Batch Zero eligibility audit and a data center community impact report.",
+      "what_happened": "ERCOT released two reports ordered by Governor Abbott's August 3rd letter: a Data Center State and Community Impact Report built on responses from more than 400 data center and crypto-mining developers, and a Batch Zero Eligibility Verification Report that found most proposed large loads met the criteria and disqualified the rest from Batch Zero. ERCOT says it will brief the PUCT at the December 17th open meeting and resume the Batch Zero study in January.",
+      "who_decided": "Electric Reliability Council of Texas (ERCOT)",
+      "when": "2026-12-10",
+      "where": {"counties": [], "statewide": true, "ercot": true},
+      "quote": "ERCOT’s report concludes that 234 (totaling 155,555 MW) of the 252 (overall peak demand capacity of 166,798 MW) proposed",
+      "url": "https://www.ercot.com/news/release/12102026-ercot-publishes-data",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "The audit decides which data centers stay in line for grid power, and the January restart sets when the paused large-load hookups move again.",
+      "unverified": [
+        "The quote is the opening of a longer sentence; the fetch tool returned only its first part, so the sentence's ending was not read",
+        "The full report PDFs were not opened; ERCOT's December 10th cover letter PDF was fetched but its text was not readable",
+        "Secondary coverage (cryptobriefing) says reviews may slip to April; that page returned 403 and the claim was not checked against ERCOT",
+        "A separate ERCOT request to energize nine data centers (reported as December 3rd or December 7th, Project No. 59142) was not confirmed from a primary filing and is left out"
+      ]
+    },
+    {
+      "headline": "TCEQ approved air permits for Chevron's gas plant that will power Microsoft's Pecos data center campus.",
+      "what_happened": "At a Wednesday hearing the Texas Commission on Environmental Quality issued air quality and emissions permit approvals for Chevron's Project Kilby, a proposed West Texas power facility meant to supply Microsoft's data center campus at Pecos for 20 years. The commission denied two hearing requests and one request for reconsideration, saying the requesters gave addresses more than 20 miles from the plant.",
+      "who_decided": "Texas Commission on Environmental Quality",
+      "when": "2026-12-16",
+      "where": {"counties": [], "statewide": false, "ercot": false},
+      "quote": "The Texas Commission on Environmental Quality issued air quality and emissions permit approvals",
+      "url": "http://boereport.com/2026/12/16/chevron-wins-texas-regulator-permit-approval-for-data-center-power-plant/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "It clears the way for a gas plant built to feed one data center directly, and neighbors' bids for a contested hearing were turned down.",
+      "unverified": [
+        "Reuters wire as carried by boereport.com; the TCEQ order itself was not fetched (TCEQ systems in an outage since December 2nd)",
+        "The county of the power facility is not named in the source; Pecos is in Reeves County but the plant site was not confirmed",
+        "Whether the plant connects to ERCOT or serves the campus behind the meter was not confirmed; ercot set false for that reason, not as a finding",
+        "Plant megawatts not stated in the source",
+        "Hearing date is given as Wednesday; the article is dated December 16th, 2026, which was read as the hearing date"
+      ]
+    },
+    {
+      "headline": "Denton City Council voted 6-0 to stop taking new data center applications for 90 days.",
+      "what_happened": "On December 1st the Denton City Council passed an ordinance pausing new commercial data center applications while the city studies water, sewer and electric capacity. The two projects already approved are not affected. The pause ends March 1st unless the council grants one 90-day extension.",
+      "who_decided": "Denton City Council",
+      "when": "2026-12-01",
+      "where": {"counties": ["Denton"], "statewide": false, "ercot": true},
+      "quote": "Unless the council votes to grant a 90-day extension, the moratorium will expire March 1.",
+      "url": "https://communityimpact.com/denton/government/denton-city-council-approves-90-day-moratorium-on-data-centers/",
+      "source_type": "journalism",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "A North Texas city with its own electric utility said its water, sewer and grid capacity can't take more data centers until it writes rules.",
+      "unverified": [
+        "The city's ordinance and minutes were not fetched",
+        "Denton Municipal Electric's ERCOT membership is general knowledge, not stated in the source"
+      ]
+    },
+    {
+      "headline": "A TCEQ IT outage since December 2nd has cut off public access to data center permit records and comment systems.",
+      "what_happened": "Systems on TCEQ's website for permit status, public comments and records requests have been down since December 2nd. Residents from Bastrop County and the Caldwell Data Center Action Team protested at TCEQ headquarters asking for a pause on data center permits. TCEQ says permit review continues and it opened alternate comment portals and extended some deadlines.",
+      "who_decided": "Texas Commission on Environmental Quality",
+      "when": "2026-12-16",
+      "where": {"counties": ["Bastrop", "Caldwell"], "statewide": true, "ercot": false},
+      "quote": "Several systems on the agency's website remain unavailable following an IT outage that began Dec. 2.",
+      "url": "https://cbsaustin.com/news/local/residents-in-the-dark-about-data-center-permits-as-tceq-outage-enters-second-week",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Neighbors can't easily see or comment on data center permits while the state keeps reviewing them, the same week TCEQ approved the Chevron plant.",
+      "unverified": [
+        "No TCEQ notice of the outage was fetched",
+        "Caldwell is named as a resident group, not confirmed as a county with a pending permit",
+        "Whether any data center permit got final approval during the outage was not answered by TCEQ per the article"
+      ]
+    },
+    {
+      "headline": "Comments on the PUCT staff's standard large load interconnection agreement closed December 14th.",
+      "what_happened": "PUCT staff proposed a standard large load interconnection agreement in Project No. 59999 on November 5th, building on the large load rule. Comments or hearing requests were due December 14th. The proposal would put the full cost of load interconnection facilities on large load customers.",
+      "who_decided": "Public Utility Commission of Texas staff",
+      "when": "2026-12-14",
+      "where": {"counties": [], "statewide": true, "ercot": true},
+      "quote": "Interested parties have until December 14, 2026, to submit comments on the proposed SLLIA or request a public hearing.",
+      "url": "https://www.troutman.com/insights/puct-staff-proposes-a-standard-large-load-interconnection-agreement-what-data-center-developers-utilities-and-investors-need-to-know/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "The agreement sets who pays for wires to new data centers, which decides whether that cost lands on other ratepayers.",
+      "unverified": [
+        "Law firm client alert dated November 23rd, 2026, not the PUCT filing itself; Project No. 59999 on interchange.puc.texas.gov was not fetched",
+        "Who filed comments by December 14th and whether a hearing was requested is unknown",
+        "This is a staff proposal, not a commission decision"
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "ERCOT large load data center December 2026",
+    "PUCT large load interconnection rule December 2026 SB 6",
+    "Texas county commissioners data center tax abatement approved December 2026",
+    "ERCOT December 3 2026 resume energization nine data centers PUCT filing",
+    "PUCT 4CP transmission cost allocation rule adopted December 2026",
+    "Texas data center water city council vote December 2026",
+    "Texas data center news December 15 2026",
+    "Denton city council 90 days data center applications pause December 1",
+    "ercot.com 59142 December 2026 energization large loads good cause filing"
+  ]
+}

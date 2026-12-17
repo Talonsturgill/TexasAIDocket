@@ -1,0 +1,82 @@
+{
+ "run_date": "2026-12-16",
+ "effort": "medium",
+ "phases": {
+  "wake": {
+   "status": "done",
+   "artifacts": [
+    "out/views/directive.json"
+   ]
+  },
+  "craft": {
+   "status": "skipped",
+   "note": "not run, time spent on record"
+  },
+  "sweep": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-16/tmp/staleness.txt",
+    "out/2026-12-16/scouts/"
+   ]
+  },
+  "reverify": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-16/tmp/reverify.txt",
+    "out/2026-12-16/tmp/remeasure.json",
+    "ledger/docket.json"
+   ]
+  },
+  "discover": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-16/tmp/puc.rss",
+    "knowledge/shared/SOURCES_FIELD_LOG.md"
+   ]
+  },
+  "admit": {
+   "status": "done",
+   "artifacts": [
+    "ledger/docket.json tx-2026-0426 tx-2026-0427"
+   ]
+  },
+  "claims": {
+   "status": "in_progress",
+   "artifacts": [
+    "out/2026-12-16/claims.json"
+   ]
+  },
+  "instrument": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-16/tmp/p7-*.log"
+   ]
+  },
+  "selection": {
+   "status": "done",
+   "story": "tx-2026-0427 Round Rock Flock",
+   "refused": "tx-2026-0426 Amazon RIVR (story_guard: velocity post 2026-12-16 on every platform)"
+  },
+  "directors": "done",
+  "copy": "done",
+  "chassis": "done",
+  "art": "in_progress",
+  "pixel": "pending",
+  "gates12b": "pending",
+  "aggregate": "pending",
+  "assembly": "pending",
+  "panel_ready": "pending",
+  "scoring": "pending",
+  "ship": "pending",
+  "retro": "pending",
+  "email": "pending"
+ },
+ "notes": [
+  "treatment street picked whole, tone watch, accent dusk gold = a Flock lens that is recording",
+  "caption: critic rewrite of the-object (Zoom out), clean",
+  "copy.json: removed unclaimed Austin sentence on slide 7; slide 6 labels shortened",
+  "chassis 2026-12-16-darklens-bespoke.js, one new model grant_tag",
+  "nine artists spawned",
+  "Dec 15 catch-up delivered by subagent: Telegram, Instagram photos, Facebook photos, LinkedIn PDF, TikTok photos, X x3, Pinterest scheduled Dec 17 6:00 to 11:30 AM Central; Reel HELD (slideshow 42%/49% under 50/70; no room plan, no judge, voice transcribed 74%, frozen stretches, captions 20 to 22 cps); YouTube waits; Bluesky BLOCKED (no Reel, 9 > 4 images); 9 Gemini voice takes paid, kept on paid-assets; report out/2026-12-15-delivery/report.md; deck_delivery owed exit 0"
+ ]
+}

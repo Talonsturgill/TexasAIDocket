@@ -1,0 +1,2415 @@
+{
+ "canvas": {
+  "width": 1080,
+  "height": 1350,
+  "scale": 2.0,
+  "px": [
+   2160,
+   2700
+  ]
+ },
+ "text_window": 320,
+ "slides": [
+  {
+   "file": "slide-01.html",
+   "png": "slide-01.png",
+   "console_errors": [
+    "FRAME01 lens aim error 0.50 deg",
+    "FRAME01 focal 1302 px, lens at 360,450, sedan nose at 707,983, cam uvh -1.15,2.62,-8.68",
+    "FRAME01 panel bottom edge at 144,112",
+    "FRAME01 panel right low corner at 476,252",
+    "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+   ],
+   "page_errors": [],
+   "overflow_warnings": [],
+   "fonts_missing": [],
+   "text_nodes": [
+    {
+     "text": "texasaidocket.com",
+     "x": 727,
+     "y": 1234,
+     "w": 273,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       727,
+       1236,
+       273,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "Plate readers helped find missing persons. Why did Round Rock switch Flock off?",
+     "x": 556,
+     "y": 170,
+     "w": 444,
+     "h": 370,
+     "font_px": 63,
+     "weight": "700",
+     "family": "Fraunces",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       556,
+       161,
+       346,
+       78
+      ],
+      [
+       556,
+       223,
+       287,
+       78
+      ],
+      [
+       556,
+       284,
+       432,
+       78
+      ],
+      [
+       556,
+       346,
+       404,
+       78
+      ],
+      [
+       556,
+       408,
+       315,
+       78
+      ],
+      [
+       556,
+       470,
+       259,
+       78
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "Police Chief Allen Banks ended all of the department's Flock use effective immediately. The city says plate readers also helped officers recover stolen vehicles.",
+     "x": 558,
+     "y": 562,
+     "w": 440,
+     "h": 173,
+     "font_px": 25,
+     "weight": "600",
+     "family": "Manrope",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       558,
+       561,
+       425,
+       35
+      ],
+      [
+       558,
+       596,
+       432,
+       35
+      ],
+      [
+       558,
+       630,
+       377,
+       35
+      ],
+      [
+       558,
+       665,
+       424,
+       35
+      ],
+      [
+       558,
+       699,
+       186,
+       35
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "A Round Rock curb",
+     "x": 80,
+     "y": 80,
+     "w": 282,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       80,
+       82,
+       282,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "01 / 09",
+     "x": 884,
+     "y": 80,
+     "w": 116,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       884,
+       82,
+       116,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "c58 c52 c55 c61",
+     "x": 80,
+     "y": 1234,
+     "w": 241,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       80,
+       1236,
+       241,
+       31
+      ]
+     ],
+     "anc": []
+    }
+   ],
+   "body_overflow": false,
+   "canvas_text": [],
+   "svg_plates": [],
+   "rules": [],
+   "encodings": [],
+   "contacts": [],
+   "nondeterminism": [],
+   "render_ms": 30589,
+   "ok": true,
+   "load_ms": 450,
+   "canvases": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1350,
+     "bw": 2160,
+     "bh": 2700,
+     "area_frac": 1,
+     "backing_ratio": 2,
+     "sample_ok": true,
+     "mean": 96.6,
+     "variance": 2016.4
+    }
+   ],
+   "breather": false,
+   "leaders": [],
+   "map": {
+    "map": false,
+    "ok": true,
+    "problems": [],
+    "notes": [],
+    "labels_checked": 0,
+    "marks": 0
+   },
+   "native_crops": {
+    "ok": true,
+    "dir": "crops",
+    "tiles": 6
+   }
+  },
+  {
+   "file": "slide-02.html",
+   "png": "slide-02.png",
+   "console_errors": [
+    "FRAME02 skip0 [835,1118] skipF [456,551] skipN [426,506] pole [877,550] lens [871,323] top [878,213]",
+    "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+   ],
+   "page_errors": [],
+   "overflow_warnings": [],
+   "fonts_missing": [],
+   "text_nodes": [
+    {
+     "text": "texasaidocket.com",
+     "x": 727,
+     "y": 1234,
+     "w": 273,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       727,
+       1236,
+       273,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "Round Rock police ran plate readers from 2010 and Flock from 2022",
+     "x": 76,
+     "y": 812,
+     "w": 440,
+     "h": 212,
+     "font_px": 54,
+     "weight": "700",
+     "family": "Fraunces",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       76,
+       804,
+       420,
+       67
+      ],
+      [
+       76,
+       857,
+       376,
+       67
+      ],
+      [
+       76,
+       910,
+       332,
+       67
+      ],
+      [
+       76,
+       963,
+       381,
+       67
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "Each skip line on this road stands for one year, from 2010 to the decision. The spacing between them is illustrative.",
+     "x": 78,
+     "y": 1044,
+     "w": 420,
+     "h": 136,
+     "font_px": 25,
+     "weight": "600",
+     "family": "Manrope",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       78,
+       1043,
+       393,
+       35
+      ],
+      [
+       78,
+       1077,
+       345,
+       35
+      ],
+      [
+       78,
+       1111,
+       367,
+       35
+      ],
+      [
+       78,
+       1145,
+       227,
+       35
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "2010",
+     "x": 702,
+     "y": 1069,
+     "w": 108,
+     "h": 47,
+     "font_px": 28,
+     "weight": "700",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       720,
+       1073,
+       72,
+       37
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "2022",
+     "x": 334,
+     "y": 520,
+     "w": 108,
+     "h": 47,
+     "font_px": 28,
+     "weight": "700",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       352,
+       524,
+       72,
+       37
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "The long road",
+     "x": 80,
+     "y": 80,
+     "w": 215,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       80,
+       82,
+       215,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "02 / 09",
+     "x": 884,
+     "y": 80,
+     "w": 116,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       884,
+       82,
+       116,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "c53 c56",
+     "x": 80,
+     "y": 1234,
+     "w": 113,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       80,
+       1236,
+       113,
+       31
+      ]
+     ],
+     "anc": []
+    }
+   ],
+   "body_overflow": false,
+   "canvas_text": [],
+   "svg_plates": [],
+   "rules": [],
+   "encodings": [],
+   "contacts": [],
+   "nondeterminism": [],
+   "render_ms": 24543,
+   "ok": true,
+   "load_ms": 351,
+   "canvases": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1350,
+     "bw": 2160,
+     "bh": 2700,
+     "area_frac": 1,
+     "backing_ratio": 2,
+     "sample_ok": true,
+     "mean": 100.2,
+     "variance": 3340.3
+    }
+   ],
+   "breather": false,
+   "leaders": [],
+   "map": {
+    "map": false,
+    "ok": true,
+    "problems": [],
+    "notes": [],
+    "labels_checked": 0,
+    "marks": 0
+   },
+   "native_crops": {
+    "ok": true,
+    "dir": "crops",
+    "tiles": 6
+   }
+  },
+  {
+   "file": "slide-03.html",
+   "png": "slide-03.png",
+   "console_errors": [
+    "FRAME03 grid 9x7 heads 63 brass 30 plain 33 persp D 2044 f 1546 last panel bottom 1323 foot 1420",
+    "TXBENCH: RELIEF {\"height_range\":40.03982026313936,\"materials\":14,\"cast_fraction\":0.6860663580246914,\"area\":1,\"render_ms\":6649.5}",
+    "FRAME03 type [166,415,439,548]"
+   ],
+   "page_errors": [],
+   "overflow_warnings": [],
+   "fonts_missing": [],
+   "text_nodes": [
+    {
+     "text": "texasaidocket.com",
+     "x": 727,
+     "y": 1234,
+     "w": 273,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       727,
+       1236,
+       273,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "A state grant paid for 30 of Round Rock's 63 Flock cameras",
+     "x": 72,
+     "y": 166,
+     "w": 560,
+     "h": 187,
+     "font_px": 63.5,
+     "weight": "700",
+     "family": "Fraunces",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       72,
+       158,
+       543,
+       78
+      ],
+      [
+       72,
+       220,
+       509,
+       78
+      ],
+      [
+       72,
+       282,
+       460,
+       78
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "The grant came from the Motor Vehicle Crime Prevention Authority, a division of the Texas Department of Motor Vehicles. Each head here is one camera, and a brass plate marks a grant camera.",
+     "x": 676,
+     "y": 178,
+     "w": 336,
+     "h": 261,
+     "font_px": 24,
+     "weight": "600",
+     "family": "Manrope",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       676,
+       177,
+       280,
+       33
+      ],
+      [
+       676,
+       210,
+       230,
+       33
+      ],
+      [
+       676,
+       242,
+       262,
+       33
+      ],
+      [
+       676,
+       275,
+       231,
+       33
+      ],
+      [
+       676,
+       308,
+       240,
+       33
+      ],
+      [
+       676,
+       340,
+       307,
+       33
+      ],
+      [
+       676,
+       373,
+       274,
+       33
+      ],
+      [
+       676,
+       405,
+       315,
+       33
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "63 cameras",
+     "x": 72,
+     "y": 445,
+     "w": 196,
+     "h": 45,
+     "font_px": 25,
+     "weight": "700",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       90,
+       450,
+       160,
+       34
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "30 grant funded",
+     "x": 285,
+     "y": 445,
+     "w": 276,
+     "h": 45,
+     "font_px": 25,
+     "weight": "700",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       303,
+       450,
+       240,
+       34
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "The count",
+     "x": 80,
+     "y": 80,
+     "w": 149,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       80,
+       82,
+       149,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "03 / 09",
+     "x": 884,
+     "y": 80,
+     "w": 116,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       884,
+       82,
+       116,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "c54 c62",
+     "x": 80,
+     "y": 1234,
+     "w": 113,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       80,
+       1236,
+       113,
+       31
+      ]
+     ],
+     "anc": []
+    }
+   ],
+   "body_overflow": false,
+   "canvas_text": [],
+   "svg_plates": [],
+   "rules": [],
+   "encodings": [],
+   "contacts": [],
+   "nondeterminism": [],
+   "render_ms": 11390,
+   "ok": true,
+   "load_ms": 240,
+   "canvases": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1350,
+     "bw": 2160,
+     "bh": 2700,
+     "area_frac": 1,
+     "backing_ratio": 2,
+     "sample_ok": true,
+     "mean": 79.9,
+     "variance": 1024
+    }
+   ],
+   "breather": false,
+   "leaders": [],
+   "map": {
+    "map": false,
+    "ok": true,
+    "problems": [],
+    "notes": [],
+    "labels_checked": 0,
+    "marks": 0
+   },
+   "native_crops": {
+    "ok": true,
+    "dir": "crops",
+    "tiles": 6
+   }
+  },
+  {
+   "file": "slide-04.html",
+   "png": "slide-04.png",
+   "console_errors": [
+    "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+   ],
+   "page_errors": [],
+   "overflow_warnings": [],
+   "fonts_missing": [],
+   "text_nodes": [
+    {
+     "text": "texasaidocket.com",
+     "x": 727,
+     "y": 1234,
+     "w": 273,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       727,
+       1236,
+       273,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "Round Rock kept its plate data for only seven days",
+     "x": 300,
+     "y": 168,
+     "w": 696,
+     "h": 123,
+     "font_px": 62.5,
+     "weight": "700",
+     "family": "Fraunces",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       300,
+       160,
+       657,
+       77
+      ],
+      [
+       300,
+       221,
+       601,
+       77
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "Its safeguards came to include routine audits, limited access and restrictive search rules. Each fresh bar stands for one day kept.",
+     "x": 302,
+     "y": 308,
+     "w": 640,
+     "h": 106,
+     "font_px": 26,
+     "weight": "600",
+     "family": "Manrope",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       302,
+       307,
+       564,
+       36
+      ],
+      [
+       302,
+       342,
+       594,
+       36
+      ],
+      [
+       302,
+       378,
+       411,
+       36
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "7 days kept",
+     "x": 514,
+     "y": 465,
+     "w": 241,
+     "h": 51,
+     "font_px": 28,
+     "weight": "700",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       536,
+       471,
+       197,
+       37
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "The memory",
+     "x": 80,
+     "y": 80,
+     "w": 166,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       80,
+       82,
+       166,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "04 / 09",
+     "x": 884,
+     "y": 80,
+     "w": 116,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       884,
+       82,
+       116,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "c74 c57 c60",
+     "x": 80,
+     "y": 1234,
+     "w": 177,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       80,
+       1236,
+       177,
+       31
+      ]
+     ],
+     "anc": []
+    }
+   ],
+   "body_overflow": false,
+   "canvas_text": [],
+   "svg_plates": [],
+   "rules": [],
+   "encodings": [],
+   "contacts": [],
+   "nondeterminism": [],
+   "render_ms": 32373,
+   "ok": true,
+   "load_ms": 334,
+   "canvases": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1350,
+     "bw": 2160,
+     "bh": 2700,
+     "area_frac": 1,
+     "backing_ratio": 2,
+     "sample_ok": true,
+     "mean": 119,
+     "variance": 2175.5
+    }
+   ],
+   "breather": false,
+   "leaders": [],
+   "map": {
+    "map": false,
+    "ok": true,
+    "problems": [],
+    "notes": [],
+    "labels_checked": 0,
+    "marks": 0
+   },
+   "native_crops": {
+    "ok": true,
+    "dir": "crops",
+    "tiles": 6
+   }
+  },
+  {
+   "file": "slide-05.html",
+   "png": "slide-05.png",
+   "console_errors": [
+    "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+   ],
+   "page_errors": [],
+   "overflow_warnings": [],
+   "fonts_missing": [],
+   "text_nodes": [
+    {
+     "text": "texasaidocket.com",
+     "x": 727,
+     "y": 1234,
+     "w": 273,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       727,
+       1236,
+       273,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "The Tribune says a Round Rock lieutenant searched for its reporter's car",
+     "x": 72,
+     "y": 128,
+     "w": 880,
+     "h": 229,
+     "font_px": 78,
+     "weight": "700",
+     "family": "Fraunces",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       72,
+       118,
+       831,
+       96
+      ],
+      [
+       72,
+       194,
+       810,
+       96
+      ],
+      [
+       72,
+       271,
+       632,
+       96
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "Police told the reporter an internal review found the search and the release of the images against policy, and the lieutenant was disciplined. The man pictured is not the reporter.",
+     "x": 74,
+     "y": 381,
+     "w": 820,
+     "h": 110,
+     "font_px": 27,
+     "weight": "600",
+     "family": "Manrope",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       74,
+       380,
+       806,
+       37
+      ],
+      [
+       74,
+       417,
+       813,
+       37
+      ],
+      [
+       74,
+       454,
+       622,
+       37
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "One car",
+     "x": 80,
+     "y": 80,
+     "w": 116,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       80,
+       82,
+       116,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "05 / 09",
+     "x": 884,
+     "y": 80,
+     "w": 116,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       884,
+       82,
+       116,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "c76",
+     "x": 80,
+     "y": 1234,
+     "w": 48,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       80,
+       1236,
+       48,
+       31
+      ]
+     ],
+     "anc": []
+    }
+   ],
+   "body_overflow": false,
+   "canvas_text": [],
+   "svg_plates": [],
+   "rules": [],
+   "encodings": [],
+   "contacts": [],
+   "nondeterminism": [],
+   "render_ms": 48102,
+   "ok": true,
+   "load_ms": 334,
+   "canvases": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1350,
+     "bw": 2160,
+     "bh": 2700,
+     "area_frac": 1,
+     "backing_ratio": 2,
+     "sample_ok": true,
+     "mean": 97,
+     "variance": 2288.1
+    }
+   ],
+   "breather": false,
+   "leaders": [],
+   "map": {
+    "map": false,
+    "ok": true,
+    "problems": [],
+    "notes": [],
+    "labels_checked": 0,
+    "marks": 0
+   },
+   "native_crops": {
+    "ok": true,
+    "dir": "crops",
+    "tiles": 6
+   }
+  },
+  {
+   "file": "slide-06.html",
+   "png": "slide-06.png",
+   "console_errors": [
+    "FRAME06 head 500,690 lens 656,651 pole@head 322,659 pole@-1 342,2437 tags 718,247 w0.290 h0.034 | 673,350 w0.247 h0.034 | 646,452 w0.220 h0.034",
+    "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+    "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+    "FRAME06 type 901 to 1200"
+   ],
+   "page_errors": [],
+   "overflow_warnings": [],
+   "fonts_missing": [],
+   "text_nodes": [
+    {
+     "text": "texasaidocket.com",
+     "x": 727,
+     "y": 1234,
+     "w": 273,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       727,
+       1236,
+       273,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "Chief Allen Banks gave three reasons for ending all Flock use",
+     "x": 420,
+     "y": 901,
+     "w": 580,
+     "h": 169,
+     "font_px": 57.5,
+     "weight": "700",
+     "family": "Fraunces",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       420,
+       893,
+       538,
+       71
+      ],
+      [
+       420,
+       949,
+       572,
+       71
+      ],
+      [
+       420,
+       1006,
+       290,
+       71
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "The grant funded contract was expiring and fewer agencies were taking part. Multiple plate reader bills had been filed in the Legislature.",
+     "x": 422,
+     "y": 1092,
+     "w": 580,
+     "h": 108,
+     "font_px": 26,
+     "weight": "600",
+     "family": "Manrope",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       422,
+       1091,
+       537,
+       36
+      ],
+      [
+       422,
+       1127,
+       576,
+       36
+      ],
+      [
+       422,
+       1163,
+       544,
+       36
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "The answer",
+     "x": 80,
+     "y": 80,
+     "w": 166,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       80,
+       82,
+       166,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "06 / 09",
+     "x": 884,
+     "y": 80,
+     "w": 116,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       884,
+       82,
+       116,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "c64 c55",
+     "x": 80,
+     "y": 1234,
+     "w": 113,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       80,
+       1236,
+       113,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "The grant funded contract expiring",
+     "x": 455,
+     "y": 224,
+     "w": 526,
+     "h": 46,
+     "font_px": 24,
+     "weight": "700",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       473,
+       230,
+       490,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "Fewer participating agencies",
+     "x": 453,
+     "y": 327,
+     "w": 439,
+     "h": 46,
+     "font_px": 24,
+     "weight": "700",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       471,
+       333,
+       403,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "Plate reader bills filed",
+     "x": 455,
+     "y": 429,
+     "w": 382,
+     "h": 46,
+     "font_px": 24,
+     "weight": "700",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       473,
+       435,
+       346,
+       31
+      ]
+     ],
+     "anc": []
+    }
+   ],
+   "body_overflow": false,
+   "canvas_text": [],
+   "svg_plates": [],
+   "rules": [],
+   "encodings": [],
+   "contacts": [],
+   "nondeterminism": [],
+   "render_ms": 37768,
+   "ok": true,
+   "load_ms": 302,
+   "canvases": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1350,
+     "bw": 2160,
+     "bh": 2700,
+     "area_frac": 1,
+     "backing_ratio": 2,
+     "sample_ok": true,
+     "mean": 99,
+     "variance": 2210
+    }
+   ],
+   "breather": false,
+   "leaders": [],
+   "map": {
+    "map": false,
+    "ok": true,
+    "problems": [],
+    "notes": [],
+    "labels_checked": 0,
+    "marks": 0
+   },
+   "native_crops": {
+    "ok": true,
+    "dir": "crops",
+    "tiles": 6
+   }
+  },
+  {
+   "file": "slide-07.html",
+   "png": "slide-07.png",
+   "console_errors": [
+    "FRAME07 towns [[\"rr\",[520,264]],[\"pf\",[580,323]],[\"ba\",[894,605]],[\"ta\",[787,205]],[\"hu\",[651,232]],[\"ma\",[646,408]],[\"sv\",[401,512]],[\"el\",[832,397]],[\"ky\",[333,720]],[\"au\",[461,475]]]",
+    "FRAME07 counties 19, four-county share 0.507",
+    "TXBENCH: RELIEF {\"height_range\":117.42937463521957,\"materials\":11,\"cast_fraction\":0.9107649176954733,\"area\":1,\"render_ms\":14534.099999999627}"
+   ],
+   "page_errors": [],
+   "overflow_warnings": [],
+   "fonts_missing": [],
+   "text_nodes": [
+    {
+     "text": "texasaidocket.com",
+     "x": 727,
+     "y": 1234,
+     "w": 273,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       727,
+       1236,
+       273,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "Seven other cities recently chose to end Flock, KUT reports",
+     "x": 72,
+     "y": 804,
+     "w": 900,
+     "h": 234,
+     "font_px": 79.5,
+     "weight": "700",
+     "family": "Fraunces",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       72,
+       793,
+       850,
+       98
+      ],
+      [
+       72,
+       871,
+       786,
+       98
+      ],
+      [
+       72,
+       949,
+       244,
+       98
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "They are Pflugerville, Bastrop, Taylor, Hutto, Manor, Sunset Valley and Elgin. Kyle agreed to cover its cameras until a referendum next May.",
+     "x": 74,
+     "y": 1060,
+     "w": 860,
+     "h": 120,
+     "font_px": 29,
+     "weight": "600",
+     "family": "Manrope",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       74,
+       1060,
+       806,
+       40
+      ],
+      [
+       74,
+       1100,
+       762,
+       40
+      ],
+      [
+       74,
+       1140,
+       298,
+       40
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "Round Rock",
+     "x": 267,
+     "y": 166,
+     "w": 209,
+     "h": 45,
+     "font_px": 27,
+     "weight": "700",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       285,
+       170,
+       173,
+       36
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "Pflugerville",
+     "x": 603,
+     "y": 273,
+     "w": 216,
+     "h": 40,
+     "font_px": 24,
+     "weight": "700",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       619,
+       276,
+       184,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "Bastrop",
+     "x": 731,
+     "y": 527,
+     "w": 140,
+     "h": 40,
+     "font_px": 24,
+     "weight": "700",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       747,
+       530,
+       108,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "Taylor",
+     "x": 810,
+     "y": 165,
+     "w": 124,
+     "h": 40,
+     "font_px": 24,
+     "weight": "700",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       826,
+       168,
+       92,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "Hutto",
+     "x": 597,
+     "y": 114,
+     "w": 109,
+     "h": 40,
+     "font_px": 24,
+     "weight": "700",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       613,
+       117,
+       77,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "Manor",
+     "x": 514,
+     "y": 368,
+     "w": 109,
+     "h": 40,
+     "font_px": 24,
+     "weight": "700",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       530,
+       371,
+       77,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "Sunset Valley",
+     "x": 147,
+     "y": 434,
+     "w": 232,
+     "h": 40,
+     "font_px": 24,
+     "weight": "700",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       163,
+       437,
+       200,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "Elgin",
+     "x": 700,
+     "y": 319,
+     "w": 109,
+     "h": 40,
+     "font_px": 24,
+     "weight": "700",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       716,
+       322,
+       77,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "Kyle",
+     "x": 214,
+     "y": 638,
+     "w": 93,
+     "h": 40,
+     "font_px": 24,
+     "weight": "700",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       230,
+       641,
+       61,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "Austin",
+     "x": 484,
+     "y": 457,
+     "w": 124,
+     "h": 40,
+     "font_px": 24,
+     "weight": "700",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       500,
+       460,
+       92,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "The neighbours",
+     "x": 80,
+     "y": 80,
+     "w": 232,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       80,
+       82,
+       232,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "07 / 09",
+     "x": 884,
+     "y": 80,
+     "w": 116,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       884,
+       82,
+       116,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "c67 c68",
+     "x": 80,
+     "y": 1234,
+     "w": 113,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       80,
+       1236,
+       113,
+       31
+      ]
+     ],
+     "anc": []
+    }
+   ],
+   "body_overflow": false,
+   "canvas_text": [],
+   "svg_plates": [],
+   "rules": [],
+   "encodings": [],
+   "contacts": [],
+   "nondeterminism": [],
+   "render_ms": 27740,
+   "ok": true,
+   "load_ms": 335,
+   "canvases": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1350,
+     "bw": 2160,
+     "bh": 2700,
+     "area_frac": 1,
+     "backing_ratio": 2,
+     "sample_ok": true,
+     "mean": 77.7,
+     "variance": 855
+    }
+   ],
+   "breather": false,
+   "leaders": [],
+   "map": {
+    "map": true,
+    "ok": true,
+    "problems": [],
+    "notes": [
+     "'Round Rock': world-space map, held by gazetteer provenance only",
+     "'Pflugerville': world-space map, held by gazetteer provenance only",
+     "'Bastrop': world-space map, held by gazetteer provenance only",
+     "'Taylor': world-space map, held by gazetteer provenance only",
+     "'Hutto': world-space map, held by gazetteer provenance only",
+     "'Manor': world-space map, held by gazetteer provenance only",
+     "'Sunset Valley': world-space map, held by gazetteer provenance only",
+     "'Elgin': world-space map, held by gazetteer provenance only",
+     "'Kyle': world-space map, held by gazetteer provenance only",
+     "'Austin': world-space map, held by gazetteer provenance only"
+    ],
+    "labels_checked": 0,
+    "marks": 15
+   },
+   "native_crops": {
+    "ok": true,
+    "dir": "crops",
+    "tiles": 6
+   }
+  },
+  {
+   "file": "slide-08.html",
+   "png": "slide-08.png",
+   "console_errors": [
+    "FRAME08 numeral 5 4.80 x 6.40 m, depth 1.2, 485 outline points",
+    "FRAME08 dome 808,642 numeral top 435,585 base 400,1222 pole x 3.15 top 737,923",
+    "FRAME08 flag tip 608,530 dek bottom 488",
+    "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+    "FRAME08 pill 82,633,235,679 numeral left edge 253"
+   ],
+   "page_errors": [],
+   "overflow_warnings": [],
+   "fonts_missing": [],
+   "text_nodes": [
+    {
+     "text": "texasaidocket.com",
+     "x": 727,
+     "y": 1234,
+     "w": 273,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       727,
+       1236,
+       273,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "Five plate reader bills were filed by December 4th, ahead of January",
+     "x": 72,
+     "y": 132,
+     "w": 936,
+     "h": 222,
+     "font_px": 75.5,
+     "weight": "700",
+     "family": "Fraunces",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       129,
+       122,
+       822,
+       93
+      ],
+      [
+       91,
+       196,
+       898,
+       93
+      ],
+      [
+       377,
+       270,
+       325,
+       93
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "One from Austin-Round Rock state Rep. John Bucy would bar law enforcement use altogether. The granite 5 is a sculpture of the count, not a real monument.",
+     "x": 120,
+     "y": 376,
+     "w": 840,
+     "h": 112,
+     "font_px": 27,
+     "weight": "600",
+     "family": "Manrope",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       128,
+       376,
+       823,
+       37
+      ],
+      [
+       141,
+       413,
+       799,
+       37
+      ],
+      [
+       359,
+       450,
+       362,
+       37
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "5 bills",
+     "x": 82,
+     "y": 633,
+     "w": 152,
+     "h": 46,
+     "font_px": 26,
+     "weight": "700",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       100,
+       638,
+       116,
+       35
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "The Capitol",
+     "x": 80,
+     "y": 80,
+     "w": 182,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       80,
+       82,
+       182,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "08 / 09",
+     "x": 884,
+     "y": 80,
+     "w": 116,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       884,
+       82,
+       116,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "c70 c71 c72",
+     "x": 80,
+     "y": 1234,
+     "w": 177,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       80,
+       1236,
+       177,
+       31
+      ]
+     ],
+     "anc": []
+    }
+   ],
+   "body_overflow": false,
+   "canvas_text": [],
+   "svg_plates": [],
+   "rules": [],
+   "encodings": [],
+   "contacts": [],
+   "nondeterminism": [],
+   "render_ms": 26181,
+   "ok": true,
+   "load_ms": 386,
+   "canvases": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1350,
+     "bw": 2160,
+     "bh": 2700,
+     "area_frac": 1,
+     "backing_ratio": 2,
+     "sample_ok": true,
+     "mean": 104.3,
+     "variance": 2177.8
+    }
+   ],
+   "breather": false,
+   "leaders": [],
+   "map": {
+    "map": false,
+    "ok": true,
+    "problems": [],
+    "notes": [],
+    "labels_checked": 0,
+    "marks": 0
+   },
+   "native_crops": {
+    "ok": true,
+    "dir": "crops",
+    "tiles": 6
+   }
+  },
+  {
+   "file": "slide-09.html",
+   "png": "slide-09.png",
+   "console_errors": [
+    "FRAME09 sign 185,451 far lens 919,496 near pole foot 450,683 lamp foot -461,805 type top 801",
+    "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+   ],
+   "page_errors": [],
+   "overflow_warnings": [],
+   "fonts_missing": [],
+   "text_nodes": [
+    {
+     "text": "texasaidocket.com",
+     "x": 727,
+     "y": 1234,
+     "w": 273,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       727,
+       1236,
+       273,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "Round Rock's network is off. DPS still runs Flock on some state owned roads.",
+     "x": 72,
+     "y": 801,
+     "w": 610,
+     "h": 243,
+     "font_px": 62,
+     "weight": "700",
+     "family": "Fraunces",
+     "color": "rgb(255, 243, 240)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       72,
+       792,
+       580,
+       77
+      ],
+      [
+       72,
+       853,
+       497,
+       77
+      ],
+      [
+       72,
+       914,
+       496,
+       77
+      ],
+      [
+       72,
+       974,
+       338,
+       77
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "When lawmakers meet in January, who should decide if those cameras stay on? The distant lit lens is drawn to illustrate.",
+     "x": 74,
+     "y": 1066,
+     "w": 600,
+     "h": 106,
+     "font_px": 26,
+     "weight": "600",
+     "family": "Manrope",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       74,
+       1065,
+       563,
+       36
+      ],
+      [
+       74,
+       1100,
+       581,
+       36
+      ],
+      [
+       74,
+       1136,
+       315,
+       36
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "Past the city limit",
+     "x": 80,
+     "y": 80,
+     "w": 315,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       80,
+       82,
+       315,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "09 / 09",
+     "x": 884,
+     "y": 80,
+     "w": 116,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       884,
+       82,
+       116,
+       31
+      ]
+     ],
+     "anc": []
+    },
+    {
+     "text": "c75 c69 c70",
+     "x": 80,
+     "y": 1234,
+     "w": 177,
+     "h": 36,
+     "font_px": 24,
+     "weight": "400",
+     "family": "JetBrains Mono",
+     "color": "rgb(240, 230, 255)",
+     "decorative": false,
+     "overlap_ok": false,
+     "lines": [
+      [
+       80,
+       1236,
+       177,
+       31
+      ]
+     ],
+     "anc": []
+    }
+   ],
+   "body_overflow": false,
+   "canvas_text": [
+    {
+     "text": "ROUND ROCK",
+     "fn": "fillText",
+     "font": "600 214px Archivo"
+    },
+    {
+     "text": "CITY LIMIT",
+     "fn": "fillText",
+     "font": "600 150px Archivo"
+    }
+   ],
+   "svg_plates": [],
+   "rules": [],
+   "encodings": [],
+   "contacts": [],
+   "nondeterminism": [],
+   "render_ms": 30318,
+   "ok": true,
+   "load_ms": 312,
+   "canvases": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1350,
+     "bw": 2160,
+     "bh": 2700,
+     "area_frac": 1,
+     "backing_ratio": 2,
+     "sample_ok": true,
+     "mean": 92.6,
+     "variance": 2131.2
+    }
+   ],
+   "breather": false,
+   "leaders": [],
+   "map": {
+    "map": false,
+    "ok": true,
+    "problems": [],
+    "notes": [],
+    "labels_checked": 0,
+    "marks": 0
+   },
+   "native_crops": {
+    "ok": true,
+    "dir": "crops",
+    "tiles": 6
+   }
+  }
+ ]
+}

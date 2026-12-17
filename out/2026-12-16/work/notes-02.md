@@ -113,3 +113,12 @@ Backup: out/2026-12-16/tmp/keep/slide-02.pre-gate.html (deck render pre-copy kep
   vivid 0.854), layout_check --require exit 0, print_ban clean. png + report entry copied into out/2026-12-16/render.
 Still weak: near field aggregate reads blocky at 1080; the glow reads as a sun disc behind the head more than a lens; no long pole
 shadow across the later skips yet (critic r2 fix 1).
+
+## Flow repair (one change: foreground at native resolution), 2026-12-17
+- Backup: out/2026-12-16/tmp/keep/slide-02.pre-flow.html. Renders in out/2026-12-16/work/flow-02 (4 renders).
+- ROOT CAUSE of the blocky foreground: TXT.roundedBox keeps BoxGeometry's grid UVs while squeezing the edge bands into r, so the slab's top face used only the middle ninth of every map (9x magnified). Fixed with planarUV() on the slab, gutters and curbs. Worth a MACHINE_QUEUE entry: any mapped roundedBox has this defect.
+- Asphalt albedo now a 2.4 m square tile at ~0.6 mm/texel of round shaded stones, mipmapped (LinearMipmapLinear, aniso 16).
+- Wear sheet now 24 m tile on 8192x2048 (~3 mm/texel); saw cut patches deleted (the four flat dark plates); added ravelled pits and tyre polish streaks for mid-scale detail.
+- Lens: 1.8 disc replaced by a 1.3 sprite with a near white core, accent body to 0.7 radius, short fall off (map carries colour, sprite colour white).
+- Measured (scratch run out/2026-12-16/tmp/lc02): detail 0.26 (was 0.32 with the blocks; 0.23-0.24 before the mid-scale wear), accent 0.0026 (was 0.0029). SKY IN FRAME printed. Render warnings 0.
+- Still weak: bloom is ~half the old size, not a third (accent floor); the wear blobs still smear slightly in depth; skips near 2010 faint at feed size.

@@ -432,6 +432,25 @@
   "render_sha256": "609f533fd0508d5ee8fba7e7ca5b120d08923310a2b4b48626a1f2d0fbdde691"
  },
  {
+  "slide": 1,
+  "round": 4,
+  "score": 8.0,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 8,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "fixes": [
+   "Round 3 fix 1 landed. The lens is now a flat recessed glass inside a black bezel that glows dusk gold from within, with the IR emitter row lit under it. It is the one warm point in the frame and clearly recording, aimed down the lane at the lit sedan, so the headline's question lands on it. Point 1 moves to 8. Remaining soft spot, optional: the sedan is still a low detail box (flat black grille slab, flat hood). Give it a chamfered bumper, a split grille and a soft headlamp spill on the asphalt ahead so the car the camera watches is as finished as the camera.",
+   "Round 3 fix 2 landed. The solar panel has an aluminium frame and a blue violet cell grid catching the coral key, and the lens no longer reads as a ball or signal lamp. Remaining soft spot, optional: the housing's side body is a plain mauve grey slab. Add a seam line, a few fasteners and a faint grime gradient toward the bottom so it holds up at full size beside the detailed lens."
+  ],
+  "verdict": "ship",
+  "render_sha256": "239fe6beb630cbaf49f8bbdafed9eea90f40d4999d3ab461fc40ff2e31947fe0"
+ },
+ {
   "slide": 2,
   "round": 4,
   "score": 7.1,
@@ -451,6 +470,44 @@
   "render_sha256": "3d143171598f1db80605eaf97af54432a7d90765598045c11d6e5464526e8ca7"
  },
  {
+  "slide": 3,
+  "round": 4,
+  "score": 7.5,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 6,
+   "crafted": 7,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "fixes": [
+   "The rework added a new fault. A hard horizontal seam runs the full width at about y 1055 of 2700. Above it is the navy rippled field the headline sits on. Below it is a flatter violet ground. The type block now reads as sitting on its own banner plate. Make it one continuous surface. Either tilt the anodised field so it runs up behind the type and fades into the sky through a soft horizon haze, or carry the same ripple texture and value across the line, so the headline sits in quiet the plate made and not on a band. The block can also run off the left edge, as the brief asked, which leaves the right side of the upper field clear for the dek.",
+   "Earlier fix 2 has mostly landed: the last row bleeds off the bottom and the perspective breaks up the even margins. The footer now crosses the last two rows, though, with c54 c62 and the site line sitting among panels and brass. Pull the camera up or crop so the footer wash falls on plain plate between the bottom of row six and the bleed, or seat both footer lines on TXLOOK.footWash. Then add the light pool the earlier critique asked for: a warm coral falloff from the west that is brightest over the 30 brass heads. Right now the light is even across all 63, so the plated block does not read as the lit part of the field. Earlier fix 1 landed: frames, glass and plates have real height and short shadows. The unplated heads in rows one and two still read as thin pole lines, so give those stubs a rounded bracket with its own shadow."
+  ],
+  "verdict": "rework",
+  "render_sha256": "2644b03decbfd59e8db65a1382cf622a070d2e34c693b6eea11fa51b26c21cb8"
+ },
+ {
+  "slide": 4,
+  "round": 4,
+  "score": 7.4,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Round 3 fix 1 mostly landed. With the camera raised, the five removed bars now read at 432 px as a separate block beyond a clear break, so 'a week, then nothing' comes across before the type does. Seven fresh bars are counted from FIG. The scars still look like dark painted stripes, not ground-off paint. Make each one a matte, roughened grinder scar the full bar size with swirl marks, ragged ends and a few leftover bead white flecks along the edges, a touch lighter and rougher than the asphalt rather than darker. The bigger new fault is behind the curb. The far third of the frame is an empty flat plum plane running to a bare horizon, with one tree floating at the right edge, so the intersection is not a place. Put the cross street there: the opposite curb and sidewalk, a low chalk limestone storefront row, one cool LED streetlight and the live oak planted on the parkway. That ends the void and gives the ghosts a street to belong to.",
+   "Round 3 fix 2 half landed. The Falcon moved to the left edge and stands near the ghost bars, but it is small and far back, so its dark lens and solar pair read as a generic solar lamp post. Bring the pole forward and larger on the left edge, about the height of the headline block, with its lens head turned toward the crosswalk and the car so the frame says plate camera memory. Also ground the sedan with a firmer violet contact shadow under the front tyre at the stop bar and give the blank plate recess a little bevel and bolt detail, so it does not read as a toy model."
+  ],
+  "verdict": "rework",
+  "render_sha256": "d55caf369cba3e50e1eb2c1a4539f982488beba14271eecb46e8fbcd4e028d0a"
+ },
+ {
   "slide": 6,
   "round": 4,
   "score": 8.0,
@@ -468,5 +525,62 @@
   ],
   "verdict": "ship",
   "render_sha256": "b737863a14e8c7155a00136ace8152c04ada1585ed25a0642475d5764ae2a56c"
+ },
+ {
+  "slide": 9,
+  "round": 4,
+  "score": 8.2,
+  "points": {
+   "only_this_sentence": 9,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 9,
+   "honest": 8
+  },
+  "fixes": [
+   "Round 3 fix 1 half landed. The shoulder now has gravel, but the gravel stops at a hard vertical seam about 54 percent of the way across, where it meets the plain asphalt (x about 1170 of 2160, from the pole base to the bottom edge). That seam is a straight drawn line through the lower frame, and the foreground stones are cobble sized, larger than the dek letters. Feather the gravel into a ragged chip-seal edge along the white fog line, cut the near stone scale by about half, and let the cool headlamp and LED spill fade across it. That leaves the type a calmer, finer field to sit on.",
+   "Round 3 fix 2 half landed. The accent core now sits on the far camera housing, but the halo around it is still a wide round sodium-lamp bloom, about 4 times the housing's height, so at 432 px the far pole still reads first as a streetlight. Cut the bloom radius to about a third, aim the glow as a short forward cone toward the road, and keep the solar panels and housing silhouette crisp against the rose sky so it reads as the same Falcon as the dark near pole. Gate note, not a picture fault: the sign now carries legible ROUND ROCK and CITY LIMIT lettering. The planned picture asks for that legend, but the acceptance line says no legible text in the art. Confirm print and text gates pass before shipping."
+  ],
+  "verdict": "ship",
+  "render_sha256": "528e486be9cd4e5d9598a83cb8a98d4bd025de50eaa7963778c59dba74e83b4e"
+ },
+ {
+  "slide": 4,
+  "round": 5,
+  "score": 7.6,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Round 4 fix 1 landed. The removed bars now read as rough, slightly lighter grinder scars with ragged ends and bead flecks, and seven fresh bars against the ghost block reads as 'a week, then nothing' at 432 px. The cross street ends the void. Round 4 fix 2 half landed. The Falcon is bigger, but the enlarged pole now leans about 4 degrees off plumb because of the 24 mm lens. It looks like it is falling, which takes the eye off the bars. Stand it truly vertical: shift the lens or correct the verticals, or move the pole toward frame centre-left where the distortion is smaller. Turn its lens head so the dark lens faces the crosswalk, a readable three-quarter view rather than a box in profile. The left storefront also floats on an empty plum plane with a hard horizon. Run the cross street's curb and sidewalk under it so it sits on the same block as the centre shop row.",
+   "The sedan still reads as a toy. Its boxy nose, flat hood and bare plate recess are lit the same magenta as everything else. Give the body a real silver blue clearcoat with a cool sky reflection along the hood and a bevelled, bolted plate recess, and darken the violet-navy contact shadow under the front tyre at the stop bar. More broadly, the whole frame sits in one magenta cast. Let the low coral key warm the lit sides of the bars and the car, and let the shadows go navy, so the fresh paint stands out from the asphalt by colour as well as value."
+  ],
+  "verdict": "rework",
+  "render_sha256": "7e392ad77cb024c8f81369112878b40ca4f71978a9fede8aa483b7f4f09666e8"
+ },
+ {
+  "slide": 4,
+  "round": 6,
+  "score": 7.7,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "The texture repair landed. At 100 percent the near bars read as raised bead thermoplastic with soft shoulders and a fine bumped surface, and the paint now sits on the asphalt as a layer. Seven fresh bars against the ghost block still match FIG.retention_days. Both round 5 fixes are still open because this round changed only the bars. Stand the Falcon pole truly plumb (it still leans about 4 degrees off vertical at the left edge and looks like it is falling): correct the verticals with a lens shift or move the pole inward, and turn the lens head so its dark lens faces the crosswalk in three-quarter view. Seat the left storefront on the cross street's curb and sidewalk so it stops floating on an empty plum plane.",
+   "The sedan still reads as a toy, and the whole frame is still one magenta cast. Give the body a silver blue clearcoat with a cool sky streak along the hood, bevel the plate recess, and put a darker violet-navy contact shadow under the front tyre. Warm the lit faces and the new shoulders of the bars with the low coral key and let the shadow sides and the asphalt go navy. The fresh paint should separate from the road by hue as well as value, so the new bead texture is visible at 432 px and not only at 100 percent."
+  ],
+  "verdict": "rework",
+  "render_sha256": "20babdbb5538b38e2ffce620979b662903e64931f9f51c2a8626c9f5dad6958b"
  }
 ]

@@ -1,0 +1,50 @@
+{
+  "decision": "revise",
+  "inputs": {
+    "slides/slide-01.html": "f47cec3c47aa08aa3a26f2f34324b9edba35d70a9aa8d448da2ec4ff7b889da4",
+    "render/slide-01.png": "239fe6beb630cbaf49f8bbdafed9eea90f40d4999d3ab461fc40ff2e31947fe0",
+    "assets/js/deck/2026-12-16-darklens-bespoke.js": "6f682446aab9ec669986d3d0930fe49eea813779a0d03ac2c23483a61e182ba3",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-04.html": "24442dcedfd3183948ab33aa650bd463d2023f9fc798d7303fad15f34b75ab0f",
+    "render/slide-04.png": "d55caf369cba3e50e1eb2c1a4539f982488beba14271eecb46e8fbcd4e028d0a",
+    "slides/slide-09.html": "8b0a2c63aaf0f7e5f0896f23b870b89c3c5f4ed3c380020b888f2389d4b846a6",
+    "render/slide-09.png": "528e486be9cd4e5d9598a83cb8a98d4bd025de50eaa7963778c59dba74e83b4e"
+  },
+  "frames": [
+    {
+      "slide": 4,
+      "role": "evidence",
+      "subject": "A continental crosswalk seen from about head height: seven bead white bars widening toward the bottom edge, a block of five dark stripes beyond a clear break, a far curb strip, the silver blue sedan's front at the right edge on a diagonal lane line, a small Falcon pole on a pale pad at the left edge, and an empty plum plain to the horizon with one tree at right.",
+      "visual_consequence": "With no headline a reader sees seven lit bars, then a break, then a separate darker block. That reads as some, then something else, which carries 'a week, then nothing'. It reads at 432 px.",
+      "weakness": "Checking the r1 repair against the new image: the representation change landed. The raised camera gives the twelve bars a similar pitch, and the seven fresh bars and the five-bar block now read as two separate groups at feed size, so the encoding holds. The dominant subject is still unfinished, though. (1) The five removed bars are crisp, evenly dark plum stripes with clean ruled edges, darker than the asphalt (design y about 885 to 975). They read as dark painted stripes or slots, not ground-off paint. There's no grinder swirl, no ragged end and no leftover bead fleck, so 'removed' is supplied by the dek rather than seen. (2) Everything behind the far curb, from y about 690 to 830, is an empty flat plum plane running to a bare horizon. The tree at x about 1500 floats on that plane with no curb, parkway or street under it, so the intersection isn't a place. (3) The Falcon is small and far back on a pale slab pad. Its solar panels are cut by the left edge and the lens head is a few-pixel dark box on the pole, so at 432 px it reads as a solar lamp post, not the plate camera whose memory this is. (4) The sedan is still a kit box. The plate recess is a blank dark slab, the lamps are flat orange blocks, and there's no firm contact shadow under the front tyre. Native crop tiles from critic_brief.py weren't supplied for this round. From the full-frame view alone, the fresh bars carry coarse pixel speckle rather than bead grain, and that has to be confirmed at 100 percent on the next render.",
+      "repair": "Rebuild the five removed bars as full-size matte grinder scars a touch lighter and rougher than the asphalt, with swirl marks, ragged ends and leftover bead white flecks along their edges. In the same pass, fill the void beyond the curb with the opposite sidewalk, a low chalk limestone storefront row, one cool LED streetlight and the live oak on the parkway, and bring the Falcon pole forward on the left edge to about the headline block's height, with its dark lens turned toward the crosswalk.",
+      "encoding_reads": true,
+      "dominant_subject_finished": false,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-16-darklens-bespoke.js": "6f682446aab9ec669986d3d0930fe49eea813779a0d03ac2c23483a61e182ba3",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-04.html": "24442dcedfd3183948ab33aa650bd463d2023f9fc798d7303fad15f34b75ab0f",
+        "render/slide-04.png": "d55caf369cba3e50e1eb2c1a4539f982488beba14271eecb46e8fbcd4e028d0a"
+      }
+    }
+  ]
+}

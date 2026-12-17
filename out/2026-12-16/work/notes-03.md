@@ -103,3 +103,22 @@ to make them the lit part; the Falcon camera body is small under the brass plate
 pole" more than "camera"; brass plates are small gold chips at 432 px (they do separate). Next: raise the pool to ~4,
 push the camera lower and closer so the lot bleeds left and the heads are bigger, or turn the plate_reader yaw so each
 camera body faces the eye.
+
+## Flow-critic repair (tray concept), 2026-12-17
+
+Backup: out/2026-12-16/tmp/keep/slide-03.pre-flow.html. Fix asked: camera 30 deg off plan with true relief, last row bleeding.
+- Grid is now 9 across by 7 down (ROWS = FIG.cameras_total / 9, throws if not whole). A pinhole perspective maps the relief:
+  toW(X,Y) maps each screen pixel back to the tray, heights scaled by the depth scale s (0.76 far row, 1.27 near row);
+  tray sides converge, far rows shrink. Checks throw if the last row's panels leave frame or the row stops bleeding.
+- Heads: thicker rounded-bevel aluminium rail (FR 4.2), glass higher (T+19), stepped bracket proud of the tray, castLength 70,
+  so every head and plate throws a violet shadow east. Glass sheet: one key reflection whose streak position and strength
+  change with column and row (per-pane gradient on the projected quad).
+- The bleeding last row is plain; the 30 grant heads fill row by row upward from the row above it, left to right
+  (3 full rows of 9 plus 3), so every brass plate is whole. Counts traced back and checked against FIG; 33 by subtraction.
+- Type moved to a top band: hook top left (3 lines), dek right column, the two pills side by side under the hook; checks
+  throw if any type reaches the tray's far edge.
+Gates: render OK (0 warn, 0 err) in work/flow-03; layout_check --require exit 0, slide 3 GRID detail 0.45, silhouette 0.310;
+print_ban clean on scratch run tmp/flowrun03 (slide 3 printed no IN FRAME marker before or after; it is a relief);
+value_register ok (slide 3 mid 0.207, near black 0.101, grey 0.001, vivid 0.962).
+Still weak: the top band above the tray is plain violet anodised field (quiet for the type, but flat); the footer src and
+site line sit over the gap between the last two rows.

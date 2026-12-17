@@ -1,0 +1,175 @@
+{
+  "version": 2,
+  "selected": [
+    1,
+    4,
+    9
+  ],
+  "inputs": {
+    "slides/slide-01.html": "911a7b51cafd7705342bf116781c4eb0a6e0d3ec7f3cba56238c3e92e9fa89b1",
+    "render/slide-01.png": "501d43935a9a38ed535e1e136a3d811a30e23dfb9933b757ec5c203d5ebe623f",
+    "assets/js/deck/2026-12-16-darklens-bespoke.js": "6f682446aab9ec669986d3d0930fe49eea813779a0d03ac2c23483a61e182ba3",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-04.html": "1d3dfbb2a995f55f6f3f3872f79d3be49681b166687406d1b23093aba2d72437",
+    "render/slide-04.png": "7e495d3a46dd98fc751d4fc287254714da7f03d8b2bd0ce7b66edf825de11b39",
+    "slides/slide-09.html": "c4b0c4412007d247b3c6884e2f461300b16d110b90b954d0ec3443bcdf60419d",
+    "render/slide-09.png": "609f533fd0508d5ee8fba7e7ca5b120d08923310a2b4b48626a1f2d0fbdde691"
+  },
+  "value_measurements": [
+    {
+      "frame": "slide-01.png",
+      "median_L": 32.3,
+      "mid": 0.469,
+      "dark": 0.118,
+      "grey_mid": 0.003,
+      "vivid": 0.754,
+      "median_C": 44.0
+    },
+    {
+      "frame": "slide-04.png",
+      "median_L": 41.1,
+      "mid": 0.515,
+      "dark": 0.026,
+      "grey_mid": 0.001,
+      "vivid": 0.854,
+      "median_C": 48.7
+    },
+    {
+      "frame": "slide-09.png",
+      "median_L": 25.8,
+      "mid": 0.373,
+      "dark": 0.202,
+      "grey_mid": 0.01,
+      "vivid": 0.857,
+      "median_C": 48.8
+    }
+  ],
+  "review": {
+    "decision": "revise",
+    "inputs": {
+      "slides/slide-01.html": "911a7b51cafd7705342bf116781c4eb0a6e0d3ec7f3cba56238c3e92e9fa89b1",
+      "render/slide-01.png": "501d43935a9a38ed535e1e136a3d811a30e23dfb9933b757ec5c203d5ebe623f",
+      "assets/js/deck/2026-12-16-darklens-bespoke.js": "6f682446aab9ec669986d3d0930fe49eea813779a0d03ac2c23483a61e182ba3",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-04.html": "1d3dfbb2a995f55f6f3f3872f79d3be49681b166687406d1b23093aba2d72437",
+      "render/slide-04.png": "7e495d3a46dd98fc751d4fc287254714da7f03d8b2bd0ce7b66edf825de11b39",
+      "slides/slide-09.html": "c4b0c4412007d247b3c6884e2f461300b16d110b90b954d0ec3443bcdf60419d",
+      "render/slide-09.png": "609f533fd0508d5ee8fba7e7ca5b120d08923310a2b4b48626a1f2d0fbdde691"
+    },
+    "frames": [
+      {
+        "slide": 9,
+        "role": "close",
+        "source": "carousel-slide-critic",
+        "critic": {
+          "slide": 9,
+          "score": 8.0,
+          "points": {
+            "only_this_sentence": 8,
+            "one_idea": 8,
+            "composed": 8,
+            "crafted": 7,
+            "unlike_neighbours": 9,
+            "honest": 9
+          },
+          "fixes": [
+            "Round 2 fix 1 landed: the far Falcon is nearer, stands on the open shoulder with its dual panels against the rose sky, and its lens is now the hottest point in the frame, readable at 432 px. Round 2 fix 2 mostly landed: the floating rectangle is gone, and a soft contact shadow now grounds the pole base on the shoulder. The shadow still spreads evenly both ways instead of falling east from the west key. What is left is mostly craft. The shoulder and verge are flat bands with hard diagonal seams, a pink band and a violet band, that read as untextured planes across the lower left. Give the shoulder gravel or chip-seal texture, soften the seam into the road edge, and let the headlamp spill fade across it.",
+            "Tighten the far lens so it reads as a camera and not a lamp. The dark camera housing sits in front of a wide round halo, which is the silhouette of a sodium streetlight. Keep the halo at about half its current radius and put the #E0956A core on the housing's front face, angled toward the road, so the lit thing is the lens."
+          ],
+          "verdict": "ship"
+        },
+        "render_sha256": "609f533fd0508d5ee8fba7e7ca5b120d08923310a2b4b48626a1f2d0fbdde691",
+        "inputs": {
+          "assets/js/deck/2026-12-16-darklens-bespoke.js": "6f682446aab9ec669986d3d0930fe49eea813779a0d03ac2c23483a61e182ba3",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-09.html": "c4b0c4412007d247b3c6884e2f461300b16d110b90b954d0ec3443bcdf60419d",
+          "render/slide-09.png": "609f533fd0508d5ee8fba7e7ca5b120d08923310a2b4b48626a1f2d0fbdde691"
+        }
+      }
+    ]
+  },
+  "plan": {
+    "hardest_frame": 4,
+    "visual_argument": "One Round Rock roadside followed from dusk into night, where a Falcon plate reader whose lens was recording goes dark, and every figure in the deck is set along that road, with dusk gold marking only a lens that is recording.",
+    "build_risk": "Frame 4 must read seven fresh crosswalk bars then ground ghost bars at a 40 cm raking macro, with the sedan tyre at the stop bar, as a count a reader can make at 432 px without labels on each bar.",
+    "distinct_from_recent": "Dec 15 explainer was a truck cab interior and interstate concrete; Dec 11 wonder was grass, smoke and a helicopter; Dec 9 watch was courtroom paper and brass. This deck is a suburban curb at dusk and night, solar plate reader poles, thermoplastic road paint, county reliefs and granite."
+  },
+  "frame_inputs": {
+    "1": {
+      "slides/slide-01.html": "911a7b51cafd7705342bf116781c4eb0a6e0d3ec7f3cba56238c3e92e9fa89b1",
+      "render/slide-01.png": "501d43935a9a38ed535e1e136a3d811a30e23dfb9933b757ec5c203d5ebe623f",
+      "assets/js/deck/2026-12-16-darklens-bespoke.js": "6f682446aab9ec669986d3d0930fe49eea813779a0d03ac2c23483a61e182ba3",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+    },
+    "4": {
+      "assets/js/deck/2026-12-16-darklens-bespoke.js": "6f682446aab9ec669986d3d0930fe49eea813779a0d03ac2c23483a61e182ba3",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-04.html": "1d3dfbb2a995f55f6f3f3872f79d3be49681b166687406d1b23093aba2d72437",
+      "render/slide-04.png": "7e495d3a46dd98fc751d4fc287254714da7f03d8b2bd0ce7b66edf825de11b39"
+    },
+    "9": {
+      "assets/js/deck/2026-12-16-darklens-bespoke.js": "6f682446aab9ec669986d3d0930fe49eea813779a0d03ac2c23483a61e182ba3",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-09.html": "c4b0c4412007d247b3c6884e2f461300b16d110b90b954d0ec3443bcdf60419d",
+      "render/slide-09.png": "609f533fd0508d5ee8fba7e7ca5b120d08923310a2b4b48626a1f2d0fbdde691"
+    }
+  },
+  "needs_review": [
+    1,
+    4
+  ]
+}

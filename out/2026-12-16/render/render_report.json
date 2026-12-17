@@ -15,7 +15,9 @@
       "png": "slide-01.png",
       "console_errors": [
         "FRAME01 lens aim error 0.50 deg",
-        "FRAME01 focal 1334 px, lens at 360,450, sedan nose at 706,974, cam uvh -1.54,2.52,-8.65",
+        "FRAME01 focal 1302 px, lens at 360,450, sedan nose at 707,983, cam uvh -1.15,2.62,-8.68",
+        "FRAME01 panel bottom edge at 144,112",
+        "FRAME01 panel right low corner at 476,252",
         "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "page_errors": [],
@@ -216,9 +218,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 16324,
+      "render_ms": 30589,
       "ok": true,
-      "load_ms": 177,
+      "load_ms": 450,
       "canvases": [
         {
           "x": 0,
@@ -230,8 +232,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 97.3,
-          "variance": 1868.5
+          "mean": 96.6,
+          "variance": 2016.4
         }
       ],
       "breather": false,
@@ -481,9 +483,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 17735,
+      "render_ms": 24543,
       "ok": true,
-      "load_ms": 174,
+      "load_ms": 351,
       "canvases": [
         {
           "x": 0,
@@ -519,9 +521,9 @@
       "file": "slide-03.html",
       "png": "slide-03.png",
       "console_errors": [
-        "FRAME03 grid 7x9 heads 63 brass 30 plain 33 head px 68.3x93.0",
-        "TXBENCH: RELIEF {\"height_range\":28.052318033806547,\"materials\":14,\"cast_fraction\":0.7320209190672153,\"area\":1,\"render_ms\":5317.800000000745}",
-        "FRAME03 type [168,474,793] pills at 910"
+        "FRAME03 grid 9x7 heads 63 brass 30 plain 33 persp D 2044 f 1546 last panel bottom 1323 foot 1420",
+        "TXBENCH: RELIEF {\"height_range\":40.03982026313936,\"materials\":14,\"cast_fraction\":0.6860663580246914,\"area\":1,\"render_ms\":6649.5}",
+        "FRAME03 type [166,415,439,548]"
       ],
       "page_errors": [],
       "overflow_warnings": [],
@@ -551,11 +553,11 @@
         },
         {
           "text": "A state grant paid for 30 of Round Rock's 63 Flock cameras",
-          "x": 712,
-          "y": 168,
-          "w": 288,
-          "h": 306,
-          "font_px": 52,
+          "x": 72,
+          "y": 166,
+          "w": 560,
+          "h": 187,
+          "font_px": 63.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 243, 240)",
@@ -563,50 +565,32 @@
           "overlap_ok": false,
           "lines": [
             [
-              712,
-              161,
-              271,
-              64
+              72,
+              158,
+              543,
+              78
             ],
             [
-              712,
-              212,
-              285,
-              64
+              72,
+              220,
+              509,
+              78
             ],
             [
-              712,
-              263,
-              147,
-              64
-            ],
-            [
-              712,
-              314,
-              210,
-              64
-            ],
-            [
-              712,
-              365,
-              120,
-              64
-            ],
-            [
-              712,
-              416,
-              182,
-              64
+              72,
+              282,
+              460,
+              78
             ]
           ],
           "anc": []
         },
         {
           "text": "The grant came from the Motor Vehicle Crime Prevention Authority, a division of the Texas Department of Motor Vehicles. Each head here is one camera, and a brass plate marks a grant camera.",
-          "x": 714,
-          "y": 500,
-          "w": 286,
-          "h": 294,
+          "x": 676,
+          "y": 178,
+          "w": 336,
+          "h": 261,
           "font_px": 24,
           "weight": "600",
           "family": "Manrope",
@@ -615,57 +599,51 @@
           "overlap_ok": false,
           "lines": [
             [
-              714,
-              499,
+              676,
+              177,
               280,
               33
             ],
             [
-              714,
-              531,
+              676,
+              210,
               230,
               33
             ],
             [
-              714,
-              564,
+              676,
+              242,
               262,
               33
             ],
             [
-              714,
-              597,
+              676,
+              275,
               231,
               33
             ],
             [
-              714,
-              629,
+              676,
+              308,
               240,
               33
             ],
             [
-              714,
-              662,
-              283,
+              676,
+              340,
+              307,
               33
             ],
             [
-              714,
-              694,
-              231,
+              676,
+              373,
+              274,
               33
             ],
             [
-              714,
-              727,
-              286,
-              33
-            ],
-            [
-              714,
-              760,
-              92,
+              676,
+              405,
+              315,
               33
             ]
           ],
@@ -673,8 +651,8 @@
         },
         {
           "text": "63 cameras",
-          "x": 712,
-          "y": 844,
+          "x": 72,
+          "y": 445,
           "w": 196,
           "h": 45,
           "font_px": 25,
@@ -685,8 +663,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              730,
-              849,
+              90,
+              450,
               160,
               34
             ]
@@ -695,8 +673,8 @@
         },
         {
           "text": "30 grant funded",
-          "x": 712,
-          "y": 910,
+          "x": 285,
+          "y": 445,
           "w": 276,
           "h": 45,
           "font_px": 25,
@@ -707,8 +685,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              730,
-              915,
+              303,
+              450,
               240,
               34
             ]
@@ -789,9 +767,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 9018,
+      "render_ms": 11390,
       "ok": true,
-      "load_ms": 80,
+      "load_ms": 240,
       "canvases": [
         {
           "x": 0,
@@ -803,8 +781,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 79.1,
-          "variance": 702
+          "mean": 79.9,
+          "variance": 1024
         }
       ],
       "breather": false,
@@ -919,8 +897,8 @@
         },
         {
           "text": "7 days kept",
-          "x": 332,
-          "y": 482,
+          "x": 514,
+          "y": 465,
           "w": 241,
           "h": 51,
           "font_px": 28,
@@ -931,8 +909,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              354,
-              488,
+              536,
+              471,
               197,
               37
             ]
@@ -1013,9 +991,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 16439,
+      "render_ms": 24359,
       "ok": true,
-      "load_ms": 126,
+      "load_ms": 329,
       "canvases": [
         {
           "x": 0,
@@ -1027,8 +1005,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 130.4,
-          "variance": 2718.9
+          "mean": 119,
+          "variance": 2175.5
         }
       ],
       "breather": false,
@@ -1221,9 +1199,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 28853,
+      "render_ms": 48102,
       "ok": true,
-      "load_ms": 132,
+      "load_ms": 334,
       "canvases": [
         {
           "x": 0,
@@ -1498,9 +1476,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 33528,
+      "render_ms": 37768,
       "ok": true,
-      "load_ms": 474,
+      "load_ms": 302,
       "canvases": [
         {
           "x": 0,
@@ -1538,7 +1516,7 @@
       "console_errors": [
         "FRAME07 towns [[\"rr\",[520,264]],[\"pf\",[580,323]],[\"ba\",[894,605]],[\"ta\",[787,205]],[\"hu\",[651,232]],[\"ma\",[646,408]],[\"sv\",[401,512]],[\"el\",[832,397]],[\"ky\",[333,720]],[\"au\",[461,475]]]",
         "FRAME07 counties 19, four-county share 0.507",
-        "TXBENCH: RELIEF {\"height_range\":117.42937463521957,\"materials\":11,\"cast_fraction\":0.9107649176954733,\"area\":1,\"render_ms\":13457.299999999814}"
+        "TXBENCH: RELIEF {\"height_range\":117.42937463521957,\"materials\":11,\"cast_fraction\":0.9107649176954733,\"area\":1,\"render_ms\":14534.099999999627}"
       ],
       "page_errors": [],
       "overflow_warnings": [],
@@ -1928,9 +1906,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 24734,
+      "render_ms": 27740,
       "ok": true,
-      "load_ms": 198,
+      "load_ms": 335,
       "canvases": [
         {
           "x": 0,
@@ -2173,9 +2151,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 21847,
+      "render_ms": 26181,
       "ok": true,
-      "load_ms": 245,
+      "load_ms": 386,
       "canvases": [
         {
           "x": 0,
@@ -2382,15 +2360,26 @@
         }
       ],
       "body_overflow": false,
-      "canvas_text": [],
+      "canvas_text": [
+        {
+          "text": "ROUND ROCK",
+          "fn": "fillText",
+          "font": "600 214px Archivo"
+        },
+        {
+          "text": "CITY LIMIT",
+          "fn": "fillText",
+          "font": "600 150px Archivo"
+        }
+      ],
       "svg_plates": [],
       "rules": [],
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 28837,
+      "render_ms": 30318,
       "ok": true,
-      "load_ms": 371,
+      "load_ms": 312,
       "canvases": [
         {
           "x": 0,
@@ -2402,8 +2391,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 91,
-          "variance": 2219.1
+          "mean": 92.6,
+          "variance": 2131.2
         }
       ],
       "breather": false,

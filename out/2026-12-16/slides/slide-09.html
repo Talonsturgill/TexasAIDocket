@@ -1,11 +1,11 @@
 <!doctype html>
 <!-- BESPOKE, 2026-12-16, frame 9 of 9, PAST THE CITY LIMIT (c75 c69 c70). LOOK V2 watch, txthree.
      From the left shoulder at 1.2 m, a two lane road leaves town at late dusk. The city's last cool LED streetlight pools on
-     the asphalt around a green city limit sign (blank face, no lettering) and a dark Falcon pole whose lens is off. Past the
+     the asphalt around a green city limit sign (ROUND ROCK, CITY LIMIT) and a dark Falcon pole whose lens is off. Past the
      pool the road runs on into violet cedar country and bends right, and on its far shoulder one small Falcon lens still
      burns dusk gold, the deck's accent: a Flock lens that is recording, illustrative and placed nowhere real. The type sits
      low left over the dark verge and gravel shoulder, below the sign and clear of the road's edge line. No legible text,
-     logo or numeral is drawn. FIG is {} and the art draws no figure. -->
+     logo or numeral is drawn but the sign's place name. FIG is {} and the art draws no figure. -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -106,18 +106,59 @@ window.renderReady = (async () => {
   });
   aspTex.wrapT = THREE.RepeatWrapping; aspTex.repeat.set(1 / ASP_W, 1 / ASP_L); aspTex.offset.set(0.5, 0);
   const asphalt = new THREE.MeshStandardMaterial({ color: 0xffffff, map: aspTex, roughness: 0.8, metalness: 0 }); asphalt.name = 'asphalt-road';
-  const shoulder = new THREE.MeshStandardMaterial({ color: 0x5a4668, roughness: 0.86, metalness: 0 }); shoulder.name = 'asphalt-shoulder';
-  const gravel = new THREE.MeshStandardMaterial({ color: 0x8a6a62, roughness: 0.95, metalness: 0 }); gravel.name = 'gravel-caliche';
+  /* the paved shoulder: fine chip seal, plum aggregate speckle with a few darker oil patches, 1.5 m tile */
+  const shTex = CH.canvasTex(THREE, 768, 768, (g, w, h) => {
+    const r = CH.rng(916093);
+    g.fillStyle = 'rgb(92,72,108)'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 9; k++) { const x = r() * w, y = r() * h, rad = 40 + r() * 120, rg = g.createRadialGradient(x, y, 0, x, y, rad);
+      rg.addColorStop(0, 'rgba(50,34,68,' + (0.18 + r() * 0.2) + ')'); rg.addColorStop(1, 'rgba(50,34,68,0)'); g.fillStyle = rg; g.fillRect(x - rad, y - rad, 2 * rad, 2 * rad); }
+    for (let i = 0; i < 90000; i++) { const x = r() * w, y = r() * h, k = r();
+      g.fillStyle = k < 0.5 ? 'rgba(38,24,56,' + (0.25 + r() * 0.35) + ')' : k < 0.93 ? 'rgba(168,140,186,' + (0.14 + r() * 0.22) + ')' : 'rgba(206,160,150,0.5)';
+      const d = 1 + r() * 2.4; g.fillRect(x, y, d, d); }
+  }, [1, 1]);
+  shTex.repeat.set(1 / 1.5, 1 / 1.5);
+  const shoulder = new THREE.MeshStandardMaterial({ color: 0xffffff, map: shTex, bumpMap: shTex, bumpScale: 0.6, roughness: 0.88, metalness: 0 }); shoulder.name = 'asphalt-shoulder';
+  /* the gravel: crushed caliche and river rock, every stone with its own lit face and a violet shadow, the band's edges ragged
+     and spilling loose stones onto the shoulder and into the grass, so no hard seam runs under the type */
+  const GV_IN = 0.3, GV_OUT = 0.8, GV_W = GRAV + GV_IN + GV_OUT, GV_L = 2.4;
+  const gvTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    const r = CH.rng(916095), px = w / GV_W;
+    const pal = [[178, 132, 126], [128, 96, 112], [204, 166, 150], [104, 80, 104], [156, 118, 142], [216, 186, 164], [146, 108, 96], [188, 148, 168]];
+    const stone = (x, y, rad) => { const c = pal[Math.floor(r() * pal.length)], a = r() * 3.14, e = 0.6 + r() * 0.4;
+      g.fillStyle = 'rgba(28,16,48,0.55)'; g.beginPath(); g.ellipse(x + rad * 0.25, y + rad * 0.3, rad * 1.05, rad * e * 1.05, a, 0, 6.2832); g.fill();
+      g.fillStyle = 'rgb(' + c.join(',') + ')'; g.beginPath(); g.ellipse(x, y, rad, rad * e, a, 0, 6.2832); g.fill();
+      g.fillStyle = 'rgba(255,236,226,0.28)'; g.beginPath(); g.ellipse(x - rad * 0.28, y - rad * 0.25, rad * 0.45, rad * e * 0.4, a, 0, 6.2832); g.fill(); };
+    /* a ragged edge each side, as a row by row band, the band's fines underneath */
+    const edge = (seed, base) => { const q = CH.rng(seed), o = [q() * 6, q() * 6, q() * 6]; return (y) => base + (Math.sin(y / h * 6.2832 * 2 + o[0]) * 0.09 + Math.sin(y / h * 6.2832 * 5 + o[1]) * 0.05 + Math.sin(y / h * 6.2832 * 11 + o[2]) * 0.03) * px; };
+    const eL = edge(31, GV_OUT * px), eR = edge(37, (GV_OUT + GRAV) * px);
+    g.fillStyle = 'rgb(140,104,104)'; g.beginPath(); g.moveTo(eL(0), 0);
+    for (let y = 0; y <= h; y += 8) g.lineTo(eL(y) + (r() - 0.5) * 10, y);
+    for (let y = h; y >= 0; y -= 8) g.lineTo(eR(y) + (r() - 0.5) * 10, y);
+    g.closePath(); g.fill();
+    for (let i = 0; i < 26000; i++) { const x = r() * w, y = r() * h; g.fillStyle = r() < 0.5 ? 'rgba(60,40,70,0.35)' : 'rgba(220,190,180,0.3)'; g.fillRect(x, y, 1.5, 1.5); }
+    g.globalCompositeOperation = 'source-atop';
+    for (let i = 0; i < 9000; i++) stone(r() * w, r() * h, 2.5 + r() * r() * 11);
+    g.globalCompositeOperation = 'source-over';
+    /* the loose spill beyond both edges, thinning with distance */
+    for (let i = 0; i < 2600; i++) { const y = r() * h, side = r() < 0.5, d = r() * r() * 0.55 * px;
+      const x = side ? eL(y) - d : eR(y) + d; if (x > 2 && x < w - 2) stone(x, y, 2 + r() * 6); }
+  });
+  gvTex.wrapS = THREE.ClampToEdgeWrapping; gvTex.wrapT = THREE.RepeatWrapping;
+  const gravel = new THREE.MeshStandardMaterial({ color: 0xffffff, map: gvTex, bumpMap: gvTex, bumpScale: 1.4, alphaTest: 0.5, roughness: 0.95, metalness: 0 }); gravel.name = 'gravel-caliche';
+  /* the right side's gravel, mirrored so its spill also falls on its own shoulder and grass */
+  const gravelR = gravel.clone(); gravelR.map = gvTex.clone(); gravelR.map.needsUpdate = true; gravelR.bumpMap = gravelR.map; gravelR.name = 'gravel-caliche';
+  { const a = -(LANE + SHO + GRAV + GV_OUT); gvTex.repeat.set(1 / GV_W, 1 / GV_L); gvTex.offset.set(-a / GV_W, 0); }
+  { const a = LANE + SHO - GV_IN; gravelR.map.repeat.set(-1 / GV_W, 1 / GV_L); gravelR.map.offset.set(1 + a / GV_W, 0); }
   const off = (m, n) => { m.polygonOffset = true; m.polygonOffsetFactor = -n; m.polygonOffsetUnits = -n * 2; return m; };
   const paint = off(new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.5, metalness: 0, emissive: 0xf4f1ea, emissiveIntensity: 0.06 }), 4); paint.name = 'road-paint';
   const lemon = off(new THREE.MeshStandardMaterial({ color: 0xd8d064, roughness: 0.55, metalness: 0, emissive: 0xd8d064, emissiveIntensity: 0.04 }), 4); lemon.name = 'road-paint-yellow';
-  off(asphalt, 2); off(shoulder, 2); off(gravel, 1);
+  off(asphalt, 2); off(shoulder, 2); off(gravel, 3); off(gravelR, 3);
   const ST = 1.0;
   TXT.add(R, ribbon(-LANE, LANE, 0, S_END, ST, asphalt, 0.03));
   TXT.add(R, ribbon(-LANE - SHO, -LANE, 0, S_END, ST, shoulder, 0.03));
   TXT.add(R, ribbon(LANE, LANE + SHO, 0, S_END, ST, shoulder, 0.03));
-  TXT.add(R, ribbon(-LANE - SHO - GRAV, -LANE - SHO, 0, S_END, ST, gravel, 0.025));
-  TXT.add(R, ribbon(LANE + SHO, LANE + SHO + GRAV, 0, S_END, ST, gravel, 0.025));
+  TXT.add(R, ribbon(-LANE - SHO - GRAV - GV_OUT, -LANE - SHO + GV_IN, 0, S_END, ST, gravel, 0.034));
+  TXT.add(R, ribbon(LANE + SHO - GV_IN, LANE + SHO + GRAV + GV_OUT, 0, S_END, ST, gravelR, 0.034));
   /* edge lines, and the lemon centre skip: 3 m painted on a 12 m cycle */
   TXT.add(R, ribbon(-LANE + 0.05, -LANE + 0.2, 0, S_END, ST, paint, 0.04));
   TXT.add(R, ribbon(LANE - 0.2, LANE - 0.05, 0, S_END, ST, paint, 0.04));
@@ -133,36 +174,50 @@ window.renderReady = (async () => {
     R.scene.add(sp); R.scene.add(sp.target);
   }
 
-  /* ---- the city limit sign: TxDOT green, blank face (no lettering is drawn), its sheeting returning a passing headlamp ---- */
+  /* ---- the city limit sign: TxDOT green, the kit's face blank and the legend set below, its sheeting returning a passing headlamp ---- */
   const SW = 2.0, SH = 0.86, SB = 2.0;
   const sign = K.make('city_limit_sign', { legend: 'none', color: 0x17573d, glow: 0.2, lit: 0.8, rim: 0.2, w: SW, h: SH, bottom: SB, seed: 3 });
   /* the legend, unreadable on purpose: letter blocks of retroreflective white sheeting catching the headlamps, a town's
      two words on the main panel, and a smaller CITY LIMIT panel bolted under it. No glyph is drawn, so nothing can be read. */
-  const legendM = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.38, metalness: 0, emissive: 0xfff4e6, emissiveIntensity: 0.36 });
-  legendM.name = 'sign-legend-sheeting'; legendM.userData.txSurface = false;
+  /* the legend, real lettering: ROUND ROCK on the main panel and CITY LIMIT on a smaller panel bolted under it, set in the
+     deck's Archivo at a semi condensed width (the nearest face to a highway sign's), white retroreflective sheeting whose
+     returned light falls off across the face from the lamp side, held well under white so it reads as letters and never glares */
+  await document.fonts.load('600 200px "Archivo"');
+  const legendTex = (text, wM, hM, capM) => {
+    const PX = 900, w = Math.round(wM * PX), h = Math.round(hM * PX);
+    const t = CH.canvasTex(THREE, w, h, (g) => {
+      g.clearRect(0, 0, w, h);
+      let fs = Math.round(capM * PX / 0.72);
+      const setF = () => { g.font = '600 ' + fs + 'px "Archivo"'; g.fontStretch = 'semi-condensed'; g.letterSpacing = Math.round(fs * 0.04) + 'px'; };
+      setF(); while (g.measureText(text).width > w * 0.92 && fs > 10) { fs -= 2; setF(); }
+      g.textAlign = 'center'; g.textBaseline = 'alphabetic'; capM = fs * 0.72 / PX;
+      /* the sheeting's sheen: brightest on the lamp side, falling to a soft cream across the face */
+      const gr = g.createLinearGradient(0, 0, w, 0);
+      gr.addColorStop(0, 'rgb(236,232,222)'); gr.addColorStop(0.55, 'rgb(214,214,210)'); gr.addColorStop(1, 'rgb(190,196,200)');
+      g.fillStyle = gr; g.fillText(text, w / 2, h / 2 + capM * PX / 2);
+      if (g.measureText(text).width > w * 0.96) throw new Error('sign legend overflows its panel: ' + text);
+    });
+    t.anisotropy = 16;
+    const m = new THREE.MeshStandardMaterial({ color: 0xffffff, map: t, transparent: true, alphaTest: 0.04, roughness: 0.34, metalness: 0,
+      emissive: 0xfff0e2, emissiveMap: t, emissiveIntensity: 0.12, depthWrite: false });
+    m.name = 'sign-legend-sheeting'; m.userData.txSurface = false; off(m, 6);
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(wM, hM), m); pl.userData.txBevel = false; pl.renderOrder = 3; return pl;
+  };
   const panelG = new THREE.MeshStandardMaterial({ color: 0x17573d, roughness: 0.42, metalness: 0, emissive: 0x2a8a62, emissiveIntensity: 0.2 });
   panelG.name = 'sign-sheeting-green';
   const panelW = new THREE.MeshStandardMaterial({ color: 0xf2f3ef, roughness: 0.36, metalness: 0, emissive: 0xffffff, emissiveIntensity: 0.12 });
   panelW.name = 'sign-border-white';
-  const lr = CH.rng(90916);
-  const legendLine = (words, cap, cy, z) => {
-    const lw = cap * 0.5, lg = cap * 0.2, wg = cap * 0.6;
-    const total = words.reduce((a, n) => a + n * lw + (n - 1) * lg, 0) + (words.length - 1) * wg;
-    let x = -total / 2;
-    words.forEach((n) => { for (let i = 0; i < n; i++) { const w = lw * (0.8 + lr() * 0.35);
-      const b = TXT.roundedBox(w, cap, 0.004, 0.006, legendM); b.position.set(x + lw / 2, cy, z); sign.add(b); x += lw + lg; } x += wg - lg; });
-  };
-  legendLine([5, 4], 0.22, SB + SH / 2, 0.022);
+  { const L1 = legendTex('ROUND ROCK', SW * 0.84, SH * 0.6, 0.2); L1.position.set(0, SB + SH / 2, 0.02); sign.add(L1); }
   { const pw = SW * 0.62, ph = 0.34, py = SB - 0.06 - ph / 2;
     const wb = TXT.roundedBox(pw, ph, 0.012, 0.018, panelW); wb.position.set(0, py, -0.002); sign.add(wb);
     const gb = TXT.roundedBox(pw - 0.05, ph - 0.05, 0.012, 0.014, panelG); gb.position.set(0, py, 0.004); sign.add(gb);
-    legendLine([4, 5], 0.13, py, 0.012); }
+    const L2 = legendTex('CITY LIMIT', pw - 0.12, ph - 0.1, 0.12); L2.position.set(0, py, 0.0125); sign.add(L2); }
   sign.rotation.y = 0.38; sign.position.set(SIGN_X, 0, -SIGN_S); CH.put(sign, true);
 
   /* ---- the near Falcon at the limit: state off, its lens dark ---- */
   const near = K.make('plate_reader', Object.assign({}, CH.POLE, { state: 'off', yaw: 0.3 }));   /* its dark glass turned to the town */
   near.userData.head.scale.setScalar(1.7);   /* its dark camera a step larger, so near off and far on read as a pair at feed size */
-  near.position.set(POLE_X, 0.026, -POLE_S); CH.put(near, true);   /* stood on the gravel ribbon's face, not sunk under it */
+  near.position.set(POLE_X, 0.036, -POLE_S); CH.put(near, true);   /* stood on the gravel ribbon's face, not sunk under it */
   /* its contact shadow, cast by the low coral key from the west: a soft violet core at the foot, falling east across the
      shoulder toward the road */
   { const tex = CH.canvasTex(THREE, 512, 128, (g, w, h) => {

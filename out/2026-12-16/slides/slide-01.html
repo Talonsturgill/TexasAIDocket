@@ -43,10 +43,13 @@ const CAR_V = -(RW / 2 - LANE_W / 2);            /* the curb lane, traffic towar
 const CAR_FRONT_U = 14;                          /* the sedan's nose 14 m up the lane from the pole, coming on */
 const READ_U = -6;                               /* the lens reads the curb lane 6 m on, where the sedan is headed */
 const OFF_AXIS = 27 * Math.PI / 180;             /* rebuild: the camera stands this far off the lens axis, so the lit face reads three quarter */
-const CAM_D = 1.3;                               /* camera to lens, metres */
+const CAM_D = 0.92;                              /* camera to lens, metres */
 const HEAD_X = 360, HEAD_Y = 450, CAR_X = 690;   /* where the lens and the sedan land in the frame */
 const HOR = 820;                                 /* the horizon's row: the camera is level, a little under the lens */
 const SUN_TURN = 122;
+const LENS_TRIM = '168,143,134,0.5';             /* measured: the bare accent glass rendered Lab 16 off #E0956A after the grade */
+const PANEL_TURN = 0.55;
+const PANEL_SLIDE = 0.22;                         /* the panel rides its bracket this far to the left of the pole, clear of the headline */                          /* the panel's face, turned this far off the camera so its frame reads three quarter */
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
@@ -73,12 +76,18 @@ window.renderReady = (async () => {
     road.traverse((m) => { if (!m.isMesh || !m.material) return;
       if (!done.has(m.material)) { let c = null; const hx = m.material.color.getHexString();
         if (hx === '5b5237') { c = m.material.clone(); c.color = new THREE.Color(0x86a23c); c.name = 'turf-parkway'; }
+        if (hx === 'e8b21c') { c = m.material.clone(); c.color = new THREE.Color(0xc4cc78); c.name = 'roadpaint-txdot-yellow-muted'; }   /* flow fix: the centre line off the gold */
         done.set(m.material, c || m.material); }
       m.material = done.get(m.material); }); }
 
   /* ---- the sedan in the curb lane, nose 15 m down from the pole, coming toward the lens with its headlamps lit ---- */
   const car = K.make('sedan', Object.assign({}, CH.CAR, { metallic: true }));
   const cs = car.userData.size || [2.05, 1.44, 4.88];
+  /* flow fix: the sedan's lamp covers were mirror chrome catching the coral sky as orange bars; make every lamp cool white LED */
+  { const cool = new THREE.MeshStandardMaterial({ name: 'sedan-lamp-led-cool', color: 0xe6ecff, emissive: 0xdfe7ff, emissiveIntensity: 1.1, roughness: 0.25, metalness: 0 });
+    cool.userData.txSurface = false; let nl = 0;
+    car.traverse((m) => { if (m.isMesh && m.material && /^v-(lens|drl|amber)/.test(m.material.name || '')) { m.material = cool; nl++; } });
+    if (nl < 2) throw new Error('the sedan lamps were not found: ' + nl); }
   place(car, CAR_FRONT_U + cs[2] / 2, CAR_V, -Math.PI / 2, 0.06); TXT.contact(R, car);
   car.updateMatrixWorld(true);
   for (const sx of [-1, 1]) { const p = car.localToWorld(new THREE.Vector3(sx * cs[0] * 0.33, cs[1] * 0.47, cs[2] * 0.49)); CH.lampGlow(THREE, R, [p.x, p.y, p.z], CH.LED, 1.05, 1.2); }
@@ -122,10 +131,25 @@ window.renderReady = (async () => {
   for (const s of [-1, 1]) rb(0.004, HH * 0.5, HL * 0.7, 0.0015, M.bezel, s * (HW / 2 + 0.001), -0.012, -0.01, head);     /* side seams */
   rb(HW - 0.004, HH - 0.004, 0.012, 0.005, M.bezel, 0, 0, HL / 2 + 0.004, head);                  /* the front bezel */
   const LZ = HL / 2 + 0.01, LY = 0.014;
-  { const g = new THREE.CylinderGeometry(0.034, 0.036, 0.012, 32); const b = new THREE.Mesh(g, M.barrel); b.rotation.x = Math.PI / 2; b.position.set(0, LY, LZ + 0.006); b.castShadow = true; head.add(b); }
-  { const t = new THREE.Mesh(new THREE.TorusGeometry(0.0345, 0.0045, 10, 40), M.rim); t.position.set(0, LY, LZ + 0.012); head.add(t); }
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(0.031, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), CH.accentMat());
-  dome.rotation.x = Math.PI / 2; dome.scale.set(1, 1.3, 1); dome.position.set(0, LY, LZ + 0.012);   /* the glass bulges proud of the rim, so the lit lens reads from beside and behind */ head.add(dome);
+  /* flow fix: the recording lens is flat glass recessed in a black bezel and hood, lit from within; no dome */
+  const GR = 0.038, HOOD = 0.012, GZ = LZ + HOOD - 0.007;   /* the glass sits 7 mm back inside the hood */
+  { const hoodM = sm('lens-hood-plastic-satin', 0x17181e, 0.4, 0.05, { emissive: CH.ACCENT, emissiveIntensity: 0.6 }); hoodM.side = THREE.DoubleSide; hoodM.userData.txSurface = false;   /* the hood's inside wall lit by the glass */
+    const hood = new THREE.Mesh(new THREE.CylinderGeometry(GR + 0.004, GR + 0.006, HOOD, 40, 1, true), hoodM); hood.rotation.x = Math.PI / 2; hood.position.set(0, LY, LZ + HOOD / 2); hood.castShadow = true; hood.userData.txBevel = false;   /* keep it an open tube: a bevel pass would cap it over the glass */ head.add(hood);
+    const face = new THREE.Mesh(new THREE.RingGeometry(GR + 0.002, GR + 0.009, 48), sm('lens-bezel-plastic-satin', 0x121318, 0.3, 0.05)); face.position.set(0, LY, LZ + HOOD); head.add(face);
+    const lip = new THREE.Mesh(new THREE.TorusGeometry(GR + 0.009, 0.0012, 6, 48), sm('lens-bezel-edge-brushed-metal', 0x5a5e68, 0.3, 0.8)); lip.position.set(0, LY, LZ + HOOD); head.add(lip);
+    const retM = sm('lens-retainer-plastic', 0x101116, 0.5, 0.0, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); const inner = new THREE.Mesh(new THREE.RingGeometry(GR - 0.0025, GR + 0.004, 48), retM); inner.position.set(0, LY, GZ + 0.0006); head.add(inner);
+    const glass = new THREE.Mesh(new THREE.CircleGeometry(GR, 48), CH.accentMat()); glass.position.set(0, LY, GZ); glass.userData.txBevel = false; head.add(glass);
+    /* the optics inside the glass: a brighter core and a faint element ring, transparent over the accent */
+    const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d');
+    let gr = g.createRadialGradient(118, 112, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(255,226,196,0.62)'); gr.addColorStop(0.14, 'rgba(255,200,160,0.3)'); gr.addColorStop(0.3, 'rgba(255,190,150,0.06)'); gr.addColorStop(0.5, 'rgba(224,149,106,0)'); gr.addColorStop(0.9, 'rgba(224,149,106,0)'); gr.addColorStop(1, 'rgba(120,60,40,0.35)');
+    g.fillStyle = 'rgba(' + LENS_TRIM + ')'; g.fillRect(0, 0, 256, 256);   /* the deck grade lifts the glass's chroma past the accent; this veil pre-trims it so the lit glass lands on #E0956A */
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    g.strokeStyle = 'rgba(150,80,50,0.12)'; g.lineWidth = 2; g.beginPath(); g.arc(128, 128, 64, 0, 6.283); g.stroke();
+    g.save(); g.beginPath(); g.arc(128, 128, 128, 0, 6.283); g.clip(); g.translate(128, 128); g.rotate(-0.75); const sh = g.createLinearGradient(0, -40, 0, 40); sh.addColorStop(0, 'rgba(255,225,205,0)'); sh.addColorStop(0.5, 'rgba(255,225,205,0.22)'); sh.addColorStop(1, 'rgba(255,225,205,0)'); g.fillStyle = sh; g.fillRect(-140, -78, 280, 40); g.restore();   /* one soft sheen across the flat glass */
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+    const optM = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });   /* offset, not a 0.3 mm gap: the gap z-fought into a diagonal split */ optM.name = 'lens-optics-glass'; optM.userData.txSurface = false;
+    const opt = new THREE.Mesh(new THREE.CircleGeometry(GR, 48), optM); opt.position.set(0, LY, GZ + 0.0003); opt.userData.txBevel = false; head.add(opt); }
+  const dome = new THREE.Object3D(); dome.rotation.x = Math.PI / 2; dome.position.set(0, LY, GZ); head.add(dome);   /* the glass's axis (+Y of this marker is the head's +Z) */
   for (let i = 0; i < 6; i++) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.0042, 12, 8), M.ir); e.scale.z = 0.6; e.position.set(-0.0225 + i * 0.009, -0.035, LZ + 0.001); head.add(e); }
   for (const s of [-1, 1]) { const bt = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, 0.004, 6), M.bolt); bt.rotation.x = Math.PI / 2; bt.position.set(s * 0.028, 0.05, LZ + 0.001); head.add(bt); }
   /* the cable: out of the body's rear foot, a sagging loop, into the pole under the lower band clamp */
@@ -135,39 +159,22 @@ window.renderReady = (async () => {
     const b = new THREE.Vector3(dir.x * (r + 0.004), yc - 0.19, dir.z * (r + 0.004));
     const mid = a.clone().lerp(b, 0.5); mid.y -= 0.07;
     const cab = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([a, mid, b]), 24, 0.0045, 8), M.cable); cab.castShadow = true; pr.add(cab); }
-  /* the battery box: two stainless band straps round box and pole, a bolt head on each */
-  { const H = CH.POLE.height || 12 * 0.3048, r = 2.875 * IN / 2, bz = -(r + 0.045);
-    for (const y of [H - 0.28, H - 0.42]) {
-      rb(0.148, 0.02, 0.098, 0.003, M.strap, 0, y, bz, pr);
-      const t = new THREE.Mesh(new THREE.TorusGeometry(r + 0.003, 0.004, 6, 24), M.strap); t.rotation.x = Math.PI / 2; t.position.y = y; pr.add(t);
-      const bt = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.008, 6), M.bolt); bt.rotation.x = Math.PI / 2; bt.position.set(0.04, y, bz - 0.051); pr.add(bt); } }
-  /* the panels: a monocrystalline cell field under glass on the face, a black backsheet with a junction box and rails behind */
-  { const cv = document.createElement('canvas'); cv.width = 600; cv.height = 1000; const g = cv.getContext('2d');
-    g.fillStyle = '#b9bdd6'; g.fillRect(0, 0, 600, 1000);
-    const cw = 600 / 6, ch = 1000 / 10;
-    for (let i = 0; i < 6; i++) for (let j = 0; j < 10; j++) { const x = i * cw + 3, y = j * ch + 3, w = cw - 6, h = ch - 6, k = 9;
-      const gr = g.createLinearGradient(x, y, x + w, y + h); gr.addColorStop(0, '#2a2f6e'); gr.addColorStop(1, '#1a1d4c'); g.fillStyle = gr;
-      g.beginPath(); g.moveTo(x + k, y); g.lineTo(x + w - k, y); g.lineTo(x + w, y + k); g.lineTo(x + w, y + h - k); g.lineTo(x + w - k, y + h); g.lineTo(x + k, y + h); g.lineTo(x, y + h - k); g.lineTo(x, y + k); g.closePath(); g.fill();
-      g.strokeStyle = 'rgba(190,196,230,0.16)'; g.lineWidth = 1; for (let f = 1; f < 16; f++) { g.beginPath(); g.moveTo(x, y + f * h / 16); g.lineTo(x + w, y + f * h / 16); g.stroke(); }
-      g.strokeStyle = 'rgba(214,218,236,0.7)'; g.lineWidth = 2; for (const fb2 of [0.25, 0.5, 0.75]) { g.beginPath(); g.moveTo(x + fb2 * w, y); g.lineTo(x + fb2 * w, y + h); g.stroke(); } }
-    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-    const cellM = new THREE.MeshPhysicalMaterial({ map: tex, roughness: 0.14, metalness: 0.25, clearcoat: 1, clearcoatRoughness: 0.05 }); cellM.name = 'solar-glass-cells'; cellM.userData.txSurface = false;
-    const panels = [];
-    pr.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === 0x10151f) panels.push(m); });
-    if (panels.length !== 2) throw new Error('expected two panel cell fields, found ' + panels.length);
-    for (const cm of panels) { const p = cm.parent, pw = 21.25 * IN, ph = 28 * IN;
-      const q = new THREE.Mesh(new THREE.PlaneGeometry(pw - 0.03, ph - 0.03), cellM); q.position.set(0, 0, 0.0226); q.userData.txBevel = false; p.add(q);
-      p.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === 0xd8d8d2) m.material = M.back; });
-      rb(0.12, 0.08, 0.024, 0.006, M.jbox, 0, ph * 0.28, -0.034, p);
-      for (const y of [-ph * 0.3, ph * 0.3 - 0.06]) rb(pw - 0.05, 0.03, 0.022, 0.004, M.rail, 0, y, -0.032, p);
-    } }
+  /* flow fix: the kit's pole top panels and the battery box (read as dark slabs) come off; one framed panel is clamped to the pole below (built after the camera) */
+  { const H = CH.POLE.height || 12 * 0.3048; let tops = new Set(), nb = 0;
+    pr.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === 0x10151f && m.parent && m.parent.parent) tops.add(m.parent.parent); });
+    if (tops.size !== 1) throw new Error('expected one kit panel group, found ' + tops.size);
+    for (const t of tops) pr.remove(t);
+    for (const m of pr.children.slice()) { if (!m.isMesh || !m.material || !m.material.color) continue; const hx = m.material.color.getHex();
+      if ((hx === 0x202326 || hx === 0x9a9da1) && m.position.y > H - 0.6 && m.position.y < H - 0.1) { pr.remove(m); nb++; } }
+    if (nb < 3) throw new Error('the battery box was not found: ' + nb);
+    pr.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === 0x9a9da1) { if (!M.clampK) { M.clampK = m.material.clone(); M.clampK.color = new THREE.Color(0x60636c); M.clampK.roughness = 0.45; M.clampK.name = 'band-clamp-cast-metal'; } m.material = M.clampK; } }); }
 
   /* the black pole shaded toward the tone's violet, so it reads black without going to a dead black field */
   pr.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === 0x16181b) { if (!M.pole) { M.pole = m.material.clone(); M.pole.color = new THREE.Color(0x2a2638); M.pole.name = 'pole-powdercoat-paint'; } m.material = M.pole; } });
   pr.updateMatrixWorld(true);
   const lensW = dome.getWorldPosition(new THREE.Vector3());
-  { const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(dome.getWorldQuaternion(new THREE.Quaternion())).multiplyScalar(0.04);
-    CH.lampGlow(THREE, R, [lensW.x + fwd.x, lensW.y + fwd.y, lensW.z + fwd.z], CH.ACCENT, 0.26, 0); CH.lampGlow(THREE, R, [lensW.x + fwd.x * 0.6, lensW.y + fwd.y * 0.6, lensW.z + fwd.z * 0.6], CH.ACCENT, 0.1, 0); }
+  { const fwd = new THREE.Vector3(0, 1, 0).applyQuaternion(dome.getWorldQuaternion(new THREE.Quaternion())).multiplyScalar(0.04);   /* the glass axis is the marker's +Y */
+    CH.lampGlow(THREE, R, [lensW.x - fwd.x * 0.55, lensW.y - fwd.y * 0.55, lensW.z - fwd.z * 0.55], CH.ACCENT, 0.34, 0); }   /* from within: set 22 mm behind the glass (deeper than the camera's 27 degree slant across it), so the glass stays one flat lit face and only the spill shows round the head */
   /* the lens must aim at the sedan: its axis within 2 degrees of the plate */
   { const ax = new THREE.Vector3(0, 1, 0).applyQuaternion(dome.getWorldQuaternion(new THREE.Quaternion()));
     const tw = Wp(target[0], target[1], target[2]); const to = new THREE.Vector3(tw[0], tw[1], tw[2]).sub(lensW).normalize();
@@ -175,8 +182,8 @@ window.renderReady = (async () => {
     if (err > 2) throw new Error('the lens does not aim at the read zone: ' + err.toFixed(1) + ' deg off'); }
 
   /* ---- the street behind: limestone ranch houses and live oaks, a cedar elm, one cool LED streetlight ---- */
-  place(K.make('ranch_house', { material: 'limestone', seed: 3 }), 46, RW / 2 + 16, Math.PI);
-  place(K.make('ranch_house', { material: 'limestone', seed: 7 }), 40, -RW / 2 - 15, 0);
+  place(K.make('ranch_house', { material: 'limestone', color: '#EDE6D6', seed: 3 }), 46, RW / 2 + 16, Math.PI);
+  place(K.make('ranch_house', { material: 'limestone', color: '#EDE6D6', seed: 7 }), 40, -RW / 2 - 15, 0);
   place(K.make('live_oak', { seed: 5, height: 9, spread: 15 }), 92, RW / 2 + 14, 0.6);   /* far enough that its crown stays under the dek */
   place(K.make('live_oak', { seed: 9, height: 10, spread: 13 }), 16, -RW / 2 - 19, 2.1);
   place(K.make('cedar_elm', { seed: 2, height: 11, spread: 9 }), 95, RW / 2 + 12, 1.1);
@@ -205,8 +212,45 @@ window.renderReady = (async () => {
 
   /* a catchlight on the lit glass, up and toward the camera's left, so the gold face reads as a domed lens and not a flat disc */
   { const cq = R.camera.quaternion, rt = new THREE.Vector3(1, 0, 0).applyQuaternion(cq), up = new THREE.Vector3(0, 1, 0), toCam = R.camera.position.clone().sub(lensW).normalize();
-    const p = lensW.clone().addScaledVector(toCam, 0.05).addScaledVector(up, 0.013).addScaledVector(rt, -0.011);
-    CH.lampGlow(THREE, R, [p.x, p.y, p.z], 0xfff6ee, 0.026, 0); }
+    const p = lensW.clone().addScaledVector(toCam, 0.003).addScaledVector(up, 0.014).addScaledVector(rt, -0.012);
+    CH.lampGlow(THREE, R, [p.x, p.y, p.z], 0xffd0b8, 0.016, 0); }   /* one coral specular on the flat glass */
+
+  /* flow fix: ONE framed solar panel clamped to the pole above the head, its face tipped up and turned three quarter to the camera:
+   * a clear anodised aluminium frame round a recessed blue violet cell field under glass, two band clamps and a strut on the pole */
+  { const H = CH.POLE.height || 12 * 0.3048, r = 2.875 * IN / 2, pw = 21.25 * IN, ph = 28 * IN, FD = 0.035, FB = 0.028;
+    const cv = document.createElement('canvas'); cv.width = 600; cv.height = 1000; const g = cv.getContext('2d');
+    g.fillStyle = '#c4c6e2'; g.fillRect(0, 0, 600, 1000);
+    const cw = 600 / 6, ch = 1000 / 10;
+    for (let i = 0; i < 6; i++) for (let j = 0; j < 10; j++) { const x = i * cw + 3, y = j * ch + 3, w = cw - 6, h = ch - 6, k = 9;
+      const gr = g.createLinearGradient(x, y, x + w, y + h); gr.addColorStop(0, '#4a4fb0'); gr.addColorStop(1, '#2c2f7c'); g.fillStyle = gr;
+      g.beginPath(); g.moveTo(x + k, y); g.lineTo(x + w - k, y); g.lineTo(x + w, y + k); g.lineTo(x + w, y + h - k); g.lineTo(x + w - k, y + h); g.lineTo(x + k, y + h); g.lineTo(x, y + h - k); g.lineTo(x, y + k); g.closePath(); g.fill();
+      g.strokeStyle = 'rgba(190,196,230,0.16)'; g.lineWidth = 1; for (let f = 1; f < 16; f++) { g.beginPath(); g.moveTo(x, y + f * h / 16); g.lineTo(x + w, y + f * h / 16); g.stroke(); }
+      g.strokeStyle = 'rgba(214,218,236,0.7)'; g.lineWidth = 2; for (const fb2 of [0.25, 0.5, 0.75]) { g.beginPath(); g.moveTo(x + fb2 * w, y); g.lineTo(x + fb2 * w, y + h); g.stroke(); } }
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    const cellM = new THREE.MeshPhysicalMaterial({ map: tex, roughness: 0.14, metalness: 0.25, clearcoat: 1, clearcoatRoughness: 0.05 }); cellM.name = 'solar-glass-cells'; cellM.userData.txSurface = false;
+    const frameM = sm('panel-frame-anodised-brushed-metal', 0xc3c7d0, 0.3, 0.85);
+    const camL = pr.worldToLocal(R.camera.position.clone()), yawCam = Math.atan2(camL.x, camL.z);
+    const P = new THREE.Group(); P.rotation.order = 'YXZ'; P.rotation.y = yawCam + PANEL_TURN; P.rotation.x = -0.5;
+    const yP = H - 0.3, off = r + 0.07; P.position.set(Math.sin(P.rotation.y) * off, yP, Math.cos(P.rotation.y) * off); P.translateX(-PANEL_SLIDE); pr.add(P);
+    const q = new THREE.Mesh(new THREE.PlaneGeometry(pw - 2 * FB + 0.004, ph - 2 * FB + 0.004), cellM); q.position.z = 0.006; q.userData.txBevel = false; P.add(q);
+    rb(pw - 0.01, ph - 0.01, 0.006, 0.002, M.back, 0, 0, -0.008, P);
+    for (const s2 of [-1, 1]) { rb(pw, FB, FD, 0.005, frameM, 0, s2 * (ph - FB) / 2, 0, P); rb(FB, ph - 2 * FB + 0.002, FD, 0.005, frameM, s2 * (pw - FB) / 2, 0, 0, P); }
+    rb(0.12, 0.08, 0.024, 0.006, M.jbox, 0, ph * 0.2, -0.024, P);
+    for (const y of [-ph * 0.28, ph * 0.28]) rb(pw - 0.08, 0.03, 0.022, 0.004, M.rail, 0, y, -0.03, P);
+    /* the clamps: two stainless bands on the pole, a strut from each to the panel's back rail */
+    P.updateMatrix();
+    for (const y of [-ph * 0.28, ph * 0.28]) { const pb = new THREE.Vector3(PANEL_SLIDE, y, -0.04).applyMatrix4(P.matrix);   /* the back rail just behind the pole */
+      const t = new THREE.Mesh(new THREE.TorusGeometry(r + 0.004, 0.006, 8, 28), M.strap); t.rotation.x = Math.PI / 2; t.position.y = pb.y; pr.add(t);
+      const bk = new THREE.Mesh(new THREE.CylinderGeometry(r + 0.006, r + 0.006, 0.03, 24), M.strap); bk.position.y = pb.y; pr.add(bk);
+      const a0 = new THREE.Vector3(Math.sin(P.rotation.y) * r, pb.y, Math.cos(P.rotation.y) * r);
+      const st = rb(0.022, 0.022, a0.distanceTo(pb) + 0.01, 0.004, M.strap, 0, 0, 0, pr); st.position.copy(a0).lerp(pb, 0.5); st.lookAt(pr.localToWorld(pb.clone()));
+      const bt = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.01, 6), M.bolt); bt.position.set(a0.x * 1.25, pb.y + 0.018, a0.z * 1.25); pr.add(bt); }
+    const qP = CH.project(THREE, R, (() => { const v = new THREE.Vector3(0, -ph / 2, 0).applyMatrix4(P.matrix); pr.localToWorld(v); return [v.x, v.y, v.z]; })());
+    console.error('FRAME01 panel bottom edge at ' + qP.map(Math.round));
+    const qR = CH.project(THREE, R, (() => { const v = new THREE.Vector3(pw / 2, -ph / 2, 0).applyMatrix4(P.matrix); pr.localToWorld(v); return [v.x, v.y, v.z]; })());
+    console.error('FRAME01 panel right low corner at ' + qR.map(Math.round));
+    if (qR[0] > 520 && qR[1] > 150) throw new Error('the panel reaches under the headline');
+    if (!(qP[1] > 60 && qP[1] < 420)) throw new Error('the panel is not in frame above the head: ' + qP[1]); }
 
   /* the parkway turf, blade by blade: St. Augustine and taller dry bermuda heads, kept off the footing */
   { const rr = CH.rng(121616), blade = new THREE.ConeGeometry(0.008, 1, 4, 1); blade.translate(0, 0.5, 0);

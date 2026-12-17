@@ -1,0 +1,76 @@
+{
+  "decision": "revise",
+  "inputs": {
+    "slides/slide-01.html": "911a7b51cafd7705342bf116781c4eb0a6e0d3ec7f3cba56238c3e92e9fa89b1",
+    "render/slide-01.png": "501d43935a9a38ed535e1e136a3d811a30e23dfb9933b757ec5c203d5ebe623f",
+    "assets/js/deck/2026-12-16-darklens-bespoke.js": "6f682446aab9ec669986d3d0930fe49eea813779a0d03ac2c23483a61e182ba3",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-04.html": "1d3dfbb2a995f55f6f3f3872f79d3be49681b166687406d1b23093aba2d72437",
+    "render/slide-04.png": "7e495d3a46dd98fc751d4fc287254714da7f03d8b2bd0ce7b66edf825de11b39",
+    "slides/slide-09.html": "c4b0c4412007d247b3c6884e2f461300b16d110b90b954d0ec3443bcdf60419d",
+    "render/slide-09.png": "609f533fd0508d5ee8fba7e7ca5b120d08923310a2b4b48626a1f2d0fbdde691"
+  },
+  "frames": [
+    {
+      "slide": 1,
+      "role": "cover",
+      "subject": "A Falcon plate reader on a black pole in the left third of a Round Rock arterial parkway at dusk, its lens glowing gold, a silver blue sedan approaching in the near lane, limestone ranch houses and a live oak behind, headline in the violet sky at right.",
+      "visual_consequence": "Without the headline a reader sees a roadside camera that is on and pointed at a passing car on an ordinary suburban street, which sets up the question of why it was switched off. The pole, the gold lens and the car all read at 432 px.",
+      "weakness": "The dominant subject is still a kit assembly at native size (tiles r1c1 and r2c1). The lens is a smooth domed orange ball in a pale ring that reads as a signal lamp or a toy, not recessed camera glass. The housing is a plain dark box with a flat lid. The solar panels at top are dark untextured slabs with flat coral edge plates and no cell grid or frame, and the pale clamp tabs and rings float off the pole with visible glow halos around the tab ends. Secondary: the sedan's front lamps are orange red bars and the double centre line is rendered in a saturated orange close to the #E0956A accent, which dilutes the rule that gold means only a recording lens; the asphalt cracks are repeated zigzag decals.",
+      "repair": "Rebuild the camera head at native scale: a flat recessed glass lens inside a black bezel with the gold glowing from within and a single coral specular, a housing with rounded edges and a cowl, and panels with an aluminium frame and a visible blue violet cell grid clamped tight to the pole; set the centre line to a muted TxDOT yellow and the sedan's lamps to cool white so the gold stays only on the lens.",
+      "encoding_reads": true,
+      "dominant_subject_finished": false,
+      "feed_legible": true,
+      "inputs": {
+        "slides/slide-01.html": "911a7b51cafd7705342bf116781c4eb0a6e0d3ec7f3cba56238c3e92e9fa89b1",
+        "render/slide-01.png": "501d43935a9a38ed535e1e136a3d811a30e23dfb9933b757ec5c203d5ebe623f",
+        "assets/js/deck/2026-12-16-darklens-bespoke.js": "6f682446aab9ec669986d3d0930fe49eea813779a0d03ac2c23483a61e182ba3",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+      }
+    },
+    {
+      "slide": 4,
+      "role": "evidence",
+      "subject": "A continental crosswalk shot low and raked: fresh bead white thermoplastic bars filling the lower two thirds, a cluster of outlined ghost bars at the horizon line, the silver blue sedan's front at the stop line on the right, a distant Falcon pole beside a storefront at left, a 7 days kept pill pinned to the far end of the fresh bars.",
+      "visual_consequence": "The planned distinction is seven fresh bars then removed ones, a week then nothing. At feed size only the fresh bars read; the turn to nothing does not.",
+      "weakness": "This is the hardest planned frame and its encoding fails. The five removed bars are squeezed into a sliver at the horizon (tile r2c1, design y about 440 to 470) where they read as a slotted metal grate of raised outlined strips, not ground-off paint; at 432 px they read as a fainter continuation of the crosswalk. Perspective compresses the farthest fresh bars to hairlines, so the count of seven can't be made at feed size without the pill. At native size the bar surface is per-pixel colour speckle rather than bead grain (r3c1, r3c2), the shadow edge along each bar is a sawtooth shadow-map stair (r3c2), and the asphalt carries a wavy ripple normal that reads like water. The Falcon pole is small and far behind the crosswalk beside a storefront with smeared blue sign marks, so the frame says crosswalk and car rather than plate camera memory. This repeats the r3 critic's unfixed finding after two repair rounds, so per the studio rule the representation should change rather than be nudged again.",
+      "repair": "Change the representation: raise the camera to about 2.5 m looking down the crosswalk at roughly 35 degrees so all twelve bars hold similar pitch, seven fresh bead white bars then five full-width matte recessed darker plum grinder scars with flecks of leftover bead and no raised outline, the Falcon pole close at the left edge with its dark lens hanging over the scars, and soft high-resolution shadows with bead-sized grain in place of the pixel speckle.",
+      "encoding_reads": false,
+      "dominant_subject_finished": false,
+      "feed_legible": false,
+      "inputs": {
+        "assets/js/deck/2026-12-16-darklens-bespoke.js": "6f682446aab9ec669986d3d0930fe49eea813779a0d03ac2c23483a61e182ba3",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-04.html": "1d3dfbb2a995f55f6f3f3872f79d3be49681b166687406d1b23093aba2d72437",
+        "render/slide-04.png": "7e495d3a46dd98fc751d4fc287254714da7f03d8b2bd0ce7b66edf825de11b39"
+      }
+    }
+  ]
+}

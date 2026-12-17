@@ -1,0 +1,7 @@
+# Frame 8 concepts, THE CAPITOL
+
+1. **The granite count on Congress Avenue.** A numeral cut from the Fraunces glyph of FIG.bills_filed and extruded in sunset red granite stands on the Congress Avenue median at dusk, the Texas Capitol lit at the street's end with its dome framed in the notch over the numeral's bowl. Only this beat has a count of bills that has moved up the street to the building that will decide them, and the granite is the Capitol's own stone.
+2. **The clerk's tray in the House chamber.** A lit interior at desk height: a wire filing tray on the chief clerk's walnut desk holds exactly FIG.bills_filed bound bill jackets, blank and unlettered, the chamber's gallery and chandelier soft behind. Only this beat counts filed bills; it is the paperwork of the session, not of the city.
+3. **From the dome down I-35.** An aerial from above the Capitol dome looking north up the I-35 corridor at dusk toward a far glow of Round Rock, the street the decision travels drawn as one lit line. It is the only frame whose camera stands where the next decision is made, looking back at where the last one was.
+
+**Pick: 1.** It is the planned picture, it carries the count as one object a stranger reads in a second, it ties the number to the place (the Capitol's own sunset red granite, the street up from the city), and it differs from frame 7 (a plan map relief) and frame 9 (a roadside night sign) in medium, camera and hour. Concept 2 is a decent fallback; concept 3 drifts toward frame 7's corridor geography.
