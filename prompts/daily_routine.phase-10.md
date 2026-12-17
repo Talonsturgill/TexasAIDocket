@@ -56,16 +56,17 @@ still sets the colour. Every integrity gate still stands. The phases then run li
    nine `carousel-slide-artist` agents IN ONE MESSAGE, one per frame, each with its own render dir
    `out/<date>/work/render-NN`. Each conceives three pictures, builds one, renders, looks and reworks
    until it scores 8.5 or spends six renders. The showrunner draws nothing.
-5. **Phase 12, the slide critics.** Render the whole deck once into `out/<date>/render`, then spawn
-   nine `carousel-slide-critic` agents in one message. A frame under 8.0 goes to a FRESH
-   `carousel-slide-artist` with the critic's fixes, once, never to its first artist resumed by
-   SendMessage (BESPOKE.md step 3 says what its spawn prompt holds). A frame still under 8.0 is
-   rebuilt from the second concept in `runs/carousel/<date>/briefs/slide-NN.concepts.md` by another
-   fresh artist, once. Every critic after the first is given the earlier critique of its frame
-   (score, points, fixes) and judges first whether those fixes landed, so the bar does not move
-   between rounds. After the rebuild round a frame ships at its score and the panel decides; there
-   is no third round. Then the flow critic reads the deck for the story's order and the spine,
-   never for sameness.
+5. **Phase 12, one review round and one repair queue.** Render the whole deck once into
+   `out/<date>/render`, then spawn, in ONE message, ONE `carousel-slide-critic` for all nine frames
+   and the ONE `carousel-flow-critic`. A frame is queued when its critique is under 8.0 or the flow
+   critic names it, and each queued frame goes to ONE fresh `carousel-slide-artist` that reads every
+   finding file about it, never to its first artist resumed by SendMessage (BESPOKE.md step 3 says
+   what its spawn prompt holds). ONE critic then re-scores only the changed frames, handed each
+   frame's earlier critique, and judges first whether those fixes landed, so the bar does not move
+   between rounds. A frame still under 8.0 is rebuilt from the second concept in
+   `runs/carousel/<date>/briefs/slide-NN.concepts.md` by another fresh artist, once, and one critic
+   re-scores the rebuilt frames. After the rebuild round a frame ships at its score and the panel
+   decides; there is no third round and no second flow pass. A gate failure rides the same queue.
 6. **Phase 12b, the gates.** Add `python3 scripts/carousel/distinct_check.py --render-dir
    out/<date>/render`, which must exit 0. `deck_coherence.py`'s value strobe cap and
    `layout_check.py`'s archetype rotation report and never block on a bespoke run, because the turn
@@ -160,7 +161,10 @@ precede the remaining art. After one unsuccessful repair, change the representat
 building six dependent frames. The later pixel, flow and panel limits remain in their own phases.
 
 Store that object in `art_preflight.json.review`. If it says revise, rebuild the named composition
-before building six more. Each later review is a fresh `carousel-art-director` handed the earlier
+before building six more. On a BESPOKE run there is no audition and no art director: the slide
+critic's verdicts bind the three frames (BESPOKE.md, "The three-frame art review is bound from the
+slide critics"), and a frame that falls to a director is reviewed with every other unbound frame by
+one director in one call, its repairs riding the next round of the repair queue. Each later review is a fresh `carousel-art-director` handed the earlier
 `art_review.r<round>.json` path, never the earlier reviewer resumed by SendMessage, and each repair is
 a fresh `carousel-slide-artist` as BESPOKE.md step 3 says: a resume after the 5-minute prompt cache
 ends rewrites the agent's whole context (about $25 of the December 16th run, measured). Re-lighting an unrecognizable subject is insufficient. A kit model is

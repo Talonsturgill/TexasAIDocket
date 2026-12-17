@@ -150,7 +150,9 @@ above with its pitch brief.
 `scripts/carousel/layout_check.py --prose` reports any surface still carrying the old wording,
 the agent definitions included, and a finding there is fixed on the surface, never on the list.
 **Pixel critics recheck only the frames changed by a repair.** After the single whole-deck
-flow pass, apply its repairs and have the pixel critics recheck those changed frames. The final
+flow pass, apply its repairs and have the pixel critics recheck those changed frames. On a BESPOKE
+run the flow pass runs beside the first slide critic and its repairs join that round's queue, one
+artist per frame and one critic for every changed frame (BESPOKE.md step 3). The final
 panel reads the complete result. Never start a second whole-deck flow pass for a polish recheck.
 
 When the last round settles, before anything is assembled:

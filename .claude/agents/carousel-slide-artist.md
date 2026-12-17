@@ -147,13 +147,15 @@ your memory, so whatever is not written there is lost.
 ## When you are the rework or rebuild round
 
 Your spawn prompt says `rework` or `rebuild` and names the brief, the concepts file, the slide, the
-first artist's notes, the critique file and the render dir. You did not make this frame. Read, once
-each and in this order: the critique file, the notes, the brief, the slide's HTML, and THE SLIDE BAR
+first artist's notes, every finding file that names this frame (its critique, and `flow.json` or the
+panel's work order when they name it) and the render dir. You did not make this frame. Read, once
+each and in this order: the finding files, the notes, the brief, the slide's HTML, and THE SLIDE BAR
 section of `knowledge/carousel/BESPOKE.md` (find it with `grep -n '^#' knowledge/carousel/BESPOKE.md`).
 Then look at the current render with the look command below before you change anything. Read the
 chassis, ARSENAL or the kit only by `grep -n` for the one helper or family the fix needs, never whole.
 
-On `rework`, fix the critique's fixes in the existing slide and keep what works. On `rebuild`, build
+On `rework`, fix every finding about this frame in one pass in the existing slide and keep what
+works; there is one rework per frame per round, so nothing is left for a second artist. On `rebuild`, build
 the concept your prompt names from the concepts file as a new slide at the same path. Either way the
 render and stop rules in Render, look, rework hold, you append to the same notes file, and you hand
 back exactly as below.

@@ -433,8 +433,13 @@ scoring round, 1 upgrade-engineer on a weekly pass day (Phase 17), and for every
 velocity, roundup) the film room of `knowledge/shared/video/ROOM.md` step 6 and one `film-judge` on its
 dailies, which only you spawn. **On a BESPOKE run (dated on or
 after `config/carousel/bespoke.json` `bespoke_from`) add one `carousel-slide-artist` per frame,
-spawned together, and one `carousel-slide-critic` per frame, and drop the audition's art-director and
-the pixel critics, which the slide critics replace (BESPOKE MODE, before Phase 10.5).** The scouts and the pixel critics run on the smaller model tier
+spawned together, and ONE `carousel-slide-critic` per review round that scores every frame the round
+checks, and drop the audition's art-director and the pixel critics, which the slide critic replaces
+(BESPOKE MODE, before Phase 10.5). Repairs run as ONE queue (BESPOKE.md step 3): each round, one
+fresh artist per frame that any finding names, never one per finding source. A run spawns at most 27
+slide artists and 8 slide critics, and `scripts/shared/spawn_budget.py` denies the next one with a
+message to carry on; a repair a hard gate needs starts its description with `hard-fail:` and is never
+capped (2026-12-17, cost: the Dec 17 deck spawned 44 and 48, measured).** The scouts and the pixel critics run on the smaller model tier
 (owner, 2026-10-02), and every other agent on the session's model. CLAUDE.md, "Which model a
 subagent runs", has the measurement and the owner's decision. **A subagent is a leaf worker and never spawns its own.** This is a hard cap
 whether or not anything has failed. There is no phase where spawning more agents is the answer to
