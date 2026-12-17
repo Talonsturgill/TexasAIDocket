@@ -6382,6 +6382,55 @@
     "note": "Measured by measure_shipped at 432 px off the shipped renders.",
     "max_adjacent_delta": 19.9
    }
+  },
+  {
+   "date": "2026-12-16",
+   "carousel_no": 102,
+   "written_from": "measure_shipped's median L* per frame at 432 px off the shipped renders.",
+   "register": "BESPOKE, LOOK V2 watch tone, nine slide artists, slide critics, four art director rounds on the evidence frame and three panel rounds. A Falcon box camera on a solar pole at a Round Rock curb with an oncoming sedan (1), a road as calendar with one skip line per year and the Falcon at the 2022 line (2), a specimen tray of Falcon heads with bronze grant plates (3), a crosswalk of fresh bars and ground-off ghosts (4), a man at a kitchen window under a lit lens (5), the Falcon head up close with its three reasons on enamel tags (6), a county relief of the neighbouring towns (7), a granite numeral before the lit Capitol (8), the city limit sign at night with one far lens still recording (9).",
+   "structural_laws": [],
+   "techniques": [
+    "a three quarter pole camera at lens height",
+    "a raked road from above the crown",
+    "a perspective specimen tray relief",
+    "a low crosswalk from pole height",
+    "an interior over the shoulder through glass",
+    "a close object portrait with hung tags",
+    "a plan material county relief",
+    "an extruded glyph on a plinth",
+    "a shoulder view at a city limit at night"
+   ],
+   "accent": {
+    "hex": "#E0956A",
+    "name": "dusk_gold",
+    "frames": [
+     1,
+     2,
+     5,
+     9
+    ],
+    "note": "Dusk gold means a Flock lens that is recording: lit at the curb, at the 2022 line, above the man's car and past the city limit. Frame 6 shows the lens dark."
+   },
+   "ground": {
+    "hex": "#6b4fa0",
+    "note": "Watch tone violet and plum dusk, Round Rock asphalt, straw and rose verges, limestone Capitol."
+   },
+   "value": {
+    "per_frame_median_L": [
+     33.0,
+     32.1,
+     25.4,
+     38.5,
+     26.2,
+     31.5,
+     21.8,
+     37.4,
+     28.0
+    ],
+    "deck_median_L": 31.5,
+    "note": "Measured by measure_shipped at 432 px off the shipped renders.",
+    "max_adjacent_delta": 15.6
+   }
   }
  ]
 }

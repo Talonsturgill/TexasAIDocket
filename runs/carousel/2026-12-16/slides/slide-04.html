@@ -1,0 +1,320 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-16, frame 4 of 9, THE MEMORY (c74 c57 c60). LOOK V2 watch. REBUILD from the directors room plan:
+     a continental crosswalk at an illustrative Round Rock crossing shot from knee height on the asphalt with a 30 mm
+     equivalent lens, raked along the bars. The first FIG.retention_days bars are fresh bead white thermoplastic, thick,
+     with slumped shoulders under a coral key 6 degrees off the road from ahead and to the side, each casting a violet
+     shadow; every bar beyond is what removal leaves, a ghost in a recessed grinder scar with a lit broken lip, running
+     off to the far curb where the Falcon (lens dark, accent absent) stands over them. The silver blue sedan waits on the
+     right, its front tyre on the stop bar. Asphalt to a low horizon; the type sits in the dusk sky on the right.
+     Fresh bars = FIG.retention_days, checked in code. No legible text, logo or numeral in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:300px; top:168px; width:696px; text-align:left">Round Rock kept its plate data for only seven days</h1>
+<p class="dek" id="dek" style="left:302px; width:640px; font-size:26px; line-height:1.36">Its safeguards came to include routine audits, limited access and restrictive search rules. Each fresh bar stands for one day kept.</p>
+<div class="lab plain" id="l-days" style="font-size:28px; padding:8px 22px 9px"></div>
+<script>window.FIG = {"retention_days": 7};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-16-darklens-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* ---- the set, in metres. u runs along the ladder away from the near curb, v along the bars (the travel axis) ---- */
+const KEY = { az: -70, el: 6 };           /* the deck's coral key, swung down to 6 deg so every bar's shoulder rakes and casts */
+const TURN = 52;                           /* the ladder runs this many degrees off the sun's bearing: the key comes from ahead and to the left */
+const FOV = 60;                            /* vertical, about a 31 mm lens on this portrait frame */
+const CAM = [-2.05, 2.2, 0.2];             /* u, y, v: raised to 2.2 m behind the near lip so the removed bars open up in depth */
+const LOOK = [7.71, 0.29, 1.23];          /* up the ladder 11 deg down, 6 deg toward the car, the horizon at a third of the frame */
+const EXTRA = 6;                           /* illustrative: the bars beyond the week, drawn as removed */
+const PITCH = 1.2, BAR_L = 3.0, U0 = 0.9;  /* 0.6 m bars on 0.6 m gaps; the first bar's centre 0.9 m off the near lip */
+const T_BAR = 0.010;                       /* a heavy hot applied profile, so the shoulder reads at knee height */
+const CAR_U = 5.2, NOSE_V = 2.62;          /* the sedan in the second lane of a one way street, its front tyre on the stop bar */
+const STOP_V = 3.32, STOP_W = 0.45;        /* the stop bar's centre across the travel axis */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  if (Object.keys(FIG).length !== 1 || !(Number.isInteger(FIG.retention_days) && FIG.retention_days > 0)) throw new Error('frame 4 FIG must be exactly {"retention_days": n}');
+  const DAYS = FIG.retention_days, N = DAYS + EXTRA;
+  const BARE = []; for (let i = DAYS; i < N; i++) BARE.push(i);
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The memory", counter: "04 / 09", src: "c74 c57 c60", fit: { min: 58, max: 74, maxLines: 2 } });
+
+  /* the dek hangs off the hook's own last glyph line, read from its text nodes only */
+  const hangDek = () => { const hook = document.getElementById("hook"), dek = document.getElementById("dek");
+    let bot = 0; const tw = document.createTreeWalker(hook, NodeFilter.SHOW_TEXT);
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) { const rg = document.createRange(); rg.selectNodeContents(n);
+      Array.from(rg.getClientRects()).forEach((q) => { if (q.height > 0 && q.width > 0) bot = Math.max(bot, q.bottom); }); }
+    dek.style.top = Math.round(bot + 14) + "px"; };
+  hangDek();
+
+  /* the local frame: F along the ladder, Rt across it (F's right hand), laid TURN degrees off the sun's horizontal bearing */
+  const a = KEY.az * Math.PI / 180, t = TURN * Math.PI / 180;
+  const sx = Math.sin(a), sz = Math.cos(a);
+  const F = [sx * Math.cos(t) - sz * Math.sin(t), sz * Math.cos(t) + sx * Math.sin(t)];
+  const Rt = [-F[1], F[0]], PHI = Math.atan2(-F[1], F[0]);
+  const P = (u, y, v) => [u * F[0] + v * Rt[0], y, u * F[1] + v * Rt[1]];
+  const place = (obj, u, y, v, yaw) => { const p = P(u, y, v); obj.position.set(p[0], p[1], p[2]); obj.rotation.y = PHI + (yaw || 0); return obj; };
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.03, far: 3000, fog: W.fogDensity * 0.55 });
+  TXT.frame(R, { fov: FOV, from: P(...CAM), look: P(...LOOK) });
+  TXT.sky(R, 'v2watch');
+  /* a tight, fine sun frustum over the near bars: a 1 cm bar at 6 deg casts about 9 cm, so the map has to resolve millimetres */
+  TXT.deckRig(R, CH.rigSpec(W, 15, 8192), Object.assign(CH.rigOpts(P(4.2, 0, 1.6), { distance: 30, shadowFar: 70, normalBias: 0.004 }), { light: KEY }));
+  CH.unacne(R, 0.004);
+
+  /* ---- the road: plum leaned asphalt with its aggregate, to the horizon ---- */
+  TXT.ground(R, { surface: 'asphalt', color: 0x6c5878, size: 1400, tile: 1.6, seed: 1216 });
+  CH.pool(THREE, TXT, R, P(3.0, 0, 0.6), { radius: 6, i: 3.2, color: 0xffc9c4 });   /* coral rose, never dusk gold */
+
+  /* WHAT REMOVAL LEAVES: a grinder scar the full bar size, abraded asphalt a little lighter and duller than the road,
+     ragged where the drum ran out, drum cuts across it and swirl where the operator turned, bead white flecks and
+     shreds of thermoplastic the drum missed along the edges. Painted with alpha so the edge itself is ragged. */
+  const scarTex = (seed) => CH.canvasTex(THREE, 160, 744, (g, w, h) => {
+    const r = CH.rng(seed), mx = 9, my = 16, pts = [];
+    for (let y = my; y <= h - my; y += 9) pts.push([mx + (r() - 0.5) * 7 + (r() < 0.1 ? r() * 9 : 0), y]);
+    for (let x = mx; x <= w - mx; x += 7) pts.push([x, h - my + (r() - 0.35) * 26]);
+    for (let y = h - my; y >= my; y -= 9) pts.push([w - mx + (r() - 0.5) * 7 - (r() < 0.1 ? r() * 9 : 0), y]);
+    for (let x = w - mx; x >= mx; x -= 7) pts.push([x, my - (r() - 0.35) * 26]);
+    const outline = () => { g.beginPath(); pts.forEach((q, k) => (k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.closePath(); };
+    g.clearRect(0, 0, w, h); g.save(); outline(); g.fillStyle = '#a0939f'; g.fill(); g.clip();
+    for (let i = 0; i < 260; i++) { g.fillStyle = (r() < 0.5 ? 'rgba(78,64,90,' : 'rgba(206,198,204,') + (0.05 + r() * 0.12).toFixed(2) + ')';
+      g.beginPath(); g.ellipse(r() * w, r() * h, 6 + r() * 30, 3 + r() * 12, r() * 3.14, 0, 6.28); g.fill(); }
+    for (let y = 0; y < h; y += 2 + (r() * 2 | 0)) { g.strokeStyle = (r() < 0.55 ? 'rgba(70,56,84,' : 'rgba(222,214,220,') + (0.05 + r() * 0.1).toFixed(2) + ')';
+      g.lineWidth = 0.7 + r() * 0.8; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y + (r() - 0.5) * 3); g.stroke(); }
+    for (let i = 0; i < 520; i++) { const cx0 = r() * w, cy0 = r() * h, rad = 12 + r() * 40, a0 = r() * 6.28;
+      g.strokeStyle = (r() < 0.5 ? 'rgba(66,52,80,' : 'rgba(226,218,226,') + (0.1 + r() * 0.22).toFixed(2) + ')'; g.lineWidth = 0.6 + r() * 1.2;
+      g.beginPath(); g.arc(cx0, cy0, rad, a0, a0 + 0.4 + r() * 1.1); g.stroke(); }
+    const edgePt = () => { const k = r(); if (k < 0.38) return [mx + r() * 16, r() * h]; if (k < 0.76) return [w - mx - r() * 16, r() * h];
+      if (k < 0.88) return [r() * w, my + r() * 22]; return [r() * w, h - my - r() * 22]; };
+    for (let i = 0; i < 26; i++) { const q = edgePt(), n = 5 + (r() * 4 | 0), s0 = 2 + r() * 7; g.fillStyle = 'rgba(240,234,238,' + (0.6 + r() * 0.35).toFixed(2) + ')';
+      g.beginPath(); for (let k = 0; k < n; k++) { const an = k / n * 6.28, rr = s0 * (0.5 + r()); k ? g.lineTo(q[0] + Math.cos(an) * rr, q[1] + Math.sin(an) * rr * 1.6) : g.moveTo(q[0] + rr, q[1]); } g.closePath(); g.fill(); }
+    for (let i = 0; i < 900; i++) { const q = r() < 0.62 ? edgePt() : [r() * w, r() * h]; g.fillStyle = 'rgba(255,252,255,' + (0.55 + r() * 0.45).toFixed(2) + ')';
+      g.beginPath(); g.arc(q[0], q[1], 0.6 + r() * 1.1, 0, 6.28); g.fill(); }
+    g.restore(); outline(); g.strokeStyle = 'rgba(58,42,72,0.45)'; g.lineWidth = 2.2; g.stroke();
+  });
+
+  const cw = K.make('crosswalk', { n: N, w: 0.6, gap: PITCH - 0.6, l: BAR_L, t: T_BAR, wear: 'fresh', bare: BARE, seed: 4 });
+  /* the kit's flat ghost and scar are hidden; each removed bar becomes a matte, ragged grinder scar of its own */
+  cw.traverse((m) => { if (!m.isMesh) return; const hx = m.material && m.material.color ? m.material.color.getHexString() : '';
+    if (hx === '4b4a47' || hx === '161617') m.visible = false; });
+
+  /* THE FRESH WEEK, RETEXTURED (art director r3): the kit's paint carried 1 texel roughness specks that mirrored the
+     violet dome as single pixel static, and a vertical band at the foot that drew a violet line. Each fresh bar is now
+     a height field: a cosine shoulder over 3.5 cm rising to a flat crown, smooth vertex normals, no band, no outline.
+     The crown is a filtered bead surface: a blurred height map (bead bumps 2 to 4 mm, so 3 to 6 px on the near bars)
+     turned into a normal map, a low contrast mottle albedo, and sparse warm glints (soft roughness dips plus a faint
+     warm emissive) at least 3 mm across. The dome reflection is turned down so no glint can take the sky's violet. */
+  cw.traverse((m) => { if (m.isMesh && m.visible) m.visible = false; });   /* every kit paint bar; the ghosts are already off */
+  const BEAD_TS = 512, BEAD_TILE = 0.5;                                     /* 512 texels over 0.5 m: about 1 mm a texel */
+  const beadMaps = (() => {
+    const n = BEAD_TS, r = CH.rng(70416), H = new Float32Array(n * n), id = (x, y) => (((y % n) + n) % n) * n + (((x % n) + n) % n);
+    /* beads: soft bumps, wrapped so the tile repeats seamlessly */
+    for (let i = 0; i < 9000; i++) { const cx0 = r() * n, cy0 = r() * n, rad = 1.6 + r() * 2.2, amp = 0.5 + r() * 0.5;
+      for (let dy = -5; dy <= 5; dy++) for (let dx = -5; dx <= 5; dx++) { const d2 = (dx * dx + dy * dy) / (rad * rad); if (d2 < 2.2) H[id(Math.round(cx0) + dx, Math.round(cy0) + dy)] += amp * Math.exp(-d2 * 1.6); } }
+    /* a long low swell, the trowel's slump, over the beads */
+    for (let i = 0; i < 60; i++) { const cx0 = r() * n, cy0 = r() * n, rad = 30 + r() * 60, amp = (r() - 0.5) * 0.6;
+      for (let dy = -rad; dy <= rad; dy += 1) for (let dx = -rad; dx <= rad; dx += 1) { const d2 = (dx * dx + dy * dy) / (rad * rad); if (d2 < 1) H[id((cx0 + dx) | 0, (cy0 + dy) | 0)] += amp * (1 - d2) * (1 - d2); } }
+    /* a wrapped box blur, twice: no feature survives narrower than about 3 texels */
+    const blur = (src, k) => { const t = new Float32Array(n * n), o = new Float32Array(n * n);
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { let s = 0; for (let j = -k; j <= k; j++) s += src[id(x + j, y)]; t[y * n + x] = s / (2 * k + 1); }
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { let s = 0; for (let j = -k; j <= k; j++) s += t[id(x, y + j)]; o[y * n + x] = s / (2 * k + 1); }
+      return o; };
+    const Hs = blur(blur(H, 1), 1);
+    const mk = (paint, srgb) => { const c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'), im = g.createImageData(n, n);
+      paint(im.data); g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c);
+      t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.anisotropy = 16; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; return t; };
+    let hmin = 1e9, hmax = -1e9; Hs.forEach((v) => { hmin = Math.min(hmin, v); hmax = Math.max(hmax, v); });
+    const hn = (x, y) => (Hs[id(x, y)] - hmin) / (hmax - hmin);
+    /* sparse glints: soft discs 3 to 5 texels across, about one in 2,600 texels */
+    const GL = new Float32Array(n * n);
+    for (let i = 0; i < 100; i++) { const cx0 = r() * n, cy0 = r() * n, rad = 1.5 + r() * 1.0;
+      for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const d2 = (dx * dx + dy * dy) / (rad * rad); if (d2 < 2.5) GL[id(Math.round(cx0) + dx, Math.round(cy0) + dy)] = Math.max(GL[id(Math.round(cx0) + dx, Math.round(cy0) + dy)], Math.exp(-d2 * 1.4)); } }
+    const STR = 7.0;
+    const normal = mk((d) => { for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const gx = (hn(x + 1, y) - hn(x - 1, y)) * STR, gy = (hn(x, y + 1) - hn(x, y - 1)) * STR, l = Math.hypot(gx, gy, 1), p = (y * n + x) * 4;
+      d[p] = (-gx / l * 0.5 + 0.5) * 255; d[p + 1] = (gy / l * 0.5 + 0.5) * 255; d[p + 2] = (1 / l * 0.5 + 0.5) * 255; d[p + 3] = 255; } }, false);
+    const albedo = mk((d) => { for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const h = hn(x, y), g = GL[y * n + x], p = (y * n + x) * 4, k = 0.93 + 0.07 * h;   /* low contrast: binder valleys a touch warmer grey */
+      d[p] = Math.min(255, 236 * k + 14 * g); d[p + 1] = Math.min(255, 231 * k + 10 * g); d[p + 2] = Math.min(255, 220 * k + 2 * g); d[p + 3] = 255; } }, true);
+    const rough = mk((d) => { for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const v = (0.74 - 0.06 * hn(x, y)) * (1 - 0.62 * GL[y * n + x]), p = (y * n + x) * 4;
+      d[p] = d[p + 1] = d[p + 2] = v * 255; d[p + 3] = 255; } }, false);
+    const glint = mk((d) => { for (let i = 0; i < n * n; i++) { const g = GL[i]; d[i * 4] = 255 * g; d[i * 4 + 1] = 190 * g; d[i * 4 + 2] = 130 * g; d[i * 4 + 3] = 255; } }, true);
+    return { normal, albedo, rough, glint };
+  })();
+  const beadMat = new THREE.MeshPhysicalMaterial({ name: 'thermo-bead-fresh', color: 0xffffff, map: beadMaps.albedo, normalMap: beadMaps.normal,
+    normalScale: new THREE.Vector2(0.2, 0.2), roughnessMap: beadMaps.rough, roughness: 1, metalness: 0,
+    emissive: 0xffb489, emissiveMap: beadMaps.glint, emissiveIntensity: 0.6, envMapIntensity: 0.35, clearcoat: 0 });
+  beadMat.userData.txSurface = false;   /* the bead surface is built here; the pass would add its own sub pixel relief */
+  /* a soft contact under each bar: a darker plum halo that fades out over 5 cm, below the bar, never a line */
+  const AO_PAD = 0.05;
+  const aoTex = CH.canvasTex(THREE, 64, 256, (g, w, h) => { const im = g.createImageData(w, h), d = im.data;
+    const px = AO_PAD / (0.6 + 2 * AO_PAD) * w, pz = AO_PAD / (BAR_L + 2 * AO_PAD) * h;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const ex = Math.min(x + 0.5, w - x - 0.5) / px, ez = Math.min(y + 0.5, h - y - 0.5) / pz;
+      const e = Math.max(0, Math.min(1, Math.min(ex, ez))), a = e * e * (3 - 2 * e), p = (y * w + x) * 4;
+      d[p] = 40; d[p + 1] = 26; d[p + 2] = 58; d[p + 3] = 255 * 0.22 * a; }
+    g.putImageData(im, 0, 0); });
+  const aoMat = new THREE.MeshBasicMaterial({ name: 'thermo-contact', map: aoTex, transparent: true, depthWrite: false,
+    polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+  aoMat.userData.txSurface = false;
+  const RUN = 0.035, SEG_X = 48, SEG_Z = 160;
+  const shoulder = (s) => (s >= RUN ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, s) / RUN));
+  const freshBars = [];
+  for (let i = 0; i < DAYS; i++) {
+    const rr = CH.rng(5300 + i * 13), bw = 0.6 * (1 + (rr() - 0.5) * 0.02), bl = BAR_L * (1 + (rr() - 0.5) * 0.006);
+    const g = new THREE.PlaneGeometry(bw, bl, SEG_X, SEG_Z); g.rotateX(-Math.PI / 2);
+    const pos = g.attributes.position, uv = g.attributes.uv, x0 = cw.userData.bars[i][0];
+    for (let k = 0; k < pos.count; k++) { const x = pos.getX(k), z = pos.getZ(k);
+      const s = Math.min(bw / 2 - Math.abs(x), bl / 2 - Math.abs(z));
+      const sx = shoulder(bw / 2 - Math.abs(x)), sz = shoulder(bl / 2 - Math.abs(z));
+      pos.setY(k, T_BAR * sx * sz * (s > 0 ? 1 : 0));
+      uv.setXY(k, (x + x0) / BEAD_TILE + i * 0.37, z / BEAD_TILE + i * 0.61); }
+    g.computeVertexNormals();
+    /* the shoulder keeps its height and its cast shadow but shades close to the crown: a raw 24 deg slope turned
+       away from a 6 deg key took only the violet dome and drew the line the review named */
+    { const nr = g.attributes.normal; for (let k = 0; k < nr.count; k++) { const nx = nr.getX(k) * 0.3, ny = nr.getY(k) * 0.3 + 0.7, nz = nr.getZ(k) * 0.3, l = Math.hypot(nx, ny, nz); nr.setXYZ(k, nx / l, ny / l, nz / l); } }
+    const bm = new THREE.Mesh(g, beadMat); bm.position.set(x0, 0.0004, cw.userData.bars[i][1]);
+    bm.castShadow = true; bm.receiveShadow = true; bm.userData.txBevel = false; bm.userData.txSurface = false;
+    cw.add(bm); freshBars.push(bm);
+    const ag = new THREE.PlaneGeometry(bw + 2 * AO_PAD, bl + 2 * AO_PAD); ag.rotateX(-Math.PI / 2);
+    const am = new THREE.Mesh(ag, aoMat); am.position.set(x0, 0.0006, cw.userData.bars[i][1]); am.userData.txBevel = false; am.renderOrder = 1;
+    cw.add(am);
+  }
+  if (freshBars.length !== FIG.retention_days) throw new Error('drew ' + freshBars.length + ' bead bars for FIG.retention_days ' + FIG.retention_days);
+  const SCAR_W = 0.68, SCAR_L = 3.16, scars = [];
+  BARE.forEach((i, k) => {
+    const sm = new THREE.MeshStandardMaterial({ name: 'grind-scar-' + i, map: scarTex(4100 + i * 7), alphaTest: 0.5, roughness: 1.0, metalness: 0,
+      polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    sm.userData.txSurface = 'concrete';
+    const sg = new THREE.PlaneGeometry(SCAR_W, SCAR_L); sg.rotateX(-Math.PI / 2);
+    const mesh = new THREE.Mesh(sg, sm); mesh.userData.txBevel = false; mesh.receiveShadow = true;
+    mesh.position.set(cw.userData.bars[i][0] + (k % 2 ? 0.012 : -0.01), 0.0015, (k % 3 - 1) * 0.04); mesh.rotation.y = (k % 2 ? 1 : -1) * 0.004;
+    cw.add(mesh); scars.push(mesh); });
+  place(cw, U0 + (N - 1) * PITCH / 2, 0, 0);
+  TXT.add(R, cw);
+
+  /* HONEST: the painted bars the model drew must be exactly the figure, the bare ones exactly the rest */
+  const bars = cw.userData.bars;
+  if (!bars || bars.length !== N) throw new Error('crosswalk drew ' + (bars && bars.length) + ' bars, expected ' + N);
+  const fresh = bars.length - BARE.length;
+  if (fresh !== DAYS) throw new Error('fresh bars ' + fresh + ' disagree with FIG.retention_days ' + DAYS);
+  if (BARE.length !== N - DAYS || BARE[0] !== DAYS) throw new Error('removed bars ' + BARE.join(',') + ' do not start after the week');
+  if (scars.length !== BARE.length) throw new Error('drew ' + scars.length + ' grinder scars for ' + BARE.length + ' removed bars');
+
+
+  /* ---- the far curb, gutter and limestone walk, then the parking apron of a strip centre to the horizon ---- */
+  const ROAD_U = U0 + (N - 1) * PITCH + 0.9;
+  const conc = new THREE.MeshStandardMaterial({ name: 'conc-curb', color: 0xd9cdb8, roughness: 0.88 });
+  const walk = new THREE.MeshStandardMaterial({ name: 'conc-walk', color: CH.LIMESTONE, roughness: 0.9 });
+  /* the near lip of the road the camera kneels on */
+  const nc = TXT.roundedBox(0.3, 0.16, 90, 0.03, conc); place(nc, -1.25, 0.08, 0); TXT.add(R, nc);
+  /* the far side: curb and gutter pan, the parkway with its live oak, the walk's saw cut joints, broken by the cross street */
+  const XS_V0 = -2.6, XS_V1 = -15.4;                       /* the cross street runs off along u between these */
+  const GRASS = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const r = CH.rng(4077); g.fillStyle = '#5f6a34'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) { g.strokeStyle = (r() < 0.5 ? 'rgba(130,140,70,' : 'rgba(44,52,30,') + (0.3 + r() * 0.4).toFixed(2) + ')'; g.lineWidth = 1;
+      const x0 = r() * w, y0 = r() * h; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + (r() - 0.5) * 4, y0 - 3 - r() * 6); g.stroke(); } }, [6, 60]);
+  const turfM = new THREE.MeshStandardMaterial({ name: 'turf-parkway', color: 0xffffff, map: GRASS, roughness: 0.95 }); turfM.userData.txSurface = 'fabric';
+  const jointM = new THREE.MeshStandardMaterial({ name: 'conc-joint', color: 0x6a5a6e, roughness: 1 });
+  [[XS_V1 - 40, XS_V1], [XS_V0, 45]].forEach((seg) => { const L = seg[1] - seg[0], vc = (seg[0] + seg[1]) / 2;
+    const cb = TXT.roundedBox(0.3, 0.16, L, 0.03, conc); place(cb, ROAD_U + 0.15, 0.08, vc); TXT.add(R, cb);
+    const pk = TXT.roundedBox(1.15, 0.13, L, 0.02, turfM); place(pk, ROAD_U + 0.88, 0.065, vc); TXT.add(R, pk);
+    const w2 = TXT.roundedBox(1.8, 0.15, L, 0.02, walk); place(w2, ROAD_U + 2.4, 0.075, vc); TXT.add(R, w2);
+    for (let v = seg[0] + 1.5; v < seg[1]; v += 1.5) { const j = TXT.roundedBox(1.78, 0.004, 0.012, 0.001, jointM); place(j, ROAD_U + 2.4, 0.151, v); TXT.add(R, j); } });
+  const gut = TXT.roundedBox(0.45, 0.02, 90, 0.008, conc); place(gut, ROAD_U - 0.22, 0.01, 0); TXT.add(R, gut);
+  /* the cross street: a dashed white lane line running away toward the horizon */
+  for (let u = ROAD_U + 4; u < 140; u += 12) { const d = K.make('pavement_bar', { w: 0.12, l: 3.0, t: 0.004, color: 'white', wear: 'worn', seed: 70 + u | 0 });
+    place(d, u, 0, (XS_V0 + XS_V1) / 2, Math.PI / 2); TXT.add(R, d); }
+  /* the storefront row on both corners of the cross street, low stucco and limestone shops facing the crossing; the blank
+     sign faces cooled to LED white so nothing here is dusk gold */
+  const signCool = (m) => { if (m.material && m.material.name && m.material.name.indexOf('signface') === 0) { m.material = m.material.clone();
+      m.material.color.setHex(0xb8c4e0); if (m.material.emissive) { m.material.emissive.setHex(CH.LED); m.material.emissiveIntensity = 0.18; } } };
+  /* [u, v, units, seed, yaw, parking]: the long row faces the crossing across its lot; the short one fronts the cross street */
+  /* the long row stands far down its lot so its roofline stays under the dek; everything nearer is below eye height */
+  [[102, XS_V0 + 1.6 + 32.8, 10, 61, -Math.PI / 2, true, 0.55], [46, XS_V1 - 2.2 - 7.4, 8, 62, 0, false, 0.7]].forEach((q) => {
+    const sm = K.make('strip_mall', { units: q[2], parking: q[5], seed: q[3] }); sm.scale.set(0.82, q[6], 0.82);
+    place(sm, q[0], 0, q[1], q[4]); TXT.add(R, sm); sm.traverse((m) => { if (m.isMesh) { signCool(m); m.castShadow = false; } }); });
+  /* a low chalk limestone planter wall with a clipped boxwood hedge along the back of the far walk, both under eye height */
+  const lime = new THREE.MeshStandardMaterial({ name: 'limestone-wall', color: CH.LIMESTONE, roughness: 0.92 });
+  const capM = new THREE.MeshStandardMaterial({ name: 'limestone-cap', color: 0xf3ede0, roughness: 0.85 });
+  [[XS_V1 - 40, XS_V1 - 0.6], [XS_V0 + 0.6, 44]].forEach((seg) => { const L = seg[1] - seg[0], vc = (seg[0] + seg[1]) / 2;
+    const wl = TXT.roundedBox(0.45, 0.55, L, 0.03, lime); place(wl, ROAD_U + 3.55, 0.275, vc); TXT.add(R, wl); TXT.contact(R, wl);
+    const cp = TXT.roundedBox(0.55, 0.07, L, 0.025, capM); place(cp, ROAD_U + 3.55, 0.585, vc); TXT.add(R, cp);
+    for (let v = seg[0]; v < seg[1] - 0.5; v += 7.5) { const hd = K.make('shrub', { kind: 'boxwood', form: 'hedge', length: Math.min(7.2, seg[1] - v), height: 0.75, depth: 0.9, seed: 80 + v | 0 });
+      place(hd, ROAD_U + 4.25, 0, v + Math.min(7.2, seg[1] - v) / 2, Math.PI / 2); TXT.add(R, hd); } });
+  /* the live oak on the far parkway, its crown over the walk beside the shops */
+  { const tr = K.make('live_oak', { seed: 37, height: 5.6, spread: 8 }); place(tr, ROAD_U + 0.9, 0.13, 12.4, 0.6); TXT.add(R, tr); TXT.contact(R, tr); }
+  /* a cool LED streetlight down the far walk */
+  [34].forEach((v) => { const sl = K.make('streetlight', {}); place(sl, ROAD_U + 1.6, 0.15, v, -Math.PI / 2); TXT.add(R, sl);
+    sl.traverse((m) => { if (m.isMesh) m.castShadow = false; }); });
+
+  /* THE FALCON brought forward onto a refuge island nose at the crossing's left end, beside the fresh week, big at the
+     left edge, its camera head turned three quarters toward the bars and the waiting car; lens dark, the accent absent */
+  const FAL_U = U0 + 4.25 * PITCH, FAL_V = -BAR_L / 2 - 0.62;
+  { const NOSE_C = FAL_V + 0.08, ISL = 4.0;
+    const med = TXT.roundedBox(1.0, 0.15, ISL, 0.06, conc); place(med, FAL_U, 0.075, NOSE_C - ISL / 2); TXT.add(R, med); TXT.contact(R, med);
+    const nose = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.15, 40, 1, false, 0, Math.PI), conc); place(nose, FAL_U, 0.075, NOSE_C, Math.PI / 2); TXT.add(R, nose);
+    const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.15, 40, 1, false, Math.PI, Math.PI), conc); place(tail, FAL_U, 0.075, NOSE_C - ISL, Math.PI / 2); TXT.add(R, tail);
+    const fal = K.make('plate_reader', Object.assign({}, CH.POLE, { state: 'off' })); place(fal, FAL_U, 0.15, FAL_V, -0.72); TXT.add(R, fal); TXT.contact(R, fal);
+    if (fal.userData.lens && fal.userData.lens.material) { fal.userData.lens.material = fal.userData.lens.material.clone(); fal.userData.lens.material.color.setHex(CH.DARK_LENS); } }
+  if (!(FAL_U > U0 && FAL_U < U0 + (DAYS - 1) * PITCH)) throw new Error('the Falcon must stand beside the fresh week');
+
+  /* one way, four lanes toward -v: the stop bar across all of them, white lane lines and markers beyond it */
+  { const sb = K.make('pavement_bar', { w: STOP_W, l: ROAD_U - 0.6, t: T_BAR, color: 'white', wear: 'fresh', seed: 9 });
+    place(sb, ROAD_U / 2, 0, STOP_V, Math.PI / 2); TXT.add(R, sb); }
+  [3.6, 7.2, 10.8].forEach((lu) => {
+    for (let v = STOP_V + 2.0; v < 60; v += 12) { const d = K.make('pavement_bar', { w: 0.12, l: 3.0, t: 0.004, color: 'white', wear: 'worn', seed: 20 + v | 0 }); place(d, lu, 0, v + 1.5); TXT.add(R, d); }
+    for (let v = -3.0; v > -60; v -= 12) { const d = K.make('pavement_bar', { w: 0.12, l: 3.0, t: 0.004, color: 'white', wear: 'worn', seed: 40 - v | 0 }); place(d, lu, 0, v - 1.5); TXT.add(R, d); }
+    for (let v = STOP_V + 8.0; v < 60; v += 12) { const m = K.make('pavement_marker', { color: 'white', faces: 2 }); place(m, lu, 0, v); TXT.add(R, m); } });
+
+  /* the one car, silver blue, waiting: nose toward the crossing, its front tyre on the stop bar */
+  const car = K.make('sedan', CH.CAR);
+  place(car, CAR_U, 0, NOSE_V + 2.44, Math.PI);   /* yaw pi turns the sedan's nose to the crossing */
+  TXT.add(R, car); TXT.contact(R, car);
+  /* a firmer violet contact where the front tyres bear on the stop bar */
+  { const CT = CH.canvasTex(THREE, 256, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, w / 2, 4, w / 2, w / 2, w / 2);
+      gr.addColorStop(0, 'rgba(34,16,58,0.85)'); gr.addColorStop(0.45, 'rgba(40,20,66,0.45)'); gr.addColorStop(1, 'rgba(40,20,66,0)'); g.save(); g.scale(1, h / w); g.fillStyle = gr; g.fillRect(0, 0, w, w); g.restore(); });
+    const cm = new THREE.MeshBasicMaterial({ name: 'tyre-contact', map: CT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }); cm.userData.txSurface = false;
+    [-0.78, 0.78].forEach((du) => { const pg = new THREE.PlaneGeometry(0.9, 0.55); pg.rotateX(-Math.PI / 2); const pm = new THREE.Mesh(pg, cm); pm.userData.txBevel = false;
+      place(pm, CAR_U + du, T_BAR + 0.003, NOSE_V + 0.95, Math.PI / 2); TXT.add(R, pm); }); }
+
+  TXT.weather(R, { grime: 0.1, height: 0.3, mottle: 0.03, skip: [cw] });
+
+  /* the pill: its leader to the far (right) end of the last fresh bar */
+  const lab = document.getElementById('l-days');
+  lab.textContent = DAYS + ' days kept';
+  if (!bars[DAYS - 1]) throw new Error('no bar at index ' + (DAYS - 1));
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  {
+    const endP = P(U0 + (DAYS - 1) * PITCH, T_BAR, BAR_L / 2 - 0.1);
+    const q = CH.project(THREE, R, endP), r = lab.getBoundingClientRect();
+    const lx = Math.round(q[0] - 40), ly = Math.round(q[1] - 232);   /* in the haze on the horizon, above and right of the scars */
+    lab.style.left = Math.round(lx) + 'px'; lab.style.top = ly + 'px';
+    CH.leader(THREE, R, [lx + 40, ly + r.height], endP, 'fresh bar ' + DAYS);
+  }
+  CH.seat(cx, { sel: '.hook, .dek', a: 0.45, fade: 150 });
+  CH.seat(cx, { sel: '.dek', a: 0.25, fade: 70 });
+  CH.seat(cx, { sel: '.kick', a: 0.6, fade: 90 });
+  CH.seat(cx, { sel: '.count', a: 0.55, fade: 90 });
+  CH.seat(cx, { sel: '.tx-site', a: 0.7, fade: 60 });   /* knocks the near bar's end back behind the site line */
+  TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.36, height: 180 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

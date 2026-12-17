@@ -1,0 +1,74 @@
+{
+  "lens": "integrity",
+  "round": 3,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.5,
+      "why": "Every frame is a rendered scene or relief in one violet and coral studio light, and render_report.json is ok on all nine with no fonts missing. Slide 3 is a real measured relief: console logs 'grid 9x7 heads 63 brass 30 plain 33', relief height range 35.5 and 14 materials, and I counted 7 rows of 9 heads with brass plates on 3 plus 9 plus 9 plus 9 heads, which is 30. Slide 4 shows exactly seven fresh bars before the ghost bars. Slide 2 shows 17 skip lines, matching figures.skip_lines, with the pole standing at the 2022 line. Slides 1, 5 and 8 are strong pictures. What holds it down: on slide 3 each head is a small tile, so the tray reads as a pattern rather than cameras at feed size. On slide 9 the subject, the city limit sign, takes about a fifth of the width and the far lit lens is a few pixels. On slide 8 a dual solar panel pole stands beside the granite 5 on Congress Avenue. It reads as a Flock Falcon, although the slide's own comment says 'No plate reader on this frame'. Slide 6 hangs the three reasons on rail signs, which is closer to a decorated label than to the picture."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.0,
+      "why": "The spine holds across the contact sheet: the LOOK V2 watch violet over rose, coral key and Fraunces with Manrope and JetBrains Mono, plus the same counter, cite line and site line. The silver blue sedan recurs on 1, 4 and 5, and the Falcon pole recurs on 1, 2, 4, 6 and 9 as a motif that changes state. Story order runs curb, history, count, retention, case, reasons, region, Capitol, city limit. The accent mostly keeps its one meaning, a recording lens on 1, 2, 5 and 9. Slide 8's Falcon look-alike pole muddies the motif and breaks the storyboard's own rule that the state and the city never touch in one frame."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 6.0,
+      "why": "Most of the deck traces cleanly to its sources. The 63 and 30 on slide 3 match c54 verbatim from the city's primary release. Slide 2's 2010 and 2022 trace to c53 and c56. Slide 4's seven days traces to c57 and to c74's 'only seven days'. Slide 6's pills paraphrase c64's three clauses. Slide 7's seven names match c67, and slide 8's five bills and Bucy trace to c70 and c71. The three faults: (1) Slide 5 is the weakest claim in the deck. The headline 'a Round Rock lieutenant searched for its reporter's car' goes past c76's verified quote, which says only 'both the search and the subsequent release of information were inconsistent with departmental policy... disciplinary action against the lieutenant involved'. The quote never says the lieutenant searched, and it says 'information', while the dek says 'images'. The Tribune URL slug, 'reporter-requests-images', and the earlier rejected finding's wording, 'a Flock records release', both suggest the reporter requested his own car's images. The slide's picture, a man watching his car under a lit, recording lens, frames it as surveillance of a reporter. If the search answered his own records request, the slide changes what a reader believes, and no one re-read the article on that point. (2) Slide 8's dossier binds the numeral '4th' to figures.decision_day, whose value is 3 (c74, December 3rd). The printed 4 traces to c70's 'As of Dec. 4' by its claim, not by the declared computation, and figures.json has no field holding 4. The provenance record for that numeral is wrong. (3) Slide 8 draws an unclaimed Falcon-like camera pole on Congress Avenue. Also, the caption opens 'A Round Rock plate reader, gone dark' over a cover whose lens is lit as recording. Not a hard fail: every numeral appears in a claim quote, and every cited source is in claims.json with a fetch note."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.5,
+      "why": "A Texan learns what happened, who decided it and where: slide 1 names Chief Allen Banks, Round Rock and 'effective immediately', and the caption gives December 3rd. Slide 6 gives his own three reasons, and slides 8 and 9 point at the January session and the DPS cameras. What can a reader do next? Only the general January session is named: no bill number (c71's note says none was given), no committee and no local step. The open question on slide 9 is a question, not an action. Slide 5's case is a real stake, but it is framed loosely (see claim_integrity)."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "The cover's question ('Why did it switch Flock off?') earns the swipe, and slide 6 answers it with the chief's three reasons, a clear turn. Slide 2 pays the history at once. Slide 5 sits between the retention frame and the answer as a detour the chief's statement 'doesn't mention'. It could move after slide 6 without loss, and that would let the answer land sooner. The close on slide 9 lands with the city limit and the DPS cameras."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.0,
+      "why": "The copy is plain and fair. It keeps the chief's reasons as his own and avoids any state causation, as the storyboard promised. Two lines are off register. Slide 7's kicker spells 'The neighbours' the British way on a Texas deck, which no Texan writer would do. The caption's 'The deck walks from one curb out to the Capitol.' is a meta line about the post rather than the place. Slide 5's 'The man pictured is not the reporter.' is a necessary disclaimer, but it reads as legal boilerplate."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 7.0,
+      "why": "The deck mixes txthree street scenes with two txbench reliefs (the camera tray on 3 and the four county pin relief on 7) and a type-as-object granite numeral on 8. The structure is a fresh walk from curb to Capitol. The familiar move is the LOOK V2 watch violet and rose palette, which all nine frames share and which I could not compare with the last four decks from the inputs given."
+    }
+  ],
+  "weighted_score": 7.16,
+  "hard_fails": [],
+  "ship": true,
+  "one_sentence_fix": "Re-read the Tribune's December 16th article for whether the reporter himself requested the images of his own car, and rewrite slide 5's headline, dek and picture to say exactly what c76's quote supports (the search and the release of information broke policy and the lieutenant involved was disciplined) rather than implying a lieutenant surveilled a reporter.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 8,
+      "problem": "A dual solar panel pole that reads as a Flock Falcon stands beside the granite 5 on Congress Avenue. This is an unclaimed camera at the Capitol, and it breaks the deck's rule that the state and the city never share a frame.",
+      "fix": "Replace that pole with a plain twin-arm LED streetlight, with no solar panels and no head box, so the only object between the numeral and the dome is the avenue."
+    },
+    {
+      "slide": 9,
+      "problem": "The city limit sign takes about a fifth of the frame width, and the far lit lens, which carries the close, is a few pixels at 432 px.",
+      "fix": "Drop the camera to about 1 m and move it closer to the sign so the sign and the dark near pole fill the left half. Lengthen the lens toward the far pole so its lit accent reads at least 20 px wide at feed size."
+    },
+    {
+      "slide": 3,
+      "problem": "The 63 heads render as small, repeated tiles on a flat violet tray. At feed size the count reads as a pattern, and the brass grant plates read as bars rather than plates on cameras.",
+      "fix": "Lower the camera to about 35 degrees and push in, so the front three rows of heads and their brass plates show solar panel depth and cast shadows while the back rows still fit the 9 by 7 count."
+    },
+    {
+      "slide": 6,
+      "problem": "The three reasons hang as rail signs on the pole, a labelled prop that competes with the dark lens, the frame's real subject.",
+      "fix": "Cut the rail signs, set the three reasons as accent pills in the quiet upper left, and let the unlit lens fill the centre at a tighter crop."
+    }
+  ]
+}

@@ -11,7 +11,7 @@ The Killeen Planning and Zoning Commission voted against a conditional use permi
 - Public access: Public meeting
 - Take part: https://www.kwtx.com/2026/04/28/killeen-planning-commission-denies-permit-proposed-data-center/
 
-- Last checked: 2026-12-08
+- Last checked: 2026-12-16
 
 ## Dates
 
@@ -58,6 +58,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-02 · The Killeen agenda and the account of the commission's vote both read as cited. The television station's report stays closed to rereading by its own robots file.
 - 2026-12-05 · The Killeen agenda and the published account of the planning vote still read as quoted. The local television report is closed to rereading.
 - 2026-12-08 · The Killeen agenda and the published account of the planning vote against the data center permit still read as quoted. The local television report stays closed to rereading.
+- 2026-12-16 · The Killeen agenda still shows the conditional use permit the commission voted against, and nothing later on the city's agenda center changes that vote.
 
 ## Evidence
 

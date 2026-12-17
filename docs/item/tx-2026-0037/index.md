@@ -64,6 +64,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-09 · Laredo's legislative record still refused this reader, so whether the council has set a date for the permanent data center rules remains unconfirmed.
 - 2026-12-10 · Laredo's legislative record again refused this reader, so a date for the council's permanent data center rules is still unconfirmed.
 - 2026-12-11 · The council's July action and its direction for permanent standards read as before in the city's own record. The GovTech account has been reworded and now says Webb County reported no known applications.
+- 2026-12-16 · The council's decision is still reported as recorded, while the city's own legislative record on the matter is unconfirmed on this reading.
 
 ## Evidence
 
