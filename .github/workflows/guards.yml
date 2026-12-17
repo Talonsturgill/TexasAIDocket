@@ -362,6 +362,19 @@ jobs:
           assert 'scale=720:1280' in g and 'scale=360:640\"' not in g;
           assert 'look at every face' in r and 'Faces are drawn crisp' in a; print('velocity faces ok')"
 
+      # THE FACT PACK (2026-12-17, measured): the research pass writes each pick's claims.json and
+      # the post agent starts from it, so no story is searched twice in one night.
+      - name: Velocity research writes each post's fact pack and the post agent does not search again
+        run: >-
+          python3 -c "import pathlib, sys; sys.path.insert(0, 'scripts/velocity'); import velocity;
+          v=pathlib.Path('prompts/velocity_routine.md').read_text(); l=pathlib.Path('prompts/daily_routine.velocity-lane.md').read_text();
+          a=pathlib.Path('.claude/agents/velocity-post.md').read_text();
+          need=[('routine','Write each pick\x27s fact pack',v),('routine','velocity.py facts',v),('lane','velocity.py facts',l),
+          ('post','Do not search the web',a),('post','facts \x24F --edition',a)];
+          old=[o for o in ['returns only three picks, each with its sources'] if o in l];
+          miss=[(f,n) for f,n,t in need if n not in t];
+          assert callable(velocity.fact_pack_problems) and not miss and not old, (miss, old); print('velocity fact pack ok')"
+
       # THE BRANCH BEING MERGEABLE, AND ONLY THE SELF-TEST CAN RUN HERE. The real check is
       # deliberately absent from this file and that is not an oversight: a `pull_request`
       # workflow runs against the pull request's MERGE REF, and GitHub cannot build one for a
