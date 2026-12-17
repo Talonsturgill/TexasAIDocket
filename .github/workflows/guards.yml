@@ -342,6 +342,17 @@ jobs:
           miss=[(f,n) for f,n,t in need if n not in t];
           assert not bad and not miss, (bad, miss); print('fresh rework rounds ok')"
 
+      - name: Velocity director rounds are fresh agents, never the post agent resumed
+        run: >-
+          python3 -c "import pathlib;
+          v=pathlib.Path('prompts/velocity_routine.md').read_text(); l=pathlib.Path('prompts/daily_routine.velocity-lane.md').read_text();
+          a=pathlib.Path('.claude/agents/velocity-post.md').read_text(); r=pathlib.Path('.claude/agents/velocity-reviewer.md').read_text();
+          old=['SendMessage the post agent','goes back to the post agent','goes back to the post\x27s agent','When resumed as director','resumed as director'];
+          bad=[(f,o) for f,t in [('routine',v),('lane',l),('post',a),('reviewer',r)] for o in old if o in t];
+          need=[('routine','A director round is always a fresh agent',v),('lane','The post agent is never resumed',l),('post','When you are a director round',a),('post','director.md',a)];
+          miss=[(f,n) for f,n,t in need if n not in t];
+          assert not bad and not miss, (bad, miss); print('fresh velocity director rounds ok')"
+
       # THE BRANCH BEING MERGEABLE, AND ONLY THE SELF-TEST CAN RUN HERE. The real check is
       # deliberately absent from this file and that is not an oversight: a `pull_request`
       # workflow runs against the pull request's MERGE REF, and GitHub cannot build one for a

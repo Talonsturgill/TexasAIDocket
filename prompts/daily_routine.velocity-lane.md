@@ -22,7 +22,11 @@ priority is to not lose quality... Number two is cut costs"): `velocity-post` ma
 own file, so a brief is the story, its sources, the folder and the edition ID and never this section;
 `velocity-room-critic` holds the four critic seats in one pass; `velocity-room-judge` scores and keeps the
 room's record and stays one agent across rounds; `velocity-reviewer` reviews the cut and the pictures in
-one pass. Each is resumed by SendMessage, never spawned again.
+one pass. The critic, the judge and the reviewer are resumed by SendMessage, never spawned again.
+The post agent is never resumed: every director round after it (the room's notes, a failed final
+build, the reviewer's fixes) is one fresh `velocity-post` that starts from the folder's `director.md`
+(December 17th, 2026, measured: resuming the three post agents at 130K to 300K tokens of context cost
+about $42 of the lane), and the sealed plan's final render is a command the main session runs.
 
 **Isolation.** The lane starts after every delivery of the daily edition (and on a roundup day the
 roundup) has been submitted. Nothing in it ever delays, retries or fails the edition, the roundup,
@@ -54,7 +58,7 @@ checks it with `publish --captions-only` before it hands back, and after `approv
 `velocity.py recent --days 7`, and it returns only three picks, each with its sources, `stakes`, `who` and
 `source_date`. Each post's making, room and review stay in the four `velocity-*` agents per
 `prompts/velocity_routine.md`, whose files hold the doctrine so nobody pastes this section into a brief.
-The main session never reads a render log, a frame or a transcript itself. Review stays inside the
+The main session never reads a frame or a transcript itself, and of a build log only its `SUMMARY` block. Review stays inside the
 caps above (three room rounds, two picture rounds) and at no more than a tenth of the lane's spend.
 **Cost is a target, never a stop.** No step in this run aborts, skips or throws away finished work for
 cost. Everything paid for is kept and posted.
@@ -227,7 +231,7 @@ not put on LinkedIn is redrawn, not explained.
 `art.json` and nothing else (no research, no history, so its context stays small), and writes
 `review.json`: `{"reviewer": "<who>", "scenes": [{"n": 1, "verdict": "pass" or "redo", "ai_tells":
 [...], "story_specific": true, "note": "..."}, ...], "hero": {same fields}}`, naming tells only from
-`AI_TELLS` in `scripts/velocity/velocity.py`. Any redo goes back to the post's agent, which redraws
+`AI_TELLS` in `scripts/velocity/velocity.py`. Any redo goes to one fresh `velocity-post` director round, which redraws
 that scene and renders again, and the reviewer looks again. Then
 `python3 scripts/velocity/velocity.py approve out/velocity/<day>/<n> --edition <velocity id>` checks
 the scenes and the review and writes `approved.json` with every file's SHA-256. **The upload helper

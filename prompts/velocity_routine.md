@@ -89,15 +89,27 @@ were the only post of the night, and three posts never share one agent's attenti
    two took. Its agent file is its whole contract; never paste this file or the lane into a brief. It
    hands back with the animatic built and every scripted gate green.
 2. **The room**, per post (THE BOUNDS below). Spawn one `velocity-room-critic` (four seats, one pass) and
-   one `velocity-room-judge`. Round one: the critic's notes, then SendMessage the post agent to answer
-   them as director, then SendMessage the judge to score and record the round. Rounds two and three:
-   the post agent and the judge only, by SendMessage to the same two agents, plus the critic's
-   fact checker seat (SendMessage the critic) only when the script or a picture changed a fact. The
-   judge seals with `director_room.py approve`.
-3. **The final render and review.** SendMessage the post agent to render the final with `--plan` (`velocity.py build`, which adds it once the plan is sealed). Spawn
-   one `velocity-reviewer`; it writes `reel.mp4.review.json` and `review.json` in one pass. A hard fail
-   or a redo goes back to the post agent (SendMessage), rebuilt free, and the same reviewer looks again
-   as round two.
+   one `velocity-room-judge`. Each round: the notes (round one, the critic's `notes-r1.json`; later
+   rounds, what the judge's report sends to the director), then ONE fresh `velocity-post` as that
+   round's director (its agent file's section 7; brief it in four lines: `director round <k>`, the
+   folder, the edition ID and the notes file), then SendMessage the judge to score and record the
+   round. SendMessage the critic for its fact checker seat only when the script or a picture changed a
+   fact. The judge seals with `director_room.py approve`. **A director round is always a fresh agent,
+   never the post agent resumed** (December 17th, 2026, measured: the three post agents were resumed
+   eleven times at 130K to 300K tokens of context each, and those rounds cost about $42 of the $87 the
+   post agents cost; a fresh director starts from the folder's `director.md`, the plan and the notes).
+3. **The final render and review.** Once the plan is sealed, this session renders the final itself,
+   because it is one command: `python3 scripts/velocity/velocity.py build out/velocity/$DAY/<n>` with
+   `run_in_background: true` (the build adds `--plan` once the plan is sealed), then
+   `python3 scripts/shared/wait_for.py out/velocity/$DAY/<n>/tmp/build.log --marker "BUILD DONE" --timeout 540`
+   with a Bash timeout of 600000 (again until it returns 0), then read only the summary:
+   `sed -n '/^SUMMARY/,$p' out/velocity/$DAY/<n>/tmp/build.log | head -16`. `BUILD DONE 0` goes on to the
+   review. Any other exit goes to ONE fresh `velocity-post` director round (`director round final-build`,
+   the folder, the edition ID and those summary lines), which fixes it and builds again. Then spawn one
+   `velocity-reviewer`; it writes `reel.mp4.review.json` and `review.json` in one pass. A hard fail or a
+   redo goes to ONE fresh `velocity-post` director round (`director round review`, the folder, the
+   edition ID and the two review files), rebuilt free, and the same reviewer looks again as round two
+   (SendMessage).
 4. **Approve.** `python3 scripts/velocity/velocity.py approve out/velocity/$DAY/<n> --edition <id>`
    writes `approved.json`. The upload helper refuses any velocity media it does not name at that hash.
 5. **Copy and publish.** The post agent already wrote `captions.json` and checked it with
@@ -150,9 +162,12 @@ story and its reason. A `blocked` platform is listed, never posted.
 - **Money.** `scripts/paid_outputs.py` counts every paid call before it is made, against the run's cap
   and the post's share (24 voice takes, 8 transcriptions, 2 beats a post; 72, 24 and 3 a run), and
   refuses past either. The budget never makes a worse video; it only stops paying twice for the same work.
-- **Agents.** Four a post and no more: the post agent, the room critic, the room judge and the reviewer,
-  each resumed by SendMessage rather than spawned again. Twelve in a run. Never a fresh agent where
-  SendMessage to the existing one would do; never four critic agents.
+- **Agents.** Four kinds a post: the post agent, the room critic, the room judge and the reviewer. The
+  critic, the judge and the reviewer are each one agent, resumed by SendMessage rather than spawned
+  again; never four critic agents. The post agent is never resumed: it makes the post and hands back,
+  and every director round after it (a room round, a failed final build, the reviewer's fixes) is one
+  fresh `velocity-post` that starts from the folder's `director.md`. The final render is a command this
+  session runs, not an agent's turn.
 
 ## NO FAILURE EXITS (owner, December 11th, 2026)
 
