@@ -136,10 +136,28 @@ does not exit 0 here, Phase 19b is not done: go back and finish it first. If thi
 and stop. Never touch the edition branch here.
 
 **Scope.** Texas only, never Alaska AI. Look at the 24 hours before this run woke. Work cheaply:
-one look per item at Upload-Post history and the scheduled list for profile `default`
-(`scripts/upload_post_rest.py read` or the Upload-Post tools), the repositories' recent workflow
-runs, or the live page, and dig deeper only where something looks wrong. Talonsturgill/TexasAIDispatch
+the coded check below reads Upload-Post history and the scheduled list for profile `default`, the
+repositories' recent workflow runs and the live page once, so where you still need a look it is one
+look per item (`scripts/upload_post_rest.py read` or the Upload-Post tools), and you dig deeper only
+where something looks wrong. Talonsturgill/TexasAIDispatch
 makes the nightly film. Attach it with `add_repo` when an item needs its files or runs.
+
+**Run the coded check first (2026-12-17).** On December 17th this phase took 78 tool calls, each
+re-sending about 100K tokens of the night, to read posts, schedules, runs and pages one by one. Most
+of the checklist is mechanical, so code decides it now. The first command of this phase is
+
+    python3 scripts/nightly_check.py --since <ISO time 24 hours before this run woke> --reel <edition-scratch>/deck_reel.mp4 --json out/<date>/nightly_check.json
+
+It reads each source once through the repository's own helpers and prints one line per checklist
+item, numbered as below (C is every story on every platform, T is Threads, W is workflow runs, P is
+paid outputs and owed posts): OK, FLAG with its evidence (post, platform, time, error), or NEEDS EYES
+with the post or file to look at. An OK line is done: do not read its item again. Dig only into the
+FLAG and NEEDS EYES lines, using that item's instructions below, and start from the evidence on the
+line rather than a fresh read of everything (the full evidence is in the `--json` file). A line that
+says "could not read" is a FLAG: check that item yourself, one look. Its caption audit runs read
+only, so item 17's `--fix` audit runs when line 17 is not OK. Exit 0 means every line is OK, exit 3
+means some line needs you, exit 2 means the check itself broke: then work the checklist by hand,
+cheaply, and say so in the report.
 
 Standing rules the check judges against (supersede anything older):
 - **Music.** Lyria beats play on about one deck Reel in three, one film in three, the weekly
