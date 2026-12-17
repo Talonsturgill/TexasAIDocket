@@ -100,16 +100,16 @@ were the only post of the night, and three posts never share one agent's attenti
    as round two.
 4. **Approve.** `python3 scripts/velocity/velocity.py approve out/velocity/$DAY/<n> --edition <id>`
    writes `approved.json`. The upload helper refuses any velocity media it does not name at that hash.
-5. **Copy and publish.** SendMessage the post agent: it writes `captions.json` as its agent file says
-   and runs `velocity.py publish` on its folder, which writes `copy_platforms.json`, runs
-   `velocity.py check-copy` (it must exit 0), builds the pin and publishes (Phase 5). Its `story` line is
-   the seven day rule per platform; only a major new development passes, with `--major "<reason>"`
-   (logged, the agent's `story_major` in `captions.json`), and that reason goes in each manifest as
+5. **Copy and publish.** The post agent already wrote `captions.json` and checked it with
+   `velocity.py publish <folder> --captions-only <id>` before it handed back, as its agent file says. Do not resume it
+   for this. `publish` writes `copy_platforms.json` and runs `velocity.py check-copy` (it must exit 0). Its
+   `story` line is the seven day rule per platform; only a major new development passes, with
+   `--major "<reason>"` (logged, the agent's `story_major` in `captions.json`), and that reason goes in each manifest as
    `story_major`.
 
-## Phase 5, publish (the post agent, with one command)
+## Phase 5, publish (this session, with one command)
 
-The post agent runs `python3 scripts/velocity/velocity.py publish out/velocity/$DAY/<n>` (December 17th,
+Right after approve, run `python3 scripts/velocity/velocity.py publish out/velocity/$DAY/<n>` in the background with its output in `tmp/publish.log` (December 17th,
 2026: three separate publish agents cost several dollars a night relearning the manifest format). It
 does everything below and prints one line per platform. This session spawns no publish agent and writes
 no manifest; when `publish` exits 1 it runs the same command once more (a claimed platform is never sent

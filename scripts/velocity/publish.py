@@ -617,6 +617,12 @@ def self_test() -> int:
         c = read_json(f / CAPTIONS)
         ok("the fixture captions pass the captions.json check", not caption_problems(c), caption_problems(c))
         ok("a caption missing is named", any("bluesky" in p for p in caption_problems({**c, "bluesky": ""})))
+        seen = []
+        cc, ct = check_captions(f, eid, runner=lambda cmd: seen.append(cmd) or (0, "{}", ""))
+        ok("captions-only runs check-copy with the edition and needs no approval", cc == 0 and seen
+           and "check-copy" in map(str, seen[0]) and eid in map(str, seen[0]), ct)
+        cc2, ct2 = check_captions(f, eid, runner=lambda cmd: (1, '{"linkedin": ["too short"]}', ""))
+        ok("captions-only reports a check-copy refusal", cc2 == 1 and "too short" in ct2, ct2)
         approved = read_json(f / V.APPROVED)
         pin, note, approved = ensure_pin(f, c, eid, approved, fake_approve)
         ok("the pin is built over scene-01-plate.png and added to approved.json",
@@ -785,10 +791,38 @@ def add_parsers(sub) -> None:
                                        "and run platform coverage; safe to rerun")
     p.add_argument("folder", type=Path)
     p.add_argument("--dry-run", action="store_true", help="everything up to the uploads; sends nothing")
+    p.add_argument("--captions-only", metavar="EDITION",
+                   help="before approval: check captions.json's shape and run check-copy for this edition id; "
+                        "needs no approved.json and sends nothing")
+
+
+def check_captions(folder: Path, edition: str, runner=run_cmd) -> tuple[int, str]:
+    """The post agent's own check before it hands back: captions.json shape plus check-copy. No approval
+    is needed and nothing is built or sent, so the real publish after approval never needs the agent back."""
+    folder = Path(folder)
+    c = read_json(folder / CAPTIONS)
+    problems = caption_problems(c)
+    if problems:
+        return 1, f"velocity captions {edition} {folder}\nFAILED " + "\nFAILED ".join(problems)
+    story = (read_json(folder / "copy.json", {}) or {}).get("story")
+    (folder / "copy_platforms.json").write_text(json.dumps(copy_doc(c, story), indent=1, ensure_ascii=False) + "\n")
+    cmd = ["python3", VEL, "check-copy", folder / "copy_platforms.json", "--edition", edition]
+    if c.get("story_major"):
+        cmd += ["--major", str(c["story_major"])]
+    code, out, err = runner(cmd)
+    if code != 0:
+        res = last_json(out) or {}
+        bad = [f"{k}: {'; '.join(map(str, v))[:220]}" for k, v in res.items() if v] or [(err or out).strip()[-300:]]
+        return 1, (f"velocity captions {edition} {folder}\nFAILED check-copy (rewrite captions.json, then run again)\n"
+                   + "\n".join(bad))[:SUMMARY_MAX]
+    return 0, f"velocity captions {edition} {folder}\nOK captions.json and check-copy; publish runs after approval"
 
 
 def dispatch(a) -> int:
-    code, text = publish(a.folder, a.dry_run)
+    if getattr(a, "captions_only", None):
+        code, text = check_captions(a.folder, a.captions_only)
+    else:
+        code, text = publish(a.folder, a.dry_run)
     print(text)
     return code
 

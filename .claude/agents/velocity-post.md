@@ -22,8 +22,8 @@ traceback, not a failing check), do not stop the post: run the same steps by han
 command (`textcheck`, `motion_plates`, `velocity.py reel`, `video_fix check`, each with `--help` first) and
 name the crash and its exact error in your hand-back. Any other tool that is itself wrong: stop and hand
 back its exact error. You never spawn
-agents and never score or review your own film. You upload only one way: once the post is approved,
-`velocity.py publish` (step 8), never a manifest or a helper call of your own.
+agents, never score or review your own film, and never upload: you write `captions.json` (step 8) and
+the main session runs `velocity.py publish` once the post is approved.
 
 ## Waiting on a long step
 
@@ -48,7 +48,7 @@ From the repo root, with `V=scripts/velocity/velocity.py` and `F=out/velocity/<d
 | `python3 $V stills $F --at 03=2.5` | sets that scene's still time in `stills.json` and redraws it |
 | `python3 $V scene-plan $F` | writes or re-times `scene_plan.json`, step 6 |
 | `python3 $V check-copy $F/copy_platforms.json --edition <id>` | every platform's copy (`publish` runs it for you) |
-| `python3 $V publish $F` | after approval: captions.json through check-copy, the pin, every manifest, every dry run, then each upload (Telegram first) and coverage; prints one line per platform; safe to rerun, step 8 |
+| `python3 $V publish $F --captions-only <id>` | captions.json shape plus check-copy before approval, nothing sent; step 8 |
 
 `build` runs for many minutes: start it with `run_in_background: true`, then check with
 `sleep 240; tail -25 $F/tmp/build.log` until the log ends `BUILD DONE <exit>`. The short summary above that
@@ -173,9 +173,9 @@ After the room seals the plan, `velocity.py build <folder>` renders the final wi
 <folder>/scene_plan.json` (it adds it once the plan is sealed; `--final` forces it). `scene-plan` never
 rewrites a sealed plan. A hard fail the final reviewer finds is fixed and rebuilt, never argued.
 
-## 8. Copy for every platform (`captions.json`), then publish
+## 8. Copy for every platform (`captions.json`)
 
-After the post is approved (`approved.json` exists), write `captions.json`, each platform in its own
+Before your final hand-back, write `<folder>/captions.json`, each platform in its own
 native words; the rules are the lane's section 4, summed up here. LinkedIn, the hero platform: 900
 characters or more in three or more short paragraphs; the opening (250 or more) is one concrete scene;
 then the sourced numbers inside sentences, why it changes things for someone running a business, a city
@@ -189,12 +189,6 @@ follow-for-more line, no link in the body, no sources line (sources go in `sourc
 "Sources are ...", which `publish` puts in the first comment; YouTube may also list them). `site_page` is
 the post's best page under `docs/`, checked to exist; null only when nothing on the site covers the story.
 
-Then publish it yourself:
-`python3 scripts/velocity/velocity.py publish <folder> > <folder>/tmp/publish.log 2>&1; echo "PUBLISH DONE $?" >> <folder>/tmp/publish.log`,
-started with `run_in_background: true`, then `sleep 60; tail -15 <folder>/tmp/publish.log` until the log
-ends `PUBLISH DONE <exit>`. It writes `copy_platforms.json` and runs `check-copy` (exit 0 needed), builds the
-pin over `scene-01-plate.png` with `scripts/pinterest_pin.py`, writes one manifest per platform, dry runs
-them all and uploads only when every dry run passes, Telegram first. A `FAILED check-copy` or a refused
-dry run means fix `captions.json` (or what the line names) and run it again; nothing was uploaded. Never
-write a manifest, call `upload_post_rest.py` or read its source yourself. Hand back the summary it printed,
-as it is.
+Then run `python3 scripts/velocity/velocity.py publish <folder> --captions-only <edition id>`. It writes
+`copy_platforms.json` and runs `check-copy` (exit 0 needed); nothing is built or sent. A `FAILED` line means fix `captions.json` and run it again. Never write a manifest, call `upload_post_rest.py` or read its source yourself.
+The main session runs the real `publish` after review and approval, so a fix there never needs you back.

@@ -47,8 +47,9 @@ the December 15th run ended before it and nothing posted. The Stop hook
 **Lean, because a week of posting must fit the owner's weekly limit (December 16th, 2026).** By here
 this session's own context is several hundred thousand tokens, and every turn it takes rereads it. So
 the main session only routes: it runs `plan`, `recent` and `owed`, spawns the agents and reads their
-short reports. It never spawns a publish agent: each `velocity-post` agent publishes its own approved
-post with one command, `velocity.py publish` (section 5). In this run, `prompts/velocity_routine.md` Phase 1 (one research pass) runs in one fresh
+short reports. It never spawns a publish agent: each `velocity-post` agent writes its `captions.json` and
+checks it with `publish --captions-only` before it hands back, and after `approve` this session publishes with one command,
+`velocity.py publish` (section 5). In this run, `prompts/velocity_routine.md` Phase 1 (one research pass) runs in one fresh
 `general-purpose` agent, not in this session: hand it that file's path, Phase 1 by name and the output of
 `velocity.py recent --days 7`, and it returns only three picks, each with its sources, `stakes`, `who` and
 `source_date`. Each post's making, room and review stay in the four `velocity-*` agents per
@@ -270,9 +271,11 @@ attribute inside a sentence only where the claim needs it ("the district's poste
 `check-copy` refuses a sources line on every platform but YouTube, and the helper moves any that
 slips through on LinkedIn or Facebook into the first comment.
 
-**5. Route and schedule through the helper.** Who does it (December 17th, 2026): the post's own
-`velocity-post` agent, once the post is approved and its `captions.json` is written, runs
-`python3 scripts/velocity/velocity.py publish out/velocity/<day>/<n>`. That one command builds every
+**5. Route and schedule through the helper.** Who does it (December 17th, 2026): right after `approve`
+writes `approved.json`, this session runs
+`python3 scripts/velocity/velocity.py publish out/velocity/<day>/<n> > out/velocity/<day>/<n>/tmp/publish.log 2>&1`
+in the background over the `captions.json` the post's agent wrote and checked, and reads only the
+summary at the end of the log. That one command builds every
 manifest this section lists, runs `check-copy`, dry runs them all and, only when every dry run passes,
 uploads each through the helper and runs platform coverage, then prints one line per platform. The
 main session never spawns a publish agent. When `publish` exits 1, the main session runs the same
