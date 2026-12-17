@@ -120,7 +120,16 @@
     "reads alone were $39.22 of its $54.32 (measured). `CLAUDE_CODE_AUTO_COMPACT_WINDOW` and",
     "`autoCompactWindow` put the run on that same 400K window, so it compacts near 367K. It loses",
     "nothing it needs, because its state is on disk (run_state.json and the saved checkpoints) and",
-    "it re-reads the phase it is in. It changes no output and stops nothing."
+    "it re-reads the phase it is in. It changes no output and stops nothing.",
+    "",
+    "HELPERS NEVER IDLE PAST THEIR CACHE, 2026-12-17, same owner goal. A helper agent's prompt cache",
+    "lives five minutes, the main session's an hour. On the Dec 17 run the three velocity-post agents",
+    "waited on their own renders with single calls that idled 5 to 14 minutes, forty times, and each",
+    "next turn re-wrote 150K to 270K tokens at the cache-write price: 7.7M tokens, about $38 of $275",
+    "(measured). The PreToolUse hook on Bash, scripts/shared/wait_guard.py, denies a helper's foreground",
+    "call that would sleep or poll past 270 seconds, or run velocity.py timeline or reel in the",
+    "foreground, and says how to do the same step: run it in the background and check every four",
+    "minutes. It stops nothing and acts in no main session. CI runs its self-test."
   ],
   "model": "claude-opus-5-5",
   "effortLevel": "medium",
@@ -233,6 +242,16 @@
           {
             "type": "command",
             "command": "python3 \"${CLAUDE_PROJECT_DIR}/scripts/shared/model_guard.py\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/scripts/shared/wait_guard.py\"",
             "timeout": 10
           }
         ]
