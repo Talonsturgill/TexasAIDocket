@@ -40,6 +40,7 @@ From the repo root, with `V=scripts/velocity/velocity.py` and `F=out/velocity/<d
 
 | Command | What it does |
 |---|---|
+| `python3 $V facts $F --edition <id>` | checks the fact pack, `claims.json`; step 1 |
 | `python3 $V budget --copy $F/copy.json --edition <id>` | what voicing would pay for; never spends |
 | `python3 $V timeline --copy $F/copy.json --edition <id> --out $F/timeline.json` | voices the script once (background) |
 | `python3 $V takes` | every wording that already has a kept, free take |
@@ -68,7 +69,7 @@ The shapes.
 - `copy.json`: `{"edition_id": "<id>", "story": {"stakes": [...], "who": "...", "source_date": "YYYY-MM-DD"},
   "slides": [{"n": 1, "headline": "", "kicker": "", "body": "<the spoken sentence>", "sfx": [{"kind": "thud",
   "on": "<a word of the line>", "reason": "<what it lands with>"}]}]}`
-- `claims.json`: `{"edition_id": "<id>", "take": "<the sentence>", "claims": [{"id": "c1", "claim": "...",
+- `claims.json` (the fact pack): `{"edition_id": "<id>", "take": "<the sentence>", "story": {...}, "claims": [{"id": "c1", "claim": "...",
   "source": "<url>", "quote": "<the source's words>"}], "cut": ["<claim cut and why>"]}`
 - `art.json`: `{"edition_id": "<id>", "world": "...", "palette": {"<name>": "#hex", ... seven}, "accent_rule":
   "...", "lettering": "...", "light": "...", "line": "...", "signature_object": "...", "cast": [{"id": "...",
@@ -83,13 +84,22 @@ The shapes.
 
 ## 1. Facts, then the take
 
-Read every number, name, date and quote in its source today; two independent sources for anything
-contested. Write `claims.json` (each claim with its source and the quote) BEFORE any line to be voiced. A
-claim you cannot confirm is cut, never softened. A site that refuses the fetch (robots.txt) is not a
-source. Every number on a picture or in a caption comes from `claims.json`. Then write one sentence a
-Texan did not know this morning (a take, not a topic). Every scene and caption serves it.
+The research pass has already read this story's sources today and written the fact pack, your
+folder's `claims.json`: every number, name, date and quote with its source URL and the source's own
+words, the claims it cut, and `story` (stakes, who, source date). Start from it. Do not search the web
+for the story again, and do not re-fetch a source it quotes: that research is done, and every page you
+read stays in your context for every later turn. Fetch a source only for a fact the pack does not
+hold and your script needs; read it in its source, add it as the next claim with its URL and quote, or
+leave it out. A site that refuses the fetch (robots.txt) is not a source. Every number on a picture or
+in a caption comes from `claims.json`. If the folder has no `claims.json`, or
+`python3 scripts/velocity/velocity.py facts <folder> --edition <id>` refuses it, build the pack yourself
+to that same shape (every claim read in its source today, two independent sources for anything
+contested, a claim you cannot confirm cut, never softened) until `facts` exits 0.
 
-`copy.json` carries `"story": {"stakes": [...], "who": "...", "source_date": "YYYY-MM-DD"}`: stakes from
+Then write one sentence a Texan did not know this morning (a take, not a topic) into `claims.json` as
+`take`. Every scene and caption serves it.
+
+`copy.json` carries `"story": {"stakes": [...], "who": "...", "source_date": "YYYY-MM-DD"}` (copy it from the pack): stakes from
 `money`, `power`, `jobs`, `schools`, `land_water`, `local_fight`; `who` one plain sentence naming Texans or
 a Texas place; `source_date` the newest source, inside seven days.
 

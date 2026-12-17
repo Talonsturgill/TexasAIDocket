@@ -76,6 +76,17 @@ filings, votes, money, launches, lawsuits, outages, people), primary sources fir
 - **Fewer than three?** Widen before anything else: seven days instead of 72 hours, the record's items
   and alerts not yet on every platform, stories that ran on one platform only. Never pad with a weak or
   stale story and never break the seven day rule.
+- **Write each pick's fact pack** (December 17th, 2026, measured: each post agent re-searched and
+  re-fetched its story, sixteen to twenty turns, and carried those pages through 250 more turns). For
+  pick n, write `out/velocity/$DAY/<n>/claims.json` from the sources this pass read:
+  `{"edition_id": "velocity-$DAY-<n>", "take": "", "story": {"stakes": [...], "who": "...",
+  "source_date": "YYYY-MM-DD"}, "claims": [{"id": "c1", "claim": "...", "source": "<url>", "quote":
+  "<the source's words>"}], "cut": ["<claim left out and why>"]}`. Every number, name, date and quote
+  the story turns on, read in its source today, two independent sources for anything contested. A
+  claim that cannot be confirmed goes in `cut`, never in softer words. A site that refuses the fetch
+  (robots.txt) is not a source. Leave `take` empty: the post agent writes it. Then
+  `python3 scripts/velocity/velocity.py facts out/velocity/$DAY/<n> --edition velocity-$DAY-<n>` until
+  it exits 0. Hand back only the three picks, one line each: folder, story, claim count.
 
 ## Phases 2 to 4, the three posts (THE FILM PIPELINE)
 
@@ -85,7 +96,7 @@ were the only post of the night, and three posts never share one agent's attenti
 7th, 2026).
 
 1. **One `velocity-post` agent per story**, all three in parallel. Brief each in a few lines: the story,
-   its sources, `out/velocity/$DAY/<n>/`, its edition ID, and the places, people and pictures the other
+   `out/velocity/$DAY/<n>/` (its `claims.json`, the fact pack, is already there), its edition ID, and the places, people and pictures the other
    two took. Its agent file is its whole contract; never paste this file or the lane into a brief. It
    hands back with the animatic built and every scripted gate green.
 2. **The room**, per post (THE BOUNDS below). Spawn one `velocity-room-critic` (four seats, one pass) and

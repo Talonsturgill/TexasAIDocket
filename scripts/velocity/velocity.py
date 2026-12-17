@@ -23,6 +23,9 @@ delivery, and this file holds the mechanical parts the run should never improvis
   publish    the approved post to every platform in one call (scripts/velocity/publish.py): captions.json
              through check-copy, the pin, one manifest per platform, every dry run, then each upload
              through scripts/upload_post_rest.py (Telegram first) and platform coverage; safe to rerun
+  facts      check a post's fact pack (claims.json): three or more claims, each with its id, the
+             fact, the URL it was read at and the source's own words, and the story's stakes, who
+             and fresh source date; the research pass writes it, the post agent starts from it
   recent     each story told in the last seven days on any platform, published or queued, with the
              names, places and beats the seven day story rule (scripts/story_guard.py) matches on,
              with the stories config/oneoff_reserved.json holds for one-off posts
@@ -551,6 +554,67 @@ def story_stakes_problems(copy: dict, day: Date | None = None, names: set[str] |
             found.append(f"the newest source is {(today - src).days} days old; a velocity story is from "
                          f"the last {STORY_FRESH_DAYS} days")
     return found
+
+
+# THE FACT PACK (December 17th, 2026, measured on the night's run). The one research pass had already
+# read every source of the three stories, and then each velocity-post agent searched and fetched the
+# same story again before its script: sixteen to twenty research turns a post, and the pages it read
+# stayed in its context for the 250 turns after them, re-read on every one. So the research pass now
+# writes each pick's `claims.json` from the sources it read (every number, name, date and quote with
+# its URL and the source's own words, the story's stakes, who and source date), `velocity.py facts`
+# refuses a pack that is not complete, and the post agent starts from it and writes only the take.
+# The fact rules are the same; they are kept once, by the agent that read the sources.
+FACT_MIN_CLAIMS = 3
+QUOTE_MIN = 12
+_URL = re.compile(r"^https?://[^/\s]+\.[^/\s]+")
+
+
+def fact_pack_problems(pack: dict, edition_id: str, day: Date | None = None,
+                       names: set[str] | None = None) -> list[str]:
+    if not isinstance(pack, dict):
+        return ["claims.json is not a JSON object"]
+    found = []
+    if pack.get("edition_id") != edition_id:
+        found.append(f"claims.json edition_id is {pack.get('edition_id')!r}, not {edition_id}")
+    claims = pack.get("claims")
+    if not isinstance(claims, list) or len(claims) < FACT_MIN_CLAIMS:
+        found.append(f"claims.json holds {len(claims) if isinstance(claims, list) else 0} claims; a post needs "
+                     f"{FACT_MIN_CLAIMS} or more, each read in its source today")
+    else:
+        seen = set()
+        for i, c in enumerate(claims, 1):
+            if not isinstance(c, dict):
+                found.append(f"claim {i} is not an object")
+                continue
+            cid = str(c.get("id") or "").strip()
+            label = cid or f"claim {i}"
+            if not cid or cid in seen:
+                found.append(f"{label}: every claim has its own id (c1, c2, ...)")
+            seen.add(cid)
+            if len(str(c.get("claim") or "").strip()) < 10:
+                found.append(f"{label}: `claim` is the fact itself, in a sentence")
+            if not _URL.match(str(c.get("source") or "").strip()):
+                found.append(f"{label}: `source` is the URL it was read at")
+            if len(str(c.get("quote") or "").strip()) < QUOTE_MIN:
+                found.append(f"{label}: `quote` is the source's own words for it ({QUOTE_MIN} characters or more)")
+    if not isinstance(pack.get("cut", []), list):
+        found.append("`cut` is a list of the claims left out and why")
+    found += [p.replace("copy.json", "claims.json") for p in story_stakes_problems(pack, day, names)]
+    return found
+
+
+def facts_report(folder: Path, edition_id: str) -> dict:
+    path = folder / "claims.json"
+    try:
+        pack = json.loads(path.read_text())
+    except (OSError, ValueError) as e:
+        return {"ok": False, "problems": [f"{path}: {e}"]}
+    problems = fact_pack_problems(pack, edition_id)
+    claims = pack.get("claims") if isinstance(pack.get("claims"), list) else []
+    hosts = {re.sub(r"^https?://(www\.)?", "", str(c.get("source", ""))).split("/")[0]
+             for c in claims if isinstance(c, dict)}
+    return {"ok": not problems, "claims": len(claims), "sources": len(hosts - {""}),
+            "take": bool(str(pack.get("take") or "").strip()), "problems": problems}
 
 
 def lane_copy_check(copy: dict, today: Date | None = None) -> dict[str, list[str]]:
@@ -1192,6 +1256,40 @@ def self_test() -> int:
                    "sfx": [{"kind": "tick", "on": "fax", "reason": "a key press on the line"}]}]
     ok("an effect cued on a word the line does not say is refused before voicing",
        any("does not say" in p for p in script_problems(short_rows)))
+
+    # The fact pack the research pass writes for each pick (December 17th, 2026).
+    eid = "velocity-2026-12-10-2"
+    pack = {"edition_id": eid, "take": "", "cut": [],
+            "story": {"stakes": ["power", "money"], "source_date": "2026-12-08",
+                      "who": "Households on the ERCOT grid around Abilene, whose bills carry the new data center's load."},
+            "claims": [{"id": f"c{k}", "claim": f"The council approved phase {k} of the campus on Tuesday.",
+                        "source": "https://www.abilenetx.gov/agenda/2026-12-08",
+                        "quote": f"Item {k}: motion to approve phase {k} carried 5 to 2."} for k in (1, 2, 3)]}
+    ok("a complete fact pack passes", fact_pack_problems(pack, eid, day, names) == [])
+    ok("a pack for another edition is refused", bool(fact_pack_problems(pack, "velocity-2026-12-10-3", day, names)))
+    thin = json.loads(json.dumps(pack)); thin["claims"] = thin["claims"][:2]
+    ok("a pack with two claims is refused", any("claims" in p for p in fact_pack_problems(thin, eid, day, names)))
+    noquote = json.loads(json.dumps(pack)); noquote["claims"][1]["quote"] = ""
+    ok("a claim with no quote from its source is refused",
+       any(p.startswith("c2: `quote`") for p in fact_pack_problems(noquote, eid, day, names)))
+    nourl = json.loads(json.dumps(pack)); nourl["claims"][0]["source"] = "Abilene city agenda"
+    ok("a claim whose source is not a URL is refused",
+       any(p.startswith("c1: `source`") for p in fact_pack_problems(nourl, eid, day, names)))
+    dup = json.loads(json.dumps(pack)); dup["claims"][2]["id"] = "c1"
+    ok("two claims with one id are refused", any("own id" in p for p in fact_pack_problems(dup, eid, day, names)))
+    oldpack = json.loads(json.dumps(pack)); oldpack["story"]["source_date"] = "2026-11-30"
+    ok("a pack whose newest source is ten days old is refused",
+       any("days old" in p for p in fact_pack_problems(oldpack, eid, day, names)))
+    nostory = json.loads(json.dumps(pack)); del nostory["story"]
+    ok("a pack with no story block is refused, and says claims.json",
+       any("claims.json has no `story`" in p for p in fact_pack_problems(nostory, eid, day, names)))
+    with tempfile.TemporaryDirectory() as tmp:
+        (Path(tmp) / "claims.json").write_text(json.dumps(nourl))
+        rep = facts_report(Path(tmp), eid)
+        ok("facts reads the folder's claims.json and reports what it refuses",
+           rep["ok"] is False and rep["claims"] == 3 and rep["problems"])
+        rep = facts_report(Path(tmp) / "missing", eid)
+        ok("a folder with no claims.json is refused", rep["ok"] is False)
     print(f"{'FAILED' if fails else 'passed'}: {len(fails)} failure(s)")
     return 1 if fails else 0
 
@@ -1261,6 +1359,9 @@ def main() -> int:
     sh.add_argument("--date", help="Central date the posts go out (default: from the clock)")
     sh.add_argument("--cause", required=True, choices=sorted(SHORT_CAUSES))
     sh.add_argument("--note", required=True)
+    fc = sub.add_parser("facts", help="check a post's fact pack (claims.json) before any line is voiced")
+    fc.add_argument("folder", type=Path)
+    fc.add_argument("--edition", required=True)
     rc = sub.add_parser("recent")
     rc.add_argument("--days", type=int, default=7)
     tools().add_parsers(sub)        # build, stills, scene-plan (scripts/velocity/build.py)
@@ -1339,6 +1440,10 @@ def main() -> int:
             print("\n".join(errs), file=sys.stderr)
             return 1
         print(f"velocity: short record written for {a.date or target_day(now).isoformat()}")
+    elif a.cmd == "facts":
+        rep = facts_report(a.folder, a.edition)
+        print(json.dumps(rep, indent=1))
+        return 0 if rep["ok"] else 1
     elif a.cmd == "recent":
         # One line per story told (any platform, published or queued) with the names, places and beats
         # the seven day story rule matches on, so the pick reads what check-copy will refuse.

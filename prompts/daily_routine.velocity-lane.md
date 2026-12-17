@@ -54,9 +54,10 @@ the main session only routes: it runs `plan`, `recent` and `owed`, spawns the ag
 short reports. It never spawns a publish agent: each `velocity-post` agent writes its `captions.json` and
 checks it with `publish --captions-only` before it hands back, and after `approve` this session publishes with one command,
 `velocity.py publish` (section 5). In this run, `prompts/velocity_routine.md` Phase 1 (one research pass) runs in one fresh
-`general-purpose` agent, not in this session: hand it that file's path, Phase 1 by name and the output of
-`velocity.py recent --days 7`, and it returns only three picks, each with its sources, `stakes`, `who` and
-`source_date`. Each post's making, room and review stay in the four `velocity-*` agents per
+`general-purpose` agent, not in this session: hand it that file's path, Phase 1 by name, the output of
+`velocity.py recent --days 7` and the post date with its three edition IDs from `plan`. It writes each
+pick's fact pack, `out/velocity/<day>/<n>/claims.json`, checked by `velocity.py facts`, and returns only
+three lines (folder, story, claim count). Each post's making, room and review stay in the four `velocity-*` agents per
 `prompts/velocity_routine.md`, whose files hold the doctrine so nobody pastes this section into a brief.
 The main session never reads a frame or a transcript itself, and of a build log only its `SUMMARY` block. Review stays inside the
 caps above (three room rounds, two picture rounds) and at no more than a tenth of the lane's spend.
@@ -159,7 +160,9 @@ format it chose and why, and any claim it cut.
   one `film-judge` on the dailies (step 9) for `<video>.review.json`. The independent review below
   follows. Do this for each post before you move to publishing.
 - **Fact check, every claim.** Each number, name, date and quote is read in its source today, two
-  independent sources for anything contested, and each claim's source kept in `claims.json`. A
+  independent sources for anything contested, and each claim's source kept in `claims.json`. The
+  research pass writes that file for each pick (the fact pack, `velocity.py facts`), so the post
+  agent starts from it and does not search the story again. A
   claim that cannot be confirmed is cut, never softened. A number that goes on a picture or in a
   caption comes from `claims.json` and nowhere else. This file's rights rules hold for every image
   and quote.
