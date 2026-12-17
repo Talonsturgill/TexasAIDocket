@@ -1,0 +1,94 @@
+{
+  "beat": "research-and-machines",
+  "findings": [
+    {
+      "headline": "HPE is giving the University of Houston $10 million for AI teaching, an AI professorship and research computing.",
+      "what_happened": "The University of Houston announced on December 9th that Hewlett Packard Enterprise is putting $10 million into the university, which UH calls the largest corporate cash gift in its history. The money funds a new HPE professorship in AI in the Provost's office, HPE sponsorship of UH's AI microcredentials, and expanded computing for research in health care, energy and climate science.",
+      "who_decided": "Hewlett Packard Enterprise (HPE), announced by the University of Houston",
+      "when": "2026-12-09",
+      "where": {"counties": ["Harris"], "statewide": false, "ercot": false},
+      "quote": "HPE is making a $10 million investment in the University of Houston – the largest corporate cash gift in University history – to expand AI education, accelerate scientific discovery and strengthen UH’s advanced computing capabilities.",
+      "url": "https://www.uh.edu/news-events/stories/2026/december/12092026-hpe-ai-investment.php",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "A Houston-based tech company is paying for AI coursework and research machines at a public university that teaches a large share of the city's working students.",
+      "unverified": [
+        "The release names no specific hardware, machine size or deployment date.",
+        "The fetch tool returned the quote in two pieces under a character limit; the join point between 'hist' and 'ory' was reassembled and should be checked against the page.",
+        "A second fetch returned a slightly different sentence ('HPE is investing $10 million in the University of Houston to expand artificial intelligence education...'); the page may carry both a summary line and the lede."
+      ]
+    },
+    {
+      "headline": "A UT Austin and MD Anderson team using AI on tumor protein data reports previously unknown cancer cell targets.",
+      "what_happened": "UT News reported on December 2nd that PODS-PACK, a joint UT Austin Dell Medical School and UT MD Anderson project, is adding protein data to genetic, RNA and clinical records and building an AI-assisted platform to suggest options for rare or hard-to-treat cancers. In its first year the team set up data agreements and a secure data architecture with the Texas Advanced Computing Center, and its computational and protein teams identified new candidate targets they are still investigating.",
+      "who_decided": "The University of Texas at Austin (Dell Medical School) and The University of Texas MD Anderson Cancer Center",
+      "when": "2026-12-02",
+      "where": {"counties": ["Travis", "Harris"], "statewide": false, "ercot": false},
+      "quote": "In terms of insights, the computational and protein science teams within PODS-PACK have identified a series of previously unknown cancer cell targets that they are investigating further.",
+      "url": "https://news.utexas.edu/2026/12/02/bridging-data-and-care-decoding-tumor-proteins-to-scale-precision-medicine/",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "Texas cancer patients with rare tumors are the intended users, and the team says itself the findings are early and no patient has yet been treated on the strength of them.",
+      "unverified": [
+        "Counter-image from the same page: 'These findings are still early, but they point to the possibility of discovering new targets for treatment' (fetched in pieces; join points reassembled).",
+        "No paper, target count or clinical result is given.",
+        "TACC's role is as stated by UT News; tacc.utexas.edu was not fetched because its robots.txt disallows ClaudeBot."
+      ]
+    },
+    {
+      "headline": "Texas A&M pharmacy researchers are building an AI-controlled 3D printer for custom children's doses.",
+      "what_happened": "Texas A&M reported on December 15th that Dean Mansoor Khan's group at the Irma Lerma Rangel College of Pharmacy pairs a 3D tablet printer with near-infrared sensors on a robotic arm and an AI control system that adjusts printing as the tablet forms, aiming to let hospitals and compounding pharmacies make pediatric doses on demand. The article describes lab-stage work funded by NIH, NIST, Texas A&M and FDA grants, with no clinical results reported.",
+      "who_decided": "Texas A&M University, Irma Lerma Rangel College of Pharmacy",
+      "when": "2026-12-15",
+      "where": {"counties": ["Kleberg", "Brazos"], "statewide": false, "ercot": false},
+      "quote": "Although the FDA understands PAT, they haven't seen it applied to a 3D printing process",
+      "url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+      "source_type": "primary_official",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Pharmacists now cut and crush adult pills for children, and this tool is still in the lab with a regulatory question its own lead names.",
+      "unverified": [
+        "Quote is a fragment returned by the fetch tool; whether the sentence continues past 'process' was not seen.",
+        "Lab location: the college has sites in Kingsville (Kleberg) and College Station (Brazos); which campus runs the printer was not confirmed.",
+        "Grant amounts ($6 million NIH, $1.3 million NIST) were reported by the fetch summary, not quoted verbatim.",
+        "No peer-reviewed paper is cited; the work was presented at the Fast Company Innovation Festival.",
+        "May overlap the clinic-and-classroom beat."
+      ]
+    },
+    {
+      "headline": "Texas A&M materials engineers are running three NSF projects that use machine learning to search for tougher materials.",
+      "what_happened": "Texas A&M Engineering reported on December 14th on three NSF DMREF projects in its materials science department: Qing Tu's search for tougher 2D perovskite semiconductors, Svetlana Sukhishvili's salt hydrate gels for heat storage, and Raymundo Arróyave's OPTIMA search for printable high-temperature turbine alloys. The awards themselves began between 2024 and 2026; the December story is a roundup, not a new award.",
+      "who_decided": "U.S. National Science Foundation (funder); Texas A&M University Department of Materials Science and Engineering (performer)",
+      "when": "2026-12-14",
+      "where": {"counties": ["Brazos"], "statewide": false, "ercot": false},
+      "quote": "His team combines machine learning, multiscale simulations, high-throughput synthesis and mechanical testing to find new versions with a fracture energy, or the energy needed to crack a material, nearly 100 times higher than the best value reported so far.",
+      "url": "https://news.engineering.tamu.edu/news/2026/12/14/three-nsf-projects-use-ai-to-design-better-materials/",
+      "source_type": "primary_official",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "It shows where federal AI research money lands in Brazos County, and the target is a goal, not a result: the article says the material now 'fracture[s] too easily for practical use'.",
+      "unverified": [
+        "The 'nearly 100 times' figure is a project target, not an achieved result.",
+        "Quote reassembled from three consecutive pieces returned by the fetch tool.",
+        "Counter-image sentence reported by the fetch tool: 'As of now, they fracture too easily for practical use.'",
+        "Award dates and amounts (Tu $1.52 million from Sept. 1; salogels $1.6 million to Texas A&M from Oct. 1, 2025; OPTIMA $1.8 million from Feb. 15, 2024) come from the fetch summary, not verbatim quotes."
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "UT Austin AI research December 2026",
+    "Texas A&M engineering AI news December 2026",
+    "Rice University artificial intelligence research news December 2026",
+    "UTSA OR \"UT Dallas\" OR \"University of Houston\" OR \"Texas Tech\" AI researchers December 2026",
+    "fetched: news.rice.edu/tag/artificial-intelligence (no December items)",
+    "fetched: news.utexas.edu/tag/artificial-intelligence",
+    "fetched: news.engineering.tamu.edu/tag/artificial-intelligence",
+    "fetched: stories.tamu.edu/tag/artificial-intelligence",
+    "fetched: news.utsa.edu/feed/ (no AI research item December 1 to 16)",
+    "fetched: news.utdallas.edu (Dec 15 machine learning indoor air study uses South Korean data only; left out)",
+    "fetched: uh.edu/news-events",
+    "fetched: ttu.edu/now/posts (no AI item in December)",
+    "fetched: news.utexas.edu In Brief Year of Impact Dec 15 (no AI-specific content; left out)",
+    "fetched: Rice Genesis Mission awards (dated July 22, 2026; out of window)",
+    "not fetched: tacc.utexas.edu (robots.txt disallows ClaudeBot)"
+  ]
+}

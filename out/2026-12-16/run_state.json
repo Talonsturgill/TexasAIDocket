@@ -1,0 +1,46 @@
+{
+ "run_date": "2026-12-16",
+ "effort": "medium",
+ "phases": {
+  "wake": {
+   "status": "done",
+   "artifacts": [
+    "out/views/directive.json"
+   ]
+  },
+  "craft": "pending",
+  "sweep": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-16/tmp/staleness.txt",
+    "out/2026-12-16/scouts/"
+   ]
+  },
+  "reverify": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-16/tmp/reverify.txt",
+    "out/2026-12-16/tmp/remeasure.json",
+    "ledger/docket.json"
+   ]
+  },
+  "discover": "pending",
+  "admit": "pending",
+  "claims": "pending",
+  "instrument": "pending",
+  "selection": "pending",
+  "directors": "pending",
+  "copy": "pending",
+  "chassis": "pending",
+  "art": "pending",
+  "pixel": "pending",
+  "gates12b": "pending",
+  "aggregate": "pending",
+  "assembly": "pending",
+  "panel_ready": "pending",
+  "scoring": "pending",
+  "ship": "pending",
+  "retro": "pending",
+  "email": "pending"
+ }
+}

@@ -1,0 +1,53 @@
+{
+  "beat": "what-texas-makes",
+  "findings": [
+    {
+      "headline": "The state awarded Neuralink a Texas Semiconductor Innovation Fund grant for a chip manufacturing and research site in Del Valle.",
+      "what_happened": "On December 10th the Governor's office announced a Texas Semiconductor Innovation Fund grant of $5,842,037 to Neuralink Corp. for a new advanced manufacturing and semiconductor research and development facility in Del Valle, near Austin. The release says the site will expand the company's chip work for its implantable brain-computer interface devices, with 50 jobs expected.",
+      "who_decided": "Office of the Texas Governor (Texas CHIPS Office, Texas Semiconductor Innovation Fund)",
+      "when": "2026-12-10",
+      "where": {"counties": ["Travis"], "statewide": false, "ercot": true},
+      "quote": "The facility is expected to create 50 new jobs and represents more than $100 million in capital investment.",
+      "url": "https://texasborderbusiness.com/neuralink-awarded-5-8-million-texas-semiconductor-innovation-fund-grant/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "State chip money is now paying for a medical implant maker's semiconductor line in eastern Travis County, a different use of the CHIPS fund than the big fabs it has backed so far.",
+      "unverified": [
+        "The primary release on gov.texas.gov was not fetched because that host disallows ClaudeBot; the quote comes from a reprint of the release on texasborderbusiness.com, which the fetch model judged a reprint from its AUSTIN dateline and GovDelivery links but which does not label itself one.",
+        "A second reprint (txktoday.com, dated December 11th, byline 'Press Release') carries the same amount and the verbatim sentence 'The new facility will expand the company's semiconductor research and manufacturing for those devices.'",
+        "Whether the Del Valle chip work involves AI is not stated in the release; the AI link is only that the implants interpret brain signals for computers.",
+        "No street address, construction timeline or disbursement terms were found.",
+        "Counter-image: the grant is a promise of jobs and investment, and nothing shows yet whether the site gets built or reaches 50 jobs."
+      ]
+    },
+    {
+      "headline": "A trade report says Samsung's Taylor Fab 1 mass production has slipped to October 2027 over equipment delays.",
+      "what_happened": "A December 10th report citing the Korean outlet IB Tomato says Samsung pushed full-scale mass production at its Taylor Fab 1 to October 2027 after delays in equipment delivery and on-site work. Trial operations had been expected to start this month. Tesla is a major customer for AI chips from the fab.",
+      "who_decided": "Samsung Electronics (reported, not confirmed by the company)",
+      "when": "2026-12-10",
+      "where": {"counties": ["Williamson"], "statewide": false, "ercot": true},
+      "quote": "The company has reportedly pushed full-scale mass production at its Fab 1 to October 2027.",
+      "url": "https://sammyguru.com/samsung-taylor-chip-plant-mass-production-delayed-until-october-2027/",
+      "source_type": "journalism",
+      "confidence": "low",
+      "why_it_matters_to_a_texan": "Taylor's fab is the largest AI chip plant promised in Central Texas and its production date keeps moving, which sets when the jobs and the tax base arrive.",
+      "unverified": [
+        "Samsung has not confirmed the October 2027 date; the article is a secondhand account of an IB Tomato report that was not fetched.",
+        "Earlier Samsung guidance cited elsewhere put Fab 1 operations in 2026 or early 2027; no Samsung primary document was fetched.",
+        "Whether trial operations began in December 2026 is not confirmed."
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas semiconductor AI manufacturing announcement December 2026",
+    "Texas factory robots AI plant announces December 2026",
+    "Samsung Taylor fab December 2026",
+    "Texas Semiconductor Innovation Fund grant December 2026",
+    "Terafab Grimes County December 2026",
+    "Apptronik OR \"Tesla Optimus\" OR \"Texas Instruments\" Texas news December 2026",
+    "Neuralink Del Valle semiconductor grant Abbott",
+    "Texas manufacturing AI robotics plant opening news this week December 2026",
+    "\"Texas\" humanoid robot factory deployment announced December 2026"
+  ]
+}
