@@ -125,6 +125,10 @@ WORKFLOW = REPO_ROOT / ".github" / "workflows" / "guards.yml"
 # about a place it never looked.
 WORKFLOW_DIR = REPO_ROOT / ".github" / "workflows"
 ROUTINE = REPO_ROOT / "prompts" / "daily_routine.md"
+# A HOOK IS A REAL INVOCATION. Claude Code runs every command registered under `hooks` in the
+# project settings on its event, in every run, so a gate wired there (model_guard.py on each Agent
+# call, 2026-12-17) is called in anger as surely as a workflow step is.
+SETTINGS = REPO_ROOT / ".claude" / "settings.json"
 
 # A GATE IS A FILE THAT CAN BE ASKED. Declaring `--self-test` is the one uniform property every
 # checker in this directory has, and it is a property of the FILE rather than of a list somebody
@@ -210,11 +214,13 @@ def reached(roots: set[str]) -> set[str]:
 
 
 def check(loaded: set[str], workflow: str | None = None, routine: str | None = None,
-          census: list[str] | None = None) -> list[str]:
+          census: list[str] | None = None, settings: str | None = None) -> list[str]:
     """Every gate that nothing in this machine runs. Pure, so callers can fixture it."""
     wf = (workflow if workflow is not None else
           "\n".join(p.read_text(encoding="utf-8") for p in sorted(WORKFLOW_DIR.glob("*.yml"))))
     rt = ROUTINE.read_text(encoding="utf-8") if routine is None else routine
+    if settings is None:
+        settings = SETTINGS.read_text(encoding="utf-8") if SETTINGS.exists() else ""
     names = gates() if census is None else census
 
     out: list[str] = []
@@ -227,7 +233,7 @@ def check(loaded: set[str], workflow: str | None = None, routine: str | None = N
                        f"nobody justified is how the next silent surface grows")
     if not names:
         return out + ["the census found no gate at all, so this check is grading nothing"]
-    direct = {s for s in MODULES if invoked_in(wf, s) or invoked_in(rt, s)}
+    direct = {s for s in MODULES if invoked_in(wf, s) or invoked_in(rt, s) or invoked_in(settings, s)}
     indirect = reached(direct | set(loaded))
     for stem in names:
         if stem in direct or stem in loaded or stem in indirect or stem in NOT_A_GATE:
@@ -392,6 +398,16 @@ def self_test() -> int:
     ok("a checker wired by a workflow other than guards.yml is not an orphan",
        not check(set(), census=["livecheck"]),
        "only guards.yml is being read, so every other workflow's checkers look unwired")
+
+    # A SETTINGS HOOK IS WIRING. model_guard.py runs on every Agent call from .claude/settings.json.
+    hook = '{"hooks": {"PreToolUse": [{"matcher": "Agent|Task", "hooks": [{"command": ' \
+           '"python3 \\"${CLAUDE_PROJECT_DIR}/scripts/shared/model_guard.py\\""}]}]}}'
+    ok("a gate registered as a settings hook is not an orphan",
+       not check(set(), workflow="", routine="", census=["model_guard"], settings=hook),
+       "a command Claude Code runs on every Agent call reads as run by nothing")
+    ok("...and the same gate with no hook is an orphan",
+       bool(check(set(), workflow="", routine="", census=["model_guard"], settings="{}")),
+       "an unwired gate came back clean once settings were read")
 
     # THE IMPORT ROUTE, which is what let `scripts/site` into the census at all.
     ok("the census reaches scripts/site", "site_build" in gates(),
