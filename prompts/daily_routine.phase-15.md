@@ -168,7 +168,8 @@ finished.
 **A total over its rung no longer finishes the run while the panel's `artwork_craft` median is
 under 8.5 and rounds remain.** `panel.py` then writes `ship: false`, `craft_floor: open` and a work
 order naming the frames in `artwork_weakest_frames`. Run ONE craft cycle: repair those frames, one
-concrete change each, re-render them, run `qa.py`, `print_ban.py`, `value_register.py` and
+concrete change each, by one fresh slide artist per frame spawned together and ONE slide critic for
+all of them on a bespoke run (BESPOKE.md step 4), re-render them, run `qa.py`, `print_ban.py`, `value_register.py` and
 `panel_ready.py`, and re-score with three fresh judges. That re-score is a round. `panel.py` closes the cycle on it and
 writes `craft_cycle` from its own two medians, so no number in it is typed, and the deck then
 ships on the ladder. `run_complete.py` refuses a run whose floor is open or whose record doesn't

@@ -286,6 +286,24 @@ jobs:
       - name: Model guard hook self-test (an Agent call on Fable, Sonnet or Haiku is denied)
         run: python3 scripts/shared/model_guard.py --self-test
 
+      # ONE REPAIR QUEUE AND A SPAWN BUDGET (2026-12-17). The Dec 17 deck spawned 44 slide artists and
+      # 48 slide critics (measured) where its rules allow 27 and one critic a round. The hook counts
+      # them per session; this fails if it stops being registered or its self-test breaks, or if the
+      # routine goes back to one critic per frame.
+      - name: Spawn budget hook self-test, registration and one critic a round
+        run: >-
+          python3 scripts/shared/spawn_budget.py --self-test &&
+          python3 -c "import json,pathlib,sys; sys.path.insert(0,'scripts/shared'); from routine_parts import read_routine;
+          d=json.load(open('.claude/settings.json'));
+          hs=[h['command'] for m in d['hooks']['PreToolUse'] if m.get('matcher')=='Agent|Task' for h in m['hooks']];
+          assert any('spawn_budget.py' in c for c in hs), hs;
+          r=read_routine(); b=pathlib.Path('knowledge/carousel/BESPOKE.md').read_text();
+          c=pathlib.Path('.claude/agents/carousel-slide-critic.md').read_text();
+          need=[('routine','ONE \x60carousel-slide-critic\x60 per review round',r),('BESPOKE','There is no other repair loop',b),('critic','ONE CRITIC A ROUND, NEVER ONE PER SLIDE',c)];
+          old=[o for o in ['One slide critic per slide','nine \x60carousel-slide-critic\x60 agents','one \x60carousel-slide-critic\x60 per frame'] if o in r or o in b];
+          miss=[(f,n) for f,n,t in need if n not in t];
+          assert not miss and not old, (miss, old); print('spawn budget registered, one critic a round')"
+
       # HELPERS NEVER IDLE PAST THEIR FIVE-MINUTE CACHE (2026-12-17, measured $38 in one night).
       - name: Wait guard hook self-test and registration (a helper never sleeps past 270 seconds)
         run: >-
@@ -317,7 +335,7 @@ jobs:
           a=pathlib.Path('.claude/agents/carousel-slide-artist.md').read_text(); d=pathlib.Path('.claude/agents/carousel-art-director.md').read_text();
           old=['goes back to its artist','back to its artist (SendMessage)','resume the artist','resume its artist','earlier director resumed by','artist is resumed'];
           bad=[(f,o) for f,t in [('routine',r),('BESPOKE',b)] for o in old if o in t];
-          need=[('BESPOKE','Every rework and rebuild is a fresh',b),('routine','never the earlier reviewer resumed by SendMessage',r),('routine','A frame under 8.0 goes to a FRESH',r),('artist','When you are the rework or rebuild round',a),('artist','Keep your notes as you go',a),('art-director','A LATER REVIEW IS A FRESH REVIEWER',d)];
+          need=[('BESPOKE','Every rework and rebuild is a fresh',b),('routine','never the earlier reviewer resumed by SendMessage',r),('routine','goes to ONE fresh \x60carousel-slide-artist\x60',r),('artist','When you are the rework or rebuild round',a),('artist','Keep your notes as you go',a),('art-director','A LATER REVIEW IS A FRESH REVIEWER',d)];
           miss=[(f,n) for f,n,t in need if n not in t];
           assert not bad and not miss, (bad, miss); print('fresh rework rounds ok')"
 

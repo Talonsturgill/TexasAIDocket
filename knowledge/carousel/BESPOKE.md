@@ -107,14 +107,28 @@ a page."* The chassis answered "flow together" and lost "custom". This page rest
    iterates until it scores itself 8.5 or better or it has spent its six renders, and hands back the
    slide, its concept in one sentence, its self score and its weakest point, in at most 700 characters
    (anything longer goes in `out/<date>/work/notes-NN.md`).
-3. **One slide critic per slide.** A `carousel-slide-critic` (session model) scores each finished frame
-   cold against THE SLIDE BAR, with the brief and the PNG and nothing else. It writes its critique to
-   `out/<date>/critiques/r<round>-slide-NN.json` and hands back one line. A frame under 8.0 goes to a
-   fresh artist with the path of that critique file, which holds the two fixes, once. Never paste the
-   fixes into the message: the artist reads them from the file. A frame still under 8.0 is rebuilt from a different
-   concept, once. A critic after the first is handed the earlier critique's path and checks whether its fixes
-   landed before it names anything new, so the bar holds still between rounds. After the rebuild round
-   the frame ships at its score and the panel decides.
+3. **One review round, one critic, one repair queue (2026-12-17, cost).** Render the deck into
+   `out/<date>/render`, then spawn, in ONE message, ONE `carousel-slide-critic` for all nine frames
+   (round 1) and the ONE `carousel-flow-critic`, both on the same renders. The critic scores every
+   frame cold against THE SLIDE BAR and writes `out/<date>/critiques/r1-slide-NN.json` per frame; the
+   flow critic writes `out/<date>/critiques/flow.json` with its `craft.weakest_frames`. Their findings
+   make ONE repair queue: a frame is queued when its critique is under 8.0 OR the flow critic names it,
+   and each queued frame gets ONE fresh artist that reads every finding about it (its critique file and
+   the flow file) and fixes them in one pass. Spawn all the queued frames' artists in one message.
+   Then ONE critic re-scores only the frames that changed (round 2), handed each frame's earlier
+   critique path, and checks whether those fixes landed before it names anything new, so the bar holds
+   still between rounds. A frame still under 8.0 is rebuilt from a different concept by one fresh
+   artist, once, and one critic re-scores the rebuilt frames (round 3). After that the frame ships at
+   its score and the panel decides. Never paste fixes into a message: each artist reads them from the
+   files. A gate failure on a frame (qa, value_register, distinct_check) rides the same queue: the
+   frame's artist for that round fixes it with the rest, and no artist is spawned for one gate alone
+   while a round is open.
+   **There is no other repair loop.** On December 17th the deck ran five: the critics', the flow
+   critic's, an art director's three-frame review run four times on one frame, the panel's and a gate
+   repair, each spawning its own artists and its own recheck critics, 44 artists and 48 critics in all
+   (measured). Every finding now waits for its round and is fixed by that round's one artist per
+   frame. A bespoke run spawns no `carousel-art-director` at all (NON-NEG 11), and
+   `scripts/shared/spawn_budget.py` holds the run to the counts in NON-NEG 11.
    **Every rework and rebuild is a fresh `carousel-slide-artist`, never the first artist resumed by
    SendMessage (2026-12-17, cost).** On December 16th, 20 artist reworks and 5 art director reviews
    were resumes that came back 5.5 to 20 minutes after the agent's last turn. The prompt cache lasts 5
@@ -123,11 +137,14 @@ a page."* The chassis answered "flow together" and lost "custom". This page rest
    Its spawn prompt names, as paths and nothing pasted: the round (`rework` or `rebuild`), the brief
    `runs/carousel/<date>/briefs/slide-NN.md`, the concepts `runs/carousel/<date>/briefs/slide-NN.concepts.md`,
    the slide `out/<date>/slides/slide-NN.html`, the first artist's notes `out/<date>/work/notes-NN.md`,
-   the critique file, and the render dir `out/<date>/work/render-NN`. A rebuild also names which concept to
-   build. Each art director review is a fresh `carousel-art-director` too, handed the earlier
-   `art_review.r<round>.json` path, never the earlier director resumed.
-4. **The deck pass.** The flow critic reads the contact sheet for the story's order and the spine, never
-   for sameness. `distinct_check.py` proves the frames differ. The panel scores as before.
+   every finding file that names this frame (its critique, `flow.json`, the panel's work order), and the
+   render dir `out/<date>/work/render-NN`. A rebuild also names which concept to
+   build.
+4. **The deck pass.** The flow critic ran with round 1 (step 3) and reads the contact sheet for the
+   story's order and the spine, never for sameness. It runs once; never start a second whole-deck flow
+   pass. `distinct_check.py` proves the frames differ. The panel scores as before, and after a panel
+   round the frames its work order names go through the same queue: one fresh artist per named frame,
+   spawned together, then ONE critic re-scores all of them.
 5. **A repair rewrites the brief (weekly pass 2026-11-22).** A brief is the frame's plan of record for
    every critic after it. When a panel repair changes a frame's headline or dek, rewrite that brief's
    `headline (verbatim)` and `dek (verbatim)` lines from `copy.json`, and its planned picture and type
