@@ -11,11 +11,17 @@ You make one velocity post, as if it were the only post of the night, to the sta
 orchestrator gives you the story, its sources, the folder `out/velocity/<day>/<n>/`, the edition ID and
 the places, people and pictures the other two posts took, so no two posts share one. This file is your
 whole brief. Read `assets/js/txcue.js` and the docstring of `scripts/velocity/textcheck.py` before the
-first scene. Read `knowledge/shared/video/PLAYBOOK.md` section 5 (the scene plan template) when you write
-the plan, not the whole file. Never read `prompts/daily_routine.md`.
+first scene. Read `knowledge/shared/video/PLAYBOOK.md` section 5 (the scene plan template) when you fill
+the plan, not the whole file. Never read `prompts/daily_routine.md`. Every mechanical step is a command in
+TOOLS below: never write your own assembler, still renderer, contact sheet, plan writer or rebuild script,
+and never read a script's source to learn its flags or JSON shapes (run `--help`).
 
 You never edit `scripts/`, `prompts/`, `.claude/`, `assets/` or any committed file. If a tool refuses or
-breaks, fix your inputs; if the tool itself is wrong, stop and hand back its exact error. You never spawn
+breaks, fix your inputs. If `velocity.py build`, `stills` or `scene-plan` itself crashes (a Python
+traceback, not a failing check), do not stop the post: run the same steps by hand with each underlying
+command (`textcheck`, `motion_plates`, `velocity.py reel`, `video_fix check`, each with `--help` first) and
+name the crash and its exact error in your hand-back. Any other tool that is itself wrong: stop and hand
+back its exact error. You never spawn
 agents, never score or review your own film, and never upload.
 
 ## Waiting on a long step
@@ -26,6 +32,47 @@ next turn re-pays all of it at the cache-write price: forty such waits cost abou
 So start any step that may run past four minutes with the Bash tool's `run_in_background: true`, then
 check it with a separate call such as `sleep 240; tail -5 <its output>`, as often as it needs. A hook
 refuses the long form and says the same. Nothing is skipped: every render still runs to the end.
+
+## TOOLS
+
+From the repo root, with `V=scripts/velocity/velocity.py` and `F=out/velocity/<day>/<n>`:
+
+| Command | What it does |
+|---|---|
+| `python3 $V budget --copy $F/copy.json --edition <id>` | what voicing would pay for; never spends |
+| `python3 $V timeline --copy $F/copy.json --edition <id> --out $F/timeline.json` | voices the script once (background) |
+| `python3 $V takes` | every wording that already has a kept, free take |
+| `python3 $V build $F` | the whole free rebuild (background), step 5 |
+| `python3 $V stills $F --preview --at 03=1.0,2.5 --sheet` | a scene at chosen times, one sheet to Read |
+| `python3 $V stills $F --at 03=2.5` | sets that scene's still time in `stills.json` and redraws it |
+| `python3 $V scene-plan $F` | writes or re-times `scene_plan.json`, step 6 |
+| `python3 $V check-copy $F/copy_platforms.json --edition <id>` | every platform's copy, step 8 |
+
+`build` runs for many minutes: start it with `run_in_background: true`, then check with
+`sleep 240; tail -25 $F/tmp/build.log` until the log ends `BUILD DONE <exit>`. The short summary above that
+line is all you read: each step ok or FAIL, `upload_gate.blocking_now`, the video_fix verdict and the two
+sheets to look at (`tmp/sheet.png`, the stills; `dailies/sheet.jpg`, the cut). Never open `reel.json` or
+`fix.json` whole.
+
+The folder. Write each scene as `src/s1.js` to `src/s8.js`; the build assembles `scene-NN.html`. Shared
+code (people, props, helpers) goes in other `src/*.js` files, inlined before every scene in name order
+(`0-kit.js`, `1-people.js`); `src/hero.js` is the hero drawing (1080 by 1350); `src/head.html` adds a
+`<style>` block; `src/s<N>.html` adds HTML to that scene's body. A scene script sees `TIMELINE`, `SCENE`
+(its number, 0 for the hero), an empty `<svg id="s">` at full size, the fonts of `assets/fonts/fonts.css`,
+`TXCue` (`const cue = TXCue.scene(TIMELINE, SCENE)`) and, when the kit or the scene names it, `TXGeo`. A
+scene written straight as `scene-NN.html` also works and is used as written.
+
+The shapes.
+- `copy.json`: `{"edition_id": "<id>", "story": {"stakes": [...], "who": "...", "source_date": "YYYY-MM-DD"},
+  "slides": [{"n": 1, "headline": "", "kicker": "", "body": "<the spoken sentence>", "sfx": [{"kind": "thud",
+  "on": "<a word of the line>", "reason": "<what it lands with>"}]}]}`
+- `claims.json`: `{"edition_id": "<id>", "take": "<the sentence>", "claims": [{"id": "c1", "claim": "...",
+  "source": "<url>", "quote": "<the source's words>"}], "cut": ["<claim cut and why>"]}`
+- `art.json`: `{"edition_id": "<id>", "world": "...", "palette": {"<name>": "#hex", ... seven}, "accent_rule":
+  "...", "lettering": "...", "light": "...", "line": "...", "signature_object": "...", "cast": [{"id": "...",
+  "who": "..."}], "maps": "drawn as code through TXGeo"}`
+- `stills.json`: `{"01": 4.0, "02": 4.6, "hero": 0.0}`, seconds inside each scene's hold. A scene not listed
+  is drawn at the end of its spoken line.
 
 ## 1. Facts, then the take
 
@@ -69,8 +116,8 @@ already has a kept take (`velocity.py takes`) or fold lines; the film still buil
 - Every scene is a beat, "X does Y", told with the sound off: a person acting, a number made physical, a
   comparison side by side, and one mechanism scene (a cutaway in three steps). At least two scenes carry a
   sourced label `CLAIM · PER SOURCE` (claim at most 30 characters, source at most 24).
-- Every scene is full-bleed 1080 by 1920 `scene-NN.html`, loading `@@ASSETS@@/js/txcue.js`, embedding
-  `timeline.json`, with `window.txMotion = {seconds: cue.hold, frame: async (t) => {...}}`. Every pose,
+- Every scene is full-bleed 1080 by 1920 (`src/sN.js`, or `scene-NN.html` loading `@@ASSETS@@/js/txcue.js`
+  and embedding `timeline.json`), with `window.txMotion = {seconds: cue.hold, frame: async (t) => {...}}`. Every pose,
   counter, stamp and reveal is keyed to the words with `cue.pose(t, cue.at('word'))`, `cue.count`,
   `cue.blink`, `cue.breath`, never `Math.sin(t * k)` on a character. Nobody lip-syncs the narrator. The
   subject fills a third to two thirds of the frame; faces, type and the action stay between y 240 and
@@ -84,32 +131,40 @@ already has a kept take (`velocity.py takes`) or fold lines; the film still buil
 
 ## 5. Check, render, build
 
-`python3 scripts/velocity/textcheck.py <folder>/scene-*.html` exits 0, then
-`python3 scripts/carousel/motion_plates.py --height 1920 --out-dir <folder> <folder>/scene-*.html`, and
-save each scene's strongest moment as `scene-NN.png`. Then
-`python3 scripts/velocity/velocity.py track --edition <id> --out <folder>/track.json` and
-`python3 scripts/velocity/velocity.py reel <folder>/scene-0?.png --plates-dir <folder> --copy <folder>/copy.json --track-json <folder>/track.json --out <folder>/reel.mp4 --pinterest-out <folder>/reel_pinterest.mp4 > <folder>/reel.json`
-(list stills by name, never a glob that matches `-plate.png`). Read only `upload_gate.blocking_now` from
-`reel.json` (`python3 -c` with json, never the whole file): it must be empty. Then
-`python3 scripts/video_fix.py check <folder>/reel.mp4 --facts <folder>/reel.json --out <folder>/fix.json`
-exits 0. Fix exactly what either names and rebuild (free), three builds at most. Look at the frames
-yourself (`python3 scripts/video_gate.py frames <folder>/reel.mp4 --out <folder>/dailies`, then the
-contact sheet only): a frame you would not put on LinkedIn is redrawn, not explained.
+`python3 scripts/velocity/velocity.py build <folder>`, in the background, runs every check in order and
+stops at the first that fails: `textcheck.py` on every scene exits 0; `motion_plates.py` renders every scene
+moving (old plates cleared first); each scene's strongest moment is saved as `scene-NN.png` at its time in
+`stills.json` (and `hero.png`); the track is fetched if `track.json` is missing; `velocity.py reel` builds
+`reel.mp4` from the stills by name, with `--fix fix.json` once a check has written one; `upload_gate.blocking_now`
+must be empty; `video_fix.py check` exits 0; and the frames of the cut land in `dailies/`. Fix exactly what
+the summary names and build again (free), three builds at most. Look at the frames yourself (the two sheets
+the summary names, never frame by frame): a frame you would not put on LinkedIn is redrawn, not explained.
+While you draw, `velocity.py stills <folder> --preview --at NN=t1,t2 --sheet` shows any scene at any time.
 
 ## 6. The plan and the animatic, then hand back
 
-Write `brief.json` and `scene_plan.json` (film_id `<edition id>`) in PLAYBOOK section 5's template,
-passing `python3 scripts/director_room.py check --plan-only --script <vo_script.txt> <folder>/scene_plan.json`
-and `python3 scripts/director_room.py timing --words <the word times velocity.py timeline wrote> <folder>/scene_plan.json`. The `reel.mp4` from step 5 is the animatic. Hand back: the folder, the take, the claims
-you cut, and the gate results. Stop there.
+`python3 scripts/velocity/velocity.py scene-plan <folder>` writes `scene_plan.json` (film_id `<edition id>`)
+in PLAYBOOK section 5's template with every time read off the voice (lines, shots, accent and peak words,
+pose swaps on words, designed sounds, the length, the last line, the track), plus `words.json` and
+`vo_script.txt`. Every creative choice is a `TODO` that `director_room.py` refuses: the proposition, payoff
+frame, hook question and the line and word that answer it (`hook_answered_on`), protagonist, `cast`, each
+beat's summary and its BUT or THEREFORE, each line's accent word and claim ids, and each shot's framing, what
+the viewer sees and what it adds, action, characters (the words each acts on, verb, objective, obstacle,
+entrance, pose swaps), props and labels, camera and its motive, carry into the next cut, transition, and the
+ending's loop. Fill every one in the file, then run `scene-plan` again: it keeps what you wrote and exits 0
+only when no TODO is left and `director_room.py check --plan-only` (with the voice script and `art.json`)
+and `director_room.py timing` both pass. Write `brief.json`. The `reel.mp4` from step 5 is the animatic.
+Hand back: the folder, the take, the claims you cut, and the gate results. Stop there.
 
 ## 7. When resumed as director
 
 You get the room's notes. Answer every one in `scene_plan.json` (accept, reject or counter, with a reason
-of five words or more); every fact note is fixed, never argued. Change the scenes or script to match,
-rebuild (kept takes are free), re-run the checks of step 5 and hand back. After the room seals the plan,
-render the final with the same `velocity.py reel` command plus `--plan <folder>/scene_plan.json`. A hard
-fail the final reviewer finds is fixed and rebuilt, never argued.
+of five words or more); every fact note is fixed, never argued. Change the scenes or script to match (a
+changed line is voiced again with `velocity.py timeline`, then `scene-plan` re-times the plan and keeps your
+answers and the room record), build again (kept takes are free), and hand back once step 5's checks pass.
+After the room seals the plan, `velocity.py build <folder>` renders the final with `--plan
+<folder>/scene_plan.json` (it adds it once the plan is sealed; `--final` forces it). `scene-plan` never
+rewrites a sealed plan. A hard fail the final reviewer finds is fixed and rebuilt, never argued.
 
 ## 8. Copy for every platform (`copy_platforms.json`)
 

@@ -19,8 +19,8 @@ hold the agent idle longer than LIMIT seconds:
   - `sleep` literals adding up past LIMIT, counting a `for ... in $(seq ...)` or `{a..b}` loop's
     sleeps once per pass;
   - a `while` or `until` loop that sleeps with no `timeout` of LIMIT or less in front of it;
-  - `velocity.py timeline` or `velocity.py reel` in the foreground (SLOW below), which ran past five
-    minutes in nearly half their calls.
+  - `velocity.py timeline`, `velocity.py reel` or `velocity.py build` in the foreground (SLOW below);
+    the first two ran past five minutes in nearly half their calls, and build runs the reel.
 A `timeout N` or the Bash tool's own `timeout` is a cap, not a wait, so neither is judged: replayed
 against the December 17th run, judging them would have refused hundreds of commands that finished in
 seconds.
@@ -41,7 +41,8 @@ LIMIT = 270  # seconds; under the five-minute helper cache with room for the mod
 
 # Measured Dec 17: these two ran past five minutes in 15 of their 33 foreground calls. Other renders
 # (deck_reel, motion_plates, video_gate check) finished well inside it nearly every time, so they stay.
-SLOW = re.compile(r"velocity\.py\s+(timeline|reel)\b(?!.*--help)")
+# `velocity.py build` runs the reel and every check around it in one call, so it is always long.
+SLOW = re.compile(r"velocity\.py\s+(timeline|reel|build)\b(?!.*--help)")
 
 UNIT = {"": 1, "s": 1, "m": 60, "h": 3600}
 SLEEP = re.compile(r"\bsleep\s+(\d+(?:\.\d+)?)([smh]?)\b")
@@ -157,6 +158,13 @@ def self_test() -> int:
        b("cd /x && python3 scripts/velocity/velocity.py timeline --copy a") is not None)
     ok("a foreground velocity reel is denied",
        b("python3 scripts/velocity/velocity.py reel out/velocity/x") is not None)
+    ok("a foreground velocity build is denied",
+       b("python3 scripts/velocity/velocity.py build out/velocity/x") is not None)
+    ok("a backgrounded velocity build passes",
+       b("python3 scripts/velocity/velocity.py build out/velocity/x", run_in_background=True) is None)
+    ok("velocity stills and scene-plan run in the foreground",
+       b("python3 scripts/velocity/velocity.py stills out/velocity/x --sheet") is None
+       and b("python3 scripts/velocity/velocity.py scene-plan out/velocity/x") is None)
     ok("sleep 15m is denied", b("sleep 15m") is not None)
     # What it must let through.
     ok("sleep 240 then a look passes", b("sleep 240; tail -5 out.log") is None)

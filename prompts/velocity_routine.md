@@ -94,7 +94,7 @@ were the only post of the night, and three posts never share one agent's attenti
    the post agent and the judge only, by SendMessage to the same two agents, plus the critic's
    fact checker seat (SendMessage the critic) only when the script or a picture changed a fact. The
    judge seals with `director_room.py approve`.
-3. **The final render and review.** SendMessage the post agent to render the final with `--plan`. Spawn
+3. **The final render and review.** SendMessage the post agent to render the final with `--plan` (`velocity.py build`, which adds it once the plan is sealed). Spawn
    one `velocity-reviewer`; it writes `reel.mp4.review.json` and `review.json` in one pass. A hard fail
    or a redo goes back to the post agent (SendMessage), rebuilt free, and the same reviewer looks again
    as round two.

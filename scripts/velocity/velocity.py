@@ -18,6 +18,8 @@ delivery, and this file holds the mechanical parts the run should never improvis
   owed       exit 4 while tonight's three editions are not all claimed and no `short` record names
              a real cause (called by `paid_outputs.py verify`, the run's last command)
   short      record why fewer than three went out (no_story, held or outage, with a note)
+  build      the post's whole free rebuild in one call (scripts/velocity/build.py): scenes, textcheck,
+             plates, stills, track, reel, video_fix, dailies; `stills` and `scene-plan` beside it
   recent     each story told in the last seven days on any platform, published or queued, with the
              names, places and beats the seven day story rule (scripts/story_guard.py) matches on,
              with the stories config/oneoff_reserved.json holds for one-off posts
@@ -1186,6 +1188,15 @@ def self_test() -> int:
     return 1 if fails else 0
 
 
+def tools():
+    """scripts/velocity/build.py: build, stills and scene-plan, the post agent's mechanical tooling."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("velocity_build", HERE / "build.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--self-test", action="store_true")
@@ -1235,10 +1246,13 @@ def main() -> int:
     sh.add_argument("--note", required=True)
     rc = sub.add_parser("recent")
     rc.add_argument("--days", type=int, default=7)
+    tools().add_parsers(sub)        # build, stills, scene-plan (scripts/velocity/build.py)
     a = ap.parse_args()
     if a.self_test:
-        return self_test()
+        return self_test() or tools().self_test()
     now = datetime.now(timezone.utc)
+    if a.cmd in ("build", "stills", "scene-plan"):
+        return tools().dispatch(a)
     if a.cmd == "plan":
         print(json.dumps(plan(now, Date.fromisoformat(a.date) if a.date else None), indent=1))
     elif a.cmd == "track":
