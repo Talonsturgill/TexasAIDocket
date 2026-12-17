@@ -1,0 +1,117 @@
+prompt audit: 4003 tool call(s) measured, 105 WAITED ON A HUMAN
+
+      21.6s  Agent       toolu_01MwsusdSdV9UYZ3KqSMqT4F
+      21.5s  Agent       toolu_019Y5UAeSHV5rduhDCw1afRw
+      19.7s  Agent       toolu_01MMGFPBDPEbPPAh1PgU5pQc
+      19.2s  Bash        toolu_019Q48Qes6TKHWf1rrGc4QhT
+      18.8s  Agent       toolu_01H7Wqv6htfxoEapoF7bCcg8
+      17.2s  Agent       toolu_014fbDu9LcgwJ3vVTbGy3ZVT
+      16.5s  Agent       toolu_01FZqmXL81R3aaZyUpxsmecE
+      16.4s  Agent       toolu_01Qd6q3utoaHt8zvFetyeMHN
+      16.2s  Agent       toolu_01VkmiT9FndvLXbHoPNPeq3A
+      14.7s  Agent       toolu_01VauiVquFsW1j6wrXKZoCFH
+      14.5s  Agent       toolu_01PRe95VK5bJaNRqwix28tbG
+      13.7s  Agent       toolu_01WscB7Cg3ukVKhvwdpnUJLM
+      12.9s  Agent       toolu_01QJbhsvqgXRwYbqXFNb2sLb
+      12.3s  Agent       toolu_01AXWjQsVRJGYkaCt7noD4fP
+      12.0s  Agent       toolu_01S7S9RsFjGu6kzSnUZNq4yQ
+      11.5s  Agent       toolu_01LUYYRgPNwk19VNGzg9E2mR
+      11.1s  Bash        toolu_01Ja8y6C8CWf2qa9gkaGfYNS
+      11.1s  Agent       toolu_01BL8tYLqHX8BUeW9F6VmNTD
+      11.0s  Agent       toolu_019EDdWLXxBTAcRGhH2SJPvS
+      10.3s  Agent       toolu_014ReUoXyHWwAQN7QSKaodjE
+       9.8s  Agent       toolu_01P7SFUQBqCei51EXVdB6ktG
+       9.5s  Agent       toolu_018CgHXwX9jYBRi4N7RECFpp
+       8.6s  Agent       toolu_01A1E2PAPqrSJGwBEUzFGtBj
+       8.6s  Agent       toolu_01RQC36ysrikQaNJXwFcSnkV
+       8.3s  Agent       toolu_01CojsKsSTyu1Tmt2rfinHpV
+       8.2s  Agent       toolu_01VS5Ao5x8qFCEiJEQNx24Ah
+       7.8s  Agent       toolu_012WnJBbWpUrbeYbVPXFUjNb
+       7.4s  Agent       toolu_01NfMAUC2Pdnzzub9C6dkud6
+       6.8s  Agent       toolu_011oy8Sfewb278ihkY1H2eyJ
+       6.5s  Agent       toolu_01ALMhPsmDKXUb1ANqbg2oqY
+       5.9s  Agent       toolu_0131rXEGtnTV9kAyYKVQV4xG
+       5.9s  Agent       toolu_01AftANozCtGHsoqGMPVPjfh
+       5.8s  Agent       toolu_01V4SWpRdHMGtmRan4ju3ySg
+       5.8s  Agent       toolu_01HqRnhSsv9hBVCoB9YXpmJV
+       5.7s  Agent       toolu_0138poAfsNmbMo765yE9TmKF
+       5.3s  Agent       toolu_01VnafBYPS9QQ2cQVdgRsrL3
+       5.3s  Agent       toolu_017iCVKjMbYVHmUMbGovBwmN
+       5.1s  Agent       toolu_01PVazKaLtbfgTCzYJfPiE5q
+       5.1s  Agent       toolu_01TqnpvrvUP8zG7xnRJW62Fw
+       5.1s  Agent       toolu_01EUpgUc9S1rUSgYEiSG3Faj
+       5.0s  Agent       toolu_01ECKTkqejyFJmdj32CiDdCN
+       5.0s  Agent       toolu_01YUuRmMjnq8ir7n1odECEYU
+       4.9s  Agent       toolu_018KcsBRjr9UGGGbm2dKtsTd
+       4.5s  Agent       toolu_01YXvKsebdc35Sv8Ag7x8Vxx
+       4.4s  Bash        toolu_01AuuXX9c6L7f4XH7ADc29hq
+       4.2s  Agent       toolu_01SPir5z4iEwq9caL9Wo2fc9
+       4.1s  Agent       toolu_01TMXdZXVFeFc1smG6CAhLEQ
+       3.8s  Agent       toolu_01MUJ6xocNwDEpEFRYz6gxbR
+       3.7s  SendMessage  toolu_01YBXLikN559xGs48Fhn3RAs
+       3.5s  Agent       toolu_01HjwvrGMPgqj6YCYLfSveww
+       3.4s  Bash        toolu_01P6Drm2nuTzqGaxjiJ2dc9H
+       3.4s  Agent       toolu_01RErA3SmQpjMiUYDBF9uc8Q
+       3.4s  Agent       toolu_01LuxVWMaVLpRjy8Nb8tZPYk
+       3.4s  Agent       toolu_01FXt9zdZwk1KvNZcAiznQ9K
+       3.3s  Agent       toolu_01LSToyJoAy7bVTw6gEMtnWg
+       3.2s  Agent       toolu_01KnyxocrRubJ5rNTrjZtMTe
+       3.0s  Bash        toolu_013Gc4cX8SiJ1zM72VMk94VC
+       3.0s  Bash        toolu_01XBmHZhkYcBacQ7RpGLDbFC
+       2.9s  Bash        toolu_01Ezy1hueuHRdZraKBWtnSjV
+       2.7s  Bash        toolu_017JRpNEznaWb5WXWrVE3VBP
+       2.7s  Bash        toolu_01AAxQxtuifH5d3VtWBS2134
+       2.6s  Agent       toolu_01BgnL1QB1PgpGd8rb7yYyn5
+       2.6s  Agent       toolu_016SwUvTdZqaVAVrcbDhEyhK
+       2.5s  Agent       toolu_019V2FpkeyZrxijzWxgfFQ6o
+       2.5s  Agent       toolu_01BR6i72Vw78pMm9G7jiD2JS
+       2.5s  Agent       toolu_01R1vA8uaQLFUdtADsC5Gbc3
+       2.5s  Bash        toolu_01RRQaR5dnBa1bnnuwp3gG6i
+       2.5s  Agent       toolu_01VU9Lv1q8JC3WRCghfmEvsu
+       2.5s  Agent       toolu_01A63PTgRXbBg46ypXA9rKRY
+       2.5s  Bash        toolu_01K6D3vCYqjGkw8onYwZYQp3
+       2.4s  Agent       toolu_015GGWX2wew4skWzuUWf5br2
+       2.4s  Agent       toolu_01H1uHKVH9pFYayVDXajcBSq
+       2.4s  Bash        toolu_01XzKRCEW7Rrz4dRCms9enzg
+       2.3s  Agent       toolu_01MUFMQdrFzz6u3qRVyAau5o
+       2.3s  Bash        toolu_011JxU3x8wa7aPe2MRn6voix
+       2.2s  SendMessage  toolu_013VFeXZMCpAYtsraJjuKFPq
+       2.1s  Agent       toolu_01F4rbe6xZPuu1evDh5MiDCx
+       2.0s  Bash        toolu_01FTXNiBnjEXxryGmqQYDxqd
+       2.0s  Agent       toolu_01JA5JfAmPKVFEoXBCXiWdVY
+       2.0s  Bash        toolu_0145vAuVxYwomLGsj6WMbqpj
+       1.9s  Agent       toolu_014zBFj5y1eqCCdkzBX5b59D
+       1.9s  Bash        toolu_01WiEFjND5TSP8RjbPZSuTWC
+       1.8s  Agent       toolu_01K9zSebfztUhouHmLtJMJ2V
+       1.8s  Bash        toolu_013N4eo4mGxCvDP4qx1xvpMd
+       1.7s  Agent       toolu_01K3NzwHpMGw6nhaVEU7do5p
+       1.6s  Bash        toolu_0187RWN8XyQgWaGEmysVUAUa
+       1.5s  Bash        toolu_01DEsdpUXJyHpvVYCHLijvFw
+       1.5s  Bash        toolu_018arKqxL4rSpNWHdJzsY6r1
+       1.4s  SendMessage  toolu_019F2c4QvHXgvmCbUhfUK8wd
+       1.4s  Agent       toolu_01EbKjQzyUtTChp6WwWYKzWy
+       1.4s  Agent       toolu_014jcooSVFmGYHy3nxU1PjNm
+       1.3s  Bash        toolu_011Z2XYCK1mMzdiDahUtAwPw
+       1.3s  Agent       toolu_01SvoWTdHX5zVsYAZ8HSoYDP
+       1.3s  SendMessage  toolu_01KZaFCR3NvaFNYfFqmkuQkD
+       1.2s  Agent       toolu_01JyBZQ9yFAv5Edf3ZKxBUXV
+       1.2s  Bash        toolu_016ZndPMASZJsdTWhpzTtQ9y
+       1.2s  Agent       toolu_016xqtrjb7QPNYkHc9HpZMy8
+       1.2s  Bash        toolu_01PpJPCphcxX4Pa5YyYNjS5N
+       1.2s  Bash        toolu_018MkiQJ1ZjvCLbuDtEughxq
+       1.1s  Bash        toolu_01WuMyZhHdGgGczRa6hwtooo
+       1.1s  SendMessage  toolu_01S6PSavhhW9HnTL8bgJvMei
+       1.1s  Bash        toolu_01F18yim5vycVMpdn3TRGmtY
+       1.0s  Bash        toolu_018D3fsGtc1o8GNjMeDfGm3C
+       1.0s  Bash        toolu_01GGw9qVzzLGsypxMZDxcwQG
+       1.0s  Bash        toolu_01RgiHMNXZyQi8ZAnCjfJ5eL
+
+  Arguments are withheld on purpose. A command can carry a credential and this
+  finding goes into a committed run record.
+  Grants persist to .claude/settings.local.json, which .gitignore excludes, so they
+  die with the container. A grant that must survive belongs in the SessionStart hook.
+
+no-stall hook: armed at 2026-12-17T05:03:35Z
+  at session start it judged the session unattended (CLAUDE_CODE_SESSION_ATTENDED=0), and the host's CLAUDE_CODE_SESSION_ATTENDED was 0. Every later call is judged again when it is made
+  judged the session unattended from 2026-12-17T05:03:35Z (CLAUDE_CODE_SESSION_ATTENDED=0)
+  refused nothing

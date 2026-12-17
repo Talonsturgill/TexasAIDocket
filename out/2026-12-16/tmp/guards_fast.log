@@ -1,0 +1,158 @@
+  ok      0.0s  Install ffmpeg for the video quality replays
+  ok    189.9s  Daily social delivery regression tests
+  ok      6.5s  No paid video, and no paid output thrown away
+  ok      0.7s  A night's work is saved as it goes and comes back after a crash
+  ok      0.3s  A slide artist's look is one render and one picture with both sizes
+  ok      1.1s  Ownership self-test (prove the gate can go red)
+  ok      0.1s  Port audit self-test (prove every gate can go red)
+  ok      0.1s  Actor stamp shape self-test (prove it can go red)
+  ok      0.1s  No instruction file tells a session to write the actor stamp
+  ok      0.0s  Sensitive paths self-test (prove it can go red)
+  ok      0.4s  No instruction file tells a session to write under .claude/
+  ok      0.1s  Prompt audit self-test (prove it can go red)
+  ok      0.5s  fetch_doc self-test (prove it can go red)
+  ok      0.0s  crawl_boundary self-test (prove it can go red)
+  ok      0.1s  Story email self-test (prove it can go red)
+  ok      6.2s  Bill tracker self-test (prove it can go red)
+  ok      6.0s  Weekly roundup self-test (prove it can go red)
+  ok      0.0s  County coverage self-test (prove it can go red)
+  ok      0.2s  No-stall hook self-test (prove it can go red, and that it is registered)
+  ok      0.0s  Deck delivery stop hook self-test (prove it can go red, and that it is registered)
+  ok      0.0s  Model pin self-test (prove it can go red)
+  ok      0.3s  Every agent, setting and instruction file is on Opus 5.5 at medium
+  ok      0.0s  The run compacts near 400K, not at 1M
+  ok      0.0s  Model guard hook self-test (an Agent call on Fable, Sonnet or Haiku is denied)
+  ok      0.0s  Every report-writing agent can write its file and is told to hand back short
+  ok      0.0s  Rework rounds spawn fresh artists and art directors, never resume them
+  ok      0.8s  Merge readiness self-test (prove a conflicted branch goes red)
+  ok      0.3s  Guard workflow shape self-test (prove it can go red)
+  ok      0.2s  Every guard job is behind the required check
+  ok      0.2s  Dependency lock self-test (prove floating installs go red)
+  ok      0.2s  Every dependency install uses the committed locks
+  ok      0.0s  Release wiring self-test (prove deployment cannot bypass full guards)
+  ok      0.1s  Every main writer reaches Pages through full guards
+  ok     15.7s  Pages waits for a pending guard result and refuses a failed one
+  ok      0.2s  Lesson reference self-test (prove it can go red)
+  ok      1.0s  Every lesson citation names the lesson it points at
+  ok      6.5s  The local runner refuses to call an unfinished suite green
+  ok      0.0s  Facility dossier self-test (prove it can go red)
+  ok      0.1s  Every researched fact names a source that exists
+  ok      0.0s  Entity resolution self-test (the comma that hid the largest occupant)
+  ok      0.0s  Every entity resolves and every group states its reason
+  ok      0.0s  Decider resolution self-test (one body, however many ways the record spells it)
+  ok      0.1s  Every decider resolves and every collision is declared
+  ok      0.1s  Construction register parser self-test (it keeps no person)
+  ok      0.0s  Construction register self-test (a cost is never counted twice)
+  ok      0.0s  Every construction filing is well formed and names nobody
+  ok      0.0s  Registry change log self-test (an edit in place is not a new row)
+  ok      0.1s  Registry graph self-test (the layout is deterministic, not seeded)
+  ok      0.1s  Routine claims self-test (prove it can go red)
+  ok      0.0s  The routine describes the site it actually publishes
+  ok      0.0s  Places self-test (the canonical place record and its resolver)
+  ok      0.1s  Places record is reproducible from its source geodata
+  ok      0.1s  Reservoir positions self-test (the pins the water map is drawn from)
+  ok      0.1s  Reservoir positions agree with the archive they came from
+  ok      0.1s  Gazetteer self-test (where Texas towns, lakes and rivers are, from USGS)
+  ok      0.1s  The gazetteer, its browser twin and txgeo.js agree
+  ok      0.2s  Map check self-test (replays a town labelled in the wrong place)
+  ok      0.1s  No committed example map types a coordinate or paints its map
+  ok      0.4s  Docket gates self-test (prove every gate can go red)
+  ok      0.1s  Re-verification self-test (the diff, and the stamp it withholds)
+  ok      0.4s  Every re-worded movement note states only figures something established
+  ok      0.0s  Docket staleness selector self-test
+  ok      2.3s  Docket gates against the committed record
+  ok      0.1s  Rotten records are named (they never block a release)
+  ok      0.1s  Grid watch collector self-test (hermetic, gates every collection)
+  ok      0.2s  Agency AI register self-tests (classifier, collector, site checks)
+  ok      0.1s  Calendar arithmetic self-test (an item is not a date, and a gap is information)
+  ok      0.0s  Numeral lint self-test (the gate behind "no number is ever typed")
+  ok      0.1s  Water watch collector self-test (hermetic, gates every collection)
+  ok      0.2s  Weather collector self-test (a dry day is zero, a missing high is not)
+  ok      0.1s  Drought collector self-test (the severity columns are cumulative, and are checked)
+  ok      0.1s  Docket ingest self-test (an undated comment window is demoted, never published)
+  ok      0.7s  News headline selection self-test
+  ok      0.1s  News headline matches its recorded evidence
+  ok      0.0s  Front chip self-test (the rotation, and no day of the year left empty)
+  ok      0.2s  Grid watch page self-test (the numeral gate, and the bar that is never a dial)
+  ok      0.5s  Water watch page self-test (one hue per bar, El Paso excluded on purpose)
+  ok      0.3s  Grid watch page check self-test
+  ok      0.1s  The published grid watch page holds its promises
+  ok      4.3s  Media check self-test (it can go red)
+  ok      4.0s  Every image the site points at exists
+  ok      0.1s  Water watch page check self-test
+  ok      0.1s  The published water watch page holds its promises
+  ok      2.3s  Caption lint self-test (the house rules, and that they can go red)
+  ok      0.1s  Banned words self-test (owner, 2026-09-27, and that it can go red)
+  ok      0.1s  Claims gate self-test (every drift the sibling suffered, replayed)
+  ok      0.1s  Aggregate gate self-test (the arithmetic on top of the claims)
+  ok      0.6s  Dedupe pre-flight self-test (reads the whole entry, not the title)
+  ok      0.1s  Dossier gate self-test (the plan, before anything is drawn)
+  ok     14.2s  Layout gate self-test (the primary image law and the archetype rotation)
+  ok      0.3s  Copy sync self-test (the record still says what the deck says)
+  ok      0.1s  Instincts ledger self-test (confidence is earned, never claimed)
+  ok      0.2s  Gate status self-test (the record cannot contradict the artifacts)
+  ok      8.7s  Ship images self-test (measured, never asserted)
+  ok      4.0s  Measure shipped self-test (one writer for measurements.json)
+  ok      1.7s  The newest deck's measurements.json matches its shipped frames
+  ok      0.0s  Bespoke check self-test (a template scores 1.0, a real deck scores near zero)
+  ok      0.0s  The demo deck is genuinely bespoke
+  ok      0.2s  Deck chassis self-test (nine frames, one world)
+  ok      0.2s  The reference chassis deck is one deck
+  ok      0.0s  The reference chassis deck is genuinely bespoke
+  ok      0.0s  Deck coherence self-test (a spread is a set, a deck is a sequence)
+  ok      1.0s  Bespoke difference gate self-test (nine copies fail, nine pictures pass)
+  ok      0.1s  Figure bearing self-test (the artwork carries the data)
+  ok      0.2s  Depth floor self-test (the frame stands in a place)
+  ok      1.2s  The print screen stays deleted (owner, 2026-09-23)
+  ok      2.7s  The faded look is measured, and the measure holds
+  ok      0.1s  The figure bearing reference plans its cameras
+  ok      0.0s  The figure bearing reference stands on the bench
+  ok      0.1s  The figure bearing reference still draws its figures
+  ok      0.0s  The figure bearing reference rebuilds byte for byte from its figures
+  ok      0.1s  The ratchet floor under the round cap is measurable
+  ok      0.1s  No surface states the superseded rotation rule
+  ok      0.1s  Gmail draft self-test (drafts only, and the address is a constant)
+  ok      0.1s  Email check self-test (the run's email is postable, not an essay)
+  FAIL    0.1s  Every shipped run carries a postable email  (exit 1)
+  ok     34.7s  The shipped-deck runner can go red, and every gate in it is reachable
+  ok      0.0s  Noun trace self-test (a named thing needs a source, and a label is not a name)
+  ok      1.0s  Panel self-test (three judges, a per-criterion median, hard fails unioned)
+  ok      0.2s  Texan self-test (where it happened, and what a reader can do next)
+  ok     62.2s  Plan versus render self-test (the frame matches the plan it was drawn from)
+  ok      0.0s  Absence self-test (a negative needs a document behind it)
+  ok      0.5s  Craft floor self-test (no frame ships that nobody drew)
+  ok      0.3s  Coherence self-test (the deck reads as one object, and the footer is the domain)
+  ok      1.1s  Completion self-test (a run cannot call itself done under the threshold)
+  ok      0.0s  Weekly machine pass due check self-test (weekly, early for a repeat offender, never twice a day)
+  ok      0.4s  Week digest self-test (the week's scores and recurring themes, counted)
+  ok      0.7s  Machine QA self-test (replayed against real captured renders)
+  ok      0.1s  Render self-test (a shader that fails to compile fails its slide)
+  ok      0.2s  House style self-test (our prose is checked, a quote never is)
+  ok      0.0s  CSS token self-test (a name nothing defines is not a colour)
+  ok      0.1s  The scan page and the scanner repo agree on the contract
+  ok      0.0s  The content security policy, and the checker that proves it can go red
+  ok      8.4s  The structured data is checked as the published copy it is
+  ok     39.0s  The published site keeps the house rules
+  ok      2.4s  Every var() in the built stylesheets resolves
+  ok      0.0s  Link and canonical self-test (both faults, replayed)
+  ok      7.6s  Every canonical resolves and every page is reachable
+  ok      1.1s  The record shape cannot move without saying so
+  ok      0.1s  The liveness checker can still go red
+  ok      0.9s  The record is findable, which no gate here was checking
+  ok      0.1s  Ask engine self-test (routes not cached answers, and it phones nobody)
+  ok      4.9s  The gold set is built, and it still has negatives in it
+  ok      4.7s  The answering record, and what an answer may contain
+  ok      0.4s  What a written answer is allowed to say
+  ok      0.0s  The written lane's client, and every word it shows
+  ok      0.1s  The index can be told a page changed
+  ok      0.0s  Glyph outlines come out of the committed fonts
+  ok      0.1s  The site's drawn surfaces prove they can go red
+  ok      9.4s  The ask box's gold set still builds from the record
+  ok      5.5s  A shared link has a card rather than a bare string
+  ok      0.1s  The tab icon is drawn, not defaulted
+  ok      0.0s  Web fonts are committed, licensed, and actually served
+  ok      0.4s  Theme self-test (every contrast ratio computed and gated, red stays reserved)
+  ok      0.2s  Map self-test (orientation, extent, determinism, and the scale bar tells the truth)
+  ok      1.5s  Attribution check can go red
+  ok      0.0s  Port manifest is current
+  ok     44.6s  Port audit

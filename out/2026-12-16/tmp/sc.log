@@ -1,0 +1,7 @@
+
+shipped_check: 4 problem(s) in work that is already published
+
+  - 2026-12-16  dossiers: 36 problem(s). First: slide 1: missing `composition.bands`, which the dossier spec requires
+  - 2026-12-16  fig lines: 1 problem(s). First: slide-07.html carries a FIG line that is not what it reads from figures.json; run python3 scripts/carousel/fig_inject.py --run <run dir>
+  - 2026-12-16  figure bearing: 1 problem(s). First: THE ARTWORK DOES NOT CARRY THE DATA. 0 of 9 frames map a computed figure onto drawn geometry, and this deck needs 6. A frame whose image encodes nothi
+  - 2026-12-16  ledgers: 12 problem(s). First: captions.json opening_moves_recent disagrees with its own entries. It holds ['the object', 'the number that is wrong', 'the place', 'the plain questio

@@ -1,0 +1,265 @@
+{
+  "version": 2,
+  "selected": [
+    1,
+    4,
+    9
+  ],
+  "inputs": {
+    "slides/slide-01.html": "084362a37204e953349741d90de81053b02141f463d9676db3e07b9169702c3b",
+    "render/slide-01.png": "542215a5822445f08efaaae04ab70140b1d32d89319ce9d28a9d762111a9b580",
+    "assets/js/deck/2026-12-16-darklens-bespoke.js": "6f682446aab9ec669986d3d0930fe49eea813779a0d03ac2c23483a61e182ba3",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-04.html": "bb91b2888c3881d345de8faf4c3bbf00bebb885af9db7e79516e361fac1a7dcc",
+    "render/slide-04.png": "20babdbb5538b38e2ffce620979b662903e64931f9f51c2a8626c9f5dad6958b",
+    "slides/slide-09.html": "3b21a15501b995bd4b23027d5acd99ba509b78d7c48384e15dc9eb061a8e7f60",
+    "render/slide-09.png": "5510b374737dfa82a00551c6caa309aa6a57c3a405134d6df368f0f60aa0324c"
+  },
+  "value_measurements": [
+    {
+      "frame": "slide-01.png",
+      "median_L": 33.0,
+      "mid": 0.477,
+      "dark": 0.118,
+      "grey_mid": 0.003,
+      "vivid": 0.722,
+      "median_C": 41.9
+    },
+    {
+      "frame": "slide-04.png",
+      "median_L": 38.5,
+      "mid": 0.674,
+      "dark": 0.045,
+      "grey_mid": 0.001,
+      "vivid": 0.897,
+      "median_C": 48.8
+    },
+    {
+      "frame": "slide-09.png",
+      "median_L": 28.0,
+      "mid": 0.388,
+      "dark": 0.157,
+      "grey_mid": 0.008,
+      "vivid": 0.866,
+      "median_C": 49.2
+    }
+  ],
+  "review": {
+    "decision": "accept",
+    "inputs": {
+      "slides/slide-01.html": "084362a37204e953349741d90de81053b02141f463d9676db3e07b9169702c3b",
+      "render/slide-01.png": "542215a5822445f08efaaae04ab70140b1d32d89319ce9d28a9d762111a9b580",
+      "assets/js/deck/2026-12-16-darklens-bespoke.js": "6f682446aab9ec669986d3d0930fe49eea813779a0d03ac2c23483a61e182ba3",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-04.html": "bb91b2888c3881d345de8faf4c3bbf00bebb885af9db7e79516e361fac1a7dcc",
+      "render/slide-04.png": "20babdbb5538b38e2ffce620979b662903e64931f9f51c2a8626c9f5dad6958b",
+      "slides/slide-09.html": "3b21a15501b995bd4b23027d5acd99ba509b78d7c48384e15dc9eb061a8e7f60",
+      "render/slide-09.png": "5510b374737dfa82a00551c6caa309aa6a57c3a405134d6df368f0f60aa0324c"
+    },
+    "frames": [
+      {
+        "slide": 1,
+        "role": "cover",
+        "source": "carousel-slide-critic",
+        "critic": {
+          "slide": 1,
+          "score": 8.0,
+          "points": {
+            "only_this_sentence": 8,
+            "one_idea": 8,
+            "composed": 8,
+            "crafted": 8,
+            "unlike_neighbours": 9,
+            "honest": 9
+          },
+          "fixes": [
+            "Round 4 optional fix 1 did not land, and the frame has not got worse. The sedan is still a low detail box: a flat black grille slab, a flat hood, and its headlamps lit with no spill on the asphalt ahead. Give it a chamfered bumper, a split grille, a soft pool of cool headlamp light on the lane ahead and a soft contact shadow under the sills. The car the lens watches should be as finished as the lens.",
+            "Round 4 optional fix 2 only partly landed. The recessed dusk gold lens, the bezel, the hood and the IR row hold up at full size, and the accent appears only on the recording lens. The housing's left side body is still a plain mauve slab. Add a seam line, two or three fasteners and a faint grime gradient toward the bottom edge. Optional: lower the saturation of the bright yellow green parkway grass a step so it doesn't compete with the lens as the warm point."
+          ],
+          "verdict": "ship"
+        },
+        "render_sha256": "542215a5822445f08efaaae04ab70140b1d32d89319ce9d28a9d762111a9b580",
+        "inputs": {
+          "slides/slide-01.html": "084362a37204e953349741d90de81053b02141f463d9676db3e07b9169702c3b",
+          "render/slide-01.png": "542215a5822445f08efaaae04ab70140b1d32d89319ce9d28a9d762111a9b580",
+          "assets/js/deck/2026-12-16-darklens-bespoke.js": "6f682446aab9ec669986d3d0930fe49eea813779a0d03ac2c23483a61e182ba3",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+        }
+      },
+      {
+        "slide": 4,
+        "role": "evidence",
+        "subject": "A continental crosswalk at a suburban Round Rock intersection at dusk, seen from about head height. Seven pale rose thermoplastic bars widen toward the bottom edge, and a run of faint ground-off ghost bars runs beyond them to the far curb. A Falcon pole with dual solar panels and a box camera head stands at the left on a pad, and its shadow falls diagonally across the bars. The silver violet sedan's front sits at the right on the diagonal lane line. Beyond the curb are a hedge-topped planter wall, a sidewalk, a limestone strip mall, a corner building and a live oak.",
+        "visual_consequence": "Without the headline a reader sees seven bright raised bars, then the same bars worn down to faint traces. That reads as 'kept, then gone', which carries 'a week, then nothing'. The camera pole over the crossing ties it to plate data. The seven-then-faint split and the '7 days kept' pill on the last fresh bar hold at 432 px.",
+        "weakness": "I checked the round 3 repair against the new image (sha 20babdbb) and native tiles r3c1, r3c2 and r2c1. It landed. The single-pixel blue violet static is gone from every fresh bar and from the lane line. The bars now show a low-contrast, height-mapped grain at about 3 to 6 px that catches the raking key, so they read as beaded thermoplastic with real thickness (r3c1, nearest three bars). The violet outline on each bar's lower edge is now a soft rounded shoulder that falls into a thin cast shadow on the asphalt. The pole's shadow crossing the bars sits on them as a surface. Remaining minor points, none blocking. (1) The warm specular glints the repair asked for are barely visible. The bar surface is evenly rose, with no sparse bright points toward the coral key side. (2) The asphalt's bump grain is close in scale to the bar grain, so the bead-against-aggregate contrast is weaker than it could be. (3) Carried from round 3: the sedan's plate is a blank dark slab, its lamps are flat orange blocks, and the ghost run shows six bands against the planned five. The ghost count isn't a published figure.",
+        "repair": "none required",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-16-darklens-bespoke.js": "6f682446aab9ec669986d3d0930fe49eea813779a0d03ac2c23483a61e182ba3",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-04.html": "bb91b2888c3881d345de8faf4c3bbf00bebb885af9db7e79516e361fac1a7dcc",
+          "render/slide-04.png": "20babdbb5538b38e2ffce620979b662903e64931f9f51c2a8626c9f5dad6958b"
+        }
+      },
+      {
+        "slide": 9,
+        "role": "close",
+        "source": "carousel-slide-critic",
+        "critic": {
+          "slide": 9,
+          "round": 5,
+          "score": 8.4,
+          "points": {
+            "only_this_sentence": 9,
+            "one_idea": 8,
+            "composed": 8,
+            "crafted": 8,
+            "unlike_neighbours": 9,
+            "honest": 8
+          },
+          "fixes": [
+            "Round 4 fix 1 mostly landed. The hard vertical gravel seam is gone. The shoulder now fades through a soft pink headlamp spill into the asphalt, and the foreground stones are smaller and settle under the dek. What is left is a faint banded edge where the lit shoulder meets the road beside the pole, at about display x 820 to 900, y 850 to 1100, plus a straight cutoff where the grass ends at about y 1150 on the left. Break both edges with a few scattered chips and grass tufts so the verge runs out raggedly. This is a polish note and does not block shipping.",
+            "Round 4 fix 2 landed. The far lens is now a tight accent core on the housing with a short forward cone aimed at the road. The dual panels read crisp against the rose sky, so it reads as the same Falcon as the dark near pole and no longer as a sodium lamp. At 432 px the far pole is small. Lifting it about 15 percent, or easing the camera a few degrees right so it sits clear of the sedan, would land the last turn of the story faster. Gate note carried from round 4, not a new fault: the sign's ROUND ROCK and CITY LIMIT legend is legible. The brief's planned picture asks for it, but confirm the text and print gates accept it."
+          ],
+          "verdict": "ship"
+        },
+        "render_sha256": "5510b374737dfa82a00551c6caa309aa6a57c3a405134d6df368f0f60aa0324c",
+        "inputs": {
+          "assets/js/deck/2026-12-16-darklens-bespoke.js": "6f682446aab9ec669986d3d0930fe49eea813779a0d03ac2c23483a61e182ba3",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-09.html": "3b21a15501b995bd4b23027d5acd99ba509b78d7c48384e15dc9eb061a8e7f60",
+          "render/slide-09.png": "5510b374737dfa82a00551c6caa309aa6a57c3a405134d6df368f0f60aa0324c"
+        }
+      }
+    ]
+  },
+  "plan": {
+    "hardest_frame": 4,
+    "visual_argument": "One Round Rock roadside followed from dusk into night, where a Falcon plate reader whose lens was recording goes dark, and every figure in the deck is set along that road, with dusk gold marking only a lens that is recording.",
+    "build_risk": "Frame 4 must read seven fresh crosswalk bars then ground ghost bars at a 40 cm raking macro, with the sedan tyre at the stop bar, as a count a reader can make at 432 px without labels on each bar.",
+    "distinct_from_recent": "Dec 15 explainer was a truck cab interior and interstate concrete; Dec 11 wonder was grass, smoke and a helicopter; Dec 9 watch was courtroom paper and brass. This deck is a suburban curb at dusk and night, solar plate reader poles, thermoplastic road paint, county reliefs and granite."
+  },
+  "frame_inputs": {
+    "1": {
+      "slides/slide-01.html": "084362a37204e953349741d90de81053b02141f463d9676db3e07b9169702c3b",
+      "render/slide-01.png": "542215a5822445f08efaaae04ab70140b1d32d89319ce9d28a9d762111a9b580",
+      "assets/js/deck/2026-12-16-darklens-bespoke.js": "6f682446aab9ec669986d3d0930fe49eea813779a0d03ac2c23483a61e182ba3",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+    },
+    "4": {
+      "assets/js/deck/2026-12-16-darklens-bespoke.js": "6f682446aab9ec669986d3d0930fe49eea813779a0d03ac2c23483a61e182ba3",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-04.html": "bb91b2888c3881d345de8faf4c3bbf00bebb885af9db7e79516e361fac1a7dcc",
+      "render/slide-04.png": "20babdbb5538b38e2ffce620979b662903e64931f9f51c2a8626c9f5dad6958b"
+    },
+    "9": {
+      "assets/js/deck/2026-12-16-darklens-bespoke.js": "6f682446aab9ec669986d3d0930fe49eea813779a0d03ac2c23483a61e182ba3",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "60bf713f6196734fc6a7b4e9c09a4738112a799ceb1f9405a662bb7b237e13d7",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-09.html": "3b21a15501b995bd4b23027d5acd99ba509b78d7c48384e15dc9eb061a8e7f60",
+      "render/slide-09.png": "5510b374737dfa82a00551c6caa309aa6a57c3a405134d6df368f0f60aa0324c"
+    }
+  },
+  "needs_review": [],
+  "shipped_inputs": {
+    "slides/slide-01.html": "084362a37204e953349741d90de81053b02141f463d9676db3e07b9169702c3b",
+    "slide-01.png": "542215a5822445f08efaaae04ab70140b1d32d89319ce9d28a9d762111a9b580",
+    "slides/slide-04.html": "bb91b2888c3881d345de8faf4c3bbf00bebb885af9db7e79516e361fac1a7dcc",
+    "slide-04.png": "20babdbb5538b38e2ffce620979b662903e64931f9f51c2a8626c9f5dad6958b",
+    "slides/slide-09.html": "3b21a15501b995bd4b23027d5acd99ba509b78d7c48384e15dc9eb061a8e7f60",
+    "slide-09.png": "5510b374737dfa82a00551c6caa309aa6a57c3a405134d6df368f0f60aa0324c"
+  },
+  "encodings": [
+    {
+      "to": "slide-01.png",
+      "to_sha256": "542215a5822445f08efaaae04ab70140b1d32d89319ce9d28a9d762111a9b580",
+      "from_sha256": "542215a5822445f08efaaae04ab70140b1d32d89319ce9d28a9d762111a9b580",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-04.png",
+      "to_sha256": "20babdbb5538b38e2ffce620979b662903e64931f9f51c2a8626c9f5dad6958b",
+      "from_sha256": "20babdbb5538b38e2ffce620979b662903e64931f9f51c2a8626c9f5dad6958b",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-09.png",
+      "to_sha256": "5510b374737dfa82a00551c6caa309aa6a57c3a405134d6df368f0f60aa0324c",
+      "from_sha256": "5510b374737dfa82a00551c6caa309aa6a57c3a405134d6df368f0f60aa0324c",
+      "psnr_db": 999.0
+    }
+  ]
+}

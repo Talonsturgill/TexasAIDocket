@@ -1,0 +1,202 @@
+{
+ "weighted_score": 7.66,
+ "judges": [
+  7.16,
+  7.71,
+  7.89
+ ],
+ "spread": 0.73,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.5,
+   "weight": 0.22,
+   "judges": [
+    7.5,
+    7.5,
+    7.8
+   ]
+  },
+  "deck_coherence": {
+   "score": 8.0,
+   "weight": 0.12,
+   "judges": [
+    8.0,
+    8.0,
+    8.3
+   ]
+  },
+  "claim_integrity": {
+   "score": 8.0,
+   "weight": 0.2,
+   "judges": [
+    6.0,
+    8.0,
+    8.5
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.5,
+   "weight": 0.16,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 8.0,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    8.0,
+    8.0
+   ]
+  },
+  "voice": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.0,
+    7.3
+   ]
+  },
+  "variety": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    8.0,
+    7.5
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": true,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "contested": [
+  "claim_integrity"
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 3,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The 63 heads render as small, repeated tiles on a flat violet tray. At feed size the count reads as a pattern, and the brass grant plates read as bars rather than plates on cameras.",
+     "fix": "Lower the camera to about 35 degrees and push in, so the front three rows of heads and their brass plates show solar panel depth and cast shadows while the back rows still fit the 9 by 7 count."
+    },
+    {
+     "judge": 2,
+     "problem": "63 tiny heads (camera bodies about 20 px) on a thin tray floating in a flat violet gradient, and the top 38% of the frame is empty field behind the type. This is a slab in a void, and the brass plates read as ochre bars, not metal.",
+     "fix": "Drop the camera to about 35 degrees and crop so the tray bleeds off the bottom, left and right edges, with the rows receding. Set it on a concrete or asphalt ground with a contact shadow, and rake the coral key from the left so each brass plate carries a specular edge."
+    },
+    {
+     "judge": 3,
+     "problem": "63 small, identical heads on a flat violet tray. The lenses and brass plates read as texture at 432 px, and the type block takes the top third.",
+     "fix": "Drop the camera to a low raking three-quarter view across the tray so the near rows' heads and brass plates are large and the rows recede, and have the tray bleed off the bottom and both sides."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The upper 40% is an untextured electric-violet wall. The man is a low-detail figure (plastic shirt, blocky hair), and the lit lens he faces is about 30 px, buried in the oak canopy.",
+     "fix": "Push the camera in so the window frame fills the width and the wall shrinks to a textured strip with a cabinet edge. Move the Falcon pole clear of the canopy against open sky so the lit lens reads at 432 px, and model the shirt folds and hair."
+    },
+    {
+     "judge": 3,
+     "problem": "The lit 'recording' lens, which is the reason for the frame, is a pinpoint inside the window, and the last dek line sits on the window frame's top edge.",
+     "fix": "Move the camera closer to the window and raise the pole so the lit lens sits large in the upper window pane, and lower the window frame about 60 px so the dek clears it."
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "A uniform magenta ground carpet covers about 55% of the frame. The pole at the 2022 line is about 400 px tall, and its beam is a flat 2D wedge, not a light cone.",
+     "fix": "Lower the camera so the road fills more of the frame and the field recedes into haze. Bring the pole forward to stand at least a third of the frame height, and replace the wedge with a volumetric cone that falls off on the asphalt."
+    },
+    {
+     "judge": 3,
+     "problem": "An empty road with the 2022 pole and its lit lens as a small detail at the right edge, so the 2010 to 2022 span doesn't read as a picture.",
+     "fix": "Lower the camera height and swing it so the 2022 pole stands large in the foreground with its long dusk shadow across the skip lines, and let the worn 2010 lines recede behind it."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "A dual solar panel pole that reads as a Flock Falcon stands beside the granite 5 on Congress Avenue. This is an unclaimed camera at the Capitol, and it breaks the deck's rule that the state and the city never share a frame.",
+     "fix": "Replace that pole with a plain twin-arm LED streetlight, with no solar panels and no head box, so the only object between the numeral and the dome is the avenue."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The city limit sign takes about a fifth of the frame width, and the far lit lens, which carries the close, is a few pixels at 432 px.",
+     "fix": "Drop the camera to about 1 m and move it closer to the sign so the sign and the dark near pole fill the left half. Lengthen the lens toward the far pole so its lit accent reads at least 20 px wide at feed size."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The three reasons hang as rail signs on the pole, a labelled prop that competes with the dark lens, the frame's real subject.",
+     "fix": "Cut the rail signs, set the three reasons as accent pills in the quiet upper left, and let the unlit lens fill the centre at a tighter crop."
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The relief holds only the upper 55%. The type block sits on a flat violet surround with no relief under it, and the rivers are flat blue strokes.",
+     "fix": "Scale the four-county relief up about 25% so it bleeds off the top and both sides and runs under the headline as a darker graded edge. Give the rivers a cut channel with a lit bank."
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The passing sedan is a low-poly box with a flat black grille slab and no headlamp spill, and the yellow-green parkway grass competes with the lens as the warm point.",
+     "fix": "Model a chamfered bumper and split grille, lay a cool headlamp pool on the lane ahead, and pull the grass saturation down one step."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 3,
+ "rounds": 3,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 3,
+ "at_cap": true,
+ "rung": null,
+ "shortfall": "at the round cap the finished deck ships at 7.66, 0.34 under the 8.0 top rung. Name that in the email and the run record",
+ "craft_floor": "capped",
+ "craft_note": "at the round cap the craft floor stands down. The art median 7.5 is under 8.5 and the deck ships as it is. Name it in the run record"
+}

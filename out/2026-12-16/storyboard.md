@@ -77,7 +77,7 @@ Bespoke: the artist composed each picture and placed its type; rects are the fra
 slide: 1
 layout: FULL_BLEED
 primary_image:
-  subject: 'A Flock Falcon plate reader on its 3.66 m breakaway pole at the parkway edge of a four lane Round Rock arterial, a silver blue sedan passing at 8 m with headlamps on, a limestone ranch house and a live oak behind'
+  subject: A Flock Falcon plate reader on its 3.66 m breakaway pole at the parkway edge of a four lane Round Rock arterial, a silver blue sedan passing at 8 m with headlamps on, a limestone ranch house and a live oak behind
   rect: [0, 0, 1080, 1350]
   bleeds: [top, bottom, left, right]
 accent: '#E0956A'
@@ -88,23 +88,22 @@ type:
   dek: 'Police Chief Allen Banks ended all of the department''s Flock use effective immediately. The city says plate readers also helped officers recover stolen vehicles.'
 job: 'I drove past this on Monday. Round Rock police ended all use of Flock, effective immediately, and the chief made the call.'
 numerals: []
-composition:
-  structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  focal: 'A Flock Falcon plate reader on its 3.66 m breakaway pole at the parkway edge of a four lane Round Rock arterial, a silver blue sedan passing at 8 m with headlam'
-art:
-  technique: 'txthree'
-  palette: watch tone violet over rose, coral key, dusk gold for a Flock lens that is recording only
+composition: {structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md)., bands: 'Top third, the Falcon head and its solar panels against the violet to rose dusk sky. Middle third, the pole on the parkway edge with the live oak and the limestone ranch house behind it, where the type sits. Bottom third, the lit asphalt of the four lane arterial with the sedan''s headlamp glow and its contact shadow on the road texture.', focal: 'A Flock Falcon plate reader on its 3.66 m breakaway pole at the parkway edge of a four lane Round Rock arterial, a silver blue sedan passing at 8 m with headlam'}
+art: {technique: txthree, why_this_technique: 'A real street at dusk makes the reader stand at the curb under the camera, which is where the decision lands, so a spatial scene beats a relief here.', palette: 'watch tone violet over rose, coral key, dusk gold for a Flock lens that is recording only', value_structure: 'LOOK V2 watch tone. The coral key lights the sky and the pole head, shadows lean violet, no near black field.'}
 verbatim: []
 acceptance:
-- 'the Falcon pole and its head stand at least 360 px tall at 1080 px wide'
-- 'the type is seated with CH.seat where this picture made quiet for it, never on a plate'
+- the Falcon pole and its head stand at least 360 px tall at 1080 px wide
+- the type is seated with CH.seat where this picture made quiet for it, never on a plate
+- the Falcon head and its dual solar panels read as modelled objects at 432 px
+- the sedan has headlamps on and a contact shadow on the asphalt
+- no legible text, logo or numeral is drawn in the art
 ```
 
 ```yaml
 slide: 2
 layout: DIAGRAM
 primary_image:
-  subject: 'A 120 m run of a two lane Round Rock road in raked plan from about 7 m up. White skip lines step up the lane, one per year from 2010 to 2026, and a Falcon pole stands on the verge at the 2022 line'
+  subject: A 120 m run of a two lane Round Rock road in raked plan from about 7 m up. White skip lines step up the lane, one per year from 2010 to 2026, and a Falcon pole stands on the verge at the 2022 line
   rect: [0, 0, 1080, 1350]
   bleeds: [top, bottom, left, right]
 accent: '#E0956A'
@@ -119,23 +118,23 @@ numerals:
   value_from: figures.alpr_since
 - value: '2022'
   value_from: figures.flock_since
-composition:
-  structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  focal: 'A 120 m run of a two lane Round Rock road in raked plan from about 7 m up. White skip lines step up the lane, one per year from 2010 to 2026, and a Falcon pole '
-art:
-  technique: 'txthree'
-  palette: watch tone violet over rose, coral key, dusk gold for a Flock lens that is recording only
+composition: {structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md)., bands: 'Top third, the far end of the road where the newest skip lines run toward the horizon haze. Middle third, the Falcon pole on the verge at the 2022 skip, carrying the year pills. Bottom third, the nearest skip lines in lit bead white thermoplastic on textured asphalt with mottled lawn and shadow at the verge.', focal: 'A 120 m run of a two lane Round Rock road in raked plan from about 7 m up. White skip lines step up the lane, one per year from 2010 to 2026, and a Falcon pole '}
+art: {technique: txthree, why_this_technique: 'The skip lines are a count anyone can read as years without a chart, so a raked spatial road carries the timeline inside the picture.', palette: 'watch tone violet over rose, coral key, dusk gold for a Flock lens that is recording only', value_structure: 'LOOK V2 watch tone. The dusk key falls along the lane and shadows lean violet, no near black field.'}
 verbatim: []
 acceptance:
-- 'the road with its skip lines spans at least half the frame width'
-- 'the type is seated with CH.seat where this picture made quiet for it, never on a plate'
+- the road with its skip lines spans at least half the frame width
+- the type is seated with CH.seat where this picture made quiet for it, never on a plate
+- the number of skip lines drawn equals FIG.skip_lines, checked in code
+- the Falcon pole stands at the skip for FIG.flock_since
+- no legible text, logo or numeral is drawn in the art
+data_in_art: {figure: skip_lines, drives: 'count of skip lines drawn on the lane, one per year, with a check that throws'}
 ```
 
 ```yaml
 slide: 3
 layout: GRID
 primary_image:
-  subject: '63 Falcon camera heads seen from straight above, each a pair of 21.25 by 28 in solar panels on an aluminium bracket, set at true proportion in a 9 by 7 grid on a dark violet anodised plate'
+  subject: 63 Falcon camera heads seen from straight above, each a pair of 21.25 by 28 in solar panels on an aluminium bracket, set at true proportion in a 9 by 7 grid on a dark violet anodised plate
   rect: [0, 0, 1080, 1350]
   bleeds: [top, bottom, left, right]
 accent: none
@@ -150,23 +149,23 @@ numerals:
   value_from: figures.cameras_grant
 - value: '63'
   value_from: figures.cameras_total
-composition:
-  structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  focal: '63 Falcon camera heads seen from straight above, each a pair of 21.25 by 28 in solar panels on an aluminium bracket, set at true proportion in a 9 by 7 grid on '
-art:
-  technique: 'txbench'
-  palette: watch tone violet over rose, coral key, dusk gold for a Flock lens that is recording only
+composition: {structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md)., bands: 'Top third, the first rows of camera heads on the anodised plate with brass plates catching the key light. Middle third, the full 9 by 7 grid with the heads that carry a plate set apart from the rest. Bottom third, the last rows and the plate edge in relief with cast shadows under every head.', focal: '63 Falcon camera heads seen from straight above, each a pair of 21.25 by 28 in solar panels on an aluminium bracket, set at true proportion in a 9 by 7 grid on '}
+art: {technique: txbench, why_this_technique: 'A plan relief lets every camera be one countable object at true proportion, so the grant share is seen as heads with and without a brass plate.', palette: 'watch tone violet over rose, coral key, dusk gold for a Flock lens that is recording only', value_structure: 'LOOK V2 watch tone. Raking key across the plate gives each head a cast shadow, shadows lean violet, no near black field.'}
 verbatim: []
 acceptance:
-- 'the tray of heads owns at least half the frame area'
-- 'the type is seated with CH.seat where this picture made quiet for it, never on a plate'
+- the tray of heads owns at least half the frame area
+- the type is seated with CH.seat where this picture made quiet for it, never on a plate
+- the heads drawn number FIG.cameras_total in a 9 by 7 grid
+- brass plates are counted back in code and equal FIG.cameras_grant
+- each head casts a shadow on the plate at 432 px
+data_in_art: {figure: cameras_total, drives: 'count of camera heads drawn, as grid rows times columns'}
 ```
 
 ```yaml
 slide: 4
 layout: CLOSE_CROP
 primary_image:
-  subject: 'A continental crosswalk at a Round Rock intersection, 0.6 m bars 3 m long, shot at 40 cm off the asphalt. The front tyre of the silver blue sedan is stopped at the stop bar on the right edge'
+  subject: A continental crosswalk at a Round Rock intersection, 0.6 m bars 3 m long, shot at 40 cm off the asphalt. The front tyre of the silver blue sedan is stopped at the stop bar on the right edge
   rect: [0, 0, 1080, 1350]
   bleeds: [top, bottom, left, right]
 accent: none
@@ -179,23 +178,23 @@ job: 'A week, then nothing. Round Rock kept plate data seven days, after its saf
 numerals:
 - value: '7'
   value_from: figures.retention_days
-composition:
-  structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  focal: 'A continental crosswalk at a Round Rock intersection, 0.6 m bars 3 m long, shot at 40 cm off the asphalt. The front tyre of the silver blue sedan is stopped at '
-art:
-  technique: 'txthree'
-  palette: watch tone violet over rose, coral key, dusk gold for a Flock lens that is recording only
+composition: {structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md)., bands: 'Top third, the far crosswalk bars fading into dusk haze and the intersection beyond. Middle third, the fresh bead white bars raked along the lens line, where the type sits. Bottom third, the nearest bars at 40 cm with asphalt texture, worn older bars and the sedan tyre''s contact shadow at the stop bar.', focal: 'A continental crosswalk at a Round Rock intersection, 0.6 m bars 3 m long, shot at 40 cm off the asphalt. The front tyre of the silver blue sedan is stopped at '}
+art: {technique: txthree, why_this_technique: Seven fresh crosswalk bars against worn ones make a retention window something a reader sees at road level rather than reads in a table., palette: 'watch tone violet over rose, coral key, dusk gold for a Flock lens that is recording only', value_structure: 'LOOK V2 watch tone. Low dusk key rakes the bar edges, shadows lean violet, no near black field.'}
 verbatim: []
 acceptance:
-- 'the seven fresh bars together span at least half the frame width'
-- 'the type is seated with CH.seat where this picture made quiet for it, never on a plate'
+- the seven fresh bars together span at least half the frame width
+- the type is seated with CH.seat where this picture made quiet for it, never on a plate
+- the fresh bars number FIG.retention_days, checked in code
+- the older bars read as worn thermoplastic beside the fresh ones
+- no legible text, logo or numeral is drawn in the art
+data_in_art: {figure: retention_days, drives: count of fresh bead white bars drawn in the crosswalk}
 ```
 
 ```yaml
 slide: 5
 layout: FULL_BLEED
 primary_image:
-  subject: 'A man of about 1.8 m standing beside his parked sedan at a Round Rock curb under a Falcon pole and an LED streetlight, seen from behind and to one side as he looks up at the lens'
+  subject: A man of about 1.8 m standing beside his parked sedan at a Round Rock curb under a Falcon pole and an LED streetlight, seen from behind and to one side as he looks up at the lens
   rect: [0, 0, 1080, 1350]
   bleeds: [top, bottom, left, right]
 accent: '#E0956A'
@@ -206,16 +205,15 @@ type:
   dek: 'An internal review found the search and the release of the images inconsistent with policy, and the lieutenant involved was disciplined. The chief''s statement doesn''t mention the case. The man pictured is not the reporter.'
 job: 'That was somebody''s own car. The Tribune reports a lieutenant searched for and released images of its reporter''s car, and that an internal review found this against policy and led to discipline.'
 numerals: []
-composition:
-  structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  focal: 'A man of about 1.8 m standing beside his parked sedan at a Round Rock curb under a Falcon pole and an LED streetlight, seen from behind and to one side as he lo'
-art:
-  technique: 'txthree'
-  palette: watch tone violet over rose, coral key, dusk gold for a Flock lens that is recording only
+composition: {structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md)., bands: 'Top third, the Falcon head and the LED streetlight against the dusk sky. Middle third, the man standing beside his parked sedan looking up at the lens, with the type beside him. Bottom third, the lit curb and sidewalk texture with the man''s and the sedan''s cast shadows under the streetlight glow.', focal: 'A man of about 1.8 m standing beside his parked sedan at a Round Rock curb under a Falcon pole and an LED streetlight, seen from behind and to one side as he lo'}
+art: {technique: txthree, why_this_technique: 'A person under the lens puts a human scale on a search that touched a real car, so a spatial street scene carries it.', palette: 'watch tone violet over rose, coral key, dusk gold for a Flock lens that is recording only', value_structure: 'LOOK V2 watch tone. The streetlight glow and the coral key light the figure, shadows lean violet, no near black field.'}
 verbatim: []
 acceptance:
-- 'the man and his sedan together stand at least 300 px tall'
-- 'the type is seated with CH.seat where this picture made quiet for it, never on a plate'
+- the man and his sedan together stand at least 300 px tall
+- the type is seated with CH.seat where this picture made quiet for it, never on a plate
+- the man is a modelled figure about 1.8 m tall beside the sedan
+- the Falcon lens is visible above him on its pole
+- no legible text, logo or numeral is drawn in the art
 ```
 
 ```yaml
@@ -233,23 +231,23 @@ type:
   dek: 'The grant funded contract was expiring and fewer agencies were taking part. Multiple plate reader bills had been filed in the Legislature.'
 job: 'So that''s why. The chief named three reasons. The grant funded contract was expiring, fewer agencies were taking part, and plate reader bills had been filed in the Legislature.'
 numerals: []
-composition:
-  structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  focal: 'The cover''s Falcon head at 1.1 m, seen at its own height of 3.6 m: the camera housing, the dual solar panels and the bracket, with the road and a live oak far b'
-art:
-  technique: 'txthree'
-  palette: watch tone violet over rose, coral key, dusk gold for a Flock lens that is recording only
+composition: {structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md)., bands: 'Top third, the Falcon housing and dual solar panels at their own height against the sky. Middle third, the brass arms holding the reason pills beside the camera. Bottom third, the roadside and the live oak far below in a softened second pass with atmosphere haze and depth.', focal: 'The cover''s Falcon head at 1.1 m, seen at its own height of 3.6 m: the camera housing, the dual solar panels and the bracket, with the road and a live oak far b'}
+art: {technique: txthree, why_this_technique: 'Standing at the camera''s own height makes the reader face the device the chief switched off, and each reason hangs from it as one drawn arm.', palette: 'watch tone violet over rose, coral key, dusk gold for a Flock lens that is recording only', value_structure: 'LOOK V2 watch tone. Key light on the housing and panels, shadows lean violet, no near black field.'}
 verbatim: []
 acceptance:
-- 'the Falcon camera head is at least 300 px wide'
-- 'the type is seated with CH.seat where this picture made quiet for it, never on a plate'
+- the Falcon camera head is at least 300 px wide
+- the type is seated with CH.seat where this picture made quiet for it, never on a plate
+- the brass arms and pills drawn number FIG.reasons_count, checked in code
+- the camera housing and panels read as modelled metal at 432 px
+- no legible text, logo or numeral is drawn in the art
+data_in_art: {figure: reasons_count, drives: count of brass arms and pills drawn beside the camera}
 ```
 
 ```yaml
 slide: 7
 layout: MAP
 primary_image:
-  subject: 'The real boundaries of Williamson, Travis, Bastrop and Hays counties from assets/geo, with I-35''s corridor implied by the towns. Round Rock and the seven towns KUT names are raised pins, Kyle has a capped pin and Austin is plain'
+  subject: The real boundaries of Williamson, Travis, Bastrop and Hays counties from assets/geo, with I-35's corridor implied by the towns. Round Rock and the seven towns KUT names are raised pins, Kyle has a capped pin and Austin is plain
   rect: [0, 0, 1080, 1350]
   bleeds: [top, bottom, left, right]
 accent: none
@@ -260,23 +258,23 @@ type:
   dek: 'They are Pflugerville, Bastrop, Taylor, Hutto, Manor, Sunset Valley and Elgin. Kyle agreed to cover its cameras until a referendum next May.'
 job: 'It''s not just Round Rock. KUT reports that Pflugerville, Bastrop, Taylor, Hutto, Manor, Sunset Valley and Elgin all recently chose to end Flock. Kyle covered its cameras until a May referendum, and Austin ended its use last year.'
 numerals: []
-composition:
-  structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  focal: 'The real boundaries of Williamson, Travis, Bastrop and Hays counties from assets/geo, with I-35''s corridor implied by the towns. Round Rock and the seven towns '
-art:
-  technique: 'txbench'
-  palette: watch tone violet over rose, coral key, dusk gold for a Flock lens that is recording only
+composition: {structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md)., bands: 'Top third, the northern counties with Round Rock''s raised pin and its neighbours. Middle third, Travis and the towns along the corridor with Kyle''s capped pin. Bottom third, Bastrop and Hays in relief with county edge shadows and terrain texture under the pins.', focal: 'The real boundaries of Williamson, Travis, Bastrop and Hays counties from assets/geo, with I-35''s corridor implied by the towns. Round Rock and the seven towns '}
+art: {technique: txbench, why_this_technique: 'A material relief of the real counties shows the neighbours as places a reader knows, each a raised column counted from the list.', palette: 'watch tone violet over rose, coral key, dusk gold for a Flock lens that is recording only', value_structure: 'LOOK V2 watch tone. Relief light gives every column a cast shadow, shadows lean violet, no near black field.'}
 verbatim: []
 acceptance:
-- 'the four county relief owns at least half the frame area'
-- 'the type is seated with CH.seat where this picture made quiet for it, never on a plate'
+- the four county relief owns at least half the frame area
+- the type is seated with CH.seat where this picture made quiet for it, never on a plate
+- the raised neighbour columns number FIG.neighbour_count, checked in code
+- county boundaries come from assets/geo and read at 432 px
+- each raised column casts a shadow on the relief
+data_in_art: {figure: neighbour_count, drives: count of raised neighbour columns on the county relief}
 ```
 
 ```yaml
 slide: 8
 layout: TYPE_AS_OBJECT
 primary_image:
-  subject: 'A numeral 5 about 6 m tall cut from sunset red granite, standing on the Congress Avenue median at 11th Street, with the Texas Capitol lit at the end of the avenue 300 m behind'
+  subject: A numeral 5 about 6 m tall cut from sunset red granite, standing on the Congress Avenue median at 11th Street, with the Texas Capitol lit at the end of the avenue 300 m behind
   rect: [0, 0, 1080, 1350]
   bleeds: [top, bottom, left, right]
 accent: none
@@ -285,29 +283,29 @@ type:
   kicker: 'The Capitol'
   hook: 'Five plate reader bills were filed by December 4th, ahead of January'
   dek: 'One from Austin-Round Rock state Rep. John Bucy would bar law enforcement use altogether. The granite 5 is a sculpture of the count, not a real monument.'
-job: 'The real decision moves up the street. Five plate reader bills had been filed as of December 4th. One from Austin to Round Rock state Rep. John Bucy would bar law enforcement use altogether.'
+job: The real decision moves up the street. Five plate reader bills had been filed as of December 4th. One from Austin to Round Rock state Rep. John Bucy would bar law enforcement use altogether.
 numerals:
 - value: '5'
   value_from: figures.bills_filed
-- value: '4th'
+- value: 4th
   value_from: figures.decision_day
-composition:
-  structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  focal: 'A numeral 5 about 6 m tall cut from sunset red granite, standing on the Congress Avenue median at 11th Street, with the Texas Capitol lit at the end of the aven'
-art:
-  technique: 'txthree'
-  palette: watch tone violet over rose, coral key, dusk gold for a Flock lens that is recording only
+composition: {structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md)., bands: 'Top third, the lit Capitol dome at the end of Congress Avenue in dusk haze. Middle third, the granite numeral standing on the median, where the pill reads it. Bottom third, the median stone, kerb and lit avenue asphalt with the numeral''s long cast shadow.', focal: 'A numeral 5 about 6 m tall cut from sunset red granite, standing on the Congress Avenue median at 11th Street, with the Texas Capitol lit at the end of the aven'}
+art: {technique: txthree, why_this_technique: A numeral cut in sunset red granite in front of the Capitol puts the bill count where the bills will be heard., palette: 'watch tone violet over rose, coral key, dusk gold for a Flock lens that is recording only', value_structure: 'LOOK V2 watch tone. The Capitol glow and dusk key light the granite, shadows lean violet, no near black field.'}
 verbatim: []
 acceptance:
-- 'the granite numeral stands at least a third of the frame height'
-- 'the type is seated with CH.seat where this picture made quiet for it, never on a plate'
+- the granite numeral stands at least a third of the frame height
+- the type is seated with CH.seat where this picture made quiet for it, never on a plate
+- the stone numeral is the glyph of FIG.bills_filed, checked in code
+- the Capitol reads as lit at the end of the avenue
+- the numeral casts a shadow on the median stone
+data_in_art: {figure: bills_filed, drives: 'the numeral glyph drawn, and its height of about 6 m on the median'}
 ```
 
 ```yaml
 slide: 9
 layout: SPLIT_HORIZON
 primary_image:
-  subject: 'A TxDOT style green ROUND ROCK city limit sign on its two posts at the road edge at night. Behind it is the dark Falcon pole, and far beyond, past the limits on a state highway, is one small Falcon lens'
+  subject: A TxDOT style green ROUND ROCK city limit sign on its two posts at the road edge at night. Behind it is the dark Falcon pole, and far beyond, past the limits on a state highway, is one small Falcon lens
   rect: [0, 0, 1080, 1350]
   bleeds: [top, bottom, left, right]
 accent: '#E0956A'
@@ -318,14 +316,13 @@ type:
   dek: 'When lawmakers meet in January, who should decide if those cameras stay on? The distant lit lens is drawn to illustrate.'
 job: 'The city stopped. The road didn''t. Round Rock has shut down its network. DPS still runs Flock on some state owned roads, and the Governor-elect campaigned against the cameras'' spread. The closing question is who should decide.'
 numerals: []
-composition:
-  structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  focal: 'A TxDOT style green ROUND ROCK city limit sign on its two posts at the road edge at night. Behind it is the dark Falcon pole, and far beyond, past the limits on'
-art:
-  technique: 'txthree'
-  palette: watch tone violet over rose, coral key, dusk gold for a Flock lens that is recording only
+composition: {structure: BESPOKE. The slide artist composed the picture and placed the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md)., bands: 'Top third, the night sky and the far Falcon lens on the state highway past the limits. Middle third, the green city limit sign on its two posts with the dark Falcon pole behind it. Bottom third, the lit road edge and grass verge with the posts'' cast shadows and asphalt texture.', focal: 'A TxDOT style green ROUND ROCK city limit sign on its two posts at the road edge at night. Behind it is the dark Falcon pole, and far beyond, past the limits on'}
+art: {technique: txthree, why_this_technique: 'A city limit sign at night says where Round Rock''s choice stops, and the lens beyond it shows the state network that keeps running.', palette: 'watch tone violet over rose, coral key, dusk gold for a Flock lens that is recording only', value_structure: 'LOOK V2 watch tone. Night lit in navy and violet with the sign lit by headlamp spill, no near black field.'}
 verbatim: []
 acceptance:
-- 'the city limit sign is at least 180 px wide at 1080 px wide'
-- 'the type is seated with CH.seat where this picture made quiet for it, never on a plate'
+- the city limit sign is at least 180 px wide at 1080 px wide
+- the type is seated with CH.seat where this picture made quiet for it, never on a plate
+- the city limit sign stands on two posts at the road edge
+- the far Falcon lens sits beyond the sign on the state highway
+- the art carries no numeral
 ```
