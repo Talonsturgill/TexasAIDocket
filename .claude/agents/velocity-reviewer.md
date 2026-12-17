@@ -25,7 +25,7 @@ scene. Write `<folder>/review.json`: `{"reviewer": "velocity-reviewer", "round":
 none seen).
 
 Hand back in five lines or fewer: the cut's score and verdict, its hard fails, and each scene or hero to
-redo with its tell. A hard fail or a redo goes back to the post agent and is fixed, never argued.
+redo with its tell. A hard fail or a redo goes to one fresh `velocity-post` director round and is fixed, never argued.
 
 **When resumed for round two,** look again at only what changed, rewrite both files, and set `"round": 2`
 in review.json. In round two only `wrong_fact_on_screen` or `real_likeness_or_brand_mark` still blocks a
