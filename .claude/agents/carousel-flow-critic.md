@@ -136,7 +136,7 @@ present a figure the same way at the same weight; 5 is cuttable and 6 should be 
 ## Early three-frame art review
 
 When given `art_preflight.json`, inspect its cover, evidence frame and close at 432px and full
-size. Return the review object specified in Phase 10.5 of `prompts/daily_routine.md`, copying
+size. Return the review object specified in Phase 10.5 of the routine (`prompts/daily_routine.phase-10.md`), copying
 its input digests exactly. Describe the actual subject, the visible consequence, the weakest
 feature and its repair on each frame. Accept only when all three work as images. A darker field
 with a tiny or crude model is still a revision. The evidence frame must explain a measured

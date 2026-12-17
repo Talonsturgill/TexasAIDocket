@@ -146,7 +146,9 @@ def scanner_backend_problems(repo: Path = REPO_ROOT) -> list[str]:
     """Stale or incomplete claims about Scanner's private operational backend."""
     constitution = (repo / "CLAUDE.md").read_text(encoding="utf-8")
     routine_path = repo / "prompts" / "daily_routine.md"
-    routine = routine_path.read_text(encoding="utf-8")
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from routine_parts import read_routine  # the routine and every part it opens, as one text
+    routine = read_routine(repo) if routine_path.exists() else routine_path.read_text(encoding="utf-8")
     out = []
 
     for stale, label in RETIRED_SCANNER_GUIDANCE.items():

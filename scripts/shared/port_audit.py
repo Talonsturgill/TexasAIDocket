@@ -102,6 +102,15 @@ RESIDUE_ALLOW = {
     # behind it, which is a list the next context reorders on a whim.
     "knowledge/shared/APPLICATIONS.md",
     "prompts/daily_routine.md",
+    # The routine's parts (2026-12-17), moved out of it word for word so the run opens each
+    # one when it needs it. Each carries a sentence of the routine that names the sibling for the
+    # same reason the routine does. Exact paths, never a glob.
+    "prompts/daily_routine.delivery-rules.md",
+    "prompts/daily_routine.phase-01-06.md",
+    "prompts/daily_routine.phase-09.md",
+    "prompts/daily_routine.weekly.md",
+    "prompts/daily_routine.velocity-lane.md",
+    "prompts/daily_routine.phase-19-20.md",
     # The site design study. It is a device-by-device comparison against the sibling product's
     # published site, written because the owner judged the Texas one a downgrade and the answer
     # had to be specific rather than a feeling. Naming what each device was copied FROM, and

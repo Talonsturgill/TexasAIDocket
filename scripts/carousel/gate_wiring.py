@@ -224,7 +224,11 @@ def check(loaded: set[str], workflow: str | None = None, routine: str | None = N
     """Every gate that nothing in this machine runs. Pure, so callers can fixture it."""
     wf = (workflow if workflow is not None else
           "\n".join(p.read_text(encoding="utf-8") for p in sorted(WORKFLOW_DIR.glob("*.yml"))))
-    rt = ROUTINE.read_text(encoding="utf-8") if routine is None else routine
+    if routine is None:
+        sys.path.insert(0, str(REPO_ROOT / "scripts" / "shared"))
+        from routine_parts import read_routine  # the routine and every part it opens, as one text
+        routine = read_routine(REPO_ROOT)
+    rt = routine
     if settings is None:
         settings = SETTINGS.read_text(encoding="utf-8") if SETTINGS.exists() else ""
     names = gates() if census is None else census
