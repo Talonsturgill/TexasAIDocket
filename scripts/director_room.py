@@ -120,10 +120,28 @@ def shots_of(plan: dict) -> list[dict]:
     return [sh for ln in lines_of(plan) for sh in ln.get("shots") or []]
 
 
+def placeholders(x, path: str = "") -> list[str]:
+    """Where a plan still holds a `TODO` string. scripts/velocity/build.py writes the plan's mechanical
+    fields and marks every creative choice it cannot know with TODO, so a skeleton never passes as a plan."""
+    if isinstance(x, str):
+        return [path or "."] if x.strip().startswith("TODO") else []
+    if isinstance(x, dict):
+        return [p for k, v in x.items() if not (path == "" and k == "room")
+                for p in placeholders(v, f"{path}.{k}" if path else str(k))]
+    if isinstance(x, list):
+        return [p for i, v in enumerate(x) for p in placeholders(v, f"{path}[{i}]")]
+    return []
+
+
 def plan_problems(plan: dict, script: str | None = None) -> list[tuple[str, str]]:
     """Hard fails readable off the scene plan, as (playbook rule id, why)."""
     out: list[tuple[str, str]] = []
     bad = lambda rule, why: out.append((rule, why))  # noqa: E731
+
+    todo = placeholders(plan)
+    if todo:
+        bad("P1", f"the plan still holds {len(todo)} TODO placeholder(s), first at {', '.join(todo[:3])}: "
+                  "the director decides every one")
 
     for k, rule in (("proposition", "S1"), ("payoff_frame", "S1"), ("hook_question", "H5")):
         if len((plan.get(k) or "").split()) < 4:
