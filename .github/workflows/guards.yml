@@ -353,6 +353,15 @@ jobs:
           miss=[(f,n) for f,n,t in need if n not in t];
           assert not bad and not miss, (bad, miss); print('fresh velocity director rounds ok')"
 
+      - name: Velocity faces are looked at full size and a torn or blurry face always blocks
+        run: >-
+          python3 -c "import pathlib, sys; sys.path.insert(0, 'scripts/velocity'); import velocity;
+          g=pathlib.Path('scripts/video_gate.py').read_text(); r=pathlib.Path('.claude/agents/velocity-reviewer.md').read_text();
+          a=pathlib.Path('.claude/agents/velocity-post.md').read_text();
+          assert 'torn_or_blurry_face' in velocity.AI_TELLS and 'torn_or_blurry_face' in velocity.ALWAYS_BLOCKS;
+          assert 'scale=720:1280' in g and 'scale=360:640\"' not in g;
+          assert 'look at every face' in r and 'Faces are drawn crisp' in a; print('velocity faces ok')"
+
       # THE BRANCH BEING MERGEABLE, AND ONLY THE SELF-TEST CAN RUN HERE. The real check is
       # deliberately absent from this file and that is not an oversight: a `pull_request`
       # workflow runs against the pull request's MERGE REF, and GitHub cannot build one for a

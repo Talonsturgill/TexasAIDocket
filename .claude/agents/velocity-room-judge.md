@@ -13,7 +13,9 @@ and keep them; in later rounds read only what changed.
 **Each round, as judge.** Score the PLAN `<folder>/scene_plan.json` against section 8: yes or no with
 evidence (three words or more) for every hard fail and every scored item, citing rule ids. Read the
 animatic's sampled frames and contact sheet (`python3 scripts/video_gate.py frames <folder>/reel.mp4 --out
-<folder>/dailies`) beside the plan. Total the score. Pass needs zero hard fails and 85 or more.
+<folder>/dailies`) beside the plan: read the contact sheet, and open a frame at its full 720 by 1280 only
+where a face or eye looks blurred, smeared, doubled or torn, which is a hard fail to fix in the next round.
+Total the score. Pass needs zero hard fails and 85 or more.
 
 **Each round, as moderator.** Record the round in the plan's `room.rounds`: the critic's notes (merge
 duplicates, drop a note with no evidence), the director's responses, your scoring under `judge`, and your

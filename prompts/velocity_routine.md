@@ -156,7 +156,7 @@ story and its reason. A `blocked` platform is listed, never posted.
   (`moderator.fixed`), and that film ships.
 - **The final review**, one `velocity-reviewer`, two rounds at most. Its cut verdict is `ship` at the bar
   (85 for a passed plan, the released round's own score at the cap, as `video_gate.released_at_cap`
-  holds the upload to). In round two only `wrong_fact_on_screen` or `real_likeness_or_brand_mark` still
+  holds the upload to). In round two only `wrong_fact_on_screen`, `real_likeness_or_brand_mark` or `torn_or_blurry_face` still
   blocks a scene; any other tell is reported with the post. A wrong fact is fixed, never shipped.
 - **The sound and motion fix loop, three builds at most**, each a free rebuild from kept takes.
 - **Money.** `scripts/paid_outputs.py` counts every paid call before it is made, against the run's cap
