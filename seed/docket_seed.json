@@ -29177,5 +29177,195 @@
    }
   ],
   "last_verified": "2026-12-15"
+ },
+ {
+  "id": "tx-2026-0426",
+  "title": "Amazon tests delivery robots in Austin that carry packages from the van to the doorstep",
+  "summary": "Amazon says it is testing collaborative delivery robots in small scale experiments in Austin. The robots work alongside Delivery Associates and carry packages from delivery vehicles to customers' doorsteps. They come from RIVR, a physical AI and robotics company Amazon acquired earlier this year. Amazon Safety Ambassadors closely supervise the robots during testing, and customers who prefer not to receive deliveries involving robots can opt out by contacting customer service.",
+  "topic": "state-policy",
+  "decider": {
+   "name": "Amazon",
+   "type": "company"
+  },
+  "geography": {
+   "statewide": false,
+   "counties": [
+    "Travis"
+   ],
+   "on_ercot": null
+  },
+  "status": "decided",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-12-07",
+    "kind": "decided",
+    "note": "Date of Amazon's announcement of the Austin test"
+   }
+  ],
+  "public_access": {
+   "room": "contact_only",
+   "how": "A company's field test carries no comment window and no hearing. A customer in a test neighborhood who prefers not to receive deliveries involving robots can opt out through Amazon customer service.",
+   "url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+   "closes": null
+  },
+  "claims": [
+   {
+    "id": "tx-2026-0426-c1",
+    "text": "Amazon says it is testing the robots in real world environments through small scale experiments in Austin.",
+    "verbatim_quote": "We’re currently testing this technology in real world environments via small-scale experiments in Austin, Texas.",
+    "source_url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+    "source_title": "Amazon, Innovating the delivery experience with new, collaborative technology",
+    "source_type": "primary_corporate",
+    "fetched": "2026-12-16"
+   },
+   {
+    "id": "tx-2026-0426-c2",
+    "text": "The robots work alongside Delivery Associates and carry packages from delivery vehicles to customers' doorsteps.",
+    "verbatim_quote": "The robots work alongside Delivery Associates, carrying packages from delivery vehicles to customers' doorsteps.",
+    "source_url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+    "source_title": "Amazon, Innovating the delivery experience with new, collaborative technology",
+    "source_type": "primary_corporate",
+    "fetched": "2026-12-16"
+   },
+   {
+    "id": "tx-2026-0426-c3",
+    "text": "Amazon acquired RIVR, a physical AI and robotics company, earlier this year.",
+    "verbatim_quote": "Earlier this year, we acquired RIVR, a physical AI and robotics company focused on collaborative technology that can help with doorstep delivery.",
+    "source_url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+    "source_title": "Amazon, Innovating the delivery experience with new, collaborative technology",
+    "source_type": "primary_corporate",
+    "fetched": "2026-12-16"
+   },
+   {
+    "id": "tx-2026-0426-c4",
+    "text": "Amazon Safety Ambassadors closely supervise the robots during the evaluations.",
+    "verbatim_quote": "During these evaluations, this collaborative technology operates under the close supervision of Amazon Safety Ambassadors, who monitor the robot and ensure safety during testing.",
+    "source_url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+    "source_title": "Amazon, Innovating the delivery experience with new, collaborative technology",
+    "source_type": "primary_corporate",
+    "fetched": "2026-12-16"
+   },
+   {
+    "id": "tx-2026-0426-c5",
+    "text": "Customers who prefer not to receive robot deliveries during the tests can opt out through customer service.",
+    "verbatim_quote": "Customers who prefer not to receive deliveries involving robots during these tests can opt out by contacting our customer service team.",
+    "source_url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+    "source_title": "Amazon, Innovating the delivery experience with new, collaborative technology",
+    "source_type": "primary_corporate",
+    "fetched": "2026-12-16"
+   },
+   {
+    "id": "tx-2026-0426-c6",
+    "text": "Amazon says the work is in its early stages and it is too early to know what it will learn.",
+    "verbatim_quote": "While it is too early to know what we’ll ultimately learn, these exploratory efforts will build our understanding of how we can design collaborative technology to best support DAs and customers in the future.",
+    "source_url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+    "source_title": "Amazon, Innovating the delivery experience with new, collaborative technology",
+    "source_type": "primary_corporate",
+    "fetched": "2026-12-16"
+   }
+  ],
+  "last_verified": "2026-12-16",
+  "history": [
+   {
+    "date": "2026-12-16",
+    "note": "Admitted from Amazon's own announcement of the Austin test."
+   }
+  ]
+ },
+ {
+  "id": "tx-2026-0427",
+  "title": "Round Rock police end all use of Flock license plate reader cameras",
+  "summary": "Round Rock Police Chief Allen Banks discontinued all of the department's use of Flock Safety technology effective immediately, the city announced on December 3rd, 2026. The department has used automated license plate readers since 2010 and Flock since 2022. 30 of its 63 Flock cameras were funded through a grant from the Motor Vehicle Crime Prevention Authority, part of the Texas Department of Motor Vehicles. The chief cited the grant funded contract expiring, fewer participating agencies and license plate reader bills filed in the Legislature.",
+  "topic": "surveillance-and-policing",
+  "decider": {
+   "name": "Round Rock Police Department",
+   "type": "city"
+  },
+  "geography": {
+   "statewide": false,
+   "counties": [
+    "Williamson"
+   ],
+   "on_ercot": null
+  },
+  "status": "decided",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-12-03",
+    "kind": "decided",
+    "note": "Date of the city's announcement that use ends effective immediately"
+   }
+  ],
+  "public_access": {
+   "room": "contact_only",
+   "how": "The chief made the decision on his own authority, with no council vote and no comment window. A resident can raise license plate reader policy with the Round Rock City Council during public comment at a regular meeting.",
+   "url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+   "closes": null
+  },
+  "claims": [
+   {
+    "id": "tx-2026-0427-c1",
+    "text": "The Round Rock Police Department is discontinuing its use of Flock Safety technology effective immediately.",
+    "verbatim_quote": "The Round Rock Police Department is discontinuing its use of Flock Safety technology effective immediately following ongoing evaluation of the Department’s automated license plate reader (ALPR) program.",
+    "source_url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+    "source_title": "City of Round Rock, Round Rock Police Department discontinues use of Flock Safety technology",
+    "source_type": "primary_official",
+    "fetched": "2026-12-16"
+   },
+   {
+    "id": "tx-2026-0427-c2",
+    "text": "The department has used automated license plate reader technology since 2010.",
+    "verbatim_quote": "The Round Rock Police Department has used Automated License Plate Reader (ALPR) technology since 2010 to support public safety initiatives.",
+    "source_url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+    "source_title": "City of Round Rock, Round Rock Police Department discontinues use of Flock Safety technology",
+    "source_type": "primary_official",
+    "fetched": "2026-12-16"
+   },
+   {
+    "id": "tx-2026-0427-c3",
+    "text": "30 of the department's 63 Flock cameras were grant funded by the Motor Vehicle Crime Prevention Authority.",
+    "verbatim_quote": "30 of the 63 Flock ALPR cameras were funded through a grant from the Motor Vehicle Crime Prevention Authority, a division of the Texas Department of Motor Vehicles.",
+    "source_url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+    "source_title": "City of Round Rock, Round Rock Police Department discontinues use of Flock Safety technology",
+    "source_type": "primary_official",
+    "fetched": "2026-12-16"
+   },
+   {
+    "id": "tx-2026-0427-c4",
+    "text": "The chief cited the expiring grant funded contract, fewer participating agencies and bills filed in the Legislature.",
+    "verbatim_quote": "With the grant-funded contract expiring, a reduction in participating agencies, and multiple ALPR-related bills being filed in the state legislature, I have made the decision to discontinue all of the Department’s use of Flock Safety technology effective immediately.",
+    "source_url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+    "source_title": "City of Round Rock, Round Rock Police Department discontinues use of Flock Safety technology",
+    "source_type": "primary_official",
+    "fetched": "2026-12-16"
+   },
+   {
+    "id": "tx-2026-0427-c5",
+    "text": "The department has used Flock Safety technology since 2022.",
+    "verbatim_quote": "Since 2022, the Department has utilized technology from Flock Safety for our ALPR program.",
+    "source_url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+    "source_title": "City of Round Rock, Round Rock Police Department discontinues use of Flock Safety technology",
+    "source_type": "primary_official",
+    "fetched": "2026-12-16"
+   },
+   {
+    "id": "tx-2026-0427-c6",
+    "text": "The department's safeguards came to include a seven day data retention period.",
+    "verbatim_quote": "These measures have included routine audits, limited access, restrictive search protocols, and, ultimately, a seven-day data retention period.",
+    "source_url": "https://www.roundrocktexas.gov/news/round-rock-police-department-discontinues-use-of-flock-safety-technology/",
+    "source_title": "City of Round Rock, Round Rock Police Department discontinues use of Flock Safety technology",
+    "source_type": "primary_official",
+    "fetched": "2026-12-16"
+   }
+  ],
+  "last_verified": "2026-12-16",
+  "history": [
+   {
+    "date": "2026-12-16",
+    "note": "Admitted from the city's own release."
+   }
+  ]
  }
 ]

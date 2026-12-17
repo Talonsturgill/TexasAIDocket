@@ -2870,3 +2870,10 @@ and was read through `fetch_doc.py`.
 - **jacksboronewspapers.com answers 404** for the rescheduled hearing story cited by tx-2026-0269.
 - **Oncor's newsroom robots.txt did not answer** (RemoteDisconnected), read as refusing.
 - **ercot.com PDFs read cleanly through `fetch_doc`**, including the December 10th Batch Zero audit report.
+
+## 2026-12-16
+
+- **The Texas Register archive still redirects to the SOS homepage** (`/texreg/archive/December112026/index.html` and `December42026` return the same redirect page, and `/texas-register/html/current-issues` lands on `sos.texas.gov/redirect`). The only Register link on the page now points at an Appian portal (`texas-sos.appianportalsgov.com`) that renders in script. Second run in a row the Register sweep read nothing.
+- **`webapi.legistar.com` answered 403 to the project's agent on robots.txt and on matter, event and history records** for Laredo, Houston ISD, Austin and Dallas. Recorded as a measured boundary on tx-2026-0037, 0053, 0115 and 0116.
+- **texamericascenter.com answered 403 on its board agenda and resolution pages** while its robots.txt answered 200. Recorded on tx-2026-0314.
+- **The PUCT calendar RSS answered with `-L`**: 26 items, comment deadlines January 11th, January 22nd (Project 54233) and January 28th, 2027 (Project 60205, water and sewer rate filing package, out of scope).
