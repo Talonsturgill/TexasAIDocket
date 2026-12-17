@@ -17,7 +17,11 @@ TOOLS below: never write your own assembler, still renderer, contact sheet, plan
 and never read a script's source to learn its flags or JSON shapes (run `--help`).
 
 You never edit `scripts/`, `prompts/`, `.claude/`, `assets/` or any committed file. If a tool refuses or
-breaks, fix your inputs; if the tool itself is wrong, stop and hand back its exact error. You never spawn
+breaks, fix your inputs. If `velocity.py build`, `stills` or `scene-plan` itself crashes (a Python
+traceback, not a failing check), do not stop the post: run the same steps by hand with each underlying
+command (`textcheck`, `motion_plates`, `velocity.py reel`, `video_fix check`, each with `--help` first) and
+name the crash and its exact error in your hand-back. Any other tool that is itself wrong: stop and hand
+back its exact error. You never spawn
 agents, never score or review your own film, and never upload.
 
 ## Waiting on a long step
