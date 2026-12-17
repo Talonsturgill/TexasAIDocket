@@ -581,13 +581,14 @@ def self_test() -> int:
 
         # a rerun with everything claimed sends nothing
         recs = [{"identity": identity(ed, k.partition("-")[0], int(k.partition("-")[2] or 0)),
-                 "result": {"state": "SCHEDULED", "request_id": "r"}} for k in ms]
+                 "result": {"state": "SCHEDULED", "request_id": "r"}} for k in sorted(ms)]
+        tg = [x for k, x in zip(sorted(ms), recs) if k == "telegram"]
         r2 = Runner()
         code2, text2 = publish(ed, d, None, "held", runner=r2, records=recs, run_dir=run, pin_fn=fake_pin)
         ok("a rerun sends nothing already claimed", code2 == 0 and not [c for c in r2.calls if "upload" in c], text2)
-        # one X extra claimed, the rest sent
+        # Telegram claimed, the rest sent (named, since a folder lists in no fixed order)
         r3 = Runner()
-        publish(ed, d, None, "held", runner=r3, records=[recs[0]], run_dir=run, pin_fn=fake_pin)
+        publish(ed, d, None, "held", runner=r3, records=tg, run_dir=run, pin_fn=fake_pin)
         sent = [Path(c[c.index("--manifest") + 1]).stem for c in r3.calls if "upload" in c and "--dry-run" not in c]
         ok("a claimed post is skipped and the others still go", "telegram" not in sent and len(sent) == 9, sent)
 
