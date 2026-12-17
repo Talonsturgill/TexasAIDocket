@@ -130,8 +130,13 @@ already has a kept take (`velocity.py takes`) or fold lines; the film still buil
   subject fills a third to two thirds of the frame; faces, type and the action stay between y 240 and
   1000. Labels 1 to 4 words, at least 48 px; key numbers at least 90 px. A visible change at least every
   3 s; the last scene keeps moving through its payoff hold. The first frame is already moving.
+- Faces are drawn crisp, as flat vector shapes: each eye a solid shape at least 8 px across at 1080 wide,
+  lids and mouth as clean ink strokes, the whole head one group that moves together. Never a blur, filter,
+  shadow blur or soft mask on a person, never a face from a bitmap scaled up, never a mesh or warp that
+  stretches a face as it turns. A face too small to keep its eyes sharp is drawn without features
+  (December 17th, 2026: blurred, torn faces reached LinkedIn and LinkedIn tagged the post).
 - Maps are drawn as code through TXGeo, never asked of an image model.
-- The AI tells the review refuses: warped or garbled text, a generic AI face, broken hands or anatomy,
+- The AI tells the review refuses: warped or garbled text, a generic AI face, a torn or blurry face or eye, broken hands or anatomy,
   uncanny motion, a filler picture, a stock or template look, a text card standing in for a scene, a real
   likeness or brand mark, a wrong fact on screen.
 - `hero.png` (1080 by 1350, under 5 MB) is its own drawing of the signature moment, not a scene reused.

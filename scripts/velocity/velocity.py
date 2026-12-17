@@ -102,13 +102,15 @@ SENTENCE_WORDS = 16       # playbook S4, one new fact per sentence; a caption pa
 # independent reviewer looks at most REVIEW_ROUNDS times; after the last round only a wrong fact on screen
 # or a real likeness still blocks a scene, and every other tell left is reported with the post.
 REVIEW_ROUNDS = 2
-ALWAYS_BLOCKS = ("wrong_fact_on_screen", "real_likeness_or_brand_mark")
+# A torn, smeared, doubled or blurry face or eye blocks in every round (December 17th, 2026: T found the
+# day's Texas film on LinkedIn with blurred eyes and torn faces, and LinkedIn tagged it). Never a craft note.
+ALWAYS_BLOCKS = ("wrong_fact_on_screen", "real_likeness_or_brand_mark", "torn_or_blurry_face")
 HEADLINE_WORDS = 8
 KICKER_WORDS = 4
 NEAR_DUPLICATE = 6.0  # mean absolute difference, 0 to 255, of two 48x60 greyscale thumbnails
 AI_TELLS = ("warped_or_garbled_text", "generic_ai_face", "broken_anatomy_or_hands", "uncanny_motion",
             "filler_visual", "stock_or_template_look", "text_card_slide", "real_likeness_or_brand_mark",
-            "wrong_fact_on_screen")
+            "wrong_fact_on_screen", "torn_or_blurry_face")
 
 
 def depth_problems(platform: str, text) -> list[str]:
@@ -1173,6 +1175,9 @@ def self_test() -> int:
        review_problems({**r1, "round": REVIEW_ROUNDS}, 2) == [])
     ok("a wrong fact on screen blocks in every round",
        review_problems({**r1, "round": REVIEW_ROUNDS, "scenes": [{"n": 1, **clean}, {"n": 2, **fact}]}, 2) != [])
+    face = {"verdict": "redo", "ai_tells": ["torn_or_blurry_face"], "story_specific": True, "note": "eyes smeared"}
+    ok("a torn or blurry face blocks in every round, the last one too",
+       review_problems({**r1, "round": REVIEW_ROUNDS, "scenes": [{"n": 1, **clean}, {"n": 2, **face}]}, 2) != [])
     # The script's length is set before any take is paid for.
     long_rows = [{"n": i, "headline": "", "body": "Austin approved a new rule for data centers on Thursday night downtown."}
                  for i in range(1, 9)]
