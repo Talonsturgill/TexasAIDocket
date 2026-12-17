@@ -140,6 +140,9 @@ jobs:
           python3 scripts/platform_coverage.py self-test
           # A released deck is delivered the same night, Reel included (owner, December 16th, 2026).
           python3 scripts/deck_delivery.py self-test
+          # The deck's delivery in one command (December 17th, 2026): manifests, dry run, claims, uploads.
+          python3 scripts/deck_publish.py --self-test
+          grep -q 'deck_publish.py <edition> --dir' prompts/daily_routine.phase-19-20.md
           # Phase 20's checklist decided in code (December 17th, 2026), on a clean and a broken night.
           python3 scripts/nightly_check.py --self-test
 

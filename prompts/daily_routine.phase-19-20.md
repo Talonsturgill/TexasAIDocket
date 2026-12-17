@@ -92,25 +92,48 @@ places.
 ## PHASE 19b — DELIVER THE DECK AND ITS REEL TO EVERY PLATFORM (never skipped)
 
 Owner, December 16th, 2026: "I need for Texas to not skip its reel." And December 7th: "We don't
-skip days... ever." This phase is DAILY SOCIAL DELIVERY at the top of `prompts/daily_routine.md`, run now, in full,
-for the edition Phase 18 merged. It is not optional and it is not a lane that can be left out of a
+skip days... ever." This phase is DAILY SOCIAL DELIVERY, run now, in full, for the edition Phase
+18 merged. It is not optional and it is not a lane that can be left out of a
 long night. The December 15th run merged the Kodiak deck, wrote this draft and stopped, and the
 deck reached no platform. No step failed. That is the failure this phase exists to end.
 
-1. **Build the deck Reel** from the released slides and `copy.json` ("THE DECK REEL" above):
-   plates, `deck_reel.py`, the sound and motion check and the gate, looped the same night until it
-   passes. Reuse every voice take and beat already kept (`paid_outputs.py restore`), so a remake
-   pays for nothing twice.
-2. **Publish it** with `scripts/upload_post_rest.py`: the Reel to Instagram, Facebook and YouTube,
-   the PDF to LinkedIn, the photos to TikTok, and the edition to X, Bluesky, Pinterest and
-   Telegram under their own rules, with per-platform captions and same-platform pacing.
-3. **If the Reel truly cannot pass** after two failed checks on two builds (step 4 of the sound and
-   motion check), the photo carousel goes to Instagram and Facebook tonight and the Reel is
-   reported HELD with the gate's reasons. The day still ships. YouTube waits for the fixed Reel.
+Delivery is commands, not a read. `scripts/deck_publish.py` writes every manifest and runs every
+upload through `scripts/upload_post_rest.py`, whose caption gate, story rule, pacing and durable
+claims enforce DAILY SOCIAL DELIVERY's rules in code, so this phase does not read the top of
+`prompts/daily_routine.md` or older manifests to learn the shapes. Use `D=out/<edition>/reel` and
+`R=runs/carousel/<edition>`.
+
+1. **Build the deck Reel** from the released slides and `copy.json` ("THE DECK REEL" and the sound
+   and motion check in `prompts/daily_routine.delivery-rules.md`), each build in its own folder:
+   `python3 scripts/carousel/reel_plates.py --slides-dir $R/slides --out-dir $D/plates`, then
+   `python3 scripts/deck_reel.py --out $D/build1/deck_reel.mp4 --pinterest-out $D/build1/deck_reel_pinterest.mp4 --copy $R/copy.json --plates-dir $D/plates --date <edition> <the released slide images in order> > $D/build1/reel.json`,
+   then `python3 scripts/video_fix.py check $D/build1/deck_reel.mp4 --facts $D/build1/reel.json --out $D/build1/fix.json`
+   and `python3 scripts/video_gate.py check $D/build1/deck_reel.mp4`. A refusal is fixed and built
+   again into `$D/build2` with `--fix $D/build1/fix.json`, looped the same night until it passes.
+   Reuse every voice take and beat already kept (`paid_outputs.py restore`), so a remake pays for
+   nothing twice.
+2. **Write `$D/social.json`**, the only words no released file has: three X posts (the main post,
+   then two extras, one of them naming a slide to carry), the Telegram alert, the Bluesky post, the
+   TikTok headline and the pin's title, description, alt text, hook and dek, plus the YouTube title
+   and description when the Reel posts. Its exact shape is at the top of `scripts/deck_publish.py`.
+   Write them from `$R/copy.json` and `$R/caption.txt`, link free, each under its platform's own
+   rules in `prompts/daily_routine.delivery-rules.md`.
+3. **Publish it with one command:**
+   `python3 scripts/deck_publish.py <edition> --dir $D --reel $D/buildN` when build N passed the
+   check and the gate, or, **if the Reel truly cannot pass** after two failed checks on two builds
+   (step 4 of the sound and motion check), `python3 scripts/deck_publish.py <edition> --dir $D --held "<the gate's reasons>"`.
+   It sends the Reel to Instagram, Facebook (its own music cleared copy) and YouTube, or, held, the
+   photo carousel to Instagram and Facebook tonight with YouTube waiting for the fixed Reel; the PDF
+   to LinkedIn, the photos to TikTok, the slides as a thread to X, the cover to Bluesky, the pin to
+   Pinterest and the slides to Telegram first, each dry run before any upload. Exit 1 names what is
+   still owed and why: fix that (usually a line of `social.json` the caption gate refused) and run
+   it again. A rerun never resends a claimed post. Only if the command itself breaks (a traceback,
+   not a refusal) deliver by hand under DAILY SOCIAL DELIVERY at the top of
+   `prompts/daily_routine.md`.
 4. **Catch up yesterday's deck.** `python3 scripts/deck_delivery.py owed` checks tonight's edition
    and the one released the day before. When it names yesterday's (a deck whose own run delivered
    nothing, as December 15th's), deliver it the same way, steps 1 to 3, with its own edition id and
-   its own run folder. Never further back.
+   its own folder (`out/<that edition>/reel`). Never further back.
 5. **Prove it.** Run `python3 scripts/deck_delivery.py owed` until it exits 0. Exit 5 names the
    edition and the platforms still owed: go back and post them. Exit 6 means it could not read the
    release or the delivery state: run it again and report it. The Stop hook refuses to end the run
