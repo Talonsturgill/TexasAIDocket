@@ -7513,6 +7513,72 @@ contact-hardening shadow the key already casts, before changing either.
 - `story_and_stakes` lowest on 4 of 5. Selection and copy, the routine's prompt (`research-story-texas-stake-thin`).
 - "object in a void" 3 runs, 6 rounds; "dead or empty region" 3, 5. Composition, under the art director's reading.
 
+## 2026-12-17, the thirty-second weekly machine pass (Texas Machine Fix routine). One digest fix, one kit lift, five proposals
+
+Digest: `out/2026-12-17/week_digest.md`, three shipped runs (2026-12-11, 2026-12-15, 2026-12-16). `machine_due.py` was
+due on three repeat offenders met since the 2026-12-11 pass: deck-reel-cannot-clear-the-room, kit-person-reads-as-
+mannequin-within-two-metres and art-preflight-has-no-cap-route.
+
+### Shipped in lane
+
+- **The digest read one run of three.** Nos. 101 and 102 shipped their judges' cards as `score-<lens>.json` beside
+  `score.json` with no `scores/` history, and `week_digest.py` read only `scores/`, so the digest as computed for this
+  pass drew every theme and every ranked defect from 2026-12-11 and said nothing about the other two. It now reads the
+  final cards when there is no history and names those runs FINAL ROUND ONLY (and a run with no card at all NO JUDGE
+  CARDS). Read again, "primitive or low-poly model where a kit model belongs" is 3 runs of 3 (5 rounds), "no contact"
+  3 of 3 (4), "largest object unmodelled" 3 of 3 (3) and "type sitting on the art" 3 of 3 (3), where the computed digest
+  had each at 1 of 3.
+- **Kit sedan nose**, `assets/js/kit/vehicles.js`, at no. 102's cover's named fix (round 3 craft: "a low-poly box with
+  a flat black grille slab ... Model a chamfered bumper and split grille"). The slab is replaced by a framed upper slot
+  under a chrome strip, a body colour bumper band with a chamfered crease, a framed lower intake with a dark cavity,
+  slats, fins and the plate, corner vents and a black lip, each panel seated on the nose's slope.
+  `scripts/carousel/kit_sedan_nose_check.mjs` proves split, recess, framing and lamp names on five builds and goes red
+  on HEAD's source. Proof: `examples/kit/build.py --family vehicles --names sedan` through the engine, plus a replay of
+  no. 102's own `slide-01.html` (`out/2026-12-17/tmp/replay/render/`); `examples/kit/sizes.py` 151 of 151.
+
+### 1. PROPOSAL, for a maintainer: ship the panel's round history (`prompts/daily_routine.phase-16-18.md`, human)
+
+Phase 16's "Copy artifacts to `runs/carousel/<date>/`" stopped carrying `scores/` from 2026-12-15, so the shipped run
+keeps only its last round's cards. The digest now SAYS so, but one round can't show a theme every round named, which is
+the brief's test for a defect the run's repairs could not reach. Suggested: name `scores/r<N>/score-<lens>.json` (each
+round's three cards, copied as the round closes) in the copy list, or have `scripts/carousel/panel.py` archive each
+round's cards into `out/<date>/scores/r<N>/` so a wholesale copy carries them.
+
+### 2. PROPOSAL, for a maintainer: run kit_sedan_nose_check in CI (`.github/workflows/guards.yml`, human)
+
+`node scripts/carousel/kit_sedan_nose_check.mjs --self-test` and the plain check, beside kit_catalog_check (2026-12-11
+item 1, still unwired). The LAMPS case guards a shipped deck: no. 102's slide 1 throws unless it finds two lamp meshes
+by name.
+
+### 3. PROPOSAL, for a maintainer: the deck Reel can't clear the room (`scripts/deck_reel.py`, `daily` lane)
+
+Queue deck-reel-cannot-clear-the-room, repeat 2, held 2026-12-15 and 2026-12-16. The fix (per-slide cut points,
+transition type, clip offsets and sfx cues from the sealed plan) is in `scripts/deck_reel.py`, which the `upgrade` lane
+does not own, and it is a larger build than one bounded change. It belongs to the next maintainer or Machine Fix session
+that may write `daily` files.
+
+### 4. PROPOSAL, for a maintainer: the slide artist rigs txMotion before hand-back (`.claude/agents/carousel-slide-artist.md`)
+
+Queue released-slides-carry-no-motion-rig, met 2026-12-16 (no. 102 slides 01, 04, 06 and 09 unrigged). The brief should
+ask for `window.txMotion` keyed to the slide's voice line, seconds from `deck_reel.plan()`, rendered at plate size with a
+frozen shadow map, under the contract in `scripts/carousel/motion_plates.py`'s docstring. `.claude/` is unreachable
+unattended.
+
+### 5. PROPOSAL, still waiting on a ruling: art_preflight's cap route
+
+Queue art-preflight-has-no-cap-route, repeat 3, met 2026-12-16 (no. 102, four director rounds on frame 4 and hand
+rebinds after every later repair). Writing an `accept` without a director's reading is the loosening the 2026-11-26 and
+2026-12-09 escalations refused; it still needs the owner's ruling (2026-12-09 item 3).
+
+### Deferred, with the digest's counts
+
+- kit-person-reads-as-mannequin-within-two-metres, repeat 14, met by no. 101 frame 2 and no. 102 frame 5 (all three
+  rounds each). The 2026-12-16 judge's named fix is "model the shirt folds and hair", the face and hair near detail level
+  every pass since 2026-10-26 has called a larger build than one bounded change. This pass's artwork slot went to the
+  sedan, a model fix the judge spelled out part by part on a cover. First artwork item for the next pass.
+- "no contact" 3 runs, 4 rounds: `assets/js/txthree.js`, 2026-12-11 item 3 stands.
+- "type sitting on or fighting the art" 3 runs, 3 rounds: `assets/js/txlook.js`, human, 2026-12-08 item 2 stands.
+
 ---
 
 ## 2026-12-17, Texas Machine Fix: three `check-` fixes ready for a maintainer (`human` files)
