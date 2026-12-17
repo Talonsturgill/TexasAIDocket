@@ -1,0 +1,81 @@
+{
+  "lens": "craft",
+  "round": 3,
+  "carousel_no": 102,
+  "date": "2026-12-16",
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.5,
+      "why": "Read frame by frame from render/ at 2160x2700. Five frames clear the bar. Slide 1: the Falcon head and panel run off the top and left edges, the dusk-gold lens is the only warm point, there is a raking coral key on the limestone ranch house, and the type sits in sky the pole leaves open. Slide 4: seven bead-textured bars with soft shoulders and cast shadows, six ghost bars fading toward the far curb and the pole shadow lying across the paint, so 'kept, then gone' reads with the type covered. Slide 6: a dark lens holding the sky's reflection, the three reasons hung as physical signs from pole clamps, and a defocused street behind. Slide 8: a 6 m speckled-granite 5 with a lit side face against the lit Capitol dome. Slide 9: the city limit sign, the dark near pole and one small accent lens down the road. Four frames hold the score down. Slide 3 is a thin violet tray of 63 tiny heads floating in a flat violet field. The camera bodies are about 20 px dots, and the top 38% of the frame is empty gradient behind the type. That is the 4 descriptor's 'objects floating in a flat gradient' and a slab in a void. Slide 5's upper 40% is an untextured electric-violet wall. The man is a low-detail figure with a plastic shirt and blocky hair, and the lit lens he is meant to be looking at is about 30 px, lost under the oak canopy. Slide 2's subject is the road, but about 55% of the frame is a uniform magenta ground carpet. The pole is about 400 px tall and its beam is a flat 2D wedge, not a light cone. Slide 7's relief (limestone escarpment against red clay, fluted Round Rock column, shadows falling one way) holds only the upper 55%, and the type sits on the flat violet surround. Smaller defects across the deck: the sedan on slides 1 and 4 is a low-poly box with flat lamp blocks and no headlamp spill on the asphalt, and slide 4 has visible dark blur patches behind the kicker, counter and footer. Strong overall, with more than one frame leaning on a void or a primitive, so 7.5 and not 8."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.0,
+      "why": "This is a bespoke deck and the spine holds. Every frame uses the same violet-over-rose tone, the same Fraunces headline, the same mono kicker, counter and claim footer, and the same texasaidocket.com site line. The accent means one thing throughout: it is a lit lens on 1, 2, 5 and 9 and is withheld on the dark lens of 6. The poles on 4 and 8 are unlit. The lens motif changes state across the deck: lit at the curb, counted on 3, dark up close on 6, one far lens still lit on 9. The silver sedan recurs on 1, 4, 5 and 9. Docked for two things. The two relief frames (3, 7) leave the street world for a flat violet void, though the storyboard declared the cut. Slide 3's brass plates are warm ochre close enough to the dusk gold that a reader could take them as the accent at feed size."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 8.0,
+      "why": "Every slide numeral traces. 2010 and 2022 trace to c53 and c56. Slide 2 draws 17 skip lines, 2010 to 2026, and the 2022 pill sits on the 13th. 63 and 30 trace to c54, and slide 3 draws 9x7 = 63 heads, with 3 brass plates in row 4 plus 27 in rows 5 to 7, which makes 30. Slide 4's 7 traces to c57 and c74, and I counted 7 fresh bars. Slide 8's 5 and December 4th trace to c70. Slide 7's labels match c67 and c68. Its 7 pins plus the Round Rock column and the capped Kyle pin match the list. The primary city release carries the core facts. KUT and the Tribune carry the parts no primary covers (c67 to c71, c76), and each is attributed in the type ('KUT reports', 'The Tribune says'). Docked for one sentence on slide 5: 'The chief's statement doesn't mention the case' is an absence the deck asserts with no claim id behind it, which is looser than the claims file."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.5,
+      "why": "A Texan learns what happened (all Flock use ended effective immediately), who decided (Chief Allen Banks), where (Round Rock, with seven neighbours mapped) and why (his three reasons on slide 6). The next venue is named: five bills, one from Rep. Bucy, ahead of January. The close is a question ('who should decide') with no session date, no bill number and nothing a reader can do, so the stake past the city limit stays general."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 8.0,
+      "why": "The cover's question ('Why did it switch Flock off?') is paid on slide 6 with the chief's own reasons, and the deck then widens from curb to county to Capitol to city limit. The close lands on the far lit lens. Slide 5, the reporter's-car case, sits between the memory and the answer as a detour the chief's statement does not touch. It could move without loss."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.0,
+      "why": "Clean, dated and attributed, with no boosterism and no doom. But slide 7's kicker spells it 'The neighbours', which no Texan would write. Disclaimer lines also stack up across slides 2, 5, 8 and 9 ('The spacing between them is illustrative', 'The man pictured is not the reporter', 'not a real monument', 'drawn to illustrate'), and they read like a compliance layer, not a person."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 8.0,
+      "why": "The preflight distinct_from_recent field records the last three decks as a truck cab and interstate (Dec 15), grass, smoke and a helicopter (Dec 11) and courtroom paper and brass (Dec 9). This deck's suburban curb at dusk, solar poles, thermoplastic paint, county relief and granite numeral are a fresh world. Its familiar move: watch tone again a week after the Dec 9 watch deck, and a granite-numeral type-as-object frame of a kind the engine has used before."
+    }
+  ],
+  "weighted_score": 7.71,
+  "hard_fails": [],
+  "ship": true,
+  "one_sentence_fix": "Rebuild slide 3 as a low, raking three-quarter view of the camera tray on a real material (anodised plate on concrete), bleeding off the bottom and both sides so the heads are large enough to read as Falcons, with the coral key glancing off the 30 brass plates. The deck's central count currently sits as small icons on a slab in a flat violet void.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 3,
+      "problem": "63 tiny heads (camera bodies about 20 px) on a thin tray floating in a flat violet gradient, and the top 38% of the frame is empty field behind the type. This is a slab in a void, and the brass plates read as ochre bars, not metal.",
+      "fix": "Drop the camera to about 35 degrees and crop so the tray bleeds off the bottom, left and right edges, with the rows receding. Set it on a concrete or asphalt ground with a contact shadow, and rake the coral key from the left so each brass plate carries a specular edge."
+    },
+    {
+      "slide": 5,
+      "problem": "The upper 40% is an untextured electric-violet wall. The man is a low-detail figure (plastic shirt, blocky hair), and the lit lens he faces is about 30 px, buried in the oak canopy.",
+      "fix": "Push the camera in so the window frame fills the width and the wall shrinks to a textured strip with a cabinet edge. Move the Falcon pole clear of the canopy against open sky so the lit lens reads at 432 px, and model the shirt folds and hair."
+    },
+    {
+      "slide": 2,
+      "problem": "A uniform magenta ground carpet covers about 55% of the frame. The pole at the 2022 line is about 400 px tall, and its beam is a flat 2D wedge, not a light cone.",
+      "fix": "Lower the camera so the road fills more of the frame and the field recedes into haze. Bring the pole forward to stand at least a third of the frame height, and replace the wedge with a volumetric cone that falls off on the asphalt."
+    },
+    {
+      "slide": 7,
+      "problem": "The relief holds only the upper 55%. The type block sits on a flat violet surround with no relief under it, and the rivers are flat blue strokes.",
+      "fix": "Scale the four-county relief up about 25% so it bleeds off the top and both sides and runs under the headline as a darker graded edge. Give the rivers a cut channel with a lit bank."
+    },
+    {
+      "slide": 1,
+      "problem": "The passing sedan is a low-poly box with a flat black grille slab and no headlamp spill, and the yellow-green parkway grass competes with the lens as the warm point.",
+      "fix": "Model a chamfered bumper and split grille, lay a cool headlamp pool on the lane ahead, and pull the grass saturation down one step."
+    }
+  ]
+}
