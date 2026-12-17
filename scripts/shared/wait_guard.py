@@ -51,6 +51,10 @@ FOR_SEQ = re.compile(
     r"\s*;?\s*do\b(.*?)\bdone\b", re.S)
 OPEN_LOOP = re.compile(r"\b(while|until)\b(.*?)\bdo\b(.*?)\bdone\b", re.S)
 TIMEOUT = re.compile(r"\btimeout\s+(?:-\S+\s+)*(\d+(?:\.\d+)?)([smh]?)\b")
+# scripts/shared/wait_for.py blocks until files land, up to --timeout seconds (540 by default).
+# That is right for the main session, whose cache lives an hour, and too long for a helper.
+WAIT_FOR = re.compile(r"\bwait_for\.py\b(?![^;&|]*--(?:help|self-test))([^;&|]*)")
+WAIT_FOR_T = re.compile(r"--timeout[\s=]+(\d+(?:\.\d+)?)")
 
 HOW = ("Start the long step with the Bash tool's `run_in_background: true`, then check on it with a "
        "separate call such as `sleep 240; tail -5 <its output file>`, as many times as it needs. "
@@ -92,6 +96,9 @@ def idle_seconds(cmd: str) -> float:
             bound = min((_secs(n, u) for n, u in t), default=None)
             total += float("inf") if bound is None else bound
             rest = rest.replace(m.group(0), " ")
+    for m in WAIT_FOR.finditer(rest):
+        t = WAIT_FOR_T.search(m.group(1))
+        total += float(t.group(1)) if t else 540.0
     return total + _sleeps(rest)
 
 
@@ -166,7 +173,15 @@ def self_test() -> int:
        b("python3 scripts/velocity/velocity.py stills out/velocity/x --sheet") is None
        and b("python3 scripts/velocity/velocity.py scene-plan out/velocity/x") is None)
     ok("sleep 15m is denied", b("sleep 15m") is not None)
+    ok("wait_for.py at its default 540 seconds is denied in a helper",
+       b("python3 scripts/shared/wait_for.py out/a.json") is not None)
+    ok("wait_for.py --timeout 600 is denied in a helper",
+       b("python3 scripts/shared/wait_for.py out/a.json --timeout 600") is not None)
     # What it must let through.
+    ok("wait_for.py --timeout 240 passes in a helper",
+       b("python3 scripts/shared/wait_for.py out/a.json --timeout 240") is None)
+    ok("wait_for.py at 540 passes in the main session",
+       b("python3 scripts/shared/wait_for.py out/a.json --timeout 540", sub=False) is None)
     ok("sleep 240 then a look passes", b("sleep 240; tail -5 out.log") is None)
     ok("a 24-pass poll of 10s passes", b("for i in $(seq 1 24); do sleep 10; done") is None)
     ok("a brace loop of 20 x 10s passes", b("for i in {1..20}; do sleep 10; done") is None)

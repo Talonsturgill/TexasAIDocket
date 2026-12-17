@@ -308,6 +308,7 @@ jobs:
       - name: Wait guard hook self-test and registration (a helper never sleeps past 270 seconds)
         run: >-
           python3 scripts/shared/wait_guard.py --self-test &&
+          python3 scripts/shared/wait_for.py --self-test &&
           python3 -c "import json; d=json.load(open('.claude/settings.json'));
           hs=[h['command'] for m in d['hooks']['PreToolUse'] if m.get('matcher')=='Bash' for h in m['hooks']];
           assert any('wait_guard.py' in c for c in hs), hs;
