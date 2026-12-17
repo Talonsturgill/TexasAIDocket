@@ -34,10 +34,12 @@ connected Texas platform, fully autonomously with no human review step. That is 
 
 ## When it runs
 
-7 PM Central (`49 18 * * *` America/New_York). `velocity.py plan` targets tomorrow, the same three
-editions the 11 PM nightly deck run would otherwise make, and this run claims them first. If this run
-fails or runs short, the nightly lane and its `paid_outputs.py verify` owed check make whatever is still
-missing that same night.
+Inside the 11 PM Central nightly deck run (owner, December 16th, 2026: velocity lives inside the Texas
+routine). The separate Texas Velocity routine is switched off. The deck run's Velocity lane in
+`prompts/daily_routine.md` follows this file from Phase 1 on, with two changes: Phase 0 is skipped (the
+deck run is already on its branch and awake), and Phase 1 runs in one fresh `general-purpose` agent
+rather than the deck session, whose context is far larger by then. If this file is ever run on its own,
+it is exactly as below and `velocity.py plan` targets tomorrow.
 
 ## Phase 0, wake
 
@@ -57,7 +59,7 @@ missing that same night.
    entries, reconcile them and end the run.
 5. `python3 scripts/paid_outputs.py start --date $DAY` names the run, so its spend caps count from zero.
 
-## Phase 1, one research pass for all three (this session, no agent)
+## Phase 1, one research pass for all three (one agent when the deck run holds it, else this session)
 
 About fifteen searches and reads, no panel. The freshest Texas AI stories of the last 72 hours (news,
 filings, votes, money, launches, lawsuits, outages, people), primary sources first.
