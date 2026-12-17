@@ -161,6 +161,12 @@ jobs:
           # clone, and proves a failed push never fails the run.
           python3 scripts/shared/checkpoint.py --self-test
 
+      - name: A slide artist's look is one render and one picture with both sizes
+        # The Dec 16 deck spent $62 of $165 on slide artists that opened each render five or six
+        # times. artist_look.py renders, runs both gates and writes the frame and its 432 px copy
+        # as one image; this proves the sheet holds both sizes.
+        run: python3 scripts/carousel/artist_look.py --self-test
+
       - name: Ownership self-test (prove the gate can go red)
         run: python3 scripts/shared/ownership_check.py --self-test
 
@@ -268,6 +274,14 @@ jobs:
 
       - name: Every agent, setting and instruction file is on Opus 5.5 at medium
         run: python3 scripts/shared/model_pin.py
+
+      - name: The run compacts near 400K, not at 1M
+        # Every call re-reads the whole context. A scheduled run defaults to a 1M window; the
+        # settings hold it at the 400K window Anthropic tunes for cost. This fails if that drifts.
+        run: >-
+          python3 -c "import json; d=json.load(open('.claude/settings.json'));
+          w=int(d['env']['CLAUDE_CODE_AUTO_COMPACT_WINDOW']);
+          assert 100000 <= w <= 400000 and d['autoCompactWindow'] == w, w; print('compact window', w)"
 
       - name: Model guard hook self-test (an Agent call on Fable, Sonnet or Haiku is denied)
         run: python3 scripts/shared/model_guard.py --self-test
