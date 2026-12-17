@@ -876,10 +876,25 @@ fresh track and its planned slots. Post 1 is the morning post, 2 midday, 3 eveni
 platform (`VELOCITY_WINDOWS` in `scripts/post_windows.py`). Read
 `python3 scripts/upload_post_rest.py state --repository Talonsturgill/TexasAIDocket --edition-id <id>`
 for each first: a post that already has entries is reconciled only, never built or posted again.
-**The Texas Velocity routine makes these first (owner, December 10th, 2026).** Its own routine
-runs `prompts/velocity_routine.md` at 7 PM Central and claims tomorrow's three before this run
-wakes. When all three already have entries, this lane reconciles them and ends: no scout, no
-agents, no render. It builds only an edition still missing, so a day is never skipped.
+**This run makes all three, every night (owner, December 16th, 2026, by voice: velocity lives inside
+the Texas routine, "just like the Alaska one").** The separate Texas Velocity routine is switched off
+and nothing else makes these posts. When all three already have entries (a person queued them), this
+lane reconciles them and ends: no scout, no agents, no render. Otherwise it builds every edition still
+missing, so a day is never skipped. The lane is never cut for time, budget or "what this run has left":
+the December 15th run ended before it and nothing posted. The Stop hook
+(`.claude/hooks/delivery_owed.py`) refuses this run's end while `velocity.py owed` lists a missing edition.
+**Lean, because a week of posting must fit the owner's weekly limit (December 16th, 2026).** By here
+this session's own context is several hundred thousand tokens, and every turn it takes rereads it. So
+the main session only routes: it runs `plan`, `recent` and `owed`, spawns the agents and reads their
+short reports. In this run, `prompts/velocity_routine.md` Phase 1 (one research pass) runs in one fresh
+`general-purpose` agent, not in this session: hand it that file's path, Phase 1 by name and the output of
+`velocity.py recent --days 7`, and it returns only three picks, each with its sources, `stakes`, `who` and
+`source_date`. Each post's making, room and review stay in the four `velocity-*` agents per
+`prompts/velocity_routine.md`, whose files hold the doctrine so nobody pastes this section into a brief.
+The main session never reads a render log, a frame or a transcript itself. Review stays inside the
+caps above (three room rounds, two picture rounds) and at no more than a tenth of the lane's spend.
+**Cost is a target, never a stop.** No step in this run aborts, skips or throws away finished work for
+cost. Everything paid for is kept and posted.
 
 **1. One research pass serves all three posts.** Keep tokens lean: one scout pass, about fifteen
 searches and reads, no panel. Find the freshest, most relevant Texas AI stories of the last 72 hours
