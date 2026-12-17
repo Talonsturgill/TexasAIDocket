@@ -851,7 +851,7 @@ export function install(K, THREE, TXT) {
   K.define('sedan', {
     size: [2.05, 1.44, 4.88],
     options: { seed: 1, color: null, metallic: null },
-    note: 'Mid-size four-door sedan, 4.88 m. Seeded paint from a realistic palette.',
+    note: 'Mid-size four-door sedan, 4.88 m. Seeded paint from a realistic palette. The nose holds a close head-on crop: a split grille (a framed upper slot under a chrome strip between the lamps, a framed lower intake with a dark cavity, slats and fins, the plate on its face and corner vents), a chamfered crease across the body colour bumper band and a black lip, every part seated on the nose\'s own slope. Lamp materials are v-lens, v-drl and v-amber for a deck that swaps them.',
     make(o, r) {
       const G = new THREE.Group(), P = seededPaint(r, o);
       const L = 4.88, W = 1.84, hw = W / 2, zf = L / 2, zr = -L / 2, R = 0.335, fz = zf - 0.97, rz = fz - 2.82;
@@ -878,13 +878,83 @@ export function install(K, THREE, TXT) {
       seam(G, hw, 1.02, 0.3, 0.98, belt); seam(G, hw, -0.1, 0.28, -0.1, belt); seam(G, hw, -0.95, 0.3, -0.85, belt);
       handle(G, hw, 0.84, 0.1, P); handle(G, hw, 0.85, -0.78, P);
       mirror(G, hw, 0.95, 0.86, P, false);
-      // nose: grille, lamps; tail: lamps, plate, diffuser
-      const gr = RB(0.95, 0.2, 0.04, 0.05, M.satin()); gr.position.set(0, 0.5, nose(0, 0.5) + 0.005); G.add(gr);
-      box(0.6, 0.05, 0.03, M.chrome(), 0, 0.63, nose(0, 0.65) + 0.004, 0.02, G);
+      /* THE NOSE IS A BUMPER AND A SPLIT GRILLE, NOT A SLAB (weekly pass 2026-12-17). No. 102's cover
+       * (2026-12-16 slide 1), the round 3 craft judge's fifth ranked defect: "The passing sedan is a
+       * low-poly box with a flat black grille slab and no headlamp spill. FIX: Model a chamfered bumper
+       * and split grille." The grille was one satin box 0.95 x 0.2 m stood 4 cm off the nose, so a car
+       * coming at the camera showed a black rectangle and nothing behind it. Now the grille is split as
+       * a sedan's is: a slim upper opening between the lamps under a chrome top strip, the body colour
+       * bumper band across the middle carrying a chamfered crease (two facets, one lit, one shaded),
+       * and a wide lower intake whose framed opening is a dark cavity with slats and fins set back in
+       * it, the plate on its face, corner vents beside it and a chamfered black lip under it. Every
+       * panel sits on the nose's own slope, measured by `nose`, so nothing floats off the curve or
+       * sinks into it. Lamps, tail and everything else are unchanged. */
+      const onNose = (yb, yt) => {
+        // a group whose origin is on the nose surface at mid height, +z out of it, +y up its slope
+        // the nose is convex, so its chord runs inside it: the group stands out by the largest bulge
+        const zb = nose(0, yb), zt = nose(0, yt), g = new THREE.Group(), a = Math.atan2(zt - zb, yt - yb);
+        let lift = 0;
+        for (let k = 0; k <= 12; k++) { const t = k / 12, y = lerpN(yb, yt, t); lift = Math.max(lift, nose(0, y) - lerpN(zb, zt, t)); }
+        lift *= Math.cos(a);
+        g.position.set(0, (yb + yt) / 2 - lift * Math.sin(a), (zb + zt) / 2 + lift * Math.cos(a)); g.rotation.x = a; G.add(g);
+        return { g, h: Math.hypot(yt - yb, zt - zb) };
+      };
+      // the surrounds look like the satin trim and carry their own name, so a check can find an opening's frame
+      const frameM = K.mat('v-grille-frame', { color: 0x1d1f22, roughness: 0.4, metalness: 0.2 });
+      const ring = (shape, hole, depth, mat, bevel) => {
+        shape.holes.push(new THREE.Path(hole.getPoints(8).reverse()));
+        return new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: bevel,
+          bevelSize: bevel, bevelSegments: 2, curveSegments: 8 }), mat);
+      };
+      const trap = (wb, wt, h, r) => {          // a trapezoid, wider at the bottom, corners rounded
+        const sh = new THREE.Shape(), a = [[-wb / 2, -h / 2], [wb / 2, -h / 2], [wt / 2, h / 2], [-wt / 2, h / 2]];
+        a.forEach((q, i) => {
+          const pv = a[(i + 3) % 4], nx = a[(i + 1) % 4];
+          const into = (t, f) => [q[0] + (t[0] - q[0]) * f, q[1] + (t[1] - q[1]) * f];
+          const fa = r / Math.hypot(pv[0] - q[0], pv[1] - q[1]), fb = r / Math.hypot(nx[0] - q[0], nx[1] - q[1]);
+          const p0 = into(pv, fa), p1 = into(nx, fb);
+          if (i === 0) sh.moveTo(p0[0], p0[1]); else sh.lineTo(p0[0], p0[1]);
+          sh.quadraticCurveTo(q[0], q[1], p1[0], p1[1]);
+        });
+        sh.closePath(); return sh;
+      };
+      {   // upper grille, between the lamps
+        const { g } = onNose(0.6, 0.69), gw = 0.84, gh = 0.072;
+        box(gw - 0.01, gh - 0.008, 0.012, M.well(), 0, -gh / 2 + 0.004, 0.0, 0, g);
+        const fr = ring(PK.rrect(gw + 0.04, gh + 0.03, 0.02), PK.rrect(gw, gh, 0.012), 0.016, frameM, 0.006);
+        fr.position.z = -0.002; g.add(fr);
+        box(gw - 0.03, 0.01, 0.012, M.satin(), 0, -0.006, 0.01, 0.004, g);
+        box(gw + 0.02, 0.016, 0.016, M.chrome(), 0, gh / 2 + 0.006, 0.016, 0.006, g);
+      }
+      {   // the chamfered crease across the bumper band, body colour
+        const yc = 0.545, b = nose(0, yc), half = hw - 0.24;
+        G.add(sideExtrude([['m', b - 0.06, yc - 0.035], ['l', b + 0.024, yc - 0.004], ['l', b + 0.024, yc + 0.004], ['l', b - 0.06, yc + 0.03]],
+          half * 2, 0.008, P, { bevelSeg: 2, deform: (x, y, z) => {
+            const f = 1 - PK.sm((Math.abs(x) - (half - 0.2)) / 0.2);   // the crease dies into the corners
+            return [x, y, (b - 0.06) + (z - (b - 0.06)) * f - 0.01 * (1 - f)];
+          } }));
+      }
+      {   // lower intake: framed opening, dark cavity, slats and fins set back, plate on its face
+        const { g, h } = onNose(0.3, 0.47), wb = 1.24, wt = 1.02, ih = Math.min(h, 0.17) - 0.02;
+        box(wb - 0.04, ih - 0.006, 0.014, M.well(), 0, -ih / 2 + 0.003, 0.0, 0, g);
+        const fr = ring(trap(wb + 0.06, wt + 0.06, ih + 0.035, 0.03), trap(wb, wt, ih, 0.022), 0.026, frameM, 0.008);
+        fr.position.z = -0.004; g.add(fr);
+        for (let k = 1; k <= 3; k++) box(lerpN(wb, wt, k / 4) - 0.02, 0.008, 0.012, M.satin(), 0, -ih / 2 + k * ih / 4 - 0.004, 0.012, 0.003, g);
+        for (let k = -6; k <= 6; k++) box(0.006, ih - 0.012, 0.014, M.trim(), k * wt / 14, -ih / 2 + 0.006, 0.01, 0.002, g);
+        plate(g, 0.0, 0.036, 1);
+        for (const sx of [1, -1]) {      // corner vents, three chamfered slots stepping out with the bumper
+          for (let k = 0; k < 3; k++) box(0.11, 0.012, 0.014, M.satin(), sx * (wb / 2 + 0.05 + k * 0.004), -0.03 + k * 0.03, 0.0, 0.005, g);
+        }
+      }
+      {   // the lip: a black splitter under the intake with a 45 degree chamfered leading edge
+        const yl = 0.255, b = nose(0, yl + 0.02), half = hw - 0.3;
+        G.add(sideExtrude([['m', b - 0.14, yl], ['l', b + 0.012, yl], ['l', b - 0.018, yl + 0.03], ['l', b - 0.14, yl + 0.03]],
+          half * 2, 0.008, M.trim(), { bevelSeg: 2, deform: (x, y, z) => [x, y, z - 0.08 * Math.pow(Math.abs(x) / half, 4)] }));
+      }
       lamp(G, 0.34, 0.11, hw - 0.25, 0.66, nose, 'head');
       lamp(G, 0.36, 0.1, hw - 0.22, 0.85, tail, 'tail', -1);
       box(1.2, 0.08, 0.04, M.satin(), 0, 0.3, tail(0, 0.34) - 0.005, 0.02, G);
-      plate(G, 0.62, tail(0, 0.62) - 0.008, -1); plate(G, 0.4, nose(0, 0.4) + 0.008, 1);
+      plate(G, 0.62, tail(0, 0.62) - 0.008, -1);
       box(W - 0.3, 0.12, L - 1.0, M.frame(), 0, 0.14, 0, 0.02, G);
       axle(G, fz, R, 0.235, W - 0.24, 'five', M.alloy(), { rimR: 0.23 });
       axle(G, rz, R, 0.235, W - 0.24, 'five', M.alloy(), { rimR: 0.23 });

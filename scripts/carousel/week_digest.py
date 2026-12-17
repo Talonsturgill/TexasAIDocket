@@ -137,7 +137,41 @@ def cards(run: Path) -> list[dict]:
         rnd = int(m.group(1)) if m else (d.get("round") if _num(d.get("round")) else 0)
         lens = d.get("lens") or next((x for x in ("craft", "integrity", "reader") if x in f.name), "?")
         found.append({"round": int(rnd), "lens": str(lens), "card": d, "file": rel})
+    if not found:
+        found = final_cards(run)
     return sorted(found, key=lambda c: (c["round"], c["lens"]))
+
+
+# THE RUN THAT SHIPPED NO scores/ (weekly pass 2026-12-17). Nos. 101 and 102 (2026-12-15 and
+# 2026-12-16) shipped their three judges' cards only as score-craft.json, score-integrity.json and
+# score-reader.json beside score.json, with no scores/ history, and cards() read only scores/. The
+# digest for the week to 2026-12-17 then drew every theme, every ranked defect and every last fix from
+# 2026-12-11 alone, two of its three runs contributed nothing, and nothing said so: an empty run read
+# as a quiet one, the same silence the 2026-10-10 RANKED_KEYS entry closed for a key name. The final
+# cards are read when there is no history, their round is the card's own or score.json's `rounds`, and
+# every run read this way is NAMED in the digest, because one round of evidence can't show a theme the
+# run's repairs never reached.
+FINAL_CARDS = ("score-craft.json", "score-integrity.json", "score-reader.json")
+
+
+def final_cards(run: Path) -> list[dict]:
+    """The run's final judge cards when it shipped no round history, each marked final_only."""
+    try:
+        s = json.loads((run / "score.json").read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        s = {}
+    found = []
+    for name in FINAL_CARDS:
+        try:
+            d = json.loads((run / name).read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            continue
+        if not isinstance(d, dict) or not isinstance(d.get("criteria"), list):
+            continue
+        rnd = d.get("round") if _num(d.get("round")) else (s.get("rounds") if _num(s.get("rounds")) else 0)
+        lens = d.get("lens") or name[len("score-"):-len(".json")]
+        found.append({"round": int(rnd), "lens": str(lens), "card": d, "file": name, "final_only": True})
+    return found
 
 
 # THE RANKED LIST HAS HAD SIX NAMES (weekly pass 2026-10-10). `.claude/agents/carousel-scorer.md`
@@ -183,7 +217,7 @@ def art_text(card: dict) -> str:
 def digest(root: Path, date: str, days: int, queue_text: str) -> tuple[str, dict]:
     runs = run_dirs(root, date, days)
     rows, crit_vals, lowest, theme_hits = [], {}, {}, {t[0]: {} for t in THEMES}
-    hard, fixes, defects, unranked = [], [], [], []
+    hard, fixes, defects, unranked, final_only, no_cards = [], [], [], [], [], []
     for run in runs:
         try:
             s = json.loads((run / "score.json").read_text(encoding="utf-8"))
@@ -200,6 +234,10 @@ def digest(root: Path, date: str, days: int, queue_text: str) -> tuple[str, dict
                     lowest[k] = lowest.get(k, 0) + 1
         rows.append((run.name, s.get("weighted_score"), s.get("rounds"), crit))
         cs = cards(run)
+        if not cs:
+            no_cards.append(run.name)
+        elif all(c.get("final_only") for c in cs):
+            final_only.append(f"{run.name} (round {max(c['round'] for c in cs)} of {s.get('rounds')})")
         for c in cs:
             text = art_text(c["card"])
             for name, rx in THEME_RX:
@@ -233,6 +271,15 @@ def digest(root: Path, date: str, days: int, queue_text: str) -> tuple[str, dict
     L += ["", "| criterion | week mean | lowest on (runs) |", "|---|---|---|"]
     for k in sorted(crit_vals, key=lambda k: statistics.mean(crit_vals[k])):
         L.append(f"| {k} | {round(statistics.mean(crit_vals[k]), 2)} | {lowest.get(k, 0)} |")
+    if final_only or no_cards:
+        L += ["", "## Runs whose round history did not ship", ""]
+        if final_only:
+            L += ["**FINAL ROUND ONLY.** These runs shipped no `scores/` history, so their themes and "
+                  "ranked defects are read from the final cards and count one round each, however many "
+                  "rounds named them: " + ", ".join(final_only) + "."]
+        if no_cards:
+            L += ["**NO JUDGE CARDS.** These runs shipped no card the digest could read, so they add "
+                  "nothing to the themes below: " + ", ".join(no_cards) + "."]
     ranked = sorted(((name, hits) for name, hits in theme_hits.items() if hits),
                     key=lambda t: (-len(t[1]), -sum(len(r) for r in t[1].values()), t[0]))
     L += ["", "## The recurring themes, by how many runs named them", "",
@@ -263,7 +310,8 @@ def digest(root: Path, date: str, days: int, queue_text: str) -> tuple[str, dict
     data = {"runs": n, "themes": [{"theme": t, "runs": len(h), "rounds": sum(len(r) for r in h.values())}
                                   for t, h in ranked],
             "criteria_mean": {k: round(statistics.mean(v), 2) for k, v in crit_vals.items()},
-            "ranked_runs": len({d[0] for d in defects}), "unranked": unranked}
+            "ranked_runs": len({d[0] for d in defects}), "unranked": unranked,
+            "final_only": final_only, "no_cards": no_cards}
     return "\n".join(L), data
 
 
@@ -384,6 +432,36 @@ def self_test() -> int:
         ok("the flat layout's evidence shows its first and last round and only the last round's fix",
            "**2026-11-21, round 1**" in ft and "**2026-11-21, round 3**" in ft
            and "fix of round 3" in ft and "fix of round 1" not in ft.split("## Each judge")[1], ft[-900:])
+        # THE NO HISTORY REPLAY (2026-12-17): nos. 101 and 102 shipped score-craft.json beside
+        # score.json and no scores/, and the week's digest drew nothing from them and said nothing.
+        nh = root / "no-history"
+        (nh / "2026-12-15").mkdir(parents=True)
+        (nh / "2026-12-15" / "score.json").write_text(json.dumps({"weighted_score": 7.4, "rounds": 3}))
+        c = card("craft", None, "the observer is a mannequin", fix="push in on the observer")
+        c.pop("round"); c.pop("artwork_defects")
+        c["artwork_weakest_frames"] = [{"slide": 2, "problem": "the mannequin observer is cropped",
+                                        "fix": "drop the camera to the seat"}]
+        (nh / "2026-12-15" / "score-craft.json").write_text(json.dumps(c))
+        (nh / "2026-12-16").mkdir(parents=True)
+        (nh / "2026-12-16" / "score.json").write_text(json.dumps({"weighted_score": 7.6, "rounds": 3}))
+        nt, nd = digest(nh, "2026-12-16", 7, "")
+        ok("a run with no scores/ is read from its final cards: ranked defect, fix and its last round",
+           "**2026-12-15, round 3**" in nt and "slide 2: the mannequin observer is cropped" in nt
+           and "2026-12-15 r3 craft: push in on the observer" in nt and nd["ranked_runs"] == 1, nt[-1200:])
+        ok("...and it is NAMED as final round only, so one round of evidence is never read as the run's",
+           "FINAL ROUND ONLY" in nt and nd["final_only"] == ["2026-12-15 (round 3 of 3)"], str(nd["final_only"]))
+        ok("a run with no card at all is NAMED, never a quiet week",
+           "NO JUDGE CARDS" in nt and nd["no_cards"] == ["2026-12-16"], str(nd["no_cards"]))
+        global final_cards
+        keep, final_cards = final_cards, (lambda run: [])          # the HEAD reader: scores/ only
+        try:
+            ht, hd = digest(nh, "2026-12-16", 7, "")
+        finally:
+            final_cards = keep
+        ok("...and the HEAD reader (scores/ only) drew nothing from the same run and said nothing, so this "
+           "case can go red", hd["ranked_runs"] == 0 and "UNRANKED" not in ht and "mannequin" not in ht, ht[-600:])
+        ok("a run that ships scores/ never falls back to its final cards",
+           not any(c.get("final_only") for c in cards(fl / "2026-11-21")))
         e, _ = digest(root, "2026-08-01", 7, "")
         ok("an empty week says so rather than failing", "0 shipped run(s)" in e and "none matched" in e)
     live, _ = digest(RUNS, "2026-10-02", 7, "")
@@ -393,6 +471,9 @@ def self_test() -> int:
     _, lw = digest(RUNS, "2026-10-09", 7, "")
     ok("the week of October 9th has a ranked list from every run it scored", lw["ranked_runs"] == lw["runs"]
        and not lw["unranked"], f"{lw['ranked_runs']} of {lw['runs']}, unranked {lw['unranked']}")
+    _, lk = digest(RUNS, "2026-12-16", 7, "")
+    ok("the live week of 2026-12-16 reads all three runs' craft cards", lk["ranked_runs"] == lk["runs"] == 3
+       and not lk["no_cards"], f"{lk['ranked_runs']} of {lk['runs']}, final only {lk['final_only']}")
     print("\nweek_digest self-test: " + ("all passed" if not bad else f"{bad} FAILED"))
     return 1 if bad else 0
 
