@@ -1521,6 +1521,10 @@ copywriter `out/<date>/copy.json`, the art director `out/<date>/art_review.r<rou
 scorers `out/<date>/score-<lens>.json`. Slide artists hand back their seven lines and put anything
 longer in `out/<date>/work/notes-NN.md`.
 
+If an agent returns and its file is not there or does not parse, send that same agent back once with
+the path and the words "write your return to this file". If it is still missing, save the agent's
+hand-back to that path yourself and carry on. A missing file never stops or restarts the run.
+
 **12. THESE ROUTINES DRAFT ONLY AND NEVER SEND.**
 
 **13. NO EMPTY RUNS. EVER.** The deliverable is an updated record and a deck. A run that ends
