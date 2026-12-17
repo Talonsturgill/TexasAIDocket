@@ -1505,6 +1505,26 @@ subagent runs", has the measurement and the owner's decision. **A subagent is a 
 whether or not anything has failed. There is no phase where spawning more agents is the answer to
 a problem.
 
+**11b. EVERY AGENT WRITES ITS RETURN TO A FILE AND HANDS BACK A FEW LINES (2026-12-17, cost).** Each
+agent's definition ends with WHERE YOUR RETURN GOES: it writes its whole report to the `out_file` you
+name in its spawn prompt, or to the default it names, and hands back about 600 characters. **Name
+`out_file` in every spawn prompt.** Never paste an agent's report into a file yourself, and never ask an
+agent to repeat its report in the hand-back. On December 16th the hand-backs were a quarter of
+everything this session carried, about 600,000 characters re-read on every later call, and the scorers',
+the fact-checker's and the copywriter's JSON was pasted a second time to save it to disk. When you need
+a detail, read only that: a `python3 -c` that prints the fields, or the part of the file. Hand the next
+agent the path, never the text. The defaults: scouts `out/<date>/scouts/<beat>.json`, the fact-checker
+`out/<date>/claims.json`, treatment directors `out/<date>/treatments/<lens>.json`, caption directors
+`out/<date>/captions/<move>.json`, the caption critic `out/<date>/captions/verdict.json`, the
+copywriter `out/<date>/copy.json`, the art director `out/<date>/art_review.r<round>.json`, slide critics
+`out/<date>/critiques/r<round>-slide-NN.json`, the flow critic `out/<date>/critiques/flow.json` and
+scorers `out/<date>/score-<lens>.json`. Slide artists hand back their seven lines and put anything
+longer in `out/<date>/work/notes-NN.md`.
+
+If an agent returns and its file is not there or does not parse, send that same agent back once with
+the path and the words "write your return to this file". If it is still missing, save the agent's
+hand-back to that path yourself and carry on. A missing file never stops or restarts the run.
+
 **12. THESE ROUTINES DRAFT ONLY AND NEVER SEND.**
 
 **13. NO EMPTY RUNS. EVER.** The deliverable is an updated record and a deck. A run that ends
@@ -2043,7 +2063,9 @@ agreement, comments due December 14th, 2026.
 
 New items are written into `seed/docket_seed.json`, **not** straight into the ledger.
 
-**Read what the scouts have returned by now and fold it in.** A scout finding that names a real
+**Read what the scouts have returned by now and fold it in.** Each hand-back lists its findings'
+headlines, and the findings themselves are in `out/<date>/scouts/<beat>.json` (11b). Open the findings
+you will use, not every file whole. A scout finding that names a real
 decision is a docket candidate, and this is the phase that turns it into one. Send it through the
 same primary-source bar as anything else. Journalism found it; the filing is what the record
 cites.
@@ -2109,11 +2131,12 @@ front page card and the structured data are all rebuilt from the ledger by Phase
 
 ## PHASE 6 — CLAIMS
 
-Spawn 1 `carousel-fact-checker` over everything the scouts returned. It re-fetches, verifies every
-quote character for character, checks every number against the source, and drops what it cannot
-prove.
+Spawn 1 `carousel-fact-checker` over everything the scouts returned. Give it the paths of the scouts'
+files, never their text. It re-fetches, verifies every quote character for character, checks every
+number against the source, and drops what it cannot prove.
 
-Write `out/<date>/claims.json`. **Everything downstream draws from this file only.**
+The fact-checker writes `out/<date>/claims.json` itself (11b). **Everything downstream draws from this
+file only.**
 
 Then run the gate, and do not proceed until it is clean:
 
@@ -2590,7 +2613,8 @@ the variety ledger's exclusions. **Each pitches nine SUBJECTS and nine LAYOUTS b
 a surface**, and names every object by its kit model and options from `ARSENAL.md`
 (`K.make('pump_jack', { crank: 40 })`), or, only for a thing the kit does not have, says in metres
 what it will build instead. Synthesise: pick one, graft the best of the others, and write the
-reason down.
+reason down. Each director writes its pitch to `out/<date>/treatments/<lens>.json` and hands back its
+concept (11b). Read the pitch you pick whole, and from the others only the parts you graft.
 
 **The rotation is checked before a dossier exists.** Write the nine layouts as a list and run it
 through the table in Node:
@@ -2676,7 +2700,11 @@ the cover line opens the question the deck answers, and the answer waits for a l
 
 Spawn 2 `carousel-caption-director` agents with different assigned opening moves, then 1
 `carousel-caption-critic` to judge against the craft doctrine. One rewrite maximum. Then 1
-`carousel-copywriter` to carry the winner verbatim and set the slide strings.
+`carousel-copywriter` to carry the winner verbatim and set the slide strings. Each writes its own
+file (11b). Hand the critic the two candidates' paths. Write the winner's caption to
+`out/<date>/caption.txt` from its file, never by retyping it:
+`python3 -c "import json,sys; open(sys.argv[2],'w').write(json.load(open(sys.argv[1]))['caption'])" <winner file> out/<date>/caption.txt`.
+The copywriter reads that and writes `out/<date>/copy.json`.
 
 ```bash
 python3 scripts/carousel/caption_check.py --file out/<date>/caption.txt
@@ -3286,7 +3314,8 @@ lens: craft       the art as a designer sees it. Value structure, focal, detail 
 lens: reader      a Texan seeing this in the feed once. What do they learn, what can they do
 ```
 
-Each returns its own report card. Then:
+Each writes its report card to `out/<date>/score-<lens>.json`, named as `out_file` in its spawn prompt,
+and hands back one line with its score (11b). Never save a report card from a hand-back. Then:
 
 ```
 python3 scripts/carousel/panel.py --date <date> \

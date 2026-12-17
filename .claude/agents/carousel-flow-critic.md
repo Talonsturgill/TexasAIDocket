@@ -3,7 +3,7 @@ name: carousel-flow-critic
 description: Judges the deck as a SEQUENCE. Reads the contact sheet (all slides in order) plus the thumbs, checks narrative momentum, visual continuity, rhythm and consistency across slides. Runs after per-slide reviews pass. Never spawns further agents.
 model: claude-opus-5-5
 effort: medium
-tools: Read
+tools: Read, Write
 ---
 
 ## Physical render routes, effective October 17th, 2026
@@ -99,6 +99,9 @@ before naming a texture or lighting defect. Missing or stale crops require a fre
 
 ## What you return
 
+Write this to your return file and hand back only the short lines in WHERE YOUR RETURN GOES, at the
+end of this file.
+
 ```json
 {
   "verdict": "ship | revise",
@@ -139,3 +142,24 @@ feature and its repair on each frame. Accept only when all three work as images.
 with a tiny or crude model is still a revision. The evidence frame must explain a measured
 quantity or relationship. This review uses the existing editing budget and is not another
 scoring panel.
+
+## WHERE YOUR RETURN GOES (2026-12-17, cost)
+
+**Write your whole return to a file, then hand back a few lines.** The showrunner's brief names the
+file as `out_file`. If it names none, use `out/<date>/critiques/flow.json`. Write exactly the JSON object this file specifies,
+unchanged in shape, to that one path with the Write tool. You write no other file.
+
+Then hand back at most 600 characters, and nothing else:
+
+```
+file: <the path you wrote>
+verdict: <ship | revise>
+predicted_artwork_score: <n>
+weakest_frames: <slide numbers, weakest first>
+```
+
+The reason is cost. Everything you hand back is pasted into the showrunner's context and re-read on
+every later call of the run, which is up to five hundred calls. On December 16th the hand-backs were a
+quarter of everything the showrunner carried, and the showrunner then pasted the same JSON a second
+time to save it to disk. The file is the record. The showrunner opens it when it needs the detail, and
+the gates and the agents after you read it directly.

@@ -105,11 +105,14 @@ a page."* The chassis answered "flow together" and lost "custom". This page rest
    two repairs that cleared no. 98's 20 such refusals after nos. 94 and 97 spent renders on them, before
    rendering again. It
    iterates until it scores itself 8.5 or better or it has spent its six renders, and hands back the
-   slide, its concept in two sentences, its self score and its weakest point.
+   slide, its concept in one sentence, its self score and its weakest point, in at most 700 characters
+   (anything longer goes in `out/<date>/work/notes-NN.md`).
 3. **One slide critic per slide.** A `carousel-slide-critic` (session model) scores each finished frame
-   cold against THE SLIDE BAR, with the brief and the PNG and nothing else. A frame under 8.0 goes back
-   to its artist with the critic's two fixes, once. A frame still under 8.0 is rebuilt from a different
-   concept, once. A critic after the first is handed the earlier critique and checks whether its fixes
+   cold against THE SLIDE BAR, with the brief and the PNG and nothing else. It writes its critique to
+   `out/<date>/critiques/r<round>-slide-NN.json` and hands back one line. A frame under 8.0 goes back
+   to its artist with the path of that critique file, which holds the two fixes, once. Never paste the
+   fixes into the message: the artist reads them from the file. A frame still under 8.0 is rebuilt from a different
+   concept, once. A critic after the first is handed the earlier critique's path and checks whether its fixes
    landed before it names anything new, so the bar holds still between rounds. After the rebuild round
    the frame ships at its score and the panel decides.
 4. **The deck pass.** The flow critic reads the contact sheet for the story's order and the spine, never
@@ -156,17 +159,21 @@ soft spot. 6 is competent and could have run on another story. 4 is a template.
 - **The three-frame art review is bound from the slide critics, never assembled by hand** (runs dated
   after 2026-11-18, weekly machine pass of that date, queue `art-preflight-has-no-bespoke-route`, nos.
   78, 80 and 81). Phase 12 renders the deck into `out/<date>/render` and gives each critic its PNG.
-  Before spawning the critics, record each PNG's `sha256`. Save each hand-back verbatim to
-  `out/<date>/slide_critics.json` (a list) with `"render_sha256"` added: the digest of the exact PNG
-  that critic read. Then run
+  Each critic writes its critique to `out/<date>/critiques/r<round>-slide-NN.json` with
+  `"render_sha256"` added: the digest of the exact PNG it read (2026-12-17, so the showrunner never
+  pastes nine critiques into its own context and then again into a file). Build
+  `out/<date>/slide_critics.json` (a list, rounds in order, so a frame's newest critique comes last)
+  from those files, never by hand:
+  `python3 -c "import json,glob,sys; d=sys.argv[1]; json.dump([json.load(open(p)) for p in sorted(glob.glob(d+'/critiques/r*-slide-*.json'))], open(d+'/slide_critics.json','w'), indent=1)" out/<date>`.
+  Then run
   `python3 scripts/carousel/art_preflight.py --date <date> --write --critics out/<date>/slide_critics.json`.
   Frame 1, `art_plan.json`'s hardest frame and the close bind when their critic said `ship` at or above
   `bespoke.json` `critic_ship`, scored all six points and read this exact render. A repaired frame
   needs its re-scoring critic's hand-back for the new render, appended to the same file. A source
   edit that leaves the render byte-identical keeps the verdict. A frame shipped under the bar after its
   rebuild round doesn't bind, so it falls to `carousel-art-director` as before. `needs_review` in
-  `art_preflight.json` names what is still unbound. After merging an art director's fresh entries by
-  hand, run `python3 scripts/carousel/art_preflight.py --date <date> --settle`, which recomputes the list
+  `art_preflight.json` names what is still unbound. After merging an art director's fresh entries from
+  its return file, run `python3 scripts/carousel/art_preflight.py --date <date> --settle`, which recomputes the list
   from the record's own bindings and changes no review. From runs after 2026-11-29 the check fails a list
   that disagrees with them (no. 90 shipped `[1, 9]` beside a review bound to all three, and two scorers
   read it as frames left unreviewed).

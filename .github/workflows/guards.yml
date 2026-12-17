@@ -286,6 +286,17 @@ jobs:
       - name: Model guard hook self-test (an Agent call on Fable, Sonnet or Haiku is denied)
         run: python3 scripts/shared/model_guard.py --self-test
 
+      # HAND-BACKS ARE SHORT (2026-12-17). Every agent that returns a report writes it to a file
+      # and hands back a few lines, because a hand-back is re-read on every later call of the run.
+      - name: Every report-writing agent can write its file and is told to hand back short
+        run: >-
+          python3 -c "import re,pathlib;
+          names=['scout','fact-checker','treatment-director','caption-director','caption-critic','copywriter','art-director','slide-critic','flow-critic','scorer'];
+          bad=[n for n in names for t in [pathlib.Path('.claude/agents/carousel-%s.md'%n).read_text()]
+          if 'WHERE YOUR RETURN GOES' not in t or 'Write' not in re.search(r'^tools:(.*)$',t,re.M).group(1)];
+          a=pathlib.Path('.claude/agents/carousel-slide-artist.md').read_text();
+          assert not bad and 'at most 700 characters' in a, bad; print('short hand-backs:', len(names), 'agents')"
+
       # THE BRANCH BEING MERGEABLE, AND ONLY THE SELF-TEST CAN RUN HERE. The real check is
       # deliberately absent from this file and that is not an oversight: a `pull_request`
       # workflow runs against the pull request's MERGE REF, and GitHub cannot build one for a
