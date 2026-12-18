@@ -364,3 +364,6 @@ up in `UPGRADE_BACKLOG.md` and named at the top of the email.
 
 ## video-gate-transcriber-drops-line-across-30s-window (2026-12-17 run, velocity post 3)
 `scripts/video_gate.py` `transcribe()` runs whisper.cpp once with `-nt` over the whole mix. On velocity-2026-12-18-3 a voice line spanning 26.47 to 30.57 s crossed whisper's 30 s window and was dropped, so `voice_reads_script` read 87% (bar 90%) although the voice stem and the take transcript match the script word for word; transcribing from 20 s recovers the line (about 97%). Fix: overlapping windows or no `-nt` segment loss. Blocked the post from publishing.
+
+## velocity-credit-covers-last-caption (2026-12-17 run, velocity posts 2 and 3) — human lane, scripts/deck_reel.py
+`credit_overlay()` draws the music credit at CREDIT_Y 1090 over the last CREDIT_TAIL_S (1.6 s) of a velocity Reel, and the last caption chunk stays on screen to the end in the same band, so the closing question is unreadable under the credit (judge T1/T5 hard fail on velocity-2026-12-18-2 at 76/100 round 2; recorded as a render defect on -3). No plan change moves it: post 2 ended speech 1.77 s early and the overlap remained. Fix: end the last caption chunk at the last word's end, or draw the credit outside the caption band.
