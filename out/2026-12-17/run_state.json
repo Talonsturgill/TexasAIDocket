@@ -11,7 +11,7 @@
   "claims": "done: out/2026-12-17/claims.json (fact-checker 72 + 42 TxDMV claims c101-c142 verified against fetched PDFs), claims_check clean",
   "instrument": "done: gridwatch/waterwatch pagecheck exit 2 advisory (missing 11-01, 12-08); site self-tests 0; Scanner D1 no access",
   "selection": "done: tx-2026-0188 TxDMV AV authorizations, Dec 14 report (record updated c22-c27). Refused: Samsung Taylor (release page disallowed in robots.txt for every agent; CNBC refuses; item withdrawn before commit), ERCOT Batch Zero (story_guard SKIP every platform, told Dec 11), DIR sandbox (dir.texas.gov robots), A&M pediatric 3D printing (source names no place, would be held), TechCrunch Cybercab crash (robots). figures: runs/carousel/2026-12-17/compute.py",
-  "directors": "pending",
+  "directors": "done: 3 lenses (count/wonder, street/people, paperwork/explainer); picked count, grafted street woman (4, 9) and paperwork turn (7, 8); social feedback [] (no experiment); storyboard runs/carousel/2026-12-17/storyboard.md, dossier_check, figure_bearing --plan (8 of 9), depth_floor --plan, TXLAYOUT.check all 0",
   "copy": "pending",
   "chassis": "pending",
   "art": "pending",
@@ -32,5 +32,7 @@
   "paid_outputs": "PAID OUTPUTS CARRIED sim-2026-12-11 in out/paid/carried",
   "off_table": "topics in ledger/carousel/topics.json last 30 days: Rule 3.308 tax, TACC Horizon, Rice skin sensor, TSMC JETI, Lubbock DC zoning, ERCOT ride-through, Firefly Blue Ghost, Foxconn DSX POD, Galveston Veritone, RoboTTT, TX Supreme Court Rule 13, SAFER Texas, Kodiak IKEA, Round Rock Flock",
   "arsenal": "arsenal --check was stale; regenerated, commit in Phase 17"
- }
+ },
+ "tone": "wonder",
+ "social_feedback": []
 }

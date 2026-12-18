@@ -1,0 +1,169 @@
+{
+  "lens": "the count",
+  "tone": "wonder",
+  "tone_argument": "Watch is off the table, and explainer carried the driverless truck deck two days ago. A second autonomous vehicle story in explainer would read as a rerun. Wonder is honest here because the spectacle is the quantity itself. A list of 4,678 is abstract, and a parking lot holding every one of them under a cobalt sky makes a reader stop. The deck admires the size of the count and passes no verdict on any company. The counter-image lands harder against that warmth than it would against a dusk register.",
+  "concept": "Every authorized automated vehicle gets one parking stall and one license plate at one scale, so the reader watches the lot fill between four TxDMV reports and Tesla's plate stack climb from a person's hip to above their head.",
+  "why_this_story_this_way": "The story is a list that keeps getting longer, and a number on a slide is only a number. One unit drawn per vehicle, at one physical scale held across the whole deck, turns 4,678 into acres of asphalt and turns 2.1 times into a stack a person has to look up at. The close then shows what the count leaves out. Nothing on this list expires, and the record carries a company and a count but no crash history.",
+  "spine": [
+    "1 COVER. At stall level in the lot that holds the whole December 14th list, a sensor-roofed crossover close in a fresh stall and identical rows running to the horizon. The reader feels the size before reading a number",
+    "2 THE WHOLE COUNT. The same lot from a raking axonometric camera. 4,678 stalls sit in three blocks at one scale (Tesla Robotaxi, Waymo, the other 16), with the 532 newest stalls in the accent along the fill edge. The reader learns the split",
+    "3 FOUR REPORTS. A plan relief of the lot's striping with four raised curbs where the fill stood on October 29th, November 16th, December 1st and December 14th. The reader learns how fast the lot filled",
+    "4 TESLA'S LINE. A person between two stacks of blank plates, 1,080 at hip height and 2,295 above the head, with the top 454 in the accent. The reader feels 2.1 times in 46 days in the body",
+    "5 THE LAST TWO WEEKS. A drone-height oblique over the newest block, 532 freshly striped stalls with a striping worker on the last line, 454 of them holding Tesla-coded cars. The reader learns that 85 percent of the additions were one company",
+    "6 THE OTHER SIXTEEN. The report's company lines stamped into an aluminium sheet, each line's raised bar one stall wide per vehicle, from Avride's 344 down to Volvo's 1. The Tesla and Waymo bars run off the right edge. The reader learns that 848 vehicles barely moved",
+    "7 NO FEE, NO EXPIRY. The lot's entry gate with its boom raised and nothing in the lane, the full lot beyond. The reader learns that authorization costs nothing and never lapses",
+    "8 WHAT THE LIST LEAVES OUT. A macro of one plate drawn half out of the stack, its back face bare brushed aluminium. The reader learns that TxDMV says the law does not let it require crash history, which Dallas had asked for, and that enforcement is unlikely below serious bodily injury",
+    "9 CLOSE. From the far edge of the lot, the whole fill behind a person walking the kerb, and beyond the 4,678th stall a block of striped empty asphalt waiting for the next report. The reader feels that the count is still running"
+  ],
+  "frames": [
+    {
+      "slide": 1,
+      "layout": "FULL_BLEED",
+      "beat": "Feel the size of the list before reading it",
+      "subject": "a sensor-roofed electric crossover (4.68 m) in a freshly striped stall, nose toward the camera, with parallel rows of identical crossovers receding across an asphalt lot to the horizon",
+      "hero_state": "the lead crossover filling the lower half from a 0.9 m camera at a low three quarter, honey key raking from the left, coated glass carrying the cobalt sky, rows fogging toward the peach horizon",
+      "render": "txthree",
+      "kit": "K.make('crossover', { sensors: true, color: tone cobalt, metallic: 0.6, seed: 2 }) as the hero; the field as NEW KIT MODEL fleet_lot; TXT.sky(R, TXT.V2_WORLD.wonder), TXT.ground(R, { surface: 'asphalt' }), TXT.contact on the hero, TXT.weather",
+      "data_in_art": { "figure": "dec14_total", "drives": "instance count of parked cars in the lot, every one present in the scene even where it fogs out" },
+      "type_seat": "hook in the cobalt sky, top left, over the receding rows",
+      "bleeds": ["left", "right", "bottom"]
+    },
+    {
+      "slide": 2,
+      "layout": "GRID",
+      "beat": "Know the split at a glance, with one company holding about half the lot",
+      "subject": "the whole lot from above at a raking axonometric, about 210 m across, 4,678 stalls each holding one low-detail crossover, arranged in three contiguous blocks in report order",
+      "hero_state": "orthographic camera at 35 degrees elevation, every car the same size with a lit roof, a lit flank and a cast shadow. The Tesla Robotaxi block is cobalt satin, Waymo limestone pearl and the other 16 mesquite green. The 532 stalls added since December 1st are striped in the accent along the fill edge",
+      "render": "txthree",
+      "kit": "NEW KIT MODEL fleet_lot with blocks [{n: dec14_tesla}, {n: dec14_waymo}, {n: others_total_dec14}] and fresh = total_add_2wk; TXT.sky(R, TXT.V2_WORLD.wonder) kept in frame along the top edge so it is never a ground-only shot; TXT.ground asphalt",
+      "data_in_art": { "figure": ["dec14_tesla", "dec14_waymo", "others_total_dec14", "total_add_2wk"], "drives": "car count per block and the count of accent-striped stalls" },
+      "type_seat": "lower left, in a reserved aisle of bare asphalt the lot layout leaves open",
+      "bleeds": ["left", "right", "bottom"]
+    },
+    {
+      "slide": 3,
+      "layout": "DIAGRAM",
+      "beat": "Know how fast the lot filled, report by report",
+      "subject": "a plan relief of the lot's striping, stall lines raised as thermoplastic, with four raised concrete curbs marking where the fill stood at each report",
+      "hero_state": "plan view under the chassis key, the asphalt albedo deep violet-navy, stripes limestone, the first three curbs in concrete, the last stretch between the December 1st and December 14th curbs filled in the accent",
+      "render": "txbench",
+      "kit": "TXBENCH.relief on TXLOOK.sky2d with TXLOOK.reliefLight(); height field: asphalt 0, stripes 7 mm scaled for read, curbs 150 mm; albedo by zone",
+      "data_in_art": { "figure": ["oct29_total", "nov16_total", "dec01_total", "dec14_total"], "drives": "stall index where each curb stands, so the distances between curbs are the additions" },
+      "type_seat": "right column beside the relief, dates as accent pills on the curbs",
+      "bleeds": ["top", "bottom"]
+    },
+    {
+      "slide": 4,
+      "layout": "FIGURE_SCALE",
+      "beat": "Feel 2.1 times in 46 days in the body",
+      "subject": "a standing adult between two stacks of blank license plates (0.305 x 0.152 m each), one plate per vehicle at one millimetre a plate",
+      "hero_state": "the October 29th stack at 1.08 m, about hip height. The December 14th stack stands at 2.295 m, above the person's head, its plates banded by report with the top 454 in the accent. The person is turned three quarters away, looking up at the tall stack. Camera at 1.1 m, 35 mm, on the wonder studio sweep",
+      "render": "txthree",
+      "kit": "K.make('person', { role: 'resident', pose: 'look_up', seed: 7 }); NEW KIT MODEL plate_stack; TXT.studio(R, { tone: 'wonder' }); TXT.contact on both stacks and the person",
+      "data_in_art": { "figure": ["oct29_tesla", "dec14_tesla", "dec01_tesla", "tesla_add_2wk"], "drives": "plate count and so stack height at one millimetre per plate, with band boundaries at the December 1st count" },
+      "type_seat": "left third, in the sweep's open upper wall beside the short stack",
+      "bleeds": ["bottom"]
+    },
+    {
+      "slide": 5,
+      "layout": "SPLIT_HORIZON",
+      "beat": "Know that 85 percent of the newest additions were one company",
+      "subject": "the newest block of the lot from a drone at 25 m. 532 freshly striped stalls hold 454 cobalt Tesla-coded cars, 77 limestone Waymo-coded cars and 1 mesquite car, with a striping worker and a line cart on the last stall line",
+      "hero_state": "perspective oblique, the fresh accent stripes bright against older worn white ones behind, the worker in a vest lit from the camera side, horizon high with a cobalt band of sky over it",
+      "render": "txthree",
+      "kit": "NEW KIT MODEL fleet_lot (fresh rows only, with older rows worn); K.make('pavement_bar', { wear: 'fresh' }) for the accent lines; K.make('person', { role: 'worker', vest: true, pose: 'walk', seed: 4 }); TXT.sky(R, TXT.V2_WORLD.wonder); TXT.ground asphalt",
+      "data_in_art": { "figure": ["total_add_2wk", "tesla_add_2wk", "waymo_add_2wk", "others_add_2wk"], "drives": "stalls striped and cars parked per coded paint" },
+      "type_seat": "top right, in the sky band above the horizon",
+      "bleeds": ["left", "right", "bottom"]
+    },
+    {
+      "slide": 6,
+      "layout": "DOCUMENT",
+      "beat": "Know that the other sixteen companies hold 848 together and barely moved",
+      "subject": "the December 14th report's company lines stamped into an aluminium sheet the size of a letter page, one line per company with a raised bar one stall-width per vehicle",
+      "hero_state": "plan relief under the chassis key. Avride's bar is 344 units long, down to Volvo Autonomous Solutions' single unit. The Tesla Robotaxi and Waymo bars at the top run off the right edge of the sheet and the frame, the only way they fit at this scale",
+      "render": "txbench",
+      "kit": "TXBENCH.relief on TXLOOK.sky2d with TXLOOK.reliefLight(); height field: sheet 0, stamped lettering 0.6 mm, bars 1.5 mm; albedo brushed aluminium with mesquite bars, plus cobalt and limestone for the two that leave the sheet",
+      "data_in_art": { "figure": ["others_dec14", "others_total_dec14", "dec14_tesla", "dec14_waymo"], "drives": "bar length per company at one unit per vehicle" },
+      "type_seat": "bottom band under the sheet",
+      "bleeds": ["right", "top"]
+    },
+    {
+      "slide": 7,
+      "layout": "OBJECT_AND_CAPTION",
+      "beat": "Know that authorization has no fee and no expiry",
+      "subject": "the lot's entry checkpoint, a guard booth on its island with the barrier boom raised and the lane empty, the full lot beyond",
+      "hero_state": "camera at 1.6 m in the entry lane, the raised boom crossing the cobalt sky, booth lights off, the lane's asphalt clean and lit by the honey key",
+      "render": "txthree",
+      "kit": "K.make('checkpoint_gate', { boom: 1, lit: false, beacon: false, seed: 3 }); NEW KIT MODEL fleet_lot behind; TXT.sky(R, TXT.V2_WORLD.wonder); TXT.ground asphalt; TXT.contact; TXT.weather",
+      "data_in_art": { "figure": "dec14_total", "drives": "the lot beyond the gate holds the full instance count" },
+      "type_seat": "left, in the sky under the raised boom",
+      "bleeds": ["right", "bottom"]
+    },
+    {
+      "slide": 8,
+      "layout": "CLOSE_CROP",
+      "beat": "Know what the list leaves out, crash history, and where the serious bodily injury line sits on enforcement",
+      "subject": "one license plate (0.305 m) drawn half out of a stack, seen at macro, its back face bare brushed aluminium",
+      "hero_state": "a 30 cm camera distance, the stack's edge striations cropped by the top and right edges, the pulled plate's bare back catching a long honey highlight, nothing written on it",
+      "render": "txthree",
+      "kit": "NEW KIT MODEL plate_stack with the fan option on one plate; TXT.studio(R, { tone: 'wonder' }); TXT.contact",
+      "data_in_art": null,
+      "type_seat": "lower left, in the sweep's falloff below the pulled plate",
+      "bleeds": ["top", "right"]
+    },
+    {
+      "slide": 9,
+      "layout": "FULL_BLEED",
+      "beat": "Feel that the count is still running",
+      "subject": "the whole lot from its far kerb at 3 m, the 4,678 filled stalls receding, and in the foreground a block of freshly striped empty stalls past the last car, with a person walking the kerb for scale",
+      "hero_state": "the cover's lot seen from the opposite end, the key now low behind the camera. Empty limestone-striped stalls fill the near ground, the filled rows lie beyond and the horizon is peach",
+      "render": "txthree",
+      "kit": "NEW KIT MODEL fleet_lot with an empty striped tail; K.make('person', { role: 'resident', pose: 'walk', seed: 11 }); TXT.sky(R, TXT.V2_WORLD.wonder); TXT.ground asphalt; TXT.weather",
+      "data_in_art": { "figure": "dec14_total", "drives": "filled stall count. The empty striped tail beyond it carries no figure and is labelled as illustration" },
+      "type_seat": "top, across the sky",
+      "bleeds": ["left", "right", "bottom"]
+    }
+  ],
+  "hero_object": "A measured scale held across the whole deck. One vehicle is one parking stall in the lot and one plate in a stack. The lot fills report by report, and the stacks rise.",
+  "new_kit_models": [
+    "fleet_lot: a parking field of N stalls at 2.7 x 5.5 m in double rows with 7.3 m aisles, with thermoplastic stall lines (pavement_bar) and concrete wheel stops. blocks [{n, color}] fill in order with a low-detail crossover, fresh [from, to] stripes a range in a chosen colour, older striping is worn, and an optional empty striped tail extends past the fill. Cars are instanced from a merged crossover_lod (4.68 x 1.56 x 2.21 m, lofted body, glass, four wheels, about 600 triangles)",
+    "plate_stack: N blank license plates 0.305 x 0.152 m at 1 mm pitch, with a 6 mm corner radius, a rolled rim and four slots. Brushed aluminium back, white retroreflective face, no legible text and no emblem. bands [{n, color}] colour runs of plates, and fan pulls one plate out for macro. At large N the body is one extrusion with an edge striation map so the height reads as layers"
+  ],
+  "material_and_rig": "Spatial frames stand in TXT.V2_WORLD.wonder: cobalt zenith, peach horizon, honey key from the left at about 18 degrees, violet-navy shadows. Materials are asphalt with wear and contact marks, thermoplastic stripes 7 mm proud with slumped shoulders, crossovers in satin clearcoat (roughness 0.35) in three tone paints, and plates in brushed aluminium (metalness 1, roughness 0.3) with a white face. Studio frames use TXT.studio in the wonder tone. Reliefs (3, 6) come from TXLOOK.sky2d under TXLOOK.reliefLight(), with saturated tone albedos and real height in millimetres.",
+  "accent": "#E0956A (dusk_gold). One meaning: the vehicles added between the December 1st and December 14th reports. It is carried on frames 2 (532 striped stalls), 3 (the last curb's stretch), 4 (the top 454 plates) and 5 (532 fresh stripes), under 8 percent of each frame. No other frame wears it.",
+  "continuity_devices": [
+    "Motif evolution: the lot fills. Frame 1 shows it full, frame 3 the four curbs, frame 5 the newest block being striped, frame 7 the full lot through the gate and frame 9 the empty striped tail. It doubles as the progress indicator",
+    "Measured scale: one stall and one plate per vehicle, the same dimensions on every frame. The paint coding (Tesla cobalt, Waymo limestone, others mesquite) and the accent's one meaning never change",
+    "Camera move: stall level (1), raking aerial (2), plan (3), a person's eye (4), drone oblique (5), document plan (6), the entry lane (7), macro (8), then back to the lot from its far end (9) as a bookend of the cover"
+  ],
+  "visual_system": {
+    "structure": "Each frame is organised around one quantity drawn at the deck's one scale, with the type in the quiet the object leaves. A count story wants the reader to compare lengths and fills without a second scale, so nothing is ever drawn at a different unit.",
+    "techniques": [
+      "1 rendered hero with a receding instanced field and aerial fog",
+      "2 axonometric isotype count, parallel camera at a raking three quarter",
+      "3 material relief plan with raised curbs as measured markers",
+      "4 figure scale, two stacked columns at one scale beside a person",
+      "5 perspective oblique with a worker as the scale reference",
+      "6 material relief document, stamped sheet with length-coded bars and an edge tease",
+      "7 object and caption, kit checkpoint in its world",
+      "8 macro close crop on a studio sweep, edge striations",
+      "9 reverse angle bookend of the cover with an empty foreground block"
+    ],
+    "palette": "Texas parking asphalt gone violet-navy in shadow, fresh thermoplastic limestone white, concrete wheel stops and brushed plate aluminium, under the wonder tone's cobalt, peach and honey. The story is statewide, so the ground is the asphalt every Texas metro shares rather than one region's soil. The coding paints are cobalt, limestone pearl and mesquite green.",
+    "world": "TXT.V2_WORLD.wonder for the outdoor frames, TXT.studio in the wonder tone for the two object frames, and TXLOOK.sky2d reliefs for the two plan frames. The low honey key throws long car shadows, so each row and each block reads as separate units at feed size.",
+    "camera": "Perspective at human or drone height for the lot as a place (1, 5, 7, 9). Orthographic axonometric for the count (2). Plan only for the flat things, the striping and the stamped sheet (3, 6). Eye level beside a person for the stacks (4), and a 30 cm macro for the single plate (8)."
+  },
+  "the_one_image": "Frame 4: a person on a warm peach studio sweep, turned three quarters away, looks up at a column of blank license plates rising above their head, 2,295 of them at one millimetre each with the top 454 in dusk gold, beside a second column that reaches only their hip, the 1,080 of October 29th.",
+  "risks": [
+    "Four lot frames (1, 2, 5, 9) could fail distinct_check or feel like one picture repeated. Each needs its own camera, height and foreground subject, and frame 9's empty tail and reverse angle have to read differently from the cover at 432 px",
+    "Instancing 4,678 cars under SwiftShader could blow the render budget. fleet_lot must instance one merged low-detail body, and frames that fog the far field still place every unit so the count is true in code",
+    "An axonometric field of thousands of cars can read as a waffle chart or a texture at 432 px. It needs a raking camera, lit roofs and long cast shadows, and the three blocks must separate by value as well as hue",
+    "The accent covers 532 of 4,678 stalls on frame 2. The lot must cover no more than about 65 percent of the frame to keep the accent under 8 percent, measured on the probe",
+    "Coding companies by paint could be read as their real livery or as a judgement about one company. The dek says the colours code the report's lines, and no frame uses a maker's mark",
+    "The raised boom in frame 7 can tip into a verdict about oversight. It stays a literal no-fee, no-expiry image with no figure in the booth implying neglect, and the dek uses the program page's own terms",
+    "Stall and plate dimensions are illustrative, so the deck says 'drawn to illustrate' once (frame 4 or the caption) and every other frame says what its unit stands for",
+    "The kit person at frame 4's scale risks the mannequin finding. Turn them three quarters away, looking up, keep the face under a fifth of the frame and light it from the camera side",
+    "The relief frames 3 and 6 take the chassis key and only plan view. If a critic asks for an oblique there, the frame has to move to txthree with an orthographic camera"
+  ]
+}
