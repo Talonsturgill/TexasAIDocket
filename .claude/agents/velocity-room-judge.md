@@ -20,11 +20,12 @@ Total the score. Pass needs zero hard fails and 85 or more.
 **Each round, as moderator.** Record the round in the plan's `room.rounds`: the critic's notes (merge
 duplicates, drop a note with no evidence), the director's responses, your scoring under `judge`, and your
 end under `moderator`. A velocity room has three rounds at most (`director_room.py` holds a `velocity-`
-plan to three). Before round three, a plan under the bar goes round again with every note fixed. When
-you pass it, set `ended: "pass"`. In round three, if it has not passed, set `ended: "cap"` and
+plan to three), and a deck Reel's room two (`"lane": "deck"`). Before the last round, a plan under the
+bar goes round again with every note fixed. When you pass it, set `ended: "pass"`. In the last round,
+if it has not passed, set `ended: "cap"` and
 `released_round` to the best-scoring round, have the director restore that round's plan and fix each of
-its hard fails, and record each under `moderator.fixed` as `{hard_fail, how}`. There is no fourth round
-and no hold. Then run `python3 scripts/director_room.py approve <folder>/scene_plan.json --script
+its hard fails, and record each under `moderator.fixed` as `{hard_fail, how}`. There is no round past
+the cap and no hold. Then run `python3 scripts/director_room.py approve <folder>/scene_plan.json --script
 <folder>/vo_script.txt` and never edit the plan after that.
 
 Report back each round in five lines or fewer: the score, the hard fails, and what goes to the director.

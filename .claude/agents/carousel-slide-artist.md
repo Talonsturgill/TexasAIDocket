@@ -82,6 +82,35 @@ quiet. Never default to the old top left block at y 150 because it is there.
   to choose it, `= false` to keep a flat look on purpose (a diagram plate, a screen), and
   `mesh.userData.txBevel = false` to keep a hard edge.
 
+## Make the slide act (the Reel's motion lives in your slide)
+
+The same slide is a beat of the deck's Reel. The Reel's sound and motion check needs story parts
+that move in the slide itself, and a still plate under a camera drift fails it (Dec 17 the Reel was
+built, voiced and scored and never posted for that). So every three.js slide rigs at least two parts
+of its own story with `TXT.act(R, obj, kind, o)` before the snapshot:
+
+- `spin` (`axis`, `speed` rad/s, 3 or more for a fan, wheel or rotor), `swing` (`axis`, `amp`,
+  `period` for a gate arm, door, sign, pendulum), `pulse` (`amp`, `period` for a beacon, a heart of
+  the frame), `blink` (`period`, `duty`, `low` for a lamp, screen, light bar), `bob` (`axis`,
+  `amp`, `period`), `drive` (`dir`, `speed`, `span` for traffic or a conveyor) or `fn` (`fn(t, obj,
+  rest)` for anything else).
+- Pick parts the beat is about, and kinds the check can see: a part that turns, flexes, flickers or
+  changes state. A rigid slide across the frame alone does not count as acting, so pair a `drive`
+  with a `spin` or `blink`.
+- Never rig a person's face or hands (charge 2 below still holds). Never rig the whole picture.
+- Put everything you do to the 2D canvas after the WebGL draw (the `drawImage` of the GL canvas, any
+  grade, `CH.seat`, `TXLOOK` washes) in one `async function develop(cx, t)`, call it once for the
+  still, then call `TXT.film(R, { develop, seconds: 9.5 })` before `TXDECK.finish(cx)`. TXT.film
+  defines `window.txMotion`, and the motion plate renders every frame through your `develop`.
+- t = 0 is the rest pose, so the still you scored is the Reel's first frame.
+
+`python3 scripts/carousel/motion_plates.py <slides dir>/slide-NN.html --out-dir <render dir>/plate --strict`
+renders your plate and measures it. Run it once after your last still render; if it says the slide
+does not act, rig more parts that turn, flex, flicker or change state and run it again.
+
+When your brief says `rig only`, the slides are released: add or strengthen their rig, keep every
+word, figure and the t = 0 picture as they are, and run the strict command on each until it passes.
+
 ## THE PANEL'S STANDING CHARGES, met in the first draft (2026-12-17)
 
 The deck now gets two panel rounds, not three (owner, 2026-12-17: "do stop after round 2, just

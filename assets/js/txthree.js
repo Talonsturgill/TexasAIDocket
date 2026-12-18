@@ -1783,6 +1783,96 @@ export function init(THREE) {
     return { ok, variance, litCount };
   };
 
+  /* ---- the slide acts (THE DECK REEL MOVES, December 17th, 2026) ------------------------------
+   * Owner, December 8th, 2026: "that's not coding at all... You're literally making a fucking
+   * slideshow... Our moat is the coding ability." The deck Reel was held on December 17th because
+   * every deck slide is a still three.js frame, so scripts/carousel/motion_plates.py found no
+   * window.txMotion and the Reel measured as a slideshow. These two calls make a bench slide act:
+   *
+   *   TXT.act(R, obj, kind, opts)  rigs one story part to move (the arm, the wheel, the lamp).
+   *   TXT.film(R, {develop})       defines window.txMotion, so the plate renders the slide moving.
+   *
+   * Every motion is a function of t alone (no clock, no Math.random), so a re-render is the same
+   * film, and every one is at rest at t = 0, so the plate's first frame IS the released slide.
+   * Kinds (a period is in seconds, an amplitude in radians for a turn, metres for a move):
+   *   spin   {axis:'y', speed}              turns at speed rad/s (a wheel, a fan, a dish)
+   *   swing  {axis:'z', amp, period}        rocks about its rest angle (an arm, a pendulum, a gate)
+   *   bob    {axis:'y', amp, period}        rises and falls (a drone, a float, a breathing chest)
+   *   pulse  {amp, period}                  grows and shrinks about its size (a heart, a ping)
+   *   drive  {dir:[x,y,z], speed, span}     travels along dir, wrapping every span metres (a car, a cart)
+   *   blink  {period, duty, low}            a light or a screen switching: on for duty of the period,
+   *                                         else its intensity times low (a light, or a material's
+   *                                         emissiveIntensity, or visibility when it has neither)
+   *   fn     {fn: (t, obj, rest) => {}}     anything else, written by hand, still from t alone
+   * The parts are the ones the slide's story is about, never the whole picture: a picture pushed,
+   * panned or zoomed is what the sound and motion check calls a slideshow, and the Reel adds its
+   * own camera move. Rig two parts or more so a share of the frame acts through the whole hold. */
+  const ACT_KINDS = ['spin', 'swing', 'bob', 'pulse', 'drive', 'blink', 'fn'];
+  TXT.act = function (R, obj, kind, o) {
+    o = o || {};
+    if (!obj || !obj.position) throw new Error('TXT.act: rig a three.js object, got ' + obj);
+    if (ACT_KINDS.indexOf(kind) < 0) throw new Error('TXT.act: kind ' + kind + ' is not one of ' + ACT_KINDS.join(', '));
+    if (kind === 'fn' && typeof o.fn !== 'function') throw new Error('TXT.act: kind fn needs o.fn(t, obj, rest)');
+    const mat = obj.material && !Array.isArray(obj.material) ? obj.material : null;
+    const rest = { position: obj.position.clone(), rotation: obj.rotation.clone(), scale: obj.scale.clone(),
+                   intensity: typeof obj.intensity === 'number' ? obj.intensity : null,
+                   emissive: mat && typeof mat.emissiveIntensity === 'number' ? mat.emissiveIntensity : null,
+                   visible: obj.visible };
+    const a = { obj, kind, o, rest, name: o.name || obj.name || kind };
+    (R._txActors = R._txActors || []).push(a);
+    return a;
+  };
+
+  function wave(t, period) { return Math.sin(2 * Math.PI * t / Math.max(0.05, period || 2)); }
+
+  TXT.pose = function (R, t) {
+    for (const a of R._txActors || []) {
+      const { obj, kind, o, rest } = a, ax = o.axis || (kind === 'swing' ? 'z' : 'y');
+      obj.position.copy(rest.position); obj.rotation.copy(rest.rotation); obj.scale.copy(rest.scale);
+      if (kind === 'spin') obj.rotation[ax] = rest.rotation[ax] + (o.speed != null ? o.speed : 1) * t;
+      else if (kind === 'swing') obj.rotation[ax] = rest.rotation[ax] + (o.amp != null ? o.amp : 0.35) * wave(t, o.period);
+      else if (kind === 'bob') obj.position[ax] = rest.position[ax] + (o.amp != null ? o.amp : 0.2) * wave(t, o.period);
+      else if (kind === 'pulse') obj.scale.copy(rest.scale).multiplyScalar(1 + (o.amp != null ? o.amp : 0.12) * wave(t, o.period));
+      else if (kind === 'drive') {
+        const d = o.dir || [1, 0, 0], n = Math.hypot(d[0], d[1], d[2]) || 1;
+        let s = (o.speed != null ? o.speed : 2) * t;
+        if (o.span) s = ((s % o.span) + o.span) % o.span;
+        obj.position.set(rest.position.x + d[0] / n * s, rest.position.y + d[1] / n * s, rest.position.z + d[2] / n * s);
+      } else if (kind === 'blink') {
+        const p = o.period || 1.6, on = ((t % p) / p) < (o.duty != null ? o.duty : 0.6), k = on ? 1 : (o.low != null ? o.low : 0.15);
+        if (rest.intensity != null) obj.intensity = rest.intensity * k;
+        else if (rest.emissive != null) obj.material.emissiveIntensity = rest.emissive * k;
+        else obj.visible = on ? rest.visible : false;
+      } else if (kind === 'fn') o.fn(t, obj, rest);
+    }
+  };
+
+  /* The slide's own 2D work after the GL frame (drawImage, washes, seats, TXDECK.finish) goes in
+   * develop(cx), which the slide calls once for its still and TXT.film calls again for every frame,
+   * on a canvas reset to identity and cleared. develop sets its own scale (cx.scale(2, 2)). */
+  TXT.film = function (R, o) {
+    o = o || {};
+    if (typeof o.develop !== 'function') throw new Error('TXT.film: pass develop(cx), the slide\'s 2D work after the GL frame');
+    if (!(R._txActors || []).length) throw new Error('TXT.film: rig the story\'s parts with TXT.act first; nothing would move');
+    const art = typeof o.art === 'string' ? document.getElementById(o.art) : (o.art || document.getElementById('art'));
+    if (!art || !art.getContext) throw new Error('TXT.film: no art canvas to develop into');
+    const seconds = Math.max(2, Math.min(20, o.seconds || 9.5));
+    window.txMotion = {
+      seconds,
+      actors: R._txActors.map(a => a.name + ':' + a.kind),
+      frame: async (t) => {
+        TXT.pose(R, t);
+        R.renderer.render(R.scene, R.camera);
+        const cx = art.getContext('2d');
+        cx.setTransform(1, 0, 0, 1, 0, 0);
+        cx.clearRect(0, 0, art.width, art.height);
+        await o.develop(cx, t);
+      },
+    };
+    if (typeof console !== 'undefined') console.log('TXMOTION rigged ' + window.txMotion.actors.join(' '));
+    return window.txMotion;
+  };
+
   /* ---- object hero ------------------------------------------------------ */
   // Raises the rendered-hero floor for a single foreground object that must
   // read as a SILHOUETTE against a darker background (the backlit-machine

@@ -913,6 +913,9 @@ jobs:
           python3 scripts/carousel/art_preflight.py --run examples/art-direction-proof
           python3 tests/carousel_studio.py
           node tests/txbench.mjs
+          # A bench slide acts: TXT.act rigs its story parts, TXT.film defines txMotion, every pose a
+          # function of t alone and at rest at t = 0 (the deck Reel, December 17th, 2026).
+          node tests/txthree_act.mjs
 
       - name: The figure bearing reference plans its cameras
         run: |
