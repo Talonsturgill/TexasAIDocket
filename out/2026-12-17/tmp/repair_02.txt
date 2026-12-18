@@ -1,0 +1,9 @@
+REWORK, round 2, frame 02 of 9, run 2026-12-17 (BESPOKE, LOOK V2 wonder). You are a fresh artist fixing this frame from the findings; never start over unless the findings demand it. Read, as files:
+- brief: runs/carousel/2026-12-17/briefs/slide-02.md (the copy there is fixed, word for word)
+- concepts: out/2026-12-17/briefs/slide-02.concepts.md
+- the slide to fix: out/2026-12-17/slides/slide-02.html
+- the first artist's notes: out/2026-12-17/work/notes-02.md
+- findings about this frame: out/2026-12-17/critiques/r1-slide-02.json (its score and fixes), out/2026-12-17/critiques/flow.json (craft.weakest_frames and any note naming frame 02), out/2026-12-17/critiques/gates-r1.json (type placement cells and the frame 3 plate).
+- render dir: out/2026-12-17/work/render-02 (render with scripts/carousel/render_one.py --only 02 into it; never into out/2026-12-17/render)
+TYPE PLACE for this frame: MOVE the headline into the LOWER THIRD of the frame (centre below y 900), on the open apron near the gold stalls; distinct_check needs it there
+Fix every finding in one pass, render, look at your PNG at 432 px and full size, rework until it clears THE SLIDE BAR or you spend five renders. The machine is CPU bound (4 cores, other artists rendering): render the strict motion plate ONCE, at the end, after the still is final, and keep txMotion.seconds at or under 8 on any frame that instances the fleet_lot. Append what you changed to out/2026-12-17/work/notes-02.md. Never edit the chassis or another frame. Hand back only your seven lines.

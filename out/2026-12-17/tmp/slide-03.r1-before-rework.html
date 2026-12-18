@@ -1,0 +1,229 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-17, frame 3 of 9, FOUR REPORTS (c101 c102 c106 c107). LOOK V2 wonder. A TXBENCH plan relief under the
+     chassis key (az -60, el 24): the lot's own striping at one 2.7 x 5.5 m stall per vehicle, 100 stalls a row in double rows
+     facing 7.3 m aisles, stall lines raised as bead white thermoplastic and painted in fill order, older paint more worn. Four
+     raised limestone curbs step across the rows exactly at the stall where the list's total stood in each TxDMV report, and the
+     stalls between the December 1st and December 14th curbs carry a dusk gold thermoplastic fill (the accent's one meaning).
+     Past the last curb the fresh asphalt is still unpainted, and the type sits low on that quiet floor. The lot bleeds off the
+     top and both sides. The Reel's motion: the four curbs catch the key one after another in report order, and the glass beads
+     in the fresh gold fill glint. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:140px; width:940px; text-align:left">The list's total rose by 1,514 in 46 days.</h1>
+<p class="dek" id="dek" data-follow="22" style="left:74px; width:900px; font-size:28px; line-height:1.36">Each curb marks the total in one TxDMV report. 3,164 on October 29th, 3,451 on November 16th, 4,146 on December 1st and 4,678 on December 14th.</p>
+<div class="lab plain" id="l0" style="font-size:24px; padding:7px 18px 8px; background:rgba(20,32,94,0.9)"></div>
+<div class="lab plain" id="l1" style="font-size:24px; padding:7px 18px 8px; background:rgba(20,32,94,0.9)"></div>
+<div class="lab plain" id="l2" style="font-size:24px; padding:7px 18px 8px; background:rgba(20,32,94,0.9)"></div>
+<div class="lab plain" id="l3" style="font-size:24px; padding:7px 18px 8px; background:rgba(20,32,94,0.9)"></div>
+<script>window.FIG = {"oct29_total": 3164, "nov16_total": 3451, "dec01_total": 4146, "dec14_total": 4678, "total_add_7wk": 1514, "days_oct29_dec14": 46};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txbench.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-17-fulllot-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script>
+window.renderReady = (async () => {
+  const FIG = window.FIG;
+  const LABELS = ["October 29th", "November 16th", "December 1st", "December 14th"];
+  /* HONEST. Four curbs at four totals, read from FIG. The rise and the day count are checked against the figures they
+   * summarise; the stalls the relief paints are counted back and must equal the last total, the gold stalls the net rise
+   * between the last two reports. */
+  const KEYS = ["oct29_total", "nov16_total", "dec01_total", "dec14_total", "total_add_7wk", "days_oct29_dec14"];
+  if (Object.keys(FIG).length !== KEYS.length || KEYS.some(k => !Number.isInteger(FIG[k]))) throw new Error("frame 3 carries exactly the six figures");
+  const TOT = [FIG.oct29_total, FIG.nov16_total, FIG.dec01_total, FIG.dec14_total];
+  for (let j = 1; j < 4; j++) if (!(TOT[j] > TOT[j - 1])) throw new Error("the totals do not rise report by report");
+  if (TOT[3] - TOT[0] !== FIG.total_add_7wk) throw new Error("the rise " + (TOT[3] - TOT[0]) + " vs FIG " + FIG.total_add_7wk);
+  { const d = Math.round((Date.UTC(2026, 11, 14) - Date.UTC(2026, 9, 29)) / 86400000);
+    if (d !== FIG.days_oct29_dec14) throw new Error("October 29th to December 14th is " + d + " days, FIG says " + FIG.days_oct29_dec14); }
+
+  const cx = await CH.bootFlat({ kicker: "Four reports", counter: "03 / 09", src: "c101 c102 c106 c107 c111 c36 c116 c117 c118", fit: { min: 62, max: 86, maxLines: 2 } });
+  cx.scale(2, 2);
+  TX.reseed(CH.SEED + 3);
+  const L = TXLOOK.lin, F = (x, y, n) => TX.fbm2(x, y, { octaves: n || 2 });
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const smooth = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+  const hash = (a, b) => { let h = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x632be5ab, 0xc2b2ae35); h ^= h >>> 15; h = Math.imul(h, 0x27d4eb2f); h ^= h >>> 13; return (h >>> 0) / 4294967296; };
+
+  /* THE LOT, the chassis scale: one 2.7 x 5.5 m stall per vehicle, double rows facing a 7.3 m aisle, filled in index order
+   * across K stalls a row exactly as CH fleet_lot fills (pair, side, column). M css px per metre. */
+  const SW = CH.STALL.w, SL = CH.STALL.l, AI = CH.STALL.aisle, PAIR = 2 * SL + AI, K = 100, M = 4.3;
+  const cellOf = i => { const P = Math.floor(i / (2 * K)), s = Math.floor(i / K) % 2, c = i % K; return { P, s, c, top: P * PAIR + s * SL }; };
+  const Z0 = cellOf(TOT[3]).top + SL, Y0 = 560, X0 = 540 - K * SW * M / 2;
+  const yOf = z => Y0 - (z - Z0) * M, xOf = x => X0 + x * M;
+  const zOf = Y => Z0 - (Y - Y0) / M, xmOf = X => (X - X0) / M;
+  /* the curb at total n: the boundary between stall n-1 and stall n, a step across its row */
+  const CURB = TOT.map(n => { const q = cellOf(n), yT = yOf(q.top), yB = yOf(q.top + SL), xc = xOf(q.c * SW);
+    return { n, q, yT, yB, xc, pts: q.c === 0 ? [[-200, yT], [1300, yT]] : [[-200, yB], [xc, yB], [xc, yT], [1300, yT]] }; });
+  /* THE TIDE RISES: stall 0 lies off the bottom, the fill climbs the frame, and the type sits on the unpainted lot above it */
+  if (CURB[0].yT > 1196) throw new Error("the first curb reaches the footer: " + CURB[0].yT.toFixed(0));
+  /* a stall's index from a point, or -1 off the rows */
+  const stallAt = (xm, z) => {
+    const P = Math.floor(z / PAIR), w = z - P * PAIR; if (P < 0 || w >= 2 * SL) return -1;
+    const s = w < SL ? 0 : 1, c = Math.floor(xm / SW); if (c < 0 || c >= K) return -1;
+    return P * 2 * K + s * K + c;
+  };
+  const N = TOT[3];
+  /* count back what the relief paints: every stall below N is striped, the gold ones are [dec01, dec14) */
+  { let painted = 0, gold = 0;
+    for (let i = 0; i < N + 4 * K; i++) { const q = cellOf(i), z = q.top + SL / 2, xm = (q.c + 0.5) * SW; const k = stallAt(xm, z);
+      if (k !== i) throw new Error("stall " + i + " maps back to " + k);
+      if (k < N) painted++; if (k >= TOT[2] && k < TOT[3]) gold++; }
+    if (painted !== FIG.dec14_total) throw new Error("painted stalls " + painted + " vs FIG " + FIG.dec14_total);
+    if (gold !== FIG.dec14_total - FIG.dec01_total) throw new Error("gold stalls " + gold + " vs the net rise");
+    /* each curb stands where the count of painted stalls before it equals its total */
+    CURB.forEach((c, j) => { const before = c.q.P * 2 * K + c.q.s * K + c.q.c; if (before !== TOT[j]) throw new Error("curb " + j + " at " + before + " vs " + TOT[j]); });
+    console.error("FRAME03 painted " + painted + " gold " + gold + " curbs " + CURB.map(c => c.n + "@" + c.yT.toFixed(0) + "-" + c.yB.toFixed(0) + " x" + c.xc.toFixed(0)).join(" ")); }
+
+  /* MATERIALS */
+  const ASPH = 0, FRESH = 1, W0 = 2, W1 = 3, W2 = 4, W3 = 5, GOLD = 6, STOP = 7, CURBM = 8;
+  const ageOf = i => i < TOT[0] ? W0 : i < TOT[1] ? W1 : i < TOT[2] ? W2 : W3;
+  const segD = (px, py, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy; let t = l2 ? ((px - a[0]) * dx + (py - a[1]) * dy) / l2 : 0; t = clamp(t, 0, 1); return Math.hypot(px - a[0] - t * dx, py - a[1] - t * dy); };
+  const CW = 6.0, CHT = 9.5;            /* the curb, scaled for read: about 2.6 m wide and 1.4 m proud at this scale, a marker */
+  const SWH = 0.8, SH = 1.0;            /* a stall line 0.8 px half width, 1 px proud (7 mm scaled for read) */
+  const probe = (X, Y) => {
+    const xm = xmOf(X), z = zOf(Y);
+    let h = 0.07 * F(X / 0.55, Y / 0.55, 1) + 0.35 * F(X / 90, Y / 70, 2), m = ASPH;
+    const i = stallAt(xm, z);
+    const P = Math.floor(z / PAIR), w = z - P * PAIR;
+    const fresh = i >= N || (i < 0 && (P > CURB[3].q.P || (P === CURB[3].q.P && w >= 2 * SL)));
+    if (fresh) { h = 0.04 * F(X / 0.6, Y / 0.6, 1) + 0.25 * F(X / 120, Y / 90, 2); m = FRESH; }
+    if (i >= 0) {
+      const c = i % K, row = i - c;
+      /* the gold fill: a thermoplastic pad inset from the lines */
+      if (i >= TOT[2] && i < TOT[3]) { const u = xm - c * SW, v = w - (w < SL ? 0 : SL);
+        if (u > 0.32 && u < SW - 0.32 && v > 0.3 && v < SL - 0.3) { h = 0.65 + 0.05 * F(X / 1.2, Y / 1.2, 1); m = GOLD; } }
+      /* the wheel stop at the head of a painted stall */
+      if (i < N) { const sx = xm - (c + 0.5) * SW, sz = w - (w < SL ? SL - 0.95 : SL + 0.95);
+        if (Math.abs(sx) < 0.72 && Math.abs(sz) < 0.26) { const r = Math.abs(sz) / 0.26, e = smooth(0.72, 0.56, Math.abs(sx)); h = Math.max(h, 2.2 * Math.sqrt(1 - r * r) * e + 0.12 * F(X, Y, 1)); m = STOP; } }
+      /* the stall line nearest, painted when a stall beside it is painted */
+      const li = Math.round(xm / SW), d = Math.abs(xm - li * SW) * M;
+      if (d < SWH + 0.6 && w > 0.18 && w < 2 * SL - 0.18) {
+        const left = li - 1 >= 0 ? row + li - 1 : -1, right = li < K ? row + li : -1;
+        const own = (left >= 0 && left < N) ? left : ((right >= 0 && right < N) ? right : -1);
+        if (own >= 0) { const prof = d < SWH ? 1 : Math.cos((d - SWH) / 0.6 * Math.PI / 2);
+          const sh = 0.35 + SH * prof + 0.12 * F(X / 0.9, Y / 0.9, 1); if (sh > h) { h = sh; m = ageOf(own); } } }
+    }
+    /* the aisle arrows, thermoplastic like the lines, one way down each painted aisle, no lettering */
+    if (i < 0 && !fresh && w >= 2 * SL && !(X < 350 && CURB.some(cb => Y > cb.yB - 80 && Y < cb.yB))) { const dir = P % 2 ? 1 : -1, ax = dir * (((xm + 20 * (P % 3)) % 40 + 40) % 40 - 20), ay = Math.abs(w - 2 * SL - AI / 2);
+      let ins = false; if (ax > -3.2 && ax < 1.4 && ay < 0.24) ins = true; else if (ax >= 1.4 && ax < 3.3 && ay < 0.8 * (3.3 - ax) / 1.9) ins = true;
+      if (ins) { h = 0.35 + SH + 0.1 * F(X / 0.9, Y / 0.9, 1); m = ageOf(Math.max(0, Math.min(N - 1, P * 2 * K + 2 * K - 1))); } }
+    /* the curbs: a bullnosed limestone curb on each step line */
+    for (let j = 0; j < 4; j++) { const cb = CURB[j]; if (Y < Math.min(cb.yT, cb.yB) - CW - 2 || Y > Math.max(cb.yT, cb.yB) + CW + 2) continue;
+      let d = 1e9; for (let k = 0; k + 1 < cb.pts.length; k++) d = Math.min(d, segD(X, Y, cb.pts[k], cb.pts[k + 1]));
+      if (d < CW) { const u = d / CW, prof = u < 0.5 ? 1 : Math.sqrt(1 - ((u - 0.5) / 0.5) ** 2);
+        h = CHT * prof + 0.18 * F(X / 1.1, Y / 1.1, 1) + 0.1; m = CURBM; } }
+    return [h, m];
+  };
+  let cX = NaN, cY = NaN, cV = null;
+  const at = (X, Y) => { if (X !== cX || Y !== cY) { cX = X; cY = Y; cV = probe(X, Y); } return cV; };
+
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const sc = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+  const C = {
+    asph: L("#4a3aa8"), asph2: L("#3c3496"), fleck: L("#8a78d6"), stain: L("#2c2878"),
+    fresh: L("#33308e"), fresh2: L("#3a2f9a"),
+    paint: L("#f4f1ea"), gold: L("#e0956a"), gold2: L("#eaa678"), stop: L("#d8d2c4"), curb: L("#ede6d6"), curb2: L("#dccfb8")
+  };
+  const WEAR = { [W0]: 0.5, [W1]: 0.34, [W2]: 0.18, [W3]: 0.03 };
+  const albedo = (X, Y, m) => {
+    switch (m) {
+      case ASPH: { let a = mix(C.asph, C.asph2, 0.5 + 0.5 * F(X / 140, Y / 110, 2));
+        const f = F(X / 0.9, Y / 0.9, 1); if (f > 0.5) a = mix(a, C.fleck, (f - 0.5) * 1.3);
+        /* a drip stain under the engine in some older stalls */
+        const i = stallAt(xmOf(X), zOf(Y)); if (i >= 0 && i < TOT[1] && hash(i, 7) < 0.45) { const c = i % K, w = zOf(Y) % PAIR;
+          const u = (xmOf(X) - (c + 0.5) * SW) / 0.75, v = (w - (w < SL ? SL - 1.6 : SL + 1.6)) / 0.55, r = u * u + v * v;
+          if (r < 1) a = mix(a, C.stain, 0.45 * (1 - r) * (0.6 + 0.4 * F(X / 3, Y / 3, 1))); }
+        /* the aisles: two tyre lanes worn darker and smoother down each 7.3 m aisle */
+        { const z = zOf(Y), w = z - Math.floor(z / PAIR) * PAIR; if (w > 2 * SL) { const v = (w - 2 * SL) / AI;
+          const lane = Math.exp(-(((v - 0.3) / 0.09) ** 2)) + Math.exp(-(((v - 0.7) / 0.09) ** 2)); a = sc(a, 1 - 0.13 * lane * (0.7 + 0.3 * F(X / 40, Y / 8, 1))); } }
+        return sc(a, 0.97 + 0.05 * F(X / 6, Y / 6, 1)); }
+      case FRESH: return sc(mix(C.fresh, C.fresh2, 0.5 + 0.5 * F(X / 160, Y / 120, 2)), 0.97 + 0.04 * F(X / 1.4, Y / 1.4, 1));
+      case W0: case W1: case W2: case W3: { const z = zOf(Y), wear = clamp(WEAR[m] + (m === W3 ? 0.04 : 0.24) * (hash(Math.round(xmOf(X) / SW), Math.floor(z / SL)) - 0.5), 0, 0.8), n = F(X / 1.3, Y / 2.4, 2);
+        const loss = clamp(wear + 0.35 * wear * n, 0, 0.9); return mix(C.paint, C.asph, loss); }
+      case GOLD: { const b = F(X / 0.7, Y / 0.7, 1); return sc(mix(C.gold, C.gold2, 0.5 + 0.5 * F(X / 30, Y / 30, 1)), 0.95 + 0.08 * b); }
+      case STOP: return sc(C.stop, 0.92 + 0.08 * F(X / 0.8, Y / 0.8, 1));
+      case CURBM: { const t = F(X / 0.8, Y / 0.8, 1); return sc(mix(C.curb, C.curb2, 0.4 + 0.4 * F(X / 25, Y / 25, 1)), 0.93 + 0.08 * t); }
+    }
+    return C.asph;
+  };
+
+  /* THE BASE PLATE: the still relief, drawn once into its own canvas; the Reel's motion plays over it */
+  const base = document.createElement("canvas"); base.width = 2160; base.height = 2700;
+  const bx = base.getContext("2d"); bx.scale(2, 2);
+  TXLOOK.sky2d(bx, { tone: CH.TONE });
+  const RL = TXLOOK.reliefLight(CH.TONE);
+  TXBENCH.relief(bx, { ...RL, x: 0, y: 0, w: 1080, h: 1350, scale: 2,
+    height: (X, Y) => at(X, Y)[0], material: (X, Y) => at(X, Y)[1], albedo,
+    spec: { [ASPH]: [0.14, 9], [FRESH]: [0.22, 12], [W0]: [0.35, 16], [W1]: [0.45, 18], [W2]: [0.55, 20], [W3]: [0.8, 26], [GOLD]: [0.9, 30], [STOP]: [0.3, 12], [CURBM]: [0.4, 14] },
+    keyMask: (X, Y) => 0.72 + 0.28 * Math.exp(-(((Y - 720) / 420) ** 2)) * (1 - 0.35 * X / 1080), ambient: 0.62, diffuse: 1.15, ao: 0.8, aoRadius: 5, shadow: 0.88, softness: 3, castLength: 55, dither: true });
+  /* THE KEY'S WARMTH from the upper left, cooling toward the lower right */
+  { const g = bx.createLinearGradient(0, 0, 1080, 1350);
+    g.addColorStop(0, "rgba(255,190,130,0.42)"); g.addColorStop(0.45, "rgba(255,175,130,0.16)"); g.addColorStop(1, "rgba(90,110,255,0.14)");
+    bx.save(); bx.globalCompositeOperation = "soft-light"; bx.fillStyle = g; bx.fillRect(0, 0, 1080, 1350); bx.restore(); }
+
+  /* THE PILLS, one per curb, on the filled side above the curb's west run */
+  const hook = document.getElementById("hook"), dek = document.getElementById("dek");
+  CURB.forEach((c, j) => { const el = document.getElementById("l" + j); el.textContent = LABELS[j];
+    const r = el.getBoundingClientRect(); el.style.left = "72px"; el.style.top = Math.round(c.yB - CW - 10 - r.height) + "px";
+    const q = el.getBoundingClientRect();
+    if (q.top < 130) throw new Error(el.id + " reaches the counter band"); });
+  { const sr = document.querySelector(".src"); sr.style.maxWidth = "470px"; sr.style.whiteSpace = "normal"; }
+  const hr = hook.getBoundingClientRect(), dr = dek.getBoundingClientRect(), srr = document.querySelector(".src").getBoundingClientRect();
+  if (dr.bottom > srr.top - 14) throw new Error("the dek runs into the claim ids: " + Math.round(dr.bottom) + " vs " + Math.round(srr.top));
+  const top3 = document.getElementById("l3").getBoundingClientRect().top;
+  if (dr.bottom > top3 - 14) throw new Error("the dek runs into the high water pill: " + Math.round(dr.bottom) + " vs " + Math.round(top3));
+  if ( hr.right > 1016 || dr.right > 1016) throw new Error("the type leaves its floor: dek bottom " + Math.round(dr.bottom));
+  console.error("FRAME03 type " + JSON.stringify([hr.top, hr.bottom, dr.top, dr.bottom, srr.top].map(Math.round)));
+
+  /* THE MOTION. Curb pulses: the four curbs catch the key one after another in report order. Glints: glass beads in the
+   * fresh gold fill. Both are zero at t = 0, so the still is the Reel's first frame. */
+  const curbMask = CURB.map(c => { const y0 = Math.floor(Math.min(c.yT, c.yB) - 14), y1 = Math.ceil(Math.max(c.yT, c.yB) + 14), cv = document.createElement("canvas");
+    cv.width = 2160; cv.height = (y1 - y0) * 2; const g = cv.getContext("2d"); g.scale(2, 2); g.translate(0, -y0);
+    g.lineJoin = "round"; g.lineCap = "round"; g.strokeStyle = "rgba(255,236,206,0.9)"; g.shadowColor = "rgba(255,214,160,0.9)"; g.shadowBlur = 10;
+    g.lineWidth = CW * 0.9; g.beginPath(); c.pts.forEach((p, k) => { const px = p[0] - 1.2, py = p[1] - 1.2; k ? g.lineTo(px, py) : g.moveTo(px, py); }); g.stroke();
+    return { cv, y0, y1 }; });
+  const rnd = CH.rng(CH.SEED + 33);
+  const glints = [];
+  for (let n = 0; glints.length < 520 && n < 20000; n++) {
+    const i = TOT[2] + Math.floor(rnd() * (TOT[3] - TOT[2])), q = cellOf(i);
+    const X = xOf((q.c + 0.15 + 0.7 * rnd()) * SW), Y = yOf(q.top + 0.4 + rnd() * (SL - 0.8));
+    if (X < 4 || X > 1076) continue;
+    glints.push({ X, Y, f: 0.45 + 0.9 * rnd(), ph: rnd(), r: 3.5 + 5 * rnd() });
+  }
+  const star = (() => { const s = document.createElement("canvas"); s.width = s.height = 64; const g = s.getContext("2d");
+    const rg = g.createRadialGradient(32, 32, 0, 32, 32, 32); rg.addColorStop(0, "rgba(255,252,240,1)"); rg.addColorStop(0.18, "rgba(255,240,215,0.55)"); rg.addColorStop(1, "rgba(255,230,200,0)");
+    g.fillStyle = rg; g.fillRect(0, 0, 64, 64); g.fillStyle = "rgba(255,250,235,0.9)"; g.fillRect(30.5, 4, 3, 56); g.fillRect(4, 30.5, 56, 3); return s; })();
+  const env = (t, t0, dur) => { const p = (t - t0) / dur; return p <= 0 || p >= 1 ? 0 : Math.sin(Math.PI * p) ** 2; };
+
+  async function develop(c, t) {
+    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(base, 0, 0); c.scale(2, 2);
+    if (t > 0) {
+      c.save(); c.globalCompositeOperation = "screen";
+      curbMask.forEach((mk, j) => { const a = env(t, 0.5 + j * 2.0, 3.1); if (a > 0.002) { c.globalAlpha = 0.85 * a; c.drawImage(mk.cv, 0, mk.y0, 1080, mk.y1 - mk.y0); } });
+      const ramp = smooth(0, 0.6, t);
+      glints.forEach(g => { const s = Math.sin(2 * Math.PI * (g.f * t + g.ph)), a = ramp * Math.max(0, s) ** 10; if (a < 0.01) return;
+        const r = g.r * (0.6 + 0.4 * a); c.globalAlpha = a; c.drawImage(star, g.X - r, g.Y - r, 2 * r, 2 * r); });
+      c.restore();
+    }
+    CH.seat(c, { sel: ".hook, .dek", a: 0.32, fade: 150 });
+    CH.seat(c, { sel: ".lab", a: 0.26, fade: 60 });
+    [".kick", ".count", ".src", ".tx-site"].forEach(s => CH.seat(c, { sel: s, a: 0.4, fade: 80 }));
+    TXDECK.finish(c);
+  }
+  await develop(cx, 0);
+  window.txMotion = { seconds: 9.5, actors: ["curbs:pulse", "gold-beads:blink"], frame: async (t) => { await develop(cx, t); } };
+  return true;
+})();
+</script>
+</body>
+</html>

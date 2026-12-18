@@ -1,0 +1,30 @@
+{
+  "slides": [
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "console error: FRAME03 plan 2492x3290 X 83..261 z 229..464 haze y 398 curbs 3164@y509-523 x546 3451@y595-612 x276 4146@y813-837 x101 4678@y1066-1100 x961",
+        "console error: TXBENCH: RELIEF {\"height_range\":18.819093388936295,\"materials\":8,\"cast_fraction\":0.5098375592168496,\"area\":1,\"render_ms\":18373.10000000149}",
+        "console error: FRAME03 type [138,302,322,436,1198] pills [[562,448],[292,534],[116,749],[700,1122]] curbHits 693360",
+        "a drawn rule crosses the glyph band of 'Each curb marks the total in one TxDMV r' (canvas edge .pixels at 117,337.5 846x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'Each curb marks the total in one TxDMV r' (canvas edge .pixels at 117,341 846x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'Each curb marks the total in one TxDMV r' (canvas edge .pixels at 117,342 846x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'Each curb marks the total in one TxDMV r' (canvas edge .pixels at 123,365 834x4.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'Each curb marks the total in one TxDMV r' (canvas edge .pixels at 123,374.5 834x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'Each curb marks the total in one TxDMV r' (canvas edge .pixels at 123,378 834x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'Each curb marks the total in one TxDMV r' (canvas edge .pixels at 123,379 834x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "worst-point contrast 3.4 on 'Each curb marks the total in one TxDMV r' (box mean 4.9) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.4328,
+        0.4664,
+        0.6195
+      ],
+      "band_ratio": 1.2114
+    }
+  ],
+  "fails": 0,
+  "warns": 11,
+  "verdict": "WARN"
+}

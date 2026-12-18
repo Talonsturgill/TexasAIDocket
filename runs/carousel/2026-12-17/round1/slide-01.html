@@ -1,0 +1,250 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-17, frame 1 of 9, THE LIST AS A PLACE (c116 c117 c118 c137). LOOK V2 wonder.
+     A sensor-roofed electric crossover nose toward a 3.6 m camera in a freshly striped stall at the front edge of a lot of
+     exactly FIG.dec14_total stalls, every stall holding one vehicle: the near field is the kit crossover itself, instanced,
+     the far field the chassis fleet_lot's low detail cars, the rows raking off at 25 degrees into the peach haze under a
+     cobalt sky. The type sits in the sky. Motion: the lead car's lidar ring turns, and a wave of roof status lamps runs out
+     from the lead stall row by row to the horizon. No legible text, plate number or logo in the art. Accent absent. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:150px; width:880px; text-align:left">Texas has authorized 4,678 automated vehicles. Whose are they?</h1>
+<p class="dek" id="dek" data-follow="22" style="left:82px; width:720px; font-size:28px; line-height:1.36">TxDMV's December 14th report lists them under 18 companies. Each stall in this lot stands for one vehicle.</p>
+<script>window.FIG = {"dec14_total": 4678};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-17-fulllot-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* ---- the set, in the lot's own metres: rows run along +x, double rows stack along +z, the lead stall in row 0 ---- */
+const COLS = 120;                 /* stalls per row: 324 m rows, 39 rows deep, so the field runs past the fog */
+const HERO_COL = 100;             /* the lead stall, near the lot's +x end so the rows rake away to the left of frame */
+const VIEW_AZ = -18;              /* the camera looks 18 degrees off the rows' normal, toward -x */
+const LOOK_AZ_WORLD = -130;       /* world bearing of the camera, chosen against the key below */
+const KEY = { az: -75, el: 12 };  /* the honey key from the left and a little ahead, low: it rakes every flank and roof, casts run to the lower right */
+const CAM_D = 10.6, CAM_H = 3.4;  /* camera distance from the lead car and height */
+const FOV = 38;
+const NEAR_R = 125;               /* stalls nearer than this inside the view carry the kit crossover; farther ones the lot's cars */
+const HERO_AT = [560, 1035];      /* where the lead car's centre lands on the frame */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  if (Object.keys(FIG).length !== 1 || !Number.isInteger(FIG.dec14_total) || FIG.dec14_total < 1000) throw new Error('frame 1 FIG must be exactly {"dec14_total": n}');
+  const TOTAL = FIG.dec14_total;
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Texas, December 14th", counter: "01 / 09", src: "c116 c117 c118 c137", fit: { min: 70, max: 92, maxLines: 3 } });
+
+  /* ---- the set group: lot-local metres, turned so the camera's bearing is LOOK_AZ_WORLD and the lead car sits at the origin ---- */
+  const S = CH.STALL;
+  const set = new THREE.Group();
+  const yaw = (LOOK_AZ_WORLD - VIEW_AZ) * Math.PI / 180;
+  set.rotation.y = yaw;
+  const heroIdx = HERO_COL;                         /* row 0 (side 0 of pair 0) */
+  const lot = K.make('fleet_lot', { blocks: [{ n: TOTAL, color: CH.TESLA }], cols: COLS, wear: 0.32, tail: 0, stops: false, cars: true, seed: 1217 });
+  if (lot.userData.stalls !== TOTAL || lot.userData.count !== TOTAL) throw new Error('lot has ' + lot.userData.stalls + ' stalls and ' + lot.userData.count + ' cars for ' + TOTAL + ' vehicles');
+  const H0 = lot.userData.stallAt(heroIdx);
+  const hl = new THREE.Vector3(H0[0], 0, H0[2]).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
+  set.position.set(-hl.x, 0, -hl.z);
+  set.add(lot);
+  set.updateMatrixWorld(true);
+  const W3 = (p) => new THREE.Vector3(p[0], p[1], p[2]).applyMatrix4(set.matrixWorld);   /* lot-local to world */
+
+  /* ---- stage, camera ---- */
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.1, far: 5000 });
+  const va = LOOK_AZ_WORLD * Math.PI / 180, vd = [Math.sin(va), Math.cos(va)];
+  const FROM = [-vd[0] * CAM_D, CAM_H, -vd[1] * CAM_D];
+  const look = CH.aim(THREE, R, TXT, FROM, [0, 0.78, 0], HERO_AT[0], HERO_AT[1], FOV);
+  TXT.frame(R, { fov: FOV, from: FROM, look: look });
+  R.camera.updateMatrixWorld(true);
+  TXT.sky(R, Object.assign({}, W, { clouds: 0.06 }));   /* a clean dome, so the clearcoat carries sky and never a cloud mottle */
+  CH.KEY_SCALE = 1.35;   /* the honey key a step up for this frame: cobalt clearcoat swallows a deck strength key */
+  const SPEC = CH.rigSpec(W, 26, 4096); SPEC.key = Object.assign({}, SPEC.key, { color: 0xffc890 });   /* a warmer honey than the preset */
+  TXT.deckRig(R, SPEC, Object.assign(CH.rigOpts([vd[0] * 14, 0, vd[1] * 14], { distance: 60, shadowFar: 140, normalBias: 0.02 }), { light: KEY }));
+  CH.unacne(R, 0.02);
+  TXT.ground(R, { surface: 'asphalt', color: 0x5c4878, size: 2600, tile: 2.4, seed: 1217 });
+
+  /* ---- which stalls carry the kit crossover: in view and near ---- */
+  const camPos = new THREE.Vector3(...FROM), v = new THREE.Vector3();
+  const nearList = [], farList = [];
+  for (let i = 0; i < TOTAL; i++) {
+    if (i === heroIdx) continue;
+    const p = lot.userData.stallAt(i), w = W3([p[0], 0.8, p[2]]);
+    const d = w.distanceTo(camPos);
+    v.copy(w).project(R.camera);
+    const inView = v.z < 1 && Math.abs(v.x) < 1.25 && v.y < 1.3 && v.y > -1.6;
+    if (inView && d < NEAR_R) nearList.push(i); else farList.push(i);
+  }
+
+  /* hide the lot's own car at every stall the kit crossover takes, and at the lead stall */
+  const lotKids = lot.children.filter((c) => c.isInstancedMesh);
+  const bodies = lot.children.find((c) => c.name === 'fl-cars-0');
+  const cabs = lotKids.filter((c) => c.count === TOTAL && c !== bodies && !/^fl-lines/.test(c.name))[0];
+  const wheels = lotKids.find((c) => c.count === TOTAL * 4);
+  if (!bodies || !cabs || !wheels) throw new Error('fleet_lot instanced parts not found');
+  const zero = new THREE.Matrix4().makeScale(0, 0, 0);
+  const hide = (i) => { bodies.setMatrixAt(i, zero); cabs.setMatrixAt(i, zero); for (let k = 0; k < 4; k++) wheels.setMatrixAt(i * 4 + k, zero); };
+  nearList.forEach(hide); hide(heroIdx);
+  [bodies, cabs, wheels].forEach((m) => { m.instanceMatrix.needsUpdate = true; m.computeBoundingSphere && m.computeBoundingSphere(); });
+  if (nearList.length + farList.length + 1 !== TOTAL) throw new Error('vehicles drawn ' + (nearList.length + farList.length + 1) + ' differ from FIG.dec14_total ' + TOTAL);
+
+  /* ---- the near field: the kit crossover itself, instanced at every near stall, nose to its aisle ---- */
+  const proto = K.make('crossover', { seed: 3, color: CH.TESLA, metallic: 0, sensors: true });
+  proto.updateMatrixWorld(true);
+  const rnd = CH.rng(20261217);
+  const stallM = (i, jitter) => {
+    const p = lot.userData.stallAt(i), side = Math.floor(i / COLS) % 2;
+    const y = (side ? 0 : Math.PI) + (jitter ? (rnd() - 0.5) * 0.035 : 0);
+    const m = new THREE.Matrix4().makeRotationY(y);
+    m.setPosition(p[0] + (jitter ? (rnd() - 0.5) * 0.16 : 0), 0, p[2] + (side ? -1 : 1) * 0.12 + (jitter ? (rnd() - 0.5) * 0.2 : 0));
+    return m;
+  };
+  const nearM = nearList.map((i) => stallM(i, true));
+  const protoMeshes = []; proto.traverse((m) => { if (m.isMesh) protoMeshes.push(m); });
+  /* the blank plate keeps no glyph marks at all: the kit's plate text mesh is left off every car */
+  const NO_TEXT = (m) => /platetext/.test(m.material.name || '');
+  protoMeshes.forEach((pm) => {
+    if (NO_TEXT(pm)) return;
+    const im = new THREE.InstancedMesh(pm.geometry, pm.material, nearM.length);
+    const ml = pm.matrixWorld.clone();
+    nearM.forEach((M, k) => im.setMatrixAt(k, M.clone().multiply(ml)));
+    im.instanceMatrix.needsUpdate = true; im.castShadow = true; im.receiveShadow = true; im.name = 'near-' + (pm.material.name || 'part');
+    im.computeBoundingSphere(); set.add(im);
+  });
+
+  /* ---- the lead car, the kit crossover in its own stall ---- */
+  const hero = K.make('crossover', { seed: 3, color: CH.TESLA, metallic: 0, sensors: true });
+  const heroM = stallM(heroIdx, false);
+  hero.applyMatrix4(heroM); hero.name = 'lead-crossover';
+  hero.traverse((m) => { if (m.isMesh && NO_TEXT(m)) m.visible = false; });
+  set.add(hero);
+  TXT.add(R, set);
+  set.updateMatrixWorld(true);
+  TXT.contact(R, hero, { opacity: 0.7 });
+  /* the paint keeps a clean clearcoat: the surface pass's paint mottle read as frost on every hood (render 4 crop) */
+  hero.traverse((m) => { if (m.isMesh && /paint/.test(m.material.name || '')) m.material.userData.txSurface = false; });
+  protoMeshes.forEach((m) => { if (/paint/.test(m.material.name || '')) m.material.userData.txSurface = false; });
+
+  /* ---- fresh thermoplastic on the lead stall: bead white, 7 mm proud, rounded shoulders ---- */
+  const fresh = new THREE.MeshPhysicalMaterial({ color: CH.PAINT, roughness: 0.5, clearcoat: 0.3, clearcoatRoughness: 0.5 }); fresh.name = 'thermoplastic-paint';
+  [-S.w / 2, S.w / 2].forEach((dx) => {
+    const b = TXT.roundedBox(0.112, 0.008, S.l + 0.02, 0.0035, fresh);
+    b.position.set(H0[0] + dx, 0.004, H0[2]); b.receiveShadow = true; b.castShadow = true; set.add(b);
+  });
+
+  /* ---- a soft contact shade under every other car, so nothing in the field floats ---- */
+  const shadeTex = CH.canvasTex(THREE, 64, 128, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    for (let k = 0; k < 6; k++) { const pad = k * 4; g.fillStyle = 'rgba(0,0,0,' + (0.1 + k * 0.03) + ')'; const r = 14;
+      const x = pad + 4, y = pad + 6, ww = w - 2 * x, hh = h - 2 * y; g.beginPath(); g.roundRect(x, y, ww, hh, r); g.fill(); }
+  });
+  const shadeMat = new THREE.MeshBasicMaterial({ color: 0x1b1238, alphaMap: shadeTex, transparent: true, opacity: 0.85, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+  shadeMat.userData.txSurface = false;
+  const shadeGeo = new THREE.PlaneGeometry(2.5, 5.2); shadeGeo.rotateX(-Math.PI / 2);
+  const others = nearList.concat(farList);
+  const shades = new THREE.InstancedMesh(shadeGeo, shadeMat, others.length);
+  others.forEach((i, k) => { const p = lot.userData.stallAt(i); const m = new THREE.Matrix4().makeTranslation(p[0], 0.006, p[2]); shades.setMatrixAt(k, m); });
+  shades.instanceMatrix.needsUpdate = true; shades.renderOrder = 1; shades.userData.txBevel = false; set.add(shades);
+
+  /* ---- roof status lamps, one on every vehicle, the lead car included (the motion's wave runs through them) ---- */
+  const dome = proto.userData.dome;                   /* the dome's centre in the model frame; the cap top is 0.18 above it */
+  const lampGeo = new THREE.CylinderGeometry(0.1, 0.12, 0.035, 20);
+  const lampMat = new THREE.MeshBasicMaterial({ color: 0xffffff }); lampMat.userData.txSurface = false;
+  const order = [heroIdx].concat(nearList, farList);
+  const lamps = new THREE.InstancedMesh(lampGeo, lampMat, order.length);
+  if (order.length !== TOTAL) throw new Error('lamps ' + order.length + ' differ from ' + TOTAL);
+  const dist = new Float32Array(order.length);
+  order.forEach((i, k) => {
+    let m;
+    if (k === 0) m = heroM.clone().multiply(new THREE.Matrix4().makeTranslation(0, dome[1] + 0.2, dome[2]));
+    else if (k <= nearList.length) m = nearM[k - 1].clone().multiply(new THREE.Matrix4().makeTranslation(0, dome[1] + 0.2, dome[2]));
+    else { const p = lot.userData.stallAt(i), side = Math.floor(i / COLS) % 2; m = new THREE.Matrix4().makeTranslation(p[0], 1.565, p[2] + (side ? 0.25 : -0.25)); }
+    lamps.setMatrixAt(k, m);
+    const p = lot.userData.stallAt(i); dist[k] = Math.hypot(p[0] - H0[0], p[2] - H0[2]);
+  });
+  lamps.instanceMatrix.needsUpdate = true; lamps.userData.txBevel = false; lamps.name = 'roof-lamps'; set.add(lamps);
+  /* every robotaxi's status band: a lit sleeve round the middle of its sensor dome (lead car and near field) */
+  const sleeveMat = new THREE.MeshBasicMaterial({ color: 0xffffff }); sleeveMat.userData.txSurface = false;
+  const sleeves = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.179, 0.179, 0.13, 40, 1, true), sleeveMat, nearList.length + 1);
+  const atDome = new THREE.Matrix4().makeTranslation(dome[0], dome[1] + 0.02, dome[2]);
+  sleeves.setMatrixAt(0, heroM.clone().multiply(atDome));
+  nearM.forEach((M, k) => sleeves.setMatrixAt(k + 1, M.clone().multiply(atDome)));
+  sleeves.instanceMatrix.needsUpdate = true; sleeves.userData.txBevel = false; sleeves.name = 'status-bands'; set.add(sleeves);
+
+  /* THE STATUS RIPPLE: every vehicle's lamp and band light in rings that run out from the lead stall across the whole
+     lot, one ring every 2 s, 18 m apart, fading in over the first half second, so t = 0 is the still: every light at rest */
+  const LAMP_REST = new THREE.Color(0x6f7fb8), BAND_REST = new THREE.Color(0x1a1f2c), LIT = new THREE.Color(0xd8f1ff);
+  const col = new THREE.Color();
+  const glow = (t, d) => { const ramp = Math.min(1, t / 0.5), c = Math.cos(2 * Math.PI * (t / 2.0 - d / 18)); return ramp * Math.pow(Math.max(0, c), 3); };
+  const statusWave = (t) => {
+    for (let k = 0; k < order.length; k++) {
+      const g = glow(t, dist[k]);
+      lamps.setColorAt(k, col.copy(LAMP_REST).lerp(LIT, g));
+      if (k <= nearList.length) sleeves.setColorAt(k, col.copy(BAND_REST).lerp(LIT, g));
+    }
+    lamps.instanceColor.needsUpdate = true; sleeves.instanceColor.needsUpdate = true;
+  };
+  statusWave(0);
+
+  /* ---- the lead car's lidar ring: three lit windows round the dome band, turning ---- */
+  const ring = new THREE.Group(); ring.name = 'lead-lidar';
+  const ringBand = new THREE.Mesh(new THREE.CylinderGeometry(0.181, 0.181, 0.05, 48, 1, true), new THREE.MeshPhysicalMaterial({ color: 0x141a24, roughness: 0.2, metalness: 0.5, clearcoat: 1, side: THREE.DoubleSide }));
+  ringBand.material.name = 'lidar-band'; ring.add(ringBand);
+  const winMat = new THREE.MeshStandardMaterial({ color: 0x9fd8ff, emissive: 0x9fd8ff, emissiveIntensity: 2.4, roughness: 0.2 }); winMat.userData.txSurface = false;
+  for (let k = 0; k < 3; k++) {
+    const a = k * 2 * Math.PI / 3, wnd = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.028, 0.012), winMat);
+    wnd.position.set(Math.sin(a) * 0.186, 0, Math.cos(a) * 0.186); wnd.rotation.y = a; wnd.userData.txBevel = false; ring.add(wnd);
+  }
+  ring.position.set(dome[0], dome[1] - 0.04, dome[2]);
+  hero.add(ring);
+
+  /* ---- the act: the lidar turns, the status ripple runs out ring by ring through every vehicle ---- */
+  TXT.act(R, ring, 'spin', { axis: 'y', speed: 4.2, name: 'lead-lidar' });
+  TXT.act(R, lamps, 'fn', { fn: (t) => statusWave(t), name: 'status-ripple' });
+
+  console.log('frame1 near', nearList.length, 'far', farList.length, 'hero 1, total', TOTAL);
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* the seats and the foot wash are source-over tints that never move, so they are painted once on a transparent sheet
+     and laid over every frame: the same pixels as painting them on the frame, without seven blurs a frame in the film */
+  const sheet = document.createElement('canvas'); sheet.width = CH.W * 2; sheet.height = CH.H * 2;
+  const sx = sheet.getContext('2d'); sx.scale(2, 2);
+  ['.kick', '.count', '.tx-site', '.src'].forEach((s) => { if (document.querySelector(s)) CH.seat(sx, { sel: s, a: 0.5, fade: 90 }); });
+  CH.seat(sx, { sel: '.hook, .dek', a: 0.5, fade: 170 });
+  CH.seat(sx, { sel: '.dek', a: 0.34, fade: 80 });
+  CH.seat(sx, { sel: '.tx-site', a: 0.7, fade: 60 });
+  CH.seat(sx, { sel: '.src', a: 0.45, fade: 60 });
+  TXLOOK.footWash(sx, { tone: CH.TONE, a: 0.34, height: 190 });
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.drawImage(sheet, 0, 0);
+    cx.setTransform(2, 0, 0, 2, 0, 0);
+    TXDECK.finish(cx);
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  /* the film: the sun's casts never move (only lamps and the lidar ring do), so the shadow map is kept from the still,
+     and the film's frames draw the GL scene at the Reel's own 1080 by 1350 */
+  R.renderer.shadowMap.autoUpdate = false;
+  R.renderer.setPixelRatio(1); R.renderer.setSize(CH.W, CH.H, false);
+  TXT.film(R, { develop, seconds: 9.5 });
+  return true;
+})();
+</script></body></html>

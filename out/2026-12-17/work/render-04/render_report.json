@@ -1,0 +1,284 @@
+{
+  "canvas": {
+    "width": 1080,
+    "height": 1350,
+    "scale": 2.0,
+    "px": [
+      2160,
+      2700
+    ]
+  },
+  "text_window": 320,
+  "slides": [
+    {
+      "file": "slide-04.html",
+      "png": "slide-04.png",
+      "console_errors": [
+        "TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "page_errors": [],
+      "overflow_warnings": [],
+      "fonts_missing": [],
+      "text_nodes": [
+        {
+          "text": "texasaidocket.com",
+          "x": 727,
+          "y": 1234,
+          "w": 273,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              727,
+              1236,
+              273,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Tesla Robotaxi's line rose to 2.1 times its size in 46 days.",
+          "x": 80,
+          "y": 146,
+          "w": 500,
+          "h": 272,
+          "font_px": 69.5,
+          "weight": "700",
+          "family": "Fraunces",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              137,
+              465,
+              86
+            ],
+            [
+              80,
+              205,
+              403,
+              86
+            ],
+            [
+              80,
+              273,
+              422,
+              86
+            ],
+            [
+              80,
+              341,
+              239,
+              86
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "It read 1,080 on October 29th and 2,295 on December 14th. Each plate is one vehicle. The 454 gold plates on top are the net rise since December 1st.",
+          "x": 82,
+          "y": 440,
+          "w": 440,
+          "h": 173,
+          "font_px": 25,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              82,
+              439,
+              394,
+              35
+            ],
+            [
+              82,
+              474,
+              423,
+              35
+            ],
+            [
+              82,
+              508,
+              440,
+              35
+            ],
+            [
+              82,
+              543,
+              421,
+              35
+            ],
+            [
+              82,
+              577,
+              42,
+              35
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "October 29th",
+          "x": 319,
+          "y": 724,
+          "w": 220,
+          "h": 44,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              337,
+              729,
+              184,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "December 14th",
+          "x": 743,
+          "y": 173,
+          "w": 236,
+          "h": 44,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              761,
+              178,
+              200,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Tesla Robotaxi",
+          "x": 80,
+          "y": 80,
+          "w": 232,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              82,
+              232,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "04 / 09",
+          "x": 884,
+          "y": 80,
+          "w": 116,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              884,
+              82,
+              116,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "c104 c101 c119 c116 c37 c111",
+          "x": 80,
+          "y": 1234,
+          "w": 450,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              1236,
+              450,
+              31
+            ]
+          ],
+          "anc": []
+        }
+      ],
+      "body_overflow": false,
+      "canvas_text": [],
+      "svg_plates": [],
+      "rules": [],
+      "encodings": [],
+      "contacts": [],
+      "nondeterminism": [],
+      "render_ms": 24004,
+      "ok": true,
+      "load_ms": 695,
+      "canvases": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "bw": 2160,
+          "bh": 2700,
+          "area_frac": 1,
+          "backing_ratio": 2,
+          "sample_ok": true,
+          "mean": 152.9,
+          "variance": 1101.1
+        }
+      ],
+      "breather": false,
+      "leaders": [],
+      "map": {
+        "map": false,
+        "ok": true,
+        "problems": [],
+        "notes": [],
+        "labels_checked": 0,
+        "marks": 0
+      },
+      "native_crops": {
+        "ok": true,
+        "dir": "crops",
+        "tiles": 6
+      }
+    }
+  ]
+}

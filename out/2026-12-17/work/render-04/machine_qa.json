@@ -1,0 +1,22 @@
+{
+  "slides": [
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "worst-point contrast 4.4 on 'Tesla Robotaxi's line rose to 2.1 times ' (box mean 6.2) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 4.5 on 'It read 1,080 on October 29th and 2,295 ' (box mean 5.4) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.4349,
+        0.5609,
+        0.5938
+      ],
+      "band_ratio": 1.1145
+    }
+  ],
+  "fails": 0,
+  "warns": 3,
+  "verdict": "WARN"
+}

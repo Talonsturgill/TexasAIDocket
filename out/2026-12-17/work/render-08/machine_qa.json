@@ -1,0 +1,24 @@
+{
+  "slides": [
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 75% of this slide's own average craft density (top 75% / mid 86% / bottom 52% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "worst-point contrast 3.9 on 'TxDMV answered that the Transportation C' (box mean 7.0) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 4.0 on 'What the list leaves out' (box mean 4.8) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "busy art under text (bg edge density 0.05) beneath '08 / 09' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+      ],
+      "bands": [
+        0.7521,
+        0.8592,
+        0.5239
+      ],
+      "band_ratio": 0.745
+    }
+  ],
+  "fails": 0,
+  "warns": 5,
+  "verdict": "WARN"
+}

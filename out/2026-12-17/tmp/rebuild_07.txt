@@ -1,0 +1,10 @@
+REBUILD, round 3 (the last), frame 07 of 9, run 2026-12-17 (BESPOKE, LOOK V2 wonder). Two artists have built this frame and the critic still scores it under 8.0, so you build the SECOND concept, fresh, as a new picture. Read, as files:
+- brief: runs/carousel/2026-12-17/briefs/slide-07.md (the copy there is fixed, word for word)
+- concepts: runs/carousel/2026-12-17/briefs/slide-07.concepts.md (build the SECOND concept; read why the first was chosen and what it failed)
+- the current slide: out/2026-12-17/slides/slide-07.html (reuse its head, script loading, CH.boot call, copy strings and type block; replace the picture)
+- notes so far: out/2026-12-17/work/notes-07.md
+- every finding: out/2026-12-17/critiques/r1-slide-07.json, out/2026-12-17/critiques/r2-slide-07.json, out/2026-12-17/critiques/flow.json
+- the best earlier versions: runs/carousel/2026-12-17/round1/slide-07.png and runs/carousel/2026-12-17/round2/slide-07.png (both stay as backups; never write there)
+- render dir: out/2026-12-17/work/render-07 (render with scripts/carousel/render_one.py --only 07 into it; never into out/2026-12-17/render)
+TYPE PLACE: keep the headline in the SAME region of the frame it holds now in out/2026-12-17/slides/slide-07.html; the deck's distinct_check passes only with every frame's type where it is now.
+Answer every r2 finding that still applies to a new picture. Render, look at your PNG at 432 px and full size, rework until it clears THE SLIDE BAR or you spend four renders. The machine is CPU bound (4 cores, eight artists at once): render the strict motion plate ONCE, at the end, after the still is final, and keep txMotion.seconds at or under 6. Append what you built to out/2026-12-17/work/notes-07.md (out_file). Never edit the chassis or another frame. Hand back only your seven lines.

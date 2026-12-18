@@ -1,0 +1,5 @@
+{"round": 1,
+ "distinct_check": {"ok": false, "type_cells": {"1": [0,1], "2": [0,1], "3": [0,1], "4": [0,0], "5": [0,1], "6": [1,1], "7": [0,0], "8": [0,0], "9": [0,1]},
+   "problems": ["the headline sits in only 3 place(s) across the deck; the rule is at least 4", "the headline sits in one place on 3 frames in a row (1, 2, 3); the rule is at most 2"],
+   "fix": "move the headline on frame 2 to the lower third (the open lot apron or below the blocks) and on frame 5 to a right or centre cell (the sky band right of centre), so the deck has at least four cells and no run of three; cells are [col,row] of a 3 x 3 grid by the headline's centre"},
+ "deck_chassis": {"ok": false, "problems": ["slide-03.html: 4 opaque plate(s) behind type (inline style background rgba(20,32,94,0.9)) on the date pills. Use the TXLOOK.css accent pill or plain pill classes as on other frames, never an opaque inline background"]}}

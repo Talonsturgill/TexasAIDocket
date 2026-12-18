@@ -1,0 +1,312 @@
+{
+  "canvas": {
+    "width": 1080,
+    "height": 1350,
+    "scale": 2.0,
+    "px": [
+      2160,
+      2700
+    ]
+  },
+  "text_window": 320,
+  "slides": [
+    {
+      "file": "slide-03.html",
+      "png": "slide-03.png",
+      "console_errors": [
+        "FRAME03 plan 2492x3290 X 83..261 z 229..464 haze y 398 curbs 3164@y509-523 x546 3451@y595-612 x276 4146@y813-837 x101 4678@y1066-1100 x961",
+        "TXBENCH: RELIEF {\"height_range\":18.819093388936295,\"materials\":8,\"cast_fraction\":0.5098375592168496,\"area\":1,\"render_ms\":18373.10000000149}",
+        "FRAME03 type [138,302,322,436,1198] pills [[562,448],[292,534],[116,749],[700,1122]] curbHits 693360"
+      ],
+      "page_errors": [],
+      "overflow_warnings": [],
+      "fonts_missing": [],
+      "text_nodes": [
+        {
+          "text": "texasaidocket.com",
+          "x": 727,
+          "y": 1234,
+          "w": 273,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              727,
+              1236,
+              273,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The list's total rose by 1,514 in 46 days.",
+          "x": 90,
+          "y": 138,
+          "w": 900,
+          "h": 164,
+          "font_px": 83.5,
+          "weight": "700",
+          "family": "Fraunces",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              174,
+              127,
+              732,
+              103
+            ],
+            [
+              260,
+              209,
+              560,
+              103
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Each curb marks the total in one TxDMV report. 3,164 on October 29th, 3,451 on November 16th, 4,146 on December 1st and 4,678 on December 14th.",
+          "x": 110,
+          "y": 322,
+          "w": 860,
+          "h": 114,
+          "font_px": 28,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              117,
+              322,
+              846,
+              38
+            ],
+            [
+              123,
+              360,
+              834,
+              38
+            ],
+            [
+              416,
+              398,
+              248,
+              38
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "October 29th",
+          "x": 562,
+          "y": 448,
+          "w": 228,
+          "h": 46,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              584,
+              454,
+              184,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "November 16th",
+          "x": 292,
+          "y": 534,
+          "w": 244,
+          "h": 46,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              314,
+              540,
+              200,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "December 1st",
+          "x": 116,
+          "y": 749,
+          "w": 228,
+          "h": 46,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              138,
+              755,
+              184,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "December 14th",
+          "x": 700,
+          "y": 1122,
+          "w": 244,
+          "h": 46,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              722,
+              1128,
+              200,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Four reports",
+          "x": 80,
+          "y": 80,
+          "w": 199,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              82,
+              199,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "03 / 09",
+          "x": 884,
+          "y": 80,
+          "w": 116,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              884,
+              82,
+              116,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "c101 c102 c106 c107 c111 c36 c116 c117 c118",
+          "x": 80,
+          "y": 1198,
+          "w": 470,
+          "h": 72,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(230, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              1200,
+              450,
+              31
+            ],
+            [
+              80,
+              1236,
+              225,
+              31
+            ]
+          ],
+          "anc": []
+        }
+      ],
+      "body_overflow": false,
+      "canvas_text": [],
+      "svg_plates": [],
+      "rules": [],
+      "encodings": [],
+      "contacts": [],
+      "nondeterminism": [],
+      "render_ms": 41469,
+      "ok": true,
+      "load_ms": 744,
+      "canvases": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "bw": 2160,
+          "bh": 2700,
+          "area_frac": 1,
+          "backing_ratio": 2,
+          "sample_ok": true,
+          "mean": 99,
+          "variance": 517.7
+        }
+      ],
+      "breather": false,
+      "leaders": [],
+      "map": {
+        "map": false,
+        "ok": true,
+        "problems": [],
+        "notes": [],
+        "labels_checked": 0,
+        "marks": 0
+      },
+      "native_crops": {
+        "ok": true,
+        "dir": "crops",
+        "tiles": 6
+      }
+    }
+  ]
+}
